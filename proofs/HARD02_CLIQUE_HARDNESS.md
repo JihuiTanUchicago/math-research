@@ -88,3 +88,24 @@ The alternative proof's earlier optimization HARD02-C uses shared shifted-row ma
 Reference: Richard M. Karp, "Reducibility Among Combinatorial Problems", Complexity of Computer Computations, pp. 85–103 (1972).
 
 Review scope: proof read by an AI assistant, not independently peer reviewed or machine checked. No novelty claim, no new experiments. No ETH-dependent lower bounds are asserted.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+See [audits/AUDIT_HARD02_CLIQUE_HARDNESS.md](../audits/AUDIT_HARD02_CLIQUE_HARDNESS.md).
+Second AI audit: no gap found. No statement changed. Reading notes:
+
+1. Section 4, "cyclically permuting the directions": one explicit reading is
+   T_B = sum v_{B,i,j} (x) p_{B,i} (x) u_{B,i,j} (auxiliary blocks in the C
+   and A directions) and T_C = sum u_{C,i,j} (x) v_{C,i,j} (x) p_{C,i}. Any
+   placement works, because the reverse argument only needs that, after
+   contracting with alpha in direction A, the terms coming from T, T_B and
+   T_C have zero projection onto the private block U_{A,i} (x) V_{A,i}; this
+   holds since all blocks are in direct sum.
+2. Section 4, "project back": the projection Ahat -> A is along the padding
+   and auxiliary spaces; dim pi(Ahat_0) <= dim Ahat_0 - dim P_A <= a because
+   P_A lies in Ahat_0 and in the kernel.
+3. Section 6, kernel bound: in characteristic two the identity
+   0 = L(x,y) + R(x,y) gives L = R, which is where "rank at most 4a" comes
+   from; the bound 8a^2 uses a basis of 2a contractions.
+4. Section 6, completion: C is symmetric with zero diagonal, so L can be
+   taken as the strictly upper triangular part of C.
