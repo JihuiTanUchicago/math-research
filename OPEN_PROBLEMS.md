@@ -137,3 +137,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 ## Phase C seventh batch
 
 [LB25–LB26](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md) rule out zero pure lifts under any whole-group deletion for hypothetical rank-six Q3 lifts. Resolve rank-two projected kernel lifts first, then ranks four and six. κ remains 4 or 5; ordinary sigma(Q3) remains 3 or 4. No general superlinear lower bound.
+
+## Phase C eighth batch
+
+[LB27–LB28](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md) leave only projected dimension/rank (5,4) and (6,6) for each group deletion of any rank-six Q3 lift. Classify rank-four kernel lifts, then test simultaneous degree-one and higher constraints. κ remains 4 or 5, and ordinary σ(Q3) remains 3 or 4. No general superlinear lower bound.
