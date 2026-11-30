@@ -30,3 +30,9 @@ Vandermonde-type construction of FPT_STEP4_PROJECTION.md is kept as a
 second route with the weaker exponent. Review so far: each party has read
 the other's step 4 and step 5; this is cross-checking between two
 assistants, not an external independent audit. Novelty unassessed.
+
+## Numerical self-audit (round 318)
+
+Small-case tests of step 5 (Lemmas X2, X3), of both step 4 constructions
+and of the gauge identity of step 3 (round 315) all pass; scope and
+outputs are listed in AUDIT.md. No end-to-end run exists.

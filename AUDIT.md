@@ -233,3 +233,23 @@ argument by another; external review and novelty verification are NOT
 done, and the status stays PENDING AUDIT. The note's mention of an
 NP-completeness proof ("HARD02") refers to material absent from the
 archive and is not covered.
+
+## R008, round 318 (numerical self-audit of steps 4 and 5)
+
+Scripts `experiments/a-strength/r318a.py`, `r318b.py` with outputs.
+Scope and outcome:
+
+- Step 5: on 200 planted instances (\(\dim X=7\), three outside
+  variables, four factors, rank-2 errors) the extension identity of
+  Lemma X2 and the \((4,0)\) identity hold in all cases; whenever the
+  linear systems have a unique solution (131 cases) it is the planted one;
+  no unique-but-wrong solution occurred.
+- Step 4, Vandermonde-type family: the lowest-exponent claim holds; for
+  \(n=6\), \(N=2\) over \(\mathbb F_{4096}\) the number of bad parameters
+  is 10 to 14 per random target, far below the bound 3552.
+- Step 4, alternative: the identity
+  \(\theta(\Lambda^3\pi_a(T))=P_T(a)\) holds in 120 of 120 random cases.
+
+Not tested: steps 1 to 3 end to end, the recursion, any instance at the
+parameter sizes of the theorem. Numerical agreement on small cases is
+evidence against algebra slips, not a proof review.

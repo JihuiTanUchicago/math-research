@@ -159,3 +159,8 @@
   ([proofs/FPT_STEP4_ALTERNATIVE.md](proofs/FPT_STEP4_ALTERNATIVE.md));
   R008 running time \(2^{O(t^4)}\operatorname{poly}(n)\) follows. Earlier
   construction kept.
+
+## Round 318 — 2026-11-30
+
+- Numerical self-audit of R008 steps 4 and 5 (`r318a.py`, `r318b.py`): all
+  tests pass; recorded with scope in the audit record.

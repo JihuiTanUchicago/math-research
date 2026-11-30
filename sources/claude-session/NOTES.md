@@ -4326,3 +4326,11 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   multisets); theta: Lambda^3_F2 K^3 -> Lambda^3_K K^3 gives P_T(a) != 0 => Lambda^3 pi_a (T) != 0; recursion halves above 256 (D+1);
   family size 2^{sum n_j} = 2^{O(D + log n)}. D = 48 t^2. All points check. Its step 5 equals my X1 to X3.
 - Repo: sources/chatgpt-r008-step4-alternative.md, proofs/FPT_STEP4_ALTERNATIVE.md. 'HARD02' NP-completeness proof: not in the repo.
+
+## 6lf (round 318) numerical self-audit of R008 steps 4 and 5: all tests pass
+- r318a.py (step 5): 200 planted instances (dim X = 7, dim O = 3, m = 4, rank-2 errors): Lemma X2 identity 200/200; (4,0)
+  identity 200/200; linear systems: unique in 131 (always the true solution), not unique in 69 (planted solution not minimal or
+  projection not good: allowed), unique-but-wrong: 0.
+- r318b.py (step 4, P3): lowest-exponent structure confirmed for r = 1, 2, 3; n = 6, N = 2, K = GF(4096): bad alpha per random
+  W_3: 10 (once 14) of 4096, bound Delta = 3552; support vectors: 1 to 5 bad alpha.
+- r318b.py (alternative step 4): theta(Lambda^3_F2 pi_a (T)) = P_T(a) in 120/120 random cases; implication never violated.
