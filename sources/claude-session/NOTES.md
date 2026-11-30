@@ -4187,3 +4187,21 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   60 s): 1 UNSAT, 4 UNKNOWN. The own solver does not decide instances with a formless pair.
 - State of t = 5 on 6-dim killers: radical 4 dead (R026); radical 2 dead without a cover side (R027), open with one
   (2,337 + up to 16,603 first-order survivors on 5 rep pairs); radical 0 untouched.
+
+## 6kr (round 304) t = 5, 6-dim killers, RADICAL 0: no linear first-order obstruction found; explicit first-order solutions with a cover side
+- First order: P(B) = R_1 R_2 + R_3 R_4 modulo (K), B nondegenerate 6 x 6, R_i free.
+- Hand: (a) Lemma ANN has no linear analogue for two products (R_1 P = R_1 R_3 R_4; only R_1 R_3 P = 0, quartic in the unknowns).
+  (b) The repo's R001 applies (second contractions of P lie in <R_1..R_4> + rank <= 8) but with 14 free variables rank <= 8 is
+  a weak, non-linear condition. (c) With R_i in span(C) the identity forces rank B <= 4 (the 15 products are independent),
+  so some R_i must leave span(C).
+- Construction (hand, verified by r304.py): if side 1 is a vertex cover there are rho, alpha, alpha' (a basis of the dual of K1)
+  and a quadric r_1 with C(alpha) C(alpha') = r_1 C(rho) (the FO2 property of round 245; r304.py: 12 triples for the cover rep,
+  NONE for the 4 other reps). Then B = alpha ^ alpha' + rho ^ e_1 + e_2 ^ e_3 (rank 6) and
+  R_1 = r_1 + e_1, R_2 = C(rho), R_3 = e_2, R_4 = e_3 satisfy P(B) = R_1 R_2 + R_3 R_4 exactly, for EVERY killer on side 2
+  (checked for the 5 reps). So radical 0 passes first order on all 275 pairs with a cover side.
+- Non-cover pairs: no solution of this family (no divisibility C(alpha) C(alpha') in ideal(C(rho))); the general case with R_i
+  outside span(C) on both sides or with (1,1) parts is OPEN. No obstruction proved.
+- Plan for second order (not run): given a first-order solution (B, R_i^(0)), the K-degree-1 equation is
+  sum_k D_k Q_k^(1) + sum_i (R_i^(0) R_i'^(1) + R_i^(1) R_i'^(0)) = 0 with (L)_2 as in Lemma 3.4: LINEAR in the unknowns
+  (s symmetric, R_i^(1)) once R_i^(0) are fixed; the first-order solution set is not linear, so one needs its parametrization
+  (for the family above: r_1 modulo Ann(C(rho)), and the choices of e's).

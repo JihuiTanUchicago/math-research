@@ -55,3 +55,11 @@
   (NOTES §6kq; `r303.py`, `r303_factor_*.json` list the certified ones
   without the undecided cases).
 - Recorded F009.
+
+## Round 304 — 2026-11-30
+
+- No new registry entry. Radical 0 at 5 products on 6-dimensional killers:
+  no linear first-order obstruction found; explicit first-order solutions
+  exist for every pair with a vertex cover side (`r304.py`, NOTES §6kr).
+  The case of two non-cover killers is open. R001 is noted as the only
+  available general tool (contractions), too weak here.

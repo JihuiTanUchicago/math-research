@@ -26,6 +26,10 @@
   Remaining 5-product cases on 6-dimensional killers after R026, R027:
   radical 0 (two formless products) for all pairs, radical 2 with a vertex
   cover side. Then killers of dimension 7 to 10.
+  Sub-question: for two non-cover killers, does
+  \(P(B)=R_1R_2+R_3R_4\) have a solution with \(B\) nondegenerate
+  (NOTES §6kr)? A negative answer would force a vertex cover side in
+  every 5-product decomposition on a 6-dimensional killer.
 - Additivity: is \(s(T_1\oplus T_2)=s(T_1)+s(T_2)\) on disjoint variables?
   CONJECTURE, no proof. Known instances: R024.
 - ADD-K2: is \(s(T+xuv)=s(T)+1\) for every cubic \(T\)? Known for \(C_5\)
