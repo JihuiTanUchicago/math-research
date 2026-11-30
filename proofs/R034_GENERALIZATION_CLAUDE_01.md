@@ -1393,3 +1393,28 @@ lower it.
 
 **LB34 minus two (\(\lambda=2\)).** `r393.py` on the R050 decomposition at
 \(p=7\) with \(r=2\) (total 23), unrestricted: no result within this round (the run had not finished when the round was committed); the earlier unrestricted run on LB34's input was UNKNOWN after 534 s.
+
+## 38. Table of best explicit bounds, p <= 67 (round 384)
+
+lambda = 3 values for p = 47..67 are new full decompositions from r373.py (hub-and-spokes, exact packing, rank-factorized corrections), each verified by r372.py (witnesses witness_r373_lam3_p{47,53,59,61,67}.json, log r373_lam3_p47_67.txt). All other entries as in sections 30 to 35.
+
+| p | lambda=2 (R050) | lambda=3 best explicit | lambda=3 R051 formula | (p^2+1)/2 |
+|---|---|---|---|---|
+| 7 | 24 | 24 | 33 | 25 |
+| 11 | 48 | 56 | 64 | 61 |
+| 13 | 70 | 76 | 100 | 85 |
+| 17 | 108 | 120 | 149 | 145 |
+| 19 | 140 | 151 | 203 | 181 |
+| 23 | 192 | 228 | 270 | 265 |
+| 29 | 300 | 347 | 427 | 421 |
+| 31 | 352 | 369 | 428 | 481 |
+| 37 | 494 | 519 | 621 | 685 |
+| 41 | 588 | 658 | 730 | 841 |
+| 43 | 660 | 691 | 850 | 925 |
+| 47 | 768 | 850 | 977 | 1105 |
+| 53 | 972 | 1065 | 1260 | 1405 |
+| 59 | 1200 | 1253 | 1579 | 1741 |
+| 61 | 1302 | 1350 | 1574 | 1861 |
+| 67 | 1564 | 1597 | 1929 | 2245 |
+
+**LB34 minus two (lambda = 2), p = 13 on the R050 input, r = 4:** rows {0,1,9,10,11,12} UNSAT (23 s); rows {0,1,2,3,9,10,11,12} UNSAT (26 s); rows {0..5, 9..12} and all rows except 6: UNKNOWN (272 s). So a second saving, if it exists at p = 13, must use the middle rows 6, 7, 8 together with others; no local trick at the second chain end.

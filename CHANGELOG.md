@@ -593,3 +593,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Direct p7 search: affine parity words
 
 [Computational checkpoint](experiments/exterior-lb/r034_generalization/decision_p7/README.md). The lambda-three action has 42 coordinate maps and 6,394,144 complete parity-word orbits. The relabelled LB39 control passed independent expansion and rank verification. All-threes unrestricted leaves at rho 8 through 14 and rho-ten and rho-eleven zero prefixes timed out. No certified global exclusion or nonharmonic witness. Verified disjoint frontier coverage at each rank, with 26 pending leaves. Continue via resume.py.
+
+## Round 384 — 2026-11-30
+
+- Verified lambda = 3 decompositions for p = 47, 53, 59, 61, 67 (850, 1065, 1253, 1350, 1597); table of best explicit bounds (section 38). LB34 minus two: local row sets at the second chain end UNSAT at p = 13.
