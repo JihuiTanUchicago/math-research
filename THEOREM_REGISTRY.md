@@ -284,3 +284,7 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R046 | \(\sigma(Q_{11}^{(\lambda=3)})\le56\) (previous record 57, R042). | Kernel optimization of the linear parts of the R042 decomposition (r392.py); witness `experiments/a-strength/witness_r392_lam3_p11_56.json`, full expansion equals \(Q_{11}^{(3)}\) (r372.py). proofs/R034_GENERALIZATION_CLAUDE_01.md section 29. | PENDING AUDIT |
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R047 | \(\sigma(Q_7^{(\lambda=2)})\le24\), \(\sigma(Q_7^{(\lambda=3)})\le24\), \(\sigma(Q_{13}^{(\lambda=2)})\le70\) (previous 25, 25, 71). Within LB34's pure parts 12 (p=5) and 48 (p=11) are optimal; within the R043 pure parts 24 is optimal at p=7, lambda=3. | Exact SAT for the minimal correction rank over kernel choices (r393.py); witnesses `experiments/a-strength/witness_r393_*.json`, full expansions equal \(Q_p\) (r372.py). proofs/R034_GENERALIZATION_CLAUDE_01.md section 30. | PENDING AUDIT |

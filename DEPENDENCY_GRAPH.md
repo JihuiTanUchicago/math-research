@@ -199,3 +199,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R045 (round 375): finite verified identity (witness); construction uses LB34's pure parts and the R035 kernel freedom.
 
 - R046 (round 376): finite verified identity (witness); construction from R042 plus kernel optimization.
+
+- R047 (round 377): finite verified identities (witnesses); optimality statements are SAT/UNSAT results of r393.py for fixed pure parts.

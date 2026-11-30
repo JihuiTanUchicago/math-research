@@ -4559,3 +4559,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nk (round 375, new working mode: longer rounds, two tracks) r390: LB34 corrections = residual rank. r391 kernel local search: p=5 -> 12, p=11 -> 48 (R045, verified witness), p=7,13,17,23 no gain. Tile search N=71 (RC2) stalled 42 min, killed. r386/section 25 duplicates owner's LB38 for lambda=3.
 
 ## 6nl (round 376) r392 (r391 from json): lambda=3 p=11 57->56 (R046); p=7,13,17 no gain. lambda=2 p=13,17 long multi-row: no gain. p=11 saving removes chain end (0,1); restricted-row searches fail.
+
+## 6nm (round 377) r393 exact correction-rank SAT: lambda2 p7 24 SAT 2s (r=2 UNKNOWN), p11 48 SAT / 47 UNSAT, p13 70 SAT 196s, p5 12 SAT/11 UNSAT; lambda3 p7 24 SAT / 23 UNSAT, p11 55 UNKNOWN. R047. Pattern: LB34 - 1 at p = 7, 11, 13.

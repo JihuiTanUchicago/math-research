@@ -1051,3 +1051,43 @@ changing only rows \(\{0,1\}\), \(\{0,1,2\}\), \(\{9,10\}\),
 \(\{0,9,10\}\), \(\{0,1,9,10\}\), \(\{0,1,2,9,10\}\) (60 s each) did not
 reach rank 4, so the mechanism is not a local modification of one end.
 No general construction yet.
+
+## 30. Exact minimal correction rank by SAT: new records at p = 7 and 13 (round 377, R047)
+
+**Encoding** (`experiments/a-strength/r393.py`). Fixed pure parts of the
+base orbit products (from a witness file). Unknowns: kernel coordinates
+\(c_a\in\mathbb F_2^{\dim K}\) for every row \(a\) (linear parts
+\(=\) base \(+\sum_tc_{a,t}\kappa_t\), XOR definitions), and \(r\)
+correction products \(\xi_k\in\Lambda^2X\), \(E_k\) an invariant pure
+quadric (one bit per orbit class of pure pairs). Constraint for every
+pair \(a<a'\) and every class \(C\):
+\(N_{aa'}[C]=\sum_k\xi_k[aa']E_k[C]\), where
+\(N_{aa'}[C]=\sum_i\sum_{(s,t)\in C}(\ell_{i,a}[s]m_{i,a'}[t]+\ell_{i,a'}[s]m_{i,a}[t])\)
+(Tseitin ANDs, native XOR, CryptoMiniSat). Since the \(N_{aa'}\) are
+invariant, the rank over invariant classes equals the flattening rank.
+SAT means: a full decomposition with \(kp+r\) products exists with
+these pure parts; UNSAT means none exists with these pure parts.
+
+| \(\lambda\) | \(p\) | start | \(r\) | result | total | previous record |
+|---|---|---|---|---|---|---|
+| 2 | 5 | LB34 | 2 / 1 | SAT / **UNSAT** | 12 | 12 (owner) |
+| 2 | **7** | LB34 | 3 | **SAT** (2 s) | **24** | 25 |
+| 2 | 7 | LB34 | 2 | UNKNOWN (534 s) | (23) | |
+| 2 | 11 | LB34 | 4 / 3 | SAT (10 s) / **UNSAT** (262 s) | 48 | 48 (R045) |
+| 2 | **13** | LB34 | 5 | **SAT** (196 s) | **70** | 71 |
+| 3 | **7** | R042/R043 (witness2) | 3 | **SAT** (1 s) | **24** | 25 |
+| 3 | 7 | same | 2 | **UNSAT** (298 s) | (23) | |
+| 3 | 11 | R046 witness | 11 | UNKNOWN (523 s) | (55) | 56 |
+
+**R047.** \(\sigma(Q_7^{(2)})\le24\), \(\sigma(Q_7^{(3)})\le24\),
+\(\sigma(Q_{13}^{(2)})\le70\). Witnesses `witness_r393_lam2_p7_24.json`,
+`witness_r393_lam3_p7_24.json`, `witness_r393_lam2_p13_70.json`; each
+full expansion equals \(Q_p\) (independent `r372.py`).
+
+**Optimality inside the class.** With LB34's pure parts, 12 is optimal
+at \(p=5\) and 48 at \(p=11\) (UNSAT one below); with the R043 pure
+parts at \(p=7\), \(\lambda=3\), 24 is optimal. The local search of
+sections 28, 29 missed the \(p=7\) and \(p=13\) solutions entirely, so
+those negative results meant little. Every tested prime
+\(p\in\{7,11,13\}\) now has LB34 minus one for \(\lambda=2\), which
+suggests a general saving of one correction; not yet proved.

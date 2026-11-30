@@ -1,0 +1,9 @@
+file lb34_p7.json p 7 lambda 2 orbit bases 3 kernel dim 37 rank <= 3 vars 9037 equations 630 -> SAT 2s | total would be 24
+file lb34_p11.json p 11 lambda 2 orbit bases 4 kernel dim 37 rank <= 4 vars 50133 equations 2640 -> SAT 10s | total would be 48
+file lb34_p11.json p 11 lambda 2 orbit bases 4 kernel dim 37 rank <= 3 vars 47390 equations 2640 -> UNSAT 262s | total would be 47
+file lb34_p7.json p 7 lambda 2 orbit bases 3 kernel dim 37 rank <= 2 vars 8356 equations 630 -> UNKNOWN 534s | total would be 23
+file witness2_lam3_p7.json p 7 lambda 3 orbit bases 3 kernel dim 26 rank <= 2 vars 6823 equations 630 -> UNSAT 298s | total would be 23
+file lb34_p13.json p 13 lambda 2 orbit bases 5 kernel dim 83 rank <= 5 vars 131976 equations 4446 -> SAT 196s | total would be 70
+witness written w393_lam2_p13_70.json products 70
+file w392_lam3_p11.json p 11 lambda 3 orbit bases 4 kernel dim 36 rank <= 11 vars 53483 equations 2640 -> UNKNOWN 523s | total would be 55
+p5 lambda2: rank<=2 SAT 0s, rank<=1 UNSAT 0s; p7 lambda3 rank<=3 SAT 1s

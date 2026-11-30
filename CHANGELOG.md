@@ -557,3 +557,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 376 — 2026-11-30
 
 - R046: sigma(Q_11) <= 56 for lambda = 3 (was 57) by kernel optimization (r392.py). lambda = 2: longer multi-row searches at p = 13, 17 give no gain; analysis of the p = 11 saving (end of LB34's correction chain removed).
+
+## Round 377 — 2026-11-30
+
+- R047: exact SAT for the correction rank (r393.py): sigma(Q_7) <= 24 for lambda = 2 and 3, sigma(Q_13) <= 70 for lambda = 2; within fixed pure parts 12 (p=5) and 48 (p=11) are optimal (UNSAT one below), 24 optimal for lambda = 3 at p = 7.
