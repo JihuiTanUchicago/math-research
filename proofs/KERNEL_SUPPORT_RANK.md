@@ -65,3 +65,21 @@ their span of rank at most 4 (value 4 attained); 85,125 sampled pairs for
 of any case small enough to enumerate.
 
 Review status: written and checked by its author only.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+Added by the audit session, see
+[audits/AUDIT_KERNEL_SUPPORT_RANK.md](../audits/AUDIT_KERNEL_SUPPORT_RANK.md).
+No statement or proof step was changed. Two remarks.
+
+1. The first paragraph says the result is conditional on (T). By the
+   field-hypothesis update in LOW_RANK_REPRESENTATIVE.md the remaining
+   dependency is the published theorem of Quinlan (2011), used as a cited
+   result. Moreover, by remark 3 of the auditor revision of that file, R002
+   with \(d=2s\le9\) needs (T) only for matrix sizes at most 4, which is
+   machine-verified over \(\mathbb F_2\). So the bound \(4s\,q(2s)\) holds
+   with no cited theorem for \(s\le4\).
+2. The pairing is well defined on \(\Lambda^2V^*\) because
+   \(\iota_x\iota_xA=0\) (apply the definition twice: each monomial
+   contributes \(2x(z_i)x(z_j)=0\)); the proof uses this silently when it
+   writes \(\langle x_k\wedge y_k,A_i\rangle=A_i(x_k,y_k)\).
