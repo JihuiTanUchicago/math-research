@@ -1,0 +1,13 @@
+local pairs 5 2 left states 32 right states tested 120 found True
+verified 5 2 [(10, 0, 5, 2, 8), (12, 1, 6, 3, 9), (14, 2, 7, 4, 5), (11, 3, 8, 0, 6), (13, 4, 9, 1, 7)]
+local pairs 5 3 left states 28 right states tested 56 found True
+verified 5 3 [(5, 0, 10, 4, 13), (6, 1, 13, 0, 11), (7, 2, 11, 1, 14), (8, 3, 14, 2, 12), (9, 4, 12, 3, 10)]
+local pairs 7 2 left states 168 right states tested 624 found True
+verified 7 2 [(14, 0, 7, 3, 11), (16, 1, 8, 4, 12), (18, 2, 9, 5, 13), (20, 3, 10, 6, 7), (15, 4, 11, 0, 8), (17, 5, 12, 1, 9), (19, 6, 13, 2, 10)]
+local pairs 7 3 left states 144 right states tested 576 found False
+local pairs 11 2 left states 4608 right states tested 17088 found True
+verified 11 2 [(22, 0, 11, 5, 17), (24, 1, 12, 6, 18), (26, 2, 13, 7, 19), (28, 3, 14, 8, 20), (30, 4, 15, 9, 21), (32, 5, 16, 10, 11), (23, 6, 17, 0, 12), (25, 7, 18, 1, 13), (27, 8, 19, 2, 14), (29, 9, 20, 3, 15), (31, 10, 21, 4, 16)]
+local pairs 11 3 left states 3008 right states tested 11584 found False
+local pairs 13 2 left states 24128 right states tested 89472 found True
+verified 13 2 [(26, 0, 13, 6, 20), (28, 1, 14, 7, 21), (30, 2, 15, 8, 22), (32, 3, 16, 9, 23), (34, 4, 17, 10, 24), (36, 5, 18, 11, 25), (38, 6, 19, 12, 13), (27, 7, 20, 0, 14), (29, 8, 21, 1, 15), (31, 9, 22, 2, 16), (33, 10, 23, 3, 17), (35, 11, 24, 4, 18), (37, 12, 25, 5, 19)]
+local pairs 13 3 left states 15744 right states tested 60800 found False
