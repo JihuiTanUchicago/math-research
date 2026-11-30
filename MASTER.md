@@ -140,3 +140,7 @@ The user's latest instructions supersede historical algorithm-side directions ab
 ## Phase C seventh batch
 
 [Global cubic-cover obstruction](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md): exact finite proof that the three cubic slices require a common quadratic space of dimension at least four, with verified upper bound five. Thus any hypothetical rank-six Q3 lift must have nonzero pure lift after each whole-group deletion; possible projected dimension/rank pairs are (4,2),(4,4),(5,4),(6,6). Rank-two pure factors share a linear support of dimension at most four. Next prioritize classifying these graded cases. Ordinary sigma(Q3) remains 3 or 4. No asymptotic breakthrough, no unrelated optimization.
+
+## Phase C eighth batch
+
+[LB27–LB28](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md) exclude both (4,4) analytically and (4,2) by complete finite enumeration. Every whole-group deletion of a hypothetical rank-six Q3 lift must have ρ≥5, pure rank 4 or 6. No common zero-product pure pair survives all seven slice constraints. Remaining classes (5,4),(6,6) are open; ordinary σ(Q3) remains 3 or 4. Prioritize rank-four projected kernel lift structure; no asymptotic claim or unrelated optimization.
