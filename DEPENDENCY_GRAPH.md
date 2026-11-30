@@ -139,3 +139,9 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 
 - LB17: LB15, linear quotient and exact affine block projection enumeration. No nonlinear exclusion for the ten exceptional directions.
 - LB18: R034's verified witness, exact support annihilator computation, rank-two perturbation lemma. Does not prove global minimality.
+
+## Phase C fifth batch
+
+- LB19: R034 witness, exact finite linear intersection certificates.
+- LB20: LB19, R010, LB09/LB10, exact higher multiplication kernel, divided-square recovery.
+- LB21: LB19/LB20, symplectic completion, R010 and exact relative product tests. Excludes three-or-more-dimensional support intersection for a rank-six lift, not all rank-six lifts.

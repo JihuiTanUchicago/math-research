@@ -1,0 +1,20 @@
+Actual local runs, module imports renamed to fit repository layout. Each standalone run repeated the local module checks.
+mu U rank 28 kernel 0
+intersection histogram Counter({7: 255}) full annihilator dimension histogram Counter({1: 254, 5: 1}) exceptions []
+U fiber ranks Counter({8: 1})
+two-dimensional subspaces 10795 intersection histogram Counter({13: 10795}) exceptions [] seconds 3.282784459999675
+three-dimensional subspaces 97155 hist Counter({18: 97155}) Q in ideal count 0 examples [] exceptions [] seconds 41.633342188000825
+mu degree 3 rank 56 kernel dim 0
+mu degree 4 rank 69 kernel dim 1
+nonzero kernel four-vector support ranks Counter({8: 1})
+mu degree 5 rank 28 kernel dim 28
+mu degree 6 rank 0 kernel dim 28
+triple multiplication rank 28
+triple count 97155 QABC zero 13 seconds 0.633006475000002
+strong ideal candidates (J,radical line) 43 examples [(1, 2, 252, 2), (1, 2, 252, 252), (1, 2, 252, 253), (1, 2, 252, 254), (1, 2, 252, 255), (3, 96, 156, 96), (3, 96, 156, 255), (3, 97, 157, 97), (3, 97, 157, 157), (3, 97, 157, 98), (3, 97, 157, 255), (4, 8, 240, 240), (4, 8, 240, 244), (4, 8, 240, 248), (4, 9, 83, 87)] distinct J 13 seconds 0.7996034509997116
+relative annihilator dimensions [(1, 42), (4, 1)] seconds 0.16782241500004602
+relative one-product decisions Counter({'NO': 43}) witnesses [] seconds 0.17514184099854901
+plain-bipartite terms 9 allowed 36 t 3 unknown seconds 25.01
+fourier-full terms 25 allowed 66 t 3 unknown seconds 25.01
+slice-full terms 9 allowed 66 t 3 unknown seconds 25.04
+No global exclusion. Full interval [3,4] remains unchanged.

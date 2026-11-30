@@ -312,3 +312,8 @@
 
 - Cross-check of EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md (partial for LB13).
 - Searches for \(Q_5\) decompositions (unrestricted t = 12, three-pairing (4,4,4), orbit ansatz r333.py): all UNKNOWN; recorded in experiments/a-strength/r333_results.txt.
+
+## Exterior lower bounds: Phase C fifth batch
+
+- Added [LB19–LB21](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md): exact line/plane/triple multiplication intersections for R034 support, higher multiplication kernel, and exclusion of every rank-six lift sharing at least three support dimensions with R034.
+- Archived exact finite computations and 43 complete relative one-product decisions, plus three new t=3 UNKNOWN solver runs. All original proof and experiment records retained, including concurrent round 333.

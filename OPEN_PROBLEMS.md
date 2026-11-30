@@ -125,3 +125,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 ## Phase C fourth batch priority
 
 [LB17–LB18](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md): exact k=1 projected-fiber classification for selected cross block at p=3; with P={2,4}, only nine monomials and all-ones remain [4,5]. Other placements have larger projected-rank loss, not necessarily actual rank loss. Ordinary Q3∈[3,4] by R034; exact t=3 decision is highest priority. Investigate structure of the non-multihomogeneous four-product witness and actual simultaneous constraints, not dimension-percentage metrics. No general superlinear result.
+
+## Phase C fifth batch
+
+[LB19–LB21](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md) exclude rank-six Q3 lifts sharing at least three dimensions with the R034 support; any successful rank reduction from that lift needs a kernel correction of rank at least ten. The cases with support intersection 0,1,2 remain open, as does a general O(p) construction. Avoid repeating low-rank local walks or treating dimension of an allowed factor space as evidence of global progress. Three new solver variants returned UNKNOWN; ordinary Q3∈[3,4].

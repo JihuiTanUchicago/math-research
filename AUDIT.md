@@ -381,3 +381,7 @@ LB12 and LB14 (first inequality) checked, no gap; LB13 and the
 Fourier-charge inequality read but not re-derived line by line. With
 R034: for p = 3 no minimum lift of \(Q_3\) is supported in the canonical
 space \(S\) (lifts in \(S\) need five products, four suffice).
+
+## Phase C fifth batch
+
+[Proof and finite certificates](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md) and experiments/exterior-lb/phase_c5_*. Actual exhaustive elimination on 255 lines, 10795 planes, 97155 triples; exact higher multiplication ranks; all 97155 triple-product tests, 13 survivors, 43 degree-eight ideal survivors, then all 43 relative one-product cases excluded by complete enumeration. Three new solver variants UNKNOWN. Reproduction scripts have adjusted imports to match repository layout. No global exclusion, and prior exceptional LB17 cases remain open. Concurrent round 333 audit and failed searches preserved.
