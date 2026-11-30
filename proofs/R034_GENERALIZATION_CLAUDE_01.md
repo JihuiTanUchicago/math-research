@@ -604,3 +604,43 @@ rows** (conjecture; no proof). If true, every construction of this type
 (orbits of the translation fixing \(x\), factors linear in \(x\) plus
 pure) is limited to \(p^2/3+O(p)\), which LB34 (\(\lambda=2\)) attains and
 R044 approaches for \(\lambda=3\) (\(23/68\)).
+
+## 16. A two-product gadget with joint cancellation: six rows, ratio exactly 3, for \(\lambda=3\) (round 363)
+
+No proof of the three-rows conjecture was found this round (a parameter
+count gives about 2 rows per product in general position; the known
+gadgets beat it). Instead the search with JOINT vanishing of the pure
+part (`experiments/a-strength/r378.py`: two products with
+\(\operatorname{Tr}(P_1P_1')=\operatorname{Tr}(P_2P_2')\ne0\); \(p=7\),
+250 000 samples, 1.58 million combinations for each \(\lambda\)) gave:
+maximum 6 rows with 2 products for \(\lambda=2\) and \(\lambda=3\)
+(histograms in `r378_results.txt`), never 7. So the conjecture
+(\(\le3k\) rows) survives also for joint cancellation, and for
+\(\lambda=3\) there is a standalone two-product gadget with ratio exactly
+3 (the hub-and-spokes ratio is \((2+3m)/(1+m)<3\)).
+
+**The gadget** (`r379.py`; normal form \(a=b=0\), \(f=1\)):
+\[
+P_1=z_0w_0,\quad P_1'=y_cw_{-\lambda}+z_0w_e,\qquad
+P_2=z_1w_0,\quad P_2'=y_gw_0+y_{c+1}w_\lambda ,
+\]
+with \(\operatorname{Tr}(P_1P_1'+P_2P_2')=0\) because \(g\) maps
+\(z_0w_0\,y_cw_{-\lambda}\) to \(z_1w_\lambda\,y_{c+1}w_0\). For
+\(\lambda=3\), enumeration of \((c,e,g)\) at \(p=7,11,13\) gives exactly
+the solutions \(c=\tfrac12\), \(g=-1\), \(e=\tfrac{17}4\) (plus one more
+at \(p=13\)), covering the six rows
+\[
+R=\{0,\ 3,\ \tfrac32,\ -\tfrac32,\ -\tfrac92,\ -\tfrac{17}8\}
+\]
+(the rows of the six pure monomials), verified by exact expansion
+(`r364.run`) at \(p=7,11,13\). In this normal form there is no six-row
+solution for \(\lambda=2\) (\(p=11,13\)) or \(\lambda=4\) (\(p=11\)).
+
+**Not done yet:** closed form of the factors and a hand proof for all
+\(p\); a tiling of the rows by affine images \(tR+s\) (scalings
+\(a\mapsto ta\) and translations are symmetries, so every affine image
+of \(R\) is the row set of a gadget), which would give
+\(\sigma(Q_p^{(\lambda=3)})\le p^2/3+O(p)\). The set \(8R=\{0,24,12,-12,-36,-17\}\)
+has five elements in one class modulo 12, so lattice tilings need a
+period \(N=6k\) with \(k\nmid2tj\) (\(j\le5\)); no tile for \(N\le36\),
+\(N=42\) not finished (`r380.py`).

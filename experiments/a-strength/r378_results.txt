@@ -1,0 +1,2 @@
+lambda 2 p 7 trials 250000 pool 7318 A (two valid pairs) histogram {} superadditive cases 0 | B (joint, equal nonzero traces) combos 1578684 histogram {0: 153, 1: 98411, 2: 555095, 3: 665847, 4: 249853, 5: 9304, 6: 21}
+lambda 3 p 7 trials 250000 pool 7324 A (two valid pairs) histogram {} superadditive cases 0 | B (joint, equal nonzero traces) combos 1578763 histogram {0: 146, 1: 95907, 2: 544530, 3: 686445, 4: 244669, 5: 7052, 6: 14}

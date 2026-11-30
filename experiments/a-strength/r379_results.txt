@@ -1,0 +1,7 @@
+p 7 lambda 3 histogram {2: 94, 3: 121, 4: 71, 5: 7, 6: 1} six-row solutions 1
+  c,e,g = (4, 6, 6) rows [0, 2, 3, 4, 5, 6] verified True
+p 11 lambda 3 histogram {2: 568, 3: 487, 4: 141, 5: 13, 6: 1} six-row solutions 1
+  c,e,g = (6, 7, 10) rows [0, 1, 2, 3, 4, 7] verified True
+p 13 lambda 3 histogram {2: 1058, 3: 796, 4: 150, 5: 22, 6: 2} six-row solutions 2
+  c,e,g = (7, 1, 4) rows [0, 1, 2, 5, 6, 8] verified True
+  c,e,g = (7, 1, 12) rows [0, 2, 3, 5, 6, 8] verified True

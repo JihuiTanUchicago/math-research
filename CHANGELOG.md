@@ -476,3 +476,7 @@
 ## Round 362 — 2026-11-30
 
 - Proposition rows \(\le\) pure monomials; exhaustive search for four-row spokes at p = 11 (none); three-rows conjecture recorded in OPEN_PROBLEMS.md.
+
+## Round 363 — 2026-11-30
+
+- No proof of the three-rows conjecture. New: joint-cancellation two-product gadget covering six rows for \(\lambda=3\) (ratio exactly 3; verified at p = 7, 11, 13; closed form and tiling pending); r378.py to r380.py.
