@@ -97,3 +97,7 @@
 - Independent alternative NP-hardness proof: RECOVERED in [HARD02_CLIQUE_HARDNESS](proofs/HARD02_CLIQUE_HARDNESS.md).
 - R002 external theorem's field hypothesis: published abstract of Quinlan (2011) explicitly covers arbitrary fields. No unresolved field-size restriction on this cited dependency.
 - Do not continue redundant hardness parameter optimization or search for a new NP-hardness route unless a concrete flaw is found. Retain existing failed approaches as historical evidence. Prioritize independent audit, originality review and algorithm-side work. The earlier P0 hardness source-recovery entries now refer to the historical state; exact verbatim historical sources are still not claimed recovered.
+
+## Active explicit exterior lower-bound problem
+
+The current research objective is a polynomial-time explicit quartic family over F_2 with σ(Q_n)=ω(n). Phase A initial literature review and Phase B pilot are recorded in [EXPLICIT_LOWER_BOUNDS_PHASE_A.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md). S4 and XOR planes are excluded as superlinear targets by proved linear upper bounds. Complete two-product decisions for the n=8–10 cyclic AP candidates; seek additional explicit candidates outside LB04's low-cardinality pair-color class. Do not extrapolate finite gaps. All SAT/ALG research and hardness/FPT optimization are frozen; no deadline or ETH hypothesis.
