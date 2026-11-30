@@ -4435,3 +4435,10 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - r335b.py: owner's LB18 annihilator test and masks reproduced.
 - PLAN: grade by x-degree. Degree 0: sum F_i G_i = 0 on (y,z,w), 9 variables; degree 1 linear in A^(1), B^(1); degree 2 linear in A^(2), B^(2); degree 3: A^(2) B^(1) + A^(1) B^(2) = 0.
   Also restriction x1 = x2 = 0 gives a 3-product decomposition of x0 * T (tight case of Theorem M): T in the ideal of the six linear forms a_i, b_i.
+
+## 6lw (round 335) sigma(Q_3): still open; pycryptosat installed; key structural facts
+- CMS: t=4 SAT 0.6 s; t=2 unknown 60 s (!), t=3 unknown 280 s. Orbit ansatz k=1 unknown.
+- One-variable extension is LINEAR: Q = sum (A_i + v c_i)(B_i + v d_i) iff iota_v Q = sum c_i B_i + d_i A_i.
+- sigma(Q_3 | x2=0) <= 3 (11 variables). x-degree <= 1 relaxation SAT; <= 2 unknown.
+- Counting: generic strength ~ (n-2)(n-3)/24 = 3.75 at n = 12; caps (n-1)/3 = 3.67: n = 12, t = 3 is the first instance beyond all caps.
+- Restricted tight Theorem M case has no rigidity (dim L in {4,5,6}).

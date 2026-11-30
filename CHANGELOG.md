@@ -335,3 +335,7 @@
 ## Phase C eighth batch
 
 - Added [LB27–LB28](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md), complete slice compatibility and shared pure pair elimination; preserved runnable computation scripts and actual output. No global rank-six exclusion.
+
+## Round 335 — 2026-11-30
+
+- [proofs/Q3_STRENGTH_STATUS.md](proofs/Q3_STRENGTH_STATUS.md): status of \(\sigma(Q_3)\in\{3,4\}\): linear one-variable extension principle, \(\sigma(Q_3|_{x_2=0})\le3\), relaxation data, and why \(n=12\), \(t=3\) is the first instance beyond all known caps. Scripts r336 to r339 (CryptoMiniSat). No decision.

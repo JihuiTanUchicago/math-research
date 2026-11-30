@@ -1,0 +1,6 @@
+r336..r339 (round 335). CryptoMiniSat 5 (pycryptosat 5.18, native XOR constraints), one thread.
+r336 full problem with r335 normalization: t=4 SAT in 0.6 s (control); t=2 UNKNOWN at 60 s (known UNSAT by Theorem M: so UNSAT is out of reach for the solver even when a short mathematical proof exists); t=3 UNKNOWN at 280 s.
+r336 orbit ansatz (one product + its two translates), shifts (1,0),(0,1),(1,1),(1,2): UNKNOWN at 60 s each (CaDiCaL: UNKNOWN at 280 s each).
+r337 (10 variables, x1 = x2 = 0): 13 sampled 3-product decompositions of x0*T: dim L (span of the six linear parts) takes values 4, 5, 6; factor space dimension 6; no rigid structure.
+r338 relaxations of t=3 by x-degree: equations with at most one x variable (378 equations): SAT in 6.8 s; at most two x variables (486 equations): UNKNOWN at 110 s; multilinear part only: SAT at once.
+r339 coordinate restrictions, t=3: kill x1,x2: SAT; kill x2,y2,z2: SAT; kill x2,y2: SAT; kill x2 only (11 variables, 6 monomials): SAT in 6.5 s.
