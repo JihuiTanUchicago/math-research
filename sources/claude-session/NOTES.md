@@ -4442,3 +4442,10 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - sigma(Q_3 | x2=0) <= 3 (11 variables). x-degree <= 1 relaxation SAT; <= 2 unknown.
 - Counting: generic strength ~ (n-2)(n-3)/24 = 3.75 at n = 12; caps (n-1)/3 = 3.67: n = 12, t = 3 is the first instance beyond all caps.
 - Restricted tight Theorem M case has no rigidity (dim L in {4,5,6}).
+
+## 6lx (round 336) correction of my counting; division of work with the ChatGPT session; case (5,4) data
+- WRONG in 6lw: generic strength at n = 12 is >= 5 (lift variety dim t(2N-2t-1): 375, 492 < 495); first n beyond caps is 11.
+- User (22:04): skip the audit of C_07/C_08, do the remaining cases. User (22:07): division of work proposed by ChatGPT accepted.
+- Owner's LB25..LB28: after deleting a group, (rho, r) in {(5,4),(6,6)}. ChatGPT constraint in (5,4): P T_a = l_a P C_0, P = F_2 G_2 = F_3 G_3.
+- r340.py: pure(A_1) = 0: x-degree <= 1 SAT (92 s), full unknown (120 s).
+- PIPELINE to build (r341): pure 6-tuple -> linear degree-1 systems -> residual degree-2 bilinear system -> verdict. Test on the pure data of the 4-product witness (t = 4 version must answer YES).

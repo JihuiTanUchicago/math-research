@@ -56,3 +56,56 @@ for every 3-product decomposition of \(Q'\) the cubic \(\iota_{x_2}Q\) is
 outside \(U\cdot V'\).
 (b) Exhaustive search organised by fact 1 and the \(x\)-grading, with
 symmetry reduction; cost unknown.
+
+## Correction (round 336) of the section "Why a decision is hard"
+
+The counting paragraph above is wrong; the correction was supplied by the
+owner (from the ChatGPT session) and checked here.
+
+- The unknown count must be taken modulo the change of factor basis
+  (\(Sp(2t,2)\)): the variety of lifts of rank at most \(2t\) in
+  \(\Lambda^2E\), \(N=\dim E\), has dimension \(D_t=t(2N-2t-1)\). For
+  \(n=12\) (\(N=66\), target dimension 495): \(D_3=375\), \(D_4=492\),
+  \(D_5=605\). So even four products do not fill the space: a uniformly
+  random form in 12 variables has \(\sigma\ge5\) with probability
+  \(>3/4\), and \(\sigma\le3\) with probability \(<2^{-119}\). The
+  statement "a form in general position has strength 4 here" is false.
+- For \(n=11\): \(D_3=3(110-7)=309<330\). So forms with \(\sigma\ge4\)
+  already exist in 11 variables, while the caps give at most 3 there. The
+  first dimension beyond the caps is therefore 11, not 12. (For \(n=10\):
+  \(D_2=170<210\le D_3=249\), generic strength 3, equal to the cap.)
+- These are statements about random forms. \(Q_3\) has nine monomials and
+  a large symmetry group; no probability for \(\sigma(Q_3)=4\) follows.
+  The "assessment" paragraph above should be read as an opinion without a
+  quantified confidence.
+- Also noted: \(\sigma(Q_3|_{x_2=0})=3\) exactly (it still contains a
+  slice of strength 3), and the equivalent form can be stated without
+  factor bases: \(\sigma(Q_3)=3\) iff there is a 6-dimensional
+  \(U\subseteq\Lambda^2\mathbb F_2^{11}\) with
+  \(Q'\in\mu(\Lambda^2U)\) and \(\iota_{x_2}Q_3\in U\cdot\mathbb F_2^{11}\).
+
+## Division of work agreed in round 336 (owner's proposal)
+
+ChatGPT session: classify the pure kernel lifts of rank four and six that
+remain after LB25 to LB28 (cases \((\rho,r)=(5,4),(6,6)\)). Claude
+session: the complete decision procedure from pure data, using the linear
+extension principle. Interface:
+
+**Input:** the pure parts (pairs avoiding the deleted group) of a
+symplectic basis \(A_1,B_1,A_2,B_2,A_3,B_3\) of a hypothetical factor
+space: six quadrics on the nine remaining variables with
+\(\sum F_iG_i=0\). **Output:** whether they extend to a 3-product
+decomposition of \(Q_3\). Given the pure data, the degree-one parts solve
+three LINEAR systems \(T_a=\sum_i(a_{i,a}G_i+b_{i,a}F_i)\) (54 unknowns,
+84 equations each); their solution spaces are affine spaces over the
+linear syzygies of the pure factors; the degree-two equations are then
+bilinear in the few remaining parameters plus linear terms, and degree
+three is linear. So each pure datum is decided by linear algebra and a
+small residual search.
+
+Data of this round (`experiments/a-strength/r340.py`, CryptoMiniSat):
+with the pure part of \(A_1\) forced to zero (this covers case (5,4) for
+deletion of \(x\)), the equations of \(x\)-degree at most one are
+satisfiable (92 s); the full system is undecided at 120 s. So in case
+(5,4) too, the contradiction, if there is one, needs the degree-two
+equations.

@@ -339,3 +339,7 @@
 ## Round 335 — 2026-11-30
 
 - [proofs/Q3_STRENGTH_STATUS.md](proofs/Q3_STRENGTH_STATUS.md): status of \(\sigma(Q_3)\in\{3,4\}\): linear one-variable extension principle, \(\sigma(Q_3|_{x_2=0})\le3\), relaxation data, and why \(n=12\), \(t=3\) is the first instance beyond all known caps. Scripts r336 to r339 (CryptoMiniSat). No decision.
+
+## Round 336 — 2026-11-30
+
+- Q3_STRENGTH_STATUS.md: counting argument corrected (lift variety dimension \(t(2N-2t-1)\); first dimension beyond the caps is 11); division of work and the pure-data interface recorded; r340.py (case (5,4) relaxations).
