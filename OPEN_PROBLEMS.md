@@ -177,3 +177,5 @@ For p=7 and lambda=3, the exact strength remains 7 or 8. The fixed-lift single-r
 ## LB34 minus one for all primes (round 379)
 
 Prove \(\sigma(Q_p)\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1\) for all primes \(p\ge7\). Verified for 7 <= p <= 43 (R049); the saving uses a four-monomial change of rows 0, 1 (p = 1 mod 3) or a change of rows 0, 3, p-2 (p = 2 mod 3). Section 32 of proofs/R034_GENERALIZATION_CLAUDE_01.md.
+
+Update (round 380): LB34 minus one is proved for p = 1 mod 3 (R050); for p = 2 mod 3 a closed form is verified for 11 <= p <= 59, hand proof pending.

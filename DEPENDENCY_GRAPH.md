@@ -205,3 +205,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R048 (round 378): finite verified identities (witnesses).
 
 - R049 (round 379): finite verified identities for each listed p; extends R045, R047, R048; LB34 (owner) supplies the pure parts.
+
+- R050 (round 380): LB34 (owner) -> R050 (p = 1 mod 3 proved; p = 2 mod 3 verified up to 59).

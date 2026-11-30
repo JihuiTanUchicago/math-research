@@ -1,0 +1,17 @@
+p 7 orbit-type products 21 non-x2 residual terms 0 corrections 3 total 24 LB34 25 full expansion equals Q_p: True
+p 13 orbit-type products 65 non-x2 residual terms 0 corrections 5 total 70 LB34 71 full expansion equals Q_p: True
+p 19 orbit-type products 133 non-x2 residual terms 0 corrections 7 total 140 LB34 141 full expansion equals Q_p: True
+p 31 orbit-type products 341 non-x2 residual terms 0 corrections 11 total 352 LB34 353 full expansion equals Q_p: True
+p 37 orbit-type products 481 non-x2 residual terms 0 corrections 13 total 494 LB34 495 full expansion equals Q_p: True
+p 43 orbit-type products 645 non-x2 residual terms 0 corrections 15 total 660 LB34 661 full expansion equals Q_p: True
+p 11 (p = 2 mod 3) orbit-type products 44 non-x2 residual terms 0 corrections 4 total 48 LB34 49 full expansion equals Q_p: True
+p 17 (p = 2 mod 3) orbit-type products 102 non-x2 residual terms 0 corrections 6 total 108 LB34 109 full expansion equals Q_p: True
+p 23 (p = 2 mod 3) orbit-type products 184 non-x2 residual terms 0 corrections 8 total 192 LB34 193 full expansion equals Q_p: True
+p 29 (p = 2 mod 3) orbit-type products 290 non-x2 residual terms 0 corrections 10 total 300 LB34 301 full expansion equals Q_p: True
+p 41 (p = 2 mod 3) orbit-type products 574 non-x2 residual terms 0 corrections 14 total 588 LB34 589 full expansion equals Q_p: True
+p 47 (p = 2 mod 3) orbit-type products 752 non-x2 residual terms 0 corrections 16 total 768 LB34 769 full expansion equals Q_p: True
+p 61 orbit-type products 1281 non-x2 residual terms 0 corrections 21 total 1302 LB34 1303 full expansion equals Q_p: True
+p 67 orbit-type products 1541 non-x2 residual terms 0 corrections 23 total 1564 LB34 1565 full expansion equals Q_p: True
+p 53 (p = 2 mod 3) orbit-type products 954 non-x2 residual terms 0 corrections 18 total 972 LB34 973 full expansion equals Q_p: True
+p 59 (p = 2 mod 3) orbit-type products 1180 non-x2 residual terms 0 corrections 20 total 1200 LB34 1201 full expansion equals Q_p: True
+w393_lam3_p19_151.json p 19 lambda 3 products 151 equals Q_p: True | (p^2+1)/2 = 181

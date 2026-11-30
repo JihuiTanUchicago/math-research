@@ -1174,3 +1174,67 @@ cross term \(x_0w_d\cdot x_1y_e\) is what removes the chain end
 \((0,1)\). (At \(p=19\) the solver returned an equivalent variant.) The
 closed form of \(u,v,c,d,e\) in terms of LB34's parameters and a hand
 proof that the residual rank drops by one are the next step.
+
+## 33. LB34 minus one: closed form, proof for p = 1 mod 3 (round 380, R050)
+
+Notation of LB34 (owner's `construct.py`): \(k=\lfloor p/3\rfloor\);
+for \(r=3j\) (\(0\le j<k\)) the triple products (\(s=1\))
+\[
+A^{(r)}_b=x_ry_b+x_ry_{b+1}+y_bz_{r+1+b}+x_{r+2}w_{r+2b+2},\quad
+B^{(r)}_b=x_ry_b+x_ry_{b-1}+x_rw_{r+2b+2}+x_{r+1}w_{r+2b+1}+y_bz_{r+2+b}+z_{r+1+b}w_{r+2b+2},
+\]
+the corrections \((x_rx_{r+1})R_{01}(r)\), \((x_rx_{r+2})R_{02}(r)\),
+\((x_{r+1}x_{r+2})R_{12}\) with
+\(R_{01}(r)=\sum_by_b(w_{2b+r+1}+w_{2b+r-1})\),
+\(R_{02}(r)=\sum_by_b(w_{2b+r+2}+w_{2b+r+4})\),
+\(R_{12}=\sum_tw_tw_{t+1}\); for \(p\equiv1\) the monomial row
+\(x_{3k}y_b\cdot z_{3k+b}w_{3k+2b}\); for \(p\equiv2\) a two-row triple at
+\(r=3k\). Since \(R_{02}(r)=R_{01}(r+3)\) and \(R_{12}\) does not depend
+on \(r\), merging identical quadrics gives \(k+2\) corrections, a chain
+whose end \((x_0x_1)R_{01}(0)\) stands alone (\(R_{01}(0)=R_{02}(r')\)
+would need \(r'\equiv-3\), which is not a triple start).
+
+**Theorem (R050, \(p\equiv1\pmod3\), \(p\ge7\)).** Replace, for every
+\(b\),
+\[
+A^{(0)}_b\to A^{(0)}_b+x_0y_b,\quad B^{(0)}_b\to B^{(0)}_b+x_0w_{2b+2},\qquad
+A^{\rm mon}_b=x_{3k}y_b\to x_{3k}y_b+x_0w_{3k+2b},\quad
+B^{\rm mon}_b=z_{3k+b}w_{3k+2b}\to z_{3k+b}w_{3k+2b}+x_1y_b,
+\]
+and drop the correction \((x_0x_1)R_{01}(0)\). The result is a
+decomposition of \(Q_p\) into \((k+1)p+k+1\) products, one less than
+LB34.
+
+*Proof* (over \(\mathbb F_2\), products commute). For the \(r=0\)
+triple, \(A'B'-AB=x_0y_bB+Ax_0w_{2b+2}+x_0y_b\,x_0w_{2b+2}\). In
+\(x_0y_bB\) every term of \(B\) containing \(x_0\) or \(y_b\) dies,
+leaving \(x_0y_b(x_1w_{2b+1}+z_{b+1}w_{2b+2})\); in \(Ax_0w_{2b+2}\)
+the terms with \(x_0\) or \(w_{2b+2}\) die, leaving \(x_0w_{2b+2}y_bz_{b+1}\);
+the last product is 0. The two \(x_0y_bz_{b+1}w_{2b+2}\) cancel, so
+the change is \(x_0x_1y_bw_{2b+1}\). For the monomial row,
+\(A'B'-AB=x_{3k}y_b\cdot x_1y_b+x_0w_{3k+2b}\cdot z_{3k+b}w_{3k+2b}+x_0w_{3k+2b}x_1y_b
+=x_0x_1y_bw_{3k+2b}\), and \(3k\equiv-1\). Summing over \(b\), the orbit
+products change by exactly \(x_0x_1\sum_by_b(w_{2b+1}+w_{2b-1})=x_0x_1R_{01}(0)\),
+which is the dropped correction. \(\square\)
+
+So, given LB34 (owner, LB34), \(\sigma(Q_p)\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1\)
+for every prime \(p\equiv1\pmod3\). Direct construction and full
+expansion (no solver; `experiments/a-strength/r394.py`) for
+\(p=7,13,19,31,37,43,61,67\): equal to \(Q_p\), totals 24, 70, 140, 352,
+494, 660, 1302, 1564.
+
+**\(p\equiv2\pmod3\) (\(p\ge11\)), closed form, verified, proof pending.**
+Read off from the minimal SAT solution at \(p=11\) (eight changed
+monomials; six or fewer UNSAT): for every \(b\),
+\(A^{(0)}_b\mathrel{+}=x_0y_b+x_0y_{b+1}\), \(B^{(0)}_b\mathrel{+}=x_0y_{b-1}+x_0w_{2b+2}\);
+\(A^{(3)}_b\mathrel{+}=x_3y_b\), \(B^{(3)}_b\mathrel{+}=x_3w_{2b+5}\); for
+the two-row triple at \(r=p-2\): \(A_b\mathrel{+}=x_0w_{r+2b+2}\),
+\(B_b\mathrel{+}=x_ry_b\); corrections by rank factorization. Full
+expansion equals \(Q_p\) with \(k+1\) corrections (LB34 minus one) for
+\(p=11,17,23,29,41,47,53,59\). The change of the orbit products is
+\(x_0x_1R_{01}(0)\) plus four further pair blocks
+\((0,2),(3,4),(0,p-2),(0,p-1)\), each a sum of \(p\) monomials; the
+hand proof that these fit into the chain is the next step.
+
+Also: \(\sigma(Q_{19}^{(3)})\le151\) (was 152), witness
+`witness_r393_lam3_p19_151.json`, verified.

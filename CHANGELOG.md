@@ -573,3 +573,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 379 — 2026-11-30
 
 - R049: LB34 minus one verified for every prime 7 <= p <= 43 (new records at p = 19..43) and sigma(Q_17^(3)) <= 120; minimal four-monomial form of the saving for p = 1 mod 3.
+
+## Round 380 — 2026-11-30
+
+- R050: LB34 minus one proved for all primes p = 1 mod 3 (closed form, four monomials, hand proof); closed form for p = 2 mod 3 verified up to 59; sigma(Q_19^(3)) <= 151. r394.py.
