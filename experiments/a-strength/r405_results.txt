@@ -1,0 +1,14 @@
+calibration r405c: p 7 lambda 3 tested 3000 disagreements 0 with >=1 row 528
+p 11 lambda 3 configurations 72036 rows histogram {0: 64440, 1: 7476, 2: 120} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 5s
+p 13 lambda 3 configurations 117036 rows histogram {0: 106776, 1: 10116, 2: 144} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 10s
+p 17 lambda 3 configurations 256068 rows histogram {0: 239328, 1: 16548, 2: 192} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 29s
+p 19 lambda 3 configurations 354708 rows histogram {0: 334152, 1: 20340, 2: 216} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 43s
+p 23 lambda 3 configurations 621756 rows histogram {0: 592416, 1: 29076, 2: 264} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 101s
+p 29 lambda 3 configurations 1231308 rows histogram {0: 1185912, 1: 45060, 2: 336} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 266s
+p 11 lambda 2 configurations 72036 rows histogram {0: 64440, 1: 7476, 2: 120} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 5s
+p 13 lambda 2 configurations 117036 rows histogram {0: 106776, 1: 10116, 2: 144} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 9s
+p 17 lambda 2 configurations 256068 rows histogram {0: 239328, 1: 16548, 2: 192} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 28s
+p 19 lambda 2 configurations 354708 rows histogram {0: 334152, 1: 20340, 2: 216} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 45s
+p 23 lambda 2 configurations 621756 rows histogram {0: 592416, 1: 29076, 2: 264} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 98s
+p 29 lambda 2 configurations 1231308 rows histogram {0: 1185912, 1: 45060, 2: 336} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 264s
+p 7 (lambda 2 and 3): configurations 19548 rows histogram {0: 16128, 1: 3348, 2: 72}

@@ -4585,3 +4585,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nx (round 388) share1+pair -> extra monomials are g^{+-e} m0, <= 2 rows (proof). share3 p=23: lambda3 max 2 (1056 = 48(p-1)), lambda2 max 3 (88 = 4(p-1)). Heredity: all multi-row share3 products dominated by a <= 2 sub-product (p=11 lambda 2..10, p=13 lambda2). R055.
 
 ## 6ny (round 389) R056 share3 proof: peeling (private classes), single gamma/delta prune H_u,H_w / H_v,H_w; only 3-row case alpha+beta+gamma reduces to R054 (ii); 3e=0 excludes mixed. r404 by kinds confirms. |P|<=3 done.
+
+## 6nz (round 390) r405 |P'|=|P|=2: max 2 rows p<=29 both lambda, histograms identical, 12(p-1) two-row. Grounded only <= 8 classes. Manuscript section 5 full proofs. R057.

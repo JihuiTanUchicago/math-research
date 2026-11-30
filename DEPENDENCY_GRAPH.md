@@ -217,3 +217,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R055 (round 388): R054, support lemma (section 15) -> R055 (|P| = 3: share1+pair proved; share3 computational to p = 23; heredity conjecture).
 
 - R056 (round 389): R054, R055 -> R056 (share3 case; |P| <= 3 settled for all primes).
+
+- R057 (round 390): section 41 graph criterion -> R057 (|P'| = |P| = 2, computational to p = 29).

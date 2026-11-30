@@ -617,3 +617,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 389 — 2026-11-30
 
 - R056: proof of the share3 case by peeling and a case analysis on the gamma/delta counts; with R054, R055(a): one product with P' a monomial and |P| <= 3 covers at most 2 rows for non-harmonic lambda, all primes. r404.py maxima by kind. Manuscript Theorem 5 extended.
+
+## Round 390 — 2026-11-30
+
+- R057: one product with |P'| = |P| = 2 covers at most 2 rows for lambda = 2, 3, p <= 29 (r405.py, calibrated); 12(p-1) two-row configurations. Manuscript: self-contained Section 5 with full proofs of R054-R056 (6 pages).

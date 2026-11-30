@@ -181,36 +181,116 @@ expansion; witness files in experiments/a-strength). Previous general bound
 $(p^2+1)/2$ for $\lambda=3$.}\label{tab:rec}
 \end{table}
 
-\section{Limits of the method}
-\begin{theorem}[one product]\label{thm:D}
-Let $\lambda\notin\{0,1\}$ and $p\ge5$. An orbit product with $P'$ a cross monomial $m_0$ and $P$ a sum
-of at most three cross monomials, $\Tr(Pm_0)=0$, covers at most $3$ rows, and at most $2$
-unless $\lambda\in\{2,1/2,-1\}$; for these $3$ is attained (e.g.\ $\lambda=2$, $P'=y_0z_0$,
-$P=y_1z_0+y_0w_1$, rows $0,\pm1$).
-\end{theorem}
-\begin{proof}[Sketch]
-Row $a$ is covered iff, in the graph on cubic classes with edges $\{[tm_1],[tm_2]\}$
-($t\notin m_1\cup m_2$), its component contains a grounded class $[tm_0]$, $[tm_2]$
-($t\in m_1$) or $[tm_1]$ ($t\in m_2$): the span of edge vectors and grounded unit vectors
-contains a unit vector iff its component is grounded. Map $y_iz_jw_k$ to
-$(j-i,k-\lambda i)$; rows form the diagonal $D$ and the classes through a translate of a
-cross monomial $m$ form a line $\ell(m)$ of slope $\infty$, $0$ or $\lambda$, meeting $D$ once.
-If $m_1,m_2$ have the same type, edges are a translation between two parallel lines and
-the trace condition forces every row except $\ell(m_0)\cap D$ to be uncovered. If the types
-differ, every $yzw$-class has at most two leaves of degree one, so covered rows lie on
-$\ell(m_0)\cup\ell(m_1)\cup\ell(m_2)$; a third row requires $\mathrm{type}(m_0)=\mathrm{type}(m_2)$,
-$m_2=g^cs_0\cdot a_0$, and two diagonal conditions whose difference is
-$\sigma(\lambda-2)$, $\sigma(2\lambda-1)$ or $\sigma(\lambda+1)$ according to the groups, $\sigma\ne0$.
-\end{proof}
-For $|P|=3$ the trace condition leaves two cases. If two monomials share no variable with
-$m_0$, they are $g^{\pm e}m_0$ and lie on $\ell(m_0)$, so the covered rows lie on two lines. If
-all three share a variable with $m_0$, delete generators containing a class that occurs
-nowhere else (it cannot cancel); a single monomial of type $UW$ or $VW$ makes whole
-families private. A case analysis on the numbers of such monomials leaves one
-three-row case, $P=(u_0,v)+(u,v_0)+(u_0,w)$ with $m_0=(u_0,v_0)$, whose conditions are those of the pair $(u_0,w)+(u,v_0)$
-above. Computationally (all configurations, $7\le p\le23$) the maxima agree; the number
-of two-row products ($\lambda=3$, $|P|\le2$) is $36(p-1)$ for $7\le p\le31$.
+\section{One orbit product}\label{sec:single}
+Fix the translation $g$ ($y_b\mapsto y_{b+1}$, $z_c\mapsto z_{c+1}$, $w_d\mapsto w_{d+\lambda}$,
+$x$ fixed), $\lambda\notin\{0,1\}$, $p\ge5$. Brackets $[\,\cdot\,]$ denote $g$-orbit classes of cubic
+monomials in $y,z,w$; the row classes are $r_a=[y_0z_aw_a]$. For one orbit product with
+pure parts $P'=m_0$ and $P$, the $x$-linear part is $\sum_ax_a\Tr(\ell_aP+m_aP')$
+(Section~1), so row $a$ can be covered iff $T_a=\Tr(y_0z_aw_a)$ lies in the span of $\Tr(tm_0)$ and $\Tr(tP)$ over all variables $t$.
+A \emph{cross} monomial is a product of two variables from different groups among
+$y,z,w$; its \emph{type} is that pair of groups.
 
+\begin{lemma}[graph criterion]\label{lem:graph}
+Let $P=m_1+m_2$. Form the graph on cubic classes with an edge $\{[tm_1],[tm_2]\}$ for
+each $t\notin m_1\cup m_2$, and call \emph{grounded} the classes $[tm_0]$ ($t\notin m_0$),
+$[tm_2]$ ($t\in m_1$), $[tm_1]$ ($t\in m_2$). Row $a$ is covered iff the component of $r_a$
+contains a grounded class.
+\end{lemma}
+\begin{proof}
+The generators are unit vectors of grounded classes and edge vectors $e_u+e_v$. A
+functional vanishing on all of them is constant on components and zero on grounded
+ones; conversely the indicator of an ungrounded component is such a functional.
+\end{proof}
+
+\begin{lemma}[lines]\label{lem:lines}
+The map $y_iz_jw_k\mapsto(j-i,\,k-\lambda i)$ identifies $yzw$-classes with $\F_p^2$; rows form
+the diagonal $D$. For a cross monomial $m$, the $yzw$-classes containing a translate of
+$m$ form a line $\ell(m)$: $X=j-i$ for $y_iz_j$, $Y=k-\lambda i$ for $y_iw_k$, $Y-\lambda X=k-\lambda j$
+for $z_jw_k$. Lines of equal type are parallel and equal iff the monomials are translates;
+lines of different types meet in one point; each $\ell(m)$ meets $D$ in one point $d(m)$.
+A row can be covered only if it is $d(m)$ for a monomial $m$ of $P$ or $P'$.
+\end{lemma}
+\begin{proof}
+Direct computation; slopes $\infty,0,\lambda$ are distinct and $\neq1$. A row outside every
+$\ell(m)$ is in the support of no generator.
+\end{proof}
+
+\begin{theorem}\label{thm:D}
+An orbit product with $P'=m_0$ a cross monomial and $P$ a sum of at most three cross
+monomials, $\Tr(Pm_0)=0$, covers at most $3$ rows, and at most $2$ unless
+$\lambda\in\{2,1/2,-1\}$. For these three values $3$ is attained, e.g.\ $\lambda=2$, $P'=y_0z_0$,
+$P=y_1z_0+y_0w_1$, rows $0,\pm1$. In particular for $\lambda=3$ and $p\ge7$ the bound is $2$.
+\end{theorem}
+\begin{proof}
+$\Tr(Pm_0)=0$ means that the quartic classes $[mm_0]$, $m$ in $P$ sharing no variable with
+$m_0$, cancel in pairs. Write $r_i=d(m_i)$; $r_0$ is covered since $\ell(m_0)$ is grounded.
+
+\emph{$|P|=1$.} Grounded $yzw$-classes lie on $\ell(m_0)\cup\ell(m_1)$: at most $2$ rows.
+
+\emph{$|P|=2$, equal types $A$ of $m_1,m_2$.} Edges with $t$ in the group missing from $A$
+join $yzw$-classes by a fixed translation $\ell(m_1)\to\ell(m_2)$; all other edges join
+classes with a repeated group, and the only grounded $yzw$-classes are $\ell(m_0)$. If
+$m_0$ also has type $A$, either both $m_i$ share a variable with $m_0$ (three distinct
+parallel lines, nothing reaches $\ell(m_0)$) or $[m_1m_0]=[m_2m_0]$, which forces
+$m_{1,2}=g^{\pm c}m_0$ and all lines equal: one row. If $m_0$ has another type, the
+quartic profiles force both $m_i$ to share the variable $s_0$ of $m_0$ in the common
+group, and then $\ell(m_1)\to\ell(m_2)$ maps $\ell(m_1)\cap\ell(m_0)$ to $\ell(m_2)\cap\ell(m_0)$; a
+row on $\ell(m_i)$ is covered only if it lies on $\ell(m_0)$: one row.
+
+\emph{$|P|=2$, types $A\neq B$.} Let $s=A\cap B$, $a\notin A$, $b\notin B$. An edge with
+$t\in a$ joins $v=[tm_1]\in\ell(m_1)$ to $N_1(v)=[tm_2]$ (profile $a^2s$); with $t\in b$ it joins
+$v\in\ell(m_2)$ to $N_2(v)$ (profile $b^2s$); with $t\in s$ it joins classes with two $s$-variables.
+A class of profile $a^2s$ contains a translate of $m_2$ only through the pair it came
+from, so $N_1(v)$ is a leaf. Thus a row $r$ has component $\{r,N_1(r),N_2(r)\}$ and the
+covered rows lie in $\{r_0,r_1,r_2\}$. The grounded $yzw$-classes are $\ell(m_0)$,
+$G_1=[b_1m_2]\in\ell(m_2)$ and $G_2=[a_2m_1]\in\ell(m_1)$ ($b_1$, $a_2$ the variables of $m_1$, $m_2$ in
+$b$, $a$); $N_1$ can be grounded only by a class $[tm_0]$, which needs type$(m_0)=B$, and
+$N_2$ only if type$(m_0)=A$. Let type$(m_0)\ne A$. If type$(m_0)=\{a,b\}$, both $m_i$ share
+with $m_0$, so $G_1,G_2\in\ell(m_0)$ and only $r_0$ is covered. If type$(m_0)=B$,
+$m_0=(s_0,a_0)$, then $m_1=(s_0,b_1)$ and either $m_2=(s_0,a_2)$, in which case
+$G_1=G_2$ and at most $\{r_0,r_1\}$ is covered, or $m_2=(g^cs_0,a_0)$, $c\neq0$. In the last
+case $r_2$ is covered iff $r_2=G_1$, and $r_1$ iff $N_1(r_1)$ is grounded iff
+$r_1=[(g^ca_0)m_1]$. Three rows require $G_1\in D$ and $[(g^ca_0)m_1]\in D$. In
+coordinates, e.g.\ $(s,a,b)=(y,z,w)$, $m_0=y_0z_\alpha$, $m_2=y_\sigma z_\alpha$, $m_1=y_0w_\beta$: the
+conditions are $\alpha-\sigma=\beta-\lambda\sigma$ and $\alpha+\sigma=\beta$, whose difference is
+$\sigma(\lambda-2)=0$. The six assignments of $(s,a,b)$ give $\sigma(\lambda-2)$ (twice),
+$\sigma(2\lambda-1)$ (twice), $\sigma(\lambda+1)$ (twice), with $\sigma\ne0$.
+
+\emph{$|P|=3$, two monomials not sharing with $m_0$.} If type$(m_2)\ne$ type$(m_0)$, one
+variable of $m_0$ is alone in its group in $m_2m_0$, so $m_2m_0=g^e(m_3m_0)$ forces $e=0$
+and $m_2=m_3$. So all have the type of $m_0$ and $m_{2,3}=g^{\pm e}m_0$, hence
+$\ell(m_2)=\ell(m_3)=\ell(m_0)$ and by Lemma~\ref{lem:lines} at most $r_0,r_1$ are covered.
+
+\emph{$|P|=3$, all sharing with $m_0=(u_0,v_0)$} (groups $U,V$, third group $W$). Each $m_i$
+is of a kind $\alpha=(u_0,v)$, $\beta=(u,v_0)$, $\gamma=(u_0,w)$, $\delta=(v_0,w)$. Let $H_t$ be the
+class vector of $\Tr(tP)$. If a non-row class occurs in only one remaining $H_t$ and is
+not grounded, $H_t$ cannot occur in a representation of a row and may be deleted
+(\emph{peeling}); $H_{u_0}$ and $H_{v_0}$ are sums of grounded classes. A single $\gamma$
+makes its classes $[uu_0w_\gamma]$ and $[wu_0w_\gamma]$ private (an equality would need a
+translation fixing $u_0$), which deletes every $H_u$ and every $H_w$ with $w\neq w_\gamma$;
+symmetrically for a single $\delta$. With $c_\gamma,c_\delta$ the numbers of $\gamma$'s and $\delta$'s:
+for $(1,1)$ at most one $H_w$ survives and it is a single class; for $(1,2),(2,1)$ all
+surviving $yzw$-classes lie on $\ell(\gamma)$ or $\ell(\delta)$; for $(3,0),(0,3)$ the surviving
+generators are triples on three parallel lines with disjoint supports, and a point is
+covered only if the other two points of its triple are the grounded points on
+$\ell(m_0)$, which happens for at most one triple; for $(2,0),(0,2)$ peeling leaves two
+vectors of weight two on ungrounded points; for $(0,0)$ only $H_w$ carry $yzw$-classes,
+on lines parallel to and distinct from $\ell(m_0)$, at most two of them equal, and no
+combination has weight one. In all these cases at most $2$ rows are covered. Finally
+$(1,0)$ with $\alpha=(u_0,v_1)$, $\beta=(u_1,v_0)$, $u_1=g^eu_0$ (the cases $\alpha\alpha$, $\beta\beta$ put
+every usable class on $\ell(\gamma)$): the survivors are $H_{w_\gamma}=[w_\gamma\alpha]+[w_\gamma\beta]$ with
+$[w_\gamma\alpha]\in\ell(\gamma)$, and $H_v=c_v+(\text{classes }[vu_0v_1],[vu_1v_0])$ with
+$c_v=[vu_0w_\gamma]$. The class $[w_\gamma\beta]$ is covered iff $H_{v_1}$ is grounded iff $v_1=g^ev_0$;
+$c_v$ with $v\ne v_1$ is covered iff $[vu_0v_1]=[vu_1v_0]$ iff $v_1=g^{-2e}v_0$; both together
+give $3e=0$. So three rows need $v_1=g^ev_0$, $[w_\gamma\beta]\in D$ and $[(g^ev_0)\gamma]\in D$:
+the conditions of the pair $\gamma+\beta$ above, hence a harmonic $\lambda$. The case $(0,1)$ is
+symmetric.
+\end{proof}
+Every case was compared with an exhaustive computation (all configurations, $p\le31$
+for $|P|\le2$ and $p\le23$ for $|P|=3$, several $\lambda$); the number of two-row products
+for $\lambda=3$, $|P|\le2$, is $36(p-1)$.
+
+\section{Limits of the method}
 \begin{conjecture}[three rows]
 For the translation $g$, $k$ orbit products cover at most $3k$ rows.
 \end{conjecture}

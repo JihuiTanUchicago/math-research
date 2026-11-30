@@ -1672,3 +1672,26 @@ Check by kinds (`r404.py`, `r404_results.txt`): maxima per kind multiset at
 \(p=13\), \(\lambda=2,3\) and \(p=11\), \(\lambda=4,6,10\): 3 only for \(\{\alpha,\beta,\gamma\}\), \(\{\alpha,\beta,\delta\}\)
 at harmonic \(\lambda\); \(\{\alpha,\gamma,\delta\}\), \(\{\beta,\gamma,\delta\}\), \(\{\alpha,\beta,\gamma/\delta\}\) reach 2;
 all others 1; every observed maximum is within the proved bound.
+
+## 44. Single product with |P'| = |P| = 2 (round 390, R057); manuscript section
+
+**Setup.** \(P'=m_0+m_0'\), \(P=m_1+m_2\), all cross monomials, \(\operatorname{Tr}(PP')=0\): the XOR of
+the quartic classes \([mm']\) (\(m\in P\), \(m'\in P'\), no shared variable) is empty, i.e. the
+"signatures" \(\{[mm_0]\}\triangle\{[mm_0']\}\) of \(m_1\) and \(m_2\) agree. The graph
+criterion of section 41 holds with two edge families \(\{[tm_0],[tm_0']\}\),
+\(\{[tm_1],[tm_2]\}\); grounded classes are only the at most eight classes \([tm']\)
+with \(t\) in the partner monomial (so \(\ell(m_0)\) is no longer grounded and 0 rows
+occur). `r405.py`; calibrated against linear algebra (`r405c.py`, 3000 random
+valid configurations at \(p=7\), \(\lambda=3\): 0 disagreements).
+
+**R057 (computational).** For \(\lambda=2\) and \(\lambda=3\), \(p=7,11,13,17,19,23,29\)
+(\(m_0\) up to translation and scaling, all \(m_0',m_1,m_2\)): such a product covers
+at most 2 rows; the number of two-row configurations is exactly \(12(p-1)\) and the
+row histograms for \(\lambda=2\) and \(\lambda=3\) coincide (no harmonic effect). Example:
+\(P'=y_0z_0+y_0w_0\), \(P=y_0z_1+y_0w_1\), rows 0, 1. (`r405_results.txt`; \(p=29\):
+1 231 308 configurations, 266 s.) Proof for all primes: not done.
+
+**Manuscript.** papers/upper_bounds_Qp.tex now has a self-contained Section 5
+"One orbit product" with full proofs: graph criterion, line lemma, and
+Theorem 5 (\(|P'|=1\), \(|P|\le3\): at most 3 rows, at most 2 unless \(\lambda\) harmonic)
+with all cases of R054, R055(a), R056 (6 pages).
