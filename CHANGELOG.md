@@ -549,3 +549,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 374 — 2026-11-30
 
 - Star lemma (section 27): the six non-yzw constraints of the single-product criterion are XORs of stars on F_p; support bound for singly occupied lines; r388.py check. Bound still not proved.
+
+## Round 375 — 2026-11-30
+
+- R045: sigma(Q_11) <= 48 (lambda = 2; was 49), by re-choosing LB34's linear parts in the criterion kernel to lower the correction rank (r390.py, r391.py); no improvement at p = 7, 13, 17, 23. LB34 corrections are rank-optimal for its own linear parts.

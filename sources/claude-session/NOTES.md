@@ -4555,3 +4555,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ni (round 373) line picture: invariants (j-i, k-lam i); yz -> horizontal, yw -> vertical, zw -> slope lam; rows = diagonal; {0,inf,1,lam} harmonic iff lam in {-1,2,1/2}. Non-yzw types give extra constraints. Proof of the bound pending.
 
 ## 6nj (round 374) star lemma: non-yzw parts = XOR of stars centred at line values; supports pinned by singly occupied lines (|alpha| <= #centres + 1). Case analysis pending.
+
+## 6nk (round 375, new working mode: longer rounds, two tracks) r390: LB34 corrections = residual rank. r391 kernel local search: p=5 -> 12, p=11 -> 48 (R045, verified witness), p=7,13,17,23 no gain. Tile search N=71 (RC2) stalled 42 min, killed. r386/section 25 duplicates owner's LB38 for lambda=3.

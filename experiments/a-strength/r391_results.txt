@@ -1,0 +1,44 @@
+== r391_p7a.txt
+p 7 orbit bases 3 LB34 corrections 4 kernel dim 37 initial residual rank 4
+p 7 final best rank 4 -> total products 25 (LB34 25 )
+== r391_p7b.txt
+p 7 orbit bases 3 LB34 corrections 4 kernel dim 37 initial residual rank 4
+time limit at iteration 21723
+p 7 final best rank 4 -> total products 25 (LB34 25 )
+== r391_p7c.txt
+p 7 orbit bases 3 LB34 corrections 4 kernel dim 37 initial residual rank 4
+time limit at iteration 20752
+p 7 final best rank 4 -> total products 25 (LB34 25 )
+== r391_p7d.txt
+p 7 orbit bases 3 LB34 corrections 4 kernel dim 37 initial residual rank 4
+time limit at iteration 360410
+p 7 final best rank 4 -> total products 25 (LB34 25 )
+witness written witness_r391_lam2_p7.json products 25
+== r391_p11a.txt
+p 11 orbit bases 4 LB34 corrections 5 kernel dim 37 initial residual rank 5
+time limit at iteration 2364
+p 11 final best rank 5 -> total products 49 (LB34 49 )
+== r391_p11b.txt
+p 11 orbit bases 4 LB34 corrections 5 kernel dim 37 initial residual rank 5
+time limit at iteration 291476
+p 11 final best rank 4 -> total products 48 (LB34 49 )
+== r391_p11c.txt
+p 11 orbit bases 4 LB34 corrections 5 kernel dim 37 initial residual rank 5
+time limit at iteration 190713
+p 11 final best rank 4 -> total products 48 (LB34 49 )
+witness written witness_r391_lam2_p11_b.json products 48
+== r391_p13a.txt
+p 13 orbit bases 5 LB34 corrections 6 kernel dim 83 initial residual rank 6
+time limit at iteration 57921
+p 13 final best rank 6 -> total products 71 (LB34 71 )
+witness written witness_r391_lam2_p13.json products 71
+== r391_p17.txt
+p 17 orbit bases 6 LB34 corrections 7 kernel dim 76 initial residual rank 7
+time limit at iteration 70328
+p 17 final best rank 7 -> total products 109 (LB34 109 )
+witness written witness_r391_lam2_p17.json products 109
+== r391_p23.txt
+p 23 orbit bases 8 LB34 corrections 9 kernel dim 129 initial residual rank 9
+time limit at iteration 26969
+p 23 final best rank 9 -> total products 193 (LB34 193 )
+witness written witness_r391_lam2_p23.json products 193

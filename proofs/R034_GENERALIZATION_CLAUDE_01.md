@@ -969,3 +969,48 @@ the lines of \(P\), the placed points live on those lines, and the
 validity condition \(\operatorname{Tr}(Pm_0)=0\) restricts \(m_0\). The
 case analysis that should give 3 rows (\(\lambda=2\)) and 2 rows
 (\(\lambda=3\)) is not finished.
+
+## 28. Re-choosing the linear parts of LB34: \(\sigma(Q_{11})\le48\) (round 375, R045)
+
+**Corrections of LB34 are optimal for LB34's own linear parts.**
+`experiments/a-strength/r390.py` keeps LB34's orbit products (owner's
+`construct.py`, \(\lambda=2\)) and computes the rank of the flattening
+\(\Lambda^2X\otimes\Lambda^2W\) of the \(x\)-degree-two residual: it equals
+LB34's number of corrections for \(p=5,\dots,23\) (3, 4, 5, 6, 7, 8, 9).
+
+**Freedom.** For a fixed set of pure parts \((P_i,P_i')\) of the base
+orbit products, the linear parts can be changed row by row by any
+element of
+\[
+K=\Bigl\{(\ell_i,m_i)_i\in W^{2k}:\ \sum_i\operatorname{Tr}(\ell_iP_i+m_iP_i')=0\Bigr\}
+\]
+without changing the \(x\)-degree 0 and 1 parts (section 9 criterion).
+The residual is \(\sum_{a<a'}x_ax_{a'}N_{aa'}\),
+\(N_{aa'}=\sum_i\operatorname{Tr}(\ell_{i,a}m_{i,a'}+\ell_{i,a'}m_{i,a})\),
+and its flattening rank is the number of correction products
+\((\xi\in\Lambda^2X)\cdot(E\in\Lambda^2W)\) needed. `r391.py` minimizes
+this rank by local search over \(K\) (one row changed per step).
+
+| \(p\) | orbit bases \(k\) | \(\dim K\) | LB34 corrections | best rank found | total | LB34 |
+|---|---|---|---|---|---|---|
+| 5 | 2 | 12 | 3 | 2 | 12 | 13 (owner's record 12 reproduced) |
+| 7 | 3 | 37 | 4 | 4 | 25 | 25 |
+| **11** | 4 | 37 | 5 | **4** | **48** | 49 |
+| 13 | 5 |  | 6 | 6 | 71 | 71 |
+| 17 | 6 | 76 | 7 | 7 | 109 | 109 |
+| 23 | 8 | 129 | 9 | 9 | 193 | 193 |
+
+(Search times 60 to 520 s per run; \(p=7\): 400 000 steps in four runs,
+no improvement.)
+
+**R045.** \(\sigma(Q_{11})\le48\) for the main candidate
+(\(\lambda=2\)), previously 49 (LB34). The decomposition (44 orbit
+products, i.e. 4 base products and their 11 translates, plus 4
+corrections) is stored in `witness_r391_lam2_p11_48.json`; its full
+expansion equals \(Q_{11}\) (independent verifier `r372.py`); found by two
+different seeds.
+
+Remark: the single-product computation of section 25 for \(\lambda=3\)
+duplicates the owner's LB38 (two rows at \(p=11,13\) for one monomial
+factor and \(\le4\) monomials); it extends it to \(p=7\) and to
+\(\lambda=2\) (three rows).

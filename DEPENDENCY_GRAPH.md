@@ -195,3 +195,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB46 uses LB40, Theorem M, and LB45's multidegree/translate argument. [Proof](proofs/R034_RANK_TWO_COMMON_DIVISOR.md)
 
 - LB47 uses LB46, the LB43 matching argument adapted to punctured rows, and elementary alternating-form linear algebra. [Proof](proofs/R034_RANK_TWO_PENCIL_EXCLUSION.md)
+
+- R045 (round 375): finite verified identity (witness); construction uses LB34's pure parts and the R035 kernel freedom.

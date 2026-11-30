@@ -276,3 +276,7 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | LB46 | At pure dimension p+1 a common divisor of the projected pencil is a coordinate, with two common transversals intersecting in that coordinate (p>=5). | [Proof](proofs/R034_RANK_TWO_COMMON_DIVISOR.md) | PENDING AUDIT |
 
 | LB47 | For two code rows, p>=5, any p-product witness at pure dimension p+1 requires a pure pencil equivalent to span(ab,ac+bd). | [Proof](proofs/R034_RANK_TWO_PENCIL_EXCLUSION.md) | PENDING AUDIT |
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R045 | \(\sigma(Q_{11})\le48\) for the code \((a,b,a+b,a+2b)\) (previous bound 49, LB34). | LB34's pure parts with linear parts re-chosen in the kernel of the row criterion and corrections by rank factorization (r391.py); witness `experiments/a-strength/witness_r391_lam2_p11_48.json`, full expansion equals \(Q_{11}\) (r372.py). proofs/R034_GENERALIZATION_CLAUDE_01.md section 28. | PENDING AUDIT |
