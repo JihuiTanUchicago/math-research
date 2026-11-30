@@ -4164,3 +4164,14 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   as radical 4 (round 299). Not a theorem: the 'too big' cases are open.
 - Idea for the big cases (cheap, linear, necessary): P must lie in the span of the products b_i b_j of a basis of Ann modulo
   ideal(U)_4; and iterate: replace Ann by {R in Ann : exists linear combination...}. To test next round.
+
+## 6kp (round 302) t = 5, 6-dim killers, RADICAL 2: NO first-order solution unless a side is a vertex cover (exhaustive, solver-free)
+- r302.py = r301 test + (T1) span test for large annihilators: P(B) must lie in the span of the products b_a b_b of a basis of
+  Ann modulo ideal(U)_4 (necessary: R_3, R_4 both lie in Ann). T1 decides EVERY large case for non-cover pairs.
+- Full enumeration, 10 non-cover rep pairs x 651 U x 28 B = 182,280 cases: P in ideal(U): 0; factorization found: 0; undecided: 0.
+  Per pair (dead by Ann < 2 / exact search no factor / dead by T1): (0,0), (0,1), (0,2), (1,1), (1,2), (2,2): 1073 / 11439 / 5716;
+  (0,4), (1,4), (2,4): 649 / 8431 / 9148; (4,4): 225 / 7159 / 10844.
+- Sample with a cover side (40 U): (0,3): 26 factorizations, 117 undecided of 1,120; (3,3): 8 factorizations, 476 undecided.
+- PROPOSITION (solver-free, first order): a 5-pair decomposition of 2 C5 on a 6-dim killer K1 + K2 with a 2-dim radical needs
+  K1 or K2 to be a vertex cover. With rounds 299/300 (radical 4): for the 625 pairs of two non-cover killers only radical 0
+  (two formless pairs, P(B) = R_1 R_2 + R_3 R_4) remains at 5 pairs.

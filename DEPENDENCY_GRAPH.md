@@ -44,6 +44,7 @@ flowchart TD
  Graded --> R025
  Shape[Shape classification of killers of a direct sum] --> R025
  R025 --> R026
+ R025 --> R027
 ~~~
 
 R023 rests on exact SAT only. No dependency on R001–R021 is used; the link

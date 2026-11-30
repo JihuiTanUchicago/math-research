@@ -39,3 +39,10 @@
 - Recorded additivity of \(s\), ADD-K2 and the flattening conjecture as open
   problems, and two weak approaches as F007–F008.
 - No existing entry was modified. All new entries are PENDING AUDIT.
+
+## Round 302 — 2026-11-30
+
+- Registered R027 (5 products, 6-dimensional killers, radical 2 needs a
+  vertex cover side at first order). With R026, pairs of two non-cover
+  killers survive only in the radical-0 arrangement.
+- Added `r302.py` and its result files; session log updated to §6kp.

@@ -23,8 +23,9 @@
 ## a-strength of direct sums (from R022–R026)
 
 - Is \(s(T_{C_5}\oplus T_{C_5})\) equal to 5 or 6? Open after R025, R026.
-  Remaining 5-product cases: 6-dimensional killers with formless products,
-  and killers of dimension 7 to 10.
+  Remaining 5-product cases on 6-dimensional killers after R026, R027:
+  radical 0 (two formless products) for all pairs, radical 2 with a vertex
+  cover side. Then killers of dimension 7 to 10.
 - Additivity: is \(s(T_1\oplus T_2)=s(T_1)+s(T_2)\) on disjoint variables?
   CONJECTURE, no proof. Known instances: R024.
 - ADD-K2: is \(s(T+xuv)=s(T)+1\) for every cubic \(T\)? Known for \(C_5\)
