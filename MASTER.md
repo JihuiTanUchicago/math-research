@@ -162,3 +162,7 @@ Freeze ordinary Q3 decision: 3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠�
 ## R034 step 3: code variants and row-subform bounds
 
 [New results and exact computation](proofs/R034_GENERALIZATION_03.md): the existing LB34 template covers at most three rows, with three possible exactly for harmonic cross ratios and two otherwise. At p=11,13 λ=2 bounds 49,71 (leading coefficient 1/3); λ=3,4 best tested general upper bounds 61,85 (LB12, coefficient 1/2). Simplified gadget improves Q5 upper bound to 12. Row forms k=1..6 have lower bound p, with equality certified only at k=1; no ck p bound uniformly in growing k. Retain Q_p; λ=3 comparison only. No expanded pure-support search or reopened Q3 decision.
+
+## R034 step 3: candidate promotion and exact row-increment result
+
+[LB38–LB39](proofs/R034_GENERALIZATION_04.md): λ=3 is co-primary with λ=2 by owner directive. Nonharmonic wide monomial-vs-four-monomial trace-zero class (all cross orientations) covers at most two rows at p11,13. Both multi-monomial factors only sampled; best proved nonharmonic upper remains (p²+1)/2. Harmonic two distinct rows have exact ordinary strength p for all odd primes: zero first row increment, explicit p-product identity. p5 k3 remains [5,7]; p7 k3 [7,10]. k4 upper improves to 2p. No uniform superlinear lower bound; Q3 decision remains frozen. Concurrent R037 preserved.
