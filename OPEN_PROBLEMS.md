@@ -105,3 +105,5 @@ The current research objective is a polynomial-time explicit quartic family over
 ## Phase B second batch status
 
 See [EXPLICIT_LOWER_BOUNDS_PHASE_B.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B.md). Exact σ of XOR8, XOR9 and AP8 is now 2. Remaining AP9 [2,3], AP10 [2,4], XOR10 [2,3] are not decided exactly. Common-factor disjoint triples give an unbounded gap from quartic h_gamma but only linear strength; historical Theorem M already proves it. LB06 generalizes the certificate to nonzero residuals. LB07 eliminates natural pair-sum compression of odd cyclic AP, not all O(n) decompositions. Seek a dense explicitly specified candidate outside known linear-strength classes and pursue lower bounds within the exterior-only scope. No new graph-strength research line, SAT algorithm line, or hardness/FPT optimization.
+
+- (round 329) Phase B: the n = 8 cases are settled (σ = 2, R032). Open: t = 2 for cyclic AP at n = 9 and for XOR at n = 10 (own solver undecided in 120 s).

@@ -4396,3 +4396,10 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6lp (round 328) papers/np_completeness.tex written (HARD02 manuscript, 6 pages)
 - Sections: NP membership, CLIQUE -> SBVC, tensor subspace cover, equal budgets, relative strength, forcing theorem, composition.
 - All proofs rewritten in full (symplectic completion lemma and invariance of Omega made explicit). No new claim.
+
+## 6lq (round 329) owner's Phase A/B lower-bound file cross-checked; R032: sigma = 2 for XOR8 and AP8
+- User (2026-11-29 evening): no external review, no new status label; stop reminding about external review.
+- Owner's MASTER.md now says: current phase = explicit superlinear lower bounds for sigma; no SAT/ALG research, no hardness/FPT optimization.
+- LB01..LB04 checked by hand: OK (minor: constant terms in LB01).
+- r329.py (CNF for sigma <= t, any family), r329b.py (verification). XOR8, AP8: t = 2 SAT, verified. AP9, XOR10 at t = 2: unknown in 120 s.
+- Observation: sigma = h_gamma in all decided cases with h_gamma >= 2.

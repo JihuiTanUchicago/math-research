@@ -76,3 +76,9 @@ Phase B pilot: exact σ(S4)=floor(n/4), verified n=4..10; both seven-variable XO
 | LB07 | For odd n≥9, the cyclic four-term AP quartic is not in the image of LB04's natural pair-sum color rule A_s=Σ_{i+j=s}x_ix_j. Does not rule out arbitrary linear-strength decompositions. | Translation averaging and doubling graph; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B.md), exact linear elimination for odd n=5..19. | PENDING AUDIT |
 
 Updated finite results: XOR8=XOR9 has exact strength 2; AP8 has exact strength 2. XOR10∈[2,3], AP9∈[2,3], AP10∈[2,4]. All upper certificates checked directly; solver unknown and failed randomized searches do not establish lower bounds. See Phase B proof and experiments/exterior-lb.
+
+## Addendum, round 329 (Claude research session)
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| R032 | For n = 8 the XOR-plane quartic and the cyclic arithmetic-progression quartic both have σ = 2 (hence also the XOR quartic for n = 9). | Lower bound: divided-power height 2 (R010). Upper bound: explicit two-product witnesses found by SAT and verified by multiplication; [note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A_AUDIT.md), `experiments/a-strength/r329.py`, `r329b.py`, `r329_results.txt`. | PENDING AUDIT |

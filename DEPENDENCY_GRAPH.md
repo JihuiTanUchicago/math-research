@@ -110,3 +110,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB06: R010 and the cancellation mechanism of Theorem M; nonzero residual generalization.
 - LB07: LB04 representation model, elementary cyclic translation and sign classes.
 - Exact finite strengths use R010–R011, historical Theorem M, previous complete one-product exclusions, and verified upper witnesses. No inference from timeout.
+
+- R032 (round 329): depends on R010 (lower bound) and on explicit witnesses (upper bound). Closes the two n = 8 intervals of the Phase B table of EXPLICIT_LOWER_BOUNDS_PHASE_A.md.

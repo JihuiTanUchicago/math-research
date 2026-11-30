@@ -336,3 +336,10 @@ possible at faithful parameters. AI cross-check only; no status changed.
 ## Explicit lower-bound Phase B second batch
 
 [Proof note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B.md) and experiments/exterior-lb/phase_b_* record full derivations, upper certificates and observed output. Historical Theorem M was found during the final source comparison, so LB05 is duplicate/reproof, not novel. LB06–LB07 are pending audit. All four new finite solver/lifting witnesses were directly multiplied back; XOR10 structural upper was checked; all 120 planted ideal checks and eight pair-sum membership checks passed. All unknown results retained; no UNSAT proof claimed for t=2 or 3 on the unresolved larger candidates. No independent human review, exhaustive external novelty check, or asymptotic superlinear lower bound.
+
+## Explicit lower-bound Phase A/B file, cross-check (round 329)
+
+[proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A_AUDIT.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A_AUDIT.md):
+LB01 to LB04 checked by hand, no gap (one minor omission in LB01:
+constant terms). Literature section not checked. New: σ = 2 for both
+n = 8 candidates (R032), witnesses verified by multiplication.

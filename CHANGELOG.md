@@ -257,3 +257,9 @@
 - New exact results XOR8, XOR9, AP8 have σ=2. Tightened certified intervals for XOR10, AP9 and AP10. Added finite Boolean-equation solver and linear lifting scripts plus actual output; timeouts are unknown.
 - Checked 120 planted ideal-membership instances and 8 exact pair-sum representation instances. Added common-factor family calibration.
 - Read Karam's 2023 paper §1.2–1.3; its two-partition rank question cannot be identified with our all-three-balanced-partitions rank. No current comprehensive priority claim.
+
+## Round 329 — 2026-11-30
+
+- Cross-check of the owner's EXPLICIT_LOWER_BOUNDS_PHASE_A.md (no gap).
+- R032: σ = 2 for the XOR and cyclic AP quartics at n = 8 (SAT witnesses,
+  verified). Scripts r329.py, r329b.py, results r329_results.txt.
