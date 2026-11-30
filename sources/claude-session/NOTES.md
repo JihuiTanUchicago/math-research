@@ -4490,3 +4490,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mf (round 344) R037 self-check passed; exponent 1 + log_6 2 = 1.387 (random multipliers instead of base-7 digits)
 - r355.py: p=5, F_16: blocks of the gadget-orbit lift: support, block ranks (0,5,10) = F_2 flattening ranks, character vectors: all OK.
 - Method limit for three classes: p^{2 - 6/11} (Katz-Tao 11/6). Two classes: p^{3/2}.
+
+## 6mg (round 345) generic subgroup: problem (star star), method gives only linear (F014); symmetrization limit recorded
+- Z = s^perp = F_p^3, target indicator of a plane, three families of planes with row axes alpha, beta, gamma respectively.
+- r356.py (invariant balanced rank by SAT, p = 5): inconclusive except (3,3,3) UNSAT for the x-fixing shift.
+- Owner: lambda = 3 variant co-primary; harmonic two rows have exact strength p (LB38-LB39).

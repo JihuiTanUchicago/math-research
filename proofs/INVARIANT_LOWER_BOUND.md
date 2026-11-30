@@ -176,3 +176,55 @@ More generally, a finite configuration with three projections of size
 exponent \(2-\log m_0/\log g_0\); the method is limited by the
 sums–differences exponent (at most \(11/6\) by Katz–Tao), i.e. to
 \(p^{2-6/11}=p^{1.4545\ldots}\) for three classes.
+
+## Round 345: subgroups fixing no variable group, and the limit of symmetrization
+
+**Reduction for a generic subgroup.** Let \(H'=\langle s\rangle\),
+\(s=(s_1,s_2,s_3,s_4)\in C\) with all \(s_k\ne0\). All four variable
+groups are regular representations; invariant four-tensors are supported
+on \(\mathcal Z=\{r:s\cdot r=0\}\cong\mathbb F_p^3\), with basis
+\(d_{12}=(s_2,-s_1,0,0)\), \(d_{13}=(s_3,0,-s_1,0)\),
+\(d_{14}=(s_4,0,0,-s_1)\) and coordinates \((\alpha,\beta,\gamma)\). The
+target is the indicator of the plane \(\Pi=C^\perp\subset\mathcal Z\),
+\(a\alpha+b\beta+c\gamma=0\) with \(a,b,c\ne0\). The flattening \(12|34\)
+is block diagonal with respect to \(s_3\beta+s_4\gamma\); in each block the
+rows are indexed by \(\alpha\). Likewise \(13|24\): blocks
+\(s_2\alpha+s_4\gamma\), rows \(\beta\); \(14|23\): blocks
+\(s_2\alpha+s_3\beta\), rows \(\gamma\). So:
+
+> **Problem (\(\star\star\)).** Write \(1_\Pi=X_1+X_2+X_3\) on
+> \(\mathbb F_p^3\); \(X_1\) restricted to each plane
+> \(s_3\beta+s_4\gamma=\) const is a matrix (rows \(\alpha\), columns the
+> points of the line) of some rank, similarly \(X_2\) (rows \(\beta\)) and
+> \(X_3\) (rows \(\gamma\)); minimize the sum of all these ranks.
+
+The difference from (\(\star\)): the three row directions are different
+axes. In (\(\star\)) all three structures have the same row axis, which is
+what made a common vector space and the kernel trick available.
+
+**What the method gives here: only a linear bound (negative result).**
+Every term of a solution is a slice-rank-one tensor, so the cost is at
+least the slice rank of \(1_\Pi\), which is \(p\). To use the supports,
+restrict to a box \(A\times B\times\Gamma\) on which \(1_\Pi\) is diagonal
+(a tricoloured sum-free configuration) and count the terms meeting the
+box: a term of the first family meets it only if its line meets
+\(B\times\Gamma\), and the number of such lines is \(|s_3B+s_4\Gamma|\ge
+|B|+|\Gamma|-1\) (Cauchy–Davenport). The resulting inequality is
+\(|P|\le\sum\) (ranks on at least \(2|P|-1\) planes per family), which
+after averaging gives a cost \(\ge p/2\) or so: nothing beyond linear. In
+(\(\star\)) the corresponding count was a projection size, which can be
+much smaller than \(|P|\); here it is a sumset, which cannot.
+So whether lifts invariant under a generic subgroup of order \(p\) can be
+cheap is OPEN; (\(\star\star\)) has no known solution below order \(p^2\)
+and no lower bound above order \(p\). (A direct search at p = 5 with
+`experiments/a-strength/r356.py` was inconclusive: rank sums 9 to 18
+undecided for the generic shift \((1,1,2,3)\); rank sum 9 is impossible for
+the shift \((0,1,1,2)\).)
+
+**Limit of symmetrization.** R037 does not give an unrestricted bound: if
+a lift has half-rank \(t\), the sum of its \(p\) translates under \(H\) is
+an \(H\)-invariant lift of half-rank at most \(pt\) (\(p\) is odd), so
+R037 yields \(t\ge p^{\log_62}/24\), weaker than the bound \(t\ge p\) of
+LB09. As in LB11, a restricted-model bound of order \(p^{1+\varepsilon}\)
+would have to exceed \(p^2\) to say anything after averaging over a group
+of order \(p\).

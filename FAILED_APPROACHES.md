@@ -24,3 +24,7 @@ Unrestricted \(\sigma(Q_5)\le t\) for t = 7, 10, 12, three-pairing ranks (5,5,0)
 ## F013 (round 337): filtering the kernel element A_1 in case (5,4) by slice reductions
 
 Reducing modulo \(\ell(c)\) (all 511 lines, three slice types) or modulo \(\langle\ell_0,\ell_1,\ell_2\rangle\) gives conditions that are (almost) always satisfied. See proofs/Q3_CASE_54.md section 1.
+
+## F014 (round 345): extending R037 to translation subgroups fixing no variable group
+
+In the Fourier model the three block structures then have different row axes; the box/slice-rank count involves sumsets instead of projections and gives only a linear bound. See the last section of proofs/INVARIANT_LOWER_BOUND.md.
