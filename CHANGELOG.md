@@ -327,3 +327,7 @@
 
 - Added [LB22–LB24](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md): global trilinear annihilation, complete exclusion of shared planes for Q3, and sixteen injective group-projection constraints.
 - Archived all 10795 exact plane checks, analytical exclusion of the final exceptional plane, and 28 slice checks. No solver timeouts or global exclusion in this batch.
+
+## Phase C seventh batch
+
+- Added [LB25–LB26](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md) and complete finite slice-cover enumeration, independently checked surviving first-slice records, and a five-dimensional cover certificate. Concurrent FPT audits preserved without changing active scope.
