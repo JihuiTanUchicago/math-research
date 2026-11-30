@@ -144,3 +144,7 @@ The user's latest instructions supersede historical algorithm-side directions ab
 ## Phase C eighth batch
 
 [LB27–LB28](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md) exclude both (4,4) analytically and (4,2) by complete finite enumeration. Every whole-group deletion of a hypothetical rank-six Q3 lift must have ρ≥5, pure rank 4 or 6. No common zero-product pure pair survives all seven slice constraints. Remaining classes (5,4),(6,6) are open; ordinary σ(Q3) remains 3 or 4. Prioritize rank-four projected kernel lift structure; no asymptotic claim or unrelated optimization.
+
+## Phase C ninth batch
+
+[Rank-four pure kernel support theorem](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md): every rank-four kernel on nine variables has common linear support ≤8 and minimum quadratic rank ≤4 (analytic cases plus exhaustive pencil representatives). General multiplication degree cap LB30; LB31 gives contraction constraints for the (5,4) case. Concurrent round 336's r341.py tests individual pure data; a complete target-compatible enumeration is still missing. Rank-six pure kernels can have full nine-dimensional linear support. Ordinary sigma(Q3) remains 3 or 4. No asymptotic claim or unrelated optimization.
