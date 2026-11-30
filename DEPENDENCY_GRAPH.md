@@ -145,3 +145,9 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB19: R034 witness, exact finite linear intersection certificates.
 - LB20: LB19, R010, LB09/LB10, exact higher multiplication kernel, divided-square recovery.
 - LB21: LB19/LB20, symplectic completion, R010 and exact relative product tests. Excludes three-or-more-dimensional support intersection for a rank-six lift, not all rank-six lifts.
+
+## Phase C sixth batch
+
+- LB22: R010 divided-square identity and symplectic completion; independent of R034.
+- LB23: LB22, R034, exact plane-annihilator computations and Theorem M for exceptional-plane slice exclusions. Rank distance by quotient rank inequality.
+- LB24: Theorem M, cubic matching parity, exact group projection tests.
