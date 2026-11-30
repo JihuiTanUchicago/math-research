@@ -129,3 +129,13 @@ Note on R032 (round 331): the same statement was obtained concurrently by the ow
 |---|---|---|---|
 | LB17 | At p=3, S0=W+E12+E34+E22+E44, 501 of the 511 nonzero E∈E13 give exact restricted strength 5 in S0+span(E); remaining ten have interval [4,5]. Other pure-block placements have different projected-rank distributions. | Complete affine projected-fiber enumeration; [proof and scope](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md); phase_c4_check.py. | PENDING AUDIT |
 | LB18 | R034's verified rank-eight Q3 lift cannot have its rank reduced by a single rank-two kernel perturbation. Its support contains no independent pair of quadrics with zero product. | 255 exhaustive annihilator checks and elementary Schur complement; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md). Local only. | PENDING AUDIT |
+
+## Phase C fifth batch
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB19 | The R034 rank-eight lift H* has an eight-dimensional support U with injective μ on Λ²U. For all L⊆U of dimension 1,2,3, μ(Λ²U)∩LE=μ(L∧U). Every extension of U by one arbitrary direction has exact restricted strength four. | Complete elimination on 255, 10795, 97155 subspaces and principal-block argument; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md). | PENDING AUDIT |
+| LB20 | A nonzero single product in μ(Λ²U) has a rank-two lift in Λ²U; every extension of U by two arbitrary directions has exact restricted strength four. | One-dimensional degree-four multiplication kernel, divided-square recovery and block elimination; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md). | PENDING AUDIT |
+| LB21 | Any rank-six lift H' of Q3 has dim(Supp(H')∩U)≤2, hence rank(H'+H*)≥10. All three-direction extensions of U retain exact restricted strength four. | Isotropic case via LB19, nonisotropic case via 13 triple candidates, 43 relative single-product decisions, all excluded; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md). | PENDING AUDIT |
+
+These finite results do not close the ordinary strength interval [3,4].
