@@ -48,3 +48,7 @@ r381.py cannot find the 13-product x-fixing decomposition of Q_5 (k = 2 orbit pr
 ## F019 — direct SAT for pure orbit decompositions at p = 7 (round 368)
 
 r382.py, shift (1,1), k = 3 (21 products) for lambda = 2 and 3, and k = 4 (28, above the record) for lambda = 2: all UNKNOWN after 250 s. The restricted encoding does not scale beyond p = 5. proofs/R034_GENERALIZATION_CLAUDE_01.md section 21.
+
+## F020 — two-monomial factors for the shift (1,1) (round 370)
+
+Exhaustive at p = 5, 7 (r384.py): an orbit product with two cross-type monomials per factor covers at most two diagonals (with junk), so chains give at most 2 diagonals per orbit product (>= p^2/2 products). Section 23.

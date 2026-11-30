@@ -529,3 +529,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 369 — 2026-11-30
 
 - Sparsest three-orbit decomposition of Q_5 (shift (1,1)): 11 monomials; chain mechanism, 5 diagonals for 3 orbit products (ratio 5/3); r383.py.
+
+## Round 370 — 2026-11-30
+
+- F020: library method for the shift (1,1): two-monomial factors cover at most two diagonals; r384.py.

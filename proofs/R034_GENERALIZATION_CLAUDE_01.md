@@ -784,3 +784,27 @@ products: ratio \(5/3\), worse than 3 for the \(x\)-fixing shift. So the
 three-orbit solution is not evidence for a better class; to beat
 \(p^2/3\) with a shift fixing no group one needs more than 3 diagonals
 per orbit product, which nothing found so far suggests.
+
+## 23. Shift (1,1): two-monomial factors cover at most two diagonals (round 370, F020)
+
+`experiments/a-strength/r384.py`: all orbit products \((m_1+m_2)(m_3+m_4)\)
+with cross-type monomials, \(m_1m_3\) a monomial of \(Q_p\) (up to \(h\);
+every product covering a diagonal has such a pair), classified by the
+parities of the \(h\)-orbit classes of the four monomial products:
+number of diagonals covered and number of junk classes left.
+
+| \(p\) | \(\lambda\) | products | (diagonals, junk) counts |
+|---|---|---|---|
+| 5 | 2 | 332 815 | (1,0) 2 220, (1,1) 30 420, (2,1) 720, (2,2) 1 080, rest 0 or 1 diagonal with more junk |
+| 7 | 2 | 1 802 829 | (1,0) 4 452, (1,1) 91 098, (2,1) 1 512, (2,2) 3 780, rest 0 or 1 diagonal |
+| 7 | 3 | 1 802 829 | identical counts |
+
+So with two monomials per factor an orbit product of the shift \((1,1)\)
+covers at most two diagonals and always leaves junk when it covers two;
+junk-free products cover one. Linked chains of such products therefore
+reach at most 2 diagonals per orbit product, i.e. at least \(p^2/2\)
+products, worse than \(p^2/3\). The \(x\)-fixing class reaches 3 per
+product only with three pure monomials per product, so the fair test is
+3+3 monomials (not done). The selection runs (at most 3 products at
+\(p=5\), at most 2 at \(p=7\)) were UNKNOWN; at \(p=7\) two products cover
+at most 4 of 7 diagonals by the table, so that instance is infeasible.
