@@ -94,3 +94,13 @@ six-page proof of the fixed-parameter theorem (R008,
 [proofs/FPT_SUMMARY.md](proofs/FPT_SUMMARY.md). It has no author line and
 states its review status. Build: `pdflatex fpt_theorem.tex` twice in
 `papers/`.
+
+
+## Recovered hardness proofs (originating conversation, 2026-11-29)
+
+The complete normalized proofs are now available:
+- [R006 sharp unified forcing](proofs/R006_SHARP_FORCING.md), including the mixed-interference argument and the original O(t^{3/2}) threshold.
+- [R007 linear-parameter hardness](proofs/R007_LINEAR_HARDNESS.md), the main hardness theorem for Paper I.
+- [HARD02 independent CLIQUE route](proofs/HARD02_CLIQUE_HARDNESS.md), retained as an alternative.
+
+These restore the previously missing mathematical evidence; they are not verbatim historical sources and remain PENDING AUDIT. Quinlan (2011) supplies the classical arbitrary-field trivial-spectrum bound needed by R002. R029 is retained as an elementary quadratic-threshold alternative. The user directs that redundant hardness parameter optimization stop; prioritize proof audit and algorithm-side research. State complexity transfers unconditionally, without assuming ETH. Earlier historical descriptions of missing proofs above and in the archive refer to the pre-recovery state.
