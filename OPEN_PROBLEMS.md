@@ -165,3 +165,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 - [Two-row compatibility](proofs/R034_TWO_ROW_COMPATIBILITY_02.md): only active target is unrestricted nonharmonic two-row strength [p,p+1]; p7 lambda3 is the first genuine instance, p5 already exact 5. Beyond LB41 must allow multi-monomial pure factors, pure-product cancellations, or cancellations across row coefficients. Other branches remain frozen. The [spectral pricing note](proofs/VP_VNP_TRANSFER_NOTE.md) limits the direct uniform certificate but not all spectral techniques.
 
 - (round 345) Problem (\(\star\star\)) of proofs/INVARIANT_LOWER_BOUND.md: balanced rank of \(Q_p\) for decompositions invariant under a translation subgroup of order \(p\) fixing no variable group: between \(p\) and \(O(p^2)\).
+
+## Three-rows conjecture for orbit products (round 362)
+
+For the translation \(g\) fixing the \(x\)-group and products \(A_iB_i\) with factors linear in \(x\) plus pure: do \(k\) products per orbit cover at most \(3k\) rows of \(Q_p^{(\lambda)}\)? Proved: rows \(\le\) number of cross-type pure monomials. Evidence: exhaustive single products at p = 5, exhaustive four-monomial spokes at p = 11 (proofs/R034_GENERALIZATION_CLAUDE_01.md sections 4, 15). Also open: tiles for infinitely many N (R044).

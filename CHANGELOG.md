@@ -472,3 +472,7 @@
 ## Round 361 — 2026-11-30
 
 - R044: tiling theorem; \(\sigma(Q_p^{(\lambda=3)})\le\frac{23}{68}p^2+O(p)\) for all primes (tiles up to N = 68); r374.py to r376.py.
+
+## Round 362 — 2026-11-30
+
+- Proposition rows \(\le\) pure monomials; exhaustive search for four-row spokes at p = 11 (none); three-rows conjecture recorded in OPEN_PROBLEMS.md.

@@ -1,0 +1,3 @@
+p 11 lambda 3 mode 31 representatives 6 done 6 histogram of rows gained by the spoke: {0: 33760, 1: 33862, 2: 1244, 3: 14}
+p 11 lambda 3 mode 22 representatives 6 done 6 histogram of rows gained by the spoke: {0: 36931, 1: 17347, 2: 802}
+p 11 lambda 2 mode 31 representatives 6 done 6 histogram of rows gained by the spoke: {0: 33810, 1: 33801, 2: 1225, 3: 44}

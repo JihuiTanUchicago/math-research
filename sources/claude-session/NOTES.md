@@ -4529,3 +4529,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mv (round 360) r373 (extra hubs, packing choice): lambda=3: 25,57,77,121,152,228,347,369,519,658,691 (p=7..43). lambda=2: 26,56,77,134,151,228 (worse than LB34 49,71,109,141,193: corrections ~p vs p/3). R043.
 
 ## 6mw (round 361) tiles mod N=2+3m (lambda=3: N=5,8,11,17,20,32,44,59,68): sigma <= ((1+m)/(2+3m)) p^2 + O(p); best 23/68. Residual: yy/zz/ww classes invariant under row translation, yz/yw/zw not. R044.
+
+## 6mx (round 362) rows <= number of cross pure monomials (proved). r377: 4-monomial spokes on hub y0w0, p=11: max gain 3 (lambda 2, 3; shapes 3+1, 2+2). Conjecture: k products -> <= 3k rows.

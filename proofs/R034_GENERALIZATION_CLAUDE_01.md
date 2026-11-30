@@ -565,3 +565,42 @@ part of the corrections merges across copies; the rank grows linearly in
 the number of copies (15, 53, 71 in the three checks). (iii) For
 \(\lambda=2\) tiles exist as well (\(N=5,8,11,20,35,44\)) but LB34 already
 has the coefficient \(1/3\).
+
+## 15. Towards the barrier at ratio 3 (round 362)
+
+**Proposition (rows \(\le\) monomials).** In the criterion of sections 1
+and 9, a row \(a\) can be covered only if some cross-type monomial \(m\)
+of some \(P_i\) or \(P_i'\) has \(\operatorname{row}(m)=a\), where
+\(\operatorname{row}(y_iz_j)=j-i\),
+\(\operatorname{row}(y_iw_k)=k-\lambda i\),
+\(\operatorname{row}(z_jw_k)=(\lambda j-k)/(\lambda-1)\). Hence the number
+of covered rows is at most the number of cross-type pure monomials.
+
+*Proof.* The span \(\sum_i\operatorname{Tr}(WP_i)+\operatorname{Tr}(WP_i')\)
+is contained in the span of the orbit sums \(\operatorname{Tr}(v\,m)\),
+\(v\) a variable, \(m\) a pure monomial. Orbit sums of distinct orbits
+are linearly independent, so \(T_a\) lies in that span only if \(T_a\)
+equals some \(\operatorname{Tr}(v\,m)\), i.e. \(v\,m\) is a monomial
+\(y_iz_{i+a}w_{a+\lambda i}\) of \(T_a\); then \(m\) is one of its three
+sub-pairs and \(\operatorname{row}(m)=a\). \(\square\)
+
+So a ratio above 3 needs products with more than three effective pure
+monomials. **Exhaustive search** (`experiments/a-strength/r377.py`,
+\(p=11\); hub pure part \(y_0w_0\); one spoke with four cross-type
+monomials and termwise \(PP'=0\); \(m_0\) up to the symmetries fixing the
+hub):
+
+| \(\lambda\) | shape | spokes | rows gained: 0 / 1 / 2 / 3 / 4 |
+|---|---|---|---|
+| 3 | \(3+1\) | 68 880 | 33 760 / 33 862 / 1 244 / 14 / 0 |
+| 3 | \(2+2\) | 55 080 | 36 931 / 17 347 / 802 / 0 / 0 |
+| 2 | \(3+1\) | 68 880 | 33 810 / 33 801 / 1 225 / 44 / 0 |
+
+No spoke gains four rows. (In the \(3+1\) cases with gain 3 one of the
+three monomials of \(P\) is the hub monomial \(y_0w_0\) itself.) With
+section 4 (exhaustive single products at \(p=5\)) and the random
+searches, all evidence says: **\(k\) orbit products cover at most \(3k\)
+rows** (conjecture; no proof). If true, every construction of this type
+(orbits of the translation fixing \(x\), factors linear in \(x\) plus
+pure) is limited to \(p^2/3+O(p)\), which LB34 (\(\lambda=2\)) attains and
+R044 approaches for \(\lambda=3\) (\(23/68\)).
