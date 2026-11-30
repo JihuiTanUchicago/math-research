@@ -1,0 +1,5 @@
+p 13 lambda 3 aaa:1 aab:1 aad:1 aag:1 abb:1 abd:2 abg:2 add:1 adg:2 agg:1 bbb:1 bbd:1 bbg:1 bdd:1 bdg:2 bgg:1 ddd:1 ddg:1 dgg:1 ggg:1
+p 13 lambda 2 aaa:1 aab:1 aad:1 aag:1 abb:1 abd:3 abg:3 add:1 adg:2 agg:1 bbb:1 bbd:1 bbg:1 bdd:1 bdg:2 bgg:1 ddd:1 ddg:1 dgg:1 ggg:1
+p 11 lambda 6 aaa:1 aab:1 aad:1 aag:1 abb:1 abd:3 abg:3 add:1 adg:2 agg:1 bbb:1 bbd:1 bbg:1 bdd:1 bdg:2 bgg:1 ddd:1 ddg:1 dgg:1 ggg:1
+p 11 lambda 10 aaa:1 aab:1 aad:1 aag:1 abb:1 abd:3 abg:3 add:1 adg:2 agg:1 bbb:1 bbd:1 bbg:1 bdd:1 bdg:2 bgg:1 ddd:1 ddg:1 dgg:1 ggg:1
+p 11 lambda 4 aaa:1 aab:1 aad:1 aag:1 abb:1 abd:2 abg:2 add:1 adg:2 agg:1 bbb:1 bbd:1 bbg:1 bdd:1 bdg:2 bgg:1 ddd:1 ddg:1 dgg:1 ggg:1

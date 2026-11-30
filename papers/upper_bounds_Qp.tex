@@ -20,7 +20,7 @@ $p\ge5$, by removing the isolated end of LB34's chain of correction terms. For
 $\lambda=3$ we give a two-product five-row gadget with an explicit correction count,
 $\sigma(Q_p^{(3)})\le\bigl(2\lfloor p/5\rfloor+(p\bmod5)\bigr)p+4\lfloor p/5\rfloor+1$,
 and, via hub-and-spoke gadgets and tilings, $\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+320p+39$ ($p>228$). We also show that one orbit
-product with a monomial $P'$ and $|P|\le2$ covers at most two rows unless $\lambda$ is
+product with a monomial $P'$ and $|P|\le3$ covers at most two rows unless $\lambda$ is
 harmonic ($\lambda\in\{2,1/2,-1\}$), where three is the maximum. An exact SAT formulation of the correction problem gives the records
 in Table~\ref{tab:rec} and optimality statements within fixed pure parts.
 All statements are computer-checked by full expansion for the primes listed; the
@@ -183,8 +183,8 @@ $(p^2+1)/2$ for $\lambda=3$.}\label{tab:rec}
 
 \section{Limits of the method}
 \begin{theorem}[one product]\label{thm:D}
-Let $\lambda\notin\{0,1\}$. An orbit product with $P'$ a cross monomial $m_0$ and $P$ a sum
-of at most two cross monomials, $\Tr(Pm_0)=0$, covers at most $3$ rows, and at most $2$
+Let $\lambda\notin\{0,1\}$ and $p\ge5$. An orbit product with $P'$ a cross monomial $m_0$ and $P$ a sum
+of at most three cross monomials, $\Tr(Pm_0)=0$, covers at most $3$ rows, and at most $2$
 unless $\lambda\in\{2,1/2,-1\}$; for these $3$ is attained (e.g.\ $\lambda=2$, $P'=y_0z_0$,
 $P=y_1z_0+y_0w_1$, rows $0,\pm1$).
 \end{theorem}
@@ -202,8 +202,14 @@ $\ell(m_0)\cup\ell(m_1)\cup\ell(m_2)$; a third row requires $\mathrm{type}(m_0)=
 $m_2=g^cs_0\cdot a_0$, and two diagonal conditions whose difference is
 $\sigma(\lambda-2)$, $\sigma(2\lambda-1)$ or $\sigma(\lambda+1)$ according to the groups, $\sigma\ne0$.
 \end{proof}
-Computationally the bound $2$ for $\lambda=3$ also holds for $|P|=3$ at $7\le p\le19$, and
-the number of two-row products ($\lambda=3$, $|P|\le2$) is $36(p-1)$ for $7\le p\le31$.
+For $|P|=3$ the trace condition leaves two cases. If two monomials share no variable with
+$m_0$, they are $g^{\pm e}m_0$ and lie on $\ell(m_0)$, so the covered rows lie on two lines. If
+all three share a variable with $m_0$, delete generators containing a class that occurs
+nowhere else (it cannot cancel); a single monomial of type $UW$ or $VW$ makes whole
+families private. A case analysis on the numbers of such monomials leaves one
+three-row case, $P=(u_0,v)+(u,v_0)+(u_0,w)$ with $m_0=(u_0,v_0)$, whose conditions are those of the pair $(u_0,w)+(u,v_0)$
+above. Computationally (all configurations, $7\le p\le23$) the maxima agree; the number
+of two-row products ($\lambda=3$, $|P|\le2$) is $36(p-1)$ for $7\le p\le31$.
 
 \begin{conjecture}[three rows]
 For the translation $g$, $k$ orbit products cover at most $3k$ rows.

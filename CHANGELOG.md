@@ -613,3 +613,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 388 — 2026-11-30
 
 - R055: single product with |P| = 3: share1+pair case proved for all lambda, p (at most 2 rows); share3 at most 2 rows for lambda = 3 up to p = 23 (r402.py); heredity conjecture checked at p = 11, 13 (r403.py).
+
+## Round 389 — 2026-11-30
+
+- R056: proof of the share3 case by peeling and a case analysis on the gamma/delta counts; with R054, R055(a): one product with P' a monomial and |P| <= 3 covers at most 2 rows for non-harmonic lambda, all primes. r404.py maxima by kind. Manuscript Theorem 5 extended.

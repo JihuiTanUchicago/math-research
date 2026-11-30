@@ -1615,3 +1615,60 @@ rows. (b) Computational: share3 products cover at most 2 rows for \(\lambda=3\),
 the rows of a share3 product are covered by a sub-product of at most two of its
 monomials; with R054 this would give \(|P|\le3\): at most 3 rows, at most 2
 unless \(\lambda\in\{2,1/2,-1\}\), for all primes.
+
+## 43. Proof of the share3 case; |P| <= 3 settled for all primes (round 389, R056)
+
+\(m_0=(u_0,v_0)\) of type \(UV\), \(W\) the third group. A monomial sharing a variable
+with \(m_0\) is of one of four kinds: \(\alpha=(u_0,v)\), \(\beta=(u,v_0)\) (type \(UV\)),
+\(\gamma=(u_0,w)\) (type \(UW\)), \(\delta=(v_0,w)\) (type \(VW\)). \(H_t\) denotes the class
+vector of \(\operatorname{Tr}(tP)\); grounded classes are \([tm_0]\).
+
+**Peeling lemma.** If a class (not a row) occurs in exactly one remaining
+generator \(H_t\) and is not grounded, \(H_t\) can be deleted (its coefficient
+in any representation of a row is 0); iterate. \(H_{u_0}\) and \(H_{v_0}\) are
+\(\equiv0\) modulo grounded classes (every term is zero or a \([tm_0]\)).
+
+**Profiles.** For \(t\in W\): \(\alpha,\beta\) give \(yzw\)-points, \(\gamma\) gives \(W^2U\), \(\delta\)
+gives \(W^2V\). For \(t\in U\): \(\alpha,\beta\) give \(U^2V\) (as do grounds), \(\gamma\) gives
+\(U^2W\), \(\delta\) a point of \(\ell(\delta)\). For \(t\in V\): \(\alpha,\beta\) give \(V^2U\) (as do
+grounds), \(\gamma\) a point of \(\ell(\gamma)\), \(\delta\) gives \(V^2W\). A single \(\gamma\) makes its
+\(U^2W\) classes \([uu_0w_\gamma]\) and \(W^2U\) classes \([wu_0w_\gamma]\) private (equality forces a
+translation fixing \(u_0\)), so it deletes all \(H_u\) and all \(H_w\), \(w\ne w_\gamma\);
+symmetrically for a single \(\delta\).
+
+Let \(c_\gamma,c_\delta\) be the numbers of \(\gamma,\delta\) monomials (\(c_\gamma+c_\delta\le3\)).
+
+- \((1,1)\): only \(H_{w^*}\) can survive (\(w^*=w_\gamma=w_\delta\)), a single point: \(\le2\) rows.
+- \((1,2)\), \((2,1)\): surviving \(yzw\)-points all lie on \(\ell(\gamma)\) (resp. \(\ell(\delta)\)): \(\le2\).
+- \((3,0)\), \((0,3)\): only \(H_v\) (resp. \(H_u\)) carry points, triples on three parallel
+  lines with disjoint supports; a point is covered only if the other two points of
+  its triple are the grounded intersections with \(\ell(m_0)\); two such would make
+  one triple fully grounded: \(\le2\).
+- \((2,0)\), \((0,2)\): after peeling (private \(W^2U\) for \(w\notin\{w_1,w_2\}\), private
+  \(U^2W\) in \(H_{g^{\pm c}u_0}\), private \(V^2U\) in \(H_v\) except one \(v^*\)) the survivors
+  are \(H_{w_1}+H_{w_2}\) and \(H_{v^*}\), two weight-two vectors of ungrounded points:
+  only \(d(m_0)\), 1 row.
+- \((0,0)\): only \(H_w\) carry points, triples on lines parallel to \(\ell(m_0)\) and
+  distinct from it; at most two of the three lines coincide (an \(\alpha\) and a \(\beta\));
+  no combination has weight 1: 1 row.
+- \((1,0)\) with \(X_1,X_2\in\{\alpha,\beta\}\) (and \((0,1)\) symmetrically): survivors \(H_{w_\gamma}=
+  [w_\gamma X_1]+[w_\gamma X_2]\) (no non-\(yzw\) part) and \(H_v\) (point \(c_v\in\ell(\gamma)\) plus \(V^2U\)
+  terms). \([w_\gamma\alpha]\in\ell(\gamma)\), \([w_\gamma\beta]\notin\ell(\gamma)\). So for \(\alpha\alpha\), \(\beta\beta\) all
+  usable points are on \(\ell(\gamma)\): \(\le2\). For \(X_1=\alpha=(u_0,v_1)\), \(X_2=\beta=(u_1,v_0)\),
+  \(u_1=g^eu_0\): covered rows \(\subseteq\{d(m_0),\ a_\beta=[w_\gamma u_1v_0],\ c_v\}\); \(a_\beta\) is covered iff
+  \(H_{v_1}\) is grounded iff \(v_1=g^ev_0\); \(c_v\) (\(v\ne v_1\)) iff \([vu_0v_1]=[vu_1v_0]\), i.e.
+  \(v_1=g^{-2e}v_0\); both would give \(3e=0\). Hence three rows iff \(v_1=g^ev_0\),
+  \(a_\beta\in D\) and \(c_{v_1}=[(g^ev_0)\gamma]\in D\): exactly the conditions of R054 case (ii)
+  for the sub-product \(\gamma+\beta\) (\(s=U\), \(a=V\), \(b=W\)), so \(\lambda\in\{2,1/2,-1\}\).
+
+**Theorem (R056).** For \(\lambda\notin\{0,1\}\) and \(p\ge5\), a share3 product covers at
+most 3 rows, at most 2 unless \(\lambda\in\{2,1/2,-1\}\), and a three-row share3 product
+contains an R054 three-row pair. With R054 and R055(a): **one orbit product with
+\(P'\) a cross monomial and \(|P|\le3\) covers at most 2 rows for every non-harmonic
+\(\lambda\) and every prime \(p\ge5\)** (in particular \(\lambda=3\), \(p\ge7\)), and at most 3 for
+harmonic \(\lambda\).
+
+Check by kinds (`r404.py`, `r404_results.txt`): maxima per kind multiset at
+\(p=13\), \(\lambda=2,3\) and \(p=11\), \(\lambda=4,6,10\): 3 only for \(\{\alpha,\beta,\gamma\}\), \(\{\alpha,\beta,\delta\}\)
+at harmonic \(\lambda\); \(\{\alpha,\gamma,\delta\}\), \(\{\beta,\gamma,\delta\}\), \(\{\alpha,\beta,\gamma/\delta\}\) reach 2;
+all others 1; every observed maximum is within the proved bound.

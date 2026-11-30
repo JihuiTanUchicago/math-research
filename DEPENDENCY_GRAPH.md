@@ -215,3 +215,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R054 (round 387): R053, line picture (section 26) -> R054 (single product, |P| <= 2, all primes; third row iff lambda harmonic). Manuscript updated with R052, R054 and the p <= 67 table.
 
 - R055 (round 388): R054, support lemma (section 15) -> R055 (|P| = 3: share1+pair proved; share3 computational to p = 23; heredity conjecture).
+
+- R056 (round 389): R054, R055 -> R056 (share3 case; |P| <= 3 settled for all primes).
