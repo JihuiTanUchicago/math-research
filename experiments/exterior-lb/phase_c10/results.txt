@@ -1,0 +1,30 @@
+Actual local runs; combined graph stage rerun before archive.
+
+hist [((False, 3, 'extend'), 9), ((True, 2, 'lowdim'), 210), ((True, 3, 'excluded'), 3465), ((True, 3, 'extend'), 3627), ((True, 3, 'zero_pair'), 603)]
+cases Counter({'extend': 3636, 'excluded': 3465, 'zero_pair': 603, 'lowdim': 210})
+passed 4449
+symmetries 108
+hist Counter({'completions': 30188, 'tested_cases': 4239, 'excluded': 3465, 'lowdim': 210, 'tested_orbits': 104})
+c=0 orbit 3 completions 91 individual 0 common 0 weight 9
+total completions 30188 all individual 26649 common 8708 remaining orbits 60 weighted cases 2574
+cases 8708 graph kernel projected dim hist Counter({6: 8520, 7: 2250, 8: 1186, 5: 648, 10: 72, 9: 61, 11: 53}) h count Counter({1: 5292, 2: 3131, 4: 205, 6: 52, 3: 24, 8: 4})
+graph records 12790 a triples 1371136 individual compatible 47096 common 280 remaining records 52 orbits 6 weighted cases 270
+hist Counter({'degree-one instances': 7616, 'graph lifts': 952}) distinct records 0
+
+Dimension-three projected case tested separately:
+case 27 128 27 rank2 projected graph h and dims [(12,11),(28,11),(44,11),(60,11)]
+graph records 4 a triples 8192 individual compatible 0 common 0 remaining records 0 orbits 0 weighted cases 0
+
+Remaining dim D=2 pairs: 210
+orbit 1 8 54
+orbit 1 72 27
+orbit 7 56 6
+orbit 7 504 3
+orbit 9 9 27
+orbit 9 64 27
+orbit 9 73 27
+orbit 63 63 3
+orbit 63 448 3
+orbit 63 511 3
+orbit 73 9 27
+orbit 511 63 3
