@@ -116,3 +116,7 @@ The user's latest instructions supersede historical algorithm-side directions ab
 ## Phase C initial batch (Phase B still partially open)
 
 [EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md) records LB08–LB11. All three full flattenings can occur at strength two, so full flattenings are not a reliable strength certificate. New four-partite MDS-code candidate Q_p has p≤σ≤p² and h_gamma≤p−2; invariant balanced rank sum is exactly p², with quadratic lower bound for invariant exterior lifts only. Active target: quantify arbitrary symmetry-breaking cancellation. AP9/AP10/XOR10 remain unresolved after timeout; no lower-bound inference from it. No SAT algorithm or FPT/hardness optimization, no deadline.
+
+## Phase C second batch
+
+[Canonical-space rigidity and cancellation tradeoffs](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md) (LB12–LB14). Improved ordinary and invariant upper bound to (p²+1)/2. Exact restricted minimum in S=span(F_c,B,D) is (p²+1)/2, without invariance; full kernel of multiplication on Λ²S has dimension two. Any O(p)-length unrestricted lift requires Ω(p³) off-code cancellation positions and Ω(p) Fourier charges in some component. These conditions do not prove an unrestricted superlinear bound. Next: quantify rank reduction when arbitrary outside directions are introduced. Phase B unresolved intervals unchanged. No deadline or frozen-line optimization.

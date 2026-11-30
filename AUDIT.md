@@ -355,3 +355,7 @@ LB05 to LB07 checked by hand, no gap; all bitmask witnesses re-verified
 (`experiments/a-strength/r331.py`). The method's ceiling is
 \(\lfloor(n-1)/3\rfloor\). R032 duplicates the file's XOR8/AP8 result
 (found concurrently, different witnesses).
+
+## Phase C second batch
+
+[Proofs](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md) and experiments/exterior-lb/phase_c2_*: exact binary elimination verified all four canonical-space lifts at p=3,5,7; product witnesses verified; 1200 seeded diagonal-rank checks passed. Fixed-factor search sampled 30000 candidates without witness; balanced rank search produced upper certificates only. LB12–LB14 written proofs with restricted/unrestricted distinctions explicit. No general superlinear result.

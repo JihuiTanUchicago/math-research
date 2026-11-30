@@ -285,3 +285,9 @@
 - Cross-check of the owner's EXPLICIT_LOWER_BOUNDS_PHASE_B.md (no gap);
   witnesses re-verified (r331.py); ceiling of residual divided powers
   recorded in LOWER_BOUND_METHODS_NOTES.md.
+
+## Exterior lower bounds: Phase C second batch
+
+- Added [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md): improved upper bound, exact canonical-space rigidity and cancellation/charge tradeoffs.
+- Executed and archived p=3,5,7 exact restricted lift enumeration, 1200 sparse matrix checks, fixed-factor and balanced witness searches. No exclusion from failed searches.
+- Incorporated R033/F011 method-cap note and preserved concurrent R008 audits and AP9/XOR10 unknown results.
