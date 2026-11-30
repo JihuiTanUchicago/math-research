@@ -4234,3 +4234,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Rank 16: gamma_4 != 0, gamma_5 = 0: consistent with sigma = 4 under R010.
 - R010 mechanism checked numerically: gamma_2(A B) = 0 on 300 random products, gamma_3(A1 B1 + A2 B2) = 0 on 100 random
   instances (n = 12, sparse quadrics).
+
+## 6ku (round 307) complete proof of R010 written (proofs/DIVIDED_POWER_BOUND.md in the repo)
+- Gamma(Q) = prod over monomials (1 + tau m); additivity because (1 + tau m)^2 = 1; Gamma(A B) = 1 + tau A B because the
+  nonzero terms of the tau^j coefficient are indexed by bijections (j! of them, even for j >= 2). No step failed.
+  Holds for products of arbitrary positive-degree elements over F2. Top coefficient gamma_t = prod A_i B_i.

@@ -79,3 +79,9 @@
 - Second-party small-case checks of R011 and R010 added to the audit
   record (`r306.py`). Rank 8 confirmed without R010; ranks 12 and 16
   consistent, conditional on R010. No status change.
+
+## Round 307 — 2026-11-30
+
+- Added a complete second-party proof of R010
+  ([proofs/DIVIDED_POWER_BOUND.md](proofs/DIVIDED_POWER_BOUND.md)) and
+  linked it from the registry row. Status unchanged (PENDING AUDIT).

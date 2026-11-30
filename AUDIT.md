@@ -80,3 +80,14 @@ Reviewer: Claude session. Code and output: `experiments/a-strength/r306.py`,
 
 Not checked: general rank, the elementary-sum and slice statements of R011.
 No status was changed.
+
+## R010, round 307
+
+A complete proof of R010 was written from scratch
+([proofs/DIVIDED_POWER_BOUND.md](proofs/DIVIDED_POWER_BOUND.md)): product
+formula for the generating function, additivity, vanishing of
+\(\gamma_j(AB)\) for \(j\ge2\) by a count of bijections. No step failed.
+The statement holds for products of arbitrary positive-degree elements
+over \(\mathbb F_2\). This is a second proof by a second party; the proof
+text itself has not been reviewed by anyone else. With it, the rank-12 and
+rank-16 lower bounds of the round-306 entry rest on a written proof.
