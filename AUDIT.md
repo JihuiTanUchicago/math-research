@@ -347,3 +347,7 @@ n = 8 candidates (R032), witnesses verified by multiplication.
 ## Exterior lower bounds: first Phase C batch
 
 LB08–LB11 complete written arguments, pending audit. Actual computations: six low-strength full-flattening examples, ten MDS-code rank/slice/orbit checks, exact divided-power coefficients for p=3,5,7, four prior witnesses reverified. Nine symplectic-pivot solver branches and one fixed-factor test all returned unknown. No numerical invariant-rank verification, complete new finite exclusion, or unrestricted superlinear lower bound. The new literature note is scoped to the two-partition crossing model; no Lean build was run. See [proof note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md).
+
+## Phase C second batch
+
+[Proofs](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md) and experiments/exterior-lb/phase_c2_*: exact binary elimination verified all four canonical-space lifts at p=3,5,7; product witnesses verified; 1200 seeded diagonal-rank checks passed. Fixed-factor search sampled 30000 candidates without witness; balanced rank search produced upper certificates only. LB12–LB14 written proofs with restricted/unrestricted distinctions explicit. No general superlinear result.
