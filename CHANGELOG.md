@@ -358,3 +358,7 @@
 
 - Added [LB32–LB33](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md), complete b=0 dimension-three contraction exclusion, 108 target symmetries, graph recovery and 7616 inconsistent full degree-one systems. Reproduction scripts and actual output archived; 12 unresolved dimension-two orbits listed.
 - Preserved concurrent round 337's case (5,4) working notes and failed filters.
+
+## Round 338 — 2026-11-30
+
+- Q3_CASE_54.md sections 5 to 7: branch \(b\ne0\) inside the hyperplane, sizes of the completion problems, location of the degree-two obstruction; r341.py gained options to impose subsets of the degree-two equations; r345 to r347.

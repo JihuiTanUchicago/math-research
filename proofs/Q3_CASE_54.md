@@ -98,3 +98,32 @@ complement \((R_1,R_2)\); if not, it reads \(R_1R_2=V_1V_2\).
 Consequences free of the complement (by LB30, any three elements of
 \(U_4\) multiply to zero): the cubics of items 1 and 2 are killed by
 \(V(k_1)V(k_2)\), and the product of two of them by any \(V(k)\).
+
+## 6. Sizes of the completion problems modulo w, branch b != 0 (round 338, exploration)
+
+`experiments/a-strength/r345.py`, 300 random \((\lambda,b,w)\): the image
+\(\bar D=\bar B(\ker b)\subseteq\Lambda^2(H/w)\) (seven variables) has
+dimension 2 in 299 cases. The linear system \(\bar V_1R_1+\bar V_2R_2=0\)
+(isotropic sub-case) has solution spaces of dimension 8 to 23, of which 3
+are trivial; the annihilator \(\{R:R\bar V_1\bar V_2=0\}\) (candidates for
+\(R_1\) in the non-isotropic sub-case \(R_1R_2=\bar V_1\bar V_2\)) has
+dimension 14 to 18. So a complete enumeration of the projected kernels
+containing \(\bar D\) costs between \(2^5\) and \(2^{20}\) candidates per
+triple in the first sub-case and about \(2^{12}\) to \(2^{16}\) linear
+solves in the second; with about \(9\cdot10^5\) triples (before the 108
+symmetries) this needs compiled code. Cheap tests that avoid the
+completion (products with \(\bar V_1\bar V_2\), the \(\gamma_3\) identity)
+give only one equation each and do not prune.
+
+## 7. Where the degree-two obstruction sits (data)
+
+- For three solutions of the \(x\)-degree \(\le1\) relaxation (one in case
+  (5,4)), the residual system of `r341.py` is already inconsistent when
+  only ONE of the three pairs \(x_ax_{a'}\) is imposed (`r346.py`).
+- Conversely a 3-product decomposition of \(Q_3|_{x_2=0}\) gives pure data
+  for which the pair \(x_0x_1\) is consistent; in the one sample obtained
+  (`r347.py`) \(T_0,T_1\in W\cdot U_0\) but \(T_2\notin W\cdot U_0\)
+  (\(\dim U_0=6\), \(\dim W\cdot U_0=42\) of 84).
+So the two kinds of partial solutions found so far fail at different
+stages: either a single degree-two pair, or the degree-one membership of
+the third slice.

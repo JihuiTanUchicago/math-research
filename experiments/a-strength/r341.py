@@ -43,7 +43,7 @@ def solve_affine(cols,target):
         if h not in basis: return None,ker
         c^=basis[h][0]; sol^=basis[h][1]
     return sol,ker
-def pipeline(FG,TL=120,verbose=True):
+def pipeline(FG,TL=120,verbose=True,use_pairs=(0,1,2),use_deg3=True):
     t=len(FG)
     if not quad_quad_zero(FG): return 'BAD INPUT: sum F_i G_i != 0',None
     # unknown index for degree one: (i, side, j): side 0 = a_i (multiplies G_i), side 1 = b_i (multiplies F_i)
@@ -89,6 +89,7 @@ def pipeline(FG,TL=120,verbose=True):
         elif rhs: S.add_clause([kap[0][0] if d else al[0][0]]); S.add_clause([-(kap[0][0] if d else al[0][0])])
     # degree two
     for pi,(a,a2) in enumerate(prs):
+        if pi not in use_pairs: continue
         for (u,v) in P2:
             acc={}
             for i in range(t):
@@ -98,7 +99,7 @@ def pipeline(FG,TL=120,verbose=True):
                 if FG[i][0]>>I2[(u,v)]&1: acc[be[pi][i]]=acc.get(be[pi][i],0)^1
             emit(acc)
     # degree three
-    for j in range(NW):
+    for j in (range(NW) if use_deg3 else []):
         acc={}
         for pi,(a,a2) in enumerate(prs):
             a3=3-a-a2
@@ -135,6 +136,7 @@ def pipeline(FG,TL=120,verbose=True):
             for q in B:
                 if not set(p)&set(q): acc^={frozenset(p+q)}
     Q={frozenset((a,3+b,6+(a+b)%3,9+(a+2*b)%3)) for a in range(3) for b in range(3)}
+    if tuple(use_pairs)!=(0,1,2) or not use_deg3: return 'PARTIAL SYSTEM SAT',fac
     return ('YES (verified by multiplication)' if acc==Q else 'INTERNAL ERROR: residual SAT but product mismatch'),fac
 if __name__=='__main__':
     # tests: pure data of a known decomposition given as a 'v' line of r332d/r336 style (pairs of 12 variables, A rows then B rows)

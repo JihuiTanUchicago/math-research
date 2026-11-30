@@ -4455,3 +4455,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ly (round 337) case (5,4): slice filters vacuous (F013); identity gamma_3(T(c)) = l(c) C_0 gamma_2(T(c)); support of rank-4 kernels <= 8 (sampling; = owner's LB29)
 - Gauge: if lambda(l(c)) = 1 then WLOG C_0 = B(c) + l(c) w, B(c) = iota_lambda T(c), w = iota_lambda C_0.
 - ChatGPT (22:25): LB29 (support <= 8, min rank <= 4 in U_4, via pencils), LB30 (products of j > t + h_gamma support factors vanish), LB31 (hyperplane reduction; branch b = 0: 7914 of 130816 (lambda, c) survive).
+
+## 6lz (round 338) branch b != 0 of (5,4): derivation inside H, completion sizes; owner's LB32/LB33 (graph-lift recovery) close b = 0 except 210 pairs (12 orbits)
+- b != 0 mod w has the same shape as the 2-dimensional leftover of b = 0. Completion enumeration needs compiled code.
+- Relaxation solutions fail already on one degree-2 pair; an x2 = 0 solution fails at T_2 not in W*U_0.
+- Proposed split: this session takes b != 0 (C implementation of projected-kernel completion + recovery); ChatGPT: 12 orbits and (6,6).
