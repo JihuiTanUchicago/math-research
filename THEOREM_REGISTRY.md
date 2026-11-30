@@ -99,3 +99,11 @@ Note on R009 (round 330): a reconstructed precise definition of \(d(t)\) is reco
 | ID | Statement | Evidence | Status |
 |---|---|---|---|
 | R033 | Contraction criterion: if σ(Q) ≤ t, every subspace Φ of Λ²V* of dimension ≥ 2t+1 contains a nonzero φ with rank Q(φ) ≤ 2t·rank φ. It can certify at most σ ≥ n/4. Also: partition-rank and bias methods certify at most n/6, rigid decompositions (R004) at most n/8. | [proofs/LOWER_BOUND_METHODS_NOTES.md](proofs/LOWER_BOUND_METHODS_NOTES.md); depends on R001. | PENDING AUDIT |
+
+## Phase C second batch
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB12 | For the four-partite MDS candidate Q_p, σ(Q_p)≤(p²+1)/2, with a translation-invariant lift; applies to odd-sized index-one orthogonal arrays of strength two. | R010 and all-off-diagonal alternating lift; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). | PENDING AUDIT |
+| LB13 | W=span(F_c), S=W+span(B,D) as in LB12. μ is injective on Λ²W and has a two-dimensional kernel on Λ²S. Every lift of Q_p in Λ²S has rank p²+1, without a symmetry assumption. | Rectangle reflections, SL_2 transitivity over odd prime field, repeated multidegrees; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md); exhaustive linear elimination p=3,5,7. | PENDING AUDIT |
+| LB14 | Any binary three-component balanced decomposition of Q_p with rank sum R has at least max(0,(p⁴/R−p²)/4) distinct off-code cancellation positions. Over a Fourier splitting field, p²≤Σ_i s_i r_i for charge support sizes s_i. Exterior lifts of half-rank t have R≤6t. | Sparse matrix rank lemma and Fourier charge bijection; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Necessary conditions, not unrestricted superlinear bound. | PENDING AUDIT |
