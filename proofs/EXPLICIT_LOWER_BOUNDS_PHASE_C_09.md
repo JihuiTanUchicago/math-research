@@ -7,8 +7,8 @@ Initial main 60c784ca; synchronized d8fc76122502419dd5392dd0d0e100ae7b79d4f2 bef
 **Theorem (finite computation with analytical reductions).** Let W=F2^9, and let F,G,D,E be four independent elements of Λ²W with FG=DE. Their common linear support has dimension at most eight. Moreover their four-dimensional span contains a nonzero quadratic of alternating rank at most four.
 
 Proof. First suppose the support contains a rank-two element. Complete that element to a symplectic basis for the rank-four kernel lift, so that it is F=uv and the equation is FG=DE. Split W=span(u,v)⊕Z. Write
-D=D0+ua+vb+d uv, E=E0+uc+ve+e uv, G=G0+ug+vh+f uv,
-where a,b,c,e (the vector e here, not the scalar coefficient of uv) lie in Z. To avoid that notational collision use E=E0+uc+vk+e uv in the following equations. Comparison by degree in u,v gives
+D=D0+ua+vb+d uv, E=E0+uc+vk+e uv, G=G0+ug+vh+f uv,
+where a,b,c,k,g,h lie in Z and d,e,f are scalars. Comparison by degree in u,v gives
 D0E0=0,
 D0 c+E0 a=0, D0 k+E0 b=0,
 G0=d E0+e D0+a k+b c.
@@ -38,7 +38,7 @@ For a rank-four pure kernel, all triple products of its support vanish. For a ra
 
 Write a hypothetical decomposition Q3=AC+FG+DE in a symplectic basis with A pure projection zero. Pure factors F0,G0,D0,E0 form a rank-four kernel support U4. LB29 implies there is a nonzero covector λ on the nine-dimensional W such that all U4 lie in Λ²L, L=ker λ. There are only 511 choices of λ before symmetries; this is not a count of all pure data. The remaining pure factor C0 and the orientation of U4 within L still need enumeration. Let T_i be the three cubic slices, a_i the x_i linear coefficient of A, c=ι_λ C0∈L, b_i=λ(a_i), B_i=ι_λ T_i∈Λ²L. Contract the degree-one equation of the decomposition:
 $$ B_i=b_i C_0+a_i c+V_i,\quad V_i\in U_4.$$
-In the subcase b=0 (all three b_i vanish), the B_i are in U4 modulo the ideal (c), hence B0B1B2 is zero modulo (c) by LB30. For c≠0 this means c lies in the linear wedge-annihilator of B0B1B2 on L. For c=0 the triple product must itself vanish. The contraction calculations for all 511 λ show exactly 9 zero triple products, and distribution of annihilator dimensions 2:316,4:147,6:39,8:9. Thus if b=0, at most 8416 choices of (λ,c), including c=0 only in the 9 zero cases, satisfy this necessary test (the sum of annihilator sizes is 8416, but subtract 502 zero choices because c=0 fails unless the triple itself vanishes: exact count 7914). The other b cases are NOT excluded. The script verifies the corrected count directly.
+In the subcase b=0 (all three b_i vanish), the B_i are in U4 modulo the ideal (c), hence B0B1B2 is zero modulo (c) by LB30. For c≠0 this means c lies in the linear wedge-annihilator of B0B1B2 on L. For c=0 the triple product must itself vanish. The contraction calculations for all 511 λ show exactly 9 zero triple products, and distribution of annihilator dimensions 2:316,4:147,6:39,8:9. Thus if b=0, exactly 7914 choices of (λ,c) satisfy this necessary test (the sum of annihilator sizes is 8416, but subtract 502 zero choices because c=0 fails unless the triple itself vanishes). The other b cases are NOT excluded. The script verifies the corrected count directly.
 
 With P=F0G0=D0E0, the previous-turn identities P T_i=a_i P C0 imply P C0 T_i=0 and a_i PT_j=a_j PT_i. Exact elimination on the joint map P↦(PT0,PT1,PT2) has rank 81 on 126-dimensional Λ⁴W, so the degenerate case PC0=0 leaves a 45-dimensional linear kernel; it is not empty and cannot be discarded. All of these tests are only necessary.
 
