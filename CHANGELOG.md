@@ -386,3 +386,5 @@
 ## Round 341 — 2026-11-30
 
 - R034_GENERALIZATION_CLAUDE_01.md sections 4 and 5: exhaustive check at p = 5 (about \(7.8\cdot10^9\) pairs, no gadget with four rows); the \(H\)-invariant model reduces the barrier question to a subspace-labelling problem (\(\star\)) on \(\mathbb Z_p^2\). Code r351_gen.py, r351.c.
+
+- [R034 step 3 code variants](proofs/R034_GENERALIZATION_03.md): analytic normalized-template classification, exact offset tests, p=5 improved 12-product construction, exact divided-power heights and LB22 extension. Archived scripts and observed results. No unrestricted constant row cap or stronger lower bound.
