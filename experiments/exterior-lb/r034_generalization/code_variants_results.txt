@@ -1,0 +1,17 @@
+Actual executed results, compact transcription:
+p=11 lambda=2: all offset ranks62, t=1 rows [0,1,10], others [0]; max3; full construction49; LB12 verified61.
+p=11 lambda=3: all ranks62, t=1 [0,1], t=2 [0,10], others [0]; max2; full construction67; LB12 verified61.
+p=11 lambda=4: all ranks62, t=1 [0,1], t=3 [0,10], others [0]; max2; full construction67; LB12 verified61.
+p=13 lambda=2: all ranks74, t=1 [0,1,12], others [0]; max3; full construction71; LB12 verified85.
+p=13 lambda=3: all ranks74, t=1 [0,1], t=2 [0,12], others [0]; max2; full construction92; LB12 verified85.
+p=13 lambda=4: all ranks74, t=1 [0,1], t=3 [0,12], others [0]; max2; full construction92; LB12 verified85.
+Anharmonic orbits: p11 {2,6,10}, {3,4,5,7,8,9}; p13 {2,7,12}, {3,5,6,8,9,11}, {4,10}.
+All two-row correction fibers size16 each, all256 coefficient pairs residual rank1, zero residual even allowing pure-x terms: 0.
+Three-row lambda2: p5 4096 combinations, min correction rank2 attained16 times; p7,11,13 all4096 rank3.
+p5 k1..5 gamma support counts: [1,5]; [1,10,10]; [1,15,30,10]; [1,20,60,40,0]; [1,25,100,100,0,0].
+p7 k1..6 gamma support counts: [1,7]; [1,14,28]; [1,21,84,56]; [1,28,168,252,56]; [1,35,280,616,308,28]; [1,42,420,1232,924,168,0].
+Same heights for lambda3,4 (p7 lambda3 k3,k4 support counts differ).
+Best checked constructions p5 k1..5: 5,6,7,11,12; p7 k1..6: 7,8,10,15,17,18.
+Cubic slice heights p5: {5:1}; {4:1,5:2}; {4:3,5:4}; {4:7,5:8}; {4:15,5:16}.
+p7: {7:1}; {6:1,7:2}; {6:3,7:4}; {6:7,7:8}; {6:13,7:18}; {5:1,6:24,7:38}.
+All explicit decompositions multiplied back. Scripts consolidated from executed programs (imports renamed; force_two option added as in executed function override). No exact unrestricted strength beyond k=1, no arbitrary pure-seed exclusion.
