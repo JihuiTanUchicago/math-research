@@ -739,3 +739,21 @@ orbits cannot work (rows need corrections). At \(p=5\) this does not
 beat 12. The analogous count at \(p=7\) would be \(3\cdot7=21<25\)
 (record), so the decisive test is \(p=7\), shift \((1,1)\), \(k=3\),
 \(e=0\).
+
+## 21. p = 7, translation fixing no group: the restricted encoding does not scale (round 368, F019)
+
+`r382.py`, 250 s each (`experiments/a-strength/r382_round368.txt`):
+
+| \(p\) | \(\lambda\) | shift | \(k\) | \(e\) | products | variables | result |
+|---|---|---|---|---|---|---|---|
+| 7 | 2 | \((1,1,2,3)\) | 3 | 0 | 21 | 224 910 | UNKNOWN |
+| 7 | 3 | \((1,1,2,4)\) | 3 | 0 | 21 | 224 910 | UNKNOWN |
+| 7 | 2 | \((1,1,2,3)\) | 4 | 0 | 28 | 299 880 | UNKNOWN |
+| 5 | 2 | \((1,2,3,0)\) | 2 | 0 | 10 | 36 900 | UNKNOWN (this shift fixes \(w\); chosen by mistake) |
+
+Even 28 products, above the record, is not found at \(p=7\), so the
+UNKNOWNs at 21 say nothing about \(\sigma(Q_7)\le21\). The direct SAT
+route stops at \(p=5\). To test \(p=7\) one needs structure: understand
+the three-orbit solution at \(p=5\) (section 20) and impose its pattern
+(sparse factors, a fixed monomial support up to the translation) at
+\(p=7\).

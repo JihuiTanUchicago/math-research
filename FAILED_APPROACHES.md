@@ -44,3 +44,7 @@ r381.py, lambda = 2, p = 5, k = 2 orbit products, no extra products: shift (1,1,
 ## F018 — calibration of the exact invariant SAT encoding (round 366)
 
 r381.py cannot find the 13-product x-fixing decomposition of Q_5 (k = 2 orbit products + 3 free products, LB34 shape) in 242 s; only the trivial 25-product instance is solved. The encoding is unusable without heavy restriction. proofs/R034_GENERALIZATION_CLAUDE_01.md section 19.
+
+## F019 — direct SAT for pure orbit decompositions at p = 7 (round 368)
+
+r382.py, shift (1,1), k = 3 (21 products) for lambda = 2 and 3, and k = 4 (28, above the record) for lambda = 2: all UNKNOWN after 250 s. The restricted encoding does not scale beyond p = 5. proofs/R034_GENERALIZATION_CLAUDE_01.md section 21.

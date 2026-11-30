@@ -521,3 +521,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 367 — 2026-11-30
 
 - r382.py restricted exact encoding: calibrated (finds sigma(Q_5) <= 12 in 21 s); Q_5 = three orbits of the translation (1,1) fixing no group (15 products, no corrections); 10 to 13 for that shift UNKNOWN.
+
+## Round 368 — 2026-11-30
+
+- F019: p = 7 pure orbit decompositions for the shift (1,1) not found (21 and even 28 products UNKNOWN).
