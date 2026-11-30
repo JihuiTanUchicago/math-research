@@ -448,3 +448,7 @@
 ## Round 355 — 2026-11-30
 
 - R035 criterion applied to \(\lambda=3\) (r362.py): no three-row orbit product among 82 876 valid sparse pairs at p = 7 and 23 533 at p = 11 (control \(\lambda=2\): 61 of 25 393). Evidence only.
+
+## Round 356 — 2026-11-30
+
+- R040: five-row two-product orbit gadget for \(\lambda=3\); \(\sigma\le\tfrac25p^2+O(p)\) for primes \(7\le p\le199\) (verified), general \(p\) open; r363.py to r366.py.

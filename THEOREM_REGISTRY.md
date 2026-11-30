@@ -240,3 +240,7 @@ Note on R037/R038 (round 348): for the subgroup fixing the x-group the exponent 
 Note on R039 (round 352): (i) the same exponent \(\mathrm{SD}(\{0,1,\infty\};1-\lambda)\) governs all four subgroups (cross-ratio computation, r360.py), so R039 holds for each of them; (ii) for \(\lambda\ge3\): \(\mathrm{SD}\ge1.8394\) from an explicit weighted seven-point configuration (direct evaluation), giving half-rank \(\ge c\,p^{1.4563}\) for invariant lifts, above the ceiling \(2-6/11\) of the method for \(\lambda=2\). proofs/INVARIANT_LOWER_BOUND.md, section "Round 352". PENDING AUDIT.
 
 Note on R039 (round 353): certified weighted configurations (r361b.py) give \(\mathrm{SD}_3\ge1.8505\), \(\mathrm{SD}_4\ge1.8798\), \(\mathrm{SD}_5\ge1.8930\); invariant half-rank exponents 1.4596, 1.4680, 1.4717 for \(\lambda=3,4,5\) (all four subgroups). PENDING AUDIT.
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R040 | Code \((a,b,a+b,a+3b)\) (\(\lambda=3\)): two products per orbit of the translation \(b\mapsto b+1\) cover five consecutive rows (pure parts \(y_0w_0\mid y_0z_1\) and \(y_\beta w_0+z_2w_2\mid z_2w_0\), \(\beta=-4/3\)); hence \(\sigma\le2p\lfloor p/5\rfloor+(p\bmod5)p+(9p-3)/2\le\tfrac25p^2+O(p)\). Verified by exact expansion of the gadget for all primes \(7\le p\le199\); general \(p\) not proved. Beats \((p^2+1)/2\) from \(p=61\) on. | [proofs/R034_GENERALIZATION_CLAUDE_01.md](proofs/R034_GENERALIZATION_CLAUDE_01.md) section 9; r363–r366.py; uses R035 for the corrections. | PENDING AUDIT |

@@ -250,3 +250,57 @@ Remark (both sides now point the same way): the harmonic code
 weaker provable invariant lower bound (method ceiling \(p^{1.4545}\),
 R039); for \(\lambda\ge3\) the constructions are worse and the invariant
 lower bounds better (\(p^{1.4596}\) and up).
+
+## 9. Two products per orbit: a five-row gadget for \(\lambda=3\) (round 356, R040)
+
+**Criterion for \(k\) products.** Exactly as in section 1: for pure
+parts \((P_i,P_i')\), \(i\le k\), with
+\(\operatorname{Tr}(\sum_iP_iP_i')=0\), the rows \(a\) with
+\(T_a\in\sum_i\operatorname{Tr}(W P_i)+\operatorname{Tr}(W P_i')\) are
+covered by the orbit sum of \(\sum_iA_iB_i\),
+\(A_i=\sum_ax_a\lambda_{i,a}+P_i'\), \(B_i=\sum_ax_a\mu_{i,a}+P_i\), modulo
+terms \(x_ax_{a'}N\) with \(N\) invariant, which are paid by the shared
+corrections (at most \((9p-3)/2\) in total). The span is a sum, so two
+products can cover more rows than the two separately.
+
+**Gadget** (code \((a,b,a+b,a+3b)\), translation \(g\): \(y+1,z+1,w+3\)).
+Let \(\beta=-4/3\bmod p\) and
+\[
+P_1=y_0w_0,\quad P_1'=y_0z_1,\qquad P_2=y_\beta w_0+z_2w_2,\quad P_2'=z_2w_0 .
+\]
+Both products \(P_iP_i'\) vanish (shared variable). **Computed fact:** for
+every prime \(7\le p\le199\) (43 primes) the criterion gives exactly the
+rows \(\{0,1,2,3,4\}\), and the explicit factors, e.g. for \(p=7\)
+\[
+A_1=x_0z_0+x_2y_1+y_0z_1,\ B_1=x_1w_1+y_0w_0,\quad
+A_2=x_2y_0+x_4z_5+z_2w_0,\ B_2=x_3y_6+x_4z_6+y_1w_0+z_2w_2,
+\]
+were expanded exactly in the exterior algebra: the orbit sum of
+\(A_1B_1+A_2B_2\) has no term without \(x\), its part linear in \(x\) is
+\(\sum_{a\le4}x_aT_a\), and the rest has \(x\)-degree two
+(`experiments/a-strength/r364.py`, `r366.py`, `r366_results.txt`). Each
+product alone covers two rows; the fifth row needs both. The family was
+found by search (`r363.py`) and enumeration of the shape
+\(P_1=y_0w_0,P_1'=y_0z_g,P_2=y_bw_0+z_cw_e,P_2'=z_cw_0\) (`r365.py`:
+solutions exactly for \(c=e=-3b/2\)).
+
+**Consequence (R040).** Translating the gadget by \(a\mapsto a+5t\)
+(\(x_{a+5t}\), \(z+5t\), \(w+5t\); commutes with \(g\)) covers
+\(5\lfloor p/5\rfloor\) rows with \(2p\lfloor p/5\rfloor\) products; the
+remaining \(r=p\bmod5\) rows are taken monomially (\(rp\) products). With
+the corrections,
+\[
+\sigma\bigl(Q_p^{(\lambda=3)}\bigr)\le2p\lfloor p/5\rfloor+(p\bmod5)\,p+\frac{9p-3}2
+\le\frac25p^2+O(p)
+\]
+for the primes \(7\le p\le199\) (verified gadget), and for all primes
+\(p\ge7\) once the identity is proved for general \(p\) (not done; the
+factors have the same shape for all tested \(p\)). This is smaller than
+the previous general bound \((p^2+1)/2\) for \(p=61\) and every prime
+\(67\le p\le199\) (e.g. \(p=61\): 1798 against 1861; \(p=199\): 17212
+against 19801), not for \(p\le59\). The full decomposition (with the
+corrections written out) was not expanded; the bound uses the correction
+count of section 1.
+
+Ratio rows/products per orbit: \(\lambda=3\): now \(5/2\) (was 2);
+\(\lambda=2\): 3 (two products gave at most 6 rows in the same search).
