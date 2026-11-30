@@ -109,3 +109,17 @@ covered by this audit: the note's reference to an NP-completeness proof
 ("HARD02"), which is not in the archive. Reviewed by one party (the Claude
 session) reading another party's argument; no numerical test yet; novelty
 unassessed.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+See [audits/AUDIT_FPT_STEP4_ALTERNATIVE.md](../audits/AUDIT_FPT_STEP4_ALTERNATIVE.md).
+No gap found. Two remarks, neither changes a statement:
+
+1. Recursion (A6, A7): from the second round on, the source space is
+   \(K_{j-1}^3\cong\mathbb F_2^{n_j}\), and the polynomial \(p_v\) is formed
+   with respect to a fixed \(\mathbb F_2\)-basis of it (for instance the
+   coordinates in the monomial basis of \(K_{j-1}\) over \(\mathbb F_2\)).
+   Any fixed basis works: (A1) to (A3) hold for every basis of the source.
+2. Use in R008: the bound \(\dim\operatorname{im}J\le24t^2\) already
+   follows from \(\dim\bigoplus_jS_j^*\le24t^2\); Theorem G4 is not needed
+   for the dimension budget, only in step 5 (Lemma X3).

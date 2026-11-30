@@ -11,8 +11,8 @@ that is not an auditor commit.
 | 1 | BASIC_IDENTITIES.md (R001, R011 first statement) | done | 2026-11-30 | aca1a31 | no gap found; misprint in Lemma A1 corrected | rest of R011 has no proof in the repository |
 | 2 | DIVIDED_POWER_BOUND.md (R010) | done | 2026-11-30 | aca1a31 | no gap found | agreement with classical divided powers, if ever quoted |
 | 3 | FPT_STEP1_CLUSTERING.md | done | 2026-11-30 | 43cf121 | no gap found; two clarifications | interface with step 3: bound 12t and the same centers |
-| 4 | FPT_STEP3_GAUGE.md | no | | | | |
-| 5 | FPT_STEP4_ALTERNATIVE.md | no | | | | |
+| 4 | FPT_STEP3_GAUGE.md | done | 2026-11-30 | f68ffae | no gap found; G4 also confirmed by exhaustive search for n <= 5 | rederive G4 from scratch; use in step 5 |
+| 5 | FPT_STEP4_ALTERNATIVE.md | done | 2026-11-30 | 8af9449 | no gap found; one remark added | running time with this family in step 5; letter D used in two senses across files |
 | 6 | FPT_STEP5_EXTENSION.md | no | | | | |
 | 7 | papers/fpt_theorem.tex against the notes (and pdflatex) | no | | | | |
 | 8 | FPT_STEP4_PROJECTION.md | no | | | | |
@@ -39,3 +39,8 @@ that is not an auditor commit.
   audits/scripts/audit_fpt_step1.py. Setup note: the add_repo tool was not
   available in the session; the repository was already cloned with push
   access.
+- 2026-11-30, run 2: items 4 and 5. No GAP or ERROR. Proof file touched by
+  the auditor: FPT_STEP4_ALTERNATIVE.md (appended "Auditor revision").
+  Script: audits/scripts/audit_fpt_step3_4alt.py. Setup note: the clone
+  starts on a detached HEAD at origin/main and local main is behind; run
+  'git checkout main && git merge --ff-only origin/main' first.
