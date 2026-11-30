@@ -204,3 +204,9 @@ Exact second original solver witness coefficients not archived; the distinct sym
 | R002 | Second AI audit: no gap found. (T) verified exhaustively over F2 for sizes up to 4; R002 needs no cited theorem for d <= 9. [Audit](audits/AUDIT_LOW_RANK_REPRESENTATIVE.md) | PENDING AUDIT (unchanged) |
 | R003 | Second AI audit: no gap found; no cited theorem needed for s <= 4. [Audit](audits/AUDIT_KERNEL_SUPPORT_RANK.md) | PENDING AUDIT (unchanged) |
 | R028 | Second AI audit: theorem, no gap found; Remark 2 of the proof file was false as written and is corrected (gap repaired). [Audit](audits/AUDIT_ADDITIVITY_HIGH_RANK.md) | PENDING AUDIT (unchanged) |
+
+## R034 generalization: code parameter test and subforms
+
+| LB35 | In normalized LB34 pure template F=y0 z0, G=y0 z1+z0 w_t, allowing arbitrary mixed linear coefficients and corrections of x-degree >=2, the exactly covered row labels are {0}, 1 iff t=1, -1 iff t=λ−1. Up to moving-group relabeling, maximum three for harmonic cross ratios {2,-1,1/2}, two otherwise. | [Analytic proof and p=11,13 exact checks](proofs/R034_GENERALIZATION_03.md). Not an arbitrary pure-factor bound. | PENDING AUDIT |
+| LB36 | Simplified three-row harmonic gadget has corrections x_(c−1)x_c Y_(c−2), x_(c−1)x_(c+1) Y_(c+3), x_c x_(c+1) J. At p=5 the Y factors coincide, giving three-row strength ≤7 and full Q5 strength ≤12 after sharing J with the two-row gadget. | [Explicit identity and verified products](proofs/R034_GENERALIZATION_03.md). | PENDING AUDIT |
+| LB37 | For k nonempty consecutive rows, σ≥p, exact for k=1. If a rank-2t lift has γ_(t−1)(Q)=0, then γ_(t−2)(Q)ABC=0 on its support (t≥2); general divided-power identity Pγ_(t−1)(Q)=γ_t(Q) for symplectic-pair products P. These necessary conditions have not increased the p=5,7 row lower bounds. | [Proof and computed heights](proofs/R034_GENERALIZATION_03.md); generalization of LB22, no independent claim of priority. | PENDING AUDIT |
