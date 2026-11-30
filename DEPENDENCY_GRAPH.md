@@ -161,3 +161,6 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB29: alternating pencil congruence classification (arXiv:1406.3163), LB26 zero-product lemma, exhaustive finite rank computation, analytical remaining cases.
 - LB30: R010, LB06 cancellation mechanism.
 - LB31: LB28–LB30, contraction identity and exact GF(2) computations.
+
+- LB32: LB29, LB31, symplectic restriction/completion, exact product equation elimination.
+- LB33: LB32, cubic cover membership, simultaneous linear graph recovery, exhaustive GF(2) linear systems and verified target symmetries.
