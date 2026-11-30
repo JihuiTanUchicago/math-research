@@ -151,3 +151,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 ## Phase C tenth batch
 
 [LB32–LB33](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md) leave 210 contraction pairs (12 orbits) for b=0 in case (5,4). Need handle dimension-two projected space D, b≠0 using round 337 gauge, and rank-six pure kernel case (6,6). No ordinary sigma(Q3) decision. No extrapolation from structural-case counts.
+
+## FROZEN Q3 / ACTIVE R034 construction
+
+3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠维数 ≥ 2 的情形、秩零与秩二纯 lift、秩四纯核 b = 0 分支的三维收缩像；剩余情形见归档。The remaining Q3 cases are frozen, not active targets. [R034 generalization](proofs/R034_GENERALIZATION_01.md): p²/3+O(p) explicit upper bound, but O(p^1.5) or O(p) remains unresolved. Seek a construction with more rows per orbit or multiple gadgets sharing an orbit. Q_p is still a candidate for superlinear strength; a subquadratic upper bound alone would not disprove that. Exact second original four-product witness needs recovery from collaborator logs; do not fabricate it.

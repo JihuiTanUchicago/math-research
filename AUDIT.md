@@ -416,3 +416,7 @@ Concurrent round 334's provenance correction is accepted: earlier feedback suppl
 ## Phase C tenth batch
 
 [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md) and experiments/exterior-lb/phase_c10/: all 7914 pairs checked, 30188 projected-space records, 12790 graph records and 1371136 projected graph tuples (combined rerun), 280 residual-cover survivors, 952 restored graph lifts and 7616 inconsistent full degree-one systems. The pure rank-four relation was multiplied back for every restored graph lift. Scripts consolidated from actual runs; no independent full audit of this batch or global exclusion. The 210 dim-D-two pairs, b≠0 and (6,6) remain undecided. Concurrent round 337 preserved.
+
+## Owner feedback and R034 generalization batch 1
+
+Owner reports reading LB19/LB20/LB22/LB23 and finding the proofs valid, endorses LB30 idea. This is recorded as owner feedback only. LB33 graph-lift explicitly attributed to R008 step 5. Q3 decision frozen. [New construction](proofs/R034_GENERALIZATION_01.md) verified by actual multiplication for p=3,5,7,11,13,17,19,23,31 and exact lift-rank computations. Second independent original solver witness was reported but its coefficients not found in repository; a distinct symmetry-derived witness is provided, with provenance labeled. No lower-bound improvement, no subquadratic claim. Pending independent audit.

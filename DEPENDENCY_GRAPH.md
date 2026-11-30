@@ -164,3 +164,6 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 
 - LB32: LB29, LB31, symplectic restriction/completion, exact product equation elimination.
 - LB33: LB32, cubic cover membership, simultaneous linear graph recovery, exhaustive GF(2) linear systems and verified target symmetries.
+
+- LB33 graph-lift recovery: same mechanism as R008 step 5 (FPT_STEP5_EXTENSION.md, X1–X2); no independent new technique claim.
+- LB34: R034 archived witness structure, code translations, elementary exterior multiplication, shared correction factors. Independent of LB19–LB33 lower-bound arguments.

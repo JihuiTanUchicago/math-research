@@ -123,3 +123,7 @@ under a second (syzygy dimensions 12 and 17). So each pure datum is
 decided immediately; what remains for \(\sigma(Q_3)\) is a COMPLETE list
 of pure data (rank-four and rank-six kernel lifts on nine variables whose
 ideal contains \(T_0,T_1,T_2\) in degree three), up to the symmetries.
+
+## Owner instruction: FROZEN
+
+3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠维数 ≥ 2 的情形、秩零与秩二纯 lift、秩四纯核 b = 0 分支的三维收缩像；剩余情形见归档。The decision is frozen, including all remaining cases. Existing evidence remains available; do not resume the Q3 decision. The user asks only to generalize R034's constructive mechanism to larger primes, see [R034_GENERALIZATION_01.md](R034_GENERALIZATION_01.md). Please archive the exact second independent four-product solver witness if its coefficients are available; the log alone does not recover it.

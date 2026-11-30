@@ -35,3 +35,7 @@ Need classify projected extensions of a two-dimensional D (up to two new directi
 ## Reproduction
 
 Actual local runs used Python bitmask elimination and C++ exact GF(2) elimination; rerun combined rank-three/four graph stage produced the same 280 triples and 952 graph lifts. Files in experiments/exterior-lb/phase_c10/ are consolidated from these executed programs; see README and results. They use pilot.py in the parent directory. No randomized test or solver timeout is interpreted as exclusion.
+
+## Owner annotation: frozen research and attribution correction
+
+The user has frozen the entire sigma(Q3) decision. Remaining 12 two-dimensional orbits, b≠0 and rank-six pure kernel cases are retained as historical open cases, not active work. The graph-lift identity of LB33 is the same square-zero extension mechanism as R008 step 5, see [FPT_STEP5_EXTENSION.md](FPT_STEP5_EXTENSION.md), Lemmas X1–X2. It is an application in a different setting, not a newly invented graph-lift technique. Active work: [R034 generalization](R034_GENERALIZATION_01.md).
