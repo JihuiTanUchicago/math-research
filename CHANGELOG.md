@@ -353,3 +353,8 @@
 ## Round 337 — 2026-11-30
 
 - [proofs/Q3_CASE_54.md](proofs/Q3_CASE_54.md): case (5,4) working notes: two vacuous filters (negative), identity \(\gamma_3(T(c))=\ell(c)C_0\gamma_2(T(c))\), independent sampling evidence for the support bound LB29, gauge normalization \(C_0=B(c)+\ell(c)w\). Scripts r342 to r344b.
+
+## Exterior lower bounds: Phase C tenth batch
+
+- Added [LB32–LB33](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md), complete b=0 dimension-three contraction exclusion, 108 target symmetries, graph recovery and 7616 inconsistent full degree-one systems. Reproduction scripts and actual output archived; 12 unresolved dimension-two orbits listed.
+- Preserved concurrent round 337's case (5,4) working notes and failed filters.
