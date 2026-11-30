@@ -1,0 +1,43 @@
+Executed local output (imports adjusted for repository layout).
+two-product family 6 flatten ranks [36, 36, 36] terms 84
+two-product family 12 flatten ranks [144, 144, 144] terms 336
+two-product family 18 flatten ranks [324, 324, 324] terms 756
+two-product family 24 flatten ranks [576, 576, 576] terms 1344
+two-product family 30 flatten ranks [900, 900, 900] terms 2100
+two-product family 36 flatten ranks [1296, 1296, 1296] terms 3024
+MDS family 3 flatten ranks [9, 9, 9] one-slice lower bound 3 translation orbit 9
+MDS family 5 flatten ranks [25, 25, 25] one-slice lower bound 5 translation orbit 25
+MDS family 7 flatten ranks [49, 49, 49] one-slice lower bound 7 translation orbit 49
+MDS family 11 flatten ranks [121, 121, 121] one-slice lower bound 11 translation orbit 121
+MDS family 13 flatten ranks [169, 169, 169] one-slice lower bound 13 translation orbit 169
+MDS family 17 flatten ranks [289, 289, 289] one-slice lower bound 17 translation orbit 289
+MDS family 19 flatten ranks [361, 361, 361] one-slice lower bound 19 translation orbit 361
+MDS family 23 flatten ranks [529, 529, 529] one-slice lower bound 23 translation orbit 529
+MDS family 29 flatten ranks [841, 841, 841] one-slice lower bound 29 translation orbit 841
+MDS family 31 flatten ranks [961, 961, 961] one-slice lower bound 31 translation orbit 961
+archived witness verified xor_planes 8 2
+archived witness verified cyclic_ap 8 2
+archived witness verified cyclic_ap 9 3
+archived witness verified cyclic_ap 10 4
+MDS 3 gamma height and nonzero coefficients per degree (1, [(0, 1), (1, 9)])
+MDS 5 gamma height and nonzero coefficients per degree (3, [(0, 1), (1, 25), (2, 100), (3, 100)])
+MDS 7 gamma height and nonzero coefficients per degree (5, [(0, 1), (1, 49), (2, 588), (3, 2156), (4, 2156), (5, 588)])
+pivot-ap-10-0.txt
+n 10 branch 0 status unknown seconds 4.01
+pivot-ap-10-1.txt
+n 10 branch 1 status unknown seconds 4.02
+pivot-ap-10-2.txt
+n 10 branch 2 status unknown seconds 4.02
+pivot-ap-9-0.txt
+n 9 branch 0 status unknown seconds 4.01
+pivot-ap-9-1.txt
+n 9 branch 1 status unknown seconds 4.01
+pivot-ap-9-2.txt
+n 9 branch 2 status unknown seconds 4.02
+pivot-xor-10-0.txt
+n 10 branch 0 status unknown seconds 4.05
+pivot-xor-10-1.txt
+n 10 branch 1 status unknown seconds 4.01
+pivot-xor-10-2.txt
+n 10 branch 2 status unknown seconds 4.01
+XOR8 fixed-factor 138420225 unknown
