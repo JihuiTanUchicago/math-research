@@ -1,0 +1,11 @@
+file lb34_p17.json p 17 lambda 2 orbit bases 6 kernel dim 76 rank <= 6 vars 373414 equations 10200 -> SAT 71s | total would be 108
+witness written w393_lam2_p17_108.json products 108
+file witness2_lam3_p13.json p 13 lambda 3 orbit bases 5 kernel dim 53 rank <= 11 vars 110985 equations 4446 -> SAT 361s | total would be 76
+witness written w393_lam3_p13_76.json products 76
+file lb34_p19.json p 19 lambda 2 orbit bases 7 kernel dim 143 rank <= 7 vars 739613 equations 14364 -> UNKNOWN 564s | total would be 140
+file lb34_p17.json p 17 lambda 2 orbit bases 6 kernel dim 76 rank <= 5 vars 363003 equations 10200 -> UNKNOWN 565s | total would be 107
+row-restricted runs (env R393_ROWS: only the listed rows may change their linear parts):
+p=7 (r=3): single rows all UNSAT; pairs: SAT exactly for {0,1} and {3,5}; all other 19 pairs UNSAT
+p=11 (r=4): all 55 pairs UNSAT; triples: SAT only for {0,3,9} (others UNSAT or timeout-free UNSAT within 12 s)
+p=13 (r=5): rows {0,1}: SAT in 0 s
+p=17 (r=6): rows {0,1}: UNKNOWN 182 s

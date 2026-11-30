@@ -103,6 +103,12 @@ def AND(x,y):
 TRUE=new(); S.add_clause([TRUE])
 # kernel coordinates per row
 cvar=[[new() for _ in range(D)] for a in range(p)]
+import os
+if os.environ.get('R393_ROWS') is not None:
+    allowed={int(x) for x in os.environ['R393_ROWS'].split(',') if x!=''}
+    for a in range(p):
+        if a not in allowed:
+            for v in cvar[a]: S.add_clause([-v])
 # coordinate variables of l_{i,a}, m_{i,a}: lit or constant; build as XOR definitions
 coordvar={}
 for a in range(p):

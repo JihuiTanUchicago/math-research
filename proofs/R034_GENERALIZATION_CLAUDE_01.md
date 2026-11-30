@@ -1091,3 +1091,39 @@ sections 28, 29 missed the \(p=7\) and \(p=13\) solutions entirely, so
 those negative results meant little. Every tested prime
 \(p\in\{7,11,13\}\) now has LB34 minus one for \(\lambda=2\), which
 suggests a general saving of one correction; not yet proved.
+
+## 31. More exact records, and where the saving sits (round 378, R048)
+
+`r393.py` (now with an option restricting which rows may change their
+linear parts), up to 565 s per instance (`r393_round378.txt`):
+
+| \(\lambda\) | \(p\) | \(r\) | result | total | previous |
+|---|---|---|---|---|---|
+| 2 | **17** | 6 | **SAT** (71 s) | **108** | 109 (LB34) |
+| 2 | 17 | 5 | UNKNOWN | (107) | |
+| 2 | 19 | 7 | UNKNOWN | (140) | 141 |
+| 3 | **13** | 11 | **SAT** (361 s) | **76** | 77 (R043) |
+
+**R048.** \(\sigma(Q_{17}^{(2)})\le108\) and \(\sigma(Q_{13}^{(3)})\le76\);
+witnesses `witness_r393_lam2_p17_108.json`,
+`witness_r393_lam3_p13_76.json`, full expansions equal \(Q_p\)
+(`r372.py`). So \(\lambda=2\) is now LB34 minus one at
+\(p=7,11,13,17\).
+
+**Which rows must move** (only the listed rows may change, \(r\) =
+LB34 minus one):
+- \(p=7\): no single row; among the 21 pairs exactly \(\{0,1\}\) and
+\(\{3,5\}\) work.
+- \(p=11\): no pair (all 55 UNSAT); among the triples only
+\(\{0,3,9\}\) works.
+- \(p=13\): \(\{0,1\}\) works (SAT in 0 s; witness
+`witness_r393_lam2_p13_70_rows01.json`, verified).
+- \(p=17\): \(\{0,1\}\) UNKNOWN after 182 s.
+
+So for \(p\equiv1\pmod 3\) (7, 13) the saving can be made by changing the
+two rows of the isolated end \((0,1)\) of LB34's correction chain alone;
+for \(p\equiv2\pmod3\) (11) it needs three rows from three different
+groups (first rows of the groups \(\{0,1,2\}\), \(\{3,4,5\}\), \(\{9,10\}\)).
+A general "LB34 minus one" construction is likely along these two
+patterns; the explicit kernel change (closed form in \(p\)) is the next
+step.

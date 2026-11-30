@@ -4561,3 +4561,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nl (round 376) r392 (r391 from json): lambda=3 p=11 57->56 (R046); p=7,13,17 no gain. lambda=2 p=13,17 long multi-row: no gain. p=11 saving removes chain end (0,1); restricted-row searches fail.
 
 ## 6nm (round 377) r393 exact correction-rank SAT: lambda2 p7 24 SAT 2s (r=2 UNKNOWN), p11 48 SAT / 47 UNSAT, p13 70 SAT 196s, p5 12 SAT/11 UNSAT; lambda3 p7 24 SAT / 23 UNSAT, p11 55 UNKNOWN. R047. Pattern: LB34 - 1 at p = 7, 11, 13.
+
+## 6nn (round 378) r393: lambda2 p17 108 SAT 71s (107 UNKNOWN), p19 140 UNKNOWN; lambda3 p13 76 SAT 361s. Rows needed: p7 {0,1} or {3,5}; p11 {0,3,9} only; p13 {0,1}. R048.

@@ -201,3 +201,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R046 (round 376): finite verified identity (witness); construction from R042 plus kernel optimization.
 
 - R047 (round 377): finite verified identities (witnesses); optimality statements are SAT/UNSAT results of r393.py for fixed pure parts.
+
+- R048 (round 378): finite verified identities (witnesses).

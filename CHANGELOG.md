@@ -561,3 +561,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 377 — 2026-11-30
 
 - R047: exact SAT for the correction rank (r393.py): sigma(Q_7) <= 24 for lambda = 2 and 3, sigma(Q_13) <= 70 for lambda = 2; within fixed pure parts 12 (p=5) and 48 (p=11) are optimal (UNSAT one below), 24 optimal for lambda = 3 at p = 7.
+
+## Round 378 — 2026-11-30
+
+- R048: sigma(Q_17) <= 108 (lambda 2), sigma(Q_13) <= 76 (lambda 3). Row-restricted SAT locates the saving: rows {0,1} at p = 7, 13; rows {0,3,9} at p = 11.
