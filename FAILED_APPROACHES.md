@@ -1,0 +1,10 @@
+# Failed and superseded approaches
+
+| Permanent record | Approach | Outcome and evidence |
+|---|---|---|
+| F001 | General ambient support bounded by strength | REFUTED by the strength-one family in R020. |
+| F002 | Detect every nonzero degree-six ideal quotient using a six-dimensional linear quotient | REFUTED by the example in R021, subject to independent audit of the cited quotient-map equivalence. |
+| F003 | Double-exponential rank-gap filtering | Reported SUPERSEDED by R008 in the consolidation. Coverage remains provisional while R008 awaits audit. The older route remains a historical record. |
+| F004 | Lower \(t^4\) to \(t^3\) with the proposed projection | Blocked by an unproved projection lemma. |
+| F005 | Explicit superlinear lower bounds through the attempted rank methods | Set aside. The consolidation cites rank-method and algebraic natural-proof obstacles. Exact limitations await the original notes. |
+| F006 | Exact \(d(1)\) and a deficit-based classification | Set aside in the consolidation. Both items remain unresolved. |

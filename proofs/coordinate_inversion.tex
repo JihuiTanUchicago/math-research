@@ -1,0 +1,13 @@
+\section{High-rank reconstruction and coordinate inversion (R005)}
+The reported threshold for deterministic reconstruction is minimum
+nonzero factor-space rank greater than \(16t^2+8t\). Rank-gap decoding
+assigns coordinates \(\lambda_{i,ab}\) to each coordinate double
+contraction. The reported coordinate inversion constructs
+\[
+D_i=\sum_{a<b}\lambda_{i,ab}e_a\wedge e_b,\qquad D=P^{-\top}JF.
+\]
+The source then uses injectivity of \(\mu\) on \(\Lambda^2 U\) to
+recover the pairing by linear algebra. The claimed runtime is
+\(2^{O(t)}\operatorname{poly}(n)\).
+The precise basis transition \(P\), decoding procedure, and proof
+of the threshold await source recovery.

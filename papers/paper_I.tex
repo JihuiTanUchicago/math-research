@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newcommand{\F}{\mathbb F_2}
+\title{Quadratic Product Decompositions of Quartic Exterior Forms}
+\author{}
+\date{Research draft, 28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record claims concerning uniqueness, reconstruction, and complexity
+of quadratic product decompositions in the exterior algebra over \(\F\).
+The unrestricted FPT and NP-completeness claims remain under audit.
+A recovered source gives an exact deterministic algorithm parameterized
+by both strength and intrinsic support dimension.
+\end{abstract}
+\section{Setting}
+Let \(V=\F^n\), and write exterior products by juxtaposition. For
+\(Q\in\Lambda^4 V\), its strength \(\sigma(Q)\) is the least number of
+products of two elements of \(E=\Lambda^2 V\) whose sum is \(Q\).
+Every element of \(E\) has square zero, so multiplication induces a map
+\(\mu:\Lambda^2 E\to\Lambda^4 V\). The baseline uses the equivalent
+formulation \(\sigma(Q)=\frac12\min_{\mu(T)=Q}\operatorname{rank}T\).
+The rank and support of a bivector are the rank and image of its
+contraction map.
+\input{../proofs/high_rank_uniqueness.tex}
+\input{../proofs/coordinate_inversion.tex}
+\section{Complexity classification under audit}
+The registry entry R007 records a proposed 3-SAT reduction to
+unrestricted strength decision with parameter at most \(86m\) for
+\(m\) clauses. Its key steps are a rank-one Boolean gate,
+a high-rank anchor, a local guarded reverse implication, and the
+conversion from relative to global strength using high-rank probes.
+The archived audit checkpoint treats the unrestricted result as
+unresolved. The reduction and its parameter accounting require the
+original source before publication.
+\input{../proofs/general_fpt.tex}
+\input{../proofs/gauge_normalization.tex}
+\input{../proofs/universal_projection.tex}
+\section{Recovered restricted result (R018--R019)}
+The span \(U\) of all triple contractions of \(Q\) is contained in any
+subspace supporting \(Q\). In a basis adapted to \(U\), a nonzero
+quartic coefficient involving a basis vector outside \(U\) would yield
+a triple contraction having that outside coordinate, a contradiction.
+Thus \(U\) is the intrinsic support. It can be found by Gaussian
+elimination. Applying a retraction onto \(U\) to a decomposition
+preserves \(Q\) and does not increase the number of products.
+In a basis of \(U\), of dimension \(d\), enumerate lists of \(2t\)
+quadratic factors and check the products. This takes
+\(2^{O(td^2)}\operatorname{poly}(n)\) time. These arguments are
+transcribed from the recovered audit checkpoint.
+\end{document}

@@ -1,0 +1,5 @@
+r=1: binary rank=1, rational rank=1
+r=2: binary rank=2, rational rank=3
+r=3: binary rank=3, rational rank=7
+r=4: binary rank=4, rational rank=15
+r=5: binary rank=5, rational rank=31

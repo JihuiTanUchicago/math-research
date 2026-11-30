@@ -1,0 +1,34 @@
+# Dependency graph
+
+Arrows go from prerequisites to downstream claims. Edges reflect the
+available sources and are provisional where primary proofs are missing.
+
+~~~mermaid
+flowchart TD
+ R001 --> R003
+ R002 --> R003
+ R001 --> R004
+ Half[Half-dimension lemma] --> R004
+ R004 -. shared high-rank machinery .-> R005
+ R002 --> R006
+ R003 --> R006
+ R004 --> R007
+ R006 --> R007
+ R001 --> R008
+ Gauge[Gauge normalization] --> R008
+ Proj[Universal projection] --> R008
+ R008 -. shared method .-> R009
+ R010 --> R011
+ R006 --> R014
+ R007 --> R014
+ R010 --> R014
+ R018 --> R019
+ Pair[Exterior pairing and quotient-map equivalence] --> R021
+~~~
+
+R012 and R013 use saturation-related arguments. An exact dependency from
+R013 to the syzygy step of R007 requires the source. R015 needs separate
+source proofs for the inverse pencil construction, degeneration lemma and
+module criterion. R016's polynomial case and R017's two-stage argument
+await primary sources. R020 blocks the attempt to bound the parameter
+\(d\) of R019 by \(t\) alone.

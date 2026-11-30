@@ -1,0 +1,49 @@
+\section{General deterministic FPT (R008)}
+The supplied baseline reports deterministic time
+\(2^{O(t^4)}\operatorname{poly}(n)\) for deciding \(\sigma(Q)\le t\) and
+recovering factors. The following is the archived five-step outline.
+
+\paragraph{1. Clustering.}
+Compute coordinate double contractions. Greedily retain a center when its
+rank distance from all retained centers exceeds \(8t\). Two contractions
+with the same hidden factor-space value are at distance at most \(8t\).
+Thus there are at most \(2^{2t}\) centers on a positive instance.
+The baseline reports a factor basis \(F_i=G_i+E_i\) with each \(G_i\)
+a center and \(\operatorname{rank}E_i\le12t\).
+
+\paragraph{2. Skeleton.}
+Enumerate the length of the factor basis (at most \(2t\)), one center
+per basis element with repetitions allowed, and the alternating pairing
+matrix \(H\). This contributes \(2^{O(t^2)}\) choices.
+
+\paragraph{3. Gauge normalization.}
+For a legal solution minimizing total error rank, the source asserts
+injectivity of \(J\) on the product of the dual error supports.
+See the separate gauge normalization outline.
+
+\paragraph{4. Universal projection.}
+The source asserts a deterministic family of projections into dimension
+\(O(t^2)\). One member preserves each error support and is injective
+under its third exterior power on the image of \(J\).
+See the separate universal projection outline.
+
+\paragraph{5. Enumeration and extension.}
+Enumerate projected errors \(e_i\) on the projected space \(X\).
+Each true error is a graph lift
+\(E_i=\Lambda^2(\operatorname{id}+L_i)e_i\). For each outside coordinate,
+compare the quartic component with three \(X\) variables and one
+outside variable. The supplied system is \(J_X(\ell)=b\), with
+\(J_X=\Lambda^3\pi\circ J\circ\pi^*\), injective on the relevant dual
+error supports. Recover the graph maps and verify the lifted
+decomposition by multiplication. The projected enumeration is reported
+to cost \(2^{O(t^4)}\).
+
+\paragraph{Audit record.}
+The full original proof was unavailable. The baseline reports a review
+with no gap found. Audit checkpoint 10 records the unrestricted
+algorithm as unresolved and gives a separate bounded-support result.
+For independent verification, recover the factor-basis lemma, the exact
+domains and legal-solution conditions for the gauge argument, the
+deterministic projection family proof, and the explicit construction
+of the extension equations, including how their coefficients are
+computed from enumerated data. The present file preserves source claims.

@@ -1,0 +1,79 @@
+# Exterior strength over the field with two elements
+
+This English research archive preserves the available mathematical record.
+The long-term research objective is P versus NP. The current phase is
+preservation, independent verification and consolidation. Exploratory research
+and rederivation of established results are suspended.
+
+## Mathematical setting
+
+Let \(V=\mathbb F_2^n\) and use juxtaposition for exterior multiplication.
+The strength \(\sigma(Q)\) of \(Q\in\Lambda^4 V\) is the least number of
+products \(A_i B_i\), with \(A_i,B_i\in E=\Lambda^2 V\), whose sum is \(Q\).
+Squaring any quadratic exterior element gives zero in characteristic two.
+Consequently multiplication induces \(\mu:\Lambda^2 E\to\Lambda^4 V\).
+The lift formulation in the baseline is
+\[
+\sigma(Q)=\tfrac12\min_{\mu(T)=Q}\operatorname{rank}T.
+\]
+Rank of a bivector means the rank of its contraction map from the dual to
+the underlying space. The support of a lift is the image of that map. For
+a factor space, minimum rank means the minimum over its nonzero elements.
+A deterministic FPT algorithm in \(t\) must have runtime \(f(t)n^{O(1)}\)
+with an exponent independent of \(t\), on coordinate input.
+
+## Research record
+
+- [Theorem registry](THEOREM_REGISTRY.md) contains permanent IDs, statements,
+  sources, proof evidence, complexity and status.
+- [Dependency graph](DEPENDENCY_GRAPH.md) records proof prerequisites and
+  missing source material.
+- [Proof sources](proofs/) include the five-step FPT outline and separate
+  files for high-rank uniqueness, coordinate inversion, universal projection
+  and gauge normalization.
+- [Paper I](papers/paper_I.tex) is an English LaTeX manuscript draft.
+- [Audit record](AUDIT.md) distinguishes mathematical evidence, review and
+  novelty. [Literature](LITERATURE.md) records the pending originality work.
+- [Open problems](OPEN_PROBLEMS.md), [failed approaches](FAILED_APPROACHES.md),
+  [experiments](experiments/README.md) and [changelog](CHANGELOG.md) track
+  unresolved work and reproducibility.
+
+General deterministic FPT (R008) and unrestricted NP-completeness (R007)
+are preserved as reported claims with unresolved audit discrepancies.
+The bounded-support algorithm (R019) addresses a restricted input regime.
+The supplied consolidation and the recovered audit checkpoint provide
+different assessments. The recorded proofs and counterexamples currently
+available in full are in the archived automation reports.
+
+## Status definitions
+
+- **PROVEN** means the complete proof has been independently verified.
+- **CONDITIONAL** means the conclusion is established subject to a stated
+  hypothesis whose proof is unresolved.
+- **PENDING AUDIT** means a proof is reported or available but its
+  independent review is incomplete. The registry specifies which proof
+  materials are actually accessible.
+- **CONJECTURE** means no complete proof is known to the project.
+- **REFUTED** means a counterexample is recorded.
+- **SUPERSEDED** means a stronger result covers the same claim's scope.
+  Its record, evidence and permanent identifier survive.
+
+## Incremental updates
+
+Use the current Git revision as the baseline. Check the registry before
+selecting an open problem. When exploration resumes, record the precise
+claim, dependencies, source, proof and any experiments as they occur.
+Compare against the existing registry and literature for duplicate or
+subsumed claims. Route new results to independent audit and record failed
+attempts with their specific obstruction. Update the registry, graph and
+changelog in the same commit. Retain original source files and mark later
+corrections with provenance. Count independently verified, nonduplicate
+results usable as proof dependencies. Any restarted automation must first
+read this document and the current revision of the registry.
+
+## Algorithm-side research resumed
+
+The two ETH preprints are working assumptions for the algorithm-side
+comparison. See the [contraction reading note](ETH_CONTRACTION_NOTE.md)
+and the [cut-rank lift proof](proofs/COUNTING_CUT_LIFT.md). The exterior
+strength archive remains available for reference.

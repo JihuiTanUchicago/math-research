@@ -1,0 +1,27 @@
+{
+  "last_run": {
+    "id": "6ade2a8a-174c-8331-8948-30495ded991f",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-11-28T13:04:21Z",
+    "started_at": "2026-11-28T13:03:31.741201Z",
+    "completed_at": "2026-11-28T13:04:54.841850Z",
+    "chat_ref": {
+      "type": "chatgpt",
+      "id": "6b0a6f47-9698-83e8-a26d-2986a7e64620"
+    }
+  },
+  "latest_result": {
+    "run_id": "6ade2a8a-174c-8331-8948-30495ded991f",
+    "created_at": "2026-11-28T13:04:54.199115Z",
+    "scheduled_for": "2026-11-28T13:04:21Z",
+    "completed_at": "2026-11-28T13:04:54.841850Z",
+    "content_truncated": false,
+    "chat_ref": {
+      "type": "chatgpt",
+      "id": "6b0a6f47-9698-83e8-a26d-2986a7e64620"
+    },
+    "requires_user_action": false,
+    "is_failure_message": false
+  },
+  "delivery_status": "unknown"
+}
