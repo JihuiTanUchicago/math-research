@@ -412,3 +412,7 @@ Concurrent round 334's provenance correction is accepted: earlier feedback suppl
 ## Phase C ninth batch
 
 [Proof and scope](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md), phase_c9_pencils.py, phase_c9_constraints.py and phase_c9_results.txt. Pencil enumeration is a superset of congruence representatives; rank-two and one exceptional large-kernel pencil cases handled analytically. 160781 counted quadruples are representatives with repetitions, not distinct types. All rank assertions passed on rerun. 7914 contraction cases pass a necessary test only in subcase b=0. No complete pure-data classification or global rank-six exclusion. Round 336 preserved.
+
+## Phase C tenth batch
+
+[Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md) and experiments/exterior-lb/phase_c10/: all 7914 pairs checked, 30188 projected-space records, 12790 graph records and 1371136 projected graph tuples (combined rerun), 280 residual-cover survivors, 952 restored graph lifts and 7616 inconsistent full degree-one systems. The pure rank-four relation was multiplied back for every restored graph lift. Scripts consolidated from actual runs; no independent full audit of this batch or global exclusion. The 210 dim-D-two pairs, b≠0 and (6,6) remain undecided. Concurrent round 337 preserved.
