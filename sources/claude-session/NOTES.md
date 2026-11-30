@@ -4225,3 +4225,12 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   (bound attained). R011: the rank-8 upper-bound identity gamma_2(p1+..+p4) = (p1+p3+p4)(p2+p3+p4) + p3 p4: holds.
 - Recommendation: use the exact tools as the repo's independent auditor on small cases, first R011 (sigma(gamma_2(A)) =
   floor(rank A / 4)): lower bounds for rank 8 (sigma != 1) and rank 12 (sigma != 2) by exhaustive/SAT means.
+
+## 6kt (round 306) second-party check of R011 (sigma(gamma_2(A)) = floor(rank A / 4)) on small cases
+- r306.py (output r306.out). Rank 8 (n = 8): Ann_2(Q) = 0, so Q is not a product (Lemma ANN): sigma != 1 INDEPENDENTLY of R010;
+  with the 2-product identity: sigma = 2 confirmed. gamma_2(Q) = top monomial (3 matchings), consistent with R010.
+- Rank 12 (n = 12): 3-product identity holds (upper bound 3). gamma_3(Q) != 0 (15 perfect matchings of K6, odd), gamma_4 = 0:
+  lower bound 3 follows IF R010 holds; not confirmed independently (exact 'not a sum of two products' in 12 variables not run).
+- Rank 16: gamma_4 != 0, gamma_5 = 0: consistent with sigma = 4 under R010.
+- R010 mechanism checked numerically: gamma_2(A B) = 0 on 300 random products, gamma_3(A1 B1 + A2 B2) = 0 on 100 random
+  instances (n = 12, sparse quadrics).

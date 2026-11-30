@@ -61,3 +61,22 @@ Scope and outcome:
 
 No status was changed. These are recomputations by a second party, not a
 line-by-line audit of the source proofs.
+
+## Recomputations of 2026-11-30, round 306 (R011, R010)
+
+Reviewer: Claude session. Code and output: `experiments/a-strength/r306.py`,
+`r306.out`; command `python3 r306.py`.
+
+- R011, rank 8: \(\operatorname{Ann}_2(\gamma_2(A))=0\), hence
+  \(\gamma_2(A)\) is not a product of two quadratic elements, without using
+  R010. With the two-product identity this confirms \(\sigma=2\) for this
+  one form.
+- R011, rank 12: the three-product identity holds; \(\gamma_3\ne0\) and
+  \(\gamma_4=0\). The lower bound 3 is therefore confirmed only conditional
+  on R010. Rank 16: \(\gamma_4\ne0\), \(\gamma_5=0\), same condition.
+- R010: the vanishing \(\gamma_{t+1}(\sum_{i\le t}A_iB_i)=0\) holds on 300
+  random instances with \(t=1\) and 100 with \(t=2\) (\(n=12\)). Numerical
+  evidence, not a proof review.
+
+Not checked: general rank, the elementary-sum and slice statements of R011.
+No status was changed.

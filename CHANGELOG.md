@@ -73,3 +73,9 @@
   to the audit record (`r305.py`). No status change.
 - The definition of \(d(t)\) (R009) is absent from the archive; still an
   evidence gap.
+
+## Round 306 — 2026-11-30
+
+- Second-party small-case checks of R011 and R010 added to the audit
+  record (`r306.py`). Rank 8 confirmed without R010; ranks 12 and 16
+  consistent, conditional on R010. No status change.
