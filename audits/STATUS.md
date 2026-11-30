@@ -13,7 +13,7 @@ that is not an auditor commit.
 | 3 | FPT_STEP1_CLUSTERING.md | done | 2026-11-30 | 43cf121 | no gap found; two clarifications | interface with step 3: bound 12t and the same centers |
 | 4 | FPT_STEP3_GAUGE.md | done | 2026-11-30 | f68ffae | no gap found; G4 also confirmed by exhaustive search for n <= 5 | rederive G4 from scratch; use in step 5 |
 | 5 | FPT_STEP4_ALTERNATIVE.md | done | 2026-11-30 | 8af9449 | no gap found; one remark added | running time with this family in step 5; letter D used in two senses across files |
-| 6 | FPT_STEP5_EXTENSION.md | no | | | | |
+| 6 | FPT_STEP5_EXTENSION.md | done | 2026-11-30 | fdeed41 | no gap found; one remark added; time bound with the two-stage family conditional on item 8 | end-to-end toy implementation of steps 1 to 5 does not exist |
 | 7 | papers/fpt_theorem.tex against the notes (and pdflatex) | no | | | | |
 | 8 | FPT_STEP4_PROJECTION.md | no | | | | |
 | 9 | HALF_DIMENSION.md (R004) | no | | | | |
@@ -39,8 +39,9 @@ that is not an auditor commit.
   audits/scripts/audit_fpt_step1.py. Setup note: the add_repo tool was not
   available in the session; the repository was already cloned with push
   access.
-- 2026-11-30, run 2: items 4 and 5. No GAP or ERROR. Proof file touched by
-  the auditor: FPT_STEP4_ALTERNATIVE.md (appended "Auditor revision").
-  Script: audits/scripts/audit_fpt_step3_4alt.py. Setup note: the clone
+- 2026-11-30, run 2: items 4, 5 and 6. No GAP or ERROR. Proof files touched by
+  the auditor: FPT_STEP4_ALTERNATIVE.md, FPT_STEP5_EXTENSION.md (appended
+  "Auditor revision"). Scripts: audits/scripts/audit_fpt_step3_4alt.py,
+  audits/scripts/audit_fpt_step5.py. Setup note: the clone
   starts on a detached HEAD at origin/main and local main is behind; run
   'git checkout main && git merge --ff-only origin/main' first.

@@ -144,3 +144,21 @@ Not done: no implementation and no end-to-end numerical test (the
 parameters are far too large for small instances to be meaningful).
 
 Review status: written and checked by its author only.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+See [audits/AUDIT_FPT_STEP5_EXTENSION.md](../audits/AUDIT_FPT_STEP5_EXTENSION.md).
+No gap found in Lemmas X1 to X3, the algorithm, soundness and
+completeness. One remark, no statement changed:
+
+Sections 3 and 5 name the two-stage family of Corollary P4 and write
+\(D\) for its target dimension. With the family of
+[FPT_STEP4_ALTERNATIVE.md](FPT_STEP4_ALTERNATIVE.md) (where \(D=48t^2\) is
+the dimension budget, not the target dimension) the target dimension is
+\(d\le256(48t^2+1)\), the family has \(2^{O(t^2)}n^{O(1)}\) members with an
+exponent of \(n\) independent of \(t\), and the number of tuples \((e_j)\)
+is at most \(2^{2t(12t\,d+144t^2)}=2^{O(t^4)}\). Lemmas X1 to X3 use only
+that \(\pi\) is injective on each \(S_j\) and \(\Lambda^3\pi\) is injective
+on \(\operatorname{im}J\), so they apply to either family. The bound
+\(2^{O(t^4\log t)}\operatorname{poly}(n)\) of the theorem above relies on
+P3/P4, which this audit pass did not check.
