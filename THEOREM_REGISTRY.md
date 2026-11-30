@@ -254,3 +254,7 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R042 | Explicit decompositions for the code \((a,b,a+b,a+3b)\): \(\sigma\le57\) (\(p=11\)), 121 (17), 172 (19), 254 (23), 380 (29), 405 (31), 563 (37), 702 (41), 736 (43); all below \((p^2+1)/2\). | Hub-and-spokes (R041) with exact packing and rank-factorized corrections; full expansion equals \(Q_p\) (r371.py); witness files for \(p=11,17,31\) verified by the independent r372.py. proofs/R034_GENERALIZATION_CLAUDE_01.md section 12. | PENDING AUDIT |
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R043 | Improved explicit decompositions for \(\lambda=3\): \(\sigma\le77\) (\(p=13\)), 152 (19), 228 (23), 347 (29), 369 (31), 519 (37), 658 (41), 691 (43); with R042 below \((p^2+1)/2\) for all primes \(11\le p\le43\). For \(\lambda=2\) the construction does not beat LB34. | r373.py (extra hubs, choice among optimal packings), full expansion; witnesses for \(p=13,19,23\) verified by r372.py. proofs/R034_GENERALIZATION_CLAUDE_01.md section 13. | PENDING AUDIT |

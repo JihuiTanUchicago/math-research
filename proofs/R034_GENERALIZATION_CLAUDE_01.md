@@ -475,3 +475,38 @@ to \(1.25p\), far below \((9p-3)/2\); uncovered rows are still paid
 monomially (a second hub would halve that). If the packing defect stays
 bounded and the corrections linear, the count is \(p^2/3+O(p)\) for
 \(\lambda=3\) as well; neither is proved for general \(p\).
+
+## 13. Extra hubs for leftover rows, choice of packing; \(\lambda=2\) comparison (round 360, R043)
+
+`experiments/a-strength/r373.py`: as section 12, plus (a) a translated hub
+\(A=x_sz_s+y_0z_{s'}\), \(B=x_{s'}w_{s'}+y_0w_s\) (rows \(s,s'\), one
+product per orbit) for each pair of leftover rows; (b) up to 40 optimal
+packings (RC2 with one or two random forced triples) and all choices of
+\(\gamma\), keeping the smallest total. Every line is a full expansion
+equal to \(Q_p\).
+
+| \(p\) | \(\lambda=3\): total (corrections) | section 12 | \((p^2+1)/2\) | \(\lambda=2\): total | LB34 (\(\lambda=2\)) |
+|---|---|---|---|---|---|
+| 7 | 25 (4) | 32 | 25 | 26 | 25 |
+| 11 | 57 (13) | 57 | 61 | 56 | 49 |
+| 13 | **77** (12) | 90 | 85 | 77 | 71 |
+| 17 | 121 (19) | 121 | 145 | 134 | 109 |
+| 19 | **152** (19) | 172 | 181 | 151 | 141 |
+| 23 | **228** (21) | 254 | 265 | 228 | 193 |
+| 29 | **347** (28) | 380 | 421 | | |
+| 31 | **369** (28) | 405 | 481 | | 353 |
+| 37 | **519** (38) | 563 | 685 | | |
+| 41 | **658** (43) | 702 | 841 | | |
+| 43 | **691** (46) | 736 | 925 | | |
+
+**R043.** \(\sigma(Q_p^{(\lambda=3)})\le77,152,228,347,369,519,658,691\) for
+\(p=13,19,23,29,31,37,41,43\) (witnesses `witness2_lam3_p{13,19,23}.json`,
+verified by `r372.py`; also \(p=7\): 25 and \(p=43\) checked by the
+independent verifier, files not stored for size). Together with R042:
+\(\lambda=3\) is below \((p^2+1)/2\) for every prime \(11\le p\le43\).
+
+For \(\lambda=2\) the same construction is worse than LB34 at every
+tested prime: its orbit products are as many (ratio near 3) but its
+corrections are about \(p\) against \(\lfloor p/3\rfloor+2\) for LB34.
+So the open improvement for both codes is the correction count; the
+leading term \(p^2/3\) is the same.

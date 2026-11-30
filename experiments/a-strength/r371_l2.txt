@@ -1,0 +1,11 @@
+lambda 2 p 7 max disjoint triples 1 of 1 | orbit products 14 corrections (rank) 5 safe 30 uncovered rows 2 | TOTAL 33 | full expansion equals Q_p: True | (p^2+1)/2 = 25 | p^2/3 = 16 | 0s
+lambda 2 p 11 max disjoint triples 3 of 3 | orbit products 44 corrections (rank) 12 safe 48 uncovered rows 0 | TOTAL 56 | full expansion equals Q_p: True | (p^2+1)/2 = 61 | p^2/3 = 40 | 0s
+lambda 2 p 13 max disjoint triples 3 of 3 | orbit products 52 corrections (rank) 13 safe 57 uncovered rows 2 | TOTAL 91 | full expansion equals Q_p: True | (p^2+1)/2 = 85 | p^2/3 = 56 | 0s
+lambda 2 p 17 max disjoint triples 4 of 5 | orbit products 85 corrections (rank) 17 safe 75 uncovered rows 3 | TOTAL 153 | full expansion equals Q_p: True | (p^2+1)/2 = 145 | p^2/3 = 96 | 0s
+lambda 2 p 19 max disjoint triples 5 of 5 | orbit products 114 corrections (rank) 20 safe 84 uncovered rows 2 | TOTAL 172 | full expansion equals Q_p: True | (p^2+1)/2 = 181 | p^2/3 = 120 | 0s
+lambda 2 p 23 max disjoint triples 6 of 7 | orbit products 161 corrections (rank) 25 safe 102 uncovered rows 3 | TOTAL 255 | full expansion equals Q_p: True | (p^2+1)/2 = 265 | p^2/3 = 176 | 0s
+lambda 2 p 29 max disjoint triples 8 of 9 | orbit products 261 corrections (rank) 30 safe 129 uncovered rows 3 | TOTAL 378 | full expansion equals Q_p: True | (p^2+1)/2 = 421 | p^2/3 = 280 | 0s
+lambda 2 p 31 max disjoint triples 9 of 9 | orbit products 310 corrections (rank) 36 safe 138 uncovered rows 2 | TOTAL 408 | full expansion equals Q_p: True | (p^2+1)/2 = 481 | p^2/3 = 320 | 0s
+lambda 2 p 37 max disjoint triples 11 of 11 | orbit products 444 corrections (rank) 40 safe 165 uncovered rows 2 | TOTAL 558 | full expansion equals Q_p: True | (p^2+1)/2 = 685 | p^2/3 = 456 | 0s
+lambda 2 p 41 max disjoint triples 12 of 13 | orbit products 533 corrections (rank) 43 safe 183 uncovered rows 3 | TOTAL 699 | full expansion equals Q_p: True | (p^2+1)/2 = 841 | p^2/3 = 560 | 2s
+lambda 2 p 43 max disjoint triples 13 of 13 | orbit products 602 corrections (rank) 48 safe 192 uncovered rows 2 | TOTAL 736 | full expansion equals Q_p: True | (p^2+1)/2 = 925 | p^2/3 = 616 | 1s

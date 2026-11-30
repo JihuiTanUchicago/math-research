@@ -1,0 +1,6 @@
+lambda 2 p 7 spokes 1 gamma 1 corrections 5 TOTAL 26 full expansion equals Q_p: True | (p^2+1)/2 = 25 | 0s
+lambda 2 p 11 spokes 3 gamma 5 corrections 12 TOTAL 56 full expansion equals Q_p: True | (p^2+1)/2 = 61 | 0s
+lambda 2 p 13 spokes 3 gamma 3 corrections 12 TOTAL 77 full expansion equals Q_p: True | (p^2+1)/2 = 85 | 0s
+lambda 2 p 17 spokes 4 gamma 13 corrections 15 TOTAL 134 full expansion equals Q_p: True | (p^2+1)/2 = 145 | 1s
+lambda 2 p 19 spokes 5 gamma 1 corrections 18 TOTAL 151 full expansion equals Q_p: True | (p^2+1)/2 = 181 | 1s
+lambda 2 p 23 spokes 6 gamma 18 corrections 21 TOTAL 228 full expansion equals Q_p: True | (p^2+1)/2 = 265 | 1s

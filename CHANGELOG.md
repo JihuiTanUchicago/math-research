@@ -464,3 +464,7 @@
 ## Round 359 — 2026-11-30
 
 - R042: full verified decompositions for \(\lambda=3\): 57 products at \(p=11\) (previous best 61), 121 at \(p=17\), ..., 736 at \(p=43\); witnesses and independent verifier r372.py.
+
+## Round 360 — 2026-11-30
+
+- R043: \(\lambda=3\) records improved (77 at p = 13, 152 at p = 19, ..., 691 at p = 43); \(\lambda=2\): hub-and-spokes does not beat LB34 (more corrections).

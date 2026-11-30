@@ -1,0 +1,5 @@
+witness2_lam3_p7.json p 7 lambda 3 products 25 equals Q_p: True | (p^2+1)/2 = 25
+witness2_lam3_p13.json p 13 lambda 3 products 77 equals Q_p: True | (p^2+1)/2 = 85
+witness2_lam3_p19.json p 19 lambda 3 products 152 equals Q_p: True | (p^2+1)/2 = 181
+witness2_lam3_p23.json p 23 lambda 3 products 228 equals Q_p: True | (p^2+1)/2 = 265
+witness2_lam3_p43.json p 43 lambda 3 products 691 equals Q_p: True | (p^2+1)/2 = 925
