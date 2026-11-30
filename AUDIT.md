@@ -319,3 +319,7 @@ numerically (`r326.py`). The proof depends only on NP-completeness of
 CLIQUE and the contraction lemma. The optimized variant HARD02-C was not
 audited. This is a cross-check between two AI systems; no status is
 changed.
+
+## Explicit exterior lower-bound program: Phase A/B pilot
+
+LB01–LB04 are complete written arguments awaiting independent audit. Tests executed locally: S4 n=4..10; 16383 nonzero annihilator candidates each for XOR7 and AP7; verified upper witnesses for larger examples, with no lower-bound inference from failed sampling; XOR certificates n=4..32; 210 general color-rule identities. Raw experiment results and limitations are recorded in [EXPLICIT_LOWER_BOUNDS_PHASE_A.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md). No human review or machine proof checking.
