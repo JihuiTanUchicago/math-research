@@ -4451,3 +4451,7 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - PIPELINE to build (r341): pure 6-tuple -> linear degree-1 systems -> residual degree-2 bilinear system -> verdict. Test on the pure data of the 4-product witness (t = 4 version must answer YES).
 - r341.py pipeline works: t=4 pure data -> YES verified; t=3 candidates (relaxation solutions, incl. (5,4)) -> NO instantly (d = 12, 17).
   Remaining task = complete enumeration of pure data (rank 4 / rank 6 kernel lifts on W with T_a in W*U_0).
+
+## 6ly (round 337) case (5,4): slice filters vacuous (F013); identity gamma_3(T(c)) = l(c) C_0 gamma_2(T(c)); support of rank-4 kernels <= 8 (sampling; = owner's LB29)
+- Gauge: if lambda(l(c)) = 1 then WLOG C_0 = B(c) + l(c) w, B(c) = iota_lambda T(c), w = iota_lambda C_0.
+- ChatGPT (22:25): LB29 (support <= 8, min rank <= 4 in U_4, via pencils), LB30 (products of j > t + h_gamma support factors vanish), LB31 (hyperplane reduction; branch b = 0: 7914 of 130816 (lambda, c) survive).

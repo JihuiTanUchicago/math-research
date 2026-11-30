@@ -20,3 +20,7 @@ Divided powers, partition rank / bias of the 4-linear form, the contraction crit
 ## F012 (round 333): direct SAT for the MDS candidate at p = 5
 
 Unrestricted \(\sigma(Q_5)\le t\) for t = 7, 10, 12, three-pairing ranks (5,5,0) and (4,4,4), and the orbit ansatz with k = 2 all time out (150 to 240 s, own CDCL solver, up to \(5\cdot10^5\) variables). No information either way. Do not repeat without a new encoding or solver.
+
+## F013 (round 337): filtering the kernel element A_1 in case (5,4) by slice reductions
+
+Reducing modulo \(\ell(c)\) (all 511 lines, three slice types) or modulo \(\langle\ell_0,\ell_1,\ell_2\rangle\) gives conditions that are (almost) always satisfied. See proofs/Q3_CASE_54.md section 1.
