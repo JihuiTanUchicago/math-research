@@ -601,3 +601,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 385 — 2026-11-30
 
 - F022: richer-class exact SAT at p = 5 fails calibration (cannot recover 12); r397.py.
+
+## Round 386 — 2026-11-30
+
+- R053: complete enumeration of single products with P' a monomial and |P| <= 3 (all configurations): lambda = 3 at most 2 rows, lambda = 2 at most 3 rows, for the listed primes; r398.py, r399.py.

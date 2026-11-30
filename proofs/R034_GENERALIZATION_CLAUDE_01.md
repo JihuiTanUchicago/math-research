@@ -1440,3 +1440,31 @@ question whether \(Q_5\) has strength at most 11 in a class outside
 "linear in \(x\) plus pure" stays open. Also: row-restricted exact runs
 on the \(\lambda=3\), \(p=47\) witness do not finish building within 120 s
 (the encoding is too large at that size).
+
+## 40. Single product, P' a monomial, |P| <= 3: complete enumeration (round 386, R053)
+
+For one orbit product of the \(x\)-fixing shift with \(P'=m_0\) a cross
+monomial and \(P\) a sum of \(s\le3\) cross monomials, the validity
+condition \(\operatorname{Tr}(Pm_0)=0\) means: every monomial of \(P\)
+shares a variable with \(m_0\), except possibly two monomials \(m,m'\)
+with the same quartic class \([mm_0]=[m'm_0]\) (a sum of single orbit
+classes vanishes only if they cancel in pairs). For \(s\le2\) total
+monomials \(\le3\), so "rows \(\le\) monomials" (section 15) already gives
+\(\le3\) rows; the content is \(\lambda=3\) (bound 2) and \(s=3\).
+
+`experiments/a-strength/r398.py` (\(s=2\)) and `r399.py` (\(s=3\))
+enumerate all such configurations (\(m_0\) up to translation and scaling,
+\(P\) arbitrary, connected or not) and count the rows covered
+(`r398_r399_results.txt`):
+
+**R053 (computational).** For \(\lambda=3\) one such product covers at most
+2 rows for every prime \(7\le p\le31\) (\(s\le2\)) and \(7\le p\le19\)
+(\(s=3\)); for \(\lambda=2\) at most 3 rows (\(s\le2\): \(7\le p\le23\);
+\(s=3\): \(p=7,11,13\)), attained e.g. by \(P'=y_0z_0\),
+\(P=y_0z_1+z_0w_1\). The numbers of two-row products for \(\lambda=3\),
+\(s=2\), are exactly \(36(p-1)\) at all eight primes, which suggests a
+\(p\)-uniform structure and a symbolic proof for all \(p\) (not done).
+This extends the owner's LB38 (\(\lambda=3\), \(p=11,13\)).
+
+Track B note: the \(\lambda=3\) run at \(p=71\) (r373.py) had not finished
+when this round was committed; no result is claimed.

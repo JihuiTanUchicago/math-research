@@ -310,3 +310,7 @@ Note on R050 (round 381): the case \(p\equiv2\pmod3\) is now proved by hand (sec
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R052 | Explicit corrections for hub-and-spoke tiles: for a tile with \(m_Z\) Z-spokes, \(m_S\) S-spokes, \(N=2+3m\), window \(w\), and primes \(p>w\): \(\sigma(Q_p^{(\lambda)})\le(1+m)pJ+(p-NJ)p+(1+2m_Z+3m_S)J+2m_Z+m_S\), \(J=\lfloor(p-1-w)/N\rfloor+1\). For \(\lambda=3\): \(\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+320p+39\) for all primes \(p>228\). | Hand proof (block list per hub/spoke; yy and ww trace quadrics are translation invariant), section 37; full-expansion checks (r396.py). Uses R041, R044. | PENDING AUDIT |
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R053 | One orbit product (x-fixing shift) with \(P'\) a cross monomial and \(P\) of at most 3 cross monomials (all configurations with \(\operatorname{Tr}(PP')=0\)) covers at most 2 rows for \(\lambda=3\) (primes 7..31 for \(|P|\le2\), 7..19 for \(|P|=3\)) and at most 3 rows for \(\lambda=2\) (7..23, resp. 7..13). | Complete enumeration r398.py, r399.py (section 40). Finite list of primes only. | PENDING AUDIT |

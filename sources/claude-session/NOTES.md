@@ -4577,3 +4577,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nt (round 384) lambda3 r373 p=47..67: 850,1065,1253,1350,1597 verified. LB34-2 p13: rows near 2nd chain end UNSAT; bigger sets UNKNOWN. R052 linear-term reduction not done (uncovered rows are combs, not intervals).
 
 ## 6nu (round 385) r397 richer classes: calibration fails (12 not found in 174-203 s). F022. Parallel CMS runs got killed (memory?): run sequentially. r393 at p=47 lambda3 too big to build in 120 s.
+
+## 6nv (round 386) r398/r399 complete enumeration single product P'=m0, |P|<=3: lambda3 max 2 (p<=31 / p<=19), lambda2 max 3; count of 2-row products lambda3 |P|=2 = 36(p-1). R053. p=71 lambda3 r373 unfinished.

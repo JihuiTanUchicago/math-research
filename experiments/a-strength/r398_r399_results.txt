@@ -1,0 +1,25 @@
+r398 (|P| = 2, all configurations with Tr(P m0) = 0; P' = m0 up to translation and scaling):
+p 7  lambda 3: 1968 products, rows {1: 1752, 2: 216}
+p 11 lambda 3: 5196, {1: 4836, 2: 360}
+p 13 lambda 3: 7386, {1: 6954, 2: 432}
+p 17 lambda 3: 12918, {1: 12342, 2: 576}
+p 19 lambda 3: 16260, {1: 15612, 2: 648}
+p 23 lambda 3: 24096, {1: 23304, 2: 792}
+p 29 lambda 3: 38730, {1: 37722, 2: 1008}
+p 31 lambda 3: 44376, {1: 43296, 2: 1080}
+p 7  lambda 2: 1968, {1: 1776, 2: 168, 3: 24}
+p 11 lambda 2: 5196, {1: 4876, 2: 280, 3: 40}
+p 13 lambda 2: 7386, {1: 7002, 2: 336, 3: 48}
+p 17 lambda 2: 12918, {1: 12406, 2: 448, 3: 64}
+p 19 lambda 2: 16260, {1: 15684, 2: 504, 3: 72}
+p 23 lambda 2: 24096, {1: 23392, 2: 616, 3: 88}
+r399 (|P| = 3, all configurations: (a) all three share a variable with m0, or (b) one shares and two do not with equal [m m0]):
+p 7  lambda 3: 16068, {1: 15348, 2: 720}
+p 11 lambda 3: 70140, {1: 68460, 2: 1680}
+p 13 lambda 3: 119400, {1: 117096, 2: 2304}
+p 17 lambda 3: 277728, {1: 273888, 2: 3840}
+p 19 lambda 3: 392940, {1: 388188, 2: 4752}
+p 7  lambda 2: 16068, {1: 15372, 2: 672, 3: 24}
+p 11 lambda 2: 70140, {1: 68500, 2: 1600, 3: 40}
+p 13 lambda 2: 119400, {1: 117144, 2: 2208, 3: 48}
+best lambda 2: P' = y0 z0, P = y0 z1 + z0 w1 (|P| = 2), three rows; best lambda 3: two rows (e.g. P = y0 z1 + y0 w1)
