@@ -1,0 +1,39 @@
+# Phase C fourth batch: single-direction experiments and the ordinary Q3 value
+
+Baseline f3bbfbd; synchronized concurrent round 332 at add9ad8302d38687e6dca960cdd5e4306cc55b4e. Read the audit, R034 witnesses, encodings and results. User feedback: prioritize k=1 and exact sigma(Q3); do not interpret dimension of a structured allowed factor space as percentage progress. LB15/LB16 main arguments checked by the other agent per user feedback. No status upgrade or unrestricted asymptotic lower bound. No SAT algorithm research; Boolean solvers here test finite exterior-strength feasibility only.
+
+## LB17. Exact single-direction projected fibers (finite computational result)
+
+Notation as in LB15. Fix the complementary split 12|34, and two pure blocks P. Put S0=W+E12+E34+sum_{r∈P}E_rr. Let E∈E13 be nonzero. Then E∉S0, by projecting onto another tied cross-pair block. The expanded space is S_E=S0+span(E), of dimension 34 at p=3.
+
+Every H∈Λ²S_E uniquely equals H0+E∧v with H0∈Λ²S0 and v∈S0. Since Q∈im μ0, the allowable v form the kernel of v↦Ev modulo im μ0, where μ0 is the multiplication map on Λ²S0.
+
+Let π denote the physical 12-by-34 block of the alternating lift matrix, indexed on both sides by codewords. By the cancellation proof of LB15, π(H0)=I for every base lift of Q, hence π(ker μ0)=0. Thus any fixed linear Gaussian elimination section of μ0 on its image determines π(H0) uniquely from μ0(H0). The additional block π(E∧v)=0 since E is supported in E13 only. For each E, take a basis v_j of the kernel of v↦Ev mod im μ0. Solve μ0(K_j)=Ev_j and compute π(K_j). The complete projected affine fiber is I+span(π(K_j)). Every point in this affine space is realized by a full lift, because the section supplies H0 for each v; no nonlinear rank restriction has been imposed in computing the fiber. Enumerate every element and take its minimum matrix rank R. Then every lift has even rank at least R, so the restricted strength is at least ceil(R/2). The canonical LB12 lift of length (p²+1)/2 is in S0. If R=p² (odd), these bounds coincide.
+
+Actual complete enumeration at p=3 over all 511 nonzero 3×3 binary matrices E in E13:
+
+P={2,4}: projected fiber (dimension, minimum rank)=(0,9) for 501 cases and (1,8) for 10 cases. All 294 rank-two and 168 rank-three coefficient matrices E have exact restricted strength 5; among 49 rank-one matrices 39 have exact strength 5. The remaining ten E are the nine coordinate monomials and the all-ones matrix (mask 511). Their lower bound is 4, upper bound 5. This classification is finite and specific to the stated pure block placement. It is not a probabilistic sample or a statement about every outside direction in the full quadratic space.
+
+P={1,2}: projected (dimension, min rank) distribution (0,9):459; (1,7):15; (1,8):4; (1,9):3; (2,9):9; (3,6):3; (3,7):9; (3,8):9. Hence 471 exact values 5. P={1,3}: distribution (9,5):27; (9,6):396; (9,7):78; (9,8):10. No exact minimum for this placement follows from this single projected block. A drop in projected rank is NOT a drop in actual lift rank. The fact that these placements behave differently is precisely why counting allowed factor dimensions is misleading.
+
+For P={2,4}, direct full multiplication-matrix elimination at p=3 and p=5 independently checked three particular directions E=x0 z0, x0 z0+x1 z1, x0 z0+x0 z1. At p=3 the full kernel dimensions are 176,169,177; at p=5 they are 1152,1141,1153. For the monomial direction the selected-block ranks are N and N−1, for the two two-term directions only N. Thus the two-term directions have exact restricted values 5 (p=3) and 13 (p=5), with upper certificates from LB12. The monomial direction has certified intervals [4,5] and [12,13] respectively. At p=3 the remaining possible rank-eight case for E=x0 z0 (W-W zero, W-E coefficient supported at codeword 0) was encoded with a symplectic pivot; Z3 returned unknown at 20s. No exclusion is claimed.
+
+## R034 incorporation: ordinary Q3 now [3,4], not [3,5]
+
+Concurrent agent produced an explicit four-product witness in experiments/a-strength/r332_Q3_t4_witness.txt. Independently verified by multiplying the eight factors in exterior algebra, and computed their independent support rank eight. Under lexicographically ordered variable pairs x0,x1,x2,y0,y1,y2,z0,z1,z2,w0,w1,w2, the masks are
+[(13918220,818701580),(35184506306580,9077567999967512),(2199291691032,2305843558969770508),(9126805516,576460769483818004)].
+This is their result, not ours; LB09 supplies lower bound three. The witness has outside dimension six relative to any LB15 space using split 14|23 and any of the six two-pure-block choices, and dimension eight relative to the other two splits. Thus this particular rank-eight lift is not a one-direction counterexample. No claim that six is necessary for all rank-eight lifts.
+
+Other agent R034 also reports balanced rank exactly five via explicit witness and 15 UNSAT answers (not proof-checked). We read the encoding and logs, did not independently execute the balanced UNSAT search. It is a different measure. Their t=3 search returned unknown at 200s. Our independent unrestricted Z3 coefficient equations (all 495 quartic coefficients, 396 factor coefficients for t=3) returned unknown for t=3 and t=4 at 25s each, before receiving their witness. A restricted order-three orbit construction (one product plus its two translates, or these plus an extra product) returned unknown in both cases at 20s. No inference from these results. The exact unrestricted sigma(Q3) remains undecided between three and four.
+
+## LB18. Local rank minimality of the R034 witness under one rank-two kernel correction
+
+Let H be the verified rank-eight lift, U=Supp(H) its eight-dimensional factor span. A complete calculation for all 255 nonzero A∈U found ker(B↦AB on U)=span(A). In particular μ on Λ²U has no nonzero decomposable bivector in its kernel. This does NOT assert μ injective on Λ²U: sums of decomposable bivectors may lie in its kernel.
+
+If K∈ker μ has rank two, its support D is the span of two independent quadrics with zero product. A rank drop for H+K can occur only if D⊆U. Indeed, if D∩U=0 then in U⊕D the ranks add. If D∩U is a line choose A in that line and B outside U so K=A∧B. In the basis U,B the matrix is [H_U A; A^T 0], where H_U is nondegenerate alternating. Its Schur complement is A^T H_U^{-1} A=0 (inverse is alternating), so rank remains rank H. If D⊆U the rank-drop possibility is excluded here by the 255 exact annihilator tests. Therefore no single rank-two kernel perturbation of this particular H can reduce its rank. This is a local result only; sequences of neutral moves or kernel elements of larger rank may decrease the minimum.
+
+Heuristic tests: 20,000 sampled rank-nonincreasing kernel moves from canonical length-five lift (20 accepted), then 500 iterations enumerating support low-rank elements at each step (500 accepted), no improved witness; after receiving the rank-eight witness, 3000 iterations of the latter search also found no rank-six lift. These searches are not exclusions and cannot determine sigma(Q3). The exact annihilator calculation is separate.
+
+## Decision
+
+Do not describe LB15 as progress proportional to dimension. The single-direction experiment decisively supports persistence in the specifically tested model, and also identifies exceptions and strong dependence on pure placement. The ordinary four-product witness is direct evidence that non-multihomogeneous mixing reduces the unrestricted optimum below the LB15 minimum at p=3. Do not extrapolate either linear or quadratic growth from this single finite case. Highest priority: decide t=3 for Q3 with a complete certificate, and study the structure of R034's four-product witness for possible general constructions or rigorous barriers. No new general superlinear lower bound. No time deadline or unrelated research branch.
