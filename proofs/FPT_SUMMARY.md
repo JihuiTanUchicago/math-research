@@ -36,3 +36,9 @@ assistants, not an external independent audit. Novelty unassessed.
 Small-case tests of step 5 (Lemmas X2, X3), of both step 4 constructions
 and of the gauge identity of step 3 (round 315) all pass; scope and
 outputs are listed in AUDIT.md. No end-to-end run exists.
+
+## Referee pass (round 319)
+
+See [FPT_REFEREE_NOTES.md](FPT_REFEREE_NOTES.md): nine points, no gap,
+three clarifications (empty skeleton, choice of projection family in
+step 5, dimension budget \(48t^2\)).

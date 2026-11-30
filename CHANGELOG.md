@@ -164,3 +164,9 @@
 
 - Numerical self-audit of R008 steps 4 and 5 (`r318a.py`, `r318b.py`): all
   tests pass; recorded with scope in the audit record.
+
+## Round 319 — 2026-11-30
+
+- Adversarial re-read of the R008 chain
+  ([proofs/FPT_REFEREE_NOTES.md](proofs/FPT_REFEREE_NOTES.md)): no gap,
+  three clarifications.

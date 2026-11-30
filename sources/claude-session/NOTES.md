@@ -4334,3 +4334,7 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - r318b.py (step 4, P3): lowest-exponent structure confirmed for r = 1, 2, 3; n = 6, N = 2, K = GF(4096): bad alpha per random
   W_3: 10 (once 14) of 4096, bound Delta = 3552; support vectors: 1 to 5 bad alpha.
 - r318b.py (alternative step 4): theta(Lambda^3_F2 pi_a (T)) = P_T(a) in 120/120 random cases; implication never violated.
+
+## 6lg (round 319) adversarial re-read of the R008 chain: nine points, no gap
+- Clarifications: allow the empty skeleton (Q = 0); step 5 works with either projection family (alternative gives 2^{O(t^4)});
+  budget D = 48 t^2. Characteristic two is essential in R001 signs, G3 symmetry and the kill y -> 0 in G4.

@@ -253,3 +253,14 @@ Scope and outcome:
 Not tested: steps 1 to 3 end to end, the recursion, any instance at the
 parameter sizes of the theorem. Numerical agreement on small cases is
 evidence against algebra slips, not a proof review.
+
+## R008, round 319 (adversarial re-read)
+
+Nine suspicious points were examined in writing
+([proofs/FPT_REFEREE_NOTES.md](proofs/FPT_REFEREE_NOTES.md)): degenerate
+lifts, the residual equation, legality under gauge moves, external versus
+internal sums, universality of the projection family, sections and
+bidegrees, completeness, running time, and the use of characteristic two.
+No gap found; three clarifications recorded for the write-up. The reader
+is the author of most of the notes, so this does not replace an
+independent review.
