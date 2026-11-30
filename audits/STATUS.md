@@ -27,13 +27,17 @@ that is not an auditor commit.
 | 17 | COUNTING_CUT_LIFT.md | done | 2026-11-30 | blob 88e60f9d66 (HEAD 6ce667d) | no gap found; dangling pointer to the rank check annotated | sharpness of the truncated count modulo 2^p is neither claimed nor tested |
 | 18 | CNF_CUT_OVERLAP.md | done | 2026-11-30 | blob 3890874f46 (HEAD 6ce667d) | no gap found | nothing specific; no registry row depends on it |
 | 19 | CONDITIONED_CONTRACTION.md | done | 2026-11-30 | blob c3c3582fee (HEAD 6ce667d) | no gap found | exponents quoted from the ETH preprints not checked |
-| 20 | FPT_SUMMARY.md and FPT_REFEREE_NOTES.md (consistency with steps) | no | | | | |
-| 21 | papers/paper_I.tex | no | | | | |
-| 22 | R006_SHARP_FORCING.md, R007_LINEAR_HARDNESS.md, HARD02_CLIQUE_HARDNESS.md (each has an _AUDIT.md by the author family; audit independently) | no | | | | |
+| 20 | FPT_SUMMARY.md and FPT_REFEREE_NOTES.md (consistency with steps) | done | 2026-11-30 | blobs c8d4b38fd8, 8b2603689c (HEAD 0199f40) | no gap found; three reading notes (direction of 'H = 0 means Q = 0'; letter D in two senses; size of the systems) | a scaled end-to-end implementation of steps 1 to 5 |
+| 21 | papers/paper_I.tex | done | 2026-11-30 | blob cd87b3eaa1 (HEAD 0199f40) | R018, R019 (the only proof in the file): no gap found; rest is a record of claims with stale 'awaits source recovery' sentences (comment appended); compiles, 4 pages | nothing specific |
+| 22a | R006_SHARP_FORCING.md (audited independently of the author family's _AUDIT.md) | done | 2026-11-30 | blob 83e1d8d3a4 (HEAD 0199f40) | no gap found, conditional on the cited theorem (Quinlan) through R002; reverse chain verified on 60 planted instances with nonzero mixed parts; four remarks | adversarial small case s = 0, r = 1, t = 1 (rank B > 12); threshold itself untested |
+| 22b | R007_LINEAR_HARDNESS.md (independently of its _AUDIT.md) | no | | | | |
+| 22c | HARD02_CLIQUE_HARDNESS.md (independently of its _AUDIT.md) | no | | | | |
 | 23 | GRAPH_STRENGTH_MOD_IDEAL.md, R009_DEFINITION.md, Q3_CASE_54.md, Q3_STRENGTH_STATUS.md | no | | | | |
 | 24 | EXPLICIT_LOWER_BOUNDS_PHASE_A, _B, _C_01 to _C_10 (hand lemmas; cheap scripts only) | no | | | | |
 | 25 | R034_GENERALIZATION_01.md, R034_GENERALIZATION_CLAUDE_01.md | no | | | | |
-| 26 | any proof file added later | no | | | | |
+| 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
+| 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
+| 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 
 ## Run log
 
@@ -107,3 +111,15 @@ that is not an auditor commit.
   add_repo not available. Next: item 20 (FPT_SUMMARY.md and
   FPT_REFEREE_NOTES.md against the audited steps; state the estimate
   <= f(t) + n noted under item 8).
+- 2026-11-30, run 9: items 20, 21 and 22a (item 22 split into 22a, 22b,
+  22c; items 27 and 28 added for the two manuscripts in papers/ not yet
+  listed). No GAP or ERROR. Files touched by the auditor:
+  proofs/FPT_REFEREE_NOTES.md, proofs/R006_SHARP_FORCING.md (appended
+  "Auditor revision", remarks only), papers/paper_I.tex (comment after
+  \end{document}). Scripts: audits/scripts/audit_fpt_summary_paper_I.py
+  (2 s), audits/scripts/audit_r006_reverse_chain.py (15 s). The estimate
+  noted under item 8 is already proved in FPT_STEP5_EXTENSION.md section 5.
+  Setup: detached HEAD, 'git checkout -B main origin/main'; add_repo not
+  available; pdflatex available. Next: item 22b (R007; long, probably one
+  run by itself: gate rigidity and the relative-to-global conversion are
+  the places to attack).

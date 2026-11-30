@@ -133,3 +133,30 @@ The threshold is 4tq(2t)+4tq(2t+r)≤(8+4sqrt(6))t^{3/2}. The displayed budget e
 R007 has a=2m, r≤84m, and a relative space of dimension O(m). Thus t≤86m, final ambient dimension O(m^{3/2}). No ETH hypothesis is used. R029 provides a separate proof with a quadratic threshold.
 
 Audit scope: algebraic proof read in this session; no new computation, machine verification, priority claim or external peer review. The sharper threshold is sufficient; optimality is not asserted.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+See [audits/AUDIT_R006_SHARP_FORCING.md](../audits/AUDIT_R006_SHARP_FORCING.md).
+Sections 3 to 7 of the expanded proof were checked line by line; no gap
+found. The chain of the reverse direction (K, D, R, M, the functionals
+\(\lambda_i\), the vectors \(h_i\), the Gram matrix, the completion with
+\(L\), the final identity for \(Q_X\)) was also run on planted instances
+with nonzero mixed parts. Remarks, no statement changed:
+
+1. In the definition of \(\sigma_U\), the \(F_j,G_j\) (and the \(H_i\) of
+   the first version) range over \(\Lambda^2X\); both directions of the
+   proof produce and use exactly this.
+2. The hypothesis \(t\ge s+r\) is not needed for the recovery: the proof
+   yields an isotropic space of dimension \(r\) inside the orthogonal
+   complement (dimension \(2t-2s\)) of a nondegenerate space, hence
+   \(r\le t-s\) whenever \(\sigma(\widehat Q)\le t\) and the rank hypothesis
+   holds. Section 7 uses this for \(a=0\).
+3. The theorem is conditional on the cited dimension theorem (Quinlan
+   2011) through Section 1, which is applied twice (to \(S\) of dimension
+   at most \(2t+2s\) and to \(W\) of dimension at most \(2t+k\)). The
+   auditor has verified that statement over \(\mathbb F_2\) only for matrix
+   size at most 4 (see audits/AUDIT_LOW_RANK_REPRESENTATIVE.md), and has not
+   read the cited paper. R029 gives a version free of this citation with a
+   quadratic threshold.
+4. The rank hypothesis on \(P\) is used at one place only:
+   \(P\cap(D+M)=0\).

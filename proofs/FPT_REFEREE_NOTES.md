@@ -30,3 +30,21 @@ of the five notes; this is a second pass, not an independent review.
 
 Limits of this pass: same reader as author; no new computation; the
 parameter regime of the theorem is untested numerically.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+See [audits/AUDIT_FPT_SUMMARY_REFEREE_NOTES.md](../audits/AUDIT_FPT_SUMMARY_REFEREE_NOTES.md).
+The nine points were checked against the audited step files; no gap found.
+Three reading notes, no statement changed:
+
+1. Point 1, "\(H=0\) means \(Q=0\)": only the implication
+   \(H=0\Rightarrow Q=0\) holds and only it is used. The converse is false
+   (\(x_1x_2\cdot x_1x_3=0\) has a lift of rank 2); a positive instance with
+   \(Q=0\) is accepted through the empty skeleton whatever lift one starts
+   from.
+2. Points 5 and 8 use the letter \(D\) in two senses. In point 5 and in C3,
+   \(D=48t^2\) is the dimension budget of FPT_STEP4_ALTERNATIVE.md. In
+   point 8, "\(n-D\) linear systems" and "\(D=O(t^2)\)" refer to the target
+   dimension \(\dim X\le256(48t^2+1)\) of the projection.
+3. Point 8: each system has at most \(\sum_j\operatorname{rank}e_j\le24t^2\)
+   unknowns and \(\dim\Lambda^3X=O(t^6)\) equations.

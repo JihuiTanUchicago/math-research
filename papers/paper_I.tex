@@ -49,3 +49,15 @@ quadratic factors and check the products. This takes
 \(2^{O(td^2)}\operatorname{poly}(n)\) time. These arguments are
 transcribed from the recovered audit checkpoint.
 \end{document}
+
+% Auditor revision (2026-11-30, second AI audit; see audits/AUDIT_paper_I.md).
+% Nothing above was changed. Notes for whoever unfreezes this draft:
+% 1. The included fragments say that several proofs "await source recovery".
+%    Complete second-party proofs now exist in proofs/: HALF_DIMENSION.md
+%    (R004), RANK_GAP_DECODING.md (R005), FPT_STEP1/3/4/5 (R008),
+%    R006_SHARP_FORCING.md and R007_LINEAR_HARDNESS.md. The abstract's
+%    "remain under audit" is still accurate.
+% 2. The only proof given in this file itself (R018, R019, last section) was
+%    checked: no gap found. The step "enumerate lists of 2t factors in a
+%    basis of U" is complete because the retraction maps any decomposition
+%    to one with all factors in Lambda^2 U.
