@@ -585,3 +585,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 382 — 2026-11-30
 
 - R051: explicit corrections for the lambda = 3 five-row gadget (4 floor(p/5) + 1 instead of (9p-3)/2). New manuscript papers/upper_bounds_Qp.tex/pdf (Theorem A = R050 with proofs, Theorem B = R051, records).
+
+## Round 383 — 2026-11-30
+
+- R052: explicit correction count for hub-and-spoke tiles; sigma(Q_p^(3)) <= (23/68) p^2 + 320 p + 39 for p > 228. LB34 minus two at p = 7: UNKNOWN again. r396.py.

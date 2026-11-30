@@ -1338,3 +1338,58 @@ coincidences give fewer, e.g. 63 at \(p=11\)).
 Theorem A = R050 with both proofs, the exact SAT method, the five-row
 gadget, Theorem B = R051, hub-and-spokes and tilings, record table, the
 three-rows conjecture.
+
+## 37. Explicit corrections for hub-and-spoke tiles (round 383, R052)
+
+**Residual of one hub-and-spoke system** (section 11; translation
+\(a\mapsto a+s\) moves \(x,z,w\), not \(y\)). The \(x\)-linear terms are:
+hub \(A_0\): \(x_0z_0\), the additions \(x_{\mp\lambda v}z_{\pm\lambda v}\) (Z-spokes) and
+\(x_{ct}y_{\beta t}\) (S-spokes); hub \(B_0\): \(x_\gamma w_\gamma\); Z-spoke:
+\(A\ni x_{-\lambda v}w_0,\ x_{\lambda v}w_{\lambda v}\), \(B\ni x_{(1-\lambda)v}w_{(1-\lambda)v}\);
+S-spoke: \(A\ni x_{ct}y_0,\ x_{(\lambda+1)t}z_{c_1t}\), \(B\ni x_{\lambda t}y_{-t},\ x_{(\lambda+1)t}z_{c_2t}\).
+Hence the pair blocks are: hub \((0,\gamma)\): \(\operatorname{Tr}(z_0w_\gamma)\);
+per Z-spoke \((\mp\lambda v,\gamma)\): \(\operatorname{Tr}(z_{\pm\lambda v}w_\gamma)\) and
+\((-\lambda v,(1-\lambda)v)\): \(\operatorname{Tr}(w_0w_{(1-\lambda)v})\),
+\((\lambda v,(1-\lambda)v)\): \(\operatorname{Tr}(w_{\lambda v}w_{(1-\lambda)v})\); per S-spoke
+\((ct,\gamma)\): \(\operatorname{Tr}(y_{\beta t}w_\gamma)\), \((ct,\lambda t)\):
+\(\operatorname{Tr}(y_0y_{-t})\), \((ct,(\lambda+1)t)\): \(\operatorname{Tr}(y_0z_{c_2t})\),
+\(((\lambda+1)t,\lambda t)\): \(\operatorname{Tr}(z_{c_1t}y_{-t})\).
+
+**Lemma.** \(\operatorname{Tr}(y_iy_j)\) and \(\operatorname{Tr}(w_iw_j)\) are invariant
+under the translation (for \(w\): \(\operatorname{Tr}(w_{i+s}w_{j+s})=\sum_uw_uw_{u+j-i}\) since
+\(g\) moves \(w\) by \(\lambda\), invertible mod \(p\)).
+
+So per copy at most \(1+2m_Z+3m_S\) quadrics are new and
+\(2m_Z+m_S\) are shared by all copies (\(m_Z,m_S\) = numbers of spokes of
+each type).
+
+**Theorem (R052).** Let a tile be given (section 14: \(\gamma\), \(m=m_Z+m_S\)
+spokes, \(N=2+3m\), rows \(R\) distinct mod \(N\), window \(w=\max R-\min R\)).
+For every prime \(p>w\) with \(p\nmid\lambda(\lambda^2-1)\) and
+\(J=\lfloor(p-1-w)/N\rfloor+1\):
+\[
+\sigma(Q_p^{(\lambda)})\le(1+m)pJ+(p-NJ)p+(1+2m_Z+3m_S)J+2m_Z+m_S .
+\]
+(The tile with \(N=5\) is R051.) For \(\lambda=3\) and the tiles found
+(normalized spoke parameters, `r396.py`):
+
+| \(N\) | \(m_Z,m_S\) | window \(w\) | per copy / shared | leading coefficient |
+|---|---|---|---|---|
+| 5 | 0, 1 | 4 | 4 / 1 | 2/5 |
+| 8 | 2, 0 | 18 | 5 / 4 | 3/8 |
+| 11 | 2, 1 | 31 | 8 / 5 | 4/11 |
+| 17 | 1, 4 | 40 | 15 / 6 | 6/17 |
+| 20 | 4, 2 | 57 | 15 / 10 | 7/20 |
+| 68 | 17, 5 | 228 | 50 / 39 | 23/68 |
+
+In particular, from \(N=68\): \(\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+320p+39\)
+for all primes \(p>228\) (using \(p-NJ\le w+N\), \((1+m)pJ\le\frac{23}{68}p(p-1-w)+23p\),
+\(50J<p\)). Checked by full expansion with grouped corrections
+(`r396_results.txt`): \(N=8\), \(p=31,41,61,71\) (e.g. \(p=61\): 1925,
+equal to the formula; \(p=71\): 2591 against 2595); \(N=11\), \(p=61,67\);
+\(N=5\), \(p=41,61\). The large linear term comes from the uncovered rows
+(window); covering them by five-row gadgets instead of monomials would
+lower it.
+
+**LB34 minus two (\(\lambda=2\)).** `r393.py` on the R050 decomposition at
+\(p=7\) with \(r=2\) (total 23), unrestricted: UNKNOWN after 560 s (again).

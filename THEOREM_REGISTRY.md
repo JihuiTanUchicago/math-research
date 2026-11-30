@@ -306,3 +306,7 @@ Note on R050 (round 381): the case \(p\equiv2\pmod3\) is now proved by hand (sec
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R051 | For every prime \(p\ge7\): \(\sigma(Q_p^{(3)})\le(2\lfloor p/5\rfloor+(p\bmod5))p+4\lfloor p/5\rfloor+1\) (explicit linear term for the five-row gadget). | Hand proof, proofs/R034_GENERALIZATION_CLAUDE_01.md section 35 (uses R040); check by full expansion for 7 <= p <= 47 (r395.py). Manuscript papers/upper_bounds_Qp.tex. | PENDING AUDIT |
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R052 | Explicit corrections for hub-and-spoke tiles: for a tile with \(m_Z\) Z-spokes, \(m_S\) S-spokes, \(N=2+3m\), window \(w\), and primes \(p>w\): \(\sigma(Q_p^{(\lambda)})\le(1+m)pJ+(p-NJ)p+(1+2m_Z+3m_S)J+2m_Z+m_S\), \(J=\lfloor(p-1-w)/N\rfloor+1\). For \(\lambda=3\): \(\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+320p+39\) for all primes \(p>228\). | Hand proof (block list per hub/spoke; yy and ww trace quadrics are translation invariant), section 37; full-expansion checks (r396.py). Uses R041, R044. | PENDING AUDIT |

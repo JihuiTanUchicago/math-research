@@ -4571,3 +4571,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nq (round 381) p=2 mod 3 proof: Delta = x0x1 R01(0) + (x0x2+x3x4)T4 + x0x_{p-2}T2 + x0x_{p-1}R12; R02(0)+T4 = T2 -> merges. R050 all p >= 5. LB34-2: rows near second chain end UNSAT (p=7,13); unrestricted UNKNOWN.
 
 ## 6nr (round 382) R051 lambda=3 gadget explicit corrections 4T+1 (N23 = Tr(y0 y-1) shared). Manuscript upper_bounds_Qp (3 pages) written and sent.
+
+## 6ns (round 383) R052: hub/spoke residual blocks: hub 1 (zw), Z-spoke 2 zw + 2 ww (shared), S-spoke 1 yw + 1 yy (shared) + 2 yz; tiles explicit; N=68: 23/68 p^2 + 320 p + 39. lb34-2 p7 UNKNOWN.

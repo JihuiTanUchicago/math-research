@@ -1,0 +1,8 @@
+p 31 tile N 8 copies 2 products per orbit 3 uncovered rows 15 | nonzero blocks 18 per copy 9.0 grouped corrections 14 | total 665 | ok True
+p 41 tile N 8 copies 3 products per orbit 3 uncovered rows 17 | nonzero blocks 27 per copy 9.0 grouped corrections 17 | total 1083 | ok True
+p 61 tile N 8 copies 6 products per orbit 3 uncovered rows 13 | nonzero blocks 54 per copy 9.0 grouped corrections 34 | total 1925 | ok True
+p 71 tile N 8 copies 7 products per orbit 3 uncovered rows 15 | nonzero blocks 63 per copy 9.0 grouped corrections 35 | total 2591 | ok True
+p 61 tile N 11 copies 3 products per orbit 4 uncovered rows 28 | nonzero blocks 39 per copy 13.0 grouped corrections 27 | total 2467 | ok True
+p 67 tile N 11 copies 4 products per orbit 4 uncovered rows 23 | nonzero blocks 52 per copy 13.0 grouped corrections 31 | total 2644 | ok True
+p 41 tile N 5 copies 8 products per orbit 2 uncovered rows 1 | nonzero blocks 40 per copy 5.0 grouped corrections 30 | total 727 | ok True
+p 61 tile N 5 copies 12 products per orbit 2 uncovered rows 1 | nonzero blocks 60 per copy 5.0 grouped corrections 49 | total 1574 | ok True
