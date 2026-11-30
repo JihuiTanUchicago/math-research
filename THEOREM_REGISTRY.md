@@ -221,3 +221,10 @@ Exact second original solver witness coefficients not archived; the distinct sym
 | LB39 | For every odd prime p and any two distinct rows of the harmonic code, ordinary strength is exactly p, with an explicit zero-correction orbit of p products. | [Analytic identity](proofs/R034_GENERALIZATION_04.md), Theorem M lower bound; 14 actual multiplication checks. No general positive per-row increment from k=1 to k=2. | PENDING AUDIT |
 
 Note on R037 (round 344): constant and exponent improved to \(\sigma^H(Q_p)\ge p^{1+\log_62}/24\) (probabilistic point set); self-checked and tested numerically at p = 5; still PENDING AUDIT.
+
+## R034 two-row compatibility
+
+| LB40 | Minimal single-row decompositions attain every pure projection dimension rho=p,...,2p, with projected rank 2rho−2p. Zero-pure-lift class has linear factors selecting a line in each original triple block; shared linear-factor spaces for two distinct rows are impossible in that class. | [Proof](proofs/R034_TWO_ROW_COMPATIBILITY_02.md); disjoint-volume isotropy argument and 26 verified single-row constructions. | PENDING AUDIT |
+| LB41 | Local monomial-pair model: p products, individually generating one triple per row and individually zero pure product, exist iff the parameter is harmonic. No equivariance needed; arbitrary mixed and pure-xx coefficients allowed. | [Proof](proofs/R034_TWO_ROW_COMPATIBILITY_02.md); exact off-code pair uniqueness, finite corroboration. Not an unrestricted strength lower bound. | PENDING AUDIT |
+
+Owner checked LB39. Its literal formula requires 2h=1 and lambda*h=1; other harmonic parameters follow by relabeling. At p=5 lambda=3 is harmonic, at p=7 it is nonharmonic. [Conditional VP/VNP transfer note](proofs/VP_VNP_TRANSFER_NOTE.md): direct uniform spectral pricing of the three pairings cannot certify more than O(p), not a general method barrier.
