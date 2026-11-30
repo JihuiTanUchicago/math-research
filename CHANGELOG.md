@@ -301,3 +301,9 @@
 
 - Cross-check of EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md (no gap).
 - R034: \(3\le\sigma(Q_3)\le4\), \(R_{2,2}(Q_3)=5\); scripts r332*.py and witnesses in experiments/a-strength/.
+
+## Exterior lower bounds: Phase C fourth batch
+
+- Added [LB17–LB18](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md), exhaustive projected-fiber enumeration for 1533 single-direction/placement combinations at p=3, six direct checks at p=3,5, and local minimality computation for R034's four-product witness.
+- Independently verified concurrent R034 four-product witness and measured its outside dimensions; unrestricted Q3 interval now [3,4]. No t=3 decision; solver unknown and heuristic search not exclusions.
+- Preserved concurrent R034 and LB08–LB11 audit. Corrected misleading factor-space dimension progress metric in accordance with user feedback.

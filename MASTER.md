@@ -124,3 +124,7 @@ The user's latest instructions supersede historical algorithm-side directions ab
 ## Phase C third batch
 
 [Half-space rigidity and rectangle rank amplification](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md) (LB15–LB16). Exact restricted minimum (p²+1)/2 persists with arbitrary coefficients on two complementary cross pairs and up to two pure group blocks. For two pure groups the allowed space is half of the full quadratic space. One rank-two perturbation can create a rectangle residual of rank p²−p+2; hence a per-equation rank estimate cannot extend rigidity. Next: simultaneous multidegree constraints and shared coefficient-space perturbations. General bound remains p≤σ(Q_p)≤(p²+1)/2. Phase B intervals unchanged.
+
+## Phase C fourth batch (user feedback)
+
+[Single-direction experiments and Q3](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md). Stop interpreting allowed factor-space dimension as percentage progress. For p=3, 501 of 511 nonzero single directions in E13 preserve exact restricted strength 5 with pure blocks 2,4; ten exceptions remain [4,5]. Other pure-block choices behave differently. R034's concurrent explicit witness independently verified, ordinary 3≤σ(Q3)≤4. Its outside dimension is six or eight relative to the LB15 spaces; no rank reduction by one rank-two kernel correction of that particular lift. Priority: decide σ(Q3)≤3, study the witness's structure, and resolve exceptional k=1 cases rather than expand restricted models as an end in itself. No deadline or unrelated research.
