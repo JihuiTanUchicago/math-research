@@ -178,3 +178,15 @@ No global rank-six exclusion: ordinary σ(Q3) remains in {3,4}.
 |---|---|---|---|
 | LB32 | In case (5,4), for λ annihilating the four-dimensional pure kernel support, b=0 and K=ker λ/<c>, the three contraction images must belong to a projected kernel support. When their span D has dimension three, its possible extensions are enumerated by zero-product pairs or the seven radical lines and linear product equations. | Symplectic completion and exact elimination: 3465 of 7914 pairs excluded. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md). | PENDING AUDIT |
 | LB33 | In the same b=0 branch, c≠0 and dim D=2 are necessary. All 7704 dimension-three pairs surviving LB31 excluded, leaving 210 dimension-two pairs in 12 symmetry orbits. | Complete projected cover, graph recovery and 7616 inconsistent joint linear systems. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md); experiments/exterior-lb/phase_c10/. | PENDING AUDIT |
+
+## Q3 decision FROZEN by owner; R034 generalization is the sole active task
+
+3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠维数 ≥ 2 的情形、秩零与秩二纯 lift、秩四纯核 b = 0 分支的三维收缩像；剩余情形见归档。
+
+The owner reports checking LB19, LB20, LB22, LB23; LB30's idea accepted. Do not promote other claims to fully independently audited. Graph-lift recovery in LB33 uses the same mechanism as R008 step 5 (FPT_STEP5_EXTENSION.md); no independent new-technique designation. All earlier evidence and unresolved branches are retained; Q3 decision is not to be continued.
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB34 | The archived R034 witness is a three-row cyclic gadget plus one correction at p=3. For primes p≥5, σ(Q_p)≤(floor(p/3)+1)p+floor(p/3)+2=p²/3+O(p), giving an improved quadratic leading coefficient over LB12. | [Explicit identity and proof](proofs/R034_GENERALIZATION_01.md); verified p=5,7,11,13,17,19,23,31. | PENDING AUDIT |
+
+Exact second original solver witness coefficients not archived; the distinct symmetry-transformed control is not represented as that witness. No subquadratic bound or lower-bound improvement.
