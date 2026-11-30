@@ -30,7 +30,7 @@ that is not an auditor commit.
 | 20 | FPT_SUMMARY.md and FPT_REFEREE_NOTES.md (consistency with steps) | done | 2026-11-30 | blobs c8d4b38fd8, 8b2603689c (HEAD 0199f40) | no gap found; three reading notes (direction of 'H = 0 means Q = 0'; letter D in two senses; size of the systems) | a scaled end-to-end implementation of steps 1 to 5 |
 | 21 | papers/paper_I.tex | done | 2026-11-30 | blob cd87b3eaa1 (HEAD 0199f40) | R018, R019 (the only proof in the file): no gap found; rest is a record of claims with stale 'awaits source recovery' sentences (comment appended); compiles, 4 pages | nothing specific |
 | 22a | R006_SHARP_FORCING.md (audited independently of the author family's _AUDIT.md) | done | 2026-11-30 | blob 83e1d8d3a4 (HEAD 0199f40) | no gap found, conditional on the cited theorem (Quinlan) through R002; reverse chain verified on 60 planted instances with nonzero mixed parts; four remarks | adversarial small case s = 0, r = 1, t = 1 (rank B > 12); threshold itself untested |
-| 22b | R007_LINEAR_HARDNESS.md (independently of its _AUDIT.md) | no | | | | |
+| 22b | R007_LINEAR_HARDNESS.md (independently of its _AUDIT.md) | done | 2026-11-30 | blob 809069afae (commit 1c1715f); after note b6f1e4ea3e | no gap found (conditional on Quinlan via R006; unconditional via R029); forward direction machine checked on the full construction (58 and 114 variables); four reading notes | reverse soundness on a reduced model (steps 4, 5); forcing end to end for m = 1 |
 | 22c | HARD02_CLIQUE_HARDNESS.md (independently of its _AUDIT.md) | no | | | | |
 | 23 | GRAPH_STRENGTH_MOD_IDEAL.md, R009_DEFINITION.md, Q3_CASE_54.md, Q3_STRENGTH_STATUS.md | no | | | | |
 | 24 | EXPLICIT_LOWER_BOUNDS_PHASE_A, _B, _C_01 to _C_10 (hand lemmas; cheap scripts only) | no | | | | |

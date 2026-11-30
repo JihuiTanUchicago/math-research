@@ -94,3 +94,25 @@ $$2^{\max_{0\le j\le86m}g(j)}m^{O(1)}$$
 ## Audit and provenance
 
 Recovered from the user-supplied R007 proof, with clarifications: use the stronger reconstructed R004 (not assuming minimality); give explicit field construction; project guard AND anchor variables in step 5; choose probes for t+1 to certify the exact gap; handle binary-encoded budgets and nonmonotone runtime exponents. The original reported tests (5240 candidate maps, 736 guard checks, 60 forward certificates) were not rerun and do not test reverse soundness. No new computation or human review was performed. The two-classical-dependency route via R004 and R006 is complete on paper and awaits independent audit. The user's direction is to stop redundant hardness parameter optimization, retain alternate proofs, and prioritize algorithm-side research.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+See [audits/AUDIT_R007_LINEAR_HARDNESS.md](../audits/AUDIT_R007_LINEAR_HARDNESS.md).
+Second AI audit: no gap found (conditional on the cited theorem through
+R006; unconditional with R029 at dimension O(m^2)). No statement changed.
+Reading notes:
+
+1. Theorem 3, reverse: a decomposition with fewer than s products is padded
+   with zero products; Theorem 1 then excludes it, so exactly s nonzero
+   pairs occur.
+2. Section 4: the equivalence of R006 at budget t-1 needs t-1 >= k, that is
+   s >= 1; "s >= 2" holds for every m >= 1 and is more than needed.
+3. Letters: the s of R006 is 0 here; the a and r of R006 section 7 are
+   this file's s and k.
+4. The first proof of Theorem 1 uses R004 with t = s and 2l > 8s, exactly
+   the hypothesis of the final theorem of HALF_DIMENSION.md; the alternative
+   argument in Theorem 1 is self-contained given R001.
+5. A computer check of the forward direction of Theorem 3 on the full
+   construction (s = 2, l = 16, 58 variables; and s = 4, l = 32,
+   114 variables) and of section 2 is in audits/scripts/audit_r007.py.
+   Reverse soundness is not machine checked.
