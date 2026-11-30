@@ -216,3 +216,10 @@
 - Archive [HARD02 CLIQUE hardness](proofs/HARD02_CLIQUE_HARDNESS.md): independent alternative.
 - Identify the arbitrary-field theorem of Quinlan (2011) for R002 and downstream proofs.
 - Update MASTER, registry, dependency graph, open problems, audit and literature. Historical proofs and statuses are preserved; no new tests or external audit.
+
+## Round 325 — 2026-11-30
+
+- Cross-check of the owner's proofs/R006_SHARP_FORCING.md recorded in
+  [proofs/R006_SHARP_FORCING_AUDIT.md](proofs/R006_SHARP_FORCING_AUDIT.md):
+  no gap; conditional on the cited eigenvalue theorem. R007_LINEAR_HARDNESS
+  and HARD02_CLIQUE_HARDNESS queued for the same treatment.

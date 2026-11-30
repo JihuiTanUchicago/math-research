@@ -299,3 +299,13 @@ Normalized complete English proofs were supplied by the user and archived in the
 - R007: use the final, stronger R004 theorem in HALF_DIMENSION.md (including H4); specify deterministic Artin-Schreier construction; project anchors and guards in the last step; choose probes at t+1 for the exact one-product gap; account for binary budgets and nonmonotone running-time exponents. The user-reported original experiments were not rerun.
 - HARD02: original elementary route retained with the shared-padding variant. No reliance on the sharp rank theorem.
 - All proof statuses remain PENDING AUDIT. R007 is the main hardness theorem; HARD02 is the fallback. R029 and the historical records are retained. No ETH-dependent lower bound is asserted.
+
+## R006 sharp forcing proof, cross-check by the Claude research session (round 325)
+
+[proofs/R006_SHARP_FORCING_AUDIT.md](proofs/R006_SHARP_FORCING_AUDIT.md):
+every step of the expanded proof in proofs/R006_SHARP_FORCING.md was
+checked; no gap found. The result is conditional on the cited eigenvalue
+theorem used for R002, which was not verified here. One MINOR remark on
+§7. The statement and definitions agree with R029, which remains a
+separate proof with a quadratic threshold and no external dependency.
+Status of R006 unchanged (PENDING AUDIT); this is an AI cross-check.

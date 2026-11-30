@@ -4373,3 +4373,10 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   sigma_mod(Q_C7) = 2 (control found). Same for C7 plus a chord.
 - With R029 (s = 0, unpaired A_e): sigma(Q_G + sum A_e B_e) <= |E| + 1 iff sigma_mod(Q_G) <= 1. So Claim X
   ('Q_G = R R' mod I implies complement 3-colourable') would give NP-completeness of strength.
+
+## 6lm (round 325) owner pushed R006_SHARP_FORCING.md, R007_LINEAR_HARDNESS.md, HARD02_CLIQUE_HARDNESS.md; R006 audited: no gap
+- R006 sharp proof: pure (0,4) interference K = K_beta + K_B in ker mu; mixed (2,2) interference M = im R^sharp with ranks
+  <= 4t q(k+2t) (R002 applied to W = span(A) + im alpha); lambda_i dual to probes and vanishing on D + M; alpha(h_i) = A_i;
+  Gram J_2s + 0_r; symplectic completion; (4,0) part. All steps check. Conditional on the eigenvalue theorem cited for R002.
+- Same definitions as my R029. Next: audit R007_LINEAR_HARDNESS.md and HARD02_CLIQUE_HARDNESS.md. Claim X (round 324) is on hold
+  until it is clear whether HARD02 already gives NP-hardness by another route.
