@@ -147,3 +147,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 ## Phase C ninth batch
 
 [LB29–LB31](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md) reduce the rank-four pure kernel to a hyperplane in W, but its orientation and the fifth pure factor are not enumerated. Need complete lists of compatible pure data for r341.py in cases (5,4),(6,6); the latter need a different argument because rank-six kernel support may fill W. No decision of sigma(Q3) or unrestricted superlinear bound.
+
+## Phase C tenth batch
+
+[LB32–LB33](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md) leave 210 contraction pairs (12 orbits) for b=0 in case (5,4). Need handle dimension-two projected space D, b≠0 using round 337 gauge, and rank-six pure kernel case (6,6). No ordinary sigma(Q3) decision. No extrapolation from structural-case counts.
