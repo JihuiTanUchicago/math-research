@@ -4300,3 +4300,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   projection argument over F2 into dimension O(t^2) is plausible; the DETERMINISTIC family is the hard part. Estimate 40 percent.
 - Step 5 (extension): shape of equations J_X(l) = b given; derivation absent. Estimate 35 percent.
 - Checkpoint 10 lists the general FPT algorithm and unrestricted NP-completeness as Unresolved.
+
+## 6lc (round 315) R008 step 3 (gauge normalization) proved: proofs/FPT_STEP3_GAUGE.md in the repo
+- G1: Lambda^2(id + y (x) l)(C) = C + y iota_l C. G2: ranks do not increase, strictly decrease if g kills a support vector.
+  G3: the quartic changes by exactly y J(l). G4: for a legal solution of minimal total error rank J is injective on the sum of the
+  S_j^*. r315.py: G3 on 300 random instances.
+- Consequence for later steps: dim im J = sum_j rank E_j <= 12 t * 2t = 24 t^2.

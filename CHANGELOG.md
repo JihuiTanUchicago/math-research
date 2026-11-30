@@ -134,3 +134,9 @@
   ([proofs/FPT_STEP1_CLUSTERING.md](proofs/FPT_STEP1_CLUSTERING.md)) and a
   precise statement of the residual problem. Steps 3 to 5 read, not
   audited.
+
+## Round 315 — 2026-11-30
+
+- R008: second-party proof of step 3
+  ([proofs/FPT_STEP3_GAUGE.md](proofs/FPT_STEP3_GAUGE.md)) with a numerical
+  check of the gauge identity (`r315.py`).

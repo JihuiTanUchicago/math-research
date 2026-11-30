@@ -176,3 +176,14 @@ family without construction or proof. Step 5 gives the shape of the
 extension equations without the derivation of their coefficients. None of
 steps 3 to 5 is verified. The claim R008 as a whole remains unresolved,
 consistent with checkpoint 10.
+
+## R008, round 315 (step 3)
+
+Step 3 has a complete second-party proof
+([proofs/FPT_STEP3_GAUGE.md](proofs/FPT_STEP3_GAUGE.md)). The missing
+definitions were fixed as follows: \(\ell_j\in V^*\) taken modulo the
+annihilator of the error support \(S_j\); legal means a solution of the
+residual equation with all error ranks at most \(12t\); \(y\) is chosen in
+\(S_a\) with \(\ell_a(y)=1\). The key identity (the change of the quartic
+is exactly \(y\cdot J(\ell)\)) was also checked on 300 random instances
+(`r315.py`). Steps 4 and 5 remain unaudited; R008 as a whole is unresolved.
