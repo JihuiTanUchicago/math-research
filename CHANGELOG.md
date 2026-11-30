@@ -317,3 +317,8 @@
 
 - Added [LB19–LB21](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md): exact line/plane/triple multiplication intersections for R034 support, higher multiplication kernel, and exclusion of every rank-six lift sharing at least three support dimensions with R034.
 - Archived exact finite computations and 43 complete relative one-product decisions, plus three new t=3 UNKNOWN solver runs. All original proof and experiment records retained, including concurrent round 333.
+
+## Exterior lower bounds: Phase C sixth batch
+
+- Added [LB22–LB24](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md): global trilinear annihilation, complete exclusion of shared planes for Q3, and sixteen injective group-projection constraints.
+- Archived all 10795 exact plane checks, analytical exclusion of the final exceptional plane, and 28 slice checks. No solver timeouts or global exclusion in this batch.
