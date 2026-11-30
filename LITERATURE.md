@@ -77,3 +77,7 @@ Karp (1972), "Reducibility Among Combinatorial Problems", provides the classical
 ## Exterior restricted strength: initial Phase A review
 
 See [EXPLICIT_LOWER_BOUNDS_PHASE_A.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md) for exact source locators and model comparison, especially Bik–Draisma–Eggermont §1.5/Theorem 9, Naslund's family-of-partitions rank, and Brand–Kaski–Wang (ESA 2026) Theorem 2/Lemma 7/Lemma 9. No directly applicable explicit superlinear lower bound was located in this initial search; priority and exhaustive best-known assessment remain open. Generic counting bounds do not resolve explicitness.
+
+## Phase B literature check
+
+Karam, arXiv:2310.11356v1, §1.2 Question 1.2 and §1.3 Theorem 1.4, https://arxiv.org/html/2310.11356v1, was read in full at these locations. His two-balanced-partition question omits the third pairing; its product-of-two-identity-tensors candidate has all-three-balanced rank one, so cannot be imported. The 2023 open-question context calibrates the difficulty but does not establish a current best-known theorem. Historical Theorem M (Claude NOTES §6bd) already contains LB05; see Phase B note for distinction from LB06.
