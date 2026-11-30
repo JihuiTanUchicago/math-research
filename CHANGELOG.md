@@ -505,3 +505,7 @@ Analytic for p>=5, with a finite extension at p=3. All 823543 first covers teste
 ## LB46: common-divisor localization in the rank-two branch
 
 Proved the exact one-coordinate intersection and enumerated ordered cover pairs at p5 and p7. [Proof](proofs/R034_RANK_TWO_COMMON_DIVISOR.md)
+
+## LB47: all 168 common-divisor cover pairs excluded
+
+Puncturing the common coordinate forces incompatible matchings. Recorded the unique residual pure pencil type, proof, script and observed outputs. [Proof](proofs/R034_RANK_TWO_PENCIL_EXCLUSION.md)

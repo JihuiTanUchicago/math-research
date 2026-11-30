@@ -193,3 +193,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB45 uses LB40, LB44, the block multigrading and prime cyclic translation; the p=3 extension also uses exhaustive quotient tensors. [Proof](proofs/R034_ZERO_PURE_LIFT_EXCLUSION.md)
 
 - LB46 uses LB40, Theorem M, and LB45's multidegree/translate argument. [Proof](proofs/R034_RANK_TWO_COMMON_DIVISOR.md)
+
+- LB47 uses LB46, the LB43 matching argument adapted to punctured rows, and elementary alternating-form linear algebra. [Proof](proofs/R034_RANK_TWO_PENCIL_EXCLUSION.md)

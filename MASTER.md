@@ -190,3 +190,7 @@ LB45 excludes all rho=p two-row code witnesses. At p=7, lambda=3 only rho=8,...,
 ## Rank-two checkpoint
 
 LB46 forces the common divisor of a divisible pure pencil to be one coordinate and leaves 168 ordered cover pairs at p7 lambda3. The rank-two branch and [7,8] interval remain open. [Proof](proofs/R034_RANK_TWO_COMMON_DIVISOR.md)
+
+## Rank-two pencil checkpoint
+
+LB47 excludes all common-divisor candidates. At rho=8 only the pure pencil <ab, ac+bd> on four independent directions remains. Unrestricted p7 strength remains 7 or 8. [Proof](proofs/R034_RANK_TWO_PENCIL_EXCLUSION.md)
