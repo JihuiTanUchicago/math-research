@@ -84,3 +84,12 @@ Updated finite results: XOR8=XOR9 has exact strength 2; AP8 has exact strength 2
 | R032 | For n = 8 the XOR-plane quartic and the cyclic arithmetic-progression quartic both have σ = 2 (hence also the XOR quartic for n = 9). | Lower bound: divided-power height 2 (R010). Upper bound: explicit two-product witnesses found by SAT and verified by multiplication; [note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A_AUDIT.md), `experiments/a-strength/r329.py`, `r329b.py`, `r329_results.txt`. | PENDING AUDIT |
 
 Note on R009 (round 330): a reconstructed precise definition of \(d(t)\) is recorded in [proofs/R009_DEFINITION.md](proofs/R009_DEFINITION.md) (least \(d\) such that every \(Q\) with \(\sigma(Q)>t\) has a linear image in \(\mathbb F_2^d\) of strength \(>t\)). Not confirmed against the original wording; the bound of R009 remains without a proof in the repository; status unchanged.
+
+## Exterior lower bounds: Phase B follow-up and Phase C initial batch
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB08 | For every m divisible by 6, an explicit four-partite quartic on 4m variables has σ=2 and all three balanced flattening ranks m². | Companion-matrix construction, determinant lemma, eigenvalues, γ₂ certificate; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md). Six numerical rank checks. | PENDING AUDIT |
+| LB09 | For odd prime p, Q_p=Σ_{a,b} x_a y_b z_{a+b} w_{a+2b} over F_2 has all balanced ranks p² and p≤σ(Q_p)≤p². | Pair projections of the code, Theorem M, monomial upper bound. [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md). | PENDING AUDIT |
+| LB10 | For Q_p, h_gamma≤p−2, so σ−h_gamma≥2; exact heights 1,3,5 for p=3,5,7. | Involution, extension of near-perfect matchings, exact parity enumeration. [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md). | PENDING AUDIT |
+| LB11 | For Q_p and G its code-translation group, the minimum balanced rank sum with each of the three components G-invariant equals p²; G-invariant exterior lifts have half-rank≥p²/6; any lift with half-rank t and orbit size d satisfies td≥p²/6. | Fourier dual code, submatrix rank, odd orbit averaging. [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md). Does NOT prove unrestricted superlinear strength. | PENDING AUDIT |
