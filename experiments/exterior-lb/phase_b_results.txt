@@ -1,0 +1,46 @@
+Observed outputs from the local execution (solver status unknown is NOT UNSAT).
+cyclic_ap
+n 8 terms 18 t 2 status sat seconds 1.0
+verified certificate [(17143679, 268365815), (255831966, 67085295)]
+xor_planes
+n 8 terms 14 t 2 status sat seconds 0.63
+verified certificate [(194854378, 200736540), (167406023, 64723380)]
+cyclic_ap
+n 9 terms 27 t 2 status unknown seconds 5.01
+cyclic_ap
+n 10 terms 30 t 2 status unknown seconds 5.01
+xor_planes
+n 10 terms 18 t 2 status unknown seconds 5.01
+cyclic_ap
+n 9 terms 27 t 3 status unknown seconds 5.01
+cyclic_ap
+n 10 terms 30 t 3 status unknown seconds 5.01
+xor_planes
+n 10 terms 18 t 3 status unknown seconds 5.01
+
+planted decomposition ideal tests 120 passed; pure-zero 61 pure-nonzero 59
+common-factor example n 4 h_gamma(Q) 1 certified strength 1
+common-factor example n 7 h_gamma(Q) 1 certified strength 2
+common-factor example n 10 h_gamma(Q) 1 certified strength 3
+common-factor example n 13 h_gamma(Q) 1 certified strength 4
+common-factor example n 16 h_gamma(Q) 1 certified strength 5
+AP pair-sum-color representation n 5 exists True
+AP pair-sum-color representation n 7 exists True
+AP pair-sum-color representation n 9 exists False
+AP pair-sum-color representation n 11 exists False
+AP pair-sum-color representation n 13 exists False
+AP pair-sum-color representation n 15 exists False
+AP pair-sum-color representation n 17 exists False
+AP pair-sum-color representation n 19 exists False
+
+cyclic_ap
+n 9 t 3 FOUND 55 pure 36 seconds 0.02 cert [(54978324990, 2154448524), (1570841905, 64820323202), (22337377411, 7225336377)]
+cyclic_ap
+n 10 t 4 FOUND 1980 pure 1793 seconds 1.72 cert [(16927699409632, 17804038074058), (31084403343859, 32699133681257), (10674648473551, 8101626134381), (24768387392369, 16644953474249)]
+xor_planes
+n 10 t 4 NOT FOUND 20000 pure 18099 seconds 16.96
+cyclic_ap
+n 10 t 3 NOT FOUND 10000 pure 0 seconds 2.64
+xor_planes
+n 10 t 3 NOT FOUND 10000 pure 0 seconds 2.74
+XOR8/9/10 constructive witnesses verified
