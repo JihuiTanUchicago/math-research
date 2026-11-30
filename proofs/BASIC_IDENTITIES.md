@@ -22,7 +22,9 @@ with \(\iota_x(m_S)=\sum_{i\in S}x(z_i)\,m_{S\setminus\{i\}}\).
   +\sum_{i\in T}x(z_i)m_Sm_{T\setminus i}\), which is the right side.
 - \(S\cap T=\{k\}\): the left side is \(\iota_x(0)=0\). On the right,
   \(m_{S\setminus i}m_T\ne0\) only for \(i=k\), giving
-  \(x(z_k)m_{(S\cup T)\setminus k}\); the second sum gives the same term.
+  ~~\(x(z_k)m_{(S\cup T)\setminus k}\)~~ \(x(z_k)m_{S\cup T}\) [auditor
+  correction 2026-11-30: \((S\setminus k)\cup T=S\cup T\) because
+  \(k\in T\)]; the second sum gives the same term.
   The two cancel in characteristic two.
 - \(|S\cap T|\ge2\): after removing one index a common index remains, so
   every term on the right vanishes, as does the left. ∎
@@ -101,3 +103,24 @@ statements of R011 about elementary exterior sums \(S_j\) and slice-type
 strengths, whose conventions are not fixed in the registry.
 
 Review status: written and checked by its author only.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+Changes made by the audit session, see
+[audits/AUDIT_BASIC_IDENTITIES.md](../audits/AUDIT_BASIC_IDENTITIES.md).
+
+1. Lemma A1, case \(S\cap T=\{k\}\): the surviving term was written
+   \(x(z_k)m_{(S\cup T)\setminus k}\). It is \(x(z_k)m_{S\cup T}\), since
+   \(m_{S\setminus k}m_T=m_{(S\setminus k)\cup T}\) and \(k\in T\). Both sums
+   give this same term, so the cancellation and the lemma are unaffected.
+   The original text is struck through in place.
+2. Remark added (not used in this file, used implicitly by later files
+   that contract in other bases): \(\iota_x\) does not depend on the basis
+   \(z_i\). Indeed, by linearity \(\iota_x(l)=x(l)\) for \(l\in V\), and by
+   Lemma A1 and induction
+   \(\iota_x(l_1\cdots l_k)=\sum_ix(l_i)\prod_{j\ne i}l_j\) for all
+   \(l_i\in V\); applied to the monomials of another basis this is the
+   defining formula in that basis. Equivalently
+   \(\iota_x\circ g=g\circ\iota_{x\circ g}\) for every automorphism \(g\)
+   induced from \(V\). Hence the rank of a bivector, and the statement of
+   Theorem A2, are basis independent.

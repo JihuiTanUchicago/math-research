@@ -44,7 +44,7 @@ this is why item 3 only gives error rank \(12t\).
 
 The data (\(m\le2t\); a center \(G_j\) for each \(j\le m\), repetitions
 allowed; an alternating \(m\times m\) matrix \(G=(G_{jk})\)) range over at
-most \(2t\cdot(2^{2t})^{2t}\cdot2^{t(2t-1)}=2^{O(t^2)}\) possibilities.
+most ~~\(2t\)~~ \((2t+1)\) [auditor: \(m\in\{0,\dots,2t\}\)] \(\cdot(2^{2t})^{2t}\cdot2^{t(2t-1)}=2^{O(t^2)}\) possibilities.
 
 On a positive instance, for the correct choice, with
 \(H=\sum_{j<k}G_{jk}u_j\wedge u_k\):
@@ -61,3 +61,22 @@ residual problem for given centers and pairing. This residual problem is
 the content of steps 3 to 5 of the outline, which are not audited here.
 
 Review status: written and checked by its author only.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+See [audits/AUDIT_FPT_STEP1_CLUSTERING.md](../audits/AUDIT_FPT_STEP1_CLUSTERING.md).
+No gap found. Two clarifications, neither changes a statement:
+
+1. Proposition 2, count: \(m\) takes \(2t+1\) values, not \(2t\) (annotated in
+   place); the bound \(2^{O(t^2)}\) is unchanged.
+2. Facts used silently, with their one-line proofs. (a) "The \(L_p\) span
+   \(U\)": the functionals \(F\mapsto F(e_a,e_b)\) are the dual basis of the
+   monomial basis of \(\Lambda^2V\), so they span its dual, and \(U\) is by
+   definition the image of the contraction of \(H\) against that dual.
+   (b) "\(H=\sum_{j<k}G_{jk}u_j\wedge u_k\)": a bivector lies in
+   \(\Lambda^2\) of its support (normal form of an alternating form).
+   (c) "Any solution gives \(\sigma(Q)\le m/2\)": the lift
+   \(\sum_{j<k}G_{jk}F_j\wedge F_k\) has even rank at most \(m\), also when
+   the \(F_j\) are dependent, so the bound is \(\lfloor m/2\rfloor\).
+   (d) A positive instance with \(\sigma(Q)<t\) is covered by padding the
+   decomposition with zero products; all bounds are stated with \(t\).
