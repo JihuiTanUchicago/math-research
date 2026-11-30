@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\W}{\Lambda}
+\title{A superlinear lower bound for symmetric decompositions of code quartics in the exterior algebra over $\F_2$}
+\author{} % deliberately empty: see Section 7, provenance and review status
+\date{Draft of 2026-11-30. Not peer reviewed.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an odd prime $p$ and four pairwise independent linear forms on
+$\F_p^2$ we consider the quartic $Q_C$ in $4p$ variables over $\F_2$ whose
+monomials are the $p^2$ codewords, and decompositions
+$Q_C=\sum_iA_iB_i$ into products of quadrics in the exterior algebra. We
+show that every decomposition whose lift is invariant under one of the
+four translation subgroups of order $p$ fixing a group of variables has
+at least $\tfrac1{18}p^{\,2-\log_32}$ products ($2-\log_32\approx1.369$).
+The proof reduces the question, by a Fourier transform, to a problem
+about subspaces attached to the lines of three parallel classes in
+$\F_p^2$, and concludes with a direct-sum argument and a point
+configuration of sums--differences type. The bound concerns a restricted
+model only; it implies nothing for unrestricted decompositions.
+\end{abstract}
+
+\section{Setting and statement}
+
+Throughout $p$ is an odd prime. Over $\F_2$ the exterior algebra $\W V$ of
+$V=\F_2^n$ is $\F_2[z_1,\dots,z_n]/(z_i^2)$. Put $E=\W^2V$. As $A^2=0$ for
+$A\in E$, multiplication induces a linear map
+$\mu\colon\W^2E\to\W^4V$, $\mu(A\wedge B)=AB$. A \emph{lift} of
+$Q\in\W^4V$ is an element $\mathbf H\in\W^2E$ with $\mu(\mathbf H)=Q$; its
+rank is the rank of the map $E^*\to E$ it defines, an even number, and
+$\mathbf H=\sum_{i\le t}A_i\wedge B_i$ with $2t=\rk\mathbf H$. Thus the
+least number $\sigma(Q)$ of products in a decomposition
+$Q=\sum A_iB_i$ is half the least rank of a lift.
+
+\begin{definition}
+Let $\ell_1,\dots,\ell_4\colon\F_p^2\to\F_p$ be pairwise linearly
+independent linear forms. Let $V$ have the basis $x_{k,u}$ ($1\le k\le4$,
+$u\in\F_p$), and
+\[
+Q_C=\sum_{c\in\F_p^2}x_{1,\ell_1(c)}\,x_{2,\ell_2(c)}\,x_{3,\ell_3(c)}\,x_{4,\ell_4(c)}\in\W^4V .
+\]
+For $d\in\F_p^2$ the \emph{translation} $\tau_d$ is the linear map
+$x_{k,u}\mapsto x_{k,u+\ell_k(d)}$; it fixes $Q_C$. For $g\in\{1,2,3,4\}$
+let $H_g=\{\tau_d:\ell_g(d)=0\}$, a group of order $p$ fixing every
+variable of group $g$.
+\end{definition}
+
+The example $\ell=(a,\;b,\;a+b,\;a+\lambda b)$ with $\lambda\ne0,1$ gives
+$\sum_{a,b}x_ay_bz_{a+b}w_{a+\lambda b}$. Translations act on $E$ and on
+$\W^2E$; a lift is \emph{$H$-invariant} if it is fixed by $H$. The lift of
+a decomposition obtained by summing the $H$-orbit of some products and
+adding products of $H$-invariant quadrics is $H$-invariant.
+
+\begin{theorem}\label{thm:main}
+Every $H_g$-invariant lift $\mathbf H$ of $Q_C$ satisfies
+\[
+\tfrac12\rk\mathbf H\ \ge\ \tfrac1{18}\,p^{\,2-\log_32}.
+\]
+\end{theorem}
+
+For comparison: $\sigma(Q_C)\ge p$ always (restrict to one variable of a
+group), invariance under the whole translation group forces $p^2/6$
+products, and for $\lambda=2$ an explicit $H_1$-invariant decomposition
+with $(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+2$ products is recorded
+in the archive this draft belongs to.
+
+\section{Step 1: three invariant blocks}
+
+For $k\le l$ let $E_{kl}\subseteq E$ be spanned by the products of a
+variable of group $k$ and one of group $l$; $E=\bigoplus E_{kl}$ and
+$\W^2E=\bigoplus_\beta\W^2E_\beta\oplus\bigoplus_{\beta<\beta'}E_\beta\otimes E_{\beta'}$.
+The component of $\mu(\mathbf H)$ of multidegree $(1,1,1,1)$ is the image
+of the components of $\mathbf H$ in $E_{12}\otimes E_{34}$,
+$E_{13}\otimes E_{24}$, $E_{14}\otimes E_{23}$, and $\mu$ identifies each
+of these three spaces with the space $\mathcal T$ of four-partite
+tensors. Fix $g$ and write, for $k\ne g$, $T^{(k)}\in\mathcal T$ for the
+component pairing group $g$ with group $k$. Then
+\begin{equation}\label{eq:sum}
+Q_C=\sum_{k\ne g}T^{(k)},
+\end{equation}
+and the rank of $T^{(k)}$ as an element of
+$E_{gk}\otimes E_{k'k''}$ (a matrix) is at most $\rk\mathbf H$, being the
+rank of a composite $E_{k'k''}^*\to E^*\to E\to E_{gk}$. Translations
+preserve every $E_{kl}$, so if $\mathbf H$ is $H_g$-invariant then so are
+the $T^{(k)}$. Hence it suffices to prove
+\begin{equation}\label{eq:goal}
+R:=\sum_{k\ne g}\rk T^{(k)}\ \ge\ \tfrac13\,p^{\,2-\log_32}
+\end{equation}
+for $H_g$-invariant tensors satisfying \eqref{eq:sum}; then
+$\tfrac12\rk\mathbf H\ge R/6$.
+
+\section{Step 2: Fourier reduction}
+
+Choose $e,h\in\F_p^2$ with $\ell_g(e)=1$, $\ell_g(h)=0$, $h\ne0$, and
+write $c=ae+bh$. For $k\ne g$ put $\mu_k=\ell_k(e)$, $\nu_k=\ell_k(h)$;
+then $\ell_k(c)=\mu_ka+\nu_kb$, $\nu_k\ne0$, and the vectors
+$(\mu_k,\nu_k)$ are pairwise independent. $H_g$ consists of the maps
+$x_{k,u}\mapsto x_{k,u+\nu_kt}$ ($k\ne g$), $t\in\F_p$.
+
+Extend scalars to a field $K\supseteq\F_2$ with a primitive $p$-th root
+of unity $\zeta$; ranks are unchanged. For $k\ne g$ and $r\in\F_p$ let
+$v_{k,r}=\sum_u\zeta^{ru}x_{k,u}$; then $x_{k,u}=\sum_r\zeta^{-ru}v_{k,r}$
+(because $p=1$ in $K$) and $\tau_{th}v_{k,r}=\zeta^{-r\nu_kt}v_{k,r}$.
+So $\mathcal T\otimes K$ has the basis
+$x_{g,a}\otimes\bigotimes_{k\ne g}v_{k,r_k}$, on which $\tau_{th}$ acts by
+$\zeta^{-t\sum_k\nu_kr_k}$, and the invariant tensors are those supported
+on $a\in\F_p$ and
+\[
+r\in\mathcal P:=\{r=(r_k)_{k\ne g}\in\F_p^3:\ \textstyle\sum_k\nu_kr_k=0\},
+\]
+a plane. Expanding,
+\[
+Q_C=\sum_ax_{g,a}\sum_b\prod_{k\ne g}x_{k,\mu_ka+\nu_kb}
+=\sum_a\sum_{r}\zeta^{-a\sum_k\mu_kr_k}\Bigl(\sum_b\zeta^{-b\sum_k\nu_kr_k}\Bigr)x_{g,a}\otimes\bigotimes_kv_{k,r_k},
+\]
+and the inner sum is $1$ for $r\in\mathcal P$ and $0$ otherwise. With
+$\tau(r):=\sum_k\mu_kr_k$ the coefficient of $Q_C$ at $(a,r)$,
+$r\in\mathcal P$, is $\zeta^{-a\tau(r)}$.
+
+\begin{lemma}\label{lem:forms}
+On $\mathcal P$ the four linear forms $r_k$ ($k\ne g$) and $\tau$ are
+pairwise independent.
+\end{lemma}
+\begin{proof}
+Any two of the $r_k$ are coordinates on $\mathcal P$ since $\nu_k\ne0$.
+If $\tau=\theta'r_{k_1}$ on $\mathcal P$, then
+$\tau-\theta'r_{k_1}$ is a multiple $\theta$ of $\sum\nu_kr_k$ on
+$\F_p^3$, so $(\mu_{k_2},\mu_{k_3})=\theta(\nu_{k_2},\nu_{k_3})$ and
+$\ell_{k_2},\ell_{k_3}$ are both multiples of $\theta a+b$, a
+contradiction.
+\end{proof}
+
+Now consider $T^{(k)}$, with $\{k,k',k''\}$ the three indices different
+from $g$, as a matrix with rows $(a,r_k)$ and columns
+$(r_{k'},r_{k''})$. An invariant tensor has nonzero entries only for
+$r\in\mathcal P$, that is, when
+$\nu_{k'}r_{k'}+\nu_{k''}r_{k''}=-\nu_kr_k$. Grouping the rows by $r_k$
+and the columns by $\nu_{k'}r_{k'}+\nu_{k''}r_{k''}$, the matrix is block
+diagonal; the block with $r_k=\rho$ is a $p\times p$ matrix
+$M^{(k)}_\rho$ with rows $a\in\F_p$ and columns the points of the line
+$L_{k,\rho}=\{r\in\mathcal P:r_k=\rho\}$. Hence
+$\rk T^{(k)}=\sum_\rho\rk M^{(k)}_\rho$. Let $S_{k,\rho}\subseteq K^p$ be
+the column space of $M^{(k)}_\rho$. Reading \eqref{eq:sum} at a point
+$r\in\mathcal P$: the sum of the columns of $M^{(k)}_{r_k}$ at $r$ is the
+vector $\chi_{\tau(r)}:=(\zeta^{-a\tau(r)})_{a}$. The vectors $\chi_c$,
+$c\in\F_p$, form a basis of $K^p$; applying the linear map
+$\chi_c\mapsto e_c$ to all subspaces we arrive at:
+
+\begin{quote}
+\textbf{Problem $(\star)$.} To every line $L_{k,\rho}$ of the three
+parallel classes $r_k=\mathrm{const}$ ($k\ne g$) of the plane
+$\mathcal P$ is attached a subspace $S_{k,\rho}\subseteq K^p$ such that
+\[
+e_{\tau(r)}\in\sum_{k\ne g}S_{k,r_k}\qquad\text{for every }r\in\mathcal P ;
+\]
+the cost is $\sum_{k,\rho}\dim S_{k,\rho}$.
+\end{quote}
+We have shown that $R$ is the cost of a solution of $(\star)$.
+
+\section{Step 3: the inequality}
+
+\begin{lemma}\label{lem:ineq}
+Let $P\subseteq\mathcal P$ be a set on which $\tau$ is injective. For
+every solution of $(\star)$,
+\[
+|P|\ \le\ \sum_{k\ne g}\ \sum_{\rho\in r_k(P)}\dim S_{k,\rho}.
+\]
+\end{lemma}
+\begin{proof}
+Let $k_1,k_2,k_3$ be the three indices. Write
+$e_{\tau(r)}=s_1(r)+s_2(r)+s_3(r)$ with $s_i(r)\in S_{k_i,r_{k_i}}$. Let
+$Y=\sum_{\rho\in r_{k_2}(P)}S_{k_2,\rho}+\sum_{\rho\in r_{k_3}(P)}S_{k_3,\rho}$.
+Fix $\rho\in r_{k_1}(P)$ and put $J_\rho=P\cap L_{k_1,\rho}$. The linear
+map $K^{J_\rho}\to S_{k_1,\rho}$, $m\mapsto\sum_{r\in J_\rho}m_rs_1(r)$,
+has a kernel of dimension at least $|J_\rho|-\dim S_{k_1,\rho}$, and for
+$m$ in the kernel
+$\sum_rm_re_{\tau(r)}=\sum_rm_r(s_2(r)+s_3(r))\in Y$. The vectors
+$e_{\tau(r)}$, $r\in J_\rho$, are distinct basis vectors, so $Y$ contains
+a subspace $\Omega_\rho$ of dimension at least
+$|J_\rho|-\dim S_{k_1,\rho}$ contained in the coordinate subspace on
+$\tau(J_\rho)$. As $\tau$ is injective on $P$, the sets $\tau(J_\rho)$ are
+pairwise disjoint, so the $\Omega_\rho$ are in direct sum and
+\[
+\dim Y\ \ge\ \sum_{\rho\in r_{k_1}(P)}\bigl(|J_\rho|-\dim S_{k_1,\rho}\bigr)
+=|P|-\sum_{\rho\in r_{k_1}(P)}\dim S_{k_1,\rho}.
+\]
+Finally $\dim Y$ is at most the sum of the dimensions of the subspaces
+defining it.
+\end{proof}
+
+\begin{proposition}\label{prop:avg}
+For $P$ as in Lemma~\ref{lem:ineq}, the cost of every solution of
+$(\star)$ is at least $p\,|P|/\max_{k}|r_k(P)|$.
+\end{proposition}
+\begin{proof}
+For $u\in\mathcal P$ the set $P+u$ satisfies the hypothesis and
+$r_k(P+u)=r_k(P)+r_k(u)$. Summing the inequality over the $p^2$ vectors
+$u$, and using that $r_k(u)$ takes every value $p$ times, gives
+$p^2|P|\le p\sum_k|r_k(P)|\,D_k$ with $D_k=\sum_\rho\dim S_{k,\rho}$.
+\end{proof}
+
+\section{Step 4: a point configuration}
+
+\begin{lemma}\label{lem:pts}
+There is $P\subseteq\mathcal P$ with $\tau$ injective on $P$ and
+$|P|/\max_k|r_k(P)|\ge\tfrac13p^{1-\log_32}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:forms} the kernels of $r_{k_1},r_{k_2},r_{k_3}$ in
+$\mathcal P$ are three distinct lines, spanned by
+$\delta_1,\delta_2,\delta_3$ with $\delta_3=\alpha\delta_1+\beta\delta_2$,
+$\alpha\beta\ne0$. Put $v_0=0$, $v_1=\alpha\delta_1$,
+$v_2=-\beta\delta_2$, so that $v_1-v_2=\delta_3$. Each $r_{k_i}$ takes
+exactly two values on $\{v_0,v_1,v_2\}$. The form $\tau$ does not vanish
+on $\delta_1,\delta_2,\delta_3$ (Lemma~\ref{lem:forms}), so it takes three
+distinct values.
+
+Let $m=\lfloor\log_3p\rfloor$. For $\lambda\in\F_p^m$ and
+$\varepsilon\in\{0,1,2\}^m$ put
+$P_\lambda(\varepsilon)=\sum_t\lambda_tv_{\varepsilon_t}$. For each $k$,
+$r_k(P_\lambda(\varepsilon))=\sum_t\lambda_tr_k(v_{\varepsilon_t})$ takes
+at most $2^m$ values. If $\varepsilon\ne\varepsilon'$, then
+$\tau(P_\lambda(\varepsilon))-\tau(P_\lambda(\varepsilon'))
+=\sum_t\lambda_t\bigl(\tau(v_{\varepsilon_t})-\tau(v_{\varepsilon'_t})\bigr)$
+has a nonzero coefficient, so it vanishes for exactly a fraction $1/p$
+of the $\lambda$. Hence for some $\lambda$ fewer than $9^m/(2p)$ pairs
+collide; removing one string from each colliding pair leaves at least
+$3^m-9^m/(2p)\ge3^m/2$ strings (as $3^m\le p$) with pairwise distinct
+values of $\tau$. Their points form $P$, and
+$|P|/\max_k|r_k(P)|\ge\tfrac12(3/2)^m\ge\tfrac12\cdot\tfrac23\,(3/2)^{\log_3p}
+=\tfrac13p^{1-\log_32}$.
+\end{proof}
+
+Proposition~\ref{prop:avg} and Lemma~\ref{lem:pts} give
+\eqref{eq:goal}, and Theorem~\ref{thm:main} follows.
+
+\section{Remarks}
+
+\begin{enumerate}
+\item \emph{Harmonic quadruples.} If $\tau$ has a harmonic conjugate
+among the three forms $r_k$ (this is the case for
+$\ell=(a,b,a+b,a+2b)$ and every $g$), the triangle can be replaced by the
+image of the six points
+$\{(0,1),(0,3),(1,0),(1,3),(3,0),(3,1)\}$, on which $x$, $y$, $x+y$ take
+three values each and $x-y$ six (the standard example in the
+sums--differences problem of Katz and Tao~\cite{KT}). The same argument
+gives the exponent $1+\log_62\approx1.387$ and the constant $1/24$.
+\item \emph{Limits.} Always $|P|\le|r_{k_1}(P)|\,|r_{k_2}(P)|$ and
+$|P|\le p$, so the method cannot give more than $p^{3/2}$; with three
+classes of lines it is limited by the sums--differences exponent. A
+parameter count suggests that the minimum of $(\star)$ is of order $p^2$.
+\item \emph{Two classes.} If only two classes of lines carry subspaces,
+the product set $P=\{0,s,2s,\dots\}\times\{0,\dots,s-1\}$ with
+$s\approx\sqrt p$ gives the lower bound $cp^{3/2}$.
+\item \emph{What is not covered.} For a translation subgroup of order $p$
+fixing no group of variables, the Fourier reduction leads to three block
+structures with three different row directions; the analogue of
+Lemma~\ref{lem:ineq} then only gives a linear bound. Averaging an
+arbitrary lift over $H_g$ multiplies its rank by at most $p$, so
+Theorem~\ref{thm:main} implies only the trivial statement
+$\sigma(Q_C)\ge p^{1-\log_32}/18$ for unrestricted decompositions.
+\end{enumerate}
+
+\section{Provenance and review status}
+
+This draft was written by an AI system in the course of a research
+session, from notes in a research archive
+(\texttt{proofs/INVARIANT\_LOWER\_BOUND.md}). The argument was re-derived
+twice by the same system. The reduction of Section~3 was tested
+numerically for $p=5$, $\lambda=2$ on an invariant lift (arithmetic in
+$\F_{16}$), Lemma~\ref{lem:ineq} on a computed solution of $(\star)$, and
+the configurations of Section~5 by direct enumeration for small $p$. No
+human expert has reviewed it and no part is machine-checked. No
+literature search adequate for a novelty claim was made; the reference
+below is cited from memory.
+
+\begin{thebibliography}{9}
+\bibitem{KT} N.~H.~Katz, T.~Tao, Bounds on arithmetic projections, and
+applications to the Kakeya conjecture, \emph{Math.\ Res.\ Lett.}
+\textbf{6} (1999), 625--630.
+\end{thebibliography}
+\end{document}

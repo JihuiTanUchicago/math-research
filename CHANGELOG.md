@@ -412,3 +412,7 @@
 ## Round 346 — 2026-11-30
 
 - R038: the invariant-lift lower bound holds for all codes with pairwise independent forms (including \(\lambda=3\)) and all four subgroups fixing a variable group, exponent \(2-\log_32\). r357.py.
+
+## Round 347 — 2026-11-30
+
+- papers/invariant_lower_bound.tex and PDF: self-contained manuscript of R037/R038 (all formulas re-derived while writing; no change to the statements). Author field empty; provenance in its Section 7.

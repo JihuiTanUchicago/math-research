@@ -4499,3 +4499,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mh (round 346) R038: general lambda and all four subgroups: half-rank >= p^{2 - log_3 2}/18 (triangle configuration, 2 values per small direction, 3 in the target direction)
 - General reduction: l_g = a, l_k = mu_k a + nu_k b; plane sum nu_k r_k = 0; target index tau = sum mu_k r_k; four pairwise independent forms.
 - Relative to owner: LB11 (full G, p^2/6); R037/R038 (order-p subgroups fixing a group, p^1.37..1.39); LB34 upper p^2/3 in this model.
+
+## 6mi (round 347) manuscript papers/invariant_lower_bound.tex written (R037/R038), formulas re-derived: no change
