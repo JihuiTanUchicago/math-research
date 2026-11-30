@@ -588,4 +588,4 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 
 ## Round 383 — 2026-11-30
 
-- R052: explicit correction count for hub-and-spoke tiles; sigma(Q_p^(3)) <= (23/68) p^2 + 320 p + 39 for p > 228. LB34 minus two at p = 7: UNKNOWN again. r396.py.
+- R052: explicit correction count for hub-and-spoke tiles; sigma(Q_p^(3)) <= (23/68) p^2 + 320 p + 39 for p > 228. LB34 minus two at p = 7: no result this round. r396.py.

@@ -1392,4 +1392,4 @@ equal to the formula; \(p=71\): 2591 against 2595); \(N=11\), \(p=61,67\);
 lower it.
 
 **LB34 minus two (\(\lambda=2\)).** `r393.py` on the R050 decomposition at
-\(p=7\) with \(r=2\) (total 23), unrestricted: UNKNOWN after 560 s (again).
+\(p=7\) with \(r=2\) (total 23), unrestricted: no result within this round (the run had not finished when the round was committed); the earlier unrestricted run on LB34's input was UNKNOWN after 534 s.
