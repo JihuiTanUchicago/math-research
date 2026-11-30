@@ -39,3 +39,12 @@
 - Independent audit of R025: an outside reimplementation of the case table.
 - Unresolved inputs from the originating conversation: the definition of
   \(d(1)\) and the bound \(8\le d(1)\le10\); the text of the 3-SAT reduction.
+
+## From the audit of R002 (round 309)
+
+- Over \(\mathbb F_2\), does an affine space of alternating forms with all
+  ranks at least \(2s\) have codimension at least \(s^2\)? Experiments for
+  \(n=6\) (greedy search) and the exact case \(n=4\) agree with \(s^2\).
+  A positive answer would replace \(q(d)\approx\sqrt{2d}\) by
+  \(\lfloor\sqrt d\rfloor\) in R002 and improve the constants in R003 and
+  R006.

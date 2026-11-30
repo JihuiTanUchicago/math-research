@@ -33,3 +33,25 @@ extends prior work, or remains unresolved after the comparison.
   alternating matrix spaces. This is relevant prior work for R015.
   The three-generator restriction and the two-generator formula need
   separate comparison. [Article](https://doi.org/10.1137/19M1299128)
+
+## Affine spaces of alternating matrices with rank bounded below (for R002)
+
+Added in round 309 from a web search; statements are as read from the
+abstracts and a machine summary of the PDF, and must be verified against
+the papers before being cited.
+
+- C. de Seguins Pazzis, *On affine spaces of alternating matrices with
+  constant rank*, arXiv:2307.10347 (2023). Reported main result: for even
+  \(r=2s\le n\), an affine subspace of alternating \(n\times n\) matrices
+  with all ranks at least \(r\) has dimension at most
+  \(\binom n2-s^2\), under a hypothesis on the field size of order \(n\).
+  The field with two elements is not covered.
+- C. de Seguins Pazzis, *Large affine spaces of matrices with rank bounded
+  below*, arXiv:1102.4027. Rectangular matrices: codimension at least
+  \(\binom{r+1}2\), stated for arbitrary fields.
+
+Relation to R002: R002 is equivalent to "all ranks at least \(2s\) forces
+codimension at least \(s(s+1)/2\)" over \(\mathbb F_2\). The first paper
+gives the stronger \(s^2\) over large fields. Novelty of R002 over
+\(\mathbb F_2\) is therefore plausible but unassessed; the stronger bound
+over \(\mathbb F_2\) is recorded as an open problem.

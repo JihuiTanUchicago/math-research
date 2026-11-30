@@ -101,3 +101,12 @@ defined through monomials are basis independent only on elements without
 linear part (Lemma B1); this is enough for R010 and R011. The remaining
 statements of R011 were not examined. Proof texts reviewed by their author
 only.
+
+## R002, round 309
+
+Tests only (`r309.py`, `r309b.py`; outputs alongside). For \(n=6\): no
+failure for \(d=2\) (all pairs up to the action on the first form) and for
+random \(W\) with \(d=3,4,5\); an adversarial greedy search found no affine
+space contradicting R002. No proof was completed: an induction on two fixed
+rows stops at the existence of a pair of vectors whose row map has corank
+at least \(s\). Literature found for large fields; see LITERATURE.

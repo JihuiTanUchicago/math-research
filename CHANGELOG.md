@@ -92,3 +92,9 @@
   R011 ([proofs/BASIC_IDENTITIES.md](proofs/BASIC_IDENTITIES.md)); linked
   from the registry. Added a basis-dependence remark to the R010 proof.
   Statuses unchanged.
+
+## Round 309 — 2026-11-30
+
+- R002 tested for \(n=6\) without counterexample; literature entry added;
+  a stronger conjectural bound recorded in the open problems. No proof,
+  no status change.

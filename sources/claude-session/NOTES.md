@@ -4245,3 +4245,17 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - R011: sigma(gamma_2(A)) = floor(r/2) for rank 2r: lower bound gamma_j(e_2(p)) = (2j-1)!! e_2j(p) + R010; upper bound by
   gamma_2(p1 + p2 + R) = (p1 + R)(p2 + R) + gamma_2(R).
 - New point: gamma_j (monomial definition) is basis independent only on elements without linear part (Lemma B1).
+
+## 6kw (round 309) R002 tested (no counterexample) and placed in the literature; a possibly STRONGER bound (floor(sqrt d)) is suggested
+- Reading: every affine subspace of codimension d of the alternating forms contains a form of rank <= 2 q(d); equivalently an
+  affine space with all ranks >= 2s has codimension >= s(s+1)/2.
+- r309.py (n = 6): d = 2: all 98,298 pairs (first form a GL-representative): no failure; d = 3, 4, 5: 19,999 / 9,993 / 4,993
+  random W: no failure. r309b.py (adversarial greedy, 400 restarts): largest affine subspace found with all ranks 6: dim 6
+  (codim 9); with all ranks >= 4: dim 11 (codim 4). R002 predicts codim >= 6 resp. >= 3: consistent, not tight.
+- Literature (web search, to be verified against the PDF): C. de Seguins Pazzis, 'On affine spaces of alternating matrices with
+  constant rank', arXiv:2307.10347: for rank >= r = 2s the maximal dimension is dim - s^2 under a field-size hypothesis
+  (|F| >= n - 1 or n - 2); F2 is NOT covered. Also arXiv:1102.4027 (rectangular matrices, codim >= binom(r+1,2), all fields).
+  My greedy values at n = 6 (codim 9 = 3^2, codim 4 = 2^2) and the exact n = 4 case (Klein quadric: codim 4) match s^2.
+- So over F2: R002 (codim >= s(s+1)/2) is unrefuted; the natural conjecture is the stronger codim >= s^2, i.e. a representative
+  of rank <= 2 floor(sqrt d). Neither is proved here. Proof attempt (induction via fixing two rows e, f with beta(e,f) = 1 and a
+  Schur complement) stops at: one needs a pair (e, f) for which the row map of the direction space has corank >= s.
