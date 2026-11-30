@@ -157,3 +157,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 
 - LB27: Theorem M, symplectic completion and coordinate slices.
 - LB28: LB26–LB27, LB24, R010, finite plane and shared factor enumeration; independent final-check routine.
+
+- LB29: alternating pencil congruence classification (arXiv:1406.3163), LB26 zero-product lemma, exhaustive finite rank computation, analytical remaining cases.
+- LB30: R010, LB06 cancellation mechanism.
+- LB31: LB28–LB30, contraction identity and exact GF(2) computations.

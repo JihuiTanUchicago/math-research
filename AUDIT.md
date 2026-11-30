@@ -408,3 +408,7 @@ Concurrent round 334's provenance correction is accepted: earlier feedback suppl
 ## Phase C eighth batch
 
 [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md) and experiments/exterior-lb/phase_c8/: all 43435 planes per slice, exact seven-slice map compatibility, common decomposable factor plane and 1179576 second-factor classes. Final 36 coordinate-slice survivors independently fail the all-ones slice. Code transcribed with minor cleanup from executed scripts; reproduction commands in README, observed outputs in results.txt. Remaining rank-four and rank-six projected cases not excluded. Pending independent full audit.
+
+## Phase C ninth batch
+
+[Proof and scope](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md), phase_c9_pencils.py, phase_c9_constraints.py and phase_c9_results.txt. Pencil enumeration is a superset of congruence representatives; rank-two and one exceptional large-kernel pencil cases handled analytically. 160781 counted quadruples are representatives with repetitions, not distinct types. All rank assertions passed on rerun. 7914 contraction cases pass a necessary test only in subcase b=0. No complete pure-data classification or global rank-six exclusion. Round 336 preserved.

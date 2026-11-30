@@ -143,3 +143,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 [LB27–LB28](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md) leave only projected dimension/rank (5,4) and (6,6) for each group deletion of any rank-six Q3 lift. Classify rank-four kernel lifts, then test simultaneous degree-one and higher constraints. κ remains 4 or 5, and ordinary σ(Q3) remains 3 or 4. No general superlinear lower bound.
 
 - (round 335) \(\sigma(Q_3)=3\) or 4. Equivalent form: is there a 3-product decomposition of \(Q_3|_{x_2=0}\) (11 variables; these exist) with factor space \(U\) such that \(\iota_{x_2}Q_3\in U\cdot V'\)? See proofs/Q3_STRENGTH_STATUS.md.
+
+## Phase C ninth batch
+
+[LB29–LB31](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md) reduce the rank-four pure kernel to a hyperplane in W, but its orientation and the fifth pure factor are not enumerated. Need complete lists of compatible pure data for r341.py in cases (5,4),(6,6); the latter need a different argument because rank-six kernel support may fill W. No decision of sigma(Q3) or unrestricted superlinear bound.
