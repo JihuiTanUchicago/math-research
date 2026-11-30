@@ -57,3 +57,11 @@
   ([proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md)). A positive answer
   would be a counterexample candidate for the uniqueness threshold in R004.
   RESOLVED in round 312: impossible, by Lemma H4 of the same note.
+
+## After the R008 audit (round 317)
+
+- Independent review of the five notes listed in
+  [proofs/FPT_SUMMARY.md](proofs/FPT_SUMMARY.md).
+- Remove the \(\log t\): an explicit universal projection family into
+  dimension \(O(t^2)\), or a different step 4.
+- Recover the original proofs to compare routes.

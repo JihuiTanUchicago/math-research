@@ -41,6 +41,10 @@ Note (round 313): the second-party proof of R005 uses R001 and the
 half-dimension lemma (the same machinery as R004), matching the dotted
 edge above.
 
+Note (round 317): the second-party proof of R008 depends on R001 only;
+the Gauge and Proj nodes are backed by proofs/FPT_STEP3_GAUGE.md and
+proofs/FPT_STEP4_PROJECTION.md.
+
 ## a-strength block (R022–R026)
 
 ~~~mermaid

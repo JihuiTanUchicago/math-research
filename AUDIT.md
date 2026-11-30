@@ -201,3 +201,19 @@ from the archived claim: the explicit family reaches dimension
 \(2^{O(t^4\log t)}\). So step 4 holds in a form sufficient for a
 fixed-parameter algorithm, but the exponent \(2^{O(t^4)}\) of R008 is not
 confirmed. Step 5 remains unaudited.
+
+## R008, round 317 (step 5 and overall)
+
+Step 5 has a complete second-party proof
+([proofs/FPT_STEP5_EXTENSION.md](proofs/FPT_STEP5_EXTENSION.md)): graph
+lifts, explicit extension equations from the bidegree-\((3,1)\) part,
+unique solvability from steps 3 and 4, soundness by final verification,
+completeness for a minimal legal solution. With steps 1 to 4 this gives a
+deterministic algorithm in time \(2^{O(t^4\log t)}\operatorname{poly}(n)\)
+([proofs/FPT_SUMMARY.md](proofs/FPT_SUMMARY.md)). Reconciliation with the
+two source assessments: the consolidation's "no gap found" and checkpoint
+10's "unresolved" both concern the unrecovered original; the present
+proofs are a new, self-contained route depending on R001 only. They have
+been checked by their author only. No implementation, no end-to-end test.
+Status of R008 stays PENDING AUDIT until someone other than the author
+reviews the five notes.

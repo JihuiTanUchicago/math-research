@@ -147,3 +147,10 @@
   ([proofs/FPT_STEP4_PROJECTION.md](proofs/FPT_STEP4_PROJECTION.md));
   dimension \(O(t^2\log t)\) instead of the reported \(O(t^2)\). Literature
   pointer added.
+
+## Round 317 — 2026-11-30
+
+- R008: step 5 proved; five-step second-party proof complete with running
+  time \(2^{O(t^4\log t)}\operatorname{poly}(n)\)
+  ([proofs/FPT_SUMMARY.md](proofs/FPT_SUMMARY.md)). Status unchanged
+  (PENDING AUDIT, no independent review).

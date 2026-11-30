@@ -4314,3 +4314,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   z_a z_b z_c has lowest term alpha^(r omega), omega = B^2 a + B b + c injective; determinant has a unique lowest term: good for all
   but Delta = 3 N^2 (n+1)^2 n + N^2 n values of alpha. Family size poly(n, t), target dimension 3 N s.
 - Deviation from the archive: O(t^2 log t) after iteration, not O(t^2); exponent of R008 not confirmed.
+
+## 6le (round 317) R008 step 5 proved; complete second-party proof of deterministic FPT with exponent 2^{O(t^4 log t)}
+- X1: E_j = Lambda^2(id + L_j) e_j (graph lift). X2: bidegree (3,1) part gives J_X(l^k) = b_k = Q_k + sum M_ij F_i^X g_j^k.
+  X3: J_X = Lambda^3 pi o J o pullback is injective. Algorithm: skeleton x projection x tuples (e_j) x linear systems x final check.
+- Time: 2^{O(t^2)} x poly x 2^{O(t^2 D)}, D = O(t^2 (log t + log log n)); (log n)^k <= n + k^{2k} + 16^k.
+- Files in the repo: proofs/FPT_STEP5_EXTENSION.md, proofs/FPT_SUMMARY.md. No implementation, no end-to-end test.
