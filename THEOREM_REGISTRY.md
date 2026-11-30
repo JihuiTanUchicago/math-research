@@ -122,3 +122,10 @@ Note on R032 (round 331): the same statement was obtained concurrently by the ow
 | ID | Statement | Evidence | Status |
 |---|---|---|---|
 | R034 | For the MDS candidate \(Q_3\) (n = 12): \(3\le\sigma(Q_3)\le4\) and \(R_{2,2}(Q_3)=5\). | Upper bounds: explicit witnesses verified by multiplication. \(R_{2,2}\ge5\): 15 UNSAT instances (own solver, not proof-checked). Lower bound 3: LB09. [note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01_AUDIT.md), `experiments/a-strength/r332*.py`. | PENDING AUDIT |
+
+## Phase C fourth batch
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB17 | At p=3, S0=W+E12+E34+E22+E44, 501 of the 511 nonzero E∈E13 give exact restricted strength 5 in S0+span(E); remaining ten have interval [4,5]. Other pure-block placements have different projected-rank distributions. | Complete affine projected-fiber enumeration; [proof and scope](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md); phase_c4_check.py. | PENDING AUDIT |
+| LB18 | R034's verified rank-eight Q3 lift cannot have its rank reduced by a single rank-two kernel perturbation. Its support contains no independent pair of quadrics with zero product. | 255 exhaustive annihilator checks and elementary Schur complement; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md). Local only. | PENDING AUDIT |
