@@ -537,3 +537,32 @@ a different support). The increase with \(\lambda\) agrees with Tao's
 \(2-c/\log\lambda\). These lower bounds for sums-differences exponents at
 slopes \(-2,-3,-4\) may well be known (Tao's paper plots machine-found
 values); no novelty is claimed for them, only their use in R039.
+
+## Round 354: R039 for \(\lambda\ge3\) without the quoted equivalence (type classes)
+
+**Lemma.** Let \(E\subset\mathbb Z^2\) be finite with the target form
+injective on \(E\), \(w\) a rational probability vector on \(E\),
+\(h=H(w)\), \(h_k\) the entropies of the images of \(w\) under the three
+small forms, and \(\alpha<h/\max_kh_k\). Then the conclusion of R039 holds
+with this \(\alpha\).
+
+*Proof.* Let \(N_0\) be a common denominator of \(w\), \(N=tN_0\), and
+\(E_N\subseteq E^N\) the type class (every \(e\) occurs \(w_eN\) times):
+\(|E_N|\ge(N+1)^{-|E|}e^{Nh}\). A small form applied coordinatewise maps
+\(E_N\) into one type class of sequences of its values, of size at most
+\(e^{Nh_k}\). Take \(t\) maximal with \(|E_N|\le p\) (so
+\(|E_N|\ge p/|E|^{N_0}\), \(N=O(\log p)\)) and use \(E_N\) instead of
+\(E^n\) in the proof of R039: random multipliers \(u\in\mathbb F_p^N\),
+image point \(\sum_tu_te_t\). The value of a small form at the image
+depends only on the sequence of its values, so it takes at most
+\(e^{Nh_k}\le((N+1)^{|E|}|E_N|)^{h_k/h}\) values; the collision argument
+for the target is unchanged and leaves \(|P|\ge|E_N|/2\). Hence
+\(|P|/\max\ge\tfrac12|E_N|^{1-\max h_k/h}(N+1)^{-|E|}\ge c\,p^{1-1/\alpha}\).
+\(\square\)
+
+So the exponents 1.4596, 1.4680, 1.4717 (\(\lambda=3,4,5\)) depend only on
+the certified entropies of round 353 (the target is injective on those
+grids: checked) and on R037; only the \(\lambda=2\) value 1.4378 and the
+ceiling \(2-6/11\) rest on quoted theorems. The manuscript
+`papers/invariant_lower_bound.tex` (now 6 pages) has a new Section 6 with
+this lemma, the theorem, the cross-ratio statement and the table.

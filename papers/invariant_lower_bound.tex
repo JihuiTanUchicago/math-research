@@ -25,6 +25,12 @@ $Q_C=\sum_iA_iB_i$ into products of quadrics in the exterior algebra. We
 show that every decomposition whose lift is invariant under one of the
 four translation subgroups of order $p$ fixing a group of variables has
 at least $\tfrac1{18}p^{\,2-\log_32}$ products ($2-\log_32\approx1.369$).
+More precisely the exponent can be taken to be any number below
+$2-1/\mathrm{SD}$, where $\mathrm{SD}$ is the sums--differences exponent of
+the four directions of the code; this gives $1.4378$ for the code
+$(a,b,a+b,a+2b)$ (using a published bound) and $1.4596$, $1.4680$, $1.4717$
+for $(a,b,a+b,a+\lambda b)$, $\lambda=3,4,5$ (explicit weighted
+configurations).
 The proof reduces the question, by a Fourier transform, to a problem
 about subspaces attached to the lines of three parallel classes in
 $\F_p^2$, and concludes with a direct-sum argument and a point
@@ -246,6 +252,94 @@ $|P|/\max_k|r_k(P)|\ge\tfrac12(3/2)^m\ge\tfrac12\cdot\tfrac23\,(3/2)^{\log_3p}
 Proposition~\ref{prop:avg} and Lemma~\ref{lem:pts} give
 \eqref{eq:goal}, and Theorem~\ref{thm:main} follows.
 
+\section{Connection with the sums--differences problem}\label{sec:sd}
+
+Step 4 used one configuration. In general it is governed by the
+sums--differences problem of Bourgain and Katz--Tao \cite{KT}. We use the
+notation of \cite{Tao}: $\pi_r(x,y)=x+ry$, $\pi_\infty(x,y)=y$, and for a
+finite set $R$ of slopes and $s\notin R$, $\mathrm{SD}(R;s)$ is the least
+constant with $H(\pi_s(X,Y))\le\mathrm{SD}(R;s)\max_{r\in R}H(\pi_r(X,Y))$
+for all pairs of rational random variables with finite range ($H$ is the
+Shannon entropy). It is invariant under projective maps applied to all
+slopes \cite{Tao}.
+
+\begin{lemma}\label{lem:types}
+Let $E\subset\mathbb Z^2$ be finite, $\varphi_1,\varphi_2,\varphi_3,\tau_0$
+integral linear forms with $\tau_0$ injective on $E$, and $w$ a
+probability vector on $E$ with rational entries. Put $h=H(w)$ and
+$h_k=H(\varphi_k(w))$ (entropy of the image measure), and let
+$\alpha<h/\max_kh_k$. Then there is $c>0$ such that for every prime $p$
+and every plane $\mathcal P\cong\F_p^2$ carrying the reductions of the
+four forms there is $P\subseteq\mathcal P$ with $\tau_0$ injective on $P$
+and $|P|/\max_k|\varphi_k(P)|\ge c\,p^{1-1/\alpha}$.
+\end{lemma}
+\begin{proof}
+Let $N_0$ be a common denominator of $w$, $N=tN_0$, and $E_N\subseteq E^N$
+the set of sequences in which every $e\in E$ occurs exactly $w_eN$ times.
+Then $|E_N|\ge(N+1)^{-|E|}e^{Nh}$, and $\varphi_k$, applied coordinatewise,
+maps $E_N$ into the sequences of a fixed type in $\varphi_k(E)^N$, of
+which there are at most $e^{Nh_k}$. Choose $t$ maximal with $|E_N|\le p$;
+then $|E_N|\ge p/|E|^{N_0}$ and $N=O(\log p)$. For $u\in\F_p^N$ map
+$(e_1,\dots,e_N)\mapsto\sum_tu_te_t\in\mathcal P$. Exactly as in the proof
+of Lemma~\ref{lem:pts} (for $p$ larger than the differences of the values
+of $\tau_0$ on $E$), some $u$ leaves a set $P$ of at least $|E_N|/2$
+points with distinct values of $\tau_0$, while
+$|\varphi_k(P)|\le e^{Nh_k}\le\bigl((N+1)^{|E|}|E_N|\bigr)^{h_k/h}$.
+Hence $|P|/\max_k|\varphi_k(P)|\ge\tfrac12|E_N|^{1-\max h_k/h}(N+1)^{-|E|}$,
+which exceeds $c\,p^{1-1/\alpha}$ since the logarithmic factor is absorbed
+by the gap between $\alpha$ and $h/\max h_k$.
+\end{proof}
+
+\begin{theorem}\label{thm:sd}
+In the situation of Theorem~\ref{thm:main}, let the three forms $r_k$ and
+$\tau$ on $\mathcal P$ have slopes $R$ and $s$ (in any coordinates), and
+let $E,w$ be as in Lemma~\ref{lem:types} for these four forms, with
+$\alpha<h/\max_kh_k$. Then every $H_g$-invariant decomposition of $Q_C$
+has at least $c\,p^{\,2-1/\alpha}$ products, $c=c(E,w,\alpha)>0$. In
+particular, assuming the equivalence of the entropy and cardinality
+formulations (quoted in \cite{Tao} from \cite{GR}), this holds for every
+$\alpha<\mathrm{SD}(R;s)$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:types}, Proposition~\ref{prop:avg} and the reduction
+\eqref{eq:goal}.
+\end{proof}
+
+\paragraph{Which exponent.} For the code $(a,b,a+b,a+\lambda b)$ with an
+integer $\lambda\ge2$ and the subgroup fixing the $g$-th group, normalize
+the three small slopes to $\{0,1,\infty\}$; the target slope is then
+$-1,\tfrac12,\tfrac12,2$ ($\lambda=2$) and $-2,\tfrac23,\tfrac13,3$
+($\lambda=3$) for $g=1,2,3,4$, and in general it lies in the orbit of
+$1-\lambda$ under the six projective maps permuting $\{0,1,\infty\}$
+(checked by exact computation for $\lambda\le5$). So for all four
+subgroups the relevant exponent is
+$\mathrm{SD}_\lambda=\mathrm{SD}(\{0,1,\infty\};1-\lambda)$.
+
+\paragraph{Values.} For $\lambda=2$ this is the classical exponent, and
+$1.77898\le\mathrm{SD}_2\le11/6$ by \cite{Lemm} and \cite{KT}; both bounds
+are quoted, not re-proved. For $\lambda=3,4,5$ we use weighted grids
+$\{0,\lambda,\dots,(m-1)\lambda\}\times\{0,\dots,n-1\}$ with the forms
+$i$, $j$, $i+\lambda j$ and target $i+(\lambda-1)j$ (injective on these
+grids); the weights are integers over $10^4$, listed in the archive, and
+the entropies were evaluated directly.
+\begin{center}
+\begin{tabular}{ccccc}
+$\lambda$ & configuration & $h/\max h_k$ & exponent $2-1/\alpha$ & source\\\hline
+2 & & $1.77898$ & $1.4378$ & quoted \cite{Lemm}\\
+3 & $4\times3$ grid & $1.8505$ & $1.4596$ & computed\\
+4 & $5\times4$ grid & $1.8798$ & $1.4680$ & computed\\
+5 & $5\times5$ grid & $1.8930$ & $1.4717$ & computed
+\end{tabular}
+\end{center}
+The upper bound $11/6$ shows that for $\lambda=2$ no configuration lifted
+from $\mathbb Z^2$ can give an exponent above $2-6/11\approx1.4545$; the
+exponents for $\lambda\ge3$ are already larger. By \cite{Tao},
+$\mathrm{SD}(\{0,1,\infty\};s)$ lies between $2-c_2/D$ and $2-c_1/D$ with
+$D\asymp\log(2+|a|+|b|)$ for $s=a/b$, so for every fixed $\lambda$ the
+method stays strictly below $p^{3/2}$ and approaches it as $\lambda$
+grows. The lower bounds for $\mathrm{SD}_\lambda$ in the table may be
+known; no novelty is claimed for them.
+
 \section{Remarks}
 
 \begin{enumerate}
@@ -284,11 +378,21 @@ $\F_{16}$), Lemma~\ref{lem:ineq} on a computed solution of $(\star)$, and
 the configurations of Section~5 by direct enumeration for small $p$. No
 human expert has reviewed it and no part is machine-checked. No
 literature search adequate for a novelty claim was made; the reference
-below is cited from memory.
+\cite{KT} is cited from memory; \cite{Lemm} and \cite{Tao} were consulted
+only through their abstracts and statements, and the bounds taken from
+them were not re-proved. The entropies in Section~\ref{sec:sd} were
+computed in floating point from integer weights.
 
 \begin{thebibliography}{9}
 \bibitem{KT} N.~H.~Katz, T.~Tao, Bounds on arithmetic projections, and
 applications to the Kakeya conjecture, \emph{Math.\ Res.\ Lett.}
 \textbf{6} (1999), 625--630.
+\bibitem{GR} B.~Green, I.~Z.~Ruzsa, On the arithmetic Kakeya conjecture
+of Katz and Tao, \emph{Period.\ Math.\ Hungar.} \textbf{78} (2019),
+135--151.
+\bibitem{Lemm} M.~Lemm, New counterexamples for sums-differences,
+\emph{Proc.\ Amer.\ Math.\ Soc.} \textbf{143} (2015), 3863--3868.
+\bibitem{Tao} T.~Tao, Sum-difference exponents for boundedly many slopes,
+and rational complexity, arXiv:2511.15135.
 \end{thebibliography}
 \end{document}

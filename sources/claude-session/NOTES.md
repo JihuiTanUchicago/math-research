@@ -4513,3 +4513,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mn (round 352) all four subgroups share SD_lambda (orbit of 1-lambda). lambda>=3: weighted 7-point configuration gives SD >= 1.8394 (opt 1.84018), exponent 1.4563 > lambda=2 ceiling 1.4545. r360.py.
 
 ## 6mo (round 353) SLSQP entropy optimizer r361: SD_3 >= 1.8505 (4x3 grid), SD_4 >= 1.8798, SD_5 >= 1.8930 (certified by rounding); exponents 1.4596, 1.4680, 1.4717.
+
+## 6mp (round 354) manuscript section 6 (R039); type-class lemma: lambda >= 3 exponents need only certified entropies.

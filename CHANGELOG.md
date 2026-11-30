@@ -440,3 +440,7 @@
 ## Round 353 — 2026-11-30
 
 - R039 exponents improved: 1.4596 (\(\lambda=3\)), 1.4680 (\(\lambda=4\)), 1.4717 (\(\lambda=5\)); r361.py, r361b.py.
+
+## Round 354 — 2026-11-30
+
+- Manuscript papers/invariant_lower_bound.tex/pdf updated (Section 6: sums-differences connection, R039, table); type-class lemma making the \(\lambda\ge3\) exponents independent of the quoted entropy/cardinality equivalence.
