@@ -19,8 +19,9 @@ $\sigma(Q_p^{(2)})\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1$ for every pri
 $p\ge5$, by removing the isolated end of LB34's chain of correction terms. For
 $\lambda=3$ we give a two-product five-row gadget with an explicit correction count,
 $\sigma(Q_p^{(3)})\le\bigl(2\lfloor p/5\rfloor+(p\bmod5)\bigr)p+4\lfloor p/5\rfloor+1$,
-and, via hub-and-spoke gadgets and tilings, $\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+O(p)$.
-An exact SAT formulation of the correction problem gives the records
+and, via hub-and-spoke gadgets and tilings, $\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+320p+39$ ($p>228$). We also show that one orbit
+product with a monomial $P'$ and $|P|\le2$ covers at most two rows unless $\lambda$ is
+harmonic ($\lambda\in\{2,1/2,-1\}$), where three is the maximum. An exact SAT formulation of the correction problem gives the records
 in Table~\ref{tab:rec} and optimality statements within fixed pure parts.
 All statements are computer-checked by full expansion for the primes listed; the
 general statements have hand proofs given here. Status in the repository: pending audit.
@@ -147,19 +148,63 @@ $1+m$ products per orbit. If these $2+3m$ integers are distinct modulo $N=2+3m$ 
 translated copies give $\sigma\le\frac{1+m}{2+3m}p^2+O(p)$; for $\lambda=3$ a tile with
 $N=68$ exists, so $\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+O(p)$.
 
+\begin{theorem}[explicit tiles]\label{thm:C}
+Let a tile have $m=m_Z+m_S$ spokes, $N=2+3m$ rows distinct modulo $N$ and window $w$
+(largest minus smallest row). For every prime $p>w$ with $p\nmid\lambda(\lambda^2-1)$ and
+$J=\lfloor(p-1-w)/N\rfloor+1$,
+\[\sigma(Q_p^{(\lambda)})\le(1+m)pJ+(p-NJ)p+(1+2m_Z+3m_S)J+2m_Z+m_S.\]
+For $\lambda=3$ the tile with $N=68$ ($m_Z=17$, $m_S=5$, $w=228$) gives
+$\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+320p+39$ for all primes $p>228$.
+\end{theorem}
+\begin{proof}
+The $x$-linear terms of one hub-and-spoke system produce the pair blocks: hub
+$\Tr(z_0w_\gamma)$; per Z-spoke $\Tr(z_{\pm\lambda v}w_\gamma)$, $\Tr(w_0w_{(1-\lambda)v})$,
+$\Tr(w_{\lambda v}w_{(1-\lambda)v})$; per S-spoke $\Tr(y_{\beta t}w_\gamma)$, $\Tr(y_0y_{-t})$,
+$\Tr(y_0z_{c_2t})$, $\Tr(z_{c_1t}y_{-t})$. Since $g$ moves $y$ by $1$ and $w$ by the unit
+$\lambda$, $\Tr(y_iy_j)$ and $\Tr(w_iw_j)$ depend only on $j-i$ and are shared by all $J$
+translated copies; this leaves $1+2m_Z+3m_S$ new quadrics per copy and $2m_Z+m_S$
+shared ones. Uncovered rows are monomial ($p$ products each).
+\end{proof}
+Checked by full expansion with grouped corrections for $N=5,8,11$ at several
+$p\le71$ (e.g.\ $N=8$, $p=61$: $1925$, equal to the formula).
+
 \begin{table}[h]\centering
 \begin{tabular}{rcc}\toprule
 $p$ & $\lambda=2$ & $\lambda=3$\\\midrule
 5 & 12 (owner) & --\\
 7 & 24 & 24\\ 11 & 48 & 56\\ 13 & 70 & 76\\ 17 & 108 & 120\\ 19 & 140 & 151\\
 23 & 192 & 228\\ 29 & 300 & 347\\ 31 & 352 & 369\\ 37 & 494 & 519\\ 41 & 588 & 658\\
-43 & 660 & 691\\\bottomrule\end{tabular}
+43 & 660 & 691\\ 47 & 768 & 850\\ 53 & 972 & 1065\\ 59 & 1200 & 1253\\
+61 & 1302 & 1350\\ 67 & 1564 & 1597\\\bottomrule\end{tabular}
 \caption{Best explicit upper bounds for $\sigma(Q_p^{(\lambda)})$ (each verified by full
 expansion; witness files in experiments/a-strength). Previous general bound
 $(p^2+1)/2$ for $\lambda=3$.}\label{tab:rec}
 \end{table}
 
 \section{Limits of the method}
+\begin{theorem}[one product]\label{thm:D}
+Let $\lambda\notin\{0,1\}$. An orbit product with $P'$ a cross monomial $m_0$ and $P$ a sum
+of at most two cross monomials, $\Tr(Pm_0)=0$, covers at most $3$ rows, and at most $2$
+unless $\lambda\in\{2,1/2,-1\}$; for these $3$ is attained (e.g.\ $\lambda=2$, $P'=y_0z_0$,
+$P=y_1z_0+y_0w_1$, rows $0,\pm1$).
+\end{theorem}
+\begin{proof}[Sketch]
+Row $a$ is covered iff, in the graph on cubic classes with edges $\{[tm_1],[tm_2]\}$
+($t\notin m_1\cup m_2$), its component contains a grounded class $[tm_0]$, $[tm_2]$
+($t\in m_1$) or $[tm_1]$ ($t\in m_2$): the span of edge vectors and grounded unit vectors
+contains a unit vector iff its component is grounded. Map $y_iz_jw_k$ to
+$(j-i,k-\lambda i)$; rows form the diagonal $D$ and the classes through a translate of a
+cross monomial $m$ form a line $\ell(m)$ of slope $\infty$, $0$ or $\lambda$, meeting $D$ once.
+If $m_1,m_2$ have the same type, edges are a translation between two parallel lines and
+the trace condition forces every row except $\ell(m_0)\cap D$ to be uncovered. If the types
+differ, every $yzw$-class has at most two leaves of degree one, so covered rows lie on
+$\ell(m_0)\cup\ell(m_1)\cup\ell(m_2)$; a third row requires $\mathrm{type}(m_0)=\mathrm{type}(m_2)$,
+$m_2=g^cs_0\cdot a_0$, and two diagonal conditions whose difference is
+$\sigma(\lambda-2)$, $\sigma(2\lambda-1)$ or $\sigma(\lambda+1)$ according to the groups, $\sigma\ne0$.
+\end{proof}
+Computationally the bound $2$ for $\lambda=3$ also holds for $|P|=3$ at $7\le p\le19$, and
+the number of two-row products ($\lambda=3$, $|P|\le2$) is $36(p-1)$ for $7\le p\le31$.
+
 \begin{conjecture}[three rows]
 For the translation $g$, $k$ orbit products cover at most $3k$ rows.
 \end{conjecture}

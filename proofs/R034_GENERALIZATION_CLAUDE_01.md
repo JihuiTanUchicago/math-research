@@ -1468,3 +1468,109 @@ This extends the owner's LB38 (\(\lambda=3\), \(p=11,13\)).
 
 Track B note: the \(\lambda=3\) run at \(p=71\) (r373.py) had not finished
 when this round was committed; no result is claimed.
+
+## 41. Proof of the single-product bound for all primes (round 387, R054)
+
+Setting of section 40 with \(|P|\le2\): one orbit product of the
+\(x\)-fixing shift \(g\) (\(y\mapsto y+1,\ z\mapsto z+1,\ w\mapsto w+\lambda\)), \(P'=m_0\)
+a cross monomial, \(P=m_1+m_2\) (or \(P=m_1\)) cross monomials,
+\(\operatorname{Tr}(Pm_0)=0\), \(\lambda\notin\{0,1\}\), \(p\) odd. Rows are the classes
+\(r_a=[y_0z_aw_a]\). Write \([\,\cdot\,]\) for the \(g\)-orbit class of a cubic monomial.
+
+**Lemma 1 (graph criterion).** Row \(a\) is covered iff, in the graph whose
+vertices are cubic classes, with an edge \(\{[tm_1],[tm_2]\}\) for every variable
+\(t\notin m_1\cup m_2\), the component of \(r_a\) contains a *grounded* vertex:
+\([tm_0]\) (\(t\notin m_0\)), \([tm_2]\) (\(t\in m_1\)), \([tm_1]\) (\(t\in m_2\)).
+*Proof.* The row criterion asks whether \(\operatorname{Tr}(r_a)\) lies in the span of
+\(\operatorname{Tr}(tm_0)\) and \(\operatorname{Tr}(t(m_1+m_2))\); these are the unit vectors of the
+grounded vertices and the edge vectors \(e_u+e_v\). Over \(\mathbb F_2\) a unit
+vector lies in such a span iff its component is grounded. Checked against
+the linear algebra of r398 on every configuration (`r400.py`; 0
+disagreements at \(\lambda=3\), \(p=7,11,13,17,19\); \(\lambda=2\), \(p=11,13,17,19\);
+\(p=11\), \(\lambda=4,5,6,7,10\)).
+
+**Line picture.** \(y_iz_jw_k\mapsto\pi=(j-i,\ k-\lambda i)\in\mathbb F_p^2\) is a bijection from
+\(yzw\)-classes to points; rows are the diagonal \(D=\{X=Y\}\). The \(yzw\)-classes
+containing a translate of a cross monomial \(m\) form a line \(\ell(m)\):
+\(X=j-i\) (\(m=y_iz_j\)), \(Y=k-\lambda i\) (\(y_iw_k\)), \(Y-\lambda X=k-\lambda j\) (\(z_jw_k\)).
+Lines of the same type are parallel (equal iff the monomials are translates),
+lines of different types meet in one point, and every \(\ell(m)\) meets \(D\) in
+exactly one point \(d(m)\) (slopes \(\infty,0,\lambda\ne1\)). Put \(r_i=d(m_i)\).
+\(r_0\) is always covered (\(\ell(m_0)\) is grounded).
+
+**Case S (same type \(A\), group \(a\) missing from \(A\)).** Every edge with
+\(t\in a\) joins \(yzw\)-vertices (it is the translation \(v\mapsto v+\delta\) from
+\(\ell(m_1)\) to \(\ell(m_2)\), \(\delta\) constant); edges with \(t\notin a\) join two
+non-\(yzw\) classes; grounded \(yzw\)-vertices are only \(\ell(m_0)\) (the others contain
+two variables of a group of \(A\)). So a row is covered iff its \(\delta\)-component
+meets \(\ell(m_0)\).
+- type\((m_0)=A\): if both \(m_1,m_2\) share a variable with \(m_0\), all three lines
+  are distinct and parallel, so no component of a point of \(\ell(m_1)\cup\ell(m_2)\)
+  meets \(\ell(m_0)\): 1 row. Otherwise \([m_1m_0]=[m_2m_0]\) forces \(m_1,m_2\) to be the two
+  translates \(g^{\pm c}m_0\) (decompose the quartic), all lines coincide: 1 row.
+- type\((m_0)\ne A\): \(\ell(m_1)=\ell(m_2)\) is impossible (sharing would put two
+  different \(s\)-variables equal to the one of \(m_0\), \(s=A\cap\mathrm{type}(m_0)\);
+  equal quartic classes force the translation to fix the single variable of the
+  third group, hence \(m_1=m_2\)); the latter argument also excludes the
+  non-sharing alternative altogether. So \(m_1=(s_0,x_1)\), \(m_2=(s_0,x_2)\) share
+  \(s_0\) with \(m_0=(s_0,y_0)\); then \(r_1\) is covered only if \(r_1+\delta\in\ell(m_0)\cap\ell(m_2)
+  =[y_0s_0x_2]\), i.e. \(r_1=[y_0s_0x_1]\in\ell(m_0)\), \(r_1=r_0\); same for \(r_2\). 1 row.
+
+**Case D (types \(A\ne B\) of \(m_1,m_2\); \(s=A\cap B\), \(a\notin A\), \(b\notin B\)).**
+An edge with \(t\in a\) joins the \(yzw\)-vertex \(v=[tm_1]\in\ell(m_1)\) to the leaf
+\(N_1(v)=[tm_2]\) (two \(a\)-variables and one \(s\)-variable); with \(t\in b\) it joins
+\(v\in\ell(m_2)\) to \(N_2(v)=[tm_1]\); edges with \(t\in s\) join classes with two
+\(s\)-variables. A leaf \(\{t,u,v\}\) contains a translate of \(m_2\) only through the
+pair it came from, so it has degree one, and the profiles
+\(a^2s,\ b^2s,\ s^2\ast\) are distinct. Hence the component of a row \(r\) is
+\(\{r,N_1(r),N_2(r)\}\) (where defined), and only rows on \(\ell(m_1)\cup\ell(m_2)\) have
+leaves: **covered rows \(\subseteq\{r_0,r_1,r_2\}\), at most 3.** The grounded
+\(yzw\)-vertices are \(\ell(m_0)\), \(G_1=[b_1m_2]\in\ell(m_2)\) (\(b_1\) the \(b\)-variable
+of \(m_1\)) and \(G_2=[a_2m_1]\in\ell(m_1)\); a leaf \(N_1\) can be grounded only by
+some \([tm_0]\), which needs type\((m_0)=B\) (profile \(a^2s\)), and \(N_2\) only if
+type\((m_0)=A\). By symmetry let type\((m_0)\in\{B,\{a,b\}\}\).
+- type\((m_0)=\{a,b\}\): \(\operatorname{Tr}(Pm_0)=0\) forces both to share (the quartic
+  profiles differ): \(m_1=(s_1,b_0)\), \(m_2=(s_2,a_0)\), \(m_0=(a_0,b_0)\). Then
+  \(G_1,G_2\in\ell(m_0)\) and no leaf is grounded: 1 row.
+- type\((m_0)=B\), \(m_0=(s_0,a_0)\): \(m_1\) must share \(s_0\): \(m_1=(s_0,b_1)\); \(m_2\)
+  shares \(s_0\) or \(a_0\).
+  (i) \(m_2=(s_0,a_2)\): \(G_1=G_2=[s_0a_2b_1]\in\ell(m_1)\cap\ell(m_2)\); \(r_2\) is covered
+  only if \(r_2=G_1\), and then \(r_1=r_2\). At most \(\{r_0,r_1\}\): 2 rows.
+  (ii) \(m_2=(s_2,a_0)\), \(s_2=g^c s_0\), \(c\ne0\): \(G_2\in\ell(m_0)\); \(r_2\) is covered iff
+  \(r_2=G_1\); \(r_1\) is covered iff \(r_1=G_1\) (then \(r_1=r_2\)) or \(N_1(r_1)\) is
+  grounded, and comparing \(s\)-variables, \([a_ts_2a_0]=[t'm_0]\) iff
+  \(a_t=g^c a_0\), i.e. \(r_1=[(g^ca_0)\,m_1]\). Three rows iff both
+  \(G_1\in D\) and \([(g^ca_0)m_1]\in D\) (they are then distinct from each other and
+  from \(r_0\), on three distinct lines).
+
+The two diagonal conditions in (ii), for the six assignments of
+\((s,a,b)\) to the groups (\(m_0=s\text{-}a\) with \(s_0,a_0\) and \(m_1\)'s \(b\)-index free;
+explicit coordinates in the round-387 notes below), are two affine equations
+whose difference is \(\sigma\cdot(\text{linear in }\lambda)=0\) with \(\sigma\ne0\):
+
+| \(s,a,b\) | \(G_1\in D\) and \(r_1\in D\) | difference |
+|---|---|---|
+| y,z,w | \(\alpha-\sigma=\beta-\lambda\sigma\), \(\alpha+\sigma=\beta\) | \(\lambda=2\) |
+| z,y,w | \(\sigma-\alpha=\beta-\lambda\alpha\), \(-\alpha-\sigma=\beta-\lambda(\alpha+\sigma)\) | \(\lambda=2\) |
+| y,w,z | \(\beta-\sigma=\alpha-\lambda\sigma\), \(\beta=\alpha+\lambda\sigma\) | \(\lambda=1/2\) |
+| w,y,z | \(\beta-\alpha=\sigma-\lambda\alpha\), \(\beta-\alpha-\sigma/\lambda=-\lambda\alpha-\sigma\) | \(\lambda=1/2\) |
+| z,w,y | \(\sigma-\beta=\alpha-\lambda\beta\), \(-\beta=\alpha+\lambda\sigma-\lambda\beta\) | \(\lambda=-1\) |
+| w,z,y | \(\alpha-\beta=\sigma-\lambda\beta\), \(\alpha+\sigma/\lambda-\beta=-\lambda\beta\) | \(\lambda=-1\) |
+
+(Coordinates: row y,z,w: \(m_0=y_0z_\alpha\), \(m_2=y_\sigma z_\alpha\), \(m_1=y_0w_\beta\),
+\(G_1=[w_\beta y_\sigma z_\alpha]\), \(r_1=[z_{\alpha+\sigma}y_0w_\beta]\); the others analogously,
+with \(c=\sigma\) for \(s\in\{y,z\}\) and \(c=\sigma/\lambda\) for \(s=w\).) For \(|P|=1\) the
+grounded set is \(\ell(m_0)\cup\ell(m_1)\) plus non-\(yzw\) classes: at most 2 rows.
+
+**Theorem (R054).** For \(\lambda\notin\{0,1\}\) a single orbit product with \(P'\) a
+cross monomial and \(P\) a sum of at most two cross monomials covers at most
+3 rows, and at most 2 unless \(\lambda\in\{2,1/2,-1\}\) (the harmonic values of
+section 26), where 3 is attained (row y,z,w at \(\lambda=2\): \(P'=y_0z_0\),
+\(P=y_1z_0+y_0w_1\), rows \(0,1,-1\)). In particular for \(\lambda=3\) and every prime
+\(p\ge7\) the bound is 2 (for \(p=5\), \(3\equiv1/2\)). This proves the \(s\le2\) part of
+R053 for all primes and explains it: the third row needs harmonicity.
+
+Check of the dichotomy (`r400_results.txt`): at \(p=11\), \(\lambda=6\ (=1/2)\) and
+\(\lambda=10\ (=-1)\) give 40 three-row products, \(\lambda=4,5,7\) give none; \(\lambda=2\) gives
+\(4(p-1)\) three-row products at \(p=11,13,17,19\), \(\lambda=3\) gives \(36(p-1)\) two-row
+products at \(p=7,\dots,19\).

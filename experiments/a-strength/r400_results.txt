@@ -1,0 +1,14 @@
+p 13 lambda 3 configurations 7386 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 6954, 2: 432}
+p 17 lambda 3 configurations 12918 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 12342, 2: 576}
+p 19 lambda 3 configurations 16260 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 15612, 2: 648}
+p 13 lambda 2 configurations 7386 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 7002, 2: 336, 3: 48}
+p 17 lambda 2 configurations 12918 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 12406, 2: 448, 3: 64}
+p 19 lambda 2 configurations 16260 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 15684, 2: 504, 3: 72}
+p 11 lambda 6 configurations 5196 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 4876, 2: 280, 3: 40}
+p 11 lambda 10 configurations 5196 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 4876, 2: 280, 3: 40}
+p 11 lambda 4 configurations 5196 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 4836, 2: 360}
+p 11 lambda 5 configurations 5196 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 4836, 2: 360}
+p 11 lambda 7 configurations 5196 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 4836, 2: 360}
+p 7 lambda 3 configurations 1968 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 1752, 2: 216}
+p 11 lambda 3 configurations 5196 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 4836, 2: 360}
+p 11 lambda 2 configurations 5196 graph criterion disagrees with linear algebra in 0 | rows histogram {1: 4876, 2: 280, 3: 40}
