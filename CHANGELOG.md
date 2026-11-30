@@ -609,3 +609,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 387 — 2026-11-30
 
 - R054: proof for all primes that one orbit product with P' a monomial and |P| <= 2 covers at most 3 rows, at most 2 unless lambda in {2, 1/2, -1}; lambda = 3 bound 2 for all p >= 7. Graph criterion (r400.py) checked against linear algebra. Manuscript papers/upper_bounds_Qp.tex: R052 (Theorem 4), R054 (Theorem 5), table to p = 67.
+
+## Round 388 — 2026-11-30
+
+- R055: single product with |P| = 3: share1+pair case proved for all lambda, p (at most 2 rows); share3 at most 2 rows for lambda = 3 up to p = 23 (r402.py); heredity conjecture checked at p = 11, 13 (r403.py).

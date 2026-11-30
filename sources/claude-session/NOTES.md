@@ -4581,3 +4581,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nv (round 386) r398/r399 complete enumeration single product P'=m0, |P|<=3: lambda3 max 2 (p<=31 / p<=19), lambda2 max 3; count of 2-row products lambda3 |P|=2 = 36(p-1). R053. p=71 lambda3 r373 unfinished.
 
 ## 6nw (round 387) r400 graph criterion = LA (0 disagreements). R054 proof: same type -> 1 row; different types -> rows in {r0,r1,r2}; 3rd row iff type(m0)=type(m2), m2 shares a0 with m0, two diagonal conditions -> lambda in {2,1/2,-1}. Manuscript 4 pages with R052, R054, table p<=67.
+
+## 6nx (round 388) share1+pair -> extra monomials are g^{+-e} m0, <= 2 rows (proof). share3 p=23: lambda3 max 2 (1056 = 48(p-1)), lambda2 max 3 (88 = 4(p-1)). Heredity: all multi-row share3 products dominated by a <= 2 sub-product (p=11 lambda 2..10, p=13 lambda2). R055.

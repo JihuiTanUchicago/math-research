@@ -1574,3 +1574,44 @@ Check of the dichotomy (`r400_results.txt`): at \(p=11\), \(\lambda=6\ (=1/2)\) 
 \(\lambda=10\ (=-1)\) give 40 three-row products, \(\lambda=4,5,7\) give none; \(\lambda=2\) gives
 \(4(p-1)\) three-row products at \(p=11,13,17,19\), \(\lambda=3\) gives \(36(p-1)\) two-row
 products at \(p=7,\dots,19\).
+
+## 42. Single product with |P| = 3 (round 388, R055)
+
+Notation of section 41; \(P=m_1+m_2+m_3\), \(P'=m_0\). By section 40 the trace
+condition leaves two kinds: (share1+pair) \(m_1\) shares a variable with \(m_0\),
+\(m_2,m_3\) do not and \([m_2m_0]=[m_3m_0]\); (share3) all three share a variable with
+\(m_0\).
+
+**Support lemma (section 15).** A row \(r\) can be covered only if
+\(r\in\ell(m)\) for some \(m\in\{m_0,\dots,m_3\}\): otherwise no generator
+\(\operatorname{Tr}(tm_0)\), \(\operatorname{Tr}(tP)\) has \(r\) in its support. So covered rows
+\(\subseteq\{d(m_0),\dots,d(m_3)\}\).
+
+**Lemma (share1+pair).** If \(m_2,m_3\) share no variable with \(m_0\) and
+\(m_2m_0=g^e(m_3m_0)\) with \(m_2\ne m_3\), then \(m_2=g^em_0\), \(m_3=g^{-e}m_0\).
+*Proof.* If the type of \(m_2\) differs from that of \(m_0\), one group of
+\(m_0\)'s type occurs once in the quartic \(m_2m_0\), and \(g^e\) must fix that variable,
+so \(e=0\) and \(m_2=m_3\). So all three have the same type; comparing the two
+variables of each group, \(e\ne0\) forces \(m_0=g^em_3\) and \(m_2=g^em_0\).
+Hence \(\ell(m_2)=\ell(m_3)=\ell(m_0)\) and, by the support lemma, **at most 2 rows**
+(\(d(m_0)\), \(d(m_1)\)), for every \(\lambda\) and every \(p\). (Data: \(m_0=y_0w_0\),
+\(P=y_0w_1+y_1w_3+y_{10}w_8\) at \(p=11\), \(\lambda=3\).)
+
+**share3, computational.** `r402.py` (share3 only):
+\(\lambda=3\): max 2 rows at \(p=13\) (576 two-row products) and \(p=23\) (1056 \(=48(p-1)\)
+two-row products, 704 880 configurations, 693 s); \(\lambda=2\), \(p=23\): max 3
+(88 \(=4(p-1)\) three-row products), as at smaller \(p\) (R053, \(p\le19\)).
+
+**Heredity (computational).** `r403.py`, `r403b.py`: every share3 product
+covering at least 2 rows has a sub-product of at most 2 of its monomials whose
+covered rows contain all of them (\(p=11\), \(\lambda=2,3,4,5,6,7,10\): 440 or 480
+products, all hereditary; three-row products at \(p=11\), \(\lambda=2,6,10\) and
+\(p=13\), \(\lambda=2\): all contain an R054 three-row pair). Multi-row patterns by
+types are listed in `r401_p11_l*.txt`.
+
+**R055.** (a) Proved for all \(\lambda,p\): a share1+pair product covers at most 2
+rows. (b) Computational: share3 products cover at most 2 rows for \(\lambda=3\),
+\(7\le p\le23\) (R053 to \(p=19\), r402 at \(p=23\)). (c) Conjecture (heredity):
+the rows of a share3 product are covered by a sub-product of at most two of its
+monomials; with R054 this would give \(|P|\le3\): at most 3 rows, at most 2
+unless \(\lambda\in\{2,1/2,-1\}\), for all primes.

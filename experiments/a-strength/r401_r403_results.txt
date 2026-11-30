@@ -1,0 +1,5 @@
+p 23 lambda 3 share3 configurations 704880 rows histogram {1: 703824, 2: 1056} | 693s
+p 23 lambda 2 share3 configurations 704880 rows histogram {1: 703912, 2: 880, 3: 88} | 675s
+r402 p=13 lambda=3: share3 configurations 117600 rows histogram {1: 117024, 2: 576}
+r403 p=11 lambda 2/6/10: share3 products with >= 3 rows 40 each, all 40 have a 2-monomial sub-product with the same rows; p=13 lambda 2: 48 of 48.
+r403b p=11 lambda 3,4,5,7: share3 products with >= 2 rows 480 each, all covered by a sub-product of <= 2 monomials; lambda 2: 440 of 440.

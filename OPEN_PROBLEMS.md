@@ -170,7 +170,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 
 For the translation \(g\) fixing the \(x\)-group and products \(A_iB_i\) with factors linear in \(x\) plus pure: do \(k\) products per orbit cover at most \(3k\) rows of \(Q_p^{(\lambda)}\)? Proved: rows \(\le\) number of cross-type pure monomials. Evidence: exhaustive single products at p = 5, exhaustive four-monomial spokes at p = 11 (proofs/R034_GENERALIZATION_CLAUDE_01.md sections 4, 15). Also open: tiles for infinitely many N (R044).
 
-Update (round 387): one product with P' a monomial and |P| <= 2 is settled for all primes (R054: <= 3 rows, <= 2 unless lambda harmonic). Next case: |P| = 3 and general P'.
+Update (round 387): one product with P' a monomial and |P| <= 2 is settled for all primes (R054: <= 3 rows, <= 2 unless lambda harmonic). Next case: |P| = 3 and general P'. Update (round 388): |P| = 3 share1+pair case proved (R055a); share3 open for general p, reduced to the heredity conjecture (rows of a share3 product are covered by a sub-product of <= 2 monomials; verified p = 11, 13).
 
 ## Unrestricted nonharmonic two-row strength
 
