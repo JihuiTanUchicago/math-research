@@ -183,3 +183,10 @@
   \(A_i=0\) case of R006) with a complete second-party proof
   ([proofs/ADDITIVITY_HIGH_RANK.md](proofs/ADDITIVITY_HIGH_RANK.md)).
   Dependency graph and R006 row updated.
+
+## Round 322 — 2026-11-30
+
+- Registered R029: reconstruction of the probe gadget R006 with explicit
+  definitions and a complete proof
+  ([proofs/PROBE_GADGET.md](proofs/PROBE_GADGET.md)); quadratic threshold.
+  R006 row, dependency graph and audit record updated.

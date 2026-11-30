@@ -275,3 +275,17 @@ unconditionally for threshold \(32t^2\), and for \(8t\,q(4t)\) assuming
 The general R006 (mixed terms, residual objects, radical) cannot be audited
 from the archive: the registry itself notes that its definitions require
 the original proof.
+
+## R006, round 322 (reconstruction)
+
+The general probe-gadget statement was reconstructed with explicit
+definitions (\(Q_{\rm res}=Q_X+\sum A_{2j-1}A_{2j}\), \(U_{\rm rad}\) the
+span of the unpaired \(A_i\), strength modulo \(U_{\rm rad}\)) and proved
+completely as R029
+([proofs/PROBE_GADGET.md](proofs/PROBE_GADGET.md)), using R001 only.
+Differences from the registry row R006: the threshold proved is
+\(8(t+s+r)^2\) instead of the reported \(O(t^{3/2})\) expression, and
+\(r\) is replaced by \(r_0=\dim U_{\rm rad}\) when the unpaired \(A_i\) are
+dependent. Whether the definitions coincide with those of the original
+source cannot be checked. The reported probe family of constant rank was
+not examined.

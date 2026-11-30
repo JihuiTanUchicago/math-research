@@ -4350,3 +4350,11 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - T = H' + H_X + H_P in ker mu, rank <= 4t; (U_X + S) cap B = 0 because sigma = b + u has rank(b) + rank(u) > R; so
   H' = H_1 + H_P with independent supports, rank H' = rank H_1 + 2s and mu(H_1) = Q_X: sigma(Q_X) <= t' - s.
 - Thresholds: 32 t^2 unconditional; 8 t q(4t) under (T). General R006 not addressed (definitions missing).
+
+## 6lj (round 322) R029: probe gadget (R006) reconstructed and proved, threshold 8 (t + s + r)^2, using R001 only
+- Identity: Q-hat = Q_res + sum m_{2j-1} m_{2j} + sum_{i>2s} A_i B_i with m_{2j-1} = A_{2j} + B_{2j-1}, m_{2j} = A_{2j-1} + B_{2j}.
+- T = H' + H_0 has mu(T) = Q_res in Lambda^4 X, so p(T(x ^ y)) = p(error) has rank <= 2 rho; p of any element of Supp T has rank
+  <= 2 rho^2: key step replacing Lemma K (no auxiliary lift needed, so the threshold depends on t only).
+- (U_rad + S) cap M = 0; block form H' = W_0 + sum a_l ^ (m'_l + d_l) + sum m ^ m; rank = rank W_0 + 2 r_0 + 2s;
+  projecting to X: sigma_mod(Q_res) <= t' - s - r_0.
+- Earlier attempt via probe duals had uncontrolled Gram errors; the direct-sum argument avoids them.
