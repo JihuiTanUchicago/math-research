@@ -170,3 +170,9 @@
 - Adversarial re-read of the R008 chain
   ([proofs/FPT_REFEREE_NOTES.md](proofs/FPT_REFEREE_NOTES.md)): no gap,
   three clarifications.
+
+## Round 320 — 2026-11-30
+
+- Added [papers/fpt_theorem.tex](papers/fpt_theorem.tex): self-contained
+  manuscript of the R008 proof (six pages, compiles with pdflatex), with
+  the three clarifications of the referee notes built in. No status change.

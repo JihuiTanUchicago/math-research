@@ -1,0 +1,449 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\W}{\Lambda}
+\title{A fixed-parameter algorithm for exterior strength of quartic forms over $\F_2$}
+\author{} % deliberately empty: see Section 8, provenance and review status
+\date{Draft of 2026-11-30. Not peer reviewed.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $V=\F_2^n$. The strength $\sigma(Q)$ of $Q\in\W^4V$ is the least number
+of products $A_iB_i$ with $A_i,B_i\in\W^2V$ whose sum is $Q$. We give a
+self-contained proof that $\sigma(Q)\le t$ can be decided deterministically
+in time $2^{O(t^4)}\operatorname{poly}(n)$, with reconstruction of a
+decomposition. This draft consolidates notes from a research archive; its
+review status is described in Section~\ref{sec:remarks}.
+\end{abstract}
+
+\section{Setting and notation}\label{sec:setting}
+
+Throughout, the field is $\F_2$. Let $z_1,\dots,z_n$ be a basis of $V$ and
+$e_1,\dots,e_n$ the dual basis of $V^*$. Over $\F_2$ the exterior algebra
+$\W V$ is commutative and equals $\F_2[z_1,\dots,z_n]/(z_i^2)$. For
+$S\subseteq\{1,\dots,n\}$ put $m_S=\prod_{i\in S}z_i$; these monomials form
+a basis, $m_Sm_T=m_{S\cup T}$ if $S\cap T=\emptyset$ and $m_Sm_T=0$
+otherwise. In particular $v^2=0$ for $v\in V$, and $P^2=0$ for every $P$
+without constant term. A linear map $g\colon V\to V'$ induces an algebra map
+$\W g\colon\W V\to\W V'$; we write $\W^kg$ for its degree-$k$ part.
+
+We write $E=\W^2V$. For $x\in V^*$ the \emph{contraction}
+$\iota_x\colon\W V\to\W V$ is the linear map with
+$\iota_x(m_S)=\sum_{i\in S}x(z_i)\,m_{S\setminus\{i\}}$. For $C\in E$ and
+$x,y\in V^*$ the scalar $\iota_y\iota_xC$ is denoted $C(x,y)$. The
+\emph{support} of $C\in E$ is $S(C)=\{\iota_xC:x\in V^*\}\subseteq V$; it is
+the smallest subspace $S$ with $C\in\W^2S$, and $\rk C:=\dim S(C)$ (in a
+normal form $C=\sum_{i\le r}x_iy_i$ with $x_i,y_i$ independent, the support
+is spanned by the $x_i,y_i$). Rank is subadditive, and $\rk(ll')\le2$ for
+$l,l'\in V$. The \emph{distance} of $C,C'\in E$ is $\rk(C+C')$.
+
+Since $A^2=0$ for $A\in E$, multiplication induces a linear map
+$\mu\colon\W^2E\to\W^4V$, $\mu(A\wedge B)=AB$, on the space $\W^2E$ of
+alternating tensors over $E$. An element $H\in\W^2E$ defines a contraction
+$E^*\to E$, $(A\wedge B)(\varphi)=\varphi(A)B+\varphi(B)A$; its image is the
+support of $H$ and its dimension the rank of $H$, an even number. Every $H$
+of rank $2r$ can be written $\sum_{i\le r}A_i\wedge B_i$ (normal form of
+alternating tensors), so
+\[
+\sigma(Q)=\tfrac12\min\{\rk H:\ H\in\W^2E,\ \mu(H)=Q\}.
+\]
+A decomposition $Q=\sum_{i\le t}A_iB_i$ has the \emph{lift}
+$H=\sum_iA_i\wedge B_i$. We identify $\W^2V^*$ with $E^*$ through
+$\langle x\wedge y,C\rangle=C(x,y)$; the elements
+$\varphi_{ab}=e_a\wedge e_b$, $a<b$, form the basis dual to the monomials
+$z_az_b$.
+
+\begin{theorem}\label{thm:main}
+There is a deterministic algorithm that, given $Q\in\W^4\F_2^n$ in
+coordinates and an integer $t\ge0$, decides whether $\sigma(Q)\le t$ and, if
+so, outputs $A_i,B_i\in\W^2V$ with $Q=\sum_{i\le t}A_iB_i$. Its running time
+is $2^{O(t^4)}\operatorname{poly}(n)$.
+\end{theorem}
+
+\section{The contraction lemma}\label{sec:contraction}
+
+\begin{lemma}[Leibniz]\label{lem:leibniz}
+$\iota_x(PQ)=\iota_x(P)\,Q+P\,\iota_x(Q)$ for all $P,Q\in\W V$.
+\end{lemma}
+\begin{proof}
+By bilinearity take $P=m_S$, $Q=m_T$. If $S\cap T=\emptyset$ both sides
+equal $\sum_{i\in S\cup T}x(z_i)m_{(S\cup T)\setminus i}$. If
+$S\cap T=\{k\}$ the left side is $0$; on the right the only nonzero terms
+are $x(z_k)m_{S\setminus k}m_T$ and $x(z_k)m_Sm_{T\setminus k}$, which are
+equal and cancel. If $|S\cap T|\ge2$ every term vanishes.
+\end{proof}
+
+\begin{lemma}[Contraction lemma]\label{lem:contraction}
+Let $Q=\sum_{i=1}^tA_iB_i$ with $A_i,B_i\in E$, with lift $H$, and let
+$x,y\in V^*$. Then
+\[
+\iota_y\iota_xQ=H(x\wedge y)+\mathcal E,\qquad
+\mathcal E=\sum_i\bigl(\iota_xA_i\,\iota_yB_i+\iota_yA_i\,\iota_xB_i\bigr),
+\qquad\rk\mathcal E\le4t .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:leibniz} twice,
+$\iota_y\iota_x(AB)=A(x,y)B+B(x,y)A+\iota_xA\,\iota_yB+\iota_yA\,\iota_xB$,
+and $H(x\wedge y)=\sum_i(A_i(x,y)B_i+B_i(x,y)A_i)$. $\mathcal E$ is a sum of
+$2t$ products of two elements of $V$.
+\end{proof}
+
+\section{Clustering and skeleton}\label{sec:cluster}
+
+For a pair $p=(a,b)$, $a<b$, let $c_p=\iota_{e_b}\iota_{e_a}Q\in E$; these
+$\binom n2$ elements are computed from the coordinates of $Q$.
+
+\emph{Greedy centers.} Process the pairs in a fixed order and keep $c_p$ as
+a \emph{center} iff its distance to every center kept so far exceeds $8t$.
+
+\begin{proposition}\label{prop:cluster}
+Let $Q=\sum_{i\le t}A_iB_i$ with lift $H$, support $U$ of $H$, and
+$m=\dim U\le2t$.
+\begin{enumerate}
+\item There are at most $2^{2t}$ centers.
+\item There is a basis $u_1,\dots,u_m$ of $U$ and centers $G_1,\dots,G_m$
+(not necessarily distinct) with $\rk(u_j+G_j)\le12t$.
+\item $H=\sum_{j<k}M_{jk}\,u_j\wedge u_k$ for an alternating $m\times m$
+matrix $M$ over $\F_2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:contraction}, $c_p=L_p+\mathcal E_p$ with
+$L_p=H(\varphi_p)\in U$ and $\rk\mathcal E_p\le4t$. If $L_p=L_q$ then
+$c_p+c_q=\mathcal E_p+\mathcal E_q$ has rank at most $8t$, so two centers
+never share their $L$-value; there are at most $|U|\le2^{2t}$ of them.
+Every $c_p$ is within distance $8t$ of a center by construction. Since the
+$\varphi_p$ span $E^*$, the $L_p$ span $U$; choose pairs $p_j$ with
+$u_j:=L_{p_j}$ a basis and centers $G_j$ within $8t$ of $c_{p_j}$. Then
+$u_j+G_j=\mathcal E_{p_j}+(c_{p_j}+G_j)$ has rank at most $12t$. Item 3
+holds because $H\in\W^2U$.
+\end{proof}
+
+\begin{definition}\label{def:legal}
+A \emph{skeleton} is a triple $(m,(G_j)_{j\le m},M)$ with $0\le m\le2t$,
+centers $G_j$ and an alternating $m\times m$ matrix $M$. A \emph{legal
+solution} of a skeleton is a tuple $(E_1,\dots,E_m)\in E^m$ with
+$\rk E_j\le12t$ and
+\begin{equation}\label{eq:residual}
+\sum_{j<k}M_{jk}F_jF_k=Q,\qquad F_j:=G_j+E_j .
+\end{equation}
+Its \emph{total error rank} is $\sum_j\rk E_j\le24t^2$.
+\end{definition}
+
+There are at most $(2t+1)\cdot(2^{2t})^{2t}\cdot2^{t(2t-1)}=2^{O(t^2)}$
+skeletons. For $m=0$ equation \eqref{eq:residual} reads $Q=0$.
+
+\begin{corollary}\label{cor:skeleton}
+$\sigma(Q)\le t$ iff the number of centers is at most $2^{2t}$ and some
+skeleton has a legal solution.
+\end{corollary}
+\begin{proof}
+If $\sigma(Q)\le t$, Proposition~\ref{prop:cluster} gives a skeleton with the
+legal solution $E_j=u_j+G_j$, since
+$\mu(\sum_{j<k}M_{jk}u_j\wedge u_k)=Q$. Conversely \eqref{eq:residual} says
+$Q=\mu(\sum_{j<k}M_{jk}F_j\wedge F_k)$, a tensor of rank at most $m\le2t$.
+\end{proof}
+
+\section{Gauge normalization}\label{sec:gauge}
+
+Fix a skeleton and a legal solution $(E_j)$; let $S_j=S(E_j)$. For
+$\ell=(\ell_1,\dots,\ell_m)$ with $\ell_j\in V^*$ define
+\[
+J(\ell)=\sum_{i,j}M_{ij}\,F_i\cdot\iota_{\ell_j}E_j\in\W^3V .
+\]
+Since $E_j\in\W^2S_j$, $\iota_{\ell_j}E_j$ depends only on
+$\ell_j|_{S_j}$; thus $J$ is a linear map on the external direct sum
+$\bigoplus_jS_j^*$, a space of dimension $\sum_j\rk E_j$.
+
+\begin{lemma}\label{lem:G1}
+For $y\in V$, $\ell\in V^*$ and $g=\id+y\otimes\ell$ (that is,
+$g(v)=v+\ell(v)y$): $\W^2g(C)=C+y\cdot\iota_\ell C$ for all $C\in E$.
+\end{lemma}
+\begin{proof}
+For $C=vw$: $g(v)g(w)=vw+y(\ell(w)v+\ell(v)w)+\ell(v)\ell(w)y^2$, with
+$y^2=0$ and $\iota_\ell(vw)=\ell(v)w+\ell(w)v$.
+\end{proof}
+
+\begin{lemma}\label{lem:G2}
+For linear $g\colon V\to V$ and $C\in E$, $\rk\W^2g(C)\le\rk C$, with strict
+inequality if $g$ kills a nonzero vector of $S(C)$.
+\end{lemma}
+\begin{proof}
+$\W^2g(C)\in\W^2g(S(C))$, so its support lies in $g(S(C))$.
+\end{proof}
+
+\begin{lemma}\label{lem:G3}
+Let $(E_j)$ satisfy \eqref{eq:residual}, $y\in V$ and
+$E'_j=E_j+y\cdot\iota_{\ell_j}E_j$, $F'_j=G_j+E'_j$. Then
+$\sum_{j<k}M_{jk}F'_jF'_k=Q+y\cdot J(\ell)$.
+\end{lemma}
+\begin{proof}
+With $a_j=\iota_{\ell_j}E_j\in V$,
+$F'_jF'_k=F_jF_k+y(a_jF_k+F_ja_k)+y^2a_ja_k$ and $y^2=0$. As $M$ is
+symmetric with zero diagonal,
+$\sum_{j<k}M_{jk}(a_jF_k+F_ja_k)=\sum_{i\ne j}M_{ij}F_ia_j=J(\ell)$.
+\end{proof}
+
+\begin{proposition}[Gauge normalization]\label{prop:gauge}
+If $(E_j)$ is a legal solution of minimal total error rank, then $J$ is
+injective on $\bigoplus_jS_j^*$. In particular
+$\dim\im J=\sum_j\rk E_j\le24t^2$.
+\end{proposition}
+\begin{proof}
+Suppose $J(\ell)=0$ and $\ell_a$ does not vanish on $S_a$. Choose
+$y\in S_a$ with $\ell_a(y)=1$. By Lemma~\ref{lem:G1},
+$E'_j=\W^2g_j(E_j)$ with $g_j=\id+y\otimes\ell_j$; by Lemma~\ref{lem:G3}
+the tuple $(E'_j)$ satisfies \eqref{eq:residual}; by Lemma~\ref{lem:G2}
+$\rk E'_j\le\rk E_j\le12t$, so it is legal. Moreover
+$g_a(y)=y+y=0$ with $0\ne y\in S_a$, so $\rk E'_a<\rk E_a$, contradicting
+minimality.
+\end{proof}
+
+\section{Universal projection}\label{sec:projection}
+
+\begin{definition}
+Let $W_1\subseteq V$ and $W_3\subseteq\W^3V$ be subspaces. A linear map
+$\pi\colon V\to V'$ is \emph{good} for $(W_1,W_3)$ if $\pi$ is injective on
+$W_1$ and $\W^3\pi$ is injective on $W_3$.
+\end{definition}
+
+\begin{proposition}\label{prop:proj}
+For all $n$ and $D\ge0$ there is an explicitly computable family
+$\mathcal P_{n,D}$ of linear maps $\F_2^n\to\F_2^{d}$ with
+$d\le\max(n,256(D+1))$ and $d\le256(D+1)$ whenever $n>256(D+1)$, of size
+$|\mathcal P_{n,D}|=2^{O(D)}n^{O(1)}$, such that for every pair $(W_1,W_3)$
+with $\dim W_1+\dim W_3\le D$ some member is good.
+\end{proposition}
+
+We first describe one round. Index the basis of $V=\F_2^n$ as
+$\epsilon_0,\dots,\epsilon_{n-1}$. Let $K=\F_{2^h}$ with
+$h=\lceil\log_2(12\max(1,n)2^D)\rceil$. For $v=\sum_iv_i\epsilon_i$ let
+$p_v(z)=\sum_iv_iz^i\in K[z]$ and, for $a=(a_1,a_2,a_3)\in K^3$,
+\[
+\pi_a(v)=\bigl(p_v(a_1),p_v(a_2),p_v(a_3)\bigr)\in K^3\cong\F_2^{3h},
+\]
+an $\F_2$-linear map.
+
+\begin{lemma}\label{lem:PT}
+For $T=\sum_{i<j<k}T_{ijk}\,\epsilon_i\epsilon_j\epsilon_k\in\W^3V$ put
+$P_T(z_1,z_2,z_3)=\sum_{i<j<k}T_{ijk}\det\bigl(z_r^{c}\bigr)_{r=1,2,3;\,c=i,j,k}$.
+If $T\ne0$ then $P_T\ne0$, and $\deg P_T\le3(n-1)$.
+\end{lemma}
+\begin{proof}
+The determinant for $(i,j,k)$ is the sum of the six monomials
+$z_1^{\sigma(i)}z_2^{\sigma(j)}z_3^{\sigma(k)}$, $\sigma$ a permutation of
+$\{i,j,k\}$; they are pairwise distinct because $i,j,k$ are. Monomials
+coming from different triples have different multisets of exponents. Hence
+no cancellation occurs.
+\end{proof}
+
+\begin{lemma}\label{lem:theta}
+Let $\theta\colon\W^3_{\F_2}(K^3)\to\W^3_K(K^3)$ be the $\F_2$-linear map
+induced by $(u,v,w)\mapsto u\wedge_Kv\wedge_Kw$. Then
+$\theta(\W^3\pi_a(T))=P_T(a)\,\eta$ for a fixed generator $\eta$ of
+$\W^3_K(K^3)$. Hence $P_T(a)\ne0$ implies $\W^3\pi_a(T)\ne0$.
+\end{lemma}
+\begin{proof}
+The map $(u,v,w)\mapsto u\wedge_Kv\wedge_Kw$ is $\F_2$-trilinear and
+vanishes when two arguments coincide, so $\theta$ is well defined. For
+$T=\epsilon_i\epsilon_j\epsilon_k$,
+$\theta(\W^3\pi_a(T))=\pi_a(\epsilon_i)\wedge_K\pi_a(\epsilon_j)\wedge_K\pi_a(\epsilon_k)
+=\det(a_r^c)\,\eta$. Extend linearly.
+\end{proof}
+
+\begin{lemma}[One round]\label{lem:round}
+If $\dim W_1+\dim W_3\le D$, then $\pi_a$ is good for $(W_1,W_3)$ for at
+least two thirds of the $a\in K^3$.
+\end{lemma}
+\begin{proof}
+Let $a$ be uniform in $K^3$. For $0\ne v\in W_1$, $p_v$ is a nonzero
+polynomial of degree at most $n-1$, so
+$\Pr[\pi_a(v)=0]\le\Pr[p_v(a_1)=0]\le n/|K|$. For $0\ne T\in W_3$, by
+Lemmas~\ref{lem:PT}, \ref{lem:theta} and the Schwartz--Zippel lemma,
+$\Pr[\W^3\pi_a(T)=0]\le3n/|K|$. The union bound over the nonzero elements
+gives failure probability at most
+$(2^{\dim W_1}n+2^{\dim W_3}3n)/|K|\le4n2^D/|K|\le1/3$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:proj}]
+Put $n_0=n$ and $n_{j+1}=3\lceil\log_2(12\max(1,n_j)2^D)\rceil$, and stop at
+the first $J$ with $n_J\le256(D+1)$ (possibly $J=0$, with the identity as
+the only map). The family consists of all compositions
+$\pi^{(J)}\circ\dots\circ\pi^{(1)}$ with $\pi^{(j)}$ ranging over the maps
+$\pi_a$ of the round with ambient dimension $n_{j-1}$.
+
+\emph{Halving.} $n_{j+1}\le3D+3\log_2n_j+14$. If $n_j>256(D+1)$ then
+$3D<n_j/4$ and $3\log_2n_j+14\le n_j/4$ (valid for $n_j\ge256$), hence
+$n_{j+1}\le n_j/2$. So the process stops and $n_J\le256(D+1)$.
+
+\emph{Goodness.} If $\pi^{(1)}$ is good for $(W_1,W_3)$, the images
+$\pi^{(1)}(W_1)$ and $\W^3\pi^{(1)}(W_3)$ have the same dimensions, so
+Lemma~\ref{lem:round} applies in the next round with the same $D$; and
+$\W^3(\pi'\pi)=\W^3\pi'\,\W^3\pi$. By induction some composition is good.
+
+\emph{Size.} Round $j$ contributes $|K|^3=2^{n_{j}}$ maps (with $n_j$ the
+new dimension), so the family has at most $2^{\sum_{j\ge1}n_j}$ members,
+and $\sum_{j\ge1}n_j\le2n_1=O(D+\log n)$ by halving. The fields are
+obtained by searching an irreducible polynomial of degree $h$ over $\F_2$,
+within the same bound.
+\end{proof}
+
+\section{Graph lifts and extension equations}\label{sec:extension}
+
+Fix a skeleton, a legal solution $(E_j)$ of minimal total error rank with
+supports $S_j$ and gauge map $J$, and a map $\pi\colon V\to V'$ that is good
+for $(\sum_jS_j,\ \im J)$. Let $X$ be the image of $\pi$ and $O=\ker\pi$.
+Choose a basis $x_1,\dots,x_d,o_1,\dots,o_{n-d}$ of $V$ with $o_k$ a basis of
+$O$ and $\pi(x_i)$ a basis of $X$; identify $X$ with $\langle x_i\rangle$, so
+that $\pi$ is the projection of $V=X\oplus O$ onto $X$. Then
+$\W V=\W X\otimes\W O$ is bigraded by (degree in the $x_i$, degree in the
+$o_k$), and $\W\pi$ keeps the part of $O$-degree $0$.
+
+\begin{lemma}[Graph lift]\label{lem:X1}
+Let $T_j=\pi(S_j)$ and $e_j=\W^2\pi(E_j)\in\W^2X$. Then
+$\rk e_j=\rk E_j$, $S(e_j)=T_j$, and there is a unique linear
+$L_j\colon T_j\to O$ with $S_j=\{u+L_j(u):u\in T_j\}$ and
+$E_j=\W^2(\id+L_j)(e_j)$. Writing $L_j=\sum_ko_k\otimes\ell_j^k$ with
+$\ell_j^k\in T_j^*$,
+\begin{equation}\label{eq:lift}
+E_j=e_j+\sum_ko_k\cdot\iota_{\ell_j^k}e_j+(\text{terms of bidegree }(0,2)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\pi$ is injective on $S_j$, so $S_j\cap O=0$ and $S_j$ is the graph of a
+unique $L_j$ over $T_j$; $\pi\colon S_j\to T_j$ is an isomorphism carrying
+$E_j$ to $e_j$. As $(\id+L_j)\circ\pi$ is the identity on $S_j$,
+$\W^2(\id+L_j)\W^2\pi$ is the identity on $\W^2S_j\ni E_j$. Expanding
+$(u+\sum_k\ell^k(u)o_k)(v+\sum_k\ell^k(v)o_k)$ as in Lemma~\ref{lem:G1} gives
+\eqref{eq:lift}.
+\end{proof}
+
+Decompose the centers by bidegree, $G_i=G_i^X+\sum_ko_k\,g_i^k+G_i^O$ with
+$G_i^X\in\W^2X$, $g_i^k\in X$, $G_i^O\in\W^2O$, put $F_i^X=G_i^X+e_i$, and
+write the bidegree-$(3,1)$ part of $Q$ as $\sum_ko_kQ_k$ with
+$Q_k\in\W^3X$. For $\ell=(\ell_j)$, $\ell_j\in T_j^*$, let
+\[
+J_X(\ell)=\sum_{i,j}M_{ij}\,F_i^X\cdot\iota_{\ell_j}e_j\in\W^3X .
+\]
+
+\begin{lemma}[Extension equations]\label{lem:X2}
+For every $k$: $J_X(\ell^k)=b_k$ with
+$b_k:=Q_k+\sum_{i,j}M_{ij}F_i^X\,g_j^k$. Moreover
+$\sum_{i<j}M_{ij}F_i^XF_j^X$ is the bidegree-$(4,0)$ part of $Q$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:lift} the bidegree-$(1,1)$ part of $F_j$ is
+$\sum_ko_k(g_j^k+\iota_{\ell_j^k}e_j)$ and its $(2,0)$ part is $F_j^X$. A
+product of two elements of $\W^2V$ has bidegree $(3,1)$ only from
+$(2,0)\times(1,1)$. So the $(3,1)$ part of \eqref{eq:residual} is
+$\sum_{i\ne j}M_{ij}F_i^X\sum_ko_k(g_j^k+\iota_{\ell_j^k}e_j)=\sum_ko_kQ_k$;
+compare coefficients of $o_k$. The last claim is the $(4,0)$ part.
+\end{proof}
+
+\begin{lemma}\label{lem:X3}
+$J_X=\W^3\pi\circ J\circ\Phi$, where
+$\Phi\colon\bigoplus_jT_j^*\to\bigoplus_jS_j^*$,
+$\Phi(\ell)_j=\ell_j\circ\pi|_{S_j}$, is an isomorphism. Consequently $J_X$
+is injective on $\bigoplus_jT_j^*$.
+\end{lemma}
+\begin{proof}
+For $C\in E$ and $l\in X^*$, $\pi(\iota_{l\circ\pi}C)=\iota_l(\W^2\pi\,C)$
+(check on $C=vw$). Since $\W\pi$ is an algebra map and
+$\W^2\pi(F_i)=F_i^X$,
+$\W^3\pi\bigl(F_i\cdot\iota_{\ell_j\circ\pi}E_j\bigr)=F_i^X\cdot\iota_{\ell_j}e_j$.
+$\Phi$ is an isomorphism because each $\pi|_{S_j}\colon S_j\to T_j$ is. $J$
+is injective by Proposition~\ref{prop:gauge} and $\W^3\pi$ is injective on
+$\im J$ by goodness.
+\end{proof}
+
+\section{The algorithm}\label{sec:algorithm}
+
+Input: $Q$ and $t$. Let $D=48t^2$.
+\begin{enumerate}
+\item Compute the greedy centers. If there are more than $2^{2t}$, reject.
+\item For every skeleton $(m,(G_j),M)$, every
+$\pi\in\mathcal P_{n,D}$ (with $X$, $O$ and a basis as in
+Section~\ref{sec:extension}), and every tuple $(e_1,\dots,e_m)$ of elements
+of $\W^2X$ of rank at most $12t$:
+\begin{enumerate}
+\item compute $J_X$ on $\bigoplus_jS(e_j)^*$ and the $b_k$; if $J_X$ is not
+injective or some $b_k\notin\im J_X$, continue with the next candidate;
+\item solve $J_X(\ell^k)=b_k$ for all $k$, put
+$L_j=\sum_ko_k\otimes\ell_j^k$ and $E_j=\W^2(\id+L_j)(e_j)$;
+\item if $\sum_{j<k}M_{jk}(G_j+E_j)(G_k+E_k)=Q$, accept and output the
+decomposition obtained from a symplectic normal form of
+$\sum_{j<k}M_{jk}F_j\wedge F_k$.
+\end{enumerate}
+\item Reject.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Soundness.} Acceptance happens only after verifying
+$Q=\mu(\sum_{j<k}M_{jk}F_j\wedge F_k)$, a tensor of rank at most $m\le2t$;
+its normal form gives at most $t$ products.
+
+\emph{Completeness.} Let $\sigma(Q)\le t$. By Corollary~\ref{cor:skeleton}
+step 1 does not reject and some skeleton has a legal solution; take one of
+minimal total error rank. Then $\dim\sum_jS_j\le24t^2$ and, by
+Proposition~\ref{prop:gauge}, $\dim\im J\le24t^2$, so by
+Proposition~\ref{prop:proj} some $\pi\in\mathcal P_{n,D}$ is good for
+$(\sum_jS_j,\im J)$. For this $\pi$ the tuple $e_j=\W^2\pi(E_j)$ is among
+the candidates (Lemma~\ref{lem:X1}), $J_X$ is injective
+(Lemma~\ref{lem:X3}), and the $\ell^k$ of Lemma~\ref{lem:X1} solve the
+systems (Lemma~\ref{lem:X2}); being unique, they are the ones computed, and
+step (b) rebuilds $(E_j)$, which passes (c).
+
+\emph{Running time.} Step 1 computes $\binom n2$ contractions and compares
+each with at most $2^{2t}$ centers. There are $2^{O(t^2)}$ skeletons and
+$2^{O(t^2)}n^{O(1)}$ projections; $d=\dim X=O(t^2)$ when $n>256(D+1)$, and
+$d\le n=O(t^2)$ otherwise. An element of $\W^2X$ of rank at most $12t$ is a
+sum of $6t$ products of two vectors of $X$, so there are at most
+$2^{12td}$ of them and at most $2^{24t^2d}=2^{O(t^4)}$ tuples. For each
+candidate the work is polynomial: at most $n$ linear systems in at most
+$24t^2$ unknowns, and one multiplication check.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\paragraph{Characteristic two.} It is used essentially in
+Lemma~\ref{lem:contraction} (no signs), in Lemma~\ref{lem:G3} (symmetry of
+$M$) and in Proposition~\ref{prop:gauge} ($g_a(y)=y+y=0$). An odd
+characteristic version would require sign bookkeeping and the map
+$\id-y\otimes\ell$; we have not examined it.
+
+\paragraph{Not claimed.} No implementation exists and the constants are not
+optimized; the parameters of the theorem are far beyond any instance that
+can be run. Nothing is claimed about the complexity of the problem when $t$
+is part of the input.
+
+\paragraph{Provenance and review status.} The argument was assembled and
+cross-checked by two AI assistants under the direction of the owner of the
+research archive in which it is kept. Sections~\ref{sec:contraction},
+\ref{sec:cluster} and \ref{sec:gauge} were written by one system and have
+not been read line by line by the other. The construction of
+Section~\ref{sec:projection} was proposed by the second system and checked
+by the first. Section~\ref{sec:extension} was derived by both systems
+separately, with matching results. Small-case
+numerical checks of the gauge identity (Lemma~\ref{lem:G3}), of
+Lemmas~\ref{lem:X2}--\ref{lem:X3} on planted instances and of
+Lemma~\ref{lem:theta} exist in the archive (scripts \texttt{r315.py},
+\texttt{r318a.py}, \texttt{r318b.py}). No independent human review has been
+carried out, and no check of novelty against the literature has been made.
+Readers should treat every statement as unverified until such a review
+exists.
+
+\end{document}

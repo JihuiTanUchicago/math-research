@@ -85,3 +85,12 @@ R022–R026 concern \(T_{C_5}\), small direct sums, and the bound
 \(s(T_{C_5}\oplus T_{C_5})\ge5\) ([proof](proofs/DIRECT_SUM_2C5.md)).
 Whether \(s\) is additive on disjoint variables is open. All entries are
 PENDING AUDIT.
+
+## Manuscript for external review (added 2026-11-30)
+
+[papers/fpt_theorem.tex](papers/fpt_theorem.tex) is a self-contained
+six-page proof of the fixed-parameter theorem (R008,
+\(2^{O(t^4)}\operatorname{poly}(n)\)) assembled from the notes listed in
+[proofs/FPT_SUMMARY.md](proofs/FPT_SUMMARY.md). It has no author line and
+states its review status. Build: `pdflatex fpt_theorem.tex` twice in
+`papers/`.

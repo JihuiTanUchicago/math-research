@@ -4338,3 +4338,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6lg (round 319) adversarial re-read of the R008 chain: nine points, no gap
 - Clarifications: allow the empty skeleton (Q = 0); step 5 works with either projection family (alternative gives 2^{O(t^4)});
   budget D = 48 t^2. Characteristic two is essential in R001 signs, G3 symmetry and the kill y -> 0 in G4.
+
+## 6lh (round 320) manuscript papers/fpt_theorem.tex written (6 pages, compiles): self-contained proof of R008 with 2^{O(t^4)} poly(n)
+- Sections: setting; contraction lemma; clustering and skeleton; gauge normalization; universal projection (three-point evaluation,
+  constant 256, budget 48 t^2); graph lifts and extension equations; algorithm with soundness, completeness, running time; remarks
+  with provenance and review status. No author line, no priority claim.
