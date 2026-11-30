@@ -323,3 +323,12 @@ changed.
 ## Explicit exterior lower-bound program: Phase A/B pilot
 
 LB01–LB04 are complete written arguments awaiting independent audit. Tests executed locally: S4 n=4..10; 16383 nonzero annihilator candidates each for XOR7 and AP7; verified upper witnesses for larger examples, with no lower-bound inference from failed sampling; XOR certificates n=4..32; 210 general color-rule identities. Raw experiment results and limitations are recorded in [EXPLICIT_LOWER_BOUNDS_PHASE_A.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md). No human review or machine proof checking.
+
+## R007 (linear-parameter NP-hardness), cross-check by the Claude research session (round 327)
+
+[proofs/R007_LINEAR_HARDNESS_AUDIT.md](proofs/R007_LINEAR_HARDNESS_AUDIT.md):
+all parts of proofs/R007_LINEAR_HARDNESS.md were checked step by step by
+hand (anchor rigidity via R004, linear-syzygy lemma, guard table, forcing);
+no gap found. Using R029 for the forcing step makes the chain independent
+of any external theorem, with dimension \(O(m^2)\). No computation was
+possible at faithful parameters. AI cross-check only; no status changed.

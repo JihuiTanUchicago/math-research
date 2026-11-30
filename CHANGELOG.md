@@ -237,3 +237,9 @@
 - Archived executed scripts under experiments/exterior-lb: pilot.py, extra.py, color_collision.py. No claim of exact two-product exclusions from sampled search failures.
 - Proved an O(n) upper bound for the XOR-plane family via pair-color compression, removing it from asymptotic candidates. S4 remains the saturation control. Cyclic AP remains under study.
 - Updated active scope to the user's exterior-only lower-bound direction, preserving all earlier work and pending-audit statuses.
+
+## Round 327 — 2026-11-30
+
+- Cross-check of the owner's proofs/R007_LINEAR_HARDNESS.md recorded in
+  [proofs/R007_LINEAR_HARDNESS_AUDIT.md](proofs/R007_LINEAR_HARDNESS_AUDIT.md):
+  no gap; hand check only.

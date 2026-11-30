@@ -4386,3 +4386,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   blocks, L = 2K + 1 -> TSC_{2k,2k,2k} <=> sigma_U(z T) <= k for U = L2A + L2B + L2C (quotient ring degree 4 = z A B C)
   -> forcing with probes (threshold 8 t^2 + 2 t p). All steps check; r326.py confirms the section-5 identities.
 - It avoids my Claim X: the ideal is chosen so that relative strength is exactly a tensor cover number.
+
+## 6lo (round 327) R007 (3-SAT, t <= 86 m) audited by hand: no gap
+- Anchor rigidity by R004 (2l > 8s); Lemma 2 (linear syzygy) checked; Theorem 3: forward identity and the five reverse steps
+  (symplectic normalization, vanishing of mixed terms, local parts modulo U_0, guard table, projection to outputs) all check.
+- Forcing by R006 sharp (conditional) or R029 (unconditional, n = O(m^2)). Exact gap t versus t + 1.
+- No computation at faithful size (at least 42 variables for one clause).
