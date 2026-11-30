@@ -404,3 +404,7 @@ Concurrent round 334's provenance correction is accepted: earlier feedback suppl
 ## Phase C seventh batch
 
 [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md), C++ enumeration and Python cross-check in experiments/exterior-lb/phase_c7_*. All 9550572 normalized ordered bases considered after exact surjectivity pruning; 384 pass T0, zero pass T1. Independent multiplication membership checks on those 384 records. Verified five-cover certificate; four-cover searches only within known witness projection spaces. No global rank-six exclusion. Reproduce by compiling phase_c7_zero_pure.cpp, running in its directory, then phase_c7_check.py; phase_c7_cover.py accepts 4 or 5. Concurrent FPT audits retained.
+
+## Phase C eighth batch
+
+[Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md) and experiments/exterior-lb/phase_c8/: all 43435 planes per slice, exact seven-slice map compatibility, common decomposable factor plane and 1179576 second-factor classes. Final 36 coordinate-slice survivors independently fail the all-ones slice. Code transcribed with minor cleanup from executed scripts; reproduction commands in README, observed outputs in results.txt. Remaining rank-four and rank-six projected cases not excluded. Pending independent full audit.
