@@ -176,3 +176,10 @@
 - Added [papers/fpt_theorem.tex](papers/fpt_theorem.tex): self-contained
   manuscript of the R008 proof (six pages, compiles with pdflatex), with
   the three clarifications of the referee notes built in. No status change.
+
+## Round 321 — 2026-11-30
+
+- Registered R028 (additivity of strength with a high-rank block; the
+  \(A_i=0\) case of R006) with a complete second-party proof
+  ([proofs/ADDITIVITY_HIGH_RANK.md](proofs/ADDITIVITY_HIGH_RANK.md)).
+  Dependency graph and R006 row updated.

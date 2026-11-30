@@ -264,3 +264,14 @@ bidegrees, completeness, running time, and the use of characteristic two.
 No gap found; three clarifications recorded for the write-up. The reader
 is the author of most of the notes, so this does not replace an
 independent review.
+
+## R006, round 321 (special case only)
+
+The case \(A_i=0\) of R006 (additivity with a high-rank block) was proved
+from scratch as R028
+([proofs/ADDITIVITY_HIGH_RANK.md](proofs/ADDITIVITY_HIGH_RANK.md)):
+unconditionally for threshold \(32t^2\), and for \(8t\,q(4t)\) assuming
+(T). The proof also shows that every minimal lift splits off the block.
+The general R006 (mixed terms, residual objects, radical) cannot be audited
+from the archive: the registry itself notes that its definitions require
+the original proof.

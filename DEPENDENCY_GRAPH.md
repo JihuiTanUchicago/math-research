@@ -55,6 +55,9 @@ flowchart TD
  Graded --> R024
  Graded --> R025
  Shape[Shape classification of killers of a direct sum] --> R025
+ R001 --> R028
+ R003 -. sharper threshold .-> R028
+ R028 -. special case of .-> R006
  R025 --> R026
  R025 --> R027
 ~~~

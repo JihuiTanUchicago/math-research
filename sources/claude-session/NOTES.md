@@ -4343,3 +4343,10 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Sections: setting; contraction lemma; clustering and skeleton; gauge normalization; universal projection (three-point evaluation,
   constant 256, budget 48 t^2); graph lifts and extension equations; algorithm with soundness, completeness, running time; remarks
   with provenance and review status. No author line, no priority claim.
+
+## 6li (round 321) R028: additivity with a high-rank block proved (the A_i = 0 case of R006)
+- Lemma K: all elements of the support of a rank-2r kernel element have rank <= 8 r^2 (basis of 2r contractions of rank <= 4r),
+  or <= 4 r q(2r) by R003.
+- T = H' + H_X + H_P in ker mu, rank <= 4t; (U_X + S) cap B = 0 because sigma = b + u has rank(b) + rank(u) > R; so
+  H' = H_1 + H_P with independent supports, rank H' = rank H_1 + 2s and mu(H_1) = Q_X: sigma(Q_X) <= t' - s.
+- Thresholds: 32 t^2 unconditional; 8 t q(4t) under (T). General R006 not addressed (definitions missing).
