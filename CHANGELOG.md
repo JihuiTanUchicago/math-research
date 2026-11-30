@@ -525,3 +525,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 368 — 2026-11-30
 
 - F019: p = 7 pure orbit decompositions for the shift (1,1) not found (21 and even 28 products UNKNOWN).
+
+## Round 369 — 2026-11-30
+
+- Sparsest three-orbit decomposition of Q_5 (shift (1,1)): 11 monomials; chain mechanism, 5 diagonals for 3 orbit products (ratio 5/3); r383.py.

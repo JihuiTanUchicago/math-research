@@ -4543,3 +4543,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nc (round 367) r382 restricted: (0,1) 13 SAT 0s, 12 SAT 21s, 11 UNKNOWN; (1,1): k=3 e=0 (15) SAT 4s; 10, 12, 13 UNKNOWN. Next: p=7 shift (1,1) k=3 e=0 = 21 < 25.
 
 ## 6nd (round 368) p=7 (1,1) k=3 lambda 2,3 UNKNOWN; k=4 UNKNOWN; doesn't scale. F019. Next: structure of the p=5 three-orbit witness (minimize support), then structured ansatz at p=7.
+
+## 6ne (round 369) r383 sparsest (1,1) three-orbit solution, 11 monomials: y3w0*x4z2; (x1z3+z4w0)(x1w0+x3y1+y2w0); (x3z3+z2w3)(x1y1+y0w3); junk x1x3y1z3 cancels; ratio 5/3 diagonals per orbit product.

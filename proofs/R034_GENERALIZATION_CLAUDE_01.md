@@ -757,3 +757,30 @@ route stops at \(p=5\). To test \(p=7\) one needs structure: understand
 the three-orbit solution at \(p=5\) (section 20) and impose its pattern
 (sparse factors, a fixed monomial support up to the translation) at
 \(p=7\).
+
+## 22. Structure of the three-orbit solution at p = 5 (round 369)
+
+`r383.py` (r382 plus an at-most-\(L\) bound on the number of monomials in
+the six factors): \(L=40,30,26\) SAT, \(L=23,20,16\) UNKNOWN (130 s). The
+\(L=26\) solution has only 11 monomials (witness
+`witness_r383_L26_lam2_p5_s11_15.json`, verified by `r372.py`); shift
+\(h\): \(x+1,y+1,z+2,w+3\):
+\[
+\begin{aligned}
+A_1B_1&=y_3w_0\cdot x_4z_2,\\
+A_2B_2&=(x_1z_3+z_4w_0)(x_1w_0+x_3y_1+y_2w_0),\\
+A_3B_3&=(x_3z_3+z_2w_3)(x_1y_1+y_0w_3).
+\end{aligned}
+\]
+*Reading.* The \(h\)-orbits of the 25 monomials of \(Q_5\) are the five
+diagonals \(a-b=\text{const}\). \(A_1B_1\) is one monomial of \(Q_5\)
+(diagonal 1). \(A_2B_2=x_1y_2z_3w_0+x_3y_1z_4w_0+x_1x_3y_1z_3\)
+(diagonals 4 and 2 plus a junk term), \(A_3B_3=x_3y_0z_3w_3+x_1y_1z_2w_3+x_1x_3y_1z_3\)
+(diagonals 3 and 0 plus the same junk term), so the junk cancels between
+products 2 and 3. All other products of monomials vanish by a repeated
+variable. The mechanism is the chain mechanism of section 9 (linked
+products, junk cancelling in pairs), here with 5 diagonals for 3 orbit
+products: ratio \(5/3\), worse than 3 for the \(x\)-fixing shift. So the
+three-orbit solution is not evidence for a better class; to beat
+\(p^2/3\) with a shift fixing no group one needs more than 3 diagonals
+per orbit product, which nothing found so far suggests.
