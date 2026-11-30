@@ -230,3 +230,10 @@
   [proofs/HARD02_CLIQUE_HARDNESS_AUDIT.md](proofs/HARD02_CLIQUE_HARDNESS_AUDIT.md):
   no gap. Numerical check of its Section 5 (`r326.py`). Claim X of round
   324 is no longer needed for hardness.
+
+## Explicit lower bounds: Phase A and initial Phase B
+
+- Added [literature comparison, proofs LB01–LB04 and exact pilot results](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md).
+- Archived executed scripts under experiments/exterior-lb: pilot.py, extra.py, color_collision.py. No claim of exact two-product exclusions from sampled search failures.
+- Proved an O(n) upper bound for the XOR-plane family via pair-color compression, removing it from asymptotic candidates. S4 remains the saturation control. Cyclic AP remains under study.
+- Updated active scope to the user's exterior-only lower-bound direction, preserving all earlier work and pending-audit statuses.
