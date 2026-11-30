@@ -101,3 +101,9 @@
 - Same round, follow-up: conditional second-party proof of R002 added
   ([proofs/LOW_RANK_REPRESENTATIVE.md](proofs/LOW_RANK_REPRESENTATIVE.md)),
   with an exhaustive check of the cited theorem for \(r\le3\) (`r309c.py`).
+
+## Round 310 — 2026-11-30
+
+- Complete second-party proof of the upper bound in R003
+  ([proofs/KERNEL_SUPPORT_RANK.md](proofs/KERNEL_SUPPORT_RANK.md)), with an
+  exhaustive test for \(s=1\), \(n=6\). Status unchanged.

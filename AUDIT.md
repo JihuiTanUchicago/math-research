@@ -118,3 +118,12 @@ of R002 (affine spaces of nonsingular matrices have dimension at most
 [proofs/LOW_RANK_REPRESENTATIVE.md](proofs/LOW_RANK_REPRESENTATIVE.md).
 It is conditional on that theorem holding over \(\mathbb F_2\), which was
 checked exhaustively only for \(r\le3\) (`r309c.py`).
+
+## R003, round 310
+
+Complete proof of the upper bound written
+([proofs/KERNEL_SUPPORT_RANK.md](proofs/KERNEL_SUPPORT_RANK.md)); it
+follows the synopsis exactly (R002 representative, then R001 on each
+decomposable summand with \(Q=0\)). Conditional on (T) through R002.
+Test for \(s=1\): exhaustive for \(n=6\), sampled for \(n=8\), no
+violation (`r310.py`). The tightness claim was not examined.

@@ -4262,3 +4262,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Follow-up (same round): R002 PROVED conditionally on the cited theorem (T) (affine spaces of nonsingular r x r matrices have
   dim <= r(r-1)/2): minimal-rank representative, cross-block perturbations c_M, rank(beta + c_M) = 2 rank(I + M), so I + L is an
   affine space of nonsingular matrices of dim >= r^2 - d. r309c.py: (T) holds over F2 for r = 2, 3 (exhaustive).
+
+## 6kx (round 310) R003 upper bound proved (conditional through R002): proofs/KERNEL_SUPPORT_RANK.md in the repo
+- T = sum A_i ^ B_i, Q = sum A_i B_i = 0; C = T(phi); phi|_W = <beta, .> with beta = sum_{k<=q'} x_k ^ y_k (R002, d = 2s);
+  C = sum_k L_k and L_k = E_k by R001 with Q = 0: rank C <= 4 s q(2s).
+- r310.py: s = 1 (bound 4): n = 6 exhaustive, 878,850 pairs with A B = 0: max rank 4, no violation; n = 8 sample 85,125: same.
