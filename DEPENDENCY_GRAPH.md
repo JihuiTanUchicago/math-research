@@ -121,3 +121,9 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB11: elementary finite-field Fourier transform, dual code, lift block projection, rank subadditivity. Depends on LB09's candidate and code property. No unrestricted superlinear claim.
 
 - R033 (round 330): depends on R001 (double contraction). Barrier statements use only rank ≤ n and partition rank ≤ n.
+
+## Phase C second batch
+
+- LB12: R010, LB09 and alternating normal form.
+- LB13: LB12, pair projection bijectivity, elementary SL_2 generation over F_p, multidegree equations.
+- LB14: LB03, LB09, LB11, sparse diagonal matrix bound and basis-column support. No symmetry assumption in necessary conditions.
