@@ -1,0 +1,40 @@
+lambda 3 m 1 N 5 ratio 2.5000 coefficient (1+m)/(2+3m) = 0.4000 gamma 1 spokes [('S', 1)]
+lambda 3 m 2 N 8 ratio 2.6667 coefficient (1+m)/(2+3m) = 0.3750 gamma 5 spokes [('S', 1), ('Z', 5)]
+lambda 3 m 3 N 11 ratio 2.7500 coefficient (1+m)/(2+3m) = 0.3636 gamma 9 spokes [('S', 1), ('Z', 2), ('Z', 7)]
+lambda 3 m 4 N 14 no tile modulo N
+lambda 3 m 5 N 17 ratio 2.8333 coefficient (1+m)/(2+3m) = 0.3529 gamma 16 spokes [('S', 1), ('S', 3), ('Z', 8), ('S', 14), ('S', 16)]
+lambda 3 m 6 N 20 ratio 2.8571 coefficient (1+m)/(2+3m) = 0.3500 gamma 17 spokes [('S', 1), ('Z', 3), ('S', 4), ('Z', 5), ('Z', 7), ('Z', 11)]
+lambda 3 m 7 N 23 no tile modulo N
+lambda 3 m 8 N 26 no tile modulo N
+lambda 3 m 9 N 29 no tile modulo N
+lambda 3 m 10 N 32 ratio 2.9091 coefficient (1+m)/(2+3m) = 0.3438 gamma 29 spokes [('S', 1), ('Z', 3), ('Z', 4), ('Z', 5), ('Z', 7), ('Z', 9), ('Z', 11), ('Z', 13), ('Z', 17), ('S', 20)]
+lambda 2 m 1 N 5 ratio 2.5000 coefficient (1+m)/(2+3m) = 0.4000 gamma 4 spokes [('S', 1)]
+lambda 2 m 2 N 8 ratio 2.6667 coefficient (1+m)/(2+3m) = 0.3750 gamma 4 spokes [('S', 1), ('S', 7)]
+lambda 2 m 3 N 11 ratio 2.7500 coefficient (1+m)/(2+3m) = 0.3636 gamma 10 spokes [('S', 1), ('Z', 2), ('Z', 3)]
+lambda 2 m 4 N 14 no tile modulo N
+lambda 2 m 5 N 17 no tile modulo N
+lambda 2 m 6 N 20 ratio 2.8571 coefficient (1+m)/(2+3m) = 0.3500 gamma 16 spokes [('S', 1), ('S', 4), ('S', 5), ('S', 9), ('S', 13), ('S', 17)]
+lambda 2 m 7 N 23 no tile modulo N
+lambda 2 m 8 N 26 no tile modulo N
+lambda 2 m 9 N 29 no tile modulo N
+lambda 2 m 10 N 32 no tile modulo N
+lambda 4 m 1 N 5 ratio 2.5000 coefficient (1+m)/(2+3m) = 0.4000 gamma 3 spokes [('Z', 1)]
+lambda 4 m 2 N 8 no tile modulo N
+lambda 4 m 3 N 11 ratio 2.7500 coefficient (1+m)/(2+3m) = 0.3636 gamma 1 spokes [('S', 1), ('S', 2), ('Z', 5)]
+lambda 4 m 4 N 14 no tile modulo N
+lambda 4 m 5 N 17 no tile modulo N
+lambda 4 m 6 N 20 no tile modulo N
+lambda 4 m 7 N 23 no tile modulo N
+lambda 4 m 8 N 26 no tile modulo N
+lambda 4 m 9 N 29 ratio 2.9000 coefficient (1+m)/(2+3m) = 0.3448 gamma 1 spokes [('S', 1), ('S', 2), ('S', 3), ('S', 9), ('Z', 10), ('S', 20), ('S', 26), ('S', 27), ('S', 28)]
+lambda 4 m 10 N 32 no tile modulo N
+lambda 5 m 1 N 5 no tile modulo N
+lambda 5 m 2 N 8 no tile modulo N
+lambda 5 m 3 N 11 no tile modulo N
+lambda 5 m 4 N 14 ratio 2.8000 coefficient (1+m)/(2+3m) = 0.3571 gamma 7 spokes [('Z', 1), ('Z', 3), ('Z', 5), ('S', 8)]
+lambda 5 m 5 N 17 ratio 2.8333 coefficient (1+m)/(2+3m) = 0.3529 gamma 14 spokes [('S', 1), ('Z', 2), ('S', 5), ('Z', 10), ('Z', 14)]
+lambda 5 m 6 N 20 no tile modulo N
+lambda 5 m 7 N 23 ratio 2.8750 coefficient (1+m)/(2+3m) = 0.3478 gamma 21 spokes [('S', 1), ('S', 2), ('S', 4), ('Z', 11), ('S', 19), ('S', 21), ('S', 22)]
+lambda 5 m 8 N 26 no tile modulo N
+lambda 5 m 9 N 29 no tile modulo N
+lambda 5 m 10 N 32 no tile modulo N

@@ -1,0 +1,3 @@
+p 61 lambda 3 tile N 8 copies 3 rows covered 24 orbit products 549 verified True | corrections rank 15 | uncovered rows 37 | total with monomial leftovers 2821 | (p^2+1)/2 = 1861 | coefficient*p^2 = 1395
+p 101 lambda 3 tile N 11 copies 6 rows covered 66 orbit products 2424 verified True | corrections rank 53 | uncovered rows 35 | total with monomial leftovers 6012 | (p^2+1)/2 = 5101 | coefficient*p^2 = 3709
+p 197 lambda 3 tile N 20 copies 5 rows covered 100 orbit products 6895 verified True | corrections rank 71 | uncovered rows 97 | total with monomial leftovers 26075 | (p^2+1)/2 = 19405 | coefficient*p^2 = 13583

@@ -258,3 +258,7 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R043 | Improved explicit decompositions for \(\lambda=3\): \(\sigma\le77\) (\(p=13\)), 152 (19), 228 (23), 347 (29), 369 (31), 519 (37), 658 (41), 691 (43); with R042 below \((p^2+1)/2\) for all primes \(11\le p\le43\). For \(\lambda=2\) the construction does not beat LB34. | r373.py (extra hubs, choice among optimal packings), full expansion; witnesses for \(p=13,19,23\) verified by r372.py. proofs/R034_GENERALIZATION_CLAUDE_01.md section 13. | PENDING AUDIT |
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R044 | Tiles: if \(\{0,\gamma\}\) and \(m\) spoke triples (integers) are pairwise distinct modulo \(N=2+3m\), then \(\sigma(Q_p^{(\lambda)})\le\frac{1+m}{2+3m}p^2+O(p)\) for all primes \(p\). For \(\lambda=3\) tiles exist for \(N=5,8,11,17,20,32,44,59,68\); hence \(\sigma(Q_p^{(\lambda=3)})\le\frac{23}{68}p^2+O(p)\). | proofs/R034_GENERALIZATION_CLAUDE_01.md section 14 (uses R041, R035); tiles by r374.py, r375.py; mechanism checked by r376.py. | PENDING AUDIT |

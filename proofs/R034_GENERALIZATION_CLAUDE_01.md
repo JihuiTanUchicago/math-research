@@ -510,3 +510,58 @@ tested prime: its orbit products are as many (ratio near 3) but its
 corrections are about \(p\) against \(\lfloor p/3\rfloor+2\) for LB34.
 So the open improvement for both codes is the correction count; the
 leading term \(p^2/3\) is the same.
+
+## 14. Tiles: a general bound \(\sigma(Q_p^{(\lambda=3)})\le\frac{23}{68}p^2+O(p)\) (round 361, R044)
+
+**Translation.** The map \(a\mapsto a+s\) (\(x_a\mapsto x_{a+s}\),
+\(z_i\mapsto z_{i+s}\), \(w_i\mapsto w_{i+s}\), \(y\) fixed) is a symmetry
+of \(Q_p\) commuting with \(g\); it sends the hub-and-spokes system of
+R041 with rows \(R\) to one with rows \(R+s\).
+
+**Definition.** A *tile* for \(\lambda\) is a choice of \(\gamma\) and of
+nonzero integers \(t\in T\), \(v\in V\), \(m=|T|+|V|\), such that the
+\(N=2+3m\) integers
+\(R=\{0,\gamma\}\cup\bigcup_Tt\{\lambda-1,\lambda,\lambda+1\}\cup\bigcup_Vv\{\lambda,1-\lambda,-\lambda\}\)
+are pairwise distinct modulo \(N\).
+
+**Proposition (R044).** If a tile with parameters \((m,N)\) exists for
+\(\lambda\), then for every prime \(p>N\), \(p\nmid\lambda(\lambda^2-1)\),
+\[
+\sigma\bigl(Q_p^{(\lambda)}\bigr)\le\frac{1+m}{2+3m}\,p^2+C_{\lambda,N}\,p .
+\]
+*Proof.* Let \([lo,hi]\) be the range of \(R\) and take the copies
+\(R+s\), \(s=-lo+jN\), \(0\le j<J\), with \(-lo+(J-1)N+hi\le p-1\). All
+their elements are integers in \([0,p)\), and they are pairwise distinct
+(two elements of different residue mod \(N\) are different; equal
+residues means the same element of \(R\) in different copies). Within
+one copy the rows are distinct mod \(p\), so R041 applies to each copy:
+\((1+m)p\) products cover \(N\) rows. The \(p-JN\le N+hi-lo\) remaining
+rows cost \(p\) products each, the corrections at most \((9p-3)/2\).
+\(\square\)
+
+**Tiles found** (`experiments/a-strength/r374.py` exhaustive for small
+\(m\); `r375.py` MaxSAT): for \(\lambda=3\): \(N=5,8,11,17,20,32,44,59,68\)
+(\(m=1,2,3,5,6,10,14,19,22\)); none for \(N=14,23,26,29,\dots\) among
+those tested. The largest gives \(\frac{1+m}{2+3m}=\frac{23}{68}\approx0.3382\).
+Hence
+\[
+\sigma\bigl(Q_p^{(\lambda=3)}\bigr)\le\tfrac{23}{68}\,p^2+O(p)\quad\text{for all primes }p,
+\]
+improving \(\tfrac25\) (R040, the tile \(N=5\)) and \((p^2+1)/2\). Whether
+tiles exist for infinitely many \(N\) (which would give
+\(\tfrac13p^2+o(p^2)\)) is open; the search stopped at \(N=68\) for time.
+The mechanism (translated copies, orbit sums, rows) was checked by direct
+expansion for the tiles \(N=8,11,20\) at \(p=61,101,197\)
+(`r376.py`, `r376_results.txt`).
+
+**Remarks.** (i) The constant \(C\) is large (the copies are not placed
+economically), so for small \(p\) the direct packings of sections 12, 13
+are better; the tile bound is an asymptotic statement. (ii) Corrections:
+under the translation, invariant quadrics of types \(yy\), \(zz\), \(ww\)
+are fixed, those of types \(yz\), \(yw\), \(zw\) are not. A Z-spoke
+contributes two \(ww\)-terms and two hub terms \(x\,x_\gamma\cdot zw_\gamma\);
+an S-spoke one \(yy\)-term, two \(yz\)-terms and one hub term. So only
+part of the corrections merges across copies; the rank grows linearly in
+the number of copies (15, 53, 71 in the three checks). (iii) For
+\(\lambda=2\) tiles exist as well (\(N=5,8,11,20,35,44\)) but LB34 already
+has the coefficient \(1/3\).

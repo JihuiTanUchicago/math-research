@@ -181,3 +181,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R041 (round 358): extends R040 (same hub); uses R035 for corrections.
 
 - R042 (round 359): R041 construction; the statement itself is a finite verified identity (independent of R035/R041 proofs).
+
+- R044 (round 361): R041 (hub and spokes), R035 (corrections), translation symmetry in the row direction; computer search only for the existence of tiles (a finite check each).

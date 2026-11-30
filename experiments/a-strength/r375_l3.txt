@@ -1,0 +1,22 @@
+lambda 3 N 5 m 1 PERFECT coefficient 0.40000 gamma 3 spokes S3
+lambda 3 N 8 m 2 PERFECT coefficient 0.37500 gamma 4 spokes Z5 Z7
+lambda 3 N 11 m 3 PERFECT coefficient 0.36364 gamma 8 spokes Z3 Z5 S7
+lambda 3 N 14 m 4 max triples 3
+lambda 3 N 17 m 5 PERFECT coefficient 0.35294 gamma 12 spokes S2 S5 Z6 S12 S15
+lambda 3 N 20 m 6 PERFECT coefficient 0.35000 gamma 7 spokes Z1 S4 Z5 S11 Z13 Z17
+lambda 3 N 23 m 7 max triples 6
+lambda 3 N 26 m 8 max triples 7
+lambda 3 N 29 m 9 max triples 8
+lambda 3 N 32 m 10 PERFECT coefficient 0.34375 gamma 5 spokes Z1 Z4 S9 Z15 Z19 S20 Z21 Z25 Z27 Z29
+lambda 3 N 35 m 11 max triples 9
+lambda 3 N 38 m 12 max triples 11
+lambda 3 N 41 m 13 max triples 12
+lambda 3 N 44 m 14 PERFECT coefficient 0.34091 gamma 35 spokes Z1 S3 Z7 Z11 Z15 S16 Z21 Z24 Z25 Z27 Z31 Z32 Z35 Z39
+lambda 3 N 47 m 15 max triples 14
+lambda 3 N 50 m 16 max triples 14
+lambda 3 N 53 m 17 max triples 16
+lambda 3 N 56 m 18 max triples 17
+lambda 3 N 59 m 19 PERFECT coefficient 0.33898 gamma 17 spokes S2 Z3 S8 S10 Z12 Z15 Z22 Z28 Z29 S32 Z35 S39 S40 S43 Z48 Z53 S54 S55 S58
+lambda 3 N 62 m 20 max triples 19
+lambda 3 N 65 m 21 max triples 18
+lambda 3 N 68 m 22 PERFECT coefficient 0.33824 gamma 31 spokes Z1 S4 Z5 Z9 S12 Z15 Z17 Z19 Z25 Z29 S35 Z36 Z37 Z41 Z45 Z47 Z55 S56 Z57 Z61 S64 Z65

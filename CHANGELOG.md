@@ -468,3 +468,7 @@
 ## Round 360 — 2026-11-30
 
 - R043: \(\lambda=3\) records improved (77 at p = 13, 152 at p = 19, ..., 691 at p = 43); \(\lambda=2\): hub-and-spokes does not beat LB34 (more corrections).
+
+## Round 361 — 2026-11-30
+
+- R044: tiling theorem; \(\sigma(Q_p^{(\lambda=3)})\le\frac{23}{68}p^2+O(p)\) for all primes (tiles up to N = 68); r374.py to r376.py.
