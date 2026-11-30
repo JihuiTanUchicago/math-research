@@ -46,3 +46,12 @@
   vertex cover side at first order). With R026, pairs of two non-cover
   killers survive only in the radical-0 arrangement.
 - Added `r302.py` and its result files; session log updated to §6kp.
+
+## Round 303 — 2026-11-30
+
+- No new registry entry. For 5 products, 6-dimensional killers, radical 2
+  and a vertex cover side, the first-order test leaves 2,337 certified
+  survivors and 16,603 undecided cases on 5 representative pairs
+  (NOTES §6kq; `r303.py`, `r303_factor_*.json` list the certified ones
+  without the undecided cases).
+- Recorded F009.

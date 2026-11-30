@@ -4175,3 +4175,15 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - PROPOSITION (solver-free, first order): a 5-pair decomposition of 2 C5 on a 6-dim killer K1 + K2 with a 2-dim radical needs
   K1 or K2 to be a vertex cover. With rounds 299/300 (radical 4): for the 625 pairs of two non-cover killers only radical 0
   (two formless pairs, P(B) = R_1 R_2 + R_3 R_4) remains at 5 pairs.
+
+## 6kq (round 303) t = 5, 6-dim killers, radical 2, pairs WITH a vertex cover side: first order does NOT decide; exact SAT mostly UNKNOWN
+- r303.py (r302 test, survivors recorded in r303_surv_0/1.json), 5 rep pairs x 651 U x 28 B = 91,140 cases:
+  pair (0,3), (1,3), (2,3): FACTOR 612 (129 distinct U), undecided 2,108, no factor 4,958, dead by T1 10,166 each;
+  pair (3,4): FACTOR 300 (59 U), undecided 2,828;  pair (3,3): FACTOR 200 (42 U), undecided 7,451, and 1 case with P in ideal(U)
+  (the t = 4 radical-2 first-order solution of round 254, here with an empty fifth pair; also a first-order survivor).
+  Totals: 2,336 certified first-order survivors (explicit factorization P(B) = R_3 R_4 mod ideal(U)), 16,603 undecided.
+- No simple pattern: U contains the cover's special quadric c_r in only a minority of survivors.
+- Exact SAT on 5 random FACTOR survivors (r303b.py: Darboux basis for B, slots [f1 f2 | f3 f4 | f5 - | f6 - | - -], sat/cdcl10,
+  60 s): 1 UNSAT, 4 UNKNOWN. The own solver does not decide instances with a formless pair.
+- State of t = 5 on 6-dim killers: radical 4 dead (R026); radical 2 dead without a cover side (R027), open with one
+  (2,337 + up to 16,603 first-order survivors on 5 rep pairs); radical 0 untouched.
