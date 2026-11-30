@@ -289,3 +289,13 @@ Differences from the registry row R006: the threshold proved is
 dependent. Whether the definitions coincide with those of the original
 source cannot be checked. The reported probe family of constant rank was
 not examined.
+
+
+## Originating-conversation recovery: R006, R007, HARD02
+
+Normalized complete English proofs were supplied by the user and archived in the three new proof files. A ChatGPT assistant read the supplied arguments and normalized notation and missing copy/paste symbols. No human audit, machine checking, new experiments or novelty verification was performed.
+
+- R006: the small-dimensional factorization of mixed contraction through span(A_i)+im(alpha) is sufficient for the sharp threshold. The pure kernel bound and symplectic completion were checked algebraically. The published abstract of Quinlan (2011), DOI 10.1016/j.laa.2010.11.038, explicitly states the dimension bound over arbitrary fields. The paper itself was not re-proved.
+- R007: use the final, stronger R004 theorem in HALF_DIMENSION.md (including H4); specify deterministic Artin-Schreier construction; project anchors and guards in the last step; choose probes at t+1 for the exact one-product gap; account for binary budgets and nonmonotone running-time exponents. The user-reported original experiments were not rerun.
+- HARD02: original elementary route retained with the shared-padding variant. No reliance on the sharp rank theorem.
+- All proof statuses remain PENDING AUDIT. R007 is the main hardness theorem; HARD02 is the fallback. R029 and the historical records are retained. No ETH-dependent lower bound is asserted.
