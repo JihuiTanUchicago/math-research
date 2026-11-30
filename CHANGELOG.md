@@ -291,3 +291,8 @@
 - Added [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md): improved upper bound, exact canonical-space rigidity and cancellation/charge tradeoffs.
 - Executed and archived p=3,5,7 exact restricted lift enumeration, 1200 sparse matrix checks, fixed-factor and balanced witness searches. No exclusion from failed searches.
 - Incorporated R033/F011 method-cap note and preserved concurrent R008 audits and AP9/XOR10 unknown results.
+
+## Exterior lower bounds: Phase C third batch
+
+- Added [LB15–LB16](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md): exact restricted strength on eighteen half-dimensional factor spaces, and exact rank amplification of rectangle residuals.
+- Archived actual projected-system checks for p=3,5,7 and rank checks for ten odd primes through 31. No new unrestricted lower bound or Phase B exclusion.

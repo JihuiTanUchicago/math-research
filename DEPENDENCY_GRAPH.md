@@ -127,3 +127,8 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB12: R010, LB09 and alternating normal form.
 - LB13: LB12, pair projection bijectivity, elementary SL_2 generation over F_p, multidegree equations.
 - LB14: LB03, LB09, LB11, sparse diagonal matrix bound and basis-column support. No symmetry assumption in necessary conditions.
+
+## Phase C third batch
+
+- LB15: LB12, LB13 rectangle mechanism, prime-field shear generation, four-partite projection, even lift rank. Extends the restricted rigidity result to half-dimensional quadratic spaces.
+- LB16: elementary matrix reshuffling and centralizer dimension; identifies a barrier to ordinary rank-error control, not a bound on actual kernel corrections.

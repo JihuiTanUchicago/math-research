@@ -120,3 +120,7 @@ The user's latest instructions supersede historical algorithm-side directions ab
 ## Phase C second batch
 
 [Canonical-space rigidity and cancellation tradeoffs](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md) (LB12–LB14). Improved ordinary and invariant upper bound to (p²+1)/2. Exact restricted minimum in S=span(F_c,B,D) is (p²+1)/2, without invariance; full kernel of multiplication on Λ²S has dimension two. Any O(p)-length unrestricted lift requires Ω(p³) off-code cancellation positions and Ω(p) Fourier charges in some component. These conditions do not prove an unrestricted superlinear bound. Next: quantify rank reduction when arbitrary outside directions are introduced. Phase B unresolved intervals unchanged. No deadline or frozen-line optimization.
+
+## Phase C third batch
+
+[Half-space rigidity and rectangle rank amplification](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md) (LB15–LB16). Exact restricted minimum (p²+1)/2 persists with arbitrary coefficients on two complementary cross pairs and up to two pure group blocks. For two pure groups the allowed space is half of the full quadratic space. One rank-two perturbation can create a rectangle residual of rank p²−p+2; hence a per-equation rank estimate cannot extend rigidity. Next: simultaneous multidegree constraints and shared coefficient-space perturbations. General bound remains p≤σ(Q_p)≤(p²+1)/2. Phase B intervals unchanged.

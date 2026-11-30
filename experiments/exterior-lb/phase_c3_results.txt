@@ -1,0 +1,19 @@
+p 3 split 1 2 W kernel dimension 1; two pure group variants 6/6; mixed kernel dimensions 10 10 graph cases 4/4
+p 3 split 1 3 W kernel dimension 1; two pure group variants 6/6; mixed kernel dimensions 10 10 graph cases 4/4
+p 3 split 1 4 W kernel dimension 1; two pure group variants 6/6; mixed kernel dimensions 10 10 graph cases 4/4
+p 5 split 1 2 W kernel dimension 1; two pure group variants 6/6; mixed kernel dimensions 26 26 graph cases 4/4
+p 5 split 1 3 W kernel dimension 1; two pure group variants 6/6; mixed kernel dimensions 26 26 graph cases 4/4
+p 5 split 1 4 W kernel dimension 1; two pure group variants 6/6; mixed kernel dimensions 26 26 graph cases 4/4
+p 7 split 1 2 W kernel dimension 1; two pure group variants 6/6; mixed kernel dimensions 50 50 graph cases 4/4
+p 7 split 1 3 W kernel dimension 1; two pure group variants 6/6; mixed kernel dimensions 50 50 graph cases 4/4
+p 7 split 1 4 W kernel dimension 1; two pure group variants 6/6; mixed kernel dimensions 50 50 graph cases 4/4
+rectangle perturbation p 3 rank 8 predicted exact rank 8
+rectangle perturbation p 5 rank 22 predicted exact rank 22
+rectangle perturbation p 7 rank 44 predicted exact rank 44
+rectangle perturbation p 11 rank 112 predicted exact rank 112
+rectangle perturbation p 13 rank 158 predicted exact rank 158
+rectangle perturbation p 17 rank 274 predicted exact rank 274
+rectangle perturbation p 19 rank 344 predicted exact rank 344
+rectangle perturbation p 23 rank 508 predicted exact rank 508
+rectangle perturbation p 29 rank 814 predicted exact rank 814
+rectangle perturbation p 31 rank 932 predicted exact rank 932

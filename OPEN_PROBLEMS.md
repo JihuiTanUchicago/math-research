@@ -115,3 +115,7 @@ Q_p=Σ_{a,b} x_a y_b z_{a+b} w_{a+2b}, over F_2, has p≤σ≤p² and h_gamma≤
 ## Phase C second target: escaping the canonical factor space
 
 See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q_p)≤(p²+1)/2; exact minimum within S=span(F_c,B,D) is (p²+1)/2. Quantify changes to the forced W-block when outside factor directions are added. For arbitrary lifts, off-code and Fourier-charge tradeoffs are necessary but not sufficient to establish superlinear strength. AP9/AP10/XOR10 remain [2,3], [2,4], [2,3]; no new exact unrestricted values.
+
+## Phase C third target: simultaneous multidegree residuals
+
+[LB15–LB16](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md) show that substantial structured space expansion does not reduce rank, but that rank-two errors can acquire quadratic rank under rectangle reshuffling. The general rank-drop conjecture remains open. Investigate simultaneous constraints on shared deviations; do not estimate reshuffled residual ranks separately. No unrestricted superlinear bound, and AP9/AP10/XOR10 remain unresolved.
