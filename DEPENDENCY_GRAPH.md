@@ -191,3 +191,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB44 uses LB40's common factors and block-line cover lemma, followed by coordinate projection and coefficient comparison. [Proof](proofs/R034_ONE_COORDINATE_COVER.md)
 
 - LB45 uses LB40, LB44, the block multigrading and prime cyclic translation; the p=3 extension also uses exhaustive quotient tensors. [Proof](proofs/R034_ZERO_PURE_LIFT_EXCLUSION.md)
+
+- LB46 uses LB40, Theorem M, and LB45's multidegree/translate argument. [Proof](proofs/R034_RANK_TWO_COMMON_DIVISOR.md)

@@ -501,3 +501,7 @@ LB44 uses the symmetry of the first row's correction coefficients. Projected cov
 ## LB45: zero pure lift excluded for two distinct code rows
 
 Analytic for p>=5, with a finite extension at p=3. All 823543 first covers tested at p7 lambda3; 24 give zero projected second row, all coordinate and excluded by LB44. [Proof](proofs/R034_ZERO_PURE_LIFT_EXCLUSION.md)
+
+## LB46: common-divisor localization in the rank-two branch
+
+Proved the exact one-coordinate intersection and enumerated ordered cover pairs at p5 and p7. [Proof](proofs/R034_RANK_TWO_COMMON_DIVISOR.md)

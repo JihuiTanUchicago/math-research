@@ -186,3 +186,7 @@ LB44 excludes even one coordinate cover at pure dimension p. Both rows must have
 ## Active checkpoint: zero pure lift excluded
 
 LB45 excludes all rho=p two-row code witnesses. At p=7, lambda=3 only rho=8,...,14 remain; smallest pure rank is two. Unrestricted strength remains 7 or 8. [Proof](proofs/R034_ZERO_PURE_LIFT_EXCLUSION.md)
+
+## Rank-two checkpoint
+
+LB46 forces the common divisor of a divisible pure pencil to be one coordinate and leaves 168 ordered cover pairs at p7 lambda3. The rank-two branch and [7,8] interval remain open. [Proof](proofs/R034_RANK_TWO_COMMON_DIVISOR.md)
