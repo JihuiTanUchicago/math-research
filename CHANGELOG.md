@@ -497,3 +497,7 @@ LB43 excludes the coordinate-coordinate zero-pure-lift case analytically. Exhaus
 ## Single coordinate cover excluded
 
 LB44 uses the symmetry of the first row's correction coefficients. Projected cover pairs at p5 and p7: 36 and 48, zero survivors. [Proof](proofs/R034_ONE_COORDINATE_COVER.md)
+
+## LB45: zero pure lift excluded for two distinct code rows
+
+Analytic for p>=5, with a finite extension at p=3. All 823543 first covers tested at p7 lambda3; 24 give zero projected second row, all coordinate and excluded by LB44. [Proof](proofs/R034_ZERO_PURE_LIFT_EXCLUSION.md)

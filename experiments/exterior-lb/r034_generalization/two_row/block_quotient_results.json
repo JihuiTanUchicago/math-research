@@ -1,0 +1,34 @@
+[
+  {
+    "p": 3,
+    "lambda": 2,
+    "supports": 1,
+    "covers": 343,
+    "zero": 6,
+    "mixedZero": 0
+  },
+  {
+    "p": 5,
+    "lambda": 3,
+    "supports": 5,
+    "covers": 16807,
+    "zero": 13,
+    "mixedZero": 0
+  },
+  {
+    "p": 7,
+    "lambda": 2,
+    "supports": 7,
+    "covers": 823543,
+    "zero": 31,
+    "mixedZero": 0
+  },
+  {
+    "p": 7,
+    "lambda": 3,
+    "supports": 7,
+    "covers": 823543,
+    "zero": 24,
+    "mixedZero": 0
+  }
+]

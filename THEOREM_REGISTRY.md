@@ -270,3 +270,5 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | LB43 | In the two-row zero-pure-lift case the two linear covers cannot both be coordinate. | Joint cubic coefficient comparison. | PENDING AUDIT | [Proof](proofs/R034_TWO_ROW_COORDINATE_COVERS.md)
 
 | LB44 | At pure dimension p neither row cover can be entirely coordinate. | [Proof](proofs/R034_ONE_COORDINATE_COVER.md) | PENDING AUDIT |
+
+| LB45 | For two distinct code rows at odd prime p, a p-product witness requires pure dimension at least p+1. | [Proof](proofs/R034_ZERO_PURE_LIFT_EXCLUSION.md), analytic for p>=5, finite check for p=3. | PENDING AUDIT |

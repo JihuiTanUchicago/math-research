@@ -189,3 +189,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB43 uses LB40, the common pure factors, and pairwise intersection at most one across rows. [Proof](proofs/R034_TWO_ROW_COORDINATE_COVERS.md)
 
 - LB44 uses LB40's common factors and block-line cover lemma, followed by coordinate projection and coefficient comparison. [Proof](proofs/R034_ONE_COORDINATE_COVER.md)
+
+- LB45 uses LB40, LB44, the block multigrading and prime cyclic translation; the p=3 extension also uses exhaustive quotient tensors. [Proof](proofs/R034_ZERO_PURE_LIFT_EXCLUSION.md)

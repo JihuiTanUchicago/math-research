@@ -182,3 +182,7 @@ LB43 excludes two coordinate linear covers at pure dimension seven. At least one
 ## Active two-row checkpoint
 
 LB44 excludes even one coordinate cover at pure dimension p. Both rows must have a mixed block line. Unrestricted p7 strength remains in [7,8]. [Proof](proofs/R034_ONE_COORDINATE_COVER.md)
+
+## Active checkpoint: zero pure lift excluded
+
+LB45 excludes all rho=p two-row code witnesses. At p=7, lambda=3 only rho=8,...,14 remain; smallest pure rank is two. Unrestricted strength remains 7 or 8. [Proof](proofs/R034_ZERO_PURE_LIFT_EXCLUSION.md)
