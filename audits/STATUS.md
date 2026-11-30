@@ -23,7 +23,7 @@ that is not an auditor commit.
 | 13 | ADDITIVITY_HIGH_RANK.md (R028) | done | 2026-11-30 | 44eaa4b | theorem: no gap found; Remark 2 false as written (counterexample Q' = P), corrected by adding U' cap B = 0; unstated fact in step 4 written out | rederive through R004; Remark 3 against R006 |
 | 14 | PROBE_GADGET.md (R029) | done | 2026-11-30 | HEAD 0e11176 (shallow clone; blob in the audit file) | no gap found; ingredients tested; remark: threshold 8(t'+s+r_0)^2 suffices | compare definitions with R006_SHARP_FORCING.md; how R007 quotes R029 (item 22) |
 | 15 | DIRECT_SUM_2C5.md sections 2 to 3 | done | 2026-11-30 | HEAD 0e11176 (shallow clone; blob in the audit file) | no gap found (sections 1 to 3); two clarifications (choice of h'_5, h'_6 with b = 0; t < 4 by padding) | do the second-order scripts use the conventions of (SO) and of Lemma 3.5 exactly (item 16) |
-| 16 | DIRECT_SUM_2C5.md sections 4 to 9 (hand lemmas, case table logic; cheap scripts only) | no | | | | |
+| 16 | DIRECT_SUM_2C5.md sections 4 to 9 (hand lemmas, case table logic; cheap scripts only) | done | 2026-11-30 | blob before the auditor note: see the audit file | hand part: no gap found; DATA of section 4, orbit counts, group of 8(b), first order of 6.1 reproduced independently; two clarifications (conventions of the counts; Darboux basis of B) | the heavy computations are NOT reproduced: reimplement 3.5 for one (3,4,0) pair, first order for (2,2,3), rerun the exact instances with an independent encoder |
 | 17 | COUNTING_CUT_LIFT.md | no | | | | |
 | 18 | CNF_CUT_OVERLAP.md | no | | | | |
 | 19 | CONDITIONED_CONTRACTION.md | no | | | | |
@@ -90,3 +90,12 @@ that is not an auditor commit.
   R034_TWO_ROW_COMPATIBILITY_02.md, R034_TWO_ROW_EQUALITY_OBSTRUCTION.md,
   HARDNESS_ROUTE_NOTES.md, LOWER_BOUND_METHODS_NOTES.md, the .tex files in
   proofs/): they fall under item 26.
+- 2026-11-30, run 7: item 16 only (long). No GAP or ERROR in the hand part.
+  Proof file touched by the auditor: DIRECT_SUM_2C5.md (second "Auditor
+  revision", clarifications only). Scripts: audits/scripts/audit_2c5_data.c
+  (19 s, writes the list of killers used by the others),
+  audit_2c5_sec4_9.py, audit_2c5_stab_orbits.py,
+  audit_2c5_dim6_firstorder.py, audit_2c5_sec7_convention.py (run from
+  experiments/a-strength). Setup: detached HEAD, 'git checkout -B main
+  origin/main'; add_repo not available; fetch showed a forced update of the
+  remote-tracking ref only (shallow clone). Next: item 17.

@@ -273,3 +273,19 @@ Sections 4 to 9 are not covered by this note. Two clarifications:
      b(h_6, h'_6) = 1, b(h_5, h'_6) = b(h_6, h'_5) = 0 AND b(h'_5, h'_6) = 0; then Psi = sum_{j<=4} h*_j (x) Q_j + h'_5 (x) Q_5 +
      h'_6 (x) Q_6 + h_5 (x) R_1 + h_6 (x) R_2. The last condition can always be met (replace h'_6 by h'_6 + h_5 if needed);
      without it (S) would contain an extra term Q_5 Q_6. In Lemma 2.4 "up to gauge" only means a choice of bases.
+
+## Auditor revision (2026-11-30, second AI audit, sections 4 to 9)
+
+No statement was changed. Record: audits/AUDIT_DIRECT_SUM_2C5.md (pass 2). Second AI audit of the hand lemmas of sections
+4 and 5 and of the logic of sections 6 to 8: no gap found. The DATA block of section 4, the orbit counts (5, 829, 39,827),
+the group of order 10,240 and the first-order claims of 6.1 were recomputed with independent programs and agree. The first and
+second order computations in dimensions 7 and 8 and the exact instances were NOT rerun. Two clarifications:
+ (a) Section 6, column "objects": the rows use different conventions. (3,4,1): 33,164,145 = 5 x 829 x 127 x 63
+     (dihedral representatives on both sides, all gluings). (3,3,2): 105,773,220 = 1,322 x 80,010, where 1,322 = number of
+     (representative K_1, plane X of V1/K_1 up to the stabilizer of K_1 in the group of 8(b)) and 80,010 = 5 x 2,667 x 6
+     (representative K_2, plane Y, ordered basis of Y). (2,3,3): 80,304 = 478 x 168 with K_1 = <u_0, u_2> and the 478
+     dihedral classes of the 4,285 three-dimensional L with ess = 3. (2,2,4): 1,291,584 = 31 x 31 x 168 x 8 for the one
+     representative pair K_1 = K_2 = <u_0, u_2>.
+ (b) Section 7, "Darboux basis of B": B is the inverse of the Gram matrix (b(h_j, h_k)); if a is the 8 x 8 matrix of the
+     coordinates of l_1, m_1, ..., l_4, m_4 in the basis f, then a B a^T = J. So the forms are a Darboux basis of B read as an
+     alternating form on K in the basis f (not of the Gram matrix). The instance builder uses this convention.
