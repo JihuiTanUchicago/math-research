@@ -4275,3 +4275,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - H3: dim(S cap U) = 2r - c' and >= c with c' <= c: so >= r. Pure linear algebra.
 - R004 follows except when r >= 2, dim(S cap U) = r (then dim U' = dim U = 2t, dim(U cap U') = 2t - r). r = 1 by R003.
 - No computation this round (r >= 2 needs n >= 10 for a meaningful rank test).
+
+## 6kz (round 312) R004 FULLY proved by second-party proofs (half-dimension lemma H4), using R001 only
+- H1': E(x,y) is a sum of products l m with l in Lambda_x = iota_x(S), dim Lambda_x = dim S_x: rank of elements of S_x <= 2 dim S_x.
+- H4: if U'' in S has dim r and all nonzero ranks > 4r: dim S_x <= r, ranks in S_x <= 2r, ranks in S_x + S_x' <= 4r, so
+  dim(K_x cap K_x') >= r; good x (more than half of V^*) have dim K_x = r, so K_x = K constant on a spanning set: K = 0. Contradiction.
+- R004: T = H + H', rank 2r <= 4t, dim(S cap U) >= r (H3), ranks > 8t >= 4r: contradiction unless r = 0.

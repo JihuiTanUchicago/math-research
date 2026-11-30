@@ -114,3 +114,10 @@
   R004 ([proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md)). One boundary
   configuration remains unproved; recorded in the audit and the open
   problems. Status unchanged.
+
+## Round 312 — 2026-11-30
+
+- R004: boundary case closed; complete second-party proof (half-dimension
+  lemma H4) in [proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md),
+  depending on R001 only. Open-problem item marked resolved. Status
+  unchanged (PENDING AUDIT).

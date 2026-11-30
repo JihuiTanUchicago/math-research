@@ -85,5 +85,67 @@ So R004 is proved by this note except in that boundary configuration.
 Closing it needs either the original lemma for dimension exactly \(r\) or
 a separate argument.
 
-Review status: written and checked by its author only. Conditional on (T)
-only through the use of R003 in the case \(r=1\).
+## Round 312: the boundary case is resolved
+
+The text above is kept as written in round 311. The following two lemmas
+close the case of dimension exactly \(r\); R003 is no longer needed.
+
+### Lemma H1' (sharper rank bound)
+
+Every element of \(S_x\) has rank at most \(2\dim S_x\), and every element
+of \(S_x+S_{x'}\) has rank at most \(2\dim S_x+2\dim S_{x'}\).
+
+*Proof.* Let \(\Lambda_x=\{\iota_xC:C\in S\}\subseteq V\). The map
+\(C\mapsto\iota_xC\) on \(S\) has kernel \(K_x\), so
+\(\dim\Lambda_x=2r-\dim K_x=\dim S_x\) by H1. By R001 with \(Q=0\),
+\(T(x\wedge y)=E(x,y)=\sum_i(\iota_xA_i\,\iota_yB_i+\iota_yA_i\,\iota_xB_i)\),
+a sum of products \(l\,m\) with \(l\in\Lambda_x\), \(m\in V\). Collecting
+terms along a basis \(l_1,\dots,l_\rho\) of \(\Lambda_x\) gives
+\(E(x,y)=\sum_{j\le\rho}l_jm_j\), of rank at most \(2\rho\). The second
+claim follows from subadditivity of rank. ∎
+
+### Lemma H4 (half-dimension lemma)
+
+Let \(U''\subseteq S\) be a subspace in which every nonzero element has
+rank greater than \(4r\). Then \(\dim U''\le r-1\). Equivalently, every
+subspace of \(S\) of dimension at least \(r\) contains a nonzero element of
+rank at most \(4r\).
+
+*Proof.* By H2, \(u:=\dim U''\le r\). Suppose \(u=r\).
+
+(i) For every \(x\): \(S_x\cap U''=0\) by H1, so \(\dim S_x\le r\), and by
+H1' every element of \(S_x\) has rank at most \(2r\).
+
+(ii) For all \(x,x'\): elements of \(S_x+S_{x'}\) have rank at most \(4r\)
+by (i) and H1', so \((S_x+S_{x'})\cap U''=0\) and
+\(\dim(S_x+S_{x'})\le r\). Since
+\(K_x\cap K_{x'}=(S_x+S_{x'})^{\perp_\tau}\), we get
+\(\dim(K_x\cap K_{x'})\ge r\).
+
+(iii) Call \(x\) good if \(K_x\cap U''=0\). As in H2, the bad \(x\) lie in
+the union of the radicals of the nonzero elements of \(U''\), at most
+\((2^r-1)2^{n-4r-2}<2^{n-1}\) elements. For good \(x\),
+\(\dim K_x\le2r-r=r\), and \(\dim K_x\ge r\) by (ii) with \(x'=x\); so
+\(\dim K_x=r\). For two good \(x,x'\), (ii) forces \(K_x=K_{x'}\). Let
+\(K\) be this common space, \(\dim K=r\ge1\).
+
+(iv) The good set has more than \(2^{n-1}\) elements, so it is contained in
+no proper subspace of \(V^*\) and spans \(V^*\). For \(C\in K\),
+\(\iota_xC=0\) for all good \(x\), hence for all \(x\) by linearity in
+\(x\), hence \(C=0\). This contradicts \(\dim K\ge1\). ∎
+
+### Theorem (R004)
+
+Let \(H\in\Lambda^2E\) have rank \(2t\) with support \(U\) in which every
+nonzero element has rank greater than \(8t\), and let \(H'\in\Lambda^2E\)
+have rank at most \(2t\) with \(\mu(H')=\mu(H)\). Then \(H'=H\).
+
+*Proof.* \(T=H+H'\in\ker\mu\) has rank \(2r\le4t\). If \(r>0\), H3 gives
+\(\dim(S\cap U)\ge r\), and every nonzero element of \(S\cap U\) has rank
+greater than \(8t\ge4r\), contradicting H4. ∎
+
+The proof uses only R001. It does not use R002, R003 or the cited theorem
+(T), and it does not use that the decomposition is shortest beyond
+\(\operatorname{rank}H'\le\operatorname{rank}H\).
+
+Review status: written and checked by its author only.

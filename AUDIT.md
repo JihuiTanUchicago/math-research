@@ -139,3 +139,13 @@ exactly \(r\), \(r\ge2\). Consequently R004 is established by second-party
 proofs except when \(\dim U'=\dim U=2t\), \(\dim(U\cap U')=2t-r\) and
 \(\dim(S\cap U)=r\ge2\). This is a gap in the available evidence, not a
 counterexample. The original lemma should be recovered for this case.
+
+## R004, round 312 (round-311 finding resolved)
+
+The boundary case is closed by a sharper form of the R001 error bound
+(elements of \(S_x\) have rank at most \(2\dim S_x\)) and a two-covector
+argument: Lemmas H1' and H4 of
+[proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md). R004 now has a
+complete second-party proof that depends on R001 only. The proof text has
+been checked by its author only; the original lemma is still unrecovered,
+so agreement with the original route cannot be confirmed.

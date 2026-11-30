@@ -33,6 +33,10 @@ module criterion. R016's polynomial case and R017's two-stage argument
 await primary sources. R020 blocks the attempt to bound the parameter
 \(d\) of R019 by \(t\) alone.
 
+Note (round 312): the second-party proof of R004 uses R001 only; the edge
+from the half-dimension lemma is now backed by
+[proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md).
+
 ## a-strength block (R022–R026)
 
 ~~~mermaid

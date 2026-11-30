@@ -56,3 +56,4 @@
   elements of rank greater than \(4r\)? Dimension \(r+1\) is impossible
   ([proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md)). A positive answer
   would be a counterexample candidate for the uniqueness threshold in R004.
+  RESOLVED in round 312: impossible, by Lemma H4 of the same note.
