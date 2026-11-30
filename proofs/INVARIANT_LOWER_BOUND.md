@@ -390,3 +390,75 @@ counting heuristic (\(\approx0.55p^2\), i.e. 14 and 27) says these
 targets are below the generic minimum anyway; the balanced invariant
 route is not expected to beat the unbalanced bounds 12 and 25 at small
 \(p\).
+
+## Round 351: the point-set step is the sums-differences problem (R039)
+
+**Identification.** The point-set step of R037/R038 asks for finite
+\(E\subset\mathbb Z^2\) on which three linear forms take few values
+(\(M=\max\) of the three numbers) while a fourth is injective, and uses
+only the ratio \(\alpha_E=\log|E|/\log M\). This is exactly the
+sums-differences problem of Bourgain and Katz–Tao. In the notation of
+Tao (arXiv:2511.15135): \(\pi_r(x,y)=x+ry\), \(\pi_\infty(x,y)=y\), and
+\(\mathrm{SD}(R;s)\) is the least exponent with
+\(|\pi_s(E)|\le(\max_{r\in R}|\pi_r(E)|)^{\mathrm{SD}(R;s)}\) for all finite
+\(E\subset\mathbb Q^2\); it is invariant under projective maps of the
+slopes. For the subgroup fixing the \(x\)-group and the code
+\((a,b,a+b,a+\lambda b)\) the forms are \(i,\ j,\ i+\lambda j\) and the
+target is \(i+(\lambda-1)j\): slopes \(R=\{0,\infty,\lambda\}\),
+\(s=\lambda-1\). Dividing slopes by \(\lambda\) and applying
+\(r\mapsto r/(r-1)\) (which fixes 0 and exchanges \(1,\infty\)):
+\[
+\mathrm{SD}_\lambda:=\mathrm{SD}(\{0,\infty,\lambda\};\lambda-1)=\mathrm{SD}(\{0,1,\infty\};1-\lambda).
+\]
+For \(\lambda=2\) this is the classical exponent
+\(\mathrm{SD}(\{0,1,\infty\};-1)\) (harmonic position); for \(\lambda=3\)
+it is \(\mathrm{SD}(\{0,1,\infty\};-2)\).
+
+**Theorem (R039).** Let \(\lambda\ge2\) be a fixed integer and
+\(\alpha<\mathrm{SD}_\lambda\). There is \(c=c(\lambda,\alpha)>0\) such that
+for all primes \(p\), every lift of the code form of
+\((a,b,a+b,a+\lambda b)\) over \(\mathbb F_p\) that is invariant under the
+translation subgroup fixing the \(x\)-group has half-rank at least
+\(c\,p^{2-1/\alpha}\).
+
+*Proof.* By the definition of \(\mathrm{SD}_\lambda\) there is a finite
+\(E_0\subset\mathbb Q^2\) with \(|\pi_s(E_0)|>M_0^{\alpha}\), \(M_0\) the
+maximum of the three small projections. Keep one point for each value of
+\(\pi_s\) and clear denominators: \(E\subset\mathbb Z^2\), target
+injective on \(E\), \(|E|\ge M^{\alpha}\), \(M\le M_0\). Now repeat the
+proof of R038 with \(E\) in place of the triangle: for \(p\) larger than
+the differences of target values on \(E\) choose \(n\) with
+\(|E|^n\le p<|E|^{n+1}\), random multipliers \(u\in\mathbb F_p^n\), and
+map \(E^n\ni((x_k,y_k))_k\mapsto(\sum u_kx_k,\sum u_ky_k)\in\mathbb F_p^2\).
+The three small forms take at most \(M^n\le p^{1/\alpha}\) values on the
+image. Two distinct points have the same target value with probability
+\(1/p\) (their target difference is a nonzero vector with entries nonzero
+mod \(p\) or zero), so some \(u\) leaves at most \(|E|^{2n}/2p\le|E|^n/2\)
+colliding pairs; deleting one point of each gives \(P\) with target
+injective and \(|P|\ge|E|^n/2\ge p/(2|E|)\). The key inequality and the
+averaging step of R037 give cost \(\ge p|P|/M^n\ge p^{2-1/\alpha}/(2|E|)\),
+and half-rank \(\ge\) cost\(/6\). Small \(p\) are absorbed in \(c\).
+\(\square\)
+
+**Consequences from the literature** (not re-proved here; see
+LITERATURE.md).
+
+* \(\lambda=2\): \(1.77898\le\mathrm{SD}_2\le11/6\) (Lemm 2015; Katz–Tao
+  1999). Hence the invariant half-rank is at least \(c\,p^{1.4378}\)
+  (\(2-1/1.77898=1.43788\)); this replaces the exponent 1.398 of round
+  348 (the six-point and ten-point configurations give
+  \(\alpha=1.631,\ 1.661\)). The constant is not explicit.
+* Ceiling: the point-set method with sets lifted from \(\mathbb Z^2\)
+  cannot give an exponent above \(2-6/11=1.4545\) for \(\lambda=2\). So
+  for the harmonic candidate the remaining room of this method is
+  \([1.4378,1.4545]\), not up to \(3/2\).
+* \(\lambda=3\): from the seven-point configuration of round 348,
+  \(\mathrm{SD}_3\ge\log7/\log3=1.7712\) (exponent 1.4354); no better
+  explicit value was located. Tao's theorem gives
+  \(2-c_2/\log\lambda\le\mathrm{SD}_\lambda\le2-c_1/\log\lambda\): the
+  ceiling of the method tends to \(3/2\) as \(\lambda\) grows, and is
+  strictly below \(3/2\) for each fixed \(\lambda\).
+
+For the other three subgroups the same theorem holds with the cross
+ratio of the corresponding four directions; for \(\lambda=2\) these were
+not worked out this round (R038 stands for them).

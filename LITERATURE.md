@@ -90,3 +90,8 @@ Arth Singh, *Lower Bounds for Naslund's Crossing Problem*, submitted 2026-11-15,
 
 - N. Katz, T. Tao, "Bounds on arithmetic projections, and applications to the Kakeya conjecture", Math. Res. Lett. 6 (1999): sums–differences problem; the six-point example on \(\{0,1,3\}^2\) is used in proofs/INVARIANT_LOWER_BOUND.md (from memory of the standard example; the configuration itself is verified by machine in r354.py, the attribution was not re-checked against the paper).
 - T. Karam, "The interplay between bounded ranks of tensors arising from partitions", arXiv:2310.11356 (Mathematika 2024): power lower bounds for products of identity tensors for families of partitions (abstract seen in a web search this round; not read in detail). No source for problem (\(\star\)) itself was found; no novelty claim.
+
+## Round 351 (Claude research session)
+
+- M. Lemm, "New counterexamples for sums-differences", Proc. Amer. Math. Soc. 143 (2015), 3863–3868, arXiv:1404.3745: \(\neg SD(0,1,\infty;\alpha)\) for some \(\alpha>1.77898\) (Theorem 2.1; abstract and statement seen via search; proof not read). Ruzsa's earlier value \(\log27/\log(27/4)\approx1.726\).
+- T. Tao, "Sum-difference exponents for boundedly many slopes, and rational complexity", arXiv:2511.15135: definition of \(\mathrm{SD}(R;s)\), projective invariance, \(1.77898\le\mathrm{SD}(\{0,1,\infty\};-1)\le11/6\), and \(2-c_2/D\le\mathrm{SD}(\{0,1,\infty\};s)\le2-c_1/D\) with \(D\asymp\log(2+|a|+|b|)\) for \(s=a/b\) (read through a machine summary of the PDF, not line by line). Used in R039.

@@ -428,3 +428,7 @@
 ## Round 350 — 2026-11-30
 
 - F015: direct SAT search for cheap invariant balanced decompositions of Q_5 inconclusive (all UNKNOWN).
+
+## Round 351 — 2026-11-30
+
+- R039: the point-set step of R037/R038 is the sums-differences problem; exponent 1.4378 for \(\lambda=2\) (Lemm), ceiling 1.4545 (Katz–Tao); \(\lambda=3\): 1.4354 (own configuration).

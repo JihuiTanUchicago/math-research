@@ -173,3 +173,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R037 (round 343): uses the block argument of LB11 (cross-pair blocks of an invariant lift), R036 (problem (star)), and elementary linear algebra; no dependence on R001-R034.
 
 - R038 (round 346): same proof as R037 with a three-point configuration; no further dependencies.
+
+- R039 (round 351): R037/R038 (key inequality, averaging) plus external inputs: Lemm, Proc. AMS 143 (2015) (lower bound 1.77898), Katz–Tao 1999 (upper bound 11/6), projective invariance and combinatorial formulation as stated in Tao, arXiv:2511.15135.
