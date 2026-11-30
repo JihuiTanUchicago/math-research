@@ -509,3 +509,7 @@ Proved the exact one-coordinate intersection and enumerated ordered cover pairs 
 ## LB47: all 168 common-divisor cover pairs excluded
 
 Puncturing the common coordinate forces incompatible matchings. Recorded the unique residual pure pencil type, proof, script and observed outputs. [Proof](proofs/R034_RANK_TWO_PENCIL_EXCLUSION.md)
+
+## Round 365 — 2026-11-30
+
+- F017: SAT search for 10-product decompositions of Q_5 invariant under a translation fixing no group (and, for comparison, the x-fixing one): both UNKNOWN, encoding not yet calibrated; r381.py.

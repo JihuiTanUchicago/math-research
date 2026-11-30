@@ -36,3 +36,7 @@ r356.py with rank totals 11 to 20: all UNKNOWN after 130 s each; the encoding fi
 ## F016 — joint-cancellation six-row gadget as a general family (round 364)
 
 The two-product six-row gadget for \(\lambda=3\) found at p = 7, 11, 13 does not extend: closed form fails for all primes 19..199 (four rows), and the normal form has no six-row solution at p = 17. See proofs/R034_GENERALIZATION_CLAUDE_01.md section 17.
+
+## F017 — exact 10-product invariant decompositions of Q_5 by SAT (round 365)
+
+r381.py, lambda = 2, p = 5, k = 2 orbit products, no extra products: shift (1,1,2,3) (fixes no group) and (0,1,1,2) (fixes x) both UNKNOWN after 476 s (CryptoMiniSat, native XOR). Uncalibrated: the encoding has not yet reproduced a known satisfiable instance. proofs/R034_GENERALIZATION_CLAUDE_01.md section 18.

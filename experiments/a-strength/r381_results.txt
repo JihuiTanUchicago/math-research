@@ -1,0 +1,2 @@
+p 5 lambda 2 shift (1, 1, 2, 3) orbit products k 2 extra 0 total products 10 vars 58900 equations 969 -> UNKNOWN 476s
+p 5 lambda 2 shift (0, 1, 1, 2) orbit products k 2 extra 0 total products 10 vars 58900 equations 973 -> UNKNOWN 476s

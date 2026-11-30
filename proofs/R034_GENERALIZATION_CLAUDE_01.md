@@ -660,3 +660,36 @@ holds only for those three primes. Consequences: the best general bound
 for \(\lambda=3\) remains R044 (\(\tfrac{23}{68}p^2+O(p)\)); the
 three-rows conjecture is untouched (the search of section 16 never
 exceeded \(3k\)).
+
+## 18. Exact invariant decompositions under a translation fixing no group, p = 5 (round 365, F017)
+
+**Why this class.** Every construction of sections 1 to 16 is a sum of
+orbits of the translation \(b\mapsto b+1\), which fixes the \(x\)-group;
+the three-rows conjecture would cap that class at \(p^2/3+O(p)\), and the
+invariant lower bounds R037 to R039 also concern subgroups fixing a
+group. For a translation fixing no group neither statement applies
+(F014). So this is the only class where a count below \(p^2/3\) is not
+excluded by anything we know.
+
+**Encoding** (`experiments/a-strength/r381.py`). \(h\): shifts
+\((s_1,s_2,s_1+s_2,s_1+\lambda s_2)\) on \((x,y,z,w)\). Unknowns: the
+190 coefficients of each of \(A_1,B_1,\dots,A_k,B_k\) (20 variables,
+\(p=5\)). Identity required exactly:
+\(Q_5=\sum_{j<5}h^j(A_1B_1+\dots+A_kB_k)\) (plus \(e\) free products if
+\(e>0\)). One XOR equation per \(h\)-orbit of quartic monomials, terms
+\(a_i[u]b_i[v]\) over the six ordered splittings. CryptoMiniSat, native
+XOR, one thread.
+
+| shift \((x,y,z,w)\) | \(k\) | \(e\) | products | variables | equations | result |
+|---|---|---|---|---|---|---|
+| \((1,1,2,3)\), fixes no group | 2 | 0 | 10 | 58 900 | 969 | UNKNOWN (476 s) |
+| \((0,1,1,2)\), fixes \(x\) | 2 | 0 | 10 | 58 900 | 973 | UNKNOWN (476 s) |
+
+(973 = 968 orbits of size 5 plus the 5 fixed \(x\)-only monomials.)
+
+**Status.** Nothing is decided: UNKNOWN is not UNSAT, and the encoding
+has not yet been calibrated on an instance known to be satisfiable (for
+the \(x\)-fixing shift, \(k=2\) orbit products plus \(e=3\) invariant
+correction products has the shape of LB34 at \(p=5\), 13 products, and
+the owner's 12 suggests \(e=2\)). Until the solver finds those, the two
+UNKNOWNs carry no information about \(\sigma(Q_5)\le10\).
