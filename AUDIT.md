@@ -385,3 +385,7 @@ space \(S\) (lifts in \(S\) need five products, four suffice).
 ## Phase C fifth batch
 
 [Proof and finite certificates](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md) and experiments/exterior-lb/phase_c5_*. Actual exhaustive elimination on 255 lines, 10795 planes, 97155 triples; exact higher multiplication ranks; all 97155 triple-product tests, 13 survivors, 43 degree-eight ideal survivors, then all 43 relative one-product cases excluded by complete enumeration. Three new solver variants UNKNOWN. Reproduction scripts have adjusted imports to match repository layout. No global exclusion, and prior exceptional LB17 cases remain open. Concurrent round 333 audit and failed searches preserved.
+
+## Phase C sixth batch
+
+[Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md) and experiments/exterior-lb/phase_c6_*: actual complete plane-annihilator computation (10795 planes), 3324 insufficient-dimensional cases and 7470 image-membership exclusions. Final plane excluded in the two possible symplectic cases by analytic projection proof; independent checks of its three slices all nonzero divided square after quotient. All 28 group slices and 255 known support vectors checked. Archived reproduction scripts cleaned from executed versions without changing mathematical computations. No general rank-six UNSAT certificate or unrestricted superlinear lower bound.
