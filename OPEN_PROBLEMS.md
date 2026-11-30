@@ -48,3 +48,11 @@
   A positive answer would replace \(q(d)\approx\sqrt{2d}\) by
   \(\lfloor\sqrt d\rfloor\) in R002 and improve the constants in R003 and
   R006.
+
+## From the audit of R004 (round 311)
+
+- Half-dimension lemma at the boundary: for \(T\in\ker\mu\) of rank
+  \(2r\ge4\), can an \(r\)-dimensional subspace of its support consist of
+  elements of rank greater than \(4r\)? Dimension \(r+1\) is impossible
+  ([proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md)). A positive answer
+  would be a counterexample candidate for the uniqueness threshold in R004.

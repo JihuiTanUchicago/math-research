@@ -127,3 +127,15 @@ follows the synopsis exactly (R002 representative, then R001 on each
 decomposable summand with \(Q=0\)). Conditional on (T) through R002.
 Test for \(s=1\): exhaustive for \(n=6\), sampled for \(n=8\), no
 violation (`r310.py`). The tightness claim was not examined.
+
+## R004, round 311 (finding: one boundary case unproved)
+
+The missing half-dimension lemma was reconstructed in part
+([proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md)). Proved: the
+intersection bound \(\dim(S\cap U)\ge r\) (pure linear algebra); the lemma
+for subspaces of dimension at least \(r+1\) (contraction subspaces plus a
+count of radicals); the case \(r=1\). Not proved: subspaces of dimension
+exactly \(r\), \(r\ge2\). Consequently R004 is established by second-party
+proofs except when \(\dim U'=\dim U=2t\), \(\dim(U\cap U')=2t-r\) and
+\(\dim(S\cap U)=r\ge2\). This is a gap in the available evidence, not a
+counterexample. The original lemma should be recovered for this case.

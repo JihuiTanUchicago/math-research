@@ -107,3 +107,10 @@
 - Complete second-party proof of the upper bound in R003
   ([proofs/KERNEL_SUPPORT_RANK.md](proofs/KERNEL_SUPPORT_RANK.md)), with an
   exhaustive test for \(s=1\), \(n=6\). Status unchanged.
+
+## Round 311 — 2026-11-30
+
+- Partial second-party reconstruction of the half-dimension lemma and of
+  R004 ([proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md)). One boundary
+  configuration remains unproved; recorded in the audit and the open
+  problems. Status unchanged.

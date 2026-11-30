@@ -4267,3 +4267,11 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - T = sum A_i ^ B_i, Q = sum A_i B_i = 0; C = T(phi); phi|_W = <beta, .> with beta = sum_{k<=q'} x_k ^ y_k (R002, d = 2s);
   C = sum_k L_k and L_k = E_k by R001 with Q = 0: rank C <= 4 s q(2s).
 - r310.py: s = 1 (bound 4): n = 6 exhaustive, 878,850 pairs with A B = 0: max rank 4, no violation; n = 8 sample 85,125: same.
+
+## 6ky (round 311) half-dimension lemma reconstructed IN PART; R004 proved except in one boundary configuration
+- H1: S_x = {T(x ^ y)} is a subspace of the support S, all ranks <= 4r, S_x = K_x^perp (K_x = {C in S : iota_x C = 0}).
+- H2: a subspace U' of S with all nonzero ranks > 4r has dim <= r (S_x cap U' = 0 gives dim K_x >= u; a count of radicals gives x
+  with K_x cap U' = 0, so dim K_x <= 2r - u). So dimension >= r + 1 always contains a low-rank element; dimension exactly r: open.
+- H3: dim(S cap U) = 2r - c' and >= c with c' <= c: so >= r. Pure linear algebra.
+- R004 follows except when r >= 2, dim(S cap U) = r (then dim U' = dim U = 2t, dim(U cap U') = 2t - r). r = 1 by R003.
+- No computation this round (r >= 2 needs n >= 10 for a meaningful rank test).
