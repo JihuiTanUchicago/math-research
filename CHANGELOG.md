@@ -396,3 +396,5 @@
 ## Round 343 — 2026-11-30
 
 - R037: superlinear lower bound \(\sigma^H(Q_p)\ge p^{1+\log_72}/12\) for lifts invariant under a translation subgroup of order \(p\) fixing a variable group; proofs/INVARIANT_LOWER_BOUND.md; r354.py.
+
+- [LB38–LB39](proofs/R034_GENERALIZATION_04.md): owner promotes nonharmonic candidate; wider trace-zero pure seed enumeration, exact zero-correction harmonic two-row construction and strength p, verified for seven primes. p5/7 four-row upper now 10/14. Full three-row strength remains unknown. Concurrent R037 preserved.
