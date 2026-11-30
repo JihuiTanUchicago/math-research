@@ -203,3 +203,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R047 (round 377): finite verified identities (witnesses); optimality statements are SAT/UNSAT results of r393.py for fixed pure parts.
 
 - R048 (round 378): finite verified identities (witnesses).
+
+- R049 (round 379): finite verified identities for each listed p; extends R045, R047, R048; LB34 (owner) supplies the pure parts.

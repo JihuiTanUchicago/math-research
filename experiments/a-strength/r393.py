@@ -104,6 +104,7 @@ TRUE=new(); S.add_clause([TRUE])
 # kernel coordinates per row
 cvar=[[new() for _ in range(D)] for a in range(p)]
 import os
+allowed=set(range(p))
 if os.environ.get('R393_ROWS') is not None:
     allowed={int(x) for x in os.environ['R393_ROWS'].split(',') if x!=''}
     for a in range(p):
@@ -113,10 +114,21 @@ if os.environ.get('R393_ROWS') is not None:
 coordvar={}
 for a in range(p):
     for c in range(ncoord):
-        terms=[cvar[a][t] for t in range(D) if kernel[t]>>c&1]
+        terms=[cvar[a][t] for t in range(D) if kernel[t]>>c&1] if (os.environ.get('R393_ROWS') is None or a in allowed) else []
         const=(base_vec[a]>>c)&1
         if not terms: coordvar[(a,c)]=TRUE if const else None; continue
         v=new(); S.add_xor_clause(terms+[v],bool(const)); coordvar[(a,c)]=v
+if os.environ.get('R393_MAXDELTA'):
+    from pysat.card import CardEnc,EncType
+    lits=[]
+    for a in sorted(allowed):
+        for c in range(ncoord):
+            v=coordvar[(a,c)]
+            if v is None or v==TRUE: continue
+            lits.append(-v if (base_vec[a]>>c)&1 else v)
+    cnf=CardEnc.atmost(lits=lits,bound=int(os.environ['R393_MAXDELTA']),top_id=nv[0],encoding=EncType.seqcounter)
+    for cl in cnf.clauses: S.add_clause(cl)
+    nv[0]=max(nv[0],cnf.nv)
 def lvar(a,i,s): return coordvar[(a,2*i*nW+s)]
 def mvar(a,i,t): return coordvar[(a,(2*i+1)*nW+t)]
 # quadric classes of W pairs (s,t)
@@ -151,7 +163,15 @@ t0=time.time(); sat,sol=S.solve()
 print('file',SRC,'p',p,'lambda',lam,'orbit bases',k,'kernel dim',D,'rank <=',R,'vars',nv[0],'equations',neq,'->',{True:'SAT',False:'UNSAT',None:'UNKNOWN'}[sat],'%.0fs'%(time.time()-t0),'| total would be',k*p+R,flush=True)
 if sat and len(sys.argv)>4:
     bestvec=[base_vec[a]^sum(kernel[t] for t in range(D) if sol[cvar[a][t]]) for a in range(p)]
-    pass
+    if os.environ.get('R393_SHOWDELTA'):
+        nmW=lambda b:'yzw'[b//p]+str(b%p)
+        for a in sorted(allowed):
+            for i in range(k):
+                for side,nmS in ((0,'l'),(1,'m')):
+                    for t in range(nW):
+                        c=(2*i+side)*nW+t
+                        if ((bestvec[a]^base_vec[a])>>c)&1:
+                            print('  delta row',a,'base',i,nmS,nmW(t),'| pure parts of base',i,': P=',sorted(''.join(nmW(b) for b in range(nW) if q>>b&1) for q in PP[i]),"P'=",sorted(''.join(nmW(b) for b in range(nW) if q>>b&1) for q in PPp[i]))
 
 # ---- witness: full decomposition from bestvec (orbit products + rank-factorized corrections) ----
 if sat and len(sys.argv)>4:

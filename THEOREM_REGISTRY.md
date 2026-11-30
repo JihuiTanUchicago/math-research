@@ -292,3 +292,7 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R048 | \(\sigma(Q_{17}^{(\lambda=2)})\le108\) (was 109) and \(\sigma(Q_{13}^{(\lambda=3)})\le76\) (was 77). | r393.py exact correction-rank SAT; witnesses `experiments/a-strength/witness_r393_lam2_p17_108.json`, `witness_r393_lam3_p13_76.json`, full expansions equal \(Q_p\) (r372.py). Section 31. | PENDING AUDIT |
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R049 | For every prime \(7\le p\le43\): \(\sigma(Q_p)\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1\) (LB34 minus one; new values 140, 192, 300, 352, 494, 588, 660 at p = 19, 23, 29, 31, 37, 41, 43). Also \(\sigma(Q_{17}^{(3)})\le120\). | Explicit decompositions (r393.py: LB34 pure parts, linear parts of rows {0,1} for p = 1 mod 3 or rows {0,3,p-2} for p = 2 mod 3 changed in the criterion kernel, corrections by rank); full expansions equal \(Q_p\) (r372.py); witnesses in experiments/a-strength. General p open. Section 32. | PENDING AUDIT |

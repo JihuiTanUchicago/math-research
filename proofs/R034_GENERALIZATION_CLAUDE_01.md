@@ -1127,3 +1127,50 @@ groups (first rows of the groups \(\{0,1,2\}\), \(\{3,4,5\}\), \(\{9,10\}\)).
 A general "LB34 minus one" construction is likely along these two
 patterns; the explicit kernel change (closed form in \(p\)) is the next
 step.
+
+## 32. LB34 minus one for every prime 7 <= p <= 43 (round 379, R049)
+
+LB34 gives \(\sigma(Q_p)\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+2\)
+(\(\lambda=2\)): \(\lfloor p/3\rfloor+1\) orbit bases and
+\(\lfloor p/3\rfloor+2\) corrections. With `r393.py`, keeping LB34's
+pure parts and letting only a few rows change their linear parts, one
+correction can be saved:
+
+| \(p\) | \(p\bmod3\) | rows allowed to move | corrections | total | LB34 | solve time |
+|---|---|---|---|---|---|---|
+| 7 | 1 | \(\{0,1\}\) | 3 | 24 | 25 | 0 s |
+| 11 | 2 | \(\{0,3,9\}\) | 4 | 48 | 49 | (round 378) |
+| 13 | 1 | \(\{0,1\}\) | 5 | 70 | 71 | 0 s |
+| 17 | 2 | \(\{0,3,15\}\) | 6 | 108 | 109 | 0 s |
+| 19 | 1 | \(\{0,1\}\) | 7 | **140** | 141 | 1 s |
+| 23 | 2 | \(\{0,3,21\}\) | 8 | **192** | 193 | 0 s |
+| 29 | 2 | \(\{0,3,27\}\) | 10 | **300** | 301 | 1 s |
+| 31 | 1 | \(\{0,1\}\) | 11 | **352** | 353 | 6 s |
+| 37 | 1 | \(\{0,1\}\) | 13 | **494** | 495 | 60 s |
+| 41 | 2 | \(\{0,3,39\}\) | 14 | **588** | 589 | 4 s |
+| 43 | 1 | \(\{0,1\}\) | 15 | **660** | 661 | 106 s |
+
+**R049.** For every prime \(7\le p\le43\):
+\[
+\sigma(Q_p)\le(\lfloor p/3\rfloor+1)\,p+\lfloor p/3\rfloor+1 .
+\]
+Each value is an explicit decomposition whose full expansion equals
+\(Q_p\) (independent `r372.py`; witnesses
+`witness_r393_lam2_p{7,11,13,17,19,23,29,31,37,41,43}_*.json`,
+verification log `r393_round379_verification.txt`). Also
+\(\lambda=3\): \(\sigma(Q_{17}^{(3)})\le120\) (was 121; witness
+`witness_r393_lam3_p17_120.json`).
+
+**Toward a proof for all \(p\).** With an extra cardinality bound on the
+number of changed coefficients (`R393_MAXDELTA`), the saving at
+\(p\equiv1\pmod3\) needs exactly four monomials (three is UNSAT at
+\(p=7\)). In LB34's notation the four changes are, at \(p=7,13,31\):
+for the base product with \(P'=y_uz_{u+1}\), \(P=y_uz_{u+2}+z_{u+1}w_v\)
+(a three-row gadget): \(x_0y_u\) added to \(A\) and \(x_0w_v\) added to
+\(B\) (in the kernel: \(\operatorname{Tr}(y_uP)+\operatorname{Tr}(w_vP')=\operatorname{Tr}(y_uz_{u+1}w_v)\cdot2=0\));
+for the base product with \(P=z_cw_d\), \(P'=0\): \(x_0w_d\) added to
+\(A\) and \(x_1y_e\) added to \(B\) (both in the kernel trivially). The
+cross term \(x_0w_d\cdot x_1y_e\) is what removes the chain end
+\((0,1)\). (At \(p=19\) the solver returned an equivalent variant.) The
+closed form of \(u,v,c,d,e\) in terms of LB34's parameters and a hand
+proof that the residual rank drops by one are the next step.

@@ -173,3 +173,7 @@ For the translation \(g\) fixing the \(x\)-group and products \(A_iB_i\) with fa
 ## Unrestricted nonharmonic two-row strength
 
 For p=7 and lambda=3, the exact strength remains 7 or 8. The fixed-lift single-row block decomposition conjecture is refuted at every pure projection dimension by [LB42](proofs/R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md). The unrestricted seven-product solver timed out; retain the full interval.
+
+## LB34 minus one for all primes (round 379)
+
+Prove \(\sigma(Q_p)\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1\) for all primes \(p\ge7\). Verified for 7 <= p <= 43 (R049); the saving uses a four-monomial change of rows 0, 1 (p = 1 mod 3) or a change of rows 0, 3, p-2 (p = 2 mod 3). Section 32 of proofs/R034_GENERALIZATION_CLAUDE_01.md.

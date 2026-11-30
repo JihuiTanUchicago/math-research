@@ -569,3 +569,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Direct p7 two-row decision checkpoint
 
 [Solver, coverage justification and outputs](experiments/exterior-lb/r034_generalization/decision_p7/README.md). Both unrestricted exact-rank encodings returned UNKNOWN for lambda=3 at rho=8 through 14. LB39's lambda=2 certificate recovered and independently multiplied back at rho=14. Recovered the previously unpublished workspace frontier, added translation-canonical pairing words and processed an unrestricted rho=9 leaf. Continue from frontier.json; no new branch theorem or exact nonharmonic decision.
+
+## Round 379 — 2026-11-30
+
+- R049: LB34 minus one verified for every prime 7 <= p <= 43 (new records at p = 19..43) and sigma(Q_17^(3)) <= 120; minimal four-monomial form of the saving for p = 1 mod 3.
