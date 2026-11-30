@@ -68,3 +68,27 @@ flowchart TD
 
 R023 rests on exact SAT only. No dependency on R001–R021 is used; the link
 to the exterior strength \(\sigma\) is the identity \(s(T)=\sigma(aT)\).
+
+
+## Recovered hardness dependencies
+
+The missing definitions and proof material for R006 and R007 have been supplied. The following graph is the current proof dependency chain for the recovered routes.
+
+~~~mermaid
+flowchart TD
+ Quinlan[Quinlan 2011 arbitrary-field dimension theorem] --> R002
+ R001 --> R003
+ R002 --> R003
+ R002 --> R006
+ R003 --> R006
+ R001 --> R006
+ R001 --> R004
+ R004 --> R007
+ R006 --> R007
+ R029 -. weaker ambient dimension alternative .-> R007
+ SAT[Classical 3-SAT NP-completeness] --> R007
+ CLIQUE[Classical CLIQUE NP-completeness] --> HARD02
+ Elementary[Elementary kernel bound and symplectic completion] --> HARD02
+~~~
+
+See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md), and [HARD02](proofs/HARD02_CLIQUE_HARDNESS.md). HARD02 does not depend on R002–R008. Historical graph notes are preserved.
