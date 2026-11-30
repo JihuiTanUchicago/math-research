@@ -81,3 +81,7 @@ See [EXPLICIT_LOWER_BOUNDS_PHASE_A.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md) 
 ## Phase B literature check
 
 Karam, arXiv:2310.11356v1, §1.2 Question 1.2 and §1.3 Theorem 1.4, https://arxiv.org/html/2310.11356v1, was read in full at these locations. His two-balanced-partition question omits the third pairing; its product-of-two-identity-tensors candidate has all-three-balanced rank one, so cannot be imported. The 2023 open-question context calibrates the difficulty but does not establish a current best-known theorem. Historical Theorem M (Claude NOTES §6bd) already contains LB05; see Phase B note for distinction from LB06.
+
+## November 2026 crossing-problem update
+
+Arth Singh, *Lower Bounds for Naslund's Crossing Problem*, submitted 2026-11-15, https://www.alphaxiv.org/abs/2611.naslund-lower-bound, reports Lean-verified bounds P(n)≥67n/49 for n≥7 and related linear bounds over every field. Sources: https://github.com/Arth-Singh/crossing-lower-bounds (tag lean-v1); inspected Challenge.lean statement/definitions and beginning of SixtySevenFortyNinths.lean (hugo_L7_core). No local Lean build or full proof audit. Their rank permits only two balanced pairings and their crossing tensor has rank one in the third, so their result is not a lower bound on our exterior strength. The paper's reported slice-space barrier is relevant context but not imported as an unrestricted theorem. See [Phase C proof note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md).

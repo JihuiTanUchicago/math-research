@@ -112,3 +112,7 @@ The user's latest instructions supersede historical algorithm-side directions ab
 ## Phase B follow-up
 
 [Phase B second batch](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B.md): recovered Theorem M and extended it to a nonzero residual divided-power ideal condition; ruled out the natural pair-sum rule for odd cyclic AP; obtained additional exact small values and certified intervals. No explicit superlinear lower bound yet. Active scope and lack of deadline are unchanged.
+
+## Phase C initial batch (Phase B still partially open)
+
+[EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md) records LB08–LB11. All three full flattenings can occur at strength two, so full flattenings are not a reliable strength certificate. New four-partite MDS-code candidate Q_p has p≤σ≤p² and h_gamma≤p−2; invariant balanced rank sum is exactly p², with quadratic lower bound for invariant exterior lifts only. Active target: quantify arbitrary symmetry-breaking cancellation. AP9/AP10/XOR10 remain unresolved after timeout; no lower-bound inference from it. No SAT algorithm or FPT/hardness optimization, no deadline.

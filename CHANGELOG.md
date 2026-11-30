@@ -270,3 +270,10 @@
   in [proofs/R009_DEFINITION.md](proofs/R009_DEFINITION.md), with the
   elementary facts checked (\(d(0)=4\), trivial lower bound). No status
   changed.
+
+## Exterior lower bounds: initial Phase C batch
+
+- Added [LB08–LB11](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md): strength-two full-flattening counterexample, four-partite code candidate, divided-power deficit, invariant quadratic lower bounds and orbit tradeoff.
+- Added executed scripts and output under experiments/exterior-lb/phase_c_*. Rechecked four prior certificates; nine pivot-normalized solver branches returned unknown, no exact values newly established for AP9/AP10/XOR10.
+- Updated literature with the November 2026 Lean-reported lower bounds for Naslund's two-partition crossing problem; no transfer to the three-partition model claimed.
+- Preserved concurrent Phase A audit, R032 and R009 reconstruction.
