@@ -152,3 +152,9 @@ The user's latest instructions supersede historical algorithm-side directions ab
 ## Phase C tenth batch
 
 [Joint contraction and graph recovery](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md) (LB32–LB33): in case (5,4), b=0, the three contractions modulo c must span exactly two dimensions and c≠0. All 7704 dimension-three pairs surviving LB31 excluded by exact linear computations and finite enumeration; 210 pairs in 12 orbits remain. The b≠0 branch and case (6,6) remain open. Concurrent round 337 gauge normalization and divided-cube identity preserved. Ordinary sigma(Q3) remains 3 or 4; no general superlinear bound.
+
+## ACTIVE DIRECTION (owner supersedes Phase C): R034 generalization only
+
+Freeze ordinary Q3 decision: 3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠维数 ≥ 2 的情形、秩零与秩二纯 lift、秩四纯核 b = 0 分支的三维收缩像；剩余情形见归档。Retain every previous proof, audit, script and unresolved record. No further work on the 12 dimension-two orbits, b≠0, or rank-six pure kernel. LB33 graph recovery is the R008 step-5 mechanism reused, not a new technique. Other agents should respect this change of research scope.
+
+[R034 generalization, batch 1](proofs/R034_GENERALIZATION_01.md): exact translated three-row gadget extracted from the archived first witness, explicit general construction σ(Q_p)≤p²/3+O(p). Actual lengths p=5:13, p=7:25 (tie LB12); p=11:49 vs61, p=13:71 vs85, p=31:353 vs481. Second original solver witness not available in repository, so a separately verified symmetry image was analyzed and clearly labeled. The new bound saves Θ(p²) from LB12 but remains quadratic. No growth exponent decision. Continue improving R034 construction, with priority to larger row coverage or shared orbits; no new subproblems or optional divided-power task before completing this direction. Only report milestones of steps 2 or 3, otherwise archive silently.
