@@ -160,3 +160,14 @@ polynomial in \(t,s,r\). This is the probe family reported in R006.
 
 Review status: written and checked by its author only. No numerical test
 (the threshold exceeds any instance that can be enumerated).
+
+## Auditor revision (2026-11-30, second AI audit)
+
+No statement was changed. Record: [audits/AUDIT_PROBE_GADGET.md](../audits/AUDIT_PROBE_GADGET.md).
+Second AI audit: no gap found. Ingredients tested numerically (identity (1), Step 1 for
+\(\varrho=2\) where the bound \(2\varrho\) is attained, the rank formula of Step 3, the probe
+lemma for \(\ell\le5\), \(k\le6\)); the theorem itself is beyond enumeration, as the author says.
+
+Remark. \(\sum_{i>2s}A_i\wedge B_i=\sum_{l\le r_0}a_l\wedge m'_l\), so
+\(\operatorname{rank}H_0\le2s+2r_0\) and the proof of item 2 works under the weaker hypothesis
+\(R\ge8(\sigma(\widehat Q)+s+r_0)^2\). The stated theorem is unaffected.

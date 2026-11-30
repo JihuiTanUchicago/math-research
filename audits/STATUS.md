@@ -21,8 +21,8 @@ that is not an auditor commit.
 | 11 | LOW_RANK_REPRESENTATIVE.md (R002, conditional) | done | 2026-11-30 | 9f1f1a7 | no gap found; (T) verified exhaustively over F2 for r <= 4, hence R002 free of citations for d <= 9; three remarks | cited theorem (Quinlan 2011) not read by the auditor; positive control and second implementation of the r = 4 search |
 | 12 | KERNEL_SUPPORT_RANK.md (R003) | done | 2026-11-30 | 8af9449 | no gap found; count 878,850 reproduced; free of citations for s <= 4; two remarks | final inequality tested only for s = 1; tightness claim has no proof |
 | 13 | ADDITIVITY_HIGH_RANK.md (R028) | done | 2026-11-30 | 44eaa4b | theorem: no gap found; Remark 2 false as written (counterexample Q' = P), corrected by adding U' cap B = 0; unstated fact in step 4 written out | rederive through R004; Remark 3 against R006 |
-| 14 | PROBE_GADGET.md (R029) | no | | | | |
-| 15 | DIRECT_SUM_2C5.md sections 2 to 3 | no | | | | |
+| 14 | PROBE_GADGET.md (R029) | done | 2026-11-30 | HEAD 0e11176 (shallow clone; blob in the audit file) | no gap found; ingredients tested; remark: threshold 8(t'+s+r_0)^2 suffices | compare definitions with R006_SHARP_FORCING.md; how R007 quotes R029 (item 22) |
+| 15 | DIRECT_SUM_2C5.md sections 2 to 3 | done | 2026-11-30 | HEAD 0e11176 (shallow clone; blob in the audit file) | no gap found (sections 1 to 3); two clarifications (choice of h'_5, h'_6 with b = 0; t < 4 by padding) | do the second-order scripts use the conventions of (SO) and of Lemma 3.5 exactly (item 16) |
 | 16 | DIRECT_SUM_2C5.md sections 4 to 9 (hand lemmas, case table logic; cheap scripts only) | no | | | | |
 | 17 | COUNTING_CUT_LIFT.md | no | | | | |
 | 18 | CNF_CUT_OVERLAP.md | no | | | | |
@@ -74,3 +74,19 @@ that is not an auditor commit.
   Checklist extended with items 22 to 25 (proof files present in proofs/
   that were not listed). Setup note: detached HEAD at start; add_repo not
   available; the web search tool returned links without text.
+- 2026-11-30, run 6: items 14 and 15. No GAP or ERROR. Proof files touched by
+  the auditor: PROBE_GADGET.md, DIRECT_SUM_2C5.md (appended "Auditor
+  revision", remarks only). Scripts: audits/scripts/audit_probe_gadget.py
+  (5 s), audits/scripts/audit_2c5_sec2_3.py (1 s). Setup notes: the clone
+  is SHALLOW (depth 50) and local main is stale and looks "unrelated" to
+  origin/main: start with 'git checkout -B main origin/main' (nothing local
+  is lost in a fresh clone). Because of the shallow history, 'git log -1 --
+  <file>' returns the boundary commit for old files; from this run on the
+  audit files record the git blob hash of the audited file ('git
+  hash-object <file>'), which is the reliable way to detect a later change
+  ('git diff <audit commit> HEAD -- <file>' also works within the depth).
+  New proof files have appeared since the checklist was extended
+  (INVARIANT_LOWER_BOUND.md, R034_GENERALIZATION_02 to 04,
+  R034_TWO_ROW_COMPATIBILITY_02.md, R034_TWO_ROW_EQUALITY_OBSTRUCTION.md,
+  HARDNESS_ROUTE_NOTES.md, LOWER_BOUND_METHODS_NOTES.md, the .tex files in
+  proofs/): they fall under item 26.

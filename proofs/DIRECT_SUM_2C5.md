@@ -261,3 +261,15 @@ The weakest links, in order: (1) correctness of sat/so8 (carries four rows of th
 
 NOT PROVED: whether s(2 C5) is 5 or 6; anything about 5-pair decompositions (killers of dimension 9 and 10 occur there);
 additivity of s in general; any consequence for complexity lower bounds.
+
+## Auditor revision (2026-11-30, second AI audit, sections 1 to 3 only)
+
+No statement was changed. Record: audits/AUDIT_DIRECT_SUM_2C5.md. Second AI audit of sections 1 to 3: no gap found.
+Sections 4 to 9 are not covered by this note. Two clarifications:
+ (a) Section 1. Every quadratic element of the squarefree ring in a, z_1..z_n is a l + A with l in V and A in E_2, so s(T) is
+     the strength sigma(aT) of MASTER.md. A solution of (L), (S) with t < 4 gives one with t = 4 by adding zero products, so
+     excluding t = 4 excludes all t <= 4.
+ (b) Lemma 2.4, case (r = 6, rad = 2). The normal form uses vectors h'_5, h'_6 orthogonal to h_1..h_4 with b(h_5, h'_5) =
+     b(h_6, h'_6) = 1, b(h_5, h'_6) = b(h_6, h'_5) = 0 AND b(h'_5, h'_6) = 0; then Psi = sum_{j<=4} h*_j (x) Q_j + h'_5 (x) Q_5 +
+     h'_6 (x) Q_6 + h_5 (x) R_1 + h_6 (x) R_2. The last condition can always be met (replace h'_6 by h'_6 + h_5 if needed);
+     without it (S) would contain an extra term Q_5 Q_6. In Lemma 2.4 "up to gauge" only means a choice of bases.
