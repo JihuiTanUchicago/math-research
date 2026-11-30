@@ -1,8 +1,8 @@
-2 = 181
-2 = 265
-2 = 421
-2 = 481
-2 = 685
-2 = 841
-2 = 925
-2 = 145
+experiments/a-strength/witness_r393_lam2_p19_140.json p 19 lambda 2 products 140 equals Q_p: True | (p^2+1)/2 = 181
+experiments/a-strength/witness_r393_lam2_p23_192.json p 23 lambda 2 products 192 equals Q_p: True | (p^2+1)/2 = 265
+experiments/a-strength/witness_r393_lam2_p29_300.json p 29 lambda 2 products 300 equals Q_p: True | (p^2+1)/2 = 421
+experiments/a-strength/witness_r393_lam2_p31_352.json p 31 lambda 2 products 352 equals Q_p: True | (p^2+1)/2 = 481
+experiments/a-strength/witness_r393_lam2_p37_494.json p 37 lambda 2 products 494 equals Q_p: True | (p^2+1)/2 = 685
+experiments/a-strength/witness_r393_lam2_p41_588.json p 41 lambda 2 products 588 equals Q_p: True | (p^2+1)/2 = 841
+experiments/a-strength/witness_r393_lam2_p43_660.json p 43 lambda 2 products 660 equals Q_p: True | (p^2+1)/2 = 925
+experiments/a-strength/witness_r393_lam3_p17_120.json p 17 lambda 3 products 120 equals Q_p: True | (p^2+1)/2 = 145
