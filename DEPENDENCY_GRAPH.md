@@ -187,3 +187,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB42 depends on Theorem M for minimality (as invoked by LB40), elementary exterior multiplication and invariance of the projected factor span. It does not depend on LB41 or on the solver.
 
 - LB43 uses LB40, the common pure factors, and pairwise intersection at most one across rows. [Proof](proofs/R034_TWO_ROW_COORDINATE_COVERS.md)
+
+- LB44 uses LB40's common factors and block-line cover lemma, followed by coordinate projection and coefficient comparison. [Proof](proofs/R034_ONE_COORDINATE_COVER.md)

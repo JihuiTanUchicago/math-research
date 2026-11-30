@@ -178,3 +178,7 @@ Freeze ordinary Q3 decision: 3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠�
 ## Two-row checkpoint
 
 LB43 excludes two coordinate linear covers at pure dimension seven. At least one block line must mix coordinates in that case. The unrestricted interval is [7,8]. [Proof](proofs/R034_TWO_ROW_COORDINATE_COVERS.md)
+
+## Active two-row checkpoint
+
+LB44 excludes even one coordinate cover at pure dimension p. Both rows must have a mixed block line. Unrestricted p7 strength remains in [7,8]. [Proof](proofs/R034_ONE_COORDINATE_COVER.md)
