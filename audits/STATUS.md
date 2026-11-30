@@ -24,9 +24,9 @@ that is not an auditor commit.
 | 14 | PROBE_GADGET.md (R029) | done | 2026-11-30 | HEAD 0e11176 (shallow clone; blob in the audit file) | no gap found; ingredients tested; remark: threshold 8(t'+s+r_0)^2 suffices | compare definitions with R006_SHARP_FORCING.md; how R007 quotes R029 (item 22) |
 | 15 | DIRECT_SUM_2C5.md sections 2 to 3 | done | 2026-11-30 | HEAD 0e11176 (shallow clone; blob in the audit file) | no gap found (sections 1 to 3); two clarifications (choice of h'_5, h'_6 with b = 0; t < 4 by padding) | do the second-order scripts use the conventions of (SO) and of Lemma 3.5 exactly (item 16) |
 | 16 | DIRECT_SUM_2C5.md sections 4 to 9 (hand lemmas, case table logic; cheap scripts only) | done | 2026-11-30 | blob before the auditor note: see the audit file | hand part: no gap found; DATA of section 4, orbit counts, group of 8(b), first order of 6.1 reproduced independently; two clarifications (conventions of the counts; Darboux basis of B) | the heavy computations are NOT reproduced: reimplement 3.5 for one (3,4,0) pair, first order for (2,2,3), rerun the exact instances with an independent encoder |
-| 17 | COUNTING_CUT_LIFT.md | no | | | | |
-| 18 | CNF_CUT_OVERLAP.md | no | | | | |
-| 19 | CONDITIONED_CONTRACTION.md | no | | | | |
+| 17 | COUNTING_CUT_LIFT.md | done | 2026-11-30 | blob 88e60f9d66 (HEAD 6ce667d) | no gap found; dangling pointer to the rank check annotated | sharpness of the truncated count modulo 2^p is neither claimed nor tested |
+| 18 | CNF_CUT_OVERLAP.md | done | 2026-11-30 | blob 3890874f46 (HEAD 6ce667d) | no gap found | nothing specific; no registry row depends on it |
+| 19 | CONDITIONED_CONTRACTION.md | done | 2026-11-30 | blob c3c3582fee (HEAD 6ce667d) | no gap found | exponents quoted from the ETH preprints not checked |
 | 20 | FPT_SUMMARY.md and FPT_REFEREE_NOTES.md (consistency with steps) | no | | | | |
 | 21 | papers/paper_I.tex | no | | | | |
 | 22 | R006_SHARP_FORCING.md, R007_LINEAR_HARDNESS.md, HARD02_CLIQUE_HARDNESS.md (each has an _AUDIT.md by the author family; audit independently) | no | | | | |
@@ -99,3 +99,11 @@ that is not an auditor commit.
   experiments/a-strength). Setup: detached HEAD, 'git checkout -B main
   origin/main'; add_repo not available; fetch showed a forced update of the
   remote-tracking ref only (shallow clone). Next: item 17.
+- 2026-11-30, run 8: items 17, 18 and 19 (three short notes of the
+  suspended counting direction, no registry rows). No GAP or ERROR. Proof
+  file touched by the auditor: COUNTING_CUT_LIFT.md (appended "Auditor
+  revision": pointer only). Script: audits/scripts/audit_counting_notes.py
+  (0.4 s). Setup: detached HEAD, 'git checkout -B main origin/main';
+  add_repo not available. Next: item 20 (FPT_SUMMARY.md and
+  FPT_REFEREE_NOTES.md against the audited steps; state the estimate
+  <= f(t) + n noted under item 8).

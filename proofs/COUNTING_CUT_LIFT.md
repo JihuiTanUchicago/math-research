@@ -61,3 +61,13 @@ the resulting local savings survive across the full contraction.
 
 The algebraic proof is self-contained. See the exact-rank check below
 for a finite sanity check of the sharp example.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+No mathematical change. The sentence "See the exact-rank check below"
+in the Reproducibility section points to nothing in this file; the check
+it refers to is `experiments/check_counting_cut_lift.py` (output in
+`experiments/check_counting_cut_lift.txt`, reproduced by the auditor).
+An independent test of the signed expansion, of both truncation claims
+and of the rank of the sharp example is `audits/scripts/audit_counting_notes.py`.
+Details: `audits/AUDIT_COUNTING_CUT_LIFT.md`.
