@@ -129,3 +129,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 ## Phase C fifth batch
 
 [LB19–LB21](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md) exclude rank-six Q3 lifts sharing at least three dimensions with the R034 support; any successful rank reduction from that lift needs a kernel correction of rank at least ten. The cases with support intersection 0,1,2 remain open, as does a general O(p) construction. Avoid repeating low-rank local walks or treating dimension of an allowed factor space as evidence of global progress. Three new solver variants returned UNKNOWN; ordinary Q3∈[3,4].
+
+## Phase C sixth batch
+
+[LB22–LB24](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md) exclude all rank-six Q3 lifts with support intersection ≥2 with the known witness U. Of 255 nonzero shared lines, f0+f1 is excluded by group projection; the remaining lines and disjoint supports are not decided. New global condition QABC=0 on any rank-six support is the next promising direction. Do not interpret the number of local intersection cases excluded as a percentage of the global problem. The general MDS superlinear lower bound and O(p) construction both remain open.
