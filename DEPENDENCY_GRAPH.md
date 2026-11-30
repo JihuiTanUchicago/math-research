@@ -154,3 +154,6 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 
 - LB25: R010, disjoint-triple quotient lemma, exhaustive finite binary enumeration.
 - LB26: LB25, code symmetries, symplectic restriction rank, elementary zero-product classification.
+
+- LB27: Theorem M, symplectic completion and coordinate slices.
+- LB28: LB26–LB27, LB24, R010, finite plane and shared factor enumeration; independent final-check routine.

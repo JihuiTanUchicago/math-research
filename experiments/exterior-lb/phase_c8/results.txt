@@ -1,0 +1,25 @@
+Actual local execution outputs (2026-11-30 UTC).
+0 planes 43435 gamma2-zero support histogram [(3, 147), (5, 1029), (7, 343)] admissible ordered bases 7056
+1 planes 43435 gamma2-zero support histogram [(3, 147), (5, 1029), (7, 343)] admissible ordered bases 7056
+2 planes 43435 gamma2-zero support histogram [(3, 147), (5, 1029), (7, 343)] admissible ordered bases 7056
+3 planes 43435 gamma2-zero support histogram [(3, 21), (5, 441), (7, 441)] admissible ordered bases 2772
+4 planes 43435 gamma2-zero support histogram [(5, 98), (6, 441)] admissible ordered bases 3234
+5 planes 43435 gamma2-zero support histogram [(5, 98), (6, 441)] admissible ordered bases 3234
+6 planes 43435 gamma2-zero support histogram [(5, 98), (6, 441)] admissible ordered bases 3234
+even slice 4 admissible lines Counter() zero admissible False
+even slice 5 admissible lines Counter() zero admissible False
+even slice 6 admissible lines Counter() zero admissible False
+exact ordered radical coefficient-map triples 3624250608
+compatible first pairs 981288 all three even constraints 9268830 all seven constraints 640872
+slice 0 distinct L 1176 compatible (L,M) 2245278
+slice 1 distinct L 1176 compatible (L,M) 2245278
+slice 2 distinct L 1176 compatible (L,M) 2245278
+slice 3 distinct L 462 compatible (L,M) 673554
+slice 4 distinct L 539 compatible (L,M) 166992
+slice 5 distinct L 539 compatible (L,M) 166992
+slice 6 distinct L 539 compatible (L,M) 166992
+first common M 1,62 maps 13,18 55,21 10,47
+normalized maps 106812 maps with common M 36 (map,M) 72
+cases 72 G counts (before and after each of seven slice tests) 1179576 7488 36 36 0 0 0 0
+independent first-three survivors: {(True, True, True, False): 36}
+No unrestricted rank-six exclusion.

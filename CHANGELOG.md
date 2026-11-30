@@ -331,3 +331,7 @@
 ## Phase C seventh batch
 
 - Added [LB25–LB26](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md) and complete finite slice-cover enumeration, independently checked surviving first-slice records, and a five-dimensional cover certificate. Concurrent FPT audits preserved without changing active scope.
+
+## Phase C eighth batch
+
+- Added [LB27–LB28](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md), complete slice compatibility and shared pure pair elimination; preserved runnable computation scripts and actual output. No global rank-six exclusion.
