@@ -693,3 +693,21 @@ the \(x\)-fixing shift, \(k=2\) orbit products plus \(e=3\) invariant
 correction products has the shape of LB34 at \(p=5\), 13 products, and
 the owner's 12 suggests \(e=2\)). Until the solver finds those, the two
 UNKNOWNs carry no information about \(\sigma(Q_5)\le10\).
+
+## 19. Calibration of the exact SAT encoding fails (round 366, F018)
+
+`r381.py` on the \(x\)-fixing shift \((0,1)\), \(p=5\), \(\lambda=2\), 240 s:
+
+| \(k\) | \(e\) | products | variables | equations | result | known status |
+|---|---|---|---|---|---|---|
+| 5 | 0 | 25 | 147 250 | 973 | SAT in 0 s (witness verified by r372.py) | trivially SAT (monomial orbits) |
+| 2 | 3 | 13 | 148 223 | 4 845 | UNKNOWN (242 s) | SAT (LB34 shape) |
+
+The solver does not find a 13-product decomposition known to exist in
+exactly this form. So the encoding, as it stands, cannot decide anything
+non-trivial at \(p=5\), and the UNKNOWNs of section 18 (F017) carry no
+information. Required for any further use: a much smaller search space
+(restrict factors to cross-type monomials, \(x\)-degree at most one,
+symmetry breaking), or a two-step method (orbit products from a row
+criterion, corrections by linear algebra), which is what made sections 9
+to 14 work for the \(x\)-fixing shift.

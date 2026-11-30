@@ -4537,3 +4537,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mz (round 364) section-16 gadget fails for p >= 17 (4 rows for p >= 19; no six-row solution in the normal form at p = 17). Sporadic. F016.
 
 ## 6na (round 365) r381 exact h-invariant decompositions, p=5, lambda=2, k=2, e=0: shift (1,1,2,3) UNKNOWN 476 s; shift (0,1,1,2) UNKNOWN 476 s. Not calibrated (LB34 shape k=2, e=3 at x-fixing should be SAT). F017. User asked (08:41 PT) for reports in the style of the owner's LB46 report.
+
+## 6nb (round 366) calibration: (0,1) k=5 e=0 SAT 0 s; k=2 e=3 (13, LB34 shape) UNKNOWN 242 s. Encoding useless as is. F018. Next: two-step method for a shift fixing no group.

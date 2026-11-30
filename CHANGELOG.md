@@ -513,3 +513,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 365 — 2026-11-30
 
 - F017: SAT search for 10-product decompositions of Q_5 invariant under a translation fixing no group (and, for comparison, the x-fixing one): both UNKNOWN, encoding not yet calibrated; r381.py.
+
+## Round 366 — 2026-11-30
+
+- F018: exact SAT encoding fails calibration (known 13-product instance UNKNOWN); F017 results void of information.

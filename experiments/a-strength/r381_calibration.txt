@@ -1,0 +1,3 @@
+p 5 lambda 2 shift (0, 1, 1, 2) orbit products k 5 extra 0 total products 25 vars 147250 equations 973 -> SAT 0s
+witness written witness_h_lam2_p5_25.json
+p 5 lambda 2 shift (0, 1, 1, 2) orbit products k 2 extra 3 total products 13 vars 148223 equations 4845 -> UNKNOWN 242s

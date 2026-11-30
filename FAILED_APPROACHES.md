@@ -40,3 +40,7 @@ The two-product six-row gadget for \(\lambda=3\) found at p = 7, 11, 13 does not
 ## F017 — exact 10-product invariant decompositions of Q_5 by SAT (round 365)
 
 r381.py, lambda = 2, p = 5, k = 2 orbit products, no extra products: shift (1,1,2,3) (fixes no group) and (0,1,1,2) (fixes x) both UNKNOWN after 476 s (CryptoMiniSat, native XOR). Uncalibrated: the encoding has not yet reproduced a known satisfiable instance. proofs/R034_GENERALIZATION_CLAUDE_01.md section 18.
+
+## F018 — calibration of the exact invariant SAT encoding (round 366)
+
+r381.py cannot find the 13-product x-fixing decomposition of Q_5 (k = 2 orbit products + 3 free products, LB34 shape) in 242 s; only the trivial 25-product instance is solved. The encoding is unusable without heavy restriction. proofs/R034_GENERALIZATION_CLAUDE_01.md section 19.
