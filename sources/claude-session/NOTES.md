@@ -4515,3 +4515,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mo (round 353) SLSQP entropy optimizer r361: SD_3 >= 1.8505 (4x3 grid), SD_4 >= 1.8798, SD_5 >= 1.8930 (certified by rounding); exponents 1.4596, 1.4680, 1.4717.
 
 ## 6mp (round 354) manuscript section 6 (R039); type-class lemma: lambda >= 3 exponents need only certified entropies.
+
+## 6mq (round 355) r362 (lambda parameter in r350): lambda=3 never 3 rows (p=7: 0/82876 valid; p=11: 0/23533); lambda=2 control 61/25393.

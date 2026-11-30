@@ -1,0 +1,5 @@
+lambda 2 p 7 trials 60000 histogram of covered rows (valid pairs only): {0: 14, 1: 628, 2: 1148, 3: 3}
+lambda 3 p 7 trials 60000 histogram of covered rows (valid pairs only): {0: 12, 1: 593, 2: 1186}
+lambda 3 p 7 trials 5000000 histogram of covered rows (valid pairs only): {0: 670, 1: 27449, 2: 54757}
+lambda 3 p 11 trials 2500000 histogram of covered rows (valid pairs only): {0: 86, 1: 5825, 2: 17622}
+lambda 2 p 7 trials 1500000 histogram of covered rows (valid pairs only): {0: 210, 1: 8516, 2: 16606, 3: 61}

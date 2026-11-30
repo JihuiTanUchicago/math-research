@@ -224,3 +224,29 @@ p\rho_p\ge\frac12p^{1+\log_72}\), see
 [INVARIANT_LOWER_BOUND.md](INVARIANT_LOWER_BOUND.md) (R037). So every
 orbit-gadget construction needs at least \(p^{1.356}/12\) products; the
 quadratic order remains a heuristic.
+
+## 8. The criterion R035 applied to \(\lambda=3\) (round 355): no three-row orbit product found
+
+`experiments/a-strength/r362.py` is `r350.py` with the shift of \(w\)
+equal to \(\lambda\) (criterion of section 1; random sparse cross-type
+\(P,P'\) with up to 4 monomials each; `r362_results.txt`). Valid pairs
+(\(\operatorname{Tr}(PP')=0\)) by number of covered rows:
+
+| \(\lambda\) | \(p\) | trials | 0 rows | 1 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| 2 | 7 | 1.5M | 210 | 8516 | 16606 | 61 |
+| 3 | 7 | 5M | 670 | 27449 | 54757 | 0 |
+| 3 | 11 | 2.5M | 86 | 5825 | 17622 | 0 |
+
+So in this class the non-harmonic code \(\lambda=3\) has no orbit product
+covering three rows (82 876 valid pairs at \(p=7\)), while for
+\(\lambda=2\) about one valid pair in 400 does. This agrees with the
+owner's LB38/LB41 (template covers two rows unless the cross ratio is
+harmonic) on a larger class of pure parts, and leaves \((p^2+1)/2\) as
+the best general bound for \(\lambda=3\). Not a proof.
+
+Remark (both sides now point the same way): the harmonic code
+\(\lambda=2\) is the one with the better constructions (\(p^2/3\)) and the
+weaker provable invariant lower bound (method ceiling \(p^{1.4545}\),
+R039); for \(\lambda\ge3\) the constructions are worse and the invariant
+lower bounds better (\(p^{1.4596}\) and up).

@@ -444,3 +444,7 @@
 ## Round 354 — 2026-11-30
 
 - Manuscript papers/invariant_lower_bound.tex/pdf updated (Section 6: sums-differences connection, R039, table); type-class lemma making the \(\lambda\ge3\) exponents independent of the quoted entropy/cardinality equivalence.
+
+## Round 355 — 2026-11-30
+
+- R035 criterion applied to \(\lambda=3\) (r362.py): no three-row orbit product among 82 876 valid sparse pairs at p = 7 and 23 533 at p = 11 (control \(\lambda=2\): 61 of 25 393). Evidence only.
