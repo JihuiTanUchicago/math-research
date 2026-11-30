@@ -170,6 +170,8 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 
 For the translation \(g\) fixing the \(x\)-group and products \(A_iB_i\) with factors linear in \(x\) plus pure: do \(k\) products per orbit cover at most \(3k\) rows of \(Q_p^{(\lambda)}\)? Proved: rows \(\le\) number of cross-type pure monomials. Evidence: exhaustive single products at p = 5, exhaustive four-monomial spokes at p = 11 (proofs/R034_GENERALIZATION_CLAUDE_01.md sections 4, 15). Also open: tiles for infinitely many N (R044).
 
+Update (round 387): one product with P' a monomial and |P| <= 2 is settled for all primes (R054: <= 3 rows, <= 2 unless lambda harmonic). Next case: |P| = 3 and general P'.
+
 ## Unrestricted nonharmonic two-row strength
 
 For p=7 and lambda=3, the exact strength remains 7 or 8. The fixed-lift single-row block decomposition conjecture is refuted at every pure projection dimension by [LB42](proofs/R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md). The unrestricted seven-product solver timed out; retain the full interval.
@@ -181,5 +183,3 @@ Prove \(\sigma(Q_p)\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1\) for all pri
 Update (round 380): LB34 minus one is proved for p = 1 mod 3 (R050); for p = 2 mod 3 a closed form is verified for 11 <= p <= 59, hand proof pending.
 
 Update (round 381): LB34 minus one is proved for all primes (R050). Open: LB34 minus two (p = 5: impossible within LB34's pure parts, r393 UNSAT; p = 7 and 13 within R050's pure parts UNKNOWN; restricted row sets near the second chain end UNSAT).
-
-Update (round 387): one product with P' a monomial and |P| <= 2 is settled for all primes (R054: <= 3 rows, <= 2 unless lambda harmonic). Next case: |P| = 3 and general P'.
