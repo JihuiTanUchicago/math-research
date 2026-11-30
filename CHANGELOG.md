@@ -207,3 +207,12 @@
   [proofs/GRAPH_STRENGTH_MOD_IDEAL.md](proofs/GRAPH_STRENGTH_MOD_IDEAL.md).
   A reduction from 3-colourability is stated conditionally on Claim X
   (open problem added). No hardness claim.
+
+
+## Originating-conversation proof recovery (2026-11-29)
+
+- Archive [R006 sharp forcing](proofs/R006_SHARP_FORCING.md), restoring the O(t^{3/2}) probe threshold.
+- Archive [R007 linear hardness](proofs/R007_LINEAR_HARDNESS.md): t≤86m, n=O(m^{3/2}); main Paper I hardness proof.
+- Archive [HARD02 CLIQUE hardness](proofs/HARD02_CLIQUE_HARDNESS.md): independent alternative.
+- Identify the arbitrary-field theorem of Quinlan (2011) for R002 and downstream proofs.
+- Update MASTER, registry, dependency graph, open problems, audit and literature. Historical proofs and statuses are preserved; no new tests or external audit.

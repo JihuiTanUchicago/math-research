@@ -48,3 +48,8 @@ dimension at least \(r^2-d\). By (T), \(r^2-d\le r(r-1)/2\), i.e.
    \(\mathbb F_2\)).
 
 Review status: written and checked by its author only; conditional on (T).
+
+
+## Field-hypothesis update
+
+The published abstract of Rachel Quinlan (2011), [DOI 10.1016/j.laa.2010.11.038](https://doi.org/10.1016/j.laa.2010.11.038), explicitly states the trivial-spectrum dimension theorem over any field. Over F_2, I+L invertible for every element of L implies L has no nonzero ground-field eigenvalue. Thus (T) in this proof holds for the field used here. See [R006_SHARP_FORCING](R006_SHARP_FORCING.md) §1 and LITERATURE.md. The original conditional wording is retained as historical provenance; there is no outstanding field hypothesis for the application. Independent proof audit and novelty review remain pending.
