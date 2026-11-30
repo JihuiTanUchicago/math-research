@@ -517,3 +517,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 366 — 2026-11-30
 
 - F018: exact SAT encoding fails calibration (known 13-product instance UNKNOWN); F017 results void of information.
+
+## Round 367 — 2026-11-30
+
+- r382.py restricted exact encoding: calibrated (finds sigma(Q_5) <= 12 in 21 s); Q_5 = three orbits of the translation (1,1) fixing no group (15 products, no corrections); 10 to 13 for that shift UNKNOWN.

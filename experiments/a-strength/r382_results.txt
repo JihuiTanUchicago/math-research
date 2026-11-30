@@ -1,0 +1,7 @@
+p 5 lambda 2 shift (0, 1, 1, 2) k 2 e 3 total 13 vars 40605 equations 1685 -> SAT 0s
+p 5 lambda 2 shift (0, 1, 1, 2) k 2 e 2 total 12 vars 39440 equations 1685 -> SAT 21s
+p 5 lambda 2 shift (0, 1, 1, 2) k 2 e 1 total 11 vars 38275 equations 1685 -> UNKNOWN 243s
+p 5 lambda 2 shift (1, 1, 2, 3) k 2 e 2 total 12 vars 39440 equations 1685 -> UNKNOWN 243s
+p 5 lambda 2 shift (1, 1, 2, 3) k 2 e 3 total 13 vars 40605 equations 1685 -> UNKNOWN 243s
+p 5 lambda 2 shift (1, 1, 2, 3) k 3 e 0 total 15 vars 55350 equations 845 -> SAT 4s
+p 5 lambda 2 shift (1, 1, 2, 3) k 2 e 0 total 10 vars 36900 equations 845 -> UNKNOWN 247s

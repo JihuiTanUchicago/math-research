@@ -711,3 +711,31 @@ information. Required for any further use: a much smaller search space
 symmetry breaking), or a two-step method (orbit products from a row
 criterion, corrections by linear algebra), which is what made sections 9
 to 14 work for the \(x\)-fixing shift.
+
+## 20. Restricted exact encoding: calibrated, and first data for a shift fixing no group (round 367)
+
+`experiments/a-strength/r382.py`: orbit products have factors with
+cross-type monomials only (\(xy,xz,xw,yz,yw,zw\)); free products have
+one factor in \(\operatorname{span}\{x_ax_b\}\) and one pure factor
+(LB34 shape). Both restrictions are preserved by every translation.
+\(p=5\), \(\lambda=2\), CryptoMiniSat, 240 s (`r382_results.txt`):
+
+| shift | fixes | \(k\) | \(e\) | products | result |
+|---|---|---|---|---|---|
+| \((0,1)\) | \(x\) | 2 | 3 | 13 | SAT, 0 s |
+| \((0,1)\) | \(x\) | 2 | 2 | 12 | SAT, 21 s (reproduces the owner's record) |
+| \((0,1)\) | \(x\) | 2 | 1 | 11 | UNKNOWN |
+| \((1,1)\) | nothing | 3 | 0 | 15 | SAT, 4 s |
+| \((1,1)\) | nothing | 2 | 3 | 13 | UNKNOWN |
+| \((1,1)\) | nothing | 2 | 2 | 12 | UNKNOWN |
+| \((1,1)\) | nothing | 2 | 0 | 10 | UNKNOWN |
+
+Witnesses for 12 (shift \((0,1)\)) and 15 (shift \((1,1)\)) verified by
+the independent `r372.py`. The encoding is now calibrated (it finds the
+12-product record in 21 s). New qualitative fact: \(Q_5\) is a sum of
+**three orbits** of a translation fixing no variable group, with no
+corrections at all (15 products); for the \(x\)-fixing shift pure
+orbits cannot work (rows need corrections). At \(p=5\) this does not
+beat 12. The analogous count at \(p=7\) would be \(3\cdot7=21<25\)
+(record), so the decisive test is \(p=7\), shift \((1,1)\), \(k=3\),
+\(e=0\).
