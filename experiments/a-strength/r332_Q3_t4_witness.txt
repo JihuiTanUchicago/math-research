@@ -1,0 +1,9 @@
+A1 = x0y0 + x0y1 + x1y1 + x1y2 + x1w0 + x1w2 + x2y1 + x2y2
+B1 = x0y0 + x0y1 + x0w0 + x0w2 + x1y1 + x1y2 + x1w0 + x1w1 + x2y1 + x2y2 + x2w1 + x2w2
+A2 = x0y0 + x0y2 + x2w0 + y2z0
+B2 = x0y1 + x0y2 + x0w0 + x1w2 + y2z1 + z0w0
+A3 = x0y1 + x0y2 + x2w1 + y1z2
+B3 = x0y0 + x0y1 + x0w1 + x1w0 + y1z0 + z2w1
+A4 = x0y0 + x0y1 + x2w2 + y0z1
+B4 = x0y0 + x0y2 + x0w2 + x1w1 + y0z2 + z1w2
+VERIFIED sigma(Q_3) <= 4

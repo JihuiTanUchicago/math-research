@@ -132,3 +132,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 
 - LB15: LB12, LB13 rectangle mechanism, prime-field shear generation, four-partite projection, even lift rank. Extends the restricted rigidity result to half-dimensional quadratic spaces.
 - LB16: elementary matrix reshuffling and centralizer dimension; identifies a barrier to ordinary rank-error control, not a bound on actual kernel corrections.
+
+- R034 (round 332): depends on LB09 (lower bound) and explicit witnesses; the equality \(R_{2,2}(Q_3)=5\) depends on solver UNSAT answers.

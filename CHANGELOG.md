@@ -296,3 +296,8 @@
 
 - Added [LB15–LB16](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md): exact restricted strength on eighteen half-dimensional factor spaces, and exact rank amplification of rectangle residuals.
 - Archived actual projected-system checks for p=3,5,7 and rank checks for ten odd primes through 31. No new unrestricted lower bound or Phase B exclusion.
+
+## Round 332 — 2026-11-30
+
+- Cross-check of EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md (no gap).
+- R034: \(3\le\sigma(Q_3)\le4\), \(R_{2,2}(Q_3)=5\); scripts r332*.py and witnesses in experiments/a-strength/.

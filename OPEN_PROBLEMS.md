@@ -119,3 +119,5 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 ## Phase C third target: simultaneous multidegree residuals
 
 [LB15–LB16](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md) show that substantial structured space expansion does not reduce rank, but that rank-two errors can acquire quadratic rank under rectangle reshuffling. The general rank-drop conjecture remains open. Investigate simultaneous constraints on shared deviations; do not estimate reshuffled residual ranks separately. No unrestricted superlinear bound, and AP9/AP10/XOR10 remain unresolved.
+
+- (round 332) Is \(\sigma(Q_3)\) equal to 3 or 4? What is \(\sigma(Q_5)\) (between 5 and 25)? Is there a general construction with \(O(p)\) products for \(Q_p\)? The four-product witness for \(Q_3\) is not multihomogeneous.

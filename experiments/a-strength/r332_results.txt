@@ -1,0 +1,28 @@
+p=3 ranks (3,0,0): s UNSATISFIABLE c conflicts 150 time 0.0
+p=3 ranks (2,1,0): s UNSATISFIABLE c conflicts 160 time 0.0
+p=3 ranks (1,1,1): s UNSATISFIABLE c conflicts 161 time 0.0
+p=3 ranks (4,0,0): s UNSATISFIABLE c conflicts 5035 time 0.0
+p=3 ranks (3,1,0): s UNSATISFIABLE c conflicts 10997 time 0.2
+p=3 ranks (2,2,0): s UNSATISFIABLE c conflicts 22030 time 0.6
+p=3 ranks (2,1,1): s UNSATISFIABLE c conflicts 15826 time 0.3
+p=3 ranks (5,0,0): s UNSATISFIABLE c conflicts 178006 time 14.2
+p=3 ranks (4,1,0): s UNKNOWN c conflicts 142336
+p=3 ranks (3,2,0): s UNKNOWN c conflicts 155648
+p=3 ranks (3,1,1): s UNKNOWN c conflicts 144384
+p=3 ranks (2,2,1): s SATISFIABLE c conflicts 71177
+p=3 ranks (6,0,0): s UNKNOWN c conflicts 223232
+p=3 ranks (5,1,0): s SATISFIABLE c conflicts 30486
+p=3 ranks (4,2,0): s SATISFIABLE c conflicts 44406
+p=3 ranks (4,1,1): s SATISFIABLE c conflicts 16938
+p=3 ranks (3,3,0): s SATISFIABLE c conflicts 14
+p=3 ranks (3,2,1): s SATISFIABLE c conflicts 4131
+p=3 ranks (2,2,2): s SATISFIABLE c conflicts 3712
+(0,0,4):UNSAT (0,1,3):UNSAT (0,2,2):UNSAT (0,3,1):UNSAT (0,4,0):UNSAT (1,0,3):UNSAT (1,1,2):UNSAT (1,2,1):UNSAT (1,3,0):UNSAT (2,0,2):UNSAT (2,1,1):UNSAT (2,2,0):UNSAT (3,0,1):UNSAT (3,1,0):UNSAT (4,0,0):UNSAT sigma(Q_3) <= 3: 
+sigma(Q_3) <= 4: s SATISFIABLE
+c conflicts 12
+t=3: 
+sigma(Q_5) <= 7: s UNKNOWN
+c conflicts 882688
+sigma(Q_5) <= 10: s UNKNOWN
+c conflicts 1104896
+sigma(Q_3) <= 3: UNKNOWN (200 s, 983040 conflicts)

@@ -363,3 +363,9 @@ LB05 to LB07 checked by hand, no gap; all bitmask witnesses re-verified
 ## Phase C third batch
 
 [LB15–LB16](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md) are complete written arguments with the restricted scope explicit. Executed 54 projected W-block systems for two pure groups (all kernel dimension one), 18 mixed systems without pure groups, 36 graph-deformation checks, and ten rank-amplification checks. These tests verify the finite algebraic constraints, not global MinRank optimization. No unrestricted exclusion or exhaustive novelty verification.
+
+## Explicit lower-bound Phase C (first batch), cross-check (round 332)
+
+[proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01_AUDIT.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01_AUDIT.md):
+LB08 to LB11 checked by hand, no gap. New: \(\sigma(Q_3)\le4\) and
+\(R_{2,2}(Q_3)=5\) (R034), well below the invariant value 9.

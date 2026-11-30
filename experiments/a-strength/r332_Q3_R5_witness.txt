@@ -1,0 +1,6 @@
+verified
+( x0y1 + x0y2 + x1y0 + x2y0 ) * ( z1w1 + z1w2 + z2w1 )
+( x0y1 + x1y0 + x1y1 + x1y2 + x2y2 ) * ( z0w2 + z1w2 + z2w2 )
+( x0z0 + x1z2 + x2z1 + x2z2 ) * ( y0w0 + y0w1 + y0w2 + y1w1 )
+( x1z2 + x2z0 + x2z1 + x2z2 ) * ( y0w0 + y1w0 + y1w1 + y2w2 )
+( x0w1 + x0w2 + x1w2 + x2w0 ) * ( y0z0 + y1z0 + y1z1 + y1z2 + y2z1 )

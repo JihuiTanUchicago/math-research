@@ -4417,3 +4417,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Residual divided powers cap: floor((n-1)/3); attained by z * sum a_i b_i c_i (best explicit constant 1/3).
 - R032 duplicates the owner's concurrent XOR8/AP8 result.
 - Next: Phase C file (LB08..LB11; Q_p = sum x_a y_b z_{a+b} w_{a+2b}, p <= sigma <= p^2).
+
+## 6lt (round 332) owner's Phase C_01 cross-checked (LB08..LB11 OK); R034: sigma(Q_3) in [3,4], R_{2,2}(Q_3) = 5
+- Q_p = sum x_a y_b z_{a+b} w_{a+2b}. r332.py (three-pairing rank CNF), r332d.py (unrestricted sigma CNF), verifiers r332c/e.
+- p = 3: rank sum 4 UNSAT for all 15 splits; (2,2,1) SAT; (3,3,0) SAT. Unrestricted t = 4 SAT in 12 conflicts (first product has no z!), t = 3 unknown (200 s).
+- p = 5: t = 7, 10 unknown (150 s); (5,5,0) unknown (180 s).
+- Next: read PHASE_C_02 (owner, 21b1e88: canonical MDS rigidity, cancellation tradeoffs); understand the structure of the t = 4 witness; look for a general O(p) construction.

@@ -116,3 +116,9 @@ Note on R032 (round 331): the same statement was obtained concurrently by the ow
 |---|---|---|---|
 | LB15 | For any complementary partition ij|kl and at most two pure group indices P, the exact minimum half-rank of a Q_p lift supported in W+E_ij+E_kl+Σ_{r∈P}E_rr is (p²+1)/2. With two pure groups this space has half the full quadratic-space dimension. | Rectangle reflections, midpoint propagation, cancellation of two identical balanced components; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md); 54 projected linear-system checks. | PENDING AUDIT |
 | LB16 | For odd prime p a rank-two alternating pair-block K formed from the identity and cyclic shift has rectangle reshuffling rank p²−p, and rank(K+K^Γ)=p²−p+2. A single outside factor direction can generate such a residual, but this is not a counterexample to the actual lift rank-drop conjecture. | Centralizer dimension, direct sum of images; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md); exact checks at ten primes. | PENDING AUDIT |
+
+## Addendum, round 332 (Claude research session)
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| R034 | For the MDS candidate \(Q_3\) (n = 12): \(3\le\sigma(Q_3)\le4\) and \(R_{2,2}(Q_3)=5\). | Upper bounds: explicit witnesses verified by multiplication. \(R_{2,2}\ge5\): 15 UNSAT instances (own solver, not proof-checked). Lower bound 3: LB09. [note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01_AUDIT.md), `experiments/a-strength/r332*.py`. | PENDING AUDIT |
