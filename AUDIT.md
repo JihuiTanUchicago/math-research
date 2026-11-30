@@ -431,3 +431,5 @@ proofs/ADDITIVITY_HIGH_RANK.md was false as written (counterexample
 Q' = P) and is corrected by the extra hypothesis U' cap B = 0. Details:
 audits/AUDIT_LOW_RANK_REPRESENTATIVE.md, audits/AUDIT_KERNEL_SUPPORT_RANK.md,
 audits/AUDIT_ADDITIVITY_HIGH_RANK.md.
+
+- [R034 wide-template tests and exact two-row identity](proofs/R034_GENERALIZATION_04.md): owner confirms LB35/LB37 and LB06 numeric cap; LB36 verified. Actual exact monomial-vs-four trace-zero computation and randomized multi-monomial trials with scope explicit. All 14 two-row witnesses multiplied back; general proof by translation. Solver UNKNOWN before witness discovery has no evidentiary role. Preserve concurrent R037 and prior records.
