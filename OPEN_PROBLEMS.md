@@ -86,6 +86,8 @@
   answer gives NP-completeness of deciding \(\sigma(Q)\le t\) by a reduction
   from 3-colourability. More generally: is
   \(\sigma_{\rm mod}(Q_G)=\operatorname{mr}(G)/2\)?
+  Note (round 326): NP-hardness no longer depends on this question; see
+  proofs/HARD02_CLIQUE_HARDNESS.md and its audit.
 
 
 ## Recovery update (originating conversation, 2026-11-29)

@@ -309,3 +309,13 @@ theorem used for R002, which was not verified here. One MINOR remark on
 §7. The statement and definitions agree with R029, which remains a
 separate proof with a quadratic threshold and no external dependency.
 Status of R006 unchanged (PENDING AUDIT); this is an AI cross-check.
+
+## HARD02 (NP-completeness via CLIQUE), cross-check by the Claude research session (round 326)
+
+[proofs/HARD02_CLIQUE_HARDNESS_AUDIT.md](proofs/HARD02_CLIQUE_HARDNESS_AUDIT.md):
+all eight sections of proofs/HARD02_CLIQUE_HARDNESS.md were checked step by
+step; no gap found; two MINOR wording remarks; Section 5 also tested
+numerically (`r326.py`). The proof depends only on NP-completeness of
+CLIQUE and the contraction lemma. The optimized variant HARD02-C was not
+audited. This is a cross-check between two AI systems; no status is
+changed.

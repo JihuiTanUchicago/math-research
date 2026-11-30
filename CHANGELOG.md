@@ -223,3 +223,10 @@
   [proofs/R006_SHARP_FORCING_AUDIT.md](proofs/R006_SHARP_FORCING_AUDIT.md):
   no gap; conditional on the cited eigenvalue theorem. R007_LINEAR_HARDNESS
   and HARD02_CLIQUE_HARDNESS queued for the same treatment.
+
+## Round 326 — 2026-11-30
+
+- Cross-check of the owner's proofs/HARD02_CLIQUE_HARDNESS.md recorded in
+  [proofs/HARD02_CLIQUE_HARDNESS_AUDIT.md](proofs/HARD02_CLIQUE_HARDNESS_AUDIT.md):
+  no gap. Numerical check of its Section 5 (`r326.py`). Claim X of round
+  324 is no longer needed for hardness.
