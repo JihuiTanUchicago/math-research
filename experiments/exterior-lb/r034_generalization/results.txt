@@ -1,0 +1,14 @@
+Actual sparse-set multiplication and rank verification:
+R034 original correction equals generalized residual at p=3; seed order b=0,1,2 corresponds product indices 4,3,2
+p 3 orbit/single products 3 merged corrections 2 total 5 lift half-rank 5 LB12 5 verified 9
+p 5 orbit/single products 10 merged corrections 3 total 13 lift half-rank 13 LB12 13 verified 25
+p 7 orbit/single products 21 merged corrections 4 total 25 lift half-rank 25 LB12 25 verified 49
+p 11 orbit/single products 44 merged corrections 5 total 49 lift half-rank 49 LB12 61 verified 121
+p 13 orbit/single products 65 merged corrections 6 total 71 lift half-rank 71 LB12 85 verified 169
+p 17 orbit/single products 102 merged corrections 7 total 109 lift half-rank 109 LB12 145 verified 289
+p 19 orbit/single products 133 merged corrections 8 total 141 lift half-rank 141 LB12 181 verified 361
+p 23 orbit/single products 184 merged corrections 9 total 193 lift half-rank 193 LB12 265 verified 529
+p 31 orbit/single products 341 merged corrections 12 total 353 lift half-rank 353 LB12 481 verified 961
+
+The p=3 original correction is one product, whereas generic grouping gives two.
+Fixed first factors: p=5 base rank 1805, remainder weight 25; no tested hyperplane reduction in correction span (all side swaps). p=7 interrupted after base rank 6797, remainder weight 56. Not an unrestricted exclusion.
