@@ -53,3 +53,34 @@ Review status: written and checked by its author only; conditional on (T).
 ## Field-hypothesis update
 
 The published abstract of Rachel Quinlan (2011), [DOI 10.1016/j.laa.2010.11.038](https://doi.org/10.1016/j.laa.2010.11.038), explicitly states the trivial-spectrum dimension theorem over any field. Over F_2, I+L invertible for every element of L implies L has no nonzero ground-field eigenvalue. Thus (T) in this proof holds for the field used here. See [R006_SHARP_FORCING](R006_SHARP_FORCING.md) §1 and LITERATURE.md. The original conditional wording is retained as historical provenance; there is no outstanding field hypothesis for the application. Independent proof audit and novelty review remain pending.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+Added by the audit session, see
+[audits/AUDIT_LOW_RANK_REPRESENTATIVE.md](../audits/AUDIT_LOW_RANK_REPRESENTATIVE.md).
+No statement or proof step was changed. Three remarks.
+
+1. Reduction of (T) to the linear statement, written out. If \(P+L'\) is an
+   affine space of nonsingular matrices then \(P\) is nonsingular and
+   \(I+P^{-1}L'\) consists of nonsingular matrices; so (T) is equivalent to:
+   a linear subspace \(L\subseteq M_r(K)\) with \(I+N\) nonsingular for all
+   \(N\in L\) has dimension at most \(r(r-1)/2\). Since \(L\) is closed
+   under scalars, the hypothesis says that no element of \(L\) has a nonzero
+   eigenvalue in \(K\). This is the form quoted from Quinlan (2011) in the
+   field-hypothesis update. The audit did not re-read that paper.
+2. (T) over \(\mathbb F_2\) is now machine-verified for \(r\le4\): the
+   exhaustive search `audits/scripts/audit_T_affine_nonsingular.c` finds no
+   7-dimensional subspace \(L\subseteq M_4(\mathbb F_2)\) with \(I+L\)
+   nonsingular (and none of dimension 4 for \(r=3\), none of dimension 2 for
+   \(r=2\), in agreement with `r309c.py`).
+3. Consequence: R002 holds for \(d\le9\) with no cited theorem. The proof
+   above only needs (T) for a size \(r'\le r\) of one's choice: perturb only
+   the top left \(r'\times r'\) part of the cross block, that is, take
+   \(c_M\) with \(c_M(x_i,y_j)=M_{ij}\) for \(i,j\le r'\) and zero on the
+   other basis pairs. Then
+   \(\operatorname{rank}(\beta+c_M)=2\operatorname{rank}(I_{r'}+M)+2(r-r')\),
+   so minimality of \(\beta\) again forces \(I_{r'}+M\) nonsingular on a
+   linear space of codimension at most \(d\) in \(M_{r'}\), and (T) for size
+   \(r'\) gives \(r'(r'+1)/2\le d\). If \(r>q(d)\), take \(r'=q(d)+1\); this
+   contradicts the definition of \(q\). So R002 for a given \(d\) uses (T)
+   only for the size \(q(d)+1\), which is at most 4 exactly when \(d\le9\).
