@@ -19,3 +19,7 @@ For any minimal decomposition the dimension of the pure projected support U is a
 ## Status
 
 The nonharmonic two-row exact value remains [p,p+1]. The equality identity and examples give a precise obstruction to naive rigidity, not an exclusion of p products. No solver run or numerical result claimed in this note. No new asymptotic bound. Next seek compatibility conditions invariant under the choice of lift, rather than fixing the standard slice decomposition. No unrelated branches reopened.
+
+## Correction and follow-up
+
+The opening paragraph's p=7 assertion is incorrect: the harmonic class at p=7 is {2,4,6}, so lambda=3 is nonharmonic and p=7 is the first genuine test. At p=5 lambda=3=1/2 is harmonic. [Follow-up](R034_TWO_ROW_COMPATIBILITY_02.md) gives every pure dimension p,...,2p, the zero-pure-lift classification, and a local monomial-pair harmonic iff criterion. The equality identity above is retained.
