@@ -111,3 +111,7 @@ See [EXPLICIT_LOWER_BOUNDS_PHASE_B.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B.md).
 ## Phase C first target: symmetry-breaking cancellation
 
 Q_p=Σ_{a,b} x_a y_b z_{a+b} w_{a+2b}, over F_2, has p≤σ≤p² and h_gamma≤p−2. For G the code translation group, individually invariant balanced components have exact minimum rank sum p²; invariant lifts have half-rank≥p²/6. The obstacle is that averaging arbitrary lifts may inflate rank; even a monomial orbit spans all p² terms. Quantify cancellation among noninvariant components without assuming that minimal lifts inherit symmetry. The full-flattening-only strategy is ruled out by LB08. See [proofs](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md). Phase B AP9 [2,3], AP10 [2,4], XOR10 [2,3] remain open; nine more solver branches timed out. No superlinear ordinary bound proved.
+
+## Phase C second target: escaping the canonical factor space
+
+See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q_p)≤(p²+1)/2; exact minimum within S=span(F_c,B,D) is (p²+1)/2. Quantify changes to the forced W-block when outside factor directions are added. For arbitrary lifts, off-code and Fourier-charge tradeoffs are necessary but not sufficient to establish superlinear strength. AP9/AP10/XOR10 remain [2,3], [2,4], [2,3]; no new exact unrestricted values.
