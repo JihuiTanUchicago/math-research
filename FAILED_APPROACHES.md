@@ -12,3 +12,7 @@
 | F008 | First-order annihilator test for 5 products, 6-dimensional killers, radical 2 | Only partly decisive: 30 to 90 percent of sampled cases undecided because the annihilator in the quotient ring is large (NOTES §6ko). |
 | F009 | Exact SAT with the project's own CDCL solver on 5-product instances with a formless product | 4 of 5 sampled first-order survivors UNKNOWN at 60 s (NOTES §6kq); the same in round 292 for two formless products. Needs a standard solver or a second-order reduction. |
 | F010 | Hardness via \(\sigma_{\rm mod}(\gamma_2(F_0))=\min_c\lfloor\operatorname{rank}(F_0+\sum c_iF_i)/4\rfloor\) for rank-2 \(F_i\) | REFUTED: \(F_0=xa+yb\), \(F_1=xy\) gives right side 1 and left side 0 (proofs/HARDNESS_ROUTE_NOTES.md). Only the inequality holds. |
+
+## F011 (round 330): archive techniques as superlinear lower-bound methods
+
+Divided powers, partition rank / bias of the 4-linear form, the contraction criterion from R001, and rigid high-rank decompositions (R004) are each capped at a linear bound (n/4, n/6, n/4, n/8). Proofs in [proofs/LOWER_BOUND_METHODS_NOTES.md](proofs/LOWER_BOUND_METHODS_NOTES.md). Not a failure of the objective, but these tools cannot reach it.

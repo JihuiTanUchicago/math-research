@@ -93,3 +93,9 @@ Note on R009 (round 330): a reconstructed precise definition of \(d(t)\) is reco
 | LB09 | For odd prime p, Q_p=Σ_{a,b} x_a y_b z_{a+b} w_{a+2b} over F_2 has all balanced ranks p² and p≤σ(Q_p)≤p². | Pair projections of the code, Theorem M, monomial upper bound. [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md). | PENDING AUDIT |
 | LB10 | For Q_p, h_gamma≤p−2, so σ−h_gamma≥2; exact heights 1,3,5 for p=3,5,7. | Involution, extension of near-perfect matchings, exact parity enumeration. [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md). | PENDING AUDIT |
 | LB11 | For Q_p and G its code-translation group, the minimum balanced rank sum with each of the three components G-invariant equals p²; G-invariant exterior lifts have half-rank≥p²/6; any lift with half-rank t and orbit size d satisfies td≥p²/6. | Fourier dual code, submatrix rank, odd orbit averaging. [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md). Does NOT prove unrestricted superlinear strength. | PENDING AUDIT |
+
+## Addendum, round 330 (Claude research session)
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| R033 | Contraction criterion: if σ(Q) ≤ t, every subspace Φ of Λ²V* of dimension ≥ 2t+1 contains a nonzero φ with rank Q(φ) ≤ 2t·rank φ. It can certify at most σ ≥ n/4. Also: partition-rank and bias methods certify at most n/6, rigid decompositions (R004) at most n/8. | [proofs/LOWER_BOUND_METHODS_NOTES.md](proofs/LOWER_BOUND_METHODS_NOTES.md); depends on R001. | PENDING AUDIT |

@@ -3,3 +3,4 @@ controls: xor7 t=1 UNSAT, ap7 t=1 UNSAT (agree with the owner's exhaustive enume
 xor 8, t=2: SAT (21572 conflicts). Verified witness (bit i = i-th pair, lexicographic): [(116690602, 102509886), (234830812, 200632710)]
 ap  8, t=2: SAT (138134 conflicts). Verified witness: [(128498873, 159809254), (109395950, 94764980)]
 xor 9, t=2: SAT (same form as xor 8).   ap 9, t=2: UNKNOWN (120 s).   xor 10, t=2: UNKNOWN (120 s).   ap 10, t=2: not finished.
+r330 (round 330): sat/cdcl, 400 s limit, t = 2: ap 9 UNKNOWN (793600 conflicts), xor 10 UNKNOWN (1086464 conflicts). No conclusion.

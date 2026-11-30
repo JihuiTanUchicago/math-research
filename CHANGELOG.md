@@ -277,3 +277,5 @@
 - Added executed scripts and output under experiments/exterior-lb/phase_c_*. Rechecked four prior certificates; nine pivot-normalized solver branches returned unknown, no exact values newly established for AP9/AP10/XOR10.
 - Updated literature with the November 2026 Lean-reported lower bounds for Naslund's two-partition crossing problem; no transfer to the three-partition model claimed.
 - Preserved concurrent Phase A audit, R032 and R009 reconstruction.
+
+- Round 330 (continued): [proofs/LOWER_BOUND_METHODS_NOTES.md](proofs/LOWER_BOUND_METHODS_NOTES.md): caps of the available lower-bound methods (R033, F011).

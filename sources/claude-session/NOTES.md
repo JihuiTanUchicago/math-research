@@ -4406,3 +4406,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 
 ## 6lr-a (round 330) R009: reconstructed definition of d(t) recorded (owner, via ChatGPT)
 - d(t) = least d such that sigma(Q) > t implies some linear image in F_2^d has sigma > t. d(0) = 4. Table cells of the pasted message were lost.
+
+## 6lr (round 330) caps of lower-bound methods (R033, F011); AP9 and XOR10 at t = 2 still unknown (400 s)
+- M1 partition rank/bias <= n/6; M2 contraction criterion (new Proposition, from R001) <= n/4; M3 rigidity (R004) <= n/8; h_gamma <= n/4.
+- Uncapped formulation: min rank over T0 + ker mu (alternating matrices of size C(n,2)): rigidity-type problem.
+- Owner pushed 3daf9d7 (Phase B: residual divided powers, AP obstruction): to read next round.

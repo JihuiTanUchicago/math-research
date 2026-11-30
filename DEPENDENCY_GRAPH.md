@@ -119,3 +119,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB09: historical Theorem M/LB05 and monotonicity under linear projections.
 - LB10: R010 divided-power coefficients, matching involution and code translations.
 - LB11: elementary finite-field Fourier transform, dual code, lift block projection, rank subadditivity. Depends on LB09's candidate and code property. No unrestricted superlinear claim.
+
+- R033 (round 330): depends on R001 (double contraction). Barrier statements use only rank ≤ n and partition rank ≤ n.
