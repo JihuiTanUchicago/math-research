@@ -446,4 +446,18 @@ carried out, and no check of novelty against the literature has been made.
 Readers should treat every statement as unverified until such a review
 exists.
 
+\paragraph{Auditor revision (2026-11-30, second AI audit).} Appended by a
+separate audit session of the same model family as one of the two systems;
+no statement above was changed. (i) In Proposition~\ref{prop:proj} the proof
+gives the simpler bound $d\le\min(n,256(D+1))$: the recursion stops at the
+first $J$ with $n_J\le256(D+1)$, and $n_J\le n$ by halving. (ii) In later
+rounds of that proof the source $K^3\cong\F_2^{3h}$ of the previous round
+must be given a fixed $\F_2$-basis $\epsilon_0,\dots,\epsilon_{3h-1}$ in
+order to define $p_v$; any fixed basis works. (iii) In step~1 of the
+algorithm the greedy procedure must stop as soon as the number of centers
+exceeds $2^{2t}$; this is what the running-time paragraph assumes.
+(iv) The scripts named above are in \texttt{experiments/a-strength/}. The
+audit record is \texttt{audits/AUDIT\_fpt\_theorem.md}; it found no gap and
+is not an independent human review.
+
 \end{document}
