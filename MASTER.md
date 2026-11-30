@@ -77,3 +77,11 @@ The two ETH preprints are working assumptions for the algorithm-side
 comparison. See the [contraction reading note](ETH_CONTRACTION_NOTE.md)
 and the [cut-rank lift proof](proofs/COUNTING_CUT_LIFT.md). The exterior
 strength archive remains available for reference.
+
+## a-strength of graph cubics (added 2026-11-29)
+
+For a cubic \(T\) and a new variable \(a\), \(s(T)=\sigma(aT)\). Results
+R022–R026 concern \(T_{C_5}\), small direct sums, and the bound
+\(s(T_{C_5}\oplus T_{C_5})\ge5\) ([proof](proofs/DIRECT_SUM_2C5.md)).
+Whether \(s\) is additive on disjoint variables is open. All entries are
+PENDING AUDIT.

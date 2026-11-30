@@ -28,3 +28,14 @@
   contraction, and gave a connected guarded grid family with
   \(2^{O(\sqrt n)}\) time up to polynomial factors.
   [Proof and benchmark](proofs/CONDITIONED_CONTRACTION.md)
+
+## a-strength of graph cubics (Claude session, rounds 1–301) — 2026-11-29
+
+- Imported the Claude research session: working log, summaries, all scripts
+  and C sources into [sources/claude-session](sources/claude-session/) and
+  [experiments/a-strength](experiments/a-strength/).
+- Registered R022–R026. Main result R025: \(s(T_{C_5}\oplus T_{C_5})\ge5\),
+  with a [self-contained proof](proofs/DIRECT_SUM_2C5.md).
+- Recorded additivity of \(s\), ADD-K2 and the flattening conjecture as open
+  problems, and two weak approaches as F007–F008.
+- No existing entry was modified. All new entries are PENDING AUDIT.

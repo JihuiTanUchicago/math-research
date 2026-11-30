@@ -19,3 +19,18 @@
   exponent? Its exact hypotheses require the original attempt.
 - Explicit superlinear lower bounds and deficit classification remain
   unresolved in this archive.
+
+## a-strength of direct sums (from R022–R026)
+
+- Is \(s(T_{C_5}\oplus T_{C_5})\) equal to 5 or 6? Open after R025, R026.
+  Remaining 5-product cases: 6-dimensional killers with formless products,
+  and killers of dimension 7 to 10.
+- Additivity: is \(s(T_1\oplus T_2)=s(T_1)+s(T_2)\) on disjoint variables?
+  CONJECTURE, no proof. Known instances: R024.
+- ADD-K2: is \(s(T+xuv)=s(T)+1\) for every cubic \(T\)? Known for \(C_5\)
+  (R023) and \(\det_3\) (R024).
+- Flattening conjecture (strength form), see
+  [ADDITIVITY](sources/claude-session/ADDITIVITY.md) §6.
+- Independent audit of R025: an outside reimplementation of the case table.
+- Unresolved inputs from the originating conversation: the definition of
+  \(d(1)\) and the bound \(8\le d(1)\le10\); the text of the 3-SAT reduction.

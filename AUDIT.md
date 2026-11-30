@@ -26,3 +26,13 @@ counterexample when an independent audit becomes available.
 The v0.1 import records available evidence and source disagreements.
 The LaTeX compilation and repository integrity checks concern the archive.
 They carry no mathematical audit status.
+
+## R022–R026 (a-strength block)
+
+Author: Claude session, 2026-11-27 to 2026-11-29. Self-audit of R025 in
+rounds 285–299: hand steps replaced by computation, 1,477 SAT instances
+re-verified by an independent encoder and RUP checker, killer counts
+confirmed by a second algorithm, second-order tester compared with an
+independent implementation on 113,209 matrices. This is not an independent
+audit: all code has one author and no external review. Weakest links are
+listed in [the proof](proofs/DIRECT_SUM_2C5.md) §9.

@@ -8,3 +8,5 @@
 | F004 | Lower \(t^4\) to \(t^3\) with the proposed projection | Blocked by an unproved projection lemma. |
 | F005 | Explicit superlinear lower bounds through the attempted rank methods | Set aside. The consolidation cites rank-method and algebraic natural-proof obstacles. Exact limitations await the original notes. |
 | F006 | Exact \(d(1)\) and a deficit-based classification | Set aside in the consolidation. Both items remain unresolved. |
+| F007 | Solver-free proof of R023 by the graded second-order pipeline | Weak: killers of \(C_5+K_2\) contain a whole monomial and at least 567,504 arrangements pass second order (NOTES §6ki). Parked. |
+| F008 | First-order annihilator test for 5 products, 6-dimensional killers, radical 2 | Only partly decisive: 30 to 90 percent of sampled cases undecided because the annihilator in the quotient ring is large (NOTES §6ko). |

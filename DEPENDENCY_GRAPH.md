@@ -32,3 +32,19 @@ source proofs for the inverse pencil construction, degeneration lemma and
 module criterion. R016's polynomial case and R017's two-stage argument
 await primary sources. R020 blocks the attempt to bound the parameter
 \(d\) of R019 by \(t\) alone.
+
+## a-strength block (R022–R026)
+
+~~~mermaid
+flowchart TD
+ Kill[Killer enumeration for C5] --> R022
+ Kill --> R025
+ Graded[Graded first and second order tests] --> R022
+ Graded --> R024
+ Graded --> R025
+ Shape[Shape classification of killers of a direct sum] --> R025
+ R025 --> R026
+~~~
+
+R023 rests on exact SAT only. No dependency on R001–R021 is used; the link
+to the exterior strength \(\sigma\) is the identity \(s(T)=\sigma(aT)\).
