@@ -4547,3 +4547,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ne (round 369) r383 sparsest (1,1) three-orbit solution, 11 monomials: y3w0*x4z2; (x1z3+z4w0)(x1w0+x3y1+y2w0); (x3z3+z2w3)(x1y1+y0w3); junk x1x3y1z3 cancels; ratio 5/3 diagonals per orbit product.
 
 ## 6nf (round 370) r384: shift (1,1), 2+2 products: max 2 diagonals (p=5,7; lambda 2,3 identical counts). F020. Next: 3+3 designed products.
+
+## 6ng (round 371) r385 designed 3+3 for shift (1,1): with junk<=2 only 1 diagonal (p=7,11; lambda 2,3). F021. Direction closed. Next: prove the three-rows bound for one product with P' a single monomial.

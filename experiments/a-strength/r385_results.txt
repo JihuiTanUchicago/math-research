@@ -1,0 +1,12 @@
+p 7 lambda 2 products 898338 6s
+ max diagonals with 0 junk: 1 | with <=1 junk: 1 | with <=2 junk: 1 | overall max diagonals: 3
+ (diagonals,junk) histogram restricted to junk<=2: {(1, 0): 210, (1, 2): 4914}
+p 7 lambda 3 products 898338 5s
+ max diagonals with 0 junk: 1 | with <=1 junk: 1 | with <=2 junk: 1 | overall max diagonals: 3
+ (diagonals,junk) histogram restricted to junk<=2: {(1, 0): 210, (1, 2): 4914}
+p 11 lambda 2 products 8660850 59s
+ max diagonals with 0 junk: 1 | with <=1 junk: 1 | with <=2 junk: 1 | overall max diagonals: 3
+ (diagonals,junk) histogram restricted to junk<=2: {(1, 0): 330, (1, 2): 12870}
+p 11 lambda 3 products 8660850 59s
+ max diagonals with 0 junk: 1 | with <=1 junk: 1 | with <=2 junk: 1 | overall max diagonals: 3
+ (diagonals,junk) histogram restricted to junk<=2: {(1, 0): 330, (1, 2): 12870}

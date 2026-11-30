@@ -52,3 +52,7 @@ r382.py, shift (1,1), k = 3 (21 products) for lambda = 2 and 3, and k = 4 (28, a
 ## F020 — two-monomial factors for the shift (1,1) (round 370)
 
 Exhaustive at p = 5, 7 (r384.py): an orbit product with two cross-type monomials per factor covers at most two diagonals (with junk), so chains give at most 2 diagonals per orbit product (>= p^2/2 products). Section 23.
+
+## F021 — designed three-monomial factors for the shift (1,1) (round 371)
+
+r385.py, p = 7, 11, lambda = 2, 3: designed 3+3 orbit products cover at most one diagonal with at most two junk classes (three diagonals only with >= 3 junk classes). The translation class fixing no group is not better than the x-fixing class in any test. Section 24.

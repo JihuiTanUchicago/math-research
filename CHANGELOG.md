@@ -533,3 +533,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 370 — 2026-11-30
 
 - F020: library method for the shift (1,1): two-monomial factors cover at most two diagonals; r384.py.
+
+## Round 371 — 2026-11-30
+
+- F021: designed 3+3 products for the shift (1,1) give no gain; the no-fixed-group direction is closed for now; r385.py.

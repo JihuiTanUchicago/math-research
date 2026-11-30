@@ -808,3 +808,26 @@ product only with three pure monomials per product, so the fair test is
 3+3 monomials (not done). The selection runs (at most 3 products at
 \(p=5\), at most 2 at \(p=7\)) were UNKNOWN; at \(p=7\) two products cover
 at most 4 of 7 diagonals by the table, so that instance is infeasible.
+
+## 24. Shift (1,1) with three monomials per factor: no gain (round 371, F021)
+
+`experiments/a-strength/r385.py`: all "designed" orbit products
+\((m_1+m_2+m_3)(n_1+n_2+n_3)\) with each \(m_in_i\) a monomial of \(Q_p\)
+(first pair up to \(h\)), nine monomial products classified by parity of
+\(h\)-orbit classes (`r385_results.txt`):
+
+| \(p\) | \(\lambda\) | products | max diagonals, junk \(\le2\) | max diagonals overall | (diagonals, junk) with junk \(\le2\) |
+|---|---|---|---|---|---|
+| 7 | 2 | 898 338 | 1 | 3 | (1,0): 210, (1,2): 4 914 |
+| 7 | 3 | 898 338 | 1 | 3 | same |
+| 11 | 2 | 8 660 850 | 1 | 3 | (1,0): 330, (1,2): 12 870 |
+| 11 | 3 | 8 660 850 | 1 | 3 | same |
+
+Three designed diagonals never survive with little junk: when three
+diagonals are hit, at least three junk classes remain, which other
+products would have to cancel. For the \(x\)-fixing shift the analogous
+products give three rows with all junk removable (sections 9 to 11). So
+in every test so far the shift fixing no group is worse than the
+\(x\)-fixing shift (ratio \(5/3\) at \(p=5\), \(\le2\) for two-monomial
+factors, 1 for designed three-monomial factors with \(\le2\) junk). This
+direction is closed for now.
