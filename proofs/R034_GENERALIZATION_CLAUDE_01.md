@@ -644,3 +644,19 @@ of \(R\) is the row set of a gadget), which would give
 has five elements in one class modulo 12, so lattice tilings need a
 period \(N=6k\) with \(k\nmid2tj\) (\(j\le5\)); no tile for \(N\le36\),
 \(N=42\) not finished (`r380.py`).
+
+## 17. Correction to section 16: the six-row joint gadget is sporadic (round 364)
+
+The closed form guessed in section 16 (\(c=\tfrac12\), \(g=-1\),
+\(e=\tfrac{17}4\)) was fitted to \(p=7,11,13\) only. Checked with
+`r364.run` for all primes \(7\le p\le199\): it covers six rows only for
+\(p=7,11,13\); five rows at \(p=17\); for every prime \(19\le p\le199\)
+exactly the four rows \(\{0,3,\tfrac32,-\tfrac32\}\). The full
+enumeration of the normal form at \(p=17\) (`r379_p17.txt`: 4624 triples
+\((c,e,g)\)) has no six-row solution at all (maximum 5). So the six-row
+two-product gadgets at \(p=7,11,13\) are small-prime coincidences, not a
+family; the statement "ratio exactly 3 for \(\lambda=3\)" of section 16
+holds only for those three primes. Consequences: the best general bound
+for \(\lambda=3\) remains R044 (\(\tfrac{23}{68}p^2+O(p)\)); the
+three-rows conjecture is untouched (the search of section 16 never
+exceeded \(3k\)).

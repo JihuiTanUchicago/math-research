@@ -1,0 +1,1 @@
+p 17 lambda 3 histogram {2: 2841, 3: 1505, 4: 261, 5: 17} six-row solutions 0

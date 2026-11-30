@@ -32,3 +32,7 @@ In the Fourier model the three block structures then have different row axes; th
 ## F015 — SAT search for invariant balanced decompositions of Q_5 over F_2 (round 350)
 
 r356.py with rank totals 11 to 20: all UNKNOWN after 130 s each; the encoding finds nothing below the known cost 23. Targets (11 at p = 5, 24 at p = 7) are also below the heuristic generic minimum 0.55 p^2. See proofs/INVARIANT_LOWER_BOUND.md, section "Round 350".
+
+## F016 — joint-cancellation six-row gadget as a general family (round 364)
+
+The two-product six-row gadget for \(\lambda=3\) found at p = 7, 11, 13 does not extend: closed form fails for all primes 19..199 (four rows), and the normal form has no six-row solution at p = 17. See proofs/R034_GENERALIZATION_CLAUDE_01.md section 17.

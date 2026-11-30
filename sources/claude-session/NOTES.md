@@ -4533,3 +4533,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mx (round 362) rows <= number of cross pure monomials (proved). r377: 4-monomial spokes on hub y0w0, p=11: max gain 3 (lambda 2, 3; shapes 3+1, 2+2). Conjecture: k products -> <= 3k rows.
 
 ## 6my (round 363) joint cancellation (mode B): max 6 rows / 2 products (p=7, lambda 2 and 3). lambda=3 gadget: P1=z0w0, P1'=y_c w_{-3}+z0 w_e, P2=z1w0, P2'=y_g w0+y_{c+1}w3, c=1/2, g=-1, e=17/4; rows {0,3,3/2,-3/2,-9/2,-17/8}. Tiling by affine images pending.
+
+## 6mz (round 364) section-16 gadget fails for p >= 17 (4 rows for p >= 19; no six-row solution in the normal form at p = 17). Sporadic. F016.
