@@ -831,3 +831,29 @@ in every test so far the shift fixing no group is worse than the
 \(x\)-fixing shift (ratio \(5/3\) at \(p=5\), \(\le2\) for two-monomial
 factors, 1 for designed three-monomial factors with \(\le2\) junk). This
 direction is closed for now.
+
+## 25. One orbit product with \(P'\) a single monomial: exhaustive data (round 372)
+
+No hand proof was reached. Exhaustive computation instead
+(`experiments/a-strength/r386.py`, `r386_results.txt`): one orbit
+product of the \(x\)-fixing shift, \(P'=m_0\) a pure cross-type monomial
+(up to translation and scaling), \(P\) a sum of one to four pure
+cross-type monomials such that each monomial shares a variable with
+\(m_0\) or with an earlier monomial (connected configuration), and
+\(\operatorname{Tr}(Pm_0)=0\). Rows covered by the criterion:
+
+| \(p\) | \(\lambda\) | products | rows: 1 / 2 / 3 / \(\ge4\) |
+|---|---|---|---|
+| 7 | 2 | 107 406 | 106 662 / 696 / 48 / 0 |
+| 7 | 3 | 107 406 | 106 614 / 792 / 0 / 0 |
+| 11 | 2 | 745 878 | 744 638 / 1 160 / 80 / 0 |
+| 11 | 3 | 745 878 | 744 558 / 1 320 / 0 / 0 |
+
+So in this class one product covers at most 3 rows for \(\lambda=2\)
+(attained by \(P'=y_0z_0\), \(P=y_0z_1+z_0w_1\)) and at most **2 rows for
+\(\lambda=3\)**. For \(\lambda=3\) the third row of every spoke (sections 9
+to 11) exists only through the link with the hub; a lone product cannot
+do it, in agreement with the owner's two-row results for nonharmonic
+codes (LB38, LB41). Not covered by the computation: disconnected \(P\)
+(a component sharing no variable with the rest), more than four
+monomials, and \(P'\) with several monomials.

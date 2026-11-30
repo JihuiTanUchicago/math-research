@@ -537,3 +537,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 371 — 2026-11-30
 
 - F021: designed 3+3 products for the shift (1,1) give no gain; the no-fixed-group direction is closed for now; r385.py.
+
+## Round 372 — 2026-11-30
+
+- Exhaustive data (r386.py, p = 7, 11): one orbit product with P' a monomial and connected P of <= 4 monomials covers <= 3 rows (lambda = 2) and <= 2 rows (lambda = 3). No proof.

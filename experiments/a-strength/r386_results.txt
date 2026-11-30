@@ -1,0 +1,6 @@
+p 7 lambda 2 products 17706 rows histogram {1: 17106, 2: 552, 3: 48} | best 3 P' = y0z0 P = y0z1 + z0w1 rows [0, 1, 6] | 2s
+p 7 lambda 3 products 17706 rows histogram {1: 17058, 2: 648} | best 2 P' = y0z0 P = y0z1 rows [0, 1] | 1s
+p 7 lambda 2 products 107406 rows histogram {1: 106662, 2: 696, 3: 48} | best 3 P' = y0z0 P = y0z1 + z0w1 rows [0, 1, 6] | 10s
+p 7 lambda 3 products 107406 rows histogram {1: 106614, 2: 792} | best 2 P' = y0z0 P = y0z1 rows [0, 1] | 10s
+p 11 lambda 2 products 745878 rows histogram {1: 744638, 2: 1160, 3: 80} | best 3 P' = y0z0 P = y0z1 + z0w1 rows [0, 1, 10] | 162s
+p 11 lambda 3 products 745878 rows histogram {1: 744558, 2: 1320} | best 2 P' = y0z0 P = y0z1 rows [0, 1] | 164s

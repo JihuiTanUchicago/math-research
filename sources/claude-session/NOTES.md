@@ -4549,3 +4549,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nf (round 370) r384: shift (1,1), 2+2 products: max 2 diagonals (p=5,7; lambda 2,3 identical counts). F020. Next: 3+3 designed products.
 
 ## 6ng (round 371) r385 designed 3+3 for shift (1,1): with junk<=2 only 1 diagonal (p=7,11; lambda 2,3). F021. Direction closed. Next: prove the three-rows bound for one product with P' a single monomial.
+
+## 6nh (round 372) r386 single product, P' monomial, connected P <= 4 monomials, Tr(P m0)=0: max 3 rows lambda=2, max 2 rows lambda=3 (p=7, 11). No hand proof.
