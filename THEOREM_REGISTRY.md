@@ -219,3 +219,5 @@ Exact second original solver witness coefficients not archived; the distinct sym
 
 | LB38 | For λ=3 at p=11,13, every trace-zero cross-only pure seed with one monomial factor and the other of ≤4 monomials covers at most two rows in R035's model (all three orientations). | Trace-class classification and 1163067 normalized records; [proof](proofs/R034_GENERALIZATION_04.md). Both multi-monomial factors not exhaustively tested. | PENDING AUDIT |
 | LB39 | For every odd prime p and any two distinct rows of the harmonic code, ordinary strength is exactly p, with an explicit zero-correction orbit of p products. | [Analytic identity](proofs/R034_GENERALIZATION_04.md), Theorem M lower bound; 14 actual multiplication checks. No general positive per-row increment from k=1 to k=2. | PENDING AUDIT |
+
+Note on R037 (round 344): constant and exponent improved to \(\sigma^H(Q_p)\ge p^{1+\log_62}/24\) (probabilistic point set); self-checked and tested numerically at p = 5; still PENDING AUDIT.

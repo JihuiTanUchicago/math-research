@@ -433,3 +433,7 @@ audits/AUDIT_LOW_RANK_REPRESENTATIVE.md, audits/AUDIT_KERNEL_SUPPORT_RANK.md,
 audits/AUDIT_ADDITIVITY_HIGH_RANK.md.
 
 - [R034 wide-template tests and exact two-row identity](proofs/R034_GENERALIZATION_04.md): owner confirms LB35/LB37 and LB06 numeric cap; LB36 verified. Actual exact monomial-vs-four trace-zero computation and randomized multi-monomial trials with scope explicit. All 14 two-row witnesses multiplied back; general proof by translation. Solver UNKNOWN before witness discovery has no evidentiary role. Preserve concurrent R037 and prior records.
+
+## R037 self-check (round 344, same session that wrote it; not an independent audit)
+
+proofs/INVARIANT_LOWER_BOUND.md re-read step by step; no error found; factor 6 in step 1 confirmed; end-to-end numerical test at p = 5 over \(\mathbb F_{16}\) (experiments/a-strength/r355.py) passes. Exponent improved to \(1+\log_62\) by a probabilistic choice of the point set.

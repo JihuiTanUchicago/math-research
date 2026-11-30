@@ -138,3 +138,41 @@ absolute value \(<7^k/2\). If \(7^k\le p\) these stay distinct modulo
    proved. A linear, or even \(O(p^{1.35})\), decomposition of \(Q_p\)
    would have to break every such symmetry. This is not evidence about
    unrestricted strength by itself.
+
+## Addendum (round 344): self-check, and a better exponent
+
+**Self-check of the proof (same session, so not independent).**
+- Step 1: the block of the alternating matrix of a lift between \(E_{12}\)
+  and \(E_{34}\) is \(\sum_i(A_i^{12}\otimes B_i^{34}+B_i^{12}\otimes
+  A_i^{34})\), so it already contains both orders; the three blocks sum to
+  the \((1,1,1,1)\) component of \(\mu(\mathbf H)\), and each has rank at
+  most \(\operatorname{rank}\mathbf H=2\sigma\). The factor 6 is correct.
+- Steps 2 to 4 re-derived; no change.
+- Numerical end-to-end test at p = 5 (`experiments/a-strength/r355.py`,
+  arithmetic in \(\mathbb F_{16}\)) on the \(H\)-invariant lift given by the
+  orbit of the three-row gadget of R035: the three blocks sum to rows
+  0, 1, 2 of \(Q_5\); each block is supported on \(r_2+r_3+2r_4=0\); its
+  flattening rank over \(\mathbb F_2\) equals the sum of the ranks of its
+  Fourier blocks (0, 5 and 10); the block vectors at \((r_2,r_4)\) add up
+  to \([a\le2]\,\zeta^{a(r_2+r_4)}\). All checks pass.
+
+**Better exponent.** In Step 5 replace the base-7 digits by random
+multipliers: for \(\lambda\in\mathbb Z_p^k\) let
+\(a=\sum_ta_t\lambda_t\), \(b=\sum_tb_t\lambda_t\) (mod \(p\)),
+\((a_t,b_t)\in S\). The three projections still take at most \(3^k\)
+values. Two different digit strings give the same value of \(b-a\) with
+probability exactly \(1/p\) (their difference is a nonzero vector modulo
+\(p\) for \(p\ge7\)), so for some \(\lambda\) at most \(\binom N2/p\) pairs
+collide, \(N=6^k\). Deleting one point of each colliding pair leaves a
+set \(P\) with \(i+j\) injective and \(|P|\ge N-N^2/(2p)\ge N/2\) when
+\(N\le p\). With \(k=\lfloor\log_6p\rfloor\):
+\(\rho_p\ge2^k/2\ge\tfrac14p^{\log_62}\), hence
+\[
+\min(\star)\ \ge\ \tfrac14\,p^{1+\log_62},\qquad
+\sigma^H(Q_p)\ \ge\ \tfrac1{24}\,p^{1+\log_62}\quad(1+\log_62=1.3868\ldots).
+\]
+More generally, a finite configuration with three projections of size
+\(m_0\) and \(g_0\) distinct values in the fourth direction gives the
+exponent \(2-\log m_0/\log g_0\); the method is limited by the
+sums–differences exponent (at most \(11/6\) by Katz–Tao), i.e. to
+\(p^{2-6/11}=p^{1.4545\ldots}\) for three classes.

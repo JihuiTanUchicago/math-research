@@ -1,0 +1,5 @@
+(1) T_12 + T_13 + T_14 == rows 0,1,2 of Q_5 : True
+(2) block of x with y: support on r2+r3+2r4=0: True; F_2 flattening rank 0; sum of block ranks 0
+(2) block of x with z: support on r2+r3+2r4=0: True; F_2 flattening rank 5; sum of block ranks 5
+(2) block of x with w: support on r2+r3+2r4=0: True; F_2 flattening rank 10; sum of block ranks 10
+(3) sum of the three block vectors at (r2,r4) equals [a<3]*zeta^{a(r2+r4)} : True | all checks: True

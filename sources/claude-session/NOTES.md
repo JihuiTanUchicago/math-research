@@ -4486,3 +4486,7 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Key inequality for (star): P injective for i+j  =>  |P| <= sum of dims over the U-, V-, W-lines meeting P (kernel trick on U_i, direct sum by disjoint coordinate sets).
 - Averaging over translates: min(star) >= p |P| / max |pi_k P|.  Point sets: Katz-Tao {0,1,3}^2 off-diagonal, mapped by (a,b) -> (-2a, a+b), base 7 digits: 3^k lines per class, 6^k points.
 - Two classes: p^{3/2}. Method capped at p^{3/2}. Owner's step 3: template covers at most 3 rows; Q_5 <= 12.
+
+## 6mf (round 344) R037 self-check passed; exponent 1 + log_6 2 = 1.387 (random multipliers instead of base-7 digits)
+- r355.py: p=5, F_16: blocks of the gadget-orbit lift: support, block ranks (0,5,10) = F_2 flattening ranks, character vectors: all OK.
+- Method limit for three classes: p^{2 - 6/11} (Katz-Tao 11/6). Two classes: p^{3/2}.
