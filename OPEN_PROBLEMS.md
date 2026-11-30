@@ -86,3 +86,12 @@
   answer gives NP-completeness of deciding \(\sigma(Q)\le t\) by a reduction
   from 3-colourability. More generally: is
   \(\sigma_{\rm mod}(Q_G)=\operatorname{mr}(G)/2\)?
+
+
+## Recovery update (originating conversation, 2026-11-29)
+
+- R006 residual definitions, sharp probe threshold and full paired-plus-radical proof: RECOVERED in [R006_SHARP_FORCING](proofs/R006_SHARP_FORCING.md). Pending independent audit.
+- R007 local rank-one modules, anchor rigidity, reverse guard argument and full linear-parameter reduction: RECOVERED in [R007_LINEAR_HARDNESS](proofs/R007_LINEAR_HARDNESS.md). Pending independent audit.
+- Independent alternative NP-hardness proof: RECOVERED in [HARD02_CLIQUE_HARDNESS](proofs/HARD02_CLIQUE_HARDNESS.md).
+- R002 external theorem's field hypothesis: published abstract of Quinlan (2011) explicitly covers arbitrary fields. No unresolved field-size restriction on this cited dependency.
+- Do not continue redundant hardness parameter optimization or search for a new NP-hardness route unless a concrete flaw is found. Retain existing failed approaches as historical evidence. Prioritize independent audit, originality review and algorithm-side work. The earlier P0 hardness source-recovery entries now refer to the historical state; exact verbatim historical sources are still not claimed recovered.
