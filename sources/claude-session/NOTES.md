@@ -4403,3 +4403,6 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - LB01..LB04 checked by hand: OK (minor: constant terms in LB01).
 - r329.py (CNF for sigma <= t, any family), r329b.py (verification). XOR8, AP8: t = 2 SAT, verified. AP9, XOR10 at t = 2: unknown in 120 s.
 - Observation: sigma = h_gamma in all decided cases with h_gamma >= 2.
+
+## 6lr-a (round 330) R009: reconstructed definition of d(t) recorded (owner, via ChatGPT)
+- d(t) = least d such that sigma(Q) > t implies some linear image in F_2^d has sigma > t. d(0) = 4. Table cells of the pasted message were lost.

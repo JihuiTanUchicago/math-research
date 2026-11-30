@@ -263,3 +263,10 @@
 - Cross-check of the owner's EXPLICIT_LOWER_BOUNDS_PHASE_A.md (no gap).
 - R032: σ = 2 for the XOR and cyclic AP quartics at n = 8 (SAT witnesses,
   verified). Scripts r329.py, r329b.py, results r329_results.txt.
+
+## Round 330 — 2026-11-30
+
+- Recorded the owner-supplied reconstructed definition of \(d(t)\) (R009)
+  in [proofs/R009_DEFINITION.md](proofs/R009_DEFINITION.md), with the
+  elementary facts checked (\(d(0)=4\), trivial lower bound). No status
+  changed.

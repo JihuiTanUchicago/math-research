@@ -82,3 +82,5 @@ Updated finite results: XOR8=XOR9 has exact strength 2; AP8 has exact strength 2
 | ID | Statement | Evidence | Status |
 |---|---|---|---|
 | R032 | For n = 8 the XOR-plane quartic and the cyclic arithmetic-progression quartic both have σ = 2 (hence also the XOR quartic for n = 9). | Lower bound: divided-power height 2 (R010). Upper bound: explicit two-product witnesses found by SAT and verified by multiplication; [note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A_AUDIT.md), `experiments/a-strength/r329.py`, `r329b.py`, `r329_results.txt`. | PENDING AUDIT |
+
+Note on R009 (round 330): a reconstructed precise definition of \(d(t)\) is recorded in [proofs/R009_DEFINITION.md](proofs/R009_DEFINITION.md) (least \(d\) such that every \(Q\) with \(\sigma(Q)>t\) has a linear image in \(\mathbb F_2^d\) of strength \(>t\)). Not confirmed against the original wording; the bound of R009 remains without a proof in the repository; status unchanged.
