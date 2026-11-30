@@ -149,3 +149,10 @@ These finite results do not close the ordinary strength interval [3,4].
 | LB24 | Sixteen of the 28 nonzero one-dimensional group projections of Q3 have cubic divided-power height three (odd-weight functionals). Every rank-six lift support must project injectively under all sixteen. Of the 255 nonzero vectors of U, f0+f1 is excluded by these tests. | Matching parity and exact finite computation; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md). | PENDING AUDIT |
 
 No global rank-six exclusion: ordinary σ(Q3) remains in {3,4}.
+
+## Phase C seventh batch
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB25 | For the three nine-variable cubic slices of Q3, the minimum common quadratic generator dimension κ satisfies 4≤κ≤5. | Structural lemma and exhaustive 9550572 normalized bases; five-product certificate. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md). | PENDING AUDIT |
+| LB26 | Any rank-six Q3 lift, under any whole-group deletion, has projected support dimension ρ and pure lift rank r in {(4,2),(4,4),(5,4),(6,6)}. In rank two the pure lift factors have combined linear support ≤4. | LB25, symplectic restriction and zero-product normal form. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md). | PENDING AUDIT |

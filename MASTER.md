@@ -136,3 +136,7 @@ The user's latest instructions supersede historical algorithm-side directions ab
 ## Phase C sixth batch
 
 [Global trilinear annihilation condition and shared-plane exclusion](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md). For a rank-six lift of any quartic Q with γ₂(Q)=0, its support S obeys QABC=0 for all A,B,C∈S. For Q3, exact elimination on all 10795 planes in R034's support leaves one exceptional plane, which is excluded analytically by two slice arguments. Every rank-six lift must share at most one dimension with that support; any correction from H* has rank at least twelve. Sixteen full-height group slices also exclude one of the 255 potential shared lines. Ordinary σ(Q3) remains 3 or 4; zero and one-dimensional intersections are serious open cases. Prioritize the global necessary condition rather than further local rank walks. No unrelated research or deadline.
+
+## Phase C seventh batch
+
+[Global cubic-cover obstruction](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md): exact finite proof that the three cubic slices require a common quadratic space of dimension at least four, with verified upper bound five. Thus any hypothetical rank-six Q3 lift must have nonzero pure lift after each whole-group deletion; possible projected dimension/rank pairs are (4,2),(4,4),(5,4),(6,6). Rank-two pure factors share a linear support of dimension at most four. Next prioritize classifying these graded cases. Ordinary sigma(Q3) remains 3 or 4. No asymptotic breakthrough, no unrelated optimization.

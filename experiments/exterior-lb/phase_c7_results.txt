@@ -1,0 +1,21 @@
+Actual runs (C++ and Python, filenames renamed for repository):
+pairs passing 5004 / 117649 triple tests 1716372 triple survivors 1788
+dim 3 count 108
+dim 4 count 432
+dim 5 count 180
+dim 6 count 720
+dim 7 count 270
+dim 8 count 54
+dim 9 count 24
+candidate ordered bases 9550572 exact T0 384 exact T0 T1 0 exact all 0
+independent full L_a B membership tests: [((0, True), 384), ((1, False), 384), ((2, False), 384)]
+code coordinate permutations realized: 24
+R034 delete group 1 factor projection dimension 6 pure lift rank 6
+R034 delete group 2 factor projection dimension 8 pure lift rank 8
+R034 delete group 3 factor projection dimension 8 pure lift rank 8
+R034 delete group 4 factor projection dimension 7 pure lift rank 6
+no cover group 1 projection dimension 6 checked 651 seconds 0.005
+no cover group 4 projection dimension 7 checked 11811 seconds 0.118
+no cover group 2 projection dimension 8 checked 200787 seconds 1.884
+no cover group 3 projection dimension 8 checked 200787 seconds 2.466
+FOUND group 1 projection dimension 6 checked 22 five product certificate [(1310744, 576495953855381504), (134234116, 9077567998918656), (786436, 576462968506548224), (268443664, 2305843558969507840), (540545044, 576460778073227264)]

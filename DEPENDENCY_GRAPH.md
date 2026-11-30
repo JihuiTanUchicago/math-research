@@ -151,3 +151,6 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB22: R010 divided-square identity and symplectic completion; independent of R034.
 - LB23: LB22, R034, exact plane-annihilator computations and Theorem M for exceptional-plane slice exclusions. Rank distance by quotient rank inequality.
 - LB24: Theorem M, cubic matching parity, exact group projection tests.
+
+- LB25: R010, disjoint-triple quotient lemma, exhaustive finite binary enumeration.
+- LB26: LB25, code symmetries, symplectic restriction rank, elementary zero-product classification.
