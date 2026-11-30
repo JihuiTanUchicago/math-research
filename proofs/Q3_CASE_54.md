@@ -127,3 +127,7 @@ give only one equation each and do not prune.
 So the two kinds of partial solutions found so far fail at different
 stages: either a single degree-two pair, or the degree-one membership of
 the third slice.
+
+## Owner instruction: FROZEN
+
+The user has explicitly stopped all further sigma(Q3) decision work, including this branch. Preserve the historical results above. The sole active task is [R034 generalization](R034_GENERALIZATION_01.md). Do not continue the proposed compiled completion or degree-two search.
