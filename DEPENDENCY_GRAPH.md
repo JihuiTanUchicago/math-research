@@ -171,3 +171,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R035 (round 340): elementary; uses only the definition of \(Q_p\) and the translation \(b\mapsto b+1\). Related to LB34 (same construction class).
 
 - R037 (round 343): uses the block argument of LB11 (cross-pair blocks of an invariant lift), R036 (problem (star)), and elementary linear algebra; no dependence on R001-R034.
+
+- R038 (round 346): same proof as R037 with a three-point configuration; no further dependencies.

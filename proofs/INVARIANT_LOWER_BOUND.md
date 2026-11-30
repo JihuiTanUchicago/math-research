@@ -228,3 +228,66 @@ R037 yields \(t\ge p^{\log_62}/24\), weaker than the bound \(t\ge p\) of
 LB09. As in LB11, a restricted-model bound of order \(p^{1+\varepsilon}\)
 would have to exceed \(p^2\) to say anything after averaging over a group
 of order \(p\).
+
+## Round 346: general codes and all four subgroups (R038)
+
+**Theorem (R038).** Let \(p\) be an odd prime and
+\(\ell_1,\dots,\ell_4\colon\mathbb F_p^2\to\mathbb F_p\) pairwise
+independent linear forms; \(C=\{(\ell_1(c),\dots,\ell_4(c))\}\),
+\(Q_C=\sum_{c}x_{1,\ell_1(c)}x_{2,\ell_2(c)}x_{3,\ell_3(c)}x_{4,\ell_4(c)}\)
+over \(\mathbb F_2\) (this covers \(Q_p\), \(\lambda=2\), and the variant
+with \(a+3b\), and any \(\lambda\ne0,1\)). For each \(g\in\{1,2,3,4\}\) let
+\(H_g=\ker\ell_g\) act by code translations (it fixes the variables of
+group \(g\)). Then every \(H_g\)-invariant lift of \(Q_C\) has half-rank
+\[
+\ge\ \tfrac1{18}\,p^{\,2-\log_32}\qquad(2-\log_32=1.369\ldots).
+\]
+For harmonic quadruples (in particular \(\lambda=2\)) the exponent
+\(1+\log_62=1.387\) of R037 holds for all four subgroups.
+
+**Proof.** Choose parameters \((a,b)\) with \(\ell_g=a\); for \(k\ne g\)
+write \(\ell_k=\mu_ka+\nu_kb\); \(\nu_k\ne0\), and the pairs
+\((\mu_k,\nu_k)\) are pairwise independent. \(H_g\) shifts the labels of
+group \(k\) by \(\nu_kt\). Steps 1 and 2 of the proof of R037 go through
+verbatim: invariant tensors are supported on the plane
+\(\mathcal P=\{r=(r_k)_{k\ne g}:\sum\nu_kr_k=0\}\); the flattening pairing
+\(g\) with \(k\) is block diagonal with respect to \(r_k\), with rows
+indexed by the label \(a\) of group \(g\); the Fourier coefficient of
+\(Q_C\) at \((a,r)\) is \(\zeta^{-a\,\tau(r)}\) with
+\(\tau(r)=\sum_k\mu_kr_k\). So we get subspaces of \(K^p\) on the lines
+\(r_k=\) const (three classes) of \(\mathcal P\cong\mathbb F_p^2\) with
+\(e_{\tau(r)}\) in the sum of the three subspaces through \(r\). The
+forms \(r_{k}\) (three of them) and \(\tau\) are pairwise independent on
+\(\mathcal P\): \(\tau\propto r_{k_1}\) on \(\mathcal P\) would mean
+\((\mu_{k_2},\mu_{k_3})\propto(\nu_{k_2},\nu_{k_3})\), i.e. \(\ell_{k_2},
+\ell_{k_3}\) dependent. Steps 3 and 4 use nothing else and give: cost
+\(\ge p\,|P|/\max_k|r_k(P)|\) for every \(P\subseteq\mathcal P\) on which
+\(\tau\) is injective.
+
+*Point sets.* Let \(0,v_1,v_2\in\mathcal P\) be a triangle whose sides are
+parallel to the kernels of \(r_{k_1},r_{k_2},r_{k_3}\) (it exists and is
+unique up to scaling). Each \(r_k\) takes two values on it, and \(\tau\)
+takes three distinct values because it is not proportional to any
+\(r_k\). For \(\lambda\in\mathbb F_p^m\) and
+\(\varepsilon\in\{0,1,2\}^m\) put \(P(\varepsilon)=\sum_t\lambda_tv_{\varepsilon_t}\)
+(\(v_0=0\)). Each \(r_k\) takes at most \(2^m\) values on these points.
+Two different strings have the same \(\tau\) with probability exactly
+\(1/p\) over \(\lambda\), so for some \(\lambda\), after deleting one point
+per colliding pair, at least \(3^m-9^m/(2p)\ge3^m/2\) points remain
+(\(3^m\le p\)) with \(\tau\) injective. With \(m=\lfloor\log_3p\rfloor\):
+\(|P|/\max\ge\tfrac12(3/2)^m\ge\tfrac13p^{1-\log_32}\). Hence the rank sum
+of the three blocks is at least \(\tfrac13p^{2-\log_32}\) and the
+half-rank at least one sixth of it. For a harmonic quadruple the
+six-point configuration of R037 can be used instead of the triangle
+(\(\tau\) then has a harmonic conjugate among the \(r_k\)). \(\square\)
+
+Machine check of the triangle for \(\lambda=2,3\), \(p\le13\), all four
+fixed groups: `experiments/a-strength/r357.py`.
+
+**Position relative to the owner's results.** LB11: invariance under the
+whole translation group (order \(p^2\)), bound \(p^2/6\). R037/R038:
+invariance under one of the four subgroups of order \(p\) fixing a
+variable group, bound \(p^{1.369}/18\) (\(p^{1.387}/24\) for
+\(\lambda=2\)); LB34 and the orbit gadgets (upper bound \(p^2/3\)) and the
+row constructions of R034_GENERALIZATION_03/04 that are sums of
+\(b\)-translation orbits plus invariant corrections belong to this model.

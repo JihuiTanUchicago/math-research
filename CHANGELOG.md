@@ -408,3 +408,7 @@
 ## Round 345 — 2026-11-30
 
 - proofs/INVARIANT_LOWER_BOUND.md: reduction for subgroups fixing no variable group (problem \(\star\star\)); the method of R037 gives only a linear bound there (recorded as a negative result); limit of symmetrization stated. r356.py (inconclusive search).
+
+## Round 346 — 2026-11-30
+
+- R038: the invariant-lift lower bound holds for all codes with pairwise independent forms (including \(\lambda=3\)) and all four subgroups fixing a variable group, exponent \(2-\log_32\). r357.py.

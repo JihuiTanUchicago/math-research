@@ -1,0 +1,8 @@
+p 5 lambda 2 triangle exists for fixed group x,y,z,w: [True, True, True, True]
+p 5 lambda 3 triangle exists for fixed group x,y,z,w: [True, True, True, True]
+p 7 lambda 2 triangle exists for fixed group x,y,z,w: [True, True, True, True]
+p 7 lambda 3 triangle exists for fixed group x,y,z,w: [True, True, True, True]
+p 11 lambda 2 triangle exists for fixed group x,y,z,w: [True, True, True, True]
+p 11 lambda 3 triangle exists for fixed group x,y,z,w: [True, True, True, True]
+p 13 lambda 2 triangle exists for fixed group x,y,z,w: [True, True, True, True]
+p 13 lambda 3 triangle exists for fixed group x,y,z,w: [True, True, True, True]

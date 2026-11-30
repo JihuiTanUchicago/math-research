@@ -4495,3 +4495,7 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Z = s^perp = F_p^3, target indicator of a plane, three families of planes with row axes alpha, beta, gamma respectively.
 - r356.py (invariant balanced rank by SAT, p = 5): inconclusive except (3,3,3) UNSAT for the x-fixing shift.
 - Owner: lambda = 3 variant co-primary; harmonic two rows have exact strength p (LB38-LB39).
+
+## 6mh (round 346) R038: general lambda and all four subgroups: half-rank >= p^{2 - log_3 2}/18 (triangle configuration, 2 values per small direction, 3 in the target direction)
+- General reduction: l_g = a, l_k = mu_k a + nu_k b; plane sum nu_k r_k = 0; target index tau = sum mu_k r_k; four pairwise independent forms.
+- Relative to owner: LB11 (full G, p^2/6); R037/R038 (order-p subgroups fixing a group, p^1.37..1.39); LB34 upper p^2/3 in this model.
