@@ -4392,3 +4392,7 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   (symplectic normalization, vanishing of mixed terms, local parts modulo U_0, guard table, projection to outputs) all check.
 - Forcing by R006 sharp (conditional) or R029 (unconditional, n = O(m^2)). Exact gap t versus t + 1.
 - No computation at faithful size (at least 42 variables for one clause).
+
+## 6lp (round 328) papers/np_completeness.tex written (HARD02 manuscript, 6 pages)
+- Sections: NP membership, CLIQUE -> SBVC, tensor subspace cover, equal budgets, relative strength, forcing theorem, composition.
+- All proofs rewritten in full (symplectic completion lemma and invariance of Omega made explicit). No new claim.

@@ -243,3 +243,10 @@
 - Cross-check of the owner's proofs/R007_LINEAR_HARDNESS.md recorded in
   [proofs/R007_LINEAR_HARDNESS_AUDIT.md](proofs/R007_LINEAR_HARDNESS_AUDIT.md):
   no gap; hand check only.
+
+## Round 328 — 2026-11-30
+
+- Added [papers/np_completeness.tex](papers/np_completeness.tex) and its
+  PDF (6 pages): self-contained English manuscript of the HARD02 proof
+  (CLIQUE to QPD). Author field empty; provenance and review status in its
+  Section 9. No new mathematical claim; no status changed.
