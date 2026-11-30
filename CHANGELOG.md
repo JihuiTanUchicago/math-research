@@ -489,3 +489,7 @@
 
 - [LB42](proofs/R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md) gives explicit minimal single-row counterexamples at every pure projection dimension. Exhaustively checked two correction families at p=3 and p=5.
 - Ran the full p=7, lambda=3, seven-product Boolean instance in Z3. Result UNKNOWN (timeout). Archived the script and actual output in `experiments/exterior-lb/r034_generalization/block_decomposition/`. Strength remains in [7,8].
+
+## Two-row joint cover obstruction
+
+LB43 excludes the coordinate-coordinate zero-pure-lift case analytically. Exhaustive checks covered p=5 and p=7, lambda=3. [Proof](proofs/R034_TWO_ROW_COORDINATE_COVERS.md)

@@ -174,3 +174,7 @@ Freeze ordinary Q3 decision: 3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠�
 ## Active checkpoint: unrestricted nonharmonic two rows
 
 [LB42](proofs/R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md) refutes single-row block localization under symplectic changes of factor basis at every pure projection dimension, including zero pure lift. LB40 still classifies the linear cover and its correction space. At p=7, lambda=3, the unrestricted seven-product Boolean model returned UNKNOWN (timeout); strength remains in [7,8]. Continue this decision only. The two ETH preprints remain working assumptions. Other research branches are frozen.
+
+## Two-row checkpoint
+
+LB43 excludes two coordinate linear covers at pure dimension seven. At least one block line must mix coordinates in that case. The unrestricted interval is [7,8]. [Proof](proofs/R034_TWO_ROW_COORDINATE_COVERS.md)

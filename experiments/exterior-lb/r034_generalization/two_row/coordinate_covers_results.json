@@ -1,0 +1,16 @@
+[
+  {
+    "p": 5,
+    "lambda": 3,
+    "pairs": 59049,
+    "quotient": 36,
+    "compatible": 0
+  },
+  {
+    "p": 7,
+    "lambda": 3,
+    "pairs": 4782969,
+    "quotient": 48,
+    "compatible": 0
+  }
+]

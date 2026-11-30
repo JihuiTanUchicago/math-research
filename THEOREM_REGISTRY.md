@@ -266,3 +266,5 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | ID | Statement | Evidence | Status |
 |---|---|---|---|
 | LB42 | For p≥2 and every pure projection dimension p≤ρ≤2p, there is a minimum p-product decomposition of x times p disjoint cubic volumes whose projected factor space is not invariant under the block projections. Consequently the fixed-lift block decomposition conjecture is false. | [Proof](proofs/R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md), with exact correction-family checks for p=3,5. | PENDING AUDIT |
+
+| LB43 | In the two-row zero-pure-lift case the two linear covers cannot both be coordinate. | Joint cubic coefficient comparison. | PENDING AUDIT | [Proof](proofs/R034_TWO_ROW_COORDINATE_COVERS.md)
