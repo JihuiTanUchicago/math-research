@@ -135,3 +135,45 @@ contributes \(O(N^2n^3)\).
   confirmed.
 
 Review status: written and checked by its author only.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+No statement above is changed. Three remarks; details and tests are in
+[audits/AUDIT_FPT_STEP4_PROJECTION.md](../audits/AUDIT_FPT_STEP4_PROJECTION.md).
+
+1. (P3, set \(R\).) When \(N\ge B=n+1\) the numbers \(r,rB,rB^2\) are not
+   all distinct for different \(r\) (for example \(B=1\cdot B\) is also
+   \(r=B\)), so \(|R|<3N\). The proof is unaffected: it only uses that each
+   \(T_r=(r,rB,rB^2)\) is a triple of three distinct elements of \(R\) and
+   that different \(r\) give different triples. Also, the letter \(s\) is
+   used both for \(\log_2q\) and as a basis index in (iii) and (iv).
+
+2. (P3, zero and large degree.) The determinants in (iii) and (iv) are
+   treated as formal polynomials in \(\alpha\) over \(\mathbb F_2\); a
+   nonzero formal polynomial of degree \(\delta\) has at most \(\delta\)
+   roots in \(K\) whatever \(q\) is, and \(\alpha=0\) is one of the counted
+   roots (the lowest exponent is positive). So "all but at most \(\Delta\)
+   values" is correct as stated.
+
+3. (P4, last sentence, and the second bullet of the last section.) The
+   text does not bound the number of stages or the family size of the full
+   iteration. A quantified version (auditor's argument): one stage maps
+   ambient dimension \(n\) to at most
+   \(g(n)=3N\lceil\log_2(\Delta(n)+1)\rceil\le9N(1+\log_2N+\log_2(n+1))\),
+   because \(\Delta(n)\le4N^2(n+1)^3\). If
+   \(n\ge n^*:=200N(1+\log_2N)\) then \(g(n)\le n/2\) (at \(n=n^*\) by
+   direct estimate, and \(n/2-9N\log_2(n+1)\) is increasing for
+   \(n\ge26N\)). Hence iterating while \(n>n^*\) terminates with dimension
+   at most \(n^*=O(N\log N)\). The number of stages is not constant: after
+   the first two stages (\(n_1=O(N\log(nN))\),
+   \(n_2=O(N(\log N+\log\log n))\)) at most
+   \(k=O(\log\log N+\log\log\log n)\) further halving stages occur, each
+   contributing a factor at most \(8N^2(n_2+1)^3\) to the family size. The
+   total size is therefore \(O(N^2n^3)\cdot O(N^2n_1^3)\cdot
+   (8N^2(n_2+1)^3)^k\), which is \(f(N)\,n^{O(1)}\) but is not shown to be
+   polynomial in \(N\). This is harmless for the fixed-parameter claim
+   (the later enumeration costs \(2^{O(N^2\log N)}\)), and the two-stage
+   family actually used in FPT_STEP5_EXTENSION.md (size
+   \(O(N^2n^3)\cdot O(N^2n_1^3)\), dimension
+   \(O(N(\log N+\log\log n))\)) follows from P3 applied twice without this
+   remark.
