@@ -362,3 +362,9 @@
 ## Round 338 — 2026-11-30
 
 - Q3_CASE_54.md sections 5 to 7: branch \(b\ne0\) inside the hyperplane, sizes of the completion problems, location of the degree-two obstruction; r341.py gained options to impose subsets of the degree-two equations; r345 to r347.
+
+## Owner redirection: R034 generalization, batch 1
+
+- Froze Q3 decision, preserved all prior records, recorded user's verification feedback, attributed LB33 graph-lift to R008 step 5.
+- Added [LB34: translated three-row R034 gadget](proofs/R034_GENERALIZATION_01.md) and explicit general upper bound p²/3+O(p), with exact multiply-back checks for p=5,7 and larger primes.
+- Concurrent round 338 and audits preserved. No continued Q3 decision or optional auxiliary work.
