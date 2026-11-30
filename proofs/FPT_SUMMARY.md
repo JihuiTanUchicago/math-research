@@ -17,3 +17,16 @@ All five proofs were written and checked by one author (the Claude
 session) and have had no independent review. The original proofs remain
 unrecovered, and checkpoint 10 lists the general algorithm as unresolved;
 that assessment refers to the original material, not to these notes.
+
+## Update, 2026-11-29 (alternative step 4)
+
+A three-point evaluation construction supplied from the originating
+conversation gives universal projections into dimension \(O(t^2)\) with a
+family of size \(2^{O(t^2)}\operatorname{poly}(n)\). It was checked line by
+line in [FPT_STEP4_ALTERNATIVE.md](FPT_STEP4_ALTERNATIVE.md). With it,
+steps 1, 2, 3, 4 (alternative) and 5 give
+\(2^{O(t^4)}\operatorname{poly}(n)\), the archived claim. The
+Vandermonde-type construction of FPT_STEP4_PROJECTION.md is kept as a
+second route with the weaker exponent. Review so far: each party has read
+the other's step 4 and step 5; this is cross-checking between two
+assistants, not an external independent audit. Novelty unassessed.

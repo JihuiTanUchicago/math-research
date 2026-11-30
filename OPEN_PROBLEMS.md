@@ -64,4 +64,6 @@
   [proofs/FPT_SUMMARY.md](proofs/FPT_SUMMARY.md).
 - Remove the \(\log t\): an explicit universal projection family into
   dimension \(O(t^2)\), or a different step 4.
+  RESOLVED the same day by the alternative construction
+  ([proofs/FPT_STEP4_ALTERNATIVE.md](proofs/FPT_STEP4_ALTERNATIVE.md)).
 - Recover the original proofs to compare routes.

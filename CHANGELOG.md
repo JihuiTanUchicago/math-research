@@ -154,3 +154,8 @@
   time \(2^{O(t^4\log t)}\operatorname{poly}(n)\)
   ([proofs/FPT_SUMMARY.md](proofs/FPT_SUMMARY.md)). Status unchanged
   (PENDING AUDIT, no independent review).
+- Same day: alternative step 4 from the originating conversation
+  preserved (`sources/chatgpt-r008-step4-alternative.md`) and audited
+  ([proofs/FPT_STEP4_ALTERNATIVE.md](proofs/FPT_STEP4_ALTERNATIVE.md));
+  R008 running time \(2^{O(t^4)}\operatorname{poly}(n)\) follows. Earlier
+  construction kept.

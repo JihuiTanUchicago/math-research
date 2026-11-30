@@ -4320,3 +4320,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   X3: J_X = Lambda^3 pi o J o pullback is injective. Algorithm: skeleton x projection x tuples (e_j) x linear systems x final check.
 - Time: 2^{O(t^2)} x poly x 2^{O(t^2 D)}, D = O(t^2 (log t + log log n)); (log n)^k <= n + k^{2k} + 16^k.
 - Files in the repo: proofs/FPT_STEP5_EXTENSION.md, proofs/FPT_SUMMARY.md. No implementation, no end-to-end test.
+
+## 6le-b (after round 317) user supplied ChatGPT's alternative step 4; audited: correct; R008 with 2^{O(t^4)} poly(n)
+- pi_a(v) = (p_v(a_1), p_v(a_2), p_v(a_3)) over K = F_{2^h}, h = ceil(log2(12 n 2^D)); P_T has no cancellation (distinct exponent
+  multisets); theta: Lambda^3_F2 K^3 -> Lambda^3_K K^3 gives P_T(a) != 0 => Lambda^3 pi_a (T) != 0; recursion halves above 256 (D+1);
+  family size 2^{sum n_j} = 2^{O(D + log n)}. D = 48 t^2. All points check. Its step 5 equals my X1 to X3.
+- Repo: sources/chatgpt-r008-step4-alternative.md, proofs/FPT_STEP4_ALTERNATIVE.md. 'HARD02' NP-completeness proof: not in the repo.

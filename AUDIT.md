@@ -217,3 +217,19 @@ proofs are a new, self-contained route depending on R001 only. They have
 been checked by their author only. No implementation, no end-to-end test.
 Status of R008 stays PENDING AUDIT until someone other than the author
 reviews the five notes.
+
+## R008, alternative step 4 (2026-11-29, after round 317)
+
+Reviewer: Claude session. Object: the note preserved in
+`sources/chatgpt-r008-step4-alternative.md`. Outcome: the construction
+(three evaluation points over \(\mathbb F_{2^h}\), the polynomial \(P_T\),
+the comparison map between exterior powers over \(\mathbb F_2\) and over
+\(K\), the recursion with halving, the family-size sum) is correct; an
+explicit constant \(C=256\) for the stopping rule was added. Its step 5
+agrees with the independently written Lemmas X1 to X3. Consequence: R008
+with running time \(2^{O(t^4)}\operatorname{poly}(n)\) now has a complete
+written proof in the archive. This is a cross-check of one assistant's
+argument by another; external review and novelty verification are NOT
+done, and the status stays PENDING AUDIT. The note's mention of an
+NP-completeness proof ("HARD02") refers to material absent from the
+archive and is not covered.
