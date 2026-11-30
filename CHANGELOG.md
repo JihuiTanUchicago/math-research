@@ -317,3 +317,8 @@
 
 - Added [LB19–LB21](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md): exact line/plane/triple multiplication intersections for R034 support, higher multiplication kernel, and exclusion of every rank-six lift sharing at least three support dimensions with R034.
 - Archived exact finite computations and 43 complete relative one-product decisions, plus three new t=3 UNKNOWN solver runs. All original proof and experiment records retained, including concurrent round 333.
+
+## Round 334 — 2026-11-30
+
+- Cross-check of Phase C_03 and C_04 (partial; see the audit note).
+- python-sat available; \(\sigma(Q_3)\le3\) undecided at 570 s with CaDiCaL and Glucose and the normalization of r335.py; plan for a graded elimination recorded.

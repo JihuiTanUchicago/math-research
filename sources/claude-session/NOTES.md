@@ -4428,3 +4428,10 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Owner: sigma(Q_p) <= (p^2+1)/2 (LB12); lifts inside S = span(F_c, B, D) have rank N+1 (LB13). With R034: at p = 3 minimum lifts are not in S.
 - r333.py orbit ansatz (sum of p translates of k products): p=3 k=1, p=5 k=2 unknown.
 - Owner pushed C_03 (half-space rigidity, rectangle rank amplification) and C_04 (exhaustive k=1 experiments, Q3 witness analysis): read next.
+
+## 6lv (round 334) package installs work (python-sat: r334.py); C_03/C_04 cross-checked (partial); sigma(Q_3) <= 3 still undecided
+- User (21:21): first settle sigma(Q_3) = 3 or 4, then p = 5.
+- r335.py normalization (x0y0 -> e_1, z0w0 -> f_1 using S_4 action of tetracode automorphisms; two more columns). t=4 SAT (control); t=3 unknown 570 s (CaDiCaL, Glucose).
+- r335b.py: owner's LB18 annihilator test and masks reproduced.
+- PLAN: grade by x-degree. Degree 0: sum F_i G_i = 0 on (y,z,w), 9 variables; degree 1 linear in A^(1), B^(1); degree 2 linear in A^(2), B^(2); degree 3: A^(2) B^(1) + A^(1) B^(2) = 0.
+  Also restriction x1 = x2 = 0 gives a 3-product decomposition of x0 * T (tight case of Theorem M): T in the ideal of the six linear forms a_i, b_i.

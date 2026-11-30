@@ -1,0 +1,5 @@
+r334/r335 (round 334). python-sat installed in this session (CaDiCaL 1.5.3, Glucose 4 via r334.py).
+controls: ap7 t=1 UNSAT (1.4 s); sigma(Q_3) <= 4 SAT (16.7 s plain encoding; 66.3 s with the r335 normalization, so the normalization is consistent)
+sigma(Q_3) <= 3, plain encoding r332d: CaDiCaL UNKNOWN at 290 s.   AP9 t=2: CaDiCaL UNKNOWN at 290 s.
+sigma(Q_3) <= 3, r335.py normalization (phi(x0y0) = e_1, phi(z0w0) = f_1, two further columns): CaDiCaL UNKNOWN at 570 s; Glucose 4 UNKNOWN at 570 s.
+r335b.py: the owner's masks for the R034 witness multiply to Q_3 and equal the r332 witness; support rank 8; for all 255 nonzero A in the support U, ker(B -> AB on U) is spanned by A (LB18 test reproduced).

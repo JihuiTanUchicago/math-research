@@ -385,3 +385,12 @@ space \(S\) (lifts in \(S\) need five products, four suffice).
 ## Phase C fifth batch
 
 [Proof and finite certificates](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md) and experiments/exterior-lb/phase_c5_*. Actual exhaustive elimination on 255 lines, 10795 planes, 97155 triples; exact higher multiplication ranks; all 97155 triple-product tests, 13 survivors, 43 degree-eight ideal survivors, then all 43 relative one-product cases excluded by complete enumeration. Three new solver variants UNKNOWN. Reproduction scripts have adjusted imports to match repository layout. No global exclusion, and prior exceptional LB17 cases remain open. Concurrent round 333 audit and failed searches preserved.
+
+## Explicit lower-bound Phase C (third and fourth batches), cross-check (round 334)
+
+[proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03_04_AUDIT.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03_04_AUDIT.md):
+LB15 step 3 and LB18 re-derived, OK; LB18 computation and witness masks
+reproduced; LB15 steps 1 and 2, LB16, LB17 read only. Provenance
+correction: C_04's remark that LB15/LB16 had been checked by this session
+was not accurate at the time. \(\sigma(Q_3)\le3\) remains undecided
+(CaDiCaL and Glucose, 570 s, with a new normalization).
