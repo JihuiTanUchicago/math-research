@@ -4306,3 +4306,11 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   G3: the quartic changes by exactly y J(l). G4: for a legal solution of minimal total error rank J is injective on the sum of the
   S_j^*. r315.py: G3 on 300 random instances.
 - Consequence for later steps: dim im J = sum_j rank E_j <= 12 t * 2t = 24 t^2.
+
+## 6ld (round 316) R008 step 4: existence proved; explicit universal family constructed (dimension O(t^2 log t))
+- P0: Lambda^3 pi (w) = sum w(pi_i, pi_j, pi_k) f_i f_j f_k. P1: trilinear Schwartz-Zippel 1/8. P2: random pi into
+  D = 3 ceil((N+1)/log2(8/7)) is good with positive probability.
+- P3: M_alpha with rows rho in {r, rB, rB^2 : r <= N}, entries alpha^(rho a), over F_{2^s}: the T_r = (r, rB, rB^2) coordinate of
+  z_a z_b z_c has lowest term alpha^(r omega), omega = B^2 a + B b + c injective; determinant has a unique lowest term: good for all
+  but Delta = 3 N^2 (n+1)^2 n + N^2 n values of alpha. Family size poly(n, t), target dimension 3 N s.
+- Deviation from the archive: O(t^2 log t) after iteration, not O(t^2); exponent of R008 not confirmed.

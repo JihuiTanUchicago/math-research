@@ -187,3 +187,17 @@ residual equation with all error ranks at most \(12t\); \(y\) is chosen in
 \(S_a\) with \(\ell_a(y)=1\). The key identity (the change of the quartic
 is exactly \(y\cdot J(\ell)\)) was also checked on 300 random instances
 (`r315.py`). Steps 4 and 5 remain unaudited; R008 as a whole is unresolved.
+
+## R008, round 316 (step 4)
+
+[proofs/FPT_STEP4_PROJECTION.md](proofs/FPT_STEP4_PROJECTION.md).
+Existence of a good projection into dimension \(O(t^2)\): proved (random
+map, trilinear Schwartz–Zippel, union bound). Deterministic universal
+family: constructed explicitly from generalized Vandermonde maps over
+\(\mathbb F_{2^s}\) with exponents \(r,rB,rB^2\), with a lowest-term
+argument for \(\Lambda^3\); size polynomial in \(n\) and \(t\). Deviation
+from the archived claim: the explicit family reaches dimension
+\(O(t^2\log t)\), not \(O(t^2)\); closing the gap by enumeration costs
+\(2^{O(t^4\log t)}\). So step 4 holds in a form sufficient for a
+fixed-parameter algorithm, but the exponent \(2^{O(t^4)}\) of R008 is not
+confirmed. Step 5 remains unaudited.

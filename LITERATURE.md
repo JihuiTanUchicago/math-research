@@ -55,3 +55,14 @@ codimension at least \(s(s+1)/2\)" over \(\mathbb F_2\). The first paper
 gives the stronger \(s^2\) over large fields. Novelty of R002 over
 \(\mathbb F_2\) is therefore plausible but unassessed; the stronger bound
 over \(\mathbb F_2\) is recorded as an open problem.
+
+## Rank condensers (pointer for R008, step 4)
+
+Added in round 316 from memory, to be verified before citing: A. Gabizon
+and R. Raz, *Deterministic extractors for affine sources over large
+fields* (lossless rank condensers from Vandermonde-type matrices);
+M. Forbes and A. Shpilka, work on rank condensers and polynomial identity
+testing. The construction in
+[proofs/FPT_STEP4_PROJECTION.md](proofs/FPT_STEP4_PROJECTION.md) uses the
+same lowest-term idea and is proved there from scratch; the extension to
+third exterior powers was not checked against the literature.

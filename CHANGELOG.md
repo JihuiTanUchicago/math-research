@@ -140,3 +140,10 @@
 - R008: second-party proof of step 3
   ([proofs/FPT_STEP3_GAUGE.md](proofs/FPT_STEP3_GAUGE.md)) with a numerical
   check of the gauge identity (`r315.py`).
+
+## Round 316 — 2026-11-30
+
+- R008 step 4: existence proof and explicit universal projection family
+  ([proofs/FPT_STEP4_PROJECTION.md](proofs/FPT_STEP4_PROJECTION.md));
+  dimension \(O(t^2\log t)\) instead of the reported \(O(t^2)\). Literature
+  pointer added.
