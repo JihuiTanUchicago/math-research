@@ -373,3 +373,62 @@ first through the shared pure variables \(y_0,w_0\) (the cancelling pair
 third product can be linked to the second in the same way and again
 yields 3 rows, chains of \(k\) products would give \(3k-1\) rows, i.e.
 ratio tending to 3 for every \(\lambda\). Not yet examined.
+
+## 11. Hub and spokes: \(1+m\) products per orbit cover \(2+3m\) rows (round 358, R041)
+
+Search (`experiments/a-strength/r368.py`: third product on top of the
+five-row gadget, \(p=11\), \(\lambda=3\)) found 550 third products giving
+8 rows with 3 products; analysis of the factors (`r369.py`, `r364.py`)
+shows that every product is linked only to the first one. General form,
+for every \(\lambda\) and prime \(p\nmid\lambda(\lambda^2-1)\):
+
+**Hub.** \(A_0=x_0z_0+y_0z_\gamma+(\text{additions})\),
+\(B_0=x_\gamma w_\gamma+y_0w_0\); rows \(0,\gamma\).
+
+**Spoke of type Z**, parameter \(v\ne0\); rows
+\(\lambda v,\ (1-\lambda)v,\ -\lambda v\):
+\[
+A=x_{-\lambda v}w_0+x_{\lambda v}w_{\lambda v}+y_0z_{(1-\lambda)v},\qquad
+B=x_{(1-\lambda)v}w_{(1-\lambda)v}+y_0z_{\lambda v}+y_vz_{(1-\lambda)v},
+\]
+hub addition \(x_{-\lambda v}z_{\lambda v}+x_{\lambda v}z_{-\lambda v}\).
+*Check of the \(x\)-linear terms:* \(x_{\lambda v}w_{\lambda v}\cdot y_0z_{\lambda v}\)
+(row \(\lambda v\)); \(y_0z_{(1-\lambda)v}\cdot x_{(1-\lambda)v}w_{(1-\lambda)v}\)
+(row \((1-\lambda)v\)); \(x_{-\lambda v}w_0\cdot y_vz_{(1-\lambda)v}\)
+(\((1-\lambda)v-v=-\lambda v\), \(0-\lambda v\): row \(-\lambda v\));
+\(x_{-\lambda v}w_0\cdot y_0z_{\lambda v}\) equals the hub term
+\(x_{-\lambda v}z_{\lambda v}\cdot y_0w_0\); \(x_{\lambda v}w_{\lambda v}\cdot
+y_vz_{(1-\lambda)v}\) is mapped by \(g^{-v}\) to
+\(x_{\lambda v}y_0z_{-\lambda v}w_0\), the other hub term. Pure part:
+\(y_0z_{(1-\lambda)v}\cdot(y_0z_{\lambda v}+y_vz_{(1-\lambda)v})=0\).
+
+**Spoke of type S**, parameter \(t\ne0\); rows
+\((\lambda-1)t,\lambda t,(\lambda+1)t\): the second product of section 10
+with all indices multiplied by \(t\); hub addition \(x_{ct}y_{\beta t}\).
+
+**Proposition (R041).** For sets \(V,T\) of parameters such that the rows
+\(0,\gamma\), the Z-triples and the S-triples are pairwise distinct, the
+orbit sum of the hub and the \(m=|V|+|T|\) spokes is
+\(\sum_{a\in R}x_aT_a\) modulo \(x\)-degree two, \(|R|=2+3m\). (Spokes
+interact only with the hub, and the hub additions multiply only
+\(y_0w_0\) and \(x_\gamma w_\gamma\); the latter gives \(x\)-degree two.)
+Machine check by direct expansion, no solver:
+`experiments/a-strength/r370.py`, 108 instances
+(\(\lambda\in\{2,3,4,5\}\), primes up to 113), all verified.
+
+**What it gives.** Ratio rows/products per orbit \((2+3m)/(1+m)\): \(8/3\)
+at \(m=2\), tending to 3. For \(\lambda=3\) this beats \(5/2\) of R040;
+examples: \(p=11\): 4 products per orbit cover all 11 rows; \(p=17\): 6
+products cover all 17 rows. With the safe correction count \((9p-3)/2\):
+\(p=11\): 92, \(p=17\): 177, \(p=23\): 332 products (R040: 103, 211, 355;
+old bound \((p^2+1)/2\): 61, 145, 265). A randomized greedy choice of
+disjoint triples covers only about 85% of the rows for large \(p\), so
+with this packing the count is worse than R040 beyond \(p\approx80\)
+(`r370_results.txt`). **Open:** (i) near-perfect packings of
+\(\mathbb Z_p\setminus\{0,\gamma\}\) by triples \(v\{\lambda,1-\lambda,-\lambda\}\)
+and \(t\{\lambda-1,\lambda,\lambda+1\}\), which would give
+\(\sigma\le p^2/3+O(p)\) for every \(\lambda\) (the constant of LB34);
+(ii) the true number of corrections (the count \((9p-3)/2\) dominates for
+small \(p\)); (iii) whether any linked product yields four rows, i.e. a
+ratio above 3. Every product seen so far has three pure monomials and
+yields at most three rows.

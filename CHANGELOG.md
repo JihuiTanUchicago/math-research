@@ -456,3 +456,7 @@
 ## Round 357 — 2026-11-30
 
 - R040 proved by hand for all primes and generalized to every \(\lambda\) (closed-form gadget, rows \(\{0,\gamma,\lambda-1,\lambda,\lambda+1\}\)); r367.py.
+
+## Round 358 — 2026-11-30
+
+- R041: hub-and-spokes construction, \(1+m\) products per orbit for \(2+3m\) rows, every \(\lambda\); r368.py to r370.py. Packing question open.

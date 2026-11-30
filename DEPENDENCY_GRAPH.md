@@ -177,3 +177,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R039 (round 351): R037/R038 (key inequality, averaging) plus external inputs: Lemm, Proc. AMS 143 (2015) (lower bound 1.77898), Katz–Tao 1999 (upper bound 11/6), projective invariance and combinatorial formulation as stated in Tao, arXiv:2511.15135.
 
 - R040 (round 356): R035 (criterion and correction count), extended to several products per orbit; computer verification of the gadget (r364.py, r366.py). Related: LB34, LB38–LB41 (owner).
+
+- R041 (round 358): extends R040 (same hub); uses R035 for corrections.
