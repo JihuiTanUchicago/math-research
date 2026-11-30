@@ -4365,3 +4365,11 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Guess sigma_mod(gamma_2(F_0)) = min_c floor(rank(F_0 + sum c_i F_i)/4) is FALSE: F_0 = xa + yb, F_1 = xy: ranks 4 and 4, but
   gamma_2(F_0) = xayb = F_1 * ab, so sigma_mod = 0. Only <= holds. Hardness route needs a different base family.
 - A separate hourly audit session now pushes to the same repo (audits/ directory): pull --rebase before push from now on.
+
+## 6ll (round 324) R031: graph instances; sigma_mod(Q_C7) = 2; conditional reduction from 3-colourability (Claim X open)
+- floor(alpha/2) <= sigma_mod(Q_G) <= mr(G)/2, mr = min rank of an alternating matrix with ones on non-adjacent pairs.
+  mr <= 2 iff the complement is 3-colourable (vectors in F2^2).
+- r324.py: no gap for N <= 5; C7: alpha 3, mr 4. r324b.py: Ann_2(Q_C7 mod I) has dim 14, exhaustive pair search: no product:
+  sigma_mod(Q_C7) = 2 (control found). Same for C7 plus a chord.
+- With R029 (s = 0, unpaired A_e): sigma(Q_G + sum A_e B_e) <= |E| + 1 iff sigma_mod(Q_G) <= 1. So Claim X
+  ('Q_G = R R' mod I implies complement 3-colourable') would give NP-completeness of strength.

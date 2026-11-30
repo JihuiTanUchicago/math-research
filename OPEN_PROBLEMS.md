@@ -77,3 +77,12 @@
   a family of instances with provable value of \(\sigma_{\rm mod}\) and a
   hard underlying combinatorial problem; or recovery of the original
   reduction of R007.
+
+## Claim X (round 324): the missing step of an independent NP-hardness proof
+
+- If \(Q_G\equiv RR'\) modulo the edge ideal \(I\) (notation of
+  [proofs/GRAPH_STRENGTH_MOD_IDEAL.md](proofs/GRAPH_STRENGTH_MOD_IDEAL.md)),
+  is the complement of \(G\) 3-colourable? With R029 and R031 a positive
+  answer gives NP-completeness of deciding \(\sigma(Q)\le t\) by a reduction
+  from 3-colourability. More generally: is
+  \(\sigma_{\rm mod}(Q_G)=\operatorname{mr}(G)/2\)?

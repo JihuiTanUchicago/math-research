@@ -198,3 +198,12 @@
 - Registered R030 (divided-power bound modulo an ideal). Exploratory notes
   on a hardness route, with a refuted guess recorded as F010
   ([proofs/HARDNESS_ROUTE_NOTES.md](proofs/HARDNESS_ROUTE_NOTES.md)).
+
+## Round 324 — 2026-11-30
+
+- Registered R031 (graph instances of strength modulo an ideal: bounds by
+  the independence number and by an alternating minimum rank; rank two iff
+  the complement is 3-colourable; \(\sigma_{\rm mod}(Q_{C_7})=2\)), with
+  [proofs/GRAPH_STRENGTH_MOD_IDEAL.md](proofs/GRAPH_STRENGTH_MOD_IDEAL.md).
+  A reduction from 3-colourability is stated conditionally on Claim X
+  (open problem added). No hardness claim.
