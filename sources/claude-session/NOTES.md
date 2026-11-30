@@ -4557,3 +4557,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nj (round 374) star lemma: non-yzw parts = XOR of stars centred at line values; supports pinned by singly occupied lines (|alpha| <= #centres + 1). Case analysis pending.
 
 ## 6nk (round 375, new working mode: longer rounds, two tracks) r390: LB34 corrections = residual rank. r391 kernel local search: p=5 -> 12, p=11 -> 48 (R045, verified witness), p=7,13,17,23 no gain. Tile search N=71 (RC2) stalled 42 min, killed. r386/section 25 duplicates owner's LB38 for lambda=3.
+
+## 6nl (round 376) r392 (r391 from json): lambda=3 p=11 57->56 (R046); p=7,13,17 no gain. lambda=2 p=13,17 long multi-row: no gain. p=11 saving removes chain end (0,1); restricted-row searches fail.

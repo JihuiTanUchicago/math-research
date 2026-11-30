@@ -553,3 +553,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 375 — 2026-11-30
 
 - R045: sigma(Q_11) <= 48 (lambda = 2; was 49), by re-choosing LB34's linear parts in the criterion kernel to lower the correction rank (r390.py, r391.py); no improvement at p = 7, 13, 17, 23. LB34 corrections are rank-optimal for its own linear parts.
+
+## Round 376 — 2026-11-30
+
+- R046: sigma(Q_11) <= 56 for lambda = 3 (was 57) by kernel optimization (r392.py). lambda = 2: longer multi-row searches at p = 13, 17 give no gain; analysis of the p = 11 saving (end of LB34's correction chain removed).

@@ -111,17 +111,21 @@ def rank_of(vecs):
         for b in basis: v=min(v,v^b)
         if v: basis.append(v); basis.sort(reverse=True)
     return len(basis)
+import os
+ROWS=[int(x) for x in os.environ['R391_ROWS'].split(',')] if os.environ.get('R391_ROWS') else list(range(p))
 cur=list(base_vec); r0=rank_of(cur); best=r0; curr=r0; bestvec=list(cur); t0=time.time(); TEMP=float(sys.argv[4]) if len(sys.argv)>4 else 0.0; TL=float(sys.argv[5]) if len(sys.argv)>5 else 1e9
 print('p',p,'orbit bases',k,'LB34 corrections',len(corr),'kernel dim',D,'initial residual rank',r0,flush=True)
 for it in range(IT):
-    a=rnd.randrange(p); old=cur[a]
-    cur[a]=old^kernel[rnd.randrange(D)]
-    if rnd.random()<0.5: cur[a]^=kernel[rnd.randrange(D)]
+    rowsch=rnd.sample(ROWS,min(len(ROWS),rnd.choice((1,1,1,2,3)))); olds={a:cur[a] for a in rowsch}
+    for a in rowsch:
+        cur[a]^=kernel[rnd.randrange(D)]
+        if rnd.random()<0.5: cur[a]^=kernel[rnd.randrange(D)]
     r=rank_of(cur)
     if r<=curr or rnd.random()<TEMP:
         curr=r
         if r<best: print('  iteration',it,'rank',r,'%.0fs'%(time.time()-t0),flush=True); best=r; bestvec=list(cur)
-    else: cur[a]=old
+    else:
+        for a in rowsch: cur[a]=olds[a]
     if time.time()-t0>TL: print('time limit at iteration',it); break
 print('p',p,'final best rank',best,'-> total products',k*p+best,'(LB34',len(F),')')
 # ---- witness: full decomposition from bestvec (orbit products + rank-factorized corrections) ----

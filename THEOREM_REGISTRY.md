@@ -280,3 +280,7 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R045 | \(\sigma(Q_{11})\le48\) for the code \((a,b,a+b,a+2b)\) (previous bound 49, LB34). | LB34's pure parts with linear parts re-chosen in the kernel of the row criterion and corrections by rank factorization (r391.py); witness `experiments/a-strength/witness_r391_lam2_p11_48.json`, full expansion equals \(Q_{11}\) (r372.py). proofs/R034_GENERALIZATION_CLAUDE_01.md section 28. | PENDING AUDIT |
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R046 | \(\sigma(Q_{11}^{(\lambda=3)})\le56\) (previous record 57, R042). | Kernel optimization of the linear parts of the R042 decomposition (r392.py); witness `experiments/a-strength/witness_r392_lam3_p11_56.json`, full expansion equals \(Q_{11}^{(3)}\) (r372.py). proofs/R034_GENERALIZATION_CLAUDE_01.md section 29. | PENDING AUDIT |

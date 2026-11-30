@@ -1014,3 +1014,40 @@ Remark: the single-product computation of section 25 for \(\lambda=3\)
 duplicates the owner's LB38 (two rows at \(p=11,13\) for one monomial
 factor and \(\le4\) monomials); it extends it to \(p=7\) and to
 \(\lambda=2\) (three rows).
+
+## 29. Kernel optimization for lambda = 3, and the p = 11 mechanism (round 376, R046)
+
+`experiments/a-strength/r392.py` = r391 reading any decomposition from
+a witness file (orbit products are grouped into \(g\)-orbits, correction
+products \(\xi\cdot E\) are discarded and recomputed by rank
+factorization after the search). Runs of 250 to 270 s:
+
+| \(\lambda\) | \(p\) | start (file) | corrections before | after | total | previous record |
+|---|---|---|---|---|---|---|
+| 3 | 7 | witness2 (r373) | 4 | 4 | 25 | 25 |
+| 3 | **11** | witness (r371) | 13 | **12** | **56** | 57 |
+| 3 | 13 | witness2 (r373) | 12 | 12 | 77 | 77 |
+| 3 | 17 | witness2 (r373) | 19 | 19 | 121 | 121 |
+
+**R046.** \(\sigma(Q_{11}^{(\lambda=3)})\le56\); witness
+`witness_r392_lam3_p11_56.json`, full expansion equals \(Q_{11}^{(3)}\)
+(`r372.py`).
+
+\(\lambda=2\), longer runs with multi-row moves (up to three rows per
+step), 1 400 s each: \(p=13\) (255 649 steps) and \(p=17\) (229 607
+steps) stay at LB34 (71, 109) (`r391_round376.txt`).
+
+**The \(p=11\) gain (\(\lambda=2\), R045), analysed.** LB34 at \(p=11\)
+groups the rows as \(\{0,1,2\},\{3,4,5\},\{6,7,8\},\{9,10\}\); its five
+corrections merge the within-group pair blocks along a chain:
+\((0,1)\); \((0,2)+(3,4)\); \((1,2)+(4,5)+(7,8)\); \((3,5)+(6,7)\);
+\((6,8)+(9,10)\). In the 48-product witness the block \((0,1)\) is gone,
+and the pairs \((0,2)\), \((0,9)\), \((0,10)\), \((1,2)\), \((2,3)\),
+\((2,6)\), \((2,7)\), \((2,8)\), \((2,9)\), \((2,10)\), \((3,4)\) share one
+correction; the other three are LB34's. So the saving removes the
+isolated end of the chain. The search changed the linear parts of rows
+0, 1, 3, 6, 7, 8, 9, 10 (random drift included); restricted searches
+changing only rows \(\{0,1\}\), \(\{0,1,2\}\), \(\{9,10\}\),
+\(\{0,9,10\}\), \(\{0,1,9,10\}\), \(\{0,1,2,9,10\}\) (60 s each) did not
+reach rank 4, so the mechanism is not a local modification of one end.
+No general construction yet.

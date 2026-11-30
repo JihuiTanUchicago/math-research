@@ -1,0 +1,10 @@
+== r391_p13b.txt
+p 13 orbit bases 5 LB34 corrections 6 kernel dim 83 initial residual rank 6
+time limit at iteration 255649
+p 13 final best rank 6 -> total products 71 (LB34 71 )
+witness written witness_r391_lam2_p13_b.json products 71
+== r391_p17b.txt
+p 17 orbit bases 6 LB34 corrections 7 kernel dim 76 initial residual rank 7
+time limit at iteration 229607
+p 17 final best rank 7 -> total products 109 (LB34 109 )
+witness written witness_r391_lam2_p17_b.json products 109
