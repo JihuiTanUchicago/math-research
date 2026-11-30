@@ -1,0 +1,13 @@
+Observed outputs (2026-11-30 UTC); scripts consolidated from executed versions.
+Nonharmonic lambda=3, FG=0, F=y0z0, G cross monomials 1..4, modulo adding F:
+p11 counts 42,861,11480,111930; no >=3 rows.
+p13 counts 50,1225,19600,230300; no >=3 rows.
+Full trace-zero version includes paired translates of F; p11 lambda=3,4,8 each counts 42,866,11690,116245 (128843 total each); p13 lambda=3,5,9 each counts 50,1231,19900,237665 (258846 total each). All have maximum two, no >=3. Total 1163067 normalized seed records, not distinct isomorphism classes.
+p11 random lambda3: 120000 trials, valid after support/trace pruning 82101. Counts per kind (valid, coverage 0/1/2): 0:29994 (29932,62,0); 1:29697 (0,29614,83); 2:22410 (20491,1919,0); 3:0. No >=3.
+p13 random lambda3: 120000 trials, valid after support/trace pruning 82371. Counts per kind: 0:29996 (29961,35,0); 1:29820 (0,29746,74); 2:22555 (20907,1648,0); 3:0. No >=3. Reproducible random seeds; not a complete search for both factors multi-monomial.
+p5 lambda2 two-row test: 4392 seeds; 136 cover >=2, 200 row pairs, 5120 linear systems, no zero correction in this normalized F=y0z0 orientation. max ker dim6.
+p5 lambda3 two-row test: FOUND F=(0,5), G=[(5,11)], rows 0,2, mixed masks 33556480,32776; pure x flags0. Multiplication verified both in these coordinates and after transformation back to lambda2 rows 0,1. This is the source of the exact analytic two-row construction.
+p5 lambda2 three-row test without pure xx terms: 4392 seeds, 32 cover three rows, 32 row triples, no first two mixed coefficients with zero residual; max ker dim4.
+p5 lambda3 three-row test: 4392 seeds, none cover 3. These are restricted exclusions only.
+unrestricted n17 target terms10 t5 status unknown seconds15.3 (earlier than explicit witness discovery; not used as evidence).
+Exact two-row verification: p=3,5,7,11,13,17,31; rows (0,1),(1,p-1); each length p, all 2p target monomials exactly matched. No Q3 full strength computation.
