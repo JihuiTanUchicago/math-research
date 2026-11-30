@@ -196,3 +196,11 @@ Exact second original solver witness coefficients not archived; the distinct sym
 | ID | Statement | Evidence | Status |
 |---|---|---|---|
 | R035 | Orbit-gadget criterion for \(Q_p\): for pure quadrics \(P,P'\) with \(\operatorname{Tr}(PP')=0\), the rows covered by the orbit of one product \((\sum x_a\lambda_a+P')(\sum x_a\mu_a+P)\) are exactly the \(a\) with \(T_a\in\operatorname{Tr}(WP)+\operatorname{Tr}(WP')\); all corrections lie in \(\Lambda^2X\otimes I_2\), \(\dim I_2=(9p-3)/2\). Hence \(m\) rows per \(k\) orbit products give \(\sigma(Q_p)\le kp\lceil p/m\rceil+(9p-3)/2\). | [proofs/R034_GENERALIZATION_CLAUDE_01.md](proofs/R034_GENERALIZATION_CLAUDE_01.md); searches r349, r350 (maximum found: 3 rows per product). | PENDING AUDIT |
+
+## Addendum, audit session run 5 (2026-11-30)
+
+| ID | Note | Status |
+|---|---|---|
+| R002 | Second AI audit: no gap found. (T) verified exhaustively over F2 for sizes up to 4; R002 needs no cited theorem for d <= 9. [Audit](audits/AUDIT_LOW_RANK_REPRESENTATIVE.md) | PENDING AUDIT (unchanged) |
+| R003 | Second AI audit: no gap found; no cited theorem needed for s <= 4. [Audit](audits/AUDIT_KERNEL_SUPPORT_RANK.md) | PENDING AUDIT (unchanged) |
+| R028 | Second AI audit: theorem, no gap found; Remark 2 of the proof file was false as written and is corrected (gap repaired). [Audit](audits/AUDIT_ADDITIVITY_HIGH_RANK.md) | PENDING AUDIT (unchanged) |

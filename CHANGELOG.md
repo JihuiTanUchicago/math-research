@@ -378,3 +378,7 @@
 ## Round 340 — 2026-11-30
 
 - R035: linear criterion for orbit gadgets and bound on the corrections; evidence (random search by the criterion, SAT) that one product per orbit covers at most three rows. proofs/R034_GENERALIZATION_CLAUDE_01.md; scripts r350*.py.
+
+## Audit session, run 5 (2026-11-30)
+
+- Second AI audit of R002, R003, R028. Correction of Remark 2 in proofs/ADDITIVITY_HIGH_RANK.md (hypothesis U' cap B = 0 added; theorem unaffected). (T) checked exhaustively over F2 for size 4 (audits/scripts/audit_T_affine_nonsingular.c). See audits/.

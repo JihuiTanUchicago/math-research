@@ -18,9 +18,9 @@ that is not an auditor commit.
 | 8 | FPT_STEP4_PROJECTION.md | done | 2026-11-30 | 0fa3486 | no gap found; three remarks (set R, formal roots, stage count and family size of the full iteration in P4) | formal test with N >= n + 1; step 5 bound (log n)^{O(t^4)} needs the estimate <= f(t) + n to be stated (item 20) |
 | 9 | HALF_DIMENSION.md (R004) | done | 2026-11-30 | 3598be0 | no gap found; stale 'partial' title annotated; a linear-algebra consequence of H4 confirmed for r <= 3 | rederive H4 from scratch; non-Lagrangian configuration for r = 2, n = 10 untested; use of R004 inside R007 |
 | 10 | RANK_GAP_DECODING.md (R005) | done | 2026-11-30 | 375ae81 | no gap found; independent implementation recovers planted instances with t = 1 (n = 26) and t = 2 (n = 82) | instance with ranks just above R; original procedure unrecovered |
-| 11 | LOW_RANK_REPRESENTATIVE.md (R002, conditional) | no | | | | |
-| 12 | KERNEL_SUPPORT_RANK.md (R003) | no | | | | |
-| 13 | ADDITIVITY_HIGH_RANK.md (R028) | no | | | | |
+| 11 | LOW_RANK_REPRESENTATIVE.md (R002, conditional) | done | 2026-11-30 | 9f1f1a7 | no gap found; (T) verified exhaustively over F2 for r <= 4, hence R002 free of citations for d <= 9; three remarks | cited theorem (Quinlan 2011) not read by the auditor; positive control and second implementation of the r = 4 search |
+| 12 | KERNEL_SUPPORT_RANK.md (R003) | done | 2026-11-30 | 8af9449 | no gap found; count 878,850 reproduced; free of citations for s <= 4; two remarks | final inequality tested only for s = 1; tightness claim has no proof |
+| 13 | ADDITIVITY_HIGH_RANK.md (R028) | done | 2026-11-30 | 44eaa4b | theorem: no gap found; Remark 2 false as written (counterexample Q' = P), corrected by adding U' cap B = 0; unstated fact in step 4 written out | rederive through R004; Remark 3 against R006 |
 | 14 | PROBE_GADGET.md (R029) | no | | | | |
 | 15 | DIRECT_SUM_2C5.md sections 2 to 3 | no | | | | |
 | 16 | DIRECT_SUM_2C5.md sections 4 to 9 (hand lemmas, case table logic; cheap scripts only) | no | | | | |
@@ -29,7 +29,11 @@ that is not an auditor commit.
 | 19 | CONDITIONED_CONTRACTION.md | no | | | | |
 | 20 | FPT_SUMMARY.md and FPT_REFEREE_NOTES.md (consistency with steps) | no | | | | |
 | 21 | papers/paper_I.tex | no | | | | |
-| 22 | any proof file added later | no | | | | |
+| 22 | R006_SHARP_FORCING.md, R007_LINEAR_HARDNESS.md, HARD02_CLIQUE_HARDNESS.md (each has an _AUDIT.md by the author family; audit independently) | no | | | | |
+| 23 | GRAPH_STRENGTH_MOD_IDEAL.md, R009_DEFINITION.md, Q3_CASE_54.md, Q3_STRENGTH_STATUS.md | no | | | | |
+| 24 | EXPLICIT_LOWER_BOUNDS_PHASE_A, _B, _C_01 to _C_10 (hand lemmas; cheap scripts only) | no | | | | |
+| 25 | R034_GENERALIZATION_01.md, R034_GENERALIZATION_CLAUDE_01.md | no | | | | |
+| 26 | any proof file added later | no | | | | |
 
 ## Run log
 
@@ -60,3 +64,13 @@ that is not an auditor commit.
   start again; add_repo not available; push access worked as before.
   Hint for big instances: do Gaussian elimination on Python sets of
   monomials, not on million-bit integers.
+- 2026-11-30, run 5: items 11, 12 and 13 (three short files). No GAP; one
+  ERROR in Remark 2 of ADDITIVITY_HIGH_RANK.md (not used elsewhere),
+  corrected; short entries appended to AUDIT.md, CHANGELOG.md and
+  THEOREM_REGISTRY.md. Proof files touched by the auditor: LOW_RANK_REPRESENTATIVE.md,
+  KERNEL_SUPPORT_RANK.md, ADDITIVITY_HIGH_RANK.md (appended "Auditor
+  revision", remarks only). Scripts: audits/scripts/audit_r002_r003_r028.py
+  (65 s), audits/scripts/audit_T_affine_nonsingular.c (85 s for r = 4).
+  Checklist extended with items 22 to 25 (proof files present in proofs/
+  that were not listed). Setup note: detached HEAD at start; add_repo not
+  available; the web search tool returned links without text.

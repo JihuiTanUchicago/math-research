@@ -420,3 +420,14 @@ Concurrent round 334's provenance correction is accepted: earlier feedback suppl
 ## Owner feedback and R034 generalization batch 1
 
 Owner reports reading LB19/LB20/LB22/LB23 and finding the proofs valid, endorses LB30 idea. This is recorded as owner feedback only. LB33 graph-lift explicitly attributed to R008 step 5. Q3 decision frozen. [New construction](proofs/R034_GENERALIZATION_01.md) verified by actual multiplication for p=3,5,7,11,13,17,19,23,31 and exact lift-rank computations. Second independent original solver witness was reported but its coefficients not found in repository; a distinct symmetry-derived witness is provided, with provenance labeled. No lower-bound improvement, no subquadratic claim. Pending independent audit.
+
+## Second AI audit, 2026-11-30: R002, R003, R028
+
+Audit session (same model family as the author; not independent human
+review). R002 and R003: no gap found; theorem (T) verified exhaustively
+over F2 for matrix size 4, so R002 needs no citation for d <= 9 and R003
+none for s <= 4. R028: theorem, no gap found; Remark 2 of
+proofs/ADDITIVITY_HIGH_RANK.md was false as written (counterexample
+Q' = P) and is corrected by the extra hypothesis U' cap B = 0. Details:
+audits/AUDIT_LOW_RANK_REPRESENTATIVE.md, audits/AUDIT_KERNEL_SUPPORT_RANK.md,
+audits/AUDIT_ADDITIVITY_HIGH_RANK.md.
