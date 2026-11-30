@@ -156,3 +156,10 @@ No global rank-six exclusion: ordinary σ(Q3) remains in {3,4}.
 |---|---|---|---|
 | LB25 | For the three nine-variable cubic slices of Q3, the minimum common quadratic generator dimension κ satisfies 4≤κ≤5. | Structural lemma and exhaustive 9550572 normalized bases; five-product certificate. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md). | PENDING AUDIT |
 | LB26 | Any rank-six Q3 lift, under any whole-group deletion, has projected support dimension ρ and pure lift rank r in {(4,2),(4,4),(5,4),(6,6)}. In rank two the pure lift factors have combined linear support ≤4. | LB25, symplectic restriction and zero-product normal form. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md). | PENDING AUDIT |
+
+## Phase C eighth batch
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB27 | For any rank-six Q3 lift, the support kernel of every whole-group deletion is isotropic; pure rank r=2ρ−6. | Symplectic completion and full-height coordinate slice. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md). | PENDING AUDIT |
+| LB28 | Every rank-six Q3 lift has (ρ,r)=(5,4) or (6,6) under each whole-group deletion. The (4,2) case is impossible. | Complete seven-slice compatibility enumeration, shared decomposable pure factor and all 1179576 second-factor classes; independent check of final 36 failures. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md). | PENDING AUDIT |
