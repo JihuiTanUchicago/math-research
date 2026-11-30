@@ -171,3 +171,10 @@ No global rank-six exclusion: ordinary σ(Q3) remains in {3,4}.
 | LB29 | For four independent quadrics on F2^9 satisfying FG=DE, common linear support has dimension ≤8 and their span has minimum nonzero rank ≤4. | Analytical rank-two and 4D-pencil cases, alternating Kronecker classification and exhaustive 160781 independent quadruple representatives. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md). | PENDING AUDIT |
 | LB30 | For a rank-2t lift with image Q and support S, μ_j(Λ^j S) lies in the ideal of divided powers γ_l(Q), l≥j−t for j>t. In particular μ_j=0 for j>t+h_gamma(Q). | Extension of R010/LB06 cancellation. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md). | PENDING AUDIT |
 | LB31 | In Q3's (5,4) case the pure rank-four kernel support lies in Λ² ker λ for some nonzero λ∈W*. With b_i=λ(a_i)=0 for all three coefficients of the pure-zero factor, c=ι_λ C0 must satisfy the contraction triple quotient test; exactly 7914 (λ,c) pass this necessary test. Joint quartic multiplication by T0,T1,T2 has kernel dimension 45. | LB29–LB30, exact elimination and contraction enumeration. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md). | PENDING AUDIT |
+
+## Phase C tenth batch
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB32 | In case (5,4), for λ annihilating the four-dimensional pure kernel support, b=0 and K=ker λ/<c>, the three contraction images must belong to a projected kernel support. When their span D has dimension three, its possible extensions are enumerated by zero-product pairs or the seven radical lines and linear product equations. | Symplectic completion and exact elimination: 3465 of 7914 pairs excluded. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md). | PENDING AUDIT |
+| LB33 | In the same b=0 branch, c≠0 and dim D=2 are necessary. All 7704 dimension-three pairs surviving LB31 excluded, leaving 210 dimension-two pairs in 12 symmetry orbits. | Complete projected cover, graph recovery and 7616 inconsistent joint linear systems. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md); experiments/exterior-lb/phase_c10/. | PENDING AUDIT |
