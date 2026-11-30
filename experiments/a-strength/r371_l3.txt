@@ -1,0 +1,15 @@
+lambda 3 p 7 max disjoint triples 1 of 1 | orbit products 14 corrections (rank) 4 safe 30 uncovered rows 2 | TOTAL 32 | full expansion equals Q_p: True | (p^2+1)/2 = 25 | p^2/3 = 16 | 0s
+lambda 3 p 11 max disjoint triples 3 of 3 | orbit products 44 corrections (rank) 13 safe 48 uncovered rows 0 | TOTAL 57 | full expansion equals Q_p: True | (p^2+1)/2 = 61 | p^2/3 = 40 | 0s
+lambda 3 p 13 max disjoint triples 3 of 3 | orbit products 52 corrections (rank) 12 safe 57 uncovered rows 2 | TOTAL 90 | full expansion equals Q_p: True | (p^2+1)/2 = 85 | p^2/3 = 56 | 0s
+lambda 3 p 17 max disjoint triples 5 of 5 | orbit products 102 corrections (rank) 19 safe 75 uncovered rows 0 | TOTAL 121 | full expansion equals Q_p: True | (p^2+1)/2 = 145 | p^2/3 = 96 | 0s
+lambda 3 p 19 max disjoint triples 5 of 5 | orbit products 114 corrections (rank) 20 safe 84 uncovered rows 2 | TOTAL 172 | full expansion equals Q_p: True | (p^2+1)/2 = 181 | p^2/3 = 120 | 0s
+lambda 3 p 23 max disjoint triples 6 of 7 | orbit products 161 corrections (rank) 24 safe 102 uncovered rows 3 | TOTAL 254 | full expansion equals Q_p: True | (p^2+1)/2 = 265 | p^2/3 = 176 | 0s
+lambda 3 p 29 max disjoint triples 8 of 9 | orbit products 261 corrections (rank) 32 safe 129 uncovered rows 3 | TOTAL 380 | full expansion equals Q_p: True | (p^2+1)/2 = 421 | p^2/3 = 280 | 0s
+lambda 3 p 31 max disjoint triples 9 of 9 | orbit products 310 corrections (rank) 33 safe 138 uncovered rows 2 | TOTAL 405 | full expansion equals Q_p: True | (p^2+1)/2 = 481 | p^2/3 = 320 | 0s
+lambda 3 p 37 max disjoint triples 11 of 11 | orbit products 444 corrections (rank) 45 safe 165 uncovered rows 2 | TOTAL 563 | full expansion equals Q_p: True | (p^2+1)/2 = 685 | p^2/3 = 456 | 1s
+lambda 3 p 41 max disjoint triples 12 of 13 | orbit products 533 corrections (rank) 46 safe 183 uncovered rows 3 | TOTAL 702 | full expansion equals Q_p: True | (p^2+1)/2 = 841 | p^2/3 = 560 | 3s
+lambda 3 p 43 max disjoint triples 13 of 13 | orbit products 602 corrections (rank) 48 safe 192 uncovered rows 2 | TOTAL 736 | full expansion equals Q_p: True | (p^2+1)/2 = 925 | p^2/3 = 616 | 0s
+lambda 3 p 47 max disjoint triples 14 of 15 | orbit products 705 corrections (rank) 55 safe 210 uncovered rows 3 | TOTAL 901 | full expansion equals Q_p: None | (p^2+1)/2 = 1105 | p^2/3 = 736 | 7s
+lambda 3 p 53 max disjoint triples 16 of 17 | orbit products 901 corrections (rank) 58 safe 237 uncovered rows 3 | TOTAL 1118 | full expansion equals Q_p: None | (p^2+1)/2 = 1405 | p^2/3 = 936 | 6s
+lambda 3 p 59 max disjoint triples 19 of 19 | orbit products 1180 corrections (rank) 73 safe 264 uncovered rows 0 | TOTAL 1253 | full expansion equals Q_p: None | (p^2+1)/2 = 1741 | p^2/3 = 1160 | 1s
+lambda 3 p 61 max disjoint triples 19 of 19 | orbit products 1220 corrections (rank) 68 safe 273 uncovered rows 2 | TOTAL 1410 | full expansion equals Q_p: None | (p^2+1)/2 = 1861 | p^2/3 = 1240 | 4s

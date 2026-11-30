@@ -460,3 +460,7 @@
 ## Round 358 — 2026-11-30
 
 - R041: hub-and-spokes construction, \(1+m\) products per orbit for \(2+3m\) rows, every \(\lambda\); r368.py to r370.py. Packing question open.
+
+## Round 359 — 2026-11-30
+
+- R042: full verified decompositions for \(\lambda=3\): 57 products at \(p=11\) (previous best 61), 121 at \(p=17\), ..., 736 at \(p=43\); witnesses and independent verifier r372.py.

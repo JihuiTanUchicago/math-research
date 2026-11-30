@@ -250,3 +250,7 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R041 | Hub and spokes, every \(\lambda\): one hub product (rows \(0,\gamma\)) and \(m\) spoke products of type Z (rows \(v\{\lambda,1-\lambda,-\lambda\}\)) or S (rows \(t\{\lambda-1,\lambda,\lambda+1\}\)), with pairwise distinct rows, cover \(2+3m\) rows per orbit of \(g\) with \(1+m\) products (ratio \(\to3\)). | [proofs/R034_GENERALIZATION_CLAUDE_01.md](proofs/R034_GENERALIZATION_CLAUDE_01.md) section 11 (term-by-term check); r370.py direct expansion, 108 instances. Packing of all rows and the resulting bound \(p^2/3+O(p)\) for \(\lambda=3\): open. | PENDING AUDIT |
+
+| ID | Statement | Proof / evidence | Status |
+|---|---|---|---|
+| R042 | Explicit decompositions for the code \((a,b,a+b,a+3b)\): \(\sigma\le57\) (\(p=11\)), 121 (17), 172 (19), 254 (23), 380 (29), 405 (31), 563 (37), 702 (41), 736 (43); all below \((p^2+1)/2\). | Hub-and-spokes (R041) with exact packing and rank-factorized corrections; full expansion equals \(Q_p\) (r371.py); witness files for \(p=11,17,31\) verified by the independent r372.py. proofs/R034_GENERALIZATION_CLAUDE_01.md section 12. | PENDING AUDIT |

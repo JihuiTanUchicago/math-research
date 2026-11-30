@@ -4523,3 +4523,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ms (round 357) closed form of the 5-row gadget for general lambda: c=lam-1, beta=-(lam+1)/lam, c1=(lam^2-1)/lam, c2=(lam-1)^2/lam; hand proof (9 products); r367 3721 cases ok. Chain idea: k products -> 3k-1 rows?
 
 ## 6mt (round 358) hub-and-spokes: hub y0w0|y0z_gam; Z-spoke v: rows v{lam,1-lam,-lam}; S-spoke t: rows t{lam-1,lam,lam+1}; 1+m products -> 2+3m rows (r370: 108 verified). Greedy packing ~85%. Open: perfect packing, true corrections, 4-row product.
+
+## 6mu (round 359) r371: exact packing (RC2) perfect or -1; corrections rank ~1.2p; FULL decompositions lambda=3: p=11: 57 (<61), 17: 121, 19: 172, 23: 254, 29: 380, 31: 405, 37: 563, 41: 702, 43: 736. Witness json + r372 verifier. R042.

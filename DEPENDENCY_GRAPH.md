@@ -179,3 +179,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R040 (round 356): R035 (criterion and correction count), extended to several products per orbit; computer verification of the gadget (r364.py, r366.py). Related: LB34, LB38–LB41 (owner).
 
 - R041 (round 358): extends R040 (same hub); uses R035 for corrections.
+
+- R042 (round 359): R041 construction; the statement itself is a finite verified identity (independent of R035/R041 proofs).

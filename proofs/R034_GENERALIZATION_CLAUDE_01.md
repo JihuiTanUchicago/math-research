@@ -432,3 +432,46 @@ and \(t\{\lambda-1,\lambda,\lambda+1\}\), which would give
 small \(p\)); (iii) whether any linked product yields four rows, i.e. a
 ratio above 3. Every product seen so far has three pure monomials and
 yields at most three rows.
+
+## 12. Full verified decompositions for \(\lambda=3\) below \((p^2+1)/2\) (round 359, R042)
+
+`experiments/a-strength/r371.py`: (1) exact maximum packing of rows by
+spoke triples (MaxSAT, RC2); (2) the \(x\)-degree-two residual
+\(\sum_{a<a'}x_ax_{a'}N_{aa'}\) of the orbit products is written as
+\(\sum_{k\le r}\xi_kE_k\) with \(\xi_k\in\Lambda^2X\), \(E_k\) invariant
+pure quadrics, \(r\) = rank of the matrix (pairs \(a<a'\)) \(\times\)
+(orbit classes of pure pairs); (3) uncovered rows are added monomially;
+(4) the complete list of products is expanded and compared with \(Q_p\).
+
+| \(p\) | triples (max possible) | orbit products | corrections \(r\) (safe count) | uncovered rows | total | \((p^2+1)/2\) | full expansion \(=Q_p\) |
+|---|---|---|---|---|---|---|---|
+| 7 | 1 (1) | 14 | 4 (30) | 2 | 32 | 25 | yes |
+| 11 | 3 (3) | 44 | 13 (48) | 0 | **57** | 61 | yes |
+| 13 | 3 (3) | 52 | 12 (57) | 2 | 90 | 85 | yes |
+| 17 | 5 (5) | 102 | 19 (75) | 0 | **121** | 145 | yes |
+| 19 | 5 (5) | 114 | 20 (84) | 2 | **172** | 181 | yes |
+| 23 | 6 (7) | 161 | 24 (102) | 3 | **254** | 265 | yes |
+| 29 | 8 (9) | 261 | 32 (129) | 3 | **380** | 421 | yes |
+| 31 | 9 (9) | 310 | 33 (138) | 2 | **405** | 481 | yes |
+| 37 | 11 (11) | 444 | 45 (165) | 2 | **563** | 685 | yes |
+| 41 | 12 (13) | 533 | 46 (183) | 3 | **702** | 841 | yes |
+| 43 | 13 (13) | 602 | 48 (192) | 2 | **736** | 925 | yes |
+| 47 | 14 (15) | 705 | 55 | 3 | 901 | 1105 | not expanded |
+| 53 | 16 (17) | 901 | 58 | 3 | 1118 | 1405 | not expanded |
+| 59 | 19 (19) | 1180 | 73 | 0 | 1253 | 1741 | not expanded |
+| 61 | 19 (19) | 1220 | 68 | 2 | 1410 | 1861 | not expanded |
+
+**R042.** \(\sigma(Q_p^{(\lambda=3)})\le57,121,172,254,380,405,563,702,736\)
+for \(p=11,17,19,23,29,31,37,41,43\), each by an explicit decomposition
+whose full expansion equals \(Q_p\). Witness files
+`witness_lam3_p11.json`, `witness_lam3_p17.json`, `witness_lam3_p31.json`
+are checked by the independent verifier `r372.py` (it only parses the
+products and multiplies). The previous best for \(\lambda=3\) at
+\(p=11\) was 61 (owner, LB12; the LB34-type construction gave 67).
+
+Observations: the maximum packing is perfect or misses one triple for
+every prime tested; the true number of corrections is about \(1.1p\)
+to \(1.25p\), far below \((9p-3)/2\); uncovered rows are still paid
+monomially (a second hub would halve that). If the packing defect stays
+bounded and the corrections linear, the count is \(p^2/3+O(p)\) for
+\(\lambda=3\) as well; neither is proved for general \(p\).
