@@ -4239,3 +4239,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Gamma(Q) = prod over monomials (1 + tau m); additivity because (1 + tau m)^2 = 1; Gamma(A B) = 1 + tau A B because the
   nonzero terms of the tau^j coefficient are indexed by bijections (j! of them, even for j >= 2). No step failed.
   Holds for products of arbitrary positive-degree elements over F2. Top coefficient gamma_t = prod A_i B_i.
+
+## 6kv (round 308) complete proofs of R001 and of R011 (first statement) written: proofs/BASIC_IDENTITIES.md in the repo
+- R001: Leibniz for iota_x checked on monomials (overlap in one index: the two terms cancel in char 2). rank E <= 4t.
+- R011: sigma(gamma_2(A)) = floor(r/2) for rank 2r: lower bound gamma_j(e_2(p)) = (2j-1)!! e_2j(p) + R010; upper bound by
+  gamma_2(p1 + p2 + R) = (p1 + R)(p2 + R) + gamma_2(R).
+- New point: gamma_j (monomial definition) is basis independent only on elements without linear part (Lemma B1).

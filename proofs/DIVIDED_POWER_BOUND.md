@@ -97,6 +97,11 @@ for every \(j>t\). Consequently \(\sigma(Q)\ge h_\gamma(Q)\) for
    \(\gamma_2(aT)=0\) and \(h_\gamma\le1\)), while R022 and R025 give
    \(\sigma(aT_{C_5})=3\) and \(\sigma(aT_{2C_5})\ge5\).
 4. Numerical agreement: `experiments/a-strength/r306.py`.
+5. Basis dependence (added in round 308). The definition uses the basis
+   \(z_i\). On elements without linear part the \(\gamma_j\) are
+   independent of the basis
+   ([BASIC_IDENTITIES.md](BASIC_IDENTITIES.md), Lemma B1); on elements
+   with a linear part they are not. The theorem holds in every basis.
 
 Review status: written and checked by its author only. It is a second
 proof, independent of the missing original, not an independent audit of

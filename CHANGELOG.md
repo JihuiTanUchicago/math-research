@@ -85,3 +85,10 @@
 - Added a complete second-party proof of R010
   ([proofs/DIVIDED_POWER_BOUND.md](proofs/DIVIDED_POWER_BOUND.md)) and
   linked it from the registry row. Status unchanged (PENDING AUDIT).
+
+## Round 308 — 2026-11-30
+
+- Added complete second-party proofs of R001 and of the first statement of
+  R011 ([proofs/BASIC_IDENTITIES.md](proofs/BASIC_IDENTITIES.md)); linked
+  from the registry. Added a basis-dependence remark to the R010 proof.
+  Statuses unchanged.

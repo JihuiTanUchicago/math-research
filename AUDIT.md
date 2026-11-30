@@ -91,3 +91,13 @@ The statement holds for products of arbitrary positive-degree elements
 over \(\mathbb F_2\). This is a second proof by a second party; the proof
 text itself has not been reviewed by anyone else. With it, the rank-12 and
 rank-16 lower bounds of the round-306 entry rest on a written proof.
+
+## R001 and R011 (first statement), round 308
+
+Complete proofs written from scratch in
+[proofs/BASIC_IDENTITIES.md](proofs/BASIC_IDENTITIES.md). No step failed.
+One point not visible in the synopses was added: the divided powers
+defined through monomials are basis independent only on elements without
+linear part (Lemma B1); this is enough for R010 and R011. The remaining
+statements of R011 were not examined. Proof texts reviewed by their author
+only.
