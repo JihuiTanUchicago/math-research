@@ -4567,3 +4567,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6no (round 379) LB34-1 for all primes 7..43: rows {0,1} (p=1 mod 3), {0,3,p-2} (p=2 mod 3), fast SAT. lambda3 p17 120. Minimal delta 4 monomials (MAXDELTA=3 UNSAT at p=7): triple gadget A+=x0 y_u, B+=x0 w_v; monomial product (P=z_c w_d) A+=x0 w_d, B+=x1 y_e. R049.
 
 ## 6np (round 380) R050: p=1 mod 3 proved: A0 += x0 y_b, B0 += x0 w_{2b+2}, A_mon += x0 w_{3k+2b}, B_mon += x1 y_b; Delta = x0x1 R01(0) exactly. p=2 mod 3 closed form (8 monomials, rows 0,3,p-2) verified 11..59; Delta = x0x1R01(0) + blocks (0,2),(3,4),(0,p-2),(0,p-1). lambda3 p19 151.
+
+## 6nq (round 381) p=2 mod 3 proof: Delta = x0x1 R01(0) + (x0x2+x3x4)T4 + x0x_{p-2}T2 + x0x_{p-1}R12; R02(0)+T4 = T2 -> merges. R050 all p >= 5. LB34-2: rows near second chain end UNSAT (p=7,13); unrestricted UNKNOWN.

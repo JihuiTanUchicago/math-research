@@ -85,3 +85,16 @@ def run2(p):
     for A,B in prods+corr: tot^=mulset(A,B)
     ok=(tot==set(C.target(p))); k=p//3; lb34=(k+1)*p+k+2
     print('p',p,'(p = 2 mod 3) orbit-type products',len(prods),'non-x2 residual terms',bad,'corrections',len(corr),'total',len(prods)+len(corr),'LB34',lb34,'full expansion equals Q_p:',ok,flush=True)
+
+# ---- explicit corrections for p = 2 mod 3 (section 34), no rank factorization ----
+def explicit2(p):
+    k=p//3; x=lambda a:lin(p,0,a); y=lambda b:lin(p,1,b); w=lambda d:lin(p,3,d)
+    T=lambda c:{y(b)|w(2*b+c) for b in range(p)}
+    R02=lambda r:T(r+2)^T(r+4)
+    R12={w(t)|w(t+1) for t in range(p)}
+    corr=[({x(0)|x(2),x(3)|x(4),x(0)|x(p-2)},T(2))]
+    for j in range(1,k): corr.append(({x(3*j)|x(3*j+2),x(3*j+3)|x(3*j+4)},R02(3*j)))
+    corr.append(({x(3*j+1)|x(3*j+2) for j in range(k)}|{x(0)|x(p-1)},R12))
+    prods=build2(p); tot=set()
+    for A,B in prods+corr: tot^=mulset(A,B)
+    print('p',p,'explicit corrections',len(corr),'total',len(prods)+len(corr),'full expansion equals Q_p:',tot==set(C.target(p)),flush=True)

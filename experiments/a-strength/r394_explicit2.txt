@@ -1,0 +1,8 @@
+p 11 explicit corrections 4 total 48 full expansion equals Q_p: True
+p 17 explicit corrections 6 total 108 full expansion equals Q_p: True
+p 23 explicit corrections 8 total 192 full expansion equals Q_p: True
+p 29 explicit corrections 10 total 300 full expansion equals Q_p: True
+p 41 explicit corrections 14 total 588 full expansion equals Q_p: True
+p 47 explicit corrections 16 total 768 full expansion equals Q_p: True
+p 53 explicit corrections 18 total 972 full expansion equals Q_p: True
+p 59 explicit corrections 20 total 1200 full expansion equals Q_p: True

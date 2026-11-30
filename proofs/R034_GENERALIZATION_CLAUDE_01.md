@@ -1238,3 +1238,73 @@ hand proof that these fit into the chain is the next step.
 
 Also: \(\sigma(Q_{19}^{(3)})\le151\) (was 152), witness
 `witness_r393_lam3_p19_151.json`, verified.
+
+## 34. Proof of LB34 minus one for p = 2 mod 3; R050 for all primes (round 381)
+
+Notation of section 33; write \(T_c=\sum_by_bw_{2b+c}\), so
+\(R_{01}(r)=T_{r+1}+T_{r-1}\), \(R_{02}(r)=T_{r+2}+T_{r+4}\).
+
+**Construction** (\(p\equiv2\pmod3\), \(p\ge11\), \(k=\lfloor p/3\rfloor\ge3\),
+two-row triple at \(r_*=3k=p-2\)): for every \(b\)
+\[
+\begin{aligned}
+A^{(0)}_b&\mathrel{+}=x_0y_b+x_0y_{b+1}, & B^{(0)}_b&\mathrel{+}=x_0y_{b-1}+x_0w_{2b+2},\\
+A^{(3)}_b&\mathrel{+}=x_3y_b, & B^{(3)}_b&\mathrel{+}=x_3w_{2b+5},\\
+A^{(r_*)}_b&\mathrel{+}=x_0w_{r_*+2b+2}, & B^{(r_*)}_b&\mathrel{+}=x_{r_*}y_b,
+\end{aligned}
+\]
+with the \(k+1\) corrections
+\[
+(x_0x_2+x_3x_4+x_0x_{p-2})\,T_2,\qquad
+(x_{3j}x_{3j+2}+x_{3j+3}x_{3j+4})\,R_{02}(3j)\ (1\le j<k),\qquad
+\Bigl(\sum_{j<k}x_{3j+1}x_{3j+2}+x_0x_{p-1}\Bigr)R_{12}.
+\]
+
+**Theorem (R050 completed).** This is a decomposition of \(Q_p\) into
+\((k+1)p+k+1\) products. Together with section 33 and the owner's
+\(\sigma(Q_5)\le12\):
+\[
+\sigma(Q_p)\le\Bigl(\Bigl\lfloor\frac p3\Bigr\rfloor+1\Bigr)p+\Bigl\lfloor\frac p3\Bigr\rfloor+1\qquad\text{for every prime }p\ge5 .
+\]
+
+*Proof.* Write each changed product as \((A+\alpha)(B+\beta)\); the
+change is \(\alpha B+A\beta+\alpha\beta\) (char. 2).
+
+*Triple \(r=3\)* (\(\alpha=x_3y_b\), \(\beta=x_3w_{2b+5}\)): exactly as in
+section 33 with \(r=3\): the change is \(x_3x_4y_bw_{2b+4}\); summed,
+\(x_3x_4T_4\).
+
+*Triple \(r=0\)* (\(\alpha=x_0y_b+x_0y_{b+1}\), \(\beta=x_0y_{b-1}+x_0w_{2b+2}\)).
+Put \(A'=A+\alpha=y_bz_{b+1}+x_2w_{2b+2}\),
+\(B'=B+\beta=x_0y_b+x_1w_{2b+1}+y_bz_{b+2}+z_{b+1}w_{2b+2}\); the
+change is \(A'\beta+\alpha B'\) (\(\alpha\beta=0\)):
+\(A'\beta=x_0y_{b-1}y_bz_{b+1}+x_0y_bz_{b+1}w_{2b+2}+x_0x_2y_{b-1}w_{2b+2}\),
+\(\alpha B'=x_0x_1y_bw_{2b+1}+x_0y_bz_{b+1}w_{2b+2}+x_0x_1y_{b+1}w_{2b+1}+x_0y_by_{b+1}z_{b+2}+x_0y_{b+1}z_{b+1}w_{2b+2}\).
+Summing over \(b\): the \(yyz\) terms telescope, the two
+\(x_0y_bz_{b+1}w_{2b+2}\) cancel, and what remains is
+\(x_0x_2T_4+x_0x_1(T_1+T_{-1})+x_0\sum_by_bz_bw_{2b}\), i.e.
+\(x_0x_1R_{01}(0)+x_0x_2T_4+x_0\,\mathrm{row}_0\), where
+\(\mathrm{row}_0=\sum_by_bz_bw_{2b}\) is row 0 of \(Q_p\) without \(x_0\).
+
+*Two-row triple \(r_*\equiv-2\)* (\(\alpha=x_0w_{r_*+2b+2}=x_0w_{2b}\),
+\(\beta=x_{r_*}y_b\)): \(A\beta=0\) (every term of \(A\) contains
+\(x_{r_*}\) or \(y_b\)); \(\alpha\beta=x_0x_{r_*}y_bw_{2b}\) cancels the
+same term of \(\alpha B\), and the rest of \(\alpha B\) is
+\(x_0x_{r_*}y_{b-1}w_{2b}+x_0x_{r_*+1}w_{2b}w_{2b-1}+x_0y_bz_bw_{2b}\). Summed:
+\(x_0x_{p-2}T_2+x_0x_{p-1}R_{12}+x_0\,\mathrm{row}_0\).
+
+*Total change of the orbit products:*
+\(\Delta=x_0x_1R_{01}(0)+(x_0x_2+x_3x_4)T_4+x_0x_{p-2}T_2+x_0x_{p-1}R_{12}\)
+(the two \(x_0\,\mathrm{row}_0\) cancel). LB34's corrections are
+\((x_0x_1)R_{01}(0)\), \((x_{3j}x_{3j+2}+x_{3j+3}x_{3j+4})R_{02}(3j)\)
+(\(0\le j<k\)) and \((\sum_jx_{3j+1}x_{3j+2})R_{12}\); the new
+corrections must equal LB34's plus \(\Delta\). The \(R_{01}(0)\) terms
+cancel; the \(j=0\) term becomes
+\((x_0x_2+x_3x_4)(R_{02}(0)+T_4)=(x_0x_2+x_3x_4)T_2\), which merges with
+\(x_0x_{p-2}T_2\); \(x_0x_{p-1}R_{12}\) merges into the \(R_{12}\)
+correction. That is the displayed list of \(k+1\) products. \(\square\)
+
+Checked by direct construction with exactly these corrections (no rank
+factorization): full expansion equals \(Q_p\) for
+\(p=11,17,23,29,41,47,53,59\) (`r394.py explicit2`,
+`r394_explicit2.txt`).

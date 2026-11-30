@@ -300,3 +300,5 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R050 | For every prime \(p\equiv1\pmod3\), \(p\ge7\): \(\sigma(Q_p)\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1\) (LB34 minus one), by an explicit four-monomial modification of LB34. For \(p\equiv2\pmod3\) an explicit closed form gives the same count for 11 <= p <= 59 (proof pending). Also \(\sigma(Q_{19}^{(3)})\le151\). | Hand proof (section 33 of proofs/R034_GENERALIZATION_CLAUDE_01.md; depends on LB34); construction without solver verified by full expansion (r394.py) for p = 7..67 (p = 1 mod 3) and 11..59 (p = 2 mod 3). | PENDING AUDIT |
+
+Note on R050 (round 381): the case \(p\equiv2\pmod3\) is now proved by hand (section 34: explicit eight-monomial change and \(k+1\) explicit corrections); with the owner's \(\sigma(Q_5)\le12\), \(\sigma(Q_p)\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1\) holds for every prime \(p\ge5\) (given LB34). PENDING AUDIT.

@@ -577,3 +577,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 380 — 2026-11-30
 
 - R050: LB34 minus one proved for all primes p = 1 mod 3 (closed form, four monomials, hand proof); closed form for p = 2 mod 3 verified up to 59; sigma(Q_19^(3)) <= 151. r394.py.
+
+## Round 381 — 2026-11-30
+
+- R050 completed: LB34 minus one proved for p = 2 mod 3 (hand proof, explicit corrections); hence for all primes p >= 5. LB34 minus two: restricted searches UNSAT, unrestricted UNKNOWN.
