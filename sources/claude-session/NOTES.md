@@ -4501,3 +4501,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Relative to owner: LB11 (full G, p^2/6); R037/R038 (order-p subgroups fixing a group, p^1.37..1.39); LB34 upper p^2/3 in this model.
 
 ## 6mi (round 347) manuscript papers/invariant_lower_bound.tex written (R037/R038), formulas re-derived: no change
+
+## 6mj (round 348) configurations by search: lambda=2: (m0,g0) = (4,10) -> 1.3979; lambda=3: (3,7) -> 1.4354 (x-fixing subgroup)

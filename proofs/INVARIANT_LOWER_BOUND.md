@@ -291,3 +291,36 @@ variable group, bound \(p^{1.369}/18\) (\(p^{1.387}/24\) for
 \(\lambda=2\)); LB34 and the orbit gadgets (upper bound \(p^2/3\)) and the
 row constructions of R034_GENERALIZATION_03/04 that are sums of
 \(b\)-translation orbits plus invariant corrections belong to this model.
+
+## Round 348: better exponents from larger configurations
+
+For the subgroup fixing the first group and the code
+\((a,b,a+b,a+\lambda b)\), the plane \(\mathcal P\) has coordinates
+\((i,j)=(r_2,r_4)\), the three classes of lines are \(i\), \(j\),
+\(i+\lambda j\) constant, and the target form is \(i+(\lambda-1)j\). Any
+finite set \(G\subset\mathbb Z^2\) on which the three small forms take at
+most \(m_0\) values and the target form \(g_0\) distinct values can
+replace the triangle in the proof of R038 (digits in \(G\), random
+multipliers; \(p\) larger than the differences of the target values on
+\(G\)): with \(m=\lfloor\log_{g_0}p\rfloor\) one gets
+\(|P|/\max\ge\tfrac{m_0}{2g_0}\,p^{1-\log m_0/\log g_0}\).
+
+Computer search (`experiments/a-strength/r358.py`, sets
+\(A\times B\cap\{i+\lambda j\in S\}\) in a small grid):
+
+| \(\lambda\) | \(m_0\) | \(g_0\) | configuration \(A;B;S\) | exponent \(2-\log m_0/\log g_0\) |
+|---|---|---|---|---|
+| 2 | 4 | 10 | \(\{0,2,6,8\};\{0,1,2,3\};\{2,6,8,12\}\) | 1.3979 |
+| 3 | 3 | 7 | \(\{0,3,6\};\{0,1,2\};\{3,6,9\}\) | 1.4354 |
+
+(Both verified directly: 10, respectively 7, points with pairwise
+distinct target values and projections of sizes 4,4,4, respectively
+3,3,3.) Hence, for the subgroup fixing the \(x\)-group:
+\[
+\lambda=2:\ \tfrac12\operatorname{rank}\mathbf H\ge\tfrac1{30}\,p^{1.3979},\qquad
+\lambda=3:\ \tfrac12\operatorname{rank}\mathbf H\ge\tfrac1{28}\,p^{1.4354}
+\]
+(exponents \(2-\log4/\log10\) and \(2-\log3/\log7\)). Larger \(m_0\) were
+searched only with a greedy choice of \(S\) and gave nothing better; the
+optimal exponents for each \(\lambda\) are not known. For the other three
+subgroups the triangle bound of R038 stands.

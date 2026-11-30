@@ -1,0 +1,4 @@
+r358 (round 348): best configurations found (A x B restricted to i + lam*j in S, distinct values of tau = i + (lam-1) j), grid [0,9) or [0,10)
+lambda 2: m0=2: g0=3 (1.3691); m0=3: g0=6 (1.3869); m0=4: g0=10, A=(0,2,6,8), B=(0,1,2,3), S=(2,6,8,12) (1.3979); m0=5: 12 (greedy S); m0=6: 15 (greedy S)
+lambda 3: m0=2: g0=3 (1.3691); m0=3: g0=7, A=(0,3,6), B=(0,1,2), S=(3,6,9) (1.4354); m0=4: 9; m0=5: 13 (greedy); m0=6: 16 (greedy)
+(exhaustive over S for m0 <= 4 within the grid; greedy choice of S for m0 = 5, 6, so those values are lower bounds on g0 only)

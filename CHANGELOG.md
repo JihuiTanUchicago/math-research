@@ -416,3 +416,7 @@
 ## Round 347 — 2026-11-30
 
 - papers/invariant_lower_bound.tex and PDF: self-contained manuscript of R037/R038 (all formulas re-derived while writing; no change to the statements). Author field empty; provenance in its Section 7.
+
+## Round 348 — 2026-11-30
+
+- Better configurations for the point-set step (r358.py): exponents 1.398 (\(\lambda=2\)) and 1.435 (\(\lambda=3\)) for the subgroup fixing the x-group.
