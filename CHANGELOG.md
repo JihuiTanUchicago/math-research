@@ -402,3 +402,5 @@
 ## Round 344 — 2026-11-30
 
 - R037 self-check (no error; numerical end-to-end test r355.py) and improved exponent \(1+\log_62\approx1.387\) (addendum to proofs/INVARIANT_LOWER_BOUND.md).
+
+- [Two-row compatibility](proofs/R034_TWO_ROW_COMPATIBILITY_02.md): owner verified LB39; all pure projection ranks realized, zero-rank equality classification, and exact non-equivariant local monomial-pair harmonic criterion. Reproduced p5 lambda3 strength 5; restricted tests at p7,11,13 fail for lambda3. [VP/VNP transfer note](proofs/VP_VNP_TRANSFER_NOTE.md) records the characteristic and degree distinctions and uniform spectral pricing ceiling. No unrestricted nonharmonic exclusion.
