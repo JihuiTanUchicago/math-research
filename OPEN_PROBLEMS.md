@@ -169,3 +169,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 ## Three-rows conjecture for orbit products (round 362)
 
 For the translation \(g\) fixing the \(x\)-group and products \(A_iB_i\) with factors linear in \(x\) plus pure: do \(k\) products per orbit cover at most \(3k\) rows of \(Q_p^{(\lambda)}\)? Proved: rows \(\le\) number of cross-type pure monomials. Evidence: exhaustive single products at p = 5, exhaustive four-monomial spokes at p = 11 (proofs/R034_GENERALIZATION_CLAUDE_01.md sections 4, 15). Also open: tiles for infinitely many N (R044).
+
+## Unrestricted nonharmonic two-row strength
+
+For p=7 and lambda=3, the exact strength remains 7 or 8. The fixed-lift single-row block decomposition conjecture is refuted at every pure projection dimension by [LB42](proofs/R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md). The unrestricted seven-product solver timed out; retain the full interval.

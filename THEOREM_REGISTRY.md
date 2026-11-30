@@ -262,3 +262,7 @@ Note on R040 (round 357): closed form for every \(\lambda\) with a hand proof (n
 | ID | Statement | Proof / evidence | Status |
 |---|---|---|---|
 | R044 | Tiles: if \(\{0,\gamma\}\) and \(m\) spoke triples (integers) are pairwise distinct modulo \(N=2+3m\), then \(\sigma(Q_p^{(\lambda)})\le\frac{1+m}{2+3m}p^2+O(p)\) for all primes \(p\). For \(\lambda=3\) tiles exist for \(N=5,8,11,17,20,32,44,59,68\); hence \(\sigma(Q_p^{(\lambda=3)})\le\frac{23}{68}p^2+O(p)\). | proofs/R034_GENERALIZATION_CLAUDE_01.md section 14 (uses R041, R035); tiles by r374.py, r375.py; mechanism checked by r376.py. | PENDING AUDIT |
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB42 | For p≥2 and every pure projection dimension p≤ρ≤2p, there is a minimum p-product decomposition of x times p disjoint cubic volumes whose projected factor space is not invariant under the block projections. Consequently the fixed-lift block decomposition conjecture is false. | [Proof](proofs/R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md), with exact correction-family checks for p=3,5. | PENDING AUDIT |

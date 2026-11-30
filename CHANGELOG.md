@@ -484,3 +484,8 @@
 ## Round 364 — 2026-11-30
 
 - Correction: the six-row joint gadget of round 363 is sporadic (p = 7, 11, 13 only); F016. R044 remains the best general bound for \(\lambda=3\).
+
+## Nonharmonic two-row checkpoint: block localization refuted
+
+- [LB42](proofs/R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md) gives explicit minimal single-row counterexamples at every pure projection dimension. Exhaustively checked two correction families at p=3 and p=5.
+- Ran the full p=7, lambda=3, seven-product Boolean instance in Z3. Result UNKNOWN (timeout). Archived the script and actual output in `experiments/exterior-lb/r034_generalization/block_decomposition/`. Strength remains in [7,8].

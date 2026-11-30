@@ -1,0 +1,9 @@
+p=3 rho=3: 64 shears verified, 63 nonlocal
+p=3 rho=4: 64 shears verified, 63 nonlocal
+p=5 rho=5: 4096 shears verified, 4095 nonlocal
+p=5 rho=6: 4096 shears verified, 4095 nonlocal
+Z3 4.13.3.0
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=60000
+unknown
+(:reason-unknown "timeout")
+elapsed_seconds=61.53

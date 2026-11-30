@@ -183,3 +183,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R042 (round 359): R041 construction; the statement itself is a finite verified identity (independent of R035/R041 proofs).
 
 - R044 (round 361): R041 (hub and spokes), R035 (corrections), translation symmetry in the row direction; computer search only for the existence of tiles (a finite check each).
+
+- LB42 depends on Theorem M for minimality (as invoked by LB40), elementary exterior multiplication and invariance of the projected factor span. It does not depend on LB41 or on the solver.

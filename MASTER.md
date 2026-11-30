@@ -170,3 +170,7 @@ Freeze ordinary Q3 decision: 3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠�
 ## R034 two-row compatibility
 
 [LB40–LB41](proofs/R034_TWO_ROW_COMPATIBILITY_02.md): equality cases have every pure projection dimension p through 2p. Complete zero-pure-lift subclass parametrization by block lines and a linear equation; local monomial-pair compatibility iff harmonic, without translation equivariance. The first nonharmonic lambda=3 prime is p=7 (not p=11); p=5 has exact strength 5 by relabeling. Unrestricted p7 interval [7,8] remains. No other branch reopened. [VP/VNP transfer check](proofs/VP_VNP_TRANSFER_NOTE.md): characteristic two included for HC, not permanent; single-spectral-point uniform balanced-pair pricing has linear ceiling. Conditional VP/VNP separation alone gives no Q_p bound.
+
+## Active checkpoint: unrestricted nonharmonic two rows
+
+[LB42](proofs/R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md) refutes single-row block localization under symplectic changes of factor basis at every pure projection dimension, including zero pure lift. LB40 still classifies the linear cover and its correction space. At p=7, lambda=3, the unrestricted seven-product Boolean model returned UNKNOWN (timeout); strength remains in [7,8]. Continue this decision only. The two ETH preprints remain working assumptions. Other research branches are frozen.
