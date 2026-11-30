@@ -149,3 +149,27 @@ The proof uses only R001. It does not use R002, R003 or the cited theorem
 \(\operatorname{rank}H'\le\operatorname{rank}H\).
 
 Review status: written and checked by its author only.
+
+## Auditor revision (2026-11-30, second AI audit)
+
+No mathematical change. Annotations only; the text above is untouched.
+
+1. The title ("partial") and the first paragraph ("states exactly what
+   remains open") describe the round-311 state. Since round 312 the note
+   contains a complete proof of R004 (Lemmas H1, H1', H2, H3, H4 and the
+   final theorem); nothing is left open in it. The remark after H2 on
+   \(r=1\) via R003 is not used by the final proof.
+2. The counts in H2 and H4(iii) use that ranks of alternating forms are
+   even: rank greater than \(4r\) means at least \(4r+2\), so a radical
+   has at most \(2^{n-4r-2}\) elements.
+3. In the setting, \(T=\sum_{i\le r}A_i\wedge B_i\) with exactly \(r\)
+   terms, so the \(A_i,B_i\) form a basis of \(S\); H1' uses this
+   (\(\iota_xA_i,\iota_xB_i\in\Lambda_x\)).
+4. A consequence of H4 that can be tested by linear algebra: if
+   \(c_1,\dots,c_r\) are independent and every nonzero element of their
+   span has rank greater than \(4r\), then \(\sum_ic_id_i=0\) with
+   \(d_i\in\Lambda^2V\) forces \(d_i=\sum_jM_{ij}c_j\) with \(M\)
+   symmetric. Derivation and numerical confirmation (\(r\le3\)):
+   [audits/AUDIT_HALF_DIMENSION.md](../audits/AUDIT_HALF_DIMENSION.md).
+
+Verdict: second AI audit: no gap found.
