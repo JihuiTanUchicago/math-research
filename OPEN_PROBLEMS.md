@@ -67,3 +67,13 @@
   RESOLVED the same day by the alternative construction
   ([proofs/FPT_STEP4_ALTERNATIVE.md](proofs/FPT_STEP4_ALTERNATIVE.md)).
 - Recover the original proofs to compare routes.
+
+## Hardness side (round 323)
+
+- With R029 available, NP-hardness of strength would follow from
+  NP-hardness of strength modulo \(\{\sum A_iC_i\}\). A direct MinRank
+  correspondence fails
+  ([proofs/HARDNESS_ROUTE_NOTES.md](proofs/HARDNESS_ROUTE_NOTES.md)). Open:
+  a family of instances with provable value of \(\sigma_{\rm mod}\) and a
+  hard underlying combinatorial problem; or recovery of the original
+  reduction of R007.

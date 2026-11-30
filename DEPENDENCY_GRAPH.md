@@ -59,6 +59,7 @@ flowchart TD
  R003 -. sharper threshold .-> R028
  R028 -. special case of .-> R006
  R001 --> R029
+ R010 --> R030
  R029 -. reconstruction of .-> R006
  R028 -. special case of .-> R029
  R025 --> R026

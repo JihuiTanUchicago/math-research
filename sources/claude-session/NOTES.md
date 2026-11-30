@@ -4358,3 +4358,10 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - (U_rad + S) cap M = 0; block form H' = W_0 + sum a_l ^ (m'_l + d_l) + sum m ^ m; rank = rank W_0 + 2 r_0 + 2s;
   projecting to X: sigma_mod(Q_res) <= t' - s - r_0.
 - Earlier attempt via probe duals had uncontrolled Gram errors; the direct-sum argument avoids them.
+
+## 6lk (round 323) probes lemma; R030 (divided powers modulo an ideal); MinRank correspondence refuted
+- Probes B_i = sum_j u_j v_{j+i-1}: every nonzero combination has rank 2l (shifted leading indices).
+- Lemma M: Gamma(Q + sum A_i C_i) = Gamma(Q) prod (1 + tau A_i C_i), so gamma_j(Q) not in ideal(A_i) gives sigma_mod(Q) >= j.
+- Guess sigma_mod(gamma_2(F_0)) = min_c floor(rank(F_0 + sum c_i F_i)/4) is FALSE: F_0 = xa + yb, F_1 = xy: ranks 4 and 4, but
+  gamma_2(F_0) = xayb = F_1 * ab, so sigma_mod = 0. Only <= holds. Hardness route needs a different base family.
+- A separate hourly audit session now pushes to the same repo (audits/ directory): pull --rebase before push from now on.

@@ -138,5 +138,25 @@ map \(\rho\) induced by the projection \(V\to X\); it fixes
    reported in R006 (\(B_i=\sum_ju_jv_{j+i}\)); that construction is not
    examined here.
 
+## Probes (added in round 323)
+
+**Lemma (constant-rank probes).** Let \(\ell,k\ge1\) and let
+\(u_1,\dots,u_\ell,v_1,\dots,v_{\ell+k-1}\) be linearly independent vectors
+of \(Y\). Put \(B_i=\sum_{j=1}^{\ell}u_jv_{j+i-1}\) for \(i=1,\dots,k\).
+Then every nonzero combination \(\sum_ic_iB_i\) has rank exactly \(2\ell\);
+in particular the \(B_i\) are independent.
+
+*Proof.* \(\sum_ic_iB_i=\sum_ju_jw_j\) with
+\(w_j=\sum_ic_iv_{j+i-1}\). If \(i_0\) is the largest index with
+\(c_{i_0}\ne0\), the vector \(w_j\) involves \(v_{j+i_0-1}\) and no \(v\)
+of larger index, so \(w_1,\dots,w_\ell\) have distinct leading indices and
+are independent; they are also independent of the \(u_j\). Thus
+\(\sum_ju_jw_j\) is in normal form with \(\ell\) terms. ∎
+
+**Consequence.** With \(\dim Y=2\ell+k-1\) and
+\(\ell>4(t+s+r)^2\) the probe span has minimum rank
+\(2\ell>8(t+s+r)^2\), so the theorem applies with a gadget of size
+polynomial in \(t,s,r\). This is the probe family reported in R006.
+
 Review status: written and checked by its author only. No numerical test
 (the threshold exceeds any instance that can be enumerated).

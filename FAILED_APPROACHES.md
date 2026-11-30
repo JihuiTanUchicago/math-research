@@ -11,3 +11,4 @@
 | F007 | Solver-free proof of R023 by the graded second-order pipeline | Weak: killers of \(C_5+K_2\) contain a whole monomial and at least 567,504 arrangements pass second order (NOTES §6ki). Parked. |
 | F008 | First-order annihilator test for 5 products, 6-dimensional killers, radical 2 | Only partly decisive: 30 to 90 percent of sampled cases undecided because the annihilator in the quotient ring is large (NOTES §6ko). |
 | F009 | Exact SAT with the project's own CDCL solver on 5-product instances with a formless product | 4 of 5 sampled first-order survivors UNKNOWN at 60 s (NOTES §6kq); the same in round 292 for two formless products. Needs a standard solver or a second-order reduction. |
+| F010 | Hardness via \(\sigma_{\rm mod}(\gamma_2(F_0))=\min_c\lfloor\operatorname{rank}(F_0+\sum c_iF_i)/4\rfloor\) for rank-2 \(F_i\) | REFUTED: \(F_0=xa+yb\), \(F_1=xy\) gives right side 1 and left side 0 (proofs/HARDNESS_ROUTE_NOTES.md). Only the inequality holds. |

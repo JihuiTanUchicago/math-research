@@ -190,3 +190,11 @@
   definitions and a complete proof
   ([proofs/PROBE_GADGET.md](proofs/PROBE_GADGET.md)); quadratic threshold.
   R006 row, dependency graph and audit record updated.
+
+## Round 323 — 2026-11-30
+
+- Probes lemma added to [proofs/PROBE_GADGET.md](proofs/PROBE_GADGET.md)
+  (constant-rank family; polynomial gadget size).
+- Registered R030 (divided-power bound modulo an ideal). Exploratory notes
+  on a hardness route, with a refuted guess recorded as F010
+  ([proofs/HARDNESS_ROUTE_NOTES.md](proofs/HARDNESS_ROUTE_NOTES.md)).
