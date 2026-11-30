@@ -121,3 +121,9 @@
   lemma H4) in [proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md),
   depending on R001 only. Open-problem item marked resolved. Status
   unchanged (PENDING AUDIT).
+
+## Round 313 — 2026-11-30
+
+- R005: reconstructed algorithm with complete proof
+  ([proofs/RANK_GAP_DECODING.md](proofs/RANK_GAP_DECODING.md)) and a
+  planted test (`r313.py`). Status unchanged.

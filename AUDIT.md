@@ -149,3 +149,14 @@ argument: Lemmas H1' and H4 of
 complete second-party proof that depends on R001 only. The proof text has
 been checked by its author only; the original lemma is still unrecovered,
 so agreement with the original route cannot be confirmed.
+
+## R005, round 313
+
+An explicit algorithm with a complete correctness proof was reconstructed
+([proofs/RANK_GAP_DECODING.md](proofs/RANK_GAP_DECODING.md)): greedy choice
+of \(2t\) coordinate contractions by rank gap, unique coordinates of all
+contractions (this is where \(16t^2+8t\) is needed), support basis
+\(D_k\), pairing by linear algebra using injectivity of \(\mu\) on
+\(\Lambda^2U\). Runtime \(2^{O(t)}\operatorname{poly}(n)\). A planted
+instance (\(t=1\), \(n=28\)) behaves as predicted (`r313.py`). Checked by
+its author only; the original procedure is unrecovered.

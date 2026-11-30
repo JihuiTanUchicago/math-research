@@ -4281,3 +4281,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - H4: if U'' in S has dim r and all nonzero ranks > 4r: dim S_x <= r, ranks in S_x <= 2r, ranks in S_x + S_x' <= 4r, so
   dim(K_x cap K_x') >= r; good x (more than half of V^*) have dim K_x = r, so K_x = K constant on a spanning set: K = 0. Contradiction.
 - R004: T = H + H', rank 2r <= 4t, dim(S cap U) >= r (H3), ranks > 8t >= 4r: contradiction unless r = 0.
+
+## 6la (round 313) R005 reconstructed with complete proof: proofs/RANK_GAP_DECODING.md in the repo
+- c_p = L_p + E_p; greedy basis by rank gap (dependence iff a combination of rank <= 4t|P|, needs R >= 16 t^2); coordinates unique
+  by gap 8t^2 + 4t (needs R > 16 t^2 + 8t); D_k = sum_p lambda_{p,k} m_p = sum_j Omega_jk u_j is a basis of U; H has matrix
+  Omega^{-1} in the basis D; mu injective on Lambda^2 U by Lemma H4; solve sum G_jk D_j D_k = Q.
+- r313.py: planted t = 1, n = 28 (ranks 26): everything as predicted, runtime below 1 s.

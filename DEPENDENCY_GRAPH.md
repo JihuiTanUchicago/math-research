@@ -37,6 +37,10 @@ Note (round 312): the second-party proof of R004 uses R001 only; the edge
 from the half-dimension lemma is now backed by
 [proofs/HALF_DIMENSION.md](proofs/HALF_DIMENSION.md).
 
+Note (round 313): the second-party proof of R005 uses R001 and the
+half-dimension lemma (the same machinery as R004), matching the dotted
+edge above.
+
 ## a-strength block (R022–R026)
 
 ~~~mermaid
