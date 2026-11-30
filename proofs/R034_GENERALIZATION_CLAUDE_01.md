@@ -857,3 +857,56 @@ do it, in agreement with the owner's two-row results for nonharmonic
 codes (LB38, LB41). Not covered by the computation: disconnected \(P\)
 (a component sharing no variable with the rest), more than four
 monomials, and \(P'\) with several monomials.
+
+## 26. The line picture for one orbit product (round 373)
+
+Setting of section 25: \(x\)-fixing shift \(g\) (\(y_i\mapsto y_{i+1}\),
+\(z_j\mapsto z_{j+1}\), \(w_k\mapsto w_{k+\lambda}\)), pure parts \(P,P'\),
+criterion span \(S=\operatorname{Tr}(WP)+\operatorname{Tr}(WP')\).
+
+**Invariant plane.** The \(g\)-orbit of a cubic monomial
+\(y_iz_jw_k\) is determined by \((d_1,d_2)=(j-i,\;k-\lambda i)\in\mathbb F_p^2\);
+row \(a\) is the point \((a,a)\). Cubic orbit classes of the other six
+types (\(yyz\), \(yzz\), \(yyw\), \(yww\), \(zzw\), \(zww\)) are never rows.
+
+**Lemma (line picture).** To a pure cross monomial \(m\) attach a line
+\(L(m)\) and an affine bijection \(\varphi_m\) from \(\mathbb F_p\) onto it:
+\[
+\begin{aligned}
+m=y_iz_j&:\ L(m)=\{d_1=j-i\},\ \varphi_m(k)=(j-i,\,k-\lambda i)\quad(k\text{ indexes }w_k),\\
+m=y_iw_k&:\ L(m)=\{d_2=k-\lambda i\},\ \varphi_m(j)=(j-i,\,k-\lambda i)\quad(j\text{ indexes }z_j),\\
+m=z_jw_k&:\ L(m)=\{d_2-\lambda d_1=k-\lambda j\},\ \varphi_m(i)=(j-i,\,k-\lambda i)\quad(i\text{ indexes }y_i).
+\end{aligned}
+\]
+For \(\ell=\sum_t\alpha_tt\in W\) write \(\alpha^y,\alpha^z,\alpha^w\subseteq\mathbb F_p\)
+for its supports. Then the \(yzw\)-part of \(\operatorname{Tr}(\ell P)\)
+is the set (XOR over \(m\in P\)) of the points
+\(\varphi_m(\alpha^{g(m)})\), \(g(m)\) the group missing from \(m\); the
+other six parts of \(\operatorname{Tr}(\ell P)\) come from
+\(\alpha\)-variables in the groups of \(m\). *Proof.* \(\operatorname{Tr}(tm)\)
+is a single orbit class; it has type \(yzw\) iff \(t\) lies in the group
+missing from \(m\), and then its invariants are as displayed. Orbit
+classes are linearly independent, so the equation splits by type.
+\(\square\) (Also checked on 3000 random instances, `r387.py`.)
+
+**Consequences.**
+1. Row \(a\) is covered iff there are \(\ell,\ell'\in W\) such that the XOR
+of the placed sets from \(P\) (with \(\ell\)) and from \(P'\) (with
+\(\ell'\)) is exactly \(\{(a,a)\}\), and the six non-\(yzw\) parts
+vanish. \(L(m)\) meets the diagonal in one point, the row of \(m\); this
+reproves "rows \(\le\) monomials" (section 15).
+2. The four directions are horizontal (slope 0), vertical (\(\infty\)),
+slope \(\lambda\) (type \(zw\)) and the diagonal (slope 1, the rows). The
+set of slopes \(\{0,\infty,1,\lambda\}\) is harmonic iff
+\(\lambda\in\{-1,2,\tfrac12\}\). So the special role of \(\lambda=2\) (three
+rows per product, LB34; two for \(\lambda=3\), section 25 and the owner's
+LB38/LB41) is a statement about cancelling points of three line families
+so that only diagonal points survive, and harmonicity enters exactly
+through the slopes. This is the same four-direction structure as in the
+lower bound R039.
+
+**Not yet proved:** the bound itself (3 rows for \(\lambda=2\), 2 for
+\(\lambda=3\)) from this picture; the six non-\(yzw\) parts give the
+extra constraints (e.g. with a single \(yw\) monomial
+\(y_iw_{k'}\) in \(P\), the \(yww\) part forces \(\alpha^w\subseteq\{k'\}\)
+unless \(P'\) absorbs it), and the case analysis is the next step.

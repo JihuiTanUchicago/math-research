@@ -541,3 +541,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 372 — 2026-11-30
 
 - Exhaustive data (r386.py, p = 7, 11): one orbit product with P' a monomial and connected P of <= 4 monomials covers <= 3 rows (lambda = 2) and <= 2 rows (lambda = 3). No proof.
+
+## Round 373 — 2026-11-30
+
+- Line picture (section 26): the row criterion for one orbit product becomes an incidence problem for three line families (slopes 0, infinity, lambda) and the diagonal; harmonic slopes iff lambda in {-1, 2, 1/2}. Bound not yet proved; r387.py check.
