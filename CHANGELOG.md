@@ -198,3 +198,12 @@
 - Registered R030 (divided-power bound modulo an ideal). Exploratory notes
   on a hardness route, with a refuted guess recorded as F010
   ([proofs/HARDNESS_ROUTE_NOTES.md](proofs/HARDNESS_ROUTE_NOTES.md)).
+
+
+## Originating-conversation proof recovery (2026-11-29)
+
+- Archive [R006 sharp forcing](proofs/R006_SHARP_FORCING.md), restoring the O(t^{3/2}) probe threshold.
+- Archive [R007 linear hardness](proofs/R007_LINEAR_HARDNESS.md): t≤86m, n=O(m^{3/2}); main Paper I hardness proof.
+- Archive [HARD02 CLIQUE hardness](proofs/HARD02_CLIQUE_HARDNESS.md): independent alternative.
+- Identify the arbitrary-field theorem of Quinlan (2011) for R002 and downstream proofs.
+- Update MASTER, registry, dependency graph, open problems, audit and literature. Historical proofs and statuses are preserved; no new tests or external audit.
