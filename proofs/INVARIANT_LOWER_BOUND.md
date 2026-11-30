@@ -324,3 +324,55 @@ distinct target values and projections of sizes 4,4,4, respectively
 searched only with a greedy choice of \(S\) and gave nothing better; the
 optimal exponents for each \(\lambda\) are not known. For the other three
 subgroups the triangle bound of R038 stands.
+
+## Round 349: the upper side of the gap in problem (star)
+
+**What explicit decompositions cost in (star)** (`experiments/a-strength/r359.py`,
+`r359_results.txt`; \(\lambda=2\), subgroup fixing the \(x\)-group). The
+cost induced by an invariant lift is the sum of the flattening ranks of
+its three cross-pair blocks.
+
+| \(p\) | products in LB34 | block ranks \(xy|zw\), \(xz|yw\), \(xw|yz\) | induced cost | monomial decomposition |
+|---|---|---|---|---|
+| 5 | 13 | 8, 0, 15 | 23 | 25 |
+| 7 | 25 | 19, 0, 28 | 47 | 49 |
+| 11 | 49 | 40, 0, 77 | 117 | 121 |
+| 13 | 71 | 61, 0, 104 | 165 | 169 |
+| 23 | 193 | 176, 0, 345 | 521 | 529 |
+
+So the saving of LB34 (from \(p^2\) to \(p^2/3\) products) is invisible in
+(star): its induced cost is \(p^2-O(p)\), about three per product. The
+inequality cost \(\le6\sigma^H\) is far from tight on it, and the model
+gap is really \(p^{1.4}\) (lower bound) against costs of order \(p^2\).
+
+**Direct solutions** (`r353.py`, three classes, coefficients in
+\(\mathbb F_2\) on the Fourier side, `r353_p7_round349.txt`): \(p=7\):
+cost 30 is attained (dimensions \(1,1,1,1,2,2,2\) in each class,
+\(0.61p^2\)); costs 21 and 28 (uniform profiles) undecided after 240 s.
+With \(p=5\) (cost 15, \(0.6p^2\)) this still fits the counting heuristic
+\(0.55p^2\).
+
+**What a solution of (star) is worth (both directions, precisely).**
+Let \(c_K\) be the minimum of (star) over a field \(K\ni\zeta\), and
+\(d=[\mathbb F_2(\zeta):\mathbb F_2]=\operatorname{ord}_p(2)\).
+
+* A solution of cost \(c\) is, by inverse Fourier transform, three
+  invariant tensors \(T_{12}+T_{13}+T_{14}=Q_p\) over \(K\) with flattening
+  ranks summing to \(c\), that is, an honest decomposition of \(Q_p\) over
+  \(K\) into \(c\) products of bilinear forms (no terms of other
+  multidegrees appear). Hence \(\sigma_K(Q_p)\le c_K\).
+* Descent: applying an \(\mathbb F_2\)-linear functional \(\varphi:K_0=\mathbb
+  F_2(\zeta)\to\mathbb F_2\) with \(\varphi(1)=1\) to the three tensors
+  multiplies flattening ranks by at most \(d\):
+  \(\sigma(Q_p)\le R_{\rm bal}(Q_p)\le d\,c_{K_0}\). For a solution stable
+  under Frobenius (which acts on the Fourier indices by multiplication by
+  2) there is no loss.
+* Conversely \(c_K\le 6\,\sigma^H_K(Q_p)\) (three blocks, each of rank at
+  most twice the number of products).
+
+Numerically nothing is gained at small \(p\): \(p=5\): \(4\cdot15\) or a
+Frobenius-stable solution of cost at most 11 would be needed to beat 12;
+\(p=7\) (\(d=3\)): a Frobenius-stable solution of cost at most 24 would
+beat LB34 (25); the cost 30 found is neither stable nor small enough.
+For Mersenne primes \(d=\log_2(p+1)\), so any family of solutions of cost
+\(o(p^2/\log p)\) would give \(\sigma(Q_p)=o(p^2)\); none is known.

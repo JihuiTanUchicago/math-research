@@ -1,0 +1,7 @@
+p 5 LB34 products 13 block ranks (xy|zw, xz|yw, xw|yz) [8, 0, 15] star cost 23 ratio cost/p^2 0.920 sum is Q_p: True | monomial decomposition: cost 25
+p 7 LB34 products 25 block ranks (xy|zw, xz|yw, xw|yz) [19, 0, 28] star cost 47 ratio cost/p^2 0.959 sum is Q_p: True | monomial decomposition: cost 49
+p 11 LB34 products 49 block ranks (xy|zw, xz|yw, xw|yz) [40, 0, 77] star cost 117 ratio cost/p^2 0.967 sum is Q_p: True | monomial decomposition: cost 121
+p 13 LB34 products 71 block ranks (xy|zw, xz|yw, xw|yz) [61, 0, 104] star cost 165 ratio cost/p^2 0.976 sum is Q_p: True | monomial decomposition: cost 169
+p 17 LB34 products 109 block ranks (xy|zw, xz|yw, xw|yz) [96, 0, 187] star cost 283 ratio cost/p^2 0.979 sum is Q_p: True | monomial decomposition: cost 289
+p 19 LB34 products 141 block ranks (xy|zw, xz|yw, xw|yz) [127, 0, 228] star cost 355 ratio cost/p^2 0.983 sum is Q_p: True | monomial decomposition: cost 361
+p 23 LB34 products 193 block ranks (xy|zw, xz|yw, xw|yz) [176, 0, 345] star cost 521 ratio cost/p^2 0.985 sum is Q_p: True | monomial decomposition: cost 529

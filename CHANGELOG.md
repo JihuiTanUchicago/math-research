@@ -420,3 +420,7 @@
 ## Round 348 — 2026-11-30
 
 - Better configurations for the point-set step (r358.py): exponents 1.398 (\(\lambda=2\)) and 1.435 (\(\lambda=3\)) for the subgroup fixing the x-group.
+
+## Round 349 — 2026-11-30
+
+- Upper side of problem (star): LB34 induces cost \(p^2-O(p)\) (r359.py); direct solution of cost 30 at \(p=7\); precise transfer statements (descent factor \(\operatorname{ord}_p(2)\)). No new registry entry.
