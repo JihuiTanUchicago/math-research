@@ -66,3 +66,35 @@ exhibits up to two more elements of \(U_4\) as explicit functions of
 \(\bar C_0=\bar B(c)\), \(\bar V(c')=\bar B(c')+b(c')\bar B(c)\). The
 remaining unknown is a complement of \(\langle V\rangle\) in \(U_4\).
 The branch \(b=0\) is treated in LB31.
+
+## 5. Branch b != 0 written inside the hyperplane (round 338, derivation only)
+
+Fix \(e\in W\) with \(\lambda(e)=1\), \(H=\ker\lambda\), and split every
+cubic as \(T=e\,\iota_\lambda T+T_H\), \(T_H\in\Lambda^3H\). Let \(c^*\)
+with \(b(c^*)=1\), \(\ell(c^*)=e+h\) (\(h\in H\)), and \(k\) run over
+\(\ker b\) (three nonzero values), where \(\ell(k)\in H\). With the gauge
+of section 4, \(C_0=B(c^*)+(e+h)w\), whose \(H\)-part is
+\(C_0^H=B(c^*)+hw\). Since \(U_4\subseteq\Lambda^2H\),
+\(W\cdot U_4=eU_4\oplus HU_4\), and the degree-one equations become,
+entirely inside \(\Lambda H\) (\(\dim H=8\)):
+
+1. \(T_H(c^*)+h\,B(c^*)\in H\cdot U_4\);
+2. \(T_H(k)+\ell(k)\,C_0^H\in H\cdot U_4\) for \(k\in\ker b\);
+3. \(V(k)=B(k)+\ell(k)w\in U_4\) for \(k\in\ker b\);
+4. \(U_4\) is the support of a rank-four kernel lift in \(\Lambda^2H\).
+
+(The \(e\)-component of the equation for \(c^*\) cancels identically; the
+\(e\)-component for \(k\) is item 3.) Unknowns: \(\lambda\), \(b\), \(w,h\in H\),
+\(\ell(k_1),\ell(k_2)\in H\), and a complement of
+\(D=\langle V(k_1),V(k_2)\rangle\) in \(U_4\). Modulo \(w\),
+\(D\) is the two-dimensional contraction image \(\bar B(\ker b)\),
+independent of \(\ell\): the branch \(b\ne0\) has the same shape as the
+two-dimensional leftover of the branch \(b=0\) (owner's LB32), with the
+extra known element \(C_0\).
+
+Two sub-cases for the symplectic form of \(U_4\) on \(D\): if \(D\) is
+isotropic the kernel relation reads \(V_1R_1+V_2R_2=0\), LINEAR in the
+complement \((R_1,R_2)\); if not, it reads \(R_1R_2=V_1V_2\).
+Consequences free of the complement (by LB30, any three elements of
+\(U_4\) multiply to zero): the cubics of items 1 and 2 are killed by
+\(V(k_1)V(k_2)\), and the product of two of them by any \(V(k)\).
