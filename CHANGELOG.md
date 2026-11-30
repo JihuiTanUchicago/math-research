@@ -436,3 +436,7 @@
 ## Round 352 — 2026-11-30
 
 - R039 extended to all four subgroups; \(\lambda\ge3\): exponent 1.4563 from a weighted seven-point configuration (entropy form); r360.py.
+
+## Round 353 — 2026-11-30
+
+- R039 exponents improved: 1.4596 (\(\lambda=3\)), 1.4680 (\(\lambda=4\)), 1.4717 (\(\lambda=5\)); r361.py, r361b.py.

@@ -510,3 +510,30 @@ checks of the optimizer: the \(\lambda=2\) triangle gives \(1.72598\)
 \(\{0,1,2\}^2\) gives \(1.7729\) (below Lemm's \(1.77898\)). The values
 for larger grids in `r360_results.txt` come from a weak local optimizer
 and are not optimal.
+
+## Round 353: better weighted configurations for \(\lambda=3,4,5\)
+
+Optimizer `experiments/a-strength/r361.py` (SLSQP on the constraints
+\(H(\text{target})\ge r\,H_k\), restarts), supports
+\(\{0,\lambda,\dots,(m-1)\lambda\}\times\{0,\dots,n-1\}\); certification
+`r361b.py`: weights rounded to integers over \(10^4\) and all four
+entropies re-evaluated directly (`r361b_results.txt`, which lists the
+weights).
+
+| \(\lambda\) | support | \(H(i)\) | \(H(j)\) | \(H(i+\lambda j)\) | \(H(\)target\()\) | certified ratio | exponent \(2-1/\alpha\) |
+|---|---|---|---|---|---|---|---|
+| 3 | \(4\times3\), 12 points | 1.036725 | 1.036632 | 1.037052 | 1.919157 | 1.8505 | 1.4596 |
+| 4 | \(5\times4\), 18 points | 1.289389 | 1.289891 | 1.289170 | 2.424858 | 1.8798 | 1.4680 |
+| 5 | \(5\times5\), 25 points | 1.447563 | 1.447563 | 1.448118 | 2.741369 | 1.8930 | 1.4717 |
+
+Hence \(\mathrm{SD}_3\ge1.8505\), \(\mathrm{SD}_4\ge1.8798\),
+\(\mathrm{SD}_5\ge1.8930\), and by R039 (all four subgroups) invariant
+lifts have half-rank at least \(c\,p^{1.4596}\), \(c\,p^{1.4680}\),
+\(c\,p^{1.4717}\) for \(\lambda=3,4,5\). Larger grids for \(\lambda=3\)
+(\(5\times4\), \(5\times5\), unit grid \(10\times4\)) gave no more than
+\(1.8511\) numerically; for \(\lambda=2\) the same optimizer gives
+\(1.7729\) on \(3\times3\) and \(4\times4\) grids (Lemm's \(1.77898\) uses
+a different support). The increase with \(\lambda\) agrees with Tao's
+\(2-c/\log\lambda\). These lower bounds for sums-differences exponents at
+slopes \(-2,-3,-4\) may well be known (Tao's paper plots machine-found
+values); no novelty is claimed for them, only their use in R039.

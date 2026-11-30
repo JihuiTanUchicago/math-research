@@ -4511,3 +4511,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mm (round 351) point-set step = sums-differences SD({0,1,inf}; 1-lambda). lambda=2: exponent 2-1/1.77898 = 1.4378 (Lemm), ceiling 2-6/11 (Katz-Tao). lambda=3: >= log7/log3. R039. C search skipped (superseded).
 
 ## 6mn (round 352) all four subgroups share SD_lambda (orbit of 1-lambda). lambda>=3: weighted 7-point configuration gives SD >= 1.8394 (opt 1.84018), exponent 1.4563 > lambda=2 ceiling 1.4545. r360.py.
+
+## 6mo (round 353) SLSQP entropy optimizer r361: SD_3 >= 1.8505 (4x3 grid), SD_4 >= 1.8798, SD_5 >= 1.8930 (certified by rounding); exponents 1.4596, 1.4680, 1.4717.

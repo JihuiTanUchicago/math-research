@@ -1,0 +1,31 @@
+lambda 3 7pt            points  7  alpha 1.84046  exponent 1.45666
+   weights {(0, 1): 0.1072, (0, 2): 0.1072, (3, 0): 0.1072, (3, 1): 0.3566, (3, 2): 0.1072, (6, 0): 0.1072, (6, 1): 0.1072}
+lambda 3 grid 3x3       points  9  alpha 1.84495  exponent 1.45798
+   weights {(0, 0): 0.0053, (0, 1): 0.0995, (0, 2): 0.1251, (3, 0): 0.0995, (3, 1): 0.3411, (3, 2): 0.0995, (6, 0): 0.1251, (6, 1): 0.0995, (6, 2): 0.0053}
+lambda 3 grid 4x3       points 12  alpha 1.85100  exponent 1.45975
+   weights {(0, 1): 0.0136, (0, 2): 0.0404, (3, 0): 0.0396, (3, 1): 0.2386, (3, 2): 0.1675, (6, 0): 0.1675, (6, 1): 0.2386, (6, 2): 0.0396, (9, 0): 0.0404, (9, 1): 0.0136}
+lambda 3 grid 3x4       points 12  alpha 1.84499  exponent 1.45799
+   weights {(0, 1): 0.0055, (0, 2): 0.1001, (0, 3): 0.1253, (3, 1): 0.0996, (3, 2): 0.3409, (3, 3): 0.0987, (6, 1): 0.1253, (6, 2): 0.0992, (6, 3): 0.0052}
+lambda 3 grid 4x4       points 16  alpha 1.85101  exponent 1.45975
+   weights {(0, 1): 0.0135, (0, 2): 0.0401, (3, 0): 0.0393, (3, 1): 0.2378, (3, 2): 0.1675, (6, 0): 0.1675, (6, 1): 0.2394, (6, 2): 0.0399, (9, 0): 0.0407, (9, 1): 0.0138}
+lambda 3 grid 5x4       points 20  alpha 1.85113  exponent 1.45979
+   weights {(0, 2): 0.0006, (3, 0): 0.0006, (3, 1): 0.0228, (3, 2): 0.0558, (6, 0): 0.0557, (6, 1): 0.2742, (6, 2): 0.1649, (9, 0): 0.1647, (9, 1): 0.1993, (9, 2): 0.0269, (12, 0): 0.0271, (12, 1): 0.0073}
+lambda 3 grid 5x5       points 25  alpha 1.85113  exponent 1.45979
+lambda 4 7pt            points  7  alpha 1.84046  exponent 1.45666
+lambda 4 grid 3x3       points  9  alpha 1.84495  exponent 1.45798
+lambda 4 grid 4x3       points 12  alpha 1.85100  exponent 1.45975
+lambda 4 grid 3x4       points 12  alpha 1.85100  exponent 1.45975
+lambda 4 grid 4x4       points 16  alpha 1.87606  exponent 1.46697
+lambda 4 grid 5x4       points 20  alpha 1.88055  exponent 1.46824
+lambda 4 grid 5x5       points 25  alpha 1.88066  exponent 1.46827
+lambda 5 7pt            points  7  alpha 1.84046  exponent 1.45666
+lambda 5 grid 3x3       points  9  alpha 1.84495  exponent 1.45798
+lambda 5 grid 4x3       points 12  alpha 1.85100  exponent 1.45975
+lambda 5 grid 3x4       points 12  alpha 1.85100  exponent 1.45975
+lambda 5 grid 4x4       points 16  alpha 1.87606  exponent 1.46697
+lambda 5 grid 5x4       points 20  alpha 1.88055  exponent 1.46824
+lambda 5 grid 5x5       points 25  alpha 1.89353  exponent 1.47189
+lambda 2 unit grid 3x3  points  9  alpha 1.77291  exponent 1.43595
+lambda 2 unit grid 4x4  points 16  alpha 1.77291  exponent 1.43595
+lambda 3 unit grid 7x3  points 21  alpha 1.84495  exponent 1.45798
+lambda 3 unit grid 10x4 points 40  alpha 1.85101  exponent 1.45975
