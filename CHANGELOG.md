@@ -545,3 +545,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 373 — 2026-11-30
 
 - Line picture (section 26): the row criterion for one orbit product becomes an incidence problem for three line families (slopes 0, infinity, lambda) and the diagonal; harmonic slopes iff lambda in {-1, 2, 1/2}. Bound not yet proved; r387.py check.
+
+## Round 374 — 2026-11-30
+
+- Star lemma (section 27): the six non-yzw constraints of the single-product criterion are XORs of stars on F_p; support bound for singly occupied lines; r388.py check. Bound still not proved.

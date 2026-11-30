@@ -910,3 +910,62 @@ lower bound R039.
 extra constraints (e.g. with a single \(yw\) monomial
 \(y_iw_{k'}\) in \(P\), the \(yww\) part forces \(\alpha^w\subseteq\{k'\}\)
 unless \(P'\) absorbs it), and the case analysis is the next step.
+
+## 27. Star lemma: the non-yzw constraints (round 374)
+
+Notation of section 26; \(\ell\in W\) with supports
+\(\alpha^y,\alpha^z,\alpha^w\subseteq\mathbb F_p\); \(P'=m_0\) a single
+monomial; criterion: \(\operatorname{Tr}(\ell P)\in c_a+\operatorname{span}(M_0)\),
+where \(M_0=\{[t\,m_0]\}\) (the classes \([t\,m_0]\) for distinct \(t\) are
+distinct, so \(\operatorname{Tr}(\ell'm_0)\) is an arbitrary subset of
+\(M_0\)).
+
+**Invariants of the non-\(yzw\) cubic classes** (unordered pairs in
+\(\mathbb F_p\), i.e. edges of a graph on \(\mathbb F_p\)):
+\([y_iy_{i'}z_j]\mapsto\{j-i,j-i'\}\), \([y_iz_jz_{j'}]\mapsto\{j-i,j'-i\}\),
+\([y_iy_{i'}w_k]\mapsto\{k-\lambda i,k-\lambda i'\}\),
+\([y_iw_kw_{k'}]\mapsto\{k-\lambda i,k'-\lambda i\}\),
+\([z_jz_{j'}w_k]\mapsto\{k-\lambda j,k-\lambda j'\}\),
+\([z_jw_kw_{k'}]\mapsto\{k-\lambda j,k'-\lambda j\}\). Each map is a
+bijection from the orbit classes of that type onto the edges.
+
+**Star lemma.** For a monomial \(m\in P\) let \(c(m)\) be its line value
+(\(j-i\), \(k-\lambda i\) or \(k-\lambda j\) by type, section 26). The
+non-\(yzw\) parts of \(\operatorname{Tr}(\ell P)\) are XORs of stars
+centred at \(c(m)\):
+
+| type | from | star at \(c(m)\) with leaves |
+|---|---|---|
+| \(yyz\) | \(m=y_iz_j\), \(\alpha^y\) | \(j-\alpha^y\) |
+| \(yzz\) | \(m=y_iz_j\), \(\alpha^z\) | \(\alpha^z-i\) |
+| \(yyw\) | \(m=y_iw_k\), \(\alpha^y\) | \(k-\lambda\alpha^y\) |
+| \(yww\) | \(m=y_iw_k\), \(\alpha^w\) | \(\alpha^w-\lambda i\) |
+| \(zzw\) | \(m=z_jw_k\), \(\alpha^z\) | \(k-\lambda\alpha^z\) |
+| \(zww\) | \(m=z_jw_k\), \(\alpha^w\) | \(\alpha^w-\lambda j\) |
+
+(the leaf equal to the centre comes from \(t\in m\) and is omitted).
+\(M_0\) contributes, in the two types of \(m_0\)'s own kind (e.g.
+\(yyz\), \(yzz\) for \(m_0=y_{i_0}z_{j_0}\)), all edges at \(c(m_0)\), and
+in the \(yzw\) plane the whole line \(L(m_0)\). Hence the criterion
+requires: in each of the six types, every edge surviving the XOR of
+stars contains \(c(m_0)\) (when that type belongs to \(m_0\)'s kind) and
+otherwise no edge survives. *Proof:* direct computation of the orbit
+invariants; checked on 2000 random instances (`r388.py`). \(\square\)
+
+**Support bound.** If a line value \(s\) carries exactly one monomial
+\(m\) of the relevant type, the star at \(s\) has \(|\alpha|-1\) leaves
+(\(\alpha\) the support in the table), and only edges to other centres
+(or to \(c(m_0)\)) can cancel or be absorbed. So
+\[
+|\alpha^{g}|\le\#\{\text{centres of the same type}\}+1
+\]
+for each support that some singly-occupied line forces. With several
+monomials on one line the XOR of translates can stay small for long
+supports (arithmetic progressions), which is how linked gadgets work.
+
+**What this gives so far.** The single-product problem is now a finite
+incidence problem: supports \(\alpha^{g}\) are pinned to the centres of
+the lines of \(P\), the placed points live on those lines, and the
+validity condition \(\operatorname{Tr}(Pm_0)=0\) restricts \(m_0\). The
+case analysis that should give 3 rows (\(\lambda=2\)) and 2 rows
+(\(\lambda=3\)) is not finished.

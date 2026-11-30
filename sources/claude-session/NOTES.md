@@ -4553,3 +4553,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nh (round 372) r386 single product, P' monomial, connected P <= 4 monomials, Tr(P m0)=0: max 3 rows lambda=2, max 2 rows lambda=3 (p=7, 11). No hand proof.
 
 ## 6ni (round 373) line picture: invariants (j-i, k-lam i); yz -> horizontal, yw -> vertical, zw -> slope lam; rows = diagonal; {0,inf,1,lam} harmonic iff lam in {-1,2,1/2}. Non-yzw types give extra constraints. Proof of the bound pending.
+
+## 6nj (round 374) star lemma: non-yzw parts = XOR of stars centred at line values; supports pinned by singly occupied lines (|alpha| <= #centres + 1). Case analysis pending.
