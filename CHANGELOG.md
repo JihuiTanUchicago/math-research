@@ -279,3 +279,9 @@
 - Preserved concurrent Phase A audit, R032 and R009 reconstruction.
 
 - Round 330 (continued): [proofs/LOWER_BOUND_METHODS_NOTES.md](proofs/LOWER_BOUND_METHODS_NOTES.md): caps of the available lower-bound methods (R033, F011).
+
+## Round 331 — 2026-11-30
+
+- Cross-check of the owner's EXPLICIT_LOWER_BOUNDS_PHASE_B.md (no gap);
+  witnesses re-verified (r331.py); ceiling of residual divided powers
+  recorded in LOWER_BOUND_METHODS_NOTES.md.

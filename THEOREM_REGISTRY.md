@@ -99,3 +99,5 @@ Note on R009 (round 330): a reconstructed precise definition of \(d(t)\) is reco
 | ID | Statement | Evidence | Status |
 |---|---|---|---|
 | R033 | Contraction criterion: if σ(Q) ≤ t, every subspace Φ of Λ²V* of dimension ≥ 2t+1 contains a nonzero φ with rank Q(φ) ≤ 2t·rank φ. It can certify at most σ ≥ n/4. Also: partition-rank and bias methods certify at most n/6, rigid decompositions (R004) at most n/8. | [proofs/LOWER_BOUND_METHODS_NOTES.md](proofs/LOWER_BOUND_METHODS_NOTES.md); depends on R001. | PENDING AUDIT |
+
+Note on R032 (round 331): the same statement was obtained concurrently by the owner (Phase B table, commit 3daf9d7) with different witnesses; both sets verify. R032 is therefore a duplicate confirmation, not a separate result.

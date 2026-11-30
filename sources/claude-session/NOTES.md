@@ -4411,3 +4411,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - M1 partition rank/bias <= n/6; M2 contraction criterion (new Proposition, from R001) <= n/4; M3 rigidity (R004) <= n/8; h_gamma <= n/4.
 - Uncapped formulation: min rank over T0 + ker mu (alternating matrices of size C(n,2)): rigidity-type problem.
 - Owner pushed 3daf9d7 (Phase B: residual divided powers, AP obstruction): to read next round.
+
+## 6ls (round 331) owner's Phase B file cross-checked: LB05 (= Theorem M), LB06, LB07 OK; witnesses re-verified
+- Gamma(AB) = 1 + tau AB holds for any A, B without constant term (k! matchings argument).
+- Residual divided powers cap: floor((n-1)/3); attained by z * sum a_i b_i c_i (best explicit constant 1/3).
+- R032 duplicates the owner's concurrent XOR8/AP8 result.
+- Next: Phase C file (LB08..LB11; Q_p = sum x_a y_b z_{a+b} w_{a+2b}, p <= sigma <= p^2).

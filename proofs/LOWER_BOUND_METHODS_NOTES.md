@@ -91,3 +91,12 @@ A candidate family is not the bottleneck; a method is. Any proposed
 technique should first be tested against the caps above: if its
 certificate is a statement about ranks of elements of \(\Lambda^2V\) or
 about slice-type ranks of \(T_Q\), it cannot pass \(n/4\).
+
+## Addendum (round 331): residual divided powers
+
+The owner's LB05/LB06 (EXPLICIT_LOWER_BOUNDS_PHASE_B.md; LB05 is the
+historical Theorem M) use divided powers of the cubic \(T\) in
+\(Q=Q_0+zT\). Cap: \(\lfloor(n-1)/3\rfloor\) (degree \(3j\le n-1\)).
+Attained: \(\sigma(z\sum_{i\le m}a_ib_ic_i)=m=(n-1)/3\). So the table
+above gets a row "M0' residual divided powers: at most \((n-1)/3\)", and
+the best explicit constant in the archive is \(1/3\).

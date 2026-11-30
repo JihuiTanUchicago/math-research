@@ -1,0 +1,5 @@
+XOR 8 products 2 OK
+AP 8 products 2 OK
+AP 9 products 3 OK
+AP 10 products 4 OK
+XOR10 = XOR8 + x8x9(...): True

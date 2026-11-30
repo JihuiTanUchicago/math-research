@@ -347,3 +347,11 @@ n = 8 candidates (R032), witnesses verified by multiplication.
 ## Exterior lower bounds: first Phase C batch
 
 LB08–LB11 complete written arguments, pending audit. Actual computations: six low-strength full-flattening examples, ten MDS-code rank/slice/orbit checks, exact divided-power coefficients for p=3,5,7, four prior witnesses reverified. Nine symplectic-pivot solver branches and one fixed-factor test all returned unknown. No numerical invariant-rank verification, complete new finite exclusion, or unrestricted superlinear lower bound. The new literature note is scoped to the two-partition crossing model; no Lean build was run. See [proof note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md).
+
+## Explicit lower-bound Phase B file, cross-check (round 331)
+
+[proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B_AUDIT.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B_AUDIT.md):
+LB05 to LB07 checked by hand, no gap; all bitmask witnesses re-verified
+(`experiments/a-strength/r331.py`). The method's ceiling is
+\(\lfloor(n-1)/3\rfloor\). R032 duplicates the file's XOR8/AP8 result
+(found concurrently, different witnesses).
