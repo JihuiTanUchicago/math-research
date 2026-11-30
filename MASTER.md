@@ -148,3 +148,7 @@ The user's latest instructions supersede historical algorithm-side directions ab
 ## Phase C ninth batch
 
 [Rank-four pure kernel support theorem](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md): every rank-four kernel on nine variables has common linear support ≤8 and minimum quadratic rank ≤4 (analytic cases plus exhaustive pencil representatives). General multiplication degree cap LB30; LB31 gives contraction constraints for the (5,4) case. Concurrent round 336's r341.py tests individual pure data; a complete target-compatible enumeration is still missing. Rank-six pure kernels can have full nine-dimensional linear support. Ordinary sigma(Q3) remains 3 or 4. No asymptotic claim or unrelated optimization.
+
+## Phase C tenth batch
+
+[Joint contraction and graph recovery](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md) (LB32–LB33): in case (5,4), b=0, the three contractions modulo c must span exactly two dimensions and c≠0. All 7704 dimension-three pairs surviving LB31 excluded by exact linear computations and finite enumeration; 210 pairs in 12 orbits remain. The b≠0 branch and case (6,6) remain open. Concurrent round 337 gauge normalization and divided-cube identity preserved. Ordinary sigma(Q3) remains 3 or 4; no general superlinear bound.
