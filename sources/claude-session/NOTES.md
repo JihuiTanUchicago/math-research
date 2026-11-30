@@ -4466,3 +4466,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Second Q_3 witness archived (r341_Q3_t4_second_witness.txt).
 - r349.py: gadget search with free x-degree-2 residual. p=5: 3 rows SAT (11 s; A = x0w3 + x2z0 + y3z4, B = x1w2 + x2z3 + x2z4 + y3w3 + y4z4); 4, 5 rows unknown (260 s).
 - Idea: m rows per orbit with C(m,2) corrections gives p^2/m + p m/2, i.e. O(p^1.5) at m ~ sqrt(2p), if m-row gadgets exist.
+
+## 6mb (round 340) R035: gadget criterion T_a in Tr(W P) + Tr(W P'), corrections in Lambda^2 X (x) I_2 (dim (9p-3)/2); max 3 rows/product in all searches
+- Plane model: invariant yzw cubics O(u,v), u = z - y, v = w - 2y; T_a = O(a,a). yz monomials -> horizontal lines, yw -> vertical, zw -> slope 2.
+- Fourier picture: six cyclic modules in three directions s, t, t+2s; targets are functions of s+t.
+- Counting says m ~ 1.5 generic; structured gadgets reach 3. SAT: 4 rows (p=5,7), 5 rows (p=5), k=2 with 7 rows (p=7) all unknown.

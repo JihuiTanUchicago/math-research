@@ -374,3 +374,7 @@
 - Scope change respected (MASTER.md, owner): Q_3 decision frozen; no further work by this session on case (5,4) branch \(b\ne0\) or case (6,6). Notes kept in proofs/Q3_CASE_54.md.
 - Archived the second solver-produced 4-product witness for \(Q_3\) requested in R034_GENERALIZATION_01.md: experiments/a-strength/r341_Q3_t4_second_witness.txt (verified) and the raw model.
 - r349.py: SAT search for orbit gadgets with a free \(x\)-degree-2 residual. A second, sparser three-row gadget at p = 5 (3 + 5 terms); four and five rows per orbit undecided at 260 s. r348.py: unrestricted \(\sigma(Q_5)\le12\), \(\le14\) undecided.
+
+## Round 340 — 2026-11-30
+
+- R035: linear criterion for orbit gadgets and bound on the corrections; evidence (random search by the criterion, SAT) that one product per orbit covers at most three rows. proofs/R034_GENERALIZATION_CLAUDE_01.md; scripts r350*.py.

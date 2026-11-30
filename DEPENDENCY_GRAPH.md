@@ -167,3 +167,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 
 - LB33 graph-lift recovery: same mechanism as R008 step 5 (FPT_STEP5_EXTENSION.md, X1–X2); no independent new technique claim.
 - LB34: R034 archived witness structure, code translations, elementary exterior multiplication, shared correction factors. Independent of LB19–LB33 lower-bound arguments.
+
+- R035 (round 340): elementary; uses only the definition of \(Q_p\) and the translation \(b\mapsto b+1\). Related to LB34 (same construction class).

@@ -190,3 +190,9 @@ The owner reports checking LB19, LB20, LB22, LB23; LB30's idea accepted. Do not 
 | LB34 | The archived R034 witness is a three-row cyclic gadget plus one correction at p=3. For primes p≥5, σ(Q_p)≤(floor(p/3)+1)p+floor(p/3)+2=p²/3+O(p), giving an improved quadratic leading coefficient over LB12. | [Explicit identity and proof](proofs/R034_GENERALIZATION_01.md); verified p=5,7,11,13,17,19,23,31. | PENDING AUDIT |
 
 Exact second original solver witness coefficients not archived; the distinct symmetry-transformed control is not represented as that witness. No subquadratic bound or lower-bound improvement.
+
+## Addendum, round 340 (Claude research session)
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| R035 | Orbit-gadget criterion for \(Q_p\): for pure quadrics \(P,P'\) with \(\operatorname{Tr}(PP')=0\), the rows covered by the orbit of one product \((\sum x_a\lambda_a+P')(\sum x_a\mu_a+P)\) are exactly the \(a\) with \(T_a\in\operatorname{Tr}(WP)+\operatorname{Tr}(WP')\); all corrections lie in \(\Lambda^2X\otimes I_2\), \(\dim I_2=(9p-3)/2\). Hence \(m\) rows per \(k\) orbit products give \(\sigma(Q_p)\le kp\lceil p/m\rceil+(9p-3)/2\). | [proofs/R034_GENERALIZATION_CLAUDE_01.md](proofs/R034_GENERALIZATION_CLAUDE_01.md); searches r349, r350 (maximum found: 3 rows per product). | PENDING AUDIT |
