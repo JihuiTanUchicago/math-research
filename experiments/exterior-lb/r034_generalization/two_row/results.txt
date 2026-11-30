@@ -1,0 +1,12 @@
+single row p 5 all pure projection dimensions [5, 6, 7, 8, 9, 10] verified
+single row p 7 all pure projection dimensions [7, 8, 9, 10, 11, 12, 13, 14] verified
+single row p 11 all pure projection dimensions [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] verified
+literal LB39 p 5 lambda 2 matches True symmetric difference 0
+p5 lambda3 verified via swapping z,w and scaling y, products 5
+literal LB39 p 5 lambda 3 matches False symmetric difference 10
+literal LB39 p 7 lambda 2 matches True symmetric difference 0
+literal LB39 p 7 lambda 3 matches False symmetric difference 14
+literal LB39 p 11 lambda 2 matches True symmetric difference 0
+literal LB39 p 11 lambda 3 matches False symmetric difference 22
+literal LB39 p 13 lambda 2 matches True symmetric difference 0
+literal LB39 p 13 lambda 3 matches False symmetric difference 26
