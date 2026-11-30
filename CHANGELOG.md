@@ -98,3 +98,6 @@
 - R002 tested for \(n=6\) without counterexample; literature entry added;
   a stronger conjectural bound recorded in the open problems. No proof,
   no status change.
+- Same round, follow-up: conditional second-party proof of R002 added
+  ([proofs/LOW_RANK_REPRESENTATIVE.md](proofs/LOW_RANK_REPRESENTATIVE.md)),
+  with an exhaustive check of the cited theorem for \(r\le3\) (`r309c.py`).

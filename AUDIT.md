@@ -110,3 +110,11 @@ random \(W\) with \(d=3,4,5\); an adversarial greedy search found no affine
 space contradicting R002. No proof was completed: an induction on two fixed
 rows stops at the existence of a pair of vectors whose row map has corank
 at least \(s\). Literature found for large fields; see LITERATURE.
+
+Correction, same round: the sentence "No proof was completed" above is
+superseded. Using the theorem already recorded in LITERATURE as the input
+of R002 (affine spaces of nonsingular matrices have dimension at most
+\(r(r-1)/2\)), the proof closes in a few lines:
+[proofs/LOW_RANK_REPRESENTATIVE.md](proofs/LOW_RANK_REPRESENTATIVE.md).
+It is conditional on that theorem holding over \(\mathbb F_2\), which was
+checked exhaustively only for \(r\le3\) (`r309c.py`).

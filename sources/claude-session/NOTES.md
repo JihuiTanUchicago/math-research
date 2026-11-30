@@ -4259,3 +4259,6 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - So over F2: R002 (codim >= s(s+1)/2) is unrefuted; the natural conjecture is the stronger codim >= s^2, i.e. a representative
   of rank <= 2 floor(sqrt d). Neither is proved here. Proof attempt (induction via fixing two rows e, f with beta(e,f) = 1 and a
   Schur complement) stops at: one needs a pair (e, f) for which the row map of the direction space has corank >= s.
+- Follow-up (same round): R002 PROVED conditionally on the cited theorem (T) (affine spaces of nonsingular r x r matrices have
+  dim <= r(r-1)/2): minimal-rank representative, cross-block perturbations c_M, rank(beta + c_M) = 2 rank(I + M), so I + L is an
+  affine space of nonsingular matrices of dim >= r^2 - d. r309c.py: (T) holds over F2 for r = 2, 3 (exhaustive).
