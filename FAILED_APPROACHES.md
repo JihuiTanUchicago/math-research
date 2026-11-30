@@ -28,3 +28,7 @@ Reducing modulo \(\ell(c)\) (all 511 lines, three slice types) or modulo \(\lang
 ## F014 (round 345): extending R037 to translation subgroups fixing no variable group
 
 In the Fourier model the three block structures then have different row axes; the box/slice-rank count involves sumsets instead of projections and gives only a linear bound. See the last section of proofs/INVARIANT_LOWER_BOUND.md.
+
+## F015 — SAT search for invariant balanced decompositions of Q_5 over F_2 (round 350)
+
+r356.py with rank totals 11 to 20: all UNKNOWN after 130 s each; the encoding finds nothing below the known cost 23. Targets (11 at p = 5, 24 at p = 7) are also below the heuristic generic minimum 0.55 p^2. See proofs/INVARIANT_LOWER_BOUND.md, section "Round 350".

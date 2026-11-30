@@ -4505,3 +4505,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mj (round 348) configurations by search: lambda=2: (m0,g0) = (4,10) -> 1.3979; lambda=3: (3,7) -> 1.4354 (x-fixing subgroup)
 
 ## 6mk (round 349) star cost induced by LB34: 23,47,117,165 (p=5,7,11,13) ~ p^2; direct p=7 cost 30 SAT, 21/28 unknown; descent factor ord_p(2); Frobenius-stable solutions lose nothing
+
+## 6ml (round 350) r356 p=5 x-fixing shift, totals 11..20: all UNKNOWN (130 s). F015. Balanced route not expected to beat 12 / 25.

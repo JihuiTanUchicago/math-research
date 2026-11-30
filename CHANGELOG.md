@@ -424,3 +424,7 @@
 ## Round 349 — 2026-11-30
 
 - Upper side of problem (star): LB34 induces cost \(p^2-O(p)\) (r359.py); direct solution of cost 30 at \(p=7\); precise transfer statements (descent factor \(\operatorname{ord}_p(2)\)). No new registry entry.
+
+## Round 350 — 2026-11-30
+
+- F015: direct SAT search for cheap invariant balanced decompositions of Q_5 inconclusive (all UNKNOWN).

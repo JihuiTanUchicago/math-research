@@ -376,3 +376,17 @@ Frobenius-stable solution of cost at most 11 would be needed to beat 12;
 beat LB34 (25); the cost 30 found is neither stable nor small enough.
 For Mersenne primes \(d=\log_2(p+1)\), so any family of solutions of cost
 \(o(p^2/\log p)\) would give \(\sigma(Q_p)=o(p^2)\); none is known.
+
+## Round 350: direct search over \(\mathbb F_2\) for cheap invariant balanced decompositions (negative)
+
+`experiments/a-strength/r356.py` (invariant tensors \(T_{12},T_{14}\) free,
+\(T_{13}=Q_5+T_{12}+T_{14}\), rank factorizations with prescribed ranks,
+CryptoMiniSat with native XORs), \(p=5\), subgroup fixing \(x\), 130 s per
+instance (`r356_r350.txt`): rank triples \((7,6,7),(6,6,6),(8,0,8),(5,5,5),
+(4,4,4),(4,3,4)\) all UNKNOWN. The encoding does not even recover a
+decomposition below the cost 23 induced by LB34, so it decides nothing
+about the targets (total \(\le11\) at \(p=5\), \(\le24\) at \(p=7\)). The
+counting heuristic (\(\approx0.55p^2\), i.e. 14 and 27) says these
+targets are below the generic minimum anyway; the balanced invariant
+route is not expected to beat the unbalanced bounds 12 and 25 at small
+\(p\).
