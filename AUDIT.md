@@ -373,3 +373,11 @@ LB08 to LB11 checked by hand, no gap. New: \(\sigma(Q_3)\le4\) and
 ## Phase C fourth batch
 
 [Note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md) and experiments/exterior-lb/phase_c4_* record complete projected-fiber computations, independently verified R034 witness, and all 255 support annihilator tests. 501/511 and 471/511 exact restricted strengths at two placements, no extrapolation. Full unrestricted solver attempts returned unknown; no independent balanced-rank UNSAT proof check. Combined reproduction script assembled from executed checks. Local rank-two perturbation certificate is not global optimality. User's LB15/LB16 reading feedback recorded without changing registry statuses.
+
+## Explicit lower-bound Phase C (second batch), cross-check (round 333)
+
+[proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02_AUDIT.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02_AUDIT.md):
+LB12 and LB14 (first inequality) checked, no gap; LB13 and the
+Fourier-charge inequality read but not re-derived line by line. With
+R034: for p = 3 no minimum lift of \(Q_3\) is supported in the canonical
+space \(S\) (lifts in \(S\) need five products, four suffice).

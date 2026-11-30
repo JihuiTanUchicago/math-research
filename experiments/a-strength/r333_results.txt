@@ -1,0 +1,6 @@
+r333 (round 333), own solver sat/cdcl; all answers below are UNKNOWN (time limit), no conclusion in either direction
+sigma(Q_5) <= 12 (r332d.py, 518130 variables): UNKNOWN, 240 s
+three-pairing ranks (4,4,4) for Q_5 (r332.py): UNKNOWN, 240 s
+orbit ansatz (r333.py: Q_p = sum of the p translates of a block of k products):
+  p = 3, k = 1, shifts (1,0), (0,1), (1,1), (1,2): UNKNOWN, 40 s each (run while two other jobs shared the two cores)
+  p = 5, k = 2, shifts (1,0), (1,1): UNKNOWN, 240 s each

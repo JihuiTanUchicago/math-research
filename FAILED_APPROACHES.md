@@ -16,3 +16,7 @@
 ## F011 (round 330): archive techniques as superlinear lower-bound methods
 
 Divided powers, partition rank / bias of the 4-linear form, the contraction criterion from R001, and rigid high-rank decompositions (R004) are each capped at a linear bound (n/4, n/6, n/4, n/8). Proofs in [proofs/LOWER_BOUND_METHODS_NOTES.md](proofs/LOWER_BOUND_METHODS_NOTES.md). Not a failure of the objective, but these tools cannot reach it.
+
+## F012 (round 333): direct SAT for the MDS candidate at p = 5
+
+Unrestricted \(\sigma(Q_5)\le t\) for t = 7, 10, 12, three-pairing ranks (5,5,0) and (4,4,4), and the orbit ansatz with k = 2 all time out (150 to 240 s, own CDCL solver, up to \(5\cdot10^5\) variables). No information either way. Do not repeat without a new encoding or solver.

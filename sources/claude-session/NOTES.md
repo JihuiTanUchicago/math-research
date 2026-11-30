@@ -4423,3 +4423,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - p = 3: rank sum 4 UNSAT for all 15 splits; (2,2,1) SAT; (3,3,0) SAT. Unrestricted t = 4 SAT in 12 conflicts (first product has no z!), t = 3 unknown (200 s).
 - p = 5: t = 7, 10 unknown (150 s); (5,5,0) unknown (180 s).
 - Next: read PHASE_C_02 (owner, 21b1e88: canonical MDS rigidity, cancellation tradeoffs); understand the structure of the t = 4 witness; look for a general O(p) construction.
+
+## 6lu (round 333) owner's Phase C_02 cross-checked (LB12, LB14 OK; LB13 read only); p = 5 searches all UNKNOWN (F012)
+- Owner: sigma(Q_p) <= (p^2+1)/2 (LB12); lifts inside S = span(F_c, B, D) have rank N+1 (LB13). With R034: at p = 3 minimum lifts are not in S.
+- r333.py orbit ansatz (sum of p translates of k products): p=3 k=1, p=5 k=2 unknown.
+- Owner pushed C_03 (half-space rigidity, rectangle rank amplification) and C_04 (exhaustive k=1 experiments, Q3 witness analysis): read next.

@@ -307,3 +307,8 @@
 - Added [LB17–LB18](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md), exhaustive projected-fiber enumeration for 1533 single-direction/placement combinations at p=3, six direct checks at p=3,5, and local minimality computation for R034's four-product witness.
 - Independently verified concurrent R034 four-product witness and measured its outside dimensions; unrestricted Q3 interval now [3,4]. No t=3 decision; solver unknown and heuristic search not exclusions.
 - Preserved concurrent R034 and LB08–LB11 audit. Corrected misleading factor-space dimension progress metric in accordance with user feedback.
+
+## Round 333 — 2026-11-30
+
+- Cross-check of EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md (partial for LB13).
+- Searches for \(Q_5\) decompositions (unrestricted t = 12, three-pairing (4,4,4), orbit ansatz r333.py): all UNKNOWN; recorded in experiments/a-strength/r333_results.txt.
