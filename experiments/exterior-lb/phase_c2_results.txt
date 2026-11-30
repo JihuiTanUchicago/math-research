@@ -1,0 +1,18 @@
+p 3 dim W 9 dim S 11 mu W rank 36 mu S kernel dimension 2 four lift ranks [10, 10, 10, 10]
+p 3 verified product witness length 5
+p 5 dim W 25 dim S 27 mu W rank 300 mu S kernel dimension 2 four lift ranks [26, 26, 26, 26]
+p 5 verified product witness length 13
+p 7 dim W 49 dim S 51 mu W rank 1176 mu S kernel dimension 2 four lift ranks [50, 50, 50, 50]
+p 7 verified product witness length 25
+diagonal-rank inequalities 1200 passed
+
+Fixed-factor search (NOT an exclusion):
+A 138420225 rank 27
+NOT FOUND 30000 seconds 1.5225340030001462
+
+Balanced search (NOT an exclusion; terms are pairing index and bitmask pair):
+NOT FOUND (2, 2, 2) 10000 0.552
+NOT FOUND (3, 2, 2) 10000 0.699
+FOUND (3, 3, 2) 201 [(0, 359, 470), (0, 320, 472), (0, 226, 464), (1, 495, 479), (1, 429, 461), (1, 7, 382), (2, 83, 79), (2, 349, 32)] 0.017
+FOUND (4, 2, 2) 731 [(0, 117, 248), (0, 403, 363), (0, 15, 174), (0, 396, 377), (1, 118, 80), (1, 239, 303), (2, 496, 392), (2, 451, 341)] 0.059
+FOUND (4, 3, 1) 409 [(0, 33, 131), (0, 250, 102), (0, 473, 4), (0, 101, 320), (1, 144, 45), (1, 476, 73), (1, 112, 322), (2, 94, 269)] 0.031
