@@ -112,3 +112,10 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Exact finite strengths use R010–R011, historical Theorem M, previous complete one-product exclusions, and verified upper witnesses. No inference from timeout.
 
 - R032 (round 329): depends on R010 (lower bound) and on explicit witnesses (upper bound). Closes the two n = 8 intervals of the Phase B table of EXPLICIT_LOWER_BOUNDS_PHASE_A.md.
+
+## Phase C first batch
+
+- LB08: R010, matrix determinant lemma and elementary finite-field eigenvalue calculation.
+- LB09: historical Theorem M/LB05 and monotonicity under linear projections.
+- LB10: R010 divided-power coefficients, matching involution and code translations.
+- LB11: elementary finite-field Fourier transform, dual code, lift block projection, rank subadditivity. Depends on LB09's candidate and code property. No unrestricted superlinear claim.
