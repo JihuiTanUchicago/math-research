@@ -4460,3 +4460,9 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - b != 0 mod w has the same shape as the 2-dimensional leftover of b = 0. Completion enumeration needs compiled code.
 - Relaxation solutions fail already on one degree-2 pair; an x2 = 0 solution fails at T_2 not in W*U_0.
 - Proposed split: this session takes b != 0 (C implementation of projected-kernel completion + recovery); ChatGPT: 12 orbits and (6,6).
+
+## 6ma (round 339) SCOPE CHANGE by the owner/user: Q_3 decision FROZEN; active = R034 generalization (upper bounds for Q_p)
+- Owner's LB34: sigma(Q_p) <= p^2/3 + O(p) via a three-row translated gadget (b-translation orbit of one product covers 3 rows; corrections x x' * D shared).
+- Second Q_3 witness archived (r341_Q3_t4_second_witness.txt).
+- r349.py: gadget search with free x-degree-2 residual. p=5: 3 rows SAT (11 s; A = x0w3 + x2z0 + y3z4, B = x1w2 + x2z3 + x2z4 + y3w3 + y4z4); 4, 5 rows unknown (260 s).
+- Idea: m rows per orbit with C(m,2) corrections gives p^2/m + p m/2, i.e. O(p^1.5) at m ~ sqrt(2p), if m-row gadgets exist.

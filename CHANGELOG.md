@@ -368,3 +368,9 @@
 - Froze Q3 decision, preserved all prior records, recorded user's verification feedback, attributed LB33 graph-lift to R008 step 5.
 - Added [LB34: translated three-row R034 gadget](proofs/R034_GENERALIZATION_01.md) and explicit general upper bound p²/3+O(p), with exact multiply-back checks for p=5,7 and larger primes.
 - Concurrent round 338 and audits preserved. No continued Q3 decision or optional auxiliary work.
+
+## Round 339 — 2026-11-30
+
+- Scope change respected (MASTER.md, owner): Q_3 decision frozen; no further work by this session on case (5,4) branch \(b\ne0\) or case (6,6). Notes kept in proofs/Q3_CASE_54.md.
+- Archived the second solver-produced 4-product witness for \(Q_3\) requested in R034_GENERALIZATION_01.md: experiments/a-strength/r341_Q3_t4_second_witness.txt (verified) and the raw model.
+- r349.py: SAT search for orbit gadgets with a free \(x\)-degree-2 residual. A second, sparser three-row gadget at p = 5 (3 + 5 terms); four and five rows per orbit undecided at 260 s. r348.py: unrestricted \(\sigma(Q_5)\le12\), \(\le14\) undecided.

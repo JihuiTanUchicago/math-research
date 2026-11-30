@@ -1,0 +1,6 @@
+r348/r349 (round 339), CryptoMiniSat. Scope: R034 generalization (owner's active direction; Q_3 decision frozen).
+r348 unrestricted sigma(Q_5) <= t: t = 12 UNKNOWN (270 s), t = 14 UNKNOWN (270 s) (a 13-product decomposition is known, so the solver does not find decompositions of this size directly).
+r349 orbit gadget (one product AB; sum of its 5 translates under b -> b+1 equals the code monomials of the chosen rows plus terms of x-degree 2):
+  p = 5, rows 0,1,2: SAT in 11.5 s, a sparse gadget different from LB34's:  A = x0 w3 + x2 z0 + y3 z4,  B = x1 w2 + x2 z3 + x2 z4 + y3 w3 + y4 z4  (r349_gadget3_p5.txt)
+  p = 5, rows 0,1,2,3: UNKNOWN (260 s).   p = 5, rows 0,1,2,3,4: UNKNOWN (260 s).
+second 4-product witness for Q_3 requested by the owner: r341_Q3_t4_second_witness.txt (factors, verified by multiplication) and ..._model.txt (raw solver model, r336.py format).
