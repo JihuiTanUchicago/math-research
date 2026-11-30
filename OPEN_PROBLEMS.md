@@ -121,3 +121,7 @@ See [LB12–LB14](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md). Ordinary p≤σ(Q
 [LB15–LB16](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md) show that substantial structured space expansion does not reduce rank, but that rank-two errors can acquire quadratic rank under rectangle reshuffling. The general rank-drop conjecture remains open. Investigate simultaneous constraints on shared deviations; do not estimate reshuffled residual ranks separately. No unrestricted superlinear bound, and AP9/AP10/XOR10 remain unresolved.
 
 - (round 332) Is \(\sigma(Q_3)\) equal to 3 or 4? What is \(\sigma(Q_5)\) (between 5 and 25)? Is there a general construction with \(O(p)\) products for \(Q_p\)? The four-product witness for \(Q_3\) is not multihomogeneous.
+
+## Phase C fourth batch priority
+
+[LB17–LB18](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md): exact k=1 projected-fiber classification for selected cross block at p=3; with P={2,4}, only nine monomials and all-ones remain [4,5]. Other placements have larger projected-rank loss, not necessarily actual rank loss. Ordinary Q3∈[3,4] by R034; exact t=3 decision is highest priority. Investigate structure of the non-multihomogeneous four-product witness and actual simultaneous constraints, not dimension-percentage metrics. No general superlinear result.
