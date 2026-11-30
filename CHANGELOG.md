@@ -250,3 +250,10 @@
   PDF (6 pages): self-contained English manuscript of the HARD02 proof
   (CLIQUE to QPD). Author field empty; provenance and review status in its
   Section 9. No new mathematical claim; no status changed.
+
+## Explicit lower bounds: Phase B second batch
+
+- Added [residual divided-power and AP compression note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B.md). LB05 is recovered historical Theorem M (not new); LB06 and LB07 await audit.
+- New exact results XOR8, XOR9, AP8 have σ=2. Tightened certified intervals for XOR10, AP9 and AP10. Added finite Boolean-equation solver and linear lifting scripts plus actual output; timeouts are unknown.
+- Checked 120 planted ideal-membership instances and 8 exact pair-sum representation instances. Added common-factor family calibration.
+- Read Karam's 2023 paper §1.2–1.3; its two-partition rank question cannot be identified with our all-three-balanced-partitions rank. No current comprehensive priority claim.

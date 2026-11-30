@@ -108,3 +108,7 @@ These restore the previously missing mathematical evidence; they are not verbati
 ## Current research phase: explicit exterior lower bounds
 
 The user's latest instructions supersede historical algorithm-side directions above: no SAT/ALG work, no optimization of hardness reductions or FPT exponents, and no fixed deadline. Phase A literature comparison and initial Phase B computations are in [EXPLICIT_LOWER_BOUNDS_PHASE_A.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md). Paper I is frozen for independent audit. The current objective is a polynomial-time explicit quartic family with superlinear restricted quadratic-product strength, with no claim of P != NP. S4 and XOR-plane families have proved linear upper bounds and are calibration examples. Cyclic arithmetic-progression quartics remain a candidate pending exact small-instance results and structural checks.
+
+## Phase B follow-up
+
+[Phase B second batch](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B.md): recovered Theorem M and extended it to a nonzero residual divided-power ideal condition; ruled out the natural pair-sum rule for odd cyclic AP; obtained additional exact small values and certified intervals. No explicit superlinear lower bound yet. Active scope and lack of deadline are unchanged.

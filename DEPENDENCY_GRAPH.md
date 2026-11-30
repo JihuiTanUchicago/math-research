@@ -103,3 +103,10 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB03: multidegree projection, elementary contraction and multiplication maps.
 - LB04: R010, R011, alternating normal form.
 - Phase B exact tests: R010–R011 and complete enumeration of Ann_2(Q) for one-product feasibility.
+
+## Phase B second batch
+
+- LB05: historical Theorem M (NOTES §6bd), rederived using R010.
+- LB06: R010 and the cancellation mechanism of Theorem M; nonzero residual generalization.
+- LB07: LB04 representation model, elementary cyclic translation and sign classes.
+- Exact finite strengths use R010–R011, historical Theorem M, previous complete one-product exclusions, and verified upper witnesses. No inference from timeout.

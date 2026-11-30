@@ -101,3 +101,7 @@
 ## Active explicit exterior lower-bound problem
 
 The current research objective is a polynomial-time explicit quartic family over F_2 with σ(Q_n)=ω(n). Phase A initial literature review and Phase B pilot are recorded in [EXPLICIT_LOWER_BOUNDS_PHASE_A.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md). S4 and XOR planes are excluded as superlinear targets by proved linear upper bounds. Complete two-product decisions for the n=8–10 cyclic AP candidates; seek additional explicit candidates outside LB04's low-cardinality pair-color class. Do not extrapolate finite gaps. All SAT/ALG research and hardness/FPT optimization are frozen; no deadline or ETH hypothesis.
+
+## Phase B second batch status
+
+See [EXPLICIT_LOWER_BOUNDS_PHASE_B.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B.md). Exact σ of XOR8, XOR9 and AP8 is now 2. Remaining AP9 [2,3], AP10 [2,4], XOR10 [2,3] are not decided exactly. Common-factor disjoint triples give an unbounded gap from quartic h_gamma but only linear strength; historical Theorem M already proves it. LB06 generalizes the certificate to nonzero residuals. LB07 eliminates natural pair-sum compression of odd cyclic AP, not all O(n) decompositions. Seek a dense explicitly specified candidate outside known linear-strength classes and pursue lower bounds within the exterior-only scope. No new graph-strength research line, SAT algorithm line, or hardness/FPT optimization.
