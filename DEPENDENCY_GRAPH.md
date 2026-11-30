@@ -95,3 +95,11 @@ flowchart TD
 ~~~
 
 See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md), and [HARD02](proofs/HARD02_CLIQUE_HARDNESS.md). HARD02 does not depend on R002–R008. Historical graph notes are preserved.
+
+## Explicit lower-bound program
+
+- LB01: elementary homogeneous-component ideal induction; related prior work Brand–Kaski–Wang (ESA 2026).
+- LB02: lift formulation, alternating normal form, support counting.
+- LB03: multidegree projection, elementary contraction and multiplication maps.
+- LB04: R010, R011, alternating normal form.
+- Phase B exact tests: R010–R011 and complete enumeration of Ann_2(Q) for one-product feasibility.

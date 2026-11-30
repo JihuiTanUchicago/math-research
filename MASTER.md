@@ -104,3 +104,7 @@ The complete normalized proofs are now available:
 - [HARD02 independent CLIQUE route](proofs/HARD02_CLIQUE_HARDNESS.md), retained as an alternative.
 
 These restore the previously missing mathematical evidence; they are not verbatim historical sources and remain PENDING AUDIT. Quinlan (2011) supplies the classical arbitrary-field trivial-spectrum bound needed by R002. R029 is retained as an elementary quadratic-threshold alternative. The user directs that redundant hardness parameter optimization stop; prioritize proof audit and algorithm-side research. State complexity transfers unconditionally, without assuming ETH. Earlier historical descriptions of missing proofs above and in the archive refer to the pre-recovery state.
+
+## Current research phase: explicit exterior lower bounds
+
+The user's latest instructions supersede historical algorithm-side directions above: no SAT/ALG work, no optimization of hardness reductions or FPT exponents, and no fixed deadline. Phase A literature comparison and initial Phase B computations are in [EXPLICIT_LOWER_BOUNDS_PHASE_A.md](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md). Paper I is frozen for independent audit. The current objective is a polynomial-time explicit quartic family with superlinear restricted quadratic-product strength, with no claim of P != NP. S4 and XOR-plane families have proved linear upper bounds and are calibration examples. Cyclic arithmetic-progression quartics remain a candidate pending exact small-instance results and structural checks.
