@@ -4449,3 +4449,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Owner's LB25..LB28: after deleting a group, (rho, r) in {(5,4),(6,6)}. ChatGPT constraint in (5,4): P T_a = l_a P C_0, P = F_2 G_2 = F_3 G_3.
 - r340.py: pure(A_1) = 0: x-degree <= 1 SAT (92 s), full unknown (120 s).
 - PIPELINE to build (r341): pure 6-tuple -> linear degree-1 systems -> residual degree-2 bilinear system -> verdict. Test on the pure data of the 4-product witness (t = 4 version must answer YES).
+- r341.py pipeline works: t=4 pure data -> YES verified; t=3 candidates (relaxation solutions, incl. (5,4)) -> NO instantly (d = 12, 17).
+  Remaining task = complete enumeration of pure data (rank 4 / rank 6 kernel lifts on W with T_a in W*U_0).

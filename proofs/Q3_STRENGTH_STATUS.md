@@ -109,3 +109,17 @@ deletion of \(x\)), the equations of \(x\)-degree at most one are
 satisfiable (92 s); the full system is undecided at 120 s. So in case
 (5,4) too, the contradiction, if there is one, needs the degree-two
 equations.
+
+## Pure-data pipeline available (round 336)
+
+`experiments/a-strength/r341.py`, function `pipeline(FG)`: input a list of
+\(t\) pairs of 36-bit masks (quadrics on \(y_0..w_2\), pairs in
+lexicographic order) with \(\sum F_iG_i=0\); output YES (with factors,
+verified by multiplication), NO (with the stage that fails), or UNKNOWN.
+Tests: the pure data of two different 4-product decompositions give YES;
+a perturbed datum gives NO; two \(t=3\) candidates taken from solutions of
+the \(x\)-degree \(\le1\) relaxation (one of them in case (5,4)) give NO in
+under a second (syzygy dimensions 12 and 17). So each pure datum is
+decided immediately; what remains for \(\sigma(Q_3)\) is a COMPLETE list
+of pure data (rank-four and rank-six kernel lifts on nine variables whose
+ideal contains \(T_0,T_1,T_2\) in degree three), up to the symmetries.

@@ -343,3 +343,5 @@
 ## Round 336 — 2026-11-30
 
 - Q3_STRENGTH_STATUS.md: counting argument corrected (lift variety dimension \(t(2N-2t-1)\); first dimension beyond the caps is 11); division of work and the pure-data interface recorded; r340.py (case (5,4) relaxations).
+
+- Round 336 (continued): r341.py pure-data pipeline (tested on t = 4 witnesses and two t = 3 candidates).
