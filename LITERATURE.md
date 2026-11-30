@@ -66,3 +66,10 @@ testing. The construction in
 [proofs/FPT_STEP4_PROJECTION.md](proofs/FPT_STEP4_PROJECTION.md) uses the
 same lowest-term idea and is proved there from scratch; the extension to
 third exterior powers was not checked against the literature.
+
+
+## Verified field hypothesis for R002 (originating-conversation recovery)
+
+Rachel Quinlan, "Spaces of matrices without non-zero eigenvalues in their field of definition, and a question of Szechtman", Linear Algebra and its Applications 434(6), 1580–1587 (2011), [DOI](https://doi.org/10.1016/j.laa.2010.11.038), [published abstract](https://www.sciencedirect.com/science/article/pii/S0024379510006142). The abstract explicitly states that over any field a linear subspace of M_h with no nonzero eigenvalue in the ground field has dimension at most h(h-1)/2. This applies to I+L consisting of invertible matrices over F_2, since the only nonzero scalar is 1. It resolves the field-size question left in the original R002 note. The proof of the published theorem was not independently rechecked; it is used as a classical cited result. The arXiv:1102.2493 classification assumes at least three field elements, and is not needed for this application. No claim about novelty of the application is made.
+
+Karp (1972), "Reducibility Among Combinatorial Problems", provides the classical CLIQUE and SAT hardness background for the recovered reductions. The originality of the particular exterior-strength constructions remains to be assessed.
