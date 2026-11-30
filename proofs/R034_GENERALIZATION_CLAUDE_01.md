@@ -215,3 +215,12 @@ translation subgroup of order \(p\) fixing a variable group (which
 includes LB34 and every orbit gadget) are quadratic, and only the
 constant can improve. A subquadratic bound for \(Q_p\) must come from
 decompositions without such a symmetry.
+
+
+## 7. Update (round 343)
+
+The expectation of section 6 is now partly a theorem: \(\min(\star)\ge
+p\rho_p\ge\frac12p^{1+\log_72}\), see
+[INVARIANT_LOWER_BOUND.md](INVARIANT_LOWER_BOUND.md) (R037). So every
+orbit-gadget construction needs at least \(p^{1.356}/12\) products; the
+quadratic order remains a heuristic.

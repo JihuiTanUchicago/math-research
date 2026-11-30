@@ -4481,3 +4481,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - two-class min: p=3: 6; p=5: 15 with dims (1,2); p=7: between 28 and 35 for uniform dims. three-class p=5: 15 with (1,1,1).
 - rigorous: >= 2p^2/(p+1) (polynomial multiplication subtensors). heuristic: 0.59 p^2 (two), 0.55 p^2 (three).
 - covariant families cost >= p^2. So H-invariant constructions look quadratic; subquadratic needs no order-p symmetry of this kind.
+
+## 6me (round 343) R037: sigma^H(Q_p) >= p^{1+log_7 2}/12 (H = translation subgroup of order p fixing a variable group)
+- Key inequality for (star): P injective for i+j  =>  |P| <= sum of dims over the U-, V-, W-lines meeting P (kernel trick on U_i, direct sum by disjoint coordinate sets).
+- Averaging over translates: min(star) >= p |P| / max |pi_k P|.  Point sets: Katz-Tao {0,1,3}^2 off-diagonal, mapped by (a,b) -> (-2a, a+b), base 7 digits: 3^k lines per class, 6^k points.
+- Two classes: p^{3/2}. Method capped at p^{3/2}. Owner's step 3: template covers at most 3 rows; Q_5 <= 12.

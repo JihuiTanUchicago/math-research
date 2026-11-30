@@ -4,7 +4,7 @@
 # optional third class indexed by s = i + 2j;  requirement: u + v (+ w) = [c == i + j].
 import sys,time
 import pycryptosat
-A=sys.argv[1:]; p=int(A[0]); d=[int(x) for x in A[1].split(',')]; n=[int(x) for x in A[2].split(',')]
+A=[x for x in sys.argv[1:] if x!="-v"]; p=int(A[0]); d=[int(x) for x in A[1].split(',')]; n=[int(x) for x in A[2].split(',')]
 w=[int(x) for x in A[3].split(',')] if len(A)>3 and ',' in A[3] else None
 TL=float(A[-1]) if len(A)>3 and ',' not in A[-1] else 120
 if len(d)==1: d=d*p

@@ -169,3 +169,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - LB34: R034 archived witness structure, code translations, elementary exterior multiplication, shared correction factors. Independent of LB19–LB33 lower-bound arguments.
 
 - R035 (round 340): elementary; uses only the definition of \(Q_p\) and the translation \(b\mapsto b+1\). Related to LB34 (same construction class).
+
+- R037 (round 343): uses the block argument of LB11 (cross-pair blocks of an invariant lift), R036 (problem (star)), and elementary linear algebra; no dependence on R001-R034.

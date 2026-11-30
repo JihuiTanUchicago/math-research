@@ -1,0 +1,140 @@
+# A superlinear lower bound for decompositions of Q_p invariant under a translation subgroup of order p
+
+Claude research session, round 343. PENDING AUDIT (not independently
+checked). Scope: this is a lower bound in a RESTRICTED model (lifts
+invariant under a subgroup); it says nothing about unrestricted strength.
+
+\(p\) is an odd prime, \(Q_p=\sum_{a,b\in\mathbb F_p}x_ay_bz_{a+b}w_{a+2b}\)
+over \(\mathbb F_2\), \(G\cong\mathbb F_p^2\) the group of code
+translations, \(H\le G\) the subgroup \(b\mapsto b+t\) (it fixes every
+\(x_a\) and acts on the labels of \(y,z,w\) by \(+t,+t,+2t\)). A lift is an
+element \(\mathbf H\in\Lambda^2(\Lambda^2V)\) with \(\mu(\mathbf H)=Q_p\);
+its half-rank is the number of products. Write \(\sigma^H(Q_p)\) for the
+least half-rank of an \(H\)-invariant lift. Every decomposition obtained
+by summing \(H\)-orbits of products and adding \(H\)-invariant products
+(LB34, the orbit gadgets of R035) is an \(H\)-invariant lift.
+
+## Theorem (R037)
+
+\[
+\sigma^H(Q_p)\ \ge\ \frac p6\,\rho_p,\qquad
+\rho_p:=\max_P\frac{|P|}{\max(|\pi_1P|,|\pi_2P|,|\pi_3P|)},
+\]
+the maximum over nonempty \(P\subseteq\mathbb Z_p^2\) on which
+\(\pi_4(i,j)=i+j\) is injective, where \(\pi_1=i\), \(\pi_2=j\),
+\(\pi_3=i+2j\). Moreover \(\rho_p\ge2^{\lfloor\log_7p\rfloor}\ge
+\tfrac12p^{\log_72}\). Hence
+\[
+\sigma^H(Q_p)\ \ge\ \tfrac1{12}\,p^{1+\log_72}\qquad(1+\log_72=1.356\ldots).
+\]
+Together with LB34: \(\tfrac1{12}p^{1.356}\le\sigma^H(Q_p)\le\tfrac13p^2+O(p)\).
+
+## Proof
+
+**Step 1 (invariant balanced rank).** As in LB11: the three complementary
+cross-pair blocks of an \(H\)-invariant lift are \(H\)-invariant
+four-partite tensors \(T_{12},T_{13},T_{14}\) with sum \(Q_p\), and the
+flattening rank of each is at most \(\operatorname{rank}\mathbf H\). So
+\(6\,\sigma^H(Q_p)\ge R:=\operatorname{rk}T_{12}+\operatorname{rk}T_{13}+
+\operatorname{rk}T_{14}\) for some \(H\)-invariant triple.
+
+**Step 2 (Fourier reduction to subspaces on lines).** Extend scalars to
+\(K\supseteq\mathbb F_2\) containing a primitive \(p\)-th root of unity
+\(\zeta\) (ranks do not change). Put
+\(v_{y,r}=\sum_\beta\zeta^{r\beta}y_\beta\), similarly \(v_{z,r},v_{w,r}\).
+\(H\) acts on \(v_{y,r},v_{z,r},v_{w,r}\) by the characters
+\(-r,-r,-2r\) and trivially on the \(x_a\). The invariant four-tensors
+are spanned by \(x_a\otimes v_{y,r_2}\otimes v_{z,r_3}\otimes v_{w,r_4}\)
+with \(r_2+r_3+2r_4=0\); write such a tensor as an array
+\(X[a,r_2,r_4]\). A direct computation gives, for \(Q_p\), the array
+\(p^{-2}\zeta^{a(r_2+r_4)}\).
+In the flattening \(12|34\) (rows \((a,r_2)\), columns \((r_3,r_4)\)) an
+invariant tensor is block diagonal with respect to \(r_2\), the block
+being the matrix \(M_{r_2}[a,r_4]\); in \(14|23\) it is block diagonal
+with respect to \(r_4\) (blocks \(N_{r_4}[a,r_2]\)); in \(13|24\) with
+respect to \(r_3=-r_2-2r_4\) (blocks \(K_{r_3}[a,r_4]\)). Ranks add over
+blocks. Let \(U_{r_2},V_{r_4},W_{r_3}\subseteq K^p\) (vectors indexed by
+\(a\)) be the column spaces of the blocks of \(T_{12},T_{14},T_{13}\).
+Then for every point \((i,j)=(r_2,r_4)\) the vector
+\(\chi_{i+j}:=(\zeta^{a(i+j)})_a\) lies in
+\(U_i+V_j+W_{-(i+2j)}\), and \(R=\sum\dim U_i+\sum\dim V_j+\sum\dim W_s\).
+Applying the invertible linear map \(\chi_c\mapsto e_c\) to all
+subspaces we get a solution of:
+
+> **Problem (\(\star\)).** Subspaces \(U_i,V_j,W_s\subseteq K^p\) indexed by
+> the lines \(i=\) const, \(j=\) const, \(i+2j=\) const of \(\mathbb Z_p^2\)
+> with \(e_{i+j}\in U_i+V_j+W_{i+2j}\) for all \((i,j)\); cost = total
+> dimension.
+
+(The relabelling \(s\mapsto-s\) of the third class is harmless.) So
+\(R\ge\min(\star)\).
+
+**Step 3 (the inequality).** Let \(P\subseteq\mathbb Z_p^2\) with
+\(i+j\) injective on \(P\). For a solution of (\(\star\)):
+\[
+|P|\ \le\ \sum_{i\in\pi_1P}\dim U_i+\sum_{j\in\pi_2P}\dim V_j+\sum_{s\in\pi_3P}\dim W_s .
+\]
+Proof: write \(e_{i+j}=u_{ij}+v_{ij}+w_{ij}\) with \(u_{ij}\in U_i\),
+\(v_{ij}\in V_j\), \(w_{ij}\in W_{i+2j}\). Fix \(i\in\pi_1P\) and let
+\(J_i=\{j:(i,j)\in P\}\). The linear map
+\(K^{J_i}\to U_i\), \(\mu\mapsto\sum_j\mu_ju_{ij}\), has a kernel of
+dimension at least \(|J_i|-\dim U_i\), and for \(\mu\) in the kernel
+\(\sum_j\mu_je_{i+j}=\sum_j\mu_j(v_{ij}+w_{ij})\in Y:=\sum_{j\in\pi_2P}V_j
++\sum_{s\in\pi_3P}W_s\). The vectors \(e_{i+j}\), \(j\in J_i\), are
+independent, so \(Y\) contains a subspace \(\Omega_i\) of dimension
+\(\ge|J_i|-\dim U_i\) supported on the coordinates \(\{i+j:j\in J_i\}\).
+By injectivity of \(i+j\) on \(P\) these coordinate sets are pairwise
+disjoint for different \(i\), so the \(\Omega_i\) are in direct sum and
+\(\dim Y\ge\sum_i(|J_i|-\dim U_i)=|P|-\sum_{i\in\pi_1P}\dim U_i\). Finally
+\(\dim Y\le\sum_{j\in\pi_2P}\dim V_j+\sum_{s\in\pi_3P}\dim W_s\). \(\square\)
+
+**Step 4 (averaging).** Translates of \(P\) are again injective for
+\(i+j\). Summing the inequality over the \(p^2\) translates, each line
+of each class is counted \(p\,|\pi_kP|\) times:
+\(p^2|P|\le p\,(|\pi_1P|D_U+|\pi_2P|D_V+|\pi_3P|D_W)\) with
+\(D_U=\sum\dim U_i\) etc. Hence
+\(D_U+D_V+D_W\ge p\,|P|/\max_k|\pi_kP|\), i.e. \(\min(\star)\ge p\rho_p\).
+
+**Step 5 (a good point set).** Let
+\(S=\{(0,1),(0,3),(1,0),(1,3),(3,0),(3,1)\}\) (the Katz–Tao
+sums–differences example: \(a,b,a+b\) take three values each on \(S\) and
+\(a-b\) six). For \(k\ge1\) let \(P_k\) be the set of
+\((i,j)=(-2a,\,a+b)\) with \(a=\sum_ta_t7^t\), \(b=\sum_tb_t7^t\),
+\((a_t,b_t)\in S\) for \(t<k\). Then \(i=-2a\), \(j=a+b\), \(i+2j=2b\) take
+at most \(3^k\) values each, and \(i+j=b-a=\sum(b_t-a_t)7^t\) with digits
+in \(\{\pm1,\pm2,\pm3\}\) takes \(6^k\) distinct integer values of
+absolute value \(<7^k/2\). If \(7^k\le p\) these stay distinct modulo
+\(p\). So \(\rho_p\ge6^k/3^k=2^k\) with \(k=\lfloor\log_7p\rfloor\).
+(Checked by machine for \(k\le4\): `experiments/a-strength/r354.py`.)
+\(\square\)
+
+## Remarks
+
+1. **Two classes.** For the problem with only \(U_i,V_j\) the same proof
+   with \(P=\{0,s,2s,\dots\}\times\{0,\dots,s-1\}\), \(s\approx\sqrt p\),
+   gives total dimension \(\ge cp^{3/2}\).
+2. **Limits of the method.** \(\rho_p\le\sqrt p\) always
+   (\(|P|\le|\pi_1P||\pi_2P|\) and \(|P|\le p\)), so this argument cannot
+   give more than \(p^{3/2}\); better sums–differences constructions for
+   the slopes \(0,\infty,-1/2\) versus \(-1\) would raise the exponent
+   \(\log_72\) but not beyond \(1/2\). The heuristic count of
+   R034_GENERALIZATION_CLAUDE_01.md section 6 suggests the truth for
+   (\(\star\)) is of order \(p^2\).
+3. **Other subgroups.** The argument uses only that the four coordinate
+   forms of the code are pairwise independent and that the direction
+   \(i+j\) has a harmonic conjugate among the other three (so that the
+   Katz–Tao configuration can be transported); the quadruple
+   \(a,b,a+b,a+2b\) is harmonic, so the same bound holds for the three
+   other subgroups of order \(p\) fixing a variable group. Subgroups
+   fixing no variable group lead to a similar problem (three slicings of
+   a \(p\times p\times p\) array) not treated here.
+4. **Checks.** Step 3 was tested on a computed solution (p = 5, two
+   classes, dimensions 1 and 2): the inequality holds for 20000 random
+   injective \(P\), with equality on a full line. LB11's full
+   \(G\)-invariant bound \(p^2/6\) is stronger in its smaller model.
+5. **Meaning for the program.** All constructions found so far for
+   \(Q_p\) (LB12 is \(G\)-invariant; LB34 and the gadgets are
+   \(H\)-invariant) live in models where superlinear lower bounds are now
+   proved. A linear, or even \(O(p^{1.35})\), decomposition of \(Q_p\)
+   would have to break every such symmetry. This is not evidence about
+   unrestricted strength by itself.

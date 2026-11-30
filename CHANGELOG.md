@@ -392,3 +392,7 @@
 ## Round 342 — 2026-11-30
 
 - R036: problem (\(\star\)): small cases (minimum \(2p\) at p = 3, cost \(3p\) at p = 5), a linear lower bound for the two-class version, counting heuristic predicting \(\approx0.55p^2\). Section 6 of R034_GENERALIZATION_CLAUDE_01.md; r352.py, r353.py.
+
+## Round 343 — 2026-11-30
+
+- R037: superlinear lower bound \(\sigma^H(Q_p)\ge p^{1+\log_72}/12\) for lifts invariant under a translation subgroup of order \(p\) fixing a variable group; proofs/INVARIANT_LOWER_BOUND.md; r354.py.

@@ -1,0 +1,4 @@
+k 1 p 11 |P| 6 lines in directions i, j, i+2j: [3, 3, 3] distinct i+j: 6 -> min(star) >= p*|P|/max = 22  (p^2 = 121 )
+k 2 p 53 |P| 36 lines in directions i, j, i+2j: [9, 9, 9] distinct i+j: 36 -> min(star) >= p*|P|/max = 212  (p^2 = 2809 )
+k 3 p 347 |P| 216 lines in directions i, j, i+2j: [27, 27, 27] distinct i+j: 216 -> min(star) >= p*|P|/max = 2776  (p^2 = 120409 )
+k 4 p 2411 |P| 1296 lines in directions i, j, i+2j: [81, 81, 81] distinct i+j: 1296 -> min(star) >= p*|P|/max = 38576  (p^2 = 5812921 )

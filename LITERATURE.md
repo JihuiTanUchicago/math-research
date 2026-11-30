@@ -85,3 +85,8 @@ Karam, arXiv:2310.11356v1, §1.2 Question 1.2 and §1.3 Theorem 1.4, https://arx
 ## November 2026 crossing-problem update
 
 Arth Singh, *Lower Bounds for Naslund's Crossing Problem*, submitted 2026-11-15, https://www.alphaxiv.org/abs/2611.naslund-lower-bound, reports Lean-verified bounds P(n)≥67n/49 for n≥7 and related linear bounds over every field. Sources: https://github.com/Arth-Singh/crossing-lower-bounds (tag lean-v1); inspected Challenge.lean statement/definitions and beginning of SixtySevenFortyNinths.lean (hugo_L7_core). No local Lean build or full proof audit. Their rank permits only two balanced pairings and their crossing tensor has rank one in the third, so their result is not a lower bound on our exterior strength. The paper's reported slice-space barrier is relevant context but not imported as an unrestricted theorem. See [Phase C proof note](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md).
+
+## Round 343 (Claude research session)
+
+- N. Katz, T. Tao, "Bounds on arithmetic projections, and applications to the Kakeya conjecture", Math. Res. Lett. 6 (1999): sums–differences problem; the six-point example on \(\{0,1,3\}^2\) is used in proofs/INVARIANT_LOWER_BOUND.md (from memory of the standard example; the configuration itself is verified by machine in r354.py, the attribution was not re-checked against the paper).
+- T. Karam, "The interplay between bounded ranks of tensors arising from partitions", arXiv:2310.11356 (Mathematika 2024): power lower bounds for products of identity tensors for families of partitions (abstract seen in a web search this round; not read in detail). No source for problem (\(\star\)) itself was found; no novelty claim.
