@@ -219,3 +219,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R056 (round 389): R054, R055 -> R056 (share3 case; |P| <= 3 settled for all primes).
 
 - R057 (round 390): section 41 graph criterion -> R057 (|P'| = |P| = 2, computational to p = 29).
+
+- Round 391: R057 -> reduction (Lemma A proved; C1, C2 computational).

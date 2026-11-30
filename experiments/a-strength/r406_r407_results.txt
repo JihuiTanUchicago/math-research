@@ -1,0 +1,9 @@
+p 31 lambda 3 configurations 1499436 rows histogram {0: 1447920, 1: 51156, 2: 360} | best P' = y0z0 + y0w0 P = y0z1 + y0w1 rows [0, 1] | 344s
+r406 p=13 lambda=3: two-row configurations: six type patterns, 24 each; all four cross pairs share a variable, m0,m0' share, m1,m2 share (e.g. P'=y0w0+y0z0, P=y0z1+y0w1)
+p 17 lambda 3 max rows in one grounded component: {0: 239328, 1: 16740}
+(pair0 shares, pair1 shares), rows -> count: {((0, 0), 0): 10080, ((0, 0), 1): 768, ((0, 1), 0): 5760, ((0, 1), 1): 768, ((1, 0), 0): 5760, ((1, 0), 1): 768, ((1, 1), 0): 217728, ((1, 1), 1): 14244, ((1, 1), 2): 192}
+p 19 lambda 3 max rows in one grounded component: {0: 334152, 1: 20556}
+(pair0 shares, pair1 shares), rows -> count: {((0, 0), 0): 12744, ((0, 0), 1): 864, ((0, 1), 0): 7344, ((0, 1), 1): 864, ((1, 0), 0): 7344, ((1, 0), 1): 864, ((1, 1), 0): 306720, ((1, 1), 1): 17748, ((1, 1), 2): 216}
+p 17 lambda 2 max rows in one grounded component: {0: 239328, 1: 16740}
+(pair0 shares, pair1 shares), rows -> count: {((0, 0), 0): 10080, ((0, 0), 1): 768, ((0, 1), 0): 5760, ((0, 1), 1): 768, ((1, 0), 0): 5760, ((1, 0), 1): 768, ((1, 1), 0): 217728, ((1, 1), 1): 14244, ((1, 1), 2): 192}
+r407 p=13 lambda 2 and 3: max rows in one grounded component {0: 106776, 1: 10260}; rows by sharing pattern: non-sharing pair -> at most 1 row; both sharing -> at most 2 (144 = 12(p-1) configurations)

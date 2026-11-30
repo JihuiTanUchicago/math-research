@@ -621,3 +621,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 390 — 2026-11-30
 
 - R057: one product with |P'| = |P| = 2 covers at most 2 rows for lambda = 2, 3, p <= 29 (r405.py, calibrated); 12(p-1) two-row configurations. Manuscript: self-contained Section 5 with full proofs of R054-R056 (6 pages).
+
+## Round 391 — 2026-11-30
+
+- R057 extended to p = 31; Lemma A (a sharing pair grounds one class) and reduction of R057 to two component statements, both verified at p = 13, 17, 19 (r406.py, r407.py). Remark: the three-rows conjecture is trivial for small pure parts.

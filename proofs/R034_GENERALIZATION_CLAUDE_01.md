@@ -1695,3 +1695,41 @@ row histograms for \(\lambda=2\) and \(\lambda=3\) coincide (no harmonic effect)
 "One orbit product" with full proofs: graph criterion, line lemma, and
 Theorem 5 (\(|P'|=1\), \(|P|\le3\): at most 3 rows, at most 2 unless \(\lambda\) harmonic)
 with all cases of R054, R055(a), R056 (6 pages).
+
+## 45. Structure of R057: reduction to two component statements (round 391)
+
+Pairs \(\pi_0=(m_0,m_0')\), \(\pi_1=(m_1,m_2)\); for a pair \((a,b)\) the grounded classes are
+\([tb]\) (\(t\in a\setminus b\)) and \([ta]\) (\(t\in b\setminus a\)).
+
+**Lemma A (proved).** If \(a=(s,x)\), \(b=(s,y)\) share \(s\), the pair grounds exactly one
+class, \(K=[sxy]\): \(t=s\) gives zero twice, \(t=x\) gives \([xb]=[xsy]\), \(t=y\) gives
+\([ya]=[ysx]\), the same class. (\(K\) is a \(yzw\)-class iff \(s,x,y\) lie in three
+different groups.)
+
+**Consequence.** If both pairs share, at most two classes are grounded, so
+R057 for these configurations follows from
+
+- (C1) every grounded component contains at most one row,
+
+and R057 in general follows from (C1) and
+
+- (C2) if a pair does not share a variable, at most one row is covered.
+
+**Data** (`r407.py`, all configurations): (C1) and (C2) hold at \(p=13\) (\(\lambda=2,3\)),
+\(p=17\) (\(\lambda=2,3\)), \(p=19\) (\(\lambda=3\)). The extremal configurations (`r406.py`, \(p=13\))
+form six type patterns of 24 each: all four products \(m_im_0^{(\prime)}\) share a
+variable and both pairs share, e.g. \(P'=y_0(z_0+w_0)\), \(P=y_0(z_1+w_1)\), rows 0, 1:
+both pure parts are decomposable, \(P'=s\wedge\ell'\), \(P=s'\wedge\ell\).
+
+R057 extended: \(p=31\), \(\lambda=3\): 1 499 436 configurations, at most 2 rows, 360
+\(=12(p-1)\) two-row configurations (344 s).
+
+**Remark on the three-rows conjecture.** Rows \(\le\) number of cross pure monomials
+(section 15), so \(k\) products whose pure parts have at most \(3k\) monomials in total
+satisfy the conjecture trivially; R040 (5 rows, 2 products, 5 pure monomials) is
+tight for that count. The conjecture is therefore only about products with many
+pure monomials, where single-product results (R054 to R057: at most 3 rows with
+up to 4 monomials, at most 2 in the non-harmonic case) suggest that extra monomials
+do not add rows. An exhaustive two-product search with small pure parts would
+not test it; the next test must use larger pure parts (e.g. \(|P|=4,5\) for one
+product).

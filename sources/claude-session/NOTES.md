@@ -4587,3 +4587,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ny (round 389) R056 share3 proof: peeling (private classes), single gamma/delta prune H_u,H_w / H_v,H_w; only 3-row case alpha+beta+gamma reduces to R054 (ii); 3e=0 excludes mixed. r404 by kinds confirms. |P|<=3 done.
 
 ## 6nz (round 390) r405 |P'|=|P|=2: max 2 rows p<=29 both lambda, histograms identical, 12(p-1) two-row. Grounded only <= 8 classes. Manuscript section 5 full proofs. R057.
+
+## 6oa (round 391) Lemma A: sharing pair grounds only [s x y]. Extremal R057 configs: P'=s(l'), P=s'(l) decomposable. C1 one row/grounded component; C2 non-sharing pair -> <=1 row; verified p=13,17,19. R057 p=31 ok. Three-rows conj trivial for <=3k monomials (rows<=monomials).
