@@ -462,3 +462,51 @@ LITERATURE.md).
 For the other three subgroups the same theorem holds with the cross
 ratio of the corresponding four directions; for \(\lambda=2\) these were
 not worked out this round (R038 stands for them).
+
+## Round 352: all four subgroups, and non-uniform measures for \(\lambda\ge3\)
+
+**All four subgroups.** For the subgroup fixing group \(g\), the proof of
+R038 uses a plane with three small linear forms and a target form.
+Normalizing the three small slopes to \(\{0,1,\infty\}\), the target slope
+\(s_g\) is (exact computation, `experiments/a-strength/r360.py`):
+\(\lambda=2\): \(-1,\tfrac12,\tfrac12,2\) for \(g=x,y,z,w\);
+\(\lambda=3\): \(-2,\tfrac23,\tfrac13,3\); in general \(s_g\) lies in the
+orbit of \(1-\lambda\) under the six projective maps permuting
+\(\{0,1,\infty\}\) (checked for \(\lambda=2,\dots,5\)). By projective
+invariance the same exponent \(\mathrm{SD}_\lambda\) governs all four
+subgroups. **R039 therefore holds for each of the four subgroups**; in
+particular the exponent 1.4378 for \(\lambda=2\).
+
+**Entropy form.** In Tao's definition \(\mathrm{SD}(R;s)\) is the least
+constant with \(H(\pi_s(X,Y))\le\mathrm{SD}\cdot\max_{r\in R}H(\pi_r(X,Y))\)
+for all \(\mathbb Q\)-valued random variables; the equivalence with the
+cardinality form used in the proof of R039 is quoted there from
+Green–Ruzsa (not re-proved here). So any probability vector on a finite
+configuration gives a lower bound for \(\mathrm{SD}\).
+
+**Proposition (\(\lambda\ge3\)).** On the seven points
+\(\{(0,1),(0,2),(\lambda,0),(\lambda,1),(\lambda,2),(2\lambda,0),(2\lambda,1)\}\)
+with weights \((94,94,107,355,107,121.5,121.5)/1000\): the entropies of
+\(i\), \(j\), \(i+\lambda j\) are \(0.978822,\ 0.979999,\ 0.979999\) and
+the entropy of the target \(i+(\lambda-1)j\) (injective for
+\(\lambda\ge3\)) is \(1.802650\) (natural logarithms; direct evaluation).
+Hence
+\[
+\mathrm{SD}_\lambda\ \ge\ 1.8394\qquad(\lambda\ge3),
+\]
+and by R039 invariant lifts of the code form of \((a,b,a+b,a+\lambda b)\),
+\(\lambda\ge3\) fixed, for each of the four subgroups, have half-rank at
+least \(c\,p^{1.4563}\) (\(2-1/1.8394\)). (Numerical optimum on this
+configuration: \(1.84018\). The incidence pattern of the three small
+forms does not depend on \(\lambda\); for \(\lambda=2\) two target values
+coincide.)
+
+**Comparison.** For \(\lambda=2\) the method cannot exceed
+\(2-6/11=1.4545\) (Katz–Tao); for \(\lambda\ge3\) it already gives
+\(1.4563\). So in the invariant model the non-harmonic codes are provably
+ahead of what this method can ever show for the harmonic one. Sanity
+checks of the optimizer: the \(\lambda=2\) triangle gives \(1.72598\)
+(Ruzsa's value \(\log27/\log(27/4)\)), the \(\lambda=2\) grid
+\(\{0,1,2\}^2\) gives \(1.7729\) (below Lemm's \(1.77898\)). The values
+for larger grids in `r360_results.txt` come from a weak local optimizer
+and are not optimal.

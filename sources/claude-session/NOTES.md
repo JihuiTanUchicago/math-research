@@ -4509,3 +4509,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ml (round 350) r356 p=5 x-fixing shift, totals 11..20: all UNKNOWN (130 s). F015. Balanced route not expected to beat 12 / 25.
 
 ## 6mm (round 351) point-set step = sums-differences SD({0,1,inf}; 1-lambda). lambda=2: exponent 2-1/1.77898 = 1.4378 (Lemm), ceiling 2-6/11 (Katz-Tao). lambda=3: >= log7/log3. R039. C search skipped (superseded).
+
+## 6mn (round 352) all four subgroups share SD_lambda (orbit of 1-lambda). lambda>=3: weighted 7-point configuration gives SD >= 1.8394 (opt 1.84018), exponent 1.4563 > lambda=2 ceiling 1.4545. r360.py.

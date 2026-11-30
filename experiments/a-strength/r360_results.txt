@@ -1,0 +1,26 @@
+(2) target slope s in the normalization small slopes = {0,1,inf}, for the subgroup fixing each group
+ lambda 2 fixed x s = -1 orbit ['-1', '1/2', '2'] same as orbit of 1-lambda: True
+ lambda 2 fixed y s = 1/2 orbit ['-1', '1/2', '2'] same as orbit of 1-lambda: True
+ lambda 2 fixed z s = 1/2 orbit ['-1', '1/2', '2'] same as orbit of 1-lambda: True
+ lambda 2 fixed w s = 2 orbit ['-1', '1/2', '2'] same as orbit of 1-lambda: True
+ lambda 3 fixed x s = -2 orbit ['-2', '-1/2', '1/3', '2/3', '3/2', '3'] same as orbit of 1-lambda: True
+ lambda 3 fixed y s = 2/3 orbit ['-2', '-1/2', '1/3', '2/3', '3/2', '3'] same as orbit of 1-lambda: True
+ lambda 3 fixed z s = 1/3 orbit ['-2', '-1/2', '1/3', '2/3', '3/2', '3'] same as orbit of 1-lambda: True
+ lambda 3 fixed w s = 3 orbit ['-2', '-1/2', '1/3', '2/3', '3/2', '3'] same as orbit of 1-lambda: True
+(1) entropy ratios  sup_P H(target)/max H(small projections)
+ lam2 triangle              points  3 uniform-count alpha 0.0000  entropy alpha 1.72598  exponent 1.42062
+ lam2 full {0,1,2}^2        points  9 uniform-count alpha 0.0000  entropy alpha 1.77291  exponent 1.43595
+ lam3 7pt                   points  7 uniform-count alpha 0.0000  entropy alpha 1.84018  exponent 1.45657
+    weights {(0, 1): np.float64(0.094), (0, 2): np.float64(0.0945), (3, 0): np.float64(0.1071), (3, 1): np.float64(0.3549), (3, 2): np.float64(0.1061), (6, 0): np.float64(0.1215), (6, 1): np.float64(0.1218)}
+ lam3 {0,3,6}x{0,1,2}       points  9 uniform-count alpha 0.0000  entropy alpha 1.82192  exponent 1.45113
+    weights {(0, 0): np.float64(0.0089), (0, 1): np.float64(0.0572), (0, 2): np.float64(0.1972), (3, 0): np.float64(0.0691), (3, 1): np.float64(0.2178), (3, 2): np.float64(0.0906), (6, 0): np.float64(0.1904), (6, 1): np.float64(0.1169), (6, 2): np.float64(0.0517)}
+ lam3 {0,3}x{0,1}           points  4 uniform-count alpha 0.0000  entropy alpha 1.77257  exponent 1.43585
+    weights {(0, 0): np.float64(0.1132), (0, 1): np.float64(0.3597), (3, 0): np.float64(0.414), (3, 1): np.float64(0.1132)}
+ lam3 {0,1,3,4}x{0,1}       points  8 uniform-count alpha 0.0000  entropy alpha 1.73219  exponent 1.42269
+    weights {(0, 0): np.float64(0.0001), (0, 1): np.float64(0.0), (1, 0): np.float64(0.3123), (1, 1): np.float64(0.3436), (3, 0): np.float64(0.0001), (3, 1): np.float64(0.0), (4, 0): np.float64(0.3402), (4, 1): np.float64(0.0036)}
+ lam3 {0,3,6,9}x{0,1,2,3}   points 16 uniform-count alpha 0.0000  entropy alpha 1.78501  exponent 1.43978
+ lam3 {0,1,2,3,4,5,6}x{0,1,2} points 21 uniform-count alpha 0.0000  entropy alpha 1.77017  exponent 1.43508
+ lam4 {0,4,8}x{0,1,2}       points  9 uniform-count alpha 0.0000  entropy alpha 1.82192  exponent 1.45113
+ lam5 {0,5,10}x{0,1,2}      points  9 uniform-count alpha 0.0000  entropy alpha 1.82192  exponent 1.45113
+ lam2 {0,2,4}x{0,1,2}       points  9 uniform-count alpha 0.0000  entropy alpha 1.72598  exponent 1.42062
+direct check, lam3 7pt, weights (94,94,107,355,107,121.5,121.5)/1000: H(target)=1.802650, H(i)=0.978822 H(j)=0.979999 H(i+3j)=0.979999, ratio 1.83944

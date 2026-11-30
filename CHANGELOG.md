@@ -432,3 +432,7 @@
 ## Round 351 — 2026-11-30
 
 - R039: the point-set step of R037/R038 is the sums-differences problem; exponent 1.4378 for \(\lambda=2\) (Lemm), ceiling 1.4545 (Katz–Tao); \(\lambda=3\): 1.4354 (own configuration).
+
+## Round 352 — 2026-11-30
+
+- R039 extended to all four subgroups; \(\lambda\ge3\): exponent 1.4563 from a weighted seven-point configuration (entropy form); r360.py.
