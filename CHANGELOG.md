@@ -63,3 +63,13 @@
   exist for every pair with a vertex cover side (`r304.py`, NOTES §6kr).
   The case of two non-cover killers is open. R001 is noted as the only
   available general tool (contractions), too weak here.
+
+## Round 305 — 2026-11-30
+
+- Read R001–R021 against the a-strength block. Recorded in NOTES §6ks that
+  all a-strength instances lie in the low-rank regime outside the
+  hypotheses of R004–R006, and that R010 gives only \(h_\gamma=1\) there.
+- Added second-party recomputations of R021, R001 and one identity of R011
+  to the audit record (`r305.py`). No status change.
+- The definition of \(d(t)\) (R009) is absent from the archive; still an
+  evidence gap.

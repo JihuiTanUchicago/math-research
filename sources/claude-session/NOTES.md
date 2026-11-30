@@ -4205,3 +4205,23 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   sum_k D_k Q_k^(1) + sum_i (R_i^(0) R_i'^(1) + R_i^(1) R_i'^(0)) = 0 with (L)_2 as in Lemma 3.4: LINEAR in the unknowns
   (s symmetric, R_i^(1)) once R_i^(0) are fixed; the first-order solution set is not linear, so one needs its parametrization
   (for the family above: r_1 modulo Ann(C(rho)), and the choices of e's).
+
+## 6ks (round 305) reading round: my results against the repo's registry (R001 to R021); independent recomputations
+- Dictionary: E = exterior algebra over F2 = squarefree ring; s(T) = sigma(a T) with sigma the repo's strength of a quartic.
+- Regime: the repo's structural theorems need HIGH-RANK factor spans: R004 uniqueness needs minimum rank > 8t, R005 > 16t^2 + 8t,
+  R006 (probe gadget; with A_i = 0 'additivity with a sufficiently high-rank block') needs probe rank > 4(t+s)q(2t+2s) + 4tq(2t+k).
+  For Q = a T_C5 (n = 11, t = 3) the threshold 8t = 24 exceeds the number of variables: every instance of mine is in the
+  complementary LOW-RANK regime. So R004 to R006 neither prove nor contradict additivity of s. Also a T1 + a T2 is not a sum on
+  disjoint variable spaces (the two blocks share a), so even the form of R006 does not match; the disjoint analogue is
+  a T1 + a' T2, and sigma(a (T1 + T2)) <= sigma(a T1 + a' T2) by the specialization a' -> a.
+- R010 (divided powers) is useless on a T: gamma_2(a T) = 0 since every monomial contains a, so h_gamma = 1, while
+  sigma(a T_C5) = 3 (R022) and sigma(a T_2C5) >= 5 (R025). The killer/graded method is a lower-bound tool exactly where R010 is blind.
+- d(t): 'effective obstruction dimension' appears in R009 with the remark 'Original definition of d(t) required'; OPEN_PROBLEMS
+  asks for d(1); F006 says it was set aside. The repo does NOT contain the definition. Not guessed.
+- Independent recomputations (r305.py, output r305.out):
+  R021 (i) rank of I_6 = 27 in a 28-dim space (quotient dim 1): CONFIRMED. (ii) none of the 10,795 two-dim subspaces N of V has
+  D inside N ^ V, i.e. no 6-dim linear quotient kills D: CONFIRMED. (The tensor-power statement for general k was not checked.)
+  R001: contraction identity with rank E <= 4t: 200 random instances (n = 24, t = 2, coordinate contractions): holds, max rank 8
+  (bound attained). R011: the rank-8 upper-bound identity gamma_2(p1+..+p4) = (p1+p3+p4)(p2+p3+p4) + p3 p4: holds.
+- Recommendation: use the exact tools as the repo's independent auditor on small cases, first R011 (sigma(gamma_2(A)) =
+  floor(rank A / 4)): lower bounds for rank 8 (sigma != 1) and rank 12 (sigma != 2) by exhaustive/SAT means.

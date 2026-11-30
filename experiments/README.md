@@ -27,3 +27,7 @@ Key files for R025: `r254.py`–`r258.py` (dimension 6), `r266.py`–`r272.py`,
 (5 products). Data: killer lists `r242_C5_k3.txt`, `r242_C5_k4.txt`;
 residual instances `r275_list.json`; verification logs `r287_done_*.json`,
 `r298a_done.json`, `r300_done_*.json`.
+
+`a-strength/r305.py` (command `python3 r305.py`, output `r305.out`,
+Python 3.13, no dependencies) recomputes R021 and checks R001 and one R011
+identity; see the audit record.

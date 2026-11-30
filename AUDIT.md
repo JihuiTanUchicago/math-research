@@ -36,3 +36,28 @@ confirmed by a second algorithm, second-order tester compared with an
 independent implementation on 113,209 matrices. This is not an independent
 audit: all code has one author and no external review. Weakest links are
 listed in [the proof](proofs/DIRECT_SUM_2C5.md) §9.
+
+## Recomputations of 2026-11-30 (Claude session, round 305)
+
+Reviewer: Claude session (not the author of R001–R021). Code and output:
+`experiments/a-strength/r305.py`, `r305.out`; command `python3 r305.py`.
+Scope and outcome:
+
+- R021: for \(D=\langle ac,ad,bc,bd,ab+cd\rangle\) in eight variables,
+  \(\operatorname{rank}I_6=27\) of 28 (quotient dimension one): confirmed.
+  None of the 10,795 two-dimensional subspaces \(N\subset V\) satisfies
+  \(D\subseteq N\wedge V\), so no six-dimensional linear quotient kills
+  \(D\): confirmed. Not checked: the tensor-power family for general \(k\),
+  the exterior-pairing equivalence used in the source proof.
+- R001: the identity \(\iota_y\iota_xQ=L+E\) with
+  \(\operatorname{rank}E\le4t\) holds on 200 random instances
+  (\(n=24\), \(t=2\), coordinate contractions; the bound 8 is attained).
+  A numerical check, not a proof review.
+- R011: the upper-bound identity for a rank-8 form holds by direct
+  multiplication. The lower bounds were not checked.
+- R010 applied to \(Q=aT\): \(\gamma_2(aT)=0\), so \(h_\gamma=1\), while
+  R022 and R025 give \(\sigma=3\) and \(\sigma\ge5\). No conflict; the
+  bound is simply not sharp in this regime.
+
+No status was changed. These are recomputations by a second party, not a
+line-by-line audit of the source proofs.
