@@ -1418,3 +1418,25 @@ lambda = 3 values for p = 47..67 are new full decompositions from r373.py (hub-a
 | 67 | 1564 | 1597 | 1929 | 2245 |
 
 **LB34 minus two (lambda = 2), p = 13 on the R050 input, r = 4:** rows {0,1,9,10,11,12} UNSAT (23 s); rows {0,1,2,3,9,10,11,12} UNSAT (26 s); rows {0..5, 9..12} and all rows except 6: UNKNOWN (272 s). So a second saving, if it exists at p = 13, must use the middle rows 6, 7, 8 together with others; no local trick at the second chain end.
+
+## 39. Richer classes at p = 5: the exact encoding does not calibrate (round 385, F022)
+
+`experiments/a-strength/r397.py` = r382 with richer factor classes:
+orbit factors may contain \(x\)-\(x\) monomials (`ORB=xx`); free products
+either \(x\)-\(x\) times pure (`xxpure`), general cross plus \(x\)-\(x\) on
+both sides (`cross`), or cross times pure (`lin`). Calibration target:
+the known 12 at \(p=5\), \(\lambda=2\), shift \((0,1)\), \(k=2\), \(e=2\).
+
+| ORB | FREE | variables | result |
+|---|---|---|---|
+| lin | xxpure (= r382) | 39 440 | SAT in 21 s in round 367; UNKNOWN at a 20 s limit now |
+| xx | cross | 89 950 | UNKNOWN (174 s) |
+| xx | xxpure | 41 860 | UNKNOWN (203 s) |
+
+(Two of the parallel runs were killed without output, probably by memory
+pressure; the rows above are single runs whose output was read.) Since
+the richer encodings cannot even recover 12, they cannot test 11; the
+question whether \(Q_5\) has strength at most 11 in a class outside
+"linear in \(x\) plus pure" stays open. Also: row-restricted exact runs
+on the \(\lambda=3\), \(p=47\) witness do not finish building within 120 s
+(the encoding is too large at that size).

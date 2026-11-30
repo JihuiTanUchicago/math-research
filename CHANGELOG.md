@@ -597,3 +597,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 384 — 2026-11-30
 
 - Verified lambda = 3 decompositions for p = 47, 53, 59, 61, 67 (850, 1065, 1253, 1350, 1597); table of best explicit bounds (section 38). LB34 minus two: local row sets at the second chain end UNSAT at p = 13.
+
+## Round 385 — 2026-11-30
+
+- F022: richer-class exact SAT at p = 5 fails calibration (cannot recover 12); r397.py.

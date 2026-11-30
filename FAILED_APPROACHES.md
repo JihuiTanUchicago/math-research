@@ -56,3 +56,7 @@ Exhaustive at p = 5, 7 (r384.py): an orbit product with two cross-type monomials
 ## F021 — designed three-monomial factors for the shift (1,1) (round 371)
 
 r385.py, p = 7, 11, lambda = 2, 3: designed 3+3 orbit products cover at most one diagonal with at most two junk classes (three diagonals only with >= 3 junk classes). The translation class fixing no group is not better than the x-fixing class in any test. Section 24.
+
+## F022 — exact SAT in richer classes at p = 5 (round 385)
+
+r397.py: allowing x-x monomials in orbit factors and/or general free products makes the encoding unable to recover the known 12 at p = 5 (UNKNOWN after 174 to 203 s), so it cannot test 11. Section 39 of proofs/R034_GENERALIZATION_CLAUDE_01.md.
