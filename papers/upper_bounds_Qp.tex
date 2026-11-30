@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}\newcommand{\Tr}{\operatorname{Tr}}
+\title{Upper bounds for the strength of the code quartics $Q_p$}
+\author{Research notes (Claude session), math-research repository}
+\date{November 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a prime $p$ and $\lambda\in\{2,3\}$ let
+$Q_p^{(\lambda)}=\sum_{a,b\in\F_p}x_ay_bz_{a+b}w_{a+\lambda b}$ in the exterior algebra
+over $\F_2$ on $4p$ generators, and let $\sigma$ denote strength (the least number of
+products of two quadrics summing to the form). Building on the owner's construction
+LB34, $\sigma(Q_p^{(2)})\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+2$, we prove
+$\sigma(Q_p^{(2)})\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1$ for every prime
+$p\ge5$, by removing the isolated end of LB34's chain of correction terms. For
+$\lambda=3$ we give a two-product five-row gadget with an explicit correction count,
+$\sigma(Q_p^{(3)})\le\bigl(2\lfloor p/5\rfloor+(p\bmod5)\bigr)p+4\lfloor p/5\rfloor+1$,
+and, via hub-and-spoke gadgets and tilings, $\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+O(p)$.
+An exact SAT formulation of the correction problem gives the records
+in Table~\ref{tab:rec} and optimality statements within fixed pure parts.
+All statements are computer-checked by full expansion for the primes listed; the
+general statements have hand proofs given here. Status in the repository: pending audit.
+\end{abstract}
+
+\section{Setting}
+Variables $x_a,y_b,z_c,w_d$ ($a,b,c,d\in\F_p$); over $\F_2$ the exterior algebra is
+commutative and squares vanish. Row $a$ of $Q=Q_p^{(\lambda)}$ is $x_aT_a$ with
+$T_a=\sum_by_bz_{a+b}w_{a+\lambda b}$. The translation $g$: $x$ fixed, $y_i\mapsto y_{i+1}$,
+$z_j\mapsto z_{j+1}$, $w_k\mapsto w_{k+\lambda}$ preserves every row; $\Tr=\sum_{j<p}g^j$.
+Let $W=\operatorname{span}(y,z,w)$.
+
+\paragraph{Orbit products.} A base product $AB$ with
+$A=\sum_ax_a\ell_a+P'$, $B=\sum_ax_am_a+P$ ($\ell_a,m_a\in W$, $P,P'\in\Lambda^2W$)
+contributes its $p$ translates. If $\Tr(PP')=0$, the orbit sum has no part of
+$x$-degree $0$; its $x$-linear part is $\sum_ax_a\Tr(\ell_aP+m_aP')$; its
+$x$-degree-two part is $\sum_{a<a'}x_ax_{a'}N_{aa'}$ with
+$N_{aa'}=\Tr(\ell_am_{a'}+\ell_{a'}m_a)$, an invariant pure quadric. For several base
+products these add up.
+
+\paragraph{Corrections.} If the orbit products produce $Q$ plus a residual
+$R=\sum_{a<a'}x_ax_{a'}N_{aa'}$, then $R$ is a sum of $r$ products $\xi_kE_k$
+($\xi_k\in\Lambda^2X$, $E_k\in\Lambda^2W$) where $r$ is the rank of the flattening
+$\Lambda^2X^*\to\Lambda^2W$; grouping equal quadrics gives the upper bound
+$r\le\#\{\text{distinct nonzero }N_{aa'}\}$.
+
+\section{The harmonic code $\lambda=2$}
+\paragraph{LB34 (owner).} With $k=\lfloor p/3\rfloor$, for $r=3j$ ($j<k$) the triple
+products ($b\in\F_p$)
+\begin{align*}
+A^{(r)}_b&=x_ry_b+x_ry_{b+1}+y_bz_{r+1+b}+x_{r+2}w_{r+2b+2},\\
+B^{(r)}_b&=x_ry_b+x_ry_{b-1}+x_rw_{r+2b+2}+x_{r+1}w_{r+2b+1}+y_bz_{r+2+b}+z_{r+1+b}w_{r+2b+2}
+\end{align*}
+cover rows $r,r+1,r+2$; for $p\equiv2$ a two-row version (without $x_{r+2}w_{r+2b+2}$) at
+$r=3k$, for $p\equiv1$ the monomial row $x_{3k}y_b\cdot z_{3k+b}w_{3k+2b}$. With
+$T_c=\sum_by_bw_{2b+c}$, $R_{01}(r)=T_{r+1}+T_{r-1}$, $R_{02}(r)=T_{r+2}+T_{r+4}=R_{01}(r+3)$,
+$R_{12}=\sum_tw_tw_{t+1}$, the corrections are $(x_rx_{r+1})R_{01}(r)$,
+$(x_rx_{r+2})R_{02}(r)$, $(x_{r+1}x_{r+2})R_{12}$; equal quadrics merge into a chain of
+$k+2$ products whose first element $(x_0x_1)R_{01}(0)$ stands alone. Hence
+$\sigma(Q_p^{(2)})\le(k+1)p+k+2$.
+
+\begin{theorem}\label{thm:A}
+For every prime $p\ge5$, $\sigma(Q_p^{(2)})\le(\lfloor p/3\rfloor+1)p+\lfloor p/3\rfloor+1$.
+\end{theorem}
+\begin{proof}
+$p=5$: the owner's $12$. Write each changed product as $(A+\alpha)(B+\beta)$; the change
+is $\alpha B+A\beta+\alpha\beta$.
+
+\emph{Case $p\equiv1\pmod3$.} Take $\alpha=x_0y_b$, $\beta=x_0w_{2b+2}$ in $A^{(0)}_b,B^{(0)}_b$,
+and $\alpha=x_0w_{3k+2b}$, $\beta=x_1y_b$ in the monomial row. In the triple,
+$x_0y_bB^{(0)}_b=x_0x_1y_bw_{2b+1}+x_0y_bz_{b+1}w_{2b+2}$ (all other terms contain $x_0$ or
+$y_b$), $A^{(0)}_bx_0w_{2b+2}=x_0y_bz_{b+1}w_{2b+2}$, $\alpha\beta=0$: change
+$x_0x_1y_bw_{2b+1}$. In the monomial row the change is $x_0x_1y_bw_{3k+2b}$, and
+$3k\equiv-1$. Summing, the orbit products change by $x_0x_1(T_1+T_{-1})=x_0x_1R_{01}(0)$,
+exactly the isolated correction, which is dropped.
+
+\emph{Case $p\equiv2\pmod3$, $p\ge11$.} Changes:
+$A^{(0)}_b\mathrel{+}=x_0y_b+x_0y_{b+1}$, $B^{(0)}_b\mathrel{+}=x_0y_{b-1}+x_0w_{2b+2}$;
+$A^{(3)}_b\mathrel{+}=x_3y_b$, $B^{(3)}_b\mathrel{+}=x_3w_{2b+5}$;
+in the two-row triple at $r_*=p-2$: $A\mathrel{+}=x_0w_{2b}$, $B\mathrel{+}=x_{r_*}y_b$.
+The triple at $3$ changes by $x_3x_4T_4$ as above. For the triple at $0$ put
+$A'=y_bz_{b+1}+x_2w_{2b+2}$, $B'=x_0y_b+x_1w_{2b+1}+y_bz_{b+2}+z_{b+1}w_{2b+2}$; the change
+is $A'\beta+\alpha B'$, whose sum over $b$ is
+$x_0x_1R_{01}(0)+x_0x_2T_4+x_0\sum_by_bz_bw_{2b}$ (the $yyz$ terms telescope, two
+$x_0y_bz_{b+1}w_{2b+2}$ cancel). In the two-row triple $A\beta=0$, $\alpha\beta$ cancels a
+term of $\alpha B$, and the rest sums to $x_0x_{p-2}T_2+x_0x_{p-1}R_{12}+x_0\sum_by_bz_bw_{2b}$.
+The total change is
+$\Delta=x_0x_1R_{01}(0)+(x_0x_2+x_3x_4)T_4+x_0x_{p-2}T_2+x_0x_{p-1}R_{12}$. Adding $\Delta$ to
+LB34's corrections cancels $(x_0x_1)R_{01}(0)$, turns $(x_0x_2+x_3x_4)R_{02}(0)$ into
+$(x_0x_2+x_3x_4)T_2$ (since $R_{02}(0)+T_4=T_2$), which merges with $x_0x_{p-2}T_2$, and
+adds $x_0x_{p-1}$ to the $R_{12}$ correction: $k+1$ corrections in all.
+\end{proof}
+Both constructions were also built directly (no solver) and expanded in full for all
+primes $p\equiv1$ up to $67$ and $p\equiv2$ up to $59$.
+
+\section{Exact correction rank by SAT}
+For fixed pure parts, every row's linear parts may be changed by any element of
+$K=\{(\ell_i,m_i)_i:\sum_i\Tr(\ell_iP_i+m_iP'_i)=0\}$ without changing the $x$-degrees $0$
+and $1$. The condition "rank of the residual $\le r$" is a system of XOR equations
+bilinear in the kernel coordinates and in $(\xi_k,E_k)$; CryptoMiniSat decides it. Results:
+within LB34's pure parts, $12$ is optimal at $p=5$ and $48$ at $p=11$ (UNSAT one below);
+the SAT solutions located the saving of Theorem~\ref{thm:A} (only rows $0,1$, or
+$0,3,p-2$, move) and gave the closed forms above.
+
+\section{The non-harmonic code $\lambda=3$}
+\begin{proposition}[five-row gadget]\label{prop:gadget}
+Let $c=\lambda-1$, $\beta=-(\lambda+1)/\lambda$, $c_1=(\lambda^2-1)/\lambda$, $c_2=(\lambda-1)^2/\lambda$,
+$p\nmid\lambda(\lambda^2-1)$, and $\gamma\notin\{0,\lambda-1,\lambda,\lambda+1\}$. With
+$A_1=x_0z_0+x_cy_\beta+y_0z_\gamma$, $B_1=x_\gamma w_\gamma+y_0w_0$,
+$A_2=x_cy_0+x_{\lambda+1}z_{c_1}+z_cw_0$,
+$B_2=x_\lambda y_{-1}+x_{\lambda+1}z_{c_2}+y_\beta w_0+z_cw_c$, the orbit sum of
+$A_1B_1+A_2B_2$ equals $\sum_{a\in R}x_aT_a$ plus terms of $x$-degree two,
+$R=\{0,\gamma,\lambda-1,\lambda,\lambda+1\}$.
+\end{proposition}
+\begin{proof}
+The pure parts multiply to $0$. Of the nine products of an $x$-term with a pure term,
+$x_0z_0\cdot y_0w_0$, $y_0z_\gamma\cdot x_\gamma w_\gamma$, $x_cy_0\cdot z_cw_c$,
+$z_cw_0\cdot x_\lambda y_{-1}$, $x_{\lambda+1}z_{c_1}\cdot y_\beta w_0$ are monomials of
+rows $0,\gamma,c,\lambda,\lambda+1$; $x_cy_\beta\cdot y_0w_0$ and $x_cy_0\cdot y_\beta w_0$
+cancel; $x_{\lambda+1}z_{c_1}z_cw_c$ and $x_{\lambda+1}z_{c_2}z_cw_0$ are $g^{c/\lambda}$-translates
+of each other and cancel in the trace.
+\end{proof}
+\begin{theorem}\label{thm:B}
+For every prime $p\ge7$,
+$\sigma(Q_p^{(3)})\le\bigl(2\lfloor p/5\rfloor+(p\bmod5)\bigr)p+4\lfloor p/5\rfloor+1$.
+\end{theorem}
+\begin{proof}
+Take $\lambda=3$, $\gamma=1$ (rows $0,\dots,4$) and the translates of the gadget by
+$a\mapsto a+5t$ ($x_a\mapsto x_{a+5t}$, $z,w$ indices $+5t$), $t<\lfloor p/5\rfloor$;
+remaining rows are monomial. In one gadget the $x$-linear parts are $x_0z_0,x_2y_\beta$
+($A_1$), $x_1w_1$ ($B_1$), $x_2y_0,x_4z_{c_1}$ ($A_2$), $x_3y_{-1},x_4z_{c_2}$ ($B_2$), so the
+residual has exactly the blocks $(0,1),(1,2),(2,3),(2,4),(3,4)$, and
+$N_{23}=\Tr(y_0y_{-1})$ does not involve $z,w$; it is the same for every translate. So at
+most $4\lfloor p/5\rfloor+1$ distinct quadrics occur.
+\end{proof}
+Computed totals (grouping equal quadrics, full expansion checked): $p=7$: 32, $11$: 63,
+$13$: 100, $17$: 149, $23$: 268, $43$: 850 (old count with $(9p-3)/2$ corrections: e.g.\
+$43$: 1009).
+
+\paragraph{Hub and spokes; tilings.} One hub ($A=x_0z_0+y_0z_\gamma+\dots$,
+$B=x_\gamma w_\gamma+y_0w_0$) and $m$ spokes, each covering a triple
+$v\{\lambda,1-\lambda,-\lambda\}$ or $t\{\lambda-1,\lambda,\lambda+1\}$, cover $2+3m$ rows with
+$1+m$ products per orbit. If these $2+3m$ integers are distinct modulo $N=2+3m$ (a tile),
+translated copies give $\sigma\le\frac{1+m}{2+3m}p^2+O(p)$; for $\lambda=3$ a tile with
+$N=68$ exists, so $\sigma(Q_p^{(3)})\le\frac{23}{68}p^2+O(p)$.
+
+\begin{table}[h]\centering
+\begin{tabular}{rcc}\toprule
+$p$ & $\lambda=2$ & $\lambda=3$\\\midrule
+5 & 12 (owner) & --\\
+7 & 24 & 24\\ 11 & 48 & 56\\ 13 & 70 & 76\\ 17 & 108 & 120\\ 19 & 140 & 151\\
+23 & 192 & 228\\ 29 & 300 & 347\\ 31 & 352 & 369\\ 37 & 494 & 519\\ 41 & 588 & 658\\
+43 & 660 & 691\\\bottomrule\end{tabular}
+\caption{Best explicit upper bounds for $\sigma(Q_p^{(\lambda)})$ (each verified by full
+expansion; witness files in experiments/a-strength). Previous general bound
+$(p^2+1)/2$ for $\lambda=3$.}\label{tab:rec}
+\end{table}
+
+\section{Limits of the method}
+\begin{conjecture}[three rows]
+For the translation $g$, $k$ orbit products cover at most $3k$ rows.
+\end{conjecture}
+Proved: the number of rows is at most the number of cross pure monomials. Evidence:
+exhaustive searches at $p=5,7,11$. If true, every construction of this type needs
+$p^2/3+O(p)$ products, so Theorem~\ref{thm:A} is optimal up to the linear term within
+the class. Lower bounds for the related invariant problem are of order $p^{1.44}$ to
+$p^{1.47}$ (separate notes).
+\end{document}

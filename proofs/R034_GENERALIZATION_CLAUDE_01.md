@@ -1308,3 +1308,33 @@ Checked by direct construction with exactly these corrections (no rank
 factorization): full expansion equals \(Q_p\) for
 \(p=11,17,23,29,41,47,53,59\) (`r394.py explicit2`,
 `r394_explicit2.txt`).
+
+## 35. Explicit corrections for the five-row gadget (lambda = 3) (round 382, R051)
+
+**Theorem (R051).** For every prime \(p\ge7\),
+\[
+\sigma\bigl(Q_p^{(3)}\bigr)\le\bigl(2\lfloor p/5\rfloor+(p\bmod5)\bigr)p+4\lfloor p/5\rfloor+1 .
+\]
+*Proof.* Translates by \(5t\) of the gadget of section 10 (\(\lambda=3\),
+\(\gamma=1\), rows \(0..4\)), remaining rows monomial. In one gadget the
+\(x\)-linear terms are \(x_0z_0,x_2y_\beta\) (in \(A_1\)), \(x_1w_1\) (\(B_1\)),
+\(x_2y_0,x_4z_{c_1}\) (\(A_2\)), \(x_3y_{-1},x_4z_{c_2}\) (\(B_2\)); so its
+residual has exactly the blocks \((0,1)\): \(\operatorname{Tr}(z_0w_1)\),
+\((1,2)\): \(\operatorname{Tr}(y_\beta w_1)\), \((2,3)\): \(\operatorname{Tr}(y_0y_{-1})\),
+\((2,4)\): \(\operatorname{Tr}(y_0z_{c_2})\), \((3,4)\): \(\operatorname{Tr}(z_{c_1}y_{-1})\).
+The translation does not move \(y\), so the \((2,3)\) quadric is the same
+for all copies; grouping equal quadrics gives at most
+\(4\lfloor p/5\rfloor+1\) corrections. \(\square\)
+
+This replaces the count \((9p-3)/2\) of R040 by \(4\lfloor p/5\rfloor+1\)
+(e.g. \(p=43\): 850 instead of 1009). Check with the grouped corrections
+and full expansion for all primes \(7\le p\le47\)
+(`experiments/a-strength/r395.py`, `r395_results.txt`; sometimes further
+coincidences give fewer, e.g. 63 at \(p=11\)).
+
+## 36. Manuscript
+
+`papers/upper_bounds_Qp.tex` (and `.pdf`, 3 pages): setting, LB34 (owner),
+Theorem A = R050 with both proofs, the exact SAT method, the five-row
+gadget, Theorem B = R051, hub-and-spokes and tilings, record table, the
+three-rows conjecture.

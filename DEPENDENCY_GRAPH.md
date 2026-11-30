@@ -207,3 +207,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R049 (round 379): finite verified identities for each listed p; extends R045, R047, R048; LB34 (owner) supplies the pure parts.
 
 - R050 (round 380): LB34 (owner) -> R050 (p = 1 mod 3 proved; p = 2 mod 3 verified up to 59).
+
+- R051 (round 382): R040 (gadget) -> R051 (explicit corrections). Manuscript papers/upper_bounds_Qp.tex collects R040, R041, R044, R050, R051.

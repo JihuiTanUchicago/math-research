@@ -581,3 +581,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 381 — 2026-11-30
 
 - R050 completed: LB34 minus one proved for p = 2 mod 3 (hand proof, explicit corrections); hence for all primes p >= 5. LB34 minus two: restricted searches UNSAT, unrestricted UNKNOWN.
+
+## Round 382 — 2026-11-30
+
+- R051: explicit corrections for the lambda = 3 five-row gadget (4 floor(p/5) + 1 instead of (9p-3)/2). New manuscript papers/upper_bounds_Qp.tex/pdf (Theorem A = R050 with proofs, Theorem B = R051, records).

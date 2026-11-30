@@ -1,0 +1,12 @@
+p 7 grouped corrections 4 (<= 4T+1 = 5 ) total 32 explicit bound 33 full expansion equals Q_p: True
+p 11 grouped corrections 8 (<= 4T+1 = 9 ) total 63 explicit bound 64 full expansion equals Q_p: True
+p 13 grouped corrections 9 (<= 4T+1 = 9 ) total 100 explicit bound 100 full expansion equals Q_p: True
+p 17 grouped corrections 13 (<= 4T+1 = 13 ) total 149 explicit bound 149 full expansion equals Q_p: True
+p 19 grouped corrections 13 (<= 4T+1 = 13 ) total 203 explicit bound 203 full expansion equals Q_p: True
+p 23 grouped corrections 15 (<= 4T+1 = 17 ) total 268 explicit bound 270 full expansion equals Q_p: True
+p 29 grouped corrections 21 (<= 4T+1 = 21 ) total 427 explicit bound 427 full expansion equals Q_p: True
+p 31 grouped corrections 25 (<= 4T+1 = 25 ) total 428 explicit bound 428 full expansion equals Q_p: True
+p 37 grouped corrections 24 (<= 4T+1 = 29 ) total 616 explicit bound 621 full expansion equals Q_p: True
+p 41 grouped corrections 30 (<= 4T+1 = 33 ) total 727 explicit bound 730 full expansion equals Q_p: True
+p 43 grouped corrections 33 (<= 4T+1 = 33 ) total 850 explicit bound 850 full expansion equals Q_p: True
+p 47 grouped corrections 37 (<= 4T+1 = 37 ) total 977 explicit bound 977 full expansion equals Q_p: True
