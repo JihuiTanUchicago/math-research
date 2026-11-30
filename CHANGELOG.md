@@ -589,3 +589,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 383 — 2026-11-30
 
 - R052: explicit correction count for hub-and-spoke tiles; sigma(Q_p^(3)) <= (23/68) p^2 + 320 p + 39 for p > 228. LB34 minus two at p = 7: no result this round. r396.py.
+
+## Direct p7 search: affine parity words
+
+[Computational checkpoint](experiments/exterior-lb/r034_generalization/decision_p7/README.md). The lambda-three action has 42 coordinate maps and 6,394,144 complete parity-word orbits. The relabelled LB39 control passed independent expansion and rank verification. All-threes unrestricted leaves at rho 8 through 14 and rho-ten and rho-eleven zero prefixes timed out. No certified global exclusion or nonharmonic witness. Verified disjoint frontier coverage at each rank, with 26 pending leaves. Continue via resume.py.

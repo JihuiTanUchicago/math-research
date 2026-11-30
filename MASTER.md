@@ -198,3 +198,7 @@ LB47 excludes all common-divisor candidates. At rho=8 only the pure pencil <ab, 
 ## Direct p7 two-row decision checkpoint
 
 [Solver, coverage justification and outputs](experiments/exterior-lb/r034_generalization/decision_p7/README.md). Both unrestricted exact-rank encodings returned UNKNOWN for lambda=3 at rho=8 through 14. LB39's lambda=2 certificate recovered and independently multiplied back at rho=14. Recovered the previously unpublished workspace frontier, added translation-canonical pairing words and processed an unrestricted rho=9 leaf. Continue from frontier.json; no new branch theorem or exact nonharmonic decision.
+
+## Direct p7 search: affine parity words
+
+[Computational checkpoint](experiments/exterior-lb/r034_generalization/decision_p7/README.md). The lambda-three action has 42 coordinate maps and 6,394,144 complete parity-word orbits. The relabelled LB39 control passed independent expansion and rank verification. All-threes unrestricted leaves at rho 8 through 14 and rho-ten and rho-eleven zero prefixes timed out. No certified global exclusion or nonharmonic witness. Verified disjoint frontier coverage at each rank, with 26 pending leaves. Continue via resume.py.

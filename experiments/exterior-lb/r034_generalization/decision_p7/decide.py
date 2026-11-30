@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -83,6 +83,13 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
     h = pow(lam, -1, p)
     pure_indices = [j for j, pair in enumerate(pairs) if pair[0] >= 2]
     active = []
+    if first and template:
+        from first_digit import canonical_support
+        products = []
+        for i in range(p):
+            y,w,z=2+i,16+(lam*i)%7,9+(i+1-h)%7
+            products.append([[(y,w),(0,z),(1,2+(i-h)%7)],[(w,z),(0,9+i),(1,y)]])
+        fitted = canonical_support(lam,products)
     for i in range(p):
         y = 2+i
         w = 2+2*p+(lam*i)%p
@@ -95,7 +102,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                 allowed = not local or (v in endpoints | {0,1} and t in endpoints | {0,1})
                 if template:
                     slots = [(y,w),(0,z),(1,2+(i-h)%p)] if side=="a" else [(w,z),(0,2+p+i),(1,y)]
-                    allowed = (v,t) in {tuple(sorted(slot)) for slot in slots}
+                    allowed = (v,t) in (fitted[i][int(side=="b")] if first else {tuple(sorted(slot)) for slot in slots})
                 if not allowed or (killed and v>=2):
                     lines.append(f"(assert (not {row[j]}))")
             if not killed:
@@ -189,6 +196,31 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
         for shift in range(1,p):
             lines.append(f"(assert (bvule {word(0)} {word(shift)}))")
         print("cyclic canonical parity word", flush=True)
+    if first:
+        from first_digit import actions, relabel_digit
+        perms={perm for perm,_ in actions(lam)}
+        minima=[min(relabel_digit(d,perm) for perm in perms) for d in range(4)]
+        for j in range(2*p):
+            digit=f"(concat digit{j}_1 digit{j}_0)"
+            for d,minimum in enumerate(minima):
+                lines.append(f"(assert (=> (= {digit} #b{d:02b}) (bvule (concat digit0_1 digit0_0) #b{minimum:02b})))")
+        print("affine group minimum first digit",minima,flush=True)
+    if full_word:
+        from first_digit import word_actions
+        digits=[f"(concat digit{j}_1 digit{j}_0)" for j in range(14)]
+        base="(concat "+" ".join(digits)+")"
+        for source,rename in word_actions(lam):
+            if rename==list(range(4)):
+                image=[digits[j] for j in source]
+            else:
+                image=[]
+                for j in source:
+                    expr=f"#b{rename[3]:02b}"
+                    for d in (2,1,0):
+                        expr=f"(ite (= {digits[j]} #b{d:02b}) #b{rename[d]:02b} {expr})"
+                    image.append(expr)
+            lines.append(f"(assert (bvule {base} (concat {' '.join(image)})))")
+        print("full affine parity-word normalization",flush=True)
     print(f"p={p} lambda={lam} n={n} products={p} booleans={2*p*len(pairs)} "
           f"equations={len(quads)} timeout_ms={timeout_ms}", flush=True)
     start = monotonic()
@@ -233,7 +265,15 @@ if __name__ == "__main__":
     parser.add_argument("--matching", help="second triple indices in first-triple order")
     parser.add_argument("--cube", default="", help="base-four digits for first two pairing parities of sorted target quartets")
     parser.add_argument("--cyclic", action="store_true")
+    parser.add_argument("--first",action="store_true")
+    parser.add_argument("--full-word", action="store_true")
     args = parser.parse_args()
+    if args.full_word:
+        args.first=True
+    if args.first:
+        args.cyclic = True
+        if args.orbit or args.centers or args.local or args.matching:
+            parser.error("use first with unrestricted factors or the calibrated template")
     if args.cyclic and args.matching:
         parser.error("fixed matchings need not be translation stable")
     if len(args.cube)>14 or any(c not in '0123' for c in args.cube):
@@ -243,5 +283,5 @@ if __name__ == "__main__":
         parser.error("gauge requires unrestricted factor coordinates")
     if args.orbit and args.rho != 14:
         parser.error("orbit-labelled factors are only searched at rho=14")
-    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic)
+    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word)
 
