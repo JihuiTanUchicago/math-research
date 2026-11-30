@@ -166,3 +166,7 @@ Freeze ordinary Q3 decision: 3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠�
 ## R034 step 3: candidate promotion and exact row-increment result
 
 [LB38–LB39](proofs/R034_GENERALIZATION_04.md): λ=3 is co-primary with λ=2 by owner directive. Nonharmonic wide monomial-vs-four-monomial trace-zero class (all cross orientations) covers at most two rows at p11,13. Both multi-monomial factors only sampled; best proved nonharmonic upper remains (p²+1)/2. Harmonic two distinct rows have exact ordinary strength p for all odd primes: zero first row increment, explicit p-product identity. p5 k3 remains [5,7]; p7 k3 [7,10]. k4 upper improves to 2p. No uniform superlinear lower bound; Q3 decision remains frozen. Concurrent R037 preserved.
+
+## R034 two-row compatibility
+
+[LB40–LB41](proofs/R034_TWO_ROW_COMPATIBILITY_02.md): equality cases have every pure projection dimension p through 2p. Complete zero-pure-lift subclass parametrization by block lines and a linear equation; local monomial-pair compatibility iff harmonic, without translation equivariance. The first nonharmonic lambda=3 prime is p=7 (not p=11); p=5 has exact strength 5 by relabeling. Unrestricted p7 interval [7,8] remains. No other branch reopened. [VP/VNP transfer check](proofs/VP_VNP_TRANSFER_NOTE.md): characteristic two included for HC, not permanent; single-spectral-point uniform balanced-pair pricing has linear ceiling. Conditional VP/VNP separation alone gives no Q_p bound.
