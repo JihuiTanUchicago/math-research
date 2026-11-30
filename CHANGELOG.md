@@ -565,3 +565,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 378 — 2026-11-30
 
 - R048: sigma(Q_17) <= 108 (lambda 2), sigma(Q_13) <= 76 (lambda 3). Row-restricted SAT locates the saving: rows {0,1} at p = 7, 13; rows {0,3,9} at p = 11.
+
+## Direct p7 two-row decision checkpoint
+
+[Solver, coverage justification and outputs](experiments/exterior-lb/r034_generalization/decision_p7/README.md). Both unrestricted exact-rank encodings returned UNKNOWN for lambda=3 at rho=8 through 14. LB39's lambda=2 certificate recovered and independently multiplied back at rho=14. Recovered the previously unpublished workspace frontier, added translation-canonical pairing words and processed an unrestricted rho=9 leaf. Continue from frontier.json; no new branch theorem or exact nonharmonic decision.

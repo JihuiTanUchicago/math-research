@@ -1,0 +1,4 @@
+cal-2-local.log: products=7, target_terms=14, rho=14
+cal-2-template.log: products=7, target_terms=14, rho=14
+orbit2.log: products=7, target_terms=14, rho=14
+centers2.log: products=7, target_terms=14, rho=14

@@ -1,0 +1,247 @@
+"""Verify the shear family and run the unrestricted two-row Boolean model."""
+import ctypes as C
+from ctypes.util import find_library
+from itertools import combinations, product
+from time import monotonic
+
+
+def wedge(a, b):
+    out = set()
+    for i, j in product(a, b):
+        if not i & j:
+            out.symmetric_difference_update({i | j})
+    return out
+
+
+def code_target(p, lam):
+    return {
+        (a, 2 + b, 2 + p + (a+b) % p, 2 + 2*p + (a+lam*b) % p)
+        for a in range(2) for b in range(p)
+    }
+
+
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False):
+    n = 2 + 3*p
+    pairs = list(combinations(range(n), 2))
+    pair_index = {pair: index for index, pair in enumerate(pairs)}
+    target = code_target(p, lam)
+    solver = C.CDLL(find_library("z3"))
+    for name, args, result in [
+        ("Z3_mk_config", [], C.c_void_p),
+        ("Z3_mk_context", [C.c_void_p], C.c_void_p),
+        ("Z3_del_config", [C.c_void_p], None),
+        ("Z3_del_context", [C.c_void_p], None),
+        ("Z3_eval_smtlib2_string", [C.c_void_p, C.c_char_p], C.c_char_p),
+        ("Z3_get_full_version", [], C.c_char_p),
+    ]:
+        function = getattr(solver, name)
+        function.argtypes = args
+        function.restype = result
+    print("Z3", solver.Z3_get_full_version().decode(), flush=True)
+    config = solver.Z3_mk_config()
+    context = solver.Z3_mk_context(config)
+    solver.Z3_del_config(config)
+    names = {s: [[f"{s}{i}_{j}" for j in range(len(pairs))]
+                 for i in range(p)] for s in "ab"}
+    lines = [f"(set-option :timeout {timeout_ms})"]
+    lines += [f"(declare-const {v} Bool)" for table in names.values()
+              for row in table for v in row]
+    if orbit:
+        # Translation by i fixes row symbols and acts on (y,z,w) with
+        # increments (i,i,lam*i). Unrestricted seeds, restricted orbit.
+        def shift(v, i):
+            if v < 2:
+                return v
+            group, position = divmod(v-2,p)
+            step = lam if group == 2 else 1
+            return 2 + group*p + (position+step*i)%p
+        for i in range(1,p):
+            for j,(v,t) in enumerate(pairs):
+                index = pair_index[tuple(sorted((shift(v,i),shift(t,i))))]
+                for side in "ab":
+                    lines.append(f"(assert (= {names[side][i][index]} {names[side][0][j]}))")
+    if matching is not None:
+        assert sorted(matching) == list(range(p)) and len(matching)==p
+    if centers or matching is not None:
+        # Any one of three intersecting second triples per first triple.
+        # All coefficients and all center choices remain free.
+        for i in range(p):
+            first = {2+i,2+p+i,2+2*p+(lam*i)%p}
+            choices = []
+            for offset in (0,1,pow(lam,-1,p)):
+                b = (i-offset)%p
+                if matching is not None and matching[i] != b:
+                    continue
+                vertices = first | {0,1,2+b,2+p+(1+b)%p,2+2*p+(1+lam*b)%p}
+                outside = [f"(not {names[side][i][j]})" for side in "ab"
+                           for j,(v,t) in enumerate(pairs) if v not in vertices or t not in vertices]
+                choices.append("(and " + " ".join(outside) + ")")
+            assert choices
+            lines.append("(assert (or " + " ".join(choices) + "))")
+    # The same sparse search order is used for both target parameters.
+    # Mixed coefficients on either row variable can use any local endpoint.
+    h = pow(lam, -1, p)
+    pure_indices = [j for j, pair in enumerate(pairs) if pair[0] >= 2]
+    active = []
+    for i in range(p):
+        y = 2+i
+        w = 2+2*p+(lam*i)%p
+        z = 2+p+(i+1-h)%p
+        endpoints = {y,w,z,2+(i-h)%p,2+p+i}
+        for side in "ab":
+            row = names[side][i]
+            killed = side == "a" and i < 2*p-rho
+            for j,(v,t) in enumerate(pairs):
+                allowed = not local or (v in endpoints | {0,1} and t in endpoints | {0,1})
+                if template:
+                    slots = [(y,w),(0,z),(1,2+(i-h)%p)] if side=="a" else [(w,z),(0,2+p+i),(1,y)]
+                    allowed = (v,t) in {tuple(sorted(slot)) for slot in slots}
+                if not allowed or (killed and v>=2):
+                    lines.append(f"(assert (not {row[j]}))")
+            if not killed:
+                active.append(row)
+    if rho == p+1:
+        # LB47: normalize the last projected pair using a symplectic
+        # change of basis on that pair (GL(2,2)=Sp(2,2)).
+        for v in range(2,n):
+            for letter in "uvcd":
+                lines.append(f"(declare-const {letter}_{v} Bool)")
+        for j in pure_indices:
+            v,t = pairs[j]
+            def minor(a,b):
+                return f"(xor (and {a}_{v} {b}_{t}) (and {a}_{t} {b}_{v}))"
+            lines.append(f"(assert (= {names['a'][-1][j]} {minor('u','v')}))")
+            lines.append(f"(assert (= {names['b'][-1][j]} (xor {minor('u','c')} {minor('v','d')})))")
+    # Independent remaining rows enforce exact pure rank.
+    width = len(pure_indices)
+    sort = f"(_ BitVec {width})"
+    zero = f"(_ bv0 {width})"
+    def bitrow(label, row):
+        bits = " ".join(f"(ite {row[j]} #b1 #b0)" for j in pure_indices)
+        lines.extend([f"(declare-const {label} {sort})", f"(assert (= {label} (concat {bits})))"])
+    if gauge:
+        k = 2*p-rho
+        # Put the radical partners in reduced echelon form by GL(k).
+        for i in range(k):
+            bitrow(f"rad{i}", names["b"][i])
+            lines.append(f"(define-fun rp{i} () {sort} (bvand rad{i} (bvneg rad{i})))")
+            if i:
+                lines.append(f"(assert (bvult rp{i-1} rp{i}))")
+        for i in range(k):
+            for j in range(k):
+                if j != i:
+                    lines.append(f"(assert (= (bvand rad{i} rp{j}) {zero}))")
+        # On the independent symplectic remainder choose the first nonzero
+        # column, then the first column pairing to one with it. Both become
+        # unit vectors. Repeat on their symplectic complement.
+        if rho > p+1:
+            for i in range(k,p):
+                for side in "ab":
+                    label = f"g{side}{i}"
+                    bitrow(label, names[side][i])
+                    lines.append(f"(define-fun low{label} () {sort} (bvand {label} (bvneg {label})))")
+                    lines.append(f"(assert (distinct {label} {zero}))")
+                lines += [f"(assert (bvult lowga{i} lowgb{i}))",
+                          f"(assert (= (bvand ga{i} lowgb{i}) {zero}))"]
+            for i in range(k,p):
+                for j in range(i+1,p):
+                    for side in "ab":
+                        lines += [f"(assert (bvult lowga{i} lowg{side}{j}))",
+                                  f"(assert (= (bvand g{side}{j} lowgb{i}) {zero}))"]
+    for i,row in enumerate(active if not (gauge and rho == 2*p) else []):
+        bits = " ".join(f"(ite {row[j]} #b1 #b0)" for j in pure_indices)
+        expr = f"(concat {bits})"
+        for k in range(i+1):
+            name = f"r{i}_{k}"
+            lines += [f"(declare-const {name} {sort})",f"(assert (= {name} {expr}))"]
+            if k<i:
+                expr = f"(ite (= (bvand {name} pivot{k}) {zero}) {name} (bvxor {name} r{k}_{k}))"
+        lines += [f"(assert (distinct {name} {zero}))", f"(declare-const pivot{i} {sort})",
+                  f"(assert (= pivot{i} (bvand {name} (bvneg {name}))))"]
+    print(f"rho={rho} local={local} template={template} orbit={orbit} centers={centers} gauge={gauge} matching={matching} cube={cube}", flush=True)
+    quads = list(combinations(range(n), 4))
+    target_order = {q:i for i,q in enumerate(sorted(target))}
+    for quad in quads:
+        j, k, l, m = quad
+        partitions = [((j, k), (l, m)), ((j, l), (k, m)), ((j, m), (k, l))]
+        terms = []
+        for i in range(p):
+            for left, right in partitions:
+                s, t = pair_index[left], pair_index[right]
+                a, b = names["a"][i], names["b"][i]
+                terms.extend((f"(and {a[s]} {b[t]})", f"(and {a[t]} {b[s]})"))
+        pos = target_order.get(quad)
+        if pos is not None and (cyclic or pos < len(cube)):
+            for pairing in range(2):
+                subset = [term for index,term in enumerate(terms) if (index%6)//2 == pairing]
+                group = "(xor " + " ".join(subset) + ")"
+                if cyclic:
+                    lines.append(f"(define-fun digit{pos}_{pairing} () (_ BitVec 1) (ite {group} #b1 #b0))")
+                if pos < len(cube):
+                    lines.append(f"(assert {group if cube[pos] & (1<<pairing) else '(not ' + group + ')'})")
+        parity = "(xor " + " ".join(terms) + ")"
+        lines.append(f"(assert {parity if quad in target else '(not ' + parity + ')'})")
+    if cyclic:
+        def word(shift):
+            order = [r*p+(i+shift)%p for r in range(2) for i in range(p)]
+            bits = [f"digit{j}_{k}" for j in order for k in (1,0)]
+            return "(concat " + " ".join(bits) + ")"
+        for shift in range(1,p):
+            lines.append(f"(assert (bvule {word(0)} {word(shift)}))")
+        print("cyclic canonical parity word", flush=True)
+    print(f"p={p} lambda={lam} n={n} products={p} booleans={2*p*len(pairs)} "
+          f"equations={len(quads)} timeout_ms={timeout_ms}", flush=True)
+    start = monotonic()
+    try:
+        scenario = "\n".join(lines + ["(check-sat)", "(get-info :reason-unknown)"])
+        result = solver.Z3_eval_smtlib2_string(context, scenario.encode()).decode()
+        print(result.strip(), flush=True)
+        print(f"elapsed_seconds={monotonic() - start:.2f}", flush=True)
+        if result.splitlines()[0] == "sat":
+            import re
+            all_names = [v for table in names.values() for row in table for v in row]
+            model = solver.Z3_eval_smtlib2_string(
+                context, ("(get-value (" + " ".join(all_names) + "))").encode()
+            ).decode()
+            values = dict(re.findall(r"\((\w+) (true|false)\)", model))
+            assert set(values) == set(all_names)
+            factors = [
+                [{(1 << j) | (1 << k) for name, (j, k) in zip(names[s][i], pairs)
+                  if values[name] == "true"} for s in "ab"]
+                for i in range(p)
+            ]
+            observed = set()
+            for a, b in factors:
+                observed ^= wedge(a, b)
+            assert observed == {sum(1 << i for i in quad) for quad in target}
+            print("Verified SAT witness:", [(sorted(a), sorted(b)) for a, b in factors])
+    finally:
+        solver.Z3_del_context(context)
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("lam", type=int, choices=[2,3])
+    parser.add_argument("rho", type=int, choices=range(8,15))
+    parser.add_argument("--local", action="store_true")
+    parser.add_argument("--seconds", type=int, default=120)
+    parser.add_argument("--template", action="store_true")
+    parser.add_argument("--orbit", action="store_true")
+    parser.add_argument("--centers", action="store_true")
+    parser.add_argument("--gauge", action="store_true")
+    parser.add_argument("--matching", help="second triple indices in first-triple order")
+    parser.add_argument("--cube", default="", help="base-four digits for first two pairing parities of sorted target quartets")
+    parser.add_argument("--cyclic", action="store_true")
+    args = parser.parse_args()
+    if args.cyclic and args.matching:
+        parser.error("fixed matchings need not be translation stable")
+    if len(args.cube)>14 or any(c not in '0123' for c in args.cube):
+        parser.error("invalid parity prefix")
+    matching = tuple(map(int,args.matching.split(","))) if args.matching else None
+    if args.gauge and any((args.local,args.template,args.centers,args.orbit,matching)):
+        parser.error("gauge requires unrestricted factor coordinates")
+    if args.orbit and args.rho != 14:
+        parser.error("orbit-labelled factors are only searched at rho=14")
+    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic)
+

@@ -194,3 +194,7 @@ LB46 forces the common divisor of a divisible pure pencil to be one coordinate a
 ## Rank-two pencil checkpoint
 
 LB47 excludes all common-divisor candidates. At rho=8 only the pure pencil <ab, ac+bd> on four independent directions remains. Unrestricted p7 strength remains 7 or 8. [Proof](proofs/R034_RANK_TWO_PENCIL_EXCLUSION.md)
+
+## Direct p7 two-row decision checkpoint
+
+[Solver, coverage justification and outputs](experiments/exterior-lb/r034_generalization/decision_p7/README.md). Both unrestricted exact-rank encodings returned UNKNOWN for lambda=3 at rho=8 through 14. LB39's lambda=2 certificate recovered and independently multiplied back at rho=14. Recovered the previously unpublished workspace frontier, added translation-canonical pairing words and processed an unrestricted rho=9 leaf. Continue from frontier.json; no new branch theorem or exact nonharmonic decision.

@@ -1,0 +1,6 @@
+Z3 4.13.3.0
+rho=8 local=False template=False orbit=False centers=False gauge=True matching=None cube=(1,)
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=55000
+unknown
+(:reason-unknown "timeout")
+elapsed_seconds=58.74

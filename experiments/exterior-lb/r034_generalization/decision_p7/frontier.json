@@ -1,0 +1,194 @@
+{
+  "pending": [
+    {
+      "rho": 9,
+      "prefix": "1"
+    },
+    {
+      "rho": 9,
+      "prefix": "2"
+    },
+    {
+      "rho": 9,
+      "prefix": "3"
+    },
+    {
+      "rho": 10,
+      "prefix": "0"
+    },
+    {
+      "rho": 10,
+      "prefix": "1"
+    },
+    {
+      "rho": 10,
+      "prefix": "2"
+    },
+    {
+      "rho": 10,
+      "prefix": "3"
+    },
+    {
+      "rho": 11,
+      "prefix": "0"
+    },
+    {
+      "rho": 11,
+      "prefix": "1"
+    },
+    {
+      "rho": 11,
+      "prefix": "2"
+    },
+    {
+      "rho": 11,
+      "prefix": "3"
+    },
+    {
+      "rho": 12,
+      "prefix": "0"
+    },
+    {
+      "rho": 12,
+      "prefix": "1"
+    },
+    {
+      "rho": 12,
+      "prefix": "2"
+    },
+    {
+      "rho": 12,
+      "prefix": "3"
+    },
+    {
+      "rho": 13,
+      "prefix": "0"
+    },
+    {
+      "rho": 13,
+      "prefix": "1"
+    },
+    {
+      "rho": 13,
+      "prefix": "2"
+    },
+    {
+      "rho": 13,
+      "prefix": "3"
+    },
+    {
+      "rho": 14,
+      "prefix": "0"
+    },
+    {
+      "rho": 14,
+      "prefix": "1"
+    },
+    {
+      "rho": 14,
+      "prefix": "2"
+    },
+    {
+      "rho": 14,
+      "prefix": "3"
+    },
+    {
+      "rho": 8,
+      "prefix": "00"
+    },
+    {
+      "rho": 8,
+      "prefix": "01"
+    },
+    {
+      "rho": 8,
+      "prefix": "02"
+    },
+    {
+      "rho": 8,
+      "prefix": "03"
+    },
+    {
+      "rho": 8,
+      "prefix": "11"
+    },
+    {
+      "rho": 8,
+      "prefix": "12"
+    },
+    {
+      "rho": 8,
+      "prefix": "13"
+    },
+    {
+      "rho": 8,
+      "prefix": "22"
+    },
+    {
+      "rho": 8,
+      "prefix": "23"
+    },
+    {
+      "rho": 8,
+      "prefix": "33"
+    },
+    {
+      "rho": 9,
+      "prefix": "00"
+    },
+    {
+      "rho": 9,
+      "prefix": "01"
+    },
+    {
+      "rho": 9,
+      "prefix": "02"
+    },
+    {
+      "rho": 9,
+      "prefix": "03"
+    }
+  ],
+  "runs": [
+    {
+      "rho": 9,
+      "prefix": "0",
+      "result": "unknown",
+      "seconds": 35,
+      "log": "leaf-9-0-35.log"
+    }
+  ],
+  "unsat_to_certify": [],
+  "symmetry_skips": [
+    {
+      "rho": 8,
+      "prefix": "10",
+      "shift": 1
+    },
+    {
+      "rho": 8,
+      "prefix": "20",
+      "shift": 1
+    },
+    {
+      "rho": 8,
+      "prefix": "21",
+      "shift": 1
+    },
+    {
+      "rho": 8,
+      "prefix": "30",
+      "shift": 1
+    },
+    {
+      "rho": 8,
+      "prefix": "31",
+      "shift": 1
+    },
+    {
+      "rho": 8,
+      "prefix": "32",
+      "shift": 1
+    }
+  ]
+}

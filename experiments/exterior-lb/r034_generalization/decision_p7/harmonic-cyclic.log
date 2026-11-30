@@ -1,0 +1,8 @@
+Z3 4.13.3.0
+rho=14 local=False template=True orbit=False centers=False gauge=False matching=None cube=()
+cyclic canonical parity word
+p=7 lambda=2 n=23 products=7 booleans=3542 equations=8855 timeout_ms=30000
+sat
+(:reason-unknown "")
+elapsed_seconds=2.20
+Verified SAT witness: [([34, 8193, 65540], [6, 513, 73728]), ([66, 16385, 262152], [10, 1025, 278528]), ([130, 32769, 1048592], [18, 2049, 1081344]), ([258, 513, 4194336], [34, 4097, 4194816]), ([6, 1025, 131136], [66, 8193, 132096]), ([10, 2049, 524416], [130, 16385, 526336]), ([18, 4097, 2097408], [258, 32769, 2101248])]

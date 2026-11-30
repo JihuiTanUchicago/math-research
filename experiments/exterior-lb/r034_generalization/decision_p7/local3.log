@@ -1,0 +1,6 @@
+Z3 4.13.3.0
+rho=14 local=True
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=30000
+unsat
+(:reason-unknown "")
+elapsed_seconds=2.50
