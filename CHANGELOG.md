@@ -127,3 +127,10 @@
 - R005: reconstructed algorithm with complete proof
   ([proofs/RANK_GAP_DECODING.md](proofs/RANK_GAP_DECODING.md)) and a
   planted test (`r313.py`). Status unchanged.
+
+## Round 314 — 2026-11-30
+
+- R008: second-party proof of steps 1 and 2
+  ([proofs/FPT_STEP1_CLUSTERING.md](proofs/FPT_STEP1_CLUSTERING.md)) and a
+  precise statement of the residual problem. Steps 3 to 5 read, not
+  audited.

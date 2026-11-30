@@ -160,3 +160,19 @@ contractions (this is where \(16t^2+8t\) is needed), support basis
 \(\Lambda^2U\). Runtime \(2^{O(t)}\operatorname{poly}(n)\). A planted
 instance (\(t=1\), \(n=28\)) behaves as predicted (`r313.py`). Checked by
 its author only; the original procedure is unrecovered.
+
+## R008, round 314 (steps 1 and 2 only)
+
+Steps 1 and 2 of the five-step outline have a complete second-party proof
+([proofs/FPT_STEP1_CLUSTERING.md](proofs/FPT_STEP1_CLUSTERING.md)): at most
+\(2^{2t}\) greedy centers, a factor basis within rank \(12t\) of centers,
+and a \(2^{O(t^2)}\) skeleton enumeration reducing the decision to an
+explicit residual problem. Reading of steps 3 to 5: the gauge step defines
+\(J(\ell)=\sum_{i,j}H_{ij}F_i\wedge\iota_{\ell_j}E_j\) and a rank-reducing
+substitution; the domain of \(\ell\), the notion of legal solution and the
+admissible \(y\) are not specified but look reconstructible. The
+projection step states a target property and reports a deterministic
+family without construction or proof. Step 5 gives the shape of the
+extension equations without the derivation of their coefficients. None of
+steps 3 to 5 is verified. The claim R008 as a whole remains unresolved,
+consistent with checkpoint 10.

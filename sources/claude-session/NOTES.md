@@ -4287,3 +4287,16 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
   by gap 8t^2 + 4t (needs R > 16 t^2 + 8t); D_k = sum_p lambda_{p,k} m_p = sum_j Omega_jk u_j is a basis of U; H has matrix
   Omega^{-1} in the basis D; mu injective on Lambda^2 U by Lemma H4; solve sum G_jk D_j D_k = Q.
 - r313.py: planted t = 1, n = 28 (ranks 26): everything as predicted, runtime below 1 s.
+
+## 6lb (round 314) R008 steps 1 and 2 proved; reading of steps 3 to 5
+- Step 1: greedy centers at pairwise distance > 8t have distinct L-values: at most 2^{2t}; factor basis u_j = G_j + E'_j, rank <= 12t.
+  Step 2: 2^{O(t^2)} skeletons; residual problem: find E'_j of rank <= 12t with sum G_jk (G_j + E'_j)(G_k + E'_k) = Q.
+- Step 3 (gauge): J(l) = sum H_ij F_i ^ iota_{l_j} E_j. My reading (to verify next round): for l = (l_j), l_j in V^*, and y in V,
+  replacing E_j by Lambda^2(id + y (x) l_j) E_j = E_j + y ^ iota_{l_j} E_j changes the quartic by y ^ J(l) exactly (the second-order
+  term has y^2 = 0); ranks do not increase; if l_a(y) = 1 and y lies in the support of E_a the rank of E_a drops. So for a solution
+  of minimal total error rank J is injective on the product of the duals of the error supports. Undefined in the archive: domain of
+  l, 'legal', admissible y. Estimate: step 3 reconstructible with 80 percent.
+- Step 4 (projection): only the target property and a reported family size 2^{O(t^2 log t)} poly(n); no construction. A random
+  projection argument over F2 into dimension O(t^2) is plausible; the DETERMINISTIC family is the hard part. Estimate 40 percent.
+- Step 5 (extension): shape of equations J_X(l) = b given; derivation absent. Estimate 35 percent.
+- Checkpoint 10 lists the general FPT algorithm and unrestricted NP-completeness as Unresolved.
