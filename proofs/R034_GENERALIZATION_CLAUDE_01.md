@@ -304,3 +304,72 @@ count of section 1.
 
 Ratio rows/products per orbit: \(\lambda=3\): now \(5/2\) (was 2);
 \(\lambda=2\): 3 (two products gave at most 6 rows in the same search).
+
+## 10. Closed form and hand proof of the five-row gadget, for every \(\lambda\) (round 357)
+
+Code \((a,b,a+b,a+\lambda b)\) over \(\mathbb F_p\), \(p\nmid\lambda(\lambda^2-1)\);
+\(g\): \(y_i\mapsto y_{i+1}\), \(z_i\mapsto z_{i+1}\),
+\(w_i\mapsto w_{i+\lambda}\), \(x\) fixed. A monomial \(y_iz_jw_k\) lies in
+\(T_a=\operatorname{Tr}(y_0z_aw_a)\) iff \(j-i=a\) and \(k-\lambda i=a\);
+then \(\operatorname{Tr}(y_iz_jw_k)=T_a\). Put
+\[
+c=\lambda-1,\quad \beta=-\tfrac{\lambda+1}{\lambda},\quad
+c_1=\tfrac{\lambda^2-1}{\lambda},\quad c_2=\tfrac{(\lambda-1)^2}{\lambda},
+\]
+let \(\gamma\) be any row different from \(0,\lambda-1,\lambda,\lambda+1\), and
+\[
+\begin{aligned}
+A_1&=x_0z_0+x_cy_\beta+y_0z_\gamma, & B_1&=x_\gamma w_\gamma+y_0w_0,\\
+A_2&=x_cy_0+x_{\lambda+1}z_{c_1}+z_cw_0, &
+B_2&=x_\lambda y_{-1}+x_{\lambda+1}z_{c_2}+y_\beta w_0+z_cw_c .
+\end{aligned}
+\]
+
+**Proposition (R040, general form).**
+\(\sum_{j<p}g^j(A_1B_1+A_2B_2)=\sum_{a\in R}x_aT_a+(\text{terms of }x\text{-degree two})\),
+\(R=\{0,\gamma,\lambda-1,\lambda,\lambda+1\}\).
+
+*Proof.* Terms without \(x\): \(y_0z_\gamma\cdot y_0w_0=0\) and
+\(z_cw_0\cdot(y_\beta w_0+z_cw_c)=0\). Terms linear in \(x\), product by
+product:
+
+| product of terms | monomial | fate |
+|---|---|---|
+| \(x_0z_0\cdot y_0w_0\) | \(x_0\,y_0z_0w_0\) | row 0 |
+| \(y_0z_\gamma\cdot x_\gamma w_\gamma\) | \(x_\gamma\,y_0z_\gamma w_\gamma\) | row \(\gamma\) |
+| \(x_cy_\beta\cdot y_0w_0\) | \(x_c\,y_0y_\beta w_0\) | cancels with the next line (same monomial) |
+| \(x_cy_0\cdot y_\beta w_0\) | \(x_c\,y_0y_\beta w_0\) | cancels |
+| \(x_cy_0\cdot z_cw_c\) | \(x_c\,y_0z_cw_c\) | row \(c=\lambda-1\) |
+| \(z_cw_0\cdot x_\lambda y_{-1}\) | \(x_\lambda\,y_{-1}z_cw_0\) | \(c+1=\lambda\), \(0+\lambda=\lambda\): row \(\lambda\) |
+| \(x_{\lambda+1}z_{c_1}\cdot y_\beta w_0\) | \(x_{\lambda+1}\,y_\beta z_{c_1}w_0\) | \(c_1-\beta=\lambda+1\), \(-\lambda\beta=\lambda+1\): row \(\lambda+1\) |
+| \(x_{\lambda+1}z_{c_1}\cdot z_cw_c\) | \(x_{\lambda+1}\,z_cz_{c_1}w_c\) | cancels in the trace with the next line |
+| \(z_cw_0\cdot x_{\lambda+1}z_{c_2}\) | \(x_{\lambda+1}\,z_{c_2}z_cw_0\) | \(g^{c/\lambda}\) maps it to the previous monomial: \(c_2+c/\lambda=c\), \(c+c/\lambda=c_1\), \(\lambda\cdot c/\lambda=c\) |
+
+These are all products of an \(x\)-term of one factor with a pure term
+of the other. Each surviving monomial is \(x_a\) times one monomial of
+\(T_a\), whose trace is \(T_a\). \(\square\)
+
+Machine check of the closed form by direct expansion, without any
+solver: `experiments/a-strength/r367.py` (3721 triples
+\((\lambda,p,\gamma)\), \(2\le\lambda\le11\), \(p<60\): no failure;
+\(\lambda=3,\gamma=1\) for all primes \(5\le p<200\)).
+
+**Corollary.** With \(\gamma\) chosen so that \(R\) is a complete residue
+system modulo 5 (possible iff the integer \(\lambda\not\equiv0,\pm1\pmod5\);
+\(\lambda=3\): \(\gamma=1\), \(R=\{0,\dots,4\}\); \(\lambda=2\): \(\gamma=4\)),
+the translates \(R+5t\), \(0\le t<T\), \(5T+\lambda+3\le p\), are disjoint
+and cover \(5T\) rows; hence for every prime \(p>\lambda+1\)
+\[
+\sigma(Q_p^{(\lambda)})\le\tfrac25p^2+O_\lambda(p)\qquad(\lambda\equiv2,3\bmod5),
+\]
+and for \(\lambda=3\) precisely
+\(2p\lfloor p/5\rfloor+(p\bmod5)p+(9p-3)/2\) for all primes \(p\ge5\).
+**R040 is now proved for all \(p\)** (by hand, pending audit), no longer
+only for \(p\le199\). For \(\lambda=2\) this is weaker than LB34.
+
+**Structure.** The gadget is a chain: the second product is linked to the
+first through the shared pure variables \(y_0,w_0\) (the cancelling pair
+\(x_cy_0y_\beta w_0\)); product 1 yields 2 rows, product 2 yields 3. If a
+third product can be linked to the second in the same way and again
+yields 3 rows, chains of \(k\) products would give \(3k-1\) rows, i.e.
+ratio tending to 3 for every \(\lambda\). Not yet examined.

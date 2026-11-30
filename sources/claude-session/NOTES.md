@@ -4519,3 +4519,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6mq (round 355) r362 (lambda parameter in r350): lambda=3 never 3 rows (p=7: 0/82876 valid; p=11: 0/23533); lambda=2 control 61/25393.
 
 ## 6mr (round 356) k=2 products per orbit, lambda=3: gadget P1=y0w0|y0z1, P2=y_b w0+z2w2|z2w0, b=-4/3, covers rows 0..4 (verified p=7..199). sigma <= 2p floor(p/5) + (p mod 5)p + (9p-3)/2. R040. lambda=2: k=2 gave max 6 (no gain).
+
+## 6ms (round 357) closed form of the 5-row gadget for general lambda: c=lam-1, beta=-(lam+1)/lam, c1=(lam^2-1)/lam, c2=(lam-1)^2/lam; hand proof (9 products); r367 3721 cases ok. Chain idea: k products -> 3k-1 rows?

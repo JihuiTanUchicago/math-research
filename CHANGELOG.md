@@ -452,3 +452,7 @@
 ## Round 356 — 2026-11-30
 
 - R040: five-row two-product orbit gadget for \(\lambda=3\); \(\sigma\le\tfrac25p^2+O(p)\) for primes \(7\le p\le199\) (verified), general \(p\) open; r363.py to r366.py.
+
+## Round 357 — 2026-11-30
+
+- R040 proved by hand for all primes and generalized to every \(\lambda\) (closed-form gadget, rows \(\{0,\gamma,\lambda-1,\lambda,\lambda+1\}\)); r367.py.
