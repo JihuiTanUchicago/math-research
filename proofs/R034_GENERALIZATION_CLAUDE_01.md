@@ -85,3 +85,70 @@ unbounded \(m/k\). The evidence points to \(m/k\le3\), i.e. to
 \(\sigma(Q_p)\le p^2/3+O(p)\) being the limit of THIS construction class.
 A better bound would have to use a different mechanism (factors not of
 this shape, or orbits of a different group).
+
+## 4. Exhaustive check at p = 5 (round 341)
+
+`experiments/a-strength/r351_gen.py`, `r351.c` (criterion of section 1,
+exact linear algebra, no solver): all pairs \((P,P')\) of sums of
+cross-type monomials (\(yz\), \(yw\), \(zw\); 75 monomials) with
+\(\operatorname{Tr}(PP')=0\), the first monomial of \(P'\) taken up to
+translation:
+
+| \(\lvert P'\rvert\le\) | \(\lvert P\rvert\le\) | pairs | valid | rows covered: 0 / 1 / 2 / 3 / 4 / 5 |
+|---:|---:|---:|---:|---|
+| 1 | 6 | 3 298 571 475 | 810 870 | 0 / 802 870 / 7 480 / 520 / 0 / 0 |
+| 2 | 4 | 1 465 840 500 | 19 621 035 | 19 031 680 / 583 355 / 5 600 / 400 / 0 / 0 |
+| 3 | 3 | 3 009 586 875 | 2 849 085 | 1 299 530 / 1 388 355 / 151 680 / 9 520 / 0 / 0 |
+
+No pair covers four rows. (Pure parts with same-group monomials and
+supports beyond these sizes are not covered by this enumeration.)
+
+## 5. The invariant model: a clean combinatorial problem behind the barrier
+
+Let \(H=\langle g\rangle\). Every decomposition built from \(g\)-orbits
+of products plus \(g\)-invariant corrections is an \(H\)-invariant lift,
+and for an \(H\)-invariant lift the three complementary cross-pair blocks
+are \(H\)-invariant tensors \(T_{12},T_{13},T_{14}\) with
+\(T_{12}+T_{13}+T_{14}=Q_p\) and flattening ranks at most the rank of the
+lift (as in LB11). So \(\sigma^H(Q_p)\ge R^H_{\rm bal}(Q_p)/6\), where
+\(R^H_{\rm bal}\) is the least rank sum over \(H\)-invariant
+\(T_{12},T_{13},T_{14}\).
+
+Over a field \(K\supseteq\mathbb F_2\) with a primitive \(p\)-th root of
+unity use the Fourier bases \(v_{y,r_2},v_{z,r_3},v_{w,r_4}\) for
+\(y,z,w\) (the \(x_a\) are fixed by \(H\)). The invariant four-tensors are
+spanned by \(x_a\otimes v_{r_2}\otimes v_{r_3}\otimes v_{r_4}\) with
+\(r_2+r_3+2r_4=0\), so they are three-tensors \(X[a,r_2,r_4]\); the
+target is \(X[a,r_2,r_4]=\zeta^{-a(r_2+r_4)}\) up to normalization. An
+invariant \(T_{12}\) is block diagonal in \(r_2\) with arbitrary
+\(p\times p\) blocks in \((a,r_4)\); \(T_{14}\) is block diagonal in
+\(r_4\); \(T_{13}\) in \(r_3=-r_2-2r_4\). The rank in the \(a\)-direction
+does not depend on the basis of the \(a\)-axis; changing it to
+\(c\mapsto\) (inverse Fourier) turns the target into
+\(Y[c,r_2,r_4]=\delta_{c=r_2+r_4}\). Therefore:
+
+**Problem (\(\star\)).** Points \((i,j)\in\mathbb Z_p^2\); three parallel
+classes of lines: \(i=\) const, \(j=\) const, \(i+2j=\) const. Attach to
+every line \(\ell\) a subspace \(S_\ell\subseteq K^p\) such that for every
+point \((i,j)\) the basis vector \(e_{i+j}\) lies in the sum of the three
+subspaces of the lines through it. Minimize \(\sum_\ell\dim S_\ell\).
+
+\(R^H_{\rm bal}(Q_p)\) is the minimum of (\(\star\)). (The vector
+\(e_{i+j}\) is constant along the fourth direction; this is the picture
+of the four pairwise independent linear forms of the code.) Taking
+\(S_\ell=K^p\) on the \(p\) lines of one class gives \(p^2\); so does
+\(S_{i=\cdot}=\{\sum\text{coordinates}=0\}\), \(S_{j=\cdot}=\langle
+e_0\rangle\). The trivial lower bound is \(p\).
+
+**Open (and the real question for this direction):** is the minimum of
+(\(\star\)) of order \(p^2\)? If yes, every decomposition of \(Q_p\)
+whose lift is invariant under a translation subgroup of order \(p\)
+fixing a variable group needs \(\Omega(p^2)\) products, which would
+explain the bound of three rows per product and close the whole
+construction class of LB34. If no, a cheap solution of (\(\star\)) is a
+recipe for a better construction (it would still have to be realized by
+an exterior lift). Restricted to two classes of lines the problem reads:
+subspaces \(U_i,V_j\) with \(e_{i+j}\in U_i+V_j\); equivalently split the
+cyclic-group tensor \(\sum e_i\otimes e_j\otimes e_{i+j}\) as \(U+V\)
+minimizing the sum of the ranks of the slices of \(U\) along the first
+axis and of \(V\) along the second.

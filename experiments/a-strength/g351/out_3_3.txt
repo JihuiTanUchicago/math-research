@@ -1,0 +1,4 @@
+rows 1 (mask 1): P' = y0z0 | P = y0z0
+rows 2 (mask 3): P' = y0z0 | P = y0z0 y0z1
+rows 3 (mask 19): P' = y0z0 | P = y0z0 y0z1 z0w1
+p 5, |P'| <= 3 (first monomial an orbit representative), |P| <= 3: pairs 3009586875, valid 2849085, histogram of covered rows: 0:1299530 1:1388355 2:151680 3:9520 4:0 5:0

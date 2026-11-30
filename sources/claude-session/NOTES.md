@@ -4471,3 +4471,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - Plane model: invariant yzw cubics O(u,v), u = z - y, v = w - 2y; T_a = O(a,a). yz monomials -> horizontal lines, yw -> vertical, zw -> slope 2.
 - Fourier picture: six cyclic modules in three directions s, t, t+2s; targets are functions of s+t.
 - Counting says m ~ 1.5 generic; structured gadgets reach 3. SAT: 4 rows (p=5,7), 5 rows (p=5), k=2 with 7 rows (p=7) all unknown.
+
+## 6mc (round 341) exhaustive p = 5: no 4-row gadget (|P'|<=1,|P|<=6; <=2,<=4; <=3,<=3); H-invariant model -> problem (star)
+- (star): lines of classes i=const, j=const, i+2j=const in Z_p^2 get subspaces of K^p; e_{i+j} in the sum of the three at every point; minimize total dimension = R^H_bal(Q_p); sigma^H >= R^H_bal/6.
+- Two-class version: U_i, V_j with e_{i+j} in U_i + V_j; known solutions cost p^2; lower bound p. Rigidity flavour: rank(Pi_j + D_j U) for all shifts j.
+- Next: brute force (star) for p = 3 (over F_4) and the two-class version for p = 3, 5 to guess the minimum; try to prove Omega(p^2).

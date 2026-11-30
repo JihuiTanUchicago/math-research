@@ -382,3 +382,7 @@
 ## Audit session, run 5 (2026-11-30)
 
 - Second AI audit of R002, R003, R028. Correction of Remark 2 in proofs/ADDITIVITY_HIGH_RANK.md (hypothesis U' cap B = 0 added; theorem unaffected). (T) checked exhaustively over F2 for size 4 (audits/scripts/audit_T_affine_nonsingular.c). See audits/.
+
+## Round 341 — 2026-11-30
+
+- R034_GENERALIZATION_CLAUDE_01.md sections 4 and 5: exhaustive check at p = 5 (about \(7.8\cdot10^9\) pairs, no gadget with four rows); the \(H\)-invariant model reduces the barrier question to a subspace-labelling problem (\(\star\)) on \(\mathbb Z_p^2\). Code r351_gen.py, r351.c.
