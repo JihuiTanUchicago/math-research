@@ -55,3 +55,14 @@ Historical rows above are preserved. The following evidence supersedes their des
 | R006 | [Full proof](proofs/R006_SHARP_FORCING.md): \(Q_{\rm res}=Q_X+\sum_{j\le s}A_{2j-1}A_{2j}\), \(U_{\rm rad}=\langle A_i:i>2s\rangle\), radical-index forms independent, \(t\ge s+r\); threshold \(4(t+s)q(2t+2s)+4tq(2t+k)\) restored, with explicit O(t^{3/2}) probes. | PENDING AUDIT |
 | R007 | [Full proof](proofs/R007_LINEAR_HARDNESS.md): 3-SAT with m clauses, \(t\le86m\), \(n=O(m^{3/2})\); exact t vs t+1 gap with probes chosen at t+1. Main Paper I hardness route. R029 also gives the linear budget with \(n=O(m^2)\). Only unconditional runtime transfer is stated. | PENDING AUDIT |
 | HARD02 | [Full independent proof](proofs/HARD02_CLIQUE_HARDNESS.md): CLIQUE → separate-budget bipartite vertex cover → tensor subspace cover → relative QPD → unrestricted QPD. Elementary threshold; original \(t=O(N^8)\), \(n=O(N^{16})\); shared padding variant \(t=O(N^4)\), \(n=O(N^8)\). Alternative proof only. | PENDING AUDIT |
+
+## Explicit lower-bound program (LB identifiers)
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB01 | For any homogeneous quartic formal polynomial f over F_2, exterior quotient strength σ(πf) is at most its arithmetic multiplicative complexity. | Ideal induction; adaptation of two-slice decomposition; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md). | PENDING AUDIT |
+| LB02 | Uniform random quartic strength exceeds cn² with probability 1−2^{-Ω(n⁴)} for every fixed c<(1−sqrt(2/3))/4; universally σ≤n²/6+O(n). | Support counting and three-way partition; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md). | PENDING AUDIT |
+| LB03 | For a four-partite quartic tensor T, σ≤R_{2,2}(T)≤6σ; ordinary second-contraction and wedge-multiplication rank-ratio methods give only constant bounds. | Multidegree projection and explicit strength-one calibration; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md). | PENDING AUDIT |
+| LB04 | Pair-color rules with c classes and symmetric coefficients h give σ≤floor(rank(A)/4)+rank(C)/2, with A=Σ h_ii A_i and alternating C_ij=h_ij+h_ii h_jj. In particular XOR planes have σ=O(n). | R010, R011, alternating normal form; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_A.md); 210 random identity checks and n=4..32 XOR certificates. | PENDING AUDIT |
+
+Phase B pilot: exact σ(S4)=floor(n/4), verified n=4..10; both seven-variable XOR and cyclic AP quartics have h_gamma=1 and σ=2 by complete one-product enumeration and explicit two-product witnesses. Larger cases are certified intervals, not exact unless lower and upper bounds match. See proof note and experiments/exterior-lb.
