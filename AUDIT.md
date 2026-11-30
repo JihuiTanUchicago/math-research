@@ -394,3 +394,9 @@ reproduced; LB15 steps 1 and 2, LB16, LB17 read only. Provenance
 correction: C_04's remark that LB15/LB16 had been checked by this session
 was not accurate at the time. \(\sigma(Q_3)\le3\) remains undecided
 (CaDiCaL and Glucose, 570 s, with a new normalization).
+
+## Phase C sixth batch
+
+[Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md) and experiments/exterior-lb/phase_c6_*: actual complete plane-annihilator computation (10795 planes), 3324 insufficient-dimensional cases and 7470 image-membership exclusions. Final plane excluded in the two possible symplectic cases by analytic projection proof; independent checks of its three slices all nonzero divided square after quotient. All 28 group slices and 255 known support vectors checked. Archived reproduction scripts cleaned from executed versions without changing mathematical computations. No general rank-six UNSAT certificate or unrestricted superlinear lower bound.
+
+Concurrent round 334's provenance correction is accepted: earlier feedback supplied by the user was not evidence of a completed audit by the repository's Claude session. Its precise partial-audit scope and UNKNOWN solver results are preserved.

@@ -139,3 +139,13 @@ Note on R032 (round 331): the same statement was obtained concurrently by the ow
 | LB21 | Any rank-six lift H' of Q3 has dim(Supp(H')∩U)≤2, hence rank(H'+H*)≥10. All three-direction extensions of U retain exact restricted strength four. | Isotropic case via LB19, nonisotropic case via 13 triple candidates, 43 relative single-product decisions, all excluded; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md). | PENDING AUDIT |
 
 These finite results do not close the ordinary strength interval [3,4].
+
+## Phase C sixth batch
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB22 | For any quartic Q with γ₂(Q)=0 and rank-six lift with support S, QABC=0 for every A,B,C∈S. For every plane J=span(A,B)⊆S, S⊆K_J=Ann_E(QAB) and Q∈μ(Λ²K_J). | Symplectic completion and divided-square identity; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md). | PENDING AUDIT |
+| LB23 | Every rank-six Q3 lift shares at most one support dimension with the known R034 support U. Thus any four-direction extension retains restricted strength four; rank(H'+H*)≥12 for any rank-six lift H'. | All 10795 planes: 3324 dimension exclusions, 7470 image exclusions, one exceptional plane excluded in both symplectic cases by quotient slices; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md). | PENDING AUDIT |
+| LB24 | Sixteen of the 28 nonzero one-dimensional group projections of Q3 have cubic divided-power height three (odd-weight functionals). Every rank-six lift support must project injectively under all sixteen. Of the 255 nonzero vectors of U, f0+f1 is excluded by these tests. | Matching parity and exact finite computation; [proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md). | PENDING AUDIT |
+
+No global rank-six exclusion: ordinary σ(Q3) remains in {3,4}.

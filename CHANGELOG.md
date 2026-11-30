@@ -322,3 +322,8 @@
 
 - Cross-check of Phase C_03 and C_04 (partial; see the audit note).
 - python-sat available; \(\sigma(Q_3)\le3\) undecided at 570 s with CaDiCaL and Glucose and the normalization of r335.py; plan for a graded elimination recorded.
+
+## Exterior lower bounds: Phase C sixth batch
+
+- Added [LB22–LB24](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md): global trilinear annihilation, complete exclusion of shared planes for Q3, and sixteen injective group-projection constraints.
+- Archived all 10795 exact plane checks, analytical exclusion of the final exceptional plane, and 28 slice checks. No solver timeouts or global exclusion in this batch.
