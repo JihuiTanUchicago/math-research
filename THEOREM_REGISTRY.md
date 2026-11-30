@@ -163,3 +163,11 @@ No global rank-six exclusion: ordinary σ(Q3) remains in {3,4}.
 |---|---|---|---|
 | LB27 | For any rank-six Q3 lift, the support kernel of every whole-group deletion is isotropic; pure rank r=2ρ−6. | Symplectic completion and full-height coordinate slice. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md). | PENDING AUDIT |
 | LB28 | Every rank-six Q3 lift has (ρ,r)=(5,4) or (6,6) under each whole-group deletion. The (4,2) case is impossible. | Complete seven-slice compatibility enumeration, shared decomposable pure factor and all 1179576 second-factor classes; independent check of final 36 failures. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md). | PENDING AUDIT |
+
+## Phase C ninth batch
+
+| ID | Statement | Evidence | Status |
+|---|---|---|---|
+| LB29 | For four independent quadrics on F2^9 satisfying FG=DE, common linear support has dimension ≤8 and their span has minimum nonzero rank ≤4. | Analytical rank-two and 4D-pencil cases, alternating Kronecker classification and exhaustive 160781 independent quadruple representatives. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md). | PENDING AUDIT |
+| LB30 | For a rank-2t lift with image Q and support S, μ_j(Λ^j S) lies in the ideal of divided powers γ_l(Q), l≥j−t for j>t. In particular μ_j=0 for j>t+h_gamma(Q). | Extension of R010/LB06 cancellation. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md). | PENDING AUDIT |
+| LB31 | In Q3's (5,4) case the pure rank-four kernel support lies in Λ² ker λ for some nonzero λ∈W*. With b_i=λ(a_i)=0 for all three coefficients of the pure-zero factor, c=ι_λ C0 must satisfy the contraction triple quotient test; exactly 7914 (λ,c) pass this necessary test. Joint quartic multiplication by T0,T1,T2 has kernel dimension 45. | LB29–LB30, exact elimination and contraction enumeration. [Proof](proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md). | PENDING AUDIT |
