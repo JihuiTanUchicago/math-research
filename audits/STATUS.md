@@ -16,8 +16,8 @@ that is not an auditor commit.
 | 6 | FPT_STEP5_EXTENSION.md | done | 2026-11-30 | fdeed41 | no gap found; one remark added; time bound with the two-stage family conditional on item 8 | end-to-end toy implementation of steps 1 to 5 does not exist |
 | 7 | papers/fpt_theorem.tex against the notes (and pdflatex) | done | 2026-11-30 | 291a50f | no gap found; compiles (6 pages); one paragraph of notes appended; one-round lemma confirmed exhaustively at the prescribed field size for n <= 5, D <= 2 | independent planted test of Lemma 17 with a non-injective projection; no end-to-end run exists |
 | 8 | FPT_STEP4_PROJECTION.md | done | 2026-11-30 | 0fa3486 | no gap found; three remarks (set R, formal roots, stage count and family size of the full iteration in P4) | formal test with N >= n + 1; step 5 bound (log n)^{O(t^4)} needs the estimate <= f(t) + n to be stated (item 20) |
-| 9 | HALF_DIMENSION.md (R004) | no | | | | |
-| 10 | RANK_GAP_DECODING.md (R005) | no | | | | |
+| 9 | HALF_DIMENSION.md (R004) | done | 2026-11-30 | 3598be0 | no gap found; stale 'partial' title annotated; a linear-algebra consequence of H4 confirmed for r <= 3 | rederive H4 from scratch; non-Lagrangian configuration for r = 2, n = 10 untested; use of R004 inside R007 |
+| 10 | RANK_GAP_DECODING.md (R005) | done | 2026-11-30 | 375ae81 | no gap found; independent implementation recovers planted instances with t = 1 (n = 26) and t = 2 (n = 82) | instance with ranks just above R; original procedure unrecovered |
 | 11 | LOW_RANK_REPRESENTATIVE.md (R002, conditional) | no | | | | |
 | 12 | KERNEL_SUPPORT_RANK.md (R003) | no | | | | |
 | 13 | ADDITIVITY_HIGH_RANK.md (R028) | no | | | | |
@@ -53,3 +53,10 @@ that is not an auditor commit.
   two-stage family is no longer conditional: it follows from P3 applied
   twice. Setup note: this run started on main, up to date; compile LaTeX
   with -output-directory outside the repository.
+- 2026-11-30, run 4: items 9 and 10. No GAP or ERROR. Proof file touched by
+  the auditor: proofs/HALF_DIMENSION.md (appended "Auditor revision",
+  annotations only). Scripts: audits/scripts/audit_half_dimension.py,
+  audits/scripts/audit_rank_gap_decoding.py. Setup note: detached HEAD at
+  start again; add_repo not available; push access worked as before.
+  Hint for big instances: do Gaussian elimination on Python sets of
+  monomials, not on million-bit integers.
