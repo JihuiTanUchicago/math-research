@@ -152,3 +152,66 @@ subspaces \(U_i,V_j\) with \(e_{i+j}\in U_i+V_j\); equivalently split the
 cyclic-group tensor \(\sum e_i\otimes e_j\otimes e_{i+j}\) as \(U+V\)
 minimizing the sum of the ranks of the slices of \(U\) along the first
 axis and of \(V\) along the second.
+
+## 6. Problem (star): small cases, a linear lower bound, and the expected order (round 342)
+
+**Fields.** The identification \(R^H_{\rm bal}(Q_p)=\min(\star)\) of
+section 5 is over a field containing a primitive \(p\)-th root of unity
+(ranks do not change under field extension, but the minimum over
+decompositions is taken over that field). The computations below are over
+\(\mathbb F_2\) (and \(\mathbb F_4\) for \(p=3\)); they are data about the
+combinatorial problem, not statements about \(Q_p\) over \(\mathbb F_2\).
+
+**Data** (`experiments/a-strength/r352.py`, `r353.py`,
+`r353_results.txt`). Two classes (\(e_{i+j}\in U_i+V_j\)): the minimum is
+\(6=2p\) for \(p=3\) (exhaustive, both fields; e.g.
+\(U_i=\langle\mathbf 1-e_{2i}\rangle\), \(V_j=\langle e_{2j}\rangle\));
+for \(p=5\) uniform dimensions \((1,1)\) are impossible and \((1,2)\)
+works (cost 15); for \(p=7\), \((1,2)\) is impossible and \((2,3)\) works
+(cost 35), \((1,3)\) and \((2,2)\) undecided. Three classes: \(p=5\) has a
+solution with all 15 subspaces of dimension one. So the trivial value
+\(p^2\) is NOT the minimum, and the per-line dimension seen so far is
+\(2/3,\ 3/5,\ \le5/7\) of \(p\) for two classes.
+
+**Proposition (linear lower bound, two classes).** For subspaces with
+\(e_{i+j}\in U_i+V_j\) and every \(m\le(p+1)/2\):
+\(\sum_i\dim U_i+\sum_j\dim V_j\ge p(2m-1)/m\); with \(m=(p+1)/2\) this is
+\(2p^2/(p+1)>2p-2\).
+
+*Proof.* A solution gives a decomposition of the tensor
+\(E=\sum_{i,j}e_i\otimes e_j\otimes e_{i+j}\) into
+\(\sum_i\dim U_i+\sum_j\dim V_j\) rank-one tensors, each having a basis
+vector \(e_i\) in the first slot (number: \(\dim U_i\)) or \(e_j\) in the
+second (number: \(\dim V_j\)). Restrict the first two slots to intervals
+\(I=t+\{0,\dots,m-1\}\), \(J=t'+\{0,\dots,m-1\}\): the restricted tensor is
+the multiplication tensor of polynomials of degree \(<m\) (no wrap-around
+since \(2m-1\le p\)), of rank at least \(2m-1\) (third flattening). Hence
+\(\sum_{i\in I}\dim U_i+\sum_{j\in J}\dim V_j\ge2m-1\); summing over the
+\(p^2\) pairs \((t,t')\) gives \(pm(\sum\dim U_i+\sum\dim V_j)\ge
+p^2(2m-1)\). \(\square\)
+
+This method cannot give more than a linear bound (it only uses tensor
+rank of small subtensors).
+
+**Expected order (heuristic, not a theorem).** A solution with all
+dimensions \(d\) has about \(c\,p\cdot d(p-d)\) parameters (\(c\) = number
+of classes) against \(p^2(p-cd)\) conditions (each point needs one vector
+in a subspace of dimension \(cd\)). The count balances at
+\(d=p(1-1/\sqrt2)\approx0.29p\) for two classes (cost \(\approx0.59p^2\))
+and \(d=p(1-\sqrt{2/3})\approx0.18p\) for three classes (cost
+\(\approx0.55p^2\)). The data fit this: \(p=5\), two classes: cost 15
+(\(0.6p^2\)); three classes: 15. So the expected answer is
+\(R^H_{\rm bal}(Q_p)=\Theta(p^2)\) with a constant near 0.55, hence
+\(\sigma^H(Q_p)\ge cp^2\) with \(c\) near 0.09, against the \(p^2/3\) of
+LB34. A proof would be a rigidity-type statement (every solution has
+large total dimension although symmetric solutions cost exactly \(p^2\));
+shift-covariant families \(U_i=X^iU_0\), \(V_j=X^jV_0\) and character
+twists provably cost at least \(p^2\) (they force \(U_0+X^sV_0=K^p\) for
+all \(s\)).
+
+**Consequence for the direction.** Unless (\(\star\)) has unexpectedly
+cheap solutions for large \(p\), constructions invariant under a
+translation subgroup of order \(p\) fixing a variable group (which
+includes LB34 and every orbit gadget) are quadratic, and only the
+constant can improve. A subquadratic bound for \(Q_p\) must come from
+decompositions without such a symmetry.

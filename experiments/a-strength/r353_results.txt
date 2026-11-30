@@ -1,0 +1,6 @@
+r352/r353 (round 342): problem (star) of proofs/R034_GENERALIZATION_CLAUDE_01.md, small cases.
+r352 exhaustive, two classes, p = 3: minimum 6 over F_2 and over F_4 (p^2 = 9). Solution over F_2: U_i = <1 - e_{2i}>, V_j = <e_{2j}>.
+r353 CryptoMiniSat over F_2, uniform dimensions (d for the lines i = const, n for j = const, w for i + 2j = const):
+ two classes: p=5: (1,1) UNSAT, (1,2) SAT [cost 15], (2,2) SAT;  p=7: (1,2) UNSAT, (1,3) UNKNOWN 30 s, (2,2) UNKNOWN, (2,3) SAT [35], (1,5),(2,4),(3,3) SAT;
+              p=11: (1,2) UNSAT; (1,3) ... (3,3) UNKNOWN at 30 s.
+ three classes: p=3: (1,0,1) SAT [6]; p=5: (1,1,1) SAT [15], (1,1,w) with w = 1,1,0,0,0 UNSAT; p=7: (1,1,1), (1,1,2), (2,1,1) UNKNOWN at 60 s; p=11: (1,1,1), (2,2,2) UNKNOWN.

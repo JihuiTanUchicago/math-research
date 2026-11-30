@@ -4476,3 +4476,8 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 - (star): lines of classes i=const, j=const, i+2j=const in Z_p^2 get subspaces of K^p; e_{i+j} in the sum of the three at every point; minimize total dimension = R^H_bal(Q_p); sigma^H >= R^H_bal/6.
 - Two-class version: U_i, V_j with e_{i+j} in U_i + V_j; known solutions cost p^2; lower bound p. Rigidity flavour: rank(Pi_j + D_j U) for all shifts j.
 - Next: brute force (star) for p = 3 (over F_4) and the two-class version for p = 3, 5 to guess the minimum; try to prove Omega(p^2).
+
+## 6md (round 342) problem (star): data and bounds (R036)
+- two-class min: p=3: 6; p=5: 15 with dims (1,2); p=7: between 28 and 35 for uniform dims. three-class p=5: 15 with (1,1,1).
+- rigorous: >= 2p^2/(p+1) (polynomial multiplication subtensors). heuristic: 0.59 p^2 (two), 0.55 p^2 (three).
+- covariant families cost >= p^2. So H-invariant constructions look quadratic; subquadratic needs no order-p symmetry of this kind.
