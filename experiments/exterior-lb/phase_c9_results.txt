@@ -1,0 +1,12 @@
+Actual local execution, including rerun with assertions:
+pencil count 215 rank and syzygy dimension histogram [(((2, 2, 2), 36), 1), (((2, 2, 4), 31), 4), (((2, 4, 4), 23), 3), (((2, 4, 4), 31), 3), (((2, 4, 6), 21), 8), (((2, 6, 6), 17), 3), (((2, 6, 6), 21), 3), (((2, 6, 8), 17), 8), (((2, 8, 8), 17), 6), (((4, 4, 4), 15), 2), (((4, 4, 4), 16), 1), (((4, 4, 4), 19), 1), (((4, 4, 4), 31), 1), (((4, 4, 6), 11), 4), (((4, 4, 6), 15), 8), (((4, 4, 8), 11), 5), (((4, 6, 6), 7), 9), (((4, 6, 6), 9), 3), (((4, 6, 6), 12), 3), (((4, 6, 6), 15), 8), (((4, 6, 8), 7), 26), (((4, 8, 8), 7), 14), (((4, 8, 8), 12), 3), (((6, 6, 6), 3), 9), (((6, 6, 6), 4), 1), (((6, 6, 6), 8), 1), (((6, 6, 6), 11), 1), (((6, 6, 6), 15), 2), (((6, 6, 8), 3), 29), (((6, 6, 8), 4), 4), (((6, 8, 8), 3), 29), (((6, 8, 8), 4), 3), (((8, 8, 8), 3), 7), (((8, 8, 8), 4), 1), (((8, 8, 8), 11), 1)]
+counts Counter({'rank4 relation reps': 160781, 'pencils min>=4': 176, 'enumerated pencils': 175, 'pencils admit rank4 relation': 52, 'analytical 4D pair': 1}) max quotient dim 28
+support rank spectra [((2, 4, 5), 3522), ((2, 4, 6), 5730), ((2, 6, 6), 28398), ((2, 6, 7), 2286), ((2, 6, 8), 1), ((2, 8, 8), 2332), ((4, 4, 5), 528), ((4, 4, 6), 1328), ((4, 6, 6), 115580), ((4, 6, 7), 532), ((4, 8, 8), 544)]
+All rank/support assertions passed.
+joint multiplication of quartic by three cubics rank 81 kernel 45
+T 0 rank quartic multiplication 36
+T 1 rank quartic multiplication 36
+T 2 rank quartic multiplication 36
+contraction triple zeros 9 linear annihilator dimensions [(2, 316), (4, 147), (6, 39), (8, 9)] exact allowed (lambda,c) at b=0 7914
+Q3 multiplication ranks in degrees 0..8 [1, 12, 66, 204, 318, 204, 66, 12, 1]
+No unrestricted exclusion.
