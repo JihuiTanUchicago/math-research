@@ -1289,3 +1289,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 546 (2026-12-01)
 - R096 strengthened (injectivity hypothesis removed; sharp by F035 tensor); conjecture C546 for two splits (130 SAT supports); paper section "Toward Karam's question".
+
+## Round 547 (2026-12-01)
+- R097 (PENDING AUDIT): prk = slice covering number for d-tensors whose support has an injective antichain 3-coordinate projection (any field, any d >= 3); checks r547_proj.py, r547_d5.py; (A3) evidence r547_a3.py.
