@@ -1,0 +1,12 @@
+p 13 lambda 3 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 6864, (2, 1): 1248} worst ((2, 1), (0, 13, 26, 1, 14, 0)) time 55
+p 13 lambda 2 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 7020, (2, 1): 936, (2, 2): 156} worst ((2, 2), (0, 13, 26, 1, 24, 0)) time 55
+p 13 lambda 3 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 6864, (2, 1): 1248} worst ((2, 1), (0, 26, 13, 1, 29, 0)) time 55
+p 13 lambda 2 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 7020, (2, 1): 936, (2, 2): 156} worst ((2, 2), (0, 26, 13, 1, 24, 0)) time 55
+p 13 lambda 2 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 7020, (2, 1): 936, (2, 2): 156} worst ((2, 2), (13, 0, 26, 14, 11, 0)) time 56
+p 13 lambda 3 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 6864, (2, 1): 1248} worst ((2, 1), (13, 0, 26, 14, 1, 0)) time 57
+p 13 lambda 2 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 7020, (2, 1): 936, (2, 2): 156} worst ((2, 2), (13, 26, 0, 14, 11, 0)) time 61
+p 13 lambda 3 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 6864, (2, 1): 1248} worst ((2, 1), (13, 26, 0, 14, 29, 0)) time 61
+p 13 lambda 3 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 6864, (2, 1): 1248} worst ((2, 1), (26, 0, 13, 27, 8, 0)) time 61
+p 13 lambda 2 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 6864, (2, 1): 1248} worst ((2, 1), (26, 0, 13, 27, 7, 0)) time 63
+p 13 lambda 3 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 6864, (2, 1): 1248} worst ((2, 1), (26, 13, 0, 27, 21, 0)) time 60
+p 13 lambda 2 eps [0, 1] exhaustive (|sig|,|L|)=(1,1): (#units,#unit rows)-> {(1, 0): 82368, (1, 1): 6864, (2, 0): 6864, (2, 1): 1248} worst ((2, 1), (26, 13, 0, 27, 20, 0)) time 60

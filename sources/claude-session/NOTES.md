@@ -4691,3 +4691,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6py (round 441) r443 mixed normal form: dim yzw span 2-4, <=2 yzw units (any classes). Proof pending.
 
 ## 6pz (round 442) Mixed normal form: K0 always unit; (1,1) exhaustive p=7,11: <=2 units, rows <=2 (lam 2) / <=1 (lam 3). p=13 timed out.
+
+## 6qa (round 443) (1,1) case: second unit iff eps=0 and l in g^{d,-2d}{x,y} (sigma=g^d s). Exhaustive p<=13 all OK.

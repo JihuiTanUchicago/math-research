@@ -1,12 +1,14 @@
 # r444c.py (round 442): exhaustive (|sigma|,|L|)=(1,1) mixed normal form, s at index 0 (translation g), all group
 # assignments, x, y, sigma, l, eps in the given list. Reports max #units and max #unit rows.
 import sys,time
-EPS=[int(e) for e in sys.argv[3].split(',')]; sys.argv=sys.argv[:3]+['1','0']
+EPS=[int(e) for e in sys.argv[3].split(',')]; PA=sys.argv[4:]; sys.argv=sys.argv[:3]+['1','0']
 exec(open('r444.py').read().split("H=Counter(); EX=[]")[0])
 rowset=set(canon((0,p+a,2*p+a)) for a in range(p))
 from itertools import permutations
 H=Counter(); t0=time.time(); worst=None
-for (S,X,Yg) in permutations(range(3)):
+PERMS=list(permutations(range(3)))
+if PA: PERMS=[PERMS[int(PA[0])]]
+for (S,X,Yg) in PERMS:
   s=S*p
   for xi in range(p):
     for yi in range(p):

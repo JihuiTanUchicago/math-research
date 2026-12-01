@@ -847,3 +847,7 @@ The unrestricted encoder now includes all 2,660 odd-target boxes with two single
 ## Round 442 — 2026-12-01
 
 - Mixed normal form: K0 is always a unit (trivial lemma). Exhaustive check (|sigma|,|L|)=(1,1) at p=7,11: at most 2 yzw units; unit rows <= 2 (lambda=2), <= 1 (lambda=3). Scripts r444, r444b, r444c. No registry change.
+
+## Round 443 — 2026-12-01
+
+- (|sigma|,|L|)=(1,1) exhaustive at p=13 (r444c split by permutation). Second unit only for eps=0 and l in {g^d x, g^d y, g^-2d x, g^-2d y} where sigma=g^d s (r445). No registry change.

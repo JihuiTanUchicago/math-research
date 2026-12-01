@@ -2836,3 +2836,26 @@ span has at most 2 \(yzw\) units, at most 2 rows for harmonic \(\lambda=2\) and 
 shift is uncoupled (section 82). Verified: rows \(\le2\) (\(\lambda=2\)), \(\le1\) (\(\lambda=3\)) for \(|\sigma|=|L|=1\) at
 \(p\le11\); sampled for larger \(|\sigma|,|L|\). The general proof (bounding the units in the coupled
 case) remains open.
+
+## 97. The case |sigma| = |L| = 1: exact location of the second unit (round 443, data)
+
+Write \(\sigma=g^{d}s\) (\(d\ne0\); \(g\) the x-fixing translation, so \(g^c\) shifts the \(y\)-, \(z\)-, \(w\)-indices by \(c,c,\lambda c\)).
+
+**p = 13 completed** (`r444c.py`, now split by group permutation, 55 to 63 s each; `r444c_p13.txt`):
+at most 2 \(yzw\) units; unit rows \(\le2\) for \(\lambda=2\), \(\le1\) for \(\lambda=3\). Together with section 96 the
+(1,1) case is verified exhaustively for \(p\in\{7,11,13\}\), \(\lambda\in\{2,3\}\).
+
+**Where the second unit occurs** (`r445.py`, exhaustive for one group permutation at
+\((p,\lambda)=(11,3)\) and \((13,2)\); `r445_results.txt`): a second unit occurs **only for \(\varepsilon=0\)**, and then
+exactly when
+$$ l\in\{g^{d}x,\ g^{d}y,\ g^{-2d}x,\ g^{-2d}y\}, $$
+independently of the positions of \(x\) and \(y\) (each of the four cases contributes \(p^2\)
+configurations for every \(d\)). The first two are the coupling of section 82 (the translate taking
+\(s\) to \(\sigma\) also takes \(x\) or \(y\) to \(l\)); the offset \(-2d\) does not depend on \(\lambda\). Consistency check
+over all six group permutations: the number of two-unit configurations in r444c is
+\(6\cdot4(p-1)p^2\) in all six runs (\(p=7\): 7056; \(p=11\): 29040; \(p=13\): 8112 per permutation).
+
+**Consequence for a proof.** Outside these \(4(p-1)\) explicit families the span has \(K_0\) as its only
+unit, so at most one row; inside them one has to show that the second unit and \(K_0\) are not both rows
+for \(\lambda=3\). The explicit families make a hand proof feasible (a finite linear system for each of
+the four cases, uniform in \(p\)); not written yet. No registry entry.
