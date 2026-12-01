@@ -4597,3 +4597,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6od (round 394) r412: component of K0 size 1 or 3, path K0-pi1-v-pi0-w; K0 has no pi0 edge (proved). Manuscript sec 6 updated, sent.
 
 ## 6oe (round 395) r413: comp(K0) = {K0} or path K0-v-K1 (joins grounds), <=1 row. r414: C2 rows only if P=P' or all four cross pairs share. Proofs open.
+
+## 6of (round 396) C2(a) P=P' proof: G1,G2 on line l(a_alpha b_beta). All-sharing: c,d=(a_i,b_j); disjoint -> P+P'=(a1+b_j')(a2+b_j). Joining: g^e c = a with g^e s'=s -> K0-v-K1. r415 confirms.

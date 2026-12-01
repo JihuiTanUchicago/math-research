@@ -1812,3 +1812,34 @@ exactly one row. Example of (b): \(P'=y_0w_0+z_0w_1\), \(P=y_0w_1+z_0w_0\), so
 \(P+P'=(y_0+z_0)(w_0+w_1)\).
 
 Status: C1 and C2 remain unproved; both now have explicit target statements.
+
+## 50. C2 case P = P' proved; structure of the all-sharing case; the joining mechanism (round 396)
+
+**Proposition (C2(a), proved).** Let \(P=P'=a+b\) with \(a,b\) disjoint cross
+monomials (then \(\operatorname{Tr}(PP')=\operatorname{Tr}(P^2)=0\)). At most one row is covered.
+*Proof.* The span is that of \(\operatorname{Tr}(tP)\); graph criterion with the single
+pair \((a,b)\); grounded classes \([tb]\) (\(t\in a\)), \([ta]\) (\(t\in b\)). Same type \(A\):
+\(yzw\)-classes are joined only to \(yzw\)-classes (edges with \(t\) in the third group),
+every grounded class has a repeated group, and edges with \(t\) in a group of \(A\) stay
+among non-\(yzw\) classes: no row. Different types \(A=\{s,\alpha\}\), \(B=\{s,\beta\}\):
+as in section 41 every \(yzw\)-class has only leaves of profiles \(\beta^2s\), \(\alpha^2s\),
+while the non-\(yzw\) grounded classes \([a_sb]\), \([b_sa]\) have profiles \(s^2\beta\),
+\(s^2\alpha\); so a row is covered only if it is one of the grounded \(yzw\)-classes
+\(G_1=[a_\alpha b]\), \(G_2=[b_\beta a]\). Both contain \(a_\alpha b_\beta\), hence lie on the line
+\(\ell(a_\alpha b_\beta)\), which meets the diagonal once: at most one row.
+
+**Lemma (all-sharing structure, proved).** If \(a,b\) are disjoint and each of \(c,d\)
+shares a variable with both, then \(c=(a_i,b_j)\) and \(d=(a_{i'},b_{j'})\) (each takes
+one variable from each). If moreover \(c,d\) are disjoint, \(\{c,d\}\) is a perfect
+matching between \(a\) and \(b\), and \(P+P'=a_1a_2+b_1b_2+c+d\) factors as
+\((a_1+b_{j'})(a_2+b_j)\), a product of two binomial linear forms. (E.g.
+\(P'=y_0w_0+z_0w_1\), \(P=y_0w_1+z_0w_0\), \(P+P'=(y_0+z_0)(w_0+w_1)\).)
+
+**Joining mechanism.** If \(a=(s,x)\), \(b=(s,y)\), \(c=(s',x')\), \(d=(s',y')\) and
+\(g^ec=a\) with \(g^es'=s\), then \(K_0=\{s,x,y\}=g^e\{s',x',g^{-e}y\}\) has the
+\(\pi_1\)-edge to \(v=\{y,s,g^ey'\}\), which contains \(b\) with third variable
+\(g^ey'\), giving the \(\pi_0\)-edge to \(\{g^ey',s,x\}=g^eK_1\), i.e. to \(K_1\) (unless one of
+the third variables lies in the partner monomial, when the edge is a grounding).
+Data (`r415.py`, \(p=11\)): every joined component (10 320) arises this way. Open:
+that no other \(\pi_1\)-edge at \(K_0\) exists (the cases where the pair of \(K_0\) used is
+\(\{x,y\}\), or \(g^es'=x\)), and that \(v\), \(K_1\) have no further edges.

@@ -1,0 +1,1 @@
+r415 p=11 lambda=3: joined components {K0,v,K1}: 10320, all with a monomial of P a translate of a monomial of P' with matching shared variables

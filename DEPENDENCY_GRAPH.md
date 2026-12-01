@@ -229,3 +229,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 394: R057 note (component of K0).
 
 - Round 395: R057 notes (dichotomy, C2 mechanism).
+
+- Round 396: R057 partial (C2 for P = P', joining mechanism).

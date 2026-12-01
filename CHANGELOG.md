@@ -641,3 +641,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 395 — 2026-12-01
 
 - R057 structure: component of K0 is {K0} or a path K0-v-K1 (r413.py); C2 configurations with a row are P = P' or all-sharing (r414.py). Proofs still open.
+
+## Round 396 — 2026-12-01
+
+- R057 partial proofs: C2 for P = P' (at most one row), structure of the all-sharing case (P + P' = product of two binomials when both pairs are disjoint), joining mechanism for the component of K0 (r415.py confirms it is the only one at p = 11).
