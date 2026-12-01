@@ -1229,3 +1229,7 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## Round 529 — 2026-12-01
 
 - Consolidation manuscript papers/strength_hardness_survey.tex: skeleton, open problems/obstacles and audit checklist written; sections 1-2 to be condensed next.
+
+## Round 530 — 2026-12-01
+
+- Survey consolidated (10 pages): section I imports the detailed S22 manuscript, section II the slice-type note. Fixed a LaTeX double-subscript bug (\\str_F) in quartic_strength_hardness_full.tex (typesetting only).

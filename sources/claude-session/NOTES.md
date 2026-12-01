@@ -4865,3 +4865,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6th (round 528) F034. Next: consolidation manuscript combining R082-R087 (S22 hardness, all finite fields) and R092-R093 (slice-type, all fields) into one paper with complete proofs and an explicit audit checklist.
 
 ## 6ti (round 529) survey skeleton + III, IV done. Next: condense sections I (S22) and II (slice) with full proofs.
+
+## 6tj (round 530) survey consolidated. Next: proofread survey end to end (consistency of statements with registry, numbering), then decide next research direction.
