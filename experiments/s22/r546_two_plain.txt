@@ -1,0 +1,1 @@
+mode plain n=3: 80 supports, rank(slices+12|34+13|24) < cover in 0; [((1, True), 16), ((2, True), 54), ((3, True), 10)] (0s)

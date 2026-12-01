@@ -1286,3 +1286,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 545 (2026-12-01)
 - R096 (PENDING AUDIT): one-split case of C543 (slice terms + (2,2) terms of split {1,2}|{3,4}) under lex-antichain and (1,2)-injective support, any field; SAT checks r545_one.py (220 supports, hypotheses possibly removable).
+
+## Round 546 (2026-12-01)
+- R096 strengthened (injectivity hypothesis removed; sharp by F035 tensor); conjecture C546 for two splits (130 SAT supports); paper section "Toward Karam's question".

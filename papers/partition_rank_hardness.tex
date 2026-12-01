@@ -70,6 +70,17 @@ Copy cycles map $\psi$ ($m$ clauses) to $\varphi$ with $n=3m$ variables, preserv
 \end{proof}
 Checks (\texttt{experiments/s22/r541\_gap.py}, \texttt{r542\_label.py}, \texttt{r542\_two.py}): for 9 formulas (up to $n=48$, $\mathrm{minUnsat}\in\{0,1,2\}$) the labelled gadget is 3-partite with constant edge sums, injective labels and an antichain edge set; on these and on 36 further unlabelled instances the bounds of Lemma~\ref{gap} hold, in fact with $\mathrm{VC}=9n+\mathrm{minUnsat}$ in every case.
 
+
+\section{Toward Karam's question: a covering formula with one split}
+Karam (arXiv:2311.03344, Question 5.2) asks for support conditions under which partition-type ranks equal covering numbers; for slice rank, antichain support suffices (Sawin--Tao). For partition rank of 4-tensors antichain support does not suffice: $\sum_{a,b}x_ay_bz_{n-1-a}w_{n-1-b}$ has antichain support, slice covering number $n$ and partition rank $1$.
+\begin{theorem}[R096]
+Let $T$ be a 4-tensor over any field whose support $Z$ is an antichain for the order (lexicographic on $(x_1,x_2)$, $\le$ on $x_3$, $\le$ on $x_4$). Then every decomposition of $T$ into slice terms and terms $M(x_1,x_2)N(x_3,x_4)$ has at least $\mathrm{sc}(Z)$ terms.
+\end{theorem}
+\begin{proof}
+For a subspace $Y$ of a coordinate space with a total order let $\mathrm{Lead}(Y)$ be the set of maximal nonzero positions of its elements; $|\mathrm{Lead}(Y)|=\dim Y$, and if $s\notin\mathrm{Lead}(Y)$ there is a functional orthogonal to $Y$, supported on $\{q\succeq s\}$, equal to $1$ at $s$. Let $V_i$ be the span of the group-$i$ factors of the slice terms ($r_i=\dim V_i$, $P_i=\mathrm{Lead}(V_i)$), $W$ the span of the $M$'s ($w=\dim W$), and $X=V_1\otimes F+F\otimes V_2+W$ in the pair space with the lexicographic order. Then $\mathrm{Lead}(V_1\otimes F+F\otimes V_2)=P_1\times[n]\cup[n]\times P_2$, so $\mathrm{Lead}(X)$ is this set plus a set $E$ with $|E|\le w$. If some $s\in Z$ had $(s_1,s_2)\notin\mathrm{Lead}(X)$, $s_3\notin P_3$, $s_4\notin P_4$, the functional $\Phi(x_1,x_2)\psi_3(x_3)\psi_4(x_4)$ built from these facts kills every term but evaluates $T$ to $T(s)\neq0$ by the antichain hypothesis. Hence $Z$ is covered by the slices $\{x_i=a\}$, $a\in P_i$, and the slices $\{x_1=q_1\}$, $q\in E$: at most $r_1+r_2+r_3+r_4+w$ slices.
+\end{proof}
+The tensor above satisfies the hypothesis, so allowing a second split ($\{1,3\}|\{2,4\}$) can drop the rank from $n$ to $1$; exact computations over $\mathbb F_2$ suggest the two-split analogue holds under a double lexicographic antichain hypothesis (open).
+
 \section{Computational checks}
 Exact partition rank over $\mathbb F_2$ by SAT (all bipartitions, all multisets of term types; archive scripts \texttt{experiments/s22/r537\_copy.py}, \texttt{r538\_check.py}): $d=4$: 320 random $T$ with $n\le4$, 30 adversarial $T$ supported on the $z$-indices of a random linear form, 5 dense $n=4$; $d=5$: 115 random $T$ with $n\le3$. In all 470 cases $\prk(C_k(T))=\sr(T)$.
 

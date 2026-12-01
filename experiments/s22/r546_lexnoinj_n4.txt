@@ -1,0 +1,1 @@
+mode lexnoinj n=4: 50 supports, restricted rank < cover in 0; (cover, equal) [((1, True), 3), ((2, True), 15), ((3, True), 27), ((4, True), 5)] (3s)
