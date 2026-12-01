@@ -856,3 +856,6 @@ The unrestricted encoder now includes all 2,660 odd-target boxes with two single
 ### R034 direct decision: partition of the all-threes word
 
 The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box probes. Split by first nonzero active-row indices; replayed cover has 54 pending leaves. Rank-nine parent and first child timed out at 120 and 15 seconds. The rank-14 harmonic control passed witness multiplication on its measured word. The nonharmonic decision remains open. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COLUMN_OWNERS.md).
+## Round 444 — 2026-12-01
+
+- New: R067 (PENDING AUDIT), the mixed case |sigma|=|L|=1: explicit yzw span; second unit only for eps=0, l in g^d{x,y} or g^-2d{x,y}; rows <= 1 (non-harmonic), <= 2 (harmonic). Section 98; spans verified by r446.py at p=7,11,13.

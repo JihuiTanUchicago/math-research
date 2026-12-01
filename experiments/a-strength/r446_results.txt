@@ -1,0 +1,5 @@
+p 7 lam 2 eps=0: hand-derived span confirmed in 21168 cases (of which special families 10584 ); mismatches 0
+p 7 lam 3 eps=0: hand-derived span confirmed in 21168 cases (of which special families 10584 ); mismatches 0
+p 11 lam 3 eps=0: hand-derived span confirmed in 145200 cases (of which special families 43560 ); mismatches 0
+p 11 lam 2 eps=0: hand-derived span confirmed in 145200 cases (of which special families 43560 ); mismatches 0
+p 13 lam 2 eps=0: hand-derived span confirmed in 292032 cases (of which special families 73008 ); mismatches 0

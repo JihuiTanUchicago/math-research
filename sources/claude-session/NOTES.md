@@ -4693,3 +4693,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pz (round 442) Mixed normal form: K0 always unit; (1,1) exhaustive p=7,11: <=2 units, rows <=2 (lam 2) / <=1 (lam 3). p=13 timed out.
 
 ## 6qa (round 443) (1,1) case: second unit iff eps=0 and l in g^{d,-2d}{x,y} (sigma=g^d s). Exhaustive p<=13 all OK.
+
+## 6qb (round 444) R067 proved (mixed |sigma|=|L|=1). Next if continued: |sigma|=1, |L|>=2 by the same group-decoupled pair equations.

@@ -325,3 +325,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 442: data and a trivial lemma on the mixed normal form; no new edges.
 
 - Round 443: data only; no new edges.
+
+- R067 (round 444): R054-style single-variable-group principle, section 82 (coupling), sections 96-97 (data) -> R067 (mixed case |sigma|=|L|=1).

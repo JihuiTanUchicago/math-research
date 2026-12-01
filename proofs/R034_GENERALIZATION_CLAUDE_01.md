@@ -2859,3 +2859,58 @@ over all six group permutations: the number of two-unit configurations in r444c 
 unit, so at most one row; inside them one has to show that the second unit and \(K_0\) are not both rows
 for \(\lambda=3\). The explicit families make a hand proof feasible (a finite linear system for each of
 the four cases, uniform in \(p\)); not written yet. No registry entry.
+
+## 98. R067: the mixed case |sigma| = |L| = 1 (round 444)
+
+**Setting.** Three groups \(S,X,Y\) (a permutation of the \(y,z,w\) groups), \(P'=s(x+y)\),
+\(P=\sigma(x+y)+sl+\varepsilon xy\) with \(\sigma=g^{d}s\) (\(d\ne0\)), \(l\in X\cup Y\setminus\{x,y\}\), \(p\ge5\), \(\lambda\notin\{0,1\}\).
+Let \(e,c\) be the index shifts of \(g^d\) in \(X\) and \(Y\). By the symmetry \(x\leftrightarrow y\) take \(l\in X\). Write \(K_0=[sxy]\) and, for
+\(u\in X\), \(v\in Y\), \((u,v):=[s\,u\,v]\) (every \(yzw\) class has a unique representative with \(S\)-variable \(s\)).
+
+**Theorem R067.** The \(yzw\)-part of \(\operatorname{span}(P')+\operatorname{span}(P)\) has \(K_0\) as a unit vector, and one more unit vector
+\(U\) exactly when \(\varepsilon=0\) and \(l\in\{g^{d}x,\ g^{-2d}x\}\) (\(U=(l,y+c)\), resp. \(U=(l,y-c)\)). \(K_0\) and \(U\) are both rows only if
+\(l=g^{-2d}x\) and \(\lambda\in\{2,1/2,-1\}\). Hence: **at most 1 row for non-harmonic \(\lambda\), at most 2 rows for harmonic \(\lambda\).**
+
+*Proof.* Generators \(t\cdot P'\), \(t\cdot P\) produce non-\(yzw\) classes of type \(X^2S\) (only for \(t\in X\)), \(Y^2S\) (only \(t\in Y\)), \(S^2X,S^2Y\)
+(only \(t\in S\)), \(X^2Y\), \(XY^2\) (only \(t\in X\), resp. \(Y\)). So the three groups of \(t\) can be treated separately. A class with a
+single variable of some group is determined by the other two variables after normalizing that one
+(single-variable-group principle); \([t\sigma v]\) normalizes to \(\{t-e,v-e\}\) in \(X\) (or \(\{t-c,v-c\}\) in \(Y\)).
+
+*Case \(\varepsilon=0\), \(Y\)-group* (\(l\in X\), so \([slt]\) is \(yzw\)). Coefficients \(\alpha_t\) of \(t\cdot P'\), \(\beta_t\) of \(t\cdot P\). \(Y^2S\) part:
+\(\sum_{t\ne y}\alpha_t\{t,y\}+\sum_{t\ne y}\beta_t\{t-c,y-c\}\). Since \(c\ne0\) the only coincidence is \(t=y-c\), \(t'=y+c\): so \(\alpha\) is
+supported on \(\{y-c\}\), \(\beta\) on \(\{y,y+c\}\), \(\alpha_{y-c}=\beta_{y+c}\). The \(yzw\) parts: \(y\cdot P'=K_0\),
+\(W_1:=y\cdot P=[\sigma xy]+[sly]=(x-e,y-c)+(l,y)\), and \(Z:=(x,y-c)+(x-e,y)+(l,y+c)\).
+
+*Case \(\varepsilon=0\), \(X\)-group.* Coefficients \(\alpha_t\) (\(t\ne x\)), \(\gamma_t\). \(X^2S\) pairs: \(\alpha_t\{t,x\}\), \(\gamma_x\{x,l\}\), \(\gamma_t\{t-e,x-e\}\) (\(t\ne x\)),
+\(\gamma_t\{t,l\}\) (\(t\ne x,l\)). Pairs through \(x\) fix \(\alpha_u=[u=l]\gamma_x+[u=x-e]\gamma_{x+e}\). The rest:
+\(\sum_{t\ne x,x+e}\gamma_t\{t-e,x-e\}+\sum_{t\ne x,l}\gamma_t\{t,l\}=0\).
+- *Generic* \(l\notin\{x+e,x-e,x-2e\}\): the pair \(\{x-e,u\}\) (\(u\ne x-e,x\)) gives \(\gamma_{u+e}=[u=l]\gamma_{x-e}\); so \(\gamma\) vanishes off
+  \(\{x,x+e,l+e\}\), \(\gamma_{x-e}=0\) (as \(x-e\ne l+e\)), hence \(\gamma_{l+e}=0\), \(\gamma_l=0\); finally \(\{x+e,l\}\) forces \(\gamma_{x+e}=0\). Only
+  \(\gamma_x=\alpha_l\) survives, with \(yzw\)-part \([\sigma xy]+[sly]=W_1\). Span \(=\langle K_0,W_1,Z\rangle\).
+- \(l=x+e=g^dx\): the same chain kills everything except \(\gamma_x\) and \(\gamma_l=\alpha_{x-e}\) (\(\gamma_l\) appears in neither sum); the
+  new element is \(V=l\cdot P+(x-e)\cdot P'\) with \(yzw\)-part \((x,y-c)+(x-e,y)\), and \(U:=Z+V=(l,y+c)\).
+- \(l=x-2e=g^{-2d}x\): \((x-e)\cdot P\) has \(X^2S\) part \(\{x-2e,x-e\}+\{x-e,l\}=0\), so it is pure \(yzw\): \(U=[\sigma,x-e,y]=(l,y-c)\).
+  Everything else as in the generic case.
+- \(l=x-e=g^{-d}x\): every pair contains \(x-e\); the equations read \(\gamma_u=\gamma_{u+e}\) (\(u\ne x-e,x\)), so \(\gamma\) is
+  constant \(\kappa\) on \(X\setminus\{x\}\). New element \(V'=\sum_{t\in X\setminus\{x\}}[\sigma ty]+(x-e,y)\): it has \(p-1\) terms in the
+  \(Y\)-coordinate \(y-c\), while \(K_0,W_1,Z\) together have at most 2 there; so \(V'\) never enters a unit.
+
+*Units for \(\varepsilon=0\).* Supports: \(K_0=\{(x,y)\}\), \(W_1=\{(x-e,y-c),(l,y)\}\), \(Z=\{(x,y-c),(x-e,y),(l,y+c)\}\). \(W_1\), \(Z\) never contain \(K_0\),
+\(W_1\) has weight 2, \(Z\) weight 3, \(W_1+Z\) weight 5 (weight 3 if \(l=x-e\)); so \(\langle K_0,W_1,Z\rangle\) has the single unit \(K_0\). For
+\(l=g^dx\) the span is \(\langle K_0,U,V,W_1\rangle\), for \(l=g^{-2d}x\) it is \(\langle K_0,U,W_1,Z\rangle\): pairwise disjoint supports, so
+exactly the units \(K_0,U\).
+
+*Case \(\varepsilon=1\).* In the \(X\)-group the terms \(\gamma_t[txy]\) (\(t\ne x\)) are distinct \(X^2Y\) classes, so \(\gamma_t=0\) for \(t\ne x\);
+the span part is \(\langle K_0,W_1\rangle\). Likewise in the \(Y\)-group. In the \(S\)-group the \(S^2Y\) pairs \(\{t,s\}\) (\(\alpha_t\)) and \(\{t,\sigma\}\)
+(\(\gamma_t\), \(t\ne\sigma\)) coincide only for \(\alpha_\sigma=\gamma_s\); \(\gamma_\sigma\) leaves \([\sigma sl]\) uncancelled, so \(\gamma_\sigma=0\); the \(yzw\)-part of
+\(\gamma_s\) is \(K_0\). Span \(\langle K_0,W_1\rangle\): one unit.
+
+*Rows.* Line map \(y_iz_jw_k\mapsto(j-i,\,k-\lambda i)\) is \(g\)-invariant; rows are the diagonal. Moving the \(y\)-, \(z\)-, \(w\)-variable by
+\(\delta\) moves the point by \((-\delta,-\lambda\delta)\), \((\delta,0)\), \((0,\delta)\). For \(l=g^dx\): \(U=g^{d}[g^{-d}s,x,y]\), i.e. \(K_0\) with the \(S\)-variable moved
+by \(-d\) units, i.e. by \((d,\lambda d)\), \((-d,0)\) or \((0,-\lambda d)\): never diagonal to diagonal (\(\lambda\ne1\)). For \(l=g^{-2d}x\): \(U=(x-2e,y-c)\),
+\(K_0\) with \(X\) moved by \(-2d\) and \(Y\) by \(-d\) units; over the six group assignments the displacement is diagonal iff
+\(\lambda=2\) (\(X=z,Y=w\) or \(S=z,X=y\)), \(\lambda=1/2\) or \(\lambda=-1\). \(\square\)
+
+**Verification** (`r446.py`; `r446_results.txt`): the hand-derived span equals the computed span in every
+configuration, all group permutations, \(\varepsilon=0\): \(p=7\) (\(\lambda=2,3\)): 21 168 each; \(p=11\) (\(\lambda=2,3\)): 145 200 each;
+\(p=13\), \(\lambda=2\): 292 032. Consistent with the exhaustive row counts of sections 96 and 97 (two unit rows only at \(\lambda=2\)).
