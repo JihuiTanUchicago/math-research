@@ -1,0 +1,53 @@
+name: R034 quotient and coordinate-support measurements
+on:
+  push:
+    paths: ['.github/workflows/r034-support-measurement.yml']
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  solve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rho: 10
+            seconds: 3600
+          - rho: 14
+            seconds: 1800
+    defaults:
+      run:
+        working-directory: experiments/exterior-lb/r034_generalization/decision_p7
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y libz3-dev
+      - name: Check checkpoint and controls
+        run: |
+          mkdir measurement
+          python3 audit_frontier.py | tee measurement/cover.log
+          python3 check_span_cover.py span3.cert.b64 | tee measurement/certificate.log
+          python3 decide.py 2 14 --template --full-word --cube 11111112222222 --seconds 60 > measurement/harmonic.log
+          python3 check_lb39_span.py measurement/harmonic.log | tee measurement/verified.log
+          python3 decide.py 3 14 --template --full-word --cube 11111112222222 --seconds 60 > measurement/template3.log
+          grep -Fx unsat measurement/template3.log
+          python3 audit_template.py | tee measurement/template-cert.log
+      - name: Solve unchanged unrestricted leaf
+        env:
+          RHO: ${{ matrix.rho }}
+          SECONDS_LIMIT: ${{ matrix.seconds }}
+        run: |
+          set -eo pipefail
+          python3 -c 'import json,os; assert {"rho":int(os.environ["RHO"]),"prefix":"00"} in json.load(open("frontier.json"))["pending"]'
+          python3 -u decide.py 3 "$RHO" --gauge --full-word --cube 00 --seconds "$SECONDS_LIMIT" | tee measurement/leaf.log
+          if grep -Fxq sat measurement/leaf.log; then
+            python3 verify.py measurement/leaf.log 3 "$RHO" | tee measurement/witness-check.log
+          fi
+          grep -Ex 'sat|unsat|unknown' measurement/leaf.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r034-support-rho-${{ matrix.rho }}
+          path: experiments/exterior-lb/r034_generalization/decision_p7/measurement/

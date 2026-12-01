@@ -255,3 +255,7 @@ On unrestricted, owner-free leaves of ranks 9 through 13 the radical partners ca
 ## R034 coordinate-support cut and running comparisons
 
 At p=7 and lambda=3 the rank-fourteen encoder now requires at least fifteen active pure coordinate columns. A replayable certificate checks all 228486 marked records for the fourteen-column case. The harmonic calibration retains LB39. Unrestricted timed runs are in progress at ranks 10 and 14 with prefix 00. No frontier leaf is closed. [Derivation and replay](experiments/exterior-lb/r034_generalization/decision_p7/COORDINATE_SPAN_CHECK.md).
+
+## R034 persistent measurement of the two changed models
+
+The local rank-10 and rank-14 prefix-00 attempts lost their execution environment before any solver status was logged. Their partial outputs are archived as interrupted, with zero closed leaves. A two-job workflow repeats only these changed models on persistent runners (3600 and 1800 seconds respectively). Each job checks the certificate and tests the literal harmonic LB39 witness up to coordinate and pair permutations. The coverage remains 54 pending leaves. See `.github/workflows/r034-support-measurement.yml` and `interrupted-support/` in the decision directory.
