@@ -17,8 +17,12 @@ if state.get("witness") or not state["pending"]:
 leaf = state["pending"][0]
 rho, prefix = leaf["rho"], leaf["prefix"]
 seconds = max(args.seconds,leaf.get("seconds",0))
-log = Path(f"leaf-{rho}-{prefix or 'root'}-{seconds}.log")
+owners = leaf.get("owners", [])
+suffix = "-o" + "_".join(map(str,owners)) if owners else ""
+log = Path(f"leaf-{rho}-{prefix or 'root'}{suffix}-{seconds}.log")
 command = [sys.executable,"decide.py","3",str(rho),"--gauge","--cyclic","--full-word","--cube",prefix,"--seconds",str(seconds)]
+if owners:
+    command += ["--owners", *map(str,owners)]
 with log.open("w") as out:
     subprocess.run(command,stdout=out,check=True)
 status = next(s for s in log.read_text().splitlines() if s in ("sat","unsat","unknown"))
@@ -36,9 +40,11 @@ elif len(prefix)<14:
             state["pending"].append(child)
         else:
             state["symmetry_skips"].append({**child,"shift":shift})
+elif prefix=="3"*14 and len(owners)<42:
+    state["pending"].extend({"rho":rho,"prefix":prefix,"owners":owners+[i]} for i in range(rho))
 else:
     state["pending"].append({**leaf,"seconds":seconds*2})
-state["runs"].append({"rho":rho,"prefix":prefix,"result":status,"seconds":seconds,"log":str(log)})
+state["runs"].append({**leaf,"result":status,"seconds":seconds,"log":str(log)})
 from incidence_prefix import prune
 prune(state)
 temporary = state_file.with_suffix(".tmp")

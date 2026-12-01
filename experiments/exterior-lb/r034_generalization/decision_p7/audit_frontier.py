@@ -9,8 +9,19 @@ from first_digit import actions,relabel_digit
 
 def audit(state):
     by_rank=defaultdict(list)
+    owners=defaultdict(list)
     for item in state["pending"]+state["unsat_to_certify"]:
-        by_rank[item["rho"]].append(item["prefix"])
+        if item.get("owners"):
+            assert item["prefix"]=="3"*14
+            owners[item["rho"]].append(tuple(item["owners"]))
+        else:
+            by_rank[item["rho"]].append(item["prefix"])
+    for rho, paths in owners.items():
+        paths.sort()
+        assert all(len(q)<=42 and all(0<=v<rho for v in q) for q in paths)
+        assert all(b[:len(a)]!=a for a,b in zip(paths,paths[1:]))
+        assert sum(Fraction(1,rho**len(q)) for q in paths)==1
+        by_rank[rho].append("3"*14)
     for item in state["symmetry_skips"]:
         assert smaller_rotation(item["prefix"])==item["shift"]
         by_rank[item["rho"]].append(item["prefix"])

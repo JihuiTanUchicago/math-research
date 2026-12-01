@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=()):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -110,8 +110,17 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     lines.append(f"(assert (not {row[j]}))")
             if not killed:
                 active.append(row)
+    if owners:
+        assert cube == (3,)*14 and len(owners)<=42 and all(0<=v<rho for v in owners)
+        columns=sorted({pair for quad in target for pair in combinations(quad[1:],2)})
+        for pair, owner in zip(columns,owners):
+            idx=pair_index[pair]
+            for row in active[:owner]:
+                lines.append(f"(assert (not {row[idx]}))")
+            lines.append(f"(assert {active[owner][idx]})")
+        print("first nonzero indices",owners,flush=True)
     from pure_probes import add_constraints
-    boxes, columns = add_constraints(lines,target,active,pair_index,forced_zero,full=not short_probes)
+    boxes, columns = add_constraints(lines,target,active,pair_index,forced_zero,full=not short_probes,cube=cube)
     print(f"pure projection probes={boxes} column tests={columns}",flush=True)
     if rho == p+1:
         # LB47: normalize the last projected pair using a symplectic
@@ -230,7 +239,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
             for d,minimum in enumerate(minima):
                 lines.append(f"(assert (=> (= {digit} #b{d:02b}) (bvule (concat digit0_1 digit0_0) #b{minimum:02b})))")
         print("affine group minimum first digit",minima,flush=True)
-    if full_word:
+    if full_word and cube != (3,)*14:
         from incidence import transforms
         digits=[f"(concat digit{j}_1 digit{j}_0)" for j in range(14)]
         base="(concat "+" ".join(digits)+")"
@@ -293,6 +302,7 @@ if __name__ == "__main__":
     parser.add_argument("--first",action="store_true")
     parser.add_argument("--full-word", action="store_true")
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
+    parser.add_argument("--owners",type=int,nargs="+",default=[])
     args = parser.parse_args()
     if args.full_word:
         args.first=True
@@ -309,5 +319,5 @@ if __name__ == "__main__":
         parser.error("gauge requires unrestricted factor coordinates")
     if args.orbit and args.rho != 14:
         parser.error("orbit-labelled factors are only searched at rho=14")
-    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes)
+    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners))
 

@@ -222,3 +222,8 @@ Both calibrated pure lists have cubic rank 259, leaving 35 kernel variables per 
 ### R034 direct decision: projection tests on varying pure factors
 
 The unrestricted encoder now includes all 2,660 odd-target boxes with two singleton axes; the tests use only pure coefficients. An independently generated table matches exactly. Rank-nine leaves 02 (266 probes) and 03 (full probes) timed out; the replayed partition has 38 pending leaves over ranks 8 through 14. The rank-14 harmonic control passed independent expansion; the negative template control retains its forced-coefficient certificate. The unrestricted decision is open. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/PURE_PROJECTION_CUTS.md).
+
+
+### R034 direct decision: partition of the all-threes word
+
+The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box probes. Split by first nonzero active-row indices; replayed cover has 54 pending leaves. Rank-nine parent and first child timed out at 120 and 15 seconds. The rank-14 harmonic control passed witness multiplication on its measured word. The nonharmonic decision remains open. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COLUMN_OWNERS.md).
