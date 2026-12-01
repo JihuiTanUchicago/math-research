@@ -1,0 +1,1 @@
+|Stab(B)| = 56448 expected 56448 257s

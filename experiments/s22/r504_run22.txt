@@ -1,0 +1,8 @@
+[7, 24, 35, 843, 1355, 2304] SO excluded (192 full-rank pi)
+[24, 36, 200, 781, 1293, 2304] FO excluded
+[24, 36, 263, 649, 1161, 2055] FO excluded
+[6, 24, 34, 256, 1536, 2048] split (covered by rounds 492-495)
+[24, 36, 384, 718, 1230, 2176] SO excluded (192 full-rank pi)
+[24, 36, 66, 129, 1536, 2304] SO pass 48: {'UNSAT': 48, 'UNK': 0, 'SAT': 0} 56s
+[24, 36, 128, 768, 1280, 2304] split (covered by rounds 492-495)
+[1, 2, 24, 36, 1536, 2304] split (covered by rounds 492-495)

@@ -719,3 +719,14 @@ No SAT found. Shape (2,2) not started.
   36 of 48 SO-passing \(\pi\) over the \(10^5\)-conflict budget (all of the shape \(K_1=\langle24,36\rangle\), \(K_2=\langle1536,2304\rangle\) plus two mixed forms):
   to be retried in the swapped block order (round 494 showed the encoding is order-sensitive). Progress `r503_progress.txt`.
 Throughput is about 250 candidates per core per 9 minutes, dominated by SO over many full-rank \(\pi\); A+B and B+B (2,2) not started.
+
+## Round 504: shape (2,2) reduced by stabilizers; A+A and A+B finished
+
+Full stabilizers by backtracking: \(|\mathrm{Stab}(A)|=120960\), \(|\mathrm{Stab}(B)|=56448\) (both equal \(|GL_6(\mathbb F_2)|\)/orbit size; `r504_stabB.txt`);
+stabilizers of the dim-2 killer reps: 5760 (A, \(=120960/21\)) and 1152 (B, \(=56448/49\)). Superspaces of the 4-dim base \(K_1\oplus K_2\) (10,795)
+reduced under \(\mathrm{Stab}(K_1)\times\mathrm{Stab}(K_2)\) (and the swap when \(T_1=T_2\)), 30 random generators per side (fewer generators can only split orbits).
+- **A+A** (`r504_orbits22.txt`, `r504_run22.txt`): 8 orbit reps; 3 split (covered), 2 FO-excluded, 2 SO-excluded, 1 with 48 SO-passing \(\pi\): all UNSAT
+  at \(10^6\) conflicts. This replaces the slow round-503 run (its 5 budget-outs lie in that orbit and are now settled).
+- **A+B** (`r504_AB22.txt`): 26 reps; 9 split, 7 FO, 8 SO, 2 with 64 and 192 SO-passing \(\pi\): all UNSAT. (B+A (2,2) is the same by the swap.)
+- **B+B** (`r504_BB22.txt`): 32 reps; 12 processed (all excluded: FO, SO, or 128 SAT calls UNSAT); 20 remaining.
+So 2+2 case (i) is finished except B+B (2,2) (20 reps). Remaining after that: graph shapes (c \(\ge3\)) and forms of rank \(\le5\).

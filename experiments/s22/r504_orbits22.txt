@@ -1,0 +1,4 @@
+|Stab(A)| = 120960 179s
+|Stab_A(K1)| = 5760 (expected 120960/21 = 5760 )
+superspaces 10795
+orbit representatives 8 188s
