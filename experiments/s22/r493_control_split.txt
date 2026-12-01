@@ -1,0 +1,2 @@
+CONTROL A + C(468720), s <= 3: SAT on K1=[24, 36] K2=[1, 2, 4, 8] {'killers': 1, 'fo_excl': 0, 'so_excl': 0, 'sat_calls': 2, 'unk': 0}
+3.6s

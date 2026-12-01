@@ -423,3 +423,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R089 <- R088, arXiv:2606.28473 orbit count, r488 procedure.
 
 - Round 492: analysis only (2+2 additivity).
+
+- Round 493: tooling only.

@@ -1,0 +1,8 @@
+  (2,4) K1=[4, 49] K2=[1, 4, 10, 32]: FO full-rank 6720, SO survivors 1728
+  (2,4) K1=[4, 49] K2=[7, 10, 19, 33]: FO full-rank 1344, SO survivors 192
+  (2,4) K1=[4, 49] K2=[1, 6, 10, 34]: FO full-rank 1344, SO survivors 576
+  (2,4) K1=[4, 49] K2=[1, 2, 4, 8]: FO full-rank 1344, SO survivors 1344
+  (3,3) K1=[8, 19, 34] K2=[8, 19, 34]: FO full-rank 640, SO survivors 16
+  (3,3) K1=[8, 19, 34] K2=[4, 8, 32]: FO full-rank 3136, SO survivors 192
+  (3,3) K1=[8, 19, 34] K2=[9, 23, 34]: FO full-rank 112, SO survivors 0
+  (3,3) K1=[4, 8, 32] K2=[8, 19, 34]: FO full-rank 3136, SO survivors 192

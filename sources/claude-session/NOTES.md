@@ -4791,3 +4791,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rw (round 491) R089: ADD-K2 holds up to 7 vars; all 7-var cubics have strength <= 2. Next: 8 vars (31 orbits; strength 3 may appear, needs a 3-pair structured procedure) or 2+2 sums.
 
 ## 6rx (round 492) 2+2: FO weak; need ~1e5 fixed-form SAT calls (reduce by Stab(K) on pi) + graph shapes + rank<=5 forms.
+
+## 6ry (round 493) 2+2 pipeline FO->SO->fixed SAT works (controls). Remaining ~2.3k SAT calls for A+A; run in 9-min chunks with resume (skip killers done).

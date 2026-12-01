@@ -566,3 +566,20 @@ B = orbit 357120, rep 045+123 = \(xuv\oplus x'u'v'\)); 12 variables, exclude 3 p
 Conclusion: unlike \(\det_3\oplus\det_3'\) (archive round 244, settled by FO alone), FO is weak here; the 2+2 case needs the fixed-form step
 (one \(Sp(6)\)-gauge SAT per full-rank \(\pi\), about \(10^5\) calls before further reduction by \(\mathrm{Stab}(K)\)), plus graph shapes (including the
 diagonal graph killers for \(T_1\cong T_2\)) and forms of rank \(\le5\). Not decided this round.
+
+## Round 493: 2+2 additivity, second-order filter and fixed-form SAT (partial)
+
+New in `experiments/s22/r493_fixed.py`:
+- `fixed3`: \(Sp(6)\) gauge, forms fixed to a symplectic basis of a full-rank FO solution \(\pi\), SAT with 3 pairs on 12 variables, about 0.2 s per call.
+- `so_test`: K-graded second-order test in symplectic coordinates. Write \(Q_j=C_j+\sum_l z_l n_{jl}+(\text{K-quadratic})\) with \(n_{jl}\) linear in the complement. (L) in
+  K-degree 2 gives \(n_{jl}+n_{lj}=\) coefficients of \(T\); (S) in K-degree 1 gives, for each \(l\), \(\sum_k C_{2k+1}n_{2k,l}+C_{2k}n_{2k+1,l}=0\). Linear in the
+  216 unknown bits; inconsistency excludes \(\pi\).
+- A bug was caught by the positive control: the first version dropped the terms \(z_j n_{jj}\) of \(Q_j\) (they vanish in (L) but not in (S)) and excluded
+  everything, including planted decompositions. Fixed.
+
+Controls (`r493_control.txt`, `r493_control_split.txt`): 4/4 planted rank-6 3-pair decompositions on random 12-variable data found through
+FO -> SO -> fixed SAT; and \(A\oplus C\) with \(C\) the strength-1 orbit 468720 (so \(s\le3\)) found SAT on the split killer pipeline.
+
+Partial runs (`r493_AA.txt`, `r493_BB.txt`, 9 minutes each, no SAT found so far): SO cuts the full-rank \(\pi\) by a factor 4 to 40 (e.g. 6720 -> 960, 640 -> 16;
+three representative killers now fully excluded by SO, 112 -> 0). Remaining SAT calls: about 2,300 for A+A, more for A+B and B+B; each about 0.2 s.
+Not decided this round.

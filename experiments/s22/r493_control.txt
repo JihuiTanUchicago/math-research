@@ -1,0 +1,4 @@
+control 0: |T|=89 FO full-rank 1344, SO pass 1344, fixed-form: SAT found (1.7s)
+control 1: |T|=75 FO full-rank 1344, SO pass 1344, fixed-form: SAT found (1.8s)
+control 2: |T|=78 FO full-rank 1344, SO pass 1344, fixed-form: SAT found (2.5s)
+control 3: |T|=88 FO full-rank 1344, SO pass 1344, fixed-form: SAT found (1.8s)
