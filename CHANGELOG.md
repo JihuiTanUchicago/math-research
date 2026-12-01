@@ -677,3 +677,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 404 — 2026-12-01
 
 - Correction: section 57 claimed grounded classes are isolated; r421.py shows edges between grounded classes exist. Corrected statement: components of grounded classes contain no other class (section 58). No new result.
+
+## Round 405 — 2026-12-01
+
+- R057: remaining configurations reduced to two all-sharing families (A) perfect matching, (B) partner sharing a variable (r422.py; reduction of classes 2-4 and self-cancelling proved).

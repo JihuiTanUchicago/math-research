@@ -2040,3 +2040,25 @@ grounded classes contain no non-grounded class: then the covered rows are the
 grounded rows, at most 2. The lemma to prove is: **every edge at a grounded class
 ends at a grounded class** (in configurations with a disjoint pair of different
 types and \(P\ne P'\)). Not yet proved.
+
+## 59. The remaining R057 configurations are all-sharing (round 405)
+
+**Reduction (proved).** Let \(a,b\) be disjoint of different types, \(P\ne P'\), and let
+\(c,d\) be of different types. In partner classes 2, 3, 4 of section 53 an equality
+\([c\,\cdot]=[d\,\cdot]\) of quartic classes with a common partner (\(a\) or \(b\)) forces
+type\((c)=\)type\((d)\) (the profiles must agree), and a self-cancelling \(m\)
+(\([ma]=[mb]\)) needs a translation carrying \(a\) to \(b\) while fixing \(m\), impossible
+for disjoint \(a,b\) of different types unless the translation is trivial. So only
+class 1 with SS/SS remains: every monomial of \(P\) shares a variable with every
+monomial of \(P'\).
+
+**Data** (`r422.py`, \(p=11\), \(\lambda=3\)): the remaining configurations are exactly
+
+- (A) \(c,d\) disjoint (a perfect matching between \(a\) and \(b\), \(P+P'\) a product of two
+  binomials), with the shared group of the types of \(c,d\) equal to that of \(a,b\):
+  1 320 configurations, at most 1 row;
+- (B) \(c,d\) share a variable of \(a\) or of \(b\), e.g. \(P=a_1(b_1+b_2)\), \(P'=a_1a_2+b_1b_2\),
+  shared groups different: 5 280 configurations, at most 1 row.
+
+So R057 for all primes reduces to: in (A) and (B) at most 2 rows (observed 1).
+These are two explicit families with three free parameters after translation.

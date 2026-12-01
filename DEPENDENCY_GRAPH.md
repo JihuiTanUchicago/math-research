@@ -247,3 +247,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 403: R057 isolation lemma (data).
 
 - Round 404: correction of the R057 isolation statement.
+
+- Round 405: R057 reduction to families (A), (B).

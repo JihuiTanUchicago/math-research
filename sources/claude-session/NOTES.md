@@ -4615,3 +4615,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6om (round 403) r420: remaining configs: 4 grounded classes, all isolated. Isolation lemma -> R057 all primes. Proof = exclude translate coincidences of pairs of G.
 
 ## 6on (round 404) CORRECTION: grounded classes not isolated (10560 edges, r421), but components contain only grounded classes. Lemma to prove restated.
+
+## 6oo (round 405) Remaining R057 = SS/SS only: (A) matching, s0=s1, 1320 cfg; (B) partner shares, s0!=s1, 5280 cfg; max 1 row each. Next: prove <=2 for A, B.

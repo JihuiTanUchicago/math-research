@@ -1,0 +1,2 @@
+(('SS', 'SS'), 'partner disjoint', 's0=s1') configurations 1320 max rows 1
+(('SS', 'SS'), 'partner shares', 's0!=s1') configurations 5280 max rows 1
