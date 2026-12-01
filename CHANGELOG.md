@@ -1142,3 +1142,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 508 — 2026-12-01
 
 - 2+2 case (ii) graph killers complete, all excluded by FO/SO (no SAT). All rank-6 decompositions excluded; remaining: forms of rank <= 5.
+
+## Round 509 — 2026-12-01
+
+- 2+2 case (iii) rank 4 excluded (isotropic kernel: linear test; symplectic kernel: W not a product of two quadrics); controls 5/5. Remaining: rank 5.

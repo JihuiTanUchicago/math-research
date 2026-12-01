@@ -4823,3 +4823,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sm (round 507) next: enumerate K = P1+P2+G_theta(+w) for (1,1) B+B and (2,1)/(1,2), reduce by Stab(P1) x Stab(P2) (and swap), FO->SO->SAT.
 
 ## 6sn (round 508) only case (iii) rank<=5 left for 2+2. Need Sp(6) normal forms of the slot map with kernel N of dim 6-r (orbits of subspaces of the symplectic F2^6 by dimension and radical rank), FO-type filters for rank 5/4, killers of dim <= 5 (split K1+K2 with dims (2,2),(2,3),(3,2), plus non-split?).
+
+## 6so (round 509) rank 5 next: killers dim 5 = split (2,3),(3,2), non-split (2,2)+w, B+B (1,1)+G_theta; slot N=<e1>: per hyperplane P of K (31) one m1; FO5: sum_{P} pi C C + C_m1 b0 = 0 mod K linear in (pi on P, b0); need pi nondegenerate on P.

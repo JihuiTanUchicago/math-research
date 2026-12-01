@@ -790,3 +790,16 @@ A+B (1,2) is impossible (A has no dim-1 subspace of deficiency 2); (1,2) for B+B
 
 **State of 2+2 for A, B:** every 3-pair decomposition whose six forms are linearly independent is excluded (split killers, rounds 492-495;
 case (i), rounds 500-506; case (ii), rounds 507-508) [comp]. Remaining: case (iii), decompositions whose forms span dimension \(\le5\).
+
+## Round 509: 2+2 case (iii), forms of rank 4: excluded
+
+Killers of dim 4 of \(T_1\oplus T_2\) are exactly the split ones \(K_1\oplus K_2'\) with \(\dim K_i=2\) (SPLIT and the deficiency table: a graph part needs
+\(c\ge3\) with \(a+b\le1\), impossible). One orbit rep per pair. Slot maps of rank 4 up to \(Sp(6)\): kernel \(N\) of dim 2, isotropic or symplectic.
+- **Isotropic** \(N=\langle e_1,e_2\rangle\): slots \(l_1=l_2=0\); up to \(\mathrm{Stab}(N)\) one choice per plane \(Q_2=\langle l_3,m_3\rangle\subset K\) (35). With independent forms (FO):
+  \(C_{m_1}b_1+C_{m_2}b_2+C_{l_3}C_{m_3}\equiv0\) mod \((K)\), linear in the free quadrics \(b_1,b_2\). Result (`r509_rank4.txt`): 35/35 excluded for A+A, A+B, B+B.
+- **Symplectic** \(N=\langle e_1,f_1\rangle\): pair 1 formless; one choice per nondegenerate alternating form on \(K\) (28). Then (S) mod \((K)\) says
+  \(W=C_{l_2}C_{m_2}+C_{l_3}C_{m_3}\) is a product \(A_1B_1\) of two quadrics in the 8 complement variables; decided by a small exact SAT (`r509_symp.py`):
+  for all three pairs, 28/28 \(W\) are nonzero and **not** products: excluded. (Plain fixed-form SAT on the full 12-variable problem gave
+  only budget-outs, `r509_rank4.txt`; the reduction made it decidable.)
+Controls (`r509_control.txt`): planted rank-4 decompositions of both types: 5/5 recognised (W a product; isotropic test not excluding).
+**Rank 4 is excluded for A+A, A+B, B+B.** Remaining: rank 5.

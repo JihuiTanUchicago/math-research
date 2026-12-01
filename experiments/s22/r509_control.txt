@@ -1,0 +1,1 @@
+symplectic-type control: 5/5 planted W recognised as products; isotropic-type control: 5/5 not excluded

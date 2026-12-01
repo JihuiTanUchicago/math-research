@@ -1,0 +1,3 @@
+166656+166656 K=[24, 36, 1536, 2304]: isotropic-type slot choices excluded 35/35; symplectic-type (28 forms) SAT: {'UNSAT': 0, 'UNK': 28, 'SAT': 0} (107s)
+166656+357120 K=[24, 36, 256, 3136]: isotropic-type slot choices excluded 35/35; symplectic-type (28 forms) SAT: {'UNSAT': 0, 'UNK': 28, 'SAT': 0} (107s)
+357120+357120 K=[4, 49, 256, 3136]: isotropic-type slot choices excluded 35/35; symplectic-type (28 forms) SAT: {'UNSAT': 0, 'UNK': 28, 'SAT': 0} (125s)
