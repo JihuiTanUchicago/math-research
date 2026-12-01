@@ -1214,3 +1214,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 526 — 2026-12-01
 
 - slice_strength_all_fields.tex extended with R093 and the open range; status file STATUS_CLAUDE_2026-12-01c.md.
+
+## R034: completed durable measurements and dual projection probes
+
+Reconciled both verified ZIP archives from run 46680280469. The unrestricted prefix-00 leaves timed out at rank ten (3600.71 s) and rank fourteen (1807.32 s). An equivalent optional row-span encoding reduced the rank-ten 02 probe assertions from 2534 to 282. The 90-second test also timed out. All 54 leaves remain pending. The harmonic control independently reproduces LB39. [Derivation, measurements and replay](experiments/exterior-lb/r034_generalization/decision_p7/DUAL_PROBES.md).

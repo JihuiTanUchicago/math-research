@@ -1,0 +1,6 @@
+3x3 matrices: 512; all 1536 anchor tests agree
+seven-coordinate matrices: 1000; all 7000 anchor tests agree
+forced pure columns=2 residual boxes=2532
+dual False assertions 2534 SMT-LIB bytes 1505071
+dual probe equations=280 selectors=800
+dual True assertions 282 SMT-LIB bytes 152522

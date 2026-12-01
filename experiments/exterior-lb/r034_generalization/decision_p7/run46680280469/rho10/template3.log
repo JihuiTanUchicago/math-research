@@ -1,0 +1,13 @@
+Z3 4.8.12.0
+forced pure columns=14 residual boxes=1764
+pure projection probes=2660 column tests=3122
+coordinate-span certificate: at least 15 active pure columns
+rho=14 local=False template=True orbit=False centers=False gauge=False matching=None cube=(1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2)
+coefficient equations emitted=28 AND occurrences=28
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+full incidence parity-word normalization
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=60000
+unsat
+(:reason-unknown "")
+elapsed_seconds=0.05

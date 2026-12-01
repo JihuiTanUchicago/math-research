@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=()):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -120,7 +120,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
             lines.append(f"(assert {active[owner][idx]})")
         print("first nonzero indices",owners,flush=True)
     from pure_probes import add_constraints
-    boxes, columns = add_constraints(lines,target,active,pair_index,forced_zero,full=not short_probes,cube=cube)
+    boxes, columns = add_constraints(lines,target,active,pair_index,forced_zero,full=not short_probes,cube=cube,dual=dual_probes)
     print(f"pure projection probes={boxes} column tests={columns}",flush=True)
     if p == 7 and lam == 3 and rho == 14 and 3 not in cube:
         # Each target needs one pure edge. The checked coordinate-span
@@ -332,8 +332,11 @@ if __name__ == "__main__":
     parser.add_argument("--first",action="store_true")
     parser.add_argument("--full-word", action="store_true")
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
+    parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
     parser.add_argument("--owners",type=int,nargs="+",default=[])
     args = parser.parse_args()
+    if args.dual_probes and args.short_probes:
+        parser.error("dual probes encode the full family")
     if args.full_word:
         args.first=True
     if args.first:
@@ -349,5 +352,5 @@ if __name__ == "__main__":
         parser.error("gauge requires unrestricted factor coordinates")
     if args.orbit and args.rho != 14:
         parser.error("orbit-labelled factors are only searched at rho=14")
-    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners))
+    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes)
 

@@ -259,3 +259,7 @@ At p=7 and lambda=3 the rank-fourteen encoder now requires at least fifteen acti
 ## R034 persistent measurement of the two changed models
 
 The local rank-10 and rank-14 prefix-00 attempts lost their execution environment before any solver status was logged. Their partial outputs are archived as interrupted, with zero closed leaves. A two-job workflow repeats only these changed models on persistent runners (3600 and 1800 seconds respectively). Each job checks the certificate and tests the literal harmonic LB39 witness up to coordinate and pair permutations. The coverage remains 54 pending leaves. See `.github/workflows/r034-support-measurement.yml` and `interrupted-support/` in the decision directory.
+
+## R034: completed durable measurements and dual projection probes
+
+Reconciled both verified ZIP archives from run 46680280469. The unrestricted prefix-00 leaves timed out at rank ten (3600.71 s) and rank fourteen (1807.32 s). An equivalent optional row-span encoding reduced the rank-ten 02 probe assertions from 2534 to 282. The 90-second test also timed out. All 54 leaves remain pending. The harmonic control independently reproduces LB39. [Derivation, measurements and replay](experiments/exterior-lb/r034_generalization/decision_p7/DUAL_PROBES.md).

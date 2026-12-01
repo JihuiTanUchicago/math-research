@@ -961,6 +961,27 @@
       "result": "unknown",
       "seconds": 90,
       "log": "leaf-10-00-90.log"
+    },
+    {
+      "rho": 10,
+      "prefix": "00",
+      "seconds": 3600,
+      "log": "run46680280469/rho10/leaf.log",
+      "result": "unknown"
+    },
+    {
+      "rho": 14,
+      "prefix": "00",
+      "seconds": 1800,
+      "log": "run46680280469/rho14/leaf.log",
+      "result": "unknown"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "seconds": 90,
+      "log": "dual-leaf10-02.log",
+      "result": "unknown"
     }
   ],
   "unsat_to_certify": [],

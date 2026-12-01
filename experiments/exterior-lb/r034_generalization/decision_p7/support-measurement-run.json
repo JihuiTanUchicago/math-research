@@ -2,20 +2,30 @@
   "run_id": 46680280469,
   "commit": "b70808eb5091205bc187671661a8d872921aaa38",
   "event": "push",
-  "status_at_observation": "in_progress",
+  "status_at_observation": "completed",
   "jobs": [
     {
       "id": 142759385190,
       "name": "solve (14, 1800)",
-      "active_step": "Solve unchanged unrestricted leaf",
-      "checkpoint_and_controls": "success"
+      "checkpoint_and_controls": "success",
+      "conclusion": "success",
+      "solver_result": "unknown",
+      "solver_reason": "timeout",
+      "log": "run46680280469/rho14/leaf.log",
+      "artifact_id": 15509146347,
+      "verified_zip_digest": "sha256:eded07e9f0c92d8fe895bd58daf9d6815ab8702fbc63803a951e01e84b855df6"
     },
     {
       "id": 142759385532,
       "name": "solve (10, 3600)",
-      "active_step": "Solve unchanged unrestricted leaf",
-      "checkpoint_and_controls": "success"
+      "checkpoint_and_controls": "success",
+      "conclusion": "success",
+      "solver_result": "unknown",
+      "solver_reason": "timeout",
+      "log": "run46680280469/rho10/leaf.log",
+      "artifact_id": 15509724944,
+      "verified_zip_digest": "sha256:e1fb4512d8789e46a0e71192e8187db3397ab03c50f3d6f05825dc794732d8ac"
     }
   ],
-  "instruction": "Collect leaf.log from both completed jobs before any retry. An unverified UNSAT result needs a proof before closing a leaf."
+  "instruction": "Both completed artifacts were reconciled. Keep both leaves pending. Avoid reruns with unchanged settings."
 }

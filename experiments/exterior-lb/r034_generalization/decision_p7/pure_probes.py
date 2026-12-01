@@ -19,7 +19,7 @@ def probes(target, full=True):
     return sorted(boxes)
 
 
-def add_constraints(lines, target, active, pair_index, zeros, full=True, cube=()):
+def add_constraints(lines, target, active, pair_index, zeros, full=True, cube=(), dual=False):
     spans = {}
     def nonzero(left,right):
         key = (left,right)
@@ -36,7 +36,6 @@ def add_constraints(lines, target, active, pair_index, zeros, full=True, cube=()
         lines.append(f"(define-fun {name} () Bool {value})")
         spans[key] = name
         return name
-    boxes = probes(target, full)
     required = set()
     for (_,y,z,w), digit in zip(sorted(target),cube):
         a,b = digit&1,digit>>1
@@ -45,6 +44,37 @@ def add_constraints(lines, target, active, pair_index, zeros, full=True, cube=()
                 required.add(tuple((v,) for v in pair))
     for pair in sorted(required):
         lines.append(f"(assert {nonzero(*pair)})")
+    if dual:
+        assert full
+        gates = selectors = 0
+        for _, *triple in sorted(target):
+            for axis,anchor in enumerate(triple):
+                a,b = [v for v in triple if v != anchor]
+                opposite = ((a,), (b,))
+                if opposite in required:
+                    continue
+                guard = nonzero(*opposite)
+                terms = [[] for _ in range(7)]
+                for neighbor in (a,b):
+                    for row in active:
+                        coeffs = [row[pair_index[tuple(sorted((v, neighbor)))]] for v in range(2+7*axis,9+7*axis)]
+                        if all(x in zeros for x in coeffs):
+                            continue
+                        name = f"dual{selectors}"
+                        selectors += 1
+                        lines.append(f"(declare-const {name} Bool)")
+                        for t,x in enumerate(coeffs):
+                            if x not in zeros:
+                                terms[t].append(f"(and {name} {x})")
+                for t, ts in enumerate(terms):
+                    dot = "(xor " + " ".join(ts) + ")" if len(ts)>1 else next(iter(ts),"false")
+                    if t != (anchor-2)%7:
+                        dot = "(not "+dot+")"
+                    lines.append(f"(assert (or {guard} {dot}))")
+                    gates += 1
+        print(f"dual probe equations={gates} selectors={selectors}",flush=True)
+        return gates,len(spans)
+    boxes = probes(target, full)
     retained = 0
     for box in boxes:
         pairs = list(combinations(box,2))
