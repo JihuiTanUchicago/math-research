@@ -794,3 +794,7 @@ The full coordinate group has order 336 at lambda three, giving 804,460 formal p
 ### R034 direct decision: coefficient simplification
 
 At pure rank eight the existing LB47 equations imply all 5,985 pure quartet equations. Compiling this identity and explicit zero coefficients leaves 2,870 quartic equations with 71,400 bilinear term occurrences. Unrestricted leaves 00 and 02 at rank eight timed out. The audited frontier contains 32 pending leaves across ranks 8 through 14; the next leaf is 03 at rank eight. The LB39 control passed independent multiplication at rank fourteen. The matching nonharmonic support has a replayable forced off-target coefficient. Unrestricted nonharmonic strength is still in {7,8}. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COEFFICIENT_SIMPLIFICATION.md).
+
+## Round 432 — 2026-12-01
+
+- F024: six-row pairs at p = 13 used for a full decomposition: 82 products (verified), worse than 76. New tool r439/r440 (decomposition from pure parts, witness for r372).

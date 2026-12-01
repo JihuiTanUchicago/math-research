@@ -1,0 +1,2 @@
+p13_5prod.json p 13 lambda 3 products 82 equals Q_p: True | (p^2+1)/2 = 85
+r393 rank<=10 on this witness: UNKNOWN after 504 s (total would be 75); r392 local search 450 s x2: no improvement (rank 17)

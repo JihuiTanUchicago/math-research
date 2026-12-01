@@ -2676,3 +2676,19 @@ for \(\lambda=3\) at least \(p=13\). Plausible form: for fixed non-harmonic \(\l
 sufficiently large \(p\), \(k\) products cover at most \(3k-1\) rows. Effect on records: at
 \(p=13\), \(\lambda=3\), pairs covering 6 rows exist, so the \(\lambda=3\) entry 76 at \(p=13\) may be
 improvable.
+
+## 86. Using the six-row pairs at p = 13 (round 432)
+
+`r439.py`/`r440.py` build a full decomposition from pure parts: solve the linear parts row by
+row (Gaussian elimination over the generators), add monomial rows, group the
+\(x\)-degree-2 residual by distinct quadrics, and write a witness for `r372.py`.
+Calibration: R040 with copies at shifts 0, 5 at \(p=11\): 63 products, verified.
+
+At \(p=13\), \(\lambda=3\) the six-row pair (section 85, rows \(\{0,1,2,3,6,8\}\)) has no translate
+disjoint from itself; the best two copies (row shifts 12, 8) cover 11 rows, and the
+remaining rows \(\{4,6\}\) are covered by one product \(P'=y_0z_4\), \(P=y_0z_6+y_0w_6\) (`r441.py`).
+Five orbit products cover all 13 rows; with grouped corrections the decomposition
+has **82** products (`witness_r440_lam3_p13_82.json`, verified by r372). That is worse than
+the record 76: the corrections (17 distinct quadrics) are too many. Exact SAT for
+rank \(\le10\) (total 75) on these pure parts: UNKNOWN after 504 s; local search (2 x 450 s):
+no improvement. The six-row pairs do not improve the \(p=13\) record by this route.

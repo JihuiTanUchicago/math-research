@@ -301,3 +301,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 430: refined conjecture (3k - 1, non-harmonic).
 
 - Round 431: F023 (special primes).
+
+- Round 432: F024.

@@ -64,3 +64,7 @@ r397.py: allowing x-x monomials in orbit factors and/or general free products ma
 ## F023: refined three-rows conjecture without a primality exception (round 431)
 
 The statement "for non-harmonic lambda, k orbit products cover at most 3k - 1 rows" (section 84 of proofs/R034_GENERALIZATION_CLAUDE_01.md) is false as stated: at p = 13 two products cover 6 rows for lambda = 3, 5, 8 (verified independently, r438.py). These lambda satisfy lambda^2+lambda+1 = 0 or lambda^2 = -1 mod 13. The conjecture must exclude finitely many primes for each lambda.
+
+## F024: six-row pairs at p = 13 for the record (round 432)
+
+Two copies of the p = 13 six-row pair plus one two-row product cover all rows with 5 orbit products, but the grouped corrections (17) give 82 products, worse than the record 76; exact SAT for rank <= 10 was UNKNOWN (504 s), local search found no improvement. Section 86 of proofs/R034_GENERALIZATION_CLAUDE_01.md.

@@ -4669,3 +4669,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pn (round 430) r437: k=2 lambda3 still 5 with binomial P'; k=3 lambda3 8. Pattern 3k-1 = hub-and-spokes. Refined conjecture.
 
 ## 6po (round 431) k=4 l3 p11: 11; k=3 l2: 9. p=13 pairs give 6 rows for lambda 3,5,8 (lambda^2+lambda+1, lambda^2+1 = 0 mod 13). F023. Record p=13 lambda3 (76) may improve.
+
+## 6pp (round 432) r440 builds witness from pure parts; p13 pair route 82 (corr 17) > 76. SAT rank<=10 UNKNOWN. F024.
