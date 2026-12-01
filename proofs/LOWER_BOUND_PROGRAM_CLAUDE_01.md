@@ -730,3 +730,10 @@ reduced under \(\mathrm{Stab}(K_1)\times\mathrm{Stab}(K_2)\) (and the swap when 
 - **A+B** (`r504_AB22.txt`): 26 reps; 9 split, 7 FO, 8 SO, 2 with 64 and 192 SO-passing \(\pi\): all UNSAT. (B+A (2,2) is the same by the swap.)
 - **B+B** (`r504_BB22.txt`): 32 reps; 12 processed (all excluded: FO, SO, or 128 SAT calls UNSAT); 20 remaining.
 So 2+2 case (i) is finished except B+B (2,2) (20 reps). Remaining after that: graph shapes (c \(\ge3\)) and forms of rank \(\le5\).
+
+## Round 505: B+B (2,2) continued
+
+`r504_pair22.py` now skips processed reps, splits work by index (PART) and takes a SAT budget (BUDGET). Results (`r505_BB22.txt`, budget
+\(10^5\)): of the 20 remaining reps, 14 settled (split, SO-excluded, or all SO-passing \(\pi\) UNSAT); open: rep `[4,8,49,256,706,3136]` with 8 of 192 \(\pi\)
+over budget, rep `[2,4,49,256,1033,2121]` with 32 of 192 over budget, rep `[2,4,49,256,1096,2056]` (576 SO-passing \(\pi\)) still running, and the
+remaining reps of index class 0 mod 4 behind it. No SAT anywhere.

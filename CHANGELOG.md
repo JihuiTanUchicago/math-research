@@ -1126,3 +1126,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 504 — 2026-12-01
 
 - 2+2 case (i) (2,2): stabilizer reduction (10,795 -> 8/26/32 reps); A+A, A+B excluded; B+B 12/32 reps excluded.
+
+## Round 505 — 2026-12-01
+
+- B+B (2,2): 14 of 20 remaining reps settled; 3 open (budget-outs / slow); no SAT.

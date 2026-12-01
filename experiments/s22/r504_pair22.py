@@ -32,15 +32,23 @@ def is_split(K):
     low = [v for v in range(1, 64) if len(rref(K + [v])) == len(K)]
     high = [v << 6 for v in range(1, 64) if len(rref(K + [v << 6])) == len(K)]
     return len(rref(low + high)) == 6
-for K in R:
+import os
+BUDGET = int(os.environ.get('BUDGET', 10**6)); PART, PARTS = map(int, os.environ.get('PART', '0/1').split('/'))
+SKIP = set()
+if len(sys.argv) > 3 and os.path.exists(sys.argv[3]):
+    for l in open(sys.argv[3]):
+        if l.startswith('['): SKIP.add(l[:l.index(']') + 1])
+for idx, K in enumerate(R):
+    if str(K) in SKIP or idx % PARTS != PART: continue
     t0 = time.time()
     if is_split(K): print(K, 'split', flush=True); continue
     Sy, sols, full = fo_solutions(S, K)
     if not full: print(K, 'FO excluded', flush=True); continue
     sp = [x for x in full if so_test(Sy, x)]
     if not sp: print(K, f'SO excluded ({len(full)})', flush=True); continue
+    print(K, f'SO pass {len(sp)} -> SAT phase', flush=True)
     res = {'UNSAT': 0, 'UNK': 0, 'SAT': 0}
     for x in sp:
-        r = fixed3(Sy, x, 10**6); res[r] += 1
+        r = fixed3(Sy, x, BUDGET); res[r] += 1
         if r == 'SAT': print('SAT FOUND', K, x, flush=True); break
     print(K, f'SO pass {len(sp)}: {res} {time.time()-t0:.0f}s', flush=True)

@@ -4815,3 +4815,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6si (round 503) speed needed for (2,2): vectorize SO per K (same C_j, only pi changes) or symmetry Stab(K1+K2 base) on superspaces. Retry 5 UNK candidates swapped.
 
 ## 6sj (round 504) finish B+B (2,2) (20 reps): rerun r504_pair22.py 357120 357120 needs /tmp/stab*.pkl (recompute via r504_stabA.py, r504_stabB.py, ~3-4 min each) and add skip of processed reps.
+
+## 6sk (round 505) B+B (2,2) open reps: retry budget-outs in swapped orientation with 1e6, run the 576-pi rep in parts; then case (ii) graphs.

@@ -1,0 +1,25 @@
+357120+357120: |Stab(K1)| = 1152, |Stab(K2)| = 1152
+superspaces 10795, orbit reps 32
+357120+357120: |Stab(K1)| = 1152, |Stab(K2)| = 1152
+superspaces 10795, orbit reps 32
+[4, 49, 74, 256, 1544, 2562] SO pass 64 -> SAT phase
+[4, 49, 74, 256, 1544, 2562] SO pass 64: {'UNSAT': 64, 'UNK': 0, 'SAT': 0} 50s
+[4, 16, 33, 256, 512, 3136] split
+[4, 49, 256, 539, 1115, 2075] SO excluded (192)
+[4, 49, 136, 256, 1090, 2050] SO pass 128 -> SAT phase
+[4, 49, 136, 256, 1090, 2050] SO pass 128: {'UNSAT': 128, 'UNK': 0, 'SAT': 0} 50s
+[4, 26, 43, 128, 256, 3136] split
+[4, 49, 256, 641, 1098, 2058] SO pass 16 -> SAT phase
+[4, 49, 256, 641, 1098, 2058] SO pass 16: {'UNSAT': 16, 'UNK': 0, 'SAT': 0} 2s
+[4, 8, 49, 256, 706, 3136] SO pass 192 -> SAT phase
+[4, 8, 49, 256, 706, 3136] SO pass 192: {'UNSAT': 184, 'UNK': 8, 'SAT': 0} 95s
+[4, 24, 41, 67, 256, 3075] SO pass 64 -> SAT phase
+[4, 24, 41, 67, 256, 3075] SO pass 64: {'UNSAT': 64, 'UNK': 0, 'SAT': 0} 138s
+[1, 4, 16, 32, 256, 3136] split
+[4, 11, 18, 35, 256, 3136] split
+[2, 4, 49, 256, 1033, 2121] SO pass 192: {'UNSAT': 160, 'UNK': 32, 'SAT': 0} 342s
+[4, 49, 81, 145, 256, 3089] SO excluded (1344)
+[4, 24, 41, 256, 576, 3136] split
+[4, 49, 138, 256, 514, 3136] SO pass 192: {'UNSAT': 192, 'UNK': 0, 'SAT': 0} 46s
+[4, 9, 16, 33, 256, 3136] split
+IN PROGRESS: [2, 4, 49, 256, 1096, 2056] SO pass 576 (SAT phase not finished in two 9.5-min chunks)
