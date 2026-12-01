@@ -357,3 +357,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 458: data only.
 
 - R073 (round 459): R065, R068 -> R073 (|sigma|=2 group lemmas).
+
+- R074 (round 460): R073(a) -> R074 (|sigma|=2, L in one group).

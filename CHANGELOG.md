@@ -919,3 +919,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 459 — 2026-12-01
 
 - New: R073 (PENDING AUDIT), group lemmas for |sigma|=2, |L|=1. Section 113; r459.py.
+
+## Round 460 — 2026-12-01
+
+- New: R074 (PENDING AUDIT), |sigma|=2 with L in one group: only unit K0 (eps=0; eps=1 with |L|=1); |sigma|=2, |L|=1 gives at most one row. Section 114 (also corrects an over-claim in the first checker version); r460.py.

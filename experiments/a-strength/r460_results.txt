@@ -1,0 +1,3 @@
+p 7 lam 3 |sigma|=2, L in X: claims hold in 2160 cases; mismatches 0
+p 11 lam 2 |sigma|=2, L in X: claims hold in 6480 cases; mismatches 0
+p 7 lam 2 |sigma|=2, L in X: claims hold in 2160 cases; mismatches 0

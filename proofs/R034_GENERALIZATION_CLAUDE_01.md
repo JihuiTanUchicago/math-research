@@ -3240,3 +3240,30 @@ The exhaustive data of section 112 (only \(K_0\)) is the target; the type enumer
 **Verification** (`r459.py`, `r459_results.txt`): (a) computed \(Y\)-group \(yzw\)-span versus \(\langle K_0,B\rangle\), (b) exact \(X\)-kernel
 support versus the bound, all permutations, all pairs \(d_1<d_2\), all \(x,l\): \(p=7\), \(\lambda=3\): (a) 3 780, (b) 2 520 cases;
 \(p=11\), \(\lambda=2\): (a) 29 700, (b) 23 760 cases; no failure.
+
+## 114. R074: |sigma| = 2 with L in one group (round 460)
+
+**Theorem R074.** Let \(P'=s(x+y)\), \(P=\sigma_1(x+y)+\sigma_2(x+y)+sL+\varepsilon xy\) with \(\sigma_i=g^{d_i}s\) distinct, \(\emptyset\ne L\subseteq X\) (or \(\subseteq Y\)).
+If \(\varepsilon=0\), or \(\varepsilon=1\) and \(|L|=1\), the only \(yzw\) unit vector of the span is \(K_0\). In particular \(|\sigma|=2\), \(|L|=1\) gives
+**at most one row for every \(\lambda\)**.
+
+*Proof.* \(\varepsilon=0\). The \(S\)-group has no \(yzw\) output. The \(Y\)-group gives \(\langle K_0,B\rangle\), \(B=\sum_i[\sigma_ixy]+\sum_{l\in L}[sly]\) (R073(a); its
+proof uses only \(L_Y=\emptyset\)). In the \(X\)-group, \(t\cdot P\) has \(yzw\)-output \(\sum_i(t-e_i,\,y-c_i)\) (no \(L_Y\)), \(t\cdot P'\) has \((t,y)\). Write
+\(\Gamma=\operatorname{supp}\gamma\) and let \(b\) be the coefficient of \(B\). In rows \(y-c_1\) and \(y-c_2\) (distinct, and different from \(y\)) a
+combination has the points \((\Gamma\triangle b\{x\})-e_1\) and \((\Gamma\triangle b\{x\})-e_2\), two sets of the same size. A unit therefore has
+\(\Gamma=b\{x\}\). The \(X^2S\) pairs through \(x\) determine \(\alpha\) from \(\gamma\) (\(\alpha\) alone gives the distinct pairs \(\{t,x\}\)), so the
+\(X\)-part is \(b\) times the solution \(\gamma=\delta_x\), \(\alpha=\mathbf 1_L\), whose output is \(\sum_i(x-e_i,y-c_i)+\sum_{l\in L}(l,y)=B\). Hence the
+combination is \(aK_0+bB+bB=aK_0\).
+\(\varepsilon=1\), \(L=\{l\}\), \(l=g^kx\). The distinct \(X^2Y\) classes \([txy]\) force \(\gamma_t=0\) for \(t\in X\setminus\{x\}\), and likewise in \(Y\); both groups give
+\(\langle K_0,B\rangle\). In the \(S\)-group (indices \(j\) of \(g^js\)) the \(S^2Y\) pairs are \(\alpha_t\{t,0\}\), \(\gamma_t\{t,d_i\}\); pairs through 0 give \(\alpha_{d_i}=\gamma_0\), a pair
+\(\{u,d_1\}\), \(u\notin\{0,d_1,d_2\}\), occurs only in \(\gamma_u\), and \(\{d_1,d_2\}\) gives \(\gamma_{d_1}=\gamma_{d_2}\). The \(S^2X\) equation has in addition
+\(\gamma_t\{t-k,-k\}\); with the common part already zero it reduces to \(\gamma_{d_1}(\{d_1-k,-k\}+\{d_2-k,-k\})=0\), so \(\gamma_{d_1}=0\). The \(S\)-group
+gives only \(D_0=K_0\). The span is \(\langle K_0,B\rangle\), and \(B\) has the point \((l,y)\) besides \(D_{d_1},D_{d_2}\): no unit other than \(K_0\). \(\square\)
+
+**Correction to section 113.** R073(b) is not needed. A first version of the checker also asserted that for \(\varepsilon=0\)
+the span equals \(\langle K_0,B\rangle\); this is false: 87 of 2 160 cases at \(p=7\) have a third dimension, coming from other
+\(X\)-group solutions. The proof above uses only the row-count argument, which does not depend on that.
+
+**Verification** (`r460.py`, `r460_results.txt`): units equal \(\{K_0\}\) (\(\varepsilon=0\), \(|L|=1,2,3\); \(\varepsilon=1\), \(|L|=1\)), and for
+\(\varepsilon=1\), \(|L|=1\) the span is \(\langle K_0,B\rangle\): all permutations, all pairs \(d_1<d_2\), 6 random \((x,y,L)\) each: \(p=7\)
+(\(\lambda=2,3\)): 2 160 cases each, \(p=11\) (\(\lambda=2\)): 6 480 cases; no violation. Consistent with section 112.
