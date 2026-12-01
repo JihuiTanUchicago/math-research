@@ -114,3 +114,7 @@ None read in full; used only to position the uncapped formulation of strength as
 
 - A. Björklund, P. Kaski, "The asymptotic rank conjecture and the set cover conjecture are not both true", arXiv:2310.11926 (STOC 2024).
 - K. Pratt, "A stronger connection between the asymptotic rank conjecture and the set cover conjecture", arXiv:2311.02774 (STOC 2024): the set cover conjecture implies an explicit tensor family of asymptotic rank \(>N^{1.08}\).
+
+## Round 485
+
+- Additivity under direct sums: results found concern Waring rank (symmetric Strassen conjecture; Carlini-Catalisano-Chiantini, arXiv:1405.3721, abstract seen); nothing for strength.

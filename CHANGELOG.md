@@ -1024,3 +1024,7 @@ Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worke
 ## Round 484 — 2026-12-01
 
 - Conditional explicit-lower-bound route examined (Bjorklund-Kaski/Pratt mechanism): negative for strength with current results (F030).
+
+## Round 485 — 2026-12-01
+
+- Consolidated status file proofs/STATUS_CLAUDE_2026-12-01.md (new results, evidence, closed routes, impact, ranked directions). Additivity of strength on direct sums checked in literature: only Waring-rank (symmetric Strassen) results found; treated as hard.
