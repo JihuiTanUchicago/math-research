@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\prk}{prk}\DeclareMathOperator{\sr}{sr}\DeclareMathOperator{\supp}{supp}
+\title{Partition rank of $d$-tensors is NP-hard for every $d\ge 4$ over every field}
+\author{math-research archive (result R094, pending audit)}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Partition rank (Naslund) generalizes slice rank (Tao) by allowing each rank-one term to split the tensor factors into any two nonempty blocks. NP-hardness of slice rank for 3-tensors is known (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer, SODA 2021). We give a one-line reduction from 3-tensor slice rank to $d$-tensor partition rank for every $d\ge4$: the copy tensor $C_k(T)=\sum T_{abc}\,x_ay_bz_cw^1_c\cdots w^k_c$ satisfies $\prk(C_k(T))=\sr(T)$ over every field. The proof is a contraction argument whose key step chooses the contracting vector on an information set of a kernel, which makes it work over $\mathbb F_2$.
+\end{abstract}
+
+\section{Definitions}
+For a $d$-tensor $A\in V_1\otimes\cdots\otimes V_d$ over a field $F$, a \emph{partition-rank-one} tensor is $P\otimes Q$ with $P\in\bigotimes_{i\in S}V_i$, $Q\in\bigotimes_{i\notin S}V_i$ for some $\emptyset\ne S\subsetneq[d]$. $\prk(A)$ is the least number of such terms summing to $A$. For $d=3$ every bipartition has a singleton block, so $\prk=\sr$ (slice rank). Partition rank does not increase under linear maps applied to individual factors (in particular under restriction of a factor to a coordinate subset and under invertible diagonal rescaling, which is reversible).
+
+For $T\in F^{a}\otimes F^{b}\otimes F^{n}$ and $k\ge0$ define the $(3+k)$-tensor
+\[ C_k(T)=\sum_{a',b',c}T_{a'b'c}\;x_{a'}\otimes y_{b'}\otimes z_c\otimes w^1_c\otimes\cdots\otimes w^k_c ,\qquad C_0(T)=T. \]
+
+\section{Main theorem}
+\begin{theorem}[R094]\label{thm}
+For every field $F$, every $T$ and every $k\ge1$: $\prk(C_k(T))=\sr(T)$.
+\end{theorem}
+\begin{proof}
+\emph{Upper bound.} Let $T=\sum_i \ell_i(x)Q_i(y,z)+\sum_j m_j(y)R_j(x,z)+\sum_h p_h(z)S_h(x,y)$. Replace $Q_i(y,z)$ by $\sum Q_{i,bc}\,y_b z_c w^1_c\cdots w^k_c$ (and likewise $R_j$), and $p_h(z)$ by $\sum_c p_{h,c}\,z_cw^1_c\cdots w^k_c$. Each lifted term has partition rank one and the lifts sum to $C_k(T)$, because every monomial of $C_k(T)$ carries equal indices on $z,w^1,\dots,w^k$.
+
+\emph{Lower bound.} We show $\prk(C_{k-1}(T))\le\prk(C_k(T))$; iterating down to $C_0(T)=T$ gives $\sr(T)\le\prk(C_k(T))$. Let $C_k(T)=\sum_{i=1}^rP_i$ with $\prk(P_i)=1$. Call $P_i$ \emph{bad} if its bipartition has $\{w^k\}$ as a block, i.e.\ $P_i=\lambda_i(w^k)\otimes R_i$; let $t$ be the number of bad terms and $K=\bigcap_{\text{bad}}\ker\lambda_i\subseteq F^n$, so $m=\dim K\ge n-t$. Pick an information set $I\subseteq[n]$ of $K$ ($|I|=m$, coordinate projection $K\to F^I$ bijective) and $v\in K$ with $v_c=1$ for $c\in I$. Let $S=\supp v$, so $|S|\ge n-t$.
+
+Contract the factor $w^k$ with $v$. A bad term becomes $\lambda_i(v)R_i=0$. A good term has $w^k$ in a block of size $\ge2$; removing $w^k$ from that block leaves a bipartition of the remaining $2+k$ factors into two nonempty blocks, so the contraction has partition rank $\le1$. The tensor itself contracts to $C_{k-1}(T)$ with the factor $z$ rescaled by $\operatorname{diag}(v)$. Applying $\operatorname{diag}(v_c^{-1}\,[c\in S])$ to $z$ yields $C_{k-1}(T|_{z\in S})$, hence $\prk(C_{k-1}(T|_{z\in S}))\le r-t$. Finally
+\[ C_{k-1}(T)=C_{k-1}(T|_{z\in S})+\sum_{c\notin S} \big(z_c\otimes w^1_c\otimes\cdots\otimes w^{k-1}_c\big)\otimes T_{\cdot\cdot c}(x,y), \]
+and each summand of the last sum has partition rank one (blocks $\{z,w^1,\dots,w^{k-1}\}$ and $\{x,y\}$). So $\prk(C_{k-1}(T))\le r-t+(n-|S|)\le r$.
+\end{proof}
+
+\begin{remark}
+Over a large field one could take $v\in K$ with all coordinates nonzero when one exists; over $\mathbb F_2$ such $v$ may not exist (e.g.\ $K$ = even-weight vectors, $n$ odd). The information-set choice costs at most the $t$ coordinates lost, which are paid for by the $t$ deleted bad terms.
+\end{remark}
+
+\section{Complexity consequences}
+\begin{corollary}
+For every $d\ge4$ and every field $F$, deciding $\prk(A)\le r$ for $d$-tensors over $F$ (given by $\{0,1\}$ coefficient arrays) is NP-hard; over finite fields it is NP-complete.
+\end{corollary}
+\begin{proof}
+Bl\"aser et al.\ (SODA 2021, Thm.~1.4/5.1) prove that deciding $\sr(T)\le r$ is NP-hard; their reduction builds a $\{0,1\}$ tensor supported on the edges of a 3-partite hypergraph labelled as an antichain and uses the Tao--Sawin lemma (slice rank of a tensor with antichain support and nonzero coefficients equals the minimum vertex cover of the support), whose proof is valid over any field. The map $T\mapsto C_{d-3}(T)$ is polynomial-time and preserves the value by Theorem~\ref{thm}. Over a finite field a decomposition into $r$ terms is a polynomial-size certificate.
+\end{proof}
+
+\section{Computational checks}
+Exact partition rank over $\mathbb F_2$ by SAT (all bipartitions, all multisets of term types; archive scripts \texttt{experiments/s22/r537\_copy.py}, \texttt{r538\_check.py}): $d=4$: 320 random $T$ with $n\le4$, 30 adversarial $T$ supported on the $z$-indices of a random linear form, 5 dense $n=4$; $d=5$: 115 random $T$ with $n\le3$. In all 470 cases $\prk(C_k(T))=\sr(T)$.
+
+\section{Context}
+In the archive, rounds 535--536 show that the antichain (slice-cover) lower bound fails for partition rank as soon as $(2,2)$-terms are allowed (failed approaches F035, F036), which is why a direct vertex-cover reduction does not transfer. The copy construction sidesteps this by a contraction argument instead of a support-based lower bound.
+\end{document}

@@ -213,3 +213,10 @@ Let S = supp(v), |S| >= m >= n - t. T3 diag_z(v) is T3 restricted to z-indices i
 **Corollary.** For every d >= 4 and every field F over which slice rank of 3-tensors is NP-hard (Blaeser-Ikenmeyer-Lysikov-Pandey-Schreyer, SODA 2021, via the Sawin-Tao vertex-cover connection), deciding prk(T) <= r for d-tensors over F is NP-hard: T3 -> C_{d-3}(T3) is a polynomial-time reduction preserving the value. Over finite fields the problem is in NP (a decomposition is a polynomial-size certificate), hence NP-complete.
 
 Checks (exact SAT over F2, experiments/s22/r537_copy*.txt, r538_*.txt): d = 4: 320 random + 30 adversarial (T3 supported on z-indices of a random l, Hadamard l(z) o R shape) + 5 dense n = 4; d = 5: 100 (n = 2) + 15 (n = 3). No mismatch. Note the key point was choosing v on an information set of K: this works over F2, where a vector with all coordinates nonzero in K need not exist.
+
+## Round 539: R094 consolidation
+
+- Field scope: Blaeser et al. (SODA 2021) Theorem 1.4 / 5.1 fixes an arbitrary field F; the hard instances are {0,1} tensors on antichain-labelled 3-partite hypergraphs and the argument uses only the Tao-Sawin antichain lemma (field independent). Hence R094's corollary is unconditional: partition rank of d-tensors, d >= 4, is NP-hard over every field, NP-complete over finite fields.
+- Self-audit of the induction: (i) k = 1: removing w from a block of size >= 2 leaves a bipartition of {x,y,z} into nonempty blocks, i.e. a slice term; (ii) contraction of C_k(T) with v on w^k equals C_{k-1}(T) with z rescaled by diag(v); (iii) diag(v_c^{-1}[c in S]) on z maps it to C_{k-1}(T|_{z in S}) and partition rank does not increase under factorwise linear maps; (iv) the n - |S| <= t missing z-indices are paid by one term each (blocks {z,w^1..w^{k-1}} | {x,y}). No gap found.
+- Symmetric / polynomial version (strength of multilinear forms) not attempted this round; left as a next target.
+- Short note: papers/partition_rank_hardness.tex (2 pages).

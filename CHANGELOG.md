@@ -1264,3 +1264,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 538 (2026-12-01)
 - R094 (PENDING AUDIT): prk(C_k(T3)) = sr(T3) over every field; partition rank of d-tensors (d >= 4) NP-hard wherever 3-tensor slice rank is (Blaeser et al. 2021), NP-complete over finite fields. Proves C537. Checks r538_check.py (d = 4, 5, adversarial shapes).
+
+## Round 539 (2026-12-01)
+- R094 made unconditional over every field (Blaeser et al. slice rank hardness is field independent); induction self-audited; note papers/partition_rank_hardness.tex.
