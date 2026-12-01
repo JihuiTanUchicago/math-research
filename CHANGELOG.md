@@ -844,3 +844,6 @@ Both calibrated pure lists have cubic rank 259, leaving 35 kernel variables per 
 ### R034 direct decision: projection tests on varying pure factors
 
 The unrestricted encoder now includes all 2,660 odd-target boxes with two singleton axes; the tests use only pure coefficients. An independently generated table matches exactly. Rank-nine leaves 02 (266 probes) and 03 (full probes) timed out; the replayed partition has 38 pending leaves over ranks 8 through 14. The rank-14 harmonic control passed independent expansion; the negative template control retains its forced-coefficient certificate. The unrestricted decision is open. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/PURE_PROJECTION_CUTS.md).
+## Round 442 — 2026-12-01
+
+- Mixed normal form: K0 is always a unit (trivial lemma). Exhaustive check (|sigma|,|L|)=(1,1) at p=7,11: at most 2 yzw units; unit rows <= 2 (lambda=2), <= 1 (lambda=3). Scripts r444, r444b, r444c. No registry change.

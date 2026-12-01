@@ -321,3 +321,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 440: manuscript correction.
 
 - Round 441: data only.
+
+- Round 442: data and a trivial lemma on the mixed normal form; no new edges.

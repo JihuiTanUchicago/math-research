@@ -2804,3 +2804,35 @@ every sample (mostly 1, namely \(K_0\)). So the target statement is stronger tha
 row bound: the span contains at most two \(yzw\) unit vectors. A proof along the lines
 of R065 (support shifts) and section 82 (finite support) would bound the dimension
 by a small constant and then identify the unit vectors; not done.
+
+## 96. Mixed normal form: the units of the span (round 442)
+
+**Lemma (proved, trivial).** \(K_0=[sxy]\) is always a \(yzw\) unit vector of the span: the generator
+\(x\cdot P'=x(sx+sy)=xsy\) has a single term.
+
+**Data, which units occur.** `r444.py` labels every unit by the triple it comes from
+(\(p=11,\lambda=3\): 400 samples; \(p=13,\lambda=2\): 300). In all samples \(K_0\) is a unit; a second unit
+appears in 7 of 700 samples, never a triple of the form \([\sigma xy]\), \([slx]\), \([sly]\). `r444b.py`
+(stratified by \((|\sigma|,|L|,\varepsilon)\); 500 and 400 samples): a second unit occurs only for
+\((|\sigma|,|L|)=(1,1)\), \(\varepsilon=0\), apart from one sample with \((1,2)\), \(\varepsilon=1\); **at most one unit is a row in
+every stratified sample**.
+
+**Exhaustive check for \((|\sigma|,|L|)=(1,1)\)** (`r444c.py`; \(s\) at index 0 by the translation \(g\); all
+group assignments, \(x,y,\sigma,l\), \(\varepsilon\in\{0,1\}\); validity not imposed, so the bound is
+stronger than needed):
+
+| \(p\) | \(\lambda\) | max units | max unit rows | configurations with 2 unit rows |
+|---|---|---|---|---|
+| 7 | 2 | 2 | **2** | 168 |
+| 7 | 3 | 2 | 1 | 0 |
+| 11 | 2 | 2 | **2** | 440 |
+| 11 | 3 | 2 | 1 | 0 |
+
+(\(p=13\) timed out at 280 s.) So for \(|P'|=2\), \(|P|=3\) (that is, \(|\sigma|=|L|=1\), \(\varepsilon=0\)) and \(|P|=4\) (\(\varepsilon=1\)) the
+span has at most 2 \(yzw\) units, at most 2 rows for harmonic \(\lambda=2\) and at most 1 row for
+\(\lambda=3\): the same shape as R063 (monomial \(P'\)). Not a proof for general \(p\).
+
+**Status of the mixed normal form.** Proved: \(K_0\) is a unit (above), finite support when one
+shift is uncoupled (section 82). Verified: rows \(\le2\) (\(\lambda=2\)), \(\le1\) (\(\lambda=3\)) for \(|\sigma|=|L|=1\) at
+\(p\le11\); sampled for larger \(|\sigma|,|L|\). The general proof (bounding the units in the coupled
+case) remains open.
