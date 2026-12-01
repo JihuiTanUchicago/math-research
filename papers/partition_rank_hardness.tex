@@ -117,6 +117,14 @@ Over $\mathbb F_q$ the same stratification gives $|Z(\mathbb F_q)|=\sum_{(A,B)}(
 For bounded-degree graphs $n_{12}=O(\mathrm{VC}(G))$, so for every $c<100/99$ ($c<4/3$ under UGC) there is $q_0(c)$ such that approximating the analytic rank of $\{0,1\}$ 3-tensors over $\mathbb F_q$, $q\ge q_0$, within $c$ is NP-hard (UG-hard).
 \end{theorem}
 
+
+\begin{theorem}[R105]
+For every fixed finite field $\mathbb F_q$ and $c<100/99$ ($c<4/3$ under UGC), approximating the analytic rank of 3-tensors over $\mathbb F_q$ within $c$ is NP-hard (UG-hard).
+\end{theorem}
+\begin{proof}
+For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb F_q$-trilinear form on $\mathbb F_q^{mn}$. Nondegeneracy of the trace form gives $T'(x,y,\cdot)=0\iff T(x,y,\cdot)=0$, so $\mathrm{AR}_q(T')=m\,\mathrm{AR}_{q^m}(T)$. By R104 applied over $\mathbb F_{q^m}$ to bounded-degree instances, $\mathrm{AR}_q(T'_G)=m\,\mathrm{VC}(G)(1\pm O(D/m))$; take $m$ a large constant.
+\end{proof}
+
 \section{Toward Karam's question: a covering formula with one split}
 Karam (arXiv:2311.03344, Question 5.2) asks for support conditions under which partition-type ranks equal covering numbers; for slice rank, antichain support suffices (Sawin--Tao). For partition rank of 4-tensors antichain support does not suffice: $\sum_{a,b}x_ay_bz_{n-1-a}w_{n-1-b}$ has antichain support, slice covering number $n$ and partition rank $1$.
 \begin{theorem}[R096]

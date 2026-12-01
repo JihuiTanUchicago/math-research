@@ -498,6 +498,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R102 <- R101 construction; external: Dinur-Safra 1.36 on bounded-degree graphs (arXiv:1502.03316 Cor. 15), greedy colouring.
 - R103 <- R100 construction (graph tensors), KMZ geometric rank definition; external VC hardness as in R100. Independent of Sawin-Tao.
 - R104 <- R103 stratification (exact count over F_q); R100/R102 VC hardness on bounded-degree graphs.
+- R105 <- R104 + restriction of scalars (trace form).
 
 - Round 525: analysis.
 
