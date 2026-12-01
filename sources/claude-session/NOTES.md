@@ -4635,3 +4635,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ow (round 413) R063: |Gamma_W|=2: rows on both gamma-lines at same position x lie on l(u0 x) -> <=2; |Gamma_W|=1: third row forces |B|=1, A_V subset {g^e v0}, d=g^e v0 -> R054 (ii) -> harmonic. Monomial P' fully settled.
 
 ## 6ox (round 414) r427 audit ok (3-row only |Gamma|=1,|B|=1 at lambda 2). Manuscript Thm 9 with non-harmonic 2. 7 pages sent.
+
+## 6oy (round 415) r428 fixed binomial P', P<=6, p11: l3 max 2, l2 max 3 (only monomial P). Symmetry: R062/R063 cover |P|=1. Next: |P'|=2 arbitrary P proof.

@@ -1,0 +1,4 @@
+p 11 lambda 3 |P'| <= 2 |P| <= 6 hill climbing 520s | best rows 2 P' = y10w0 P = z3w0 | steps histogram {1: 268, 2: 279012}
+p 11 lambda 2 |P'| <= 2 |P| <= 6 hill climbing 520s | best rows 3 P' = y0z0 P = y0z6 + z0w6 | steps histogram {1: 251, 2: 169780, 3: 127169}
+p 11 lambda 3 |P'| = 2 fixed binomial, |P| <= 6 hill climbing 520s | best rows 2 P' = y0z7 + y3w7 P = y3z7 | steps histogram {1: 462905, 2: 74635}
+p 11 lambda 2 |P'| = 2 fixed binomial, |P| <= 6 hill climbing 520s | best rows 3 P' = y1z7 + z8w8 P = y1z8 | steps histogram {1: 466996, 2: 56364, 3: 12740}

@@ -717,3 +717,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 414 — 2026-12-01
 
 - R063 targeted audit (r427.py): no violation; manuscript Theorem 9 extended with the non-harmonic bound 2.
+
+## Round 415 — 2026-12-01
+
+- Data for binomial P' with larger P (r410.py, r428.py at p = 11): lambda = 3 at most 2 rows; lambda = 2 at most 3, only with a monomial on one side. No new result.

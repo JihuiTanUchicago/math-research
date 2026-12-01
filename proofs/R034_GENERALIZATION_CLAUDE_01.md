@@ -2318,3 +2318,20 @@ samples. (\(\lambda=10\equiv-1\) at \(p=11\) gave no 3 in this sample; the harmo
 
 Manuscript: Theorem 9 now states and proves the bound 2 for non-harmonic \(\lambda\);
 Section 6 updated; 7 pages, checked, sent.
+
+## 69. Binomial P' with larger P: data (round 415)
+
+Since \(P\) and \(P'\) play symmetric roles, R062/R063 also settle \(|P|=1\) with any \(P'\).
+The open single-product cases are \(|P'|,|P|\ge2\) beyond R059 (\(|P'|=|P|=2\)).
+
+- `r410.py` (both sides free, \(|P'|\le2\), \(|P|\le6\), 520 s, \(p=11\)): \(\lambda=3\) best 2, \(\lambda=2\) best 3
+  (the optimum drifts to a monomial \(P'\)).
+- `r428.py` (\(P'\) a fixed random binomial, restarted often; \(P\) climbs, \(|P|\le6\), 520 s,
+  \(p=11\)): \(\lambda=3\) best 2 (e.g. \(P'=y_0z_7+y_3w_7\), \(P=y_3z_7\)), \(\lambda=2\) best 3, reached with a
+  single-monomial \(P\) (the R054 configuration with the roles exchanged). Calibrated at
+  \(p=7\) (\(\lambda=3\): 2).
+
+No product with \(|P'|=2\) and \(|P|\ge2\) exceeding 2 rows was found. Next proof
+target: \(|P'|=2\), arbitrary \(P\), by combining the R059 analysis of the binomial
+(sharing: one grounded class; disjoint: the partner restrictions of section 53)
+with the profile-separated peeling of R062.
