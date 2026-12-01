@@ -1334,3 +1334,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 561 (2026-12-01)
 - Question 6.1 at strength 2, d = 4: linear-factor case done (R099), common-factor case trivial, conditional weight-degeneration lemma (regular sequence of leading forms) with the precise remaining gap; SAT sampling r561_str2.py: 240 strength-<=2 forms, all prk <= 2.
+
+## Round 562 (2026-12-01)
+- Chamber claim false (examples x1y1+x2z1 / x1y2+x2z2 and a random one from r562_chamber.py); in both failures span(G1,G2) lies in an ideal of two linear forms, which again gives prk <= 2 via R099. Refined lemma recorded as the remaining step.

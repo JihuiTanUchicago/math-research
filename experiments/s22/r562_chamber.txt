@@ -1,0 +1,2 @@
+ALL CHAMBERS FAIL: -y1*z2 + 2*z1**2 | -y1*z1 - z1**2 + z1*z2
+150 coprime pairs; pairs with no good chamber: 1
