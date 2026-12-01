@@ -1,0 +1,7 @@
+calibration: r408 p=7 lambda=3 k=3: max 2 (as R056); r409 p=7 lambda=3 K=3 20 s: best 2; r409 p=7 lambda=2 K=3 30 s: best 3
+p 11 lambda 3 share-only |P| = 4 configurations 671580 rows histogram {1: 671340, 2: 240} | best 2 P' = y0z0 P = y0z1 + y0z2 + y0w1 + y10z0 | 145s
+p 7 lambda 3 share-only |P| = 5 configurations 394680 rows histogram {1: 394608, 2: 72} | best 2 P' = y0z0 P = y0z1 + y0z2 + y0w1 + y1z0 + y6z0 | 37s
+p 7 lambda 3 share-only |P| = 6 configurations 1381380 rows histogram {1: 1381380} | best 1 P' = y0z0 P = y0z1 + y0z2 + y0z3 + y0z4 + y0z5 + y0z6 | 139s
+p 7 lambda 2 share-only |P| = 5 configurations 394680 rows histogram {1: 394608, 2: 72} | best 2 P' = y0z0 P = y0z1 + y0z2 + y0w1 + y1z0 + y6z0 | 38s
+p 11 lambda 3 |P| <= 6 hill climbing 500s | best rows 2 P' = y0z1 P = z1w6 | steps histogram {1: 377, 2: 197263}
+p 11 lambda 2 |P| <= 6 hill climbing 500s | best rows 3 P' = y0z1 P = y0w9 + y8z1 | steps histogram {1: 329, 2: 135245, 3: 56066}

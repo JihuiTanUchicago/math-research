@@ -4589,3 +4589,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6nz (round 390) r405 |P'|=|P|=2: max 2 rows p<=29 both lambda, histograms identical, 12(p-1) two-row. Grounded only <= 8 classes. Manuscript section 5 full proofs. R057.
 
 ## 6oa (round 391) Lemma A: sharing pair grounds only [s x y]. Extremal R057 configs: P'=s(l'), P=s'(l) decomposable. C1 one row/grounded component; C2 non-sharing pair -> <=1 row; verified p=13,17,19. R057 p=31 ok. Three-rows conj trivial for <=3k monomials (rows<=monomials).
+
+## 6ob (round 392) r408 share-only |P|=4 p11 max2; p7 k5 max2, k6 max1; lambda2 k5 max2. r409 hill climb |P|<=6 p11: l3 best2, l2 best3. More monomials do not help. C1/C2 proofs not done.

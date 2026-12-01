@@ -1733,3 +1733,22 @@ up to 4 monomials, at most 2 in the non-harmonic case) suggest that extra monomi
 do not add rows. An exhaustive two-product search with small pure parts would
 not test it; the next test must use larger pure parts (e.g. \(|P|=4,5\) for one
 product).
+
+## 46. First test of the three-rows conjecture with larger pure parts (round 392)
+
+One product, \(P'=m_0\) a cross monomial, \(P\) larger.
+
+- `r408.py`: exhaustive over \(P\subseteq\{\)monomials sharing a variable with \(m_0\}\)
+  (always valid), \(|P|=k\): \(p=11\), \(\lambda=3\), \(k=4\) (671 580 configurations): max 2
+  rows; \(p=7\), \(\lambda=3\), \(k=5\): max 2; \(k=6\) (1 381 380 configurations): max **1**;
+  \(p=7\), \(\lambda=2\), \(k=5\): max 2 (the harmonic third row is lost).
+- `r409.py`: hill climbing over general valid \(P\) (sharing monomials and
+  cancelling pairs), \(|P|\le6\), 500 s at \(p=11\): \(\lambda=3\) best 2, \(\lambda=2\) best 3
+  (reached by a two-monomial \(P\)). Calibrated at \(p=7\), \(|P|\le3\) (finds 2 for
+  \(\lambda=3\), 3 for \(\lambda=2\)).
+
+So in all tests one product covers at most 3 rows (at most 2 for \(\lambda=3\)), and
+the maximum is reached with few monomials; more pure monomials did not help
+(\(k=6\) at \(p=7\): one row only). This is the first evidence for the three-rows
+conjecture beyond the trivial range "rows \(\le\) monomials". Track A (proof of C1,
+C2 of section 45): no progress this round.
