@@ -883,3 +883,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 450 — 2026-12-01
 
 - Manuscript Section 5: R068 and R069 added (paragraph "Two further monomials sl"). Section 104: plan for the uniqueness step. No registry change.
+
+## Round 451 — 2026-12-01
+
+- New: R070 (PENDING AUDIT), S-group support lemma for eps=1 and any L. Section 105; r451.py.

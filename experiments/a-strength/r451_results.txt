@@ -1,0 +1,4 @@
+p 7 lam 3 (a) checked 1350 violations 0 ; (b) checked 730 violations 0
+p 11 lam 2 (a) checked 2256 violations 0 ; (b) checked 1576 violations 0
+p 7 lam 2 (a) checked 1350 violations 0 ; (b) checked 743 violations 0
+p 11 lam 3 (a) checked 2256 violations 0 ; (b) checked 1581 violations 0

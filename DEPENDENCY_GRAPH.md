@@ -339,3 +339,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R069 (round 449): R067 (displacement), single-variable-group principle -> R069 (S-group for eps=1).
 
 - Round 450: R068, R069 -> manuscript; no new edges.
+
+- R070 (round 451): R069 -> R070 (S-group support, any L).

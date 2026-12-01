@@ -3049,3 +3049,27 @@ that offsets in \([-6,6]\) are distinct (\(p\ge13\)). The \(S\)-group needs a su
 and general \(L\) (R069 covers only \(L=\{g^kx,g^ky\}\)). With both lemmas, the exhaustive runs at a prime realizing
 every type would complete the proof; this requires \(p\ge17\) for a generic pair, beyond the present
 exhaustive range. Not done.
+
+## 105. R070: S-group support lemma for eps = 1 and any L (round 451)
+
+Setting: \(P'=s(x+y)\), \(P=\sigma(x+y)+sL+xy\), \(\sigma=g^ds\), \(L=L_X\cup L_Y\) arbitrary. Index \(S\)-variables by \(j\) (\(g^js\)), and put
+\(K_X=\{k\ne0:\ g^kx\in L_X\}\), \(K_Y=\{k\ne0:\ g^ky\in L_Y\}\). As in R069, with the single \(X\)- (resp. \(Y\)-) variable moved to \(x\) (resp. \(y\)),
+\(S^2X\) classes are pairs of \(S\)-indices: \(\alpha_t\{t,0\}\), \(\gamma_t\{t,d\}\) (\(t\ne d\)), \(\gamma_t\{t-k,-k\}\) (\(t\ne0\), \(k\in K_X\)); the \(S^2Y\) equation is
+the same with \(K_Y\). The \(yzw\)-part of a solution is \(\sum_t\gamma_tD_t\), \(D_t=[g^ts\,xy]\).
+
+**Lemma R070.** (a) \(\gamma_k=0\) for every \(k\in K_X\,\triangle\,K_Y\). (b) If \(-d\notin K_X\cup K_Y\) (no coupling), then
+\(\operatorname{supp}\gamma\subseteq\{0,d\}\cup-(K_X\cap K_Y)\); in particular the \(S\)-group contributes at most \(2+|K_X\cap K_Y|\) points \(D_t\).
+
+*Proof.* (a) Pairs through 0 in the \(S^2X\) equation give \(\alpha_u=[u=d]\gamma_0+\sum_{k\in K_X}[u=-k]\gamma_k\) (the pair \(\{t-k,-k\}\) contains
+0 only for \(t=k\)); the \(S^2Y\) equation gives the same with \(K_Y\). Comparing at \(u=-k\) gives \(\gamma_k=0\) for \(k\) in exactly
+one of \(K_X,K_Y\). (b) For \(u\notin\{0,d\}\) the pair \(\{u,d\}\) in the \(S^2X\) equation occurs in \(\gamma_u\{u,d\}\) and in \(\gamma_t\{t-k,-k\}\)
+only if \(-k=d\) (excluded) or \(-k=u\), \(t=d+k=d-u\). So \(\gamma_u=[-u\in K_X]\gamma_{d-u}\), and likewise \(\gamma_u=[-u\in K_Y]\gamma_{d-u}\). Hence
+\(\gamma_u=0\) unless \(-u\in K_X\cap K_Y\). \(\square\)
+
+Together with R068 (\(X\)-, \(Y\)-groups, \(\varepsilon=0\)) this bounds every group's contribution by an explicit finite
+set of points in the uncoupled case; the coupled cases (\(g^{-d}x\in L\) or \(g^{-d}y\in L\)) are the chains seen
+throughout (sections 81, 82, 98).
+
+**Verification** (`r451.py`, `r451_results.txt`): exact kernel support of the \(S\)-group generators, random \(L_X,L_Y\)
+of size 0 to 3 (not both empty), all six permutations, all \(d\), 40 samples each: (a) (checked for \(k\ne d\))
+1 350 (\(p=7\)) and 2 256 (\(p=11\)) instances per \(\lambda\in\{2,3\}\), (b) 730 to 1 581 uncoupled instances per run; no violation.
