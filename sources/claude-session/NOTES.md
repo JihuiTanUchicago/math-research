@@ -4645,3 +4645,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pb (round 418) Two-type sharing binomial: S0 monomials type SX (z in Y impossible: single S var), 00 monomials are translates g^f a / g^f b; whole translates g^f P' droppable. Open: show translates come in whole copies.
 
 ## 6pc (round 419) R064 normal form: D_a=D_b symmetric (A,B,C classes), one-sided monomials pair (x,s'),(y,s'); P = sigma(x+y)+sL+eps xy. Next: rows for normal form.
+
+## 6pd (round 420) r431: normal forms valid, max 2 rows even harmonic. eps=1: E_t (t in Y) killed by private Y2X class {t,y,x}; Y-group one vector. Remaining S-group (l(xy)) and eps=0.

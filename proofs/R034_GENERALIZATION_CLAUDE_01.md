@@ -2430,3 +2430,26 @@ both \(a\) and \(b\) are those containing \(s\), and \(xy\).)
 
 Next: the row count for this normal form (group-by-group peeling; note \(P+P'\)
 contains \((\sigma+s)(x+y)\)).
+
+## 74. Rows for the R064 normal form: data and first lemma (round 420)
+
+**Data** (`r431.py`; random normal forms \(\sigma(x+y)+sL+\varepsilon xy\), \(|\sigma|\le3\), \(|L|\le4\), with
+whole translates of \(P'\) added at random): all 17 000 samples are valid (as R064
+predicts), and the maximum is **2 rows** for every \(p,\lambda\) tested, harmonic included
+(\(p=7\): \(\lambda=2,3\); \(p=11\): \(\lambda=2,3,6\); \(p=13\): \(\lambda=4\); `r431_results.txt`).
+
+**Profiles.** Groups \(S\ni s\), \(X\ni x\), \(Y\ni y\). For \(t\in Y\) the non-\(yzw\) classes are \(Y^2S\) and
+\(Y^2X\), for \(t\in X\): \(X^2S\), \(X^2Y\), for \(t\in S\): \(S^2X\), \(S^2Y\); they separate by group. The
+\(yzw\)-classes of the \(Y\)-group lie on lines of type \(SX\), of the \(X\)-group on type \(SY\), of the
+\(S\)-group on \(\ell(xy)\) (only from \(\varepsilon xy\)). The only grounded class of \(P'\) is \(K_0=[sxy]\).
+
+**Lemma (\(\varepsilon=1\), proved).** If \(xy\in P\), the \(Y\)-group contributes at most one vector
+modulo grounded classes (and likewise the \(X\)-group). *Proof.* For \(t\in Y\setminus\{y\}\),
+\(E_t\) contains the class \(\{t,y,x\}\) of profile \(Y^2X\), which occurs in no other generator
+(the single \(X\)-variable \(x\) forces a trivial translation), so \(E_t\) is dropped. The
+remaining generators are \(E'_t\) (\(t\in Y\)), whose \(Y^2S\) class \(\{t,s,y\}\) is private unless it
+is cancelled by \(E_y\), whose \(Y^2S\) classes are \(\{y,s,l\}\), \(l\in L\cap Y\). Hence the only
+usable combination is \(E_y+\sum_{l\in L\cap Y}E'_l\), and \(E'_y=[ysx]=K_0\) is grounded.
+
+Remaining: the \(S\)-group when \(\varepsilon=1\) (its \(yzw\)-classes lie on the single line
+\(\ell(xy)\)), and the case \(\varepsilon=0\) (an R062-type analysis of the \(Y\)- and \(X\)-groups).

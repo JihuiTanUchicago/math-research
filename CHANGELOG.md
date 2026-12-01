@@ -737,3 +737,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 419 — 2026-12-01
 
 - R064: normal form P = sigma(x+y) + sL + eps xy for P' = s(x+y) of two types (translates come in whole copies and are deleted).
+
+## Round 420 — 2026-12-01
+
+- R064 normal forms: random check (all valid, at most 2 rows for all lambda tested, r431.py); lemma for eps = 1 (X- and Y-groups contribute at most one vector each).
