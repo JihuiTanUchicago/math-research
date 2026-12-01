@@ -749,3 +749,26 @@ All at \(10^5\) conflicts, no budget-outs.
 spanning a non-split killer with zero reductions (superspaces of split killers of dims (2,2), (2,3), (3,2)). Together with rounds 492-495
 (split killers), every rank-6 decomposition on a killer that contains a split killer of dim \(\ge4\) is excluded. Remaining for 2+2: (ii) graph
 shapes with nonzero reductions (\(c\ge3\), incl. diagonal graphs), (iii) forms of rank \(\le5\).
+
+## Round 507: 2+2 case (ii) (graph shapes): classification of possible shapes; diagonal killers excluded
+
+**Which graph shapes can occur.** By Lemma SPLIT a killer \(K\) of \(T_1\oplus T_2\) with \(a=\dim K\cap V_1\), \(b=\dim K\cap V_2\), \(c=6-a-b\ge3\) and nonzero
+reductions needs \(T_1\bmod (K\cap V_1)\) and \(T_2\bmod (K\cap V_2)\) to be one cubic in at most \(c\) essential variables. Let the deficiency of \(P\subseteq V\),
+\(\dim P=p\), be \(\delta(P)=(6-p)-\mathrm{ess}(T\bmod P)\). The condition is \(\delta_1(P_1)\ge b\), \(\delta_2(P_2)\ge a\). Exhaustive table (`r507_deficiency.txt`):
+
+| T | p=0 | p=1 | p=2 | p=3 |
+|---|---|---|---|---|
+| A | {0:1} | {0:63} | {1:630, 4:21 (killers)} | {0:720, 3:675 (killers)} |
+| B | {0:1} | {0:49, 2:14} | {1:602, 4:49 (killers)} | {0:688, 3:707 (killers)} |
+
+Excluding zero reductions (case (i)), the only shapes with \(a+b\le3\) are: \((0,0)\), \(c=6\), diagonal graphs, for \(T_1\cong T_2\) (A+A, B+B);
+\((1,1)\), \(c=4\), only B+B with \(P_1,P_2\) among the 14 forms of deficiency 2; \((2,1)\)/\((1,2)\), \(c=3\), with the dim-1 side in B (14 forms) and the dim-2
+side any non-killer plane of A or B (A+B, B+B).
+
+**Diagonal killers** (`r507_diag.py`, `r507_diag.txt`): for \(T_1=T_2=T\) all diagonal killers form one orbit under \(\mathrm{Stab}(T)^2\)
+(\(\theta\mapsto g_2\theta g_1^{-1}\)), represented by \(\langle x_i+y_i\rangle\). For both A+A and B+B FO has 64 solutions, none of full rank: **excluded by FO**.
+
+**Structure for the remaining shapes.** In each remaining shape the reduced cubics have exactly 3 essential variables, so \(\bar T_1=e_1e_2e_3\),
+\(\bar T_2=f_1f_2f_3\). Since \(\mathrm{ideal}(\bar K)\cap\Lambda(F)=\mathrm{ideal}_{\Lambda(F)}(\bar K\cap F)\) for \(F=\langle e,f\rangle\), \(\bar K\) is a killer iff \(\bar K\cap F\) kills
+\(e_1e_2e_3+f_1f_2f_3\) in \(\Lambda(F)\); with trivial side intersections this means \(\bar K\cap F\) contains a graph \(G_\theta\), \(\theta\in GL_3\) (all 168 work, since a product of
+three independent forms is \(\det\cdot\) the product). So \(\bar K=G_\theta+\) (\(c-3\) further vectors). Enumeration with stabilizer reduction is next.

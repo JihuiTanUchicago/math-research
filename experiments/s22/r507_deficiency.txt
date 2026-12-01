@@ -1,0 +1,8 @@
+A dim P = 0 deficiency histogram {0: 1}
+A dim P = 1 deficiency histogram {0: 63}
+A dim P = 2 deficiency histogram {1: 630, 4: 21}
+A dim P = 3 deficiency histogram {0: 720, 3: 675}
+B dim P = 0 deficiency histogram {0: 1}
+B dim P = 1 deficiency histogram {0: 49, 2: 14}
+B dim P = 2 deficiency histogram {1: 602, 4: 49}
+B dim P = 3 deficiency histogram {0: 688, 3: 707}

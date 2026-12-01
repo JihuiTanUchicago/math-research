@@ -1,0 +1,2 @@
+166656+166656 diagonal killer: FO solutions 64, full rank 0, SO pass 0, SAT {'UNSAT': 0, 'UNK': 0, 'SAT': 0} (0s)
+357120+357120 diagonal killer: FO solutions 64, full rank 0, SO pass 0, SAT {'UNSAT': 0, 'UNK': 0, 'SAT': 0} (0s)

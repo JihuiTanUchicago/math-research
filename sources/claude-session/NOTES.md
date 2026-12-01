@@ -4819,3 +4819,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sk (round 505) B+B (2,2) open reps: retry budget-outs in swapped orientation with 1e6, run the 576-pi rep in parts; then case (ii) graphs.
 
 ## 6sl (round 506) case (i) done. Next: case (ii) graph shapes (SPLIT with nonzero reductions, c>=3); diagonal graphs for A+A (iso A->A: |Stab(A)| many) and B+B.
+
+## 6sm (round 507) next: enumerate K = P1+P2+G_theta(+w) for (1,1) B+B and (2,1)/(1,2), reduce by Stab(P1) x Stab(P2) (and swap), FO->SO->SAT.
