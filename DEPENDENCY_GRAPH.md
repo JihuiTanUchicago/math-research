@@ -477,3 +477,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 518: tooling (r518_ext_full.py), F033.
 
 - Round 519: analysis; direction change.
+
+- R092 <- arXiv:2607.02241 Lemmas 7, 9, 10; new characteristic-free Lemma (proofs/SLICE_STRENGTH_FQ_CLAUDE.md).

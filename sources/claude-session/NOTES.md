@@ -4845,3 +4845,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sx (round 518) next: one-block model of the R081 guard step under restriction; hand analysis of relative robustness.
 
 ## 6sy (round 519) G1 paused (global accounting). Next: BKW Theorem 4 proof, uses of char 0; goal NP-hardness of slice strength over F_q.
+
+## 6sz (round 520) R092 done. Next: does the substitution argument extend to S_{2,2}-type (quadric products) or to full strength for antichain supports? (lower bound via ideal of quadrics: no linear substitution available) ; or two-slice d>=5 padding details.
