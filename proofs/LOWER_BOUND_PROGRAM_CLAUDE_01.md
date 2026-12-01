@@ -289,3 +289,29 @@ Full-strength hardness (\(a+b\ge s+k+1\) on NO instances) therefore follows from
 argument of R081 (step 4) is monomial-based and an adversarial restriction can identify output variables with guards. Planned repair:
 replace each guard and output variable by a block of \(r\) variables and each monomial generator by a rank-\(2r\) form, so that every step
 becomes a rank argument with loss \(\le2\) per linear form.
+
+## Round 476: thick gadgets, where the robustness argument resists
+
+Goal (R085): for NO instances and \(X'\) of codimension \(a'\), \(\rho_{U|_{X'}}(Q_*|_{X'})\ge2s+1-2(a'-\delta)\).
+
+**What survives.** (1) Anchor (R080): restriction lowers every rank by \(\le2a\), so with \(2\ell>8sf(4s)+2a\) the support argument and the
+uniqueness of the lift go through on \(Z\cap X'\). (2) Forcing (R085). (3) Lemma 2 (linear syzygy) with rank slack \(2a\). (4) Thick guards: if every
+guard variable is a block of \(r\) variables and every monomial generator \(pa\) becomes \(\sum_{j\le r}p_ja_j\) (rank \(2r\)), each table entry of step 4
+becomes a statement about a rank-\(2r\) form, which a restriction of codimension \(a\) cannot kill when \(2r>2a\).
+
+**What resists: the block-by-block loss.** Every step of R081 is local to one of the \(s\) blocks, but a single linear form \(\ell\) can involve
+variables of all blocks. Restricting to \(V'=\{\ell=0\}\) and then passing to a product of per-block subspaces (needed to run block-local
+arguments) costs codimension up to 1 *in every block*, i.e. up to \(s\) in total, while the budget is 1. Without passing to per-block
+subspaces, the monomial and rank arguments of steps 3 to 5 are not available: on \(V'\) the coordinate decomposition into
+anchor/guard/output variables no longer exists, and the ideal criterion (a monomial statement) has no analogue. The Boolean blocks
+\(x^2=x\) and the reading of rank-one matrices in step 5 have the same problem (an output variable of block \(i\) can be identified with a
+combination of outputs of other blocks).
+
+**Conclusion.** Thick gadgets fix the per-block arguments but not the global accounting; a proof would need a block-free formulation
+of steps 3 to 5 (e.g. a second forcing layer that turns the guard conditions into rank conditions on a single high-rank space), or an
+additivity statement for \(S_{2,2}\) under disjoint sums. Recorded as F028; full-strength hardness stays open.
+
+**Strategic note.** The hardness line has delivered its main result (R082/R083). Further extensions (full strength, characteristic 2,
+higher degree) each need a new idea. Next rounds: make the main result as solid as possible (a detailed version of the manuscript
+with every gadget equation, the complete guard table and an explicit parameter count), since that is the archive's most valuable
+deliverable.

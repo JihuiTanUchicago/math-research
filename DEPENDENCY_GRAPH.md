@@ -389,3 +389,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R084 (round 474): standalone lemma (full strength via restrictions); reduces full-strength hardness to robustness of R081 instances.
 
 - R085 (round 475): R079, R084 -> R085 (robust forcing).
+
+- Round 476: analysis only.

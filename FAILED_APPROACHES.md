@@ -83,3 +83,9 @@ The hill-climbing searches of rounds 429 to 431 reported at most 5 rows for two 
 The tools behind R078-R080 certify \(\sigma\) only when \(2a\,f(a)\) is below the minimum rank of a support (\(\le n\)), giving at most
 \(\sigma=O(n^{2/3})\) (algebraically closed) or \(O(n^{1/2})\) (general fields); weaker than the existing linear caps. Not pursued as a lower-bound
 route. See proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md, round 472.
+
+## F028 (round 476): thick gadgets for full-strength robustness
+
+Replacing guards/outputs by high-rank blocks makes each block-local step of R081 robust, but a linear form can touch all \(s\) blocks, and
+passing to per-block subspaces costs codimension up to \(s\) against a budget of 1. Needs a block-free formulation or additivity of
+\(S_{2,2}\) on disjoint sums. See proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md, round 476.

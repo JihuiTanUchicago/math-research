@@ -4757,3 +4757,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rf (round 474) R084 restriction formula; robustness needed (thick gadgets?).
 
 ## 6rg (round 475) R085 robust forcing; remaining: relative robustness (thick gadgets).
+
+## 6rh (round 476) F028 thick gadgets fail globally; switch to detailed manuscript.

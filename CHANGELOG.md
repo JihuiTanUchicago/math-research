@@ -983,3 +983,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 475 — 2026-12-01
 
 - New: R085 (PENDING AUDIT), robust forcing under codim-a restrictions; full-strength hardness reduced to relative robustness of the R081 gadget (open; thick-gadget repair planned).
+
+## Round 476 — 2026-12-01
+
+- Thick-gadget analysis for full strength: per-block steps survive, global accounting fails (F028). Full strength stays open. Next: detailed manuscript of R082/R083.
