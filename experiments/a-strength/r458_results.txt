@@ -1,0 +1,8 @@
+p 7 lam 3 |sigma|=2 |L| 1 perm -1 x ['0', '7'] (#units,#unit rows)-> {(1, 0): 90720, (1, 1): 15120} time 31
+p 11 lam 3 |sigma|=2 |L| 1 perm 0 x ['0', '1'] (#units,#unit rows)-> {(1, 0): 18000, (1, 1): 1800} time 12
+p 7 lam 3 |sigma|=2 |L| 2 perm -1 x ['0', '7'] (#units,#unit rows)-> {(1, 0): 497448, (1, 1): 82908, (2, 0): 1260, (2, 1): 504} time 183
+p 11 lam 3 |sigma|=2 |L| 2 perm 0 x ['0', '1'] (#units,#unit rows)-> {(1, 0): 170900, (1, 1): 17090, (2, 0): 90, (2, 1): 20} time 121
+p 7 lam 2 |sigma|=2 |L| 1 perm -1 x ['0', '7'] (#units,#unit rows)-> {(1, 0): 90720, (1, 1): 15120} time 31
+p 11 lam 2 |sigma|=2 |L| 1 perm 0 x ['0', '1'] (#units,#unit rows)-> {(1, 0): 18000, (1, 1): 1800} time 11
+p 7 lam 2 |sigma|=2 |L| 2 perm -1 x ['0', '7'] (#units,#unit rows)-> {(1, 0): 497448, (1, 1): 82908, (2, 0): 1260, (2, 1): 504} time 185
+p 11 lam 2 |sigma|=2 |L| 2 perm 1 x ['0', '1'] (#units,#unit rows)-> {(1, 0): 170900, (1, 1): 17090, (2, 0): 90, (2, 1): 20} time 120

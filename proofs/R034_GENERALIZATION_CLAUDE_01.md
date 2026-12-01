@@ -3200,3 +3200,20 @@ index 0, all \(y,d,L\): 250 800 configurations per run.
 \(220=2(p-1)p\), the two \(\varepsilon=0\) families of section 108 with \(x\) fixed. So the conjecture "\(|\sigma|=1\), \(|L|\ge3\): at most one
 row for every \(\lambda\)" holds exhaustively at \(p=7\) (\(|L|=3\), all permutations) and at \(p=11\) (\(|L|=3\), the two
 permutations with \(S=y\)-group). Recorded in OPEN_PROBLEMS.md. Results in `r457_results.txt`.
+
+## 112. |sigma| = 2 with |L| = 1, 2: data (round 458)
+
+`r458.py`: exhaustive mixed normal forms with \(|\sigma|=2\) (\(s\) at index 0; all pairs \(\sigma\subset S\setminus\{s\}\)), \(|L|\in\{1,2\}\),
+\(\varepsilon\in\{0,1\}\); \(p=7\) all six assignments, \(p=11\) one assignment with \(S\) the \(y\)-group and \(x\) at index 0 (row shift).
+
+| \(|L|\) | \(p\) | \(\lambda\) | configurations | max units | max unit rows |
+|---|---|---|---|---|---|
+| 1 | 7 | 2, 3 | 105 840 | **1** | 1 |
+| 1 | 11 | 2, 3 | 19 800 | **1** | 1 |
+| 2 | 7 | 2, 3 | 582 120 | 2 | 1 |
+| 2 | 11 | 2, 3 | 188 100 | 2 | 1 |
+
+So \(|\sigma|=2\), \(|L|=1\): the only unit is \(K_0\) (as for \(|\sigma|\ge2\), \(L=\emptyset\), R065); \(|L|=2\): a second unit occurs (1 764
+configurations at \(p=7\), 110 at \(p=11\) with \(x\) fixed) but **never two rows**, for \(\lambda=2\) as well. Together with sections
+96 to 111, every mixed normal form tested beyond \(|\sigma|=1\), \(|L|\le2\) covers at most one row for every \(\lambda\); the
+harmonic second row appears only in R067 and R071. Results in `r458_results.txt`.

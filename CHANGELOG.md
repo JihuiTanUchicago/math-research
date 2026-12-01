@@ -911,3 +911,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 457 — 2026-12-01
 
 - |L|=3 exhaustive at p=11 (two assignments, x fixed by the row shift): at most 1 row for lambda=2 and 3. Conjecture recorded in OPEN_PROBLEMS.md. Section 111; r457.py. No registry change.
+
+## Round 458 — 2026-12-01
+
+- |sigma|=2, |L|=1,2 exhaustive at p=7 (all) and p=11 (one assignment, x fixed): at most 1 row for lambda=2 and 3; |L|=1 gives only K0. Section 112; r458.py. No registry change.
