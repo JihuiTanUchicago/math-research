@@ -491,6 +491,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R095 <- R094; Blaeser et al. 2021 Sec. 5 gadget and Lemma 5.3; Tao-Sawin; bounded-occurrence Gap-3SAT (PCP, Feige 1998).
 - R096 <- Sawin-Tao pivot method (external); independent of R094/R095. Partial case of C543.
 - R097 <- Sawin-Tao (external); same contraction idea as R094. Implies R094 for antichain-supported T3; covers all splits in the class of injective-antichain 3-projections.
+- R098 <- R095 (gadget, gap), Sawin-Tao, torus degeneration lemma (new). Strengthens R092 (d = 3) to inapproximability.
 
 - Round 525: analysis.
 

@@ -1295,3 +1295,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 548 (2026-12-01)
 - R097 audited step by step; sharpness: injectivity needed (11/120 SAT gaps without it), equivalent form "Z and pi(Z) antichains", F035 shows the 3-projection antichain is needed, three coordinates essential for d = 5; R097 alone reproves partition-rank hardness/inapproximability for {0,1} tensors. OPEN_PROBLEMS C543/C546 updated.
+
+## Round 549 (2026-12-01)
+- R098 (PENDING AUDIT): sr_K(f) <= str_F(f) for trilinear forms (torus degeneration); antichain support gives str = sr = cover; cubic strength NP-hard to approximate within 1 + eps/(81B) over every field. C549 (quartic analogue) with SAT evidence.

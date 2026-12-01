@@ -3,7 +3,7 @@
 \usepackage[margin=1in]{geometry}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
-\DeclareMathOperator{\prk}{prk}\DeclareMathOperator{\sr}{sr}\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\prk}{prk}\DeclareMathOperator{\sr}{sr}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\str}{str}
 \title{Partition rank of $d$-tensors is NP-hard, and hard to approximate, for every $d\ge 4$ over every field}
 \author{math-research archive (result R094, pending audit)}
 \date{December 2026}
@@ -88,6 +88,18 @@ Induction on $d$; $d=3$ is Sawin--Tao. Given $r$ partition-rank-one terms, let $
 \end{proof}
 Both hypotheses are needed: repeating triples ($T=R(x_1,x_2,x_3)\otimes(w_0+w_2)$) breaks it, and for $d=5$ a 4-coordinate injective antichain projection does not suffice. For an antichain-supported $T_3$ the copy $C_k(T_3)$ satisfies the hypothesis, so R097 alone already yields the hardness and inapproximability of partition rank for $\{0,1\}$ tensors. This covers all splits at once on its class of supports; the tensor $\sum x_ay_bz_{n-1-a}w_{n-1-b}$ is excluded because its 3-projections are not antichains.
 For R096, the tensor above satisfies the hypothesis, so allowing a second split ($\{1,3\}|\{2,4\}$) can drop the rank from $n$ to $1$; exact computations over $\mathbb F_2$ suggest the two-split analogue holds under a double lexicographic antichain hypothesis (open).
+
+
+\section{Strength of cubic forms}
+\begin{theorem}[R098]
+Let $f$ be a trilinear form in variable groups $X,Y,Z$, viewed as a cubic polynomial, over a field $F$ with algebraic closure $K$. Then $\sr_K(f)\le \mathrm{str}_F(f)\le\sr_F(f)$, where $\mathrm{str}$ is the strength (Schmidt rank). If the support of $f$ is an antichain, all three equal the slice covering number.
+\end{theorem}
+\begin{proof}
+If $f=\sum_{i\le r}L_iQ_i$ then $f$ vanishes on $W=\{L_i=0\}$, of codimension $\le r$, and on all its translates under the torus acting by scalars on $X,Y,Z$ (as $f$ is multihomogeneous). The subspaces on which $f$ vanishes form a closed subset of the Grassmannian, so it contains the limit $W_0=\lim_{t\to0}(t^a,t^b,t^c)W$ (distinct weights), which is graded: $W_0=A\oplus B\oplus C$ with the same codimension. As $f(a+b+c)=f(a,b,c)$, the trilinear form vanishes on $A\times B\times C$, giving a slice decomposition with $\operatorname{codim}A+\operatorname{codim}B+\operatorname{codim}C\le r$ terms over $K$. The upper bound is trivial, and Sawin--Tao gives the antichain statement.
+\end{proof}
+\begin{corollary}
+Over every field, approximating the strength of cubic forms within $1+\varepsilon/(81B)$ is NP-hard (apply R098 to the antichain gadget of R095).
+\end{corollary}
 
 \section{Computational checks}
 Exact partition rank over $\mathbb F_2$ by SAT (all bipartitions, all multisets of term types; archive scripts \texttt{experiments/s22/r537\_copy.py}, \texttt{r538\_check.py}): $d=4$: 320 random $T$ with $n\le4$, 30 adversarial $T$ supported on the $z$-indices of a random linear form, 5 dense $n=4$; $d=5$: 115 random $T$ with $n\le3$. In all 470 cases $\prk(C_k(T))=\sr(T)$.
