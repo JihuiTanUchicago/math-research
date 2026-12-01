@@ -1983,3 +1983,23 @@ Hence in a mixed configuration the covered rows lie on \(L_D\) or on
 of different types, only the support bound (rows on the four lines). Closing R057
 needs the leaf-level analysis (which leaves are grounded or joined by the other
 pair), not done.
+
+## 56. Remaining R057 configurations: only grounded rows (round 402)
+
+**Lemma E (proved).** If \(a,b\) are disjoint of equal type \(A\) and
+\(\operatorname{Tr}(PP')=0\), then \(c,d\) also have type \(A\).
+*Proof.* By section 53 every valid partner falls in classes 1 to 4. In class 1 a
+monomial with \(\mathrm{SS}\) takes one variable of \(a\) and one of \(b\), in different groups,
+hence has type \(A\); a self-cancelling \(m\) has \([ma]=[mb]\), and if type\((m)\ne A\) the
+group of \(m\) outside \(A\) holds a single variable, forcing the translation to be trivial
+and \(a=b\). In classes 2 to 4 an equality of quartic classes \([c\,\cdot]=[d\,\cdot]\) with the
+same partner type \(A\) forces type\((c)=\)type\((d)\). With Lemma Z: no row.
+
+**Data** (`r419.py`, \(p=11\), \(\lambda=3\); configurations with a disjoint pair, excluding
+\(P=P'\) and equal/equal): all are of type different/different (no mixed ones, as
+Lemma E and its analogue predict); at most one row; and **every covered row is
+itself a grounded class** (a \(yzw\)-class \([tm']\), \(t\in m\)), never reached through a
+longer path. Since the grounded \(yzw\)-classes of a disjoint pair of different types
+lie on one line (section 50) and a sharing pair grounds one class, this would give
+at most \(1+1=2\) rows. To prove: in these configurations a row that is not itself
+grounded is not covered (leaf analysis).

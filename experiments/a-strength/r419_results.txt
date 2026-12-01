@@ -1,0 +1,22 @@
+configurations (('diff/diff', 'pi0 disjoint', 'pi1 disjoint'), 0) 1080
+configurations (('diff/diff', 'pi0 disjoint', 'pi1 disjoint'), 1) 240
+configurations (('diff/diff', 'pi0 disjoint', 'pi1 shares'), 0) 2160
+configurations (('diff/diff', 'pi0 disjoint', 'pi1 shares'), 1) 480
+configurations (('diff/diff', 'pi0 shares', 'pi1 disjoint'), 0) 2160
+configurations (('diff/diff', 'pi0 shares', 'pi1 disjoint'), 1) 480
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 disjoint'), 'grounded', 'on lines of 02') 80
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 disjoint'), 'grounded', 'on lines of 03') 40
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 disjoint'), 'grounded', 'on lines of 12') 40
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 disjoint'), 'grounded', 'on lines of 13') 80
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 shares'), 'grounded', 'on lines of 02') 60
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 shares'), 'grounded', 'on lines of 023') 120
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 shares'), 'grounded', 'on lines of 03') 60
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 shares'), 'grounded', 'on lines of 12') 60
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 shares'), 'grounded', 'on lines of 123') 120
+covered row (('diff/diff', 'pi0 disjoint', 'pi1 shares'), 'grounded', 'on lines of 13') 60
+covered row (('diff/diff', 'pi0 shares', 'pi1 disjoint'), 'grounded', 'on lines of 012') 148
+covered row (('diff/diff', 'pi0 shares', 'pi1 disjoint'), 'grounded', 'on lines of 013') 92
+covered row (('diff/diff', 'pi0 shares', 'pi1 disjoint'), 'grounded', 'on lines of 02') 68
+covered row (('diff/diff', 'pi0 shares', 'pi1 disjoint'), 'grounded', 'on lines of 03') 52
+covered row (('diff/diff', 'pi0 shares', 'pi1 disjoint'), 'grounded', 'on lines of 12') 40
+covered row (('diff/diff', 'pi0 shares', 'pi1 disjoint'), 'grounded', 'on lines of 13') 80

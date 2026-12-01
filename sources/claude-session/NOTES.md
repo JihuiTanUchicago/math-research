@@ -4609,3 +4609,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6oj (round 400) Lemma Z: f=indicator of all yzw classes kills both equal-type pairs -> 0 rows. One equal-type pair: <=1 row (data). Disjoint-pair classes counted p11.
 
 ## 6ok (round 401) Lemma M: f = indicator of pi_E-components avoiding L_D. Rows <= 4 candidates for mixed; data <= 1. Leaf-level analysis needed to close R057.
+
+## 6ol (round 402) Lemma E: disjoint equal-type pair -> partner equal type -> 0 rows. r419: remaining covered rows are grounded classes themselves. Need: non-grounded rows not covered.

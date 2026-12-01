@@ -665,3 +665,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 401 — 2026-12-01
 
 - R057: Lemma M (parity certificate for one equal-type and one different-type pair), section 55.
+
+## Round 402 — 2026-12-01
+
+- R057: Lemma E proved (disjoint equal-type pair forces equal-type partner; with Lemma Z no row); data: in the remaining configurations every covered row is itself grounded (r419.py).
