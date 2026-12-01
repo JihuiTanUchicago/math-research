@@ -891,3 +891,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 452 — 2026-12-01
 
 - New: R071 (PENDING AUDIT), mixed case |sigma|=1, |L|=2: rows <= 1 non-harmonic, <= 2 harmonic; exact list of second units. Section 106; r452.py (symbolic), r452b.py (span check p=7,11).
+
+## Round 453 — 2026-12-01
+
+- Manuscript Section 5: R070 and Theorem thm:mixed2 (R071). OPEN_PROBLEMS.md: single-product status under the three-rows conjecture. Section 107. No registry change.

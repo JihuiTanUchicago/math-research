@@ -3114,3 +3114,14 @@ harmonic \(\lambda\) (section 98). \(\square\)
 configuration: \(p=7\) all permutations (\(\lambda=2,3\)): 63 504 each; \(p=11\) one permutation each (\(\lambda=3\): perm 0, \(\lambda=2\):
 perm 4): 121 000 each; no mismatch. `r452.py`: symbolic unit enumeration (output "ALL ONLY K0"). Consistent with the
 exhaustive data of sections 99, 100, 102 (\(p=7,11,13\)). Results in `r452_results.txt`.
+
+## 107. Wrap-up: manuscript and open-problems status (round 453)
+
+`papers/upper_bounds_Qp.tex` Section 5: the sentence "verified but not proved" for \(|L|=2\) is replaced by the
+\(S\)-group support lemma (R070) and Theorem `thm:mixed2` (R071) with a proof sketch; PDF rebuilt (8 pages, no
+errors). `OPEN_PROBLEMS.md`, three-rows conjecture: a single-product status note (R059, R061 to R071).
+
+**Single-product picture.** For one orbit product the bound "\(\le3\) rows, \(\le2\) for non-harmonic \(\lambda\)" is proved for
+monomial \(P'\); for the binomial \(P'=s(x+y)\) the normal forms with \(\sigma=\emptyset\), \(2\le|\sigma|\le p-2\), and \(|\sigma|=1\), \(|L|\le2\) give
+at most 1 row (non-harmonic) or 2 (harmonic). Open: \(|\sigma|=1\), \(|L|\ge3\) (R068 and R070 reduce it to coincidence types;
+the coupled chains remain), and the multi-product conjecture.

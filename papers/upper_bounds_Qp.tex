@@ -403,12 +403,27 @@ supported on $\{x\}\cup\big((\{x-e\}\cup L_X)\cap(\{x+e\}\cup(L_X+e))\big)$; the
 occurs in one generator only. \emph{$S$-group lemma:} if $\varepsilon=1$ and $L=\{g^kx,g^ky\}$, the $S^2X$ and $S^2Y$
 equations coincide, the $S$-group $yzw$-part of a solution is $\sum_t\gamma_t[g^ts\,xy]$, and a single $\gamma_t$
 solves the equations exactly for $t=0$, for $t=d$ when $k=d$, and for $t=d/2$ when $k=-d/2$; these units
-move only the $S$-variable of $K_0$, so they are never rows together with $K_0$. For $|L|=2$ an exhaustive
-computation ($p=7$ all configurations; $p=11,13$ one group assignment) finds at most two unit vectors,
-at most one row for $\lambda=3$ and at most two for $\lambda=2$; the two-unit configurations form exactly
-four families, $L_X=\{g^{-d}x,g^{-2d}x\}$ (or the $Y$ analogue) with $\varepsilon=0$, whose second unit is the one
-of Theorem~\ref{thm:mixed}, and the two families of the $S$-group lemma. That no other unit occurs is
-verified but not proved.
+move only the $S$-variable of $K_0$, so they are never rows together with $K_0$. An \emph{$S$-group support lemma} holds for every $L$ when $\varepsilon=1$: writing $K_X=\{k:g^kx\in L\}$ and
+$K_Y=\{k:g^ky\in L\}$, the coefficient of $\Tr(g^ks\,P)$ vanishes for $k\in K_X\triangle K_Y$, and if $-d\notin K_X\cup K_Y$ the
+coefficients are supported on $\{0,d\}\cup-(K_X\cap K_Y)$ (compare the two expressions for the $\Tr(tP')$-coefficients
+given by the pairs through $s$ in the $S^2X$ and $S^2Y$ equations).
+\begin{theorem}\label{thm:mixed2}
+If $|L|=2$ and $p\ge7$, the $yzw$-span has the unit $K_0$ and a second unit exactly in four families:
+$\varepsilon=0$ and $L=\{g^{-d}a,g^{-2d}a\}$ ($a\in\{x,y\}$), with the unit of Theorem~\ref{thm:mixed}; $\varepsilon=1$ and
+$L=\{g^dx,g^dy\}$ or $L=\{g^{-d/2}x,g^{-d/2}y\}$, with the unit $[g^ds\,xy]$, resp. $[g^{d/2}s\,xy]$. Hence the product covers at
+most $1$ row for non-harmonic $\lambda$ and at most $2$ for harmonic $\lambda$.
+\end{theorem}
+\begin{proof}[Sketch]
+For $\varepsilon=1$ the $X$- and $Y$-groups give $K_0$ and one vector $W$ whose part off the points $[g^ts\,xy]$ has weight
+$|L|=2$; so a unit is a single $[g^ts\,xy]$, and the $S$-group pair equations allow exactly the three values of $t$
+listed. For $\varepsilon=0$ and $L$ in one group, the $Y$-group vectors reach a row ($y+c$) or keep two points in row
+$y$, and the support lemma leaves single $\Tr(tP)$ with self-cancelling pairs, which forces $L=\{x-e,x-2e\}$. For
+$L=\{l,m\}$ in two groups, a chain ($l=x-e$) has $p-1$ points in row $m$ unless $m=y-c$, where the two chains
+telescope; the nine remaining types of $(l,m)$ are finite configurations, enumerated by computer. The rows
+follow from the displacement argument of Theorem~\ref{thm:mixed}.
+\end{proof}
+The spans used in the case $L=\{l,m\}$ were compared with the computed ones in all configurations for $p=7$ and
+for one group assignment at $p=11$; the four families agree with exhaustive counts at $p=7,11,13$.
 
 \section{Limits of the method}
 \begin{conjecture}[three rows]
