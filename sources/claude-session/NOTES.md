@@ -4753,3 +4753,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rd (round 472) manuscript all-fields; F027 negative (support method capped n^{2/3}). Next: char-2 commutative? or tensor rigidity literature for item 2.
 
 ## 6re (round 473) scope fix S_{2,2} vs full strength; next: try extending R079 to linear*cubic products.
+
+## 6rf (round 474) R084 restriction formula; robustness needed (thick gadgets?).

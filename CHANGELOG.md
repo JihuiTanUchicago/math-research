@@ -975,3 +975,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 473 — 2026-12-01
 
 - Scope correction: R082/R083 concern the (2,2)-strength S_{2,2}, not full Schmidt rank; manuscript and registry wording fixed; open problem recorded.
+
+## Round 474 — 2026-12-01
+
+- R084 (PENDING AUDIT, likely folklore): restriction formula for full strength; full-strength hardness reduced to a robustness statement; repairs listed, not done.

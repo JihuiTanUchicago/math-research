@@ -385,3 +385,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 472: manuscript and a negative note.
 
 - Round 473: wording only.
+
+- R084 (round 474): standalone lemma (full strength via restrictions); reduces full-strength hardness to robustness of R081 instances.

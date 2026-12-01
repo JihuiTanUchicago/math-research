@@ -247,3 +247,22 @@ entries R082, R083 annotated. Whether full quartic strength is NP-hard is record
 Candidate route (not attempted yet): extend R079 to decompositions \(\sum\ell_ic_i+\sum g_jh_j\) by tracking the linear factors in the pure-\(Y\) and
 \((2,2)\) comparisons; probes of high rank in \(Y\) cannot be produced by \(\ell_ic_i\) with \(\ell_i\in X\), and \(\ell_i\in Y\) contribute bounded-rank pieces
 (each \(\ell c\) restricted to \(Y\)-degree 2 has rank \(\le2\cdot\)?) — to be checked.
+
+## Round 474: full strength via restrictions (R084) and what it would take
+
+Full strength of a quartic: \(\operatorname{str}_{\rm full}(f)=\min\{a+b:\ f=\sum_{i\le a}\ell_ic_i+\sum_{j\le b}g_jh_j\}\) (\(\ell_i\) linear, \(c_i\) cubic, \(g_j,h_j\) quadratic).
+
+**Lemma R084 (restriction formula).** Over any field,
+\[\operatorname{str}_{\rm full}(f)=\min_{a\ge0}\Big(a+\min_{\operatorname{codim}V'=a}S_{2,2}(f|_{V'})\Big).\]
+*Proof.* "\(\ge\)": on \(V'=\{\ell_1=\dots=\ell_a=0\}\) (codimension \(\le a\); pad if smaller) \(f|_{V'}=\sum g_jh_j|_{V'}\). "\(\le\)": choose a projection \(\pi\) onto \(V'\)
+along a complement; \(f-f\circ\pi\) vanishes on \(V'\), so lies in the ideal of the \(a\) linear forms defining \(V'\) and is \(\sum_{i\le a}\ell_ic_i\); and
+\(S_{2,2}(f\circ\pi)\le S_{2,2}(f|_{V'})\). \(\square\)
+
+**Consequence.** Full-strength hardness for the R082/R083 instances is equivalent to the *robustness* statement: for the NO instances,
+\(S_{2,2}(f|_{V'})\ge t+1-a\) for every subspace of codimension \(a\le t\). The proof of R081/R079 is not robust as written: a linear restriction
+\(x\mapsto\) (combination of other variables) mixes the guard monomials used in step 4. Candidate repairs: (i) make every gadget
+"thick" (each guard variable replaced by a high-rank block, so that monomial arguments become rank arguments surviving codimension
+\(a\) with loss \(2a\)); (ii) a direct-sum amplification, which would need additivity of \(S_{2,2}\) on disjoint sums (unknown). Neither is done.
+
+No calibration was feasible this round: exact full strength of quartics in \(\ge5\) variables over \(\mathbb F_3\) needs enumeration of
+\(3^{\Theta(n^3)}\) cubic cofactors.
