@@ -430,3 +430,20 @@ that the non-rigidity results of (2) defeat (and the archive already shows \(\si
 superlinear explicit bounds are at least as hard as a known open problem; the realistic analogue of (3) would be a *conditional*
 statement ("if 3-SAT needs \(2^{\Omega(m)}\) time then explicit quartics of superlinear strength exist"). R007's linear-parameter reduction is the
 natural starting point but does not by itself give it (hardness of deciding is not largeness of strength). Recorded as an idea, not attempted.
+
+## Round 484: the conditional route (Björklund–Kaski / Pratt style), negative for now
+
+**Mechanism (abstracts read).** Björklund–Kaski (STOC 2024, arXiv:2310.11926) and Pratt (STOC 2024, arXiv:2311.02774): an algorithm for
+\(k\)-Set Cover evaluates a computation whose cost is governed by the rank of Kronecker powers of a fixed small tensor; so a small
+(asymptotic) rank gives a fast Set Cover algorithm, and conversely the set cover conjecture implies that an explicit tensor family has
+superlinear (asymptotic) rank (Pratt: rank \(>N^{1.08}\) for an explicit family \(T_n\)). The essential ingredient is an *algorithm that uses a
+low-complexity representation of an explicit object* to solve a hard problem fast.
+
+**For strength.** We checked the two available algorithmic statements: (i) R007/R083 (deciding \(S_{2,2}\le t\) is NP-hard) concern the
+difficulty of *deciding* the value on adversarial instances, whose strength is \(t\) or \(t+1\) either way; they say nothing about explicit
+instances having *large* strength. (ii) R008 (FPT, \(2^{O(t^4)}\operatorname{poly}(n)\)) uses the parameter, not a decomposition of a fixed object. Neither gives an
+implication "small strength of an explicit family \(\Rightarrow\) fast algorithm for an NP-hard problem". A candidate bridge is bias: a quartic of
+strength \(t\) over \(\mathbb F_q\) has bias at least \(q^{-O(t)}\) (it vanishes on the common zero set of the \(t\) factors \(g_i\)), so a hard-to-approximate
+bias computation on an explicit family would force large strength; but we have no hardness statement of that form for explicit families.
+**Finding:** no conditional explicit lower bound follows from the archive's results; the route needs a new algorithmic use of low strength
+(F030).

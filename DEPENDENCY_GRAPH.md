@@ -405,3 +405,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R087 (round 482): R004, R006, R007 (field check), R080, R086 -> R087.
 
 - Round 483: survey only.
+
+- Round 484: analysis only.

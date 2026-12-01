@@ -4773,3 +4773,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rn (round 482) R087 all finite fields; next: manuscript statement update, then (b) FPT second attempt or (c) rigidity survey.
 
 ## 6ro (round 483) manuscript all fields; rigidity survey; idea: conditional explicit strength lower bound from 3-SAT hardness.
+
+## 6rp (round 484) F030 conditional route negative. Next: consolidated status report of new results and impact.

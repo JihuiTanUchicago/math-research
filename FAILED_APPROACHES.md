@@ -94,3 +94,8 @@ passing to per-block subspaces costs codimension up to \(s\) against a budget of
 
 The gauge substitution produces \(y^2,y^3,y^4\) terms over \(\mathbb F_q\); minimality excludes only kernel vectors of \(J\) satisfying extra quadratic
 conditions, so injectivity of \(J\) (needed for unique extension equations) does not follow. FPT for \(S_{2,2}\) over \(\mathbb F_q\) remains open.
+
+## F030 (round 484): conditional explicit strength lower bounds via R007/R008
+
+The Björklund–Kaski/Pratt mechanism needs an algorithm whose speed comes from a low-complexity representation of a fixed explicit
+object; our hardness (R007/R083) and FPT (R008) results do not provide such an algorithm for strength. No conditional lower bound.

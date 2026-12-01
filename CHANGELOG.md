@@ -1020,3 +1020,7 @@ Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worke
 ## Round 483 — 2026-12-01
 
 - Manuscript updated to all finite fields; rigidity survey note (item 2): unconditional explicit bounds are rigidity-hard and Q_p is of the non-rigid structured type; conditional route recorded as an idea. LITERATURE entries.
+
+## Round 484 — 2026-12-01
+
+- Conditional explicit-lower-bound route examined (Bjorklund-Kaski/Pratt mechanism): negative for strength with current results (F030).

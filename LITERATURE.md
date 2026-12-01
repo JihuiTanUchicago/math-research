@@ -109,3 +109,8 @@ C. Brand, P. Kaski, J. Wang, "Partition Rank and Algebraic Circuit Lower Bounds"
 - J. Alman, "Kronecker Products, Low-Depth Circuits, and Matrix Rigidity", arXiv:2102.11992 (abstract seen).
 - N. Chukhin, A. Kulikov, I. Mihajlin, A. Smirnova, "Conditional Complexity Hardness: Monotone Circuit Size, Matrix Rigidity, and Tensor Rank", arXiv:2411.02936 (abstract seen; cites Björklund–Kaski and Pratt, STOC 2024, explicit superlinear tensor rank under a Set Cover assumption).
 None read in full; used only to position the uncapped formulation of strength as a rigidity-type problem.
+
+## Round 484 (abstracts only)
+
+- A. Björklund, P. Kaski, "The asymptotic rank conjecture and the set cover conjecture are not both true", arXiv:2310.11926 (STOC 2024).
+- K. Pratt, "A stronger connection between the asymptotic rank conjecture and the set cover conjecture", arXiv:2311.02774 (STOC 2024): the set cover conjecture implies an explicit tensor family of asymptotic rank \(>N^{1.08}\).
