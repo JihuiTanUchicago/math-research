@@ -3,7 +3,6 @@ R088 recheck T=[(0, 4, 5), (1, 2, 3)]: 2 pairs for T+xuv: UNSAT stats={'k4': 541
 R089 recheck class 3: 2 pairs for T+xuv: UNSAT stats={'k4': 2595, 'fo_excl': 2263, 'fixed4': 1752, 'k_small': 13, 'fixed_small': 0, 'unk': 0, 'graphf': 2, 'fo3_excl': 273} (89.1s)
 R089 recheck class 6: 2 pairs for T+xuv: UNSAT stats={'k4': 1059, 'fo_excl': 1005, 'fixed4': 288, 'k_small': 3, 'fixed_small': 0, 'unk': 0, 'graphf': 0, 'fo3_excl': 63} (31.9s)
 R089 recheck class 7: 2 pairs for T+xuv: UNSAT stats={'k4': 1611, 'fo_excl': 736, 'fixed4': 4564, 'k_small': 7, 'fixed_small': 84, 'unk': 0, 'graphf': 1, 'fo3_excl': 63} (182.9s)
-R089 recheck class 7: 2 pa  rank4 phase 153.4s {'k4': 1611, 'fo_excl': 736, 'fixed4': 4564, 'k_small': 7, 'fixed_small': 0, 'unk': 0, 'graphf': 1}
 R089 recheck class 7: 2 pairs for T+xuv: UNSAT stats={'k4': 1611, 'fo_excl': 736, 'fixed4': 4564, 'k_small': 7, 'fixed_small': 84, 'unk': 0, 'graphf': 1, 'fo3_excl': 63} (183.8s)
 R089 recheck class 9: 2 pairs for T+xuv: UNSAT stats={'k4': 651, 'fo_excl': 651, 'fixed4': 0, 'k_small': 0, 'fixed_small': 0, 'unk': 0, 'graphf': 0} (37.9s)
 R089 recheck class 10: 2 pairs for T+xuv: UNSAT stats={'k4': 627, 'fo_excl': 609, 'fixed4': 96, 'k_small': 1, 'fixed_small': 0, 'unk': 0, 'graphf': 0, 'fo3_excl': 21} (41.2s)
