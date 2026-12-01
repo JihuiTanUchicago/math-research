@@ -222,3 +222,16 @@ in NP (certificate: the \(t\) pairs of quadrics, checked by multiplication), hen
 
 **Calibration** (`experiments/s22/r471.py`, `r471_results.txt`): minimum rank of symmetric extensions by brute force, \(q=3\), \(n=3,4\) and
 \(q=5\), \(n=3\): 745 random \((W,\lambda)\); the bound \(h\le d\) held in all (observed maxima grow like \(d/2\)).
+
+## Round 472: manuscript updated; do the new tools give explicit lower bounds? (negative)
+
+Manuscript `papers/quartic_strength_hardness.tex` now states the all-fields theorem (Quinlan variant of the dual-representative
+lemma, hyperbolicity forced by the anchor, NP-completeness over \(\mathbb F_q\)); 4 pages, compiled without errors.
+
+**Item 2 check.** The new rigidity tools certify strength only through the kernel bound: a lift of rank \(a\) differs from a reference
+lift by a kernel element whose support ranks are \(\le2a\,f(a)\), and the certificate needs this below the minimum rank of a reference
+support, which is at most \(n\). With \(f(a)=\Theta(\sqrt a)\) (algebraically closed) this forces \(a=O(n^{2/3})\); over general fields
+\(a=O(n^{1/2})\). So the support/kernel method is capped at \(\sigma\gtrsim n^{2/3}\) at best, below the linear caps of the methods in
+LOWER_BOUND_METHODS_NOTES.md (\(n/4\), \((n-1)/3\)). The anchor of R080 illustrates it: strength exactly \(s\) with \(n=\Theta(s\ell)=\Theta(s^{5/2})\),
+i.e. \(\sigma=\Theta(n^{2/5})\). Conclusion: these tools are hardness tools (they pin down the strength of *constructed* instances), not
+lower-bound tools for explicit families; no new explicit lower bound. Recorded as a failed approach (F027).

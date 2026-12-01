@@ -77,3 +77,9 @@ The 4-product system covering all 11 rows at p = 11 (lambda = 3) yields 65 produ
 ## F026: hill-climbing maxima as evidence for 3k - 1 (round 437)
 
 The hill-climbing searches of rounds 429 to 431 reported at most 5 rows for two products at p = 11, lambda = 3; an exhaustive scan of a five-parameter family (r442.py) finds six-row pairs at p = 11 (frequency about 2e-4), verified by r438.py. Hill-climbing maxima are not reliable upper-bound evidence for rare configurations; the 3k - 1 pattern of section 84 is withdrawn as evidence.
+
+## F027 (round 472): kernel-bound / support rigidity as an explicit lower-bound method
+
+The tools behind R078-R080 certify \(\sigma\) only when \(2a\,f(a)\) is below the minimum rank of a support (\(\le n\)), giving at most
+\(\sigma=O(n^{2/3})\) (algebraically closed) or \(O(n^{1/2})\) (general fields); weaker than the existing linear caps. Not pursued as a lower-bound
+route. See proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md, round 472.

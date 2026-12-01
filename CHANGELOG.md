@@ -967,3 +967,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 471 — 2026-12-01
 
 - New: R083 (PENDING AUDIT): quartic strength hardness over every field of char != 2; NP-complete over F_q (q odd). Calibration r471.py.
+
+## Round 472 — 2026-12-01
+
+- Manuscript quartic_strength_hardness.tex updated to all fields of char != 2 (4 pages). F027: kernel-bound rigidity gives no explicit lower bound beyond n^{2/3}. No registry change.

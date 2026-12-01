@@ -4749,3 +4749,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rb (round 470) manuscript quartic_strength_hardness.tex. Next: F_q odd char (replace nilpotence step) or explicit lower bounds.
 
 ## 6rc (round 471) R083: all fields char!=2 via Quinlan f(d)=d; NP-complete over F_q. Next: update manuscript; char 2 commutative case?
+
+## 6rd (round 472) manuscript all-fields; F027 negative (support method capped n^{2/3}). Next: char-2 commutative? or tensor rigidity literature for item 2.
