@@ -1,0 +1,450 @@
+[
+  {
+    "tag": "leaf7",
+    "artifact_id": 15479632619,
+    "sha256": "94e9531f7a88a2baf9240cc8640decf28cd82f2a7bcd03537b9714040612d2e7",
+    "leaf": {
+      "rho": 13,
+      "prefix": "33333333333333",
+      "seconds": 130
+    },
+    "budget": 1800,
+    "dispatch": "START leaf7 ['/usr/bin/python3', 'decide.py', '3', '13', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800']\nEND leaf7 unknown 1802.39\n"
+  },
+  {
+    "tag": "leaf36",
+    "artifact_id": 15479562133,
+    "sha256": "1163526d2ea514f4f77bdb771a35639b8a6b042737f5f702f00e2b1047886be1",
+    "leaf": {
+      "rho": 9,
+      "prefix": "033"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf36 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '033', '--seconds', '1800']\nEND leaf36 unknown 1801.59\n"
+  },
+  {
+    "tag": "leaf34",
+    "artifact_id": 15479518290,
+    "sha256": "ae6a5d83c1e2474395c4fe8ce35dcbb8871b2386bf01a4dc557d535fc26fdd01",
+    "leaf": {
+      "rho": 9,
+      "prefix": "023"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf34 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '023', '--seconds', '1800']\nEND leaf34 unknown 1804.39\n"
+  },
+  {
+    "tag": "leaf22",
+    "artifact_id": 15479452150,
+    "sha256": "b8e841c789aa23fa3ae9b941adbb5932469849193d301ab682747272d620f39a",
+    "leaf": {
+      "rho": 8,
+      "prefix": "001"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf22 ['/usr/bin/python3', 'decide.py', '3', '8', '--gauge', '--full-word', '--cube', '001', '--seconds', '1800']\nEND leaf22 unknown 1801.17\n"
+  },
+  {
+    "tag": "leaf29",
+    "artifact_id": 15479432141,
+    "sha256": "b7c4727e7ce2677bb79139d9d957b960fabc3102d5ecb6f3cce18538ec3c3041",
+    "leaf": {
+      "rho": 9,
+      "prefix": "000"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf29 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '000', '--seconds', '1800']\nEND leaf29 unknown 1801.44\n"
+  },
+  {
+    "tag": "leaf26",
+    "artifact_id": 15479283253,
+    "sha256": "dbea50976aedc4bc6c28d8da6c1385b4a0a05fcebe386344d6e85b2355163c59",
+    "leaf": {
+      "rho": 8,
+      "prefix": "023"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf26 ['/usr/bin/python3', 'decide.py', '3', '8', '--gauge', '--full-word', '--cube', '023', '--seconds', '1800']\nEND leaf26 unknown 1801.35\n"
+  },
+  {
+    "tag": "leaf2",
+    "artifact_id": 15479247232,
+    "sha256": "d731bf57df3eba061fd46df2891db99eb7be6ccfa720bab286b2aec5b69bfca3",
+    "leaf": {
+      "rho": 10,
+      "prefix": "03"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf2 ['/usr/bin/python3', 'decide.py', '3', '10', '--gauge', '--full-word', '--cube', '03', '--seconds', '1800']\nEND leaf2 unknown 1801.92\n"
+  },
+  {
+    "tag": "leaf41",
+    "artifact_id": 15479183285,
+    "sha256": "d13351fa4f98456a4296cb75f7216bde2b1ae15bbff4faa17ae05eaceb46e9f8",
+    "leaf": {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        5
+      ]
+    },
+    "budget": 1800,
+    "dispatch": "START leaf41 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800', '--owners', '5']\nEND leaf41 unknown 1801.04\n"
+  },
+  {
+    "tag": "leaf6",
+    "artifact_id": 15479173114,
+    "sha256": "3713b7d3923b640d2f11e7bbc481ccd4dac7adb8918c3905eb829eeebb42307c",
+    "leaf": {
+      "rho": 12,
+      "prefix": "33333333333333",
+      "seconds": 130
+    },
+    "budget": 1800,
+    "dispatch": "START leaf6 ['/usr/bin/python3', 'decide.py', '3', '12', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800']\nEND leaf6 unknown 1802.12\n"
+  },
+  {
+    "tag": "leaf45",
+    "artifact_id": 15479138248,
+    "sha256": "fb26dea685d2f975c1f56a674132595eda08ee00ba8e0547e4141d36522e8559",
+    "leaf": {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        0
+      ]
+    },
+    "budget": 1800,
+    "dispatch": "START leaf45 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800', '--owners', '0', '0']\nEND leaf45 unknown 1803.57\n"
+  },
+  {
+    "tag": "leaf17",
+    "artifact_id": 15479028304,
+    "sha256": "9935540b82ee0c8802645f6a13ed75fc89bdd31a52ae8ccaac365d70d3dcff8d",
+    "leaf": {
+      "rho": 13,
+      "prefix": "03"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf17 ['/usr/bin/python3', 'decide.py', '3', '13', '--gauge', '--full-word', '--cube', '03', '--seconds', '1800']\nEND leaf17 unknown 1802.91\n"
+  },
+  {
+    "tag": "leaf47",
+    "artifact_id": 15478883322,
+    "sha256": "f7107da43459105b2b46926d09d47ab6757e4ccfae7a3edbcf52a209ed7e4e28",
+    "leaf": {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        2
+      ]
+    },
+    "budget": 1800,
+    "dispatch": "START leaf47 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800', '--owners', '0', '2']\nEND leaf47 unknown 1801.37\n"
+  },
+  {
+    "tag": "leaf23",
+    "artifact_id": 15478348341,
+    "sha256": "ddc955a0ecb60a3394f6ea41cfce27669564119cc1d252ad2ba12b811b15a617",
+    "leaf": {
+      "rho": 8,
+      "prefix": "002"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf23 ['/usr/bin/python3', 'decide.py', '3', '8', '--gauge', '--full-word', '--cube', '002', '--seconds', '1800']\nEND leaf23 unknown 1802.88\n"
+  },
+  {
+    "tag": "leaf14",
+    "artifact_id": 15477723634,
+    "sha256": "4dfda0570245fcb212016b45c346a33c7691bc17231e172dafeeb68fbb7ba2a6",
+    "leaf": {
+      "rho": 12,
+      "prefix": "03"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf14 ['/usr/bin/python3', 'decide.py', '3', '12', '--gauge', '--full-word', '--cube', '03', '--seconds', '1800']\nEND leaf14 unknown 1805.86\n"
+  },
+  {
+    "tag": "leaf20",
+    "artifact_id": 15477164187,
+    "sha256": "55e370654aa07778d1feb3354503438ee31d46c7a696a7675c8f9b33ca6cdb93",
+    "leaf": {
+      "rho": 14,
+      "prefix": "03"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf20 ['/usr/bin/python3', 'decide.py', '3', '14', '--gauge', '--full-word', '--cube', '03', '--seconds', '1800']\nEND leaf20 unknown 1812.17\n"
+  },
+  {
+    "tag": "leaf43",
+    "artifact_id": 15477109148,
+    "sha256": "e8950eaa4292683f2e2dae802e15162ee50dcc32f06964292b125a75bfb5dad8",
+    "leaf": {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        7
+      ]
+    },
+    "budget": 1800,
+    "dispatch": "START leaf43 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800', '--owners', '7']\nEND leaf43 unknown 1802.0\n"
+  },
+  {
+    "tag": "leaf11",
+    "artifact_id": 15477059216,
+    "sha256": "6159a1bc7cc33cc25e7ae731006f8367a55d7a1ea975c0a9b7c4f4bea25fd502",
+    "leaf": {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 130
+    },
+    "budget": 1800,
+    "dispatch": "START leaf11 ['/usr/bin/python3', 'decide.py', '3', '14', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800']\nEND leaf11 unknown 1810.86\n"
+  },
+  {
+    "tag": "parent9",
+    "artifact_id": 15477004274,
+    "sha256": "fcd5b25f4c2e9c190c31acee4888759b765dc47f0fe193ad4b390aca2b5c807d",
+    "leaf": {
+      "rho": 9,
+      "prefix": "33333333333333"
+    },
+    "budget": 3600,
+    "dispatch": "START parent9 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '3600']\nEND parent9 unknown 3604.89\n"
+  },
+  {
+    "tag": "leaf8",
+    "artifact_id": 15476999273,
+    "sha256": "d6c54b96eb6b88eb4aff15d32ba084c098df88d3fb82f1ce7d8859651314f363",
+    "leaf": {
+      "rho": 11,
+      "prefix": "00"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf8 ['/usr/bin/python3', 'decide.py', '3', '11', '--gauge', '--full-word', '--cube', '00', '--seconds', '1800']\nEND leaf8 unknown 1806.42\n"
+  },
+  {
+    "tag": "leaf4",
+    "artifact_id": 15475390305,
+    "sha256": "faea0de6891b5aca121187adac37b0c02eb8311c274449b4cc7fed6b5be8b3a6",
+    "leaf": {
+      "rho": 10,
+      "prefix": "33333333333333",
+      "seconds": 130
+    },
+    "budget": 1800,
+    "dispatch": "START leaf4 ['/usr/bin/python3', 'decide.py', '3', '10', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800']\nEND leaf4 unknown 1806.47\n"
+  },
+  {
+    "tag": "leaf33",
+    "artifact_id": 15475370387,
+    "sha256": "aff5dd8043fd592c0ab92bedfb90072eb7afe8310949e26160a045ae925a724e",
+    "leaf": {
+      "rho": 9,
+      "prefix": "022"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf33 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '022', '--seconds', '1800']\nEND leaf33 unknown 1804.65\n"
+  },
+  {
+    "tag": "leaf9",
+    "artifact_id": 15475017451,
+    "sha256": "61159d2d04b54a7b04617aa38749e665bce195f9068a97575c1f7dda06608883",
+    "leaf": {
+      "rho": 11,
+      "prefix": "02"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf9 ['/usr/bin/python3', 'decide.py', '3', '11', '--gauge', '--full-word', '--cube', '02', '--seconds', '1800']\nEND leaf9 unknown 1801.79\n"
+  },
+  {
+    "tag": "leaf3",
+    "artifact_id": 15474932612,
+    "sha256": "44a2f7ba3fa551f2d6fd84625c11e9dd29a74914698e358e1a1b1075d70f754e",
+    "leaf": {
+      "rho": 8,
+      "prefix": "33333333333333",
+      "seconds": 130
+    },
+    "budget": 1800,
+    "dispatch": "START leaf3 ['/usr/bin/python3', 'decide.py', '3', '8', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800']\nEND leaf3 unknown 1800.62\n"
+  },
+  {
+    "tag": "leaf30",
+    "artifact_id": 15474892907,
+    "sha256": "94c822229679946247dee0de78b18b836ef188306a8f7234621988729d442914",
+    "leaf": {
+      "rho": 9,
+      "prefix": "001"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf30 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '001', '--seconds', '1800']\nEND leaf30 unknown 1805.73\n"
+  },
+  {
+    "tag": "leaf21",
+    "artifact_id": 15474832788,
+    "sha256": "2d48bf562af8f65260226b4e27a7806da7f158007f0d1d733f9e6d31072d242a",
+    "leaf": {
+      "rho": 8,
+      "prefix": "000"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf21 ['/usr/bin/python3', 'decide.py', '3', '8', '--gauge', '--full-word', '--cube', '000', '--seconds', '1800']\nEND leaf21 unknown 1804.61\n"
+  },
+  {
+    "tag": "leaf10",
+    "artifact_id": 15474817801,
+    "sha256": "0ba38a7ac3b5c51cceebd45d1f67e188253cc0951edc096d2632f7102dbe6eec",
+    "leaf": {
+      "rho": 11,
+      "prefix": "03"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf10 ['/usr/bin/python3', 'decide.py', '3', '11', '--gauge', '--full-word', '--cube', '03', '--seconds', '1800']\nEND leaf10 unknown 1802.67\n"
+  },
+  {
+    "tag": "leaf15",
+    "artifact_id": 15474673340,
+    "sha256": "b2ebabc44b03a2458aa2a48359569e613b1fd4c71806c98d9a78bd1a51312dfb",
+    "leaf": {
+      "rho": 13,
+      "prefix": "00"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf15 ['/usr/bin/python3', 'decide.py', '3', '13', '--gauge', '--full-word', '--cube', '00', '--seconds', '1800']\nEND leaf15 unknown 1802.06\n"
+  },
+  {
+    "tag": "leaf12",
+    "artifact_id": 15474333542,
+    "sha256": "c0346e0b52c9a4fa6855a9df86b08527c791d3aadf4b83e22635ac564f005281",
+    "leaf": {
+      "rho": 12,
+      "prefix": "00"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf12 ['/usr/bin/python3', 'decide.py', '3', '12', '--gauge', '--full-word', '--cube', '00', '--seconds', '1800']\nEND leaf12 unknown 1808.6\n"
+  },
+  {
+    "tag": "leaf16",
+    "artifact_id": 15474217220,
+    "sha256": "2c34cd5f1a4a599e19839dd1d32587d60866a12791d27fc7f1b12d47f3aafaa7",
+    "leaf": {
+      "rho": 13,
+      "prefix": "02"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf16 ['/usr/bin/python3', 'decide.py', '3', '13', '--gauge', '--full-word', '--cube', '02', '--seconds', '1800']\nEND leaf16 unknown 1811.49\n"
+  },
+  {
+    "tag": "leaf1",
+    "artifact_id": 15474208706,
+    "sha256": "b2b8ef72f2864463104072dc5afbee1737771245fd5d41fe9564a8288f372888",
+    "leaf": {
+      "rho": 10,
+      "prefix": "02"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf1 ['/usr/bin/python3', 'decide.py', '3', '10', '--gauge', '--full-word', '--cube', '02', '--seconds', '1800']\nEND leaf1 unknown 1805.3\n"
+  },
+  {
+    "tag": "leaf32",
+    "artifact_id": 15474028518,
+    "sha256": "d4230e86b60c9efa9a7320e83c8b1856b08c5fa71d80fbd3e71c520de5b84131",
+    "leaf": {
+      "rho": 9,
+      "prefix": "003"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf32 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '003', '--seconds', '1800']\nEND leaf32 unknown 1804.43\n"
+  },
+  {
+    "tag": "leaf25",
+    "artifact_id": 15474018607,
+    "sha256": "5822c4c95386005d5c50fdca412b336415444d40053dad2fae88b3de0f2ac325",
+    "leaf": {
+      "rho": 8,
+      "prefix": "022"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf25 ['/usr/bin/python3', 'decide.py', '3', '8', '--gauge', '--full-word', '--cube', '022', '--seconds', '1800']\nEND leaf25 unknown 1804.81\n"
+  },
+  {
+    "tag": "leaf37",
+    "artifact_id": 15473993774,
+    "sha256": "503a5fc35978c00e37706fb991d8b581ef88406e2c12059e328af52ca839a577",
+    "leaf": {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        1
+      ]
+    },
+    "budget": 1800,
+    "dispatch": "START leaf37 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800', '--owners', '1']\nEND leaf37 unknown 1803.77\n"
+  },
+  {
+    "tag": "leaf46",
+    "artifact_id": 15473843881,
+    "sha256": "f2ae1e5256f928729aed4bd8e6209d7ae53f0f79119960c4badfc4a719b30b32",
+    "leaf": {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        1
+      ]
+    },
+    "budget": 1800,
+    "dispatch": "START leaf46 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800', '--owners', '0', '1']\nEND leaf46 unknown 1801.92\n"
+  },
+  {
+    "tag": "leaf24",
+    "artifact_id": 15473689099,
+    "sha256": "b5ea10f45ba75351cb44c8bfd793961a78ec6349782bbcd148878c99d6208780",
+    "leaf": {
+      "rho": 8,
+      "prefix": "003"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf24 ['/usr/bin/python3', 'decide.py', '3', '8', '--gauge', '--full-word', '--cube', '003', '--seconds', '1800']\nEND leaf24 unknown 1801.31\n"
+  },
+  {
+    "tag": "leaf19",
+    "artifact_id": 15473344973,
+    "sha256": "b1544e06c8430f72a30eac0f55492d301c66e230684eabbc43ea81ad99cec8ca",
+    "leaf": {
+      "rho": 14,
+      "prefix": "02"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf19 ['/usr/bin/python3', 'decide.py', '3', '14', '--gauge', '--full-word', '--cube', '02', '--seconds', '1800']\nEND leaf19 unknown 1809.01\n"
+  },
+  {
+    "tag": "leaf13",
+    "artifact_id": 15473244842,
+    "sha256": "6ba38e16389e06d3db4d8561c6e80c25c685d3eedd82b2385d5c3a9408608943",
+    "leaf": {
+      "rho": 12,
+      "prefix": "02"
+    },
+    "budget": 1800,
+    "dispatch": "START leaf13 ['/usr/bin/python3', 'decide.py', '3', '12', '--gauge', '--full-word', '--cube', '02', '--seconds', '1800']\nEND leaf13 unknown 1809.53\n"
+  },
+  {
+    "tag": "leaf51",
+    "artifact_id": 15473044796,
+    "sha256": "7d100fd242ffe0cad1a0f2db4b0f567ca73b4f983be655b782f78be81bf6c615",
+    "leaf": {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        6
+      ]
+    },
+    "budget": 1800,
+    "dispatch": "START leaf51 ['/usr/bin/python3', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '1800', '--owners', '0', '6']\nEND leaf51 unknown 1802.37\n"
+  }
+]

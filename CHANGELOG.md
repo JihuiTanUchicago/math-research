@@ -1048,3 +1048,8 @@ The four local jobs lost their processes before emitting terminal status. Four p
 ## Round 489 — 2026-12-01
 
 - ADD-K2 [comp]: s(T+xuv)=3 for 14/14 random 6-variable T with s(T)=2 (GL3 symmetry + FO3 filter; controls 5/5).
+
+
+### R034 persistent runner checkpoint
+
+GitHub Actions run 46620607065 on commit 733c29f produced 38 checked timeout artifacts, including the overlapping one-hour rank-nine diagnostic parent and 37 distinct half-hour leaves. The rank-ten 00 priority leaf was still in progress at this snapshot. Each artifact was matched to its command, native solver status and timeout reason. No closed leaf or split; 54 pending. Retrieve the remaining 17 artifacts before evaluating final batch performance. Raw logs and provenance are in decision_p7/run46620607065.

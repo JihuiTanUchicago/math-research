@@ -237,3 +237,8 @@ Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worke
 ### R034 long-budget recovery
 
 The four local jobs lost their processes before emitting terminal status. Four partial logs are archived as interrupted. No verified closure; 54 leaves remain. A read-only Actions matrix is defined for the frozen frontier plus the overlapping diagnostic parent. Workflow publication alone is not evidence of execution.
+
+
+### R034 persistent runner checkpoint
+
+GitHub Actions run 46620607065 on commit 733c29f produced 38 checked timeout artifacts, including the overlapping one-hour rank-nine diagnostic parent and 37 distinct half-hour leaves. The rank-ten 00 priority leaf was still in progress at this snapshot. Each artifact was matched to its command, native solver status and timeout reason. No closed leaf or split; 54 pending. Retrieve the remaining 17 artifacts before evaluating final batch performance. Raw logs and provenance are in decision_p7/run46620607065.
