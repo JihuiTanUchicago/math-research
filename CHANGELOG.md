@@ -963,3 +963,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 470 — 2026-12-01
 
 - New manuscript papers/quartic_strength_hardness.tex (3 pages, compiled without errors): NP-hardness of quartic strength over C (R077-R082). No registry change.
+
+## Round 471 — 2026-12-01
+
+- New: R083 (PENDING AUDIT): quartic strength hardness over every field of char != 2; NP-complete over F_q (q odd). Calibration r471.py.

@@ -198,3 +198,27 @@ search (e.g. \(\mathbb F_5\), 10-dimensional factor space) is beyond the time bu
 not claimed anyway. Not done.
 
 **Outcome.** No gap found; one convention (factor \(\tfrac12\) in lifts of products) made explicit. Statuses unchanged (PENDING AUDIT).
+
+## Round 471: R083, every field of characteristic not 2 (NP-completeness over F_q)
+
+**Replacement for R077 over an arbitrary field \(F\), char \(\ne2\).** Take a minimum-rank extension \(\xi=L^{\mathsf T}EL\) with \(E\) diagonal invertible
+(congruence diagonalization). The admissible forms \(L^{\mathsf T}(E+N)L\), \(N\) in a linear space \(\mathcal N\subseteq S_h\) of dimension \(\ge h(h+1)/2-d\), are all of
+rank \(h\), so \(E+tN\) is invertible for all \(t\in F\), i.e. \(E^{-1}N\) has no nonzero eigenvalue in \(F\). By Quinlan's theorem (a linear space of
+\(h\times h\) matrices with no nonzero eigenvalue in \(F\) has dimension \(\le h(h-1)/2\); LITERATURE.md, already used for R002), \(h(h+1)/2-d\le h(h-1)/2\),
+so \(h\le d\). Thus **R077 holds over every field of characteristic \(\ne2\) with \(f(d)=d\)** (over algebraically closed fields the sharper
+\(f(d)\le2\sqrt d\) of round 465 remains).
+
+**The other steps.** R078: diagonalize \(K=\sum c_j\Phi_j^{\otimes2}\) (\(c_j\ne0\)) and use \(\xi=\sum c'_iu_i\cdot u_i\); bound \(2a\,f(a)\) unchanged in form. R079:
+\(T=(\psi\otimes\psi)\Omega^{-1}\) with \(\Omega\) nondegenerate, Witt's theorem holds over every field of characteristic \(\ne2\); unchanged. R080:
+unchanged (now \(2\ell>8s\cdot4s\)). R081: the reverse direction starts from a **lift** of rank \(\le2s\): its projection is the unique lift \(T_0\), so
+\(\pi\circ\psi\) is an isometry onto the hyperbolic space \((B,T_0^{-1})\); hence \(\Omega\) is hyperbolic and the lift is a sum of \(s\) products over \(F\); the
+remaining steps are field-independent (Booleanity \(x^2=x\) holds in any field). R082: the YES side uses explicit products; the NO side:
+\(\operatorname{str}_F\le s+k\Rightarrow\rho\le2s+2k\Rightarrow\rho_{U'}(Q_*)\le2s\), contradicting R081. Over a general field \(\operatorname{str}_F\) need not equal \(\lceil\rho/2\rceil\)
+(anisotropic parts), but the argument only uses \(\rho\le2\operatorname{str}\) and the explicit upper bound.
+
+**Theorem R083.** For every field \(F\) of characteristic \(\ne2\), deciding \(\operatorname{str}_F(f)\le t\) for quartics with coefficients in \(\{0,\pm1\}\) is NP-hard,
+with instances of strength \(t\) or \(t+1\) and polynomial size (thresholds \(\Theta=O(\rho^2)\)). For \(F=\mathbb F_q\), \(q\) odd (and \(q\) fixed), the problem is
+in NP (certificate: the \(t\) pairs of quadrics, checked by multiplication), hence **NP-complete**.
+
+**Calibration** (`experiments/s22/r471.py`, `r471_results.txt`): minimum rank of symmetric extensions by brute force, \(q=3\), \(n=3,4\) and
+\(q=5\), \(n=3\): 745 random \((W,\lambda)\); the bound \(h\le d\) held in all (observed maxima grow like \(d/2\)).

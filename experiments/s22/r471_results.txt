@@ -1,0 +1,3 @@
+q 3 n 3 trials 192 max min-rank by d: {1: 1, 2: 1, 3: 2, 4: 2, 5: 3} bound d holds: True
+q 3 n 4 trials 355 max min-rank by d: {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 3, 7: 3, 8: 4, 9: 4} bound d holds: True
+q 5 n 3 trials 198 max min-rank by d: {1: 1, 2: 1, 3: 2, 4: 2, 5: 3} bound d holds: True
