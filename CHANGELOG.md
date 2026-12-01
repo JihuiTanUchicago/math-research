@@ -899,3 +899,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 454 — 2026-12-01
 
 - |sigma|=1, |L|=3 exhaustive at p=7: at most 1 unit row for lambda=2 and 3; two second-unit families (eps=0). Section 108; r453.py, r453b.py. No registry change.
+
+## Round 455 — 2026-12-01
+
+- |L|=3 second unit explained ([sigma x y], never two rows); |L|=4 at p=7: at most 1 row, one eps=1 family. Conjecture: |sigma|=1, |L|>=3 gives at most 1 row. Section 109; r455.py. No registry change.

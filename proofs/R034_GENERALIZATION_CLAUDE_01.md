@@ -3142,3 +3142,21 @@ No \(\varepsilon=1\) family survives (consistent with R070: for \(|L|=3\), \(K_X
 translate solutions). The pattern continues: second units only from chain-completing configurations
 around \(g^{-d}a\). Two-unit count \(3528=6\cdot2\cdot(p-1)p^2\). Results in `r453_results.txt`, `r453b_results.txt`.
 No proof attempted.
+
+## 109. |L| = 3 family explained; |L| = 4 data; conjecture (round 455)
+
+**The \(|L|=3\) family (proved that it gives the unit \([\sigma xy]\)).** Let \(\varepsilon=0\), \(L_X=\{x-e,x-2e\}\), \(L_Y=\{y-2c\}\). In the \(X\)-group
+the single generator \((x-e)\cdot P\) has self-cancelling \(X^2S\) pairs (section 102) and \(yzw\)-output
+\((x-2e,y-c)+(x-e,y-2c)\) (the second point from \(m=y-2c\in L_Y\)). In the \(Y\)-group the single generator \((y-c)\cdot P\) has
+self-cancelling \(Y^2S\) pairs (type \(-2c\) of R067: \(\{y-2c,y-c\}+\{y-c,m\}=0\)), with output
+\((x-e,y-2c)+(x-e,y-c)+(x-2e,y-c)\) (the last two from \(L_X\)). Their sum is the single point \((x-e,y-c)=[\sigma xy]=D_d\), which moves only
+the \(S\)-variable of \(K_0\); so it is never a row together with \(K_0\) (R069), for every \(\lambda\). This matches `r455.py`:
+in all 588 two-unit configurations (\(p=7\), \(\lambda=3\), permutation 0) the second unit is \([\sigma xy]\).
+
+**\(|L|=4\)** (`r455.py`, \(p=7\), \(\lambda=2\), permutation 0, exhaustive): at most 2 units, **at most 1 unit row**; the only
+two-unit family is \(\varepsilon=1\), \(L=\{g^{\pm d/2}x,\ g^{\pm d/2}y\}\) (\(k\in\{3,4\}=\{-1/2,1/2\}\) at \(p=7\); 294 configurations),
+with a second unit other than \([\sigma xy]\) (by R070 it is one of \(D_{\pm d/2}\), again an \(S\)-move of \(K_0\)).
+
+**Conjecture (single product, \(|\sigma|=1\)).** For \(|L|\ge3\) the product covers at most one row for every \(\lambda\); every
+second unit is an \(S\)-move \(D_j\) of \(K_0\). Evidence: \(|L|=3\) at \(p=7\) (all permutations, section 108), \(|L|=4\) at \(p=7\)
+(one permutation), and the two explicit families above. Results in `r455_results.txt`.

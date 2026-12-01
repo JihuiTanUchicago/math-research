@@ -4715,3 +4715,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qk (round 453) wrap-up: manuscript has R067-R071; OPEN_PROBLEMS status note.
 
 ## 6ql (round 454) (1,3) p=7: <=1 row even lam2; families L={g^-d a, g^-2d a, g^-2d b}.
+
+## 6qm (round 455) |L|=3 unit = [sigma x y] = X-singleton + Y-singleton; |L|=4 p7: <=1 row. Conjecture |L|>=3 -> <=1 row.

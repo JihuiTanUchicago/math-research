@@ -1,0 +1,7 @@
+p 7 lam 3 |L| 3 perm 0 (#units,#unit rows)-> {(1, 0): 110376, (1, 1): 18396, (2, 0): 420, (2, 1): 168}
+ second unit equals [sigma x y]: {True: 588}
+  family (0, (('X', 5), ('X', 6), ('Y', 5))) 294
+  family (0, (('X', 5), ('Y', 5), ('Y', 6))) 294
+p 7 lam 2 |L| 4 perm 0 (#units,#unit rows)-> {(1, 0): 249228, (1, 1): 41538, (2, 0): 210, (2, 1): 84}
+ second unit equals [sigma x y]: {False: 294}
+  family (1, (('X', 3), ('X', 4), ('Y', 3), ('Y', 4))) 294
