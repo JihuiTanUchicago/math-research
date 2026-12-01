@@ -4735,3 +4735,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qu (round 463) pivot: R007/R008 novelty vs BKW 2026 (not subsumed); lower-bound program file.
 
 ## 6qv (round 464) R007 -> S_{2,2}: gadgets ok char!=2; need symmetric R006 (Witt completion, symmetric dual representatives).
+
+## 6qw (round 465) R077 (f(d): h(h+1)<=4d via isotropy of nilpotent symmetric spaces), R078 (kernel bound 2a f(a)). Next: reverse forcing with Witt.

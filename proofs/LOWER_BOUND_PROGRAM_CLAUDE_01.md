@@ -44,3 +44,33 @@ decomposition. If proved over an algebraically closed field of characteristic 0,
 of quartic strength \(S_{2,2}\), the case Brand–Kaski–Wang do not cover. Next: write the symmetric versions of the
 two R006 lemmas (low-rank dual representative; kernel bound) and test them by computation on small fields
 of odd characteristic.
+
+## Round 465: the two lemmas of a symmetric R006 (k algebraically closed, char k ≠ 2)
+
+Notation: \(S^2V\) quadratic forms (symmetric matrices), \(S^2V^*\) their duals, pairing \(\langle\xi,A\rangle=\operatorname{tr}(\xi A)\);
+\(\mu:S^2(S^2V)\to S^4V\) multiplication. A decomposition \(f=\sum_{i\le r}g_ih_i\) has symmetric lift \(\sum(g_i\otimes h_i+h_i\otimes g_i)/2\) of rank \(\le2r\),
+and a lift of rank \(\rho\) gives \(f\) as \(\rho\) squares, hence \(\lceil\rho/2\rceil\) products (\(a^2+b^2=(a+ib)(a-ib)\)). So
+\(\operatorname{str}(f)=\min_{\mu(T)=f}\lceil\operatorname{rank}T/2\rceil\), the analogue of the alternating normal form.
+
+**Lemma R077 (symmetric low-rank dual representatives).** Let \(W\subseteq S^2V\), \(\dim W=d\). Every functional \(\lambda\) on \(W\) extends to
+\(\xi\in S^2V^*\) of rank \(\le f(d):=\max\{h:h(h+1)\le4d\}\le2\sqrt d\).
+*Proof.* Take an extension \(\xi\) of minimum rank \(h\); write \(\xi=L^{\mathsf T}L\) with \(L\) of full row rank \(h\) (congruence to \(I_h\oplus0\), \(k\)
+algebraically closed). For \(M\in S_h\), \(\xi_M=L^{\mathsf T}ML\) has rank \(\operatorname{rank}M\); those with \(\xi_M|_W=\lambda\) form an affine subspace \(I+N\) of \(S_h\) of
+dimension \(\ge h(h+1)/2-d\). By minimality every \(I+tN\) (\(t\in k\), \(N\in\mathcal N\)) is invertible, so \(\det(I+tN)=\prod(1+t\nu_i)\) has no root:
+every \(N\in\mathcal N\) is nilpotent, so \(\operatorname{tr}(N^2)=0\) on \(\mathcal N\), and by polarization \(\mathcal N\) is totally isotropic for the
+nondegenerate form \(\operatorname{tr}(NM)\) on \(S_h\) (nondegenerate since char \(\ne2\)). Hence \(\dim\mathcal N\le h(h+1)/4\), and \(h(h+1)/2-d\le h(h+1)/4\). \(\square\)
+(The exterior version, via Quinlan's theorem, gives \(h(h+1)/2\le d\); here the isotropy bound replaces it.)
+
+**Lemma R078 (symmetric kernel bound).** If \(K\in\ker\mu\) has rank \(a\), every element of its support has rank \(\le2a\,f(a)\).
+*Proof.* Diagonalize \(K=\sum_{j\le a}\Phi_j\otimes\Phi_j\) (support \(S=\operatorname{span}\Phi_j\)), so \(\sum_j\Phi_j^2=0\). Differentiating twice,
+\(\sum_j(\partial_u\partial_v\Phi_j)\Phi_j=-\sum_j\partial_u\Phi_j\,\partial_v\Phi_j\): the left side is \(2K(u\cdot v)\), the image of the decomposable
+dual \(u\cdot v\), and the right side has rank \(\le2a\). \(K\) induces a surjection \(S^*\to S\); every functional on \(S\) extends (R077) to
+\(\xi=\sum_{i\le f(a)}u_i\cdot u_i\), so every element of \(S\) is a sum of \(f(a)\) elements of rank \(\le2a\). \(\square\)
+
+**Calibration** (`experiments/s22/r465.py`, `r465_results.txt`): the differentiation identity of R078 checked symbolically on 20
+random kernel elements built from the relation \((ab)(cd)=(ac)(bd)\) written as four complex squares: 20 of 20.
+
+**What remains for the symmetric R006.** The reverse direction of R006 uses a symplectic basis of the decomposition space
+\(H\) and completes isotropic families; in the symmetric setting the decomposition is \(\sum\Phi_j^2\) (orthogonal form on \(H\)) and the
+analogue is Witt's extension theorem plus the (2,2)-comparison with a symmetric \(R^\sharp\). Next round: write this reverse argument
+and the forward construction (products \((A+B')(A'+B)\) become squares), then the threshold \(\Theta_{\rm sym}\).

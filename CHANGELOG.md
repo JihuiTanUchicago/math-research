@@ -939,3 +939,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 464 — 2026-12-01
 
 - R007 transfer analysis to ordinary quartic strength S_{2,2}: gadgets transfer in char != 2; the forcing step (R006/R029) is the obstacle; plan for a symmetric R006. proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md. No registry change.
+
+## Round 465 — 2026-12-01
+
+- New: R077, R078 (PENDING AUDIT), symmetric dual-representative and kernel-bound lemmas (alg. closed, char != 2), first half of a symmetric R006 toward NP-hardness of quartic strength S_{2,2}. experiments/s22/r465.py.
