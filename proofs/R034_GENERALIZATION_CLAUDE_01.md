@@ -1962,3 +1962,24 @@ sharing 2160 + 480 (1 row); SS/self-cancelling 120 (0 rows); class 2: 120 (0); c
 without \(P=P'\): 120 (0); \(P=P'\): 1680 + 240 (1 row); class 4: 240 (0); no
 self-cancelling/self-cancelling pairs. Remaining to prove for R057 in general: the
 cases with a disjoint pair of different types (Lemma Z covers equal types).
+
+## 55. Parity certificates for mixed configurations (round 401)
+
+**Lemma M (proved).** In the setting of R057 let \(\pi_E=(e_1,e_2)\) be a pair of equal
+type and \(\pi_D=(d_1,d_2)\) a pair of different types, \(L_D=\ell(d_1)\cup\ell(d_2)\). The
+\(yzw\)-classes split into \(\pi_E\)-components (\(\{v,v+\delta\}\) for \(v\in\ell(e_1)\) when
+\(\ell(e_1)\neq\ell(e_2)\), whole lines when they coincide, singletons elsewhere). A row
+whose \(\pi_E\)-component does not meet \(L_D\) is not covered.
+*Proof.* Let \(f\) be the indicator of the union \(S\) of all \(\pi_E\)-components disjoint from
+\(L_D\). A \(\pi_E\)-edge joins two \(yzw\)-classes of one component or two non-\(yzw\) classes;
+a \(\pi_D\)-edge joins a \(yzw\)-class on \(L_D\) to a non-\(yzw\) class, or two non-\(yzw\) classes
+(section 41); grounded \(yzw\)-classes come only from \(\pi_D\) and lie on \(L_D\) (\(G_1\in\ell(d_2)\),
+\(G_2\in\ell(d_1)\), or \(K=\ell(d_1)\cap\ell(d_2)\)); grounded classes of \(\pi_E\) have a repeated
+group. So \(f\) vanishes on every generator and equals 1 on the row.
+
+Hence in a mixed configuration the covered rows lie on \(L_D\) or on
+\(\ell(e_1)\cup\ell(e_2)\) with a \(\pi_E\)-partner on \(L_D\): at most four candidates. Data
+(`r418.py`): at most 1. The same certificate with \(\pi_E\) empty gives, for two pairs
+of different types, only the support bound (rows on the four lines). Closing R057
+needs the leaf-level analysis (which leaves are grounded or joined by the other
+pair), not done.

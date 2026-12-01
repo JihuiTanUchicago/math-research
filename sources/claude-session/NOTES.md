@@ -4607,3 +4607,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6oi (round 399) manuscript Prop two binomials (R058 + C2(a)). Non-sharing partner classes 1-4 (SS/self-cancel; S0S0; S0/0S incl P=P'; 00/00). Rows only P=P' and SS/SS (r414).
 
 ## 6oj (round 400) Lemma Z: f=indicator of all yzw classes kills both equal-type pairs -> 0 rows. One equal-type pair: <=1 row (data). Disjoint-pair classes counted p11.
+
+## 6ok (round 401) Lemma M: f = indicator of pi_E-components avoiding L_D. Rows <= 4 candidates for mixed; data <= 1. Leaf-level analysis needed to close R057.

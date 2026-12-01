@@ -239,3 +239,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 399: manuscript proposition (R058, C2(a)); R057 open part classified.
 
 - Round 400: Lemma Z (R057 partial).
+
+- Round 401: Lemma M (R057 partial).

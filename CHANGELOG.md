@@ -661,3 +661,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 400 — 2026-12-01
 
 - R057: Lemma Z proved (if both pairs consist of equal-type monomials, no row is covered; parity functional on yzw-classes); class counts for a disjoint pair (r417.py, r418.py).
+
+## Round 401 — 2026-12-01
+
+- R057: Lemma M (parity certificate for one equal-type and one different-type pair), section 55.
