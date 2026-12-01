@@ -1,0 +1,1 @@
+n=2: 200 instances, mismatches 0; (sr, prk) counts [((1, 1), 90), ((2, 2), 110)] (0s)

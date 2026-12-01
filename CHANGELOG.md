@@ -1259,3 +1259,5 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## R034 incremental coefficient checks
 
 The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignments across two time-limited runs. Both ended UNKNOWN. The reusable seed has 4071 original off-target equations. The harmonic template was verified against LB39; the queue remains at 54 pending leaves. [Exactness and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COEFFICIENT_REFINEMENT.md).
+## Round 537 (2026-12-01)
+- Partition rank: pair-injective antichain supports give prk = slice cover (100 SAT instances). Copy construction C(T3) = sum T_abc x_a y_b z_c w_c: proved prk(C(T3)) <= sr(T3) and a partial lower bound; equality on 320 SAT instances; conjecture C537 would give NP-hardness of partition rank for d = 4 from slice rank hardness.

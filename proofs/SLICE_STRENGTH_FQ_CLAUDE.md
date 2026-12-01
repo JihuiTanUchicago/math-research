@@ -184,3 +184,15 @@ All computations exact SAT over F2 (r535_prk.ok), experiments/s22/r536_*.py and 
 4. U1 is not exact either: the antichain union of two 2x2 product blocks on different splits ({1,3}|{2,4} and {1,2}|{3,4}), n=4, has slice cover 3, U1 = 3, prk = 2 (types (1,3) + (2,2); r536_two2.txt). Non-antichain random supports (m=3, 300) also give one prk < U1 case.
 
 Consequence for hardness of partition rank (d=4). The value on antichain supports behaves like "slices + sum of flattening ranks over a mixed split decomposition", so a reduction from vertex cover must use gadgets whose every sub-support has full flattening rank across all three 2|2 splits over F_q (e.g. supports where every pair-projection restricted to any residual is a permutation-free, full-rank pattern). Next step: prove prk >= slice cover for supports that are "pair-injective" (each cell determined by any two of its coordinates) and test it by SAT.
+
+## Round 537: pair-injective supports and the copy construction for partition rank
+
+Exact SAT over F2; experiments/s22/r537_*.py and .txt.
+
+1. Pair-injective antichain supports (any two coordinates determine the cell): partition rank = slice cover in all 100 random instances (n=4, |T|=6: 60; n=5, |T|=9: 40; covers 3 to 5). Remark: for such supports every 2|2 flattening is a partial permutation matrix of rank |T| >= cover, consistent with F036 (gaps came from low-rank flattenings).
+
+2. Copy construction. For a 3-tensor T3 put C(T3) = sum_{a,b,c} T3_abc x_a y_b z_c w_c (group 4 is a copy of group 3).
+   - Upper bound (proved, any field): prk(C(T3)) <= sr(T3). Lift each slice term: l(x)Q(y,z) -> l(x) * sum Q_bc y_b z_c w_c (a (1,3) term), m(y)R(x,z) likewise, p(z)S(x,y) -> (sum_c p_c z_c w_c) * S(x,y) (a (2,2) term for {3,4}|{1,2}).
+   - Partial lower bound (proved, any field): contract group 4 with a vector v whose coordinates are all nonzero (v = all-ones over F2). Every term type except l(w)R(x,y,z) becomes a slice term of the scaled tensor T3 diag_z(v), which has the same slice rank as T3. Hence if some minimal partition decomposition of C(T3) has no term l(w)R(x,y,z) with l(v) != 0 (for some admissible v), then prk(C(T3)) = sr(T3). By the 3<->4 symmetry of C(T3) the same holds with group 3 in place of group 4.
+   - Evidence for equality prk(C(T3)) = sr(T3): 200 instances n=2, 60 instances n=3, 60 instances n=4 (sr from 1 to 4), no mismatch.
+   - Conjecture C537: prk(C(T3)) = sr(T3) over every field. Consequence: partition rank of 4-tensors is NP-hard over every field where slice rank of 3-tensors is NP-hard (Blaeser et al., SODA 2021), since C is a polynomial-time map. The open step is the type l(w)R(x,y,z) terms in the lower bound.

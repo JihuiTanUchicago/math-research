@@ -1,0 +1,1 @@
+n=4 size 6: 60 instances, gaps 0; (|T|,cover,prk) [((6, 3, 3), 59), ((6, 4, 4), 1)] (10s)

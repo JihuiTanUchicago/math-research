@@ -203,3 +203,7 @@ Update (round 381): LB34 minus one is proved for all primes (R050). Open: LB34 m
 - (round 524) k-slice strength S_{d-k,1^k} over any field for k+1 <= d <= 2k-1 (incl. d = k+1, products of d linear forms = Chow-rank type): complexity open; the hitting-set copy method needs d >= 2k.
 
 - (round 528) Is the product (Chow) rank of every 3-tensor, viewed as a set-multilinear cubic, equal to its tensor rank (over finite fields)? Would give NP-hardness of Chow rank of cubics (F034). Equality holds on all 2x2x2 and all 2x2x3 tensors over F2, and on sampled 2x3x3 tensors (rounds 527, 532).
+
+## C537: partition rank of the copy tensor (round 537)
+
+For a 3-tensor T3 let C(T3) = sum T3_abc x_a y_b z_c w_c. Proved prk(C(T3)) <= sr(T3) and equality whenever a minimal decomposition avoids terms l(w)R(x,y,z) with l(all-ones) != 0. Conjecture prk(C(T3)) = sr(T3) (no counterexample in 320 exact F2 instances, n <= 4). Would give NP-hardness of 4-tensor partition rank. See proofs/SLICE_STRENGTH_FQ_CLAUDE.md, round 537.

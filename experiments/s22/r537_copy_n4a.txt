@@ -1,0 +1,1 @@
+n=4: 30 instances, mismatches 0; (sr, prk) counts [((2, 2), 9), ((3, 3), 16), ((4, 4), 5)] (7s)
