@@ -4781,3 +4781,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rr (round 486) FPT gauge gap confirmed (r486). Next: small-case direct-sum additivity study (exterior F2 or S22 over F3).
 
 ## 6rs (round 487) Additivity sweep: 1+1 holds on 68 random sums; 2+1 (ADD-K2) needs structured FO/SPLIT method, plain SAT times out at 9 vars.
+
+## 6rt (round 488) ADD-K2 procedure built (r488.py), controls pass, instances not yet finished (about 4.9k killers each). Next: profile + speed up.

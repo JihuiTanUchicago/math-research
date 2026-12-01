@@ -477,3 +477,19 @@ Reading: additivity \(1+1=2\) holds on all 68 random instances tested (consisten
 counterexample found. Every random cubic on at most 5 variables tested had strength 1. The first nontrivial case \(2+1\)
 (ADD-K2 on random cubics) is out of reach of the unstructured encoding at 9 to 10 variables; it needs the Lemma FO / SPLIT
 reduction of the archive (killer enumeration, then linear algebra). That is the next step if this direction is continued.
+
+## Round 488: structured decision procedure for ADD-K2 (infrastructure; no instance decided yet)
+
+`experiments/s22/r488.py` reduces "does \(S=T+xuv\) have a 2-pair decomposition" to many tiny SAT calls:
+1. Killers of \(S\) of dim \(\le4\) by Lemma SPLIT: split \(K_1+K_2\) (\(K_1\) killer of \(T\), \(K_2\ne0\) in \(\langle x,u,v\rangle\); automatically a killer,
+   since every nonzero form in \(\langle x,u,v\rangle\) kills \(xuv\) in \(E\) over \(\mathbb F_2\)), and graph shapes (only possible when \(T\) modulo one form has
+   at most 3 essential variables; enumerated and checked).
+2. Forms of rank 4 (basis of \(K\)): Lemma FO gives the admissible pairing matrices \(\pi\) (full rank, \(\sum\pi_{jk}C_jC_k\equiv0\) mod \((K)\)); for each,
+   by the \(Sp(4)\) gauge the forms can be fixed to a symplectic basis, after which (L) is linear and one SAT call takes about 0.02 s.
+3. Forms of rank \(\le3\): \(Sp(4)\) orbit normal forms of the kernel in \(H\) (rank 3: 7 slot choices per killer; rank 2: 2; rank 1: 1).
+
+Controls: (a) \(T\) alone with \(s(T)=2\): 3/3 found SAT; (b) \(T\) with \(s(T)=1\) plus \(xuv\), 2 pairs: 3/3 found SAT (`r488_control2.txt`).
+Cost: a typical random \(T\) with \(\lambda(T)=2\) has 21 killers of dim 2 and 675 of dim 3, giving about 4,900 rank-4 killers of \(S\); FO excludes
+about half; 300 killers took 14 s. Full instances did not finish within the 9.5-minute batches this round (no result claimed).
+Next: profile the rank-\(\le3\) phase, use symmetry of \(\langle x,u,v\rangle\) (the 7 choices of \(K_2\) are equivalent under \(GL_3\) acting on \(x,u,v\) only
+up to the cubic, so only the split structure matters), and log progress per phase.

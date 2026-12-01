@@ -1041,3 +1041,6 @@ Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worke
 ### R034 long-budget recovery
 
 The four local jobs lost their processes before emitting terminal status. Four partial logs are archived as interrupted. No verified closure; 54 leaves remain. A read-only Actions matrix is defined for the frozen frontier plus the overlapping diagnostic parent. Workflow publication alone is not evidence of execution.
+## Round 488 — 2026-12-01
+
+- ADD-K2 structured procedure r488 (SPLIT killers + Lemma FO + Sp(4)-gauge fixed-form SAT); controls pass; no instance decided within batch limits.
