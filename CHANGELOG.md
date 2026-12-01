@@ -1270,3 +1270,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 540 (2026-12-01)
 - Polynomial version of R094: proved str(F_T) <= sr(T) <= 6 str(F_T); conjecture C540 str = sr supported by 123 exact F2 instances (r540_str.py). Approximation transfer via R094 noted; no slice rank inapproximability in literature.
+
+## Round 541 (2026-12-01)
+- R095 (PENDING AUDIT): slice rank (3-tensors) and partition rank (d >= 4) NP-hard to approximate within 1 + eps/(81B) over every field; new gap lemma for the Blaeser et al. gadget; checks r541_gap.py (36 instances).

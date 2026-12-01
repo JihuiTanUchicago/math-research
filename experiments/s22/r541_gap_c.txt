@@ -1,0 +1,9 @@
+nv=3 m=9 n=27 minUnsat(bom)=0 minUnsat(orig)=0 VC=243 9n=243 OK
+nv=4 m=7 n=21 minUnsat(bom)=0 minUnsat(orig)=0 VC=189 9n=189 OK
+nv=3 m=10 n=30 minUnsat(bom)=1 minUnsat(orig)=1 VC=271 9n=270 OK
+nv=4 m=11 n=33 minUnsat(bom)=1 minUnsat(orig)=1 VC=298 9n=297 OK
+nv=5 m=8 n=24 minUnsat(bom)=0 minUnsat(orig)=0 VC=216 9n=216 OK
+nv=5 m=6 n=18 minUnsat(bom)=0 minUnsat(orig)=0 VC=162 9n=162 OK
+nv=4 m=9 n=27 minUnsat(bom)=0 minUnsat(orig)=0 VC=243 9n=243 OK
+nv=4 m=9 n=27 minUnsat(bom)=0 minUnsat(orig)=0 VC=243 9n=243 OK
+ok 8
