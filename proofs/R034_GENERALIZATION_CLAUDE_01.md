@@ -3033,3 +3033,19 @@ each, no mismatch; no configuration with two unit rows (also for \(\lambda=2\)).
 **State of \((|\sigma|,|L|)=(1,2)\).** All second units found in the exhaustive data (four families) are now explained
 by proved lemmas (section 102 for \(\varepsilon=0\), R069 for \(\varepsilon=1\)). Still missing for a theorem: that no other
 combination (across \(t\)-groups, several coefficients) produces a unit, i.e. the uniqueness part.
+
+## 104. Manuscript: R068 and R069; plan for the uniqueness step (round 450)
+
+`papers/upper_bounds_Qp.tex` Section 5: new paragraph "Two further monomials \(sl\)" stating the support
+lemma (R068), the \(S\)-group lemma (R069) and the exhaustive \(|L|=2\) data (four families; uniqueness verified,
+not proved). PDF rebuilt (8 pages, no errors).
+
+**Uniqueness, the missing step for \((|\sigma|,|L|)=(1,2)\).** A unit is a sum of an \(X\)-, a \(Y\)- and an \(S\)-group output. By
+R068 (and its two exceptional cases \(L_X=\emptyset\), \(L_X=\{x-e\}\)) the \(X\)- and \(Y\)-group solution spaces are spanned by
+vectors supported on points \((u,v)\) with \(u\in x+\mathbb Z e\cup L_X+\mathbb Z e\), \(v\in y+\mathbb Z c\cup L_Y+\mathbb Z c\), with bounded offsets,
+except the chain vector, which has \(p-1\) points on one line. So the unit structure depends only on the
+coincidence type of these offsets (which of \(l_i=x+ke\), \(l_i-l_j=ke\), \(|k|\le3\), hold), provided \(p\) is large enough
+that offsets in \([-6,6]\) are distinct (\(p\ge13\)). The \(S\)-group needs a support lemma of its own for \(\varepsilon=1\)
+and general \(L\) (R069 covers only \(L=\{g^kx,g^ky\}\)). With both lemmas, the exhaustive runs at a prime realizing
+every type would complete the proof; this requires \(p\ge17\) for a generic pair, beyond the present
+exhaustive range. Not done.

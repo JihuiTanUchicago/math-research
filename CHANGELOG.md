@@ -879,3 +879,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 449 — 2026-12-01
 
 - New: R069 (PENDING AUDIT), S-group lemma for eps=1 explaining the (1,2) families L={g^d x,g^d y} and {g^-d/2 x,g^-d/2 y}; never two rows. Section 103; r450.py.
+
+## Round 450 — 2026-12-01
+
+- Manuscript Section 5: R068 and R069 added (paragraph "Two further monomials sl"). Section 104: plan for the uniqueness step. No registry change.

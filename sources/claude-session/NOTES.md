@@ -4705,3 +4705,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qf (round 448) (1,2) eps0 unit = (x-2e,y-c) proved; full uniqueness and eps1 families open; p13 lam3 data <=1 row.
 
 ## 6qg (round 449) R069 proved. (1,2): all observed second units explained; uniqueness remains.
+
+## 6qh (round 450) manuscript has R067-R069; (1,2) uniqueness needs S-group support lemma + type argument at p>=17.

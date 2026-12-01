@@ -337,3 +337,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 448: section 102 uses R067, R068; no new registry node.
 
 - R069 (round 449): R067 (displacement), single-variable-group principle -> R069 (S-group for eps=1).
+
+- Round 450: R068, R069 -> manuscript; no new edges.
