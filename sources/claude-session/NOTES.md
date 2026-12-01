@@ -4779,3 +4779,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rq (round 485) status file; next: FPT for S22 over F_q, new normalization.
 
 ## 6rr (round 486) FPT gauge gap confirmed (r486). Next: small-case direct-sum additivity study (exterior F2 or S22 over F3).
+
+## 6rs (round 487) Additivity sweep: 1+1 holds on 68 random sums; 2+1 (ADD-K2) needs structured FO/SPLIT method, plain SAT times out at 9 vars.

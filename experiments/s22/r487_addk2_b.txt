@@ -1,0 +1,1 @@
+seed 22 #0: |T|=8 s(T)=2, 2 pairs for T+xuv: UNKNOWN(budget)  370.1s

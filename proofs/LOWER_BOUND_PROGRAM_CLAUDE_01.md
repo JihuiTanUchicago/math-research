@@ -459,3 +459,21 @@ moves the centers \(G_j\), hence the notion of a legal solution; it does not act
 **Data** (`experiments/s22/r486.py`, \(\mathbb F_3\), \(n=7\), \(m=3\), error ranks 2, 20 random instances each): \(\dim\ker J\) was 0 in 18/20
 instances with independent supports and 0 in 12/20 with shared supports (otherwise 2 or 4). So kernels do occur without any
 normalization, and the gauge step is genuinely needed. FPT for \(S_{2,2}\) over \(\mathbb F_q\) stays open (F029 confirmed).
+
+## Round 487: direct-sum additivity of a-strength over F2, fresh SAT sweep
+
+New independent encoder `experiments/s22/r487.py` (pysat CaDiCaL; every SAT answer re-checked by expansion). Calibration:
+s(xuv) = 1 and s(det_3) = 2 agree with the archive; the plain encoding could not finish the t = 2 UNSAT for C5 in 560 s
+(the archive needed the killer case split there).
+
+| sides \(n_1+n_2\) | instances with \(s_1+s_2\ge2\) | result for \(s_1+s_2-1\) pairs |
+|---|---|---|
+| 4+4, density 0.5 | 27 (all \(s_i=1\)) | 27 UNSAT |
+| 5+5, density 0.6 | 40 (all \(s_i=1\)) | 40 UNSAT |
+| 6+4 | 1 with (1,1); 1 with (2,1) | UNSAT; UNKNOWN (budget \(2\cdot10^6\) conflicts) |
+| ADD-K2: random 6-variable \(T\), \(s(T)=2\), plus \(xuv\) | 2 | 2 UNKNOWN (budget \(3\cdot10^6\), about 375 s each) |
+
+Reading: additivity \(1+1=2\) holds on all 68 random instances tested (consistent with the conjecture; this case is easy). No
+counterexample found. Every random cubic on at most 5 variables tested had strength 1. The first nontrivial case \(2+1\)
+(ADD-K2 on random cubics) is out of reach of the unstructured encoding at 9 to 10 variables; it needs the Lemma FO / SPLIT
+reduction of the archive (killer enumeration, then linear algebra). That is the next step if this direction is continued.

@@ -1,0 +1,12 @@
+trial 0: |T1|=7 |T2|=3 s1=1 s2=1 s1+s2-1 pairs: UNSAT  2.9s
+trial 1: |T1|=12 |T2|=2 s1=2 s2=1 s1+s2-1 pairs: UNKNOWN(budget)  118.9s
+trial 2: |T1|=12 |T2|=2 s1=1 s2=1 s1+s2-1 pairs: UNSAT  3.1s
+trial 3: |T1|=12 |T2|=3 s1=2 s2=1 s1+s2-1 pairs: UNKNOWN(budget)  121.6s
+trial 4: |T1|=10 |T2|=2 s1=1 s2=1 s1+s2-1 pairs: UNSAT  3.4s
+trial 5: |T1|=11 |T2|=4 s1=1 s2=1 s1+s2-1 pairs: UNSAT  3.0s
+trial 6: |T1|=8 |T2|=1 s1=1 s2=1 s1+s2-1 pairs: UNSAT  2.3s
+trial 7: |T1|=4 |T2|=1 s1=1 s2=1 s1+s2-1 pairs: UNSAT  2.6s
+trial 8: |T1|=11 |T2|=2 s1=2 s2=1 s1+s2-1 pairs: UNKNOWN(budget)  119.4s
+trial 9: |T1|=12 |T2|=2 s1=2 s2=1 s1+s2-1 pairs: UNKNOWN(budget)  126.4s
+trial 10: |T1|=13 |T2|=0 s1=2 s2=0 s1+s2-1 pairs: UNSAT  11.8s
+trial 11: |T1|=10 |T2|=2 s1=1 s2=1 s1+s2-1 pairs: UNSAT  2.6s

@@ -1032,3 +1032,7 @@ Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worke
 ## Round 486 — 2026-12-01
 
 - FPT over F_q: per-direction kernel freedom explained; options (i), (ii) do not close the gap; data r486 shows nonzero kernels occur. F029 stands.
+
+## Round 487 — 2026-12-01
+
+- Additivity sweep (a-strength, F2, fresh SAT encoder r487): 1+1 additivity on 68 random direct sums, no counterexample; 2+1 cases UNKNOWN under budget.

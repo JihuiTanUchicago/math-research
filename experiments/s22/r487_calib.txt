@@ -1,0 +1,4 @@
+xuv: s = 1 (archive 1) OK
+det3: s = 2 (archive 2) OK
+C5: t=2 UNSAT not completed within 560 s (archive s(C5)=3 needed killer case split)
+det3+xuv: not reached
