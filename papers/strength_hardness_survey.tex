@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\title{Complexity of strength-type invariants of polynomials over all fields:\\ results, open problems and an audit checklist}
+\author{Claude session of the math-research project (PENDING AUDIT)}
+\date{December 1, 2026 (draft, sections 1--2 to be completed)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We collect the project's results on the complexity of computing strength-type invariants of polynomials: the quartic $(2,2)$-strength
+$S_{2,2}$ (sums of products of two quadrics) and the slice-type strengths $S_{d-k,1^k}$ (sums of products of $k$ linear forms and a form of degree
+$d-k$). Both are NP-hard over every field for which we state them and NP-complete over finite fields. We list the open problems
+(full strength / Schmidt rank, Chow rank, approximation, fixed-parameter tractability over finite fields) with the concrete obstacles we found,
+and give an audit checklist of all lemmas, dependencies and computational checks. Everything is pending independent audit.
+\end{abstract}
+
+\section{$(2,2)$-strength of quartics}
+\emph{To be condensed from papers/quartic\_strength\_hardness\_full.tex.} Main statements (registry R082, R083, R086, R087):
+\begin{theorem}
+Deciding $S_{2,2}(f)\le t$ for quartics with coefficients in $\{0,\pm1\}$ is NP-hard over every field of characteristic $\ne2$ and NP-complete over
+$\F_q$, $q$ odd; for multilinear quartics it is NP-complete over every $\F_{2^k}$ (conditional on the exterior chain R004/R006/R007). Hence $S_{2,2}$ is
+NP-complete over every finite field.
+\end{theorem}
+
+\section{Slice-type strengths}
+\emph{To be condensed from papers/slice\_strength\_all\_fields.tex.} Main statements (R092, R093):
+\begin{theorem}
+Over every field, computing $S_{d-k,1^k}$ of multilinear $\{0,1\}$-coefficient polynomials is NP-hard for $k=1,d\ge3$ and for $k\ge2,d\ge2k$;
+NP-complete over finite fields. The key lemma (a characteristic-free substitution argument) replaces the polarization step of
+Brand--Kaski--Wang (arXiv:2607.02241).
+\end{theorem}
+
+\section{Open problems and obstacles}
+\paragraph{Full strength (Schmidt rank).} By the restriction formula (R084), $\mathrm{str}_{\rm full}(f)=\min_a(a+\min_{\mathrm{codim}V'=a}S_{2,2}(f|_{V'}))$, so hardness of
+full strength for our instances is equivalent to robustness: NO instances must keep $S_{2,2}\ge t+1-a$ under every codimension-$a$ restriction. Our
+gadget arguments are local to blocks, while one restricting linear form may involve all $s$ blocks; passing to per-block subspaces costs up to
+$s$ in codimension against a budget of $1$ (F028; round 519). Thick gadgets repair the per-block steps but not this global accounting. Needed:
+a block-free forcing layer.
+
+\paragraph{Chow rank (sums of products of linear forms).} The slice method needs degree $\ge2k$ (both endpoints of an edge must carry $k$ copies),
+so $S_{1^d}$ (Chow rank) and the range $k+1\le d\le2k-1$ are not reached. Via Håstad's theorem, Chow rank of cubics would be NP-hard over finite
+fields if the product rank of every $3$-tensor equalled its tensor rank; only $\mathrm{tr}\le6\,\mathrm{pr}$ is clear, the symmetric analogue (Comon) is false in
+general, and equality holds on all $255$ nonzero $2\times2\times2$ tensors over $\F_2$ (F034).
+
+\paragraph{Approximation.} The hardness instances distinguish $t$ from $t+1$ with $t=\Theta(m)$. Disjoint sums do not amplify the ratio even if
+strength is additive; a multiplicative construction would be needed. Small-case additivity results (R088--R091) support additivity but do not
+help here.
+
+\paragraph{Fixed-parameter tractability over finite fields.} An FPT algorithm exists for exterior strength over $\F_2$ (archive). Over $\F_q$ the
+gauge normalization fails: the extension equations share one linear map $J_X$ whose kernel gives independent choices per direction,
+$q^{(n-d)\dim\ker J_X}$ branches, and nonzero kernels occur (F029).
+
+\paragraph{General additivity lemma.} A first-order (forced-quadric independence) criterion cannot apply when $\binom{n-2s}2<2s$, which includes all
+strength-$2$ cubics in $6$ variables (F032).
+
+\section{Audit checklist}
+\begin{longtable}{p{0.12\textwidth}p{0.44\textwidth}p{0.36\textwidth}}
+\textbf{item} & \textbf{statement} & \textbf{dependencies / checks}\\\hline
+R077--R078 & low-rank dual representatives; kernel bound & linear algebra; hand\\
+R079 & symmetric high-rank forcing & Witt's theorem, R077, R078; hand\\
+R080 & disjoint-block anchor, lift uniqueness & R004-type support argument; hand\\
+R081 & commutative relative construction & guard table, ideal criterion; computer checks of steps 3--5 (r478)\\
+R082/R083 & $S_{2,2}$ NP-hard (char $\ne2$), NP-complete over $\F_q$, $q$ odd & R079--R081; parameters $n=O(m^6)$, $t=O(m^3)$\\
+R086/R087 & characteristic $2$ & exterior chain R004/R006/R007 (conditional); quotient $\F_q[x]\to\Lambda$; check r481\\
+R084/R085 & restriction formula; robust forcing & hand; numerical check of R084 (r518)\\
+R088--R091 & additivity small cases ($a$-strength, $\F_2$) & SPLIT, FO, SO tests, own SAT encoder (no proof logs); bug F031 fixed and re-run\\
+R092 & slice / two-slice strength, every field & substitution lemma; antichain proofs; $\F_2$ SAT checks; negative control\\
+R093 & $k$-slice strength, every field & R092 lemma; copy and mirror constructions; $\F_2$ SAT checks ($k=2,3$)\\
+\end{longtable}
+Computational artefacts are in the repository under \texttt{experiments/s22/} (rounds 465--527), with logs next to each script.
+\end{document}

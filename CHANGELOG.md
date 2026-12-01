@@ -1225,3 +1225,7 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## Round 528 — 2026-12-01
 
 - Chow rank route reduced to pr(T) >= tr(T) (Comon-type, open); F034; switch to consolidation manuscript.
+
+## Round 529 — 2026-12-01
+
+- Consolidation manuscript papers/strength_hardness_survey.tex: skeleton, open problems/obstacles and audit checklist written; sections 1-2 to be condensed next.
