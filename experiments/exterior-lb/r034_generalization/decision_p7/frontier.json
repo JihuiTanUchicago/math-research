@@ -2,10 +2,6 @@
   "pending": [
     {
       "rho": 10,
-      "prefix": "00"
-    },
-    {
-      "rho": 10,
       "prefix": "02"
     },
     {
@@ -281,6 +277,10 @@
         0,
         8
       ]
+    },
+    {
+      "rho": 10,
+      "prefix": "00"
     }
   ],
   "runs": [
@@ -954,6 +954,13 @@
       "seconds": 1800,
       "log": "run46620607065/leaf31.log",
       "diagnostic_parent": false
+    },
+    {
+      "rho": 10,
+      "prefix": "00",
+      "result": "unknown",
+      "seconds": 90,
+      "log": "leaf-10-00-90.log"
     }
   ],
   "unsat_to_certify": [],

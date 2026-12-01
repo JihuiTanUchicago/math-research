@@ -247,3 +247,7 @@ GitHub Actions run 46620607065 on commit 733c29f produced 38 checked timeout art
 ### R034 completed frozen-frontier measurement
 
 All 54 mutually exclusive leaves and the overlapping rank-nine diagnostic parent returned UNKNOWN (timeout). The 53 half-hour leaves, the one-hour rank-ten 00 leaf and the one-hour parent used 28.5 hours of configured solver budgets in total. Rank-ten 00 logged 3600.92 s; the parent logged 3604.08 s. No leaf closed, no split and no unrestricted certificate. Every leaf has exactly one matching batch artifact. The final paired template control reproduced the harmonic witness, independently multiplied at rank 14; the nonharmonic template contradiction was replayed. Stop re-running this frozen batch with the same settings. The unrestricted strength remains in {7,8}.
+
+## R034 decision checkpoint: quotient gauge on mixed ranks
+
+On unrestricted, owner-free leaves of ranks 9 through 13 the radical partners can be cleared on the symplectic pivot columns. This implies the exact rank check. The rank-ten 00 pilot returned UNKNOWN (90 s). The rank-fourteen harmonic control passed independent multiplication. A separate partial-input certificate fixes 36 of 210 labeled pure columns at lambda three. No leaf was closed or split; the queue contains 54 leaves. [Proof, code and replay](experiments/exterior-lb/r034_generalization/decision_p7/QUOTIENT_GAUGE.md).

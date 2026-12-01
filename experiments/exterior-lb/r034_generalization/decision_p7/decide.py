@@ -170,7 +170,18 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     for side in "ab":
                         lines += [f"(assert (bvult lowga{i} lowg{side}{j}))",
                                   f"(assert (= (bvand g{side}{j} lowgb{i}) {zero}))"]
-    for i,row in enumerate(active if not (gauge and rho == 2*p) else []):
+    # Owner cubes were partitioned before this normalization. Their row
+    # indices can change under the shear, so retain the old encoding there.
+    quotient_gauge = gauge and p + 1 < rho < 2*p and not owners
+    if quotient_gauge:
+        k = 2*p - rho
+        for i in range(k):
+            for j in range(k,p):
+                for side in "ab":
+                    lines.append(f"(assert (= (bvand rad{i} lowg{side}{j}) {zero}))")
+        print(f"quotient gauge: {2*k*(p-k)} radical pivot zeros", flush=True)
+    rank_implied = gauge and (rho == 2*p or quotient_gauge)
+    for i,row in enumerate([] if rank_implied else active):
         bits = " ".join(f"(ite {row[j]} #b1 #b0)" for j in pure_indices)
         expr = f"(concat {bits})"
         for k in range(i+1):
