@@ -101,8 +101,18 @@ if __name__ == '__main__':
     t0 = time.time(); stats = dict(killers=len(Ks), fo5_excl=0, so5_excl=0, sat_calls=0, SAT=0, UNSAT=0, UNK=0)
     print(f'{a}+{b}: {len(Ks)} rank-5 killers', flush=True)
     START = int(os.environ.get('START', 0)); STEP = int(os.environ.get('STEP', 1))
+    import glob
+    SKIPSET = set()
+    for fn in glob.glob(os.environ.get('SKIPGLOB', '/nonexistent')):
+        for l in open(fn):
+            if l[:1].isdigit() and '{' in l: SKIPSET.add(int(l.split()[0]))
+    REMAIN = [i for i in range(len(Ks)) if i not in SKIPSET]
+    PARTK, PARTN = map(int, os.environ.get('PART', '0/1').split('/'))
+    print('skip', len(SKIPSET), 'remaining', len(REMAIN), flush=True)
     for ki, K in enumerate(Ks):
         if ki < START or (ki - START) % STEP: continue
+        if ki in SKIPSET: continue
+        if PARTN > 1 and REMAIN.index(ki) % PARTN != PARTK: continue
         before = dict(stats); process(S, K, budget, stats)
         print(ki, K, {k: stats[k] - before[k] for k in stats if k != 'killers'}, f'{time.time()-t0:.0f}s', flush=True)
     print(f'{a}+{b} rank 5: {stats} (hyperplane choices counted in fo5_excl) ({time.time()-t0:.0f}s)', flush=True)

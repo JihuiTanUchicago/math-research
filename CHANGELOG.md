@@ -1154,3 +1154,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 511 — 2026-12-01
 
 - Rank-5 SO5 test; A+A rank 5 fully excluded (FO5+SO5, no SAT); B+B ~110/429; A+B pending.
+
+## Round 512 — 2026-12-01
+
+- Rank 5 finished (B+B, A+B by FO5/SO5, no SAT); SO5 control certified; R091: s(T1+T2)=4 for T1,T2 in {A,B} [comp].

@@ -835,3 +835,15 @@ Control (`r511_so5_control.txt`): on planted rank-5 data SO5 excluded 0 of 1008 
 isolate the true (P, \(\pi\)) with a SAT certificate, so this control is weaker than earlier ones).
 **A+A rank 5** (`r511_AA5_part1.txt`, `part2`): all 259 killers excluded: 1913 hyperplane choices by FO5, 1152 (P, \(\pi\)) by SO5, **no SAT call**.
 B+B: about 110 of 429 killers processed, all excluded by FO5/SO5 so far. A+B not started.
+
+## Round 512: rank 5 finished; R091 (2+2 additivity for A, B)
+
+- B+B rank 5 (`r511_BB5_part*.txt`, `r512_BB5_*.txt`): all 429 killers, indices checked complete; FO5 3208 hyperplane choices, SO5 the rest; **no SAT call**.
+- A+B rank 5 (`r512_AB5_*.txt`): all 260 killers excluded by FO5/SO5, no SAT call.
+- SO5 control strengthened (`r512_so5_control.txt`): on a planted instance the SAT-certified \((P,\pi)\) (budget \(10^6\)) passes SO5, as do all 12 FO5
+  solutions on the true hyperplane.
+
+No killer of \(T_1\oplus T_2\) has dimension \(\le3\) (split needs \(a,b\ge\lambda=2\); a graph part needs \(c\ge3\) with \(a=b=0\) and \(\mathrm{ess}\le3\), impossible). With rank 4
+(r509), rank 5 (r510-r512) and rank 6 (r492-r508) excluded, **\(s(T_1\oplus T_2)=4\) for all \(T_1,T_2\in\{A,B\}\): R091** [comp]. This is the first instance in this
+project of additivity with both summands of strength \(\ge2\) beyond \(\det_3\oplus\det_3'\), and it covers all pairs of strength-2 cubics in 6 variables
+(the only strength-2 orbits by R088).

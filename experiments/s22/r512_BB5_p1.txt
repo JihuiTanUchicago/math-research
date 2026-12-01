@@ -1,0 +1,24 @@
+357120+357120: 429 rank-5 killers
+skip 113 remaining 316
+105 [4, 49, 72, 256, 3080] {'fo5_excl': 7, 'so5_excl': 96, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 22s
+109 [4, 49, 256, 521, 3136] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 28s
+113 [4, 17, 32, 256, 3136] {'fo5_excl': 3, 'so5_excl': 336, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 152s
+117 [4, 49, 256, 1731, 2691] {'fo5_excl': 31, 'so5_excl': 0, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 154s
+121 [4, 49, 256, 578, 3136] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 157s
+124 [1, 4, 48, 256, 3136] {'fo5_excl': 3, 'so5_excl': 336, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 267s
+126 [4, 49, 256, 593, 3136] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 270s
+128 [4, 49, 256, 659, 3136] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 273s
+130 [4, 49, 256, 1553, 2641] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 276s
+132 [4, 49, 91, 256, 3099] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 279s
+134 [4, 49, 256, 595, 3136] {'fo5_excl': 31, 'so5_excl': 0, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 282s
+136 [4, 49, 256, 1682, 2770] {'fo5_excl': 31, 'so5_excl': 0, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 284s
+138 [4, 49, 256, 1219, 2179] {'fo5_excl': 31, 'so5_excl': 0, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 287s
+140 [4, 49, 256, 1154, 2242] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 290s
+142 [4, 16, 33, 256, 3136] {'fo5_excl': 3, 'so5_excl': 336, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 398s
+144 [4, 49, 256, 1618, 2578] {'fo5_excl': 31, 'so5_excl': 0, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 401s
+146 [4, 49, 256, 1738, 2698] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 404s
+148 [4, 49, 256, 1683, 2771] {'fo5_excl': 31, 'so5_excl': 0, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 406s
+150 [4, 49, 256, 1160, 2248] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 409s
+152 [4, 49, 75, 256, 3083] {'fo5_excl': 23, 'so5_excl': 32, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 412s
+154 [4, 49, 256, 1096, 2056] {'fo5_excl': 7, 'so5_excl': 96, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 423s
+156 [2, 4, 49, 256, 3136] {'fo5_excl': 3, 'so5_excl': 336, 'sat_calls': 0, 'SAT': 0, 'UNSAT': 0, 'UNK': 0} 532s

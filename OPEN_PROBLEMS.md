@@ -32,7 +32,7 @@
   every 5-product decomposition on a 6-dimensional killer.
 - Additivity: is \(s(T_1\oplus T_2)=s(T_1)+s(T_2)\) on disjoint variables?
   CONJECTURE, no proof. Known instances: R024.
-- 2+2 additivity for the strength-2 orbits A (166656), B (357120) of R088: is \(s(T_1\oplus T_2)=4\)? Round 495 [comp]: no 3-pair
+- 2+2 additivity for the strength-2 orbits A (166656), B (357120) of R088: is \(s(T_1\oplus T_2)=4\)? SETTLED by R091 [comp], round 512. Round 495 [comp]: no 3-pair
   decomposition with 6 independent forms on a split killer. Remaining: non-split killers of dim 6: (i) superspaces of split killers with zero reductions
   DONE in rounds 500-506 [comp], (ii) graph shapes (DONE rounds 507-508 [comp], solver-free) with c >= 3 incl. diagonal graphs; and decompositions with forms of rank <= 5.
 - ADD-K2: is \(s(T+xuv)=s(T)+1\) for every cubic \(T\)? Known for \(C_5\)

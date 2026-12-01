@@ -49,3 +49,7 @@ rank (Shitov). Evidence in small dimension is weak evidence for the general stat
 5. Explicit lower bounds: rigidity-hard, P < 1 percent.
 
 Decision: continue with direction 1 now, keeping direction 2 in view (which structural property makes FO/SO exclude everything).
+
+## Round 512 addendum
+
+R091 registered: 2+2 additivity for all pairs of strength-2 cubics in 6 variables (A, B), computational, PENDING AUDIT.
