@@ -1162,3 +1162,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 513 — 2026-12-01
 
 - Write-up papers/additivity_small_cases.tex of R088-R091 (method, errors, controls, scope).
+
+## Round 514 — 2026-12-01
+
+- FQI statistics on xuv, A, B, det_3; FQI-based general lemma cannot apply to small n (F032).

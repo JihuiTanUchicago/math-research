@@ -854,3 +854,22 @@ project of additivity with both summands of strength \(\ge2\) beyond \(\det_3\op
 fixed-form SAT), statements R088-R091 with proof outlines, the three implementation errors and controls, scope. Direction decision: the
 next step is to look for a general sufficient condition behind the FO/SO exclusions (round 514), since a case-by-case extension to
 8 variables grows quickly (31 orbits).
+
+## Round 514: does a forced-quadric-independence (FQI) hypothesis explain the exclusions? No, not for small n
+
+Archive Lemma FO-SPLIT: on a split killer \(K_1\oplus K_2\) with forced quadrics linearly independent modulo \((K_i)\) on both sides, every FO solution
+\(\pi\) is block diagonal, which would reduce additivity to statements about each side. Statistics (`r514_forced.py`, `r514_forced.txt`; rank of the
+forced-quadric family of each killer, FQI = full rank):
+
+| T (s) | dim 2 | dim 3 | dim 4 | dim 5 |
+|---|---|---|---|---|
+| xuv (1) | rank 0 (7) | rank 0 (1) | | |
+| A (2) | rank 2 (21) FQI | rank 2: 315, rank 3: 360 | rank 0: 21, rank 1: 630 | rank 0: 63 |
+| B (2) | rank 2 (49) FQI | rank 1: 98, 2: 441, 3: 168 | rank 0: 49, rank 1: 602 | rank 0: 63 |
+| det_3 (2) | | rank 3 (14) FQI | (not finished) | |
+
+**Observation (elementary).** For a killer of dim \(d\) of a cubic in \(n\) variables the forced quadrics lie in \(\Lambda^2\) of an \((n-d)\)-dimensional
+space, so FQI is impossible unless \(\binom{n-d}{2}\ge d\). For the decompositions that matter (\(d=2s\)) and \(n=6\), \(s=2\): \(\binom22=1<4\). Hence an FQI
+hypothesis on the killers of dimension \(2s(T)\) can never hold for A, B (nor for any cubic with \(n<2s+2+\) about \(2\sqrt s\)), and the exclusions in
+R091 genuinely needed the mixed and second-order analysis. The FO-SPLIT route to a general additivity lemma is therefore limited to
+"sparse" cubics with \(n\) large compared with \(s\). Recorded as F032.

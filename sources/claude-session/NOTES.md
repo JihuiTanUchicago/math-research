@@ -4833,3 +4833,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sr (round 512) R091 done. Next direction: decide (e.g. ADD-K2 / 1+2 in 8 vars, or a general hand lemma from the FO/SO pattern, or return to full-strength hardness consequences).
 
 ## 6ss (round 513) paper written. Next: general sufficient condition (which property of T makes FO+SO exclude all mixed decompositions).
+
+## 6st (round 514) F032. Next idea: for large n relative to s (sparse cubics, e.g. disjoint sums of many xuv or random sparse T in 10-12 vars), test FQI; if FQI holds generically, FO-SPLIT + side-wise FO/SO may give additivity for generic sparse cubics (a probabilistic statement).
