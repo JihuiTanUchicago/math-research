@@ -2352,3 +2352,21 @@ signatures against \(a,b\) (the analogue of the reduction of R061: non-sharing
 monomials must cancel in pairs, and a quartic with a single-variable group only
 cancels with itself); (2) group-by-group peeling as in R062, with the generators
 \(E'_t=[ta]+[tb]\) entering the \(G^2H\) balance of their group. Not carried out yet.
+
+## 71. Signature structure for a sharing binomial P' (round 417, data)
+
+`r430.py` (\(p=7\), \(\lambda=3\), \(P'=a+b\), \(a=(s,x)\), \(b=(s,y)\), all valid \(P\) with \(|P|=2,3\) of arbitrary
+monomials): for every monomial \(m\) of \(P\) that does not share a variable with both
+\(a\) and \(b\):
+
+- \(m\) always shares a variable with exactly one of \(a\), \(b\) (a monomial disjoint from
+  both never occurs);
+- if \(a,b\) have different types, a monomial sharing only with \(a\) has the type of \(a\),
+  and one sharing only with \(b\) has the type of \(b\);
+- if \(a,b\) have the same type, both the common type and the other types occur.
+
+Counts (\(|P|=3\)): two types: 6552 + 6552; same type: 6048 + 5184 on each side
+(`r430_results.txt`). These are the expected analogues of the reduction lemma of
+R061 (part (i)); a proof along the same lines (a quartic class with a
+single-variable group cancels only with itself) is the next step. No result is
+claimed in this round.

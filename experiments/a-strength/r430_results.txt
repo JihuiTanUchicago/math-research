@@ -1,0 +1,14 @@
+k=2:
+("P' same type", '0S', 'other type') 504
+("P' same type", '0S', 'type=atype=b') 432
+("P' same type", 'S0', 'other type') 504
+("P' same type", 'S0', 'type=atype=b') 432
+("P' two types", '0S', 'type=b') 504
+("P' two types", 'S0', 'type=a') 504
+k=3:
+("P' same type", '0S', 'other type') 6048
+("P' same type", '0S', 'type=atype=b') 5184
+("P' same type", 'S0', 'other type') 6048
+("P' same type", 'S0', 'type=atype=b') 5184
+("P' two types", '0S', 'type=b') 6552
+("P' two types", 'S0', 'type=a') 6552

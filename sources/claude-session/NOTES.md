@@ -4639,3 +4639,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6oy (round 415) r428 fixed binomial P', P<=6, p11: l3 max 2, l2 max 3 (only monomial P). Symmetry: R062/R063 cover |P|=1. Next: |P'|=2 arbitrary P proof.
 
 ## 6oz (round 416) r429 p7 P'=s(x+y): |P|=2 max2, |P|=3 max 1 (l3) / 2 (l2). Proof plan noted.
+
+## 6pa (round 417) r430: valid P for P'=s(x+y): no 00 monomials; two-type P': S0 has type(a), 0S type(b). Proof pending. Note: k>=2 is the real crux of the three-rows conjecture.
