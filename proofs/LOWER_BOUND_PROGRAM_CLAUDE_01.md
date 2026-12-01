@@ -600,3 +600,20 @@ order-sensitive; the symmetry argument makes them unnecessary.)
 
 Still open for a full 2+2 statement: A+B (4,2) and all of B+B; graph-shaped killers (diagonal graphs, since \(T_1\cong T_2\) for A+A, B+B);
 decompositions whose forms have rank \(\le5\).
+
+## Round 495: 2+2 additivity, all split rank-6 cases excluded
+
+(a) The hard A+B (4,2) instances were avoided by symmetry: swapping the blocks maps A+B shape (4,2) to B+A shape (2,4), run as
+`r494_resume.py 357120 166656 ... "2,4"` (`r494_357120_166656.done`): 2/2 representatives UNSAT (1,152 SAT calls, no budget-outs).
+(b) B+B (`r494_357120_357120.done`): (2,4) 4/4 UNSAT, (3,3) 9/9 UNSAT; (4,2) is the swap image of (2,4).
+
+**Result [comp].** For \((T_1,T_2)\in\{(A,A),(A,B),(B,B)\}\), the strength-2 orbits of \(\Lambda^3\mathbb F_2^6\): no 3-pair decomposition of \(T_1\oplus T_2\) has six
+linearly independent forms spanning a split killer \(K_1\oplus K_2\) (\(K_i\subseteq V_i\)). Totals: 37 representative killers (up to \(\mathrm{Stab}(T_1)\times\mathrm{Stab}(T_2)\)
+and the block swap), 3 excluded by FO, 14 by SO, the rest by about 11,000 fixed-form SAT calls, all UNSAT. Dependencies: Lemma FO, the
+\(Sp(6)\) gauge, the K-graded SO test (round 493, positively controlled), own SAT encoder without proof logs.
+
+Remaining for \(s(T_1\oplus T_2)=4\) (recorded in OPEN_PROBLEMS):
+1. Killers of dim 6 that are not split: by Lemma SPLIT, \(K\cap V_1\) of dim \(a\), \(K\cap V_2\) of dim \(b\), a graph part of dim \(c=6-a-b\ge3\) on which both
+   \(T_i\) reduce to the same cubic in \(c\) variables (includes the diagonal graphs \(c=6\) when \(T_1\cong T_2\)).
+2. Decompositions whose forms span dim \(\le5\) (FO does not apply; need rank-\(\le5\) normal forms of the slot map under \(Sp(6)\), as done for
+   \(Sp(4)\) in round 488).

@@ -1077,3 +1077,7 @@ All 54 mutually exclusive leaves and the overlapping rank-nine diagnostic parent
 ## Round 494 — 2026-12-01
 
 - 2+2: A+A split dim-6 killers all excluded (swap symmetry covers shape (4,2)); A+B (2,4),(3,3) excluded, (4,2) hard instances (UNKNOWN at 1e5 conflicts).
+
+## Round 495 — 2026-12-01
+
+- 2+2: all split rank-6 cases excluded for A+A, A+B, B+B (symmetry for hard instances); remaining cases listed in OPEN_PROBLEMS.

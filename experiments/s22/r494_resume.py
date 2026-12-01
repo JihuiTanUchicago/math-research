@@ -9,7 +9,8 @@ fn = f'r494_{a}_{b}.done'
 done = set(l.split('|')[0] for l in open(fn)) if os.path.exists(fn) else set()
 S = Tb[a] | {m << 6 for m in Tb[b]}
 t0 = time.time()
-for da, db in ((2, 4), (3, 3), (4, 2)):
+SHAPES = [tuple(map(int, s.split(","))) for s in sys.argv[4].split(";")] if len(sys.argv) > 4 else [(2, 4), (3, 3), (4, 2)]
+for da, db in SHAPES:
     for K1 in R[a][da]:
         for K2 in R[b][db]:
             key = f'({da},{db}) K1={K1} K2={K2}'

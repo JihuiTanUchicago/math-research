@@ -427,3 +427,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 493: tooling only.
 
 - Round 494: partial computation (2+2).
+
+- Round 495: computation (2+2 split rank 6) <- Lemma FO, SO test, Sp(6) gauge.
