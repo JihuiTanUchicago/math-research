@@ -649,3 +649,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 397 — 2026-12-01
 
 - R057: classification of pi1-edges at K0 (only the joining mechanism occurs, p = 11, 13; r416.py); e = 0 sub-case of the excluded cases proved.
+
+## Round 398 — 2026-12-01
+
+- R058: R057 proved for all primes when both pairs share a variable (component of K0 is {K0} or K0-v-K1; exclusion of other edges by the trace condition).

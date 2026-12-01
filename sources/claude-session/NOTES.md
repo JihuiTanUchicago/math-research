@@ -4601,3 +4601,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6of (round 396) C2(a) P=P' proof: G1,G2 on line l(a_alpha b_beta). All-sharing: c,d=(a_i,b_j); disjoint -> P+P'=(a1+b_j')(a2+b_j). Joining: g^e c = a with g^e s'=s -> K0-v-K1. r415 confirms.
 
 ## 6og (round 397) r416: pi1 edges at K0 only via pairs {s,x},{s,y} with s->s (or grounding); {x,y} or s->other never (p11,13). e=0 {x,y} case proved (forces d=a, grounding).
+
+## 6oh (round 398) R058 proof: case (1) {x,y} pair: e=0 grounding, e!=0 profiles/f=0 -> d=c; case (2) reversed orientation: alpha/beta subcases -> d=c or x=y; middle vertex pairs {y,g^e y'} has no S-var. Rows: K0,v on l(b). Open: non-sharing pairs.

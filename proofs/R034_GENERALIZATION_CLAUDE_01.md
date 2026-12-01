@@ -1861,3 +1861,63 @@ excluded cases must be killed by the trace condition; proved so far only for
 so \(\mathrm{sig}(d)=\emptyset\) forces \(d=(x,s)=a\), and the occurrence is the grounding
 \(t=s\in d\). The general case (\(e\ne0\), or \(g^es'=x\)) is open, as are the
 statements about further edges at \(v\) and \(K_1\).
+
+## 52. Proof of R057 when both pairs share a variable (round 398, R058)
+
+Notation: \(a=(s,x)\), \(b=(s,y)\), \(c=(s',x')\), \(d=(s',y')\), \(K_0=\{s,x,y\}\),
+\(K_1=\{s',x',y'\}\), \(S\) the group of \(s\). Trace condition: \(\mathrm{sig}(c)=\mathrm{sig}(d)\),
+\(\mathrm{sig}(m)=\{[ma]\}\triangle\{[mb]\}\) over the members not sharing a variable.
+Quartic classes are compared group by group: a translation \(g^f\) identifying two
+quartics must match the variables of each group, and a group containing a single
+variable forces \(f=0\).
+
+**Step 1 (no own-pair edge, section 48).** \(K_0\) has no \(\pi_0\)-edge, \(K_1\) no
+\(\pi_1\)-edge.
+
+**Step 2 (\(\pi_1\)-edges at \(K_0\)).** A non-grounding \(\pi_1\)-edge at \(K_0\) comes from a
+pair of \(K_0\) equal to \(g^e(s',z')\), \(z'\in\{x',y'\}\). Claim: the pair is \(\{s,x\}\) or
+\(\{s,y\}\) and \(g^es'=s\). Write \(z'=x'\) (else swap \(c,d\)); by the \(a\leftrightarrow b\)
+symmetry two cases remain.
+
+*(1) The pair is \(\{x,y\}\), \(g^es'=x\), \(g^ex'=y\).* Then \(S,X,Y\) are distinct, \(c=g^{-e}(x,y)\)
+and \(d=(g^{-e}x,y')\) with \(y'\in S\cup Y\). If \(e=0\): \(c=(x,y)\) shares with \(a\) and \(b\), so
+\(\mathrm{sig}(d)=\emptyset\) forces \(d=a\) and the occurrence is the grounding \(t=s\in d\).
+If \(e\ne0\): \(c\) shares with neither \(a\) nor \(b\), so \(\mathrm{sig}(c)=\{[ca],[cb]\}\) with profiles
+\(X^2YS\), \(XY^2S\). If \(y'\in S\), the profiles of \(d\)'s classes are \(X^2S^2\), \(XS^2Y\): no
+match. If \(y'\in Y\), matching needs \([da]=[ca]\); the single \(S\)-variable gives \(f=0\),
+hence \(y'=g^{-e}y\), \(d=c\). Contradiction.
+
+*(2) The pair is \(\{s,x\}\) but \(g^es'=x\), \(g^ex'=s\)* (so \(c=g^{-e}a\), \(e\neq0\) since \(c\ne a\) would
+otherwise share \(x\) with \(d\) and the edge is a grounding), \(d=(g^{-e}x,y')\).
+(\(\alpha\)) \(Y\ne X\): \(\mathrm{sig}(c)=\{[ca],[cb]\}\) (profiles \(S^2X^2\), \(S^2XY\)); matching forces
+\(y'\in S\), \(y'\ne s\) and \([da]=[ca]\); comparing the \(X\)-pairs \(\{g^{-e}x,x\}\) gives \(f=0\)
+(else \(e=-e\)), so \(y'=g^{-e}s\) and \(d=c\). (\(\beta\)) \(Y=X\): if \(y'\notin S\) both signatures must
+be empty, but \([da]=[db]\) forces (single \(S\)-variable) \(x=y\); if \(y'=s\), \(\mathrm{sig}(d)=\emptyset\) and
+\([ca]=[cb]\) forces \(x=y\) or \(e=0\); if \(y'\in S\setminus\{s\}\), \([ca]\) is in \(\mathrm{sig}(c)\) (it equals
+neither \([cb]\) nor, by the same pair comparison, \([da]\) or \([db]\)) but not in
+\(\mathrm{sig}(d)\). Contradiction in all cases.
+
+So every \(\pi_1\)-edge at \(K_0\) is the joining edge of section 50: \(g^ec=a\) (or \(b\)) with
+\(g^es'=s\). There is at most one: two would give \(g^ec=a\), \(g^{e'}d=b\) with \(e=e'\) (matching
+\(s\)), i.e. \(P'=g^eP\), and then \(K_0=g^eK_1\) and the occurrence is a grounding; or
+\(a,b\) (or \(c,d\)) translates fixing the shared variable, i.e. equal.
+
+**Step 3 (the middle vertex).** With \(g^ec=a\): \(v=\{y,s,g^ey'\}\). Its pairs are \(b\) (edge
+to \(g^eK_1=K_1\)), \(g^ed\) (edge back to \(K_0\)) and \(\{y,g^ey'\}\), which contains no
+\(S\)-variable and so is no translate of \(a,b,c,d\) (each contains its \(S\)-variable).
+\(b\) is a translate of \(c\) or \(d\) only via \(g^e\) (matching \(s\)), giving \(b=a\) or
+\(P'=g^eP\); \(g^ed\) is a translate of \(a\) or \(b\) only if \(g^ed\in\{a,b\}\), excluded likewise.
+So \(v\) has exactly two edges. By Step 2 applied with the roles of \(P\), \(P'\)
+exchanged, the only \(\pi_0\)-edge at \(K_1\) is the one to \(v\).
+
+**Theorem (R058).** If \(P'=a+b\) and \(P=c+d\) with \(a,b\) sharing a variable and
+\(c,d\) sharing a variable, \(\operatorname{Tr}(PP')=0\), then the component of \(K_0\) is \(\{K_0\}\)
+or \(\{K_0,v,K_1\}\), and at most 2 rows are covered, for every \(\lambda\notin\{0,1\}\) and
+every prime \(p\ge5\).
+*Proof.* Steps 1 to 3; the grounded classes are only \(K_0,K_1\) (Lemma A), so the
+covered rows lie in their components: \(\{K_0\},\{K_1\}\) (two rows at most) or
+\(\{K_0,v,K_1\}\), where \(K_0\) and \(v\) both contain \(b\) and so lie on \(\ell(b)\) when they are
+\(yzw\)-classes; a line meets the diagonal once, so at most two rows.
+
+Remaining for R057 in general: configurations in which a pair does not share
+(C2 case (b) and its relatives; C2 case \(P=P'\) is proved).
