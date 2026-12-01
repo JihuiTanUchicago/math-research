@@ -283,5 +283,8 @@ restrictions, so the complexity of full quartic strength remains open. (3) Chara
 Theorem~\ref{thm:rel}: for three formulas with $s=5,7,9$ blocks, for every satisfying assignment, $\sum F_iG_i-Q_*$ was reduced modulo the monomial
 generators and squares and the remainder was found in $yzD$ by linear algebra: 7/7, 6/6, 5/5; a perturbed factor fails (0/7). (c) The general-field
 bound of Lemma~\ref{lem:dual}: brute force over $\mathbb F_3$ ($n=3,4$) and $\mathbb F_5$ ($n=3$), 745 random instances, maximal minimum rank $\le d$ in all.
-The unsatisfiable direction is proved on paper only. Scripts: \texttt{experiments/s22/r465.py}, \texttt{r468.py}, \texttt{r471.py} in the archive.
+(d) Step 4 of the unsatisfiable direction, $y$-degree-one part: with $u_i,v_i$ general linear forms in outputs and guards and the full
+$y$-degree-one part of $I$ as unknowns (for $s=2$ and $s=3$ blocks and a random three-dimensional $D$ of the correct shape), the null space of the
+linear system $\sum_i(A_iv_i+B_iu_i)\in I$ was computed numerically (SVD); every null vector has $v_i^{\rm out}=0$ and $u_i^{\rm out}\in\spn(c_i,d_i)$ (largest
+forbidden coordinate $<10^{-14}$), while the allowed coordinates are free. The other steps of the unsatisfiable direction are proved on paper only. Scripts: \texttt{experiments/s22/r465.py}, \texttt{r468.py}, \texttt{r471.py}, \texttt{r478.py} in the archive.
 \end{document}

@@ -991,3 +991,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 477 — 2026-12-01
 
 - Detailed manuscript papers/quartic_strength_hardness_full.tex (7 pages): full gadget, ideal criterion, guard table with source uniqueness, explicit parameters (n=O(m^6), t=O(m^3) general fields), coefficient check, appendix of computer checks. No registry change.
+
+## Round 478 — 2026-12-01
+
+- Verification pass on R081 steps 3-5 (no gap); numerical null-space check of step 4 (r478.py, s=2,3). Detailed manuscript appendix updated.

@@ -393,3 +393,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 476: analysis only.
 
 - Round 477: manuscript only.
+
+- Round 478: verification only.
