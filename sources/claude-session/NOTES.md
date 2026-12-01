@@ -4701,3 +4701,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qd (round 446) (1,2) second unit: eps0 L={g^-d a,g^-2d a}; eps1 L={g^d x,g^d y} or {g^-d/2 x, g^-d/2 y}.
 
 ## 6qe (round 447) R068 support lemma proved; remaining for |sigma|=1: coincidence types + eps=1.
+
+## 6qf (round 448) (1,2) eps0 unit = (x-2e,y-c) proved; full uniqueness and eps1 families open; p13 lam3 data <=1 row.

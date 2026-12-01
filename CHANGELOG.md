@@ -871,3 +871,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 447 — 2026-12-01
 
 - New: R068 (PENDING AUDIT), support lemma for one group of the mixed form with any L (eps=0). Section 101; r449.py verification at p=7,11.
+
+## Round 448 — 2026-12-01
+
+- (1,2) mixed case: eps=0 second unit proved to be (x-2e,y-c) (same as R067 family B); p=13 exhaustive (lambda=3, one permutation): at most 1 row. Section 102. No registry change.

@@ -2986,3 +2986,20 @@ permutations, all \(d,x\), all pairs \(L_X\), random \(L_Y\) of size 0 to 2: \(p
 \(l_i\in\{x+e,x-2e\}\), \(l_i-l_j=\pm e\) hold), each with an explicit span; section 100 says only the type
 \(L_X=\{x-e,x-2e\}\) gives a second unit when \(|L|=2\). Writing out the types and the \(\varepsilon=1\) case is the
 remaining step for \(|\sigma|=1\).
+
+## 102. |sigma| = 1, |L| = 2: the eps = 0 second unit explained; p = 13 data (round 448)
+
+**The second unit for \(\varepsilon=0\) (proved).** Let \(L=L_X=\{x-e,x-2e\}\) (\(L_Y=\emptyset\)). The generator \((x-e)\cdot P\) has \(X^2S\) part
+\([(x-e)\sigma x]+[(x-e)s(x-2e)]=\{x-2e,x-e\}+\{x-e,x-2e\}=0\) and \(yzw\)-part \([\sigma,x-e,y]=(x-2e,y-c)\): a unit vector \(U\). It is the
+same point as the unit of R067 for \(l=g^{-2d}x\), so by the displacement argument of section 98 (X moved by \(-2d\),
+Y by \(-d\)) \(K_0\) and \(U\) are both rows only for \(\lambda\in\{2,1/2,-1\}\). Within R068 this is the type \(T^*=\{x-e\}\) with the
+singleton solution \(\gamma=\delta_{x-e}\); a singleton \(\gamma_t\) (\(t\ne x\)) is a solution only when the \(X^2S\) pairs of \(t\cdot P\) cancel
+among themselves, which for \(|L_X|=2\) forces \(t=l_1=x-e\), \(l_2=x-2e\) (two pairs \(\{t-e,x-e\}\), \(\{t,l_2\}\) must coincide).
+
+**Not yet proved:** that no other combination (several \(\gamma\)'s, the \(Y\)-group, \(\varepsilon=1\)) gives a further unit. The
+\(\varepsilon=1\) families \(\{g^dx,g^dy\}\), \(\{g^{-d/2}x,g^{-d/2}y\}\) of section 100 involve the \(S\)-group and are not explained yet.
+
+**Data, \(p=13\)** (`r447x.py` = r447 split by the index of \(x\); \(\lambda=3\), permutation 0, \(\varepsilon\in\{0,1\}\); `r447x_results.txt`):
+1 119 520 configurations, at most 2 units, **at most 1 unit row**; two-unit configurations \(8112=4\cdot12\cdot13^2\), the
+four families of section 100. So for \((|\sigma|,|L|)=(1,2)\) and \(\lambda=3\) the bound "1 row" holds exhaustively at
+\(p=7\) (all permutations), \(p=11\) and \(p=13\) (one permutation each).
