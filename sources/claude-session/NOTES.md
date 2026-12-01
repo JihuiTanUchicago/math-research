@@ -4811,3 +4811,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sg (round 501) finish B+B (2,3) (39 left), then shape (2,2) resumable.
 
 ## 6sh (round 502) continue: B+B (2,3) resume, A+A (2,2) resume (r501_166656_166656_22.done), then A+B, B+B (2,2).
+
+## 6si (round 503) speed needed for (2,2): vectorize SO per K (same C_j, only pi changes) or symmetry Stab(K1+K2 base) on superspaces. Retry 5 UNK candidates swapped.

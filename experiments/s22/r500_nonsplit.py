@@ -7,9 +7,12 @@ from r493_fixed import so_test, fixed3
 a, b, shape, budget = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
 da, db = map(int, shape.split(','))
 RUN_SAT = len(sys.argv) > 5
+PART, PARTS = (map(int, sys.argv[6].split('/')) if len(sys.argv) > 6 else (0, 1))
 import os
 DONEF = f'r501_{a}_{b}_{da}{db}.done'
-DONE = set(l.split('|')[0] for l in open(DONEF)) if os.path.exists(DONEF) else set()
+import glob
+DONE = set(l.split('|')[0] for f in glob.glob(f'r501_{a}_{b}_{da}{db}*.done') for l in open(f))
+if PARTS > 1: DONEF = f'r501_{a}_{b}_{da}{db}.p{PART}.done'
 R = {k: {int(d): v for d, v in r.items()} for k, r in reps.items()}
 S = Tb[a] | {m << 6 for m in Tb[b]}
 t0 = time.time(); stats = dict(K=0, fo_excl=0, so_excl=0, surv=0); survivors = []
@@ -39,7 +42,8 @@ for K1 in R[a][da]:
                 for i2 in range(i1 + 1, len(vecs)):
                     K = tuple(sorted(rref(base + [vecs[i1], vecs[i2]])))
                     if len(K) == 6 and K not in seen: seen.add(K); cands.append(list(K))
-        for K in cands:
+        for ci, K in enumerate(cands):
+            if ci % PARTS != PART: continue
             if is_split(K): continue
             key = str(K)
             if key in DONE: stats['K'] += 1; stats['resumed'] = stats.get('resumed', 0) + 1; continue

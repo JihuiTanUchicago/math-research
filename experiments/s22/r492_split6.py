@@ -21,12 +21,24 @@ def fo_solutions(S, K):
         v = 0
         for m in pr: idx.setdefault(m, len(idx)); v |= 1 << idx[m]
         vecs.append(v)
+    # null space of the 15 product vectors (linear algebra), then enumerate only the solution space
+    basis = []                                  # (vec, tag) reduced rows
+    kern = []
+    for i, v in enumerate(vecs):
+        tag = 1 << i
+        for bv, bt in basis:
+            if v >> (bv.bit_length() - 1) & 1: v ^= bv; tag ^= bt
+        if v: basis.append((v, tag)); basis.sort(key=lambda z: -z[0])
+        else: kern.append(tag)
     sols = []; full = []
-    for bits in range(1 << 15):
+    for c in range(1 << len(kern)):
+        bits = 0
+        for i in range(len(kern)):
+            if c >> i & 1: bits ^= kern[i]
         tot = 0
         for i in range(15):
             if bits >> i & 1: tot ^= vecs[i]
-        if tot: continue
+        assert tot == 0
         sols.append(bits)
         rows = [0] * 6
         for i, (j, k) in enumerate(pairs):

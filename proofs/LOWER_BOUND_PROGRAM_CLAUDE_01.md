@@ -709,3 +709,13 @@ No SAT found. Shape (2,2) not started.
   results are unaffected (that branch was already complete). Done files now record every processed candidate (FO, SO or SAT outcome).
 - Progress (`r502_progress.txt`): B+B (2,3) nearly finished, all survivors UNSAT so far; A+A (2,2) about 2,100 non-split candidates processed,
   survivors all UNSAT; no budget-outs, no SAT anywhere.
+
+## Round 503: 2+2 case (i): (2,3)/(3,2) finished; (2,2) for A+A in progress
+
+- FO now enumerates only the null space of the 15 product vectors (linear algebra), counts identical to round 492 (e.g. 4096/1344, 16384/6720).
+- **B+B (2,3) finished**: 315 non-split candidates, FO 63, SO 165, 87 by fixed-form SAT, all UNSAT, no budget-outs. With rounds 500-501:
+  **case (i) shapes (2,3)/(3,2) are excluded for A+A, A+B, B+B** [comp].
+- A+A (2,2): 10,500 non-split candidates in total; about 2,470 processed (parallel parts, `r501_166656_166656_22*.done`); 5 candidates have
+  36 of 48 SO-passing \(\pi\) over the \(10^5\)-conflict budget (all of the shape \(K_1=\langle24,36\rangle\), \(K_2=\langle1536,2304\rangle\) plus two mixed forms):
+  to be retried in the swapped block order (round 494 showed the encoding is order-sensitive). Progress `r503_progress.txt`.
+Throughput is about 250 candidates per core per 9 minutes, dominated by SO over many full-rank \(\pi\); A+B and B+B (2,2) not started.

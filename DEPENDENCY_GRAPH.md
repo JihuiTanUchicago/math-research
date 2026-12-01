@@ -443,3 +443,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 501: computation (2+2 case (i)).
 
 - Round 502: computation in progress.
+
+- Round 503: computation.
