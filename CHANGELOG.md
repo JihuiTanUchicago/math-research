@@ -907,3 +907,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 456 — 2026-12-01
 
 - New: R072 (PENDING AUDIT), singleton solutions of one group of the mixed form. Section 110; r456.py.
+
+## Round 457 — 2026-12-01
+
+- |L|=3 exhaustive at p=11 (two assignments, x fixed by the row shift): at most 1 row for lambda=2 and 3. Conjecture recorded in OPEN_PROBLEMS.md. Section 111; r457.py. No registry change.

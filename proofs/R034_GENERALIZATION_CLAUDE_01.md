@@ -3184,3 +3184,19 @@ non-singleton combinations.
 
 **Verification** (`r456.py`, `r456_results.txt`): singleton sets computed exactly versus the lemma, all \(L_X\) of
 size \(\le3\), random \(L_Y\), all permutations and \(d\): \(p=7\), \(\lambda=3\): 1 512 of 1 512; \(p=11\), \(\lambda=2\): 10 560 of 10 560.
+
+## 111. |L| = 3 at p = 11 (round 457, data)
+
+Symmetry used: for a group assignment with \(S\) the \(y\)-group, the row shift (\(z,w\) indices \(+r\), \(y\) fixed) commutes
+with \(g\), maps rows to rows and fixes \(s\); so besides \(s\) at index 0 the variable \(x\) can be put at index 0.
+`r457.py` (r447x with \(|L|=3\)), \(p=11\), \(\varepsilon\in\{0,1\}\), permutations 0 and 1 (the two with \(S\) the \(y\)-group), \(x\) at
+index 0, all \(y,d,L\): 250 800 configurations per run.
+
+| \(\lambda\) | permutation | max units | max unit rows | two-unit configurations |
+|---|---|---|---|---|
+| 3 | 0, 1 | 2 | 1 | 220 each |
+| 2 | 0, 1 | 2 | **1** | 220 each |
+
+\(220=2(p-1)p\), the two \(\varepsilon=0\) families of section 108 with \(x\) fixed. So the conjecture "\(|\sigma|=1\), \(|L|\ge3\): at most one
+row for every \(\lambda\)" holds exhaustively at \(p=7\) (\(|L|=3\), all permutations) and at \(p=11\) (\(|L|=3\), the two
+permutations with \(S=y\)-group). Recorded in OPEN_PROBLEMS.md. Results in `r457_results.txt`.
