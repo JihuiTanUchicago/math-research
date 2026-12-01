@@ -1337,3 +1337,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 562 (2026-12-01)
 - Chamber claim false (examples x1y1+x2z1 / x1y2+x2z2 and a random one from r562_chamber.py); in both failures span(G1,G2) lies in an ideal of two linear forms, which again gives prk <= 2 via R099. Refined lemma recorded as the remaining step.
+
+## Round 563 (2026-12-01)
+- Lemma C563 evidence: 17/17 failing coprime pairs (800 sampled, r563_fail.py) lie in (h, h) for the two chamber common factors. Proof idea recorded.

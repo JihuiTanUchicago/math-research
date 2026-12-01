@@ -1,0 +1,8 @@
+FAIL pair: -w1*y2 + y2*z2 + 3*z2**2 | w1*z2 + z2**2 ; chamber factors {w1, z2} ; in (l1,l2): (w1, z2)
+FAIL pair: 3*w2*x2 + 3*w2*y2 + 2*x2**2 | -w2**2 + 3*x2**2 + 3*x2*y2 ; chamber factors {w2, x2} ; in (l1,l2): (w2, x2)
+FAIL pair: -w1**2 - w1*y1 + 3*y1*y2 | 3*w1**2 - w1*y2 ; chamber factors {w1, y2} ; in (l1,l2): (w1, y2)
+FAIL pair: 2*w2**2 + 3*w2*z1 | 2*w2*x2 + 2*x1*z1 ; chamber factors {w2, z1} ; in (l1,l2): (w2, z1)
+FAIL pair: 2*w2*y1 + w2*z1 + 3*z1**2 | 3*w2**2 + w2*z1 ; chamber factors {w2, z1} ; in (l1,l2): (w2, z1)
+FAIL pair: 3*w1**2 - y1*y2 | 3*w1**2 - w1*w2 - y1**2 ; chamber factors {y1, w1} ; in (l1,l2): (y1, w1)
+FAIL pair: x1*z1 + 3*x1*z2 + z1**2 | 2*x1*x2 + x1*z1 + 3*y2*z1 ; chamber factors {z1, x1} ; in (l1,l2): (z1, x1)
+failing pairs 7, of which in an ideal of two linear forms (among tested): 7

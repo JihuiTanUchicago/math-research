@@ -1,0 +1,11 @@
+FAIL pair: x2**2 + x2*y2 + y2**2 | w1*x2 - w1*y2 ; chamber factors {y2, x2} ; in (l1,l2): (y2, x2)
+FAIL pair: 2*x2**2 + 2*x2*y2 + x2*z2 | 2*x2*y2 + 3*y2*z2 ; chamber factors {z2, y2, x2} ; in (l1,l2): (z2, x2)
+FAIL pair: 3*w1*x1 + w1*y2 - x1*y2 | 3*w1*y1 + w1*y2 + 3*y2**2 ; chamber factors {w1, y2} ; in (l1,l2): (w1, y2)
+FAIL pair: 2*w1**2 + 3*w1*x2 | -w1*w2 + 3*w2*x2 ; chamber factors {w1, x2} ; in (l1,l2): (w1, x2)
+FAIL pair: w1*x1 + 2*x1**2 + x1*x2 | -w1**2 + 3*w1*x1 + 2*x1*y2 ; chamber factors {x1, w1} ; in (l1,l2): (x1, w1)
+FAIL pair: w1*w2 + 3*x1*z1 + 3*z1**2 | w1*z2 + z1**2 + 3*z1*z2 ; chamber factors {z1, w1} ; in (l1,l2): (z1, w1)
+FAIL pair: y1*y2 - y2*z1 + z1**2 | -y2**2 + z1**2 + z1*z2 ; chamber factors {z1, y2} ; in (l1,l2): (z1, y2)
+FAIL pair: w2**2 + 2*x1*x2 | -w2*x1 + 3*x1**2 ; chamber factors {w2, x1} ; in (l1,l2): (w2, x1)
+FAIL pair: -w1*w2 + 3*w1*y2 + y2**2 | w1*y2 - y1*y2 ; chamber factors {w1, y2} ; in (l1,l2): (w1, y2)
+FAIL pair: 3*y2**2 - y2*z1 + 3*z1**2 | y2**2 + y2*z1 + z1*z2 ; chamber factors {z1, y2} ; in (l1,l2): (z1, y2)
+failing pairs 10, of which in an ideal of two linear forms (among tested): 10
