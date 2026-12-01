@@ -1316,3 +1316,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 555 (2026-12-01)
 - R100 (PENDING AUDIT): inapproximability constants 100/99 (NP) and 4/3 - eps (UGC) for slice rank, partition rank, cubic strength, slice strength via 3-coloured graphs with private vertices; check r555_graph.py. Status file proofs/STATUS_CLAUDE_2026-12-01d.md.
+
+## Round 556 (2026-12-01)
+- R100 audited (100/99 - eps per arXiv:1612.00156 Lemma 3.5; UG 4/3 with partition given; Brooks constructive; value-preserving transfers). Obstruction for using hypergraph VC (UG 3/2) recorded. Paper section "Better constants".
