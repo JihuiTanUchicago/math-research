@@ -1,0 +1,7 @@
+pure four-coordinate specializations verified: 65536
+lambda 2 forced bits from singleton targets 28 unsupported targets 0
+forced spurious quartets 0 first None
+lambda 3 forced bits from singleton targets 28 unsupported targets 0
+forced spurious quartets 7 first [0, 1, 2, 19]
+slot (0, 0, (0, 19)) forced by target [0, 3, 10, 19]
+slot (0, 1, (1, 2)) forced by target [1, 2, 10, 17]

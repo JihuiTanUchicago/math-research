@@ -207,3 +207,8 @@ LB47 excludes all common-divisor candidates. At rho=8 only the pure pencil <ab, 
 ### R034 direct decision checkpoint: incidence graph normalization
 
 The full coordinate group has order 336 at lambda three, giving 804,460 formal parity-word orbits. A replayable coordinate map sends every 01 prefix to 00, skipping seven duplicate leaves across the seven ranks. The harmonic template returned SAT and independent multiplication recovered the target at pure rank 14. The unrestricted prefix 0 timed out at ranks 12, 13 and 14. The frontier audit verifies 28 pending leaves and zero unrestricted UNSAT records awaiting certification. The nonharmonic strength remains in {7,8}. See [proof, reproduction and scope](experiments/exterior-lb/r034_generalization/decision_p7/INCIDENCE_NORMALIZATION.md).
+
+
+### R034 direct decision: coefficient simplification
+
+At pure rank eight the existing LB47 equations imply all 5,985 pure quartet equations. Compiling this identity and explicit zero coefficients leaves 2,870 quartic equations with 71,400 bilinear term occurrences. Unrestricted leaves 00 and 02 at rank eight timed out. The audited frontier contains 32 pending leaves across ranks 8 through 14; the next leaf is 03 at rank eight. The LB39 control passed independent multiplication at rank fourteen. The matching nonharmonic support has a replayable forced off-target coefficient. Unrestricted nonharmonic strength is still in {7,8}. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COEFFICIENT_SIMPLIFICATION.md).

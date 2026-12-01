@@ -789,3 +789,8 @@ The full coordinate group has order 336 at lambda three, giving 804,460 formal p
 ## Round 431 — 2026-12-01
 
 - k = 4 at lambda = 3: 11 rows; k = 3 at lambda = 2: 9 rows (r437.py). F023: the 3k - 1 refinement fails at p = 13 (two products, 6 rows, lambda = 3, 5, 8; r438.py independent check); restated for large p.
+
+
+### R034 direct decision: coefficient simplification
+
+At pure rank eight the existing LB47 equations imply all 5,985 pure quartet equations. Compiling this identity and explicit zero coefficients leaves 2,870 quartic equations with 71,400 bilinear term occurrences. Unrestricted leaves 00 and 02 at rank eight timed out. The audited frontier contains 32 pending leaves across ranks 8 through 14; the next leaf is 03 at rank eight. The LB39 control passed independent multiplication at rank fourteen. The matching nonharmonic support has a replayable forced off-target coefficient. Unrestricted nonharmonic strength is still in {7,8}. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COEFFICIENT_SIMPLIFICATION.md).

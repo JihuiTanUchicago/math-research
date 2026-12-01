@@ -83,6 +83,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
     h = pow(lam, -1, p)
     pure_indices = [j for j, pair in enumerate(pairs) if pair[0] >= 2]
     active = []
+    forced_zero = set()
     if first and template:
         from first_digit import canonical_support
         products = []
@@ -104,6 +105,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     slots = [(y,w),(0,z),(1,2+(i-h)%p)] if side=="a" else [(w,z),(0,2+p+i),(1,y)]
                     allowed = (v,t) in (fitted[i][int(side=="b")] if first else {tuple(sorted(slot)) for slot in slots})
                 if not allowed or (killed and v>=2):
+                    forced_zero.add(row[j])
                     lines.append(f"(assert (not {row[j]}))")
             if not killed:
                 active.append(row)
@@ -168,26 +170,45 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
     print(f"rho={rho} local={local} template={template} orbit={orbit} centers={centers} gauge={gauge} matching={matching} cube={cube}", flush=True)
     quads = list(combinations(range(n), 4))
     target_order = {q:i for i,q in enumerate(sorted(target))}
+    def xor_terms(terms):
+        if not terms:
+            return "false"
+        if len(terms) == 1:
+            return terms[0]
+        return "(xor " + " ".join(terms) + ")"
+
+    emitted = 0
+    surviving_terms = 0
     for quad in quads:
         j, k, l, m = quad
+        # In the LB47 parametrization the only surviving pure pair multiplies to zero.
+        if rho == p+1 and j >= 2:
+            assert quad not in target
+            continue
+        groups = [[], [], []]
         partitions = [((j, k), (l, m)), ((j, l), (k, m)), ((j, m), (k, l))]
-        terms = []
         for i in range(p):
-            for left, right in partitions:
+            for group, (left, right) in zip(groups, partitions):
                 s, t = pair_index[left], pair_index[right]
                 a, b = names["a"][i], names["b"][i]
-                terms.extend((f"(and {a[s]} {b[t]})", f"(and {a[t]} {b[s]})"))
+                for v, w in ((a[s], b[t]), (a[t], b[s])):
+                    if v not in forced_zero and w not in forced_zero:
+                        group.append(f"(and {v} {w})")
         pos = target_order.get(quad)
         if pos is not None and (cyclic or pos < len(cube)):
             for pairing in range(2):
-                subset = [term for index,term in enumerate(terms) if (index%6)//2 == pairing]
-                group = "(xor " + " ".join(subset) + ")"
+                group = xor_terms(groups[pairing])
                 if cyclic:
                     lines.append(f"(define-fun digit{pos}_{pairing} () (_ BitVec 1) (ite {group} #b1 #b0))")
                 if pos < len(cube):
                     lines.append(f"(assert {group if cube[pos] & (1<<pairing) else '(not ' + group + ')'})")
-        parity = "(xor " + " ".join(terms) + ")"
-        lines.append(f"(assert {parity if quad in target else '(not ' + parity + ')'})")
+        terms = [term for group in groups for term in group]
+        if terms or quad in target:
+            parity = xor_terms(terms)
+            lines.append(f"(assert {parity if quad in target else '(not ' + parity + ')'})")
+            emitted += 1
+            surviving_terms += len(terms)
+    print(f"coefficient equations emitted={emitted} AND occurrences={surviving_terms}", flush=True)
     if cyclic:
         def word(shift):
             order = [r*p+(i+shift)%p for r in range(2) for i in range(p)]
