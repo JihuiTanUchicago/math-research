@@ -9,7 +9,12 @@
 \date{December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-Partition rank (Naslund) generalizes slice rank (Tao) by allowing each rank-one term to split the tensor factors into any two nonempty blocks. NP-hardness of slice rank for 3-tensors is known (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer, SODA 2021). We give a one-line reduction from 3-tensor slice rank to $d$-tensor partition rank for every $d\ge4$: the copy tensor $C_k(T)=\sum T_{abc}\,x_ay_bz_cw^1_c\cdots w^k_c$ satisfies $\prk(C_k(T))=\sr(T)$ over every field. The proof is a contraction argument whose key step chooses the contracting vector on an information set of a kernel, which makes it work over $\mathbb F_2$. We also show that slice rank, hence partition rank for $d\ge4$, is NP-hard to approximate within some constant factor $1+\delta$ over every field, via a gap version of the vertex cover gadget of Bl\"aser et al.\ together with a self-contained antichain labelling (constant edge sums).
+We collect complexity results for partition rank and strength of multilinear forms over arbitrary fields.
+(R094) The copy tensor $C_k(T)=\sum T_{abc}\,x_ay_bz_cw^1_c\cdots w^k_c$ satisfies $\prk(C_k(T))=\sr(T)$ over every field; with the NP-hardness of 3-tensor slice rank (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer, SODA 2021) this makes partition rank of $d$-tensors NP-hard for every $d\ge4$.
+(R095) Slice rank, hence partition rank for $d\ge4$, is NP-hard to approximate within $1+\varepsilon/(81B)$, via a gap version of the Bl\"aser et al.\ vertex cover gadget and a self-contained constant-sum antichain labelling; the Sawin--Tao covering lemma is used throughout.
+(R096, R097) Toward Karam's question: covering formulas for partition rank under lexicographic and projection-antichain hypotheses.
+(R098, R099) The strength (Schmidt rank) of a trilinear form is at least its slice rank over the algebraic closure, and slice strength $S_{d-1,1}$ of a $d$-form is at least its slice rank; the equality of Schmidt rank and slice rank for trilinear forms is stated by Adiprasito--Kazhdan--Ziegler (Remark 1.2 of arXiv:2102.03659), and we include a short torus-degeneration proof. Consequently cubic strength and slice strength are NP-hard to approximate within $1+\varepsilon/(81B)$.
+The full strength of quartic forms remains open; it reduces to a case of Question 6.1 of arXiv:2607.21015.
 \end{abstract}
 
 \section{Definitions}
@@ -96,6 +101,13 @@ Let $f$ be a trilinear form in variable groups $X,Y,Z$, viewed as a cubic polyno
 \end{theorem}
 \begin{proof}
 If $f=\sum_{i\le r}L_iQ_i$ then $f$ vanishes on $W=\{L_i=0\}$, of codimension $\le r$, and on all its translates under the torus acting by scalars on $X,Y,Z$ (as $f$ is multihomogeneous). The subspaces on which $f$ vanishes form a closed subset of the Grassmannian, so it contains the limit $W_0=\lim_{t\to0}(t^a,t^b,t^c)W$ (distinct weights), which is graded: $W_0=A\oplus B\oplus C$ with the same codimension. As $f(a+b+c)=f(a,b,c)$, the trilinear form vanishes on $A\times B\times C$, giving a slice decomposition with $\operatorname{codim}A+\operatorname{codim}B+\operatorname{codim}C\le r$ terms over $K$. The upper bound is trivial, and Sawin--Tao gives the antichain statement. (Equality of Schmidt rank and slice rank for trilinear forms is stated in Adiprasito--Kazhdan--Ziegler, arXiv:2102.03659, Remark 1.2; we include the short degeneration proof of the inequality we need.)
+\end{proof}
+
+\begin{theorem}[R099]
+For every $d\ge3$ and every set-multilinear $d$-form $f$ over $F$, the slice strength satisfies $S_{d-1,1}(f)\ge\sr_{\bar F}(f)$. For antichain support, $S_{d-1,1}(f)=\sr(f)=\mathrm{sc}$; with the copy construction (an antichain $T_3$ gives an antichain copy support with the same covering number) and the gadget of R095, approximating $S_{d-1,1}$ of $\{0,1\}$ $d$-forms within $1+\varepsilon/(81B)$ is NP-hard over every field.
+\end{theorem}
+\begin{proof}
+As for R098 with the $d$-group torus: $f$ vanishes on the graded limit $A_1\oplus\cdots\oplus A_d$ of $\{L_i=0\}$, whose total codimension is at most the number of products.
 \end{proof}
 \begin{corollary}
 Over every field, approximating the strength of cubic forms within $1+\varepsilon/(81B)$ is NP-hard (apply R098 to the antichain gadget of R095).
