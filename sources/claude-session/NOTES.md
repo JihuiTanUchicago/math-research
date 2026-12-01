@@ -4797,3 +4797,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rz (round 494) A+A split rank-6 done; A+B (4,2) SAT instances hard: try third-order filter or different encoding/variable order (reverse sides), larger budgets.
 
 ## 6sa (round 495) 2+2 split rank-6 done. Next: graph killers (enumerate via SPLIT: a,b,c) and rank<=5 slot normal forms under Sp(6).
+
+## 6sb (round 496) R088/R089 gap closed. Need positive control for a non-split-killer decomposition. 2+2 remaining: zero-reduction superspaces + graphs + rank<=5.

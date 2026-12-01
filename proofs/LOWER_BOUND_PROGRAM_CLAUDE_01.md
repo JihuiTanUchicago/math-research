@@ -617,3 +617,18 @@ Remaining for \(s(T_1\oplus T_2)=4\) (recorded in OPEN_PROBLEMS):
    \(T_i\) reduce to the same cubic in \(c\) variables (includes the diagonal graphs \(c=6\) when \(T_1\cong T_2\)).
 2. Decompositions whose forms span dim \(\le5\) (FO does not apply; need rank-\(\le5\) normal forms of the slot map under \(Sp(6)\), as done for
    \(Sp(4)\) in round 488).
+
+## Round 496: gap found and closed in R088/R089 (non-split killers with zero reductions)
+
+While planning the 2+2 graph cases I re-read Lemma SPLIT: when both reductions vanish, \(K\cap V_1\) and \(K\cap V_2\) are killers, but \(K\) itself need
+**not** be split; it can contain a graph part of any dimension \(c\ge1\). The r488 procedure (rounds 488 to 491) enumerated only split killers and
+graph shapes with nonzero reductions (\(c=3\)). For \(S=T+xuv\) with \(\lambda(T)=2\) this misses 4-dim killers \(K\supset K_1\oplus\langle x\rangle\) (\(K_1\) a 2-dim killer of
+\(T\)) with one extra mixed form. (Dimension count: \(a\ge2\), \(b\ge1\), \(a+b+c=4\), so \(c=1\) and \((a,b)=(2,1)\) is the only extra case; 3-dim killers are split.)
+
+Fix: `r488.decide` now adds all 4-dim superspaces of \(K_1+\langle x\rangle\) (flag INCLUDE_NONSPLIT, default on). Re-run of every \(s=2\) case
+(`r496_recheck.txt`): R088 orbits 166656 and 357120, R089 classes 3, 6, 7, 9, 10: all still UNSAT (e.g. orbit 357120: 5411 rank-4 killers,
+8232 fixed-form SAT calls; class 7: 1611 killers, 4564 calls). The \(s\le1\) rows used plain SAT and are unaffected. **R088 and R089 stand**,
+with the corrected procedure. No positive control yet that exercises a decomposition on a non-split killer specifically.
+
+Consequence for 2+2 (round 495): the remaining non-split dim-6 killers include the zero-reduction superspaces of split killers of dim 4 and 5
+(\(\lambda(A)=\lambda(B)=2\)), not only graph shapes with \(c\ge3\); OPEN_PROBLEMS updated.

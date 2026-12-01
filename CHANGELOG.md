@@ -1081,3 +1081,7 @@ All 54 mutually exclusive leaves and the overlapping rank-nine diagnostic parent
 ## Round 495 — 2026-12-01
 
 - 2+2: all split rank-6 cases excluded for A+A, A+B, B+B (symmetry for hard instances); remaining cases listed in OPEN_PROBLEMS.
+
+## Round 496 — 2026-12-01
+
+- Gap in r488 (non-split killers with zero reductions) found and closed; R088, R089 re-verified with the corrected procedure (all s=2 cases UNSAT). 2+2 remaining cases updated.

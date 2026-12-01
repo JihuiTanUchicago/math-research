@@ -189,6 +189,7 @@ def fixed_v(S, slots, budget=10**6):
     return ('SAT' if dec else ('UNK' if r487.LAST_UNKNOWN else 'UNSAT')), dec, Tset
 
 VERBOSE = False
+INCLUDE_NONSPLIT = True
 SKIP_RANK4 = False
 def fo3_excluded(S, slots):
     """Rank-3 slots (0, m1, l2, m2): by (L) with independent forms, A1 = C_m1, B2 = C_l2, A2 = C_m2 mod (K'); (S) mod (K') reads
@@ -234,6 +235,13 @@ def decide(S, T, V1=list(range(6)), V2=[6, 7, 8], control=False):
                     for K2 in ([[1 << V2[0]]] if d2 == 1 else [[1 << V2[0], 1 << V2[1]]] if d2 == 2 else [[1 << v for v in V2]]):
                         K = tuple(sorted(rref(K1 + K2)))
                         (K4 if len(K) == 4 else Ksmall).add(K)
+        # NON-SPLIT shapes with zero reductions (Lemma SPLIT, c >= 1): K cap V1 = K1 a killer of T, K cap V2 nonzero (one rep <x> by GL3),
+        # plus a graph part; covered by ALL 4-dim superspaces of K1 + <x> for dim-2 killers K1 (added round 496; missing before).
+        if INCLUDE_NONSPLIT:
+            for K1 in kill_T[2]:
+                base = rref(K1 + [1 << V2[0]])
+                for w in range(1, 1 << N):
+                    if len(rref(base + [w])) == 4: K4.add(tuple(sorted(rref(base + [w]))))
         # graph shapes (SPLIT, c = 3): need a = 1 and T mod f with <= 3 essential variables
         for f in [b[0] for b in subspaces(V1, 1)]:
             img = [1 << i for i in range(N)]; p = f.bit_length() - 1; img[p] = f ^ (1 << p)
