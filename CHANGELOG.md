@@ -1325,3 +1325,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 558 (2026-12-01)
 - R101 audited (labels, covers, UG source). Tightness: R101 tight on the graph-derived class under UGC (Hochbaum 2 - 2/k); antichain class has d/2 LP algorithm. NP constants beyond 100/99 need VC hardness on bounded-chromatic graphs (open literature check).
+
+## Round 559 (2026-12-01)
+- R102 (PENDING AUDIT): NP-hardness within 1.36 - eps for slice rank, partition rank, slice strength of d-tensors/forms for d >= d0(eps), via bounded-degree VC (arXiv:1502.03316 Cor. 15). Hypergraph route not pursued (round 556 obstruction).
