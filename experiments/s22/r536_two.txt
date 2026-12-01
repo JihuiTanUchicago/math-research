@@ -1,0 +1,3 @@
+two blocks: antichain False cover 4 prk 2 types (4, 5) U1 3
+non-antichain: prk 2 U1 3 cover 3 types (0, 3) T=[(0, 1, 0, 0), (0, 1, 0, 1), (1, 2, 2, 0), (1, 2, 2, 1), (2, 0, 2, 2), (2, 2, 1, 0)]
+non-antichain m=3: 300 instances, prk != U1 in 1 (7s)

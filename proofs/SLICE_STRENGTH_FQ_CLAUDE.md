@@ -173,3 +173,14 @@ Exact SAT (experiments/s22/r535_prk.py, all 7 split types, all multisets of term
 - Structured instance T = sum x_a y_b z_{n-1-a} w_{n-1-b}: antichain support, slice cover = slice rank = n (n = 2, 3), partition rank 1. So the antichain lower bound does not survive (2,2) terms (F035).
 
 Consequence: the slice-cover reduction behind R092/R093 does not extend directly to partition rank; a reduction needs supports whose pair projections are "non-product" (no rank-1 matrix pattern across any 2|2 split). Next: test supports built from vertex-cover gadgets with distinct indices in all four groups (no shared pair structure) and search for any (2,2) gain.
+
+## Round 536: partition rank on antichain supports, what replaces the slice cover
+
+All computations exact SAT over F2 (r535_prk.ok), experiments/s22/r536_*.py and .txt.
+
+1. Rectangle-free supports. Lemma candidate "if every 2|2 pair-projection of the antichain support is rectangle-free then prk = slice cover" is FALSE. Counterexample (n=3): the product support minus its diagonal, T = {(a,b,2-a,2-b): a != b}. It is rectangle-free for all three splits, slice cover 3, but prk = 2: the {1,3}|{2,4} flattening is J+I (3x3), which has F2-rank 2. The obstruction is algebraic (flattening rank), not combinatorial. Random rectangle-free antichain supports (n=3: 60, n=4: 80 instances, sizes 6 to 14) showed no gap (r536_rf_*.txt), so gaps are rare unless the support is product-derived.
+2. Flattening ranks alone do not explain gaps. Among 460 random and product-derived antichain supports, 16 (n=3) and 4 (n=4) gaps have every 2|2 flattening F2-rank >= slice cover; the optimal decompositions mix slice terms and one (2,2) term (r536_flat_*.txt).
+3. Mixed bound U1(T) = min over slice sets C and splits S of |C| + rank_S(T restricted to cells not covered by C) is always an upper bound for prk. It equalled prk on all 580 random and product-derived antichain supports (n=3: 500, n=4: 80; r536_mixed_*.txt).
+4. U1 is not exact either: the antichain union of two 2x2 product blocks on different splits ({1,3}|{2,4} and {1,2}|{3,4}), n=4, has slice cover 3, U1 = 3, prk = 2 (types (1,3) + (2,2); r536_two2.txt). Non-antichain random supports (m=3, 300) also give one prk < U1 case.
+
+Consequence for hardness of partition rank (d=4). The value on antichain supports behaves like "slices + sum of flattening ranks over a mixed split decomposition", so a reduction from vertex cover must use gadgets whose every sub-support has full flattening rank across all three 2|2 splits over F_q (e.g. supports where every pair-projection restricted to any residual is a permutation-free, full-rank pattern). Next step: prove prk >= slice cover for supports that are "pair-injective" (each cell determined by any two of its coordinates) and test it by SAT.

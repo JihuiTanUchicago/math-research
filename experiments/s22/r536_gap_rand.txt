@@ -1,0 +1,1 @@
+mode rand n=3 size 10: done 60 gaps 0 (2s)
