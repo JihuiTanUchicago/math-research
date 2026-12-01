@@ -4743,3 +4743,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qy (round 467) R080 anchor via disjoint blocks; next relative gadget (commutative guard table).
 
 ## 6qz (round 468) R081, R082: NP-hardness of quartic strength over C assembled. Next: audit pass (adversarial reread), paper note, F_q variant.
+
+## 6ra (round 469) self-audit R077-R082 clean (convention 1/2). Next: F_q / char-p variant? or paper note for R082; then item 2 (explicit lower bounds).

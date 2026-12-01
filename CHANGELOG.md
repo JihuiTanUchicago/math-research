@@ -955,3 +955,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 468 — 2026-12-01
 
 - New: R081 (commutative relative construction, Boolean blocks, local squares in U), R082 (NP-hardness of quartic strength S_{2,2} over C), both PENDING AUDIT. Forward direction computer-checked (experiments/s22/r468.py, with negative control).
+
+## Round 469 — 2026-12-01
+
+- Adversarial self-audit of R077-R082: no gap; factor-1/2 convention for lifts of products made explicit. No status change.

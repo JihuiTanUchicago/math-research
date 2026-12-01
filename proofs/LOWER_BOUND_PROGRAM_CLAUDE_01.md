@@ -172,3 +172,29 @@ contradicting R081; so \(\rho\ge2s+2k+1\) and \(\operatorname{str}\ge s+k+1\). T
 removing monomials of the criterion and solving for the remainder in \(yzD\), holds for every satisfying assignment of three
 formulas (\(s=5,7,9\) blocks): 7/7, 6/6, 5/5; negative control (one factor perturbed): 0/7. The reverse direction (steps
 1 to 5) and R077 to R080 are proofs on paper only.
+
+## Round 469: adversarial self-audit of R077 to R082
+
+Second reading pass by the same session (not independent). Each step re-derived; items checked for hidden
+exterior-only facts.
+
+| item | check | result |
+|---|---|---|
+| R077 | affine family \(I+\mathcal N\) of dimension \(\ge h(h+1)/2-d\); invertibility on all of \(I+k\mathcal N\) forces nilpotence (no root of \(\det(I+tN)\)); \(\operatorname{tr}(NM)\) nondegenerate on \(S_h\) needs char \(\ne2\) | correct |
+| R078 | diagonalization \(K=\sum\Phi_j^{\otimes2}\) (alg. closed); \(\partial_u\partial_v\Phi_j\) is a constant multiple of \(\langle u\cdot v,\Phi_j\rangle\); \(K^\sharp(\xi)\) depends only on \(\xi|_S\) | correct (identity also checked, r465) |
+| R079 (ii) | the \((2,2)\) part of \(\sum\psi_j^2\) is \(2\alpha_j\beta_j+\gamma_j^2\) and \(S^4\) bigraded \((2,2)\cong S^2X\otimes S^2Y\) in the polynomial ring; \(R:=\sum A_i\otimes B_i-2\sum\alpha_j\otimes\beta_j\in W\otimes S^2Y\) by definition; \(R^\sharp(u\cdot v)=c\sum\partial_u\gamma_j\,\partial_v\gamma_j\) | correct |
+| R079 (iii) | \(\xi((\mathrm{id}\otimes\lambda_i)R)=\lambda_i(R^\sharp\xi)=0\) for all \(\xi\), so \((\mathrm{id}\otimes\lambda_i)R=0\) | correct |
+| R079 (iv) | Witt embedding of a totally isotropic subspace into a hyperbolic one with orthogonal nondegenerate complement (any field, char \(\ne2\)); pure-\(X\) part equals \(\mu((\alpha\otimes\alpha)\Omega^{-1})\) basis-free | correct |
+| conventions | \(\mu(F\otimes G+G\otimes F)=2FG\): the lift of \(\sum F_iG_i\) is \(\tfrac12\sum(F_i\otimes G_i+G_i\otimes F_i)\); all ranks unchanged (char \(\ne2\)) | **fixed in wording**: read every "lift of a product" with the factor \(\tfrac12\) |
+| R080 | support argument; ranks add over disjoint blocks; products/squares of forms on distinct block pairs have disjoint monomial sets, so \(\mu\) is injective on \(S^2(B)\) | correct |
+| R081 step 1 | projection kills every generator of \(U'\) (each contains a local variable); \(\pi\circ\psi:H\to B\) is an isometry onto \((B,T_0^{-1})\); pulling back the hyperbolic basis \((P_i,R_i)\) is a change of decomposition preserving \(\sum F_iG_i\) | correct |
+| R081 step 2 | Lemma 2 needs every nonzero element of \(B\) of rank \(>2d=4s\); have \(2\ell>8s f(4s)\ge4s\); in \(k[V]/(\text{linear forms})\) (a domain) the annihilator argument is stronger; terms \((w x)(w'x)\) carry \(x^2\in U'\) | correct |
+| R081 step 4 | the four guard monomials contain no square and no criterion pattern; their only sources are \(yA_iv_i\), \(yB_iu_i\), \(zB_iu'_i\), \(zA_iv'_i\) | correct |
+| R081 step 5 | the \((2\text{ out},y,z)\) component of the projected ideal is \(yz(D+\langle\text{output squares}\rangle)\); \(C_0\), \(D\), \(u^{\rm out}v'^{\rm out}\) have no squares; sign: \(C_0-\sum uv'\in D\iff\sum uv'\in C_0+D\) | correct |
+| R082 | R079 applied with \(A\)-basis of \(U'\) (includes \(yZ,zZ\), so \(k=O(s\ell)=O(m^{5/2})\)); NO case uses R079 at \(\rho=2s+2k\) | correct |
+
+**Computational test of R080 uniqueness** on a tiny instance was not feasible: lifts live in \(S^2(S^2V)\) over \(\mathbb C\) and a finite-field
+search (e.g. \(\mathbb F_5\), 10-dimensional factor space) is beyond the time budget; and below the threshold \(2\ell>8sf(4s)\) uniqueness is
+not claimed anyway. Not done.
+
+**Outcome.** No gap found; one convention (factor \(\tfrac12\) in lifts of products) made explicit. Statuses unchanged (PENDING AUDIT).
