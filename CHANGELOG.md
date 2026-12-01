@@ -1351,3 +1351,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 566 (2026-12-01)
 - C565: 16 more instances (n = 4, graph instances), rounded GR = cover in all (41 total); three proof routes analysed, none completed.
+
+## Round 567 (2026-12-01)
+- R103 (PENDING AUDIT): geometric rank of the R100 graph tensors equals VC(G) (stratification); geometric rank NP-hard, 100/99 - eps NP-inapproximable, UG 4/3 - eps. C565 proved for these instances. Paper section added.

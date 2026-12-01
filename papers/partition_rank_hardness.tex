@@ -13,7 +13,7 @@ We collect complexity results for partition rank and strength of multilinear for
 (R094) The copy tensor $C_k(T)=\sum T_{abc}\,x_ay_bz_cw^1_c\cdots w^k_c$ satisfies $\prk(C_k(T))=\sr(T)$ over every field; with the NP-hardness of 3-tensor slice rank (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer, SODA 2021) this makes partition rank of $d$-tensors NP-hard for every $d\ge4$.
 (R095) Slice rank, hence partition rank for $d\ge4$, is NP-hard to approximate within $1+\varepsilon/(81B)$, via a gap version of the Bl\"aser et al.\ vertex cover gadget and a self-contained constant-sum antichain labelling; the Sawin--Tao covering lemma is used throughout.
 (R096, R097) Toward Karam's question: covering formulas for partition rank under lexicographic and projection-antichain hypotheses.
-(R098, R099) The strength (Schmidt rank) of a trilinear form is at least its slice rank over the algebraic closure, and slice strength $S_{d-1,1}$ of a $d$-form is at least its slice rank; the equality of Schmidt rank and slice rank for trilinear forms is stated by Adiprasito--Kazhdan--Ziegler (Remark 1.2 of arXiv:2102.03659), and we include a short torus-degeneration proof. Consequently cubic strength and slice strength are NP-hard to approximate within $1+\varepsilon/(81B)$. (R100) Via vertex cover on 3-coloured graphs, all these quantities are NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$; (R101) for order-$d$ tensors and $d$-forms the UG factor improves to $2(d-1)/d-\varepsilon$, and (R102) the NP factor to $1.36-\varepsilon$ for large $d$.
+(R098, R099) The strength (Schmidt rank) of a trilinear form is at least its slice rank over the algebraic closure, and slice strength $S_{d-1,1}$ of a $d$-form is at least its slice rank; the equality of Schmidt rank and slice rank for trilinear forms is stated by Adiprasito--Kazhdan--Ziegler (Remark 1.2 of arXiv:2102.03659), and we include a short torus-degeneration proof. Consequently cubic strength and slice strength are NP-hard to approximate within $1+\varepsilon/(81B)$. (R100) Via vertex cover on 3-coloured graphs, all these quantities are NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$; (R101) for order-$d$ tensors and $d$-forms the UG factor improves to $2(d-1)/d-\varepsilon$, and (R102) the NP factor to $1.36-\varepsilon$ for large $d$. (R103) The same graph tensors have geometric rank equal to the vertex cover number, so geometric rank is NP-hard to compute and to approximate within $100/99-\varepsilon$ (UG: $4/3-\varepsilon$).
 The full strength of quartic forms remains open; it reduces to a case of Question 6.1 of arXiv:2607.21015.
 \end{abstract}
 
@@ -99,6 +99,16 @@ Over every field, for every $\varepsilon>0$ there is $d_0(\varepsilon)$ such tha
 Vertex cover is NP-hard to approximate within $1.36-\varepsilon$ on graphs of maximum degree $D(\varepsilon)$ (Dinur--Safra; see arXiv:1502.03316, Corollary 15). Colour greedily with $D+1$ colours and apply the construction of R101; parts beyond the colours used receive private vertices.
 \end{proof}
 This supersedes the constant $\varepsilon/(81B)$ obtained from the SAT gadget; we keep that gadget since it gives a direct reduction from 3-SAT.
+
+
+\section{Geometric rank}
+The geometric rank $\mathrm{GR}(T)$ of a 3-tensor (Kopparty--Moshkovitz--Zuiddam) is the codimension of $\{(x,y):T(x,y,\cdot)=0\}$ over an algebraically closed field; $Q(T)\le\mathrm{GR}(T)\le\sr(T)$.
+\begin{theorem}[R103]
+For the tensors $T_G$ of R100 (a 3-coloured graph $G$, one cell per edge with a private index in the third colour class), $\mathrm{GR}(T_G)=\mathrm{VC}(G)$. Consequently computing geometric rank is NP-hard, NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$.
+\end{theorem}
+\begin{proof}
+The variety is cut out by $x_uy_v=0$ for edges $uv$ between $V_1,V_2$ and, for $w\in V_3$, by $f_w=\sum_{u\in V_1,\,uw\in E}x_u\,y_{p_{uw}}+\sum_{v\in V_2,\,vw\in E}x_{p_{vw}}\,y_v$. Stratify by $A=\{u\in V_1:x_u=0\}$ and $B=\{v\in V_2:y_v=0\}$, which must cover the edges between $V_1$ and $V_2$. On a stratum each $f_w$ is linear in private variables occurring in no other equation, with coefficients the nonzero $x_u$, $y_v$; it imposes one condition iff $w$ has a neighbour outside $A\cup B$. So the stratum has codimension $|A|+|B|+|\{w:N(w)\not\subseteq A\cup B\}|$, whose minimum over $(A,B)$ is $\mathrm{VC}(G)$.
+\end{proof}
 
 \section{Toward Karam's question: a covering formula with one split}
 Karam (arXiv:2311.03344, Question 5.2) asks for support conditions under which partition-type ranks equal covering numbers; for slice rank, antichain support suffices (Sawin--Tao). For partition rank of 4-tensors antichain support does not suffice: $\sum_{a,b}x_ay_bz_{n-1-a}w_{n-1-b}$ has antichain support, slice covering number $n$ and partition rank $1$.
