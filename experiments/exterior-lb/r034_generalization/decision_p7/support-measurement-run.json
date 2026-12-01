@@ -1,0 +1,21 @@
+{
+  "run_id": 46680280469,
+  "commit": "b70808eb5091205bc187671661a8d872921aaa38",
+  "event": "push",
+  "status_at_observation": "in_progress",
+  "jobs": [
+    {
+      "id": 142759385190,
+      "name": "solve (14, 1800)",
+      "active_step": "Solve unchanged unrestricted leaf",
+      "checkpoint_and_controls": "success"
+    },
+    {
+      "id": 142759385532,
+      "name": "solve (10, 3600)",
+      "active_step": "Solve unchanged unrestricted leaf",
+      "checkpoint_and_controls": "success"
+    }
+  ],
+  "instruction": "Collect leaf.log from both completed jobs before any retry. An unverified UNSAT result needs a proof before closing a leaf."
+}

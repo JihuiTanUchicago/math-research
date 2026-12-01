@@ -127,3 +127,5 @@ skipped there. The new clause is not enabled on the harmonic control.
 The final two solver commands have unrestricted support. Ranks 8 through
 14 retain the existing disjoint frontier partition. The finite certificate
 and the full decision have separate scopes. No external audit is claimed.
+
+The local attempts were interrupted before printing solver status. The two durable jobs passed the certificate and literal LB39 equality checks and entered unrestricted solving in [run 46680280469](https://github.com/JihuiTanUchicago/math-research/actions/runs/46680280469). The machine-readable run pointer is support-measurement-run.json. For the literal comparison use `python check_lb39_span.py span-control2.log`.
