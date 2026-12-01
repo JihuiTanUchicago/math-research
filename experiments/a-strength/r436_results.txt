@@ -1,0 +1,4 @@
+calibration R040 (gamma=1): joint validity True rows 5
+p 11 lambda 3 k=2, P_i up to 4 hill climbing 540s | best rows 5 | P'=z2w8 P=y4w8+y10w8 ; P'=y2w2 P=y2w8+z4w2 | steps histogram {1: 1, 2: 102, 3: 3321, 4: 122922, 5: 26604}
+calibration R040 (gamma=1): joint validity True rows 4
+p 11 lambda 2 k=2, P_i up to 4 hill climbing 540s | best rows 6 | P'=y6z9 P=y6z3+z9w9 ; P'=y10w3 P=z8w3+z9w3 | steps histogram {2: 144, 3: 3350, 4: 98222, 5: 45804, 6: 3230}

@@ -2616,3 +2616,20 @@ the three-rows conjecture is about \(k\ge2\) products (rows are covered by the *
 the products' spans, so cross-product cancellations matter), the next rounds test
 \(k=2\) directly: two products with monomial \(P'_i\) and larger \(P_i\), searching for 7 rows
 (a counterexample) or evidence for 6.
+
+## 83. Two products: search (round 429)
+
+`r436.py`: two orbit products with monomial \(P'_i\) and \(|P_i|\le4\), joint validity
+\(\sum_i\operatorname{Tr}(P_iP'_i)=0\); a row counts if \(T_a\) lies in the **sum** of the four spans. Calibrated
+on R040 (\(\lambda=3\), \(\gamma=1\), \(p=11\)): valid, 5 rows. Hill climbing, 540 s each, \(p=11\):
+
+| \(\lambda\) | best rows (2 products) | per-product bound | |
+|---|---|---|---|
+| 3 | **5** | 2 (R063) | 5 = R040; \(2+2<5\): cross-product cancellation adds one row |
+| 2 | **6** | 3 (R062) | \(=3k\) |
+
+No configuration with 7 rows (which would refute the three-rows conjecture) was
+found. For \(\lambda=3\) the search never exceeded the five-row gadget, which suggests that
+5 is the maximum for two products at \(\lambda=3\), i.e. that R051's density \(2/5\) (before
+corrections) is locally optimal for pairs; the tilings of R044 (\(23/68<2/5\)) get their
+gain from hubs shared by many spokes, not from better pairs.

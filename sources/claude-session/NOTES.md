@@ -4663,3 +4663,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pk (round 427) mixed equations: beta_t chained with beta_{t-c} iff y0-c in L_Y; r435 targeted coupling cases max 1 row.
 
 ## 6pl (round 428) finite support if some c uncoupled. Pivot: test k=2 (sum of spans) for 7 rows.
+
+## 6pm (round 429) r436 k=2: l3 max 5 (=R040), l2 max 6. Cross-product cancellation gives +1 over 2+2.

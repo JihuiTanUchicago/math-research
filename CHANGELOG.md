@@ -778,3 +778,6 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ### R034 direct decision checkpoint: incidence graph normalization
 
 The full coordinate group has order 336 at lambda three, giving 804,460 formal parity-word orbits. A replayable coordinate map sends every 01 prefix to 00, skipping seven duplicate leaves across the seven ranks. The harmonic template returned SAT and independent multiplication recovered the target at pure rank 14. The unrestricted prefix 0 timed out at ranks 12, 13 and 14. The frontier audit verifies 28 pending leaves and zero unrestricted UNSAT records awaiting certification. The nonharmonic strength remains in {7,8}. See [proof, reproduction and scope](experiments/exterior-lb/r034_generalization/decision_p7/INCIDENCE_NORMALIZATION.md).
+## Round 429 — 2026-12-01
+
+- k = 2 search (r436.py, calibrated on R040): lambda = 3 best 5 rows (the five-row gadget), lambda = 2 best 6 (= 3k); no counterexample to the three-rows conjecture.
