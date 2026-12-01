@@ -1,0 +1,5 @@
+graph n=3 |T|=2 cover=2 GR~1.89
+graph n=4 |T|=4 cover=2 GR~2.18
+graph n=4 |T|=3 cover=2 GR~1.92
+graph n=4 |T|=4 cover=2 GR~2.15
+max |GR - cover| = 0.18000000000000016

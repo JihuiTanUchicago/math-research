@@ -1348,3 +1348,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 ## Round 565 (2026-12-01)
 - Literature on strength vs partition rank constants recorded (no bound better than multidegree bound 6 for d = 4 found); direction not pursued. Next: geometric rank on antichain supports.
 - Round 565b: new conjecture C565 (GR = slice cover on antichain supports), point-count evidence r565_gr.py (25 instances).
+
+## Round 566 (2026-12-01)
+- C565: 16 more instances (n = 4, graph instances), rounded GR = cover in all (41 total); three proof routes analysed, none completed.

@@ -226,4 +226,4 @@ For a set-multilinear quartic whose support has an injective antichain 3-project
 
 ## C565: geometric rank on antichain supports (round 565)
 
-Is GR(T) = slice covering number for 3-tensors with antichain support? Evidence: 25 point-count estimates (n = 3). Would transfer R100-R102 hardness/inapproximability to geometric rank.
+Is GR(T) = slice covering number for 3-tensors with antichain support? Evidence: 41 point-count estimates (n = 3, 4, R100 graph instances). Would transfer R100-R102 hardness/inapproximability to geometric rank.
