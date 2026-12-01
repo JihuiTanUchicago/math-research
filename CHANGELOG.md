@@ -959,3 +959,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 469 — 2026-12-01
 
 - Adversarial self-audit of R077-R082: no gap; factor-1/2 convention for lifts of products made explicit. No status change.
+
+## Round 470 — 2026-12-01
+
+- New manuscript papers/quartic_strength_hardness.tex (3 pages, compiled without errors): NP-hardness of quartic strength over C (R077-R082). No registry change.

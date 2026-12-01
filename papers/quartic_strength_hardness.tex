@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\str}{\operatorname{str}}\newcommand{\rk}{\operatorname{rank}}\newcommand{\C}{\mathbb C}
+\title{Computing the strength of quartic forms is NP-hard}
+\author{Draft from the math-research archive (status: pending audit)}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The strength (Schmidt rank) of a quartic form $f$ is the least $t$ with $f=\sum_{i\le t}g_ih_i$, $g_i,h_i$ quadratic. We show that
+deciding $\str_{\C}(f)\le t$ is NP-hard for quartics with coefficients in $\{0,\pm1\}$, and the constructed instances have strength
+$t$ or $t+1$. The proof transfers a reduction for exterior quartics over $\mathbb F_2$ to the commutative setting; the main new
+ingredients are a symmetric high-rank forcing theorem, based on a bound for linear spaces of nilpotent symmetric matrices and
+Witt's extension theorem, and an anchor built from disjoint blocks.
+\end{abstract}
+
+\section{Introduction}
+Strength was introduced by Schmidt and reappears in additive combinatorics and commutative algebra. Brand, Kaski and Wang
+(arXiv:2607.02241) connected partition-type ranks to multiplicative complexity and proved NP-hardness of the slice strength
+$S_{d-1,1}$ ($d\ge3$) and the two-slice strength $S_{d-2,1,1}$ ($d\ge4$) in characteristic zero. Their methods do not cover $S_{2,2}$,
+the strength of quartics. We prove:
+
+\begin{theorem}\label{thm:main}
+Given a quartic form $f\in\mathbb Z[x_1,\dots,x_n]$ with coefficients in $\{0,\pm1\}$ (as a list of monomials) and $t$, deciding
+$\str_{\C}(f)\le t$ is NP-hard. For a 3-CNF with $m$ clauses the reduction outputs $f$ with $\str(f)=t$ if the formula is
+satisfiable and $\str(f)=t+1$ otherwise, with $n$ and $t$ polynomial in $m$.
+\end{theorem}
+Membership of the problem in NP (over $\C$) is not addressed. Throughout, $k$ is algebraically closed of characteristic $\ne2$
+(for the reduction, $k=\C$).
+
+\section{Lifts}
+Let $S^2V$ be the quadratic forms and $\mu:S^2(S^2V)\to S^4V$ multiplication. The product $gh$ has the lift $\tfrac12(g\otimes h+h\otimes g)$ of
+rank $\le2$; a symmetric tensor of rank $\rho$ is a sum of $\rho$ squares $\Phi_j\otimes\Phi_j$, and $a^2+b^2=(a+ib)(a-ib)$. Hence
+\[\str(f)=\lceil\rho(f)/2\rceil,\qquad \rho(f)=\min\{\rk T:\mu(T)=f\}.\]
+For $U\subseteq S^2X$ spanned by $A_1,\dots,A_k$ put $\rho_U(g)=\min_{H_i}\rho(g+\sum A_iH_i)$. Duals: $\langle\xi,A\rangle=\operatorname{tr}(\xi A)$, $\xi\in S^2V^*$; for
+$K\in S^2(S^2V)$, $K^\sharp:S^2V^*\to S^2V$ and the support of $K$ is $\operatorname{im}K^\sharp$. Let $f(d)=\max\{h:h(h+1)\le4d\}\le2\sqrt d$.
+
+\begin{lemma}[dual representatives]\label{lem:dual}
+If $W\subseteq S^2V$, $\dim W=d$, every functional on $W$ is the restriction of some $\xi\in S^2V^*$ of rank $\le f(d)$.
+\end{lemma}
+\begin{proof}
+Let $\xi$ be an extension of minimum rank $h$, $\xi=L^{\mathsf T}L$ with $L$ of rank $h$. The forms $L^{\mathsf T}ML$, $M\in S_h$, with the prescribed
+restriction form an affine space $I+\mathcal N$, $\dim\mathcal N\ge h(h+1)/2-d$, and $\rk L^{\mathsf T}ML=\rk M$. By minimality $I+tN$ is invertible for
+all $t\in k$, $N\in\mathcal N$; so $\det(I+tN)$ has no root and $N$ is nilpotent. Then $\operatorname{tr}(N^2)=0$ on $\mathcal N$, which by polarization is
+totally isotropic for the nondegenerate form $\operatorname{tr}(NM)$ on $S_h$; so $\dim\mathcal N\le h(h+1)/4$.
+\end{proof}
+
+\begin{lemma}[kernel bound]\label{lem:ker}
+If $K\in\ker\mu$ has rank $a$, every element of its support has rank $\le2a\,f(a)$.
+\end{lemma}
+\begin{proof}
+Write $K=\sum_{j\le a}\Phi_j\otimes\Phi_j$, so $\sum\Phi_j^2=0$ and $\sum_j(\partial_u\partial_v\Phi_j)\Phi_j=-\sum_j\partial_u\Phi_j\,\partial_v\Phi_j$. The left side is a
+multiple of $K^\sharp(u\cdot v)$, the right side has rank $\le2a$. Every functional on the support is induced (Lemma~\ref{lem:dual}) by
+$\sum_{i\le f(a)}u_i\cdot u_i$.
+\end{proof}
+
+\section{High-rank forcing}
+\begin{theorem}\label{thm:force}
+Let $X,Y$ be disjoint sets of variables, $Q_X\in S^4X$, $A_1,\dots,A_k\in S^2X$ independent, $B_1,\dots,B_k\in S^2Y$ independent, and suppose
+every nonzero element of $\operatorname{span}(B_i)$ has rank $>\Theta(\rho)=2\rho(f(\rho)+f(k+\rho))$. For $\widehat Q=Q_X+\sum A_iB_i$:
+$\rho(\widehat Q)\le\rho\iff\rho_U(Q_X)\le\rho-2k$.
+\end{theorem}
+\begin{proof}
+($\Leftarrow$) $\widehat Q=\mu(T_0)+\sum A_i(B_i-H_i)$. ($\Rightarrow$) Let $T=\sum_{j\le\rho}\psi_j\otimes\psi_j$ with $\psi_j=\alpha_j+\gamma_j+\beta_j\in S^2X\oplus(X\otimes Y)\oplus S^2Y$;
+write $T=(\psi\otimes\psi)(\Omega^{-1})$ for the standard form $\Omega$ on $H=k^\rho$. The pure-$Y$ part gives $K=\sum\beta_j^{\otimes2}\in\ker\mu$, whose support
+$D$ has ranks $\le2\rho f(\rho)$. The $(2,2)$ part gives $\sum A_i\otimes B_i=2\sum\alpha_j\otimes\beta_j+R$, with $R$ the $(2,2)$ part of $\sum\gamma_j^2$, so
+$R\in W\otimes S^2Y$ for $W=\operatorname{span}(A_i)+\operatorname{span}(\alpha_j)$. Now $R^\sharp(u\cdot v)$ is a multiple of $\sum\partial_u\gamma_j\,\partial_v\gamma_j$ (rank $\le2\rho$), and
+by Lemma~\ref{lem:dual} every $\xi$ acts on $W$ as a sum of $f(k+\rho)$ squares; so $M=\operatorname{im}R^\sharp$ has ranks $\le2\rho f(k+\rho)$. Choose
+$\lambda_i$ vanishing on $D+M$ with $\lambda_i(B_l)=\delta_{il}$. Applying $\mathrm{id}\otimes\lambda_i$ gives $A_i=\alpha(h_i)$, $h_i=2\sum_j\lambda_i(\beta_j)e_j$, and
+$\Omega(h_i,h_l)=4(\lambda_i\otimes\lambda_l)(K)=0$. The $h_i$ span a totally isotropic $k$-space; by Witt's theorem $H=\langle h_i,h'_i\rangle\perp H_0$ with
+$\Omega(h_i,h'_l)=\delta_{il}$, $\Omega(h'_i,h'_l)=0$. The pure-$X$ part reads $Q_X=2\sum_iA_i\alpha(h'_i)+\mu((\alpha\otimes\alpha)\Omega_0^{-1})$, of rank $\le\rho-2k$.
+\end{proof}
+Explicit probes: $B_i=\sum_{j<\ell}u_jv_{j+i-1}$ in fresh variables have every nonzero combination of rank $2\ell$ (the cross block of a
+combination has rows the coefficient vectors of $z^jg(z)$ for a nonzero polynomial $g$).
+
+\section{Anchor}
+\begin{proposition}\label{prop:anchor}
+Take $2s$ disjoint blocks of $2\ell$ variables, $P_i=\sum_{j\le\ell}u_{ij}u'_{ij}$, $R_i=\sum_jv_{ij}v'_{ij}$ on their own blocks, $B=\operatorname{span}(P_i,R_i)$,
+$Q_Z=\sum_{i\le s}P_iR_i$, $T_0=\tfrac12\sum_i(P_i\otimes R_i+R_i\otimes P_i)$. If $2\ell>8sf(4s)$ then $\rho(Q_Z)=2s$ and $T_0$ is the unique lift of rank $\le2s$.
+\end{proposition}
+\begin{proof}
+Nonzero elements of $B$ have rank $\ge2\ell$. For a lift $T$ of rank $\le2s$ with support $S_T$, $K=T-T_0\in\ker\mu$ has rank $\le4s$; for $\xi$ vanishing on
+$S_T$, $(\xi\otimes\mathrm{id})K\in\operatorname{supp}K\cap B$ has rank $<2\ell$, hence is $0$, so $\xi$ vanishes on $B$. Thus $S_T=B$. Multiplication is injective
+on $S^2(B)$ because products of forms on distinct pairs of blocks have disjoint monomial supports; so $T=T_0$.
+\end{proof}
+
+\section{The relative construction}
+Let $\varphi$ be a 3-CNF with $m$ clauses and $N$ variables. For each clause with literal-false indicators $\alpha,\beta,\gamma$ (affine in the
+variables) use the matrices $\begin{pmatrix}1&\alpha\\\beta&w\end{pmatrix}$, $\begin{pmatrix}1&w\\\gamma&0\end{pmatrix}$, and for each variable $x$ the matrix
+$\begin{pmatrix}1&x\\x&x\end{pmatrix}$. All have rank $\le1$ iff $x\in\{0,1\}$ for all variables, $w=\alpha\beta$ and $w\gamma=0$, i.e. iff $\varphi$ is satisfied.
+This gives $s=2m+N$ matrices with entries in an affine space $C_0+D$ (parameters: the variables and the $w$'s).
+
+Block $i$ has outputs $a_i,b_i,c_i,d_i$ (entry $(r,c)$ of the matrix is the coefficient of $\{a_i,b_i\}_r\{c_i,d_i\}_c$), guards
+$p_i,q_i,p'_i,q'_i,r_i,s_i,r'_i,s'_i$; shared $y,z$; anchor variables $Z$ as in Proposition~\ref{prop:anchor}. Let $A_i=p_iq_i+p'_iq'_i$, $B_i=r_is_i+r'_is'_i$,
+\[U'=D+\langle p_ia_i,p_ib_i,r_ic_i,r_id_i,yr'_i,zp'_i\rangle+yZ+zZ+\langle v^2:v\text{ local}\rangle,\qquad Q_*=\sum_i(P_i+A_i)(R_i+B_i)+yz\,C_0.\]
+Every member of $U'\cdot S^2$ is a combination of quartic monomials containing a $y$- or $z$-anchor pair, the square of a local variable,
+two output variables, or one of the monomial generators.
+
+\begin{theorem}\label{thm:rel}
+$\rho_{U'}(Q_*)\le2s$ if $\varphi$ is satisfiable and $\rho_{U'}(Q_*)\ge2s+1$ otherwise (for $2\ell>8sf(4s)$).
+\end{theorem}
+\begin{proof}
+Satisfiable: write the $i$-th matrix as $v_iu_i^{\mathsf T}$ with $u_i\in\langle c_i,d_i\rangle$, $v_i\in\langle a_i,b_i\rangle$, and take $F_i=P_i+A_i+yu_i$, $G_i=R_i+B_i+zv_i$; every term of
+$Q_*-\sum F_iG_i$ contains a monomial generator, except $yz(C_0-\sum u_iv_i)\in yzD$.
+Conversely let $Q_*\equiv\sum_{i\le s}F_iG_i$ modulo $U'S^2$. (1) Setting non-anchor variables to $0$ kills $U'$ and gives a decomposition of $Q_Z$; by
+Proposition~\ref{prop:anchor}, after an isometry of the decomposition space the pure anchor parts are $P_i,R_i$. (2) The (3 anchor, 1 local)
+component involves no monomial of the ideal, so $\sum_i(P_iw'_{i,x}+R_iw_{i,x})=0$ for each local $x\ne y,z$; since every nonzero element of $B$ has
+rank $>4s$, the linear syzygy lemma (in the domain $k[Z]$ modulo linear forms) gives $w=w'=0$. (3) The (2 anchor, 2 local) part of the
+ideal is $(U'_0)\otimes S^2Z$, so modulo $U'$, $F_i=P_i+A_i+yu_i+zu'_i+\alpha_iyz$, $G_i=R_i+B_i+yv_i+zv'_i+\beta_iyz$. (4) In the anchor-free
+component, for an output $x$ the monomials $yp'_iq'_ix$, $yr_is_ix$, $zr'_is'_ix$, $zp_iq_ix$ occur only with coefficients $v_i(x),u_i(x),u'_i(x),v'_i(x)$;
+the first and third never lie in the ideal, the second and fourth only for $x\in\{c_i,d_i\}$, resp. $\{a_i,b_i\}$. (5) Setting guards and
+anchors to $0$, the $(2\text{ outputs},y,z)$ component gives $C_0-\sum u_i^{\rm out}v_i'^{\rm out}\in D+\langle\text{output squares}\rangle$; the left side has no squares,
+so every block matrix $v_i'^{\rm out}u_i^{\rm out\,\mathsf T}$ has rank $\le1$ and $\varphi$ is satisfied.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+Let $A_1,\dots,A_k$ be a basis of $U'$ ($k=O(s\ell)$) and apply Theorem~\ref{thm:force} to $Q_X=Q_*$ with explicit probes of rank above
+$\Theta(2s+2k)=O(k^{3/2})$. If $\varphi$ is satisfiable, $\rho(\widehat Q)\le2s+2k$ and $\str(\widehat Q)\le s+k$. Otherwise $\rho(\widehat Q)\le2s+2k$ would give
+$\rho_{U'}(Q_*)\le2s$, so $\rho\ge2s+2k+1$ and $\str\ge s+k+1$; the explicit expression has $s+k+1$ products. With $\ell=\Theta(s^{3/2})$ all sizes
+are polynomial in $m$ and the coefficients lie in $\{0,\pm1\}$. \qed
+
+\begin{remark}
+Over $\mathbb F_2$ and in the exterior algebra the same scheme with alternating lifts gives a linear-parameter reduction (archive
+result R007). The step that needs an algebraically closed field here is Lemma~\ref{lem:dual} (nilpotence) and the diagonalization of
+symmetric tensors; finite fields of odd characteristic are left open.
+\end{remark}
+
+\paragraph{Status.} Archive registry R077--R082, pending independent audit. The forward direction of Theorem~\ref{thm:rel} was
+checked by computer on three formulas (all satisfying assignments, with a negative control); the remaining steps are proofs on
+paper, re-read once by the same author.
+\end{document}

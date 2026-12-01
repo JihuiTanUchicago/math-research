@@ -377,3 +377,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R081 (round 468): R080, R007 (gadget) -> R081. R082: R079, R081 -> R082 (NP-hardness of quartic strength over C).
 
 - Round 469: audit only.
+
+- Round 470: manuscript only.
