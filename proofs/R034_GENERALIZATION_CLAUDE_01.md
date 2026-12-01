@@ -2653,3 +2653,26 @@ products of the \(x\)-fixing shift cover at most \(3k-1\) rows. (For \(k=1\) wit
 \(P'\) this is R063.) If true, a single hub-and-spoke system is optimal among single
 systems, and the leading constant of any construction of this type is at least
 \(1/3\); the tilings' \(23/68\) would then be within \(3\%\) of the floor.
+
+## 85. The refined conjecture fails at special primes (round 431)
+
+`r437.py` (540 s): \(p=11\), \(\lambda=3\), \(k=4\): best **11** \(=3k-1\); \(p=11\), \(\lambda=2\), \(k=3\): best **9** \(=3k\).
+Two products (260 s): \(p=11\), \(\lambda=4\): 5; \(p=17\), \(\lambda=4\): 5; but **\(p=13\): 6 rows for \(\lambda=3\), 5 and 8**.
+
+Independent check (`r438.py`: dense elimination over explicit orbit sums, no shared
+code) confirms validity and the six rows:
+
+| \(p,\lambda\) | product 1 (\(P'\mid P\)) | product 2 | rows |
+|---|---|---|---|
+| 13, 3 | \(y_{10}w_4\mid y_{10}z_0+y_{10}z_3\) | \(z_{12}w_7\mid y_6w_7+z_{12}w_8\) | 0,1,2,3,6,8 |
+| 13, 5 | \(y_9z_{12}\mid y_8z_{12}+y_9z_{12}+y_9w_8\) | \(y_2w_9\mid z_7w_9+z_{10}w_9\) | 0,2,3,4,7,12 |
+| 13, 8 | \(y_5z_3\mid z_3w_1+z_3w_2\) | \(y_4w_1\mid y_4z_3+y_{11}w_1\) | 4,5,7,8,11,12 |
+
+At \(p=13\): \(3^2+3+1=13\), \(5^2+1=26\), \(8^2+1=65\) are divisible by 13. So \(\lambda\) satisfying a
+low-degree relation (\(\lambda^2+\lambda+1\equiv0\), \(\lambda^2\equiv-1\)) behaves like a harmonic value for
+pairs of products. **Correction to section 84:** the refined conjecture must exclude,
+for fixed \(\lambda\), finitely many primes (those dividing such small polynomials in \(\lambda\));
+for \(\lambda=3\) at least \(p=13\). Plausible form: for fixed non-harmonic \(\lambda\) and all
+sufficiently large \(p\), \(k\) products cover at most \(3k-1\) rows. Effect on records: at
+\(p=13\), \(\lambda=3\), pairs covering 6 rows exist, so the \(\lambda=3\) entry 76 at \(p=13\) may be
+improvable.

@@ -4667,3 +4667,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pm (round 429) r436 k=2: l3 max 5 (=R040), l2 max 6. Cross-product cancellation gives +1 over 2+2.
 
 ## 6pn (round 430) r437: k=2 lambda3 still 5 with binomial P'; k=3 lambda3 8. Pattern 3k-1 = hub-and-spokes. Refined conjecture.
+
+## 6po (round 431) k=4 l3 p11: 11; k=3 l2: 9. p=13 pairs give 6 rows for lambda 3,5,8 (lambda^2+lambda+1, lambda^2+1 = 0 mod 13). F023. Record p=13 lambda3 (76) may improve.

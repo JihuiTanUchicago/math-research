@@ -1,0 +1,16 @@
+calibration R040 (gamma=1): joint validity True rows 5
+p 11 lambda 3 k= 4 |P'_i| <= 1 P_i up to 4 hill climbing 540s | best rows 11 | P'=z7w8 P=y1w8 ; P'=y0w6 P=y0w10+y3w6 ; P'=z5w8 P=y9z5+z1w8+z5w8 ; P'=y2z4 P=y2w10+y4z4+z4w5 | steps histogram {3: 5, 4: 190, 5: 1717, 6: 7429, 7: 18914, 8: 31360, 9: 10547, 10: 854, 11: 34}
+calibration R040 (gamma=1): joint validity True rows 4
+p 11 lambda 2 k= 3 |P'_i| <= 1 P_i up to 4 hill climbing 540s | best rows 9 | P'=y0z4 P=y0w2+y9z4 ; P'=y4w6 P=y5w6+y8w6 ; P'=z9w2 P=y1w2+y8w2 | steps histogram {2: 3, 3: 161, 4: 2070, 5: 12076, 6: 54512, 7: 29316, 8: 3834, 9: 78}
+p 11 lambda 4 k= 2 |P'_i| <= 1 P_i up to 4 hill climbing 260s | best rows 5 | P'=y1z2 P=y1z1 ; P'=y0w4 P=y2w4+y8w4 | steps histogram {2: 71, 3: 2297, 4: 64165, 5: 15467}
+p 13 lambda 5 k= 2 |P'_i| <= 1 P_i up to 4 hill climbing 260s | best rows 6 | P'=y9z12 P=y8z12+y9z12+y9w8 ; P'=y2w9 P=z7w9+z10w9 | steps histogram {2: 35, 3: 1122, 4: 50166, 5: 8142, 6: 35}
+p 13 lambda 8 k= 2 |P'_i| <= 1 P_i up to 4 hill climbing 260s | best rows 6 | P'=y5z3 P=z3w1+z3w2 ; P'=y4w1 P=y4z3+y11w1 | steps histogram {2: 31, 3: 869, 4: 31589, 5: 5153, 6: 8}
+p 17 lambda 4 k= 2 |P'_i| <= 1 P_i up to 4 hill climbing 260s | best rows 5 | P'=z14w10 P=z16w10 ; P'=y10z8 P=y0z8+y10z7 | steps histogram {2: 5, 3: 357, 4: 20454, 5: 1834}
+p 13 lambda 3 k= 2 |P'_i| <= 1 P_i up to 4 hill climbing 260s | best rows 6 | P'=y10w4 P=y10z0+y10z3 ; P'=z12w7 P=y6w7+z12w8 | steps histogram {2: 22, 3: 829, 4: 31360, 5: 5562, 6: 27}
+r438 independent checks:
+joint validity (Tr sum empty): True
+rows [0, 2, 3, 4, 7, 12]
+joint validity (Tr sum empty): True
+rows [0, 1, 2, 3, 6, 8]
+joint validity (Tr sum empty): True
+rows [4, 5, 7, 8, 11, 12]
