@@ -1310,3 +1310,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 553 (2026-12-01)
 - Paper: R099 section and rewritten abstract listing R094-R099 with attributions (5 pages). R099 consequence chain audited. Factor-2 lemma str(f_T) >= prk(T)/2 on R097-type supports (not registered; no hardness transfer).
+
+## Round 554 (2026-12-01)
+- Factor-2 closing attempts recorded (adaptive group, torus degeneration of decompositions: obstruction via non-closed strength loci). 8 more F2 instances for Question 6.1 (n = 3, prk 3): str = prk. No new theorem.
