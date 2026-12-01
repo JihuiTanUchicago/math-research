@@ -115,3 +115,17 @@ needs, for each cover vertex \(c\), the remaining part of the monomials assigned
 (e.g. \(f=W\sum_{uv\in E}X_uX_v\)) the support is not an antichain and indeed \(S_{2,1}(f)=1\); with private variables per edge the remaining quadrics do not
 factor. Commutative tensor encodings \(f=\sum A_{ijk}x_iy_jz_k\) only give \(\mathrm{rank}(A)/6\le\mathrm{rk}_{Ch}(f)\le\mathrm{rank}(A)\) (the trilinear part of \(\prod_j(a_j+b_j+c_j)\) has up to
 6 rank-one terms), not equality. Status: open; recorded in OPEN_PROBLEMS (round 524 entry).
+
+## Round 527: Chow rank versus tensor rank for set-multilinear cubics (data)
+
+Idea (a): if the commutative Chow rank of \(f_A=\sum A_{ijk}x_iy_jz_k\) equals the tensor rank of \(A\) for the tensors in a hardness family (Håstad, tensor
+rank NP-hard over finite fields), Chow rank of cubics would be NP-hard over finite fields. Exact SAT over \(\mathbb F_2\) (`r527_chow.py`, `r527_exh2.py`):
+**all 255 nonzero \(2\times2\times2\) tensors** have Chow rank = tensor rank (ranks 1: 27, 2: 162, 3: 66; including the W-tensor of rank 3); 10 random
+instances agree as well (`r527_chow_n2.txt`). For \(3\times3\times3\) the exact computation did not finish within 9.5 minutes (Chow side in 9 variables).
+
+A proof attempt would have to show that products \(\ell_1\ell_2\ell_3\), whose trilinear parts contain up to 6 rank-one terms, cannot be cheaper than rank-one
+tensors after the non-trilinear parts cancel. Over \(\mathbb C\) such inequalities are known to fail in general for symmetric rank versus rank
+(Shitov), so equality must use the set-multilinear structure. Status: evidence in the smallest case only.
+
+Idea (b) (hitting-set monomials of degree 3 whose per-vertex parts factor): a vertex \(c\) covering edge \(uv\) must contribute a product of two linear forms
+containing the edge's other variables; a rectangle structure forces twins of both endpoints into the monomial, i.e. degree \(\ge4\). Not viable for \(d=3\).

@@ -491,3 +491,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 525: analysis.
 
 - Round 526: paper/status only.
+
+- Round 527: computation.

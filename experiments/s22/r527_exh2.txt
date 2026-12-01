@@ -1,0 +1,1 @@
+all 255 nonzero 2x2x2 tensors over F2: (tensor rank, Chow rank) counts {(1, 1): 27, (2, 2): 162, (3, 3): 66} 12s
