@@ -485,3 +485,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 522: paper only.
 
 - R093 <- R092 substitution lemma.
+
+- Round 524: R093 extension.

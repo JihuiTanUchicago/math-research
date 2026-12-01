@@ -199,3 +199,5 @@ Update (round 381): LB34 minus one is proved for all primes (R050). Open: LB34 m
 - Round 480: FPT for S_{2,2} over F_q open (F029).
 
 - (round 517) Direct-sum additivity does not amplify the t vs t+1 gap of R007/R082 (ratio unchanged); full-strength hardness needs restriction robustness (R085), not additivity. See proofs/ADDITIVITY_VALUE_CLAUDE.md.
+
+- (round 524) k-slice strength S_{d-k,1^k} over any field for k+1 <= d <= 2k-1 (incl. d = k+1, products of d linear forms = Chow-rank type): complexity open; the hitting-set copy method needs d >= 2k.

@@ -4853,3 +4853,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6tb (round 522) R092 note written. Next: choose a direction (candidates in STATUS); maybe partition rank / strength-type invariants with linear factors over F_q (S_{d-k,1,...,1}) generalizing R092, or return to G1 with a new idea.
 
 ## 6tc (round 523) R093. Next: d = 2k case (k >= 3)? and padding details self-audit; then decide next direction (maybe partition-rank-type with two nonlinear factors: no substitution).
+
+## 6td (round 524) R093 now d >= 2k (k>=2). Next: Chow rank (d=3, products of 3 linear forms) hardness over fields? known? search literature; otherwise pick next direction.

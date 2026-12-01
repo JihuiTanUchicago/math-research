@@ -84,3 +84,21 @@ values are preserved as above. (For \(k=1\) this is R092's slice strength; for \
 
 **Checks** (`experiments/s22/r523_kslice.py`, `r523_kslice.txt`): antichain property on 300 random instances (\(k\le3\), \(r\le3\)); exact \(S_{3,1,1}\) over \(\mathbb F_2\)
 (\(k=2\), \(d=5\)) equals the vertex cover number on 3 small graphs (values 1, 2, 1).
+
+## Round 524: padding made explicit; d = 2k closed by a mirror construction
+
+**Padding (d > kr + 1).** With \(B=kn\), \(p=d-kr\) and sets listed lexicographically, monomial \(i\) is \(\{c_t(j)\}\cup\{B+p(m-1-i)+j:j<p\}\) (its own block of \(p\) fresh
+indices; blocks of larger \(i\) lie lower). If \(M_i\le M_j\): the top \(p\) coordinates are the fresh blocks, so block \(i\) is not above block \(j\), i.e. \(j\le i\); the
+remaining coordinates give \(S_i\le S_j\) componentwise, so \(i\le j\). Hitting values as before (a fresh index hits one monomial and can be replaced).
+
+**Mirror construction, d = 2k (k >= 2).** From vertex cover: copy \(t\) of vertex \(j\) is \(tn+j\) for even \(t\), \(tn+(n-1-j)\) for odd \(t\); edge \(e\) gives
+\(M_e=\bigcup_{t<k}c_t(e)\), degree \(2k\), no extra variable. Antichain: blocks occupy disjoint index ranges, so sorted sequences are block by block; block 0
+gives \(u\le u'\), \(v\le v'\), block 1 gives \(n-1-v\le n-1-v'\), \(n-1-u\le n-1-u'\); hence equality. Values: \(\mathrm{hs}(\mathrm{supp})=\mathrm{vc}\) (copies map back),
+\(\mathrm{hs}_k\le\mathrm{vc}\) (the \(k\) copies of each cover vertex). This generalizes the BKW twin construction (\(k=2\)).
+
+**R093 extended:** NP-hard over every field for \(k=1,d\ge3\) and for \(k\ge2,d\ge2k\). The range \(k+1\le d\le2k-1\) (e.g. \(d=k+1\): products of \(d\) linear
+forms, the Chow-rank type invariant) stays open; the hitting-set/copy method cannot reach it, since a \(k\)-set of copies of one vertex
+together with the other endpoint already needs degree \(\ge2k\) when both endpoints must be coverable.
+
+**Checks** (`r524_audit.py`, `r524_audit.txt`): padded and mirror supports are antichains on 300 random instances each; exact \(S_{3,1,1,1}\) over \(\mathbb F_2\) for the
+mirror construction (\(k=3\), \(d=6\)) equals the vertex cover number on 2 small graphs (1 and 2).
