@@ -4653,3 +4653,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pf (round 422) Wrote map of single-product results (sec 76). Normal form |C|=1 = R058. |C|>=2 open.
 
 ## 6pg (round 423) R065: shift-of-support argument; Y-span <K0,E_y0>; <=1 row for 2<=|sigma|<=p-2. Remaining: L!=0, eps=1, degenerate full sigma.
+
+## 6ph (round 424) r433: eps=1 dims (2,2); eps=0 large dims only for sigma empty (P=sL, all contain s). Next: sigma empty case via line argument; sigma nonempty with L via shift-of-support.

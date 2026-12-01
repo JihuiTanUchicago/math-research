@@ -2520,3 +2520,17 @@ at most one row is covered (only \(K_0\) can be a row: the profile-separated
 \(yzw\)-span is \(\langle K_0,E_{y_0}\rangle\), whose unit vectors are \(K_0\) alone, as \(E_{y_0}\) has weight
 \(|C|\ge2\) and avoids \(K_0\)). For \(|\sigma|=1\) this is R058 (at most 2). The degenerate
 case \(s+\sigma=\) all variables of the group of \(s\) is not covered.
+
+## 78. Full normal form: dimensions of the group spans (round 424, data)
+
+`r433.py` (\(p=11\), \(\lambda=3\), random \(\sigma\) with \(|\sigma|\le4\), random \(L\) with \(1\le|L|\le4\)):
+
+- \(\varepsilon=1\): the \(Y\)- and \(X\)-group \(yzw\)-spans have dimension 2 in all 300 samples
+  (consistent with the lemma of section 74).
+- \(\varepsilon=0\): mostly \((2,2)\); \((3,\cdot)\) occurs when \(|\sigma|\le2\); dimension \(p+1=12\) occurs
+  only for \(\sigma=\emptyset\) (then \(P=sL\): every monomial of \(P\) and \(P'\) contains \(s\)), e.g. \(|L|=1\),
+  where \(P\) is a single monomial and R062/R063 apply.
+
+So the shift-of-support argument of R065 cannot simply bound the span by a
+constant when \(\sigma=\emptyset\); that sub-case (\(P'\) and \(P\) both multiples of \(s\)) needs the
+line argument of R060/R062 instead. Not finished; no new result this round.
