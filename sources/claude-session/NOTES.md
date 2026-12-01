@@ -4659,3 +4659,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pi (round 425) R066 sigma empty: spans <K0,Y1,Y2> disjoint supports, or set B copied on parallel lines; eps=1 via sec 74/R059. Remaining: sigma nonempty with L.
 
 ## 6pj (round 426) r434 audits ok; mixed (sigma, L nonempty) <=1 observed; L-edges couple t and t-c.
+
+## 6pk (round 427) mixed equations: beta_t chained with beta_{t-c} iff y0-c in L_Y; r435 targeted coupling cases max 1 row.

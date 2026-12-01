@@ -2575,3 +2575,21 @@ contains \(s\) or equals \(xy\), at most 2 rows are covered, for every \(\lambda
 No violation. In the mixed case the \(Y^2S\) equations couple the coefficients at \(t\) and
 \(t-c\) through the \(L\)-edges \(\{t,l\}\) (an edge \(\{t-c,y_0-c\}\) can be matched by \(\{t-c,l\}\) when
 \(l=y_0-c\in L_Y\)), so the shift-of-support argument must be refined; not done.
+
+## 81. Mixed normal form: equations and targeted data (round 427)
+
+Coefficients \(\alpha_t\) (of \(\operatorname{Tr}(ts(x+y))\)) and \(\beta_t\) (of \(\operatorname{Tr}(tP)\)), \(t\in Y\); normalized \(Y^2S\) pairs:
+\(A(t)=\{t,y_0\}\), \(B_c(t)=\{t-c,y_0-c\}\) (\(c\in C\)), \(D_l(t)=\{t,l\}\) (\(l\in L_Y\)). Writing \(t=y_0+d\), the edge
+\(B_c(t)\) is matched exactly by: \(B_{c-d}(y_0-d)\) if \(c-d\in C\setminus\{c\}\); \(A(y_0-c)\) if \(d=c\); \(D_{y_0-c}(t-c)\) if
+\(y_0-c\in L_Y\); \(D_{t-c}(y_0-c)\) if \(t-c\in L_Y\). So
+\[
+\beta_t=[c-d\in C]\beta_{y_0-d}+[d=c]\alpha_{y_0-c}+[y_0-c\in L_Y]\beta_{t-c}+[t-c\in L_Y]\beta_{y_0-c}\quad(c\in C,\ d\ne0),
+\]
+together with the \(A\)- and \(D\)-edge equations. Without the third term (\(y_0-C\) disjoint from
+\(L_Y\)) every \(t\) with \(\beta_t=1\) lies in the finite set \(y_0+\big(\bigcap_{c}(c-C_0)\cup(L_Y-y_0+c)\big)\); with it, the
+equations chain \(\beta_t\) and \(\beta_{t-c}\).
+
+**Targeted data** (`r435.py`: \(\sigma\ni g^cs\) together with \(L\ni g^{-c}y\) and/or \(g^{-c}x\), the coupling
+case; 8 500 instances at \(p=7,11,13\), \(\lambda=2,3,6\)): **at most 1 row** in every instance.
+So the mixed case appears to satisfy the bound 1 (as do R065 and the generic mixed
+samples); the proof needs the solution of the chained system above. Not done.

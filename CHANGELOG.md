@@ -765,3 +765,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 426 — 2026-12-01
 
 - Audit of R065, R066 (r434.py, no violation); mixed case data at most 1 row.
+
+## Round 427 — 2026-12-01
+
+- Mixed normal form: matching equations written; targeted instances with the coupling (r435.py) never exceed 1 row. No new result.

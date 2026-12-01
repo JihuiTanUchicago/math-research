@@ -1,0 +1,4 @@
+p 11 lambda 3 targeted mixed normal forms: {0: 1807, 1: 193}
+p 11 lambda 2 targeted mixed normal forms: {0: 1812, 1: 188}
+p 13 lambda 6 targeted mixed normal forms: {0: 1383, 1: 117}
+p 7 lambda 3 targeted mixed normal forms: {0: 2551, 1: 449}
