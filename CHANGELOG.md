@@ -1319,3 +1319,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 556 (2026-12-01)
 - R100 audited (100/99 - eps per arXiv:1612.00156 Lemma 3.5; UG 4/3 with partition given; Brooks constructive; value-preserving transfers). Obstruction for using hypergraph VC (UG 3/2) recorded. Paper section "Better constants".
+
+## Round 557 (2026-12-01)
+- R101 (PENDING AUDIT): UG-hardness within 2(d-1)/d - eps (tending to 2) for slice rank and partition rank of d-tensors and slice strength S_{d-1,1}; NP 100/99 - eps for all d. Check r557_dcol.py. Paper updated.

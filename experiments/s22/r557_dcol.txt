@@ -1,0 +1,39 @@
+m=1 |E|=2 inj=True proj_inj=True proj_antichain=True sc=2 VC(G)=2 prk<VC: False
+m=2 |E|=11 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=1 |E|=3 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=2 |E|=8 inj=True proj_inj=True proj_antichain=True sc=3 VC(G)=3
+m=2 |E|=6 inj=True proj_inj=True proj_antichain=True sc=3 VC(G)=3
+m=1 |E|=1 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=1 |E|=1 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=2 |E|=13 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=2 |E|=9 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=2 |E|=11 inj=True proj_inj=True proj_antichain=True sc=5 VC(G)=5
+m=1 |E|=4 inj=True proj_inj=True proj_antichain=True sc=2 VC(G)=2
+m=1 |E|=2 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=2 |E|=10 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=2 |E|=11 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=1 |E|=2 inj=True proj_inj=True proj_antichain=True sc=2 VC(G)=2 prk<VC: False
+m=1 |E|=1 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=1 |E|=4 inj=True proj_inj=True proj_antichain=True sc=2 VC(G)=2
+m=2 |E|=10 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=2 |E|=12 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=1 |E|=2 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=1 |E|=2 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=2 |E|=9 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=1 |E|=2 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=2 |E|=12 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=2 |E|=9 inj=True proj_inj=True proj_antichain=True sc=3 VC(G)=3
+m=2 |E|=8 inj=True proj_inj=True proj_antichain=True sc=3 VC(G)=3
+m=1 |E|=1 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=1 |E|=3 inj=True proj_inj=True proj_antichain=True sc=2 VC(G)=2 prk<VC: False
+m=1 |E|=1 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=2 |E|=13 inj=True proj_inj=True proj_antichain=True sc=5 VC(G)=5
+m=2 |E|=10 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=1 |E|=4 inj=True proj_inj=True proj_antichain=True sc=2 VC(G)=2 prk<VC: False
+m=2 |E|=9 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=1 |E|=2 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=2 |E|=8 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=2 |E|=8 inj=True proj_inj=True proj_antichain=True sc=4 VC(G)=4
+m=1 |E|=2 inj=True proj_inj=True proj_antichain=True sc=1 VC(G)=1 prk<VC: False
+m=1 |E|=3 inj=True proj_inj=True proj_antichain=True sc=2 VC(G)=2 prk<VC: False
+all ok: True

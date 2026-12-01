@@ -494,6 +494,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R098 <- R095 (gadget, gap), Sawin-Tao, torus degeneration lemma (new). Strengthens R092 (d = 3) to inapproximability.
 - R099 <- R098 degeneration method, R095, R094 copy support. Upgrades R092 (exact) to inapproximability for S_{d-1,1}.
 - R100 <- round 542 constant-sum labelling lemma, Sawin-Tao, external VC hardness (Chlebik-Chlebikova; UGC via arXiv:1612.00156); transfers through R094/R097/R098/R099. Supersedes R095 constant.
+- R101 <- R100 construction generalized to d colours; R097 (partition rank), R099 (slice strength), Sawin-Tao; UG VC on d-partite graphs (arXiv:1612.00156).
 
 - Round 525: analysis.
 

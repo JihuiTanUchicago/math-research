@@ -13,7 +13,7 @@ We collect complexity results for partition rank and strength of multilinear for
 (R094) The copy tensor $C_k(T)=\sum T_{abc}\,x_ay_bz_cw^1_c\cdots w^k_c$ satisfies $\prk(C_k(T))=\sr(T)$ over every field; with the NP-hardness of 3-tensor slice rank (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer, SODA 2021) this makes partition rank of $d$-tensors NP-hard for every $d\ge4$.
 (R095) Slice rank, hence partition rank for $d\ge4$, is NP-hard to approximate within $1+\varepsilon/(81B)$, via a gap version of the Bl\"aser et al.\ vertex cover gadget and a self-contained constant-sum antichain labelling; the Sawin--Tao covering lemma is used throughout.
 (R096, R097) Toward Karam's question: covering formulas for partition rank under lexicographic and projection-antichain hypotheses.
-(R098, R099) The strength (Schmidt rank) of a trilinear form is at least its slice rank over the algebraic closure, and slice strength $S_{d-1,1}$ of a $d$-form is at least its slice rank; the equality of Schmidt rank and slice rank for trilinear forms is stated by Adiprasito--Kazhdan--Ziegler (Remark 1.2 of arXiv:2102.03659), and we include a short torus-degeneration proof. Consequently cubic strength and slice strength are NP-hard to approximate within $1+\varepsilon/(81B)$. (R100) Via vertex cover on 3-coloured graphs, all these quantities are NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$.
+(R098, R099) The strength (Schmidt rank) of a trilinear form is at least its slice rank over the algebraic closure, and slice strength $S_{d-1,1}$ of a $d$-form is at least its slice rank; the equality of Schmidt rank and slice rank for trilinear forms is stated by Adiprasito--Kazhdan--Ziegler (Remark 1.2 of arXiv:2102.03659), and we include a short torus-degeneration proof. Consequently cubic strength and slice strength are NP-hard to approximate within $1+\varepsilon/(81B)$. (R100) Via vertex cover on 3-coloured graphs, all these quantities are NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$; (R101) for order-$d$ tensors and $d$-forms the UG factor improves to $2(d-1)/d-\varepsilon$.
 The full strength of quartic forms remains open; it reduces to a case of Question 6.1 of arXiv:2607.21015.
 \end{abstract}
 
@@ -83,6 +83,13 @@ Over every field, for every $\varepsilon>0$: approximating the slice rank of $\{
 \end{theorem}
 \begin{proof}
 Given a graph $G$ with a proper 3-colouring, replace each edge $uv$ by the hyperedge $\{u,v,p_{uv}\}$ with a fresh vertex $p_{uv}$ in the third colour class. Lemma~\ref{lab} applies (every edge has a private vertex), so the edge set is an antichain and Tao--Sawin gives $\sr(T_H)=\mathrm{VC}(H)=\mathrm{VC}(G)$ (a private vertex in a cover can be swapped for an endpoint). Vertex cover is NP-hard to approximate within $100/99-\varepsilon$ on 3-regular graphs (Chlebík--Chlebíková), which are 3-colourable in polynomial time except for $K_4$ components (Brooks), and UG-hard within $4/3-\varepsilon$ on 3-partite graphs with the partition given (arXiv:1612.00156, Section 3.5). The transfers R094/R097, R098 and R099 preserve values exactly.
+\end{proof}
+
+\begin{theorem}[R101]
+Over every field and for every $d\ge3$ and $\varepsilon>0$, the slice rank of $\{0,1\}$ $d$-tensors, the partition rank of $d$-tensors ($d\ge4$) and the slice strength $S_{d-1,1}$ of $d$-forms are UG-hard to approximate within $2(d-1)/d-\varepsilon$.
+\end{theorem}
+\begin{proof}
+Given a graph with a proper $d$-colouring (given as input), use one hyperedge per edge, with the endpoints in their colour classes and fresh private vertices in the other $d-2$ parts. All edges have private vertices, so Lemma~\ref{lab} (on all $d$ coordinates) gives an antichain and Tao--Sawin gives $\sr=\mathrm{VC}(G)$; R099 gives the same for $S_{d-1,1}$. For $d\ge4$ each edge has a private vertex among the first three parts, so the projection to those coordinates is injective and Lemma~\ref{lab} applied to them makes it an antichain; R097 gives $\prk=\mathrm{VC}(G)$. Vertex cover on $d$-partite graphs with the partition given is UG-hard within $2(d-1)/d-\varepsilon$ (arXiv:1612.00156).
 \end{proof}
 This supersedes the constant $\varepsilon/(81B)$ obtained from the SAT gadget; we keep that gadget since it gives a direct reduction from 3-SAT.
 
