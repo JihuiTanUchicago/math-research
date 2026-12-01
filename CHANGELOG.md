@@ -749,3 +749,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 422 — 2026-12-01
 
 - Map of the single-product theory (section 76). No new result.
+
+## Round 423 — 2026-12-01
+
+- R065: normal form P = sigma(x+y) (2 <= |sigma| <= p-2): at most one row; usable yzw span is <K0, E_{y0}> (r432.py confirms dimension 2).

@@ -4651,3 +4651,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pe (round 421) normal form eps=0,L=0: T subset y0 + cap_c (c - C0). X/Y interaction at SX-SY intersections remains. Low marginal value; B recommended.
 
 ## 6pf (round 422) Wrote map of single-product results (sec 76). Normal form |C|=1 = R058. |C|>=2 open.
+
+## 6pg (round 423) R065: shift-of-support argument; Y-span <K0,E_y0>; <=1 row for 2<=|sigma|<=p-2. Remaining: L!=0, eps=1, degenerate full sigma.

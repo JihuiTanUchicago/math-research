@@ -2495,3 +2495,28 @@ monomials). Partial step for the normal form with \(L=0\), \(\varepsilon=0\), \(
 both-sharing case of R058 (rows are the grounded classes \(K_0=[sxy]\), \(K_1=[s'xy]\));
 for \(|C|\ge2\) the generator \(E_{y_0}\) is the sum \(\sum_c[s_cxy]\) rather than a single grounded
 class, and the analysis of section 75 must be continued.
+
+## 77. Normal form with eps = 0, L = 0 (round 423, R065)
+
+\(P'=s(x+y)\), \(P=\sigma(x+y)\), \(\sigma=\sum_{c\in C}s_c\) (\(s_c=g^cs\), \(C\subseteq\mathbb Z_p\setminus\{0\}\)), \(s,x,y\) in three groups.
+
+**Data** (`r432.py`): the \(yzw\)-span of \(Y\)-group combinations with vanishing non-\(yzw\)
+part has dimension 3 for \(|C|=1\) and 2 for \(2\le|C|\le4\) (\(p=11,13\), \(\lambda=3\)); same for \(X\).
+
+**Lemma (proved).** If \(2\le|C|\le p-2\), the \(Y\)-group contributes exactly
+\(\langle K_0,\,E_{y_0}\rangle\) with \(K_0=[sxy]\) and \(E_{y_0}=\sum_{c\in C}[s_cxy]\); likewise the \(X\)-group
+(\(E_{x_0}=E_{y_0}\)).
+*Proof.* At \(t\in Y\) the available generators are \(\operatorname{Tr}(t\,u\,(x+y))\), \(u\in\{0,s,\sigma,s+\sigma\}\), with
+\(S\)-supports \(\emptyset,\{0\},C,C\cup\{0\}\). Normalizing the \(S\)-variable, the \(Y^2S\) class coming
+from \((t,c)\) is the pair \(\{t-c,\,y_0-c\}\) of \(Y\)-indices; it is matched only by \((t',c')\) with
+\(t'=2y_0-t\), \(c'=c+(y_0-t)\). So for \(t\ne y_0\) the support at \(2y_0-t\) must be the support at
+\(t\) shifted by \(y_0-t\ne0\). Among \(\emptyset,\{0\},C,C\cup\{0\}\) a nonzero shift maps a nonempty
+member to a member only if that member is translation invariant (impossible, \(p\)
+prime, unless it is all of \(\mathbb Z_p\), excluded by \(|C|\le p-2\)) or \(\{0\}\mapsto C\) with \(|C|=1\)
+(excluded). Hence \(u_t=0\) for \(t\ne y_0\), and at \(t=y_0\) the generators are \(K_0\) and \(E_{y_0}\).
+
+**Theorem (R065).** For \(P'=s(x+y)\) (three groups) and \(P=\sigma(x+y)\) with \(2\le|\sigma|\le p-2\),
+at most one row is covered (only \(K_0\) can be a row: the profile-separated
+\(yzw\)-span is \(\langle K_0,E_{y_0}\rangle\), whose unit vectors are \(K_0\) alone, as \(E_{y_0}\) has weight
+\(|C|\ge2\) and avoids \(K_0\)). For \(|\sigma|=1\) this is R058 (at most 2). The degenerate
+case \(s+\sigma=\) all variables of the group of \(s\) is not covered.
