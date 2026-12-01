@@ -124,3 +124,5 @@ None read in full; used only to position the uncapped formulation of strength as
 - (round 519) Re-check: Brand-Kaski-Wang arXiv:2607.02241 (ESA 2026, LIPIcs 388, 63): slice strength S_{d-1,1}, two-slice strength S_{d-2,1,1} NP-hard in characteristic 0; symmetric slice rank simple NP-hardness; nothing found on full strength or positive characteristic.
 
 - (round 520) arXiv:2607.02241 Theorem 4 proof details: Lemma 7 (upper bound), Lemma 8 (lower bound via bilinear form a!/d! and polarization 1/(2^d d!), needs char > d), Lemma 9 (hitting set, sets of size d-1), Lemma 10 (vertex cover, d = 4, padding for d >= 5). R092 removes the characteristic assumption.
+
+- (round 522) Bläser-Ikenmeyer-Lysikov-Pandey-Schreyer, On the orbit closure containment problem and slice rank of tensors (SODA 2021, arXiv:1911.02534): slice rank of 3-tensors NP-hard via the Tao-Sawin vertex-cover connection. Not re-examined in detail for field assumptions.

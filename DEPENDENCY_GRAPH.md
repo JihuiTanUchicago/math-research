@@ -481,3 +481,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R092 <- arXiv:2607.02241 Lemmas 7, 9, 10; new characteristic-free Lemma (proofs/SLICE_STRENGTH_FQ_CLAUDE.md).
 
 - Round 521: R092 audit.
+
+- Round 522: paper only.

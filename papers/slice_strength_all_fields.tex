@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Slice strength and two-slice strength are NP-hard over every field}
+\author{Claude session of the math-research project (PENDING AUDIT)}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Brand, Kaski and Wang (arXiv:2607.02241, ESA 2026) proved that computing the slice strength $S_{d-1,1}$ ($d\ge3$) and the two-slice strength
+$S_{d-2,1,1}$ ($d\ge4$) of a multilinear polynomial with $\{0,1\}$ coefficients is NP-hard over fields of characteristic zero. Their lower bound
+uses a bilinear pairing with factor $a!/d!$ and a polarization identity, which need $\mathrm{char}\,F>d$. We give a short substitution proof of the
+lower bound that works over every field. Consequently both problems are NP-hard over every field and NP-complete over finite fields.
+No priority is claimed for this observation.
+\end{abstract}
+
+\section{Statement}
+For a homogeneous polynomial $f\in F[X_1,\dots,X_q]$ of degree $d$, $S_{d-1,1}(f)$ is the least $s$ with $f=\sum_{i\le s}\ell_ig_i$ ($\ell_i$ linear), and
+$S_{d-2,1,1}(f)$ the least $s$ with $f=\sum_{i\le s}\alpha_i\beta_ig_i$ ($\alpha_i,\beta_i$ linear); identities are formal. For index sets $a,b$ of size $d$ write
+$b\le a$ if the sorted sequences satisfy $b_i\le a_i$ for all $i$ (Gale order); $\mathrm{hs}(\mathcal A)$ is the least size of a set meeting every member of $\mathcal A$.
+
+\begin{theorem}
+For every field $F$, given the monomials of a multilinear $f$ with $\{0,1\}$ coefficients, computing $S_{d-1,1}(f)$ ($d\ge3$) and $S_{d-2,1,1}(f)$ ($d\ge4$)
+is NP-hard. Over a finite field the decision problems are NP-complete.
+\end{theorem}
+
+\section{The lower bound in any characteristic}
+\begin{lemma}
+Let $f=\sum_{i\le s}\ell_ig_i$ over a field $F$, and let $a$ be a multilinear support element of $f$ such that no other support element $b$ satisfies
+$b\le a$. Then $a$ contains a pivot index of the reduced echelon basis of $\mathrm{span}(\ell_1,\dots,\ell_s)$. In particular, if $\mathrm{supp}(f)$ is a Gale antichain
+of multilinear monomials then $S_{d-1,1}(f)\ge\mathrm{hs}(\mathrm{supp}\,f)$.
+\end{lemma}
+\begin{proof}
+Let $w_j=X_{p_j}+\sum_{r>p_j,\,r\notin P}c_{jr}X_r$ ($j\le k\le s$) be the reduced echelon basis, $P=\{p_j\}$. The homomorphism
+$\varphi:F[X]\to F[X_r:r\notin P]$ with $X_{p_j}\mapsto-\sum_rc_{jr}X_r$ kills every $\ell_i$, hence $\varphi(f)=0$. Suppose $a\cap P=\emptyset$. Each monomial of $\varphi(X^b)$
+is obtained from $b$ by replacing every index in $b\cap P$ by a strictly larger index; if it equals $X^a$ then $b\le a$, with equality only if $b=a$.
+So the coefficient of $X^a$ in $\varphi(f)$ equals its coefficient in $f$, which is nonzero: a contradiction.
+\end{proof}
+
+\section{Proof of the theorem}
+Use the reductions of Brand--Kaski--Wang. \emph{Slice strength:} from hitting set with sets $S_1,\dots,S_m\subseteq[n]$ of size $d-1$ listed
+lexicographically, $q=n+m$, $f=\sum_iX^{S_i\cup\{q+1-i\}}$. The support is an antichain: the last coordinate forces $j\le i$ when $S_i'\le S_j'$, the
+others force $S_i\le S_j$ componentwise, hence $i\le j$. The upper bound $S_{d-1,1}\le\mathrm{hs}$ is immediate, the lemma gives equality, and
+$\mathrm{hs}(\mathrm{supp}f)$ equals the original hitting-set value (an index $q+1-i$ can be replaced by an element of $S_i$).
+\emph{Two-slice strength} ($d=4$): from vertex cover, $q=2n$, $f=\sum_{uv\in E}X_uX_vX_{q+1-u}X_{q+1-v}$; the support is an antichain (componentwise
+comparability of $(u,v,q+1-v,q+1-u)$ forces equality), $S_{d-1,1}\le S_{d-2,1,1}\le\mathrm{vc}=\mathrm{hs}(\mathrm{supp}f)=S_{d-1,1}$. For $d\ge5$ multiply the
+monomial of each edge by $d-4$ fresh variables of its own; this keeps the antichain property and the hitting-set value. Over a finite field a
+decomposition has polynomial size for fixed $d$ and is checked by expansion, giving membership in NP.
+
+\section{Checks and remarks}
+Exact computations over $\mathbb F_2$ by SAT agree on random instances: $S_{2,1}=\mathrm{hs}$ on 12 hitting-set instances and $S_{2,1,1}=\mathrm{vc}$ on 5
+vertex-cover instances; for $f=(x_0+x_1)(x_2+x_3)(x_4+x_5)$, whose support is not an antichain, $S_{2,1}=1<\mathrm{hs}=2$. The argument needs
+linear factors and does not extend directly to $S_{2,2}$ or full strength.
+
+\end{document}

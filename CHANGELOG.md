@@ -1194,3 +1194,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 521 — 2026-12-01
 
 - R092 self-audit: antichain proofs for Lemmas 9, 10 and fresh-variable padding; F2 checks of S_{2,1,1} (5/5) and a negative control.
+
+## Round 522 — 2026-12-01
+
+- Short note papers/slice_strength_all_fields.tex (R092).

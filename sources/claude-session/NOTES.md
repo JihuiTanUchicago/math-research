@@ -4849,3 +4849,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sz (round 520) R092 done. Next: does the substitution argument extend to S_{2,2}-type (quadric products) or to full strength for antichain supports? (lower bound via ideal of quadrics: no linear substitution available) ; or two-slice d>=5 padding details.
 
 ## 6ta (round 521) R092 audited. Next options: (a) write a short note on R092 (LaTeX); (b) explore partition-rank-type invariants over F_q (Bläser et al. slice rank for tensors in char p?).
+
+## 6tb (round 522) R092 note written. Next: choose a direction (candidates in STATUS); maybe partition rank / strength-type invariants with linear factors over F_q (S_{d-k,1,...,1}) generalizing R092, or return to G1 with a new idea.
