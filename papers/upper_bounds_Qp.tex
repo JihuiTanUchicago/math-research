@@ -294,9 +294,17 @@ for $\lambda=3$, $|P|\le2$, is $36(p-1)$.
 \begin{conjecture}[three rows]
 For the translation $g$, $k$ orbit products cover at most $3k$ rows.
 \end{conjecture}
-Proved: the number of rows is at most the number of cross pure monomials. Evidence:
-exhaustive searches at $p=5,7,11$. If true, every construction of this type needs
-$p^2/3+O(p)$ products, so Theorem~\ref{thm:A} is optimal up to the linear term within
-the class. Lower bounds for the related invariant problem are of order $p^{1.44}$ to
-$p^{1.47}$ (separate notes).
+Proved: the number of rows is at most the number of cross pure monomials, so the
+conjecture holds trivially when the pure parts have at most $3k$ monomials in total;
+the five-row gadget is tight for this count. For $k=1$, Theorem~\ref{thm:D} gives at
+most $3$ rows when $|P'|=1$, $|P|\le3$, and at most $2$ for non-harmonic $\lambda$.
+Evidence beyond that ($k=1$): $|P'|=|P|=2$, all configurations, $7\le p\le29$ ($\lambda=2$) and $p\le31$ ($\lambda=3$): at most
+$2$ rows, exactly $12(p-1)$ extremal configurations, for $\lambda=2$ and $3$ alike;
+$|P'|=1$, $P$ of $4$ ($p=11$), $5$ or $6$ ($p=7$) monomials sharing a variable with $P'$,
+all configurations: at most $2$ rows (only $1$ for $6$ monomials); hill climbing with
+$|P'|\le3$, $|P|\le4$ at $p=11$: at most $2$ rows for $\lambda=3$ and $3$ for $\lambda=2$. Larger
+pure parts never helped. If the conjecture holds, every construction of this type
+needs $p^2/3+O(p)$ products, so Theorem~\ref{thm:A} is optimal up to the linear term
+within the class. Lower bounds for the related invariant problem are of order
+$p^{1.44}$ to $p^{1.47}$ (separate notes).
 \end{document}

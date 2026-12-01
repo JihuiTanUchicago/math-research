@@ -633,3 +633,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 393 — 2026-12-01
 
 - Hill climbing with general P' (<= 3) and P (<= 4) at p = 11: max 2 rows (lambda = 3), 3 (lambda = 2) (r410.py). R057 structure: no mixing of the two pairs' grounds (r411.py). C1, C2 proofs open.
+
+## Round 394 — 2026-12-01
+
+- R057: K0 has no pi0-edge (proved); components of K0 have 1 or 3 classes (path K0-pi1-v-pi0-w) at p = 11, 13 (r412.py). Manuscript Section 6 updated with the three-rows evidence and R057.

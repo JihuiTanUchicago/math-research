@@ -1771,3 +1771,22 @@ rows of the extremal configurations come one from each sharing pair (each pair
 grounds one class by Lemma A). So C1 is the statement that the component of
 \(K_0=[sxy]\) in the union graph contains at most one row. Proofs of C1, C2: still
 open.
+
+## 48. The component of K0 is tiny (round 394); manuscript Limits section
+
+**Data** (`r412.py`, \(p=13\), \(\lambda=3\), all both-sharing R057 configurations, the
+components of \(K_0\) and \(K_1\)): every such component has 1 or 3 classes; with 3
+classes it contains 2 \(yzw\)-classes and at most one row. `r412b.py` (\(p=11\)): every
+3-class component is a path \(K_0\overset{\pi_1}{-}v\overset{\pi_0}{-}w\).
+
+**Proved part.** \(K_0=\{s,x,y\}\) has no \(\pi_0\)-edge: \(K_0\) contains a translate of
+\((s,x)\) or \((s,y)\) only as itself (a second copy would need a nonzero translation
+fixing \(s\), or two variables of \(K_0\) in the same group forming a translate, which
+forces \(c=0\)), and those occurrences give the grounding generators \(t=y\), \(t=x\).
+So the component of \(K_0\) is entered only through \(\pi_1\)-edges. C1 would follow
+from: (i) \(K_0\) has at most one \(\pi_1\)-edge, (ii) its neighbour \(v\) has at most one
+further (\(\pi_0\)) edge, (iii) the end \(w\) has no further edge, (iv) \(v,w\) not both
+rows. Not yet proved.
+
+**Manuscript.** Section 6 now states the three-rows conjecture with the trivial
+range, Theorem 7, R057 and the evidence of sections 46 and 47.

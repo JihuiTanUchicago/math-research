@@ -1,0 +1,8 @@
+r412 p=13 lambda=3, both-sharing R057 configurations, component of K0 and of K1 (component size, yzw classes, rows):
+(1, 0, 0) 86400
+(1, 1, 0) 83808
+(1, 1, 1) 6984
+(3, 0, 0) 6912
+(3, 2, 0) 19008
+(3, 2, 1) 3456
+r412b p=11 lambda=3: every size-3 component of K0 is a path K0 -(pi1)- v -(pi0)- w (10320 cases), e.g. P'=y0z0+y0z1, P=y0z0+y0z2, K0=y0z0z1: edges (pi1, y0z0z1, y0z1z2, t=z1), (pi0, y0z0z2, y0z1z2, t=z2).

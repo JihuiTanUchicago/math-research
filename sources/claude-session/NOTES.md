@@ -4593,3 +4593,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ob (round 392) r408 share-only |P|=4 p11 max2; p7 k5 max2, k6 max1; lambda2 k5 max2. r409 hill climb |P|<=6 p11: l3 best2, l2 best3. More monomials do not help. C1/C2 proofs not done.
 
 ## 6oc (round 393) r410 general P'<=3,P<=4 p11: l3 best2, l2 best3. r411: R057 rows = union of rows from each pair's grounds. C1/C2 still unproved.
+
+## 6od (round 394) r412: component of K0 size 1 or 3, path K0-pi1-v-pi0-w; K0 has no pi0 edge (proved). Manuscript sec 6 updated, sent.
