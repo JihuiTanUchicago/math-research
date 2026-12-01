@@ -74,3 +74,38 @@ random kernel elements built from the relation \((ab)(cd)=(ac)(bd)\) written as 
 \(H\) and completes isotropic families; in the symmetric setting the decomposition is \(\sum\Phi_j^2\) (orthogonal form on \(H\)) and the
 analogue is Witt's extension theorem plus the (2,2)-comparison with a symmetric \(R^\sharp\). Next round: write this reverse argument
 and the forward construction (products \((A+B')(A'+B)\) become squares), then the threshold \(\Theta_{\rm sym}\).
+
+## Round 466: R079, symmetric high-rank forcing (the case used by R007)
+
+Field \(k\) algebraically closed, char \(k\ne2\). For a quartic \(f\) let \(\rho(f)=\min\{\operatorname{rank}T:\ T\in S^2(S^2V),\ \mu(T)=f\}\), so
+\(\operatorname{str}(f)=\lceil\rho(f)/2\rceil\). For \(U=\operatorname{span}(A_1..A_k)\subseteq S^2X\) put \(\rho_U(g)=\min_{H_i\in S^2X}\rho(g+\sum_iA_iH_i)\).
+
+**Theorem R079.** Let \(X,Y\) be disjoint variable sets, \(Q_X\in S^4X\), \(A_1,\dots,A_k\in S^2X\) independent, \(B_1,\dots,B_k\in S^2Y\)
+independent with every nonzero element of \(P=\operatorname{span}(B_i)\) of rank \(>\Theta(\rho):=2\rho\,(f(\rho)+f(k+\rho))\). Put \(\widehat Q=Q_X+\sum_iA_iB_i\).
+Then \(\rho(\widehat Q)\le\rho\iff\rho_U(Q_X)\le\rho-2k\).
+
+*Forward.* If \(Q_X+\sum A_iH_i=\mu(T_0)\) with \(\operatorname{rank}T_0\le\rho-2k\), then \(\widehat Q=\mu(T_0)+\sum_iA_i(B_i-H_i)\) and each product adds rank 2.
+
+*Reverse.* Let \(\mu(T)=\widehat Q\), \(\operatorname{rank}T=\rho\); write \(T=(\psi\otimes\psi)(\Omega^{-1})\) for a nondegenerate symmetric form \(\Omega\) on \(H\) (\(\dim H=\rho\)) and
+\(\psi=\alpha+\gamma+\beta:H\to S^2X\oplus(X\otimes Y)\oplus S^2Y\); in an orthonormal basis \(e_j\), \(T=\sum_j\psi(e_j)^{\otimes2}\).
+(i) Pure \(Y\): \(\sum_j\beta(e_j)^2=0\), so \(K=\sum_j\beta(e_j)^{\otimes2}\in\ker\mu_Y\), rank \(\le\rho\); by R078 its support \(D\) has ranks \(\le2\rho f(\rho)\).
+(ii) Bidegree \((2,2)\): \(\sum_iA_i\otimes B_i=2\sum_j\alpha(e_j)\otimes\beta(e_j)+R\), \(R\) the \((2,2)\) part of \(\sum_j\gamma(e_j)^2\). Hence \(R\in W\otimes S^2Y\) with
+\(W=U+\operatorname{im}\alpha\), \(\dim W\le k+\rho\). For \(u,v\in X^*\), \(R^\sharp(u\cdot v)=\sum_j\partial_u\gamma(e_j)\,\partial_v\gamma(e_j)\) up to a unit, rank \(\le2\rho\). A general
+\(\xi\in S^2X^*\) acts through \(\xi|_W\), which by R077 is induced by a sum of \(f(k+\rho)\) squares \(u\cdot u\); so \(M=\operatorname{im}R^\sharp\) has ranks \(\le2\rho f(k+\rho)\).
+(iii) Elements of \(D+M\) have rank \(\le\Theta\), so \(P\cap(D+M)=0\); pick \(\lambda_i\in(S^2Y)^*\) vanishing on \(D+M\), \(\lambda_i(B_l)=\delta_{il}\). Applying \(\mathrm{id}\otimes\lambda_i\)
+to (ii) (it kills \(R\), since \(\lambda_i\circ R^\sharp=0\)) gives \(A_i=\alpha(h_i)\), \(h_i=2\sum_j\lambda_i(\beta(e_j))e_j\).
+(iv) \(\Omega(h_i,h_l)=4(\lambda_i\otimes\lambda_l)(K)=0\) since \(\lambda_l\) kills \(D\ni K^\sharp\lambda_i\). The \(h_i\) are independent (their \(\alpha\)-images are), so they span a
+totally isotropic \(k\)-space. Witt (algebraically closed, char \(\ne2\)): complete to \(h'_i\) with \(\Omega(h_i,h'_l)=\delta_{il}\), \(\Omega(h'_i,h'_l)=0\), and
+\(H=\langle h_i,h'_i\rangle\perp H_0\), \(\dim H_0=\rho-2k\). Then \(\Omega^{-1}=\sum_i(h_i\otimes h'_i+h'_i\otimes h_i)+\Omega_0^{-1}\), and the pure-\(X\) part reads
+\(Q_X=2\sum_iA_i\,\alpha(h'_i)+\mu((\alpha\otimes\alpha)\Omega_0^{-1})\): \(\rho_U(Q_X)\le\rho-2k\). \(\square\)
+
+**Parity.** If the relative problem has \(\rho_U\le2s\) (YES) or \(\rho_U\ge2s+1\) (NO, i.e. relative strength \(\ge s+1\)), the theorem at
+\(\rho=2s+2k\) gives \(\operatorname{str}(\widehat Q)\le s+k\) versus \(\ge s+k+1\): the exact one-product gap of R007 survives.
+**Threshold and probes.** \(f(x)\le2\sqrt x\), so \(\Theta=O(\rho^{3/2})\) for \(k\le\rho\); the explicit probes of R006
+(\(B_i=\sum_ju_jv_{j+i-1}\)) have rank \(2\ell\) over every field, so the added dimension is \(O(\rho^{3/2})\) as before.
+
+**Status of the transfer of R007 to quartic strength \(S_{2,2}\).** Done: R077, R078, R079 (forcing). Missing: (a) the
+anchor theorem (Theorem 1) in the symmetric setting, now provable from R078 exactly as the alternative proof of
+Theorem 1; (b) the relative construction (Theorem 3) with commutative monomials (guard table redone, squares
+allowed). After (a) and (b): NP-hardness of deciding \(\operatorname{str}(f)\le t\) for integer quartics, strength over \(\mathbb C\).
+No computational check of R079 was made (proof only).

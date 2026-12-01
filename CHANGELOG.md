@@ -943,3 +943,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 465 — 2026-12-01
 
 - New: R077, R078 (PENDING AUDIT), symmetric dual-representative and kernel-bound lemmas (alg. closed, char != 2), first half of a symmetric R006 toward NP-hardness of quartic strength S_{2,2}. experiments/s22/r465.py.
+
+## Round 466 — 2026-12-01
+
+- New: R079 (PENDING AUDIT), symmetric high-rank forcing; exact one-product gap survives. Remaining for S_{2,2} hardness: symmetric anchor theorem and commutative relative construction.

@@ -369,3 +369,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 464: analysis only.
 
 - R077, R078 (round 465): R006 (as template) -> R077 -> R078; toward a symmetric R006 for quartic strength S_{2,2}.
+
+- R079 (round 466): R077, R078 -> R079 (symmetric forcing).
