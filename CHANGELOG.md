@@ -971,3 +971,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 472 — 2026-12-01
 
 - Manuscript quartic_strength_hardness.tex updated to all fields of char != 2 (4 pages). F027: kernel-bound rigidity gives no explicit lower bound beyond n^{2/3}. No registry change.
+
+## Round 473 — 2026-12-01
+
+- Scope correction: R082/R083 concern the (2,2)-strength S_{2,2}, not full Schmidt rank; manuscript and registry wording fixed; open problem recorded.

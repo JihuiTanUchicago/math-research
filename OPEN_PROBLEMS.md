@@ -187,3 +187,5 @@ Update (round 380): LB34 minus one is proved for p = 1 mod 3 (R050); for p = 2 m
 Update (round 381): LB34 minus one is proved for all primes (R050). Open: LB34 minus two (p = 5: impossible within LB34's pure parts, r393 UNSAT; p = 7 and 13 within R050's pure parts UNKNOWN; restricted row sets near the second chain end UNSAT).
 
 - Round 468: OPEN_PROBLEMS-relevant: quartic strength hardness (S_{2,2}) now claimed (R082, PENDING AUDIT); membership of str over C in NP not addressed.
+
+- Round 473: open: is full quartic strength (Schmidt rank, allowing linear*cubic products) NP-hard? R082/R083 cover only S_{2,2}.

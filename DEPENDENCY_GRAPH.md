@@ -383,3 +383,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R083 (round 471): R077 (field-free variant via Quinlan, as in R002), R078-R082 -> R083.
 
 - Round 472: manuscript and a negative note.
+
+- Round 473: wording only.

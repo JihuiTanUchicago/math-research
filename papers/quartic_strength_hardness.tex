@@ -4,12 +4,13 @@
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \newcommand{\str}{\operatorname{str}}\newcommand{\rk}{\operatorname{rank}}\newcommand{\C}{\mathbb C}
-\title{Computing the strength of quartic forms is NP-hard over every field of characteristic not two}
+\title{Computing the $(2,2)$-strength of quartic forms is NP-hard over every field of characteristic not two}
 \author{Draft from the math-research archive (status: pending audit)}
 \date{December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-The strength (Schmidt rank) of a quartic form $f$ is the least $t$ with $f=\sum_{i\le t}g_ih_i$, $g_i,h_i$ quadratic. We show that
+The $(2,2)$-strength $S_{2,2}(f)$ of a quartic form $f$ is the least $t$ with $f=\sum_{i\le t}g_ih_i$, $g_i,h_i$ quadratic. (The full strength, or
+Schmidt rank, also allows products of a linear and a cubic form; it is not treated here.) We show that
 for every field $F$ of characteristic $\ne2$ deciding $\str_F(f)\le t$ is NP-hard for quartics with coefficients in $\{0,\pm1\}$
 (NP-complete over each finite field of odd characteristic), and the constructed instances have strength $t$ or $t+1$. The proof transfers a reduction for exterior quartics over $\mathbb F_2$ to the commutative setting; the main new
 ingredients are a symmetric high-rank forcing theorem, based on a bound for linear spaces of nilpotent symmetric matrices and
@@ -17,7 +18,9 @@ Witt's extension theorem, and an anchor built from disjoint blocks.
 \end{abstract}
 
 \section{Introduction}
-Strength was introduced by Schmidt and reappears in additive combinatorics and commutative algebra. Brand, Kaski and Wang
+Strength (Schmidt rank) was introduced by Schmidt and reappears in additive combinatorics and commutative algebra; $S_{2,2}$ is its
+restriction to products of two quadrics, the $\lambda$-strength for $\lambda=(2,2)$ in the notation of Brand, Kaski and Wang. Throughout, $\str$ denotes
+$S_{2,2}$. Brand, Kaski and Wang
 (arXiv:2607.02241) connected partition-type ranks to multiplicative complexity and proved NP-hardness of the slice strength
 $S_{d-1,1}$ ($d\ge3$) and the two-slice strength $S_{d-2,1,1}$ ($d\ge4$) in characteristic zero. Their methods do not cover $S_{2,2}$,
 the strength of quartics. We prove:
@@ -128,7 +131,8 @@ are polynomial in $m$ and the coefficients lie in $\{0,\pm1\}$. \qed
 \begin{remark}
 Over $\mathbb F_2$ and in the exterior algebra the same scheme with alternating lifts gives a linear-parameter reduction (archive
 result R007). Over a general field the sharper nilpotence bound is replaced by Quinlan's theorem, which only worsens polynomial
-thresholds. The commutative case of characteristic $2$ (where quadratic and bilinear forms differ) is left open.
+thresholds. Whether full strength (allowing linear-times-cubic products) is NP-hard is open: a product $\ell c$ is not controlled by the
+forcing theorem. The commutative case of characteristic $2$ (where quadratic and bilinear forms differ) is left open.
 \end{remark}
 
 \paragraph{Status.} Archive registry R077--R083, pending independent audit; the general-field lemma was calibrated by brute force over $\mathbb F_3,\mathbb F_5$. The forward direction of Theorem~\ref{thm:rel} was

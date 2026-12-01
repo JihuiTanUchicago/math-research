@@ -235,3 +235,15 @@ support, which is at most \(n\). With \(f(a)=\Theta(\sqrt a)\) (algebraically cl
 LOWER_BOUND_METHODS_NOTES.md (\(n/4\), \((n-1)/3\)). The anchor of R080 illustrates it: strength exactly \(s\) with \(n=\Theta(s\ell)=\Theta(s^{5/2})\),
 i.e. \(\sigma=\Theta(n^{2/5})\). Conclusion: these tools are hardness tools (they pin down the strength of *constructed* instances), not
 lower-bound tools for explicit families; no new explicit lower bound. Recorded as a failed approach (F027).
+
+## Round 473: scope correction, (2,2)-strength versus full strength
+
+Correction of wording used since round 464: R082/R083 concern \(S_{2,2}\) (sums of products of two quadrics), the \(\lambda=(2,2)\) strength of
+Brand–Kaski–Wang, not the full strength (Schmidt rank), which also allows products \(\ell\cdot c\) of a linear and a cubic form. The forcing
+theorem R079 does not control such products: a linear factor \(\ell\) can absorb a whole hyperplane section, and no inequality of the
+form \(S_{2,2}(f|_{\ell=0})\ge S_{2,2}(f)-O(1)\) is known for our instances. Manuscript title, abstract, introduction and remark corrected; registry
+entries R082, R083 annotated. Whether full quartic strength is NP-hard is recorded as open (OPEN_PROBLEMS.md).
+
+Candidate route (not attempted yet): extend R079 to decompositions \(\sum\ell_ic_i+\sum g_jh_j\) by tracking the linear factors in the pure-\(Y\) and
+\((2,2)\) comparisons; probes of high rank in \(Y\) cannot be produced by \(\ell_ic_i\) with \(\ell_i\in X\), and \(\ell_i\in Y\) contribute bounded-rank pieces
+(each \(\ell c\) restricted to \(Y\)-degree 2 has rank \(\le2\cdot\)?) — to be checked.
