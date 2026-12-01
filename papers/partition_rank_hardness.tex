@@ -52,10 +52,10 @@ Bl\"aser et al.\ (SODA 2021, Thm.~1.4/5.1) prove that deciding $\sr(T)\le r$ is 
 
 \section{Inapproximability}
 \begin{lemma}[constant-sum labelling]\label{lab}
-Let $H$ be a $3$-partite $3$-uniform hypergraph in which every edge either contains a vertex of degree one (a \emph{private} vertex) or belongs to a set $M$ of pairwise vertex-disjoint edges, and no two distinct edges with private vertices share both of their other two vertices. Then there are labels, injective on each part, such that every edge has the same label sum $K$. Consequently the edge set is an antichain in the product of the three label orders.
+Let $k\ge2$ and let $H$ be a $k$-partite $k$-uniform hypergraph in which every edge either contains a vertex of degree one (a \emph{private} vertex) or belongs to a set $M$ of pairwise vertex-disjoint edges, and no two distinct edges with private vertices share all of their other $k-1$ vertices. Then there are labels, injective on each part, such that every edge has the same label sum $K$. Consequently the edge set is an antichain in the product of the $k$ label orders.
 \end{lemma}
 \begin{proof}
-Let $N$ be the number of vertices and $K=4^{N+5}$. Give fresh powers $4^j$ to two vertices of each $M$-edge and set the third to $K$ minus their sum; give fresh powers to all remaining vertices of degree $\ge2$; give each private vertex $K$ minus the labels of the other two vertices of its edge. Every label is $\alpha K+\sum_j \epsilon_j4^j$ with $\alpha,\epsilon_j\in\{-1,0,1\}$, and such balanced base-4 expansions are unique. Distinct vertices receive distinct signed sets of powers: this is clear for non-private vertices, and for private vertices it follows from the hypothesis on edges with private vertices and from the disjointness of $M$. If $e\le e'$ coordinatewise and both sums equal $K$, then $e$ and $e'$ have equal labels in every part, hence $e=e'$.
+Let $N$ be the number of vertices and $K=4^{N+5}$. Give fresh powers $4^j$ to all but one vertex of each $M$-edge and set the last one to $K$ minus their sum; give fresh powers to all remaining vertices of degree $\ge2$; give one private vertex of each remaining edge $K$ minus the labels of the other vertices of its edge (other private vertices of that edge get fresh powers). Every label is $\alpha K+\sum_j \epsilon_j4^j$ with $\alpha\in\{-1,0,1\}$, $\epsilon_j\in\{-1,0,1\}$ (for $k>3$, $\alpha$ ranges over a bounded set and one takes base $2k$ instead of $4$), and such balanced base-4 expansions are unique. Distinct vertices receive distinct signed sets of powers: this is clear for non-private vertices, and for private vertices it follows from the hypothesis on edges with private vertices and from the disjointness of $M$. If $e\le e'$ coordinatewise and both sums equal $K$, then $e$ and $e'$ have equal labels in every part, hence $e=e'$.
 \end{proof}
 
 \paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge. Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
@@ -142,4 +142,18 @@ Exact partition rank over $\mathbb F_2$ by SAT (all bipartitions, all multisets 
 
 \section{Context}
 In the archive, rounds 535--536 show that the antichain (slice-cover) lower bound fails for partition rank as soon as $(2,2)$-terms are allowed (failed approaches F035, F036), which is why a direct vertex-cover reduction does not transfer. The copy construction sidesteps this by a contraction argument instead of a support-based lower bound.
+
+\section*{References}
+\begin{itemize}\setlength\itemsep{0pt}
+\item K.~Adiprasito, D.~Kazhdan, T.~Ziegler, On the Schmidt and analytic ranks for trilinear forms, arXiv:2102.03659.
+\item P.~Awasthi, M.~Charikar, R.~Krishnaswamy, A.~K.~Sinop, The hardness of approximation of Euclidean $k$-means, arXiv:1502.03316 (Corollary 15).
+\item M.~Bl\"aser, C.~Ikenmeyer, V.~Lysikov, A.~Pandey, F.-O.~Schreyer, On the orbit closure containment problem and slice rank of tensors, SODA 2021.
+\item C.~Brand, P.~Kaski, J.~Wang, Partition rank and algebraic circuit lower bounds, arXiv:2607.02241.
+\item M.~Chleb\'{\i}k, J.~Chleb\'{\i}kov\'a, Complexity of approximating bounded variants of optimization problems, Theoret.\ Comput.\ Sci.\ 2006.
+\item I.~Dinur, S.~Safra, On the hardness of approximating minimum vertex cover, Ann.\ of Math.\ 2005.
+\item T.~Karam, Simple proofs for lattice coverings and sparse tensors, arXiv:2311.03344.
+\item W.~Sawin, T.~Tao, Notes on the slice rank of tensors (2016).
+\item Global and fixed-terminal cuts in digraphs, arXiv:1612.00156 (hardness of vertex cover on $k$-partite graphs).
+\item Lower bounds on the strength of the determinant, arXiv:2607.21015 (Question 6.1).
+\end{itemize}
 \end{document}

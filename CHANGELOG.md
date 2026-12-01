@@ -1343,3 +1343,4 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 564 (2026-12-01)
 - C563 time-boxed attempt: geometric reformulation (flat limits of V(G1,G2) under the 4-group torus; bad chambers produce a linear component plus a degree-3 determinantal component); multihomogeneous special case proved; general case open. Sub-question paused.
+- Round 564b: paper: labelling lemma stated for k-partite k-uniform hypergraphs (used by R101), references section added.
