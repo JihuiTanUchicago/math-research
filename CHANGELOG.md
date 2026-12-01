@@ -935,3 +935,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 463 — 2026-12-01
 
 - Direction change: single-product upper-bound programme closed at R076. New plan in proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md (R007/R008 positioning; explicit lower bounds). LITERATURE.md: Brand–Kaski–Wang 2026 does not cover S_{2,2}, exterior algebra, char 2, or FPT. No registry change.
+
+## Round 464 — 2026-12-01
+
+- R007 transfer analysis to ordinary quartic strength S_{2,2}: gadgets transfer in char != 2; the forcing step (R006/R029) is the obstacle; plan for a symmetric R006. proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md. No registry change.
