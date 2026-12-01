@@ -1,0 +1,1 @@
+n=3: 200 plane-supported tensors, sr != cover in 0; (cover, sr) [((1, 1), 79), ((2, 2), 88), ((3, 3), 33)] (0s)

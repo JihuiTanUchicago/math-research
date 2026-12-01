@@ -1276,3 +1276,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 542 (2026-12-01)
 - R095 self-contained: constant-sum antichain labelling lemma and re-partitioned gadget replace BILPS Lemma 5.3; checks r542_label.py, r542_two.py (minUnsat up to 2); note papers/partition_rank_hardness.tex extended.
+
+## Round 543 (2026-12-01)
+- Audit of Tao-Sawin hypothesis for R095 (antichain support, any field; Karam Prop 1.3); SAT check r543_ts.py (260 plane-supported tensors). Link of F035/F036/pair-injective evidence to Karam Question 5.2.
