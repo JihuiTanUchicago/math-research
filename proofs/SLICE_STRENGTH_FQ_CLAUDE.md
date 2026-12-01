@@ -163,3 +163,13 @@ other multidegree parts vanish, e.g. \((3,0,0)\): \(\sum_sa_{s1}a_{s2}a_{s3}=0\)
    bound for pr would need control of how the \((2,1,0)\)- and \((1,2,0)\)-cancellations interact with the canonical blocks. I could not close it.
 Conclusion: no proof; the question "is the product rank of every 3-tensor equal to its tensor rank (over finite fields)" stays open in this project,
 supported by exhaustive \(2\times2\times2\), \(2\times2\times3\) data over \(\mathbb F_2\). The Chow-rank hardness route stays paused (F034).
+
+## Round 535: partition rank of set-multilinear 4-tensors over F2
+
+Literature check (2026-12-01): Bläser et al. (SODA 2021) prove NP-hardness of slice rank; Brand-Kaski-Wang (arXiv:2607.02241) treat symmetric slice rank and Naslund partition ranks; no NP-hardness result for full partition rank with d >= 4 was found.
+
+Exact SAT (experiments/s22/r535_prk.py, all 7 split types, all multisets of term types):
+- 16 random sparse antichain supports (n = 2, 3): partition rank = slice cover in every case.
+- Structured instance T = sum x_a y_b z_{n-1-a} w_{n-1-b}: antichain support, slice cover = slice rank = n (n = 2, 3), partition rank 1. So the antichain lower bound does not survive (2,2) terms (F035).
+
+Consequence: the slice-cover reduction behind R092/R093 does not extend directly to partition rank; a reduction needs supports whose pair projections are "non-product" (no rank-1 matrix pattern across any 2|2 split). Next: test supports built from vertex-cover gadgets with distinct indices in all four groups (no shared pair structure) and search for any (2,2) gain.

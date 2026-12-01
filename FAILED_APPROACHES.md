@@ -108,3 +108,5 @@ object; our hardness (R007/R083) and FPT (R008) results do not provide such an a
 ## F033 (round 518): exact SAT computation of S22/full exterior strength is limited to about 8 variables (4 min per value); direct tests of restriction robustness on R082/R007 instances (dozens of variables) are infeasible. Only one-block models can be tested.
 
 ## F034 (round 528): Chow rank hardness via tensor rank needs pr(T) >= tr(T) for 3-tensors (a Comon-type question; symmetric analogue false by Shitov). Only tr <= 6 pr obtained; evidence pr = tr on all 2x2x2 over F2. Route paused.
+
+## F035 (round 535): partition rank hardness for d=4 via the antichain/slice-cover (Sawin-Tao) bound fails. The bound holds for slice rank only: T = sum_{a,b} x_a y_b z_{n-1-a} w_{n-1-b} has antichain support and slice cover n, but partition rank 1 via the (2,2) split {1,3}|{2,4} (SAT-verified n=2,3; r535_struct.txt). Any hardness proof for partition rank must control (2,2) terms, e.g. by supports with no product structure across a pair split. Random sparse antichain supports (n=2,3, 16 instances) showed no gap (r535_prk_n*.txt).

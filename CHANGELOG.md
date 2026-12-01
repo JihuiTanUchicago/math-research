@@ -1249,3 +1249,6 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## Round 534 — 2026-12-01
 
 - Next-target assessment proofs/NEXT_TARGETS_CLAUDE.md: chosen target partition rank of 4-tensors over finite fields; first step defined.
+
+## Round 535 (2026-12-01)
+- Partition rank of set-multilinear 4-tensors over F2 by exact SAT (r535_prk.py). Random antichain supports: no gap with slice cover. Structured antichain instance has partition rank 1 but slice cover n: the Sawin-Tao antichain bound fails for partition rank (F035). Literature: no NP-hardness of partition rank for d >= 4 found.

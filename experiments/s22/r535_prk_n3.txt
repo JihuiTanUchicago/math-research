@@ -1,0 +1,6 @@
+n=3 |T|=2 antichain: partition rank 1 (types (1,)), slice cover 1  (0s)
+n=3 |T|=5 antichain: partition rank 2 (types (0, 2)), slice cover 2  (0s)
+n=3 |T|=3 antichain: partition rank 1 (types (3,)), slice cover 1  (0s)
+n=3 |T|=4 antichain: partition rank 2 (types (0, 0)), slice cover 2  (0s)
+n=3 |T|=4 antichain: partition rank 2 (types (1, 1)), slice cover 2  (0s)
+n=3 |T|=3 antichain: partition rank 2 (types (0, 1)), slice cover 2  (0s)
