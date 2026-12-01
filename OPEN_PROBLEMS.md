@@ -223,3 +223,7 @@ If the support of a 4-tensor is an antichain both for (lex(x1,x2), x3, x4) and f
 ## C549: quartic strength on R097-type supports (round 549) [special case of Question 6.1 of arXiv:2607.21015]
 
 For a set-multilinear quartic whose support has an injective antichain 3-projection, is str = slice covering number? (R098 proves the cubic analogue.) Exact F2 evidence: 60 supports (n = 2). The degeneration argument of R098 needs a linear factor; quartic products G H with deg G = deg H = 2 are the obstacle.
+
+## C565: geometric rank on antichain supports (round 565)
+
+Is GR(T) = slice covering number for 3-tensors with antichain support? Evidence: 25 point-count estimates (n = 3). Would transfer R100-R102 hardness/inapproximability to geometric rank.
