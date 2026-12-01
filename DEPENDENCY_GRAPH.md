@@ -401,3 +401,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R086 (round 480): R007 (+R080 anchor) -> R086 (S_{2,2} over F_2[x] NP-complete).
 
 - Round 481: verification only.
+
+- R087 (round 482): R004, R006, R007 (field check), R080, R086 -> R087.

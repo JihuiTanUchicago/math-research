@@ -1007,3 +1007,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 481 — 2026-12-01
 
 - R086 verified: forward decomposition uses disjoint factor pairs; computer check in F_2[x] (r481.py, with controls). Detailed manuscript: section on characteristic two.
+
+## Round 482 — 2026-12-01
+
+- New: R087 (PENDING AUDIT): exterior strength and S_{2,2} NP-complete over every F_{2^k}; with R083, S_{2,2} NP-complete over every finite field.

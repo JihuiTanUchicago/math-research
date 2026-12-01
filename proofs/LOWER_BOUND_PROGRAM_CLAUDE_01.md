@@ -389,3 +389,24 @@ from their generators. Probes are in fresh variables. So all factor pairs have d
 disjoint cofactor, \(yz\)-part in \(yzD\) over \(\mathbb F_2\): all true. Controls: shifting a column of block 0 can coincide with another legal
 parameter choice (4/7 pass, not discriminating); breaking the fixed entry (0,0) fails in 7/7. The detailed manuscript has a new section
 "Characteristic two" (conditional on R007). R086 stands as stated.
+
+## Round 482: R087, every finite field of characteristic two
+
+Over \(F=\mathbb F_q\), \(q=2^k\), the exterior algebra is still commutative (\(\Lambda(V)=F[x]/(x_i^2)\)). Field dependence of the exterior chain:
+- **R001** (contraction identity), **Lemma 2** (linear syzygy), the guard and ideal arguments of R007: field-free.
+- **R006**: the low-rank dual representative lemma uses Quinlan's theorem, valid over every field; alternating normal forms exist over
+  every field; explicit probes have rank \(2\ell\) over every field. Field-free.
+- **R004** (HALF_DIMENSION.md): the only field-specific steps are counts. H2: the \(x\in V^*\) lying in the radical of some nonzero \(C\in U'\)
+  number at most \((q^u-1)q^{\,n-4r-2}<q^n\) (radical codimension \(=\operatorname{rank}C\ge4r+2\), \(u\le2r\)). H4(iii): at most \((q^r-1)q^{\,n-4r-2}<q^{n-1}\) bad
+  \(x\). H4(iv): more than \(q^{n-1}\) good \(x\) span \(V^*\) (a proper subspace has at most \(q^{n-1}\) elements). All hold verbatim with \(2\) replaced by \(q\).
+- **R007 §2** (3-SAT encoding): over \(\mathbb F_q\) the SAT variables may take non-Boolean values; add the Boolean blocks
+  \(\begin{pmatrix}1&x\\x&x\end{pmatrix}\) of R081 (\(x^2=x\iff x\in\{0,1\}\) in a field). \(s=2m+N\).
+- **Anchor**: use the disjoint-block anchor (R080 shape), whose span has minimum nonzero rank \(2\ell>8s\), the hypothesis of R004.
+
+**Theorem R087.** For every \(q=2^k\): deciding exterior strength \(\sigma(Q)\le t\) for \(Q\in\Lambda^4\mathbb F_q^n\) is NP-complete, and deciding \(S_{2,2}(f)\le t\) for
+multilinear quartics \(f\in\mathbb F_q[x]\) is NP-complete. Together with R083: **\(S_{2,2}\) of quartics is NP-complete over every finite field.**
+*Proof.* The R007 chain with the changes listed above gives the exterior statement over \(\mathbb F_q\) (NP membership: certificate of \(t\) pairs).
+The polynomial statement follows exactly as R086 (quotient homomorphism for the NO side; disjoint factor pairs in the forward
+decomposition, which the Boolean blocks do not affect since each block's factors \(F_i,G_i\) use only that block's outputs). \(\square\)
+Status: depends on R004, R006, R007 (PENDING AUDIT; AI audits found no gap) and on this round's field check (not independently
+reviewed). No computation this round.

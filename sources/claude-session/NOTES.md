@@ -4769,3 +4769,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rl (round 480) R086 char-2 via exterior hom; F029 gauge obstacle.
 
 ## 6rm (round 481) R086 verified (disjointness + r481). Manuscript char-2 section.
+
+## 6rn (round 482) R087 all finite fields; next: manuscript statement update, then (b) FPT second attempt or (c) rigidity survey.
