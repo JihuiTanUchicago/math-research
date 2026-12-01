@@ -4611,3 +4611,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ok (round 401) Lemma M: f = indicator of pi_E-components avoiding L_D. Rows <= 4 candidates for mixed; data <= 1. Leaf-level analysis needed to close R057.
 
 ## 6ol (round 402) Lemma E: disjoint equal-type pair -> partner equal type -> 0 rows. r419: remaining covered rows are grounded classes themselves. Need: non-grounded rows not covered.
+
+## 6om (round 403) r420: remaining configs: 4 grounded classes, all isolated. Isolation lemma -> R057 all primes. Proof = exclude translate coincidences of pairs of G.

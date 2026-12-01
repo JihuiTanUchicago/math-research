@@ -1,0 +1,1 @@
+r420 p=11 lambda=3, remaining R057 configurations (a disjoint pair, different/different types, not P=P'): (grounded classes, other classes in their components, of which yzw, of which rows): (4, 0, 0, 0) 6600

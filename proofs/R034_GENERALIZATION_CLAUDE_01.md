@@ -2003,3 +2003,24 @@ longer path. Since the grounded \(yzw\)-classes of a disjoint pair of different 
 lie on one line (section 50) and a sharing pair grounds one class, this would give
 at most \(1+1=2\) rows. To prove: in these configurations a row that is not itself
 grounded is not covered (leaf analysis).
+
+## 57. Remaining configurations: grounded classes are isolated (round 403)
+
+**Data** (`r420.py`, \(p=11\), \(\lambda=3\), all 6 600 remaining configurations: a
+disjoint pair, both pairs of different types, \(P\neq P'\)): there are exactly four
+grounded classes and **each of them is an isolated vertex** of the union graph
+(its component contains nothing else).
+
+**Consequence.** If this "isolation lemma" holds for all primes, the covered rows
+in these configurations are exactly the grounded classes that are rows. The
+grounded \(yzw\)-classes of a disjoint pair of different types lie on one line
+(section 50, at most one row), and a sharing pair grounds one class, so at most 2
+rows; with R058, Lemma Z, Lemma E and C2 for \(P=P'\) this would prove R057 for all
+primes.
+
+**Isolation lemma, what remains.** For a grounded class \(G=[tm']\) (\(t\in m\), \((m,m')\) a
+pair) an edge at \(G\) needs one of its three pairs \((t,m'_1)\), \((t,m'_2)\), \(m'\) to be a
+translate of one of \(a,b,c,d\) with a non-grounding third variable. The pair \(m'\)
+with third variable \(t\) is the grounding itself; every other coincidence has to be
+excluded by the partner classes of section 53 (group-by-group comparison as in
+R058). Not yet written.

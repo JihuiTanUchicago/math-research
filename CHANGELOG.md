@@ -669,3 +669,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 402 — 2026-12-01
 
 - R057: Lemma E proved (disjoint equal-type pair forces equal-type partner; with Lemma Z no row); data: in the remaining configurations every covered row is itself grounded (r419.py).
+
+## Round 403 — 2026-12-01
+
+- R057: in the remaining configurations every grounded class is isolated (r420.py, p = 11); isolation lemma would finish R057 for all primes (section 57).
