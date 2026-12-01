@@ -4599,3 +4599,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6oe (round 395) r413: comp(K0) = {K0} or path K0-v-K1 (joins grounds), <=1 row. r414: C2 rows only if P=P' or all four cross pairs share. Proofs open.
 
 ## 6of (round 396) C2(a) P=P' proof: G1,G2 on line l(a_alpha b_beta). All-sharing: c,d=(a_i,b_j); disjoint -> P+P'=(a1+b_j')(a2+b_j). Joining: g^e c = a with g^e s'=s -> K0-v-K1. r415 confirms.
+
+## 6og (round 397) r416: pi1 edges at K0 only via pairs {s,x},{s,y} with s->s (or grounding); {x,y} or s->other never (p11,13). e=0 {x,y} case proved (forces d=a, grounding).

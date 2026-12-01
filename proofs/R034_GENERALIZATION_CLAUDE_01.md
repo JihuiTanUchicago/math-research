@@ -1843,3 +1843,21 @@ the third variables lies in the partner monomial, when the edge is a grounding).
 Data (`r415.py`, \(p=11\)): every joined component (10 320) arises this way. Open:
 that no other \(\pi_1\)-edge at \(K_0\) exists (the cases where the pair of \(K_0\) used is
 \(\{x,y\}\), or \(g^es'=x\)), and that \(v\), \(K_1\) have no further edges.
+
+## 51. Which pi1-edges occur at K0 (round 397)
+
+`r416.py` lists, for every valid both-sharing configuration, every occurrence of a
+translate \(g^e(s',z')\) (\(z'\in\{x',y'\}\)) inside \(K_0=\{s,x,y\}\):
+
+| \(p\), \(\lambda\) | grounding (third variable = \(g^e\) of the other monomial) | pair \(\{s,x\}\), \(g^es'=s\) | pair \(\{s,y\}\), \(g^es'=s\) | pair \(\{x,y\}\) or \(g^es'\ne s\) |
+|---|---|---|---|---|
+| 11, 3 | 1032 | 5160 | 5160 | 0 |
+| 11, 2 | 1032 | 5160 | 5160 | 0 |
+| 13, 3 | 1224 | 7344 | 7344 | 0 |
+
+So the only \(\pi_1\)-edges at \(K_0\) are the joining mechanism of section 50. The
+excluded cases must be killed by the trace condition; proved so far only for
+\(e=0\) with the pair \(\{x,y\}\): then \(c=(x,y)\) shares with \(a\) and \(b\) (\(\mathrm{sig}(c)=\emptyset\)),
+so \(\mathrm{sig}(d)=\emptyset\) forces \(d=(x,s)=a\), and the occurrence is the grounding
+\(t=s\in d\). The general case (\(e\ne0\), or \(g^es'=x\)) is open, as are the
+statements about further edges at \(v\) and \(K_1\).

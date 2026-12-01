@@ -1,0 +1,3 @@
+r416 p=11 lambda=3: {'grounding': 1032, ('{s,x}', 's->s'): 5160, ('{s,y}', 's->s'): 5160}
+r416 p=11 lambda=2: {'grounding': 1032, ('{s,x}', 's->s'): 5160, ('{s,y}', 's->s'): 5160}
+p 13 lambda 3 {'grounding': 1224, ('{s,x}', 's->s'): 7344, ('{s,y}', 's->s'): 7344}

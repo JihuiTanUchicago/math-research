@@ -645,3 +645,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 396 — 2026-12-01
 
 - R057 partial proofs: C2 for P = P' (at most one row), structure of the all-sharing case (P + P' = product of two binomials when both pairs are disjoint), joining mechanism for the component of K0 (r415.py confirms it is the only one at p = 11).
+
+## Round 397 — 2026-12-01
+
+- R057: classification of pi1-edges at K0 (only the joining mechanism occurs, p = 11, 13; r416.py); e = 0 sub-case of the excluded cases proved.
