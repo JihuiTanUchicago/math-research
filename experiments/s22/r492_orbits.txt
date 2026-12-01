@@ -1,0 +1,6 @@
+166656 dim 2 killers 21 orbit reps under <12 random stabilizer elements>: 1 6.6s
+166656 dim 3 killers 675 orbit reps under <12 random stabilizer elements>: 2 6.7s
+166656 dim 4 killers 651 orbit reps under <12 random stabilizer elements>: 2 7.7s
+357120 dim 2 killers 49 orbit reps under <12 random stabilizer elements>: 1 96.3s
+357120 dim 3 killers 707 orbit reps under <12 random stabilizer elements>: 3 96.4s
+357120 dim 4 killers 651 orbit reps under <12 random stabilizer elements>: 4 97.4s

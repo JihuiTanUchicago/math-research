@@ -547,3 +547,22 @@ Note the orbit 045+123 is \(xuv\oplus x'u'v'\): R088 there includes \(s(xuv\oplu
    rounds 489/490, wrong for 10 variables); fixed to \(V_2[0]\) before the runs above. Controls on 10 variables (`r491_control.txt`): class 5 plus \(xuv\),
    2 pairs found with the rank-4 path on and with it off (2/2).
 Consequence: in at most 7 variables, adding an \(xuv\) on fresh variables always raises a-strength by exactly 1.
+
+## Round 492: 2+2 additivity, first-order analysis and symmetry reduction (no decision yet)
+
+Target: \(s(T_1\oplus T_2)=4\) for \(T_1,T_2\) among the two strength-2 orbits of R088 (A = orbit 166656, rep 024+025+035+125+134;
+B = orbit 357120, rep 045+123 = \(xuv\oplus x'u'v'\)); 12 variables, exclude 3 pairs.
+
+1. **Stabilizers** (`r492_stab.py`): backtracking on basis images with trilinear values gives \(|\mathrm{Stab}(A)|=120960=|GL_6(\mathbb F_2)|/166656\), confirming
+   the orbit size of R088 independently.
+2. **Killer orbits** (`r492_orbits.txt`): under 12 random stabilizer elements (each checked to fix \(T\) as a polynomial), the killers of \(A\) of dim 2, 3, 4
+   (21, 675, 651) fall into 1, 2, 2 classes; for \(B\) (49, 707, 651) into 1, 3, 4 classes. Using a possibly smaller generated group can only split
+   orbits, so these representatives cover all killers.
+3. **Lemma FO-SPLIT** (`r492_fo_split.txt`): for split dim-6 killers \(K_1+K_2\) with forced quadrics independent on both sides, shape (3,3) is excluded
+   (odd blocks); shapes (2,4), (4,2) never satisfy the hypothesis (4 forced quadrics in 2 leftover variables are dependent). Settled this way:
+   129600 (A+A), 60480 (A+B), 28224 (B+B) killers.
+4. **Direct FO on representatives** (`r492_split6.txt`): 37 representative split dim-6 killers; 3 have no full-rank \(\pi\) (excluded), the other 34 have
+   112 to 6720 full-rank FO solutions each. Sampling of random split killers (r492_fo6.py) agrees (FO-pass 30/40 to 40/40).
+Conclusion: unlike \(\det_3\oplus\det_3'\) (archive round 244, settled by FO alone), FO is weak here; the 2+2 case needs the fixed-form step
+(one \(Sp(6)\)-gauge SAT per full-rank \(\pi\), about \(10^5\) calls before further reduction by \(\mathrm{Stab}(K)\)), plus graph shapes (including the
+diagonal graph killers for \(T_1\cong T_2\)) and forms of rank \(\le5\). Not decided this round.

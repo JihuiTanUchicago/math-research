@@ -1,0 +1,5 @@
+166656 {2: {'n': 21, 'fqi': 21, 'nonfqi': 0, 'fo_pass_fqi': 0}, 3: {'n': 675, 'fqi': 360, 'nonfqi': 315, 'fo_pass_fqi': 0}, 4: {'n': 651, 'fqi': 0, 'nonfqi': 651, 'fo_pass_fqi': 0}} 1.2s
+357120 {2: {'n': 49, 'fqi': 49, 'nonfqi': 0, 'fo_pass_fqi': 0}, 3: {'n': 707, 'fqi': 168, 'nonfqi': 539, 'fo_pass_fqi': 0}, 4: {'n': 651, 'fqi': 0, 'nonfqi': 651, 'fo_pass_fqi': 0}} 1.3s
+pair 166656 + 166656: split dim-6 killers: FO-SPLIT applies & excluded 129600, FO survivors 0, FQI fails (not settled) 353367
+pair 166656 + 357120: split dim-6 killers: FO-SPLIT applies & excluded 60480, FO survivors 0, FQI fails (not settled) 462315
+pair 357120 + 357120: split dim-6 killers: FO-SPLIT applies & excluded 28224, FO survivors 0, FQI fails (not settled) 535423

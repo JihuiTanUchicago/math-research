@@ -1061,3 +1061,7 @@ GitHub Actions run 46620607065 on commit 733c29f produced 38 checked timeout art
 ## Round 491 — 2026-12-01
 
 - R089 [comp + literature]: ADD-K2 for every cubic in <= 7 variables over F2 (11 orbits; strengths <= 2). r488 graph-shape V2 offset bug fixed (did not affect 9-variable runs).
+
+## Round 492 — 2026-12-01
+
+- 2+2 additivity (orbits 166656, 357120 of R088): stabilizer orders confirmed, killer orbit reps, FO-SPLIT and direct FO; FO weak (34 of 37 rep killers pass). Not decided.
