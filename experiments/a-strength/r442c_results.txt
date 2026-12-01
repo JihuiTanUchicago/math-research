@@ -2,3 +2,6 @@ p 17 lambda 3 exhaustive 277440 of 277440 | rows histogram {1: 11428, 2: 177309,
 p 17 lambda 3 exhaustive 277440 of 277440 | rows histogram {1: 11004, 2: 178019, 3: 78244, 4: 9905, 5: 268} | six-row params (c,d,f,g,h,rows): []
 p 19 lambda 3 exhaustive 248063 of 380000 | rows histogram {1: 9514, 2: 166882, 3: 64279, 4: 7211, 5: 177} | six-row params (c,d,f,g,h,rows): []
 p 19 lambda 3 exhaustive 248024 of 380000 | rows histogram {1: 9512, 2: 167079, 3: 64109, 4: 7151, 5: 173} | six-row params (c,d,f,g,h,rows): []
+p 19 lambda 3 exhaustive 248513 of 250000 | rows histogram {1: 9511, 2: 166928, 3: 64644, 4: 7253, 5: 177} | six-row params (c,d,f,g,h,rows): []
+p 19 lambda 3 exhaustive 124074 of 131937 | rows histogram {1: 4753, 2: 83179, 3: 32413, 4: 3648, 5: 81} | six-row params (c,d,f,g,h,rows): []
+p 19 lambda 3 exhaustive 116170 of 116170 | rows histogram {1: 3913, 2: 78810, 3: 30046, 4: 3330, 5: 71} | six-row params (c,d,f,g,h,rows): []

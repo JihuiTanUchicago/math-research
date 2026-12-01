@@ -827,3 +827,7 @@ Both calibrated pure lists have cubic rank 259, leaving 35 kernel variables per 
 ## Round 438 — 2026-12-01
 
 - Exhaustive family scan: no six-row pair at p = 17 (554 880 configurations), none in half of p = 19 (r442c.py).
+
+## Round 439 — 2026-12-01
+
+- Family scan at p = 19 99 percent complete, no six-row pair; six-row pairs appear only at p = 11, 13 (small-prime coincidences).

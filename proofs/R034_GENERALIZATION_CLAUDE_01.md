@@ -2774,3 +2774,15 @@ So in this family six-row pairs occur at \(p=11,13\) but not at \(p=17\): the sm
 coincidence picture of section 85 is supported again (with the corrected list of
 special primes 7, 11, 13 for \(\lambda=3\), the first two from other structures or families).
 The remaining part of \(p=19\) is scheduled next.
+
+## 93. Family scan at p = 19 nearly complete (round 439)
+
+Further chunks of `r442c.py` at \(p=19\), \(\lambda=3\): indices 628 024 to 876 536 (248 513),
+248 063 to 372 136 (124 074) and 878 024 to 994 193 (116 170, complete). Together with
+section 92, 984 844 of the 994 194 parameter sets (99.06 %) are done; the gaps are
+372 137 to 379 999 and 876 537 to 878 023. Maximum 5 rows throughout; **no six-row
+pair**. So in this family: six rows at \(p=11,13\), none at \(p=17\) and (up to 0.94 %) \(p=19\).
+For \(\lambda=3\): \(3^2+2=11\) and \(3^2+3+1=13\), i.e. different small polynomials vanish at
+the two primes where the family produces six rows; the six-row pairs look like
+small-prime coincidences, and the hoped-for density \(1/3\) for \(\lambda=3\) (section 91) is not
+supported for large \(p\).
