@@ -863,3 +863,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 445 — 2026-12-01
 
 - Manuscript: R067 added to Section 5 (Theorem thm:mixed). Exhaustive (|sigma|,|L|)=(1,2) at p=7 (all) and p=11 (one permutation): R067 bound persists. r447.py.
+
+## Round 446 — 2026-12-01
+
+- (|sigma|,|L|)=(1,2): the two-unit configurations are exactly four explicit families (r448.py, p=7 and 11). Section 100. No registry change.

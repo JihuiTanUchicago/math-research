@@ -2934,3 +2934,24 @@ configurations equals the \((1,1)\) count (\(6\cdot4(p-1)p^2\) at \(p=7\), \(4(p
 which suggests the second unit again comes from a single coupled \(l\); unlike \((1,1)\), two-unit
 configurations also occur with \(\varepsilon=1\) (e.g. the \(\lambda=3\) maxima listed). Extending the proof of
 R067 to \(|L|\ge2\) requires the \(X\)-group chain with several \(l\); not done.
+
+## 100. The case |sigma| = 1, |L| = 2: location of the second unit (round 446, data)
+
+`r448.py`: exhaustive over one group permutation (\(s\) at index 0, all \(x,y\), \(d\), pairs \(L\), \(\varepsilon\)); for every
+configuration with two \(yzw\) units, write each \(l\in L\) as \(l=g^{kd}a\) (\(a\in\{x,y\}\) in the group of \(l\), \(\sigma=g^ds\)).
+Runs: \((p,\lambda)=(7,3)\) perm 0, \((11,3)\) perm 0, \((11,2)\) perm 3 (`r448_results.txt`). In all three runs the
+two-unit configurations are exactly four families, each with \(p^2(p-1)\) members:
+
+| \(\varepsilon\) | \(L\) |
+|---|---|
+| 0 | \(\{g^{-d}x,\ g^{-2d}x\}\) |
+| 0 | \(\{g^{-d}y,\ g^{-2d}y\}\) |
+| 1 | \(\{g^{d}x,\ g^{d}y\}\) |
+| 1 | \(\{g^{-d/2}x,\ g^{-d/2}y\}\) |
+
+(\(k=-1/2\) read as 3 at \(p=7\) and 5 at \(p=11\).) Remarks. (i) The \((1,1)\) families \(g^{d}a\), \(g^{-2d}a\) do not
+survive the addition of an arbitrary second \(l\): a second unit needs the specific partner. (ii) For
+\(\varepsilon=0\) the partner of \(g^{-2d}a\) is \(g^{-d}a\), the chain case of R067 (the vector \(V'\)). (iii) For \(\varepsilon=1\),
+\(L=\{g^dx,g^dy\}\) makes \(sL=g^{d}\big(g^{-d}s\,(x+y)\big)\) a translate of \(P'\) with \(S\)-variable \(g^{-d}s\); the family \(-d/2\)
+is the analogous midpoint case. Together with section 99 (rows \(\le1\) for \(\lambda=3\), \(\le2\) for \(\lambda=2\)), this
+gives an explicit target for an R068 proof (\(|\sigma|=1\), \(|L|=2\)) by the method of R067; not written yet.
