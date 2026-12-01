@@ -4821,3 +4821,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sl (round 506) case (i) done. Next: case (ii) graph shapes (SPLIT with nonzero reductions, c>=3); diagonal graphs for A+A (iso A->A: |Stab(A)| many) and B+B.
 
 ## 6sm (round 507) next: enumerate K = P1+P2+G_theta(+w) for (1,1) B+B and (2,1)/(1,2), reduce by Stab(P1) x Stab(P2) (and swap), FO->SO->SAT.
+
+## 6sn (round 508) only case (iii) rank<=5 left for 2+2. Need Sp(6) normal forms of the slot map with kernel N of dim 6-r (orbits of subspaces of the symplectic F2^6 by dimension and radical rank), FO-type filters for rank 5/4, killers of dim <= 5 (split K1+K2 with dims (2,2),(2,3),(3,2), plus non-split?).

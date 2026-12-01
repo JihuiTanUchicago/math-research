@@ -772,3 +772,21 @@ side any non-killer plane of A or B (A+B, B+B).
 \(\bar T_2=f_1f_2f_3\). Since \(\mathrm{ideal}(\bar K)\cap\Lambda(F)=\mathrm{ideal}_{\Lambda(F)}(\bar K\cap F)\) for \(F=\langle e,f\rangle\), \(\bar K\) is a killer iff \(\bar K\cap F\) kills
 \(e_1e_2e_3+f_1f_2f_3\) in \(\Lambda(F)\); with trivial side intersections this means \(\bar K\cap F\) contains a graph \(G_\theta\), \(\theta\in GL_3\) (all 168 work, since a product of
 three independent forms is \(\det\cdot\) the product). So \(\bar K=G_\theta+\) (\(c-3\) further vectors). Enumeration with stabilizer reduction is next.
+
+## Round 508: 2+2 case (ii) complete (graph killers with nonzero reductions)
+
+`r508_graphs.py`: subspaces of deficiency \(\ge1\) (`r508_reps.txt`): A, dim 1: none; A, dim 2: 630 (1 orbit); B, dim 1: 14 (1 orbit); B, dim 2: 602
+(3 orbits). For each orbit-rep pair \((P_1,P_2)\) all killers \(K=P_1+P_2'+G_\theta\) (\(+w\) when \(c=4\)) were generated from the essential bases of the reduced cubics,
+over all 168 \(\theta\) and all extra vectors \(w\), and each was checked to be a 6-dim killer with \(K\cap V_1=P_1\), \(K\cap V_2=P_2\). Results (`r508_run.txt`):
+
+| pair, shape | killers | FO excl. | SO excl. | SAT calls |
+|---|---|---|---|---|
+| A+B (2,1) | 168 | 168 | 0 | 0 |
+| B+B (2,1), 3 reps of \(P_1\) | 168 + 168 + 168 | 168, 0, 0 | 0, 168, 168 | 0 |
+| B+B (1,1) | 12,096 | 10,584 | 1,512 | 0 |
+
+A+B (1,2) is impossible (A has no dim-1 subspace of deficiency 2); (1,2) for B+B is the swap of (2,1); diagonal killers were excluded in round 507.
+**Case (ii) is complete and needed no SAT solver.**
+
+**State of 2+2 for A, B:** every 3-pair decomposition whose six forms are linearly independent is excluded (split killers, rounds 492-495;
+case (i), rounds 500-506; case (ii), rounds 507-508) [comp]. Remaining: case (iii), decompositions whose forms span dimension \(\le5\).

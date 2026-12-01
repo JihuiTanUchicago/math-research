@@ -34,7 +34,7 @@
   CONJECTURE, no proof. Known instances: R024.
 - 2+2 additivity for the strength-2 orbits A (166656), B (357120) of R088: is \(s(T_1\oplus T_2)=4\)? Round 495 [comp]: no 3-pair
   decomposition with 6 independent forms on a split killer. Remaining: non-split killers of dim 6: (i) superspaces of split killers with zero reductions
-  DONE in rounds 500-506 [comp], (ii) graph shapes with c >= 3 incl. diagonal graphs; and decompositions with forms of rank <= 5.
+  DONE in rounds 500-506 [comp], (ii) graph shapes (DONE rounds 507-508 [comp], solver-free) with c >= 3 incl. diagonal graphs; and decompositions with forms of rank <= 5.
 - ADD-K2: is \(s(T+xuv)=s(T)+1\) for every cubic \(T\)? Known for \(C_5\)
   (R023) and \(\det_3\) (R024). Rounds 490/491 (R088, R089) [comp]: holds for ALL cubics
   in at most 7 variables. Next: 8 variables (31 orbits) or general 1+2, 2+2 sums.

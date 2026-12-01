@@ -1,0 +1,4 @@
+A dim 1 deficiency >= 1 : 0 subspaces, 0 orbit reps
+A dim 2 deficiency >= 1 : 630 subspaces, 1 orbit reps
+B dim 1 deficiency >= 1 : 14 subspaces, 1 orbit reps
+B dim 2 deficiency >= 1 : 602 subspaces, 3 orbit reps

@@ -1138,3 +1138,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 507 — 2026-12-01
 
 - 2+2 case (ii): possible graph shapes classified by a deficiency table; diagonal killers excluded by FO; remaining shapes (1,1) B+B and (2,1)/(1,2) structured as G_theta + extra.
+
+## Round 508 — 2026-12-01
+
+- 2+2 case (ii) graph killers complete, all excluded by FO/SO (no SAT). All rank-6 decompositions excluded; remaining: forms of rank <= 5.
