@@ -2305,3 +2305,16 @@ product with \(P'\) a single cross monomial covers at most 2 rows, for every val
 \(P\). In particular for \(\lambda=3\), \(p\ge7\). (For harmonic \(\lambda\): at most 3, R062.)
 
 Consistent with every computation (sections 40, 46, 65: never above 2 for \(\lambda=3,4\)).
+
+## 68. Targeted audit of R063; manuscript (round 414)
+
+`r427.py`: \(P'=m_0\), \(P\) = one or two monomials \((u_0,w)\) plus random sets of 0 to 4
+monomials \((u_0,v)\) and 0 to 4 monomials \((u,v_0)\) (the case of sections 64, 67), full
+linear algebra (`r427_results.txt`): \(\lambda=3,4\) at \(p=11\) and \(\lambda=5\) at \(p=13\): never more
+than 2 rows; \(\lambda=2\) at \(p=11,13\): 3 rows in 5 of 7000 trials, all with \(|\Gamma|=1\) and
+exactly one monomial \((u,v_0)\), as the proof predicts; \(|\Gamma|=2\): always 1 row in these
+samples. (\(\lambda=10\equiv-1\) at \(p=11\) gave no 3 in this sample; the harmonic third row for
+\(\lambda=-1\) needs particular group assignments.)
+
+Manuscript: Theorem 9 now states and proves the bound 2 for non-harmonic \(\lambda\);
+Section 6 updated; 7 pages, checked, sent.

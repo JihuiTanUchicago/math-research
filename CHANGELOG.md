@@ -713,3 +713,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 413 — 2026-12-01
 
 - R063: one product with a monomial P' covers at most 2 rows for every P when lambda is not harmonic (in particular lambda = 3).
+
+## Round 414 — 2026-12-01
+
+- R063 targeted audit (r427.py): no violation; manuscript Theorem 9 extended with the non-harmonic bound 2.

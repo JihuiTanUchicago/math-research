@@ -324,8 +324,9 @@ cases the possible rows lie on one line: at most one row.
 \end{proof}
 \begin{theorem}\label{thm:mono}
 If $P'=m_0$ is a single cross monomial, the product covers at most $3$ rows for every
-$P$ with $\Tr(Pm_0)=0$, every $\lambda\notin\{0,1\}$ and every odd prime $p$. If all monomials
-of $P$ have the type of $m_0$, at most $2$.
+$P$ with $\Tr(Pm_0)=0$, every $\lambda\notin\{0,1\}$ and every odd prime $p$, and at most $2$ if
+$\lambda\notin\{2,1/2,-1\}$ (in particular for $\lambda=3$, $p\ge7$). If all monomials of $P$ have the type
+of $m_0$, at most $2$ for every $\lambda$.
 \end{theorem}
 \begin{proof}
 Let $m_0=(u_0,v_0)$ have type $UV$ and let $W$ be the third group. \emph{Reduction.} A
@@ -354,6 +355,17 @@ classes. Choose $w_2\in\Gamma_W$. A row off $\ell(u_0w_2)$ needs the part on tha
 vanish, which fixes $T$ up to $v_0$ once $\varepsilon\in\{0,1\}$ (the coefficient of the $W$-vector)
 is chosen; so all such rows are congruent to one vector modulo grounded classes:
 at most one. The line $\ell(u_0w_2)$ carries at most one row, and $d(m_0)$ is the third.
+
+\emph{Two rows for non-harmonic $\lambda$.} If $|\Gamma_W|\ge3$, two rows besides $d(m_0)$ avoid a
+common line $\ell(u_0w_j)$ and are congruent to the same vector: impossible. If
+$|\Gamma_W|=2$, rows on both lines $\ell(u_0w_1)$, $\ell(u_0w_2)$ would sit at the same position $x$,
+hence both on $\ell(u_0x)$, which meets the diagonal once; a row off both lines
+excludes rows on them. If $\Gamma_W=\{w_1\}$, a row off $\ell(u_0w_1)$ uses the $W$-vector, whose
+points off that line are $[w_1u_\beta v_0]$, so $P$ has exactly one monomial $(u_1,v_0)$,
+$u_1=g^eu_0$, and the row is $[w_1u_1v_0]$; the cancellation of the $V^2U$ classes then
+forces every monomial $(u_0,v)$ to have $v=g^ev_0$, and the row on $\ell(u_0w_1)$ to be
+$[(g^ev_0)u_0w_1]$. These are the three rows of the pair $(u_0,w_1)+(u_1,v_0)$ in
+Theorem~\ref{thm:D}, possible only for harmonic $\lambda$.
 \end{proof}
 Every case was compared with an exhaustive computation (all configurations, $p\le31$
 for $|P|\le2$ and $p\le23$ for $|P|=3$, several $\lambda$); the number of two-row products
@@ -365,7 +377,7 @@ For the translation $g$, $k$ orbit products cover at most $3k$ rows.
 \end{conjecture}
 Proved: the number of rows is at most the number of cross pure monomials, so the
 conjecture holds trivially when the pure parts have at most $3k$ monomials in total;
-the five-row gadget is tight for this count. For $k=1$ and a monomial $P'$ the conjecture holds (Theorem~\ref{thm:mono}); Theorem~\ref{thm:D} gives at
+the five-row gadget is tight for this count. For $k=1$ and a monomial $P'$ the conjecture holds, with $2$ for non-harmonic $\lambda$ (Theorem~\ref{thm:mono}); Theorem~\ref{thm:D} gives at
 most $3$ rows when $|P'|=1$, $|P|\le3$, and at most $2$ for non-harmonic $\lambda$.
 Evidence beyond that ($k=1$): $|P'|=|P|=2$: at most $2$ rows for all $p$ (Theorem~\ref{thm:two}; all configurations computed for $7\le p\le29$ ($\lambda=2$) and $p\le31$ ($\lambda=3$):
 exactly $12(p-1)$ extremal configurations, for $\lambda=2$ and $3$ alike);
