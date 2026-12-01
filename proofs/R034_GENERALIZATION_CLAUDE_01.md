@@ -2561,3 +2561,17 @@ vector is \(K_0\) or a single point of \(\ell(xy)\): at most 2 rows.
 
 **Theorem (R066).** If \(P'=s(x+y)\) with \(s,x,y\) in three groups and every monomial of \(P\)
 contains \(s\) or equals \(xy\), at most 2 rows are covered, for every \(\lambda\notin\{0,1\}\).
+
+## 80. Audit of R065, R066; mixed case data (round 426)
+
+`r434.py`, random instances (\(p=11\): \(\lambda=2,3,10\); \(p=13\): \(\lambda=6\); 5 500 in total):
+
+| family | rows observed | bound proved |
+|---|---|---|
+| R065: \(\sigma(x+y)\), \(2\le|\sigma|\le6\) | 0 or 1 | 1 |
+| R066: \(sL+\varepsilon xy\) | at most 2 | 2 |
+| mixed: \(\sigma\ne\emptyset\), \(L\ne\emptyset\) | at most 1 | open |
+
+No violation. In the mixed case the \(Y^2S\) equations couple the coefficients at \(t\) and
+\(t-c\) through the \(L\)-edges \(\{t,l\}\) (an edge \(\{t-c,y_0-c\}\) can be matched by \(\{t-c,l\}\) when
+\(l=y_0-c\in L_Y\)), so the shift-of-support argument must be refined; not done.

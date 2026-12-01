@@ -4657,3 +4657,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ph (round 424) r433: eps=1 dims (2,2); eps=0 large dims only for sigma empty (P=sL, all contain s). Next: sigma empty case via line argument; sigma nonempty with L via shift-of-support.
 
 ## 6pi (round 425) R066 sigma empty: spans <K0,Y1,Y2> disjoint supports, or set B copied on parallel lines; eps=1 via sec 74/R059. Remaining: sigma nonempty with L.
+
+## 6pj (round 426) r434 audits ok; mixed (sigma, L nonempty) <=1 observed; L-edges couple t and t-c.

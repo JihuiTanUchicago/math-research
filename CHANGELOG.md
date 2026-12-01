@@ -761,3 +761,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 425 — 2026-12-01
 
 - R066: normal form with sigma empty (P = sL + eps xy): at most 2 rows.
+
+## Round 426 — 2026-12-01
+
+- Audit of R065, R066 (r434.py, no violation); mixed case data at most 1 row.
