@@ -399,3 +399,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 479: plan only.
 
 - R086 (round 480): R007 (+R080 anchor) -> R086 (S_{2,2} over F_2[x] NP-complete).
+
+- Round 481: verification only.

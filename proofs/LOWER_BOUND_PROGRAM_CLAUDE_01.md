@@ -378,3 +378,14 @@ the \(t\) pairs of quadrics are a certificate. \(\square\)
 
 With R083 this gives: \(S_{2,2}\) of quartics is NP-complete over **every finite field** (odd \(q\): R083; \(q=2\): R086, for the
 polynomial ring; extension to \(\mathbb F_{2^k}\) would need R007 over \(\mathbb F_{2^k}\)). Status depends on R007 (PENDING AUDIT; second AI audit found no gap).
+
+## Round 481: verification of R086
+
+(1) R007 uses R006 with \(s=0\) (no probe pairs \(B_{2j-1}B_{2j}\)); its forward decomposition is the \(s\) relative products and the \(k\) products
+\(H_j(C_j+D_j)\), where \(Q_*-\sum F_iG_i=\sum_jH_jC_j\). Every monomial of \(\Delta=Q_*-\sum F_iG_i\) is divisible by a monomial generator (\(y\cdot\)anchor,
+\(z\cdot\)anchor, \(r_ic_i,r_id_i,yr'_i,p_ia_i,p_ib_i,zp'_i\)) except the part \(yz\,d\), \(d\in D\), which uses \(D\)-basis elements with cofactor \(yz\); all cofactors are disjoint
+from their generators. Probes are in fresh variables. So all factor pairs have disjoint supports. (2) `experiments/s22/r481.py`: in \(\mathbb F_2[x]\)
+(commutative), two formulas, all satisfying assignments (7 and 6): pairs disjoint, \(\Delta\) multilinear, every monomial assignable with a
+disjoint cofactor, \(yz\)-part in \(yzD\) over \(\mathbb F_2\): all true. Controls: shifting a column of block 0 can coincide with another legal
+parameter choice (4/7 pass, not discriminating); breaking the fixed entry (0,0) fails in 7/7. The detailed manuscript has a new section
+"Characteristic two" (conditional on R007). R086 stands as stated.

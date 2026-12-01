@@ -1,0 +1,5 @@
+clauses [(1, 2, 3)] assignments 7 all disjoint/multilinear/assignable/D-part ok: [True, True, True, True]
+clauses [(1, -2, 3), (-1, 2, -3)] assignments 6 all disjoint/multilinear/assignable/D-part ok: [True, True, True, True]
+
+negative control 1 (column d of block 0 shifted, which can coincide with another valid parameter choice): D-part ok in 4 of 7 (not discriminating)
+negative control 2 (fixed entry (0,0) of block 0 broken): D-part ok in 0 of 7

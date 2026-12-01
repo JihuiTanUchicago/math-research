@@ -1003,3 +1003,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 480 — 2026-12-01
 
 - New: R086 (PENDING AUDIT): S_{2,2} NP-complete over F_2[x] via the exterior result R007 (disjoint-block anchor). F029: R008 gauge step does not transfer directly to F_q; FPT for S_{2,2} open.
+
+## Round 481 — 2026-12-01
+
+- R086 verified: forward decomposition uses disjoint factor pairs; computer check in F_2[x] (r481.py, with controls). Detailed manuscript: section on characteristic two.

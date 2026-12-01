@@ -272,10 +272,22 @@ coefficients in $\{0,\pm1\}$, all coefficients of $f_\varphi$ lie in $\{0,\pm1\}
 Local variables: $12s+2$. $k=\dim U'\le(N+m)+4s+2s+2|Z|+12s+2=O(s\ell)$. Probes: $\rho=2s+2k$, $2\ell'>\Theta(\rho)\le6\rho^2$ in general, $\ell'=3\rho^2+1$, with
 $2\ell'+k-1$ variables. Altogether $n=O(s^6)=O(m^6)$ and $t=O(m^3)$ in general, smaller over algebraically closed fields.
 
+\section{Characteristic two}\label{sec:char2}
+Over $\mathbb F_2$ the exterior algebra is $\Lambda(V)=\mathbb F_2[x]/(x_i^2)$ and the quotient map $\theta:\mathbb F_2[x]\to\Lambda(V)$ is an algebra homomorphism. For a
+multilinear quartic $f$ every decomposition $f=\sum g_ih_i$ in $\mathbb F_2[x]$ maps to one of $\theta f$, so the exterior strength satisfies
+$\sigma(\theta f)\le\str(f)$; conversely an exterior decomposition whose factor pairs have disjoint variable supports is a polynomial
+decomposition. The exterior NP-hardness reduction of the archive (R007), built with the disjoint-block anchor of
+Proposition~\ref{prop:anchor} (which satisfies its hypothesis that the anchor span has minimum nonzero rank $>8s$), has a forward
+decomposition with this property: the relative factors $F_i=P_i+A_i+yu_i$, $G_i=R_i+B_i+zv_i$ have disjoint supports, and the forcing products
+$H_j(C_j+D_j)$ can be chosen with $H_j$ a monomial generator (or a basis element of $D$ with cofactor $yz$) and $C_j$ a sum of monomials disjoint
+from $H_j$. Hence, \emph{assuming the exterior result}, deciding $\str(f)\le t$ for multilinear quartics over $\mathbb F_2$ is NP-complete. A computer check
+of the satisfiable direction in $\mathbb F_2[x]$ for two formulas (all satisfying assignments: disjointness, multilinearity, generator assignment
+and membership of the $yz$-part in $yzD$) succeeded, and a control with a broken fixed entry failed in all cases.
+
 \section{Remarks}
 (1) Over algebraically closed fields $\str=\lceil\rho/2\rceil$; in general only $\rho\le2\str$ is used. (2) Full strength (Schmidt rank) also allows $\ell\cdot c$ with $\ell$
 linear; by an elementary restriction formula it equals $\min_a(a+\min_{\operatorname{codim}V'=a}\str(f|_{V'}))$, and our instances are not known to be robust under
-restrictions, so the complexity of full quartic strength remains open. (3) Characteristic two (commutative) is open.
+restrictions, so the complexity of full quartic strength remains open. (3) Characteristic two: see Section~\ref{sec:char2} (conditional on the exterior result).
 
 \appendix
 \section{Computer checks}\label{app:checks}

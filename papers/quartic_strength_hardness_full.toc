@@ -10,5 +10,6 @@
 \contentsline {subsection}{\numberline {6.3}The relative theorem}{5}{}%
 \contentsline {section}{\numberline {7}Proof of the main theorem}{7}{}%
 \contentsline {paragraph}{Parameters.}{7}{}%
-\contentsline {section}{\numberline {8}Remarks}{7}{}%
-\contentsline {section}{\numberline {A}Computer checks}{7}{}%
+\contentsline {section}{\numberline {8}Characteristic two}{7}{}%
+\contentsline {section}{\numberline {9}Remarks}{8}{}%
+\contentsline {section}{\numberline {A}Computer checks}{8}{}%
