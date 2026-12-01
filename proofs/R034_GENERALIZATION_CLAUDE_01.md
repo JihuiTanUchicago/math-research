@@ -2472,3 +2472,26 @@ of the \(|C|\) parallel lines \(\ell(g^cs\,x)\); the \(X\)-group is symmetric on
 two parts can only interact at intersections of an \(SX\)-line with an \(SY\)-line. The
 row count needs that interaction analysed; not finished. (Data, section 74: at most
 2 rows.)
+
+## 76. Map of the single-product theory (round 422)
+
+One orbit product of the \(x\)-fixing shift, pure parts \(P'\), \(P\) (cross monomials),
+\(\operatorname{Tr}(PP')=0\); "rows" = rows of \(Q_p^{(\lambda)}\) it can cover; harmonic \(=\lambda\in\{2,1/2,-1\}\).
+
+| \(P'\) | \(P\) | bound | status |
+|---|---|---|---|
+| monomial | any | 3; 2 if non-harmonic | proved (R062, R063) |
+| monomial | same type as \(P'\), any size | 2 | proved (R060) |
+| any | monomial | 3; 2 if non-harmonic | proved (R062, R063 by symmetry) |
+| two monomials | two monomials | 2 | proved (R059) |
+| \(s(x+y)\), three groups | any | normal form \(\sigma(x+y)+sL+\varepsilon xy\) | proved (R064) |
+| \(s(x+y)\), three groups | any | 2 (data, 17 000 samples) | open |
+| \(s(x+y)\), \(x,y\) same group | any | (data r429: \(\le2\)) | open |
+| disjoint binomial | any | (data) | open |
+| general | general | 3 (conjecture, \(k=1\)) | open |
+
+The \(k\)-product three-rows conjecture is open beyond the trivial range (rows \(\le\) pure
+monomials). Partial step for the normal form with \(L=0\), \(\varepsilon=0\), \(|C|=1\): this is the
+both-sharing case of R058 (rows are the grounded classes \(K_0=[sxy]\), \(K_1=[s'xy]\));
+for \(|C|\ge2\) the generator \(E_{y_0}\) is the sum \(\sum_c[s_cxy]\) rather than a single grounded
+class, and the analysis of section 75 must be continued.

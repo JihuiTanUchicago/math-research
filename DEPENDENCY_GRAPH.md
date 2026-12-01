@@ -281,3 +281,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 420: R064 data and eps = 1 lemma.
 
 - Round 421: partial lemma.
+
+- Round 422: summary only.

@@ -745,3 +745,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 421 — 2026-12-01
 
 - Partial: support lemma for the Y-group in the normal form with eps = 0, L = 0 (|T| <= |C|+1). No new result.
+
+## Round 422 — 2026-12-01
+
+- Map of the single-product theory (section 76). No new result.

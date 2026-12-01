@@ -4649,3 +4649,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pd (round 420) r431: normal forms valid, max 2 rows even harmonic. eps=1: E_t (t in Y) killed by private Y2X class {t,y,x}; Y-group one vector. Remaining S-group (l(xy)) and eps=0.
 
 ## 6pe (round 421) normal form eps=0,L=0: T subset y0 + cap_c (c - C0). X/Y interaction at SX-SY intersections remains. Low marginal value; B recommended.
+
+## 6pf (round 422) Wrote map of single-product results (sec 76). Normal form |C|=1 = R058. |C|>=2 open.
