@@ -1,0 +1,8 @@
+|V|=5 |E|=7 q=3 brute=621 formula=621 OK
+|V|=4 |E|=1 q=2 brute=12 formula=12 OK
+|V|=4 |E|=1 q=3 brute=45 formula=45 OK
+|V|=4 |E|=4 q=2 brute=14 formula=14 OK
+|V|=4 |E|=4 q=3 brute=51 formula=51 OK
+|V|=4 |E|=2 q=2 brute=9 formula=9 OK
+|V|=4 |E|=2 q=3 brute=25 formula=25 OK
+all match: True

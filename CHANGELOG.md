@@ -1354,3 +1354,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 567 (2026-12-01)
 - R103 (PENDING AUDIT): geometric rank of the R100 graph tensors equals VC(G) (stratification); geometric rank NP-hard, 100/99 - eps NP-inapproximable, UG 4/3 - eps. C565 proved for these instances. Paper section added.
+
+## Round 568 (2026-12-01)
+- R103 audited by exact counting (r568_count.py, 20 graphs, q = 2, 3, formula = brute force). R104 (PENDING AUDIT): analytic rank of graph tensors = VC +- O(n/log q); constant-factor NP-hardness of approximating analytic rank over F_q for q >= q0(c).

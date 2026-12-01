@@ -110,6 +110,13 @@ For the tensors $T_G$ of R100 (a 3-coloured graph $G$, one cell per edge with a 
 The variety is cut out by $x_uy_v=0$ for edges $uv$ between $V_1,V_2$ and, for $w\in V_3$, by $f_w=\sum_{u\in V_1,\,uw\in E}x_u\,y_{p_{uw}}+\sum_{v\in V_2,\,vw\in E}x_{p_{vw}}\,y_v$. Stratify by $A=\{u\in V_1:x_u=0\}$ and $B=\{v\in V_2:y_v=0\}$, which must cover the edges between $V_1$ and $V_2$. On a stratum each $f_w$ is linear in private variables occurring in no other equation, with coefficients the nonzero $x_u$, $y_v$; it imposes one condition iff $w$ has a neighbour outside $A\cup B$. So the stratum has codimension $|A|+|B|+|\{w:N(w)\not\subseteq A\cup B\}|$, whose minimum over $(A,B)$ is $\mathrm{VC}(G)$.
 \end{proof}
 
+
+\begin{theorem}[R104]
+Over $\mathbb F_q$ the same stratification gives $|Z(\mathbb F_q)|=\sum_{(A,B)}(q-1)^{|V_1\setminus A|+|V_2\setminus B|}q^{F-|W(A,B)|}$, hence for the analytic rank $\mathrm{AR}_q(T_G)=N-\log_q|Z(\mathbb F_q)|$:
+\[\mathrm{VC}(G)-n_{12}\log_q2\ \le\ \mathrm{AR}_q(T_G)\ \le\ \mathrm{VC}(G)+n_{12}\log_q\tfrac{q}{q-1},\qquad n_{12}=|V_1|+|V_2|.\]
+For bounded-degree graphs $n_{12}=O(\mathrm{VC}(G))$, so for every $c<100/99$ ($c<4/3$ under UGC) there is $q_0(c)$ such that approximating the analytic rank of $\{0,1\}$ 3-tensors over $\mathbb F_q$, $q\ge q_0$, within $c$ is NP-hard (UG-hard).
+\end{theorem}
+
 \section{Toward Karam's question: a covering formula with one split}
 Karam (arXiv:2311.03344, Question 5.2) asks for support conditions under which partition-type ranks equal covering numbers; for slice rank, antichain support suffices (Sawin--Tao). For partition rank of 4-tensors antichain support does not suffice: $\sum_{a,b}x_ay_bz_{n-1-a}w_{n-1-b}$ has antichain support, slice covering number $n$ and partition rank $1$.
 \begin{theorem}[R096]
