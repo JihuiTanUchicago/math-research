@@ -261,3 +261,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R062 (round 410): R060, R061 -> R062 (k = 1, monomial P', any P: at most 3 rows).
 
 - Round 411: R062 audit, manuscript Theorem 9.
+
+- Round 412: R062 sharpening (partial).

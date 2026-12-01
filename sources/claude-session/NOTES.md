@@ -4629,3 +4629,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ot (round 410) R062 proof: Gamma!=0=Delta: V-group yzw on disjoint parallel gamma-lines; clearing one gamma-line fixes T up to v0 (E_{v0}=0 mod grounds) -> 1-dim -> <=1 row off it, <=1 on it, + r0 = 3. Conjecture k=1 monomial P' done.
 
 ## 6ou (round 411) r425 audit: max 3 only harmonic, lambda 3,4 max 2 (P up to 15). Manuscript Thm 9 (7 pages).
+
+## 6ov (round 412) |Gamma_W|>=3 -> <=2 rows (choose gamma-line avoiding both rows). 3-row configs at lambda2 contain R054 pair, single gamma/delta. Open: |Gamma_W| in {1,2}.

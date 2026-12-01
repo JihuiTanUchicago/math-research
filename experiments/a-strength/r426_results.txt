@@ -1,0 +1,7 @@
+y0z0 | y0z1 + z0w1 | kinds ad rows [0, 1, 10]
+y0z0 | y0z2 + z0w2 | kinds ad rows [0, 2, 9]
+y0z0 | y0w1 + y1z0 | kinds bg rows [0, 1, 10]
+y0z0 | y0w2 + y2z0 | kinds bg rows [0, 2, 9]
+y0z0 | y0z1 + y0w1 + y1z0 | kinds abg rows [0, 1, 10]
+y0z0 | y0z1 + y1z0 + z0w1 | kinds abd rows [0, 1, 10]
+{'ad': 20, 'bg': 20, 'abg': 20, 'abd': 20}

@@ -2253,3 +2253,22 @@ Never above 3; 3 only at harmonic \(\lambda\); never above 2 for \(\lambda=3,4\)
 
 Manuscript: Theorem 9 (R060 and R062 with proof) added to Section 5, Section 6
 updated; 7 pages, checked, sent.
+
+## 66. Toward two rows for non-harmonic lambda (round 412)
+
+**Lemma (proved).** In the case \(\Gamma\ne\emptyset=\Delta\) of R062 with \(|\Gamma_W|\ge3\), at most 2 rows.
+*Proof.* For each \(\gamma\)-line \(\ell_j\), every row off \(\ell_j\cup\ell(m_0)\) is congruent to one
+fixed vector \(Z_j\) modulo grounded classes (section 64). Two rows \(r\ne r'\) besides
+\(d(m_0)\) each lie on at most one \(\gamma\)-line; with three lines some \(\ell_j\) avoids both,
+so \(e_r\equiv Z_j\equiv e_{r'}\), and \(e_r+e_{r'}\) would be a sum of grounded classes, which
+forces \(r,r'\in\ell(m_0)\). Contradiction.
+
+So the sharpening to 2 rows for non-harmonic \(\lambda\) reduces to \(|\Gamma_W|\in\{1,2\}\) (and
+symmetrically \(|\Delta_W|\)).
+
+**Data** (`r426.py`, \(p=11\), \(\lambda=2\), all \(P\) of 2 or 3 sharing monomials): the
+three-row products are exactly those containing an R054 three-row pair: kinds
+\(\beta\gamma\) (20), \(\alpha\delta\) (20), \(\alpha\beta\gamma\) (20), \(\alpha\beta\delta\) (20), always with a single \(\gamma\) or \(\delta\);
+e.g. \(P'=y_0z_0\), \(P=y_0w_1+y_1z_0\) (rows 0, 1, 10). This is the heredity pattern of
+R056 and suggests that for \(|\Gamma_W|=1\) the third row comes only from the pair
+\(\gamma+\beta\) of R054 case (ii) (harmonic \(\lambda\)), and that \(|\Gamma_W|=2\) gives at most 2.

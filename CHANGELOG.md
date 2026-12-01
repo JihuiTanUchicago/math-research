@@ -705,3 +705,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 411 — 2026-12-01
 
 - R062 audit with random large P (r425.py): never above 3 rows, 3 only for harmonic lambda. Manuscript Theorem 9 (monomial P', any P).
+
+## Round 412 — 2026-12-01
+
+- R062 sharpening: at most 2 rows when the gamma part has at least three W-indices (proved); three-row products at lambda = 2 all contain an R054 pair (r426.py).
