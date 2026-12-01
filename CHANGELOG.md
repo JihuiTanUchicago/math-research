@@ -1304,3 +1304,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 551 (2026-12-01)
 - Linked C540/C549 to Question 6.1 of arXiv:2607.21015 (str = prk for multilinear forms?). F2 counterexample search r551_q61.py: 800 tensors n = 2 and 8 tensors n = 3 (prk 3), str = prk in all. Degeneration obstruction for (2,2) products recorded.
+
+## Round 552 (2026-12-01)
+- R099 (PENDING AUDIT): S_{d-1,1}(f) >= sr_K(f) for set-multilinear d-forms; slice strength inapproximable within 1 + eps/(81B) over every field. (2,2)-product obstruction recorded. Structured Question 6.1 search r552_struct.py (n = 3): no counterexample.

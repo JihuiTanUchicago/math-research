@@ -1,0 +1,4 @@
+F035: |T|=9 prk=1 types=(5,) str=1 (0s)
+mixed3: |T|=21 prk=3 types=(0, 0, 0) str=3 (148s)
+a=b or c=d: |T|=36 prk=2 types=(0, 2) str=2 (0s)
+ab+cd: |T|=24 prk=3 types=(0, 0, 0) str=3 (135s)

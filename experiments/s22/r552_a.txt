@@ -1,0 +1,2 @@
+sum0mod3: |T|=27 prk=3 types=(0, 0, 0) str=3 (164s)
+a+b=c+d: |T|=27 prk=3 types=(0, 0, 0) str=3 (141s)
