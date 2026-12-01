@@ -1,0 +1,2 @@
+n=7 m=3 rank(E_j)=2 shared_supports= False : kernel dims over 20 trials [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0]
+n=7 m=3 rank(E_j)=2 shared_supports= True : kernel dims over 20 trials [2, 4, 4, 0, 0, 0, 2, 0, 2, 0, 2, 0, 0, 0, 2, 0, 2, 0, 0, 0]

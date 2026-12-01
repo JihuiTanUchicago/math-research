@@ -447,3 +447,15 @@ strength \(t\) over \(\mathbb F_q\) has bias at least \(q^{-O(t)}\) (it vanishes
 bias computation on an explicit family would force large strength; but we have no hardness statement of that form for explicit families.
 **Finding:** no conditional explicit lower bound follows from the archive's results; the route needs a new algorithmic use of low strength
 (F030).
+
+## Round 486: FPT over F_q, why a kernel cannot simply be enumerated
+
+In the symmetric transfer of papers/fpt_theorem.tex, the extension equations are \(J_X(\ell^k)=b_k\), one for each direction \(o_k\) of \(O\), all with
+the **same** linear map \(J_X\). If \(\ker J_X\ne0\), the solution for each \(k\) is \(\ell^k_0+\kappa_k\) with an independent \(\kappa_k\in\ker J_X\); the
+(2,2)-part of the identity is quadratic in the \(\kappa_k\) jointly, so (i) "fix the kernel component once" is not available: the unknown is
+a linear map \(O\to\ker J_X\), with \(q^{(n-d)\dim\ker J_X}\) choices. (ii) The orthogonal-group action \(F\mapsto AF\), \(A^{\mathsf T}MA=M\), preserves the lift but
+moves the centers \(G_j\), hence the notion of a legal solution; it does not act on the errors alone. Neither option closes the gap.
+
+**Data** (`experiments/s22/r486.py`, \(\mathbb F_3\), \(n=7\), \(m=3\), error ranks 2, 20 random instances each): \(\dim\ker J\) was 0 in 18/20
+instances with independent supports and 0 in 12/20 with shared supports (otherwise 2 or 4). So kernels do occur without any
+normalization, and the gauge step is genuinely needed. FPT for \(S_{2,2}\) over \(\mathbb F_q\) stays open (F029 confirmed).

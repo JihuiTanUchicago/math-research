@@ -1028,3 +1028,7 @@ Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worke
 ## Round 485 — 2026-12-01
 
 - Consolidated status file proofs/STATUS_CLAUDE_2026-12-01.md (new results, evidence, closed routes, impact, ranked directions). Additivity of strength on direct sums checked in literature: only Waring-rank (symmetric Strassen) results found; treated as hard.
+
+## Round 486 — 2026-12-01
+
+- FPT over F_q: per-direction kernel freedom explained; options (i), (ii) do not close the gap; data r486 shows nonzero kernels occur. F029 stands.

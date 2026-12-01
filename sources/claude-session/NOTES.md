@@ -4777,3 +4777,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rp (round 484) F030 conditional route negative. Next: consolidated status report of new results and impact.
 
 ## 6rq (round 485) status file; next: FPT for S22 over F_q, new normalization.
+
+## 6rr (round 486) FPT gauge gap confirmed (r486). Next: small-case direct-sum additivity study (exterior F2 or S22 over F3).
