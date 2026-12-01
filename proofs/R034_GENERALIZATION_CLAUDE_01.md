@@ -3290,3 +3290,23 @@ forces \(B'=\emptyset\) (this is R073(a)).
 \((\text{permutation},k)\): at \(p=7\) (\(\lambda=3\)), \(p=11\) (\(\lambda=2\)), \(p=13\) (\(\lambda=3\)), 1 080 samples each: the \(Y\)-group span is \(\langle K_0,B\rangle\) and
 the only unit is \(K_0\) in every sample. Whether \(B'=\emptyset\) always (for \(k\ge3\) the set \(T\) can contain \(\pm(c_i-c_j)\) in
 principle) is open; the data suggest yes.
+
+## 116. R076: the Y-group condition always holds; |sigma| = k with L in one group (round 462)
+
+**Lemma.** In R075, if \(2\le k\le p-2\), the only solution is \(B'=\emptyset\).
+*Proof.* Let \(C=\{c_1,\dots,c_k\}\), \(C'=C\cup\{0\}\). \(\tau\in T\) iff \(c_i-\tau\in C'\) for all \(i\), i.e. \(C-\tau\subseteq C'\). Since \(k\ge2\), every
+\(\tau\in T\) is a difference \(c_i-c_j\) (otherwise \(\tau=c_i\) for all \(i\)), so the symmetry condition makes \(B'\) closed under
+\(\tau\mapsto-\tau\). Suppose \(\tau,-\tau\in T\): \(C-\tau\subseteq C'\) and \(C+\tau\subseteq C'\). Walk from any \(c\in C\) forward (\(+\tau\)): each step from an
+element of \(C\) lands in \(C'\), and the walk cannot stay in \(C\) forever (translation by \(\tau\) is one \(p\)-cycle and \(0\notin C\)), so it
+reaches 0 through elements of \(C\). Likewise backward. Hence the whole cycle minus 0 lies in \(C\), \(k=p-1\). So for \(k\le p-2\)
+no \(\tau\) has \(\pm\tau\in T\), and \(B'=\emptyset\). \(\square\)
+
+**Theorem R076.** Let \(P'=s(x+y)\), \(P=\sum_{i=1}^k\sigma_i(x+y)+sL\) with \(2\le k\le p-2\) distinct \(\sigma_i=g^{d_i}s\), \(\emptyset\ne L\subseteq X\) (or \(\subseteq Y\)),
+\(\varepsilon=0\). Then \(K_0\) is the only \(yzw\) unit vector of the span; the product covers at most one row for every \(\lambda\).
+*Proof.* By the lemma and R075 the \(Y\)-group contributes \(\langle K_0,B\rangle\); the conditional proposition of section 115 (row
+count over the \(k\ge2\) rows \(y-c_i\)) applies. \(\square\)
+
+This extends R074 (\(k=2\)) and complements R065 (\(L=\emptyset\)).
+
+**Check** (`r462.py`, `r462_results.txt`): exhaustive over all \(k\)-subsets \(C\subseteq\mathbb Z_p^*\), \(k=3,4,5\), \(p=7,11,13,17\), and all subsets
+\(B'\subseteq T\): no nonempty solution; in fact \(|T|\le1\) throughout. With `r461.py` (spans, units; \(k\le4\)) this calibrates the lemma.

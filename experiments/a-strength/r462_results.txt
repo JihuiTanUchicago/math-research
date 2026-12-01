@@ -1,0 +1,12 @@
+p 7 k 3 nonempty solutions 0 max |T| 1 example None
+p 7 k 4 nonempty solutions 0 max |T| 1 example None
+p 7 k 5 nonempty solutions 0 max |T| 1 example None
+p 11 k 3 nonempty solutions 0 max |T| 1 example None
+p 11 k 4 nonempty solutions 0 max |T| 1 example None
+p 11 k 5 nonempty solutions 0 max |T| 1 example None
+p 13 k 3 nonempty solutions 0 max |T| 1 example None
+p 13 k 4 nonempty solutions 0 max |T| 1 example None
+p 13 k 5 nonempty solutions 0 max |T| 1 example None
+p 17 k 3 nonempty solutions 0 max |T| 1 example None
+p 17 k 4 nonempty solutions 0 max |T| 1 example None
+p 17 k 5 nonempty solutions 0 max |T| 1 example None

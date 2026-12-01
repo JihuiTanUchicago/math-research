@@ -927,3 +927,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 461 — 2026-12-01
 
 - New: R075 (PENDING AUDIT), Y-group structure for |sigma|=k>=2 with L in X, and a conditional unit result. Section 115; r461.py data (k=2..4, p=7,11,13).
+
+## Round 462 — 2026-12-01
+
+- New: R076 (PENDING AUDIT): |sigma|=k (2<=k<=p-2), L in one group, eps=0: only unit K0, at most one row. Section 116; r462.py.
