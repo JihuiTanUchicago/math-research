@@ -1,0 +1,3 @@
+after T #1: checked 214 bad 0 und 0
+after T #2: checked 476 bad 0 und 0
+after T #3: checked 732 bad 0 und 0

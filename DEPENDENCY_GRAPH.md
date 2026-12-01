@@ -435,3 +435,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 497: control only.
 
 - R090 <- Lemma SPLIT (enumeration), Lemma FO, Sp(4) gauge, SO test (r498), FO3 (r489).
+
+- Round 499: SO3 tool; R089 class 7 rank-3 part now linear-algebra only.

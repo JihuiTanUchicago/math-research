@@ -4,6 +4,8 @@ FO (linear in pi), then for every full-rank FO solution the K-graded second-orde
 If every case is excluded by FO/SO/FO3, no SAT solver is involved."""
 import itertools, time
 import r488
+USE_SO3 = True
+from r499_so3 import so3_passes
 from r488 import rref, symplectic_basis, fo_test, to_y, coords, forms_for_rank, fo3_excluded
 def so_test_gen(Sy, bits, d, N):
     r488.N = N
@@ -79,12 +81,13 @@ def run(T, n1):
         if not left: so_ex += 1
         else: surv.append((K, len(left)))
     print(f'rank-4 killers {len(K4)}: FO excludes {fo_ex}, SO excludes {so_ex}, survivors {len(surv)} ({time.time()-t0:.1f}s)', flush=True)
-    f3 = 0; s3 = 0
+    f3 = 0; s3 = 0; so3 = 0
     for K in Ksmall:
         for slots in forms_for_rank(list(K)):
             if len(K) == 3 and fo3_excluded(S, slots): f3 += 1
+            elif USE_SO3 and len(K) == 3 and so3_passes(S, slots) is False: so3 += 1
             else: s3 += 1
-    print(f'rank<=3 killers {len(Ksmall)}: slot choices excluded by FO3 {f3}, not excluded {s3}', flush=True)
+    print(f'rank<=3 killers {len(Ksmall)}: slot choices excluded by FO3 {f3}, by SO3 {so3}, not excluded {s3}', flush=True)
     print('survivors sample:', surv[:5], flush=True)
     return len(surv), s3
 

@@ -664,3 +664,15 @@ Same test on the other cases of R088/R089:
 
 So classes 3, 6, 9, 10 of R089 are also solver-free; orbit 166656 needs SAT only for 52 rank-3 slot choices, class 7 for 119 killers and 84 slots
 (all UNSAT in round 496). A rank-3 second-order test would likely remove the rest.
+
+## Round 499: rank-3 second-order test SO3
+
+`experiments/s22/r499_so3.py`. Slots \((0,m_1,l_2,m_2)\), pairs \((A_1)(a m_1+B_1)\), \((a l_2+A_2)(a m_2+B_2)\); coordinates \(z_0=m_1,z_1=l_2,z_2=m_2\). With
+\(Q_0=A_1,Q_1=B_2,Q_2=A_2\), \(Q_j=C_j+\sum_l z_l n_{jl}+\dots\) and \(B_1=b_0+\sum_l z_l\beta_l+\dots\):
+(S) K'-degree 0: \(C_0b_0+C_1C_2=0\) (FO3, affine space of \(b_0\)); (L) K'-degree 2: \(n_{jl}+n_{lj}=\) coefficients of \(T\); (S) K'-degree 1: \(C_0\beta_l+n_{0l}b_0+C_2n_{1l}+C_1n_{2l}=0\).
+For each \(b_0\) the system is linear in \((n,\beta)\); the slot is excluded iff no \(b_0\) works (enumeration capped at 4096 values of \(b_0\)).
+Control (`r499_control.txt`): 732 rank-3 slot choices carrying a true decomposition (3 random \(T\) with \(s(T)=1\), \(\lambda(T)=2\)): none wrongly excluded.
+
+Result (`r499_linear.txt`): R089 class 7, all 84 remaining rank-3 slots excluded by SO3. Orbit 166656 of R088: the 52 remaining slots are not
+excluded (48 pass SO3, 4 over the cap). Status of "solver-free": R090 and R089 classes 3, 6, 9, 10 fully; R089 class 7 except 119 rank-4 killers
+(SO survivors); orbit 166656 except 52 rank-3 slots. Those residual cases rest on the round-496 SAT runs (all UNSAT).

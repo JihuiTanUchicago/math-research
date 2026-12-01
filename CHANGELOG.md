@@ -1093,3 +1093,7 @@ All 54 mutually exclusive leaves and the overlapping rank-nine diagnostic parent
 ## Round 498 — 2026-12-01
 
 - R090: s(3 disjoint xuv)=3 by linear algebra only (FO+SO+FO3); SO (d=4) positively controlled; most R088/R089 cases solver-free too.
+
+## Round 499 — 2026-12-01
+
+- SO3 (rank-3 second-order test) with control (732/732); clears class 7 rank-3 slots; residual SAT-dependent cases listed.

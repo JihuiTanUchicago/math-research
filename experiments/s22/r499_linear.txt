@@ -1,0 +1,13 @@
+R088 T = [(0, 2, 4), (0, 2, 5), (0, 3, 5), (1, 2, 5), (1, 3, 4)]
+rank-4 killers 1683: FO excludes 1305, SO excludes 378, survivors 0 (0.7s)
+rank<=3 killers 21: slot choices excluded by FO3 377, by SO3 0, not excluded 52
+survivors sample: []
+R088 T = [(0, 4, 5), (1, 2, 3)]
+rank-4 killers 5411: FO excludes 3843, SO excludes 1568, survivors 0 (2.0s)
+rank<=3 killers 49: slot choices excluded by FO3 1029, by SO3 0, not excluded 0
+survivors sample: []
+R089 class 7 T = [(0, 2, 3), (1, 2, 4), (1, 3, 5), (3, 4, 6)]
+rank-4 killers 1611: FO excludes 736, SO excludes 756, survivors 119 (1.3s)
+rank<=3 killers 7: slot choices excluded by FO3 63, by SO3 84, not excluded 0
+survivors sample: [((4, 8, 65, 128), 4), ((8, 20, 37, 128), 4), ((8, 16, 98, 128), 4), ((8, 20, 70, 128), 4), ((1, 8, 22, 128), 4)]
+orbit 166656 rank-3 residual slots: SO3 passes 48, undecided (b0 space over cap) 4

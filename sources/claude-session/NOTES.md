@@ -4803,3 +4803,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sc (round 497) non-split path controlled. Cross-check by plain SAT infeasible; maybe hand proof for 3 xuv (killer structure: every killer of dim <=4 of 3 disjoint xuv?).
 
 ## 6sd (round 498) R090 solver-free. Next: rank-3 SO to make R088/R089 fully solver-free; then 2+2 remaining cases with SO.
+
+## 6se (round 499) SO3 done. Residual SAT-dependent: 166656 (52 rank-3 slots), class 7 (119 rank-4 killers). Could return to 2+2 remaining cases with FO/SO next.
