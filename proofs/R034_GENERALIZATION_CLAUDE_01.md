@@ -2725,3 +2725,16 @@ prediction "\(\lambda^2+\lambda+1\equiv0\) makes pairs special" at \(p=19\), \(\
 280 s (inconclusive: six-row pairs are rare, 7 to 27 hits per run at \(p=13\)); \(p=19\), \(\lambda=3\):
 5. The \(k=2\) bound 5 for \(\lambda=3\) therefore needs \(p\notin\{7,13\}\) at least; a proof was not
 attempted this round.
+
+## 90. Six-row pairs: the gain is from cross-product cancellation (round 436)
+
+Separately the two products of each six-row pair at \(\lambda=3\) cover only 3 rows in total
+(`r438.py`): \(p=13\): \(z_1w_7\mid y_5w_7+z_1w_8\) covers rows 5, 11; \(y_4w_2\mid y_4w_5+y_4w_8\) covers row 3;
+together 3, 4, 5, 6, 9, 11. \(p=7\): \(z_3w_4\mid y_1w_4+z_3w_1\) covers 1, 6; \(y_5w_4\mid y_5w_6+y_6w_4\)
+covers 3; together 0, 1, 3, 4, 5, 6. So three of the six rows arise only from cancelling
+non-\(yzw\) classes of one product against those of the other. In both pairs the second
+product has all monomials of one type and a common variable (\(P'=y_aw_b\), \(P=y_a(w_c+w_d)\),
+an R060 configuration: at most 2 rows alone), and the first has the kinds \(\alpha+\delta\) of
+section 63. Deriving the polynomial condition (\(\lambda^2\pm\lambda+1\equiv0\)) from this structure is the
+next step; the family has five parameters after translation, small enough for an
+exhaustive scan over primes. Not done this round.

@@ -1,0 +1,12 @@
+p13 l3 z1*w7|y5*w7+z1*w8
+joint validity (Tr sum empty): True
+rows [5, 11]
+p13 l3 y4*w2|y4*w5+y4*w8
+joint validity (Tr sum empty): True
+rows [3]
+p7 l3 z3*w4|y1*w4+z3*w1
+joint validity (Tr sum empty): True
+rows [1, 6]
+p7 l3 y5*w4|y5*w6+y6*w4
+joint validity (Tr sum empty): True
+rows [3]

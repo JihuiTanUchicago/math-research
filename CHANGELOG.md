@@ -810,3 +810,7 @@ At pure rank eight the existing LB47 equations imply all 5,985 pure quartet equa
 ## Round 435 — 2026-12-01
 
 - Two-product data: p = 7 is also special for lambda = 3 (six-row pair, lambda^2-lambda+1 = 7), p = 13 second six-row pair; p = 11, 19 give 5. No new result.
+
+## Round 436 — 2026-12-01
+
+- Six-row pairs analysed: each product alone covers 1 or 2 rows, three rows come from cross-product cancellation. No new result.

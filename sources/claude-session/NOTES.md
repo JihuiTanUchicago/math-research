@@ -4677,3 +4677,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pr (round 434) manuscript sec 6 updated with k-product evidence and single-product summary.
 
 ## 6ps (round 435) lambda3 special primes for pairs: 7 (l^2-l+1), 13 (l^2+l+1). p=11,19 give 5. Pair 6-rows rare.
+
+## 6pt (round 436) six-row pairs: alone 2+1 rows, combined 6. Structure: product2 = y_a w_b | y_a(w_c+w_d) (R060 type), product1 alpha+delta. Next: 5-parameter exhaustive scan over primes.
