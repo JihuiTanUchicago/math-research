@@ -4805,3 +4805,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sd (round 498) R090 solver-free. Next: rank-3 SO to make R088/R089 fully solver-free; then 2+2 remaining cases with SO.
 
 ## 6se (round 499) SO3 done. Residual SAT-dependent: 166656 (52 rank-3 slots), class 7 (119 rank-4 killers). Could return to 2+2 remaining cases with FO/SO next.
+
+## 6sf (round 500) status file written; direction: finish 2+2. Next: fixed SAT on 138 survivors, then shape (2,2).

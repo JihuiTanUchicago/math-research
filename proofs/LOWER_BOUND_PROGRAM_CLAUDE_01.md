@@ -676,3 +676,19 @@ Control (`r499_control.txt`): 732 rank-3 slot choices carrying a true decomposit
 Result (`r499_linear.txt`): R089 class 7, all 84 remaining rank-3 slots excluded by SO3. Orbit 166656 of R088: the 52 remaining slots are not
 excluded (48 pass SO3, 4 over the cap). Status of "solver-free": R090 and R089 classes 3, 6, 9, 10 fully; R089 class 7 except 119 rank-4 killers
 (SO survivors); orbit 166656 except 52 rank-3 slots. Those residual cases rest on the round-496 SAT runs (all UNSAT).
+
+## Round 500: consolidated status; 2+2 case (i) started
+
+Status file: proofs/STATUS_CLAUDE_2026-12-01b.md (rounds 486-500, solver dependence, error log, ranked directions; decision: finish 2+2).
+
+2+2 case (i), shapes (2,3)/(3,2) (`r500_nonsplit.py`, `r500_23.txt`): 6-dim non-split superspaces of split 5-dim killers \(K_1\oplus K_2\)
+(\(\dim K_1=2\), \(\dim K_2=3\)), bases up to the stabilizers; (3,2) is the swap image of (2,3) for A+A and B+B and equals B+A (2,3) for A+B.
+
+| pair, shape | non-split candidates | FO excl. | SO excl. | survivors |
+|---|---|---|---|---|
+| A+A (2,3) | 210 | 105 | 105 | 0 |
+| A+B (2,3) | 315 | 105 | 195 | 15 |
+| B+A (2,3) = A+B (3,2) | 210 | 63 | 111 | 36 |
+| B+B (2,3) | 315 | 63 | 165 | 87 |
+
+Survivors need the fixed-form SAT step; shape (2,2) (superspaces of 4-dim bases, about 10,795 each) not yet run.

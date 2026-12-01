@@ -1097,3 +1097,7 @@ All 54 mutually exclusive leaves and the overlapping rank-nine diagnostic parent
 ## Round 499 — 2026-12-01
 
 - SO3 (rank-3 second-order test) with control (732/732); clears class 7 rank-3 slots; residual SAT-dependent cases listed.
+
+## Round 500 — 2026-12-01
+
+- Consolidated status proofs/STATUS_CLAUDE_2026-12-01b.md. 2+2 case (i) shapes (2,3)/(3,2): A+A excluded by FO/SO; 138 survivors elsewhere await SAT.

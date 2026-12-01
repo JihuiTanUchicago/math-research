@@ -1,0 +1,4 @@
+166656+357120 shape (2,3) non-split zero-reduction superspaces: {'K': 315, 'fo_excl': 105, 'so_excl': 195, 'surv': 15} (83.9s)
+357120+166656 shape (2,3) non-split zero-reduction superspaces: {'K': 210, 'fo_excl': 63, 'so_excl': 111, 'surv': 36} (24.3s)
+357120+357120 shape (2,3) non-split zero-reduction superspaces: {'K': 315, 'fo_excl': 63, 'so_excl': 165, 'surv': 87} (63.0s)
+166656+166656 shape (2,3) non-split zero-reduction superspaces: {'K': 210, 'fo_excl': 105, 'so_excl': 105, 'surv': 0} (19.9s)
