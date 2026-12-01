@@ -2335,3 +2335,20 @@ No product with \(|P'|=2\) and \(|P|\ge2\) exceeding 2 rows was found. Next proo
 target: \(|P'|=2\), arbitrary \(P\), by combining the R059 analysis of the binomial
 (sharing: one grounded class; disjoint: the partner restrictions of section 53)
 with the profile-separated peeling of R062.
+
+## 70. Sharing binomial P' with |P| = 3: exhaustive data (round 416)
+
+`r429.py`, \(p=7\), \(P'=s(x+y)\) (\(a=(s,x)\), \(b=(s,y)\)), \(P\) = all sets of \(k\) monomials each
+sharing a variable with \(a\) or \(b\), valid (empty XOR of quartic classes):
+
+| \(k\) | \(\lambda=3\) | \(\lambda=2\) |
+|---|---|---|
+| 2 | max 2 (72 configurations) | max 2 (72) |
+| 3 | **max 1** | max 2 (48) |
+
+Adding a third monomial to \(P\) lowers the maximum for \(\lambda=3\) (as for monomial
+\(P'\), section 46). Proof plan for \(|P'|=2\), arbitrary \(P\): (1) classify valid \(P\) by
+signatures against \(a,b\) (the analogue of the reduction of R061: non-sharing
+monomials must cancel in pairs, and a quartic with a single-variable group only
+cancels with itself); (2) group-by-group peeling as in R062, with the generators
+\(E'_t=[ta]+[tb]\) entering the \(G^2H\) balance of their group. Not carried out yet.

@@ -4637,3 +4637,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ox (round 414) r427 audit ok (3-row only |Gamma|=1,|B|=1 at lambda 2). Manuscript Thm 9 with non-harmonic 2. 7 pages sent.
 
 ## 6oy (round 415) r428 fixed binomial P', P<=6, p11: l3 max 2, l2 max 3 (only monomial P). Symmetry: R062/R063 cover |P|=1. Next: |P'|=2 arbitrary P proof.
+
+## 6oz (round 416) r429 p7 P'=s(x+y): |P|=2 max2, |P|=3 max 1 (l3) / 2 (l2). Proof plan noted.

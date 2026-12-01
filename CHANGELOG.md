@@ -721,3 +721,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 415 — 2026-12-01
 
 - Data for binomial P' with larger P (r410.py, r428.py at p = 11): lambda = 3 at most 2 rows; lambda = 2 at most 3, only with a monomial on one side. No new result.
+
+## Round 416 — 2026-12-01
+
+- Data: sharing binomial P' with |P| = 3 (p = 7, exhaustive, r429.py): lambda = 3 at most 1 row, lambda = 2 at most 2. No new result.

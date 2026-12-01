@@ -1,0 +1,5 @@
+r429 p=7, P' = s(x+y), P = k monomials sharing a variable with a or b, all valid configurations:
+lambda 3, k=2: {0: 10800, 1: 1872, 2: 72}
+lambda 2, k=2: {0: 10800, 1: 1872, 2: 72}
+lambda 3, k=3: {0: 52488, 1: 5160}
+lambda 2, k=3: {0: 52536, 1: 5064, 2: 48}
