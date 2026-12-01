@@ -214,4 +214,4 @@ F_T = sum T_abc x_a y_b z_c w_c. Proved str(F_T) <= sr(T) <= 6 str(F_T). Conject
 
 ## C543: partition rank on pair-injective antichain supports (round 543)
 
-If the support of a 4-tensor is an antichain and every pair projection is injective, is prk equal to the slice covering number? Exact F2 evidence: 165 instances (random and Reed-Solomon type, covers up to 5), no counterexample. Antichain alone (F035) and rectangle-free projections (F036) are not sufficient. A case of Karam's Question 5.2 (arXiv:2311.03344).
+If the support of a 4-tensor is an antichain and every pair projection is injective, is prk equal to the slice covering number? Exact F2 evidence: 177 instances (random, Reed-Solomon type, maximal antichains of two further codes mod 5; covers up to 5), no counterexample. Round 544: the Sawin-Tao pivot argument breaks because box pivots in the pair grid are not bounded by dimension (non-total product order) and mixed splits are not killed by one contraction. Antichain alone (F035) and rectangle-free projections (F036) are not sufficient. A case of Karam's Question 5.2 (arXiv:2311.03344).

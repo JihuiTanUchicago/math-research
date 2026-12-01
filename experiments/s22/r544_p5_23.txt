@@ -1,0 +1,7 @@
+  |T|=13 cover=4 prk<cover: False (1s)
+  |T|=13 cover=3 prk<cover: False (2s)
+  |T|=13 cover=5 prk<cover: False (42s)
+  |T|=13 cover=5 prk<cover: False (85s)
+  |T|=13 cover=5 prk<cover: False (127s)
+  |T|=13 cover=4 prk<cover: False (128s)
+p=5 code (a,b,a+2b,a+3b): 6 maximal antichain supports, gaps 0; [((13, 3, False), 1), ((13, 4, False), 2), ((13, 5, False), 3)]
