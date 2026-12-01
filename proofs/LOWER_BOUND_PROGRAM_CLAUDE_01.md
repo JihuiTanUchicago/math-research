@@ -847,3 +847,10 @@ No killer of \(T_1\oplus T_2\) has dimension \(\le3\) (split needs \(a,b\ge\lamb
 (r509), rank 5 (r510-r512) and rank 6 (r492-r508) excluded, **\(s(T_1\oplus T_2)=4\) for all \(T_1,T_2\in\{A,B\}\): R091** [comp]. This is the first instance in this
 project of additivity with both summands of strength \(\ge2\) beyond \(\det_3\oplus\det_3'\), and it covers all pairs of strength-2 cubics in 6 variables
 (the only strength-2 orbits by R088).
+
+## Round 513: write-up of R088-R091
+
+`papers/additivity_small_cases.tex` (3 pages): setting, tools (SPLIT with the non-split remark, FO, second-order tests, slot normal forms,
+fixed-form SAT), statements R088-R091 with proof outlines, the three implementation errors and controls, scope. Direction decision: the
+next step is to look for a general sufficient condition behind the FO/SO exclusions (round 514), since a case-by-case extension to
+8 variables grows quickly (31 orbits).

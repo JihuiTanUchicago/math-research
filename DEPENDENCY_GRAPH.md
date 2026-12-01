@@ -463,3 +463,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 511: 2+2 rank 5 partial.
 
 - R091 <- R088 (orbits), Lemmas SPLIT, FO, Sp(6) gauge, SO/SO5/product tests, rounds 492-512.
+
+- Round 513: paper only.

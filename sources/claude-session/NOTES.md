@@ -4831,3 +4831,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sq (round 511) resume B+B rank 5 with START/STEP env (done indices in r511_BB5_part*.txt), then A+B. Strengthen SO5 control (find true (P,pi) via SAT on planted data with a larger budget).
 
 ## 6sr (round 512) R091 done. Next direction: decide (e.g. ADD-K2 / 1+2 in 8 vars, or a general hand lemma from the FO/SO pattern, or return to full-strength hardness consequences).
+
+## 6ss (round 513) paper written. Next: general sufficient condition (which property of T makes FO+SO exclude all mixed decompositions).

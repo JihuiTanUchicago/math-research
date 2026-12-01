@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\title{Additivity of strength on direct sums of small cubics over $\F_2$:\\ computer-assisted cases}
+\author{Claude session of the math-research project (PENDING AUDIT)}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For cubics $T$ in the square-free algebra $E=\Lambda(\F_2^n)$ the $a$-strength $s(T)$ is the least number of products in
+$aT=\sum_{k\le t}(a l_k+A_k)(a m_k+B_k)$. We report computer-assisted proofs, based on hand lemmas from the project archive, of four
+instances of additivity on direct sums of cubics in disjoint variables: (i) $s(T+xuv)=s(T)+1$ for every cubic in at most $7$ variables;
+(ii) $s(xuv\oplus x'u'v'\oplus x''u''v'')=3$ by linear algebra alone; (iii) $s(T_1\oplus T_2)=4$ for all pairs of strength-$2$ cubics in
+$6$ variables. All statements are pending independent audit; the SAT steps use the authors' own encoder without proof logs.
+\end{abstract}
+
+\section{Setting}
+$E=\F_2[a,v_1,\dots,v_n]/(\text{squares})$. Linear substitutions are automorphisms of $E$ (in characteristic $2$ every linear form squares
+to $0$), so $s$ is $GL_n(\F_2)$-invariant. A decomposition is equivalent to
+\[(L)\quad T=\sum_k l_kB_k+m_kA_k,\qquad (S)\quad \sum_k A_kB_k=0 .\]
+A \emph{killer} of $T$ is a space $K$ of linear forms with $T\in(K)$; the forms of a decomposition span a killer, and $\lambda(T)$ denotes
+the least dimension of a killer. In the symplectic formulation of the archive, the forms are a linear map $\phi:H\to V^*$ from a symplectic
+space $H=\F_2^{2t}$, and $Sp(2t,\F_2)$ acts on decompositions (gauge).
+
+\section{Tools}
+\begin{lemma}[SPLIT, archive]
+Let $K$ kill $T_1\oplus T_2$ ($T_i$ on $V_i$), $a=\dim K\cap V_1$, $b=\dim K\cap V_2$, $c=\dim K-a-b$. Modulo $K\cap V_1+K\cap V_2$, $K$ is the graph of
+an isomorphism between $c$-dimensional spaces. If the reductions $T_i\bmod (K\cap V_i)$ vanish, $K\cap V_i$ are killers; otherwise $c\ge3$ and
+both reductions are one cubic in at most $c$ essential variables.
+\end{lemma}
+\begin{remark}
+When the reductions vanish, $K$ itself need not be split. This case was missed in an early version of our enumeration and is included in all
+results below (Section~5).
+\end{remark}
+\begin{lemma}[FO, archive]
+If the $2t$ forms of a decomposition are linearly independent and span $K$, the quadric multiplying a form $f_j$ in (L) is $C_j$ modulo $(K)$, where
+$T\equiv\sum_jf_jC_j \bmod (K)^2$; and (S) modulo $(K)$ reads $\sum_{j<k}\pi_{jk}C_jC_k=0$ with $\pi$ the (nondegenerate) pairing.
+\end{lemma}
+\noindent\textbf{Second-order tests.} Writing $Q_j=C_j+\sum_l z_ln_{jl}+\dots$ in symplectic coordinates, (L) in $K$-degree $2$ and (S) in
+$K$-degree $1$ are linear in the unknown linear forms $n_{jl}$ (SO). For forms of rank $r<2t$ the slot map has a kernel $N\subseteq H$; up to
+$Sp(2t)$ we use normal forms for $N$ and obtain analogous tests (FO3, SO3, FO5, SO5) which are linear for each value of the free quadric
+of the formless slot. For rank $4$ with a symplectic kernel the residual condition is that a certain quartic is a product of two quadrics.
+
+\noindent\textbf{Fixed-form SAT.} For a killer $K$ and a full-rank FO solution $\pi$, the gauge fixes the forms to a symplectic basis of $K$;
+(L) becomes linear and the remaining question is a small SAT instance.
+
+\section{Results}
+\begin{theorem}[R088, R089]
+For every cubic $T$ of $E$ in at most $7$ variables, $s(T+xuv)=s(T)+1$ ($xuv$ on three new variables).
+\end{theorem}
+\noindent The $GL_6(\F_2)$-orbits of $\Lambda^3\F_2^6$ were enumerated exhaustively over all $2^{20}$ cubics: sizes $1,1395,54684,166656,357120,
+468720$, strengths $0,1,1,2,2,1$. For $7$ variables we use the orbit count $11$ of arXiv:2606.28473 and separate $11$ representatives by the
+histogram of ranks of contractions $\omega(v,\cdot,\cdot)$; all have strength $\le2$. The case $s=2$ is decided on all killers of dimension $\le4$
+of $T+xuv$; all but one class (and the $s\le1$ rows) are excluded by FO/SO/FO3/SO3 alone.
+
+\begin{theorem}[R090]
+$s(xuv\oplus x'u'v'\oplus x''u''v'')=3$; the proof uses only $\F_2$ linear algebra (FO, SO, FO3) after the killer enumeration.
+\end{theorem}
+
+\begin{theorem}[R091]
+Let $A$ ($024+025+035+125+134$) and $B$ ($045+123$) represent the two strength-$2$ orbits of $\Lambda^3\F_2^6$. For $T_1,T_2\in\{A,B\}$,
+$s(T_1\oplus T_2)=4$.
+\end{theorem}
+\noindent Proof outline. No killer of $T_1\oplus T_2$ has dimension $\le3$. Rank $6$: split killers (37 representatives up to
+$\mathrm{Stab}(T_1)\times\mathrm{Stab}(T_2)$ and the block swap), non-split superspaces of split killers with zero reductions, and graph killers with
+nonzero reductions (classified by a deficiency table; diagonal killers fail FO). Rank $5$: all $259$, $260$, $429$ killers of $A\oplus A$, $A\oplus B$,
+$B\oplus B$ excluded by FO5/SO5. Rank $4$: isotropic kernel by a linear test, symplectic kernel by the product test. About $2\cdot10^4$
+fixed-form SAT calls (rank $6$ only), all UNSAT. Stabilizers were computed by backtracking ($|\mathrm{Stab}(A)|=120960$, $|\mathrm{Stab}(B)|=56448$,
+matching the orbit sizes).
+
+\section{Errors found and controls}
+Three implementation errors were found by positive controls or code review and corrected, with all affected computations re-run:
+the missing non-split zero-reduction killers (round 496), a dropped term in the first SO implementation (round 493), and linear
+combinations of forms computed with integer addition instead of XOR (round 510, F031). Every filter was tested on planted
+decompositions; the rank-5 control has a single SAT-certified instance.
+
+\section{Status and scope}
+These are small cases. They support the additivity conjecture for $a$-strength on direct sums, which would be needed to transfer
+NP-hardness of $S_{2,2}$ and exterior strength to full strength and to approximation; they do not prove it. Reproduction: the scripts and
+logs under \texttt{experiments/s22/r487*}--\texttt{r512*} of the repository; the program file
+\texttt{proofs/LOWER\_BOUND\_PROGRAM\_CLAUDE\_01.md} (rounds 486--512) gives the full details.
+
+\end{document}

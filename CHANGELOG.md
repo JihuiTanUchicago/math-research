@@ -1158,3 +1158,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 512 — 2026-12-01
 
 - Rank 5 finished (B+B, A+B by FO5/SO5, no SAT); SO5 control certified; R091: s(T1+T2)=4 for T1,T2 in {A,B} [comp].
+
+## Round 513 — 2026-12-01
+
+- Write-up papers/additivity_small_cases.tex of R088-R091 (method, errors, controls, scope).
