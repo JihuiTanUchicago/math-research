@@ -2062,3 +2062,58 @@ monomial of \(P'\).
 
 So R057 for all primes reduces to: in (A) and (B) at most 2 rows (observed 1).
 These are two explicit families with three free parameters after translation.
+
+## 60. Proof of R057 for all primes (round 406, R059)
+
+Generators: for every variable \(t\), \(E'_t\) (class vector of \(\operatorname{Tr}(tP')\)) and \(E_t\)
+(of \(\operatorname{Tr}(tP)\)); a row is covered iff its unit vector is a sum of generators.
+**Profile separation.** If \(P,P'\) together use all three groups and every
+non-\(yzw\) class occurring in the \(E_t\), \(E'_t\) with \(t\) in group \(G\) has a profile that
+occurs for no other group, then in any representation of a row the non-\(yzw\) parts
+cancel group by group; a generator containing a non-\(yzw\) class that occurs in no
+other generator of its group can be dropped (peeling).
+
+**Step 1: partners of a disjoint pair of different types.** Let \(a=(a_s,a_\alpha)\),
+\(b=(b_s,b_\beta)\) be disjoint, groups \(S,A,B\) distinct. In the classes of section 53:
+class 2 (\([cb]=[db]\), \(c\ne d\)) needs a nontrivial translation, hence the quartic
+profile \((2,2,0)\), so \(c=(a_s,c_\beta)\), \(d=(a_s,d_\beta)\), and the \(S\)-pair \(\{a_s,b_s\}\)
+forces the translation to be trivial: impossible. Class 3 (\([cb]=[da]\)): a trivial
+translation gives \(d=b\), \(c=a\), i.e. \(P=P'\) (section 50, at most one row);
+otherwise \(c\cup b\) and \(d\cup a\) have profiles \(S^2B^2\) and \(S^2A^2\): impossible. Class 4:
+either matching of the four quartics forces type\((a)=\)type\((b)\) or \(c=d\) or
+\(d=a\): impossible. Self-cancelling partners: impossible (section 59). So
+\(c,d\in\{(a_s,b_\beta),(a_\alpha,b_s),(a_\alpha,b_\beta)\}\), giving family (A)
+\(\{(a_s,b_\beta),(a_\alpha,b_s)\}\) and family (B) (two monomials sharing \(a_\alpha\) or \(b_\beta\)).
+
+**Step 2: family (A).** Write \(u=a_s\), \(u'=b_s\), \(\alpha=a_\alpha\), \(\beta=b_\beta\):
+\(P'=u\alpha+u'\beta\), \(P=u\beta+u'\alpha\), \(u=g^{f_0}u'\), \(f_0\ne0\). For \(t\in B\) the
+non-\(yzw\) classes are \(N'(t)=[tu'\beta]\), \(N(t)=[tu\beta]\) (profile \(B^2S\), zero for \(t=\beta\)),
+pairwise distinct except \(N(g^{f_0}\beta)=N'(g^{-f_0}\beta)\); so the usable \(B\)-combinations
+have \(yzw\)-parts in the span of \(g_1=[\beta u\alpha]\), \(g_2=[\beta u'\alpha]\) and one vector \(h\) of
+weight 2 on \(\ell(u\alpha)\cup\ell(u'\alpha)\) whose points differ from \(g_1,g_2\) (a single
+\(A\)-variable forces the translation to be trivial). Symmetrically for \(t\in A\):
+\(g_1,g_2\) again (\([\alpha u\beta]=g_1\), \([\alpha u'\beta]=g_2\)) and a weight-2 vector \(h'\) on the \(SB\)-
+lines avoiding \(g_1,g_2\); \(S\)-generators have no \(yzw\)-part. A unit vector in
+\(\langle g_1,g_2,h,h'\rangle\) is \(g_1\) or \(g_2\) (parities: \(h+h'\) has even weight and avoids
+\(g_i\)). Both contain \(\alpha\beta\), so they lie on \(\ell(\alpha\beta)\): **at most one row**.
+
+**Step 3: family (B).** Groups \(X\ni a_1\), and \(Y,Z\); \(a=(a_1,a_2)\), \(a_2\in Y\),
+\(b=(b_Y,b_Z)\), \(c=(a_1,b_Y)\), \(d=(a_1,b_Z)\). Peeling group by group (each listed class
+has a single variable in some group, so equal classes force a trivial translation):
+\(X\): the \(X^2Z\) classes \([ta_1b_Z]\) are private, then the \(X^2Y\) classes \([ta_1a_2]\); only
+\(E'_{a_1}=K=[a_1b_Yb_Z]\) survives. \(Y\): the \(Y^2Z\) classes \([tb_Yb_Z]\) are private; among the
+\(Y^2X\) classes only \([a_2a_1b_Y]\) occurs twice (in \(E_{a_2}\) and \(E'_{b_Y}\)), so the survivors
+give \(K\) and \(Q=[a_2a_1b_Z]\). \(Z\): the \(Z^2Y\) and \(Z^2X\) classes are private except at
+\(t=b_Z\): \(Q\) and \(K\). So the \(yzw\)-span is \(\langle K,Q\rangle\); both contain \(a_1b_Z=d\), so they lie on
+\(\ell(d)\): **at most one row**. (Sharing \(b_\beta\) instead: exchange \(a,b\).)
+
+**Theorem (R059 = R057 for all primes).** For \(\lambda\notin\{0,1\}\) and every prime \(p\ge5\),
+one orbit product with \(P'\) and \(P\) each a sum of two cross monomials,
+\(\operatorname{Tr}(PP')=0\), covers at most 2 rows.
+*Proof.* Both pairs sharing: R058. A disjoint pair of equal type: Lemma E and Lemma
+Z, no row. A disjoint pair of different types: Step 1, then \(P=P'\) (section 50),
+family (A) or family (B): at most one row. (The roles of \(P\) and \(P'\) are
+symmetric.)
+
+Consistent with all computations: maximum 2 only in R058 configurations, 1 in
+families (A), (B) and \(P=P'\) (r405, r417, r422).

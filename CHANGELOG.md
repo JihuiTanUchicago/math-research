@@ -681,3 +681,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 405 — 2026-12-01
 
 - R057: remaining configurations reduced to two all-sharing families (A) perfect matching, (B) partner sharing a variable (r422.py; reduction of classes 2-4 and self-cancelling proved).
+
+## Round 406 — 2026-12-01
+
+- R059: R057 proved for all primes (|P'| = |P| = 2: at most 2 rows), via partner classification of a disjoint pair of different types and profile-separated peeling in the two all-sharing families.
