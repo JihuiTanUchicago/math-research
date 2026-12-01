@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\spn}{\operatorname{span}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\str}{S_{2,2}}
+\title{The $(2,2)$-strength of quartic forms is NP-hard to compute\\[2pt]\large Detailed version}
+\author{Draft from the math-research archive (registry R077--R083; status: pending audit)}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a quartic form $f$ over a field $F$, let $\str(f)$ be the least $t$ such that $f=\sum_{i\le t}g_ih_i$ with $g_i,h_i$ quadratic forms. We prove
+that for every field $F$ of characteristic different from two, deciding $\str_F(f)\le t$ is NP-hard for forms with coefficients in
+$\{0,\pm1\}$, and that it is NP-complete over every finite field of odd characteristic. The reduction from 3-SAT produces instances
+whose $(2,2)$-strength is exactly $t$ or $t+1$. The proof combines (i) a bound on linear spaces of nonsingular symmetric matrices,
+giving low-rank dual representatives and a rank bound for the kernel of multiplication $S^2(S^2V)\to S^4V$; (ii) a forcing theorem,
+in which high-rank probes and Witt's extension theorem reduce strength to a relative problem; (iii) an anchor with a unique
+minimal decomposition; and (iv) a gadget encoding rank-one conditions on $2\times2$ matrices. Full strength (Schmidt rank), which also
+allows products of a linear and a cubic form, is not covered.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+Strength, or Schmidt rank, of a form $f$ of degree $d$ is the least number of products of forms of positive degree that sum to $f$. It
+governs equidistribution of polynomials over finite fields and appears in the work of Ananyan and Hochster on Stillman's conjecture.
+For tensors and for multilinear forms, Brand, Kaski and Wang (arXiv:2607.02241, ESA 2026) introduced the $\lambda$-ranks and
+$\lambda$-strengths of Naslund's framework, related them to multiplicative complexity, and proved that the slice strength $S_{d-1,1}$
+($d\ge3$) and the two-slice strength $S_{d-2,1,1}$ ($d\ge4$) are NP-hard to compute in characteristic zero. The partition $(2,2)$ for $d=4$, i.e.
+sums of products of two quadrics, is not treated there.
+
+\begin{theorem}[main theorem]\label{thm:main}
+Let $F$ be a field of characteristic $\ne2$. There is a polynomial-time map sending a 3-CNF $\varphi$ with $m$ clauses to a quartic form $f_\varphi$
+with coefficients in $\{0,\pm1\}$ in $n=\operatorname{poly}(m)$ variables and an integer $t=\operatorname{poly}(m)$ such that $\str_F(f_\varphi)=t$ if $\varphi$ is satisfiable and
+$\str_F(f_\varphi)=t+1$ otherwise. In particular deciding $\str_F(f)\le t$ is NP-hard, and NP-complete if $F=\mathbb F_q$ with $q$ odd.
+\end{theorem}
+
+The same scheme, with alternating instead of symmetric tensors, gives a linear-parameter reduction for the exterior analogue over $\mathbb F_2$
+(archive result R007); the present paper is self-contained and does not use it.
+
+\paragraph{Organization.} Section~\ref{sec:lifts} sets up lifts and their ranks. Section~\ref{sec:lemmas} proves the two linear-algebra lemmas,
+Section~\ref{sec:force} the forcing theorem, Section~\ref{sec:anchor} the anchor, Section~\ref{sec:gadget} the gadget, Section~\ref{sec:proof} the main
+theorem with explicit parameters. Appendix~\ref{app:checks} lists the computer checks.
+
+\section{Lifts}\label{sec:lifts}
+Fix $F$ with $\operatorname{char}F\ne2$, a finite-dimensional space $V$ of linear forms, $S^jV$ the forms of degree $j$, and multiplication
+$\mu:S^2(S^2V)\to S^4V$, $\mu(g\cdot h)=gh$, where $S^2(S^2V)$ is the space of symmetric tensors over $S^2V$. A \emph{lift} of $f\in S^4V$ is $T\in S^2(S^2V)$
+with $\mu(T)=f$. We view $T$ as a symmetric bilinear form on $(S^2V)^*$; its rank is $\rk T$, its \emph{support} $\supp T=\operatorname{im}(T^\sharp)\subseteq S^2V$,
+where $T^\sharp:(S^2V)^*\to S^2V$. Quadratic forms are identified with symmetric matrices and $(S^2V)^*\cong S^2V^*$ by $\langle\xi,A\rangle=\operatorname{tr}(\xi A)$.
+
+\begin{definition}
+$\rho(f)=\min\{\rk T:\mu(T)=f\}$. For $U\subseteq S^2V$ spanned by $A_1,\dots,A_k$ put $\rho_U(f)=\min\{\rho(f+\sum_iA_iH_i):H_i\in S^2V\}$.
+\end{definition}
+
+\begin{lemma}\label{lem:rho-str}
+$\rho(f)\le2\str(f)$. If $T$ is a lift of rank $\rho$ whose form is hyperbolic (e.g.\ $F$ algebraically closed and $\rho$ even), then $f$ is a sum
+of $\rho/2$ products of quadrics.
+\end{lemma}
+\begin{proof}
+$gh=\mu(\tfrac12(g\otimes h+h\otimes g))$ and $\tfrac12(g\otimes h+h\otimes g)$ has rank $\le2$. Conversely, a hyperbolic form with dual basis $e_i,e'_i$ of the
+decomposition space gives $T=\tfrac12\sum_i(\psi(e_i)\otimes\psi(e'_i)+\psi(e'_i)\otimes\psi(e_i))$, hence $f=\sum_i\psi(e_i)\psi(e'_i)$.
+\end{proof}
+Every symmetric tensor of rank $\rho$ can be written $T=(\psi\otimes\psi)(\Omega^{-1})$ for a nondegenerate symmetric bilinear form $\Omega$ on a
+$\rho$-dimensional space $H$ and an injective linear map $\psi:H\to S^2V$ with image $\supp T$. In a diagonal basis, $T=\sum_jc_j\psi_j\otimes\psi_j$ with
+$c_j\ne0$, and $\mu(T)=\sum_jc_j\psi_j^2$.
+
+\section{Two linear-algebra lemmas}\label{sec:lemmas}
+Let $f_F(d)=d$ in general, and $f_F(d)=\max\{h:h(h+1)\le4d\}\le2\sqrt d$ if $F$ is algebraically closed.
+
+\begin{lemma}[low-rank dual representatives]\label{lem:dual}
+Let $W\subseteq S^2V$ with $\dim W=d$. Every linear functional on $W$ is the restriction of some $\xi\in S^2V^*$ of rank $\le f_F(d)$.
+\end{lemma}
+\begin{proof}
+Let $\xi$ be an extension of minimum rank $h$ and write $\xi=L^{\mathsf T}EL$ with $L$ an $h\times\dim V$ matrix of rank $h$ and $E$ an invertible
+diagonal $h\times h$ matrix. For $M\in S_h$ (symmetric $h\times h$) the form $L^{\mathsf T}ML$ has rank $\rk M$. The condition that it restrict to
+the given functional is a system of $d$ linear equations in $M$, satisfied by $M=E$; its solution set is $E+\mathcal N$ with $\mathcal N\subseteq S_h$
+linear of dimension $\ge h(h+1)/2-d$. By minimality every $E+N$, $N\in\mathcal N$, is invertible; as $\mathcal N$ is a linear space, $E+tN$ is invertible
+for all $t\in F$, so $E^{-1}N$ has no nonzero eigenvalue in $F$. The space $E^{-1}\mathcal N$ of $h\times h$ matrices therefore has no element with a
+nonzero eigenvalue in $F$, and by Quinlan's theorem [Linear Algebra Appl.\ 434 (2011) 1580--1587] its dimension is at most $h(h-1)/2$. Hence
+$h(h+1)/2-d\le h(h-1)/2$, i.e.\ $h\le d$.
+If $F$ is algebraically closed we may take $E=I$; then $\det(I+tN)$ has no root in $F$, hence is constant, so every $N\in\mathcal N$ is nilpotent
+and $\operatorname{tr}(N^2)=0$. Polarizing, $\operatorname{tr}(NN')=0$ for $N,N'\in\mathcal N$, so $\mathcal N$ is totally isotropic for the nondegenerate symmetric form
+$\operatorname{tr}(NN')$ on $S_h$ (nondegenerate because $\operatorname{char}F\ne2$), and $\dim\mathcal N\le\frac12\dim S_h=h(h+1)/4$. Thus $h(h+1)\le4d$.
+\end{proof}
+
+\begin{lemma}[kernel bound]\label{lem:ker}
+Let $K\in S^2(S^2V)$ with $\mu(K)=0$ and $\rk K=a$. Every element of $\supp K$ has rank at most $2a\,f_F(a)$.
+\end{lemma}
+\begin{proof}
+Write $K=\sum_{j\le a}c_j\Phi_j\otimes\Phi_j$, so $\sum_jc_j\Phi_j^2=0$. For linear functionals $u,v$ on the dual of $V$ (i.e.\ derivations $\partial_u,\partial_v$),
+differentiating twice gives
+\[\textstyle\sum_jc_j(\partial_u\partial_v\Phi_j)\Phi_j=-\sum_jc_j\,\partial_u\Phi_j\,\partial_v\Phi_j .\]
+Here $\partial_u\partial_v\Phi_j=2\langle u\cdot v,\Phi_j\rangle$ is a constant, so the left side is $2K^\sharp(u\cdot v)$, and the right side is a sum of $a$ products
+of two linear forms, of rank $\le2a$. Since $K$ is nondegenerate on its support $S$, $K^\sharp$ maps onto $S$ and $K^\sharp(\xi)$ depends only on $\xi|_S$. By
+Lemma~\ref{lem:dual} every functional on $S$ is the restriction of $\xi=\sum_{i\le f_F(a)}c'_iu_i\cdot u_i$, so every element of $S$ is a sum of $f_F(a)$ elements of
+rank $\le2a$.
+\end{proof}
+
+\section{The forcing theorem}\label{sec:force}
+\begin{theorem}\label{thm:force}
+Let $X,Y$ be disjoint sets of variables, $Q_X\in S^4X$, $A_1,\dots,A_k\in S^2X$ linearly independent, $U=\spn(A_i)$, and $B_1,\dots,B_k\in S^2Y$ linearly
+independent such that every nonzero element of $\spn(B_i)$ has rank greater than
+\[\Theta(\rho)=2\rho\bigl(f_F(\rho)+f_F(k+\rho)\bigr).\]
+For $\widehat Q=Q_X+\sum_iA_iB_i$ we have $\rho(\widehat Q)\le\rho\iff\rho_U(Q_X)\le\rho-2k$.
+\end{theorem}
+\begin{proof}
+($\Leftarrow$) If $Q_X+\sum A_iH_i=\mu(T_0)$ with $\rk T_0\le\rho-2k$, then $\widehat Q=\mu(T_0)+\sum_iA_i(B_i-H_i)$, a lift of rank $\le\rho$ by Lemma~\ref{lem:rho-str}.
+
+($\Rightarrow$) Let $T=(\psi\otimes\psi)(\Omega^{-1})$ be a lift of $\widehat Q$ of rank $\rho$, and decompose $\psi=\alpha+\gamma+\beta$ according to
+$S^2(X\oplus Y)=S^2X\oplus(X\otimes Y)\oplus S^2Y$. Fix a diagonal basis $e_j$ of $H$ with $\Omega(e_j,e_j)=c_j^{-1}$, so $T=\sum_jc_j\psi(e_j)^{\otimes2}$.
+
+\emph{Pure $Y$.} The $Y$-degree-4 part of $\mu(T)$ is $\sum_jc_j\beta(e_j)^2=0$. Thus $K=\sum_jc_j\beta(e_j)^{\otimes2}$ is a kernel element of rank $\le\rho$; by
+Lemma~\ref{lem:ker} every element of $D=\supp K$ has rank $\le2\rho f_F(\rho)$.
+
+\emph{Bidegree $(2,2)$.} The $(2,2)$ part of $\mu(T)$ is $\sum_jc_j(2\alpha(e_j)\beta(e_j)+\gamma(e_j)^2)$; that of $\widehat Q$ is $\sum_iA_iB_i$. The bidegree-$(2,2)$
+component of $S^4(X\oplus Y)$ is $S^2X\otimes S^2Y$, so
+\[\textstyle\sum_iA_i\otimes B_i=2\sum_jc_j\alpha(e_j)\otimes\beta(e_j)+R,\]
+where $R$ is the $(2,2)$ component of $\sum_jc_j\gamma(e_j)^2$. In particular $R\in W\otimes S^2Y$ with $W=U+\operatorname{im}\alpha$, $\dim W\le k+\rho$. For linear
+functionals $u,v$ on $X$, $(u\cdot v\otimes\mathrm{id})R$ is a multiple of $\sum_jc_j\,\partial_u\gamma(e_j)\,\partial_v\gamma(e_j)$, a sum of $\rho$ products of linear forms in
+$Y$, of rank $\le2\rho$. A general $\xi\in S^2X^*$ acts on $R$ through $\xi|_W$, which by Lemma~\ref{lem:dual} is the restriction of a combination of $f_F(k+\rho)$
+squares $u\cdot u$. Hence every element of $M=\{(\xi\otimes\mathrm{id})R\}$ has rank $\le2\rho f_F(k+\rho)$.
+
+\emph{Separation.} Elements of $D+M$ have rank $\le\Theta(\rho)$, so $\spn(B_i)\cap(D+M)=0$. Choose $\lambda_1,\dots,\lambda_k\in(S^2Y)^*$ vanishing on $D+M$ with
+$\lambda_i(B_l)=\delta_{il}$. Applying $\mathrm{id}\otimes\lambda_i$ to the $(2,2)$ identity kills $R$ (because $\xi((\mathrm{id}\otimes\lambda_i)R)=\lambda_i((\xi\otimes\mathrm{id})R)=0$ for
+all $\xi$) and gives $A_i=\alpha(h_i)$ with $h_i=2\sum_jc_j\lambda_i(\beta(e_j))e_j$.
+
+\emph{Isotropy.} $\Omega(h_i,h_l)=4\sum_jc_j\lambda_i(\beta(e_j))\lambda_l(\beta(e_j))=4(\lambda_i\otimes\lambda_l)(K)=0$, since $K^\sharp\lambda_i\in D$ and $\lambda_l$ vanishes on $D$. The
+$h_i$ are linearly independent because the $A_i$ are; they span a totally isotropic $k$-dimensional subspace of $(H,\Omega)$.
+
+\emph{Witt.} By Witt's theorem there are $h'_1,\dots,h'_k$ with $\Omega(h_i,h'_l)=\delta_{il}$, $\Omega(h'_i,h'_l)=0$, and $H=\langle h_i,h'_i\rangle\perp H_0$ with $\Omega|_{H_0}$
+nondegenerate, $\dim H_0=\rho-2k$. Then $\Omega^{-1}=\sum_i(h_i\otimes h'_i+h'_i\otimes h_i)+\Omega_0^{-1}$ and the pure-$X$ part of $\mu(T)=\widehat Q$ reads
+\[\textstyle Q_X=2\sum_iA_i\,\alpha(h'_i)+\mu\bigl((\alpha\otimes\alpha)\Omega_0^{-1}\bigr),\]
+the last term having a lift of rank $\le\rho-2k$. Hence $\rho_U(Q_X)\le\rho-2k$.
+\end{proof}
+
+\begin{lemma}[explicit probes]\label{lem:probes}
+For $\ell'\ge1$ and fresh variables $u_0,\dots,u_{\ell'-1},v_0,\dots,v_{\ell'+k-2}$, the forms $B_i=\sum_{j<\ell'}u_jv_{j+i-1}$ ($1\le i\le k$) are independent and every
+nonzero combination has rank exactly $2\ell'$, over every field.
+\end{lemma}
+\begin{proof}
+$\sum_ic_iB_i=\sum_{j,r}u_jv_r\,c_{r-j+1}$; its $u\times v$ block has rows the coefficient vectors of $z^jg(z)$, $g=\sum_ic_iz^{i-1}\ne0$, which are independent; a
+bilinear form with an $\ell'\times(\ell'+k-1)$ block of rank $\ell'$ has rank $2\ell'$ as a quadratic form.
+\end{proof}
+
+\section{The anchor}\label{sec:anchor}
+\begin{proposition}\label{prop:anchor}
+Let $s\ge1$, and let $Z$ consist of $2s$ pairwise disjoint blocks of $2\ell$ variables $u_{i1},u'_{i1},\dots,u_{i\ell},u'_{i\ell}$ and $v_{i1},v'_{i1},\dots$ ($i\le s$). Put
+$P_i=\sum_ju_{ij}u'_{ij}$, $R_i=\sum_jv_{ij}v'_{ij}$, $B=\spn(P_i,R_i)$, $Q_Z=\sum_iP_iR_i$ and $T_0=\frac12\sum_i(P_i\otimes R_i+R_i\otimes P_i)$. If $2\ell>8s\,f_F(4s)$, then
+$\rho(Q_Z)=2s$ and $T_0$ is the only lift of $Q_Z$ of rank $\le2s$.
+\end{proposition}
+\begin{proof}
+A nonzero element of $B$ is a sum of forms of rank $2\ell$ on disjoint blocks, so its rank is a positive multiple of $2\ell$. Let $T$ be a lift with
+$\rk T\le2s$ and support $S_T$. Then $K=T-T_0$ satisfies $\mu(K)=0$ and $\rk K\le4s$, so (Lemma~\ref{lem:ker}) elements of $\supp K$ have rank $\le8sf_F(4s)<2\ell$.
+For $\xi$ vanishing on $S_T$, $(\xi\otimes\mathrm{id})K=-(\xi\otimes\mathrm{id})T_0=-\frac12\sum_i(\xi(P_i)R_i+\xi(R_i)P_i)$ lies in $\supp K\cap B$, hence is $0$, so $\xi$ vanishes on $B$.
+Therefore $B\subseteq S_T$, and $\dim S_T\le2s=\dim B$ gives $S_T=B$ and $\rk T=2s$. Finally, the products $P_iP_j$, $P_iR_j$, $R_iR_j$ ($i\le j$ where
+applicable) are nonzero and have pairwise disjoint sets of monomials (a monomial determines the blocks of its variables), so $\mu$ is injective on
+$S^2(B)$ and $T=T_0$.
+\end{proof}
+
+\section{The gadget}\label{sec:gadget}
+\subsection{Rank-one encoding of 3-SAT}
+Let $\varphi$ have clauses $C_1,\dots,C_m$ over variables $x_1,\dots,x_N$. For a literal $\ell$ let $\bar\ell$ be its false-indicator ($1-x$ for $\ell=x$, $x$ for
+$\ell=\neg x$). For a clause with false-indicators $\alpha,\beta,\gamma$ and a new parameter $w$, and for each variable $x$, consider
+\[M^{(1)}=\begin{pmatrix}1&\alpha\\\beta&w\end{pmatrix},\quad M^{(2)}=\begin{pmatrix}1&w\\\gamma&0\end{pmatrix},\quad M^{x}=\begin{pmatrix}1&x\\x&x\end{pmatrix}.\]
+\begin{lemma}\label{lem:sat}
+For an assignment of field values to all $x_v$ and $w_c$, all these matrices have rank $\le1$ iff every $x_v\in\{0,1\}$ and the induced Boolean
+assignment satisfies $\varphi$ (with $w_c$ the product of the first two false-indicators).
+\end{lemma}
+\begin{proof}
+$\rk M^x\le1\iff x=x^2$; $\rk M^{(1)}\le1\iff w=\alpha\beta$; $\rk M^{(2)}\le1\iff w\gamma=0$; so $\alpha\beta\gamma=0$, i.e.\ some literal is true.
+\end{proof}
+There are $s=2m+N$ matrices. Their entries are affine in the parameters $x_v,w_c$; so the tuple of matrices ranges over an affine space $C_0+D$,
+where $C_0$ is the value at all parameters $0$ and $D$ is spanned by the coefficient tuples of the parameters ($\dim D\le N+m$).
+
+\subsection{Variables, the space $U'$ and the form $Q_*$}
+For each block $i\le s$ introduce outputs $a_i,b_i,c_i,d_i$ and guards $p_i,q_i,p'_i,q'_i,r_i,s_i,r'_i,s'_i$; further $y,z$; and the anchor variables $Z$ of
+Proposition~\ref{prop:anchor}. Outputs, guards, $y$, $z$ are \emph{local}. Identify the matrix of block $i$ with the quadric
+$\sum_{\epsilon,\eta}M_{\epsilon\eta}\,o^{\rm row}_\epsilon o^{\rm col}_\eta$ with $(o^{\rm row}_1,o^{\rm row}_2)=(a_i,b_i)$ and $(o^{\rm col}_1,o^{\rm col}_2)=(c_i,d_i)$; then $C_0$ and $D$ become a quadric and a
+space of quadrics in the outputs. Set $A_i=p_iq_i+p'_iq'_i$, $B_i=r_is_i+r'_is'_i$,
+\[U'=D+\spn\{p_ia_i,p_ib_i,r_ic_i,r_id_i,yr'_i,zp'_i\}_{i\le s}+yZ+zZ+\spn\{v^2:v\text{ local}\},\]
+\[Q_*=\sum_{i\le s}(P_i+A_i)(R_i+B_i)+yz\,C_0 .\]
+\begin{lemma}[ideal criterion]\label{lem:crit}
+Every element of the ideal part $I=U'\cdot S^2$ in degree four is a combination of monomials each of which contains (a) $y$ or $z$ together with an
+anchor variable, (b) the square of a local variable, (c) two output variables (counted with multiplicity), or (d) one of $p_ia_i,p_ib_i,r_ic_i,r_id_i,yr'_i,zp'_i$.
+\end{lemma}
+\begin{proof}
+Each generator of $U'$ is a combination of monomials of the listed kinds (elements of $D$ are combinations of products of two outputs), and
+multiplying by a quadratic monomial preserves each kind.
+\end{proof}
+
+\subsection{The relative theorem}
+\begin{theorem}\label{thm:rel}
+Assume $2\ell>8sf_F(4s)$. If $\varphi$ is satisfiable then $Q_*\equiv\sum_{i\le s}F_iG_i\pmod I$ for explicit quadrics, so $\rho_{U'}(Q_*)\le2s$. If $\varphi$ is unsatisfiable
+then $\rho_{U'}(Q_*)\ge2s+1$.
+\end{theorem}
+\begin{proof}
+\emph{Satisfiable.} By Lemma~\ref{lem:sat} each block matrix equals $v_iu_i^{\mathsf T}$ with $u_i=(1,u_{i2})$, $v_i=(1,v_{i2})$. Put $\tilde u_i=c_i+u_{i2}d_i$,
+$\tilde v_i=a_i+v_{i2}b_i$, $F_i=P_i+A_i+y\tilde u_i$, $G_i=R_i+B_i+z\tilde v_i$. Then $\sum_iF_iG_i-Q_*$ equals
+\[\textstyle\sum_i\bigl(y\tilde uR_i+y\tilde uB_i+z\tilde vP_i+z\tilde vA_i\bigr)+yz\bigl(\sum_i\tilde u_i\tilde v_i-C_0\bigr).\]
+The first and third terms lie in $yZ\cdot S^2$, $zZ\cdot S^2$; $y\tilde uB_i$ in the ideal of $r_ic_i,r_id_i,yr'_i$; $z\tilde vA_i$ in that of $p_ia_i,p_ib_i,zp'_i$; and
+$\sum_i\tilde u_i\tilde v_i$ is the quadric of the satisfying tuple of matrices, which lies in $C_0+D$.
+
+\emph{Unsatisfiable.} Suppose $Q_*+\sum_jA'_jH_j=\mu(T)$ with $A'_j$ a basis of $U'$ and $\rk T\le2s$.
+
+\emph{Step 1 (anchor).} Setting all local variables to $0$ is an algebra homomorphism killing $U'$ (each generator contains a local variable) and
+sending $Q_*$ to $Q_Z$. The image of $T$ is a lift of $Q_Z$ of rank $\le2s$, hence equals $T_0$ (Proposition~\ref{prop:anchor}). So the composite of $\psi$ with
+the projection to pure anchor quadrics is an isometry of $(H,\Omega)$ onto $B$ with the hyperbolic form $T_0^{-1}$. Pulling back the hyperbolic basis
+$(P_i,R_i)$ gives a hyperbolic basis of $H$, in which $T=\frac12\sum_i(F_i\otimes G_i+G_i\otimes F_i)$ with quadrics $F_i,G_i$ whose pure-anchor parts are $P_i,R_i$; so
+$Q_*\equiv\sum_iF_iG_i\pmod I$.
+
+\emph{Step 2 (no anchor--local mixing).} Write the anchor$\times$local part of $F_i$ as $\sum_xw_{i,x}x$ and of $G_i$ as $\sum_xw'_{i,x}x$ ($x$ local, $w$ linear in $Z$);
+terms with $x\in\{y,z\}$ lie in $U'$ and are dropped. For fixed local $x\ne y,z$ the component of $Q_*-\sum F_iG_i$ of anchor-degree 3 and $x$-degree 1 contains no
+monomial of Lemma~\ref{lem:crit}, so $\sum_i(P_iw'_{i,x}+R_iw_{i,x})=0$. Since every nonzero element of $B$ has rank $>4s$, Lemma~\ref{lem:syz} below gives $w=w'=0$.
+
+\emph{Step 3 (local parts).} In anchor-degree 2 and local-degree 2 (no $y,z$), the ideal is $U'_0\otimes S^2Z$ with $U'_0$ spanned by $D$, the four
+monomial generators $p_ia_i,\dots$ of each block and the squares of local variables other than $y,z$ (all other generators contain $y$ or $z$).
+Thus $\sum_i[P_i\otimes(G_i^{\rm loc}-B_i)+R_i\otimes(F_i^{\rm loc}-A_i)]\in S^2Z\otimes U'_0$ (local parts without $y,z$), and the independence of the $P_i,R_i$ gives
+$F_i^{\rm loc}\equiv A_i$, $G_i^{\rm loc}\equiv B_i$ modulo $U'_0$. Dropping elements of $U'$ (including $y^2,z^2$):
+\[F_i=P_i+A_i+yu_i+zu'_i+\alpha_iyz,\qquad G_i=R_i+B_i+yv_i+zv'_i+\beta_iyz,\]
+with $u_i,u'_i,v_i,v'_i$ linear in local variables other than $y,z$.
+
+\emph{Step 4 (guards).} The anchor-free part of $Q_*-\sum F_iG_i$ is, modulo terms containing $y^2$ or $z^2$ (which lie in $I$),
+\[\textstyle -y\sum_i(A_iv_i+B_iu_i)-z\sum_i(A_iv'_i+B_iu'_i)+yz\bigl(C_0-\sum_i(u_iv'_i+u'_iv_i+\beta_iA_i+\alpha_iB_i)\bigr).\]
+For an output variable $x$ consider the monomials below. Each has $y$-degree or $z$-degree one and contains exactly the displayed guards; inspection of
+the terms above shows the only source of each, with the displayed coefficient:
+\begin{center}\begin{tabular}{llll}
+monomial & only source & coefficient & in $I$ (Lemma~\ref{lem:crit})\\\hline
+$y\,p'_iq'_i\,x$ & $yA_iv_i$ & $v_i(x)$ & never\\
+$y\,r_is_i\,x$ & $yB_iu_i$ & $u_i(x)$ & iff $x\in\{c_i,d_i\}$ (generators $r_ic_i,r_id_i$)\\
+$z\,r'_is'_i\,x$ & $zB_iu'_i$ & $u'_i(x)$ & never\\
+$z\,p_iq_i\,x$ & $zA_iv'_i$ & $v'_i(x)$ & iff $x\in\{a_i,b_i\}$ (generators $p_ia_i,p_ib_i$)
+\end{tabular}\end{center}
+Uniqueness of the sources: the guards
+$p_i,q_i,p'_i,q'_i,r_i,s_i,r'_i,s'_i$ occur in $Q_*$ and in the $F_j,G_j$ only through $A_i,B_i$ and through the linear forms $u,u',v,v'$; a monomial with two guards
+of block $i$ forming $p'_iq'_i$ (resp.\ $r_is_i$, \dots) and one output therefore comes from $A_i$ (resp.\ $B_i$) times the output part of a linear form, and the
+$y$-/$z$-degree selects the term. Monomials of the form $y\cdot(\text{guard})\cdot(\text{guard})\cdot x$ arising from $yu_jv_j$-type products have $y$-degree 2 and
+are in $I$. Since $Q_*-\sum F_iG_i\in I$, each coefficient vanishes unless the monomial is in $I$: $v_i^{\rm out}=0$, $u_i'^{\rm out}=0$,
+$u_i^{\rm out}\in\spn(c_i,d_i)$, $v_i'^{\rm out}\in\spn(a_i,b_i)$ (superscript: output part).
+
+\emph{Step 5 (reading the matrices).} Set guards and anchor variables to $0$. This homomorphism maps $U'$ into $D+\spn\{\text{squares of outputs},y^2,z^2\}$ and
+$Q_*-\sum F_iG_i$ to an element of the ideal generated by that space. Its component of output-degree 2 and $y$-, $z$-degree 1 is
+$yz\bigl(C_0-\sum_iu_i^{\rm out}v_i'^{\rm out}\bigr)$, while the same component of the ideal is $yz\bigl(D+\spn\{\text{output squares}\}\bigr)$. Since $C_0$, $D$ and the
+products $u_i^{\rm out}v_i'^{\rm out}$ (with $u_i^{\rm out}\in\spn(c_i,d_i)$, $v_i'^{\rm out}\in\spn(a_i,b_i)$) contain no squares, $\sum_iu_i^{\rm out}v_i'^{\rm out}\in C_0+D$. The quadric
+$u_i^{\rm out}v_i'^{\rm out}$ is the rank-$\le1$ matrix $v'u^{\mathsf T}$ of block $i$, so the tuple of block matrices lies in $C_0+D$ and has all ranks $\le1$; by
+Lemma~\ref{lem:sat}, $\varphi$ is satisfiable, a contradiction.
+\end{proof}
+
+\begin{lemma}[linear syzygy]\label{lem:syz}
+Let $H_1,\dots,H_d\in S^2Z$ be independent with every nonzero combination of rank $>2d$. If $\sum_jH_jw_j=0$ with linear forms $w_j$, then all $w_j=0$.
+\end{lemma}
+\begin{proof}
+Let $s_1,\dots,s_e$ ($e\le d$) be a basis of $\spn(w_j)$, $w_j=\sum_kc_{jk}s_k$, $H'_k=\sum_jc_{jk}H_j$; then $\sum_kH'_ks_k=0$. Modulo the ideal of $\{s_m:m\ne k\}$, the ring is
+a polynomial ring and $s_k\ne0$ in it, so $H'_k$ lies in that ideal; then $\rk H'_k\le2e\le2d$, so $H'_k=0$ and, by independence, $c_{jk}=0$.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+Let $k=\dim U'$ and $A'_1,\dots,A'_k$ a basis of $U'$; let $B'_1,\dots,B'_k$ be the probes of Lemma~\ref{lem:probes} in fresh variables with $2\ell'>\Theta(2s+2k)$, and put
+\[f_\varphi=Q_*+\sum_{j\le k}A'_jB'_j,\qquad t=s+k .\]
+\emph{Satisfiable:} by Theorem~\ref{thm:rel}, $Q_*=\sum_{i\le s}F_iG_i-\sum_jA'_jH_j$, so $f_\varphi=\sum_iF_iG_i+\sum_jA'_j(B'_j-H_j)$ and $\str(f_\varphi)\le t$.
+\emph{Unsatisfiable:} if $\str(f_\varphi)\le t$ then $\rho(f_\varphi)\le2s+2k$ (Lemma~\ref{lem:rho-str}), so $\rho_{U'}(Q_*)\le2s$ by Theorem~\ref{thm:force}, contradicting
+Theorem~\ref{thm:rel}. Also $\str(f_\varphi)\le t+1$: use the displayed $s+1$ products of $Q_*$ ($yz\cdot C_0$ is one product) plus the $k$ products $A'_jB'_j$.
+\emph{Coefficients:} the products $(P_i+A_i)(R_i+B_i)$ involve disjoint variable sets and have coefficients $1$; $C_0$ has coefficients in $\{0,1\}$ (entries $1$,
+and false-indicators $1-x$ evaluated at $0$); the probe forms $B'_j$ have pairwise disjoint monomial sets (a monomial $u_av_b$ determines $j=b-a+1$) in fresh
+variables. Choosing the basis $A'_j$ among the displayed monomial generators, the squares, the products $y\cdot z_\bullet$, $z\cdot z_\bullet$, and a basis of $D$ with
+coefficients in $\{0,\pm1\}$, all coefficients of $f_\varphi$ lie in $\{0,\pm1\}$.
+\emph{NP membership over $\mathbb F_q$:} a certificate is the list of $t$ pairs of quadrics.
+
+\paragraph{Parameters.} $s=2m+N\le5m$. Anchor: $2\ell>8sf_F(4s)$, so $\ell=16s^2+1$ in general ($\ell=O(s^{3/2})$ if $F$ is algebraically closed); $|Z|=4s\ell$.
+Local variables: $12s+2$. $k=\dim U'\le(N+m)+4s+2s+2|Z|+12s+2=O(s\ell)$. Probes: $\rho=2s+2k$, $2\ell'>\Theta(\rho)\le6\rho^2$ in general, $\ell'=3\rho^2+1$, with
+$2\ell'+k-1$ variables. Altogether $n=O(s^6)=O(m^6)$ and $t=O(m^3)$ in general, smaller over algebraically closed fields.
+
+\section{Remarks}
+(1) Over algebraically closed fields $\str=\lceil\rho/2\rceil$; in general only $\rho\le2\str$ is used. (2) Full strength (Schmidt rank) also allows $\ell\cdot c$ with $\ell$
+linear; by an elementary restriction formula it equals $\min_a(a+\min_{\operatorname{codim}V'=a}\str(f|_{V'}))$, and our instances are not known to be robust under
+restrictions, so the complexity of full quartic strength remains open. (3) Characteristic two (commutative) is open.
+
+\appendix
+\section{Computer checks}\label{app:checks}
+(a) The differentiation identity of Lemma~\ref{lem:ker} on 20 random kernel elements over $\mathbb C$ (sympy): 20/20. (b) The satisfiable direction of
+Theorem~\ref{thm:rel}: for three formulas with $s=5,7,9$ blocks, for every satisfying assignment, $\sum F_iG_i-Q_*$ was reduced modulo the monomial
+generators and squares and the remainder was found in $yzD$ by linear algebra: 7/7, 6/6, 5/5; a perturbed factor fails (0/7). (c) The general-field
+bound of Lemma~\ref{lem:dual}: brute force over $\mathbb F_3$ ($n=3,4$) and $\mathbb F_5$ ($n=3$), 745 random instances, maximal minimum rank $\le d$ in all.
+The unsatisfiable direction is proved on paper only. Scripts: \texttt{experiments/s22/r465.py}, \texttt{r468.py}, \texttt{r471.py} in the archive.
+\end{document}

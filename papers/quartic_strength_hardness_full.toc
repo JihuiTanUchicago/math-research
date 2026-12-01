@@ -1,0 +1,14 @@
+\contentsline {section}{\numberline {1}Introduction}{2}{}%
+\contentsline {paragraph}{Organization.}{2}{}%
+\contentsline {section}{\numberline {2}Lifts}{2}{}%
+\contentsline {section}{\numberline {3}Two linear-algebra lemmas}{2}{}%
+\contentsline {section}{\numberline {4}The forcing theorem}{3}{}%
+\contentsline {section}{\numberline {5}The anchor}{4}{}%
+\contentsline {section}{\numberline {6}The gadget}{4}{}%
+\contentsline {subsection}{\numberline {6.1}Rank-one encoding of 3-SAT}{4}{}%
+\contentsline {subsection}{\numberline {6.2}Variables, the space $U'$ and the form $Q_*$}{5}{}%
+\contentsline {subsection}{\numberline {6.3}The relative theorem}{5}{}%
+\contentsline {section}{\numberline {7}Proof of the main theorem}{7}{}%
+\contentsline {paragraph}{Parameters.}{7}{}%
+\contentsline {section}{\numberline {8}Remarks}{7}{}%
+\contentsline {section}{\numberline {A}Computer checks}{7}{}%

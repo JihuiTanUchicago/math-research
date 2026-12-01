@@ -987,3 +987,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 476 — 2026-12-01
 
 - Thick-gadget analysis for full strength: per-block steps survive, global accounting fails (F028). Full strength stays open. Next: detailed manuscript of R082/R083.
+
+## Round 477 — 2026-12-01
+
+- Detailed manuscript papers/quartic_strength_hardness_full.tex (7 pages): full gadget, ideal criterion, guard table with source uniqueness, explicit parameters (n=O(m^6), t=O(m^3) general fields), coefficient check, appendix of computer checks. No registry change.

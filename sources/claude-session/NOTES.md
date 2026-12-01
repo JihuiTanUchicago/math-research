@@ -4759,3 +4759,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rg (round 475) R085 robust forcing; remaining: relative robustness (thick gadgets).
 
 ## 6rh (round 476) F028 thick gadgets fail globally; switch to detailed manuscript.
+
+## 6ri (round 477) detailed manuscript 7 pages. Next: one more careful pass on step 4 source-uniqueness (guards inside u,v linear forms) and step 2 (y,z-mixed anchor terms).
