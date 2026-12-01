@@ -263,3 +263,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 411: R062 audit, manuscript Theorem 9.
 
 - Round 412: R062 sharpening (partial).
+
+- R063 (round 413): R054, R062 -> R063 (monomial P', any P, non-harmonic lambda: at most 2 rows).

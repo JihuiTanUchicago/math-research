@@ -4631,3 +4631,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ou (round 411) r425 audit: max 3 only harmonic, lambda 3,4 max 2 (P up to 15). Manuscript Thm 9 (7 pages).
 
 ## 6ov (round 412) |Gamma_W|>=3 -> <=2 rows (choose gamma-line avoiding both rows). 3-row configs at lambda2 contain R054 pair, single gamma/delta. Open: |Gamma_W| in {1,2}.
+
+## 6ow (round 413) R063: |Gamma_W|=2: rows on both gamma-lines at same position x lie on l(u0 x) -> <=2; |Gamma_W|=1: third row forces |B|=1, A_V subset {g^e v0}, d=g^e v0 -> R054 (ii) -> harmonic. Monomial P' fully settled.

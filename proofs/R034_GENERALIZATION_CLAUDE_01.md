@@ -2272,3 +2272,36 @@ three-row products are exactly those containing an R054 three-row pair: kinds
 e.g. \(P'=y_0z_0\), \(P=y_0w_1+y_1z_0\) (rows 0, 1, 10). This is the heredity pattern of
 R056 and suggests that for \(|\Gamma_W|=1\) the third row comes only from the pair
 \(\gamma+\beta\) of R054 case (ii) (harmonic \(\lambda\)), and that \(|\Gamma_W|=2\) gives at most 2.
+
+## 67. Monomial P': at most two rows unless lambda is harmonic (round 413, R063)
+
+Case \(\Gamma\neq\emptyset=\Delta\) of R062 (the others give at most 2 already; \(|\Gamma_W|\ge3\): section 66).
+Notation of section 64: \(\gamma\)-lines \(\ell_j=\ell(u_0w_j)\), the point of \(\ell_j\) at position \(t\) is
+\([tu_0w_j]\); \(Y_W=\sum_{t\in\Gamma_W}E_t\); \(S_j\) = positions of \(Y_W\) on \(\ell_j\); \(O\) = points of \(Y_W\)
+on no \(\gamma\)-line; \(Z_j\equiv Y_W+\sum_{t\in S_j}E_t\) (the unique nonzero class of representations
+clearing \(\ell_j\), modulo grounded classes and \(E_{v_0}\equiv0\)).
+
+**\(|\Gamma_W|=2\).** A row off \(\ell_1\cup\ell_2\cup\ell(m_0)\) is \(\equiv Z_1\) and \(\equiv Z_2\); a row on \(\ell_1\) is \(\equiv Z_2\),
+on \(\ell_2\) is \(\equiv Z_1\). If an off row exists, no row on \(\ell_1\) or \(\ell_2\) can coexist with it.
+Rows \(r_1\in\ell_1\), \(r_2\in\ell_2\) together need \(O=\emptyset\) and \(S_1\triangle S_2=\{x\}\) up to \(v_0\), whence
+\(r_1=[xu_0w_1]\), \(r_2=[xu_0w_2]\); both contain \((u_0,x)\), so they lie on one line of type
+\(UV\), which meets the diagonal once. Hence **at most 2 rows, for every \(\lambda\)**.
+
+**\(|\Gamma_W|=1\)**, \(\Gamma=\{(u_0,w_1)\}\). \(Y_W=E_{w_1}\) has the points \([w_1u_0v_\alpha]\) on \(\ell_1\) and the points
+\([w_1u_\beta v_0]\) off \(\ell_1\) (they lie on \(\ell_1\) only for a trivial translation). A third row
+needs a row off \(\ell_1\), hence \(\varepsilon=1\) and \(|B|=1\), \(B=\{(u_1,v_0)\}\), \(u_1=g^eu_0\), \(e\neq0\), and the
+row \(G=[w_1u_1v_0]\); it also needs a row on \(\ell_1\). Clearing \(\ell_1\) for \(G\) uses \(T=A_V\)
+(positions \(v_\alpha\)); its \(V^2U\) part: the \(\alpha\)-terms \(\{t,u_0,v_\alpha\}\), \(t,v_\alpha\in A_V\), cancel in pairs,
+and the \(\beta\)-terms \(\{t,u_1,v_0\}\) are pairwise distinct and grounded only for \(t=g^ev_0\);
+so \(A_V\subseteq\{g^ev_0\}\). A row on \(\ell_1\) at position \(d\) (with \(\varepsilon=0\), since \(\varepsilon=1\) would
+leave \(G\)) uses \(T=\{d\}\): its \(\beta\)-term \(\{d,u_1,v_0\}\) is grounded iff \(d=g^ev_0\), and
+otherwise cancels neither the \(\alpha\)-term (that would need \(3e=0\)) nor anything
+else. So the three rows are \(d(m_0)\), \(G=[w_1u_1v_0]\) and \([(g^ev_0)\,u_0w_1]\): exactly the
+configuration of R054 case (ii) for the pair \((u_0,w_1)+(u_1,v_0)\), which requires
+\(\lambda\in\{2,1/2,-1\}\).
+
+**Theorem (R063).** For every odd prime \(p\ge5\) and \(\lambda\notin\{0,1,2,1/2,-1\}\), one orbit
+product with \(P'\) a single cross monomial covers at most 2 rows, for every valid
+\(P\). In particular for \(\lambda=3\), \(p\ge7\). (For harmonic \(\lambda\): at most 3, R062.)
+
+Consistent with every computation (sections 40, 46, 65: never above 2 for \(\lambda=3,4\)).
