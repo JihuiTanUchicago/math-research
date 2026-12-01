@@ -272,3 +272,18 @@ Attempted extension to (2,2) terms with pair-injective support. Assign each (2,2
 Status: no proof. Partial reduction noted: it would suffice to bound, for each split, the number of "box pivots" q (e_q in X|_{B(q)}) that are pair projections of support points by dim X.
 
 Adversarial search (r544_adv.py): maximal antichain subsets (|T| = 13) of codes (a,b,a+b,a+3b) and (a,b,a+2b,a+3b) mod 5, 12 supports with covers 3 to 5: deciding prk <= cover - 1 directly (zero terms allowed), no counterexample. Total exact evidence for C543: 177 instances.
+
+## Round 545: R096, the one-split case of C543
+
+**Theorem (R096).** Let F be any field and T a 4-tensor whose support Z satisfies
+ (A) Z is an antichain for the order (lex on (x1,x2) with x1 major, <= on x3, <= on x4): no t != s in Z with (t1,t2) >=_lex (s1,s2), t3 >= s3, t4 >= s4;
+ (B) the projection Z -> (x1,x2) is injective.
+Then any expression of T as a sum of slice terms (any group) and (2,2) terms of the single split {1,2}|{3,4} has at least sc(Z) terms (slice covering number). Since slices give sc(Z) terms, this restricted rank equals sc(Z).
+
+*Proof.* Lead(Y) for a subspace Y of a coordinate space with a total order = set of maximal nonzero positions of its elements; |Lead(Y)| = dim Y, Lead is monotone under inclusion, and if s is not in Lead(Y) there is a functional Phi orthogonal to Y, supported on {q >= s}, with Phi(s) = 1 (else some y in Y restricts to e_s on {q >= s}, so s = lead(y)). Given a decomposition with r_i slice terms in group i (factor spans V_i) and w terms M(x1,x2)N(x3,x4) (M's span W), let P_i = Lead(V_i), and in the pair space with lex order put X = V_1 (x) F + F (x) V_2 + W. With x1-major lex, Lead(V_1 (x) F + F (x) V_2) = L0 := P_1 x [n] U [n] x P_2 (contains both product lead sets and has dimension |L0|). So Lead(X) = L0 U E with |E| <= w.
+Claim: every s in Z has s1 in P_1, s2 in P_2, (s1,s2) in E, s3 in P_3 or s4 in P_4. Otherwise take Phi orthogonal to X supported on pairs >=_lex (s1,s2) with Phi(s1,s2) = 1, and psi_3, psi_4 orthogonal to V_3, V_4 supported upward with value 1 at s3, s4. Contracting T with Phi (x) psi_3 (x) psi_4 gives T(s) != 0 by (A); contracting each term gives 0 (x1-, x2-slice terms by Phi orthogonal to V_1 (x) F, F (x) V_2; (2,2) terms by Phi orthogonal to W; x3-, x4-slice terms by psi_3, psi_4). Contradiction.
+Cover: slices {x_i = a}, a in P_i (r_1 + ... + r_4 slices), plus for each q in E the at most one point of Z with (s1,s2) = q (by (B)), one slice each: at most r_1 + r_2 + r_3 + r_4 + w slices. QED.
+
+*Checks* (r545_one.py, exact SAT over F2, terms restricted to types slice and {1,2}|{3,4}): (A)+(B) n = 4: 60 supports; plain antichain + (B) but not (A), n = 3: 80 supports; (A) without (B), n = 3: 80 supports. Restricted rank = cover in all 220, so (A) and (B) may be removable.
+
+*Remaining for C543:* mixed splits. A term M(x1,x3)N(x2,x4) is not killed by Phi(x1,x2) psi_3 psi_4. Next idea: for each support point choose a split adapted to it, or use a functional on all of x1 (x) x2 (x) x3 (x) x4 built from three pair functionals.

@@ -1283,3 +1283,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 544 (2026-12-01)
 - C543: proof attempt via Sawin-Tao pivots, obstruction identified (pair-grid box pivots, mixed splits); adversarial search r544_adv.py on maximal antichains of two codes mod 5, no counterexample (177 instances total).
+
+## Round 545 (2026-12-01)
+- R096 (PENDING AUDIT): one-split case of C543 (slice terms + (2,2) terms of split {1,2}|{3,4}) under lex-antichain and (1,2)-injective support, any field; SAT checks r545_one.py (220 supports, hypotheses possibly removable).

@@ -1,0 +1,1 @@
+mode plain n=3: 80 supports, restricted rank < cover in 0; (cover, equal) [((1, True), 2), ((2, True), 42), ((3, True), 36)] (1s)

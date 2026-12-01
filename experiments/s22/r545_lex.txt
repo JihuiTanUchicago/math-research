@@ -1,0 +1,1 @@
+mode lex n=4: 60 supports, restricted rank < cover in 0; (cover, equal) [((1, True), 3), ((2, True), 25), ((3, True), 27), ((4, True), 5)] (3s)
