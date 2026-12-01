@@ -831,3 +831,7 @@ Both calibrated pure lists have cubic rank 259, leaving 35 kernel variables per 
 ## Round 439 — 2026-12-01
 
 - Family scan at p = 19 99 percent complete, no six-row pair; six-row pairs appear only at p = 11, 13 (small-prime coincidences).
+
+## Round 440 — 2026-12-01
+
+- Manuscript Section 6 corrected (six-row pairs at small primes; hill-climbing maxima unreliable).

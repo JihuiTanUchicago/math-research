@@ -4685,3 +4685,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pv (round 438) r442c: p17 exhaustive no 6; p19 half no 6. Remaining p19 indices 248063-380000 and 628024-994194.
 
 ## 6pw (round 439) p19 99% no 6. Six-row pairs = small-prime coincidences (11 = l^2+2, 13 = l^2+l+1). Density 1/3 for lambda3 unsupported.
+
+## 6px (round 440) manuscript sec 6 corrected. Recommended stopping heartbeat to user.

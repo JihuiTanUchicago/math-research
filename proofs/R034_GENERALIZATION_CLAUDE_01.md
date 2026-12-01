@@ -2786,3 +2786,10 @@ For \(\lambda=3\): \(3^2+2=11\) and \(3^2+3+1=13\), i.e. different small polynom
 the two primes where the family produces six rows; the six-row pairs look like
 small-prime coincidences, and the hoped-for density \(1/3\) for \(\lambda=3\) (section 91) is not
 supported for large \(p\).
+
+## 94. Manuscript corrected (round 440)
+
+The "Several products" paragraph of Section 6 now states the corrected picture:
+at most \(3k\) rows in every search; the \(3k-1\) pattern from hill climbing is not an
+upper bound (six-row pairs at \(p=7,11,13\)); none in the five-parameter family at \(p=17\)
+and in 99 % of \(p=19\); small-prime coincidences. 7 pages, checked, sent.
