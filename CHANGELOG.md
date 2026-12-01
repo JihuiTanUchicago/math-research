@@ -757,3 +757,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 424 — 2026-12-01
 
 - Data on the group spans of the full normal form (r433.py); sigma empty (all monomials contain s) is the special sub-case. No new result.
+
+## Round 425 — 2026-12-01
+
+- R066: normal form with sigma empty (P = sL + eps xy): at most 2 rows.

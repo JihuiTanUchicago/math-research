@@ -2534,3 +2534,30 @@ case \(s+\sigma=\) all variables of the group of \(s\) is not covered.
 So the shift-of-support argument of R065 cannot simply bound the span by a
 constant when \(\sigma=\emptyset\); that sub-case (\(P'\) and \(P\) both multiples of \(s\)) needs the
 line argument of R060/R062 instead. Not finished; no new result this round.
+
+## 79. Normal form with sigma empty: at most two rows (round 425, R066)
+
+\(P'=s(x+y)\), \(P=sL+\varepsilon xy\), \(L=L_X+L_Y\) (variables of the groups of \(x\) and \(y\), other than
+\(x,y\)). Classes \(\{t,s,z\}\) with one \(S\)-variable \(s\) admit only the trivial translation, so a
+\(Y^2S\) class \([tsz]\) is just the pair \(\{t,z\}\) of \(Y\)-variables.
+
+**\(\varepsilon=0\).** For \(t\in Y\) write \(\alpha_t,\beta_t\) for the coefficients of \(\operatorname{Tr}(ts(x+y))\) and \(\operatorname{Tr}(tsL)\).
+The \(Y^2S\) part is \(\sum_t\alpha_t\{t,y\}+\sum_t\beta_t\sum_{l\in L_Y}\{t,l\}\); its vanishing gives (edge by edge)
+\(\beta\) supported on \(L_Y\cup\{y\}\), constant on \(L_Y\) when \(L_Y\ne\emptyset\), and \(\alpha_a=\beta_y\) for \(a\in L_Y\), \(\alpha_a=0\)
+for \(a\notin L_Y\cup\{y\}\) (if \(L_Y=\emptyset\), \(\beta\) is free and \(\alpha\subseteq\{y\}\)). The \(yzw\)-part is \(\alpha\) on \(\ell(sx)\)
+plus \(\beta\) on each \(\ell(sl)\), \(l\in L_X\). With the symmetric \(X\)-group and \([ysl]=[lsy]\):
+- \(L_X,L_Y\ne\emptyset\): the total span is \(\langle K_0,Y_1,Y_2\rangle\) with \(Y_1=\sum_{l'\in L_Y}[xsl']+\sum_{l\in L_X}[ysl]\),
+  \(Y_2=\sum_{l\in L_X,l'\in L_Y}[sll']\); the three supports are disjoint, so the unit vectors are \(K_0\),
+  and \(Y_1\) or \(Y_2\) when of weight one: at most 2 rows (\(Y_1\) has weight \(|L|\ge2\)).
+- \(L_Y=\emptyset\): the total span is \(K_0\) plus the copies of one arbitrary set \(B\subseteq Y\) on all
+  lines \(\ell(sl)\), \(l\in L_X\) (the \(X\)-group's points \([lsy]\) lie on these lines and are absorbed
+  into \(B\)); the lines are parallel and disjoint, so a unit needs \(|L_X|=1\): at most 2 rows.
+
+**\(\varepsilon=1\).** If \(|L|=1\), \(|P|=2\) and R059 applies. Otherwise the \(Y\)-group gives \(K_0\) and \(Y_1\)
+(section 74), the \(X\)-group the same, and the \(S\)-group gives vectors on \(\ell(xy)\) (plus
+\(E_s=K_0\)); the supports of \(K_0\), \(Y_1\) and the points of \(\ell(xy)\) are pairwise disjoint (a class
+\([txy]\) equal to \([xsl']\) or \([ysl]\) would need a trivial translation and \(t=s\)), so a unit
+vector is \(K_0\) or a single point of \(\ell(xy)\): at most 2 rows.
+
+**Theorem (R066).** If \(P'=s(x+y)\) with \(s,x,y\) in three groups and every monomial of \(P\)
+contains \(s\) or equals \(xy\), at most 2 rows are covered, for every \(\lambda\notin\{0,1\}\).
