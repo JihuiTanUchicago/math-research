@@ -1245,3 +1245,7 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## Round 533 — 2026-12-01
 
 - pr >= tr: flattening gives only tr-type bounds /3; substitution has no single-pivot analogue; pencils not closed. Route stays paused (F034).
+
+## Round 534 — 2026-12-01
+
+- Next-target assessment proofs/NEXT_TARGETS_CLAUDE.md: chosen target partition rank of 4-tensors over finite fields; first step defined.

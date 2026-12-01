@@ -4873,3 +4873,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6tl (round 532) pr=tr all 2x2x3. Next: either attempt a proof of pr >= tr for small formats (e.g. n1 = 2) by hand, or move on. Consider: for n1=2 (pencils), tensor rank is determined by Kronecker canonical form; maybe pr equals it via restriction argument.
 
 ## 6tm (round 533) pr>=tr not proved. Next: literature on symmetric rank / Waring rank NP-hardness over finite fields (Shitov), whether our substitution lemma gives something new there; else wind down with a final status report.
+
+## 6tn (round 534) target: partition rank d=4 hardness over F_q. First step: SAT partition rank on R092-type 4-tensor instances (set-multilinear) vs hitting value.

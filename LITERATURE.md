@@ -130,3 +130,5 @@ None read in full; used only to position the uncapped formulation of strength as
 - (round 525) Chow rank literature: Torrance arXiv:1508.05546 (generic forms of low Chow rank); Xu-Gnang arXiv:2311.05890 (Chow rank of the permanent); Arvind-Joglekar-Raja arXiv:1501.00671 (noncommutative sum of products of three linear forms NP-hard via tensor rank); Blomenhofer-Lovitz arXiv:2509.10450 (linear-time low-rank Chow decomposition). No commutative NP-hardness found.
 
 - (round 528) Ilten-Teitler, Product ranks of the 3x3 determinant and permanent (arXiv:1503.00822; Canad. Math. Bull. 2016): pr(det3) = 5, pr(perm3) = 4, tensor ranks via tr >= pr. Moshkovitz-Zhu arXiv:2603.11038 (multilinear commutative rank) noted.
+
+- (round 534) Shitov arXiv:1611.01559 (symmetric rank NP-hard via symmetrization rank(T)+4.5(n^2+n)); Schaefer-Stefankovic arXiv:1612.04338 (tensor rank = existential theory); J. Yang arXiv:2401.06857 (rank <= 4 polynomial over fixed finite field); summary arXiv:2105.01751.

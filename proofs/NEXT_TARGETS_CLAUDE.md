@@ -1,0 +1,22 @@
+# Next targets after R092-R093 (round 534)
+
+## Literature snapshot (web, round 534)
+- Tensor rank: NP-complete over finite fields (Håstad); equivalent to the existential theory of the field (Schaefer-Stefankovic,
+  arXiv:1612.04338). Rank-\(\le4\) decompositions of 3-tensors over a fixed finite field are polynomial (J. Yang, arXiv:2401.06857).
+- Symmetric (Waring-type) rank: NP-hard (Shitov, arXiv:1611.01559), via a symmetrization with \(\mathrm{rank}(T)+4.5(n^2+n)=\) symmetric rank of \(T_{\rm sym}\)
+  (as summarized in arXiv:2105.01751); further remarks in Shitov, Pacific J. Math. 334 (2025).
+- Slice rank of 3-tensors: NP-hard (Bläser-Ikenmeyer-Lysikov-Pandey-Schreyer, SODA 2021); symmetric slice strength: Brand-Kaski-Wang
+  (arXiv:2607.02241, char 0), extended to all fields here (R092, R093). Brand-Kaski-Wang remark that a further quantity is "likely hard" but a
+  proof would need Håstad/Shitov-type arguments.
+
+## Candidates
+| target | why open / why plausible | tools | estimate |
+|---|---|---|---|
+| (A) Partition rank of 4-tensors (splits (1,3) and (2,2)) over finite fields | combines slice-type terms (handled by the substitution lemma on antichain supports) with (2,2) terms (handled by forcing, R079-R081); I found no NP-hardness result for partition rank with \(d\ge4\) | substitution lemma for the (1,3) part; need a lower bound that also controls (2,2) products on antichain supports | 10 percent |
+| (B) Chow rank of cubics via a Shitov-type symmetrization (\(\mathrm{rank}(T)+c=\mathrm{pr}(T')\)) | avoids the open pr = tr question by gadgets | Shitov's construction, own SAT checks | 5 percent |
+| (C) Full strength (Schmidt rank) | block-free forcing needed (F028, round 519) | forcing | 5 percent |
+
+## Choice and first step
+Target (A). First step: decide whether, for a multilinear 4-tensor with a Gale-antichain support, a (2,2) product \(g(x_1,x_2)h(x_3,x_4)\) can lower the
+hitting-type bound, i.e. whether \(\mathrm{prk}(f)\ge\mathrm{hs}(\mathrm{supp}f)\) can fail; test the R092/R093 instances (hitting set, vertex cover) by computing
+partition rank exactly on tiny cases (SAT over \(\mathbb F_2\), set-multilinear 4-tensors) and compare with the hitting value.
