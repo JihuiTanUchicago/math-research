@@ -4799,3 +4799,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sa (round 495) 2+2 split rank-6 done. Next: graph killers (enumerate via SPLIT: a,b,c) and rank<=5 slot normal forms under Sp(6).
 
 ## 6sb (round 496) R088/R089 gap closed. Need positive control for a non-split-killer decomposition. 2+2 remaining: zero-reduction superspaces + graphs + rank<=5.
+
+## 6sc (round 497) non-split path controlled. Cross-check by plain SAT infeasible; maybe hand proof for 3 xuv (killer structure: every killer of dim <=4 of 3 disjoint xuv?).

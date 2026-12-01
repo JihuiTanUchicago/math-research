@@ -632,3 +632,13 @@ with the corrected procedure. No positive control yet that exercises a decomposi
 
 Consequence for 2+2 (round 495): the remaining non-split dim-6 killers include the zero-reduction superspaces of split killers of dim 4 and 5
 (\(\lambda(A)=\lambda(B)=2\)), not only graph shapes with \(c\ge3\); OPEN_PROBLEMS updated.
+
+## Round 497: positive control for the non-split path; cross-check attempt
+
+1. **Control** (`r497_control.txt`, flag `r488.ONLY_NONSPLIT`): keeping only the zero-reduction non-split 4-dim killers (all 4-dim superspaces of
+   \(K_1+\langle x\rangle\) that are not split), random \(S=T+xuv\) with \(s(T)=1\), \(\lambda(T)=2\): 6/6 found a 2-pair decomposition there (verified by expansion;
+   forms are a basis of the non-split \(K\)). So such decompositions really exist (the round-496 gap was not vacuous in general) and the new
+   path detects them.
+2. **Independent cross-check** of \(s(xuv\oplus x'u'v'\oplus x''u''v'')\ge3\) by plain SAT, with only the gauge normalisation "\(l_1\neq0\), up to
+   \(\mathrm{Stab}=GL_3^3\rtimes S_3\)" (3 cases): no answer within 570 s for the cases \(l_1=x\) and \(l_1=x+x'\) (`r497_xuv3.txt`). Not achieved; this value still rests on
+   the r488 procedure (round 496 recheck).

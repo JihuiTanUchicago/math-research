@@ -5,7 +5,7 @@ import itertools, random, sys, time
 from pysat.solvers import Cadical153
 from pysat.formula import IDPool
 
-def sat_decomp(T, n, t, timeout_conf=None, form_vars=None, fixed_forms=None):
+def sat_decomp(T, n, t, timeout_conf=None, form_vars=None, fixed_forms=None, l1_fixed=None):
     global LAST_UNKNOWN; LAST_UNKNOWN = False
     """T: set of frozenset cubic monomials. Returns decomposition or None."""
     pool = IDPool(); cl = []
@@ -46,6 +46,8 @@ def sat_decomp(T, n, t, timeout_conf=None, form_vars=None, fixed_forms=None):
         for k in range(t):
             for i in range(n):
                 if i not in form_vars: cl.append([-L[k][i]]); cl.append([-M[k][i]])
+    if l1_fixed is not None:
+        for i in range(n): cl.append([L[0][i] if l1_fixed >> i & 1 else -L[0][i]])
     if fixed_forms is not None:  # fixed_forms[k] = (l_k bitmask, m_k bitmask)
         for k,(lf,mf) in enumerate(fixed_forms):
             for i in range(n):

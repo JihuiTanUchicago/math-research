@@ -431,3 +431,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 495: computation (2+2 split rank 6) <- Lemma FO, SO test, Sp(6) gauge.
 
 - R088, R089 now depend on the corrected r488 (INCLUDE_NONSPLIT), re-run round 496.
+
+- Round 497: control only.

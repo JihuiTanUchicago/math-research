@@ -1085,3 +1085,7 @@ All 54 mutually exclusive leaves and the overlapping rank-nine diagnostic parent
 ## Round 496 — 2026-12-01
 
 - Gap in r488 (non-split killers with zero reductions) found and closed; R088, R089 re-verified with the corrected procedure (all s=2 cases UNSAT). 2+2 remaining cases updated.
+
+## Round 497 — 2026-12-01
+
+- Positive control for non-split killer path (6/6). Plain-SAT cross-check of s(3 disjoint xuv)=3 did not finish.

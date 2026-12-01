@@ -190,6 +190,7 @@ def fixed_v(S, slots, budget=10**6):
 
 VERBOSE = False
 INCLUDE_NONSPLIT = True
+ONLY_NONSPLIT = False   # control mode: keep only the zero-reduction non-split candidates (and drop rank<=3 killers)
 SKIP_RANK4 = False
 def fo3_excluded(S, slots):
     """Rank-3 slots (0, m1, l2, m2): by (L) with independent forms, A1 = C_m1, B2 = C_l2, A2 = C_m2 mod (K'); (S) mod (K') reads
@@ -242,8 +243,16 @@ def decide(S, T, V1=list(range(6)), V2=[6, 7, 8], control=False):
                 base = rref(K1 + [1 << V2[0]])
                 for w in range(1, 1 << N):
                     if len(rref(base + [w])) == 4: K4.add(tuple(sorted(rref(base + [w]))))
+        if ONLY_NONSPLIT:
+            split = set()
+            for d1 in range(1, 4):
+                for K1 in kill_T[d1]:
+                    for d2 in range(1, 5 - d1):
+                        for K2 in subspaces(V2, d2): split.add(tuple(sorted(rref(K1 + K2))))
+            K4 = {K for K in K4 if K not in split}; Ksmall = set()
+            return_after = True
         # graph shapes (SPLIT, c = 3): need a = 1 and T mod f with <= 3 essential variables
-        for f in [b[0] for b in subspaces(V1, 1)]:
+        for f in ([] if ONLY_NONSPLIT else [b[0] for b in subspaces(V1, 1)]):
             img = [1 << i for i in range(N)]; p = f.bit_length() - 1; img[p] = f ^ (1 << p)
             Tb = substitute(T, img)
             if Tb and ess_dim(Tb) <= 3:
