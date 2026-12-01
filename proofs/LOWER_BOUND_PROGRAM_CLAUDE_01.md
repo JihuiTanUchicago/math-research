@@ -899,3 +899,10 @@ reduction on the 7-variable side), orbit reps on the A/B side; FO (null space, f
 Class 9 + A: every split rank-6 killer excluded by FO/SO alone. Class 10 + A: 37 split killers need the fixed-form SAT step. Other layers
 (non-split, graph, rank 4/5) and the other pairs not yet run. Direction note: this extends R091 toward \(\le7\) variables; its P-vs-NP value is
 the same as R091 (evidence for additivity), so it will be pursued only while it stays cheap.
+
+## Round 517: direction review (proofs/ADDITIVITY_VALUE_CLAUDE.md)
+
+Additivity on direct sums does not amplify the t vs t+1 gap (ratio unchanged under disjoint copies), and full-strength hardness needs a
+restriction-robustness statement (R084/R085), not additivity, since the R007/R082 instances are not direct sums. Decision: stop the
+small-case additivity line (R088-R091 stand as evidence); next rounds work on G1 via R085 (robustness of the R082 instances under
+codimension-a restrictions), starting with small computational tests on actual gadgets.

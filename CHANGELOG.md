@@ -1174,3 +1174,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 516 — 2026-12-01
 
 - 2+2 with 7-variable summand, split rank-6 layer: class 9 + A fully excluded by FO/SO; class 10 + A leaves 37 killers for SAT.
+
+## Round 517 — 2026-12-01
+
+- Direction review: additivity does not amplify gaps and is not what full-strength hardness needs; pivot to R085 robustness (proofs/ADDITIVITY_VALUE_CLAUDE.md).

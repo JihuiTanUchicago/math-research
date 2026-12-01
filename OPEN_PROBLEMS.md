@@ -197,3 +197,5 @@ Update (round 381): LB34 minus one is proved for all primes (R050). Open: LB34 m
 - Round 474 (full strength): equivalent to robustness S_{2,2}(f|V') >= t+1-a on NO instances (R084); open.
 
 - Round 480: FPT for S_{2,2} over F_q open (F029).
+
+- (round 517) Direct-sum additivity does not amplify the t vs t+1 gap of R007/R082 (ratio unchanged); full-strength hardness needs restriction robustness (R085), not additivity. See proofs/ADDITIVITY_VALUE_CLAUDE.md.

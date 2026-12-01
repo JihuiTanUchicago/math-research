@@ -4839,3 +4839,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6su (round 515) general FO lemma search stopped. Next: 2+2 for 7-variable strength-2 classes of R089 (classes 3,6,7,9,10) with the r492-r512 pipeline adapted to 14 variables, starting with FO/SO counts on split killers.
 
 ## 6sv (round 516) next: SAT on class 10 + A survivors; class 9 + B run with more time; decide whether to continue this extension or pivot.
+
+## 6sw (round 517) pivot: G1 via R085. Next: read R082 construction (papers/quartic_strength_hardness_full.tex), build the smallest instance, test S22 under random codim-1/2 restrictions (YES and NO instances) to see whether the NO value drops by more than a.
