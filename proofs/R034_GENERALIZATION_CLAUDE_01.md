@@ -2234,3 +2234,22 @@ R060 (\(\Gamma=\Delta=\emptyset\): at most 2) and the two cases above.
 Consistency: all computations of sections 40, 46, 47 (\(|P|\le6\), several \(p\), \(\lambda\)) are
 within the bound; for \(\lambda=3\) they never exceed 2, which the present argument
 does not yet prove for general \(P\).
+
+## 65. Audit of R062; manuscript Theorem 9 (round 411)
+
+`r425.py`: random valid \(P\) for \(P'=m_0\) (random monomials sharing a variable with
+\(m_0\), of all four kinds, up to 12 or 15 monomials, plus with probability 1/2 a pair
+\(g^{\pm f}m_0\)), full linear algebra (`r425_results.txt`):
+
+| \(p\), \(\lambda\) | max \(|P|\) | trials | rows histogram |
+|---|---|---|---|
+| 11, 3 | 12 | 4000 | 1: 3667, 2: 333 |
+| 11, 2 | 12 | 4000 | 1: 3657, 2: 340, 3: 3 |
+| 13, 4 | 15 | 3000 | 1: 2823, 2: 177 |
+| 13, 2 | 6 | 6000 | 1: 5002, 2: 990, 3: 8 |
+| 11, 6 (\(=1/2\)) | 4 | 6000 | 1: 4511, 2: 1477, 3: 12 |
+
+Never above 3; 3 only at harmonic \(\lambda\); never above 2 for \(\lambda=3,4\).
+
+Manuscript: Theorem 9 (R060 and R062 with proof) added to Section 5, Section 6
+updated; 7 pages, checked, sent.

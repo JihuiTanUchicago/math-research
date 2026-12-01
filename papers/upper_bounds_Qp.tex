@@ -322,6 +322,39 @@ whose only unit vectors are the first two. For two monomials sharing $a_\alpha$ 
 $b_\beta$) the span is that of two classes containing the shared monomial. In all three
 cases the possible rows lie on one line: at most one row.
 \end{proof}
+\begin{theorem}\label{thm:mono}
+If $P'=m_0$ is a single cross monomial, the product covers at most $3$ rows for every
+$P$ with $\Tr(Pm_0)=0$, every $\lambda\notin\{0,1\}$ and every odd prime $p$. If all monomials
+of $P$ have the type of $m_0$, at most $2$.
+\end{theorem}
+\begin{proof}
+Let $m_0=(u_0,v_0)$ have type $UV$ and let $W$ be the third group. \emph{Reduction.} A
+monomial of $P$ of another type sharing no variable with $m_0$ cannot occur: the
+quartic $[mm_0]$ has a group with one variable, so it cancels with no other class.
+Non-sharing monomials of type $UV$ occur in pairs $g^{\pm f}m_0$, and $[t\,g^fm_0]=[g^{-f}t\,m_0]$
+is grounded, so they can be deleted. Hence every monomial of $P$ is of one of the
+kinds $(u_0,v)$, $(u,v_0)$, $(u_0,w)$ ($w\in\Gamma_W$), $(v_0,w)$ ($w\in\Delta_W$).
+The non-$yzw$ classes of $E_t$ have profile $G^2H$ with $G$ the group of $t$, so they cancel
+group by group (grounds have profiles $U^2V$, $V^2U$).
+
+\emph{Group $W$.} The class $\{u_0,w_1,w_2\}$ occurs in $E_{w_2}$ iff $w_1\in\Gamma_W$ and in $E_{w_1}$ iff
+$w_2\in\Gamma_W$; cancellation for $\sum_{t\in T}E_t$ means $T(w_2)\Gamma_W(w_1)=T(w_1)\Gamma_W(w_2)$, i.e.
+$T\in\{\emptyset,\Gamma_W\}$ if $\Gamma_W\ne\emptyset$, and likewise with $\Delta_W$. \emph{Groups $U$, $V$.} If $\Gamma_W\ne\emptyset$,
+each $E_t$, $t\in U\setminus\{u_0\}$, contains private classes $\{t,u_0,w\}$ and is useless, and
+$E_{u_0}$ is grounded; symmetrically for $\Delta_W$ and $V$.
+
+If $\Gamma_W=\Delta_W=\emptyset$, only $t\in W$ carries $yzw$-classes; on each line $L$ of $P$ the
+generators are the shifts of a nonzero $\sigma_L\in\F_2[x]/(x^p-1)$, and a unit vector forces
+$\sigma_{L^*}$ invertible and every other $\sigma_L=0$: at most one row besides $d(m_0)$. If both
+are nonempty, only $T\in\{\emptyset,\Gamma_W\}\cap\{\emptyset,\Delta_W\}$ survives: one vector, at most $2$ rows.
+If $\Gamma_W\neq\emptyset=\Delta_W$, the $yzw$-classes of the $V$-group lie on the parallel disjoint
+lines $\ell(u_0w)$, $w\in\Gamma_W$, the $V$-generator $E_t$ meeting each in the point at position
+$t$; the grounded point of each line is at $v_0$, and $E_{v_0}$ is a sum of grounded
+classes. Choose $w_2\in\Gamma_W$. A row off $\ell(u_0w_2)$ needs the part on that line to
+vanish, which fixes $T$ up to $v_0$ once $\varepsilon\in\{0,1\}$ (the coefficient of the $W$-vector)
+is chosen; so all such rows are congruent to one vector modulo grounded classes:
+at most one. The line $\ell(u_0w_2)$ carries at most one row, and $d(m_0)$ is the third.
+\end{proof}
 Every case was compared with an exhaustive computation (all configurations, $p\le31$
 for $|P|\le2$ and $p\le23$ for $|P|=3$, several $\lambda$); the number of two-row products
 for $\lambda=3$, $|P|\le2$, is $36(p-1)$.
@@ -332,7 +365,7 @@ For the translation $g$, $k$ orbit products cover at most $3k$ rows.
 \end{conjecture}
 Proved: the number of rows is at most the number of cross pure monomials, so the
 conjecture holds trivially when the pure parts have at most $3k$ monomials in total;
-the five-row gadget is tight for this count. For $k=1$, Theorem~\ref{thm:D} gives at
+the five-row gadget is tight for this count. For $k=1$ and a monomial $P'$ the conjecture holds (Theorem~\ref{thm:mono}); Theorem~\ref{thm:D} gives at
 most $3$ rows when $|P'|=1$, $|P|\le3$, and at most $2$ for non-harmonic $\lambda$.
 Evidence beyond that ($k=1$): $|P'|=|P|=2$: at most $2$ rows for all $p$ (Theorem~\ref{thm:two}; all configurations computed for $7\le p\le29$ ($\lambda=2$) and $p\le31$ ($\lambda=3$):
 exactly $12(p-1)$ extremal configurations, for $\lambda=2$ and $3$ alike);

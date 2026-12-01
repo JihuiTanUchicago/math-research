@@ -1,0 +1,5 @@
+p 11 lambda 3 random valid P up to 12 monomials (+ optional pair g^{+-f} m0), 4000 trials: rows histogram {1: 3667, 2: 333}
+p 11 lambda 2 random valid P up to 12 monomials (+ optional pair g^{+-f} m0), 4000 trials: rows histogram {1: 3657, 2: 340, 3: 3}
+p 13 lambda 4 random valid P up to 15 monomials (+ optional pair g^{+-f} m0), 3000 trials: rows histogram {1: 2823, 2: 177}
+p 13 lambda 2 random valid P up to 6 monomials (+ optional pair g^{+-f} m0), 6000 trials: rows histogram {1: 5002, 2: 990, 3: 8}
+p 11 lambda 6 random valid P up to 4 monomials (+ optional pair g^{+-f} m0), 6000 trials: rows histogram {1: 4511, 2: 1477, 3: 12}

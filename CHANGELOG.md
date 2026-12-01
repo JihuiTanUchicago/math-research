@@ -701,3 +701,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 410 — 2026-12-01
 
 - R062: one product with a monomial P' covers at most 3 rows for every P (three-rows conjecture for k = 1 with monomial P').
+
+## Round 411 — 2026-12-01
+
+- R062 audit with random large P (r425.py): never above 3 rows, 3 only for harmonic lambda. Manuscript Theorem 9 (monomial P', any P).
