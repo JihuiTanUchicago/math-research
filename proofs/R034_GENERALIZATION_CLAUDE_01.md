@@ -3217,3 +3217,26 @@ So \(|\sigma|=2\), \(|L|=1\): the only unit is \(K_0\) (as for \(|\sigma|\ge2\),
 configurations at \(p=7\), 110 at \(p=11\) with \(x\) fixed) but **never two rows**, for \(\lambda=2\) as well. Together with sections
 96 to 111, every mixed normal form tested beyond \(|\sigma|=1\), \(|L|\le2\) covers at most one row for every \(\lambda\); the
 harmonic second row appears only in R067 and R071. Results in `r458_results.txt`.
+
+## 113. R073: group lemmas for |sigma| = 2, |L| = 1 (round 459)
+
+Setting: \(P'=s(x+y)\), \(P=\sigma_1(x+y)+\sigma_2(x+y)+sl\), \(\sigma_i=g^{d_i}s\) (\(d_1\ne d_2\), both \(\ne0\)), \(l\in X\), \(\varepsilon=0\); \(e_i,c_i\) the \(X\)-, \(Y\)-shifts of \(g^{d_i}\).
+
+**Lemma R073.** (a) The \(Y\)-group contributes exactly \(\langle K_0,B\rangle\), \(B=[\sigma_1xy]+[\sigma_2xy]+[sly]\).
+(b) If \(l\notin\{x-e_1,x-e_2\}\), every \(X\)-group combination with vanishing \(X^2S\) part has
+\(\operatorname{supp}\gamma\setminus\{x\}\subseteq V\cap(V+e_1)\cap(V+e_2)\), \(V=\{x,x-e_1,x-e_2,l\}\).
+
+*Proof.* (a) \(Y^2S\) pairs (with \(S\)-variable normalized to \(s\)): \(\alpha_t\{t,y\}\) and \(\beta_t\{t-c_i,y-c_i\}\) (\(t\ne y\), \(i=1,2\)); \(L_Y=\emptyset\).
+Pairs through \(y\) give \(\alpha_{y-c_i}=\beta_{y+c_i}\). A pair \(\{u,y-c_1\}\) with \(u\notin\{y,y-c_1,y-c_2\}\) occurs only in \(\beta_{u+c_1}\) (the
+\(i=2\) terms through \(y-c_1\) are \(\{y-c_1,y-c_2\}\)), so \(\beta_t=0\) unless \(t-c_1\in\{y,y-c_1,y-c_2\}\), and likewise for \(c_2\). The
+intersection of \(\{y+c_1,y,y+c_1-c_2\}\) and \(\{y+c_2,y,y+c_2-c_1\}\) is \(\{y\}\), plus \(y+c_1\) if \(c_2=2c_1\) (or \(y+c_2\) if \(c_1=2c_2\)). In
+that special case \(\beta_{y+c_1}\) has the pair \(\{y-c_1,y-2c_1\}\) (\(i=2\)), which only \(\beta_{y-c_1}=0\) could cancel; so \(\beta_{y+c_1}=0\). Hence only
+\(\beta_y\) (pure \(yzw\), output \(B\)) and \(y\cdot P'=K_0\) survive. (b) For \(u\notin V\) the pairs \(\{u,x-e_i\}\) occur only in \(\gamma_{u+e_i}\), and \(\{u,l\}\)
+only in \(\gamma_u\) (since \(l\ne x-e_i\)); so \(\gamma_u=0\) and \(\gamma_{u+e_i}=0\) for \(u\notin V\). \(\square\)
+
+So for \(|\sigma|=2\), \(|L|=1\) everything reduces to finitely many coincidence types of \(l\) relative to \(x\pm e_i\), as in R068.
+The exhaustive data of section 112 (only \(K_0\)) is the target; the type enumeration is not written.
+
+**Verification** (`r459.py`, `r459_results.txt`): (a) computed \(Y\)-group \(yzw\)-span versus \(\langle K_0,B\rangle\), (b) exact \(X\)-kernel
+support versus the bound, all permutations, all pairs \(d_1<d_2\), all \(x,l\): \(p=7\), \(\lambda=3\): (a) 3 780, (b) 2 520 cases;
+\(p=11\), \(\lambda=2\): (a) 29 700, (b) 23 760 cases; no failure.

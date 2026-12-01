@@ -1,0 +1,2 @@
+p 7 lam 3 (a) Y-span=<K0,B>: 3780 ok 0 bad; (b) X-support: 2520 ok 0 bad
+p 11 lam 2 (a) Y-span=<K0,B>: 29700 ok 0 bad; (b) X-support: 23760 ok 0 bad

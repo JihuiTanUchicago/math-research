@@ -4723,3 +4723,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qo (round 457) (1,3) p=11 <=1 row both lambda; conjecture in OPEN_PROBLEMS.
 
 ## 6qp (round 458) |sigma|=2: |L|=1 only K0; |L|=2 <=1 row. Harmonic 2 rows only in R067/R071.
+
+## 6qq (round 459) R073: Y-group <K0,B>, X-group support bound; type enumeration open.
