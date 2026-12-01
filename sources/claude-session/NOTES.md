@@ -4603,3 +4603,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6og (round 397) r416: pi1 edges at K0 only via pairs {s,x},{s,y} with s->s (or grounding); {x,y} or s->other never (p11,13). e=0 {x,y} case proved (forces d=a, grounding).
 
 ## 6oh (round 398) R058 proof: case (1) {x,y} pair: e=0 grounding, e!=0 profiles/f=0 -> d=c; case (2) reversed orientation: alpha/beta subcases -> d=c or x=y; middle vertex pairs {y,g^e y'} has no S-var. Rows: K0,v on l(b). Open: non-sharing pairs.
+
+## 6oi (round 399) manuscript Prop two binomials (R058 + C2(a)). Non-sharing partner classes 1-4 (SS/self-cancel; S0S0; S0/0S incl P=P'; 00/00). Rows only P=P' and SS/SS (r414).

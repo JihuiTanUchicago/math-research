@@ -1921,3 +1921,23 @@ covered rows lie in their components: \(\{K_0\},\{K_1\}\) (two rows at most) or
 
 Remaining for R057 in general: configurations in which a pair does not share
 (C2 case (b) and its relatives; C2 case \(P=P'\) is proved).
+
+## 53. Non-sharing pair: classification of valid partners (round 399); manuscript
+
+Let \(a,b\) be disjoint. For a monomial \(m\) record whether it shares a variable
+with \(a\) and/or \(b\): SS, S0, 0S, 00. Then \(\mathrm{sig}(m)=\emptyset\) (SS), \(\{[mb]\}\) (S0),
+\(\{[ma]\}\) (0S), \(\{[ma],[mb]\}\) or \(\emptyset\) (00, the latter iff \([ma]=[mb]\)). The condition
+\(\mathrm{sig}(c)=\mathrm{sig}(d)\) leaves exactly these partner classes:
+
+1. both of \(c,d\) have empty signature (SS, or 00 with \([ma]=[mb]\));
+2. S0/S0 with \([cb]=[db]\); 0S/0S with \([ca]=[da]\);
+3. S0/0S with \([cb]=[da]\) (this contains \(P=P'\): \(c=a\), \(d=b\));
+4. 00/00 with \(\{[ca],[cb]\}=\{[da],[db]\}\).
+
+By `r414.py` (\(p=13\)) rows occur only for \(P=P'\) (inside class 3; proved: at most
+one row, section 50) and for SS/SS (inside class 1; structure lemma of section
+50). Target for the next step: prove that classes 2, 4, the rest of 3 and the
+self-cancelling part of 1 cover no row, and that SS/SS covers at most one.
+
+**Manuscript.** Section 5 now contains Proposition (two binomials): part (1) is
+R058 with proof, part (2) is C2 for \(P=P'\). Rebuilt (6 pages), sent.

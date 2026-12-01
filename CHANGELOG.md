@@ -653,3 +653,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 398 — 2026-12-01
 
 - R058: R057 proved for all primes when both pairs share a variable (component of K0 is {K0} or K0-v-K1; exclusion of other edges by the trace condition).
+
+## Round 399 — 2026-12-01
+
+- Manuscript: Proposition (two binomials) with R058 and C2 for P = P' (proofs). Classification of valid partners of a non-sharing pair (section 53).

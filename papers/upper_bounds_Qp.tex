@@ -286,6 +286,31 @@ give $3e=0$. So three rows need $v_1=g^ev_0$, $[w_\gamma\beta]\in D$ and $[(g^ev
 the conditions of the pair $\gamma+\beta$ above, hence a harmonic $\lambda$. The case $(0,1)$ is
 symmetric.
 \end{proof}
+\begin{proposition}\label{prop:two}
+Let $P'=a+b$, $P=c+d$ be cross monomials with $\Tr(PP')=0$.
+\begin{enumerate}
+\item If $a,b$ share a variable and $c,d$ share a variable, at most $2$ rows are covered.
+\item If $P=P'$ and $a,b$ are disjoint, at most $1$ row is covered.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The graph criterion holds with two edge families $\{[ta],[tb]\}$, $\{[tc],[td]\}$; a class is
+grounded when one of the two terms vanishes. (1) For $a=(s,x)$, $b=(s,y)$ the generators
+with $t\in a\cup b$ give only $K_0=[sxy]$ (for $t=x$ and $t=y$ the same class); likewise
+$K_1=[s'x'y']$. $K_0$ contains a translate of $a$ or $b$ only as itself, so it has no edge
+of its own pair. A pair of $K_0$ equal to $g^e(s',z')$ yields an edge only if it is $\{s,x\}$
+or $\{s,y\}$ with $g^es'=s$: in every other case the condition
+$\{[ca]\}\triangle\{[cb]\}=\{[da]\}\triangle\{[db]\}$ fails, because comparing quartic classes
+group by group a group with a single variable forces the translation to be trivial,
+which then gives $c=d$ or $x=y$. So, if $g^ec=a$, the only edge at $K_0$ leads to
+$v=\{y,s,g^ey'\}$; the pairs of $v$ are $b$, $g^ed$ and $\{y,g^ey'\}$, the last containing no
+variable of the group of $s$, so $v$ is joined only to $K_0$ and to $g^eK_1$. The covered rows
+lie in $\{K_0\}\cup\{K_1\}$ or in $\{K_0,v,K_1\}$, where $K_0,v\in\ell(b)$: at most two.
+(2) Only one pair occurs. If $a,b$ have the same type, $yzw$-classes are joined only to
+$yzw$-classes and every grounded class has a repeated group. Otherwise, as in
+Theorem~\ref{thm:D}, every $yzw$-class carries only leaves that cannot be grounded,
+so a covered row is one of $[a_\alpha b]$, $[b_\beta a]$, which both lie on $\ell(a_\alpha b_\beta)$.
+\end{proof}
 Every case was compared with an exhaustive computation (all configurations, $p\le31$
 for $|P|\le2$ and $p\le23$ for $|P|=3$, several $\lambda$); the number of two-row products
 for $\lambda=3$, $|P|\le2$, is $36(p-1)$.
