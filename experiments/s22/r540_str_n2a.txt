@@ -1,0 +1,1 @@
+n=2: 60 instances; (sr, str cubic, str copy) counts [((1, 1, 1), 18), ((2, 2, 2), 42)] (1s)

@@ -1267,3 +1267,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 539 (2026-12-01)
 - R094 made unconditional over every field (Blaeser et al. slice rank hardness is field independent); induction self-audited; note papers/partition_rank_hardness.tex.
+
+## Round 540 (2026-12-01)
+- Polynomial version of R094: proved str(F_T) <= sr(T) <= 6 str(F_T); conjecture C540 str = sr supported by 123 exact F2 instances (r540_str.py). Approximation transfer via R094 noted; no slice rank inapproximability in literature.

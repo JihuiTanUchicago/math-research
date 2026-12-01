@@ -220,3 +220,12 @@ Checks (exact SAT over F2, experiments/s22/r537_copy*.txt, r538_*.txt): d = 4: 3
 - Self-audit of the induction: (i) k = 1: removing w from a block of size >= 2 leaves a bipartition of {x,y,z} into nonempty blocks, i.e. a slice term; (ii) contraction of C_k(T) with v on w^k equals C_{k-1}(T) with z rescaled by diag(v); (iii) diag(v_c^{-1}[c in S]) on z maps it to C_{k-1}(T|_{z in S}) and partition rank does not increase under factorwise linear maps; (iv) the n - |S| <= t missing z-indices are paid by one term each (blocks {z,w^1..w^{k-1}} | {x,y}). No gap found.
 - Symmetric / polynomial version (strength of multilinear forms) not attempted this round; left as a next target.
 - Short note: papers/partition_rank_hardness.tex (2 pages).
+
+## Round 540: polynomial (strength) version of R094 and approximation transfer
+
+Let F_T = sum T_abc x_a y_b z_c w_c as a polynomial (all variables distinct), str = strength (fewest products G_i H_i of homogeneous forms of degree >= 1).
+
+1. Proved bounds. str(F_T) <= prk(C_1(T)) = sr(T) (partition terms are products). Conversely, taking the multidegree-(1,1,1,1) component of each G_i H_i gives sum over alpha in {0,1}^4 with |alpha| = deg G_i of G_i^alpha H_i^(1-alpha), at most C(4,2) = 6 partition-rank-1 terms; hence sr(T) = prk(C_1(T)) <= 6 str(F_T). (Same argument for cubics: sr(T) <= 3 str(f_T).)
+2. The contraction argument does not transfer directly: substituting w_c -> v_c s and taking the s-linear coefficient turns each product G H into G^(0)H^(1) + G^(1)H^(0), two terms, so it only gives str(f_{T,v}) <= 2(r - t). Exactness for strength remains open (it is a case of the strength versus partition rank question).
+3. Evidence (exact SAT over F2 in the polynomial ring, r540_str.py): n = 2: 120 instances (two seeds), (sr, str cubic, str copy) = (1,1,1) x36, (2,2,2) x84; n = 3: 3 instances, all (3,3,3) (SAT at n = 3 takes minutes per instance). Conjecture C540: str(F_T) = sr(T).
+4. Approximation transfer (trivial from R094): since T -> C_k(T) preserves the value exactly, any inapproximability factor for 3-tensor slice rank transfers verbatim to partition rank of d-tensors, d >= 4. Literature check: no inapproximability result for slice rank found (only for tensor rank: Swernofsky, APPROX 2018). Route to one: Tao-Sawin gives sr = vertex cover for antichain supports, and vertex cover of 3-partite 3-uniform hypergraphs is hard to approximate (Guruswami-Saket type results); the missing step is an antichain relabelling that preserves vertex cover up to a constant factor.

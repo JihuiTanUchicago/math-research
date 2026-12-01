@@ -207,3 +207,7 @@ Update (round 381): LB34 minus one is proved for all primes (R050). Open: LB34 m
 ## C537: partition rank of the copy tensor (round 537) [proved in round 538 as R094]
 
 For a 3-tensor T3 let C(T3) = sum T3_abc x_a y_b z_c w_c. Proved prk(C(T3)) <= sr(T3) and equality whenever a minimal decomposition avoids terms l(w)R(x,y,z) with l(all-ones) != 0. Conjecture prk(C(T3)) = sr(T3) (no counterexample in 320 exact F2 instances, n <= 4). Would give NP-hardness of 4-tensor partition rank. See proofs/SLICE_STRENGTH_FQ_CLAUDE.md, round 537.
+
+## C540: strength of the copy polynomial (round 540)
+
+F_T = sum T_abc x_a y_b z_c w_c. Proved str(F_T) <= sr(T) <= 6 str(F_T). Conjecture str(F_T) = sr(T) (exact F2 SAT: 123 instances, n <= 3). Would give NP-hardness of strength for degree-4 multilinear polynomials. Related: inapproximability of slice rank via antichain relabelling of hypergraph vertex cover would transfer to partition rank by R094.
