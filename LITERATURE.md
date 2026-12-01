@@ -128,3 +128,5 @@ None read in full; used only to position the uncapped formulation of strength as
 - (round 522) Bläser-Ikenmeyer-Lysikov-Pandey-Schreyer, On the orbit closure containment problem and slice rank of tensors (SODA 2021, arXiv:1911.02534): slice rank of 3-tensors NP-hard via the Tao-Sawin vertex-cover connection. Not re-examined in detail for field assumptions.
 
 - (round 525) Chow rank literature: Torrance arXiv:1508.05546 (generic forms of low Chow rank); Xu-Gnang arXiv:2311.05890 (Chow rank of the permanent); Arvind-Joglekar-Raja arXiv:1501.00671 (noncommutative sum of products of three linear forms NP-hard via tensor rank); Blomenhofer-Lovitz arXiv:2509.10450 (linear-time low-rank Chow decomposition). No commutative NP-hardness found.
+
+- (round 528) Ilten-Teitler, Product ranks of the 3x3 determinant and permanent (arXiv:1503.00822; Canad. Math. Bull. 2016): pr(det3) = 5, pr(perm3) = 4, tensor ranks via tr >= pr. Moshkovitz-Zhu arXiv:2603.11038 (multilinear commutative rank) noted.

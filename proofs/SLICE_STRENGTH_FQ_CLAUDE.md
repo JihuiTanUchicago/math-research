@@ -129,3 +129,15 @@ tensors after the non-trilinear parts cancel. Over \(\mathbb C\) such inequaliti
 
 Idea (b) (hitting-set monomials of degree 3 whose per-vertex parts factor): a vertex \(c\) covering edge \(uv\) must contribute a product of two linear forms
 containing the edge's other variables; a rectangle structure forces twins of both endpoints into the monomial, i.e. degree \(\ge4\). Not viable for \(d=3\).
+
+## Round 528: the Chow-rank route reduces to a Comon-type question
+
+For a set-multilinear cubic (a 3-tensor \(T\) viewed as a polynomial), the product rank satisfies \(\mathrm{pr}(T)\le\mathrm{tr}(T)\); Ilten-Teitler (Product ranks of
+the \(3\times3\) determinant and permanent, arXiv:1503.00822, Canad. Math. Bull. 2016) use this to transfer product-rank lower bounds to tensor rank
+(\(\mathrm{tr}(\det_3)=5\), \(\mathrm{tr}(\mathrm{perm}_3)=4\)). The reverse inequality \(\mathrm{pr}(T)\ge\mathrm{tr}(T)\) for all tensors would make Chow rank of cubics NP-hard
+over finite fields (Håstad), but it is a Comon-type statement (product versus multilinear decompositions), and the symmetric analogue
+(Comon's conjecture) is false in general (Shitov). I did not find it stated or refuted. Evidence: equality on all 255 nonzero \(2\times2\times2\)
+tensors over \(\mathbb F_2\) (round 527). A proof attempt via the cancellation identities (degree types (3,0,0), (2,1,0), ... of \(\sum_s\ell_{s1}\ell_{s2}\ell_{s3}\)
+must vanish) gives only \(\mathrm{tr}\le6\,\mathrm{pr}\) directly; no exact argument found.
+
+Decision: stop the Chow-rank attempt (F034) and move to the consolidation manuscript as planned in STATUS_CLAUDE_2026-12-01c.md.

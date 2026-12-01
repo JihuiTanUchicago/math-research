@@ -106,3 +106,5 @@ object; our hardness (R007/R083) and FPT (R008) results do not provide such an a
  Round 515: also fails in a planted sparse family (planted killer FQI, but only ~40 percent of other 4-dim killers in the span are FQI).
 
 ## F033 (round 518): exact SAT computation of S22/full exterior strength is limited to about 8 variables (4 min per value); direct tests of restriction robustness on R082/R007 instances (dozens of variables) are infeasible. Only one-block models can be tested.
+
+## F034 (round 528): Chow rank hardness via tensor rank needs pr(T) >= tr(T) for 3-tensors (a Comon-type question; symmetric analogue false by Shitov). Only tr <= 6 pr obtained; evidence pr = tr on all 2x2x2 over F2. Route paused.

@@ -1221,3 +1221,7 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## Round 527 — 2026-12-01
 
 - Chow rank vs tensor rank over F2: equal on all 255 nonzero 2x2x2 tensors; 3x3x3 infeasible; hitting-set idea (b) not viable for d=3.
+
+## Round 528 — 2026-12-01
+
+- Chow rank route reduced to pr(T) >= tr(T) (Comon-type, open); F034; switch to consolidation manuscript.

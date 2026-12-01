@@ -4861,3 +4861,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6tf (round 526) status c written; next 2-3 rounds: Chow rank d=3 hardness attempts; then consolidation manuscript.
 
 ## 6tg (round 527) Chow = tensor rank on all 2x2x2 over F2. Next: try a proof that Chow rank of set-multilinear f_A >= tensor rank (degree argument via restriction to x-y-z trilinear part, flattening?), or a weaker bound rk_Ch >= rank/c enough for hardness? (no: NP-hardness needs exact). One more round then consolidation.
+
+## 6th (round 528) F034. Next: consolidation manuscript combining R082-R087 (S22 hardness, all finite fields) and R092-R093 (slice-type, all fields) into one paper with complete proofs and an explicit audit checklist.
