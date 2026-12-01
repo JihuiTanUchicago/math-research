@@ -41,3 +41,21 @@ random hitting-set instances (sets of size 2, \(n=5,7\)): \(S_{2,1}(f)=\mathrm{h
 The argument is a direct "substitution" version of the Sawin-Tao/Bläser et al. idea and may be known to experts; no priority is claimed
 beyond recording a characteristic-free proof. Relevance: the complexity of strength-type invariants over finite fields; no direct P vs NP
 consequence.
+
+## Self-audit (round 521)
+
+**Antichain properties, proofs.** Lemma 10 support: for an edge \(u<v\) the sorted monomial is \((u,v,q+1-v,q+1-u)\). If edge \((u',v')\) is componentwise
+\(\ge\), then \(u\le u'\), \(v\le v'\), \(q+1-v\le q+1-v'\), \(q+1-u\le q+1-u'\), so \(u=u'\), \(v=v'\). Lemma 9 support (sets listed lexicographically, which is a
+linear extension of the componentwise order): the largest element of \(S_i'\) is \(q+1-i\); \(S_i'\le S_j'\) forces \(j\le i\) (last coordinate) and \(S_i\le S_j\)
+componentwise, hence \(S_i\le_{\rm lex}S_j\), i.e. \(i\le j\); so \(i=j\). Padding for \(d\ge5\) (two-slice): multiply the monomial of edge \(e\) by \(d-4\) fresh
+variables \(Y_{e,1..d-4}\) (indices above all others). Sorted sequences then start with the old 4-tuple, so componentwise comparability forces equal
+4-tuples, i.e. the same edge: still an antichain. Hitting sets: a fresh variable hits one monomial only and can be replaced by an endpoint of
+that edge, so \(\mathrm{hs}=\mathrm{vc}\) is preserved; the upper bound \(f=\sum_{c\in C}X_cX_{q+1-c}g_c\) is unchanged. (Shared padding variables would be wrong: one
+of them would hit every monomial.)
+
+**Computations** (`experiments/s22/r521_audit.py`, `r521_audit.txt`): antichain property confirmed on 300 random instances each for Lemma 9,
+Lemma 10 and the padded version; exact \(S_{2,1,1}\) over \(\mathbb F_2\) on 5 Lemma-10 instances (4 vertices): equals the vertex cover number in all 5;
+negative control \(f=(x_0+x_1)(x_2+x_3)(x_4+x_5)\): support not an antichain, \(S_{2,1}=1<\mathrm{hs}=2\), so the antichain hypothesis cannot be dropped.
+
+**Scope of the substitution idea.** It needs the decomposition factors of degree 1 (a linear substitution kills them). For \(S_{2,2}\) or full strength the
+quotient by quadrics is not a polynomial ring and the argument does not apply as is; R082/R087 use a different (forcing) method there.

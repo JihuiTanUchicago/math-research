@@ -4847,3 +4847,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sy (round 519) G1 paused (global accounting). Next: BKW Theorem 4 proof, uses of char 0; goal NP-hardness of slice strength over F_q.
 
 ## 6sz (round 520) R092 done. Next: does the substitution argument extend to S_{2,2}-type (quadric products) or to full strength for antichain supports? (lower bound via ideal of quadrics: no linear substitution available) ; or two-slice d>=5 padding details.
+
+## 6ta (round 521) R092 audited. Next options: (a) write a short note on R092 (LaTeX); (b) explore partition-rank-type invariants over F_q (Bläser et al. slice rank for tensors in char p?).

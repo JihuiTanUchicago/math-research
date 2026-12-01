@@ -1190,3 +1190,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 520 — 2026-12-01
 
 - R092: slice and two-slice strength NP-hard over every field (characteristic-free lower bound by substitution); F2 check 12/12.
+
+## Round 521 — 2026-12-01
+
+- R092 self-audit: antichain proofs for Lemmas 9, 10 and fresh-variable padding; F2 checks of S_{2,1,1} (5/5) and a negative control.
