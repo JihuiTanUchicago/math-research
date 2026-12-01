@@ -101,3 +101,11 @@ Arth Singh, *Lower Bounds for Naslund's Crossing Problem*, submitted 2026-11-15,
 C. Brand, P. Kaski, J. Wang, "Partition Rank and Algebraic Circuit Lower Bounds", arXiv:2607.02241 (July 2026; ESA 2026), https://arxiv.org/abs/2607.02241. Read for the four questions below (via a fetched summary of the PDF, not line by line). Theorem 4: NP-hardness of slice strength \(S_{d-1,1}\) (\(d\ge3\)) and two-slice strength \(S_{d-2,1,1}\) (\(d\ge4\)) for multilinear 0/1 polynomials, characteristic zero, by reduction from hitting set. It does not treat \(S_{2,2}\) (sums of products of two quadrics, the quantity of R007), does not mention exterior algebra or characteristic 2, gives no fixed-parameter algorithm, and proves no superlinear multiplicative-complexity lower bound for an explicit degree-4 polynomial (only a strategy via \(R_{2,1,1}(\mathrm{HYP}_n)=\Omega(n^4)\)). Conclusion: R007 (NP-hardness of exterior strength over \(\mathbb F_2\)) and R008 (FPT in \(t\)) are not subsumed by this closest recent work; a search for "strength / Schmidt rank NP-hard" found no other source. Novelty is still not established (no exhaustive search).
 
 - Round 471: Quinlan (2011) reused for the field-free R077 variant (no new source).
+
+## Round 483: rigidity and conditional lower bounds (abstracts/snippets only)
+
+- C. Ramya, "Recent Progress on Matrix Rigidity -- A Survey", arXiv:2009.09460 (abstract seen).
+- Z. Dvir, A. Liu, arXiv:1902.07334: Fourier, circulant, Toeplitz-type matrices \(f(x-y)\) over abelian groups are not Valiant-rigid (abstract/snippet seen).
+- J. Alman, "Kronecker Products, Low-Depth Circuits, and Matrix Rigidity", arXiv:2102.11992 (abstract seen).
+- N. Chukhin, A. Kulikov, I. Mihajlin, A. Smirnova, "Conditional Complexity Hardness: Monotone Circuit Size, Matrix Rigidity, and Tensor Rank", arXiv:2411.02936 (abstract seen; cites Björklund–Kaski and Pratt, STOC 2024, explicit superlinear tensor rank under a Set Cover assumption).
+None read in full; used only to position the uncapped formulation of strength as a rigidity-type problem.

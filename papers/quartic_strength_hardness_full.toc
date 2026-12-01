@@ -11,5 +11,7 @@
 \contentsline {section}{\numberline {7}Proof of the main theorem}{7}{}%
 \contentsline {paragraph}{Parameters.}{7}{}%
 \contentsline {section}{\numberline {8}Characteristic two}{7}{}%
+\contentsline {paragraph}{Summary.}{7}{}%
+\contentsline {paragraph}{Fields $\mathbb F_{2^k}$.}{8}{}%
 \contentsline {section}{\numberline {9}Remarks}{8}{}%
 \contentsline {section}{\numberline {A}Computer checks}{8}{}%

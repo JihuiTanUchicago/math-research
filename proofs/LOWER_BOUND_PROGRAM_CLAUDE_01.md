@@ -410,3 +410,23 @@ The polynomial statement follows exactly as R086 (quotient homomorphism for the 
 decomposition, which the Boolean blocks do not affect since each block's factors \(F_i,G_i\) use only that block's outputs). \(\square\)
 Status: depends on R004, R006, R007 (PENDING AUDIT; AI audits found no gap) and on this round's field check (not independently
 reviewed). No computation this round.
+
+## Round 483: manuscript for all finite fields; rigidity survey (item 2)
+
+Manuscript `papers/quartic_strength_hardness_full.tex`: abstract and Section 8 now state NP-completeness of \(S_{2,2}\) over every finite field
+(characteristic two conditional on the exterior chain), with the field-check list for \(\mathbb F_{2^k}\) (8 pages, compiled).
+
+**Rigidity survey (search snippets and abstracts only; no paper read in full).** (1) Valiant rigidity: superlinear rigidity of an explicit
+matrix at rank \(\delta n\) would give superlinear lower bounds for log-depth linear circuits; explicit bounds are stuck at \(\Omega((n^2/r)\log(n/r))\) over
+finite fields (Simons lecture abstract). (2) Structured candidates fail: Hadamard is not rigid (Alman–Williams), and Dvir–Liu (arXiv:1902.07334)
+show Fourier, circulant and Toeplitz-type matrices \(M_{xy}=f(x-y)\) over abelian groups are not Valiant-rigid; Alman (arXiv:2102.11992) extends
+non-rigidity to further Kronecker-structured classes. Survey: C. Ramya, arXiv:2009.09460. (3) Conditional explicit bounds: Björklund–Kaski and
+Pratt (STOC 2024) construct an explicit tensor of superlinear rank assuming Set Cover needs \(2^n\) time; Chukhin–Kulikov–Mihajlin–Smirnova
+(arXiv:2411.02936) derive rigid matrices or high-rank tensors from NSETH-type assumptions.
+
+**Relevance to \(\sigma\).** The uncapped formulation \(\sigma(Q)=\tfrac12\min_{K\in\ker\mu}\operatorname{rank}(T_0+K)\) is a rank-robustness statement over a structured
+affine space, of the same type as rigidity; our candidate \(Q_p\) is translation-invariant, i.e. exactly the kind of group-structured object
+that the non-rigidity results of (2) defeat (and the archive already shows \(\sigma(Q_p)\le p^2/3+O(p)\), far below generic). So unconditional
+superlinear explicit bounds are at least as hard as a known open problem; the realistic analogue of (3) would be a *conditional*
+statement ("if 3-SAT needs \(2^{\Omega(m)}\) time then explicit quartics of superlinear strength exist"). R007's linear-parameter reduction is the
+natural starting point but does not by itself give it (hardness of deciding is not largeness of strength). Recorded as an idea, not attempted.

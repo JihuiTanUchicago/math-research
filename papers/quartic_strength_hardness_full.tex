@@ -14,7 +14,8 @@
 \begin{abstract}
 For a quartic form $f$ over a field $F$, let $\str(f)$ be the least $t$ such that $f=\sum_{i\le t}g_ih_i$ with $g_i,h_i$ quadratic forms. We prove
 that for every field $F$ of characteristic different from two, deciding $\str_F(f)\le t$ is NP-hard for forms with coefficients in
-$\{0,\pm1\}$, and that it is NP-complete over every finite field of odd characteristic. The reduction from 3-SAT produces instances
+$\{0,\pm1\}$, that it is NP-complete over every finite field of odd characteristic, and, assuming an exterior-algebra reduction from the
+same archive, NP-complete over every finite field of characteristic two (for multilinear quartics). The reduction from 3-SAT produces instances
 whose $(2,2)$-strength is exactly $t$ or $t+1$. The proof combines (i) a bound on linear spaces of nonsingular symmetric matrices,
 giving low-rank dual representatives and a rank bound for the kernel of multiplication $S^2(S^2V)\to S^4V$; (ii) a forcing theorem,
 in which high-rank probes and Witt's extension theorem reduce strength to a relative problem; (iii) an anchor with a unique
@@ -273,6 +274,8 @@ Local variables: $12s+2$. $k=\dim U'\le(N+m)+4s+2s+2|Z|+12s+2=O(s\ell)$. Probes:
 $2\ell'+k-1$ variables. Altogether $n=O(s^6)=O(m^6)$ and $t=O(m^3)$ in general, smaller over algebraically closed fields.
 
 \section{Characteristic two}\label{sec:char2}
+\paragraph{Summary.} Combined with Theorem~\ref{thm:main}, this section gives: \emph{$\str$ of quartics is NP-complete over every finite field}
+(characteristic two conditional on the exterior reduction R007 and its dependencies, as checked below).
 Over $\mathbb F_2$ the exterior algebra is $\Lambda(V)=\mathbb F_2[x]/(x_i^2)$ and the quotient map $\theta:\mathbb F_2[x]\to\Lambda(V)$ is an algebra homomorphism. For a
 multilinear quartic $f$ every decomposition $f=\sum g_ih_i$ in $\mathbb F_2[x]$ maps to one of $\theta f$, so the exterior strength satisfies
 $\sigma(\theta f)\le\str(f)$; conversely an exterior decomposition whose factor pairs have disjoint variable supports is a polynomial
@@ -280,7 +283,15 @@ decomposition. The exterior NP-hardness reduction of the archive (R007), built w
 Proposition~\ref{prop:anchor} (which satisfies its hypothesis that the anchor span has minimum nonzero rank $>8s$), has a forward
 decomposition with this property: the relative factors $F_i=P_i+A_i+yu_i$, $G_i=R_i+B_i+zv_i$ have disjoint supports, and the forcing products
 $H_j(C_j+D_j)$ can be chosen with $H_j$ a monomial generator (or a basis element of $D$ with cofactor $yz$) and $C_j$ a sum of monomials disjoint
-from $H_j$. Hence, \emph{assuming the exterior result}, deciding $\str(f)\le t$ for multilinear quartics over $\mathbb F_2$ is NP-complete. A computer check
+from $H_j$. Hence, \emph{assuming the exterior result}, deciding $\str(f)\le t$ for multilinear quartics over $\mathbb F_2$ is NP-complete.
+
+\paragraph{Fields $\mathbb F_{2^k}$.} Over $\mathbb F_q$, $q=2^k$, $\Lambda(V)=\mathbb F_q[x]/(x_i^2)$ is still commutative and the same argument applies once the exterior
+reduction holds over $\mathbb F_q$. Its ingredients are field-free (contraction identity, linear syzygy lemma, guard and ideal arguments, Quinlan's
+theorem in the dual-representative lemma, normal forms of alternating forms, explicit probes) except: (i) the counting steps of the
+half-dimension lemma, which hold with $2$ replaced by $q$ (at most $(q^u-1)q^{n-4r-2}<q^n$ vectors lie in radicals of nonzero elements of a
+$u$-dimensional high-rank space; more than $q^{n-1}$ good vectors span); and (ii) the 3-SAT encoding, which needs the Boolean blocks
+$\begin{pmatrix}1&x\\x&x\end{pmatrix}$ as in Section~\ref{sec:gadget}. With the disjoint-block anchor this gives NP-completeness of exterior strength and of
+$\str$ for multilinear quartics over every $\mathbb F_{2^k}$ (archive R087). A computer check
 of the satisfiable direction in $\mathbb F_2[x]$ for two formulas (all satisfying assignments: disjointness, multilinearity, generator assignment
 and membership of the $yz$-part in $yzD$) succeeded, and a control with a broken fixed entry failed in all cases.
 
