@@ -257,3 +257,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R060 (round 408): section 26 lines, R054 setting -> R060 (monomial P', P of the same type, any size).
 
 - R061 (round 409): R056 kinds, R060 -> R061 (monomial P', arbitrary P: reduction, two cases).
+
+- R062 (round 410): R060, R061 -> R062 (k = 1, monomial P', any P: at most 3 rows).

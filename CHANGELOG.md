@@ -697,3 +697,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 409 — 2026-12-01
 
 - R061: monomial P' with arbitrary P: reduction to monomials sharing a variable with m0; at most 2 rows when both other types occur, and when P has one type different from m0.
+
+## Round 410 — 2026-12-01
+
+- R062: one product with a monomial P' covers at most 3 rows for every P (three-rows conjecture for k = 1 with monomial P').

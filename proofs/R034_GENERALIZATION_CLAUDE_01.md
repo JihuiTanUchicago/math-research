@@ -2201,3 +2201,36 @@ grounded point of each such line is \([v_0u_0w]\), i.e. \(t=v_0\). A row on \(\e
 
 Open: \(\Gamma\neq\emptyset=\Delta\) (and symmetric) with \(A\cup B\ne\emptyset\), and \(\Gamma=\Delta=\emptyset\) (R060 when only
 type \(UV\)); there the \(V\)-group (resp. \(U\)-group) mixes \(V^2U\) classes with grounds.
+
+## 64. Monomial P': at most three rows for every P (round 410, R062)
+
+Remaining case of section 63: \(\Gamma\ne\emptyset\), \(\Delta=\emptyset\) (the case \(\Delta\ne\emptyset=\Gamma\) is symmetric).
+By section 63 the \(U\)-group contributes nothing and the \(W\)-group contributes the
+single vector \(Y_W=\sum_{t\in\Gamma_W}E_t\) (or nothing). The \(V\)-group generators \(E_t\), \(t\in V\),
+have \(yzw\)-part \(\sum_{w\in\Gamma_W}[tu_0w]\): one point on each \(\gamma\)-line \(\ell(u_0w)\), at the
+position \(t\) of that line; these lines are parallel and pairwise disjoint, and the
+grounded point of each is at position \(v_0\). Also \(E_{v_0}\equiv0\) modulo grounded classes
+(its \(\alpha\)-terms are \([v_\alpha m_0]\), its \(\beta\)-terms vanish, its \(\gamma\)-terms lie on \(\ell(m_0)\)).
+
+A covered row is \(e_r=\varepsilon Y_W+\sum_{t\in T}E_t+(\text{grounded classes})\), \(T\subseteq V\).
+
+*\(|\Gamma_W|\ge2\).* For a row not on the \(\gamma\)-line \(\ell_2=\ell(u_0w_2)\), the part on \(\ell_2\) must
+vanish: \(T\) equals the set of positions of \(\varepsilon Y_W\) on \(\ell_2\), up to adding \(v_0\). Since
+\(E_{v_0}\equiv0\), every such representation is \(\varepsilon Z_2\) modulo grounded classes, for one
+fixed vector \(Z_2\); so at most one row off \(\ell_2\cup\ell(m_0)\). The line \(\ell_2\) carries at
+most one row. With \(d(m_0)\): **at most 3 rows**.
+
+*\(|\Gamma_W|=1\).* The \(V\)-group's \(yzw\)-classes all lie on the one \(\gamma\)-line \(\ell_1\), so off
+\(\ell_1\cup\ell(m_0)\) a covered row equals \(\varepsilon Y_W\) there: at most one; \(\ell_1\) carries at most
+one; with \(d(m_0)\): **at most 3**.
+
+**Theorem (R062).** For \(\lambda\notin\{0,1\}\) and every odd prime \(p\), one orbit product
+whose pure part \(P'\) is a single cross monomial covers at most 3 rows, whatever
+\(P\) is (subject to \(\operatorname{Tr}(PP')=0\)). This is the three-rows conjecture for \(k=1\)
+with a monomial \(P'\); the bound is attained for \(\lambda\in\{2,1/2,-1\}\) (R054).
+*Proof.* Section 63 (reduction; \(\Gamma,\Delta\ne\emptyset\): at most 2; one type: at most 2),
+R060 (\(\Gamma=\Delta=\emptyset\): at most 2) and the two cases above.
+
+Consistency: all computations of sections 40, 46, 47 (\(|P|\le6\), several \(p\), \(\lambda\)) are
+within the bound; for \(\lambda=3\) they never exceed 2, which the present argument
+does not yet prove for general \(P\).
