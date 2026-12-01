@@ -922,3 +922,21 @@ setting (`r518_r084check.txt`): 6 random forms in 6-7 variables (all of strength
 computational test of robustness on actual instances is therefore out of reach with this solver. Recorded as F033 (method limit).
 Next: attack relative robustness by hand on the thick-gadget design of round 476, isolating the single step (guard step 4 of R081) where
 restrictions can identify outputs with guards, and test that step alone on a one-block model small enough for the solver.
+
+## Round 519: G1 hand analysis: the obstacle is global, not per block; direction change
+
+Re-reading R081 step 4 and round 476 (F028): every step of R081 (guard table, ideal criterion, Boolean blocks, rank-one reading) is
+local to one block in the original coordinates. A single restricting linear form may involve variables of all \(s\) blocks; to run block-local
+arguments one must pass to a product of per-block subspaces, which costs up to one codimension per block (\(s\) in total) against a budget of 1.
+A one-block robustness lemma (the task of this round) would therefore not suffice: even a perfect per-block statement leaves the factor
+\(s\) loss. What is needed is a block-free formulation of steps 3-5 (for example, a second forcing layer that turns the guard conditions into rank
+conditions on one high-rank space whose rank loss under restriction is \(\le2\) per form globally). I do not see such a formulation now.
+A one-block model also exceeds the solver limit (12 variables > 8, F033).
+
+Literature re-check (web search, round 519): the closest work remains Brand-Kaski-Wang, arXiv:2607.02241 / ESA 2026: NP-hardness of
+slice strength \(S_{d-1,1}\) (\(d\ge3\)) and two-slice strength \(S_{d-2,1,1}\) (\(d\ge4\)) for multilinear polynomials over fields of characteristic zero.
+No result on full strength or on positive characteristic was found.
+
+**Decision.** Pause G1. New direction with a concrete, plausibly reachable target: extend Brand-Kaski-Wang's NP-hardness of slice
+strength to finite fields (positive characteristic), where their characteristic-zero assumption must be removed or circumvented. Next round:
+read their proof of Theorem 4 and locate every use of characteristic 0.

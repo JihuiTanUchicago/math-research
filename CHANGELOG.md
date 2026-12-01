@@ -1182,3 +1182,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 518 — 2026-12-01
 
 - G1 target stated precisely; exact exterior S22/full-strength SAT solver with calibration; R084 checked numerically on small forms; direct instance tests infeasible (F033).
+
+## Round 519 — 2026-12-01
+
+- G1 obstacle identified as global (per-block lemmas cannot suffice); G1 paused. New direction: slice strength hardness over finite fields (extend arXiv:2607.02241 beyond characteristic 0).

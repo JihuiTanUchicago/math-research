@@ -120,3 +120,5 @@ None read in full; used only to position the uncapped formulation of strength as
 - Additivity under direct sums: results found concern Waring rank (symmetric Strassen conjecture; Carlini-Catalisano-Chiantini, arXiv:1405.3721, abstract seen); nothing for strength.
 
 - arXiv:2606.28473, Classification of Boolean cubic forms in ten variables (2026): nonzero GL(m,2)-orbit counts 5, 11, 31, 348 for m = 6..9 (used in R089; m = 6 count matches R088).
+
+- (round 519) Re-check: Brand-Kaski-Wang arXiv:2607.02241 (ESA 2026, LIPIcs 388, 63): slice strength S_{d-1,1}, two-slice strength S_{d-2,1,1} NP-hard in characteristic 0; symmetric slice rank simple NP-hardness; nothing found on full strength or positive characteristic.

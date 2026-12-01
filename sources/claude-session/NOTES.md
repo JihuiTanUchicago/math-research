@@ -4843,3 +4843,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sw (round 517) pivot: G1 via R085. Next: read R082 construction (papers/quartic_strength_hardness_full.tex), build the smallest instance, test S22 under random codim-1/2 restrictions (YES and NO instances) to see whether the NO value drops by more than a.
 
 ## 6sx (round 518) next: one-block model of the R081 guard step under restriction; hand analysis of relative robustness.
+
+## 6sy (round 519) G1 paused (global accounting). Next: BKW Theorem 4 proof, uses of char 0; goal NP-hardness of slice strength over F_q.
