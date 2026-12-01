@@ -2453,3 +2453,22 @@ usable combination is \(E_y+\sum_{l\in L\cap Y}E'_l\), and \(E'_y=[ysx]=K_0\) is
 
 Remaining: the \(S\)-group when \(\varepsilon=1\) (its \(yzw\)-classes lie on the single line
 \(\ell(xy)\)), and the case \(\varepsilon=0\) (an R062-type analysis of the \(Y\)- and \(X\)-groups).
+
+## 75. Normal form, case eps = 0, L = 0: support of the Y-group (round 421, partial)
+
+\(P'=s(x+y)\), \(P=\sigma(x+y)\), \(\sigma=\sum_{c\in C}g^{c}s\) (\(C\) a set of nonzero shifts). Normalize every
+\(Y^2S\) class \(\{u,v,g^cs\}\) by the translation \(g^{-c}\) to the pair \(\{g^{-c}u,g^{-c}v\}\) of
+\(Y\)-indices (written additively, \(y\) at index \(y_0\), shifts measured in \(Y\)-steps). Then
+\(E'_t\) carries the pair \(\{t,y_0\}\) and \(E_t\) the pairs \(\{t-c,\,y_0-c\}\), \(c\in C\).
+
+**Lemma (proved).** In a combination \(\sum_{T'}E'_t+\sum_{T}E_t\) whose \(Y^2S\) part vanishes,
+\(T\subseteq y_0+\bigcap_{c\in C}(c-C_0)\), \(C_0=C\cup\{0\}\); in particular \(|T|\le|C|+1\).
+*Proof.* A pair \(\{t-c,y_0-c\}\) with \(t\ne y_0\) is matched only by \(E'_{y_0-c}\) (if \(t-c=y_0\)) or by
+the pair of \(E_{t'}\), \(c'\neq c\), with \(y_0-c'=t-c\) and \(t'-c'=y_0-c\) (comparing the two
+elements); otherwise it is private and \(t\notin T\).
+
+So the \(Y\)-group's \(yzw\)-part is \(T'\) on \(\ell(sx)\) plus a copy of the small set \(T\) on each
+of the \(|C|\) parallel lines \(\ell(g^cs\,x)\); the \(X\)-group is symmetric on \(SY\)-lines, and the
+two parts can only interact at intersections of an \(SX\)-line with an \(SY\)-line. The
+row count needs that interaction analysed; not finished. (Data, section 74: at most
+2 rows.)

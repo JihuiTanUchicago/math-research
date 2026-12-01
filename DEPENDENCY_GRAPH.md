@@ -279,3 +279,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R064 (round 419): sections 72, 73 -> R064 (normal form of P for a two-type sharing binomial P').
 
 - Round 420: R064 data and eps = 1 lemma.
+
+- Round 421: partial lemma.

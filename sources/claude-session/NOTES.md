@@ -4647,3 +4647,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pc (round 419) R064 normal form: D_a=D_b symmetric (A,B,C classes), one-sided monomials pair (x,s'),(y,s'); P = sigma(x+y)+sL+eps xy. Next: rows for normal form.
 
 ## 6pd (round 420) r431: normal forms valid, max 2 rows even harmonic. eps=1: E_t (t in Y) killed by private Y2X class {t,y,x}; Y-group one vector. Remaining S-group (l(xy)) and eps=0.
+
+## 6pe (round 421) normal form eps=0,L=0: T subset y0 + cap_c (c - C0). X/Y interaction at SX-SY intersections remains. Low marginal value; B recommended.

@@ -741,3 +741,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 420 — 2026-12-01
 
 - R064 normal forms: random check (all valid, at most 2 rows for all lambda tested, r431.py); lemma for eps = 1 (X- and Y-groups contribute at most one vector each).
+
+## Round 421 — 2026-12-01
+
+- Partial: support lemma for the Y-group in the normal form with eps = 0, L = 0 (|T| <= |C|+1). No new result.
