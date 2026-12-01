@@ -4671,3 +4671,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6po (round 431) k=4 l3 p11: 11; k=3 l2: 9. p=13 pairs give 6 rows for lambda 3,5,8 (lambda^2+lambda+1, lambda^2+1 = 0 mod 13). F023. Record p=13 lambda3 (76) may improve.
 
 ## 6pp (round 432) r440 builds witness from pure parts; p13 pair route 82 (corr 17) > 76. SAT rank<=10 UNKNOWN. F024.
+
+## 6pq (round 433) p11 4-prod 11 rows -> 65 (corr 21), SAT unknown. F025. Row-max alone insufficient.

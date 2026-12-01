@@ -68,3 +68,7 @@ The statement "for non-harmonic lambda, k orbit products cover at most 3k - 1 ro
 ## F024: six-row pairs at p = 13 for the record (round 432)
 
 Two copies of the p = 13 six-row pair plus one two-row product cover all rows with 5 orbit products, but the grouped corrections (17) give 82 products, worse than the record 76; exact SAT for rank <= 10 was UNKNOWN (504 s), local search found no improvement. Section 86 of proofs/R034_GENERALIZATION_CLAUDE_01.md.
+
+## F025: row-maximizing pure parts as record constructions (round 433)
+
+The 4-product system covering all 11 rows at p = 11 (lambda = 3) yields 65 products with grouped corrections (record 56); exact SAT could not reduce the correction rank (UNKNOWN at ranks 11 and 15). Row coverage alone does not predict good decompositions; hub-and-spokes wins by shared invariant corrections.

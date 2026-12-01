@@ -798,3 +798,7 @@ At pure rank eight the existing LB47 equations imply all 5,985 pure quartet equa
 ## Round 432 — 2026-12-01
 
 - F024: six-row pairs at p = 13 used for a full decomposition: 82 products (verified), worse than 76. New tool r439/r440 (decomposition from pure parts, witness for r372).
+
+## Round 433 — 2026-12-01
+
+- The 4-product 11-row system at p = 11 gives 65 products (verified), worse than 56; SAT on the kernel UNKNOWN. No new result.

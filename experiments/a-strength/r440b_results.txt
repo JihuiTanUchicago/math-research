@@ -1,0 +1,2 @@
+p11_4prod.json p 11 lambda 3 products 65 equals Q_p: True | (p^2+1)/2 = 61
+r393 on these pure parts: rank<=11 UNKNOWN 504 s (total 55); rank<=15 UNKNOWN 342 s (total 59)

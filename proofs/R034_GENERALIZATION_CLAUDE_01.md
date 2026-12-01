@@ -2692,3 +2692,16 @@ has **82** products (`witness_r440_lam3_p13_82.json`, verified by r372). That is
 the record 76: the corrections (17 distinct quadrics) are too many. Exact SAT for
 rank \(\le10\) (total 75) on these pure parts: UNKNOWN after 504 s; local search (2 x 450 s):
 no improvement. The six-row pairs do not improve the \(p=13\) record by this route.
+
+## 87. The 4-product 11-row system at p = 11 as a decomposition (round 433)
+
+The \(k=4\) optimum of `r437.py` at \(p=11\), \(\lambda=3\) (all 11 rows with 4 orbit products:
+\(z_7w_8\mid y_1w_8\); \(y_0w_6\mid y_0w_{10}+y_3w_6\); \(z_5w_8\mid y_9z_5+z_1w_8+z_5w_8\);
+\(y_2z_4\mid y_2w_{10}+y_4z_4+z_4w_5\)) built with `r440.py`: 44 orbit products + 21 grouped
+corrections = **65** (verified by r372; `witness_r440_lam3_p11_65.json`), worse than the
+record 56. Exact SAT on the kernel (r393): rank \(\le11\) (total 55) UNKNOWN after 504 s,
+rank \(\le15\) (total 59) UNKNOWN after 342 s, so the solver cannot reach the relevant
+range on these pure parts. Conclusion: maximizing covered rows alone is not enough;
+the record constructions (hub-and-spokes) win through their shared, translation-
+invariant corrections. A joint objective (rows and correction structure) would be
+needed; not pursued further.
