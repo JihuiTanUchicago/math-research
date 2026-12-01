@@ -1790,3 +1790,25 @@ rows. Not yet proved.
 
 **Manuscript.** Section 6 now states the three-rows conjecture with the trivial
 range, Theorem 7, R057 and the evidence of sections 46 and 47.
+
+## 49. R057: dichotomy for the component of K0, and the mechanism of C2 (round 395)
+
+**Dichotomy (data, `r413.py`, \(p=13\), \(\lambda=3\), all both-sharing configurations).**
+The component of \(K_0\) is either \(\{K_0\}\) (88 596 cases) or exactly
+\(\{K_0,v,K_1\}\), a path \(K_0\overset{\pi_1}{-}v\overset{\pi_0}{-}K_1\) joining the two grounded
+classes (14 688 cases), and then it contains at most one row (\(K_0\), \(K_1\) or \(v\),
+576 cases each). Example: \(P'=y_0(z_0+z_1)\), \(P=y_0(z_0+z_2)\): \(K_0=[y_0z_0z_1]\),
+\(v=[y_0z_1z_2]\), \(K_1=[y_0z_0z_2]\); the path exists because \(P\) and \(P'\) share the
+monomial \(y_0z_0\). With section 48 (no own-pair edge at \(K_0\), symmetrically at
+\(K_1\)): if both components are singletons, the rows are among \(K_0,K_1\); if they
+are joined, all rows lie in one three-class component. Either way at most 2 rows,
+**provided the dichotomy holds** (and in the joined case not all of \(K_0,v,K_1\) are
+rows).
+
+**Mechanism of C2 (data, `r414.py`, \(p=13\)).** A configuration with a non-sharing
+pair covers a row only if (a) \(P=P'\) (relation pattern `=..=`), or (b) every monomial
+of \(P\) shares a variable with every monomial of \(P'\) (pattern `ssss`); in both cases
+exactly one row. Example of (b): \(P'=y_0w_0+z_0w_1\), \(P=y_0w_1+z_0w_0\), so
+\(P+P'=(y_0+z_0)(w_0+w_1)\).
+
+Status: C1 and C2 remain unproved; both now have explicit target statements.

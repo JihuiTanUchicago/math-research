@@ -227,3 +227,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 393: R057 note (no mixing), evidence for the three-rows conjecture.
 
 - Round 394: R057 note (component of K0).
+
+- Round 395: R057 notes (dichotomy, C2 mechanism).

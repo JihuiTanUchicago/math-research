@@ -1,0 +1,47 @@
+r413 p=13 lambda=3 (both-sharing R057 configurations, component of K0):
+('K1 in comp', True, 'K0 row', False, 'K1 row', False, 'middle rows', 0) 12960
+('K1 in comp', True, 'K0 row', False, 'K1 row', False, 'middle rows', 1) 576
+('K1 in comp', True, 'K0 row', False, 'K1 row', True, 'middle rows', 0) 576
+('K1 in comp', True, 'K0 row', True, 'K1 row', False, 'middle rows', 0) 576
+('singleton', 'K0 row', False) 85104
+('singleton', 'K0 row', True) 3492
+
+r414 p=13 lambda=3 (configurations with a non-sharing pair and a covered row; key = share0, share1, types, relation string over (m1,m2)x(m0,m0') with '=' equal, 'T' translate, 's' share, '.' none, rows):
+(0, 0, 'wy', 'wz', 'wy', 'wz', '=..=', 1) 48 [('y0w0+z0w1', 'y0w0+z0w1', [0])]
+(0, 0, 'wy', 'wz', 'wy', 'wz', 'ssss', 1) 48 [('y0w0+z0w1', 'y0w1+z0w0', [0])]
+(0, 0, 'wy', 'yz', 'wy', 'yz', '=..=', 1) 48 [('y0w0+y1z0', 'y0w0+y1z0', [0])]
+(0, 0, 'wy', 'yz', 'yz', 'wy', 'ssss', 1) 48 [('y0w0+y1z0', 'y0z0+y1w0', [0])]
+(0, 0, 'wz', 'wy', 'wy', 'wz', '.==.', 1) 48 [('z0w0+y0w1', 'y0w1+z0w0', [0])]
+(0, 0, 'wz', 'wy', 'wy', 'wz', 'ssss', 1) 48 [('z0w0+y0w1', 'y0w0+z0w1', [0])]
+(0, 0, 'wz', 'yz', 'yz', 'wz', '.==.', 1) 48 [('z0w0+y0z1', 'y0z1+z0w0', [0])]
+(0, 0, 'wz', 'yz', 'yz', 'wz', 'ssss', 1) 48 [('z0w0+y0z1', 'y0z0+z1w0', [0])]
+(0, 0, 'yz', 'wy', 'wy', 'yz', 'ssss', 1) 48 [('y0z0+y1w0', 'y0w0+y1z0', [0])]
+(0, 0, 'yz', 'wy', 'yz', 'wy', '=..=', 1) 48 [('y0z0+y1w0', 'y0z0+y1w0', [0])]
+(0, 0, 'yz', 'wz', 'yz', 'wz', '=..=', 1) 48 [('y0z0+z1w0', 'y0z0+z1w0', [0])]
+(0, 0, 'yz', 'wz', 'yz', 'wz', 'ssss', 1) 48 [('y0z0+z1w0', 'y0z1+z0w0', [0])]
+(0, 1, 'wy', 'wz', 'yz', 'wy', 'ssss', 1) 48 [('y0w0+z0w1', 'y0z0+y0w1', [0])]
+(0, 1, 'wy', 'wz', 'yz', 'wz', 'ssss', 1) 48 [('y0w0+z0w1', 'y0z0+z0w0', [0])]
+(0, 1, 'wy', 'yz', 'wy', 'wz', 'ssss', 1) 48 [('y0w0+y1z0', 'y1w0+z0w0', [0])]
+(0, 1, 'wy', 'yz', 'yz', 'wz', 'ssss', 1) 48 [('y0w0+y1z0', 'y0z0+z0w0', [0])]
+(0, 1, 'wz', 'wy', 'yz', 'wy', 'ssss', 1) 48 [('z0w0+y0w1', 'y0z0+y0w0', [0])]
+(0, 1, 'wz', 'wy', 'yz', 'wz', 'ssss', 1) 48 [('z0w0+y0w1', 'y0z0+z0w1', [0])]
+(0, 1, 'wz', 'yz', 'wy', 'wz', 'ssss', 1) 48 [('z0w0+y0z1', 'y0w0+z1w0', [0])]
+(0, 1, 'wz', 'yz', 'yz', 'wy', 'ssss', 1) 48 [('z0w0+y0z1', 'y0z0+y0w0', [0])]
+(0, 1, 'yz', 'wy', 'wy', 'wz', 'ssss', 1) 48 [('y0z0+y1w0', 'y0w0+z0w0', [0])]
+(0, 1, 'yz', 'wy', 'yz', 'wz', 'ssss', 1) 48 [('y0z0+y1w0', 'y1z0+z0w0', [0])]
+(0, 1, 'yz', 'wz', 'wy', 'wz', 'ssss', 1) 48 [('y0z0+z1w0', 'y0w0+z0w0', [0])]
+(0, 1, 'yz', 'wz', 'yz', 'wy', 'ssss', 1) 48 [('y0z0+z1w0', 'y0z1+y0w0', [0])]
+(1, 0, 'wy', 'wz', 'yz', 'wy', 'ssss', 1) 48 [('y0w0+z0w0', 'y0z0+y1w0', [0])]
+(1, 0, 'wy', 'wz', 'yz', 'wz', 'ssss', 1) 48 [('y0w0+z0w0', 'y0z0+z1w0', [0])]
+(1, 0, 'wy', 'yz', 'wy', 'wz', 'ssss', 1) 48 [('y0w0+y0z0', 'y0w1+z0w0', [0])]
+(1, 0, 'wy', 'yz', 'yz', 'wz', 'ssss', 1) 48 [('y0w0+y0z0', 'y0z1+z0w0', [0])]
+(1, 0, 'wz', 'wy', 'wy', 'yz', 'ssss', 1) 24 [('z0w0+y1w0', 'y0w0+y1z0', [0])]
+(1, 0, 'wz', 'wy', 'yz', 'wy', 'ssss', 1) 24 [('z0w0+y0w0', 'y0z0+y1w0', [0])]
+(1, 0, 'wz', 'wy', 'yz', 'wz', 'ssss', 1) 48 [('z0w0+y0w0', 'y0z0+z1w0', [0])]
+(1, 0, 'wz', 'yz', 'wy', 'wz', 'ssss', 1) 48 [('z0w0+y0z0', 'y0w0+z0w1', [0])]
+(1, 0, 'wz', 'yz', 'wy', 'yz', 'ssss', 1) 24 [('z0w0+y0z0', 'y0w0+y1z0', [0])]
+(1, 0, 'wz', 'yz', 'yz', 'wy', 'ssss', 1) 24 [('z0w0+y1z0', 'y0z0+y1w0', [0])]
+(1, 0, 'yz', 'wy', 'wy', 'wz', 'ssss', 1) 48 [('y0z0+y0w0', 'y0w1+z0w0', [0])]
+(1, 0, 'yz', 'wy', 'yz', 'wz', 'ssss', 1) 48 [('y0z0+y0w0', 'y0z1+z0w0', [0])]
+(1, 0, 'yz', 'wz', 'wy', 'wz', 'ssss', 1) 48 [('y0z0+z0w0', 'y0w0+z0w1', [0])]
+(1, 0, 'yz', 'wz', 'wy', 'yz', 'ssss', 1) 48 [('y0z0+z0w0', 'y0w0+y1z0', [0])]

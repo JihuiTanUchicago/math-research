@@ -637,3 +637,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 394 — 2026-12-01
 
 - R057: K0 has no pi0-edge (proved); components of K0 have 1 or 3 classes (path K0-pi1-v-pi0-w) at p = 11, 13 (r412.py). Manuscript Section 6 updated with the three-rows evidence and R057.
+
+## Round 395 — 2026-12-01
+
+- R057 structure: component of K0 is {K0} or a path K0-v-K1 (r413.py); C2 configurations with a row are P = P' or all-sharing (r414.py). Proofs still open.
