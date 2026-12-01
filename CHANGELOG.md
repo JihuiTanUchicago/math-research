@@ -1340,3 +1340,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 563 (2026-12-01)
 - Lemma C563 evidence: 17/17 failing coprime pairs (800 sampled, r563_fail.py) lie in (h, h) for the two chamber common factors. Proof idea recorded.
+
+## Round 564 (2026-12-01)
+- C563 time-boxed attempt: geometric reformulation (flat limits of V(G1,G2) under the 4-group torus; bad chambers produce a linear component plus a degree-3 determinantal component); multihomogeneous special case proved; general case open. Sub-question paused.
