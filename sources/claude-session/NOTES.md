@@ -4793,3 +4793,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rx (round 492) 2+2: FO weak; need ~1e5 fixed-form SAT calls (reduce by Stab(K) on pi) + graph shapes + rank<=5 forms.
 
 ## 6ry (round 493) 2+2 pipeline FO->SO->fixed SAT works (controls). Remaining ~2.3k SAT calls for A+A; run in 9-min chunks with resume (skip killers done).
+
+## 6rz (round 494) A+A split rank-6 done; A+B (4,2) SAT instances hard: try third-order filter or different encoding/variable order (reverse sides), larger budgets.

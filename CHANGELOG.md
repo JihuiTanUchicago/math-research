@@ -1073,3 +1073,7 @@ All 54 mutually exclusive leaves and the overlapping rank-nine diagnostic parent
 ## Round 493 — 2026-12-01
 
 - 2+2: SO filter (bug caught by control and fixed) + fixed-form SAT; controls pass; partial runs, no SAT so far; not decided.
+
+## Round 494 — 2026-12-01
+
+- 2+2: A+A split dim-6 killers all excluded (swap symmetry covers shape (4,2)); A+B (2,4),(3,3) excluded, (4,2) hard instances (UNKNOWN at 1e5 conflicts).

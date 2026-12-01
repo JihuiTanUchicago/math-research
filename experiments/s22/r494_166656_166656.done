@@ -1,0 +1,7 @@
+(2,4) K1=[24, 36] K2=[1, 4, 10, 32]|full=1344 so_surv=192 sat_calls=192|UNSAT
+(2,4) K1=[24, 36] K2=[1, 2, 4, 8]|full=6720 so_surv=960 sat_calls=960|UNSAT
+(3,3) K1=[8, 19, 34] K2=[8, 19, 34]|full=640 so_surv=16 sat_calls=16|UNSAT
+(3,3) K1=[8, 19, 34] K2=[13, 23, 39]|full=112 so_surv=0 sat_calls=0|UNSAT
+(3,3) K1=[13, 23, 39] K2=[8, 19, 34]|full=112 so_surv=0 sat_calls=0|UNSAT
+(3,3) K1=[13, 23, 39] K2=[13, 23, 39]|full=0 so_surv=0 sat_calls=0|UNSAT
+(4,2) K1=[1, 4, 10, 32] K2=[24, 36]|full=1344 so_surv=192 sat_calls=192|UNKNOWN (62 budget-outs at 1e5 conflicts)

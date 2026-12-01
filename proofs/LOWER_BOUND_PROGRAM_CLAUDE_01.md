@@ -583,3 +583,20 @@ FO -> SO -> fixed SAT; and \(A\oplus C\) with \(C\) the strength-1 orbit 468720 
 Partial runs (`r493_AA.txt`, `r493_BB.txt`, 9 minutes each, no SAT found so far): SO cuts the full-rank \(\pi\) by a factor 4 to 40 (e.g. 6720 -> 960, 640 -> 16;
 three representative killers now fully excluded by SO, 112 -> 0). Remaining SAT calls: about 2,300 for A+A, more for A+B and B+B; each about 0.2 s.
 Not decided this round.
+
+## Round 494: 2+2 additivity, split dim-6 killers: A+A finished, A+B partly
+
+Resumable driver `experiments/s22/r494_resume.py`, progress files `r494_166656_166656.done`, `r494_166656_357120.done` (one line per
+representative split killer: full-rank FO solutions, SO survivors, fixed-form SAT calls, result).
+
+**A+A (A = orbit 166656).** Shapes (2,4) and (3,3): all representatives UNSAT (2 + 4 killers; 1,168 SAT calls, every one UNSAT). Shape (4,2) is the
+image of shape (2,4) under swapping the two copies of A (an automorphism of \(A\oplus A\) that maps split killers to split killers and preserves FO, SO
+and the SAT question), so it is covered. Hence **no 3-pair decomposition of \(A\oplus A\) with 6 independent forms spanning a split killer** [comp].
+(Direct runs on (4,2) gave the same FO/SO counts as their mirrors, 1344/192, but 62 of 192 SAT calls exceeded \(10^5\) conflicts: the encoding is
+order-sensitive; the symmetry argument makes them unnecessary.)
+
+**A+B (B = orbit 357120).** (2,4): 4/4 representatives UNSAT (2,688 SAT calls with 1e6 budget); (3,3): 6/6 UNSAT (SO excludes 4 of them outright);
+(4,2): first representative UNKNOWN (61 of 192 calls over \(10^5\) conflicts), second not yet run. No SAT found anywhere.
+
+Still open for a full 2+2 statement: A+B (4,2) and all of B+B; graph-shaped killers (diagonal graphs, since \(T_1\cong T_2\) for A+A, B+B);
+decompositions whose forms have rank \(\le5\).
