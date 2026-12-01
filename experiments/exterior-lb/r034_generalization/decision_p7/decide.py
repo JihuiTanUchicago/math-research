@@ -259,6 +259,11 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
           f"equations={len(quads)} timeout_ms={timeout_ms}", flush=True)
     start = monotonic()
     try:
+        import os
+        if os.environ.get("R034_ENGINE") == "cms":
+            from xor_engine import solve
+            solve(lines, timeout_ms/1000)
+            return
         scenario = "\n".join(lines + ["(check-sat)", "(get-info :reason-unknown)"])
         result = solver.Z3_eval_smtlib2_string(context, scenario.encode()).decode()
         print(result.strip(), flush=True)

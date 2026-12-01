@@ -227,3 +227,8 @@ The unrestricted encoder now includes all 2,660 odd-target boxes with two single
 ### R034 direct decision: partition of the all-threes word
 
 The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box probes. Split by first nonzero active-row indices; replayed cover has 54 pending leaves. Rank-nine parent and first child timed out at 120 and 15 seconds. The rank-14 harmonic control passed witness multiplication on its measured word. The nonharmonic decision remains open. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COLUMN_OWNERS.md).
+
+
+### R034 frozen-frontier measurement
+
+Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worker pool. Both hour-budget priority tasks started. No unrestricted result at launch. The independently verified harmonic control took 0.242 s with Z3 and 11.419 s with the native-XOR backend including translation. Queue remains 54; automatic splitting disabled. See [measurement](experiments/exterior-lb/r034_generalization/decision_p7/LONG_MEASUREMENT.md).

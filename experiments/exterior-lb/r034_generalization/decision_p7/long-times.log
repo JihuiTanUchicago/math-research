@@ -1,0 +1,4 @@
+long-control-z3.log: products=7, target_terms=14, rho=14
+z3 0.2415911220000453 seconds end-to-end
+long-control-cms.log: products=7, target_terms=14, rho=14
+cms 11.419475114999955 seconds end-to-end

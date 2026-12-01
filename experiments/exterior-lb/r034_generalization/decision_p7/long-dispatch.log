@@ -1,0 +1,4 @@
+START parent9 ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'decide.py', '3', '9', '--gauge', '--full-word', '--cube', '33333333333333', '--seconds', '3600']
+START leaf0 ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'decide.py', '3', '10', '--gauge', '--full-word', '--cube', '00', '--seconds', '3600']
+START leaf1 ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'decide.py', '3', '10', '--gauge', '--full-word', '--cube', '02', '--seconds', '1800']
+START leaf2 ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'decide.py', '3', '10', '--gauge', '--full-word', '--cube', '03', '--seconds', '1800']

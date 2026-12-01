@@ -1011,3 +1011,8 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 482 — 2026-12-01
 
 - New: R087 (PENDING AUDIT): exterior strength and S_{2,2} NP-complete over every F_{2^k}; with R083, S_{2,2} NP-complete over every finite field.
+
+
+### R034 frozen-frontier measurement
+
+Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worker pool. Both hour-budget priority tasks started. No unrestricted result at launch. The independently verified harmonic control took 0.242 s with Z3 and 11.419 s with the native-XOR backend including translation. Queue remains 54; automatic splitting disabled. See [measurement](experiments/exterior-lb/r034_generalization/decision_p7/LONG_MEASUREMENT.md).
