@@ -1,0 +1,7 @@
+class 5: s(T)=1, S=T+xuv: plain SAT 1 pair: UNSAT (3.2s)
+class 3: s(T)=2, S=T+xuv: structured 2 pairs: UNSAT (57.9s)
+class 6: s(T)=2, S=T+xuv: structured 2 pairs: UNSAT (25.0s)
+class 7: s(T)=2, S=T+xuv: structured 2 pairs: UNSAT (67.7s)
+class 9: s(T)=2, S=T+xuv: structured 2 pairs: UNSAT (18.0s)
+class 10: s(T)=2, S=T+xuv: structured 2 pairs: UNSAT (20.6s)
+class 7: s(T)=2, S=T+xuv: structured 2 pairs: UNSAT (88.7s)

@@ -118,3 +118,5 @@ None read in full; used only to position the uncapped formulation of strength as
 ## Round 485
 
 - Additivity under direct sums: results found concern Waring rank (symmetric Strassen conjecture; Carlini-Catalisano-Chiantini, arXiv:1405.3721, abstract seen); nothing for strength.
+
+- arXiv:2606.28473, Classification of Boolean cubic forms in ten variables (2026): nonzero GL(m,2)-orbit counts 5, 11, 31, 348 for m = 6..9 (used in R089; m = 6 count matches R088).

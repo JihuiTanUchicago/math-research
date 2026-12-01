@@ -111,8 +111,8 @@ def run(seed, want):
                 for KA in (subspaces(V1, a) if a else [[]]):
                     for D1 in subspaces(V1, 3):
                         for img in itertools.permutations(range(1, 8), 3):
-                            B = [D1[i] | sum(1 << (6 + j) for j in range(3) if img[i] >> j & 1) for i in range(3)]
-                            if len(rref([b >> 6 for b in B])) < 3: continue
+                            B = [D1[i] | sum(1 << (V2[0] + j) for j in range(3) if img[i] >> j & 1) for i in range(3)]
+                            if len(rref([b >> V2[0] for b in B])) < 3: continue
                             K = KA + B
                             if len(rref(K)) == len(K) and is_killer(S, K)[0]: cand.append(K)
         cand = [K for K in cand if is_killer(S, K)[0]]
@@ -242,8 +242,8 @@ def decide(S, T, V1=list(range(6)), V2=[6, 7, 8], control=False):
                 stats['graphf'] += 1
                 for D1 in subspaces([i for i in V1 if i != p], 3):
                     for perm in itertools.permutations(range(1, 8), 3):
-                        B = [D1[i] | sum(1 << (6 + j) for j in range(3) if perm[i] >> j & 1) for i in range(3)]
-                        if len(rref([b >> 6 for b in B])) < 3: continue
+                        B = [D1[i] | sum(1 << (V2[0] + j) for j in range(3) if perm[i] >> j & 1) for i in range(3)]
+                        if len(rref([b >> V2[0] for b in B])) < 3: continue
                         K = [f] + B
                         if len(rref(K)) == 4 and is_killer(S, K)[0]: K4.add(tuple(sorted(rref(K))))
     # split candidates K1 + K2 are killers automatically (K1 kills T; any nonzero form in span(x,u,v) kills xuv in E over F2);

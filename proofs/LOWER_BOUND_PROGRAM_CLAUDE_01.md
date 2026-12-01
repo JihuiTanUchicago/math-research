@@ -532,3 +532,18 @@ control yet). Upper bound \(s(T+xuv)\le s(T)+1\) is trivial, so these are exact 
 4. **Dependencies**: the \(s=2\) rows use the archive hand lemmas SPLIT and FO and the \(Sp(4)\) gauge (ADDITIVITY.md), the \(GL_3\) symmetry of
    \(xuv\) (round 489) and my own SAT encoder without proof logs.
 Note the orbit 045+123 is \(xuv\oplus x'u'v'\): R088 there includes \(s(xuv\oplus x'u'v'\oplus x''u''v'')=3\).
+
+## Round 491: R089, ADD-K2 for every cubic in at most 7 variables over F2 [comp + literature orbit count]
+
+1. **Orbit list.** arXiv:2606.28473 (Table 1) gives 5, 11, 31, 348 nonzero \(GL_m(\mathbb F_2)\)-orbits of cubic forms (equivalently alternating
+   trilinear forms) for \(m=6,7,8,9\); the \(m=6\) count agrees with our exhaustive enumeration (R088). `r491_orbits7.py` samples about 5,300 cubics
+   in 7 variables and separates them by the invariant "histogram over \(v\ne0\) of \(\operatorname{rank}\omega(v,\cdot,\cdot)\)": exactly 11 classes appear
+   (`r491_orbits7.txt`). Distinct invariants give distinct orbits, so with the literature count these 11 representatives are a complete list.
+   Five have a nonzero radical (they are the five 6-variable orbits, covered by R088); six are nondegenerate.
+2. **Strengths** (`r491_strength.txt`): 1,1,2,2,1,1,2,2,2,2,2; no cubic in 7 variables has strength 3.
+3. **ADD-K2 for the six nondegenerate orbits** (`r491_addk2.txt`): class 5 (\(s=1\)): 1 pair for \(T+xuv\) UNSAT by plain SAT; classes 3, 6, 7, 9, 10 (\(s=2\)):
+   structured r488 procedure on 10 variables, 2 pairs UNSAT (18 to 89 s each; e.g. class 9: all 651 rank-4 killers excluded by FO alone).
+4. **Bug fix** found while porting: the graph-shape generator in r488 hard-coded the first \(V_2\) variable as 6 (correct for the 9-variable runs of
+   rounds 489/490, wrong for 10 variables); fixed to \(V_2[0]\) before the runs above. Controls on 10 variables (`r491_control.txt`): class 5 plus \(xuv\),
+   2 pairs found with the rank-4 path on and with it off (2/2).
+Consequence: in at most 7 variables, adding an \(xuv\) on fresh variables always raises a-strength by exactly 1.

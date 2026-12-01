@@ -419,3 +419,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 489: computational evidence for ADD-K2 (OPEN_PROBLEMS).
 
 - R088 <- ADDITIVITY.md Lemmas SPLIT, FO; r488 procedure; r490 orbit enumeration.
+
+- R089 <- R088, arXiv:2606.28473 orbit count, r488 procedure.

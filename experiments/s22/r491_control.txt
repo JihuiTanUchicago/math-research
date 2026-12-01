@@ -1,0 +1,3 @@
+CONTROL class 5 (s=1) + xuv, 2 pairs, rank4 path ON: SAT (35.4s)
+CONTROL class 5 (s=1) + xuv, 2 pairs, rank4 path OFF: SAT (23.3s)
+CONTROL class 4 (s=1) + xuv, 2 pairs, rank4 path ON: SAT (58.1s)

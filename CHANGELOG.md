@@ -1057,3 +1057,7 @@ GitHub Actions run 46620607065 on commit 733c29f produced 38 checked timeout art
 ## Round 490 — 2026-12-01
 
 - R088 [comp]: ADD-K2 holds for every cubic in <= 6 variables over F2 (all 6 GL6-orbits of Lambda^3 F2^6, exhaustive over 2^20); rank-3 path positive control added.
+
+## Round 491 — 2026-12-01
+
+- R089 [comp + literature]: ADD-K2 for every cubic in <= 7 variables over F2 (11 orbits; strengths <= 2). r488 graph-shape V2 offset bug fixed (did not affect 9-variable runs).

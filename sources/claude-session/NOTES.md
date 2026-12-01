@@ -4787,3 +4787,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ru (round 489) ADD-K2 holds on 14 random T (two killer-count classes). Rank-3 path lacks positive control. Next: orbit classification of 6-var cubics with s=2, then larger T (7 vars) or s(T)=2 + s=2 sums.
 
 ## 6rv (round 490) R088: ADD-K2 for all cubics in <=6 vars (6 orbits; strengths 0,1,1,2,2,1). Next: 7 variables (Lambda^3 F2^7 has finitely many orbits too, classically 10 over alg. closed fields).
+
+## 6rw (round 491) R089: ADD-K2 holds up to 7 vars; all 7-var cubics have strength <= 2. Next: 8 vars (31 orbits; strength 3 may appear, needs a 3-pair structured procedure) or 2+2 sums.
