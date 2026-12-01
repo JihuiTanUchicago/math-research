@@ -4763,3 +4763,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ri (round 477) detailed manuscript 7 pages. Next: one more careful pass on step 4 source-uniqueness (guards inside u,v linear forms) and step 2 (y,z-mixed anchor terms).
 
 ## 6rj (round 478) step 4 verified numerically (null space), steps 3,5 re-read. Next: decide next direction (char 2? parameterized? explicit lower bounds?).
+
+## 6rk (round 479) FPT for S22 over F_q: transfer table; obstacle gauge (y^2).

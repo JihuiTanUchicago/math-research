@@ -995,3 +995,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 478 — 2026-12-01
 
 - Verification pass on R081 steps 3-5 (no gap); numerical null-space check of step 4 (r478.py, s=2,3). Detailed manuscript appendix updated.
+
+## Round 479 — 2026-12-01
+
+- Direction: FPT algorithm for S_{2,2} over F_q (transfer of R008); transfer table written; obstacle: gauge normalization (y^2 terms). Options (a) higher degree and (b) summary paper set aside (reasons recorded).

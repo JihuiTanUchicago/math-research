@@ -328,3 +328,24 @@ as \(yp'^2_iq'_i\) when \(v_i\) contains a guard). Correct as stated.
 *Numerical check* (`experiments/s22/r478.py`, `r478_results.txt`): the whole \(y\)-degree-one linear system with general \(u_i,v_i\) and the full
 \(y\)-degree-one part of the ideal, \(s=2\) (two seeds) and \(s=3\): null spaces of dimension 174, 174, 419; forbidden coordinates (\(v_i^{\rm out}\), \(u_i^{\rm out}\)
 outside \(\langle c_i,d_i\rangle\)) vanish to \(<10^{-14}\); allowed coordinates are free (calibration). Manuscript appendix updated.
+
+## Round 479: next direction, an FPT algorithm for S_{2,2} over F_q (transfer analysis)
+
+Option (b) of the plan (a summary paper of R007+R008) is redundant: the archive already has papers/fpt_theorem.tex (R008) and
+papers/np_completeness.tex (exterior NP-completeness). Option (a) (higher-degree \(\lambda\)-strengths) has no quick lemma: for \(fu\) with a fresh
+\(u\), the \(u\)-linear part of a \((3,2)\)-decomposition gives \(f\) as a mix of \((2,2)\) and \((3,1)\) products, so the degree lift loses control
+exactly as full strength does (F028). Chosen instead: **a fixed-parameter algorithm for \(S_{2,2}\) over \(\mathbb F_q\)**, which together with R083
+(NP-completeness over \(\mathbb F_q\)) would give the full parameterized picture for the new problem, mirroring R007+R008.
+
+Transfer of papers/fpt_theorem.tex step by step (\(q\) odd, \(t\) the parameter):
+
+| step | \(\mathbb F_2\) exterior ingredient | over \(\mathbb F_q\), symmetric lifts | verdict |
+|---|---|---|---|
+| contraction lemma | Leibniz for \(\iota_x\) | second derivatives; same four terms; error rank \(\le4t\) | transfers |
+| clustering | at most \(|U|=2^{2t}\) centers | at most \(q^{2t}\) centers (distinct values of \(L_p\in U\)) | transfers, \(q^{O(t^2)}\) skeletons |
+| skeleton | alternating \(M\) | symmetric \(M\) (lift \(\sum M_{jk}u_j\otimes u_k\)) | transfers |
+| gauge normalization | \(g=\mathrm{id}+y\otimes\ell\) acts as \(C\mapsto C+y\,\iota_\ell C\) because \(y^2=0\) | \(C\mapsto C+y\,\partial_\ell C+y^2C(\ell,\ell)\); the \(y^2\) terms enter \(J\) | **obstacle**: the extra \(y^2\)-terms must be tracked (a second-order gauge map) |
+| universal projection | \(\Lambda^3\pi\) injectivity via determinants over \(\mathbb F_{2^h}\) | \(S^3\pi\) injectivity: replace determinants by symmetric polynomials \(P_T(a)\) (Schwartz–Zippel still applies) | transfers with routine changes |
+| graph lifts, extension equations | bidegree bookkeeping with \(o_k^2=0\) | bidegree \((\cdot,2)\) terms include \(o_k^2\) | needs re-derivation |
+
+**Decision.** Proceed with the gauge-normalization step over \(\mathbb F_q\) next round (the only conceptual obstacle); if it fails, record and switch.
