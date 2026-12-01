@@ -859,3 +859,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 444 — 2026-12-01
 
 - New: R067 (PENDING AUDIT), the mixed case |sigma|=|L|=1: explicit yzw span; second unit only for eps=0, l in g^d{x,y} or g^-2d{x,y}; rows <= 1 (non-harmonic), <= 2 (harmonic). Section 98; spans verified by r446.py at p=7,11,13.
+
+## Round 445 — 2026-12-01
+
+- Manuscript: R067 added to Section 5 (Theorem thm:mixed). Exhaustive (|sigma|,|L|)=(1,2) at p=7 (all) and p=11 (one permutation): R067 bound persists. r447.py.

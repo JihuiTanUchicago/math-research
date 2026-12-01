@@ -327,3 +327,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 443: data only; no new edges.
 
 - R067 (round 444): R054-style single-variable-group principle, section 82 (coupling), sections 96-97 (data) -> R067 (mixed case |sigma|=|L|=1).
+
+- Round 445: R067 -> manuscript Theorem thm:mixed; data only otherwise.

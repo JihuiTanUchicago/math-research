@@ -371,6 +371,31 @@ Every case was compared with an exhaustive computation (all configurations, $p\l
 for $|P|\le2$ and $p\le23$ for $|P|=3$, several $\lambda$); the number of two-row products
 for $\lambda=3$, $|P|\le2$, is $36(p-1)$.
 
+\paragraph{A binomial $P'$.} The first case beyond Theorem~\ref{thm:mono} has $P'=s(x+y)$ with
+$s,x,y$ in the three groups $S,X,Y$. One normal form is $P=\sigma(x+y)+sl+\varepsilon xy$ with
+$\sigma=g^ds$ ($d\ne0$) and a single further variable $l\in X\cup Y$; let $e,c$ be the index shifts of
+$g^d$ in $X$ and $Y$.
+\begin{theorem}\label{thm:mixed}
+For this $P'$ and $P$ (with $l\in X$; the case $l\in Y$ is symmetric), the $yzw$-part of the
+span has the unit vector $K_0=[sxy]$, and a second unit vector only if $\varepsilon=0$ and
+$l\in\{g^dx,\,g^{-2d}x\}$. Both are rows only if $l=g^{-2d}x$ and $\lambda\in\{2,1/2,-1\}$. Hence the
+product covers at most $1$ row for non-harmonic $\lambda$ and at most $2$ for harmonic $\lambda$.
+\end{theorem}
+\begin{proof}[Sketch]
+The non-$yzw$ classes of $E_t$ again have profile $G^2H$ with $G$ the group of $t$, so the groups
+decouple, and a class with one $S$-variable is the unordered pair of its other two
+variables. In the $Y$-group the pairs $\{t,y\}$ and $\{t-c,y-c\}$ meet only for $t=y-c$, $t'=y+c$,
+which gives $K_0$, $W_1=[\sigma xy]+[sly]$ and a three-term vector $Z$. In the $X$-group the pair
+equations form a chain along the shift $e$; it closes only if $l\in\{x+e,x-e,x-2e\}$, which
+adds the unit $[s,g^dx,g^dy]$, the unit $[s,g^{-2d}x,g^{-d}y]$, or a vector with $p-1$ terms on
+one line. For $\varepsilon=1$ the distinct $X^2Y$ (and $XY^2$) classes kill all generators except $E_x$,
+$E_y$ and the span is $\langle K_0,W_1\rangle$. The supports of the remaining generators are disjoint,
+and the second unit differs from $K_0$ by moving $X$ by $-2d$ and $Y$ by $-d$, a diagonal
+translation exactly for harmonic $\lambda$.
+\end{proof}
+The predicted span was compared with the computed one in all configurations for
+$p\in\{7,11,13\}$ ($\lambda=2$ and $3$ for $p\le11$, $\lambda=2$ for $p=13$).
+
 \section{Limits of the method}
 \begin{conjecture}[three rows]
 For the translation $g$, $k$ orbit products cover at most $3k$ rows.

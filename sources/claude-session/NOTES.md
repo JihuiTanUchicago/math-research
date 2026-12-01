@@ -4695,3 +4695,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qa (round 443) (1,1) case: second unit iff eps=0 and l in g^{d,-2d}{x,y} (sigma=g^d s). Exhaustive p<=13 all OK.
 
 ## 6qb (round 444) R067 proved (mixed |sigma|=|L|=1). Next if continued: |sigma|=1, |L|>=2 by the same group-decoupled pair equations.
+
+## 6qc (round 445) R067 in manuscript. (1,2) exhaustive: same bound, same 2-unit count as (1,1); eps=1 can give 2 units.

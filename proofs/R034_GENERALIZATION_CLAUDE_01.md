@@ -2914,3 +2914,23 @@ by \(-d\) units, i.e. by \((d,\lambda d)\), \((-d,0)\) or \((0,-\lambda d)\): ne
 **Verification** (`r446.py`; `r446_results.txt`): the hand-derived span equals the computed span in every
 configuration, all group permutations, \(\varepsilon=0\): \(p=7\) (\(\lambda=2,3\)): 21 168 each; \(p=11\) (\(\lambda=2,3\)): 145 200 each;
 \(p=13\), \(\lambda=2\): 292 032. Consistent with the exhaustive row counts of sections 96 and 97 (two unit rows only at \(\lambda=2\)).
+
+## 99. Manuscript update; the case |sigma| = 1, |L| = 2 (round 445)
+
+**Manuscript.** `papers/upper_bounds_Qp.tex` Section 5 now has a paragraph "A binomial \(P'\)" with
+Theorem `thm:mixed` (R067) and a proof sketch (8 pages; PDF rebuilt without errors, not tracked).
+
+**Exhaustive data for \((|\sigma|,|L|)=(1,2)\)** (`r447.py`, \(s\) at index 0, \(\varepsilon\in\{0,1\}\); `r447_results.txt`):
+
+| \(p\) | \(\lambda\) | permutations | max units | max unit rows | configurations with 2 units |
+|---|---|---|---|---|---|
+| 7 | 2 | all | 2 | **2** (168) | 7056 |
+| 7 | 3 | all | 2 | 1 | 7056 |
+| 11 | 2 | one | 2 | **2** (110) | 4840 |
+| 11 | 3 | one | 2 | 1 | 4840 |
+
+So the R067 bound (1 row non-harmonic, 2 harmonic) persists for \(|L|=2\). The number of two-unit
+configurations equals the \((1,1)\) count (\(6\cdot4(p-1)p^2\) at \(p=7\), \(4(p-1)p^2\) per permutation at \(p=11\)),
+which suggests the second unit again comes from a single coupled \(l\); unlike \((1,1)\), two-unit
+configurations also occur with \(\varepsilon=1\) (e.g. the \(\lambda=3\) maxima listed). Extending the proof of
+R067 to \(|L|\ge2\) requires the \(X\)-group chain with several \(l\); not done.
