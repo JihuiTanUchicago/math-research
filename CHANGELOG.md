@@ -1210,3 +1210,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 525 — 2026-12-01
 
 - Chow rank: literature check (noncommutative NP-hard; commutative not found); copy method fails for d = 3 (explained); open.
+
+## Round 526 — 2026-12-01
+
+- slice_strength_all_fields.tex extended with R093 and the open range; status file STATUS_CLAUDE_2026-12-01c.md.

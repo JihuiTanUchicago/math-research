@@ -5,7 +5,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\title{Slice strength and two-slice strength are NP-hard over every field}
+\title{Slice-type strengths are NP-hard over every field}
 \author{Claude session of the math-research project (PENDING AUDIT)}
 \date{December 1, 2026}
 \begin{document}
@@ -50,6 +50,32 @@ $\mathrm{hs}(\mathrm{supp}f)$ equals the original hitting-set value (an index $q
 comparability of $(u,v,q+1-v,q+1-u)$ forces equality), $S_{d-1,1}\le S_{d-2,1,1}\le\mathrm{vc}=\mathrm{hs}(\mathrm{supp}f)=S_{d-1,1}$. For $d\ge5$ multiply the
 monomial of each edge by $d-4$ fresh variables of its own; this keeps the antichain property and the hitting-set value. Over a finite field a
 decomposition has polynomial size for fixed $d$ and is checked by expansion, giving membership in NP.
+
+
+\section{$k$-slice strength}
+Let $S_{d-k,1^k}(f)$ be the least $s$ with $f=\sum_{i\le s}\lambda_{i,1}\cdots\lambda_{i,k}g_i$ ($\lambda$ linear, $\deg g_i=d-k$). For a family $\mathcal A$ of index sets let
+$\mathrm{hs}_k(\mathcal A)$ be the least number of $k$-sets such that every member of $\mathcal A$ contains one of them. For $\{0,1\}$ coefficients,
+\[\mathrm{hs}(\mathrm{supp}f)\le S_{d-1,1}(f)\le S_{d-k,1^k}(f)\le\mathrm{hs}_k(\mathrm{supp}f)\]
+when the support is a Gale antichain (lemma, absorption of factors, grouping of monomials).
+\begin{theorem}
+For every field, computing $S_{d-k,1^k}$ of multilinear $\{0,1\}$-coefficient polynomials is NP-hard for $k=1,d\ge3$ and for $k\ge2,d\ge2k$
+(NP-complete over finite fields).
+\end{theorem}
+\begin{proof}[Constructions]
+\emph{Copies} ($d\ge kr+1$): from hitting set with sets $S_i$ of size $r$ (lexicographic order), copies $c_t(j)=tn+j$ ($t<k$), monomial
+$M_i=\{c_t(j)\}\cup$ (a private block of $d-kr$ fresh indices above all others, blocks of larger $i$ lower). The top coordinates force $j\le i$ when
+$M_i\le M_j$, the rest forces $S_i\le S_j$, hence $i\le j$: an antichain. $\mathrm{hs}(\mathrm{supp})$ is the original value; the $k$ copies of a hitting set give
+$\mathrm{hs}_k\le\mathrm{hs}$; so all quantities are equal. \emph{Mirror} ($d=2k$, $k\ge2$): from vertex cover, copy $t$ of vertex $j$ is $tn+j$ ($t$ even) or
+$tn+(n-1-j)$ ($t$ odd), edge monomial $\bigcup_tc_t(e)$; blocks 0 and 1 force equality of edges (antichain); values as before. This generalizes the
+twin construction of Brand--Kaski--Wang.
+\end{proof}
+\noindent Checks over $\mathbb F_2$: $S_{3,1,1}$ ($k=2,d=5$, copies) and $S_{3,1,1,1}$ ($k=3,d=6$, mirror) equal the vertex cover number on small graphs.
+
+\section{Open range and Chow rank}
+The range $k+1\le d\le2k-1$ is not covered: both endpoints of an edge must carry $k$ copies, forcing degree $\ge2k$. In particular the Chow rank
+($d=k+1$, sums of products of $d$ linear forms) is not reached; for $d=3$ a shared factor destroys the antichain (e.g. $f=W\sum_{uv\in E}X_uX_v$ has
+$S_{2,1}=1$), and tensor encodings only give $\mathrm{rank}(A)/6\le\mathrm{rk}_{Ch}\le\mathrm{rank}(A)$. The noncommutative analogue is NP-hard via tensor
+rank (Arvind--Joglekar--Raja, arXiv:1501.00671); we found no result for the commutative case.
 
 \section{Checks and remarks}
 Exact computations over $\mathbb F_2$ by SAT agree on random instances: $S_{2,1}=\mathrm{hs}$ on 12 hitting-set instances and $S_{2,1,1}=\mathrm{vc}$ on 5
