@@ -1,0 +1,23 @@
+calibration r410: p=7 lambda=2 |P'|<=1 |P|<=3 40 s: best 3; p=7 lambda=3 |P'|<=2 |P|<=2 40 s: best 2
+p 11 lambda 3 |P'| <= 3 |P| <= 4 hill climbing 540s | best rows 2 P' = z6w10 P = y8z6 | steps histogram {1: 276, 2: 398924}
+p 11 lambda 2 |P'| <= 3 |P| <= 4 hill climbing 540s | best rows 3 P' = y3z4 P = y3w9 + y5z4 | steps histogram {1: 299, 2: 245421, 3: 185240}
+r411 p=11 lambda=3:
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((0, 0), 1, 1, 1, True) 480
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((0, 1), 1, 1, 0, True) 240
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((0, 1), 1, 1, 1, True) 240
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 0), 1, 0, 1, True) 240
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 0), 1, 1, 1, True) 240
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 1), 1, 0, 1, True) 2280
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 1), 1, 1, 0, True) 2280
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 1), 1, 1, 1, True) 1476
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 1), 2, 1, 1, True) 120
+r411 p=13 lambda=2:
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((0, 0), 1, 1, 1, True) 576
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((0, 1), 1, 1, 0, True) 288
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((0, 1), 1, 1, 1, True) 288
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 0), 1, 0, 1, True) 288
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 0), 1, 1, 1, True) 288
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 1), 1, 0, 1, True) 3312
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 1), 1, 1, 0, True) 3312
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 1), 1, 1, 1, True) 1764
+(share0,share1), rows, rows from pi0 grounds only, from pi1 grounds only, union equals full: ((1, 1), 2, 1, 1, True) 144

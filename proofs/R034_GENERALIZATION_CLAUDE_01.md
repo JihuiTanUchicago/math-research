@@ -1752,3 +1752,22 @@ the maximum is reached with few monomials; more pure monomials did not help
 (\(k=6\) at \(p=7\): one row only). This is the first evidence for the three-rows
 conjecture beyond the trivial range "rows \(\le\) monomials". Track A (proof of C1,
 C2 of section 45): no progress this round.
+
+## 47. Larger P' and P; no mixing of grounds in R057 (round 393)
+
+**Hill climbing with general \(P'\), \(P\)** (`r410.py`; moves keep
+\(\operatorname{Tr}(PP')=0\); full linear algebra; calibrated at \(p=7\): finds 3 for
+\(\lambda=2\), \(|P'|=1\), \(|P|\le3\), and 2 in the R057 class). At \(p=11\), \(|P'|\le3\),
+\(|P|\le4\), 540 s each: \(\lambda=3\) best 2 rows, \(\lambda=2\) best 3 (again reached by
+\(|P'|=1\), \(|P|=2\), the R054 harmonic configuration). Together with section 46:
+no single product found with more than 3 rows, or more than 2 for \(\lambda=3\).
+
+**No mixing (R057, computational).** `r411.py`: for every R057 configuration with
+a covered row at \(p=11\) (\(\lambda=3\)) and \(p=13\) (\(\lambda=2\)), the covered rows are the
+union of the rows reached using only the grounded classes of \(\pi_0\) and those
+reached using only the grounded classes of \(\pi_1\) (edges of both pairs kept). A
+non-sharing pair together with any partner never gives more than one row; the two
+rows of the extremal configurations come one from each sharing pair (each pair
+grounds one class by Lemma A). So C1 is the statement that the component of
+\(K_0=[sxy]\) in the union graph contains at most one row. Proofs of C1, C2: still
+open.

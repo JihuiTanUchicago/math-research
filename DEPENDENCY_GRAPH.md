@@ -223,3 +223,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 391: R057 -> reduction (Lemma A proved; C1, C2 computational).
 
 - Round 392: evidence for the three-rows conjecture (section 46), no new result node.
+
+- Round 393: R057 note (no mixing), evidence for the three-rows conjecture.

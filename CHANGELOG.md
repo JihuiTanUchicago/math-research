@@ -629,3 +629,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 392 — 2026-12-01
 
 - Three-rows conjecture, single product with larger pure parts: exhaustive |P| = 4 (p = 11), 5, 6 (p = 7) over sharing monomials and hill climbing |P| <= 6 (p = 11): max 2 rows for lambda = 3, 3 for lambda = 2; never above the conjectured bound (r408.py, r409.py). No new registry entry (evidence only).
+
+## Round 393 — 2026-12-01
+
+- Hill climbing with general P' (<= 3) and P (<= 4) at p = 11: max 2 rows (lambda = 3), 3 (lambda = 2) (r410.py). R057 structure: no mixing of the two pairs' grounds (r411.py). C1, C2 proofs open.
