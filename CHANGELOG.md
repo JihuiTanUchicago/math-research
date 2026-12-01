@@ -1298,3 +1298,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 549 (2026-12-01)
 - R098 (PENDING AUDIT): sr_K(f) <= str_F(f) for trilinear forms (torus degeneration); antichain support gives str = sr = cover; cubic strength NP-hard to approximate within 1 + eps/(81B) over every field. C549 (quartic analogue) with SAT evidence.
+
+## Round 550 (2026-12-01)
+- R098 audited; literature: str = sr for trilinear forms is stated in AKZ (arXiv:2102.03659, Remark 1.2), registry row updated (new content: inapproximability corollary). C549: degeneration works when every product has a linear factor; (2,2) products reduce to a sharp strength-vs-partition-rank statement for multicones; 8 more SAT instances.
