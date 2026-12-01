@@ -642,3 +642,25 @@ Consequence for 2+2 (round 495): the remaining non-split dim-6 killers include t
 2. **Independent cross-check** of \(s(xuv\oplus x'u'v'\oplus x''u''v'')\ge3\) by plain SAT, with only the gauge normalisation "\(l_1\neq0\), up to
    \(\mathrm{Stab}=GL_3^3\rtimes S_3\)" (3 cases): no answer within 570 s for the cases \(l_1=x\) and \(l_1=x+x'\) (`r497_xuv3.txt`). Not achieved; this value still rests on
    the r488 procedure (round 496 recheck).
+
+## Round 498: R090, a solver-free derivation of s(three disjoint xuv) = 3, and how far linear algebra reaches
+
+Instead of a pure hand proof I replaced the SAT step by the K-graded second-order test, which is linear: `r498_linear.py`, output
+`r498_linear.txt`. For \(S=xuv+x'u'v'+x''u''v''\) (orbit 357120 plus \(xuv\)): 5411 candidate 4-dim killers; FO excludes 3843, SO excludes the remaining
+1568 (every full-rank FO solution fails SO); 49 three-dim killers, all 1029 rank-3 slot normal forms excluded by FO3. **No case survives, so
+\(s(S)\ge3\) follows from \(\mathbb F_2\) linear algebra alone** (R090), given the killer enumeration (Lemma SPLIT, round 496 shapes) and Lemmas FO, the \(Sp(4)\)
+gauge and the rank-3 normal forms. SO control (`r498_so_control.txt`): on \(T+xuv\) with \(s(T)=1\), all 40 \((K,\pi)\) carrying a true decomposition pass SO.
+
+Same test on the other cases of R088/R089:
+
+| case | 4-dim killers: FO / SO / survivors | rank-3 slots: FO3 / survivors |
+|---|---|---|
+| R088 orbit 166656 | 1305 / 378 / 0 | 377 / 52 |
+| R089 class 3 | 2263 / 332 / 0 | 273 / 0 |
+| R089 class 6 | 1005 / 54 / 0 | 63 / 0 |
+| R089 class 7 | 736 / 756 / 119 | 63 / 84 |
+| R089 class 9 | 651 / 0 / 0 | 0 / 0 |
+| R089 class 10 | 609 / 18 / 0 | 21 / 0 |
+
+So classes 3, 6, 9, 10 of R089 are also solver-free; orbit 166656 needs SAT only for 52 rank-3 slot choices, class 7 for 119 killers and 84 slots
+(all UNSAT in round 496). A rank-3 second-order test would likely remove the rest.

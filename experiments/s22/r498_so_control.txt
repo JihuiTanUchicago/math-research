@@ -1,0 +1,1 @@
+SO d=4 control: 40 (K, pi) with a true decomposition; SO wrongly excluded 0

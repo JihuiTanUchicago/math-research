@@ -4801,3 +4801,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sb (round 496) R088/R089 gap closed. Need positive control for a non-split-killer decomposition. 2+2 remaining: zero-reduction superspaces + graphs + rank<=5.
 
 ## 6sc (round 497) non-split path controlled. Cross-check by plain SAT infeasible; maybe hand proof for 3 xuv (killer structure: every killer of dim <=4 of 3 disjoint xuv?).
+
+## 6sd (round 498) R090 solver-free. Next: rank-3 SO to make R088/R089 fully solver-free; then 2+2 remaining cases with SO.

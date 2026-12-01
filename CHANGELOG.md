@@ -1089,3 +1089,7 @@ All 54 mutually exclusive leaves and the overlapping rank-nine diagnostic parent
 ## Round 497 — 2026-12-01
 
 - Positive control for non-split killer path (6/6). Plain-SAT cross-check of s(3 disjoint xuv)=3 did not finish.
+
+## Round 498 — 2026-12-01
+
+- R090: s(3 disjoint xuv)=3 by linear algebra only (FO+SO+FO3); SO (d=4) positively controlled; most R088/R089 cases solver-free too.
