@@ -4755,3 +4755,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6re (round 473) scope fix S_{2,2} vs full strength; next: try extending R079 to linear*cubic products.
 
 ## 6rf (round 474) R084 restriction formula; robustness needed (thick gadgets?).
+
+## 6rg (round 475) R085 robust forcing; remaining: relative robustness (thick gadgets).

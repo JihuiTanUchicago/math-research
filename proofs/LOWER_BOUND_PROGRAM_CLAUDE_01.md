@@ -266,3 +266,26 @@ along a complement; \(f-f\circ\pi\) vanishes on \(V'\), so lies in the ideal of 
 
 No calibration was feasible this round: exact full strength of quartics in \(\ge5\) variables over \(\mathbb F_3\) needs enumeration of
 \(3^{\Theta(n^3)}\) cubic cofactors.
+
+## Round 475: robust forcing (R085) and the remaining gap for full strength
+
+**Reduction to product subspaces.** If \(V'\subseteq X\oplus Y\) has codimension \(a\), then \(X'=V'\cap X\), \(Y'=V'\cap Y\) have codimension \(\le a\) in \(X\), \(Y\), and
+\(X'\oplus Y'\subseteq V'\); since restriction does not increase \(S_{2,2}\), \(S_{2,2}(f|_{V'})\ge S_{2,2}(f|_{X'\oplus Y'})\). So with R084 it suffices to bound
+\(S_{2,2}(\widehat Q|_{X'\oplus Y'})\) from below for \(X',Y'\) of codimension \(\le a\) (the loss budget is still \(a\)).
+
+**Lemma R085 (robust forcing).** In the setting of R079, let \(X'\subseteq X\), \(Y'\subseteq Y\) have codimension \(\le a\), and assume every nonzero element of
+\(\operatorname{span}(B_i)\) has rank \(>\Theta(\rho)+2a\). Put \(U'=U|_{X'}\), \(k'=\dim U'\). Then \(\rho(\widehat Q|_{X'\oplus Y'})\le\rho\) implies \(\rho_{U'}(Q_X|_{X'})\le\rho-2k'\).
+*Proof.* An element of \(\operatorname{span}(B_i)\) vanishing on \(Y'\) lies in the ideal of \(\le a\) linear forms, so has rank \(\le2a\); hence the \(B_i|_{Y'}\) are
+independent and every nonzero combination has rank \(>\Theta(\rho)\) (restriction lowers rank by \(\le2a\)). Write
+\(\widehat Q|=Q_X|+\sum_iA_i|B_i|=Q_X|+\sum_{i\le k'}A'_iB'_i\) after a change of basis making \(A'_1..A'_{k'}\) a basis of \(U'\) and the other \(A_i|=0\) (the \(B'_i\) are invertible
+combinations of the \(B_i|\), still of rank \(>\Theta\)). Apply R079 (now on \(X'\), \(Y'\)). \(\square\)
+
+**Accounting.** For the R082 instance (\(t=s+k\)), a full decomposition with \(a\) linear-times-cubic products and \(b\) quadric products gives
+\(\rho(\widehat Q|_{X'\oplus Y'})\le2b\), so \(\rho_{U'}(Q_*|_{X'})\le2b-2k'\), i.e. with \(\delta=k-k'\) (generators killed by the restriction):
+\[\rho_{U|_{X'}}(Q_*|_{X'})\le2(a+b)-2a-2k+2\delta .\]
+Full-strength hardness (\(a+b\ge s+k+1\) on NO instances) therefore follows from the **relative robustness** statement
+\[\text{NO instance, }X'\subseteq X\text{ of codimension }a'\le a:\qquad \rho_{U|_{X'}}(Q_*|_{X'})\ge2s+1-2(a'-\delta),\]
+"each restricting linear form either kills a generator of \(U\) or lowers the relative rank by at most 2". This is open: the guard
+argument of R081 (step 4) is monomial-based and an adversarial restriction can identify output variables with guards. Planned repair:
+replace each guard and output variable by a block of \(r\) variables and each monomial generator by a rank-\(2r\) form, so that every step
+becomes a rank argument with loss \(\le2\) per linear form.
