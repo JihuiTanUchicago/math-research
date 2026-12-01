@@ -823,3 +823,7 @@ Both calibrated pure lists have cubic rank 259, leaving 35 kernel variables per 
 ## Round 437 — 2026-12-01
 
 - Exhaustive family scan (r442.py): six-row pairs exist at p = 11 for lambda = 3 (verified by r438.py). Corrections to sections 84, 85, 89; F026 (hill-climbing maxima are not upper-bound evidence).
+
+## Round 438 — 2026-12-01
+
+- Exhaustive family scan: no six-row pair at p = 17 (554 880 configurations), none in half of p = 19 (r442c.py).

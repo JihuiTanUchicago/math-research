@@ -4681,3 +4681,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pt (round 436) six-row pairs: alone 2+1 rows, combined 6. Structure: product2 = y_a w_b | y_a(w_c+w_d) (R060 type), product1 alpha+delta. Next: 5-parameter exhaustive scan over primes.
 
 ## 6pu (round 437) CORRECTION: p=11 six-row pairs exist (10/54450). 3k-1 evidence withdrawn (F026). If pairs exist for large p: density 1/3 for lambda3 (vs 23/68). Next: exhaustive p=17,19 chunked.
+
+## 6pv (round 438) r442c: p17 exhaustive no 6; p19 half no 6. Remaining p19 indices 248063-380000 and 628024-994194.

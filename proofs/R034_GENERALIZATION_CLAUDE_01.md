@@ -2760,3 +2760,17 @@ frequency a miss is plausible, so this is inconclusive.
 the harmonic density. If such pairs exist for all large \(p\) and tile with few
 corrections, the leading constant for \(\lambda=3\) could drop from \(23/68\) to \(1/3\). Next:
 exhaustive scans at \(p=17,19\) (chunked), and, if pairs exist, a tiling.
+
+## 92. Family scan at p = 17 (complete) and p = 19 (partial) (round 438)
+
+`r442c.py` (chunked exhaustive version of r442), \(\lambda=3\), family of section 91:
+
+| \(p\) | configurations | rows histogram | six-row pairs |
+|---|---|---|---|
+| 17 | 554 880 (all) | 1: 22 432, 2: 355 328, 3: 156 640, 4: 19 936, 5: 544 | **none** |
+| 19 | 496 087 of 994 194 (indices 0 to 248 062 and 380 000 to 628 023) | max 5 | none so far |
+
+So in this family six-row pairs occur at \(p=11,13\) but not at \(p=17\): the small-prime
+coincidence picture of section 85 is supported again (with the corrected list of
+special primes 7, 11, 13 for \(\lambda=3\), the first two from other structures or families).
+The remaining part of \(p=19\) is scheduled next.

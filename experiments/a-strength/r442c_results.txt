@@ -1,0 +1,4 @@
+p 17 lambda 3 exhaustive 277440 of 277440 | rows histogram {1: 11428, 2: 177309, 3: 78396, 4: 10031, 5: 276} | six-row params (c,d,f,g,h,rows): []
+p 17 lambda 3 exhaustive 277440 of 277440 | rows histogram {1: 11004, 2: 178019, 3: 78244, 4: 9905, 5: 268} | six-row params (c,d,f,g,h,rows): []
+p 19 lambda 3 exhaustive 248063 of 380000 | rows histogram {1: 9514, 2: 166882, 3: 64279, 4: 7211, 5: 177} | six-row params (c,d,f,g,h,rows): []
+p 19 lambda 3 exhaustive 248024 of 380000 | rows histogram {1: 9512, 2: 167079, 3: 64109, 4: 7151, 5: 173} | six-row params (c,d,f,g,h,rows): []
