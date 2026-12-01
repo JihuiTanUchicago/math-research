@@ -2398,3 +2398,35 @@ be deleted), then run the group-by-group peeling with the remaining monomials,
 which by (i) are of types \(SX\) (sharing \(x\)), \(SY\) (sharing \(y\)), or share with both.
 (Data, section 71: no disjoint monomials for \(|P|\le3\), consistent with (ii), since a
 valid set of translates needs at least four monomials.)
+
+## 73. Normal form of P for a sharing binomial P' of two types (round 419, R064)
+
+Setting of section 72. Write \(A_f=[g^fa\cdot a]\) (profile \(S^2X^2\), \(A_f=A_{-f}\)), \(B_f=[g^fb\cdot b]\)
+(\(S^2Y^2\)), \(C_f=[g^fa\cdot b]=[g^{-f}b\cdot a]=\{g^fs,g^fx,s,y\}\) (\(S^2XY\)).
+
+**Translates come in whole copies (proved).** Single-variable groups give: \(A_f=A_h\)
+iff \(h=\pm f\); \(C_f=C_h\) iff \(h=f\) (\(Y\) holds only \(y\)); and none of \(A_f,B_f,C_f\) equals a
+signature class of a monomial sharing a variable with \(a\) or \(b\) (a monomial \((x,s')\)
+has class \(\{x,s',s,y\}\), matched only trivially since \(y\) is single; \((y,s'')\) has class
+\(\{y,s'',s,x\}\), which equals \(C_f\) only for \(f=0\)). So the translates must cancel among
+themselves. With \(D_a=\{f:g^fa\in P\}\), \(D_b=\{f:g^fb\in P\}\): the \(A\)- and \(B\)-classes give
+\(D_a=-D_a\), \(D_b=-D_b\); the \(C\)-classes give \(f\in D_a\iff -f\in D_b\). Hence \(D_a=D_b\), i.e. the
+translates form whole copies \(g^fP'\), which contribute only generators of \(P'\)
+(\(\operatorname{Tr}(t\,g^fP')=\operatorname{Tr}(g^{-f}t\,P')\)) and can be deleted.
+
+**Pairing (proved).** A monomial \((x,s')\) (section 72 (i): type \(SX\), \(s'\ne s\)) has the
+single class \(\{x,s',s,y\}\); it equals another such class only trivially, and equals
+the class \(\{y,s'',s,x\}\) of a monomial \((y,s'')\) iff \(s''=s'\). So these monomials come in
+pairs \((x,s'),(y,s')\), i.e. in copies \(s'(x+y)\) of \(P'\) with \(s\) replaced by \(s'\).
+
+**Theorem (R064, normal form).** If \(P'=s(x+y)\) with \(s,x,y\) in three different groups
+and \(\operatorname{Tr}(PP')=0\), then, up to deleting whole translates of \(P'\),
+\[
+P=\sigma\,(x+y)+s\,L+\varepsilon\,xy ,
+\]
+where \(\sigma\) is a sum of variables of the group of \(s\) other than \(s\), \(L\) a sum of
+variables of the other two groups, and \(\varepsilon\in\{0,1\}\). (The monomials sharing with
+both \(a\) and \(b\) are those containing \(s\), and \(xy\).)
+
+Next: the row count for this normal form (group-by-group peeling; note \(P+P'\)
+contains \((\sigma+s)(x+y)\)).

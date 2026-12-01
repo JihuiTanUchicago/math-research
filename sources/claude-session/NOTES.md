@@ -4643,3 +4643,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pa (round 417) r430: valid P for P'=s(x+y): no 00 monomials; two-type P': S0 has type(a), 0S type(b). Proof pending. Note: k>=2 is the real crux of the three-rows conjecture.
 
 ## 6pb (round 418) Two-type sharing binomial: S0 monomials type SX (z in Y impossible: single S var), 00 monomials are translates g^f a / g^f b; whole translates g^f P' droppable. Open: show translates come in whole copies.
+
+## 6pc (round 419) R064 normal form: D_a=D_b symmetric (A,B,C classes), one-sided monomials pair (x,s'),(y,s'); P = sigma(x+y)+sL+eps xy. Next: rows for normal form.

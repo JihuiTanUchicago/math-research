@@ -733,3 +733,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 418 — 2026-12-01
 
 - Partial reduction for a sharing binomial P' of two types: monomials sharing with one side have that side's type; monomials disjoint from both are translates of a or b (section 72).
+
+## Round 419 — 2026-12-01
+
+- R064: normal form P = sigma(x+y) + sL + eps xy for P' = s(x+y) of two types (translates come in whole copies and are deleted).

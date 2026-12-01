@@ -275,3 +275,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 417: data only.
 
 - Round 418: partial reduction (|P'| = 2, two types).
+
+- R064 (round 419): sections 72, 73 -> R064 (normal form of P for a two-type sharing binomial P').
