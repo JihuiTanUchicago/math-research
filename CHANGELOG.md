@@ -1279,3 +1279,4 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 543 (2026-12-01)
 - Audit of Tao-Sawin hypothesis for R095 (antichain support, any field; Karam Prop 1.3); SAT check r543_ts.py (260 plane-supported tensors). Link of F035/F036/pair-injective evidence to Karam Question 5.2.
+- Round 543b: C543 (pair-injective antichain supports, prk = slice cover) supported by Reed-Solomon type tests r543_rs.py.

@@ -211,3 +211,7 @@ For a 3-tensor T3 let C(T3) = sum T3_abc x_a y_b z_c w_c. Proved prk(C(T3)) <= s
 ## C540: strength of the copy polynomial (round 540)
 
 F_T = sum T_abc x_a y_b z_c w_c. Proved str(F_T) <= sr(T) <= 6 str(F_T). Conjecture str(F_T) = sr(T) (exact F2 SAT: 123 instances, n <= 3). Would give NP-hardness of strength for degree-4 multilinear polynomials. Related: inapproximability of slice rank via antichain relabelling of hypergraph vertex cover would transfer to partition rank by R094.
+
+## C543: partition rank on pair-injective antichain supports (round 543)
+
+If the support of a 4-tensor is an antichain and every pair projection is injective, is prk equal to the slice covering number? Exact F2 evidence: 165 instances (random and Reed-Solomon type, covers up to 5), no counterexample. Antichain alone (F035) and rectangle-free projections (F036) are not sufficient. A case of Karam's Question 5.2 (arXiv:2311.03344).
