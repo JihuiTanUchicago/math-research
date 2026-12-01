@@ -951,3 +951,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 467 — 2026-12-01
 
 - New: R080 (PENDING AUDIT), symmetric anchor with lift uniqueness (disjoint blocks). Remaining for quartic-strength hardness: commutative relative construction.
+
+## Round 468 — 2026-12-01
+
+- New: R081 (commutative relative construction, Boolean blocks, local squares in U), R082 (NP-hardness of quartic strength S_{2,2} over C), both PENDING AUDIT. Forward direction computer-checked (experiments/s22/r468.py, with negative control).

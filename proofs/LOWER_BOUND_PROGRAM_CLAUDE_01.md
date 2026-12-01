@@ -129,3 +129,46 @@ of forms on disjoint blocks (or a form's square) have disjoint monomial supports
 Consequences for the transfer: R007's step 1 (pure anchor parts) holds verbatim; Lemma 2 (linear syzygy) holds because
 every nonzero element of \(B\) has rank \(\ge2\ell\). The ambient dimension becomes \(O(s\cdot\ell)=O(s^{5/2})\) for the anchor (polynomial).
 Remaining: the relative construction (Theorem 3) with commutative monomials.
+
+## Round 468: R081 (commutative relative construction) and R082 (NP-hardness of quartic strength)
+
+Field: \(\mathbb C\) (any algebraically closed field of characteristic 0 works the same way); all instance coefficients are
+integers in \(\{0,\pm1\}\).
+
+**Changes to R007's construction.** (1) Anchor: R080 (disjoint blocks). (2) Booleanity: over \(\mathbb C\) the clause equations
+alone do not force 0/1 values, so each SAT variable \(x\) gets an extra block with matrix \(\begin{pmatrix}1&x\\x&x\end{pmatrix}\) (rank \(\le1\iff x^2=x\)); with
+\(s=2m+N\) blocks (\(N\le3m\) variables). (3) Squares: \(U'=U+\langle v^2: v\text{ a local variable, including }y,z\rangle\).
+
+**Ideal criterion (commutative).** \(I_4(U')=U'\cdot S^2\) is contained in the span of quartic monomials that contain a \(y\)- or
+\(z\)-anchor pair, the square of a local variable, at least two output variables (counted with multiplicity), or one of
+\(p_ia_i,p_ib_i,r_ic_i,r_id_i,yr'_i,zp'_i\).
+
+**Theorem R081.** \(\rho_{U'}(Q_*)\le2s\) if the formula is satisfiable and \(\rho_{U'}(Q_*)\ge2s+1\) otherwise (equivalently relative strength \(s\)
+versus \(s+1\)).
+*Forward* (computer-checked, see below): \(F_i=P_i+A_i+yu_i\), \(G_i=R_i+B_i+zv_i\) with \(v_iu_i^{\mathsf T}\) the \(i\)-th rank-one matrix; every term of
+\(Q_*-\sum F_iG_i\) is divisible by a monomial generator except \(yz(C_0-\sum u_iv_i)\in yzD\).
+*Reverse.* A lift of rank \(\le2s\) is \(s\) products over \(\mathbb C\). Step 1: projecting all non-anchor variables to zero and using R080, an
+isometry of the decomposition space (which preserves the sum of products) makes the pure anchor parts \(P_i,R_i\). Step 2:
+the \((3\text{ anchor},1)\) components contain no monomial of the criterion, so \(\sum_i(P_iw'_{i,x}+R_iw_{i,x})=0\); in \(\mathbb C[Z]\), modulo the other
+linear forms multiplication by a nonzero linear form is injective (domain), and every nonzero element of \(B\) has rank \(\ge2\ell>4s\):
+all mixed terms vanish (Lemma 2). Step 3: the \((2\text{ anchor},2\text{ local})\) part of the ideal is \(U'_0\otimes S^2Z\) with \(U'_0=U_0+\)(local squares other
+than \(y^2,z^2\)), so \(F_i=P_i+A_i+yu_i+zu'_i+\alpha_iyz\) and \(G_i\) likewise modulo \(U'\) (\(y^2,z^2\in U'\)). Step 4: in the anchor-free component, the terms
+with \(y^2\) or \(z^2\) lie in the ideal; the four guard monomials \(yp'_iq'_ix\), \(yr_is_ix\), \(zr'_is'_ix\), \(zp_iq_ix\) (\(x\) an output) contain no square and
+occur only with coefficients \(v_i(x),u_i(x),u'_i(x),v'_i(x)\): the same table as R007 gives \(v_i^{\rm out}=u_i'^{\rm out}=0\), \(u_i^{\rm out}\in\langle c_i,d_i\rangle\),
+\(v_i'^{\rm out}\in\langle a_i,b_i\rangle\). Step 5: projecting guards and anchors to zero, \(U'\) maps into \(D+\langle\text{output squares},y^2,z^2\rangle\) and the \((2\text{ output},y,z)\)
+component of that ideal is \(yz(D+\langle\text{output squares}\rangle)\); since \(C_0\), \(D\) and \(u_i^{\rm out}v_i'^{\rm out}\) contain no squares,
+\(\sum_iu_i^{\rm out}v_i'^{\rm out}\in C_0+D\): every block matrix has rank \(\le1\), the Boolean blocks force \(x\in\{0,1\}\), and the clause blocks force every
+clause true. \(\square\)
+
+**Theorem R082 (NP-hardness of quartic strength).** Deciding \(\operatorname{str}_{\mathbb C}(f)\le t\) for quartic forms \(f\) with coefficients in
+\(\{0,\pm1\}\), given as a list of monomials, is NP-hard. For a 3-CNF with \(m\) clauses the instance has \(t=s+k\), \(k=\dim U'=O(m^{5/2})\), and
+\(n=\operatorname{poly}(m)\) variables, and \(\operatorname{str}(f)\in\{t,t+1\}\) according as the formula is satisfiable or not.
+*Proof.* Apply R079 to \(Q_X=Q_*\) and a basis \(A_1..A_k\) of \(U'\), with the explicit bilinear probes \(B_i=\sum_ju_jv_{j+i-1}\) of rank
+\(2\ell'>\Theta(2s+2k)=O(k^{3/2})\). YES: \(\rho_{U'}(Q_*)\le2s\Rightarrow\rho(\widehat Q)\le2s+2k\Rightarrow\operatorname{str}\le s+k\). NO: \(\rho(\widehat Q)\le2s+2k\) would give \(\rho_{U'}(Q_*)\le2s\),
+contradicting R081; so \(\rho\ge2s+2k+1\) and \(\operatorname{str}\ge s+k+1\). The upper bound \(s+k+1\) is explicit. All sizes are polynomial. \(\square\)
+(Contrast: Brand–Kaski–Wang 2026 prove NP-hardness of \(S_{3,1}\) and \(S_{2,1,1}\) only; whether \(\operatorname{str}\) over \(\mathbb C\) is in NP is not addressed here.)
+
+**Verification.** `experiments/s22/r468.py` (`r468_results.txt`): the forward identity, with the ideal membership checked by
+removing monomials of the criterion and solving for the remainder in \(yzD\), holds for every satisfying assignment of three
+formulas (\(s=5,7,9\) blocks): 7/7, 6/6, 5/5; negative control (one factor perturbed): 0/7. The reverse direction (steps
+1 to 5) and R077 to R080 are proofs on paper only.
