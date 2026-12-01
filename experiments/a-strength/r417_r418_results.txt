@@ -1,0 +1,21 @@
+r417 p=11 lambda=3 (pi0 disjoint): partner class, pi1 sharing, rows -> count
+('1:SS/SS', 'pi1 disjoint', 0) 1680
+('1:SS/SS', 'pi1 disjoint', 1) 240
+('1:SS/SS', 'pi1 shares', 0) 2160
+('1:SS/SS', 'pi1 shares', 1) 480
+('1:SS/sc', 'pi1 disjoint', 0) 90
+('1:sc/SS', 'pi1 disjoint', 0) 30
+('2', 'pi1 disjoint', 0) 120
+('3', 'pi1 disjoint', 0) 120
+("3(P=P')", 'pi1 disjoint', 0) 1680
+("3(P=P')", 'pi1 disjoint', 1) 240
+('4', 'pi1 disjoint', 0) 240
+r418 p=11 lambda=3: (pi0 same type, pi1 same type), rows -> count
+(pi0 same type, pi1 same type), rows: ((False, False), 0) 21000
+(pi0 same type, pi1 same type), rows: ((False, False), 1) 4356
+(pi0 same type, pi1 same type), rows: ((False, False), 2) 120
+(pi0 same type, pi1 same type), rows: ((False, True), 0) 12960
+(pi0 same type, pi1 same type), rows: ((False, True), 1) 1560
+(pi0 same type, pi1 same type), rows: ((True, False), 0) 12960
+(pi0 same type, pi1 same type), rows: ((True, False), 1) 1560
+(pi0 same type, pi1 same type), rows: ((True, True), 0) 17520

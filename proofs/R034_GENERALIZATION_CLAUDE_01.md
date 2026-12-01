@@ -1941,3 +1941,24 @@ self-cancelling part of 1 cover no row, and that SS/SS covers at most one.
 
 **Manuscript.** Section 5 now contains Proposition (two binomials): part (1) is
 R058 with proof, part (2) is C2 for \(P=P'\). Rebuilt (6 pages), sent.
+
+## 54. Equal-type pairs cover nothing; class counts for a disjoint pair (round 400)
+
+**Lemma Z (proved).** In the setting of R057, if \(m_0,m_0'\) have the same type and
+\(m_1,m_2\) have the same type, no row is covered.
+*Proof.* Let \(f\) be the indicator of all \(yzw\)-classes. An edge \(\{[tm],[tm']\}\) of a pair of
+equal type \(A\) has both ends \(yzw\) (\(t\) in the group missing from \(A\)) or both ends
+non-\(yzw\) (\(t\) in a group of \(A\)), so \(f\) sums to 0 on every edge. Every grounded class
+\([tm']\) with \(t\in m\) has two variables in a group of \(A\), so \(f=0\) on grounded classes.
+Hence \(f\) vanishes on the span while \(f(r_a)=1\) for every row.
+
+Check (`r418.py`, \(p=11\), all R057 configurations): equal/equal types: 17 520
+configurations, 0 rows; one pair of equal type: at most 1 row; both of
+different types: at most 2 rows.
+
+**Class counts for a disjoint pair** (`r417.py`, \(p=11\), \(\pi_0\) disjoint; classes of
+section 53): SS/SS with \(\pi_1\) disjoint 1680 (0 rows) + 240 (1 row), with \(\pi_1\)
+sharing 2160 + 480 (1 row); SS/self-cancelling 120 (0 rows); class 2: 120 (0); class 3
+without \(P=P'\): 120 (0); \(P=P'\): 1680 + 240 (1 row); class 4: 240 (0); no
+self-cancelling/self-cancelling pairs. Remaining to prove for R057 in general: the
+cases with a disjoint pair of different types (Lemma Z covers equal types).

@@ -237,3 +237,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R058 (round 398): Lemma A, sections 48-51 -> R058 (R057 for both-sharing pairs, all primes).
 
 - Round 399: manuscript proposition (R058, C2(a)); R057 open part classified.
+
+- Round 400: Lemma Z (R057 partial).

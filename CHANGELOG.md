@@ -657,3 +657,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 399 — 2026-12-01
 
 - Manuscript: Proposition (two binomials) with R058 and C2 for P = P' (proofs). Classification of valid partners of a non-sharing pair (section 53).
+
+## Round 400 — 2026-12-01
+
+- R057: Lemma Z proved (if both pairs consist of equal-type monomials, no row is covered; parity functional on yzw-classes); class counts for a disjoint pair (r417.py, r418.py).
