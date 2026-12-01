@@ -473,3 +473,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 516: computation.
 
 - Round 517: analysis note ADDITIVITY_VALUE_CLAUDE.md.
+
+- Round 518: tooling (r518_ext_full.py), F033.

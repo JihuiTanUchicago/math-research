@@ -104,3 +104,5 @@ object; our hardness (R007/R083) and FPT (R008) results do not provide such an a
 
 ## F032 (round 514): FQI-based general additivity lemma. FO-SPLIT needs forced quadrics independent mod (K_i) on killers of dim 2s; impossible when binom(n-2s, 2) < 2s (e.g. all strength-2 cubics in 6 variables). The exclusions of R091 used mixed/second-order structure instead. Route limited to cubics with n large compared with s.
  Round 515: also fails in a planted sparse family (planted killer FQI, but only ~40 percent of other 4-dim killers in the span are FQI).
+
+## F033 (round 518): exact SAT computation of S22/full exterior strength is limited to about 8 variables (4 min per value); direct tests of restriction robustness on R082/R007 instances (dozens of variables) are infeasible. Only one-block models can be tested.

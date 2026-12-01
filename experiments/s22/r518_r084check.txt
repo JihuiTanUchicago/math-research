@@ -1,0 +1,7 @@
+n=6 trial 0: |Q|=8 S22=1 full=1 restriction formula min_a(a+S22|codim a)=1 -> OK (0s)
+n=6 trial 1: |Q|=5 S22=1 full=1 restriction formula min_a(a+S22|codim a)=1 -> OK (0s)
+n=6 trial 2: |Q|=7 S22=1 full=1 restriction formula min_a(a+S22|codim a)=1 -> OK (0s)
+n=7 trial 0: |Q|=13 S22=1 full=1 restriction formula min_a(a+S22|codim a)=1 -> OK (0s)
+n=7 trial 1: |Q|=15 S22=1 full=1 restriction formula min_a(a+S22|codim a)=1 -> OK (0s)
+n=7 trial 2: |Q|=20 S22=1 full=1 restriction formula min_a(a+S22|codim a)=1 -> OK (0s)
+n=8 trial 0: |Q|=27 S22=2 full=2 restriction formula min_a(a+S22|codim a)=2 -> OK (248s)

@@ -906,3 +906,19 @@ Additivity on direct sums does not amplify the t vs t+1 gap (ratio unchanged und
 restriction-robustness statement (R084/R085), not additivity, since the R007/R082 instances are not direct sums. Decision: stop the
 small-case additivity line (R088-R091 stand as evidence); next rounds work on G1 via R085 (robustness of the R082 instances under
 codimension-a restrictions), starting with small computational tests on actual gadgets.
+
+## Round 518: G1 (full strength): precise target, exact-solver infrastructure, feasibility
+
+**Target (from rounds 474-475).** Full-strength hardness of the R082 instances \(\Leftarrow\) relative robustness: for a NO instance and every
+\(X'\subseteq X\) of codimension \(a'\), \(\rho_{U|_{X'}}(Q_*|_{X'})\ge 2s+1-2(a'-\delta)\), \(\delta\) = number of generators of \(U\) killed by the restriction
+("each restricting form either kills a generator or lowers the relative rank by at most 2"). The exterior (characteristic 2) analogue for
+R007/R086 is the same statement with \(\Lambda^4\).
+
+**Infrastructure** (`r518_ext_full.py`): exact \(S_{2,2}\) and full exterior strength (\(\sum l_iC_i+\sum A_jB_j\)) of \(Q\in\Lambda^4\mathbb F_2^n\) by SAT, every model
+re-expanded. Calibration (`r518_calib.txt`): \(e_{0123}\): 1/1; \(e_{0123}+e_{4567}\): 2/2; \(e_{01}(e_{23}+e_{45})\): 1/1. Numerical check of R084 in the exterior
+setting (`r518_r084check.txt`): 6 random forms in 6-7 variables (all of strength 1) and one in 8 variables (\(S_{2,2}=\) full \(=2\), restriction formula 2): consistent.
+
+**Feasibility.** One exact value in 8 variables took about 4 minutes; the smallest R082/R007 instances have dozens of variables. A direct
+computational test of robustness on actual instances is therefore out of reach with this solver. Recorded as F033 (method limit).
+Next: attack relative robustness by hand on the thick-gadget design of round 476, isolating the single step (guard step 4 of R081) where
+restrictions can identify outputs with guards, and test that step alone on a one-block model small enough for the solver.

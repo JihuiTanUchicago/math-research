@@ -1,0 +1,4 @@
+e0123: S22 = 1 (expected 1), full = 1 (expected 1) (0.0s)
+e0123+e4567: S22 = 2 (expected 2), full = 2 (expected 2) (9.4s)
+e01^(e23+e45): S22 = 1 (expected 1), full = 1 (expected 1) (0.0s)
+w2^2 (e0123+e0145+e2345): S22 = 1 (expected None), full = 1 (expected None) (0.0s)
