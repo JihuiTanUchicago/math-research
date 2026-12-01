@@ -4713,3 +4713,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qj (round 452) R071 proved: (1,2) complete.
 
 ## 6qk (round 453) wrap-up: manuscript has R067-R071; OPEN_PROBLEMS status note.
+
+## 6ql (round 454) (1,3) p=7: <=1 row even lam2; families L={g^-d a, g^-2d a, g^-2d b}.

@@ -3125,3 +3125,20 @@ errors). `OPEN_PROBLEMS.md`, three-rows conjecture: a single-product status note
 monomial \(P'\); for the binomial \(P'=s(x+y)\) the normal forms with \(\sigma=\emptyset\), \(2\le|\sigma|\le p-2\), and \(|\sigma|=1\), \(|L|\le2\) give
 at most 1 row (non-harmonic) or 2 (harmonic). Open: \(|\sigma|=1\), \(|L|\ge3\) (R068 and R070 reduce it to coincidence types;
 the coupled chains remain), and the multi-product conjecture.
+
+## 108. The case |sigma| = 1, |L| = 3: data (round 454)
+
+`r453.py` (r447 with \(|L|=3\); exhaustive, all six group permutations, \(s\) at index 0, \(\varepsilon\in\{0,1\}\), \(p=7\)):
+
+| \(\lambda\) | configurations | max units | max unit rows | two-unit configurations |
+|---|---|---|---|---|
+| 3 | 776 160 | 2 | 1 | 3 528 |
+| 2 | 776 160 | 2 | **1** | 3 528 |
+
+So at \(|L|=3\) even the harmonic \(\lambda=2\) gives at most one row (at \(p=7\)). `r453b.py` (histogram of the two-unit
+configurations, permutation 0, \(\lambda=3\)): exactly two families, each with \(p^2(p-1)=294\) members, both with \(\varepsilon=0\):
+\[L=\{g^{-d}x,\ g^{-2d}x,\ g^{-2d}y\}\quad\text{and}\quad L=\{g^{-d}y,\ g^{-2d}y,\ g^{-2d}x\}.\]
+No \(\varepsilon=1\) family survives (consistent with R070: for \(|L|=3\), \(K_X\neq K_Y\) and the \(\triangle\)-part kills the
+translate solutions). The pattern continues: second units only from chain-completing configurations
+around \(g^{-d}a\). Two-unit count \(3528=6\cdot2\cdot(p-1)p^2\). Results in `r453_results.txt`, `r453b_results.txt`.
+No proof attempted.

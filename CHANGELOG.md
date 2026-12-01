@@ -895,3 +895,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 453 — 2026-12-01
 
 - Manuscript Section 5: R070 and Theorem thm:mixed2 (R071). OPEN_PROBLEMS.md: single-product status under the three-rows conjecture. Section 107. No registry change.
+
+## Round 454 — 2026-12-01
+
+- |sigma|=1, |L|=3 exhaustive at p=7: at most 1 unit row for lambda=2 and 3; two second-unit families (eps=0). Section 108; r453.py, r453b.py. No registry change.

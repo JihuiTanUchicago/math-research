@@ -1,0 +1,2 @@
+p 7 lambda 3 eps [0, 1] perms all exhaustive (|sig|,|L|)=(1,3): (#units,#unit rows)-> {(1, 0): 662256, (1, 1): 110376, (2, 0): 2520, (2, 1): 1008} worst ((2, 1), (0, 7, 14, 1, (12, 13, 15), 0)) time 238
+p 7 lambda 2 eps [0, 1] perms all exhaustive (|sig|,|L|)=(1,3): (#units,#unit rows)-> {(1, 0): 662256, (1, 1): 110376, (2, 0): 2520, (2, 1): 1008} worst ((2, 1), (0, 7, 14, 1, (12, 13, 17), 0)) time 234
