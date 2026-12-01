@@ -349,3 +349,32 @@ Transfer of papers/fpt_theorem.tex step by step (\(q\) odd, \(t\) the parameter)
 | graph lifts, extension equations | bidegree bookkeeping with \(o_k^2=0\) | bidegree \((\cdot,2)\) terms include \(o_k^2\) | needs re-derivation |
 
 **Decision.** Proceed with the gauge-normalization step over \(\mathbb F_q\) next round (the only conceptual obstacle); if it fails, record and switch.
+
+## Round 480: gauge obstacle recorded; characteristic two settled through the exterior result (R086)
+
+**FPT over \(\mathbb F_q\): the gauge step.** In papers/fpt_theorem.tex injectivity of \(J\) is used once: in the completeness proof the systems
+\(J_X(\ell^k)=b_k\) (one for each of up to \(n\) directions \(o_k\)) must have unique solutions, because the final check is nonlinear in the \(\ell^k\)
+jointly and enumerating a kernel for each \(k\) costs \(q^{n\dim\ker}\). Over \(\mathbb F_q\) the gauge \(E_j\mapsto E_j\circ(\mathrm{id}+\lambda y\otimes\ell_j)\) changes
+\(\sum M_{jk}F_jF_k\) by \(\lambda yJ(\ell)+\lambda^2y^2K_2+\lambda^3y^3K_3+\lambda^4y^4K_4\) with \(K_4=\sum M_{jk}c_jc_k\), \(K_3=2\sum M_{jk}c_ja_k\), \(K_2=\sum M_{jk}(a_ja_k+2c_jF_k)\)
+(\(a_j=\partial_{\ell_j}E_j\), \(c_j=E_j(\ell_j,\ell_j)\)). Minimality then only excludes kernel vectors of \(J\) satisfying the extra quadratic conditions, which does
+not give injectivity. Recorded as an open obstacle (F029); the FPT question for \(S_{2,2}\) over \(\mathbb F_q\) stays open.
+
+**Characteristic two (commutative) via the exterior algebra.** Over \(\mathbb F_2\), \(\Lambda(V)=\mathbb F_2[x]/(x_i^2)\) and the quotient map \(\theta:\mathbb F_2[x]\to\Lambda(V)\) is an
+algebra homomorphism sending quadrics to \(\Lambda^2\). Hence for a multilinear quartic \(f\), any decomposition \(f=\sum g_ih_i\) gives \(\theta f=\sum\theta g_i\,\theta h_i\):
+\[\sigma_{\rm ext}(\theta f)\le S_{2,2}^{\mathbb F_2[x]}(f).\]
+Conversely, if \(\theta f=\sum A_iB_i\) in \(\Lambda^4\) where each pair \(A_i,B_i\) (multilinear representatives) has **disjoint variable supports**, then the
+polynomial products are multilinear and equal the exterior products, so \(S_{2,2}(f)\le\) the number of such products.
+
+**Theorem R086.** Deciding \(S_{2,2}(f)\le t\) for multilinear quartics \(f\in\mathbb F_2[x]\) (commutative, characteristic 2) is NP-complete, assuming the
+exterior result R007 (with its anchor replaced by the disjoint-block anchor of R080, which satisfies R007's hypothesis "minimum nonzero
+rank of the anchor span \(>8s\)" with \(\ell>4s\)).
+*Proof.* Take the R007 instance \(\widehat Q\) built with the disjoint-block anchor, and let \(f\) be its multilinear representative. NO: \(\sigma_{\rm ext}(\widehat Q)\ge t+1\),
+so \(S_{2,2}(f)\ge t+1\). YES: R007's forward decomposition consists of (i) the relative products \(F_i=P_i+A_i+yu_i\), \(G_i=R_i+B_i+zv_i\), whose variable
+sets are disjoint (anchor block of \(P_i\), guards \(p,q,p',q'\), \(y\), \(c_i,d_i\) versus anchor block of \(R_i\), guards \(r,s,r',s'\), \(z\), \(a_i,b_i\)); (ii) products
+\(H_j(D_j+C_j)\) with \(H_j\) a basis element of \(U\), \(D_j\) a probe in fresh variables, and \(C_j\) the cofactor of \(H_j\) in an expression of the multilinear
+ideal element \(\sum F_iG_i-Q_*\); choosing \(H_j\) among monomial generators (and \(D\)-basis elements, cofactor \(yz\)) the cofactors can be taken
+as monomials disjoint from \(H_j\). All pairs have disjoint supports, so the decomposition is valid in \(\mathbb F_2[x]\) with \(t\) products. NP membership:
+the \(t\) pairs of quadrics are a certificate. \(\square\)
+
+With R083 this gives: \(S_{2,2}\) of quartics is NP-complete over **every finite field** (odd \(q\): R083; \(q=2\): R086, for the
+polynomial ring; extension to \(\mathbb F_{2^k}\) would need R007 over \(\mathbb F_{2^k}\)). Status depends on R007 (PENDING AUDIT; second AI audit found no gap).

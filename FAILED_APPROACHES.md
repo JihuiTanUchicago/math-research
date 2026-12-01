@@ -89,3 +89,8 @@ route. See proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md, round 472.
 Replacing guards/outputs by high-rank blocks makes each block-local step of R081 robust, but a linear form can touch all \(s\) blocks, and
 passing to per-block subspaces costs codimension up to \(s\) against a budget of 1. Needs a block-free formulation or additivity of
 \(S_{2,2}\) on disjoint sums. See proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md, round 476.
+
+## F029 (round 480): direct transfer of the R008 gauge normalization to S_{2,2} over F_q
+
+The gauge substitution produces \(y^2,y^3,y^4\) terms over \(\mathbb F_q\); minimality excludes only kernel vectors of \(J\) satisfying extra quadratic
+conditions, so injectivity of \(J\) (needed for unique extension equations) does not follow. FPT for \(S_{2,2}\) over \(\mathbb F_q\) remains open.

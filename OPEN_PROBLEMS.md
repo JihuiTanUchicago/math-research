@@ -191,3 +191,5 @@ Update (round 381): LB34 minus one is proved for all primes (R050). Open: LB34 m
 - Round 473: open: is full quartic strength (Schmidt rank, allowing linear*cubic products) NP-hard? R082/R083 cover only S_{2,2}.
 
 - Round 474 (full strength): equivalent to robustness S_{2,2}(f|V') >= t+1-a on NO instances (R084); open.
+
+- Round 480: FPT for S_{2,2} over F_q open (F029).

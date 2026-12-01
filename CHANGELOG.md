@@ -999,3 +999,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 479 — 2026-12-01
 
 - Direction: FPT algorithm for S_{2,2} over F_q (transfer of R008); transfer table written; obstacle: gauge normalization (y^2 terms). Options (a) higher degree and (b) summary paper set aside (reasons recorded).
+
+## Round 480 — 2026-12-01
+
+- New: R086 (PENDING AUDIT): S_{2,2} NP-complete over F_2[x] via the exterior result R007 (disjoint-block anchor). F029: R008 gauge step does not transfer directly to F_q; FPT for S_{2,2} open.

@@ -4765,3 +4765,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rj (round 478) step 4 verified numerically (null space), steps 3,5 re-read. Next: decide next direction (char 2? parameterized? explicit lower bounds?).
 
 ## 6rk (round 479) FPT for S22 over F_q: transfer table; obstacle gauge (y^2).
+
+## 6rl (round 480) R086 char-2 via exterior hom; F029 gauge obstacle.
