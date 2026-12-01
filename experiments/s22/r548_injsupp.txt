@@ -1,0 +1,1 @@
+mode inj_supp n=3: 200 supports, prk < cover in 0; [((1, True), 4), ((2, True), 103), ((3, True), 93)] (3s)

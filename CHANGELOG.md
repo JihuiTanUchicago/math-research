@@ -1292,3 +1292,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 547 (2026-12-01)
 - R097 (PENDING AUDIT): prk = slice covering number for d-tensors whose support has an injective antichain 3-coordinate projection (any field, any d >= 3); checks r547_proj.py, r547_d5.py; (A3) evidence r547_a3.py.
+
+## Round 548 (2026-12-01)
+- R097 audited step by step; sharpness: injectivity needed (11/120 SAT gaps without it), equivalent form "Z and pi(Z) antichains", F035 shows the 3-projection antichain is needed, three coordinates essential for d = 5; R097 alone reproves partition-rank hardness/inapproximability for {0,1} tensors. OPEN_PROBLEMS C543/C546 updated.

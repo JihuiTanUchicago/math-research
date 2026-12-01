@@ -302,3 +302,21 @@ Cover: slices {x_i = a}, a in P_i (r_1 + ... + r_4 slices), plus for each q in E
 
 Remarks. (1) For d = 4 this proves C543-type covering formulas for all three splits at once, on the class "some 3-projection is an injective antichain". Neither pair-injectivity nor lex conditions are needed. (2) The F035 tensor (support (a,b,n-1-a,n-1-b)) fails it: every 3-projection is injective but not an antichain. (3) The copy tensor C_k(T3) of an antichain-supported T3 satisfies it, recovering R094 for such T3 directly. (4) Positive answer to a case of Karam's Question 5.2 (arXiv:2311.03344) for partition rank in every order d.
 Checks: r547_proj.py: d = 4, n = 3: 150, n = 4: 50 supports; r547_d5.py: d = 5, n = 2: 60, n = 3: 8; prk = cover in all (exact F2 SAT). r547_a3.py (stronger hypothesis (A3)): 140 supports, no gap.
+
+## Round 548: R097 audit and sharpness
+
+Audit (each step re-derived):
+1. psi^(c): if c is not in Lead(V) (Lead = maximal nonzero positions), then e_c is not in V restricted to {c' >= c} (otherwise some v in V vanishes above c and is nonzero at c, so c = lead(v)); hence a functional on {c' >= c} orthogonal to that restriction with value 1 at c exists; extend by 0.
+2. psi = sum lambda_c psi^(c): psi(c0) = lambda_c0 + sum_{c < c0} lambda_c psi^(c)(c0), so lambda_c0 in {0,1} can be chosen with psi(c0) != 0 (works over F2).
+3. A term P(B) Q(B') with x_d in B, |B| >= 2 contracts to (P psi)(B minus x_d) Q(B'), both blocks nonempty: partition rank <= 1.
+4. Choose x_d outside the three projected coordinates (possible for d >= 4); the projection onto the remaining d-1 coordinates is injective on Z, so T'(t without t_d) = T(t) psi(t_d): no cancellation, supp T' = projection of {t: psi(t_d) != 0}, whose 3-projection is a subset of pi(Z): hypothesis inherited.
+5. Slices of supp T' lift to slices of Z covering {t: psi(t_d) != 0}, which contains all t with t_d not in P; {x_d = a}, a in P (|P| <= r_d) cover the rest.
+No gap found.
+
+Sharpness (r548_sharp.py, exact F2 SAT, d = 4, n = 3):
+- Injectivity cannot be dropped: with an antichain 3-projection but repeated triples, 11 of 120 supports have prk < cover; e.g. Z = {(0,0,1,0),(0,0,1,2),(1,2,0,0),(1,2,0,2)}: T = R(x1,x2,x3) (x) (w_0 + w_2), prk 1, cover 2.
+- Given an antichain 3-projection, injectivity is equivalent to Z itself being an antichain (two points with the same triple are comparable). So R097 reads: Z antichain and pi(Z) antichain.
+- The antichain 3-projection cannot be replaced by "Z antichain + injective 3-projection": the F035 tensor is in that class with prk 1 < cover n (random sampling of that class, 200 supports, found no gap, so the failure is structured).
+- For d = 5 a 4-coordinate injective antichain projection does not suffice: F035 (x) w_0 has prk 1, cover n. The number three is essential (base case Sawin-Tao).
+
+Consequence for hardness. For an antichain-supported 3-tensor T3 (e.g. the labelled gadget of R095), the copy C_k(T3) has support {(a,b,c,c,...,c)} whose (x1,x2,x3)-projection is injective and an antichain, so R097 gives prk(C_k(T3)) = sc = VC(G_phi) directly. This reproves the NP-hardness (R094 corollary) and the 1 + eps/(81B) inapproximability (R095) of partition rank for {0,1} d-tensors without the general R094 contraction lemma.
