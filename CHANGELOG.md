@@ -673,3 +673,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 403 — 2026-12-01
 
 - R057: in the remaining configurations every grounded class is isolated (r420.py, p = 11); isolation lemma would finish R057 for all primes (section 57).
+
+## Round 404 — 2026-12-01
+
+- Correction: section 57 claimed grounded classes are isolated; r421.py shows edges between grounded classes exist. Corrected statement: components of grounded classes contain no other class (section 58). No new result.

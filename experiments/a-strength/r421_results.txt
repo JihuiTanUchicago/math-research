@@ -1,0 +1,1 @@
+r421 p=11 lambda=3: occurrences of translates of a,b,c,d inside grounded classes of the remaining configurations: grounding 42240, genuine edge 10560 (all such edges join two grounded classes, by r420)

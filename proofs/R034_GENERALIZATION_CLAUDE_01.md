@@ -2008,8 +2008,10 @@ grounded is not covered (leaf analysis).
 
 **Data** (`r420.py`, \(p=11\), \(\lambda=3\), all 6 600 remaining configurations: a
 disjoint pair, both pairs of different types, \(P\neq P'\)): there are exactly four
-grounded classes and **each of them is an isolated vertex** of the union graph
-(its component contains nothing else).
+grounded classes and **their components contain no other class** (r420 counts
+the classes reachable from the grounded ones that are not grounded: 0 in every
+configuration). Correction (round 404, r421.py): grounded classes are not always
+isolated; 10 560 genuine edges occur at them, but each joins two grounded classes.
 
 **Consequence.** If this "isolation lemma" holds for all primes, the covered rows
 in these configurations are exactly the grounded classes that are rows. The
@@ -2018,9 +2020,23 @@ grounded \(yzw\)-classes of a disjoint pair of different types lie on one line
 rows; with R058, Lemma Z, Lemma E and C2 for \(P=P'\) this would prove R057 for all
 primes.
 
-**Isolation lemma, what remains.** For a grounded class \(G=[tm']\) (\(t\in m\), \((m,m')\) a
+**Isolation lemma (corrected statement: every edge at a grounded class ends at a
+grounded class), what remains.** For a grounded class \(G=[tm']\) (\(t\in m\), \((m,m')\) a
 pair) an edge at \(G\) needs one of its three pairs \((t,m'_1)\), \((t,m'_2)\), \(m'\) to be a
 translate of one of \(a,b,c,d\) with a non-grounding third variable. The pair \(m'\)
 with third variable \(t\) is the grounding itself; every other coincidence has to be
 excluded by the partner classes of section 53 (group-by-group comparison as in
 R058). Not yet written.
+
+## 58. Correction to section 57 (round 404)
+
+Section 57 said that each grounded class is an isolated vertex. That was a
+misreading of `r420.py`, which counts the non-grounded classes reachable from the
+grounded ones (0 everywhere); it does not exclude edges between grounded classes.
+`r421.py` (\(p=11\), \(\lambda=3\)) finds 10 560 genuine edges at grounded classes in the
+remaining configurations, all between two grounded classes. The consequence
+drawn in section 57 is unchanged, since it only needs that the components of the
+grounded classes contain no non-grounded class: then the covered rows are the
+grounded rows, at most 2. The lemma to prove is: **every edge at a grounded class
+ends at a grounded class** (in configurations with a disjoint pair of different
+types and \(P\ne P'\)). Not yet proved.
