@@ -1,0 +1,18 @@
+rep 16 [4, 49, 67, 256, 514, 3075] orient 0: full-rank 192, SO pass 0, already logged 0
+rep 20 [4, 49, 81, 128, 256, 3089] orient 0: full-rank 3136, SO pass 192, already logged 0
+rep 20 orient 0: logged 192/192 {'UNSAT': 192, 'UNK': 0, 'SAT': 0}
+rep 24 [4, 49, 64, 256, 640, 3072] orient 0: full-rank 6720, SO pass 1728, already logged 0
+rep 24 orient 0: logged 1045/1728 {'UNSAT': 1045, 'UNK': 0, 'SAT': 0}
+rep 28 [4, 49, 131, 256, 539, 3136] orient 0: full-rank 576, SO pass 0, already logged 0
+rep 12 [2, 4, 49, 256, 1096, 2056] orient 1: full-rank 1344, SO pass 576, already logged 0
+rep 12 orient 1: logged 576/576 {'UNSAT': 576, 'UNK': 0, 'SAT': 0}
+rep 14 [2, 4, 49, 256, 1033, 2121] orient 1: full-rank 1344, SO pass 192, already logged 0
+rep 14 orient 1: logged 192/192 {'UNSAT': 192, 'UNK': 0, 'SAT': 0}
+rep 25 [4, 8, 49, 256, 706, 3136] orient 1: full-rank 1344, SO pass 192, already logged 0
+rep 25 orient 1: logged 192/192 {'UNSAT': 192, 'UNK': 0, 'SAT': 0}
+rep 28 [4, 49, 131, 256, 539, 3136] orient 0: full-rank 576, SO pass 0, already logged 0
+rep 24 [4, 49, 64, 256, 640, 3072] orient 0: full-rank 6720, SO pass 1728, already logged 1168
+rep 24 orient 0: logged 1728/1728 {'UNSAT': 1728, 'UNK': 0, 'SAT': 0}
+rep 24 [4, 49, 64, 256, 640, 3072] orient 0: full-rank 6720, SO pass 1728, already logged 1167
+rep 24 orient 0: logged 1728/1728 {'UNSAT': 1728, 'UNK': 0, 'SAT': 0}
+rep 16 and rep 28: SO pass 0 (excluded by SO)

@@ -449,3 +449,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 504: computation.
 
 - Round 505: computation.
+
+- Round 506: 2+2 case (i) computation complete.

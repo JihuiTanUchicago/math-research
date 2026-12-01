@@ -737,3 +737,15 @@ So 2+2 case (i) is finished except B+B (2,2) (20 reps). Remaining after that: gr
 \(10^5\)): of the 20 remaining reps, 14 settled (split, SO-excluded, or all SO-passing \(\pi\) UNSAT); open: rep `[4,8,49,256,706,3136]` with 8 of 192 \(\pi\)
 over budget, rep `[2,4,49,256,1033,2121]` with 32 of 192 over budget, rep `[2,4,49,256,1096,2056]` (576 SO-passing \(\pi\)) still running, and the
 remaining reps of index class 0 mod 4 behind it. No SAT anywhere.
+
+## Round 506: 2+2 case (i) finished (B+B (2,2))
+
+Driver `r506_one.py` (one representative, per-\(\pi\) log, orientation 0 or swapped). The 7 open B+B (2,2) reps (`r506_BB22_reps.json` indices 12,
+14, 16, 20, 24, 25, 28; `r506_summary.txt`, logs `r506_rep*_o*.log*`): reps 16, 28 excluded by SO; rep 20 192/192 UNSAT; rep 24 1728/1728
+UNSAT; reps 12, 14, 25 in the swapped orientation 576/576, 192/192, 192/192 UNSAT (the budget-outs of round 505 disappear after the swap).
+All at \(10^5\) conflicts, no budget-outs.
+
+**Case (i) of 2+2 is complete [comp]:** for \((T_1,T_2)\in\{(A,A),(A,B),(B,B)\}\), no 3-pair decomposition of \(T_1\oplus T_2\) has six independent forms
+spanning a non-split killer with zero reductions (superspaces of split killers of dims (2,2), (2,3), (3,2)). Together with rounds 492-495
+(split killers), every rank-6 decomposition on a killer that contains a split killer of dim \(\ge4\) is excluded. Remaining for 2+2: (ii) graph
+shapes with nonzero reductions (\(c\ge3\), incl. diagonal graphs), (iii) forms of rank \(\le5\).

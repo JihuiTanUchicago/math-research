@@ -1130,3 +1130,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 505 — 2026-12-01
 
 - B+B (2,2): 14 of 20 remaining reps settled; 3 open (budget-outs / slow); no SAT.
+
+## Round 506 — 2026-12-01
+
+- 2+2 case (i) complete for A+A, A+B, B+B (all excluded). Remaining: graph shapes (ii), rank <= 5 (iii).

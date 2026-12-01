@@ -1,6 +1,6 @@
 """Round 504: shape (2,2) for a pair (T1, T2): orbit reps of superspaces of K1 + K2' under Stab_T1(K1) x Stab_T2(K2) (x swap if T1 = T2),
 then FO -> SO -> fixed-form SAT (1e6 budget) on non-split reps. Stabilizers from /tmp/stab{A,B}.pkl (full, by backtracking)."""
-import pickle, random, sys, time, json
+import pickle, random, sys, time, json, os
 from r488 import rref
 from r492_stab import act_form
 from r492_split6 import fo_solutions, Tb, reps
@@ -27,6 +27,7 @@ while left:
             K2_ = tuple(sorted(rref([f(v) for v in K])))
             if K2_ in left: left.discard(K2_); fr.append(K2_)
 print(f'superspaces {len(supers)}, orbit reps {len(R)}', flush=True)
+if os.environ.get('DUMP'): json.dump(R, open(os.environ['DUMP'], 'w')); sys.exit(0)
 S = Tb[a] | {m << 6 for m in Tb[b]}
 def is_split(K):
     low = [v for v in range(1, 64) if len(rref(K + [v])) == len(K)]

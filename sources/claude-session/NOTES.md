@@ -4817,3 +4817,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sj (round 504) finish B+B (2,2) (20 reps): rerun r504_pair22.py 357120 357120 needs /tmp/stab*.pkl (recompute via r504_stabA.py, r504_stabB.py, ~3-4 min each) and add skip of processed reps.
 
 ## 6sk (round 505) B+B (2,2) open reps: retry budget-outs in swapped orientation with 1e6, run the 576-pi rep in parts; then case (ii) graphs.
+
+## 6sl (round 506) case (i) done. Next: case (ii) graph shapes (SPLIT with nonzero reductions, c>=3); diagonal graphs for A+A (iso A->A: |Stab(A)| many) and B+B.
