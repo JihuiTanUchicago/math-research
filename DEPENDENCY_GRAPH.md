@@ -273,3 +273,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 416: data only.
 
 - Round 417: data only.
+
+- Round 418: partial reduction (|P'| = 2, two types).

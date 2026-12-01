@@ -729,3 +729,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 417 — 2026-12-01
 
 - Data on the signature structure of valid P for a sharing binomial P' (r430.py): no monomial disjoint from both; type constraints when P' has two types. No new result.
+
+## Round 418 — 2026-12-01
+
+- Partial reduction for a sharing binomial P' of two types: monomials sharing with one side have that side's type; monomials disjoint from both are translates of a or b (section 72).

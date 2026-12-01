@@ -2370,3 +2370,31 @@ Counts (\(|P|=3\)): two types: 6552 + 6552; same type: 6048 + 5184 on each side
 R061 (part (i)); a proof along the same lines (a quartic class with a
 single-variable group cancels only with itself) is the next step. No result is
 claimed in this round.
+
+## 72. Reduction for a sharing binomial P' of two types (round 418, partial)
+
+\(a=(s,x)\), \(b=(s,y)\), \(s\in S\), \(x\in X\), \(y\in Y\), \(S,X,Y\) the three groups. Every signature
+class contains \(s\). A quartic class with a group holding a single variable that is
+the same variable in both quartics can only be matched by the trivial translation.
+
+**(i) Monomials sharing only with \(a\) have type \(SX\) (proved).** Such \(m\) contains \(x\) (not
+\(s\in b\)): \(m=(x,z)\). If \(z\in Y\), its only signature class \(\{x,z,s,y\}\) has single variables
+\(s\) (group \(S\)) and \(x\) (group \(X\)); a class equal to it must have profile \(SXY^2\), hence
+be a \(b\)-class \(m'\cup\{s,y\}\) with \(m'\) of type \(XY\), and the single \(S\)-variable forces the
+trivial translation, so \(m'=m\): the class cannot cancel. Hence \(z\in S\). Symmetrically for
+\(b\).
+
+**(ii) Monomials disjoint from \(a\) and \(b\) (proved).** Type \(XY\): \([ma]=\{x',y',s,x\}\) has single
+\(S\)- and \(Y\)-variables, so it cancels only with an identical set, which no other
+signature class is. Type \(SX\), \(m=(s',x')\): \([mb]=\{s',x',s,y\}\) can only equal an
+\(a\)-class \(\{s'',y'',s,x\}\) through \(g^f\) with \(g^fs=s'\), which gives \(m=g^fa\) and partner \(g^{-f}b\).
+Symmetrically for type \(SY\). So a monomial disjoint from both is a translate \(g^fa\) or
+\(g^fb\), and its classes cancel against translates of the other monomial; e.g.
+\(P=g^fP'+g^{-f}P'\) is valid. Such whole translates are harmless:
+\(\operatorname{Tr}(t\,g^fP')=\operatorname{Tr}(g^{-f}t\,P')\) is already a generator of \(P'\).
+
+Open: show that the translates always come in whole copies \(g^fP'\) (so that they can
+be deleted), then run the group-by-group peeling with the remaining monomials,
+which by (i) are of types \(SX\) (sharing \(x\)), \(SY\) (sharing \(y\)), or share with both.
+(Data, section 71: no disjoint monomials for \(|P|\le3\), consistent with (ii), since a
+valid set of translates needs at least four monomials.)
