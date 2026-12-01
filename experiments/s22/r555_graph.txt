@@ -1,0 +1,40 @@
+m=2 |E|=3 antichain=True injective=True VC(H)=2 VC(G)=2 sr=2
+m=2 |E|=5 antichain=True injective=True VC(H)=3 VC(G)=3 sr=3
+m=4 |E|=16 antichain=True injective=True VC(H)=6 VC(G)=6
+m=4 |E|=11 antichain=True injective=True VC(H)=5 VC(G)=5
+m=2 |E|=6 antichain=True injective=True VC(H)=3 VC(G)=3 sr=3
+m=4 |E|=19 antichain=True injective=True VC(H)=6 VC(G)=6
+m=4 |E|=19 antichain=True injective=True VC(H)=6 VC(G)=6
+m=4 |E|=22 antichain=True injective=True VC(H)=7 VC(G)=7
+m=2 |E|=4 antichain=True injective=True VC(H)=2 VC(G)=2 sr=2
+m=4 |E|=22 antichain=True injective=True VC(H)=7 VC(G)=7
+m=4 |E|=17 antichain=True injective=True VC(H)=6 VC(G)=6
+m=4 |E|=15 antichain=True injective=True VC(H)=5 VC(G)=5
+m=4 |E|=17 antichain=True injective=True VC(H)=5 VC(G)=5
+m=4 |E|=10 antichain=True injective=True VC(H)=6 VC(G)=6
+m=4 |E|=21 antichain=True injective=True VC(H)=7 VC(G)=7
+m=4 |E|=18 antichain=True injective=True VC(H)=7 VC(G)=7
+m=2 |E|=7 antichain=True injective=True VC(H)=3 VC(G)=3
+m=2 |E|=4 antichain=True injective=True VC(H)=2 VC(G)=2 sr=2
+m=4 |E|=21 antichain=True injective=True VC(H)=7 VC(G)=7
+m=2 |E|=4 antichain=True injective=True VC(H)=3 VC(G)=3 sr=3
+m=3 |E|=11 antichain=True injective=True VC(H)=5 VC(G)=5
+m=4 |E|=13 antichain=True injective=True VC(H)=5 VC(G)=5
+m=4 |E|=15 antichain=True injective=True VC(H)=6 VC(G)=6
+m=4 |E|=10 antichain=True injective=True VC(H)=5 VC(G)=5
+m=3 |E|=11 antichain=True injective=True VC(H)=4 VC(G)=4
+m=2 |E|=2 antichain=True injective=True VC(H)=1 VC(G)=1 sr=1
+m=2 |E|=3 antichain=True injective=True VC(H)=2 VC(G)=2 sr=2
+m=3 |E|=6 antichain=True injective=True VC(H)=3 VC(G)=3 sr=3
+m=4 |E|=20 antichain=True injective=True VC(H)=6 VC(G)=6
+m=2 |E|=4 antichain=True injective=True VC(H)=2 VC(G)=2 sr=2
+m=3 |E|=15 antichain=True injective=True VC(H)=5 VC(G)=5
+m=4 |E|=18 antichain=True injective=True VC(H)=7 VC(G)=7
+m=3 |E|=8 antichain=True injective=True VC(H)=3 VC(G)=3
+m=2 |E|=1 antichain=True injective=True VC(H)=1 VC(G)=1 sr=1
+m=3 |E|=9 antichain=True injective=True VC(H)=4 VC(G)=4
+m=4 |E|=14 antichain=True injective=True VC(H)=5 VC(G)=5
+m=3 |E|=13 antichain=True injective=True VC(H)=5 VC(G)=5
+m=3 |E|=9 antichain=True injective=True VC(H)=4 VC(G)=4
+m=4 |E|=19 antichain=True injective=True VC(H)=7 VC(G)=7
+all checks ok: True

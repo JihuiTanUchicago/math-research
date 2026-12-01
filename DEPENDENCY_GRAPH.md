@@ -493,6 +493,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R097 <- Sawin-Tao (external); same contraction idea as R094. Implies R094 for antichain-supported T3; covers all splits in the class of injective-antichain 3-projections.
 - R098 <- R095 (gadget, gap), Sawin-Tao, torus degeneration lemma (new). Strengthens R092 (d = 3) to inapproximability.
 - R099 <- R098 degeneration method, R095, R094 copy support. Upgrades R092 (exact) to inapproximability for S_{d-1,1}.
+- R100 <- round 542 constant-sum labelling lemma, Sawin-Tao, external VC hardness (Chlebik-Chlebikova; UGC via arXiv:1612.00156); transfers through R094/R097/R098/R099. Supersedes R095 constant.
 
 - Round 525: analysis.
 

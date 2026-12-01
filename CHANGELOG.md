@@ -1313,3 +1313,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 554 (2026-12-01)
 - Factor-2 closing attempts recorded (adaptive group, torus degeneration of decompositions: obstruction via non-closed strength loci). 8 more F2 instances for Question 6.1 (n = 3, prk 3): str = prk. No new theorem.
+
+## Round 555 (2026-12-01)
+- R100 (PENDING AUDIT): inapproximability constants 100/99 (NP) and 4/3 - eps (UGC) for slice rank, partition rank, cubic strength, slice strength via 3-coloured graphs with private vertices; check r555_graph.py. Status file proofs/STATUS_CLAUDE_2026-12-01d.md.
