@@ -1237,3 +1237,7 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## Round 531 — 2026-12-01
 
 - Survey proofread (proofs/SURVEY_PROOFREAD_CLAUDE.md): one scope fix in the abstract (characteristic 2 conditional); no inconsistency with the registry. Next direction: search for pr(T) < tr(T) on 3x3x3 tensors over F2 (Comon-type question of F034).
+
+## Round 532 — 2026-12-01
+
+- pr = tr for all 2x2x3 tensors over F2 (4095) and on sampled 2x3x3 tensors; no counterexample (F034 question).

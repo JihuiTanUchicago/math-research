@@ -141,3 +141,12 @@ tensors over \(\mathbb F_2\) (round 527). A proof attempt via the cancellation i
 must vanish) gives only \(\mathrm{tr}\le6\,\mathrm{pr}\) directly; no exact argument found.
 
 Decision: stop the Chow-rank attempt (F034) and move to the consolidation manuscript as planned in STATUS_CLAUDE_2026-12-01c.md.
+
+## Round 532: no counterexample to pr = tr in small formats over F2
+
+`r532_prtr.py` (SAT for tensor rank; budgeted SAT for a Chow decomposition with \(\mathrm{tr}-1\) products; any SAT answer is re-expanded):
+- \(2\times2\times3\), **all 4095 nonzero tensors** (`r532_223.txt`): tr 1: 63, tr 2: 1050, tr 3: 2982; in every case no Chow decomposition with tr \(-1\)
+  products (UNSAT, no budget-outs). So \(\mathrm{pr}=\mathrm{tr}\) for all \(2\times2\times3\) tensors over \(\mathbb F_2\) (with round 527: all \(2\times2\times2\)).
+- \(2\times3\times3\), 25 random tensors (`r532_233b.txt`): tr 2 (1) and tr 3 (12) UNSAT for tr \(-1\); 12 of tr 4 over the \(10^5\) budget; 5 of these rerun with
+  \(3\cdot10^6\) conflicts: all UNSAT (`r532_233_hard.txt`). No counterexample.
+Evidence for the Comon-type statement (F034) in small formats; nothing proved.

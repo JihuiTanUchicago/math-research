@@ -501,3 +501,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 530: paper only.
 
 - Round 531: proofread.
+
+- Round 532: computation.

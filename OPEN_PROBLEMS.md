@@ -202,4 +202,4 @@ Update (round 381): LB34 minus one is proved for all primes (R050). Open: LB34 m
 
 - (round 524) k-slice strength S_{d-k,1^k} over any field for k+1 <= d <= 2k-1 (incl. d = k+1, products of d linear forms = Chow-rank type): complexity open; the hitting-set copy method needs d >= 2k.
 
-- (round 528) Is the product (Chow) rank of every 3-tensor, viewed as a set-multilinear cubic, equal to its tensor rank (over finite fields)? Would give NP-hardness of Chow rank of cubics (F034). Equality holds on all 2x2x2 tensors over F2.
+- (round 528) Is the product (Chow) rank of every 3-tensor, viewed as a set-multilinear cubic, equal to its tensor rank (over finite fields)? Would give NP-hardness of Chow rank of cubics (F034). Equality holds on all 2x2x2 and all 2x2x3 tensors over F2, and on sampled 2x3x3 tensors (rounds 527, 532).

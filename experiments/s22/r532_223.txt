@@ -1,0 +1,1 @@
+(2, 2, 3) all: 4095 tensors, (tr, result for tr-1 products): {(1, 'trivial'): 63, (2, 'UNSAT'): 1050, (3, 'UNSAT'): 2982} (462s)

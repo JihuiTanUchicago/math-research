@@ -1,0 +1,5 @@
+tr=4 instance |A|=10: 3 products: UNSAT (57s)
+tr=4 instance |A|=10: 3 products: UNSAT (80s)
+tr=4 instance |A|=11: 3 products: UNSAT (76s)
+tr=4 instance |A|=9: 3 products: UNSAT (167s)
+tr=4 instance |A|=9: 3 products: UNSAT (124s)
