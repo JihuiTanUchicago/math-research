@@ -4709,3 +4709,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qh (round 450) manuscript has R067-R069; (1,2) uniqueness needs S-group support lemma + type argument at p>=17.
 
 ## 6qi (round 451) R070 proved. Remaining for (1,2) uniqueness: assemble groups by type (p>=17 for generic) or a direct weight argument.
+
+## 6qj (round 452) R071 proved: (1,2) complete.

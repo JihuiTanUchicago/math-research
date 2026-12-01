@@ -341,3 +341,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 450: R068, R069 -> manuscript; no new edges.
 
 - R070 (round 451): R069 -> R070 (S-group support, any L).
+
+- R071 (round 452): R067, R068, R069, R070 -> R071 (mixed case |sigma|=1, |L|=2).

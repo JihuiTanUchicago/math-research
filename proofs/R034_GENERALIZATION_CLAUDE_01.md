@@ -3073,3 +3073,44 @@ throughout (sections 81, 82, 98).
 **Verification** (`r451.py`, `r451_results.txt`): exact kernel support of the \(S\)-group generators, random \(L_X,L_Y\)
 of size 0 to 3 (not both empty), all six permutations, all \(d\), 40 samples each: (a) (checked for \(k\ne d\))
 1 350 (\(p=7\)) and 2 256 (\(p=11\)) instances per \(\lambda\in\{2,3\}\), (b) 730 to 1 581 uncoupled instances per run; no violation.
+
+## 106. R071: the mixed case |sigma| = 1, |L| = 2 (round 452)
+
+**Theorem R071.** Let \(P'=s(x+y)\), \(P=\sigma(x+y)+sL+\varepsilon xy\) with \(\sigma=g^ds\), \(|L|=2\), \(p\ge7\), \(\lambda\notin\{0,1\}\). The \(yzw\)-span has
+the unit \(K_0\), and a second unit exactly in the four families of section 100:
+\(\varepsilon=0\), \(L=\{g^{-d}a,g^{-2d}a\}\) (\(a\in\{x,y\}\)), unit \((x-2e,y-c)\) resp. \((x-e,y-2c)\); \(\varepsilon=1\), \(L=\{g^dx,g^dy\}\), unit \(D_d\);
+\(\varepsilon=1\), \(L=\{g^{-d/2}x,g^{-d/2}y\}\), unit \(D_{d/2}\). Hence at most 1 row for non-harmonic \(\lambda\), at most 2 for harmonic \(\lambda\).
+
+*Proof.* Groups of \(t\) decouple (section 98). Notation \((u,v)=[s\,u\,v]\).
+
+\(\varepsilon=1\). In the \(X\)-group the \(X^2Y\) classes \([txy]\) are distinct, so \(\gamma_t=0\) for \(t\ne x\), and the group gives \(K_0\) and
+\(W=(x-e,y-c)+\sum_{l\in L_X}(l,y)+\sum_{m\in L_Y}(x,m)\); the \(Y\)-group gives the same. The \(S\)-group gives \(\sum_{t\in T}D_t\) for its
+solutions \(T\) (R069, R070). The non-\(D\) part of \(W\) has weight \(|L|=2\) and no \(D_t\) meets it (a \(D_t\), \(t\ne0\), moves both
+coordinates of \(K_0\)), so a unit has no \(W\) and is a single \(D_t\) with \(\delta_t\) a solution. As in R069: \(\delta_d\) needs every
+pair \(\{d-k,-k\}\) (\(k\in K_X\), resp. \(K_Y\)) to pass through 0 and the two \(\alpha\)'s to agree, so \(K_X=K_Y=\{d\}\); \(\delta_t\) (\(t\ne0,d\))
+needs \(\{t,d\}=\{t-k,-k\}\) for some \(k\) and all other pairs to vanish, so \(t=d/2\), \(K_X=K_Y=\{-d/2\}\) (or \(\{\pm d/2\}\), impossible
+for \(|L|=2\) with agreeing \(\alpha\)). The units \(D_j\) are never rows together with \(K_0\) (R069).
+
+\(\varepsilon=0\), \((|L_X|,|L_Y|)=(2,0)\) (and symmetrically \((0,2)\)). The \(Y\)-group (as in R067 with \(L_Y=\emptyset\)) gives \(K_0\),
+\(W=(x-e,y-c)+(l_1,y)+(l_2,y)\) and \(Z=(x,y-c)+(x-e,y)+(l_1,y+c)+(l_2,y+c)\). By R068 the remaining \(X\)-group vectors are
+\(Q=\sum_{t\in T'}(t-e,y-c)+\gamma_{x+e}(x-e,y)\), \(T'\subseteq T^*\). In a unit: \(Z\) is absent (its row \(y+c\) has two points and
+nothing else reaches that row); \(W\) is absent (its row-\(y\) part \((l_1,y)+(l_2,y)\) can lose at most the point \(x-e\) through
+\(Q\), and then \(x+e\in T'\) puts \((x,y-c)\) into row \(y-c\) together with \((x-e,y-c)\), which only \(t=x\) could cancel). So the
+unit is \(K_0\) or a \(Q\) with \(\gamma_{x+e}=0\), \(|T'|=1\): a single \(\gamma_t\) whose \(X^2S\) pairs \(\{t-e,x-e\}\), \(\{t,l\}\) cancel among
+themselves, which forces \(t=l_1=x-e\), \(l_2=x-2e\) (section 102).
+
+\(\varepsilon=0\), \((1,1)\): \(L_X=\{l\}\), \(L_Y=\{m\}\). The \(X\)-group is that of R067 (\(L_Y\) does not enter the equations), now with the
+extra outputs \((t,m)\); the \(Y\)-group is symmetric. Spans: \(K_0\), \(W=(x-e,y-c)+(x,m)+(l,y)\), plus \(V_X=(x,y-c)+(x+e,m)+(x-e,y)\) if
+\(l=x+e\), \(U_X=(x-2e,y-c)+(x-e,m)\) if \(l=x-2e\), the chain \(C_X=\sum_{t\ne x}[(t-e,y-c)+(t,m)]+(x-e,y)\) if \(l=x-e\), and the
+\(Y\)-analogues \(V_Y,U_Y,C_Y\). *Chains:* if \(l=x-e\), \(m\ne y-c\), then \(C_X\) has \(p-1\) points in row \(m\), all other generators
+at most 2 there, so \(C_X\) is not in a unit (\(p\ge5\)); if \(l=x-e\), \(m=y-c\), the chains telescope to \(C_X=C_Y=W\). *No chains:* the
+nine type combinations \(\{\text{generic},x+e,x-2e\}\times\{\text{generic},y+c,y-2c\}\) are finite symbolic configurations (points
+\(x+ke\), \(y+kc\), \(|k|\le2\), and a generic \(l,m\), distinct for \(p\ge7\)); `r452.py` enumerates all subsets: the only unit is \(K_0\).
+
+*Rows:* the \(\varepsilon=0\) second unit is \(K_0\) moved by \((-2d,-d)\) on \((X,Y)\) (or \((-d,-2d)\)): diagonal-preserving only for
+harmonic \(\lambda\) (section 98). \(\square\)
+
+**Verification.** `r452b.py`: the \((1,1)\), \(\varepsilon=0\) spans above (chains included) equal the computed spans in every
+configuration: \(p=7\) all permutations (\(\lambda=2,3\)): 63 504 each; \(p=11\) one permutation each (\(\lambda=3\): perm 0, \(\lambda=2\):
+perm 4): 121 000 each; no mismatch. `r452.py`: symbolic unit enumeration (output "ALL ONLY K0"). Consistent with the
+exhaustive data of sections 99, 100, 102 (\(p=7,11,13\)). Results in `r452_results.txt`.

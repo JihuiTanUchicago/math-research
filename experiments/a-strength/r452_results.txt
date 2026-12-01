@@ -1,0 +1,13 @@
+p 7 lam 2 (1,1) eps=0: hand span = computed span in 63504 cases; mismatches 0
+p 11 lam 3 (1,1) eps=0: hand span = computed span in 121000 cases; mismatches 0
+p 11 lam 2 (1,1) eps=0: hand span = computed span in 121000 cases; mismatches 0
+gen gen units: [(('x', 0), ('y', 0))]
+gen +c units: [(('x', 0), ('y', 0))]
+gen -2c units: [(('x', 0), ('y', 0))]
++e gen units: [(('x', 0), ('y', 0))]
++e +c units: [(('x', 0), ('y', 0))]
++e -2c units: [(('x', 0), ('y', 0))]
+-2e gen units: [(('x', 0), ('y', 0))]
+-2e +c units: [(('x', 0), ('y', 0))]
+-2e -2c units: [(('x', 0), ('y', 0))]
+ALL ONLY K0
