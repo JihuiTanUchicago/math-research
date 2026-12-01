@@ -819,3 +819,7 @@ At pure rank eight the existing LB47 equations imply all 5,985 pure quartet equa
 ### R034 direct decision: exact fixed-pure completion
 
 Both calibrated pure lists have cubic rank 259, leaving 35 kernel variables per row. Unrestricted mixed completion on the harmonic list recovers a verified rank-14 seven-product solution. The corresponding nonharmonic list has seven forced off-target terms, replayed independently from singleton triples. The varying-pure search now drops redundant double-row coefficients. Rank-eight 03 and rank-nine 00 timed out; 36 pending leaves cover ranks 8 through 14 with the recorded symmetry skips. The strength remains in {7,8}. [Derivation, scope and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/FIXED_PURE_COMPLETION.md).
+
+## Round 437 — 2026-12-01
+
+- Exhaustive family scan (r442.py): six-row pairs exist at p = 11 for lambda = 3 (verified by r438.py). Corrections to sections 84, 85, 89; F026 (hill-climbing maxima are not upper-bound evidence).

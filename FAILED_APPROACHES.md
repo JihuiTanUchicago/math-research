@@ -72,3 +72,8 @@ Two copies of the p = 13 six-row pair plus one two-row product cover all rows wi
 ## F025: row-maximizing pure parts as record constructions (round 433)
 
 The 4-product system covering all 11 rows at p = 11 (lambda = 3) yields 65 products with grouped corrections (record 56); exact SAT could not reduce the correction rank (UNKNOWN at ranks 11 and 15). Row coverage alone does not predict good decompositions; hub-and-spokes wins by shared invariant corrections.
+
+
+## F026: hill-climbing maxima as evidence for 3k - 1 (round 437)
+
+The hill-climbing searches of rounds 429 to 431 reported at most 5 rows for two products at p = 11, lambda = 3; an exhaustive scan of a five-parameter family (r442.py) finds six-row pairs at p = 11 (frequency about 2e-4), verified by r438.py. Hill-climbing maxima are not reliable upper-bound evidence for rare configurations; the 3k - 1 pattern of section 84 is withdrawn as evidence.

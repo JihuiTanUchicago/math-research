@@ -2738,3 +2738,25 @@ an R060 configuration: at most 2 rows alone), and the first has the kinds \(\alp
 section 63. Deriving the polynomial condition (\(\lambda^2\pm\lambda+1\equiv0\)) from this structure is the
 next step; the family has five parameters after translation, small enough for an
 exhaustive scan over primes. Not done this round.
+
+## 91. Six-row pairs exist at p = 11 too: correction to sections 84, 85, 89 (round 437)
+
+`r442.py` scans the family \(\{z_0w_f\mid y_gw_f+z_0w_h\}\), \(\{y_0w_0\mid y_0(w_c+w_d)\}\) (both products
+normalized by translation and row shift; the family is always valid). Exhaustive at
+\(p=7\) (max 5) and \(p=11\) (**max 6**, 10 of 54 450 parameter sets), and at \(p=13\) (6, 18 hits in
+177 825 samples). Two \(p=11\) instances confirmed by the independent `r438.py`:
+\(z_0w_8\mid y_5w_8+z_0w_2\) with \(y_0w_0\mid y_0w_1+y_0w_5\) (rows 0,1,4,5,7,10), and \(z_0w_6\mid y_1w_6+z_0w_7\)
+with \(y_0w_0\mid y_0w_1+y_0w_9\) (rows 0,1,2,3,8,9).
+
+**Corrections.** (1) Section 84's "best 5 for two products at \(p=11\)" was a search artifact
+(hill climbing missed configurations with frequency about \(2\cdot10^{-4}\)); the \(3k-1\)
+pattern for \(k=3,4\) at \(p=11\) is therefore also unreliable. (2) Section 89's claim that
+\(p=11\) is "not special" for \(\lambda=3\) is wrong. (3) The refined conjecture (section 84,
+restated in 85) has no support at small primes; sampled scans at \(p=17,19,23,29,31\)
+(20 000 to 100 000 samples each) found no six-row pair, but at the observed
+frequency a miss is plausible, so this is inconclusive.
+
+**Possible consequence for records.** Six rows from two products is density \(1/3\),
+the harmonic density. If such pairs exist for all large \(p\) and tile with few
+corrections, the leading constant for \(\lambda=3\) could drop from \(23/68\) to \(1/3\). Next:
+exhaustive scans at \(p=17,19\) (chunked), and, if pairs exist, a tiling.

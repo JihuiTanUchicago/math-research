@@ -1,0 +1,13 @@
+p 7 lambda 3 exhaustive 4410 of 4410 | rows histogram {1: 150, 2: 1416, 3: 2004, 4: 762, 5: 78} | six-row params (c,d,f,g,h,rows): []
+p 11 lambda 3 exhaustive 54450 of 54450 | rows histogram {1: 2510, 2: 26800, 3: 20480, 4: 4460, 5: 190, 6: 10} | six-row params (c,d,f,g,h,rows): [(1, 5, 8, 5, 2, [0, 1, 4, 5, 7, 10]), (1, 9, 6, 1, 7, [0, 1, 2, 3, 8, 9]), (2, 7, 1, 2, 3, [0, 2, 4, 5, 6, 7])]
+p 17 lambda 3 sampled 101555 of 554880 | rows histogram {1: 4095, 2: 65126, 3: 28621, 4: 3614, 5: 99} | six-row params (c,d,f,g,h,rows): []
+p 23 lambda 3 sampled 52227 of 2688378 | rows histogram {1: 1771, 2: 37778, 3: 11639, 4: 1015, 5: 24} | six-row params (c,d,f,g,h,rows): []
+p 29 lambda 3 sampled 29378 of 8901144 | rows histogram {1: 854, 2: 22844, 3: 5285, 4: 388, 5: 7} | six-row params (c,d,f,g,h,rows): []
+p 13 lambda 3 sampled 177825 of 133848 | rows histogram {1: 8164, 2: 98134, 3: 61055, 4: 9864, 5: 590, 6: 18} | six-row params (c,d,f,g,h,rows): [(5, 9, 4, 8, 7, [0, 3, 5, 6, 9, 11]), (6, 12, 7, 1, 9, [0, 2, 3, 4, 6, 12]), (2, 4, 11, 9, 3, [0, 1, 2, 4, 5, 10])]
+p 19 lambda 3 sampled 81228 of 994194 | rows histogram {1: 3182, 2: 54503, 3: 21036, 4: 2455, 5: 52} | six-row params (c,d,f,g,h,rows): []
+p 31 lambda 3 sampled 25875 of 12541050 | rows histogram {1: 717, 2: 20426, 3: 4446, 4: 281, 5: 5} | six-row params (c,d,f,g,h,rows): []
+r438 checks p=11:
+joint validity (Tr sum empty): True
+rows [0, 1, 4, 5, 7, 10]
+joint validity (Tr sum empty): True
+rows [0, 1, 2, 3, 8, 9]
