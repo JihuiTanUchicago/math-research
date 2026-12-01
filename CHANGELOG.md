@@ -781,3 +781,7 @@ The full coordinate group has order 336 at lambda three, giving 804,460 formal p
 ## Round 429 — 2026-12-01
 
 - k = 2 search (r436.py, calibrated on R040): lambda = 3 best 5 rows (the five-row gadget), lambda = 2 best 6 (= 3k); no counterexample to the three-rows conjecture.
+
+## Round 430 — 2026-12-01
+
+- Searches with k = 2 (binomial P' allowed, |P| <= 6) and k = 3 at lambda = 3: best 5 and 8 rows (r437.py) = 3k - 1, matching hub-and-spokes; refined conjecture recorded in OPEN_PROBLEMS.

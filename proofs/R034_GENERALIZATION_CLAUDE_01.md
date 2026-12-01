@@ -2633,3 +2633,23 @@ found. For \(\lambda=3\) the search never exceeded the five-row gadget, which su
 5 is the maximum for two products at \(\lambda=3\), i.e. that R051's density \(2/5\) (before
 corrections) is locally optimal for pairs; the tilings of R044 (\(23/68<2/5\)) get their
 gain from hubs shared by many spokes, not from better pairs.
+
+## 84. Two and three products at lambda = 3: the pattern 3k - 1 (round 430)
+
+`r437.py` (k products, \(|P'_i|\le K_1\), \(|P_i|\le K\), moves on both sides, joint validity; R040
+calibration passes), \(p=11\), \(\lambda=3\), 540 s each:
+
+| \(k\) | \(K_1\), \(K\) | best rows | hub-and-spokes (R041) |
+|---|---|---|---|
+| 2 | 2, 6 | 5 | 5 (hub + 1 spoke) |
+| 3 | 1, 4 | 8 | 8 (hub + 2 spokes) |
+
+Allowing binomial \(P'_i\) and up to 6 monomials did not beat 5 for two products. With
+\(k=1\): 2 (R063). So at \(\lambda=3\) the best found is exactly \(3k-1\) for \(k=1,2,3\), which is
+what hub-and-spokes achieves (\(1+m\) products, \(2+3m\) rows).
+
+**Conjecture (non-harmonic three-rows, refined).** For non-harmonic \(\lambda\), \(k\) orbit
+products of the \(x\)-fixing shift cover at most \(3k-1\) rows. (For \(k=1\) with a monomial
+\(P'\) this is R063.) If true, a single hub-and-spoke system is optimal among single
+systems, and the leading constant of any construction of this type is at least
+\(1/3\); the tilings' \(23/68\) would then be within \(3\%\) of the floor.

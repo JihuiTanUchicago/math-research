@@ -4665,3 +4665,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pl (round 428) finite support if some c uncoupled. Pivot: test k=2 (sum of spans) for 7 rows.
 
 ## 6pm (round 429) r436 k=2: l3 max 5 (=R040), l2 max 6. Cross-product cancellation gives +1 over 2+2.
+
+## 6pn (round 430) r437: k=2 lambda3 still 5 with binomial P'; k=3 lambda3 8. Pattern 3k-1 = hub-and-spokes. Refined conjecture.
