@@ -693,3 +693,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 408 — 2026-12-01
 
 - R060: monomial P' and P of the same type (any number of monomials): at most 2 rows, via the polynomial algebra F_2[x]/(x^p-1) on each line (r424.py).
+
+## Round 409 — 2026-12-01
+
+- R061: monomial P' with arbitrary P: reduction to monomials sharing a variable with m0; at most 2 rows when both other types occur, and when P has one type different from m0.

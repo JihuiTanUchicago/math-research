@@ -2160,3 +2160,44 @@ unit).
 So for a monomial \(P'\), extra monomials of the same type never help; the
 general case (several types in \(P\)) mixes three such systems through the grounds
 on \(\ell(m_0)\) and is open.
+
+## 63. Monomial P', arbitrary P: reduction and first cases (round 409, R061)
+
+\(P'=m_0=(u_0,v_0)\) of type \(UV\), \(W\) the third group, \(P\) arbitrary with
+\(\operatorname{Tr}(Pm_0)=0\).
+
+**Reduction lemma (proved).** (i) A monomial \(m\) of \(P\) of type \(\ne UV\) sharing no
+variable with \(m_0\) is impossible: \([mm_0]\) has a group with a single variable, so it
+equals \([m'm_0]\) only for \(m'=m\), and the classes cannot cancel. (ii) Non-sharing
+monomials of type \(UV\) come in pairs \(g^{\pm f}m_0\) (a nontrivial equality
+\([mm_0]=[m'm_0]\) forces \(m=g^fm_0\), \(m'=g^{-f}m_0\)). (iii) A translate \(g^fm_0\) contributes only
+grounded classes (\([t\,g^fm_0]=[g^{-f}t\,m_0]\)), so it can be deleted. Hence WLOG every
+monomial of \(P\) shares a variable with \(m_0\): \(P=A+B+\Gamma+\Delta\) with kinds \(\alpha=(u_0,v)\),
+\(\beta=(u,v_0)\), \(\gamma=(u_0,w)\), \(\delta=(v_0,w)\) as in R056, now of any size. Write \(\Gamma_W\), \(\Delta_W\) for
+the sets of \(W\)-indices occurring.
+
+**Group \(W\) (proved).** For \(t\in W\) the non-\(yzw\) classes are \(\{u_0,t,w\}\) (\(w\in\Gamma_W\)) and
+\(\{v_0,t,w\}\) (\(w\in\Delta_W\)); \(\{u_0,w_1,w_2\}\) occurs in \(E_{w_2}\) iff \(w_1\in\Gamma_W\) and in \(E_{w_1}\) iff
+\(w_2\in\Gamma_W\), and nowhere else (a single \(U\)-variable forces a trivial translation; no
+grounds have profile \(W^2U\)). A combination \(\sum_{t\in T}E_t\), \(T\subseteq W\), kills these classes
+iff \(T(w_2)\Gamma_W(w_1)=T(w_1)\Gamma_W(w_2)\) for all \(w_1\ne w_2\), i.e. \(T\in\{\emptyset,\Gamma_W\}\) when \(\Gamma_W\ne\emptyset\);
+likewise \(T\in\{\emptyset,\Delta_W\}\) when \(\Delta_W\neq\emptyset\).
+
+**Groups \(U\), \(V\) (proved).** If \(\Gamma\ne\emptyset\), every \(E_t\) with \(t\in U\setminus\{u_0\}\) contains the
+private classes \(\{t,u_0,w\}\) (\(w\in\Gamma_W\), pairwise distinct) and is dropped, and \(E_{u_0}\) is
+grounded: the \(U\)-group contributes nothing. Symmetrically \(\Delta\neq\emptyset\) kills the
+\(V\)-group.
+
+**Theorem (R061).** (a) If \(\Gamma\neq\emptyset\) and \(\Delta\ne\emptyset\), at most 2 rows are covered.
+(b) If \(P\) consists of monomials of one type \(\neq UV\) (necessarily all \(\gamma\) or all \(\delta\)),
+at most 2 rows, and only 1 when \(|P|\ge2\).
+*Proof.* (a) Only the \(W\)-group survives, with \(T\in\{\emptyset,\Gamma_W\}\cap\{\emptyset,\Delta_W\}\): the
+\(yzw\)-span is spanned by one vector plus the grounded line \(\ell(m_0)\), so at most one
+row besides \(d(m_0)\). (b) \(P=u_0\wedge\sum_{w\in S}w\) (all \(\gamma\)): only \(t\in V\) gives \(yzw\)-classes,
+\(E_t=\sum_{w\in S}[tu_0w]\), one point on each line \(\ell(u_0w)\) (distinct lines), and the
+grounded point of each such line is \([v_0u_0w]\), i.e. \(t=v_0\). A row on \(\ell(u_0w_1)\) needs
+\(T\) with \(T\in\{\emptyset,\{v_0\}\}\) on every other line and \(T\in\{\{d\},\{d,v_0\}\}\), \(d\ne v_0\), on
+\(\ell(u_0w_1)\): impossible if \(|S|\ge2\); if \(|S|=1\) every point of the line is covered.
+
+Open: \(\Gamma\neq\emptyset=\Delta\) (and symmetric) with \(A\cup B\ne\emptyset\), and \(\Gamma=\Delta=\emptyset\) (R060 when only
+type \(UV\)); there the \(V\)-group (resp. \(U\)-group) mixes \(V^2U\) classes with grounds.

@@ -4623,3 +4623,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6oq (round 407) r423 audit ok (A: units only g1,g2; B: span <K,Q>). Manuscript Thm 8 = R059, sent.
 
 ## 6or (round 408) R060: P'=m0, P all of type(m0): only t in W gens carry yzw; per line shifts of sigma_L; unit vector forces single line. r424 confirms. General mixed-type P open.
+
+## 6os (round 409) R061: trace forces non-sharing m to be g^{+-f} m0 (droppable); W-group T in {0, Gamma_W}; Gamma kills U-group, Delta kills V-group; cases both nonempty and single other type done (<=2). Open: Gamma!=0=Delta with A u B, and Gamma=Delta=0 mixed A,B.
