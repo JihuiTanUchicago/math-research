@@ -1198,3 +1198,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 522 — 2026-12-01
 
 - Short note papers/slice_strength_all_fields.tex (R092).
+
+## Round 523 — 2026-12-01
+
+- R093: k-slice strength NP-hard over every field for d >= 2k+1 (copy construction); checks pass.

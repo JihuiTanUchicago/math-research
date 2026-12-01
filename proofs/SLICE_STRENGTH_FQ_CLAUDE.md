@@ -59,3 +59,28 @@ negative control \(f=(x_0+x_1)(x_2+x_3)(x_4+x_5)\): support not an antichain, \(
 
 **Scope of the substitution idea.** It needs the decomposition factors of degree 1 (a linear substitution kills them). For \(S_{2,2}\) or full strength the
 quotient by quadrics is not a polynomial ring and the argument does not apply as is; R082/R087 use a different (forcing) method there.
+
+## Generalization: k-slice strength (round 523, R093)
+
+For \(1\le k\le d-1\) let \(S_{d-k,1^k}(f)\) be the least \(s\) with \(f=\sum_{i\le s}\lambda_{i,1}\cdots\lambda_{i,k}g_i\) (\(\lambda\) linear, \(\deg g_i=d-k\)). Trivially
+\(S_{d-1,1}\le S_{d-k,1^k}\) (absorb \(\lambda_{i,2}\cdots\lambda_{i,k}\) into \(g_i\)). For a family of index sets, let \(\mathrm{hs}_k\) be the least number of \(k\)-subsets of indices such that
+every member contains one of them; then \(S_{d-k,1^k}(f)\le\mathrm{hs}_k(\mathrm{supp} f)\) for \(\{0,1\}\) coefficients (group the monomials).
+
+**Construction.** Hitting set with sets \(S_1,\dots,S_m\subseteq[n]\) of size \(r\ge2\), listed lexicographically; \(Q=kn+m\); copies \(c_t(j)=tn+j\) (\(t<k\));
+\(M_i=\{c_t(j):t<k,\,j\in S_i\}\cup\{Q+1-i\}\), \(f=\sum_iX^{M_i}\), degree \(d=kr+1\).
+
+**Antichain.** If \(M_i\le M_j\) componentwise: the last coordinate gives \(j\le i\); the others, sorted, are \(c_0(S)\) then \(c_1(S)\), ..., so \(S_i\le S_j\) componentwise,
+hence lexicographically, i.e. \(i\le j\). So \(i=j\).
+
+**Values.** (1) \(\mathrm{hs}(\mathrm{supp}f)=\mathrm{hs}(S_1..S_m)\): a copy \(c_t(j)\) maps to \(j\), and \(Q+1-i\) can be replaced by an element of \(S_i\). (2)
+\(\mathrm{hs}_k(\mathrm{supp}f)\le\mathrm{hs}(S_1..S_m)\): for a hitting set \(C\) use the \(k\)-sets \(\{c_0(c),\dots,c_{k-1}(c)\}\), \(c\in C\). Hence, by the substitution lemma,
+\[\mathrm{hs}\le S_{d-1,1}(f)\le S_{d-k,1^k}(f)\le\mathrm{hs}_k\le\mathrm{hs},\]
+all equal to the original hitting-set value.
+
+**Theorem (R093).** For every field, every \(k\ge1\) and every \(d\ge2k+1\), computing \(S_{d-k,1^k}\) of multilinear \(\{0,1\}\)-coefficient polynomials is
+NP-hard (NP-complete over finite fields). For \(d=2k+1\) use \(r=2\) (vertex cover); for larger \(d\) multiply each \(M_i\) by fresh variables of its own,
+placed in disjoint blocks above all other indices with block of \(i\) below block of \(j\) for \(i>j\) (this replaces the role of \(Q+1-i\)); antichain and the
+values are preserved as above. (For \(k=1\) this is R092's slice strength; for \(k=2\), \(d=4\) R092 already has the twin construction.)
+
+**Checks** (`experiments/s22/r523_kslice.py`, `r523_kslice.txt`): antichain property on 300 random instances (\(k\le3\), \(r\le3\)); exact \(S_{3,1,1}\) over \(\mathbb F_2\)
+(\(k=2\), \(d=5\)) equals the vertex cover number on 3 small graphs (values 1, 2, 1).

@@ -4851,3 +4851,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ta (round 521) R092 audited. Next options: (a) write a short note on R092 (LaTeX); (b) explore partition-rank-type invariants over F_q (Bläser et al. slice rank for tensors in char p?).
 
 ## 6tb (round 522) R092 note written. Next: choose a direction (candidates in STATUS); maybe partition rank / strength-type invariants with linear factors over F_q (S_{d-k,1,...,1}) generalizing R092, or return to G1 with a new idea.
+
+## 6tc (round 523) R093. Next: d = 2k case (k >= 3)? and padding details self-audit; then decide next direction (maybe partition-rank-type with two nonlinear factors: no substitution).
