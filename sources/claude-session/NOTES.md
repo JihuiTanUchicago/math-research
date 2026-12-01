@@ -4687,3 +4687,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pw (round 439) p19 99% no 6. Six-row pairs = small-prime coincidences (11 = l^2+2, 13 = l^2+l+1). Density 1/3 for lambda3 unsupported.
 
 ## 6px (round 440) manuscript sec 6 corrected. Recommended stopping heartbeat to user.
+
+## 6py (round 441) r443 mixed normal form: dim yzw span 2-4, <=2 yzw units (any classes). Proof pending.

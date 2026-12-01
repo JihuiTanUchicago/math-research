@@ -835,3 +835,7 @@ Both calibrated pure lists have cubic rank 259, leaving 35 kernel variables per 
 ## Round 440 — 2026-12-01
 
 - Manuscript Section 6 corrected (six-row pairs at small primes; hill-climbing maxima unreliable).
+
+## Round 441 — 2026-12-01
+
+- Mixed normal form data (r443.py): yzw span of dimension <= 4 with at most 2 unit vectors. No new result.

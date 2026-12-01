@@ -2793,3 +2793,14 @@ The "Several products" paragraph of Section 6 now states the corrected picture:
 at most \(3k\) rows in every search; the \(3k-1\) pattern from hill climbing is not an
 upper bound (six-row pairs at \(p=7,11,13\)); none in the five-parameter family at \(p=17\)
 and in 99 % of \(p=19\); small-prime coincidences. 7 pages, checked, sent.
+
+## 95. Mixed normal form: the whole yzw-span is tiny (round 441, data)
+
+`r443.py`: for random mixed normal forms (\(1\le|\sigma|\le3\), \(1\le|L|\le4\), \(\varepsilon\in\{0,1\}\)) compute the
+\(yzw\)-part of the full span (all groups; combinations with vanishing non-\(yzw\) part) and
+count the \(yzw\) classes whose unit vector lies in it (rows or not). \(p=11\), \(\lambda=3\) (400
+samples) and \(p=13\), \(\lambda=2\) (300): dimension 2 to 4, and **at most 2 unit vectors** in
+every sample (mostly 1, namely \(K_0\)). So the target statement is stronger than the
+row bound: the span contains at most two \(yzw\) unit vectors. A proof along the lines
+of R065 (support shifts) and section 82 (finite support) would bound the dimension
+by a small constant and then identify the unit vectors; not done.
