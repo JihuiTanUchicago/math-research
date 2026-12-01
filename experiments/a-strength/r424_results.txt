@@ -1,0 +1,3 @@
+r424 p=11, P' = m0, P = k monomials of the type of m0 sharing a variable with m0, exhaustive:
+lambda 3: k=1 {2: 120}; k=2 {1: 1140}; k=3 {1: 6840}; k=4 {1: 29070}
+lambda 2: k=3 {1: 6840}

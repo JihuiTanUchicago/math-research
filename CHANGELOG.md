@@ -689,3 +689,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 407 — 2026-12-01
 
 - R059 audit: family (A)/(B) spans checked by r423.py at p = 11, 13 (no failure). Manuscript: Theorem 8 (R059) with condensed proof.
+
+## Round 408 — 2026-12-01
+
+- R060: monomial P' and P of the same type (any number of monomials): at most 2 rows, via the polynomial algebra F_2[x]/(x^p-1) on each line (r424.py).

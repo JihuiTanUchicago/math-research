@@ -4621,3 +4621,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6op (round 406) R059 DONE: classes 2,3,4 impossible for diff-type disjoint pair (profiles); family A: span <g1,g2,h,h'>, units only g1,g2 on l(alpha beta); family B: span <K,Q> on l(d). R057 all primes.
 
 ## 6oq (round 407) r423 audit ok (A: units only g1,g2; B: span <K,Q>). Manuscript Thm 8 = R059, sent.
+
+## 6or (round 408) R060: P'=m0, P all of type(m0): only t in W gens carry yzw; per line shifts of sigma_L; unit vector forces single line. r424 confirms. General mixed-type P open.

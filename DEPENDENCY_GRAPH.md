@@ -253,3 +253,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R059 (round 406): R058, Lemmas E, Z, C2(a), families (A), (B) -> R059 (R057 for all primes).
 
 - Round 407: R059 audit, manuscript Theorem 8.
+
+- R060 (round 408): section 26 lines, R054 setting -> R060 (monomial P', P of the same type, any size).

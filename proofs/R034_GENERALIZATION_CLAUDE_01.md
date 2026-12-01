@@ -2129,3 +2129,34 @@ its only \(yzw\) unit vectors are \(g_1,g_2\) (279/279 at \(p=11\), \(\lambda=3\
 
 Manuscript: the proposition of round 399 is replaced by Theorem 8 (R059) with a
 condensed proof of all cases; Section 6 cites it. 6 pages, checked, sent.
+
+## 62. Monomial P' and P of the type of P': at most two rows, any size (round 408, R060)
+
+**Theorem (R060).** Let \(P'=m_0\) be a cross monomial of type \(UV\) and \(P\) any sum of
+cross monomials of type \(UV\) with \(\operatorname{Tr}(Pm_0)=0\). Then at most 2 rows are
+covered: \(d(m_0)\) and, only if all monomials of \(P\) not on \(\ell(m_0)\) lie on a single
+line \(L^*\), the point \(d(L^*)\). (Any \(\lambda\notin\{0,1\}\), any odd prime \(p\).)
+
+*Proof.* Let \(W\) be the third group. For \(t\in U\) or \(t\in V\) every class \([tm]\)
+(\(m\in P\) or \(m=m_0\)) has a repeated group, so these generators have no \(yzw\)-part; the
+non-\(yzw\) classes of profiles \(U^2V\), \(V^2U\) occur only for \(t\in U\cup V\) and in grounds,
+and never for \(t\in W\). Hence in a representation of a row the generators with
+\(t\in W\) must have zero non-\(yzw\) part on their own, which they do (for \(t\in W\) all
+\([tm]\) are \(yzw\)), and the row equals \(\sum_{t\in T}E_t\) plus grounded points of
+\(\ell(m_0)\), \(T\subseteq W\). Group the monomials of \(P\) by their (parallel) lines; on a line
+\(L\) parametrize the points so that \(E_t\) restricted to \(L\) is the shift by \(t\) of
+\(\sigma_L=\sum_{m\in P,\ \ell(m)=L}x^{\delta_m}\in\mathbb F_2[x]/(x^p-1)\) (distinct monomials give distinct
+exponents, so \(\sigma_L\ne0\)). The row condition reads \(\mathbf1_T\sigma_L=0\) for every
+\(L\neq\ell(m_0)\) except the line \(L^*\) of the row, and \(\mathbf1_T\sigma_{L^*}=x^k\). The last
+equation makes \(\sigma_{L^*}\) a unit and \(\mathbf1_T=x^k\sigma_{L^*}^{-1}\); then \(\sigma_L\sigma_{L^*}^{-1}=0\)
+forces \(\sigma_L=0\), a contradiction, unless \(L^*\) is the only line besides \(\ell(m_0)\). A
+line meets the diagonal once.
+
+Check (`r424.py`, \(p=11\), all \(P\) of 1 to 4 monomials of the type of \(m_0\) sharing a
+variable with \(m_0\)): \(|P|=1\): 2 rows; \(|P|=2,3,4\): always 1 row (two monomials
+sharing \(u_0\) or \(v_0\) lie on different lines, or on one line with \(\sigma=1+x^c\), not a
+unit).
+
+So for a monomial \(P'\), extra monomials of the same type never help; the
+general case (several types in \(P\)) mixes three such systems through the grounds
+on \(\ell(m_0)\) and is open.
