@@ -286,30 +286,41 @@ give $3e=0$. So three rows need $v_1=g^ev_0$, $[w_\gamma\beta]\in D$ and $[(g^ev
 the conditions of the pair $\gamma+\beta$ above, hence a harmonic $\lambda$. The case $(0,1)$ is
 symmetric.
 \end{proof}
-\begin{proposition}\label{prop:two}
-Let $P'=a+b$, $P=c+d$ be cross monomials with $\Tr(PP')=0$.
-\begin{enumerate}
-\item If $a,b$ share a variable and $c,d$ share a variable, at most $2$ rows are covered.
-\item If $P=P'$ and $a,b$ are disjoint, at most $1$ row is covered.
-\end{enumerate}
-\end{proposition}
+\begin{theorem}\label{thm:two}
+Let $P'=a+b$ and $P=c+d$ be sums of two cross monomials with $\Tr(PP')=0$. Then the
+product covers at most $2$ rows, for every $\lambda\notin\{0,1\}$ and every prime $p\ge5$.
+\end{theorem}
 \begin{proof}
-The graph criterion holds with two edge families $\{[ta],[tb]\}$, $\{[tc],[td]\}$; a class is
-grounded when one of the two terms vanishes. (1) For $a=(s,x)$, $b=(s,y)$ the generators
-with $t\in a\cup b$ give only $K_0=[sxy]$ (for $t=x$ and $t=y$ the same class); likewise
-$K_1=[s'x'y']$. $K_0$ contains a translate of $a$ or $b$ only as itself, so it has no edge
-of its own pair. A pair of $K_0$ equal to $g^e(s',z')$ yields an edge only if it is $\{s,x\}$
-or $\{s,y\}$ with $g^es'=s$: in every other case the condition
-$\{[ca]\}\triangle\{[cb]\}=\{[da]\}\triangle\{[db]\}$ fails, because comparing quartic classes
-group by group a group with a single variable forces the translation to be trivial,
-which then gives $c=d$ or $x=y$. So, if $g^ec=a$, the only edge at $K_0$ leads to
-$v=\{y,s,g^ey'\}$; the pairs of $v$ are $b$, $g^ed$ and $\{y,g^ey'\}$, the last containing no
-variable of the group of $s$, so $v$ is joined only to $K_0$ and to $g^eK_1$. The covered rows
-lie in $\{K_0\}\cup\{K_1\}$ or in $\{K_0,v,K_1\}$, where $K_0,v\in\ell(b)$: at most two.
-(2) Only one pair occurs. If $a,b$ have the same type, $yzw$-classes are joined only to
-$yzw$-classes and every grounded class has a repeated group. Otherwise, as in
-Theorem~\ref{thm:D}, every $yzw$-class carries only leaves that cannot be grounded,
-so a covered row is one of $[a_\alpha b]$, $[b_\beta a]$, which both lie on $\ell(a_\alpha b_\beta)$.
+Write $E'_t$, $E_t$ for the class vectors of $\Tr(tP')$, $\Tr(tP)$. The validity condition
+says $\mathrm{sig}(c)=\mathrm{sig}(d)$, where $\mathrm{sig}(m)$ is the symmetric difference of $\{[ma]\}$ and
+$\{[mb]\}$ over $a,b$ sharing no variable with $m$. Equal quartic classes are compared
+group by group: a group holding a single variable forces the translation to be trivial.
+
+\emph{Both pairs share a variable,} $a=(s,x)$, $b=(s,y)$, $c=(s',x')$, $d=(s',y')$.
+Each pair grounds one class, $K_0=[sxy]$ and $K_1=[s'x'y']$ (for $t=x$ and $t=y$ the
+grounded classes coincide). $K_0$ contains a translate of $a$ or $b$ only as itself, so
+it has no edge of its own pair. A pair of $K_0$ equal to $g^e(s',z')$ gives an edge only
+if it is $\{s,x\}$ or $\{s,y\}$ with $g^es'=s$; every other occurrence contradicts the
+validity condition (the comparison yields $c=d$ or $x=y$). If $g^ec=a$, the only edge
+at $K_0$ leads to $v=\{y,s,g^ey'\}$, whose third pair $\{y,g^ey'\}$ contains no variable of
+the group of $s$, so $v$ is joined only to $K_0$ and to $g^eK_1$. The covered rows lie in
+$\{K_0\}\cup\{K_1\}$ or in $\{K_0,v,K_1\}$, where $K_0,v\in\ell(b)$: at most two.
+
+\emph{A disjoint pair of equal type}, say $a,b$: the validity condition forces $c,d$ to
+have the same type as well, and then the indicator of all $yzw$-classes vanishes on
+every generator (edges of an equal-type pair join two $yzw$-classes or two others;
+grounded classes have a repeated group): no row.
+
+\emph{A disjoint pair of different types}, $a=(a_s,a_\alpha)$, $b=(b_s,b_\beta)$. The validity
+condition leaves $P=P'$ or $\{c,d\}\subset\{(a_s,b_\beta),(a_\alpha,b_s),(a_\alpha,b_\beta)\}$. In each case the
+non-$yzw$ classes coming from different groups of $t$ have different profiles, so
+they cancel group by group, and a generator holding a non-$yzw$ class found in no
+other generator of its group can be dropped. For $P=P'$ the surviving $yzw$-classes
+are $[a_\alpha b]$, $[b_\beta a]$. For $\{c,d\}=\{(a_s,b_\beta),(a_\alpha,b_s)\}$ the $yzw$-part of the span is
+spanned by $[a_\alpha a_sb_\beta]$, $[a_\alpha b_sb_\beta]$ and two vectors of weight two avoiding them,
+whose only unit vectors are the first two. For two monomials sharing $a_\alpha$ (or
+$b_\beta$) the span is that of two classes containing the shared monomial. In all three
+cases the possible rows lie on one line: at most one row.
 \end{proof}
 Every case was compared with an exhaustive computation (all configurations, $p\le31$
 for $|P|\le2$ and $p\le23$ for $|P|=3$, several $\lambda$); the number of two-row products
@@ -323,8 +334,8 @@ Proved: the number of rows is at most the number of cross pure monomials, so the
 conjecture holds trivially when the pure parts have at most $3k$ monomials in total;
 the five-row gadget is tight for this count. For $k=1$, Theorem~\ref{thm:D} gives at
 most $3$ rows when $|P'|=1$, $|P|\le3$, and at most $2$ for non-harmonic $\lambda$.
-Evidence beyond that ($k=1$): $|P'|=|P|=2$, all configurations, $7\le p\le29$ ($\lambda=2$) and $p\le31$ ($\lambda=3$): at most
-$2$ rows, exactly $12(p-1)$ extremal configurations, for $\lambda=2$ and $3$ alike;
+Evidence beyond that ($k=1$): $|P'|=|P|=2$: at most $2$ rows for all $p$ (Theorem~\ref{thm:two}; all configurations computed for $7\le p\le29$ ($\lambda=2$) and $p\le31$ ($\lambda=3$):
+exactly $12(p-1)$ extremal configurations, for $\lambda=2$ and $3$ alike);
 $|P'|=1$, $P$ of $4$ ($p=11$), $5$ or $6$ ($p=7$) monomials sharing a variable with $P'$,
 all configurations: at most $2$ rows (only $1$ for $6$ monomials); hill climbing with
 $|P'|\le3$, $|P|\le4$ at $p=11$: at most $2$ rows for $\lambda=3$ and $3$ for $\lambda=2$. Larger

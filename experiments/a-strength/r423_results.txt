@@ -1,0 +1,4 @@
+r423 audit of R059 families (300 random configurations each):
+p 11 lambda 3 family A: claim holds 279 fails 0 | family B: span = <K,Q>: 252 fails 0
+p 13 lambda 2 family A: claim holds 280 fails 0 | family B: span = <K,Q>: 256 fails 0
+(remaining trials skipped as degenerate: u = u' or a2 = bY)

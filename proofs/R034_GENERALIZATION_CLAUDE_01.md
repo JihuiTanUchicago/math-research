@@ -2117,3 +2117,15 @@ symmetric.)
 
 Consistent with all computations: maximum 2 only in R058 configurations, 1 in
 families (A), (B) and \(P=P'\) (r405, r417, r422).
+
+## 61. Audit of R059 families; manuscript Theorem 8 (round 407)
+
+`r423.py` computes, for random configurations of families (A) and (B), the
+\(yzw\)-part of the span (reduced echelon form with non-\(yzw\) classes as leading
+coordinates; vectors with leading coordinate in the \(yzw\) block span exactly the
+combinations whose non-\(yzw\) part vanishes). Family (A): the span has rank \(\le4\) and
+its only \(yzw\) unit vectors are \(g_1,g_2\) (279/279 at \(p=11\), \(\lambda=3\); 280/280 at \(p=13\),
+\(\lambda=2\)). Family (B): the span equals \(\langle K,Q\rangle\) (252/252, 256/256). No failure.
+
+Manuscript: the proposition of round 399 is replaced by Theorem 8 (R059) with a
+condensed proof of all cases; Section 6 cites it. 6 pages, checked, sent.

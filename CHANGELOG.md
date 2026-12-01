@@ -685,3 +685,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 406 — 2026-12-01
 
 - R059: R057 proved for all primes (|P'| = |P| = 2: at most 2 rows), via partner classification of a disjoint pair of different types and profile-separated peeling in the two all-sharing families.
+
+## Round 407 — 2026-12-01
+
+- R059 audit: family (A)/(B) spans checked by r423.py at p = 11, 13 (no failure). Manuscript: Theorem 8 (R059) with condensed proof.

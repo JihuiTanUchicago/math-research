@@ -4619,3 +4619,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6oo (round 405) Remaining R057 = SS/SS only: (A) matching, s0=s1, 1320 cfg; (B) partner shares, s0!=s1, 5280 cfg; max 1 row each. Next: prove <=2 for A, B.
 
 ## 6op (round 406) R059 DONE: classes 2,3,4 impossible for diff-type disjoint pair (profiles); family A: span <g1,g2,h,h'>, units only g1,g2 on l(alpha beta); family B: span <K,Q> on l(d). R057 all primes.
+
+## 6oq (round 407) r423 audit ok (A: units only g1,g2; B: span <K,Q>). Manuscript Thm 8 = R059, sent.
