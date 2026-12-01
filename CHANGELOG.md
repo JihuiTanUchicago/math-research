@@ -1206,3 +1206,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 524 — 2026-12-01
 
 - R093 extended to d = 2k (mirror construction), padding layout proved; checks pass; k+1 <= d <= 2k-1 open.
+
+## Round 525 — 2026-12-01
+
+- Chow rank: literature check (noncommutative NP-hard; commutative not found); copy method fails for d = 3 (explained); open.

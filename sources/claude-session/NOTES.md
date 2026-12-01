@@ -4855,3 +4855,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6tc (round 523) R093. Next: d = 2k case (k >= 3)? and padding details self-audit; then decide next direction (maybe partition-rank-type with two nonlinear factors: no substitution).
 
 ## 6td (round 524) R093 now d >= 2k (k>=2). Next: Chow rank (d=3, products of 3 linear forms) hardness over fields? known? search literature; otherwise pick next direction.
+
+## 6te (round 525) Chow rank open. Candidate next direction: write combined note R092+R093 (update papers/slice_strength_all_fields.tex) then reassess overall plan in a new STATUS file.

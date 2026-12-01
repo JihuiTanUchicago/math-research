@@ -102,3 +102,16 @@ together with the other endpoint already needs degree \(\ge2k\) when both endpoi
 
 **Checks** (`r524_audit.py`, `r524_audit.txt`): padded and mirror supports are antichains on 300 random instances each; exact \(S_{3,1,1,1}\) over \(\mathbb F_2\) for the
 mirror construction (\(k=3\), \(d=6\)) equals the vertex cover number on 2 small graphs (1 and 2).
+
+## Round 525: Chow rank (d = 3, products of three linear forms): literature and a first attempt
+
+**Literature (web search, round 525).** Chow rank (also product or split rank) is the least number of products of \(d\) linear forms summing to \(f\)
+(Torrance, arXiv:1508.05546; Xu-Gnang on the permanent, arXiv:2311.05890). Its noncommutative analogue is NP-hard by reduction from tensor
+rank (Arvind-Joglekar-Raja, arXiv:1501.00671, encoding \(\sum A_{ijk}x_iy_jz_k\)). A linear-time algorithm exists for low-rank Chow decompositions in
+the generic regime (Blomenhofer-Lovitz, arXiv:2509.10450). I found no NP-hardness result for the commutative Chow rank.
+
+**Why the copy method fails for d = 3.** The chain \(\mathrm{hs}\le S_{2,1}\le\mathrm{rk}_{Ch}\) holds on antichain supports (substitution lemma), but the upper bound
+needs, for each cover vertex \(c\), the remaining part of the monomials assigned to \(c\) to be a product of two linear forms. With a shared factor
+(e.g. \(f=W\sum_{uv\in E}X_uX_v\)) the support is not an antichain and indeed \(S_{2,1}(f)=1\); with private variables per edge the remaining quadrics do not
+factor. Commutative tensor encodings \(f=\sum A_{ijk}x_iy_jz_k\) only give \(\mathrm{rank}(A)/6\le\mathrm{rk}_{Ch}(f)\le\mathrm{rank}(A)\) (the trilinear part of \(\prod_j(a_j+b_j+c_j)\) has up to
+6 rank-one terms), not equality. Status: open; recorded in OPEN_PROBLEMS (round 524 entry).
