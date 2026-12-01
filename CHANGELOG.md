@@ -1331,3 +1331,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 560 (2026-12-01)
 - R102 audited (arXiv:1502.03316 Cor. 15, Dinur-Safra bounded degree); sqrt(2) not available for bounded degree. New direction: Question 6.1 for strength 2 via weight degeneration and regular sequences (plan recorded).
+
+## Round 561 (2026-12-01)
+- Question 6.1 at strength 2, d = 4: linear-factor case done (R099), common-factor case trivial, conditional weight-degeneration lemma (regular sequence of leading forms) with the precise remaining gap; SAT sampling r561_str2.py: 240 strength-<=2 forms, all prk <= 2.
