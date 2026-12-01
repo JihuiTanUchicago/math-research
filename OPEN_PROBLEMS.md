@@ -220,6 +220,6 @@ If the support of a 4-tensor is an antichain and every pair projection is inject
 
 If the support of a 4-tensor is an antichain both for (lex(x1,x2), x3, x4) and for (lex(x1,x3), x2, x4), does every decomposition into slice terms and (2,2) terms of splits {12|34} and {13|24} need at least slice-cover-many terms? Exact F2 evidence: 130 supports, no counterexample. R096 is the one-split case.
 
-## C549: quartic strength on R097-type supports (round 549)
+## C549: quartic strength on R097-type supports (round 549) [special case of Question 6.1 of arXiv:2607.21015]
 
 For a set-multilinear quartic whose support has an injective antichain 3-projection, is str = slice covering number? (R098 proves the cubic analogue.) Exact F2 evidence: 60 supports (n = 2). The degeneration argument of R098 needs a linear factor; quartic products G H with deg G = deg H = 2 are the obstacle.

@@ -1301,3 +1301,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 550 (2026-12-01)
 - R098 audited; literature: str = sr for trilinear forms is stated in AKZ (arXiv:2102.03659, Remark 1.2), registry row updated (new content: inapproximability corollary). C549: degeneration works when every product has a linear factor; (2,2) products reduce to a sharp strength-vs-partition-rank statement for multicones; 8 more SAT instances.
+
+## Round 551 (2026-12-01)
+- Linked C540/C549 to Question 6.1 of arXiv:2607.21015 (str = prk for multilinear forms?). F2 counterexample search r551_q61.py: 800 tensors n = 2 and 8 tensors n = 3 (prk 3), str = prk in all. Degeneration obstruction for (2,2) products recorded.
