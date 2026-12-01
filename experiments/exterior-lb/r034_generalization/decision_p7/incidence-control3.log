@@ -1,0 +1,9 @@
+Z3 4.13.3.0
+rho=14 local=False template=True orbit=False centers=False gauge=False matching=None cube=()
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+full incidence parity-word normalization
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=45000
+unsat
+(:reason-unknown "")
+elapsed_seconds=3.41

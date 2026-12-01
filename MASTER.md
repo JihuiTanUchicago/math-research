@@ -202,3 +202,8 @@ LB47 excludes all common-divisor candidates. At rho=8 only the pure pencil <ab, 
 ## Direct p7 search: affine parity words
 
 [Computational checkpoint](experiments/exterior-lb/r034_generalization/decision_p7/README.md). The lambda-three action has 42 coordinate maps and 6,394,144 complete parity-word orbits. The relabelled LB39 control passed independent expansion and rank verification. All-threes unrestricted leaves at rho 8 through 14 and rho-ten and rho-eleven zero prefixes timed out. No certified global exclusion or nonharmonic witness. Verified disjoint frontier coverage at each rank, with 26 pending leaves. Continue via resume.py.
+
+
+### R034 direct decision checkpoint: incidence graph normalization
+
+The full coordinate group has order 336 at lambda three, giving 804,460 formal parity-word orbits. A replayable coordinate map sends every 01 prefix to 00, skipping seven duplicate leaves across the seven ranks. The harmonic template returned SAT and independent multiplication recovered the target at pure rank 14. The unrestricted prefix 0 timed out at ranks 12, 13 and 14. The frontier audit verifies 28 pending leaves and zero unrestricted UNSAT records awaiting certification. The nonharmonic strength remains in {7,8}. See [proof, reproduction and scope](experiments/exterior-lb/r034_generalization/decision_p7/INCIDENCE_NORMALIZATION.md).

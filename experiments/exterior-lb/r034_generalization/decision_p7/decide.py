@@ -206,21 +206,21 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                 lines.append(f"(assert (=> (= {digit} #b{d:02b}) (bvule (concat digit0_1 digit0_0) #b{minimum:02b})))")
         print("affine group minimum first digit",minima,flush=True)
     if full_word:
-        from first_digit import word_actions
+        from incidence import transforms
         digits=[f"(concat digit{j}_1 digit{j}_0)" for j in range(14)]
         base="(concat "+" ".join(digits)+")"
-        for source,rename in word_actions(lam):
-            if rename==list(range(4)):
-                image=[digits[j] for j in source]
-            else:
-                image=[]
-                for j in source:
+        for action in transforms(lam):
+            image=[]
+            for j,rename in action:
+                if rename==(0,1,2,3):
+                    image.append(digits[j])
+                else:
                     expr=f"#b{rename[3]:02b}"
                     for d in (2,1,0):
                         expr=f"(ite (= {digits[j]} #b{d:02b}) #b{rename[d]:02b} {expr})"
                     image.append(expr)
             lines.append(f"(assert (bvule {base} (concat {' '.join(image)})))")
-        print("full affine parity-word normalization",flush=True)
+        print("full incidence parity-word normalization",flush=True)
     print(f"p={p} lambda={lam} n={n} products={p} booleans={2*p*len(pairs)} "
           f"equations={len(quads)} timeout_ms={timeout_ms}", flush=True)
     start = monotonic()

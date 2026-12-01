@@ -14,6 +14,10 @@ def audit(state):
     for item in state["symmetry_skips"]:
         assert smaller_rotation(item["prefix"])==item["shift"]
         by_rank[item["rho"]].append(item["prefix"])
+    from incidence_prefix import group, improves
+    for item in state.get("incidence_skips", []):
+        assert improves(item["prefix"], group()[item["action"]])
+        by_rank[item["rho"]].append(item["prefix"])
     perms={p for p,_ in actions(3)}
     assert [min(relabel_digit(d,p) for p in perms) for d in range(4)]==[0,0,0,3]
     for item in state["first_digit_skips"]:

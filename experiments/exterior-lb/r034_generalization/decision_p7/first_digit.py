@@ -41,7 +41,8 @@ def canonical_support(lam,products):
             result.append(contribution(x,y,z,w)+2*contribution(x,z,y,w))
         return result
     images=[]
-    for _,mapping in actions(lam):
+    from incidence import coordinate_maps
+    for mapping in coordinate_maps(lam):
         image=[[{tuple(sorted((mapping[v],mapping[t]))) for v,t in side} for side in pair] for pair in products]
         images.append((word(image),image))
     return min(images,key=lambda entry:entry[0])[1]

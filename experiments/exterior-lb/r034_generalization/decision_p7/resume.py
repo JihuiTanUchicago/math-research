@@ -39,6 +39,8 @@ elif len(prefix)<14:
 else:
     state["pending"].append({**leaf,"seconds":seconds*2})
 state["runs"].append({"rho":rho,"prefix":prefix,"result":status,"seconds":seconds,"log":str(log)})
+from incidence_prefix import prune
+prune(state)
 temporary = state_file.with_suffix(".tmp")
 temporary.write_text(json.dumps(state,indent=2)+"\n")
 temporary.replace(state_file)

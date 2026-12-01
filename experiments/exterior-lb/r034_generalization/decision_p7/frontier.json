@@ -1,24 +1,8 @@
 {
   "pending": [
     {
-      "rho": 12,
-      "prefix": "0"
-    },
-    {
-      "rho": 13,
-      "prefix": "0"
-    },
-    {
-      "rho": 14,
-      "prefix": "0"
-    },
-    {
       "rho": 8,
       "prefix": "00"
-    },
-    {
-      "rho": 8,
-      "prefix": "01"
     },
     {
       "rho": 8,
@@ -31,10 +15,6 @@
     {
       "rho": 9,
       "prefix": "00"
-    },
-    {
-      "rho": 9,
-      "prefix": "01"
     },
     {
       "rho": 9,
@@ -55,10 +35,6 @@
     },
     {
       "rho": 10,
-      "prefix": "01"
-    },
-    {
-      "rho": 10,
       "prefix": "02"
     },
     {
@@ -96,10 +72,6 @@
     },
     {
       "rho": 11,
-      "prefix": "01"
-    },
-    {
-      "rho": 11,
       "prefix": "02"
     },
     {
@@ -110,6 +82,42 @@
       "rho": 14,
       "prefix": "33333333333333",
       "seconds": 130
+    },
+    {
+      "rho": 12,
+      "prefix": "00"
+    },
+    {
+      "rho": 12,
+      "prefix": "02"
+    },
+    {
+      "rho": 12,
+      "prefix": "03"
+    },
+    {
+      "rho": 13,
+      "prefix": "00"
+    },
+    {
+      "rho": 13,
+      "prefix": "02"
+    },
+    {
+      "rho": 13,
+      "prefix": "03"
+    },
+    {
+      "rho": 14,
+      "prefix": "00"
+    },
+    {
+      "rho": 14,
+      "prefix": "02"
+    },
+    {
+      "rho": 14,
+      "prefix": "03"
     }
   ],
   "runs": [
@@ -203,6 +211,27 @@
       "seconds": 20,
       "result": "unknown",
       "log": "leaf-14-33333333333333-20.log"
+    },
+    {
+      "rho": 12,
+      "prefix": "0",
+      "result": "unknown",
+      "seconds": 71,
+      "log": "leaf-12-0-71.log"
+    },
+    {
+      "rho": 13,
+      "prefix": "0",
+      "result": "unknown",
+      "seconds": 42,
+      "log": "leaf-13-0-42.log"
+    },
+    {
+      "rho": 14,
+      "prefix": "0",
+      "result": "unknown",
+      "seconds": 32,
+      "log": "leaf-14-0-32.log"
     }
   ],
   "unsat_to_certify": [],
@@ -337,6 +366,43 @@
     {
       "rho": 8,
       "prefix": "33"
+    }
+  ],
+  "incidence_skips": [
+    {
+      "rho": 8,
+      "prefix": "01",
+      "action": 2
+    },
+    {
+      "rho": 9,
+      "prefix": "01",
+      "action": 2
+    },
+    {
+      "rho": 10,
+      "prefix": "01",
+      "action": 2
+    },
+    {
+      "rho": 11,
+      "prefix": "01",
+      "action": 2
+    },
+    {
+      "rho": 12,
+      "prefix": "01",
+      "action": 2
+    },
+    {
+      "rho": 13,
+      "prefix": "01",
+      "action": 2
+    },
+    {
+      "rho": 14,
+      "prefix": "01",
+      "action": 2
     }
   ]
 }
