@@ -1036,3 +1036,8 @@ Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worke
 ## Round 487 — 2026-12-01
 
 - Additivity sweep (a-strength, F2, fresh SAT encoder r487): 1+1 additivity on 68 random direct sums, no counterexample; 2+1 cases UNKNOWN under budget.
+
+
+### R034 long-budget recovery
+
+The four local jobs lost their processes before emitting terminal status. Four partial logs are archived as interrupted. No verified closure; 54 leaves remain. A read-only Actions matrix is defined for the frozen frontier plus the overlapping diagnostic parent. Workflow publication alone is not evidence of execution.

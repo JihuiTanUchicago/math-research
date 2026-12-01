@@ -232,3 +232,8 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ### R034 frozen-frontier measurement
 
 Submitted 54 leaves plus one overlapping diagnostic parent to a local four-worker pool. Both hour-budget priority tasks started. No unrestricted result at launch. The independently verified harmonic control took 0.242 s with Z3 and 11.419 s with the native-XOR backend including translation. Queue remains 54; automatic splitting disabled. See [measurement](experiments/exterior-lb/r034_generalization/decision_p7/LONG_MEASUREMENT.md).
+
+
+### R034 long-budget recovery
+
+The four local jobs lost their processes before emitting terminal status. Four partial logs are archived as interrupted. No verified closure; 54 leaves remain. A read-only Actions matrix is defined for the frozen frontier plus the overlapping diagnostic parent. Workflow publication alone is not evidence of execution.
