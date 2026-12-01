@@ -692,3 +692,12 @@ Status file: proofs/STATUS_CLAUDE_2026-12-01b.md (rounds 486-500, solver depende
 | B+B (2,3) | 315 | 63 | 165 | 87 |
 
 Survivors need the fixed-form SAT step; shape (2,2) (superspaces of 4-dim bases, about 10,795 each) not yet run.
+
+## Round 501: 2+2 case (i), shapes (2,3)/(3,2): fixed-form SAT on survivors
+
+`r500_nonsplit.py` now runs the fixed-form SAT (budget \(10^5\) conflicts) on every SO-passing \(\pi\) and is resumable (`r501_*_23.done`).
+- B+A (2,3) = A+B (3,2): 36 survivors, 2,304 SAT calls, all UNSAT, no budget-outs (`r501_BA_23.txt`).
+- A+B (2,3): 15 survivors, all UNSAT, no budget-outs (`r501_AB_23.txt`, `r501_166656_357120_23.done`).
+- A+A: excluded by FO/SO alone (round 500).
+- B+B (2,3): 48 of 87 survivors done, all UNSAT, no budget-outs; 39 remaining.
+No SAT found. Shape (2,2) not started.

@@ -439,3 +439,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 499: SO3 tool; R089 class 7 rank-3 part now linear-algebra only.
 
 - Round 500: status file; 2+2 case (i) partial.
+
+- Round 501: computation (2+2 case (i)).

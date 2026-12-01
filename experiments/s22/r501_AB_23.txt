@@ -1,0 +1,2 @@
+166656+357120 shape (2,3) non-split zero-reduction superspaces: {'K': 315, 'fo_excl': 105, 'so_excl': 195, 'surv': 7, 'resumed': 8, 'sat_calls': 1344} (529.4s)
+survivor sample [[24, 36, 137, 256, 512, 2048], [24, 36, 138, 256, 512, 2048], [24, 36, 139, 256, 512, 2048]]
