@@ -4837,3 +4837,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6st (round 514) F032. Next idea: for large n relative to s (sparse cubics, e.g. disjoint sums of many xuv or random sparse T in 10-12 vars), test FQI; if FQI holds generically, FO-SPLIT + side-wise FO/SO may give additivity for generic sparse cubics (a probabilistic statement).
 
 ## 6su (round 515) general FO lemma search stopped. Next: 2+2 for 7-variable strength-2 classes of R089 (classes 3,6,7,9,10) with the r492-r512 pipeline adapted to 14 variables, starting with FO/SO counts on split killers.
+
+## 6sv (round 516) next: SAT on class 10 + A survivors; class 9 + B run with more time; decide whether to continue this extension or pivot.

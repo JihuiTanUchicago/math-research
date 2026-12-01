@@ -1,0 +1,4 @@
+class 10: killers by dim {2: 1, 3: 531, 4: 5795} 18s
+shape (3,3): {'K': 1062, 'fo': 516, 'so': 546, 'surv': 0, 'surv_pi': 0} (45s)
+shape (4,2): {'K': 5795, 'fo': 4800, 'so': 960, 'surv': 35, 'surv_pi': 6720} (211s)
+shape (2,4): {'K': 2, 'fo': 0, 'so': 0, 'surv': 2, 'surv_pi': 1152} (215s)

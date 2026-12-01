@@ -1170,3 +1170,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 515 — 2026-12-01
 
 - FQI in planted sparse family (n=10,12): planted killer FQI, most other killers not; F032 extended; general-lemma search stopped.
+
+## Round 516 — 2026-12-01
+
+- 2+2 with 7-variable summand, split rank-6 layer: class 9 + A fully excluded by FO/SO; class 10 + A leaves 37 killers for SAT.

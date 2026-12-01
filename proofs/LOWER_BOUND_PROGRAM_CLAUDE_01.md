@@ -884,3 +884,18 @@ bites again. Conclusion: an FQI-for-all-killers hypothesis is not a viable route
 
 Direction decision: stop the search for a general FO-based lemma; next rounds return to concrete extensions with the working pipeline
 (e.g. ADD-K2 and 2+2 for the 7-variable strength-2 classes of R089, where FO/SO were already strong), unless a better idea appears.
+
+## Round 516: 2+2 with a 7-variable summand, split rank-6 layer (first data)
+
+`r516_split13.py`: \(T_1\) = R089 class \(c\) (7 variables, \(s=2\)), \(T_2\in\{A,B\}\) (6 variables), 13 variables. All killers of \(T_1\) of dims 2-4 (no stabilizer
+reduction on the 7-variable side), orbit reps on the A/B side; FO (null space, full rank) and SO (`r498_linear.so_test_gen`, d = 6).
+
+| pair | killers of \(T_1\) (dim 2/3/4) | shape (3,3) | shape (4,2) | shape (2,4) |
+|---|---|---|---|---|
+| class 9 + A (`r516_split13_c9.txt`) | 0 / 651 / 5859 | 1302: FO 651, SO 651, 0 left | 5859: FO 4032, SO 1827, 0 left | none (\(\lambda=3\)) |
+| class 10 + A (`r516_split13_c10A.txt`) | 1 / 531 / 5795 | 1062: FO 516, SO 546, 0 left | 5795: FO 4800, SO 960, **35 left** (6720 \(\pi\)) | 2: **2 left** (1152 \(\pi\)) |
+| class 9 + B | | did not finish in 9.5 min | | |
+
+Class 9 + A: every split rank-6 killer excluded by FO/SO alone. Class 10 + A: 37 split killers need the fixed-form SAT step. Other layers
+(non-split, graph, rank 4/5) and the other pairs not yet run. Direction note: this extends R091 toward \(\le7\) variables; its P-vs-NP value is
+the same as R091 (evidence for additivity), so it will be pursued only while it stays cheap.
