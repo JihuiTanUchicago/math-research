@@ -824,3 +824,14 @@ explicit `xorsum`. Re-runs with the corrected code:
 So no conclusion changes; R088 now needs SAT only for R089 class 7's 119 rank-4 killers (and the \(s\le1\) plain-SAT rows), and R090 stands
 solver-free. The rank-\(\le3\) SAT runs of rounds 489-496 (fixed_v on wrong slot vectors) are superseded by the linear exclusions above.
 Rank-5 test (`r510_rank5.py`) written; its control and the runs are next.
+
+## Round 511: rank 5: SO5 test; A+A finished
+
+Rank-5 killers (`r510_rank5.py`): 259 for A+A, 429 for B+B (split (2,3)/(3,2) reps, superspaces of the (2,2) base by one vector, and for B+B the
+(1,1)+\(G_\theta\) graph killers). FO5 alone leaves some (hyperplane, \(\pi\)) pairs whose fixed-form SAT exceeds \(10^5\) conflicts (pair 1 has a free \(B_1\)).
+New `r511_so5.py`: second-order test in symplectic coordinates (\(z_0=m_1\), pairs \((z_1,z_2),(z_3,z_4)\)): degree 0 \(C_0b_0+C_1C_2+C_3C_4=0\) (affine in \(b_0\));
+(L) degree 2; (S) degree 1 \(C_0\beta_l+n_{0l}b_0+C_1n_{2l}+C_2n_{1l}+C_3n_{4l}+C_4n_{3l}=0\), linear for each \(b_0\).
+Control (`r511_so5_control.txt`): on planted rank-5 data SO5 excluded 0 of 1008 FO5 survivors (no false exclusions observed; the run did not
+isolate the true (P, \(\pi\)) with a SAT certificate, so this control is weaker than earlier ones).
+**A+A rank 5** (`r511_AA5_part1.txt`, `part2`): all 259 killers excluded: 1913 hyperplane choices by FO5, 1152 (P, \(\pi\)) by SO5, **no SAT call**.
+B+B: about 110 of 429 killers processed, all excluded by FO5/SO5 so far. A+B not started.

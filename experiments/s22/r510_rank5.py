@@ -11,6 +11,7 @@ from r487 import sat_decomp, check
 import r487
 from r492_split6 import Tb, reps
 from r509_rank4 import prod, forced
+from r511_so5 import so5_passes
 N = 12
 def fo5(S, K, P):
     m1 = next(v for v in K if len(rref(P + [v])) == 5)
@@ -62,7 +63,12 @@ def process(S, K, budget, stats):
     for P in hyperplanes(K):
         m1, good = fo5(S, K, P)
         if not good: stats['fo5_excl'] += 1; continue
+        good2 = []
         for bits in good:
+            p = so5_passes(S, m1, P, bits)
+            if p is False: stats['so5_excl'] = stats.get('so5_excl', 0) + 1
+            else: good2.append(bits)
+        for bits in good2:
             r = sat5(S, m1, P, bits, budget); stats['sat_calls'] += 1; stats[r] += 1
             if r == 'SAT': print('SAT FOUND', K, P, bits, flush=True); return
 def killers5(a, b):
@@ -92,6 +98,11 @@ if __name__ == '__main__':
             K = rref(P1 + [x << 6 for x in P2] + [e[i] | (fb[i] << 6) for i in range(3)])
             r488.N = N
             if len(K) == 5 and is_killer(S, K)[0]: Ks.append(sorted(K))
-    t0 = time.time(); stats = dict(killers=len(Ks), fo5_excl=0, sat_calls=0, SAT=0, UNSAT=0, UNK=0)
-    for K in Ks: process(S, K, budget, stats)
+    t0 = time.time(); stats = dict(killers=len(Ks), fo5_excl=0, so5_excl=0, sat_calls=0, SAT=0, UNSAT=0, UNK=0)
+    print(f'{a}+{b}: {len(Ks)} rank-5 killers', flush=True)
+    START = int(os.environ.get('START', 0)); STEP = int(os.environ.get('STEP', 1))
+    for ki, K in enumerate(Ks):
+        if ki < START or (ki - START) % STEP: continue
+        before = dict(stats); process(S, K, budget, stats)
+        print(ki, K, {k: stats[k] - before[k] for k in stats if k != 'killers'}, f'{time.time()-t0:.0f}s', flush=True)
     print(f'{a}+{b} rank 5: {stats} (hyperplane choices counted in fo5_excl) ({time.time()-t0:.0f}s)', flush=True)

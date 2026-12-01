@@ -4827,3 +4827,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6so (round 509) rank 5 next: killers dim 5 = split (2,3),(3,2), non-split (2,2)+w, B+B (1,1)+G_theta; slot N=<e1>: per hyperplane P of K (31) one m1; FO5: sum_{P} pi C C + C_m1 b0 = 0 mod K linear in (pi on P, b0); need pi nondegenerate on P.
 
 ## 6sp (round 510) XOR bug fixed + reruns. Next: r510_control.py (rank-5 planted), then r510_rank5.py A A / A B / B B.
+
+## 6sq (round 511) resume B+B rank 5 with START/STEP env (done indices in r511_BB5_part*.txt), then A+B. Strengthen SO5 control (find true (P,pi) via SAT on planted data with a larger budget).

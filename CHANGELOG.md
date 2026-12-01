@@ -1150,3 +1150,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 510 — 2026-12-01
 
 - BUG: integer sum instead of XOR in forms_for_rank, r508 killers, r509 planes; fixed; all affected results re-run, conclusions unchanged (R088 orbit 166656 rank-3 now fully linear).
+
+## Round 511 — 2026-12-01
+
+- Rank-5 SO5 test; A+A rank 5 fully excluded (FO5+SO5, no SAT); B+B ~110/429; A+B pending.

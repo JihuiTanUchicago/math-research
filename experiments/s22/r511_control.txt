@@ -1,0 +1,2 @@
+SAT FOUND [236, 331, 608, 1079, 2124] [236, 331, 608, 3195] 12
+control 0 {'killers': 1, 'fo5_excl': 0, 'sat_calls': 1, 'SAT': 1, 'UNSAT': 0, 'UNK': 0}

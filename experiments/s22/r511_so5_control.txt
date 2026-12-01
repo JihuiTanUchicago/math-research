@@ -1,0 +1,1 @@
+SO5 control: on the true hyperplane, 0 (P, pi) with a SAT decomposition, SO5 passes 0; overall SO5 excluded 0/1008 FO5 survivors
