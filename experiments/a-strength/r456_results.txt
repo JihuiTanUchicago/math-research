@@ -1,0 +1,2 @@
+p 7 lam 3 singleton X-solutions as predicted in 1512 of 1512
+p 11 lam 2 singleton X-solutions as predicted in 10560 of 10560

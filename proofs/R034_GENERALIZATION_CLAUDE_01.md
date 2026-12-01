@@ -3160,3 +3160,27 @@ with a second unit other than \([\sigma xy]\) (by R070 it is one of \(D_{\pm d/2
 **Conjecture (single product, \(|\sigma|=1\)).** For \(|L|\ge3\) the product covers at most one row for every \(\lambda\); every
 second unit is an \(S\)-move \(D_j\) of \(K_0\). Evidence: \(|L|=3\) at \(p=7\) (all permutations, section 108), \(|L|=4\) at \(p=7\)
 (one permutation), and the two explicit families above. Results in `r455_results.txt`.
+
+## 110. R072: singleton solutions of one group (round 456)
+
+Setting of R068 (\(\varepsilon=0\), any \(L\)). Call \(t\ne x\) a *singleton* of the \(X\)-group if \(\gamma=\delta_t\) (with \(\gamma_x=0\)) plus some \(\alpha\) has
+vanishing \(X^2S\) part.
+
+**Lemma R072.** \(t\) is a singleton iff \(t=x-e\) and \(L_X\in\{\{x-2e\},\{x-e,x-2e\}\}\), or \(t=x+e\) and \(L_X\in\{\emptyset,\{x+e\}\}\). The
+\(yzw\)-output of the first is \((x-2e,y-c)+\sum_{m\in L_Y}(x-e,m)\); of the second (with \(\alpha_{x-e}=1\)) it is
+\((x,y-c)+(x-e,y)+\sum_{m\in L_Y}(x+e,m)\).
+
+*Proof.* The \(X^2S\) pairs of \(t\cdot P\) are \(\{t-e,x-e\}\) and \(\{t,l\}\), \(l\in L_X\setminus\{t\}\) (pairwise distinct); \(\alpha\) cancels exactly
+the pairs through \(x\), and only \(\{t-e,x-e\}\) can pass through \(x\) (iff \(t=x+e\)). If \(t\ne x+e\), all pairs must cancel
+among themselves, so \(\{t-e,x-e\}=\{t,l\}\) for one \(l\) and there is no other pair: \(t=x-e\), \(l=x-2e\),
+\(L_X\setminus\{x-e\}=\{x-2e\}\). If \(t=x+e\), \(\alpha_{x-e}\) cancels \(\{x,x-e\}\) and the pairs \(\{x+e,l\}\) must vanish:
+\(L_X\subseteq\{x+e\}\). \(\square\)
+
+**Consequence for the conjecture of section 109.** For \(|L|\ge3\) with \(L_X\in\{\{x-2e\},\{x-e,x-2e\}\}\) we have \(L_Y\ne\emptyset\), so the
+singleton output has weight \(1+|L_Y|\ge2\): the R067/R071 unit \((x-2e,y-c)\) is no longer produced by one generator.
+It can only reappear through cancellation with other groups, which in the observed \(|L|=3\) family
+(section 109) yields \([\sigma xy]\) instead, an \(S\)-move that is never a second row. A full proof still needs the
+non-singleton combinations.
+
+**Verification** (`r456.py`, `r456_results.txt`): singleton sets computed exactly versus the lemma, all \(L_X\) of
+size \(\le3\), random \(L_Y\), all permutations and \(d\): \(p=7\), \(\lambda=3\): 1 512 of 1 512; \(p=11\), \(\lambda=2\): 10 560 of 10 560.

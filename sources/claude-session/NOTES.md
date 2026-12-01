@@ -4717,3 +4717,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ql (round 454) (1,3) p=7: <=1 row even lam2; families L={g^-d a, g^-2d a, g^-2d b}.
 
 ## 6qm (round 455) |L|=3 unit = [sigma x y] = X-singleton + Y-singleton; |L|=4 p7: <=1 row. Conjecture |L|>=3 -> <=1 row.
+
+## 6qn (round 456) R072 singleton lemma; for |L|>=3 the (x-2e,y-c) unit is not a single generator.

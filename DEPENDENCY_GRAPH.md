@@ -349,3 +349,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 454: data only.
 
 - Round 455: data and an explained family; no new edges.
+
+- R072 (round 456): R068 -> R072 (singleton solutions).

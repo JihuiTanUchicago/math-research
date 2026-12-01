@@ -903,3 +903,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 455 — 2026-12-01
 
 - |L|=3 second unit explained ([sigma x y], never two rows); |L|=4 at p=7: at most 1 row, one eps=1 family. Conjecture: |sigma|=1, |L|>=3 gives at most 1 row. Section 109; r455.py. No registry change.
+
+## Round 456 — 2026-12-01
+
+- New: R072 (PENDING AUDIT), singleton solutions of one group of the mixed form. Section 110; r456.py.
