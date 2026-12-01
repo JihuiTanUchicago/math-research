@@ -103,3 +103,4 @@ object; our hardness (R007/R083) and FPT (R008) results do not provide such an a
 ## F031 (round 510): implementation error, not a route. Linear combinations of F2 forms computed with integer sum() in r488.forms_for_rank, r508_graphs, r509_rank4 (rounds 488-509). Fixed (xorsum) and re-run; no conclusion changed. Lesson: positive controls that only check that a found decomposition expands correctly do not detect wrong slot vectors.
 
 ## F032 (round 514): FQI-based general additivity lemma. FO-SPLIT needs forced quadrics independent mod (K_i) on killers of dim 2s; impossible when binom(n-2s, 2) < 2s (e.g. all strength-2 cubics in 6 variables). The exclusions of R091 used mixed/second-order structure instead. Route limited to cubics with n large compared with s.
+ Round 515: also fails in a planted sparse family (planted killer FQI, but only ~40 percent of other 4-dim killers in the span are FQI).

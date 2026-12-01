@@ -1,0 +1,6 @@
+n=10 trial 0: |T|=59, 1 pair: UNSAT, planted killer forced rank 4/4; sampled 4-dim killers in span: 255, FQI 99 (3s)
+n=10 trial 1: |T|=66, 1 pair: UNSAT, planted killer forced rank 4/4; sampled 4-dim killers in span: 248, FQI 94 (4s)
+n=10 trial 2: |T|=51, 1 pair: UNSAT, planted killer forced rank 4/4; sampled 4-dim killers in span: 212, FQI 75 (4s)
+n=12 trial 0: |T|=75, 1 pair: UNSAT, planted killer forced rank 4/4; sampled 4-dim killers in span: 235, FQI 97 (5s)
+n=12 trial 1: |T|=109, 1 pair: UNSAT, planted killer forced rank 4/4; sampled 4-dim killers in span: 232, FQI 90 (5s)
+n=12 trial 2: |T|=122, 1 pair: UNSAT, planted killer forced rank 4/4; sampled 4-dim killers in span: 251, FQI 96 (6s)

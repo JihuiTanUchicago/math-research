@@ -1166,3 +1166,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 514 — 2026-12-01
 
 - FQI statistics on xuv, A, B, det_3; FQI-based general lemma cannot apply to small n (F032).
+
+## Round 515 — 2026-12-01
+
+- FQI in planted sparse family (n=10,12): planted killer FQI, most other killers not; F032 extended; general-lemma search stopped.

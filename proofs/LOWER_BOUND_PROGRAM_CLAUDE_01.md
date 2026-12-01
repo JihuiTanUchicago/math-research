@@ -873,3 +873,14 @@ space, so FQI is impossible unless \(\binom{n-d}{2}\ge d\). For the decompositio
 hypothesis on the killers of dimension \(2s(T)\) can never hold for A, B (nor for any cubic with \(n<2s+2+\) about \(2\sqrt s\)), and the exclusions in
 R091 genuinely needed the mixed and second-order analysis. The FO-SPLIT route to a general additivity lemma is therefore limited to
 "sparse" cubics with \(n\) large compared with \(s\). Recorded as F032.
+
+## Round 515: FQI in a "sparse" planted family: still fails on most killers
+
+`r515_sparse.py` (`r515_sparse.txt`): planted \(T=l_1cd+m_1ab+l_2bd+m_2ac\) (pairs \((al_1+ab)(am_1+cd)\), \((al_2+ac)(am_2+bd)\), (S) holds since
+\(ab\cdot cd=ac\cdot bd\)) with random forms in \(n=10,12\) variables; 1 pair is UNSAT in all 6 trials (\(s=2\)). The planted killer is FQI (rank 4/4) every time,
+but of the 4-dim killers sampled inside the span of the eight forms only about 40 percent are FQI (75-99 of 212-255). The construction is
+degenerate (\(T\) has at most 8 essential variables, whatever \(n\) is), and a structured \(s\) needs few essential variables, so the condition of round 514
+bites again. Conclusion: an FQI-for-all-killers hypothesis is not a viable route to a general additivity lemma (F032 extended).
+
+Direction decision: stop the search for a general FO-based lemma; next rounds return to concrete extensions with the working pipeline
+(e.g. ADD-K2 and 2+2 for the 7-variable strength-2 classes of R089, where FO/SO were already strong), unless a better idea appears.
