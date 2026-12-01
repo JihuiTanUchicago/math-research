@@ -1,0 +1,24 @@
+R088 T = [(0, 2, 4), (0, 2, 5), (0, 3, 5), (1, 2, 5), (1, 3, 4)]
+rank-4 killers 1683: FO excludes 1305, SO excludes 378, survivors 0 (0.6s)
+rank<=3 killers 21: slot choices excluded by FO3 441, by SO3 0, not excluded 0
+survivors sample: []
+R088 T = [(0, 4, 5), (1, 2, 3)]
+rank-4 killers 5411: FO excludes 3843, SO excludes 1568, survivors 0 (2.0s)
+rank<=3 killers 49: slot choices excluded by FO3 1029, by SO3 0, not excluded 0
+survivors sample: []
+R089 class 3 T = [(0, 1, 6), (2, 3, 5), (4, 5, 6)]
+rank-4 killers 2595: FO excludes 2263, SO excludes 332, survivors 0 (0.8s)
+rank<=3 killers 13: slot choices excluded by FO3 273, by SO3 0, not excluded 0
+survivors sample: []
+R089 class 6 T = [(0, 4, 6), (1, 2, 6), (1, 3, 5), (2, 3, 4)]
+rank-4 killers 1059: FO excludes 1005, SO excludes 54, survivors 0 (0.3s)
+rank<=3 killers 3: slot choices excluded by FO3 63, by SO3 0, not excluded 0
+survivors sample: []
+R089 class 9 T = [(0, 2, 4), (0, 3, 5), (1, 2, 3), (1, 5, 6), (3, 4, 6)]
+rank-4 killers 651: FO excludes 651, SO excludes 0, survivors 0 (0.1s)
+rank<=3 killers 0: slot choices excluded by FO3 0, by SO3 0, not excluded 0
+survivors sample: []
+R089 class 10 T = [(0, 3, 4), (0, 3, 5), (0, 3, 6), (0, 4, 6), (1, 3, 4), (1, 5, 6), (2, 3, 6)]
+rank-4 killers 627: FO excludes 609, SO excludes 18, survivors 0 (0.1s)
+rank<=3 killers 1: slot choices excluded by FO3 21, by SO3 0, not excluded 0
+survivors sample: []

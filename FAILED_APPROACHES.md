@@ -99,3 +99,5 @@ conditions, so injectivity of \(J\) (needed for unique extension equations) does
 
 The Björklund–Kaski/Pratt mechanism needs an algorithm whose speed comes from a low-complexity representation of a fixed explicit
 object; our hardness (R007/R083) and FPT (R008) results do not provide such an algorithm for strength. No conditional lower bound.
+
+## F031 (round 510): implementation error, not a route. Linear combinations of F2 forms computed with integer sum() in r488.forms_for_rank, r508_graphs, r509_rank4 (rounds 488-509). Fixed (xorsum) and re-run; no conclusion changed. Lesson: positive controls that only check that a found decomposition expands correctly do not detect wrong slot vectors.

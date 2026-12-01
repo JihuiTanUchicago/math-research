@@ -1,0 +1,6 @@
+166656+166656 K=[24, 36, 1536, 2304]: isotropic-type slot choices excluded 35/35; symplectic-type (SAT skipped here): {'UNSAT': 0, 'UNK': 28, 'SAT': 0} (6s)
+166656+357120 K=[24, 36, 256, 3136]: isotropic-type slot choices excluded 35/35; symplectic-type (SAT skipped here): {'UNSAT': 0, 'UNK': 28, 'SAT': 0} (5s)
+357120+357120 K=[4, 49, 256, 3136]: isotropic-type slot choices excluded 35/35; symplectic-type (SAT skipped here): {'UNSAT': 0, 'UNK': 28, 'SAT': 0} (6s)
+166656+166656 K=[24, 36, 1536, 2304]: 28 symplectic forms: {'product': 0, 'not product (excluded)': 28, 'W=0': 0} (48s)
+166656+357120 K=[24, 36, 256, 3136]: 28 symplectic forms: {'product': 0, 'not product (excluded)': 28, 'W=0': 0} (64s)
+357120+357120 K=[4, 49, 256, 3136]: 28 symplectic forms: {'product': 0, 'not product (excluded)': 28, 'W=0': 0} (81s)

@@ -8,7 +8,7 @@ symplectic.
 Positive control: planted decompositions of the same two types (r509_rank4_control)."""
 import itertools, sys, time
 import r488
-from r488 import rref, to_y, coords
+from r488 import rref, xorsum, to_y, coords
 from r487 import sat_decomp, check
 import r487
 from r492_split6 import Tb, reps
@@ -45,21 +45,21 @@ def isotropic_excluded(S, K, Q2):
     gens = [prod(C[0], {q}) for q in quads] + [prod(C[1], {q}) for q in quads]
     return not lin_solvable(gens, prod(C[2], C[3]))
 def planes(K):
-    vs = [sum(K[i] for i in range(4) if c >> i & 1) for c in range(1, 16)]
+    vs = [xorsum(K[i] for i in range(4) if c >> i & 1) for c in range(1, 16)]
     seen = set(); out = []
     for a, b in itertools.combinations(vs, 2):
         P = tuple(sorted(rref([a, b])))
         if len(P) == 2 and P not in seen: seen.add(P); out.append(list(P))
     return out
 def symplectic_bases(K):
-    vs = [sum(K[i] for i in range(4) if c >> i & 1) for c in range(1, 16)]
+    vs = [xorsum(K[i] for i in range(4) if c >> i & 1) for c in range(1, 16)]
     # one symplectic basis per nondegenerate alternating form on K: enumerate forms by 6 bits on a fixed basis
     out = []
     pairs = list(itertools.combinations(range(4), 2))
     for bits in range(64):
         if not ((bits & 1) & (bits >> 5 & 1)) ^ ((bits >> 1 & 1) & (bits >> 4 & 1)) ^ ((bits >> 2 & 1) & (bits >> 3 & 1)): continue
         g = r488.symplectic_basis(bits, 4)        # coefficient vectors over basis K
-        out.append([sum(K[i] for i in range(4) if c >> i & 1) for c in g])
+        out.append([xorsum(K[i] for i in range(4) if c >> i & 1) for c in g])
     return out
 def symplectic_sat(S, fb, budget):
     Tset = {frozenset(i for i in range(N) if m >> i & 1) for m in S}

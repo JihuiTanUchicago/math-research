@@ -3,7 +3,7 @@ Orbit reps of P1, P2 under the full stabilizers (/tmp/stab{A,B}.pkl), all 168 th
 killer with K cap V1 = P1, K cap V2 = P2; then FO -> SO -> fixed SAT (budget from env), per-K log."""
 import pickle, random, sys, time, os, itertools, json
 import r488
-from r488 import rref, subspaces, substitute, ess_dim, is_killer
+from r488 import rref, xorsum, subspaces, substitute, ess_dim, is_killer
 from r492_stab import act_form
 from r492_split6 import fo_solutions, Tb
 from r493_fixed import so_test, fixed3
@@ -46,7 +46,7 @@ def killers(n1, n2, P1, P2):
     e = ess_basis(R1); f = ess_basis(R2)
     assert len(e) == 3 and len(f) == 3
     fvecs = [x for x in range(1, 8)]
-    bases = [p for p in itertools.permutations([sum(f[i] for i in range(3) if c >> i & 1) for c in range(1, 8)], 3) if len(rref(list(p))) == 3]
+    bases = [p for p in itertools.permutations([xorsum(f[i] for i in range(3) if c >> i & 1) for c in range(1, 8)], 3) if len(rref(list(p))) == 3]
     out = set()
     base0 = P1 + [x << 6 for x in P2]
     for fb in bases:

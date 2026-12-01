@@ -1146,3 +1146,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## Round 509 — 2026-12-01
 
 - 2+2 case (iii) rank 4 excluded (isotropic kernel: linear test; symplectic kernel: W not a product of two quadrics); controls 5/5. Remaining: rank 5.
+
+## Round 510 — 2026-12-01
+
+- BUG: integer sum instead of XOR in forms_for_rank, r508 killers, r509 planes; fixed; all affected results re-run, conclusions unchanged (R088 orbit 166656 rank-3 now fully linear).

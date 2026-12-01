@@ -23,6 +23,11 @@ def substitute(T, img):              # T: set of monomial bitmasks; img[i]: line
             if m >> i & 1: p = mul_lin(p, img[i])
         out ^= p
     return out
+def xorsum(it):
+    v = 0
+    for x in it: v ^= x
+    return v
+
 def rref(basis):
     rows = []
     for b in basis:
@@ -168,11 +173,11 @@ def forms_for_rank(K):               # all slot assignments (l1,m1,l2,m2) up to 
     span = lambda vs: rref(vs)
     if r == 4:
         return None                  # handled by FO + symplectic basis
-    bases = [list(p) for p in itertools.permutations([sum(K[i] for i in range(r) if c >> i & 1) for c in range(1, 1 << r)], r)
+    bases = [list(p) for p in itertools.permutations([xorsum(K[i] for i in range(r) if c >> i & 1) for c in range(1, 1 << r)], r)
              if len(rref(list(p))) == r]
     # Sp(4)-stabilizer reduction: r=3 -> m1 only matters modulo span(l2,m2) and the basis of that plane only up to SL2;
     # r=2 and r=1 -> a single representative per shape.
-    vecs = [sum(K[i] for i in range(r) if c >> i & 1) for c in range(1, 1 << r)]
+    vecs = [xorsum(K[i] for i in range(r) if c >> i & 1) for c in range(1, 1 << r)]
     if r == 3:
         for P in itertools.combinations(vecs, 2):
             if len(rref(list(P))) < 2: continue

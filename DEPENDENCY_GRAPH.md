@@ -457,3 +457,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 508: 2+2 case (ii) complete.
 
 - Round 509: 2+2 rank 4.
+
+- Round 510: R088/R089/R090 rank-3 parts and 2+2 r508/r509 re-verified after XOR bug fix.

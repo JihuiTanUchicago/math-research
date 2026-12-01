@@ -803,3 +803,24 @@ Killers of dim 4 of \(T_1\oplus T_2\) are exactly the split ones \(K_1\oplus K_2
   only budget-outs, `r509_rank4.txt`; the reduction made it decidable.)
 Controls (`r509_control.txt`): planted rank-4 decompositions of both types: 5/5 recognised (W a product; isotropic test not excluding).
 **Rank 4 is excluded for A+A, A+B, B+B.** Remaining: rank 5.
+
+## Round 510: BUG found (integer sum instead of XOR) and all affected results re-run
+
+While building the rank-5 test I found that several helpers formed linear combinations of forms with Python `sum(...)` (integer addition)
+instead of XOR. Affected: `r488.forms_for_rank` (rank \(\le3\) slot normal forms, used by r488 decide, r498 FO3, r499 SO3 since round 488),
+`r508_graphs.killers` (combinations of the essential basis), `r509_rank4` (planes, symplectic bases). Unaffected: everything that combined
+disjoint unit vectors (`sum(1 << i ...)`), all rank-4/rank-6 killer enumerations and FO/SO on them, the orbit computations. Fixed with an
+explicit `xorsum`. Re-runs with the corrected code:
+
+| result | before | after fix (`r510_rerun_*.txt`) |
+|---|---|---|
+| R088 orbit 166656, rank-3 slots | FO3 377, 52 left for SAT | **FO3 excludes all 441** |
+| R088 orbit 357120 (R090), rank-3 | FO3 1029 | FO3 1029 (unchanged) |
+| R089 classes 3, 6, 9, 10, rank-3 | all FO3 | all FO3 (unchanged) |
+| R089 class 7, rank-3 | FO3 63 + SO3 84 | same; rank-4 still 119 SO survivors settled by the round-496 SAT (rank-4 path not affected) |
+| 2+2 graph killers (r508) | all FO/SO | identical counts |
+| 2+2 rank 4 (r509) | all excluded | all excluded (35/35 isotropic, 28/28 symplectic not products) |
+
+So no conclusion changes; R088 now needs SAT only for R089 class 7's 119 rank-4 killers (and the \(s\le1\) plain-SAT rows), and R090 stands
+solver-free. The rank-\(\le3\) SAT runs of rounds 489-496 (fixed_v on wrong slot vectors) are superseded by the linear exclusions above.
+Rank-5 test (`r510_rank5.py`) written; its control and the runs are next.
