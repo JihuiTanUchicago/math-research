@@ -2705,3 +2705,10 @@ range on these pure parts. Conclusion: maximizing covered rows alone is not enou
 the record constructions (hub-and-spokes) win through their shared, translation-
 invariant corrections. A joint objective (rows and correction structure) would be
 needed; not pursued further.
+
+## 88. Manuscript update (round 434)
+
+Section 6 of papers/upper_bounds_Qp.tex now contains two new paragraphs: "Several
+products" (the \(k\)-product searches of sections 83 to 85, the special primes of F023,
+and F025) and "Single products, summary" (R059, R062 to R066 and the open mixed
+case). 7 pages, checked, sent.

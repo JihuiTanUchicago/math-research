@@ -305,3 +305,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 432: F024.
 
 - Round 433: negative record attempt.
+
+- Round 434: manuscript only.

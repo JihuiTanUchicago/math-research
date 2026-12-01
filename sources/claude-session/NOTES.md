@@ -4673,3 +4673,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pp (round 432) r440 builds witness from pure parts; p13 pair route 82 (corr 17) > 76. SAT rank<=10 UNKNOWN. F024.
 
 ## 6pq (round 433) p11 4-prod 11 rows -> 65 (corr 21), SAT unknown. F025. Row-max alone insufficient.
+
+## 6pr (round 434) manuscript sec 6 updated with k-product evidence and single-product summary.
