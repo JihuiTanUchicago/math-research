@@ -947,3 +947,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 466 — 2026-12-01
 
 - New: R079 (PENDING AUDIT), symmetric high-rank forcing; exact one-product gap survives. Remaining for S_{2,2} hardness: symmetric anchor theorem and commutative relative construction.
+
+## Round 467 — 2026-12-01
+
+- New: R080 (PENDING AUDIT), symmetric anchor with lift uniqueness (disjoint blocks). Remaining for quartic-strength hardness: commutative relative construction.

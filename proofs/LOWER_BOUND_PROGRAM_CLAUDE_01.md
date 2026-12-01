@@ -109,3 +109,23 @@ anchor theorem (Theorem 1) in the symmetric setting, now provable from R078 exac
 Theorem 1; (b) the relative construction (Theorem 3) with commutative monomials (guard table redone, squares
 allowed). After (a) and (b): NP-hardness of deciding \(\operatorname{str}(f)\le t\) for integer quartics, strength over \(\mathbb C\).
 No computational check of R079 was made (proof only).
+
+## Round 467: R080, a symmetric anchor with lift uniqueness
+
+The exterior anchor (field multiplication over \(\mathbb F_{2^\ell}\)) is replaced by disjoint blocks, which works over every field of
+characteristic \(\ne2\) and makes uniqueness elementary.
+
+**Theorem R080.** Let \(k\) be algebraically closed, char \(\ne2\). Take \(2s\) pairwise disjoint blocks of \(2\ell\) variables and put
+\(P_i=\sum_{j\le\ell}u_{ij}u'_{ij}\), \(R_i=\sum_{j\le\ell}v_{ij}v'_{ij}\) (each on its own block, rank \(2\ell\)), \(B=\operatorname{span}(P_i,R_i)\), \(Q_Z=\sum_{i\le s}P_iR_i\),
+\(T_0=\sum_i(P_i\otimes R_i+R_i\otimes P_i)\). If \(2\ell>8s\,f(4s)\) (e.g. \(\ell>16s^{3/2}\)), then \(\rho(Q_Z)=2s\) (so \(\operatorname{str}(Q_Z)=s\)) and \(T_0\) is the only lift
+of \(Q_Z\) of rank \(\le2s\).
+
+*Proof.* Every nonzero element of \(B\) has rank \(\ge2\ell\) (disjoint blocks: ranks add). Let \(T\) be a lift with \(\operatorname{rank}T\le2s\), support \(S_T\).
+\(K=T-T_0\in\ker\mu\) has rank \(\le4s\), so by R078 every element of its support has rank \(\le8s\,f(4s)<2\ell\). For \(\xi\in S^2V^*\) vanishing on \(S_T\),
+\((\xi\otimes\mathrm{id})K=-\sum_i(\xi(P_i)R_i+\xi(R_i)P_i)\) lies in \(\operatorname{supp}K\cap B\), hence is 0; by independence \(\xi\) vanishes on \(B\). So \(B\subseteq S_T\), and
+\(\dim B=2s\ge\dim S_T\) gives \(S_T=B\) (and rank exactly \(2s\)). Finally \(\mu\) is injective on \(S^2(B)\): the products \(P_iP_j,P_iR_j,R_iR_j\) and squares
+of forms on disjoint blocks (or a form's square) have disjoint monomial supports or independent ones. So \(T=T_0\). \(\square\)
+
+Consequences for the transfer: R007's step 1 (pure anchor parts) holds verbatim; Lemma 2 (linear syzygy) holds because
+every nonzero element of \(B\) has rank \(\ge2\ell\). The ambient dimension becomes \(O(s\cdot\ell)=O(s^{5/2})\) for the anchor (polynomial).
+Remaining: the relative construction (Theorem 3) with commutative monomials.
