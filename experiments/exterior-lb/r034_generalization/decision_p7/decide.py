@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=()):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -215,6 +215,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
             return terms[0]
         return "(xor " + " ".join(terms) + ")"
 
+    deferred = {}
     emitted = 0
     surviving_terms = 0
     for quad in quads:
@@ -243,7 +244,11 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
         terms = [term for group in groups for term in group]
         if terms or quad in target:
             parity = xor_terms(terms)
-            lines.append(f"(assert {parity if quad in target else '(not ' + parity + ')'})")
+            assertion = f"(assert {parity if quad in target else '(not ' + parity + ')'})"
+            if refinement_batch and quad not in target:
+                deferred[sum(1 << v for v in quad)] = assertion
+            else:
+                lines.append(assertion)
             emitted += 1
             surviving_terms += len(terms)
     print(f"coefficient equations emitted={emitted} AND occurrences={surviving_terms}", flush=True)
@@ -286,14 +291,15 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
     try:
         import os
         if os.environ.get("R034_ENGINE") == "cms":
+            if refinement_batch:
+                raise ValueError("coefficient refinement requires Z3")
             from xor_engine import solve
             solve(lines, timeout_ms/1000)
             return
-        scenario = "\n".join(lines + ["(check-sat)", "(get-info :reason-unknown)"])
-        result = solver.Z3_eval_smtlib2_string(context, scenario.encode()).decode()
-        print(result.strip(), flush=True)
-        print(f"elapsed_seconds={monotonic() - start:.2f}", flush=True)
-        if result.splitlines()[0] == "sat":
+        def evaluate(script):
+            return solver.Z3_eval_smtlib2_string(context, script.encode()).decode().strip()
+
+        def read_candidate():
             import re
             all_names = [v for table in names.values() for row in table for v in row]
             model = solver.Z3_eval_smtlib2_string(
@@ -309,8 +315,59 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
             observed = set()
             for a, b in factors:
                 observed ^= wedge(a, b)
-            assert observed == {sum(1 << i for i in quad) for quad in target}
-            print("Verified SAT witness:", [(sorted(a), sorted(b)) for a, b in factors])
+            return factors, observed
+
+        target_masks = {sum(1 << i for i in quad) for quad in target}
+        if not refinement_batch:
+            result = evaluate("\n".join(lines + ["(check-sat)", "(get-info :reason-unknown)"]))
+            print(result, flush=True)
+            print(f"elapsed_seconds={monotonic() - start:.2f}", flush=True)
+            if result.splitlines()[0] != "sat":
+                return
+            factors, observed = read_candidate()
+            assert observed == target_masks
+        else:
+            for mask in refinement_seed:
+                if mask not in deferred:
+                    raise ValueError(f"seed mask outside deferred equations: {mask}")
+                lines.append(deferred.pop(mask))
+            if refinement_seed:
+                print(f"replayed coefficient assertions={len(refinement_seed)}",flush=True)
+            print(f"initial coefficient assertions={emitted-len(deferred)} deferred={len(deferred)}",flush=True)
+            reply = evaluate("\n".join(lines))
+            if reply:
+                raise RuntimeError(reply)
+            result = "unknown"
+            while True:
+                remaining = int(timeout_ms - 1000*(monotonic()-start))
+                if remaining <= 0:
+                    result = "unknown"
+                    print('unknown\n(:reason-unknown "overall budget exhausted")')
+                    break
+                result = evaluate(f"(set-option :timeout {remaining})\n(check-sat)")
+                if result in ("unknown","unsat"):
+                    print(result,flush=True)
+                    if result=="unknown":
+                        print(evaluate("(get-info :reason-unknown)"),flush=True)
+                    break
+                if result!="sat":
+                    raise RuntimeError(result)
+                factors, observed = read_candidate()
+                errors = observed ^ target_masks
+                if not errors:
+                    print("sat",flush=True)
+                    break
+                # A violated coordinate must be a previously deferred equality.
+                assert errors <= deferred.keys()
+                batch = sorted(errors)[:refinement_batch]
+                print(f"violated={len(errors)} add_masks=" + ",".join(map(str,batch)),flush=True)
+                reply = evaluate("\n".join(deferred.pop(mask) for mask in batch))
+                if reply:
+                    raise RuntimeError(reply)
+            print(f"elapsed_seconds={monotonic() - start:.2f}",flush=True)
+            if result != "sat":
+                return
+        print("Verified SAT witness:", [(sorted(a), sorted(b)) for a, b in factors])
     finally:
         solver.Z3_del_context(context)
 
@@ -333,8 +390,21 @@ if __name__ == "__main__":
     parser.add_argument("--full-word", action="store_true")
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
+    parser.add_argument("--refinement-seed", help="JSON array of distinct off-target quartet masks to assert initially")
+    parser.add_argument("--refinement-batch",type=int,default=0,help="add up to this many violated off-target coefficients per Z3 check")
     parser.add_argument("--owners",type=int,nargs="+",default=[])
     args = parser.parse_args()
+    refinement_seed = []
+    if args.refinement_seed:
+        import json
+        from pathlib import Path
+        refinement_seed = json.loads(Path(args.refinement_seed).read_text())
+        if not (args.refinement_batch and isinstance(refinement_seed,list)
+                and all(type(mask) is int for mask in refinement_seed)
+                and len(set(refinement_seed))==len(refinement_seed)):
+            parser.error("a refinement seed requires a batch and distinct integer masks")
+    if args.refinement_batch < 0:
+        parser.error("negative refinement batch")
     if args.dual_probes and args.short_probes:
         parser.error("dual probes encode the full family")
     if args.full_word:
@@ -352,5 +422,5 @@ if __name__ == "__main__":
         parser.error("gauge requires unrestricted factor coordinates")
     if args.orbit and args.rho != 14:
         parser.error("orbit-labelled factors are only searched at rho=14")
-    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes)
+    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed)
 

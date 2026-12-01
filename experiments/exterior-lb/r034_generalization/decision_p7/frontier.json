@@ -982,6 +982,26 @@
       "seconds": 90,
       "log": "dual-leaf10-02.log",
       "result": "unknown"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 130,
+      "log": "refinement-leaf14.log",
+      "result": "unknown",
+      "refinement_batch": 32,
+      "seed_in": null,
+      "seed_out": "refinement-cold.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 90,
+      "log": "refinement-seeded14.log",
+      "result": "unknown",
+      "refinement_batch": 8855,
+      "seed_in": "refinement-cold.json",
+      "seed_out": "refinement-union.json"
     }
   ],
   "unsat_to_certify": [],

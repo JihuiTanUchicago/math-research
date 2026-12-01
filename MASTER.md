@@ -263,3 +263,7 @@ The local rank-10 and rank-14 prefix-00 attempts lost their execution environmen
 ## R034: completed durable measurements and dual projection probes
 
 Reconciled both verified ZIP archives from run 46680280469. The unrestricted prefix-00 leaves timed out at rank ten (3600.71 s) and rank fourteen (1807.32 s). An equivalent optional row-span encoding reduced the rank-ten 02 probe assertions from 2534 to 282. The 90-second test also timed out. All 54 leaves remain pending. The harmonic control independently reproduces LB39. [Derivation, measurements and replay](experiments/exterior-lb/r034_generalization/decision_p7/DUAL_PROBES.md).
+
+## R034 incremental coefficient checks
+
+The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignments across two time-limited runs. Both ended UNKNOWN. The reusable seed has 4071 original off-target equations. The harmonic template was verified against LB39; the queue remains at 54 pending leaves. [Exactness and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COEFFICIENT_REFINEMENT.md).

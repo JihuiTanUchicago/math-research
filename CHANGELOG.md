@@ -1255,3 +1255,7 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 
 ## Round 536 (2026-12-01)
 - Partition rank on antichain supports over F2 (r536_*.py): rectangle-free lemma false (J+I example), flattening ranks insufficient, mixed bound U1 matches prk on 580 random instances but fails on two-block instances (F036).
+
+## R034 incremental coefficient checks
+
+The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignments across two time-limited runs. Both ended UNKNOWN. The reusable seed has 4071 original off-target equations. The harmonic template was verified against LB39; the queue remains at 54 pending leaves. [Exactness and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COEFFICIENT_REFINEMENT.md).
