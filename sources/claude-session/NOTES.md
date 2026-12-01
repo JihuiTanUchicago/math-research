@@ -4867,3 +4867,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6ti (round 529) survey skeleton + III, IV done. Next: condense sections I (S22) and II (slice) with full proofs.
 
 ## 6tj (round 530) survey consolidated. Next: proofread survey end to end (consistency of statements with registry, numbering), then decide next research direction.
+
+## 6tk (round 531) proofread done. Next: counterexample search pr < tr (3x3x3, F2), budgeted SAT on s = tr-1, structured tensors first (W-type, small support, matrix-multiplication-like).

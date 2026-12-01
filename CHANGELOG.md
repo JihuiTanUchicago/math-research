@@ -1233,3 +1233,7 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## Round 530 — 2026-12-01
 
 - Survey consolidated (10 pages): section I imports the detailed S22 manuscript, section II the slice-type note. Fixed a LaTeX double-subscript bug (\\str_F) in quartic_strength_hardness_full.tex (typesetting only).
+
+## Round 531 — 2026-12-01
+
+- Survey proofread (proofs/SURVEY_PROOFREAD_CLAUDE.md): one scope fix in the abstract (characteristic 2 conditional); no inconsistency with the registry. Next direction: search for pr(T) < tr(T) on 3x3x3 tensors over F2 (Comon-type question of F034).
