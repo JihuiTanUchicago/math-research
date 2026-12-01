@@ -2712,3 +2712,16 @@ Section 6 of papers/upper_bounds_Qp.tex now contains two new paragraphs: "Severa
 products" (the \(k\)-product searches of sections 83 to 85, the special primes of F023,
 and F025) and "Single products, summary" (R059, R062 to R066 and the open mixed
 case). 7 pages, checked, sent.
+
+## 89. Two products with |P_i| <= 2: more special primes (round 435)
+
+Class \(|P'_i|=1\), \(|P_i|\le1\) is trivial (every generator is a single class, rows \(\le\) 4 lines).
+With \(|P_i|\le2\) (6 monomials, trivial bound 6), `r437.py`, \(\lambda=3\), 520 s: \(p=7\): **6 rows**
+(\(P'=z_3w_4\mid y_1w_4+z_3w_1\); \(P'=y_5w_4\mid y_5w_6+y_6w_4\); rows 0,1,3,4,5,6), \(p=13\): **6**
+(\(z_1w_7\mid y_5w_7+z_1w_8\); \(y_4w_2\mid y_4w_5+y_4w_8\); rows 3,4,5,6,9,11); both confirmed by the
+independent `r438.py`. At \(p=7\): \(\lambda^2-\lambda+1=7\equiv0\); at \(p=13\): \(\lambda^2+\lambda+1\equiv0\). So for \(\lambda=3\) the
+primes 7 and 13 are special for pairs, and \(p=11\) is not (best 5). A test of the
+prediction "\(\lambda^2+\lambda+1\equiv0\) makes pairs special" at \(p=19\), \(\lambda=7\) (\(57=3\cdot19\)) found only 5 in
+280 s (inconclusive: six-row pairs are rare, 7 to 27 hits per run at \(p=13\)); \(p=19\), \(\lambda=3\):
+5. The \(k=2\) bound 5 for \(\lambda=3\) therefore needs \(p\notin\{7,13\}\) at least; a proof was not
+attempted this round.

@@ -4675,3 +4675,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pq (round 433) p11 4-prod 11 rows -> 65 (corr 21), SAT unknown. F025. Row-max alone insufficient.
 
 ## 6pr (round 434) manuscript sec 6 updated with k-product evidence and single-product summary.
+
+## 6ps (round 435) lambda3 special primes for pairs: 7 (l^2-l+1), 13 (l^2+l+1). p=11,19 give 5. Pair 6-rows rare.
