@@ -1,0 +1,4 @@
+RANK3-PATH CONTROL (rank-4 path disabled), s(T)=1, lambda(T)=2, S=T+xuv: SAT {'k4': 1902, 'fo_excl': 0, 'fixed4': 0, 'k_small': 35, 'fixed_small': 3, 'unk': 0, 'graphf': 7, 'fo3_excl': 3} 8.6 s
+RANK3-PATH CONTROL (rank-4 path disabled), s(T)=1, lambda(T)=2, S=T+xuv: SAT {'k4': 1902, 'fo_excl': 0, 'fixed4': 0, 'k_small': 35, 'fixed_small': 1, 'unk': 0, 'graphf': 7} 6.5 s
+RANK3-PATH CONTROL (rank-4 path disabled), s(T)=1, lambda(T)=2, S=T+xuv: SAT {'k4': 1902, 'fo_excl': 0, 'fixed4': 0, 'k_small': 35, 'fixed_small': 1, 'unk': 0, 'graphf': 7, 'fo3_excl': 1} 8.6 s
+RANK3-PATH CONTROL (rank-4 path disabled), s(T)=1, lambda(T)=2, S=T+xuv: SAT {'k4': 1902, 'fo_excl': 0, 'fixed4': 0, 'k_small': 35, 'fixed_small': 1, 'unk': 0, 'graphf': 7, 'fo3_excl': 1} 10.3 s

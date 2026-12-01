@@ -417,3 +417,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 488: infrastructure only (ADD-K2 procedure).
 
 - Round 489: computational evidence for ADD-K2 (OPEN_PROBLEMS).
+
+- R088 <- ADDITIVITY.md Lemmas SPLIT, FO; r488 procedure; r490 orbit enumeration.

@@ -33,8 +33,8 @@
 - Additivity: is \(s(T_1\oplus T_2)=s(T_1)+s(T_2)\) on disjoint variables?
   CONJECTURE, no proof. Known instances: R024.
 - ADD-K2: is \(s(T+xuv)=s(T)+1\) for every cubic \(T\)? Known for \(C_5\)
-  (R023) and \(\det_3\) (R024). Round 489 [comp]: holds for 14 random 6-variable
-  \(T\) with \(s(T)=2\) (experiments/s22/r488.py, r489_*.txt).
+  (R023) and \(\det_3\) (R024). Round 490 (R088) [comp]: holds for ALL cubics in at
+  most 6 variables (all six GL6-orbits). Next sizes: 7 variables.
 - Flattening conjecture (strength form), see
   [ADDITIVITY](sources/claude-session/ADDITIVITY.md) §6.
 - Independent audit of R025: an outside reimplementation of the case table.

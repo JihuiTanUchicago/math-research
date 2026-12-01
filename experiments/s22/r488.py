@@ -189,6 +189,7 @@ def fixed_v(S, slots, budget=10**6):
     return ('SAT' if dec else ('UNK' if r487.LAST_UNKNOWN else 'UNSAT')), dec, Tset
 
 VERBOSE = False
+SKIP_RANK4 = False
 def fo3_excluded(S, slots):
     """Rank-3 slots (0, m1, l2, m2): by (L) with independent forms, A1 = C_m1, B2 = C_l2, A2 = C_m2 mod (K'); (S) mod (K') reads
     C_m1 * B1 + C_l2 * C_m2 = 0 with B1 free. Excluded iff C_l2 C_m2 is not in C_m1 * (quadrics) mod (K')."""
@@ -250,7 +251,7 @@ def decide(S, T, V1=list(range(6)), V2=[6, 7, 8], control=False):
     stats['k4'] = len(K4); stats['k_small'] = len(Ksmall)
     tp=time.time()
     if VERBOSE: print('  killers', len(K4), len(Ksmall), 'graphf', stats['graphf'], flush=True)
-    for K in K4:
+    for K in (K4 if not SKIP_RANK4 else []):
         Sy = to_y(S, coords(list(K))); good = fo_test(Sy, 4)
         if not good: stats['fo_excl'] += 1; continue
         for bits in good:

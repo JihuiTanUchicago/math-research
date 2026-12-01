@@ -1,0 +1,1 @@
+orbit size 357120 |T|=2 T=[(0, 4, 5), (1, 2, 3)] s(T)=2: s(T+xuv) <= 2?  | structured r488 check of 2 pairs: UNSAT (73.5s)

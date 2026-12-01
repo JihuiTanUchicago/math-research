@@ -1053,3 +1053,7 @@ The four local jobs lost their processes before emitting terminal status. Four p
 ### R034 persistent runner checkpoint
 
 GitHub Actions run 46620607065 on commit 733c29f produced 38 checked timeout artifacts, including the overlapping one-hour rank-nine diagnostic parent and 37 distinct half-hour leaves. The rank-ten 00 priority leaf was still in progress at this snapshot. Each artifact was matched to its command, native solver status and timeout reason. No closed leaf or split; 54 pending. Retrieve the remaining 17 artifacts before evaluating final batch performance. Raw logs and provenance are in decision_p7/run46620607065.
+
+## Round 490 — 2026-12-01
+
+- R088 [comp]: ADD-K2 holds for every cubic in <= 6 variables over F2 (all 6 GL6-orbits of Lambda^3 F2^6, exhaustive over 2^20); rank-3 path positive control added.
