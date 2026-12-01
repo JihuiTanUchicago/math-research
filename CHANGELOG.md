@@ -931,3 +931,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 462 — 2026-12-01
 
 - New: R076 (PENDING AUDIT): |sigma|=k (2<=k<=p-2), L in one group, eps=0: only unit K0, at most one row. Section 116; r462.py.
+
+## Round 463 — 2026-12-01
+
+- Direction change: single-product upper-bound programme closed at R076. New plan in proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md (R007/R008 positioning; explicit lower bounds). LITERATURE.md: Brand–Kaski–Wang 2026 does not cover S_{2,2}, exterior algebra, char 2, or FPT. No registry change.

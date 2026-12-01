@@ -4731,3 +4731,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qs (round 461) R075: Y-solutions = subsets of T with pair symmetry; open whether always empty for k>=3.
 
 ## 6qt (round 462) R076 proved via cycle-walk lemma (B empty for k<=p-2).
+
+## 6qu (round 463) pivot: R007/R008 novelty vs BKW 2026 (not subsumed); lower-bound program file.

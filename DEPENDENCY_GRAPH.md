@@ -363,3 +363,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R075 (round 461): R073(a), R074 -> R075 (|sigma|=k Y-group structure; conditional unit result).
 
 - R076 (round 462): R075, R074 -> R076 (|sigma|=k, L in one group, eps=0).
+
+- Round 463: no new edges (literature and plan).
