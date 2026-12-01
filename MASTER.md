@@ -217,3 +217,8 @@ At pure rank eight the existing LB47 equations imply all 5,985 pure quartet equa
 ### R034 direct decision: exact fixed-pure completion
 
 Both calibrated pure lists have cubic rank 259, leaving 35 kernel variables per row. Unrestricted mixed completion on the harmonic list recovers a verified rank-14 seven-product solution. The corresponding nonharmonic list has seven forced off-target terms, replayed independently from singleton triples. The varying-pure search now drops redundant double-row coefficients. Rank-eight 03 and rank-nine 00 timed out; 36 pending leaves cover ranks 8 through 14 with the recorded symmetry skips. The strength remains in {7,8}. [Derivation, scope and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/FIXED_PURE_COMPLETION.md).
+
+
+### R034 direct decision: projection tests on varying pure factors
+
+The unrestricted encoder now includes all 2,660 odd-target boxes with two singleton axes; the tests use only pure coefficients. An independently generated table matches exactly. Rank-nine leaves 02 (266 probes) and 03 (full probes) timed out; the replayed partition has 38 pending leaves over ranks 8 through 14. The rank-14 harmonic control passed independent expansion; the negative template control retains its forced-coefficient certificate. The unrestricted decision is open. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/PURE_PROJECTION_CUTS.md).

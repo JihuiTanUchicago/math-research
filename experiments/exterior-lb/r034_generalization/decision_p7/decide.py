@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -110,6 +110,9 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     lines.append(f"(assert (not {row[j]}))")
             if not killed:
                 active.append(row)
+    from pure_probes import add_constraints
+    boxes, columns = add_constraints(lines,target,active,pair_index,forced_zero,full=not short_probes)
+    print(f"pure projection probes={boxes} column tests={columns}",flush=True)
     if rho == p+1:
         # LB47: normalize the last projected pair using a symplectic
         # change of basis on that pair (GL(2,2)=Sp(2,2)).
@@ -289,6 +292,7 @@ if __name__ == "__main__":
     parser.add_argument("--cyclic", action="store_true")
     parser.add_argument("--first",action="store_true")
     parser.add_argument("--full-word", action="store_true")
+    parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     args = parser.parse_args()
     if args.full_word:
         args.first=True
@@ -305,5 +309,5 @@ if __name__ == "__main__":
         parser.error("gauge requires unrestricted factor coordinates")
     if args.orbit and args.rho != 14:
         parser.error("orbit-labelled factors are only searched at rho=14")
-    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word)
+    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes)
 

@@ -2,14 +2,6 @@
   "pending": [
     {
       "rho": 9,
-      "prefix": "02"
-    },
-    {
-      "rho": 9,
-      "prefix": "03"
-    },
-    {
-      "rho": 9,
       "prefix": "33333333333333",
       "seconds": 120
     },
@@ -150,6 +142,22 @@
     {
       "rho": 9,
       "prefix": "003"
+    },
+    {
+      "rho": 9,
+      "prefix": "022"
+    },
+    {
+      "rho": 9,
+      "prefix": "023"
+    },
+    {
+      "rho": 9,
+      "prefix": "031"
+    },
+    {
+      "rho": 9,
+      "prefix": "033"
     }
   ],
   "runs": [
@@ -292,6 +300,20 @@
       "result": "unknown",
       "seconds": 22,
       "log": "leaf-9-00-22.log"
+    },
+    {
+      "rho": 9,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 28,
+      "log": "leaf-9-02-28.log"
+    },
+    {
+      "rho": 9,
+      "prefix": "03",
+      "result": "unknown",
+      "seconds": 32,
+      "log": "leaf-9-03-32.log"
     }
   ],
   "unsat_to_certify": [],
@@ -481,6 +503,26 @@
     },
     {
       "rho": 8,
+      "prefix": "032",
+      "action": 56
+    },
+    {
+      "rho": 9,
+      "prefix": "020",
+      "action": 96
+    },
+    {
+      "rho": 9,
+      "prefix": "021",
+      "action": 96
+    },
+    {
+      "rho": 9,
+      "prefix": "030",
+      "action": 72
+    },
+    {
+      "rho": 9,
       "prefix": "032",
       "action": 56
     }
