@@ -3267,3 +3267,26 @@ the span equals \(\langle K_0,B\rangle\); this is false: 87 of 2 160 cases at \(
 **Verification** (`r460.py`, `r460_results.txt`): units equal \(\{K_0\}\) (\(\varepsilon=0\), \(|L|=1,2,3\); \(\varepsilon=1\), \(|L|=1\)), and for
 \(\varepsilon=1\), \(|L|=1\) the span is \(\langle K_0,B\rangle\): all permutations, all pairs \(d_1<d_2\), 6 random \((x,y,L)\) each: \(p=7\)
 (\(\lambda=2,3\)): 2 160 cases each, \(p=11\) (\(\lambda=2\)): 6 480 cases; no violation. Consistent with section 112.
+
+## 115. |sigma| = k >= 2, L in one group: reduction to a Y-group condition (round 461)
+
+Setting: \(\sigma_i=g^{d_i}s\) (\(i=1..k\), distinct), \(\emptyset\ne L\subseteq X\), \(\varepsilon=0\); \(c_i\) the \(Y\)-shift of \(g^{d_i}\).
+
+**Lemma R075 (Y-group structure).** Let \(B'\subseteq\mathbb Z_p\setminus\{0\}\) be the set of \(\tau\) with \(\beta_{y+\tau}=1\) in a \(Y\)-group combination with vanishing \(Y^2S\)
+part, \(Z_0=\{0,-c_1,\dots,-c_k\}\). Then \(B'\subseteq T:=\bigcap_i(Z_0+c_i)\setminus\{0\}\), and for all \(i\ne j\): \([c_i-c_j\in B']=[c_j-c_i\in B']\); \(\alpha\) is
+determined by \(B'\) (\(\alpha_{y-c_i}=[c_i\in B']\)). Conversely every such \(B'\) is a solution.
+*Proof.* The \(Y^2S\) part is a sum of stars: centre \(y\) with leaves \(\operatorname{supp}\alpha\), and centre \(y-c_i\) with leaves \(B-c_i\) (\(B=y+B'\)); the centres are
+distinct. An edge from \(y-c_i\) to a non-centre lies in one star only, so \(B-c_i\subseteq\) centres, i.e. \(B'\subseteq Z_0+c_i\). The edge
+\(\{y,y-c_i\}\) fixes \(\alpha_{y-c_i}\), and the edge \(\{y-c_i,y-c_j\}\) lies in star \(i\) iff \(c_i-c_j\in B'\) and in star \(j\) iff \(c_j-c_i\in B'\). \(\square\)
+
+For generic \(d_i\) (no relation \(c_i\in\{c_m,\ c_m-c_n\}\) shifts) \(T=\emptyset\); for \(k=2\), \(T\subseteq\{c_1\}\) or \(\{c_2\}\) and the symmetry condition
+forces \(B'=\emptyset\) (this is R073(a)).
+
+**Proposition (conditional).** If \(B'=\emptyset\) is the only solution (equivalently the \(Y\)-group contributes \(\langle K_0,B\rangle\),
+\(B=\sum_i[\sigma_ixy]+\sum_{l\in L}[sly]\)), then \(K_0\) is the only unit. *Proof:* the row-count argument of R074 with \(k\ge2\) rows
+\(y-c_i\), each carrying the translate \((\Gamma\triangle b\{x\})-e_i\). \(\square\)
+
+**Data** (`r461.py`, `r461_results.txt`): \(k=2,3,4\), random \(d_i\), \(x,y\), \(L\subseteq X\) of size 1 to 3, all permutations, 60 samples per
+\((\text{permutation},k)\): at \(p=7\) (\(\lambda=3\)), \(p=11\) (\(\lambda=2\)), \(p=13\) (\(\lambda=3\)), 1 080 samples each: the \(Y\)-group span is \(\langle K_0,B\rangle\) and
+the only unit is \(K_0\) in every sample. Whether \(B'=\emptyset\) always (for \(k\ge3\) the set \(T\) can contain \(\pm(c_i-c_j)\) in
+principle) is open; the data suggest yes.

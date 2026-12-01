@@ -4727,3 +4727,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qq (round 459) R073: Y-group <K0,B>, X-group support bound; type enumeration open.
 
 ## 6qr (round 460) R074 proved by row-count argument (two equal-size translates).
+
+## 6qs (round 461) R075: Y-solutions = subsets of T with pair symmetry; open whether always empty for k>=3.
