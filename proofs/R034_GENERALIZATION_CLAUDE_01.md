@@ -2593,3 +2593,26 @@ equations chain \(\beta_t\) and \(\beta_{t-c}\).
 case; 8 500 instances at \(p=7,11,13\), \(\lambda=2,3,6\)): **at most 1 row** in every instance.
 So the mixed case appears to satisfy the bound 1 (as do R065 and the generic mixed
 samples); the proof needs the solution of the chained system above. Not done.
+
+## 82. Mixed normal form: finite support when one shift is uncoupled (round 428, partial)
+
+Notation of section 81; call \(c\in C\) *coupled* if \(y_0-c\in L_Y\) (i.e. \(g^{-c}y\in L\)).
+
+**Lemma (proved).** If some \(c\in C\) is uncoupled, then in every combination with vanishing
+\(Y^2S\) part, \(\beta_t\neq0\) only for \(t\) in the finite set
+\(\{y_0\}\cup\{y_0+d:\ c-d\in C\}\cup\{y_0+c\}\cup(L_Y+c)\), of size at most \(|C|+|L_Y|+2\).
+*Proof.* For \(t=y_0+d\ne y_0\) the edge \(B_c(t)\) must be matched (section 81); with \(c\) uncoupled
+the only possible matches are the three listed terms, which require \(c-d\in C\), \(d=c\), or
+\(t-c\in L_Y\).
+
+If every \(c\in C\) is coupled (\(g^{-C}y\subseteq L\)), the equations chain \(\beta_t\) with \(\beta_{t-c}\) and the
+support need not be finite a priori; the targeted data of section 81 (which includes
+such cases) still shows at most 1 row. Turning the finite-support lemma into a row
+bound needs the \(yzw\)-positions of these few generators; not done.
+
+**Direction.** The single-product theory now covers monomial \(P'\) or \(P\) (R062, R063),
+\(|P'|=|P|=2\) (R059), and most of the two-type sharing binomial (R064 to R066). Since
+the three-rows conjecture is about \(k\ge2\) products (rows are covered by the *sum* of
+the products' spans, so cross-product cancellations matter), the next rounds test
+\(k=2\) directly: two products with monomial \(P'_i\) and larger \(P_i\), searching for 7 rows
+(a counterexample) or evidence for 6.

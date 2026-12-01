@@ -4661,3 +4661,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6pj (round 426) r434 audits ok; mixed (sigma, L nonempty) <=1 observed; L-edges couple t and t-c.
 
 ## 6pk (round 427) mixed equations: beta_t chained with beta_{t-c} iff y0-c in L_Y; r435 targeted coupling cases max 1 row.
+
+## 6pl (round 428) finite support if some c uncoupled. Pivot: test k=2 (sum of spans) for 7 rows.

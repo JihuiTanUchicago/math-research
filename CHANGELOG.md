@@ -769,3 +769,7 @@ Puncturing the common coordinate forces incompatible matchings. Recorded the uni
 ## Round 427 — 2026-12-01
 
 - Mixed normal form: matching equations written; targeted instances with the coupling (r435.py) never exceed 1 row. No new result.
+
+## Round 428 — 2026-12-01
+
+- Mixed normal form: finite-support lemma when one shift is uncoupled (partial). Direction change: next rounds test k = 2.
