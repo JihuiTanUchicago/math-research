@@ -4783,3 +4783,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6rs (round 487) Additivity sweep: 1+1 holds on 68 random sums; 2+1 (ADD-K2) needs structured FO/SPLIT method, plain SAT times out at 9 vars.
 
 ## 6rt (round 488) ADD-K2 procedure built (r488.py), controls pass, instances not yet finished (about 4.9k killers each). Next: profile + speed up.
+
+## 6ru (round 489) ADD-K2 holds on 14 random T (two killer-count classes). Rank-3 path lacks positive control. Next: orbit classification of 6-var cubics with s=2, then larger T (7 vars) or s(T)=2 + s=2 sums.

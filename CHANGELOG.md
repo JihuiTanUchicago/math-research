@@ -1044,3 +1044,7 @@ The four local jobs lost their processes before emitting terminal status. Four p
 ## Round 488 — 2026-12-01
 
 - ADD-K2 structured procedure r488 (SPLIT killers + Lemma FO + Sp(4)-gauge fixed-form SAT); controls pass; no instance decided within batch limits.
+
+## Round 489 — 2026-12-01
+
+- ADD-K2 [comp]: s(T+xuv)=3 for 14/14 random 6-variable T with s(T)=2 (GL3 symmetry + FO3 filter; controls 5/5).

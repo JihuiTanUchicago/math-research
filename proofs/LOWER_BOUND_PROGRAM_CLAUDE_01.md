@@ -493,3 +493,17 @@ Cost: a typical random \(T\) with \(\lambda(T)=2\) has 21 killers of dim 2 and 6
 about half; 300 killers took 14 s. Full instances did not finish within the 9.5-minute batches this round (no result claimed).
 Next: profile the rank-\(\le3\) phase, use symmetry of \(\langle x,u,v\rangle\) (the 7 choices of \(K_2\) are equivalent under \(GL_3\) acting on \(x,u,v\) only
 up to the cubic, so only the split structure matters), and log progress per phase.
+
+## Round 489: ADD-K2 decided on 14 random instances (computational)
+
+Speed-ups to `experiments/s22/r488.py`: (1) \(GL_3(\mathbb F_2)\) on \(\langle x,u,v\rangle\) fixes \(xuv\) exactly in \(E\) (a product of three independent forms in
+\(\langle x,u,v\rangle\) equals \(\det\cdot xuv\)) and fixes \(T\), and is transitive on subspaces of each dimension, so one \(K_2\) per dimension suffices;
+(2) a rank-3 first-order filter FO3: for slots \((0,m_1,l_2,m_2)\), (L) with independent forms gives \(A_1\equiv C_{m_1}\), \(B_2\equiv C_{l_2}\), \(A_2\equiv C_{m_2}\) mod \((K')\),
+and (S) mod \((K')\) becomes \(C_{m_1}B_1+C_{l_2}C_{m_2}\equiv0\) with \(B_1\) free: a linear membership test.
+
+Result (`r489_a.txt`, `r489_b.txt`, seeds 51, 52): **14/14 random 6-variable cubics \(T\) with \(s(T)=2\) (all with \(\lambda(T)=2\)) satisfy \(s(T+xuv)=3\)**,
+i.e. ADD-K2 holds on all of them [comp, own solver, no proof logs]. Per instance: 696 or 3108 rank-4 killers (FO excludes 360 resp. 2520; 1512
+resp. 3528 fixed-form SAT calls, all UNSAT), 21 or 49 rank-3 killers (FO3 excludes about 390 resp. 920 slot choices; 42 to 125 SAT calls, all UNSAT);
+34 to 92 s each. The two killer counts suggest the random instances fall into only two equivalence classes, so this is evidence on few orbits.
+Controls (`r489_control.txt`): \(s(T)=1\) plus \(xuv\), 5/5 found a 2-pair decomposition (all through the rank-4 path; the rank-3 path has no positive
+control yet). Upper bound \(s(T+xuv)\le s(T)+1\) is trivial, so these are exact values.

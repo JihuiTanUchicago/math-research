@@ -188,6 +188,34 @@ def fixed_v(S, slots, budget=10**6):
     dec = sat_decomp(Tset, N, 2, budget, fixed_forms=[(l1, m1), (l2, m2)])
     return ('SAT' if dec else ('UNK' if r487.LAST_UNKNOWN else 'UNSAT')), dec, Tset
 
+VERBOSE = False
+def fo3_excluded(S, slots):
+    """Rank-3 slots (0, m1, l2, m2): by (L) with independent forms, A1 = C_m1, B2 = C_l2, A2 = C_m2 mod (K'); (S) mod (K') reads
+    C_m1 * B1 + C_l2 * C_m2 = 0 with B1 free. Excluded iff C_l2 C_m2 is not in C_m1 * (quadrics) mod (K')."""
+    _, m1, l2, m2 = slots
+    Sy = to_y(S, coords([m1, l2, m2]))
+    C = [set(), set(), set()]
+    for m in Sy:
+        k = m & 7
+        if bin(k).count('1') == 1: C[k.bit_length() - 1].add(m & ~7)
+    def prod(P, Q):
+        out = set()
+        for a in P:
+            for b in Q:
+                if not a & b: out ^= {a | b}
+        return out
+    target = prod(C[1], C[2])
+    gens = [prod(C[0], {sum(1 << i for i in q)}) for q in itertools.combinations(range(3, N), 2)]
+    idx = {}
+    def vec(P):
+        v = 0
+        for m in P:
+            if m not in idx: idx[m] = len(idx)
+            v |= 1 << idx[m]
+        return v
+    basis = rref([vec(g) for g in gens])
+    t = vec(target)
+    return len(rref(basis + [t])) > len(basis)
 def decide(S, T, V1=list(range(6)), V2=[6, 7, 8], control=False):
     stats = {'k4': 0, 'fo_excl': 0, 'fixed4': 0, 'k_small': 0, 'fixed_small': 0, 'unk': 0, 'graphf': 0}
     lam = next(d for d in range(1, 7) if any(is_killer(T, b)[0] for b in subspaces(V1, d)))
@@ -200,7 +228,9 @@ def decide(S, T, V1=list(range(6)), V2=[6, 7, 8], control=False):
         for d1 in range(1, 4):
             for K1 in kill_T[d1]:
                 for d2 in range(1, 5 - d1):
-                    for K2 in subspaces(V2, d2):
+                    # GL3(F2) on <x,u,v> fixes xuv exactly in E (product of 3 independent forms = det * xuv) and fixes T,
+                    # and is transitive on d2-dim subspaces of <x,u,v>: one representative per d2 suffices.
+                    for K2 in ([[1 << V2[0]]] if d2 == 1 else [[1 << V2[0], 1 << V2[1]]] if d2 == 2 else [[1 << v for v in V2]]):
                         K = tuple(sorted(rref(K1 + K2)))
                         (K4 if len(K) == 4 else Ksmall).add(K)
         # graph shapes (SPLIT, c = 3): need a = 1 and T mod f with <= 3 essential variables
@@ -218,6 +248,8 @@ def decide(S, T, V1=list(range(6)), V2=[6, 7, 8], control=False):
     # split candidates K1 + K2 are killers automatically (K1 kills T; any nonzero form in span(x,u,v) kills xuv in E over F2);
     # graph candidates were checked when generated; the control path uses killers of T only.
     stats['k4'] = len(K4); stats['k_small'] = len(Ksmall)
+    tp=time.time()
+    if VERBOSE: print('  killers', len(K4), len(Ksmall), 'graphf', stats['graphf'], flush=True)
     for K in K4:
         Sy = to_y(S, coords(list(K))); good = fo_test(Sy, 4)
         if not good: stats['fo_excl'] += 1; continue
@@ -225,8 +257,10 @@ def decide(S, T, V1=list(range(6)), V2=[6, 7, 8], control=False):
             r, dec, Ts = fixed_test(Sy, bits, 10**6); stats['fixed4'] += 1
             if r == 'SAT': assert check(Ts, N, dec); return 'SAT', lam, stats
             if r == 'UNK': stats['unk'] += 1
+    if VERBOSE: print('  rank4 phase %.1fs' % (time.time()-tp), stats, flush=True); tp=time.time()
     for K in Ksmall:
         for slots in forms_for_rank(list(K)):
+            if len(K) == 3 and fo3_excluded(S, slots): stats['fo3_excl'] = stats.get('fo3_excl', 0) + 1; continue
             r, dec, Ts = fixed_v(S, slots); stats['fixed_small'] += 1
             if r == 'SAT': assert check(Ts, N, dec); return 'SAT', lam, stats
             if r == 'UNK': stats['unk'] += 1

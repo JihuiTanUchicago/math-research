@@ -1,0 +1,5 @@
+CONTROL2 s(T)=1, S=T+xuv, 2 pairs: SAT {'k4': 1902, 'fo_excl': 0, 'fixed4': 1, 'k_small': 35, 'fixed_small': 0, 'unk': 0, 'graphf': 7} 6.2 s
+CONTROL2 s(T)=1, S=T+xuv, 2 pairs: SAT {'k4': 1902, 'fo_excl': 0, 'fixed4': 1, 'k_small': 35, 'fixed_small': 0, 'unk': 0, 'graphf': 7} 8.0 s
+CONTROL2 s(T)=1, S=T+xuv, 2 pairs: SAT {'k4': 1902, 'fo_excl': 0, 'fixed4': 1, 'k_small': 35, 'fixed_small': 0, 'unk': 0, 'graphf': 7} 6.9 s
+CONTROL2 s(T)=1, S=T+xuv, 2 pairs: SAT {'k4': 1902, 'fo_excl': 0, 'fixed4': 1, 'k_small': 35, 'fixed_small': 0, 'unk': 0, 'graphf': 7} 11.0 s
+CONTROL2 s(T)=1, S=T+xuv, 2 pairs: SAT {'k4': 1902, 'fo_excl': 1, 'fixed4': 1, 'k_small': 35, 'fixed_small': 0, 'unk': 0, 'graphf': 7} 8.3 s

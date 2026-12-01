@@ -1,0 +1,7 @@
+seed 51 #0: |T|=7 lambda(T)=2 S=T+xuv, 2 pairs: UNSAT {'k4': 696, 'fo_excl': 360, 'fixed4': 1512, 'k_small': 21, 'fixed_small': 49, 'unk': 0, 'graphf': 0, 'fo3_excl': 380} 33.4s
+seed 51 #1: |T|=10 lambda(T)=2 S=T+xuv, 2 pairs: UNSAT {'k4': 3108, 'fo_excl': 2520, 'fixed4': 3528, 'k_small': 49, 'fixed_small': 105, 'unk': 0, 'graphf': 14, 'fo3_excl': 918} 90.8s
+seed 51 #2: |T|=5 lambda(T)=2 S=T+xuv, 2 pairs: UNSAT {'k4': 3108, 'fo_excl': 2520, 'fixed4': 3528, 'k_small': 49, 'fixed_small': 98, 'unk': 0, 'graphf': 14, 'fo3_excl': 919} 86.0s
+seed 51 #3: |T|=9 lambda(T)=2 S=T+xuv, 2 pairs: UNSAT {'k4': 696, 'fo_excl': 360, 'fixed4': 1512, 'k_small': 21, 'fixed_small': 47, 'unk': 0, 'graphf': 0, 'fo3_excl': 388} 34.1s
+seed 51 #4: |T|=7 lambda(T)=2 S=T+xuv, 2 pairs: UNSAT {'k4': 3108, 'fo_excl': 2520, 'fixed4': 3528, 'k_small': 49, 'fixed_small': 92, 'unk': 0, 'graphf': 14, 'fo3_excl': 931} 85.0s
+seed 51 #5: |T|=11 lambda(T)=2 S=T+xuv, 2 pairs: UNSAT {'k4': 696, 'fo_excl': 360, 'fixed4': 1512, 'k_small': 21, 'fixed_small': 42, 'unk': 0, 'graphf': 0, 'fo3_excl': 399} 33.5s
+seed 51 #6: |T|=7 lambda(T)=2 S=T+xuv, 2 pairs: UNSAT {'k4': 3108, 'fo_excl': 2520, 'fixed4': 3528, 'k_small': 49, 'fixed_small': 100, 'unk': 0, 'graphf': 14, 'fo3_excl': 923} 85.1s
