@@ -1273,3 +1273,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 541 (2026-12-01)
 - R095 (PENDING AUDIT): slice rank (3-tensors) and partition rank (d >= 4) NP-hard to approximate within 1 + eps/(81B) over every field; new gap lemma for the Blaeser et al. gadget; checks r541_gap.py (36 instances).
+
+## Round 542 (2026-12-01)
+- R095 self-contained: constant-sum antichain labelling lemma and re-partitioned gadget replace BILPS Lemma 5.3; checks r542_label.py, r542_two.py (minUnsat up to 2); note papers/partition_rank_hardness.tex extended.

@@ -1,0 +1,3 @@
+m=20 n=60 |E|=1160 3partite=True constsum=True injective=True antichain=True minUnsat=2 VC-9n=2 OK
+m=12 n=36 |E|=696 3partite=True constsum=True injective=True antichain=True minUnsat=1 VC-9n=1 OK
+m=4 n=12 |E|=230 3partite=True constsum=True injective=True antichain=True minUnsat=0 VC-9n=0 OK

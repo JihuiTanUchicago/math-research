@@ -1,0 +1,2 @@
+(True, True, True, True)
+m=16 n=48 minUnsat=2 VC-9n=2 bounds 0.6666666666666666 .. 2

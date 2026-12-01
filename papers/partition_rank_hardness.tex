@@ -4,12 +4,12 @@
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \DeclareMathOperator{\prk}{prk}\DeclareMathOperator{\sr}{sr}\DeclareMathOperator{\supp}{supp}
-\title{Partition rank of $d$-tensors is NP-hard for every $d\ge 4$ over every field}
+\title{Partition rank of $d$-tensors is NP-hard, and hard to approximate, for every $d\ge 4$ over every field}
 \author{math-research archive (result R094, pending audit)}
 \date{December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-Partition rank (Naslund) generalizes slice rank (Tao) by allowing each rank-one term to split the tensor factors into any two nonempty blocks. NP-hardness of slice rank for 3-tensors is known (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer, SODA 2021). We give a one-line reduction from 3-tensor slice rank to $d$-tensor partition rank for every $d\ge4$: the copy tensor $C_k(T)=\sum T_{abc}\,x_ay_bz_cw^1_c\cdots w^k_c$ satisfies $\prk(C_k(T))=\sr(T)$ over every field. The proof is a contraction argument whose key step chooses the contracting vector on an information set of a kernel, which makes it work over $\mathbb F_2$.
+Partition rank (Naslund) generalizes slice rank (Tao) by allowing each rank-one term to split the tensor factors into any two nonempty blocks. NP-hardness of slice rank for 3-tensors is known (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer, SODA 2021). We give a one-line reduction from 3-tensor slice rank to $d$-tensor partition rank for every $d\ge4$: the copy tensor $C_k(T)=\sum T_{abc}\,x_ay_bz_cw^1_c\cdots w^k_c$ satisfies $\prk(C_k(T))=\sr(T)$ over every field. The proof is a contraction argument whose key step chooses the contracting vector on an information set of a kernel, which makes it work over $\mathbb F_2$. We also show that slice rank, hence partition rank for $d\ge4$, is NP-hard to approximate within some constant factor $1+\delta$ over every field, via a gap version of the vertex cover gadget of Bl\"aser et al.\ together with a self-contained antichain labelling (constant edge sums).
 \end{abstract}
 
 \section{Definitions}
@@ -43,6 +43,32 @@ For every $d\ge4$ and every field $F$, deciding $\prk(A)\le r$ for $d$-tensors o
 \begin{proof}
 Bl\"aser et al.\ (SODA 2021, Thm.~1.4/5.1) prove that deciding $\sr(T)\le r$ is NP-hard; their reduction builds a $\{0,1\}$ tensor supported on the edges of a 3-partite hypergraph labelled as an antichain and uses the Tao--Sawin lemma (slice rank of a tensor with antichain support and nonzero coefficients equals the minimum vertex cover of the support), whose proof is valid over any field. The map $T\mapsto C_{d-3}(T)$ is polynomial-time and preserves the value by Theorem~\ref{thm}. Over a finite field a decomposition into $r$ terms is a polynomial-size certificate.
 \end{proof}
+
+
+\section{Inapproximability}
+\begin{lemma}[constant-sum labelling]\label{lab}
+Let $H$ be a $3$-partite $3$-uniform hypergraph in which every edge either contains a vertex of degree one (a \emph{private} vertex) or belongs to a set $M$ of pairwise vertex-disjoint edges, and no two distinct edges with private vertices share both of their other two vertices. Then there are labels, injective on each part, such that every edge has the same label sum $K$. Consequently the edge set is an antichain in the product of the three label orders.
+\end{lemma}
+\begin{proof}
+Let $N$ be the number of vertices and $K=4^{N+5}$. Give fresh powers $4^j$ to two vertices of each $M$-edge and set the third to $K$ minus their sum; give fresh powers to all remaining vertices of degree $\ge2$; give each private vertex $K$ minus the labels of the other two vertices of its edge. Every label is $\alpha K+\sum_j \epsilon_j4^j$ with $\alpha,\epsilon_j\in\{-1,0,1\}$, and such balanced base-4 expansions are unique. Distinct vertices receive distinct signed sets of powers: this is clear for non-private vertices, and for private vertices it follows from the hypothesis on edges with private vertices and from the disjointness of $M$. If $e\le e'$ coordinatewise and both sums equal $K$, then $e$ and $e'$ have equal labels in every part, hence $e=e'$.
+\end{proof}
+
+\paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge. Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
+
+\begin{lemma}[gap]\label{gap}
+$9n+\tfrac13\,\mathrm{minUnsat}(\varphi)\le \mathrm{VC}(G_\varphi)\le 9n+\mathrm{minUnsat}(\varphi)$.
+\end{lemma}
+\begin{proof}
+Upper bound: the $9n$ true-literal nodes of an optimal assignment plus one node per unsatisfied clause. Lower bound: in a minimum cover replace each private vertex by another vertex of its edge. On each gadget the local edges form an $18$-cycle on the literal nodes, so the cover uses $9+\mathrm{ex}_k$ of them with $\mathrm{ex}_k\ge0$, and $\mathrm{ex}_k=0$ only for the two alternating sets. Read the assignment from gadgets containing an alternating set (arbitrary otherwise, where $\mathrm{ex}_k\ge1$). A clause edge left unsatisfied is covered by a false literal node; a consistent gadget has at most $\mathrm{ex}_k$ such nodes in the cover and an inconsistent one at most $3\le3\,\mathrm{ex}_k$ used literal nodes, each in at most one clause edge. So $\mathrm{minUnsat}\le3\sum_k\mathrm{ex}_k=3(\mathrm{VC}-9n)$.
+\end{proof}
+
+\begin{theorem}[R095]
+Let $(\varepsilon,B)$ be such that, for 3-CNF with every variable occurring at most $B$ times, distinguishing satisfiable formulas from formulas with $\mathrm{minUnsat}\ge\varepsilon m$ is NP-hard (e.g.\ $B=5$, Feige 1998). Then over every field it is NP-hard to approximate $\sr$ of 3-tensors, and $\prk$ of $d$-tensors for every $d\ge4$, within factor $1+\varepsilon/(81B)$.
+\end{theorem}
+\begin{proof}
+Copy cycles map $\psi$ ($m$ clauses) to $\varphi$ with $n=3m$ variables, preserving satisfiability, and $\mathrm{minUnsat}(\varphi)\ge\mathrm{minUnsat}(\psi)/B$: from an assignment of $\varphi$ set each original variable to its first copy; each newly falsified 3-clause uses a disagreeing copy, at most $B$ per variable whose copies disagree, and each such variable violates a cycle 2-clause. By Lemma~\ref{gap}, YES instances have $\sr=9n$ and NO instances $\sr\ge 9n+\varepsilon m/(3B)=9n(1+\varepsilon/(81B))$. Theorem~\ref{thm} transfers the gap to $\prk(C_{d-3}(T))$.
+\end{proof}
+Checks (\texttt{experiments/s22/r541\_gap.py}, \texttt{r542\_label.py}, \texttt{r542\_two.py}): for 9 formulas (up to $n=48$, $\mathrm{minUnsat}\in\{0,1,2\}$) the labelled gadget is 3-partite with constant edge sums, injective labels and an antichain edge set; on these and on 36 further unlabelled instances the bounds of Lemma~\ref{gap} hold, in fact with $\mathrm{VC}=9n+\mathrm{minUnsat}$ in every case.
 
 \section{Computational checks}
 Exact partition rank over $\mathbb F_2$ by SAT (all bipartitions, all multisets of term types; archive scripts \texttt{experiments/s22/r537\_copy.py}, \texttt{r538\_check.py}): $d=4$: 320 random $T$ with $n\le4$, 30 adversarial $T$ supported on the $z$-indices of a random linear form, 5 dense $n=4$; $d=5$: 115 random $T$ with $n\le3$. In all 470 cases $\prk(C_k(T))=\sr(T)$.

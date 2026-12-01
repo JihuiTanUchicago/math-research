@@ -1,0 +1,8 @@
+m=1 n=3 |E|=55 3partite=True constsum=True injective=True antichain=True minUnsat=0 VC-9n=0 OK
+m=12 n=36 |E|=696 3partite=True constsum=True injective=True antichain=True minUnsat=1 VC-9n=1 OK
+m=4 n=12 |E|=232 3partite=True constsum=True injective=True antichain=True minUnsat=0 VC-9n=0 OK
+m=11 n=33 |E|=638 3partite=True constsum=True injective=True antichain=True minUnsat=1 VC-9n=1 OK
+m=11 n=33 |E|=638 3partite=True constsum=True injective=True antichain=True minUnsat=1 VC-9n=1 OK
+m=1 n=3 |E|=55 3partite=True constsum=True injective=True antichain=True minUnsat=0 VC-9n=0 OK
+m=12 n=36 |E|=696 3partite=True constsum=True injective=True antichain=True minUnsat=1 VC-9n=1 OK
+m=2 n=6 |E|=116 3partite=True constsum=True injective=True antichain=True minUnsat=0 VC-9n=0 OK

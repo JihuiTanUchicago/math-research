@@ -245,3 +245,10 @@ Lower: take a minimum cover S; swap each free node for a literal node of its uni
 *Checks* (r541_gap.py; exact VC by SAT with cardinality constraints, minUnsat by RC2 MaxSAT): 36 bom instances (n = 9 to 33), including 6 unsatisfiable ones (minUnsat = 1, VC = 9n + 1): bounds held in all.
 
 *Dependencies / caveats.* Uses BILPS Lemma 5.3 (antichain labelling; their explicit label formulas contain index typos) and the cycle structure of the gadget as described in their Section 5. No new field assumption.
+
+## Round 542: R095 made self-contained (own antichain labelling)
+
+- Constant-sum labelling lemma: if every edge of a 3-partite 3-uniform hypergraph has a private (degree-one) vertex or lies in a matching M, and no two edges with private vertices share both other vertices, then labels injective per part with all edge sums equal to K exist (fresh powers 4^j, M-edges closed to K, private vertices set to K minus the rest; injectivity by uniqueness of balanced base-4 expansions). Constant sums plus injectivity give an antichain.
+- Re-partitioned gadget: literal cycle node c_i in part i mod 3 (positive iff i even), private local free node in the third part, 3-clauses on parts 0,1,2, 2-clauses on parts 0,1 plus private node in part 2; three literal nodes per (part, polarity) per variable. The lemma applies with M = 3-clause edges, so BILPS Lemma 5.3 is no longer needed. Gap lemma unchanged.
+- Checks: r542_label.py (8 formulas) and r542_two.py (minUnsat = 2, n = 48): 3-partite, constant sums, injective, antichain, and VC = 9n + minUnsat in all cases.
+- Paper papers/partition_rank_hardness.tex extended with the inapproximability section (3 pages).
