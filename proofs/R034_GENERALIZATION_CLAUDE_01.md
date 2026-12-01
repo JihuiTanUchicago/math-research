@@ -2955,3 +2955,34 @@ survive the addition of an arbitrary second \(l\): a second unit needs the speci
 \(L=\{g^dx,g^dy\}\) makes \(sL=g^{d}\big(g^{-d}s\,(x+y)\big)\) a translate of \(P'\) with \(S\)-variable \(g^{-d}s\); the family \(-d/2\)
 is the analogous midpoint case. Together with section 99 (rows \(\le1\) for \(\lambda=3\), \(\le2\) for \(\lambda=2\)), this
 gives an explicit target for an R068 proof (\(|\sigma|=1\), \(|L|=2\)) by the method of R067; not written yet.
+
+## 101. R068: support lemma for one group of the mixed form (round 447)
+
+Setting of R067 but with an arbitrary set \(L=L_X\cup L_Y\) and \(\varepsilon=0\): \(P'=s(x+y)\), \(P=\sigma(x+y)+sL\), \(\sigma=g^ds\);
+\(e\) is the \(X\)-shift of \(g^d\). As in R067 the groups of \(t\) decouple. In the \(X\)-group let \(\alpha_t\) (\(t\ne x\)) and \(\gamma_t\) be
+the coefficients of \(t\cdot P'\) and \(t\cdot P\). The \(X^2S\) part is (pairs = classes with \(S\)-variable \(s\))
+\[\textstyle\sum_{t\ne x}\alpha_t\{t,x\}+\sum_{t\ne x}\gamma_t\{t-e,x-e\}+\sum_t\gamma_t\sum_{l\in L_X,\,l\ne t}\{t,l\};\]
+\(L_Y\) enters only the \(yzw\)-outputs, not the equations.
+
+**Lemma R068.** If \(|L_X|\ge2\), or \(L_X=\{l\}\) with \(l\ne x-e\), then in every combination with vanishing \(X^2S\) part
+\[\operatorname{supp}\gamma\setminus\{x\}\ \subseteq\ T^*:=\big(\{x-e\}\cup L_X\big)\cap\big(\{x+e\}\cup(L_X+e)\big),\qquad |T^*|\le |L_X|+1,\]
+and \(\alpha\) is determined by \(\gamma\) (\(\alpha_u=[u\in L_X]\gamma_x+[u=x-e]\gamma_{x+e}\)).
+
+*Proof.* Pairs through \(x\) give the formula for \(\alpha\). Take \(u\notin\{x,x-e\}\cup L_X\) and \(l_j\in L_X\) with \(l_j\ne x-e\) (it exists by
+hypothesis). The pair \(\{u,l_j\}\) occurs only in \(\gamma_u\{u,l_j\}\) (the term \(\gamma_{l_j}\{l_j,u\}\) needs \(u\in L_X\); a term
+\(\{t-e,x-e\}\) needs \(l_j=x-e\)), so \(\gamma_u=0\). Hence \(\operatorname{supp}\gamma\subseteq\{x,x-e\}\cup L_X\). Now take \(t\) in this set, \(t\ne x\),
+and \(u=t-e\notin\{x\}\cup L_X\cup\{x-e\}\) (if \(u=x-e\) then \(t=x\)). The pair \(\{u,x-e\}\) occurs in \(\gamma_t\{t-e,x-e\}\) and
+otherwise only as \(\gamma_u\{u,l\}\) with \(l=x-e\in L_X\), where \(\gamma_u=0\). So \(\gamma_t=0\) unless \(t-e\in\{x\}\cup L_X\). \(\square\)
+
+For \(L_X=\emptyset\) the solution is the one of the \(Y\)-group in R067 (\(\alpha_{x-e}=\gamma_{x+e}\), \(\gamma_x\) free), and for
+\(L_X=\{x-e\}\) it is the constant chain \(V'\). So in every case the \(X\)-group contributes an explicit
+space of dimension at most \(|L_X|+3\), determined by the coincidences among \(x\pm e\), \(l\pm e\).
+
+**Verification** (`r449.py`, `r449_results.txt`): computed kernel support versus \(T^*\), \(|L_X|=2\), all six group
+permutations, all \(d,x\), all pairs \(L_X\), random \(L_Y\) of size 0 to 2: \(p=7\) (\(\lambda=2,3\)): 3 780 each; \(p=11\) (\(\lambda=2,3\)):
+29 700 each; no violation.
+
+**Use.** With R068 the \(\varepsilon=0\) case of \(|\sigma|=1\) reduces to finitely many coincidence types (which of
+\(l_i\in\{x+e,x-2e\}\), \(l_i-l_j=\pm e\) hold), each with an explicit span; section 100 says only the type
+\(L_X=\{x-e,x-2e\}\) gives a second unit when \(|L|=2\). Writing out the types and the \(\varepsilon=1\) case is the
+remaining step for \(|\sigma|=1\).

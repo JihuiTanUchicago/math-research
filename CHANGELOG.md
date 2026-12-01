@@ -867,3 +867,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 446 — 2026-12-01
 
 - (|sigma|,|L|)=(1,2): the two-unit configurations are exactly four explicit families (r448.py, p=7 and 11). Section 100. No registry change.
+
+## Round 447 — 2026-12-01
+
+- New: R068 (PENDING AUDIT), support lemma for one group of the mixed form with any L (eps=0). Section 101; r449.py verification at p=7,11.

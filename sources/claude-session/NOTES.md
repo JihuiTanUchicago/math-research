@@ -4699,3 +4699,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6qc (round 445) R067 in manuscript. (1,2) exhaustive: same bound, same 2-unit count as (1,1); eps=1 can give 2 units.
 
 ## 6qd (round 446) (1,2) second unit: eps0 L={g^-d a,g^-2d a}; eps1 L={g^d x,g^d y} or {g^-d/2 x, g^-d/2 y}.
+
+## 6qe (round 447) R068 support lemma proved; remaining for |sigma|=1: coincidence types + eps=1.

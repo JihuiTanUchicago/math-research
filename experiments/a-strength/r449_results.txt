@@ -1,0 +1,4 @@
+p 7 lam 3 support lemma checked 3780 violations 0
+p 7 lam 2 support lemma checked 3780 violations 0
+p 11 lam 3 support lemma checked 29700 violations 0
+p 11 lam 2 support lemma checked 29700 violations 0
