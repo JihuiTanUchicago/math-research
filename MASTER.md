@@ -251,3 +251,7 @@ All 54 mutually exclusive leaves and the overlapping rank-nine diagnostic parent
 ## R034 decision checkpoint: quotient gauge on mixed ranks
 
 On unrestricted, owner-free leaves of ranks 9 through 13 the radical partners can be cleared on the symplectic pivot columns. This implies the exact rank check. The rank-ten 00 pilot returned UNKNOWN (90 s). The rank-fourteen harmonic control passed independent multiplication. A separate partial-input certificate fixes 36 of 210 labeled pure columns at lambda three. No leaf was closed or split; the queue contains 54 leaves. [Proof, code and replay](experiments/exterior-lb/r034_generalization/decision_p7/QUOTIENT_GAUGE.md).
+
+## R034 coordinate-support cut and running comparisons
+
+At p=7 and lambda=3 the rank-fourteen encoder now requires at least fifteen active pure coordinate columns. A replayable certificate checks all 228486 marked records for the fourteen-column case. The harmonic calibration retains LB39. Unrestricted timed runs are in progress at ranks 10 and 14 with prefix 00. No frontier leaf is closed. [Derivation and replay](experiments/exterior-lb/r034_generalization/decision_p7/COORDINATE_SPAN_CHECK.md).

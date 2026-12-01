@@ -122,6 +122,20 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
     from pure_probes import add_constraints
     boxes, columns = add_constraints(lines,target,active,pair_index,forced_zero,full=not short_probes,cube=cube)
     print(f"pure projection probes={boxes} column tests={columns}",flush=True)
+    if p == 7 and lam == 3 and rho == 14 and 3 not in cube:
+        # Each target needs one pure edge. The checked coordinate-span
+        # certificate forces an extra column beyond these fourteen choices.
+        def column(pair):
+            j = pair_index[pair]
+            return "(or " + " ".join(row[j] for row in active) + ")"
+        target_edges = [list(combinations(q[1:],2)) for q in sorted(target)]
+        used = {edge for triple in target_edges for edge in triple}
+        extra = [column(pair) for pair in pairs if pair[0]>=2 and pair not in used]
+        for triple in target_edges:
+            for a,b in combinations(triple,2):
+                extra.append(f"(and {column(a)} {column(b)})")
+        lines.append("(assert (or " + " ".join(extra) + "))")
+        print("coordinate-span certificate: at least 15 active pure columns",flush=True)
     if rho == p+1:
         # LB47: normalize the last projected pair using a symplectic
         # change of basis on that pair (GL(2,2)=Sp(2,2)).

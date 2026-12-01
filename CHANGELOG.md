@@ -1112,3 +1112,7 @@ On unrestricted, owner-free leaves of ranks 9 through 13 the radical partners ca
 ## Round 502 — 2026-12-01
 
 - 2+2 case (i): (2,2) generator made complete; B+B (2,3) nearly done; A+A (2,2) in progress; no SAT found.
+
+## R034 coordinate-support cut and running comparisons
+
+At p=7 and lambda=3 the rank-fourteen encoder now requires at least fifteen active pure coordinate columns. A replayable certificate checks all 228486 marked records for the fourteen-column case. The harmonic calibration retains LB39. Unrestricted timed runs are in progress at ranks 10 and 14 with prefix 00. No frontier leaf is closed. [Derivation and replay](experiments/exterior-lb/r034_generalization/decision_p7/COORDINATE_SPAN_CHECK.md).
