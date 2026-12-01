@@ -701,3 +701,11 @@ Survivors need the fixed-form SAT step; shape (2,2) (superspaces of 4-dim bases,
 - A+A: excluded by FO/SO alone (round 500).
 - B+B (2,3): 48 of 87 survivors done, all UNSAT, no budget-outs; 39 remaining.
 No SAT found. Shape (2,2) not started.
+
+## Round 502: 2+2 case (i) progress; generator fix
+
+- The shape-(2,2) superspace generator of round 500 was incomplete (it stopped the \(w_1\) loop on a time budget). Replaced by a complete
+  enumeration over 2-dim subspaces of the complement-coordinate span of the 4-dim base (checked: 10,795 superspaces = \([8,2]_2\)). The (2,3)
+  results are unaffected (that branch was already complete). Done files now record every processed candidate (FO, SO or SAT outcome).
+- Progress (`r502_progress.txt`): B+B (2,3) nearly finished, all survivors UNSAT so far; A+A (2,2) about 2,100 non-split candidates processed,
+  survivors all UNSAT; no budget-outs, no SAT anywhere.

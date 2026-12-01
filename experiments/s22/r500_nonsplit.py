@@ -31,13 +31,14 @@ for K1 in R[a][da]:
                 K = tuple(sorted(rref(base + [w])))
                 if len(K) == 6 and K not in seen: seen.add(K); cands.append(list(K))
         else:
-            for w1 in range(1, 1 << 12):
-                B1 = rref(base + [w1])
-                if len(B1) < 5: continue
-                for w2 in range(w1 + 1, 1 << 12):
-                    K = tuple(sorted(rref(B1 + [w2])))
+            # complete enumeration: w1, w2 in the span of the complement coordinates (each superspace = base + 2-dim subspace of it)
+            pivots = {r.bit_length() - 1 for r in base}
+            cc = [i for i in range(12) if i not in pivots]
+            vecs = [sum(1 << cc[i] for i in range(len(cc)) if c >> i & 1) for c in range(1, 1 << len(cc))]
+            for i1 in range(len(vecs)):
+                for i2 in range(i1 + 1, len(vecs)):
+                    K = tuple(sorted(rref(base + [vecs[i1], vecs[i2]])))
                     if len(K) == 6 and K not in seen: seen.add(K); cands.append(list(K))
-                if time.time() - t0 > budget / 3: break
         for K in cands:
             if is_split(K): continue
             key = str(K)
@@ -45,9 +46,9 @@ for K1 in R[a][da]:
             if time.time() - t0 > budget: print('budget reached', stats, flush=True); sys.exit(0)
             stats['K'] += 1
             Sy, sols, full = fo_solutions(S, K)
-            if not full: stats['fo_excl'] += 1; continue
+            if not full: stats['fo_excl'] += 1; open(DONEF, 'a').write(key + '|FO\n'); continue
             sp = [x for x in full if so_test(Sy, x)]
-            if not sp: stats['so_excl'] += 1; continue
+            if not sp: stats['so_excl'] += 1; open(DONEF, 'a').write(key + '|SO\n'); continue
             stats['surv'] += 1; survivors.append(K)
             res_line = None
             if RUN_SAT:
@@ -57,6 +58,5 @@ for K1 in R[a][da]:
                     if r == 'SAT': stats['SAT'] = stats.get('SAT', 0) + 1; print('SAT FOUND on', K, x, flush=True); break
                     if r == 'UNK': stats['unk'] = stats.get('unk', 0) + 1; unk_k += 1
                 open(DONEF, 'a').write(key + f'|so_pass={len(sp)}|unk={unk_k}\n')
-            if time.time() - t0 > budget: break
 print(f'{a}+{b} shape ({da},{db}) non-split zero-reduction superspaces: {stats} ({time.time()-t0:.1f}s)', flush=True)
 print('survivor sample', survivors[:3])

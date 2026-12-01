@@ -1108,3 +1108,7 @@ On unrestricted, owner-free leaves of ranks 9 through 13 the radical partners ca
 ## Round 501 — 2026-12-01
 
 - 2+2 case (i) (2,3)/(3,2): A+A, A+B both orientations excluded; B+B 48/87 survivors UNSAT, rest pending.
+
+## Round 502 — 2026-12-01
+
+- 2+2 case (i): (2,2) generator made complete; B+B (2,3) nearly done; A+A (2,2) in progress; no SAT found.

@@ -4809,3 +4809,5 @@ Reformulation for (d) with no X-forms (useful next): vectors phi_v, psi_{e,v} in
 ## 6sf (round 500) status file written; direction: finish 2+2. Next: fixed SAT on 138 survivors, then shape (2,2).
 
 ## 6sg (round 501) finish B+B (2,3) (39 left), then shape (2,2) resumable.
+
+## 6sh (round 502) continue: B+B (2,3) resume, A+A (2,2) resume (r501_166656_166656_22.done), then A+B, B+B (2,2).
