@@ -1241,3 +1241,7 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## Round 532 — 2026-12-01
 
 - pr = tr for all 2x2x3 tensors over F2 (4095) and on sampled 2x3x3 tensors; no counterexample (F034 question).
+
+## Round 533 — 2026-12-01
+
+- pr >= tr: flattening gives only tr-type bounds /3; substitution has no single-pivot analogue; pencils not closed. Route stays paused (F034).

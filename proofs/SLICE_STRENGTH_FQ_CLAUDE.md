@@ -150,3 +150,16 @@ Decision: stop the Chow-rank attempt (F034) and move to the consolidation manusc
 - \(2\times3\times3\), 25 random tensors (`r532_233b.txt`): tr 2 (1) and tr 3 (12) UNSAT for tr \(-1\); 12 of tr 4 over the \(10^5\) budget; 5 of these rerun with
   \(3\cdot10^6\) conflicts: all UNSAT (`r532_233_hard.txt`). No counterexample.
 Evidence for the Comon-type statement (F034) in small formats; nothing proved.
+
+## Round 533: attempts at pr >= tr, and where they stop
+
+Write \(f_T=\sum_{s\le r}\ell_{s1}\ell_{s2}\ell_{s3}\), \(\ell_{sj}=a_{sj}+b_{sj}+c_{sj}\) (parts in \(x\), \(y\), \(z\)). Then \(T=\sum_s\sum_{\sigma\in S_3}a_{s\sigma1}\otimes b_{s\sigma2}\otimes c_{s\sigma3}\) and all
+other multidegree parts vanish, e.g. \((3,0,0)\): \(\sum_sa_{s1}a_{s2}a_{s3}=0\); \((2,1,0)\): \(\sum_s\sum_{\text{pos}}a\,a\,b=0\).
+1. *Flattening.* The derivatives \(\partial_{x_i}f_T\) span a space of dimension \(\mathrm{rank}(T_x)\) (the \(x\)-flattening), and each lies in the span of the \(3r\)
+   quadrics \(\ell_{sj}\ell_{sk}\); so \(\mathrm{rank}(T_x)\le3r\). This only gives \(\mathrm{pr}\ge\max\text{flattening}/3\), far from tr.
+2. *Substitution (as in R092).* Killing the \(a_{sj}\) by a linear substitution in the \(x\)-variables needs up to \(3r\) independent \(x\)-forms and destroys \(f_T\) unless
+   \(n_1\) is large; there is no analogue of a single pivot per product because each product carries three linear factors, all of which may involve \(x\).
+3. *Pencils (\(n_1=2\)).* For tensors of format \(2\times m\times m\) the tensor rank is determined by the Kronecker canonical form (Ja'Ja'); a matching lower
+   bound for pr would need control of how the \((2,1,0)\)- and \((1,2,0)\)-cancellations interact with the canonical blocks. I could not close it.
+Conclusion: no proof; the question "is the product rank of every 3-tensor equal to its tensor rank (over finite fields)" stays open in this project,
+supported by exhaustive \(2\times2\times2\), \(2\times2\times3\) data over \(\mathbb F_2\). The Chow-rank hardness route stays paused (F034).
