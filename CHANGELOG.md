@@ -1328,3 +1328,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 559 (2026-12-01)
 - R102 (PENDING AUDIT): NP-hardness within 1.36 - eps for slice rank, partition rank, slice strength of d-tensors/forms for d >= d0(eps), via bounded-degree VC (arXiv:1502.03316 Cor. 15). Hypergraph route not pursued (round 556 obstruction).
+
+## Round 560 (2026-12-01)
+- R102 audited (arXiv:1502.03316 Cor. 15, Dinur-Safra bounded degree); sqrt(2) not available for bounded degree. New direction: Question 6.1 for strength 2 via weight degeneration and regular sequences (plan recorded).
