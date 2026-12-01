@@ -335,3 +335,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R068 (round 447): R067 method (section 98) -> R068 (support lemma for one group, any L).
 
 - Round 448: section 102 uses R067, R068; no new registry node.
+
+- R069 (round 449): R067 (displacement), single-variable-group principle -> R069 (S-group for eps=1).

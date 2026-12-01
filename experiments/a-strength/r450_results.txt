@@ -1,0 +1,4 @@
+p 7 lam 2 eps=1, L={g^k x,g^k y}: units as predicted in 10584 cases, mismatches 0 ; cases with 2 unit rows 0
+p 11 lam 3 eps=1, L={g^k x,g^k y}: units as predicted in 72600 cases, mismatches 0 ; cases with 2 unit rows 0
+p 7 lam 3 eps=1, L={g^k x,g^k y}: units as predicted in 10584 cases, mismatches 0 ; cases with 2 unit rows 0
+p 11 lam 2 eps=1, L={g^k x,g^k y}: units as predicted in 72600 cases, mismatches 0 ; cases with 2 unit rows 0

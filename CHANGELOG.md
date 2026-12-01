@@ -875,3 +875,7 @@ The all-threes leaf requires 42 nonzero pure columns, subsuming all 2660 box pro
 ## Round 448 — 2026-12-01
 
 - (1,2) mixed case: eps=0 second unit proved to be (x-2e,y-c) (same as R067 family B); p=13 exhaustive (lambda=3, one permutation): at most 1 row. Section 102. No registry change.
+
+## Round 449 — 2026-12-01
+
+- New: R069 (PENDING AUDIT), S-group lemma for eps=1 explaining the (1,2) families L={g^d x,g^d y} and {g^-d/2 x,g^-d/2 y}; never two rows. Section 103; r450.py.

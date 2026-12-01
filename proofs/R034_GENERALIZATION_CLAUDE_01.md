@@ -3003,3 +3003,33 @@ among themselves, which for \(|L_X|=2\) forces \(t=l_1=x-e\), \(l_2=x-2e\) (two 
 1 119 520 configurations, at most 2 units, **at most 1 unit row**; two-unit configurations \(8112=4\cdot12\cdot13^2\), the
 four families of section 100. So for \((|\sigma|,|L|)=(1,2)\) and \(\lambda=3\) the bound "1 row" holds exhaustively at
 \(p=7\) (all permutations), \(p=11\) and \(p=13\) (one permutation each).
+
+## 103. R069: the S-group for eps = 1 explains the remaining (1,2) families (round 449)
+
+Setting: \(P'=s(x+y)\), \(P=\sigma(x+y)+s(l_X+l_Y)+xy\) with \(\sigma=g^ds\) and \(l_X=g^kx\), \(l_Y=g^ky\) (\(k\ne0\)). Index the \(S\)-variables
+by the exponent \(j\) of \(g^js\) (so \(s=0\), \(\sigma=d\)). Coefficients \(\alpha_t\) of \(t\cdot P'\) (\(t\ne0\)), \(\gamma_t\) of \(t\cdot P\), \(t\in S\).
+
+*Pairs.* A class with one \(X\)-variable is the pair of its \(S\)-variables after moving the \(X\)-variable to \(x\):
+\([tsx]=\{t,0\}\), \([t\sigma x]=\{t,d\}\), \([ts\,g^kx]=\{t-k,-k\}\); the \(S^2Y\) classes give the same pairs. So the \(S^2X\) and
+\(S^2Y\) equations coincide:
+\[\textstyle\sum_{t\ne0}\alpha_t\{t,0\}+\gamma_0\{0,d\}+\gamma_d\{d-k,-k\}+\sum_{t\ne0,d}\gamma_t\big(\{t,d\}+\{t-k,-k\}\big)=0 .\]
+*Outputs.* \(t\cdot P'\) has no \(yzw\) term; \(t\cdot P\) has exactly one, \(D_t:=[g^ts\,x\,y]\), and the \(D_t\) are distinct. So the \(S\)-group
+\(yzw\)-part of a solution is \(\sum_t\gamma_tD_t\), a unit iff \(\gamma\) is a singleton \(\delta_t\).
+
+**Lemma R069.** \(\delta_t\) extends to a solution exactly for \(t=0\) (giving \(K_0\)), for \(t=d\) when \(k=d\), and for \(t=d/2\) when
+\(k=-d/2\). The resulting unit \(D_d=[\sigma xy]\), resp. \(D_{d/2}\), is never a row together with \(K_0\), for every \(\lambda\notin\{0,1\}\).
+
+*Proof.* \(\delta_0\): \(\{0,d\}\) is cancelled by \(\alpha_d\). \(\delta_d\): \(\{d-k,-k\}\) must be a pair through 0, so \(k=d\) (\(\alpha_{-d}=1\)).
+\(\delta_t\), \(t\ne0,d\): \(\{t,d\}\) does not contain 0, so it must equal \(\{t-k,-k\}\), i.e. \(t=-k\), \(d=-2k\): \(k=-d/2\), \(t=d/2\). Rows:
+\(D_j\) is \(K_0\) with only the \(S\)-variable moved, which moves the line point by \((j,\lambda j)\), \((-j,0)\) or \((0,-\lambda j)\)
+(as in R067, family A): never from the diagonal to the diagonal. \(\square\)
+
+So the two \(\varepsilon=1\) families of section 100 are exactly these, and they never give two rows, for any \(\lambda\).
+
+**Verification** (`r450.py`, `r450_results.txt`): for all \(k\), all \(x,y,d\), all six group permutations, the computed
+units equal \(\{K_0\}\cup\{D_d:k=d\}\cup\{D_{d/2}:k=-d/2\}\): \(p=7\) (\(\lambda=2,3\)) 10 584 each, \(p=11\) (\(\lambda=2,3\)) 72 600
+each, no mismatch; no configuration with two unit rows (also for \(\lambda=2\)).
+
+**State of \((|\sigma|,|L|)=(1,2)\).** All second units found in the exhaustive data (four families) are now explained
+by proved lemmas (section 102 for \(\varepsilon=0\), R069 for \(\varepsilon=1\)). Still missing for a theorem: that no other
+combination (across \(t\)-groups, several coefficients) produces a unit, i.e. the uniqueness part.
