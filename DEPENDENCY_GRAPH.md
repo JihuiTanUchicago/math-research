@@ -487,6 +487,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R093 <- R092 substitution lemma.
 
 - Round 524: R093 extension.
+- R094 <- slice rank NP-hardness (Blaeser et al. 2021, external); new copy-contraction lemma (round 538). Independent of R092/R093.
 
 - Round 525: analysis.
 

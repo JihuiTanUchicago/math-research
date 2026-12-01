@@ -1,0 +1,1 @@
+mode d5 n=2: 100 instances, mismatches 0, (sr,prk) [((1, 1), 34), ((2, 2), 66)] (0s)

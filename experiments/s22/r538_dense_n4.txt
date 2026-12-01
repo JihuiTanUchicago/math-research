@@ -1,0 +1,1 @@
+mode dense n=4: 5 instances, mismatches 0, (sr,prk) [((4, 4), 5)] (4s)

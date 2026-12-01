@@ -196,3 +196,20 @@ Exact SAT over F2; experiments/s22/r537_*.py and .txt.
    - Partial lower bound (proved, any field): contract group 4 with a vector v whose coordinates are all nonzero (v = all-ones over F2). Every term type except l(w)R(x,y,z) becomes a slice term of the scaled tensor T3 diag_z(v), which has the same slice rank as T3. Hence if some minimal partition decomposition of C(T3) has no term l(w)R(x,y,z) with l(v) != 0 (for some admissible v), then prk(C(T3)) = sr(T3). By the 3<->4 symmetry of C(T3) the same holds with group 3 in place of group 4.
    - Evidence for equality prk(C(T3)) = sr(T3): 200 instances n=2, 60 instances n=3, 60 instances n=4 (sr from 1 to 4), no mismatch.
    - Conjecture C537: prk(C(T3)) = sr(T3) over every field. Consequence: partition rank of 4-tensors is NP-hard over every field where slice rank of 3-tensors is NP-hard (Blaeser et al., SODA 2021), since C is a polynomial-time map. The open step is the type l(w)R(x,y,z) terms in the lower bound.
+
+## Round 538: R094, copy construction gives partition rank = slice rank (proof of C537)
+
+**Theorem (R094).** Let F be any field, T3 in F^a x F^b x F^n, and for k >= 1 let
+C_k(T3) = sum_{a,b,c} T3_abc x_a y_b z_c w^1_c ... w^k_c (k copies of group 3; a (3+k)-tensor). Then prk(C_k(T3)) = sr(T3).
+
+*Upper bound.* Lift each slice term of a slice decomposition of T3: l(x)Q(y,z) -> l(x) * sum_{b,c} Q_bc y_b z_c w^1_c...w^k_c, similarly m(y)R(x,z), and p(z)S(x,y) -> (sum_c p_c z_c w^1_c...w^k_c) * S(x,y). Each lift is one partition-rank term and the lifts sum to C_k(T3).
+
+*Lower bound, by induction on k (C_0 = T3, prk = sr for 3-tensors).* Take a decomposition C_k(T3) = sum_{i=1}^r P_i into partition-rank-1 terms. Call P_i *bad* if its bipartition has the block {w^k} alone, i.e. P_i = l_i(w^k) R_i(rest); let t be the number of bad terms. Put K = intersection of ker l_i over bad terms, a subspace of F^n of dimension m >= n - t. Choose an information set I of K (|I| = m, projection of K to coordinates I bijective) and v in K with v_c = 1 for c in I. Contract group w^k with v:
+ - a bad term gives l_i(v) R_i = 0;
+ - a good term has w^k in a block of size >= 2, so contraction leaves a partition-rank-1 term (or a slice-type term when k = 1) of the remaining groups;
+ - C_k(T3) contracts to C_{k-1}(T3 diag_z(v)).
+Let S = supp(v), |S| >= m >= n - t. T3 diag_z(v) is T3 restricted to z-indices in S followed by an invertible diagonal change on those indices, so prk(C_{k-1}(T3|_S)) = prk(C_{k-1}(T3 diag_z(v))) <= r - t. Each index c outside S contributes C_{k-1}(T3[:,:,c] z_c) = z_c w^1_c...w^{k-1}_c * T3[:,:,c](x,y), one term with a single-group block {x}... more precisely one partition-rank-1 term (block {z} vs the rest when k=1; block {z,w^1..w^{k-1}} vs {x,y} in general). Hence prk(C_{k-1}(T3)) <= (r - t) + (n - |S|) <= r. By induction sr(T3) = prk(C_0) <= prk(C_{k-1}(T3)) <= prk(C_k(T3)). QED.
+
+**Corollary.** For every d >= 4 and every field F over which slice rank of 3-tensors is NP-hard (Blaeser-Ikenmeyer-Lysikov-Pandey-Schreyer, SODA 2021, via the Sawin-Tao vertex-cover connection), deciding prk(T) <= r for d-tensors over F is NP-hard: T3 -> C_{d-3}(T3) is a polynomial-time reduction preserving the value. Over finite fields the problem is in NP (a decomposition is a polynomial-size certificate), hence NP-complete.
+
+Checks (exact SAT over F2, experiments/s22/r537_copy*.txt, r538_*.txt): d = 4: 320 random + 30 adversarial (T3 supported on z-indices of a random l, Hadamard l(z) o R shape) + 5 dense n = 4; d = 5: 100 (n = 2) + 15 (n = 3). No mismatch. Note the key point was choosing v on an information set of K: this works over F2, where a vector with all coordinates nonzero in K need not exist.

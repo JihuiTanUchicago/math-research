@@ -1,0 +1,1 @@
+mode adv n=4: 30 instances, mismatches 0, (sr,prk) [((1, 1), 11), ((2, 2), 11), ((3, 3), 7), ((4, 4), 1)] (5s)
