@@ -104,7 +104,8 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                 if template:
                     slots = [(y,w),(0,z),(1,2+(i-h)%p)] if side=="a" else [(w,z),(0,2+p+i),(1,y)]
                     allowed = (v,t) in (fitted[i][int(side=="b")] if first else {tuple(sorted(slot)) for slot in slots})
-                if not allowed or (killed and v>=2):
+                redundant_scalar = side == "b" and i < 2*p-rho and (v,t) == (0,1)
+                if not allowed or (killed and v>=2) or redundant_scalar:
                     forced_zero.add(row[j])
                     lines.append(f"(assert (not {row[j]}))")
             if not killed:

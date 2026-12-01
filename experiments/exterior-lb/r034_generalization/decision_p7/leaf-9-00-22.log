@@ -1,0 +1,10 @@
+Z3 4.13.3.0
+rho=9 local=False template=False orbit=False centers=False gauge=True matching=None cube=(0, 0)
+coefficient equations emitted=8855 AND occurrences=151410
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+full incidence parity-word normalization
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=22000
+unknown
+(:reason-unknown "timeout")
+elapsed_seconds=22.48

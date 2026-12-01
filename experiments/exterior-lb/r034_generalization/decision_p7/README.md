@@ -56,3 +56,8 @@ The full coordinate group has order 336 at lambda three, giving 804,460 formal p
 ### R034 direct decision: coefficient simplification
 
 At pure rank eight the existing LB47 equations imply all 5,985 pure quartet equations. Compiling this identity and explicit zero coefficients leaves 2,870 quartic equations with 71,400 bilinear term occurrences. Unrestricted leaves 00 and 02 at rank eight timed out. The audited frontier contains 32 pending leaves across ranks 8 through 14; the next leaf is 03 at rank eight. The LB39 control passed independent multiplication at rank fourteen. The matching nonharmonic support has a replayable forced off-target coefficient. Unrestricted nonharmonic strength is still in {7,8}. [Proof and reproduction](COEFFICIENT_SIMPLIFICATION.md).
+
+
+### R034 direct decision: exact fixed-pure completion
+
+Both calibrated pure lists have cubic rank 259, leaving 35 kernel variables per row. Unrestricted mixed completion on the harmonic list recovers a verified rank-14 seven-product solution. The corresponding nonharmonic list has seven forced off-target terms, replayed independently from singleton triples. The varying-pure search now drops redundant double-row coefficients. Rank-eight 03 and rank-nine 00 timed out; 36 pending leaves cover ranks 8 through 14 with the recorded symmetry skips. The strength remains in {7,8}. [Derivation, scope and reproduction](FIXED_PURE_COMPLETION.md).
