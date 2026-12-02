@@ -224,10 +224,15 @@ If the support of a 4-tensor is an antichain both for (lex(x1,x2), x3, x4) and f
 
 For a set-multilinear quartic whose support has an injective antichain 3-projection, is str = slice covering number? (R098 proves the cubic analogue.) Exact F2 evidence: 60 supports (n = 2). The degeneration argument of R098 needs a linear factor; quartic products G H with deg G = deg H = 2 are the obstacle.
 
-## C565: geometric rank on antichain supports (round 565) [proved for the R100 graph instances (R103) and for the private-vertex/matching class (R107)]
+## C565: geometric rank on antichain supports (round 565) [FALSE in general (F038, Levi-Civita); refined to C576: generic coefficients] [proved for the R100 graph instances (R103) and for the private-vertex/matching class (R107)]
 
 Is GR(T) = slice covering number for 3-tensors with antichain support? Evidence: 41 point-count estimates (n = 3, 4, R100 graph instances). Would transfer R100-R102 hardness/inapproximability to geometric rank.
 
 ## C572: subrank of the graph tensors (round 572)
 
 Is Q(T_G) = nu(G) (matching number) for the R100 graph tensors? Proved: nu(G) <= Q(T_G) <= VC(G). F_2 SAT: equality with nu on 5 small graphs. Hardness of subrank in general remains open.
+
+
+## C576: geometric rank for generic coefficients (round 576)
+
+For an antichain support and generic nonzero coefficients, is GR = slice covering number? True on the private-vertex/matching class for all nonzero coefficients (R107); fails for special coefficients (Levi-Civita, F038).

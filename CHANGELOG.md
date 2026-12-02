@@ -1378,3 +1378,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 575 (2026-12-02)
 - R107 (PENDING AUDIT): GR(T_H) = VC(H) for the private-vertex/matching class (generalizes R103, proves C565 there); check r575_class.py (25 instances). Paper updated.
+
+## Round 576 (2026-12-02)
+- R107 audited (edge cases). F038: C565 false (Levi-Civita tensor: antichain support, sr = sc = 3, GR = 2); refined conjecture C576 (generic coefficients). Hardness results unaffected. Paper open-problems item updated.

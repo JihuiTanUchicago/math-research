@@ -1,0 +1,5 @@
+Levi-Civita mod 5 |Z|= 745 log_p= 4.109
+Levi-Civita mod 7 |Z|= 2737 log_p= 4.067
+Levi-Civita mod 11 |Z|= 15961 log_p= 4.036
+Levi-Civita mod 13 |Z|= 30745 log_p= 4.029
+dim Z = 4 (pairs of parallel vectors), so GR = 6 - 4 = 2 < sr = sc = 3
