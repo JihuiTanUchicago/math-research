@@ -551,3 +551,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R135 <- C627 (special case), F052.
 - R136 <- R122, R135; conditional on C642 for subrank.
 - R137 <- R135, R136, Sawin-Tao; links C642 to C584.
+- R138 <- C647 (refutes over F2), lemma Q(S+R) <= Q(S)+sr(R).

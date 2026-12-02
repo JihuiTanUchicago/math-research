@@ -1,0 +1,3 @@
+restriction of W(+)A equals <5> over Z: True
+F2: Q(A)>=3 True, Q(A)>=4 False
+F3: SAT did not finish (540 s)

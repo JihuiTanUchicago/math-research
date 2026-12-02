@@ -185,3 +185,7 @@ sr(T_H^{(x)2}) = tau(H^2) (Kronecker square, private indices stay private), but 
 ## F055: subrank of tight 3-tensors equals the induced matching number (round 641)
 
 False at r = 3 over every field: H = {(0,2,3), (0,4,1), (1,3,1), (2,4,0), (3,0,1)} is tight with nu_ind = 2 and Q = 3 (explicit restriction with functionals a0 - a1, b3 + b4, where the extra cells (0,4,1) and (1,3,1) cancel). True at r = 2 (R135). experiments/s22/r641_min.py, r641_cancel.py.
+
+## F056: star lemma / Q(W (+) A) <= Q(A) + 1 (round 648)
+
+False over F2: A = <5> - S with u = e0, v = (1,0,1,1,1), u' = (0,0,1,0,1), v' = (0,1,1,0,1), w = (0,0,1,1,1), w' = (0,1,0,1,0) has Q(A) = 3 and Q(W (+) A) = 5 (R138). The inductive route to C584 via one W summand at a time is closed. experiments/s22/r648_cons.py, r648_cex.py, r648_wa.py.

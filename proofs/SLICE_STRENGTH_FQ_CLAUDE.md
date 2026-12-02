@@ -1101,3 +1101,14 @@ Proved cases of the star lemma. (i) If two of u, u', w' have a common support in
 Open case: u, u', w' nonzero with pairwise disjoint supports. One-hyperplane reductions then leave <r-1> minus a rank-one tensor x (x) y (x) z with y, z of disjoint supports, which can have subrank r - 2 (F052: e000 + e111 + e222 + e012), so a finer argument is needed.
 
 Data (experiments/s22/r647_star.py, r647_disj.py): random stars: 0 failures in 400 (F2, r = 3), 300 (F3, r = 3), 150 (F2, r = 4); exhaustive disjoint case over F2 with u = e0, u' = e1, w' = e2, r = 3: 0 failures in 512.
+
+
+## Round 648: the star lemma fails; explicit superadditivity of subrank with W (R138, F056)
+
+Search (experiments/s22/r648_cons.py): in the disjoint-support case the three one-hyperplane constructions often fail (28/120 at r = 4, 21/40 at r = 5) although Q >= r - 1 holds, and at r = 5 one instance has Q(<5> - S) < 4 over F2:
+u = e0, v = (1,0,1,1,1), u' = (0,0,1,0,1), v' = (0,1,1,0,1), w = (0,0,1,1,1), w' = (0,1,0,1,0)  (S = u(x)u'(x)w + u(x)v'(x)w' + v(x)u'(x)w').
+
+Theorem (R138). Let A = <5> - S for this S (a 5x5x5 tensor with entries in {-1, 0, 1}). Over F2, Q(A) = 3 while Q(W (+) A) = 5 = Q(W) + Q(A) + 1.
+Proof. W (+) A restricts to <5> over every field: map (x, y) in F^2 (+) F^5 to M x + y in each coordinate, where M sends the basis of the W-factor to (u, v), (u', v'), (w', w) respectively; there are no cross terms in a direct sum, so the image is S + A = <5> (checked over Z, r648_wa.py). Upper bound Q(W (+) A) <= Q(A) + sr(W) = 3 + 2 (lemma Q(S + R) <= Q(S) + sr(R)). Q(A) = 3 over F2: Q >= 3 true and Q >= 4 false by exhaustive SAT (r648_wa.py; one-hot encoding, r608_sat3).
+
+Consequences. (1) C647 (the star lemma) is false over F2 (F056), so the route 'Q(W (+) A) <= Q(A) + 1' to C584 is closed: subrank can grow by 2 when W is added. (2) This is an explicit, small instance of the non-additivity of subrank under direct sums (Derksen-Makam-Zuiddam proved non-additivity via generic tensors); here one summand is W, of subrank 1. (3) C584 (Q(W^{(+)k}) = k) and C642 remain open; any proof must use the specific structure of the second summand.
