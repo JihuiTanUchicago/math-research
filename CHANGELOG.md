@@ -1767,3 +1767,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 696 (2026-12-02)
 - Cancellation-extension failures classified (r696_why.py): always 'partner picked' for x and 'partner surrounded' for x'; the cancellation step deletes pure-e_i cells of other groups that a perfect induced matching may need (explicit 6-cell example). A virtual-singleton formulation is suggested.
+
+## Round 697 (2026-12-02)
+- Index-i rules tested (r697_rule.py, r697_rule2.py): every perfect induced matching picks a cell of the cancellation group, but 1 to 2.5% also pick another pure-e_i cell; deleting only the cancellation group leaves a full support whose matchings extend only in a way equivalent to Lemma F. F066 summarises the Lemma F attempts; Lemma F deprioritised (it cannot give hardness).

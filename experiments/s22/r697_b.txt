@@ -1,0 +1,1 @@
+STATS {('pure-e_i picked count', 1, 'includes group cell', True): 2100, ('pure-e_i picked count', 2, 'includes group cell', True): 44, ('remainder', 'some PIM picks a group cell'): 2083, ('remainder', 'total'): 2083}
