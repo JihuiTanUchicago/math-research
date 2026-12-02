@@ -1,0 +1,1 @@
+(tight, Q>nu_ind): {(False, True): 21, (True, False): 13, (False, False): 24, (True, True): 1}

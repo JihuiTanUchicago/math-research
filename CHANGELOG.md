@@ -1572,3 +1572,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 638 (2026-12-02)
 - Paper consolidated: new Section 'One-shot versus asymptotic values, and natural proofs' (R128-R134 as theorems), abstract item (iv), results table rows, open problems (C627, C636, C582); 14 pages.
+
+## Round 639 (2026-12-02)
+- C627 refined: Q = nu_ind fails mostly on non-tight (wrap-around) supports; data from bipartite-sum tensors; experiments/s22/r639_bip.py, r639_tightchk.py.
