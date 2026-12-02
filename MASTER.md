@@ -295,3 +295,7 @@ Six projected coordinates detect an archived pure span passing all separate test
 ### R034. Adaptive full cubic-image checks for p=7
 
 A common two-dimensional projection separates three sampled unrestricted pure spans, with concatenated image rank 714. Seven unrestricted solver runs returned UNKNOWN on two leaves. The harmonic control matches LB39 under independent multiplication. The cover has 54 pending leaves. [Proof, replay instructions and checks](experiments/exterior-lb/r034_generalization/decision_p7/LEARN_IMAGE.md).
+
+### R034. Projected quotient rank for the two-row seven-product decision
+
+Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten observations the frozen cut rejected only four occurrences of the same starting assignment. Nine interrupted trajectories and two completed UNKNOWN continuations closed no leaf. The harmonic control independently reproduces LB39. All 54 leaves remain pending. [Derivation, counts and replay](experiments/exterior-lb/r034_generalization/decision_p7/PROJECTED_EXTENSION.md).

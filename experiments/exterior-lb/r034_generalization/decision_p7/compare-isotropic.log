@@ -1,0 +1,5 @@
+learn-plane10 directions [4, 393728, 4332808] cubic terms 20
+learn-plane14 directions [512, 6381568, 6130944] cubic terms 41
+learn-replay10 directions [4, 73728, 460704] cubic terms 15
+compare-common directions [4, 562240, 4168848] cubic terms 44
+compare-separate directions [4, 2703360, 7873384] cubic terms 36

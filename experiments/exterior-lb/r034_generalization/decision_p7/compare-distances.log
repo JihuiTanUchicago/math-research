@@ -1,0 +1,8 @@
+10 common candidates 442 excluded by fixed rank-three cut 1 histogram {0: 1, 10: 441}
+10 separate candidates 480 excluded by fixed rank-three cut 0 histogram {10: 480}
+10 triple candidates 452 excluded by fixed rank-three cut 1 histogram {0: 1, 10: 451}
+10 contracted candidates 4 excluded by fixed rank-three cut 1 histogram {0: 1, 10: 3}
+10 extension10 candidates 15 excluded by fixed rank-three cut 1 histogram {0: 1, 10: 14}
+10 rank310 candidates 2 excluded by fixed rank-three cut 0 histogram {10: 2}
+14 extension14 candidates 2 excluded by fixed rank-three cut 1 histogram {0: 1, 14: 1}
+14 rank314 candidates 1 excluded by fixed rank-three cut 0 histogram {14: 1}

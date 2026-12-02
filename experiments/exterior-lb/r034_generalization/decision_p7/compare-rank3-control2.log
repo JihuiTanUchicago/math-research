@@ -1,0 +1,29 @@
+Z3 4.13.3.0
+forced pure columns=14 residual boxes=1764
+pure projection probes=2660 column tests=3122
+rho=14 local=False template=True orbit=False centers=False gauge=False matching=None cube=(1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2)
+coefficient equations emitted=21 AND occurrences=28
+cyclic canonical parity word
+affine group minimum first digit [0, 1, 1, 3]
+full incidence parity-word normalization
+p=7 lambda=2 n=23 products=7 booleans=3542 equations=8855 timeout_ms=60000
+validated projected quotient rank >=3 17 5865 126
+initial coefficient assertions=14 deferred=7
+image_rank 259 separator pass
+violated=7 add_masks=547
+image_rank 259 separator pass
+violated=6 add_masks=1091
+image_rank 259 separator pass
+violated=5 add_masks=2179
+image_rank 259 separator pass
+violated=4 add_masks=4355
+image_rank 259 separator pass
+violated=3 add_masks=8199
+image_rank 259 separator pass
+violated=2 add_masks=16395
+image_rank 259 separator pass
+violated=1 add_masks=32787
+image_rank 259 separator pass
+sat
+elapsed_seconds=0.17
+Verified SAT witness: [([65, 8194, 131076], [5, 1026, 139264]), ([33, 4098, 4194560], [257, 514, 4198400]), ([17, 2050, 1048704], [129, 32770, 1050624]), ([9, 1026, 262208], [65, 16386, 263168]), ([5, 514, 65568], [33, 8194, 66048]), ([257, 32770, 2097168], [17, 4098, 2129920]), ([129, 16386, 524296], [9, 2050, 540672])]

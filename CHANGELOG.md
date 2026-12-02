@@ -1852,3 +1852,7 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 720 (2026-12-02)
 - Milestone: status document section 6 (rounds 701-719: R150-R159, F068-F078, open C698, C676 rank-2 case, C707, C710); paper: new paragraph "Lemma F in small dimension and in the rank-one case" with Lemma R154, Theorem R155 (d <= 4, every field) and Theorem R157/R158 (rank-one case) with proofs, open-problems item updated; PDF recompiled (19 pages).
+
+### R034. Projected quotient rank for the two-row seven-product decision
+
+Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten observations the frozen cut rejected only four occurrences of the same starting assignment. Nine interrupted trajectories and two completed UNKNOWN continuations closed no leaf. The harmonic control independently reproduces LB39. All 54 leaves remain pending. [Derivation, counts and replay](experiments/exterior-lb/r034_generalization/decision_p7/PROJECTED_EXTENSION.md).

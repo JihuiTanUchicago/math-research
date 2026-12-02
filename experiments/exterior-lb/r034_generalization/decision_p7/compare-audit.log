@@ -1,0 +1,26 @@
+common interrupted/unknown elapsed unavailable candidates 442 full image passes 0
+separate interrupted/unknown elapsed unavailable candidates 480 full image passes 0
+triple interrupted/unknown elapsed unavailable candidates 452 full image passes 0
+contracted interrupted/unknown elapsed unavailable candidates 4 full image passes 0
+extension10 interrupted/unknown elapsed unavailable candidates 15 full image passes 0
+extension14 interrupted/unknown elapsed unavailable candidates 2 full image passes 0
+rank310 interrupted/unknown elapsed unavailable candidates 2 full image passes 0
+rank314 interrupted/unknown elapsed unavailable candidates 1 full image passes 0
+mixed interrupted/unknown elapsed unavailable candidates 1 full image passes 0
+continue unknown elapsed_seconds=120.01 candidates 119 full image passes 0
+compare-common.log candidates 442 both rows in image 0 failed image 442 learned functionals 1326 planes 442
+compare-separate.log candidates 480 both rows in image 0 failed image 480 learned functionals 1440 planes 480
+compare-triple.log candidates 452 both rows in image 0 failed image 452 learned functionals 452 planes 0
+compare-contracted.log candidates 4 both rows in image 0 failed image 4 learned functionals 4 planes 0
+compare-extension10 candidates 15 rank certificates 15 later rank tests 105
+first certificate: restricted dimension 14 ideal rank 855 augmented 869 SMT checks at quotient ranks 0,1,2 passed
+compare-extension14 candidates 2 rank certificates 2 later rank tests 1
+first certificate: restricted dimension 16 ideal rank 1575 augmented 1591 SMT checks at quotient ranks 0,1,2 passed
+compare-rank310 candidates 2 rank certificates 2 later rank tests 1
+first certificate: restricted dimension 14 ideal rank 855 augmented 869 SMT checks at quotient ranks 0,1,2 passed
+compare-rank314 candidates 1 rank certificates 1 later rank tests 0
+first certificate: restricted dimension 16 ideal rank 1575 augmented 1591 SMT checks at quotient ranks 0,1,2 passed
+independent expanded-quartic / SMT bit-vector comparisons 32
+contracted candidates 4 exact vector cuts 4 previous vector equalities verified 6
+compare-mixed new mixed cuts 2 prior-cut checks 0 full-image fallback models 0
+compare-continue new mixed cuts 238 prior-cut checks 14280 full-image fallback models 0

@@ -1,0 +1,4 @@
+rho 10 projection 17 ideal rank 5865 target gain 126 matrix rank histogram {12: 2, 14: 151, 16: 870} SMT checked quotient ranks 0..3
+rho 10 rank-three solver candidates satisfying certificate 2
+rho 14 projection 20 ideal rank 13860 target gain 176 matrix rank histogram {12: 3, 14: 1, 16: 341, 18: 9080, 20: 6958} SMT checked quotient ranks 0..3
+rho 14 rank-three solver candidates satisfying certificate 1

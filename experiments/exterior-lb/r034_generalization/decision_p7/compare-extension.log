@@ -1,0 +1,5 @@
+learn-plane10 dimension 14 row 0 H rank 10 ideal rank 855 augmented 869 seconds 0.061
+learn-plane14 dimension 16 row 0 H rank 14 ideal rank 1575 augmented 1591 seconds 0.286
+learn-replay10 dimension 14 row 0 H rank 10 ideal rank 855 augmented 869 seconds 0.056
+compare-common dimension 14 row 0 H rank 10 ideal rank 855 augmented 869 seconds 0.057
+compare-separate dimension 14 row 0 H rank 10 ideal rank 855 augmented 869 seconds 0.056

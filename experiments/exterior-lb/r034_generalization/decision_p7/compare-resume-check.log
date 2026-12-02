@@ -1,0 +1,6 @@
+compare-rank314 candidates 1 rank certificates 1 later rank tests 0
+first certificate: restricted dimension 16 ideal rank 1575 augmented 1591 SMT checks at quotient ranks 0,1,2 passed
+leaf-14-33333333333333-130 candidates 1 rank certificates 1 later rank tests 0
+first certificate: restricted dimension 16 ideal rank 1575 augmented 1591 SMT checks at quotient ranks 0,1,2 passed
+replayed fixed rank-three cut, observed quotient ranks [14]
+previous adaptive rank-two checks 1

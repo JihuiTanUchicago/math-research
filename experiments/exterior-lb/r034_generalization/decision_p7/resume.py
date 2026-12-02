@@ -9,12 +9,26 @@ from cyclic_prefixes import smaller_rotation
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--seconds", type=int, default=3600)
+parser.add_argument("--checkpoint",help="continue an archived adaptive job by log filename")
 args = parser.parse_args()
 state_file = Path("frontier.json")
 state = json.loads(state_file.read_text())
 if state.get("witness") or not state["pending"]:
     raise SystemExit("Inspect witness or review all recorded UNSAT leaves.")
 leaf = state["pending"][0]
+restart = {}
+if args.checkpoint:
+    prior = next((r for r in reversed(state["runs"]) if r["log"] == args.checkpoint), None)
+    if not prior or not prior.get("adaptive_replay") or prior["result"] != "unknown":
+        raise SystemExit("The requested log needs an unrestricted adaptive UNKNOWN record.")
+    key = lambda r: (r["rho"], r["prefix"], r.get("owners", []))
+    leaf = next((item for item in state["pending"] if key(item) == key(prior)), None)
+    if leaf is None:
+        raise SystemExit("This checkpoint leaf is no longer pending.")
+    restart = {k: prior[k] for k in ("seed_in","cubic_seed","learn_image","refinement_batch","adaptive_replay")}
+    if prior.get("two_seed"):
+        restart["two_seed"] = prior["two_seed"]
+    restart["replay_logs"] = prior.get("replay_logs", []) + [prior["log"]]
 rho, prefix = leaf["rho"], leaf["prefix"]
 seconds = max(args.seconds,leaf.get("seconds",0))
 owners = leaf.get("owners", [])
@@ -25,10 +39,18 @@ if owners:
     command += ["--owners", *map(str,owners)]
 while log.exists():
     log = log.with_name(log.stem+"-retry.log")
+if restart:
+    command += ["--refinement-seed",restart["seed_in"],"--refinement-batch",str(restart["refinement_batch"]),
+                "--learn-image",restart["learn_image"],"--cubic-seed",restart["cubic_seed"]]
+    if restart.get("two_seed"):
+        command += ["--two-seed",restart["two_seed"]]
+    for archived in restart["replay_logs"]:
+        command += ["--replay-run",restart["learn_image"],archived]
+    command += ["--samples",str(log.with_suffix(".jsonl"))]
 with log.open("x") as out:
     subprocess.run(command,stdout=out,check=True)
 status = next(s for s in log.read_text().splitlines() if s in ("sat","unsat","unknown"))
-state["pending"].pop(0)
+state["pending"].remove(leaf)
 if status == "sat":
     assert verify(log,3) == rho
     state["witness"] = str(log)
@@ -36,7 +58,7 @@ elif status == "unsat":
     state["unsat_to_certify"].append({**leaf,"log":str(log)})
 else:
     state["pending"].append(leaf)
-state["runs"].append({**leaf,"result":status,"seconds":seconds,"log":str(log)})
+state["runs"].append({**leaf,**restart,"result":status,"seconds":seconds,"log":str(log)})
 from incidence_prefix import prune
 prune(state)
 temporary = state_file.with_suffix(".tmp")

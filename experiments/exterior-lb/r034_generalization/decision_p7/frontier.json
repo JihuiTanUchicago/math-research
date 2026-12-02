@@ -46,11 +46,6 @@
       "prefix": "03"
     },
     {
-      "rho": 14,
-      "prefix": "33333333333333",
-      "seconds": 130
-    },
-    {
       "rho": 12,
       "prefix": "00"
     },
@@ -281,6 +276,11 @@
     {
       "rho": 10,
       "prefix": "00"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 130
     }
   ],
   "runs": [
@@ -1360,6 +1360,157 @@
       "refinement_batch": 7,
       "packed": true,
       "learn_image": "plane"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 1800,
+      "log": "compare-common.log",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-common.json",
+      "refinement_batch": 1,
+      "learn_image": "plane",
+      "adaptive_replay": true,
+      "termination": "interrupted_without_terminal_status"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 1800,
+      "log": "compare-separate.log",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-restart10.json",
+      "refinement_batch": 1,
+      "learn_image": "plane",
+      "adaptive_replay": true,
+      "termination": "interrupted_without_terminal_status"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 1800,
+      "log": "compare-triple.log",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-common.json",
+      "refinement_batch": 1,
+      "learn_image": "isotropic",
+      "adaptive_replay": true,
+      "termination": "interrupted_without_terminal_status"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 900,
+      "log": "compare-contracted.log",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-common.json",
+      "refinement_batch": 1,
+      "learn_image": "contracted",
+      "adaptive_replay": true,
+      "termination": "interrupted_without_terminal_status"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 900,
+      "log": "compare-extension10.log",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-common.json",
+      "refinement_batch": 1,
+      "learn_image": "extension",
+      "adaptive_replay": true,
+      "termination": "interrupted_without_terminal_status"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 900,
+      "log": "compare-extension14.log",
+      "seed_in": "joint-next14.json",
+      "cubic_seed": "learn-cuts14.json",
+      "refinement_batch": 7,
+      "learn_image": "extension",
+      "adaptive_replay": true,
+      "termination": "interrupted_without_terminal_status"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 600,
+      "log": "compare-rank310.log",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-common.json",
+      "refinement_batch": 1,
+      "learn_image": "extension",
+      "adaptive_replay": true,
+      "termination": "interrupted_without_terminal_status",
+      "two_seed": "compare-two10.log"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 600,
+      "log": "compare-rank314.log",
+      "seed_in": "joint-next14.json",
+      "cubic_seed": "learn-cuts14.json",
+      "refinement_batch": 7,
+      "learn_image": "extension",
+      "adaptive_replay": true,
+      "termination": "interrupted_without_terminal_status",
+      "two_seed": "compare-two14.log"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 600,
+      "log": "compare-mixed.log",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-common.json",
+      "refinement_batch": 1,
+      "learn_image": "mixed",
+      "adaptive_replay": true,
+      "termination": "interrupted_without_terminal_status"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 120,
+      "log": "compare-continue.log",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-common.json",
+      "refinement_batch": 1,
+      "learn_image": "mixed",
+      "adaptive_replay": true,
+      "termination": "solver_unknown",
+      "replay_logs": [
+        "compare-mixed.log"
+      ]
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 130,
+      "seed_in": "joint-next14.json",
+      "cubic_seed": "learn-cuts14.json",
+      "learn_image": "extension",
+      "refinement_batch": 7,
+      "adaptive_replay": true,
+      "two_seed": "compare-two14.log",
+      "replay_logs": [
+        "compare-rank314.log"
+      ],
+      "result": "unknown",
+      "log": "leaf-14-33333333333333-130.log"
     }
   ],
   "unsat_to_certify": [],
