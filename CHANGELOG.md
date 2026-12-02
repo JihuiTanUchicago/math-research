@@ -1589,3 +1589,5 @@ Three coefficient functionals yield exact bilinear constraints of ranks 20, 58, 
 ### R034 matched rank-14 dual measurements
 
 The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and without the three duals. Exact elementary basis changes reduced input occurrences from 28847 to 22876. Four measurements closed no leaf. The restart union has 133 coordinates, with 54 leaves pending. [Proof and actual comparisons](experiments/exterior-lb/r034_generalization/decision_p7/PAIRED_DUALS.md).
+## Round 642 (2026-12-02)
+- C642: Q = nu_ind on 1090/1090 degree-2 tight supports (fails at degree 3); graph reformulation (non-surrounding independent sets); experiments/s22/r642_deg.py.

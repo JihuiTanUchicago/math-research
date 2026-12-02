@@ -309,3 +309,7 @@ C636 update (round 637): solved for q >= q0(n, eps) (R134, Schwartz-Zippel on a 
 C627 update (round 639): on bipartite-sum supports (a_u + b_v mod p) Q > nu_ind in 43 of 117 F2 cases, 42 of them non-tight; so the conjecture must be restricted to tight supports (about 270 tight cases, 2 exceptions). experiments/s22/r639_bip.py, r639_tightchk.py.
 C627 update (round 640): threshold 2 PROVED (R135): on tight supports Q >= 2 iff nu_ind >= 2, via the slice/star structure lemma. Next: Q >= r iff nu_ind >= r?
 C627 update (round 641): FALSE in the induced-matching form at r = 3 (F055, every field, cancellation of two extra cells sharing one coordinate). Open: the right invariant (signed/cancellation-closed matchings), and whether it is NP-hard on tight supports.
+
+## C642: subrank of degree-2 tight 3-tensors (round 642)
+
+For tight supports in which every coordinate value lies in at most two cells, is Q = nu_ind (largest independent set of the 3-edge-coloured cell graph that surrounds no degree-3 vertex)? 1090/1090 random F2 cases agree (804 with Q >= 3); degree 3 fails (F055). Is this non-surrounding independent set problem NP-hard on the realisable graphs? Both together would give NP-hardness of order-3 subrank.

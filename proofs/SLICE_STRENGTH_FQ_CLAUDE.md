@@ -1036,3 +1036,15 @@ Significance: the first proved case of C627 (Q = nu_ind on tight supports); the 
 Minimal example (experiments/s22/r641_min.py): the tight support H = {(0,2,3), (0,4,1), (1,3,1), (2,4,0), (3,0,1)} (format 4x5x5) has nu_ind = 2, nu = 3, and Q = 3 over EVERY field: with a-functionals (a3, a2, a0 - a1), b-functionals (b0, b3 + b4, b2) and c-functionals (c1, c0, c3) the restriction is exactly <3> over Z (r641_cancel.py). The diagonal cells are (3,0,1), (2,4,0), (0,2,3); the extra cells (0,4,1) and (1,3,1) share c1, and the combinations a0 - a1 and b3 + b4 send both to the same position (2,1,0) with opposite signs, so they cancel.
 
 So Q is not the induced matching number even on tight supports (C627 as stated is false for r >= 3; R135 settles r = 2). The obstruction to an induced-matching formula is algebraic cancellation between extra cells that share one coordinate and whose other coordinates can be merged into common functionals; over F2 this looks like the pendant merge seen in round 628. Any correct invariant must allow signed cancellations (Det-like, compare the R119 bound at order 4), which makes it plausible that order-3 subrank on tight supports is governed by a rank-type quantity rather than by induced matchings.
+
+
+## Round 642: degree-2 tight supports (C642)
+
+Data (experiments/s22/r642_deg.py; outputs r642_b.txt, r642_c.txt, r642_d.txt): random tight (constant-sum) supports filtered by the maximum number of cells sharing a coordinate value ('degree'):
+- degree <= 2: Q_F2 = nu_ind in all 1090 cases (804 of them with Q >= 3);
+- degree 3: 5 failures in 260 (Q = nu_ind + 1), e.g. [(0,3,1),(1,1,2),(2,2,0),(1,0,3),(1,2,1)] with nu_ind = 2, Q = 3.
+The F055 cancellation uses a coordinate value (c1) shared by three cells, consistent with this split.
+
+Graph reformulation of the degree-2 class. Let Gamma have the cells as vertices and an edge of colour f between two cells sharing their f-coordinate value; Gamma has maximum degree 3 with a proper 3-edge-colouring. A set S of cells is an induced matching of the support iff S is independent in Gamma and no vertex outside S has degree 3 with all three neighbours in S (such a vertex lies in the box of S). So nu_ind = the largest independent set of Gamma that 'surrounds' no vertex.
+
+Conjecture C642: for tight supports of degree <= 2, Q = nu_ind over every field. Open questions: (a) a proof (R135's structure lemma is the r = 2 case; the cancellation of F055 needs a value of degree 3); (b) NP-hardness of the largest non-surrounding independent set in properly 3-edge-coloured graphs of maximum degree 3 realisable as tight supports. Note: if every vertex has degree <= 2 the problem is trivial (paths and cycles); naive reductions from independent set in cubic graphs by subdividing edges do not remove the surround condition (an original vertex outside S with all its original neighbours in S is surrounded in every canonical solution). If (a) and (b) both hold, order-3 subrank is NP-hard.
