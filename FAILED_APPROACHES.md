@@ -244,3 +244,7 @@ Lemma F (C676: a tight value-degree-2 support that is full in its a-factor has a
 ## F067: pure-cell substitution in non-full restrictions (round 698)
 
 In F2 restrictions of random tight supports to <nu_ind> (experiments/s22/r698_pure.py, r698_a.txt, r698_b.txt), a pure cell (b- and c-vector both equal to e_i) exists in 99.2% of non-full and 99.1% of full cases, and deleting the e_i-values gives a restriction of the rest to <r - 1>; but for no pure cell does nu_ind drop by one in 7755 of 34948 non-full cases (22%) and 2498 of 49501 full ones. So R149-style pure-cell steps do not by themselves certify C642 in the non-full case (consistent with F062).
+
+## F068: one-sided modification for Lemma K (round 701)
+
+When the first F2 optimal restriction (A, B, C) of a random tight value-degree-2 support (r = nu_ind < d) has no zero A-column and linearly independent group matrices M_p (so by R150 no zero column is reachable with B, C fixed), a zero-column restriction keeping B fixed, or keeping C fixed, exists only in part of the cases (experiments/s22/r701_fix.py, r701_c.txt, r701_d.txt): of 6864 such cases, 2461 (36%) admit neither (B fixed fails and C fixed fails), 2050 only C-fixed, 2025 only B-fixed, 328 both. Keeping both fixed failed in all 6864, as R150 predicts. So a proof of Lemma K must move B and C together; one-factor exchange arguments do not suffice.

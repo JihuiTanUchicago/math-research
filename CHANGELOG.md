@@ -1784,3 +1784,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 ### R034. Adaptive full cubic-image checks for p=7
 
 A common two-dimensional projection separates three sampled unrestricted pure spans, with concatenated image rank 714. Seven unrestricted solver runs returned UNKNOWN on two leaves. The harmonic control matches LB39 under independent multiplication. The cover has 54 pending leaves. [Proof, replay instructions and checks](experiments/exterior-lb/r034_generalization/decision_p7/LEARN_IMAGE.md).
+## Round 701 (2026-12-02)
+- R150 (PENDING AUDIT): with (B, C) fixed, a zero A-column is reachable iff the M_p = B T_p C^T are linearly dependent (the (B, C)-image is not 1-concise), iff the off-diagonal patterns do not span ker A; corollaries: Lemma K for d > r^2 and when a whole a-group vanishes; Lemma K' is the diagonal case.
+- F068: one-sided modification (B fixed or C fixed) fails for Lemma K in 36% of the hard F2 cases (r701_fix.py); both-fixed failed in all 6864, as R150 predicts.

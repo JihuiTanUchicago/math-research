@@ -1,0 +1,1 @@
+STATS {'both single fixes fail': 1224, ('B fixed ok, C fixed ok, both fixed ok', (False, False, False)): 1224, ('B fixed ok, C fixed ok, both fixed ok', (False, True, False)): 1035, ('B fixed ok, C fixed ok, both fixed ok', (True, False, False)): 1021, ('B fixed ok, C fixed ok, both fixed ok', (True, True, False)): 148}

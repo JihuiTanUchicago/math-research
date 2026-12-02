@@ -1516,3 +1516,21 @@ Diagonal restrictions (r699_diag.py, r699_d1.txt, r699_d2.txt): B, C with all M_
 ## Round 700: Lemma K data at scale
 
 experiments/s22/r700_K.py (r700_a.txt, r700_b.txt; F2, random tight value-degree-2 supports with r = nu_ind < d): the first optimal restriction found by SAT already has a zero A-column in 11181 cases; in the remaining 614 a restriction of some Z - G_p to <r> exists (SAT). Lemma K held in all 11795 cases (together with round 698: 12152 checks, no failure).
+
+
+## Round 701: Lemma K as a conciseness question (R150)
+
+Setting: (A, B, C) restricts T = T_Z (first dimension d) to <r>, r < d. Write M_p = B T_p C^T (r x r) and, for each index pair (j, k), m_jk = (M_p[j, k])_{p} in F^d. The identity sum_p a_p (x) M_p = <r>, read entrywise in (j, k), says A m_jk = delta_jk e_j.
+
+Proposition (R150). Let S = span{m_jk} and W = span{m_jk : j != k}. Then W is in ker A, m_11, ..., m_rr are independent modulo ker A, S = <m_jj> (+) W, and the following are equivalent:
+(a) there is a restriction (A', B, C) of T to <r> with a zero A'-column;
+(b) A has a zero column, or S != F^d;
+(c) A has a zero column, or the M_p are linearly dependent, i.e. (I (x) B (x) C)T is not concise in its first factor;
+(d) A has a zero column, or W != ker A.
+Proof. (A', B, C) is a restriction iff every row satisfies Psi(A'_i) = E_ii, Psi(x) = sum_p x_p M_p, i.e. A'_i in A_i + ker Psi. Psi(x)[j, k] = x . m_jk, so ker Psi = S^perp. If A has no zero column, a zero column p is reachable iff some kappa in S^perp has kappa_p != 0 (take A' = A - A[:, p] kappa^T / kappa_p), iff e_p not in (S^perp)^perp = S; such p exists iff S != F^d. S^perp = 0 iff the d vectors vec(M_p) are independent, giving (c). Since A m_jj = e_j, the m_jj are independent and meet ker A trivially, so dim S = r + dim W and S = F^d iff dim W = d - r = dim ker A, giving (d). Valid over any field. QED.
+
+Corollaries. (1) Lemma K holds when d > r^2 (dim S <= r^2). (2) Lemma K holds if some optimal restriction has an a-group p all of whose cells vanish (M_p = 0). (3) Lemma K' (round 699) is the case W = 0: then S has dimension r < d.
+
+Data (experiments/s22/r701_K.py, r701_a.txt, r701_b.txt; F2): among 10411 first SAT solutions without a zero column, S != F^d in 1948 (1865 diagonal, 83 non-diagonal with W a proper subspace of ker A) and S = F^d in 8463 (W = ker A of dimension 1 in 8135, 2 in 328); the identity kerPsi = 0 <=> dim W = dim ker A held in all cases. For the 8463 cases a different (B, C) is needed; F068 shows that changing only one of B, C is not enough in 36% of them.
+
+Next: Lemma K is now: if Q(T) = r < d, some restriction to <r> has a (B, C)-image that is not 1-concise. A natural route is a dimension count on the set of all (B, C)-parts (the variety of restrictions), or showing that among optimal restrictions one with W = 0 (diagonal, Lemma K') exists in the non-full case; round 699 data says diagonal restrictions exist in only 81% of non-full cases, so the count must allow W != 0.

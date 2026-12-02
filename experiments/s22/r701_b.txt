@@ -1,0 +1,1 @@
+STATS {'zero column': 98600, ('diag', False, 'kerPsi>0', False): 4183, ('diag', False, 'kerPsi>0', True): 53, ('diag', True, 'kerPsi>0', True): 944, ('kerPsi=0: offrank, kerA', 1, 1): 4013, ('kerPsi=0: offrank, kerA', 2, 2): 170, ('kerPsi>0', False): 4183, ('kerPsi>0', True): 997, ('offrank == dim kerA', False): 997, ('offrank == dim kerA', True): 4183}
