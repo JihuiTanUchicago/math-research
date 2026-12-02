@@ -7,10 +7,10 @@ def dsum(*Ts):
     for T,d in Ts:
         cells+= [tuple(c[f]+off[f] for f in range(3)) for c in T]; off=[off[f]+d[f] for f in range(3)]
     return cells, off
-which=sys.argv[1]
+which=sys.argv[1]; P=int(sys.argv[2]) if len(sys.argv)>2 else 3
 if which=='ww':
     H,d=dsum((W,[2,2,2]),(W,[2,2,2]))
-    print("F3: Q(W+W)>=3 ?", Qge_sat(d,H,3,3), flush=True)
+    print(f"F{P}: Q(W+W)>=3 ?", Qge_sat(d,H,3,P), flush=True)
 elif which=='www':
     H,d=dsum((W,[2,2,2]),(W,[2,2,2]),(W,[2,2,2]))
     print("F3: Q(W+W+W)>=4 ?", Qge_sat(d,H,4,3), flush=True)

@@ -1,0 +1,1 @@
+F5: one-hot SAT for Q(W+W)>=3 did not finish in 500 s (R140 proves Q = 2 over every field)
