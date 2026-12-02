@@ -1609,3 +1609,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 648 (2026-12-02)
 - R138: explicit superadditivity Q(W + A) = Q(W) + Q(A) + 1 over F2 for a 5x5x5 A; star lemma C647 refuted (F056); experiments/s22/r648_cons.py, r648_cex.py, r648_wa.py.
+
+## Round 649 (2026-12-02)
+- R138 data: F3 decision inconclusive (SAT timeout), no r = 4 failures in 600 random stars over F2; experiments/s22/r649_f3.py.

@@ -1112,3 +1112,10 @@ Theorem (R138). Let A = <5> - S for this S (a 5x5x5 tensor with entries in {-1, 
 Proof. W (+) A restricts to <5> over every field: map (x, y) in F^2 (+) F^5 to M x + y in each coordinate, where M sends the basis of the W-factor to (u, v), (u', v'), (w', w) respectively; there are no cross terms in a direct sum, so the image is S + A = <5> (checked over Z, r648_wa.py). Upper bound Q(W (+) A) <= Q(A) + sr(W) = 3 + 2 (lemma Q(S + R) <= Q(S) + sr(R)). Q(A) = 3 over F2: Q >= 3 true and Q >= 4 false by exhaustive SAT (r648_wa.py; one-hot encoding, r608_sat3).
 
 Consequences. (1) C647 (the star lemma) is false over F2 (F056), so the route 'Q(W (+) A) <= Q(A) + 1' to C584 is closed: subrank can grow by 2 when W is added. (2) This is an explicit, small instance of the non-additivity of subrank under direct sums (Derksen-Makam-Zuiddam proved non-additivity via generic tensors); here one summand is W, of subrank 1. (3) C584 (Q(W^{(+)k}) = k) and C642 remain open; any proof must use the specific structure of the second summand.
+
+
+## Round 649: field dependence and minimality of R138 (data only)
+
+- Over F3 the decision 'Q(A) >= 4' for the R138 tensor A did not finish in 560 s with the one-hot SAT encoding (r649_f3.py, r649_f3.txt); R138 stays an F2 statement. Since the coefficients of A differ between characteristics (overlapping cells of S add up), the example may change in characteristic 0.
+- Minimality: 600 further random stars at r = 4 over F2 (r649_r4.txt) and the exhaustive disjoint case at r = 3 give no instance with Q(<r> - S) <= r - 2; r = 5 is the smallest size where a failure was found.
+- Remark: Q(W (+) A) - Q(A) = 2 = sr(W) is the largest possible jump for a W summand, by Q(S + R) <= Q(S) + sr(R).
