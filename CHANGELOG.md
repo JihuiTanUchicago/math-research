@@ -1500,3 +1500,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 615 (2026-12-02)
 - R124 tensors have only torus symmetry (12 instances); C614 parked; STATUS_CLAUDE_2026-12-02d.md.
+
+## Round 616 (2026-12-02)
+- Paper: new Discussion section (consequences for lower-bound methods, relation to natural-proof barriers and the laser method, what is not implied).
