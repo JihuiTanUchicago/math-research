@@ -1551,3 +1551,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 631 (2026-12-02)
 - C582: sr of tensor squares equals tau of the Kronecker square; lower bound tau(HxH') >= max(tau nu', nu tau'); F054 (naive squaring does not pin tau(H^2)); experiments/s22/r631_sq.py.
+
+## Round 632 (2026-12-02)
+- R130: near-maximal slice rank (>= (1-eps) n) is large but coNP-hard to decide on {0,1} tensors (also GR, partition rank); natural-proofs interpretation added to the paper; experiments/s22/r632_thresh.py 180/180.

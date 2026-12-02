@@ -1,0 +1,4 @@
+PASS 180/180
+10 log_q fraction bound (q=2): 5.8
+50 log_q fraction bound (q=2): -10170.8
+200 log_q fraction bound (q=2): -763683.0
