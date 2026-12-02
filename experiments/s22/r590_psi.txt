@@ -1,0 +1,13 @@
+|H|=2 psi=2 codim~(p=7)=1.45 codim~(p=11)=1.55
+|H|=3 psi=3 codim~(p=7)=2.50 codim~(p=11)=2.68
+|H|=4 psi=4 codim~(p=7)=2.72 codim~(p=11)=2.93
+|H|=3 psi=2 codim~(p=7)=1.82 codim~(p=11)=1.90
+|H|=3 psi=2 codim~(p=7)=1.82 codim~(p=11)=1.90
+|H|=4 psi=4 codim~(p=7)=2.61 codim~(p=11)=2.83
+exact stratum formula check (p=7): brute count vs sum_S (p-1)^{N-|S|} p^{E-c(S)}
+2 345793 345793 True
+3 308503 308503 True
+4 1418641 1418641 True
+3 1171639 1171639 True
+3 1171639 1171639 True
+4 1745233 1745233 True

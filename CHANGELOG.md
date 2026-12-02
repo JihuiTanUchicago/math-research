@@ -1420,3 +1420,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 589 (2026-12-02)
 - F041 (order 3 without private index fails; GR point counts r589_gr.txt). R115: analytic-rank version of R114.
+
+## Round 590 (2026-12-02)
+- R116: strength of degree-D forms hard within factors linear in D (VC/2 <= str <= VC on the R114 forms via codim of the singular locus); stratification verified exactly over F7.

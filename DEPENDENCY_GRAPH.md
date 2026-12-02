@@ -529,3 +529,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R113 <- definition of subrank (restriction), C584; feeds C572 for disjoint unions of triangles.
 - R114 <- labelling lemma, Sawin-Tao covering lemma, R097, R099, R106-style stratification, hypergraph vertex cover hardness (Sachdeva-Saket, Guruswami-Saket).
 - R115 <- R114, R104 counting.
+- R116 <- R114, singular-locus bound for strength, stratification (as R103/R106).
