@@ -1,0 +1,1 @@
+nu=3, min m_f=4: Q_F2>=4 ? False [0s]

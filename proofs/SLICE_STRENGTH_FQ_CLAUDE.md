@@ -730,3 +730,12 @@ Corollary 2 (hardness of subrank). Over every field:
 Order 3 remains open (the bound reduces to bipartite matching, polynomial).
 Checks: r600_bound.txt (Q_F2 <= min over free factors of m(T) on random order-4 tensors, no violation; earlier 16 + 1 instances of Q(T_H) = nu).
 Remark: the same Det argument shows Q(T) <= m(T) is a 'term-rank' bound for subrank with one free factor; C598 (all factors constrained) is false in char != 2, consistent with the need for a free factor.
+
+## Round 601: order 3; subrank vs slice rank on hypergraph tensors (R120)
+
+Order 3. For R100 graph tensors, min over free factors of m_f(T_G) equals nu(G) in only 30 of 300 random graphs (r601_mf.txt); smallest gap: 6 vertices, 8 edges, nu = 3, min m_f = 4, while Q_F2 = 3 (r601_ex.txt), so C572 survives but R119 does not prove it. More generally, for order 3 every m_f is a bipartite matching number, computable in polynomial time, so on any family where R119 is tight the subrank is easy: order-3 hardness of subrank needs a different upper bound.
+
+Theorem (R120, subrank vs slice rank and Ryser's conjecture). For a k-partite k-uniform hypergraph H with private indices (order k+1, over any field):
+  Q(T_H) = nu(H) (R119),  sr(T_H) = prk(T_H) = GR_{k+1}(T_H) = border sr = VC(H) = tau(H) (R114, R117).
+Hence sup_H sr(T_H)/Q(T_H) over this family equals the best constant in Ryser-type bounds tau <= c nu for k-partite hypergraphs. In particular: sr <= 2 Q on all order-4 hypergraph tensors (Aharoni's theorem, Ryser's conjecture for k = 3), and Ryser's conjecture (tau <= (k-1) nu) is equivalent to sr(T_H) <= (k-1) Q(T_H) for all such tensors of order k+1; the ratio k - 1 is attained (projective-plane hypergraphs, when they exist).
+The asymptotic value Q~ = 2^{max_P min_i H(P_i)} (R110/R111 apply: the supports are tight) lies between nu and tau.

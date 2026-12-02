@@ -1455,3 +1455,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 600 (2026-12-02)
 - R119: free-factor matching bound Q(T) <= m(T) (hyperdeterminant-type expansion, any field); C597 proved; first NP-hardness and inapproximability of subrank (order >= 4).
+
+## Round 601 (2026-12-02)
+- Order 3: R119 bound not tight for graph tensors (270/300), C572 survives (Q_F2 = nu on the smallest gap example); R120: sr/Q on hypergraph tensors equals the Ryser ratio tau/nu.
