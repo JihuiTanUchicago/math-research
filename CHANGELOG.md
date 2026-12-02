@@ -1702,3 +1702,5 @@ One cubic functional excludes the pure spans of four archived assignments for ev
 ### R034 joint projected image checkpoint
 
 Six projected coordinates detect an archived pure span passing all separate tests. Fresh models fill the six- and seven-dimensional projections. Three unrestricted runs were UNKNOWN; 54 leaves remain pending. Rank-14 and rank-10 restart unions have 217 and 203 coordinates. [Proof and actual checks](experiments/exterior-lb/r034_generalization/decision_p7/JOINT_IMAGE.md).
+## Round 676 (2026-12-02)
+- C676 (Lemma F): full-factor case of C642 (Q = smallest dimension d implies nu_ind = d), 204351/204351 tight F2 cases; structure: all a-group matrices diagonal with invertible D; Cauchy-Binet selection argument nearly works (fails in 50/433000 F2 cases). R136 realisations have d >= T + 1, so this route needs a new gadget with d = T.

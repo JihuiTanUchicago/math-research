@@ -1,0 +1,1 @@
+STATS {'not full': 68068, ('full', 'nu_ind == d', True): 101488}
