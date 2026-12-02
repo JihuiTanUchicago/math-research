@@ -1461,3 +1461,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 602 (2026-12-02)
 - R121: border subrank bound and hardness; Q of powers of hypergraph tensors = matching number of Kronecker powers (fixed powers NP-hard, limit 2^{max_P min H(P_f)} polynomial-time). Paper subrank section extended (R120, R121).
+
+## Round 603 (2026-12-02)
+- Literature check for R119-R121 (no prior subrank hardness found); STATUS_CLAUDE_2026-12-02c.md. Next target chosen: border rank of graph-glued W tensors.
