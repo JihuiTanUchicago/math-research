@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=()):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy"):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -327,10 +327,21 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
             factors, observed = read_candidate()
             assert observed == target_masks
         else:
-            for mask in refinement_seed:
-                if mask not in deferred:
-                    raise ValueError(f"seed mask outside deferred equations: {mask}")
-                lines.append(deferred.pop(mask))
+            packer = None
+            if packed:
+                from packed_quartets import PackedQuartets
+                packer = PackedQuartets(n,names,pair_index,forced_zero,packed_order)
+                lines.extend(packer.definitions())
+            def activate(masks):
+                if any(mask not in deferred for mask in masks):
+                    raise ValueError("mask outside deferred equations")
+                scalar = [deferred.pop(mask) for mask in masks]
+                if packer is None:
+                    return scalar
+                assertions = packer.assertions(masks)
+                print(f"packed coordinates={len(masks)} vector equalities={len(assertions)}",flush=True)
+                return assertions
+            lines.extend(activate(refinement_seed))
             if refinement_seed:
                 print(f"replayed coefficient assertions={len(refinement_seed)}",flush=True)
             print(f"initial coefficient assertions={emitted-len(deferred)} deferred={len(deferred)}",flush=True)
@@ -361,7 +372,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                 assert errors <= deferred.keys()
                 batch = sorted(errors)[:refinement_batch]
                 print(f"violated={len(errors)} add_masks=" + ",".join(map(str,batch)),flush=True)
-                reply = evaluate("\n".join(deferred.pop(mask) for mask in batch))
+                reply = evaluate("\n".join(activate(batch)))
                 if reply:
                     raise RuntimeError(reply)
             print(f"elapsed_seconds={monotonic() - start:.2f}",flush=True)
@@ -390,6 +401,8 @@ if __name__ == "__main__":
     parser.add_argument("--full-word", action="store_true")
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
+    parser.add_argument("--packed-order",choices=("greedy","prefix"),default="greedy")
+    parser.add_argument("--packed", action="store_true", help="pack activated off-target equations by coordinate triple")
     parser.add_argument("--refinement-seed", help="JSON array of distinct off-target quartet masks to assert initially")
     parser.add_argument("--refinement-batch",type=int,default=0,help="add up to this many violated off-target coefficients per Z3 check")
     parser.add_argument("--owners",type=int,nargs="+",default=[])
@@ -403,6 +416,8 @@ if __name__ == "__main__":
                 and all(type(mask) is int for mask in refinement_seed)
                 and len(set(refinement_seed))==len(refinement_seed)):
             parser.error("a refinement seed requires a batch and distinct integer masks")
+    if args.packed and not args.refinement_batch:
+        parser.error("packed mode requires refinement")
     if args.refinement_batch < 0:
         parser.error("negative refinement batch")
     if args.dual_probes and args.short_probes:
@@ -422,5 +437,5 @@ if __name__ == "__main__":
         parser.error("gauge requires unrestricted factor coordinates")
     if args.orbit and args.rho != 14:
         parser.error("orbit-labelled factors are only searched at rho=14")
-    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed)
+    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order)
 

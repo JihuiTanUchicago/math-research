@@ -1002,6 +1002,58 @@
       "refinement_batch": 8855,
       "seed_in": "refinement-cold.json",
       "seed_out": "refinement-union.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 150,
+      "log": "scalar-union14.log",
+      "encoding": "scalar",
+      "refinement_batch": 8855,
+      "seed_in": "refinement-union.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 150,
+      "log": "packed-union14.log",
+      "encoding": "prefix",
+      "refinement_batch": 8855,
+      "seed_in": "refinement-union.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 150,
+      "log": "greedy-union14.log",
+      "encoding": "greedy",
+      "refinement_batch": 8855,
+      "seed_in": "refinement-union.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 150,
+      "log": "representative-leaf14.log",
+      "encoding": "scalar",
+      "refinement_batch": 32,
+      "seed_in": "representative-eight.json",
+      "termination": "log incomplete"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 40,
+      "log": "representative-resumed14.log",
+      "encoding": "scalar",
+      "refinement_batch": 1,
+      "seed_in": "representative-next.json",
+      "seed_out": "representative-final.json"
     }
   ],
   "unsat_to_certify": [],

@@ -267,3 +267,7 @@ Reconciled both verified ZIP archives from run 46680280469. The unrestricted pre
 ## R034 incremental coefficient checks
 
 The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignments across two time-limited runs. Both ended UNKNOWN. The reusable seed has 4071 original off-target equations. The harmonic template was verified against LB39; the queue remains at 54 pending leaves. [Exactness and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COEFFICIENT_REFINEMENT.md).
+
+### R034 seven-product decision checkpoint
+
+The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The 116-coordinate restart seed blocks all archived rejections. The unrestricted verdict remains UNKNOWN, with 54 pending leaves. [Proof, measurements and replay](experiments/exterior-lb/r034_generalization/decision_p7/PACKED_QUARTETS.md).

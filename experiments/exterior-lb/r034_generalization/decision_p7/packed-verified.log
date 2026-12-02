@@ -1,0 +1,3 @@
+packed-control2.log: products=7, target_terms=14, rho=14
+LB39 factor-by-factor equality up to pair swaps and permutation; pure columns 14
+coordinate permutation [1, 0, 2, 8, 7, 6, 5, 4, 3, 10, 9, 15, 14, 13, 12, 11, 17, 16, 22, 21, 20, 19, 18]
