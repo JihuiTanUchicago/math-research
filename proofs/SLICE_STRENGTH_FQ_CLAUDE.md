@@ -757,3 +757,10 @@ Next idea: use degenerations instead of slice decompositions for the upper bound
 ## Round 605: obstruction for the GR route to border-rank hardness (F047)
 
 Observation. The GR = VC arguments (R103, R106, R114) need a factor (the contracted one) in which every index w has a link that is a single monomial, i.e. every w is private to one edge. Then for a non-private vertex u the slice x_u (x) M_u contains the distinct private vectors z_e of all edges e at u, so rank(M_u) = deg(u). Consequently every decomposition obtained from vertex slices costs sum_{v in C} deg(v) >= |E| (private vertices cost 1 per edge), and indeed rank = border rank = |E| on these tensors (the private flattening has rank |E|). Without private indices GR can drop below VC (F041: H = {0,1}^3). So GR-based lower bounds cannot be matched by slice-based upper bounds on these gadgets: border-rank hardness needs either a different lower bound (Koszul-Young flattenings, substitution method) or upper bounds from genuine degenerations rather than slice decompositions (F047).
+
+## Round 606: mixed free-factor polynomials for C572 (F048)
+
+Generalization of R119 at order 3 (proved, any field): for every split [q] = I1 u I2 u I3 the polynomial
+  P(Y) = sum over bijections sigma_1 of I2 u I3, sigma_2 of I1 u I3, sigma_3 of I1 u I2 (signed) of prod_{i in I1} Y_{i, sigma_2(i), sigma_3(i)} prod_{i in I2} Y_{sigma_1(i), i, sigma_3(i)} prod_{i in I3} Y_{sigma_1(i), sigma_2(i), i}
+satisfies P(<q>) = 1, and its expansion on (A (x) B (x) C) T forces q support elements labelled by classes with coordinate f pairwise distinct among elements of classes != f. So Q(T) <= B(T) := max q such that every split admits such a configuration.
+Test on R100 graph tensors (r606_mixed.txt, ILP): B = nu in 14 of 120 graphs; the 8-edge example has nu = 3, B = 4 = min_f m_f, while Q_F2 = 3. So mixed splits add nothing beyond min_f m_f on these instances; the order-3 hyperdeterminant analogue with all three indices permuted vanishes identically (sign argument). C572 needs higher-degree invariants (F048).

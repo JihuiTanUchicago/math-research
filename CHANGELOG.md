@@ -1470,3 +1470,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 605 (2026-12-02)
 - F047: structural obstruction for C604 via GR and slice decompositions; C604 needs new tools.
+
+## Round 606 (2026-12-02)
+- Mixed free-factor bound B(T) (generalizes R119 at order 3) proved but not tight for C572 (F048).

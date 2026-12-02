@@ -152,3 +152,7 @@ Rank-one vertex slices with 0/1 coefficients require rectangle links; antichain 
 ## F047: GR lower bound plus slice upper bound for border rank (round 605)
 
 GR = VC needs private (monomial-link) indices in the contracted factor; these force vertex slices of rank deg(u), so slice decompositions cost |E| and border rank = |E| on these gadgets. Border-rank hardness needs a different lower bound or degeneration-based upper bounds.
+
+## F048: mixed free-factor determinant polynomials for C572 (round 606)
+
+The split polynomials (degree q) give Q <= B(T) with B = min_f m_f on tested graph tensors (14/120 equal to nu); the fully permuted order-3 analogue vanishes. C572 needs other invariants.
