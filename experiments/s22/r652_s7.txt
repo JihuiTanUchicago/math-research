@@ -1,0 +1,1 @@
+C7_223 counts [3, 2, 2] Q>=k True Q>=k+1 False

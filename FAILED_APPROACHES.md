@@ -189,3 +189,7 @@ False at r = 3 over every field: H = {(0,2,3), (0,4,1), (1,3,1), (2,4,0), (3,0,1
 ## F056: star lemma / Q(W (+) A) <= Q(A) + 1 (round 648)
 
 False over F2: A = <5> - S with u = e0, v = (1,0,1,1,1), u' = (0,0,1,0,1), v' = (0,1,1,0,1), w = (0,0,1,1,1), w' = (0,1,0,1,0) has Q(A) = 3 and Q(W (+) A) = 5 (R138). The inductive route to C584 via one W summand at a time is closed. experiments/s22/r648_cons.py, r648_cex.py, r648_wa.py.
+
+## F057: Det-type and support-functional bounds for odd cycles and W sums (round 652)
+
+The order-3 Det bounds m_{fg} are >= k+1 on C_{2k+1} and = 2 on W; support functionals give Q~ >= k + 1 for odd cycles unless the colour counts are (1,k,k) (R139), and Q~(W + W) = 3.78. So neither certifies C642 for balanced odd cycles or C584, although F2 SAT gives Q = k (C7, C9 balanced) and Q(W + W) = 2.

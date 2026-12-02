@@ -1618,3 +1618,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 651 (2026-12-02)
 - Paper: new Section 11 'Toward NP-hardness of order-3 subrank' (R135-R138, F055, conditional corollary from C642), abstract item (v), two table rows, open problems shortened; 16 pages.
+
+## Round 652 (2026-12-02)
+- R139: Q = k for odd-cycle tensors with colour counts (1,k,k) via support functionals; F057 (Det and support functional bounds insufficient elsewhere); experiments/s22/r652_qt.py, r652_bal.py, r652_sat.py.

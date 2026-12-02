@@ -327,3 +327,4 @@ C647 update (round 648): FALSE over F2 at r = 5 (R138, F056). C584 itself remain
 ## C650: superadditivity with W in characteristic 0 (round 650)
 
 Is there A over C (or Q) with Q(W (+) A) = Q(A) + 2? R138 gives one over F2 (Q(A) = 3, Q(W (+) A) = 5); in characteristic 0 the same A has GR >= 4 (analytic rank 4.13 at p = 17), so the F2 proof does not transfer. Natural certificate wanted: GR(A) = r - 2 with A = <r> - (image of W).
+C642 update (round 652): single odd cycles with colour counts (1,k,k) proved (R139); balanced colourings (Q = k over F2 for C7, C9) and direct sums remain open (F057).

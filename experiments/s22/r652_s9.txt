@@ -1,0 +1,1 @@
+C9_333 counts [3, 3, 3] Q>=k True Q>=k+1 False
