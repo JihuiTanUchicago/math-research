@@ -156,3 +156,4 @@ None read in full; used only to position the uncapped formulation of strength as
 - Swernofsky (APPROX 2018): tensor rank NP-hard to approximate within 1 + 1/1852.
 - Novelty check round 592: no prior inapproximability for slice/partition rank, no hardness for geometric/analytic rank, strength or border ranks found.
 - Shitov, How hard is the tensor rank? (arXiv:1611.01559): tensor rank complexity equals existential theory of the field; symmetric rank NP-hard. Hillar-Lim, Most tensor problems are NP-hard (arXiv:0911.1393).
+- Depth-3 circuits: Chow rank of a set-multilinear cubic = homogeneous Sigma Pi Sigma top fan-in, tensor rank = set-multilinear Sigma Pi Sigma top fan-in (e.g. Peleg-Shpilka-Volk arXiv:2209.04177; Raz, tensor rank and formula lower bounds); gap at most d!.
