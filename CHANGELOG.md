@@ -1411,3 +1411,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 586 (2026-12-02)
 - Disjoint-support case of R113: proved for r = 3 (singleton supports, every field); F040 records why the hyperplane route fails for r >= 4; SAT witnesses saved (r586_wit*.txt).
+
+## Round 587 (2026-12-02)
+- R113 disjoint case, r = 4 with one outside index: 30/30 F3 instances satisfy Q >= 3 (z3); explicit restriction when q_2 = s_1 = 0 and a quadratic in lambda has a nonzero root; possible field dependence noted.
