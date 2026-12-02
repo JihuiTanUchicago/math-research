@@ -294,3 +294,4 @@ For generic coefficients on an R124 support, is T_Phi oblique only if the NAE fo
 ## C620: hardness of symmetric subrank (round 620)
 
 For S_H (symmetrized hypergraph tensor, char >= 5): nu(H) <= Q_s(S_H) <= psi(H) (singular-locus bound). Is Q_s(S_H) = nu(H)? Would give NP-hardness of symmetric subrank (order 4).
+C620 is FALSE over C (F050): Q_s(S_H) >= 2 for a single hyperedge.

@@ -160,3 +160,7 @@ The split polynomials (degree q) give Q <= B(T) with B = min_f m_f on tested gra
 ## F049: order-3 encoding of 3DM via z_c + w_e (round 618)
 
 Q equals the bipartite matching number of the (a,b)-projection on 14/14 instances, not the 3DM matching number; private-type gadgets at order 3 reduce to bipartite matching.
+
+## F050: symmetric subrank equals matching number (C620) (round 621)
+
+False over algebraically closed fields: one hyperedge already gives y1^4 + y2^4 as a product of four linear forms, so Q_s(S_H) >= 2 with nu = 1. Possible replacement guess Q_s = 2 nu (over C), not pursued.

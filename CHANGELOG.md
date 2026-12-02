@@ -1519,3 +1519,5 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 ### R034 seven-product decision checkpoint
 
 The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The 116-coordinate restart seed blocks all archived rejections. The unrestricted verdict remains UNKNOWN, with 54 pending leaves. [Proof, measurements and replay](experiments/exterior-lb/r034_generalization/decision_p7/PACKED_QUARTETS.md).
+## Round 621 (2026-12-02)
+- C620 refuted over algebraically closed fields (F050); symmetric subrank route parked.

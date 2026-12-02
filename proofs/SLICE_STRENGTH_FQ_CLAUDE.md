@@ -835,3 +835,7 @@ Construction: S_H = sum_{sigma in S_4} sigma(T_H) on V = V1 + V2 + V3 + E; its q
 (2) Lower bound (char not dividing 24): substituting x_a = x_b = x_c = z_e = y_i for the edges of a matching and 0 elsewhere gives s = 24 sum y_i^4, so Q_s(S_H) >= nu(H).
 (3) Upper bound via singular loci (char not dividing 4): if s(Ly) = c sum_{i<=r} y_i^4 then Sing(s o L) contains L^{-1}(Sing s), so r = codim Sing(sum y_i^4) <= codim V(grad f_H) = psi(H) (R116). This gives only nu <= Q_s <= psi, too weak for hardness; the R119 Det bound for the symmetrized tensor is also weak (m(S_H) can be close to |E|).
 Status: symmetric subrank hardness open (C620).
+
+## Round 621: C620 is false over algebraically closed fields (F050)
+
+A symmetric restriction <r> = A^{(x)4} S_H is (char >= 5) the same as a linear substitution with f_H(Ly) = c sum_{i<=r} y_i^4. Over an algebraically closed field, y_1^4 + y_2^4 = prod_{j=1}^4 (y_1 - zeta_j y_2) with zeta_j^4 = -1. For a single hyperedge e = (a, b, c), substitute x_a, x_b, x_c, z_e by these four linear forms and every other variable by 0: f_H(Ly) = y_1^4 + y_2^4. Hence Q_s(S_H) >= 2 already when nu(H) = 1, and C620 (Q_s = nu) fails over C (and over fields containing a primitive 8th root of unity; over F5, -1 is not a fourth power, consistent with the inconclusive z3 runs in r621_qs5.txt). For r >= 3 the Fermat quartic is irreducible, so one edge cannot produce more; the natural guess becomes Q_s(S_H) = 2 nu(H) over C, still sandwiched by psi(H) from above. Not pursued further (F050).
