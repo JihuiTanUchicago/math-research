@@ -1761,3 +1761,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 694 (2026-12-02)
 - Hard core of Lemma F: local repair to a vanishing cell works in 4089/4101 cases with the neighbourhood of the cancellation group and always globally (r694_repair.py); hard-core components have d <= 5 in the data; 19 tight all-pairs d = 3 obstructions, of which the hybrid bound certifies only 3 as non-full.
+
+## Round 695 (2026-12-02)
+- Cancellation deletion lemma: a genuine cancellation group has parallel pure vectors e_i; deleting the e_i-values leaves a full support with d - 1 a-values. Extension by a cell of the group works in 4284/4309 hard-core remainders, fails in 25 (r695_canc*.py). No CAS available for the planned Groebner check.

@@ -1,0 +1,1 @@
+STATS {('c-parallel', 'first PIM extends', True, 'some PIM extends', True): 2031, ('c-parallel', 'first PIM extends', False, 'some PIM extends', False): 9, ('b-parallel', 'first PIM extends', True, 'some PIM extends', True): 110, ('c-parallel', 'first PIM extends', False, 'some PIM extends', True): 2, ('b-parallel', 'first PIM extends', False, 'some PIM extends', False): 1}

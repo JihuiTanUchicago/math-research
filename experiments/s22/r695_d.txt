@@ -1,0 +1,1 @@
+STATS {('c-parallel', 'first PIM extends', True, 'some PIM extends', True): 2068, ('remainder: some cancellation group works', True): 2180, ('b-parallel', 'first PIM extends', True, 'some PIM extends', True): 122, ('c-parallel', 'first PIM extends', False, 'some PIM extends', False): 11, ('remainder: some cancellation group works', False): 11}
