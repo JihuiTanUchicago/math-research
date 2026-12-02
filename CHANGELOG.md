@@ -1476,3 +1476,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 607 (2026-12-02)
 - Paper consolidated: new title and abstract covering all measures, R116 moved to Strength, new Border versions section, refreshed open problems and references.
+
+## Round 608 (2026-12-02)
+- C572: 8-edge gap example proved Q = nu = 3 over every field (rank-one private slices pin coordinates); SAT over F3/F5 timed out.

@@ -764,3 +764,10 @@ Generalization of R119 at order 3 (proved, any field): for every split [q] = I1 
   P(Y) = sum over bijections sigma_1 of I2 u I3, sigma_2 of I1 u I3, sigma_3 of I1 u I2 (signed) of prod_{i in I1} Y_{i, sigma_2(i), sigma_3(i)} prod_{i in I2} Y_{sigma_1(i), i, sigma_3(i)} prod_{i in I3} Y_{sigma_1(i), sigma_2(i), i}
 satisfies P(<q>) = 1, and its expansion on (A (x) B (x) C) T forces q support elements labelled by classes with coordinate f pairwise distinct among elements of classes != f. So Q(T) <= B(T) := max q such that every split admits such a configuration.
 Test on R100 graph tensors (r606_mixed.txt, ILP): B = nu in 14 of 120 graphs; the 8-edge example has nu = 3, B = 4 = min_f m_f, while Q_F2 = 3. So mixed splits add nothing beyond min_f m_f on these instances; the order-3 hyperdeterminant analogue with all three indices permuted vanishes identically (sign argument). C572 needs higher-degree invariants (F048).
+
+## Round 608: the 8-edge gap example has Q = nu = 3 over every field
+
+SAT/z3 over F3, F5 did not finish (500 s). Hand proof instead. Parts X = {0,1}, Y = {2,3}, Z = {4,5}; edges (0,2),(1,2),(1,3) (private p1,p3,p4 in Z), (0,4),(1,5) (private p2,p5 in Y), (2,5),(3,4),(3,5) (private p6,p7,p8 in X). The Y-space has dimension 4 (coordinates 2, 3, p2, p5), so a restriction to <4> uses an invertible map on Y, and the four Y-slices
+  y2: x0 z_p1 + x1 z_p3 + x_p6 z5,  y3: x1 z_p4 + x_p7 z4 + x_p8 z5,  y_p2: x0 z4,  y_p5: x1 z5
+must be mapped by (A, C) to four diagonal 4x4 matrices spanning all diagonal matrices. The images of y_p2 and y_p5 are rank <= 1 and nonzero, hence A x0, C z4 are multiples of e_i and A x1, C z5 multiples of e_j (i != j). Diagonality of the image of y2 forces C z_p1 in <e_i>, C z_p3 in <e_j>, A x_p6 in <e_j>; of y3 forces C z_p4 in <e_j>, A x_p7 in <e_i>, A x_p8 in <e_j>. So all four images are supported on {i, j}, spanning at most 2 dimensions: contradiction. Hence Q = 3 = nu over every field, while min_f m_f = 4.
+Pattern: slices at private indices are rank one (x_u z_v) and pin coordinates; a general C572 proof may follow by iterating this pinning (next target).
