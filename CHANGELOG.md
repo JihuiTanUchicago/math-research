@@ -1479,3 +1479,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 608 (2026-12-02)
 - C572: 8-edge gap example proved Q = nu = 3 over every field (rank-one private slices pin coordinates); SAT over F3/F5 timed out.
+
+## Round 609 (2026-12-02)
+- C572: decomposition form of restrictions, lemma Q(S+R) <= Q(S) + sr(R), Gallai-Edmonds reduction (needs additivity and the factor-critical case); open.
