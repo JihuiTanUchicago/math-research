@@ -1,0 +1,8 @@
+cubic graphs isomorphic to Q3 cube: [False, False, False, False, False, False]
+pairwise edge-coloured isomorphic to first: [True, True, True, True, True, True]
+bipartite: [False, False, False, False, False, False]
+example [(3, 1, 3), (0, 0, 0), (1, 3, 1), (0, 2, 3), (1, 2, 2), (2, 1, 2), (3, 0, 1), (2, 3, 0)]
+Wagner (Mobius ladder M8): True
+alpha(Gamma) = 3
+nu_ind = 2
+F3 Q>=3: True (one-hot SAT, r608_sat3.Qge_sat, run earlier this round)

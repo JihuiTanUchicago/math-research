@@ -211,3 +211,10 @@ Structure: in Z_cl the cell graph is a cubic multigraph K (the centres) whose ed
 - Even pendant paths remove the surround constraint at their centre (then nu_ind = alpha and the 2-subdivision would carry MIS hardness), but a centre with a pendant has only two K-edges, so K has maximum degree 2: easy.
 The R136 gadgets put the hardness in centre-centre edges (attachment cell next to clause cell); the cost-free protection of a true-literal attachment comes from the adjacent clause centre, and every subdivision of that edge (m = 1, 2, 3 checked by hand) forces the protecting vertex out of I in both literal states, so the clause constraint is lost.
 Consequence: either mixed subdivision patterns are needed, or the reduction must keep adjacent centres and C663 must be extended to them (deleting a centre neighbour can raise nu_ind).
+
+## F061: linearity does not replace tightness in C642 (round 666)
+
+All non-tight counterexamples to Q = nu_ind found in rounds 663-665 contain two cells sharing two coordinate values, which tightness forbids (equal labels in two coordinates force the third). So the natural guess was that C642 / L* need only linearity (two cells share at most one value). This is false in general: the linear, non-tight support
+  {(3,1,3), (0,0,0), (1,3,1), (0,2,3), (1,2,2), (2,1,2), (3,0,1), (2,3,0)}
+(format 4x4x4, every value in exactly two cells, all eight cells are centres, cell graph = Wagner graph M8 with a proper 3-edge-colouring, alpha = 3) has nu_ind = 2 but Q >= 3 over F2 (SAT, Q = 3) and over F3 (one-hot SAT). Six random hits, all isomorphic as edge-coloured graphs (experiments/s22/r666_lin.py, r666_c.txt, r666_d.txt, r666_cube.py, r666_cube.txt).
+In the class of R145 (every component of the cell graph contains a non-centre) no linear counterexample was found: 186 linear non-tight supports and 49 centres with a non-centre neighbour all satisfy Q = nu_ind and L*, and 63 linear tight supports with 102 such centres as well.

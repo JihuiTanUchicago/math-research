@@ -1664,3 +1664,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 665 (2026-12-02)
 - R145: C642 on tight degree-2 supports whose cell-graph components each contain a non-centre (includes all R136 instances) is equivalent to the local lemma L* (delete a non-centre neighbour, or a centre neighbour together with z). This removes the need for an NP-hard family with non-adjacent centres (F060): order-3 subrank hardness now reduces to L* alone (C665). F2: 61/61 tight cases. Paper: Proposition R145 in Section 11 (PDF 17 pages).
+
+## Round 666 (2026-12-02)
+- F061: linear (two cells share <= 1 value) but non-tight Wagner-graph support with nu_ind = 2 and Q = 3 over F2 and F3: linearity cannot replace tightness when a component has only centres. Inside the R145 class no linear counterexample (249 random supports, 151 centres checked for L*). C665 refined.

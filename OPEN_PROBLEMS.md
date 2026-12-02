@@ -343,6 +343,8 @@ C663 update (round 664): piece (b) is harder than expected (F060): uniform subdi
 For tight supports with every value in <= 2 cells and a centre z (no private value) having a non-centre neighbour: is Q(T_Z) <= max over y in N(z) of Q(T_{Z_y}), where Z_y = Z - y for non-centre y and Z_y = Z - {y, z} for centre y? By R145 this is equivalent to C642 on the class containing the R136 instances, so it alone implies NP-hardness of order-3 subrank. Contains C663 (all neighbours non-centres). F2: 61/61 tight cases with adjacent centres (r665_lstar.py); fails on non-tight supports exactly where Q > nu_ind, so tightness must enter the proof.
 C663 update (round 665): superseded by C665 (R145 handles adjacent centres, so the search for hard instances in Z_cl, F060, is no longer needed).
 
+C665 update (round 666): the observed non-tight failures all have two cells sharing two values; but linearity alone is not enough for all-centre components (F061: Wagner-graph support, nu_ind = 2, Q = 3 over F2 and F3). Refined question: does L* (equivalently C642, via the proof of R145, which never uses tightness except through the base case R143 and the class) hold for linear value-degree-2 supports whose components each contain a non-centre? No counterexample in 186 linear non-tight + 63 tight random cases. If yes, the proof of L* only needs linearity plus a non-centre in each component.
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?
