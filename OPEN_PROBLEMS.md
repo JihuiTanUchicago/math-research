@@ -243,3 +243,7 @@ For an antichain support and generic nonzero coefficients, is GR = slice coverin
 For the R100 graph tensors, is lim GR(T_G^n)^{1/n} equal to Q~(T_G) = 2^{max_P min_i H(P_i)} (as for slice rank on tight tensors, CVZ)? For the 4-edge path tensor: is GR(T (x) T) = 6 (lower bound 6 from an induced matching; Q~^2 = 8)? A positive answer would show asymptotic GR is polynomial-time computable on a family where GR is NP-hard (R103, R110).
 
 C580 settled by R111 (round 581). Remaining: closed form of h*(G); conjecture h*(C_{3k}) = log2 k + h(1/3) (verified k <= 6).
+
+## C582: approximation hardness of SR / GR of fixed tensor powers (round 582)
+
+Is SR(T^{(x)2}) (or GR) of tight 0/1 tensors NP-hard to approximate within a constant? Padding (R112) gives only exact hardness. Data: SR(T_G^2) is not a function of VC and |E|.

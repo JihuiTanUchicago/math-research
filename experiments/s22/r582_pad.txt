@@ -1,0 +1,2 @@
+m=3: sc((A+<m>)^2) = 27 (status 0); predicted m^2+2m*SR(A)+SR(A^2) = 27
+m=7: sc((A+<m>)^2) = 83 (status 0); predicted m^2+2m*SR(A)+SR(A^2) = 83

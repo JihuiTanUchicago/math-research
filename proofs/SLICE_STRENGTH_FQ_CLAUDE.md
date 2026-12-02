@@ -565,3 +565,16 @@ Corollary. For the R100 graph tensors (tight by the labelling lemma) the asympto
 Exact values for the path tensor T (r581.txt). Powers of a tight support are tight, hence antichains, so SR(T^n) = slice covering number (Sawin-Tao). ILP: sc = 2, 6, 14 for n = 1, 2, 3, equal to the induced matching sizes of round 580. Hence Q = GR = SR on T^n for n <= 3: GR(T (x) T) = 6, GR(T^{(x)3}) = 14 (versus 2^n = 2, 4, 8 and Q~^n = 2.83, 8, 22.6).
 
 Cycles: C_{3k} (k = 1..6) give Q~ = k * 2^{h(1/3)} to 4 decimals, h(1/3) = log2 3 - 2/3; uniform P attains it (each part: k vertices of mass 2/(3k), k private indices of mass 1/(3k)). Upper bound checked numerically only.
+
+## Round 582: fixed powers stay hard (R112); cycle formula
+
+Data (r582_sq.txt): SR(T_G (x) T_G) = sc(Phi_G x Phi_G) is not a function of VC(G) and |E| (two 13-edge graphs with VC = 5 give 25 and 26) and can be below VC^2 (C3: 3 < 4; random 6-vertex graphs: 12 < 16) or above (path with 8 edges: 22 > 16).
+
+Theorem (R112). For every fixed n >= 1, computing SR(T^{(x)n}) and GR(T^{(x)n}) of tight 0/1 3-tensors T is NP-hard (exact computation), while lim SR(T^n)^{1/n} = lim GR(T^n)^{1/n} is computable in polynomial time (R111).
+Proof. Take A = T_G (R100, SR(A) = GR(A) = VC(G)) and T = A (+) <m>, a tight 0/1 tensor (direct sums of tight supports are tight). Then T^{(x)n} is, up to permuting factors, the direct sum over j of binom(n,j) m^{n-j} copies of A^{(x)j}. Slice rank is additive over direct sums (arXiv:2105.08394) and so is geometric rank (the zero set of a direct sum is the product of the zero sets). Hence
+  R(T^{(x)n}) = sum_j binom(n,j) m^{n-j} R(A^{(x)j}),  R in {SR, GR}.
+Every term satisfies binom(n,j) R(A^j) <= 2^n N^n with N = max dimension of A. Choose m = 2^n N^n + 1 (polynomial for fixed n); the base-m digits of R(T^{(x)n}) are binom(n,j) R(A^{(x)j}), and the digit of m^{n-1} is n VC(G).
+Check (r582_pad.txt): A = path tensor, m = 3, 7: sc((A (+) <m>)^2) = 27, 83 = m^2 + 4m + 6 as predicted.
+Remark: the padding destroys approximation gaps (m^n dominates), so constant-factor hardness for fixed n >= 2 remains open (C582).
+
+Cycle formula (proved). h*(C_{3k}) = log2 k + h(1/3). Rotation by three positions preserves each part, so averaging an optimal P over the rotation group keeps min_i H(P_i) (concavity, invariance). The averaged P gives weight a, b, c to the edges of the three classes, k(a+b+c) = 1; part 0 has k vertices of mass a+c and k private indices of mass b, so H(P_0) = log2 k + h(kb), similarly h(kc), h(ka). With alpha+beta+gamma = 1 one of them is <= 1/3, so the minimum is <= log2 k + h(1/3), attained at the uniform distribution.

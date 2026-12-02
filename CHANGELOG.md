@@ -1396,3 +1396,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 581 (2026-12-02)
 - R111: asymptotic GR = asymptotic SR = Q~ for tight tensors (squeeze); C580 settled; exact GR of path-tensor powers 2, 6, 14; cycle pattern Q~(C_3k) = k 2^{h(1/3)}. Paper: new section 'Asymptotic versions' (R110, R111).
+
+## Round 582 (2026-12-02)
+- R112: exact hardness of SR and GR of fixed tensor powers (padding + digit extraction), limits easy (R111); cycle formula h*(C_3k) proved; C582 (approximation for fixed powers) added. Experiments r582_*.
