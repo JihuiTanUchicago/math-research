@@ -1734,3 +1734,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 686 (2026-12-02)
 - C685 analysed: the deficiency problem is Almost 2-SAT with bounded-size clause bundles (witness constraints are inherently ternary in the deletion setting); XP known, FPT plausible, unresolved.
+
+## Round 687 (2026-12-02)
+- Hitting (deficiency) vs packing of PIM obstructions: differ in about 1.9% of random tight supports (r687_pack.py), so C642 cannot be obtained from Lemma F plus disjoint obstructions; global counting (L*) is necessary.
