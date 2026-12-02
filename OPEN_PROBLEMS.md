@@ -377,6 +377,10 @@ Is it NP-hard to decide whether a tight support with every value in at most two 
 
 C682 update (round 683): ANSWERED, PIM is polynomial (R146: it is 2-SAT). The Lemma F route cannot give hardness (F064); Lemma F remains of interest as a polynomial-time case of C642 (it would make fullness decidable in polynomial time).
 
+## C685: nu_ind parameterised by deficiency (round 685)
+
+R147 gives time O(d^k poly) for nu_ind >= d - k. Is it FPT in k? It is 'delete k a-groups so that a 2-SAT instance becomes satisfiable', but deleting group p removes the clauses of its cells and also the witness clauses (not u or not v) for the partner pairs of its cells, which do not contain the variable X_p; with two Boolean variables per group (picked cell 1 / cell 2, soft clause 'at least one') the witness clause becomes the 3-clause (not mate(y) or not u or not v). So neither the clause-deletion Almost 2-SAT (FPT, Razgon-O'Sullivan) nor its variable-deletion version applies directly. Under C642 an FPT algorithm would make 'Q >= min dimension - k' FPT in k on tight value-degree-2 supports.
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?

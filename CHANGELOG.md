@@ -1728,3 +1728,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 684 (2026-12-02)
 - R147: nu_ind >= d - k decidable in O(d^k poly) via R146 (drop k a-groups, then 2-SAT); hardness requires unbounded deficiency. Fullness is hereditary to a-subsets, so Lemma F = all minimal PIM obstructions are non-full; 366 obstruction classes found, all tested ones non-full.
+
+## Round 685 (2026-12-02)
+- Paper: Section 11 gets Proposition R146/R147 ('polynomial cases': perfect induced matchings are 2-SAT; bounded deficiency polynomial; hardness needs unbounded deficiency) (PDF 17 pages). C685: FPT status of nu_ind by deficiency; witness clauses block a direct reduction to Almost 2-SAT (Razgon-O'Sullivan, added to LITERATURE).
