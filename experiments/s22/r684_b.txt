@@ -1,0 +1,1 @@
+STATS {True: 707906, ('deficiency', 0): 309597, ('deficiency', 1): 360871, ('deficiency', 2): 36731, ('deficiency', 3): 706, ('deficiency', 4): 1}

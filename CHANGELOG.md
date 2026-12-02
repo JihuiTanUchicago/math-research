@@ -1725,3 +1725,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 683 (2026-12-02)
 - R146: perfect induced matching (all a-values used) on linear value-degree-2 supports is 2-SAT (surround + shared-value clauses at a cell = at-most-one of three cells, pairwise); verified against brute force on 1326071 random supports. F064: the full-factor route (Lemma F + PIM) cannot give NP-hardness; C682 answered.
+
+## Round 684 (2026-12-02)
+- R147: nu_ind >= d - k decidable in O(d^k poly) via R146 (drop k a-groups, then 2-SAT); hardness requires unbounded deficiency. Fullness is hereditary to a-subsets, so Lemma F = all minimal PIM obstructions are non-full; 366 obstruction classes found, all tested ones non-full.
