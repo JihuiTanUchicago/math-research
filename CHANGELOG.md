@@ -1794,3 +1794,7 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 703 (2026-12-02)
 - F069: single-entry case of Lemma K (L = E_jk): freeing row j of B and row k of C gives a zero-column restriction in 98.8% of 4834 F2 cases, freeing rows j, k of both B and C fixes 58 of 59 remaining failures; no bounded local move works always (r703_*.py).
+
+## Round 704 (2026-12-02)
+- R152 (PENDING AUDIT): Lemma F for d = 3 in characteristic 0 (and F2, and all but finitely many p): the 19 d = 3 obstructions all have Groebner basis [1] for the fullness ideal (exact, sympy; r704_gb.py).
+- LITERATURE: pequalnp.com / open-goat/pequalnp-proofs surveyed to avoid duplication (no subrank, slice-rank or partition-rank hardness work there).

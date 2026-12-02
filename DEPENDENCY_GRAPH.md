@@ -560,6 +560,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R149 <- R148, round 677 (1)-(6); reduces C676 to all-pairs cancellation-bound supports.
 - R150 <- linear algebra (round 701); Lemma K' is its diagonal special case; reduces C698 to non-concise (B, C)-images.
 - R151 <- R150; normal form <r> + e_0 (x) L of the codimension-one hard case of C698.
+- R152 <- R149, R148, d <= 2 enumeration, round 694 d = 3 census, exact Groebner computation (r704_gb.py); Lemma F for d <= 3 in characteristic 0 and over F2.
 - R148 <- R146 (PIM), round 680 structure (J_p unicyclic), Q(W) = 1; partial C676.
 - R147 <- R146; explains why R136 needs unbounded deficiency d - target.
 - R146 <- (self-contained); answers C682 negatively for hardness: the full-factor route (C676) gives only polynomial cases.
