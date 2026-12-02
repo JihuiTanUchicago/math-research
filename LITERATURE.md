@@ -189,3 +189,7 @@ open-goat/pequalnp-proofs at commit "L-meta-130013 (#145348)" (2026-12-02): Outs
 ## Round 713: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'Prove L-meta-123370 (#146346)' (2026-12-02): L_meta 52327, V_meta 30178, R_meta 3949, L_lib 2944, L_pcx 535, L_gct 108, L_clb 106 files; paths mentioning tensors or slices: Defs/TensorRank.lean, CircuitLowerBounds/Helpers/SatSlice.lean, Library/Helpers/PivotSlices.lean, Defs/LiteralPartition.lean (none about subrank, slice rank or partition rank of tensors). No overlap.
+
+## Round 717: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-meta-129070 (#144495)' (2026-12-02): L_meta 52400, V_meta 30557, R_meta 3949, L_lib 2952, L_pcx 535, L_gct 108, L_clb 106; tensor-related paths: only Defs/TensorRank.lean. No overlap with our work.

@@ -1624,3 +1624,8 @@ R4 badness (a cell is bad when its shared free vector is pinned to a unit vector
 ## Round 716: joint index/cell choice (F075, C710)
 
 Following F074 (index swaps), indices and cells are chosen together. Rule R8 (F075) is the best so far: perfect on all d = 3 data (9015 all-rank-1 and 1378 rank-2 F2 restrictions) and on d = 4 all-rank-1 data; one d = 4 failure with rank-2 groups, explained by a bad cell occupying two indices (its group's index through its type-pinned vector and the index it carries). Next: add 'occupied index' bookkeeping (a picked bad cell occupies both its own group index and its carried indices; require occupied sets of picked cells to be disjoint where pure vectors are involved) and collect more d = 4 rank-2 data (they are rare in F2 samples: use a generator biased toward rank-2 groups, e.g. SAT with the constraint that a chosen group matrix has two nonzero diagonal entries).
+
+
+## Round 717: biased d = 4 data for R8 (F076)
+
+A SAT generator forcing a rank-2 group (r717_bias.py) gives many d = 4 restrictions with rank-2 groups; R8 passes 404 of 405. The single failure is a double swap: two R8-bad cells of two rank-1 groups carry each other's group index. Refinement to test next (R9): a bad rank-1 cell may carry an index k only if k belongs to the support S_q of a rank-2 group or its carried vector is pinned (R4-type), and no two picked bad cells may carry each other's group indices; re-run on all data sets (d = 3 random, d = 4 random and biased).

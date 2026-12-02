@@ -1839,3 +1839,7 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 716 (2026-12-02)
 - F075 + C710: joint index/cell read-off rules R6-R8; R8 is perfect on all d = 3 data (10,393 F2 restrictions) and fails once among 5 d = 4 restrictions with rank-2 groups (a bad cell occupying two indices).
+
+## Round 717 (2026-12-02)
+- F076: R8 passes 404 of 405 rank-2-biased d = 4 F2 restrictions (new SAT generator r717_bias.py); the failure is two bad cells swapping their groups' indices.
+- LITERATURE: pequalnp recheck (no overlap).
