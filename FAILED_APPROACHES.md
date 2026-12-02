@@ -175,4 +175,4 @@ False over every field: T = e000 + e111 + e222 + e102 has tight support with nu 
 
 ## F053: certifying order-3 subrank by standard upper bounds (round 629)
 
-On 231 random tight 0/1 supports Q (= nu_ind except once) < sr in 54 cases; in 25 of them nu_ind < nu = tau, and every standard upper bound (sr, GR, analytic rank, support or quantum functionals, all >= Q~ >= nu on tight supports with a matching) is >= nu, so none certifies Q. Absorption of extra cells is non-local: e000+e111+e001 has Q = 2 but e000+e111+e001+e110 = (e0e0+e1e1) x (e0+e1) has Q = 1. experiments/s22/r629_gap.py.
+On 231 random tight 0/1 supports Q (= nu_ind except once) < sr in 54 cases; in 25 of them nu_ind < nu = tau, and sr and the support and quantum functionals (all >= Q~ >= nu on tight supports with a matching) are >= nu, so none certifies Q (GR not computed). Absorption of extra cells is non-local: e000+e111+e001 has Q = 2 but e000+e111+e001+e110 = (e0e0+e1e1) x (e0+e1) has Q = 1. experiments/s22/r629_gap.py.
