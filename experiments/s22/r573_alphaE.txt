@@ -1,0 +1,2 @@
+E (u,v,v) u<v K2: a=1 Q=2 | P3: a=2 Q=3 | K3: a=1 Q=3 | C4: a=2 Q=4 | star3: a=3 Q=4 | C5: a=2 Q=5
+F (u,v,u) u<v K2: a=1 Q=2 | P3: a=2 Q=3 | K3: a=1 Q=3 | C4: a=2 Q=4 | star3: a=3 Q=4 | C5: a=2 Q=5

@@ -1369,3 +1369,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 572 (2026-12-01)
 - Subrank: literature shows complexity unexplored; proved nu(G) <= Q(T_G) <= VC(G); F_2 SAT gives Q = nu on 5 graphs (C572). No subrank hardness from this family; direction paused.
+
+## Round 573 (2026-12-01)
+- Subrank via unit-plus-edge-cells families fails (F037): Q = n for paths/cycles; direction paused.

@@ -494,3 +494,10 @@ Lower bound (proved): Q(T_G) >= nu(G), the matching number. For a matching M, re
 Upper bound: Q <= GR(T_G) = VC(G) (KMZ + R103), so nu(G) <= Q(T_G) <= VC(G) <= 2 nu(G).
 Exact F_2 subrank by SAT (r572_subrank.py, restrictions A, B, C over F_2): triangle (nu 1, VC 2): Q_F2 = 1; C5 (2, 3): 2; path P3 (1, 1): 1; triangle plus pendant (2, 2): 2; two disjoint triangles (2, 4): 2. In all cases Q_F2 = nu(G).
 Conjecture C572: Q(T_G) = nu(G) over every field (the triangle tensor is W-like: GR 2, subrank 1). If true, subrank of this family is polynomial-time computable, so these instances do not give subrank hardness; a different family (e.g. free tensors whose subrank equals an induced matching number) would be needed. Direction paused.
+
+## Round 573: subrank via 'diagonal plus edge cells' families fails
+
+Candidates T_H = sum_v e_v^{(x)3} + edge cells (indices = vertices of H), so that every independent set gives a diagonal restriction (Q >= alpha(H)). Exact F_2 subrank by SAT (r573_alpha.py, r573_alphaE.py):
+- symmetric edge cells (u,v,v)+(v,u,u), (u,v,u)+(v,u,v), (u,u,v)+(v,v,u): K2, K3, K4 give Q = 1 = alpha, but P3, C4, C5 give Q = n (3, 4, 5), far above alpha (2, 2, 2);
+- one oriented cell per edge ((u,v,v) or (u,v,u) with u < v): the tensor is triangular with invertible diagonal, and Q = n in all tests.
+Lesson: tensors that are a unit tensor plus a sparse perturbation tend to have full subrank (triangular perturbations are removed by restriction; over F_2 even symmetric ones often are), so subrank cannot track alpha in this way. Recorded as F037; the subrank direction is paused (see also C572).
