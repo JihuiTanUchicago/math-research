@@ -849,3 +849,10 @@ Q(T_H^{(x)2}) = nu(H^{(x)2}) (R121). Data (r622_square.txt): over 40 random 3-pa
 Theorem (R126). Over every field, deciding whether Q(T) = GR(T) (equivalently Q = sr, Q = prk, Q = border sr) for {0,1} order-4 tensors T is NP-hard.
 Proof. 3-dimensional matching remains NP-complete when every element lies in exactly three triples (Garey-Johnson's 'at most three' version adapted to exactly three; see arXiv:2307.11689). For such H with parts of size n, the weights 1/3 form a fractional perfect matching, so tau(H) >= tau*(H) = nu*(H) = n, while one part is a cover, so tau(H) = n. By R120, Q(T_H) = nu(H) and GR(T_H) = sr(T_H) = prk(T_H) = tau(H) = n. Hence Q(T_H) = GR(T_H) iff H has a perfect matching.
 Remark. The KMZ sandwich Q <= GR <= sr is therefore not only loose in general but its tightness cannot be decided efficiently unless P = NP; deciding GR = sr is trivial on this family (always equal).
+
+## Round 624: deciding Q = Q~ is NP-hard (R127)
+
+Theorem (R127). Over every field, deciding whether Q(T) equals the asymptotic subrank Q~(T) is NP-hard for {0,1} order-4 tensors (and the tensors in question are tight, so Q~ is computable in polynomial time).
+Proof. Let H be 3-partite 3-uniform with parts of size n and every vertex in exactly three edges (3DM stays NP-complete). supp T_H is tight (labelling lemma), so Q~(T_H) = 2^{max_P min_f H(P_f)} (Strassen; the private part has entropy H(P) >= every vertex marginal). Each vertex part has n elements, so H(P_f) <= log2 n and Q~ <= n; the uniform distribution on the 3n edges has uniform vertex marginals (each vertex lies in 3 edges), so Q~ = n. With Q(T_H) = nu(H) (R119), Q(T_H) = Q~(T_H) iff H has a perfect matching.
+On the same family sr = GR = tau = n = Q~ (R126), so all three of 'Q = GR', 'Q = sr', 'Q = Q~' are equivalent to the existence of a perfect matching.
+Not registered: 'Q(T^2) = Q(T)^2' (F051 shows H^2 can be perfect while H is not, so this is not equivalent to a perfect matching).

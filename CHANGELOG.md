@@ -1527,3 +1527,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 623 (2026-12-02)
 - R126: deciding Q = GR (= sr) is NP-hard on order-4 {0,1} tensors (3-regular 3DM, tau = n).
+
+## Round 624 (2026-12-02)
+- R127: deciding Q = Q~ NP-hard on order-4 tight tensors; Q(T^2) = Q(T)^2 not registered (F051).
