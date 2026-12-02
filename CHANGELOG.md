@@ -1438,3 +1438,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 595 (2026-12-02)
 - Hastad's proof analysed (F044); C594 evidence now 20 F2 cases plus W over F3, no counterexample.
+
+## Round 596 (2026-12-02)
+- Chow rank: Jordan pencils Chow = R over F2; permanent characterization; R <= 4 Chow (char != 2, Glynn's formula).

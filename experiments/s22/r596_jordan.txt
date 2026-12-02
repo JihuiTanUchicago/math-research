@@ -1,0 +1,2 @@
+Jordan pencil n=2: R_F2=3 Chow_F2=3 [0s]
+Jordan pencil n=3: R_F2=4 Chow_F2=4 [55s]

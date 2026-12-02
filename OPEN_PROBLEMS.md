@@ -261,3 +261,5 @@ Is the Chow rank S_{1,1,1} of cubic forms NP-hard (Brand-Kaski-Wang Remark 1)? K
 ## C594: block Comon conjecture in degree 3 (round 594)
 
 Chow(f_T) = R(T) for all 3-tensors T (block-trilinear cubic f_T)? True on 10 small F2 cases and W over F3. Implies NP-hardness of Chow rank of cubics over finite fields via Hastad. Known general gap <= 3! = 6 (homogeneous vs set-multilinear depth-3).
+
+C594 update (round 596): Jordan pencils n = 2, 3 satisfy Chow = R over F2; Chow(f_T) = min r with T = sum of r 3x3 permanents (columns in blocks) plus vanishing of the other block components; R <= 4 Chow in characteristic != 2 (Glynn).
