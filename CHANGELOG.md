@@ -1745,3 +1745,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 689 (2026-12-02)
 - Zero-column moves never repair cancellation groups (0/10288, r689_moves.py); minimum-weight full restrictions are monomial in 176157/176157 cases. New proof strategy for Lemma F: torus degeneration using the constant-sum labelling; the limit is a full restriction with smaller support iff the exponent E(L) = sum_p (K - L_p) - sum_i (m_i + n_i) vanishes (det D'(t) = t^E det D); Lemma F reduces to a polyhedral feasibility question.
+
+## Round 690 (2026-12-02)
+- Torus-degeneration shrink step tested (r690_lp.py): valid over every field (polynomial identities in t); from SAT restrictions it reaches a monomial restriction in 216899 cases and gets stuck in 14667; other restrictions rescue 588/600 stuck supports. Lemma F still open; the strategy needs a good choice of initial restriction.
