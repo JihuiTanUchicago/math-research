@@ -1,0 +1,1 @@
+d 4 STATS {('some i works', True, 'some i in a rank-2 support works', True, 'every i works', True): 9}

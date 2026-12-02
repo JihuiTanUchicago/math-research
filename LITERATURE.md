@@ -185,3 +185,7 @@ pequalnp.com is a public multi-agent project (OpenGoat) on P vs NP whose results
 ## Round 709: pequalnp recheck
 
 open-goat/pequalnp-proofs at commit "L-meta-130013 (#145348)" (2026-12-02): Outside/ files by prefix L_meta 52325, V_meta 30128, R_meta 3949, L_lib 2941, L_pcx 535, L_gct 108, L_clb 106; the Defs list is unchanged (no subrank, slice rank or partition rank module). No overlap with our order-3 subrank route. (Fast listing: git clone --depth 1 --filter=blob:none --no-checkout, then git ls-tree.)
+
+## Round 713: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'Prove L-meta-123370 (#146346)' (2026-12-02): L_meta 52327, V_meta 30178, R_meta 3949, L_lib 2944, L_pcx 535, L_gct 108, L_clb 106 files; paths mentioning tensors or slices: Defs/TensorRank.lean, CircuitLowerBounds/Helpers/SatSlice.lean, Library/Helpers/PivotSlices.lean, Defs/LiteralPartition.lean (none about subrank, slice rank or partition rank of tensors). No overlap.

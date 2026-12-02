@@ -1,0 +1,1 @@
+d 3 STATS {('pair (i,q): every PIM of rest extends', False, 'some extends', True): 3296, ('pair (i,q): every PIM of rest extends', True, 'some extends', True): 628, ('q rank', 1, 'every extends', False): 1806, ('q rank', 1, 'every extends', True): 374, ('q rank', 2, 'every extends', False): 1490, ('q rank', 2, 'every extends', True): 254, ('rest has PIM', True): 3924}

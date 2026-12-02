@@ -1825,3 +1825,8 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 712 (2026-12-02)
 - R158 (PENDING AUDIT): Lemma F for every full restriction whose group matrices all have rank one (mixed types), via 'bad' cells and joint orientation of the b-value and c-value graphs. Remaining for Lemma F: rank-2 groups.
+
+## Round 713 (2026-12-02)
+- R159 (PENDING AUDIT): Laplace deletion: a full support stays full after deleting a suitable a-group, for every output index.
+- F072: Laplace induction with an arbitrary matching of the rest fails (not every PIM extends); needs a vector-tied hypothesis.
+- LITERATURE: pequalnp recheck (no overlap).
