@@ -369,6 +369,7 @@ For a tight value-degree-2 support Z whose smallest dimension is d: does Q(T_Z) 
 
 C676 update (round 677): induction through a private-a cell reduces Lemma F to one exchange step (exclude that the neighbours y, w of x become surrounded); see notes round 677. Every private-a cell lies in a size-d induced matching in 279860/279860 F2 cases.
 
+C676 update (round 722): R160: Lemma F for d <= 5 over every field (SAT zero-pattern certificate on the full d = 5 census: 43095 connected linear supports without PIM, only 6 admit a pattern, all non-tight).
 C676 update (round 707): R155: Lemma F for d <= 4 over every field (field-free propagation kills every case); C707 (consistent case => PIM) would prove Lemma F in general.
 C676 update (round 706): R154: Lemma F for d <= 4 in characteristic 0 (case-split Groebner). Open: d >= 5; a uniform proof (the case lemma suggests an induction on cases).
 C676 update (round 705): R153: Lemma F over F2 for d <= 4 (312 d = 4 obstructions, none full over F2); d = 3 also in characteristics 2, 3 except one instance. Open: d = 4 in characteristic 0, d >= 5.

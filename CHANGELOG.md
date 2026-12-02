@@ -1860,3 +1860,6 @@ Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten 
 ## Round 721 (2026-12-02)
 - d = 5 census for Lemma F started (r721_d5.py, symmetry-reduced: 16 b-orbits); d = 4 reproduction finds one non-tight support with a consistent case but no PIM (not full): C707 needs tightness (OPEN_PROBLEMS update).
 - LITERATURE: pequalnp recheck (no overlap).
+
+## Round 722 (2026-12-02)
+- R160 (PENDING AUDIT): Lemma F for d <= 5 over every field, via a SAT zero-pattern certificate (r722_sat.py, controls pass) on the complete symmetry-reduced d = 5 census (43095 connected linear supports without PIM; only 6 admit a pattern, all non-tight).

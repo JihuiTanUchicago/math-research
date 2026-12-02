@@ -568,6 +568,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R157 <- R154, R146, R149; Lemma F for full restrictions with all group matrices rank one of a single type (orientation of the b-value path/cycle graph with coordinate propagation).
 - R158 <- R157, R154, R146; Lemma F for all rank-one full restrictions (mixed types, bad cells); remaining: rank-2 groups (C708(b)).
 - R159 <- linear algebra (Laplace expansion); fullness passes to Z - G_q for suitable q (induction tool for Lemma F).
+- R160 <- R149, R154, R155; SAT zero-pattern certificate + symmetry-reduced d = 5 census; Lemma F for d <= 5 over every field.
 - R148 <- R146 (PIM), round 680 structure (J_p unicyclic), Q(W) = 1; partial C676.
 - R147 <- R146; explains why R136 needs unbounded deficiency d - target.
 - R146 <- (self-contained); answers C682 negatively for hardness: the full-factor route (C676) gives only polynomial cases.
