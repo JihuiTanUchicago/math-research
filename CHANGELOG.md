@@ -1731,3 +1731,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 685 (2026-12-02)
 - Paper: Section 11 gets Proposition R146/R147 ('polynomial cases': perfect induced matchings are 2-SAT; bounded deficiency polynomial; hardness needs unbounded deficiency) (PDF 17 pages). C685: FPT status of nu_ind by deficiency; witness clauses block a direct reduction to Almost 2-SAT (Razgon-O'Sullivan, added to LITERATURE).
+
+## Round 686 (2026-12-02)
+- C685 analysed: the deficiency problem is Almost 2-SAT with bounded-size clause bundles (witness constraints are inherently ternary in the deletion setting); XP known, FPT plausible, unresolved.
