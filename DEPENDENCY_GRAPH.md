@@ -539,3 +539,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R123 <- CGLV/Strassen characterization of tightness, Schwartz-Zippel.
 - R124 <- NAE-3SAT (Schaefer), labelling-lemma style sum positions; contrasts R122.
 - R125 <- R119, R118, Chlebik-Chlebikova.
+- R126 <- R120, NP-completeness of 3-regular 3DM.

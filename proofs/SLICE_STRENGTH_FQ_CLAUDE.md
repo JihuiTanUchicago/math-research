@@ -843,3 +843,9 @@ A symmetric restriction <r> = A^{(x)4} S_H is (char >= 5) the same as a linear s
 ## Round 622: squares of hypergraph tensors (subrank version of C582)
 
 Q(T_H^{(x)2}) = nu(H^{(x)2}) (R121). Data (r622_square.txt): over 40 random 3-partite H, nu(H^2) > nu(H)^2 in 6 cases and even exceeds nu*(H)^2 (e.g. nu = nu* = 3, nu(H^2) = 11), so the fractional matching number does not bound the square. In a balanced search (66 instances with nu(H) < n, parts of size 3) one instance has a perfect matching in H^2 while H has none (nu(H) = 2, nu(H^2) = 9). So squaring does not preserve the perfect-versus-imperfect gap of 3DM, and approximation hardness for Q of squares does not follow by squaring (F051). Symmetric-subrank variant over F7 (planned) not run: low value after F050.
+
+## Round 623: deciding tightness of the KMZ sandwich is NP-hard (R126)
+
+Theorem (R126). Over every field, deciding whether Q(T) = GR(T) (equivalently Q = sr, Q = prk, Q = border sr) for {0,1} order-4 tensors T is NP-hard.
+Proof. 3-dimensional matching remains NP-complete when every element lies in exactly three triples (Garey-Johnson's 'at most three' version adapted to exactly three; see arXiv:2307.11689). For such H with parts of size n, the weights 1/3 form a fractional perfect matching, so tau(H) >= tau*(H) = nu*(H) = n, while one part is a cover, so tau(H) = n. By R120, Q(T_H) = nu(H) and GR(T_H) = sr(T_H) = prk(T_H) = tau(H) = n. Hence Q(T_H) = GR(T_H) iff H has a perfect matching.
+Remark. The KMZ sandwich Q <= GR <= sr is therefore not only loose in general but its tightness cannot be decided efficiently unless P = NP; deciding GR = sr is trivial on this family (always equal).

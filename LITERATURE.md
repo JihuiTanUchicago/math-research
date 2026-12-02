@@ -164,3 +164,4 @@ None read in full; used only to position the uncapped formulation of strength as
 - Conner-Gesmundo-Landsberg-Ventura, Tensors with maximal symmetries / geometric approach to Strassen's asymptotic rank conjecture (arXiv:1811.05511): tight iff annihilator contains a regular semisimple element; dim of tight variety; Problem 1.2 (oblique/free characterizations open). Used in R123.
 - Chlebik, Chlebikova: Max-3DM NP-hard to approximate within 95/94 and Max-4DM within 48/47, even with exactly two occurrences per element (CIAC 2003; ECCC TR02-073; TCS 354, 2006). Used in R125.
 - Christandl-Fawzi-Ta-Zuiddam, Symmetric subrank of tensors and applications (arXiv:2104.01130): Q_s <= Q, field-dependent equalities, no complexity results. Context for C620.
+- 3DM NP-complete when each element is in exactly three triples (Garey-Johnson at most three, adapted to exactly three; stated in arXiv:2307.11689). Used in R126.

@@ -1524,3 +1524,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 622 (2026-12-02)
 - F051: Kronecker squares of hypergraphs do not preserve the 3DM gap (perfect H^2 with nu(H) = 2 < 3).
+
+## Round 623 (2026-12-02)
+- R126: deciding Q = GR (= sr) is NP-hard on order-4 {0,1} tensors (3-regular 3DM, tau = n).

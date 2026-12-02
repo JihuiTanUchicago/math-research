@@ -263,6 +263,11 @@ For a $k$-partite $k$-uniform hypergraph $H$ with a private index per hyperedge,
 On the hypergraph tensors $Q=\nu(H)$ while $\sr=\prk=\mathrm{GR}=\tau(H)$, so the worst ratio $\sr/Q$ on this family is the Ryser constant ($\sr\le2Q$ at order $4$ by Aharoni's theorem). Since $\mathrm{Det}$ vanishes on the closure of the restrictions of $T$ when $m(T)<q$, the bound $Q\le m(T)$ also holds for border subrank, which is therefore NP-hard as well. Finally $T_H^{\otimes n}=T_{H^{\otimes n}}$, so $Q(T_H^{\otimes n})=\nu(H^{\otimes n})$: each fixed power is NP-hard (padding with disjoint edges and digit extraction), while $\lim_n Q(T_H^{\otimes n})^{1/n}=2^{\max_P\min_{f\le k}H(P_f)}$ is computable in polynomial time, as for slice rank and geometric rank.
 \end{remark}
 
+
+\begin{remark}[R126: tightness of the sandwich $Q\le\mathrm{GR}\le\sr$]
+For a 3-partite 3-uniform hypergraph $H$ in which every vertex lies in exactly three edges (3-dimensional matching remains NP-complete on these), the weights $1/3$ give a fractional perfect matching, so $\tau(H)=n$. Hence $Q(T_H)=\mathrm{GR}(T_H)$ iff $H$ has a perfect matching: deciding whether subrank equals geometric rank (or slice rank, partition rank, border slice rank) is NP-hard for $\{0,1\}$ order-4 tensors.
+\end{remark}
+
 \section{Border versions}
 \begin{theorem}[R117: border ranks]
 $\mathrm{GR}_D\le\underline{\prk}\le\underline{\sr}$, and the border strength of $f$ is at least $\frac12\operatorname{codim}V(\nabla f)$. Consequently border slice rank, border partition rank and border strength inherit the hardness factors of R100--R102, R114 and R116.
