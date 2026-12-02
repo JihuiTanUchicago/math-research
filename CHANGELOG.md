@@ -1569,3 +1569,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 637 (2026-12-02)
 - R134: GR >= (1-eps) n - 1 with probability >= 1 - D(n,eps)/q (large fields), via a slice-space avoidance criterion; C636 updated with the fixed-q obstruction.
+
+## Round 638 (2026-12-02)
+- Paper consolidated: new Section 'One-shot versus asymptotic values, and natural proofs' (R128-R134 as theorems), abstract item (iv), results table rows, open problems (C627, C636, C582); 14 pages.
