@@ -1764,3 +1764,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 695 (2026-12-02)
 - Cancellation deletion lemma: a genuine cancellation group has parallel pure vectors e_i; deleting the e_i-values leaves a full support with d - 1 a-values. Extension by a cell of the group works in 4284/4309 hard-core remainders, fails in 25 (r695_canc*.py). No CAS available for the planned Groebner check.
+
+## Round 696 (2026-12-02)
+- Cancellation-extension failures classified (r696_why.py): always 'partner picked' for x and 'partner surrounded' for x'; the cancellation step deletes pure-e_i cells of other groups that a perfect induced matching may need (explicit 6-cell example). A virtual-singleton formulation is suggested.
