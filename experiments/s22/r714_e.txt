@@ -1,0 +1,7 @@
+F [(0, 1, 0), (0, 0, 1), (1, 2, 2), (1, 0, 3), (2, 2, 0), (2, 1, 4)] S [[1], [1, 2], [0]] perm (1, 2, 0) bad choices [] 
+B [[0, 1, 0], [1, 0, 1], [0, 0, 1]] 
+C [[0, 0, 0, 0, 1], [0, 1, 0, 1, 0], [0, 0, 1, 1, 0]]
+F [(0, 1, 1), (0, 0, 0), (1, 1, 0), (1, 2, 1), (2, 3, 2), (2, 0, 3)] S [[0, 2], [0], [1]] perm (2, 0, 1) bad choices [] 
+B [[1, 1, 1, 1], [0, 0, 0, 1], [1, 0, 0, 1]] 
+C [[0, 1, 0, 0], [0, 0, 1, 1], [1, 1, 0, 0]]
+d 3 STATS {'shown2': 2, ('R3', 'some SDR fully good', False, 'every SDR fully good', False): 650, ('R3', 'some SDR fully good', True, 'every SDR fully good', True): 722, ('per SDR', 'choice exists', False, 'all PIM', True): 650, ('per SDR', 'choice exists', True, 'all PIM', True): 722}

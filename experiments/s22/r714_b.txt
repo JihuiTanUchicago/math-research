@@ -1,0 +1,1 @@
+d 4 STATS {('R0', 'choice exists', True, 'all PIM', True, 'some PIM', True): 9, ('R1', 'choice exists', True, 'all PIM', True, 'some PIM', True): 9}

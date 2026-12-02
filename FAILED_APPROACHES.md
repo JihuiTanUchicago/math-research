@@ -264,3 +264,12 @@ Candidate (C708(a) for actual restrictions): in a full restriction with all a-gr
 ## F072: Laplace-deletion induction for Lemma F with an arbitrary matching of the rest (round 713)
 
 R159 gives, for every output index i, a group q with Z - G_q full; by induction Z - G_q would have a perfect induced matching I'. The step needs I' + x (x in G_q) to be a perfect induced matching of Z. 'Some I' extends' is equivalent to Z having a perfect induced matching (remove the G_q cell from a PIM of Z), so it is no progress. 'Every I' extends' is false: over all valid pairs (i, q) of F2 full restrictions with a rank-2 group (experiments/s22/r713_del.py, r713_del2.py, r713_a.txt to r713_d.txt), every PIM of Z - G_q extends in only 628 of 3924 pairs at d = 3 and 5 of 40 at d = 4 (rank-1 q: 374 of 2180; rank-2 q: 254 of 1744 at d = 3). So the induction needs a stronger hypothesis that ties the matching to the restriction (as in R157/R158, where the matching is read from the vectors).
+
+## F073: simple admissibility rules for rank-2 groups (round 714)
+
+F2 full restrictions of random connected tight all-pairs supports with at least one rank-2 group (experiments/s22/r714_adm.py, r714_sdr.py, r714_r3.py; r714_a.txt to r714_f.txt). Rank-1 groups use the R158 rule (non-vanishing, not bad). Tested rules for rank-2 groups and the statement 'a value-distinct admissible choice exists and every such choice is a perfect induced matching':
+- R0 (both cells of a rank-2 group admissible): choice exists always, but some choices surround a cell in 311 of 1376 d = 3 restrictions (0 of 9 at d = 4).
+- R1 (rank-2 cells also bad when sharing a b-value with a non-vanishing type-b rank-1 cell or a c-value with a type-c one): 112 of 1376 (0 of 9).
+- R2 (R1, and a rank-2 group picks a cell carrying its index in the, here always unique, SDR of the diagonal supports): 63 of 1428 at d = 3, 2 of 11 at d = 4. Typical failure: the unpicked pure cell (b = c = e_1) of a rank-2 group is surrounded by type-c cells of two rank-1 groups whose b- resp. c-value is e_1.
+- R3 (R2, and rank-1 cells also bad when sharing their free value with a non-vanishing rank-2 cell): never produces a non-matching (all choices are PIMs) but no choice exists in 650 of 1372 d = 3 and 4 of 11 d = 4 restrictions.
+So the admissible set for rank-1 cells next to rank-2 groups lies strictly between R2 and R3; the badness caused by a rank-2 neighbour must depend on the vectors (e.g. whether the shared vector is pure e_i with i outside the rank-1 group's index), not only on the group types.

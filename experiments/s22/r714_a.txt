@@ -1,0 +1,7 @@
+EX [(0, 0, 1), (0, 1, 2), (1, 2, 3), (1, 0, 0), (2, 3, 0), (2, 1, 4)] S [[np.int64(1), np.int64(2)], [np.int64(0), np.int64(1)], [np.int64(1)]] 
+B [[0, 0, 1, 0], [1, 0, 0, 1], [0, 1, 0, 1]] 
+C [[0, 0, 0, 1, 0], [1, 1, 0, 0, 1], [0, 0, 1, 0, 0]]
+EX [(0, 2, 1), (0, 1, 0), (1, 1, 2), (1, 0, 3), (2, 3, 4), (2, 0, 0)] S [[np.int64(1), np.int64(2)], [np.int64(1)], [np.int64(0), np.int64(2)]] 
+B [[0, 0, 0, 1], [0, 1, 1, 0], [1, 1, 0, 0]] 
+C [[0, 0, 0, 0, 1], [0, 1, 1, 1, 0], [1, 1, 0, 0, 0]]
+d 3 STATS {('R0', 'choice exists', True, 'all PIM', False, 'some PIM', True): 311, ('R0', 'choice exists', True, 'all PIM', True, 'some PIM', True): 1065, ('R1', 'choice exists', True, 'all PIM', False, 'some PIM', True): 112, ('R1', 'choice exists', True, 'all PIM', True, 'some PIM', True): 1264}

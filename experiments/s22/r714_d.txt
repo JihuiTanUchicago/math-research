@@ -1,0 +1,1 @@
+d 4 STATS {('R2', 'some SDR fully good', False, 'every SDR fully good', False): 2, ('R2', 'some SDR fully good', True, 'every SDR fully good', True): 9, ('per SDR', 'choice exists', True, 'all PIM', False): 2, ('per SDR', 'choice exists', True, 'all PIM', True): 9}

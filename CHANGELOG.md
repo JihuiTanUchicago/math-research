@@ -1830,3 +1830,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 - R159 (PENDING AUDIT): Laplace deletion: a full support stays full after deleting a suitable a-group, for every output index.
 - F072: Laplace induction with an arbitrary matching of the rest fails (not every PIM extends); needs a vector-tied hypothesis.
 - LITERATURE: pequalnp recheck (no overlap).
+
+## Round 714 (2026-12-02)
+- F073: four admissibility rules for rank-2 groups tested on F2 data; R2 (SDR-carrying cell) allows surrounds (63/1428), R3 (strict badness) never surrounds but sometimes leaves no choice (650/1372); the correct rule lies in between and must use the vectors.
