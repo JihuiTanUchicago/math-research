@@ -1467,3 +1467,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 604 (2026-12-02)
 - Border rank: literature (still open), GR lower bound strategy, F046 partial (rank-one slice route), C604.
+
+## Round 605 (2026-12-02)
+- F047: structural obstruction for C604 via GR and slice decompositions; C604 needs new tools.

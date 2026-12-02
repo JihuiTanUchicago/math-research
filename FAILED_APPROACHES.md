@@ -148,3 +148,7 @@ S = x0y0z0 + x0y1z1 + x1y0z1 + x1y1z0 (group algebra of Z/2) has nu(supp) = 1 an
 ## F046 (partial): border rank = VC via rank-one vertex slices (round 604)
 
 Rank-one vertex slices with 0/1 coefficients require rectangle links; antichain supports allow only line links; graph encodings break the line condition; hardness of vertex cover on line-link hypergraphs unclear.
+
+## F047: GR lower bound plus slice upper bound for border rank (round 605)
+
+GR = VC needs private (monomial-link) indices in the contracted factor; these force vertex slices of rank deg(u), so slice decompositions cost |E| and border rank = |E| on these gadgets. Border-rank hardness needs a different lower bound or degeneration-based upper bounds.
