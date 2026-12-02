@@ -1539,3 +1539,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 627 (2026-12-02)
 - F052: Q = nu fails at order 3 on tight supports (e000+e111+e222+e102, every field); C627 (triangular matching formula) recorded; experiments/s22/r627_tight.py, r627_min.py.
+
+## Round 628 (2026-12-02)
+- C627 exception explained (pendant-cell merge); Q = nu_ind on 177 further random tight supports (239/240 total); experiments/s22/r628_exc.py, r628_a.txt, r628_b.txt.

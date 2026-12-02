@@ -906,3 +906,12 @@ Mechanism: a single extra cell meeting three matching cells in three different c
 Data (r627_tight.py, F2, 63 random tight supports of sizes 4 and 5): Q = nu in 58 cases, Q < nu in 5; Q = nu_ind (largest induced matching) in 62 of 63, one case with nu_ind = 2 < Q = 3 = nu. So neither nu nor nu_ind is the formula at order 3.
 
 Consequence: order-3 subrank hardness needs a different invariant. Correction (same round): a triangular condition does not help either. The F052 cell (1,0,2) is above the diagonal after relabelling, and e000 + e111 + e222 + e012 (extra cell strictly upper triangular) also has Q = 2 by the same slice argument (slice space {[[x,0,0],[0,y,x],[0,0,z]]}, rank-one elements span a plane). So any extra cell inside the box of a matching seems to cost, yet one F2 case has Q = 3 > nu_ind = 2, so nu_ind is not the formula either. Recorded as C627 without a candidate formula. Not registered.
+
+
+## Round 628: the C627 exception and more data
+
+Exception H = {(0,1,4),(0,2,3),(0,4,1),(1,3,1),(2,4,0),(3,0,1)} (4x5x5, F2): nu_ind = 2, Q = 3 = nu. Every 3-matching has the extra cell (0,4,1) in its box. The F2 restriction found by SAT (experiments/s22/r628_exc.py) uses the non-monomial a-functionals a2, a1+a3, a0+a3. Mechanism: the cells (1,3,1) and (3,0,1) are the only cells in rows a1 and a3 and share the coordinate c1, so the combination a1+a3 turns them into the single rank-one slice (b0+b3) x c1; the diagonal then uses b-functionals mixing b0, b3, b4 that separate this merged cell from (0,4,1). So two pendant cells sharing one coordinate can be merged into one cell with new basis vectors, which changes the induced structure. nu_ind is therefore only a lower bound, and a correct formula must be closed under such merges.
+
+Data: 177 further random tight supports (r628_a.txt, sizes 5; r628_b.txt, size 4): Q = nu_ind in all 177 (and Q < nu in 6). Total over rounds 627-628: Q = nu_ind in 239 of 240 cases.
+
+Assessment: the order-3 invariant looks like 'induced matching up to merging pendant cells', which is a plausible NP-hard quantity (induced matching is NP-hard on bipartite graphs, Cameron 1989), but no upper-bound technique at order 3 matches nu_ind: the R119 Det bound needs a free coordinate, and the slice-space argument of F052 only works when the format equals the target. A proof of hardness needs an order-3 upper bound of induced type. Not registered.

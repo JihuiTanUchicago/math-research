@@ -299,3 +299,4 @@ C620 is FALSE over C (F050): Q_s(S_H) >= 2 for a single hyperedge.
 ## C627: combinatorial formula for subrank of tight 0/1 3-tensors (round 627)
 
 F052 shows Q != nu at order 3, and triangular extra cells already break the diagonal (e000+e111+e222+e012 has Q = 2). Observed nu_ind <= Q <= nu on 63 random F2 cases, Q = nu_ind in 62 (one case nu_ind = 2 < Q = 3 = nu). Find the invariant; if it is NP-hard on tight supports, subrank of order-3 tensors is NP-hard.
+C627 update (round 628): Q = nu_ind in 239 of 240 random F2 tight supports; the single exception comes from merging two pendant cells that share one coordinate (a1+a3 makes (1,3,1)+(3,0,1) a rank-one slice). Refined question: is Q = induced matching number of the support closed under pendant merges? Missing ingredient: an order-3 upper bound of induced type.
