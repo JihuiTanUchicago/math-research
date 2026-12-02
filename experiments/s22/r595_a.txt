@@ -1,0 +1,3 @@
+dims [2, 3, 3] |supp|=10: R_F2=4 Chow_F2=4 EQUAL [68s]
+dims [2, 2, 4] |supp|=8: R_F2=4 Chow_F2=4 EQUAL [97s]
+dims [2, 2, 4] |supp|=7: R_F2=3 Chow_F2=3 EQUAL [0s]

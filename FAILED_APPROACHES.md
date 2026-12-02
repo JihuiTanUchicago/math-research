@@ -136,3 +136,7 @@ Subvarieties of V(f) give no codim lower bound (V(f) is a hypersurface); psi can
 ## F043: Chow rank of cubics via tensor rank (round 593)
 
 R(T)/6 <= Chow(f_T) <= R(T) (block-trilinear extraction); the factor 6 blocks transfer of Hastad / Swernofsky hardness. On graph and hypergraph gadgets Chow and S_{d-2,1,1} lie in [VC, |E|], uncontrolled. Chow rank hardness stays open.
+
+## F044: Hastad's rank lower bound applied to Chow rank (round 595)
+
+Hastad's proof uses forced rank-one slices (Hopcroft-Kerr) and exchange lemmas on rank-one matrices in the slice span; a product of three linear forms contributes three rank <= 2 matrices to the slice span, so the steps do not transfer directly.

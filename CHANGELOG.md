@@ -1435,3 +1435,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 594 (2026-12-02)
 - Chow rank equals tensor rank on all small F2 cases and on W over F3 (SAT/z3); conjecture C594 (block Comon, degree 3) would transfer Hastad to Chow rank.
+
+## Round 595 (2026-12-02)
+- Hastad's proof analysed (F044); C594 evidence now 20 F2 cases plus W over F3, no counterexample.
