@@ -1536,3 +1536,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 626 (2026-12-02)
 - R129: order-3 version of R128, also for geometric rank (join with independent set, double subdivision, R100 graph tensor, star padding); experiments/s22/r626_order3.py 16/16.
+
+## Round 627 (2026-12-02)
+- F052: Q = nu fails at order 3 on tight supports (e000+e111+e222+e102, every field); C627 (triangular matching formula) recorded; experiments/s22/r627_tight.py, r627_min.py.

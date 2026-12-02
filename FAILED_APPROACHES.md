@@ -168,3 +168,7 @@ False over algebraically closed fields: one hyperedge already gives y1^4 + y2^4 
 ## F051: gap preservation of 3DM under Kronecker squaring (round 622)
 
 nu(H^2) can exceed nu*(H)^2 and H^2 can have a perfect matching when H has none (one instance with parts of size 3), so approximation hardness for Q(T_H^2) does not follow by squaring.
+
+## F052: order-3 subrank equals the matching number on tight supports (round 627)
+
+False over every field: T = e000 + e111 + e222 + e102 has tight support with nu = 3 but Q = 2 (Q = 3 would make T equivalent to <3>, but the rank-one elements of its slice space span only a plane). One extra cell meeting three matching cells in three different coordinates destroys the diagonal; the private index of R119 is exactly what rules this out. F2 data: Q < nu on 5 of 63 random tight supports (experiments/s22/r627_tight.py, r627_min.py).

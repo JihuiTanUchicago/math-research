@@ -1,0 +1,2 @@
+F2: Q>=2 True  Q>=3 False
+tight labels sum zero: True injective: True

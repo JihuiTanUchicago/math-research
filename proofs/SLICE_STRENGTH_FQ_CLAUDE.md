@@ -893,3 +893,16 @@ Stars: add k = N0 new A-vertices, each a centre of s = 2k graph edges to fresh B
 Checks: experiments/s22/r626_order3.py: 16/16 random cases (tau by ILP, Q~ by convex programming) match the predicted tau and Q~ = 2k, and equality holds exactly when VC(G0) > t. r625_srasym.py refactored to be importable (still 30/30).
 
 R129 supersedes R128 (lower order, also geometric rank, and G0 arbitrary).
+
+
+## Round 627: order-3 subrank versus matching number (obstruction, F052)
+
+Question: can R119 (Q(T_H) = nu(H) with a private index) be pushed down to order 3, i.e. is Q = nu(supp T) for tight 0/1 3-tensors, which would give order-3 subrank hardness via 3DM?
+
+Answer: no. Example (every field): T = e000 + e111 + e222 + e102 (3x3x3). Its support is tight (labels alpha = (0,1,5), beta = (10,3,6), gamma = (-10,-4,-11) sum to zero on the support) and contains the perfect matching {000,111,222}, so nu = 3. But Q(T) = 2: Q(T) = 3 in format 3x3x3 would force T to be GL-equivalent to the unit tensor <3>, whose a-slice space is spanned by rank-one matrices; the a-slice space of T is {[[x,0,y],[0,y,0],[0,0,z]]}, whose rank-one elements (y = 0) span only a plane. Q >= 2 from the induced pair {000,222}.
+
+Mechanism: a single extra cell meeting three matching cells in three different coordinates destroys the diagonal. With a private index (order 4) this cannot happen, which is exactly why R119 needs the free coordinate.
+
+Data (r627_tight.py, F2, 63 random tight supports of sizes 4 and 5): Q = nu in 58 cases, Q < nu in 5; Q = nu_ind (largest induced matching) in 62 of 63, one case with nu_ind = 2 < Q = 3 = nu. So neither nu nor nu_ind is the formula at order 3.
+
+Consequence: order-3 subrank hardness needs a different invariant. Candidate (recorded in OPEN_PROBLEMS C627): for tight 0/1 3-tensors, Q = the largest matching M whose induced sub-support is triangular (extra cells only above the diagonal in some ordering of M). Both bounds (nu_ind <= this <= nu) are consistent with all data. Not registered.
