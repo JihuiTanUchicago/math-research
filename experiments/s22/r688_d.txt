@@ -1,0 +1,1 @@
+STATS {('full', 'clean restriction exists', True): 86707}

@@ -1739,3 +1739,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 - Hitting (deficiency) vs packing of PIM obstructions: differ in about 1.9% of random tight supports (r687_pack.py), so C642 cannot be obtained from Lemma F plus disjoint obstructions; global counting (L*) is necessary.
 
 - R148: Lemma F holds whenever some full restriction has no rank-1 two-cell a-group (covering-index selection along the unicyclic index structure; double-edge components handled by the d = 2 case). Remaining: cancellation groups.
+
+## Round 688 (2026-12-02)
+- R148 strengthened: Lemma F holds whenever a clean full restriction exists (two-cell groups rank 2 or containing a vanishing cell); clean full restrictions exist in 173185/173185 random full tight F2 supports, while rank-2-only restrictions are missing in a third of them. Lemma F <=> existence of clean full restrictions.

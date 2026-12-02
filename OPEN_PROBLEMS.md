@@ -383,6 +383,8 @@ R147 gives time O(d^k poly) for nu_ind >= d - k. Is it FPT in k? It is 'delete k
 
 C676 update (round 687): proved for full restrictions without rank-1 two-cell groups (R148). Remaining: show a cancellation-free full restriction exists whenever Z is full.
 
+C676 update (round 688): reduced (R148) to the existence of a clean full restriction (no genuine cancellation group); 173185/173185 F2 data.
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?

@@ -1,0 +1,4 @@
+NO RANK-2 RESTRICTION [(1, 1, 0), (0, 0, 2), (1, 0, 1), (0, 2, 0)]
+NO RANK-2 RESTRICTION [(1, 2, 0), (0, 1, 2), (1, 1, 1), (0, 0, 3)]
+NO RANK-2 RESTRICTION [(1, 2, 4), (3, 0, 3), (1, 4, 2), (0, 1, 5), (2, 3, 2), (3, 3, 0), (2, 4, 1)]
+STATS {('full', 'rank-2 restriction exists', False): 27982, ('full', 'rank-2 restriction exists', True): 56685}
