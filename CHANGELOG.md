@@ -1488,3 +1488,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 611 (2026-12-02)
 - R123: tightness of a tensor decidable in randomized polynomial time (annihilator Lie algebra + discriminants); checks on 7 tensors.
+
+## Round 612 (2026-12-02)
+- Oblique/free definitions recorded; support-level obliqueness chosen as next target; paper remark on R122/R123.
