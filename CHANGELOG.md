@@ -1375,3 +1375,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 574 (2026-12-02)
 - Paper reorganized into a preprint (introduction with results table and related work, preliminaries with labelling lemma, partition rank, covering formulas, inapproximability via vertex cover with R095 as a subsection, strength, geometric/analytic rank with R104 proof, open problems, computational appendix); compiles cleanly (8 pages). Registry statements R094-R106 cross-checked against the paper: no discrepancies found.
+
+## Round 575 (2026-12-02)
+- R107 (PENDING AUDIT): GR(T_H) = VC(H) for the private-vertex/matching class (generalizes R103, proves C565 there); check r575_class.py (25 instances). Paper updated.

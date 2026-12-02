@@ -1,0 +1,12 @@
+|E|=3 coords=4 VC=2 GR~1.85
+|E|=2 coords=4 VC=1 GR~1.09
+|E|=2 coords=4 VC=2 GR~1.85
+|E|=2 coords=4 VC=1 GR~1.09
+|E|=2 coords=4 VC=2 GR~1.85
+|E|=2 coords=3 VC=1 GR~1.09
+|E|=2 coords=4 VC=1 GR~1.09
+|E|=2 coords=3 VC=1 GR~1.09
+|E|=3 coords=4 VC=1 GR~1.03
+|E|=3 coords=4 VC=1 GR~1.09
+|E|=3 coords=6 VC=2 GR~2.01
+max dev 0.19573631992968288

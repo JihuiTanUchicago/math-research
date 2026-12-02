@@ -165,6 +165,14 @@ The variety is cut out by $x_uy_v=0$ for edges $uv$ between $V_1,V_2$ and, for $
 
 
 
+
+\begin{theorem}[R107]
+Let $H$ be a 3-partite 3-uniform hypergraph in which every edge has a private vertex or belongs to a matching $M$, and let $T_H$ have nonzero coefficients on the edges. Then $\mathrm{GR}(T_H)=\mathrm{VC}(H)$; in particular $\mathrm{GR}=\sr=\mathrm{sc}$ on this class.
+\end{theorem}
+\begin{proof}
+The equations are $f_c=\sum_{e_3=c}c_e\,x_{e_1}y_{e_2}$. A private $c$ gives a monomial; at a non-private $c$ every edge is the (unique) $M$-edge at $c$ or has a private $x$- or $y$-coordinate. Stratifying by the exact zero set $S$ of $x$- and $y$-coordinates and letting $L(c)$ be the surviving edges at $c$, a nonempty piece has $|L(c)|\ne1$ for all $c$ and codimension $|S|+|\{c:|L(c)|\ge2\}|$ (solve for a private coordinate of a surviving edge). Charging zero coordinates and the $c$ with $L(c)\neq\emptyset$ gives a vertex cover, and a minimum cover without private vertices (adjusted where $|L(c)|=1$) gives a nonempty piece of codimension $\mathrm{VC}(H)$.
+\end{proof}
+
 \begin{theorem}[R106]
 For the order-$d$ graph tensors of R101 the geometric rank $\mathrm{GR}_d$ (codimension of $\{T(x_1,\dots,x_{d-1},\cdot)=0\}$) equals $\mathrm{VC}(G)$. Hence $\mathrm{GR}_d$ is UG-hard to approximate within $2(d-1)/d-\varepsilon$ and NP-hard within $100/99-\varepsilon$.
 \end{theorem}
@@ -192,7 +200,7 @@ For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb 
 \section{Open problems}
 \begin{itemize}\setlength\itemsep{0pt}
 \item Question 6.1 of arXiv:2607.21015: is $\mathrm{str}(f_T)=\prk(T)$ for multilinear forms? For $d=4$ we can show strength $\le2$ implies $\prk\le2$ only conditionally on a lemma about pencils of quadrics; quartic strength hardness would follow from the case of copy tensors.
-\item Is geometric rank equal to the slice covering number for every antichain-supported 3-tensor? (True for the graph tensors, Theorem~\ref{R103}; 41 numerical instances.)
+\item Is geometric rank equal to the slice covering number for every antichain-supported 3-tensor? (True on the private-vertex/matching class, R107; 41 further numerical instances.)
 \item Partition rank of 4-tensors with pair-injective antichain support, and the two-split covering formula.
 \item Complexity of subrank: for the graph tensors $\nu(G)\le Q(T_G)\le\mathrm{VC}(G)$, and $Q=\nu$ in all computed cases.
 \end{itemize}
