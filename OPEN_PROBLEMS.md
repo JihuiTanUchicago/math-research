@@ -285,3 +285,4 @@ Find a family with GR = VC (lower bound for border rank) and border rank <= VC +
 
 Support-level tightness is polynomial (R122). Is it NP-hard to decide whether some basis makes a given tensor's support tight (or oblique)?
 C610 update (round 611): tightness of a tensor is in RP (R123). Remaining: complexity of deciding obliqueness or freeness of a tensor (no geometric characterization known, CGLV Problem 1.2).
+C610 update (round 613): support-level obliqueness NP-complete (R124); tensor-level obliqueness/freeness still open.

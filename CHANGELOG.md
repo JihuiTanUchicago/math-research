@@ -1491,3 +1491,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 612 (2026-12-02)
 - Oblique/free definitions recorded; support-level obliqueness chosen as next target; paper remark on R122/R123.
+
+## Round 613 (2026-12-02)
+- R124: support-level obliqueness NP-complete (NAE-3SAT), verified on 200 formulas; contrast with R122.
