@@ -555,3 +555,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R139 <- Strassen support functionals, C642.
 - R140 <- C584 (case k = 2).
 - R141 <- R119, R135 (context).
+- R142 <- substitution method; implies R140; with R137 gives C642 for triangle/path/even-cycle components.

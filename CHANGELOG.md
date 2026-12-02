@@ -1642,3 +1642,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 659 (2026-12-02)
 - C658 assessment: Chen-Ye quadratic GR-vs-Q bound does not yield an FPT algorithm (GR NP-hard); known hard families are FPT in r; no theorem.
+
+## Round 660 (2026-12-02)
+- R142: Q(W^k) = k over every field (C584 solved) by a substitution argument on star decompositions; R138 relation to Chen-Ye recorded.
