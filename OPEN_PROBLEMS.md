@@ -298,4 +298,4 @@ C620 is FALSE over C (F050): Q_s(S_H) >= 2 for a single hyperedge.
 
 ## C627: combinatorial formula for subrank of tight 0/1 3-tensors (round 627)
 
-F052 shows Q != nu at order 3. Is Q equal to the largest matching M in the support whose induced sub-support is triangular (all extra cells above the diagonal for some ordering of M)? Bounds nu_ind <= Q <= nu observed on 63 random F2 cases (Q = nu_ind in 62). If such a formula holds and the triangular matching problem is NP-hard on tight supports, subrank of order-3 tensors is NP-hard.
+F052 shows Q != nu at order 3, and triangular extra cells already break the diagonal (e000+e111+e222+e012 has Q = 2). Observed nu_ind <= Q <= nu on 63 random F2 cases, Q = nu_ind in 62 (one case nu_ind = 2 < Q = 3 = nu). Find the invariant; if it is NP-hard on tight supports, subrank of order-3 tensors is NP-hard.
