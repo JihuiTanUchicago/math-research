@@ -1,0 +1,11 @@
+lambda 2 expanded projected equations verified 14
+lambda 3 expanded projected equations verified 14
+core-models dimension 5 nonzero normals [1] row membership [True, False] all 64 rhs verified
+core-more dimension 5 nonzero normals [2] row membership [False, True] all 64 rhs verified
+core-probe-models dimension 5 nonzero normals [4] row membership [False, True] all 64 rhs verified
+core-triple-models dimension 5 nonzero normals [8] row membership [False, True] all 64 rhs verified
+core-union-models dimension 5 nonzero normals [16] row membership [True, False] all 64 rhs verified
+shared-models dimension 5 nonzero normals [33] row membership [False, True] all 64 rhs verified
+joint-models dimension 6 nonzero normals [] row membership [True, True] all 64 rhs verified
+dimension of required normal span 6
+second fresh model: projected dimension 7 row membership [True, True]

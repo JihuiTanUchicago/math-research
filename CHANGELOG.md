@@ -1698,3 +1698,7 @@ One cubic functional excludes the pure spans of four archived assignments for ev
 
 ## Round 675 (2026-12-02)
 - Format SAT (smallest dimension = target): Q_F2 = nu_ind verified on 12 genuine R136 gadgets (10 one-clause, 2 two-clause; up to 26 cells, format 13x15x20), the first such verification of C642 on the hardness instances (r675_gadget.py, r675_many.py).
+
+### R034 joint projected image checkpoint
+
+Six projected coordinates detect an archived pure span passing all separate tests. Fresh models fill the six- and seven-dimensional projections. Three unrestricted runs were UNKNOWN; 54 leaves remain pending. Rank-14 and rank-10 restart unions have 217 and 203 coordinates. [Proof and actual checks](experiments/exterior-lb/r034_generalization/decision_p7/JOINT_IMAGE.md).

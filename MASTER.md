@@ -287,3 +287,7 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 ### R034 shared cubic functionals
 
 One cubic functional excludes the pure spans of four archived assignments for every mixed lift. The combined image of five spans has full dimension 1330. Two unrestricted transfer attempts were UNKNOWN. Rank-14 and rank-10 coordinate restarts have 203 and 202 equations. All 54 leaves remain pending. [Proof, checks and replay](experiments/exterior-lb/r034_generalization/decision_p7/SHARED_CUBIC.md).
+
+### R034 joint projected image checkpoint
+
+Six projected coordinates detect an archived pure span passing all separate tests. Fresh models fill the six- and seven-dimensional projections. Three unrestricted runs were UNKNOWN; 54 leaves remain pending. Rank-14 and rank-10 restart unions have 217 and 203 coordinates. [Proof and actual checks](experiments/exterior-lb/r034_generalization/decision_p7/JOINT_IMAGE.md).

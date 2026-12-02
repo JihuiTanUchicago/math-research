@@ -1239,6 +1239,39 @@
       "log": "shared-leaf10.log",
       "cubic_seed": "shared-portfolio.json",
       "refinement_batch": 1
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 90,
+      "log": "joint-leaf14.log",
+      "seed_in": "shared-next14.json",
+      "seed_out": "joint-seed14.json",
+      "refinement_batch": 7,
+      "cubic_seed": "joint-tests3.json"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 90,
+      "log": "joint-leaf10.log",
+      "seed_in": "shared-next10.json",
+      "seed_out": "joint-next10.json",
+      "refinement_batch": 1,
+      "coupled_seed": "joint-basis.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 90,
+      "log": "joint-extra14.log",
+      "seed_in": "joint-seed14.json",
+      "seed_out": "joint-next14.json",
+      "refinement_batch": 7,
+      "coupled_seed": "joint-extended.json"
     }
   ],
   "unsat_to_certify": [],

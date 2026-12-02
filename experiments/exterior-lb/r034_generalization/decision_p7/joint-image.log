@@ -1,0 +1,4 @@
+coordinate count 6 image dimension 5 coordinate tests pass True
+two target vectors [46, 49] joint membership [False, True] separator terms 71
+lambda 2 visible functionals 48
+lambda 3 visible functionals 48
