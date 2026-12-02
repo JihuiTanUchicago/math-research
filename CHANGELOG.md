@@ -1530,3 +1530,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 624 (2026-12-02)
 - R127: deciding Q = Q~ NP-hard on order-4 tight tensors; Q(T^2) = Q(T)^2 not registered (F051).
+
+## Round 625 (2026-12-02)
+- R128: deciding sr = asymptotic sr is coNP-hard on order-4 tight tensors (hub plus star construction); experiments/s22/r625_srasym.py 30/30.

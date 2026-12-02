@@ -856,3 +856,25 @@ Theorem (R127). Over every field, deciding whether Q(T) equals the asymptotic su
 Proof. Let H be 3-partite 3-uniform with parts of size n and every vertex in exactly three edges (3DM stays NP-complete). supp T_H is tight (labelling lemma), so Q~(T_H) = 2^{max_P min_f H(P_f)} (Strassen; the private part has entropy H(P) >= every vertex marginal). Each vertex part has n elements, so H(P_f) <= log2 n and Q~ <= n; the uniform distribution on the 3n edges has uniform vertex marginals (each vertex lies in 3 edges), so Q~ = n. With Q(T_H) = nu(H) (R119), Q(T_H) = Q~(T_H) iff H has a perfect matching.
 On the same family sr = GR = tau = n = Q~ (R126), so all three of 'Q = GR', 'Q = sr', 'Q = Q~' are equivalent to the existence of a perfect matching.
 Not registered: 'Q(T^2) = Q(T)^2' (F051 shows H^2 can be perfect while H is not, so this is not equivalent to a perfect matching).
+
+
+## Round 625: slice rank versus asymptotic slice rank (R128)
+
+Since slice rank is not submultiplicative, the asymptotic slice rank lim sr(T^n)^{1/n} can exceed sr(T); on tight supports (any order) it equals Q~ = 2^{max_P min_f H(P_f)} (Sawin-Tao upper bound, Strassen lower bound), computable in polynomial time.
+
+Remark on the trigger's suggestion: on regular balanced hypergraphs tau = tau* = n = Q~, so sr = asymptotic sr trivially. The right family pins Q~ to the size of one part while tau varies below it.
+
+Theorem (R128). Over every field, deciding whether sr(T) equals the asymptotic slice rank of T is coNP-hard (so not in P unless P = NP) for {0,1} order-4 tensors with tight support.
+
+Construction. Let (G, t) be a vertex cover instance with a proper 3-colouring of G (NP-hard), m = t+1. Hypergraph H with 4 parts:
+- hub copies: for each i <= m and each edge uv of G, the edge (z_i, u, v, p_{i,uv}): z_i in part 1, u, v in the parts 1+col(u), 1+col(v), a fresh private p_{i,uv} in the remaining part among 2,3,4;
+- stars: m new part-1 vertices a_1..a_m, each in s = 2m edges (a_j, fresh, fresh, fresh).
+Every edge has a private vertex and no two edges with private vertices agree outside it, so the labelling lemma gives a constant-sum (tight) antichain support and Sawin-Tao gives sr(T_H) = tau(H).
+
+(1) tau(H) = min(m, VC(G)) + m. Stars contribute exactly m (each needs its own vertex, a_j suffices). For the hub part, let S be the chosen z's. If S misses some z_j, all copies at z_j need u, v or the private vertex, so the cost is >= VC(G) (privates can be swapped for endpoints) and one cover of G handles every copy. Hence the hub part costs min(m, min_{S proper} |S| + VC(G)) = min(m, VC(G)).
+(2) Q~(T_H) = 2m. Part 1 has 2m vertices, so Q~ <= 2m. Take P with mass 1/(2m) on each part-1 vertex, spread uniformly over its edges. The 2m^2 fresh star vertices in each part f >= 2 have mass 1/(2m s) = 1/(4m^2) each and total mass 1/2, so H(P_f) >= (1/2) log(4m^2) = log(2m).
+Hence sr(T_H) = asymptotic sr(T_H) iff VC(G) >= m = t+1, i.e. iff (G,t) is a NO instance.
+
+Checks: experiments/s22/r625_srasym.py: 30/30 random cases (tau by ILP, Q~ by convex programming) match tau(H) = min(m,VC)+m and Q~ = 2m.
+
+Not registered: the analogue for partition rank (the projection to three parts is not an antichain with private vertices, so R097 does not apply directly) and for geometric rank at order 4 (the hub edges have no dedicated private part; at order 5 with a dedicated private part the R114 argument gives GR = tau, but asymptotic GR at order 5 is not covered by R111).
