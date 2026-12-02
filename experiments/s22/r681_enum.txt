@@ -1,0 +1,6 @@
+support [(0, 1, 4), (0, 3, 1), (1, 3, 0), (2, 2, 1), (1, 2, 2), (2, 0, 3)] full restrictions 852 pattern ok 804 by weight [count, ok]: {6: [12, 12], 7: [84, 84], 8: [156, 156], 9: [180, 180], 10: [216, 204], 11: [120, 96], 12: [36, 36], 13: [24, 24], 14: [24, 12]}
+support [(1, 1, 3), (2, 1, 2), (0, 0, 4), (0, 2, 2), (2, 3, 0), (1, 2, 1)] full restrictions 852 pattern ok 804 by weight [count, ok]: {6: [12, 12], 7: [84, 84], 8: [156, 156], 9: [180, 180], 10: [216, 204], 11: [120, 96], 12: [36, 36], 13: [24, 24], 14: [24, 12]}
+support [(0, 3, 1), (1, 1, 2), (2, 0, 3), (2, 2, 0), (0, 1, 3), (1, 0, 4)] full restrictions 852 pattern ok 804 by weight [count, ok]: {6: [12, 12], 7: [84, 84], 8: [156, 156], 9: [180, 180], 10: [216, 204], 11: [120, 96], 12: [36, 36], 13: [24, 24], 14: [24, 12]}
+descent test [(0, 1, 4), (0, 3, 1), (1, 3, 0), (2, 2, 1), (1, 2, 2), (2, 0, 3)] -> (#full restrictions, min weight, #non-minimal without a lighter neighbour at distance <= 2): (852, 6, 36)
+descent test [(0, 0, 0), (1, 1, 1), (2, 2, 2), (0, 1, 3)] -> (#full restrictions, min weight, #non-minimal without a lighter neighbour at distance <= 2): (24, 6, 0)
+descent test [(0, 2, 4), (3, 4, 0), (3, 3, 1), (1, 2, 3), (2, 4, 1), (1, 3, 2), (0, 0, 5), (2, 1, 3)] -> (#full restrictions, min weight, #non-minimal without a lighter neighbour at distance <= 2): (624, 8, 0)

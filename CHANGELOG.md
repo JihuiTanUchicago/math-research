@@ -1716,3 +1716,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 680 (2026-12-02)
 - Lemma F: 130852 surround obstructions, all non-full (F2); smallest are the claw and 6-cell all-centre hexagons. Proved: in the full case the diagonal supports J_p of the a-group matrices form a unicyclic multigraph on the output indices; rank-2 groups have all vectors inside J_p; rank-1 groups may cancel.
+
+## Round 681 (2026-12-02)
+- Lemma F recast as sparsification: minimum-weight full restrictions are monomial (= induced matchings using all a-values); on test supports all minimum-weight restrictions are clean, but 2-flip local descent gets stuck (36/840), so structured moves are needed (r681_enum.py).
