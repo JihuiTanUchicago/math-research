@@ -826,3 +826,12 @@ Order 3, split bound. From Q(S+R) <= Q(S) + sr(R) and Q = nu for the part-pair p
 ## Round 618: order-3 encoding of 3-dimensional matching fails (F049)
 
 Candidate T = sum_{e=(a,b,c)} x_a (x) y_b (x) (z_c + w_e) (vertex c plus a private w_e in the third factor). On 14 random 3-partite H with nu(H) < nu(projection to parts 1,2), Q_F2(T) equals the bipartite matching number of the projection in all 14 cases, never nu(H) (r618_gadget.txt). Structural reason: at order 3 the R119 bound is a bipartite matching number, and private-type gadgets make it tight; encoding the third coordinate's distinctness needs a different mechanism (F049). Order-3 subrank hardness stays open.
+
+## Round 620: symmetric subrank of symmetrized hypergraph tensors (partial)
+
+Definition (Christandl-Fawzi-Ta-Zuiddam, arXiv:2104.01130): Q_s(f) = max r with <r> = A^{(x)k} f for a single linear map A; Q_s <= Q. No complexity results there.
+Construction: S_H = sum_{sigma in S_4} sigma(T_H) on V = V1 + V2 + V3 + E; its quartic form is s = 24 f_H with f_H = sum_e x_a x_b x_c z_e.
+(1) Characteristic 2 or 3: s = 0, and indeed Q_s,F2(S_H) = 0 on 10 small H (r620_symsub.txt); the construction needs char >= 5.
+(2) Lower bound (char not dividing 24): substituting x_a = x_b = x_c = z_e = y_i for the edges of a matching and 0 elsewhere gives s = 24 sum y_i^4, so Q_s(S_H) >= nu(H).
+(3) Upper bound via singular loci (char not dividing 4): if s(Ly) = c sum_{i<=r} y_i^4 then Sing(s o L) contains L^{-1}(Sing s), so r = codim Sing(sum y_i^4) <= codim V(grad f_H) = psi(H) (R116). This gives only nu <= Q_s <= psi, too weak for hardness; the R119 Det bound for the symmetrized tensor is also weak (m(S_H) can be close to |E|).
+Status: symmetric subrank hardness open (C620).

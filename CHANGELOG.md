@@ -1512,3 +1512,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 619 (2026-12-02)
 - Self-check of R114-R125 (proofs/SELFCHECK_CLAUDE_2026-12-02.md): no mathematical error; R123 wording corrected (tightness over C for rational input); R119 F3 check.
+
+## Round 620 (2026-12-02)
+- Symmetric subrank: char-2/3 degeneracy, nu <= Q_s(S_H) <= psi(H); C620 added.

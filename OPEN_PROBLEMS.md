@@ -290,3 +290,7 @@ C610 update (round 613): support-level obliqueness NP-complete (R124); tensor-le
 ## C614: tensor-level obliqueness on R124 instances (round 614)
 
 For generic coefficients on an R124 support, is T_Phi oblique only if the NAE formula is satisfiable (i.e. every antichain basis is monomial-equivalent to the given one)? Would make obliqueness of tensors NP-hard.
+
+## C620: hardness of symmetric subrank (round 620)
+
+For S_H (symmetrized hypergraph tensor, char >= 5): nu(H) <= Q_s(S_H) <= psi(H) (singular-locus bound). Is Q_s(S_H) = nu(H)? Would give NP-hardness of symmetric subrank (order 4).
