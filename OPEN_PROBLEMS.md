@@ -355,6 +355,8 @@ C667 update (round 668): CLOSED negatively as a pure substitution route (F062: t
 
 Is Q(claw (+) X) <= Q(X) + 2 for every X (claw = e000 + e011 + e102 + e220)? Proved when, in the restriction, the claw centre covers a diagonal index (pivot lemma, round 669 notes). With it, the rigorous hybrid bound (substitution + slice covering + split rule, r669_hybrid.py) would absorb isolated claws; currently it gives 5 for claw (+) claw (nu_ind 4) and 7 for the one-clause gadget (nu_ind 6). Q(claw (+) claw) >= 5 over F2 unresolved by SAT in 9 minutes.
 
+C669 update (round 670): equivalent to the claw lemma: Q(<r> - C) >= r - 2 for every claw-patterned C (C = a(x)b(x)g + a(x)b2(x)g2 + d(x)b(x)e + z(x)h(x)g). Proved when one of the four kill triples (a,b,g), (a,h,e), (d,b2,g), (z,b,g2) has two vectors with intersecting supports, or two coordinates carry a vector of every cell. F2 tests: no failure in 158086 (r = 4) + 5123 (r = 5) random images and 1580 certificate-free sparse images (r = 5, 6).
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?

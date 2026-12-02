@@ -1294,3 +1294,18 @@ Hybrid bound (experiments/s22/r669_hybrid.py, r669_hybrid.txt), all rules rigoro
 
 C669 (claw additivity). Is Q(claw (+) X) <= Q(X) + 2 for every tensor (or every support tensor) X? With the substitution and split rules this would let the hybrid bound absorb isolated claws; it is the claw analogue of C584 (Q(W^{(+)k}) = k, solved by R142).
 Partial proof (pivot lemma). Let (A, B, C) restrict claw (+) X to <r>, and write the image of the claw as alpha (x) (beta (x) gamma + beta' (x) gamma') + delta (x) beta (x) eps + zeta (x) eta (x) gamma (centre z = alpha beta gamma, leaves sharing alpha, beta, gamma respectively). If some index i has alpha_i beta_i gamma_i != 0 (the centre covers a diagonal index), project each factor along alpha, beta, gamma with pivot i: the claw image is killed (each cell contains one of alpha, beta, gamma in the right factor), and <r> maps to <r-1> + D with D rank one (the pivot term). Projecting once more along the first factor of D, with pivot m != i and dropping coordinate m in the other factors, gives <r-2>. Hence X >= <r-2>, i.e. r <= Q(X) + 2. More generally, if the claw image can be killed by one-dimensional kernels in the three factors whose pivot indices take at most two distinct values, the same bound follows; the bad case is pivots forced onto three distinct indices (the analogue of the disjoint-support case of C647, which R142 avoided by using the cell covering a diagonal index). Remaining case: the centre covers no diagonal index.
+
+
+## Round 670: the claw lemma (reformulation of C669) and its easy cases
+
+Reformulation. A restriction of claw (+) X to <r> writes <r> = C + Y with Y a restriction of X and C claw-patterned: C = a(x)b(x)g + a(x)b2(x)g2 + d(x)b(x)e + z(x)h(x)g with arbitrary vectors in F^r (centre a b g; leaves sharing a, b, g). Conversely X = <r> - C is allowed. Hence
+  C669 (Q(claw (+) X) <= Q(X) + 2 for all X)  <=>  claw lemma: Q(<r> - C) >= r - 2 for every claw-patterned C.
+(This is the claw analogue of the star lemma C647, which is FALSE over F2 at r = 5 (R138). The claw lemma behaves differently in all tests.)
+Kill certificates of cost 2 (each gives Q(<r> - C) >= r - 2, proofs as in round 669):
+- the four 'kill triples' (one vector per factor hitting all four cells) are (a,b,g), (a,h,e), (d,b2,g), (z,b,g2); if in one of them two vectors have intersecting supports, put both pivots at a common index i and the third pivot at any k in the support of the third vector: dropping {i,k} leaves <r-2> (the pivot terms are killed by the dropped coordinates); if all three pivots coincide, <r-1> + rank one, again >= <r-2>; a zero vector kills its cells for free;
+- 'drop2': two coordinates D such that every cell has a factor vector supported in D.
+Data (experiments/s22/r670_claw.py, r670_cert.py, r670_r4.txt, r670_r5.txt, r670_cert5.txt, r670_cert6.txt; F2, SAT for Q >= r - 2):
+- r = 4: 158086 random claw images (131675 with the centre covering no diagonal index): no failure;
+- r = 5: 5123 random images, no failure; 1.78 million sparse images classified, 479 without a certificate, all 479 satisfy Q(<r> - C) >= 3;
+- r = 6: 1101 certificate-free sparse images, all satisfy Q >= 4.
+So the certificate-free cases need absorption rather than killing (e.g. <m> + u(x)e_i(x)e_i is equivalent to <m+1> when u has a component on an unused coordinate). Next: find the general absorption certificate and prove the claw lemma; then the hybrid bound gets the rule Q(claw (+) X) <= Q(X) + 2.

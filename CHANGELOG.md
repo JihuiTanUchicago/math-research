@@ -1681,3 +1681,5 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 ### R034 shared cubic functionals
 
 One cubic functional excludes the pure spans of four archived assignments for every mixed lift. The combined image of five spans has full dimension 1330. Two unrestricted transfer attempts were UNKNOWN. Rank-14 and rank-10 coordinate restarts have 203 and 202 equations. All 54 leaves remain pending. [Proof, checks and replay](experiments/exterior-lb/r034_generalization/decision_p7/SHARED_CUBIC.md).
+## Round 670 (2026-12-02)
+- C669 reformulated as the claw lemma Q(<r> - C) >= r - 2 for claw-patterned C (claw analogue of the false star lemma C647); proved under cost-2 kill certificates; F2: no counterexample in about 165000 random images (r = 4, 5) and 1580 certificate-free sparse images (r = 5, 6).
