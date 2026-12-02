@@ -1506,3 +1506,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 617 (2026-12-02)
 - R125: explicit inapproximability constants for subrank (95/94 order 4, 48/47 order 5); order-3 split bound recorded (15/120 equal nu).
+
+## Round 618 (2026-12-02)
+- F049: order-3 3DM encoding gives bipartite projection matching (14/14).

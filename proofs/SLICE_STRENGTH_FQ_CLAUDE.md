@@ -822,3 +822,7 @@ For generic coefficients on 12 R124 supports (dims 5 to 20 per factor), the anni
 
 Corollary (R125, explicit constants). Chlebik-Chlebikova: Max-3DM is NP-hard to approximate within 95/94 and Max-4DM within 48/47, even with exactly two occurrences of each element. With R119 (Q(T_H) = nu(H) for hypergraph tensors with private indices), over every field: subrank of {0,1} order-4 tensors is NP-hard to approximate within 95/94 - eps, and of order-5 tensors within 48/47 - eps (improving the 54/53 obtained from Hazan-Safra-Schwartz for 4-DM).
 Order 3, split bound. From Q(S+R) <= Q(S) + sr(R) and Q = nu for the part-pair pieces (R118, k = 2): Q(T_G) <= min over part pairs (f, g) and A subset of E_fg of nu(A) + tau(E \ A). On 120 random graphs this equals nu in 15 cases and improves on min_f m_f in 18 (r617_split.txt); still not nu in general.
+
+## Round 618: order-3 encoding of 3-dimensional matching fails (F049)
+
+Candidate T = sum_{e=(a,b,c)} x_a (x) y_b (x) (z_c + w_e) (vertex c plus a private w_e in the third factor). On 14 random 3-partite H with nu(H) < nu(projection to parts 1,2), Q_F2(T) equals the bipartite matching number of the projection in all 14 cases, never nu(H) (r618_gadget.txt). Structural reason: at order 3 the R119 bound is a bipartite matching number, and private-type gadgets make it tight; encoding the third coordinate's distinctness needs a different mechanism (F049). Order-3 subrank hardness stays open.

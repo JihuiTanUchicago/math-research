@@ -156,3 +156,7 @@ GR = VC needs private (monomial-link) indices in the contracted factor; these fo
 ## F048: mixed free-factor determinant polynomials for C572 (round 606)
 
 The split polynomials (degree q) give Q <= B(T) with B = min_f m_f on tested graph tensors (14/120 equal to nu); the fully permuted order-3 analogue vanishes. C572 needs other invariants.
+
+## F049: order-3 encoding of 3DM via z_c + w_e (round 618)
+
+Q equals the bipartite matching number of the (a,b)-projection on 14/14 instances, not the 3DM matching number; private-type gadgets at order 3 reduce to bipartite matching.
