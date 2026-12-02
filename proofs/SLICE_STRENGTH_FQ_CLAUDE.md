@@ -1029,3 +1029,10 @@ Lemmas A and B give: nu_ind(Z) <= 1 implies Q(T) <= 1, over every field and for 
 Checks: experiments/s22/r640_star.py: among random supports with nu_ind <= 1, all 2180 tight ones lie in a slice or a star (non-tight ones often do not, e.g. the Fano quadruple, the support of the F045 group-algebra tensor); Q_F2 >= 2 iff nu_ind >= 2 on 300/300 random tight supports.
 
 Significance: the first proved case of C627 (Q = nu_ind on tight supports); the argument is purely structural and suggests an induction on r using (T1), (T2) and star-like local structure.
+
+
+## Round 641: C627 fails at r = 3 over every field (F055); cancellation mechanism
+
+Minimal example (experiments/s22/r641_min.py): the tight support H = {(0,2,3), (0,4,1), (1,3,1), (2,4,0), (3,0,1)} (format 4x5x5) has nu_ind = 2, nu = 3, and Q = 3 over EVERY field: with a-functionals (a3, a2, a0 - a1), b-functionals (b0, b3 + b4, b2) and c-functionals (c1, c0, c3) the restriction is exactly <3> over Z (r641_cancel.py). The diagonal cells are (3,0,1), (2,4,0), (0,2,3); the extra cells (0,4,1) and (1,3,1) share c1, and the combinations a0 - a1 and b3 + b4 send both to the same position (2,1,0) with opposite signs, so they cancel.
+
+So Q is not the induced matching number even on tight supports (C627 as stated is false for r >= 3; R135 settles r = 2). The obstruction to an induced-matching formula is algebraic cancellation between extra cells that share one coordinate and whose other coordinates can be merged into common functionals; over F2 this looks like the pendant merge seen in round 628. Any correct invariant must allow signed cancellations (Det-like, compare the R119 bound at order 4), which makes it plausible that order-3 subrank on tight supports is governed by a rank-type quantity rather than by induced matchings.

@@ -181,3 +181,7 @@ F053 update (round 630): geometric rank also fails: exact F_p point counts (p = 
 ## F054: gap transfer to tensor squares by naive squaring (round 631)
 
 sr(T_H^{(x)2}) = tau(H^2) (Kronecker square, private indices stay private), but tau(H^2) is not determined by tau(H): on 65 random 3-partite H it ranged from below tau^2 (nu < tau) to 1.5 tau^2 (even with tau = tau* = nu = 3). Only tau(H x H') >= max(tau nu', nu tau') is proved; the trivial upper bound loses a part-size factor. experiments/s22/r631_sq.py.
+
+## F055: subrank of tight 3-tensors equals the induced matching number (round 641)
+
+False at r = 3 over every field: H = {(0,2,3), (0,4,1), (1,3,1), (2,4,0), (3,0,1)} is tight with nu_ind = 2 and Q = 3 (explicit restriction with functionals a0 - a1, b3 + b4, where the extra cells (0,4,1) and (1,3,1) cancel). True at r = 2 (R135). experiments/s22/r641_min.py, r641_cancel.py.

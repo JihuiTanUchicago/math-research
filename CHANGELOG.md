@@ -1578,3 +1578,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 640 (2026-12-02)
 - R135: Q >= 2 iff induced 2-matching, for tight 3-tensors (structure lemma: slice or star); experiments/s22/r640_star.py.
+
+## Round 641 (2026-12-02)
+- F055: C627 refuted at r = 3 over every field (minimal 5-cell tight support with nu_ind = 2, Q = 3 via cancelling extra cells); experiments/s22/r641_min.py, r641_cancel.py.
