@@ -164,3 +164,7 @@ Q equals the bipartite matching number of the (a,b)-projection on 14/14 instance
 ## F050: symmetric subrank equals matching number (C620) (round 621)
 
 False over algebraically closed fields: one hyperedge already gives y1^4 + y2^4 as a product of four linear forms, so Q_s(S_H) >= 2 with nu = 1. Possible replacement guess Q_s = 2 nu (over C), not pursued.
+
+## F051: gap preservation of 3DM under Kronecker squaring (round 622)
+
+nu(H^2) can exceed nu*(H)^2 and H^2 can have a perfect matching when H has none (one instance with parts of size 3), so approximation hardness for Q(T_H^2) does not follow by squaring.
