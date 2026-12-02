@@ -1417,3 +1417,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 588 (2026-12-02)
 - (L): 40 F3 no-root instances all satisfy Q >= 3 (no field dependence); direction switched. R114: hardness factors for slice rank, partition rank, slice strength and order-D geometric rank grow linearly in the order (k/2 - 1 + 1/(2k) NP, k/2 UG) via k-partite hypergraph vertex cover.
+
+## Round 589 (2026-12-02)
+- F041 (order 3 without private index fails; GR point counts r589_gr.txt). R115: analytic-rank version of R114.

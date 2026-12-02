@@ -124,3 +124,7 @@ T = T_G (+) <m> gives SR(T^2) = m^2 + 2m VC + SR(T_G^2) (R112), but SR(T_G^2) is
 ## F040: hyperplane restriction for the disjoint-support case of R113 (round 586)
 
 Restricting one factor to q0^perp (or p0^perp, s0^perp) and then deleting coordinates proves Q(<r> - S) >= r - 1 for singleton supports only when r = 3 or when p1, q1, s1 vanish outside the indices of p0, q0, s0; otherwise slices E_mm - c E_ik of rank two remain. SAT witnesses for r = 4 use mixed coordinates.
+
+## F041: order-3 slice rank / GR from 3-partite hypergraph vertex cover without private indices (round 589)
+
+Without a private index the support need not be an antichain and GR, sr can drop below VC (H = {0,1}^3: GR = sr = 1, VC = 2). The long-code hard instances are dense, so the R100-R114 routes do not apply. UG 3/2 for order 3 would need a cover-preserving antichain gadget.
