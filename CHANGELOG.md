@@ -1464,3 +1464,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 603 (2026-12-02)
 - Literature check for R119-R121 (no prior subrank hardness found); STATUS_CLAUDE_2026-12-02c.md. Next target chosen: border rank of graph-glued W tensors.
+
+## Round 604 (2026-12-02)
+- Border rank: literature (still open), GR lower bound strategy, F046 partial (rank-one slice route), C604.

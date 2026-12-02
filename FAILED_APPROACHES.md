@@ -144,3 +144,7 @@ Hastad's proof uses forced rank-one slices (Hopcroft-Kerr) and exchange lemmas o
 ## F045: term-rank inequality for subrank (C598) in characteristic != 2 (round 598)
 
 S = x0y0z0 + x0y1z1 + x1y0z1 + x1y1z0 (group algebra of Z/2) has nu(supp) = 1 and Q = 2 when char != 2 (z3 over F3). So R118 cannot reduce C597 to C598 over such fields.
+
+## F046 (partial): border rank = VC via rank-one vertex slices (round 604)
+
+Rank-one vertex slices with 0/1 coefficients require rectangle links; antichain supports allow only line links; graph encodings break the line condition; hardness of vertex cover on line-link hypergraphs unclear.
