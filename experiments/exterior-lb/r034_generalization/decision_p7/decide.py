@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=()):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=(), learn_image=False):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -390,6 +390,22 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     encoded = [[format(sum(1 << pair_index[tuple(v for v in range(n) if m >> v & 1)]
                                            for m in factor), "x") for factor in pair] for pair in factors]
                     print(json.dumps(encoded),file=sample_file,flush=True)
+                if learn_image:
+                    from shared_cubic import certificates,emit,separating_plane
+                    pure=[{m for m in f if not m&3} for pair in factors for f in pair]
+                    tr=[{sum(1<<v for v in q[1:]) for q in target if q[0]==r} for r in (0,1)]
+                    if learn_image=="plane":
+                        rank,supports=separating_plane(pure,tr)
+                    else:
+                        rank,support=certificates(pure,tr)
+                        supports=[support] if support else []
+                    print("image_rank",rank,"separator",";".join(",".join(map(str,f)) for f in supports) or "pass",flush=True)
+                    if supports:
+                        assert errors
+                        reply=evaluate("\n".join(emit(supports,target,pair_index,names)))
+                        if reply:
+                            raise RuntimeError(reply)
+                        continue
                 if not errors:
                     print("sat",flush=True)
                     break
@@ -442,6 +458,7 @@ if __name__ == "__main__":
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
     parser.add_argument("--dual-seed")
+    parser.add_argument("--learn-image",nargs="?",const="single",choices=["single","plane"])
     parser.add_argument("--coupled-seed",help="cubic projections using the actual mixed coefficients")
     parser.add_argument("--cubic-seed",help="JSON list of pure cubic functionals")
     parser.add_argument("--samples",help="new JSONL file for compact relaxation assignments")
@@ -502,7 +519,9 @@ if __name__ == "__main__":
         from pathlib import Path
         coupled_seed = json.loads(Path(args.coupled_seed).read_text())
     from contextlib import nullcontext
+    if args.learn_image and not args.refinement_batch:
+        parser.error("--learn-image requires coefficient refinement")
     if args.samples and not args.refinement_batch:
         parser.error("--samples requires coefficient refinement")
     with (open(args.samples,"x") if args.samples else nullcontext()) as samples:
-        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed)
+        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed,args.learn_image)

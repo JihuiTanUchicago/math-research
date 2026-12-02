@@ -1,0 +1,16 @@
+Z3 4.13.3.0
+forced pure columns=2 residual boxes=2532
+pure projection probes=2660 column tests=3866
+quotient gauge: 24 radical pivot zeros
+rho=10 local=False template=False orbit=False centers=False gauge=True matching=None cube=(0, 2)
+coefficient equations emitted=8855 AND occurrences=195510
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+full incidence parity-word normalization
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=90000
+replayed coefficient assertions=203
+initial coefficient assertions=217 deferred=8638
+image_rank 210 separator 10272,67616,40992,532512,17920,6656,20992,37376,19456,1051648,13312,140288,1057792,541696,1082368,2229248,5243904,14336,1054720,149504,1083392,1085440,1183744,155648,1089536,1187840,180224,1097728,4341760,2293760,4390912,1638400,2686976,3211264,5308416,4587520,1703936,2752512,4849664,3276800,3407872,5505024,5767168,6815744
+unknown
+(:reason-unknown "canceled")
+elapsed_seconds=90.00

@@ -9,7 +9,7 @@ triples=[sum(1<<v for v in t) for t in combinations(vertices,3)]
 target_rows=[{sum(1<<v for v in q[1:]) for q in targets if q[0]==r} for r in (0,1)]
 
 
-def certificates(forms):
+def image_separators(forms, rows_to_match=target_rows):
     rows={q:0 for q in triples}
     for i,form in enumerate(forms):
         for m in form:
@@ -17,11 +17,11 @@ def certificates(forms):
                 if not m&(1<<v):
                     rows[m|(1<<v)] |= 1<<(21*i+j)
     basis={}
-    best=None
+    best={}
     for j,q in sorted(enumerate(triples),key=lambda item:(rows[item[1]].bit_count(),item[0])):
         row=rows[q]
         trace=1<<j
-        value=sum(1<<r for r,t in enumerate(target_rows) if q in t)
+        value=sum(1<<r for r,t in enumerate(rows_to_match) if q in t)
         while row:
             k=row.bit_length()-1
             if k not in basis:
@@ -31,9 +31,24 @@ def certificates(forms):
             row ^= a
             trace ^= b
             value ^= c
-        if not row and value and (best is None or trace.bit_count()<best.bit_count()):
-            best=trace
-    return len(basis),[q for j,q in enumerate(triples) if best and best>>j&1]
+        if not row and value and (value not in best or trace.bit_count()<best[value].bit_count()):
+            best[value]=trace
+    return len(basis),{s:[q for j,q in enumerate(triples) if trace>>j&1]
+                       for s,trace in best.items()}
+
+
+def certificates(forms, rows_to_match=target_rows):
+    rank,options=image_separators(forms,rows_to_match)
+    return rank,min(options.values(),key=len,default=[])
+
+
+def separating_plane(forms,rows_to_match):
+    rank,options=image_separators(forms,rows_to_match)
+    if len(options)<2:
+        return rank,list(options.values())
+    # Distinct nonzero two-bit evaluations are linearly independent.
+    a,b=min(combinations(options.values(),2),key=lambda p:len(set(p[0])|set(p[1])))
+    return rank,[a,b,sorted(set(a)^set(b))]
 
 
 def load_forms(path):
