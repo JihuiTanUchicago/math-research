@@ -4,13 +4,16 @@
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \DeclareMathOperator{\prk}{prk}\DeclareMathOperator{\sr}{sr}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\str}{str}
-\title{Hardness and inapproximability of partition rank, slice rank, strength, geometric rank and analytic rank}
+\title{Hardness of rank measures of tensors: slice rank, partition rank, geometric and analytic rank, strength and subrank}
 \author{math-research archive (all results pending audit)}
 \date{December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-We prove hardness and inapproximability results, over arbitrary fields, for several rank measures of tensors and polynomials that appear in algebraic complexity and additive combinatorics: partition rank, slice rank, strength (Schmidt rank) of cubic forms, slice strength, geometric rank and analytic rank. The main tools are (i) a copy construction with a contraction argument showing $\prk(C_k(T))=\sr(T)$, (ii) a constant-sum labelling lemma that makes graph-derived supports antichains, so that the Sawin--Tao covering lemma applies, (iii) a torus degeneration argument bounding slice rank by strength, and (iv) explicit stratifications computing geometric and analytic rank of graph tensors. Combined with known hardness of vertex cover, all these quantities are NP-hard to approximate within $100/99-\varepsilon$ (within $1.36-\varepsilon$ for large order) and Unique-Games-hard within $2(d-1)/d-\varepsilon$. All results are pending independent audit.
-For tensors of order $D$ the factors grow linearly in $D$ (via vertex cover on $k$-partite hypergraphs), also for the strength of degree-$D$ forms and for border slice rank, border partition rank and border strength; in contrast, the asymptotic slice rank, geometric rank and subrank of the same (tight) families are computable in polynomial time, while every fixed tensor power remains NP-hard. Prior work: exact NP-hardness of slice rank (Bl\"aser et al., SODA 2021) and of slice strength in characteristic zero (Brand--Kaski--Wang, arXiv:2607.02241).
+We prove hardness and inapproximability results, over arbitrary fields, for the main rank measures of tensors and polynomials used in algebraic complexity and additive combinatorics. Using graph and hypergraph tensors with private indices, a constant-sum labelling lemma (which makes the supports antichains and tight), the Sawin--Tao covering lemma, a copy construction ($\prk(C_k(T))=\sr(T)$), torus degenerations, explicit stratifications of zero sets and singular loci, and a new determinantal upper bound for subrank, we show:
+(i) slice rank, partition rank, slice strength, geometric rank, analytic rank and the strength of cubic forms are NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$ for 3-tensors; for order $D=k+1$ the factors grow linearly, $k/2-1+1/(2k)$ (NP) and $k/2$ (UG), also for the strength of degree-$D$ forms (up to a factor $2$) and for border slice rank, border partition rank and border strength;
+(ii) subrank and border subrank of order-$4$ tensors are NP-hard and APX-hard, and within $\Omega(k/\ln k)$ at order $k+1$, via $Q(T_H)=\nu(H)$ for hypergraph tensors; on the same tensors slice rank equals the vertex cover number, so $\sr/Q$ is the Ryser ratio;
+(iii) on these (tight) families the asymptotic slice rank, geometric rank and subrank are computable in polynomial time, while every fixed tensor power remains NP-hard.
+Prior work: exact NP-hardness of slice rank of 3-tensors (Bl\"aser et al., SODA 2021) and of slice strength in characteristic zero (Brand--Kaski--Wang, arXiv:2607.02241). All results are pending independent audit.
 \end{abstract}
 
 \section{Introduction}
@@ -96,7 +99,7 @@ For R096, the tensor above satisfies the hypothesis, so allowing a second split 
 
 
 
-\section{Inapproximability via vertex cover}
+\section{Inapproximability via graph and hypergraph vertex cover}
 \begin{theorem}[R100]\label{R100}
 Over every field, for every $\varepsilon>0$: approximating the slice rank of $\{0,1\}$ 3-tensors within $100/99-\varepsilon$ is NP-hard, and within $4/3-\varepsilon$ is Unique-Games-hard. The same holds for the partition rank of $d$-tensors ($d\ge4$), the strength of cubic forms and the slice strength $S_{d-1,1}$ of $d$-forms.
 \end{theorem}
@@ -127,20 +130,10 @@ Vertex cover on $k$-uniform $k$-partite hypergraphs with the partition given has
 \end{proof}
 
 
-\begin{theorem}[R116: strength in higher degree]
-For $f_H=\sum_{e\in H}\big(\prod_{v\in e}x_v\big)z_e$ (the form of the tensor in R114, degree $D=k+1$) and every field, $\tfrac12\mathrm{VC}(H)\le\tfrac12\psi(H)\le\mathrm{str}(f_H)\le\mathrm{VC}(H)$, where $\psi(H)=\min_S\big(|S|+\#\{v\in S:\exists e,\ e\cap S=\{v\}\}\big)$ over vertex covers $S$. Hence the strength of degree-$D$ forms is NP-hard to approximate within $\tfrac12(k/2-1+1/(2k))-\varepsilon$ and UG-hard within $k/4-\varepsilon$.
-\end{theorem}
-\begin{proof}
-If $f=\sum_{i\le r}g_ih_i$ then $f$ and $\nabla f$ lie in $(g_1,\dots,h_r)$, so $\mathrm{str}(f)\ge\frac12\operatorname{codim}V(\nabla f)$. Stratify $V(\nabla f_H)$ by the zero set $S$ of $x$: $S$ is a cover, the equations $\partial f/\partial x_v$ are trivial for $v\notin S$, and for $v\in S$ give one linear equation in the variables $z_e$ with $e\cap S=\{v\}$ (disjoint sets for different $v$). So $\operatorname{codim}V(\nabla f_H)=\psi(H)\ge\mathrm{VC}(H)$. The upper bound is $\mathrm{str}\le\prk\le\mathrm{VC}$.
-\end{proof}
 
 
-\begin{theorem}[R117: border ranks]
-$\mathrm{GR}_D\le\underline{\prk}\le\underline{\sr}$, and the border strength of $f$ is at least $\frac12\operatorname{codim}V(\nabla f)$. Consequently border slice rank, border partition rank and border strength inherit the hardness factors of R100--R102, R114 and R116.
-\end{theorem}
-\begin{proof}
-A partition-rank-one term has a factor not involving $x_D$, which vanishes on a hypersurface of $(x_1,\dots,x_{D-1})$-space; so $\mathrm{GR}_D\le\prk$. The loci $\{\mathrm{GR}_D\le r\}$ and $\{\operatorname{codim}V(\nabla f)\le 2r\}$ are closed by upper semicontinuity of fibre dimension. On the graph and hypergraph tensors $\mathrm{GR}_D=\mathrm{VC}=\sr$ (R103, R106, R114).
-\end{proof}
+
+
 
 \subsection{A direct reduction from 3-SAT (R095, superseded constants)}
 \paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge. Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
@@ -183,6 +176,13 @@ As for R098 with the $d$-group torus: $f$ vanishes on the graded limit $A_1\oplu
 Over every field, approximating the strength of cubic forms within $1+\varepsilon/(81B)$ is NP-hard (apply R098 to the antichain gadget of R095).
 \end{corollary}
 
+
+\begin{theorem}[R116: strength in higher degree]
+For $f_H=\sum_{e\in H}\big(\prod_{v\in e}x_v\big)z_e$ (the form of the tensor in R114, degree $D=k+1$) and every field, $\tfrac12\mathrm{VC}(H)\le\tfrac12\psi(H)\le\mathrm{str}(f_H)\le\mathrm{VC}(H)$, where $\psi(H)=\min_S\big(|S|+\#\{v\in S:\exists e,\ e\cap S=\{v\}\}\big)$ over vertex covers $S$. Hence the strength of degree-$D$ forms is NP-hard to approximate within $\tfrac12(k/2-1+1/(2k))-\varepsilon$ and UG-hard within $k/4-\varepsilon$.
+\end{theorem}
+\begin{proof}
+If $f=\sum_{i\le r}g_ih_i$ then $f$ and $\nabla f$ lie in $(g_1,\dots,h_r)$, so $\mathrm{str}(f)\ge\frac12\operatorname{codim}V(\nabla f)$. Stratify $V(\nabla f_H)$ by the zero set $S$ of $x$: $S$ is a cover, the equations $\partial f/\partial x_v$ are trivial for $v\notin S$, and for $v\in S$ give one linear equation in the variables $z_e$ with $e\cap S=\{v\}$ (disjoint sets for different $v$). So $\operatorname{codim}V(\nabla f_H)=\psi(H)\ge\mathrm{VC}(H)$. The upper bound is $\mathrm{str}\le\prk\le\mathrm{VC}$.
+\end{proof}
 
 \section{Geometric and analytic rank}
 The geometric rank $\mathrm{GR}(T)$ of a 3-tensor (Kopparty--Moshkovitz--Zuiddam) is the codimension of $\{(x,y):T(x,y,\cdot)=0\}$ over an algebraically closed field; $Q(T)\le\mathrm{GR}(T)\le\sr(T)$.
@@ -263,6 +263,15 @@ For a $k$-partite $k$-uniform hypergraph $H$ with a private index per hyperedge,
 On the hypergraph tensors $Q=\nu(H)$ while $\sr=\prk=\mathrm{GR}=\tau(H)$, so the worst ratio $\sr/Q$ on this family is the Ryser constant ($\sr\le2Q$ at order $4$ by Aharoni's theorem). Since $\mathrm{Det}$ vanishes on the closure of the restrictions of $T$ when $m(T)<q$, the bound $Q\le m(T)$ also holds for border subrank, which is therefore NP-hard as well. Finally $T_H^{\otimes n}=T_{H^{\otimes n}}$, so $Q(T_H^{\otimes n})=\nu(H^{\otimes n})$: each fixed power is NP-hard (padding with disjoint edges and digit extraction), while $\lim_n Q(T_H^{\otimes n})^{1/n}=2^{\max_P\min_{f\le k}H(P_f)}$ is computable in polynomial time, as for slice rank and geometric rank.
 \end{remark}
 
+\section{Border versions}
+\begin{theorem}[R117: border ranks]
+$\mathrm{GR}_D\le\underline{\prk}\le\underline{\sr}$, and the border strength of $f$ is at least $\frac12\operatorname{codim}V(\nabla f)$. Consequently border slice rank, border partition rank and border strength inherit the hardness factors of R100--R102, R114 and R116.
+\end{theorem}
+\begin{proof}
+A partition-rank-one term has a factor not involving $x_D$, which vanishes on a hypersurface of $(x_1,\dots,x_{D-1})$-space; so $\mathrm{GR}_D\le\prk$. The loci $\{\mathrm{GR}_D\le r\}$ and $\{\operatorname{codim}V(\nabla f)\le 2r\}$ are closed by upper semicontinuity of fibre dimension. On the graph and hypergraph tensors $\mathrm{GR}_D=\mathrm{VC}=\sr$ (R103, R106, R114).
+\end{proof}
+Border subrank: see the remark after Theorem R119 (the polynomial $\mathrm{Det}$ vanishes on the closure of the restrictions).
+
 \section{Asymptotic versions}
 A support $\Phi\subseteq I_1\times I_2\times I_3$ is \emph{tight} (Strassen) if there are injective $u_i:I_i\to\mathbb Z$ with $u_1+u_2+u_3=0$ on $\Phi$. Lemma~\ref{lab} produces exactly such labels, so the graph tensors $T_G$ of R100 are tight. Let $H(\Phi)=\max_{P}\min_iH(P_i)$, the maximum over probability distributions on $\Phi$ of the smallest marginal entropy.
 \begin{theorem}[R111]
@@ -289,10 +298,13 @@ The padding destroys approximation gaps; whether $\sr(T^{\otimes2})$ is hard to 
 
 \section{Open problems}
 \begin{itemize}\setlength\itemsep{0pt}
-\item Question 6.1 of arXiv:2607.21015: is $\mathrm{str}(f_T)=\prk(T)$ for multilinear forms? For $d=4$ we can show strength $\le2$ implies $\prk\le2$ only conditionally on a lemma about pencils of quadrics; quartic strength hardness would follow from the case of copy tensors.
-\item Geometric rank versus slice covering number on antichain supports: equality holds on the private-vertex/matching class for all nonzero coefficients (R107) but fails in general: the Levi-Civita tensor has antichain support, $\sr=\mathrm{sc}=3$ and $\mathrm{GR}=2$. Does equality hold for generic coefficients? (R108 settles this for 199 of 200 random supports with $n=3$ and 57 of 60 with $n=4$; the remaining ones agree numerically.)
-\item Partition rank of 4-tensors with pair-injective antichain support, and the two-split covering formula.
-\item Complexity of subrank: for the graph tensors $\nu(G)\le Q(T_G)\le\mathrm{VC}(G)$, and $Q=\nu$ in all computed cases.
+\item Subrank of 3-tensors: is it NP-hard? On the graph tensors $\nu(G)\le Q(T_G)\le\mathrm{VC}(G)$ and $Q=\nu$ in all computed cases (C572); the determinantal bound of R119 reduces to bipartite matching at order 3 and is not tight there.
+\item Border rank: its complexity is open; the lower bound $\mathrm{GR}\le$ border rank cannot be matched by slice decompositions on private-index gadgets.
+\item Chow rank (two-slice strength) of cubics: is $\mathrm{Chow}(f_T)=R(T)$ for block-trilinear cubics? (True in all small cases computed; $R/4\le\mathrm{Chow}\le R$ in characteristic $\ne2$.)
+\item Question 6.1 of arXiv:2607.21015 ($\mathrm{str}(f_T)=\prk(T)$?), which would remove the factor 2 in R116.
+\item Constant-factor hardness of $\sr(T^{\otimes2})$ (padding gives only exact hardness).
+\item Geometric rank versus slice covering number for generic coefficients on antichain supports (R108; the Levi-Civita tensor shows coefficients matter).
+\item Subrank of direct sums of $W$: is $Q(A\oplus W)\le Q(A)+1$?
 \end{itemize}
 
 \appendix
@@ -313,5 +325,12 @@ Further checks: labelled gadgets and gap bounds (\texttt{r541\_gap.py}, \texttt{
 \item W.~Sawin, T.~Tao, Notes on the slice rank of tensors (2016).
 \item Global and fixed-terminal cuts in digraphs, arXiv:1612.00156 (hardness of vertex cover on $k$-partite graphs).
 \item Lower bounds on the strength of the determinant, arXiv:2607.21015 (Question 6.1).
+\item M.~Christandl, P.~Vrana, J.~Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851 (Strassen's formula for tight tensors).
+\item E.~Hazan, S.~Safra, O.~Schwartz, On the complexity of approximating $k$-set packing, Comput.\ Complexity 15 (2006).
+\item V.~Kann, Maximum bounded 3-dimensional matching is MAX SNP-complete, Inform.\ Process.\ Lett.\ 1991.
+\item S.~Sachdeva, R.~Saket, Nearly optimal NP-hardness of vertex cover on $k$-uniform $k$-partite hypergraphs, arXiv:1105.4175; V.~Guruswami, S.~Sachdeva, R.~Saket (journal version); V.~Guruswami, R.~Saket, ICALP 2010.
+\item R.~Aharoni, Ryser's conjecture for tripartite 3-graphs, Combinatorica 2001.
+\item W.~T.~Gowers, The slice rank of a direct sum, arXiv:2105.08394.
+\item V.~Strassen, Degeneration and complexity of bilinear maps: some asymptotic spectra, J.\ reine angew.\ Math.\ 1991.
 \end{itemize}
 \end{document}
