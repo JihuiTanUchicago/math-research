@@ -542,3 +542,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R126 <- R120, NP-completeness of 3-regular 3DM.
 - R127 <- R110, R119, R126.
 - R128 <- R100, R111, R121, labelling lemma, Sawin-Tao.
+- R129 <- R100, R103, R111, R128.

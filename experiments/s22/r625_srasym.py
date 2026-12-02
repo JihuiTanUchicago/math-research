@@ -35,16 +35,17 @@ def qtilde(E):
         cons.append(cp.sum(cp.entr(M@p))/np.log(2)>=t)
     cp.Problem(cp.Maximize(t),cons).solve()
     return 2**t.value
-random.seed(625); ok=0; tot=0
-for trial in range(12):
-    nv=random.randint(4,7); col=[random.randrange(3) for _ in range(nv)]
-    G=[(u,v) for u in range(nv) for v in range(u+1,nv) if col[u]!=col[v] and random.random()<0.5]
-    if not G: continue
-    used=sorted(set(itertools.chain(*G)))
-    t=vc(G,nv)
-    for m in [max(1,t-1),t,t+1]:
-        E,n=build(G,col,m); T=tau(E,n); Q=qtilde(E)
-        pred=min(m,t)+m; eq=(T==round(Q)) and abs(Q-round(Q))<1e-3
-        tot+=1; ok+= (T==pred) and abs(Q-2*m)<1e-2 and (eq==(t>=m))
-        print(f"|E(G)|={len(G)} VC={t} m={m} tau(H)={T} pred={pred} Qtilde={Q:.4f} 2m={2*m} sr==asym:{eq} VC>=m:{t>=m}")
-print(f"PASS {ok}/{tot}")
+if __name__=="__main__":
+  random.seed(625); ok=0; tot=0
+  for trial in range(12):
+      nv=random.randint(4,7); col=[random.randrange(3) for _ in range(nv)]
+      G=[(u,v) for u in range(nv) for v in range(u+1,nv) if col[u]!=col[v] and random.random()<0.5]
+      if not G: continue
+      used=sorted(set(itertools.chain(*G)))
+      t=vc(G,nv)
+      for m in [max(1,t-1),t,t+1]:
+          E,n=build(G,col,m); T=tau(E,n); Q=qtilde(E)
+          pred=min(m,t)+m; eq=(T==round(Q)) and abs(Q-round(Q))<1e-3
+          tot+=1; ok+= (T==pred) and abs(Q-2*m)<1e-2 and (eq==(t>=m))
+          print(f"|E(G)|={len(G)} VC={t} m={m} tau(H)={T} pred={pred} Qtilde={Q:.4f} 2m={2*m} sr==asym:{eq} VC>=m:{t>=m}")
+  print(f"PASS {ok}/{tot}")

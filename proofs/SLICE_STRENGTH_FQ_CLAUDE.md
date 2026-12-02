@@ -878,3 +878,18 @@ Hence sr(T_H) = asymptotic sr(T_H) iff VC(G) >= m = t+1, i.e. iff (G,t) is a NO 
 Checks: experiments/s22/r625_srasym.py: 30/30 random cases (tau by ILP, Q~ by convex programming) match tau(H) = min(m,VC)+m and Q~ = 2m.
 
 Not registered: the analogue for partition rank (the projection to three parts is not an antichain with private vertices, so R097 does not apply directly) and for geometric rank at order 4 (the hub edges have no dedicated private part; at order 5 with a dedicated private part the R114 argument gives GR = tau, but asymptotic GR at order 5 is not covered by R111).
+
+
+## Round 626: order 3 and geometric rank (R129)
+
+Theorem (R129). Over every field, for {0,1} order-3 tensors with tight support, deciding whether sr(T) equals the asymptotic slice rank, and deciding whether GR(T) equals the asymptotic geometric rank, are coNP-hard. On the family below sr = GR and both asymptotic versions equal Q~, so the two questions coincide.
+
+Obstruction to a direct transfer of R128: at order 3 a hub in part 1 leaves the graph in parts 2,3 bipartite (Konig), so the hub must be realised inside a graph tensor (R100) instead.
+
+Construction. Input: any graph G0 on n vertices and t < n. Let G = G0 joined to an independent set Y with |Y| = n - t - 1. Then VC(G) = min(n, |Y| + VC(G0)) (either all of V(G0), or all of Y plus a cover of G0), so VC(G) = n iff VC(G0) >= t+1. Replace every edge of G by a path with two new inner vertices; each such double subdivision raises the vertex cover number by exactly 1, so VC(G'') = VC(G) + |E(G)|. Colour G'' properly with classes A, B, C: V(G0) in A, Y in B; a G0 edge u-v becomes u(A)-x(B)-y(C)-v(A); an edge w-y_j becomes w(A)-x(C)-y'(A)-y_j(B). Take the R100 graph tensor T_{G''} (one cell per edge, private vertex in the third class). Part 1 of the hypergraph is A together with the privates of B-C edges, of size N0 = n + n|Y| + |E(G0)|: exactly one A-vertex or B-C private per subdivided path, plus V(G0). Hence VC(G'') = N0 iff VC(G) = n iff VC(G0) > t, and VC(G'') < N0 otherwise.
+
+Stars: add k = N0 new A-vertices, each a centre of s = 2k graph edges to fresh B-leaves (privates in C). Each star raises VC and |part 1| by 1. Final: sr = GR = VC(G'') + k (labelling lemma plus Sawin-Tao; R103), part 1 has 2k vertices, and the distribution with mass 1/(2k) on each part-1 vertex (spread over its edges) puts total mass 1/2 on 2k^2 fresh atoms of mass 1/(4k^2) in each of parts 2 and 3, so both marginal entropies are >= log(2k). Thus Q~ = 2k, which by R111 is the asymptotic slice rank and the asymptotic geometric rank. So sr = asymptotic sr (and GR = asymptotic GR) iff VC(G0) > t.
+
+Checks: experiments/s22/r626_order3.py: 16/16 random cases (tau by ILP, Q~ by convex programming) match the predicted tau and Q~ = 2k, and equality holds exactly when VC(G0) > t. r625_srasym.py refactored to be importable (still 30/30).
+
+R129 supersedes R128 (lower order, also geometric rank, and G0 arbitrary).

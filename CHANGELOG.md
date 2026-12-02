@@ -1533,3 +1533,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 625 (2026-12-02)
 - R128: deciding sr = asymptotic sr is coNP-hard on order-4 tight tensors (hub plus star construction); experiments/s22/r625_srasym.py 30/30.
+
+## Round 626 (2026-12-02)
+- R129: order-3 version of R128, also for geometric rank (join with independent set, double subdivision, R100 graph tensor, star padding); experiments/s22/r626_order3.py 16/16.

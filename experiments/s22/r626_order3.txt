@@ -1,0 +1,17 @@
+n=4 |E0|=2 VC0=2 t=1 |Y|=2 tau=28 pred=28 k=14 Qt=28.0000 sr==asym:True VC0>t:True
+n=4 |E0|=2 VC0=2 t=2 |Y|=1 tau=19 pred=19 k=10 Qt=20.0000 sr==asym:False VC0>t:False
+n=3 |E0|=2 VC0=1 t=0 |Y|=2 tau=22 pred=22 k=11 Qt=22.0000 sr==asym:True VC0>t:True
+n=3 |E0|=2 VC0=1 t=1 |Y|=1 tau=15 pred=15 k=8 Qt=16.0000 sr==asym:False VC0>t:False
+n=3 |E0|=2 VC0=1 t=0 |Y|=2 tau=22 pred=22 k=11 Qt=22.0000 sr==asym:True VC0>t:True
+n=3 |E0|=2 VC0=1 t=1 |Y|=1 tau=15 pred=15 k=8 Qt=16.0000 sr==asym:False VC0>t:False
+n=4 |E0|=2 VC0=2 t=1 |Y|=2 tau=28 pred=28 k=14 Qt=28.0000 sr==asym:True VC0>t:True
+n=4 |E0|=2 VC0=2 t=2 |Y|=1 tau=19 pred=19 k=10 Qt=20.0000 sr==asym:False VC0>t:False
+n=3 |E0|=1 VC0=1 t=0 |Y|=2 tau=20 pred=20 k=10 Qt=20.0000 sr==asym:True VC0>t:True
+n=3 |E0|=1 VC0=1 t=1 |Y|=1 tau=13 pred=13 k=7 Qt=14.0000 sr==asym:False VC0>t:False
+n=4 |E0|=3 VC0=2 t=1 |Y|=2 tau=30 pred=30 k=15 Qt=30.0000 sr==asym:True VC0>t:True
+n=4 |E0|=3 VC0=2 t=2 |Y|=1 tau=21 pred=21 k=11 Qt=22.0000 sr==asym:False VC0>t:False
+n=5 |E0|=9 VC0=3 t=2 |Y|=2 tau=48 pred=48 k=24 Qt=48.0000 sr==asym:True VC0>t:True
+n=5 |E0|=9 VC0=3 t=3 |Y|=1 tau=37 pred=37 k=19 Qt=38.0000 sr==asym:False VC0>t:False
+n=5 |E0|=6 VC0=3 t=2 |Y|=2 tau=42 pred=42 k=21 Qt=42.0000 sr==asym:True VC0>t:True
+n=5 |E0|=6 VC0=3 t=3 |Y|=1 tau=31 pred=31 k=16 Qt=32.0000 sr==asym:False VC0>t:False
+PASS 16/16
