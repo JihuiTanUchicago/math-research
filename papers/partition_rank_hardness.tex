@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \DeclareMathOperator{\prk}{prk}\DeclareMathOperator{\sr}{sr}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\str}{str}
 \title{Hardness of rank measures of tensors: slice rank, partition rank, geometric and analytic rank, strength and subrank}
@@ -14,6 +14,7 @@ We prove hardness and inapproximability results, over arbitrary fields, for the 
 (ii) subrank and border subrank of order-$4$ tensors are NP-hard and APX-hard, and within $\Omega(k/\ln k)$ at order $k+1$, via $Q(T_H)=\nu(H)$ for hypergraph tensors; on the same tensors slice rank equals the vertex cover number, so $\sr/Q$ is the Ryser ratio;
 (iii) on these (tight) families the asymptotic slice rank, geometric rank and subrank are computable in polynomial time, while every fixed tensor power remains NP-hard, and deciding whether a one-shot value equals its asymptotic value is NP- or coNP-hard (already at order 3 for slice and geometric rank);
 (iv) near-maximal slice rank, partition rank, geometric rank and analytic rank ($\ge(1-\varepsilon)n$) are coNP-hard to decide on $\{0,1\}$ tensors, although almost all tensors over $\mathbb F_q$ satisfy them (for geometric rank we prove this only over large fields): they are large but, unless $\mathrm{P}=\mathrm{NP}$, not constructive properties.
+(v) At order $3$ we show that the largest induced matching of tight supports of degree $2$ is NP-hard and equals the subrank in all computed cases, reducing NP-hardness of order-3 subrank to one conjecture, and we give an explicit $5\times5\times5$ tensor $A$ with $Q(W\oplus A)=Q(A)+2$ over $\mathbb F_2$.
 Prior work: exact NP-hardness of slice rank of 3-tensors (Bl\"aser et al., SODA 2021) and of slice strength in characteristic zero (Brand--Kaski--Wang, arXiv:2607.02241). All results are pending independent audit.
 \end{abstract}
 
@@ -38,10 +39,12 @@ asymptotic sr, GR, $Q$ on these families (R110, R111) & in P & -- & --\\
 subrank, order $k+1\ge4$ (R119) & NP-hard & APX-hard; $\Omega(k/\ln k)$ & \\
 $Q=\mathrm{GR}$, $Q=\tilde Q$ (R126, R127, order 4) & NP-hard & & \\
 $\sr=$ asympt.\ $\sr$, $\mathrm{GR}=$ asympt.\ $\mathrm{GR}$ (R129, order 3) & coNP-hard & & \\
-$\sr,\prk,\mathrm{GR},\mathrm{AR}\ge(1-\varepsilon)n$ (R130--R132) & coNP-hard & & \\\hline
+$\sr,\prk,\mathrm{GR},\mathrm{AR}\ge(1-\varepsilon)n$ (R130--R132) & coNP-hard & & \\
+order-3 subrank, $Q\ge2$ on tight supports (R135) & in P & & \\
+order-3 subrank on degree-2 tight supports (R136) & NP-hard if C642 & & \\\hline
 \end{tabular}
 \end{center}
-Related work used: the Sawin--Tao covering lemma (slice rank of an antichain-supported tensor equals its slice covering number; see Karam, arXiv:2311.03344, Prop.~1.3), KMZ's basic properties of geometric rank, the equality of Schmidt rank and slice rank for trilinear forms stated by Adiprasito--Kazhdan--Ziegler (arXiv:2102.03659, Remark~1.2), and hardness of vertex cover (Chleb\'{\i}k--Chleb\'{\i}kov\'a; Dinur--Safra; arXiv:1612.00156 for $k$-partite graphs). Theorem numbers R094--R134 refer to the research archive.
+Related work used: the Sawin--Tao covering lemma (slice rank of an antichain-supported tensor equals its slice covering number; see Karam, arXiv:2311.03344, Prop.~1.3), KMZ's basic properties of geometric rank, the equality of Schmidt rank and slice rank for trilinear forms stated by Adiprasito--Kazhdan--Ziegler (arXiv:2102.03659, Remark~1.2), and hardness of vertex cover (Chleb\'{\i}k--Chleb\'{\i}kov\'a; Dinur--Safra; arXiv:1612.00156 for $k$-partite graphs). Theorem numbers R094--R138 refer to the research archive.
 
 \section{Preliminaries}
 For a $d$-tensor $A\in V_1\otimes\cdots\otimes V_d$ over a field $F$, a \emph{partition-rank-one} tensor is $P\otimes Q$ with $P\in\bigotimes_{i\in S}V_i$, $Q\in\bigotimes_{i\notin S}V_i$, $\emptyset\ne S\subsetneq[d]$; $\prk(A)$ is the least number of such terms summing to $A$, and slice rank $\sr$ uses only $|S|=1$. Partition rank does not increase under linear maps on factors. The \emph{slice covering number} $\mathrm{sc}(Z)$ of a support $Z$ is the least number of coordinate slices covering it. A support is an \emph{antichain} if no two distinct points are comparable coordinatewise for given total orders on the index sets; the Sawin--Tao lemma states $\sr(T)=\mathrm{sc}(\operatorname{supp}T)$ for antichain supports, over every field.
@@ -350,6 +353,47 @@ Let $T$ be uniform in $\mathbb F_q^{n\times n\times n}$. (a) For $j=1$ or $j$ pr
 \end{proof}
 Analytic rank over $\mathbb F_Q$ can exceed $\mathrm{GR}$ when the top components of $\{T(x,y,\cdot)=0\}$ have no $\mathbb F_Q$-points, so (a) does not give largeness of near-maximal $\mathrm{GR}$ over a fixed field; this remains open.
 
+\section{Toward NP-hardness of order-3 subrank}\label{sec:q3}
+At order $4$ subrank is NP-hard (R119), but at order $3$ the determinantal bound reduces to bipartite matching. We reduce order-3 hardness to one combinatorial-algebraic statement.
+
+\paragraph{Cell graphs.} Let $T$ be a 3-tensor whose support $Z$ is \emph{tight}. Two distinct cells of $Z$ agree in at most one coordinate (if they agree in two, the label equation forces the third). The \emph{cell graph} $\Gamma$ has vertex set $Z$ and an edge of colour $f$ between two cells with the same $f$-th coordinate; it is properly edge-coloured. An \emph{induced matching} of $Z$ is a set of cells with pairwise distinct coordinates such that no other cell of $Z$ lies in their box; $\nu_{\mathrm{ind}}$ denotes its maximum size. Restricting to the box of an induced matching shows $Q(T)\ge\nu_{\mathrm{ind}}$ for all coefficients.
+
+\begin{theorem}[R135]\label{thm:q2}
+Let $T$ be a 3-tensor over any field with tight support $Z$ (any nonzero coefficients). Then $Q(T)\ge2$ iff $\nu_{\mathrm{ind}}(Z)\ge2$.
+\end{theorem}
+\begin{proof}
+Tight supports contain no quadruple $(x_1,x_2,e_3),(f_1,x_2,x_3),(x_1,g_2,x_3),(f_1,g_2,e_3)$ with $f_1\ne x_1$, $g_2\ne x_2$, $e_3\ne x_3$: adding the label equations of the first and last and of the second and third cell gives $2\gamma(e_3)=2\gamma(x_3)$. If $\nu_{\mathrm{ind}}\le1$, two cells that differ in all coordinates would have a third cell in their box sharing two coordinates with one of them, which is impossible; so any two cells share exactly one coordinate. If $Z$ is not in a slice, three cells $e,f,g$ sharing coordinates $i,j,k$ pairwise define a centre $x$ agreeing with each of them in two coordinates, and a case check shows that every further cell agrees with $x$ in at least two coordinates unless it completes the excluded quadruple. So $Z$ lies in a slice or in a star, and $T=x\otimes y\otimes u+x\otimes v\otimes z+w\otimes y\otimes z$. Every $2\times2\times2$ restriction of such a tensor has the same form; its slice space lies in $\langle y'\otimes u'+v'\otimes z',\,y'\otimes z'\rangle$, which contains at most one rank-one direction unless $v'\parallel y'$ or $u'\parallel z'$, and in these cases a flattening has rank $\le1$. Hence it is never $\langle2\rangle$, and $Q(T)=1$.
+\end{proof}
+
+\begin{proposition}[F055]
+The induced matching number is not the answer for $r\ge3$: the tight support $\{(0,2,3),(0,4,1),(1,3,1),(2,4,0),(3,0,1)\}$ has $\nu_{\mathrm{ind}}=2$, but the functionals $(a_3,a_2,a_0-a_1)$, $(b_0,b_3+b_4,b_2)$, $(c_1,c_0,c_3)$ restrict it to $\langle3\rangle$ over $\mathbb Z$: the extra cells $(0,4,1)$ and $(1,3,1)$ cancel.
+\end{proposition}
+The cancellation uses a coordinate value shared by three cells. On supports of \emph{degree $2$} (every coordinate value in at most two cells) we found no cancellation: $Q=\nu_{\mathrm{ind}}$ in all $1090$ random cases computed over $\mathbb F_2$, $804$ of them with $Q\ge3$. In this case $\Gamma$ is subcubic, and $\nu_{\mathrm{ind}}$ is the largest independent set of $\Gamma$ such that no vertex of degree $3$ outside it has all three neighbours in it.
+
+\begin{theorem}[R136]\label{thm:r136}
+Computing $\nu_{\mathrm{ind}}$ for $\{0,1\}$ 3-tensors with tight support of degree $2$ is NP-hard.
+\end{theorem}
+\begin{proof}
+Reduce from 3-SAT. A variable with $k$ occurrences becomes an even cycle of length $4k$ whose even vertices mean `true' and odd vertices `false'; occurrence $j$ is attached at vertex $4j+1$ (positive) or $4j$ (negative), on the side chosen when the literal is false. A clause becomes a vertex adjacent to its three attachments. The cycles are edge-coloured so that the free colour at the attachment of the $i$-th literal of a clause is $i$; the resulting graph is realised as a tight support of degree $2$ (shared values on edges, private values otherwise). If the formula is satisfiable, the sides of a satisfying assignment give a valid set of size $\sum_x2k_x$. Conversely let $d_x=2k_x-|S\cap C_x|$. On a cycle the vertices outside $S$ form runs between consecutive vertices of $S$, the run lengths $g_i$ satisfy $\sum(g_i-1)=2d_x$, and only vertices in runs of length $\ge2$ have a neighbour outside $S$ on the cycle; attachments are at distance $\ge3$, so a run of length $g\ge2$ contains at most $\lceil g/3\rceil\le g-1$ of them. A clause vertex in $S$ needs its three attachments outside $S$, each with a neighbour outside $S$, so at most $\frac23\sum d_x$ clause vertices lie in $S$ and $|S|<\sum_x2k_x$ unless all $d_x=0$. In that case the cycles define an assignment and the non-surrounding condition at each clause vertex says that the clause has a true literal.
+\end{proof}
+
+\begin{corollary}
+If $Q=\nu_{\mathrm{ind}}$ on tight supports of degree $2$ over a field $F$ (conjecture C642), then computing the subrank of $\{0,1\}$ 3-tensors over $F$ is NP-hard.
+\end{corollary}
+
+\begin{proposition}[R137]
+C642 holds when every cell has a private coordinate and $\Gamma$ has no odd cycle: then $\nu_{\mathrm{ind}}=\alpha(\Gamma)$, and $\sr(T)$, which equals the slice covering number $|Z|-\nu(\Gamma)$ by Sawin--Tao, equals $\alpha(\Gamma)$ by K\"onig's theorem.
+\end{proposition}
+Odd cycles are the first open case, and the triangle is the tensor $W$; so C642 contains the question whether $Q(W^{\oplus k})=k$. A natural approach, adding one $W$ at a time, fails:
+
+\begin{proposition}[R138]
+Let $S=u\otimes u'\otimes w+u\otimes v'\otimes w'+v\otimes u'\otimes w'$ with $u=e_0$, $v=(1,0,1,1,1)$, $u'=(0,0,1,0,1)$, $v'=(0,1,1,0,1)$, $w=(0,0,1,1,1)$, $w'=(0,1,0,1,0)$, and $A=\langle5\rangle-S$. Over every field $W\oplus A\ge\langle5\rangle$; over $\mathbb F_2$, $Q(A)=3$ and $Q(W\oplus A)=5=Q(W)+Q(A)+1$.
+\end{proposition}
+\begin{proof}
+Send the basis of each factor of $W$ to $(u,v)$, $(u',v')$, $(w',w)$ and keep $A$ fixed; a direct sum has no cross terms, so the image is $S+A=\langle5\rangle$. The upper bound is $Q(A)+\sr(W)$. $Q(A)=3$ over $\mathbb F_2$ is an exhaustive SAT computation.
+\end{proof}
+In characteristic $0$ the same $A$ has geometric rank at least $4$ (analytic rank $4.13$ over $\mathbb F_{17}$), so the example is specific to characteristic $2$ as far as known (C650).
+
 \section{Discussion: consequences for lower-bound methods}
 \paragraph{How the measures are used.} The quantities studied here enter lower-bound arguments as intermediaries: slice and partition rank bound cap sets and sunflower-free sets (Tao, Naslund--Sawin), geometric and analytic rank bound subrank and independence numbers (Kopparty--Moshkovitz--Zuiddam), strength controls the structure of polynomials (Ananyan--Hochster, Schmidt), and subrank, asymptotic subrank and the quantum or support functionals measure how useful a tensor is as an intermediate tensor in the laser method for matrix multiplication. In each case a target quantity is bounded by evaluating or estimating a tensor measure on a specific, highly structured tensor.
 \paragraph{What our results say.} On explicit families of $\{0,1\}$ tensors (graph and hypergraph tensors with private indices) every one-shot measure considered is NP-hard to compute and to approximate within constants (growing linearly with the order), and the same holds for their border versions and for every fixed tensor power. On the same tight families the asymptotic versions (asymptotic slice rank, geometric rank and subrank) are computable in polynomial time, by Strassen's formula for tight tensors. Hence, unless $\mathrm{P}=\mathrm{NP}$, there is no polynomial-time algorithm that evaluates any of these one-shot measures, even approximately, on all inputs; uses of these measures must exploit the structure of the tensor at hand. On the other hand the asymptotic quantities, which are the ones relevant for the laser method and for asymptotic spectra, are not obstructed by our reductions: on tight tensors they are easy. Section~\ref{sec:np} shows that the comparison between one-shot and asymptotic values is itself hard, and that near-maximal values of these measures are large properties that are hard to decide.
@@ -359,14 +403,14 @@ Analytic rank over $\mathbb F_Q$ can exceed $\mathrm{GR}$ when the top component
 \section{Open problems}\label{sec:open}
 \begin{itemize}\setlength\itemsep{0pt}
 \item Subrank of 3-tensors: is it NP-hard? On the graph tensors $\nu(G)\le Q(T_G)\le\mathrm{VC}(G)$ and $Q=\nu$ in all computed cases (C572); the determinantal bound of R119 reduces to bipartite matching at order 3 and is not tight there.
-\item Order-3 subrank of tight $\{0,1\}$ tensors: $Q\ne\nu$ in general ($e_{000}+e_{111}+e_{222}+e_{102}$ has $\nu=3$, $Q=2$ over every field), and $Q$ equals the largest induced matching in 239 of 240 random cases, but slice rank, geometric rank, analytic rank and the spectral functionals all exceed it there (C627, F052, F053); an induced-type upper bound would give order-3 hardness. The first case holds: on tight supports $Q\ge2$ iff the support contains an induced $2$-matching (R135; tight supports without one lie in a slice or in a star $x\otimes y\otimes u+x\otimes v\otimes z+w\otimes y\otimes z$, which has $Q=1$). At $r=3$ the induced matching number is not the answer: the tight support $\{(0,2,3),(0,4,1),(1,3,1),(2,4,0),(3,0,1)\}$ has largest induced matching $2$ but $Q=3$ over every field, because two extra cells cancel under the functionals $a_0-a_1$, $b_3+b_4$ (F055). When every coordinate value lies in at most two cells, $Q$ equals the induced matching number in all $1090$ computed cases (C642), and the induced matching number is NP-hard on such tight supports (R136, a 3-SAT reduction with even variable cycles and degree-3 clause cells); so a proof of C642 would make order-3 subrank NP-hard.
+\item Order-3 subrank: prove C642 ($Q=\nu_{\mathrm{ind}}$ on tight supports of degree $2$), which with Theorem~\ref{thm:r136} would make it NP-hard; the first open cases are odd cycles and $Q(W^{\oplus k})=k$ (Section~\ref{sec:q3}).
 \item Largeness of $\mathrm{GR}\ge(1-\varepsilon)n$ over a fixed $\mathbb F_q$ (C636).
 \item Border rank: its complexity is open; the lower bound $\mathrm{GR}\le$ border rank cannot be matched by slice decompositions on private-index gadgets.
 \item Chow rank (two-slice strength) of cubics: is $\mathrm{Chow}(f_T)=R(T)$ for block-trilinear cubics? (True in all small cases computed; $R/4\le\mathrm{Chow}\le R$ in characteristic $\ne2$.)
 \item Question 6.1 of arXiv:2607.21015 ($\mathrm{str}(f_T)=\prk(T)$?), which would remove the factor 2 in R116.
 \item Constant-factor hardness of $\sr(T^{\otimes2})$ (padding gives only exact hardness). For hypergraph tensors $\sr(T_H^{\otimes2})=\tau(H^2)$ and $\tau(H\times H')\ge\max(\tau\nu',\nu\tau')$, but $\tau(H^2)$ is not determined by $\tau(H)$ (C582, F054).
 \item Geometric rank versus slice covering number for generic coefficients on antichain supports (R108; the Levi-Civita tensor shows coefficients matter).
-\item Subrank of direct sums of $W$: is $Q(W^{\oplus k})=k$? (True for $k\le2$ over $\mathbb F_2,\mathbb F_3$.) The stronger inequality $Q(A\oplus W)\le Q(A)+1$ is false: for an explicit $5\times5\times5$ tensor $A$ with entries in $\{-1,0,1\}$, over $\mathbb F_2$ one has $Q(A)=3$ and $Q(W\oplus A)=5$ (R138).
+\item A characteristic-0 tensor $A$ with $Q(W\oplus A)=Q(A)+2$ (R138 is over $\mathbb F_2$).
 \end{itemize}
 
 \appendix

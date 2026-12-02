@@ -1615,3 +1615,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 650 (2026-12-02)
 - R138 is characteristic-2 specific as far as GR can tell (AR_p of A rises to 4.13 at p = 17); GR-certified search found no char-0 example; C650 recorded; experiments/s22/r650_gr.py, r650_search.py.
+
+## Round 651 (2026-12-02)
+- Paper: new Section 11 'Toward NP-hardness of order-3 subrank' (R135-R138, F055, conditional corollary from C642), abstract item (v), two table rows, open problems shortened; 16 pages.
