@@ -705,3 +705,11 @@ Evidence for C598 (k = 3, F_2, 0/1 coefficients; r598_n3.txt, r598_n4.txt): 60 r
 Consequence chain: C598 (order 3) => C597 (k = 3) => subrank of order-4 {0,1} tensors is NP-hard (3-dimensional matching, as T_H with Q = nu); for general k, C598 at order k gives Omega(k / log k) inapproximability of subrank of order-(k+1) tensors.
 
 Correction (same round): C598 is FALSE in characteristic != 2. S = x0y0z0 + x0y1z1 + x1y0z1 + x1y1z0 (structure tensor of the group algebra F[Z/2]) has intersecting support {000, 011, 101, 110} (nu = 1), but F[Z/2] = F x F when char != 2, so Q(S) = 2; z3 confirms Q_F3(S) >= 2 and Q_F2(S) = 1 (r598_cex.txt). So the route C598 => C597 fails outside characteristic 2 (F045). C597 itself survives this test: the order-4 tensor T_H for the same H has Q = 1 = nu over both F3 and F2 (z3). R118 (the inequality Q(T_H) <= max_mu Q(S_mu)) and its k = 2 corollary stand.
+
+## Round 599: C597 / C598 tests; exact reformulation of Q(T_H)
+
+C598 in characteristic 2 (0/1 coefficients over F2, which is all that C597 over F2 needs via R118): all 80 supports in [2]^3 with nu = 1 and 261 random supports in [3]^3 with nu < 3 satisfy Q_F2 <= nu (r599_c598.txt).
+C597 over F3: H = parity configuration P = {000, 011, 101, 110}: Q_F3(T_H) = 1 = nu; every proper extension of P inside [2]^3 has nu = 2 = max (r599_f3.txt). P (+) P (nu = 2) over F3 timed out (520 s).
+Reformulation (exact). Q(T_H) is the largest q such that there are vectors u^f_v in F^q (v a vertex of part f) with
+  e_1^{(x)k}, ..., e_q^{(x)k} in span{ u^1_{v_1(e)} (x) ... (x) u^k_{v_k(e)} : e in H }.
+(Given such coefficients c_j with sum_e c_{je} a_e = e_j^{(x)k}, the maps A_f e_v = u^f_v and C z_e = sum_j c_{je} e_j restrict T_H to <q>; conversely restrictions give such data.) So the private index forces each diagonal rank-one tensor separately into the span of the edge tensors; in the Z/2 example only their sum lies in the span, which is why C598 fails but C597 survives.
