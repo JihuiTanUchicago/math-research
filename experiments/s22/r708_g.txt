@@ -1,0 +1,1 @@
+d 3 STATS {('rank-2 groups', 0, 'read-off PIM', True): 7023, ('rank-2 groups', 1, 'read-off PIM', True): 764, ('rank-2 groups', 2, 'read-off PIM', False): 11, ('rank-2 groups', 2, 'read-off PIM', True): 361}

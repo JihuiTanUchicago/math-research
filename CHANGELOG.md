@@ -1808,3 +1808,7 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 ## Round 707 (2026-12-02)
 - R155 (PENDING AUDIT): field-free zero/nonzero propagation kills every case of all 19 d = 3 and 312 d = 4 obstructions; Lemma F holds for d <= 4 over every field.
 - C707 (new): a propagation-consistent case assignment exists iff a perfect induced matching exists; exact agreement on 22,359 random supports with d = 3..6; its hard direction implies Lemma F in general.
+
+## Round 708 (2026-12-02)
+- F070: a perfect induced matching cannot always be read off a single consistent case or full restriction; read-off works in all data with at most one rank-2 group, fails with two or more.
+- C708 (new): plan for C707 = read-off lemma (<= 1 rank-2 group) + rank reduction.

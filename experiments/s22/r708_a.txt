@@ -1,0 +1,1 @@
+d 3 STATS {('some choice PIM', True, 'every choice PIM', True): 351012, 'supports': 12156, ('some choice PIM', True, 'every choice PIM', False): 84337, ('some choice PIM', False, 'every choice PIM', False): 5068}
