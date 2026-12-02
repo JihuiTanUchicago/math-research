@@ -1173,3 +1173,8 @@ General setting: slices L_k = {diag(N_1, ..., N_k)}, N_j = [[s_j, t_j], [t_j, 0]
 Facts. (i) Rank: restriction to codimension k - 1 lowers rank by at most 2(k-1), so each M_i has rank <= 2k - 1, i.e. some t_j(M_i) = 0 (for k = 2 this was Step 1 of R140; for large k it is weak).
 (ii) Isotropic subspace: Z = span(e_{b_1}, ..., e_{b_k}) satisfies z^T M z' = 0 for all M in L_k and z, z' in Z, and M e_{b_j} = t_j(M) e_{a_j}. Since dim Z = k, U cap Z and V cap Z are nonzero. For z in U cap Z, z' in V cap Z and every i: xi_i(z) eta_i(z') = z^T M_i z' = 0. Hence the indices split into I_U = {i : xi_i nonzero on U cap Z} and I_V = {i : eta_i nonzero on V cap Z}, which are disjoint and nonempty. (For k = 2 the case analysis of R140 refines exactly this splitting.)
 Plan: an induction Q(W^{(+)k}) <= Q(W^{(+)(k-1)}) + 1 that deletes one block using the splitting; cannot hold for arbitrary second summands (R138), so it must use that all blocks share the isotropic structure. Not completed.
+
+
+## Round 657: a tempting general lemma is false (F058)
+
+Conjecture tested: if all a-slices of T are symmetric n x n matrices vanishing on Z x Z for a d-dimensional Z, then Q(T) <= n - d (this would give Q(W^{(+)k}) <= k at once). FALSE: random F2 instances (experiments/s22/r657_iso.py, outputs r657_a.txt, r657_b.txt) violate it in 28 of 398 cases, e.g. n = 4, d = 2 with three slices and Q = 3. So the isotropic structure alone does not bound the subrank; a proof of C584 for k >= 3 must use the block-diagonal form of the slices of W^{(+)k} (as R140 does for k = 2).

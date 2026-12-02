@@ -193,3 +193,7 @@ False over F2: A = <5> - S with u = e0, v = (1,0,1,1,1), u' = (0,0,1,0,1), v' = 
 ## F057: Det-type and support-functional bounds for odd cycles and W sums (round 652)
 
 The order-3 Det bounds m_{fg} are >= k+1 on C_{2k+1} and = 2 on W; support functionals give Q~ >= k + 1 for odd cycles unless the colour counts are (1,k,k) (R139), and Q~(W + W) = 3.78. So neither certifies C642 for balanced odd cycles or C584, although F2 SAT gives Q = k (C7, C9 balanced) and Q(W + W) = 2.
+
+## F058: isotropic-subspace bound for symmetric slice spaces (round 657)
+
+'Symmetric slices vanishing on Z x Z (dim Z = d) imply Q <= n - d' is false (28 of 398 random F2 cases violate it, e.g. n = 4, d = 2, Q = 3). experiments/s22/r657_iso.py.

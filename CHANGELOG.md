@@ -1633,3 +1633,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 656 (2026-12-02)
 - Q(W^3) = 3 over F2 (SAT, experiments/s22/r656_w3.py); isotropic-subspace splitting lemma toward C584 for k >= 3.
+
+## Round 657 (2026-12-02)
+- F058: the isotropic-subspace bound Q <= n - d for symmetric slice spaces is false (random F2 counterexamples); C584 for k >= 3 needs the block structure.
