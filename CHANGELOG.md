@@ -1758,3 +1758,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 693 (2026-12-02)
 - R149 verified as an algorithm (r693_s.py): 367960 runs on random full tight F2 supports, all outputs perfect induced matchings, no assertion failure; fallback needed only for about 2% (all-pairs remainders with cancellation). Lemma F <=> every full all-pairs support has a full restriction with a vanishing cell.
+
+## Round 694 (2026-12-02)
+- Hard core of Lemma F: local repair to a vanishing cell works in 4089/4101 cases with the neighbourhood of the cancellation group and always globally (r694_repair.py); hard-core components have d <= 5 in the data; 19 tight all-pairs d = 3 obstructions, of which the hybrid bound certifies only 3 as non-full.

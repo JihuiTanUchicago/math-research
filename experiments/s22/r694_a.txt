@@ -1,0 +1,1 @@
+STATS {('repair N0,N1,N2', (False, True, True)): 1858, ('repair N0,N1,N2', (True, True, True)): 168, ('repair N0,N1,N2', (False, False, True)): 6}

@@ -1,0 +1,22 @@
+remainder cells [(1, 0, 1), (0, 0, 2), (1, 1, 0), (0, 1, 1)] rows [0, 1] cancellation group ((0, 0, 2), (0, 1, 1))
+  B column 0 [1, 1] -> [0, 1]
+  B column 1 [0, 1] -> [1, 0]
+  C column 0 [1, 1] -> [1, 0]
+  C column 1 [1, 0] -> [0, 0]
+  C column 2 [1, 0] -> [0, 1]
+  unchanged B {}
+  unchanged C {}
+remainder cells [(1, 0, 1), (0, 1, 1), (1, 1, 0), (0, 0, 2)] rows [0, 1] cancellation group ((0, 1, 1), (0, 0, 2))
+  B column 0 [1, 1] -> [0, 1]
+  B column 1 [0, 1] -> [1, 0]
+  C column 0 [1, 1] -> [1, 0]
+  C column 1 [1, 0] -> [0, 0]
+  C column 2 [1, 0] -> [0, 1]
+  unchanged B {}
+  unchanged C {}
+remainder cells [(1, 1, 3), (2, 0, 3), (2, 1, 2), (1, 0, 4)] rows [0, 3] cancellation group ((1, 1, 3), (1, 0, 4))
+  B column 0 [1, 1] -> [0, 1]
+  C column 2 [1, 1] -> [1, 0]
+  C column 3 [0, 1] -> [0, 0]
+  unchanged B {1: [1, 0]}
+  unchanged C {4: [0, 1]}

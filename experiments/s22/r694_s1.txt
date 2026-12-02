@@ -1,0 +1,1 @@
+component a-value counts of hard-core remainders: {1: 5, 2: 1588, 3: 143, 4: 8}
