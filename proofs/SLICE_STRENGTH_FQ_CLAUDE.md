@@ -486,3 +486,11 @@ Proof. Stratify by the exact zero set S of coordinates (S-coordinates zero, all 
 Lower bound: build C = (vertices whose coordinate is in S) + {w : L(w) nonempty} + (for each edge hit only through a private coordinate in S, one endpoint, charged to that private coordinate). C is a vertex cover: an edge avoiding V_d is hit by S at an endpoint or at a private coordinate; an edge at w in V_d either survives (w in C) or is hit by S. |C| <= |S| + #{w : L(w) nonempty}, so the codimension of every nonempty piece is >= VC(G).
 Upper bound: from a minimum cover C, let S = coordinates of the cover vertices outside V_d, plus, for each w in C cap V_d with exactly one surviving edge, one private coordinate of that edge (cost 1 instead of w). The resulting piece is nonempty of codimension |C|. QED.
 So GR_d(T_G) = VC(G), and R106 holds as registered.
+
+## Round 572: subrank of the graph tensors
+
+Literature: the computational complexity of subrank is essentially unexplored ("not much is known about the complexity of computing subrank, asymptotic subrank and asymptotic rank", Christandl-Vrana-Zuiddam circle, arXiv:1905.03148); no NP-hardness result for subrank was found.
+Lower bound (proved): Q(T_G) >= nu(G), the matching number. For a matching M, restrict each factor to the coordinates of the edges of M (endpoints and the private index); a cell of T_G lies in this box only if its private index is chosen, i.e. only cells of M, which are pairwise disjoint in every coordinate; the restriction is the unit tensor of size |M|.
+Upper bound: Q <= GR(T_G) = VC(G) (KMZ + R103), so nu(G) <= Q(T_G) <= VC(G) <= 2 nu(G).
+Exact F_2 subrank by SAT (r572_subrank.py, restrictions A, B, C over F_2): triangle (nu 1, VC 2): Q_F2 = 1; C5 (2, 3): 2; path P3 (1, 1): 1; triangle plus pendant (2, 2): 2; two disjoint triangles (2, 4): 2. In all cases Q_F2 = nu(G).
+Conjecture C572: Q(T_G) = nu(G) over every field (the triangle tensor is W-like: GR 2, subrank 1). If true, subrank of this family is polynomial-time computable, so these instances do not give subrank hardness; a different family (e.g. free tensors whose subrank equals an induced matching number) would be needed. Direction paused.

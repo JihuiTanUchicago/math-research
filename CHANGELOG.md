@@ -1366,3 +1366,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 571 (2026-12-01)
 - R106 proof completed (strata by exact zero sets, single surviving term empties the piece, charging argument). Paper: R106 section, results table, new title.
+
+## Round 572 (2026-12-01)
+- Subrank: literature shows complexity unexplored; proved nu(G) <= Q(T_G) <= VC(G); F_2 SAT gives Q = nu on 5 graphs (C572). No subrank hardness from this family; direction paused.

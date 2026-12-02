@@ -1,0 +1,5 @@
+triangle: nu=1 VC=2 Q_F2=1
+C5: nu=2 VC=3 Q_F2=2
+path3: nu=1 VC=1 Q_F2=1
+K3+pendant: nu=2 VC=2 Q_F2=2
+two triangles: nu=2 VC=4 Q_F2=2
