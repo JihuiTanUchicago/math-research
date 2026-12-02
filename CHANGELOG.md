@@ -1563,3 +1563,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 635 (2026-12-02)
 - Self-check of R097/labelling-lemma uses (proofs/SELFCHECK_CLAUDE_2026-12-02b.md, experiments/s22/r635_selfcheck.py): only gap is the R114/R120 prk route (fixed in round 634); citation fixes in R130 (R107) and R131 (R104).
+
+## Round 636 (2026-12-02)
+- R133: E[bias over F_{q^j}] <= (2+16j^2) q^{-jn} for random tensors over F_q (j prime <= n), via linear Cauchy-Davenport; GR largeness over fixed F_q remains open (C636); experiments/s22/r636_ext.py.

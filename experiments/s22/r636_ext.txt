@@ -1,0 +1,6 @@
+n=2 j=2: formula 0.235352 brute 0.235352
+n=2 j=3: E[bias_j] = 9.157e-02, Q^-n = 1.562e-02, ratio 5.860
+n=3 j=2: E[bias_j] = 5.792e-02, Q^-n = 1.562e-02, ratio 3.707
+n=3 j=3: E[bias_j] = 8.478e-03, Q^-n = 1.953e-03, ratio 4.341
+n=4 j=2: E[bias_j] = 1.348e-02, Q^-n = 3.906e-03, ratio 3.452
+n=2 j=5: E[bias_j] = 1.948e-02, Q^-n = 9.766e-04, ratio 19.947

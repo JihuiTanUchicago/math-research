@@ -546,3 +546,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R130 <- R100, R103, R107, labelling lemma, Sawin-Tao.
 - R131 <- R104, R130.
 - R132 <- R114, R117, R130.
+- R133 <- R131, linear Cauchy-Davenport (Eliahou-Lecouvey; Bachoc-Serra-Zemor).
