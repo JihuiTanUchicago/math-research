@@ -1686,3 +1686,6 @@ One cubic functional excludes the pure spans of four archived assignments for ev
 
 ## Round 671 (2026-12-02)
 - Claw lemma: general projection certificates (two pivots, 2-dimensional kernels) cover only about 78% of the hard sparse F2 cases (r671_cert.py); an explicit uncovered case is solved by merging coordinates so that the centre cell and a leaf cell cancel (r671_ex.py). A proof needs projection plus merge-cancellation certificates.
+
+## Round 672 (2026-12-02)
+- Claw lemma: killing the centre with one leaf (cost 1) leaves a two-leaf problem that succeeds on 1635/1679 hard sparse F2 cases (r672_two.py); the failures are double diagonal cancellations. Vanishing-on-hyperplanes approach only gives r - 3. Proof plan (A) intersecting kill triple, (B) two-leaf lemma, (C) double cancellation.
