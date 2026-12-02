@@ -1089,3 +1089,15 @@ So the remaining difficulty of order-3 subrank hardness (via R136) contains the 
 One-hot SAT over F3 (experiments/s22/r646_w.py, r608_sat3.Qge_sat): Q(W (+) W) >= 3 is FALSE over F3 (r646_ww.txt), so Q(W (+) W) = 2 over F2 and F3; Q(C5-tensor) >= 3 is FALSE over F3 (r646_c5.txt), so Q = alpha(C5) = 2 over F2 and F3. Q(W (+) W (+) W) >= 4 over F3 did not finish (540 s).
 
 Why the standard tools stop at sr: for the odd-cycle tensor T_{C_{2k+1}} every decomposition T = S + R with the lemma Q(S + R) <= Q(S) + sr(R), and every Det-type bound with a free coordinate (only the 2k - 1 inner cells have their private value in a common part), gives k + 1 = sr(T). The single extra unit comes from the one colour-3 edge needed to close an odd cycle; any proof of Q = k must use a non-slice argument as for W (format/slice-space argument), which so far works only when the format equals the target (F052, R135). No theorem registered.
+
+
+## Round 647: a reduction of C584 to a 'star lemma'
+
+Reduction. Suppose W (+) A >= <r> via functionals alpha_i = (alpha_i^W, alpha_i^A) and similarly beta, gamma. The restriction splits as <r> = R_W + R_A with R_A a restriction of A and R_W = u (x) u' (x) w + u (x) v' (x) w' + v (x) u' (x) w', where u = (alpha_i(e0)), v = (alpha_i(e1)), u' = (beta_j(e0)), v' = (beta_j(e1)), w' = (gamma_k(e0)), w = (gamma_k(e1)) (W = e0 e0 e1 + e0 e1 e0 + e1 e0 e0). So Q(A) >= Q(R_A) = Q(<r> - S) for a 'star' S. Hence:
+Star lemma (conjectured, C647): for every field, r >= 1 and every star S = u(x)u'(x)w + u(x)v'(x)w' + v(x)u'(x)w' in F^r (x) F^r (x) F^r, Q(<r> - S) >= r - 1.
+Star lemma => Q(W (+) A) <= Q(A) + 1 for every tensor A => Q(W^{(+)k}) = k (C584) by induction.
+
+Proved cases of the star lemma. (i) If two of u, u', w' have a common support index i0 (say u_{i0}, u'_{i0} != 0): take alpha_j = e_j^* - (u_j/u_{i0}) e_{i0}^*, beta_j = e_j^* - (u'_j/u'_{i0}) e_{i0}^*, gamma_j = e_j^* for j != i0. These kill u and u', so S restricts to 0, and <r> restricts to <r-1> (the index-i0 term has gamma(e_{i0}) = 0). The pairs (u, w') and (u', w') work the same way, killing all three terms. (ii) If one of u, u', w' is 0, S has rank <= 1 and is killed by one hyperplane through an index in the support of its first vector.
+Open case: u, u', w' nonzero with pairwise disjoint supports. One-hyperplane reductions then leave <r-1> minus a rank-one tensor x (x) y (x) z with y, z of disjoint supports, which can have subrank r - 2 (F052: e000 + e111 + e222 + e012), so a finer argument is needed.
+
+Data (experiments/s22/r647_star.py, r647_disj.py): random stars: 0 failures in 400 (F2, r = 3), 300 (F3, r = 3), 150 (F2, r = 4); exhaustive disjoint case over F2 with u = e0, u' = e1, w' = e2, r = 3: 0 failures in 512.

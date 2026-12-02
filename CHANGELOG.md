@@ -1603,3 +1603,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 646 (2026-12-02)
 - F3 data: Q(W+W) = 2, Q(C5) = 2; analysis of why slice-type bounds stop at sr for odd cycles; experiments/s22/r646_w.py.
+
+## Round 647 (2026-12-02)
+- C584 reduced to a star lemma (C647: Q(<r> - S) >= r - 1 for star tensors S); proved except the pairwise-disjoint-support case; data; experiments/s22/r647_star.py, r647_disj.py.

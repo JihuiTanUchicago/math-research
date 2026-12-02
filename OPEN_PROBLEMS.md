@@ -318,3 +318,7 @@ C642 update (round 644): the complexity side is PROVED (R136: nu_ind NP-hard on 
 C642 update (round 645): proved for bipartite cell graphs without degree-3 cells (R137). C642 implies C584 (Q(W^{(+)k}) = k), since the triangle cell graph is W; F2 data: Q = alpha for C5, C7, C3+C3, C3+C3+C3, C5+C3.
 C584 update (round 645): now also needed for C642 (order-3 subrank hardness).
 C584 update (round 646): Q(W (+) W) = 2 also over F3 (one-hot SAT); Q(C5-tensor) = 2 over F2 and F3. Proof for all fields open; slice-type bounds give only k + 1 for odd cycles.
+
+## C647: star lemma (round 647)
+
+For every field, r and star S = u(x)u'(x)w + u(x)v'(x)w' + v(x)u'(x)w', is Q(<r> - S) >= r - 1? Proved unless u, u', w' are nonzero with pairwise disjoint supports; no failure in 1362 F2/F3 tests (exhaustive for the disjoint case at r = 3 over F2). It implies Q(W (+) A) <= Q(A) + 1 for all A, hence C584 (Q(W^{(+)k}) = k), the W-part of C642.
