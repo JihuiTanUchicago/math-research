@@ -43,6 +43,8 @@ As far as the round 674 literature search shows, NP-hardness of order-3 subrank 
 
 ## 4. Open problems
 
+- C698 (Lemma K, round 698): if Q < d, some value of that coordinate can be deleted without lowering Q. Lemma K + Lemma F => C642 => NP-hardness (alternative to L*).
+
 - C665 (L*): the single missing step for NP-hardness of order-3 subrank.
 - C676 (Lemma F): Q = d implies nu_ind = d on tight value-degree-2 supports; equivalent to existence of a clean full restriction (R148); would make fullness polynomial-time decidable. Torus degeneration proves it instance by instance.
 - C669 (claw lemma): Q(<r> - C) >= r - 2 for claw-patterned C; no counterexample.

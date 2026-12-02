@@ -1,0 +1,1 @@
+STATS {('full', 'pure cell exists', False): 220, ('full', 'pure cell exists', True): 25676, ('full', 'some pure cell good', False): 1248, ('full', 'some pure cell good', True): 24428, ('non-full', 'pure cell exists', False): 40, ('non-full', 'pure cell exists', True): 18027, ('non-full', 'some pure cell good', False): 4004, ('non-full', 'some pure cell good', True): 14023}

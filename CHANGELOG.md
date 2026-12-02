@@ -1770,3 +1770,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 697 (2026-12-02)
 - Index-i rules tested (r697_rule.py, r697_rule2.py): every perfect induced matching picks a cell of the cancellation group, but 1 to 2.5% also pick another pure-e_i cell; deleting only the cancellation group leaves a full support whose matchings extend only in a way equivalent to Lemma F. F066 summarises the Lemma F attempts; Lemma F deprioritised (it cannot give hardness).
+
+## Round 698 (2026-12-02)
+- F067: pure-cell substitution does not certify C642 in non-full restrictions (22% bad). New C698 (Lemma K: if Q < d then deleting some value of that coordinate keeps Q), 357/357 F2 checks; Lemma K + Lemma F => C642 for all tight value-degree-2 supports => NP-hardness of order-3 subrank (alternative to L*).

@@ -1,0 +1,1 @@
+STATS {('factor', 0, 'Lemma K holds', True): 101, ('factor', 1, 'Lemma K holds', True): 106, ('factor', 2, 'Lemma K holds', True): 150}
