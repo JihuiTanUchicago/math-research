@@ -4,7 +4,7 @@
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \DeclareMathOperator{\prk}{prk}\DeclareMathOperator{\sr}{sr}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\str}{str}
-\title{Partition rank of $d$-tensors is NP-hard, and hard to approximate, for every $d\ge 4$ over every field}
+\title{Hardness and inapproximability of partition rank, slice rank, strength, geometric rank and analytic rank}
 \author{math-research archive (result R094, pending audit)}
 \date{December 2026}
 \begin{document}\maketitle
@@ -16,6 +16,22 @@ We collect complexity results for partition rank and strength of multilinear for
 (R098, R099) The strength (Schmidt rank) of a trilinear form is at least its slice rank over the algebraic closure, and slice strength $S_{d-1,1}$ of a $d$-form is at least its slice rank; the equality of Schmidt rank and slice rank for trilinear forms is stated by Adiprasito--Kazhdan--Ziegler (Remark 1.2 of arXiv:2102.03659), and we include a short torus-degeneration proof. Consequently cubic strength and slice strength are NP-hard to approximate within $1+\varepsilon/(81B)$. (R100) Via vertex cover on 3-coloured graphs, all these quantities are NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$; (R101) for order-$d$ tensors and $d$-forms the UG factor improves to $2(d-1)/d-\varepsilon$, and (R102) the NP factor to $1.36-\varepsilon$ for large $d$. (R103) The same graph tensors have geometric rank equal to the vertex cover number, so geometric rank is NP-hard to compute and to approximate within $100/99-\varepsilon$ (UG: $4/3-\varepsilon$).
 The full strength of quartic forms remains open; it reduces to a case of Question 6.1 of arXiv:2607.21015.
 \end{abstract}
+
+
+\section*{Summary of results}
+\begin{center}\small
+\begin{tabular}{lccc}
+\hline
+quantity & exact & NP-hard factor & UG-hard factor\\\hline
+slice rank (3-tensors) & BILPS 2021 & $100/99-\varepsilon$ (R100) & $4/3-\varepsilon$\\
+slice rank ($d$-tensors) & & $100/99$; $1.36$ for large $d$ (R102) & $2(d-1)/d-\varepsilon$ (R101)\\
+partition rank ($d\ge4$) & R094 & same as slice rank (R100--R102) & $2(d-1)/d-\varepsilon$\\
+strength of cubics & R092 & $100/99-\varepsilon$ (R098, R100) & $4/3-\varepsilon$\\
+slice strength $S_{d-1,1}$ & R092 & as slice rank (R099--R102) & $2(d-1)/d-\varepsilon$\\
+geometric rank & R103 & $100/99-\varepsilon$ (R103, R106) & $2(d-1)/d-\varepsilon$\\
+analytic rank over $\mathbb F_q$ & & $c<100/99$, every fixed $q$ (R104, R105) & $c<4/3$\\\hline
+\end{tabular}
+\end{center}
 
 \section{Definitions}
 For a $d$-tensor $A\in V_1\otimes\cdots\otimes V_d$ over a field $F$, a \emph{partition-rank-one} tensor is $P\otimes Q$ with $P\in\bigotimes_{i\in S}V_i$, $Q\in\bigotimes_{i\notin S}V_i$ for some $\emptyset\ne S\subsetneq[d]$. $\prk(A)$ is the least number of such terms summing to $A$. For $d=3$ every bipartition has a singleton block, so $\prk=\sr$ (slice rank). Partition rank does not increase under linear maps applied to individual factors (in particular under restriction of a factor to a coordinate subset and under invertible diagonal rescaling, which is reversible).
@@ -110,6 +126,14 @@ For the tensors $T_G$ of R100 (a 3-coloured graph $G$, one cell per edge with a 
 The variety is cut out by $x_uy_v=0$ for edges $uv$ between $V_1,V_2$ and, for $w\in V_3$, by $f_w=\sum_{u\in V_1,\,uw\in E}x_u\,y_{p_{uw}}+\sum_{v\in V_2,\,vw\in E}x_{p_{vw}}\,y_v$. Stratify by $A=\{u\in V_1:x_u=0\}$ and $B=\{v\in V_2:y_v=0\}$, which must cover the edges between $V_1$ and $V_2$. On a stratum each $f_w$ is linear in private variables occurring in no other equation, with coefficients the nonzero $x_u$, $y_v$; it imposes one condition iff $w$ has a neighbour outside $A\cup B$. So the stratum has codimension $|A|+|B|+|\{w:N(w)\not\subseteq A\cup B\}|$, whose minimum over $(A,B)$ is $\mathrm{VC}(G)$.
 \end{proof}
 
+
+
+\begin{theorem}[R106]
+For the order-$d$ graph tensors of R101 the geometric rank $\mathrm{GR}_d$ (codimension of $\{T(x_1,\dots,x_{d-1},\cdot)=0\}$) equals $\mathrm{VC}(G)$. Hence $\mathrm{GR}_d$ is UG-hard to approximate within $2(d-1)/d-\varepsilon$ and NP-hard within $100/99-\varepsilon$.
+\end{theorem}
+\begin{proof}
+Equations: $m_e=0$ for edges avoiding $V_d$ ($m_e$ the product of the $d-1$ coordinates of $e$ outside group $d$) and $f_w=\sum_{e\ni w}m_e$ for $w\in V_d$; every private coordinate occurs in one $m_e$. Stratify by the exact zero set $S$ of coordinates. On a stratum, $f_w$ restricted to the surviving edges $L(w)$ is a nonvanishing monomial if $|L(w)|=1$ (so the piece is empty) and otherwise cuts out codimension one by solving for a private coordinate; different $w$ use disjoint coordinates. Charging each surviving $w$ and each zero coordinate (an endpoint, or a private coordinate standing for one endpoint of its edge) yields a vertex cover of size at most the codimension; conversely a minimum cover gives a nonempty piece of codimension $\mathrm{VC}(G)$.
+\end{proof}
 
 \begin{theorem}[R104]
 Over $\mathbb F_q$ the same stratification gives $|Z(\mathbb F_q)|=\sum_{(A,B)}(q-1)^{|V_1\setminus A|+|V_2\setminus B|}q^{F-|W(A,B)|}$, hence for the analytic rank $\mathrm{AR}_q(T_G)=N-\log_q|Z(\mathbb F_q)|$:

@@ -1363,3 +1363,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 570 (2026-12-01)
 - R104-R105 audited (bias normalization, isolated vertices, polynomial reduction). R106 (PENDING AUDIT): geometric rank of order-d graph tensors = VC(G). Literature: survey states hardness of non-traditional ranks open.
+
+## Round 571 (2026-12-01)
+- R106 proof completed (strata by exact zero sets, single surviving term empties the piece, charging argument). Paper: R106 section, results table, new title.
