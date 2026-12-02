@@ -1,0 +1,1 @@
+OPT == target iff satisfiable (and OPT <= target): 80/80  (satisfiable: 71); supports tight: 80/80

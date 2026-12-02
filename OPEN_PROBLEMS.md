@@ -314,3 +314,4 @@ C627 update (round 641): FALSE in the induced-matching form at r = 3 (F055, ever
 
 For tight supports in which every coordinate value lies in at most two cells, is Q = nu_ind (largest independent set of the 3-edge-coloured cell graph that surrounds no degree-3 vertex)? 1090/1090 random F2 cases agree (804 with Q >= 3); degree 3 fails (F055). Is this non-surrounding independent set problem NP-hard on the realisable graphs? Both together would give NP-hardness of order-3 subrank.
 C642 update (round 643): nu_ind on degree-2 tight supports = |V| - (degree-3-total vertex cover) of the cell graph; claw-free cell graphs are polynomial; subdivision reductions reproduce the problem. Hardness open.
+C642 update (round 644): the complexity side is PROVED (R136: nu_ind NP-hard on degree-2 tight supports). Order-3 subrank hardness now reduces exactly to C642 (Q = nu_ind on degree-2 tight supports), which holds on 1090/1090 random F2 cases.
