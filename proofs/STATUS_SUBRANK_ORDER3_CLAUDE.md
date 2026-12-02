@@ -27,6 +27,7 @@ As far as the round 674 literature search shows, NP-hardness of order-3 subrank 
 - R144, R145: C642 <=> L* (non-adjacent centres; general class with a non-centre per component).
 - R146: perfect induced matching (all a-values used) is 2-SAT.
 - R147: nu_ind >= d - k is decidable in O(d^k poly); hardness needs unbounded deficiency d - target.
+- R149: minimal counterexamples to Lemma F are all-pairs and cancellation-bound.
 - R148: Lemma F for clean restrictions: a full restriction (Q = d) without genuine cancellation groups yields a perfect induced matching.
 - Tools: pivot lemma (claw centre covering a diagonal index), format SAT (Q >= smallest dimension iff simultaneous diagonalisation), torus degeneration (constant-sum labelling; valid over every field via polynomial identities in t).
 

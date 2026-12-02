@@ -385,6 +385,8 @@ C676 update (round 687): proved for full restrictions without rank-1 two-cell gr
 
 C676 update (round 688): reduced (R148) to the existence of a clean full restriction (no genuine cancellation group); 173185/173185 F2 data.
 
+C676 update (round 692): R149 reduces it to all-pairs supports whose full restrictions all have no vanishing cell and contain a genuine cancellation group.
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?
