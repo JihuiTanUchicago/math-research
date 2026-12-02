@@ -1645,3 +1645,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 660 (2026-12-02)
 - R142: Q(W^k) = k over every field (C584 solved) by a substitution argument on star decompositions; R138 relation to Chen-Ye recorded.
+
+## Round 661 (2026-12-02)
+- R143: Q = alpha(cell graph) for supports whose cell graph has maximum degree 2 (any field), by substitution; C642 reduced to the degree-3 (claw) case.

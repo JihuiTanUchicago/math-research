@@ -556,3 +556,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R140 <- C584 (case k = 2).
 - R141 <- R119, R135 (context).
 - R142 <- substitution method; implies R140; with R137 gives C642 for triangle/path/even-cycle components.
+- R143 <- substitution method (R142); implies R137, R139, R142.

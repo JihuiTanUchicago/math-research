@@ -336,3 +336,4 @@ C584 update (round 656): Q(W^{(+)3}) = 3 over F2 (SAT). Isotropic-subspace split
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?
 C584 SOLVED (round 660): Q(W^{(+)k}) = k over every field (R142, substitution argument on star decompositions of <r>).
 C642 update (round 660): holds for cell graphs whose components are triangles, paths, even cycles; open for balanced odd cycles of length >= 5 and degree-3 cells.
+C642 update (round 661): proved whenever no cell has degree 3 (R143, any colouring, any field, no tightness needed). Open exactly for supports with degree-3 cells (claws), which the R136 gadgets need; the substitution bound is not sharp on a single claw (F052).
