@@ -1,0 +1,1 @@
+d 4 STATS {'reduced not all-rank-1': 52, 'restrictions': 84, ('#R158 choices > 0', True, 'every extends via row-j cell', False, 'every extends via some cell', False): 6, ('#R158 choices > 0', True, 'every extends via row-j cell', True, 'every extends via some cell', True): 88, ('valid q exist', True, 'only q = p', False): 146, ('valid q exist', True, 'only q = p', True): 146}

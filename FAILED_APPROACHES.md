@@ -292,3 +292,12 @@ Generator biased to rank-2 groups (experiments/s22/r717_bias.py: SAT model of a 
 ## F077: refinement R9 does not remove the double swap (round 718)
 
 R9 = R8 with bad rank-1 cells allowed to carry only indices lying in the support of some rank-2 group (experiments/s22/r718_r9a_r9.py on random d = 3 data, r718_r9b_r9.py on rank-2-biased d = 4 data; r718_a.txt to r718_d.txt). Passes 12725 all-rank-1 and 1912 rank-2 d = 3 restrictions and 156 + 163 biased d = 4 ones, but the double-swap failure of F076 (seed 24) persists (r718_c.txt: 152 passes, 1 failure): the swapped indices 0 and 3 both lie in rank-2 supports ({0,1} and {2,3}). Rule hunting has now produced R0-R9 with failure rates falling to about 1 in 400 at d = 4 but no rule that is obviously provable; F073-F077 together suggest switching to a structural argument.
+
+## F078: Laplace reduction with vector-tied extension (round 719)
+
+Plan (notes round 718): for a rank-2 group p with S_p = {i, j}, delete index j and a valid group q != p (R159), so p becomes rank one; if the reduced restriction of Z - G_q is all-rank-1, R158 gives its admissible PIMs; re-insert G_q. Data (experiments/s22/r719_lap.py, rank-2-biased F2 restrictions; r719_a.txt to r719_d.txt). For each (p, j, valid q != p) with an all-rank-1 reduction (often the reduction still has rank-2 groups: 1777 and 1831 of the d = 3 cases, 52 and 36 at d = 4):
+- EVERY R158 choice extends via the row-j cell of G_q (b[j] c[j] != 0): 8533 of 9002 and 8638 of 9104 (d = 3), 88 of 94 and 85 of 89 (d = 4); fails about 5% of the time.
+- EVERY R158 choice extends via some cell of G_q: fails in 104 + 118 (d = 3) and 6 + 3 (d = 4) cases.
+- SOME R158 choice extends via the row-j cell: fails in 245 of 9104 d = 3 cases (r719_c.txt); via some cell: never fails (9104 and 89), but this weak form is close to the vacuous statement PIM(Z).
+Observation: for each rank-2 group, at one of its two indices the only valid Laplace group is p itself (equal counts in the 'only q = p' rows), so the reduction must use the other index.
+So the row-j cell does not determine the extension, and not every vector-tied matching of the reduced support extends; the Laplace route needs a different invariant.

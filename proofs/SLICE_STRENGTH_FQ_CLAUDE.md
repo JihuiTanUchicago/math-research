@@ -1634,3 +1634,8 @@ A SAT generator forcing a rank-2 group (r717_bias.py) gives many d = 4 restricti
 ## Round 718: R9 and a structural alternative
 
 R9 (F077) still fails on the double swap. Structural alternative (to develop): Laplace reduction of rank-2 groups. If p is a rank-2 group with S_p = {i, j}, apply R159 at index j: there is q with D[q, j] != 0 and Z - G_q full via (A'', B and C without row j). If q != p, group p restricted to the remaining indices becomes rank one (its vectors lie in span{e_i, e_j}); every other group's rank does not increase. Iterating removes all rank-2 groups at the cost of deleting groups, ending in an all-rank-1 full restriction of a sub-support Z' to which R158 applies with a vector-tied PIM. The open step is then a vector-tied extension lemma: re-insert the deleted groups one at a time using the deleted index's coordinates (b, c entries at index j) to choose the cell, which is exactly where the old row j carries information that the plain induction of F072 ignored.
+
+
+## Round 719: Laplace reduction tested (F078)
+
+The Laplace reduction removes a rank-2 group's second index cheaply, but the re-insertion is not controlled by the deleted row: about 5% of (restriction, step) pairs have an R158-admissible matching of the reduced support that does not extend via the row-j cell, and about 1% have one that extends via no cell. Lemma F's rank-2 case therefore remains open after two strategies (read-off rules F073-F077, Laplace reduction F078). Status of Lemma F: proved for d <= 4 over every field (R155) and for all-rank-1 full restrictions of any size (R157, R158). A cheap way to extend the certified range is the R155 propagation certificate for d = 5 (needs a faster census of d = 5 obstructions).

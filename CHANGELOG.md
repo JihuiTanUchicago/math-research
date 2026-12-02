@@ -1846,3 +1846,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 718 (2026-12-02)
 - F077: R9 (bad cells carry only rank-2-support indices) passes 14,956 restrictions but not the F076 double swap; rule hunting R0-R9 paused in favour of a structural Laplace-reduction argument (notes round 718).
+
+## Round 719 (2026-12-02)
+- F078: Laplace reduction of rank-2 groups with vector-tied re-insertion fails in about 5% of cases (row-j cell) and about 1% (any cell); the rank-2 case of Lemma F stays open.
