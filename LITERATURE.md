@@ -149,3 +149,4 @@ None read in full; used only to position the uncapped formulation of strength as
 - The slice rank of a direct sum (arXiv:2105.08394): SR(A (+) B) = SR(A) + SR(B). Used in R112.
 - Derksen-Makam-Zuiddam, Subrank and optimal reduction of scalar multiplications to generic tensors (arXiv:2205.15168, JLMS 2024): generic subrank Theta(sqrt n); subrank is not additive under direct sum. Context for C584.
 - Gowers, The slice rank of a direct sum (arXiv:2105.08394). Used in R112.
+- Sachdeva-Saket, Nearly optimal NP-hardness of vertex cover on k-uniform k-partite hypergraphs (arXiv:1105.4175): factor k/2 - 1 + 1/(2k) - eps; Guruswami-Sachdeva-Saket (ECCC TR13-071) journal version, UG k/2 - eps (Guruswami-Saket ICALP 2010). Used in R114.

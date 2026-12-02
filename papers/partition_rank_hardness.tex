@@ -112,6 +112,14 @@ Over every field, for every $\varepsilon>0$ there is $d_0(\varepsilon)$ such tha
 Vertex cover is NP-hard to approximate within $1.36-\varepsilon$ on graphs of maximum degree $D(\varepsilon)$ (Dinur--Safra; see arXiv:1502.03316, Corollary 15). Colour greedily with $D+1$ colours and apply the construction of R101; parts beyond the colours used receive private vertices.
 \end{proof}
 
+
+\begin{theorem}[R114: factors growing with the order]
+Let $k\ge3$ and $D=k+1$. Over every field, the slice rank of $\{0,1\}$ $D$-tensors, the slice strength $S_{D-1,1}$, the order-$D$ geometric rank and (for $D\ge4$) the partition rank are NP-hard to approximate within $k/2-1+1/(2k)-\varepsilon$ and UG-hard within $k/2-\varepsilon$.
+\end{theorem}
+\begin{proof}
+Vertex cover on $k$-uniform $k$-partite hypergraphs with the partition given has these hardness factors (Sachdeva--Saket, arXiv:1105.4175; Guruswami--Sachdeva--Saket; Guruswami--Saket). Give each hyperedge a fresh private index in part $D$. Private indices can be replaced by vertices in any cover, so the slice covering number equals $\mathrm{VC}(H)$; Lemma~\ref{lab} makes the support an antichain, so $\sr=\mathrm{VC}(H)$ (Sawin--Tao), $S_{D-1,1}=\sr$ (R099), and $\prk=\mathrm{VC}(H)$ via the injective antichain projection to parts $\{1,2,D\}$ (R097). For geometric rank, the coefficient of the private variable of $e$ is $\prod_{v\in e}x_v$, so the zero set is the union of the coordinate subspaces given by vertex covers, of codimension $\mathrm{VC}(H)$.
+\end{proof}
+
 \subsection{A direct reduction from 3-SAT (R095, superseded constants)}
 \paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge. Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
 

@@ -618,3 +618,16 @@ Evidence over F_3 (z3, bit-vector encoding, r587_fp.py): 30 of 30 random instanc
 Partial construction (by hand). Substitute X0 = lambda X'3, X_l = X'_l (l = 1, 2, 3); Y1 = Y'1, Y2 = Y'2 + p_2 Y'1, Z2 = Z'2, Z1 = Z'1 + p_1 Z'2; Y3 = Y'3 + lambda s_3 Y'1, Z3 = Z'3 + lambda q_3 Z'2; Y0 = Z0 = 0. The X'1 and X'2 slices become Y'1 Z'1 and Y'2 Z'2, and the X'3 slice becomes Y'3 Z'3 plus a remainder with coefficients
   Y'2 Z'2: -lambda q_2,   Y'1 Z'1: -lambda s_1,   Y'1 Z'2: -(lambda^2 s_3 q_3 + lambda (q_1 + s_2 + p_0 + q_2 p_2 + s_1 p_1) + p_3).
 So T restricts to <3> whenever q_2 = s_1 = 0 and the quadratic s_3 q_3 lambda^2 + (q_1 + s_2 + p_0) lambda + p_3 has a nonzero root in F. Using Y0, Z0 to absorb q_2 and s_1 needs (alpha delta = 0, alpha gamma = q_2, beta delta = s_1), impossible when q_2 s_1 != 0; the general case needs a different ansatz. The root condition suggests (L) might depend on the field (quadratic non-residues); to test next: instances over F_3 where that quadratic has no root, and over F_5 with a faster encoding.
+
+## Round 588: (L) field test; hypergraph vertex cover gives linear-in-order hardness (R114)
+
+(L) field test (r588_f3.txt): all 40 F_3 instances with q_2 = s_1 = 0 whose quadratic s_3 q_3 L^2 + (q_1+s_2+p_0) L + p_3 has no nonzero root still satisfy Q >= 3; no field dependence seen. F_5: one instance sat (148 s), one unknown (timeout) (r587_f5.txt). (L) left open; direction switched.
+
+Theorem (R114). Let k >= 3 and D = k + 1. Over every field, the slice rank of {0,1} D-tensors, the slice strength S_{D-1,1} of D-forms, the order-D geometric rank GR_D (codimension of {T(x_1,...,x_{D-1},.) = 0}), and (for D >= 4) the partition rank of D-tensors are
+  NP-hard to approximate within k/2 - 1 + 1/(2k) - eps, and UG-hard within k/2 - eps.
+Proof. Source: vertex cover on k-uniform k-partite hypergraphs H with the partition given is NP-hard to approximate within k/2 - 1 + 1/(2k) - eps (Sachdeva-Saket; Guruswami-Sachdeva-Saket) and UG-hard within k/2 - eps (Guruswami-Saket). Build T_H with one cell per hyperedge e, coordinates the k vertices of e in parts 1..k and a fresh private index p_e in part D.
+(i) Covers: a private index covers only its own cell and can be replaced by a vertex of e, so the slice covering number of supp T_H equals VC(H).
+(ii) Antichain: every cell has a private coordinate, so the constant-sum labelling lemma (labels for vertices injective and generic, private label = constant minus the sum) makes the support an antichain; Sawin-Tao (Karam, Prop. 1.3, any field and order) gives sr = VC(H); R099 gives S_{D-1,1} = sr.
+(iii) Partition rank: the projection to parts {1, 2, D} is injective (private index), and the labelling lemma on those three coordinates makes it an antichain; R097 gives prk = VC(H).
+(iv) Geometric rank: the coefficient of the private variable z_{p_e} in T_H(x_1, ..., x_k, .) is the monomial prod_{v in e} x_v, so the zero set is the union over vertex covers C of the coordinate subspaces {x_v = 0, v in C}; its codimension is VC(H).
+Comparison: R101/R102 give factors below 2 (UG) and 1.36 (NP) for graphs; R114 gives factors growing linearly in the order, e.g. NP: 1.6 at D = 6, 2.1 at D = 7 (k = 6: 3 - 1 + 1/12 = 2.08), and approaching D/2 - 3/2.

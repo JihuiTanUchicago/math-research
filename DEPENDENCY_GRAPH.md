@@ -527,3 +527,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R111 <- R110, KMZ sandwich, Strassen/CVZ tight formula, Tao-Sawin power bound, Sawin-Tao covering lemma (exact values).
 - R112 <- R100, R103, R111, direct-sum additivity of SR (arXiv:2105.08394) and GR.
 - R113 <- definition of subrank (restriction), C584; feeds C572 for disjoint unions of triangles.
+- R114 <- labelling lemma, Sawin-Tao covering lemma, R097, R099, R106-style stratification, hypergraph vertex cover hardness (Sachdeva-Saket, Guruswami-Saket).
