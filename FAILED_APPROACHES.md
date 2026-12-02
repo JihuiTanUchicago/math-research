@@ -132,3 +132,7 @@ Without a private index the support need not be an antichain and GR, sr can drop
 ## F042: closing the factor 2 in R116 (round 591)
 
 Subvarieties of V(f) give no codim lower bound (V(f) is a hypersurface); psi can be close to VC (complete graphs); a pendant hyperedge per vertex makes psi = 2VC but forces VC = N. Closing the gap for D >= 4 is a case of Question 6.1 (arXiv:2607.21015).
+
+## F043: Chow rank of cubics via tensor rank (round 593)
+
+R(T)/6 <= Chow(f_T) <= R(T) (block-trilinear extraction); the factor 6 blocks transfer of Hastad / Swernofsky hardness. On graph and hypergraph gadgets Chow and S_{d-2,1,1} lie in [VC, |E|], uncontrolled. Chow rank hardness stays open.

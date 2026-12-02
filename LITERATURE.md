@@ -155,3 +155,4 @@ None read in full; used only to position the uncapped formulation of strength as
 - Blaser et al. (SODA 2021) and arXiv:1911.02534 (Pandey thesis): exact NP-hardness of slice rank of 3-tensors via antichain hypergraph vertex cover.
 - Swernofsky (APPROX 2018): tensor rank NP-hard to approximate within 1 + 1/1852.
 - Novelty check round 592: no prior inapproximability for slice/partition rank, no hardness for geometric/analytic rank, strength or border ranks found.
+- Shitov, How hard is the tensor rank? (arXiv:1611.01559): tensor rank complexity equals existential theory of the field; symmetric rank NP-hard. Hillar-Lim, Most tensor problems are NP-hard (arXiv:0911.1393).

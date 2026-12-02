@@ -253,3 +253,7 @@ Is SR(T^{(x)2}) (or GR) of tight 0/1 tensors NP-hard to approximate within a con
 Is Q(W^{(+)k}) = k for all k over every field? (W = triangle graph tensor.) Known: Q(W) = 1, Q_F2(2W) = 2, Q_F2(3W) = 3; upper bound 1.89k from quantum functionals; subrank is not additive in general (Derksen-Makam-Zuiddam). A special case of C572 (disjoint triangles).
 
 C584 update (round 585): reduced by R113 to Q(<r> - S) >= r - 1 for restrictions S = p1 q0 s0 + p0 q1 s0 + p0 q0 s1 of W with p0, q0, s0 of pairwise disjoint supports (true over F2 for r <= 4).
+
+## C593: Chow rank of cubics (round 593)
+
+Is the Chow rank S_{1,1,1} of cubic forms NP-hard (Brand-Kaski-Wang Remark 1)? Known: R(T)/6 <= Chow(f_T) <= R(T) for block-trilinear cubics; a gadget forcing each linear factor into a single block would give Chow(f_T) = R(T) and transfer Hastad.
