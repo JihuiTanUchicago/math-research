@@ -215,6 +215,22 @@ For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb 
 \end{proof}
 
 
+
+\section{Asymptotic versions}
+A support $\Phi\subseteq I_1\times I_2\times I_3$ is \emph{tight} (Strassen) if there are injective $u_i:I_i\to\mathbb Z$ with $u_1+u_2+u_3=0$ on $\Phi$. Lemma~\ref{lab} produces exactly such labels, so the graph tensors $T_G$ of R100 are tight. Let $H(\Phi)=\max_{P}\min_iH(P_i)$, the maximum over probability distributions on $\Phi$ of the smallest marginal entropy.
+\begin{theorem}[R111]
+If $T$ has a tight support $\Phi$, then over any field $\lim_n\mathrm{GR}(T^{\otimes n})^{1/n}=\lim_n\sr(T^{\otimes n})^{1/n}=\tilde Q(T)=2^{H(\Phi)}$.
+\end{theorem}
+\begin{proof}
+$Q\le\mathrm{GR}\le\sr$ (KMZ). Strassen's theorem for tight tensors (see Christandl--Vrana--Zuiddam, arXiv:1709.07851, Thm.~4.4 and Cor.~4.5) gives $\tilde Q(T)=2^{H(\Phi)}$, and the Tao--Sawin entropy bound gives $\sr(T^{\otimes n})\le 2^{(H(\Phi)+o(1))n}$.
+\end{proof}
+\begin{corollary}[R110, R111]
+On the graph tensors the asymptotic subrank, slice rank and geometric rank equal $2^{H(\Phi)}$, a concave program solvable in polynomial time, whereas $\sr(T_G)=\mathrm{GR}(T_G)=\mathrm{VC}(G)$ is NP-hard to approximate. Numerically $\tilde Q(T_G)/\mathrm{VC}(G)\in[1.18,1.41]$ on random instances.
+\end{corollary}
+\begin{example}
+$T=x_0y_1z_a+x_1y_1z_2+x_2y_0z_2+x_2y_2z_b$ (a path with four edges) has $Q=\mathrm{GR}=\sr=2$, while $Q=\mathrm{GR}=\sr$ equals $6$ on $T^{\otimes2}$ and $14$ on $T^{\otimes3}$ (induced matchings and slice covers found by computer; powers of tight supports are antichains), and $\tilde Q(T)=2^{3/2}$. Thus geometric rank can grow strictly faster than multiplicatively along powers of a single tensor; KMZ (Remarks 6.3, 6.5) show failure of submultiplicativity for products of different tensors and a strict drop for the W tensor.
+\end{example}
+
 \section{Open problems}
 \begin{itemize}\setlength\itemsep{0pt}
 \item Question 6.1 of arXiv:2607.21015: is $\mathrm{str}(f_T)=\prk(T)$ for multilinear forms? For $d=4$ we can show strength $\le2$ implies $\prk\le2$ only conditionally on a lemma about pencils of quadrics; quartic strength hardness would follow from the case of copy tensors.

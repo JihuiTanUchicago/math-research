@@ -554,3 +554,14 @@ KMZ show GR is not submultiplicative across different factors (matrix multiplica
 
 Graph-tensor data (r580_asym.txt, 20 random 3-partite graphs of max degree 3 with 4 to 20 vertices per part): Q~/nu in [1.35, 1.47], VC/Q~ in [0.71, 0.85]. So the asymptotic quantities exceed VC = sr = GR by about 25 percent and are polynomial-time computable on this family: the NP-hardness of R100/R103 does not survive regularization (assuming P != NP, no reduction through these families can make Q~ or asymptotic slice rank hard).
 Small cases (r580_small.txt): paths P_k: Q~ = 1, 2, 2.83, 3, 3.97, 4.74 for k = 2..7 edges; C3: 1.89 (= W-type value 2^{h(1/3)}); C6: 3.78; C9: 5.67 (VC 5); K_{3,3}: 3.
+
+## Round 581: C580 settled (R111)
+
+Theorem (R111). Let T be a 3-tensor over a field F with a tight support Phi, and H(Phi) = max_{P in P(Phi)} min_i H(P_i). Then
+  lim_n GR(T^{(x)n})^{1/n} = lim_n SR(T^{(x)n})^{1/n} = Q~(T) = 2^{H(Phi)}.
+Proof. Q(T^n) <= GR(T^n) <= SR(T^n) (KMZ, any field). Lower end: Q~(T) = 2^{H(Phi)} for tight T (Strassen Str91 Lemma 5.1, Prop 5.4; CVZ Thm 4.4, Cor 4.5, arbitrary field), and Q(T^n)^{1/n} -> Q~ by Fekete (Q supermultiplicative). Upper end: Tao-Sawin, SR(T^n) <= exp((H(Phi) + o(1)) n) for any tensor with support Phi (as cited in Costa-Dalai arXiv:1905.07355). Squeeze.
+Corollary. For the R100 graph tensors (tight by the labelling lemma) the asymptotic geometric rank, asymptotic slice rank and asymptotic subrank all equal 2^{h*(G)}, computable by a concave program in polynomial time, while GR(T_G) = SR(T_G) = VC(G) is NP-hard to approximate within 100/99 (R100, R103).
+
+Exact values for the path tensor T (r581.txt). Powers of a tight support are tight, hence antichains, so SR(T^n) = slice covering number (Sawin-Tao). ILP: sc = 2, 6, 14 for n = 1, 2, 3, equal to the induced matching sizes of round 580. Hence Q = GR = SR on T^n for n <= 3: GR(T (x) T) = 6, GR(T^{(x)3}) = 14 (versus 2^n = 2, 4, 8 and Q~^n = 2.83, 8, 22.6).
+
+Cycles: C_{3k} (k = 1..6) give Q~ = k * 2^{h(1/3)} to 4 decimals, h(1/3) = log2 3 - 2/3; uniform P attains it (each part: k vertices of mass 2/(3k), k private indices of mass 1/(3k)). Upper bound checked numerically only.

@@ -1393,3 +1393,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 580 (2026-12-02)
 - Direction (a), asymptotic spectrum. R110: graph tensors are tight, so Q~ = asymptotic slice rank = 2^{max_P min H(P_i)} is polynomial-time computable (exceeds VC by about 25 percent); explicit 4-term tensor with GR = sr = 2 and Q(T(x)T) >= 6, so GR(T(x)T) > GR(T)^2. C580 added. Experiments r580_*.
+
+## Round 581 (2026-12-02)
+- R111: asymptotic GR = asymptotic SR = Q~ for tight tensors (squeeze); C580 settled; exact GR of path-tensor powers 2, 6, 14; cycle pattern Q~(C_3k) = k 2^{h(1/3)}. Paper: new section 'Asymptotic versions' (R110, R111).
