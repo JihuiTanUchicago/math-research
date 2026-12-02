@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -348,7 +348,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                         any(m <= 0 or m >= 1 << n or m.bit_count() != 4 for m in support)):
                         raise ValueError("invalid quartet functional")
                     if exact_duals:
-                        lines.append(exact_pairing(support,target_masks,pairs,names))
+                        lines.append(exact_pairing(support,target_masks,pairs,names,shear=factor_shear))
                         continue
                     for name in "ab":
                         lines.append(cut(support,[None]*p,target_masks,pairs,names[name]))
@@ -429,6 +429,7 @@ if __name__ == "__main__":
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
     parser.add_argument("--dual-seed")
+    parser.add_argument("--factor-shear",action="store_true",help="shorten the XORs in each exact dual")
     parser.add_argument("--exact-duals",action="store_true")
     parser.add_argument("--projected-cuts",type=int,default=0)
     parser.add_argument("--packed-order",choices=("greedy","prefix"),default="greedy")
@@ -474,5 +475,5 @@ if __name__ == "__main__":
         dual_seed = json.loads(Path(args.dual_seed).read_text())
         if not args.refinement_batch:
             parser.error("--dual-seed requires coefficient refinement")
-    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals)
+    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear)
 

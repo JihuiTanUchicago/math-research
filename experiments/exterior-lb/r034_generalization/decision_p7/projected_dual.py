@@ -46,7 +46,26 @@ def cut(support, left, target, pairs, names):
     return "(assert (or "+" ".join(terms)+"))"
 
 
-def exact_pairing(support, target, pairs, names):
+def sparse_basis(left, right):
+    """Apply elementary changes of basis that shorten both lists in total."""
+    while True:
+        gain, best = 0, None
+        for i in right:
+            for j in right:
+                if i == j:
+                    continue
+                saved = (left[j].bit_count() + right[i].bit_count()
+                         - (left[j]^left[i]).bit_count() - (right[i]^right[j]).bit_count())
+                if saved > gain:
+                    gain, best = saved, (i,j)
+        if best is None:
+            return
+        i,j = best
+        left[j] ^= left[i]
+        right[i] ^= right[j]
+
+
+def exact_pairing(support, target, pairs, names, shear=False):
     """Factor the matrix by row elimination and assert the full dual equation."""
     if len(target.intersection(support)) % 2 != 1:
         raise ValueError("functional must evaluate to one on this target")
@@ -63,6 +82,9 @@ def exact_pairing(support, target, pairs, names):
                 basis[p] = row
                 break
             row ^= basis[p]
+
+    if shear:
+        sparse_basis(left_masks,basis)
 
     def parity(mask, variables):
         parts = [v for k,v in enumerate(variables) if mask >> k & 1]

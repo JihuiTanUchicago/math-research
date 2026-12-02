@@ -275,3 +275,7 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 ### R034 projected dual decision checkpoint
 
 Three coefficient functionals yield exact bilinear constraints of ranks 20, 58, 58. Independent expansion checked all three. Nine unrestricted attempts covering ranks 8 through 14 ended UNKNOWN. All 54 leaves remain pending. [Proof, solver and replay](experiments/exterior-lb/r034_generalization/decision_p7/PROJECTED_DECISION.md).
+
+### R034 matched rank-14 dual measurements
+
+The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and without the three duals. Exact elementary basis changes reduced input occurrences from 28847 to 22876. Four measurements closed no leaf. The restart union has 133 coordinates, with 54 leaves pending. [Proof and actual comparisons](experiments/exterior-lb/r034_generalization/decision_p7/PAIRED_DUALS.md).

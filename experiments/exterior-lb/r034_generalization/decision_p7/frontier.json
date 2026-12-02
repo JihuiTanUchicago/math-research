@@ -1126,6 +1126,46 @@
       "result": "unknown",
       "seconds": 130,
       "diagnostic_parent": false
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 120,
+      "log": "paired-base.log",
+      "arm": "base",
+      "seed_in": "representative-final.json",
+      "seed_out": "paired-next.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 120,
+      "log": "paired-original.log",
+      "arm": "original",
+      "seed_in": "representative-final.json",
+      "seed_out": "paired-next.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 120,
+      "log": "paired-reduced.log",
+      "arm": "reduced",
+      "seed_in": "representative-final.json",
+      "seed_out": "paired-next.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 120,
+      "log": "paired-shear.log",
+      "arm": "shear",
+      "seed_in": "representative-final.json",
+      "seed_out": "paired-next.json"
     }
   ],
   "unsat_to_certify": [],
