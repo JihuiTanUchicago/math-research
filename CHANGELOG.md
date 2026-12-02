@@ -1713,3 +1713,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 679 (2026-12-02)
 - F3 format solver: Lemma F holds on 42017/42017 full F3 supports; the pattern version fails in every characteristic (explicit cancellation (e0 - e2) e0^T + e2 e0^T = E00 inside a 2-cell group). Lemma F reformulated as: Hall obstruction (handled by slice covering) or surround obstruction (needs the global slice-space argument).
+
+## Round 680 (2026-12-02)
+- Lemma F: 130852 surround obstructions, all non-full (F2); smallest are the claw and 6-cell all-centre hexagons. Proved: in the full case the diagonal supports J_p of the a-group matrices form a unicyclic multigraph on the output indices; rank-2 groups have all vectors inside J_p; rank-1 groups may cancel.
