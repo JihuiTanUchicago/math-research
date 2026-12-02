@@ -1384,3 +1384,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 577 (2026-12-02)
 - R108 (PENDING AUDIT): generic GR >= max VC of class sub-supports (semicontinuity + R107); covers about 90 percent of random antichain supports; point counts support C576 on the rest.
+
+## Round 578 (2026-12-02)
+- R109 (PENDING AUDIT): GR = VC on class W (condition (P)); R108 coverage improved to 199/200 (n=3), 57/60 (n=4); plane gap support has generic GR = sc numerically.

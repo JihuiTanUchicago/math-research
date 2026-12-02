@@ -502,6 +502,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R106 <- R101 construction, R103 stratification.
 - R107 <- R103 stratification generalized; class of the constant-sum labelling lemma.
 - R108 <- R107 + semicontinuity of geometric rank (KMZ).
+- R109 <- R107 proof (condition (P)), KMZ symmetry of GR.
 
 - Round 525: analysis.
 
