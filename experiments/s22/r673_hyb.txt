@@ -1,0 +1,7 @@
+claw+claw nu_ind 4 hybrid+claw rule 4
+one-clause gadget nu_ind 6 hybrid+claw rule 7
+smallest excess sub-supports (size, cells, nu_ind, bound, degree sequence):
+(5, (0, 1, 2, 3, 12), 2, 3, [1, 2, 2, 2, 3])
+(5, (4, 5, 6, 7, 12), 2, 3, [1, 2, 2, 2, 3])
+(5, (8, 9, 10, 11, 12), 2, 3, [1, 2, 2, 2, 3])
+labels: {0: ('v', 0, 0), 1: ('v', 0, 1), 2: ('v', 0, 2), 3: ('v', 0, 3), 12: ('c', 0)}

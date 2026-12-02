@@ -1689,3 +1689,6 @@ One cubic functional excludes the pure spans of four archived assignments for ev
 
 ## Round 672 (2026-12-02)
 - Claw lemma: killing the centre with one leaf (cost 1) leaves a two-leaf problem that succeeds on 1635/1679 hard sparse F2 cases (r672_two.py); the failures are double diagonal cancellations. Vanishing-on-hyperplanes approach only gives r - 3. Proof plan (A) intersecting kill triple, (B) two-leaf lemma, (C) double cancellation.
+
+## Round 673 (2026-12-02)
+- F063: assuming the claw additivity rule, the hybrid bound is still 7 > 6 on the one-clause gadget; minimal excess piece is a 4-cycle plus pendant (Q = 2 = nu_ind over F2, F3). Two-leaf lemma data recorded (cheap certificates plus absorption; 18 residual m = 3 cases need a hyperdeterminant condition).
