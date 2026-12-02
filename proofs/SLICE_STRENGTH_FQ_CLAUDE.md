@@ -1163,3 +1163,13 @@ Case B2: e_1 in V, not in U (B3 is symmetric since all M are symmetric). Writing
 All cases are contradictory, so Q(W (+) W) = 2. No assumption on the field is used. (Consistent with F2 and F3 SAT, rounds 646, 584.)
 
 Remark. This is the first case beyond k = 1 of C584 (Q(W^{(+)k}) = k) proved over every field, and the first one-shot proof for a case where every asymptotic method fails (Q~(W + W) = 3.78, F057). The method (slice-space restriction to hyperplanes and case analysis on the kernel vector e_1) might extend to W^{(+)3} (L of dimension 6 in 6 x 6 matrices, restriction to codimension-2 subspaces).
+
+
+## Round 656: toward Q(W^{(+)k}) = k (partial)
+
+Data: F2 SAT (experiments/s22/r656_w3.py): Q(W (+) W (+) W) >= 4 is false, so Q(W^{(+)3}) = 3 over F2.
+
+General setting: slices L_k = {diag(N_1, ..., N_k)}, N_j = [[s_j, t_j], [t_j, 0]] on coordinates (a_j, b_j). A restriction to <k+1> gives M_1..M_{k+1} in L_k and (k+1)-dimensional U, V in F^{2k} with x_j^T M_i y_l = delta_{ijl}, M_i restricted to U x V = xi_i (x) eta_i (dual bases).
+Facts. (i) Rank: restriction to codimension k - 1 lowers rank by at most 2(k-1), so each M_i has rank <= 2k - 1, i.e. some t_j(M_i) = 0 (for k = 2 this was Step 1 of R140; for large k it is weak).
+(ii) Isotropic subspace: Z = span(e_{b_1}, ..., e_{b_k}) satisfies z^T M z' = 0 for all M in L_k and z, z' in Z, and M e_{b_j} = t_j(M) e_{a_j}. Since dim Z = k, U cap Z and V cap Z are nonzero. For z in U cap Z, z' in V cap Z and every i: xi_i(z) eta_i(z') = z^T M_i z' = 0. Hence the indices split into I_U = {i : xi_i nonzero on U cap Z} and I_V = {i : eta_i nonzero on V cap Z}, which are disjoint and nonempty. (For k = 2 the case analysis of R140 refines exactly this splitting.)
+Plan: an induction Q(W^{(+)k}) <= Q(W^{(+)(k-1)}) + 1 that deletes one block using the splitting; cannot hold for arbitrary second summands (R138), so it must use that all blocks share the isotropic structure. Not completed.

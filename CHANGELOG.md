@@ -1630,3 +1630,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 655 (2026-12-02)
 - R140: Q(W + W) = 2 over every field (case analysis on the slice space; first one-shot case of C584).
+
+## Round 656 (2026-12-02)
+- Q(W^3) = 3 over F2 (SAT, experiments/s22/r656_w3.py); isotropic-subspace splitting lemma toward C584 for k >= 3.
