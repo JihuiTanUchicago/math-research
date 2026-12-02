@@ -548,3 +548,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R132 <- R114, R117, R130.
 - R133 <- R131, linear Cauchy-Davenport (Eliahou-Lecouvey; Bachoc-Serra-Zemor).
 - R134 <- R130, elimination theory, Schwartz-Zippel.
+- R135 <- C627 (special case), F052.

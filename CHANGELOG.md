@@ -1575,3 +1575,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 639 (2026-12-02)
 - C627 refined: Q = nu_ind fails mostly on non-tight (wrap-around) supports; data from bipartite-sum tensors; experiments/s22/r639_bip.py, r639_tightchk.py.
+
+## Round 640 (2026-12-02)
+- R135: Q >= 2 iff induced 2-matching, for tight 3-tensors (structure lemma: slice or star); experiments/s22/r640_star.py.

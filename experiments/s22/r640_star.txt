@@ -1,0 +1,2 @@
+(tight, in slice or star) among nu_ind<=1: {(True, True): 1918, (False, True): 2433, (False, False): 7042}
+tight counterexamples: []

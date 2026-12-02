@@ -1,0 +1,3 @@
+(tight, in slice or star) among nu_ind<=1: {(False, False): 1054, (False, True): 367, (True, True): 262}
+tight counterexamples: []
+R135 check on tight supports: Q>=2 iff nu_ind>=2 in 300/300
