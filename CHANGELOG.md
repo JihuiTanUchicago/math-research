@@ -1360,3 +1360,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 569 (2026-12-01)
 - R105 (PENDING AUDIT): constant-factor NP-hardness of approximating analytic rank over every fixed finite field via restriction of scalars (AR_q(Tr o T) = m AR_{q^m}(T); check r569_ext.py). Status file proofs/STATUS_CLAUDE_2026-12-01e.md.
+
+## Round 570 (2026-12-01)
+- R104-R105 audited (bias normalization, isolated vertices, polynomial reduction). R106 (PENDING AUDIT): geometric rank of order-d graph tensors = VC(G). Literature: survey states hardness of non-traditional ranks open.

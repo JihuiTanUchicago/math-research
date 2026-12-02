@@ -1,0 +1,10 @@
+|E|=2 vars=6 VC=2 GR~1.71
+|E|=2 vars=5 VC=1 GR~1.20
+|E|=2 vars=5 VC=1 GR~1.20
+|E|=2 vars=5 VC=1 GR~1.20
+|E|=2 vars=5 VC=1 GR~1.20
+|E|=2 vars=5 VC=1 GR~1.20
+|E|=2 vars=5 VC=1 GR~1.20
+|E|=2 vars=6 VC=1 GR~1.20
+|E|=1 vars=3 VC=1 GR~0.86
+max dev 0.2871605484107196
