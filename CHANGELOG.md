@@ -1445,3 +1445,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 ## Round 597 (2026-12-02)
 - C594: derivative bound Chow(f_T) >= (n1+n2+n3)/3 (classical), so Chow(f_<n>) = n; pencils not reached; C594 parked.
 - Subrank of order-4 hypergraph tensors: Q_F2 = nu on 16 cases; C597 (subrank hardness via k-dimensional matching) added.
+
+## Round 598 (2026-12-02)
+- R118: Q(T_H) <= max_mu Q(S_mu); C597 reduced to C598 (subrank <= matching number of support), 100 F2 checks, no violation.

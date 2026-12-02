@@ -267,3 +267,7 @@ C594 update (round 596): Jordan pencils n = 2, 3 satisfy Chow = R over F2; Chow(
 ## C597: subrank of hypergraph tensors with private indices (round 597)
 
 Q(T_H) = nu(H) (matching number) for k-partite k-uniform H plus a private index per edge? 16/16 F2 cases (k = 3). Would give NP-hardness of subrank (3DM) and Omega(k/log k) inapproximability. Known: nu <= Q <= GR = VC <= k nu. Generalizes C572 (k = 2).
+
+## C598: term-rank inequality for subrank (round 598)
+
+Is Q(S) <= nu(supp S) for every order-k tensor S (nu = maximum set of support elements pairwise distinct in all coordinates)? Classical for matrices (rank <= term rank). 100/100 random F2 checks for order 3. With R118 it implies C597 and hence NP-hardness of subrank.

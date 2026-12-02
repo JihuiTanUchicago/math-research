@@ -531,3 +531,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R115 <- R114, R104 counting.
 - R116 <- R114, singular-locus bound for strength, stratification (as R103/R106).
 - R117 <- R103, R106, R114, R116, upper semicontinuity of fibre dimension.
+- R118 <- definition of subrank; C597 <= C598.

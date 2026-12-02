@@ -694,3 +694,12 @@ Bound. All second partial derivatives of a product l1 l2 l3 lie in span{l1, l2, 
 
 T_H for 3-partite 3-uniform H with a private index per edge in part 4 (the R114 tensors, D = 4). SAT over F_2 (r597_q4.py): 16 random H with nu(H) < VC(H) (n = 2: nu = 1, VC = 2; n = 3: nu = 2, VC = 3) all have Q_F2(T_H) = nu(H) (Q >= nu + 1 unsatisfiable; Q >= nu from the matching with its private indices).
 Conjecture C597: Q(T_H) = nu(H) for k-partite k-uniform H with private indices (k = 2 is C572). Consequence if true: subrank of order-(k+1) {0,1} tensors is NP-hard exactly for k = 3 (3-dimensional matching) and hard to approximate within the factors known for k-dimensional matching (Hazan-Safra-Schwartz, Omega(k / log k)); this would be the first hardness result for subrank, a quantity whose complexity is described as largely unknown. Available sandwich: nu <= Q <= GR = VC <= k nu, too weak for transfer.
+
+## Round 598: reduction of C597 to a term-rank inequality (R118)
+
+Lemma (R118). Let H be a k-uniform k-partite hypergraph and T_H = sum_e (tensor_f e_{v_f(e)}) (x) z_e (private index per edge). For mu in F^E let S_mu = sum_e mu_e tensor_f e_{v_f(e)}, an order-k tensor supported on H. Then Q(T_H) <= max_mu Q(S_mu).
+Proof. If (A_1, ..., A_k, C) restricts T_H to <q> (order k+1), apply a functional lambda with all lambda_i != 0 to the last factor: the left side becomes sum_i lambda_i e_i^{(x)k}, equivalent to <q> (order k), and the right side becomes (A_1 (x) ... (x) A_k) S_mu with mu_e = sum_i lambda_i C_{ie}. So S_mu restricts to <q>.
+Corollaries. (a) k = 2: Q(S_mu) = rank of a matrix supported on the bipartite graph H, at most its term rank nu(H); hence Q(T_H) = nu(H) (with the matching lower bound). (b) For k >= 3, C597 follows from
+  C598 (term-rank inequality for subrank): every order-k tensor S satisfies Q(S) <= nu(supp S), the largest set of support elements pairwise distinct in every coordinate.
+Evidence for C598 (k = 3, F_2, 0/1 coefficients; r598_n3.txt, r598_n4.txt): 60 random supports in [3]^3 and 40 in [4]^3, no violation (Q > nu unsatisfiable whenever nu < n). Matrices (k = 2): classical.
+Consequence chain: C598 (order 3) => C597 (k = 3) => subrank of order-4 {0,1} tensors is NP-hard (3-dimensional matching, as T_H with Q = nu); for general k, C598 at order k gives Omega(k / log k) inapproximability of subrank of order-(k+1) tensors.
