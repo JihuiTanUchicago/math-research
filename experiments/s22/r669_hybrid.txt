@@ -1,0 +1,5 @@
+claw cells 4 nu_ind 2 tau 3 hybrid bound 2
+claw+claw cells 8 nu_ind 4 tau 6 hybrid bound 5
+W+W cells 6 nu_ind 2 tau 4 hybrid bound 2
+one-clause gadget cells 13 nu_ind 6 tau 7 hybrid bound 7
+one-clause gadget (mixed signs) cells 13 nu_ind 6 tau 7 hybrid bound 7
