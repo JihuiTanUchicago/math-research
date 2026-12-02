@@ -530,3 +530,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R114 <- labelling lemma, Sawin-Tao covering lemma, R097, R099, R106-style stratification, hypergraph vertex cover hardness (Sachdeva-Saket, Guruswami-Saket).
 - R115 <- R114, R104 counting.
 - R116 <- R114, singular-locus bound for strength, stratification (as R103/R106).
+- R117 <- R103, R106, R114, R116, upper semicontinuity of fibre dimension.

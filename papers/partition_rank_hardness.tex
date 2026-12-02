@@ -128,6 +128,14 @@ For $f_H=\sum_{e\in H}\big(\prod_{v\in e}x_v\big)z_e$ (the form of the tensor in
 If $f=\sum_{i\le r}g_ih_i$ then $f$ and $\nabla f$ lie in $(g_1,\dots,h_r)$, so $\mathrm{str}(f)\ge\frac12\operatorname{codim}V(\nabla f)$. Stratify $V(\nabla f_H)$ by the zero set $S$ of $x$: $S$ is a cover, the equations $\partial f/\partial x_v$ are trivial for $v\notin S$, and for $v\in S$ give one linear equation in the variables $z_e$ with $e\cap S=\{v\}$ (disjoint sets for different $v$). So $\operatorname{codim}V(\nabla f_H)=\psi(H)\ge\mathrm{VC}(H)$. The upper bound is $\mathrm{str}\le\prk\le\mathrm{VC}$.
 \end{proof}
 
+
+\begin{theorem}[R117: border ranks]
+$\mathrm{GR}_D\le\underline{\prk}\le\underline{\sr}$, and the border strength of $f$ is at least $\frac12\operatorname{codim}V(\nabla f)$. Consequently border slice rank, border partition rank and border strength inherit the hardness factors of R100--R102, R114 and R116.
+\end{theorem}
+\begin{proof}
+A partition-rank-one term has a factor not involving $x_D$, which vanishes on a hypersurface of $(x_1,\dots,x_{D-1})$-space; so $\mathrm{GR}_D\le\prk$. The loci $\{\mathrm{GR}_D\le r\}$ and $\{\operatorname{codim}V(\nabla f)\le 2r\}$ are closed by upper semicontinuity of fibre dimension. On the graph and hypergraph tensors $\mathrm{GR}_D=\mathrm{VC}=\sr$ (R103, R106, R114).
+\end{proof}
+
 \subsection{A direct reduction from 3-SAT (R095, superseded constants)}
 \paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge. Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
 

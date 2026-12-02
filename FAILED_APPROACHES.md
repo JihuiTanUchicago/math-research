@@ -128,3 +128,7 @@ Restricting one factor to q0^perp (or p0^perp, s0^perp) and then deleting coordi
 ## F041: order-3 slice rank / GR from 3-partite hypergraph vertex cover without private indices (round 589)
 
 Without a private index the support need not be an antichain and GR, sr can drop below VC (H = {0,1}^3: GR = sr = 1, VC = 2). The long-code hard instances are dense, so the R100-R114 routes do not apply. UG 3/2 for order 3 would need a cover-preserving antichain gadget.
+
+## F042: closing the factor 2 in R116 (round 591)
+
+Subvarieties of V(f) give no codim lower bound (V(f) is a hypersurface); psi can be close to VC (complete graphs); a pendant hyperedge per vertex makes psi = 2VC but forces VC = N. Closing the gap for D >= 4 is a case of Question 6.1 (arXiv:2607.21015).

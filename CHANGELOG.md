@@ -1423,3 +1423,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 590 (2026-12-02)
 - R116: strength of degree-D forms hard within factors linear in D (VC/2 <= str <= VC on the R114 forms via codim of the singular locus); stratification verified exactly over F7.
+
+## Round 591 (2026-12-02)
+- F042 (factor 2 in R116 tied to Question 6.1). R117: border slice rank, border partition rank and border strength inherit the hardness factors (GR_D lower bound, closed conditions).
