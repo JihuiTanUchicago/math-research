@@ -1798,3 +1798,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 ## Round 704 (2026-12-02)
 - R152 (PENDING AUDIT): Lemma F for d = 3 in characteristic 0 (and F2, and all but finitely many p): the 19 d = 3 obstructions all have Groebner basis [1] for the fullness ideal (exact, sympy; r704_gb.py).
 - LITERATURE: pequalnp.com / open-goat/pequalnp-proofs surveyed to avoid duplication (no subrank, slice-rank or partition-rank hardness work there).
+
+## Round 705 (2026-12-02)
+- R153 (PENDING AUDIT): d = 4 census of Lemma F obstructions (312 connected tight all-pairs supports without perfect induced matching, enumeration validated by reproducing the 19 of d = 3); none full over F2, so Lemma F holds over F2 for d <= 4. d = 3 fullness ideals have Groebner basis [1] over GF(2), GF(3) (18/19), GF(5) (15/16 run), GF(7) (3/3 run); instance 14 times out.
