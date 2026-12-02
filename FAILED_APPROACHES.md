@@ -140,3 +140,7 @@ R(T)/6 <= Chow(f_T) <= R(T) (block-trilinear extraction); the factor 6 blocks tr
 ## F044: Hastad's rank lower bound applied to Chow rank (round 595)
 
 Hastad's proof uses forced rank-one slices (Hopcroft-Kerr) and exchange lemmas on rank-one matrices in the slice span; a product of three linear forms contributes three rank <= 2 matrices to the slice span, so the steps do not transfer directly.
+
+## F045: term-rank inequality for subrank (C598) in characteristic != 2 (round 598)
+
+S = x0y0z0 + x0y1z1 + x1y0z1 + x1y1z0 (group algebra of Z/2) has nu(supp) = 1 and Q = 2 when char != 2 (z3 over F3). So R118 cannot reduce C597 to C598 over such fields.

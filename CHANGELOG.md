@@ -1448,3 +1448,4 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 598 (2026-12-02)
 - R118: Q(T_H) <= max_mu Q(S_mu); C597 reduced to C598 (subrank <= matching number of support), 100 F2 checks, no violation.
+- C598 false in char != 2 (F045, group algebra of Z/2); C597 survives on that instance over F2, F3.

@@ -1,0 +1,4 @@
+F3: order-3 S (support H): Q>=2 ? sat
+F3: order-4 T_H (private index): Q>=2 ? unsat
+F2: order-3 S (support H): Q>=2 ? unsat
+F2: order-4 T_H (private index): Q>=2 ? unsat
