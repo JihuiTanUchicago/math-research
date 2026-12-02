@@ -1,0 +1,13 @@
+0 {'instances': 1, 'sat': 1, ('attachment', 'good'): 3, ('clause', 'bad'): 1, ('cycle', 'good'): 3, ('next_to_attachment', 'good'): 6}
+1 {'instances': 2, 'sat': 2, ('attachment', 'good'): 9, ('clause', 'bad'): 3, ('cycle', 'good'): 9, ('next_to_attachment', 'good'): 18}
+2 {'instances': 3, 'sat': 3, ('attachment', 'good'): 21, ('clause', 'bad'): 5, ('clause', 'good'): 2, ('cycle', 'good'): 21, ('next_to_attachment', 'good'): 42}
+3 {'instances': 4, 'sat': 4, ('attachment', 'good'): 33, ('clause', 'bad'): 9, ('clause', 'good'): 2, ('cycle', 'good'): 33, ('next_to_attachment', 'good'): 66}
+4 {'instances': 5, 'sat': 5, ('attachment', 'good'): 42, ('clause', 'bad'): 12, ('clause', 'good'): 2, ('cycle', 'good'): 42, ('next_to_attachment', 'good'): 84}
+5 {'instances': 6, 'sat': 6, ('attachment', 'good'): 45, ('clause', 'bad'): 13, ('clause', 'good'): 2, ('cycle', 'good'): 45, ('next_to_attachment', 'good'): 90}
+6 {'instances': 7, 'sat': 7, ('attachment', 'good'): 48, ('clause', 'bad'): 14, ('clause', 'good'): 2, ('cycle', 'good'): 48, ('next_to_attachment', 'good'): 96}
+7 {'instances': 8, 'sat': 8, ('attachment', 'good'): 54, ('clause', 'bad'): 16, ('clause', 'good'): 2, ('cycle', 'good'): 54, ('next_to_attachment', 'good'): 108}
+8 {'instances': 9, 'sat': 9, ('attachment', 'good'): 63, ('clause', 'bad'): 19, ('clause', 'good'): 2, ('cycle', 'good'): 63, ('next_to_attachment', 'good'): 126}
+9 {'instances': 10, 'sat': 10, ('attachment', 'good'): 72, ('clause', 'bad'): 21, ('clause', 'good'): 3, ('cycle', 'good'): 72, ('next_to_attachment', 'good'): 144}
+10 {'instances': 11, 'sat': 11, ('attachment', 'good'): 78, ('clause', 'bad'): 23, ('clause', 'good'): 3, ('cycle', 'good'): 78, ('next_to_attachment', 'good'): 156}
+11 {'instances': 12, 'sat': 12, ('attachment', 'good'): 84, ('clause', 'bad'): 25, ('clause', 'good'): 3, ('cycle', 'good'): 84, ('next_to_attachment', 'good'): 168}
+{'instances': 12, 'sat': 12, ('attachment', 'good'): 84, ('clause', 'bad'): 25, ('clause', 'good'): 3, ('cycle', 'good'): 84, ('next_to_attachment', 'good'): 168}

@@ -345,6 +345,10 @@ C663 update (round 665): superseded by C665 (R145 handles adjacent centres, so t
 
 C665 update (round 666): the observed non-tight failures all have two cells sharing two values; but linearity alone is not enough for all-centre components (F061: Wagner-graph support, nu_ind = 2, Q = 3 over F2 and F3). Refined question: does L* (equivalently C642, via the proof of R145, which never uses tightness except through the base case R143 and the class) hold for linear value-degree-2 supports whose components each contain a non-centre? No counterexample in 186 linear non-tight + 63 tight random cases. If yes, the proof of L* only needs linearity plus a non-centre in each component.
 
+## C667: clause-covering lemma (round 667)
+
+On the R136 gadgets, substitution with a free choice of covering cell fails only at clause cells (r667_good.py: all cycle and attachment cells are good on 27 gadgets; bad clauses lose exactly 0). Question: if a gadget (or a value-deleted sub-gadget) Z satisfies Z >= <r> with r > nu_ind(Z), is some diagonal index covered by a non-clause cell in every patterned decomposition? Together with goodness of non-clause cells on sub-gadgets this would give Q = nu_ind on the gadgets directly, hence NP-hardness of order-3 subrank, bypassing L*.
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?
