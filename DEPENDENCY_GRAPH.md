@@ -550,3 +550,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R134 <- R130, elimination theory, Schwartz-Zippel.
 - R135 <- C627 (special case), F052.
 - R136 <- R122, R135; conditional on C642 for subrank.
+- R137 <- R135, R136, Sawin-Tao; links C642 to C584.

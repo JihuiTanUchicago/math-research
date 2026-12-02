@@ -1,0 +1,6 @@
+[5] alpha 2 Q>=alpha True Q>=alpha+1 False
+[7] alpha 3 Q>=alpha True Q>=alpha+1 False
+[3, 3] alpha 2 Q>=alpha True Q>=alpha+1 False
+[3, 3, 3] alpha 3 Q>=alpha True Q>=alpha+1 False
+[5, 3] alpha 3 Q>=alpha True Q>=alpha+1 False
+(timeout before [5,5])

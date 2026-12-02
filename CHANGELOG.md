@@ -1597,3 +1597,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 644 (2026-12-02)
 - R136: nu_ind NP-hard on degree-2 tight supports (3-SAT gadget, 80/80 checks); order-3 subrank hardness reduces to C642; experiments/s22/r644_sat.py, r644_q.py.
+
+## Round 645 (2026-12-02)
+- R137: C642 for bipartite degree-<=2 cell graphs; C642 implies Q(W^{(+)k}) = k (C584); odd-cycle SAT data; experiments/s22/r645_cyc.py.
