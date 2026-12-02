@@ -1405,3 +1405,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 584 (2026-12-02)
 - Subrank direction: C572 evidence (9 graphs over F2), Q_F2(3W) = 3, hypergraph tensors have Q strictly above induced matching in 9/25 cases; C584 added. Experiments r584_*.
+
+## Round 585 (2026-12-02)
+- R113: W-additivity lemma reduced to the disjoint-support case (two cases proved, remaining case verified over F2 for r <= 4); SAT checks of Q(A(+)W) <= Q(A)+1 on 5 tensors.

@@ -1,0 +1,2 @@
+A=C5 (Q(A)=2): Q_F2(A (+) W) >= Q(A)+2 ? False [7s]
+A=K3+pendant (Q(A)=2): Q_F2(A (+) W) >= Q(A)+2 ? False [0s]

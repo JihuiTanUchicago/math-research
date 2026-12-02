@@ -592,3 +592,15 @@ C572 (Q(T_G) = nu(G)) data over F_2 (r584_graph_*.txt plus r572): all 9 tested g
 Disjoint triangles: T_{kC3} = W^{(+)k}. Q_F2(2W) = 2, Q_F2(3W) = 3 (r584_W.txt); k = 4 timed out. Subrank is not additive in general (Derksen-Makam-Zuiddam, generic tensors), and the quantum-functional bound only gives Q(W^{(+)k}) <= 2^{h(1/3)} k = 1.89 k, so C572 already contains the open question whether Q(W^{(+)k}) = k for all k (C584).
 3-partite 3-uniform hypergraph tensors without private indices (r584_hyper.txt, 25 random 4x4x4 supports): Q_F2 lies between the induced matching number im and the cover number tau and is strictly above im in 9 cases (non-combinatorial restrictions help). So Q is not given by im on this family; a hardness reduction for subrank needs a family where an upper bound below tau is available.
 Consequence for strategy: if C572 holds, subrank is polynomial-time on graph tensors (matching), so graph tensors cannot show hardness of subrank; the bottleneck is an upper-bound technique for Q that is sharper than GR and the quantum functionals on non-tight or direct-sum structures.
+
+## Round 585: W-additivity lemma, reduction (R113)
+
+W = e1 f0 g0 + e0 f1 g0 + e0 f0 g1. Target lemma (L): Q(A (+) W) <= Q(A) + 1 for every tensor A.
+Reformulation. (L) holds iff for every r and every restriction S of W into F^r (x) F^r (x) F^r, Q(<r> - S) >= r - 1.
+(=>) take A = <r> - S: then A (+) W restricts to A + S = <r> (apply [id | maps of S] on each factor), so Q(A (+) W) >= r and (L) gives Q(A) >= r - 1. (<=) if A (+) W restricts to <r>, write <r> = S1 + S2 with S1 a restriction of A and S2 = p1 q0 s0 + p0 q1 s0 + p0 q0 s1 a restriction of W (p_i, q_i, s_i the images of e_i, f_i, g_i); Q(A) >= Q(S1) = Q(<r> - S2) >= r - 1.
+Proved cases of Q(<r> - S2) >= r - 1:
+(a) p0 = 0, q0 = 0 or s0 = 0: S2 is rank one, a (x) b (x) c; restricting the x-factor to a^perp kills it, and <r> restricted on one factor to a hyperplane a^perp contains <r-1> (pick i with a_i != 0, use e_m - (a_m/a_i) e_i, m != i, and drop index i on the other factors).
+(b) two of supp p0, supp q0, supp s0 meet, say i in supp p0 and supp q0: every term of S2 has p0 in x or q0 in y, so S2 vanishes on p0^perp x q0^perp x F^r; with xi_m = e_m - (p0_m/p0_i) e_i, eta_m = e_m - (q0_m/q0_i) e_i (m != i) and z restricted to indices m != i, the unit tensor restricts to <r-1> (the index-i contributions are dropped on z).
+(c) remaining: p0, q0, s0 nonzero with pairwise disjoint supports. Checked over F_2 for r = 3 (512 cases) and r = 4 (8192 cases, two support patterns): always Q(<r> - S2) >= r - 1 (r585_bad.py). Coordinate restrictions alone give only r - 2 here (singleton supports), so a proof must use a non-coordinate change of basis.
+Direct tests (r585_*.txt): Q_F2(A (+) W) <= Q(A) + 1 for A = <2>, W (+) <1>, path tensor, C5 and K3+pendant graph tensors.
+If (L) holds, Q(W^{(+)k}) = k (C584) and Q(T_G) = nu(G) for disjoint unions of triangles, edges and short paths.

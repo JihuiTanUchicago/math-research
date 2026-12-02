@@ -1,0 +1,3 @@
+A=unit2 (Q(A)=2): Q_F2(A (+) W) >= Q(A)+2 ? False [0s]
+A=W(+)unit1 (Q(A)=2): Q_F2(A (+) W) >= Q(A)+2 ? False [1s]
+A=P4path (Q(A)=2): Q_F2(A (+) W) >= Q(A)+2 ? False [0s]

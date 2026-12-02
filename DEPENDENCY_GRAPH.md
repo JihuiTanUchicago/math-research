@@ -526,3 +526,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R110 <- labelling lemma (R100), Strassen tight-tensor formula (CVZ Thm 4.4, Cor 4.5), KMZ Q <= GR <= SR; finite witness r580_verify.py.
 - R111 <- R110, KMZ sandwich, Strassen/CVZ tight formula, Tao-Sawin power bound, Sawin-Tao covering lemma (exact values).
 - R112 <- R100, R103, R111, direct-sum additivity of SR (arXiv:2105.08394) and GR.
+- R113 <- definition of subrank (restriction), C584; feeds C572 for disjoint unions of triangles.
