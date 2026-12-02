@@ -1372,3 +1372,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 573 (2026-12-01)
 - Subrank via unit-plus-edge-cells families fails (F037): Q = n for paths/cycles; direction paused.
+
+## Round 574 (2026-12-02)
+- Paper reorganized into a preprint (introduction with results table and related work, preliminaries with labelling lemma, partition rank, covering formulas, inapproximability via vertex cover with R095 as a subsection, strength, geometric/analytic rank with R104 proof, open problems, computational appendix); compiles cleanly (8 pages). Registry statements R094-R106 cross-checked against the paper: no discrepancies found.

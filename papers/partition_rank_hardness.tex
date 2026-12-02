@@ -5,41 +5,44 @@
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \DeclareMathOperator{\prk}{prk}\DeclareMathOperator{\sr}{sr}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\str}{str}
 \title{Hardness and inapproximability of partition rank, slice rank, strength, geometric rank and analytic rank}
-\author{math-research archive (result R094, pending audit)}
+\author{math-research archive (all results pending audit)}
 \date{December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-We collect complexity results for partition rank and strength of multilinear forms over arbitrary fields.
-(R094) The copy tensor $C_k(T)=\sum T_{abc}\,x_ay_bz_cw^1_c\cdots w^k_c$ satisfies $\prk(C_k(T))=\sr(T)$ over every field; with the NP-hardness of 3-tensor slice rank (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer, SODA 2021) this makes partition rank of $d$-tensors NP-hard for every $d\ge4$.
-(R095) Slice rank, hence partition rank for $d\ge4$, is NP-hard to approximate within $1+\varepsilon/(81B)$, via a gap version of the Bl\"aser et al.\ vertex cover gadget and a self-contained constant-sum antichain labelling; the Sawin--Tao covering lemma is used throughout.
-(R096, R097) Toward Karam's question: covering formulas for partition rank under lexicographic and projection-antichain hypotheses.
-(R098, R099) The strength (Schmidt rank) of a trilinear form is at least its slice rank over the algebraic closure, and slice strength $S_{d-1,1}$ of a $d$-form is at least its slice rank; the equality of Schmidt rank and slice rank for trilinear forms is stated by Adiprasito--Kazhdan--Ziegler (Remark 1.2 of arXiv:2102.03659), and we include a short torus-degeneration proof. Consequently cubic strength and slice strength are NP-hard to approximate within $1+\varepsilon/(81B)$. (R100) Via vertex cover on 3-coloured graphs, all these quantities are NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$; (R101) for order-$d$ tensors and $d$-forms the UG factor improves to $2(d-1)/d-\varepsilon$, and (R102) the NP factor to $1.36-\varepsilon$ for large $d$. (R103) The same graph tensors have geometric rank equal to the vertex cover number, so geometric rank is NP-hard to compute and to approximate within $100/99-\varepsilon$ (UG: $4/3-\varepsilon$).
-The full strength of quartic forms remains open; it reduces to a case of Question 6.1 of arXiv:2607.21015.
+We prove hardness and inapproximability results, over arbitrary fields, for several rank measures of tensors and polynomials that appear in algebraic complexity and additive combinatorics: partition rank, slice rank, strength (Schmidt rank) of cubic forms, slice strength, geometric rank and analytic rank. The main tools are (i) a copy construction with a contraction argument showing $\prk(C_k(T))=\sr(T)$, (ii) a constant-sum labelling lemma that makes graph-derived supports antichains, so that the Sawin--Tao covering lemma applies, (iii) a torus degeneration argument bounding slice rank by strength, and (iv) explicit stratifications computing geometric and analytic rank of graph tensors. Combined with known hardness of vertex cover, all these quantities are NP-hard to approximate within $100/99-\varepsilon$ (within $1.36-\varepsilon$ for large order) and Unique-Games-hard within $2(d-1)/d-\varepsilon$. All results are pending independent audit.
 \end{abstract}
 
+\section{Introduction}
+Partition rank (Naslund), slice rank (Tao), strength (Schmidt; Ananyan--Hochster), geometric rank (Kopparty--Moshkovitz--Zuiddam) and analytic rank (Gowers--Wolf) are central measures of complexity of multilinear forms. Slice rank of 3-tensors is NP-hard (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer, SODA 2021), slice and two-slice strength are NP-hard in characteristic zero (Brand--Kaski--Wang, arXiv:2607.02241), and a 2022 survey of tensor rank notions lists exact or approximate hardness of the non-traditional ranks as open. Our results:
 
-\section*{Summary of results}
 \begin{center}\small
 \begin{tabular}{lccc}
 \hline
 quantity & exact & NP-hard factor & UG-hard factor\\\hline
-slice rank (3-tensors) & BILPS 2021 & $100/99-\varepsilon$ (R100) & $4/3-\varepsilon$\\
-slice rank ($d$-tensors) & & $100/99$; $1.36$ for large $d$ (R102) & $2(d-1)/d-\varepsilon$ (R101)\\
-partition rank ($d\ge4$) & R094 & same as slice rank (R100--R102) & $2(d-1)/d-\varepsilon$\\
-strength of cubics & R092 & $100/99-\varepsilon$ (R098, R100) & $4/3-\varepsilon$\\
-slice strength $S_{d-1,1}$ & R092 & as slice rank (R099--R102) & $2(d-1)/d-\varepsilon$\\
-geometric rank & R103 & $100/99-\varepsilon$ (R103, R106) & $2(d-1)/d-\varepsilon$\\
-analytic rank over $\mathbb F_q$ & & $c<100/99$, every fixed $q$ (R104, R105) & $c<4/3$\\\hline
+slice rank (3-tensors) & BILPS 2021 & $100/99-\varepsilon$ (Thm.~\ref{R100}) & $4/3-\varepsilon$\\
+slice rank ($d$-tensors) & & $100/99$; $1.36$ for large $d$ & $2(d-1)/d-\varepsilon$\\
+partition rank ($d\ge4$) & Thm.~\ref{thm} & as slice rank & $2(d-1)/d-\varepsilon$\\
+strength of cubics & char.\ free & $100/99-\varepsilon$ & $4/3-\varepsilon$\\
+slice strength $S_{d-1,1}$ & char.\ free & as slice rank & $2(d-1)/d-\varepsilon$\\
+geometric rank & Thm.~\ref{R103} & $100/99-\varepsilon$ & $2(d-1)/d-\varepsilon$\\
+analytic rank over $\mathbb F_q$ & & $c<100/99$, every $q$ & $c<4/3$\\\hline
 \end{tabular}
 \end{center}
+Related work used: the Sawin--Tao covering lemma (slice rank of an antichain-supported tensor equals its slice covering number; see Karam, arXiv:2311.03344, Prop.~1.3), KMZ's basic properties of geometric rank, the equality of Schmidt rank and slice rank for trilinear forms stated by Adiprasito--Kazhdan--Ziegler (arXiv:2102.03659, Remark~1.2), and hardness of vertex cover (Chleb\'{\i}k--Chleb\'{\i}kov\'a; Dinur--Safra; arXiv:1612.00156 for $k$-partite graphs). Theorem numbers R094--R106 refer to the research archive.
 
-\section{Definitions}
-For a $d$-tensor $A\in V_1\otimes\cdots\otimes V_d$ over a field $F$, a \emph{partition-rank-one} tensor is $P\otimes Q$ with $P\in\bigotimes_{i\in S}V_i$, $Q\in\bigotimes_{i\notin S}V_i$ for some $\emptyset\ne S\subsetneq[d]$. $\prk(A)$ is the least number of such terms summing to $A$. For $d=3$ every bipartition has a singleton block, so $\prk=\sr$ (slice rank). Partition rank does not increase under linear maps applied to individual factors (in particular under restriction of a factor to a coordinate subset and under invertible diagonal rescaling, which is reversible).
+\section{Preliminaries}
+For a $d$-tensor $A\in V_1\otimes\cdots\otimes V_d$ over a field $F$, a \emph{partition-rank-one} tensor is $P\otimes Q$ with $P\in\bigotimes_{i\in S}V_i$, $Q\in\bigotimes_{i\notin S}V_i$, $\emptyset\ne S\subsetneq[d]$; $\prk(A)$ is the least number of such terms summing to $A$, and slice rank $\sr$ uses only $|S|=1$. Partition rank does not increase under linear maps on factors. The \emph{slice covering number} $\mathrm{sc}(Z)$ of a support $Z$ is the least number of coordinate slices covering it. A support is an \emph{antichain} if no two distinct points are comparable coordinatewise for given total orders on the index sets; the Sawin--Tao lemma states $\sr(T)=\mathrm{sc}(\operatorname{supp}T)$ for antichain supports, over every field.
+\begin{lemma}[constant-sum labelling]\label{lab}
+Let $k\ge2$ and let $H$ be a $k$-partite $k$-uniform hypergraph in which every edge either contains a vertex of degree one (a \emph{private} vertex) or belongs to a set $M$ of pairwise vertex-disjoint edges, and no two distinct edges with private vertices share all of their other $k-1$ vertices. Then there are labels, injective on each part, such that every edge has the same label sum $K$. Consequently the edge set is an antichain in the product of the $k$ label orders.
+\end{lemma}
+\begin{proof}
+Let $N$ be the number of vertices and $K=4^{N+5}$. Give fresh powers $4^j$ to all but one vertex of each $M$-edge and set the last one to $K$ minus their sum; give fresh powers to all remaining vertices of degree $\ge2$; give one private vertex of each remaining edge $K$ minus the labels of the other vertices of its edge (other private vertices of that edge get fresh powers). Every label is $\alpha K+\sum_j \epsilon_j4^j$ with $\alpha\in\{-1,0,1\}$, $\epsilon_j\in\{-1,0,1\}$ (for $k>3$, $\alpha$ ranges over a bounded set and one takes base $2k$ instead of $4$), and such balanced base-4 expansions are unique. Distinct vertices receive distinct signed sets of powers: this is clear for non-private vertices, and for private vertices it follows from the hypothesis on edges with private vertices and from the disjointness of $M$. If $e\le e'$ coordinatewise and both sums equal $K$, then $e$ and $e'$ have equal labels in every part, hence $e=e'$.
+\end{proof}
 
-For $T\in F^{a}\otimes F^{b}\otimes F^{n}$ and $k\ge0$ define the $(3+k)$-tensor
-\[ C_k(T)=\sum_{a',b',c}T_{a'b'c}\;x_{a'}\otimes y_{b'}\otimes z_c\otimes w^1_c\otimes\cdots\otimes w^k_c ,\qquad C_0(T)=T. \]
 
-\section{Main theorem}
+For $T\in F^{a}\otimes F^{b}\otimes F^{n}$ and $k\ge0$ define $C_k(T)=\sum T_{a'b'c}\,x_{a'}\otimes y_{b'}\otimes z_c\otimes w^1_c\otimes\cdots\otimes w^k_c$, $C_0(T)=T$.
+
+\section{Partition rank}
 \begin{theorem}[R094]\label{thm}
 For every field $F$, every $T$ and every $k\ge1$: $\prk(C_k(T))=\sr(T)$.
 \end{theorem}
@@ -57,7 +60,7 @@ and each summand of the last sum has partition rank one (blocks $\{z,w^1,\dots,w
 Over a large field one could take $v\in K$ with all coordinates nonzero when one exists; over $\mathbb F_2$ such $v$ may not exist (e.g.\ $K$ = even-weight vectors, $n$ odd). The information-set choice costs at most the $t$ coordinates lost, which are paid for by the $t$ deleted bad terms.
 \end{remark}
 
-\section{Complexity consequences}
+
 \begin{corollary}
 For every $d\ge4$ and every field $F$, deciding $\prk(A)\le r$ for $d$-tensors over $F$ (given by $\{0,1\}$ coefficient arrays) is NP-hard; over finite fields it is NP-complete.
 \end{corollary}
@@ -66,35 +69,29 @@ Bl\"aser et al.\ (SODA 2021, Thm.~1.4/5.1) prove that deciding $\sr(T)\le r$ is 
 \end{proof}
 
 
-\section{Inapproximability}
-\begin{lemma}[constant-sum labelling]\label{lab}
-Let $k\ge2$ and let $H$ be a $k$-partite $k$-uniform hypergraph in which every edge either contains a vertex of degree one (a \emph{private} vertex) or belongs to a set $M$ of pairwise vertex-disjoint edges, and no two distinct edges with private vertices share all of their other $k-1$ vertices. Then there are labels, injective on each part, such that every edge has the same label sum $K$. Consequently the edge set is an antichain in the product of the $k$ label orders.
-\end{lemma}
-\begin{proof}
-Let $N$ be the number of vertices and $K=4^{N+5}$. Give fresh powers $4^j$ to all but one vertex of each $M$-edge and set the last one to $K$ minus their sum; give fresh powers to all remaining vertices of degree $\ge2$; give one private vertex of each remaining edge $K$ minus the labels of the other vertices of its edge (other private vertices of that edge get fresh powers). Every label is $\alpha K+\sum_j \epsilon_j4^j$ with $\alpha\in\{-1,0,1\}$, $\epsilon_j\in\{-1,0,1\}$ (for $k>3$, $\alpha$ ranges over a bounded set and one takes base $2k$ instead of $4$), and such balanced base-4 expansions are unique. Distinct vertices receive distinct signed sets of powers: this is clear for non-private vertices, and for private vertices it follows from the hypothesis on edges with private vertices and from the disjointness of $M$. If $e\le e'$ coordinatewise and both sums equal $K$, then $e$ and $e'$ have equal labels in every part, hence $e=e'$.
-\end{proof}
 
-\paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge. Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
-
-\begin{lemma}[gap]\label{gap}
-$9n+\tfrac13\,\mathrm{minUnsat}(\varphi)\le \mathrm{VC}(G_\varphi)\le 9n+\mathrm{minUnsat}(\varphi)$.
-\end{lemma}
-\begin{proof}
-Upper bound: the $9n$ true-literal nodes of an optimal assignment plus one node per unsatisfied clause. Lower bound: in a minimum cover replace each private vertex by another vertex of its edge. On each gadget the local edges form an $18$-cycle on the literal nodes, so the cover uses $9+\mathrm{ex}_k$ of them with $\mathrm{ex}_k\ge0$, and $\mathrm{ex}_k=0$ only for the two alternating sets. Read the assignment from gadgets containing an alternating set (arbitrary otherwise, where $\mathrm{ex}_k\ge1$). A clause edge left unsatisfied is covered by a false literal node; a consistent gadget has at most $\mathrm{ex}_k$ such nodes in the cover and an inconsistent one at most $3\le3\,\mathrm{ex}_k$ used literal nodes, each in at most one clause edge. So $\mathrm{minUnsat}\le3\sum_k\mathrm{ex}_k=3(\mathrm{VC}-9n)$.
-\end{proof}
-
-\begin{theorem}[R095]
-Let $(\varepsilon,B)$ be such that, for 3-CNF with every variable occurring at most $B$ times, distinguishing satisfiable formulas from formulas with $\mathrm{minUnsat}\ge\varepsilon m$ is NP-hard (e.g.\ $B=5$, Feige 1998). Then over every field it is NP-hard to approximate $\sr$ of 3-tensors, and $\prk$ of $d$-tensors for every $d\ge4$, within factor $1+\varepsilon/(81B)$.
+\subsection{Covering formulas (toward Karam's question)}
+Karam (arXiv:2311.03344, Question 5.2) asks for support conditions under which partition-type ranks equal covering numbers; for slice rank, antichain support suffices (Sawin--Tao). For partition rank of 4-tensors antichain support does not suffice: $\sum_{a,b}x_ay_bz_{n-1-a}w_{n-1-b}$ has antichain support, slice covering number $n$ and partition rank $1$.
+\begin{theorem}[R096]
+Let $T$ be a 4-tensor over any field whose support $Z$ is an antichain for the order (lexicographic on $(x_1,x_2)$, $\le$ on $x_3$, $\le$ on $x_4$). Then every decomposition of $T$ into slice terms and terms $M(x_1,x_2)N(x_3,x_4)$ has at least $\mathrm{sc}(Z)$ terms.
 \end{theorem}
 \begin{proof}
-Copy cycles map $\psi$ ($m$ clauses) to $\varphi$ with $n=3m$ variables, preserving satisfiability, and $\mathrm{minUnsat}(\varphi)\ge\mathrm{minUnsat}(\psi)/B$: from an assignment of $\varphi$ set each original variable to its first copy; each newly falsified 3-clause uses a disagreeing copy, at most $B$ per variable whose copies disagree, and each such variable violates a cycle 2-clause. By Lemma~\ref{gap}, YES instances have $\sr=9n$ and NO instances $\sr\ge 9n+\varepsilon m/(3B)=9n(1+\varepsilon/(81B))$. Theorem~\ref{thm} transfers the gap to $\prk(C_{d-3}(T))$.
+For a subspace $Y$ of a coordinate space with a total order let $\mathrm{Lead}(Y)$ be the set of maximal nonzero positions of its elements; $|\mathrm{Lead}(Y)|=\dim Y$, and if $s\notin\mathrm{Lead}(Y)$ there is a functional orthogonal to $Y$, supported on $\{q\succeq s\}$, equal to $1$ at $s$. Let $V_i$ be the span of the group-$i$ factors of the slice terms ($r_i=\dim V_i$, $P_i=\mathrm{Lead}(V_i)$), $W$ the span of the $M$'s ($w=\dim W$), and $X=V_1\otimes F+F\otimes V_2+W$ in the pair space with the lexicographic order. Then $\mathrm{Lead}(V_1\otimes F+F\otimes V_2)=P_1\times[n]\cup[n]\times P_2$, so $\mathrm{Lead}(X)$ is this set plus a set $E$ with $|E|\le w$. If some $s\in Z$ had $(s_1,s_2)\notin\mathrm{Lead}(X)$, $s_3\notin P_3$, $s_4\notin P_4$, the functional $\Phi(x_1,x_2)\psi_3(x_3)\psi_4(x_4)$ built from these facts kills every term but evaluates $T$ to $T(s)\neq0$ by the antichain hypothesis. Hence $Z$ is covered by the slices $\{x_i=a\}$, $a\in P_i$, and the slices $\{x_1=q_1\}$, $q\in E$: at most $r_1+r_2+r_3+r_4+w$ slices.
 \end{proof}
-Checks (\texttt{experiments/s22/r541\_gap.py}, \texttt{r542\_label.py}, \texttt{r542\_two.py}): for 9 formulas (up to $n=48$, $\mathrm{minUnsat}\in\{0,1,2\}$) the labelled gadget is 3-partite with constant edge sums, injective labels and an antichain edge set; on these and on 36 further unlabelled instances the bounds of Lemma~\ref{gap} hold, in fact with $\mathrm{VC}=9n+\mathrm{minUnsat}$ in every case.
+
+\begin{theorem}[R097]
+Let $d\ge3$ and let $T$ be a $d$-tensor over any field whose support $Z$ has an injective projection $\pi$ onto three coordinates with $\pi(Z)$ an antichain. Then $\prk(T)=\mathrm{sc}(Z)$.
+\end{theorem}
+\begin{proof}
+Induction on $d$; $d=3$ is Sawin--Tao. Given $r$ partition-rank-one terms, let $V$ be the span of the last-group factors of the $r_d$ terms whose bipartition has the singleton block $\{d\}$, $P=\mathrm{Lead}(V)$. For $c\notin P$ pick $\psi^{(c)}\perp V$ with $\psi^{(c)}(c)=1$ supported on $\{c'\ge c\}$, and set $\psi=\sum\lambda_c\psi^{(c)}$ with $\lambda_c\in\{0,1\}$ chosen in increasing order of $c$ so that $\psi(c)\ne0$ for all $c\notin P$. Contracting the last group with $\psi$ kills the $r_d$ singleton terms and maps the others to partition-rank-$\le1$ terms; by injectivity of $\pi$ there is no cancellation, so the contraction $T'$ has support the projection of $\{t\in Z:\psi(t_d)\ne0\}$, which again satisfies the hypothesis. By induction $\mathrm{sc}(\operatorname{supp}T')\le r-r_d$; lifting these slices and adding $\{x_d=a\}$, $a\in P$, covers $Z$ with at most $r$ slices.
+\end{proof}
+Both hypotheses are needed: repeating triples ($T=R(x_1,x_2,x_3)\otimes(w_0+w_2)$) breaks it, and for $d=5$ a 4-coordinate injective antichain projection does not suffice. For an antichain-supported $T_3$ the copy $C_k(T_3)$ satisfies the hypothesis, so R097 alone already yields the hardness and inapproximability of partition rank for $\{0,1\}$ tensors. This covers all splits at once on its class of supports; the tensor $\sum x_ay_bz_{n-1-a}w_{n-1-b}$ is excluded because its 3-projections are not antichains.
+For R096, the tensor above satisfies the hypothesis, so allowing a second split ($\{1,3\}|\{2,4\}$) can drop the rank from $n$ to $1$; exact computations over $\mathbb F_2$ suggest the two-split analogue holds under a double lexicographic antichain hypothesis (open).
 
 
 
-\section{Better constants}
-\begin{theorem}[R100]
+\section{Inapproximability via vertex cover}
+\begin{theorem}[R100]\label{R100}
 Over every field, for every $\varepsilon>0$: approximating the slice rank of $\{0,1\}$ 3-tensors within $100/99-\varepsilon$ is NP-hard, and within $4/3-\varepsilon$ is Unique-Games-hard. The same holds for the partition rank of $d$-tensors ($d\ge4$), the strength of cubic forms and the slice strength $S_{d-1,1}$ of $d$-forms.
 \end{theorem}
 \begin{proof}
@@ -114,12 +111,52 @@ Over every field, for every $\varepsilon>0$ there is $d_0(\varepsilon)$ such tha
 \begin{proof}
 Vertex cover is NP-hard to approximate within $1.36-\varepsilon$ on graphs of maximum degree $D(\varepsilon)$ (Dinur--Safra; see arXiv:1502.03316, Corollary 15). Colour greedily with $D+1$ colours and apply the construction of R101; parts beyond the colours used receive private vertices.
 \end{proof}
-This supersedes the constant $\varepsilon/(81B)$ obtained from the SAT gadget; we keep that gadget since it gives a direct reduction from 3-SAT.
+
+\subsection{A direct reduction from 3-SAT (R095, superseded constants)}
+\paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge. Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
+
+\begin{lemma}[gap]\label{gap}
+$9n+\tfrac13\,\mathrm{minUnsat}(\varphi)\le \mathrm{VC}(G_\varphi)\le 9n+\mathrm{minUnsat}(\varphi)$.
+\end{lemma}
+\emph{Proof.}
+Upper bound: the $9n$ true-literal nodes of an optimal assignment plus one node per unsatisfied clause. Lower bound: in a minimum cover replace each private vertex by another vertex of its edge. On each gadget the local edges form an $18$-cycle on the literal nodes, so the cover uses $9+\mathrm{ex}_k$ of them with $\mathrm{ex}_k\ge0$, and $\mathrm{ex}_k=0$ only for the two alternating sets. Read the assignment from gadgets containing an alternating set (arbitrary otherwise, where $\mathrm{ex}_k\ge1$). A clause edge left unsatisfied is covered by a false literal node; a consistent gadget has at most $\mathrm{ex}_k$ such nodes in the cover and an inconsistent one at most $3\le3\,\mathrm{ex}_k$ used literal nodes, each in at most one clause edge. So $\mathrm{minUnsat}\le3\sum_k\mathrm{ex}_k=3(\mathrm{VC}-9n)$.
 
 
-\section{Geometric rank}
+\noindent\textbf{R095.}
+Let $(\varepsilon,B)$ be such that, for 3-CNF with every variable occurring at most $B$ times, distinguishing satisfiable formulas from formulas with $\mathrm{minUnsat}\ge\varepsilon m$ is NP-hard (e.g.\ $B=5$, Feige 1998). Then over every field it is NP-hard to approximate $\sr$ of 3-tensors, and $\prk$ of $d$-tensors for every $d\ge4$, within factor $1+\varepsilon/(81B)$.
+
+\emph{Proof.}
+Copy cycles map $\psi$ ($m$ clauses) to $\varphi$ with $n=3m$ variables, preserving satisfiability, and $\mathrm{minUnsat}(\varphi)\ge\mathrm{minUnsat}(\psi)/B$: from an assignment of $\varphi$ set each original variable to its first copy; each newly falsified 3-clause uses a disagreeing copy, at most $B$ per variable whose copies disagree, and each such variable violates a cycle 2-clause. By Lemma~\ref{gap}, YES instances have $\sr=9n$ and NO instances $\sr\ge 9n+\varepsilon m/(3B)=9n(1+\varepsilon/(81B))$. Theorem~\ref{thm} transfers the gap to $\prk(C_{d-3}(T))$.
+
+Checks (\texttt{experiments/s22/r541\_gap.py}, \texttt{r542\_label.py}, \texttt{r542\_two.py}): for 9 formulas (up to $n=48$, $\mathrm{minUnsat}\in\{0,1,2\}$) the labelled gadget is 3-partite with constant edge sums, injective labels and an antichain edge set; on these and on 36 further unlabelled instances the bounds of Lemma~\ref{gap} hold, in fact with $\mathrm{VC}=9n+\mathrm{minUnsat}$ in every case.
+
+
+
+
+
+
+\section{Strength}
+\begin{theorem}[R098]
+Let $f$ be a trilinear form in variable groups $X,Y,Z$, viewed as a cubic polynomial, over a field $F$ with algebraic closure $K$. Then $\sr_K(f)\le \mathrm{str}_F(f)\le\sr_F(f)$, where $\mathrm{str}$ is the strength (Schmidt rank). If the support of $f$ is an antichain, all three equal the slice covering number.
+\end{theorem}
+\begin{proof}
+If $f=\sum_{i\le r}L_iQ_i$ then $f$ vanishes on $W=\{L_i=0\}$, of codimension $\le r$, and on all its translates under the torus acting by scalars on $X,Y,Z$ (as $f$ is multihomogeneous). The subspaces on which $f$ vanishes form a closed subset of the Grassmannian, so it contains the limit $W_0=\lim_{t\to0}(t^a,t^b,t^c)W$ (distinct weights), which is graded: $W_0=A\oplus B\oplus C$ with the same codimension. As $f(a+b+c)=f(a,b,c)$, the trilinear form vanishes on $A\times B\times C$, giving a slice decomposition with $\operatorname{codim}A+\operatorname{codim}B+\operatorname{codim}C\le r$ terms over $K$. The upper bound is trivial, and Sawin--Tao gives the antichain statement. (Equality of Schmidt rank and slice rank for trilinear forms is stated in Adiprasito--Kazhdan--Ziegler, arXiv:2102.03659, Remark 1.2; we include the short degeneration proof of the inequality we need.)
+\end{proof}
+
+\begin{theorem}[R099]
+For every $d\ge3$ and every set-multilinear $d$-form $f$ over $F$, the slice strength satisfies $S_{d-1,1}(f)\ge\sr_{\bar F}(f)$. For antichain support, $S_{d-1,1}(f)=\sr(f)=\mathrm{sc}$; with the copy construction (an antichain $T_3$ gives an antichain copy support with the same covering number) and the gadget of R095, approximating $S_{d-1,1}$ of $\{0,1\}$ $d$-forms within $1+\varepsilon/(81B)$ is NP-hard over every field.
+\end{theorem}
+\begin{proof}
+As for R098 with the $d$-group torus: $f$ vanishes on the graded limit $A_1\oplus\cdots\oplus A_d$ of $\{L_i=0\}$, whose total codimension is at most the number of products.
+\end{proof}
+\begin{corollary}
+Over every field, approximating the strength of cubic forms within $1+\varepsilon/(81B)$ is NP-hard (apply R098 to the antichain gadget of R095).
+\end{corollary}
+
+
+\section{Geometric and analytic rank}
 The geometric rank $\mathrm{GR}(T)$ of a 3-tensor (Kopparty--Moshkovitz--Zuiddam) is the codimension of $\{(x,y):T(x,y,\cdot)=0\}$ over an algebraically closed field; $Q(T)\le\mathrm{GR}(T)\le\sr(T)$.
-\begin{theorem}[R103]
+\begin{theorem}[R103]\label{R103}
 For the tensors $T_G$ of R100 (a 3-coloured graph $G$, one cell per edge with a private index in the third colour class), $\mathrm{GR}(T_G)=\mathrm{VC}(G)$. Consequently computing geometric rank is NP-hard, NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$.
 \end{theorem}
 \begin{proof}
@@ -140,7 +177,9 @@ Over $\mathbb F_q$ the same stratification gives $|Z(\mathbb F_q)|=\sum_{(A,B)}(
 \[\mathrm{VC}(G)-n_{12}\log_q2\ \le\ \mathrm{AR}_q(T_G)\ \le\ \mathrm{VC}(G)+n_{12}\log_q\tfrac{q}{q-1},\qquad n_{12}=|V_1|+|V_2|.\]
 For bounded-degree graphs $n_{12}=O(\mathrm{VC}(G))$, so for every $c<100/99$ ($c<4/3$ under UGC) there is $q_0(c)$ such that approximating the analytic rank of $\{0,1\}$ 3-tensors over $\mathbb F_q$, $q\ge q_0$, within $c$ is NP-hard (UG-hard).
 \end{theorem}
-
+\begin{proof}
+On each stratum $(A,B)$ every $f_w$ that is not identically zero is a nonzero linear form in private variables occurring in no other equation, so it has exactly a $1/q$ fraction of zeros; this gives the formula. Each term is at most $q^{N-(|A|+|B|+|W(A,B)|)}\le q^{N-\mathrm{VC}(G)}$ and there are at most $2^{n_{12}}$ strata; the optimal stratum alone contributes at least $(1-1/q)^{n_{12}}q^{N-\mathrm{VC}(G)}$. Isolated vertices contribute a factor $q$ to every term and can be ignored, so for graphs of maximum degree $D$ without isolated vertices $n_{12}\le 2D\,\mathrm{VC}(G)$.
+\end{proof}
 
 \begin{theorem}[R105]
 For every fixed finite field $\mathbb F_q$ and $c<100/99$ ($c<4/3$ under UGC), approximating the analytic rank of 3-tensors over $\mathbb F_q$ within $c$ is NP-hard (UG-hard).
@@ -149,51 +188,23 @@ For every fixed finite field $\mathbb F_q$ and $c<100/99$ ($c<4/3$ under UGC), a
 For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb F_q$-trilinear form on $\mathbb F_q^{mn}$. Nondegeneracy of the trace form gives $T'(x,y,\cdot)=0\iff T(x,y,\cdot)=0$, so $\mathrm{AR}_q(T')=m\,\mathrm{AR}_{q^m}(T)$. By R104 applied over $\mathbb F_{q^m}$ to bounded-degree instances, $\mathrm{AR}_q(T'_G)=m\,\mathrm{VC}(G)(1\pm O(D/m))$; take $m$ a large constant.
 \end{proof}
 
-\section{Toward Karam's question: a covering formula with one split}
-Karam (arXiv:2311.03344, Question 5.2) asks for support conditions under which partition-type ranks equal covering numbers; for slice rank, antichain support suffices (Sawin--Tao). For partition rank of 4-tensors antichain support does not suffice: $\sum_{a,b}x_ay_bz_{n-1-a}w_{n-1-b}$ has antichain support, slice covering number $n$ and partition rank $1$.
-\begin{theorem}[R096]
-Let $T$ be a 4-tensor over any field whose support $Z$ is an antichain for the order (lexicographic on $(x_1,x_2)$, $\le$ on $x_3$, $\le$ on $x_4$). Then every decomposition of $T$ into slice terms and terms $M(x_1,x_2)N(x_3,x_4)$ has at least $\mathrm{sc}(Z)$ terms.
-\end{theorem}
-\begin{proof}
-For a subspace $Y$ of a coordinate space with a total order let $\mathrm{Lead}(Y)$ be the set of maximal nonzero positions of its elements; $|\mathrm{Lead}(Y)|=\dim Y$, and if $s\notin\mathrm{Lead}(Y)$ there is a functional orthogonal to $Y$, supported on $\{q\succeq s\}$, equal to $1$ at $s$. Let $V_i$ be the span of the group-$i$ factors of the slice terms ($r_i=\dim V_i$, $P_i=\mathrm{Lead}(V_i)$), $W$ the span of the $M$'s ($w=\dim W$), and $X=V_1\otimes F+F\otimes V_2+W$ in the pair space with the lexicographic order. Then $\mathrm{Lead}(V_1\otimes F+F\otimes V_2)=P_1\times[n]\cup[n]\times P_2$, so $\mathrm{Lead}(X)$ is this set plus a set $E$ with $|E|\le w$. If some $s\in Z$ had $(s_1,s_2)\notin\mathrm{Lead}(X)$, $s_3\notin P_3$, $s_4\notin P_4$, the functional $\Phi(x_1,x_2)\psi_3(x_3)\psi_4(x_4)$ built from these facts kills every term but evaluates $T$ to $T(s)\neq0$ by the antichain hypothesis. Hence $Z$ is covered by the slices $\{x_i=a\}$, $a\in P_i$, and the slices $\{x_1=q_1\}$, $q\in E$: at most $r_1+r_2+r_3+r_4+w$ slices.
-\end{proof}
 
-\begin{theorem}[R097]
-Let $d\ge3$ and let $T$ be a $d$-tensor over any field whose support $Z$ has an injective projection $\pi$ onto three coordinates with $\pi(Z)$ an antichain. Then $\prk(T)=\mathrm{sc}(Z)$.
-\end{theorem}
-\begin{proof}
-Induction on $d$; $d=3$ is Sawin--Tao. Given $r$ partition-rank-one terms, let $V$ be the span of the last-group factors of the $r_d$ terms whose bipartition has the singleton block $\{d\}$, $P=\mathrm{Lead}(V)$. For $c\notin P$ pick $\psi^{(c)}\perp V$ with $\psi^{(c)}(c)=1$ supported on $\{c'\ge c\}$, and set $\psi=\sum\lambda_c\psi^{(c)}$ with $\lambda_c\in\{0,1\}$ chosen in increasing order of $c$ so that $\psi(c)\ne0$ for all $c\notin P$. Contracting the last group with $\psi$ kills the $r_d$ singleton terms and maps the others to partition-rank-$\le1$ terms; by injectivity of $\pi$ there is no cancellation, so the contraction $T'$ has support the projection of $\{t\in Z:\psi(t_d)\ne0\}$, which again satisfies the hypothesis. By induction $\mathrm{sc}(\operatorname{supp}T')\le r-r_d$; lifting these slices and adding $\{x_d=a\}$, $a\in P$, covers $Z$ with at most $r$ slices.
-\end{proof}
-Both hypotheses are needed: repeating triples ($T=R(x_1,x_2,x_3)\otimes(w_0+w_2)$) breaks it, and for $d=5$ a 4-coordinate injective antichain projection does not suffice. For an antichain-supported $T_3$ the copy $C_k(T_3)$ satisfies the hypothesis, so R097 alone already yields the hardness and inapproximability of partition rank for $\{0,1\}$ tensors. This covers all splits at once on its class of supports; the tensor $\sum x_ay_bz_{n-1-a}w_{n-1-b}$ is excluded because its 3-projections are not antichains.
-For R096, the tensor above satisfies the hypothesis, so allowing a second split ($\{1,3\}|\{2,4\}$) can drop the rank from $n$ to $1$; exact computations over $\mathbb F_2$ suggest the two-split analogue holds under a double lexicographic antichain hypothesis (open).
+\section{Open problems}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Question 6.1 of arXiv:2607.21015: is $\mathrm{str}(f_T)=\prk(T)$ for multilinear forms? For $d=4$ we can show strength $\le2$ implies $\prk\le2$ only conditionally on a lemma about pencils of quadrics; quartic strength hardness would follow from the case of copy tensors.
+\item Is geometric rank equal to the slice covering number for every antichain-supported 3-tensor? (True for the graph tensors, Theorem~\ref{R103}; 41 numerical instances.)
+\item Partition rank of 4-tensors with pair-injective antichain support, and the two-split covering formula.
+\item Complexity of subrank: for the graph tensors $\nu(G)\le Q(T_G)\le\mathrm{VC}(G)$, and $Q=\nu$ in all computed cases.
+\end{itemize}
 
-
-\section{Strength of cubic forms}
-\begin{theorem}[R098]
-Let $f$ be a trilinear form in variable groups $X,Y,Z$, viewed as a cubic polynomial, over a field $F$ with algebraic closure $K$. Then $\sr_K(f)\le \mathrm{str}_F(f)\le\sr_F(f)$, where $\mathrm{str}$ is the strength (Schmidt rank). If the support of $f$ is an antichain, all three equal the slice covering number.
-\end{theorem}
-\begin{proof}
-If $f=\sum_{i\le r}L_iQ_i$ then $f$ vanishes on $W=\{L_i=0\}$, of codimension $\le r$, and on all its translates under the torus acting by scalars on $X,Y,Z$ (as $f$ is multihomogeneous). The subspaces on which $f$ vanishes form a closed subset of the Grassmannian, so it contains the limit $W_0=\lim_{t\to0}(t^a,t^b,t^c)W$ (distinct weights), which is graded: $W_0=A\oplus B\oplus C$ with the same codimension. As $f(a+b+c)=f(a,b,c)$, the trilinear form vanishes on $A\times B\times C$, giving a slice decomposition with $\operatorname{codim}A+\operatorname{codim}B+\operatorname{codim}C\le r$ terms over $K$. The upper bound is trivial, and Sawin--Tao gives the antichain statement. (Equality of Schmidt rank and slice rank for trilinear forms is stated in Adiprasito--Kazhdan--Ziegler, arXiv:2102.03659, Remark 1.2; we include the short degeneration proof of the inequality we need.)
-\end{proof}
-
-\begin{theorem}[R099]
-For every $d\ge3$ and every set-multilinear $d$-form $f$ over $F$, the slice strength satisfies $S_{d-1,1}(f)\ge\sr_{\bar F}(f)$. For antichain support, $S_{d-1,1}(f)=\sr(f)=\mathrm{sc}$; with the copy construction (an antichain $T_3$ gives an antichain copy support with the same covering number) and the gadget of R095, approximating $S_{d-1,1}$ of $\{0,1\}$ $d$-forms within $1+\varepsilon/(81B)$ is NP-hard over every field.
-\end{theorem}
-\begin{proof}
-As for R098 with the $d$-group torus: $f$ vanishes on the graded limit $A_1\oplus\cdots\oplus A_d$ of $\{L_i=0\}$, whose total codimension is at most the number of products.
-\end{proof}
-\begin{corollary}
-Over every field, approximating the strength of cubic forms within $1+\varepsilon/(81B)$ is NP-hard (apply R098 to the antichain gadget of R095).
-\end{corollary}
-
+\appendix
 \section{Computational checks}
 Exact partition rank over $\mathbb F_2$ by SAT (all bipartitions, all multisets of term types; archive scripts \texttt{experiments/s22/r537\_copy.py}, \texttt{r538\_check.py}): $d=4$: 320 random $T$ with $n\le4$, 30 adversarial $T$ supported on the $z$-indices of a random linear form, 5 dense $n=4$; $d=5$: 115 random $T$ with $n\le3$. In all 470 cases $\prk(C_k(T))=\sr(T)$.
 
-\section{Context}
-In the archive, rounds 535--536 show that the antichain (slice-cover) lower bound fails for partition rank as soon as $(2,2)$-terms are allowed (failed approaches F035, F036), which is why a direct vertex-cover reduction does not transfer. The copy construction sidesteps this by a contraction argument instead of a support-based lower bound.
+Further checks: labelled gadgets and gap bounds (\texttt{r541\_gap.py}, \texttt{r542\_*.py}); graph instances for R100--R101 (\texttt{r555\_graph.py}, \texttt{r557\_dcol.py}); point counts for geometric rank (\texttt{r565\_gr.py}, \texttt{r566\_gr.py}); exact counts and the trace construction for analytic rank (\texttt{r568\_count.py}, \texttt{r569\_ext.py}).
 
 \section*{References}
-\begin{itemize}\setlength\itemsep{0pt}
+\begin{itemize}\setlength\itemsep{0pt}\item S.~Kopparty, G.~Moshkovitz, J.~Zuiddam, Geometric rank of tensors and subrank of matrix multiplication, Discrete Analysis 2023.\item A.~Cohen, G.~Moshkovitz, Structure vs.\ randomness for bilinear maps, arXiv:2102.04657.
 \item K.~Adiprasito, D.~Kazhdan, T.~Ziegler, On the Schmidt and analytic ranks for trilinear forms, arXiv:2102.03659.
 \item P.~Awasthi, M.~Charikar, R.~Krishnaswamy, A.~K.~Sinop, The hardness of approximation of Euclidean $k$-means, arXiv:1502.03316 (Corollary 15).
 \item M.~Bl\"aser, C.~Ikenmeyer, V.~Lysikov, A.~Pandey, F.-O.~Schreyer, On the orbit closure containment problem and slice rank of tensors, SODA 2021.
