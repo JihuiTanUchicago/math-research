@@ -1279,3 +1279,8 @@ Data (experiments/s22/r667_good.py, r667_good*.txt; R136 gadgets with 3 variable
 - every cycle cell, every cell next to an attachment and every attachment cell is good (261 + 522 + 261 checks);
 - clause cells are bad in 68 of 87 cases; for a bad clause the best pair gives nu_ind(Z_pair) = nu_ind(Z) exactly (17 of 17 recorded values), never more.
 So on a full gadget the substitution step loses only when every diagonal index is covered solely by clause cells, and then it loses at most 1. Two gaps remain before this gives Q <= nu_ind on the gadgets: (1) the sub-supports reached after one step are no longer gadgets, so goodness must be shown for the whole family of value-deleted sub-gadgets (not checked); (2) the case 'all indices covered only by clause cells' must be excluded or charged; note it cannot be excluded for small r (r = 1 via a single clause cell), so any such lemma must use r > nu_ind. Recorded as C667.
+
+
+## Round 668: the substitution invariant mu (F062)
+
+Computed exactly by memoised recursion over subsets of cells (r668_mu.py): W: mu = nu_ind = 1; C5: mu = nu_ind = 2; claw: mu = 3, nu_ind = 2; one-clause R136 gadget (13 cells): mu = 7, nu_ind = 6. Since value deletions can isolate a claw around any centre and muhat maximises over value deletions, substitution alone loses at least one unit per isolatable claw; this closes C667. The only known argument that handles a claw is one-shot (format / slice space in F^r, round 662). Next: a hybrid step that applies the slice-space argument to the claw around the covering leaf while substitution handles the rest, i.e. L* itself.

@@ -1,0 +1,4 @@
+one-clause gadget: cells 13 nu_ind 6 mu 7
+claw: nu_ind 2 mu 3
+W nu_ind 1 mu 1
+C5 nu_ind 2 mu 2

@@ -349,6 +349,8 @@ C665 update (round 666): the observed non-tight failures all have two cells shar
 
 On the R136 gadgets, substitution with a free choice of covering cell fails only at clause cells (r667_good.py: all cycle and attachment cells are good on 27 gadgets; bad clauses lose exactly 0). Question: if a gadget (or a value-deleted sub-gadget) Z satisfies Z >= <r> with r > nu_ind(Z), is some diagonal index covered by a non-clause cell in every patterned decomposition? Together with goodness of non-clause cells on sub-gadgets this would give Q = nu_ind on the gadgets directly, hence NP-hardness of order-3 subrank, bypassing L*.
 
+C667 update (round 668): CLOSED negatively as a pure substitution route (F062: the certified invariant mu is 7 > nu_ind = 6 on the one-clause gadget and 3 > 2 on a claw; isolatable claws make the excess unavoidable). Any proof must combine substitution with a claw-specific one-shot argument (L*, C665).
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?

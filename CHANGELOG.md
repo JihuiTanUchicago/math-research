@@ -1670,3 +1670,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 667 (2026-12-02)
 - Substitution with free choice of the covering cell on R136 gadgets: all non-clause cells are good (nu_ind drops by 1 for some kill pair), clause cells are bad in 68/87 cases and then lose exactly 0. New route C667 (clause-covering lemma), bypassing L*.
+
+## Round 668 (2026-12-02)
+- F062: exact certified substitution invariant mu (r668_mu.py) exceeds nu_ind on a claw (3 vs 2) and on the one-clause R136 gadget (7 vs 6); isolatable claws make this structural, so C667 is closed as a pure substitution route. L* (C665) remains the single missing step.

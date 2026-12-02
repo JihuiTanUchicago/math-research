@@ -16,3 +16,13 @@ clause 101 nu 48 min nu(Z_pair) 47
 clause 102 nu 48 min nu(Z_pair) 48
 clause 103 nu 48 min nu(Z_pair) 47
 1 {'instances': 2, 'sat': 2, ('attachment', 'good'): 48, ('clause', 'bad'): 9, ('clause', 'good'): 7, ('cycle', 'good'): 48, ('next_to_attachment', 'good'): 96}
+clause 96 nu 48 min nu(Z_pair) 47
+clause 97 nu 48 min nu(Z_pair) 47
+clause 98 nu 48 min nu(Z_pair) 47
+clause 99 nu 48 min nu(Z_pair) 47
+clause 100 nu 48 min nu(Z_pair) 47
+clause 101 nu 48 min nu(Z_pair) 47
+clause 102 nu 48 min nu(Z_pair) 48
+clause 103 nu 48 min nu(Z_pair) 48
+2 {'instances': 3, 'sat': 3, ('attachment', 'good'): 72, ('clause', 'bad'): 11, ('clause', 'good'): 13, ('cycle', 'good'): 72, ('next_to_attachment', 'good'): 144}
+{'instances': 3, 'sat': 3, ('attachment', 'good'): 72, ('clause', 'bad'): 11, ('clause', 'good'): 13, ('cycle', 'good'): 72, ('next_to_attachment', 'good'): 144}
