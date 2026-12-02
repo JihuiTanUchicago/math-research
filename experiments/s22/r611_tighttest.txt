@@ -1,0 +1,7 @@
+W: tight = True
+W random basis: tight = True
+unit <3>: tight = True
+unit <3> random basis: tight = True
+<2,2,2>: tight = True
+tight support generic coeffs: tight = True
+generic 3x3x3: tight = False

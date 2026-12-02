@@ -1485,3 +1485,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 610 (2026-12-02)
 - Step-back assessment (NEXT_TARGETS); R122: support tightness in polynomial time; C610 (tensor-level tightness) added.
+
+## Round 611 (2026-12-02)
+- R123: tightness of a tensor decidable in randomized polynomial time (annihilator Lie algebra + discriminants); checks on 7 tensors.

@@ -536,3 +536,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R120 <- R114, R117, R119, Aharoni's theorem (Ryser for k = 3).
 - R121 <- R119, R110, R111, R112 method.
 - R122 <- linear algebra; supports R110/R111 (tightness checks).
+- R123 <- CGLV/Strassen characterization of tightness, Schwartz-Zippel.
