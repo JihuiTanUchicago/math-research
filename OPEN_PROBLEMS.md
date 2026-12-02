@@ -317,3 +317,4 @@ C642 update (round 643): nu_ind on degree-2 tight supports = |V| - (degree-3-tot
 C642 update (round 644): the complexity side is PROVED (R136: nu_ind NP-hard on degree-2 tight supports). Order-3 subrank hardness now reduces exactly to C642 (Q = nu_ind on degree-2 tight supports), which holds on 1090/1090 random F2 cases.
 C642 update (round 645): proved for bipartite cell graphs without degree-3 cells (R137). C642 implies C584 (Q(W^{(+)k}) = k), since the triangle cell graph is W; F2 data: Q = alpha for C5, C7, C3+C3, C3+C3+C3, C5+C3.
 C584 update (round 645): now also needed for C642 (order-3 subrank hardness).
+C584 update (round 646): Q(W (+) W) = 2 also over F3 (one-hot SAT); Q(C5-tensor) = 2 over F2 and F3. Proof for all fields open; slice-type bounds give only k + 1 for odd cycles.

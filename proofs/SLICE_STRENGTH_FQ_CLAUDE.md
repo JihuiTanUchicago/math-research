@@ -1082,3 +1082,10 @@ More generally Q = nu_ind whenever nu_ind equals the slice covering number of th
 Odd cycles are the first open case. A triangle cell graph is the W tensor (cells (0,0,1), (0,1,0), (1,0,0) are tight and pairwise share one coordinate), so C642 implies Q(W^{(+)k}) = k, an open question recorded as C584 (upper bound 1.89k from quantum functionals). F2 SAT (experiments/s22/r645_cyc.py): Q = alpha for cell graphs C5, C7, C3+C3, C3+C3+C3, C5+C3 (alpha = 2, 3, 2, 3, 3; Q >= alpha + 1 false in each).
 
 So the remaining difficulty of order-3 subrank hardness (via R136) contains the additivity of subrank on direct sums of W-type pieces; slice-rank-type bounds (sr, GR, functionals) cannot certify it (sr(C_{2k+1}) = k + 1 > alpha = k).
+
+
+## Round 646: odd cycles and W (+) W, data over F3
+
+One-hot SAT over F3 (experiments/s22/r646_w.py, r608_sat3.Qge_sat): Q(W (+) W) >= 3 is FALSE over F3 (r646_ww.txt), so Q(W (+) W) = 2 over F2 and F3; Q(C5-tensor) >= 3 is FALSE over F3 (r646_c5.txt), so Q = alpha(C5) = 2 over F2 and F3. Q(W (+) W (+) W) >= 4 over F3 did not finish (540 s).
+
+Why the standard tools stop at sr: for the odd-cycle tensor T_{C_{2k+1}} every decomposition T = S + R with the lemma Q(S + R) <= Q(S) + sr(R), and every Det-type bound with a free coordinate (only the 2k - 1 inner cells have their private value in a common part), gives k + 1 = sr(T). The single extra unit comes from the one colour-3 edge needed to close an odd cycle; any proof of Q = k must use a non-slice argument as for W (format/slice-space argument), which so far works only when the format equals the target (F052, R135). No theorem registered.

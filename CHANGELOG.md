@@ -1600,3 +1600,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 645 (2026-12-02)
 - R137: C642 for bipartite degree-<=2 cell graphs; C642 implies Q(W^{(+)k}) = k (C584); odd-cycle SAT data; experiments/s22/r645_cyc.py.
+
+## Round 646 (2026-12-02)
+- F3 data: Q(W+W) = 2, Q(C5) = 2; analysis of why slice-type bounds stop at sr for odd cycles; experiments/s22/r646_w.py.
