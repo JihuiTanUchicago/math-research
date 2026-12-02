@@ -1742,3 +1742,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 688 (2026-12-02)
 - R148 strengthened: Lemma F holds whenever a clean full restriction exists (two-cell groups rank 2 or containing a vanishing cell); clean full restrictions exist in 173185/173185 random full tight F2 supports, while rank-2-only restrictions are missing in a third of them. Lemma F <=> existence of clean full restrictions.
+
+## Round 689 (2026-12-02)
+- Zero-column moves never repair cancellation groups (0/10288, r689_moves.py); minimum-weight full restrictions are monomial in 176157/176157 cases. New proof strategy for Lemma F: torus degeneration using the constant-sum labelling; the limit is a full restriction with smaller support iff the exponent E(L) = sum_p (K - L_p) - sum_i (m_i + n_i) vanishes (det D'(t) = t^E det D); Lemma F reduces to a polyhedral feasibility question.

@@ -1,0 +1,1 @@
+STATS {('min weight clean', True): 87538, ('min weight == 2d', True): 87538}

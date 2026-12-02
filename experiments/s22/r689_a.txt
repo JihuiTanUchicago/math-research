@@ -1,0 +1,1 @@
+STATS {'clean at start': 107876, ('cancellation at start', 'reached clean by zero-column moves', False): 5157}
