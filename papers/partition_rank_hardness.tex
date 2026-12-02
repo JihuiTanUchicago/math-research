@@ -231,6 +231,15 @@ On the graph tensors the asymptotic subrank, slice rank and geometric rank equal
 $T=x_0y_1z_a+x_1y_1z_2+x_2y_0z_2+x_2y_2z_b$ (a path with four edges) has $Q=\mathrm{GR}=\sr=2$, while $Q=\mathrm{GR}=\sr$ equals $6$ on $T^{\otimes2}$ and $14$ on $T^{\otimes3}$ (induced matchings and slice covers found by computer; powers of tight supports are antichains), and $\tilde Q(T)=2^{3/2}$. Thus geometric rank can grow strictly faster than multiplicatively along powers of a single tensor; KMZ (Remarks 6.3, 6.5) show failure of submultiplicativity for products of different tensors and a strict drop for the W tensor.
 \end{remark}
 
+
+\begin{theorem}[R112]
+For every fixed $n\ge1$, computing $\sr(T^{\otimes n})$ or $\mathrm{GR}(T^{\otimes n})$ exactly for tight $\{0,1\}$ 3-tensors $T$ is NP-hard.
+\end{theorem}
+\begin{proof}
+Let $A=T_G$ and $T=A\oplus\langle m\rangle$ (tight). Up to permuting factors, $T^{\otimes n}$ is the direct sum over $j$ of $\binom nj m^{n-j}$ copies of $A^{\otimes j}$. Slice rank is additive over direct sums (arXiv:2105.08394), and so is geometric rank (the zero set of a direct sum is a product). Hence $R(T^{\otimes n})=\sum_j\binom nj m^{n-j}R(A^{\otimes j})$ for $R\in\{\sr,\mathrm{GR}\}$. Each term is at most $2^nN^n$ with $N$ the largest dimension of $A$; for $m=2^nN^n+1$ the base-$m$ digit of $m^{n-1}$ is $n\,\mathrm{VC}(G)$.
+\end{proof}
+The padding destroys approximation gaps; whether $\sr(T^{\otimes2})$ is hard to approximate is open. Two related facts: $\sr(A\otimes B)\ge\sr(A)\,Q(B)$ and $\mathrm{GR}(A\otimes B)\ge\mathrm{GR}(A)\,Q(B)$ (restrict $B$ to a unit tensor), and for the cycle $C_{3k}$ one has $H(\Phi)=\log_2k+h(1/3)$ (average an optimal distribution over the rotations; one of the three class weights is at most $1/3$).
+
 \section{Open problems}
 \begin{itemize}\setlength\itemsep{0pt}
 \item Question 6.1 of arXiv:2607.21015: is $\mathrm{str}(f_T)=\prk(T)$ for multilinear forms? For $d=4$ we can show strength $\le2$ implies $\prk\le2$ only conditionally on a lemma about pencils of quadrics; quartic strength hardness would follow from the case of copy tensors.

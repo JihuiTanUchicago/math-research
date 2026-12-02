@@ -578,3 +578,10 @@ Check (r582_pad.txt): A = path tensor, m = 3, 7: sc((A (+) <m>)^2) = 27, 83 = m^
 Remark: the padding destroys approximation gaps (m^n dominates), so constant-factor hardness for fixed n >= 2 remains open (C582).
 
 Cycle formula (proved). h*(C_{3k}) = log2 k + h(1/3). Rotation by three positions preserves each part, so averaging an optimal P over the rotation group keeps min_i H(P_i) (concavity, invariance). The averaged P gives weight a, b, c to the edges of the three classes, k(a+b+c) = 1; part 0 has k vertices of mass a+c and k private indices of mass b, so H(P_0) = log2 k + h(kb), similarly h(kc), h(ka). With alpha+beta+gamma = 1 one of them is <= 1/3, so the minimum is <= log2 k + h(1/3), attained at the uniform distribution.
+
+## Round 583: product lower bound; gap transfer for squares fails with current bounds (F039)
+
+Lemma. For 3-tensors A, B: SR(A (x) B) >= SR(A) Q(B) and GR(A (x) B) >= GR(A) Q(B). Proof: B restricts to <Q(B)>, so A (x) B restricts to A (x) <q> = q copies of A in direct sum; SR and GR are monotone under restriction and additive over direct sums. (Elementary; recorded as a tool, not registered.)
+For graph tensors Q(T_H) >= nu(H) (a matching with its private indices is an induced sub-support), so SR(T_G (x) T_H) >= max(VC(G) nu(H), VC(H) nu(G)).
+Data (r583_prod.txt, 36 pairs of small graphs): no violation; equality cases are frequent when one factor is a short path; maximum observed SR(T_G (x) T_H) / (VC(G) VC(H)) = 1.44 (P6 x P6: 13 / 9), minimum 0.75 (C3 x C3: 3 / 4).
+Gap transfer attempt for C582 (F039): with T = T_G (+) <m>, SR(T^2) = m^2 + 2m VC + SR(T_G^2) and SR(T_G^2) lies in [VC nu, VC |E|]; on cubic graphs |E| / nu is a constant > 1, so the uncertainty in SR(T_G^2) is a constant factor of VC^2 scale and swamps the 100/99 gap for every choice of m. Needs a two-sided estimate of SR(T_G^2) within 1 + o(1) of a VC-determined quantity, which the data (r582) contradicts.

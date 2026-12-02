@@ -116,3 +116,7 @@ object; our hardness (R007/R083) and FPT (R008) results do not provide such an a
 ## F037 (round 573): subrank hardness via 'unit tensor plus edge cells' (T_H = sum_v e_v^{(x)3} + cells for edges of H, aiming at Q = alpha(H)) fails: exact F_2 SAT gives Q = n for P3, C4, C5 (symmetric edge cells) and for all tested graphs with oriented (triangular) edge cells. Only cliques gave Q = alpha = 1. See proofs/SLICE_STRENGTH_FQ_CLAUDE.md round 573.
 
 ## F038 (round 576): C565 (geometric rank = slice cover on every antichain-supported 3-tensor) is false: the Levi-Civita tensor has antichain support, sr = sc = 3, but GR = 2 (x cross y = 0 iff x, y parallel). Coefficient-dependent; refined to C576 (generic coefficients). See proofs/SLICE_STRENGTH_FQ_CLAUDE.md round 576.
+
+## F039: gap-preserving hardness for squares via padding (round 583)
+
+T = T_G (+) <m> gives SR(T^2) = m^2 + 2m VC + SR(T_G^2) (R112), but SR(T_G^2) is only known to lie in [VC nu, VC |E|] and is not a function of VC (r582_sq.txt), so the 100/99 vertex-cover gap is not preserved for any m. C582 stays open.

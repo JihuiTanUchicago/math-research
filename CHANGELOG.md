@@ -1399,3 +1399,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 582 (2026-12-02)
 - R112: exact hardness of SR and GR of fixed tensor powers (padding + digit extraction), limits easy (R111); cycle formula h*(C_3k) proved; C582 (approximation for fixed powers) added. Experiments r582_*.
+
+## Round 583 (2026-12-02)
+- Product lower bound SR(A(x)B) >= SR(A) Q(B) (and for GR); 36-pair check; F039 (padding cannot preserve approximation gaps for squares). Paper: R112 and the cycle formula added to 'Asymptotic versions'.
