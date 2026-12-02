@@ -1509,3 +1509,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 618 (2026-12-02)
 - F049: order-3 3DM encoding gives bipartite projection matching (14/14).
+
+## Round 619 (2026-12-02)
+- Self-check of R114-R125 (proofs/SELFCHECK_CLAUDE_2026-12-02.md): no mathematical error; R123 wording corrected (tightness over C for rational input); R119 F3 check.
