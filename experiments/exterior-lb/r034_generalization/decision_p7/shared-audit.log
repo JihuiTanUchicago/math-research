@@ -1,0 +1,7 @@
+independent image ranks [294, 588, 882, 1176, 1330]
+shared-four.json support 529 killed lists [0, 1, 2, 3] linear parities 294
+shared-portfolio.json support 19 killed lists [0] linear parities 224
+shared-portfolio.json support 50 killed lists [1] linear parities 252
+shared-portfolio.json support 10 killed lists [2] linear parities 210
+shared-portfolio.json support 8 killed lists [3] linear parities 168
+shared-portfolio.json support 12 killed lists [4] linear parities 182

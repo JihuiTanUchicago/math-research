@@ -283,3 +283,7 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 ### R034 rank-14 relaxation certificate
 
 303 multiplied assignments cover every one of the 37,910,278 two-coordinate augmentations of the 133-equation seed on the all-threes leaf. A tested three-coordinate augmentation also has an explicit relaxation witness. Five unrestricted attempts returned UNKNOWN. All 54 leaves remain pending. The restart seed has 196 coordinates. [English proof and replay](experiments/exterior-lb/r034_generalization/decision_p7/CORE_PAIR_COVER.md).
+
+### R034 shared cubic functionals
+
+One cubic functional excludes the pure spans of four archived assignments for every mixed lift. The combined image of five spans has full dimension 1330. Two unrestricted transfer attempts were UNKNOWN. Rank-14 and rank-10 coordinate restarts have 203 and 202 equations. All 54 leaves remain pending. [Proof, checks and replay](experiments/exterior-lb/r034_generalization/decision_p7/SHARED_CUBIC.md).

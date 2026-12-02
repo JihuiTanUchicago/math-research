@@ -1217,6 +1217,28 @@
       "seed_out": "core-next.json",
       "samples": "core-union-models.jsonl",
       "refinement_batch": 7
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "result": "unknown",
+      "seconds": 90,
+      "seed_in": "core-next.json",
+      "seed_out": "shared-next14.json",
+      "log": "shared-leaf14.log",
+      "cubic_seed": "shared-four.json",
+      "refinement_batch": 7
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "seconds": 90,
+      "seed_in": null,
+      "seed_out": "shared-next10.json",
+      "log": "shared-leaf10.log",
+      "cubic_seed": "shared-portfolio.json",
+      "refinement_batch": 1
     }
   ],
   "unsat_to_certify": [],

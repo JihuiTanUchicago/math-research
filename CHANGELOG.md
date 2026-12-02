@@ -1677,3 +1677,7 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 669 (2026-12-02)
 - Rigorous hybrid bound (substitution + slice covering + split rule + Q(claw) = 2, r669_hybrid.py): equals nu_ind on claw and W (+) W, but 5 vs 4 on claw (+) claw and 7 vs 6 on the one-clause gadget. New subproblem C669 (Q(claw (+) X) <= Q(X) + 2), proved when the claw centre covers a diagonal index (pivot lemma).
+
+### R034 shared cubic functionals
+
+One cubic functional excludes the pure spans of four archived assignments for every mixed lift. The combined image of five spans has full dimension 1330. Two unrestricted transfer attempts were UNKNOWN. Rank-14 and rank-10 coordinate restarts have 203 and 202 equations. All 54 leaves remain pending. [Proof, checks and replay](experiments/exterior-lb/r034_generalization/decision_p7/SHARED_CUBIC.md).

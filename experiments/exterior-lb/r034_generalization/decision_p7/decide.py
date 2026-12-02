@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=()):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -287,6 +287,10 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
         print("full incidence parity-word normalization",flush=True)
     print(f"p={p} lambda={lam} n={n} products={p} booleans={2*p*len(pairs)} "
           f"equations={len(quads)} timeout_ms={timeout_ms}", flush=True)
+    if cubic_seed:
+        from shared_cubic import emit
+        lines.extend(emit(cubic_seed,target,pair_index,names))
+        print(f"shared cubic functionals={len(cubic_seed)}",flush=True)
     start = monotonic()
     try:
         import os
@@ -434,6 +438,7 @@ if __name__ == "__main__":
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
     parser.add_argument("--dual-seed")
+    parser.add_argument("--cubic-seed",help="JSON list of pure cubic functionals")
     parser.add_argument("--samples",help="new JSONL file for compact relaxation assignments")
     parser.add_argument("--factor-shear",action="store_true",help="shorten the XORs in each exact dual")
     parser.add_argument("--exact-duals",action="store_true")
@@ -481,8 +486,13 @@ if __name__ == "__main__":
         dual_seed = json.loads(Path(args.dual_seed).read_text())
         if not args.refinement_batch:
             parser.error("--dual-seed requires coefficient refinement")
+    cubic_seed = ()
+    if args.cubic_seed:
+        import json
+        from pathlib import Path
+        cubic_seed = json.loads(Path(args.cubic_seed).read_text())
     from contextlib import nullcontext
     if args.samples and not args.refinement_batch:
         parser.error("--samples requires coefficient refinement")
     with (open(args.samples,"x") if args.samples else nullcontext()) as samples:
-        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples)
+        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed)
