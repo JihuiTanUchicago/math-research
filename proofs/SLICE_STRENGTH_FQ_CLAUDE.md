@@ -1245,3 +1245,19 @@ In Z_cl every non-centre has degree <= 2 and every centre has three non-centre n
 m_e = 2 for all e: a path u - a - b - w contributes 1 unless both ends are in S (then 0); with both ends outside S it points at one or both ends. So nu_ind(Gamma) = |E(K)| + P(K), P(K) = max_S |S| - #(tree components of K - S). For cubic K, |E(K - S)| = 3n/2 - 3|S|, so #trees >= 2|S| - n/2 and P(K) <= min(|S|, n/2 - |S|) <= n/4, with equality iff |S| = n/4 and every component of K - S is unicyclic (a perfect code gives this, K - S being 2-regular). Numerically P(K) = n/4 for every random cubic graph tried (120 graphs, n = 8, 12, 16), including those without a perfect code, and nu_ind(Gamma) = |E| + P(K) by ILP in all cases (r664_pc.py).
 m_e in {1, 3} for all e: a path with both ends outside S gains 1 extra exactly when it points at both ends; feasibility asks for an independent S and a subgraph of K - S of maximum degree <= 2 with |S| + |F| = n, i.e. a 2-factor of K - S. Polynomial.
 So the hardness of R136 sits on the centre-centre edges and is not reproduced by uniform subdivision. Mixed subdivision patterns are not excluded.
+
+
+## Round 665: a local lemma that covers the R136 gadgets (R145)
+
+Definitions as in round 663 (value degree <= 2, centre = cell without private value). Let Z* be the tight such supports in which every connected component of the cell graph contains a non-centre. Deleting cells keeps tightness and value degree, and turns every neighbour of a deleted cell into a non-centre, so Z* is closed under deletion. The R136 instances are in Z* (cycle cells away from attachments are non-centres).
+
+Lemma L* (C665). For Z in Z* and a centre z with at least one non-centre neighbour: Q(T_Z) <= max_{y in N(z)} Q(T_{Z_y}), with Z_y = Z - y if y is not a centre and Z_y = Z - {y, z} if y is a centre.
+
+Theorem (R145). Over a field F: Q = nu_ind on Z* (all nonzero coefficients) iff L* holds on Z*.
+Proof. Facts about nu_ind (I valid = independent in Gamma, no centre outside I has all its values covered by I; on value degree <= 2 this is exactly an induced matching).
+(a) nu_ind(Z_y) <= nu_ind(Z). If y is not a centre: a valid I for Z - y is independent in Z; a centre of Z sharing a value with y has that value covered only via y, which is not in I; other centres keep their neighbourhoods. If y is a centre adjacent to z: the same for centres adjacent to y or z, and z, y themselves are outside I and share a value, so neither is surrounded.
+(b) nu_ind(Z) <= max_y nu_ind(Z_y). Let I be optimal. If z in I, its neighbours are outside I; take a non-centre neighbour y0, and I is valid for Z - y0. If z is not in I, some value of z is uncovered; z has no private value, so the neighbour y sharing it is outside I; I is valid for Z - y (y non-centre) or for Z - {y, z} (y centre).
+(i) => (ii): Q(Z) = nu_ind(Z) <= nu_ind(Z_y) <= Q(Z_y) for the y from (b) (Q >= nu_ind always).
+(ii) => (i): induction on |Z|. With no centre, R143 gives Q = alpha(Gamma) = nu_ind. Otherwise a component with a centre also has a non-centre, and on a path from a centre to a non-centre the last centre has a non-centre neighbour; L* and induction give Q(Z) <= Q(Z_y) = nu_ind(Z_y) <= nu_ind(Z) by (a), and Q >= nu_ind.
+Consequence: with R136, L* over F implies that the subrank of {0,1} 3-tensors over F is NP-hard. R144 is the special case of non-adjacent centres; F060 (hard instances with non-adjacent centres) is no longer needed.
+Checks (experiments/s22/r665_lstar.py): over F2, random tight value-degree-2 supports with a centre having both a centre and a non-centre neighbour: 24 supports, 61 centres, Q = nu_ind in all, L* in all 61. On random non-tight supports L* failed 4 times, each where Q = nu_ind + 1, as the equivalence predicts. So a proof of L* must use tightness.

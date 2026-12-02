@@ -41,7 +41,7 @@ $Q=\mathrm{GR}$, $Q=\tilde Q$ (R126, R127, order 4) & NP-hard & & \\
 $\sr=$ asympt.\ $\sr$, $\mathrm{GR}=$ asympt.\ $\mathrm{GR}$ (R129, order 3) & coNP-hard & & \\
 $\sr,\prk,\mathrm{GR},\mathrm{AR}\ge(1-\varepsilon)n$ (R130--R132) & coNP-hard & & \\
 order-3 subrank, $Q\ge2$ on tight supports (R135) & in P & & \\
-order-3 subrank on degree-2 tight supports (R136) & NP-hard if C642 & & \\\hline
+order-3 subrank on degree-2 tight supports (R136) & NP-hard if C642 (equivalently L$^*$, R145) & & \\\hline
 \end{tabular}
 \end{center}
 Related work used: the Sawin--Tao covering lemma (slice rank of an antichain-supported tensor equals its slice covering number; see Karam, arXiv:2311.03344, Prop.~1.3), KMZ's basic properties of geometric rank, the equality of Schmidt rank and slice rank for trilinear forms stated by Adiprasito--Kazhdan--Ziegler (arXiv:2102.03659, Remark~1.2), and hardness of vertex cover (Chleb\'{\i}k--Chleb\'{\i}kov\'a; Dinur--Safra; arXiv:1612.00156 for $k$-partite graphs). Theorem numbers R094--R143 refer to the research archive.
@@ -408,6 +408,18 @@ Let $S=u\otimes u'\otimes w+u\otimes v'\otimes w'+v\otimes u'\otimes w'$ with $u
 Send the basis of each factor of $W$ to $(u,v)$, $(u',v')$, $(w',w)$ and keep $A$ fixed; a direct sum has no cross terms, so the image is $S+A=\langle5\rangle$. The upper bound is $Q(A)+\sr(W)$. $Q(A)=3$ over $\mathbb F_2$ is an exhaustive SAT computation.
 \end{proof}
 In characteristic $0$ the same $A$ has geometric rank at least $4$ (analytic rank $4.13$ over $\mathbb F_{17}$), so the example is specific to characteristic $2$ as far as known (C650).
+
+
+\begin{proposition}[R145: a local lemma suffices]\label{prop:r145}
+Call a cell a centre if it has no private coordinate value. Let $\mathcal Z$ be the tight supports of degree $2$ in which every connected component of the cell graph contains a non-centre; it is closed under deleting cells and contains the instances of Theorem~\ref{thm:r136}. Over a field $F$ the following are equivalent:
+(i) $Q=\nu_{\mathrm{ind}}$ on $\mathcal Z$ for all nonzero coefficients;
+(ii) (local lemma L$^*$) for every $Z\in\mathcal Z$ and every centre $z$ with a non-centre neighbour, $Q(T_Z)\le\max_{y\in N(z)}Q(T_{Z_y})$, where $Z_y=Z-y$ if $y$ is not a centre and $Z_y=Z-\{y,z\}$ if $y$ is a centre.
+In particular (ii) implies that computing the subrank of $\{0,1\}$ 3-tensors over $F$ is NP-hard.
+\end{proposition}
+\begin{proof}
+On degree-2 supports an induced matching is an independent set of $\Gamma$ that covers all values of no centre outside it. If $y\notin I$ is not a centre, or $y,z\notin I$ are adjacent, then a valid $I$ for $Z_y$ is valid for $Z$: a centre that shares a value with a deleted cell has that value uncovered, and $z$, $y$ protect each other. So $\nu_{\mathrm{ind}}(Z_y)\le\nu_{\mathrm{ind}}(Z)$. Conversely an optimal $I$ for $Z$ is valid for some $Z_y$: if $z\in I$ take a non-centre neighbour, and if $z\notin I$ take a neighbour $y\notin I$ sharing an uncovered value of $z$. Hence (i) and $Q\ge\nu_{\mathrm{ind}}$ give (ii). For (ii)$\Rightarrow$(i) induct on $|Z|$: without centres Theorem~R143 gives $Q=\alpha(\Gamma)=\nu_{\mathrm{ind}}$; otherwise a centre adjacent to a non-centre exists in every component containing a centre, deletions keep $\mathcal Z$, and $Q(Z)\le Q(Z_y)=\nu_{\mathrm{ind}}(Z_y)\le\nu_{\mathrm{ind}}(Z)\le Q(Z)$.
+\end{proof}
+Lemma L$^*$ held in all $61$ cases tested over $\mathbb F_2$ on random tight degree-2 supports with adjacent centres, and fails only on non-tight supports where $Q>\nu_{\mathrm{ind}}$. It is the remaining step to NP-hardness of order-3 subrank.
 
 \begin{remark}[R141: constant thresholds]
 For fixed $q$ and $r$, deciding $Q(T)\ge r$ over $\mathbb F_q$ takes time $n^{O(qr^3)}$: the indicator of $(A,B,C)\cdot T=\langle r\rangle$ is a polynomial of degree $3(q-1)r^3$ in the entries of $A,B,C$, and a polynomial is zero as a function on $\mathbb F_q^m$ iff its reduction modulo $x^q-x$ is zero. Over algebraically closed fields of characteristic $\ne2$, $Q(T)\ge2$ iff the Cayley hyperdeterminant of the restricted $2\times2\times2$ tensor is not identically zero, which is decidable in polynomial time. Hence all hardness results for subrank need thresholds growing with the format; whether $Q(T)\ge r$ is fixed-parameter tractable in $r$ is open.

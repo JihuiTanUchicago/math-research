@@ -1661,3 +1661,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 ### R034 rank-14 relaxation certificate
 
 303 multiplied assignments cover every one of the 37,910,278 two-coordinate augmentations of the 133-equation seed on the all-threes leaf. A tested three-coordinate augmentation also has an explicit relaxation witness. Five unrestricted attempts returned UNKNOWN. All 54 leaves remain pending. The restart seed has 196 coordinates. [English proof and replay](experiments/exterior-lb/r034_generalization/decision_p7/CORE_PAIR_COVER.md).
+
+## Round 665 (2026-12-02)
+- R145: C642 on tight degree-2 supports whose cell-graph components each contain a non-centre (includes all R136 instances) is equivalent to the local lemma L* (delete a non-centre neighbour, or a centre neighbour together with z). This removes the need for an NP-hard family with non-adjacent centres (F060): order-3 subrank hardness now reduces to L* alone (C665). F2: 61/61 tight cases. Paper: Proposition R145 in Section 11 (PDF 17 pages).
