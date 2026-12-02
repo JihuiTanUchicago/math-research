@@ -176,3 +176,4 @@ False over every field: T = e000 + e111 + e222 + e102 has tight support with nu 
 ## F053: certifying order-3 subrank by standard upper bounds (round 629)
 
 On 231 random tight 0/1 supports Q (= nu_ind except once) < sr in 54 cases; in 25 of them nu_ind < nu = tau, and sr and the support and quantum functionals (all >= Q~ >= nu on tight supports with a matching) are >= nu, so none certifies Q (GR not computed). Absorption of extra cells is non-local: e000+e111+e001 has Q = 2 but e000+e111+e001+e110 = (e0e0+e1e1) x (e0+e1) has Q = 1. experiments/s22/r629_gap.py.
+F053 update (round 630): geometric rank also fails: exact F_p point counts (p = 7, 11, 13) on the 25 cases give analytic-rank values above nu_ind and extrapolating to GR = tau = sr on every case (experiments/s22/r630_gr.py, r630_gr.txt).

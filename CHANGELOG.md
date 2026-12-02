@@ -1545,3 +1545,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 629 (2026-12-02)
 - F053: standard upper bounds cannot certify order-3 subrank on 25 of 231 tight supports; non-local absorption examples; experiments/s22/r629_gap.py.
+
+## Round 630 (2026-12-02)
+- F053 extended: GR (via exact F_p point counts) equals sr, not nu_ind, on the 25 order-3 test supports; experiments/s22/r630_gr.py.

@@ -929,3 +929,10 @@ Two exact small facts showing that the right invariant is not local:
 So the extra cells can be absorbed only along an acyclic pattern, and cells meeting three diagonal cells in different coordinates (F052) are never absorbed in the tested cases.
 
 Conclusion: order-3 subrank hardness via a combinatorial formula needs a new upper-bound technique certifying Q < sr; the standard upper bounds sr and the support and quantum functionals are at least nu on these supports and fail; GR was not computed here (it equals sr on the R107 class). Recorded as F053. Not registered.
+
+
+## Round 630: geometric and analytic rank on the F053 supports
+
+For the 25 supports with nu_ind < nu = tau (experiments/s22/r630_gr.py, output r630_gr.txt), exact point counts |V(F_p)| = sum_x p^{n_b - rank_p M(x)} for p = 7, 11, 13 give the analytic-rank values N - log_p|V| (N = n_a + n_b). At p = 13 they lie in [2.28, 2.71] for the 18 cases with (nu_ind, tau) = (2, 3) and in [3.09, 3.55] for the 7 cases with (3, 4); they increase with p, and fitting value = GR - L/ln p on p = 11, 13 gives limits about 2.9 for tau = 3 and 3.9 for tau = 4. A top component of dimension N - 2 (resp. N - 3) with p^{dim} points would already force values <= 2 (resp. 3) at p = 13. So, numerically, GR = tau = sr on all 25 cases, and even the F_13 analytic rank exceeds nu_ind = Q on every case.
+
+Conclusion: geometric rank does not certify the order-3 subrank either; it agrees with slice rank on these tight supports (consistent with C576). F053 extended. The missing order-3 upper bound must be genuinely different from GR, slice rank, analytic rank and the spectral functionals.
