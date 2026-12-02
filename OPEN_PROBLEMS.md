@@ -361,6 +361,8 @@ C669 update (round 671): projection certificates are not enough (705 uncovered h
 
 C669 update (round 673): even if true, C669 does not suffice for the gadgets (F063: hybrid bound with the claw rule is still 7 > 6 on the one-clause gadget; minimal excess piece = C4 + pendant, where Q = nu_ind = 2 over F2 and F3). Local additivity Q(P (+) X) <= Q(P) + Q(X) would be needed for every small piece P with a centre.
 
+C642 update (round 675): verified over F2 on 12 genuine R136 gadgets (one and two clauses, up to 26 cells) via the format SAT reduction (Q >= min dimension iff simultaneous diagonalisation of the slices with invertible diagonal matrix).
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?

@@ -1329,3 +1329,12 @@ Planned proof structure: (A) a kill triple with intersecting supports (done, cos
 Literature (see LITERATURE.md, round 674): no NP-hardness result for subrank of 3-tensors found; subrank is known to be non-additive (Derksen-Makam-Zuiddam).
 Value-deletion rule (rigorous, trivial): for every coordinate value v, the cells containing v form one slice, so Q(Z) <= 1 + Q(Z - cells(v)) by Q(S + R) <= Q(S) + sr(R). The 'leaf rule' Q(Z) <= 1 + Q(Z - x - y) for a leaf x with neighbour y is the case v = shared value of x (85/85 F2 checks, r674_leaf.py, as it must). Adding it to the hybrid recursion does not help claws or the C4 + pendant (both stay at nu_ind + 1).
 Meta-observation. On an NP-hard family (such as the R136 gadgets) no polynomial-time computable upper bound on Q can equal nu_ind unless P = NP. This explains why slice covering, flattening ranks, support functionals and the asymptotic subrank (polynomial on tight supports) all fail, and why every working argument so far is either one-shot local (format, slice space) or exponential (substitution invariants). A proof of L* must be of this type: a local exchange argument applied inside an arbitrary restriction, not a computable certificate.
+
+
+## Round 675: C642 verified on actual R136 gadgets over F2 (format SAT)
+
+Format reduction: if the smallest dimension of T is r, then Q(T) >= r iff there are B, C with B T_p C^T diagonal for every slice T_p in the smallest factor and the r x r matrix of diagonals invertible (A must be invertible, so (I (x) B (x) C) T = (A^{-1} (x) I (x) I) <r>). This removes the A variables and an r x r block of the SAT search. Sanity checks (experiments/s22/r675_gadget.py, r675_gadget.txt): <3> yes; claw no (Q = 2); <3> + e_012 no; W no.
+Gadgets (r675_gadget.py, r675_many.py; output r675_gadget.txt and below): for R136 gadgets whose smallest dimension is nu_ind + 1, the check decides Q >= nu_ind + 1 over F2:
+- one-clause gadgets (formats 7x8x9 and 7x7x10, nu_ind = 6): Q >= 7 is false in all 10 instances (instant);
+- two-clause gadgets (format 13x15x20, nu_ind = 12): Q >= 13 false in both instances (up to 259 s).
+With Q >= nu_ind (lower bound) this gives Q_F2 = nu_ind exactly on these 12 gadgets (13 to 26 cells), the first verification of C642 on genuine R136 instances (round 644 only had Q >= 6 and a timeout). Gadgets with smallest dimension >= nu_ind + 2 are out of reach of this trick.

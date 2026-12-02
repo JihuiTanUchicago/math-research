@@ -1,0 +1,7 @@
+<3> -> Q >= min dim: True
+claw (Q=2) -> Q >= min dim: False
+triangular <3> + e012 (Q=3? format) -> Q >= min dim: False
+W (3 cells, 2x2x2, Q=1) -> Q >= min dim: False
+one-clause gadget: Q >= 7 over F2: False time 0.0s
+one-clause gadget (mixed signs): Q >= min dim: False [7, 8, 9]
+two-clause runs: see round 675 notes (2 instances, Q >= 13 False, 259.4 s)

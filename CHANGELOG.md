@@ -1695,3 +1695,6 @@ One cubic functional excludes the pure spans of four archived assignments for ev
 
 ## Round 674 (2026-12-02)
 - Literature check: no known NP-hardness of order-3 subrank; recorded in LITERATURE.md. Value-deletion (leaf) rule is the slice-rank bound and does not help. Meta-observation: no polynomial-time upper bound can match nu_ind on the gadgets unless P = NP. Paper open problems updated with the strategic map (PDF 17 pages).
+
+## Round 675 (2026-12-02)
+- Format SAT (smallest dimension = target): Q_F2 = nu_ind verified on 12 genuine R136 gadgets (10 one-clause, 2 two-clause; up to 26 cells, format 13x15x20), the first such verification of C642 on the hardness instances (r675_gadget.py, r675_many.py).
