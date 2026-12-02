@@ -557,6 +557,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R141 <- R119, R135 (context).
 - R142 <- substitution method; implies R140; with R137 gives C642 for triangle/path/even-cycle components.
 - R143 <- substitution method (R142); implies R137, R139, R142.
+- R148 <- R146 (PIM), round 680 structure (J_p unicyclic), Q(W) = 1; partial C676.
 - R147 <- R146; explains why R136 needs unbounded deficiency d - target.
 - R146 <- (self-contained); answers C682 negatively for hardness: the full-factor route (C676) gives only polynomial cases.
 - R145 <- R143 (base case), R144 (generalised); R136 + C665 (lemma L*) => order-3 subrank NP-hard.

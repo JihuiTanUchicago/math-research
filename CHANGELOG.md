@@ -1737,3 +1737,5 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 687 (2026-12-02)
 - Hitting (deficiency) vs packing of PIM obstructions: differ in about 1.9% of random tight supports (r687_pack.py), so C642 cannot be obtained from Lemma F plus disjoint obstructions; global counting (L*) is necessary.
+
+- R148: Lemma F holds whenever some full restriction has no rank-1 two-cell a-group (covering-index selection along the unicyclic index structure; double-edge components handled by the d = 2 case). Remaining: cancellation groups.
