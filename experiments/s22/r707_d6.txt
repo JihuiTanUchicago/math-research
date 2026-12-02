@@ -1,0 +1,1 @@
+d 6 STATS {('PIM', False, 'alive case', False): 35}

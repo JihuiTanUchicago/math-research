@@ -1804,3 +1804,7 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 706 (2026-12-02)
 - R154 (PENDING AUDIT): case-split certificate (two-cell group lemma: rank-2 groups live in a coordinate plane, rank-1 groups have both b- or both c-vectors along e_i) makes the Groebner test 100x faster; Lemma F holds for d <= 4 in characteristic 0 (all 312 d = 4 and 19 d = 3 obstructions), and for d = 3 in characteristics 2, 3, 5, 7, 11, 13; positive control passes.
+
+## Round 707 (2026-12-02)
+- R155 (PENDING AUDIT): field-free zero/nonzero propagation kills every case of all 19 d = 3 and 312 d = 4 obstructions; Lemma F holds for d <= 4 over every field.
+- C707 (new): a propagation-consistent case assignment exists iff a perfect induced matching exists; exact agreement on 22,359 random supports with d = 3..6; its hard direction implies Lemma F in general.

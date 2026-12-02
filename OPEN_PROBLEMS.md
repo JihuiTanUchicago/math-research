@@ -369,6 +369,7 @@ For a tight value-degree-2 support Z whose smallest dimension is d: does Q(T_Z) 
 
 C676 update (round 677): induction through a private-a cell reduces Lemma F to one exchange step (exclude that the neighbours y, w of x become surrounded); see notes round 677. Every private-a cell lies in a size-d induced matching in 279860/279860 F2 cases.
 
+C676 update (round 707): R155: Lemma F for d <= 4 over every field (field-free propagation kills every case); C707 (consistent case => PIM) would prove Lemma F in general.
 C676 update (round 706): R154: Lemma F for d <= 4 in characteristic 0 (case-split Groebner). Open: d >= 5; a uniform proof (the case lemma suggests an induction on cases).
 C676 update (round 705): R153: Lemma F over F2 for d <= 4 (312 d = 4 obstructions, none full over F2); d = 3 also in characteristics 2, 3 except one instance. Open: d = 4 in characteristic 0, d >= 5.
 C676 update (round 704): R152: Lemma F holds for d <= 3 over characteristic 0 and F2 (exact Groebner bases [1] for the 19 d = 3 obstructions). Open: d >= 4, and the finitely many exceptional characteristics for d = 3.
@@ -406,3 +407,7 @@ Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-paramet
 C584 SOLVED (round 660): Q(W^{(+)k}) = k over every field (R142, substitution argument on star decompositions of <r>).
 C642 update (round 660): holds for cell graphs whose components are triangles, paths, even cycles; open for balanced odd cycles of length >= 5 and degree-3 cells.
 C642 update (round 661): proved whenever no cell has degree 3 (R143, any colouring, any field, no tightness needed). Open exactly for supports with degree-3 cells (claws), which the R136 gadgets need; the substitution bound is not sharp on a single claw (F052).
+
+## C707: propagation-consistent case implies a perfect induced matching (round 707)
+
+Let Z be a tight all-pairs value-degree-2 linear support with d a-values. Call a case assignment (R154: for each a-group a support S_p, |S_p| in {1, 2}, with a system of distinct representatives, and for |S_p| = 1 a choice b or c) consistent if the zero/nonzero propagation of R155 reaches no contradiction. Conjecture: a consistent case assignment exists iff Z has a perfect induced matching. ('If' is clear: a perfect induced matching gives a monomial full restriction, whose case passes.) The 'only if' direction implies Lemma F (C676) for all d over every field, since a full restriction yields a consistent case. Data: exact agreement on all 19 d = 3 and 312 d = 4 obstructions and on random connected tight all-pairs supports: d = 3: 20426, d = 4: 1505, d = 5: 393, d = 6: 35 (experiments/s22/r707_d5.py, r707_prop2.py with backtracking search, r707_d5.txt, r707_d6.txt), no case without agreement.
