@@ -280,3 +280,7 @@ C597 PROVED by R119 (round 600): Q(T_H) = nu(H). Remaining: hardness of subrank 
 ## C604: border rank hardness via GR (round 604)
 
 Find a family with GR = VC (lower bound for border rank) and border rank <= VC + c (explicit degenerations). Would answer the open complexity of border rank.
+
+## C610: deciding whether a TENSOR is tight or oblique (round 610)
+
+Support-level tightness is polynomial (R122). Is it NP-hard to decide whether some basis makes a given tensor's support tight (or oblique)?

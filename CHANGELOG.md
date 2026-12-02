@@ -1482,3 +1482,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 609 (2026-12-02)
 - C572: decomposition form of restrictions, lemma Q(S+R) <= Q(S) + sr(R), Gallai-Edmonds reduction (needs additivity and the factor-critical case); open.
+
+## Round 610 (2026-12-02)
+- Step-back assessment (NEXT_TARGETS); R122: support tightness in polynomial time; C610 (tensor-level tightness) added.

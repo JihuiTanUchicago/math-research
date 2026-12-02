@@ -31,3 +31,9 @@ Next: C580 (asymptotic GR), exact Q(T(x)T) for the path tensor, closed form of h
 
 ## Round 584 assessment (subrank)
 Graph tensors: evidence for Q = nu (C572), which would make Q easy there. Hypergraph tensors: Q strictly between induced matching and cover, no formula. Key sub-question C584 (Q of direct sums of W). Next: border subrank / quantum functional upper bounds on W^{(+)k}, or switch to a different family where GR or a spectral point pins Q (for tight supports Q~ is known exactly, R110).
+
+## Round 610 assessment (step back)
+(a) Barrier-type synthesis: most valuable for the P vs NP narrative but mostly expository unless sharpened into a statement about natural-proof-style lower-bound methods; keep as the writing goal of the paper's discussion section.
+(b) Quantum functionals / moment polytopes for non-tight tensors: deep (moment polytope membership has polynomial-time scaling algorithms in some regimes); low chance of a clean hardness result now.
+(c) Deciding tightness / freeness / obliqueness: freeness of a support is trivially polynomial; tightness of a support turns out polynomial (R122 below); tightness or obliqueness of a TENSOR (existence of a basis) is a genuinely different, possibly hard question. Chosen this round (quick, concrete).
+(d) Analytic rank over F2 for order 3: R105 already gives constant-factor hardness over every fixed field via restriction of scalars; exact complexity over F2 is a #P-type counting question; lower priority.
