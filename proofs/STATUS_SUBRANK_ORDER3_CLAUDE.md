@@ -1,4 +1,4 @@
-# Status: NP-hardness of order-3 subrank (Claude, round 691, 2026-12-02)
+# Status: NP-hardness of order-3 subrank (Claude, updated round 700, 2026-12-02)
 
 All results below are PENDING AUDIT. Notation: a support Z is a set of cells (a, b, c); "value degree 2" means every coordinate value lies in at most two cells; tight supports have a constant-sum labelling and are linear (two cells share at most one value). A centre is a cell with no private value. nu_ind(Z) is the largest induced matching. Q is subrank.
 
@@ -17,6 +17,12 @@ By R145, C642 on the class containing all R136 instances (every cell-graph compo
     Z_y = Z - y (y non-centre) or Z - {y, z} (y centre).
 
 As far as the round 674 literature search shows, NP-hardness of order-3 subrank is not known; Christandl-Vrana-Zuiddam note that little is known about the complexity of subrank.
+
+## 1b. Two routes (round 700)
+
+Route A: L* (C665), via R145.
+Route B: Lemma K (C698: if Q < d then some value of that coordinate can be deleted without lowering Q) + Lemma F (C676: Q = d implies a perfect induced matching). By induction on d these give C642 for all tight value-degree-2 supports, hence NP-hardness with R136.
+Proved pieces of route B: Lemma K' (round 699: if some optimal restriction has all a-group matrices diagonal, a group can be deleted); R148, R149 and the cancellation deletion lemma for Lemma F. Lemma F alone cannot give hardness (F064), and fullness would become polynomial-time decidable (R146).
 
 ## 2. Proved
 
@@ -38,6 +44,7 @@ As far as the round 674 literature search shows, NP-hardness of order-3 subrank 
 - F061: linearity cannot replace tightness (Wagner support, Q = 3 > nu_ind = 2).
 - F063: claw additivity alone does not close the gadget gap (minimal excess piece: 4-cycle + pendant).
 - F065: torus degeneration by constant-sum labellings cannot prove Lemma F in general.
+- F066, F067: summary of Lemma F attempts; pure-cell substitution in non-full restrictions.
 - F064: full-factor route (Lemma F + PIM hardness) cannot give hardness, since PIM is 2-SAT (R146).
 - Meta: no polynomial-time computable upper bound can equal nu_ind on an NP-hard family unless P = NP, so a proof of L* must be a non-uniform local exchange argument.
 

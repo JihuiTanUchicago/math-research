@@ -1776,3 +1776,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 699 (2026-12-02)
 - Lemma K analysis: with B, C fixed, a zero A-column is reachable iff some kernel vector of Psi (x -> sum x_p M_p) has a nonzero coordinate; Lemma K' proved (if all a-group matrices of an optimal restriction are diagonal, a group can be deleted). Data: zero column already present in 95% of first SAT solutions; diagonal restrictions exist in all full but only 81% of non-full cases.
+
+## Round 700 (2026-12-02)
+- Milestone: status document updated with the two routes (L*; Lemma K + Lemma F) and proved pieces; paper open problems updated (route B with Lemma K' and R148/R149), PDF recompiled.
