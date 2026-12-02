@@ -1624,3 +1624,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 653 (2026-12-02)
 - One-shot reformulation (patterned decompositions) for odd cycles and W sums; flattening bound useless (c_f <= k); outline of a slice-space case analysis for Q(W + W) = 2 over all fields; no theorem.
+
+## Round 654 (2026-12-02)
+- Q(W + W) = 2 over every field: bilinear-form reformulation and Step 1 (each M_i has t1 t2 = 0); Step 2 open.
