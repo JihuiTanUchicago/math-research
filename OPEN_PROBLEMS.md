@@ -427,3 +427,7 @@ Update (round 709): (a) is false for actual full restrictions with 'carrier' rea
 ## C710: a read-off rule for Lemma F with rank-2 groups (round 716)
 
 Find K(x) and badness such that, for every full restriction of a tight all-pairs value-degree-2 support, a joint choice (one cell per group, distinct b- and c-values, SDR of carried indices) exists and every such choice is a perfect induced matching. R8 (F075) passes all 10,393 d = 3 restrictions (1378 with rank-2 groups) and all d = 4 all-rank-1 ones, failing once in 5 d = 4 restrictions with rank-2 groups. A rule passing everywhere, together with an R158-style proof, would prove Lemma F (C676) in general.
+
+## C711: pattern-level Lemma F (round 723)
+
+For tight connected supports whose a-groups all have two cells (value degree <= 2, linear): a zero pattern satisfying the necessary conditions of r722_sat.py exists iff a perfect induced matching exists. 'If' is clear (monomial restriction). 'Only if' implies Lemma F (C676) over every field. Evidence: exhaustive for d <= 5 (R160); random tight connected supports (experiments/s22/r723_c711.py, r723_a.txt to r723_d.txt): d = 6: 407 + 405 with PIM and pattern, 4365 + 4222 with neither; d = 7: 81 and 1510; d = 8: 26 and 669; no disagreement. The R157/R158 orientation argument is valid at the pattern level (it only uses that a vanishing two-term sum has both terms zero or both nonzero), so C711 is open only for patterns with rank-2 groups.

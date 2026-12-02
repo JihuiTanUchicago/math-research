@@ -1,0 +1,1 @@
+d 6 STATS {('PIM', False, 'pattern', False): 4365, ('PIM', True, 'pattern', True): 407}

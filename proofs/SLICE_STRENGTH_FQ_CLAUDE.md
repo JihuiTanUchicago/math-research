@@ -1650,3 +1650,8 @@ pequalnp recheck (round 721): open-goat/pequalnp-proofs at 'L-meta-130519 (#1463
 ## Round 722: Lemma F for d <= 5 over every field (R160)
 
 The propagation search of R155 (r707_prop2.alive_case) takes seconds per d = 5 support. Replaced by a SAT encoding of the same necessary conditions on the zero pattern (r722_sat.py), which is stronger (it asks for a total pattern) and takes milliseconds: it reproduces R155 (all 331 d <= 4 obstructions UNSAT) and accepts every tested support with a PIM (500 controls). The d = 5 census (b-matchings up to symmetry, 16 orbits, times all c-matchings; r722_chunk.py, both cores, about 16 minutes CPU in total): 64341 connected linear supports, 43095 without PIM, 6 with a pattern, all non-tight. Hence Lemma F for d <= 5 over every field (R160).
+
+
+## Round 723: C711 and the d = 6 census set-up
+
+C711 (pattern-level Lemma F) agrees with PIM on all random tight supports tested for d = 6, 7, 8 (OPEN_PROBLEMS C711). d = 6 census: 93255 partial matchings of 12 cells (counts 513, 6345, 93255, 1584555 for 8, 10, 12, 14 cells), 29 b-orbits under the 46080-element symmetry, about 2.7 million (b-orbit, c-matching) pairs. r723_chunk.py (fast 2-SAT r723_fast.py, verified against r683_pim.twosat on 2176 random supports) processes 5000 c-matchings of a dense orbit in about 130 s; the cost is dominated by building the SAT pattern instance for supports without PIM (about 0.15 s each at d = 6). Estimated total: many CPU hours; next: speed up the SAT construction (build clauses once per support shape, or filter by tightness first if cheaper) and run in resumable chunks.

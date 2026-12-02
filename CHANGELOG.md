@@ -1863,3 +1863,7 @@ Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten 
 
 ## Round 722 (2026-12-02)
 - R160 (PENDING AUDIT): Lemma F for d <= 5 over every field, via a SAT zero-pattern certificate (r722_sat.py, controls pass) on the complete symmetry-reduced d = 5 census (43095 connected linear supports without PIM; only 6 admit a pattern, all non-tight).
+
+## Round 723 (2026-12-02)
+- C711 (new): pattern-level Lemma F; random evidence for d = 6, 7, 8 (no disagreement), exhaustive for d <= 5 (R160).
+- d = 6 census set-up: 29 b-orbits, 2.7 million pairs; r723_chunk.py with fast 2-SAT r723_fast.py (verified); throughput too low for one round, optimisation next.
