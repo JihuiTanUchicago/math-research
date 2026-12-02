@@ -1621,3 +1621,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 652 (2026-12-02)
 - R139: Q = k for odd-cycle tensors with colour counts (1,k,k) via support functionals; F057 (Det and support functional bounds insufficient elsewhere); experiments/s22/r652_qt.py, r652_bal.py, r652_sat.py.
+
+## Round 653 (2026-12-02)
+- One-shot reformulation (patterned decompositions) for odd cycles and W sums; flattening bound useless (c_f <= k); outline of a slice-space case analysis for Q(W + W) = 2 over all fields; no theorem.

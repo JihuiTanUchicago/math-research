@@ -1,0 +1,1 @@
+C7 (2,2,3) over F3: one-hot SAT for Q >= 4 did not finish in 540 s
