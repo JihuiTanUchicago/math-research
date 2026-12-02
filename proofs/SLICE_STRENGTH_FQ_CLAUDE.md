@@ -689,3 +689,8 @@ Improved sandwich (char != 2). Glynn's formula applied to the transpose, perm(M)
 ## Round 597: C594, derivative bound; direction switched
 
 Bound. All second partial derivatives of a product l1 l2 l3 lie in span{l1, l2, l3}; for f_T with T concise, the second derivatives span V1* (+) V2* (+) V3* (the y-z derivatives give T(., y, z), and so on). Hence Chow(f_T) >= (n1 + n2 + n3)/3, so Chow(f_<n>) = n = R(<n>) (classical catalecticant-type bound; not new). For 2 x n x n pencils it gives only (2n+2)/3 < n + 1. The vanishing constraints of the other block components were not turned into a proof; per plan, C594 is parked (evidence: 23 cases over F2/F3, no counterexample).
+
+## Round 597 (cont.): subrank of hypergraph tensors with private index
+
+T_H for 3-partite 3-uniform H with a private index per edge in part 4 (the R114 tensors, D = 4). SAT over F_2 (r597_q4.py): 16 random H with nu(H) < VC(H) (n = 2: nu = 1, VC = 2; n = 3: nu = 2, VC = 3) all have Q_F2(T_H) = nu(H) (Q >= nu + 1 unsatisfiable; Q >= nu from the matching with its private indices).
+Conjecture C597: Q(T_H) = nu(H) for k-partite k-uniform H with private indices (k = 2 is C572). Consequence if true: subrank of order-(k+1) {0,1} tensors is NP-hard exactly for k = 3 (3-dimensional matching) and hard to approximate within the factors known for k-dimensional matching (Hazan-Safra-Schwartz, Omega(k / log k)); this would be the first hardness result for subrank, a quantity whose complexity is described as largely unknown. Available sandwich: nu <= Q <= GR = VC <= k nu, too weak for transfer.

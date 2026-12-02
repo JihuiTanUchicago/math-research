@@ -263,3 +263,7 @@ Is the Chow rank S_{1,1,1} of cubic forms NP-hard (Brand-Kaski-Wang Remark 1)? K
 Chow(f_T) = R(T) for all 3-tensors T (block-trilinear cubic f_T)? True on 10 small F2 cases and W over F3. Implies NP-hardness of Chow rank of cubics over finite fields via Hastad. Known general gap <= 3! = 6 (homogeneous vs set-multilinear depth-3).
 
 C594 update (round 596): Jordan pencils n = 2, 3 satisfy Chow = R over F2; Chow(f_T) = min r with T = sum of r 3x3 permanents (columns in blocks) plus vanishing of the other block components; R <= 4 Chow in characteristic != 2 (Glynn).
+
+## C597: subrank of hypergraph tensors with private indices (round 597)
+
+Q(T_H) = nu(H) (matching number) for k-partite k-uniform H plus a private index per edge? 16/16 F2 cases (k = 3). Would give NP-hardness of subrank (3DM) and Omega(k/log k) inapproximability. Known: nu <= Q <= GR = VC <= k nu. Generalizes C572 (k = 2).
