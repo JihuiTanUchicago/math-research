@@ -1458,3 +1458,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 601 (2026-12-02)
 - Order 3: R119 bound not tight for graph tensors (270/300), C572 survives (Q_F2 = nu on the smallest gap example); R120: sr/Q on hypergraph tensors equals the Ryser ratio tau/nu.
+
+## Round 602 (2026-12-02)
+- R121: border subrank bound and hardness; Q of powers of hypergraph tensors = matching number of Kronecker powers (fixed powers NP-hard, limit 2^{max_P min H(P_f)} polynomial-time). Paper subrank section extended (R120, R121).

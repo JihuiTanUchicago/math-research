@@ -258,6 +258,11 @@ For $Y\in(F^q)^{\otimes(k+1)}$ put $\mathrm{Det}(Y)=\sum_{\sigma_1,\dots,\sigma_
 For a $k$-partite $k$-uniform hypergraph $H$ with a private index per hyperedge, $Q(T_H)=\nu(H)$ (matching number). Hence, over every field, the subrank of $\{0,1\}$ tensors of order $4$ is NP-hard and APX-hard to compute (3-dimensional matching), of order $5,6,7$ NP-hard to approximate within $54/53,30/29,23/22-\varepsilon$, and of order $k+1$ within $\Omega(k/\ln k)$ (Hazan--Safra--Schwartz). For order $3$ the bound reduces to bipartite matching and the question remains open.
 \end{corollary}
 
+
+\begin{remark}[R120, R121]
+On the hypergraph tensors $Q=\nu(H)$ while $\sr=\prk=\mathrm{GR}=\tau(H)$, so the worst ratio $\sr/Q$ on this family is the Ryser constant ($\sr\le2Q$ at order $4$ by Aharoni's theorem). Since $\mathrm{Det}$ vanishes on the closure of the restrictions of $T$ when $m(T)<q$, the bound $Q\le m(T)$ also holds for border subrank, which is therefore NP-hard as well. Finally $T_H^{\otimes n}=T_{H^{\otimes n}}$, so $Q(T_H^{\otimes n})=\nu(H^{\otimes n})$: each fixed power is NP-hard (padding with disjoint edges and digit extraction), while $\lim_n Q(T_H^{\otimes n})^{1/n}=2^{\max_P\min_{f\le k}H(P_f)}$ is computable in polynomial time, as for slice rank and geometric rank.
+\end{remark}
+
 \section{Asymptotic versions}
 A support $\Phi\subseteq I_1\times I_2\times I_3$ is \emph{tight} (Strassen) if there are injective $u_i:I_i\to\mathbb Z$ with $u_1+u_2+u_3=0$ on $\Phi$. Lemma~\ref{lab} produces exactly such labels, so the graph tensors $T_G$ of R100 are tight. Let $H(\Phi)=\max_{P}\min_iH(P_i)$, the maximum over probability distributions on $\Phi$ of the smallest marginal entropy.
 \begin{theorem}[R111]
