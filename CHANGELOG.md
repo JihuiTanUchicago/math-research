@@ -1707,3 +1707,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 677 (2026-12-02)
 - Lemma F (C676): induction through a private-a cell x; proved that its neighbours' a-groups have two cells, that Z - {x, y, w} and Z - x are full with d - 1 a-values, and that the induction hypothesis leaves only the surround of y or w to exclude; F2 data: every private-a cell lies in a size-d induced matching (279860/279860).
+
+## Round 678 (2026-12-02)
+- Lemma F: pattern version (induced matching plus a permutation of covered output indices) holds in 204513/204535 F2 full restrictions; failures come from characteristic-2 cancellation (2 = 0) inside an a-group. 26% of full supports have no private-a cell, so the round 677 induction needs an all-pairs case.
