@@ -1548,3 +1548,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 630 (2026-12-02)
 - F053 extended: GR (via exact F_p point counts) equals sr, not nu_ind, on the 25 order-3 test supports; experiments/s22/r630_gr.py.
+
+## Round 631 (2026-12-02)
+- C582: sr of tensor squares equals tau of the Kronecker square; lower bound tau(HxH') >= max(tau nu', nu tau'); F054 (naive squaring does not pin tau(H^2)); experiments/s22/r631_sq.py.

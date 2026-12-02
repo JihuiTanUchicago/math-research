@@ -177,3 +177,7 @@ False over every field: T = e000 + e111 + e222 + e102 has tight support with nu 
 
 On 231 random tight 0/1 supports Q (= nu_ind except once) < sr in 54 cases; in 25 of them nu_ind < nu = tau, and sr and the support and quantum functionals (all >= Q~ >= nu on tight supports with a matching) are >= nu, so none certifies Q (GR not computed). Absorption of extra cells is non-local: e000+e111+e001 has Q = 2 but e000+e111+e001+e110 = (e0e0+e1e1) x (e0+e1) has Q = 1. experiments/s22/r629_gap.py.
 F053 update (round 630): geometric rank also fails: exact F_p point counts (p = 7, 11, 13) on the 25 cases give analytic-rank values above nu_ind and extrapolating to GR = tau = sr on every case (experiments/s22/r630_gr.py, r630_gr.txt).
+
+## F054: gap transfer to tensor squares by naive squaring (round 631)
+
+sr(T_H^{(x)2}) = tau(H^2) (Kronecker square, private indices stay private), but tau(H^2) is not determined by tau(H): on 65 random 3-partite H it ranged from below tau^2 (nu < tau) to 1.5 tau^2 (even with tau = tau* = nu = 3). Only tau(H x H') >= max(tau nu', nu tau') is proved; the trivial upper bound loses a part-size factor. experiments/s22/r631_sq.py.
