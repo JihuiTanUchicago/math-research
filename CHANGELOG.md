@@ -1812,3 +1812,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 ## Round 708 (2026-12-02)
 - F070: a perfect induced matching cannot always be read off a single consistent case or full restriction; read-off works in all data with at most one rank-2 group, fails with two or more.
 - C708 (new): plan for C707 = read-off lemma (<= 1 rank-2 group) + rank reduction.
+
+## Round 709 (2026-12-02)
+- F071: explicit counterexample (over every field) to the carrier read-off for all-rank-1 full restrictions (d = 2, two type-c groups sharing a b-value; the perfect induced matching uses the non-carriers); C708(a) restated at the propagation level.

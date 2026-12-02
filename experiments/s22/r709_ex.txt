@@ -1,0 +1,3 @@
+restriction to <2> over Z (hence every field): True
+tight: True PIM (2-SAT): True
+carriers: [[(0, 0, 0)], [(1, 0, 2)]] carrier choices share a b-value: [True]

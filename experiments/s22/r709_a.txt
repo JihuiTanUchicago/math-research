@@ -1,0 +1,1 @@
+d 3 STATS {('carriers per group', (1, 1, 1)): 9493, ('some ok', True, 'all ok', True): 9493}
