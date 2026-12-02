@@ -1,0 +1,29 @@
+case 8 Q 3 nu_ind 3 
+case 7 Q 4 nu_ind 4 
+case 5 Q 3 nu_ind 3 
+case 7 Q 4 nu_ind 4 
+case 8 Q 4 nu_ind 4 
+case 5 Q 2 nu_ind 2 
+case 7 Q 4 nu_ind 4 
+case 6 Q 3 nu_ind 3 
+case 8 Q 3 nu_ind 3 
+case 8 Q 4 nu_ind 4 
+case 7 Q 3 nu_ind 3 
+case 6 Q 3 nu_ind 3 
+case 5 Q 3 nu_ind 3 
+case 6 Q 3 nu_ind 3 
+case 5 Q 2 nu_ind 2 
+case 5 Q 2 nu_ind 2 
+case 7 Q 3 nu_ind 3 
+case 7 Q 3 nu_ind 3 
+case 5 Q 3 nu_ind 3 
+case 8 Q 4 nu_ind 3 [(2, 3, 3), (0, 1, 4), (3, 0, 0), (2, 3, 2), (1, 0, 0), (0, 2, 2), (3, 1, 1), (1, 4, 1)]
+case 7 Q 3 nu_ind 3 
+case 7 Q 3 nu_ind 3 
+case 7 Q 4 nu_ind 4 
+case 6 Q 3 nu_ind 3 
+case 6 Q 3 nu_ind 3 
+case 5 Q 3 nu_ind 3 
+case 8 Q 4 nu_ind 4 
+STATS {'cases': 27, 'Q==nuind': 26, 'claws': 51}
+BAD []

@@ -331,6 +331,11 @@ C642 update (round 652): single odd cycles with colour counts (1,k,k) proved (R1
 C584 update (round 655): k = 2 PROVED over every field (R140, one-shot slice-space argument). Open for k >= 3.
 C584 update (round 656): Q(W^{(+)3}) = 3 over F2 (SAT). Isotropic-subspace splitting lemma recorded as a step toward k >= 3.
 
+## C663: claw-deletion lemma (round 663)
+
+Supports with every coordinate value in <= 2 cells; a centre is a cell with no private value. Is Q(T_Z) <= max over cells y sharing a value with the centre z of Q(T_{Z-y}) (same coefficients, any field)? By R144 this is equivalent to C642 on supports whose centres are pairwise non-adjacent. Holds on 35/35 F2 instances (r663_claw.py), including non-tight ones. Two further needs for order-3 subrank hardness: (a) a proof of the lemma (substitution fails, F059; the claw slice-space argument of round 662 is the r = 3 case), (b) an NP-hard family for nu_ind with non-adjacent centres (the R136 gadgets have centre-centre edges at the attachments; a naive pendant attachment loses the clause constraint).
+C642 note (round 663): tightness is essential: non-tight degree-2 supports with Q_F2 = nu_ind + 1 exist, e.g. {(2,1,1),(3,4,0),(3,0,0),(4,2,1),(4,3,4),(1,2,2),(1,0,3),(2,4,3),(0,1,2)} (Q = 4, nu_ind = 3).
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?

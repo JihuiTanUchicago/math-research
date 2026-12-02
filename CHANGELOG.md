@@ -1651,3 +1651,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 662 (2026-12-02)
 - F059: substitution cannot handle claws (certified invariant max over sub-supports of nu_ind is useless on the R136 gadgets); claw centre term = product of neighbours' shared factors recorded as the needed ingredient.
+
+## Round 663 (2026-12-02)
+- R144: on supports with value degree <= 2 and pairwise non-adjacent centres, C642 is equivalent to the local claw-deletion lemma Q(Z) <= max_{y in N(z)} Q(Z - y) (C663). F2 checks: 35/35 claws satisfy it. Non-tight supports with Q > nu_ind found (tightness is needed in C642). The R136 gadgets have adjacent centres (attachment cells), so a gadget with non-adjacent centres is needed.

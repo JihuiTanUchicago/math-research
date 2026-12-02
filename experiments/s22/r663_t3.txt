@@ -1,0 +1,7 @@
+claw (4, 0, 14) lemma_ok True
+case 6 Q 4 nu_ind 4 
+claw (3, 0, 18) lemma_ok True
+claw (3, 3, 15) lemma_ok True
+case 7 Q 4 nu_ind 4 
+claw (2, 3, 7) lemma_ok True
+case 6 Q 3 nu_ind 3 

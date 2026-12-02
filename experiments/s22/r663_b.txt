@@ -1,0 +1,10 @@
+case 5 Q 3 nu_ind 3
+case 6 Q 4 nu_ind 4
+case 6 Q 2 nu_ind 2
+case 7 Q 3 nu_ind 3
+case 5 Q 3 nu_ind 3
+case 9 Q 4 nu_ind 3
+case 6 Q 2 nu_ind 2
+case 6 Q 3 nu_ind 3
+case 8 Q 4 nu_ind 4
+case 8 Q 3 nu_ind 3
