@@ -1511,3 +1511,8 @@ Set Psi(x) = sum_p x_p M_p (M_p = B T_p C^T, the a-group matrices). With B, C fi
 Lemma K' (proved). If some optimal restriction to <r>, r < d, has all a-group matrices diagonal, then Q(Z - G_p) >= r for some p: Psi maps onto the diagonal space D_r (it contains Psi(row space of A) = D_r) and has rank r < d, so ker Psi contains some k with k_p != 0, and u_i' = u_i - (u_i(p)/k_p) k still satisfy Psi(u_i') = E_ii and have zero p-th coordinate.
 Data (experiments/s22/r699_K.py, r699_a.txt, r699_b.txt; F2, r = nu_ind < d): the first SAT restriction already has a zero A-column in 86413 of 91053 cases, a zero column is reachable with B, C fixed in 87301, and span{M_p} has dimension r (all M_p diagonal) in 55176, r + 1 in 35026, r + 2 in 851.
 Diagonal restrictions (r699_diag.py, r699_d1.txt, r699_d2.txt): B, C with all M_p diagonal and rank-r diagonal matrix exist in every full case (172930) but only in 268490 of 331566 non-full cases: a monomial restriction coming from an induced matching of size r < d has off-diagonal terms from cells whose a-value is unused, so Lemma K' does not cover everything; the remaining cases need B and C to change together with A.
+
+
+## Round 700: Lemma K data at scale
+
+experiments/s22/r700_K.py (r700_a.txt, r700_b.txt; F2, random tight value-degree-2 supports with r = nu_ind < d): the first optimal restriction found by SAT already has a zero A-column in 11181 cases; in the remaining 614 a restriction of some Z - G_p to <r> exists (SAT). Lemma K held in all 11795 cases (together with round 698: 12152 checks, no failure).

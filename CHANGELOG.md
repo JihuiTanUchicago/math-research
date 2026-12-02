@@ -1779,3 +1779,4 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 700 (2026-12-02)
 - Milestone: status document updated with the two routes (L*; Lemma K + Lemma F) and proved pieces; paper open problems updated (route B with Lemma K' and R148/R149), PDF recompiled.
+- Lemma K: 11795 further F2 checks, no failure (r700_K.py).

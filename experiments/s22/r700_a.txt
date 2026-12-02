@@ -1,0 +1,1 @@
+STATS {'zero column in first solution': 298, ('Lemma K via SAT', True): 15}
