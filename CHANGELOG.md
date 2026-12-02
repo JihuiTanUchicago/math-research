@@ -1856,3 +1856,7 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 ### R034. Projected quotient rank for the two-row seven-product decision
 
 Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten observations the frozen cut rejected only four occurrences of the same starting assignment. Nine interrupted trajectories and two completed UNKNOWN continuations closed no leaf. The harmonic control independently reproduces LB39. All 54 leaves remain pending. [Derivation, counts and replay](experiments/exterior-lb/r034_generalization/decision_p7/PROJECTED_EXTENSION.md).
+
+## Round 721 (2026-12-02)
+- d = 5 census for Lemma F started (r721_d5.py, symmetry-reduced: 16 b-orbits); d = 4 reproduction finds one non-tight support with a consistent case but no PIM (not full): C707 needs tightness (OPEN_PROBLEMS update).
+- LITERATURE: pequalnp recheck (no overlap).

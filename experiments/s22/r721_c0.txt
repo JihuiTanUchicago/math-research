@@ -1,0 +1,2 @@
+matchings 6345 b-orbit representatives 16
+rep 0 {'connected linear': 2304} 0s

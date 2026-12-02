@@ -410,6 +410,8 @@ C642 update (round 661): proved whenever no cell has degree 3 (R143, any colouri
 
 ## C707: propagation-consistent case implies a perfect induced matching (round 707)
 
+Update (round 721): tightness is needed. Among all 3321 connected linear all-pairs 8-cell supports (b-matchings up to symmetry, experiments/s22/r721_d5.py 8), 1745 have no PIM, and exactly one of them keeps a propagation-consistent case: {(0,3,3),(0,2,0),(1,2,1),(1,0,2),(2,0,0),(2,1,1),(3,1,2),(3,4,4)}; it is not tight, and it is not full over F2 (SAT) nor in characteristic 0 (case-split Groebner, 377 cases all [1]). So C707 fails for non-tight supports while Lemma F is unaffected.
+
 Let Z be a tight all-pairs value-degree-2 linear support with d a-values. Call a case assignment (R154: for each a-group a support S_p, |S_p| in {1, 2}, with a system of distinct representatives, and for |S_p| = 1 a choice b or c) consistent if the zero/nonzero propagation of R155 reaches no contradiction. Conjecture: a consistent case assignment exists iff Z has a perfect induced matching. ('If' is clear: a perfect induced matching gives a monomial full restriction, whose case passes.) The 'only if' direction implies Lemma F (C676) for all d over every field, since a full restriction yields a consistent case. Data: exact agreement on all 19 d = 3 and 312 d = 4 obstructions and on random connected tight all-pairs supports: d = 3: 20426, d = 4: 1505, d = 5: 393, d = 6: 35 (experiments/s22/r707_d5.py, r707_prop2.py with backtracking search, r707_d5.txt, r707_d6.txt), no case without agreement.
 
 ## C708: two-step plan for C707 (round 708)
