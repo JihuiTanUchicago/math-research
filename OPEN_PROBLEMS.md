@@ -391,6 +391,7 @@ C676 update (round 692): R149 reduces it to all-pairs supports whose full restri
 
 For a tight value-degree-2 support Z with d values in some coordinate f: if Q(T_Z) < d, is Q(T_Z) = max over values v of coordinate f of Q(T_{Z - cells(v)})? (Equivalently, some optimal restriction has a zero column in factor f.) Holds in 357/357 F2 checks (r698_K.py, r698_K2.txt). Lemma K together with Lemma F (C676) implies C642 for all tight value-degree-2 supports by induction on d (if Q < d delete a group and use nu_ind(Z - G_p) <= nu_ind(Z); if Q = d use Lemma F), hence NP-hardness of order-3 subrank with R136. This is an alternative to L* (C665) in which the hard part is split into a deletion lemma (K) and the full case (F, partly proved: R148, R149).
 
+C698 update (round 703): local moves (F069): changing row j of B and row k of C works in 98.8% of single-entry cases, not always.
 C698 update (round 702): R151 normal form <r> + e_0 (x) L in codimension one; deletable groups lie in supp kappa in 487/490 F2 cases, never needed outside except 3.
 C698 update (round 701): R150 reduces Lemma K to: some optimal restriction has linearly dependent group matrices M_p (non-1-concise (B, C)-image); true for d > r^2; 81% of hard first solutions have M_p independent, and moving only B or only C fails in 36% of those (F068).
 C698 update (round 700): 12152 F2 checks in total, no failure.

@@ -1791,3 +1791,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 ## Round 702 (2026-12-02)
 - R151 (PENDING AUDIT): codimension-one normal form for the hard case of Lemma K: the (B, C)-image is <r> + e_0 (x) L with L off-diagonal, |supp kappa| >= 2; basis changes of B, C cannot help.
 - Data: 4536 codimension-one hard F2 cases (L mostly a single entry); in 490 SAT checks Lemma K held, a deletable group lies in supp kappa in 487 (r702_*.py).
+
+## Round 703 (2026-12-02)
+- F069: single-entry case of Lemma K (L = E_jk): freeing row j of B and row k of C gives a zero-column restriction in 98.8% of 4834 F2 cases, freeing rows j, k of both B and C fixes 58 of 59 remaining failures; no bounded local move works always (r703_*.py).

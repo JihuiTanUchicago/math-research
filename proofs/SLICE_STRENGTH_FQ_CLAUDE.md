@@ -1542,3 +1542,8 @@ Proposition (R151). Hard case of R150 with d = r + 1: A has rank r (Psi(A_i) = E
 
 Data (experiments/s22/r702_cod1.py, r702_a.txt, r702_b.txt; F2, 4536 codimension-one hard cases): L has rank 1 in 3673 (a single nonzero entry in 2855), rank 2 in 852, rank 3 in 11; |supp kappa| ranges 2..5.
 Which groups can be deleted (r702_which.py, r702_c.txt partial 150 cases (that run was cut by the timeout on a slow SAT call), r702_d.txt 340 cases; Q(Z - G_p) >= r by SAT): Lemma K held in all 490; some deletable group lies in supp kappa in 487, only outside supp kappa in 3; in 405 cases some singleton a-group is not deletable. So 'delete a group of supp kappa' is right in 99.4% but not always, and a proof must choose p beyond kappa.
+
+
+## Round 703: local row moves in the single-entry case (F069)
+
+L = E_jk (R151). Since every restriction of the image <r> + e_0 (x) E_jk itself has invertible B', C' and hence (R150) no zero column, a new restriction of T_Z must use rows outside the row spaces of B, C: the move genuinely uses the support. Data (F069): one free row (B_j or C_k) suffices in 66%, the pair (B_j, C_k) in 98.6% (p in supp kappa) and 98.8% (any p), the four rows j, k of B and C in 58 of 59 of the remaining cases. A proof candidate would be: change row j of B and row k of C using the partner cells of the cells carrying the entry (j, k); the 1.2% failures show it needs a recursive (non-local) version.
