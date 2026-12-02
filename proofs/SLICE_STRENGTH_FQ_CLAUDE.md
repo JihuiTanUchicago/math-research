@@ -915,3 +915,17 @@ Exception H = {(0,1,4),(0,2,3),(0,4,1),(1,3,1),(2,4,0),(3,0,1)} (4x5x5, F2): nu_
 Data: 177 further random tight supports (r628_a.txt, sizes 5; r628_b.txt, size 4): Q = nu_ind in all 177 (and Q < nu in 6). Total over rounds 627-628: Q = nu_ind in 239 of 240 cases.
 
 Assessment: the order-3 invariant looks like 'induced matching up to merging pendant cells', which is a plausible NP-hard quantity (induced matching is NP-hard on bipartite graphs, Cameron 1989), but no upper-bound technique at order 3 matches nu_ind: the R119 Det bound needs a free coordinate, and the slice-space argument of F052 only works when the format equals the target. A proof of hardness needs an order-3 upper bound of induced type. Not registered.
+
+
+## Round 629: can known upper bounds certify Q = nu_ind at order 3? (F053)
+
+Data (experiments/s22/r629_gap.py, the 231 random tight supports of rounds 627-628, sr = slice covering number tau since constant-sum supports are antichains):
+(nu_ind, nu, tau) counts: (1,1,1) 14, (1,1,2) 3, (2,2,2) 113, (2,2,3) 21, (2,3,3) 18, (3,3,3) 48, (3,3,4) 5, (3,4,4) 7, (4,4,4) 2.
+So Q (= nu_ind on this data, one exception) is below sr in 54 cases; 29 of them have nu_ind = nu < tau (would be explained by C598 over F2, Q <= nu, still open), and 25 have nu_ind < nu = tau, where neither sr, GR (sandwiched between Q and sr, so no better), support functionals (Q~ >= nu^(1) on tight supports with a matching) nor the term-rank bound can certify Q. Only the format argument of F052 does, and only when the format equals the target.
+
+Two exact small facts showing that the right invariant is not local:
+(a) An extra cell sharing two coordinates with one diagonal cell can be absorbed: e000 + e111 + e001 = e0 x e0 x (e0+e1) + e1 x e1 x e1 has Q = 2 (new basis c' = e0+e1, e1).
+(b) Two such absorbable cells can conflict: e000 + e111 + e001 + e110 = (e0 x e0 + e1 x e1) x (e0+e1) has flattening rank 1 in the third factor, so Q = 1.
+So the extra cells can be absorbed only along an acyclic pattern, and cells meeting three diagonal cells in different coordinates (F052) are never absorbed in the tested cases.
+
+Conclusion: order-3 subrank hardness via a combinatorial formula needs a new upper-bound technique certifying Q < sr; all standard upper bounds (sr, GR, analytic rank, support and quantum functionals) are at least the asymptotic subrank and fail on these supports. Recorded as F053. Not registered.

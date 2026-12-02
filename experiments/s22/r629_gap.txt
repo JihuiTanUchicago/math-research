@@ -1,0 +1,11 @@
+total 231
+nu_ind,nu,tau = (1, 1, 1) : 14
+nu_ind,nu,tau = (1, 1, 2) : 3
+nu_ind,nu,tau = (2, 2, 2) : 113
+nu_ind,nu,tau = (2, 2, 3) : 21
+nu_ind,nu,tau = (2, 3, 3) : 18
+nu_ind,nu,tau = (3, 3, 3) : 48
+nu_ind,nu,tau = (3, 3, 4) : 5
+nu_ind,nu,tau = (3, 4, 4) : 7
+nu_ind,nu,tau = (4, 4, 4) : 2
+cases nu_ind < tau: 54

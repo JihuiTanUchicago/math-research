@@ -172,3 +172,7 @@ nu(H^2) can exceed nu*(H)^2 and H^2 can have a perfect matching when H has none 
 ## F052: order-3 subrank equals the matching number on tight supports (round 627)
 
 False over every field: T = e000 + e111 + e222 + e102 has tight support with nu = 3 but Q = 2 (Q = 3 would make T equivalent to <3>, but the rank-one elements of its slice space span only a plane). One extra cell meeting three matching cells in three different coordinates destroys the diagonal; the private index of R119 is exactly what rules this out. F2 data: Q < nu on 5 of 63 random tight supports (experiments/s22/r627_tight.py, r627_min.py).
+
+## F053: certifying order-3 subrank by standard upper bounds (round 629)
+
+On 231 random tight 0/1 supports Q (= nu_ind except once) < sr in 54 cases; in 25 of them nu_ind < nu = tau, and every standard upper bound (sr, GR, analytic rank, support or quantum functionals, all >= Q~ >= nu on tight supports with a matching) is >= nu, so none certifies Q. Absorption of extra cells is non-local: e000+e111+e001 has Q = 2 but e000+e111+e001+e110 = (e0e0+e1e1) x (e0+e1) has Q = 1. experiments/s22/r629_gap.py.

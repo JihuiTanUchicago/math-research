@@ -1542,3 +1542,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 628 (2026-12-02)
 - C627 exception explained (pendant-cell merge); Q = nu_ind on 177 further random tight supports (239/240 total); experiments/s22/r628_exc.py, r628_a.txt, r628_b.txt.
+
+## Round 629 (2026-12-02)
+- F053: standard upper bounds cannot certify order-3 subrank on 25 of 231 tight supports; non-local absorption examples; experiments/s22/r629_gap.py.
