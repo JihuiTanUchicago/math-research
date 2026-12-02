@@ -1,0 +1,1 @@
+d 4 STATS {('R6', 'rank-2 present', False, 'choice exists', True, 'all PIM', True): 50, ('R6', 'rank-2 present', True, 'choice exists', True, 'all PIM', True): 15}

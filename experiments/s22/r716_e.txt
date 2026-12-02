@@ -1,0 +1,1 @@
+d 3 STATS {('R8', 'rank-2 present', False, 'choice exists', True, 'all PIM', True): 9015, ('R8', 'rank-2 present', True, 'choice exists', True, 'all PIM', True): 1378}

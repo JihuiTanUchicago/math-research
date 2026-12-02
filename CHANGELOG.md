@@ -1836,3 +1836,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 715 (2026-12-02)
 - F074: vector-pinned badness R4 reduces read-off failures for rank-2 restrictions to 12/1463 (d = 3) and 0/11 (d = 4); remaining failures are index swaps between a rank-2 and a rank-1 group; free index choice for rank-2 groups (R5) is worse.
+
+## Round 716 (2026-12-02)
+- F075 + C710: joint index/cell read-off rules R6-R8; R8 is perfect on all d = 3 data (10,393 F2 restrictions) and fails once among 5 d = 4 restrictions with rank-2 groups (a bad cell occupying two indices).
