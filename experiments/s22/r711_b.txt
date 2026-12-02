@@ -1,0 +1,1 @@
+d 4 STATS {'mixed types': 48, 'not all rank 1': 9, ('all type', 'c', 'distinct-value choice exists', True, 'all such are PIM', True): 7}

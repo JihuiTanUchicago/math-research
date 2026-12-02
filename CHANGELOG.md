@@ -1819,3 +1819,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 ## Round 710 (2026-12-02)
 - R156 (PENDING AUDIT): conflict lemma for all-rank-1 consistent cases (no surround conflicts among possible cells; shares only inside type-c groups via b-values or type-b groups via c-values); C708(a) reduced to alternating cycles.
 - Data: propagation-level rank reduction holds on 54,485 random supports (consistent <=> consistent all-rank-1 <=> PIM).
+
+## Round 711 (2026-12-02)
+- R157 (PENDING AUDIT): Lemma F for full restrictions whose group matrices all have rank one and the same type (any field): orientation of the b-value path/cycle graph, with nonzero coordinates propagating through vanishing off-diagonal entries.

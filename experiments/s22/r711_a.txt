@@ -1,0 +1,1 @@
+d 3 STATS {'mixed types': 5967, 'not all rank 1': 1398, ('all type', 'b', 'distinct-value choice exists', True, 'all such are PIM', True): 1481, ('all type', 'c', 'distinct-value choice exists', True, 'all such are PIM', True): 1599}
