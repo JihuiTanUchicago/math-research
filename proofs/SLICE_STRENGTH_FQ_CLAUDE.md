@@ -817,3 +817,8 @@ Paper: R124 remark added.
 ## Round 615: symmetry of R124 tensors
 
 For generic coefficients on 12 R124 supports (dims 5 to 20 per factor), the annihilator Lie algebra g_T equals the diagonal torus (dimension = dim of the zero-sum solution space, including the 2-dimensional centre) (r615_ann.txt). So these tensors have only torus symmetry. This does not settle C614 (obliqueness is a statement about the existence of bases, not about symmetry), but it rules out hidden continuous symmetries that would move the support. No computable invariant separating satisfiable from unsatisfiable instances was found this round; C614 parked.
+
+## Round 617: explicit constants for subrank; split bound for order 3
+
+Corollary (R125, explicit constants). Chlebik-Chlebikova: Max-3DM is NP-hard to approximate within 95/94 and Max-4DM within 48/47, even with exactly two occurrences of each element. With R119 (Q(T_H) = nu(H) for hypergraph tensors with private indices), over every field: subrank of {0,1} order-4 tensors is NP-hard to approximate within 95/94 - eps, and of order-5 tensors within 48/47 - eps (improving the 54/53 obtained from Hazan-Safra-Schwartz for 4-DM).
+Order 3, split bound. From Q(S+R) <= Q(S) + sr(R) and Q = nu for the part-pair pieces (R118, k = 2): Q(T_G) <= min over part pairs (f, g) and A subset of E_fg of nu(A) + tau(E \ A). On 120 random graphs this equals nu in 15 cases and improves on min_f m_f in 18 (r617_split.txt); still not nu in general.

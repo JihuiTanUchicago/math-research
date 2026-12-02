@@ -538,3 +538,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R122 <- linear algebra; supports R110/R111 (tightness checks).
 - R123 <- CGLV/Strassen characterization of tightness, Schwartz-Zippel.
 - R124 <- NAE-3SAT (Schaefer), labelling-lemma style sum positions; contrasts R122.
+- R125 <- R119, R118, Chlebik-Chlebikova.

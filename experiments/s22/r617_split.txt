@@ -1,0 +1,1 @@
+{'=nu': 15, '>nu': 105} bound strictly below min_f m_f in 18 graphs

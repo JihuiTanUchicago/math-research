@@ -1503,3 +1503,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 616 (2026-12-02)
 - Paper: new Discussion section (consequences for lower-bound methods, relation to natural-proof barriers and the laser method, what is not implied).
+
+## Round 617 (2026-12-02)
+- R125: explicit inapproximability constants for subrank (95/94 order 4, 48/47 order 5); order-3 split bound recorded (15/120 equal nu).
