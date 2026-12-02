@@ -1710,3 +1710,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 678 (2026-12-02)
 - Lemma F: pattern version (induced matching plus a permutation of covered output indices) holds in 204513/204535 F2 full restrictions; failures come from characteristic-2 cancellation (2 = 0) inside an a-group. 26% of full supports have no private-a cell, so the round 677 induction needs an all-pairs case.
+
+## Round 679 (2026-12-02)
+- F3 format solver: Lemma F holds on 42017/42017 full F3 supports; the pattern version fails in every characteristic (explicit cancellation (e0 - e2) e0^T + e2 e0^T = E00 inside a 2-cell group). Lemma F reformulated as: Hall obstruction (handled by slice covering) or surround obstruction (needs the global slice-space argument).

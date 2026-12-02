@@ -369,6 +369,8 @@ For a tight value-degree-2 support Z whose smallest dimension is d: does Q(T_Z) 
 
 C676 update (round 677): induction through a private-a cell reduces Lemma F to one exchange step (exclude that the neighbours y, w of x become surrounded); see notes round 677. Every private-a cell lies in a size-d induced matching in 279860/279860 F2 cases.
 
+C676 update (round 679): holds on 42017/42017 F3 full supports (r679_f3.py); the covered-index pattern version is false in every characteristic (cancellation inside 2-cell groups). Remaining: surround-type obstructions in the full case.
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?
