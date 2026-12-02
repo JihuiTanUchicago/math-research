@@ -1,0 +1,1 @@
+R143 F2 check: Q = alpha in 40/40
