@@ -166,3 +166,5 @@ None read in full; used only to position the uncapped formulation of strength as
 - Christandl-Fawzi-Ta-Zuiddam, Symmetric subrank of tensors and applications (arXiv:2104.01130): Q_s <= Q, field-dependent equalities, no complexity results. Context for C620.
 - 3DM NP-complete when each element is in exactly three triples (Garey-Johnson at most three, adapted to exactly three; stated in arXiv:2307.11689). Used in R126.
 - Razborov-Rudich, Natural proofs (JCSS 55, 1997); algebraic versions: Forbes-Shpilka-Volk (Theory of Computing 2018), Grochow-Kumar-Saks-Saraf (arXiv:1701.01717). Largeness/constructivity framework used in R130.
+- Cohen-Moshkovitz, Structure vs. randomness for bilinear maps (arXiv:2102.04657): sr, AR, GR equal up to absolute constants; Prop. 4.1 AR >= (1 - log_q 2) GR. Context for R131 (upper bound on GR only, so GR largeness over fixed F_q not deduced).
+- Chen-Ye, Stability of ranks under field extensions (arXiv:2409.04034): GR and AR equal up to a constant factor.

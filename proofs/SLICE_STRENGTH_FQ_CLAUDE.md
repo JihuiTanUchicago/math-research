@@ -958,3 +958,17 @@ Proof of (b). Take a vertex cover instance (G, t) with a 3-colouring and the R10
 Meaning for natural proofs. In the Razborov-Rudich framework (and its algebraic versions, Forbes-Shpilka-Volk, Grochow-Kumar-Saks-Saraf) a lower-bound argument based on a measure uses a property that is large and constructive. 'sr >= (1-eps) n' is large by (a) but, unless P = NP, not constructive in the strict sense (polynomial time in the n^3 entries) by (b). This does not rule out natural proofs through slice rank: a proof may use a smaller constructive sub-property (e.g. a flattening-rank or Koszul-Young bound that certifies high slice rank on many tensors). It says that the measure itself cannot be the constructive test, in contrast with flattening ranks and Koszul-Young flattenings, which are computable by linear algebra.
 
 Checks: experiments/s22/r632_thresh.py: 180/180 constructions (random graphs, eps in {1/2, 1/5, 1/10}, t in {VC-1, VC}) give sr(S) = VC + m (ILP on the slice covering hypergraph) and threshold m+t+1, with the correct answer; the counting bound is printed for n = 10, 50, 200.
+
+
+## Round 633: analytic rank version of R130 (R131)
+
+Theorem (R131). Let 0 < eps < 1 be rational.
+(a) Largeness over every F_q: a uniformly random T in F_q^{n x n x n} has Pr[AR(T) < (1-eps) n] <= 3 q^{-eps n}.
+(b) Hardness: given a {0,1} tensor T in F_q^{n x n x n} with q = 2^s given by s in unary (s polynomial in n; F_{2^s} constructed deterministically, Shoup), deciding AR(T) >= ceil((1-eps) n) - 1/2 is coNP-hard.
+
+Proof. (a) bias(T) = Pr_{x,y}[T(x,y,.) = 0]. For x, y both nonzero, T(x,y,.) is uniform in F_q^n, so E[bias] = ((2q^n - 1) + (q^n - 1)^2 q^{-n}) / q^{2n} <= 3 q^{-n}; Markov gives Pr[bias > q^{-(1-eps) n}] <= 3 q^{-eps n}.
+(b) Use S = T_G (+) <m> (+) zero coordinates as in R130. Bias is multiplicative under direct sums and unchanged by zero coordinates, so AR(S) = AR(T_G) + m AR(<1>), with AR(<1>) = 2 - log_q(2q-1) in [1 - log_q 2, 1]. For the R100 graph tensor the stratification formula (proof of R105, paper Section 6) gives q^{N-VC}(1-1/q)^{n12} <= |V(F_q)| <= 2^{n12} q^{N-VC}, i.e. AR(T_G) in [VC - n12 log_q 2, VC - n12 log_q(1-1/q)]. With q >= 2^{4(n12+m)} the total error lies in [-1/2, 1/4], so AR(S) >= m+t+1-1/2 iff VC(G) >= t+1, and m+t+1 = ceil((1-eps) n) by the choice of m and padding in R130.
+
+Remarks. Largeness of GR >= (1-eps) n over a fixed F_q is not claimed: the known comparison AR >= (1 - log_q 2) GR (Cohen-Moshkovitz, Prop. 4.1) bounds GR from above, not below. Partition rank at order >= 4: R114 with R097 should carry over to the padded hypergraph (diagonal cells are allowed matching edges in the labelling lemma, and their projections stay injective); not registered here.
+
+Checks: experiments/s22/r633_ar.py: AR additivity under direct sums and AR(<1>) = 2 - log_q(2q-1) verified exactly over F_5; sampled mean bias of random tensors (n = 2, q = 3, 5; n = 3, q = 2) matches the exact expectation and is <= 3 q^{-n}.

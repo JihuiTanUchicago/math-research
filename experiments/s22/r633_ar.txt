@@ -1,0 +1,4 @@
+AR(T)=1.4063 AR(<1>)=0.6348 AR(T+<2>)=2.6759  sum=2.6759
+n=2 q=3: sampled mean bias over 400 random tensors = 0.3006, exact expectation 0.2977 <= 3q^-n = 0.3333
+n=2 q=5: sampled mean bias over 400 random tensors = 0.1153, exact expectation 0.1153 <= 3q^-n = 0.1200
+n=3 q=2: sampled mean bias over 400 random tensors = 0.3309, exact expectation 0.3301 <= 3q^-n = 0.3750

@@ -1554,3 +1554,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 632 (2026-12-02)
 - R130: near-maximal slice rank (>= (1-eps) n) is large but coNP-hard to decide on {0,1} tensors (also GR, partition rank); natural-proofs interpretation added to the paper; experiments/s22/r632_thresh.py 180/180.
+
+## Round 633 (2026-12-02)
+- R131: analytic rank version of R130 (largeness over every F_q by Markov; coNP-hardness of near-maximal thresholds over F_{2^s}); experiments/s22/r633_ar.py.
