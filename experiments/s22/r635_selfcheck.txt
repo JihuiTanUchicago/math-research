@@ -1,0 +1,7 @@
+R100 graph tensors tight: 30/30; R130 padded: 30/30
+R101 d=4: projection to parts 1-3 injective and tight: 30/30
+R101 d=5: projection to parts 1-3 injective and tight: 30/30
+R114 k=3: full support tight 30/30; padded (R132) 30/30; projection to parts 1,2,D tight 5/30 (R097 route, superseded)
+R114 k=4: full support tight 30/30; padded (R132) 30/30; projection to parts 1,2,D tight 0/30 (R097 route, superseded)
+R128 hub+star supports tight: 30/30
+R129 subdivided join + stars tight: 30/30

@@ -1560,3 +1560,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 634 (2026-12-02)
 - R132: near-maximal partition rank (order >= 4) large and coNP-hard. Proof correction for R114/R120: prk = VC(H) via GR_D <= prk (R097 projection to {1,2,D} need not be an antichain); paper corrected; experiments/s22/r634_prk.py.
+
+## Round 635 (2026-12-02)
+- Self-check of R097/labelling-lemma uses (proofs/SELFCHECK_CLAUDE_2026-12-02b.md, experiments/s22/r635_selfcheck.py): only gap is the R114/R120 prk route (fixed in round 634); citation fixes in R130 (R107) and R131 (R104).
