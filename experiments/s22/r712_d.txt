@@ -1,0 +1,1 @@
+d 4 STATS {'not all rank 1': 14, ('max bad per group', 0): 30, ('max bad per group', 1): 2, ('mixed', 'R158 choice exists', True, 'all are PIM', True): 32}

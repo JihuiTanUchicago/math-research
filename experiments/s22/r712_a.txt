@@ -1,0 +1,1 @@
+d 3 STATS {'not all rank 1': 1449, 'surround among value-distinct non-vanishing choices': 12, ('mixed', 'value-distinct choice exists', True, 'all such PIM', False, 'some PIM', True): 12, ('mixed', 'value-distinct choice exists', True, 'all such PIM', True, 'some PIM', True): 6006}

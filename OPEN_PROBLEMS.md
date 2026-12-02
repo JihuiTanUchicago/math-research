@@ -414,6 +414,7 @@ Let Z be a tight all-pairs value-degree-2 linear support with d a-values. Call a
 
 ## C708: two-step plan for C707 (round 708)
 
+Update (round 712): R158 proves Lemma F for every full restriction whose a-group matrices all have rank one (mixed types). Lemma F now reduces to: a full restriction with rank-2 group matrices implies a perfect induced matching (or: some full restriction has no rank-2 group, C708(b) at the level of actual restrictions).
 Update (round 711): R157 proves Lemma F (actual vectors, any field) when all group matrices have rank one and the same type; remaining: mixed types (in F2 samples 5967 mixed vs 3080 uniform all-rank-1 restrictions at d = 3) and rank-2 groups.
 Update (round 710): R156 reduces (a) for all-rank-1 cases to excluding alternating share/mate cycles inside type-c groups (b-values) or type-b groups (c-values) among possible cells. Rank reduction (b) at the propagation level: on 54,485 random connected tight all-pairs supports (d = 3: 51704, d = 4: 2781; r710_rank1.py) a consistent case exists iff a consistent all-rank-1 case exists iff a PIM exists.
 Update (round 709): (a) is false for actual full restrictions with 'carrier' read-off (F071: a d = 2 all-rank-1 full restriction over every field whose carriers share a b-value; the PIM uses the non-carriers). (a) is kept only at the propagation level (cells not forced to vanish).

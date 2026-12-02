@@ -1822,3 +1822,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 711 (2026-12-02)
 - R157 (PENDING AUDIT): Lemma F for full restrictions whose group matrices all have rank one and the same type (any field): orientation of the b-value path/cycle graph, with nonzero coordinates propagating through vanishing off-diagonal entries.
+
+## Round 712 (2026-12-02)
+- R158 (PENDING AUDIT): Lemma F for every full restriction whose group matrices all have rank one (mixed types), via 'bad' cells and joint orientation of the b-value and c-value graphs. Remaining for Lemma F: rank-2 groups.
