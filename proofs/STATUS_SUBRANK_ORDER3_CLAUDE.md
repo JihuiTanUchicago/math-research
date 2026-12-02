@@ -1,4 +1,4 @@
-# Status: NP-hardness of order-3 subrank (Claude, updated round 700, 2026-12-02)
+# Status: NP-hardness of order-3 subrank (Claude, updated round 720, 2026-12-02)
 
 All results below are PENDING AUDIT. Notation: a support Z is a set of cells (a, b, c); "value degree 2" means every coordinate value lies in at most two cells; tight supports have a constant-sum labelling and are linear (two cells share at most one value). A centre is a cell with no private value. nu_ind(Z) is the largest induced matching. Q is subrank.
 
@@ -63,3 +63,22 @@ Proved pieces of route B: Lemma K' (round 699: if some optimal restriction has a
 - L*: 61/61 tight F2 cases with adjacent centres; failures only on non-tight supports.
 - Lemma F: 204351 (F2) and 42017 (F3) full tight supports; clean full restrictions in 173185/173185.
 - Claw lemma: about 165000 random and 1580 certificate-free sparse F2 images.
+
+
+## 6. Progress rounds 701-719 (route B)
+
+Lemma K (C698):
+- R150: with (B, C) fixed, a zero A-column is reachable iff the group matrices M_p are linearly dependent (the (B, C)-image is not 1-concise) iff the off-diagonal patterns do not span ker A. Corollaries: Lemma K for d > r^2; Lemma K' is the diagonal case.
+- R151: codimension-one normal form of the hard case: image = <r> + e_0 (x) L, L off-diagonal; basis changes of B, C cannot help.
+- F068, F069: one-sided and bounded local row moves do not suffice (about 99% local, not always).
+
+Lemma F (C676):
+- R152 (Groebner over Q), R153 (d = 4 census: 312 obstructions, none full over F2), R154 (two-cell group lemma and case-split Groebner: d <= 4 in characteristic 0), R155 (field-free zero/nonzero propagation kills every case: Lemma F for d <= 4 over EVERY field).
+- C707: a propagation-consistent case exists iff a perfect induced matching exists (22,359 random supports, d = 3..6); its hard direction implies Lemma F.
+- R156: conflict lemma for all-rank-1 consistent cases.
+- R157, R158: Lemma F for every full restriction whose group matrices all have rank one (any size, any field): choose non-vanishing, non-bad cells; orientation of the b-value graph (type-c groups) and c-value graph (type-b groups), nonzero coordinates propagate along paths through vanishing off-diagonal entries.
+- R159: Laplace deletion keeps fullness (Z - G_q full for a suitable q, at every output index).
+- Rank-2 groups (open): read-off rules R0-R9 (F070, F071, F073-F077) and Laplace reduction with vector-tied re-insertion (F078) all fail on rare cases (best: about 1 in 400 at d = 4); C708, C710 record the targets.
+
+Remaining for route B: Lemma K in general (C698) and the rank-2 case of Lemma F (C676 / C707 / C710).
+Literature check: pequalnp.com (open-goat/pequalnp-proofs, rounds 704-717): no work on subrank, slice rank or partition rank hardness; no overlap.
