@@ -1748,3 +1748,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 690 (2026-12-02)
 - Torus-degeneration shrink step tested (r690_lp.py): valid over every field (polynomial identities in t); from SAT restrictions it reaches a monomial restriction in 216899 cases and gets stuck in 14667; other restrictions rescue 588/600 stuck supports. Lemma F still open; the strategy needs a good choice of initial restriction.
+
+## Round 691 (2026-12-02)
+- Status document proofs/STATUS_SUBRANK_ORDER3_CLAUDE.md (reduction R136 + R145 + L*, proved results R135-R148, closed routes F059-F064, open C665, C676, C669, C685, evidence). Deficiency-k lemma analysed: immediate when ker A is a coordinate subspace; otherwise needs an a-factor torus degeneration (same obstruction as round 690).
