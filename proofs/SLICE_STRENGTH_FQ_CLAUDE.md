@@ -1629,3 +1629,8 @@ Following F074 (index swaps), indices and cells are chosen together. Rule R8 (F0
 ## Round 717: biased d = 4 data for R8 (F076)
 
 A SAT generator forcing a rank-2 group (r717_bias.py) gives many d = 4 restrictions with rank-2 groups; R8 passes 404 of 405. The single failure is a double swap: two R8-bad cells of two rank-1 groups carry each other's group index. Refinement to test next (R9): a bad rank-1 cell may carry an index k only if k belongs to the support S_q of a rank-2 group or its carried vector is pinned (R4-type), and no two picked bad cells may carry each other's group indices; re-run on all data sets (d = 3 random, d = 4 random and biased).
+
+
+## Round 718: R9 and a structural alternative
+
+R9 (F077) still fails on the double swap. Structural alternative (to develop): Laplace reduction of rank-2 groups. If p is a rank-2 group with S_p = {i, j}, apply R159 at index j: there is q with D[q, j] != 0 and Z - G_q full via (A'', B and C without row j). If q != p, group p restricted to the remaining indices becomes rank one (its vectors lie in span{e_i, e_j}); every other group's rank does not increase. Iterating removes all rank-2 groups at the cost of deleting groups, ending in an all-rank-1 full restriction of a sub-support Z' to which R158 applies with a vector-tied PIM. The open step is then a vector-tied extension lemma: re-insert the deleted groups one at a time using the deleted index's coordinates (b, c entries at index j) to choose the cell, which is exactly where the old row j carries information that the plain induction of F072 ignored.

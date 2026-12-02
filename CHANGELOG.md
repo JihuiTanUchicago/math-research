@@ -1843,3 +1843,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 ## Round 717 (2026-12-02)
 - F076: R8 passes 404 of 405 rank-2-biased d = 4 F2 restrictions (new SAT generator r717_bias.py); the failure is two bad cells swapping their groups' indices.
 - LITERATURE: pequalnp recheck (no overlap).
+
+## Round 718 (2026-12-02)
+- F077: R9 (bad cells carry only rank-2-support indices) passes 14,956 restrictions but not the F076 double swap; rule hunting R0-R9 paused in favour of a structural Laplace-reduction argument (notes round 718).
