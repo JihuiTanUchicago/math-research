@@ -1566,3 +1566,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 636 (2026-12-02)
 - R133: E[bias over F_{q^j}] <= (2+16j^2) q^{-jn} for random tensors over F_q (j prime <= n), via linear Cauchy-Davenport; GR largeness over fixed F_q remains open (C636); experiments/s22/r636_ext.py.
+
+## Round 637 (2026-12-02)
+- R134: GR >= (1-eps) n - 1 with probability >= 1 - D(n,eps)/q (large fields), via a slice-space avoidance criterion; C636 updated with the fixed-q obstruction.
