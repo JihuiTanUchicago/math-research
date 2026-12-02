@@ -1627,3 +1627,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 654 (2026-12-02)
 - Q(W + W) = 2 over every field: bilinear-form reformulation and Step 1 (each M_i has t1 t2 = 0); Step 2 open.
+
+## Round 655 (2026-12-02)
+- R140: Q(W + W) = 2 over every field (case analysis on the slice space; first one-shot case of C584).
