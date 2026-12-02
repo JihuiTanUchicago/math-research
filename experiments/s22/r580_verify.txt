@@ -1,0 +1,9 @@
+6 found
+7 none
+witness of size 6 (restriction of T(x)T to these coordinates is the unit tensor <6>):
+   (('v0', 'v0'), ('v1', 'v1'), ('p01', 'p01'))
+   (('v0', 'v3'), ('v1', 'p23'), ('p01', 'v2'))
+   (('p12', 'v3'), ('v1', 'v4'), ('v2', 'p34'))
+   (('v3', 'v0'), ('p23', 'v1'), ('v2', 'p01'))
+   (('v3', 'p12'), ('v4', 'v1'), ('p34', 'v2'))
+   (('v3', 'v3'), ('v4', 'v4'), ('p34', 'p34'))

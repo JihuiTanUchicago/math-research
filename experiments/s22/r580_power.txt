@@ -1,0 +1,3 @@
+n=1: |supp|=4, max induced matching 2, (GR(T))^n = 2, Q~^n = 2.83
+n=2: |supp|=16, max induced matching 6, (GR(T))^n = 4, Q~^n = 8.00
+n=3: |supp|=64, max induced matching 14, (GR(T))^n = 8, Q~^n = 22.63

@@ -523,3 +523,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 533: analysis.
 
 - Round 534: planning.
+- R110 <- labelling lemma (R100), Strassen tight-tensor formula (CVZ Thm 4.4, Cor 4.5), KMZ Q <= GR <= SR; finite witness r580_verify.py.

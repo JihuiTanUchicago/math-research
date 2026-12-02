@@ -535,3 +535,22 @@ Coverage of R108 with W (r578_W.py): the bound max{VC(Z') : Z' subset Z, Z' in W
 
 Plane P = {(a,b,c) in [3]^3 : a+b+c = 2}. The torus (scalings of x, y, z) acts on the six coefficients with a character lattice of rank 6, so generic coefficients are equivalent to all ones, i.e. truncated polynomial multiplication: T(x,y,.) = 0 iff x(t) y(t) = 0 mod t^3 for x(t) = x_0 + x_1 t + x_2 t^2, y(t) likewise. Over a field this holds iff v(x) + v(y) >= 3 (v = t-adic valuation), and the locus with v(x) = i has dimension (3 - i) + i = 3; hence dim Z = 3 and GR = 3 = sc. Exact.
 n = 4 gap supports (r579_gap4.py, random coefficients, F_13, F_17, F_19): GR estimates 2.95, 3.92, 3.92 against sc = 3, 4, 4. No counterexample to C576 among tested supports.
+
+## Round 580: asymptotic subrank of graph tensors; powers of geometric rank (R110)
+
+Tool. Strassen (Str91 Lemma 5.1, Prop 5.4; restated in Christandl-Vrana-Zuiddam arXiv:1709.07851 Thm 4.4, Cor 4.5): if a 3-tensor f has a tight support Phi (injective u_i : I_i -> Z with u_1+u_2+u_3 = 0 on Phi), then Q~(f) = max_{P in P(Phi)} min_i 2^{H(P_i)}. CVZ: for tight tensors asymptotic slice rank equals asymptotic subrank.
+The constant-sum labelling lemma (R100 construction) is exactly a tightness certificate, so for the R100 graph tensors
+  Q~(T_G) = asymptotic slice rank(T_G) = 2^{h*(G)},  h*(G) = max_P min_i H(P_i)  (P over edges),
+a concave maximization, solvable to additive accuracy eps in time poly(|G|, log 1/eps).
+
+Example T (path with 4 edges, 3x3x3, four 0/1 terms):
+  T = x_{v0} y_{v1} z_{p01} + x_{p12} y_{v1} z_{v2} + x_{v3} y_{p23} z_{v2} + x_{v3} y_{v4} z_{p34}.
+Tight: labels v0=0, p12=1, v3=2; v1=0, p23=-1, v4=1; p01=0, v2=-1, p34=-3 (all sums 0, injective per part).
+(a) sr(T) = GR(T) = Q(T) = 2: the slices at x_{v3}, y_{v1} cover, and {e1, e4} is an induced matching (Q >= 2); Q <= GR <= sr.
+(b) Q(T (x) T) >= 6: the six support elements listed in experiments/s22/r580_verify.txt pairwise differ in all three coordinates and are the only support elements in the product of their coordinate sets, so restriction gives the unit tensor <6>. (No induced matching of size 7; n = 3: induced matching of size 14 > 8.)
+(c) Hence GR(T (x) T) >= 6 > 4 = GR(T)^2 and sr(T (x) T) >= 6 > sr(T)^2, over every field.
+(d) Uniform P gives H(P_i) = 3/2 for all i, so Q~(T) >= 2^{3/2}; numerically h* = 1.5000 (Clarabel), so lim GR(T^n)^{1/n} >= 2^{3/2} > GR(T) = 2.
+KMZ show GR is not submultiplicative across different factors (matrix multiplication factored as <m,1,1>(x)<1,m,1>(x)<1,1,m>, Remark 6.3) and that asymptotic GR can be below GR (W tensor, Remark 6.5). (c)-(d) give the opposite direction for powers of a single tight tensor; we did not find this stated.
+
+Graph-tensor data (r580_asym.txt, 20 random 3-partite graphs of max degree 3 with 4 to 20 vertices per part): Q~/nu in [1.35, 1.47], VC/Q~ in [0.71, 0.85]. So the asymptotic quantities exceed VC = sr = GR by about 25 percent and are polynomial-time computable on this family: the NP-hardness of R100/R103 does not survive regularization (assuming P != NP, no reduction through these families can make Q~ or asymptotic slice rank hard).
+Small cases (r580_small.txt): paths P_k: Q~ = 1, 2, 2.83, 3, 3.97, 4.74 for k = 2..7 edges; C3: 1.89 (= W-type value 2^{h(1/3)}); C6: 3.78; C9: 5.67 (VC 5); K_{3,3}: 3.

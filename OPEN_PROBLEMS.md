@@ -236,3 +236,8 @@ Is Q(T_G) = nu(G) (matching number) for the R100 graph tensors? Proved: nu(G) <=
 ## C576: geometric rank for generic coefficients (round 576)
 
 For an antichain support and generic nonzero coefficients, is GR = slice covering number? True on the private-vertex/matching class for all nonzero coefficients (R107) and whenever Z contains a class member with the same cover number (R108, about 90 percent of random supports); point counts support it on the remaining tested supports. Fails for special coefficients (Levi-Civita, F038).
+
+
+## C580: asymptotic geometric rank of graph tensors (round 580)
+
+For the R100 graph tensors, is lim GR(T_G^n)^{1/n} equal to Q~(T_G) = 2^{max_P min_i H(P_i)} (as for slice rank on tight tensors, CVZ)? For the 4-edge path tensor: is GR(T (x) T) = 6 (lower bound 6 from an induced matching; Q~^2 = 8)? A positive answer would show asymptotic GR is polynomial-time computable on a family where GR is NP-hard (R103, R110).

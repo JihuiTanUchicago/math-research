@@ -20,3 +20,11 @@
 Target (A). First step: decide whether, for a multilinear 4-tensor with a Gale-antichain support, a (2,2) product \(g(x_1,x_2)h(x_3,x_4)\) can lower the
 hitting-type bound, i.e. whether \(\mathrm{prk}(f)\ge\mathrm{hs}(\mathrm{supp}f)\) can fail; test the R092/R093 instances (hitting set, vertex cover) by computing
 partition rank exactly on tiny cases (SAT over \(\mathbb F_2\), set-multilinear 4-tensors) and compare with the hitting value.
+
+
+## Round 580 assessment
+(a) asymptotic subrank / spectrum of graph tensors: highest value now, because the labelling lemma is a tightness certificate and Strassen's formula applies directly. Chosen; result R110.
+(b) border slice / partition rank hardness: border slice rank of tight antichain supports may drop below VC (degenerations); needs a new lower-bound tool. Later.
+(c) older archive targets: no item reachable with stratification in one round.
+(d) C576 general: combinatorial; lower priority than (a).
+Next: C580 (asymptotic GR), exact Q(T(x)T) for the path tensor, closed form of h*(G) for paths and cycles.

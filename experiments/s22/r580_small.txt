@@ -1,0 +1,14 @@
+path 2 edges: |E| 2 nu 1 VC 1 Q~ 1.0000
+path 3 edges: |E| 3 nu 2 VC 2 Q~ 2.0000
+path 4 edges: |E| 4 nu 2 VC 2 Q~ 2.8284
+path 5 edges: |E| 5 nu 3 VC 3 Q~ 3.0000
+path 6 edges: |E| 6 nu 3 VC 3 Q~ 3.9685
+path 7 edges: |E| 7 nu 4 VC 4 Q~ 4.7397
+cycle C3: |E| 3 nu 1 VC 2 Q~ 1.8899
+cycle C6: |E| 6 nu 3 VC 3 Q~ 3.7798
+cycle C9: |E| 9 nu 4 VC 5 Q~ 5.6696
+edge: |E| 1 nu 1 VC 1 Q~ 1.0000
+star K13: |E| 3 nu 1 VC 1 Q~ 1.0000
+K_{2,2}: |E| 4 nu 2 VC 2 Q~ 2.0000
+K_{3,3}: |E| 9 nu 3 VC 3 Q~ 3.0000
+triangle: |E| 3 nu 1 VC 2 Q~ 1.8899

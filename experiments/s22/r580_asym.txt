@@ -1,0 +1,21 @@
+matching check: 2^h* = 5.0 (expect 5)
+n/part 4 |E| 18 nu 6 Q~ 8.653 VC 7 VC/Q~ 0.809 Q~/nu 1.442
+n/part 4 |E| 17 nu 6 Q~ 8.285 VC 7 VC/Q~ 0.845 Q~/nu 1.381
+n/part 4 |E| 17 nu 6 Q~ 8.422 VC 7 VC/Q~ 0.831 Q~/nu 1.404
+n/part 4 |E| 18 nu 6 Q~ 8.653 VC 7 VC/Q~ 0.809 Q~/nu 1.442
+n/part 6 |E| 26 nu 9 Q~ 12.669 VC 10 VC/Q~ 0.789 Q~/nu 1.408
+n/part 6 |E| 25 nu 9 Q~ 12.162 VC 9 VC/Q~ 0.740 Q~/nu 1.351
+n/part 6 |E| 26 nu 9 Q~ 12.673 VC 10 VC/Q~ 0.789 Q~/nu 1.408
+n/part 6 |E| 26 nu 9 Q~ 12.622 VC 9 VC/Q~ 0.713 Q~/nu 1.402
+n/part 8 |E| 35 nu 12 Q~ 16.989 VC 13 VC/Q~ 0.765 Q~/nu 1.416
+n/part 8 |E| 35 nu 12 Q~ 17.036 VC 14 VC/Q~ 0.822 Q~/nu 1.420
+n/part 8 |E| 36 nu 12 Q~ 17.307 VC 14 VC/Q~ 0.809 Q~/nu 1.442
+n/part 8 |E| 35 nu 12 Q~ 17.098 VC 13 VC/Q~ 0.760 Q~/nu 1.425
+n/part 12 |E| 50 nu 17 Q~ 24.141 VC 19 VC/Q~ 0.787 Q~/nu 1.420
+n/part 12 |E| 53 nu 18 Q~ 25.707 VC 21 VC/Q~ 0.817 Q~/nu 1.428
+n/part 12 |E| 53 nu 18 Q~ 25.743 VC 20 VC/Q~ 0.777 Q~/nu 1.430
+n/part 12 |E| 52 nu 17 Q~ 25.032 VC 20 VC/Q~ 0.799 Q~/nu 1.472
+n/part 20 |E| 87 nu 30 Q~ 42.458 VC 32 VC/Q~ 0.754 Q~/nu 1.415
+n/part 20 |E| 86 nu 30 Q~ 42.323 VC 32 VC/Q~ 0.756 Q~/nu 1.411
+n/part 20 |E| 88 nu 30 Q~ 42.750 VC 33 VC/Q~ 0.772 Q~/nu 1.425
+n/part 20 |E| 85 nu 30 Q~ 41.406 VC 32 VC/Q~ 0.773 Q~/nu 1.380

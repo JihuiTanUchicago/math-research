@@ -1390,3 +1390,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 579 (2026-12-02)
 - C576: plane {a+b+c=2} settled exactly (GR = 3 = sc); remaining n=4 gap supports agree numerically. Paper: R108, R109, Levi-Civita remark. Status file STATUS_CLAUDE_2026-12-02a.md.
+
+## Round 580 (2026-12-02)
+- Direction (a), asymptotic spectrum. R110: graph tensors are tight, so Q~ = asymptotic slice rank = 2^{max_P min H(P_i)} is polynomial-time computable (exceeds VC by about 25 percent); explicit 4-term tensor with GR = sr = 2 and Q(T(x)T) >= 6, so GR(T(x)T) > GR(T)^2. C580 added. Experiments r580_*.
