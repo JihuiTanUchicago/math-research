@@ -173,6 +173,24 @@ Let $H$ be a 3-partite 3-uniform hypergraph in which every edge has a private ve
 The equations are $f_c=\sum_{e_3=c}c_e\,x_{e_1}y_{e_2}$. A private $c$ gives a monomial; at a non-private $c$ every edge is the (unique) $M$-edge at $c$ or has a private $x$- or $y$-coordinate. Stratifying by the exact zero set $S$ of $x$- and $y$-coordinates and letting $L(c)$ be the surviving edges at $c$, a nonempty piece has $|L(c)|\ne1$ for all $c$ and codimension $|S|+|\{c:|L(c)|\ge2\}|$ (solve for a private coordinate of a surviving edge). Charging zero coordinates and the $c$ with $L(c)\neq\emptyset$ gives a vertex cover, and a minimum cover without private vertices (adjusted where $|L(c)|=1$) gives a nonempty piece of codimension $\mathrm{VC}(H)$.
 \end{proof}
 
+
+\begin{theorem}[R109, extending R107]
+The conclusion $\mathrm{GR}(T_Z)=\mathrm{VC}(Z)$ (all nonzero coefficients) holds whenever some part $g$ has the property that every $g$-vertex is private or carries at most one edge without a private coordinate in the other two parts.
+\end{theorem}
+The proof of R107 uses only this property (and geometric rank is symmetric in the three factors).
+
+\begin{remark}[coefficients matter; F038]
+The Levi-Civita tensor $\varepsilon=\sum_{\sigma\in S_3}\mathrm{sgn}(\sigma)\,x_{\sigma1}y_{\sigma2}z_{\sigma3}$ has antichain support and $\sr=\mathrm{sc}=3$, but $\varepsilon(x,y,\cdot)=x\times y$ vanishes exactly on parallel pairs, so $\mathrm{GR}(\varepsilon)=2$. Thus geometric rank is not determined by an antichain support.
+\end{remark}
+
+\begin{theorem}[R108]
+For a support $Z$ and generic coefficients, $\mathrm{GR}\ge\max\{\mathrm{VC}(Z'):Z'\subseteq Z\text{ of the type in R109}\}$.
+\end{theorem}
+\begin{proof}
+$\{c:\mathrm{GR}(T_c)\le r\}$ is closed in the coefficient space (monotonicity of GR under degeneration, KMZ), so generic GR is the maximum over coefficient vectors; setting the coefficients outside $Z'$ to zero is a specialization.
+\end{proof}
+For example the Levi-Civita support contains the matching $\{012,120,201\}$, so its generic geometric rank is $3$.
+
 \begin{theorem}[R106]
 For the order-$d$ graph tensors of R101 the geometric rank $\mathrm{GR}_d$ (codimension of $\{T(x_1,\dots,x_{d-1},\cdot)=0\}$) equals $\mathrm{VC}(G)$. Hence $\mathrm{GR}_d$ is UG-hard to approximate within $2(d-1)/d-\varepsilon$ and NP-hard within $100/99-\varepsilon$.
 \end{theorem}
@@ -200,7 +218,7 @@ For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb 
 \section{Open problems}
 \begin{itemize}\setlength\itemsep{0pt}
 \item Question 6.1 of arXiv:2607.21015: is $\mathrm{str}(f_T)=\prk(T)$ for multilinear forms? For $d=4$ we can show strength $\le2$ implies $\prk\le2$ only conditionally on a lemma about pencils of quadrics; quartic strength hardness would follow from the case of copy tensors.
-\item Geometric rank versus slice covering number on antichain supports: equality holds on the private-vertex/matching class for all nonzero coefficients (R107) but fails in general: the Levi-Civita tensor has antichain support, $\sr=\mathrm{sc}=3$ and $\mathrm{GR}=2$. Does equality hold for generic coefficients?
+\item Geometric rank versus slice covering number on antichain supports: equality holds on the private-vertex/matching class for all nonzero coefficients (R107) but fails in general: the Levi-Civita tensor has antichain support, $\sr=\mathrm{sc}=3$ and $\mathrm{GR}=2$. Does equality hold for generic coefficients? (R108 settles this for 199 of 200 random supports with $n=3$ and 57 of 60 with $n=4$; the remaining ones agree numerically.)
 \item Partition rank of 4-tensors with pair-injective antichain support, and the two-split covering formula.
 \item Complexity of subrank: for the graph tensors $\nu(G)\le Q(T_G)\le\mathrm{VC}(G)$, and $Q=\nu$ in all computed cases.
 \end{itemize}

@@ -1387,3 +1387,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 578 (2026-12-02)
 - R109 (PENDING AUDIT): GR = VC on class W (condition (P)); R108 coverage improved to 199/200 (n=3), 57/60 (n=4); plane gap support has generic GR = sc numerically.
+
+## Round 579 (2026-12-02)
+- C576: plane {a+b+c=2} settled exactly (GR = 3 = sc); remaining n=4 gap supports agree numerically. Paper: R108, R109, Levi-Civita remark. Status file STATUS_CLAUDE_2026-12-02a.md.
