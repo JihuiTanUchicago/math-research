@@ -1657,3 +1657,7 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 664 (2026-12-02)
 - F060: with non-adjacent centres the cell graph is a subdivided cubic multigraph; uniform subdivisions give no hard instances (m = 2: nu_ind = |E| + P(K) with P(K) = n/4 on 120/120 random cubic graphs; m = 1, 3: 2-factor problems). The R136 hardness lives on centre-centre edges. C663 note added.
+
+### R034 rank-14 relaxation certificate
+
+303 multiplied assignments cover every one of the 37,910,278 two-coordinate augmentations of the 133-equation seed on the all-threes leaf. A tested three-coordinate augmentation also has an explicit relaxation witness. Five unrestricted attempts returned UNKNOWN. All 54 leaves remain pending. The restart seed has 196 coordinates. [English proof and replay](experiments/exterior-lb/r034_generalization/decision_p7/CORE_PAIR_COVER.md).

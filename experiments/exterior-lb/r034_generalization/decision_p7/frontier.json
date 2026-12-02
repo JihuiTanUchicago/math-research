@@ -1166,6 +1166,57 @@
       "arm": "shear",
       "seed_in": "representative-final.json",
       "seed_out": "paired-next.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 90,
+      "result": "unknown",
+      "log": "core-first.log",
+      "seed_in": "paired-next.json",
+      "samples": "core-models.jsonl",
+      "seed_out": "core-restart.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 80,
+      "result": "unknown",
+      "log": "core-second.log",
+      "seed_in": "core-top.json",
+      "samples": "core-more.jsonl",
+      "seed_out": "core-restart.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 100,
+      "result": "unknown",
+      "log": "core-probe.log",
+      "seed_in": "core-170.json",
+      "samples": "core-probe-models.jsonl",
+      "seed_out": "core-restart.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 60,
+      "result": "unknown",
+      "log": "core-triple.log",
+      "seed_in": "core-triple.json",
+      "samples": "core-triple-models.jsonl",
+      "seed_out": "core-restart.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 90,
+      "result": "unknown",
+      "log": "core-union14.log",
+      "seed_in": "core-restart.json",
+      "seed_out": "core-next.json",
+      "samples": "core-union-models.jsonl",
+      "refinement_batch": 7
     }
   ],
   "unsat_to_certify": [],

@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -377,6 +377,11 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     raise RuntimeError(result)
                 factors, observed = read_candidate()
                 errors = observed ^ target_masks
+                if sample_file is not None:
+                    import json
+                    encoded = [[format(sum(1 << pair_index[tuple(v for v in range(n) if m >> v & 1)]
+                                           for m in factor), "x") for factor in pair] for pair in factors]
+                    print(json.dumps(encoded),file=sample_file,flush=True)
                 if not errors:
                     print("sat",flush=True)
                     break
@@ -429,6 +434,7 @@ if __name__ == "__main__":
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
     parser.add_argument("--dual-seed")
+    parser.add_argument("--samples",help="new JSONL file for compact relaxation assignments")
     parser.add_argument("--factor-shear",action="store_true",help="shorten the XORs in each exact dual")
     parser.add_argument("--exact-duals",action="store_true")
     parser.add_argument("--projected-cuts",type=int,default=0)
@@ -475,5 +481,8 @@ if __name__ == "__main__":
         dual_seed = json.loads(Path(args.dual_seed).read_text())
         if not args.refinement_batch:
             parser.error("--dual-seed requires coefficient refinement")
-    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear)
-
+    from contextlib import nullcontext
+    if args.samples and not args.refinement_batch:
+        parser.error("--samples requires coefficient refinement")
+    with (open(args.samples,"x") if args.samples else nullcontext()) as samples:
+        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples)

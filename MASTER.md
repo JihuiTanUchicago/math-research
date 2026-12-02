@@ -279,3 +279,7 @@ Three coefficient functionals yield exact bilinear constraints of ranks 20, 58, 
 ### R034 matched rank-14 dual measurements
 
 The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and without the three duals. Exact elementary basis changes reduced input occurrences from 28847 to 22876. Four measurements closed no leaf. The restart union has 133 coordinates, with 54 leaves pending. [Proof and actual comparisons](experiments/exterior-lb/r034_generalization/decision_p7/PAIRED_DUALS.md).
+
+### R034 rank-14 relaxation certificate
+
+303 multiplied assignments cover every one of the 37,910,278 two-coordinate augmentations of the 133-equation seed on the all-threes leaf. A tested three-coordinate augmentation also has an explicit relaxation witness. Five unrestricted attempts returned UNKNOWN. All 54 leaves remain pending. The restart seed has 196 coordinates. [English proof and replay](experiments/exterior-lb/r034_generalization/decision_p7/CORE_PAIR_COVER.md).
