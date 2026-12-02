@@ -1,0 +1,1 @@
+STATS {'vanishing deletion': 79393, 'fallback brute force': 111269, ('output is PIM', True): 111269, 'case (i)': 80088, 'case (ii)': 5802}

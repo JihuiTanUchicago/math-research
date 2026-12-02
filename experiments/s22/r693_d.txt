@@ -1,0 +1,1 @@
+STATS {'case (ii)': 3953, 'finished (empty)': 71933, ('output is PIM', True): 73439, 'case (i)': 52804, 'vanishing deletion': 52288, 'fallback brute force on nonempty all-pairs remainder': 1506}
