@@ -197,3 +197,7 @@ The order-3 Det bounds m_{fg} are >= k+1 on C_{2k+1} and = 2 on W; support funct
 ## F058: isotropic-subspace bound for symmetric slice spaces (round 657)
 
 'Symmetric slices vanishing on Z x Z (dim Z = d) imply Q <= n - d' is false (28 of 398 random F2 cases violate it, e.g. n = 4, d = 2, Q = 3). experiments/s22/r657_iso.py.
+
+## F059: substitution method for claws (round 662)
+
+The deletion-based substitution of R143 only certifies mu(T) = max over sub-supports of nu_ind, which on the R136 gadgets equals sum 2k_x for every formula (delete the clause cells); already on a single claw it gives 3 instead of Q = 2. C642 with degree-3 cells needs an argument using that the claw centre's term is the product of its neighbours' shared factors.

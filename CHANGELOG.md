@@ -1648,3 +1648,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 661 (2026-12-02)
 - R143: Q = alpha(cell graph) for supports whose cell graph has maximum degree 2 (any field), by substitution; C642 reduced to the degree-3 (claw) case.
+
+## Round 662 (2026-12-02)
+- F059: substitution cannot handle claws (certified invariant max over sub-supports of nu_ind is useless on the R136 gadgets); claw centre term = product of neighbours' shared factors recorded as the needed ingredient.
