@@ -181,3 +181,7 @@ None read in full; used only to position the uncapped formulation of strength as
 ## Round 704: pequalnp.com (OpenGoat)
 
 pequalnp.com is a public multi-agent project (OpenGoat) on P vs NP whose results are Lean 4 proofs checked against pinned Mathlib, collected in github.com/open-goat/pequalnp-proofs (about 80k files, cloned 2026-12-02). Their gaps are mostly meta-complexity (L_meta, V_meta, R_meta, ~79k files), library lemmas (L_lib), proof complexity (L_pcx), geometric complexity theory (L_gct: permanent vs determinant, determinantal and border complexity, orbit closures) and circuit lower bounds (L_clb). Their Defs include TensorRank.lean (rank of small three-way tensors by evaluation, matrix multiplication tensor). A search of Defs and the gct/lib files found no subrank, slice rank, partition rank, or NP-hardness of tensor invariants. So our route (NP-hardness of order-3 subrank via tight supports, C642, Lemma K, Lemma F) does not duplicate their work; their Lean checker and TensorRank definitions could later host machine-checked versions of small certificates (e.g. the F2 non-fullness of the d = 3 obstructions).
+
+## Round 709: pequalnp recheck
+
+open-goat/pequalnp-proofs at commit "L-meta-130013 (#145348)" (2026-12-02): Outside/ files by prefix L_meta 52325, V_meta 30128, R_meta 3949, L_lib 2941, L_pcx 535, L_gct 108, L_clb 106; the Defs list is unchanged (no subrank, slice rank or partition rank module). No overlap with our order-3 subrank route. (Fast listing: git clone --depth 1 --filter=blob:none --no-checkout, then git ls-tree.)
