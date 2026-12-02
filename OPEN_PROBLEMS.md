@@ -371,6 +371,10 @@ C676 update (round 677): induction through a private-a cell reduces Lemma F to o
 
 C676 update (round 679): holds on 42017/42017 F3 full supports (r679_f3.py); the covered-index pattern version is false in every characteristic (cancellation inside 2-cell groups). Remaining: surround-type obstructions in the full case.
 
+## C682: perfect induced matching (round 682)
+
+Is it NP-hard to decide whether a tight support with every value in at most two cells has an induced matching using all values of its a-coordinate (PIM)? Equivalent SAT form: binary choice per two-cell a-group, 2-clauses for shared b/c values, 3-clauses (y or not u or not v) for surround. With Lemma F (C676) this would give NP-hardness of order-3 subrank (Q >= d is then equivalent to PIM). If PIM is polynomial, the Lemma F route cannot give hardness.
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?

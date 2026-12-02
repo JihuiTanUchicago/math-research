@@ -1719,3 +1719,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 681 (2026-12-02)
 - Lemma F recast as sparsification: minimum-weight full restrictions are monomial (= induced matchings using all a-values); on test supports all minimum-weight restrictions are clean, but 2-flip local descent gets stuck (36/840), so structured moves are needed (r681_enum.py).
+
+## Round 682 (2026-12-02)
+- Row-replacement sparsification move analysed (needs column conditions that fail in general). P2 reformulated: Lemma F gives hardness iff 'perfect induced matching' (PIM: induced matching using all a-values) is NP-hard on tight supports; PIM is SAT with one binary choice per a-group, 2-clauses for shared values and 3-clauses (y or not u or not v) for surround; first hand-designed gadgets fail.
