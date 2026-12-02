@@ -1054,6 +1054,78 @@
       "refinement_batch": 1,
       "seed_in": "representative-next.json",
       "seed_out": "representative-final.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "log": "projected-leaf14.log",
+      "result": "unknown",
+      "seconds": 75,
+      "diagnostic_parent": false
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "log": "projected-leaf10.log",
+      "result": "unknown",
+      "seconds": 90,
+      "diagnostic_parent": false
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "log": "projected-parent9.log",
+      "result": "unknown",
+      "seconds": 65,
+      "diagnostic_parent": true
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "log": "projected-exact14.log",
+      "result": "unknown",
+      "seconds": 80,
+      "diagnostic_parent": false
+    },
+    {
+      "rho": 8,
+      "prefix": "33333333333333",
+      "log": "projected-sweep8.log",
+      "result": "unknown",
+      "seconds": 130,
+      "diagnostic_parent": false
+    },
+    {
+      "rho": 9,
+      "prefix": "000",
+      "log": "projected-sweep9.log",
+      "result": "unknown",
+      "seconds": 130,
+      "diagnostic_parent": false
+    },
+    {
+      "rho": 11,
+      "prefix": "33333333333333",
+      "log": "projected-sweep11.log",
+      "result": "unknown",
+      "seconds": 130,
+      "diagnostic_parent": false
+    },
+    {
+      "rho": 12,
+      "prefix": "33333333333333",
+      "log": "projected-sweep12.log",
+      "result": "unknown",
+      "seconds": 130,
+      "diagnostic_parent": false
+    },
+    {
+      "rho": 13,
+      "prefix": "33333333333333",
+      "log": "projected-sweep13.log",
+      "result": "unknown",
+      "seconds": 130,
+      "diagnostic_parent": false
     }
   ],
   "unsat_to_certify": [],

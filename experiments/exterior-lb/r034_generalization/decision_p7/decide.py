@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy"):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -341,6 +341,18 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                 assertions = packer.assertions(masks)
                 print(f"packed coordinates={len(masks)} vector equalities={len(assertions)}",flush=True)
                 return assertions
+            if dual_seed:
+                from projected_dual import cut, exact_pairing
+                for support in dual_seed:
+                    if (len(set(support)) != len(support) or
+                        any(m <= 0 or m >= 1 << n or m.bit_count() != 4 for m in support)):
+                        raise ValueError("invalid quartet functional")
+                    if exact_duals:
+                        lines.append(exact_pairing(support,target_masks,pairs,names))
+                        continue
+                    for name in "ab":
+                        lines.append(cut(support,[None]*p,target_masks,pairs,names[name]))
+                print(f"replayed duals={len(dual_seed)} mode={'exact' if exact_duals else 'two-sided'}",flush=True)
             lines.extend(activate(refinement_seed))
             if refinement_seed:
                 print(f"replayed coefficient assertions={len(refinement_seed)}",flush=True)
@@ -368,6 +380,21 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                 if not errors:
                     print("sat",flush=True)
                     break
+                if projected_cuts:
+                    from projected_dual import dual, cut
+                    vertices = sorted({v for quad in sorted(target)[:3] for v in quad})
+                    vertices += [v for v in range(n) if v not in vertices]
+                    for side, name in enumerate("ab"):
+                        left = [pair[side] for pair in factors]
+                        support = dual(left,target_masks,vertices[:12])
+                        if support:
+                            clause = cut(support,left,target_masks,pairs,names[name])
+                            reply = evaluate(clause)
+                            if reply:
+                                raise RuntimeError(reply)
+                            print(f"dual side={name} support=" + ",".join(map(str,support)),flush=True)
+                            projected_cuts -= 1
+                            break
                 # A violated coordinate must be a previously deferred equality.
                 assert errors <= deferred.keys()
                 batch = sorted(errors)[:refinement_batch]
@@ -401,6 +428,9 @@ if __name__ == "__main__":
     parser.add_argument("--full-word", action="store_true")
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
+    parser.add_argument("--dual-seed")
+    parser.add_argument("--exact-duals",action="store_true")
+    parser.add_argument("--projected-cuts",type=int,default=0)
     parser.add_argument("--packed-order",choices=("greedy","prefix"),default="greedy")
     parser.add_argument("--packed", action="store_true", help="pack activated off-target equations by coordinate triple")
     parser.add_argument("--refinement-seed", help="JSON array of distinct off-target quartet masks to assert initially")
@@ -437,5 +467,12 @@ if __name__ == "__main__":
         parser.error("gauge requires unrestricted factor coordinates")
     if args.orbit and args.rho != 14:
         parser.error("orbit-labelled factors are only searched at rho=14")
-    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order)
+    dual_seed = ()
+    if args.dual_seed:
+        import json
+        from pathlib import Path
+        dual_seed = json.loads(Path(args.dual_seed).read_text())
+        if not args.refinement_batch:
+            parser.error("--dual-seed requires coefficient refinement")
+    run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals)
 

@@ -1,0 +1,6 @@
+dual=1 terms=51 lambda=2 pairing_rank=20 target_value=1
+dual=1 terms=51 lambda=3 pairing_rank=20 target_value=1
+dual=2 terms=226 lambda=2 pairing_rank=58 target_value=0
+dual=2 terms=226 lambda=3 pairing_rank=58 target_value=1
+dual=3 terms=197 lambda=2 pairing_rank=58 target_value=1
+dual=3 terms=197 lambda=3 pairing_rank=58 target_value=1
