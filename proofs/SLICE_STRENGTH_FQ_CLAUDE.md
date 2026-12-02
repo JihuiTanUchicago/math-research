@@ -1655,3 +1655,8 @@ The propagation search of R155 (r707_prop2.alive_case) takes seconds per d = 5 s
 ## Round 723: C711 and the d = 6 census set-up
 
 C711 (pattern-level Lemma F) agrees with PIM on all random tight supports tested for d = 6, 7, 8 (OPEN_PROBLEMS C711). d = 6 census: 93255 partial matchings of 12 cells (counts 513, 6345, 93255, 1584555 for 8, 10, 12, 14 cells), 29 b-orbits under the 46080-element symmetry, about 2.7 million (b-orbit, c-matching) pairs. r723_chunk.py (fast 2-SAT r723_fast.py, verified against r683_pim.twosat on 2176 random supports) processes 5000 c-matchings of a dense orbit in about 130 s; the cost is dominated by building the SAT pattern instance for supports without PIM (about 0.15 s each at d = 6). Estimated total: many CPU hours; next: speed up the SAT construction (build clauses once per support shape, or filter by tightness first if cheaper) and run in resumable chunks.
+
+
+## Round 724: certificate families (C712) and d = 6 cost
+
+All d = 6 supports without PIM met in a sample are tight (193 of 193; tight_lp costs 2 ms), so tightness does not filter. A leaner encoder (r724_sat.py, verified: same answers as r722_sat on 2762 random d = 5 connected supports and on all d <= 4 obstructions) is only 2.2 times faster (about 70 ms per d = 6 support), so the full d = 6 census (about 2.7 million pairs) would take tens of CPU hours; postponed. Instead the certificate was analysed (r724_fam.py): rank-2 independence and out-of-support diagonal pairing are never needed; zero, diagonal carrier and SDR are always needed; off-diagonal pairing is needed for about two thirds of the d = 4 obstructions. This gives the leaner combinatorial target C712.

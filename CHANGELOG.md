@@ -1867,3 +1867,7 @@ Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten 
 ## Round 723 (2026-12-02)
 - C711 (new): pattern-level Lemma F; random evidence for d = 6, 7, 8 (no disagreement), exhaustive for d <= 5 (R160).
 - d = 6 census set-up: 29 b-orbits, 2.7 million pairs; r723_chunk.py with fast 2-SAT r723_fast.py (verified); throughput too low for one round, optimisation next.
+
+## Round 724 (2026-12-02)
+- C712 (new): Lemma F certificate needs only case zeroing, diagonal carrier, SDR and off-diagonal pairing (all d <= 4 obstructions and 600 random d = 5 no-PIM supports stay infeasible without the other families; r724_fam.py).
+- Faster pattern encoder r724_sat.py (verified against r722_sat); full d = 6 census postponed (tens of CPU hours).
