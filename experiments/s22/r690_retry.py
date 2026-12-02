@@ -26,12 +26,14 @@ def degenerates(H, B, C, d):
         if nxt is None: return False
         B, C = nxt
     return False
-stats = {'stuck supports': 0, 'rescued by another restriction': 0, 'never rescued (of 40 solutions)': 0}
-for line in open(sys.argv[1]):
-    if not line.startswith('stuck'): continue
-    H0 = ast.literal_eval(re.match(r'stuck (\[.*?\]) \[\[', line).group(1))
-    stats['stuck supports'] += 1
-    ok = any(degenerates(H, B, C, len(B)) for H, B, C in solutions(H0, 40))
-    stats['rescued by another restriction' if ok else 'never rescued (of 40 solutions)'] += 1
-    if stats['stuck supports'] >= int(sys.argv[2]): break
-print(stats)
+if __name__ == '__main__':
+    stats = {'stuck supports': 0, 'rescued by another restriction': 0, 'never rescued (of 40 solutions)': 0}
+    for line in open(sys.argv[1]):
+        if not line.startswith('stuck'): continue
+        H0 = ast.literal_eval(re.match(r'stuck (\[.*?\]) \[\[', line).group(1))
+        stats['stuck supports'] += 1
+        ok = any(degenerates(H, B, C, len(B)) for H, B, C in solutions(H0, 40))
+        stats['rescued by another restriction' if ok else 'never rescued (of 40 solutions)'] += 1
+        if not ok: print('UNRESCUED', H0, flush=True)
+        if stats['stuck supports'] >= int(sys.argv[2]): break
+    print(stats)

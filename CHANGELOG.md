@@ -1751,3 +1751,4 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 691 (2026-12-02)
 - Status document proofs/STATUS_SUBRANK_ORDER3_CLAUDE.md (reduction R136 + R145 + L*, proved results R135-R148, closed routes F059-F064, open C665, C676, C669, C685, evidence). Deficiency-k lemma analysed: immediate when ker A is a coordinate subspace; otherwise needs an a-factor torus degeneration (same obstruction as round 690).
+- F065: on stuck supports only monomial full restrictions degenerate (e.g. 600 non-monomial of 624 full restrictions never shrink), so the torus-degeneration route to Lemma F is closed.

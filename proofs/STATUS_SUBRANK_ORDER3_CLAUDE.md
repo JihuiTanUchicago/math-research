@@ -36,6 +36,7 @@ As far as the round 674 literature search shows, NP-hardness of order-3 subrank 
 - F060: hard instances with non-adjacent centres via uniform subdivision (unnecessary after R145).
 - F061: linearity cannot replace tightness (Wagner support, Q = 3 > nu_ind = 2).
 - F063: claw additivity alone does not close the gadget gap (minimal excess piece: 4-cycle + pendant).
+- F065: torus degeneration by constant-sum labellings cannot prove Lemma F in general.
 - F064: full-factor route (Lemma F + PIM hardness) cannot give hardness, since PIM is 2-SAT (R146).
 - Meta: no polynomial-time computable upper bound can equal nu_ind on an NP-hard family unless P = NP, so a proof of L* must be a non-uniform local exchange argument.
 
