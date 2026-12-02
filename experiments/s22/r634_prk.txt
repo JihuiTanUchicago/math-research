@@ -1,0 +1,2 @@
+projections [(0, 0, ('p', 0)), (0, 0, ('p', 1))] -> share coordinates 1,2, so comparable under any orders: antichain fails
+cover number of padded hypergraph = VC + m: 40/40

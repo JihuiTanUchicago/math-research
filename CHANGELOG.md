@@ -1557,3 +1557,6 @@ The rank-14 all-threes restart rejected 102 additional models in 40 seconds. The
 
 ## Round 633 (2026-12-02)
 - R131: analytic rank version of R130 (largeness over every F_q by Markov; coNP-hardness of near-maximal thresholds over F_{2^s}); experiments/s22/r633_ar.py.
+
+## Round 634 (2026-12-02)
+- R132: near-maximal partition rank (order >= 4) large and coNP-hard. Proof correction for R114/R120: prk = VC(H) via GR_D <= prk (R097 projection to {1,2,D} need not be an antichain); paper corrected; experiments/s22/r634_prk.py.

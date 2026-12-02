@@ -972,3 +972,15 @@ Proof. (a) bias(T) = Pr_{x,y}[T(x,y,.) = 0]. For x, y both nonzero, T(x,y,.) is 
 Remarks. Largeness of GR >= (1-eps) n over a fixed F_q is not claimed: the known comparison AR >= (1 - log_q 2) GR (Cohen-Moshkovitz, Prop. 4.1) bounds GR from above, not below. Partition rank at order >= 4: R114 with R097 should carry over to the padded hypergraph (diagonal cells are allowed matching edges in the labelling lemma, and their projections stay injective); not registered here.
 
 Checks: experiments/s22/r633_ar.py: AR additivity under direct sums and AR(<1>) = 2 - log_q(2q-1) verified exactly over F_5; sampled mean bias of random tensors (n = 2, q = 3, 5; n = 3, q = 2) matches the exact expectation and is <= 3 q^{-n}.
+
+
+## Round 634: partition rank near-maximal (R132) and a correction to the proof of R114
+
+Correction (proof of R114, prk part). The paper derived prk(T_H) = VC(H) from R097 via the projection to parts {1,2,D}. That projection is injective (private index) but need not be an antichain: two hyperedges with the same vertices in parts 1 and 2 project to (v1,v2,p) and (v1,v2,p'), which are comparable under any orders. The statement survives with a different proof: GR_D <= prk <= sr (a partition-rank-one term has a factor avoiding x_D, which vanishes on a hypersurface; proof of R117), and GR_D(T_H) = VC(H) (zero set of the monomials prod_{v in e} x_v is the union of coordinate subspaces of vertex covers). So prk = VC(H) on the R114 tensors for every D >= 3; the same argument covers R120. Paper text corrected. The graph constructions of R101 (endpoints in two parts, private vertices elsewhere) are not affected.
+
+Theorem (R132). For every D >= 4 and rational 0 < eps < 1:
+(a) Largeness: over F_q, the fraction of tensors in F_q^{n x ... x n} (order D) with prk < ceil((1-eps) n) is at most 2^{Dn} q^{-eps n^D + O(n^2)}. (A partition-rank-one tensor is fixed by a bipartition (< 2^{D-1} choices) and two factors with at most n^{D-1} + n entries.)
+(b) Hardness: deciding prk(T) >= ceil((1-eps) n) for {0,1} order-D tensors is coNP-hard over every field; the same for sr and GR_D.
+Proof of (b). Take the R114 tensor T_H of a k-partite hypergraph (k = D-1; vertex cover NP-hard) and S = T_H (+) <m> (+) zero coordinates as in R130. The diagonal cells are disjoint edges of size D-1 whose last index is private, so GR_D(S) = VC(H) + m by the monomial argument, and prk(S) <= sr(S) <= slice covering number = VC(H) + m; with GR_D <= prk all three equal VC(H) + m. Choose m and padding so that ceil((1-eps) n) = t+1+m.
+
+Not covered: strength of forms (R116 is only within a factor 2, so the threshold cannot be pinned exactly); largeness of GR over a fixed F_q (only AR >= (1 - log_q 2) GR is known).

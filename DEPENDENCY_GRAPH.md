@@ -545,3 +545,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R129 <- R100, R103, R111, R128.
 - R130 <- R100, R103, labelling lemma, Sawin-Tao.
 - R131 <- R105, R130.
+- R132 <- R114, R117, R130.
