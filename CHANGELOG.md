@@ -1833,3 +1833,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 714 (2026-12-02)
 - F073: four admissibility rules for rank-2 groups tested on F2 data; R2 (SDR-carrying cell) allows surrounds (63/1428), R3 (strict badness) never surrounds but sometimes leaves no choice (650/1372); the correct rule lies in between and must use the vectors.
+
+## Round 715 (2026-12-02)
+- F074: vector-pinned badness R4 reduces read-off failures for rank-2 restrictions to 12/1463 (d = 3) and 0/11 (d = 4); remaining failures are index swaps between a rank-2 and a rank-1 group; free index choice for rank-2 groups (R5) is worse.

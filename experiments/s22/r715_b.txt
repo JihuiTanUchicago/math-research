@@ -1,0 +1,1 @@
+d 4 STATS {('V1', 'some SDR fully good', True, 'every SDR fully good', True): 11, ('V2', 'some SDR fully good', True, 'every SDR fully good', True): 11, ('V3', 'some SDR fully good', True, 'every SDR fully good', True): 11}
