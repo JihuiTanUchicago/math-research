@@ -1692,3 +1692,6 @@ One cubic functional excludes the pure spans of four archived assignments for ev
 
 ## Round 673 (2026-12-02)
 - F063: assuming the claw additivity rule, the hybrid bound is still 7 > 6 on the one-clause gadget; minimal excess piece is a 4-cycle plus pendant (Q = 2 = nu_ind over F2, F3). Two-leaf lemma data recorded (cheap certificates plus absorption; 18 residual m = 3 cases need a hyperdeterminant condition).
+
+## Round 674 (2026-12-02)
+- Literature check: no known NP-hardness of order-3 subrank; recorded in LITERATURE.md. Value-deletion (leaf) rule is the slice-rank bound and does not help. Meta-observation: no polynomial-time upper bound can match nu_ind on the gadgets unless P = NP. Paper open problems updated with the strategic map (PDF 17 pages).
