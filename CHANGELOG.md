@@ -1426,3 +1426,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 591 (2026-12-02)
 - F042 (factor 2 in R116 tied to Question 6.1). R117: border slice rank, border partition rank and border strength inherit the hardness factors (GR_D lower bound, closed conditions).
+
+## Round 592 (2026-12-02)
+- Literature check (Brand-Kaski-Wang 2026, Blaser et al. 2021, Swernofsky 2018); STATUS_CLAUDE_2026-12-02b.md; paper abstract and results table updated with R110-R117 and prior work.

@@ -10,6 +10,7 @@
 \begin{document}\maketitle
 \begin{abstract}
 We prove hardness and inapproximability results, over arbitrary fields, for several rank measures of tensors and polynomials that appear in algebraic complexity and additive combinatorics: partition rank, slice rank, strength (Schmidt rank) of cubic forms, slice strength, geometric rank and analytic rank. The main tools are (i) a copy construction with a contraction argument showing $\prk(C_k(T))=\sr(T)$, (ii) a constant-sum labelling lemma that makes graph-derived supports antichains, so that the Sawin--Tao covering lemma applies, (iii) a torus degeneration argument bounding slice rank by strength, and (iv) explicit stratifications computing geometric and analytic rank of graph tensors. Combined with known hardness of vertex cover, all these quantities are NP-hard to approximate within $100/99-\varepsilon$ (within $1.36-\varepsilon$ for large order) and Unique-Games-hard within $2(d-1)/d-\varepsilon$. All results are pending independent audit.
+For tensors of order $D$ the factors grow linearly in $D$ (via vertex cover on $k$-partite hypergraphs), also for the strength of degree-$D$ forms and for border slice rank, border partition rank and border strength; in contrast, the asymptotic slice rank, geometric rank and subrank of the same (tight) families are computable in polynomial time, while every fixed tensor power remains NP-hard. Prior work: exact NP-hardness of slice rank (Bl\"aser et al., SODA 2021) and of slice strength in characteristic zero (Brand--Kaski--Wang, arXiv:2607.02241).
 \end{abstract}
 
 \section{Introduction}
@@ -25,7 +26,11 @@ partition rank ($d\ge4$) & Thm.~\ref{thm} & as slice rank & $2(d-1)/d-\varepsilo
 strength of cubics & char.\ free & $100/99-\varepsilon$ & $4/3-\varepsilon$\\
 slice strength $S_{d-1,1}$ & char.\ free & as slice rank & $2(d-1)/d-\varepsilon$\\
 geometric rank & Thm.~\ref{R103} & $100/99-\varepsilon$ & $2(d-1)/d-\varepsilon$\\
-analytic rank over $\mathbb F_q$ & & $c<100/99$, every $q$ & $c<4/3$\\\hline
+analytic rank over $\mathbb F_q$ & & $c<100/99$, every $q$ & $c<4/3$\\
+order $D=k+1$: sr, prk, $S_{D-1,1}$, $\mathrm{GR}_D$ (R114) & & $k/2-1+1/(2k)-\varepsilon$ & $k/2-\varepsilon$\\
+strength of degree-$D$ forms (R116) & & $\tfrac12(k/2-1+1/(2k))-\varepsilon$ & $k/4-\varepsilon$\\
+border sr, border prk, border strength (R117) & & as above & as above\\
+asymptotic sr, GR, $Q$ on these families (R110, R111) & in P & -- & --\\\hline
 \end{tabular}
 \end{center}
 Related work used: the Sawin--Tao covering lemma (slice rank of an antichain-supported tensor equals its slice covering number; see Karam, arXiv:2311.03344, Prop.~1.3), KMZ's basic properties of geometric rank, the equality of Schmidt rank and slice rank for trilinear forms stated by Adiprasito--Kazhdan--Ziegler (arXiv:2102.03659, Remark~1.2), and hardness of vertex cover (Chleb\'{\i}k--Chleb\'{\i}kov\'a; Dinur--Safra; arXiv:1612.00156 for $k$-partite graphs). Theorem numbers R094--R106 refer to the research archive.

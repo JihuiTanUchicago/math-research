@@ -151,3 +151,7 @@ None read in full; used only to position the uncapped formulation of strength as
 - Gowers, The slice rank of a direct sum (arXiv:2105.08394). Used in R112.
 - Sachdeva-Saket, Nearly optimal NP-hardness of vertex cover on k-uniform k-partite hypergraphs (arXiv:1105.4175): factor k/2 - 1 + 1/(2k) - eps; Guruswami-Sachdeva-Saket (ECCC TR13-071) journal version, UG k/2 - eps (Guruswami-Saket ICALP 2010). Used in R114.
 - Bik-Draisma-Lampert-Ziegler, Strength and partition rank under limits and field extensions (arXiv:2502.10007), Prop 2.1: s(f) <= prk <= binom(d, floor(d/2)) s(f); Baily-Lampert (arXiv:2410.00248). Exponential constant, not used; R116 uses the singular-locus bound instead.
+- Brand-Kaski-Wang, Partition rank and algebraic circuit lower bounds (arXiv:2607.02241, ESA 2026): exact NP-hardness of slice strength S_{d-1,1} (d >= 3) and two-slice strength S_{d-2,1,1} (d >= 4) in characteristic zero; symmetric slice rank; no approximation, partition rank, strength, geometric rank or border results. Overlaps the exact part of R099 (ours: every field, approximation).
+- Blaser et al. (SODA 2021) and arXiv:1911.02534 (Pandey thesis): exact NP-hardness of slice rank of 3-tensors via antichain hypergraph vertex cover.
+- Swernofsky (APPROX 2018): tensor rank NP-hard to approximate within 1 + 1/1852.
+- Novelty check round 592: no prior inapproximability for slice/partition rank, no hardness for geometric/analytic rank, strength or border ranks found.
