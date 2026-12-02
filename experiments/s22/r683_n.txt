@@ -1,0 +1,1 @@
+STATS (brute, 2SAT): {(False, False): 352707, (True, True): 145256}

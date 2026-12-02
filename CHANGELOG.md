@@ -1722,3 +1722,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 682 (2026-12-02)
 - Row-replacement sparsification move analysed (needs column conditions that fail in general). P2 reformulated: Lemma F gives hardness iff 'perfect induced matching' (PIM: induced matching using all a-values) is NP-hard on tight supports; PIM is SAT with one binary choice per a-group, 2-clauses for shared values and 3-clauses (y or not u or not v) for surround; first hand-designed gadgets fail.
+
+## Round 683 (2026-12-02)
+- R146: perfect induced matching (all a-values used) on linear value-degree-2 supports is 2-SAT (surround + shared-value clauses at a cell = at-most-one of three cells, pairwise); verified against brute force on 1326071 random supports. F064: the full-factor route (Lemma F + PIM) cannot give NP-hardness; C682 answered.
