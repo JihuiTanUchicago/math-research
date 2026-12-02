@@ -247,3 +247,7 @@ C580 settled by R111 (round 581). Remaining: closed form of h*(G); conjecture h*
 ## C582: approximation hardness of SR / GR of fixed tensor powers (round 582)
 
 Is SR(T^{(x)2}) (or GR) of tight 0/1 tensors NP-hard to approximate within a constant? Padding (R112) gives only exact hardness. Data: SR(T_G^2) is not a function of VC and |E|.
+
+## C584: subrank of direct sums of W (round 584)
+
+Is Q(W^{(+)k}) = k for all k over every field? (W = triangle graph tensor.) Known: Q(W) = 1, Q_F2(2W) = 2, Q_F2(3W) = 3; upper bound 1.89k from quantum functionals; subrank is not additive in general (Derksen-Makam-Zuiddam). A special case of C572 (disjoint triangles).

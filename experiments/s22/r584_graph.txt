@@ -1,0 +1,1 @@
+graph |E|=7 nu=3 VC=4 Q_F2>=3 [0s]

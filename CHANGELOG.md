@@ -1402,3 +1402,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 583 (2026-12-02)
 - Product lower bound SR(A(x)B) >= SR(A) Q(B) (and for GR); 36-pair check; F039 (padding cannot preserve approximation gaps for squares). Paper: R112 and the cycle formula added to 'Asymptotic versions'.
+
+## Round 584 (2026-12-02)
+- Subrank direction: C572 evidence (9 graphs over F2), Q_F2(3W) = 3, hypergraph tensors have Q strictly above induced matching in 9/25 cases; C584 added. Experiments r584_*.

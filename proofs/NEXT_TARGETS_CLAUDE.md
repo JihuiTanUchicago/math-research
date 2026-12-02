@@ -28,3 +28,6 @@ partition rank exactly on tiny cases (SAT over \(\mathbb F_2\), set-multilinear 
 (c) older archive targets: no item reachable with stratification in one round.
 (d) C576 general: combinatorial; lower priority than (a).
 Next: C580 (asymptotic GR), exact Q(T(x)T) for the path tensor, closed form of h*(G) for paths and cycles.
+
+## Round 584 assessment (subrank)
+Graph tensors: evidence for Q = nu (C572), which would make Q easy there. Hypergraph tensors: Q strictly between induced matching and cover, no formula. Key sub-question C584 (Q of direct sums of W). Next: border subrank / quantum functional upper bounds on W^{(+)k}, or switch to a different family where GR or a spectral point pins Q (for tight supports Q~ is known exactly, R110).

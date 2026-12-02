@@ -147,3 +147,5 @@ None read in full; used only to position the uncapped formulation of strength as
 - Sakabe-Dogan-Walter (arXiv:2601.21553, 2026): Strassen's support functionals coincide with the quantum functionals.
 - Tao-Sawin (blog notes on slice rank; cited in Costa-Dalai arXiv:1905.07355): SR(v^n) <= exp((H(Gamma)+o(1))n) with H(Gamma) the max-min marginal entropy over the support; matching lower bound via antichain of maximal elements. Used in R111.
 - The slice rank of a direct sum (arXiv:2105.08394): SR(A (+) B) = SR(A) + SR(B). Used in R112.
+- Derksen-Makam-Zuiddam, Subrank and optimal reduction of scalar multiplications to generic tensors (arXiv:2205.15168, JLMS 2024): generic subrank Theta(sqrt n); subrank is not additive under direct sum. Context for C584.
+- Gowers, The slice rank of a direct sum (arXiv:2105.08394). Used in R112.

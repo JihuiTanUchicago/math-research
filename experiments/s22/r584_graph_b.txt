@@ -1,0 +1,2 @@
+graph |E|=9 nu=4 VC=5 Q_F2>=4 [9s]
+graph |E|=9 nu=4 VC=5 Q_F2>=4 [28s]
