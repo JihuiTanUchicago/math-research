@@ -1408,3 +1408,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 585 (2026-12-02)
 - R113: W-additivity lemma reduced to the disjoint-support case (two cases proved, remaining case verified over F2 for r <= 4); SAT checks of Q(A(+)W) <= Q(A)+1 on 5 tensors.
+
+## Round 586 (2026-12-02)
+- Disjoint-support case of R113: proved for r = 3 (singleton supports, every field); F040 records why the hyperplane route fails for r >= 4; SAT witnesses saved (r586_wit*.txt).

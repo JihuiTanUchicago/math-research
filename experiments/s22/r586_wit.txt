@@ -1,0 +1,8 @@
+p1,q1,s1= (1, 1, 1) (1, 1, 1) (1, 1, 1) support [(np.int64(0), np.int64(0), np.int64(0)), (np.int64(0), np.int64(0), np.int64(2)), (np.int64(0), np.int64(1), np.int64(0)), (np.int64(0), np.int64(1), np.int64(1)), (np.int64(0), np.int64(1), np.int64(2)), (np.int64(0), np.int64(2), np.int64(2)), (np.int64(1), np.int64(1), np.int64(1)), (np.int64(1), np.int64(1), np.int64(2)), (np.int64(2), np.int64(1), np.int64(2)), (np.int64(2), np.int64(2), np.int64(2))]
+  maps A,B,C: ([[1, 0, 1], [0, 0, 1]], [[1, 0, 0], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]])
+p1,q1,s1= (0, 0, 0) (0, 0, 0) (0, 0, 0) support [(np.int64(0), np.int64(0), np.int64(0)), (np.int64(1), np.int64(1), np.int64(1)), (np.int64(2), np.int64(2), np.int64(2))]
+  maps A,B,C: ([[0, 0, 1], [0, 1, 0]], [[0, 0, 1], [0, 1, 0]], [[0, 0, 1], [0, 1, 0]])
+p1,q1,s1= (1, 0, 0) (0, 1, 0) (0, 0, 1) support [(np.int64(0), np.int64(0), np.int64(0)), (np.int64(0), np.int64(1), np.int64(2)), (np.int64(1), np.int64(1), np.int64(1)), (np.int64(2), np.int64(2), np.int64(2))]
+  maps A,B,C: ([[0, 0, 1], [0, 1, 0]], [[0, 0, 1], [0, 1, 0]], [[0, 0, 1], [0, 1, 0]])
+p1,q1,s1= (0, 1, 1) (1, 0, 1) (1, 1, 0) support [(np.int64(0), np.int64(0), np.int64(0)), (np.int64(0), np.int64(0), np.int64(2)), (np.int64(0), np.int64(1), np.int64(0)), (np.int64(0), np.int64(1), np.int64(1)), (np.int64(0), np.int64(2), np.int64(2)), (np.int64(1), np.int64(1), np.int64(1)), (np.int64(1), np.int64(1), np.int64(2)), (np.int64(2), np.int64(1), np.int64(2)), (np.int64(2), np.int64(2), np.int64(2))]
+  maps A,B,C: ([[1, 0, 1], [0, 0, 1]], [[1, 0, 0], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]])

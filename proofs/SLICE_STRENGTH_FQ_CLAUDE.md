@@ -604,3 +604,9 @@ Proved cases of Q(<r> - S2) >= r - 1:
 (c) remaining: p0, q0, s0 nonzero with pairwise disjoint supports. Checked over F_2 for r = 3 (512 cases) and r = 4 (8192 cases, two support patterns): always Q(<r> - S2) >= r - 1 (r585_bad.py). Coordinate restrictions alone give only r - 2 here (singleton supports), so a proof must use a non-coordinate change of basis.
 Direct tests (r585_*.txt): Q_F2(A (+) W) <= Q(A) + 1 for A = <2>, W (+) <1>, path tensor, C5 and K3+pendant graph tensors.
 If (L) holds, Q(W^{(+)k}) = k (C584) and Q(T_G) = nu(G) for disjoint unions of triangles, edges and short paths.
+
+## Round 586: disjoint-support case of R113, partial
+
+Singleton supports p0 = e_i, q0 = e_j, s0 = e_k (i, j, k distinct). T = <r> - S has, besides the diagonal, entries at (m, j, k) (from p1), (i, m, k) (from q1), (i, j, m) (from s1).
+r = 3 (proved, every field). Restrict y to q0^perp (drop y-index j). S becomes p0 (x) q1 (x) s0 = q1_i e_i(x)e_i(x)e_k + q1_k e_i(x)e_k(x)e_k on the remaining y-indices {i, k}; the y-slices are y_i: e_i (x) (e_i - q1_i e_k) and y_k: (e_k - q1_k e_i) (x) e_k, both rank one with independent x-vectors and independent z-vectors, so T restricts to <2>. (Matches the SAT witnesses in r586_wit.txt.)
+r >= 4: the same restriction leaves, for every index m outside {i, j, k} with q1_m != 0, a slice E_mm - q1_m E_ik of rank two, and a direct computation shows no maps X, Z make all slices E_mm (F040). The SAT witnesses for r = 4 (r586_wit4.txt) mix all coordinates (e.g. x-rows e0+e3, e2, e0+e1). So the general case needs a genuinely non-coordinate construction; still open, true over F2 for r <= 4.

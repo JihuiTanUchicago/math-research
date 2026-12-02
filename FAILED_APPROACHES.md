@@ -120,3 +120,7 @@ object; our hardness (R007/R083) and FPT (R008) results do not provide such an a
 ## F039: gap-preserving hardness for squares via padding (round 583)
 
 T = T_G (+) <m> gives SR(T^2) = m^2 + 2m VC + SR(T_G^2) (R112), but SR(T_G^2) is only known to lie in [VC nu, VC |E|] and is not a function of VC (r582_sq.txt), so the 100/99 vertex-cover gap is not preserved for any m. C582 stays open.
+
+## F040: hyperplane restriction for the disjoint-support case of R113 (round 586)
+
+Restricting one factor to q0^perp (or p0^perp, s0^perp) and then deleting coordinates proves Q(<r> - S) >= r - 1 for singleton supports only when r = 3 or when p1, q1, s1 vanish outside the indices of p0, q0, s0; otherwise slices E_mm - c E_ik of rank two remain. SAT witnesses for r = 4 use mixed coordinates.
