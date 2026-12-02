@@ -367,6 +367,8 @@ C642 update (round 675): verified over F2 on 12 genuine R136 gadgets (one and tw
 
 For a tight value-degree-2 support Z whose smallest dimension is d: does Q(T_Z) = d imply nu_ind(Z) = d? Holds on 204351 random full tight supports over F2 (r676_full.py); fails without tightness. If an NP-hard family of tight supports with smallest dimension equal to the target T existed (nu_ind = T iff satisfiable), Lemma F would give NP-hardness of order-3 subrank. In the full case all a-group matrices of a patterned decomposition are diagonal with invertible diagonal matrix D; a Cauchy-Binet selection argument works in all but 50 of 433,000 F2 cases (r676_det.py). The R136 realisation has d >= T + 1 (parity obstruction, round 676 notes), so a new gadget is also needed.
 
+C676 update (round 677): induction through a private-a cell reduces Lemma F to one exchange step (exclude that the neighbours y, w of x become surrounded); see notes round 677. Every private-a cell lies in a size-d induced matching in 279860/279860 F2 cases.
+
 ## C658: parameterised complexity of subrank (round 658)
 
 Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?

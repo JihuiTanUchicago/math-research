@@ -1704,3 +1704,6 @@ One cubic functional excludes the pure spans of four archived assignments for ev
 Six projected coordinates detect an archived pure span passing all separate tests. Fresh models fill the six- and seven-dimensional projections. Three unrestricted runs were UNKNOWN; 54 leaves remain pending. Rank-14 and rank-10 restart unions have 217 and 203 coordinates. [Proof and actual checks](experiments/exterior-lb/r034_generalization/decision_p7/JOINT_IMAGE.md).
 ## Round 676 (2026-12-02)
 - C676 (Lemma F): full-factor case of C642 (Q = smallest dimension d implies nu_ind = d), 204351/204351 tight F2 cases; structure: all a-group matrices diagonal with invertible D; Cauchy-Binet selection argument nearly works (fails in 50/433000 F2 cases). R136 realisations have d >= T + 1, so this route needs a new gadget with d = T.
+
+## Round 677 (2026-12-02)
+- Lemma F (C676): induction through a private-a cell x; proved that its neighbours' a-groups have two cells, that Z - {x, y, w} and Z - x are full with d - 1 a-values, and that the induction hypothesis leaves only the surround of y or w to exclude; F2 data: every private-a cell lies in a size-d induced matching (279860/279860).

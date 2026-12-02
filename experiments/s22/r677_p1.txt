@@ -1,0 +1,1 @@
+STATS {'full': 101291, 'has size-d induced matching': 101291, ('private-a cell in some size-d IM', True): 141623}
