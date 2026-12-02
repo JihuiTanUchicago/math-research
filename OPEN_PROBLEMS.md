@@ -323,3 +323,7 @@ C584 update (round 646): Q(W (+) W) = 2 also over F3 (one-hot SAT); Q(C5-tensor)
 
 For every field, r and star S = u(x)u'(x)w + u(x)v'(x)w' + v(x)u'(x)w', is Q(<r> - S) >= r - 1? Proved unless u, u', w' are nonzero with pairwise disjoint supports; no failure in 1362 F2/F3 tests (exhaustive for the disjoint case at r = 3 over F2). It implies Q(W (+) A) <= Q(A) + 1 for all A, hence C584 (Q(W^{(+)k}) = k), the W-part of C642.
 C647 update (round 648): FALSE over F2 at r = 5 (R138, F056). C584 itself remains open (Q(W+W) = 2 over F2, F3).
+
+## C650: superadditivity with W in characteristic 0 (round 650)
+
+Is there A over C (or Q) with Q(W (+) A) = Q(A) + 2? R138 gives one over F2 (Q(A) = 3, Q(W (+) A) = 5); in characteristic 0 the same A has GR >= 4 (analytic rank 4.13 at p = 17), so the F2 proof does not transfer. Natural certificate wanted: GR(A) = r - 2 with A = <r> - (image of W).

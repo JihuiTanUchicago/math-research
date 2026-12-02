@@ -1119,3 +1119,10 @@ Consequences. (1) C647 (the star lemma) is false over F2 (F056), so the route 'Q
 - Over F3 the decision 'Q(A) >= 4' for the R138 tensor A did not finish in 560 s with the one-hot SAT encoding (r649_f3.py, r649_f3.txt); R138 stays an F2 statement. Since the coefficients of A differ between characteristics (overlapping cells of S add up), the example may change in characteristic 0.
 - Minimality: 600 further random stars at r = 4 over F2 (r649_r4.txt) and the exhaustive disjoint case at r = 3 give no instance with Q(<r> - S) <= r - 2; r = 5 is the smallest size where a failure was found.
 - Remark: Q(W (+) A) - Q(A) = 2 = sr(W) is the largest possible jump for a W summand, by Q(S + R) <= Q(S) + sr(R).
+
+
+## Round 650: is R138 characteristic-free? (data)
+
+Analytic rank of the R138 tensor A (experiments/s22/r650_gr.py): AR_p = 2.63 (p=2), 3.19 (3), 3.61 (5), 3.80 (7), 3.99 (11), 4.05 (13), 4.13 (17). In characteristic 0 GR(A) is therefore at least 4 (the values exceed 4 and still grow), so GR cannot certify Q(A) <= 3 outside characteristic 2, and the F2 example may well have Q(A) = 4 over C (then W (+) A would be additive there).
+Search for a characteristic-free example certified by GR (experiments/s22/r650_search.py): among random {-1,0,1}-stars at r = 5, the smallest values (AR_7 ~ 2.9 to 3.2, AR_11 ~ 3.1 to 3.4) all belong to stars where two of u, u', w' share a support index or one vanishes, i.e. the proved cases of the star lemma (Q >= 4), so their GR is >= 4 as well. No candidate with GR = 3.
+Open (C650): is there a characteristic-0 tensor A with Q(W (+) A) = Q(A) + 2? R138 settles only characteristic 2.

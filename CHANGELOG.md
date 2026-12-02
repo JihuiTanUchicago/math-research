@@ -1612,3 +1612,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 649 (2026-12-02)
 - R138 data: F3 decision inconclusive (SAT timeout), no r = 4 failures in 600 random stars over F2; experiments/s22/r649_f3.py.
+
+## Round 650 (2026-12-02)
+- R138 is characteristic-2 specific as far as GR can tell (AR_p of A rises to 4.13 at p = 17); GR-certified search found no char-0 example; C650 recorded; experiments/s22/r650_gr.py, r650_search.py.
