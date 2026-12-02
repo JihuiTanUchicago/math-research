@@ -1787,3 +1787,7 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 ## Round 701 (2026-12-02)
 - R150 (PENDING AUDIT): with (B, C) fixed, a zero A-column is reachable iff the M_p = B T_p C^T are linearly dependent (the (B, C)-image is not 1-concise), iff the off-diagonal patterns do not span ker A; corollaries: Lemma K for d > r^2 and when a whole a-group vanishes; Lemma K' is the diagonal case.
 - F068: one-sided modification (B fixed or C fixed) fails for Lemma K in 36% of the hard F2 cases (r701_fix.py); both-fixed failed in all 6864, as R150 predicts.
+
+## Round 702 (2026-12-02)
+- R151 (PENDING AUDIT): codimension-one normal form for the hard case of Lemma K: the (B, C)-image is <r> + e_0 (x) L with L off-diagonal, |supp kappa| >= 2; basis changes of B, C cannot help.
+- Data: 4536 codimension-one hard F2 cases (L mostly a single entry); in 490 SAT checks Lemma K held, a deletable group lies in supp kappa in 487 (r702_*.py).
