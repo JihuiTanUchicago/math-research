@@ -301,6 +301,11 @@ The padding destroys approximation gaps; whether $\sr(T^{\otimes2})$ is hard to 
 Tightness of a given support is decidable in polynomial time: $\Phi$ is tight iff the rational solution space of $u_1(a)+u_2(b)+u_3(c)=0$ $((a,b,c)\in\Phi)$ lies in none of the hyperplanes $u_f(a)=u_f(a')$. Tightness of a tensor (in some bases) is in RP over $\mathbb Q$: by the characterization of Strassen and Conner--Gesmundo--Landsberg--Ventura it holds iff the annihilator Lie algebra $\mathfrak g_T$ contains an element whose three components have distinct eigenvalues, which a random element of $\mathfrak g_T$ detects (Schwartz--Zippel on the product of discriminants). The complexity of obliqueness and freeness is open.
 \end{remark}
 
+
+\begin{remark}[R124: antichain orderings are hard to find]
+Deciding whether total orders on $I_1,I_2,I_3$ make a given support $\Phi$ an antichain is NP-complete (reduction from NAE-3SAT: pairs of indices encode literals by their relative order, clause pairs of support elements sharing no coordinate encode NAE constraints, and elements sharing one coordinate copy variables; sum-labelled group positions make all other pairs incomparable). In contrast, sum labels certifying tightness are found in polynomial time (R122), and this is how the antichain hypothesis of the Sawin--Tao lemma is certified throughout this paper.
+\end{remark}
+
 \section{Open problems}
 \begin{itemize}\setlength\itemsep{0pt}
 \item Subrank of 3-tensors: is it NP-hard? On the graph tensors $\nu(G)\le Q(T_G)\le\mathrm{VC}(G)$ and $Q=\nu$ in all computed cases (C572); the determinantal bound of R119 reduces to bipartite matching at order 3 and is not tight there.

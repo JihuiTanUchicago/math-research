@@ -1494,3 +1494,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 613 (2026-12-02)
 - R124: support-level obliqueness NP-complete (NAE-3SAT), verified on 200 formulas; contrast with R122.
+
+## Round 614 (2026-12-02)
+- R124 consequences (certificates; oblique-not-tight supports); C614; paper remark.
