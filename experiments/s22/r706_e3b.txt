@@ -1,0 +1,9 @@
+1 cases 60 all [1]: True None time 0.6
+3 cases 60 all [1]: True None time 0.6
+5 cases 60 all [1]: True None time 0.6
+7 cases 60 all [1]: True None time 0.5
+9 cases 60 all [1]: True None time 0.6
+11 cases 60 all [1]: True None time 0.6
+13 cases 60 all [1]: True None time 0.7
+15 cases 60 all [1]: True None time 0.7
+17 cases 60 all [1]: True None time 0.6

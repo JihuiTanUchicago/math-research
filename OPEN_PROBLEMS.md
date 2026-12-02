@@ -369,6 +369,7 @@ For a tight value-degree-2 support Z whose smallest dimension is d: does Q(T_Z) 
 
 C676 update (round 677): induction through a private-a cell reduces Lemma F to one exchange step (exclude that the neighbours y, w of x become surrounded); see notes round 677. Every private-a cell lies in a size-d induced matching in 279860/279860 F2 cases.
 
+C676 update (round 706): R154: Lemma F for d <= 4 in characteristic 0 (case-split Groebner). Open: d >= 5; a uniform proof (the case lemma suggests an induction on cases).
 C676 update (round 705): R153: Lemma F over F2 for d <= 4 (312 d = 4 obstructions, none full over F2); d = 3 also in characteristics 2, 3 except one instance. Open: d = 4 in characteristic 0, d >= 5.
 C676 update (round 704): R152: Lemma F holds for d <= 3 over characteristic 0 and F2 (exact Groebner bases [1] for the 19 d = 3 obstructions). Open: d >= 4, and the finitely many exceptional characteristics for d = 3.
 C676 update (round 679): holds on 42017/42017 F3 full supports (r679_f3.py); the covered-index pattern version is false in every characteristic (cancellation inside 2-cell groups). Remaining: surround-type obstructions in the full case.

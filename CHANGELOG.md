@@ -1801,3 +1801,6 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 705 (2026-12-02)
 - R153 (PENDING AUDIT): d = 4 census of Lemma F obstructions (312 connected tight all-pairs supports without perfect induced matching, enumeration validated by reproducing the 19 of d = 3); none full over F2, so Lemma F holds over F2 for d <= 4. d = 3 fullness ideals have Groebner basis [1] over GF(2), GF(3) (18/19), GF(5) (15/16 run), GF(7) (3/3 run); instance 14 times out.
+
+## Round 706 (2026-12-02)
+- R154 (PENDING AUDIT): case-split certificate (two-cell group lemma: rank-2 groups live in a coordinate plane, rank-1 groups have both b- or both c-vectors along e_i) makes the Groebner test 100x faster; Lemma F holds for d <= 4 in characteristic 0 (all 312 d = 4 and 19 d = 3 obstructions), and for d = 3 in characteristics 2, 3, 5, 7, 11, 13; positive control passes.

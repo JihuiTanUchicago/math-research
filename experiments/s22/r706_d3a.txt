@@ -1,0 +1,10 @@
+0 cases 23 all [1]: True None time 14.8
+2 cases 23 all [1]: True None time 72.9
+4 cases 23 all [1]: True None time 30.7
+6 cases 23 all [1]: True None time 63.8
+8 cases 23 all [1]: True None time 76.6
+10 cases 23 all [1]: True None time 21.3
+12 cases 23 all [1]: True None time 15.2
+14 TIMEOUT
+16 cases 23 all [1]: True None time 102.2
+18 cases 23 all [1]: True None time 39.3
