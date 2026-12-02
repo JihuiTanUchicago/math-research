@@ -201,3 +201,13 @@ The order-3 Det bounds m_{fg} are >= k+1 on C_{2k+1} and = 2 on W; support funct
 ## F059: substitution method for claws (round 662)
 
 The deletion-based substitution of R143 only certifies mu(T) = max over sub-supports of nu_ind, which on the R136 gadgets equals sum 2k_x for every formula (delete the clause cells); already on a single claw it gives 3 instead of Q = 2. C642 with degree-3 cells needs an argument using that the claw centre's term is the product of its neighbours' shared factors.
+
+## F060: uniform subdivisions do not give hard instances with non-adjacent centres (round 664)
+
+Goal: an NP-hard family for nu_ind inside Z_cl (value degree <= 2, centres pairwise non-adjacent), needed with C663 for order-3 subrank hardness (R144).
+Structure: in Z_cl the cell graph is a cubic multigraph K (the centres) whose edges are subdivided by m_e >= 1 non-centre vertices, plus pendant paths. A path between centres u, w with m internal vertices "points" at an end if its vertex next to that end is in I; a centre outside I is surrounded iff all three of its paths point at it.
+- m = 2 on every edge: nu_ind(Gamma) = |E(K)| + P(K), P(K) = max over independent S of |S| - #(acyclic components of K - S). Counting gives P(K) <= n/4, and P(K) = n/4 on all 120 random cubic K with n = 8, 12, 16, with or without a perfect code (experiments/s22/r664_pc.py, r664_a.txt, r664_b.txt). So no hardness at the natural threshold; the perfect-code idea fails.
+- m = 1 or m = 3 on every edge: nu_ind is |E| + n (m = 3) or n (m = 1) iff some independent S leaves K - S with a 2-factor (S empty works for bridgeless K): polynomial.
+- Even pendant paths remove the surround constraint at their centre (then nu_ind = alpha and the 2-subdivision would carry MIS hardness), but a centre with a pendant has only two K-edges, so K has maximum degree 2: easy.
+The R136 gadgets put the hardness in centre-centre edges (attachment cell next to clause cell); the cost-free protection of a true-literal attachment comes from the adjacent clause centre, and every subdivision of that edge (m = 1, 2, 3 checked by hand) forces the protecting vertex out of I in both literal states, so the clause constraint is lost.
+Consequence: either mixed subdivision patterns are needed, or the reduction must keep adjacent centres and C663 must be extended to them (deleting a centre neighbour can raise nu_ind).

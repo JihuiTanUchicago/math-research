@@ -1237,3 +1237,11 @@ Remarks.
 - F2 checks (experiments/s22/r663_claw.py, r663_*.txt): 35 centres in random supports (tight and non-tight), L holds in all 35.
 - Tightness matters for C642: random non-tight supports of value degree 2 with Q_F2 = nu_ind + 1 (two found, recorded in OPEN_PROBLEMS C663). L still held there.
 - The R136 gadgets are not in Z_cl: an attachment cell (two cycle edges plus the clause edge) is a centre adjacent to the clause centre. A pendant attachment (cycle vertex - pendant - clause) makes centres non-adjacent but loses the clause constraint, because the pendant can then never enter an optimal set (it would surround its cycle vertex). An NP-hard family for nu_ind inside Z_cl is therefore the second missing piece; together with L it gives NP-hardness of order-3 subrank.
+
+
+## Round 664: searching for hard instances with non-adjacent centres (F060)
+
+In Z_cl every non-centre has degree <= 2 and every centre has three non-centre neighbours, so removing the centres leaves paths, and the cell graph is a cubic multigraph K on the centres with each edge e subdivided by m_e >= 1 vertices (plus pendant paths). Given S = I cap centres, each subdivided edge is solved independently, and the only coupling is that a centre outside S must have an incident path that does not point at it.
+m_e = 2 for all e: a path u - a - b - w contributes 1 unless both ends are in S (then 0); with both ends outside S it points at one or both ends. So nu_ind(Gamma) = |E(K)| + P(K), P(K) = max_S |S| - #(tree components of K - S). For cubic K, |E(K - S)| = 3n/2 - 3|S|, so #trees >= 2|S| - n/2 and P(K) <= min(|S|, n/2 - |S|) <= n/4, with equality iff |S| = n/4 and every component of K - S is unicyclic (a perfect code gives this, K - S being 2-regular). Numerically P(K) = n/4 for every random cubic graph tried (120 graphs, n = 8, 12, 16), including those without a perfect code, and nu_ind(Gamma) = |E| + P(K) by ILP in all cases (r664_pc.py).
+m_e in {1, 3} for all e: a path with both ends outside S gains 1 extra exactly when it points at both ends; feasibility asks for an independent S and a subgraph of K - S of maximum degree <= 2 with |S| + |F| = n, i.e. a 2-factor of K - S. Polynomial.
+So the hardness of R136 sits on the centre-centre edges and is not reproduced by uniform subdivision. Mixed subdivision patterns are not excluded.

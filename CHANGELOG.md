@@ -1654,3 +1654,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 663 (2026-12-02)
 - R144: on supports with value degree <= 2 and pairwise non-adjacent centres, C642 is equivalent to the local claw-deletion lemma Q(Z) <= max_{y in N(z)} Q(Z - y) (C663). F2 checks: 35/35 claws satisfy it. Non-tight supports with Q > nu_ind found (tightness is needed in C642). The R136 gadgets have adjacent centres (attachment cells), so a gadget with non-adjacent centres is needed.
+
+## Round 664 (2026-12-02)
+- F060: with non-adjacent centres the cell graph is a subdivided cubic multigraph; uniform subdivisions give no hard instances (m = 2: nu_ind = |E| + P(K) with P(K) = n/4 on 120/120 random cubic graphs; m = 1, 3: 2-factor problems). The R136 hardness lives on centre-centre edges. C663 note added.
