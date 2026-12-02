@@ -564,6 +564,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R153 <- R149, R152, d = 4 census (r705_d4.py) and F2 SAT; GF(p) Groebner for d = 3.
 - R154 <- R149, R153 census, rank-one/rank-two case lemma for two-cell groups, exact case-split Groebner bases (r706_case2.py); Lemma F for d <= 4 in characteristic 0.
 - R155 <- R154 (case lemma), R149, R153 census; propagation certificate, Lemma F for d <= 4 over every field; C707 would give Lemma F in general.
+- R156 <- R155, R154, R146; reduces C708(a) for all-rank-1 cases to alternating share/mate cycles inside type-c (type-b) groups.
 - R148 <- R146 (PIM), round 680 structure (J_p unicyclic), Q(W) = 1; partial C676.
 - R147 <- R146; explains why R136 needs unbounded deficiency d - target.
 - R146 <- (self-contained); answers C682 negatively for hardness: the full-factor route (C676) gives only polynomial cases.

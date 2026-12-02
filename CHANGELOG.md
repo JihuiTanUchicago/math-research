@@ -1815,3 +1815,7 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 
 ## Round 709 (2026-12-02)
 - F071: explicit counterexample (over every field) to the carrier read-off for all-rank-1 full restrictions (d = 2, two type-c groups sharing a b-value; the perfect induced matching uses the non-carriers); C708(a) restated at the propagation level.
+
+## Round 710 (2026-12-02)
+- R156 (PENDING AUDIT): conflict lemma for all-rank-1 consistent cases (no surround conflicts among possible cells; shares only inside type-c groups via b-values or type-b groups via c-values); C708(a) reduced to alternating cycles.
+- Data: propagation-level rank reduction holds on 54,485 random supports (consistent <=> consistent all-rank-1 <=> PIM).

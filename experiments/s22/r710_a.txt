@@ -1,0 +1,1 @@
+d 3 STATS {('b-share types', 'cc'): 5766, ('c-share types', 'bb'): 5866, ('consistent', False, 'consistent rank-1', False, 'PIM', False): 25846, ('consistent', True, 'consistent rank-1', True, 'PIM', True): 25858}

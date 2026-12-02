@@ -414,6 +414,7 @@ Let Z be a tight all-pairs value-degree-2 linear support with d a-values. Call a
 
 ## C708: two-step plan for C707 (round 708)
 
+Update (round 710): R156 reduces (a) for all-rank-1 cases to excluding alternating share/mate cycles inside type-c groups (b-values) or type-b groups (c-values) among possible cells. Rank reduction (b) at the propagation level: on 54,485 random connected tight all-pairs supports (d = 3: 51704, d = 4: 2781; r710_rank1.py) a consistent case exists iff a consistent all-rank-1 case exists iff a PIM exists.
 Update (round 709): (a) is false for actual full restrictions with 'carrier' read-off (F071: a d = 2 all-rank-1 full restriction over every field whose carriers share a b-value; the PIM uses the non-carriers). (a) is kept only at the propagation level (cells not forced to vanish).
 
 (a) Read-off lemma: a propagation-consistent case assignment (or a full restriction) with at most one rank-2 group yields a perfect induced matching by choosing an SDR of the diagonal supports and a cell carrying each chosen diagonal entry. Data: no failure in 306,862 consistent assignments and 7,849 F2 full restrictions (F070). (b) Rank reduction: if a consistent case assignment (full restriction) exists, one with at most one rank-2 group exists. (a) + (b) give C707's hard direction and hence Lemma F (C676) in general. Data for (b) is implied by C707's data (a perfect induced matching gives a rank-1 assignment) but a direct exchange step is open.

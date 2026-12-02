@@ -1,0 +1,1 @@
+d 4 STATS {('b-share types', 'cc'): 540, ('c-share types', 'bb'): 498, ('consistent', False, 'consistent rank-1', False, 'PIM', False): 2079, ('consistent', True, 'consistent rank-1', True, 'PIM', True): 702}
