@@ -1669,4 +1669,4 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 - F061: linear (two cells share <= 1 value) but non-tight Wagner-graph support with nu_ind = 2 and Q = 3 over F2 and F3: linearity cannot replace tightness when a component has only centres. Inside the R145 class no linear counterexample (249 random supports, 151 centres checked for L*). C665 refined.
 
 ## Round 667 (2026-12-02)
-- Substitution with free choice of the covering cell on R136 gadgets: all non-clause cells are good (nu_ind drops by 1 for some kill pair), clause cells are bad in 68/104 cases and then lose exactly 0. New route C667 (clause-covering lemma), bypassing L*.
+- Substitution with free choice of the covering cell on R136 gadgets: all non-clause cells are good (nu_ind drops by 1 for some kill pair), clause cells are bad in 68/87 cases and then lose exactly 0. New route C667 (clause-covering lemma), bypassing L*.
