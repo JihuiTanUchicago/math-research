@@ -713,3 +713,20 @@ C597 over F3: H = parity configuration P = {000, 011, 101, 110}: Q_F3(T_H) = 1 =
 Reformulation (exact). Q(T_H) is the largest q such that there are vectors u^f_v in F^q (v a vertex of part f) with
   e_1^{(x)k}, ..., e_q^{(x)k} in span{ u^1_{v_1(e)} (x) ... (x) u^k_{v_k(e)} : e in H }.
 (Given such coefficients c_j with sum_e c_{je} a_e = e_j^{(x)k}, the maps A_f e_v = u^f_v and C z_e = sum_j c_{je} e_j restrict T_H to <q>; conversely restrictions give such data.) So the private index forces each diagonal rank-one tensor separately into the span of the edge tensors; in the Z/2 example only their sum lies in the span, which is why C598 fails but C597 survives.
+
+## Round 600: subrank of hypergraph tensors = matching number; NP-hardness of subrank (R119)
+
+Theorem (R119, free-factor matching bound). Let T be an order-(k+1) tensor over any field and fix one factor as 'free' (say the last). Let m(T) be the largest number of support elements that are pairwise distinct in each of the other k coordinates. Then Q(T) <= m(T).
+Proof. For Y in (F^q)^{(x)(k+1)} define the polynomial
+  Det(Y) = sum_{sigma_1, ..., sigma_k in S_q} prod_f sgn(sigma_f) prod_{i=1}^q Y_{sigma_1(i), ..., sigma_k(i), i}.
+For the unit tensor only sigma_1 = ... = sigma_k = id contributes, so Det(<q>) = 1. If Y = (A_1 (x) ... (x) A_k (x) C) T, expanding each Y-entry gives
+  Det(Y) = sum over choices (a^i_1, ..., a^i_k, e^i)_{i <= q} of prod_f det(A_f[:, a^1_f, ..., a^q_f]) * prod_i C_{i, e^i} T_{a^i_1, ..., a^i_k, e^i},
+because summing over sigma_f produces the determinant of the q x q matrix whose i-th column is column a^i_f of A_f. A term is nonzero only if, for every f <= k, the a^i_f are pairwise distinct (else the determinant has two equal columns) and every (a^i, e^i) is in the support. So Y = <q> forces q support elements pairwise distinct in the first k coordinates. No assumption on the characteristic is used.
+Corollary 1 (C597 proved). For a k-partite k-uniform hypergraph H with a private index per hyperedge (free factor = private index), m(T_H) = nu(H), and the matching itself gives Q >= nu(H). Hence Q(T_H) = nu(H) over every field, for every k >= 2.
+Corollary 2 (hardness of subrank). Over every field:
+  - computing the subrank of {0,1} order-4 tensors is NP-hard (3-dimensional matching, Karp), and APX-hard (3-DM with bounded occurrences is APX-hard, Kann 1991);
+  - for order 5, 6, 7 (k = 4, 5, 6) subrank is NP-hard to approximate within 54/53, 30/29, 23/22 - eps (Hazan-Safra-Schwartz);
+  - for order k+1, subrank is NP-hard to approximate within Omega(k / ln k) (Hazan-Safra-Schwartz, k-dimensional matching / k-set packing).
+Order 3 remains open (the bound reduces to bipartite matching, polynomial).
+Checks: r600_bound.txt (Q_F2 <= min over free factors of m(T) on random order-4 tensors, no violation; earlier 16 + 1 instances of Q(T_H) = nu).
+Remark: the same Det argument shows Q(T) <= m(T) is a 'term-rank' bound for subrank with one free factor; C598 (all factors constrained) is false in char != 2, consistent with the need for a free factor.

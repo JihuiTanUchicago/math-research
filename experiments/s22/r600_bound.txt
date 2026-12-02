@@ -1,0 +1,2 @@
+order-4 2x2x2x2 over F2: violations 0
+order-4 3^4 over F2: 34 cases, violations 0

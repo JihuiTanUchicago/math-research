@@ -1452,3 +1452,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 599 (2026-12-02)
 - C598 over F2: 341 checks, no violation; C597 over F3 on the parity configuration holds; exact span reformulation of Q(T_H).
+
+## Round 600 (2026-12-02)
+- R119: free-factor matching bound Q(T) <= m(T) (hyperdeterminant-type expansion, any field); C597 proved; first NP-hardness and inapproximability of subrank (order >= 4).

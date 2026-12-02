@@ -30,7 +30,8 @@ analytic rank over $\mathbb F_q$ & & $c<100/99$, every $q$ & $c<4/3$\\
 order $D=k+1$: sr, prk, $S_{D-1,1}$, $\mathrm{GR}_D$ (R114) & & $k/2-1+1/(2k)-\varepsilon$ & $k/2-\varepsilon$\\
 strength of degree-$D$ forms (R116) & & $\tfrac12(k/2-1+1/(2k))-\varepsilon$ & $k/4-\varepsilon$\\
 border sr, border prk, border strength (R117) & & as above & as above\\
-asymptotic sr, GR, $Q$ on these families (R110, R111) & in P & -- & --\\\hline
+asymptotic sr, GR, $Q$ on these families (R110, R111) & in P & -- & --\\
+subrank, order $k+1\ge4$ (R119) & NP-hard & APX-hard; $\Omega(k/\ln k)$ & \\\hline
 \end{tabular}
 \end{center}
 Related work used: the Sawin--Tao covering lemma (slice rank of an antichain-supported tensor equals its slice covering number; see Karam, arXiv:2311.03344, Prop.~1.3), KMZ's basic properties of geometric rank, the equality of Schmidt rank and slice rank for trilinear forms stated by Adiprasito--Kazhdan--Ziegler (arXiv:2102.03659, Remark~1.2), and hardness of vertex cover (Chleb\'{\i}k--Chleb\'{\i}kov\'a; Dinur--Safra; arXiv:1612.00156 for $k$-partite graphs). Theorem numbers R094--R106 refer to the research archive.
@@ -244,6 +245,18 @@ For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb 
 \end{proof}
 
 
+
+
+\section{Subrank}
+\begin{theorem}[R119]
+Let $T$ be an order-$(k+1)$ tensor over any field and let $m(T)$ be the largest number of support elements that are pairwise distinct in the first $k$ coordinates. Then $Q(T)\le m(T)$.
+\end{theorem}
+\begin{proof}
+For $Y\in(F^q)^{\otimes(k+1)}$ put $\mathrm{Det}(Y)=\sum_{\sigma_1,\dots,\sigma_k\in S_q}\prod_f\mathrm{sgn}(\sigma_f)\prod_{i=1}^qY_{\sigma_1(i),\dots,\sigma_k(i),i}$. Then $\mathrm{Det}(\langle q\rangle)=1$. If $Y=(A_1\otimes\cdots\otimes A_k\otimes C)T$, expanding the entries gives $\mathrm{Det}(Y)=\sum\prod_f\det\big(A_f[:,a^1_f,\dots,a^q_f]\big)\prod_iC_{i,e^i}T_{a^i,e^i}$, summed over choices $(a^i,e^i)_{i\le q}$. A term is nonzero only if for each $f\le k$ the $a^i_f$ are pairwise distinct and each $(a^i,e^i)$ lies in the support.
+\end{proof}
+\begin{corollary}
+For a $k$-partite $k$-uniform hypergraph $H$ with a private index per hyperedge, $Q(T_H)=\nu(H)$ (matching number). Hence, over every field, the subrank of $\{0,1\}$ tensors of order $4$ is NP-hard and APX-hard to compute (3-dimensional matching), of order $5,6,7$ NP-hard to approximate within $54/53,30/29,23/22-\varepsilon$, and of order $k+1$ within $\Omega(k/\ln k)$ (Hazan--Safra--Schwartz). For order $3$ the bound reduces to bipartite matching and the question remains open.
+\end{corollary}
 
 \section{Asymptotic versions}
 A support $\Phi\subseteq I_1\times I_2\times I_3$ is \emph{tight} (Strassen) if there are injective $u_i:I_i\to\mathbb Z$ with $u_1+u_2+u_3=0$ on $\Phi$. Lemma~\ref{lab} produces exactly such labels, so the graph tensors $T_G$ of R100 are tight. Let $H(\Phi)=\max_{P}\min_iH(P_i)$, the maximum over probability distributions on $\Phi$ of the smallest marginal entropy.

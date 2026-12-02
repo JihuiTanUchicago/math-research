@@ -274,3 +274,5 @@ Is Q(S) <= nu(supp S) for every order-k tensor S (nu = maximum set of support el
 C598 is FALSE in characteristic != 2 (F045): the structure tensor of F[Z/2] has intersecting support (nu = 1) and subrank 2. Open in characteristic 2 (100 F2 checks, no violation). C597 survives (Q(T_H) = 1 for that H over F2 and F3).
 
 C597 update (round 599): exact reformulation: Q(T_H) = max q with vectors u^f_v in F^q such that every e_j^{(x)k} (j <= q) lies in span{(x)_f u^f_{v_f(e)} : e in H}. C598 over F2 (0/1 tensors, sufficient for C597 over F2): 341 further checks, no violation.
+
+C597 PROVED by R119 (round 600): Q(T_H) = nu(H). Remaining: hardness of subrank of order-3 tensors (C572 is polynomial-time if true).
