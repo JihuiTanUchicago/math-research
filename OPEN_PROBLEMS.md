@@ -330,3 +330,7 @@ Is there A over C (or Q) with Q(W (+) A) = Q(A) + 2? R138 gives one over F2 (Q(A
 C642 update (round 652): single odd cycles with colour counts (1,k,k) proved (R139); balanced colourings (Q = k over F2 for C7, C9) and direct sums remain open (F057).
 C584 update (round 655): k = 2 PROVED over every field (R140, one-shot slice-space argument). Open for k >= 3.
 C584 update (round 656): Q(W^{(+)3}) = 3 over F2 (SAT). Isotropic-subspace splitting lemma recorded as a step toward k >= 3.
+
+## C658: parameterised complexity of subrank (round 658)
+
+Q(T) >= r is decidable in time n^{O(q r^3)} over F_q (R141). Is it fixed-parameter tractable in r (time f(r) poly(n)), or W[1]-hard? Over Q, is Q(T) >= 2 decidable in polynomial time (it asks for a rational point where the restricted hyperdeterminant is a nonzero square)?

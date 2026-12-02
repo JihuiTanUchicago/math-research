@@ -1636,3 +1636,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 657 (2026-12-02)
 - F058: the isotropic-subspace bound Q <= n - d for symmetric slice spaces is false (random F2 counterexamples); C584 for k >= 3 needs the block structure.
+
+## Round 658 (2026-12-02)
+- R141: Q(T) >= r decidable in n^{O(q r^3)} over fixed F_q; Q >= 2 in P over algebraically closed fields (char != 2) via the hyperdeterminant; C658 (FPT vs W[1]).

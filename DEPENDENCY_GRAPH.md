@@ -554,3 +554,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R138 <- C647 (refutes over F2), lemma Q(S+R) <= Q(S)+sr(R).
 - R139 <- Strassen support functionals, C642.
 - R140 <- C584 (case k = 2).
+- R141 <- R119, R135 (context).
