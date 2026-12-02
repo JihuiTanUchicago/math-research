@@ -1673,3 +1673,4 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 668 (2026-12-02)
 - F062: exact certified substitution invariant mu (r668_mu.py) exceeds nu_ind on a claw (3 vs 2) and on the one-clause R136 gadget (7 vs 6); isolatable claws make this structural, so C667 is closed as a pure substitution route. L* (C665) remains the single missing step.
+- Wagner example made explicit: its F2 restriction to <3> merges two a-values and two b-values, producing doubled pairs; so value merging is the mechanism a proof of L* must rule out (r668_wagner.py).
