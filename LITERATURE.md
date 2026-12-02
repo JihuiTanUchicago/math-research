@@ -171,3 +171,5 @@ None read in full; used only to position the uncapped formulation of strength as
 - Linear Cauchy-Davenport / Kneser for field extensions: Hou-Leung-Xiang (arXiv:0802.3523), Eliahou-Lecouvey (Thm 6.2), Bachoc-Serra-Zemor (arXiv:1501.00602, arXiv:1510.01354): dim_F ST >= min(dim L, dim S + dim T - 1) in prime-degree extensions. Used in R133.
 - Fernau-Manlove, Vertex and edge covers with clustering properties (t-total vertex cover NP-hard for each fixed t); context for C642 (round 643).
 - Gowers, The slice rank of a direct sum (arXiv:2105.08394): slice rank is additive under direct sums. Used in R112 and context for R137.
+- Chen-Ye, Bounds for geometric rank in terms of subrank (arXiv:2506.16132): GR <= quadratic polynomial in Q for 3-tensors over any field; confirms maximal gap for subrank of direct sums (DMZ question). Context for R138, C658.
+- Gesmundo-Zuiddam, The next gap in the subrank of 3-tensors (LAA 722, 2025; arXiv:2307.06115): asymptotic subrank is 1, 1.88, 2 or >= 2.68.

@@ -1639,3 +1639,6 @@ The same 116-coordinate seed and 120-second budget yielded UNKNOWN with and with
 
 ## Round 658 (2026-12-02)
 - R141: Q(T) >= r decidable in n^{O(q r^3)} over fixed F_q; Q >= 2 in P over algebraically closed fields (char != 2) via the hyperdeterminant; C658 (FPT vs W[1]).
+
+## Round 659 (2026-12-02)
+- C658 assessment: Chen-Ye quadratic GR-vs-Q bound does not yield an FPT algorithm (GR NP-hard); known hard families are FPT in r; no theorem.
