@@ -1,0 +1,1 @@
+STATS {('dim span M_p minus r', 0): 27772, ('dim span M_p minus r', 1): 17720, ('dim span M_p minus r', 2): 422, ('reachable with fixed B,C', False): 1919, ('reachable with fixed B,C', True): 43995, ('zero column already', False): 2403, ('zero column already', True): 43511}

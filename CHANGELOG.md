@@ -1773,3 +1773,6 @@ Six projected coordinates detect an archived pure span passing all separate test
 
 ## Round 698 (2026-12-02)
 - F067: pure-cell substitution does not certify C642 in non-full restrictions (22% bad). New C698 (Lemma K: if Q < d then deleting some value of that coordinate keeps Q), 357/357 F2 checks; Lemma K + Lemma F => C642 for all tight value-degree-2 supports => NP-hardness of order-3 subrank (alternative to L*).
+
+## Round 699 (2026-12-02)
+- Lemma K analysis: with B, C fixed, a zero A-column is reachable iff some kernel vector of Psi (x -> sum x_p M_p) has a nonzero coordinate; Lemma K' proved (if all a-group matrices of an optimal restriction are diagonal, a group can be deleted). Data: zero column already present in 95% of first SAT solutions; diagonal restrictions exist in all full but only 81% of non-full cases.
