@@ -1,0 +1,12 @@
+n=3 m=2 NAE-sat=True dims=[5, 5, 5] dim g_T=5 diagonal-torus dim=5
+n=3 m=3 NAE-sat=True dims=[11, 11, 11] dim g_T=9 diagonal-torus dim=9
+n=4 m=4 NAE-sat=True dims=[15, 16, 16] dim g_T=14 diagonal-torus dim=14
+n=3 m=2 NAE-sat=True dims=[6, 6, 6] dim g_T=6 diagonal-torus dim=6
+n=3 m=3 NAE-sat=True dims=[9, 9, 9] dim g_T=8 diagonal-torus dim=8
+n=4 m=2 NAE-sat=True dims=[8, 8, 8] dim g_T=8 diagonal-torus dim=8
+n=4 m=5 NAE-sat=True dims=[16, 16, 18] dim g_T=13 diagonal-torus dim=13
+n=3 m=5 NAE-sat=True dims=[20, 20, 20] dim g_T=17 diagonal-torus dim=17
+n=3 m=4 NAE-sat=True dims=[18, 18, 18] dim g_T=15 diagonal-torus dim=15
+n=4 m=5 NAE-sat=True dims=[16, 16, 18] dim g_T=13 diagonal-torus dim=13
+n=4 m=5 NAE-sat=True dims=[15, 15, 17] dim g_T=12 diagonal-torus dim=12
+n=4 m=4 NAE-sat=True dims=[14, 16, 14] dim g_T=12 diagonal-torus dim=12

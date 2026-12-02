@@ -1497,3 +1497,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 614 (2026-12-02)
 - R124 consequences (certificates; oblique-not-tight supports); C614; paper remark.
+
+## Round 615 (2026-12-02)
+- R124 tensors have only torus symmetry (12 instances); C614 parked; STATUS_CLAUDE_2026-12-02d.md.
