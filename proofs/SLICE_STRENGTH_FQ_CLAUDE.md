@@ -1048,3 +1048,14 @@ The F055 cancellation uses a coordinate value (c1) shared by three cells, consis
 Graph reformulation of the degree-2 class. Let Gamma have the cells as vertices and an edge of colour f between two cells sharing their f-coordinate value; Gamma has maximum degree 3 with a proper 3-edge-colouring. A set S of cells is an induced matching of the support iff S is independent in Gamma and no vertex outside S has degree 3 with all three neighbours in S (such a vertex lies in the box of S). So nu_ind = the largest independent set of Gamma that 'surrounds' no vertex.
 
 Conjecture C642: for tight supports of degree <= 2, Q = nu_ind over every field. Open questions: (a) a proof (R135's structure lemma is the r = 2 case; the cancellation of F055 needs a value of degree 3); (b) NP-hardness of the largest non-surrounding independent set in properly 3-edge-coloured graphs of maximum degree 3 realisable as tight supports. Note: if every vertex has degree <= 2 the problem is trivial (paths and cycles); naive reductions from independent set in cubic graphs by subdividing edges do not remove the surround condition (an original vertex outside S with all its original neighbours in S is surrounded in every canonical solution). If (a) and (b) both hold, order-3 subrank is NP-hard.
+
+
+## Round 643: complexity side of C642 (partial)
+
+Reformulations. For the cell graph Gamma (max degree 3, proper 3-edge-colouring) of a degree-2 tight support:
+(i) nu_ind = max |S| over independent S such that every degree-3 vertex outside S has a neighbour outside S; equivalently |V| minus the minimum vertex cover D in which no degree-3 vertex of D is isolated in Gamma[D] (a degree-restricted 'total vertex cover'; Fernau-Manlove: t-total vertex cover is NP-hard on general graphs).
+(ii) The hard constraint equals a penalty: OPT = max over independent I of (|I| - s(I)), s(I) = number of degree-3 vertices outside I with all neighbours in I (dropping one neighbour of a surrounded vertex fixes it and creates no new surrounded vertex).
+(iii) If every degree-3 vertex lies in a triangle the graph is claw-free and the constraint is vacuous, so nu_ind = alpha(Gamma) is polynomial (Minty, Sbihi). Hardness must use claws.
+(iv) Double subdivision of a cubic H maps alpha(H) to |E(H)| + max_I (|I| - s(I)) on H, i.e. the problem reproduces itself; so the standard subdivision reduction from independent set does not remove the constraint.
+
+Status: NP-hardness of (i) on realisable subcubic 3-edge-coloured graphs remains open; needs a 3-SAT gadget with claws whose leaves are never all chosen in an optimum, or a literature result on total vertex cover in subcubic graphs. Not registered.

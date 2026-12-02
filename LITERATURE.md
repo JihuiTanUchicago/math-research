@@ -169,3 +169,4 @@ None read in full; used only to position the uncapped formulation of strength as
 - Cohen-Moshkovitz, Structure vs. randomness for bilinear maps (arXiv:2102.04657): sr, AR, GR equal up to absolute constants; Prop. 4.1 AR >= (1 - log_q 2) GR. Context for R131 (upper bound on GR only, so GR largeness over fixed F_q not deduced).
 - Chen-Ye, Stability of ranks under field extensions (arXiv:2409.04034): GR and AR equal up to a constant factor.
 - Linear Cauchy-Davenport / Kneser for field extensions: Hou-Leung-Xiang (arXiv:0802.3523), Eliahou-Lecouvey (Thm 6.2), Bachoc-Serra-Zemor (arXiv:1501.00602, arXiv:1510.01354): dim_F ST >= min(dim L, dim S + dim T - 1) in prime-degree extensions. Used in R133.
+- Fernau-Manlove, Vertex and edge covers with clustering properties (t-total vertex cover NP-hard for each fixed t); context for C642 (round 643).
