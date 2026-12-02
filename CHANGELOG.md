@@ -1441,3 +1441,6 @@ The rank-fourteen all-threes unrestricted leaf rejected eight relaxed assignment
 
 ## Round 596 (2026-12-02)
 - Chow rank: Jordan pencils Chow = R over F2; permanent characterization; R <= 4 Chow (char != 2, Glynn's formula).
+
+## Round 597 (2026-12-02)
+- C594: derivative bound Chow(f_T) >= (n1+n2+n3)/3 (classical), so Chow(f_<n>) = n; pencils not reached; C594 parked.
