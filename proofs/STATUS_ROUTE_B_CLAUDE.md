@@ -191,3 +191,20 @@ Round 779 CEGAR update (about 27 minutes): seed 161, the |K| = (1, 2) system of 
 777 is now UNSAT in 577.9 s (66 pair checks, 51 pair cores, 54 rule firings, no Groebner call): the first |K| = 2
 system closed entirely by pattern reasoning plus pair cores. Seed 181: |K| = (1, 2) of q = 0 timed out (785.0 s; one
 circuit timeout 120 s, one full timeout 300 s), dumped as r778_dump_4_181_1.pkl for hand analysis.
+
+Round 780: R179, binomial lattice rule (PENDING AUDIT). On the torus (all pattern coordinates and all N_p nonzero),
+every entry equation with exactly two monomials, k1 m1 + k2 m2 = 0, is the Laurent relation m1/m2 = -k2/k1. If the
+relations imply, with INTEGER exponent coefficients, that a required-nonzero SDR entry k1 m1 + k2 m2 has m1/m2 = -k2/k1,
+that entry vanishes: a contradiction over every field (the constants are rationals and the implication is an identity
+of Laurent monomials). Implementation experiments/s22/r780_binom.py (integer Hermite-style basis with constant
+tracking). Results: fires on r773_dump_0 (D1[2,2] forced zero; agrees with the 149 s Groebner verdict and R175), does NOT
+fire on its circuit-only part (explicit feasible point, round 774) nor on r777_dump_4_171_1 (relaxed feasible point
+r777_explicit.py satisfies every equation the rule uses): two soundness checks. Fires on r778_dump_4_181_1, the round
+779 timeout (M3[0,0] = b0[0] c0[0] + b1[0] c2[0] forced zero). Hand derivation of the same dump (round 780): with
+M0 = b2 c3^T + b3 c1^T, M1 = b3 c0^T + b1 c3^T, M2 = b2 c2^T + b0 c1^T, M3 = b1 c2^T + b0 c0^T, the forced zeros of rows
+and columns give D1 = b3 x^T + y c3^T on block {1,2} and D2 = b2 z^T + v c1^T on block {0,1}; the off-diagonal entries
+(0,2) of M3, (2,1) of D1 and (0,1) of D2 are binomials whose product relation gives N1 c3[2] c1[1] = c3[1] c0[2] and
+b1[2] c3[1] = -N1 b3[2] c1[1], hence D1[2,2] = b3[2] c0[2] + b1[2] c3[2] = 0, contradicting SDR 2 (r780_explicit.py: the
+binomial solution family indeed has D1 = D2 = M3 = 0). Does not fire on r778_dump_4_171_1 (needs R178, a non-binomial
+step). Fixed the time-limit override (r780_cegar.py). CEGAR r781_cegar.py = R176 cores + R179 (full-pattern block) +
+exact checks, started on seeds 181, 191.

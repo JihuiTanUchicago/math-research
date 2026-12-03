@@ -45,3 +45,6 @@ FULLT timeout 300.0
 FULL timeout timeout
 DUMP r778_dump_4_181_1.pkl
 SYS 0 (1, 2) timeout 785.0 {'pair checks': 48, 'pair cores': 32, 'rule': 38, 'virtual checks': 1, 'full checks': 1} vcache 2
+RULE fired (1, 3) core 12 of 24
+RULE fired (1, 3) core 12 of 24
+RULE fired (1, 3) core 13 of 24
