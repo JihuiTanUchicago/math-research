@@ -1,0 +1,14 @@
+FAIL owner relation (V4) [(0, 0, 1), (0, 2, 0), (1, 1, 2), (1, 3, 3), (2, 0, 4), (2, 1, 0)] [([0, 2], ''), ([1], 'c'), ([0, 2], '')] sdr [2, 1, 0] z [('b', 0, 0), ('b', 0, 2), ('b', 1, 0), ('b', 2, 2), ('b', 3, 0), ('b', 3, 1), ('c', 0, 0), ('c', 0, 2), ('c', 1, 0), ('c', 2, 1), ('c', 3, 1), ('c', 4, 2)]
+FAIL owner relation (V4) [(0, 0, 1), (0, 2, 0), (1, 1, 2), (1, 3, 3), (2, 0, 4), (2, 1, 0)] [([0, 2], ''), ([1], 'c'), ([0, 2], '')] sdr [2, 1, 0] z [('b', 0, 0), ('b', 0, 2), ('b', 1, 0), ('b', 2, 2), ('b', 3, 1), ('c', 0, 0), ('c', 0, 2), ('c', 1, 0), ('c', 3, 1), ('c', 4, 2)]
+d 3 STATS
+266254 models rank-1 only
+972 supports
+828 ('models capped', False)
+144 ('models capped', True)
+46008 ('no owner relation (R167)', 'nondeg', True)
+46008 ('no owner relation (R167)', 'plain', True)
+353475 ('one rank-2 (R165)', 'nondeg', True)
+353475 ('one rank-2 (R165)', 'plain', True)
+5351 ('owner relation (V4)', 'nondeg', False)
+124944 ('owner relation (V4)', 'nondeg', True)
+130295 ('owner relation (V4)', 'plain', True)

@@ -2000,3 +2000,8 @@ All 54 leaves reached a reproducible eight-model checkpoint. Independently verif
 - C717 refined: rule V3 (non-degenerate cell unless on an owner cycle) succeeds in 513 of 513 (d = 5) and 139 of 139 (d = 6) solutions; owner-pair signatures recorded (r751_pair.py: 66 and 37 solutions, F nonempty in all).
 - F091: V3 refuted by an explicit tight d = 3 support (owner p' must take its degenerate cell). C717 restated with rule V4 (non-degenerate cell only for rank-2 groups owning no rank-2 group): 549 of 549 (d = 5), 154 of 154 (d = 6).
 - d = 6 census: 560 of 696 chunks, 1001677 supports without PIM; 54 admit a zero pattern, all non-tight.
+
+## Round 752 (2026-12-03)
+- LITERATURE: pequalnp recheck (no overlap).
+- All-model robustness check (r752_enumlib.py, r752_all.py): enumerating all reduced solutions (capped) on 972, 1176, 2304, 2038 supports at d = 3, 4, 5, 6: the R165 rule (1531022 models), the R167 rule (452493) and V4 (593180) never fail; greedy all-non-degenerate rule fails 5351 times at d = 3 (test is not vacuous). Uncapped at d = 3: all 2499840 solutions of the 972 supports, no failure. d = 4 (cap 30000): 5442072 solutions on 923 supports, no failure.
+- d = 6 census: 588 of 696 chunks, 1073077 supports without PIM; 60 admit a zero pattern, all non-tight.

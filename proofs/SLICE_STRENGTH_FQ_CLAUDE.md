@@ -2024,3 +2024,40 @@ status patterns; F091 was found only by fixing statuses (zassign). At d = 3 the 
 against ALL reduced solutions of small supports (enumerate models with blocking clauses on cases and statuses), not
 only first models.
 Census (round 751 workers): 560 of 696 chunks, 1001677 supports without PIM, 54 admit a zero pattern, none tight.
+
+## Round 752: all reduced solutions, not only first models
+
+experiments/s22/r752_enumlib.py enumerates all models of the reduced system projected to (cases, SDR, statuses of all
+value-vector coordinates) by blocking clauses, with a cap per support; r752_all.py checks every model with rank-2
+groups against the plain selection rule and the rule of the relevant theorem: R165 (exactly one rank-2 group: it takes
+its non-degenerate cell), R167 (no owner relations: every rank-2 group takes its non-degenerate cell), V4 (owner
+relations: rank-2 groups owning no rank-2 group take their non-degenerate cell, owners any cell).
+
+| d | supports | cap | one rank-2 (R165 rule) | no owner relation (R167 rule) | owner relation (V4) | failures |
+|---|---|---|---|---|---|---|
+| 3 | 972 (144 capped) | 3000 | 351871 | 45780 | 130452 | 0 |
+| 4 | 1176 (268 capped) | 3000 | 576339 | 167199 | 235815 | 0 |
+| 5 | 2304 (all capped) | 400 | 389651 | 117218 | 124146 | 0 |
+| 6 | 2038 (all capped) | 300 | 213161 | 122296 | 102767 | 0 |
+
+(r752_a.txt to r752_d.txt; per d the model counts including rank-1-only models sum to supports x cap where all are
+capped: 921600 at d = 5, 611400 at d = 6.) The plain rule also succeeds in every model. Totals: 1531022 models with one
+rank-2 group, 452493 without owner relations, 593180 with owner relations; no failure.
+Non-vacuity check (r752_vac.py, r752_e.txt, d = 3): the greedy rule "every rank-2 group takes its non-degenerate cell"
+fails in 5351 of 130295 owner-relation models (F090/F091 type), so the test detects failures; V4 fails in none.
+The two d = 3 runs both reached exactly 972 distinct supports, suggesting the sampler saturates the labelled d = 3
+supports, but 144 of them hit the model cap, so this is not an exhaustive verification.
+
+Proof outline for C717 (a'') (to be completed): process the owner forest from the leaves. A leaf p (owns no rank-2 group)
+takes its non-degenerate cell y; by Lemma S2 y shares no value with p' = q_p, and by R166 any segment from y's values to
+a rank-2 group ends at a degenerate vertex unless it passes through q_p. Then p behaves for the rest of the system like
+a typed group of the owner's index class, and the owner p' faces the one-group situation of R164/R165 with p in the role
+of its contact group; F091 shows that p' may then be forced onto its degenerate cell, which is allowed in V4.
+Uncapped d = 3 run (r752_f.txt, cap 100000 never reached): on the 972 supports, all 2499840 reduced solutions were
+enumerated (909504 rank-1 only); the R165 rule holds in all 1128672 one-rank-2 models, the R167 rule in all 131040,
+V4 in all 330624, and the plain rule in all 1590336 models with rank-2 groups. So on these 972 supports every reduced
+solution satisfies the rules (complete for these supports; whether they are all labelled d = 3 supports of this
+sampler is not proved).
+d = 4 with cap 30000 (r752_g.txt): 923 supports (844 fully enumerated, 79 capped), 5442072 solutions; R165 rule 2215423,
+R167 rule 648487, V4 915430 models, no failure.
+Census (round 752 workers): 588 of 696 chunks, 1073077 supports without PIM, 60 admit a zero pattern, none tight.

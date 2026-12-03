@@ -1,0 +1,10 @@
+d 5 STATS
+290585 models rank-1 only
+2304 supports
+2304 ('models capped', True)
+117218 ('no owner relation (R167)', 'nondeg', True)
+117218 ('no owner relation (R167)', 'plain', True)
+389651 ('one rank-2 (R165)', 'nondeg', True)
+389651 ('one rank-2 (R165)', 'plain', True)
+124146 ('owner relation (V4)', 'V4', True)
+124146 ('owner relation (V4)', 'plain', True)
