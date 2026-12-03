@@ -599,3 +599,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R183 <- R181, R182; factor-and-split propagator; decides the |K| = 3 timeout dumps of round 788.
 - R184 <- F096 setting; anchor symmetry: test each circuit once (q = min C).
 - R185 <- R184, R179, R181; anchor pair constraints for full circuits.
+- R186 <- linear algebra; uniform codimension-one form: offdiag(M_g) = u_g X and det[diag(M_g); u] != 0.

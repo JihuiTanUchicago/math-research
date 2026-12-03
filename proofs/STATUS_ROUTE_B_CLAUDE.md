@@ -383,3 +383,19 @@ r796_dumps.py decides all dumps afterwards (R183, then the exact check with inde
 CERTIFIED when every system is unsat and every dump is decided infeasible. Run (seeds 191, 181, about 18 minutes): both
 q = 0 systems with |K| <= 2 again UNSAT; inside q = 0, |K| = (1, 2, 3) seed 191 reached iteration 700 and seed 181
 iteration 1700 with no undecided pattern yet. Certified supports so far: 0.
+
+Round 795: R186, uniform form of codimension-one restrictions (PENDING AUDIT). With M_g = B T_g C^T (B, C with d - 1
+rows), a restriction to the unit tensor of size d - 1 exists iff there are u in F^d and an off-diagonal X with
+offdiag(M_g) = u_g X for all g and det[diag(M_1), ..., diag(M_d); u^T] != 0. (The off-diagonal part of
+lambda -> sum lambda_g M_g vanishes on the row space v^perp of A, so it is (lambda . v) X; conversely the determinant makes
+lambda -> sum lambda_g diag(M_g) injective on u^perp, hence onto the diagonal matrices.) This replaces the anchor q, the
+circuit K, the SDR and the independence condition by one determinant, and shows that all group matrices of a
+codimension-one restriction have proportional off-diagonal parts. Checked on the round 777 relaxed point: the
+off-diagonal parts are proportional with u = (1, -N1, -N2, 0), and the R186 determinant is 0 (as it must be, since there
+D1 = D2). A first uniform CEGAR (r795_uniform.py: pattern bits for b, c, u, X; R183 engine with the determinant as
+required-nonzero) on the first support of seed 191 left its first patterns undecided at 60 s each (7 dumps in about 8
+minutes): the uniform system has more unknowns (X, u) and fewer forced zeros, so the per-pattern engine needs
+strengthening (for example eliminating X from the equations of one group with u_g != 0 first) before it can replace
+the circuit CEGAR. The circuit CEGAR runs (r796, seeds 191, 181) were still inside |K| = 3 (iterations 800 and 1900);
+certified supports: 0. pequalnp recheck (round 795): 'L-lib-11171 (#163006)', Outside L_meta 56773, V_meta 31868,
+L_lib 6170, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112; tensor/matching/induced-named files unchanged; no overlap.

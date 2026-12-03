@@ -1,0 +1,8 @@
+ITER 0 {'models': 1, 'infeasible': 1, 'undecided': 0} 1
+UNDECIDED r795u_dump_s191a_1.pkl timeout
+UNDECIDED r795u_dump_s191a_2.pkl timeout
+UNDECIDED r795u_dump_s191a_3.pkl timeout
+UNDECIDED r795u_dump_s191a_4.pkl timeout
+UNDECIDED r795u_dump_s191a_5.pkl timeout
+UNDECIDED r795u_dump_s191a_6.pkl timeout
+UNDECIDED r795u_dump_s191a_7.pkl timeout
