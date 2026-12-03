@@ -1882,4 +1882,4 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 - LITERATURE: pequalnp recheck (no overlap).
 
 ## Round 726 (2026-12-03)
-- C713 (new): local exchange lemma (radius 1, strict decrease of rank-2 groups) for pattern-level rank reduction; holds on all 70,000+ sampled solutions (d = 5, 6), radius 2 never needed; C713 + R161 would give Lemma F in general.
+- C713 (new): local exchange lemma (radius 1, strict decrease of rank-2 groups) for pattern-level rank reduction; holds on all 69,091 sampled solutions of the strict-decrease test and 71,050 of the plain radius test (d = 5, 6), radius 2 never needed; C713 + R161 would give Lemma F in general.
