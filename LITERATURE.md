@@ -237,3 +237,7 @@ open-goat/pequalnp-proofs at 'L-meta-134706 (#153486)' (2026-12-03 +0200): Outsi
 ## Round 755: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-lib-7597 (#154358)' (2026-12-03 +0200): Outside L_meta 55759, V_meta 31690, R_meta 3949, L_lib 3055, L_pcx 537, L_clb 111, L_gct 109. Rank-related names outside Outside: CircuitLowerBounds/Helpers/SignRank.lean (sign rank, orthonormal bases over R), Gct/Helpers/RankOne.lean (subpermanents over k-subsets), Gct/Helpers/Corank.lean, Defs/RiffleRank.lean, Defs/MetaComplexityTypedRank.lean, ProofComplexity/Helpers/DegSizeRank.lean, Library/Helpers/MarkedInversionRank.lean. Tensor path still only Defs/TensorRank.lean (definition of rank as a sum of rank-one tensors). Nothing on subrank, induced matchings of tensor supports or slice/partition rank. No overlap.
+
+## Round 758: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-meta-135636 (#155416)' (2026-12-03 +0200): Outside L_meta 56422, V_meta 31693, R_meta 3949, L_lib 3097, L_pcx 537, L_clb 111, L_gct 109. New name match Defs/LiteralPartition.lean is about literal-rectangle partitions of Boolean functions (communication complexity), not tensor partition rank. Tensor path still only Defs/TensorRank.lean. No overlap.

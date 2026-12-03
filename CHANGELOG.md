@@ -2037,3 +2037,8 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 ## Round 757 (2026-12-03)
 - proofs/LEMMA_F_PROOF_CLAUDE.md: assembled proof of Lemma F (R172) as a sequence of lemmas with three explicit gaps (G1 2-cycles with attached children, G2 vanishing typed cells, G3 several children with cross contact).
 - Checks: rule RC5 meets the feasible set in all 4221758 (d = 5) and 3092170 (d = 6) reduced solutions with rank-2 groups; structure lemma holds for all 6370996 and 5295903 rank-2 groups; G1 data: a protecting pair-local choice exists in all 17670 critical cases (d = 4).
+
+## Round 758 (2026-12-03)
+- Lemma F proof: G1 closed (2-cycles with attached children: finite check of 53 abstract configurations, the 2 without a protecting choice contain a non-tight 6-cell sub-support), G3 closed (all killers are the i-cell; w-bar shares nothing with children and has no cross contact). Remaining gap G2 (vanishing typed cells, bookkeeping).
+- Data for G3: 8098 (d = 5) and 8870 (d = 6) typed-owner groups with >= 2 children, none with a killer.
+- LITERATURE: pequalnp recheck (no overlap).

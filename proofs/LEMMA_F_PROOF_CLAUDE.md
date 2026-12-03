@@ -132,3 +132,30 @@ experiments/s22/r757_all.py (all classes with at least one rank-2 group; rule RC
 | 5 | 15484 | 400 | 4221758 | all (1 rank-2: 2627792, 2: 1114537, 3: 413536, >= 4: 65893) | 6370996 of 6370996 |
 | 6 | 14367 | 300 | 3092170 | all (1: 1534295, 2: 1071671, 3: 350949, >= 4: 135255) | 5295903 of 5295903 |
 (r757_b.txt, r757_a.txt.) Feasible set nonempty in all models.
+
+
+## Round 758: closing G1 and G3
+
+G1 (2-cycle {p, p'} on {i, j} with children). By S3 the cells with a vector exactly on e_i are x (the i-cell of p) and
+y (the j-cell of p'), those exactly on e_j are x-bar (the j-cell of p) and y-bar (the i-cell of p'). A child r of p has
+j_r = i, and its j-cell u can lose both values to the pair only if both vectors of u lie exactly on e_i (a vector not in
+the plane {i, j} is shared with neither pair group, Lemma 2.1); then u shares its b-value with one of x, y and its c-value
+with the other. Children of p' do the same with x-bar, y-bar. So a child of p is killed only by the pair choice (x, y)
+and a child of p' only by (x-bar, y-bar), and each value slot of a pair cell serves at most one child. Finite check
+(experiments/s22/r758_g1c.py): over all 53 abstract configurations (children using the allowed slots (x, y), (y, x),
+(x-bar, y-bar), (y-bar, x-bar) as (b-source, c-source), plus all pair sharings of the remaining slots), a pair-local
+choice protecting all children exists except in 2 configurations. Both contain a 6-cell sub-support that is not tight
+(r758_g1d.py): for {(0,2,2), (0,3,3), (1,3,4), (1,4,2), (2,2,4), (3,4,3)} the sum of the tightness equations of cells
+1, 3, 6 minus those of cells 2, 4, 5 gives alpha_3 = alpha_2. (Both realize the four rules locally, so tightness is
+really used here, as in R169.) Hence on tight supports a protecting pair-local choice exists. G1 closed.
+
+G3 (group p with typed owner q and several children). Every killer is the i-cell w of p (a killer shares a value with a
+child's j-cell, whose vectors lie on e_{i_p}). If some child is killed, p takes w-bar; by R168 Step 4 its vectors are
+{i_p, j_p} and exactly e_{j_p} (on the coordinate opposite to the route through q), so w-bar has no vector exactly on
+e_{i_p} and shares nothing with any child, and a cross contact of q with w-bar would need its vector of the contact
+coordinate exactly on e_{j_p}, which by the shape is the other coordinate: none. If no child is killed, p takes its R165
+cell and every child's j-cell loses at most one value. G3 closed. Data (r758_g3.py; groups with typed owner and >= 2
+children): d = 5: 8098 occurrences (7955 with two children, 143 with three), d = 6: 8870 (8252, 618); none had a killer,
+so the killer branch with several children is supported by the argument only.
+
+Remaining gap: G2 (vanishing typed cells on paths carrying rank-2 edges; bookkeeping as in R165).
