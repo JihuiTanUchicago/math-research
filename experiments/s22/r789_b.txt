@@ -4314,3 +4314,23 @@ STAGE sat
 STAGE r176 (2, 3)
 STAGE r179
 PAIR 2 None 0.4
+PAIR 3 None 0.1
+STAGE r181
+STAGE r181 done
+SUBST fired (2, 3) monomial core 24
+STAGE sat
+STAGE r176 (2, 3)
+STAGE r179
+PAIR 2 None 0.1
+PAIR 3 None 0.1
+STAGE r181
+STAGE r181 done
+SUBST fired (2, 3) monomial core 7
+STAGE sat
+STAGE r176 (2, 3)
+STAGE r179
+PAIR 2 None 0.1
+PAIR 3 False 0.1
+STAGE sat
+STAGE r176 (2, 3)
+STAGE r179

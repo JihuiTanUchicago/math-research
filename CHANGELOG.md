@@ -2125,3 +2125,4 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 - Round 787: located the |K| = 3 stall inside R181 (expression swell, alarm not delivered); size cap and cheaper zero test in r788_subst.py, BaseException timeouts and fully guarded reduced check in r788_reduce.py; same verdicts on all six dumps; workers restarted. pequalnp recheck: no overlap.
 - README: literature comparison table (checked 2026-12-03) and table of new results; paper PDFs now tracked (papers/*.pdf); main paper gains a paragraph on Lemma K progress (R174-R182), 21 pages.
 - README: paper table (11 PDFs, all recompiled), 5 proof-note PDFs (proofs/*.pdf, compiled with a minimal wrapper), and complete auto-generated tables of all 182 R results, 46 LB results and 88 failed approaches.
+- Round 788: hard-killed subprocess for R181 and reduced checks (r789_hard.py); both workers past the q = 0, |K| = 3 system; two |K| = 3 timeout dumps.

@@ -311,3 +311,9 @@ no library code can swallow them; the determinant and all substitutions of the r
 191); after 4 minutes both are past the R181 stage of |K| = (1, 2, 3) and inside reduced full checks.
 pequalnp recheck (round 787): 'L-lib-10916 (#161836)', Outside L_meta 56590, V_meta 31860, L_lib 5638, R_meta 3949,
 L_pcx 539, L_gct 121, L_clb 112; tensor/matching/induced-named files unchanged; no overlap.
+
+Round 788. The full reduced check still hung past its alarm inside sympy (memory 17 to 19%). All R181 and reduced checks
+now run in a forked child killed after the time limit (experiments/s22/r789_hard.py, r789_cegar.py). With this, both
+workers passed the q = 0, |K| = (1, 2, 3) system for the first time: seed 181 and seed 191 each produced one full-check
+timeout at 300 s (dumped as r789_dump_4_181_1.pkl, r789_dump_4_191_1.pkl, |K| = 3 patterns) and moved on to q = 1;
+seed 191 had 74 full checks infeasible. No whole support finished yet.
