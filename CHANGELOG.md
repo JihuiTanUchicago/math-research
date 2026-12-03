@@ -2096,3 +2096,7 @@ Seven factors of pure rank 13 multiply to the full first row and second-row indi
 
 ## Round 769 (2026-12-03)
 - F097: "Lemma F with merged groups and relaxed inducedness" is false: over F2 at d = 4, merging p, q gives a full support while neither Z - G_p nor Z - G_q has a PIM in 76 of 27516 and 128 of 37285 cases; the deletable groups are then outside the pair (adjacent to it); nu_ind stays d - 1 (no counterexample to C642).
+
+## Round 770 (2026-12-03)
+- proofs/STATUS_ROUTE_B_CLAUDE.md: status of route B (Lemma F proved as written, Lemma K the only gap, failed approaches F067-F097 in one line each, route A re-evaluated: it needs the same missing deletion lemma; decision: push route B, first a d = 4 certificate of C642 over every field).
+- Data: hard codimension-one F2 cases: an a-group is deletable in all 365, a b-value in 199, a c-value in 316 (r770_anycoord.py); nu_ind >= 2 on all 266930 sampled tight connected d = 4 supports.

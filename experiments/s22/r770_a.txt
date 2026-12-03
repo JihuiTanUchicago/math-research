@@ -1,0 +1,5 @@
+STATS
+105 ('a-groups deletable', True, 'b-values', False, 'c-values', True)
+102 ('a-groups deletable', True, 'b-values', True, 'c-values', True)
+19 ('a-groups deletable', True, 'b-values', True, 'c-values', False)
+7 ('a-groups deletable', True, 'b-values', False, 'c-values', False)

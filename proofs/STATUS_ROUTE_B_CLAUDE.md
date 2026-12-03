@@ -1,0 +1,54 @@
+# Route B to NP-hardness of order-3 subrank: status (round 770)
+
+Goal. C642: Q(T_Z) = nu_ind(Z) for tight supports Z in which every value lies in at most two cells. With R136
+(nu_ind is NP-hard on such supports) this gives NP-hardness of order-3 subrank. Route B proves C642 by induction on the
+number d of a-values: if Q(Z) = d use Lemma F, if Q(Z) < d use Lemma K to delete an a-group without lowering Q.
+
+## Proved (all PENDING AUDIT)
+- Lemma F (C676): Q(T_Z) = d implies a perfect induced matching. Full proof in proofs/LEMMA_F_PROOF_CLAUDE.md (R172,
+  assembled from R149, R154, R158, R164-R171; gaps G1-G3 closed in round 758; tightness used only through two parity
+  obstructions). Independent exhaustive checks: d <= 5 (R160), d = 6 (R173, complete census). Rule RC5 checked on
+  4221758 (d = 5), 3092170 (d = 6) and 827074 (d = 7) reduced solutions.
+- Lemma K partial results: R150 (for fixed B, C a zero A-column exists iff the group matrices are dependent), R151
+  (codimension-one normal form of the hard case), R159 (Laplace deletion), Lemma K' (diagonal group matrices imply a
+  deletable group). Useful reformulation (round 760, given Lemma F): codimension-one Lemma K is equivalent to
+  "Q(Z) = d - 1 implies nu_ind(Z) >= d - 1".
+
+## Remaining gap: Lemma K (C698)
+If Q(Z) = r < d, some a-group can be deleted without lowering Q. Equivalent forms: some optimal restriction has a
+zero A-column; for fixed (B, C), the group matrices M_p are dependent (R150). Correct codimension-one normal form
+(F096): with R the r groups other than q (A_R invertible) and K = support of the circuit, M_p + N_p M_q = D_p with the D_p
+independent diagonal matrices.
+Strongest data: no failure in 12152 + 357 F2 checks (C698); the deletable group lies in the circuit {q} u K in 864 of
+868 hard codimension-one cases; local absorption radius <= 2 in all data (C716, codimension 1 and 2).
+
+## Failed approaches for Lemma K (one line each)
+- F067 pure-cell substitution in non-full restrictions; F068 one-sided (B-only or C-only) modification; F069 bounded
+  row moves (98.8%); F083 zero-pattern relaxation of general restrictions; F087 radius-0 absorption; F088 private
+  values do not force radius 0; F092 generic pattern relaxation vacuous; F093 merging p and q (4-cell groups break
+  Lemma F); F094 image-level deletion (also based on the wrong normal form); F095 |K| >= 2 pattern rules; F096 the
+  normal form A = [I | N] is not WLOG (withdrew the |K| = 1 certifications of rounds 763, 766); F097 the deletable group
+  can lie outside the circuit.
+- Lemma F attempts that did not work, for reference: F070-F091 (read-off rules, local moves, greedy rules V3 and the
+  all-non-degenerate rule, which were superseded by the uniform rule RC5).
+
+## Route A (L*, C665, Proposition R145) re-evaluated
+L* is a cell-deletion lemma around centres: Q(Z) <= max over neighbours y of a centre z of Q(Z_y). It is equivalent to
+C642 on the class containing the R136 instances (R145). Lemma F does not apply to it directly: L* never reaches a full
+restriction, and its deletions are of single cells around a centre, while Lemma F's machinery describes full
+restrictions (diagonal group matrices). The only bridge is the same as for route B: a deletion lemma for non-full
+restrictions. So both routes need the same missing ingredient, and route B has the advantage that the full case is now
+proved.
+Data from round 770 (experiments/s22/r770_anycoord.py, r770_a.txt, r770_b.txt; hard codimension-one F2 cases): an
+a-group is deletable in all 365 cases, while a b-value is deletable only in 199 and a c-value in 316; the a-coordinate
+(the one with d = r + 1 values) is the right one to delete in.
+
+## Decision and next targets
+Push route B. Next targets, in order:
+1. A computer certificate of C642 for d = 4 over every field: corrected codimension-one pattern system (r768_sys.py)
+   plus CEGAR with exact checks restricted to the circuit groups (round 767: the circuit subsystem alone is infeasible in
+   10 of 12 tested cases), with the single-Rabinowitsch Groebner check. At d = 4 only Q = 3 with nu_ind = 2 matters:
+   nu_ind >= 2 on all 266930 sampled tight connected d = 4 supports (nu_ind = 2: 1454, 3: 202076, 4: 63400), so Q <= 2
+   needs nothing and Q = 4 is Lemma F.
+2. A structural lemma for codimension one in terms of the circuit and its neighbours (radius <= 1 by F097 and C716),
+   analogous to R154 + R166 for Lemma F.
