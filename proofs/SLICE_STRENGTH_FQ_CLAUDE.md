@@ -1708,3 +1708,12 @@ Minimal cores are large (about 60 rule instances at d = 3, about 120 at d = 4) b
 ## Round 735: pairing-free subsystem (R163)
 
 The pairing-free subsystem has a clean description (R163) and its all-rank-1 part is a 2-SAT type problem; but it is much weaker than PIM (it is satisfiable for most supports without PIM), so the pairing rule is essential. In R158's proof the pairing rule supplies exactly the orientation constraints along the b-value graph H_c of type-c groups and the c-value graph H_b of type-b groups: picking a type assignment (2-SAT) plus orientations of the paths and cycles of H_c and H_b with the forced ends. So for all-rank-1 cases: reduced system SAT <=> some type assignment admits valid orientations <=> PIM. The remaining question (C712) is the role of rank-2 cases: they relax the type problem (a rank-2 group zeroes both factors outside a 2-set) and change the orientation constraints.
+
+
+## Round 736: anatomy of rank-2 groups in reduced solutions
+
+Data (experiments/s22/r736_owner.py, r736_a.txt, r736_b.txt; random tight supports with PIM, solutions with a rank-2 group; for a rank-2 group p on {i, j} with SDR index i, q = SDR owner of j):
+- carrier structure: one cell of p carries exactly one of i, j and the other cell carries exactly the other in 178784 of 182595 rank-2 groups at d = 5 (59534 + 119250; the two counts differ only by the numeric order of i and j) and 52287 of 53223 at d = 6; both cells carry both indices in the rest (3811 and 936). So a rank-2 group is almost always a 'split' group: x carries i, y carries j.
+- the owner q of the other index j is a neighbour of p in 171740 of 182595 (d = 5) and 49711 of 53223 (d = 6) cases; q is itself rank 2 in 32051 and 10315 cases.
+Interpretation: a split rank-2 group lends its cell y to index j, which q also carries; the local exchange (C713) has to decide which of p's cells survives. This is the configuration to analyse exhaustively next (a split rank-2 group, the owner of its other index, and their shared values).
+pequalnp recheck (round 736): 'L-meta-125384 (#147297)': L_meta 52933, V_meta 31128, R_meta 3949, L_lib 2973, L_pcx 535, L_gct 108, L_clb 108; tensor path only Defs/TensorRank.lean; no overlap.

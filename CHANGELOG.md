@@ -1914,3 +1914,7 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 
 ## Round 735 (2026-12-03)
 - R163 (PENDING AUDIT): pairing-free subsystem described combinatorially; its all-rank-1 part is a 2-SAT type problem; strictly weaker than PIM (pairing carries most of the contradiction).
+
+## Round 736 (2026-12-03)
+- Anatomy of rank-2 groups in reduced solutions: about 98% are 'split' (one cell carries each index); the owner of the other index is a neighbour in about 93-94% (r736_owner.py).
+- LITERATURE: pequalnp recheck (no overlap).
