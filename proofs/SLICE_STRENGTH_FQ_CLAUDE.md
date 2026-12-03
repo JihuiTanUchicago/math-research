@@ -2367,3 +2367,22 @@ of the c-vectors is at most 5).
 Plan: a CEGAR loop for codimension one: solve the pattern system, check the merged-pair subsystem (and each single group)
 for algebraic feasibility exactly (Groebner basis over Q, plus small primes), block infeasible local patterns, repeat;
 aim to show unsatisfiability on all tight d = 4 supports with nu_ind = 2.
+
+## Round 762: CEGAR for codimension one (|K| = 1), first runs
+
+experiments/s22/r762_cegar.py: for each tight d = 4 support with nu_ind = 2 and each (q, k, index bijection), solve the
+codimension-one pattern system of r760_pat1.py; for each solution, decide whether the merged pair (p_k, q) admits vectors
+with exactly that zero/nonzero pattern and M_{p_k} + N M_q = s E_kk (N, s nonzero), by a Groebner basis over Q (nonzero
+coordinates enforced by inverse variables), and, when infeasible over Q, also over GF(2), GF(3), GF(5), GF(7); block
+locally infeasible patterns and repeat (cap 60 iterations per system).
+Results so far (short runs): the support of round 761 (r761_show.py example) and the next supports all end with every
+system unsatisfiable; e.g. in one support five systems needed refinement (8 blocked local patterns each) and all became
+unsatisfiable; no locally feasible pattern was found in any refined system; in two parallel 10-minute runs one further
+support was fully certified (192 cached local verdicts). Field coverage of a certificate: characteristic 0 and 2, 3, 5,
+7 (a Groebner basis over Q equal to {1} also excludes all but finitely many further characteristics; the exceptional
+primes are not yet controlled).
+Bottleneck: each Groebner call takes about 3 s (up to 24 coordinates plus inverses). Next: normalize the torus action
+(scale one nonzero coordinate of each value vector to 1 where the scaling can be compensated within the pair),
+precompute verdicts for all local patterns up to symmetry once (the merged pair has 4 cells and r = 3, so the number of
+local pattern classes is finite and moderate), then run the CEGAR loop with table lookups only. Also needed for a full
+d = 4 statement: |K| >= 2 (q enters several merged pairs; the local check must treat q together with all p_l, l in K).

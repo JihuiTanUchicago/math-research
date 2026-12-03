@@ -2057,3 +2057,6 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 - F094: image-level deletion in codimension one (Q(<r-1> + e_k (x) M) = r for M = M_{p_k} or M_q) covers only about 40% of hard |K| = 1 cases over F2 (495 of 1245, 463 of 1181); pivot special cases 17% and 36%. Lemma K needs changes of B, C beyond the restricted image.
 - LITERATURE: pequalnp recheck (no overlap).
 - Spurious codimension-one pattern solutions violate the two-term rank-one algebra inside the merged pair (example recorded); plan: CEGAR with exact local algebraic checks.
+
+## Round 762 (2026-12-03)
+- CEGAR for codimension-one Lemma K (r762_cegar.py): pattern system + exact local algebraic check of the merged pair (Groebner over Q and GF(2), GF(3), GF(5), GF(7)) + blocking. In all systems processed, refinement led to unsatisfiability and no locally feasible pattern was found; but about 3 s per Groebner call makes the full d = 4 run infeasible as written. Next: precomputed local verdict table up to symmetry, normalization, and the |K| >= 2 case.
