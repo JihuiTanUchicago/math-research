@@ -2127,3 +2127,4 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 - README: paper table (11 PDFs, all recompiled), 5 proof-note PDFs (proofs/*.pdf, compiled with a minimal wrapper), and complete auto-generated tables of all 182 R results, 46 LB results and 88 failed approaches.
 - Round 788: hard-killed subprocess for R181 and reduced checks (r789_hard.py); both workers past the q = 0, |K| = 3 system; two |K| = 3 timeout dumps.
 - Round 789: r789_dump_4_191_1 (|K| = 3) infeasible via its relaxation (137.8 s); r789_dump_4_181_1 still open (long run started); scripts/make_readme_tables.py regenerates the README tables.
+- Round 790: R183 factor-and-split propagator (r790_split.py): decides the remaining |K| = 3 timeout dump in 3.1 s; all recorded timeout dumps now decided; sound on 215 feasible instances; CEGAR r791 with R183.

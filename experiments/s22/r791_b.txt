@@ -1,0 +1,96 @@
+SYS 0 () unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+STAGE sat
+SYS 0 (1,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+STAGE sat
+SYS 0 (2,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+STAGE sat
+SYS 0 (3,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+RULE fired (1, 2) core 11 of 24
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+RULE fired (1, 2) core 6 of 24
+STAGE sat
+STAGE r176 (1, 2)
+RULE fired (1, 2) core 10 of 24
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+RULE fired (1, 2) core 6 of 24
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+RULE fired (1, 2) core 12 of 24
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+PAIR 1 None 0.1
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+PAIR 1 None 0.1
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+PAIR 1 None 0.1
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+RULE fired (1, 2) core 12 of 24
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+PAIR 1 None 0.1
+PAIR 2 None 0.1
+STAGE r181
+SUBST fired (1, 2) zero entry core 22
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+PAIR 1 None 0.1
+STAGE sat
+STAGE r176 (1, 2)
+RULE fired (1, 2) core 10 of 24
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+PAIR 1 None 0.1
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+PAIR 1 None 0.1
+PAIR 2 None 0.1
+STAGE r181
+SUBST fired (1, 2) monomial core 10
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+PAIR 1 None 0.2
+PAIR 2 None 0.1
+STAGE r181
+SUBST fired (1, 2) monomial core 21
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179
+PAIR 1 None 10.0
+PAIR 2 None 0.2
+STAGE r181
+SUBST fired (1, 2) monomial core 21
+STAGE sat
+STAGE r176 (1, 2)
+STAGE r179

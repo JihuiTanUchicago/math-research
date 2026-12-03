@@ -1,0 +1,1 @@
+FINAL {'tried': 1134, 'feasible': 215, 'r176 fired': 0, 'r179 fired': 0, 'r181 fired': 0}

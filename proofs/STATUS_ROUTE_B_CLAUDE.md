@@ -325,3 +325,14 @@ relaxation decides). r789_dump_4_181_1 is undecided (15 free variables, 8 equati
 a 2400 s run without independence has been started (r790_decide.py). CEGAR workers (r789_cegar.py, seeds 181, 191):
 9 and 74 full checks infeasible, one timeout each (the two dumps), both now inside q = 1 systems; no whole support
 finished yet. README tables are now produced by scripts/make_readme_tables.py (rerun after every registry change).
+
+Round 790: R183, factor-and-split propagator (PENDING AUDIT; experiments/s22/r790_split.py). On r789_dump_4_181_1 R181
+stalls after 9 substitutions leaving 8 equations of degree up to 15; factoring shows they are all products of a few
+recurring factors (for example b0_2 c1_1 c3_2 + b2_2 c2_1 c3_2 - b3_2 c1_1 c2_2, b0_0 c0_2 c1_1 + b1_0 c1_1 c2_2 +
+b2_0 c0_2 c2_1 and the binomial b0_2 c3_2 - b3_2 c2_2). Dropping monomial factors and factors that divide a
+required-nonzero quantity, pivoting on linear factors and case-splitting on products decides the pattern in 3.1 s
+(the reduced Groebner check had timed out at 300 s, and a 2400 s run was still going). It also decides
+r789_dump_4_191_1 (4.2 s) and r785_dump_4_181_1 (2.4 s), stays undecided on the relaxed-feasible r785_dump_4_191_1
+and r777_dump_4_171_1 (correct: they need independence), and fires on none of the 215 random feasible instances
+(r790_sound.py). Every timeout dump recorded so far is now decided. CEGAR r791_cegar.py adds R183 (60 s, forked)
+after R181; the r789 workers had produced no output for about 25 minutes in q = 1 and were replaced.
