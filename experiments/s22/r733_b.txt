@@ -1,0 +1,1 @@
+d 7 STATS {('cycle suffices', False, 'cycle+nbrs suffices', True, 'cycle+nbrs = all', False): 489, ('cycle suffices', False, 'cycle+nbrs suffices', True, 'cycle+nbrs = all', True): 914, ('cycle suffices', True, 'cycle+nbrs suffices', True, 'cycle+nbrs = all', False): 590, ('cycle suffices', True, 'cycle+nbrs suffices', True, 'cycle+nbrs = all', True): 361}
