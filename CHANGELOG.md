@@ -2131,3 +2131,4 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 - Round 791: R183 cores (r792_split.py; near-full on |K| = 3 patterns); pair stage restored for |K| = 3 with cheap rules only (r792_cegar.py); pequalnp recheck: no overlap.
 - Round 792: R184 anchor symmetry (each circuit tested once) and R185 anchor pair constraints for full circuits; r793/r794 CEGAR.
 - Round 793: R185 identified with the pair/virtual-pair conditions; anchor checks first, iteration logging (r795_cegar.py).
+- Round 793: first d = 4 support completed up to one |K| = 3 timeout pattern, which R183 decides offline (5.2 s); the CEGAR must continue past undecided patterns.

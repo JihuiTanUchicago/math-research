@@ -370,3 +370,9 @@ the whole-pattern rules, prints PSTAT every 100 SAT iterations and allows 20000 
 q = 0, |K| = (1, 2, 3): seed 181 at iteration 800 (164 anchor blocks, 120 R181 and 7 R183 whole-pattern blocks, 623
 rule firings), seed 191 at iteration 200 (56 anchor blocks, 190 R181, 38 R183, 40 full checks). Still running; no
 timeouts; the iteration rate (about 2 per second) is the bottleneck. No whole support finished yet.
+Round 793 update: seed 191 finished its first support ({(0,1,2),(0,3,1),(1,2,0),(1,1,3),(2,0,1),(2,2,2),(3,3,3),(3,0,0)}):
+every system UNSAT (with R184 only 15 systems instead of 4 x 8) except q = 0, |K| = (1, 2, 3), which stopped after
+612.0 s at its first full-check timeout (dump r795_dump_4_191_1.pkl). Offline, R183 decides that dump INFEASIBLE in
+5.2 s (the exact check with independence times out at 300 s). Because the CEGAR returns at the first undecided pattern,
+the rest of that system was not explored, so the support is not yet certified. Next: on an undecided pattern, dump it,
+block it, continue, and decide the dumps afterwards.
