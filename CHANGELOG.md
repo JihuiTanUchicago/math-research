@@ -2102,3 +2102,5 @@ Seven factors of pure rank 13 multiply to the full first row and second-row indi
 - Data: hard codimension-one F2 cases: an a-group is deletable in all 365, a b-value in 199, a c-value in 316 (r770_anycoord.py); nu_ind >= 2 on all 266930 sampled tight connected d = 4 supports.
 - Corrected codimension-one CEGAR prototype (r770_cegar.py) too slow (no d = 4 support finished in 9 minutes); next: per-pair checks with cores.
 - Per-pair cores (r771_cegar.py): |K| = 1 systems become unsatisfiable (one support needed 36 cores); |K| = 2 passes pair checks and the joint check times out; next: virtual-pair checks (q eliminated).
+- Round 772: virtual-pair checks rarely block; joint circuit Groebner (|K| = 2) still times out at 90 s; sympy is the bottleneck.
+- LITERATURE: pequalnp recheck (no overlap).

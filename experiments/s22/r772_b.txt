@@ -1,0 +1,5 @@
+SYS 0 () unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (1,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (2,) unsat 413.1 {'pair checks': 35, 'pair cores': 35} vcache 0
+SYS 0 (3,) unsat 0.0 {'pair checks': 35, 'pair cores': 35} vcache 0
+SYS 0 (1, 2) timeout 166.4 {'pair checks': 46, 'pair cores': 42, 'virtual checks': 1} vcache 1

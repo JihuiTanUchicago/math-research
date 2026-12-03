@@ -67,3 +67,12 @@ checks capture the |K| = 1 obstruction; |K| = 2 systems pass all pair checks and
 20 s limit) times out (five such systems in 15 minutes). Next: before the joint check, add the eliminated "virtual pair"
 (N_2 M_{p_1} - N_1 M_{p_2} = N_2 D_1 - N_1 D_2, a 4-cell family with diagonal target, q eliminated) as a further
 pair-type exact check with cores; it is necessary and much smaller than the joint system.
+
+Round 772 (experiments/s22/r772_cegar.py, r772_pair.py; r772_a.txt, r772_b.txt): added the virtual-pair check
+(q eliminated: N_2 M_{p_1} - N_1 M_{p_2} has zero off-diagonal part) with cores, and raised the joint limit to 90 s.
+In 18 minutes on two cores: |K| = 1 systems again unsatisfiable (35 cores, 413 s); the |K| = 2 systems pass the pair
+checks, the virtual check blocks only rarely (1 core in 4 virtual checks), and the joint check (q, p_1, p_2) still times
+out at 90 s (three systems). sympy's Groebner basis is the bottleneck for the joint circuit system (about 36 coordinates);
+installing a faster system (Singular) was not permitted in this environment, so the joint step needs either a structural
+reduction (e.g. use the pair structure already known: by R154-type reasoning each pair's 4 cells give constrained
+shapes) or a smarter elimination (solve the linear part in the c-vectors first for fixed b-patterns).
