@@ -1,0 +1,15 @@
+add 1 space 132102 dimension 4 kernel 0 span 0 outside-span
+add 2 space 1050634 dimension 4 kernel 1 span 0 outside-span
+add 4 space 69650 dimension 4 kernel 0 span 0 outside-span
+add 8 space 532514 dimension 4 kernel 1 span 0 outside-span
+add 3 space 1182734 dimension 7 kernel 2 span 0 outside-span
+add 5 space 201750 dimension 7 kernel 1 span 0 outside-span
+add 6 space 1120282 dimension 7 kernel 1 span 0 outside-span
+add 9 space 664614 dimension 7 kernel 2 span 0 outside-span
+add 10 space 1583146 dimension 7 kernel 6 span 4 outside-span
+add 12 space 602162 dimension 7 kernel 2 span 0 outside-span
+add 7 space 1252382 dimension 10 kernel 3 span 0 outside-span
+add 11 space 1715246 dimension 10 kernel 12 span 14 outside-span
+add 13 space 734262 dimension 10 kernel 5 span 1 outside-span
+add 14 space 1652794 dimension 10 kernel 11 span 15 outside-span
+add 15 space 1784894 dimension 13 kernel 19 span 40 outside-span

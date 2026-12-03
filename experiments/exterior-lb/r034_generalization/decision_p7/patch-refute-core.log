@@ -1,0 +1,5 @@
+[0, 8] unknown {'contradictions': 217, 'linear_steps': 639, 'splits': 232}
+[0, 15] checked contradiction {'contradictions': 2866, 'linear_steps': 6290, 'splits': 2865}
+[0, 21] checked contradiction {'contradictions': 3, 'linear_steps': 16, 'splits': 2}
+[8, 14] checked contradiction {'contradictions': 1, 'linear_steps': 1, 'splits': 0}
+[8, 21] checked contradiction {'contradictions': 8, 'linear_steps': 16, 'splits': 7}

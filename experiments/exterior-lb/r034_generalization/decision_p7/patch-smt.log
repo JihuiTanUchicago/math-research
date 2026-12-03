@@ -1,0 +1,15 @@
+extra [0, 8]
+free 313 added equations 4 sat seconds 0.01
+free 313 added equations 1361 unsat seconds 10.25
+extra [0, 15]
+free 215 added equations 4 sat seconds 0.0
+free 215 added equations 1361 unsat seconds 0.08
+extra [0, 21]
+free 261 added equations 4 sat seconds 0.0
+free 261 added equations 1075 unsat seconds 0.03
+extra [8, 14]
+free 143 added equations 4 sat seconds 0.0
+free 143 added equations 991 unsat seconds 0.01
+extra [8, 21]
+free 208 added equations 4 sat seconds 0.0
+free 208 added equations 1102 unsat seconds 0.03

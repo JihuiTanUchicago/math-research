@@ -62,10 +62,6 @@
       "prefix": "02"
     },
     {
-      "rho": 13,
-      "prefix": "03"
-    },
-    {
       "rho": 14,
       "prefix": "00"
     },
@@ -281,6 +277,10 @@
     {
       "rho": 14,
       "prefix": "02"
+    },
+    {
+      "rho": 13,
+      "prefix": "03"
     }
   ],
   "runs": [
@@ -4227,6 +4227,64 @@
       "result": "unknown",
       "seconds": 90,
       "log": "leaf-14-02-90.log"
+    },
+    {
+      "rho": 13,
+      "prefix": "03",
+      "seed_in": "staged47063107401/14/seed.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-staged",
+      "refinement_batch": 4,
+      "adaptive_replay": true,
+      "artifacts": [
+        "staged47063107401/14.zip"
+      ],
+      "first_cubic": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "replay_logs": [
+        "row-batch/job14.log",
+        "staged47063107401/14/solve.log"
+      ],
+      "replay_modes": [
+        "joint-scalar",
+        "joint-staged"
+      ],
+      "checkpoint_models": 2,
+      "result": "unknown",
+      "seconds": 90,
+      "log": "leaf-13-03-90.log"
+    },
+    {
+      "rho": 13,
+      "prefix": "03",
+      "seed_in": "staged47063107401/14/seed.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-staged",
+      "refinement_batch": 4,
+      "adaptive_replay": true,
+      "artifacts": [
+        "staged47063107401/14.zip"
+      ],
+      "first_cubic": true,
+      "exact_seeds": [
+        "patch-slice.json"
+      ],
+      "replay_logs": [
+        "row-batch/job14.log",
+        "staged47063107401/14/solve.log",
+        "leaf-13-03-90.log"
+      ],
+      "replay_modes": [
+        "joint-scalar",
+        "joint-staged",
+        "joint-staged"
+      ],
+      "checkpoint_models": 2,
+      "result": "unknown",
+      "seconds": 75,
+      "log": "leaf-13-03-75.log"
     }
   ],
   "unsat_to_certify": [],

@@ -1,0 +1,15 @@
+extra [0, 8]
+core search unsat
+core equations 389
+extra [0, 15]
+core search unsat
+core equations 17
+extra [0, 21]
+core search unsat
+core equations 14
+extra [8, 14]
+core search unsat
+core equations 3
+extra [8, 21]
+core search unsat
+core equations 14

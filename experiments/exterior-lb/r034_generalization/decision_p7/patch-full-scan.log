@@ -1,0 +1,11 @@
+extra () kernel 19 quadratic span rank 40 outside-span dual weight 1
+extra (0,) kernel 115 quadratic span rank 370 outside-span dual weight 1
+extra (6,) kernel 24 quadratic span rank 57 outside-span dual weight 1
+extra (7,) kernel 31 quadratic span rank 76 outside-span dual weight 1
+extra (8,) kernel 86 quadratic span rank 517 outside-span dual weight 1
+extra (9,) kernel 37 quadratic span rank 92 outside-span dual weight 1
+extra (14,) kernel 47 quadratic span rank 187 outside-span dual weight 1
+extra (15,) kernel 98 quadratic span rank 316 outside-span dual weight 1
+extra (18,) kernel 36 quadratic span rank 88 outside-span dual weight 1
+extra (21,) kernel 49 quadratic span rank 153 outside-span dual weight 1
+extra (22,) kernel 22 quadratic span rank 45 outside-span dual weight 1
