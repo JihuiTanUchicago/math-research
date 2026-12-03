@@ -2355,3 +2355,15 @@ and mixing A with the slices E_ll clears the remaining diagonal (extended pivot)
 F094: on F2 data this explains only about 40% of the hard |K| = 1 cases (495 of 1245, 463 of 1181); the rest need
 B, C changed beyond the image. Conclusion: Lemma K is not a statement about the restricted tensor alone; the structure
 lemma must be formulated on the group tensors (cells, value vectors and their sharing), as Lemma F was.
+
+Spurious pattern solutions of the codimension-one system (experiments/s22/r761_show.py). Example: support
+{(0,1,3), (0,2,0), (1,0,0), (1,1,2), (2,0,1), (2,3,2), (3,3,3), (3,2,1)}, q = 0, p_k = 2, k = 1. In the pattern solution
+the merged pair has two cells with b-support {0,1}, c-support {1,2} and two with b {2}, c {0}; the first two must
+produce E_11 on the block rows {0,1} x columns {1,2}. Algebraically this is impossible: two rank-one terms with
+independent b's and independent c's sum to a rank-2 matrix, and if the b's (or c's) are parallel the sum has column
+(row) space spanned by a vector of full support {0,1} ({1,2}), not e_1. So the pattern system lacks the two-cell rule
+of R154 applied inside the merged pair (and more generally Sylvester: for the 4 cells, rank of the b-vectors plus rank
+of the c-vectors is at most 5).
+Plan: a CEGAR loop for codimension one: solve the pattern system, check the merged-pair subsystem (and each single group)
+for algebraic feasibility exactly (Groebner basis over Q, plus small primes), block infeasible local patterns, repeat;
+aim to show unsatisfiability on all tight d = 4 supports with nu_ind = 2.

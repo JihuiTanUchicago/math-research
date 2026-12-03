@@ -2056,3 +2056,4 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 ## Round 761 (2026-12-03)
 - F094: image-level deletion in codimension one (Q(<r-1> + e_k (x) M) = r for M = M_{p_k} or M_q) covers only about 40% of hard |K| = 1 cases over F2 (495 of 1245, 463 of 1181); pivot special cases 17% and 36%. Lemma K needs changes of B, C beyond the restricted image.
 - LITERATURE: pequalnp recheck (no overlap).
+- Spurious codimension-one pattern solutions violate the two-term rank-one algebra inside the merged pair (example recorded); plan: CEGAR with exact local algebraic checks.
