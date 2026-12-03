@@ -1,0 +1,5 @@
+trial 0 res 1.0e+00 det 3.501e-27 mincoord 2.548e-02 min|u| 3.828e-01 min|X| 8.844e-02
+trial 20 res 3.2e-03 det 5.614e-03 mincoord 1.595e-04 min|u| 1.000e+00 min|X| 8.922e-07
+trial 40 res 1.4e-03 det 9.403e-03 mincoord 1.054e-15 min|u| 9.992e-01 min|X| 3.769e-10
+trial 60 res 4.3e-02 det 7.447e-03 mincoord 5.685e-02 min|u| 3.933e-01 min|X| 1.871e-01
+trial 80 res 3.1e-03 det 5.425e-03 mincoord 1.536e-04 min|u| 1.000e+00 min|X| 7.118e-07

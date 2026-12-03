@@ -450,3 +450,11 @@ that are infeasible for Lemma K: r777_dump_4_171_1 has an exact relaxed point wi
 with the independence determinant added the check is infeasible (306 s). Fix: r778_cegar.py multiplies the determinant
 of the matrix of diagonals into the Rabinowitsch product. No false counterexample had been reported (all relaxed full
 verdicts were timeouts or infeasible), but timeouts on relaxed systems are expected and do not indicate hardness.
+
+## F099 (round 798): numerical search for dense full-circuit solutions of R186
+
+Real least-squares (scipy, random starts) on the X-eliminated R186 system of the seed-191 support, all coordinates free.
+Without a determinant constraint every converged solution (residual below 1e-13) was degenerate (R186 determinant at
+most 3.4e-23, some coordinate or X entry near 0), which is consistent with infeasibility of the dense pattern but proves
+nothing. With a Rabinowitsch term det * s = 1 and unit-norm value vectors the residual stalled near 1e-3 both on this
+support and on a control support, so the experiment does not separate feasible from infeasible supports: inconclusive.

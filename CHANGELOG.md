@@ -2136,3 +2136,4 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 - Round 795: R186 uniform form (offdiag(M_g) = u_g X, one determinant); check on the round 777 point; first uniform CEGAR too slow per pattern; pequalnp recheck: no overlap.
 - Round 796: uniform R186 engine with X eliminated decides all uniform dumps (1.1 to 2.8 s); uniform CEGAR r796_uniform.py running (51 models, all infeasible).
 - Round 797: uniform CEGAR with short pre-checks (r797_uniform.py); dense full-circuit patterns remain hard; R187 geometric form (affinely independent points on det(X + diag e) = 0).
+- Round 798: dense full-circuit case: workers stalled and stopped; numerical exploration inconclusive (F099); pequalnp recheck: no overlap.

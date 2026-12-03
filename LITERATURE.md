@@ -285,3 +285,7 @@ open-goat/pequalnp-proofs at 'L-meta-136009 (#162457)' (2026-12-03 +0200): Outsi
 ## Round 795: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-lib-11171 (#163006)' (2026-12-04 +0200): Outside L_meta 56773, V_meta 31868, L_lib 6170, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112. Tensor/matching/induced-named files unchanged. No overlap.
+
+## Round 798: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-lib-11359 (#163473)' (2026-12-04 +0200): Outside L_meta 56786, V_meta 31870, L_lib 6555, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112. Tensor/matching/induced-named files unchanged. No overlap.

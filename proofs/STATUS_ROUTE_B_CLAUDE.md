@@ -420,3 +420,13 @@ det[e_g; 1], so the condition is that the points e_1, ..., e_4 in F^3 are affine
 surface det(X + diag(e)) = 0 (rank <= 2 for two-cell groups). This has many solutions, so the obstruction must come
 from the shared values of tight degree-2 supports, not from ranks; next: write M_g = b c^T + b' c'^T against
 X + diag(e_g) and use that each b- and c-value occurs in two groups. Certified supports: 0.
+
+Round 798. (1) Both workers were stalled in the dense full-circuit case (circuit CEGAR seed 181 at iteration 1900,
+uniform CEGAR stuck in its first dense model) and were stopped. (2) Numerical exploration (F099, r798_numeric*.py): real
+solutions of the dense X-eliminated system without a determinant constraint all come out degenerate (determinant at most
+3.4e-23), consistent with infeasibility; the Rabinowitsch variant is inconclusive (residual about 1e-3 also on a control
+support). (3) Observation for the hand proof: a full-circuit restriction (all u_g != 0) is not excluded by rank or by
+R187 alone, and generic members of a restriction family have full kernel support, so the needed lemma must use
+nu_ind = 2 (it cannot hold on supports with nu_ind = 3). pequalnp recheck (round 798): 'L-lib-11359 (#163473)', Outside
+L_meta 56786, V_meta 31870, L_lib 6555, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112; 6 tensor/matching/induced-named
+files, unchanged; no overlap. Certified supports: 0.
