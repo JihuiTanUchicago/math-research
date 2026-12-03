@@ -355,3 +355,13 @@ d = 5, 4 of 37 solutions with three rank-2 groups (458 of 458 with two succeed);
 three succeed) (experiments/s22/r749_rule.py, r749_e.txt, r749_f.txt). 1012 of 1027 (d = 5) and 318 of 334 (d = 6)
 rank-2 groups have a degenerate cell. So with interacting rank-2 groups the degenerate cell must sometimes be taken;
 the 2-SAT of round 749 cannot be replaced by this greedy rule.
+
+## F091: rule V3 (non-degenerate cell for every rank-2 group off owner cycles) is false (round 751)
+
+Explicit tight support, d = 3 (experiments/s22/r751_obs.py): cells (group, b, c) = (0,0,0), (0,1,1), (1,0,2), (1,2,3),
+(2,3,0), (2,4,2); indices i = 0 (p = group 0), j = 1 (p' = group 1 = owner of j), k = 2 (q' = group 2, typed b). The
+four rules admit a reduced solution with p on {i, j}, p' on {j, k}, x = (0,0,0) with both vectors on <e_j>, y = (0,1,1)
+on <e_i>, b_y' = b_x and c_y' on {j, k} for y' = (1,0,2), and x' = (1,2,3) with c-vector on <e_k> (degenerate for p').
+The support's only PIMs are {(0,1,1), (1,2,3), (2,3,0)} and {(0,1,1), (1,2,3), (2,4,2)}: p' must take its degenerate
+cell x'. So in an owner chain the owner p' cannot always take its non-degenerate cell (this is the obstruction predicted
+in the round 751 note: with p' on y', q' would have to take c_x or c_y').

@@ -1,0 +1,1 @@
+d 3 STATS {('owns a rank-2 group', False): 8488, ('degenerate cells in rank-2 group', 1): 8488, ('rank-2 count', 2, 'found with V4 (non-degenerate unless owner of a rank-2 group)', True): 4244}

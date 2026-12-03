@@ -1973,3 +1973,54 @@ solutions with an owner relation when groups with rank-2 owners take any suitabl
 Remaining (C717 (b)): owner relations inside P (q_p = p'): chains and cycles of rank-2 groups, including mutual owners
 (S_p = S_p'), where the choices are coupled by equalities/disequalities.
 Census (round 750 workers): 522 of 696 chunks, 908269 supports without PIM, 54 admit a zero pattern, none tight.
+
+## Round 751: owner relations inside P; the rule "non-degenerate unless on an owner cycle" (C717 refined)
+
+Setting: rank-2 groups P; for p in P the owner q_p (group with SDR index j_p). The owner map restricted to P is a
+functional graph: chains p_1 -> p_2 -> ... ending at a typed owner, and owner cycles (mutual owners S_p = S_p' are the
+2-cycles).
+
+Lemma S2 (owner pair). If p' = q_p is rank-2 (S_p = {i, j}, S_p' = {j, k}, k != i), the planes meet in <e_j>. A value
+shared by p and p' has its vector in <e_j> (nonzero, rank-2 cells are non-vanishing): it is degenerate for p
+(supported on j_p = j) and NOT degenerate for p' (j_p' = k). So the two degeneracy notions are compatible: p' may take
+the shared value, p never does. If p and p' are mutual owners (k = i), the planes coincide and no such separation
+exists.
+
+Data (experiments/s22/r751_pair.py, r751_a.txt, r751_b.txt; supports relative to S_p = {i, j}, S_p' = {j, k}):
+66 (d = 5) and 37 (d = 6) solutions with owner pairs, F nonempty in all. In non-mutual pairs the typical signature is
+p = {(i, i), (j, j)} (a cell on <e_i> and a degenerate cell on <e_j>), p' = {(j, j), (k, k)}, sharing one value on
+<e_j>; the feasible choice is p on its <e_i> cell and p' on its <e_j> cell (both non-degenerate). In mutual pairs the
+feasible set has one or two points, often with vectors supported on both indices.
+
+Rule V3: every rank-2 group not on an owner cycle takes its non-degenerate cell (if it has one); rank-2 groups on owner
+cycles take any cell; typed groups as in R158. V3 finds a PIM in 513 of 513 (d = 5, r751_c.txt) and 139 of 139
+(d = 6, r751_d.txt) solutions with 2 or 3 rank-2 groups (rank-2 groups: 1068 at d = 5, of which 45 have a rank-2 owner
+off a cycle and 36 lie on owner cycles; 291 at d = 6, of which 18 and 10).
+
+Refined C717: (a') every rank-2 group off owner cycles can take its non-degenerate cell (R167 is the case without owner
+relations); (b') owner cycles admit a consistent choice. Proof plan for (a') on a chain p -> p' = q_p: by Lemma S2 the
+shared values are degenerate for p, so p takes its other cell and p' may take the shared value; the unpicked degenerate
+cell x of p then has one value taken by p', and the other value of x must stay free; this is the situation of R165's
+cross-type case with the typed q replaced by p', and the chain argument must be redone with p' choosing (not forced).
+
+Potential obstruction to V3 (to be tested next round). Owner chain p -> p' -> q' (q' typed, type b, index k), with
+p = {x = (b, c) on (<e_j>, <e_j>), y on (<e_i>, <e_i>)} (forced when both vectors of x lie on <e_j>, since then
+b_y c_y^T must be diagonal), y' a cell of p' with b_y' = b_x and c_y' supported on {j, k}, and q' with cells at c_x and
+c_y'. The pattern rules on M_p, M_p', M_q' do not visibly exclude it: (k, j) and (k, k) entries of M_q' are consistent,
+and x' carries (k, k) and cancels the (j, k) entry of y'. In it, V3 (p takes y, p' takes its non-degenerate cell y')
+fails: q' must take c_x (making x induced, since b_x is taken by y') or c_y' (collision with p'). If such solutions
+exist, (a') must allow p' to take its degenerate cell x' in this configuration. Test: search small supports containing
+this configuration with the reduced model (zassign fixing the listed statuses) and check whether a full solution
+exists and whether V3 fails there.
+Result: the obstruction is realized (F091, explicit tight d = 3 support). Rule V4: rank-2 groups that own no rank-2
+group take their non-degenerate cell; rank-2 groups that own another rank-2 group take any cell. V4 succeeds in the F091
+example and in 549 of 549 (d = 5, r751_e.txt) and 154 of 154 (d = 6, r751_f.txt) sampled solutions; in these samples
+every rank-2 group owning no rank-2 group has exactly one degenerate cell. C717 restated: (a'') leaves of the owner
+forest take their non-degenerate cell; (b'') the owners of rank-2 groups (chains above the leaves, and cycles) admit a
+consistent choice, which is a propagation along the owner forest from the leaves.
+Caveat on sampling: the samplers take the SAT solver's first model of the reduced system, which under-samples special
+status patterns; F091 was found only by fixing statuses (zassign). At d = 3 the first models never had owner relations
+(V4: 4244 of 4244, r751_g.txt; V3: 3170 of 3170), at d = 4 V4 succeeds in 1101 of 1101 (r751_h.txt). Next: test V4
+against ALL reduced solutions of small supports (enumerate models with blocking clauses on cases and statuses), not
+only first models.
+Census (round 751 workers): 560 of 696 chunks, 1001677 supports without PIM, 54 admit a zero pattern, none tight.

@@ -1995,3 +1995,8 @@ Two calibrated 819-dimensional pure fibers share an independently checked 78-qua
 ### R034: exact row completion across the unrestricted frontier
 
 All 54 leaves reached a reproducible eight-model checkpoint. Independently verified 432 obstructions and 1728 newly activated coordinates. All 432 also fail the cubic-only test. The new staged mode reserves full row completion for cubic passes. No leaf closed. [Proof, measurements and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ROW_COMPLETION.md).
+## Round 751 (2026-12-03)
+- Lemma S2 (owner pair p' = q_p): shared values lie on <e_{j_p}>, degenerate for p, non-degenerate for p'.
+- C717 refined: rule V3 (non-degenerate cell unless on an owner cycle) succeeds in 513 of 513 (d = 5) and 139 of 139 (d = 6) solutions; owner-pair signatures recorded (r751_pair.py: 66 and 37 solutions, F nonempty in all).
+- F091: V3 refuted by an explicit tight d = 3 support (owner p' must take its degenerate cell). C717 restated with rule V4 (non-degenerate cell only for rank-2 groups owning no rank-2 group): 549 of 549 (d = 5), 154 of 154 (d = 6).
+- d = 6 census: 560 of 696 chunks, 1001677 supports without PIM; 54 admit a zero pattern, all non-tight.
