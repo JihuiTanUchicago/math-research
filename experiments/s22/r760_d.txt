@@ -1,0 +1,5 @@
+STATS
+660 ('|K|=1', 'merged support tight', False, 'merged support has PIM', False)
+291 ('|K|=1', 'merged support tight', False, 'merged support has PIM', True)
+118 ('|K|=1', 'merged support tight', True, 'merged support has PIM', True)
+35 ('|K|=1', 'merged support tight', True, 'merged support has PIM', False)

@@ -375,3 +375,13 @@ connected two-cell-group support: d = 3: 732 of 732 (all with nu_ind = 2, i.e. r
 pattern (r759_patK2.py, r759_c.txt, r759_d.txt) changes nothing: 732 of 732 and 77768 of 77768. So even in the full case
 the rules used for Lemma F (R154 case structure from diagonal, independent group matrices) carry the information; a
 pattern-level Lemma K needs an analogue of R154 derived from the rank structure, not a generic pattern relaxation.
+
+## F093: merging the two groups of the codimension-one |K| = 1 case does not reduce Lemma K to Lemma F (round 760)
+
+With A = [I | e_k] the groups p_k and q act as one group G producing slice k, so the support Z' obtained by merging the
+a-values p_k and q has a full restriction. But Z' has a 4-cell group, outside the degree-2 hypothesis of Lemma F, and
+indeed Lemma F fails there: over F2 (experiments/s22/r760_merge.py, r760_c.txt, r760_d.txt; 1024 and 1104 |K| = 1
+cases) the merged support is tight without PIM in 18 and 35 cases, e.g. Z' = {(0,1,2), (0,2,3), (0,3,1), (1,0,2),
+(2,1,0)} (r = 3, group 0 with three cells; no PIM by inspection), from Z = {(0,2,3), (0,3,1), (1,1,2), (2,0,2),
+(3,1,0)}. Also Z' is not tight in most cases (888 and 951). Side result: Lemma F needs value-degree 2 in the
+a-coordinate as well.

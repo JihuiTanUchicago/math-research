@@ -402,6 +402,7 @@ C698 update (round 701): R150 reduces Lemma K to: some optimal restriction has l
 C698 update (round 700): 12152 F2 checks in total, no failure.
 C698 update (round 699): Lemma K' proved (diagonal group matrices => a group can be deleted); in 95% of F2 optimal restrictions a zero column is already present; open when every optimal restriction has non-diagonal group matrices.
 C698 update (round 759): generic zero-pattern relaxations are vacuous (F092); codimension-one normal form M_{p_k} + N_k M_q = E_kk recorded as the starting point for a structure lemma analogous to R154. F2 data: a group of {q} u supp N is deletable in 864 of 868 hard codimension-one cases; |K| = 1 is the majority (merged 4-cell group producing one slice).
+C698 update (round 760): with Lemma F, codimension-one Lemma K is equivalent to C642 for d = r + 1 (near-full Lemma F). Merging (F093) fails; the codimension-one pattern system with R154 cases kills about half of the nu_ind = 2, d = 4 supports; an algebraic structure lemma for M_{p_k} + N M_q = E_kk is needed.
 
 ## C658: parameterised complexity of subrank (round 658)
 

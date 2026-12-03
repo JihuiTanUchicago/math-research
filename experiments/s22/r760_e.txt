@@ -1,0 +1,8 @@
+STATS
+219 ('|K|', 1, 'deletable among q and p_k (k in K)', True, 'deletable elsewhere', False)
+119 ('|K|', 2, 'deletable among q and p_k (k in K)', True, 'deletable elsewhere', False)
+112 ('|K|', 1, 'deletable among q and p_k (k in K)', True, 'deletable elsewhere', True)
+25 ('|K|', 3, 'deletable among q and p_k (k in K)', True, 'deletable elsewhere', False)
+22 ('|K|', 2, 'deletable among q and p_k (k in K)', True, 'deletable elsewhere', True)
+2 ('|K|', 3, 'deletable among q and p_k (k in K)', True, 'deletable elsewhere', True)
+2 ('|K|', 4, 'deletable among q and p_k (k in K)', True, 'deletable elsewhere', False)

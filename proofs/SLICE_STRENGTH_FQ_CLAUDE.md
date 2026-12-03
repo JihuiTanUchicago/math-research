@@ -2327,3 +2327,20 @@ Next: the case |K| = 1 (the majority): slice k is produced by the 4-cell merged 
 M_{p_k} + N_k M_q = E_kk, all other slices by single groups with M_{p_l} = E_ll (rank-one diagonal, typed by R154).
 Coordinate k is touched only by G (other groups have matrices E_ll with zero row and column k), which should make a
 Lemma-F-type analysis of G possible: find a restriction in which G is replaced by p_k or q alone.
+
+## Round 760: Lemma K, codimension one
+
+Reformulation. With Lemma F (R172 or, for d <= 6, R173): in codimension one (Q(Z) = r = d - 1) Lemma K holds iff
+nu_ind(Z) >= r: deleting a group p keeps Q = r iff Z - G_p has a full restriction iff (Lemma F, Z - G_p is tight of
+degree 2) Z - G_p has a PIM, and a PIM of Z - G_p is an induced matching of Z of size r (cells of p have an unused
+a-value). So codimension-one Lemma K is exactly C642 for d = r + 1: a "near-full Lemma F".
+Structure data (F2 hard cases with |K| = 1, experiments/s22/r760_k1.py, r760_a.txt, r760_b.txt): M_q is often nonzero
+outside row and column k; no simple normal form for the merged group G = p_k u q.
+F093: merging p_k and q into one a-value gives a full restriction of a support with a 4-cell group, where Lemma F fails.
+Codimension-one pattern system with case structure (experiments/s22/r760_pat1.py; R154 cases for the r - 1 single
+groups with M = E_ll, 4-term rules for the merged pair; all choices of q, k and index bijection): on tight connected
+d = 4 supports with nu_ind = 2 it is unsatisfiable in 2258 and satisfiable in 2222 of 4480 (r760_h.txt). So it captures
+about half; the merged pair needs an algebraic structure lemma (the analogue of R154 for M_{p_k} + N M_q = E_kk with two
+rank <= 2 matrices), not only pattern rules.
+Exceptional deletions (r760_exc.py): in 826 further hard cases (r760_e.txt, r760_f.txt) the deletable group was always
+among {q} u {p_k : k in K}.
