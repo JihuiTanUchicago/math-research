@@ -405,6 +405,7 @@ C698 update (round 759): generic zero-pattern relaxations are vacuous (F092); co
 C698 update (round 760): with Lemma F, codimension-one Lemma K is equivalent to C642 for d = r + 1 (near-full Lemma F). Merging (F093) fails; the codimension-one pattern system with R154 cases kills about half of the nu_ind = 2, d = 4 supports; an algebraic structure lemma for M_{p_k} + N M_q = E_kk is needed.
 C698 update (round 761): image-level deletion (post-composing the current restriction) explains only about 40% of hard codimension-one |K| = 1 cases over F2 (F094); the structure lemma must use the group tensors.
 C698 update (round 763): CEGAR certifies the |K| = 1 codimension-one case on all 6912 sampled tight d = 4 supports with nu_ind = 2 (72 blocked local patterns, infeasible over Q, GF(2), GF(3), GF(5), GF(7)); |K| >= 2 open.
+C698 update (round 766): R174 (Sylvester rule) makes the |K| = 1 codimension-one case pattern-unsatisfiable on all sampled d = 4 (4216) and d = 5 (522) supports with nu_ind = d - 2, over every field. Open: |K| >= 2 (needs the sharing of q's matrix across pairs).
 
 ## C658: parameterised complexity of subrank (round 658)
 

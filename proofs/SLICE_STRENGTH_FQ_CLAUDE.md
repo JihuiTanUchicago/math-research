@@ -2430,3 +2430,25 @@ two-cell group lemma R154 for a merged pair) and encode them directly as clauses
 - |K| >= 2 systems still do not finish within 7 minutes (r765_a.txt, r765_b.txt). The Groebner-in-the-loop approach is
   not viable for |K| >= 2; the next step must be explicit rules (mathematical structure lemma for a merged pair) or a
   different formulation.
+
+## Round 766: the Sylvester rule for a merged pair (R174) settles |K| = 1 on sampled d = 4, 5 supports, every field
+
+Lemma (Sylvester rule). Let p, q be two-cell groups with M_p + N M_q = s E_kk (N, s nonzero, any field, any r). Write
+the four terms as B W C^T with B = [b_1 .. b_4] (r x 4), C likewise, W = diag(1, 1, N, N) invertible. Sylvester's
+inequality gives 1 = rank(B W C^T) >= rank B + rank C - 4, so rank B <= 2 or rank C <= 2. The column space of s E_kk is
+<e_k> and lies in the column space of B, so if rank B <= 2 then all b_i lie in a plane <e_k, w>, hence their
+projections away from coordinate k are all multiples of one vector: the b-vectors with some nonzero coordinate outside
+k have the same support outside k. Dually for C. (Pattern rule: one of the two sides has equal supports outside k.)
+
+Test (experiments/s22/r766_rule.py; all q, K, index bijections; R154 cases for the single groups, carrier and
+never-exactly-one rules for the merged pairs, plus the Sylvester rule): on 4216 sampled tight connected d = 4 supports
+with nu_ind = 2 (r766_a.txt) no |K| = 1 normal form is pattern-satisfiable; without the Sylvester rule (r766_b.txt)
+|K| = 1 remains satisfiable on 2596 of 5216. At d = 5 (r766_d.txt, 522 supports with nu_ind = 3, rule plus the
+two-pair virtual rule below) no |K| = 1 normal form is satisfiable either. Since every rule is valid over every field,
+this certifies the |K| = 1 case on these supports over every field (replacing the round 763 CEGAR result, which covered
+characteristics 0, 2, 3, 5, 7 only).
+|K| >= 2: still satisfiable on all sampled d = 4 supports, also with the added "virtual pair" rules (for l, m in K,
+N_m M_{p_l} - N_l M_{p_m} is diagonal with support {l, m}: carriers at (l,l), (m,m), never exactly one elsewhere;
+r766_rule2.py, r766_c.txt: 3942 of 3942 supports still satisfiable for |K| in {2, 3}); at d = 5 |K| = 2 becomes
+unsatisfiable on 71 of 522. Missing for |K| >= 2: the fact that q's matrix is shared by all pairs (e.g. if two pairs both
+use the b-side, q's b-vectors span the intersection of the two planes <e_l, w_l> and <e_m, w_m>).
