@@ -1975,3 +1975,11 @@ Two calibrated 819-dimensional pure fibers share an independently checked 78-qua
 - Data: selection rule succeeds in 74623 (d = 5) and 14121 (d = 6) one-rank-2 solutions; with two rank-2 groups in 503 of 503 (d = 5) and 287 of 287 (d = 6).
 - Paper: Theorem R164/R165 added (papers/partition_rank_hardness.tex, 19 pages).
 - d = 6 census: 447 of 696 chunks, 727720 supports without PIM; 53 admit a zero pattern, all non-tight.
+
+## Round 749 (2026-12-03)
+- R166 (PENDING AUDIT): segment lemma. Between two rank-2 edges of H_c' (or H_b') a walk through free typed groups has all interior groups among the two owners (length <= 2). Consequences: cycles through one rank-2 group without forced groups contain only it and its owner; the choices of rank-2 groups form a local 2-SAT instance. Data: 1056 walks (d = 5) and 350 (d = 6), all consistent.
+- Data: with two rank-2 groups, a shared owner is the typical configuration (231 of 284 at d = 5, 55 of 108 at d = 6).
+- F090: the greedy rule "each rank-2 group takes its non-degenerate cell" fails with interacting rank-2 groups (4 of 37 at d = 5 with three, 1 of 155 at d = 6 with two).
+- Plain selection rule with two or three rank-2 groups: 594 of 594 (d = 5), 175 of 175 (d = 6).
+- d = 6 census: 490 of 696 chunks, 832057 supports without PIM; 54 admit a zero pattern, all non-tight.
+- LITERATURE: pequalnp recheck (layout changed to lean/PEqualNP/Outside; no overlap).

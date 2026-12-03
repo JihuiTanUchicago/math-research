@@ -345,3 +345,13 @@ Sufficient condition tested for C716 at radius 0: some cell of a supp-kappa grou
 ## F089: local configuration types do not determine the C714 replacement (round 746)
 
 For reduced solutions with exactly one rank-2 group p (on {i, j}, SDR i, q owning j), the local configuration (statuses of p's four value vectors at i, j and the role/type of the cell sharing each value: none, q, or another group) takes 171 types on 116184 d = 5 solutions (experiments/s22/r746_conf.py, r746_a.txt). A radius-0 replacement changing only the statuses of p's own four vectors exists in 115406 (99.3%); in 778 others statuses of neighbouring vectors must change too. All 40 configuration types with a non-local outcome also occur with a local outcome, so the outcome is not a function of this local configuration; a finite local case analysis at this granularity cannot prove C714.
+
+## F090: "every rank-2 group takes its non-degenerate cell" (round 749)
+
+Call a cell of a rank-2 group p degenerate if its b- or c-vector is supported exactly on {j_p} (Lemma S: at most one
+cell of p is degenerate). In R165 (one rank-2 group) p can always take its non-degenerate cell. With several rank-2
+groups the rule (every rank-2 group takes its non-degenerate cell when it has one; typed groups as in R158) fails:
+d = 5, 4 of 37 solutions with three rank-2 groups (458 of 458 with two succeed); d = 6, 1 of 155 with two (8 of 8 with
+three succeed) (experiments/s22/r749_rule.py, r749_e.txt, r749_f.txt). 1012 of 1027 (d = 5) and 318 of 334 (d = 6)
+rank-2 groups have a degenerate cell. So with interacting rank-2 groups the degenerate cell must sometimes be taken;
+the 2-SAT of round 749 cannot be replaced by this greedy rule.

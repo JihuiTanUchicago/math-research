@@ -1,0 +1,1 @@
+d 6 STATS {('rank-2 count', 2, 'found', True): 164, ('rank-2 count', 3, 'found', True): 11}

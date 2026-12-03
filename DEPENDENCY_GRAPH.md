@@ -574,6 +574,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R163 <- C712 rules; pairing-free subsystem and its all-rank-1 type problem (2-SAT); pairing carries most of the contradiction.
 - R164 <- R158, R161 (propagation), R154 (rank-2 groups on coordinate planes); C714 without cross-type contact between p and q.
 - R165 <- R164, R158, R161, R154; C714 proved (Lemma F with at most one rank-2 group matrix).
+- R166 <- R154 (coordinate planes), pattern rules (carrier, pairing); segment lemma for walks between rank-2 groups; reduces Lemma F to a local 2-SAT over rank-2 choices.
 - R148 <- R146 (PIM), round 680 structure (J_p unicyclic), Q(W) = 1; partial C676.
 - R147 <- R146; explains why R136 needs unbounded deficiency d - target.
 - R146 <- (self-contained); answers C682 negatively for hardness: the full-factor route (C676) gives only polynomial cases.

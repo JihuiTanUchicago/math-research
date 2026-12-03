@@ -1878,3 +1878,40 @@ groups: 503 of 503 (d = 5, experiments/s22/r748_two.py, r748_c.txt) and 287 of 2
 the global orientation method extends: each rank-2 group is an extra edge of both H_c and H_b, and forcing of its choice
 can only come from the owner of its second index.
 Census (round 748 workers): 447 of 696 chunks, 727720 supports without PIM, 53 admit a zero pattern, none tight.
+
+## Round 749: toward any number of rank-2 groups; the segment lemma (R166)
+
+Setting: a reduced C712 solution, P the set of rank-2 groups, for p in P: S_p = Pi_p = {i_p, j_p} with SDR index i_p and
+owner q_p (the group with SDR index j_p; q_p may itself be in P). Every rank-2 group is an edge of H_c' (b-values of
+type-c groups and of P) and of H_b' (c-values of type-b groups and of P). A typed group is free if both its cells are
+non-vanishing and not bad.
+
+Lemma T (segment lemma, R166). Let v_0 - g_1 - v_1 - ... - g_k - v_k be a walk in H_c' with v_0 a b-value of p in P,
+v_k a b-value of p' in P (p' = p allowed), and g_1, ..., g_k free type-c groups. Then {g_1, ..., g_k} is contained in
+{q_p, q_p'}; in particular k <= 2 (k <= 1 if p' = p). Dually in H_b'.
+Proof. For a free type-c group g with cells u, u' at consecutive vertices, c_u and c_u' are supported on {i_g} and
+nonzero there. For l != i_g the (l, i_g) entry of M_g vanishes, and the pairing rule makes b_u[l] c_u[i_g] and
+b_u'[l] c_u'[i_g] both zero or both nonzero: the b-vectors at the two vertices agree outside i_g. The diagonal carrier
+at i_g puts i_g into one of them. The indices i_{g_t} are distinct (SDR) and differ from i_p, i_p'. Fix t and l = i_{g_t}.
+If l is in supp v_{t-1}, walking back to v_0 only groups with indices != l act, so l is in supp v_0, which lies in Pi_p,
+hence l = j_p and g_t = q_p. Otherwise l is in supp v_t and the same argument forward gives g_t = q_p'. QED.
+
+Consequences. (1) A cycle of H_c' through p in P containing no other group of P and no forced group consists of p
+and possibly q_p; this makes the free part of the cycle step of R165 rigorous. (2) With the propagation lemma (a forced
+group oriented toward a vertex of p, through free groups, is q_p), every constraint on the choice z_p of a rank-2 group
+comes from its owner or from a rank-2 group reachable through at most two owners. So the choices {z_p} form a 2-SAT
+instance with local clauses: for consecutive rank-2 edges on a path, "not both pointing into the segment" (a segment
+of k free edges and k + 1 vertices cannot absorb two extra taken endpoints), unit clauses from owners forced toward p,
+and the (ii) conditions for unpicked cells of P (contact only through owners, as in Lemma S). Remaining for Lemma F in
+general: show this local 2-SAT is satisfiable, i.e. rule out its contradiction cycles by the carrier/pairing rules
+(a structured form of C715).
+
+Data (experiments/s22/r749_conf.py, r749_seg.py). Exactly two rank-2 groups: the most common configuration is a shared
+owner (j_p1 = j_p2): 231 of 284 at d = 5 and 55 of 108 at d = 6, and in 227 and 53 of these the two groups share
+exactly one of a b-value or a c-value (r749_a.txt, r749_b.txt). Lemma T on solutions with 2 or 3 rank-2 groups: every walk from a rank-2 edge
+through free typed groups that reaches another rank-2 edge has interior within the two owners (1056 walks at d = 5,
+350 at d = 6; lengths 0 or 1 observed; r749_c.txt, r749_d.txt).
+Plain selection rule (any cell for rank-2 groups) with two or three rank-2 groups (experiments/s22/r749_any.py):
+d = 5: 552 of 552 (two) and 42 of 42 (three), r749_g.txt; d = 6: 164 of 164 and 11 of 11, r749_h.txt. The greedy
+non-degenerate rule fails in a few of them (F090), so the choice is genuinely a 2-SAT, not a local read-off.
+Census (round 749 workers): 490 of 696 chunks, 832057 supports without PIM, 54 admit a zero pattern, none tight.

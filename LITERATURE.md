@@ -225,3 +225,7 @@ open-goat/pequalnp-proofs at 'L-meta-132978 (#150212)' (2026-12-03 +0200): L_met
 ## Round 746: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-meta-133561 (#151378)' (2026-12-03 +0200): L_meta 54484, V_meta 31467, R_meta 3949, L_lib 3016, L_pcx 537, L_clb 111, L_gct 108; tensor path only Defs/TensorRank.lean. No overlap.
+
+## Round 749: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-meta-134116 (#152196)' (2026-12-03 +0200). Layout changed: per-lemma files now under lean/PEqualNP/Outside (L_meta 54809, V_meta 31666, R_meta 3949, L_lib 3033, L_pcx 537, L_clb 111, L_gct 108), plus topic folders MetaComplexity 441, Library 365, Gct 224, ProofComplexity 171, Defs 93, CircuitLowerBounds 70, Search 41. Tensor path still only Defs/TensorRank.lean; new names containing "Matching" (Gct/Helpers/Rung/RowSystem/Matching.lean, ProofComplexity/Helpers/Matching.lean) are in GCT row systems and proof complexity, not induced matchings of tensor supports. No overlap.

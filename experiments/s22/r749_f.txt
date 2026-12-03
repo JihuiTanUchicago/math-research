@@ -1,0 +1,1 @@
+d 6 STATS {('degenerate cells in rank-2 group', 1): 318, ('rank-2 count', 3, 'found with non-degenerate rule', True): 8, ('rank-2 count', 2, 'found with non-degenerate rule', True): 154, ('degenerate cells in rank-2 group', 0): 16, ('rank-2 count', 2, 'found with non-degenerate rule', False): 1}

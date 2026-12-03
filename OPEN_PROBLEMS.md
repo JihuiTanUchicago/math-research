@@ -448,6 +448,8 @@ Round 747: a direct global construction (non-vanishing non-bad cell per typed gr
 
 Round 748: proved as R165 (PENDING AUDIT). Next target: two rank-2 groups (C713 with the same global orientation method).
 
+Round 749: R166 (segment lemma) makes all constraints between rank-2 groups local (through at most two owners). Lemma F in general now reduces to satisfiability of a local 2-SAT on the choices of the rank-2 groups.
+
 ## C715: the reduced-system contradiction is local to a 2-SAT contradiction cycle (round 733)
 
 For a tight two-cell-group support without PIM, let K be the set of groups on a shortest contradiction (x =>* not x =>* x) of the PIM 2-SAT implication graph (R146) and N(K) the groups sharing a value with a cell of K. Conjecture: the reduced C712 system restricted to the rules of the groups in N(K) (all other groups keep only their case choice inside the SDR) is already unsatisfiable. This would give a local proof of C712 (hence Lemma F): translate each implication step into forced statuses on the cycle and its neighbours. Data (experiments/s22/r733_core.py, r733_suff.py, r733_rand.py; r733_a.txt, r733_b.txt): for all 19 + 312 obstructions of d = 3, 4 and for 6257 (d = 6) and 2354 (d = 7) random tight connected supports without PIM, the rules of N(K) suffice, including 1575 (d = 6) and 1079 (d = 7) cases where N(K) is a proper subset of the groups; the rules of K alone suffice in 273 of 331 (d <= 4: 18 of 19 and 255 of 312), 2828 of 6257 (d = 6) and 951 of 2354 (d = 7). No reduced solution without PIM appeared (C712 holds on these samples). Single groups whose rules are individually necessary are not always contained in K (58 of 312 at d = 4), so the cycle does not localise every certificate, only some certificate.
