@@ -1,0 +1,3 @@
+r789_dump_4_191_1.pkl circ [1, 2, 3] others {}
+RESULT r789_dump_4_191_1.pkl indep ('timeout', (14, 6)) 303.1
+RESULT r789_dump_4_191_1.pkl no-indep ('infeasible', (14, 6)) 137.8

@@ -317,3 +317,11 @@ now run in a forked child killed after the time limit (experiments/s22/r789_hard
 workers passed the q = 0, |K| = (1, 2, 3) system for the first time: seed 181 and seed 191 each produced one full-check
 timeout at 300 s (dumped as r789_dump_4_181_1.pkl, r789_dump_4_191_1.pkl, |K| = 3 patterns) and moved on to q = 1;
 seed 191 had 74 full checks infeasible. No whole support finished yet.
+
+Round 789. The two |K| = 3 timeout dumps of round 788 (both with no non-circuit group, K = {1, 2, 3}):
+r789_dump_4_191_1 is INFEASIBLE: its relaxation without independence is already infeasible (reduced check, 14 free
+variables, 6 equations, 137.8 s; with independence the check timed out at 300 s, which does not matter since the
+relaxation decides). r789_dump_4_181_1 is undecided (15 free variables, 8 equations; both variants timed out at 300 s);
+a 2400 s run without independence has been started (r790_decide.py). CEGAR workers (r789_cegar.py, seeds 181, 191):
+9 and 74 full checks infeasible, one timeout each (the two dumps), both now inside q = 1 systems; no whole support
+finished yet. README tables are now produced by scripts/make_readme_tables.py (rerun after every registry change).

@@ -9068,3 +9068,829 @@ STAGE r181
 STAGE r181 done
 CIRC skipped 0.0
 STAGE full
+FULLT infeasible 118.0
+FULL skipped infeasible
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 12
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 11
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 7
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+RULE fired (0, 2, 3) core 14 of 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 8
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 11
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 16
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 13
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 21
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 21
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+CIRC skipped 0.0
+STAGE full
+FULLT infeasible 3.0
+FULL skipped infeasible
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 13
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 16
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 14
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+CIRC skipped 0.0
+STAGE full
+FULLT infeasible 7.6
+FULL skipped infeasible
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+RULE fired (0, 2, 3) core 12 of 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 21
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 15
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 21
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 15
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 21
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 15
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 17
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 17
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+RULE fired (0, 2, 3) core 14 of 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+CIRC skipped 0.0
+STAGE full
+FULLT infeasible 9.9
+FULL skipped infeasible
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+CIRC skipped 0.0
+STAGE full
+FULLT infeasible 0.6
+FULL skipped infeasible
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+CIRC skipped 0.0
+STAGE full
+FULLT infeasible 5.2
+FULL skipped infeasible
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 17
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 15
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+CIRC skipped 0.0
+STAGE full
+FULLT infeasible 3.8
+FULL skipped infeasible
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 21
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+RULE fired (0, 2, 3) core 12 of 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 21
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 20
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+CIRC skipped 0.0
+STAGE full
+FULLT infeasible 3.0
+FULL skipped infeasible
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+RULE fired (0, 2, 3) core 10 of 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+RULE fired (0, 2, 3) core 5 of 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+RULE fired (0, 2, 3) core 12 of 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 15
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 12
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 15
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+CIRC skipped 0.0
+STAGE full
+FULLT infeasible 4.3
+FULL skipped infeasible
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 21
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 18
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 15
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 19
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 14
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 15
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 12
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) monomial core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
+STAGE r181 done
+SUBST fired (0, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (0, 2, 3)
+STAGE r179
+STAGE r181
