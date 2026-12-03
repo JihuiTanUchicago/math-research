@@ -1924,3 +1924,7 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 
 ## Round 738 (2026-12-03)
 - d = 6 census for Lemma F: 157 of 696 chunks, 123214 supports without PIM checked, no feasible pattern so far.
+
+## Round 739 (2026-12-03)
+- d = 6 census: 181 of 696 chunks, 166042 supports without PIM checked; 20 admit a zero pattern, all non-tight.
+- F086: class-wise moves (F080 / F082 per sign class of split rank-2 groups) do not cover all cases.

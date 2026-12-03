@@ -1728,3 +1728,8 @@ The split-lemma idea (replace a split rank-2 group by two one-cell groups) does 
 
 Census: 157 of 696 chunks done (r723_out/), 319708 connected linear supports, 123214 without PIM, no feasible zero pattern. Throughput about 25 chunks per 9-minute double batch on the denser chunks; the remainder needs about a dozen rounds.
 Note on the split configuration (round 736 anatomy): p rank 2 on {i, j}, x carries only i, y carries only j, q owns j. Pairing in p at (i, j) and (j, i) says b_x[i] c_x[j] <=> b_y[i] c_y[j] and b_x[j] c_x[i] <=> b_y[j] c_y[i]. Since y does not carry i, not both b_y[i], c_y[i] are nonzero, and similarly for x at j. If b_y[i] = 0 and c_x[j] = 0 (one 'diagonal' choice), both (i, j) products vanish; the four sign patterns of (b_x[j], c_x[j], b_y[i], c_y[i]) split the split groups into classes; the class where x's vectors are pure e_i and y's are pure e_j (pure pair) is exactly the radius-1 configuration of round 728. A proof of C713 for split groups could go by these classes: pure pairs reduce by deleting the shared pure value (F082 move), mixed classes by deleting a single coordinate (F080 move), with the failures of each move landing in the other class.
+
+
+## Round 739: census progress, F086
+
+d = 6 census: 181 of 696 chunks done (r723_out/), 380244 connected linear supports, 166042 without PIM; 20 of them admit a zero pattern, all non-tight (Lemma F concerns tight supports), so no tight counterexample so far. Class-wise moves for split rank-2 groups (F086) do not close C713.
