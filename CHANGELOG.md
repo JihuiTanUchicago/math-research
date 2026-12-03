@@ -2048,4 +2048,4 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 
 ## Round 759 (2026-12-03)
 - Switch to Lemma K. F092: generic zero-pattern relaxation of (A,B,C).T = <r> is vacuous (satisfiable on all sampled tight supports with nu_ind < r, also with A normalized, even for r = d). Codimension-one normal form M_{p_k} + N_k M_q = E_kk recorded as the starting point for a Lemma K structure lemma.
-- Codimension-one F2 data: deletable group lies in {q} u supp N in 864 of 868 hard cases; |K| = 1 in 1421 of 2269 (r759_codim1*.py).
+- Codimension-one F2 data: deletable group lies in {q} u supp N in 864 of 868 hard cases; |K| = 1 in 1421 of 2270 (r759_codim1*.py).

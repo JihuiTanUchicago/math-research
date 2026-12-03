@@ -2318,7 +2318,7 @@ either nu_ind >= r or a deletable group, by SAT on d = 4, 5 supports; (3) compar
 
 Codimension-one data (F2, the hard case of r742: d = r + 1, all A-columns nonzero, group matrices independent;
 experiments/s22/r759_codim1.py, r759_e.txt, r759_f.txt). After normalizing A = [I | N] (q the extra group, K = supp N):
-in r759_e.txt (2269 cases) |K| = 1 in 1421, and rank M_q = 1 in most cases; ranks of M_{p_k} (k in K) are 1 or 2.
+in r759_e.txt (2270 cases) |K| = 1 in 1421, and rank M_q = 1 in most cases; ranks of M_{p_k} (k in K) are 1 or 2.
 Which group is deletable (r759_codim1b.py, r759_g.txt, r759_h.txt; existence of an optimal restriction with a zero
 A-column at p, B and C free): some group of {q} u {p_k : k in K} is deletable in 864 of 868 cases (361 of 365 and 503
 of 503); in the 4 others (all |K| = 1) only a group outside is deletable. So the deletion almost always happens inside
