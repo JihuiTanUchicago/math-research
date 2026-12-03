@@ -2296,3 +2296,34 @@ exists in all 17670 critical cases at d = 4, r757_g1.py), G2 (vanishing typed ce
 (typed-owner group with killed and non-killed children combined with cross contact). Checks: RC5 meets the feasible set
 in all 4221758 (d = 5) and 3092170 (d = 6) reduced solutions with rank-2 groups (capped enumeration over 15484 and 14367
 supports); the structure lemma holds for all 6370996 and 5295903 rank-2 groups.
+
+## Round 759: toward Lemma K with the Lemma F method
+
+F092: the generic zero-pattern relaxation of (A,B,C).T = <r> is satisfiable on all sampled tight supports with
+nu_ind < r, even for r = d; the Lemma F rules owe their strength to the structure lemma R154 (diagonal group matrices
+with independent diagonals), so Lemma K needs its own structure lemma.
+
+Codimension-one normal form (d = r + 1). Choose r groups p_1..p_r whose A-columns are independent and normalize
+A = [I | N] (q the remaining group, N in F^r). The defining identity becomes
+  M_{p_k} + N_k M_q = E_kk  (k = 1..r),
+where M_p = sum over cells x of p of b_x c_x^T (r x r, rank <= 2). So groups with N_k = 0 have M_{p_k} = E_kk (rank-one
+diagonal, exactly the typed cases of R154), and groups with N_k != 0 are determined by M_q: M_{p_k} = E_kk - N_k M_q,
+of rank <= 2, which forces strong restrictions on M_q (rank(E_kk - N_k M_q) <= 2 for every k in K = supp N). Lemma K in
+this case asks for another optimal restriction with a zero A-column, equivalently (R150) one with dependent M's.
+Plan (next round): (1) classify M_q by rank and by its interaction with K: rank M_q <= 2; if |K| >= 2 then for k != k'
+in K, M_{p_k} - (N_k/N_k') M_{p_k'} = E_kk - (N_k/N_k') E_k'k', a rank-2 diagonal matrix from 4 cells, a strong local
+constraint (two groups whose combination is a two-cell-like rank-2 diagonal group, as in Lemma F); (2) derive the
+zero-pattern rules this gives (the analogue of R154 for codimension one) and test whether, with tightness, they force
+either nu_ind >= r or a deletable group, by SAT on d = 4, 5 supports; (3) compare with the F2 data of R151/C716.
+
+Codimension-one data (F2, the hard case of r742: d = r + 1, all A-columns nonzero, group matrices independent;
+experiments/s22/r759_codim1.py, r759_e.txt, r759_f.txt). After normalizing A = [I | N] (q the extra group, K = supp N):
+in r759_e.txt (2269 cases) |K| = 1 in 1421, and rank M_q = 1 in most cases; ranks of M_{p_k} (k in K) are 1 or 2.
+Which group is deletable (r759_codim1b.py, r759_g.txt, r759_h.txt; existence of an optimal restriction with a zero
+A-column at p, B and C free): some group of {q} u {p_k : k in K} is deletable in 864 of 868 cases (361 of 365 and 503
+of 503); in the 4 others (all |K| = 1) only a group outside is deletable. So the deletion almost always happens inside
+the "merged" groups q, p_k (k in K), whose matrices satisfy M_{p_k} + N_k M_q = E_kk.
+Next: the case |K| = 1 (the majority): slice k is produced by the 4-cell merged group G = p_k u q with
+M_{p_k} + N_k M_q = E_kk, all other slices by single groups with M_{p_l} = E_ll (rank-one diagonal, typed by R154).
+Coordinate k is touched only by G (other groups have matrices E_ll with zero row and column k), which should make a
+Lemma-F-type analysis of G possible: find a restriction in which G is replaced by p_k or q alone.

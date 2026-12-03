@@ -365,3 +365,13 @@ on <e_i>, b_y' = b_x and c_y' on {j, k} for y' = (1,0,2), and x' = (1,2,3) with 
 The support's only PIMs are {(0,1,1), (1,2,3), (2,3,0)} and {(0,1,1), (1,2,3), (2,4,2)}: p' must take its degenerate
 cell x'. So in an owner chain the owner p' cannot always take its non-degenerate cell (this is the obstruction predicted
 in the round 751 note: with p' on y', q' would have to take c_x or c_y').
+
+## F092: plain zero-pattern relaxation of (A,B,C).T = <r> is vacuous (round 759)
+
+The relaxation "for each (k,l,m) the cell terms A[k,a]B[l,b]C[m,c] have at least one nonzero term if k = l = m and never
+exactly one nonzero term otherwise" (sound over every field) is satisfiable at r = nu_ind + 1 on every sampled tight
+connected two-cell-group support: d = 3: 732 of 732 (all with nu_ind = 2, i.e. r = d, the full case); d = 4: 96186 of
+96186 (r = 3 or 4) (experiments/s22/r759_patK.py, r759_a.txt, r759_b.txt). Normalizing A on r columns to the identity
+pattern (r759_patK2.py, r759_c.txt, r759_d.txt) changes nothing: 732 of 732 and 77768 of 77768. So even in the full case
+the rules used for Lemma F (R154 case structure from diagonal, independent group matrices) carry the information; a
+pattern-level Lemma K needs an analogue of R154 derived from the rank structure, not a generic pattern relaxation.

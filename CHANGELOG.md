@@ -2045,3 +2045,7 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 - G2 closed (vanishing cells: their zero value is never taken; forced groups end segments; R158 bookkeeping carries over). Proof of Lemma F (R172) complete as written in proofs/LEMMA_F_PROOF_CLAUDE.md, PENDING AUDIT. Route B depends only on Lemma K.
 - Paper: Theorem R172 (Lemma F over every field, proof outline) added; route B depends only on Lemma K.
 - d = 7 check: RC5 meets the feasible set in all 827074 sampled reduced solutions (16653 supports).
+
+## Round 759 (2026-12-03)
+- Switch to Lemma K. F092: generic zero-pattern relaxation of (A,B,C).T = <r> is vacuous (satisfiable on all sampled tight supports with nu_ind < r, also with A normalized, even for r = d). Codimension-one normal form M_{p_k} + N_k M_q = E_kk recorded as the starting point for a Lemma K structure lemma.
+- Codimension-one F2 data: deletable group lies in {q} u supp N in 864 of 868 hard cases; |K| = 1 in 1421 of 2269 (r759_codim1*.py).

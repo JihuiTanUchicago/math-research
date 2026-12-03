@@ -401,6 +401,7 @@ C698 update (round 702): R151 normal form <r> + e_0 (x) L in codimension one; de
 C698 update (round 701): R150 reduces Lemma K to: some optimal restriction has linearly dependent group matrices M_p (non-1-concise (B, C)-image); true for d > r^2; 81% of hard first solutions have M_p independent, and moving only B or only C fails in 36% of those (F068).
 C698 update (round 700): 12152 F2 checks in total, no failure.
 C698 update (round 699): Lemma K' proved (diagonal group matrices => a group can be deleted); in 95% of F2 optimal restrictions a zero column is already present; open when every optimal restriction has non-diagonal group matrices.
+C698 update (round 759): generic zero-pattern relaxations are vacuous (F092); codimension-one normal form M_{p_k} + N_k M_q = E_kk recorded as the starting point for a structure lemma analogous to R154. F2 data: a group of {q} u supp N is deletable in 864 of 868 hard codimension-one cases; |K| = 1 is the majority (merged 4-cell group producing one slice).
 
 ## C658: parameterised complexity of subrank (round 658)
 
