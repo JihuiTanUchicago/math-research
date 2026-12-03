@@ -1941,3 +1941,8 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 ## Round 742 (2026-12-03)
 - C716 (new): bounded-radius absorption for Lemma K in codimension one (radius <= 2 in all 6021 r <= 4 cases; radius 2 once; partial r <= 5 data radius <= 1).
 - d = 6 census: 250 of 696 chunks, 306159 supports without PIM; 24 admit a zero pattern, all non-tight.
+
+## Round 743 (2026-12-03)
+- C716 data: codimension two radius <= 1 (1440 cases), codimension one with r <= 5 radius <= 1 (749 cases).
+- d = 6 census: 270 of 696 chunks, 339562 supports without PIM; 24 admit a zero pattern, all non-tight.
+- LITERATURE: pequalnp recheck (no overlap).
