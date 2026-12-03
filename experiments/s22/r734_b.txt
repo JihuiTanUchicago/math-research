@@ -1,0 +1,2 @@
+r694_d3.txt instances 19 core size min/mean/max 42 59.8421052631579 70 pairing instances min/mean/max 0 7.0 13
+r705_d4.txt instances 40 core size min/mean/max 66 117.85 146 pairing instances min/mean/max 0 19.825 36

@@ -1908,3 +1908,6 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 
 ## Round 733 (2026-12-03)
 - C715 (new): the reduced-system contradiction for supports without PIM is local: the rules of the groups on a shortest 2-SAT contradiction cycle and their neighbours suffice (all d <= 4 obstructions; 6257 d = 6 and 2354 d = 7 random cases, including 2654 where this is a proper subset); no C712 counterexample.
+
+## Round 734 (2026-12-03)
+- F085: minimal unsatisfiable cores of the reduced system are large (mean 60 rule instances at d = 3, 118 at d = 4), dominated by the case split; pairing is used little. Next: characterise the pairing-free subsystem combinatorially.

@@ -1,0 +1,180 @@
+instance 0 [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 2), (2, 2, 0), (2, 3, 2)] core size 62
+    g0 SDR link 0
+    g0 SDR link 1
+    g0 SDR link 2
+    g0 case 01 carrier at 0
+    g0 case 01 carrier at 1
+    g0 case 01 zeroing
+    g0 case 02 carrier at 0
+    g0 case 02 carrier at 2
+    g0 case 02 zeroing
+    g0 case 0b zeroing
+    g0 case 0c carrier at 0
+    g0 case 0c zeroing
+    g0 case 12 carrier at 1
+    g0 case 12 carrier at 2
+    g0 case 12 zeroing
+    g0 case 1b zeroing
+    g0 case 1c zeroing
+    g0 case 2b zeroing
+    g0 case 2c zeroing
+    g0 pairing (1,0)
+    g1 SDR link 0
+    g1 SDR link 1
+    g1 SDR link 2
+    g1 case 01 carrier at 0
+    g1 case 01 carrier at 1
+    g1 case 02 carrier at 0
+    g1 case 02 carrier at 2
+    g1 case 02 zeroing
+    g1 case 0b carrier at 0
+    g1 case 0b zeroing
+    g1 case 0c carrier at 0
+    g1 case 0c zeroing
+    g1 case 12 carrier at 1
+    g1 case 12 carrier at 2
+    g1 case 1b carrier at 1
+    g1 case 1b zeroing
+    g1 case 1c carrier at 1
+    g1 case 1c zeroing
+    g1 case 2b carrier at 2
+    g1 case 2b zeroing
+    g1 case 2c carrier at 2
+    g1 case 2c zeroing
+    g1 pairing (1,0)
+    g1 pairing (1,2)
+    g1 pairing (2,0)
+    g2 SDR link 0
+    g2 SDR link 1
+    g2 SDR link 2
+    g2 case 01 carrier at 0
+    g2 case 01 carrier at 1
+    g2 case 02 carrier at 0
+    g2 case 02 carrier at 2
+    g2 case 0b carrier at 0
+    g2 case 0c carrier at 0
+    g2 case 12 carrier at 1
+    g2 case 12 zeroing
+    g2 case 1b carrier at 1
+    g2 case 1c carrier at 1
+    g2 case 2b carrier at 2
+    g2 case 2c zeroing
+    g2 pairing (1,0)
+    g2 pairing (2,0)
+instance 1 [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 2, 0), (2, 1, 2), (2, 2, 3)] core size 56
+    g0 SDR link 0
+    g0 SDR link 1
+    g0 SDR link 2
+    g0 case 01 carrier at 0
+    g0 case 01 carrier at 1
+    g0 case 02 carrier at 0
+    g0 case 02 carrier at 2
+    g0 case 0b carrier at 0
+    g0 case 0c carrier at 0
+    g0 case 12 carrier at 1
+    g0 case 12 carrier at 2
+    g0 case 1b carrier at 1
+    g0 case 1c carrier at 1
+    g0 case 2b carrier at 2
+    g0 case 2c carrier at 2
+    g0 pairing (0,1)
+    g0 pairing (0,2)
+    g0 pairing (1,2)
+    g0 pairing (2,1)
+    g1 SDR link 0
+    g1 SDR link 1
+    g1 SDR link 2
+    g1 case 01 carrier at 0
+    g1 case 01 carrier at 1
+    g1 case 01 zeroing
+    g1 case 02 carrier at 0
+    g1 case 02 carrier at 2
+    g1 case 02 zeroing
+    g1 case 0b carrier at 0
+    g1 case 0b zeroing
+    g1 case 0c zeroing
+    g1 case 12 carrier at 1
+    g1 case 12 carrier at 2
+    g1 case 12 zeroing
+    g1 case 1b zeroing
+    g1 case 1c zeroing
+    g1 case 2b zeroing
+    g1 case 2c zeroing
+    g1 pairing (0,1)
+    g1 pairing (0,2)
+    g2 SDR link 0
+    g2 SDR link 1
+    g2 SDR link 2
+    g2 case 01 carrier at 0
+    g2 case 01 carrier at 1
+    g2 case 02 carrier at 0
+    g2 case 02 carrier at 2
+    g2 case 0b carrier at 0
+    g2 case 0c carrier at 0
+    g2 case 12 zeroing
+    g2 case 1b zeroing
+    g2 case 1c carrier at 1
+    g2 case 2b zeroing
+    g2 case 2c carrier at 2
+    g2 pairing (0,1)
+    g2 pairing (0,2)
+instance 2 [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 2, 2), (2, 1, 0), (2, 2, 3)] core size 59
+    g0 SDR link 0
+    g0 SDR link 1
+    g0 SDR link 2
+    g0 case 01 carrier at 0
+    g0 case 01 carrier at 1
+    g0 case 02 carrier at 0
+    g0 case 02 carrier at 2
+    g0 case 0b carrier at 0
+    g0 case 0c carrier at 0
+    g0 case 12 carrier at 1
+    g0 case 12 carrier at 2
+    g0 case 1b carrier at 1
+    g0 case 1c carrier at 1
+    g0 case 2b carrier at 2
+    g0 case 2c carrier at 2
+    g0 pairing (0,1)
+    g0 pairing (0,2)
+    g0 pairing (1,2)
+    g0 pairing (2,0)
+    g0 pairing (2,1)
+    g1 SDR link 0
+    g1 SDR link 1
+    g1 SDR link 2
+    g1 case 01 carrier at 0
+    g1 case 01 carrier at 1
+    g1 case 02 carrier at 0
+    g1 case 02 carrier at 2
+    g1 case 0b carrier at 0
+    g1 case 0c carrier at 0
+    g1 case 12 zeroing
+    g1 case 1b carrier at 1
+    g1 case 1c carrier at 1
+    g1 case 2b carrier at 2
+    g1 case 2c carrier at 2
+    g1 pairing (0,1)
+    g2 SDR link 0
+    g2 SDR link 1
+    g2 SDR link 2
+    g2 case 01 carrier at 0
+    g2 case 01 zeroing
+    g2 case 02 carrier at 0
+    g2 case 02 carrier at 2
+    g2 case 02 zeroing
+    g2 case 0b carrier at 0
+    g2 case 0b zeroing
+    g2 case 0c carrier at 0
+    g2 case 0c zeroing
+    g2 case 12 zeroing
+    g2 case 1b zeroing
+    g2 case 1c carrier at 1
+    g2 case 1c zeroing
+    g2 case 2b zeroing
+    g2 case 2c carrier at 2
+    g2 case 2c zeroing
+    g2 pairing (0,1)
+    g2 pairing (0,2)
+    g2 pairing (1,2)
+    g2 pairing (2,0)
+    g2 pairing (2,1)
