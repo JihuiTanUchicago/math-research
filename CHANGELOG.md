@@ -2104,3 +2104,4 @@ Seven factors of pure rank 13 multiply to the full first row and second-row indi
 - Per-pair cores (r771_cegar.py): |K| = 1 systems become unsatisfiable (one support needed 36 cores); |K| = 2 passes pair checks and the joint check times out; next: virtual-pair checks (q eliminated).
 - Round 772: virtual-pair checks rarely block; joint circuit Groebner (|K| = 2) still times out at 90 s; sympy is the bottleneck.
 - LITERATURE: pequalnp recheck (no overlap).
+- Round 773: dumped the |K| = 2 joint systems that time out and probed them numerically (r773_num*.py): one degenerates (suggesting infeasible), one inconclusive; exact decision pending.

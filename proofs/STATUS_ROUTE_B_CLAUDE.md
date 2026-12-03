@@ -76,3 +76,13 @@ out at 90 s (three systems). sympy's Groebner basis is the bottleneck for the jo
 installing a faster system (Singular) was not permitted in this environment, so the joint step needs either a structural
 reduction (e.g. use the pair structure already known: by R154-type reasoning each pair's 4 cells give constrained
 shapes) or a smarter elimination (solve the linear part in the c-vectors first for fixed b-patterns).
+
+Round 773: what are the |K| = 2 joint systems that time out? (experiments/s22/r773_dump.py dumps them as
+r773_dump_0.pkl, r773_dump_1.pkl; r773_num.py, r773_num2.py: numeric search over complex points with all pattern-nonzero
+coordinates written as exp(w), so they stay nonzero, and the diagonal targets normalized to 1 and exp(u).)
+- dump 1 (circuit groups 1, 3, q = 0; 20 unknowns): residual 2e-14 only with a diagonal entry 2e-16 and coordinate
+  ratio 2.7e5: the solutions degenerate (the required nonzero diagonal entry tends to 0), which suggests infeasibility.
+- dump 0 (circuit 1, 2, q = 0): with normalized diagonals the residual reaches 2e-15 with the smaller diagonal 0.021 and
+  coordinate ratio 1.6e4: inconclusive (possibly a solution, possibly a path to a point at infinity).
+So the timeouts are not obviously feasible; the next step is an exact decision for these two systems (long Groebner run in
+the background, or an exact rational point near the numeric one).
