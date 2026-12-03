@@ -398,3 +398,13 @@ vanish, diagonal ones are absorbed by mixing A) 361 of 1014 and 342 of 952 (r761
 holds only with B, C changed beyond the restricted image: the group tensors T_{p_l} carry information that the slices
 E_ll forget, consistent with the radius-1 and radius-2 absorptions of C716. A structure lemma for the merged pair must
 therefore be stated for the group tensors (cells and value vectors), not for the restricted slices.
+
+## F095: pattern rules for |K| >= 2 in codimension one (round 766)
+
+With the Sylvester rule (R174) for each merged pair, the virtual-pair rule (N_m M_{p_l} - N_l M_{p_m} diagonal on
+{l, m}) and a shared-plane rule (if two pairs use the same low-rank side and q's two vectors on that side have different
+nonempty supports, all vectors of p_l, p_m, q on that side are supported in {l, m}), the |K| >= 2 normal forms remain
+pattern-satisfiable on every sampled tight connected d = 4 support with nu_ind = 2 (experiments/s22/r766_rule3.py,
+r766_e.txt: 3438 of 3438); at d = 5 they are unsatisfiable for |K| = 2 on 49 of 481 (r766_f.txt). |K| = size of the
+unique circuit of the A-columns minus one, so it is intrinsic to the restriction; the |K| >= 2 case needs a genuinely
+different argument (or exact algebra on the circuit groups jointly).
