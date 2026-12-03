@@ -2386,3 +2386,22 @@ Bottleneck: each Groebner call takes about 3 s (up to 24 coordinates plus invers
 precompute verdicts for all local patterns up to symmetry once (the merged pair has 4 cells and r = 3, so the number of
 local pattern classes is finite and moderate), then run the CEGAR loop with table lookups only. Also needed for a full
 d = 4 statement: |K| >= 2 (q enters several merged pairs; the local check must treat q together with all p_l, l in K).
+
+## Round 763: codimension-one CEGAR, |K| = 1 settled on all sampled d = 4 supports
+
+Speed-up (experiments/s22/r763_cegar.py): local verdicts only over Q during the search, canonical keys up to swapping
+the two cells inside each group, prime checks deferred. Run r763_a.txt (one worker, 1440 s): 534583 sampled supports,
+6912 distinct tight connected d = 4 supports with nu_ind = 2; for every one, every choice of (q, k, index bijection)
+of the |K| = 1 normal form ends unsatisfiable after refinement; no locally feasible pattern and no cap or timeout.
+Only 72 local pattern classes of the merged pair had to be blocked (r763_cache_61.pkl); all 72 are infeasible over Q
+and over GF(2), GF(3), GF(5), GF(7) (r763_primes.py, r763_d.txt). Consequence (computer-assisted, PENDING AUDIT): on
+these 6912 supports no rank-3 restriction to <3> has a codimension-one normal form with |K| = 1 over fields of
+characteristic 0, 2, 3, 5 or 7 (for other characteristics a Groebner basis {1} over Q excludes all but finitely many
+primes; the exceptional primes are not controlled yet).
+|K| >= 2 (experiments/s22/r763_kgen.py, all nonempty K, q's cells shared by the merged pairs): much harder; in a
+250-second test 2 supports gave a refinement cap (60 iterations) and a Groebner timeout (20 s), no feasible pattern.
+Next: (1) enumerate all d = 4 tight connected supports with nu_ind = 2 exhaustively (orbit enumeration as in the d = 6
+census) instead of sampling; (2) for |K| >= 2 precompute local verdicts for q together with the p_l (l in K) by
+decomposing: each equation M_{p_l} + N_l M_q = E_ll involves q and one p_l, so first block per-pair patterns with the
+|K| = 1 table (each pair (p_l, q) must satisfy the single-pair condition up to replacing E_ll), then add joint checks;
+(3) control all characteristics by extracting the denominators of a Q-certificate (or computing over Z).

@@ -1,0 +1,4 @@
+PROGRESS 393 {('local verdict', 'timeout'): 1, ('support verdict', 'timeout'): 1} cache 30 46
+TIMEOUT [(0, 1, 1), (0, 3, 3), (1, 3, 2), (1, 1, 0), (2, 0, 0), (2, 2, 1), (3, 2, 3), (3, 0, 2)]
+PROGRESS 611 {('local verdict', 'timeout'): 1, ('support verdict', 'timeout'): 1, ('support verdict', 'cap'): 1} cache 98 135
+CAP [(0, 1, 3), (0, 0, 1), (1, 1, 0), (1, 3, 1), (2, 0, 2), (2, 2, 3), (3, 2, 0), (3, 3, 2)]
