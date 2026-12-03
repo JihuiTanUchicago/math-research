@@ -1946,3 +1946,7 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 - C716 data: codimension two radius <= 1 (1440 cases), codimension one with r <= 5 radius <= 1 (749 cases).
 - d = 6 census: 270 of 696 chunks, 339562 supports without PIM; 24 admit a zero pattern, all non-tight.
 - LITERATURE: pequalnp recheck (no overlap).
+
+## Round 744 (2026-12-03)
+- F088: private values in supp-kappa groups do not guarantee radius-0 absorption for Lemma K (6 radius-1 cases even with a fully private cell).
+- d = 6 census: 289 of 696 chunks, 385892 supports without PIM; 24 admit a zero pattern, all non-tight.
