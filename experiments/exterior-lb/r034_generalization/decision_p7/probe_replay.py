@@ -17,6 +17,9 @@ def restore(mode,path,target,active,names,pair_index,zeros,rho):
     for line in Path(path).read_text().splitlines():
         if line.startswith("violated="):
             masks.update(map(int,line.split("add_masks=")[1].split(",")))
+        elif line.startswith("mixed_joint_cut "):
+            from mixed_joint import emit as joint_cut
+            clauses.append(joint_cut(json.loads(line.split(" ",1)[1]),rows,rho,names,pair_index,zeros))
         elif line.startswith("mixed_slices "):
             from mixed_slice import emit as mixed_cut
             if mode!="mixed":

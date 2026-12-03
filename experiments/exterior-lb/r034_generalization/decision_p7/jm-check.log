@@ -1,0 +1,9 @@
+three pencil targets pass with explicit preimages; joint target fails certificate [(0, 132352), (1, 132100)]
+lambda 2 independent fiber nullities for d=0..3 [147, 117, 117, None]
+verified identically-one quartet parity 67 independent free variables 117
+verified identically-one quartet parity 97 independent free variables 117
+lambda 3 independent fiber nullities for d=0..3 [None, 117, 117, None]
+independent nonsymmetric expansion 1 pure residuals 2717 certificate parity zero
+independent nonsymmetric expansion 2 pure residuals 2732 certificate parity zero
+jm10 unrestricted joint-image separators independently verified 6
+leaf-14-33333333333333-135 unrestricted joint-image separators independently verified 1

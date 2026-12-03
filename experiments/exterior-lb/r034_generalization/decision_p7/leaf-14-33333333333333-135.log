@@ -1,0 +1,18 @@
+Z3 4.13.3.0
+forced pure columns=42 residual boxes=0
+pure projection probes=2660 column tests=42
+rho=14 local=False template=False orbit=False centers=False gauge=True matching=None cube=(3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3)
+coefficient equations emitted=8855 AND occurrences=371910
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=135000
+validated projected quotient rank >=3 20 13860 176
+shared cubic functionals=3
+restored compare-rank314.log: 1 cuts, 0 coefficient masks
+restored leaf-14-33333333333333-130.log: 1 cuts, 0 coefficient masks
+replayed coefficient assertions=217
+initial coefficient assertions=231 deferred=8624
+mixed_joint_cut [191, 192, 193, 194, 195, 198, 201, 202, 208, 209, 210, 211, 212, 215, 218, 219, 225, 227, 228, 233, 238, 239, 241, 246, 248, 249, 250, 253, 254, 256, 257, 262, 267, 268, 273, 275, 276, 277, 280, 281, 285, 287, 288, 289, 292, 293, 317, 322, 323, 333, 334, 343, 344, 348, 349, 379, 380, 385, 387, 388, 394, 395, 400, 402, 403, 410, 413, 414, 423, 426, 427, 439, 441, 442, 469, 471, 472, 479, 480, 515, 516, 521, 523, 524, 530, 531, 536, 538, 539, 546, 549, 550, 559, 562, 563, 575, 577, 578, 605, 607, 608, 615, 616, 650, 651, 656, 658, 659, 665, 666, 671, 676, 677, 679, 683, 684, 685, 686, 689, 690, 695, 697, 698, 734, 739, 740, 742, 743, 752, 753, 757, 758, 770, 774, 775, 776, 781, 782, 787, 789, 790, 791, 794, 795, 830, 832, 833, 839, 840, 841, 844, 845, 847, 848, 857, 858, 862, 863, 875, 878, 879, 890, 891, 892, 897, 898, 922, 927, 928, 930, 935, 936, 968, 970, 971, 972, 975, 976, 999, 1000, 1001, 1002, 1005, 1006, 1008, 1009, 1010, 1013, 1014, 1065, 1067, 1068, 1074, 1075, 1076, 1079, 1080, 1082, 1083, 1092, 1093, 1097, 1098, 1210, 1215, 1216, 1218, 1219, 1228, 1229, 1233, 1234, 1246, 1247, 1256, 1257, 1261, 1262]
+unknown
+(:reason-unknown "canceled")
+elapsed_seconds=135.00

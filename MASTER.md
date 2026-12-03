@@ -299,3 +299,7 @@ A common two-dimensional projection separates three sampled unrestricted pure sp
 ### R034. Projected quotient rank for the two-row seven-product decision
 
 Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten observations the frozen cut rejected only four occurrences of the same starting assignment. Nine interrupted trajectories and two completed UNKNOWN continuations closed no leaf. The harmonic control independently reproduces LB39. All 54 leaves remain pending. [Derivation, counts and replay](experiments/exterior-lb/r034_generalization/decision_p7/PROJECTED_EXTENSION.md).
+
+### R034. Simultaneous mixed-row completion
+
+Joint elimination now tests both target rows against the same pure unknowns. A calibrated translation family at lambda three has two row-compatible 117-dimensional affine spaces, both ruled out by checked pure-quartic parity certificates. Releasing the pure translation constraint gives dimension 819 and explicit counterexamples to transfer of both certificates. Two unrestricted leaf runs returned UNKNOWN; 54 leaves remain pending. [English proof, solver and checks](experiments/exterior-lb/r034_generalization/decision_p7/JOINT_MIXED.md).

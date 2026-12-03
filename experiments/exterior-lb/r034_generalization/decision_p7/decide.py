@@ -407,6 +407,17 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     from shared_cubic import certificates,emit,separating_plane
                     pure=[{m for m in f if not m&3} for pair in factors for f in pair]
                     tr=[{sum(1<<v for v in q[1:]) for q in target if q[0]==r} for r in (0,1)]
+                    if learn_image=="joint-mixed":
+                        from mixed_joint import linear_parts, solve as solve_joint, emit as joint_cut
+                        cert,completion,nullity=solve_joint(linear_parts(factors,rho),tr)
+                        if cert is not None:
+                            import json
+                            print("mixed_joint_cut",json.dumps(cert),flush=True)
+                            reply=evaluate(joint_cut(cert,tr,rho,names,pair_index,forced_zero))
+                            if reply:
+                                raise RuntimeError(reply)
+                            continue
+                        print("mixed_joint_pass nullity",nullity,flush=True)
                     if learn_image=="mixed":
                         from mixed_slice import separate, emit as mixed_cut
                         probes=separate(factors,tr,rho)
@@ -502,7 +513,7 @@ if __name__ == "__main__":
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
     parser.add_argument("--dual-seed")
-    parser.add_argument("--learn-image",nargs="?",const="single",choices=["single","plane","isotropic","contracted","extension","mixed"])
+    parser.add_argument("--learn-image",nargs="?",const="single",choices=["single","plane","isotropic","contracted","extension","mixed","joint-mixed"])
     parser.add_argument("--two-seed",help="verified rank-three quotient-cut certificate log")
     parser.add_argument("--replay-run",nargs=2,action="append",default=[],metavar=("MODE","LOG"))
     parser.add_argument("--coupled-seed",help="cubic projections using the actual mixed coefficients")

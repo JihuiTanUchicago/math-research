@@ -10,7 +10,10 @@ from cyclic_prefixes import smaller_rotation
 parser = argparse.ArgumentParser()
 parser.add_argument("--seconds", type=int, default=3600)
 parser.add_argument("--checkpoint",help="continue an archived adaptive job by log filename")
+parser.add_argument("--joint-mixed",action="store_true",help="switch a resumed job to joint mixed-row elimination")
 args = parser.parse_args()
+if args.joint_mixed and not args.checkpoint:
+    parser.error("--joint-mixed requires --checkpoint")
 state_file = Path("frontier.json")
 state = json.loads(state_file.read_text())
 if state.get("witness") or not state["pending"]:
@@ -28,7 +31,11 @@ if args.checkpoint:
     restart = {k: prior[k] for k in ("seed_in","cubic_seed","learn_image","refinement_batch","adaptive_replay")}
     if prior.get("two_seed"):
         restart["two_seed"] = prior["two_seed"]
-    restart["replay_logs"] = prior.get("replay_logs", []) + [prior["log"]]
+    earlier=prior.get("replay_logs", [])
+    restart["replay_logs"] = earlier + [prior["log"]]
+    restart["replay_modes"] = prior.get("replay_modes",[prior["learn_image"]]*len(earlier)) + [prior["learn_image"]]
+    if args.joint_mixed:
+        restart["learn_image"]="joint-mixed"
 rho, prefix = leaf["rho"], leaf["prefix"]
 seconds = max(args.seconds,leaf.get("seconds",0))
 owners = leaf.get("owners", [])
@@ -44,8 +51,8 @@ if restart:
                 "--learn-image",restart["learn_image"],"--cubic-seed",restart["cubic_seed"]]
     if restart.get("two_seed"):
         command += ["--two-seed",restart["two_seed"]]
-    for archived in restart["replay_logs"]:
-        command += ["--replay-run",restart["learn_image"],archived]
+    for mode,archived in zip(restart["replay_modes"],restart["replay_logs"],strict=True):
+        command += ["--replay-run",mode,archived]
     command += ["--samples",str(log.with_suffix(".jsonl"))]
 with log.open("x") as out:
     subprocess.run(command,stdout=out,check=True)

@@ -1871,3 +1871,7 @@ Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten 
 ## Round 724 (2026-12-02)
 - C712 (new): Lemma F certificate needs only case zeroing, diagonal carrier, SDR and off-diagonal pairing (all d <= 4 obstructions and 600 random d = 5 no-PIM supports stay infeasible without the other families; r724_fam.py).
 - Faster pattern encoder r724_sat.py (verified against r722_sat); full d = 6 census postponed (tens of CPU hours).
+
+### R034. Simultaneous mixed-row completion
+
+Joint elimination now tests both target rows against the same pure unknowns. A calibrated translation family at lambda three has two row-compatible 117-dimensional affine spaces, both ruled out by checked pure-quartic parity certificates. Releasing the pure translation constraint gives dimension 819 and explicit counterexamples to transfer of both certificates. Two unrestricted leaf runs returned UNKNOWN; 54 leaves remain pending. [English proof, solver and checks](experiments/exterior-lb/r034_generalization/decision_p7/JOINT_MIXED.md).
