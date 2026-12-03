@@ -589,3 +589,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R145 <- R143 (base case), R144 (generalised); R136 + C665 (lemma L*) => order-3 subrank NP-hard.
 - R144 <- R143 (base case); C642 on supports with non-adjacent centres <=> C663 (claw-deletion lemma).
 - R175 <- R154; circuit propagation (ratio transfer + rank-one neighbour); proves the round 774 radius-1 obstruction by hand; pattern rule r775_rule.py.
+- R176 <- R175, R154; chained ratio transfer and single-class rank-one rule for all diagonal lists (r776_rule.py).

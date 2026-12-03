@@ -122,3 +122,17 @@ This matches the exact Groebner verdict (149 s) and replaces it by five lines. e
 (a) + (b) at pattern level (sound: it only uses the zero pattern and the SDR); it fires on dump 0 and not on dump 1
 (whose obstruction is circuit-local). The round 775 CEGAR (r775_cegar.py) applies this rule before the exact circuit
 check and adds a full exact check (all groups, non-circuit groups diagonal with nonzero SDR entry, 300 s) after it.
+
+Round 776: R176 strengthens R175 (PENDING AUDIT). (a') Chained ratio transfer: vectors are kept in parallel classes
+(union-find); for a row i and any column set J not containing i, if the terms with b[i] nonzero and c-support meeting J
+fall into exactly two classes with one term each, those two c-vectors are proportional on J (parallel when both
+supports lie in J); same with b, c swapped; iterate to a fixed point. (b') A diagonal list (circuit D_p = M_p + N_p M_q
+with SDR index k, or a non-circuit M_g with SDR index k) whose terms all lie in one c-class (or b-class) equals
+(sum_x w_x mu_x b_x) c^T, rank one and nonzero at (k, k), so it is s E_kk and every vector of the class has support {k}.
+This covers groups of any size and circuit groups. (c) If no term of a list has b[k] c[k] nonzero, D_kk = 0 contradicts
+the SDR. Implementation experiments/s22/r776_rule.py: fires on dump 0 (via c_1 || c_2 and group 3), not on dump 1, and
+not on the circuit-only part of dump 0 (which has the explicit rational point of round 774, a soundness check).
+CEGAR with logging (r776_cegar.py, R175 rule, circuit and full limits 120 s, seeds 161, 171, about 28 minutes): the
+rule fired 12 times (6 per worker); Groebner was reached only twice, and both circuit checks and both full checks
+timed out at 120 s; one |K| = 1 system needed 39 pair cores (725.6 s). So the pattern rule now removes most |K| = 2
+patterns that reach the algebraic stage, and the remaining ones are hard for sympy at 120 s.
