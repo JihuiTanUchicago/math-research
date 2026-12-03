@@ -17,6 +17,15 @@ def restore(mode,path,target,active,names,pair_index,zeros,rho):
     for line in Path(path).read_text().splitlines():
         if line.startswith("violated="):
             masks.update(map(int,line.split("add_masks=")[1].split(",")))
+        elif line.startswith("row_completion_cut "):
+            from projected_dual import exact_pairing
+            support=json.loads(line.split(" ",1)[1])
+            if (mode not in ("joint-scalar","joint-staged") or not support or len(set(support))!=len(support)
+                or any(type(q)!=int or q<=0 or q>=1<<23 or q.bit_count()!=4 or not q&3 for q in support)):
+                raise ValueError("invalid row-completion support")
+            masks_target={sum(1<<v for v in q) for q in target}
+            pairs=sorted(pair_index,key=pair_index.get)
+            clauses.append(exact_pairing(support,masks_target,pairs,names))
         elif line.startswith("mixed_joint_cut "):
             from mixed_joint import emit as joint_cut
             clauses.append(joint_cut(json.loads(line.split(" ",1)[1]),rows,rho,names,pair_index,zeros))

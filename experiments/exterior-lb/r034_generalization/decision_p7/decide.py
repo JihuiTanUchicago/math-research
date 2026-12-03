@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=(), learn_image=False, replay_runs=(), two_seed=None):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=(), learn_image=False, replay_runs=(), two_seed=None, checkpoint_models=0):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -382,7 +382,22 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
             if reply:
                 raise RuntimeError(reply)
             result = "unknown"
+            def add_violations(errors, preferred=()):
+                if not errors or not errors <= deferred.keys():
+                    raise RuntimeError("candidate violates an active or absent coefficient")
+                preferred = set(preferred)
+                batch = sorted(errors, key=lambda m: (m not in preferred, m))[:refinement_batch]
+                print(f"violated={len(errors)} add_masks=" + ",".join(map(str,batch)),flush=True)
+                reply = evaluate("\n".join(activate(batch)))
+                if reply:
+                    raise RuntimeError(reply)
+
+            processed=0
             while True:
+                if checkpoint_models and processed>=checkpoint_models:
+                    result="unknown"
+                    print('unknown\n(:reason-unknown "model checkpoint")',flush=True)
+                    break
                 remaining = int(timeout_ms - 1000*(monotonic()-start))
                 if remaining <= 0:
                     result = "unknown"
@@ -397,6 +412,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                 if result!="sat":
                     raise RuntimeError(result)
                 factors, observed = read_candidate()
+                processed+=1
                 errors = observed ^ target_masks
                 if sample_file is not None:
                     import json
@@ -407,8 +423,8 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     from shared_cubic import certificates,emit,separating_plane
                     pure=[{m for m in f if not m&3} for pair in factors for f in pair]
                     tr=[{sum(1<<v for v in q[1:]) for q in target if q[0]==r} for r in (0,1)]
-                    if learn_image=="joint-mixed":
-                        from mixed_joint import linear_parts, solve as solve_joint, emit as joint_cut
+                    if learn_image in ("joint-mixed","joint-staged"):
+                        from mixed_joint import linear_parts, slots, solve as solve_joint, emit as joint_cut
                         cert,completion,nullity=solve_joint(linear_parts(factors,rho),tr)
                         if cert is not None:
                             import json
@@ -416,8 +432,27 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                             reply=evaluate(joint_cut(cert,tr,rho,names,pair_index,forced_zero))
                             if reply:
                                 raise RuntimeError(reply)
+                            support = {q | (1<<r) for r,q in (slots[k] for k in cert)}
+                            if not (support & errors):
+                                raise RuntimeError("joint separator misses the residual")
+                            add_violations(errors,support)
                             continue
                         print("mixed_joint_pass nullity",nullity,flush=True)
+                    if learn_image in ("joint-scalar","joint-staged"):
+                        import json
+                        from row_completion import obstruction
+                        from projected_dual import exact_pairing
+                        support,nullity=obstruction(factors,rho,target_masks)
+                        if support:
+                            if len(errors.intersection(support))%2!=1:
+                                raise RuntimeError("invalid row-completion certificate")
+                            print("row_completion_cut",json.dumps(support),flush=True)
+                            reply=evaluate(exact_pairing(support,target_masks,pairs,names))
+                            if reply:
+                                raise RuntimeError(reply)
+                            add_violations(errors,support)
+                            continue
+                        print("row_completion_pass nullity",nullity,flush=True)
                     if learn_image=="mixed":
                         from mixed_slice import separate, emit as mixed_cut
                         probes=separate(factors,tr,rho)
@@ -460,6 +495,8 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                         reply=evaluate(cut_script or "\n".join(emit(supports,target,pair_index,names)))
                         if reply:
                             raise RuntimeError(reply)
+                        if learn_image in ("joint-mixed","joint-scalar","joint-staged"):
+                            add_violations(errors)
                         continue
                 if not errors:
                     print("sat",flush=True)
@@ -479,13 +516,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                             print(f"dual side={name} support=" + ",".join(map(str,support)),flush=True)
                             projected_cuts -= 1
                             break
-                # A violated coordinate must be a previously deferred equality.
-                assert errors <= deferred.keys()
-                batch = sorted(errors)[:refinement_batch]
-                print(f"violated={len(errors)} add_masks=" + ",".join(map(str,batch)),flush=True)
-                reply = evaluate("\n".join(activate(batch)))
-                if reply:
-                    raise RuntimeError(reply)
+                add_violations(errors)
             print(f"elapsed_seconds={monotonic() - start:.2f}",flush=True)
             if result != "sat":
                 return
@@ -513,11 +544,12 @@ if __name__ == "__main__":
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
     parser.add_argument("--dual-seed")
-    parser.add_argument("--learn-image",nargs="?",const="single",choices=["single","plane","isotropic","contracted","extension","mixed","joint-mixed"])
+    parser.add_argument("--learn-image",nargs="?",const="single",choices=["single","plane","isotropic","contracted","extension","mixed","joint-mixed","joint-scalar","joint-staged"])
     parser.add_argument("--two-seed",help="verified rank-three quotient-cut certificate log")
     parser.add_argument("--replay-run",nargs=2,action="append",default=[],metavar=("MODE","LOG"))
     parser.add_argument("--coupled-seed",help="cubic projections using the actual mixed coefficients")
     parser.add_argument("--cubic-seed",help="JSON list of pure cubic functionals")
+    parser.add_argument("--checkpoint-models",type=int,default=0,help="checkpoint after this many fully processed relaxed models")
     parser.add_argument("--samples",help="new JSONL file for compact relaxation assignments")
     parser.add_argument("--factor-shear",action="store_true",help="shorten the XORs in each exact dual")
     parser.add_argument("--exact-duals",action="store_true")
@@ -528,6 +560,8 @@ if __name__ == "__main__":
     parser.add_argument("--refinement-batch",type=int,default=0,help="add up to this many violated off-target coefficients per Z3 check")
     parser.add_argument("--owners",type=int,nargs="+",default=[])
     args = parser.parse_args()
+    if args.checkpoint_models < 0 or (args.checkpoint_models and not args.refinement_batch):
+        parser.error("model checkpoints require a positive refinement batch")
     refinement_seed = []
     if args.refinement_seed:
         import json
@@ -583,4 +617,4 @@ if __name__ == "__main__":
     if args.samples and not args.refinement_batch:
         parser.error("--samples requires coefficient refinement")
     with (open(args.samples,"x") if args.samples else nullcontext()) as samples:
-        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed,args.learn_image,args.replay_run,args.two_seed)
+        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed,args.learn_image,args.replay_run,args.two_seed,args.checkpoint_models)

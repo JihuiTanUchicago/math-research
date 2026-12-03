@@ -1,0 +1,32 @@
+Z3 4.13.3.0
+forced pure columns=3 residual boxes=2468
+pure projection probes=2660 column tests=3804
+quotient gauge: 20 radical pivot zeros
+rho=9 local=False template=False orbit=False centers=False gauge=True matching=None cube=(0, 0, 1)
+coefficient equations emitted=8855 AND occurrences=151410
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+full incidence parity-word normalization
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=1800000
+replayed duals=7 mode=exact
+replayed coefficient assertions=12
+initial coefficient assertions=26 deferred=8829
+row_completion_cut [23, 4103, 131091, 135171, 131093, 135173, 4117, 135185, 149, 533, 1045, 4229, 4613, 5125, 131217, 131601, 132113, 135297, 135681, 136193, 29, 4109, 65557, 69637, 131097, 135177, 196625, 200705]
+violated=4029 add_masks=149,533,4109,4229
+row_completion_cut [2097674, 2097922]
+violated=3645 add_masks=2097674,39,43,46
+row_completion_cut [1048898, 1065026, 4194626, 4210754, 5243138, 5259266]
+violated=3689 add_masks=1048898,5243138,5259266,53
+row_completion_cut [295042, 1310850, 278658]
+violated=3725 add_masks=278658,54,60,71
+row_completion_cut [34946, 67714, 100354, 2434, 33154, 35074, 65922, 98562, 295042, 327810, 360450, 262530, 295170]
+violated=3746 add_masks=2434,33154,34946,65922
+row_completion_cut [532737, 1057025, 1581057, 9473, 525569, 1049857, 1057793, 1573889, 557313, 1081601, 1605633, 34049, 1082369]
+violated=3772 add_masks=9473,1049857,1057025,1082369
+row_completion_cut [2392065, 295169, 303105, 2130945, 2138113, 2360321, 34049, 41217, 41985, 263425, 271361, 1343489, 2106369, 3178497, 3407873, 9473, 1081601, 1082369, 1310977, 1311745, 1318913, 3153921, 1057025, 1057793]
+violated=3802 add_masks=41985,295169,1057793,1310977
+row_completion_cut [2107393, 35073, 35841, 2100225, 2138113, 4204545, 4229121, 3329, 11266, 41217, 2106369, 2130945, 3147777, 4235265, 9473, 10257, 34049, 34833, 35842, 1050881, 1051649, 3153921, 3178497, 4203521, 4228097, 43010, 1057025, 1058818, 1081601, 5251073, 5275649, 1083394]
+violated=3853 add_masks=34049,34833,35073,43010
+unknown
+(:reason-unknown "model checkpoint")
+elapsed_seconds=11.06

@@ -1990,3 +1990,8 @@ Two calibrated 819-dimensional pure fibers share an independently checked 78-qua
 - R167 (PENDING AUDIT): Lemma F for full restrictions in which no rank-2 group owns another; rank-2 groups then never constrain each other (shared values and R166 segments are degenerate at both ends). Data: 436 (d = 5) and 97 (d = 6), all succeed.
 - Paper: Theorem R166/R167 added (20 pages).
 - d = 6 census: 522 of 696 chunks, 908269 supports without PIM; 54 admit a zero pattern, all non-tight.
+
+
+### R034: exact row completion across the unrestricted frontier
+
+All 54 leaves reached a reproducible eight-model checkpoint. Independently verified 432 obstructions and 1728 newly activated coordinates. All 432 also fail the cubic-only test. The new staged mode reserves full row completion for cubic passes. No leaf closed. [Proof, measurements and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ROW_COMPLETION.md).

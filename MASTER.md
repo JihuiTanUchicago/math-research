@@ -308,3 +308,8 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 ### R034 unrestricted p=7 decision checkpoint: unfolded parity
 
 Two calibrated 819-dimensional pure fibers share an independently checked 78-quartet contradiction. Seven translated necessary equations rejected all 59 archived candidates on rank ten, prefix 02. New unrestricted runs remain UNKNOWN. All 54 leaves remain pending. [Proof, scope and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/UNFOLDED_PARITY.md).
+
+
+### R034: exact row completion across the unrestricted frontier
+
+All 54 leaves reached a reproducible eight-model checkpoint. Independently verified 432 obstructions and 1728 newly activated coordinates. All 432 also fail the cubic-only test. The new staged mode reserves full row completion for cubic passes. No leaf closed. [Proof, measurements and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ROW_COMPLETION.md).

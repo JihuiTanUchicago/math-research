@@ -67,10 +67,28 @@ def emit(cert,targets,rho,names,pair_index,zeros):
         for v in range(2,23):
             if q>>v&1:
                 groups.setdefault(q^(1<<v),[]).append(pair_index[r,v])
+    # All partners use the same 42 mixed coordinates before forced zeros.
+    # A generating basis has the same common kernel as the original probes.
+    basis={}
+    for indices in groups.values():
+        w=sum(1<<k for k in indices)
+        while w:
+            pivot=w.bit_length()-1
+            if pivot not in basis:
+                basis[pivot]=w
+                break
+            w^=basis[pivot]
+    for p in sorted(basis):
+        for q in basis:
+            if q>p and basis[q]>>p&1:
+                basis[q]^=basis[p]
+    probes=[]
+    for mask in basis.values():
+        probes.append([k for k in range(mask.bit_length()) if mask>>k&1])
     tests=[]
     for i,mate in partners(rho):
         row=names["ab"[mate]][i]
-        for indices in groups.values():
+        for indices in probes:
             bits=[row[k] for k in indices if row[k] not in zeros]
             if bits:
                 tests.append(bits[0] if len(bits)==1 else "(xor "+" ".join(bits)+")")

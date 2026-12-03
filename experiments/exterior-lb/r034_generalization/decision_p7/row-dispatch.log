@@ -1,0 +1,54 @@
+2 {'rho': 10, 'prefix': '33333333333333', 'seconds': 130} unknown
+1 {'rho': 8, 'prefix': '33333333333333', 'seconds': 130} unknown
+5 {'rho': 13, 'prefix': '33333333333333', 'seconds': 130} unknown
+3 {'rho': 11, 'prefix': '33333333333333', 'seconds': 130} unknown
+4 {'rho': 12, 'prefix': '33333333333333', 'seconds': 130} unknown
+6 {'rho': 11, 'prefix': '00'} unknown
+0 {'rho': 10, 'prefix': '03'} unknown
+7 {'rho': 11, 'prefix': '02'} unknown
+10 {'rho': 12, 'prefix': '02'} unknown
+8 {'rho': 11, 'prefix': '03'} unknown
+12 {'rho': 13, 'prefix': '00'} unknown
+13 {'rho': 13, 'prefix': '02'} unknown
+11 {'rho': 12, 'prefix': '03'} unknown
+14 {'rho': 13, 'prefix': '03'} unknown
+9 {'rho': 12, 'prefix': '00'} unknown
+20 {'rho': 8, 'prefix': '002'} unknown
+19 {'rho': 8, 'prefix': '001'} unknown
+17 {'rho': 14, 'prefix': '03'} unknown
+21 {'rho': 8, 'prefix': '003'} unknown
+18 {'rho': 8, 'prefix': '000'} unknown
+15 {'rho': 14, 'prefix': '00'} unknown
+23 {'rho': 8, 'prefix': '023'} unknown
+16 {'rho': 14, 'prefix': '02'} unknown
+27 {'rho': 9, 'prefix': '001'} unknown
+24 {'rho': 8, 'prefix': '031'} unknown
+26 {'rho': 9, 'prefix': '000'} unknown
+22 {'rho': 8, 'prefix': '022'} unknown
+25 {'rho': 8, 'prefix': '033'} unknown
+28 {'rho': 9, 'prefix': '002'} unknown
+29 {'rho': 9, 'prefix': '003'} unknown
+31 {'rho': 9, 'prefix': '023'} unknown
+32 {'rho': 9, 'prefix': '031'} unknown
+30 {'rho': 9, 'prefix': '022'} unknown
+33 {'rho': 9, 'prefix': '033'} unknown
+36 {'rho': 9, 'prefix': '33333333333333', 'owners': [3]} unknown
+35 {'rho': 9, 'prefix': '33333333333333', 'owners': [2]} unknown
+38 {'rho': 9, 'prefix': '33333333333333', 'owners': [5]} unknown
+34 {'rho': 9, 'prefix': '33333333333333', 'owners': [1]} unknown
+37 {'rho': 9, 'prefix': '33333333333333', 'owners': [4]} unknown
+39 {'rho': 9, 'prefix': '33333333333333', 'owners': [6]} unknown
+40 {'rho': 9, 'prefix': '33333333333333', 'owners': [7]} unknown
+43 {'rho': 9, 'prefix': '33333333333333', 'owners': [0, 1]} unknown
+41 {'rho': 9, 'prefix': '33333333333333', 'owners': [8]} unknown
+42 {'rho': 9, 'prefix': '33333333333333', 'owners': [0, 0]} unknown
+44 {'rho': 9, 'prefix': '33333333333333', 'owners': [0, 2]} unknown
+45 {'rho': 9, 'prefix': '33333333333333', 'owners': [0, 3]} unknown
+48 {'rho': 9, 'prefix': '33333333333333', 'owners': [0, 6]} unknown
+49 {'rho': 9, 'prefix': '33333333333333', 'owners': [0, 7]} unknown
+51 {'rho': 10, 'prefix': '00'} unknown
+46 {'rho': 9, 'prefix': '33333333333333', 'owners': [0, 4]} unknown
+47 {'rho': 9, 'prefix': '33333333333333', 'owners': [0, 5]} unknown
+52 {'rho': 10, 'prefix': '02'} unknown
+50 {'rho': 9, 'prefix': '33333333333333', 'owners': [0, 8]} unknown
+53 {'rho': 14, 'prefix': '33333333333333', 'seconds': 130} unknown

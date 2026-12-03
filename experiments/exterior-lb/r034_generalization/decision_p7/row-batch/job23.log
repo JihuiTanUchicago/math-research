@@ -1,0 +1,31 @@
+Z3 4.13.3.0
+forced pure columns=5 residual boxes=2342
+pure projection probes=2660 column tests=3680
+rho=8 local=False template=False orbit=False centers=False gauge=True matching=None cube=(0, 2, 3)
+coefficient equations emitted=2870 AND occurrences=71400
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+full incidence parity-word normalization
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=1800000
+replayed duals=7 mode=exact
+replayed coefficient assertions=12
+initial coefficient assertions=26 deferred=2844
+row_completion_cut [23, 27, 71, 75, 135, 139, 32775, 32779, 65543, 65547, 53, 57, 29, 150, 154, 165, 169, 77, 141, 32789, 32793, 46, 102, 106, 142, 198, 202, 1093, 1097, 1157, 1161, 4165, 4169, 4229, 4233, 32805, 32809, 32781, 32837, 32841, 65549, 65550, 32782, 33797, 33801, 65574, 65578, 65670, 65674, 66565, 66569]
+violated=1358 add_masks=57,71,139,141
+row_completion_cut [1794, 2097922]
+violated=1402 add_masks=1794,43,46,54
+row_completion_cut [1794, 2097922, 2098434]
+violated=1384 add_masks=2098434,39,53,75
+row_completion_cut [4866, 2097922]
+violated=1405 add_masks=4866,51,77,78
+row_completion_cut [4866, 2097922, 2101762]
+violated=1463 add_masks=2101762,83,86,90
+row_completion_cut [17154, 2097922, 2114050]
+violated=1405 add_masks=17154,30,99,102
+row_completion_cut [8962, 9474, 2097922, 2098434]
+violated=1349 add_masks=9474,85,105,106
+row_completion_cut [2098434, 2113794, 2097922]
+violated=1375 add_masks=2113794,58,101,113
+unknown
+(:reason-unknown "model checkpoint")
+elapsed_seconds=9.51

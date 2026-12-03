@@ -1,0 +1,50 @@
+[
+  {
+    "path": "sc-parent9",
+    "status": "INTERRUPTED",
+    "models": 3492,
+    "activated": 0
+  },
+  {
+    "path": "sc-10-00",
+    "status": "INTERRUPTED",
+    "models": 2734,
+    "activated": 0
+  },
+  {
+    "path": "progress-parent9",
+    "status": "INTERRUPTED",
+    "models": 225,
+    "activated": 900
+  },
+  {
+    "path": "progress-10-00",
+    "status": "INTERRUPTED",
+    "models": 187,
+    "activated": 748
+  },
+  {
+    "path": "progress-8",
+    "status": "INTERRUPTED",
+    "models": 190,
+    "activated": 760
+  },
+  {
+    "path": "leaf-10-02-3600",
+    "status": "INTERRUPTED",
+    "models": 54,
+    "activated": 0
+  },
+  {
+    "path": "compressed/leaf-10-02-3600",
+    "status": "INTERRUPTED",
+    "models": 565,
+    "activated": 0
+  },
+  {
+    "path": "scalar-cont/leaf-14-33333333333333-1800",
+    "status": "INTERRUPTED",
+    "models": 1,
+    "activated": 7
+  }
+]

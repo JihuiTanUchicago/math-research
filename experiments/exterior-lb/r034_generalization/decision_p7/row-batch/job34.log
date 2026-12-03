@@ -1,0 +1,31 @@
+Z3 4.13.3.0
+first nonzero indices (1,)
+forced pure columns=42 residual boxes=0
+pure projection probes=2660 column tests=42
+rho=9 local=False template=False orbit=False centers=False gauge=True matching=None cube=(3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3)
+coefficient equations emitted=8855 AND occurrences=151410
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=1800000
+replayed duals=7 mode=exact
+replayed coefficient assertions=12
+initial coefficient assertions=26 deferred=8829
+row_completion_cut [2059, 2083, 67587, 262155, 262179, 327683, 1048587, 1048611, 1114115, 4194315, 4194339, 4196355, 4259843, 4456451, 5242883, 2085, 262181, 2061, 2089, 262157, 262185, 1048613, 4194341, 67589, 264225, 327685, 1048589, 1048617, 4194317, 4194345, 67593, 264201, 327689, 1050657, 1114117, 4196357, 4259845, 4456453, 4456481, 329729, 1050633, 1114121, 4196361, 4259849, 5242885, 5242913, 1116161, 4458497, 4521985, 5244929, 5308417]
+violated=4334 add_masks=2083,2085,67587,262157
+row_completion_cut [4289, 4417, 4481, 16706, 16770, 131265, 147521, 147585]
+violated=3711 add_masks=16706,16770,131265,30
+row_completion_cut [706, 834, 898, 4290, 4418, 20609, 20737, 131457, 147585, 147713]
+violated=3668 add_masks=706,834,20609,39
+row_completion_cut [4481, 16769, 20609, 20737, 131457, 147585, 147713]
+violated=3762 add_masks=16769,20737,147713,46
+row_completion_cut [16769, 131457, 147585, 147713]
+violated=3876 add_masks=131457,53,54,57
+row_completion_cut [155650, 532737, 540929, 548866, 8323, 10369, 16515, 18561, 24579, 24834, 26625, 139393, 139394, 147585, 147586, 532610, 540802]
+violated=3820 add_masks=10369,18561,26625,139393
+row_completion_cut [2130946, 34050, 2098690, 2130178, 1794, 33858, 2097922, 2098242, 2129986, 1346, 1602, 2097474, 2097730]
+violated=3861 add_masks=1346,1794,2097474,2098242
+row_completion_cut [1794, 2097922, 2098434, 4195074, 4195586, 4195842, 6291970, 6292482]
+violated=3900 add_masks=4195586,6291970,6292482,58
+unknown
+(:reason-unknown "model checkpoint")
+elapsed_seconds=28.20

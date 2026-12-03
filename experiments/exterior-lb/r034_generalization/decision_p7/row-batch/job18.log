@@ -1,0 +1,31 @@
+Z3 4.13.3.0
+forced pure columns=3 residual boxes=2468
+pure projection probes=2660 column tests=3804
+rho=8 local=False template=False orbit=False centers=False gauge=True matching=None cube=(0, 0, 0)
+coefficient equations emitted=2870 AND occurrences=71400
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+full incidence parity-word normalization
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=1800000
+replayed duals=7 mode=exact
+replayed coefficient assertions=12
+initial coefficient assertions=26 deferred=2844
+row_completion_cut [1035, 1059, 1283, 2059, 2083, 2307, 4107, 4131, 4355, 17411, 18435, 20483, 1065, 1097, 1049, 1121, 1313, 1345, 1545, 3081, 1073, 1297, 1569, 1793, 3105, 3329, 17441, 17473, 2089, 2121, 4137, 4169, 17425, 17921, 19457, 2073, 2145, 2337, 2369, 2569, 4121, 4193, 4385, 4417, 4617, 6153, 2097, 2321, 2593, 2817, 4145, 4369, 4641, 4865, 6177, 6401, 18465, 18497, 20513, 20545, 18449, 18945, 20497, 20993, 22529]
+violated=1416 add_masks=1035,1059,1065,1297
+row_completion_cut [262786, 295042]
+violated=1286 add_masks=262786,30,39,58
+row_completion_cut [2097922, 2130178]
+violated=1288 add_masks=2130178,43,46,54
+row_completion_cut [262338, 294977, 393281, 393346, 1310785, 1310850, 295042]
+violated=1301 add_masks=262338,294977,393281,393346
+row_completion_cut [4194882, 4718658, 4210754]
+violated=1345 add_masks=4194882,75,77,83
+row_completion_cut [270402, 8770, 24642, 25090, 57345, 262722, 270466, 270594, 278594, 279042, 286721, 311297, 8834, 8962, 24705, 24834, 41474, 262786, 262914, 278657, 278786, 295426, 303105, 41089, 41090, 295041, 295042]
+violated=1376 add_masks=25090,41089,41090,41474
+row_completion_cut [8962, 12802, 139522, 143362, 2097922, 2101762, 2228482, 2232322]
+violated=1359 add_masks=2228482,71,85,90
+row_completion_cut [165890, 167938, 296962, 299010, 395266, 397314, 425986, 34946, 36994, 133250, 135298, 295042, 393346]
+violated=1288 add_masks=36994,133250,135298,299010
+unknown
+(:reason-unknown "model checkpoint")
+elapsed_seconds=31.49

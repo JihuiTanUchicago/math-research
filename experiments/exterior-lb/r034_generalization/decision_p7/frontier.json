@@ -1627,6 +1627,930 @@
       ],
       "result": "unknown",
       "log": "leaf-14-33333333333333-160.log"
+    },
+    {
+      "rho": 10,
+      "prefix": "03",
+      "result": "unknown",
+      "log": "row-batch/job00.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 8,
+      "prefix": "33333333333333",
+      "seconds": 1800,
+      "result": "unknown",
+      "log": "row-batch/job01.log",
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 10,
+      "prefix": "33333333333333",
+      "seconds": 1800,
+      "result": "unknown",
+      "log": "row-batch/job02.log",
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 11,
+      "prefix": "33333333333333",
+      "seconds": 1800,
+      "result": "unknown",
+      "log": "row-batch/job03.log",
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 12,
+      "prefix": "33333333333333",
+      "seconds": 1800,
+      "result": "unknown",
+      "log": "row-batch/job04.log",
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 13,
+      "prefix": "33333333333333",
+      "seconds": 1800,
+      "result": "unknown",
+      "log": "row-batch/job05.log",
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 11,
+      "prefix": "00",
+      "result": "unknown",
+      "log": "row-batch/job06.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 11,
+      "prefix": "02",
+      "result": "unknown",
+      "log": "row-batch/job07.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 11,
+      "prefix": "03",
+      "result": "unknown",
+      "log": "row-batch/job08.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 12,
+      "prefix": "00",
+      "result": "unknown",
+      "log": "row-batch/job09.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 12,
+      "prefix": "02",
+      "result": "unknown",
+      "log": "row-batch/job10.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 12,
+      "prefix": "03",
+      "result": "unknown",
+      "log": "row-batch/job11.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 13,
+      "prefix": "00",
+      "result": "unknown",
+      "log": "row-batch/job12.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 13,
+      "prefix": "02",
+      "result": "unknown",
+      "log": "row-batch/job13.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 13,
+      "prefix": "03",
+      "result": "unknown",
+      "log": "row-batch/job14.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 14,
+      "prefix": "00",
+      "result": "unknown",
+      "log": "row-batch/job15.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 14,
+      "prefix": "02",
+      "result": "unknown",
+      "log": "row-batch/job16.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 14,
+      "prefix": "03",
+      "result": "unknown",
+      "log": "row-batch/job17.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 8,
+      "prefix": "000",
+      "result": "unknown",
+      "log": "row-batch/job18.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 8,
+      "prefix": "001",
+      "result": "unknown",
+      "log": "row-batch/job19.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 8,
+      "prefix": "002",
+      "result": "unknown",
+      "log": "row-batch/job20.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 8,
+      "prefix": "003",
+      "result": "unknown",
+      "log": "row-batch/job21.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 8,
+      "prefix": "022",
+      "result": "unknown",
+      "log": "row-batch/job22.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 8,
+      "prefix": "023",
+      "result": "unknown",
+      "log": "row-batch/job23.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 8,
+      "prefix": "031",
+      "result": "unknown",
+      "log": "row-batch/job24.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 8,
+      "prefix": "033",
+      "result": "unknown",
+      "log": "row-batch/job25.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "000",
+      "result": "unknown",
+      "log": "row-batch/job26.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "001",
+      "result": "unknown",
+      "log": "row-batch/job27.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "002",
+      "result": "unknown",
+      "log": "row-batch/job28.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "003",
+      "result": "unknown",
+      "log": "row-batch/job29.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "022",
+      "result": "unknown",
+      "log": "row-batch/job30.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "023",
+      "result": "unknown",
+      "log": "row-batch/job31.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "031",
+      "result": "unknown",
+      "log": "row-batch/job32.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "033",
+      "result": "unknown",
+      "log": "row-batch/job33.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        1
+      ],
+      "result": "unknown",
+      "log": "row-batch/job34.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        2
+      ],
+      "result": "unknown",
+      "log": "row-batch/job35.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        3
+      ],
+      "result": "unknown",
+      "log": "row-batch/job36.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        4
+      ],
+      "result": "unknown",
+      "log": "row-batch/job37.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        5
+      ],
+      "result": "unknown",
+      "log": "row-batch/job38.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        6
+      ],
+      "result": "unknown",
+      "log": "row-batch/job39.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        7
+      ],
+      "result": "unknown",
+      "log": "row-batch/job40.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        8
+      ],
+      "result": "unknown",
+      "log": "row-batch/job41.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        0
+      ],
+      "result": "unknown",
+      "log": "row-batch/job42.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        1
+      ],
+      "result": "unknown",
+      "log": "row-batch/job43.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        2
+      ],
+      "result": "unknown",
+      "log": "row-batch/job44.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        3
+      ],
+      "result": "unknown",
+      "log": "row-batch/job45.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        4
+      ],
+      "result": "unknown",
+      "log": "row-batch/job46.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        5
+      ],
+      "result": "unknown",
+      "log": "row-batch/job47.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        6
+      ],
+      "result": "unknown",
+      "log": "row-batch/job48.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        7
+      ],
+      "result": "unknown",
+      "log": "row-batch/job49.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 9,
+      "prefix": "33333333333333",
+      "owners": [
+        0,
+        8
+      ],
+      "result": "unknown",
+      "log": "row-batch/job50.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 10,
+      "prefix": "00",
+      "result": "unknown",
+      "log": "row-batch/job51.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "result": "unknown",
+      "log": "row-batch/job52.log",
+      "seconds": 1800,
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 1800,
+      "result": "unknown",
+      "log": "row-batch/job53.log",
+      "checkpoint_models": 8,
+      "seed_in": "row-start.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-scalar",
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "refinement_batch": 4
     }
   ],
   "unsat_to_certify": [],

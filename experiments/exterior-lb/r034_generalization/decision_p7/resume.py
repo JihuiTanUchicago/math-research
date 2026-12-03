@@ -11,10 +11,13 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--seconds", type=int, default=3600)
 parser.add_argument("--checkpoint",help="continue an archived adaptive job by log filename")
 parser.add_argument("--joint-mixed",action="store_true",help="switch a resumed job to joint mixed-row elimination")
+parser.add_argument("--joint-scalar",action="store_true",help="use all row-containing coefficients in linear completion")
 parser.add_argument("--exact-seed",help="file of exact quartet parity equations for a resumed job")
 args = parser.parse_args()
 if args.exact_seed and not args.checkpoint:
     parser.error("--exact-seed requires --checkpoint")
+if args.joint_scalar and (not args.checkpoint or args.joint_mixed):
+    parser.error("--joint-scalar requires a checkpoint and one completion mode")
 if args.joint_mixed and not args.checkpoint:
     parser.error("--joint-mixed requires --checkpoint")
 state_file = Path("frontier.json")
@@ -35,15 +38,20 @@ if args.checkpoint:
     if prior.get("two_seed"):
         restart["two_seed"] = prior["two_seed"]
     exact_seeds=prior.get("exact_seeds",[])
-    if args.exact_seed and args.exact_seed not in exact_seeds:
-        exact_seeds=exact_seeds+[args.exact_seed]
-    if len(exact_seeds)>1:
-        parser.error("combine the supports into one exact seed file")
+    if args.exact_seed:
+        def supports(filename):
+            return {tuple(sorted(row)) for row in json.loads(Path(filename).read_text())}
+        requested = supports(args.exact_seed)
+        if any(not supports(old) <= requested for old in exact_seeds):
+            parser.error("replacement exact seed must include every previous support")
+        exact_seeds = [args.exact_seed]
     if exact_seeds:
         restart["exact_seeds"]=exact_seeds
     earlier=prior.get("replay_logs", [])
     restart["replay_logs"] = earlier + [prior["log"]]
     restart["replay_modes"] = prior.get("replay_modes",[prior["learn_image"]]*len(earlier)) + [prior["learn_image"]]
+    if args.joint_scalar:
+        restart["learn_image"]="joint-scalar"
     if args.joint_mixed:
         restart["learn_image"]="joint-mixed"
 rho, prefix = leaf["rho"], leaf["prefix"]

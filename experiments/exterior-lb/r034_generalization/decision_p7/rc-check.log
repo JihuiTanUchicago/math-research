@@ -1,0 +1,9 @@
+lambda 2 uniform mask 0 cubic nullity 1029 full row nullity 1029 obstruction coordinates 0
+lambda 2 uniform mask 1 cubic nullity 1029 full row nullity 819 obstruction coordinates 0
+lambda 2 uniform mask 2 cubic nullity 1029 full row nullity 819 obstruction coordinates 0
+lambda 2 uniform mask 3 cubic nullity 1029 full row nullity None obstruction coordinates 8
+lambda 3 uniform mask 0 cubic nullity 1029 full row nullity None obstruction coordinates 1
+lambda 3 uniform mask 1 cubic nullity 1029 full row nullity 819 obstruction coordinates 0
+lambda 3 uniform mask 2 cubic nullity 1029 full row nullity 819 obstruction coordinates 0
+lambda 3 uniform mask 3 cubic nullity 1029 full row nullity None obstruction coordinates 8
+rc14-prefix models 1 checked affine obstructions 1 fresh coordinates 7

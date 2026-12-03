@@ -1,0 +1,63 @@
+0 10 03 unknown 8 32
+1 8 33333333333333 unknown 8 32
+2 10 33333333333333 unknown 8 32
+3 11 33333333333333 unknown 8 32
+4 12 33333333333333 unknown 8 32
+5 13 33333333333333 unknown 8 32
+6 11 00 unknown 8 32
+7 11 02 unknown 8 32
+8 11 03 unknown 8 32
+9 12 00 unknown 8 32
+10 12 02 unknown 8 32
+11 12 03 unknown 8 32
+12 13 00 unknown 8 32
+13 13 02 unknown 8 32
+14 13 03 unknown 8 32
+15 14 00 unknown 8 32
+16 14 02 unknown 8 32
+17 14 03 unknown 8 32
+18 8 000 unknown 8 32
+19 8 001 unknown 8 32
+20 8 002 unknown 8 32
+21 8 003 unknown 8 32
+22 8 022 unknown 8 32
+23 8 023 unknown 8 32
+24 8 031 unknown 8 32
+25 8 033 unknown 8 32
+26 9 000 unknown 8 32
+27 9 001 unknown 8 32
+28 9 002 unknown 8 32
+29 9 003 unknown 8 32
+30 9 022 unknown 8 32
+31 9 023 unknown 8 32
+32 9 031 unknown 8 32
+33 9 033 unknown 8 32
+34 9 33333333333333 unknown 8 32
+35 9 33333333333333 unknown 8 32
+36 9 33333333333333 unknown 8 32
+37 9 33333333333333 unknown 8 32
+38 9 33333333333333 unknown 8 32
+39 9 33333333333333 unknown 8 32
+40 9 33333333333333 unknown 8 32
+41 9 33333333333333 unknown 8 32
+42 9 33333333333333 unknown 8 32
+43 9 33333333333333 unknown 8 32
+44 9 33333333333333 unknown 8 32
+45 9 33333333333333 unknown 8 32
+46 9 33333333333333 unknown 8 32
+47 9 33333333333333 unknown 8 32
+48 9 33333333333333 unknown 8 32
+49 9 33333333333333 unknown 8 32
+50 9 33333333333333 unknown 8 32
+51 10 00 unknown 8 32
+52 10 02 unknown 8 32
+53 14 33333333333333 unknown 8 32
+{'obstructions': 432, 'two_row_obstructions': 270, 'added': 1728, 'model_checkpoints': 54, 'unknown': 54, 'models': 432}
+rho 8 prefix partition verified
+rho 9 prefix partition verified
+rho 10 prefix partition verified
+rho 11 prefix partition verified
+rho 12 prefix partition verified
+rho 13 prefix partition verified
+rho 14 prefix partition verified
+pending: 54 unrestricted UNSAT awaiting certification: 0
