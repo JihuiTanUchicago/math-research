@@ -11,7 +11,10 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--seconds", type=int, default=3600)
 parser.add_argument("--checkpoint",help="continue an archived adaptive job by log filename")
 parser.add_argument("--joint-mixed",action="store_true",help="switch a resumed job to joint mixed-row elimination")
+parser.add_argument("--exact-seed",help="file of exact quartet parity equations for a resumed job")
 args = parser.parse_args()
+if args.exact_seed and not args.checkpoint:
+    parser.error("--exact-seed requires --checkpoint")
 if args.joint_mixed and not args.checkpoint:
     parser.error("--joint-mixed requires --checkpoint")
 state_file = Path("frontier.json")
@@ -31,6 +34,13 @@ if args.checkpoint:
     restart = {k: prior[k] for k in ("seed_in","cubic_seed","learn_image","refinement_batch","adaptive_replay")}
     if prior.get("two_seed"):
         restart["two_seed"] = prior["two_seed"]
+    exact_seeds=prior.get("exact_seeds",[])
+    if args.exact_seed and args.exact_seed not in exact_seeds:
+        exact_seeds=exact_seeds+[args.exact_seed]
+    if len(exact_seeds)>1:
+        parser.error("combine the supports into one exact seed file")
+    if exact_seeds:
+        restart["exact_seeds"]=exact_seeds
     earlier=prior.get("replay_logs", [])
     restart["replay_logs"] = earlier + [prior["log"]]
     restart["replay_modes"] = prior.get("replay_modes",[prior["learn_image"]]*len(earlier)) + [prior["learn_image"]]
@@ -51,6 +61,8 @@ if restart:
                 "--learn-image",restart["learn_image"],"--cubic-seed",restart["cubic_seed"]]
     if restart.get("two_seed"):
         command += ["--two-seed",restart["two_seed"]]
+    if restart.get("exact_seeds"):
+        command += ["--exact-duals","--dual-seed",restart["exact_seeds"][0]]
     for mode,archived in zip(restart["replay_modes"],restart["replay_logs"],strict=True):
         command += ["--replay-run",mode,archived]
     command += ["--samples",str(log.with_suffix(".jsonl"))]

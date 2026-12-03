@@ -8,12 +8,11 @@ from jm_fiber import mixed, expand, code_target, edges
 from decide import wedge
 
 
-def run(d):
-    rng=Random(7400+d)
+def affine_system(d,individual=False):
     fixed=[mixed(3,b) for b in range(7)]
-    for pair in fixed:
+    for b,pair in enumerate(fixed):
         for side in range(2):
-            if d>>side&1: pair[side].add(3)
+            if d>>(2*b+side if individual else side)&1: pair[side].add(3)
     target={sum(1<<v for v in q) for q in code_target(7,3)}
     rhs=target^expand(fixed)
     rows={q:0 for q in rhs}
@@ -35,6 +34,12 @@ def run(d):
             x^=v
             y^=t
         assert x or not y
+    return fixed,target,bas
+
+
+def run(d):
+    rng=Random(7400+d)
+    fixed,target,bas=affine_system(d)
     cert=set(ast.literal_eval(Path(f"jm-residual3{d}.log").read_text().split("quartets ")[1]))
     for trial in range(1,65):
         sol=rng.getrandbits(2940)

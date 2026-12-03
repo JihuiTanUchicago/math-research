@@ -2,10 +2,6 @@
   "pending": [
     {
       "rho": 10,
-      "prefix": "02"
-    },
-    {
-      "rho": 10,
       "prefix": "03"
     },
     {
@@ -276,6 +272,10 @@
     {
       "rho": 10,
       "prefix": "00"
+    },
+    {
+      "rho": 10,
+      "prefix": "02"
     },
     {
       "rho": 14,
@@ -1552,6 +1552,81 @@
         "mixed",
         "mixed"
       ]
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-common.json",
+      "learn_image": "joint-mixed",
+      "refinement_batch": 1,
+      "adaptive_replay": true,
+      "replay_logs": [
+        "compare-mixed.log",
+        "compare-continue.log",
+        "jm10.log"
+      ],
+      "replay_modes": [
+        "mixed",
+        "mixed",
+        "joint-mixed"
+      ],
+      "result": "unknown",
+      "seconds": 180,
+      "log": "leaf-10-02-180.log"
+    },
+    {
+      "rho": 10,
+      "prefix": "02",
+      "seed_in": "joint-next10.json",
+      "cubic_seed": "learn-common.json",
+      "learn_image": "joint-mixed",
+      "refinement_batch": 1,
+      "adaptive_replay": true,
+      "exact_seeds": [
+        "uf-exact.json"
+      ],
+      "replay_logs": [
+        "compare-mixed.log",
+        "compare-continue.log",
+        "jm10.log",
+        "leaf-10-02-180.log"
+      ],
+      "replay_modes": [
+        "mixed",
+        "mixed",
+        "joint-mixed",
+        "joint-mixed"
+      ],
+      "result": "unknown",
+      "seconds": 150,
+      "log": "leaf-10-02-150.log"
+    },
+    {
+      "rho": 14,
+      "prefix": "33333333333333",
+      "seconds": 160,
+      "seed_in": "joint-next14.json",
+      "cubic_seed": "learn-cuts14.json",
+      "learn_image": "joint-mixed",
+      "refinement_batch": 7,
+      "adaptive_replay": true,
+      "two_seed": "compare-two14.log",
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "replay_logs": [
+        "compare-rank314.log",
+        "leaf-14-33333333333333-130.log",
+        "leaf-14-33333333333333-135.log"
+      ],
+      "replay_modes": [
+        "extension",
+        "extension",
+        "joint-mixed"
+      ],
+      "result": "unknown",
+      "log": "leaf-14-33333333333333-160.log"
     }
   ],
   "unsat_to_certify": [],

@@ -1,0 +1,7 @@
+mask 0 row equations inconsistent
+mask 1 free 819 constant 1 nonconstant coefficients 0
+mask 2 free 819 constant 1 nonconstant coefficients 0
+mask 3 row equations inconsistent
+mask None free 1029 constant 0 nonconstant coefficients 536
+single scalar bit mask 1 free 819 old parity (constant, nonconstant terms) (0, 12) new support 97 new parity (1, 0)
+single scalar bit mask 2 free 819 old parity (constant, nonconstant terms) (0, 6) new support 58 new parity (1, 0)

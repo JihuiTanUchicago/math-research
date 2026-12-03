@@ -1,0 +1,2 @@
+pair-flattening ranks [10, 10, 10, 10, 10, 10, 10]
+direct product vs emitted SMT at both RHS values 28 passed

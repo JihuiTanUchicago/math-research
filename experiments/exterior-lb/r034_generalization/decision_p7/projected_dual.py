@@ -67,8 +67,9 @@ def sparse_basis(left, right):
 
 def exact_pairing(support, target, pairs, names, shear=False):
     """Factor the matrix by row elimination and assert the full dual equation."""
-    if len(target.intersection(support)) % 2 != 1:
-        raise ValueError("functional must evaluate to one on this target")
+    if not support:
+        raise ValueError("empty functional")
+    rhs = len(target.intersection(support)) % 2
     masks = [sum(1 << v for v in pair) for pair in pairs]
     support = set(support)
     basis = {}
@@ -94,4 +95,5 @@ def exact_pairing(support, target, pairs, names, shear=False):
     for a,b in zip(names["a"],names["b"]):
         for p,row in basis.items():
             terms.append("(and "+parity(left_masks[p],a)+" "+parity(row,b)+")")
-    return "(assert (xor "+" ".join(terms)+"))"
+    value="(xor "+" ".join(terms)+")"
+    return "(assert "+(value if rhs else "(not "+value+")")+")"

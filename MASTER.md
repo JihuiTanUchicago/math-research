@@ -303,3 +303,8 @@ Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten 
 ### R034. Simultaneous mixed-row completion
 
 Joint elimination now tests both target rows against the same pure unknowns. A calibrated translation family at lambda three has two row-compatible 117-dimensional affine spaces, both ruled out by checked pure-quartic parity certificates. Releasing the pure translation constraint gives dimension 819 and explicit counterexamples to transfer of both certificates. Two unrestricted leaf runs returned UNKNOWN; 54 leaves remain pending. [English proof, solver and checks](experiments/exterior-lb/r034_generalization/decision_p7/JOINT_MIXED.md).
+
+
+### R034 unrestricted p=7 decision checkpoint: unfolded parity
+
+Two calibrated 819-dimensional pure fibers share an independently checked 78-quartet contradiction. Seven translated necessary equations rejected all 59 archived candidates on rank ten, prefix 02. New unrestricted runs remain UNKNOWN. All 54 leaves remain pending. [Proof, scope and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/UNFOLDED_PARITY.md).

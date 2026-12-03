@@ -1,0 +1,16 @@
+masks 16384 orbits 2344
+weight 0 affine dimension None masks 1
+weight 1 affine dimension 819 masks 14
+weight 2 affine dimension None masks 91
+weight 3 affine dimension 819 masks 364
+weight 4 affine dimension None masks 1001
+weight 5 affine dimension 819 masks 2002
+weight 6 affine dimension None masks 3003
+weight 7 affine dimension 819 masks 3432
+weight 8 affine dimension None masks 3003
+weight 9 affine dimension 819 masks 2002
+weight 10 affine dimension None masks 1001
+weight 11 affine dimension 819 masks 364
+weight 12 affine dimension None masks 91
+weight 13 affine dimension 819 masks 14
+weight 14 affine dimension None masks 1

@@ -1950,3 +1950,8 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 ## Round 744 (2026-12-03)
 - F088: private values in supp-kappa groups do not guarantee radius-0 absorption for Lemma K (6 radius-1 cases even with a fully private cell).
 - d = 6 census: 289 of 696 chunks, 385892 supports without PIM; 24 admit a zero pattern, all non-tight.
+
+
+### R034 unrestricted p=7 decision checkpoint: unfolded parity
+
+Two calibrated 819-dimensional pure fibers share an independently checked 78-quartet contradiction. Seven translated necessary equations rejected all 59 archived candidates on rank ten, prefix 02. New unrestricted runs remain UNKNOWN. All 54 leaves remain pending. [Proof, scope and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/UNFOLDED_PARITY.md).
