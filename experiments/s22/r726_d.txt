@@ -1,0 +1,1 @@
+d 6 STATS {'no model with a rank-2 group': 837, ('minimal radius, rank-2 count must drop', 0): 16706, ('minimal radius, rank-2 count must drop', 1): 52}

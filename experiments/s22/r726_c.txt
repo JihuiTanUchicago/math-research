@@ -1,0 +1,1 @@
+d 5 STATS {('minimal radius, rank-2 count must drop', 0): 51983, ('minimal radius, rank-2 count must drop', 1): 350}

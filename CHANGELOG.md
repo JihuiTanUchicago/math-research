@@ -1880,3 +1880,6 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 - R161 (PENDING AUDIT): pattern-level rank-one Lemma F (the R157/R158 proof uses only the C712 rule families); Lemma F reduces to pattern-level rank reduction.
 - F079: one-group-at-a-time rank reduction with other cases frozen fails in about 0.5% of solutions.
 - LITERATURE: pequalnp recheck (no overlap).
+
+## Round 726 (2026-12-03)
+- C713 (new): local exchange lemma (radius 1, strict decrease of rank-2 groups) for pattern-level rank reduction; holds on all 70,000+ sampled solutions (d = 5, 6), radius 2 never needed; C713 + R161 would give Lemma F in general.
