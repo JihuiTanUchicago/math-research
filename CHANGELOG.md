@@ -1937,3 +1937,7 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 ## Round 741 (2026-12-03)
 - F087: Lemma K absorption in codimension one: freeing the values of the supp-kappa groups gives a zero A-column in about 97% of cases, adding neighbour groups in 5710 of 5711.
 - d = 6 census: 229 of 696 chunks, 266577 supports without PIM; 24 admit a zero pattern, all non-tight.
+
+## Round 742 (2026-12-03)
+- C716 (new): bounded-radius absorption for Lemma K in codimension one (radius <= 2 in all 6021 r <= 4 cases; radius 2 once; partial r <= 5 data radius <= 1).
+- d = 6 census: 250 of 696 chunks, 306159 supports without PIM; 24 admit a zero pattern, all non-tight.
