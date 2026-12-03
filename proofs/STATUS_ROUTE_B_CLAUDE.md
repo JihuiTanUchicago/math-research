@@ -399,3 +399,12 @@ strengthening (for example eliminating X from the equations of one group with u_
 the circuit CEGAR. The circuit CEGAR runs (r796, seeds 191, 181) were still inside |K| = 3 (iterations 800 and 1900);
 certified supports: 0. pequalnp recheck (round 795): 'L-lib-11171 (#163006)', Outside L_meta 56773, V_meta 31868,
 L_lib 6170, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112; tensor/matching/induced-named files unchanged; no overlap.
+
+Round 796. (1) The circuit CEGAR workers had slowed to about 20 s per SAT iteration in the |K| = 3 system (seed 191:
+about 50 iterations in 20 minutes; time spent in forked R181/R183 calls). (2) Uniform R186 engine with X eliminated
+(experiments/s22/r796_uelim.py): choose g0 with u_g0 != 0, scale u_g0 = 1, X = offdiag(M_g0); equations
+offdiag(M_g) = u_g offdiag(M_g0) for g != g0, the X pattern as zero/nonzero conditions on offdiag(M_g0), and the R186
+determinant as required-nonzero. All 7 undecided uniform dumps of round 795 are now decided INFEASIBLE in 1.1 to
+2.8 s each (4 by a monomial equation, 3 by a product of nonzero factors). (3) r796_uniform.py (one system per support,
+no anchor, circuit or SDR enumeration) replaced the seed 191 circuit worker on the same support: 51 models, all
+infeasible, about 4.6 s per model; blocking is whole-pattern (34 bits), so cores are the next step. Certified supports: 0.

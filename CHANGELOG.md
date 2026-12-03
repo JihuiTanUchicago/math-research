@@ -2134,3 +2134,4 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 - Round 793: first d = 4 support completed up to one |K| = 3 timeout pattern, which R183 decides offline (5.2 s); the CEGAR must continue past undecided patterns.
 - Round 794: CEGAR continues past undecided patterns (r796_cegar.py) with offline dump decider (r796_dumps.py); certification criterion fixed; no support certified yet.
 - Round 795: R186 uniform form (offdiag(M_g) = u_g X, one determinant); check on the round 777 point; first uniform CEGAR too slow per pattern; pequalnp recheck: no overlap.
+- Round 796: uniform R186 engine with X eliminated decides all uniform dumps (1.1 to 2.8 s); uniform CEGAR r796_uniform.py running (51 models, all infeasible).

@@ -1,0 +1,2 @@
+ITER 0 {'models': 1, 'infeasible': 1, 'undecided': 0} 1
+ITER 50 {'models': 51, 'infeasible': 51, 'undecided': 0} 230
