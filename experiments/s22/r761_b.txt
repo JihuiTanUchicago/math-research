@@ -1,0 +1,4 @@
+STATS
+773 ('|K|=1', 'pivot trick deletes q', False, 'deletes p_k', False)
+110 ('|K|=1', 'pivot trick deletes q', False, 'deletes p_k', True)
+48 ('|K|=1', 'pivot trick deletes q', True, 'deletes p_k', False)

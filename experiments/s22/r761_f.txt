@@ -1,0 +1,5 @@
+STATS
+718 ('|K|=1', 'Q(<r-1>+e_k x M_pk) = r (q deletable)', False, 'Q(<r-1>+e_k x M_q) = r', False)
+333 ('|K|=1', 'Q(<r-1>+e_k x M_pk) = r (q deletable)', False, 'Q(<r-1>+e_k x M_q) = r', True)
+123 ('|K|=1', 'Q(<r-1>+e_k x M_pk) = r (q deletable)', True, 'Q(<r-1>+e_k x M_q) = r', False)
+7 ('|K|=1', 'Q(<r-1>+e_k x M_pk) = r (q deletable)', True, 'Q(<r-1>+e_k x M_q) = r', True)

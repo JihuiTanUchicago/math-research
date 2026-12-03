@@ -241,3 +241,7 @@ open-goat/pequalnp-proofs at 'L-lib-7597 (#154358)' (2026-12-03 +0200): Outside 
 ## Round 758: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-meta-135636 (#155416)' (2026-12-03 +0200): Outside L_meta 56422, V_meta 31693, R_meta 3949, L_lib 3097, L_pcx 537, L_clb 111, L_gct 109. New name match Defs/LiteralPartition.lean is about literal-rectangle partitions of Boolean functions (communication complexity), not tensor partition rank. Tensor path still only Defs/TensorRank.lean. No overlap.
+
+## Round 761: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-lib-7831 (#156323)' (2026-12-03 +0200): Outside L_meta 56482, V_meta 31698, R_meta 3949, L_lib 3285, L_pcx 539, L_clb 111, L_gct 109. No new tensor, subrank, induced-matching or slice/partition-rank files beyond those already checked (SatSlice, LiteralPartition, PivotSlices, RepInduced, two Matching helpers, Defs/TensorRank.lean). No overlap.

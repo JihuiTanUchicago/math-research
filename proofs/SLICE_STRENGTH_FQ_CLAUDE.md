@@ -2344,3 +2344,14 @@ about half; the merged pair needs an algebraic structure lemma (the analogue of 
 rank <= 2 matrices), not only pattern rules.
 Exceptional deletions (r760_exc.py): in 826 further hard cases (r760_e.txt, r760_f.txt) the deletable group was always
 among {q} u {p_k : k in K}.
+
+## Round 761: Lemma K codimension one, |K| = 1: what the restricted image can and cannot do
+
+Image-level deletion lemma (elementary). In the normal form (I, B, C).T has slices E_ll (l != k), X = M_{p_k},
+Y = M_q with X + N Y = E_kk. If Q(<r-1> + e_k (x) X) = r then q is deletable (compose the restriction of this
+r x r x r tensor with (A restricted to the groups other than q, B, C)); likewise for Y and p_k. Special cases: if X has no
+nonzero off-diagonal entry outside row and column k and X[k,k] != 0, shears from coordinate k clear row and column k
+and mixing A with the slices E_ll clears the remaining diagonal (extended pivot).
+F094: on F2 data this explains only about 40% of the hard |K| = 1 cases (495 of 1245, 463 of 1181); the rest need
+B, C changed beyond the image. Conclusion: Lemma K is not a statement about the restricted tensor alone; the structure
+lemma must be formulated on the group tensors (cells, value vectors and their sharing), as Lemma F was.

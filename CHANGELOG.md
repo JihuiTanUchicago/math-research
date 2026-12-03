@@ -2052,3 +2052,7 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 
 ## Round 760 (2026-12-03)
 - Lemma K, codimension one: with Lemma F it is equivalent to C642 for d = r + 1. F093: merging p_k and q fails (4-cell group; Lemma F needs degree 2 in the a-coordinate too: tight F2 examples without PIM). Codimension-one pattern system with R154 cases: unsatisfiable in 2258 of 4480 tight d = 4 supports with nu_ind = 2 (half). Deletable group always in {q} u supp N in 826 further cases.
+
+## Round 761 (2026-12-03)
+- F094: image-level deletion in codimension one (Q(<r-1> + e_k (x) M) = r for M = M_{p_k} or M_q) covers only about 40% of hard |K| = 1 cases over F2 (495 of 1245, 463 of 1181); pivot special cases 17% and 36%. Lemma K needs changes of B, C beyond the restricted image.
+- LITERATURE: pequalnp recheck (no overlap).

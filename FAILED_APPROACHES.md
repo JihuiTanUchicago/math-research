@@ -385,3 +385,16 @@ cases) the merged support is tight without PIM in 18 and 35 cases, e.g. Z' = {(0
 (2,1,0)} (r = 3, group 0 with three cells; no PIM by inspection), from Z = {(0,2,3), (0,3,1), (1,1,2), (2,0,2),
 (3,1,0)}. Also Z' is not tight in most cases (888 and 951). Side result: Lemma F needs value-degree 2 in the
 a-coordinate as well.
+
+## F094: image-level deletion in codimension one covers only about 40% (round 761)
+
+Codimension one, |K| = 1, normal form A = [I | e_k] over F2: the restricted slices are E_ll (l != k), X = M_{p_k} and
+Y = M_q with X + Y = E_kk. Any deletion that only post-composes the current restriction (new A, and B, C replaced by
+P B, Q C) needs Q(<r-1> + e_k (x) X) = r (delete q) or Q(<r-1> + e_k (x) Y) = r (delete p_k). Exact F2 tests
+(experiments/s22/r761_sub.py, r761_e.txt, r761_f.txt): this holds in 495 of 1245 and 463 of 1181 hard |K| = 1 cases
+(about 40%). Special cases: the pivot trick (shears from coordinate k, X vanishing outside row and column k, X[k,k] != 0)
+covers 163 of 959 and 158 of 931 (r761_pivot.py), the extended pivot (only off-diagonal entries outside row/column k must
+vanish, diagonal ones are absorbed by mixing A) 361 of 1014 and 342 of 952 (r761_pivot2.py). In the other cases Lemma K
+holds only with B, C changed beyond the restricted image: the group tensors T_{p_l} carry information that the slices
+E_ll forget, consistent with the radius-1 and radius-2 absorptions of C716. A structure lemma for the merged pair must
+therefore be stated for the group tensors (cells and value vectors), not for the restricted slices.

@@ -1,0 +1,5 @@
+STATS
+653 ('|K|=1', 'extended pivot deletes q', False, 'deletes p_k', False)
+265 ('|K|=1', 'extended pivot deletes q', False, 'deletes p_k', True)
+94 ('|K|=1', 'extended pivot deletes q', True, 'deletes p_k', False)
+2 ('|K|=1', 'extended pivot deletes q', True, 'deletes p_k', True)
