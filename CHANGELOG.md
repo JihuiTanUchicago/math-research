@@ -1959,3 +1959,8 @@ Two calibrated 819-dimensional pure fibers share an independently checked 78-qua
 ## Round 745 (2026-12-03)
 - Synthesis note of route B after rounds 700-744 (proved R150-R163; combinatorial core C712-C716; certificates; failed shortcuts F070-F088) and next proof target: C714 (one rank-2 group) via finitely many local configuration types (notes round 745).
 - d = 6 census: 336 of 696 chunks, 495434 supports without PIM; 40 admit a zero pattern, all non-tight.
+
+## Round 746 (2026-12-03)
+- F089: C714 replacements are not determined by the local configuration of the rank-2 group (171 types; 99.3% local replacements; every type with a non-local outcome also occurs locally).
+- d = 6 census: 353 of 696 chunks, 537076 supports without PIM; 40 admit a zero pattern, all non-tight.
+- LITERATURE: pequalnp recheck (no overlap).

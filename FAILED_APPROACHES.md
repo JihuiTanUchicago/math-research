@@ -341,3 +341,7 @@ Codimension-one hard cases of Lemma K (d = r + 1, group matrices independent; R1
 ## F088: private values do not guarantee radius-0 absorption for Lemma K (round 744)
 
 Sufficient condition tested for C716 at radius 0: some cell of a supp-kappa group has a private value (or both values private). Data (experiments/s22/r744_priv.py, r744_a.txt; codimension one, r <= 4, F2; 5626 cases): radius 0 occurs with a private value in 5317 cases and without one in 139; radius 1 is needed in 104 cases with a private value, 6 of them even with a cell whose b- and c-values are both private, and 58 without; radius 2 in 2 cases (with a private value). So private values neither are necessary nor sufficient for radius-0 absorption.
+
+## F089: local configuration types do not determine the C714 replacement (round 746)
+
+For reduced solutions with exactly one rank-2 group p (on {i, j}, SDR i, q owning j), the local configuration (statuses of p's four value vectors at i, j and the role/type of the cell sharing each value: none, q, or another group) takes 171 types on 116184 d = 5 solutions (experiments/s22/r746_conf.py, r746_a.txt). A radius-0 replacement changing only the statuses of p's own four vectors exists in 115406 (99.3%); in 778 others statuses of neighbouring vectors must change too. All 40 configuration types with a non-local outcome also occur with a local outcome, so the outcome is not a function of this local configuration; a finite local case analysis at this granularity cannot prove C714.
