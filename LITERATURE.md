@@ -273,3 +273,7 @@ open-goat/pequalnp-proofs at 'L-lib-9667 (#159727)' (2026-12-03 +0200): Outside 
 ## Round 787: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-lib-10916 (#161836)' (2026-12-03 +0200): Outside L_meta 56590, V_meta 31860, L_lib 5638, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112. Tensor/matching/induced-named files unchanged. No overlap.
+
+## 2026-12-03: literature check for the README table
+
+Web search (standard and extended) for hardness of subrank, partition rank, geometric rank, analytic rank, strength and slice rank approximation. Found: Håstad 1990, Hillar–Lim, Shitov, Schaefer–Štefankovič (tensor rank); Swernofsky APPROX 2018 (tensor rank inapproximability 1 + 1/1852); BILPS SODA 2021 (slice rank order 3); Brand–Kaski–Wang ESA 2026, arXiv:2607.02241 (symmetric slice rank, slice strength and two-slice strength NP-hard in characteristic zero); KMZ CCC 2020 (no hardness known for geometric rank); arXiv:2210.01183 (hardness of non-traditional ranks open); arXiv:1905.03148 (little known on subrank complexity); Narayanan ECCC TR25-131 (hyperdeterminant). No paper found proving hardness of partition rank in all characteristics, geometric rank, analytic rank, subrank, or inapproximability of slice rank; the README table lists these as not found (search-based, not exhaustive).
