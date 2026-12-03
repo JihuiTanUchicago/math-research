@@ -1,0 +1,4 @@
+ITER 0 {'models': 1, 'pre blocks': 0, 'full infeasible': 1, 'undecided': 0} 1
+UNDECIDED r797u_dump_s191_1.pkl timeout
+UNDECIDED r797u_dump_s191_2.pkl timeout
+ITER 100 {'models': 101, 'pre blocks': 9, 'full infeasible': 90, 'undecided': 2} 809

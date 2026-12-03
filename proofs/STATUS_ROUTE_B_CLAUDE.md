@@ -408,3 +408,15 @@ determinant as required-nonzero. All 7 undecided uniform dumps of round 795 are 
 2.8 s each (4 by a monomial equation, 3 by a product of nonzero factors). (3) r796_uniform.py (one system per support,
 no anchor, circuit or SDR enumeration) replaced the seed 191 circuit worker on the same support: 51 models, all
 infeasible, about 4.6 s per model; blocking is whole-pattern (34 bits), so cores are the next step. Certified supports: 0.
+
+Round 797. (1) r797_uniform.py adds short-core pre-checks to the uniform CEGAR (one-group: u_g = 0 or X_ij = 0 forces
+offdiag(M_g)_ij = 0; two-group: offdiag(M_g) = w offdiag(M_h) with w nonzero, cores from the R183 engine with
+provenance). On the first seed-191 support no pre-check blocked in the first models, and two models with all u_g
+nonzero and X nearly full were undecided at 60 s; standalone, the X-eliminated system of the first such model (19
+equations, 25 variables, a 120-term determinant) did not finish in 300 s. So the uniform form is easy when u or X has
+zeros and hard exactly in the dense full-circuit case, the same case that is slow in the circuit CEGAR. (2) R187
+(PENDING AUDIT): with all u_g != 0, M_g = u_g (X + diag(e_g)), and the R186 determinant is (prod u_g) times
+det[e_g; 1], so the condition is that the points e_1, ..., e_4 in F^3 are affinely independent and lie on the cubic
+surface det(X + diag(e)) = 0 (rank <= 2 for two-cell groups). This has many solutions, so the obstruction must come
+from the shared values of tight degree-2 supports, not from ranks; next: write M_g = b c^T + b' c'^T against
+X + diag(e_g) and use that each b- and c-value occurs in two groups. Certified supports: 0.

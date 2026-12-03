@@ -1,2 +1,4 @@
 ITER 0 {'models': 1, 'infeasible': 1, 'undecided': 0} 1
 ITER 50 {'models': 51, 'infeasible': 51, 'undecided': 0} 230
+ITER 100 {'models': 101, 'infeasible': 101, 'undecided': 0} 373
+ITER 150 {'models': 151, 'infeasible': 151, 'undecided': 0} 746
