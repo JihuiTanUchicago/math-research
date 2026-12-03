@@ -1,0 +1,1 @@
+STATS {'nu = min dim': 315071, ('pattern certifies Q <= nu_ind (UNSAT at nu+1)', False): 228807}

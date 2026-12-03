@@ -1894,3 +1894,6 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 ## Round 729 (2026-12-03)
 - Lemma K revisited: equivalent to block-fullness (notes); 147 further d = 5 F2 checks (deficiency 1), no failure; d = 6 SAT too slow. Plan: pattern-level analogue of R150.
 - LITERATURE: pequalnp recheck (no overlap).
+
+## Round 730 (2026-12-03)
+- F083: zero-pattern relaxation of general (non-full) restrictions never certifies Q <= nu_ind (0 of about 760,000 random tight supports; W itself is pattern-feasible at r = 2); the pattern method is specific to the full case.
