@@ -12,8 +12,11 @@ parser.add_argument("--seconds", type=int, default=3600)
 parser.add_argument("--checkpoint",help="continue an archived adaptive job by log filename")
 parser.add_argument("--joint-mixed",action="store_true",help="switch a resumed job to joint mixed-row elimination")
 parser.add_argument("--joint-scalar",action="store_true",help="use all row-containing coefficients in linear completion")
+parser.add_argument("--tripartite",action="store_true",help="activate all XYZW equations on this continuation")
 parser.add_argument("--exact-seed",help="file of exact quartet parity equations for a resumed job")
 args = parser.parse_args()
+if args.tripartite and not args.checkpoint:
+    parser.error("--tripartite requires an adaptive checkpoint")
 if args.exact_seed and not args.checkpoint:
     parser.error("--exact-seed requires --checkpoint")
 if args.joint_scalar and (not args.checkpoint or args.joint_mixed):
@@ -35,6 +38,12 @@ if args.checkpoint:
     if leaf is None:
         raise SystemExit("This checkpoint leaf is no longer pending.")
     restart = {k: prior[k] for k in ("seed_in","cubic_seed","learn_image","refinement_batch","adaptive_replay")}
+    if prior.get("artifacts"):
+        from staged_checkpoint import materialize
+        for archive in prior["artifacts"]: materialize(archive)
+        restart["artifacts"]=prior["artifacts"]
+    if prior.get("tripartite") or args.tripartite:
+        restart["tripartite"]=True
     if prior.get("two_seed"):
         restart["two_seed"] = prior["two_seed"]
     exact_seeds=prior.get("exact_seeds",[])
@@ -67,6 +76,7 @@ while log.exists():
 if restart:
     command += ["--refinement-seed",restart["seed_in"],"--refinement-batch",str(restart["refinement_batch"]),
                 "--learn-image",restart["learn_image"],"--cubic-seed",restart["cubic_seed"]]
+    if restart.get("tripartite"): command.append("--tripartite")
     if restart.get("two_seed"):
         command += ["--two-seed",restart["two_seed"]]
     if restart.get("exact_seeds"):

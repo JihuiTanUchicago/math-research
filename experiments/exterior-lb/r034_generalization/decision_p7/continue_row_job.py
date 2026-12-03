@@ -23,6 +23,9 @@ def run(i):
         if (record["rho"],record["prefix"],record.get("owners",[]))!=(rho,prefix,leaf.get("owners",[])):
             continue
         if not record.get("adaptive_replay"): continue
+        if record.get("artifacts"):
+            from staged_checkpoint import materialize
+            for archive in record["artifacts"]: materialize(archive)
         seeds.update(json.loads(Path(record["seed_in"]).read_text()))
         for field in extra:
             if record.get(field): extra[field].add(record[field])

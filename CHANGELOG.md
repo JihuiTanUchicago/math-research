@@ -2005,3 +2005,8 @@ All 54 leaves reached a reproducible eight-model checkpoint. Independently verif
 - LITERATURE: pequalnp recheck (no overlap).
 - All-model robustness check (r752_enumlib.py, r752_all.py): enumerating all reduced solutions (capped) on 972, 1176, 2304, 2038 supports at d = 3, 4, 5, 6: the R165 rule (1531022 models), the R167 rule (452493) and V4 (593180) never fail; greedy all-non-degenerate rule fails 5351 times at d = 3 (test is not vacuous). Uncapped at d = 3: all 2499840 solutions of the 972 supports, no failure. d = 4 (cap 30000): 5442072 solutions on 923 supports, no failure.
 - d = 6 census: 588 of 696 chunks, 1073077 supports without PIM; 60 admit a zero pattern, all non-tight.
+
+
+### R034: first staged long-budget artifact audit
+
+Nineteen distinct leaf jobs returned UNKNOWN after 9.5 aggregate solver-budget hours. Independently checked all 3696 joint cubic obstructions. On a fixed 147-assignment sample the tripartite projection detects 20 and the union of three one-color tests detects 93. A tripartite preload continuation of rank ten prefix 03 timed out without returning a model. The 54-leaf cover remains open. [Proof, evidence and restart instructions](experiments/exterior-lb/r034_generalization/decision_p7/STAGED_LONG_AUDIT.md).

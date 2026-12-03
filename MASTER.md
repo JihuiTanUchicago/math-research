@@ -313,3 +313,8 @@ Two calibrated 819-dimensional pure fibers share an independently checked 78-qua
 ### R034: exact row completion across the unrestricted frontier
 
 All 54 leaves reached a reproducible eight-model checkpoint. Independently verified 432 obstructions and 1728 newly activated coordinates. All 432 also fail the cubic-only test. The new staged mode reserves full row completion for cubic passes. No leaf closed. [Proof, measurements and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ROW_COMPLETION.md).
+
+
+### R034: first staged long-budget artifact audit
+
+Nineteen distinct leaf jobs returned UNKNOWN after 9.5 aggregate solver-budget hours. Independently checked all 3696 joint cubic obstructions. On a fixed 147-assignment sample the tripartite projection detects 20 and the union of three one-color tests detects 93. A tripartite preload continuation of rank ten prefix 03 timed out without returning a model. The 54-leaf cover remains open. [Proof, evidence and restart instructions](experiments/exterior-lb/r034_generalization/decision_p7/STAGED_LONG_AUDIT.md).

@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=(), learn_image=False, replay_runs=(), two_seed=None, checkpoint_models=0):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=(), learn_image=False, replay_runs=(), two_seed=None, checkpoint_models=0, tripartite=False):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -374,6 +374,11 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     masks.update(extra)
                     print(f"restored {path}: {len(clauses)} cuts, {len(extra)} coefficient masks",flush=True)
                 refinement_seed=sorted(masks)
+            if tripartite:
+                from tripartite_seed import seed
+                chosen=seed(lam).intersection(deferred)
+                refinement_seed=sorted(set(refinement_seed)|chosen)
+                print("tripartite off-target coordinates",len(chosen),flush=True)
             lines.extend(activate(refinement_seed))
             if refinement_seed:
                 print(f"replayed coefficient assertions={len(refinement_seed)}",flush=True)
@@ -549,6 +554,7 @@ if __name__ == "__main__":
     parser.add_argument("--replay-run",nargs=2,action="append",default=[],metavar=("MODE","LOG"))
     parser.add_argument("--coupled-seed",help="cubic projections using the actual mixed coefficients")
     parser.add_argument("--cubic-seed",help="JSON list of pure cubic functionals")
+    parser.add_argument("--tripartite", action="store_true", help="activate all surviving XYZW coefficients before refinement")
     parser.add_argument("--checkpoint-models",type=int,default=0,help="checkpoint after this many fully processed relaxed models")
     parser.add_argument("--samples",help="new JSONL file for compact relaxation assignments")
     parser.add_argument("--factor-shear",action="store_true",help="shorten the XORs in each exact dual")
@@ -617,4 +623,4 @@ if __name__ == "__main__":
     if args.samples and not args.refinement_batch:
         parser.error("--samples requires coefficient refinement")
     with (open(args.samples,"x") if args.samples else nullcontext()) as samples:
-        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed,args.learn_image,args.replay_run,args.two_seed,args.checkpoint_models)
+        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed,args.learn_image,args.replay_run,args.two_seed,args.checkpoint_models,args.tripartite)
