@@ -362,3 +362,11 @@ R179/R181 with cores before the whole-pattern rules (r794_cegar.py). Runs (seeds
 |K| <= 2 again all UNSAT (seed 181: 51.9, 4.0, 5.3 s; seed 191: 83.7, 64.1, 24.7 s); after about 5 minutes inside
 |K| = (1, 2, 3) there were 286 and 261 whole-pattern R181 blocks; the effect of R185 will be measured when that system
 finishes. No whole support finished yet.
+
+Round 793. (1) Observation: the R185 anchor pair conditions are exactly the pair and virtual-pair conditions
+(M_g - (N_g/N_h) M_h = D_g - (N_g/N_h) D_h for g, h in K; M_q + (1/N_p) M_p = D_p/N_p), which had been switched off for
+|K| = 3 since round 786; R185 reinstates them with the cheap rules only. (2) r795_cegar.py runs the anchor checks before
+the whole-pattern rules, prints PSTAT every 100 SAT iterations and allows 20000 iterations. After about 7 minutes inside
+q = 0, |K| = (1, 2, 3): seed 181 at iteration 800 (164 anchor blocks, 120 R181 and 7 R183 whole-pattern blocks, 623
+rule firings), seed 191 at iteration 200 (56 anchor blocks, 190 R181, 38 R183, 40 full checks). Still running; no
+timeouts; the iteration rate (about 2 per second) is the bottleneck. No whole support finished yet.
