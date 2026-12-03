@@ -1660,3 +1660,8 @@ C711 (pattern-level Lemma F) agrees with PIM on all random tight supports tested
 ## Round 724: certificate families (C712) and d = 6 cost
 
 All d = 6 supports without PIM met in a sample are tight (193 of 193; tight_lp costs 2 ms), so tightness does not filter. A leaner encoder (r724_sat.py, verified: same answers as r722_sat on 2762 random d = 5 connected supports and on all d <= 4 obstructions) is only 2.2 times faster (about 70 ms per d = 6 support), so the full d = 6 census (about 2.7 million pairs) would take tens of CPU hours; postponed. Instead the certificate was analysed (r724_fam.py): rank-2 independence and out-of-support diagonal pairing are never needed; zero, diagonal carrier and SDR are always needed; off-diagonal pairing is needed for about two thirds of the d = 4 obstructions. This gives the leaner combinatorial target C712.
+
+
+## Round 725: R161 and pattern-level rank reduction (F079)
+
+R161: inspecting the R157/R158 proof shows it only uses the four C712 rule families, so a reduced-system solution with all groups rank one already yields a PIM. Lemma F (over every field) is therefore implied by pattern-level rank reduction: a solution of the reduced system can be transformed into one with only rank-1 cases. Data (F079): freezing all other groups and changing one rank-2 group works for about 91% of rank-2 groups and for some group in 99.5% of solutions; greedy iteration reaches all-rank-1 in 99.4% (d = 4) and 99.0% (d = 5). The failures need simultaneous changes of neighbouring groups; next: allow the neighbours (groups sharing a value with p) to change too and test whether that always works, then look for the exchange rule.

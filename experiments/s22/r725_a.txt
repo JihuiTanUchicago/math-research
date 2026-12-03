@@ -1,0 +1,1 @@
+d 4 STATS {'no model with a rank-2 group': 10117, ('rank-2 group made rank 1 with other cases fixed', False): 10642, ('rank-2 group made rank 1 with other cases fixed', True): 114244}

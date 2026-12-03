@@ -1,0 +1,1 @@
+d 4 STATS {'no model with a rank-2 group': 7102, ('greedy reaches all-rank-1', False): 332, ('greedy reaches all-rank-1', True): 56776, ('some rank-2 group reducible (others fixed)', False): 286, ('some rank-2 group reducible (others fixed)', True): 56822}

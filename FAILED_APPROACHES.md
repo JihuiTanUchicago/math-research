@@ -301,3 +301,7 @@ Plan (notes round 718): for a rank-2 group p with S_p = {i, j}, delete index j a
 - SOME R158 choice extends via the row-j cell: fails in 245 of 9104 d = 3 cases (r719_c.txt); via some cell: never fails (9104 and 89), but this weak form is close to the vacuous statement PIM(Z).
 Observation: for each rank-2 group, at one of its two indices the only valid Laplace group is p itself (equal counts in the 'only q = p' rows), so the reduction must use the other index.
 So the row-j cell does not determine the extension, and not every vector-tied matching of the reduced support extends; the Laplace route needs a different invariant.
+
+## F079: one-group-at-a-time rank reduction at the pattern level (round 725)
+
+For random tight connected supports with a PIM, take a solution of the reduced C712 system containing a rank-2 group (experiments/s22/r725_red.py, r725_local.py, r725_greedy.py; r725_a.txt to r725_d.txt). Re-solving with all other groups' cases fixed and one rank-2 group forced to a rank-1 case succeeds for 114244 of 124886 rank-2 groups at d = 4 and 62068 of 67926 at d = 5; per solution, some rank-2 group is reducible this way in 56822 of 57108 (d = 4) and 27752 of 27946 (d = 5) cases, and greedy iteration reaches an all-rank-1 solution in 56776 of 57108 and 27667 of 27946. So a single-group exchange with the other cases frozen is not always possible (about 0.5% of solutions); a rank-reduction proof must change neighbouring groups' cases too.

@@ -1875,3 +1875,8 @@ Two sampled pure spans admit checked quotient-rank-three cuts. On 1395 rank-ten 
 ### R034. Simultaneous mixed-row completion
 
 Joint elimination now tests both target rows against the same pure unknowns. A calibrated translation family at lambda three has two row-compatible 117-dimensional affine spaces, both ruled out by checked pure-quartic parity certificates. Releasing the pure translation constraint gives dimension 819 and explicit counterexamples to transfer of both certificates. Two unrestricted leaf runs returned UNKNOWN; 54 leaves remain pending. [English proof, solver and checks](experiments/exterior-lb/r034_generalization/decision_p7/JOINT_MIXED.md).
+
+## Round 725 (2026-12-02)
+- R161 (PENDING AUDIT): pattern-level rank-one Lemma F (the R157/R158 proof uses only the C712 rule families); Lemma F reduces to pattern-level rank reduction.
+- F079: one-group-at-a-time rank reduction with other cases frozen fails in about 0.5% of solutions.
+- LITERATURE: pequalnp recheck (no overlap).

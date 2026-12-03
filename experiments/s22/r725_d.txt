@@ -1,0 +1,1 @@
+d 5 STATS {('greedy reaches all-rank-1', False): 279, ('greedy reaches all-rank-1', True): 27667, ('some rank-2 group reducible (others fixed)', False): 194, ('some rank-2 group reducible (others fixed)', True): 27752}
