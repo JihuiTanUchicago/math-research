@@ -2100,3 +2100,4 @@ Seven factors of pure rank 13 multiply to the full first row and second-row indi
 ## Round 770 (2026-12-03)
 - proofs/STATUS_ROUTE_B_CLAUDE.md: status of route B (Lemma F proved as written, Lemma K the only gap, failed approaches F067-F097 in one line each, route A re-evaluated: it needs the same missing deletion lemma; decision: push route B, first a d = 4 certificate of C642 over every field).
 - Data: hard codimension-one F2 cases: an a-group is deletable in all 365, a b-value in 199, a c-value in 316 (r770_anycoord.py); nu_ind >= 2 on all 266930 sampled tight connected d = 4 supports.
+- Corrected codimension-one CEGAR prototype (r770_cegar.py) too slow (no d = 4 support finished in 9 minutes); next: per-pair checks with cores.

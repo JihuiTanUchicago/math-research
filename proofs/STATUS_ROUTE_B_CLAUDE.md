@@ -52,3 +52,9 @@ Push route B. Next targets, in order:
    needs nothing and Q = 4 is Lemma F.
 2. A structural lemma for codimension one in terms of the circuit and its neighbours (radius <= 1 by F097 and C716),
    analogous to R154 + R166 for Lemma F.
+
+Round 770 attempt at target 1: corrected CEGAR (experiments/s22/r770_cegar.py: r768_sys.py pattern system, exact
+Groebner check of the circuit subsystem with single Rabinowitsch variable, blocking the exact circuit pattern with its
+SDR) did not finish a single d = 4 support in 9 minutes on either core: the circuit patterns are too many for
+exact-pattern blocking. Needed: blocking by small cores (per circuit group p: the pair (p, q) with target diagonal,
+cores as in r765_core.py) or explicit rules.
