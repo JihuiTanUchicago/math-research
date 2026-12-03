@@ -2072,3 +2072,5 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 ### R034: completed 55-job long batch and first-row quotient tests
 
 All 54 unrestricted leaves and the overlapping rank-nine parent returned UNKNOWN in 29 aggregate solver-budget hours. All 6960 candidates already fail the first row. Four quotient-coordinate tests rejected 2784 of 3384 held-out assignments. The eight-model paired pilot took 58.19 seconds with the tests and 12.74 seconds without them. No leaf closed. [English proof, controls and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/FIRST_ROW_QUOTIENT.md).
+## Round 765 (2026-12-03)
+- Speed experiments: single Rabinowitsch variable 10x faster for exact checks; cores still slow (relaxed trials time out); |K| >= 2 systems do not finish in 7 minutes. Conclusion: Groebner-in-the-loop not viable for |K| >= 2; explicit merged-pair rules needed. Fixed a SIGALRM handler clash between modules.

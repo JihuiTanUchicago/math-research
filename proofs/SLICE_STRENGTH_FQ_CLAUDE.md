@@ -2418,3 +2418,15 @@ cores had size 6 or 7. Cost: about 40-70 s per core.
 Status: the |K| >= 2 systems still stall (two 10-minute runs did not finish the first |K| = 2 system of their first
 support), so no |K| >= 2 certificate yet. Next: derive human-readable local rules from the cores (the analogue of the
 two-cell group lemma R154 for a merged pair) and encode them directly as clauses, removing Groebner calls from the loop.
+
+## Round 765: speed experiments for the merged-pair checks
+
+- Rabinowitsch with a single variable (prod of nonzero coordinates times T = 1) instead of one inverse per coordinate:
+  0.03 s versus 0.3 s for the exact check of the round 761 pair (experiments/s22/r765_speed.py).
+- Cores (r765_core.py): cost is dominated by relaxed trials that hit the Groebner time limit; with a 1-second trial limit
+  cores have 6 to 15 literals (one fell back to the full 24), about 1 minute per |K| = 1 system that needs refinement.
+- Fixed a signal-handler clash between the core module and the search script (each Groebner call now installs its own
+  SIGALRM handler); the round 764 runs were not affected (no search-level timeout occurred there).
+- |K| >= 2 systems still do not finish within 7 minutes (r765_a.txt, r765_b.txt). The Groebner-in-the-loop approach is
+  not viable for |K| >= 2; the next step must be explicit rules (mathematical structure lemma for a merged pair) or a
+  different formulation.

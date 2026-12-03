@@ -22,7 +22,7 @@ def feasible(cells, gp, lits, k, r, tlim=8):
             e = sum((1 if x[0] == gp else N) * coord('b', x[1], i) * coord('c', x[2], j) for x in cells)
             eqs.append(sp.expand(e - (s if i == k and j == k else 0)))
     try:
-        signal.alarm(tlim)
+        signal.signal(signal.SIGALRM, _h2); signal.alarm(tlim)
         G = sp.groebner(eqs, *syms.values(), order='grevlex')
         signal.alarm(0)
         return not (len(G.exprs) == 1 and G.exprs[0] == 1)
