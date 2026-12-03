@@ -2010,3 +2010,5 @@ All 54 leaves reached a reproducible eight-model checkpoint. Independently verif
 ### R034: first staged long-budget artifact audit
 
 Nineteen distinct leaf jobs returned UNKNOWN after 9.5 aggregate solver-budget hours. Independently checked all 3696 joint cubic obstructions. On a fixed 147-assignment sample the tripartite projection detects 20 and the union of three one-color tests detects 93. A tripartite preload continuation of rank ten prefix 03 timed out without returning a model. The 54-leaf cover remains open. [Proof, evidence and restart instructions](experiments/exterior-lb/r034_generalization/decision_p7/STAGED_LONG_AUDIT.md).
+
+R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine parent returned UNKNOWN in 20 aggregate solver-budget hours. All 6135 cubic obstructions verified. All 54 leaves remain open. [Cumulative audit](experiments/exterior-lb/r034_generalization/decision_p7/STAGED_LONG_AUDIT.md).

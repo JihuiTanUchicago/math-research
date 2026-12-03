@@ -26,3 +26,7 @@ Run from the decision directory:
     python audit_template.py
 
 To continue the original timed-out leaf with its archived assertions, use resume.py --checkpoint staged47063107401/0/solve.log --tripartite --seconds 180. The original measurement also requested a checkpoint after four candidates; the timeout occurred first. To continue after this measurement use resume.py --checkpoint trip-next.log --seconds 3600. Archives are unpacked before restoring their inputs. The artifact manifest is a partial snapshot. Future collections must include already registered artifacts and keep the overlapping parent separate. No external audit or unrestricted UNSAT certificate is claimed.
+
+## Second artifact wave
+
+The cumulative snapshot now contains 38 disjoint leaves and the overlapping rank-nine all-threes parent. All 39 returned UNKNOWN in 72000 aggregate budget seconds. The parent ran for 3600 seconds and produced 59 rejected candidates. Across all jobs 6135 of 6135 recorded assignments failed the first-stage test; all 6135 certificates were independently evaluated. There were 24540 new per-job coordinate activations. On the expanded trajectory-prefix sample of 288 candidates, the tripartite projection detects 33, the one-Y, one-Z and one-W tests detect 155, 164 and 154, and their union detects 195. The remaining 93 pass all three separate projections. The first-wave figures above are retained for reproducibility at commit 8fce385. The full answer remains open.
