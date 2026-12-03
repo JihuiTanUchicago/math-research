@@ -166,3 +166,24 @@ system was still running at the end (45 rule firings in total); seed 171, the |K
 (two 120 s timeouts, one infeasible in 11.3 s) and 2 full checks: the round 777 pattern is now INFEASIBLE in 291.9 s
 with the independence constraint, a second pattern of the same support timed out at 300 s (dumped as
 r778_dump_4_171_1.pkl; exact independence check started with a 1500 s limit). The system took 929.6 s.
+
+Round 779: R178, a short pattern proof for both dumps of the support {(0,0,2),(0,3,1),(1,1,1),(1,2,0),(2,2,3),(2,1,2),
+(3,3,0),(3,0,3)} (q = 0, K = {1, 2}, SDR 1 -> 1, 2 -> 2, 3 -> 0; c0, c3 supported on {0,1}; b0, b3 on {0,1}; b2 on
+{0,2}; b1 on {0,2} in r777_dump_4_171_1, on {0,1,2} in r778_dump_4_171_1).
+M0 = b0 c2^T + b3 c1^T, M1 = b1 c1^T + b2 c0^T, M2 = b2 c3^T + b1 c2^T, M3 = b3 c0^T + b0 c3^T.
+Step 1 (partial transfer). Row 2 of D1 = M1 + N1 M0 restricted to columns {0,1} is b1[2] c1 + b2[2] c0 (b0[2] = b3[2] = 0),
+and row 2 of D2 = M2 + N2 M0 there is b1[2] c2 + b2[2] c3. Both vanish, so with alpha = -b2[2]/b1[2] (nonzero):
+c1 = alpha c0 + gamma1 e2 and c2 = alpha c3 + gamma2 e2 (the SAME alpha in both, which round 777 obtained the long way).
+Step 2. Then M0 = alpha M3 + w e2^T with w = gamma2 b0 + gamma1 b3, and M1 = u c0^T + gamma1 b1 e2^T with u = alpha b1 + b2
+(u[2] = 0). Columns 0, 1 of D1 are u c0^T + N1 alpha M3 there; M3 is diagonal, so u c0^T must be diagonal on columns {0,1};
+since c0[0], c0[1] are both nonzero, u = 0, i.e. b2 = -alpha b1.
+Step 3. If supp b1 != supp b2 (r778 dump: b1[1] != 0 = b2[1]) this is a contradiction: infeasible with no independence
+needed. If the supports agree (r777 dump), M1 = gamma1 b1 e2^T and M2 = gamma2 b1 e2^T, and as in R177 the diagonals D1, D2
+are dependent. So both patterns are infeasible for Lemma K. The exact check of the r778 dump timed out (the 1500 s limit
+was overridden by the 300 s full-check default in r778_cegar.py; to be fixed), so R178 is so far the only decision for it.
+Mechanism for a general rule (next): partial ratio transfer with a remainder on the transfer row, c_y = alpha c_z +
+gamma e_i, followed by substitution and the rank-one-on-a-block argument of Step 2.
+CEGAR r778_cegar.py, seeds 161 and 181 (about 19 minutes when recorded): seed 161 |K| = 1 system 217.1 s (45 rule
+firings), seed 181 |K| = 1 system 208.3 s (38 rule firings); |K| = 2 systems still running.
+pequalnp recheck (round 779): one new tensor/matching-named file, MetaComplexity/Helpers/RepInduced.lean, about induced
+subcircuits (switching inputs off), unrelated to induced matchings of tensors; no overlap.

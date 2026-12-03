@@ -261,3 +261,7 @@ open-goat/pequalnp-proofs at 'L-lib-8955 (#158047)' (2026-12-03 +0200): Outside 
 ## Round 775: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-lib-9051 (#158247)' (2026-12-03 +0200): Outside L_meta 56553, V_meta 31842, L_lib 4449, R_meta 3949, L_pcx 539, L_gct 117, L_clb 111. Tensor/matching-named files are the same five as before (Defs/TensorRank, SatSlice, PivotSlices, two Matching helpers). No new tensor, subrank or induced-matching files. No overlap.
+
+## Round 779: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-lib-9380 (#159134)' (2026-12-03 +0200): Outside L_meta 56572, V_meta 31850, L_lib 4902, R_meta 3949, L_pcx 539, L_gct 117, L_clb 111. One new name match, MetaComplexity/Helpers/RepInduced.lean (induced subcircuits obtained by switching inputs off), unrelated to tensor subrank or induced matchings. No overlap.

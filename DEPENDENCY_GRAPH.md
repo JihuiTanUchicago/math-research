@@ -591,3 +591,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R175 <- R154; circuit propagation (ratio transfer + rank-one neighbour); proves the round 774 radius-1 obstruction by hand; pattern rule r775_rule.py.
 - R176 <- R175, R154; chained ratio transfer and single-class rank-one rule for all diagonal lists (r776_rule.py).
 - R177 <- R176, R175; dependence propagation on dump r777_dump_4_171_1 (D_1, D_2 forced dependent); exposes F098 (missing independence in exact checks).
+- R178 <- R176, R177; partial ratio transfer (remainder on the transfer row) and block rank-one collapse; decides both timeout dumps of one d = 4 support.
