@@ -1,0 +1,2 @@
+r785_dump_4_181_1.pkl indep ('infeasible', (14, 6)) 20.2
+r785_dump_4_181_1.pkl no-indep ('infeasible', (14, 6)) 3.5

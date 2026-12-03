@@ -46,7 +46,7 @@ def rule(H, q, circ, pat, sdr, others, r, indep=False, verbose=False, maxsteps=6
                 if len(sp.Add.make_args(co)) == 1:
                     best = (v, co, rest, l); break
             if best: break
-        if not best: return False, ('stuck', len(sub), len(eqs))
+        if not best: return False, ('stuck', len(sub), len(eqs), eqs, sub, nonz, V)
         v, co, rest, l = best; used[v] = l
         c0 = sp.Poly(co, *V).coeffs()[0]
         if c0 not in (1, -1): badconst.add(int(c0) if c0.is_integer else str(c0))

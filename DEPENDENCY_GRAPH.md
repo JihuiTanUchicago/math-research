@@ -595,3 +595,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R179 <- R154; binomial lattice rule (two-monomial entries as torus relations); decides r773_dump_0 and r778_dump_4_181_1.
 - R180 <- R176, R175; merged-term rank-one collapse; hand proof for r783_dump_4_191_1.
 - R181 <- R154; linear substitution propagator; subsumes the hand proofs R175, R178, R179, R180 on the recorded dumps.
+- R182 <- R181; reduced exact check; decides r785_dump_4_191_1 (with independence) and r785_dump_4_181_1.

@@ -273,3 +273,17 @@ r785_dump_4_191_1.pkl); seed 181: q = 0 |K| = (1, 2) 70.5 s, (1, 3) 7.1 s, (2, 3
 367.8 s (dump r785_dump_4_181_1.pkl), then q = 1 systems under way (q = 1, (2, 3) UNSAT in 0.5 s). R181 stalls on both
 new dumps (stuck after 10 and 9 substitutions): they need non-monomial pivots, independence, or are relaxed-feasible;
 an exact independence check of the seed 191 dump has been started. No whole support finished yet.
+
+Round 785: R182, reduced exact check (PENDING AUDIT; experiments/s22/r785_reduce.py). When R181 stalls, the remaining
+equations in the remaining (free) variables are sent to sympy Groebner with one Rabinowitsch variable for the product of
+the free variables, the numerators of all solved values, the SDR entries after substitution and (optionally) the
+independence determinant of the diagonals. Sound because the substitutions are exact on the torus. Both round 784
+stalled dumps are decided in seconds: r785_dump_4_191_1 (|K| = (1, 3)): reduced system 12 free variables, 2 equations;
+infeasible WITH independence (1.9 s) and FEASIBLE without (1.5 s), so it is a second relaxed-feasible pattern like
+r777_dump_4_171_1; r785_dump_4_181_1 (|K| = (1, 2, 3), no non-circuit group): 14 free variables, 6 equations,
+infeasible with independence (20.2 s) and without (3.5 s). Previously both timed out at 300 s in the unreduced check.
+CEGAR r786_cegar.py: full check = R181 + reduced Groebner with independence (300 s); pair checks = R179, R181, then
+reduced Groebner without independence (10 s). Seeds 181, 191 (about 15 minutes): all q = 0 systems with |K| <= 2
+UNSAT (seed 181: (2, 3) in 16.3 s; seed 191: (2, 3) in 61.4 s); every full check so far infeasible (6 and 45 checks,
+the 45 of seed 191 each under one second in the first minutes); both workers then spent more than 8 minutes inside the
+q = 0, |K| = (1, 2, 3) system. No whole support finished yet.
