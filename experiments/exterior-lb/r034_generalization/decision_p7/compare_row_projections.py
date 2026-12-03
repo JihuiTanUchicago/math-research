@@ -43,6 +43,8 @@ if __name__=="__main__":
     prefix=Path('staged47063107401')
     tri=build([(r,vs) for r in range(2) for vs in triples if len({group(v) for v in vs})==3])
     systems=[build(rowset(g)) for g in range(3)]
+    union_rows=sorted(set().union(*(rowset(g) for g in range(3))))
+    common=build(union_rows)
     total=Counter()
     for a in sorted(json.loads((prefix/'manifest.json').read_text()),key=lambda x:x['index']):
         with ZipFile(prefix/f"{a['index']}.zip") as z:
@@ -55,6 +57,7 @@ if __name__=="__main__":
                 base=impossible(cols,tri)
                 flags=[impossible(cols,rows) for rows in systems]
                 assert not base or all(flags)
-                total.update(models=1,tripartite=int(base),Y=int(flags[0]),Z=int(flags[1]),W=int(flags[2]),any_color=int(any(flags)))
-    print("rows per system",len(tri),*[len(s) for s in systems])
+                joint=any(flags) or impossible(cols,common)
+                total.update(shared=int(joint),shared_only=int(joint and not any(flags)),models=1,tripartite=int(base),Y=int(flags[0]),Z=int(flags[1]),W=int(flags[2]),any_color=int(any(flags)))
+    print("rows per system",len(tri),*[len(s) for s in systems],len(common))
     print(dict(total))

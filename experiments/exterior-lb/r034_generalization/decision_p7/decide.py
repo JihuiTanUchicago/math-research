@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=(), learn_image=False, replay_runs=(), two_seed=None, checkpoint_models=0, tripartite=False):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=(), learn_image=False, replay_runs=(), two_seed=None, checkpoint_models=0, tripartite=False, first_cubic=False, quotient_row=()):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -46,6 +46,10 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
     lines = [f"(set-option :timeout {timeout_ms})"]
     lines += [f"(declare-const {v} Bool)" for table in names.values()
               for row in table for v in row]
+    if quotient_row:
+        from quotient_row import emit as emit_quotient
+        lines.extend(emit_quotient(quotient_row,lam,rho,names,pair_index))
+        print("first-row quotient tests",len(quotient_row),flush=True)
     if orbit:
         # Translation by i fixes row symbols and acts on (y,z,w) with
         # increments (i,i,lam*i). Unrestricted seeds, restricted orbit.
@@ -374,6 +378,10 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     masks.update(extra)
                     print(f"restored {path}: {len(clauses)} cuts, {len(extra)} coefficient masks",flush=True)
                 refinement_seed=sorted(masks)
+            if first_cubic:
+                chosen={q for q in deferred if q&3==1}
+                refinement_seed=sorted(set(refinement_seed)|chosen)
+                print("first cubic off-target coordinates",len(chosen),flush=True)
             if tripartite:
                 from tripartite_seed import seed
                 chosen=seed(lam).intersection(deferred)
@@ -428,9 +436,16 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                     from shared_cubic import certificates,emit,separating_plane
                     pure=[{m for m in f if not m&3} for pair in factors for f in pair]
                     tr=[{sum(1<<v for v in q[1:]) for q in target if q[0]==r} for r in (0,1)]
-                    if learn_image in ("joint-mixed","joint-staged"):
+                    if learn_image in ("joint-mixed","joint-staged","joint-color","joint-pencil"):
                         from mixed_joint import linear_parts, slots, solve as solve_joint, emit as joint_cut
-                        cert,completion,nullity=solve_joint(linear_parts(factors,rho),tr)
+                        ls=linear_parts(factors,rho)
+                        cert=None
+                        if learn_image=="joint-pencil":
+                            from pencil_probe import probe
+                            cert=probe(ls,tr)
+                            print("F4 pencil", "obstruction" if cert else "pass",flush=True)
+                        if cert is None:
+                            cert,completion,nullity=solve_joint(ls,tr,color_first=learn_image in ("joint-color","joint-pencil"))
                         if cert is not None:
                             import json
                             print("mixed_joint_cut",json.dumps(cert),flush=True)
@@ -443,7 +458,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                             add_violations(errors,support)
                             continue
                         print("mixed_joint_pass nullity",nullity,flush=True)
-                    if learn_image in ("joint-scalar","joint-staged"):
+                    if learn_image in ("joint-scalar","joint-staged","joint-color","joint-pencil"):
                         import json
                         from row_completion import obstruction
                         from projected_dual import exact_pairing
@@ -500,7 +515,7 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
                         reply=evaluate(cut_script or "\n".join(emit(supports,target,pair_index,names)))
                         if reply:
                             raise RuntimeError(reply)
-                        if learn_image in ("joint-mixed","joint-scalar","joint-staged"):
+                        if learn_image in ("joint-mixed","joint-scalar","joint-staged","joint-color","joint-pencil"):
                             add_violations(errors)
                         continue
                 if not errors:
@@ -549,11 +564,13 @@ if __name__ == "__main__":
     parser.add_argument("--short-probes", action="store_true", help="use only singleton and two-coordinate probes")
     parser.add_argument("--dual-probes", action="store_true", help="encode full probe families by their dual row-span witnesses")
     parser.add_argument("--dual-seed")
-    parser.add_argument("--learn-image",nargs="?",const="single",choices=["single","plane","isotropic","contracted","extension","mixed","joint-mixed","joint-scalar","joint-staged"])
+    parser.add_argument("--learn-image",nargs="?",const="single",choices=["single","plane","isotropic","contracted","extension","mixed","joint-mixed","joint-scalar","joint-staged","joint-color","joint-pencil"])
     parser.add_argument("--two-seed",help="verified rank-three quotient-cut certificate log")
     parser.add_argument("--replay-run",nargs=2,action="append",default=[],metavar=("MODE","LOG"))
     parser.add_argument("--coupled-seed",help="cubic projections using the actual mixed coefficients")
     parser.add_argument("--cubic-seed",help="JSON list of pure cubic functionals")
+    parser.add_argument("--quotient-row",help="JSON list of quotient-coordinate triples")
+    parser.add_argument("--first-cubic",action="store_true",help="activate the entire x0 cubic row before search")
     parser.add_argument("--tripartite", action="store_true", help="activate all surviving XYZW coefficients before refinement")
     parser.add_argument("--checkpoint-models",type=int,default=0,help="checkpoint after this many fully processed relaxed models")
     parser.add_argument("--samples",help="new JSONL file for compact relaxation assignments")
@@ -566,8 +583,14 @@ if __name__ == "__main__":
     parser.add_argument("--refinement-batch",type=int,default=0,help="add up to this many violated off-target coefficients per Z3 check")
     parser.add_argument("--owners",type=int,nargs="+",default=[])
     args = parser.parse_args()
+    if args.first_cubic and not args.refinement_batch: parser.error("--first-cubic requires coefficient refinement")
     if args.checkpoint_models < 0 or (args.checkpoint_models and not args.refinement_batch):
         parser.error("model checkpoints require a positive refinement batch")
+    quotient_row=[]
+    if args.quotient_row:
+        import json
+        from pathlib import Path
+        quotient_row=json.loads(Path(args.quotient_row).read_text())
     refinement_seed = []
     if args.refinement_seed:
         import json
@@ -623,4 +646,4 @@ if __name__ == "__main__":
     if args.samples and not args.refinement_batch:
         parser.error("--samples requires coefficient refinement")
     with (open(args.samples,"x") if args.samples else nullcontext()) as samples:
-        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed,args.learn_image,args.replay_run,args.two_seed,args.checkpoint_models,args.tripartite)
+        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed,args.learn_image,args.replay_run,args.two_seed,args.checkpoint_models,args.tripartite,args.first_cubic,quotient_row)

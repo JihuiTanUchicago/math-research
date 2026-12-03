@@ -4,6 +4,7 @@ from itertools import combinations
 units=[1<<v for v in range(2,23)]
 edges=[a|b for a,b in combinations(units,2)]
 triples=[a|b|c for a,b,c in combinations(units,3)]
+color_masks=[127 << (2+7*g) for g in range(3)]
 edge_index={m:i for i,m in enumerate(edges)}
 slots=[(r,q) for r in range(2) for q in triples]
 
@@ -20,7 +21,7 @@ def linear_parts(factors,rho):
                   for r in range(2)) for i,mate in partners(rho)]
 
 
-def solve(linears,targets):
+def solve(linears,targets,*,color_first=False):
     """Return an inconsistent row combination or one solution and its nullity."""
     rows=[0]*len(slots)
     for j,ls in enumerate(linears):
@@ -31,7 +32,12 @@ def solve(linears,targets):
                 rows[k]|=1<<(len(edges)*j+edge_index[q^b])
                 choices^=b
     basis={}
-    for k in sorted(range(len(rows)),key=lambda i:rows[i].bit_count()):
+    order=sorted(range(len(rows)),key=lambda i:rows[i].bit_count())
+    if color_first:
+        # Stable partition: eliminate all nonmonochromatic equations on the
+        # same basis, then add monochromatic equations with their full traces.
+        order.sort(key=lambda i:any(slots[i][1] & m == slots[i][1] for m in color_masks))
+    for k in order:
         x=rows[k]
         r,q=slots[k]
         y=int(q in targets[r])

@@ -20,7 +20,7 @@ def restore(mode,path,target,active,names,pair_index,zeros,rho):
         elif line.startswith("row_completion_cut "):
             from projected_dual import exact_pairing
             support=json.loads(line.split(" ",1)[1])
-            if (mode not in ("joint-scalar","joint-staged") or not support or len(set(support))!=len(support)
+            if (mode not in ("joint-scalar","joint-staged","joint-color","joint-pencil") or not support or len(set(support))!=len(support)
                 or any(type(q)!=int or q<=0 or q>=1<<23 or q.bit_count()!=4 or not q&3 for q in support)):
                 raise ValueError("invalid row-completion support")
             masks_target={sum(1<<v for v in q) for q in target}

@@ -1,0 +1,34 @@
+Z3 4.13.3.0
+first-row quotient tests 4
+forced pure columns=3 residual boxes=2468
+pure projection probes=2660 column tests=3804
+quotient gauge: 20 radical pivot zeros
+rho=9 local=False template=False orbit=False centers=False gauge=True matching=None cube=(0, 2, 2)
+coefficient equations emitted=8855 AND occurrences=151410
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+full incidence parity-word normalization
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=65000
+replayed duals=7 mode=exact
+restored row-batch/job30.log: 8 cuts, 32 coefficient masks
+replayed coefficient assertions=44
+initial coefficient assertions=58 deferred=8797
+mixed_joint_cut [1337, 1442, 1457, 1460, 1574, 1631, 1633, 2127, 2142, 2145, 2380, 2382, 2469, 2471, 2486]
+violated=4215 add_masks=2062,2186,3202,34822
+mixed_joint_cut [208, 219, 220, 221, 224, 235, 236, 237, 240, 519, 526, 529, 599, 600, 601, 604, 636, 639, 640, 643, 719, 720, 721, 724, 756, 759, 760, 763]
+violated=4318 add_masks=105,131145,135201,262217
+mixed_joint_cut [1384, 1386, 1390, 1396, 1399, 1414, 1441, 1483, 1516, 1983, 1986, 1993, 1994, 2010, 2013, 2020, 2021, 2035, 2041, 2044, 2055, 2062, 2063, 2068, 2071, 2095, 2096, 2099, 2149, 2176, 2204, 2318, 2345, 2373, 2458, 2491, 2547, 2575, 2600, 2658]
+violated=4340 add_masks=2626,8262,10306,16578
+mixed_joint_cut [196, 197, 204, 207, 213, 214, 221, 224, 295, 302, 303, 313, 315, 355, 357, 359, 448, 455, 458, 584, 591, 594, 1117, 1119, 1159, 1161, 1163]
+violated=4336 add_masks=2073,4121,6153,1054721
+mixed_joint_cut [215, 216, 220, 224, 231, 232, 236, 240, 595, 596, 600, 604, 605, 609, 613, 715, 716, 720, 724, 725, 729, 733]
+violated=4409 add_masks=8233,8265,16425,16457
+mixed_joint_cut [45, 48, 49, 126, 129, 130, 136, 139, 140, 155, 160, 169, 170, 178, 182, 596, 599, 600, 615, 620, 629, 630, 638, 642, 1111, 1114, 1115, 1130, 1135, 1144, 1145, 1153, 1157]
+violated=4071 add_masks=83969,131109,133125,196613
+mixed_joint_cut [71, 72, 74, 78, 99, 101, 102, 105, 114, 135, 147]
+violated=4112 add_masks=645,1157,4613,46
+mixed_joint_cut [75, 78, 102, 105, 147]
+violated=4095 add_masks=8709,65669,73733,30
+unknown
+(:reason-unknown "model checkpoint")
+elapsed_seconds=58.19

@@ -11,18 +11,25 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--seconds", type=int, default=3600)
 parser.add_argument("--checkpoint",help="continue an archived adaptive job by log filename")
 parser.add_argument("--joint-mixed",action="store_true",help="switch a resumed job to joint mixed-row elimination")
+parser.add_argument("--joint-pencil",action="store_true",help="first test the extension-field row pencil")
+parser.add_argument("--checkpoint-models",type=int,default=0)
+parser.add_argument("--joint-color",action="store_true",help="pivot on nonmonochromatic cubic rows first")
 parser.add_argument("--joint-scalar",action="store_true",help="use all row-containing coefficients in linear completion")
+parser.add_argument("--quotient-row",help="attach a first-row quotient seed on restart")
+parser.add_argument("--first-cubic",action="store_true")
 parser.add_argument("--tripartite",action="store_true",help="activate all XYZW equations on this continuation")
 parser.add_argument("--exact-seed",help="file of exact quartet parity equations for a resumed job")
 args = parser.parse_args()
-if args.tripartite and not args.checkpoint:
-    parser.error("--tripartite requires an adaptive checkpoint")
+if (args.tripartite or args.quotient_row or args.first_cubic) and not args.checkpoint:
+    parser.error("projection options require an adaptive checkpoint")
 if args.exact_seed and not args.checkpoint:
     parser.error("--exact-seed requires --checkpoint")
-if args.joint_scalar and (not args.checkpoint or args.joint_mixed):
-    parser.error("--joint-scalar requires a checkpoint and one completion mode")
-if args.joint_mixed and not args.checkpoint:
-    parser.error("--joint-mixed requires --checkpoint")
+modes=[name for name,selected in (("joint-pencil",args.joint_pencil),("joint-color",args.joint_color),
+       ("joint-scalar",args.joint_scalar),("joint-mixed",args.joint_mixed)) if selected]
+if len(modes)>1 or (modes and not args.checkpoint):
+    parser.error("select one completion mode on an adaptive checkpoint")
+if args.checkpoint_models<0 or (args.checkpoint_models and not args.checkpoint):
+    parser.error("a model quota requires an adaptive checkpoint and a nonnegative value")
 state_file = Path("frontier.json")
 state = json.loads(state_file.read_text())
 if state.get("witness") or not state["pending"]:
@@ -42,6 +49,10 @@ if args.checkpoint:
         from staged_checkpoint import materialize
         for archive in prior["artifacts"]: materialize(archive)
         restart["artifacts"]=prior["artifacts"]
+    if prior.get("first_cubic") or args.first_cubic: restart["first_cubic"]=True
+    if prior.get("quotient_row") and args.quotient_row not in (None,prior["quotient_row"]):
+        parser.error("replacement quotient seed must preserve previous assertions")
+    if args.quotient_row or prior.get("quotient_row"): restart["quotient_row"]=args.quotient_row or prior["quotient_row"]
     if prior.get("tripartite") or args.tripartite:
         restart["tripartite"]=True
     if prior.get("two_seed"):
@@ -59,10 +70,8 @@ if args.checkpoint:
     earlier=prior.get("replay_logs", [])
     restart["replay_logs"] = earlier + [prior["log"]]
     restart["replay_modes"] = prior.get("replay_modes",[prior["learn_image"]]*len(earlier)) + [prior["learn_image"]]
-    if args.joint_scalar:
-        restart["learn_image"]="joint-scalar"
-    if args.joint_mixed:
-        restart["learn_image"]="joint-mixed"
+    if modes: restart["learn_image"]=modes[0]
+    if args.checkpoint_models: restart["checkpoint_models"]=args.checkpoint_models
 rho, prefix = leaf["rho"], leaf["prefix"]
 seconds = max(args.seconds,leaf.get("seconds",0))
 owners = leaf.get("owners", [])
@@ -76,6 +85,9 @@ while log.exists():
 if restart:
     command += ["--refinement-seed",restart["seed_in"],"--refinement-batch",str(restart["refinement_batch"]),
                 "--learn-image",restart["learn_image"],"--cubic-seed",restart["cubic_seed"]]
+    if restart.get("first_cubic"): command.append("--first-cubic")
+    if restart.get("quotient_row"): command+=["--quotient-row",restart["quotient_row"]]
+    if args.checkpoint_models: command+=["--checkpoint-models",str(args.checkpoint_models)]
     if restart.get("tripartite"): command.append("--tripartite")
     if restart.get("two_seed"):
         command += ["--two-seed",restart["two_seed"]]

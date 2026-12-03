@@ -2067,3 +2067,8 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 ## Round 764 (2026-12-03)
 - |K| >= 2 attempt (r764_kgen.py): per-pair blocking with infeasibility cores (r764_core.py, greedy relaxation under Groebner over Q); cores have 6-7 of 24 literals, but core computation (40-70 s) still stalls the |K| = 2 systems. Next: turn cores into explicit local rules.
 - LITERATURE: pequalnp recheck (no overlap).
+
+
+### R034: completed 55-job long batch and first-row quotient tests
+
+All 54 unrestricted leaves and the overlapping rank-nine parent returned UNKNOWN in 29 aggregate solver-budget hours. All 6960 candidates already fail the first row. Four quotient-coordinate tests rejected 2784 of 3384 held-out assignments. The eight-model paired pilot took 58.19 seconds with the tests and 12.74 seconds without them. No leaf closed. [English proof, controls and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/FIRST_ROW_QUOTIENT.md).
