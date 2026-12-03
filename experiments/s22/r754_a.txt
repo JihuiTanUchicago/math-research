@@ -1,0 +1,12 @@
+d 3 supports 841
+60972 ('F equals pair-local feasibility', True, 'F subset L', True)
+1152 ('F size', 1)
+21060 ('F size', 2)
+38760 ('F size', 3)
+21012 ('shares', ('c',), 'F size', 3, 'L size', 3)
+17748 ('shares', ('b',), 'F size', 3, 'L size', 3)
+13248 ('shares', ('b', 'c'), 'F size', 2, 'L size', 2)
+3948 ('shares', ('c', 'c'), 'F size', 2, 'L size', 2)
+3864 ('shares', ('b', 'b'), 'F size', 2, 'L size', 2)
+576 ('shares', ('b', 'b', 'c'), 'F size', 1, 'L size', 1)
+576 ('shares', ('b', 'c', 'c'), 'F size', 1, 'L size', 1)

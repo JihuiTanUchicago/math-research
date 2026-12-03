@@ -472,6 +472,15 @@ Round 752: checked against all reduced solutions (capped enumeration, d = 3 to 6
 
 Round 753: R168 proves V4 for a single owner pair (two rank-2 groups, chain ending at a typed owner) via the killer analysis. Open: longer chains, several pairs interacting through shared owners, owner cycles.
 
+Round 754: R169 settles an isolated mutual owner pair (decoupling + tightness excludes the crossed four-share). Open: several rank-2 groups combining chains and cycles; longer owner cycles; the all-rank-2 case.
+
+## C718: all-rank-2 solutions (round 754)
+
+A tight connected support with a reduced C712 solution in which every group has rank 2 has a perfect induced matching.
+By the corollary of R170 the owner permutation is then a single d-cycle: groups p_1..p_d with S_{p_t} = {i_t, i_{t+1}}.
+d = 2 is R169. By R170, C718 implies Lemma F for all solutions whose rank-2 groups lie on owner cycles. Data: all 6132
+(d = 3), 457 (d = 4), 10 (d = 5) sampled all-rank-2 models have a PIM (r754_cyc.py).
+
 ## C716: bounded-radius absorption for Lemma K (round 742)
 
 Conjecture: in the codimension-one hard case of Lemma K (d = r + 1, group matrices independent, R151), starting from any optimal restriction, a restriction with a zero A-column exists that differs only on the values of the groups within distance 2 of supp kappa in the group adjacency graph (groups adjacent when their cells share a value). Data (experiments/s22/r742_radius.py, r742_a.txt; r <= 4, F2): minimal radius 0 in 5823, 1 in 197, 2 in 1 of 6021 cases; the radius-2 case (support {(0,3,4),(1,4,2),(3,4,0),(2,3,2),(1,1,5),(4,0,3),(0,2,5),(4,2,1)}, r = 4) satisfies Lemma K by direct SAT. r <= 5 partial run (r742_radius5.py, r742_b.txt, cut by the time budget before the final line): 1062 cases radius 0 and 38 radius 1 at the last progress line. A bounded-radius statement would make Lemma K a local exchange problem like C713.

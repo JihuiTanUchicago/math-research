@@ -2121,3 +2121,66 @@ or one 4-cycle). Cycles of length 3, 4, 5 also occur. So C717 (b''), owner cycle
 F; chains of length >= 3 (up to 4 seen) are next. In a solution where all groups are rank 2 there are no typed groups at
 all, and the PIM must come from the rank-2 groups alone: a natural next target (a rank-2 analogue of R158).
 Census (round 753 workers, interrupted by an environment restart and resumed): 611 of 696 chunks, 1130435 supports without PIM, 60 admit a zero pattern, none tight.
+
+## Round 754: an isolated mutual owner pair is decoupled from the rest (R169)
+
+Setting: exactly two rank-2 groups p, p' with S_p = S_p' = {i, j} (SDR i for p, j for p'); all their vectors lie on
+the plane {i, j}. Cells x1, x2 of p and y1, y2 of p'.
+
+Data first (experiments/s22/r754_mut.py, all reduced solutions; d = 3 cap 100000 on 841 supports, r754_a.txt; d = 4
+cap 3000 on 1065 supports, r754_b.txt). Let F be the set of choices (z_p, z_p') for which the plain selection rule
+gives a PIM, and L the pair-local feasibility: the two picks have distinct b- and c-values, and neither unpicked cell
+of the pair has both values among the picks' values. Then F = L in all 60972 (d = 3) and 53103 (d = 4) models, and
+F is nonempty in all (sizes 1 to 4).
+
+Theorem R169. In a reduced C712 solution on a tight support with exactly two rank-2 groups, which are mutual owners,
+the support has a perfect induced matching. More precisely the feasible choices of the pair are exactly L, and L is
+nonempty.
+Proof sketch. (Decoupling.) A typed forcing toward a value of p or p' would carry its index into a vector on {i, j},
+so the forcing group would have SDR index i or j, i.e. be p or p': there is none. A cross contact of a typed group with
+the pair also needs index i or j: none. R166 segments between p and p' have interior within {q_p, q_p'} = {p', p}, so
+they have length 0 (shared values). Hence in each component of H_c' or H_b' the typed edges can be oriented away from
+the values chosen by the pair (no forced edge points toward the pair), which leaves every unpicked pair value
+uncovered unless it is taken by the other pair group: a path through one pair edge leaves the unpicked end uncovered;
+a path through both pair edges (adjacent at a shared value v) leaves either v or the unpicked end of the group that
+took v uncovered; a 2-cycle of H_c' formed by the pair (both b-values shared) is covered by the two picks, which is
+compatible with L. Typed-only components are solved by R158. So F = L.
+(L nonempty.) Enumerating the possible sharings among the four cells (a partial matching between {x1, x2} and
+{y1, y2} on b-values and another on c-values, no pair of cells sharing both), L is empty exactly when both matchings
+are perfect and crossed: x1 = (b1, c1), x2 = (b2, c2), y1 = (b1, c2), y2 = (b2, c1). These four cells form the support
+{(0,0,0), (0,1,1), (1,0,1), (1,1,0)}, which is not tight (alpha + beta + gamma = 0 on it forces gamma_0 = gamma_1), and
+a subset of a tight support is tight. So on tight supports L is nonempty. QED (PENDING AUDIT; sketch).
+Remark: this is the place where tightness enters Lemma F; the parity support above is the local reason why C707 needs
+tightness.
+Data on the sharing types (r754_a.txt, r754_b.txt): one shared value gives |F| = 3, two shared values |F| = 2, three
+shared values |F| = 1, the crossed four-share never occurs.
+
+### Round 754 (cont.): owner cycles decouple; reduction of cycles to the all-rank-2 case (R170)
+
+Theorem R170. Consider a reduced C712 solution in which every rank-2 group lies on an owner cycle, and let Z_P be the
+sub-support formed by the cells of the rank-2 groups. Then the choices of the rank-2 groups that extend to a perfect
+induced matching of Z (with typed groups as in R158) are exactly the perfect induced matchings of Z_P. Moreover the
+restriction of the solution to the groups P and the coordinates I_P = {i_p : p in P} is a reduced C712 solution of Z_P
+in which every group has rank 2. Hence: if every all-rank-2 reduced solution on a tight support has a perfect induced
+matching (C718), then so does every reduced solution all of whose rank-2 groups lie on owner cycles.
+Proof sketch. Owner cycles are closed under the owner map, so every plane Pi_p (p in P) lies in I_P. (1) Decoupling:
+a typed forcing toward a rank-2 value, or a typed cross contact, would need an index in I_P, i.e. a group of P; an R166
+segment between rank-2 groups has interior among their owners, which are in P, so it has length 0. Hence in H_c' and
+H_b' the rank-2 edges form runs of consecutive edges, typed edges never lie between two rank-2 edges, a cycle containing
+a rank-2 edge consists of rank-2 edges only, and the typed edges at the ends of a run can be oriented away from the
+run (no forced edge points toward it). So a rank-2 value is taken iff a rank-2 pick takes it, and the conditions on
+the rank-2 picks are exactly: distinct values and no unpicked rank-2 cell with both values taken, i.e. a PIM of Z_P.
+Typed cells are handled as in R158: an unpicked typed cell whose partners include a rank-2 pick would need its group's
+index in I_P. (2) Restriction: the four rules for p in P involve only coordinates in S_p and entries indexed by I_P, and
+the SDR restricted to P is a bijection onto I_P; tightness passes to subsets. QED (PENDING AUDIT; sketch).
+
+Corollary (structure of the all-rank-2 case). Vectors of groups in different owner cycles live on disjoint index sets,
+so they share no values (a shared vector would be zero). Hence on a connected support an all-rank-2 solution has a
+single owner cycle: the groups are p_1, ..., p_d with S_{p_t} = {i_t, i_{t+1}} (indices mod d). d = 2 is R169 (the pair
+is the whole support). C718 is therefore the statement: a tight connected support with a reduced solution whose owner
+permutation is one d-cycle has a perfect induced matching.
+
+Data (experiments/s22/r754_cyc.py; models where every rank-2 group lies on an owner cycle): F equals the set of PIMs of
+Z_P and is nonempty in all 66948 (d = 3, of which 6132 all rank 2; r754_c.txt), 54162 (d = 4, 457 all rank 2;
+r754_d.txt), 16973 (d = 5, 10 all rank 2; r754_e.txt) and 6618 (d = 6; r754_f.txt) models.
+Census (round 754 workers): 650 of 696 chunks, 1222504 supports without PIM, 60 admit a zero pattern, none tight.

@@ -1,0 +1,3 @@
+d 3 supports 867
+60816 ('all rank-2', False, 'F == PIMs of Z_P', True, 'nonempty', True)
+6132 ('all rank-2', True, 'F == PIMs of Z_P', True, 'nonempty', True)

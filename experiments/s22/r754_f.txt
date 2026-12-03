@@ -1,0 +1,2 @@
+d 6 supports 1909
+6618 ('all rank-2', False, 'F == PIMs of Z_P', True, 'nonempty', True)

@@ -577,6 +577,8 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R166 <- R154 (coordinate planes), pattern rules (carrier, pairing); segment lemma for walks between rank-2 groups; reduces Lemma F to a local 2-SAT over rank-2 choices.
 - R167 <- R164, R165, R166, R158; Lemma F when no rank-2 group owns another (C717 (a) in that case).
 - R168 <- R164, R165, R166, Lemma S2 (round 751); V4 for a single owner pair (chain of length 2 ending at a typed owner).
+- R169 <- R158, R164, R166, tightness (the crossed parity support is not tight); isolated mutual owner pair.
+- R170 <- R158, R166, R169; owner cycles decouple; reduces cycles to C718 (all-rank-2, single owner cycle).
 - R148 <- R146 (PIM), round 680 structure (J_p unicyclic), Q(W) = 1; partial C676.
 - R147 <- R146; explains why R136 needs unbounded deficiency d - target.
 - R146 <- (self-contained); answers C682 negatively for hardness: the full-factor route (C676) gives only polynomial cases.

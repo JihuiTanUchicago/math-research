@@ -2016,3 +2016,8 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 - R168 (PENDING AUDIT): V4 for one owner pair p -> p' -> typed q'. Killer analysis: the degenerate cell of p can lose both values only to one cell of p' (one value directly on <e_j>, the other through q'); then p' takes its other cell (vectors {j, k} and <e_k>, the F091 shape). All-model checks: 537163 pair models at d = 3..6, no failure; 681 killer cases of the predicted shape.
 - Owner-forest shapes (r753_shape.py): owner cycles in 81031 of 197440 (d = 4) and 29141 of 86207 (d = 5) owner-relation solutions; cycles are the main remaining case of C717.
 - d = 6 census: 611 of 696 chunks, 1130435 supports without PIM; 60 admit a zero pattern, all non-tight.
+
+## Round 754 (2026-12-03)
+- R169 (PENDING AUDIT): isolated mutual owner pair: the pair is decoupled from the typed groups, its feasible choices are exactly the pair-local ones, and these are nonempty on tight supports (the only empty case is the crossed four-share, a non-tight parity support). All-model check: F equals the pair-local set in 60972 (d = 3) and 53103 (d = 4) models.
+- R170 (PENDING AUDIT): owner cycles decouple from typed groups; the cycle case reduces to C718 (new: all-rank-2 solutions, which on connected supports have a single owner d-cycle). Data: 144701 models d = 3..6, feasible choices = PIMs of Z_P in all.
+- d = 6 census: 650 of 696 chunks, 1222504 supports without PIM; 60 admit a zero pattern, all non-tight.
