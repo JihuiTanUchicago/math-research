@@ -1,0 +1,1 @@
+d 5 STATS {('radius 0', True, 'plain deletion', False): 703, ('radius 0', True, 'plain deletion', True): 25036}

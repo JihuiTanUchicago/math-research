@@ -1,0 +1,1 @@
+d 6 STATS {'no solution with exactly one rank-2 group': 503, ('radius 0', True, 'plain deletion', False): 272, ('radius 0', True, 'plain deletion', True): 9810}

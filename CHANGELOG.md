@@ -1897,3 +1897,6 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 
 ## Round 730 (2026-12-03)
 - F083: zero-pattern relaxation of general (non-full) restrictions never certifies Q <= nu_ind (0 of about 760,000 random tight supports; W itself is pattern-feasible at r = 2); the pattern method is specific to the full case.
+
+## Round 731 (2026-12-03)
+- C714 (new): one rank-2 group can always be made rank one with all other cases fixed (35,821 solutions, d = 5, 6); plain deletion fails in about 2.7%, re-solving p's own vector statuses fixes most of those.
