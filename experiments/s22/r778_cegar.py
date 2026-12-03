@@ -1,4 +1,4 @@
-from r776_rule import rule as rule775
+from r778_rule import rule as rule778
 import pickle as _pk, sys as _sys
 DUMPN = [0]; INDEP = [True]; TAG = '_'.join(_sys.argv[1:3])
 import time as _tm
@@ -19,6 +19,7 @@ PSTAT = {'pair checks': 0, 'pair cores': 0}
 class TOc(Exception): pass
 def _hc(a, b): raise TOc()
 def circuit_exact(H, q, circ, pat, sdr, r, tl=120, others=None):
+    if others is not None: tl = 300
     syms = {}; nz = []
     def co(kind, v, i):
         if not pat[(kind, v, i)]: return 0
@@ -115,7 +116,7 @@ def sys_sat(H, q, K):
         with Minisat22(bootstrap_with=cl) as S: return 'sat' if S.solve() else 'unsat'
     ccells = qc + [x for x in H if x[0] in circ]
     with Minisat22(bootstrap_with=cl) as S:
-        for it in range(300):
+        for it in range(3000):
             if not S.solve(): return 'unsat'
             m = set(l_ for l_ in S.get_model() if l_ > 0)
             pat = {}
@@ -128,11 +129,12 @@ def sys_sat(H, q, K):
                 for i in range(r):
                     patR[('b', x[1], i)] = int(ZB[x[1]][i] in m); patR[('c', x[2], i)] = int(ZC[x[2]][i] in m)
             othR = {g: next(i for i in range(r) if PI[g][i] in m) for g in R if g not in circ}
-            if rule775(H, q, circ, patR, sdr, othR, r):
-                PSTAT['rule775'] = PSTAT.get('rule775', 0) + 1
-                print('RULE fired', tuple(circ), flush=True)
-                lits = [ZB[v][i] if k == 'b' else ZC[v][i] for (k, v, i), bit in patR.items() if bit] + \
-                       [-(ZB[v][i] if k == 'b' else ZC[v][i]) for (k, v, i), bit in patR.items() if not bit]
+            _fired, _core = rule778(H, q, circ, patR, sdr, othR, r)
+            if _fired:
+                PSTAT['rule'] = PSTAT.get('rule', 0) + 1
+                print('RULE fired', tuple(circ), 'core', len(_core), 'of', len(patR), flush=True)
+                lits = [ZB[v][i] if k == 'b' else ZC[v][i] for (k, v, i), bit in _core.items() if bit] + \
+                       [-(ZB[v][i] if k == 'b' else ZC[v][i]) for (k, v, i), bit in _core.items() if not bit]
                 lits += [PI[g][sdr[g]] for g in circ] + [PI[g][i] for g, i in othR.items()]
                 S.add_clause([-l_ for l_ in set(lits)]); continue
             blocked = False
@@ -193,7 +195,7 @@ def sys_sat(H, q, K):
                 print('FULL', v, v2, flush=True)
                 if v2 != 'infeasible':
                     if v2 != 'feasible':
-                        DUMPN[0] += 1; fn = 'r777_dump_%s_%d.pkl' % (TAG, DUMPN[0])
+                        DUMPN[0] += 1; fn = 'r778_dump_%s_%d.pkl' % (TAG, DUMPN[0])
                         _pk.dump((H, q, circ, patall, sdr, r, others), open(fn, 'wb')); print('DUMP', fn, flush=True)
                     return 'sat' if v2 == 'feasible' else 'timeout'
                 lits = []

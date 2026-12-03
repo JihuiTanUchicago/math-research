@@ -155,3 +155,14 @@ with every prescribed zero pattern, D_1 = D_2 = diag(6, 6, 5), M_3 = diag(1, 1, 
 (det of the r x r matrix of diagonals nonzero, added to the Rabinowitsch product; r778_cegar.py, r777_indep.py) the
 full system is infeasible (306.0 s), matching R177. A "feasible" full verdict without independence would have been a
 false counterexample; no such verdict was ever reported (all were timeouts or infeasible).
+
+Round 778. (1) R176 with certificates (experiments/s22/r778_rule.py): when the rule fires it returns a core, the
+literals its derivation read (hit witnesses b[i] = 1 and one nonzero in J, non-hit witnesses, zeros outside J for the
+merged pair, the final witness). Every pattern agreeing with the core runs the same derivation, so blocking the core
+plus the SDR literals is sound. On dump 0 the core has 10 of 24 literals and 3000 random completions all fire.
+(2) CEGAR r778_cegar.py (cores, independence determinant from F098, full limit 300 s, cap 3000), seeds 161, 171, about
+26 minutes: seed 161, the |K| = 1 system took 174.5 s (36 rule firings, round 777: 185.5 s, 49), then its |K| = (1, 2)
+system was still running at the end (45 rule firings in total); seed 171, the |K| = (1, 2) system used 3 circuit checks
+(two 120 s timeouts, one infeasible in 11.3 s) and 2 full checks: the round 777 pattern is now INFEASIBLE in 291.9 s
+with the independence constraint, a second pattern of the same support timed out at 300 s (dumped as
+r778_dump_4_171_1.pkl; exact independence check started with a 1500 s limit). The system took 929.6 s.

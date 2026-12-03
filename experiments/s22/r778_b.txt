@@ -1,0 +1,15 @@
+SYS 0 () unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (1,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (2,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (3,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+RULE fired (1, 2) core 10 of 24
+CIRC timeout 120.0
+FULLT infeasible 291.9
+FULL timeout infeasible
+CIRC timeout 120.0
+FULLT timeout 300.0
+FULL timeout timeout
+DUMP r777_dump_4_171_1.pkl
+SYS 0 (1, 2) timeout 929.6 {'pair checks': 7, 'pair cores': 3, 'rule': 1, 'virtual checks': 2, 'full checks': 2} vcache 4
+RULE fired (1, 3) core 9 of 24
+CIRC infeasible 11.3
