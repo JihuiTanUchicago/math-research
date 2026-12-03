@@ -478,6 +478,8 @@ Round 755: the all-cycle case is proved (R169, R170, R171). Open: rank-2 groups 
 
 Round 756: R172 gives a proof sketch of all remaining cases via rule RC5 (PENDING AUDIT; gaps to write out: several children of one group, 2-cycles with attached chains, vanishing cells). If R172 holds, Lemma F (C676) is proved over every field and route B reduces to Lemma K (C698/C716).
 
+Round 757: full proof written in proofs/LEMMA_F_PROOF_CLAUDE.md with gaps G1 (2-cycles with attached children), G2 (vanishing typed cells, bookkeeping), G3 (typed-owner group with several children and cross contact). RC5 checked on all classes: 4221758 (d = 5) and 3092170 (d = 6) models, no failure.
+
 ## C718: all-rank-2 solutions (round 754)
 
 A tight connected support with a reduced C712 solution in which every group has rank 2 has a perfect induced matching.

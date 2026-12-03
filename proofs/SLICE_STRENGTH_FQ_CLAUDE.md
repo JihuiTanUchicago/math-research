@@ -2286,3 +2286,13 @@ r723_out/) are DONE: 1711989 connected linear supports with two cells per group,
 matching; the four-rule zero-pattern system is satisfiable on 60 of these, and none of the 60 is tight. With R149
 (minimal counterexamples are connected with two cells per group) and the argument of R160, Lemma F holds for d = 6 over
 every field (R173). This is a computer-checked case independent of the sketch R172.
+
+## Round 757: assembled proof of Lemma F written (proofs/LEMMA_F_PROOF_CLAUDE.md)
+
+The proof of R172 is written as a sequence of lemmas (single-group structure lemma, sharing lemma, propagation, segment
+and shielding lemmas, one-group lemma, killer lemma for several children, cycles, assembly) with three explicit gaps:
+G1 (2-cycles with attached children: the pair-local choice must also protect the children; data: a protecting choice
+exists in all 17670 critical cases at d = 4, r757_g1.py), G2 (vanishing typed cells on mixed paths, bookkeeping), G3
+(typed-owner group with killed and non-killed children combined with cross contact). Checks: RC5 meets the feasible set
+in all 4221758 (d = 5) and 3092170 (d = 6) reduced solutions with rank-2 groups (capped enumeration over 15484 and 14367
+supports); the structure lemma holds for all 6370996 and 5295903 rank-2 groups.

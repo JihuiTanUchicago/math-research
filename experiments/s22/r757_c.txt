@@ -1,0 +1,8 @@
+d 4 supports 2614
+38430 ('child j-cell touching both pair groups', False, 'pair-local choices', 2, 'protecting', 2)
+2335 ('child j-cell touching both pair groups', False, 'pair-local choices', 3, 'protecting', 3)
+12096 ('child j-cell touching both pair groups', True, 'pair-local choices', 2, 'protecting', 1)
+864 ('child j-cell touching both pair groups', True, 'pair-local choices', 3, 'protecting', 1)
+4525 ('child j-cell touching both pair groups', True, 'pair-local choices', 3, 'protecting', 2)
+40 ('child j-cell touching both pair groups', True, 'pair-local choices', 4, 'protecting', 2)
+145 ('child j-cell touching both pair groups', True, 'pair-local choices', 4, 'protecting', 3)
