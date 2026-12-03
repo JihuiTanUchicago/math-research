@@ -58,3 +58,12 @@ Groebner check of the circuit subsystem with single Rabinowitsch variable, block
 SDR) did not finish a single d = 4 support in 9 minutes on either core: the circuit patterns are too many for
 exact-pattern blocking. Needed: blocking by small cores (per circuit group p: the pair (p, q) with target diagonal,
 cores as in r765_core.py) or explicit rules.
+
+Round 771 (experiments/s22/r771_cegar.py, r771_pair.py; r771_a.txt, r771_b.txt): per-pair exact checks with greedy
+cores. For each circuit group p the pair subsystem (cells of p and q, M_p + N M_q off-diagonal zero, (i_p, i_p) entry
+nonzero) is checked by Groebner (single Rabinowitsch variable) and an infeasible pattern is generalized to a core clause.
+Result on the first d = 4 supports: |K| = 1 systems become unsatisfiable (one needed 36 cores, 431 s), so the pair
+checks capture the |K| = 1 obstruction; |K| = 2 systems pass all pair checks and the joint circuit check (q, p_1, p_2;
+20 s limit) times out (five such systems in 15 minutes). Next: before the joint check, add the eliminated "virtual pair"
+(N_2 M_{p_1} - N_1 M_{p_2} = N_2 D_1 - N_1 D_2, a 4-cell family with diagonal target, q eliminated) as a further
+pair-type exact check with cores; it is necessary and much smaller than the joint system.
