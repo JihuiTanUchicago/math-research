@@ -1,4 +1,4 @@
-name: R034 frozen 54-leaf batch
+name: R034 staged row-completion long runs
 on:
   push:
     paths: ['.github/workflows/r034-frozen-batch.yml']
@@ -20,20 +20,10 @@ jobs:
         env:
           INDEX: ${{ matrix.index }}
         run: |
-          mkdir -p long-logs
-          python3 - <<'PY' | tee long-logs/dispatch.log
-          import json, os
-          from pathlib import Path
-          from long_measure import run
-          i = int(os.environ["INDEX"])
-          pending = json.loads(Path("frontier.json").read_text())["pending"]
-          assert len(pending) == 54
-          leaf = {"rho":9,"prefix":"3"*14} if i < 0 else pending[i]
-          budget = 3600 if i < 0 or leaf == {"rho":10,"prefix":"00"} else 1800
-          run(("parent9" if i < 0 else f"leaf{i}", leaf, budget))
-          PY
+          set -eo pipefail
+          python3 -u continue_row_job.py "$INDEX"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r034-${{ matrix.index }}
-          path: experiments/exterior-lb/r034_generalization/decision_p7/long-logs/
+          name: r034-row-${{ matrix.index }}
+          path: experiments/exterior-lb/r034_generalization/decision_p7/row-long/
