@@ -407,6 +407,7 @@ C698 update (round 761): image-level deletion (post-composing the current restri
 C698 update (round 763): CEGAR certifies the |K| = 1 codimension-one case on all 6912 sampled tight d = 4 supports with nu_ind = 2 (72 blocked local patterns, infeasible over Q, GF(2), GF(3), GF(5), GF(7)); |K| >= 2 open.
 C698 update (round 766): R174 (Sylvester rule) makes the |K| = 1 codimension-one case pattern-unsatisfiable on all sampled d = 4 (4216) and d = 5 (522) supports with nu_ind = d - 2, over every field. Open: |K| >= 2 (needs the sharing of q's matrix across pairs).
 C698 update (round 767): ERROR found (F096): the normal form A = [I | N] used in rounds 759-766 is not WLOG; the correct targets are M_p + N_p M_q = D_p with D_p independent diagonal matrices (Lemma F structure plus one extra group). The |K| = 1 certifications of rounds 763 and 766 are withdrawn; the reformulation 'Q = d - 1 implies nu_ind >= d - 1' stands.
+C698 update (round 769): F097: with circuit {p, q} (|K| = 1) the deletable group can lie outside the circuit (128 of about 37000 merged-full pairs at d = 4 over F2); the merged-group reformulation of round 768 is false as stated.
 
 ## C658: parameterised complexity of subrank (round 658)
 

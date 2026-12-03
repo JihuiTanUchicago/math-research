@@ -429,3 +429,15 @@ which R174 forbids for s E_ll targets; with the correct targets D_l (diagonal, p
 Correct setting for the next rounds: M_p (p in R, p not in the circuit) diagonal with the R154 cases (rank 1 typed or
 rank 2 on two indices), M_p + N_p M_q diagonal for p in the circuit, all D_p independent; this is Lemma F's structure
 with one extra group q mixed into the circuit groups.
+
+## F097: "Lemma F with merged groups and relaxed inducedness" is false (round 769)
+
+Test (experiments/s22/r769_merge.py, r769_merge2.py): random tight connected two-cell-group supports Z with d = 4; for
+every pair {p, q} merge the a-values; if the merged support Z' has a full restriction over F2 (so Q(Z) >= d - 1), ask
+whether Z - G_p or Z - G_q has a PIM (an induced matching of Z of size d - 1 missing p or q). Results: 27440 yes, 76 no
+(r769_a.txt); further runs 18609 / 68 and 18548 / 60 (r769_c.txt, r769_d.txt). In all 128 failures of the latter runs
+both remaining groups are deletable (Z - G_g has a PIM) and both share a value with p or q; nu_ind(Z) = 3 in every checked
+failure (so no counterexample to C642). One failure was also found at d = 5 (r769_b.txt, run cut by the time limit).
+Example (d = 4, pair (0, 2)): {(0,1,2), (0,3,0), (1,0,2), (1,2,0), (2,0,3), (2,4,1), (3,1,1), (3,2,3)}.
+So in the |K| = 1 case the deletable group need not lie in the circuit {p, q}; Lemma K's deletion is not local to the
+circuit, in line with the radius-1 absorptions of C716.

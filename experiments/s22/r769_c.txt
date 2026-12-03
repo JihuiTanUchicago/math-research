@@ -1,0 +1,3 @@
+PROGRESS 2000 {('merged full', 'relaxed PIM', True): 11830, 'merged not full over F2': 128, ('merged full', 'relaxed PIM', False): 42, ('no relaxed PIM', 'deletable outside pair', 2, 'adjacent to pair', 2): 42} 105
+d 4 supports 3149
+{('merged full', 'relaxed PIM', True): 18609, 'merged not full over F2': 217, ('merged full', 'relaxed PIM', False): 68, ('no relaxed PIM', 'deletable outside pair', 2, 'adjacent to pair', 2): 68}

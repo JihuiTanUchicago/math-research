@@ -2093,3 +2093,6 @@ All 54 unrestricted leaves and the overlapping rank-nine parent returned UNKNOWN
 
 Seven factors of pure rank 13 multiply to the full first row and second-row indices 4,5,6 at slope 3. The unrestricted rank-14 prefix 02 continuation timed out; 54 leaves remain pending. [Proof, certificate and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ROW_DELETION_LIFT.md).
 - F2 data on merged groups (|K| = 1): target support size 1, 2 or 3; usually one carrier cell per index (r768_merge.py).
+
+## Round 769 (2026-12-03)
+- F097: "Lemma F with merged groups and relaxed inducedness" is false: over F2 at d = 4, merging p, q gives a full support while neither Z - G_p nor Z - G_q has a PIM in 76 of 27516 and 128 of 37285 cases; the deletable groups are then outside the pair (adjacent to it); nu_ind stays d - 1 (no counterexample to C642).
