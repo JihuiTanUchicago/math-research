@@ -261,3 +261,15 @@ Seed 181: the |K| = 1 system (q = 0, K = (3,)) now closes in 0.6 s (round 783: 4
 Groebner call so far; pair_core calls are the remaining cost.
 pequalnp recheck (round 783): 'L-lib-9667 (#159727)', Outside L_meta 56574, V_meta 31854, L_lib 5202, R_meta 3949,
 L_pcx 539, L_gct 117, L_clb 112; tensor/matching/induced-named files unchanged; no overlap.
+
+Round 784. (1) R181 with cores (experiments/s22/r785_subst.py): the core is the term-structure literals of every
+equation used to solve a variable plus those of the final contradiction (any agreeing pattern has the identical
+equations, so the same derivation applies). Cores on the five infeasible dumps: 23, 18, 20, 24, 21 of 24 literals; 100
+random completions each, all fire. (2) r785_cegar.py drops all pair_core and circuit Groebner calls (pair and virtual
+checks are R179 + R181 only; the full pattern goes to R176, R179, R181, then the full exact check with independence,
+300 s). Result in about 14 minutes: seed 191, q = 0: |K| = (1, 2) UNSAT in 22.6 s (round 782: timeout at 498.0 s),
+(2, 3) UNSAT in 22.2 s, (1, 3) timeout 587.2 s (one full check infeasible in 283.0 s, one timeout, dumped as
+r785_dump_4_191_1.pkl); seed 181: q = 0 |K| = (1, 2) 70.5 s, (1, 3) 7.1 s, (2, 3) 3.6 s, all UNSAT, (1, 2, 3) timeout
+367.8 s (dump r785_dump_4_181_1.pkl), then q = 1 systems under way (q = 1, (2, 3) UNSAT in 0.5 s). R181 stalls on both
+new dumps (stuck after 10 and 9 substitutions): they need non-monomial pivots, independence, or are relaxed-feasible;
+an exact independence check of the seed 191 dump has been started. No whole support finished yet.

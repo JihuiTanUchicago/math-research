@@ -139,3 +139,26 @@ PAIR 2 None 10.0
 SUBST fired (1, 2) ('zero entry', [])
 PAIR 1 None 10.0
 PAIR 2 False 15.6
+PAIR 1 None 10.0
+PAIR 2 True 8.4
+SUBST fired (1, 2) ('monomial', [])
+PAIR 1 None 10.0
+PAIR 2 True 1.4
+PAIR 2 True 3.4
+SUBST fired (1, 2) ('zero entry', [])
+PAIR 2 None 10.0
+SUBST fired (1, 2) ('monomial', [])
+RULE fired (1, 2) core 6 of 24
+RULE fired (1, 2) core 15 of 24
+RULE fired (1, 2) core 14 of 24
+RULE fired (1, 2) core 15 of 24
+RULE fired (1, 2) core 14 of 24
+RULE fired (1, 2) core 10 of 24
+PAIR 1 None 10.0
+PAIR 1 None 10.0
+RULE fired (1, 2) core 9 of 24
+PAIR 1 None 10.0
+PAIR 1 None 10.0
+PAIR 1 None 10.0
+PAIR 1 None 10.0
+PAIR 2 True 1.3
