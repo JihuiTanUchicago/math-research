@@ -1,0 +1,7 @@
+d 7 supports 8346
+415833 ('F nonempty', True)
+160022 ('RC5', 'classes', 'rank-2 count', 1, 'F meets rule set', True)
+134372 ('RC5', 'classes', 'rank-2 count', 2, 'F meets rule set', True)
+81291 ('RC5', 'classes', 'rank-2 count', 3, 'F meets rule set', True)
+40148 ('RC5', 'classes', 'rank-2 count', 4, 'F meets rule set', True)
+846570 ('structure lemma S2/S3', True)

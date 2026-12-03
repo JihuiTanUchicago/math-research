@@ -159,3 +159,25 @@ children): d = 5: 8098 occurrences (7955 with two children, 143 with three), d =
 so the killer branch with several children is supported by the argument only.
 
 Remaining gap: G2 (vanishing typed cells on paths carrying rank-2 edges; bookkeeping as in R165).
+
+## Round 758 (cont.): closing G2 (vanishing typed cells)
+
+(a) If a cell w has b_w = 0, every cell with the same b-value has a zero b-vector, hence vanishes. Picked cells are
+non-vanishing (typed picks by the rule of R158, rank-2 cells always), so the b-value of w is never taken and w is never
+induced; and no rank-2 cell holds that value. Dually for c_w = 0. So vanishing cells impose no inducedness condition.
+(b) A typed group with a vanishing or bad cell is forced to its other cell, and by (D) the forced cell carries the
+group's index in the coordinate on which the group is not typed (type c: b[i_f] c[i_f] != 0 with c on e_{i_f}); this is
+the starting point of Lemma 3.1. Forced groups therefore end every segment of Lemma 3.2, and a forced group pointing
+toward a value of a rank-2 group p puts i_f into a vector on Pi_p, so f = q_p (Lemma 4.1) or is impossible (3.3).
+(c) In a path of H_c or H_b containing rank-2 edges, a sub-path with both ends forced inward and free typed interior
+contains no rank-2 edge (else each side would have a forcing toward a rank-2 value, handled by (b)), so R158's
+contradiction applies to it unchanged.
+With (a)-(c) the bookkeeping of R158 carries over verbatim to the paths containing rank-2 edges. G2 closed.
+
+Status: all gaps G1-G3 are closed; the proof of Lemma F (every field, via R149) is complete as written here, PENDING
+AUDIT. Supporting computations: R173 (d <= 6 exhaustive), RC5 checks on all reduced solutions sampled (4221758 at
+d = 5, 3092170 at d = 6), targeted checks of each lemma listed above.
+
+d = 7 check (r757_all.py, cap 60 per support, two independent runs r758_c.txt, r758_d.txt): 16653 supports, 827074
+reduced solutions with rank-2 groups; RC5 meets the feasible set in all of them; the structure lemma holds for all 1681419
+rank-2 groups.

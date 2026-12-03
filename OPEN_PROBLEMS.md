@@ -480,7 +480,7 @@ Round 756: R172 gives a proof sketch of all remaining cases via rule RC5 (PENDIN
 
 Round 757: full proof written in proofs/LEMMA_F_PROOF_CLAUDE.md with gaps G1 (2-cycles with attached children), G2 (vanishing typed cells, bookkeeping), G3 (typed-owner group with several children and cross contact). RC5 checked on all classes: 4221758 (d = 5) and 3092170 (d = 6) models, no failure.
 
-Round 758: G1 and G3 closed (proofs/LEMMA_F_PROOF_CLAUDE.md); only G2 (vanishing typed cells, bookkeeping) remains in the proof of Lemma F.
+Round 758: G1, G2, G3 closed (proofs/LEMMA_F_PROOF_CLAUDE.md); the proof of Lemma F (C676) is complete as written, PENDING AUDIT. Route B now depends only on Lemma K (C698/C716).
 
 ## C718: all-rank-2 solutions (round 754)
 
