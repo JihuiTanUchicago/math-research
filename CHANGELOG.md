@@ -2021,3 +2021,10 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 - R169 (PENDING AUDIT): isolated mutual owner pair: the pair is decoupled from the typed groups, its feasible choices are exactly the pair-local ones, and these are nonempty on tight supports (the only empty case is the crossed four-share, a non-tight parity support). All-model check: F equals the pair-local set in 60972 (d = 3) and 53103 (d = 4) models.
 - R170 (PENDING AUDIT): owner cycles decouple from typed groups; the cycle case reduces to C718 (new: all-rank-2 solutions, which on connected supports have a single owner d-cycle). Data: 144701 models d = 3..6, feasible choices = PIMs of Z_P in all.
 - d = 6 census: 650 of 696 chunks, 1222504 supports without PIM; 60 admit a zero pattern, all non-tight.
+
+## Round 755 (2026-12-03)
+- R171 (PENDING AUDIT): owner cycles of length >= 3: each group takes its non-i-cell; structure lemma (no mixed cells, at most one i-cell and one j-cell). With R169, R170: C718 proved and Lemma F holds whenever all rank-2 groups lie on owner cycles. Data: 13108 cycles d = 3..6, no failure; non-vacuity check passed.
+- Negative check: the combinatorial skeleton alone (values shared only between cyclically adjacent groups) is often tight without PIM (r755_cyc_comb.py); the pattern rules are essential.
+- LITERATURE: pequalnp recheck (no overlap).
+- Coverage of proved cases over all reduced solutions: uncovered 59152 of 1311672 (d = 4), 46565 of 744800 (d = 5); remaining: chains of length >= 3, chains into cycles, pairs plus further rank-2 groups.
+- d = 6 census: 679 of 696 chunks, 1294733 supports without PIM; 60 admit a zero pattern, all non-tight.

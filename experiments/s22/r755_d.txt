@@ -1,0 +1,4 @@
+d 6 supports 1981
+786 ('cycle length', 3, 'structure lemma', True, 'rule gives PIM of cycle', True)
+189 ('cycle length', 4, 'structure lemma', True, 'rule gives PIM of cycle', True)
+975 ('opposite pick (all i-cells) is PIM', True)

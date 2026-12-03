@@ -2184,3 +2184,56 @@ Data (experiments/s22/r754_cyc.py; models where every rank-2 group lies on an ow
 Z_P and is nonempty in all 66948 (d = 3, of which 6132 all rank 2; r754_c.txt), 54162 (d = 4, 457 all rank 2;
 r754_d.txt), 16973 (d = 5, 10 all rank 2; r754_e.txt) and 6618 (d = 6; r754_f.txt) models.
 Census (round 754 workers): 650 of 696 chunks, 1222504 supports without PIM, 60 admit a zero pattern, none tight.
+
+## Round 755: owner cycles of length >= 3 (R171); C718 proved; all-cycle case of Lemma F
+
+First a negative check: the combinatorial skeleton alone is not enough. Supports with two cells per group whose values
+are shared only between cyclically adjacent groups are often tight without a PIM (experiments/s22/r755_cyc_comb.py: 732
+of 1746 sampled supports at d = 3, 25609 of 36537 at d = 4, 69530 of 80298 at d = 5). The pattern rules must be used.
+
+Structure lemma (one rank-2 group p, S_p = {i, j}; rules on the diagonal M_p only). (S1) If b_x is supported in {i}
+then c_y is supported in {j} (y the other cell): the carrier at j is y, and the (j, i) pairing kills c_y[i]. Likewise
+with b and c, i and j exchanged in all four ways (Lemma S is one of them). (S2) No mixed cell: a cell with b on {j} and
+c on {i} (or b on {i} and c on {j}) is impossible: by (S1) the other cell y would have b_y in {j} and c_y in {i}, but
+the carrier at j needs c_y[j] != 0. (S3) Hence at most one cell has a vector supported exactly on {i} (call it the
+i-cell), at most one has a vector exactly on {j} (the j-cell), and they are different cells.
+
+Theorem R171. In a reduced C712 solution, let C = (p_1, ..., p_m), m >= 3, be an owner cycle of rank-2 groups
+(S_{p_t} = {i_t, i_{t+1}}, indices mod m). Then picking in every p_t its non-i-cell (the cell without a vector
+supported exactly on {i_t}; either cell if there is none) gives a perfect induced matching of the cells of C.
+Proof. Values shared by two groups of C have their vector in both planes; for m >= 3 the planes of p_s and p_t meet
+only if they are adjacent, in <e_{i_{t+1}}> for (p_t, p_{t+1}). So a value of p_t can be shared backward (with
+p_{t-1}) only through a vector exactly on {i_t}, i.e. by the i-cell of p_t, and forward (with p_{t+1}) only through a
+vector exactly on {i_{t+1}}, which for p_{t+1} is its i-cell. Distinctness: two picked cells sharing a value would be
+p_t's picked cell and p_{t+1}'s picked cell, but the latter is not the i-cell of p_{t+1}. Inducedness: an unpicked cell
+u of p_t is its i-cell; by (S2) its other vector is not exactly on {i_{t+1}}, so u shares values only backward, with
+cells of p_{t-1}; it cannot share both values with one cell, so at most one of its values is taken by a pick.  If
+p_t has no i-cell, its unpicked cell has no vector exactly on {i_t}, so it shares only forward, with the i-cell of
+p_{t+1}, which is unpicked. QED.
+Tightness is not used; it is needed only for 2-cycles (R169).
+
+Corollary (C718 and the all-cycle case). Combining R169 (2-cycles: the pair-local set is nonempty on tight supports),
+R171 (cycles of length >= 3) and R170 (owner cycles decouple; different cycles share no values, so PIMs of the cycles
+combine): every reduced C712 solution on a tight support whose rank-2 groups all lie on owner cycles gives a perfect
+induced matching. In particular C718 holds. Lemma F is now open only for solutions with a rank-2 group off the owner
+cycles that is not covered by R167/R168 (chains of length >= 3, several chains, chains hanging into cycles).
+
+Data (experiments/s22/r755_rule.py, r755_rule2.py; all reduced solutions, capped): the structure lemma holds and the
+rule gives a PIM of the cycle in all 7404 (d = 3), 3375 (d = 4), 1354 (d = 5) and 975 (d = 6) owner cycles of length
+>= 3 (lengths 3 to 5 observed; r755_a.txt to r755_d.txt). Non-vacuity (r755_mix.py, d = 4): flipping the pick in one
+group of the cycle gives a PIM in only 124 of 3380 cases.
+
+Coverage of the proved cases over all reduced solutions (experiments/s22/r755_cov.py; d = 4 cap 3000 on 1068 supports,
+r755_e.txt; d = 5 cap 400 on 1862 supports, r755_f.txt):
+| class | d = 4 | d = 5 |
+|---|---|---|
+| all rank 1 (R158) | 424721 | 235992 |
+| one rank-2 group (R165) | 528902 | 315671 |
+| no owner relation (R167) | 145303 | 94214 |
+| one owner pair, two rank-2 groups (R168) | 97493 | 37093 |
+| all rank-2 groups on owner cycles (R169-R171) | 56101 | 15265 |
+| not yet covered | 59152 (4.5%) | 46565 (6.3%) |
+| total | 1311672 | 744800 |
+The uncovered solutions have at least three rank-2 groups with an owner relation not all on cycles: chains of length
+>= 3, chains hanging into cycles, or owner pairs together with further rank-2 groups.
+Census (round 755 workers): 679 of 696 chunks, 1294733 supports without PIM, 60 admit a zero pattern, none tight.

@@ -474,12 +474,16 @@ Round 753: R168 proves V4 for a single owner pair (two rank-2 groups, chain endi
 
 Round 754: R169 settles an isolated mutual owner pair (decoupling + tightness excludes the crossed four-share). Open: several rank-2 groups combining chains and cycles; longer owner cycles; the all-rank-2 case.
 
+Round 755: the all-cycle case is proved (R169, R170, R171). Open: rank-2 groups off the owner cycles beyond R167/R168 (longer chains, several chains, chains hanging into cycles).
+
 ## C718: all-rank-2 solutions (round 754)
 
 A tight connected support with a reduced C712 solution in which every group has rank 2 has a perfect induced matching.
 By the corollary of R170 the owner permutation is then a single d-cycle: groups p_1..p_d with S_{p_t} = {i_t, i_{t+1}}.
 d = 2 is R169. By R170, C718 implies Lemma F for all solutions whose rank-2 groups lie on owner cycles. Data: all 6132
 (d = 3), 457 (d = 4), 10 (d = 5) sampled all-rank-2 models have a PIM (r754_cyc.py).
+
+Round 755: proved (R171 for cycles of length >= 3, R169 for length 2; PENDING AUDIT).
 
 ## C716: bounded-radius absorption for Lemma K (round 742)
 

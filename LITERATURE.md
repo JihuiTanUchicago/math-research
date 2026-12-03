@@ -233,3 +233,7 @@ open-goat/pequalnp-proofs at 'L-meta-134116 (#152196)' (2026-12-03 +0200). Layou
 ## Round 752: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-meta-134706 (#153486)' (2026-12-03 +0200): Outside L_meta 55400, V_meta 31685, R_meta 3949, L_lib 3040, L_pcx 537, L_clb 111, L_gct 109. Name matches for slice/induced are unrelated: CircuitLowerBounds/Helpers/SatSlice.lean (encodings of unit clauses), Library/Helpers/PivotSlices.lean (word splicing, a slice criterion for Boolean words), MetaComplexity/Helpers/RepInduced.lean (gate rewiring). Tensor path still only Defs/TensorRank.lean. No overlap.
+
+## Round 755: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-lib-7597 (#154358)' (2026-12-03 +0200): Outside L_meta 55759, V_meta 31690, R_meta 3949, L_lib 3055, L_pcx 537, L_clb 111, L_gct 109. Rank-related names outside Outside: CircuitLowerBounds/Helpers/SignRank.lean (sign rank, orthonormal bases over R), Gct/Helpers/RankOne.lean (subpermanents over k-subsets), Gct/Helpers/Corank.lean, Defs/RiffleRank.lean, Defs/MetaComplexityTypedRank.lean, ProofComplexity/Helpers/DegSizeRank.lean, Library/Helpers/MarkedInversionRank.lean. Tensor path still only Defs/TensorRank.lean (definition of rank as a sum of rank-one tensors). Nothing on subrank, induced matchings of tensor supports or slice/partition rank. No overlap.

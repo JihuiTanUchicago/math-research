@@ -1,0 +1,7 @@
+d 4 supports 1068 models 1311672
+424721 R158
+528902 R165
+145303 R167
+97493 R168 (one pair)
+56101 R169-R171 (all on cycles)
+59152 uncovered

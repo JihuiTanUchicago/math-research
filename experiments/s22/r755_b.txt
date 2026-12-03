@@ -1,0 +1,3 @@
+d 4 supports 1380
+3193 ('cycle length', 3, 'structure lemma', True, 'rule gives PIM of cycle', True)
+182 ('cycle length', 4, 'structure lemma', True, 'rule gives PIM of cycle', True)

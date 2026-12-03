@@ -1,0 +1,2 @@
+d 3 supports 898
+7404 ('cycle length', 3, 'structure lemma', True, 'rule gives PIM of cycle', True)

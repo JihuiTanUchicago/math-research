@@ -1,0 +1,7 @@
+d 5 supports 1862 models 744800
+235992 R158
+315671 R165
+94214 R167
+37093 R168 (one pair)
+15265 R169-R171 (all on cycles)
+46565 uncovered
