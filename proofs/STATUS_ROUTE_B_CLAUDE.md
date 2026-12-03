@@ -352,3 +352,13 @@ full-pattern R181 blocks in q = 0, |K| = (1, 2, 3), still running; seed 191: 280
 infeasible. No timeouts; no whole support finished yet. (3) pequalnp recheck: 'L-meta-136009 (#162457)', Outside
 L_meta 56635, V_meta 31864, L_lib 5974, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112; tensor/matching/induced-named
 files unchanged; no overlap.
+
+Round 792: two structural reductions for the |K| = 3 bottleneck (PENDING AUDIT). R184 (anchor symmetry): the group map
+A of a codimension-one restriction has a one-dimensional kernel spanned by v with support C (the circuit); the circuit
+form exists for every anchor q in C, so each circuit is tested once with q = min C (r793_cegar.py skips (q, K) with
+q > min K). R185 (anchor constraints): when C contains every group, each ordered pair (g, h) admits a nonzero N with
+M_g + N M_h diagonal; these 12 pair conditions at d = 4 have certificates involving two groups only and are checked by
+R179/R181 with cores before the whole-pattern rules (r794_cegar.py). Runs (seeds 181, 191): the q = 0 systems with
+|K| <= 2 again all UNSAT (seed 181: 51.9, 4.0, 5.3 s; seed 191: 83.7, 64.1, 24.7 s); after about 5 minutes inside
+|K| = (1, 2, 3) there were 286 and 261 whole-pattern R181 blocks; the effect of R185 will be measured when that system
+finishes. No whole support finished yet.

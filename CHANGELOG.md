@@ -2129,3 +2129,4 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 - Round 789: r789_dump_4_191_1 (|K| = 3) infeasible via its relaxation (137.8 s); r789_dump_4_181_1 still open (long run started); scripts/make_readme_tables.py regenerates the README tables.
 - Round 790: R183 factor-and-split propagator (r790_split.py): decides the remaining |K| = 3 timeout dump in 3.1 s; all recorded timeout dumps now decided; sound on 215 feasible instances; CEGAR r791 with R183.
 - Round 791: R183 cores (r792_split.py; near-full on |K| = 3 patterns); pair stage restored for |K| = 3 with cheap rules only (r792_cegar.py); pequalnp recheck: no overlap.
+- Round 792: R184 anchor symmetry (each circuit tested once) and R185 anchor pair constraints for full circuits; r793/r794 CEGAR.

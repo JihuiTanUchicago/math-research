@@ -4133,3 +4133,1169 @@ STAGE r179
 PAIR 1 None 0.0
 PAIR 3 None 0.0
 STAGE r181
+SUBST fired (1, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 2 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 2 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 2 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 18
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 18
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 10 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 16 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 20 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 22 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 2 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 18
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 8 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 12 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 17 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+RULE fired (1, 2, 3) core 11 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+RULE fired (1, 2, 3) core 9 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+RULE fired (1, 2, 3) core 9 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 2 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 18
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 2 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 19
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 14
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 21
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 14
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 19
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 14
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 14
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 13 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 20 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 16 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 12 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 17 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 16 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 13 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 13 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 13 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 13 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) monomial core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 12 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 6 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 20
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 23
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 21
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+RULE fired (1, 2, 3) core 12 of 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 22
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+SUBST fired (1, 2, 3) zero entry core 21
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179
+PAIR 1 None 0.0
+PAIR 3 None 0.0
+STAGE r181
+STAGE split
+STAGE r181 done
+SUBST fired (1, 2, 3) split core 24
+STAGE sat
+STAGE r176 (1, 2, 3)
+STAGE r179

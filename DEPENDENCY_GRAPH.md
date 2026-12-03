@@ -597,3 +597,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R181 <- R154; linear substitution propagator; subsumes the hand proofs R175, R178, R179, R180 on the recorded dumps.
 - R182 <- R181; reduced exact check; decides r785_dump_4_191_1 (with independence) and r785_dump_4_181_1.
 - R183 <- R181, R182; factor-and-split propagator; decides the |K| = 3 timeout dumps of round 788.
+- R184 <- F096 setting; anchor symmetry: test each circuit once (q = min C).
+- R185 <- R184, R179, R181; anchor pair constraints for full circuits.
