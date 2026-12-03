@@ -222,3 +222,24 @@ is sound. Cores: r773_dump_0 14 of 24 literals, r778_dump_4_181_1 24 of 24; 500 
 (3) CEGAR r781_cegar.py (seeds 181, 191, about 28 minutes): seed 181, the |K| = 1 system (q = 0, K = (3,)) closed in
 110.8 s with 50 R176 firings and 6 R179 firings; afterwards both workers stayed inside |K| = 2 pair checks with no
 output for more than 15 minutes (no circuit or full Groebner call was reached). Restarted as r782_cegar.py (R179 cores).
+
+Round 782. (1) Pair pre-check: R179 restricted to the pair (D_p only) runs before each pair_core Groebner call, with
+its core as blocking clause (r783_cegar.py, with timing lines PAIR). Seed 181: the |K| = 1 system (q = 0, K = (3,))
+now closes in 43.4 s (round 781: 110.8 s; 3 pair checks, 3 pair-binomial blocks, 43 R176 and 6 R179 firings). Pair
+checks remain the cost: in the first 10 minutes seed 181 made 42 pair_core calls (35 infeasible, 6 timeouts at 10 s,
+1 feasible; 622.6 s in total), seed 191 made 13 (8 infeasible, 3 timeouts, 2 feasible; 171.4 s). Seed 191, |K| = (1, 2)
+of q = 0 timed out (498.0 s), dumped as r783_dump_4_191_1.pkl; neither R176 nor R179 fires on it.
+(2) R180 (PENDING AUDIT), hand proof that r783_dump_4_191_1 is infeasible. Support {(0,1,2),(0,3,1),(1,2,0),(1,1,3),
+(2,0,1),(2,2,2),(3,3,3),(3,0,0)}, q = 0, K = {1,2}, SDR 1 -> 2, 2 -> 1, 3 -> 0; supports b0, b3, c0, c3 = {0,1};
+b1, b2, c2 = {0,1,2}; c1 = {0,2}. M0 = b1 c2^T + b3 c1^T, M1 = b2 c0^T + b1 c3^T, M2 = b0 c1^T + b2 c2^T,
+M3 = b3 c3^T + b0 c0^T.
+Step 1 (merged rank-one collapse). D2 = u c1^T + w c2^T with u = b0 + N2 b3 (u[2] = 0) and w = b2 + N2 b1. Row 2 is
+w[2] c2^T and c2[0] != 0, so w[2] = 0. Column 2 is c1[2] u + c2[2] w and u, w vanish at 2, so w = lambda u with
+lambda = -c1[2]/c2[2]. Hence D2 = u (c1 + lambda c2)^T has rank one and D2[1,1] != 0: u is a multiple of e1 and
+c1 + lambda c2 = mu e1.
+Step 2 (neighbour). u[0] = 0 gives b0[0] = -N2 b3[0]; then M3[0,1] = b3[0] (c3[1] - N2 c0[1]) = 0, so c3 = N2 c0 + tau e0.
+Step 3. Substituting, D1 = lambda u c0^T + tau b1 e0^T + N1 (b1 - lambda b3) c2^T + N1 mu b3 e1^T. Column 2 is
+N1 c2[2] (b1 - lambda b3), so b1 = lambda b3 on {0,1}; then row 2 of D1 is b1[2] (tau e0 + N1 c2)^T, which must be a
+multiple of e2^T: c2[1] = 0, contradicting supp c2 = {0,1,2}. Infeasible over every field (no independence used).
+Mechanism for the next rule: ratio transfer and rank-one collapse applied to MERGED terms (all cells of a list sharing a
+c-value, or a b-value, combined into one term whose support is only bounded by the union).
