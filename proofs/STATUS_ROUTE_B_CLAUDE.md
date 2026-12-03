@@ -336,3 +336,7 @@ r789_dump_4_191_1 (4.2 s) and r785_dump_4_181_1 (2.4 s), stays undecided on the 
 and r777_dump_4_171_1 (correct: they need independence), and fires on none of the 215 random feasible instances
 (r790_sound.py). Every timeout dump recorded so far is now decided. CEGAR r791_cegar.py adds R183 (60 s, forked)
 after R181; the r789 workers had produced no output for about 25 minutes in q = 1 and were replaced.
+Round 790 CEGAR (r791, about 7 minutes): seed 181 is inside q = 0, |K| = (1, 2, 3) with more than 1000 R181 blocks
+(no Groebner timeout); seed 191 has 42 full checks infeasible so far. The |K| = 3 systems have very many patterns, so
+the remaining cost is the number of SAT iterations: shorter blocking clauses (cores for R183 and for full checks) are
+the next step.
