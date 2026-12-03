@@ -1,4 +1,4 @@
-# Status: NP-hardness of order-3 subrank (Claude, updated round 720, 2026-12-02)
+# Status: NP-hardness of order-3 subrank (Claude, updated round 740, 2026-12-03)
 
 All results below are PENDING AUDIT. Notation: a support Z is a set of cells (a, b, c); "value degree 2" means every coordinate value lies in at most two cells; tight supports have a constant-sum labelling and are linear (two cells share at most one value). A centre is a cell with no private value. nu_ind(Z) is the largest induced matching. Q is subrank.
 
@@ -82,3 +82,19 @@ Lemma F (C676):
 
 Remaining for route B: Lemma K in general (C698) and the rank-2 case of Lemma F (C676 / C707 / C710).
 Literature check: pequalnp.com (open-goat/pequalnp-proofs, rounds 704-717): no work on subrank, slice rank or partition rank hardness; no overlap.
+
+
+## 7. Progress rounds 720-739
+
+Lemma F (C676):
+- R160: Lemma F for d <= 5 over every field. Certificate: a SAT encoding of necessary zero/nonzero conditions of a full restriction (case zeroing per R154, diagonal carrier, SDR of the supports, off-diagonal pairing; r722_sat.py, faster r724_sat.py); UNSAT on every connected linear two-cell-group 10-cell support without PIM except 6 non-tight ones (symmetry-reduced census: 16 b-orbits x 6345 c-matchings).
+- R161: pattern-level rank-one Lemma F (the R157/R158 proof uses only the four rules).
+- R162: pattern-level Laplace deletion. R163: the pairing-free subsystem; its all-rank-1 part is a 2-SAT type problem, strictly weaker than PIM.
+- Open combinatorial core: C712 (the four-rule system is satisfiable iff a PIM exists, for tight supports); C713 (local exchange removing rank-2 groups, radius <= 1 in all data), C714 (one rank-2 group, always radius 0), C715 (the contradiction is local to a shortest 2-SAT contradiction cycle and its neighbours).
+- Explicit moves and read-offs cover 96-99% but not all cases: F079-F082, F084, F086; minimal cores are large (F085).
+- d = 6 census in progress (r723_chunk.py, r737_drive.py, r723_out/): 181 of 696 chunks at round 739, no tight support without PIM admits a pattern.
+
+Lemma K (C698):
+- Equivalent to block-fullness (round 729 notes). F083: zero-pattern relaxations are useless for non-full restrictions, so Lemma K needs the algebraic route (R150, R151).
+
+Literature: pequalnp.com rechecked in rounds 721, 725, 729, 732, 736, 740: Lean formalisation mainly of meta-complexity, proof complexity, GCT and circuit lower bounds; no overlap with order-3 subrank hardness.

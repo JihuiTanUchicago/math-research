@@ -213,3 +213,7 @@ open-goat/pequalnp-proofs at 'L-meta-130736 (#147264)' (2026-12-03 +0200): L_met
 ## Round 736: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-meta-125384 (#147297)' (2026-12-03 +0200): L_meta 52933, V_meta 31128, R_meta 3949, L_lib 2973, L_pcx 535, L_gct 108, L_clb 108; tensor path only Defs/TensorRank.lean. No overlap.
+
+## Round 740: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-meta-132151 (#148264)' (2026-12-03 +0200): L_meta 53473, V_meta 31233, R_meta 3949, L_lib 2980, L_pcx 535, L_clb 109, L_gct 108; tensor path only Defs/TensorRank.lean. No overlap.

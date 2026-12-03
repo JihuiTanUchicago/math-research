@@ -1928,3 +1928,8 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 ## Round 739 (2026-12-03)
 - d = 6 census: 181 of 696 chunks, 166042 supports without PIM checked; 20 admit a zero pattern, all non-tight.
 - F086: class-wise moves (F080 / F082 per sign class of split rank-2 groups) do not cover all cases.
+
+## Round 740 (2026-12-03)
+- Milestone: status document section 7 (rounds 720-739); paper: Theorem R160 (Lemma F for d <= 5 over every field, proof sketch with the SAT zero-pattern certificate and the symmetry-reduced census) and a remark on C712, C713, C715; open-problems item updated; PDF recompiled (19 pages, no undefined references).
+- d = 6 census: 198 of 696 chunks, 197034 supports without PIM; 24 admit a zero pattern, all non-tight.
+- LITERATURE: pequalnp recheck (no overlap).
