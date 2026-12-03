@@ -1921,3 +1921,6 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 
 ## Round 737 (2026-12-03)
 - d = 6 census for Lemma F started (r723_chunk.py with the faster encoder, resumable driver r737_drive.py): 106 of 696 chunks done, 60766 supports without PIM checked, no feasible zero pattern found.
+
+## Round 738 (2026-12-03)
+- d = 6 census for Lemma F: 157 of 696 chunks, 123214 supports without PIM checked, no feasible pattern so far.
