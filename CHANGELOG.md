@@ -2063,3 +2063,7 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 
 ## Round 763 (2026-12-03)
 - Codimension-one Lemma K, |K| = 1: CEGAR (r763_cegar.py) certifies all 6912 sampled tight connected d = 4 supports with nu_ind = 2 (every normal form choice unsatisfiable after refinement); the 72 blocked local patterns of the merged pair are infeasible over Q and GF(2), GF(3), GF(5), GF(7) (r763_primes.py). |K| >= 2 prototype (r763_kgen.py): caps and timeouts, no feasible pattern.
+
+## Round 764 (2026-12-03)
+- |K| >= 2 attempt (r764_kgen.py): per-pair blocking with infeasibility cores (r764_core.py, greedy relaxation under Groebner over Q); cores have 6-7 of 24 literals, but core computation (40-70 s) still stalls the |K| = 2 systems. Next: turn cores into explicit local rules.
+- LITERATURE: pequalnp recheck (no overlap).

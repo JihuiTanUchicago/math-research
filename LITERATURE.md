@@ -245,3 +245,7 @@ open-goat/pequalnp-proofs at 'L-meta-135636 (#155416)' (2026-12-03 +0200): Outsi
 ## Round 761: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-lib-7831 (#156323)' (2026-12-03 +0200): Outside L_meta 56482, V_meta 31698, R_meta 3949, L_lib 3285, L_pcx 539, L_clb 111, L_gct 109. No new tensor, subrank, induced-matching or slice/partition-rank files beyond those already checked (SatSlice, LiteralPartition, PivotSlices, RepInduced, two Matching helpers, Defs/TensorRank.lean). No overlap.
+
+## Round 764: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-lib-8392 (#157062)' (2026-12-03 +0200): Outside L_meta 56504, V_meta 31701, R_meta 3949, L_lib 3798, L_pcx 539, L_clb 111, L_gct 109. New rank-named helpers are in proof complexity (LiftRankPlan/Small/Width: lifting with inner-product gadgets over F2; LowRankBlock; MonoRank: slices of down-closed families). Tensor path still only Defs/TensorRank.lean. No overlap with subrank or induced matchings.

@@ -1,0 +1,4 @@
+SYS 0 (0, 1, 2) (0,) unsat 70.9 {'core size 6': 2, 'pair blocks': 2} 0 2
+SYS 0 (0, 1, 2) (1,) unsat 0.0 {'core size 6': 2, 'pair blocks': 2} 0 2
+SYS 0 (0, 1, 2) (2,) unsat 0.0 {'core size 6': 2, 'pair blocks': 2} 0 2
+SYS 0 (0, 1, 2) (0, 1) unsat 586.1 {'core size 6': 6, 'pair blocks': 16, 'core size 3': 6, 'core size 8': 2, 'core size 24': 9, 'core size 7': 1} 0 24

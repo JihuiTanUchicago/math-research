@@ -2405,3 +2405,16 @@ census) instead of sampling; (2) for |K| >= 2 precompute local verdicts for q to
 decomposing: each equation M_{p_l} + N_l M_q = E_ll involves q and one p_l, so first block per-pair patterns with the
 |K| = 1 table (each pair (p_l, q) must satisfy the single-pair condition up to replacing E_ll), then add joint checks;
 (3) control all characteristics by extracting the denominators of a Q-certificate (or computing over Z).
+
+## Round 764: |K| >= 2 and infeasibility cores
+
+r764_kgen.py first checks each merged pair (p_l, q), l in K, against the single-pair condition M_{p_l} + N_l M_q = s_l E_ll
+(an equation involving only these two groups), and blocks infeasible pair patterns before any joint check.
+Infeasibility cores (experiments/s22/r764_core.py): greedily relax literals of an infeasible exact pattern (24 zero/
+nonzero literals for the 4 cells' b- and c-vectors at r = 3) while the Groebner basis over Q stays {1}. Example (the
+round 761 pair): a core of 6 literals out of 24 (c-vectors of the two cells with c-values 2 and 0 vanish at coordinates
+1, 2; b-value 1 nonzero at 0; c-value 3 nonzero at 2), i.e. a clause excluding 2^18 patterns at once. In the runs the
+cores had size 6 or 7. Cost: about 40-70 s per core.
+Status: the |K| >= 2 systems still stall (two 10-minute runs did not finish the first |K| = 2 system of their first
+support), so no |K| >= 2 certificate yet. Next: derive human-readable local rules from the cores (the analogue of the
+two-cell group lemma R154 for a merged pair) and encode them directly as clauses, removing Groebner calls from the loop.
