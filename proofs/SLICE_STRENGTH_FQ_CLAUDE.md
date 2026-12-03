@@ -1733,3 +1733,8 @@ Note on the split configuration (round 736 anatomy): p rank 2 on {i, j}, x carri
 ## Round 739: census progress, F086
 
 d = 6 census: 181 of 696 chunks done (r723_out/), 380244 connected linear supports, 166042 without PIM; 20 of them admit a zero pattern, all non-tight (Lemma F concerns tight supports), so no tight counterexample so far. Class-wise moves for split rank-2 groups (F086) do not close C713.
+
+
+## Round 741: Lemma K absorption (F087)
+
+Changing B, C on the values of the groups carrying the off-diagonal term (supp kappa) yields a zero A-column in about 97% of codimension-one hard cases; adding their neighbour groups' values gives 5710 of 5711. A radius-2 or global argument is needed for the last cases; the single failure is a candidate for a structural study (it might be an instance where only a different optimal restriction, not reachable by local changes, has a zero column).

@@ -1933,3 +1933,6 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 - Milestone: status document section 7 (rounds 720-739); paper: Theorem R160 (Lemma F for d <= 5 over every field, proof sketch with the SAT zero-pattern certificate and the symmetry-reduced census) and a remark on C712, C713, C715; open-problems item updated; PDF recompiled (19 pages, no undefined references).
 - d = 6 census: 198 of 696 chunks, 197034 supports without PIM; 24 admit a zero pattern, all non-tight.
 - LITERATURE: pequalnp recheck (no overlap).
+
+## Round 741 (2026-12-03)
+- F087: Lemma K absorption in codimension one: freeing the values of the supp-kappa groups gives a zero A-column in about 97% of cases, adding neighbour groups in 5710 of 5711.
