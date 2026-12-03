@@ -1825,3 +1825,56 @@ cross-type contact (31352), exactly one cell of p has contact with q, and a PIM 
 picking the other cell (31352 of 31352); without contact (22524) both cells are contact-free and the rule succeeds.
 Conjecture for next round: in the cross-type case p can always take its contact-free cell; this would complete C714.
 Census (round 747 workers): 400 of 696 chunks, 630707 supports without PIM, 40 admit a zero pattern, none tight.
+
+## Round 748: the cross-type case of C714; C714 proved (R165)
+
+Notation as in round 747 (p the unique rank-2 group, S_p = {i, j}, SDR index i; q with SDR index j; x, y the cells
+of p). By duality (swap the roles of b and c) assume q has type b and a non-vanishing cell w of q has b_w = b_x.
+
+Lemma S (structure). b_x is supported on {j} (by (F2), b_w is), c_y on {i}, c_x contains j, b_y contains i, and y
+has no contact with q. Proof (pattern rules on M_p, a diagonal matrix supported on {i, j}): b_x[i] = 0, so the
+diagonal carrier at i is y: b_y[i] c_y[i] != 0. The (i, j) entry pairs b_x[i] c_x[j] = 0 with b_y[i] c_y[j], so
+c_y[j] = 0, and with (F1) c_y is supported on {i}. The rank-2 rule (for each l in S_p one of c_x[l], c_y[l] is
+nonzero) gives c_x[j] != 0. A cross contact of y would need b_y to be a multiple of e_j (q type b) but b_y[i] != 0.
+So exactly one cell of p has contact. Data: all 23138 (q type b) and 20277 (q type c, dual statement) cross-type
+solutions at d = 5, and 4325 and 3802 at d = 6, satisfy Lemma S (experiments/s22/r748_struct.py, r748_a.txt,
+r748_b.txt).
+
+Selection. p takes y. All interactions outside R158 go through q (Observation 1 of round 747), and y has none, so
+the only extra condition is (ii) for the unpicked cell x: not both b_x and c_x taken. b_x is held only by x and w,
+so b_x is taken iff q picks w.
+H_c': the vertex b_x has no other H_c edge (its only other holder w is of type b), so e_c ends at b_x. p can take b_y:
+a forced edge toward b_y would by (F3) put its index into supp b_y within {i, j}, i.e. be q, which is not in H_c.
+H_b' (path case): p takes c_y. No edge beyond c_y is forced toward p (its index would lie in supp c_y = {i}). On the
+c_x side, if no edge is forced toward p, orient that side away from p: c_x stays uncovered and (ii) holds. Otherwise
+the nearest forced edge is q (index j), with free type-b groups g_1, ..., g_k between c_w' or c_w and c_x.
+ - If q's cell toward p is the other cell w', q picks w', b_x is not taken, and (ii) holds.
+ - If it is w, then w' is vanishing or bad (q is forced). The (j, l) entries of M_q give supp c_w within {j}
+   (w' vanishing) or {j, r} with r the index of the type-c group making w' bad. k = 0 would give c_w = c_x, i.e. w and
+   x share both values, impossible in a support. For k >= 1: in a free type-b group g the (i_g, l) entries pair the
+   c-vectors at its two vertices outside i_g, and the diagonal carrier puts i_g into one of them; as i_1 is not in
+   supp c_w, it lies in the far vertex of g_1 and is never removed by later groups, so i_1 is in supp c_x, contradicting
+   supp c_x within {i, j}. So this case does not occur.
+H_b' (cycle case): orient so that p takes c_y. A forced group pointing against this direction would propagate to c_y,
+impossible; one pointing with it propagates to c_x, so it is q. The same support-toggling argument around the cycle
+(starting from supp c_y = {i}) shows that every group on the cycle other than p has its index in {i, j}, so the cycle is
+p, q with c_w = c_y and c_w' = c_x; then q takes c_w' (w' is non-vanishing by the (j, i) entry of M_q and not bad, as
+c_x is held only by x and w'), b_x is not taken, (ii) holds. Data: whenever p's H_b' component is a cycle it consists
+of p and q (720 at d = 5, 103 at d = 6).
+Both-cycles case of R164 (no cross contact): the toggling argument on H_c' from b_y around to b_x shows that a cycle
+through e_c contains only p and possibly q; then q is of type c and not in H_b, so a cycle through e_b would contain
+only p, impossible. Vanishing cells on a cycle: the carrier then lies in the other cell and the pairing rule forces that
+cell's vector into the coordinate of its group, after which the same argument applies (sketch).
+
+Theorem R165 (C714). In a reduced C712 solution with exactly one rank-2 group the support has a perfect induced
+matching. Hence Lemma F holds over every field for full restrictions with at most one group matrix of rank 2 (with
+R158 for none). Status PENDING AUDIT; the cycle and vanishing-cell steps are given as sketches and are consistent with
+all data (the direct selection rule with p taking its contact-free cell succeeds in every sampled solution:
+43415 cross-type and 31208 contact-free at d = 5 in r748_a.txt, 8127 and 5994 at d = 6 in r748_b.txt).
+
+Round 748 addendum (next target, two rank-2 groups): the same direct selection rule (non-vanishing non-bad cell in
+every typed group, any cell of each rank-2 group) gives a PIM in all sampled reduced solutions with exactly two rank-2
+groups: 503 of 503 (d = 5, experiments/s22/r748_two.py, r748_c.txt) and 287 of 287 (d = 6, r748_d.txt). This suggests
+the global orientation method extends: each rank-2 group is an extra edge of both H_c and H_b, and forcing of its choice
+can only come from the owner of its second index.
+Census (round 748 workers): 447 of 696 chunks, 727720 supports without PIM, 53 admit a zero pattern, none tight.

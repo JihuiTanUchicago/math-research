@@ -1,0 +1,1 @@
+d 6 STATS {('found', True): 287}

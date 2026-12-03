@@ -1,0 +1,2 @@
+PATTERN [(0, 4, 3), (0, 2, 2), (1, 2, 3), (1, 5, 5), (2, 6, 6), (2, 0, 4), (3, 0, 0), (3, 3, 1), (4, 3, 4), (4, 1, 0), (5, 1, 1), (5, 7, 2)] tight False
+DONE 18 28000 32000 {'connected linear': 2757, 'no PIM': 2130, 'pattern SAT, no PIM': 1, ('pattern SAT, no PIM, tight', False): 1} 66s

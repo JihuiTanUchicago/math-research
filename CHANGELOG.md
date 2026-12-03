@@ -1969,3 +1969,9 @@ Two calibrated 819-dimensional pure fibers share an independently checked 78-qua
 - R164 (PENDING AUDIT): C714 holds when q has no cross-type contact with p and p's H_c, H_b edges are not both on cycles; global orientation argument (all non-R158 interactions go through q; q has one type).
 - Data: the direct selection rule finds a PIM in all 92645 (d = 5) and 22719 (d = 6) sampled one-rank-2 solutions; in all 31352 cross-type cases (d = 5) p can take its unique contact-free cell.
 - d = 6 census: 400 of 696 chunks, 630707 supports without PIM; 40 admit a zero pattern, all non-tight.
+
+## Round 748 (2026-12-03)
+- R165 (PENDING AUDIT): C714 proved: a reduced C712 solution with exactly one rank-2 group gives a PIM, so Lemma F holds over every field for full restrictions with at most one rank-2 group matrix. Cross-type case via Lemma S (b_x in <e_j>, c_y in <e_i>; exactly one contact cell) and a carrier/pairing chain argument; cycle and vanishing-cell steps sketched.
+- Data: selection rule succeeds in 74623 (d = 5) and 14121 (d = 6) one-rank-2 solutions; with two rank-2 groups in 503 of 503 (d = 5) and 287 of 287 (d = 6).
+- Paper: Theorem R164/R165 added (papers/partition_rank_hardness.tex, 19 pages).
+- d = 6 census: 447 of 696 chunks, 727720 supports without PIM; 53 admit a zero pattern, all non-tight.
