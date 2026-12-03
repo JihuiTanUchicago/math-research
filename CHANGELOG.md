@@ -1955,3 +1955,7 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 ### R034 unrestricted p=7 decision checkpoint: unfolded parity
 
 Two calibrated 819-dimensional pure fibers share an independently checked 78-quartet contradiction. Seven translated necessary equations rejected all 59 archived candidates on rank ten, prefix 02. New unrestricted runs remain UNKNOWN. All 54 leaves remain pending. [Proof, scope and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/UNFOLDED_PARITY.md).
+
+## Round 745 (2026-12-03)
+- Synthesis note of route B after rounds 700-744 (proved R150-R163; combinatorial core C712-C716; certificates; failed shortcuts F070-F088) and next proof target: C714 (one rank-2 group) via finitely many local configuration types (notes round 745).
+- d = 6 census: 336 of 696 chunks, 495434 supports without PIM; 40 admit a zero pattern, all non-tight.

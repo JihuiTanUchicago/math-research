@@ -1738,3 +1738,21 @@ d = 6 census: 181 of 696 chunks done (r723_out/), 380244 connected linear suppor
 ## Round 741: Lemma K absorption (F087)
 
 Changing B, C on the values of the groups carrying the off-diagonal term (supp kappa) yields a zero A-column in about 97% of codimension-one hard cases; adding their neighbour groups' values gives 5710 of 5711. A radius-2 or global argument is needed for the last cases; the single failure is a candidate for a structural study (it might be an instance where only a different optimal restriction, not reachable by local changes, has a zero column).
+
+
+## Round 745: synthesis of route B after rounds 700-744, and the next proof target
+
+Goal: NP-hardness of order-3 subrank (over every field) via C642 (Q = nu_ind on tight degree-2 supports) and R136 (nu_ind NP-hard). Route B: C642 <= Lemma K (C698) + Lemma F (C676).
+
+Proved (all PENDING AUDIT):
+- Lemma K side: R150 (with B, C fixed, a zero A-column exists iff the group matrices are dependent), R151 (codimension-one normal form <r> + e_0 (x) L), R159 (Laplace deletion keeps fullness).
+- Lemma F side: R154 (two-cell group lemma: a full restriction gives cases S_p of size 1 or 2, rank-2 groups live in coordinate planes, rank-1 groups have type b or c), R155/R160 (Lemma F for d <= 5 over every field: SAT zero-pattern certificate + symmetry-reduced census), R157/R158/R161 (Lemma F whenever all group matrices have rank one, any d; the proof uses only the four pattern rules), R162 (pattern-level Laplace deletion), R163 (pairing-free subsystem; all-rank-1 part is a 2-SAT type problem).
+
+Combinatorial core (open, true on all data):
+- C712: for tight two-cell-group supports, the four-rule system (case zeroing, diagonal carrier, SDR, off-diagonal pairing) is satisfiable iff a PIM exists. Implies Lemma F for every d over every field.
+- C713: a rank-2 group can be made rank one, decreasing the number of rank-2 groups, by changing it and its neighbours only (radius <= 1). C714: with exactly one rank-2 group, radius 0 always works. C715: the contradiction is local to a shortest 2-SAT contradiction cycle and its neighbours.
+- C716 (Lemma K): in the hard case (independent group matrices) a zero A-column is reachable by changing values within distance <= 2 of supp kappa.
+Computational status: Lemma F certified for d <= 5 (every field); d = 6 census about 42% done with no tight counterexample.
+Failed shortcuts (F070-F088): read-off rules, explicit exchange moves, Laplace induction with re-insertion, class-wise moves, pattern relaxation for non-full restrictions, private-value criteria: each covers 96-99% of cases.
+
+Most promising next proof attempt: C714 (exactly one rank-2 group). Reason: with one rank-2 group p on {i, j} (SDR index i, j owned by q), every other group is rank one with a fixed type, so the whole structure is R158's typed orientation problem except at p. Reformulation: after fixing the other cases, a solution with p rank one exists iff for some type t of p the typed orientation problem (H_c on b-values of type-c groups, H_b on c-values of type-b groups, bad cells, forced ends) is solvable. The given solution with p rank two tells us: p's two cells x (carrier of i) and y (carrier of j, sharing index j with q) satisfy the pairing rules at (i, j), (j, i) and the rules with all neighbours. Plan: (1) enumerate, by SAT on small local configurations (p, q and the groups sharing values with p's cells, all other values private), the possible local status patterns of a one-rank-2-group solution; (2) for each, give the explicit rank-one replacement of p (type and which coordinates of p's vectors change) and check that it extends unchanged outside radius 0; (3) collect the finitely many local configuration types into a lemma. If the local configuration types are finite and each has an explicit replacement, C714 is proved, giving Lemma F for full restrictions with at most one rank-2 group.
