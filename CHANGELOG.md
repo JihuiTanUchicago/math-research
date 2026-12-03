@@ -1983,3 +1983,10 @@ Two calibrated 819-dimensional pure fibers share an independently checked 78-qua
 - Plain selection rule with two or three rank-2 groups: 594 of 594 (d = 5), 175 of 175 (d = 6).
 - d = 6 census: 490 of 696 chunks, 832057 supports without PIM; 54 admit a zero pattern, all non-tight.
 - LITERATURE: pequalnp recheck (layout changed to lean/PEqualNP/Outside; no overlap).
+
+## Round 750 (2026-12-03)
+- C717 (new conjecture): rank-2 groups interact only along owner relations; a rank-2 group with typed owner takes its non-degenerate cell; owner chains/cycles inside P are coupled by equalities/disequalities.
+- Data: feasible set of rank-2 choices nonempty and 2-SAT definable in all 599 (d = 5) and 169 (d = 6) samples; |F| = 1 in 595 of 609 and 143 of 151; all interacting pairs owner-related; the combined rule succeeds in 582 of 582 (d = 5) and 175 of 175 (d = 6).
+- R167 (PENDING AUDIT): Lemma F for full restrictions in which no rank-2 group owns another; rank-2 groups then never constrain each other (shared values and R166 segments are degenerate at both ends). Data: 436 (d = 5) and 97 (d = 6), all succeed.
+- Paper: Theorem R166/R167 added (20 pages).
+- d = 6 census: 522 of 696 chunks, 908269 supports without PIM; 54 admit a zero pattern, all non-tight.

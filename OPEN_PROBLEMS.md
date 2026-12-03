@@ -454,6 +454,18 @@ Round 749: R166 (segment lemma) makes all constraints between rank-2 groups loca
 
 For a tight two-cell-group support without PIM, let K be the set of groups on a shortest contradiction (x =>* not x =>* x) of the PIM 2-SAT implication graph (R146) and N(K) the groups sharing a value with a cell of K. Conjecture: the reduced C712 system restricted to the rules of the groups in N(K) (all other groups keep only their case choice inside the SDR) is already unsatisfiable. This would give a local proof of C712 (hence Lemma F): translate each implication step into forced statuses on the cycle and its neighbours. Data (experiments/s22/r733_core.py, r733_suff.py, r733_rand.py; r733_a.txt, r733_b.txt): for all 19 + 312 obstructions of d = 3, 4 and for 6257 (d = 6) and 2354 (d = 7) random tight connected supports without PIM, the rules of N(K) suffice, including 1575 (d = 6) and 1079 (d = 7) cases where N(K) is a proper subset of the groups; the rules of K alone suffice in 273 of 331 (d <= 4: 18 of 19 and 255 of 312), 2828 of 6257 (d = 6) and 951 of 2354 (d = 7). No reduced solution without PIM appeared (C712 holds on these samples). Single groups whose rules are individually necessary are not always contained in K (58 of 312 at d = 4), so the cycle does not localise every certificate, only some certificate.
 
+## C717: rank-2 groups interact only along owner relations (round 750)
+
+In a reduced C712 solution: (a) a rank-2 group whose owner q_p is typed can take its non-degenerate cell (no b- or
+c-vector supported exactly on {j_p}) regardless of the other rank-2 groups; (b) the remaining rank-2 groups (owner
+in P) form owner chains/cycles whose choices are coupled only by equalities/disequalities and admit a consistent
+choice. (a) and (b) imply C712 for full restrictions, i.e. Lemma F. Data (experiments/s22/r750_*.py): the combined rule
+succeeds in 582 of 582 (d = 5) and 175 of 175 (d = 6) solutions with 2 or 3 rank-2 groups; the feasible set of rank-2
+choices is 2-SAT definable in all 599 (d = 5) and 169 (d = 6) samples, and every interacting pair is owner-related
+(8 at d = 5, 4 at d = 6).
+
+Round 750: R167 proves the case without owner relations inside P (sketch, PENDING AUDIT). Open: owner chains/cycles inside P.
+
 ## C716: bounded-radius absorption for Lemma K (round 742)
 
 Conjecture: in the codimension-one hard case of Lemma K (d = r + 1, group matrices independent, R151), starting from any optimal restriction, a restriction with a zero A-column exists that differs only on the values of the groups within distance 2 of supp kappa in the group adjacency graph (groups adjacent when their cells share a value). Data (experiments/s22/r742_radius.py, r742_a.txt; r <= 4, F2): minimal radius 0 in 5823, 1 in 197, 2 in 1 of 6021 cases; the radius-2 case (support {(0,3,4),(1,4,2),(3,4,0),(2,3,2),(1,1,5),(4,0,3),(0,2,5),(4,2,1)}, r = 4) satisfies Lemma K by direct SAT. r <= 5 partial run (r742_radius5.py, r742_b.txt, cut by the time budget before the final line): 1062 cases radius 0 and 38 radius 1 at the last progress line. A bounded-radius statement would make Lemma K a local exchange problem like C713.

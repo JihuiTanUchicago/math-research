@@ -1915,3 +1915,61 @@ Plain selection rule (any cell for rank-2 groups) with two or three rank-2 group
 d = 5: 552 of 552 (two) and 42 of 42 (three), r749_g.txt; d = 6: 164 of 164 and 11 of 11, r749_h.txt. The greedy
 non-degenerate rule fails in a few of them (F090), so the choice is genuinely a 2-SAT, not a local read-off.
 Census (round 749 workers): 490 of 696 chunks, 832057 supports without PIM, 54 admit a zero pattern, none tight.
+
+## Round 750: the feasible set of rank-2 choices; interactions only along owner relations (C717)
+
+For a reduced solution with rank-2 groups P (|P| >= 2), let F be the set of choices z (one cell per rank-2 group) for
+which the plain selection rule (non-vanishing non-bad cell in each typed group) gives a PIM (brute force over picks;
+experiments/s22/r750_feas.py, r750_feas2.py).
+- F is nonempty and 2-SAT definable (equal to the set cut out by its 2-projections) in all sampled solutions: 599 at
+  d = 5 (2 or 3 rank-2 groups, r750_a.txt) and 169 at d = 6 (2 to 4, r750_b.txt).
+- F is usually a single point: |F| = 1 in 595 of 609 (d = 5, r750_c.txt) and 143 of 151 (d = 6, r750_d.txt). F is a
+  product of its 1-projections except in 6 (d = 5) and 4 (d = 6) solutions.
+- Interacting pairs (2-projection not a product) occur only along owner relations: all 8 at d = 5 have q_p = p' or
+  q_p' = p (4 of them mutual), all 4 at d = 6 are mutual owners (S_p = S_p'); in every case p and p' share a value and
+  the 2-projection is an equality or a disequality. Two rank-2 groups with the same typed owner never interact.
+- Rule: a rank-2 group whose owner is typed takes its non-degenerate cell (degenerate = b- or c-vector supported
+  exactly on {j_p}; at most one by Lemma S) if it has one; rank-2 groups whose owner is rank-2 take any cell. With the
+  typed groups as in R158 this finds a PIM in 582 of 582 (d = 5, r750_e.txt) and 175 of 175 (d = 6, r750_f.txt)
+  solutions with 2 or 3 rank-2 groups. Compare F090: applying the non-degenerate rule also to groups with rank-2
+  owners fails.
+
+Conjecture C717. (a) A rank-2 group with a typed owner can take its non-degenerate cell regardless of the other
+rank-2 groups (the R165 argument applied locally). (b) The owner map p -> q_p restricted to P has components that are
+paths ending at a typed owner or cycles; within such a component the choices are coupled by equalities/disequalities
+on shared values, and some choice is consistent. (a) and (b) together give Lemma F in general.
+Plan: prove (a) by rerunning the R165 argument with the other rank-2 groups present, using R166 to show that another
+rank-2 group p' can affect p only if p' = q_p or p = q_p'; then (b) is a finite local analysis of owner chains and
+cycles (mutual owners S_p = S_p' first).
+
+### Round 750 (cont.): no owner relations inside P (R167, C717 part (a) in this case)
+
+Theorem R167. In a reduced C712 solution in which no rank-2 group is the owner of another rank-2 group, the support
+has a perfect induced matching: every rank-2 group takes its non-degenerate cell if it has one (otherwise a cell
+chosen as in R164), typed groups as in R158.
+Proof sketch. Let p != p' be rank-2 groups with p' != q_p and p != q_p'. Their planes meet only if j_p = j_p' (same
+owner), in the line <e_j>.
+(1) Shared values: a value shared by p and p' has a vector in Pi_p cap Pi_p'; it is nonzero (rank-2 cells are
+non-vanishing), so j_p = j_p' and both cells are degenerate; neither is taken, so the shared value is never taken by
+them and causes no collision; and a cell of p can never have a value taken by p' (that would be a non-degenerate cell
+of p' with vector in <e_j>).
+(2) Segments (R166): interior within {q_p, q_p'}, typed. Length 2 (g_1 = q_p, g_2 = q_p', distinct, so j_p != j_p'):
+the middle vertex agrees with v_0 outside j_p and with v_2 outside j_p', so its support lies in
+({i_p} u {j_p}) cap ({i_p'} u {j_p'}) = empty, i.e. its cells vanish, impossible for free groups. Length 1 (g = q_p,
+say, index j_p): v_0 and v_1 agree outside j_p; v_0 lies in {i_p, j_p} and v_1 in Pi_p', which does not contain i_p, so
+neither contains i_p; hence v_0 lies in <e_{j_p}> (degenerate for p), and v_1, agreeing with v_0 outside j_p, lies
+in <e_{j_p}>, which needs j_p in Pi_p', so j_p = j_p' and v_1 is degenerate for p'. Neither takes its end of the segment,
+so the segment is oriented freely. Length 0 is case (1).
+(3) Hence the rank-2 groups do not constrain each other, and each is handled by the one-group argument: R164 if p has
+no degenerate cell; if it has one (say b_x in <e_j>), Lemma S gives c_y in <e_i>; no forcing reaches c_y (index would be
+i); a forcing toward b_y comes from q_p of type c through free groups, and the carrier/pairing chain argument of R165
+puts the first chain index, or for an empty chain the index set of b_w (in {j} or {j, r}), into b_y, contradicting
+i in supp b_y within {i, j}; finally the unpicked x has b_x and c_x both taken only if q_p forces toward both b_x and
+c_x, impossible since q_p has one type. QED (PENDING AUDIT; same sketched steps as R165 for cycles and vanishing cells).
+
+Data (experiments/s22/r750_rule2.py): the rule succeeds in all 436 (d = 5, r750_g.txt) and 97 (d = 6, r750_h.txt)
+sampled solutions with 2 or 3 rank-2 groups and no owner relation inside P; also in all 67 (d = 5) and 33 (d = 6)
+solutions with an owner relation when groups with rank-2 owners take any suitable cell.
+Remaining (C717 (b)): owner relations inside P (q_p = p'): chains and cycles of rank-2 groups, including mutual owners
+(S_p = S_p'), where the choices are coupled by equalities/disequalities.
+Census (round 750 workers): 522 of 696 chunks, 908269 supports without PIM, 54 admit a zero pattern, none tight.

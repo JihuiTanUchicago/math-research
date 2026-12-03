@@ -1,0 +1,8 @@
+d 6 STATS
+2 ('interacting pair local', True)
+159 ('rank-2', 2, '2-SAT definable', True)
+159 ('rank-2', 2, 'F nonempty', True)
+9 ('rank-2', 3, '2-SAT definable', True)
+9 ('rank-2', 3, 'F nonempty', True)
+1 ('rank-2', 4, '2-SAT definable', True)
+1 ('rank-2', 4, 'F nonempty', True)
