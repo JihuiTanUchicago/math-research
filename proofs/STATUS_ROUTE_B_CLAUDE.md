@@ -340,3 +340,15 @@ Round 790 CEGAR (r791, about 7 minutes): seed 181 is inside q = 0, |K| = (1, 2, 
 (no Groebner timeout); seed 191 has 42 full checks infeasible so far. The |K| = 3 systems have very many patterns, so
 the remaining cost is the number of SAT iterations: shorter blocking clauses (cores for R183 and for full checks) are
 the next step.
+
+Round 791. (1) R183 with cores (experiments/s22/r792_split.py, r792_subst.py): each equation carries the
+term-structure literals of its source entries; a contradiction's core is the union of the literals of the R181 and
+R183 pivots, the closing equations of every branch, and the SDR entries. On the |K| = 3 dumps the cores are 24, 23 and
+24 of 24 literals (30 random completions each still fire), so for |K| = 3 the derivations use essentially the whole
+pattern and full-pattern cores do not shrink the search. A cruder core (all nonzero entries, r791_core.py) is always
+24 of 24. (2) Instead, r792_cegar.py restores the pair stage for |K| = 3 with only the cheap rules (R179, R181 on
+D_p alone; no pair Groebner), whose cores involve only one circuit group and q. Seed 181 (about 7 minutes): 539
+full-pattern R181 blocks in q = 0, |K| = (1, 2, 3), still running; seed 191: 280 blocks and 40 full checks
+infeasible. No timeouts; no whole support finished yet. (3) pequalnp recheck: 'L-meta-136009 (#162457)', Outside
+L_meta 56635, V_meta 31864, L_lib 5974, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112; tensor/matching/induced-named
+files unchanged; no overlap.
