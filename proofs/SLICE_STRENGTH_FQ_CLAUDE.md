@@ -1680,3 +1680,11 @@ Zeroing one coordinate of p's shared vectors only ever breaks constraints of nei
 ## Round 728: read-off and index moves (F081, F082)
 
 Direct carrier read-off from reduced solutions fails (F081), consistent with F071. The radius-1 exchanges have a clean structure (r728_r1.txt): two rank-2 'pure pair' groups whose pure cells at index k share a value, with k owned (SDR) by a rank-1 group; zeroing the shared coordinate makes both cells vanish and both rank-2 groups drop to their SDR indices. The global index-k move (F082) covers about 97% of solutions; the rest need additional status changes. Status: C713 (local exchange) remains true on all data; candidate explicit moves cover 96% (F080) and 97% (F082); a proof will have to combine deletion with re-optimisation of statuses at neighbours.
+
+
+## Round 729: Lemma K revisited
+
+Remark: by monotonicity of Q under adding groups, Lemma K for all subsupports is equivalent to 'block-fullness': if Q(Z) = r then some r groups form a full subsupport (iterate Lemma K; conversely, deleting a group outside a full r-subset keeps Q >= r). With Lemma F the full r-subset has a PIM, which is an induced matching of Z of size r, so Lemma K + Lemma F give C642 (as known). With (B, C) fixed, block-fullness is reachable iff the group matrices span only r dimensions (R150 iterated), i.e. the diagonal case of Lemma K' (81% of non-full F2 cases, round 699); the rest needs new (B, C).
+Data (experiments/s22/r729_K.py, r729_a.txt): 147 random tight connected two-cell-group d = 5 supports without PIM (all of deficiency 1): Lemma K holds in all (F2 SAT). The d = 6 run produced no completed case within the time budget (F2 SAT for Q >= r is slow there).
+pequalnp recheck (round 729): open-goat/pequalnp-proofs at 'L-meta-131357 (#147096)': L_meta 52776, V_meta 31102, R_meta 3949, L_lib 2965, L_pcx 535, L_gct 108, L_clb 106; tensor path only Defs/TensorRank.lean; no overlap.
+Next for Lemma K: a pattern-level analogue. In the hard case of R150 the d group matrices M_p (rank <= 2, r x r) are independent; look for zero-pattern necessary conditions of a restriction to <r> (sum_p A[i,p] M_p = E_ii, off-diagonal patterns in ker A) that force dependence of the M_p (then R150 gives a deletable group), and test them by SAT on small non-full supports.

@@ -1,0 +1,15 @@
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 10}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 20}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 30}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 40}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 50}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 60}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 70}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 80}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 90}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 100}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 110}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 120}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 130}
+PARTIAL {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 140}
+d 5 STATS {('deficiency', 1, 'Lemma K (some group deletable, F2)', True): 147}
