@@ -1936,3 +1936,4 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 
 ## Round 741 (2026-12-03)
 - F087: Lemma K absorption in codimension one: freeing the values of the supp-kappa groups gives a zero A-column in about 97% of cases, adding neighbour groups in 5710 of 5711.
+- d = 6 census: 229 of 696 chunks, 266577 supports without PIM; 24 admit a zero pattern, all non-tight.

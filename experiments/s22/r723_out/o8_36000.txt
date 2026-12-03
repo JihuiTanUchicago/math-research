@@ -1,0 +1,1 @@
+DONE 8 36000 40000 {'connected linear': 2577, 'no PIM': 2380} 46s
