@@ -287,3 +287,15 @@ reduced Groebner without independence (10 s). Seeds 181, 191 (about 15 minutes):
 UNSAT (seed 181: (2, 3) in 16.3 s; seed 191: (2, 3) in 61.4 s); every full check so far infeasible (6 and 45 checks,
 the 45 of seed 191 each under one second in the first minutes); both workers then spent more than 8 minutes inside the
 q = 0, |K| = (1, 2, 3) system. No whole support finished yet.
+
+Round 786. r787_cegar.py skips the pair and virtual stages when |K| = 3 (pair verdicts were mostly inconclusive) and
+sends the whole pattern to R176, R179, R181 and the reduced full check. Seeds 181, 191: q = 0, |K| = (1, 3) and (2, 3)
+UNSAT in 5.9 s and 7.8 s (seed 181) and 81.7 s and 31.6 s (seed 191); 38 full checks on seed 191, all infeasible.
+Then both workers stopped printing for more than 8 minutes inside the |K| = (1, 2, 3) system, one at 47% memory: the
+reduced check expanded the Rabinowitsch product BEFORE its time limit was armed, and R181 had no time limit. Fixed in
+r787_reduce.py (alarm armed before any expansion, a required factor that is identically zero decides at once, R181
+wrapped with a 30 s limit as safe_rule). Rechecked on the two round 784 dumps: r785_dump_4_191_1 with independence
+infeasible in 0.7 s (the independence determinant vanishes identically after the substitutions: the diagonals are
+forced dependent), without independence feasible (0.5 s); r785_dump_4_181_1 infeasible with (12.3 s) and without
+(2.3 s) independence. A version with one auxiliary variable per non-monomial factor was tried and was much slower
+(no result within 200 s on the 191 dump), so the single product is kept. Workers restarted.

@@ -1,0 +1,114 @@
+SYS 0 () unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (1,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (2,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 19 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 19 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 18 of 24
+RULE fired (3,) core 18 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 20 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 12 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 18 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 12 of 24
+RULE fired (3,) core 22 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 24 of 24
+RULE fired (3,) core 22 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 22 of 24
+RULE fired (3,) core 20 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 17 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 18 of 24
+RULE fired (3,) core 16 of 24
+RULE fired (3,) core 16 of 24
+SYS 0 (3,) unsat 0.6 {'pair checks': 0, 'pair cores': 6, 'rule': 47, 'pair subst': 3, 'pair binom': 6, 'binom': 6} vcache 0
+RULE fired (1, 2) core 14 of 24
+RULE fired (1, 2) core 19 of 24
+PAIR 1 False 0.1
+PAIR 1 False 0.2
+RULE fired (1, 2) core 16 of 24
+RULE fired (1, 2) core 16 of 24
+PAIR 1 None 0.1
+RULE fired (1, 2) core 14 of 24
+RULE fired (1, 2) core 15 of 24
+RULE fired (1, 2) core 15 of 24
+RULE fired (1, 2) core 16 of 24
+RULE fired (1, 2) core 5 of 24
+RULE fired (1, 2) core 14 of 24
+RULE fired (1, 2) core 9 of 24
+RULE fired (1, 2) core 20 of 24
+RULE fired (1, 2) core 17 of 24
+RULE fired (1, 2) core 18 of 24
+RULE fired (1, 2) core 15 of 24
+RULE fired (1, 2) core 14 of 24
+RULE fired (1, 2) core 20 of 24
+RULE fired (1, 2) core 22 of 24
+RULE fired (1, 2) core 21 of 24
+RULE fired (1, 2) core 11 of 24
+RULE fired (1, 2) core 5 of 24
+RULE fired (1, 2) core 7 of 24
+RULE fired (1, 2) core 6 of 24
+RULE fired (1, 2) core 19 of 24
+PAIR 1 False 0.1
+RULE fired (1, 2) core 15 of 24
+RULE fired (1, 2) core 20 of 24
+RULE fired (1, 2) core 15 of 24
+RULE fired (1, 2) core 15 of 24
+PAIR 1 None 0.1
+RULE fired (1, 2) core 16 of 24
+RULE fired (1, 2) core 16 of 24
+PAIR 1 False 0.1
+RULE fired (1, 2) core 19 of 24
+RULE fired (1, 2) core 22 of 24
+RULE fired (1, 2) core 18 of 24
+RULE fired (1, 2) core 11 of 24
+RULE fired (1, 2) core 18 of 24
+RULE fired (1, 2) core 17 of 24
+RULE fired (1, 2) core 17 of 24
+RULE fired (1, 2) core 17 of 24
+RULE fired (1, 2) core 11 of 24
+RULE fired (1, 2) core 15 of 24
+PAIR 1 False 0.1
+PAIR 1 None 0.1
+PAIR 1 False 0.1
+PAIR 1 False 0.1
+RULE fired (1, 2) core 20 of 24
+RULE fired (1, 2) core 12 of 24
+RULE fired (1, 2) core 22 of 24
+PAIR 1 None 0.1
+RULE fired (1, 2) core 19 of 24
+RULE fired (1, 2) core 24 of 24
+RULE fired (1, 2) core 16 of 24
+RULE fired (1, 2) core 20 of 24
+RULE fired (1, 2) core 19 of 24
+RULE fired (1, 2) core 7 of 24
+RULE fired (1, 2) core 5 of 24
+RULE fired (1, 2) core 20 of 24
+RULE fired (1, 2) core 16 of 24

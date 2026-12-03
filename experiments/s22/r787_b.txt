@@ -1,0 +1,25 @@
+SYS 0 () unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (1,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (2,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+SYS 0 (3,) unsat 0.0 {'pair checks': 0, 'pair cores': 0} vcache 0
+RULE fired (1, 2) core 11 of 24
+RULE fired (1, 2) core 6 of 24
+RULE fired (1, 2) core 10 of 24
+RULE fired (1, 2) core 6 of 24
+RULE fired (1, 2) core 12 of 24
+PAIR 1 None 0.0
+PAIR 1 None 0.0
+PAIR 1 None 0.1
+RULE fired (1, 2) core 12 of 24
+PAIR 1 None 0.1
+PAIR 2 None 0.1
+SUBST fired (1, 2) zero entry core 22
+PAIR 1 None 0.0
+RULE fired (1, 2) core 10 of 24
+PAIR 1 None 0.0
+PAIR 1 None 0.1
+PAIR 2 None 0.1
+SUBST fired (1, 2) monomial core 10
+PAIR 1 None 0.1
+PAIR 2 None 0.1
+SUBST fired (1, 2) monomial core 21
