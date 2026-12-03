@@ -3,7 +3,7 @@
 # variables, pairwise exactly-one / at-most-one clauses). Verified against r722_sat on d <= 5 data before use.
 import itertools
 from pysat.solvers import Minisat22
-def reduced_model(H, fix=None, force=None, need_r2=False, maxr2=None):
+def reduced_model(H, fix=None, force=None, need_r2=False, maxr2=None, zassign=None, want_z=False):
     off = ('rank2', 'outdiag')
     d = 1 + max(x[0] for x in H)
     G = [[] for _ in range(d)]
@@ -65,6 +65,10 @@ def reduced_model(H, fix=None, force=None, need_r2=False, maxr2=None):
         p, allowed = force; cl.append([CASE[p][k] for k in allowed])
     if need_r2:
         cl.append([CASE[p][k] for p in range(d) for k, o in enumerate(opts) if len(o[0]) == 2])
+    if zassign:
+        for (k, v, i), val in zassign.items():
+            var = ZB[v][i] if k == 'b' else ZC[v][i]
+            cl.append([var] if val else [-var])
     if maxr2 is not None:
         from pysat.card import CardEnc
         lits = [CASE[p][k] for p in range(d) for k, o in enumerate(opts) if len(o[0]) == 2]
@@ -72,5 +76,13 @@ def reduced_model(H, fix=None, force=None, need_r2=False, maxr2=None):
     with Minisat22(bootstrap_with=cl) as S:
         if not S.solve(): return None
         m = set(l for l in S.get_model() if l > 0)
-        return [next(k for k in range(len(opts)) if CASE[p][k] in m) for p in range(d)], opts
+        cs = [next(k for k in range(len(opts)) if CASE[p][k] in m) for p in range(d)]
+        if not want_z: return cs, opts
+        z = {}
+        for v in range(nb):
+            for i in range(d): z[('b', v, i)] = ZB[v][i] in m
+        for u in range(ncv):
+            for i in range(d): z[('c', u, i)] = ZC[u][i] in m
+        sdr = [next(i for i in range(d) if PI[p][i] in m) for p in range(d)]
+        return cs, opts, z, sdr
 

@@ -1670,3 +1670,8 @@ R161: inspecting the R157/R158 proof shows it only uses the four C712 rule famil
 ## Round 726: radius-1 exchange (C713)
 
 Pattern-level rank reduction is local in all data: freeing a rank-2 group together with its neighbours always allows making it rank one while decreasing the number of rank-2 groups (C713). The radius-1 cases seen are pairs of rank-2 groups sharing an index: both drop to rank one on their other indices simultaneously. Proof plan for C713: (a) if a rank-2 group p on {i, j} has, at its SDR index i, a carrier cell whose vectors can be pinned to e_i without breaking the four rules on neighbours, take p rank one (radius 0); (b) otherwise the obstruction is a neighbour q that needs index i or a shared vector supported on j; show that q is then rank two on {i, k} or rank one at i, and that the pair (p, q) can be re-assigned to ({j}, {k}) or swapped; formalise as an alternating-path argument on the bipartite graph groups-indices given by the supports.
+
+
+## Round 727: anatomy of the exchange (F080)
+
+Zeroing one coordinate of p's shared vectors only ever breaks constraints of neighbouring groups (their diagonal carrier or an off-diagonal pairing that used the deleted coordinate), never of p itself. Proof direction for C713: show that a neighbour q broken by the deletion of coordinate j of a shared vector v can itself be repaired, by setting the partner term in its pairing to zero (zeroing a coordinate of q's other vector) or by moving q's carrier to its other cell, and that such repairs do not propagate beyond radius 1 when the rank-2 count is allowed to drop (C713 data: radius 1 always suffices). The case to understand first: neighbour q of rank 2 sharing index j with p (the radius-1 pattern of round 726).
