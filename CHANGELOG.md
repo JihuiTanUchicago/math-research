@@ -1900,3 +1900,8 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 
 ## Round 731 (2026-12-03)
 - C714 (new): one rank-2 group can always be made rank one with all other cases fixed (35,821 solutions, d = 5, 6); plain deletion fails in about 2.7%, re-solving p's own vector statuses fixes most of those.
+
+## Round 732 (2026-12-03)
+- R162 (PENDING AUDIT): pattern-level Laplace deletion (delete an index and its SDR owner; the reduced system survives).
+- F084: re-insertion after R162 using read-off PIMs fails for about 1% of solutions.
+- LITERATURE: pequalnp recheck (no overlap).

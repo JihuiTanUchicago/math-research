@@ -1,0 +1,1 @@
+d 5 STATS {'rest has rank-2 groups': 313064, ('j: every read-off PIM of the rest extends', False): 2936, ('j: every read-off PIM of the rest extends', True): 210435, ('read-off choices exist', True): 213371, ('solution: some j with every read-off extending', False): 23388, ('solution: some j with every read-off extending', True): 81899}

@@ -570,6 +570,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R159 <- linear algebra (Laplace expansion); fullness passes to Z - G_q for suitable q (induction tool for Lemma F).
 - R160 <- R149, R154, R155; SAT zero-pattern certificate + symmetry-reduced d = 5 census; Lemma F for d <= 5 over every field.
 - R161 <- R157, R158 (proof uses only the C712 rule families); C712 reduces to pattern-level rank reduction.
+- R162 <- C712 rules; pattern-level analogue of R159 (deletion of an index and its SDR owner); induction tool for C712.
 - R148 <- R146 (PIM), round 680 structure (J_p unicyclic), Q(W) = 1; partial C676.
 - R147 <- R146; explains why R136 needs unbounded deficiency d - target.
 - R146 <- (self-contained); answers C682 negatively for hardness: the full-factor route (C676) gives only polynomial cases.
