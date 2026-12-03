@@ -2117,11 +2117,8 @@ Seven factors of pure rank 13 multiply to the full first row and second-row indi
 - Round 783: R181 linear substitution propagator (r783_subst.py) decides all five infeasible timeout dumps automatically, silent on the two exact-feasible patterns and on 215 random feasible instances. CEGAR r784_cegar.py: seed 181 |K| = 1 system 0.6 s (from 43.4 s). pequalnp recheck: no overlap.
 - Round 784: R181 cores (r785_subst.py); r785_cegar.py without pair/circuit Groebner: several |K| = 2 systems now close in 3 to 71 s (seed 191 (1, 2): 498 s timeout -> 22.6 s); two new timeout dumps (r785_dump_4_191_1, |K| = (1, 3); r785_dump_4_181_1, |K| = (1, 2, 3)) on which R181 stalls.
 - Round 785: R182 reduced exact check (r785_reduce.py): the two stalled dumps decided in 1.9 s and 20.2 s (one infeasible only with independence). CEGAR r786_cegar.py with reduced checks: all q = 0 systems with |K| <= 2 UNSAT on seeds 181, 191; full checks now sub-second; |K| = 3 system is the current cost.
-<<<<<<< Updated upstream
 
 ### R034: certified two-sided repair tests
 
 Any full repair of the recorded rank-13 ten-term witness must change monomials involving at least three of the ten coordinates outside the four missing quartets. Forty local spaces have direct coefficient certificates and five have independently replayed clause proofs. The unrestricted rank-13 prefix 03 timed out after strengthening. All 54 leaves remain open. [Proof, traces and full scope](experiments/exterior-lb/r034_generalization/decision_p7/TWO_SIDED_PATCH.md).
-=======
 - Round 786: |K| = 3 systems skip the pair stage (r787_cegar.py); found and fixed an unguarded expansion in the reduced check and an unguarded R181 call that stalled both workers (r787_reduce.py); r785_dump_4_191_1: independence determinant vanishes identically after substitution. Workers restarted; no whole support finished yet.
->>>>>>> Stashed changes
