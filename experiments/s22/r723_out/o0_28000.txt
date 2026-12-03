@@ -1,0 +1,1 @@
+DONE 0 28000 32000 {'connected linear': 1524} 0s

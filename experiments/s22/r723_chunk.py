@@ -6,7 +6,7 @@ import sys, os, itertools, time, pickle
 from collections import Counter
 from r723_fast import twosat_fast as twosat
 from r666_lin import tight_lp
-from r722_sat import sat_full_pattern
+from r724_sat import sat_full_pattern_fast as sat_full_pattern
 NC, D = 12, 6
 grp = lambda x: x // 2
 cache = 'r723_out/data.pkl'

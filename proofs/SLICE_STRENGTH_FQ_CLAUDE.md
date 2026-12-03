@@ -1717,3 +1717,8 @@ Data (experiments/s22/r736_owner.py, r736_a.txt, r736_b.txt; random tight suppor
 - the owner q of the other index j is a neighbour of p in 171740 of 182595 (d = 5) and 49711 of 53223 (d = 6) cases; q is itself rank 2 in 32051 and 10315 cases.
 Interpretation: a split rank-2 group lends its cell y to index j, which q also carries; the local exchange (C713) has to decide which of p's cells survives. This is the configuration to analyse exhaustively next (a split rank-2 group, the owner of its other index, and their shared values).
 pequalnp recheck (round 736): 'L-meta-125384 (#147297)': L_meta 52933, V_meta 31128, R_meta 3949, L_lib 2973, L_pcx 535, L_gct 108, L_clb 108; tensor path only Defs/TensorRank.lean; no overlap.
+
+
+## Round 737: d = 6 census running (Lemma F for d = 6)
+
+The split-lemma idea (replace a split rank-2 group by two one-cell groups) does not fit the framework (it changes the balance of groups and indices), so this round started the d = 6 census instead: r723_chunk.py now uses the faster encoder r724_sat.py; r737_drive.py runs missing chunks (29 b-orbits x 93255 c-matchings, 696 chunks of 4000 c-matchings) resumably. After two 9-minute batches on both cores: 106 of 696 chunks done (the easy, sparse ones first); 194976 connected linear supports checked, 60766 without PIM, none with a feasible zero pattern so far. To be continued in later rounds; when complete with no tight pattern, Lemma F holds for d <= 6 over every field.
