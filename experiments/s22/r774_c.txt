@@ -1,0 +1,3 @@
+added group 3 with SDR index 0
+vars 22 eqs 22
+RESULT r773_dump_0.pkl infeasible 149

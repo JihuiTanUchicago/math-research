@@ -1,0 +1,2 @@
+vars 22 eqs 15
+RESULT r773_dump_1.pkl infeasible 184

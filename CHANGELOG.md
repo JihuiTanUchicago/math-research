@@ -2105,3 +2105,4 @@ Seven factors of pure rank 13 multiply to the full first row and second-row indi
 - Round 772: virtual-pair checks rarely block; joint circuit Groebner (|K| = 2) still times out at 90 s; sympy is the bottleneck.
 - LITERATURE: pequalnp recheck (no overlap).
 - Round 773: dumped the |K| = 2 joint systems that time out and probed them numerically (r773_num*.py): one degenerates (suggesting infeasible), one inconclusive; exact decision pending.
+- Round 774: the two timed-out |K| = 2 systems decided exactly: dump 1 circuit-infeasible (184 s); dump 0 circuit-FEASIBLE (explicit rational point, r774_explicit.py) but infeasible with the remaining group (149 s): the obstruction is radius 1, not circuit-local.

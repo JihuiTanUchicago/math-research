@@ -86,3 +86,21 @@ coordinates written as exp(w), so they stay nonzero, and the diagonal targets no
   coordinate ratio 1.6e4: inconclusive (possibly a solution, possibly a path to a point at infinity).
 So the timeouts are not obviously feasible; the next step is an exact decision for these two systems (long Groebner run in
 the background, or an exact rational point near the numeric one).
+
+Round 774: dump 0 decided by hand. Support {(0,1,3), (0,3,0), (1,2,3), (1,0,0), (2,3,1), (2,0,2), (3,2,2), (3,1,1)},
+q = 0, circuit groups 1 (SDR index 2) and 2 (SDR index 1), pattern from the CEGAR. Solving the pair equations by hand
+(u = b_2 + N_1 b_1 must be a multiple of e_0, v = b_0 + N_1 b_3 has v_1 = 0, c_1 + N_2 c_0 = lambda c_2, ...) gives an
+explicit rational point (experiments/s22/r774_explicit.py): all coordinates have exactly the prescribed zero pattern,
+M_1 + 7 M_0 = diag(5, 0, 25), M_2 - 3 M_0 = diag(-3, 24, -15). So the circuit subsystem is FEASIBLE: the obstruction is
+not local to the circuit. The remaining group 3 (cells (3,2,2), (3,1,1), outside the circuit, SDR index 0) then has
+M_3 = (b_2 + lambda b_1) c_2^T, a rank-one matrix with nonzero off-diagonal entry (1, 0) = (lambda - N_1) b_1[1] c_2[0]
+(in the explicit point M_3 = [[0,0,0],[-10,-40,0],[0,0,0]]), so on this pattern the full system fails because of the
+neighbouring group: a radius-1 obstruction, as C716 and F097 suggested. Consequence for the d = 4 certificate: exact
+checks must include the circuit and its neighbours (at d = 4 usually the whole support).
+Exact verdicts (sympy Groebner over Q, single Rabinowitsch variable, first diagonal target normalized to 1):
+- dump 1 (circuit only): infeasible, 184 s (experiments/s22/r774_gb.py, r774_b.txt): a circuit-local obstruction that
+  simply needed more than 90 s.
+- dump 0 with the fourth group added (its matrix diagonal with nonzero entry at the remaining index): infeasible, 149 s
+  (r774_full.py, r774_c.txt), confirming the radius-1 obstruction.
+Plan: in the CEGAR, after the pair, virtual-pair and circuit checks, run the full exact check (all groups; d = 4 has only
+one non-circuit group when |K| = 2) with a 300 s limit and greedy cores on the circuit-plus-neighbour pattern.
