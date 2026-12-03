@@ -1,5 +1,7 @@
 *.aux
 *.log
 *.out
+*.toc
 *.pdf
 !papers/*.pdf
+!proofs/*.pdf
