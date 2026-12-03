@@ -249,3 +249,7 @@ open-goat/pequalnp-proofs at 'L-lib-7831 (#156323)' (2026-12-03 +0200): Outside 
 ## Round 764: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-lib-8392 (#157062)' (2026-12-03 +0200): Outside L_meta 56504, V_meta 31701, R_meta 3949, L_lib 3798, L_pcx 539, L_clb 111, L_gct 109. New rank-named helpers are in proof complexity (LiftRankPlan/Small/Width: lifting with inner-product gadgets over F2; LowRankBlock; MonoRank: slices of down-closed families). Tensor path still only Defs/TensorRank.lean. No overlap with subrank or induced matchings.
+
+## Round 768: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-lib-8617 (#157400)' (2026-12-03 +0200): Outside L_meta 56527, V_meta 31701, L_lib 4064, R_meta 3949, L_pcx 539, L_gct 117, L_clb 111. No new tensor, subrank or induced-matching files (same name matches as before). No overlap.

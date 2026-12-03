@@ -2082,3 +2082,8 @@ All 54 unrestricted leaves and the overlapping rank-nine parent returned UNKNOWN
 ## Round 767 (2026-12-03)
 - |K| = 2 (d = 4): exact checks (r767_circ.py) show the circuit subsystem (groups q, p_l, p_m) alone is infeasible in 10 of 12 sampled pattern solutions (2 timeouts); the obstruction is local to the circuit. Weighted Sylvester on the circuit adds nothing at r = 3; next: case analysis by sides of the two pairs.
 - F096 (ERROR CORRECTION): the codimension-one normal form A = [I | N] of rounds 759-766 is not WLOG (targets are independent diagonal matrices D_p, not E_pp). Withdrawn: the |K| = 1 certifications (round 763 CEGAR, round 766 R174 consequence), F094's image-level analysis, F093's merging claim. Kept: the Sylvester lemma itself, the reformulation of codimension-one Lemma K, the F2 statistics from actual restrictions.
+
+## Round 768 (2026-12-03)
+- F096 confirmed on F2 data: D_p = M_p + N_p M_q diagonal and independent in all hard codimension-one cases; single units only in about a third.
+- Corrected codimension-one pattern system (r768_sys.py): K empty never satisfiable on sampled d = 4 supports with nu_ind = 2 (consistent with Lemma F), |K| = 1 satisfiable on about half, |K| >= 2 on all; exact structure needed.
+- LITERATURE: pequalnp recheck (no overlap).

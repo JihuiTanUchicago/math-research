@@ -2473,3 +2473,20 @@ neither the b- nor the c-vectors are parallel outside l, impossible under the ta
 that the normal form A = [I | N] of round 759 is not WLOG (see F096). Correct normal form: M_p + N_p M_q = D_p,
 D_p independent diagonal matrices (p in R), so codimension-one Lemma K is "Lemma F with one extra group q added to the
 circuit groups". The |K| = 1 results of rounds 763 and 766 are withdrawn as proofs.
+
+## Round 768: corrected codimension-one setting
+
+Sanity check of F096 on F2 hard codimension-one restrictions (experiments/s22/r768_check.py, r768_a.txt, r768_b.txt):
+D_p = M_p + N_p M_q is diagonal and the D_p are independent in all 1070 + 1153 cases, and all D_p are single units
+only in 315 + 65 and 328 + 74 + 4 of them (about a third): the old normal form covered only that special case.
+Corrected pattern system (experiments/s22/r768_sys.py): Lemma F's rules for groups outside the circuit K, for circuit
+groups the 4 cells of p and q summing to a diagonal D_p (never exactly one nonzero term off the diagonal, carrier at the
+SDR index), SDR over R; all q and all K (including K empty, i.e. q deleted). On 4925 + 4947 sampled tight connected
+d = 4 supports with nu_ind = 2 (r768_c.txt, r768_d.txt): K empty is never satisfiable (as Lemma F requires: a full
+restriction of Z - G_q would give an induced matching of size 3), |K| = 1 is satisfiable on about half (2460 and 2473),
+|K| = 2, 3 on all. So the corrected setting is "Lemma F with one extra group q whose two cells are added, with weights
+N_p, to every circuit group p"; the pattern rules see almost nothing of the extra structure.
+Next: transfer R172's proof (shielding, owner structure) to this setting: q's two cells are shared by all circuit
+groups; a circuit group has 4 cells, but two of them (q's) are common to all, which is much more rigid than a 4-cell
+group. Look for the analogue of the two-cell group lemma: for each circuit group p, D_p = M_p + N_p M_q with D_p
+diagonal; subtracting two such equations, (D_p / N_p) - (D_p' / N_p') = M_p / N_p - M_p' / N_p' eliminates q.

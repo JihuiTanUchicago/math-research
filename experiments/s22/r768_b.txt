@@ -1,0 +1,8 @@
+STATS
+372 ('D_p diagonal', True, 'independent', True, 'all D_p single units', False, '|K|', 1)
+328 ('D_p diagonal', True, 'independent', True, 'all D_p single units', True, '|K|', 1)
+297 ('D_p diagonal', True, 'independent', True, 'all D_p single units', False, '|K|', 2)
+74 ('D_p diagonal', True, 'independent', True, 'all D_p single units', True, '|K|', 2)
+74 ('D_p diagonal', True, 'independent', True, 'all D_p single units', False, '|K|', 3)
+4 ('D_p diagonal', True, 'independent', True, 'all D_p single units', False, '|K|', 4)
+4 ('D_p diagonal', True, 'independent', True, 'all D_p single units', True, '|K|', 3)
