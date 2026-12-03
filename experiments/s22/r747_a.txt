@@ -1,0 +1,1 @@
+d 5 STATS {('qshares', False, 'cycles', (False, False), 'found', True): 2340, ('qshares', True, 'cycles', (False, False), 'found', True): 78795, ('qshares', True, 'cycles', (False, True), 'found', True): 5749, ('qshares', True, 'cycles', (True, False), 'found', True): 5761}

@@ -1756,3 +1756,72 @@ Computational status: Lemma F certified for d <= 5 (every field); d = 6 census a
 Failed shortcuts (F070-F088): read-off rules, explicit exchange moves, Laplace induction with re-insertion, class-wise moves, pattern relaxation for non-full restrictions, private-value criteria: each covers 96-99% of cases.
 
 Most promising next proof attempt: C714 (exactly one rank-2 group). Reason: with one rank-2 group p on {i, j} (SDR index i, j owned by q), every other group is rank one with a fixed type, so the whole structure is R158's typed orientation problem except at p. Reformulation: after fixing the other cases, a solution with p rank one exists iff for some type t of p the typed orientation problem (H_c on b-values of type-c groups, H_b on c-values of type-b groups, bad cells, forced ends) is solvable. The given solution with p rank two tells us: p's two cells x (carrier of i) and y (carrier of j, sharing index j with q) satisfy the pairing rules at (i, j), (j, i) and the rules with all neighbours. Plan: (1) enumerate, by SAT on small local configurations (p, q and the groups sharing values with p's cells, all other values private), the possible local status patterns of a one-rank-2-group solution; (2) for each, give the explicit rank-one replacement of p (type and which coordinates of p's vectors change) and check that it extends unchanged outside radius 0; (3) collect the finitely many local configuration types into a lemma. If the local configuration types are finite and each has an explicit replacement, C714 is proved, giving Lemma F for full restrictions with at most one rank-2 group.
+
+## Round 747: a global orientation argument for C714; proof when q has no cross-type contact with p (R164)
+
+Setting. A reduced C712 solution (four pattern rules) on a support Z with two cells per group, exactly one group p
+with a rank-2 case S_p = {i, j} (SDR index of p is i), all other groups rank-1 with types; q is the group whose SDR
+index is j. Write x, y for the cells of p. Pattern facts used (all from the four rules, as in R161):
+(F1) b_x, b_y, c_x, c_y vanish outside {i, j} (case zeroing of the rank-2 case); both cells are non-vanishing.
+(F2) a non-vanishing cell w of a type-b group g has b_w supported on {i_g}; of a type-c group, c_w on {i_g}.
+(F3) R158/R161 propagation: if a group f of a path of H_c is forced and the groups between f and a vertex v of the
+     path are free type-c groups, then the b-vector at v is nonzero at i_f (pairing rule on the vanishing
+     (i_f, i_g) entries). Dually in H_b.
+
+Definition. q has cross-type contact with p if q is of type b and a non-vanishing cell of q shares its b-value with
+a cell of p, or q is of type c and a non-vanishing cell of q shares its c-value with a cell of p.
+
+Observation 1 (all exceptional interactions go through q). By (F1) and (F2), a non-vanishing cell w of a type-b
+group g sharing its b-value with a cell of p has i_g in {i, j}; i_g != i (distinct representatives), so g = q.
+Dually for type c and c-values. Hence, without cross-type contact: the b-values of p are shared only with cells of
+type-c groups (so p is an extra edge e_c = (b_x, b_y) of H_c), the c-values only with type-b groups (p is an
+extra edge e_b = (c_x, c_y) of H_b), and neither cell of p is bad.
+
+Selection rule. Pick one cell per group: a non-vanishing non-bad cell in every typed group (as in R158) and any
+cell z of p. As in R158 part (2), an unpicked cell with both partners picked is non-vanishing and gives a
+contradiction unless it involves p; by Observation 1 the only remaining condition is
+(ii) the unpicked cell zbar of p must not have both its b-value and its c-value taken by other picked cells.
+So a PIM exists iff the two orientation problems on H_c' = H_c + e_c and H_b' = H_b + e_b (components other than
+those of e_c, e_b are solved by R158) have orientations with the same choice z at p satisfying (ii).
+
+Lemma (one path). Let P be the component of H_c' through e_c and suppose P is a path. Removing e_c splits P into a
+left part ending at b_x and a right part starting at b_y. p can take b_y iff no edge of the right part is forced
+toward p, and can take b_x iff no edge of the left part is forced toward p; within each part the remaining
+orientation problem has no p-edge, so it is solvable by R158 (a sub-path with both ends forced inward gives the
+R158 contradiction). If neither choice is possible, take the forced edges f (right) and g (left) nearest to p;
+the groups between are free, and (F3) gives b_y[i_f] != 0 and b_x[i_g] != 0, so by (F1) i_f, i_g in {i, j}, i.e.
+f = g = q, impossible. If exactly one choice is possible (P is "one-sided"), the forcing group is q, and q has
+type c. Moreover, if p is not one-sided in P, the set of feasible positions of the uncovered vertex is an interval
+containing both b_x and b_y, so for either choice z the vertex b_zbar can be left uncovered. If p is one-sided,
+say only z = x is possible (forced by q on the left), then b_y can still be left uncovered: an edge of the right part
+forced toward p would by (F3) be a second forcing group with index in {i, j}, i.e. q again, but q is one edge.
+So in every case some z is allowed with b_zbar uncovered, and when P is not one-sided both z are.
+The same holds for H_b' with c-vectors, where a one-sided path needs q of type b.
+
+Theorem R164 (C714 without cross-type contact). If q has no cross-type contact with p and the edges e_c, e_b do
+not both lie on cycles of H_c', H_b', the support has a perfect induced matching.
+Proof. q has one type, so at most one of P_c, P_b is one-sided (in the path case) or carries a forced group (in
+the cycle case: a forced group on the cycle propagates by (F3) to a vertex of p, so it is q). Case 1: both are
+paths. Say P_b is not one-sided (the other case is symmetric). Choose z allowed by P_c (exists by the Lemma),
+orient P_c accordingly, and orient P_b with p taking c_z and c_zbar uncovered (possible: P_b's feasible interval
+contains c_x and c_y). Then (ii) holds. Case 2: P_c is a cycle and P_b a path (or the dual). If the cycle has a
+forced group it is q of type c, so P_b is not one-sided; otherwise both orientations of the cycle are possible.
+If the cycle has a forced group, choose z by the cycle (b_zbar is then covered) and leave c_zbar uncovered in
+P_b, possible since P_b is not one-sided. If the cycle is free, choose z allowed by P_b with c_zbar uncovered (exists by
+the Lemma) and orient the cycle so that p takes b_z. QED (PENDING AUDIT).
+
+Data (experiments/s22/r747_glob.py, r747_cross.py; random tight connected supports with a PIM; the selection rule is
+checked by brute force over all picks). The selection rule finds a PIM in every reduced solution with exactly one
+rank-2 group: 92645 of 92645 (d = 5, r747_a.txt) and 22719 of 22719 (d = 6, r747_b.txt). Both e_c and e_b on cycles
+never occurred. R164's hypothesis (no cross-type contact) holds in 10724 of 25660 (d = 5, r747_c.txt) and 2643 of
+6356 (d = 6, r747_d.txt), about 42%. So C714 is reduced to the cross-type configurations, which are local to the
+pair (p, q): q's cell w shares a value with a cell of p, which forces that cell's vector to be a multiple of e_j.
+This contrasts with F089: the replacement is not local, but the obstruction to the direct global construction is.
+Next: (a) prove the selection rule in the cross-type case by a local p-q analysis plus the Lemma; (b) rule out
+both edges on cycles (or treat it).
+
+Round 747 addendum (experiments/s22/r747_avoid.py, r747_e.txt, d = 5): in every sampled one-rank-2 solution with
+cross-type contact (31352), exactly one cell of p has contact with q, and a PIM exists by the selection rule with p
+picking the other cell (31352 of 31352); without contact (22524) both cells are contact-free and the rule succeeds.
+Conjecture for next round: in the cross-type case p can always take its contact-free cell; this would complete C714.
+Census (round 747 workers): 400 of 696 chunks, 630707 supports without PIM, 40 admit a zero pattern, none tight.

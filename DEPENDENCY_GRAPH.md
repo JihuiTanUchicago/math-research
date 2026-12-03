@@ -572,6 +572,7 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R161 <- R157, R158 (proof uses only the C712 rule families); C712 reduces to pattern-level rank reduction.
 - R162 <- C712 rules; pattern-level analogue of R159 (deletion of an index and its SDR owner); induction tool for C712.
 - R163 <- C712 rules; pairing-free subsystem and its all-rank-1 type problem (2-SAT); pairing carries most of the contradiction.
+- R164 <- R158, R161 (propagation), R154 (rank-2 groups on coordinate planes); C714 without cross-type contact between p and q.
 - R148 <- R146 (PIM), round 680 structure (J_p unicyclic), Q(W) = 1; partial C676.
 - R147 <- R146; explains why R136 needs unbounded deficiency d - target.
 - R146 <- (self-contained); answers C682 negatively for hardness: the full-factor route (C676) gives only polynomial cases.

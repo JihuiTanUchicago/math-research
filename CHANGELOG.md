@@ -1964,3 +1964,8 @@ Two calibrated 819-dimensional pure fibers share an independently checked 78-qua
 - F089: C714 replacements are not determined by the local configuration of the rank-2 group (171 types; 99.3% local replacements; every type with a non-local outcome also occurs locally).
 - d = 6 census: 353 of 696 chunks, 537076 supports without PIM; 40 admit a zero pattern, all non-tight.
 - LITERATURE: pequalnp recheck (no overlap).
+
+## Round 747 (2026-12-03)
+- R164 (PENDING AUDIT): C714 holds when q has no cross-type contact with p and p's H_c, H_b edges are not both on cycles; global orientation argument (all non-R158 interactions go through q; q has one type).
+- Data: the direct selection rule finds a PIM in all 92645 (d = 5) and 22719 (d = 6) sampled one-rank-2 solutions; in all 31352 cross-type cases (d = 5) p can take its unique contact-free cell.
+- d = 6 census: 400 of 696 chunks, 630707 supports without PIM; 40 admit a zero pattern, all non-tight.
