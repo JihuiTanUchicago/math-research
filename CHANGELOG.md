@@ -2028,3 +2028,8 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 - LITERATURE: pequalnp recheck (no overlap).
 - Coverage of proved cases over all reduced solutions: uncovered 59152 of 1311672 (d = 4), 46565 of 744800 (d = 5); remaining: chains of length >= 3, chains into cycles, pairs plus further rank-2 groups.
 - d = 6 census: 679 of 696 chunks, 1294733 supports without PIM; 60 admit a zero pattern, all non-tight.
+
+## Round 756 (2026-12-03)
+- R172 (PENDING AUDIT, sketch): Lemma F in general via the uniform rule RC5 (shielding of groups with rank-2 owners, structure lemma, killers are i-cells, R168/R169/R171 for typed owners and cycles). Data: RC5 meets the feasible set in all 151537 (d = 4) and 104742 (d = 5) models of the previously uncovered class; RC2 (all off-cycle groups non-degenerate) fails in 1567 and 361 (non-vacuity).
+- R173 (PENDING AUDIT): d = 6 census complete (696 of 696 chunks): 1711989 connected linear supports, 1337124 without PIM, 60 with a feasible zero pattern, none tight. Lemma F certified for d <= 6 over every field.
+- Paper: Theorem R173 (d = 6) and Theorem R168-R171 (owner cycles, single owner pair) added.

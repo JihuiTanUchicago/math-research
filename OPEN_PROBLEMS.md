@@ -476,6 +476,8 @@ Round 754: R169 settles an isolated mutual owner pair (decoupling + tightness ex
 
 Round 755: the all-cycle case is proved (R169, R170, R171). Open: rank-2 groups off the owner cycles beyond R167/R168 (longer chains, several chains, chains hanging into cycles).
 
+Round 756: R172 gives a proof sketch of all remaining cases via rule RC5 (PENDING AUDIT; gaps to write out: several children of one group, 2-cycles with attached chains, vanishing cells). If R172 holds, Lemma F (C676) is proved over every field and route B reduces to Lemma K (C698/C716).
+
 ## C718: all-rank-2 solutions (round 754)
 
 A tight connected support with a reduced C712 solution in which every group has rank 2 has a perfect induced matching.

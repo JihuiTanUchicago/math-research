@@ -1,0 +1,66 @@
+# Round 756: uncovered class (>= 3 rank-2 groups, owner relation, not all on cycles). Feasible set F of rank-2 choices;
+# test candidate restrictions: RC1 = leaves non-degenerate + cycle groups non-i-cell (cycles >= 3); RC2 = RC1 + every
+# off-cycle group non-degenerate; RC3 = RC1 + off-cycle non-leaf groups avoid killing (take the cell whose values are
+# not shared with the unpicked cell of an owned predecessor), else non-degenerate.
+import sys, random, time, itertools
+from collections import Counter
+from r666_lin import tight_lp
+from r723_fast import twosat_fast
+from r752_enumlib import enum_models
+exec(open('r725_local.py').read().split('st = Counter()')[0].split('from r725_red import reduced_model')[1])
+CAP = int(sys.argv[4]); st = Counter(); t0 = time.time(); seen = set()
+def isPIM(pick, cells):
+    if len({c[1] for c in pick}) < len(pick) or len({c[2] for c in pick}) < len(pick): return False
+    Bs = {c[1] for c in pick}; Cs = {c[2] for c in pick}; P = set(pick)
+    return not any(c not in P and c[1] in Bs and c[2] in Cs for c in cells)
+while time.time() - t0 < T:
+    mb, mc = rand_matching(0.7), rand_matching(0.7)
+    if set(map(frozenset, mb)) & set(map(frozenset, mc)): continue
+    lb, lc = labels(mb), labels(mc); H = [(grp(x), lb[x], lc[x]) for x in range(n)]
+    key = tuple(sorted(H))
+    if key in seen or not connected(H) or not twosat_fast(H, d) or not tight_lp(H): continue
+    seen.add(key); G = [[x for x in H if x[0] == g] for g in range(d)]
+    for cases, opts, z, sdr in enum_models(H, cap=CAP):
+        R2 = [g for g in range(d) if len(opts[cases[g]][0]) == 2]
+        if len(R2) < 3: continue
+        own = {p: sdr.index([s_ for s_ in opts[cases[p]][0] if s_ != sdr[p]][0]) for p in R2}
+        if not any(own[p] in R2 for p in R2): continue
+        def cyc_of(p):
+            g, path = p, []
+            while g in R2 and g not in path: path.append(g); g = own[g]
+            return path[path.index(g):] if g in R2 else None
+        oncyc = {p: (cyc_of(p) is not None and p in cyc_of(p)) for p in R2}
+        if all(oncyc.values()): continue
+        typ = {g: opts[cases[g]][1] for g in range(d) if g not in R2}
+        sup = lambda kind, v: frozenset(t for t in range(d) if z[(kind, v, t)])
+        nonvan = {c: bool(sup('b', c[1])) and bool(sup('c', c[2])) for c in H}
+        bad = {}
+        for c in H:
+            if c[0] in R2: bad[c] = False; continue
+            if typ[c[0]] == 'c': bad[c] = nonvan[c] and any(e[0] in typ and typ[e[0]] == 'b' and nonvan[e] and e[1] == c[1] for e in H)
+            else: bad[c] = nonvan[c] and any(e[0] in typ and typ[e[0]] == 'c' and nonvan[e] and e[2] == c[2] for e in H)
+        base = [None if g in R2 else [c for c in G[g] if nonvan[c] and not bad[c]] for g in range(d)]
+        F = set()
+        for zz in itertools.product((0, 1), repeat=len(R2)):
+            cand = [[G[g][zz[R2.index(g)]]] if g in R2 else base[g] for g in range(d)]
+            if any(isPIM(list(pk), H) for pk in itertools.product(*cand)): F.add(zz)
+        def degen(c, p): return sup('b', c[1]) == {own_j[p]} or sup('c', c[2]) == {own_j[p]}
+        own_j = {p: [s_ for s_ in opts[cases[p]][0] if s_ != sdr[p]][0] for p in R2}
+        icell = lambda c, p: sup('b', c[1]) == {sdr[p]} or sup('c', c[2]) == {sdr[p]}
+        isleaf = {p: not any(own[h] == p for h in R2 if h != p) for p in R2}
+        def allowed(p, mode):
+            cells = [0, 1]
+            if oncyc[p]:
+                if len(cyc_of(p)) >= 3:
+                    ni = [k for k in cells if not icell(G[p][k], p)]
+                    return ni if ni else cells
+                return cells
+            if isleaf[p] or mode == 'RC2' or (mode == 'RC4' and own[p] in R2):
+                nd = [k for k in cells if not degen(G[p][k], p)]
+                return nd if nd else cells
+            return cells
+        for mode in ('RC1', 'RC2', 'RC4'):
+            A = set(itertools.product(*[allowed(p, mode) for p in R2]))
+            st[(mode, 'F meets rule set', bool(F & A))] += 1
+        st[('F nonempty', bool(F))] += 1
+print('d', d, 'supports', len(seen)); [print(v, k) for k, v in sorted(st.items(), key=str)]

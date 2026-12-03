@@ -2237,3 +2237,52 @@ r755_e.txt; d = 5 cap 400 on 1862 supports, r755_f.txt):
 The uncovered solutions have at least three rank-2 groups with an owner relation not all on cycles: chains of length
 >= 3, chains hanging into cycles, or owner pairs together with further rank-2 groups.
 Census (round 755 workers): 679 of 696 chunks, 1294733 supports without PIM, 60 admit a zero pattern, none tight.
+
+## Round 756: a uniform rule for all configurations (RC5) and a proof sketch of Lemma F in general (R172)
+
+Tests on the uncovered class (>= 3 rank-2 groups, an owner relation, not all on cycles; experiments/s22/r756_chain*.py,
+all reduced solutions, capped). F = feasible rank-2 choices (plain rule for typed groups). Candidate rule sets:
+- RC1 (leaves of the owner forest non-degenerate; cycle groups of cycles >= 3 take the non-i-cell): meets F in all
+  141301 (d = 4, r756_a.txt) and 117994 (d = 5, r756_b.txt) models.
+- RC2 (additionally every off-cycle group non-degenerate): fails in 1567 of 141301 (d = 4) and 361 of 117994 (d = 5);
+  the failing groups are those with a typed owner (F091 type).
+- RC4 (every off-cycle group with a rank-2 owner non-degenerate; groups with typed owner and children free): meets F in
+  all 145570 (d = 4, r756_c.txt).
+- RC5 (fully deterministic except 2-cycles): off-cycle groups with a rank-2 owner and all leaves take their
+  non-degenerate cell; cycle groups of cycles >= 3 their non-i-cell; a non-leaf group p with typed owner q takes its
+  non-i-cell if its i-cell kills a child (shares a value with the child's degenerate cell while q joins the other values),
+  otherwise its non-degenerate cell. RC5 meets F in all 151537 (d = 4, r756_d.txt) and 104742 (d = 5, r756_e.txt)
+  models.
+
+Proof sketch of RC5 (R172), assembling R164-R171.
+(a) Shielding. If p is rank-2 and its owner q_p is rank-2, both indices of Pi_p are SDR indices of rank-2 groups, so no
+typed forcing, typed cross contact or R166 segment through a typed group reaches the values of p: p interacts only by
+direct shares of single-coordinate vectors with its owner (on e_{j_p}) and with its children (on e_{i_p}).
+(b) Who touches whom. By the structure lemma S1-S3 a group has at most one i-cell (vector exactly on its SDR index) and
+one j-cell (vector exactly on its second index), and they differ; shares with the owner go through the j-cell, shares
+with children through the i-cell. The non-degenerate cell is the non-j-cell.
+(c) Shielded and leaf groups take their non-j-cell. Picks never collide: a pick shares no value with its owner's cells
+(it has no vector exactly on e_{j_p}), and a child's pick shares nothing with p (the child's pick is its non-j-cell).
+The unpicked j-cell x of p has values only toward its owner (and toward siblings, whose picks are non-j-cells and do not
+share it); the owner's pick takes at most one value of x unless a typed route exists, which by (a) needs the owner to have
+a typed owner.
+(d) Groups with typed owner q. Typed forcing and cross contact reach them only through q (R164/R165). A child's
+degenerate cell can lose both values only to the i-cell w of p, with one value shared directly and the other joined
+through q (the killer of R168; the direct share is on e_{i_p}, so the killer is the i-cell). If so, p takes its other
+cell, whose shape ({i_p, j_p} and e_{j_p}) prevents forcing and cross contact (R168 Step 4); otherwise p takes its R165
+cell, the non-degenerate one.
+(e) Owner cycles. Cycles of length >= 3 take non-i-cells (R171); attached children share only with a cycle group's
+i-cell, which stays unpicked and loses at most one value (to its cycle predecessor); 2-cycles take a pair-local choice,
+nonempty by tightness (R169).
+(f) Typed groups: as in R158; their interactions with rank-2 groups go only through owner relations (Observation 1).
+This gives Lemma F for every full restriction of a tight two-cell-group support over every field, hence (with R149) Lemma
+F in general. Status PENDING AUDIT: steps (c)-(e) with several children, 2-cycles with attached chains, and vanishing
+cells are sketched only; the data above are the evidence that the rule is right.
+
+## Round 756: d = 6 census complete (R173)
+
+All 696 chunks (29 b-orbits x 93255 c-matchings, experiments/s22/r737_drive.py over r723_chunk.py, outputs in
+r723_out/) are DONE: 1711989 connected linear supports with two cells per group, 1337124 without a perfect induced
+matching; the four-rule zero-pattern system is satisfiable on 60 of these, and none of the 60 is tight. With R149
+(minimal counterexamples are connected with two cells per group) and the argument of R160, Lemma F holds for d = 6 over
+every field (R173). This is a computer-checked case independent of the sketch R172.

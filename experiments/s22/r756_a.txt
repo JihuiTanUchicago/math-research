@@ -1,0 +1,5 @@
+d 4 supports 2422
+141301 ('F nonempty', True)
+141301 ('RC1', 'F meets rule set', True)
+1567 ('RC2', 'F meets rule set', False)
+139734 ('RC2', 'F meets rule set', True)

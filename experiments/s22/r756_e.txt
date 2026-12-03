@@ -1,0 +1,5 @@
+d 5 supports 4045
+104742 ('F nonempty', True)
+104742 ('RC1', 'F meets rule set', True)
+104742 ('RC4', 'F meets rule set', True)
+104742 ('RC5', 'F meets rule set', True)

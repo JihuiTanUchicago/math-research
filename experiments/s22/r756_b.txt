@@ -1,0 +1,5 @@
+d 5 supports 4516
+117994 ('F nonempty', True)
+117994 ('RC1', 'F meets rule set', True)
+361 ('RC2', 'F meets rule set', False)
+117633 ('RC2', 'F meets rule set', True)

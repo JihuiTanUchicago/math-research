@@ -580,6 +580,8 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R169 <- R158, R164, R166, tightness (the crossed parity support is not tight); isolated mutual owner pair.
 - R170 <- R158, R166, R169; owner cycles decouple; reduces cycles to C718 (all-rank-2, single owner cycle).
 - R171 <- R169, R170, structure lemma (S1-S3); owner cycles of length >= 3; closes C718 and the all-cycle case of Lemma F.
+- R172 <- R158, R164-R171, R149; Lemma F in general (sketch): uniform rule RC5.
+- R173 <- R149, R160 method; d = 6 census complete (Lemma F certified d <= 6).
 - R148 <- R146 (PIM), round 680 structure (J_p unicyclic), Q(W) = 1; partial C676.
 - R147 <- R146; explains why R136 needs unbounded deficiency d - target.
 - R146 <- (self-contained); answers C682 negatively for hardness: the full-factor route (C676) gives only polynomial cases.
