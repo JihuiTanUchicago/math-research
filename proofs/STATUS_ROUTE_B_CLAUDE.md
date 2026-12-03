@@ -299,3 +299,15 @@ infeasible in 0.7 s (the independence determinant vanishes identically after the
 forced dependent), without independence feasible (0.5 s); r785_dump_4_181_1 infeasible with (12.3 s) and without
 (2.3 s) independence. A version with one auxiliary variable per non-monomial factor was tried and was much slower
 (no result within 200 s on the 191 dump), so the single product is kept. Workers restarted.
+
+Round 787: engineering only, no new mathematical result. The |K| = 3 stalls of round 786 persisted after the first fix.
+Stage logging (STAGE lines in r788_cegar.py) located them inside R181 on |K| = 3 patterns: the 30 s alarm did not fire
+because expression swell kept the interpreter in long C-level operations (memory grew to 23%). Fixes: R181 now stops
+(returns 'stuck', handing over to the reduced check) once a solved value exceeds 400 operations, and the zero test uses
+together/numer/expand instead of simplify (r788_subst.py); the timeout exceptions now derive from BaseException so that
+no library code can swallow them; the determinant and all substitutions of the reduced check run under its alarm
+(r788_reduce.py); R179 calls are time-guarded. On the six recorded dumps the new code gives the same verdicts
+(four infeasible by R181 in 0.2 to 0.3 s, two by the reduced check in 0.5 s and 13.1 s). Workers restarted (seeds 181,
+191); after 4 minutes both are past the R181 stage of |K| = (1, 2, 3) and inside reduced full checks.
+pequalnp recheck (round 787): 'L-lib-10916 (#161836)', Outside L_meta 56590, V_meta 31860, L_lib 5638, R_meta 3949,
+L_pcx 539, L_gct 121, L_clb 112; tensor/matching/induced-named files unchanged; no overlap.
