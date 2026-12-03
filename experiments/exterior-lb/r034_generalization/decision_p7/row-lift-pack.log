@@ -1,0 +1,5 @@
+individually liftable triples on three distinct blocks 21
+packing 0 actual lift dimension 0 largest subset 0 mask 0
+packing 1 actual lift dimension 1 largest subset 1 mask 2
+packing 2 actual lift dimension 2 largest subset 2 mask 3
+permutation count by maximum disjoint packing [(0, 336), (1, 2352), (2, 2352)]

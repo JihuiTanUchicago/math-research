@@ -1,0 +1,4 @@
+row-lift-witness2.log: products=7, target_terms=14, rho=14
+lambda 2 rng 735 distinct exact first rows 1
+extension dimension, largest liftable subset size, count [((7, 7), 1)]
+complete lifts 1

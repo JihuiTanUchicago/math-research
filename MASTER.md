@@ -325,3 +325,7 @@ R034 staged batch, second artifact wave: 38 disjoint leaves and the rank-nine pa
 ### R034: completed 55-job long batch and first-row quotient tests
 
 All 54 unrestricted leaves and the overlapping rank-nine parent returned UNKNOWN in 29 aggregate solver-budget hours. All 6960 candidates already fail the first row. Four quotient-coordinate tests rejected 2784 of 3384 held-out assignments. The eight-model paired pilot took 58.19 seconds with the tests and 12.74 seconds without them. No leaf closed. [English proof, controls and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/FIRST_ROW_QUOTIENT.md).
+
+### R034: exact row-deletion lifting at p=7
+
+Seven factors of pure rank 13 multiply to the full first row and second-row indices 4,5,6 at slope 3. The unrestricted rank-14 prefix 02 continuation timed out; 54 leaves remain pending. [Proof, certificate and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ROW_DELETION_LIFT.md).

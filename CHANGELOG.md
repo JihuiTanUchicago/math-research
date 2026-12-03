@@ -2088,3 +2088,7 @@ All 54 unrestricted leaves and the overlapping rank-nine parent returned UNKNOWN
 - Corrected codimension-one pattern system (r768_sys.py): K empty never satisfiable on sampled d = 4 supports with nu_ind = 2 (consistent with Lemma F), |K| = 1 satisfiable on about half, |K| >= 2 on all; exact structure needed.
 - LITERATURE: pequalnp recheck (no overlap).
 - Sylvester rule for single-support circuit targets does not reduce |K| = 1 (solver uses two-element supports). Reformulated |K| = 1 as Lemma F for merged groups with relaxed inducedness (one cell per merged group, inducedness only within original groups).
+
+### R034: exact row-deletion lifting at p=7
+
+Seven factors of pure rank 13 multiply to the full first row and second-row indices 4,5,6 at slope 3. The unrestricted rank-14 prefix 02 continuation timed out; 54 leaves remain pending. [Proof, certificate and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ROW_DELETION_LIFT.md).

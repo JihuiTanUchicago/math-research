@@ -1,0 +1,3 @@
+lambda 3 rng 735 distinct exact first rows 423
+extension dimension, largest liftable subset size, count [((0, 0), 423)]
+complete lifts 0

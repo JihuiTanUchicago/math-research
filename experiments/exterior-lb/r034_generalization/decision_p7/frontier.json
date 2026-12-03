@@ -71,10 +71,6 @@
     },
     {
       "rho": 14,
-      "prefix": "02"
-    },
-    {
-      "rho": 14,
       "prefix": "03"
     },
     {
@@ -281,6 +277,10 @@
     {
       "rho": 9,
       "prefix": "022"
+    },
+    {
+      "rho": 14,
+      "prefix": "02"
     }
   ],
   "runs": [
@@ -4199,6 +4199,34 @@
         "joint-scalar"
       ],
       "quotient_row": "quotient-row-seed.json"
+    },
+    {
+      "rho": 14,
+      "prefix": "02",
+      "seed_in": "staged47063107401/16/seed.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-staged",
+      "refinement_batch": 4,
+      "adaptive_replay": true,
+      "artifacts": [
+        "staged47063107401/16.zip"
+      ],
+      "first_cubic": true,
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "replay_logs": [
+        "row-batch/job16.log",
+        "staged47063107401/16/solve.log"
+      ],
+      "replay_modes": [
+        "joint-scalar",
+        "joint-staged"
+      ],
+      "checkpoint_models": 2,
+      "result": "unknown",
+      "seconds": 90,
+      "log": "leaf-14-02-90.log"
     }
   ],
   "unsat_to_certify": [],
