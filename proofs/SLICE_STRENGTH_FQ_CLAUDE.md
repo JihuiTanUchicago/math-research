@@ -1675,3 +1675,8 @@ Pattern-level rank reduction is local in all data: freeing a rank-2 group togeth
 ## Round 727: anatomy of the exchange (F080)
 
 Zeroing one coordinate of p's shared vectors only ever breaks constraints of neighbouring groups (their diagonal carrier or an off-diagonal pairing that used the deleted coordinate), never of p itself. Proof direction for C713: show that a neighbour q broken by the deletion of coordinate j of a shared vector v can itself be repaired, by setting the partner term in its pairing to zero (zeroing a coordinate of q's other vector) or by moving q's carrier to its other cell, and that such repairs do not propagate beyond radius 1 when the rank-2 count is allowed to drop (C713 data: radius 1 always suffices). The case to understand first: neighbour q of rank 2 sharing index j with p (the radius-1 pattern of round 726).
+
+
+## Round 728: read-off and index moves (F081, F082)
+
+Direct carrier read-off from reduced solutions fails (F081), consistent with F071. The radius-1 exchanges have a clean structure (r728_r1.txt): two rank-2 'pure pair' groups whose pure cells at index k share a value, with k owned (SDR) by a rank-1 group; zeroing the shared coordinate makes both cells vanish and both rank-2 groups drop to their SDR indices. The global index-k move (F082) covers about 97% of solutions; the rest need additional status changes. Status: C713 (local exchange) remains true on all data; candidate explicit moves cover 96% (F080) and 97% (F082); a proof will have to combine deletion with re-optimisation of statuses at neighbours.

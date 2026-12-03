@@ -1,0 +1,1 @@
+d 6 STATS {('some index-k move works', True): 19491, ('some index-k move works', False): 533}

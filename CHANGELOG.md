@@ -1886,3 +1886,7 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 
 ## Round 727 (2026-12-03)
 - F080: pure coordinate deletion (only p's own vectors change) realises the rank reduction in about 96% of solutions; failures break only neighbours' diagonal carrier or off-diagonal pairing (r727_move.py, r727_diag.py).
+
+## Round 728 (2026-12-03)
+- F081: carrier read-off from reduced solutions fails (even with no rank-2 group).
+- F082: index-k move (all rank-2 groups using k as a non-SDR index drop k) works in about 97% of solutions; radius-1 exchanges are pairs of pure-pair rank-2 groups sharing a pure value at an index owned by a rank-1 group.
