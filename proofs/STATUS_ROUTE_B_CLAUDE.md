@@ -104,3 +104,21 @@ Exact verdicts (sympy Groebner over Q, single Rabinowitsch variable, first diago
   (r774_full.py, r774_c.txt), confirming the radius-1 obstruction.
 Plan: in the CEGAR, after the pair, virtual-pair and circuit checks, run the full exact check (all groups; d = 4 has only
 one non-circuit group when |K| = 2) with a 300 s limit and greedy cores on the circuit-plus-neighbour pattern.
+
+Round 775: circuit propagation (R175, PENDING AUDIT). The round 774 radius-1 obstruction has a short proof that needs
+no Groebner basis, from the following two facts.
+(a) Ratio transfer. Let D = sum_x w_x b_x c_x^T be diagonal (w_x nonzero; D = M_p + N_p M_q for a circuit group p, or
+D = M_g for a non-circuit group g). Fix columns j != j' and a row i not in {j, j'}. Suppose exactly two terms y, z have
+b_y[i], b_z[i] nonzero and c-support meeting {j, j'}, and their c-values are distinct. Entry (i, j) of D gives
+w_y c_y[j] b_y[i] + w_z c_z[j] b_z[i] = 0 and likewise for j', so c_y and c_z are proportional on {j, j'}; if both
+c-supports lie in {j, j'}, then c_y = mu c_z with mu nonzero. The transposed statement (b and c swapped) also holds.
+(b) Rank-one neighbour. If a non-circuit group g has exactly two cells (g, beta, y), (g, beta', z) and c_y = mu c_z, then
+M_g = (b_beta + mu b_beta') c_z^T has rank at most one; since M_g is diagonal with a nonzero entry at its SDR index k,
+M_g = s E_kk and c_z is a multiple of e_k. So if supp(c_z) is not {k}, the pattern is infeasible.
+Dump 0 (round 774): in D_2 = b_3 c_1^T + b_0 c_2^T + N_2 b_1 c_3^T + N_2 b_3 c_0^T take row i = 2, columns {0, 1}: only
+the terms (b_3, c_1), (b_0, c_2) qualify (b_1[2] = 0, supp c_0 = {2}), and supp c_1 = supp c_2 = {0, 1}, so c_1 = mu c_2.
+Group 3 = {(3,2,2), (3,1,1)} gives M_3 = (b_2 + mu b_1) c_2^T with SDR index 0 and supp c_2 = {0, 1}: infeasible.
+This matches the exact Groebner verdict (149 s) and replaces it by five lines. experiments/s22/r775_rule.py implements
+(a) + (b) at pattern level (sound: it only uses the zero pattern and the SDR); it fires on dump 0 and not on dump 1
+(whose obstruction is circuit-local). The round 775 CEGAR (r775_cegar.py) applies this rule before the exact circuit
+check and adds a full exact check (all groups, non-circuit groups diagonal with nonzero SDR entry, 300 s) after it.
