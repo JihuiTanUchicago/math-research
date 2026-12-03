@@ -2504,3 +2504,9 @@ support using one cell per merged group. (F093 shows plain Lemma F fails for suc
 essential.) For |K| >= 2, q's cells belong to several merged groups with different weights N_p.
 Plan: adapt R172's machinery (structure lemma, shielding, owners) to merged groups: classify a merged group by the
 cases of D_p (support size 1 or 2 by SDR and independence) and the two original pairs inside it.
+
+F2 data on the merged group G = p u q in the |K| = 1 case (experiments/s22/r768_merge.py, r768_g.txt, r768_h.txt;
+768 and 764 hard cases): |supp D_p| = 1 in 536 and 542, 2 in 215 and 208, 3 in 17 and 14 (so a merged group can carry
+three indices, unlike a two-cell group); each index of supp D_p is carried (b[i] c[i] != 0) by exactly one of the four
+cells except in 23 and 23 cases; carriers come from p or from q. Next: structure lemma for a merged group with diagonal
+target (support size 1 to 3), then the relaxed-inducedness version of Lemma F.
