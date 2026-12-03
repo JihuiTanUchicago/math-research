@@ -208,3 +208,17 @@ b1[2] c3[1] = -N1 b3[2] c1[1], hence D1[2,2] = b3[2] c0[2] + b1[2] c3[2] = 0, co
 binomial solution family indeed has D1 = D2 = M3 = 0). Does not fire on r778_dump_4_171_1 (needs R178, a non-binomial
 step). Fixed the time-limit override (r780_cegar.py). CEGAR r781_cegar.py = R176 cores + R179 (full-pattern block) +
 exact checks, started on seeds 181, 191.
+
+Round 781. (1) Soundness test of R176 and R179 on genuinely feasible instances (experiments/s22/r781_sound.py): random
+c-vectors with random zeros and random N_p on the dump supports, with random subsets of the non-circuit groups; the
+off-diagonal equations are solved linearly for all b-coordinates and a random nullspace vector is taken; instances with
+every b- and c-vector nonzero and a nonzero diagonal entry per list are kept (SDR distinctness dropped, the rules do not
+use it). Seed 1 with all groups kept: 294 tried, 0 feasible (vacuous, as Lemma K predicts for these supports). Seed 2
+with random group subsets: 1134 tried, 215 feasible, R176 fired 0 times, R179 fired 0 times.
+(2) R179 with cores (r781_binom.py): provenance of each lattice basis element (the two-monomial entries used) is
+tracked; the core is the union of the literals deciding those entries (both monomials nonzero, one zero witness per
+other term) plus those of the SDR entry. Any pattern agreeing with the core has the same relations, so blocking the core
+is sound. Cores: r773_dump_0 14 of 24 literals, r778_dump_4_181_1 24 of 24; 500 random completions each, all fire.
+(3) CEGAR r781_cegar.py (seeds 181, 191, about 28 minutes): seed 181, the |K| = 1 system (q = 0, K = (3,)) closed in
+110.8 s with 50 R176 firings and 6 R179 firings; afterwards both workers stayed inside |K| = 2 pair checks with no
+output for more than 15 minutes (no circuit or full Groebner call was reached). Restarted as r782_cegar.py (R179 cores).
