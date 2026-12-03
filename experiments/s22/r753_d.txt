@@ -1,0 +1,7 @@
+d 6 supports 4064
+74571 ('C1 killers of x', 0)
+24 ('C1 killers of x', 1)
+24 ('C2 w-bar shape ok', True)
+74571 ('C3 rule V5', "no killer, p' non-degenerate unique", True)
+24 ('C3 rule V5', 'killer', True)
+78 ('p non-degenerate cells', 2)

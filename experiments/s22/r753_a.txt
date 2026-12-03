@@ -1,0 +1,8 @@
+d 3 supports 972
+187776 ('C1 killers of x', 0)
+288 ('C1 killers of x', 1)
+288 ('C2 w-bar shape ok', True)
+2304 ('C3 rule V5', "no killer, p' any", True)
+185472 ('C3 rule V5', "no killer, p' non-degenerate unique", True)
+288 ('C3 rule V5', 'killer', True)
+4032 ('p non-degenerate cells', 2)

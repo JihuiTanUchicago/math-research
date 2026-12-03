@@ -1,0 +1,12 @@
+d 4 supports 998
+88334 ('rank-2', 2, 'owner edges', 1, 'max cycle', 0, 'max chain to typed', 2)
+48345 ('rank-2', 2, 'owner edges', 2, 'max cycle', 2, 'max chain to typed', 0)
+19124 ('rank-2', 3, 'owner edges', 1, 'max cycle', 0, 'max chain to typed', 2)
+12416 ('rank-2', 3, 'owner edges', 3, 'max cycle', 2, 'max chain to typed', 0)
+8510 ('rank-2', 3, 'owner edges', 2, 'max cycle', 2, 'max chain to typed', 1)
+8209 ('rank-2', 4, 'owner edges', 4, 'max cycle', 2, 'max chain to typed', 0)
+5245 ('rank-2', 3, 'owner edges', 2, 'max cycle', 0, 'max chain to typed', 3)
+3706 ('rank-2', 3, 'owner edges', 2, 'max cycle', 0, 'max chain to typed', 2)
+2078 ('rank-2', 3, 'owner edges', 3, 'max cycle', 3, 'max chain to typed', 0)
+1281 ('rank-2', 4, 'owner edges', 4, 'max cycle', 3, 'max chain to typed', 0)
+192 ('rank-2', 4, 'owner edges', 4, 'max cycle', 4, 'max chain to typed', 0)

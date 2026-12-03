@@ -1,0 +1,8 @@
+d 5 supports 4642
+90999 ('C1 killers of x', 0)
+202 ('C1 killers of x', 1)
+202 ('C2 w-bar shape ok', True)
+22 ('C3 rule V5', "no killer, p' any", True)
+90977 ('C3 rule V5', "no killer, p' non-degenerate unique", True)
+202 ('C3 rule V5', 'killer', True)
+314 ('p non-degenerate cells', 2)

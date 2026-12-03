@@ -1,0 +1,8 @@
+d 4 supports 2024
+183136 ('C1 killers of x', 0)
+167 ('C1 killers of x', 1)
+167 ('C2 w-bar shape ok', True)
+101 ('C3 rule V5', "no killer, p' any", True)
+183035 ('C3 rule V5', "no killer, p' non-degenerate unique", True)
+167 ('C3 rule V5', 'killer', True)
+1142 ('p non-degenerate cells', 2)

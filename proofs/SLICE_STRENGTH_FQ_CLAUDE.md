@@ -2061,3 +2061,63 @@ sampler is not proved).
 d = 4 with cap 30000 (r752_g.txt): 923 supports (844 fully enumerated, 79 capped), 5442072 solutions; R165 rule 2215423,
 R167 rule 648487, V4 915430 models, no failure.
 Census (round 752 workers): 588 of 696 chunks, 1073077 supports without PIM, 60 admit a zero pattern, none tight.
+
+## Round 753: V4 for one owner pair (R168)
+
+Setting: exactly two rank-2 groups p, p' with p' = q_p (S_p = {i, j}, S_p' = {j, k}) and q' = q_p' typed (index k).
+Cells x, y of p, x', y' of p'.
+
+Step 1 (p's non-degenerate cell is invisible to p'). If p has no degenerate cell, p and p' share no value (a shared
+vector lies on <e_j>) and every R166 segment between them has length 1 through q' with ends agreeing outside k, which
+puts i (in the end at p, as p's vectors are not on <e_j>) into Pi_p' = {j, k}: impossible; so p, p' do not interact
+and R164/R165 apply to each. Otherwise let x be the degenerate cell (say b_x on <e_j>; c is dual) and y the other;
+p takes y. y shares nothing with p' and, by the same computation, no segment joins a value of y to p'. Cross contacts
+of p with typed groups need index in {i, j}, i.e. p itself or p': none. So p constrains the rest only through
+condition (ii) for x (not both values of x taken).
+
+Step 2 (who can take x's values). By Lemma S (applied to p with b_x on <e_j>): c_y on <e_i>, c_x contains j. A typed
+forcing toward a value of x would need index in supp, within {i, j}: none (i is p, j is p'). So b_x or c_x is taken only
+(a) directly, by a cell w of p' sharing that value (vector on <e_j>), or (b) through q', when p' takes a value adjacent
+to q' whose other value is b_x (q' type c, then the b-vector of w is {j, k}: agreement outside k and the carrier) or
+c_x (q' type b, then c_x is on <e_j> and the c-vector of w is {j, k}). Call w a killer if taking w takes both b_x and
+c_x.
+
+Step 3 (at most one killer). A killer takes one value of x directly and the other through q' (two direct shares would
+make x and w share both values; two through q' would need q' of both types). The other cell of p' cannot also take b_x
+directly (the value b_x has only two holders, x and the first killer) nor through q' (wrong type). So at most one cell
+of p' is a killer.
+
+Step 4 (with a killer w, p' takes w-bar). Say w shares b_x (b_w on <e_j>) and q' (type b) joins c_w = {j, k} to
+c_x (on <e_j>). The rules on M_p' (diagonal on {j, k}): b_w[k] = 0 gives the carrier at k in w-bar, and the (k, j)
+pairing gives c_wbar[j] = 0, so c_wbar is on <e_k>; the (j, k) pairing (b_w[j] c_w[k] != 0) forces b_wbar[j] != 0, so
+b_wbar = {j, k}. Forcing toward c_wbar would need index k, i.e. q', whose two values are c_x and c_w, so a chain from
+q' to c_wbar passes through p' itself: none. Forcing toward b_wbar needs index j or k: j is p', k is q' (type b, not in
+H_c): none. Cross contact of q' with w-bar would need b_wbar on <e_k>: no. The unpicked w has b_w = b_x untaken (its
+holders x and w are both unpicked). So p' can take w-bar (this is the F091 situation, w-bar degenerate).
+
+Step 5 (no killer). Then x is safe whatever p' takes, and p' is in the one-group situation with owner q': R164/R165 give
+an allowed cell (its non-degenerate cell when it has exactly one).
+
+Theorem R168. In a reduced C712 solution with exactly two rank-2 groups p, p' where p' owns the second index of p and
+the second index of p' is owned by a typed group, the support has a perfect induced matching (rule V5: p takes its
+non-degenerate cell; p' takes the other cell of its killer if a killer exists, otherwise its R165 cell). Status PENDING
+AUDIT (sketch; inherits the sketched steps of R165).
+
+All-model checks (experiments/s22/r753_pair.py; all reduced solutions with exactly such a pair):
+| d | supports | cap | pair models | killers | C1 (<= 1 killer) | C2 (w-bar shape) | C3 (V5 gives PIM) |
+|---|---|---|---|---|---|---|---|
+| 3 | 972 | 100000 | 188064 | 288 | all | 288 of 288 | 188064 of 188064 |
+| 4 | 2024 | 3000 | 183303 | 167 | all | 167 of 167 | 183303 of 183303 |
+| 5 | 4642 | 400 | 91201 | 202 | all | 202 of 202 | 91201 of 91201 |
+| 6 | 4064 | 300 | 74595 | 24 | all | 24 of 24 | 74595 of 74595 |
+(r753_a.txt to r753_d.txt; models where p has no degenerate cell, 4032, 1142, 314, 78, are covered by Step 1.)
+
+Owner-forest shapes over all reduced solutions with an owner relation (experiments/s22/r753_shape.py; d = 4 cap 3000 on
+998 supports, r753_e.txt; d = 5 cap 400 on 1736 supports, r753_f.txt). The single owner pair of R168 (two rank-2 groups,
+one owner edge, chain of length 2) is the largest class (88334 at d = 4, 29065 at d = 5), but owner cycles are very
+common: solutions with an owner cycle are 81031 of 197440 (d = 4) and 29141 of 86207 (d = 5) owner-relation solutions, mostly 2-cycles (mutual owners), including solutions where
+every group is rank 2 and the owner map is a permutation (e.g. 8209 at d = 4 with four rank-2 groups and two 2-cycles
+or one 4-cycle). Cycles of length 3, 4, 5 also occur. So C717 (b''), owner cycles, is the main remaining case for Lemma
+F; chains of length >= 3 (up to 4 seen) are next. In a solution where all groups are rank 2 there are no typed groups at
+all, and the PIM must come from the rank-2 groups alone: a natural next target (a rank-2 analogue of R158).
+Census (round 753 workers, interrupted by an environment restart and resumed): 611 of 696 chunks, 1130435 supports without PIM, 60 admit a zero pattern, none tight.

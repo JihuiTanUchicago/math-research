@@ -470,6 +470,8 @@ Round 751 (refined): rule V3 (every rank-2 group off owner cycles takes its non-
 
 Round 752: checked against all reduced solutions (capped enumeration, d = 3 to 6): V4 holds in all 593180 owner-relation models, and the R165 and R167 rules in all 1531022 and 452493 models of their classes; the greedy all-non-degenerate rule fails in 5351 of 130295 owner-relation models at d = 3 (non-vacuity).
 
+Round 753: R168 proves V4 for a single owner pair (two rank-2 groups, chain ending at a typed owner) via the killer analysis. Open: longer chains, several pairs interacting through shared owners, owner cycles.
+
 ## C716: bounded-radius absorption for Lemma K (round 742)
 
 Conjecture: in the codimension-one hard case of Lemma K (d = r + 1, group matrices independent, R151), starting from any optimal restriction, a restriction with a zero A-column exists that differs only on the values of the groups within distance 2 of supp kappa in the group adjacency graph (groups adjacent when their cells share a value). Data (experiments/s22/r742_radius.py, r742_a.txt; r <= 4, F2): minimal radius 0 in 5823, 1 in 197, 2 in 1 of 6021 cases; the radius-2 case (support {(0,3,4),(1,4,2),(3,4,0),(2,3,2),(1,1,5),(4,0,3),(0,2,5),(4,2,1)}, r = 4) satisfies Lemma K by direct SAT. r <= 5 partial run (r742_radius5.py, r742_b.txt, cut by the time budget before the final line): 1062 cases radius 0 and 38 radius 1 at the last progress line. A bounded-radius statement would make Lemma K a local exchange problem like C713.
