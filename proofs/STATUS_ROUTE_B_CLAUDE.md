@@ -243,3 +243,21 @@ N1 c2[2] (b1 - lambda b3), so b1 = lambda b3 on {0,1}; then row 2 of D1 is b1[2]
 multiple of e2^T: c2[1] = 0, contradicting supp c2 = {0,1,2}. Infeasible over every field (no independence used).
 Mechanism for the next rule: ratio transfer and rank-one collapse applied to MERGED terms (all cells of a list sharing a
 c-value, or a b-value, combined into one term whose support is only bounded by the union).
+
+Round 783: R181, linear substitution propagator (PENDING AUDIT; experiments/s22/r783_subst.py). On the torus, pick an
+entry equation (fewest terms first) that is linear in a variable v with a MONOMIAL coefficient, solve v = -rest/coeff
+(exact, monomials are invertible), substitute everywhere, repeat. Contradiction when an equation becomes a single
+monomial, a required-nonzero SDR entry becomes 0, or a solved variable becomes 0. Divisions by integers other than +-1
+are recorded (none occurred on the dumps, so these conclusions hold over every field). Results:
+r773_dump_0 infeasible (zero entry), r773_dump_1 infeasible (zero entry), r778_dump_4_171_1 infeasible (monomial),
+r778_dump_4_181_1 infeasible (zero entry), r783_dump_4_191_1 infeasible (monomial): every timeout pattern so far except
+r777_dump_4_171_1, whose relaxed system really has an exact point (the propagator stalls, correctly, as it does not use
+independence); also stalls on the circuit-only part of r773_dump_0 (exact feasible point). Soundness test
+(r783_sound.py, the round 781 generator, seed 2): 1134 instances, 215 feasible, R176 0, R179 0, R181 0 firings.
+R181 mechanizes R175, R177 (modulo independence), R178, R179 and R180: their hand proofs are all chains of such
+substitutions. CEGAR r784_cegar.py: R181 before every circuit/full Groebner check and before every pair_core call.
+Seed 181: the |K| = 1 system (q = 0, K = (3,)) now closes in 0.6 s (round 783: 43.4 s; round 776: 725.6 s). Seed 191
+(about 13 minutes): its |K| = (1, 2) system (which timed out in round 782) has 20 R181 blocks and no circuit or full
+Groebner call so far; pair_core calls are the remaining cost.
+pequalnp recheck (round 783): 'L-lib-9667 (#159727)', Outside L_meta 56574, V_meta 31854, L_lib 5202, R_meta 3949,
+L_pcx 539, L_gct 117, L_clb 112; tensor/matching/induced-named files unchanged; no overlap.

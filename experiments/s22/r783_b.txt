@@ -31,3 +31,11 @@ PAIR 1 False 22.1
 PAIR 1 False 22.0
 PAIR 1 False 14.1
 PAIR 1 False 22.7
+PAIR 1 False 22.6
+PAIR 1 False 17.7
+PAIR 1 False 23.1
+PAIR 1 False 23.0
+PAIR 1 False 25.6
+PAIR 1 False 22.4
+PAIR 1 False 22.4
+PAIR 1 False 14.9
