@@ -2132,3 +2132,4 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 - Round 792: R184 anchor symmetry (each circuit tested once) and R185 anchor pair constraints for full circuits; r793/r794 CEGAR.
 - Round 793: R185 identified with the pair/virtual-pair conditions; anchor checks first, iteration logging (r795_cegar.py).
 - Round 793: first d = 4 support completed up to one |K| = 3 timeout pattern, which R183 decides offline (5.2 s); the CEGAR must continue past undecided patterns.
+- Round 794: CEGAR continues past undecided patterns (r796_cegar.py) with offline dump decider (r796_dumps.py); certification criterion fixed; no support certified yet.

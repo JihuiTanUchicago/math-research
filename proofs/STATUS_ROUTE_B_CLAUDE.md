@@ -376,3 +376,10 @@ every system UNSAT (with R184 only 15 systems instead of 4 x 8) except q = 0, |K
 5.2 s (the exact check with independence times out at 300 s). Because the CEGAR returns at the first undecided pattern,
 the rest of that system was not explored, so the support is not yet certified. Next: on an undecided pattern, dump it,
 block it, continue, and decide the dumps afterwards.
+
+Round 794. r796_cegar.py no longer stops a system at an undecided pattern: the pattern is dumped, blocked and counted,
+the loop continues, and the system result is 'unsat' or 'unsat-mod-N' (N undecided dumps); R183 now has 120 s.
+r796_dumps.py decides all dumps afterwards (R183, then the exact check with independence, 600 s). A support counts as
+CERTIFIED when every system is unsat and every dump is decided infeasible. Run (seeds 191, 181, about 18 minutes): both
+q = 0 systems with |K| <= 2 again UNSAT; inside q = 0, |K| = (1, 2, 3) seed 191 reached iteration 700 and seed 181
+iteration 1700 with no undecided pattern yet. Certified supports so far: 0.
