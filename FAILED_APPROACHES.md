@@ -441,3 +441,12 @@ failure (so no counterexample to C642). One failure was also found at d = 5 (r76
 Example (d = 4, pair (0, 2)): {(0,1,2), (0,3,0), (1,0,2), (1,2,0), (2,0,3), (2,4,1), (3,1,1), (3,2,3)}.
 So in the |K| = 1 case the deletable group need not lie in the circuit {p, q}; Lemma K's deletion is not local to the
 circuit, in line with the radius-1 absorptions of C716.
+
+## F098: exact codimension-one checks without independence of the diagonals (rounds 775-776)
+
+The full exact check (r775_cegar.py, r776_cegar.py) imposed M_p + N_p M_q = D_p diagonal and M_g diagonal with nonzero
+SDR entries, but not that the diagonals D_p, M_g are linearly independent. This relaxation can be feasible on patterns
+that are infeasible for Lemma K: r777_dump_4_171_1 has an exact relaxed point with D_1 = D_2 (r777_explicit.py), while
+with the independence determinant added the check is infeasible (306 s). Fix: r778_cegar.py multiplies the determinant
+of the matrix of diagonals into the Rabinowitsch product. No false counterexample had been reported (all relaxed full
+verdicts were timeouts or infeasible), but timeouts on relaxed systems are expected and do not indicate hardness.

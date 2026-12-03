@@ -136,3 +136,22 @@ CEGAR with logging (r776_cegar.py, R175 rule, circuit and full limits 120 s, see
 rule fired 12 times (6 per worker); Groebner was reached only twice, and both circuit checks and both full checks
 timed out at 120 s; one |K| = 1 system needed 39 pair cores (725.6 s). So the pattern rule now removes most |K| = 2
 patterns that reach the algebraic stage, and the remaining ones are hard for sympy at 120 s.
+
+Round 777. (1) CEGAR r777_cegar.py: R176 (r776_rule.py) applied before the pair checks, so also for |K| = 1. On seed
+161 the |K| = 1 system (q = 0, K = (2,)) that needed 725.6 s and 39 pair cores in round 776 took 185.5 s with 12 pair
+cores (rule fired 49 times). Worker totals (about 25 minutes): seed 161 rule fired 310 times and its |K| = (1, 2) system
+hit the 300-iteration cap (650.1 s; rule clauses block whole patterns, so cores for the rule are needed); seed 171 rule
+fired 35 times, 2 circuit and 2 full checks, all timeouts, 2 dumps.
+(2) Hand analysis of dump r777_dump_4_171_1 (support {(0,0,2),(0,3,1),(1,1,1),(1,2,0),(2,2,3),(2,1,2),(3,3,0),(3,0,3)},
+q = 0, K = {1, 2}, SDR 1 -> 1, 2 -> 2, 3 -> 0; supports b0, b3 = {0,1}, b1, b2 = {0,2}, c0, c3 = {0,1}, c1, c2 = {0,1,2}).
+Row 2 of D_1 and D_2 gives c_1 = alpha c_0 + gamma_1 e_2 and c_2 = beta c_3 + gamma_2 e_2. The 2x2 block C = [c_0 c_3] on
+coordinates {0,1} is invertible (else M_3 is rank one, R176). Solving the three block equations through C^{-T} gives
+alpha = beta (from the zero coordinate 2 of b_0, b_3) and then b_2 = -alpha b_1, so M_1 = gamma_1 b_1 e_2^T and
+M_2 = gamma_2 b_1 e_2^T. Since b_1[0] != 0, D_1 - (N_1/N_2) D_2 = (gamma_1 - N_1 gamma_2 / N_2) b_1 e_2^T is diagonal
+only if it vanishes: D_1 and D_2 are DEPENDENT. This is R177.
+(3) Consequence (F098): the exact full check of rounds 775-776 omitted the independence of the diagonals D_p, M_g, so it
+decided a relaxation. For this dump the relaxation is FEASIBLE: experiments/s22/r777_explicit.py gives an exact point
+with every prescribed zero pattern, D_1 = D_2 = diag(6, 6, 5), M_3 = diag(1, 1, 0). With the independence constraint
+(det of the r x r matrix of diagonals nonzero, added to the Rabinowitsch product; r778_cegar.py, r777_indep.py) the
+full system is infeasible (306.0 s), matching R177. A "feasible" full verdict without independence would have been a
+false counterexample; no such verdict was ever reported (all were timeouts or infeasible).

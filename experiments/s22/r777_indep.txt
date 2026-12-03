@@ -1,0 +1,1 @@
+RESULT r777_dump_4_171_1.pkl indep infeasible 306.0
