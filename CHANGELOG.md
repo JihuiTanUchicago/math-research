@@ -1911,3 +1911,6 @@ Joint elimination now tests both target rows against the same pure unknowns. A c
 
 ## Round 734 (2026-12-03)
 - F085: minimal unsatisfiable cores of the reduced system are large (mean 60 rule instances at d = 3, 118 at d = 4), dominated by the case split; pairing is used little. Next: characterise the pairing-free subsystem combinatorially.
+
+## Round 735 (2026-12-03)
+- R163 (PENDING AUDIT): pairing-free subsystem described combinatorially; its all-rank-1 part is a 2-SAT type problem; strictly weaker than PIM (pairing carries most of the contradiction).

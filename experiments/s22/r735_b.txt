@@ -1,0 +1,1 @@
+d 6 STATS {('PIM', False, 'pairing-free SAT', False, 'type problem', False): 10600, ('PIM', False, 'pairing-free SAT', True, 'type problem', False): 3157, ('PIM', False, 'pairing-free SAT', True, 'type problem', True): 5956, ('PIM', True, 'pairing-free SAT', True, 'type problem', True): 683}
