@@ -2467,3 +2467,9 @@ subsystem alone (equations of slices l, m from the groups q, p_l, p_m with the s
 already present in the three circuit groups, as the |K| = 1 obstruction was in the merged pair (R174). Next: classify the
 circuit by the low-rank sides of its two pairs (bb, bc, cb, cc) and the rank of q's vectors, derive the analogue of the
 Sylvester rule for each case (expected: forced single-coordinate vectors, as in R154), and encode it.
+
+Round 767, correction: the F2 side statistics (experiments/s22/r767_k2data.py, r767_a.txt) show merged pairs where
+neither the b- nor the c-vectors are parallel outside l, impossible under the target s E_ll; tracing this back showed
+that the normal form A = [I | N] of round 759 is not WLOG (see F096). Correct normal form: M_p + N_p M_q = D_p,
+D_p independent diagonal matrices (p in R), so codimension-one Lemma K is "Lemma F with one extra group q added to the
+circuit groups". The |K| = 1 results of rounds 763 and 766 are withdrawn as proofs.

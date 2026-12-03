@@ -406,6 +406,7 @@ C698 update (round 760): with Lemma F, codimension-one Lemma K is equivalent to 
 C698 update (round 761): image-level deletion (post-composing the current restriction) explains only about 40% of hard codimension-one |K| = 1 cases over F2 (F094); the structure lemma must use the group tensors.
 C698 update (round 763): CEGAR certifies the |K| = 1 codimension-one case on all 6912 sampled tight d = 4 supports with nu_ind = 2 (72 blocked local patterns, infeasible over Q, GF(2), GF(3), GF(5), GF(7)); |K| >= 2 open.
 C698 update (round 766): R174 (Sylvester rule) makes the |K| = 1 codimension-one case pattern-unsatisfiable on all sampled d = 4 (4216) and d = 5 (522) supports with nu_ind = d - 2, over every field. Open: |K| >= 2 (needs the sharing of q's matrix across pairs).
+C698 update (round 767): ERROR found (F096): the normal form A = [I | N] used in rounds 759-766 is not WLOG; the correct targets are M_p + N_p M_q = D_p with D_p independent diagonal matrices (Lemma F structure plus one extra group). The |K| = 1 certifications of rounds 763 and 766 are withdrawn; the reformulation 'Q = d - 1 implies nu_ind >= d - 1' stands.
 
 ## C658: parameterised complexity of subrank (round 658)
 

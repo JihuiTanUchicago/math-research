@@ -408,3 +408,24 @@ pattern-satisfiable on every sampled tight connected d = 4 support with nu_ind =
 r766_e.txt: 3438 of 3438); at d = 5 they are unsatisfiable for |K| = 2 on 49 of 481 (r766_f.txt). |K| = size of the
 unique circuit of the A-columns minus one, so it is intrinsic to the restriction; the |K| >= 2 case needs a genuinely
 different argument (or exact algebra on the circuit groups jointly).
+
+## F096: ERROR in rounds 759-766: the codimension-one normal form A = [I | N] is not without loss of generality (round 767)
+
+From (A, B, C).T = <r> with A_R invertible (R = the r groups other than q) and a_q = A_R N one gets
+sum over p in R of a_p (x) (M_p + N_p M_q) = <r>, hence M_p + N_p M_q = D_p := sum_k (A_R^{-1})[p, k] E_kk: a DIAGONAL
+matrix, the D_p forming a basis of the diagonal matrices (as in Lemma F), NOT the single unit E_pp. Replacing A by
+A_R^{-1} A does not keep the target equal to <r> (only monomial changes of the a-coordinate do). Rounds 759-766
+imposed M_{p_l} = E_ll (l not in K) and M_{p_l} + N_l M_q = s_l E_ll (l in K); this is a special case (A_R monomial),
+so:
+- invalid as proofs: the |K| = 1 certification of round 763 (CEGAR) and the R174 consequence of round 766 (|K| = 1
+  pattern-unsatisfiable on sampled supports); they only exclude restrictions with A_R monomial for the chosen basis;
+- invalid: the image-level deletion analysis of F094 (it modelled the other slices as E_ll) and the merging argument of
+  F093 (the merged support's restriction is not full in general); the F2 statistics computed from actual restrictions
+  (|K| distribution, deletable group inside the circuit, M_q structure) remain valid data;
+- still valid: the Sylvester rule itself (R174 as a lemma about M_p + N M_q = s E_kk), and the reformulation of
+  codimension-one Lemma K as "Q(Z) = d - 1 implies nu_ind(Z) >= d - 1" (round 760), which did not use the normal form.
+The F2 data of round 767 (r767_k2data.py) exposed the error: pairs (p_l, q) with neither side parallel outside l occur,
+which R174 forbids for s E_ll targets; with the correct targets D_l (diagonal, possibly of rank >= 2) nothing forbids it.
+Correct setting for the next rounds: M_p (p in R, p not in the circuit) diagonal with the R154 cases (rank 1 typed or
+rank 2 on two indices), M_p + N_p M_q diagonal for p in the circuit, all D_p independent; this is Lemma F's structure
+with one extra group q mixed into the circuit groups.
