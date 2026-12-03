@@ -2452,3 +2452,18 @@ N_m M_{p_l} - N_l M_{p_m} is diagonal with support {l, m}: carriers at (l,l), (m
 r766_rule2.py, r766_c.txt: 3942 of 3942 supports still satisfiable for |K| in {2, 3}); at d = 5 |K| = 2 becomes
 unsatisfiable on 71 of 522. Missing for |K| >= 2: the fact that q's matrix is shared by all pairs (e.g. if two pairs both
 use the b-side, q's b-vectors span the intersection of the two planes <e_l, w_l> and <e_m, w_m>).
+
+## Round 767: |K| = 2 obstructions are local to the circuit
+
+Rank rules from the circuit. For any coefficients alpha on K, sum over l of alpha_l M_{p_l} + (sum alpha_l N_l) M_q =
+sum alpha_l s_l E_ll, so Sylvester applies to every weighted subfamily: alpha = e_l gives R174 for the pair (p_l, q);
+alpha with sum alpha_l N_l = 0 (|K| = 2) gives a 4-cell family (p_l, p_m) whose weighted sum is diagonal of rank 2 on
+{l, m}, hence rank B + rank C <= 6 and <e_l, e_m> lies in both column spaces; for r = 3 these add nothing beyond the
+pattern rules of F095.
+Exact test (experiments/s22/r767_circ.py; 12 sampled tight d = 4 supports with nu_ind = 2, one |K| = 2 pattern solution
+each from the rule set of r766_rule3.py; Groebner over Q with a single Rabinowitsch variable, 30 s limit): the circuit
+subsystem alone (equations of slices l, m from the groups q, p_l, p_m with the solution's zero pattern) is infeasible in
+10 of 12 cases (2 timeouts); the full system is infeasible in 5 and timed out in 7. So the |K| = 2 obstruction is
+already present in the three circuit groups, as the |K| = 1 obstruction was in the merged pair (R174). Next: classify the
+circuit by the low-rank sides of its two pairs (bb, bc, cb, cc) and the rank of q's vectors, derive the analogue of the
+Sylvester rule for each case (expected: forced single-coordinate vectors, as in R154), and encode it.

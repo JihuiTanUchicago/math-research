@@ -2078,3 +2078,6 @@ All 54 unrestricted leaves and the overlapping rank-nine parent returned UNKNOWN
 ## Round 766 (2026-12-03)
 - R174 (PENDING AUDIT): Sylvester rule for a merged pair (b-vectors or c-vectors parallel outside coordinate k). With R154 it makes the |K| = 1 codimension-one case pattern-unsatisfiable on all 4216 sampled d = 4 and 522 sampled d = 5 supports with nu_ind = d - 2, over every field (without it, 2596 of 5216 satisfiable). |K| >= 2 still satisfiable on all d = 4 samples; at d = 5 |K| = 2 unsatisfiable on 71 of 522.
 - F095: virtual-pair and shared-plane pattern rules do not settle |K| >= 2 at d = 4 (3438 of 3438 sampled supports still satisfiable).
+
+## Round 767 (2026-12-03)
+- |K| = 2 (d = 4): exact checks (r767_circ.py) show the circuit subsystem (groups q, p_l, p_m) alone is infeasible in 10 of 12 sampled pattern solutions (2 timeouts); the obstruction is local to the circuit. Weighted Sylvester on the circuit adds nothing at r = 3; next: case analysis by sides of the two pairs.
