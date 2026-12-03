@@ -2087,3 +2087,4 @@ All 54 unrestricted leaves and the overlapping rank-nine parent returned UNKNOWN
 - F096 confirmed on F2 data: D_p = M_p + N_p M_q diagonal and independent in all hard codimension-one cases; single units only in about a third.
 - Corrected codimension-one pattern system (r768_sys.py): K empty never satisfiable on sampled d = 4 supports with nu_ind = 2 (consistent with Lemma F), |K| = 1 satisfiable on about half, |K| >= 2 on all; exact structure needed.
 - LITERATURE: pequalnp recheck (no overlap).
+- Sylvester rule for single-support circuit targets does not reduce |K| = 1 (solver uses two-element supports). Reformulated |K| = 1 as Lemma F for merged groups with relaxed inducedness (one cell per merged group, inducedness only within original groups).

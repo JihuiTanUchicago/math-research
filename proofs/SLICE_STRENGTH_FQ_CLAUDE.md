@@ -2490,3 +2490,17 @@ Next: transfer R172's proof (shielding, owner structure) to this setting: q's tw
 groups; a circuit group has 4 cells, but two of them (q's) are common to all, which is much more rigid than a 4-cell
 group. Look for the analogue of the two-cell group lemma: for each circuit group p, D_p = M_p + N_p M_q with D_p
 diagonal; subtracting two such equations, (D_p / N_p) - (D_p' / N_p') = M_p / N_p - M_p' / N_p' eliminates q.
+
+Adding the Sylvester rule for circuit groups whose D_p is supported on the SDR index only (r768_sys2.py) changes
+nothing: |K| = 1 stays satisfiable on 1904 of 3753 and 1861 of 3722 sampled supports (r768_e.txt, r768_f.txt); the
+solver uses D_p with two-element support, where Sylvester is void at r = 3.
+
+Reformulation of the |K| = 1 case (codimension one). With circuit {p, q}, the groups of R give a FULL restriction of
+the support Z' in which p and q are merged into one 4-cell group G (target D_p diagonal), and Q(Z) >= Q(Z') = r. An
+induced matching of Z of size r may use a cell of p or of q for G, and inducedness in Z ignores the other part of G
+(its a-value is unused). So |K| = 1 needs "Lemma F with merged groups and relaxed inducedness": a full restriction of a
+tight support whose groups are unions of at most two original two-cell groups yields an induced matching of the original
+support using one cell per merged group. (F093 shows plain Lemma F fails for such 4-cell groups, so the relaxation is
+essential.) For |K| >= 2, q's cells belong to several merged groups with different weights N_p.
+Plan: adapt R172's machinery (structure lemma, shielding, owners) to merged groups: classify a merged group by the
+cases of D_p (support size 1 or 2 by SDR and independence) and the two original pairs inside it.
