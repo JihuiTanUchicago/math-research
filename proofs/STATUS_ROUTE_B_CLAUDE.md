@@ -187,3 +187,7 @@ CEGAR r778_cegar.py, seeds 161 and 181 (about 19 minutes when recorded): seed 16
 firings), seed 181 |K| = 1 system 208.3 s (38 rule firings); |K| = 2 systems still running.
 pequalnp recheck (round 779): one new tensor/matching-named file, MetaComplexity/Helpers/RepInduced.lean, about induced
 subcircuits (switching inputs off), unrelated to induced matchings of tensors; no overlap.
+Round 779 CEGAR update (about 27 minutes): seed 161, the |K| = (1, 2) system of q = 0 that hit the iteration cap in round
+777 is now UNSAT in 577.9 s (66 pair checks, 51 pair cores, 54 rule firings, no Groebner call): the first |K| = 2
+system closed entirely by pattern reasoning plus pair cores. Seed 181: |K| = (1, 2) of q = 0 timed out (785.0 s; one
+circuit timeout 120 s, one full timeout 300 s), dumped as r778_dump_4_181_1.pkl for hand analysis.

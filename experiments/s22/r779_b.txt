@@ -40,3 +40,8 @@ RULE fired (3,) core 17 of 24
 RULE fired (3,) core 17 of 24
 RULE fired (3,) core 17 of 24
 SYS 0 (3,) unsat 208.3 {'pair checks': 12, 'pair cores': 12, 'rule': 38} vcache 0
+CIRC timeout 120.0
+FULLT timeout 300.0
+FULL timeout timeout
+DUMP r778_dump_4_181_1.pkl
+SYS 0 (1, 2) timeout 785.0 {'pair checks': 48, 'pair cores': 32, 'rule': 38, 'virtual checks': 1, 'full checks': 1} vcache 2

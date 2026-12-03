@@ -55,3 +55,5 @@ RULE fired (1, 2) core 12 of 24
 RULE fired (1, 2) core 13 of 24
 RULE fired (1, 2) core 13 of 24
 RULE fired (1, 2) core 12 of 24
+RULE fired (1, 2) core 13 of 24
+SYS 0 (1, 2) unsat 577.9 {'pair checks': 66, 'pair cores': 51, 'rule': 54} vcache 0
