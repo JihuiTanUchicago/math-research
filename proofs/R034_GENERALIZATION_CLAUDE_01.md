@@ -3310,3 +3310,49 @@ This extends R074 (\(k=2\)) and complements R065 (\(L=\emptyset\)).
 
 **Check** (`r462.py`, `r462_results.txt`): exhaustive over all \(k\)-subsets \(C\subseteq\mathbb Z_p^*\), \(k=3,4,5\), \(p=7,11,13,17\), and all subsets
 \(B'\subseteq T\): no nonempty solution; in fact \(|T|\le1\) throughout. With `r461.py` (spans, units; \(k\le4\)) this calibrates the lemma.
+
+
+## Auditor revision (2026-12-04, second AI audit, run 19): sections 1 to 4
+
+Scope: sections 1 to 4 only (the rest of this file is not yet audited).
+No statement was changed. Two MINOR points; details in
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
+
+1. (Section 1, "Hence: if every orbit can cover m rows with k products,
+   then sigma(Q_p) <= kp ceil(p/m) + (9p-3)/2".) The hypothesis is
+   informal. What the argument proves is: if row sets R_1, ..., R_c cover
+   F_p and each R_i admits a k-product orbit gadget, then
+   sigma(Q_p) <= kpc + (9p-3)/2. (Make the cover a partition by setting
+   x_a = 0 in a gadget for the rows a it should not cover; this is a
+   substitution in an identity, and for k = 1 it is also the independence
+   of rows in the criterion.) The number c = ceil(p/m) is available when
+   the R_i can be taken to be translates of one set that tile up to one
+   incomplete piece, for example arithmetic progressions as in LB34: the
+   row translation (a,b) -> (a+c,b) (x_a -> x_{a+c}, z -> z_{+c},
+   w -> w_{+c}, y fixed) is a symmetry of Q_p commuting with g. For an
+   arbitrary m-set of rows, ceil(p/m) translates need not cover F_p. The
+   later sections use explicit packings, so nothing depends on the informal
+   wording.
+
+2. (Section 4, table.) The columns "pairs" and "valid" count the tuples
+   enumerated by r351.c, not distinct pairs (P, P'): P' is formed as
+   m_1 + S (sum over F_2) with m_1 one of the 15 orbit representatives and
+   S any set of at most KP - 1 of the 75 monomials, m_1 itself allowed. So
+   a P' is listed once for each of its monomials that is a representative,
+   and S containing m_1 gives a smaller P', including P' = 0 when KP = 2
+   (15 x 1,285,825 = 19,287,375 of the 19,621,035 "valid" tuples of the
+   second row have P' = 0; they are valid trivially). The enumeration is a
+   superset of all pairs with 1 <= |P'| <= KP, |P| <= KQ up to translation,
+   so the conclusion "no pair covers four rows" is unaffected. The column
+   "pairs" equals 15 (1 + 75 + ... + C(75, KP-1)) (C(75,1) + ... +
+   C(75, KQ)) in all three rows (checked by hand).
+
+Reproduced: the Proposition, by full expansion of sum_j g^j(A) g^j(B) on
+300 random valid pairs at p = 5, on the LB34 gadget and on the gadget of
+section 2; dim I_2 = (9p-3)/2 for p = 3, 5, 7, 11; an independent
+implementation of the criterion agrees with r351.c on the complete
+enumerations (KP, KQ) = (1, 2) and (2, 2); the second table row was
+re-run with the archived r351.c and agrees. NOT reproduced: table rows 1
+and 3 (about 3 x 10^9 tuples each), the random and SAT searches of
+section 2 (evidence, not proof).
+Verdict for sections 1 to 4: second AI audit: no gap found.

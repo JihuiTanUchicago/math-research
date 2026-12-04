@@ -45,8 +45,9 @@ that is not an auditor commit.
 | 24c-8 | EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md (LB27, LB28) | done | 2026-12-04 | blob bd9691dcbe before the auditor remark (commit 2b2c46b) | no gap found; every count used by LB28 reproduced by an independent C program (106812 maps, 36 / 72 survivors, 1179576, 7488, 36, 36, 0); positive controls pass; two clarifications | positive control for the Step 3 test; the count 3624250608 (unused) not reproduced |
 | 24c-9 | EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md (LB29 to LB31) | done | 2026-12-04 | blob 0abacc1f08 before the auditor remark (commit 2b2c46b) | no gap found; missing derivation of P T_i = a_i P C_0 supplied; all finite data reproduced (215 / 176 / 160781, spectra, 7914, rank 81); LB29 conditional on the cited classification of alternating pencils over F_2, confirmed by brute force for n = 4, 5 only | block family completeness for n = 6; LB29 on random pencils without the classification; machine test of LB30 |
 | 24c-10 | EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md (LB32, LB33) | done | 2026-12-04 | blob 2162ffc2c2 before the auditor revision (HEAD 4d7b3f7) | gap repaired: the archived zero-pair test saw 3 of 7 planes (counts 3465 / 3636 / 603 are 3411 / 3456 / 837); ten untested dimension-three projected spaces (two whole orbits) excluded by a supplementary run; conclusion unchanged; hand arguments: no gap found; 7914, 108, 12 orbits, c = 0 orbit, 8707 / 60 / 2574 reproduced | graph stage for the 8707 four-dimensional records and the 7616 final systems NOT reproduced (needs C); positive control for the final system |
-| 25a | R034_GENERALIZATION_01.md (LB34; 70 lines) | no | | | | |
-| 25b | R034_GENERALIZATION_CLAUDE_01.md (3312 lines: split by sections, several runs; registry rows R043, R045, R047, R049, R050 point to sections 13, 28, 30, 32 to 34) | no | | | | |
+| 25a | R034_GENERALIZATION_01.md (LB34; 70 lines) | done | 2026-12-04 | blob 6c40917d4e before the auditor revision (commit 7908c89) | no gap found; identity (1) re-derived (24-term table appended) and verified for p <= 13, all r, s; decompositions reproduced for p = 5..31; witness statements of Step 1 reproduced; remark: valid for every odd modulus >= 5 | lift half-rank outputs of construct.py not reproduced (not needed for the bound) |
+| 25b-1 | R034_GENERALIZATION_CLAUDE_01.md sections 1 to 4 (criterion R035, p = 5 enumeration) | done | 2026-12-04 | blob 0a61b7b645 before the auditor revision (HEAD d2566af) | no gap found; Proposition verified by full expansion on 300 pairs; independent criterion code agrees with r351.c on (1,2), (2,2); table row 2 re-run; two MINOR notes (informal hypothesis of the ceil(p/m) bound; table counts tuples, P' = 0 included) | table rows 1 and 3 not re-run |
+| 25b-2 | R034_GENERALIZATION_CLAUDE_01.md sections 5 onward (next: 5 to 7, then 8 to 11; sections 33, 34 = hand proofs of R050 need a run of their own; registry rows R043, R045, R047, R049, R050 point to sections 13, 28, 30, 32 to 34) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -254,3 +255,18 @@ that is not an auditor commit.
   -B main origin/main'; add_repo not available; g++ available. Item 25
   split into 25a and 25b. Next: item 25a (R034_GENERALIZATION_01.md,
   LB34), then the first sections of 25b.
+- 2026-12-04, run 19: items 25a and 25b-1 (item 25b split: sections 1 to
+  4 done, 25b-2 is the rest). No GAP or ERROR; three MINOR notes. Proof
+  files touched by the auditor: R034_GENERALIZATION_01.md,
+  R034_GENERALIZATION_CLAUDE_01.md (appended "Auditor revision"; the
+  second one is at the END of the 3300-line file and covers sections 1 to
+  4 only: later parts should append their own dated section). Scripts:
+  audits/scripts/audit_r034_gen_01.py (seconds; argument 'lift' adds the
+  lift symmetry test; functions AB, D, J, Qrows, mul reusable for the
+  LB34-based sections 28 to 34), audits/scripts/audit_r034_claude_sec1_4.py
+  (arguments KP KQ; criterion R035 with solutions lambda, mu and a full
+  expansion test, reusable for every later section that uses the
+  criterion). Setup: detached HEAD, 'git checkout -B main origin/main';
+  add_repo not available. Compile repository C programs in a scratch
+  directory (r351_gen.py writes g351/tab.h relative to the cwd). Next:
+  item 25b-2, sections 5 to 7.
