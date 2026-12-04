@@ -473,3 +473,13 @@ V = {(x, y): T(x, y, .) = 0} over F_2, F_3, F_5 (experiments/s22/r811_gr.py) giv
 10-dimensional ambient space (types 1-5, 7, 9, 10; 7.27, 6.73, 6.33 for types 6, 8), decreasing towards dim V = 6, so GR = 4
 for every pairing of legs. Heuristic (point counts, not a proof), but it shows the geometric-rank bound does not decide d = 5,
 as R189 already showed for the Segre type at d = 4.
+
+## F102 (round 814): essential deletions for C642
+
+Idea: removing the cells of one value v of one leg removes one slice, so Q(T) <= Q(T - v) + 1 over every field (from a
+restriction of T to <q>, the same maps send T - v to <q> - u (x) M; a map on the first leg killing u and deleting one
+index gives <q - 1>). Hence C642 for T follows from C642 for T - v whenever nu_ind(T - v) = nu_ind(T) - 1 ("essential"
+value). If every R136 instance reduced by essential deletions to nu_ind <= 1 (R135) or to nu_ind = number of values of
+a leg, C642 and order-3 hardness would follow. Test (experiments/s22/r814_ess.py, exhaustive search with memo): the
+smallest R136 gadget (one clause, 13 cells, nu_ind = 6) admits no such chain (91 subproblems explored). The route is
+closed for the R136 family; the deletion inequality itself stands.

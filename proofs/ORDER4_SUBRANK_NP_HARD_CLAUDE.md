@@ -87,7 +87,8 @@ q, decide whether Q_F(T) >= q (the input size is n_1 ... n_k m plus the bits of 
 1. SUBRANK_4(F) is NP-hard, already for {0,1} tensors; for finite F it is NP-complete.
 2. Maximising subrank of {0,1} order-4 tensors (the optimisation version) is NP-hard to approximate within 95/94 - eps
    for every eps > 0; order 5 within 48/47 - eps; order 6 within 30/29 - eps; order 7 within 23/22 - eps; and order
-   k+1 within Omega(k / ln k).
+   k+1 within Omega(k / ln k); and, unless NP is contained in BPP, within k / (12 + eps) for k >= k_0(eps)
+   (Lee-Svensson-Thiery, arXiv 2409.17831, for k-dimensional matching).
 
 *Proof.* (1) Reduction from 3-dimensional matching (3DM, NP-complete, Karp 1972): an instance is a 3-partite 3-uniform
 hypergraph H with edge set E inside V_1 x V_2 x V_3 and an integer q; the question is nu(H) >= q. Map it to (T_H, q). The
@@ -101,7 +102,9 @@ claimed.
 nu within rho on k-partite k-uniform hypergraphs. The inapproximability bounds for maximum k-dimensional matching then
 transfer: 95/94 for Max-3DM and 48/47 for Max-4DM (Chlebik-Chlebikova, TCS 2006, even with every element in exactly two
 edges), 30/29 for k = 5 and 23/22 for k = 6, and Omega(k / ln k) for general k (Hazan-Safra-Schwartz, Comput. Complexity
-2006). QED
+2006; their 54/53 for 4-DM is superseded by 48/47), and k / (12 + eps) under NP not in BPP (Lee-Svensson-Thiery).
+All these are stated for maximum k-dimensional matching on k-partite k-uniform hypergraphs (checked round 814), which is
+exactly the objective nu(H) here. QED
 
 ## 4. What could go wrong (for the auditor)
 
@@ -112,6 +115,11 @@ edges), 30/29 for k = 5 and 23/22 for k = 6, and Omega(k / ln k) for general k (
   F045 in FAILED_APPROACHES.md). Theorem A uses no condition on the free coordinate, and the proof never needs one.
 - Order 3: Theorem A with any choice of free factor reduces to a bipartite matching bound, computable in polynomial time,
   so it cannot give hardness at order 3; that case is open (queue item 3).
+- Literature (round 814): Det is Cayley's first hyperdeterminant (Cayley 1843) with the free factor's permutation
+  fixed to the identity. Amanov-Yeliussizov (arXiv 2107.08864) use it to prove LOWER bounds on (odd) partition rank and
+  slice rank; they do not mention subrank or matchings. The lower bound Q >= induced matching number of the support is
+  standard (e.g. Arunachalam-Vrana-Zuiddam). We found no earlier statement of the upper bound Q <= m(T) or of
+  Q(T_H) = nu(H).
 - Literature (round 813 search): we found no earlier hardness result for subrank; the literature describes the
   complexity of subrank as largely unknown (e.g. Arunachalam-Vrana-Zuiddam, arXiv 1905.03148: "Not much is known about
   the complexity of computing subrank").

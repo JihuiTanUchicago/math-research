@@ -577,3 +577,17 @@ slice rank or for free tensors (Franz; Christandl-Vrana-Zuiddam support function
 ("free tensor" subrank, Cayley hyperdeterminant subrank, Tao-Sawin slice rank notes). (3) error-prone step: the transfer
 of approximation factors, which needs the cited hardness to be for the same objective (maximum k-dimensional matching on
 k-partite instances); Chlebik-Chlebikova and Hazan-Safra-Schwartz should be checked to state exactly this.
+
+Round 814. Topic check: (a) finish R119 literature (self-critique of 813); (b) queue item 3, round 2 of 10: is there a
+general-d reduction of C642 by slice deletion? Experts care: (b) would give NP-hardness of order-3 subrank on the R136
+family. Status change if (b) succeeds: C642 on R136 instances open -> proved.
+Done: Det identified as Cayley's first hyperdeterminant (Amanov-Yeliussizov use it for lower bounds on ranks; no subrank
+bound found), approximation sources confirmed to be about k-partite k-dimensional matching, new k/(12+eps) bound
+(Lee-Svensson-Thiery) added to note and paper. (b): deletion inequality Q(T) <= Q(T - v) + 1 proved (F102 text); the
+essential-deletion route fails on the smallest R136 gadget (F102).
+Self-critique: (1) weakness: item 3 has no positive result yet; F102 only closes the cheapest route. (2) literature: the
+deletion inequality is standard (subrank drops by at most one when a slice is removed); not claimed new. (3) error-prone:
+r814_ess.py uses an ILP for nu_ind with the constraint form of r644 (degree-2 supports); its correctness on non-gadget
+supports was not re-validated against brute force. Next round: validate the ILP against brute-force nu_ind on small
+supports, then study the single-clause gadget directly: compute which slices are essential and try a two-slice deletion
+inequality Q(T) <= Q(T - {v, w}) + 1 for value pairs sharing a cell (a cell = one rank-one term).
