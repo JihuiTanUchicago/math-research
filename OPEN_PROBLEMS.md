@@ -529,3 +529,10 @@ piece; this last condition is combinatorial (perfect induced matchings are 2-SAT
 
 W_k update (round 823): the image version is false (F106), and per-leg conditions do not suffice for the unsatisfiable
 8-clause instance (F107, sampled). Needed in addition: gluing of the per-leg perfect induced matchings (mixed Lemma F).
+
+## Mixed Lemma F (round 825, active queue item 5)
+
+For a support Z with every value in at most two cells and no two cells agreeing in two coordinates (tight), with slice
+cover number s(Z) = n - mu(cell graph): if Q_F(T_Z) = s(Z) then nu_ind(Z) = s(Z). Generalises Lemma F (cover by one
+leg). Known: R199 (each leg part full), R202 (cross-block vanishing). F_2 test (experiments/s22/r825_mlf.py,
+r825_mlf.txt): 74 random supports, 25 with Q = s (24 with shared values in at least two legs), no failure.

@@ -728,3 +728,13 @@ that R198 may be considered folklore by experts; present it as a lemma, not a hi
 j = k in J_3 uses that e_j is outside F^{J_1}; written out in the note. Next round: read r824_ck_full.txt; attempt the
 gluing for supports whose cover parts all have two cells (all-pairs case) using R202 and the per-leg perfect matchings
 (R199 + Lemma F), first by checking on small supports over F_2 which per-leg matchings occur in full restrictions.
+
+Round 825 (queue item 5, round 3 of 10). Topic check: mixed Lemma F gluing. Done: F107 confirmed exhaustively (max
+minimum removal 8 < 9 over all 52488 structured decompositions); mixed Lemma F tested over F_2 (25 cases with Q = s,
+no failure; r825_mlf.py); statement recorded in OPEN_PROBLEMS. No gluing proof yet.
+Self-critique: (1) weakness: three rounds of item 5 without a positive step; the gluing likely needs an R172-scale
+argument (owner forests) adapted to three legs. (2) literature: none expected; Lemma F itself is ours. (3) error-prone:
+the F_2 tests use random tight-looking supports without an explicit tightness check (r759 tight_lp); add it.
+Next round: write the all-pairs case with only two legs used (J_3 empty): show via R202 that the leg-1 and leg-2 parts
+behave like a two-cell-group support after a change of grouping, aiming to reduce this case to Lemma F; add the
+tightness check to r825_mlf.py.

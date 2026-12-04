@@ -540,3 +540,8 @@ structured decompositions (experiments/s22/r823_ck.py, validated on the 1- and 2
 r822_cond.py): the maximum of the minimum removal is 6. So W_k + R199 + Lemma F alone cannot give (H_F) on this
 instance (for these decompositions); a gluing statement across legs ('mixed Lemma F', COVER_RIGIDITY note) is needed
 in addition.
+
+F107 update (round 825): full run over all 52488 structured decompositions of the unsatisfiable 8-clause instance
+(experiments/s22/r825_ck_full.txt, 713 s): the maximum of the minimum removal is exactly 8, one short of the 9 needed.
+So no structured decomposition gives (H_F) there from per-leg conditions alone; confirmed exhaustively for this family
+of decompositions.
