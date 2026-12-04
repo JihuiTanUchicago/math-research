@@ -1381,3 +1381,7 @@ Self-critique: (1) Index shift check: the paper maps k-DM to order k+1 tensors (
 ## Round 892
 Topic check: item 15 round 3: order mapping in Corollary 3 consistent (k-DM -> order k+1); BILPS located (arXiv:1911.02534 Section 8.1); notation pass started (M(x,z) with x, z throughout Section 4; the 2x2 helper matrices renamed to avoid the clash with the 4x3 matrices X, Z of the proof). Both review sessions still pending.
 Self-critique: (1) Strassen87's statements (subrank definition, border subrank of <2,2,2> = 3, lower bound ceil(3n^2/4)) are cited from secondary sources; the original is behind a paywall, so cite KMZ's restatement as well. (2) The notation pass so far touched only Section 4. (3) The two review sessions have been running for 30-60 minutes; if they stall on permissions, plan to finish the checks myself by round 895.
+
+## Round 893
+Topic check: item 15 round 4: citations for Strassen (via KMZ/BCLNWZ restatements) and the absence claim for Q(<2,2,2>) (no subrank value found in the literature search; only border rank and border support rank results); R215 review processed (not new; paper fixed); full referee session alive (/tmp/ref2 recent); pequalnp recheck 4e35a96, 110372 paths, no overlap.
+Self-critique: (1) After R215, every remaining 'new' claim in the paper (Q(<2,2,2>) = 2, R211, R212, R119 determinant bound, R210) needs a targeted literature search for prior statements; the absence claims are the paper's weakest point. (2) CFKLMPPS locations not verified (book). (3) The notation pass beyond Section 4 was not done this round.

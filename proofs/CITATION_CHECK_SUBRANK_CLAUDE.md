@@ -14,4 +14,6 @@
 | Hastad | tensor rank NP-complete | standard (J. Algorithms 11 (1990) 644-654); title states the result |
 | Karp | 3-DM NP-complete | standard (Karp 1972 list) |
 | Theorem 2 / Corollary 3 orders | k-DM -> order k+1 (3-DM -> 4, 4-DM -> 5, 5-DM -> 6, 6-DM -> 7) | round 892: consistent with thm:det (order k+1) and cor:hard |
-| Strassen87, CFKLMPPS, CGZgap, GZ, DMZ, Dieudonne | various | to check |
+| Strassen87 | subrank definition; border subrank lower bound ceil(3n^2/4) | round 893: restated in KMZ abstract and in BCLNWZ (Thm 1.8 context: 'Strassen proved ceil(3n^2/4) <= Q-bar(M_n)'); the paper already cites KMZ next to Strassen for the matching upper bound |
+| 'no earlier statement of Q(<2,2,2>)' (CGZgap, GZ, DMZ) | absence claim | round 893: web search for subrank of 2x2 matrix multiplication finds only border rank / border support rank results (Landsberg; Blaser-Christandl-Zuiddam), no subrank value; absence claim stays 'we found no earlier statement' |
+| CFKLMPPS, Dieudonne | W[1]/ETH for Independent Set; Theoreme 1 | to check (CFKLMPPS: Theorem 13.18 / 14.21 region, book not opened) |
