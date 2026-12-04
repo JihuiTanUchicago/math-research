@@ -110,3 +110,23 @@ Everything in this section except Claim X is proved in the archive
 computations above.
 
 Review status: written and checked by its author only.
+
+
+## Auditor revision (2026-12-04, second AI audit, recurring audit session)
+
+No gap found in R031, the corollary, Lemma C or the conditional reduction
+(the quotation of R029 item 3 with \(s=0\), \(r=r_0=|\mathcal E|\),
+\(t=|\mathcal E|+1\) matches [PROBE_GADGET.md](PROBE_GADGET.md)). Remarks:
+
+1. The hypothesis "H with an edge" in the conditional reduction is not
+   needed: for any graph, mr at most 2 gives \(\sigma_{\rm mod}\le1\), and
+   Claim X gives the converse.
+2. Independent reproduction (`audits/scripts/audit_item23.py`, the second
+   factor \(R'\) NOT restricted to the annihilator): \(C_7\) has
+   annihilator dimension 14 and no product, as stated.
+3. One more instance supporting Claim X: \(G=C_5\) plus an isolated
+   vertex (complement = the 5-wheel, chromatic number 4, no \(K_4\));
+   \(\alpha=3\), mr = 4, annihilator dimension 16, no product exists, so
+   \(\sigma_{\rm mod}=2\). Claim X remains open.
+
+Details: [audits/AUDIT_GRAPH_STRENGTH_MOD_IDEAL.md](../audits/AUDIT_GRAPH_STRENGTH_MOD_IDEAL.md).

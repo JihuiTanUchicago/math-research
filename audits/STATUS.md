@@ -32,7 +32,7 @@ that is not an auditor commit.
 | 22a | R006_SHARP_FORCING.md (audited independently of the author family's _AUDIT.md) | done | 2026-11-30 | blob 83e1d8d3a4 (HEAD 0199f40) | no gap found, conditional on the cited theorem (Quinlan) through R002; reverse chain verified on 60 planted instances with nonzero mixed parts; four remarks | adversarial small case s = 0, r = 1, t = 1 (rank B > 12); threshold itself untested |
 | 22b | R007_LINEAR_HARDNESS.md (independently of its _AUDIT.md) | done | 2026-11-30 | blob 809069afae (commit 1c1715f); after note b6f1e4ea3e | no gap found (conditional on Quinlan via R006; unconditional via R029); forward direction machine checked on the full construction (58 and 114 variables); four reading notes | reverse soundness on a reduced model (steps 4, 5); forcing end to end for m = 1 |
 | 22c | HARD02_CLIQUE_HARDNESS.md (independently of its _AUDIT.md) | done | 2026-11-30 | blob 1c09c23450 (commit 1c1715f); after note e64f4e93d2 | no gap found; sections 2, 3, 4 confirmed exhaustively on small instances (section 3 over arbitrary subspaces; section 4 with 37 NO instances); four reading notes | section 4 test with K = 2; planted test of the section 6 chain |
-| 23 | GRAPH_STRENGTH_MOD_IDEAL.md, R009_DEFINITION.md, Q3_CASE_54.md, Q3_STRENGTH_STATUS.md | no | | | | |
+| 23 | GRAPH_STRENGTH_MOD_IDEAL.md, R009_DEFINITION.md, Q3_CASE_54.md, Q3_STRENGTH_STATUS.md | done | 2026-12-04 | blobs 7c9eb255f9, 4bfec9d165, d23d812572, c31655d6c7 (HEAD f0d636e) | hand arguments: no gap found; C_7 reproduced; ERROR in a count of Q3_CASE_54 section 2 (four inhomogeneous equations, not three), annotated; two reading remarks in Q3_STRENGTH_STATUS; R009 bounds conditional on R011, LB02 | C_7 plus chord; harder instance for Claim X; SAT data of the Q3 notes never re-run |
 | 24 | EXPLICIT_LOWER_BOUNDS_PHASE_A, _B, _C_01 to _C_10 (hand lemmas; cheap scripts only) | no | | | | |
 | 25 | R034_GENERALIZATION_01.md, R034_GENERALIZATION_CLAUDE_01.md | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
@@ -130,3 +130,19 @@ that is not an auditor commit.
   R007 Theorem 3 on the full construction with 58 and 114 variables),
   audits/scripts/audit_hard02.py (13 s). Setup: detached HEAD,
   'git checkout -B main origin/main'; add_repo not available. Next: item 23.
+- 2026-12-04, run 11: item 23 (four short files). No GAP; one ERROR (a
+  count in the frozen working note Q3_CASE_54.md section 2, used nowhere),
+  annotated; short entries appended to AUDIT.md and CHANGELOG.md. Proof
+  files touched by the auditor: GRAPH_STRENGTH_MOD_IDEAL.md,
+  Q3_CASE_54.md, Q3_STRENGTH_STATUS.md (appended "Auditor revision").
+  Script: audits/scripts/audit_item23.py (a few seconds of CPU). Audit
+  files: AUDIT_GRAPH_STRENGTH_MOD_IDEAL.md, AUDIT_R009_DEFINITION.md,
+  AUDIT_Q3_NOTES.md. Setup: detached HEAD, 'git checkout -B main
+  origin/main'; add_repo not available. WARNING: the wall clock of the
+  sandbox is unreliable ('time' and time.time() report seconds for jobs
+  that take minutes); budget by number of tool calls, and never enumerate
+  2^d with d > 16 in Python. The previous run in the log is run 10 of
+  2026-11-30: no auditor commits exist between that date and this run.
+  Next: item 24 (EXPLICIT_LOWER_BOUNDS_PHASE_A first: LB02 is quoted by
+  R009_DEFINITION.md; then PHASE_B for Theorem M = LB05, quoted by the Q3
+  notes).

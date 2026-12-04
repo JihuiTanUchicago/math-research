@@ -36,6 +36,7 @@ zero pure part, so by Theorem M its third divided power vanishes. Since
 \]
 For \(c\) of weight one the left side is the top form of \(W\): seven
 bilinear equations in \((\ell,C_0)\), of which three are inhomogeneous.
+[Auditor correction 2026-12-04: FOUR are inhomogeneous, not three: \(\gamma_3(T(c))\) is the top form also for \(c=111\); see "Auditor revision" at the end.]
 
 ## 3. Support of rank-four kernel lifts (independent evidence for LB29)
 
@@ -131,3 +132,19 @@ the third slice.
 ## Owner instruction: FROZEN
 
 The user has explicitly stopped all further sigma(Q3) decision work, including this branch. Preserve the historical results above. The sole active task is [R034 generalization](R034_GENERALIZATION_01.md). Do not continue the proposed compiled completion or degree-two search.
+
+## Auditor revision (2026-12-04, second AI audit, recurring audit session)
+
+Section 2, count of inhomogeneous equations: the original sentence says
+three of the seven equations \(\gamma_3(T(c))=\ell(c)C_0\gamma_2(T(c))\)
+are inhomogeneous. This is false: there are four. For \(c=111\),
+\(T(c)=\sum_{b,k}y_bz_kw_{b+k}\) (nine monomials), and a triple of
+disjoint monomials is a permutation \(\pi\) of \(\mathbb Z_3\) with
+\(b\mapsto b+\pi(b)\) a permutation; exactly the three translations
+\(\pi(b)=b+k\) qualify, an odd number, so \(\gamma_3(T(111))\) is the
+top form of \(W\). For \(c\) of weight two the count is 2 (even), so
+\(\gamma_3=0\). Machine check: `audits/scripts/audit_item23.py`. The
+identity itself, the gauge argument of section 4 and the splitting of
+section 5 were rechecked by hand and are correct; sections 1, 3, 6, 7
+(solver data) were not re-run. Nothing else in the archive quotes the
+count. Details: [audits/AUDIT_Q3_NOTES.md](../audits/AUDIT_Q3_NOTES.md).

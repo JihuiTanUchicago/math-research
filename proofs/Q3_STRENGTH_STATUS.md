@@ -127,3 +127,30 @@ ideal contains \(T_0,T_1,T_2\) in degree three), up to the symmetries.
 ## Owner instruction: FROZEN
 
 3 ≤ σ(Q₃) ≤ 4，倾向 4；已排除交叠维数 ≥ 2 的情形、秩零与秩二纯 lift、秩四纯核 b = 0 分支的三维收缩像；剩余情形见归档。The decision is frozen, including all remaining cases. Existing evidence remains available; do not resume the Q3 decision. The user asks only to generalize R034's constructive mechanism to larger primes, see [R034_GENERALIZATION_01.md](R034_GENERALIZATION_01.md). Please archive the exact second independent four-product solver witness if its coefficients are available; the log alone does not recover it.
+
+
+## Auditor revision (2026-12-04, second AI audit, recurring audit session)
+
+Remarks only; no statement of this note is changed.
+
+1. Correction section, "(For n = 10: ... generic strength 3, equal to the
+   cap)". The dimension count \(D_2=170<210\le D_3=249\) proves only that
+   most forms in 10 variables have strength at least 3. It does not prove
+   that strength at most 3 is generic over \(\mathbb F_2\) (the map from
+   lifts of rank at most 6 need not be nearly surjective). Read "generic
+   strength 3" as a heuristic.
+2. Same section, basis-free form "\(\sigma(Q_3)=3\) iff there is a
+   6-dimensional \(U\) with \(Q'\in\mu(\Lambda^2U)\) and
+   \(\iota_{x_2}Q_3\in U\cdot\mathbb F_2^{11}\)". The direction "if" uses
+   \(\sigma(Q')\ge3\): then every \(T\in\Lambda^2U\) with \(\mu(T)=Q'\) has
+   rank exactly 6 and support \(U\), so a symplectic basis of \(T\) spans
+   \(U\) and fact 1 applies. For a general quartic the statement is false
+   as written when the lift has rank at most 2 less than \(2t\) (two
+   spare directions \(u,u'\) of \(U\) would need a product \(uu'\)).
+3. The exact counts over \(\mathbb F_2\) behind "probability > 3/4" and
+   "< 2^{-119}" were recomputed from the number of alternating matrices
+   of given rank: 0.1813 and \(0.72\cdot2^{-119}\). Both witness files of
+   four products multiply back to \(Q_3\).
+
+Not re-run: every SAT computation (facts 2, 3, 4; r339 to r341). Details:
+[audits/AUDIT_Q3_NOTES.md](../audits/AUDIT_Q3_NOTES.md).
