@@ -331,3 +331,5 @@ Round 831 (context for R136): maximum induced matching in graphs is NP-complete 
 Round 832: pequalnp-proofs at 'L-lib-12546 (#165767)': no subrank / slice rank / hyperdeterminant paths; no overlap.
 
 Round 834: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant paths; no overlap.
+
+Round 836: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant paths; no overlap.

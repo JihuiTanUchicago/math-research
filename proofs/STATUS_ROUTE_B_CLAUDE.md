@@ -852,3 +852,14 @@ only (b for type c, c for type b), matching the segment lemma; a cross-coordinat
 attempt the repair: in A1, show that R158's orientation of H_c can be chosen so that g does not pick its cell at the
 b-value of p's j-cell, or that then the c-partner of the j-cell is not picked; test the candidate rule on the A1
 models with r835_a1.py extended to check the typed choices explicitly.
+
+Round 836 (queue item 6, round 7 of 10). Topic check: repair of gap A1 in Lemma F. Done: A1 refined to free g (1120 of
+1267343 models at d = 5; shared cell always p's j-cell; uncontrolled sub-case, partner in an opposite-type typed group,
+in 103 models); repair target stated precisely (compatibility of the H_c and H_b orientations for the pair g, h); F109
+updated. Repair not achieved this round. pequalnp no overlap.
+Self-critique: (1) weakness: with 3 rounds left the repair may not be completed; the honest outcome would be 'Lemma F
+proved for d <= 6 by computer, general proof with gap A1'. (2) literature: none. (3) error-prone: the free condition in
+the refined detector uses the pattern-level 'bad' definition of r757_all.py; consistent with Section 3.
+Next round: try the compatibility step: in the 103 dangerous models, record the orientations of H_c and H_b that RC5's
+feasible choices use, look for a local rule (e.g. orient g's H_c path away from p's j-cell, which is possible when that
+path's other end is free), test it, and prove it if it survives.

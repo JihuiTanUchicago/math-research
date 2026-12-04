@@ -326,3 +326,18 @@ or the 2-cycle partner; but z in a type-b group (sharing a c-value, which is not
 So the typed choices of RC5 (R158 orientation) must be shown to avoid picking both x's b-partner in g and its c-partner,
 which the written proof does not do. Status of Lemma F: the proof as written has this gap (F109); the statement is
 supported by the all-model checks (round 757, and the A1 models above).
+
+## Round 836: A1 refined (repair not yet achieved)
+
+The round-835 detector counted typed groups g = q_{q_p} with any cells; the segment lemma concerns free g (both cells
+non-vanishing and not bad). Refined data (experiments/s22/r836_a1b.py, d = 5, 9033 supports, 1267343 models): A1 with
+free g occurs in 1120 models; in all of them the shared cell of p is its j-cell (vector on {j_p}), confirming the
+round-834 derivation; the partner z of that j-cell in the other coordinate is: none 300, the owner r 565, another rank-2
+group 152, and a typed group of the opposite type (type b when g is type c, and dually) 103. The last case is exactly
+the one the written proof does not control (the j-cell could lose both values to typed picks). RC5 still meets the
+feasible set in all 1120 models. (r836_a1.py without the free condition: 28986 models, shared cell a j-cell in 6430;
+the non-free cases are outside the segment lemma and need no repair.)
+Repair target (precise). In A1 with g free and z in a typed group h of the opposite type, show that the typed choices
+(R158 orientation of H_c and H_b) can be made so that g does not pick its cell at the value of p's j-cell x or h does
+not pick z. The two choices live in different graphs (g in H_c, h in H_b when g is type c), so the R158 argument, which
+orients each graph independently, must be extended by a compatibility step for this pair.

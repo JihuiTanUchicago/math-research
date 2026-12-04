@@ -562,7 +562,9 @@ mixed Lemma F and read-off conjectures with 226 F_2 cases), and start item 6 (au
 
 The shielding lemma 3.3 (iii) of proofs/LEMMA_F_PROOF_CLAUDE.md fails to cover the case where the typed group
 g = q_{q_p} shares values with the j-cell of p and with q_p (finding A1, round 834). The configuration occurs (27876
-models at d = 5, 25610 at d = 6, experiments/s22/r835_a1.py), RC5 still works in all of them, but Lemma 5.1 and the
+models at d = 5, 25610 at d = 6 counting any g; 1120 models at d = 5 with g free, the case of the segment lemma,
+experiments/s22/r836_a1b.py), RC5 still works in all of them, and in 103 of the 1120 the j-cell's other partner is a
+typed group of the opposite type (the uncontrolled case), but Lemma 5.1 and the
 assembly step 'rank-2 and typed groups interact only through owners' are not proved in this case. Lemma F's status:
 statement supported by all-model checks (d <= 6) and the d <= 6 computer proofs (R160, R173); the general written proof
 needs a repair of this case (planned: show that the R158 orientation of the typed groups can be chosen so that the
