@@ -480,3 +480,13 @@ GL_2 x GL_2 acts by (g a, h b, h c, g d), so k in {E_11, I}, and for fixed x's t
 the determinant is multilinear. This compact criterion should make F_7 and larger fields feasible and is the natural
 starting point for a proof over every field. The paper's Lemma K paragraph now records the F_5 result and R189.
 F_3 batch over the 29 remaining sampled supports: running (support 2 in progress).
+
+Round 804: R190 (PENDING AUDIT, proofs/SEGRE_SUBRANK_CLAUDE.md): the polarized Segre tensor has subrank 2 over every
+field, so the hard d = 4 support (the one that stalled all searches since round 773) satisfies C642 over every field.
+The proof is a split-determinant argument: the restricted pencil on k^perp is diagonal, so its determinant is a product
+of three independent linear forms; Cauchy-Binet writes it as det(Phi) times a linear form; this excludes rank-2 k
+(irreducible quadric) and fixes the shape of R(E_12), R(E_21), R(E_22) for k = E_11, after which a rank-one case
+analysis gives a contradiction. This argument is field-free and uses only the slice pencil, so it is a candidate tool
+for Lemma K in general (for any support, det of the restricted (d-1) x (d-1) pencil on k^perp must split into linear
+forms, while Cauchy-Binet relates it to the minors of the slice pencil of T_Z). The F_3 batch over the sampled
+supports: support 2 certified (found 0, nothing skipped); restarted from support 3 after an environment restart.
