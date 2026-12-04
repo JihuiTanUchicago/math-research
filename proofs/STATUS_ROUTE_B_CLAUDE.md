@@ -1437,3 +1437,7 @@ Self-critique: (1) The appendix grew by three pages of dense case analysis writt
 ## Round 905
 Topic check: (a) done earlier this round (Lemma B-many pasted, final review launched); (d) computer-verified Lemma F for d <= 6 added to the paper as a remark after Lemma F (census numbers from R160/R173, symmetry group S_2 wr S_d), so the paper's order-3 statement stands on two independent legs; pequalnp recheck 91f826e, no overlap.
 Self-critique: (1) The remark quotes census counts from R160/R173 which have never been independently reproduced; the final reviewer or a later round should rerun a d = 5 chunk. (2) The d <= 4 part of the remark ('smaller') hides R155's numbers. (3) The final review is the bottleneck; meanwhile the partition paper's appendix should be replaced by a pointer to the subrank paper to avoid double maintenance.
+
+## Round 906
+Topic check: independent reproduction of the census behind the d <= 6 remark (orbit 13 of d = 5, with the reviewer's independent encoder: identical counts 4427/3854/2/0) and removal of the duplicated Appendix B from the partition paper (now a pointer with a one-paragraph outline; 23 pages); final review still running.
+Self-critique: (1) Only one of 16 orbits was reproduced (the one with SAT cases, a meaningful test); d = 6 not reproduced. (2) The partition paper now depends on the subrank paper for Lemma F; its README row must say so. (3) Item 16 has 3 rounds left; if the final review finds new gaps, the fallback (d <= 6) is ready in the paper.

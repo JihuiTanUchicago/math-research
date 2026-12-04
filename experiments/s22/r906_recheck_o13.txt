@@ -1,0 +1,1 @@
+orbit 13 {'conn_lin': 4427, 'nopim': 3854, 'sat': 2, 'sat_tight': 0}
