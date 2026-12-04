@@ -2232,3 +2232,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 861: short subrank paper: Section 4 (Q(<2,2,2>) = 2, self-contained) and references; intro citations fixed; overly strong novelty claim removed; compiled (4 pages).
 - Round 862: short subrank paper: Section 5 (order three: R136 sketch, Lemma F outline with pointer, conditional theorem), explicit <2,2,2> identification, verified references; compiled (6 pages); pequalnp recheck, no overlap.
 - Round 863: short subrank paper made self-contained: Appendix A (nu_ind NP-hardness) and Appendix B (Lemma F) added; approximation factors verified; 13 pages.
+- Round 864: short subrank paper polished: archive identifiers removed, reduction lemma written in full in Appendix B.1, read end to end; 13 pages; pequalnp recheck, no overlap.

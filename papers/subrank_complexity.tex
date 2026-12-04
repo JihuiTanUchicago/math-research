@@ -88,7 +88,7 @@ Computing $\nu_{\mathrm{ind}}$ is NP-hard on tight supports of degree two.
 \begin{proof}[Proof sketch]
 From 3-SAT with three distinct variables per clause: a variable with $k_x$ occurrences becomes a cycle of $4k_x$ cells, each clause a cell of degree three attached to the cycles of its literals at positions encoding the sign; a proper $3$-edge-colouring of the cell graph with prescribed colours at the attachments exists (greedy along the cycles) and gives the three coordinates, and explicit integer labels prove tightness. A gap-counting argument shows $\nu_{\mathrm{ind}}=\sum_x2k_x$ iff the formula is satisfiable. The full proof is in Appendix~\ref{app:r136}.
 \end{proof}
-So order-$3$ subrank is NP-hard as soon as $Q(T_Z)=\nu_{\mathrm{ind}}(Z)$ on tight supports of degree two (conjecture C642 of the archive; it holds when the cell graph has no vertex of degree three, by a substitution argument, and in all computed cases). The conjecture splits into two lemmas, of which the first is proved.
+So order-$3$ subrank is NP-hard as soon as $Q(T_Z)=\nu_{\mathrm{ind}}(Z)$ on tight supports of degree two (this is conjectured; it holds when the cell graph has no vertex of degree three, by a substitution argument, and in all computed cases). The conjecture splits into two lemmas, of which the first is proved.
 \begin{theorem}[Lemma F]\label{thm:lemmaF}
 Over every field: if $Z$ is a tight support of degree two with $d$ first-coordinate values and $Q(T_Z)=d$, then $Z$ has an induced matching using all $d$ values.
 \end{theorem}
@@ -133,7 +133,7 @@ Conversely let $S$ be an induced matching, $s_x=|S\cap C_x|\le2k_x$, $d_x=2k_x-s
 \end{proof}
 
 \section{Proof of Lemma F}\label{app:lemmaF}
-This appendix gives the proof of Theorem~\ref{thm:lemmaF} in full (as in the companion archive paper); it follows \texttt{proofs/LEMMA\_F\_COMPLETE\_CLAUDE.md}, which also records the computer checks. All statements are pending independent audit.
+This appendix proves Theorem~\ref{thm:lemmaF}. All statements are pending independent audit.
 
 \subsection{Setting and reduction to patterns}
 Let $Z$ be a support with $d$ first-coordinate values (\emph{groups}), every second- and third-coordinate value in at most two cells, and two cells sharing at most one value (linear). A \emph{full restriction} of $T_Z$ is $(A,B,C)$ with $(A\otimes B\otimes C)T_Z=\langle d\rangle$. Write $b_x=Be_v$, $c_x=Ce_u$ for a cell $x=(p,v,u)$ and $M_p=\sum_{x\in p}b_xc_x^{\top}$.
@@ -152,13 +152,22 @@ Let $S_p$ be the support of $\operatorname{diag}M_p$ (nonempty). If $p=\{x,y\}$ 
 \item[(O)] for $k\ne l$ the two products $b_x[k]c_x[l]$, $b_y[k]c_y[l]$ of $p=\{x,y\}$ are both zero or both nonzero;
 \item[(S)] the indices $i_p\in S_p$ can be chosen pairwise distinct ($D$ invertible).
 \end{itemize}
-Such a pattern is a \emph{reduced solution}. By R149 (a singleton group or a vanishing cell, i.e.\ a cell with a zero vector, in a minimal counterexample gives a smaller full support; components of a full support are full, since a set of $d_1$ independent rows of $D$ has an invertible $d_1\times d_1$ minor), it suffices to prove:
+Such a pattern is a \emph{reduced solution}.
+\begin{lemma}[reduction]\label{lem:B-red}
+If Theorem~\ref{thm:lemmaF} holds for all smaller supports, it holds for $Z$ whenever $Z$ is disconnected, or some full restriction of $T_Z$ has a singleton group or a vanishing cell.
+\end{lemma}
+\begin{proof}
+\emph{Components.} If $Z=Z_1\sqcup Z_2$ with no shared values and $d=d_1+d_2$, the rows of $D$ for the groups of $Z_1$ are $d_1$ independent vectors, so some $d_1$ columns $J$ give an invertible minor; restricting $B,C$ to the coordinates $J$ keeps the group matrices of $Z_1$ diagonal with invertible diagonal matrix, so $T_{Z_1}$ is full by Lemma~\ref{lem:B-diag}, and likewise $T_{Z_2}$; perfect induced matchings of the components combine.
+\emph{Vanishing cells.} If $b_{x'}=0$ for a cell $x'$, all cells with the $b$-value of $x'$ have zero $b$-vector; deleting these cells keeps tightness, the same $B,C$ give a full restriction of the smaller support $Z'$ (their contributions to the group matrices were zero), and a perfect induced matching of $Z'$ is one of $Z$ because the deleted cells share a value that is never used. Dually for $c$.
+\emph{Singletons.} We prove, by induction on $|Z|$, the statement $S(Z,X)$: for a set $X$ of singleton-group cells there is a perfect induced matching $I\supseteq X$ of $Z$ such that no cell of $I\setminus X$ has a vector proportional to $e_i$ for an index $i$ of $X$. A singleton cell $x$ has $b_x,c_x$ proportional to its index $e_i$, and different singletons have different indices. Take $x\in X$ with index $i$, $b$-partner $y$ and $c$-partner $w$. Let $Z''$ be $Z$ minus all cells having a value whose vector is a multiple of $e_i$ (this removes $x$, $y$, $w$). Dropping output coordinate $i$ gives a full restriction of $Z''$ to $\langle d-1\rangle$, and $Z''$ keeps the other $d-1$ groups. In the group $\{y,y_2\}$ of $y$, the cell $y_2$ survives with $b_{y_2},c_{y_2}$ nonzero and not multiples of $e_i$ (otherwise $M$ of that group would be a multiple of $E_{ii}$, proportional to the matrix of $x$'s group, and $D$ would be singular); diagonality then gives $c_{y_2}$ proportional to some $e_j$, $j\ne i$, $b_{y_2}$ supported in $\{i,j\}$ and $c_y$ in $\mathrm{span}(e_i,e_j)$. If $b_{y_2}[i]=0$, then $c_y$ is proportional to $e_i$ and the $c$-partner $t$ of $y$ is deleted; if $b_{y_2}[i]\ne0$, then $y_2$ is a singleton of the restriction of $Z''$ with index $j$, $t$ (if present) has $c$-vector proportional to $e_j$, and we put $y_2$ into $X''$. The same for $w$. With $X''=(X\setminus\{x\})$ plus these cells (distinct indices, as rows of an invertible matrix), $S(Z'',X'')$ gives $I''$, and $I=I''\cup\{x\}$ works: the other cells at the values of $x$ are deleted; $y$ has its group value covered by $y_2$ and its $b$-value by $x$, but its $c$-partner $t$ is deleted or has a vector proportional to an index of $X''$, so $t\notin I''$ ($t\ne y_2$ by linearity), and $y$ is not surrounded; the same for $w$; cells of $Z''$ are not surrounded since $I''$ is induced there; a deleted cell other than $y,w$ has a value whose vector is a multiple of $e_i$ and that value is uncovered. $S(Z,\{x\})$ is Theorem~\ref{thm:lemmaF} for $Z$.
+\end{proof}
+By Lemma~\ref{lem:B-red} it suffices to prove:
 
 \begin{theorem}\label{thm:B-main}
 Every reduced solution on a tight connected support with two cells per group yields a perfect induced matching.
 \end{theorem}
 
-Notation: $P$ is the set of rank-$2$ groups; for $p\in P$, $\Pi_p=\operatorname{span}(e_{i_p},e_{j_p})$ and the \emph{owner} $q_p$ is the group with $i_{q_p}=j_p$. A cell is \emph{vanishing} if one of its vectors is $0$. A non-vanishing cell of a type-c group is \emph{bad} if its $b$-value is shared with a non-vanishing cell of a type-b group (dually). $H_c$ is the graph on $b$-values with an edge for each type-c group and each rank-$2$ group; $H_b$ dually on $c$-values. Both have maximum degree $2$. A typed group is \emph{free} if both cells are non-vanishing and not bad, \emph{forced} otherwise (then exactly one cell is admissible, R158).
+Notation: $P$ is the set of rank-$2$ groups; for $p\in P$, $\Pi_p=\operatorname{span}(e_{i_p},e_{j_p})$ and the \emph{owner} $q_p$ is the group with $i_{q_p}=j_p$. A cell is \emph{vanishing} if one of its vectors is $0$. A non-vanishing cell of a type-c group is \emph{bad} if its $b$-value is shared with a non-vanishing cell of a type-b group (dually). $H_c$ is the graph on $b$-values with an edge for each type-c group and each rank-$2$ group; $H_b$ dually on $c$-values. Both have maximum degree $2$. A typed group is \emph{free} if both cells are non-vanishing and not bad, \emph{forced} otherwise (then exactly one cell is admissible, Lemma~\ref{lem:B-rankone}(1)).
 
 \subsection{Single-group and sharing lemmas}
 \begin{lemma}[typed vectors]
@@ -183,21 +192,21 @@ If groups $g\ne h$ share a value, its vector is common to both cells. (a) If a t
 \end{proof}
 
 \subsection{Propagation, segments and walks}
-\begin{lemma}[propagation, R158]\label{lem:B-prop}
+\begin{lemma}[propagation]\label{lem:B-prop}
 In a type-c group with non-vanishing cells, the $b$-vectors at its two values have the same support outside $i_g$, and one contains $i_g$. If one cell vanishes, the other $b$-vector is on $e_{i_g}$; if it is bad with partner index $r$, the other $b$-vector is supported in $\{i_g,r\}$ and contains $i_g$. Consequently, along a walk of free type-c groups starting at a forced group $f$, the index $i_f$ belongs to the support of every vector on the walk. Dually in $H_b$.
 \end{lemma}
 \begin{proof}
 (O) at $(l,i_g)$ for $l\ne i_g$, with $c$-vectors nonzero exactly at $i_g$, and (D) at $i_g$; the indices of the other groups on the walk differ from $i_f$ by (S).
 \end{proof}
 
-\begin{lemma}[segment lemma, R166]\label{lem:B-seg}
+\begin{lemma}[segment lemma]\label{lem:B-seg}
 A walk in $H_c$ through free type-c groups between values of $p,p'\in P$ has all its groups in $\{q_p,q_{p'}\}$; hence it has length at most $2$.
 \end{lemma}
 \begin{proof}
 Each index $I_t$ of a group on the walk lies in the support of a vector at one of its ends (Lemma~\ref{lem:B-prop}), hence in $S_p\cup S_{p'}$, and $I_t\ne i_p,i_{p'}$.
 \end{proof}
 
-\begin{lemma}[walk lemma, R204--R205]\label{lem:B-walk}
+\begin{lemma}[walk lemma]\label{lem:B-walk}
 Let $\gamma$ be a $c$-value whose vector has support $S$ containing no index of a type-b group, and let $\sigma=\gamma-g_1-v_1-\dots-g_k-v_k$ be the maximal walk in $H_b$ from $\gamma$ through free type-b groups. Then no forced group points toward $\gamma$ along $\sigma$, and $\sigma$ reaches a value of a rank-$2$ group $p'$ only in the \emph{exceptional} case $S=\{i_{p'}\}$, $k=1$, $g_1=q_{p'}$. Outside the exceptional case, reorienting $\sigma$ away from $\gamma$ changes only the coverage of $\gamma$ (now uncovered) and of $v_k$ (now covered by $g_k$, previously uncovered), creates no surrounded cell, and changes no other constraint of the construction. Dually in $H_c$.
 \end{lemma}
 \begin{proof}
@@ -215,21 +224,21 @@ Let $M_p=\delta_pE_{i_pi_p}$ ($i_p$ distinct) and give each group a type by rule
 \subsection{Groups with a typed owner}\label{app:B4}
 Let $p=\{x,y\}\in P$, $S_p=\{i,j\}$ ($i=i_p$), with typed owner $q$ ($i_q=j$). An unpicked cell is \emph{safe} if one of its two values (besides its group) is uncovered by the picked cells. Typed groups pick non-vanishing non-bad cells, oriented in $H_c$ and $H_b$ as in Lemma~\ref{lem:B-rankone}; $H_c'$, $H_b'$ denote these graphs including the edges of rank-$2$ groups. By Lemma~\ref{lem:B-share}(a) a typed group has cross contact with $p$ only if it is $q$; every other typed partner of a value of $p$ lies on a walk of $H_c$ or $H_b$ starting at that value.
 
-\begin{lemma}[one path, R164]\label{lem:B-onepath}
+\begin{lemma}[one path]\label{lem:B-onepath}
 Let the component of $H_c'$ through $p$'s edge $(b_x,b_y)$ be a path, split by that edge into a left part ending at $b_x$ and a right part starting at $b_y$. Then $p$ can take $y$ (cover $b_y$) iff no edge of the right part is forced toward $p$, and similarly for $x$; at least one choice is possible, and if only one is (\emph{$p$ one-sided}) the forcing group is $q$, of type c. If $p$ is not one-sided, for either choice $z$ the other value $b_{\bar z}$ can be left uncovered; if it is one-sided with choice $z$, then $b_{\bar z}$ can still be left uncovered. Dually in $H_b'$.
 \end{lemma}
 \begin{proof}
 Within each part the orientation problem has no rank-$2$ edge and is solved by Lemma~\ref{lem:B-rankone} (a sub-path with both ends forced inward is impossible by Lemma~\ref{lem:B-prop}). If both parts had an edge forced toward $p$, the nearest ones $f,g$ would satisfy $i_f\in\operatorname{supp}b_y$, $i_g\in\operatorname{supp}b_x$, both in $\{i,j\}$ (Lemma~\ref{lem:B-prop}), so $f=g=q$, a single edge: impossible. The feasible positions of the uncovered vertex form an interval, which gives the remaining claims (a second forced edge toward $p$ would again be $q$).
 \end{proof}
 
-\begin{lemma}[no cross contact, R164]\label{lem:B-nocross}
+\begin{lemma}[no cross contact]\label{lem:B-nocross}
 If $q$ has no cross contact with $p$ and the edges of $p$ in $H_c'$, $H_b'$ do not both lie on cycles, then $p$ has a choice $z$ and the typed groups orientations with $\bar z$ safe.
 \end{lemma}
 \begin{proof}
 $q$ has one type, so at most one of the two components is one-sided or carries a forced group. If both are paths, say the $H_b'$ one is not one-sided: choose $z$ allowed in $H_c'$ and leave $c_{\bar z}$ uncovered in $H_b'$ (Lemma~\ref{lem:B-onepath}). If one is a cycle: a forced group on it propagates to a value of $p$, so it is $q$, and the path in the other graph is not one-sided; choose $z$ by the cycle and leave the other value of $\bar z$ uncovered in the path; if the cycle is free, choose $z$ in the path with $\bar z$'s value uncovered and orient the cycle accordingly. Both cycles: toggling supports around the $H_c'$ cycle from $b_y$ to $b_x$ shows it contains only $p$ and possibly $q$; then $q$ is of type c and the $H_b'$ cycle would contain only $p$: impossible.
 \end{proof}
 
-\begin{lemma}[cross contact, R165]\label{lem:B-cross}
+\begin{lemma}[cross contact]\label{lem:B-cross}
 Suppose $q$ has type b and a non-vanishing cell $w$ of $q$ has $b_w=b_x$ (the type-c case is dual). Then $b_x$ is on $e_j$, $c_y$ is on $e_i$, $c_x[j]\ne0$ and $b_y[i]\ne0$; $y$ has no cross contact. With $p$ on $y$, typed orientations exist in which $x$ is safe.
 \end{lemma}
 \begin{proof}[Proof of Lemma~\ref{lem:B-cross}]
@@ -237,7 +246,7 @@ $b_w$ is on $e_j$ (typed vectors), so $b_x[i]=0$; (D) at $i$ gives $b_y[i]c_y[i]
 \end{proof}
 The proof of Lemma~\ref{lem:B-cross} does not use Lemma~\ref{lem:B-walk}, so the reference to it in the proof of the walk lemma is not circular.
 
-\begin{lemma}[killers, R168 with R205]\label{lem:B-killer}
+\begin{lemma}[killers]\label{lem:B-killer}
 Let $r$ be a child of $p$ ($q_r=p$) off the owner cycles, taking its non-$j$-cell, with $j$-cell $x_r$. (a) A value of $x_r$ is covered only directly by the $i$-cell $w$ of $p$, or through $q$, when $q$ joins a value of $p$'s picked cell to the other value of $x_r$. (b) At most one cell of $p$ (a \emph{killer}) covers both values of $x_r$. (c) If $w$ is a killer, $p$ takes $\bar w$: its vectors are supported in $\{i,j\}$ and exactly on $e_j$, and $\bar w$ can be picked with its values uncovered by typed groups; then $x_r$ and $w$ are unpicked and share an uncovered value. (d) Without a killer $x_r$ is safe.
 \end{lemma}
 \begin{proof}
@@ -246,7 +255,7 @@ Let $r$ be a child of $p$ ($q_r=p$) off the owner cycles, taking its non-$j$-cel
 
 Several children: every killer is the $i$-cell $w$ of $p$ (a child's $j$-cell vector is on $e_{i_p}$), so taking $\bar w$ protects all children, and $\bar w$ shares nothing with them.
 
-\begin{lemma}[two typed owners joined by a walk, R206]\label{lem:B-G4}
+\begin{lemma}[two typed owners joined by a walk]\label{lem:B-G4}
 Let $p\ne p''\in P$ have typed owners $q,q''$, and let a walk of free typed groups of one type join a value $a$ of $p$ (cell $u$) to a value $a''$ of $p''$ (cell $u''$). Then either the walk is one group, $q=q''$ and $u,u''$ are the $j$-cells, or it is $u-q''-v-q-u''$ with $u,u''$ the $j$-cells and $\operatorname{supp}v=\{j_p,j_{p''}\}$. In both cases the groups of the walk have a choice leaving $u$ and $u''$ safe, which affects nothing outside the walk.
 \end{lemma}
 \begin{proof}
@@ -254,14 +263,14 @@ By Lemma~\ref{lem:B-seg} the groups lie in $\{q,q''\}$. Vectors at the two value
 \end{proof}
 
 \subsection{Groups with a rank-2 owner, and owner cycles}\label{app:B5}
-\begin{lemma}[$j$-cell protection, R205]\label{lem:B-jcell}
+\begin{lemma}[$j$-cell protection]\label{lem:B-jcell}
 Let $p\in P$ be off the owner cycles with rank-$2$ owner $r$, taking its non-$j$-cell, and let $x$ be its $j$-cell. Then $x$ is safe.
 \end{lemma}
 \begin{proof}
 $\Pi_p=\{i_p,i_r\}$ contains no index of a typed group, so Lemma~\ref{lem:B-walk} applies to both values of $x$; an exceptional walk needs support $\{i_r\}$ and $q_r$ typed of the walk's type, so at most one value $\beta$ of $x$ is exceptional; let $\alpha$ be the other. Rank-$2$ partners of values of $x$ are the $i$-cell $w_r$ of $r$ or $j$-cells of siblings (unpicked); a child's $j$-cell would need a vector of $x$ exactly on $e_{i_p}$, excluded by (S2). If $\alpha$ is uncovered we are done. Otherwise $\alpha$ is shared with $w_r$ and $r$ picks $w_r$; then $\beta$'s partner is not $w_r$, and if its walk is exceptional, $q_r$ joins $\beta$ to a value of $r$: on $\bar w_r$ this contradicts (S1) at $r$ (that vector would be supported in $\{j_r\}$ but contains $i_r$), on $w_r$ it makes $w_r$ a killer (Lemma~\ref{lem:B-killer}), so $r$ takes $\bar w_r$, a contradiction. If $r$ takes $\bar w_r$ by the killer rule, $x$ and $w_r$ are both unpicked and share $\alpha$, which is uncovered.
 \end{proof}
 
-\begin{lemma}[owner cycles, R169--R171]\label{lem:B-cycles}
+\begin{lemma}[owner cycles]\label{lem:B-cycles}
 (a) Owner cycles decouple: no typed group forces toward or has cross contact with their values, segments between their values have length $0$, typed walks from their values are not exceptional, and different cycles share no values. (b) On a cycle $(p_1,\dots,p_m)$ with $m\ge3$, $S_{p_t}=\{i_t,i_{t+1}\}$, taking in every $p_t$ its non-$i$-cell gives distinct values and no surrounded cell of the cycle. (c) On a $2$-cycle the admissible choices are those whose two picks share no value; such a choice exists on tight supports.
 \end{lemma}
 \begin{proof}
@@ -286,7 +295,7 @@ A child of $p$ has its $j$-cell vectors on $e_i$; it loses both values to the pa
 
 \emph{Vanishing cells.} A zero vector at a value makes every cell at that value vanish, so the value is never covered and no condition arises; a forced group's admissible cell carries its index by (D), which starts the propagation of Lemma~\ref{lem:B-prop}; a sub-path with both ends forced inward contains no rank-$2$ edge, so the contradiction of Lemma~\ref{lem:B-rankone} applies.
 
-This proves Theorem~\ref{thm:B-main}, and with Lemma~\ref{lem:B-diag} and R149, Theorem~\ref{thm:lemmaF}. Tightness is used only in Lemmas~\ref{lem:B-cycles}(c) and \ref{lem:B-G1}.
+This proves Theorem~\ref{thm:B-main}, and with Lemmas~\ref{lem:B-diag} and~\ref{lem:B-red}, Theorem~\ref{thm:lemmaF}. Tightness is used only in Lemmas~\ref{lem:B-cycles}(c) and \ref{lem:B-G1}.
 
 
 \begin{thebibliography}{99}\small

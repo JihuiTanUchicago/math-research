@@ -1196,3 +1196,15 @@ Self-critique: (1) weakness: Appendix B still cites archive identifiers (R149, R
 a journal version needs them removed and R149 (reduction to two-cell groups and connected supports) proved in full.
 (2) literature: none new. (3) error-prone: copying Appendix B by line numbers may have cut or duplicated text at the
 boundaries; the next round must read the compiled appendix end to end.
+
+Round 864 (queue item 11, round 5 of 10). Topic check: polishing the short subrank paper (self-containedness). Done:
+compiled PDF read end to end (pdftotext); archive identifiers removed from the mathematical text (lemma names only);
+the pointer to the archive file removed; the reduction lemma (components, vanishing cells, singletons via the
+induction S(Z, X)) written in full as Lemma B-red; no boundary errors found in the copied Appendix B (sections B.1-B.6
+read; the 'Many rank-2 groups' paragraph and the assembly follow correctly); compiled (13 pages, no undefined
+references). pequalnp recheck (HEAD 797a511, 107579 files): no overlap.
+Self-critique: (1) weakness: the symbol q denotes both the threshold in Section 2 and owner groups in Appendix B, and
+p both groups and primes elsewhere; harmless but a referee will complain; rename the owner to o_p in the appendix.
+(2) literature: the reduction lemma's singleton induction is ours; no source. (3) error-prone: Lemma B-red's
+'Vanishing cells' step assumes a group never loses both cells; that holds because M_p = 0 would make D singular, which
+should be stated.
