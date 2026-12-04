@@ -611,3 +611,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R195 <- R194; full-support diagonal differences of rank-two slices.
 - R196 <- R186, R188; exact F_2 decision for d = 5 sampled types 1-4.
 - R197 <- R192, R196; exhaustive d = 5 classification: 10 types.
+- R198 <- (none); rigidity of q-term slice decompositions of <q>.
+- R199 <- R198, R172; splitting of cover-tight restrictions into full leg parts.

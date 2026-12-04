@@ -2167,3 +2167,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 813: R119 self-contained proof note (ORDER4_SUBRANK_NP_HARD_CLAUDE.md) and expanded paper proof; R191 normalisation written out; protocol cadence changed to hourly.
 - Round 814: R119 literature (Cayley first hyperdeterminant lineage; Lee-Svensson-Thiery k/(12+eps)); F102 essential-deletion route fails on smallest R136 gadget; pequalnp recheck, no overlap.
 - Round 815: F103 (slice-level deletion search fails; exact characteristic-2 GR algorithm for degree-2 supports; GR = 7 > Q = 6 on the one-clause R136 gadget).
+- Round 816: R198 (rigidity of q-term slice decompositions of <q>, any field), R199 (cover-tight restrictions split into full leg parts); literature (Karam 2024, Chen-Ye 2025); pequalnp recheck, no overlap.

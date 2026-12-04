@@ -1,0 +1,71 @@
+# Rigidity of q-term slice decompositions of <q>, and splitting of cover-tight restrictions (R198, R199)
+
+Status: PENDING AUDIT. Round 816 (queue item 3 of RESEARCH_PROTOCOL.md). Any field, any order-3 tensor.
+
+Notation. <q> = sum_{j=1}^q e_j (x) e_j (x) e_j in F^q (x) F^q (x) F^q. A slice term of leg 1 is alpha (x) A with alpha
+in F^q (leg 1) and A in F^q (x) F^q (legs 2, 3); similarly for legs 2, 3 (beta in leg 2, gamma in leg 3). For a set J
+of indices, F^J = span{e_j : j in J}.
+
+## R198 (rigidity lemma)
+
+**Lemma.** Let F be any field and
+
+    <q> = sum_{i in I_1} alpha_i (x) A_i + sum_{i in I_2} beta_i (x)_2 B_i + sum_{i in I_3} gamma_i (x)_3 C_i     (*)
+
+with |I_1| + |I_2| + |I_3| = q. Then there is a partition [q] = J_1 u J_2 u J_3 with |J_l| = |I_l| such that the
+alpha_i (i in I_1) form a basis of F^{J_1}, the beta_i a basis of F^{J_2} and the gamma_i a basis of F^{J_3}.
+
+*Proof.* First let F be infinite. Let U_1 = {v in F^q : <alpha_i, v> = 0 for i in I_1} (standard pairing), so
+dim U_1 >= q - |I_1|. Contracting (*) in leg 1 with v in U_1 kills the I_1 terms and gives
+diag(v) = sum_{I_2} beta_i (x) b_i(v) + sum_{I_3} c_i(v) (x) gamma_i, a sum of |I_2| + |I_3| = q - |I_1| matrices of rank
+<= 1. Hence |supp v| = rank diag(v) <= q - |I_1| for every v in U_1. Let J be the union of the supports of the vectors of
+U_1. For each j in J the coordinate function v -> v_j is a nonzero linear form on U_1; since F is infinite, finitely
+many nonzero linear forms have a common non-vanishing point, so some v in U_1 has support exactly J. Thus
+|J| <= q - |I_1| <= dim U_1 <= |J| (as U_1 lies in F^J). So U_1 = F^J and |J| = q - |I_1|. The annihilator of U_1 is
+span{alpha_i} and also F^{J_1} with J_1 = [q] \ J; it has dimension |I_1|, so the alpha_i are a basis of F^{J_1}.
+The same argument gives J_2, J_3 for legs 2, 3, with |J_l| = |I_l|, so the sizes add up to q.
+Covering: if j lies in none of J_1, J_2, J_3, contract (*) in leg 1 and leg 2 with e_j. Since alpha_i[j] = 0 and
+beta_i[j] = 0, the I_1 and I_2 terms vanish and e_j = sum_{I_3} (scalar) gamma_i lies in F^{J_3}, impossible as
+j is not in J_3. So J_1 u J_2 u J_3 = [q], and by the size count the union is disjoint.
+Arbitrary F: the decomposition (*) is also one over the algebraic closure K. The lemma over K gives J_l with
+span_K{alpha_i} = K^{J_1}. Each alpha_i lies in F^q and in K^{J_1}, hence in F^{J_1}; the alpha_i are K-linearly
+independent, hence F-linearly independent, and |I_1| = |J_1| of them span F^{J_1}. Same for legs 2, 3. QED
+
+Remark. Over a finite field the generic-vector step fails (over F_2 the plane spanned by e_1 + e_2 and e_2 + e_3 has all
+supports of size <= 2), which is why the proof passes to the algebraic closure.
+
+## R199 (splitting of cover-tight restrictions)
+
+**Theorem.** Let T be an order-3 tensor over any field F and T = T_1 + ... + T_q with each T_s supported in one slice
+(a coordinate value v_s of a leg l(s)). If Q(T) >= q (so Q(T) = q, as slice rank is at most q), then for each leg l
+the tensor T^{(l)} = sum_{s : l(s) = l} T_s has Q(T^{(l)}) = |I_l|, where I_l = {s : l(s) = l}; that is, T^{(l)} is
+full in leg l (its support meets exactly |I_l| slices of leg l, at most).
+
+*Proof.* Let (A, B, C) restrict T to <q>. Then (A (x) B (x) C) T_s = (A e_{v_s}) (x) M_s for s in I_1 (leg 1), and
+similarly for legs 2, 3, so <q> = sum_s (A (x) B (x) C) T_s is a decomposition (*) with I_l as above. Take J_1, J_2,
+J_3 from R198. For j, k in J_1: contracting <q> in leg 2 with e_j and in leg 3 with e_k kills the leg-2 terms
+(beta_i[j] = 0 as j is not in J_2) and the leg-3 terms (gamma_i[k] = 0), so
+
+    sum_{s in I_1} (A e_{v_s}) M_s[j, k] = <q>(., e_j, e_k) = delta_jk e_j,
+
+and every A e_{v_s} (s in I_1) lies in F^{J_1}. So the restriction (A, P B, P C), with P the coordinate projection
+onto J_1, maps T^{(1)} = sum_{s in I_1} T_s to <J_1> = <|I_1|>. Hence Q(T^{(1)}) >= |I_1|; and Q(T^{(1)}) <= |I_1|
+because T^{(1)} has slice rank <= |I_1|. Same for legs 2, 3. QED
+
+## Consequence for C642 (degree-2 tight supports)
+
+For a support Z with every value in at most two cells, a minimum slice cover of Z has size s(Z) = n - mu(Gamma), where
+Gamma is the cell graph (cells adjacent if they share a value) and mu its matching number (Gallai's edge-cover
+formula, private values as loops). Assign each cell to one cover slice. If Q(T_Z) = s(Z) (zero deficiency with
+respect to the cover), R199 says each leg part Z^{(l)} is full in leg l; Lemma F (R172) then gives each part a
+perfect induced matching. What remains for "Q = s(Z) implies nu_ind = s(Z)" ("mixed Lemma F") is a gluing step: the
+cross contractions <q>(., e_j, e_k) = 0 for j in J_1, k in J_2 etc. must force the three matchings to combine into
+one induced matching of Z. Note that deciding nu_ind(Z) = s(Z) is a 2-SAT question (as in R146: each cover slice
+contributes exactly one chosen cell, and an unchosen cell's surround condition reduces to "not both" of its other two
+partners), so mixed Lemma F alone gives no hardness; its use is as the deficiency-zero base case of C642.
+Application in view: the one-clause R136 gadget has s = 7 and nu_ind = 6, so mixed Lemma F would give Q <= 6 over every
+field, the first R136 gadget settled over all fields.
+
+Literature: Tao's proof that slice rank of <q> is q uses the contraction-with-v step; Karam (ITCS 2024, arXiv
+2308.07101) studies the structure of minimal-length slice rank decompositions in general. We did not find R198 or
+R199 stated; to be checked further.

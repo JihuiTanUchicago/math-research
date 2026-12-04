@@ -607,3 +607,19 @@ analysis for the one-clause gadget: a restriction to <7> would be full on 7 of t
 <7>); write the R186-type uniform form for the gadget and look for a structural argument (variable cycles force a
 parity, the clause cell forbids the all-false parity), aiming at a lemma for one clause cell attached to three cycles
 inside an arbitrary instance.
+
+Round 816 (queue item 3, round 4 of 10). Topic check: a structural lemma for restrictions that meet the slice-cover bound
+(deficiency zero), the base case of any general-d proof of C642. Expert interest: a clean any-field rigidity statement
+for restrictions to <q> is reusable beyond C642. Status change: R198, R199 open -> proved (pending audit).
+Done: R198 (rigidity of q-term slice decompositions of <q>, any field) and R199 (cover-tight restrictions split into
+full leg parts), proofs/COVER_RIGIDITY_CLAUDE.md. Observed: deciding nu_ind = slice cover number is 2-SAT, so the
+deficiency-zero case gives no hardness alone; it is the base case. Literature (Karam ITCS 2024 on minimal slice
+decompositions; Chen-Ye 2025) recorded; pequalnp no overlap.
+Self-critique: (1) weakness: the gluing step (three per-leg perfect induced matchings to one induced matching of Z) is
+not done, so no new C642 case is proved yet; per the protocol R199 must be used to prove a new case (target: the
+one-clause gadget over every field). (2) literature: R198 is close to the standard proof that slice rank of <q> is q
+and may be folklore; Karam's paper should be read for an explicit statement. (3) error-prone: R199 uses Lemma F
+(R172, pending audit) for the per-leg perfect matchings; any C642 consequence is conditional on R172. Next round: list
+the minimum slice covers of the one-clause gadget, apply R199 with the cross constraints <q>(., e_j, e_k) = 0
+(j in J_1, k in J_2, ...) and try to derive Q <= 6 over every field by hand; test candidate gluing statements on small
+supports with Q_F2 computations only as checks.
