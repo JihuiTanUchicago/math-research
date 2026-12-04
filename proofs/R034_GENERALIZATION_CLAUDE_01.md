@@ -3408,3 +3408,36 @@ and 11. NOT reproduced: the p = 7 and p = 11 data of section 6 (SAT), the
 random searches of sections 8 and 11 (evidence, not proof), the 550 third
 products of section 11.
 Verdict for sections 5 to 11: second AI audit: no gap found.
+
+## Auditor revision (2026-12-04, second AI audit, run 21): sections 12 to 14
+
+No statement was changed. Full record: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md,
+audit pass 3; script audits/scripts/audit_r034_claude_sec12_14.py.
+
+1. (Section 12, MINOR, wording.) "the true number of corrections is
+   about \(1.1p\) to \(1.25p\)" should read "between \(0.9p\) and
+   \(1.25p\) for \(p\ge11\)": the table has 12 corrections at \(p=13\)
+   (and 4 at \(p=7\)).
+2. (Section 14, remark.) In Proposition R044 the hypothesis \(p>N\) is
+   not needed, and the constant is \(C=N+hi-lo+9/2\), where \(hi-lo\) is
+   the range of the chosen INTEGER representatives of \(R\) (it is not
+   determined by \(N\)): when \(hi-lo\ge p\) no copy fits and the bound is
+   the trivial one. The spoke parameters are nonzero modulo \(p\) because
+   \(t\) and \(v\) are differences of two elements of \(R\); this is the
+   fact that makes R041 applicable to a copy.
+3. (Sections 12, 13, remark.) All values of R042 and R043 were confirmed
+   (stored witnesses multiplied out by an independent verifier; the
+   others re-obtained by an independent implementation). The same
+   construction with other packings gives 346, 518, 656 products at
+   \(p=29,37,41\) (R043: 347, 519, 658); witnesses, literally expanded:
+   `audits/witnesses/auditor_lam3_p29_346.json`, `..._p37_518.json`,
+   `..._p41_656.json` (format of the repository witness files, accepted
+   by `r372.py`). Registry and manuscript tables were not edited by the
+   auditor.
+4. (Section 14.) Tiles for \(\lambda=3\): existence for
+   \(N=5,8,11,17,20,32,44\) and non-existence for
+   \(N=14,23,26,29,35,38,41\) confirmed by an exhaustive search; the
+   listed tiles \(N=59,68\) verified directly; the translated-copies
+   mechanism expanded for \(N=68\) at \(p=307\).
+
+Verdict for sections 12 to 14: second AI audit: no gap found.

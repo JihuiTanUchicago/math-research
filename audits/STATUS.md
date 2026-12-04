@@ -48,7 +48,8 @@ that is not an auditor commit.
 | 25a | R034_GENERALIZATION_01.md (LB34; 70 lines) | done | 2026-12-04 | blob 6c40917d4e before the auditor revision (commit 7908c89) | no gap found; identity (1) re-derived (24-term table appended) and verified for p <= 13, all r, s; decompositions reproduced for p = 5..31; witness statements of Step 1 reproduced; remark: valid for every odd modulus >= 5 | lift half-rank outputs of construct.py not reproduced (not needed for the bound) |
 | 25b-1 | R034_GENERALIZATION_CLAUDE_01.md sections 1 to 4 (criterion R035, p = 5 enumeration) | done | 2026-12-04 | blob 0a61b7b645 before the auditor revision (HEAD d2566af) | no gap found; Proposition verified by full expansion on 300 pairs; independent criterion code agrees with r351.c on (1,2), (2,2); table row 2 re-run; two MINOR notes (informal hypothesis of the ceil(p/m) bound; table counts tuples, P' = 0 included) | table rows 1 and 3 not re-run |
 | 25b-2 | R034_GENERALIZATION_CLAUDE_01.md sections 5 to 11 (problem (star), linear lower bound, five-row gadget R040, hub and spokes R041) | done | 2026-12-04 | blob cc6278ade4 before the auditor revision (HEAD 3ea667c) | no gap found; hand proofs of sections 6, 10, 11 rechecked; closed form verified by direct expansion on 3721 triples and at all primes < 200 for lambda = 3; (star) data for p = 3, 5 reproduced without a solver; one MINOR wording note, three remarks | SAT data of section 6 at p = 7, 11 not reproduced; 'character twists' clause |
-| 25b-3 | R034_GENERALIZATION_CLAUDE_01.md sections 12 onward (next: 12 to 14, then 15 to 27; sections 33, 34 = hand proofs of R050 need a run of their own; registry rows R043, R045, R047, R049, R050 point to sections 13, 28, 30, 32 to 34) | no | | | | |
+| 25b-3 | R034_GENERALIZATION_CLAUDE_01.md sections 12 to 14 (R042, R043, R044: full decompositions, extra hubs, tiles) | done | 2026-12-04 | blob 7324541474 before the auditor revision (HEAD e2b1d73) | no gap found; six stored witnesses multiplied out by an independent verifier; all other values of R042, R043 re-obtained by an independent implementation; maximum packings confirmed exactly; tiles confirmed (exhaustive for N <= 44); one MINOR wording note; by-product: 346, 518, 656 products at p = 29, 37, 41 (R043: 347, 519, 658), witnesses in audits/witnesses/ | correction ranks 15, 53, 71 of the r376 checks not reproduced (different representatives); non-existence of tiles for N = 47 to 65 |
+| 25b-4 | R034_GENERALIZATION_CLAUDE_01.md sections 15 onward (next: 15 to 27, then 28 to 34; sections 33, 34 = hand proofs of R050 need a run of their own; registry rows R045, R047, R049, R050 point to sections 28, 30, 32 to 34) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -285,3 +286,20 @@ that is not an auditor commit.
   add_repo not available. Lesson: a naive backtracking for the three-class
   problem at p = 5 did not finish; a local search found the solution in
   seconds. Next: item 25b-3, sections 12 to 14.
+- 2026-12-04, run 21: item 25b-3 (sections 12 to 14 of
+  R034_GENERALIZATION_CLAUDE_01.md; item split, the rest is 25b-4). No GAP
+  or ERROR; one MINOR wording note. Proof file touched by the auditor:
+  R034_GENERALIZATION_CLAUDE_01.md (appended "Auditor revision" for
+  sections 12 to 14, at the end of the file). Script:
+  audits/scripts/audit_r034_claude_sec12_14.py (modes witness, pack,
+  build, tiles; functions hub_spokes with a shift, extra_hub, corrections
+  = rank factorization of an invariant residual, decomposition, and a
+  witness verifier for the repository JSON format: reusable for sections
+  28 to 38). New directory audits/witnesses/ with three decompositions
+  found as a by-product (346, 518, 656 products at p = 29, 37, 41 for
+  lambda = 3; one or two fewer than R043): the research session has not
+  been told except through the "Auditor revision" and the report to the
+  owner. Setup: detached HEAD, 'git checkout -B main origin/main';
+  add_repo not available; wall clock still unreliable. Remove
+  audits/scripts/__pycache__ before committing. Next: item 25b-4,
+  sections 15 to 27.

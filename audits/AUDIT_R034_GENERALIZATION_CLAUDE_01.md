@@ -201,3 +201,165 @@ lambda = 2 comparison, R044 tiles and the 23/68 bound): section 12 claims
 "full verified decompositions", so the corrections must actually be
 expanded; the class Code and the functions gadget10, hub_spokes,
 rows_by_criterion of audit_r034_claude_sec8_11.py can be reused.
+
+## Audit pass 3 (2026-12-04, run 21): sections 12 to 14 (R042, R043, R044)
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob 7324541474
+(before the auditor revision of this run; HEAD e2b1d73). Scope: sections
+12, 13, 14, lines 436 to 567, read completely; sections 1 and 9 to 11
+(audited in passes 1 and 2) re-read as the interface. The repository
+scripts r371.py, r373.py, r374.py, r375.py, r376.py were NOT read; their
+result files and the witness JSON files were used as data. r372.py (the
+author's verifier, 15 lines) was read only after the auditor's verifier
+was written, and was used once as a cross-check.
+
+### Findings by statement
+
+Section 12 (R042).
+- The four-step recipe: OK. Step (2) is correct: the residual of
+  x-degree two is sum over pairs a < a' of x_a x_a' N_aa' with N_aa'
+  invariant (section 1), every orbit of pure pair monomials has size p,
+  so the residual is a matrix (pairs) x (orbit classes) over F_2, and a
+  matrix of rank r is a sum of r products (xi_k in Lambda^2 X) * (E_k
+  invariant pure quadric). Each such product is a product of two
+  quadrics, so it counts as one product for sigma.
+- Table arithmetic (orbit products = (1 + m) p, safe count (9p - 3)/2,
+  total = orbit products + r + p * uncovered, column (p^2 + 1)/2): all 15
+  rows OK.
+- Column "triples (max possible)": the maximum number of disjoint spoke
+  triples in Z_p minus {0, gamma} is confirmed EXACTLY for all 15 primes
+  by an exhaustive search of the auditor (multiplication by a unit
+  permutes the triples, so gamma = 1 is no restriction): 23, 29, 41, 47,
+  53 have no perfect packing, the others have one.
+- Bounds 57, 121, 405 (p = 11, 17, 31): the stored witness files were
+  parsed and multiplied out by the auditor's own verifier: every product
+  is a product of two homogeneous quadrics, the number of products is as
+  claimed, the sum equals Q_p; a control with one product dropped fails.
+- Bounds 172, 254, 380, 563, 702, 736 (p = 19, 23, 29, 37, 41, 43; no
+  witness stored): the auditor's own implementation of the construction
+  gives totals 170, 251, 375, 554, 701, 734 with other packings (so the
+  claimed values hold as upper bounds; verified at the level of the exact
+  x-linear part by expansion plus the matrix identity for the corrections,
+  see "Scope of the checks" below).
+- Rows p = 47 to 61 ("not expanded"): one packing each by the auditor
+  gives 898, 1118, 1253, 1410 (claimed 901, 1118, 1253, 1410); the
+  x-linear part was expanded, the corrections counted by rank.
+- MINOR (wording): "the true number of corrections is about 1.1p to
+  1.25p" does not fit the table at p = 7 (4 = 0.57p) and p = 13
+  (12 = 0.92p); for p >= 17 the ratios lie between 1.04 and 1.24.
+  Annotated in the revision; nothing depends on it.
+- Not checked: the sentence on the previous record 61 at p = 11 (LB12).
+
+Section 13 (R043).
+- Translated hub A = x_s z_s + y_0 z_s', B = x_s' w_s' + y_0 w_s: hand
+  check OK (x_s y_0 z_s w_s is in row s, x_s' y_0 z_s' w_s' in row s',
+  pure part y_0 z_s' * y_0 w_s = 0, the rest is x_s x_s' z_s w_s').
+- Table arithmetic: OK in every row (lambda = 3 and lambda = 2; LB34
+  column = p * ceil(p/3) + floor(p/3) + 2).
+- Bounds 77, 152, 228 (p = 13, 19, 23): stored witnesses verified as
+  above.
+- Bounds 25, 347, 369, 519, 658, 691 (p = 7, 29, 31, 37, 41, 43): the
+  auditor's own search over packings reproduces 25, 369, 691 and finds
+  SMALLER totals 346, 518, 656 at p = 29, 37, 41 (and 151 at p = 19,
+  already known from section 38). So the claimed values hold.
+- lambda = 2 column (26, 56, 77, 134, 151, 228): reproduced (and 75 at
+  p = 13); all above LB34, as the text says.
+- By-product (not a defect): the three decompositions with 346, 518, 656
+  products were expanded literally and are stored in audits/witnesses/;
+  they are also accepted by the author's r372.py. They improve R043 and
+  the lambda = 3 column of the section 38 table by 1, 1, 2. The auditor
+  did not edit the registry or the manuscript.
+
+Section 14 (R044).
+- Translation a -> a + s: symmetry of Q_p, commutes with g: OK.
+- Proposition: OK. Points checked: (a) spoke parameters are nonzero
+  modulo p because t and v are differences of two elements of R and
+  hi - lo < p; (b) rows of one copy distinct modulo p for the same
+  reason; (c) the count p - JN <= N + hi - lo; (d) the hypothesis p > N
+  is not needed: when hi - lo >= p no copy fits, J = 0 and the bound is
+  the trivial p^2 <= (N + hi - lo) p. The constant is
+  C = N + hi - lo + 9/2, and hi - lo depends on the integer
+  representatives chosen, not only on N.
+- "for all primes p" in the lambda = 3 display: for p = 2, 3 the code is
+  degenerate and R041 is not available; the inequality is then the
+  trivial one. No issue.
+- Tiles: all nine listed tiles for lambda = 3 (N = 5 to 68, read from
+  r375_l3.txt) verified directly: N = 2 + 3m and the N integers are
+  distinct modulo N. Auditor's exhaustive search over all gamma for
+  N = 5, 8, ..., 44: tiles exist exactly for N = 5, 8, 11, 17, 20, 32,
+  44; none for N = 14, 23, 26, 29, 35, 38, 41, as stated. Non-existence
+  for N = 47 to 65 (not claimed in the text) was not checked.
+- Mechanism tested by direct expansion on four instances, including the
+  largest tile: N = 8 at p = 61 (6 copies), N = 11 at p = 101 (7), N = 20
+  at p = 197 (7), N = 68 at p = 307 (2 copies, 46 products per orbit):
+  x-free part zero, x-linear part equal to the covered rows, rest of
+  x-degree two. The correction ranks 15, 53, 71 of the text belong to the
+  author's choice of representatives (3, 6, 5 copies) and were not
+  reproduced; the auditor's instances give 34, 61, 115 (linear in the
+  number of copies, as remark (ii) says).
+- Remark (ii): types fixed by the translation (yy, zz, ww) and the term
+  count per spoke (Z: two ww terms and two hub terms; S: one yy, two yz,
+  one hub term): OK by hand.
+
+### Scope of the checks
+
+"Literal expansion" = every product of the final list multiplied out and
+the sum compared with Q_p: done for the nine witness files above and for
+the auditor's decompositions with p <= 23 and p = 29, 37, 41. For the
+other auditor decompositions (p = 31, 43; section 12 values for p >= 29)
+the orbit products were expanded and the residual was checked to be of
+x-degree two and invariant; the corrections were then checked at the
+level of the (pairs) x (classes) matrix (each row is the sum of the
+tagged basis rows).
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec12_14.py witness
+    python3 audits/scripts/audit_r034_claude_sec12_14.py pack
+    python3 audits/scripts/audit_r034_claude_sec12_14.py tiles
+    python3 audits/scripts/audit_r034_claude_sec12_14.py build 3 400 7 11 13 17 19 23
+    python3 audits/scripts/audit_r034_claude_sec12_14.py build 3 80 29 31 37
+    python3 audits/scripts/audit_r034_claude_sec12_14.py build 3 300 31
+    FULL=1 python3 audits/scripts/audit_r034_claude_sec12_14.py build 3 120 41
+    python3 audits/scripts/audit_r034_claude_sec12_14.py build 3 120 43
+    python3 audits/scripts/audit_r034_claude_sec12_14.py build 2 100
+    (cd experiments/a-strength && python3 r372.py ../../audits/witnesses/*.json)
+
+Outputs (shortened):
+
+    witness_lam3_p11.json   57 products, sum equals Q_p: True; control: False
+    witness_lam3_p17.json  121 True / False     witness_lam3_p31.json  405 True / False
+    witness2_lam3_p13.json  77 True / False     witness2_lam3_p19.json 152 True / False
+    witness2_lam3_p23.json 228 True / False
+    auditor_lam3_p29_346.json 346 True / False  auditor_lam3_p37_518.json 518 True / False
+    auditor_lam3_p41_656.json 656 True / False
+    pack: p = 7 .. 61: packing with k triples found for k = 1, 3, 3, 5, 5, 6, 8, 9, 11, 12, 13, 14, 16, 19, 19;
+          k + 1 triples: none (exhaustive) for p = 23, 29, 41, 47, 53; impossible by size otherwise
+    tiles: exhaustive search N = 5 .. 44: exist for 5, 8, 11, 17, 20, 32, 44; none for 14, 23, 26, 29, 35, 38, 41
+           N 8 at p 61: 6 copies, 48 rows, True, rank 34;  N 11 at p 101: 7 copies, 77 rows, True, rank 61
+           N 20 at p 197: 7 copies, 140 rows, True, rank 115;  N 68 at p 307: 2 copies, 136 rows, True
+    build, lambda 3, section 13 construction (claimed): p 7: 25 (25); 11: 57 (57); 13: 77 (77); 17: 121 (121);
+           19: 151 (152); 23: 228 (228); 29: 346 (347); 31: 369 (369); 37: 518 (519); 41: 656 (658); 43: 691 (691)
+    build, lambda 3, section 12 construction (claimed): 7: 32 (32); 11: 57 (57); 13: 90 (90); 17: 121 (121);
+           19: 170 (172); 23: 251 (254); 29: 375 (380); 31: 400 (405); 37: 554 (563); 41: 701 (702); 43: 734 (736)
+    build, lambda 2 (claimed): 7: 26 (26); 11: 56 (56); 13: 75 (77); 17: 134 (134); 19: 151 (151); 23: 228 (228 with 400 tries)
+
+The search is deterministic for a given prime and number of tries. An
+earlier, differently seeded version of the script was used while
+searching; the values above are those of the committed version.
+
+### Verdict (sections 12 to 14)
+
+second AI audit: no gap found (one MINOR wording note; three remarks
+appended to the proof file).
+
+### For the next part
+
+Sections 15 to 27 (mostly data and negative results, F017 to F021;
+section 16 is corrected by section 17: check that nothing later quotes
+the six-row gadget of section 16 as a family; sections 26 and 27, the
+line picture and the star lemma, are hand arguments). Then 28 to 34
+(R045 to R050; sections 33, 34 are the hand proofs of R050 and need a run
+of their own). The functions hub_spokes, corrections, decomposition and
+the witness verifier of audit_r034_claude_sec12_14.py can be reused for
+sections 28 to 38 (witness_r373_*, witness_r392_*, witness_r393_*).
