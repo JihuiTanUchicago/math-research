@@ -64,3 +64,22 @@ is a polynomial in all minors of Phi (sizes summing to 12 over 4 blocks), with n
 Note: the corollary Q(<n,n,n-1>) <= n(n-1) - 1 is probably implied by geometric-rank bounds for rectangular matrix
 multiplication (KMZ treat square matrix multiplication; a rectangular formula was not found in a short search,
 round 883); the value of R215 is the singular case of r = n^2 - n for square matrix multiplication.
+
+## Round 884: structure of det R on V at r = n^2 - n (non-singular case)
+
+Let r = n^2 - n, D(Phi) = diag(Phi, ..., Phi) (n blocks), R(Phi) = X^T D(Phi) Z on V, R = diag(t_1..t_r).
+(1) Rank drop. If rank Phi <= n - 2 then rank D(Phi) <= n(n-2) < r, so t_1 ... t_r vanishes on V cap {rank <= n-2}.
+    Each irreducible component of V cap {rank <= n-2} (dimension >= r + n(n+4)/... >= 2 dim V - n^2 ... e.g. >= 8 for
+    n = 4) lies in some hyperplane {t_k = 0}.
+(2) Rank n - 1. If rank Phi = n - 1 with ker Phi = <u> and image v^perp, then D(Phi) has rank exactly r, kernel
+    F^n (x) u and image F^n (x) v^perp, and det R(Phi) = 0 iff
+        col(Z) meets F^n (x) u   or   col(X) meets F^n (x) v.
+    (D = P Q with P: n^2 x r spanning F^n (x) v^perp, Q: r x n^2 with kernel F^n (x) u; det R = det(X^T P) det(Q Z).)
+    The bad kernels Y_Z = {u : col(Z) cap (F^n (x) u) != 0} form the zero set of det[Z | I (x) u], a form of degree n
+    in u (or all of P^{n-1}); dually Y_X for v.
+    Consequence: on the rank-(n-1) part of {det = 0} in V, the union of the hyperplanes t_k = 0 is exactly the set of
+    Phi whose kernel lies in Y_Z or whose cokernel lies in Y_X.
+(3) This is a characterisation, not yet an obstruction; it must hold for the n = 3, r = 6 restriction (Q = 6). Next:
+    compute Y_Z, Y_X for the explicit n = 3 restriction (induced matching), see which hyperplanes t_k = 0 meet
+    {det = 0} in which kernel/cokernel loci, and look for a count (degrees: det|_V has degree n, Y_Z degree n) that
+    works at n = 3 but fails at n = 4.
