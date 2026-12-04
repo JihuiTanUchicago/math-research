@@ -2278,3 +2278,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 898: R216 side claim corrected (forced groups pointing away exist); new written gap G898 (both-cycles case of B-nocross) marked in both papers; tests: both-cycles never occurs (d = 3 exhaustive, d = 4 sample); independent attack launched.
 - Round 899: queue item 15 closed (budget end); item 16 opened (systematic verification of Appendix B; plan proofs/LEMMA_F_V2_CLAUDE.md); pequalnp recheck, no overlap.
 - Round 900: G898 closed (cycle lemma from proofs/REVIEW_TOGGLE_AGENT.md); B-toggle, B-nocross, B-cross cycle case, B-killsib(c), B-cons(b) replaced in both papers; tests r899_cycledir.py 0 violations.
+- Round 901: many-rank-2 lemma delegated to an independent session (proofs/REVIEW_MANYR2_AGENT.md pending); fallback text for Lemma F d <= 6 drafted; pequalnp recheck, no overlap.

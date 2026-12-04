@@ -1,0 +1,1 @@
+5 10000000 3 nopim stopped at time limit 480s {'sup': 75000, 'pat': 59172, 'cyc': 1509, 'cyc_r2': 10, 'cyc_forced': 896, 'cyc_forced_nono': 385, 'cross': 610, 'bad': 0}

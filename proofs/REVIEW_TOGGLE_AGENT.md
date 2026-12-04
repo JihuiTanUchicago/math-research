@@ -110,6 +110,7 @@ the script checks:
 Counters: cyc = cycles examined; cyc_forced = cycles carrying a forced group; cyc_forced_nono = cycles carrying a
 forced group other than o; cross = cross-contact incidences checked; cyc_r2 = cycles containing another rank-2
 group (skipped).
+All runs: tight connected linear supports, 2 cells per group; patterns from pattern_sat (rules (Z)(D)(O)(S)).
 
 Outputs, copied from the files:
 
@@ -118,8 +119,8 @@ Outputs, copied from the files:
 | r899_d3_pim.txt | `3 all 5 pim {'sup': 1240, 'pat': 6200, 'cyc': 473, 'cyc_r2': 0, 'cyc_forced': 273, 'cyc_forced_nono': 215, 'cross': 200, 'bad': 0}` |
 | r899_d4_all_pim.txt | `4 all 5 pim complete {'sup': 80160, 'pat': 400800, 'cyc': 16858, 'cyc_r2': 282, 'cyc_forced': 9792, 'cyc_forced_nono': 4741, 'cross': 6900, 'bad': 0}` |
 | r899_d5_pim.txt | `5 10000000 3 pim stopped at time limit 480s {'sup': 88906, 'pat': 266718, 'cyc': 6611, 'cyc_r2': 34, 'cyc_forced': 3979, 'cyc_forced_nono': 1732, 'cross': 2610, 'bad': 0}` |
-| r899_d3_nopim_K50.txt | NOPIM_D3 |
-| r899_d5_nopim.txt | NOPIM_D5 |
+| r899_d3_nopim_K50.txt | `3 all 50 nopim complete {'sup': 1752, 'pat': 56720, 'cyc': 5888, 'cyc_r2': 352, 'cyc_forced': 2900, 'cyc_forced_nono': 1330, 'cross': 2422, 'bad': 0}` |
+| r899_d5_nopim.txt | `5 10000000 3 nopim stopped at time limit 480s {'sup': 75000, 'pat': 59172, 'cyc': 1509, 'cyc_r2': 10, 'cyc_forced': 896, 'cyc_forced_nono': 385, 'cross': 610, 'bad': 0}` |
 
 Coverage of each run:
 - **d = 4 ("all"):** every pair of matchings of the 8 cells, deduplicated by cell list but not up to isomorphism.

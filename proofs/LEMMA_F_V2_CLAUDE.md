@@ -19,3 +19,16 @@ Order of sections (dependencies only point backwards):
 8. Consistency (B-cons) and the final verification: distinct values; no surrounded cell; vanishing cells.
 Each lemma gets: statement, proof, and a checker predicate (what is computed on a pattern to test the statement).
 Open items: G898; Section 7 as a proved lemma.
+
+## Fallback text (round 901): Lemma F for d <= 6 by computer
+Scope (from R155, R160, R173, with the reduction R149): for every field F and every tight support Z with every value
+in at most two cells and d <= 6 first-coordinate values, Q(T_Z) = d implies that Z has a perfect induced matching.
+Method: by R149 a minimal counterexample is connected and all-pairs (two cells per group) and its full restrictions
+have no singleton group and no vanishing cell; every full restriction yields a zero pattern satisfying the four rules
+(Z)(D)(O)(S); a SAT search shows that on connected linear two-cell-group supports without a perfect induced matching
+the four rules are satisfiable only on non-tight supports: d = 3, 4 (all obstructions; R155/R160), d = 5 (64341
+connected linear supports, 43095 without PIM, SAT on 6, none tight; R160), d = 6 (1711989 supports, 1337124 without
+PIM, SAT on 60, none tight; R173). The rules use only zero/nonzero information, so the certificate is field-free.
+Draft paper sentence: 'For $d\le6$, Lemma~F is verified by computer over every field (Appendix~B.x): ...'.
+Caveat: the d = 5, 6 censuses enumerate b-matchings up to the group symmetry; the symmetry reduction needs a written
+justification in the paper.
