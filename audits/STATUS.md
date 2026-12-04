@@ -56,7 +56,8 @@ that is not an auditor commit.
 | 25b-8 | R034_GENERALIZATION_CLAUDE_01.md sections 40 to 43 (R053 to R056: one orbit product, P' a monomial, at most three monomials in P) | done | 2026-12-04 | blob 5cdad04b0e before the auditor revision (commit fefab9c) | no gap found; R054, R055(a), R056 rechecked case by case, table of six assignments rederived; two MINOR (false sentence "three distinct lines" in Case S, conclusion unchanged; two missing lines in case (1,0) of section 43) completed; exhaustive independent test with the literal criterion: all lambda for p = 5 to 17, selected lambda to p = 31 | graph criterion (Lemma 1) not machine-tested separately; a symbolic proof of the counts 18(p-1), 24(p-1) does not exist |
 | 25b-9 | R034_GENERALIZATION_CLAUDE_01.md sections 44 to 52 (R057 data, R058: single product with two monomials on each side, both pairs sharing) | done | 2026-12-04 | blob a9f375f701 before the auditor revision (commit 0b479f8) | no gap found; R058 redone sub-case by sub-case; two MINOR missing lines completed (e = 0 in Step 2 case (2); [ca] != [db]); sharpening: the joined component has at most one row; all data of sections 44 to 51 reproduced independently (half counts: three representatives), p = 5 to 19 | sections 46, 47 hill climbing and |P| >= 4 data not reproduced; p >= 23 |
 | 25b-10 | R034_GENERALIZATION_CLAUDE_01.md sections 53 to 60 (R059: R057 for all primes) and the data paragraph of 61 | done | 2026-12-04 | blob c76999ed51 before the auditor revision (commit ebcd2a0) | gap repaired: Step 1 of section 60 omitted one case of partner class 3 (types SA, SB; impossible, argument supplied); three MINOR (Lemma E proves only equal types; section 59 reduction superseded; wording of classes 2, 4); Lemmas Z, E, M, Steps 1 to 3 and all counts of sections 54, 57, 59 confirmed exhaustively, p = 5 to 17 | p >= 19; Theorem 8 of the manuscript must contain the missing case (item 29) |
-| 25b-11 | R034_GENERALIZATION_CLAUDE_01.md sections 62 onward (next: 62 = R060, 63 to 65 = R061, R062, 66 to 68 = R063; then 69 to 116 by registry row) | no | | | | |
+| 25b-11 | R034_GENERALIZATION_CLAUDE_01.md sections 62 to 65 and the Lemma of 66 (R060, R061, R062) | done | 2026-12-04 | commit ebcd2a0 plus the auditor revision for 53 to 60 | gap repaired: 'Groups U, V' of section 63 is false for Gamma_W = W (counterexample), R061(a) completed for full W-sets; R060, R061(b), R062, lemma of 66: no gap found; all statements confirmed on all 2^(4p-2) sums P, p = 5, 7 | r425, r426 data not reproduced; p >= 11 only random |
+| 25b-12 | R034_GENERALIZATION_CLAUDE_01.md sections 66 (data) onward (next: 66 to 68 = R063; CHECK FIRST whether R063 and sections 72 to 82, 98 to 116 use the false paragraph 'Groups U, V' of section 63 with a full W-set; then 69 to 116 by registry row) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -400,3 +401,20 @@ that is not an auditor commit.
   with a stale local main, 'git checkout -B main origin/main'; add_repo
   not available and not needed. Next: item 25b-11, section 62 (R060),
   then 63 to 65.
+- 2026-12-04, run 26 (continued): item 25b-11 (sections 62 to 65 and the
+  Lemma of 66; the rest is 25b-12). One ERROR in an intermediate
+  statement (section 63, 'Groups U, V': false when Gamma_W = W) and the
+  resulting GAP in R061(a), repaired; statements unchanged. Entries
+  appended to AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md. Proof file:
+  two inline annotations (section 63) and "Auditor revision" for
+  sections 62 to 66 at the end. Scripts:
+  audits/scripts/audit_r034_claude_sec62_66.c (gcc -O2; arguments p lam
+  type; exhaustive over all sums P of sharing monomials in Gray code
+  order, p <= 7; a few minutes per run at p = 7; the case statistics
+  already separate |Gamma_W| = 1, 2, >= 3 and full W-sets, and can be
+  extended to test R063 by adding the harmonic condition) and
+  audit_r034_claude_sec62_66.py. Lesson: a class with a single variable
+  in one group is 'private' only among classes sharing THAT variable;
+  {t, u0, w} with varying w is not. Look for the same slip wherever a
+  later section says 'private' or 'pairwise distinct'. Next: item
+  25b-12, sections 66 to 68 (R063).

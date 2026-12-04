@@ -1062,3 +1062,88 @@ belong to checklist item 29.
 second AI audit: gap repaired (one missing case in Step 1, class 3, of
 the proof of R059; three MINOR points completed; statement unchanged;
 exhaustive confirmation for p <= 17).
+
+## Audit pass 2026-12-04 (run 26, continued): sections 62 to 65 and the Lemma of section 66 (R060, R061, R062)
+
+Audited state: commit ebcd2a0 plus the auditor revision for sections 53
+to 60. Scope: sections 62, 63, 64 line by line; section 65 read (data,
+not reproduced as such); section 66: the Lemma only. r424.py to r426.py
+were not read or run.
+
+### Findings by statement
+
+- Section 62, R060: OK. Only the W-generators carry yzw-classes; the
+  condition on the lines is a system in F2[x]/(x^p - 1), and a unit on
+  the row's line kills every other line. Tr(P m0) = 0 is not used.
+- Section 63, Reduction lemma (i), (ii), (iii): OK (machine check of
+  (ii), (iii) on random P).
+- Section 63, Group W: OK (T in {0, Gamma_W}; the classes {u0, w1, w2}
+  have a single U-variable, so there they ARE distinguished).
+- Section 63, Groups U, V: ERROR in the statement, wrong reason. The
+  classes {t, u0, w} (t in U) have a single W-variable but two
+  U-variables, and [g^-f u0, u0, w] = [g^f u0, u0, g^f w]: not private
+  when |Gamma_W| >= 2. Correct criterion: T(k) Gamma(w) + T(-k)
+  Gamma(g^-k w) = 0 for all k != 0, w. Consequence: the U-group
+  contributes nothing iff Gamma_W is not all of W (given Gamma
+  nonempty); for Gamma_W = W the symmetric combinations survive.
+  Counterexample: P = u0 (sum of all w) + v0 w1, E_{g u0} + E_{g^-1 u0}
+  = [g u0, v0, w1] + [g^-1 u0, v0, w1] (verified by machine for the
+  three types of m0, p = 7 and 11).
+- Section 63, R061(a): GAP for Gamma_W = W or Delta_W = W ("only the
+  W-group survives" is false there); repaired: in these cases the
+  yzw-contributions are symmetric position sets on the delta-lines
+  (never a unit off the grounded position), or full lines parallel to
+  l(m0) when both sets are full; only d(m0) is covered. Statement
+  unchanged.
+- Section 63, R061(b): OK (no dependence on the false paragraph: for
+  Delta empty no U-generator has a yzw-class).
+- Section 64, both cases, and R062: OK (same remark). The case list
+  (Gamma, Delta nonempty; both empty; exactly one empty) is exhaustive
+  after the reduction.
+- Section 66, Lemma (|Gamma_W| >= 3: at most two rows): OK.
+
+### Tests
+
+    gcc -O2 -o sec62_66 audits/scripts/audit_r034_claude_sec62_66.c
+    ./sec62_66 p lam type          (type 0, 1, 2: m0 = y0z0, y0w0, z0w0)
+    python3 audits/scripts/audit_r034_claude_sec62_66.py p lam [trials]
+
+The C program visits ALL 2^(4p-2) sums P of monomials sharing a variable
+with m0 and tests R060 (with its "single line" clause), R061(a), (b),
+R062 and the Lemma of section 66 on each. Runs: p = 5, lam = 2, 3, 4,
+types 0, 1, 2 (seconds); p = 7, lam = 2, 3, types 0, 1, 2 (2^26 sums
+each, a few minutes each). "total violations: 0" in all 15 runs. Output
+for p = 7, lambda = 3, type 0 (rows 1 / 2 / 3 / 4+):
+
+    R060 (Gamma = Delta = 0)                              4083 / 12 / 0 / 0
+    R061(a) (Gamma, Delta nonempty)                       65028084 / 12 / 0 / 0
+    R061(a), a full W-set                                 1036288 / 0 / 0 / 0
+    R061(b) (only gamma, or only delta)                   240 / 12 / 0 / 0     (full W-set: 2 / 0)
+    R062 case, |Gamma_W| or |Delta_W| = 1                 57222 / 108 / 0 / 0
+    same, = 2                                             171990 / 0 / 0 / 0
+    same, >= 3 (section 66)                               802620 / 0 / 0 / 0   (full W-set: 8190 / 0)
+
+For lambda = 2 the line "= 1" reads 57246 / 60 / 24 / 0 for type 0 and
+57222 / 108 / 0 / 0 for types 1, 2; everything else is identical. So at
+p = 7, lambda = 3 no P whatever covers three rows (consistent with
+R063, section 67, not yet audited).
+
+Python script, p = 7 lambda = 3 (200 trials per type) and p = 11
+lambda = 2 (60 trials): counterexample confirmed (weight-two yzw vector
+without non-yzw class, not grounded; covered rows of that P: only row
+0); class coincidence confirmed; non-sharing monomials cancel only in
+the (p-1)/2 pairs g^f m0, g^-f m0; deleting them never changes the
+rows.
+
+### Not checked
+
+Section 65 (r425 random data at p = 11, 13) and the data paragraph of
+section 66 (r426) not reproduced. Exhaustive test only for p = 5, 7.
+The manuscript's Theorem 9 belongs to item 29: it must be checked for
+the same false paragraph.
+
+### Verdict (sections 62 to 66, lemma)
+
+second AI audit: gap repaired (R061(a) with a full W-set; one false
+intermediate statement annotated with a counterexample and replaced by
+the correct criterion). R060, R061, R062 unchanged.

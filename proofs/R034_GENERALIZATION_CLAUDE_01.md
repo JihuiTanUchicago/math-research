@@ -2247,13 +2247,22 @@ likewise \(T\in\{\emptyset,\Delta_W\}\) when \(\Delta_W\neq\emptyset\).
 private classes \(\{t,u_0,w\}\) (\(w\in\Gamma_W\), pairwise distinct) and is dropped, and \(E_{u_0}\) is
 grounded: the \(U\)-group contributes nothing. Symmetrically \(\Delta\neq\emptyset\) kills the
 \(V\)-group.
+[Auditor, 2026-12-04, run 26: this paragraph is false as stated when \(\Gamma_W=W\) (resp. \(\Delta_W=W\)), and its
+reason is wrong whenever \(|\Gamma_W|\ge2\): the classes \(\{t,u_0,w\}\) are not private, since
+\([g^{-f}u_0,u_0,w]=[g^fu_0,u_0,g^fw]\). Counterexample: \(P=u_0\sum_{w\in W}w+v_0w_1\); then \(E_{gu_0}+E_{g^{-1}u_0}
+=[gu_0,v_0,w_1]+[g^{-1}u_0,v_0,w_1]\) has no non-\(yzw\) class and is not grounded. Correct statement: the
+\(U\)-group contributes nothing if \(\emptyset\ne\Gamma_W\ne W\); if \(\Gamma_W=W\) its usable combinations are the
+\(\sum_{t\in T}E_t\) with \(T\setminus\{u_0\}\) symmetric about \(u_0\). Proof and consequences: Auditor revision for
+sections 62 to 66 at the end.]
 
 **Theorem (R061).** (a) If \(\Gamma\neq\emptyset\) and \(\Delta\ne\emptyset\), at most 2 rows are covered.
 (b) If \(P\) consists of monomials of one type \(\neq UV\) (necessarily all \(\gamma\) or all \(\delta\)),
 at most 2 rows, and only 1 when \(|P|\ge2\).
 *Proof.* (a) Only the \(W\)-group survives, with \(T\in\{\emptyset,\Gamma_W\}\cap\{\emptyset,\Delta_W\}\): the
 \(yzw\)-span is spanned by one vector plus the grounded line \(\ell(m_0)\), so at most one
-row besides \(d(m_0)\). (b) \(P=u_0\wedge\sum_{w\in S}w\) (all \(\gamma\)): only \(t\in V\) gives \(yzw\)-classes,
+row besides \(d(m_0)\). [Auditor, 2026-12-04, run 26: "only the \(W\)-group survives" fails when \(\Gamma_W=W\) or
+\(\Delta_W=W\); in these cases only \(d(m_0)\) is covered, so (a) holds. See the Auditor revision for sections 62
+to 66 at the end (second AI audit: gap repaired).] (b) \(P=u_0\wedge\sum_{w\in S}w\) (all \(\gamma\)): only \(t\in V\) gives \(yzw\)-classes,
 \(E_t=\sum_{w\in S}[tu_0w]\), one point on each line \(\ell(u_0w)\) (distinct lines), and the
 grounded point of each such line is \([v_0u_0w]\), i.e. \(t=v_0\). A row on \(\ell(u_0w_1)\) needs
 \(T\) with \(T\in\{\emptyset,\{v_0\}\}\) on every other line and \(T\in\{\{d\},\{d,v_0\}\}\), \(d\ne v_0\), on
@@ -3883,3 +3892,81 @@ original text was deleted; three inline annotations were added (section
 
 Verdict for sections 53 to 60: second AI audit: gap repaired (one missing
 case in Step 1 of the proof of R059; the statement of R059 is unchanged).
+
+## Auditor revision (2026-12-04, run 26): sections 62 to 66 (R060, R061, R062, lemma of section 66)
+
+Second AI audit of sections 62 to 65 and of the Lemma of section 66
+(state of the file after commit ebcd2a0 plus the auditor revision for
+sections 53 to 60). Full record:
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md. No statement of the
+original text was deleted; two inline annotations were added (section
+63).
+
+1. (ERROR in an intermediate statement, section 63, "Groups \(U\), \(V\)
+   (proved)"; GAP in the proof of R061(a); repaired, R061 and R062
+   unchanged.) Use the index \(k\) for \(g^ku_0\in U\) and for \(g^kw\in W\).
+   The class \(\{g^ku_0,u_0,w\}\) equals \(\{g^{-k}u_0,u_0,g^{-k}w\}\) (apply
+   \(g^{-k}\)), so it occurs in \(E_{g^ku_0}\) iff \(w\in\Gamma_W\) and in
+   \(E_{g^{-k}u_0}\) iff \(g^{-k}w\in\Gamma_W\); the classes are therefore not
+   private. Corrected lemma: a combination \(\sum_{t\in T}E_t\), \(T\subseteq U\),
+   has no \(U^2W\) class iff for all \(k\ne0\) and all \(w\):
+   \(T(k)\Gamma_W(w)+T(-k)\Gamma_W(g^{-k}w)=0\). If \(T(k)=1\), \(T(-k)=0\) this
+   gives \(\Gamma_W=\emptyset\); if \(T(k)=T(-k)=1\) it gives \(g^k\Gamma_W=\Gamma_W\), i.e.
+   \(\Gamma_W=W\) (\(p\) prime). Hence: (1) if \(\emptyset\ne\Gamma_W\ne W\), then
+   \(T\subseteq\{u_0\}\) and the \(U\)-group contributes nothing (the conclusion of
+   the text); (2) if \(\Gamma_W=W\), exactly the \(T\) with \(T\setminus\{u_0\}\)
+   symmetric pass this test. Counterexample to the text in case (2):
+   \(P=u_0\sum_{w\in W}w+v_0w_1\), \(E_{gu_0}+E_{g^{-1}u_0}=[gu_0,v_0,w_1]+[g^{-1}u_0,v_0,w_1]\).
+   Symmetrically for \(V\) and \(\Delta_W\).
+
+   Repair of R061(a) (\(\Gamma\ne\emptyset\ne\Delta\)). If neither \(\Gamma_W\) nor \(\Delta_W\) is
+   all of \(W\), the proof of the text applies. Let \(\Gamma_W=W\).
+   (i) \(\Delta_W\ne W\): the \(W\)-group has \(T\in\{\emptyset,W\}\cap\{\emptyset,\Delta_W\}=\{\emptyset\}\), the
+   \(V\)-group contributes nothing by (1), and the \(yzw\)-part of a usable
+   \(U\)-combination is \(\sum_{t\in T}\sum_{w\in\Delta_W}[t\,v_0w]\): on every \(\delta\)-line
+   \(\ell(v_0w)\) the points at the positions \(t\in T\), where the position
+   \(u_0\) is the grounded point \([u_0v_0w]\). A nonempty symmetric set of
+   nonzero positions has at least two elements, so no unit vector off
+   \(\ell(m_0)\) arises: only \(d(m_0)\) is covered.
+   (ii) \(\Delta_W=W\): the \(W\)-group gives \(T\in\{\emptyset,W\}\) and
+   \(\sum_{t\in W}E_t\) has \(yzw\)-part \(\sum_\alpha\sum_{t\in W}[tu_0v]+\sum_\beta\sum_{t\in W}[tuv_0]\), a sum
+   of full lines parallel to \(\ell(m_0)\); the \(U\)-group gives
+   \(\sum_{t\in T}\sum_{w\in W}[t\,v_0w]\), the full lines \(\ell(t\,v_0)\), and the
+   \(V\)-group the full lines \(\ell(u_0t)\). A sum of full parallel lines and
+   of points of \(\ell(m_0)\) is not a unit vector off \(\ell(m_0)\): only
+   \(d(m_0)\) is covered. The case \(\Delta_W=W\ne\Gamma_W\) is symmetric. So
+   R061(a) holds, with one row when a \(W\)-set is full.
+
+   R061(b), section 64 and the Lemma of section 66 are not affected:
+   they use the \(U\)-group only when \(\Delta=\emptyset\), and then no generator
+   \(E_t\), \(t\in U\), contains a \(yzw\)-class at all (for \(t\in U\) only the
+   \(\delta\)-monomials give \(yzw\)-classes), so the \(U\)-group contributes
+   nothing whatever \(\Gamma_W\) is.
+2. Rechecked by hand without finding a fault: R060 (the ring argument:
+   \(\mathbf 1_T\sigma_{L^*}=x^k\) makes \(\mathbf 1_T\) a unit, so \(\mathbf 1_T\sigma_L=0\) forces
+   \(\sigma_L=0\); a row on a line carrying no monomial of \(P\) is not
+   covered; the hypothesis \(\operatorname{Tr}(Pm_0)=0\) is not used); the
+   Reduction lemma (i), (ii), (iii); "Group \(W\)" (\(T\in\{\emptyset,\Gamma_W\}\) and
+   \(T\in\{\emptyset,\Delta_W\}\)); R061(b); both cases of section 64; the Theorem
+   R062 (its case list is exhaustive after the reduction); the Lemma of
+   section 66.
+3. Exhaustive independent test
+   (audits/scripts/audit_r034_claude_sec62_66.c): ALL \(2^{4p-2}\) sums \(P\)
+   of monomials sharing a variable with \(m_0\), three types of \(m_0\),
+   rows by elimination on the generators: \(p=5\), \(\lambda=2,3,4\) (\(2^{18}\)
+   each) and \(p=7\), \(\lambda=2,3\) (\(2^{26}\) each). No violation of R060
+   (including "two rows only if one line"), R061(a), R061(b), R062, or
+   the Lemma of section 66. With a full \(W\)-set: always exactly one row
+   (1 036 288 + 8 190 + 2 sums per type at \(p=7\)). By-product at \(p=7\),
+   \(\lambda=3\) (not harmonic): no \(P\) at all covers three rows; at
+   \(\lambda=2\): three rows occur only with \(|\Gamma_W|=1\) or \(|\Delta_W|=1\) (24, 0, 0
+   sums for the three types of \(m_0\)).
+   audits/scripts/audit_r034_claude_sec62_66.py: the counterexample; the
+   coincidence of classes; Reduction lemma (ii), (iii) on random \(P\) with
+   added pairs \(g^{\pm f}m_0\) (\(p=7\), \(\lambda=3\); \(p=11\), \(\lambda=2\)).
+
+Verdict for sections 62 to 66 (lemma): second AI audit: gap repaired
+(R061(a) when \(\Gamma_W\) or \(\Delta_W\) is all of \(W\)); statements of R060, R061,
+R062 unchanged. Section 65 (r425 data) and the data of section 66 were
+not reproduced as such (the exhaustive test at \(p=5,7\) is stronger than
+a random sample there, but says nothing about \(p=11,13\)).
