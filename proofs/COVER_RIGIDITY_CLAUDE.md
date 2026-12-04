@@ -78,3 +78,24 @@ is not in J_3, gamma_i[k] = 0 for every leg-3 term. What remains is sum over leg
 which equals <q>(., e_j, e_k) = delta_jk e_j. If j != k, or j = k in J_3 (then e_j is not in F^{J_1}, while the left side
 is), the coefficients vanish: N_s[j, k] = 0 for all leg-1 parts s, because the A e_{v_s} are linearly independent.
 So the leg-1 part images live in the blocks (J_1 u J_3) x J_3, J_2 x (J_1 u J_2 u J_3) and the J_1 diagonal.
+
+## R203 (carriers with distinct indices), round 827
+
+Setting of R199: T = T_1 + ... + T_q, part s inside the slice of value v_s of leg l(s), a restriction (A, B, C) of T
+to <q>, blocks J_1, J_2, J_3 (R198). For a leg-1 part s put a_s = A e_{v_s} and N_s = B T_s C^T, so that for a cell
+x = (v_s, b, c) of s the contribution is b_x c_x^T with b_x = B e_b, c_x = C e_c.
+
+**Lemma.** There is a bijection sigma from the leg-1 parts to J_1 such that every leg-1 part s has a cell x with
+b_x[sigma(s)] c_x[sigma(s)] != 0 (a carrier of s at index sigma(s)); likewise for legs 2 and 3. So every part has a
+carrier, and the carriers of each leg sit at pairwise distinct indices of that leg's block.
+
+*Proof.* By the proof of R199, for j, k in J_1: sum_s a_s N_s[j, k] = delta_jk e_j, the sum over leg-1 parts. The a_s
+form a basis of F^{J_1}; let (c_{s, j}) be the coordinates of e_j in this basis (the inverse of the matrix [a_s]). Then
+N_s[j, j] = c_{s, j} for j in J_1. The matrix (c_{s, j}) is invertible, so some term of its determinant expansion is
+nonzero: there is a bijection sigma with c_{s, sigma(s)} != 0 for all s. Then N_s[sigma(s), sigma(s)] =
+sum over cells x of s of b_x[sigma(s)] c_x[sigma(s)] != 0, so some cell x of s has b_x[sigma(s)] c_x[sigma(s)] != 0.
+Legs 2 and 3 are symmetric. QED
+
+What remains of the read-off conjecture (OPEN_PROBLEMS, mixed Lemma F): that sigma and the carriers can be chosen so
+that the carrier cells form an induced matching of Z (no shared values across parts, no surrounded cell). For one leg
+(all parts in leg 1) this is Lemma F (R164-R173), whose proof is long; the three-leg case contains it.

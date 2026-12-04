@@ -616,3 +616,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R200 <- R199 (without its Lemma F remark); one-clause R136 gadget has Q = 6 over every field.
 - R201 <- R136 (+ hypothesis H_F); conditional NP-hardness of order-3 subrank.
 - R202 <- R198, R199; cross-block vanishing of part images.
+- R203 <- R198, R199; carriers with distinct indices.

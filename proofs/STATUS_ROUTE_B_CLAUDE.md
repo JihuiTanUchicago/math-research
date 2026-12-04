@@ -749,3 +749,17 @@ why distinct indices and the induced property come out together (R202 gives the 
 Next round: try to prove read-off in the case where every part has two cells and every leg-l vector A e_v (resp. B, C)
 is a coordinate vector (monomial blocks), using R202; then the general block case by a change of basis inside blocks
 (Karam Construction 2 / R198 freedom).
+
+Round 827 (queue item 5, round 5 of 10). Topic check: read-off for mixed Lemma F. Done: R203 (carriers with distinct
+indices in every leg, any field), the first half of read-off. Analysis: the induced-matching half contains Lemma F
+(all parts in one leg), whose proof (R164-R173) is long; a direct three-leg proof would have to redo it with cross
+constraints (R202). Attempted reduction to Lemma F: projecting all legs onto J_1 kills the leg-2 and leg-3 parts and
+gives R199, but T itself is then not full in leg 1 (killed cells remain), so Lemma F does not apply directly; a version
+of Lemma F allowing cells that vanish under the restriction (R149 treats vanishing cells in minimal counterexamples)
+would be the bridge.
+Self-critique: (1) weakness: item 5 reduces to a Lemma F variant with vanishing cells; no proof in sight within the
+budget. (2) literature: none. (3) error-prone: R203 uses N_s[j, j] = c_{s, j}, which needs the leg-2 and leg-3 terms to
+vanish at (j, j) for j in J_1 (true: beta[j] = gamma[j] = 0 there). Next round (828): per protocol, start the
+partial write-up of item 5 (statement, R198-R203, tests, the 'Lemma F with vanishing cells' bridge) and test the bridge
+statement over F_2: for tight two-cell-group supports Z and a restriction of T_Z to <d'> killing some cells, is there
+an induced matching of size d' among the non-killed cells?

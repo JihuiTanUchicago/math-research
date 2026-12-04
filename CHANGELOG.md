@@ -2184,3 +2184,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 
 - R034: the rank-ten 00 continuation with 14 replayed mixed-row probes produced a model admitting both separate cubic completions. Three shared coefficient equations give 0=1 on that model. The fixed probes missed all 6960 historical assignments; a weight-two kernel test added 1872 historical rejections to the block filter offline. After 120 s the leaf is UNKNOWN; all 54 leaves remain pending. [Proof and reproducible outputs](experiments/exterior-lb/r034_generalization/decision_p7/MIXED_ORBIT_REPLAY.md).
 - Round 826: mixed Lemma F and read-off gluing tested with exact tightness filter (r826_glue.py, no failure); read-off conjecture recorded; pequalnp recheck, no overlap.
+- Round 827: R203 (carriers with distinct indices in each leg block, any field), first half of the read-off conjecture.
