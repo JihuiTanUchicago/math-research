@@ -118,7 +118,14 @@ by the literature, and the proof step most likely to be wrong. The next round st
    (order 3, Lemma F statement and outline, R209); 863 references and polish; 864 a careful re-read as referee;
    865 final compile and README.
    Round 865: done; papers/subrank_complexity.pdf (13 pages) is self-contained and ready for an independent audit.
-12. ACTIVE from round 866 (budget 10 rounds, 866-875): to be fixed by the topic check of round 866.
+12. ACTIVE from round 866 (budget 10 rounds, 866-875): independent review of papers/subrank_complexity.pdf by a separate
+   session (the owner's protocol of 2026-12-03 suggests another session as referee), then fixing every confirmed
+   issue. Topic check (round 866), expected value: the paper's results (order-4 NP-hardness, Q(<2,2,2>) = 2, Lemma F)
+   are the archive's strongest; an outside check has high probability of finding real issues cheaply and moves them
+   toward audit; the research candidates ((H_F), K1 algebraic, subrank of <n,n,n> for n >= 3, border rank) were
+   judged low-probability within 10 rounds (items 5, 9, 10). Statuses stay PENDING AUDIT; audits/ is not touched; the
+   review is stored in proofs/REVIEW_SUBRANK_PAPER_AGENT.md. Remaining rounds after the fixes: a research target
+   chosen then (candidate: upper bounds on Q(<n,n,n>) below 3n^2/4 via the split-determinant method of Section 4).
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

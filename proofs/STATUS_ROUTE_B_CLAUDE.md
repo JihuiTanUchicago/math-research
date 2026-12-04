@@ -1219,3 +1219,10 @@ self-audited only; an independent check is the next real step. (2) literature: n
 in LITERATURE.md). (3) error-prone: Theorem 1's border-subrank clause uses that degenerations lie in the closure of
 restrictions; true over algebraically closed fields with the standard definitions, but the paper should define border
 subrank explicitly.
+
+Round 866 (queue item 12 opened, round 1 of 10). Topic check: an independent referee pass on the subrank paper by a
+separate session (owner's suggestion), since the paper holds the archive's strongest results and no outside check
+exists; literature unchanged (searched: subrank of <n,n,n> beyond border is open; Pielasa-Safranek-Shatsila give the
+exact generic subrank, arXiv:2408.07550); success: confirmed issues fixed, paper closer to audit. Done: border subrank
+defined in Section 1 (fix from round 865); referee session launched; pequalnp recheck (HEAD c347036, 107833 files):
+no overlap.
