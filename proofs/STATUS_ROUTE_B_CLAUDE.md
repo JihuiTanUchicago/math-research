@@ -1041,3 +1041,15 @@ checked against the exact induced-matching definition in Z; the cells of the oth
 their first coordinate is unused, but cells of the picked cell's own original group need the usual condition.
 Next round: test (F4) on small tight supports (find a merged full restriction, check the weak PIM), and the literature
 check in (2).
+
+Round 851 (queue item 9, round 2 of 10). Topic check: K1 (Lemma K in codimension one), the remaining ingredient of
+Route B after Lemma F; literature search (subrank under slice deletion; DMZ, CGZ, KMZ, symmetric subrank): nothing;
+success proves K1. Done: exact weak-PIM notion for the merged group written; F_2 data at d = 4 (r851_supp.py): 508
+supports with Q = 3, all admit a codimension-one restriction with |supp u| = 1 (the direct Lemma K step); 11 with
+Q < 3 have nu_ind < 3; no counterexample.
+Self-critique: (1) weakness: the data cannot separate (F4) from K1, since the minimum |supp u| is always 1; the
+reduction to (F4) may be the wrong route, and an exchange lemma (reduce |supp u|) is closer to what the data shows.
+(2) literature: none found. (3) error-prone: the d = 4 sample is over F_2 only, where small fields may hide restrictions
+with |supp u| >= 2 being necessary; F_3 at d = 4 is feasible and should be checked before building on 'minimum 1'.
+Next round: F_3 check at d = 4 (sample), and an attempt at the exchange lemma: given offdiag(M_g) = u_g X with |U| >= 2,
+use the 2-cell structure (rank M_g <= 2) to change B or C so that one u_g becomes 0.

@@ -32,6 +32,13 @@ cells of h carrying the coefficient -u_g / u_h. So T' is a tensor with d - 1 'me
 matrices; by Lemma F, Z - G_h has a perfect induced matching, which is an induced matching of Z of size d - 1 (cells of
 G_h have the unused first coordinate h, so they are never surrounded). So K1 holds whenever some optimal restriction has
 |U| = 1. (This is the known 'diagonal' case of Lemma K, now in the uniform language.)
+Exact weak-PIM notion (round 851). Let W = G_g0 u G_h be the merged group (|U| = 2). Choose one cell per group of T'
+(d - 1 cells): w in W and one cell in every unmerged group; let k be the original group of W not containing w (so k is
+the unused first coordinate in Z). The choice is an induced matching of Z of size d - 1 iff the picks have distinct
+second and third coordinates and no cell y of Z outside the picks has its first coordinate used (y not in G_k) and its
+second and third coordinates both among the picks' values. So the cells of G_k are exempt; the other cell of w's own
+original group and all cells of unmerged groups must not be surrounded. This is the 'weak sense' of (F4).
+
 (b) |U| = 2 (U = {g0, h}): T' has the d - 2 untouched two-cell groups and one four-cell merged group W = G_g0 u G_h,
 all group matrices diagonal with independent diagonals. A 'perfect induced matching' of T' in the weak sense (one cell
 per group of T', distinct values, no cell of an UNMERGED group surrounded, and no surrounded cell among the two cells of
@@ -48,3 +55,14 @@ Lemma F with m - 1 groups sharing the two cells of h.
 2. Derive the single-group lemma for a four-cell diagonal group (the analogue of R154's two-cell case split; rank of the
    merged matrix is at most 4).
 3. Prove (F4) by extending the Lemma F pattern proof (Appendix B), then the general m.
+
+## Round 851: data on |supp u|
+experiments/s22/r851_supp.py (F_2, d = 4, random tight connected two-cell-group supports without a perfect induced
+matching, so Q <= 3 by Lemma F; Q >= 3 decided exactly as in r799_ff.py, u ordered by support size): 520 supports
+(seed 8511, 480 s); 508 have Q = 3, and in all 508 some codimension-one restriction has |supp u| = 1; 11 have Q < 3, and
+those have nu_ind < 3; 1 skipped (more than 6 b-values). No counterexample to K1.
+Reading: |supp u| = 1 means Z - G_h itself is full, i.e. exactly the Lemma K deletion step; so at d = 4 over F_2 the
+Lemma K step is always available directly, and the test does not distinguish (F4) from K1. A useful next statement is an
+exchange lemma: from a codimension-one restriction with |supp u| = m >= 2, produce one with smaller support (data: at
+d = 4 the minimum is always 1). Literature (round 851 search: Derksen-Makam-Zuiddam, Christandl-Gesmundo-Zuiddam,
+Kopparty-Moshkovitz-Zuiddam, symmetric subrank and induced-matching barrier papers): no deletion lemma of this kind.
