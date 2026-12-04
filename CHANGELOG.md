@@ -2158,3 +2158,4 @@ Of 120 choices, 104 now have checked local refutations and 16 remain pending. El
 The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The reduced core has a replayed 2610-derived-clause refutation. There are 105 checked and 15 open triple choices. The unrestricted rank-11 prefix 00 timed out; 54 global leaves remain pending. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/REDUCED_TRIPLE_CORE.md).
 - Round 810: d = 5 type 2 has Q < 4 over F_2 (exact, both parts complete after resume); resumable coordinator r810_coord.py; R195 and F100 on R194 slices; pequalnp recheck, no overlap.
 - Round 811: fast exact F_2 checker r811_ffd.py (validated against r807); R196: d = 5 sampled types 1-4 have Q < 4 over F_2; F101 (geometric rank 4, heuristic); types 5-10 running.
+- Round 812: R197 exhaustive d = 5 classification (10 types, equal to the sampled ones); F_2 type 5 needs resume from 23451, type 6 running.

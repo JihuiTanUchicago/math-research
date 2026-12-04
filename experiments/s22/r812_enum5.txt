@@ -1,0 +1,29 @@
+matchings 6345
+mb orbit reps 16
+progress mb 1 / 16 candidates 0 types 0 0
+progress mb 2 / 16 candidates 0 types 0 1
+progress mb 3 / 16 candidates 0 types 0 1
+progress mb 4 / 16 candidates 0 types 0 1
+progress mb 5 / 16 candidates 0 types 0 2
+progress mb 6 / 16 candidates 0 types 0 2
+progress mb 7 / 16 candidates 0 types 0 3
+progress mb 8 / 16 candidates 0 types 0 3
+NEW TYPE 1 [(0, 4, 1), (0, 5, 3), (1, 0, 1), (1, 2, 0), (2, 0, 2), (2, 2, 4), (3, 1, 3), (3, 3, 0), (4, 1, 4), (4, 3, 2)] values 6 5
+NEW TYPE 2 [(0, 4, 0), (0, 5, 3), (1, 0, 0), (1, 2, 1), (2, 0, 2), (2, 2, 4), (3, 1, 3), (3, 3, 4), (4, 1, 1), (4, 3, 2)] values 6 5
+NEW TYPE 3 [(0, 4, 1), (0, 5, 2), (1, 0, 1), (1, 2, 0), (2, 0, 3), (2, 2, 4), (3, 1, 2), (3, 3, 4), (4, 1, 3), (4, 3, 0)] values 6 5
+progress mb 9 / 16 candidates 128 types 3 5
+NEW TYPE 4 [(0, 4, 1), (0, 5, 0), (1, 1, 1), (1, 2, 2), (2, 1, 4), (2, 0, 3), (3, 2, 3), (3, 3, 0), (4, 0, 2), (4, 3, 4)] values 6 5
+NEW TYPE 5 [(0, 4, 1), (0, 5, 2), (1, 1, 1), (1, 2, 0), (2, 1, 4), (2, 0, 3), (3, 2, 3), (3, 3, 4), (4, 0, 2), (4, 3, 0)] values 6 5
+NEW TYPE 6 [(0, 4, 1), (0, 5, 0), (1, 1, 1), (1, 2, 3), (2, 1, 4), (2, 0, 3), (3, 2, 2), (3, 3, 4), (4, 0, 2), (4, 3, 0)] values 6 5
+NEW TYPE 7 [(0, 4, 2), (0, 5, 0), (1, 1, 2), (1, 2, 3), (2, 1, 1), (2, 0, 4), (3, 2, 1), (3, 3, 4), (4, 0, 3), (4, 3, 0)] values 6 5
+NEW TYPE 8 [(0, 4, 1), (0, 5, 0), (1, 1, 1), (1, 2, 2), (2, 1, 4), (2, 0, 3), (3, 2, 3), (3, 3, 4), (4, 0, 2), (4, 3, 0)] values 6 5
+progress mb 10 / 16 candidates 168 types 8 6
+progress mb 11 / 16 candidates 168 types 8 7
+progress mb 12 / 16 candidates 168 types 8 8
+progress mb 13 / 16 candidates 184 types 8 8
+progress mb 14 / 16 candidates 189 types 8 9
+NEW TYPE 9 [(0, 1, 1), (0, 4, 3), (1, 1, 4), (1, 4, 0), (2, 0, 1), (2, 3, 3), (3, 0, 2), (3, 2, 0), (4, 3, 2), (4, 2, 4)] values 5 5
+progress mb 15 / 16 candidates 309 types 9 11
+NEW TYPE 10 [(0, 1, 0), (0, 0, 2), (1, 1, 4), (1, 2, 2), (2, 0, 3), (2, 4, 0), (3, 2, 1), (3, 3, 4), (4, 4, 1), (4, 3, 3)] values 5 5
+progress mb 16 / 16 candidates 367 types 10 13
+DONE candidates 367 types 10 [(1, 57), (2, 86), (3, 46), (4, 22), (5, 33), (6, 22), (7, 33), (8, 36), (9, 29), (10, 3)]

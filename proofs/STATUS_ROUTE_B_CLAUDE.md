@@ -551,3 +551,7 @@ Round 811: r811_ffd.py replaces the symbolic determinant expansion by evaluation
 (exact, Moebius inversion; validated against r807_ffd.py: identical 490 FOUND pairs on a d = 4 test support, none on the
 two hard d = 4 types). With it a d = 5 type takes about 10 minutes. Types 3 and 4 certified (found 0), so types 1-4 have
 Q < 4 over F_2 (R196); types 5-10 running. F101: point counts suggest GR = 4 for all ten types.
+
+Round 812: R197, exhaustive d = 5 classification (r812_enum5.py): exactly 10 types, in bijection with the sampled ones, so
+the F_2 runs cover the whole d = 5 class. F_2 status: types 1-4 certified; type 5 workers stopped at 23450 / 26180 in both
+parts without DONE (to be resumed by r810_coord.py); type 6 running; 7-10 pending.
