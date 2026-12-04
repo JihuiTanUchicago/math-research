@@ -353,3 +353,7 @@ R034: a deficient three-column block forces a rank drop after its deletion. The 
 ### R034 contracted quotient planes
 
 R034: contraction of a vanishing quotient cubic forces the span of k active planes to have dimension at most k. Coordinate probes reject all 6960 archived relaxed assignments across the two rows. A fresh unrestricted rank-ten prefix 00 candidate has rank 4 at k=2 and an explicit odd determinant certificate. One mixed cut and four quartets were learned before timeout. All 54 leaves remain open. [Proof and reproducible outputs](experiments/exterior-lb/r034_generalization/decision_p7/CONTRACTED_PLANE_RANK.md).
+
+### R034 simultaneous row obstruction
+
+R034: the rank-ten 00 continuation with 14 replayed mixed-row probes produced a model admitting both separate cubic completions. Three shared coefficient equations give 0=1 on that model. The fixed probes missed all 6960 historical assignments; a weight-two kernel test added 1872 historical rejections to the block filter offline. After 120 s the leaf is UNKNOWN; all 54 leaves remain pending. [Proof and reproducible outputs](experiments/exterior-lb/r034_generalization/decision_p7/MIXED_ORBIT_REPLAY.md).

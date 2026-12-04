@@ -21,6 +21,7 @@ parser.add_argument("--tripartite",action="store_true",help="activate all XYZW e
 parser.add_argument("--exact-seed",help="file of exact quartet parity equations for a resumed job")
 parser.add_argument("--block-lines",action="store_true")
 parser.add_argument("--block-planes",action="store_true")
+parser.add_argument("--mixed-orbit",action="store_true")
 args = parser.parse_args()
 if (args.tripartite or args.quotient_row or args.first_cubic) and not args.checkpoint:
     parser.error("projection options require an adaptive checkpoint")
@@ -84,6 +85,9 @@ if owners:
     command += ["--owners", *map(str,owners)]
 while log.exists():
     log = log.with_name(log.stem+"-retry.log")
+if args.mixed_orbit or (args.checkpoint and prior.get("mixed_orbit")):
+    restart["mixed_orbit"]=True
+    command.append("--mixed-orbit")
 if args.block_planes or (args.checkpoint and prior.get("block_planes")):
     restart["block_planes"]=True
     command.append("--block-planes")
