@@ -1932,6 +1932,9 @@ hence \(y'=g^{-e}y\), \(d=c\). Contradiction.
 
 *(2) The pair is \(\{s,x\}\) but \(g^es'=x\), \(g^ex'=s\)* (so \(c=g^{-e}a\), \(e\neq0\) since \(c\ne a\) would
 otherwise share \(x\) with \(d\) and the edge is a grounding), \(d=(g^{-e}x,y')\).
+[Auditor, 2026-12-04, run 25: the parenthesis is incomplete. For \(e=0\): \(c=a\), \(\mathrm{sig}(c)=\emptyset\), and
+\(\mathrm{sig}(d)=\emptyset\) for \(d=(x,y')\) forces \(y'=y\) (\(y'=s\) gives \(d=c\)); only then is the occurrence the
+grounding \(t=y\in d\). See the Auditor revision for sections 44 to 52 at the end.]
 (\(\alpha\)) \(Y\ne X\): \(\mathrm{sig}(c)=\{[ca],[cb]\}\) (profiles \(S^2X^2\), \(S^2XY\)); matching forces
 \(y'\in S\), \(y'\ne s\) and \([da]=[ca]\); comparing the \(X\)-pairs \(\{g^{-e}x,x\}\) gives \(f=0\)
 (else \(e=-e\)), so \(y'=g^{-e}s\) and \(d=c\). (\(\beta\)) \(Y=X\): if \(y'\notin S\) both signatures must
@@ -3731,3 +3734,62 @@ script `audits/scripts/audit_r034_claude_sec40_43.py`.
 Verdict for sections 40 to 43: second AI audit: no gap found (R054,
 R055(a), R056: every case of the three proofs rechecked by hand; two
 MINOR points completed above).
+
+## Auditor revision (2026-12-04, run 25): sections 44 to 52 (R057, R058)
+
+Second AI audit of sections 44 to 52 (state of the file after commit
+0b479f8). Full record: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
+No statement of the original text was deleted; one inline annotation was
+added (section 52, Step 2, case (2)).
+
+1. (MINOR, section 52, Step 2, case (2), completed.) The reason given for
+   \(e\ne0\) is not a proof. Complete argument: if \(e=0\) then \(c=a\) and
+   \(s'=x\), so \(d=(x,y')\). \(\mathrm{sig}(c)=\mathrm{sig}(a)=\emptyset\) (\(a\) shares \(s\) with
+   \(b\)), hence \(\mathrm{sig}(d)=\emptyset\); \([da]=0\) and \([db]=[x\,y'\,s\,y]\) vanishes only for
+   \(y'\in\{s,y\}\); \(y'=s\) gives \(d=c\). So \(d=(x,y)\) and the occurrence of \(c\) in
+   \(K_0\) has third variable \(t=y\in d\): a grounding, not an edge.
+2. (MINOR, section 52, case (2)(\(\beta\)), sub-case \(y'\in S\setminus\{s\}\), completed.)
+   "By the same pair comparison" covers \([ca]\ne[da]\) (the \(X\)-pairs are
+   equal) but not \([ca]\ne[db]\), where the \(X\)-pair of \(db\) is \(\{g^{-e}x,y\}\).
+   Argument: compare the \(S\)-pairs \(\{g^{-e}s,s\}\) and \(g^f\{y',s\}\). Either
+   \(f=0\), \(y'=g^{-e}s\), and then the \(X\)-pairs give \(y=x\); or \(g^fs=g^{-e}s\),
+   \(g^fy'=s\), and then \(g^{-e}\{g^{-e}x,y\}=\{g^{-e}x,x\}\) needs \(g^{-2e}x\in\{g^{-e}x,x\}\),
+   i.e. \(e=0\) (\(p\) odd). Both are excluded. In (\(\beta\)) the possibility
+   \(y=g^{-e}x\) (then \([cb]=0=[db]\)) is not mentioned; the three sub-cases
+   remain valid for it (checked).
+3. (Remark, section 47.) "No mixing" is not only data: by the graph
+   criterion a row is covered iff its component contains a grounded
+   class, so the covered rows are always the union, over the grounded
+   classes, of the rows of their components.
+4. (Remark, section 52, sharpening; proves (C1) in the both-sharing
+   case.) In the joined case the component \(\{K_0,v,K_1\}\) contains at most
+   ONE row, so a both-sharing product with two rows has two singleton
+   components. Proof: \(K_0\) and \(v\) contain \(b\); \(v\) contains \(g^ed\) and \(K_1\)
+   contains \(d\); \(K_0\) contains \(a=g^ec\) and \(K_1\) contains \(c\). Translates have
+   the same line, so any two of the three classes that are \(yzw\)-classes
+   lie on a common line \(\ell(b)\), \(\ell(d)\) or \(\ell(a)\), which meets the diagonal
+   once. (Data: in every joined component 0 or 1 row.)
+5. (Convention.) The counts of sections 44 to 51 are over six
+   representatives of \(m_0\) and unordered \(\{m_1,m_2\}\). With the three
+   representatives \(y_0z_0,y_0w_0,z_0w_0\) every count is exactly half:
+   two-row configurations \(6(p-1)\); at \(p=13\): 44 298 singleton and 7 344
+   joined components of \(K_0\), the row being \(K_0\), \(v\), \(K_1\) in 288 cases
+   each; table of section 51: 516 / 2580 / 2580 / 0 (\(p=11\)), 612 / 3672 /
+   3672 / 0 (\(p=13\)).
+6. Independent enumeration (audits/scripts/audit_r034_claude_sec44_52.py;
+   validity tested literally; rows by Gaussian elimination and by
+   components, 0 disagreements on all configurations for \(p=5,7,11\)):
+   \(p=5\) (\(\lambda=2,3,4\)), \(p=7\) (2, 3), \(p=11\) (2, 3, 6, 10), \(p=13\) (2, 3),
+   \(p=17\) (3, 5), \(p=19\) (2). In all cases: at most 2 rows; \(6(p-1)\)
+   two-row configurations; histogram independent of \(\lambda\); (C1) and (C2)
+   hold; a non-sharing pair covers a row only for \(P=P'\) or pattern ssss;
+   the component of \(K_0\) is \(\{K_0\}\) or a path \(K_0-v-K_1\) with the edge
+   labels of section 49; no occurrence outside the joining mechanism. The
+   number of configurations is a cubic polynomial in \(p\) on these six
+   primes whose values at 29 and 31 are half of 1 231 308 and 1 499 436.
+
+Verdict for sections 44 to 52: second AI audit: no gap found (Lemma A,
+section 48, the three statements of section 50 and R058 rechecked by
+hand, every sub-case of Step 2 and Step 3 redone; two MINOR points
+completed above). R057 itself is still only computational at this point
+of the file (its proof is section 60, not yet audited).

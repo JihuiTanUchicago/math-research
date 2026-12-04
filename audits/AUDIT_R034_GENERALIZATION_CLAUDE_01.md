@@ -899,3 +899,80 @@ LB38, LB41 (quoted for comparison) are not part of this file.
 second AI audit: no gap found (R054, R055(a), R056 by hand, case by
 case; R053, R055(b) and the heredity data reproduced and extended to
 p = 31 for lambda = 3).
+
+## Audit pass 2026-12-04 (run 25): sections 44 to 52 (R057 data, R058)
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob a9f375f701
+(commit 0b479f8), lines 1719 to 1966. Read completely; sections 40 to 43
+re-read for the notation (graph criterion, line picture).
+
+### Findings by statement
+
+- Section 44, setup. Tr(P P') = 0 iff sig(m1) = sig(m2): OK (each
+  Tr(m m') is zero or one orbit class). Generators Tr(t P'), Tr(t P) of
+  weight <= 2, grounded classes [t m'] with t in the partner only: OK.
+- R057 (computational). Reproduced, see Tests.
+- Section 45, Lemma A. OK. Consequence (C1), (C2) imply R057: OK.
+- Section 47, "no mixing". OK, and in fact a tautology of the graph
+  criterion (remark 3 of the Auditor revision).
+- Section 48, proved part (no pi0-edge at K0). OK: K0 has one
+  S-variable, so a translate of a or b inside K0 is a or b itself.
+- Section 49. Data, reproduced. The conditional conclusion is correct.
+- Section 50, Proposition C2(a). OK, both cases redone (same type: no
+  yzw-class is joined to a grounded class; different types: leaves of
+  profiles beta^2 s, alpha^2 s have degree one, grounded non-yzw classes
+  have profiles s^2 beta, s^2 alpha; G1, G2 on the line of a_alpha
+  b_beta). Lemma (all-sharing structure) and the factorization: OK.
+  Joining mechanism: OK.
+- Section 51. Table reproduced (half counts). The e = 0 argument: OK.
+- Section 52, Step 1: OK. Step 2, reduction to cases (1), (2): OK.
+  Case (1): OK (e = 0; e != 0 with y' in S; y' in Y). Case (2): MINOR,
+  the justification of e != 0 is incomplete (completed: validity forces
+  d = (x, y)). (alpha): OK. (beta): OK; MINOR, [ca] != [db] is not "the
+  same pair comparison" (completed); sub-case y = g^{-e} x not mentioned,
+  harmless. "At most one" joining edge: OK (e is determined by s' -> s).
+  Step 3: all pairs of v against all translates of a, b, c, d: OK.
+- Theorem R058. OK. Sharpening: the joined component has at most one
+  row (remark 4), which proves (C1) for both-sharing products.
+
+No GAP, no ERROR. Two MINOR (missing lines), completed.
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec44_52.py p lam [literal]
+
+(three representatives of m0; all m0'; unordered {m1, m2}; 'literal'
+compares Gaussian elimination on the generators with the component
+criterion on every configuration). Runs: p 5 (lam 2, 3, 4, literal),
+7 (2, 3, literal), 11 (2, 3 literal; 6, 10), 13 (2, 3), 17 (3, 5),
+19 (2); p = 13 takes 25 s, p = 19 about 2 minutes. Output for p = 13,
+lambda = 3:
+
+    p 13 lambda 3: 58518 configurations; rows -> number: {0: 53388, 1: 5058, 2: 72}; two-row / (p-1) = 6.0
+    ('a pair does not share', 0): 6012   ('a pair does not share', 1): 864
+    ('both share', 0): 47376   ('both share', 1): 4194   ('both share', 2): 72
+    ('rows in one grounded component', 0): 125712   (.., 1): 6354
+    component of K0: {K0}: 44298; path K0 -pi1- v -pi0- K1: 7344 (rows in it: 0: 6480, 1: 864; the row is K0 / K1 / v: 288 each)
+    occurrences in K0: grounding 612; pair {s,x}: 3672; pair {s,y}: 3672; other: 0
+    non-sharing pair with a covered row: P = P': 144; ssss: 720; other: 0
+
+Configurations: 3726, 9774, 36018, 58518, 128034, 177354 for p = 5, 7,
+11, 13, 17, 19 (independent of lambda): the cubic through the first four
+gives the last two and 615654, 749718 at p = 29, 31, half of the text's
+1 231 308 and 1 499 436. Histograms identical for all lambda at a given
+p; two-row count 6(p-1) everywhere; literal elimination: 0 disagreements
+(p = 5, 7, 11). All counts are half of the text's (r405.py uses six
+representatives of m0).
+
+### Not checked
+
+r405.py to r416.py were not run. p >= 23 not enumerated. The hill
+climbing of sections 46, 47 (r408 to r410) and the manuscript paragraphs
+were not examined (item 29). Section 46 (|P| = 4, 5, 6 with a monomial
+P') not reproduced.
+
+### Verdict (sections 44 to 52)
+
+second AI audit: no gap found (R058 and the proved parts of sections 45,
+48, 50, 51 by hand; data of sections 44, 45, 47, 48, 49, 51 reproduced
+independently).

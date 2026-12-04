@@ -54,7 +54,8 @@ that is not an auditor commit.
 | 25b-6 | R034_GENERALIZATION_CLAUDE_01.md sections 33, 34 (R050: LB34 minus one for every prime p >= 5) | done | 2026-12-04 | sections as of commit a54418b | no gap found; both proofs redone term by term; constructions with the displayed corrections expanded for all primes 7 <= p <= 97 (and odd composite n prime to 3: primality is not used) | "six or fewer UNSAT" at p = 11 (no SAT solver) |
 | 25b-7 | R034_GENERALIZATION_CLAUDE_01.md sections 35 to 39 (R051, R052: explicit corrections for the five-row gadget and for tiles; table of section 38; F022) | done | 2026-12-04 | blob 403e36d309 before the auditor revision (HEAD d952eb7) | no gap found; both block lists rederived; decompositions with exactly the displayed corrections expanded (N = 5 for all primes <= 67, N = 8, 11, 17, 20, N = 68 at p = 229, 233, 307); table recomputed, five witnesses p = 47..67 verified; one MINOR wording note | SAT reports of sections 37 to 39 (no SAT solver) |
 | 25b-8 | R034_GENERALIZATION_CLAUDE_01.md sections 40 to 43 (R053 to R056: one orbit product, P' a monomial, at most three monomials in P) | done | 2026-12-04 | blob 5cdad04b0e before the auditor revision (commit fefab9c) | no gap found; R054, R055(a), R056 rechecked case by case, table of six assignments rederived; two MINOR (false sentence "three distinct lines" in Case S, conclusion unchanged; two missing lines in case (1,0) of section 43) completed; exhaustive independent test with the literal criterion: all lambda for p = 5 to 17, selected lambda to p = 31 | graph criterion (Lemma 1) not machine-tested separately; a symbolic proof of the counts 18(p-1), 24(p-1) does not exist |
-| 25b-9 | R034_GENERALIZATION_CLAUDE_01.md sections 44 onward (next: 44 to 60 = R057 to R059, single product with two monomials on each side; probably two runs: 44 to 52, then 53 to 60; then 61 to 116, to be split by registry row) | no | | | | |
+| 25b-9 | R034_GENERALIZATION_CLAUDE_01.md sections 44 to 52 (R057 data, R058: single product with two monomials on each side, both pairs sharing) | done | 2026-12-04 | blob a9f375f701 before the auditor revision (commit 0b479f8) | no gap found; R058 redone sub-case by sub-case; two MINOR missing lines completed (e = 0 in Step 2 case (2); [ca] != [db]); sharpening: the joined component has at most one row; all data of sections 44 to 51 reproduced independently (half counts: three representatives), p = 5 to 19 | sections 46, 47 hill climbing and |P| >= 4 data not reproduced; p >= 23 |
+| 25b-10 | R034_GENERALIZATION_CLAUDE_01.md sections 53 onward (next: 53 to 60 = R059, proof of R057 for all primes; note the correction in section 58; then 61 to 116, to be split by registry row) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -369,3 +370,14 @@ that is not an auditor commit.
   the generators Tr(t P') instead of grounding [t m0]). The whole battery
   takes 7 minutes; p = 31 alone about 2. Next: item 25b-9, sections 44
   to 52 (R057, R058).
+- 2026-12-04, run 25: item 25b-9 (sections 44 to 52 of
+  R034_GENERALIZATION_CLAUDE_01.md; the rest is 25b-10). No GAP or ERROR;
+  two MINOR. Proof file: one inline annotation (section 52, Step 2, case
+  (2)) and "Auditor revision" for sections 44 to 52 at the end. Script:
+  audits/scripts/audit_r034_claude_sec44_52.py (functions comp, grounds,
+  lit_rows; the enumeration by signature groups and the component search
+  from the grounded classes are reusable for sections 53 to 60, where a
+  pair does not share: the statistics for 'a pair does not share' are
+  already printed). Setup: session started in the repository on main, up
+  to date; add_repo not available and not needed. Next: item 25b-10,
+  sections 53 to 60 (R059).
