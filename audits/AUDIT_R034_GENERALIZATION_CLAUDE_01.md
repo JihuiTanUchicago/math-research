@@ -976,3 +976,89 @@ P') not reproduced.
 second AI audit: no gap found (R058 and the proved parts of sections 45,
 48, 50, 51 by hand; data of sections 44, 45, 47, 48, 49, 51 reproduced
 independently).
+
+## Audit pass 2026-12-04 (run 26): sections 53 to 60 (R059 = R057 for all primes) and the data paragraph of section 61
+
+Audited state: proofs/R034_GENERALIZATION_CLAUDE_01.md at commit ebcd2a0
+(blob c76999ed51 before this run's annotations). Scope: sections 53 to
+60 read line by line; every lemma redone by hand before running
+anything; then an exhaustive independent enumeration. The scripts r417
+to r423 of the research session were not read or run. Sections 44 to 52
+(R058, used by the Theorem) were audited in run 25.
+
+### Findings by statement
+
+- Section 53 (partner classes of a disjoint pair): OK. The signature of
+  a monomial is empty (SS, or 00 with [ma] = [mb]), one class (S0, 0S) or
+  two classes (00); equal signatures give exactly classes 1 to 4.
+- Section 54, Lemma Z: OK (the indicator of all yzw-classes vanishes on
+  every generator). Counts: reproduced (half, three representatives).
+- Section 55, Lemma M: OK. pi_E-components are pairs or whole lines; a
+  pi_D-edge has at most one yzw end and it lies on L_D.
+- Section 56, Lemma E: MINOR. The proof shows type(c) = type(d) in
+  classes 2 to 4, not that this type is A. The strong statement is true
+  (three short arguments, written in the Auditor revision of the proof
+  file) and holds on every enumerated configuration. Only the weak form
+  is used.
+- Sections 57, 58 (data and its correction): reproduced; "four grounded
+  classes", "every covered row is grounded", "weight-two generators at a
+  grounded class stay inside the grounded classes": no exception.
+- Section 59, Reduction: MINOR, superseded by Step 1 of section 60. Not
+  a proof as written for class 3 and for the crossed matching of class 4
+  (no common partner), and the reason given for self-cancelling partners
+  is wrong (the translation need not fix m); the correct reason is that
+  ma and mb have different profiles when a, b have different types.
+  Families (A), (B): counts reproduced.
+- Section 60, Step 1: GAP (small), repaired. Class 3, [cb] = [da]: the
+  text excludes a nontrivial translation by "profiles S^2B^2 and
+  S^2A^2", which presupposes that a nontrivial translation needs the
+  profile (2,2,0). Without a common partner this is not automatic: for
+  type(c) = SA, type(d) = SB both quartics have profile S^2AB. Repair:
+  f != 0 forces c_s = a_s and d_s = b_s (sharing), then g^f exchanges
+  a_s and b_s, so 2f = 0. Classes 2 and 4: OK after supplying the
+  reasons (wording, MINOR); "or d = a" in class 4 does not occur.
+- Section 60, Step 2 (family (A)): OK. All generators written out. The
+  B^2S classes N(t), N'(t) coincide only as N(g^{f0} beta) =
+  N'(g^{-f0} beta); h and h' have weight two, disjoint supports, and
+  avoid g1, g2; unit vectors of <g1, g2, h, h'> are g1, g2, on the line
+  of alpha beta.
+- Section 60, Step 3 (family (B)): OK. Peeling order checked group by
+  group; survivors K and Q = E_{a2} + E'_{bY}, both on the line of d.
+- Section 60, Theorem: OK given R058 (run 25) and the repair above. The
+  case division is exhaustive.
+- Section 61, first paragraph: confirmed exhaustively (not on a random
+  sample) for the primes below.
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec53_60.py p lam
+
+Runs: p = 5 (lam 2, 3, 4), 7 (2, 3, 5), 11 (2, 3, 6), 13 (2, 3),
+17 (3); p = 13 takes about a minute, p = 17 a few minutes. "total
+violations: 0" in every run. Output for p = 11, lambda = 3 (36018
+configurations; rows 0 / 1 / 2: 32220 / 3738 / 60):
+
+    equal/equal types, 0 rows: 8760
+    mixed equal/different: 0 rows 12960, 1 row 1560 (all both-sharing)
+    pi0 disjoint: SS/SS with pi1 disjoint 840 + 120 (1 row); pi1 sharing 1080 + 240;
+      SS/self-cancelling 60; class 2: 60; class 3, P != P': 60; P = P': 840 + 120; class 4: 120
+    remaining (a disjoint pair, different/different, P != P'): 2700 + 600 (1 row); four grounded classes: 3300
+    family A: 540 + 120; family B: 2160 + 480
+    Step 1: P = P' 1320, family (A) 1320, family (B) 2640 (ordered by which pair is the disjoint one)
+    Step 2: rank of the yzw-part of the span: 4 in all 1320
+    weight-two generators with both ends grounded: 2640
+
+All counts are half of the text's (sections 54, 57, 59), which uses six
+representatives of the first monomial.
+
+### Not checked
+
+r417.py to r423.py not run. p >= 19 not enumerated. The manuscript
+sentences of sections 53 and 61 (papers/upper_bounds_Qp.tex, Theorem 8)
+belong to checklist item 29.
+
+### Verdict (sections 53 to 60)
+
+second AI audit: gap repaired (one missing case in Step 1, class 3, of
+the proof of R059; three MINOR points completed; statement unchanged;
+exhaustive confirmation for p <= 17).

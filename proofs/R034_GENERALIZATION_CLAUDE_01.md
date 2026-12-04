@@ -2040,6 +2040,9 @@ hence has type \(A\); a self-cancelling \(m\) has \([ma]=[mb]\), and if type\((m
 group of \(m\) outside \(A\) holds a single variable, forcing the translation to be trivial
 and \(a=b\). In classes 2 to 4 an equality of quartic classes \([c\,\cdot]=[d\,\cdot]\) with the
 same partner type \(A\) forces type\((c)=\)type\((d)\). With Lemma Z: no row.
+[Auditor, 2026-12-04, run 26: for classes 2 to 4 this shows type\((c)=\)type\((d)\), not yet that the type is \(A\);
+equality is all that Lemma Z needs. The stated lemma is true; the missing lines are in the Auditor revision
+for sections 53 to 60 at the end.]
 
 **Data** (`r419.py`, \(p=11\), \(\lambda=3\); configurations with a disjoint pair, excluding
 \(P=P'\) and equal/equal): all are of type different/different (no mixed ones, as
@@ -2097,6 +2100,12 @@ type\((c)=\)type\((d)\) (the profiles must agree), and a self-cancelling \(m\)
 for disjoint \(a,b\) of different types unless the translation is trivial. So only
 class 1 with SS/SS remains: every monomial of \(P\) shares a variable with every
 monomial of \(P'\).
+[Auditor, 2026-12-04, run 26: two steps of this paragraph do not follow as written. (i) Class 3 and the
+crossed matching of class 4 have no common partner (\([cb]=[da]\) compares a quartic containing \(b\) with one
+containing \(a\)), so the profile argument does not give type\((c)=\)type\((d)\) there. (ii) \([ma]=[mb]\) does not
+require the translation to fix \(m\) or to carry \(a\) to \(b\); the correct reason is that \(ma\) and \(mb\) have
+different profiles. The conclusion is correct: it follows from Step 1 of section 60 (which does not assume
+that \(c,d\) have different types) as completed in the Auditor revision for sections 53 to 60.]
 
 **Data** (`r422.py`, \(p=11\), \(\lambda=3\)): the remaining configurations are exactly
 
@@ -2130,6 +2139,11 @@ either matching of the four quartics forces type\((a)=\)type\((b)\) or \(c=d\) o
 \(d=a\): impossible. Self-cancelling partners: impossible (section 59). So
 \(c,d\in\{(a_s,b_\beta),(a_\alpha,b_s),(a_\alpha,b_\beta)\}\), giving family (A)
 \(\{(a_s,b_\beta),(a_\alpha,b_s)\}\) and family (B) (two monomials sharing \(a_\alpha\) or \(b_\beta\)).
+[Auditor, 2026-12-04, run 26: in class 3 the sentence "otherwise \(c\cup b\) and \(d\cup a\) have profiles
+\(S^2B^2\) and \(S^2A^2\)" omits a case. Without a common partner a nontrivial translation does not force the
+profile \((2,2,0)\): for \(c\) of type \(SA\) and \(d\) of type \(SB\) both quartics have profile \(S^2AB\) and the
+single \(A\)- and \(B\)-variables are not common to them. This case is also impossible; the argument is in
+the Auditor revision for sections 53 to 60 at the end (second AI audit: gap repaired).]
 
 **Step 2: family (A).** Write \(u=a_s\), \(u'=b_s\), \(\alpha=a_\alpha\), \(\beta=b_\beta\):
 \(P'=u\alpha+u'\beta\), \(P=u\beta+u'\alpha\), \(u=g^{f_0}u'\), \(f_0\ne0\). For \(t\in B\) the
@@ -3793,3 +3807,79 @@ section 48, the three statements of section 50 and R058 rechecked by
 hand, every sub-case of Step 2 and Step 3 redone; two MINOR points
 completed above). R057 itself is still only computational at this point
 of the file (its proof is section 60, not yet audited).
+
+## Auditor revision (2026-12-04, run 26): sections 53 to 60 (R059)
+
+Second AI audit of sections 53 to 60 and of the data paragraph of section
+61 (state of the file after commit ebcd2a0, blob c76999ed51). Full record:
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md. No statement of the
+original text was deleted; three inline annotations were added (section
+56, Lemma E; section 59, Reduction; section 60, Step 1).
+
+1. (GAP, small, section 60, Step 1, class 3; repaired.) Class 3 is
+   \([cb]=[da]\) with \(c\) sharing a variable with \(a\) only and \(d\) with \(b\)
+   only. The text treats the trivial translation (\(P=P'\)) and then says
+   that otherwise the profiles are \(S^2B^2\) and \(S^2A^2\). That uses
+   "a nontrivial translation needs the profile \((2,2,0)\)", which is
+   justified in class 2 (the common partner \(b\) always owns a group in
+   which it is alone, and that variable is fixed) but not here. Complete
+   argument. Equal profiles: type\((c)+SB=\) type\((d)+SA\) as multisets of
+   groups; the only solution is type\((c)=SA\), type\((d)=SB\) (profile
+   \(S^2AB\); type\((c)=SB\) gives \(S^2B^2\), type\((c)=AB\) gives \(SAB^2\), and
+   neither is of the form type\((d)+SA\)). Write \(c=(c_s,c_\alpha)\),
+   \(d=(d_s,d_\beta)\) and let \(g^f(cb)=da\). Then \(g^fc_\alpha=a_\alpha\),
+   \(g^fb_\beta=d_\beta\), \(g^f\{c_s,b_s\}=\{d_s,a_s\}\). If \(f\ne0\): \(c_\alpha\ne a_\alpha\),
+   so \(c\) shares \(a_s\) with \(a\), \(c_s=a_s\); \(d_\beta\ne b_\beta\), so \(d_s=b_s\); hence
+   \(g^f\) maps \(\{a_s,b_s\}\) to itself with \(a_s\ne b_s\), so it exchanges
+   them, \(2f=0\), \(f=0\) (\(p\) odd). So \(f=0\), \(c\cup b=d\cup a\), and
+   disjointness gives \(c=a\), \(d=b\), i.e. \(P=P'\), as in the text.
+2. (MINOR, section 60, Step 1, classes 2 and 4, wording.) Class 2: the
+   claim "hence the quartic profile \((2,2,0)\)" is correct for the reason
+   given in item 1 (common partner \(b\)). Class 4: the matching
+   \([ca]=[db]\), \([cb]=[da]\) gives type\((c)+SA=\) type\((d)+SB\) and
+   type\((c)+SB=\) type\((d)+SA\), whose sum forces type\((c)=\) type\((d)\) and
+   then \(SA=SB\); the matching \([ca]=[da]\), \([cb]=[db]\) forces \(c=d\) (for
+   each of the three possible common types of \(c,d\) one of \(a,b\) owns a
+   group alone in its quartic). The alternative "or \(d=a\)" of the text
+   does not occur (\(d\) is disjoint from \(a\) in class 4).
+3. (MINOR, section 59, superseded.) See the inline annotation: the
+   paragraph "Reduction (proved)" is not a proof for class 3 and for the
+   crossed matching of class 4, and the reason given for self-cancelling
+   partners is not the right one. Section 59 is not used by the Theorem
+   of section 60, whose Step 1 redoes the classification.
+4. (MINOR, section 56, Lemma E, completed.) For classes 2 to 4 the proof
+   gives type\((c)=\) type\((d)=T\) only. \(T=A\) holds: let \(A=UV\) and suppose
+   \(T\ni W\), say \(T=UW\). Class 2 (\([cb]=[db]\)): \(b_V\) is alone in its
+   group, \(f=0\), \(c=d\). Class 3 (\([cb]=[da]\)): \(c_U=a_U\) and \(d_U=b_U\)
+   (sharing), so \(g^f\{a_U,b_U\}=\{b_U,a_U\}\), \(f=0\), and the \(V\)-variables
+   give \(b_V=a_V\), against disjointness. Class 4: \([ca]=[da]\) fixes \(a_V\),
+   so \(c=d\); \([ca]=[db]\) and \([cb]=[da]\) give \(g^fa_V=b_V\), \(g^{f'}b_V=a_V\),
+   \(g^fc_W=d_W=g^{f'}c_W\), so \(f=f'=-f\), \(f=0\), \(a_V=b_V\). (Lemma Z needs
+   only type\((c)=\) type\((d)\), so the Theorem was not affected.)
+5. Rechecked by hand without finding a fault: the list of partner
+   classes of section 53; Lemma Z; Lemma M; Steps 2 and 3 of section 60
+   (every generator \(E_t\), \(E'_t\) written out for the three groups; the
+   coincidences \(N(g^{f_0}\beta)=N'(g^{-f_0}\beta)\) and \([a_2a_1b_Y]\) are the
+   only ones; \(h,h'\) have weight two and avoid \(g_1,g_2\)); the case
+   division of the Theorem (both pairs share: R058; a disjoint pair of
+   equal type: Lemmas E, Z; a disjoint pair of different types: Step 1).
+   The hypothesis of "profile separation" always holds: a non-\(yzw\) class
+   of a generator with \(t\) in group \(G\) has profile \(G^2H\).
+6. Independent enumeration
+   (audits/scripts/audit_r034_claude_sec53_60.py; rows by Gaussian
+   elimination on the generators; \(p=5\) (\(\lambda=2,3,4\)), 7 (2, 3, 5),
+   11 (2, 3, 6), 13 (2, 3), 17 (3); every configuration): no violation
+   of Lemma Z, Lemma E (in the strong form), Lemma M, the classification
+   of Step 1, "only grounded rows", "edges at grounded classes end at
+   grounded classes", "all-sharing"; in family (A) the \(yzw\)-part of the
+   span has rank 4 and its only unit vectors are \(g_1,g_2\); in family (B)
+   it is exactly \(\langle K,Q\rangle\); at most 2 rows overall and at most 1 in
+   \(P=P'\), (A), (B). With three representatives of \(a\) every count of
+   sections 54, 57, 59 at \(p=11\) is reproduced as exactly half: 8760
+   equal/equal; 840 + 120, 1080 + 240, 60, 60, 60, 840 + 120, 120;
+   3300 remaining configurations, four grounded classes each, 660 in
+   (A) and 2640 in (B); 2640 weight-two generators at grounded classes
+   (each counted at both ends and doubled: the text's 10 560).
+
+Verdict for sections 53 to 60: second AI audit: gap repaired (one missing
+case in Step 1 of the proof of R059; the statement of R059 is unchanged).
