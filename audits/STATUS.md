@@ -39,7 +39,9 @@ that is not an auditor commit.
 | 24c-2 | EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md (LB12 to LB14) | done | 2026-12-04 | blob f820a91131 (commit b225077) | no gap found; one wording clarification (sign of the reflections in LB13); kernel dimension 2 and lift ranks N + 1 reproduced for p = 3, 5, 7 | LB13 over Z/9; Fourier-charge inequality with non-invariant components |
 | 24c-3 | EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md (LB15, LB16) | done | 2026-12-04 | blob 178f801b6e (HEAD 352425a) | no gap found; LB15 confirmed on the complete kernel for p = 3 (33 spaces) and p = 5 (9 spaces); two remarks (|P| <= 2 is needed by the proof: controls with |P| = 3; centralizer without splitting field) | is the minimum still (N+1)/2 for |P| = 3; complete kernel at p = 7 |
 | 24c-4 | EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md (LB17, LB18) | done | 2026-12-04 | blob dbd7868add (HEAD 352425a) | no gap found; all finite data of LB17 (p = 3 complete, three p = 5 directions) and LB18 reproduced by an independent implementation | Z3 runs and walks are not evidence and were not re-run |
-| 24c-5 | EXPLICIT_LOWER_BOUNDS_PHASE_C_05 to _C_10 (hand lemmas; cheap scripts only; two or three files per run) | no | | | | |
+| 24c-5 | EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md (LB19 to LB21) | done | 2026-12-04 | blob 8570093ad5 (HEAD 2c42f4e) | no gap found; every finite datum (ranks of mu_j, equation (1) on all 255 + 10,795 + 97,155 subspaces, the 13 / 43 / 42+1 cases of LB21) reproduced by an independent C program | machine test of 'gamma_2 determines K' in a small analogue; positive control for the relative one-product solver |
+| 24c-6 | EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md (LB22 to LB24) | done | 2026-12-04 | blob ae02d832a3 before the auditor remark (HEAD 2c42f4e) | no gap found; all 10,795 planes of LB23 reproduced (sole survivor span(f_0,f_1), dim 46, fiber 659); exceptional plane and the 28 slices of LB24 reproduced; one remark (uniform proof of LB24 for all groups) | positive control for the LB22 test with a planted rank-six lift |
+| 24c-7 | EXPLICIT_LOWER_BOUNDS_PHASE_C_07 to _C_10 (hand lemmas; cheap scripts only; C_07 = LB25, LB26 has a heavy C++ enumeration: audit the structural lemma, the completeness argument and LB26 by hand, reproduce the 384 records only if cheap) | no | | | | |
 | 25 | R034_GENERALIZATION_01.md, R034_GENERALIZATION_CLAUDE_01.md | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
@@ -191,3 +193,18 @@ that is not an auditor commit.
   Next: item 24c-5, starting with EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md
   (LB19 to LB21; the registry notes that the owner checked LB19, LB20)
   and _C_06.md (LB22).
+- 2026-12-04, run 15: items 24c-5 and 24c-6 (Phase C files 05 and 06;
+  item 24c-5 split again). No GAP or ERROR. Proof file touched by the
+  auditor: EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md (appended "Auditor
+  revision", one remark); C_05 untouched. Scripts:
+  audits/scripts/audit_lb_phase_c_05_06.c (gcc -O2, about 6 s; generic
+  helpers: elements as parity arrays over the 4096 variable masks, mul,
+  comp, elimination with 128-bit tags; reusable for C_07 onward) and
+  audits/scripts/audit_lb_phase_c_05_06.py. Setup: detached HEAD and a
+  stale local main: 'git checkout main && git pull --rebase origin main'
+  worked (equivalently 'git checkout -B main origin/main'); add_repo not
+  available. The author-family *_AUDIT.md files and the repository
+  scripts phase_c5_*, phase_c6_* were not read. Next: item 24c-7,
+  starting with EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md (LB25, LB26: probably
+  one run by itself; attack the structural lemma, the claim 'the image of
+  B_{a,j} is exactly d_{a,j}', and the (rho, r) table of LB26).

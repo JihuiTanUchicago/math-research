@@ -65,3 +65,26 @@ Decision: the shared-plane case is completely resolved for this witness, but ord
 ## Concurrent round 334 integration
 
 Before publication, main advanced to 5b3dd7c. Read the partial C_03/C_04 cross-check and r334.py, r335.py, r335b.py and results. CaDiCaL and Glucose reported UNKNOWN at 570 seconds on the normalized three-product instance; no exclusion follows. The graded elimination proposal in that audit is a useful complementary global direction. Its clarification is accepted: C_04's earlier attribution to this repository's Claude session was not established; the information originally came from user-relayed feedback, not a verified completed audit by that session. Preserve its precise scope. All concurrent files retained.
+
+## Auditor revision (2026-12-04, second AI audit, item 24c-5)
+
+No statement was changed. One remark, added because the hand argument of
+LB24 for the groups other than x is only sketched ("the same
+affine-permutation argument applies"); the enumeration quoted in the text
+settles it, and the following argument does so uniformly for all four
+groups.
+
+Remark (LB24, all groups at once). The code C={(a,b,a+b,a+2b)} over F_3
+has eight nonzero words, and each of the four coordinates vanishes on
+exactly two of them, so every nonzero word has weight exactly three: two
+distinct codewords agree in exactly one coordinate. Project group g by
+the functional c. A term of gamma_3 of the cubic coefficient is a set of
+three codewords that pairwise differ in the three coordinates other than
+g; hence they pairwise agree in coordinate g, that is, they are the three
+codewords with a fixed value a in coordinate g (and these do pairwise
+differ elsewhere). Its coefficient is c_a^3=c_a, so gamma_3 is wt(c) mod
+2 times the top monomial.
+
+Independent reproduction of the finite data of LB23 and LB24:
+audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md. Verdict: second AI
+audit: no gap found.
