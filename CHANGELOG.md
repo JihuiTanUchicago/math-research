@@ -2150,3 +2150,4 @@ Of 120 choices, 104 now have checked local refutations and 16 remain pending. El
 - Round 805: R191 Q(<2,2,2>) = 2 over every field; R192 C642 at d = 4 on the two-cell-group class over every field (exhaustive classification: Segre and <2,2,2>); paper and OPEN_PROBLEMS updated.
 - Round 806: README highlights for R186-R192; literature: subrank of <m,m,m> stated open by KMZ; d = 5 sampling: 10 isomorphism types with nu_ind = 3; gcd of slice-pencil minors is 1 for all, so the d = 4 mechanism needs extension; pequalnp recheck: no overlap.
 - Round 807: general-d exact F_2 checker (r807_ffd.py), validated at d = 4; d = 5 F_2 runs on the 10 sampled types started (type 1 about one third done, no restriction); d = 5 structure: deleting any group leaves a perfect induced matching.
+- Round 808: d = 5 type 1 has Q < 4 over F_2 (exact); type 2 running; no d = 5 structural description yet.

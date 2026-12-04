@@ -521,3 +521,11 @@ third done (about 9000 of 26180 b-classes per part, more than 480000 nonempty so
 nonzero determinant). (2) Structure of the d = 5 types: 8 of 10 have two c-values that lie in a single cell; in all 10,
 deleting any one group leaves a d = 4 support with nu_ind = 3 (a perfect induced matching), so by Lemma F every d = 5
 counterexample would be exactly a failure of the codimension-one Lemma K at d = 5 (Q(Z) = 4 with no deletable group).
+
+Round 808. d = 5 exact F_2 checks (r807_ffd.py, two parts per type): type 1 of r807_types.txt finished: Q < 4 over F_2
+(2 x 26180 b-classes, 679477 + 642727 nonempty solution spaces, no nonzero determinant; about 11 minutes per part);
+type 2 is about one third done with no restriction. Structure of the two types without single-cell values (types 6
+and 8): every bipartite graph between two legs is 2-regular on 5 + 5 vertices; no product structure analogous to the
+d = 4 Segre / <2,2,2> descriptions was found yet. Remark on the obvious inductive bound: deleting a group lowers Q by
+at most one and leaves a d = 4 support with nu_ind = 3, whose Q is 3 (Q = 4 would need a perfect induced matching by
+Lemma F), so Q(Z) <= 4 only; the codimension-one statement Q(Z) <= 3 needs a genuinely new argument at d = 5.
