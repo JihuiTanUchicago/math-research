@@ -349,3 +349,7 @@ R034: mixed block-line separation for the unrestricted two-row solver. A rank-on
 ### R034 deficient block filter
 
 R034: a deficient three-column block forces a rank drop after its deletion. The filter is exact for a two-volume cubic over F2 and rejects 3208/6960 archived seven-block relaxation models. The LB39 control was multiplied back. Unrestricted rank 11 prefix 00 remains UNKNOWN with 54 global leaves open. [English proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/BLOCK_PLANE_FILTER.md).
+
+### R034 contracted quotient planes
+
+R034: contraction of a vanishing quotient cubic forces the span of k active planes to have dimension at most k. Coordinate probes reject all 6960 archived relaxed assignments across the two rows. A fresh unrestricted rank-ten prefix 00 candidate has rank 4 at k=2 and an explicit odd determinant certificate. One mixed cut and four quartets were learned before timeout. All 54 leaves remain open. [Proof and reproducible outputs](experiments/exterior-lb/r034_generalization/decision_p7/CONTRACTED_PLANE_RANK.md).
