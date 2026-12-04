@@ -2207,3 +2207,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 844: queue item 8 opened (self-contained Lemma F proof and paper appendix); proofs/LEMMA_F_COMPLETE_CLAUDE.md with Sections 0-3 (walk lemma as 3.4); pequalnp recheck, no overlap.
 - Round 845: consolidated Lemma F proof: Sections 0-3 cleaned, Section 4 written in full (R164, R165, R168 via walk lemma, G3, G4).
 - Round 846: consolidated Lemma F proof: 4.4' (killer partner with other rank-2 groups present) and Section 5 in full (j-cell protection, cycles R169-R171, G1); pequalnp recheck, no overlap.
+- Round 847: consolidated Lemma F proof complete in one file (Sections 0-6; G1 as a human-readable lemma with the non-tight certificate; Section 6 with the explicit reduction from one rank-2 group to many).

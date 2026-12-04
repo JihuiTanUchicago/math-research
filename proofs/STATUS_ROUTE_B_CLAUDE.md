@@ -982,3 +982,18 @@ human-readable case split. (2) literature: none. (3) error-prone: 4.4' (2) assum
 free group; if the first group is forced pointing toward c_wbar, its index lies in {j_p}, so it is q, excluded as shown;
 this line should be added explicitly. Next round: Section 6 (assembly; explicit reduction of R164/R165 to the general
 setting; G2 bookkeeping), and the 4.4' line in (3).
+
+Round 847 (queue item 8, round 4 of 10). Topic check: consolidated Lemma F proof (audit prerequisite; no literature;
+success moves Lemma F to 'in paper'). Done: proofs/LEMMA_F_COMPLETE_CLAUDE.md now has all Sections 0-6 in full:
+4.4' forced-first-group line added; G1 (5.6) turned into a human-readable lemma (inside a 2-cycle no cell is surrounded
+by the two picks, so only shared values matter; the cross choices (x, yb), (xb, y) are never forbidden by children;
+all four choices fail only in one configuration and its mirror, whose 6-cell sub-support is not tight; r758_g1c.py
+rerun: exactly 2 failures); Section 6 written: rule RC5, explicit reduction of 4.1-4.3 to many rank-2 groups (walks
+from p's values reaching other rank-2 values are exactly the killer routes and G4 walks), distinctness, surround
+checks, G2 bookkeeping, conclusion.
+Self-critique: (1) weakness: 6.2 claims the end of an exceptional walk 'behaves like a path end' for p's orientation
+problem; when p is one-sided (4.1) and the forced group is q on that same walk, the two requirements meet on one walk;
+this combination (killer route with q forced) needs one explicit sentence. (2) literature: none. (3) error-prone: 6.4's
+treatment of a typed cell whose partner is a rank-2 cell cites 4.3 only; partners of the non-cross coordinate are rank-2
+cells only via 2.1 (vector in Pi_p and on e_{i_g}), i.e. cross contact again, so it is complete, but the sentence should
+say so. Next round: fix (1) and (3), then start the paper appendix (papers/partition_rank_hardness.tex) and recompile.

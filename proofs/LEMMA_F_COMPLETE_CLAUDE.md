@@ -3,7 +3,7 @@
 Status: PENDING AUDIT. This file collects, in one place and in logical order, the proof of Lemma F written over rounds
 692-843 (proofs/SLICE_STRENGTH_FQ_CLAUDE.md, proofs/LEMMA_F_PROOF_CLAUDE.md), with the corrections of the self-audit
 (rounds 832-843: gap A1 closed by R204, R205; item G4 by R206). It is meant to be read without the history files.
-Queue item 8 (rounds 844-853) builds it section by section; sections marked SOURCE are not yet copied in full (Sections 0-5 written: rounds 844-846).
+Queue item 8 (rounds 844-853) builds it section by section; all Sections 0-6 are written in full (rounds 844-847).
 
 Statement. Let Z be a support with d first-coordinate values (groups), every value in at most two cells, two cells
 sharing at most one value (linear), and let T_Z be the tensor with support Z and nonzero entries (any field). If Z is
@@ -242,7 +242,9 @@ by linearity: w and w-bar share their group, x_r and q already hold c_{x_r}). A 
 supp c_wbar = {j_p}, so f = q, which is not on the walk: none. If the walk reached a value of a rank-2 group p', its
 groups would lie in {q_p, q_p'} minus {q} (3.2), hence all equal q_p' with k = 1, and the vectors at the two ends
 would agree outside i_{q_p'}: j_p lies in Pi_p', so j_p = j_p' (j_p = i_p' would make p' = q typed), and then q_p' = q:
-contradiction. So the walk ends at a path end or a forced group pointing away, and it is reversed away from c_wbar (3.5).
+contradiction. If the first group of the walk is itself forced toward c_wbar, its index lies in supp c_wbar = {j_p}, so
+it is q, which does not hold c_wbar: excluded. So the walk ends at a path end or a forced group pointing away, and it is
+reversed away from c_wbar (3.5).
 (3) Cross contact of q with w-bar needs b_wbar exactly on e_{j_p}: no. Hence w-bar can be picked with both values
 uncovered by typed groups, also when other rank-2 groups are present.
 
@@ -327,25 +329,84 @@ when the four cells share values in the crossed perfect pattern x1 = (b1, c1), x
 y2 = (b2, c1), i.e. the parity support {(0,0,0), (0,1,1), (1,0,1), (1,1,0)}, which is not tight (alpha + beta + gamma = 0
 on it forces gamma_0 = gamma_1); subsets of tight supports are tight, so L is nonempty. This is where tightness enters.
 
-5.6 2-cycles with children (G1, round 758).
-G1 (2-cycle {p, p'} on {i, j} with children). By S3 the cells with a vector exactly on e_i are x (the i-cell of p) and
-y (the j-cell of p'), those exactly on e_j are x-bar (the j-cell of p) and y-bar (the i-cell of p'). A child r of p has
-j_r = i, and its j-cell u can lose both values to the pair only if both vectors of u lie exactly on e_i (a vector not in
-the plane {i, j} is shared with neither pair group, Lemma 2.1); then u shares its b-value with one of x, y and its c-value
-with the other. Children of p' do the same with x-bar, y-bar. So a child of p is killed only by the pair choice (x, y)
-and a child of p' only by (x-bar, y-bar), and each value slot of a pair cell serves at most one child. Finite check
-(experiments/s22/r758_g1c.py): over all 53 abstract configurations (children using the allowed slots (x, y), (y, x),
-(x-bar, y-bar), (y-bar, x-bar) as (b-source, c-source), plus all pair sharings of the remaining slots), a pair-local
-choice protecting all children exists except in 2 configurations. Both contain a 6-cell sub-support that is not tight
-(r758_g1d.py): for {(0,2,2), (0,3,3), (1,3,4), (1,4,2), (2,2,4), (3,4,3)} the sum of the tightness equations of cells
-1, 3, 6 minus those of cells 2, 4, 5 gives alpha_3 = alpha_2. (Both realize the four rules locally, so tightness is
-really used here, as in R169.) Hence on tight supports a protecting pair-local choice exists. G1 closed.
+5.6 2-cycles with children (G1). Let {p, p'} be a 2-cycle on {i, j} (SDR i for p, j for p'), cells x, xb of p and
+y, yb of p', where x is the i-cell of p, xb its j-cell, y the j-cell of p' (vector exactly e_i) and yb its i-cell
+(vector exactly e_j) (S3). A child r of p has j_r = i; its j-cell u can lose both values to the pair only if both
+vectors of u are exactly e_i (a vector not in the plane {i, j} is shared with no pair cell, 2.1(b)), and then u shares
+one value with x and the other with y. Children of p' do the same with xb, yb. Typed partners of child j-cells and of
+pair cells are non-exceptional for 3.4 (planes {i, j}, owners rank 2), so they are oriented away; hence a child of p is
+killed exactly by the pair choice (x, y), a child of p' exactly by (xb, yb).
+Lemma G1. On a tight support a pair choice exists that lies in L (5.5) and kills no child.
+Proof. Within the pair an unpicked cell is never surrounded by the two picks: it shares no value with its own group's
+pick other than the group (linearity), and at most one value with the other pick. So L consists of the choices whose two
+picks share no value. The choices (x, yb) and (xb, y) are never forbidden by children. Suppose all four choices fail:
+then p and p' both have children, x and yb share a value, and xb and y share a value. A child of p uses one value of x
+and one value of y in the other coordinate, say x's b-value and y's c-value (the other orientation is symmetric); each
+value lies in at most two cells, so x's c-value is the one shared with yb, hence yb's c-value is taken and the child of
+p' uses yb's b-value and xb's c-value; then the remaining sharing of xb and y is in the b-coordinate. This is the
+configuration x = (b1, c1), y = (b2, c2), yb = (b3, c1), xb = (b2, c3) with children u = (b1, c2) of p and
+v = (b3, c3) of p' (and its mirror). Its sub-support on the six cells x, xb, y, yb, u, v, written with group labels
+{(0,2,2), (0,3,3), (1,3,4), (1,4,2), (2,2,4), (3,4,3)} (round 758, r758_g1d.py), is not tight: adding the tightness
+equations of cells 1, 3, 6 and subtracting those of cells 2, 4, 5 gives alpha_3 = alpha_2 (two first-coordinate values
+forced equal). Subsets of tight supports are tight, so this configuration does not occur, and some choice works.
+(Computer check, rerun in round 847: r758_g1c.py enumerates all abstract configurations of children and pair sharings
+and finds exactly these 2 failures.)
 
-Typed partners of the values of child j-cells and of pair cells are non-exceptional for 3.4 (both planes are {i, j},
-owners rank 2), so they are oriented away.
+## 6. Assembly
 
-## 6. Assembly  [SOURCE: rule RC5 (Section 6 of LEMMA_F_PROOF_CLAUDE.md), G2 (round 758), round 842 (d). To be
-copied in full in round 847.]
+6.1 Rule RC5 (the choice). Typed groups: a non-vanishing non-bad cell, by orientations of H_c and H_b (R158), subject to
+the constraints below. Rank-2 groups: (a) on an owner cycle of length >= 3: non-i-cell (5.4); on a 2-cycle: a choice of
+Lemma G1 (5.5, 5.6); (b) off-cycle with a rank-2 owner, and leaves of the owner forest: non-j-cell (5.1); (c) off-cycle
+with a typed owner q: w-bar if its i-cell w is a killer of some child (4.4, 4.5), otherwise the cell given by 4.2/4.3
+(the non-j-cell when it has a j-cell). Typed walks starting at values of rank-2 cells are reversed away from them
+(3.4, 3.5), except the exceptional walks, which are the killer routes (4.4) and the G4 walks (4.6), handled there.
+
+6.2 From one rank-2 group to many (explicit reduction of 4.1-4.3). The proofs of 4.1-4.3 look at the components of
+H_c' and H_b' through p's edges and use three facts: (i) a forced edge toward p's value has index in Pi_p, so it is q
+(3.1); (ii) the parts on either side of p's edge are typed paths; (iii) every cell interacting with p other than through
+these paths is a cell of q (cross contact). With other rank-2 groups present, cut each component at all rank-2 edges.
+(i) is unchanged. For (ii), a maximal typed walk from a value of p either ends at a path end or a forced group, as in
+the one-group case, or reaches a value of another rank-2 group p''. Then its groups lie in {q, q_p''} (3.2): if q_p'' is
+rank 2, all groups are q and k = 1, and from p'''s side the walk is exceptional for 3.4 with target p, i.e. a killer
+route of 4.4 (p'' a child of p); if q_p'' is typed, it is a G4 walk (4.6). In both cases p'' takes its non-j-cell (or,
+in 4.4 (c), p takes w-bar), so p'''s value at the end of the walk is not covered by p''; for p's orientation problem
+that end behaves like a path end, and the protection of p'''s unpicked cell is 4.4 or 4.6. For (iii), cross contacts of
+p are with q only (2.1(a)). Hence 4.1-4.3 hold verbatim in the general setting, with the additional constraints of
+4.4-4.6 at the ends of the exceptional walks; non-exceptional walks contain no other rank-2 value, so different
+constraints never compete for one walk.
+
+6.3 Distinct values. Rank-2/rank-2: a value shared by two rank-2 groups lies on the j-cell of a child and the i-cell of
+its owner, on j-cells of siblings, or on cells of a 2-cycle or of adjacent cycle groups (2.1(b)); picked non-j-cells
+are never on the child side, an owner's picked i-cell meets only unpicked child j-cells (5.1, 4.4), cycles by 5.4-5.6.
+Rank-2/typed: across type only with the owner (2.1(a)), handled in 4.2-4.3; in the other coordinate through walks
+oriented away from picked rank-2 values (6.1). Typed/typed: R158 orientations.
+
+6.4 No surrounded cell. Unpicked rank-2 cells: 4.2-4.4 (typed owner), 5.1 (j-cells with rank-2 owner), 5.4-5.6 (cycles).
+Unpicked typed cells: R158 (2): a surrounded typed cell is non-vanishing; if of type b, its b-partner is a type-b cell
+(two unit vectors e_{i_g}, e_{i_g'} equal: impossible), a type-c cell (bad, never picked) or a rank-2 cell (cross
+contact: its group's owner rule leaves that cell unpicked, 4.3); dually for type c.
+
+6.5 Vanishing typed cells (G2, round 758).
+(a) If a cell w has b_w = 0, every cell with the same b-value has a zero b-vector, hence vanishes. Picked cells are
+non-vanishing (typed picks by the rule of R158, rank-2 cells always), so the b-value of w is never taken and w is never
+induced; and no rank-2 cell holds that value. Dually for c_w = 0. So vanishing cells impose no inducedness condition.
+(b) A typed group with a vanishing or bad cell is forced to its other cell, and by (D) the forced cell carries the
+group's index in the coordinate on which the group is not typed (type c: b[i_f] c[i_f] != 0 with c on e_{i_f}); this is
+the starting point of Lemma 3.1. Forced groups therefore end every segment of Lemma 3.2, and a forced group pointing
+toward a value of a rank-2 group p puts i_f into a vector on Pi_p, so f = q_p (Lemma 4.1) or is impossible (3.3).
+(c) In a path of H_c or H_b containing rank-2 edges, a sub-path with both ends forced inward and free typed interior
+contains no rank-2 edge (else each side would have a forcing toward a rank-2 value, handled by (b)), so R158's
+contradiction applies to it unchanged.
+With (a)-(c) the bookkeeping of R158 carries over verbatim to the paths containing rank-2 edges. G2 closed.
+
+Status: all gaps G1-G3 are closed; the proof of Lemma F (every field, via R149) is complete as written here, PENDING
+AUDIT. Supporting computations: R173 (d <= 6 exhaustive), RC5 checks on all reduced solutions sampled (4221758 at
+d = 5, 3092170 at d = 6), targeted checks of each lemma listed above.
+
+
+6.6 Conclusion. By 0.1-0.4 a full restriction of T_Z gives a reduced solution; by 6.1-6.5 the rule RC5 (with the
+orientations of R158 and the reversals of 3.5) produces one cell per group with distinct values and no surrounded cell,
+i.e. a perfect induced matching. Tightness is used only in 5.5 and 5.6. QED (PENDING AUDIT).
 
 ## Computer checks
 R160, R173 (exhaustive d <= 6); RC5 on all reduced solutions sampled at d = 5, 6, 7 (rounds 757-758); A1' joint tests
