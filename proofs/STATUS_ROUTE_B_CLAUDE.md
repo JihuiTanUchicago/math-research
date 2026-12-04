@@ -1246,3 +1246,16 @@ Self-critique: (1) weakness: the check relies on R186's equivalence (rows of B m
 justified since a rank < 3 B cannot give diagonal matrices with independent diagonals of size 3); (2) literature: none;
 (3) error-prone: the determinant is computed with floating point on 0/1 4x4 matrices and reduced mod 2; exact for these
 sizes.
+
+Round 869 (queue item 12, round 4 of 10). Topic check: independent checks of the subrank paper (unchanged). Referee
+report still not written. Own check of Theorem 6 over F_3 (experiments/s22/r869_q222_f3.py): B in F_3^{3x4} reduced
+modulo the symmetry group of the tensor of M(x, y) on the x-leg (GL_2 (x) GL_2 acting on the right, valid because
+M(h X g^T, h^{-T} Y) = g M(X, Y) and the output change is absorbed by the restriction) and permutations/scalings of
+the target rows: 79 orbit representatives (78 of rank 3); for each and each of the 40 projective u, the R186 system was
+solved and its solution space (dimension at most 5) enumerated: no restriction to <3>. So Q_F3(<2,2,2>) = 2,
+consistent with Theorem 6 (21 s). Positive control (r869_q222_f3_control.py, unit tensor <4>, same machinery) finds a
+restriction at once.
+Self-critique: (1) weakness: both F_2 and F_3 checks rely on R186 (uniform form), which is itself PENDING AUDIT;
+(2) literature: none; (3) error-prone: the orbit reduction uses only right GL_2 (x) GL_2 and left monomial matrices;
+a mistake in the generators would only enlarge the set of representatives, not lose a case, as long as every generator
+is a genuine symmetry (checked above).

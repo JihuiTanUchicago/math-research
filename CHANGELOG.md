@@ -2238,3 +2238,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 866: queue item 12 opened (independent referee pass on papers/subrank_complexity.pdf by a separate session); border subrank defined in the paper; pequalnp recheck, no overlap.
 - Round 867: item 12: referee session still running; no review yet.
 - Round 868: independent F_2 check of Q(<2,2,2>) = 2 (r868_q222_f2.py, 38700 (B, u) pairs, none; positive control passes); referee session still running; pequalnp recheck, no overlap.
+- Round 869: own F_3 check of Q(<2,2,2>) = 2 (r869_q222_f3.py: 78 orbit representatives x 40 u, none; control passes); referee report still pending.
