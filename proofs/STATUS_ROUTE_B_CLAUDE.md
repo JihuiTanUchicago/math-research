@@ -763,3 +763,17 @@ vanish at (j, j) for j in J_1 (true: beta[j] = gamma[j] = 0 there). Next round (
 partial write-up of item 5 (statement, R198-R203, tests, the 'Lemma F with vanishing cells' bridge) and test the bridge
 statement over F_2: for tight two-cell-group supports Z and a restriction of T_Z to <d'> killing some cells, is there
 an induced matching of size d' among the non-killed cells?
+
+Round 828 (queue item 5, round 6 of 10). Topic check: write item 5 down as a partial result (protocol) and choose the
+next item. Done: partial write-up in COVER_RIGIDITY note and paper paragraph (recompiled); next item 6 = audit-support
+packages for R136 then Lemma F (R164-R173), from round 833. The bridge test ('Lemma F with vanishing cells') was not
+run: analysis shows killed cells are algebraically invisible (projection to J_1 sends other legs' parts to 0), so the
+bridge cannot be a statement about one restriction alone and is not a useful intermediate; recorded in the write-up.
+pequalnp no overlap.
+Self-critique: (1) weakness: item 5 will likely end as a partial result; the remaining 4 rounds should aim at one
+proved special case (e.g. supports whose cell graph is a forest plus the cover structure), not at the general gluing.
+(2) literature: none. (3) error-prone: the paper paragraph states the 226-case evidence; make sure the tests used the
+exact tightness filter (they did, r826_glue.py with r666_lin.tight_lp).
+Next round: choose a special class where the gluing can be proved (candidate: supports whose cell graph has maximum
+degree 2 except at the cover parts' shared values, or bipartite cell graphs, where R137 already gives Q = nu_ind; then
+the next class up: one degree-3 cell, as in R200), and prove mixed Lemma F there.

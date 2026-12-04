@@ -99,3 +99,23 @@ Legs 2 and 3 are symmetric. QED
 What remains of the read-off conjecture (OPEN_PROBLEMS, mixed Lemma F): that sigma and the carriers can be chosen so
 that the carrier cells form an induced matching of Z (no shared values across parts, no surrounded cell). For one leg
 (all parts in leg 1) this is Lemma F (R164-R173), whose proof is long; the three-leg case contains it.
+
+## Partial write-up of mixed Lemma F (round 828)
+
+Statement (open). Let Z be a tight support in which every coordinate value lies in at most two cells, s(Z) its slice
+cover number (n - mu of the cell graph). If Q_F(T_Z) = s(Z) for some field F, then nu_ind(Z) = s(Z).
+
+Proved steps (any field): for a restriction of T_Z to <s> and a minimum cover decomposition T = T_1 + ... + T_s,
+(1) R198: the leg vectors of the parts form bases of coordinate blocks J_1, J_2, J_3 partitioning [s];
+(2) R199: the parts of each leg form a tensor that is full in that leg, so (with Lemma F, R172, pending audit) each leg
+part has a perfect induced matching as a support by itself;
+(3) R202: the images of the leg-1 parts vanish on (J_1 u J_3) x (J_1 u J_2) off the J_1 diagonal (legs 2, 3 alike);
+(4) R203: each leg has carriers at pairwise distinct indices of its block.
+Missing: the carriers (or the per-leg perfect matchings) can be chosen to form one induced matching of Z. This
+contains Lemma F (all parts in one leg). A restriction kills nothing algebraically visible about cells of other legs
+(projecting onto J_1 sends the leg-2 and leg-3 parts to 0), so the gluing has to use R202 directly; no reduction to the
+one-leg Lemma F is known.
+Evidence: 226 tight supports over F_2 with Q = s (experiments/s22/r826_glue.py), mixed Lemma F and the read-off
+gluing hold in all; the evidence also covers C642 on these supports.
+Use: mixed Lemma F is the deficiency-0 case of C642; R200 is an instance (the one-clause gadget has s = 7, nu_ind = 6,
+and R200 shows Q < s directly).
