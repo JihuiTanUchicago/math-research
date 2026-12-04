@@ -785,3 +785,17 @@ with its partial result (F108); item 6 (audit-support packages for R136, then Le
 Self-critique: (1) weakness: items 3 and 5 both ended without a proof of the order-3 core; the value delivered is
 structural (R198-R203) and conditional (R201). (2) literature: none new. (3) error-prone: the closure relies on F_2
 checks of X and X'; both are tiny exact SAT computations with a positive and a negative outcome, so not vacuous.
+
+Round 830 (queue item 6, round 1 of 10). Topic check: audit package for R136, on which R201 and every order-3 statement
+rest. Done: proofs/NU_IND_NP_HARD_CLAUDE.md: Lemma 0 (induced matchings = independent non-surrounding sets), Lemma 1
+(the prescribed proper edge colouring exists, greedy, replacing the backtracking search), Lemma 2 (tightness: explicit
+labels as linear forms, pairwise distinct by a type analysis), the two directions with every inequality, NP-completeness.
+No gap found in the round-644 argument; the s_x = 0 case of the counting claim was implicit there and is now explicit.
+Self-critique: (1) weakness: Lemma 2's type analysis is the most intricate step and was not machine-checked; a script
+should verify on random instances that the constructed labels are injective and satisfy the cell equations. (2)
+literature: the reduction resembles known hardness of induced matchings in bipartite / subcubic graphs; cite
+Cameron (1989), Stockmeyer-Vazirani (1982) for induced matching hardness as context. (3) error-prone: the run counting
+uses that attachments are at cycle distance >= 3 also across the wrap-around; checked in Section 1.
+Next round: write experiments/s22/r831_labels.py to construct the Lemma 2 labels (random rational values for free
+variables) and check injectivity and cell equations on random formulas; add the literature context; then start the
+Lemma F (R164-R173) package: collect its statements and proofs from the round notes into proofs/LEMMA_F_CLAUDE.md.

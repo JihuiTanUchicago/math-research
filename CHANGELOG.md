@@ -2187,3 +2187,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 827: R203 (carriers with distinct indices in each leg block, any field), first half of the read-off conjecture.
 - Round 828: partial write-up of mixed Lemma F (COVER_RIGIDITY note, paper paragraph); protocol queue item 6 (audit-support packages for R136 and Lemma F, from round 833); pequalnp recheck, no overlap.
 - Round 829: F108 (R200 obstruction needs a closed 4-cycle; open path version is full); queue item 5 closed early with its partial result; item 6 (audit-support packages for R136 and Lemma F) starts in round 830.
+- Round 830: queue item 6 started: self-contained audit package for R136 (proofs/NU_IND_NP_HARD_CLAUDE.md: colouring existence, explicit tightness labels, full counting bound); pequalnp recheck, no overlap.

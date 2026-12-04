@@ -323,3 +323,5 @@ Round 824: Karam (arXiv 2308.07101, ITCS 2024) read for R198. His Construction 2
 Round 826: pequalnp-proofs at 'L-lib-14816 (#170346)' (2026-12-04): L_meta 57795, V_meta 31927, L_lib 8751, R_meta 3949, L_pcx 540, L_gct 121, L_clb 113; no subrank / slice rank / hyperdeterminant paths. No overlap.
 
 Round 828: pequalnp-proofs at 'L-lib-15675 (#171706)' (2026-12-04): L_meta 57816, V_meta 31932, L_lib 9035, R_meta 3949, L_pcx 541, L_gct 121, L_clb 113; no subrank / slice rank / hyperdeterminant paths. No overlap.
+
+Round 830: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant paths; no overlap.
