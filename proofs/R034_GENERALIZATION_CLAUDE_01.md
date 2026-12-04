@@ -3051,6 +3051,10 @@ the coefficients of \(t\cdot P'\) and \(t\cdot P\). The \(X^2S\) part is (pairs 
 \[\operatorname{supp}\gamma\setminus\{x\}\ \subseteq\ T^*:=\big(\{x-e\}\cup L_X\big)\cap\big(\{x+e\}\cup(L_X+e)\big),\qquad |T^*|\le |L_X|+1,\]
 and \(\alpha\) is determined by \(\gamma\) (\(\alpha_u=[u\in L_X]\gamma_x+[u=x-e]\gamma_{x+e}\)).
 
+[Auditor note, 2026-12-04, run 31: the lemma and its proof need \(x\notin L_X\) (as in R067). With \(x\in L_X\) it is false,
+for example \(L_X=\{x,x-e\}\); the correct statement is then the same with \(L_X\setminus\{x\}\) in place of \(L_X\), also in the
+hypothesis. See "Auditor revision (run 31)" at the end of the file.]
+
 *Proof.* Pairs through \(x\) give the formula for \(\alpha\). Take \(u\notin\{x,x-e\}\cup L_X\) and \(l_j\in L_X\) with \(l_j\ne x-e\) (it exists by
 hypothesis). The pair \(\{u,l_j\}\) occurs only in \(\gamma_u\{u,l_j\}\) (the term \(\gamma_{l_j}\{l_j,u\}\) needs \(u\in L_X\); a term
 \(\{t-e,x-e\}\) needs \(l_j=x-e\)), so \(\gamma_u=0\). Hence \(\operatorname{supp}\gamma\subseteq\{x,x-e\}\cup L_X\). Now take \(t\) in this set, \(t\ne x\),
@@ -3163,6 +3167,11 @@ of size 0 to 3 (not both empty), all six permutations, all \(d\), 40 samples eac
 the unit \(K_0\), and a second unit exactly in the four families of section 100:
 \(\varepsilon=0\), \(L=\{g^{-d}a,g^{-2d}a\}\) (\(a\in\{x,y\}\)), unit \((x-2e,y-c)\) resp. \((x-e,y-2c)\); \(\varepsilon=1\), \(L=\{g^dx,g^dy\}\), unit \(D_d\);
 \(\varepsilon=1\), \(L=\{g^{-d/2}x,g^{-d/2}y\}\), unit \(D_{d/2}\). Hence at most 1 row for non-harmonic \(\lambda\), at most 2 for harmonic \(\lambda\).
+
+[Auditor note, 2026-12-04, run 31: the proof below assumes \(x,y\notin L\). For \(L=\{x,y\}\) there is a second unit
+\([\sigma xy]\) outside the four families; the row bound holds for every 2-subset \(L\) of \(X\cup Y\). Proofs of the cases with
+\(x\) or \(y\) in \(L\), and of one subcase missing below (\(l=x-e\), \(m\ne y-c\), after the chain is discarded): "Auditor
+revision (run 31)" at the end of the file.]
 
 *Proof.* Groups of \(t\) decouple (section 98). Notation \((u,v)=[s\,u\,v]\).
 
@@ -4255,3 +4264,80 @@ rows). Arithmetic of sections 85, 89, 92, 93, 97 (special values, chunk counts 9
 family sizes \(p^2(p-1)\binom{p-1}{2}\), counts \(6\cdot4(p-1)p^2\)) rechecked. Table of section 96: the
 entries for \(p=7,11\) follow from the R067 run (two units at most; 168 and 440 configurations with two
 unit rows at \(\lambda=2\), none at \(\lambda=3\)); \(p=13\) not re-run.
+
+## Auditor revision (2026-12-04, run 31): sections 99 to 106 (R068, R069, R070, R071)
+
+Second AI audit (same model family as the author; not an independent human review). Two inline
+notes (after the statements of R068 and R071); no statement was changed. Record:
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md (run 31); script
+`audits/scripts/audit_r034_claude_sec99_106.py`.
+
+**R068 (section 101): no gap found when \(x\notin L_X\); false when \(x\in L_X\).** The setting says "an arbitrary
+set \(L\)". If \(x\in L_X\), the generator \(t\cdot P\) has the additional pair \(\{t,x\}\), which the displayed equation
+counts but the proof does not (the pair \(\{u,l_j\}\) with \(l_j=x\) also occurs in \(\alpha_u\{u,x\}\); the formula for
+\(\alpha\) gets the extra term \(\gamma_u\)). Counterexample: \(L_X=\{x,x-e\}\). The hypothesis \(|L_X|\ge2\) holds and
+\(T^*=\{x-e,x\}\cap\{x+e,x\}=\{x\}\), so the lemma claims \(\operatorname{supp}\gamma\subseteq\{x\}\); but \(\gamma\) constant on \(X\setminus\{x\}\) is a
+solution (the chain). Also \(L_X=\{x\}\): \(T^*=\emptyset\), and \(\gamma=\delta_{x+e}\) is a solution.
+*Correct statement for \(x\in L_X\).* Since \(\gamma_t\,t\cdot P+\alpha_t\,t\cdot P'=\gamma_t\,t\cdot(P+P')+(\alpha_t+\gamma_t)\,t\cdot P'\) and \(P+P'\) is the form
+with \(L\,\triangle\,\{x,y\}\), the possible \(\gamma\) are those of \(L_X\setminus\{x\}\): the lemma holds with \(L_X\setminus\{x\}\) in place of \(L_X\)
+(hypothesis included), and \(\alpha_u\) is the stated formula for \(L_X\setminus\{x\}\) plus \(\gamma_u\). The uses of R068 in
+sections 102 and 106 have \(x\notin L_X\) and are not affected.
+Two steps of the proof written out (for \(x\notin L_X\)): the pairs through \(x\) are \(\alpha_u\{u,x\}\), \(\gamma_{x+e}\{x,x-e\}\) and
+\(\gamma_x\{x,l\}\); in the second step the pair \(\{t-e,x-e\}\) could also be \(\gamma_{x-e}\{x-e,l\}\) with \(l=t-e\), which needs
+\(t-e\in L_X\), excluded.
+
+**Section 102, R069 (103), R070 (105): no gap found** (with \(x,y\notin L\), which is the meaning of
+\(K_X,K_Y\subseteq\{k\ne0\}\)). In section 102 "a singleton \(\gamma_t\) is a solution only when the \(X^2S\) pairs of \(t\cdot P\)
+cancel among themselves" omits the pairs through \(x\), which \(\alpha\) cancels; this only adds \(t=x+e\) with
+\(L_X\subseteq\{x+e\}\), impossible for \(|L_X|=2\). R070 (a) is also true for \(k=d\) (the verification of
+section 105 excluded it; the proof covers it, and the script confirms it).
+
+**R071 (section 106): no gap found for \(x,y\notin L\), except one subcase not listed (small GAP, repaired);
+the cases with \(x\) or \(y\) in \(L\) are not covered (coverage GAP, repaired; one exception to the unit
+clause).**
+
+1. *Missing subcase, \(\varepsilon=0\), type \((1,1)\), exactly one chain.* For \(l=x-e\), \(m\ne y-c\) the proof shows that
+   \(C_X\) is in no unit, and then enumerates the nine types with \(l\in\{\text{generic},x+e,x-2e\}\); the remaining
+   span for \(l=x-e\) (not generic) is not among them, and `r452.py` does not contain it. It is
+   \(\langle K_0,W\rangle\) with \(W=(x-e,y-c)+(x,m)+(x-e,y)\) for generic \(m\); with in addition
+   \(V_Y=(x-e,y)+(x-e,y+c)+(x,y-c)\) for \(m=y+c\), or \(U_Y=(x-e,y-2c)+(x-e,y-c)\) for \(m=y-2c\). Weights:
+   \(W\): 3, \(V_Y\): 3, \(W+V_Y\): 4, \(U_Y\): 2, \(W+U_Y\): 3, and none contains \(K_0=(x,y)\). The only unit is \(K_0\).
+   (In the count for \(C_X\): the other generators have at most 2 points in row \(m\), and the point
+   \((x,m)\) of \(W\) is not a point of \(C_X\), so at least \(p-2\ge3\) points remain.) The symmetric case
+   \(m=y-c\), \(l\ne x-e\) is the same.
+
+2. *\(L=\{x,y\}\).* \(P+P'=\sigma(x+y)+\varepsilon xy\) has the same span together with \(P'\). \(\varepsilon=0\): the \(Y\)-group is that
+   of section 98 without \(l\): \(K_0\), \(y\cdot P=[\sigma xy]=:A=(x-e,y-c)\), \(Z=(x,y-c)+(x-e,y)\); the \(X\)-group gives the
+   same three vectors; the \(S\)-group nothing. \(\varepsilon=1\): the classes \([txy]\) are private, the \(X\)- and
+   \(Y\)-groups give \(\langle K_0,A\rangle\), the \(S\)-group \(\langle K_0\rangle\) (section 98). Units: exactly \(K_0\) and \(A\); \(A\) is \(K_0\) with the
+   \(S\)-variable moved, so at most one of them is a row, for every \(\lambda\ne1\). **So the unit clause of R071
+   needs the hypothesis \(L\ne\{x,y\}\)** (as R067 needs \(l\notin\{x,y\}\)).
+
+3. *Exactly one of \(x,y\) in \(L\).* Adding \(P'\) exchanges \(\{x,l\}\) and \(\{y,l\}\); by the symmetry \(X\leftrightarrow Y\)
+   take \(L=\{l,y\}\) with \(l\in X\setminus\{x\}\). Claim: the only unit is \(K_0\) (at most one row).
+   \(\varepsilon=0\), \(Y\)-group: \(t\cdot P\) has the pairs \(\{t-c,y-c\}\) and \(\{t,y\}\) (\(t\ne y\)), so with \(\alpha+\beta\) in place of \(\alpha\) the
+   equations are those of section 98: \(\beta\) on \(\{y,y+c\}\), \(\alpha+\beta\) on \(\{y-c\}\), \((\alpha+\beta)_{y-c}=\beta_{y+c}\). Outputs: \(K_0\),
+   \(W=A+(l,y)\), \(Z''=(x-e,y)+(l,y+c)+(x,y+c)+(x,y-c)\). \(X\)-group: the equations of section 98, each
+   \(t\cdot P\) with the extra output \((t,y)\): \(K_0+W\) always; \(V=(x,y-c)+(x+e,y)+(x-e,y)\) if \(l=x+e\);
+   \(U'=(x-2e,y-c)+(x-e,y)\) if \(l=x-2e\); the chain \(C=\sum_{t\ne x}(t-e,y-c)+\sum_{t\ne x,x-e}(t,y)\) if \(l=x-e\).
+   \(Z''\) has two points in row \(y+c\), where nothing else has a point (for \(l=x-e\), generic: \(W+Z''\) has
+   weight 4), so \(Z''\) is in no unit; \(C\) has \(p-2\ge3\) points in row \(y\) outside \(x\) and \(x-e\), where no
+   other generator has a point, so \(C\) is in no unit; \(W\), \(V\), \(U'\), \(W+V\), \(W+U'\) have weights 2, 3, 2,
+   3, 4 and do not contain \(K_0\).
+   \(\varepsilon=1\): \(X\)-group \(\langle K_0,W\rangle\), \(Y\)-group \(\langle K_0,W\rangle\) (\(y\cdot P=A+(l,y)\) is pure). \(S\)-group, \(l=g^kx\): the \(S^2Y\)
+   equation is \(\sum(\alpha_t+\gamma_t)\{t,0\}+\sum_{t\ne d}\gamma_t\{t,d\}=0\), so \(\gamma_t=0\) and \(\alpha_t=0\) for \(t\ne0,d\); in the \(S^2X\)
+   equation \(\gamma_d\{d-k,-k\}\) must then pass through 0, so \(k=d\), and needs \(\alpha_{-d}=1\): impossible. So
+   the \(S\)-group gives only \(K_0\), and the span is \(\langle K_0,\,A+(l,y)\rangle\).
+
+   Hence for every 2-subset \(L\) of \(X\cup Y\): at most 1 row for non-harmonic \(\lambda\), at most 2 for
+   harmonic \(\lambda\), and two rows only in the family \(\varepsilon=0\), \(L=\{g^{-d}a,g^{-2d}a\}\).
+
+**Machine check** (all 2-subsets \(L\) of \(X\cup Y\), both \(\varepsilon\), all \(x,y,d\), \(s\) in each of the three groups; unit
+vectors by a membership test for every class): \(p=7\), \(\lambda=2,3\): 160 524 configurations each;
+\(p=5\), \(\lambda=2,3\): 27 000 each; \(p=11\): \(\lambda=3\) with \(S=y\) and \(\lambda=2\) with \(S=z\), two positions of \(x\),
+101 640 each. For \(x,y\notin L\) the units are exactly those of R071 (also at \(p=5\), below the stated
+range \(p\ge7\)); two unit rows occur only for harmonic \(\lambda\) in the \(\varepsilon=0\) families; for exactly one of
+\(x,y\) in \(L\) there is one unit, for \(L=\{x,y\}\) two units and at most one row. R068: all \(L_X\) of size
+1 to 3 at \(p=7,11\) (\(\lambda=2,3\)), with the counterexamples above for \(x\in L_X\). R069, R070 and the
+singleton solutions used in R071 (\(\varepsilon=1\)): all \(K_X,K_Y\) of size at most 2 at \(p=7,11\).
+

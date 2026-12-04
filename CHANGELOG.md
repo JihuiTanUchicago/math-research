@@ -2305,3 +2305,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 921: item 18: 36 two-cell acyclic hard cases stored (r921_cases.pkl); feature analysis (r921_feat.txt): R151 form and rank bound confirmed, no separating feature; next: leaf-cell column freedom.
 - Round 922: item 18: leaf-column freedom explains only 6 of 36 two-cell hard cases (r922_leafcol.txt); pequalnp recheck d9210d8, no overlap.
 - Round 923: item 18: multi-column move tests (r923_groupmove, r923_v1, r923_v3): radius-1 local moves give a deletion in 34/36 two-cell hard cases, radius 2 in 36/36; candidate 'local exchange'.
+- Audit run 31 (second AI audit, 2026-12-04): R034_GENERALIZATION_CLAUDE_01.md sections 99 to 106; R069, R070 no gap found; R068 needs \(x\notin L_X\) (false otherwise, annotated); R071 gap repaired (missing subcase; \(x\) or \(y\) in \(L\); unit clause needs \(L\ne\{x,y\}\); row bound unchanged); see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.

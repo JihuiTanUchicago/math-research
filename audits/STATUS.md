@@ -62,7 +62,8 @@ that is not an auditor commit.
 | 25b-14 | R034_GENERALIZATION_CLAUDE_01.md sections 74 to 80 (lemmas of 74, 75, 77; R065; R066) | done | 2026-12-04 | blob e787999d02 before the auditor revision of run 29 (HEAD f31d7ab) | R065 and the lemmas: no gap found (the normalization by g^-c of section 75 is correct); R065 extended by the auditor to \|sigma\| = p - 1 (remark with proof); R066: gap repaired (the proof excluded sx, sy from P, the statement does not; case of exactly one of them supplied; bound 2 confirmed on all L at p = 5); the 'mixed' row of section 80 not re-run | paper: does papers/upper_bounds_Qp.tex quote R066 with x, y allowed in L (item 29) |
 | 25b-15 | R034_GENERALIZATION_CLAUDE_01.md sections 81, 82 (equation of the mixed form; finite-support lemma) | done | 2026-12-04 | same blob as 25b-14 | no gap found; equation verified on the formal kernel (15 000 samples); ERROR in a data sentence of sections 80, 81 ('mixed: at most 1 row' fails at harmonic lambda: p = 7, lambda = 2, sigma = y_1, L = {z_5}), annotated; consistent with R067, R071 | nothing specific |
 | 25b-16 | R034_GENERALIZATION_CLAUDE_01.md sections 83 to 98 (data of 83 to 97; R067) | done | 2026-12-04 | blob d2431a9ade before the auditor revision of run 30 (HEAD c97b5d7) | R067 for l not in {x, y}: no gap found; all spans, units and rows of the proof confirmed in every configuration at p = 5, 7 (all lambda), p = 11 (lambda = 2, 3); gap repaired: the case l in {x, y} (allowed by R064 and by the registry wording) is not covered and the unit clause is false there; auditor remark with proof (units K_0 and [sigma x y], at most one row); two MINOR steps written out; the nine displayed product systems of sections 85 to 91 reproduced | searches of 83 to 95 not re-run; p = 13; the manuscript's statement of R067 (item 29) |
-| 25b-17 | R034_GENERALIZATION_CLAUDE_01.md sections 99 onward: R068 (101), R069 (103), R070 (105), R071 (106), then R072 (110), R073 (113), R074 (114), R075 (115), R076 (116); in each: may x or y belong to L? | no | | | | |
+| 25b-17 | R034_GENERALIZATION_CLAUDE_01.md sections 99 to 106: R068 (101), R069 (103), R070 (105), R071 (106) | done | 2026-12-04 | blob 0dc6b907a1 before the auditor revision of run 31 (HEAD 97cbffd) | R069, R070, section 102: no gap found; R068: no gap for x not in L_X, false for x in L_X (counterexample L_X = {x, x-e}; hypothesis annotated); R071: gap repaired (subcase l = x-e, m != y-c missing from the nine types; x or y in L not covered: L = {x, y} has the second unit [sigma x y], so the unit clause needs L != {x, y}; row bound true for all 2-subsets); all units confirmed in every configuration at p = 5, 7 (lambda = 2, 3), partly p = 11 | exhaustive data of 99, 100, 102 (r447, r447x, r448; p = 13) not re-run; p = 11 only for two of nine (group, x) slices; manuscript thm:mixed2 (item 29) |
+| 25b-18 | R034_GENERALIZATION_CLAUDE_01.md sections 107 onward: R072 (110), R073 (113), R074 (114), R075 (115), R076 (116); in each: may x or y belong to L (also 'L in one group' when the group contains x)? | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -496,3 +497,20 @@ that is not an auditor commit.
   session started on a detached HEAD, 'git checkout main' and pull;
   add_repo not available and not needed. Next: item 25b-17, sections 99
   to 106.
+- 2026-12-04, run 31: item 25b-17 (sections 99 to 106; the rest is
+  25b-18). R069, R070: no gap. R068: false for x in L_X (hypothesis
+  missing; annotated). R071: one missing subcase and the cases x or y in
+  L supplied (gap repaired; unit clause needs L != {x, y}; row bound
+  unchanged). Entries appended to AUDIT.md, CHANGELOG.md,
+  THEOREM_REGISTRY.md. Proof file: two inline notes (after the statements
+  of R068, R071) and "Auditor revision (run 31)" at the end. Script:
+  audits/scripts/audit_r034_claude_sec99_106.py (testT: units by a
+  membership test per class, generic in L; 34 s per group at p = 7,
+  2.5 min for two x positions at p = 11; testX, testS: formal kernels of
+  one group). Lessons: a "finite list of types" after discarding a
+  special vector must still contain the type of the special case; in a
+  shell line 'A && (B) & (C) & wait' the variables set in A are lost for
+  C: set them on their own line. Only one item this run. Setup: session
+  started on a detached HEAD, 'git checkout -B main origin/main';
+  add_repo not available and not needed. Next: item 25b-18, sections 107
+  to 116.

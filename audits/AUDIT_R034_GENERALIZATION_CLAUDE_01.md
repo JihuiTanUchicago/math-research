@@ -1673,3 +1673,103 @@ generalized to |L| = 2 (replace the loop over l by pairs; at p = 7 this is
 about 20 times more configurations). The manuscript
 papers/upper_bounds_Qp.tex must state R067 with l not in {x, y} or add the
 remark (item 29).
+
+## Audit pass 2026-12-04, run 31: sections 99 to 106 (R068, R069, R070, R071)
+
+Audited: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob 0dc6b907a1 (HEAD
+97cbffd), lines 3001 to 3199, read completely. Sections 99, 100, 104 are
+data and plans; 101, 102, 103, 105, 106 contain proofs. Every pair
+equation was rederived by hand from the generators before reading the
+proof. Not re-run: r447.py, r447x.py, r448.py (exhaustive data of 99,
+100, 102, in particular p = 13); the manuscript statements (item 29).
+
+### Findings
+
+R068 (section 101).
+- x not in L_X: OK. Equation, formula for alpha, both steps checked;
+  two omitted occurrences written out in the revision (MINOR).
+- ERROR if x in L_X (the setting says "an arbitrary set L"): for
+  L_X = {x, x-e} the hypothesis |L_X| >= 2 holds, T* = {x}, but gamma
+  constant on X minus {x} is a solution; for L_X = {x}, T* is empty and
+  delta_{x+e} is a solution. The proof fails at "the pair {u, l_j} occurs
+  only in gamma_u {u, l_j}" for l_j = x. Correct statement: L_X minus {x}
+  in place of L_X (P + P' argument). Inline note added; not used with
+  x in L_X later in the audited range.
+
+Section 102. OK. MINOR: "cancel among themselves" forgets the pairs
+through x cancelled by alpha (adds only t = x+e, L_X inside {x+e}).
+
+R069 (section 103). OK. Pairs {t,0}, {t,d}, {t-k,-k} rederived; the three
+singleton cases and the displacement argument checked.
+
+R070 (section 105). OK for x, y not in L (built into K_X, K_Y). (a) also
+holds for k = d, which the author's verification excluded.
+
+R071 (section 106).
+- eps = 1: OK (the non-D part of W has weight 2 because x, y not in L).
+- eps = 0, (2,0): OK. The exclusion of W is correct; shorter reason: the
+  point (x-e, y-c) of W can be cancelled only by t = x, which is not in T'.
+- eps = 0, (1,1): GAP (small, repaired). After discarding the chain C_X
+  for l = x-e, m != y-c, the proof passes to "no chains: nine types" with
+  l in {generic, x+e, x-2e}; the span without C_X for l = x-e is not one
+  of the nine and is not in r452.py. Three spans, done by hand in the
+  revision: only K_0.
+- Coverage GAP (repaired): x or y in L is allowed by the normal form and
+  by the registry row, and is not covered. L = {x, y}: second unit
+  [sigma x y] for both eps, outside the four families (unit clause false
+  there), at most one row. Exactly one of x, y in L: only K_0. Proofs in
+  the revision. The row bound of R071 is true for all 2-subsets L.
+- The hypothesis p >= 7 is not needed for the conclusion (p = 5 passes).
+
+### Tests
+
+audits/scripts/audit_r034_claude_sec99_106.py (new).
+
+    python3 audits/scripts/audit_r034_claude_sec99_106.py T 7 2      (3 x 34 s, run per group as "T 7 2 0" etc.)
+    python3 audits/scripts/audit_r034_claude_sec99_106.py T 7 3
+    python3 audits/scripts/audit_r034_claude_sec99_106.py T 5 2 ; T 5 3
+    python3 audits/scripts/audit_r034_claude_sec99_106.py T 11 3 0 2 ; T 11 2 1 2   (2.5 min each)
+    python3 audits/scripts/audit_r034_claude_sec99_106.py X 7 3 ; X 11 2 ; X 11 3
+    python3 audits/scripts/audit_r034_claude_sec99_106.py S 7 3 ; S 11 2 ; S 11 3
+
+T (all 2-subsets L of X u Y, both eps, all x, y, d; s in each group, X < Y):
+asserted for x, y not in L: units = K_0 plus the unit of the four families;
+rows <= 1 (non-harmonic), <= 2 (harmonic).
+
+    p 7 lambda 2: 3 x 53 508 configurations; two rows: 42 (S = y), 42 (S = z), 0 (S = w), all eps = 0
+    p 7 lambda 3: 3 x 53 508; never two rows
+    p 5 lambda 2, 3: 27 000 each; two rows 40 each (eps = 0)
+    p 11 lambda 3, S = y, x at 2 positions: 101 640; never two rows
+    p 11 lambda 2, S = z, x at 2 positions: 101 640; two rows 20
+    per group at p = 7, x, y not in L: 588 two-unit configurations for each eps
+      (= 2 (p-1) p^2 with X < Y, i.e. the count 4 (p-1) p^2 of section 100 per ordered permutation)
+    exactly one of x, y in L: always 1 unit (14 112 per group at p = 7)
+    L = {x, y}: always 2 units, never 2 rows (588 per group at p = 7)
+
+X (p 7 lambda 3; p 11 lambda 2, 3; all six permutations, all x, d, all L_X
+of size 1, 2, 3): with x not in L_X and the hypothesis, support in T* and
+alpha formula in all 10 080 (p = 7) / 114 840 (p = 11) cases; with
+x in L_X: support claim false in 252 + 252 (p = 7), 660 + 660 (p = 11)
+cases (L_X = {x} and {x, x-e}); output shows three counterexamples.
+
+S (eps = 1, all K_X, K_Y of size <= 2, 0 allowed = x resp. y in L): R070
+(a), (b) in all 17 424 (p = 7) / 188 160 (p = 11) cases with x, y not in
+L, k = d included; R069 singletons as stated; for |L| = 2 the singleton
+solutions are those used in R071. (With x or y in L and K defined without
+0, (a) and (b) also held in every case; computed, not proved.)
+
+### Verdict (sections 99 to 106)
+
+R068: second AI audit: no gap found for x not in L_X; statement false for
+x in L_X (hypothesis must be added; annotated). R069, R070, section 102:
+second AI audit: no gap found. R071: second AI audit: gap repaired (one
+missing subcase; cases x or y in L; unit clause needs L != {x, y}).
+
+### For the next pass
+
+Item 25b-18: sections 107 to 116 (R072 to R076). Same question in each:
+x, y in L, and "L in one group" when that group contains x. testT is
+generic in L (replace the 2-subsets by any family) and in sigma after
+changing makeP; the membership test for units avoids the 2^dim loop.
+Item 29: papers/upper_bounds_Qp.tex, thm:mixed2 (line 410) must exclude
+L = {x, y} in its unit clause, and its support lemma needs x not in L_X.
