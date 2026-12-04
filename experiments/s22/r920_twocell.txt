@@ -1,0 +1,16 @@
+progress {('nu', 4): 500, 'found restriction has zero A-column': 488, 'hard (this restriction)': 11, ('deletable exists', True): 11, ('deletable in supp kappa', True): 11, ('|supp kappa|', 3, '#deletable', 5): 5, ('|supp kappa|', 2, '#deletable', 5): 5, ('|supp kappa|', 4, '#deletable', 5): 1} 8
+orbits reached 2 time 228
+35 ('deletable exists', True)
+35 ('deletable in supp kappa', True)
+792 ('nu', 4)
+8 ('|supp kappa|', 2, '#deletable', 2)
+3 ('|supp kappa|', 2, '#deletable', 3)
+5 ('|supp kappa|', 2, '#deletable', 5)
+6 ('|supp kappa|', 3, '#deletable', 2)
+3 ('|supp kappa|', 3, '#deletable', 3)
+5 ('|supp kappa|', 3, '#deletable', 5)
+3 ('|supp kappa|', 4, '#deletable', 2)
+1 ('|supp kappa|', 4, '#deletable', 3)
+1 ('|supp kappa|', 4, '#deletable', 5)
+757 found restriction has zero A-column
+35 hard (this restriction)

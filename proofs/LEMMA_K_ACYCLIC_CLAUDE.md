@@ -51,3 +51,14 @@ restricted rerun is needed before drawing structural conclusions for the two-cel
 Next (920): instead of guessing the group from the forest, use consequence (a) of the setting: for Phi in U, the number
 of nonzero t_i(Phi) is at most the matching number of F(Z)[supp Phi]; compute, on the failures, the minimal supports of
 vectors in U and compare with the deletable groups (which groups are forced into every such support).
+
+## Round 920: two cells per group (self-critique of 919)
+experiments/s22/r920_twocell.py on the d = 5 census (orbits 0-2 reached in 228 s; acyclic, tight, connected, linear, no
+PIM), output r920_twocell.txt: 792 supports, all with nu_ind = 4; the F2 restriction to <4> found by the SAT model has a
+zero A-column in 757 (Lemma K directly), and is hard (no zero A-column) in 35. In all 35 hard cases some group is deletable,
+and one inside supp kappa. Distribution (|supp kappa|, number of deletable groups): (2,2) 8, (2,3) 3, (2,5) 5, (3,2) 6,
+(3,3) 3, (3,5) 5, (4,2) 3, (4,3) 1, (4,5) 1. So in the two-cell case the 'deletable group outside supp kappa only' failures
+of the general generator did not occur in this sample, and often every group is deletable.
+An earlier attempt also checked Q = d over F2 by an UNSAT call, which did not finish in 420 s; that check is redundant
+(Lemma F) and was removed.
+Next (921): the minimal-support analysis of U on these 35 cases plus the 6 general failures of round 919.

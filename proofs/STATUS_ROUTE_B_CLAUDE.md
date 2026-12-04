@@ -1495,3 +1495,7 @@ Self-critique: (1) The class 'acyclic' is not closed under the operations used i
 ## Round 919
 Topic check: item 18 round 2: self-critique (1) of 918 checked: the induction only deletes groups, which keeps acyclicity, tightness and degree two, so the class is closed for it. Leaf conjecture tested and false (F118); deletable group not determined by forest position; next step uses the rank bound on minimal supports in U. Literature source for 'forest pattern implies rank = term rank' not yet found (deferred).
 Self-critique: (1) The test cases are dominated by one-cell groups; the two-cell case may behave differently. (2) 6 of 1220 hard cases have no deletable group inside supp kappa, so any proof must allow groups outside supp kappa (as F112 already found). (3) Two rule guesses in one round; the next round must use the algebra (U, kappa), not guesses.
+
+## Round 920
+Topic check: item 18 round 3: two-cell-group acyclic hard cases from the d = 5 census: 35 found (first 3 orbits), all with a deletable group inside supp kappa; the planned minimal-support analysis moved to 921 (time spent on a hung UNSAT check). pequalnp recheck done.
+Self-critique: (1) Only 35 two-cell hard cases (3 of 16 orbits); a full census pass is needed for counts worth stating. (2) Still no proof idea beyond the rank bound; round 921 must produce a candidate lemma from U, not more statistics. (3) 'Hard' is defined relative to the one restriction the SAT solver found, not to all optimal restrictions.
