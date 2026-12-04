@@ -1160,3 +1160,16 @@ survey; the introduction must say so carefully. (2) literature: check Strassen 1
 and Lee-Svensson-Thiery (cited for k/(12+eps)) before submission; also Blaser et al. for slice-rank NP-hardness is cited
 from memory and needs the exact reference. (3) error-prone: the approximation factors (95/94 etc.) are taken from the
 round-813 note; their sources must be cited precisely in the references section.
+
+Round 861 (queue item 11, round 2 of 10). Topic check: the short subrank paper (submission readiness of R119, R210, R191);
+no literature change. Done: Section 4 (Q(<2,2,2>) = 2 over every field) written self-contained (restriction setup,
+GL_2 x GL_2 normalisation, block lemma, Cauchy-Binet factorisation, irreducibility of det on traceless matrices, E_11
+case), plus the polarised Segre remark; references section with 13 entries; intro citations fixed (slice-rank NP-hardness
+is Blaser-Ikenmeyer-Lysikov-Pandey-Schreyer arXiv:1911.02534); a too-strong novelty claim ('first explicit tensor with
+Q below border subrank') removed; compiled (4 pages).
+Self-critique: (1) weakness: Section 5 (order 3) is missing, and the paper's order-3 statement depends on Lemma F, whose
+proof sits in the other paper's appendix; the short paper must either include a proof outline with a pointer or state
+it as a cited result of the archive. (2) literature: bibliographic details of Chlebik-Chlebikova and Hazan-Safra-Schwartz
+are from memory (journal, pages); verify by search next round. (3) error-prone: the identification of M(x, y) with
+<2,2,2> 'up to a linear change of variables in one factor' should be shown explicitly (index permutation of the 0/1
+tensor), since subrank is invariant only under invertible changes on each factor.

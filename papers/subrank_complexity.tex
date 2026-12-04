@@ -9,11 +9,11 @@
 \date{\today}
 \begin{document}\maketitle
 \begin{abstract}
-The subrank $Q(T)$ of a tensor, introduced by Strassen, is the largest $q$ such that the unit tensor $\langle q\rangle$ is a restriction of $T$. Little is known about its computational complexity. We show: (1) for every field, $Q(T)$ is at most the largest number of support elements that are pairwise distinct in all but one coordinate, via Cayley's first hyperdeterminant; consequently $Q(T_H)=\nu(H)$ for hypergraph tensors with private indices, so computing the subrank of $\{0,1\}$ tensors of order $4$ is NP-hard over every field and NP-hard to approximate within $95/94-\varepsilon$, and of order $k+1$ within $\Omega(k/\ln k)$; (2) for tensors whose order is part of the input, deciding $Q(T)\ge r$ is W[1]-hard in $r$ with an $n^{\Omega(r)}$ lower bound under ETH; (3) the $2\times2$ matrix multiplication tensor has subrank $2$ over every field, an explicit tensor whose subrank is strictly smaller than its border subrank $3$; (4) for order $3$, NP-hardness of subrank follows from a deletion lemma (Lemma~K), since the complementary statement (Lemma~F: full subrank on tight supports of degree two forces a perfect induced matching) holds over every field.
+The subrank $Q(T)$ of a tensor, introduced by Strassen, is the largest $q$ such that the unit tensor $\langle q\rangle$ is a restriction of $T$. Little is known about its computational complexity. We show: (1) for every field, $Q(T)$ is at most the largest number of support elements that are pairwise distinct in all but one coordinate, via Cayley's first hyperdeterminant; consequently $Q(T_H)=\nu(H)$ for hypergraph tensors with private indices, so computing the subrank of $\{0,1\}$ tensors of order $4$ is NP-hard over every field and NP-hard to approximate within $95/94-\varepsilon$, and of order $k+1$ within $\Omega(k/\ln k)$; (2) for tensors whose order is part of the input, deciding $Q(T)\ge r$ is W[1]-hard in $r$ with an $n^{\Omega(r)}$ lower bound under ETH; (3) the $2\times2$ matrix multiplication tensor has subrank $2$ over every field, strictly below its border subrank $3$; (4) for order $3$, NP-hardness of subrank follows from a deletion lemma (Lemma~K), since the complementary statement (Lemma~F: full subrank on tight supports of degree two forces a perfect induced matching) holds over every field.
 \end{abstract}
 
 \section{Introduction}
-For $T\in F^{n_1}\otimes\cdots\otimes F^{n_d}$, a restriction of $T$ is $(A_1\otimes\cdots\otimes A_d)T$ for linear maps $A_f$, and the subrank $Q(T)$ is the largest $q$ such that $\langle q\rangle=\sum_{i=1}^q e_i^{\otimes d}$ is a restriction of $T$ (Strassen 1987). Subrank measures how much of a tensor can be diagonalised; it bounds independence numbers of hypergraphs from below and is bounded above by slice rank, geometric rank and analytic rank, which drive the cap-set and sunflower bounds and barriers for the laser method. While tensor rank has been known to be NP-hard since H\aa stad, and slice rank since Bl\"aser--Ikenmeyer--Jindal--Lysikov, the complexity of subrank has been described as largely unknown (Arunachalam--Vrana--Zuiddam). This note records hardness results for subrank and one exact value.
+For $T\in F^{n_1}\otimes\cdots\otimes F^{n_d}$, a restriction of $T$ is $(A_1\otimes\cdots\otimes A_d)T$ for linear maps $A_f$, and the subrank $Q(T)$ is the largest $q$ such that $\langle q\rangle=\sum_{i=1}^q e_i^{\otimes d}$ is a restriction of $T$ (Strassen~\cite{Strassen87}). Subrank measures how much of a tensor can be diagonalised; it bounds independence numbers of hypergraphs from below and is bounded above by slice rank, geometric rank and analytic rank, which drive the cap-set and sunflower bounds and barriers for the laser method. While tensor rank has been known to be NP-hard since H\aa stad~\cite{Hastad}, and slice rank of order-three tensors since Bl\"aser, Ikenmeyer, Lysikov, Pandey and Schreyer~\cite{BILPS}, the complexity of subrank has been described as largely unknown (Arunachalam, Vrana and Zuiddam~\cite{AVZ}). This note records hardness results for subrank and one exact value.
 
 Throughout, $F$ is an arbitrary field unless stated otherwise. For a tensor $T$ of order $k+1$ we call the last factor \emph{free}; the support $\mathrm{supp}\,T$ is the set of index tuples with nonzero entries.
 
@@ -38,7 +38,7 @@ Support elements pairwise distinct in the first $k$ coordinates are pairwise dis
 Over every field, deciding $Q(T)\ge q$ for $\{0,1\}$ tensors of order $4$ is NP-hard (NP-complete over finite fields). Approximating the subrank of $\{0,1\}$ tensors is NP-hard within $95/94-\varepsilon$ at order $4$, $48/47-\varepsilon$ at order $5$, $30/29-\varepsilon$ at order $6$, $23/22-\varepsilon$ at order $7$, and within $\Omega(k/\ln k)$ at order $k+1$.
 \end{corollary}
 \begin{proof}
-$H\mapsto T_H$ is a polynomial-time, value-preserving map from $k$-dimensional matching (Karp; Chlebík--Chlebíková; Hazan--Safra--Schwartz). Over finite fields a restriction is a polynomial-size certificate.
+$H\mapsto T_H$ is a polynomial-time, value-preserving map from $k$-dimensional matching (Karp~\cite{Karp}; Chleb\'ik and Chleb\'ikov\'a~\cite{CC}; Hazan, Safra and Schwartz~\cite{HSS}). Over finite fields a restriction is a polynomial-size certificate.
 \end{proof}
 \begin{remark}
 The free factor is essential: with all coordinates constrained the analogous bound fails, e.g.\ the multiplication tensor of the group algebra of $\mathbb Z/2$ in characteristic $\ne2$ has subrank $2$ although no two support elements are distinct in all three coordinates. At order $3$ the bound of Theorem~\ref{thm:det} is a bipartite matching number, computable in polynomial time, so it cannot give hardness there.
@@ -49,9 +49,50 @@ The free factor is essential: with all coordinates constrained the analogous bou
 Over every field, deciding $Q(T)\ge r$ for $\{0,1\}$ tensors given by their list of nonzero entries, with the order part of the input, is W[1]-hard with parameter $r$, and under ETH it has no $f(r)N^{o(r)}$ algorithm ($N$ the input size).
 \end{proposition}
 \begin{proof}
-Reduce from Independent Set. For a graph $G$ with vertices $1,\dots,n$ and edges $e_1,\dots,e_m$ let $T_G=\sum_v e_{a_1(v)}\otimes\cdots\otimes e_{a_m(v)}\otimes e_v$, where $a_l(v)=0$ if $v\in e_l$ and $a_l(v)=v$ otherwise. Two support elements agree in leg $l$ iff they are the endpoints of $e_l$, so $m(T_G)=\alpha(G)$ and Theorem~\ref{thm:det} gives $Q(T_G)\le\alpha(G)$; keeping the coordinates of an independent set gives $\langle\alpha(G)\rangle$ as in Theorem~\ref{thm:TH}. The map preserves the parameter.
+Reduce from Independent Set, which is W[1]-hard and has no $f(k)n^{o(k)}$ algorithm under ETH~\cite{CFKLMPPS}. For a graph $G$ with vertices $1,\dots,n$ and edges $e_1,\dots,e_m$ let $T_G=\sum_v e_{a_1(v)}\otimes\cdots\otimes e_{a_m(v)}\otimes e_v$, where $a_l(v)=0$ if $v\in e_l$ and $a_l(v)=v$ otherwise. Two support elements agree in leg $l$ iff they are the endpoints of $e_l$, so $m(T_G)=\alpha(G)$ and Theorem~\ref{thm:det} gives $Q(T_G)\le\alpha(G)$; keeping the coordinates of an independent set gives $\langle\alpha(G)\rangle$ as in Theorem~\ref{thm:TH}. The map preserves the parameter.
 \end{proof}
 For fixed order the question is open. For fixed $q$ and $r$, $Q(T)\ge r$ over $\mathbb F_q$ is decidable in time $n^{O(qr^3)}$ at order $3$ (the indicator of $(A,B,C)T=\langle r\rangle$ is a polynomial of degree $3(q-1)r^3$ in the map entries, and nonvanishing as a function on $\mathbb F_q^N$ is decided by reduction modulo $x^q-x$), so hardness at fixed order requires growing thresholds. Families in which the subrank is known exactly (hypergraph tensors with private indices, tight supports of value degree two) yield fixed-parameter tractable parameters at fixed order, and the natural encoding of bipartite induced matching, $\sum_{uv\in E}e_u\otimes e_v\otimes e_u$, has subrank equal to the rank of the biadjacency matrix.
 
-% Sections 4 (matrix multiplication) and 5 (order three) are added in the next rounds.
+
+\section{The $2\times2$ matrix multiplication tensor}
+Write the bilinear map of $\langle2,2,2\rangle$, up to a linear change of variables in one factor, as $M(x,y)=x_0y_0^{\top}+x_1y_1^{\top}\in M_2(F)$ for $x=(x_0,x_1)$, $y=(y_0,y_1)$ with $x_G,y_G\in F^2$ (this is $X^{\top}Y$ for the $2\times2$ matrices $X,Y$ with rows $x_G^{\top}$, $y_G^{\top}$). Its border subrank is $3$ (Strassen~\cite{Strassen87}; the matching upper bound is due to Kopparty, Moshkovitz and Zuiddam~\cite{KMZ}, who note that the subrank of matrix multiplication tensors is open).
+\begin{theorem}\label{thm:mm}
+$Q(\langle2,2,2\rangle)=2$ over every field.
+\end{theorem}
+\begin{proof}
+$Q\ge2$ is clear. Suppose $Q\ge3$: there are $x_i,z_j\in F^2\oplus F^2$ ($i,j=1,2,3$) and a linear map $\beta:M_2(F)\to F^3$ with $\beta(M(x_i,z_j))=\delta_{ij}e_i$. Then $\beta$ is onto and $\ker\beta$ is spanned by one matrix $k\ne0$. For $\Phi\in M_2(F)$ put $\langle\Phi,N\rangle=\sum\Phi_{rs}N_{rs}$ and let $R(\Phi)$ be the $3\times3$ matrix with entries $\langle\Phi,M(x_i,z_j)\rangle$. With $A,B,C,D$ the $3\times2$ matrices whose rows are $x_{i,0}^{\top},x_{i,1}^{\top},z_{j,0}^{\top},z_{j,1}^{\top}$,
+\[R(\Phi)=A\Phi C^{\top}+B\Phi D^{\top}=X^{\top}\begin{pmatrix}\Phi&0\\0&\Phi\end{pmatrix}Z,\]
+where $X,Z$ are the $4\times3$ matrices with columns $x_i$, $z_j$. The rows of $\beta$ form a basis of $k^{\perp}=\{\Phi:\langle\Phi,k\rangle=0\}$, and on $k^\perp$ we have $R(\Phi)=\mathrm{diag}(t_1,t_2,t_3)$ for linearly independent linear forms $t_i$ on $k^\perp$.
+
+\emph{Normalisation.} For $g,h\in GL_2(F)$, replacing $x_{i,G}$ by $gx_{i,G}$, $z_{j,G}$ by $hz_{j,G}$ and $\beta$ by $N\mapsto\beta(g^{-1}Nh^{-\top})$ gives again a restriction, since $M(g.x,h.z)=gM(x,z)h^{\top}$; its kernel is spanned by $gkh^{\top}$. So we may assume $k=I$ or $k=E_{11}$.
+
+\emph{Block lemma.} Every $3\times3$ minor of $\mathrm{diag}(\Phi,\Phi)$ is $0$ or $\pm\det(\Phi)\Phi_{rs}$. Indeed, splitting the chosen rows and columns between the two blocks, the submatrix is $\mathrm{diag}(P,Q)$ up to order, with $P,Q$ submatrices of $\Phi$; if $P$ or $Q$ is not square the minor vanishes (rows supported on fewer columns), and otherwise the sizes are $2$ and $1$, so the minor is $\pm\det\Phi\cdot\Phi_{rs}$. By the Cauchy--Binet formula, $\det R(\Phi)=\det(\Phi)L(\Phi)$ for a linear form $L$, hence on $k^\perp$
+\[t_1t_2t_3=\det(\Phi)|_{k^\perp}\cdot L|_{k^\perp}\ne0.\]
+
+\emph{$k=I$ is impossible.} Then $k^\perp$ consists of the traceless matrices $\begin{pmatrix}a&b\\c&-a\end{pmatrix}$, on which $\det=-(a^2+bc)$. This quadric is irreducible over every field: from $(\alpha a+\beta b+\gamma c)(\alpha'a+\beta'b+\gamma'c)=a^2+bc$ we get $\alpha\alpha'=1$, $\beta\beta'=\gamma\gamma'=0$ and $\beta\gamma'+\beta'\gamma=1$; if $\beta\ne0$ then $\beta'=0$ and the coefficient $\alpha'\beta$ of $ab$ forces $\alpha'=0$; if $\beta=0$ then $\beta'\gamma=1$, so $\gamma'=0$ and the coefficient $\alpha'\gamma$ of $ac$ forces $\alpha'=0$. An irreducible quadric does not divide a product of linear forms (unique factorisation).
+
+\emph{$k=E_{11}$.} Now $k^\perp=\{\Phi_{11}=0\}$ and $\det=-\Phi_{12}\Phi_{21}$, so by unique factorisation, after renumbering, $t_1=\lambda\Phi_{12}$, $t_2=\mu\Phi_{21}$, $t_3=p\Phi_{12}+q\Phi_{21}+\nu\Phi_{22}$ with $\lambda\mu\nu\ne0$. With $\alpha_s,\beta_s,\gamma_s,\delta_s$ the $s$-th columns of $A,B,C,D$:
+\[R(E_{12})=\alpha_1\gamma_2^{\top}+\beta_1\delta_2^{\top}=\mathrm{diag}(\lambda,0,p),\quad R(E_{21})=\alpha_2\gamma_1^{\top}+\beta_2\delta_1^{\top}=\mathrm{diag}(0,\mu,q),\quad R(E_{22})=\alpha_2\gamma_2^{\top}+\beta_2\delta_2^{\top}=\mathrm{diag}(0,0,\nu).\]
+The last matrix has rank one, so $\alpha_2,\beta_2$ are dependent or $\gamma_2,\delta_2$ are dependent. In the first case both are multiples of $e_3$ (the column space is $\langle e_3\rangle$), so rows $1,2$ of $R(E_{21})$ vanish, contradicting $\mu\ne0$. In the second case $\gamma_2,\delta_2$ are multiples of $e_3$, so columns $1,2$ of $R(E_{12})$ vanish, contradicting $\lambda\ne0$.
+\end{proof}
+The same argument with $\begin{pmatrix}0&\Phi\\\Phi^{\top}&0\end{pmatrix}$ in place of $\mathrm{diag}(\Phi,\Phi)$ shows that the polarised Segre tensor $((a,b),(d,c))\mapsto ac^{\top}+db^{\top}$ on $F^2\oplus F^2$ has subrank $2$ over every field. Thus the subrank of $\langle2,2,2\rangle$ is strictly smaller than its border subrank. We found no earlier statement of $Q(\langle2,2,2\rangle)$ in the work on subrank gaps and generic subrank~\cite{CGZgap,GZ,DMZ}.
+
+% Section 5 (order three) is added in the next round.
+
+\begin{thebibliography}{99}\small
+\bibitem{AVZ} S.~Arunachalam, P.~Vrana, J.~Zuiddam, The asymptotic induced matching number of hypergraphs: balanced binary strings, Electron.\ J.\ Combin.\ 27(3) (2020); arXiv:1905.03148.
+\bibitem{BILPS} M.~Bl\"aser, C.~Ikenmeyer, V.~Lysikov, A.~Pandey, F.-O.~Schreyer, Variety membership testing, algebraic natural proofs, and geometric complexity theory, arXiv:1911.02534.
+\bibitem{ChenYe} Q.~Chen, K.~Ye, Bounds for geometric rank in terms of subrank, arXiv:2506.16132 (2025).
+\bibitem{CC} M.~Chleb\'ik, J.~Chleb\'ikov\'a, Complexity of approximating bounded variants of optimization problems, Theoret.\ Comput.\ Sci.\ 354 (2006) 320--338.
+\bibitem{CGZgap} M.~Christandl, F.~Gesmundo, J.~Zuiddam, A gap in the subrank of tensors, arXiv:2212.01668.
+\bibitem{CFKLMPPS} M.~Cygan, F.~V.~Fomin, \L.~Kowalik, D.~Lokshtanov, D.~Marx, M.~Pilipczuk, M.~Pilipczuk, S.~Saurabh, Parameterized Algorithms, Springer, 2015.
+\bibitem{DMZ} H.~Derksen, V.~Makam, J.~Zuiddam, Subrank and optimal reduction of scalar multiplications to generic tensors, J.\ London Math.\ Soc.\ (2024); arXiv:2205.15168.
+\bibitem{GZ} F.~Gesmundo, J.~Zuiddam, The next gap in the subrank of 3-tensors, arXiv:2307.06115.
+\bibitem{Hastad} J.~H\aa stad, Tensor rank is NP-complete, J.\ Algorithms 11 (1990) 644--654.
+\bibitem{HSS} E.~Hazan, S.~Safra, O.~Schwartz, On the complexity of approximating $k$-set packing, Comput.\ Complexity 15 (2006) 20--39.
+\bibitem{Karp} R.~M.~Karp, Reducibility among combinatorial problems, in: Complexity of Computer Computations, Plenum, 1972, 85--103.
+\bibitem{KMZ} S.~Kopparty, G.~Moshkovitz, J.~Zuiddam, Geometric rank of tensors and subrank of matrix multiplication, Discrete Analysis 2023:1; arXiv:2002.09472.
+\bibitem{Strassen87} V.~Strassen, Relative bilinear complexity and matrix multiplication, J.\ Reine Angew.\ Math.\ 375/376 (1987) 406--443.
+\end{thebibliography}
+
 \end{document}
