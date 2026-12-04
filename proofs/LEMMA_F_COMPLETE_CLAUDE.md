@@ -449,3 +449,10 @@ pick u_1 (w is unpicked), beta stays uncovered by o, and alpha lies only in w an
 x_r is safe. The support claims for w-bar in (c) are unchanged. (d) Without (K), if p picks w at most one value of x_r
 is covered (directly or through o), so x_r is safe; if p picks w-bar, w covers nothing.
 Tests: experiments/s22/r877_rule.py (force option), structural killer, 0 failures (round 879 numbers in R214).
+
+Round 881 addition (case u_1 not admissible). In (K), o is automatically free. Say o is of type b, so its edge joins
+c-values and c_{u_1} = c_w is nonzero (w is a non-vanishing rank-2 cell). If u_1 were vanishing, b_{u_1} = 0, and by
+the propagation lemma (dual form) the other cell would have c_{u_2} on e_j, j = i_o. But c_{u_2} = c_{x_r} lies in
+Pi_r = span(e_{i_r}, e_{i_p}) and j = j_p is neither i_r nor i_p, so c_{x_r} = 0, contradicting that rank-2 cells are
+non-vanishing. If u_1 were bad, c_{u_2} would be supported in {j, r'} and contain j: the same contradiction. Hence o is
+free, u_1 is admissible, and the (<=) argument applies; the case "o forced onto u_2" does not occur.
