@@ -147,3 +147,25 @@ Fix-check: independent referee launched round 908, report to proofs/REVIEW_APPB_
 
 ## Response to proofs/REVIEW_APPB_FIXCHECK_AGENT.md (round 908)
 All R-1..R-7 fixes confirmed present and correct, no new gap. Exposition items applied: E1 (vanishing cross contact reworded as harmless contact, consistent with the definition in B-share(a)); E2 (B-jcell no-j-cell case cites (R1) instead of B-cons(a), covers p' = p, statement extended); E3 (remaining r' bad-partner indices renamed l'); E4 (order item (i) lists (D), (O), (S); item (ii) lists B-onepath-B-cross, with B-G4 using only (P2)). E5 (optional) left for item 17's final notation pass.
+
+## Response to proofs/REVIEW_SUBRANK_FINAL_AGENT.md (round 917)
+Verdict: minor fixes, then ready for arXiv. No error in Theorems det, TH, mm, mmn, r136, Cor hard, Prop W1, Thm condK; novelty check found no prior work on any of the main results.
+
+| # | Class | Action |
+|---|---|---|
+| 1 | G (one phrase) | Threshold remark now starts "For n >= 3". |
+| 2 | E (arXiv blocker) | Author line: owner's decision (left as is; flagged in the report to the owner). |
+| 3 | E | Abstract: "every coordinate except one fixed (free) coordinate". |
+| 4 | E | Abstract: N^{Omega(r)} with N the input size. |
+| 5 | E | Section 3 retitled "Matrix multiplication tensors". |
+| 6 | E | k^perp -> K^perp (display), diag(P,Q) -> diag(P,P'), coefficients p, q -> sigma, tau in Theorem mm. |
+| 7 | E | Citations added: Tao (slice rank, cap set), Ellenberg-Gijswijt, Naslund-Sawin, Alman-Vassilevska Williams, Hillar-Lim, Cameron. |
+| 8 | E | Cor hard: input as arrays; NP-complete over every fixed finite field; NP membership over infinite fields not claimed. |
+| 9 | E | Border-subrank remark softened to what is shown. |
+| 10 | E | Vague 'families' clause shortened. |
+| 11 | E | Misplaced sentence after the polarised Segre paragraph removed. |
+| 12 | E | "(we conjecture that it does)". |
+| 13 | E | Quotes fixed. |
+| 14 | E (optional) | Not done (order paragraph kept; checked non-circular by the referee). |
+| 15 | E | Repository URL: owner's decision (with item 2). |
+Recompiled: 23 pages, 0 LaTeX errors, 0 undefined references or citations.

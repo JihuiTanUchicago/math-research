@@ -1,0 +1,5 @@
+STATS
+2590 ('hard', 'acyclic', True, 'two-cell groups', False)
+51 ('hard', 'acyclic', False, 'two-cell groups', False)
+4 ('hard', 'acyclic', True, 'two-cell groups', True)
+3 ('hard', 'acyclic', False, 'two-cell groups', True)

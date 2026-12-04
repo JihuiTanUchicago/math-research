@@ -165,7 +165,7 @@ by the literature, and the proof step most likely to be wrong. The next round st
    pattern-level regression checker verifying each lemma's statement on patterns up to d = 5 (sampled); (iii) close
    G898 and the many-rank-2 paragraph; (iv) independent review, then replace Appendix B in both papers. Fallback if
    not closed: state Lemma F in the paper as a theorem for d <= 6 (computer-verified, R160, R173) plus a conjecture.
-17. ACTIVE from round 909, after item 16 (planned round 907; budget 10 rounds). Topic checks:
+17. CLOSED round 917 (final referee: minor fixes, applied; ready for arXiv except author line and repository URL, owner's decision). Was: ACTIVE from round 909, after item 16 (planned round 907; budget 10 rounds). Topic checks:
    (i) Lemma K (deletion lemma; with Lemma F it gives NP-hardness of order-3 subrank, the archive's headline open
    problem): impact very high, probability of success in 10 rounds low (estimate 5-10%; three routes failed, F111-F113;
    no new idea yet). (ii) Submission packaging of papers/subrank_complexity.pdf (arXiv-ready: author block decided by
@@ -181,3 +181,9 @@ Report to the owner only when the status of a queue item changes; otherwise only
 ## Note on running computations
 The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this protocol and are left to finish
 (coordinator experiments/s22/r810_coord.py); no new per-d computation is started.
+
+18. ACTIVE from round 918 (budget 10 rounds, 918-927): Lemma K (C698) in the acyclic case (idea K-I2, proofs/LEMMA_K_IDEAS_CLAUDE.md).
+   Topic check: Lemma K plus Lemma F gives NP-hardness of order-3 subrank (open, AVZ); the acyclic case (the (b, c)
+   bipartite graph of the support is a forest, so every minor of the pencil S(Phi) is a monomial) covers 37462 of 43095
+   supports without PIM at d = 5 and 2594 of 2648 hard codimension-one Lemma K cases (r917_hardacyc.txt); no literature
+   result found. Success: a written proof of Lemma K (hence C642) for acyclic supports, reviewed, then in the paper.

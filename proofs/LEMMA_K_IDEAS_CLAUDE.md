@@ -76,3 +76,9 @@ bidiagonal pencils); (2) for acyclic supports, attempt: with all minors monomial
 t_1 ... t_r = sum_{I,J} det B[:,I] det C[:,J] m_{IJ}(Phi) on U forces each monomial m_{IJ} that survives to be a product
 of r coordinates of U; aim to show U is spanned by coordinate vectors after changing (B, C) (Lemma K), first on d = 4
 acyclic tight supports with Q < d by computer over F2/F3.
+
+## Round 917: the hard Lemma K cases are acyclic too
+experiments/s22/r917_hardacyc.py (generator of r761_pivot2.py: random tight value-degree-2 supports, d = r + 1, an F2
+optimal restriction with no zero A-column and independent group matrices; seed 9170, 240 s), output r917_hardacyc.txt:
+2648 hard cases, 2594 with an acyclic (b, c) graph (4 of them with two cells per group), 54 cyclic. So the acyclic case
+contains almost all hard codimension-one cases; it becomes queue item 18.

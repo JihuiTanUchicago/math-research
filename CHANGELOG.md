@@ -2297,3 +2297,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Audit run 29 (second AI audit, 2026-12-04): R034_GENERALIZATION_CLAUDE_01.md sections 74 to 80; R065 no gap found; R066 gap repaired (missing case \(sx\) or \(sy\) in \(P\); statement unchanged); see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
 - Round 915: final referee pass on the subrank paper launched; arXiv build check (date, display split, LaTeX error from round 908 fixed, 0 errors); pequalnp recheck 60b8588, no overlap.
 - Round 916: K-I2 acyclic-case census (d = 5: 37462 of 43095 supports without PIM have an acyclic (b,c) graph), experiments/s22/r916_acyclic.py; final referee pending.
+- Round 917: final referee of the subrank paper processed (minor fixes applied; 23 pages, 0 errors); item 17 closed; hard Lemma K cases mostly acyclic (r917_hardacyc.txt); item 18 (Lemma K, acyclic case) opened.
