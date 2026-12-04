@@ -426,3 +426,26 @@ i.e. a perfect induced matching. Tightness is used only in 5.5 and 5.6. QED (PEN
 R160, R173 (exhaustive d <= 6); RC5 on all reduced solutions sampled at d = 5, 6, 7 (rounds 757-758); A1' joint tests
 (r841_rp.py: 69 of 69 at d = 5, 53 of 53 at d = 6); G4 census (r843_g4.py: 1505 models at d = 5, 2418 at d = 6, RC5
 meets the feasible set in all).
+
+## Round 879-880 additions: structural killers
+
+Setting: p rank 2 with typed owner o (say type b, so the edge of o in H_b joins its two c-values), r a child of p off
+the owner cycles taking its non-j-cell, x_r the j-cell of r with values alpha, beta (besides its group), w the i-cell of p.
+
+Claim. In every matching produced by the construction, w covers both values of x_r (w is a killer) iff
+(K) w shares a value, say alpha, with x_r, and o has one cell u_1 at a value of w and its other cell u_2 at beta.
+
+Proof. (=>) By Lemma B-killer(a) a value of x_r is covered only directly by w or through o, when o joins a value of
+p's picked cell to the other value of x_r. If p picks w and both values are covered, at most one is covered directly
+(w and x_r share at most one value, linearity), so one value alpha is shared with w and the other, beta, is covered by
+a cell of o whose other cell sits at a value of w: this is (K). (<=) Assume (K) and that p picks w. The cell u_1 shares
+a value with w, so o cannot pick u_1 (picked cells have distinct values); o picks u_2 (if u_2 were inadmissible, o would
+be forced onto u_1 and p could not pick w at all). Then alpha is covered by w and beta by u_2, and the group value of
+x_r by the non-j-cell of r, so x_r would be surrounded. Hence the killer condition depends only on the pattern.
+
+Recheck of Lemma B-killer: (a) unchanged. (b) "at most one killer": by (K) a killer shares a value with x_r and is the
+i-cell (a vector of x_r lies on e_{i_p}, so a shared vector is exactly on e_{i_p}; S3). (c) With p taking w-bar, o may
+pick u_1 (w is unpicked), beta stays uncovered by o, and alpha lies only in w and x_r (degree two), so it is uncovered:
+x_r is safe. The support claims for w-bar in (c) are unchanged. (d) Without (K), if p picks w at most one value of x_r
+is covered (directly or through o), so x_r is safe; if p picks w-bar, w covers nothing.
+Tests: experiments/s22/r877_rule.py (force option), structural killer, 0 failures (round 879 numbers in R214).
