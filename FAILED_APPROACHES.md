@@ -510,3 +510,16 @@ must use the 0/1 tight structure. Combinatorial side (experiments/s22/r819_split
 nu_ind of the three leg parts, min B = nu_ind = 6 on the one-clause gadget, but the best found on the two-clause
 instance is 14 > nu_ind = 12 and on an unsatisfiable 8-clause instance 55 > 47 (search not exhaustive; annealing timed
 out). So even granting subadditivity on the class, a leg-split bound with Q(part) = nu_ind(part) is not evidently tight.
+
+## F105 (round 822): queue item 3 closed after its 10-round budget (rounds 813-822)
+
+Goal: a general lemma giving C642, or at least (H_F), on the R136 family. Proved: slice-deletion inequality; R198
+(rigidity), R199 (cover-tight splitting), R200 (one-clause gadget over every field), R201 (conditional theorem from
+(H_F)). Failed: essential/slice-level deletions (F102, F103a), geometric rank (F103b), leg-split subadditivity (F104).
+Open: (H_F) and the wasted-parts conjecture W_k (OPEN_PROBLEMS). Last test (experiments/s22/r822_cond.py): over the
+structured decompositions (cycle parities x clause legs) the combinatorial condition C_k ('every removal of k parts
+leaves a leg part without a perfect induced matching') holds for the one-clause gadget with k = 0 (14 of 24
+decompositions; consistent with R200) but no k = 1 (correct: Q = q - 1 there), and for the satisfiable two-clause
+instance with k = 1 (6 of 72) but not k = 2 (correct: Q = 12 = q - 2). So W_1 plus Lemma F plus R199 would give Q = 12
+for the two-clause instance over every field. Not a failure of the route; the budget ended. Decision: item 3 stands as
+'conditional theorem R201, base case R200, waits for audit'; W_k becomes a new subgoal (queue item 5).

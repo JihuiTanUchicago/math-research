@@ -315,3 +315,5 @@ Round 816: for R198/R199: Karam, 'Small sunflowers and the structure of slice ra
 Round 818: pequalnp-proofs at 'L-lib-13470 (#168260)' (2026-12-04): L_meta 57783, V_meta 31887, L_lib 7816, R_meta 3949, L_pcx 539, L_gct 121, L_clb 113; no subrank / slice rank / partition rank / hyperdeterminant paths. No overlap.
 
 Round 820: search for subrank of the unit tensor minus a rank-one tensor / rank-one perturbations raising subrank: found only tensor-rank results (Stegeman-Comon arXiv 0906.0483, Horobet-Turatti arXiv 2303.14985 on subtracting rank-one approximations); nothing on subrank. pequalnp-proofs at 'L-lib-14218 (#168539)' (2026-12-04): L_meta 57786, V_meta 31902, L_lib 8043, R_meta 3949, L_pcx 539, L_gct 121, L_clb 113; no subrank / slice rank / hyperdeterminant paths. No overlap.
+
+Round 822: pequalnp-proofs at 'Prove L-lib-15768 (#172066)' (2026-12-04): L_meta 57788, V_meta 31920, L_lib 8327, R_meta 3949, L_pcx 539, L_gct 121, L_clb 113; no subrank / slice rank / hyperdeterminant paths. No overlap.

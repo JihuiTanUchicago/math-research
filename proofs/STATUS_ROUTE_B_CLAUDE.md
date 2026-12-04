@@ -692,3 +692,13 @@ tested; it may fail, which would also kill this route. Next round (822, last of 
 condition on the two-clause instance (m = 2) by enumeration with the 2-SAT perfect-induced-matching test; then close
 item 3 per the protocol (conditional theorem R201 plus W_k as the recorded next lemma) and move to item 4 and a new
 topic check.
+
+Round 822 (queue item 3, round 10 of 10; closing). Topic check: test the combinatorial side of W_k + R199 and close
+the item. Done: r822_cond.py: C_0 for the one-clause gadget (14/24 decompositions), C_1 for the two-clause instance
+(6/72), C_2 fails there and C_1 fails for one clause (both correct sanity checks, since Q = q - 1 resp. q - 2 is
+attained). Item 3 closed (F105), README rows 21-23, paper sentence on the removal lemma, protocol queue item 5 (W_k,
+rounds 823-832). pequalnp no overlap.
+Self-critique: (1) weakness: everything after R200 depends on W_k and Lemma F (R172), both unaudited or unproved.
+(2) literature: removal lemmas for slice decompositions may exist (Karam 2024); read before proving. (3) error-prone:
+C_k uses nu_ind(part) = number of slices as the perfect-induced-matching test, which is exact only when each part's
+cells lie in distinct slices of that leg (true for these decompositions); state this when writing it up.

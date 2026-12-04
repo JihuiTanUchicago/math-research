@@ -37,7 +37,18 @@ by the literature, and the proof step most likely to be wrong. The next round st
    Q(T_H) = nu(H) appears earlier.
 3. Order-3 subrank: stop per-d computation; extract a structural lemma for general d from the d = 4 and d = 5
    classifications (R192, R197). Budget 10 rounds, counted from round 813.
+   Status (round 822): closed after 10 rounds: conditional theorem R201 written, base case R200 proved, R198/R199
+   proved; waits for audit. Route record F105.
 4. Write items 1 to 3 into papers/partition_rank_hardness.tex.
+   Status (round 822): R119 (expanded), R191, R198-R201 are in the paper; recompiled.
+5. Wasted-parts lemma W_k (OPEN_PROBLEMS): if T = T_1 + ... + T_q (parts in slices) and Q(T) = q - k, some k parts can
+   be removed without lowering Q. Topic check: with R199 and Lemma F it turns (H_F) into combinatorial conditions (the
+   two-clause instance already satisfies the k = 1 condition, F105), so a proof would give order-3 subrank hardness
+   modulo audits and a computable certificate per instance family; it is also a natural structural statement about
+   slice decompositions of the unit tensor that a referee would find meaningful. Literature: check Karam 2024 and
+   slice-rank decomposition structure first. Budget 10 rounds, rounds 823-832. Also: compute, for the unsatisfiable
+   8-clause instance, the minimum number of parts whose removal makes every leg part have a perfect induced matching
+   (C_k holds iff this exceeds k), as a test of the combinatorial side.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.
