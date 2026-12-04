@@ -630,3 +630,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R213 <- SAT computation (experiments/s22/r873_im_nnn.py); compared with KMZ upper bound.
 - R214 <- Appendix B lemmas (onepath, nocross, cross, killer, G4, jcell, cycles, G1), R172.
 - R215 <- R211 setup, Dieudonne equality case, Cauchy-Binet, SL_{n-1} invariance.
+- R216 <- rules (O), (D), (S), propagation lemma; used by B-nocross, B-cross, B-killsib.
