@@ -19,6 +19,7 @@ parser.add_argument("--quotient-row",help="attach a first-row quotient seed on r
 parser.add_argument("--first-cubic",action="store_true")
 parser.add_argument("--tripartite",action="store_true",help="activate all XYZW equations on this continuation")
 parser.add_argument("--exact-seed",help="file of exact quartet parity equations for a resumed job")
+parser.add_argument("--block-lines",action="store_true")
 args = parser.parse_args()
 if (args.tripartite or args.quotient_row or args.first_cubic) and not args.checkpoint:
     parser.error("projection options require an adaptive checkpoint")
@@ -82,7 +83,10 @@ if owners:
     command += ["--owners", *map(str,owners)]
 while log.exists():
     log = log.with_name(log.stem+"-retry.log")
-if restart:
+if args.block_lines or (args.checkpoint and prior.get("block_lines")):
+    restart["block_lines"]=True
+    command.append("--block-lines")
+if args.checkpoint:
     command += ["--refinement-seed",restart["seed_in"],"--refinement-batch",str(restart["refinement_batch"]),
                 "--learn-image",restart["learn_image"],"--cubic-seed",restart["cubic_seed"]]
     if restart.get("first_cubic"): command.append("--first-cubic")

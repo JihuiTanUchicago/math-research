@@ -4368,6 +4368,36 @@
       "result": "unknown",
       "seconds": 50,
       "log": "leaf-11-00-50.log"
+    },
+    {
+      "rho": 11,
+      "prefix": "00",
+      "seed_in": "staged47063107401/6/seed.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-staged",
+      "refinement_batch": 4,
+      "adaptive_replay": true,
+      "artifacts": [
+        "staged47063107401/6.zip"
+      ],
+      "exact_seeds": [
+        "triple-seed.json"
+      ],
+      "replay_logs": [
+        "row-batch/job06.log",
+        "staged47063107401/6/solve.log",
+        "leaf-11-00-50.log"
+      ],
+      "replay_modes": [
+        "joint-scalar",
+        "joint-staged",
+        "joint-staged"
+      ],
+      "checkpoint_models": 2,
+      "block_lines": true,
+      "result": "unknown",
+      "seconds": 120,
+      "log": "leaf-11-00-120.log"
     }
   ],
   "unsat_to_certify": [],

@@ -2160,3 +2160,5 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 811: fast exact F_2 checker r811_ffd.py (validated against r807); R196: d = 5 sampled types 1-4 have Q < 4 over F_2; F101 (geometric rank 4, heuristic); types 5-10 running.
 - Round 812: R197 exhaustive d = 5 classification (10 types, equal to the sampled ones); F_2 type 5 needs resume from 23451, type 6 running.
 - Round 812 (protocol): RESEARCH_PROTOCOL.md adopted; R191 and R190 proofs made computer-free (block lemma); R191 literature check; paper recompiled.
+
+- R034: mixed block-line separation for the unrestricted two-row solver. A rank-one block column must be independent of all outside columns. The filter rejects 219 of 6960 archived relaxation models and retains every valid two-block subspace in an exhaustive check. The LB39 control multiplies back. Rank 11 prefix 00 timed out at 120 s after one mixed cut and four quartet refinements. All 54 unrestricted leaves remain open. [Proof, code and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/BLOCK_LINE_FILTER.md).
