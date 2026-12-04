@@ -31,7 +31,7 @@ Status of every result stays PENDING AUDIT.
 | 6.1 "bounds independence numbers from below" | confirmed (direction) | rewritten: Q >= nu_ind of the support, Q <= slice rank, geometric rank |
 | 6.2 analytic rank | confirmed (needs a precise form) | dropped |
 | 6.3 ChenYe uncited | confirmed | cited in the introduction |
-| 6.4 AVZ location | not fixed this round | location still to be checked (needs the source) |
+| 6.4 AVZ location | confirmed | fixed in round 875: Section 1.4.1 of arXiv:1905.03148 |
 
 No issue was disputed.
 
