@@ -1011,7 +1011,7 @@ this rank by local search over \(K\) (one row changed per step).
 | 5 | 2 | 12 | 3 | 2 | 12 | 13 (owner's record 12 reproduced) |
 | 7 | 3 | 37 | 4 | 4 | 25 | 25 |
 | **11** | 4 | 37 | 5 | **4** | **48** | 49 |
-| 13 | 5 |  | 6 | 6 | 71 | 71 |
+| 13 | 5 | [Auditor, run 23: 83] | 6 | 6 | 71 | 71 |
 | 17 | 6 | 76 | 7 | 7 | 109 | 109 |
 | 23 | 8 | 129 | 9 | 9 | 193 | 193 |
 
@@ -1059,7 +1059,16 @@ corrections merge the within-group pair blocks along a chain:
 \((6,8)+(9,10)\). In the 48-product witness the block \((0,1)\) is gone,
 and the pairs \((0,2)\), \((0,9)\), \((0,10)\), \((1,2)\), \((2,3)\),
 \((2,6)\), \((2,7)\), \((2,8)\), \((2,9)\), \((2,10)\), \((3,4)\) share one
-correction; the other three are LB34's. So the saving removes the
+correction; the other three are LB34's. [Auditor, 2026-12-04, run 23:
+not exact for the stored file `witness_r391_lam2_p11_48.json`. There the
+pair \((0,10)\) is not in the new correction (which has the ten other
+pairs listed, with a pure factor that is a single orbit of 11 monomials)
+but in the \(J\) correction, whose \(x\)-quadric is
+\((0,10)+(1,2)+(4,5)+(7,8)\); only two corrections, those with
+\(D_6\) and \(D_9\), are exactly LB34's. The \(x\)-quadric with the
+eleven pairs is not in the span of the four stored ones, so this is not
+a change of basis. The bound and the reading (the chain end \((0,1)\)
+disappears) are unaffected. See the Auditor revision at the end.] So the saving removes the
 isolated end of the chain. The search changed the linear parts of rows
 0, 1, 3, 6, 7, 8, 9, 10 (random drift included); restricted searches
 changing only rows \(\{0,1\}\), \(\{0,1,2\}\), \(\{9,10\}\),
@@ -1082,6 +1091,12 @@ pair \(a<a'\) and every class \(C\):
 invariant, the rank over invariant classes equals the flattening rank.
 SAT means: a full decomposition with \(kp+r\) products exists with
 these pure parts; UNSAT means none exists with these pure parts.
+[Auditor, 2026-12-04, run 23: scope of UNSAT. It excludes decompositions
+made of the \(k\) translation orbits with these pure parts (any linear
+parts) plus \(r\) corrections of the shape \(\xi\cdot E\),
+\(\xi\in\Lambda^2X\), \(E\in\Lambda^2W\). The residual
+\(\sum x_ax_{a'}N_{aa'}\) could in principle have strength below its
+flattening rank with corrections of another shape; that is not excluded.]
 
 | \(\lambda\) | \(p\) | start | \(r\) | result | total | previous record |
 |---|---|---|---|---|---|---|
@@ -1171,7 +1186,15 @@ correction can be saved:
 \]
 Each value is an explicit decomposition whose full expansion equals
 \(Q_p\) (independent `r372.py`; witnesses
-`witness_r393_lam2_p{7,11,13,17,19,23,29,31,37,41,43}_*.json`,
+`witness_r393_lam2_p{7,11,13,17,19,23,29,31,37,41,43}_*.json`
+[Auditor, 2026-12-04, run 23: no `witness_r393_lam2_p11_*` file exists;
+the \(p=11\) value is witnessed by `witness_r391_lam2_p11_48.json`
+(R045). The stored \(p=7\) and \(p=17\) files are the unrestricted
+solutions of sections 30, 31 (rows 0, 1, 3, 5, 6 and 0, 2, 3, 15 differ
+from LB34), so the row sets \(\{0,1\}\) at \(p=7\), \(\{0,3,9\}\)
+at \(p=11\) and \(\{0,3,15\}\) at \(p=17\) of the table have no
+stored witness; for \(p=7\) the four-monomial change below gives one.
+The bound R049 itself is witnessed for all eleven primes.],
 verification log `r393_round379_verification.txt`). Also
 \(\lambda=3\): \(\sigma(Q_{17}^{(3)})\le120\) (was 121; witness
 `witness_r393_lam3_p17_120.json`).
@@ -3527,3 +3550,66 @@ Verdict for sections 15 to 27: second AI audit: no gap found in the hand
 arguments; one false data statement (item 1) and three MINOR points
 annotated. These sections contain no theorem of the registry beyond the
 proposition of section 15; the three-rows statement is a conjecture here.
+
+## Auditor revision (2026-12-04, second AI audit, run 23): sections 28 to 32
+
+No statement was deleted; four inline annotations marked "[Auditor ...
+run 23 ...]" were added (table of section 28, sections 29, 30, 32).
+Details, commands and outputs:
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 5. Script:
+audits/scripts/audit_r034_claude_sec28_32.py (independent of
+`construct.py`, `r372.py`, `r390.py` to `r393.py`; seconds).
+
+1. (Hand part, section 28 "Freedom" and section 30 "Encoding": no gap.)
+   Since \(g\) fixes every \(x_a\), the part of the orbit sum of
+   \(\sum_iA_iB_i\) that is linear in \(x\) is
+   \(\sum_ax_a\sum_i\operatorname{Tr}(\ell_{i,a}P_i+m_{i,a}P_i')\), row by
+   row, and the part of degree two is \(\sum_{a<a'}x_ax_{a'}N_{aa'}\)
+   with the stated \(N_{aa'}\) (the terms \(a=a'\) vanish). Hence a
+   change by \(K\) in any row keeps degrees 0 and 1. Multiplication
+   \(\Lambda^2X\otimes\Lambda^2W\to\Lambda^4\) is injective, so the least
+   number of corrections \(\xi\cdot E\) is the rank of the matrix
+   \((N_{aa'})\); its rows are invariant, so its row space has a basis
+   of invariant \(E\), which justifies one bit per class. The class
+   coefficient used in `r393.py` (ordered pairs \((s,t)\) of a class) is
+   the coefficient of the class in \(N_{aa'}\) because \(g\) acts freely
+   on pure quadratic monomials.
+2. (ERROR in a description, section 29, no consequence.) The stored
+   48-product witness does not have the correction structure described:
+   see the annotation there.
+3. (MINOR, section 30.) Scope of the UNSAT statements: see the annotation.
+4. (MINOR, section 32.) Dangling file pattern and three row sets without
+   stored witness: see the annotation.
+5. (Confirmed.) All sixteen existing witness files of R045 to R049 expand
+   to \(Q_p^{(\lambda)}\) with the stated numbers of products; each
+   consists of \(k\) complete \(g\)-orbits and corrections
+   \(\xi\cdot E\). For \(\lambda=2\) the pure parts are LB34's in every
+   file, and the rows whose linear parts differ from LB34 lie inside the
+   stated row sets for \(p=13\) (rows01 file), 19, 23, 29, 31, 37, 41, 43.
+   The rows changed in the R045 witness are 0, 1, 3, 6, 7, 8, 9, 10 as
+   stated. LB34's residual flattening rank is 3, 4, 5, 6, 7, 8, 9 for
+   \(p=5,\dots,23\); \(\dim K=12,37,37,83,76,143,129\) for
+   \(p=5,7,11,13,17,19,23\); LB34's correction chain at \(p=11\) is as
+   stated.
+6. (Confirmed and made explicit, end of section 32.) With LB34 for
+   \(s=1\), the triple \(r=0\) and the monomial row \(a=p-1\)
+   (\(p\equiv1\bmod3\)), the four changes, for every \(b\): add
+   \(x_0y_b\) to \(A_b\) and \(x_0w_{2b+2}\) to \(B_b\) (triple
+   \(r=0\)); add \(x_0w_{a+2b}\) to the factor \(x_ay_b\) and \(x_1y_b\)
+   to the factor \(z_{a+b}w_{a+2b}\) (so \(e=0\) relative to \(b\)). The
+   residual stays of \(x\)-degree two and its rank drops by one for
+   \(p=7,13,19,31\) (to 3, 5, 7, 11); among the triples \(r=3j\) and
+   the shifts \(e\in\mathbb F_p\) this is the only choice that works.
+   This is an explicit \(\{0,1\}\) witness for \(p=7\).
+
+Not reproduced (no SAT solver in the audit environment): every UNSAT and
+UNKNOWN line of sections 30 to 32 (in particular "12 is optimal at
+\(p=5\)", "48 at \(p=11\)", "24 at \(p=7\), \(\lambda=3\)" inside
+their classes, the row-restriction statements of section 31, and "three
+monomials is UNSAT at \(p=7\)"); the local-search step counts and times.
+These are negative statements of an exploratory kind; no registry bound
+depends on them.
+
+Verdict for sections 28 to 32: second AI audit: no gap found (R045 to
+R049 are upper bounds with verified witnesses); one inaccurate
+description (item 2) and two MINOR points annotated.

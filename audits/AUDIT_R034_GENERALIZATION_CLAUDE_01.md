@@ -490,3 +490,115 @@ audit_r034_claude_sec15_27.py (criterion with integer variables, rows,
 trace_zero, row_of) is faster than the earlier helpers and can be reused
 for sections 40 to 116 (single-product theory: enum25 enumerates all
 connected configurations and can be extended to |P'| = 2).
+
+## Audit pass 5 (2026-12-04, run 23): sections 28 to 32 (R045 to R049)
+
+Audited text: proofs/R034_GENERALIZATION_CLAUDE_01.md, lines 988 to 1191
+of blob 9420007798 (repository HEAD 732f13b; last commit touching the file:
+46eb878, the auditor's own run 22). Scope: every sentence of sections 28
+to 32 read; the hand arguments (two paragraphs) checked; every stored
+witness multiplied out; every data statement that needs no SAT solver
+recomputed with an independent script. Registry rows R045 to R049 read.
+
+### Findings by statement
+
+- Section 28, "Corrections of LB34 are optimal for LB34's own linear
+  parts" (flattening rank 3, 4, 5, 6, 7, 8, 9 for p = 5 to 23): OK,
+  reproduced with an own implementation of LB34 (also p = 19: 8).
+- Section 28, "Freedom" (kernel K, residual formula, corrections = rank
+  of the flattening): OK. Derivation written out in the Auditor revision,
+  item 1. Tested: 20 random kernel changes per prime keep the residual of
+  x-degree exactly two.
+- Section 28, table: dim K = 12, 37, 37, 76, 129 reproduced; the blank
+  entry at p = 13 is 83 (MINOR, annotated). The equal values at p = 7 and
+  11 are not a misprint. Search statistics not reproducible.
+- R045: OK. Witness verified (48 products, 4 complete orbits with LB34's
+  pure parts, 4 corrections).
+- Section 29, table and R046: OK for the witness (56 products). Search
+  runs not reproducible.
+- Section 29, analysis of the p = 11 gain: LB34's chain is as stated;
+  the rows changed (0, 1, 3, 6, 7, 8, 9, 10) are as stated. ERROR in the
+  description of the witness's corrections: the stored file has
+  x-quadrics (6,8)+(9,10) [D_9], (3,5)+(6,7) [D_6],
+  (0,10)+(1,2)+(4,5)+(7,8) [J], and a new one with the ten pairs (0,2),
+  (0,9), (1,2), (2,3), (2,6), (2,7), (2,8), (2,9), (2,10), (3,4). The
+  text puts (0,10) in the new correction and calls the other three
+  LB34's. The eleven-pair quadric of the text differs from the stored one
+  by (0,10), which is not in the span of the four stored quadrics, so no
+  change of basis reconciles them (the text may describe the second-seed
+  witness, which is not in the repository). No consequence. Annotated.
+- Section 30, encoding: OK (invariant classes suffice; class coefficient
+  correct, see Auditor revision item 1). MINOR: "UNSAT means none exists
+  with these pure parts" holds for orbit products plus corrections of the
+  shape xi.E only. Annotated.
+- R047, R048: OK. Five witnesses verified (24, 24, 70; 108, 76), plus
+  the rows01 file at p = 13 (only rows 0, 1 differ from LB34).
+- Section 31, "which rows must move": the SAT (existence) part is
+  witnessed only for p = 13; all UNSAT parts not reproducible here.
+- R049: OK. Witness verified for each of the eleven primes (p = 11 via
+  the R045 file) and for lambda = 3, p = 17 (120). MINOR: the file
+  pattern names a p = 11 file that does not exist; the stored p = 7 and
+  p = 17 files do not respect the row sets of the table. Annotated.
+- Section 32, "Toward a proof": kernel statements OK by hand
+  (y_u P = w_v P' = y_u z_{u+1} w_v; w_d z_c w_d = 0; P' = 0). The four
+  changes were located in LB34 (triple r = 0, monomial row a = p - 1,
+  e = 0) and the rank drop confirmed for p = 7, 13, 19, 31; unique among
+  all triples and shifts. "Three monomials is UNSAT at p = 7": not
+  reproducible.
+
+### Tests
+
+    S=audits/scripts/audit_r034_claude_sec28_32.py
+    python3 $S witness ; python3 $S lb34 ; python3 $S four 7 13 19 31      (seconds)
+
+Outputs (shortened):
+
+    witness_r391_lam2_p11_48.json | R045 | products 48 (claimed 48) | expansion equals Q_p: True | orbit products 44 = 4 x p, closed under g: True | corrections 4 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 1, 3, 6, 7, 8, 9, 10] | changed monomials per orbit: 17.0
+    witness_r392_lam3_p11_56.json | R046 | products 56 (claimed 56) | expansion equals Q_p: True | orbit products 44 = 4 x p, closed under g: True | corrections 12
+    witness_r393_lam2_p7_24.json | R047 | products 24 (claimed 24) | expansion equals Q_p: True | orbit products 21 = 3 x p, closed under g: True | corrections 3 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 1, 3, 5, 6] | changed monomials per orbit: 43.0
+    witness_r393_lam3_p7_24.json | R047 | products 24 (claimed 24) | expansion equals Q_p: True | orbit products 21 = 3 x p, closed under g: True | corrections 3
+    witness_r393_lam2_p13_70.json | R047 | products 70 (claimed 70) | expansion equals Q_p: True | orbit products 65 = 5 x p, closed under g: True | corrections 5 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 1, 9] | changed monomials per orbit: 8.0
+    witness_r393_lam2_p17_108.json | R048 | products 108 (claimed 108) | expansion equals Q_p: True | orbit products 102 = 6 x p, closed under g: True | corrections 6 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 2, 3, 15] | changed monomials per orbit: 9.0
+    witness_r393_lam3_p13_76.json | R048 | products 76 (claimed 76) | expansion equals Q_p: True | orbit products 65 = 5 x p, closed under g: True | corrections 11
+    witness_r393_lam2_p13_70_rows01.json | R048 | products 70 (claimed 70) | expansion equals Q_p: True | orbit products 65 = 5 x p, closed under g: True | corrections 5 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 1] | changed monomials per orbit: 6.0 | inside the stated rows [0, 1]: True
+    witness_r393_lam2_p19_140.json | R049 | products 140 (claimed 140) | expansion equals Q_p: True | orbit products 133 = 7 x p, closed under g: True | corrections 7 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 1] | changed monomials per orbit: 37.0 | inside the stated rows [0, 1]: True
+    witness_r393_lam2_p23_192.json | R049 | products 192 (claimed 192) | expansion equals Q_p: True | orbit products 184 = 8 x p, closed under g: True | corrections 8 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 3, 21] | changed monomials per orbit: 9.0 | inside the stated rows [0, 3, 21]: True
+    witness_r393_lam2_p29_300.json | R049 | products 300 (claimed 300) | expansion equals Q_p: True | orbit products 290 = 10 x p, closed under g: True | corrections 10 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 3, 27] | changed monomials per orbit: 9.0 | inside the stated rows [0, 3, 27]: True
+    witness_r393_lam2_p31_352.json | R049 | products 352 (claimed 352) | expansion equals Q_p: True | orbit products 341 = 11 x p, closed under g: True | corrections 11 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 1] | changed monomials per orbit: 6.0 | inside the stated rows [0, 1]: True
+    witness_r393_lam2_p37_494.json | R049 | products 494 (claimed 494) | expansion equals Q_p: True | orbit products 481 = 13 x p, closed under g: True | corrections 13 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 1] | changed monomials per orbit: 9.0 | inside the stated rows [0, 1]: True
+    witness_r393_lam2_p41_588.json | R049 | products 588 (claimed 588) | expansion equals Q_p: True | orbit products 574 = 14 x p, closed under g: True | corrections 14 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 3, 39] | changed monomials per orbit: 9.0 | inside the stated rows [0, 3, 39]: True
+    witness_r393_lam2_p43_660.json | R049 | products 660 (claimed 660) | expansion equals Q_p: True | orbit products 645 = 15 x p, closed under g: True | corrections 15 | pure parts equal LB34: True | rows whose linear parts differ from LB34: [0, 1] | changed monomials per orbit: 9.0 | inside the stated rows [0, 1]: True
+    witness_r393_lam3_p17_120.json | R049 | products 120 (claimed 120) | expansion equals Q_p: True | orbit products 102 = 6 x p, closed under g: True | corrections 18
+    witness_r393_lam2_p11_48.json : FILE NOT IN THE REPOSITORY (R049 (file name pattern of section 32))
+    lb34: p 5: rank 3, dim K 12 | p 7: 4, 37 | p 11: 5, 37 | p 13: 6, 83 | p 17: 7, 76 | p 19: 8, 143 | p 23: 9, 129
+          (each: LB34 expands to Q_p True; residual terms not of x-degree 2: 0; 20 random kernel changes keep x-degree 2: True)
+          chain at p = 11: D_0 (0,1) | D_3 (0,2)+(3,4) | D_6 (3,5)+(6,7) | D_9 (6,8)+(9,10) | J (1,2)+(4,5)+(7,8)
+    four: p 7: 14 candidates, only (j, e) = (0, 0), rank 3 | p 13: 52, only (0, 0), rank 5 | p 19: 114, only (0, 0), rank 7 | p 31: 310, only (0, 0), rank 11
+    negative controls of the verifier (one term deleted; one product dropped): expansion equals Q_p False, False
+
+### Not checked
+
+Every UNSAT and UNKNOWN line (no SAT solver here: pycryptosat, pysat and
+solver binaries are absent); the local searches of sections 28, 29 (step
+counts, times, restricted-row searches); `r393_round379_verification.txt`
+was replaced by the own verifier. The smallest UNSAT statement (p = 5,
+r = 1: 5 rows, dim K = 12) is within reach of an exhaustive C program and
+was not attempted for lack of time.
+
+### Verdict (sections 28 to 32)
+
+second AI audit: no gap found. R045 to R049 are upper bounds with stored
+witnesses, all verified. One inaccurate description (section 29) and
+three MINOR points annotated.
+
+### For the next part
+
+Sections 33 and 34 (hand proofs of R050, LB34 minus one for all primes).
+Mode 'four' of audit_r034_claude_sec28_32.py already implements the
+p = 1 mod 3 change (triple r = 0, row a = p - 1, e = 0) on an own LB34;
+function lb34 returns the orbit products in the order (triple j, b), then
+the remainder block, and flatten_rank gives the residual rank: test the
+closed form of section 33 for many primes with it, then read the proof.
+For p = 2 mod 3 compare with the stored witnesses at p = 23, 29, 41 (9
+changed monomials per orbit, rows 0, 3, p - 2).
+

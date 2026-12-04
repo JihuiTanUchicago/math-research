@@ -2242,3 +2242,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 870: referee session still running (active); no relaunch; pequalnp recheck, no overlap.
 - Round 871: R211: Q(<n,n,n>) <= n^2 - n for n >= 3 over every field, so Q(<3,3,3>) <= 6 < 7 (border subrank); Theorem thm:mmn in papers/subrank_complexity.tex (14 pages).
 - Round 872: R212: Q(<3,3,3>) = 6 over every field (lower bound by an explicit induced matching of size 6; upper bound R211); Dieudonne equality case source confirmed; minor-divisibility spot check; paper updated; pequalnp recheck, no overlap.
+- Audit run 23 (recurring audit session): sections 28 to 32 of proofs/R034_GENERALIZATION_CLAUDE_01.md, second AI audit: no gap found; one inaccurate description (section 29) and three minor points annotated; see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 5.
