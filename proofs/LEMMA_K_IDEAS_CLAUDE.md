@@ -36,3 +36,29 @@ with the split-determinant method. Not yet run.
 Try to adapt the split-determinant (Cauchy-Binet) argument of the n = 2 and n = 3 matrix multiplication proofs to the
 smallest tight degree-two supports with Q < d (d = 4, nu_ind = 2): it is the only non-closed upper-bound argument in the
 archive.
+
+## Round 914
+
+### K-I1 is a reformulation (dropped)
+Claim: for a tight support Z with injective weights u_f, Q(T_Z) = nu_ind(Z) iff some optimal restriction is homogeneous
+for the tightness torus (each row of A, B, C supported in one weight class). Proof: homogeneous rows have one nonzero
+entry (u_f injective), so (A, B, C) is monomial and the cells it selects form an induced matching of size Q; conversely an
+induced matching of size nu_ind gives a monomial, hence homogeneous, restriction. So K-I1 is C642 itself, and the planned
+F2 test is vacuous (when Q = nu_ind a monomial optimal restriction always exists). Recorded as F117.
+
+### K-I2 (split determinant for degree-two supports; idea, not tested)
+For Q(T_Z) >= r let (A, B, C) restrict to <r>, U = row space of A (dim r), and for Phi in U let
+S(Phi) = sum_p Phi_p S_p, the n2 x n3 matrix with Phi_p at (v, u) for each cell (p, v, u). Then
+B S(Phi) C^T = diag(t_1(Phi), ..., t_r(Phi)) with independent linear forms t_i on U, and Cauchy-Binet gives
+  t_1 ... t_r = sum_{I,J} det B[:,I] det C[:,J] det S(Phi)[I,J]   on U.
+For a degree-two support the bipartite graph of S (rows = second-coordinate values, columns = third-coordinate values,
+edges = cells) has maximum degree two, so it is a disjoint union of paths and even cycles; every minor of S factors over
+the components, and every component minor is a monomial (a matching of the path or cycle) except the full minor of a cycle,
+which is a binomial (+-, two perfect matchings). Tightness of Z should constrain which cycles occur (alternating sums of
+weights). Lemma K holds as soon as U can be taken to be a coordinate subspace (spanned by r group vectors): then A has
+d - r zero columns. Question to attack: does the factorisation of the right-hand side into r independent linear forms on
+U force U to contain r coordinate directions after a change of (B, C)? This uses exact (non-closed) equations, as F116
+requires.
+Test plan (round 917): take the hard codimension-one F2/F3 cases of C698 (every optimal restriction with non-diagonal group
+matrices), compute U and the component structure of S, and check (i) how many cycle components carry nonzero terms,
+(ii) whether U meets the coordinate subspaces of the deletable groups in a way visible from the monomials.

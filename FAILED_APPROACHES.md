@@ -635,3 +635,8 @@ Q = nu_ind = 2 but border subrank 3 (Strassen). Any upper bound on Q that also b
 geometric rank, support/quantum functionals, torus-limit arguments with the tightness torus) is at least 3 there, so it
 cannot give Q <= nu_ind on this class. This explains F053, F101. Proofs must use non-closed information (exact
 restriction equations or zero patterns). Details: proofs/LEMMA_K_IDEAS_CLAUDE.md.
+
+## F117 (round 914): torus-homogeneous optimal restrictions (idea K-I1) are C642 restated
+For a tight support with injective weights, a homogeneous optimal restriction is monomial, hence an induced matching;
+conversely an induced matching gives one. So 'some optimal restriction is homogeneous' is equivalent to Q = nu_ind, and
+gives no leverage. Details: proofs/LEMMA_K_IDEAS_CLAUDE.md (round 914).

@@ -2293,3 +2293,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 911: Lemma K idea thread: K-O1 (<2,2,2> is a tight degree-two support with border subrank 3 > nu_ind 2; closed relaxations cannot prove C642, F116), idea K-I1 with test plan in proofs/LEMMA_K_IDEAS_CLAUDE.md; pequalnp recheck.
 - Round 912: item 17 step 4 (main-text notation), K-O1 remark in the paper's order-3 section; papers/subrank_complexity.pdf recompiled.
 - Round 913: renaming proofread (gKh fix); literature pass 2025-2026, no overlap (LITERATURE.md); pequalnp recheck e20392d, no overlap.
+- Round 914: Lemma K thread: K-I1 is C642 restated (F117); idea K-I2 (Cauchy-Binet on the degree-two pencil) with test plan.
