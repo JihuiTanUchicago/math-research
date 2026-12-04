@@ -68,3 +68,41 @@ The generated lift half-rank equals the displayed length in each case. Explicit 
 This gives a third outcome beyond the two anticipated by the user: asymptotically the saving relative to LB12 is Θ(p²), but the new upper bound is still quadratic. It is neither a linear/subquadratic construction nor evidence that true strength is near quadratic. At present p≤σ(Q_p)≤min((p²+1)/2, (floor(p/3)+1)p+floor(p/3)+2). The family remains a candidate for superlinear strength; no inference about asymptotic lower bounds from finite witnesses. An O(p^1.5) upper would rule out quadratic growth but would not mathematically rule out superlinear growth; it can still motivate reprioritization per user preference.
 
 The specific next construction question is whether an orbit seed can encode more than three rows with a comparable correction rank, or whether multiple such gadgets can share the pure-factor orbit to lower the exponent. The original second witness should be archived if recovered. Do not reopen the frozen Q3 decision. No optional divided-power auxiliary task undertaken, no alternative candidate introduced, no external novelty claim. 
+
+
+## Auditor revision (2026-12-04, second AI audit, run 19)
+
+No statement was changed. Two additions; details in
+audits/AUDIT_R034_GENERALIZATION_01.md.
+
+1. (MINOR, completeness of the proof of (1).) The proof says "this exhausts
+   all terms" without listing the products that vanish because the two
+   factors share x_r or y_b. The complete table of the 4 x 6 = 24 products
+   of the monomials of A_b (rows) and B_b (columns) is as follows, with
+   X = x_r, y = y_b, w' = w_{r+2b+2s}, w'' = w_{r+2b+s},
+   z' = z_{r+s+b}, z'' = z_{r+2s+b}:
+
+   | A \ B | X y | X y_{b-s} | X w' | x_{r+s} w'' | y z'' | z' w' |
+   |---|---|---|---|---|---|---|
+   | X y | 0 (same) | 0 (X) | 0 (X) | corr. 1 | 0 (y) | cancels (*) |
+   | X y_{b+s} | 0 (X) | 0 (X) | 0 (X) | corr. 1 | xy^2z (**) | code (r, b+s) |
+   | x_{r+2s} w' | corr. 2 | corr. 2 | 0 (w') | corr. 3 | code (r+2s, b) | 0 (w') |
+   | y z' | 0 (y) | xy^2z (**) | cancels (*) | code (r+s, b) | 0 (y) | 0 (z') |
+
+   (*) the same monomial X y z' w' twice; (**) cancel after summing over b
+   (shift b by s). "corr. i" is the i-th correction of (1) after summing
+   over b. All 24 entries are accounted for.
+
+2. (Remark.) The proof of (1) uses only that 2 is invertible modulo p (for
+   the reindexing d = 2b + r + s in J) and that r, r+s, r+2s are distinct.
+   With s = 1 the construction of Step 2 therefore gives the same bound for
+   Q_n over Z/n for every odd n >= 5, prime or not. (Not used anywhere.)
+
+Reproduced independently (audits/scripts/audit_r034_gen_01.py, which does
+not use construct.py or analyze.py): identity (1) and the two-row variant
+for p = 3, 5, 7, 11, 13 and all r, s != 0; the full decomposition and its
+count for p = 5, 7, 11, 13, 17, 19, 23, 31; every Step 1 statement about the
+archived witness that can be tested (type counts, orbit, translations
+fixing the product and the lift). Not reproduced: the "lift half-rank"
+outputs (not needed for the upper bound), analysis.txt, the hyperplane test.
+Verdict: second AI audit: no gap found.
