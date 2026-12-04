@@ -502,3 +502,9 @@ Round 755: proved (R171 for cycles of length >= 3, R169 for length 2; PENDING AU
 
 Conjecture: in the codimension-one hard case of Lemma K (d = r + 1, group matrices independent, R151), starting from any optimal restriction, a restriction with a zero A-column exists that differs only on the values of the groups within distance 2 of supp kappa in the group adjacency graph (groups adjacent when their cells share a value). Data (experiments/s22/r742_radius.py, r742_a.txt; r <= 4, F2): minimal radius 0 in 5823, 1 in 197, 2 in 1 of 6021 cases; the radius-2 case (support {(0,3,4),(1,4,2),(3,4,0),(2,3,2),(1,1,5),(4,0,3),(0,2,5),(4,2,1)}, r = 4) satisfies Lemma K by direct SAT. r <= 5 partial run (r742_radius5.py, r742_b.txt, cut by the time budget before the final line): 1062 cases radius 0 and 38 radius 1 at the last progress line. A bounded-radius statement would make Lemma K a local exchange problem like C713.
 Update (round 743): codimension two (d = r + 2, group matrices independent, r <= 4; experiments/s22/r743_codim2.py, r743_a.txt): minimal radius 0 in 1437 and 1 in 3 of 1440 cases. Codimension one with r <= 5 (r742_radius5.py, r743_b.txt): radius 0 in 724 and 1 in 25 of 749. No case needed radius above 2 in any run.
+
+## Round 805 update on C642
+C642 is proved (PENDING AUDIT) for d = 4 on tight connected supports with two cells per a-value and every value in at
+most two cells, over every field (R192): the nu_ind = 2 supports form exactly two isomorphism types, the polarized
+Segre tensor (R190) and <2,2,2> (R191), both of subrank 2 over every field. Open: d >= 5, and supports with a-values of
+degree one or disconnected supports at d = 4.

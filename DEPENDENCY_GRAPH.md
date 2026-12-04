@@ -604,3 +604,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R188 <- R186; exact finite-field C642 checks at d = 4 by linear solving in (c, X).
 - R189 <- R186, R188; the hard d = 4 support is the polarized Segre map S((a,b),(d,c)) = a c^T + d b^T; compact Q >= 3 criterion.
 - R190 <- R189, R186; Q(polarized Segre tensor) = 2 over every field (split-determinant argument); C642 for the hard d = 4 support over every field.
+- R191 <- R186; Q(<2,2,2>) = 2 over every field.
+- R192 <- R190, R191, R135, R172; C642 at d = 4 on the two-cell-group class over every field (exhaustive classification: 2 types).

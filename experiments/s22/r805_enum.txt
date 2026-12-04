@@ -1,0 +1,10 @@
+matchings 513
+progress 0 / 513 candidates 0 types 0 1
+progress 100 / 513 candidates 0 types 0 2
+NEW TYPE 1 [(0, 0, 0), (0, 1, 1), (1, 0, 2), (1, 1, 3), (2, 2, 0), (2, 3, 1), (3, 2, 2), (3, 3, 3)] 4 4
+NEW TYPE 2 [(0, 0, 0), (0, 1, 1), (1, 0, 2), (1, 1, 3), (2, 2, 0), (2, 3, 2), (3, 2, 1), (3, 3, 3)] 4 4
+progress 200 / 513 candidates 10 types 2 5
+progress 300 / 513 candidates 22 types 2 7
+progress 400 / 513 candidates 41 types 2 11
+progress 500 / 513 candidates 60 types 2 14
+DONE candidates 60 types 2

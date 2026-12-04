@@ -66,3 +66,38 @@ The argument uses only: (i) on k^perp the restricted pencil R is diagonal, so de
 forms; (ii) Cauchy-Binet expresses det R through the 3 x 3 minors of the slice pencil of the tensor; (iii) unique
 factorization. This "split determinant" constraint applies to every codimension-one restriction (R186), and is a
 candidate general tool for Lemma K.
+
+# The 2 x 2 matrix multiplication tensor has subrank 2 over every field (R191, PENDING AUDIT)
+
+Setting. M(x, y) = x_0 y_0^T + x_1 y_1^T in M_2(F), with x = (x_0, x_1), y = (y_0, y_1), x_G, y_G in F^2. This is
+X^T Y for the 2 x 2 matrices X, Y with rows x_G^T, y_G^T, i.e. the matrix multiplication tensor <2,2,2> up to a linear
+change of variables on one leg (also checked as an explicit index permutation of the 0/1 tensors). It is the second
+isomorphism type of d = 4 supports below.
+
+**Theorem.** Q(<2,2,2>) = 2 over every field.
+
+Proof. Same scheme as R190. A restriction to <3> gives x_i = (a_i, b_i), z_j = (c_j, d_j) and k; for Phi in k^perp,
+R(Phi) = A Phi C^T + B Phi D^T = diag(t_1, t_2, t_3). Here R(Phi) = X^T M(Phi) Z with M(Phi) = diag(Phi, Phi), whose
+3 x 3 minors are all divisible by det Phi (checked by sympy), so t_1 t_2 t_3 = det(Phi) L(Phi) on k^perp. GL_2 x GL_2
+acts by (x_G -> g x_G, y_G -> h y_G), output -> g N h^T, so k in {I, E_11}; k = I is impossible because det restricted to
+the traceless matrices is irreducible. For k = E_11, as in R190, after renumbering
+  (1) R(E_12) = alpha_1 gamma_2^T + beta_1 delta_2^T = diag(lambda, 0, p),
+  (2) R(E_21) = alpha_2 gamma_1^T + beta_2 delta_1^T = diag(0, mu, q),
+  (3) R(E_22) = alpha_2 gamma_2^T + beta_2 delta_2^T = diag(0, 0, nu),
+with lambda, mu, nu nonzero (alpha_s, beta_s, gamma_s, delta_s the columns of A, B, C, D). By (3), alpha_2, beta_2 are
+dependent or gamma_2, delta_2 are dependent. In the first case both are multiples of e_3, so rows 1 and 2 of the left
+side of (2) vanish, contradicting mu != 0. In the second case gamma_2, delta_2 are multiples of e_3, so columns 1 and 2 of
+the left side of (1) vanish, contradicting lambda != 0. QED
+
+Remark. The border subrank of <2,2,2> is 3 (Strassen 1987; matching upper bound by Kopparty-Moshkovitz-Zuiddam), so
+<2,2,2> is an explicit tensor with Q = 2 < border Q = 3; we did not find the value Q(<2,2,2>) = 2 stated in the
+literature we checked.
+
+# C642 at d = 4 (R192, PENDING AUDIT)
+
+Exhaustive enumeration (experiments/s22/r805_enum.py): all supports with four a-values of two cells each, every b- and
+c-value in at most two cells, no two cells agreeing in two coordinates, connected, tight (LP test) and nu_ind = 2: 60
+labeled supports, exactly 2 isomorphism types (permutations within and of the legs): the polarized Segre tensor
+(R189, R190) and <2,2,2> (R191). 25 of the 30 randomly sampled supports of round 799 are of the first type and 5 of the
+second. Hence on this class Q = 2 = nu_ind over every field; with R135 (nu_ind <= 1) and Lemma F (R172, Q = 4 iff a perfect
+induced matching) this gives C642 (Q = nu_ind) for d = 4 on this class over every field.

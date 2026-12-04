@@ -490,3 +490,12 @@ analysis gives a contradiction. This argument is field-free and uses only the sl
 for Lemma K in general (for any support, det of the restricted (d-1) x (d-1) pencil on k^perp must split into linear
 forms, while Cauchy-Binet relates it to the minors of the slice pencil of T_Z). The F_3 batch over the sampled
 supports: support 2 certified (found 0, nothing skipped); restarted from support 3 after an environment restart.
+
+Round 805: the 30 sampled supports have only 2 isomorphism types (25 polarized Segre, 5 of a second type), and an
+exhaustive enumeration of the class (60 labeled supports) confirms exactly these 2 types. The second type is the
+2 x 2 matrix multiplication tensor <2,2,2> (explicit index permutation); the split-determinant method proves
+Q(<2,2,2>) = 2 over every field (R191), consistent with the exact F_2 and F_3 checks of round 805 (found 0, nothing
+skipped). Hence C642 at d = 4 on this class holds over every field (R192, PENDING AUDIT). The circuit/uniform CEGAR
+machinery of rounds 759-803 is superseded for d = 4 by this classification; next targets: d = 5 (classify the
+nu_ind = 3 supports and apply the split-determinant method, which needs the 4 x 4 minors of the slice pencils), and
+the excluded cases (a-values with one cell, disconnected supports).
