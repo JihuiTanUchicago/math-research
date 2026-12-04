@@ -1112,3 +1112,15 @@ matching in hypergraphs' and 'd-dimensional matching' is classical; R210 is esse
 referee may call folklore; check whether Q(T) >= r for unbounded order appears in work on tensor 'independence' or
 'slice rank of sparse tensors'. (3) error-prone: the remark bracketing r versus r^3 in the exponent mixes fixed and
 unbounded order; it was corrected in the note; the paper version must state only what holds.
+
+Round 857 (queue item 10, round 2 of 10). Topic check: parameterized subrank; literature check done (AVZ: little known
+about subrank complexity; Chen-Ye 2025: small subrank bounds GR and partition rank at fixed order; Yang 2024: rank FPT
+over F_q); R210 not found published. Done: LITERATURE.md entries; observation that all known exact-value families give
+FPT parameters at fixed order, so fixed-order W[1]-hardness needs a new family; an FPT route via Chen-Ye (bounded
+partition rank) plus normal forms of matrix pencils was outlined.
+Self-critique: (1) weakness: no new theorem this round; the FPT route depends on a normal form for bounded slice rank,
+which is wild for s >= 3 matrix pencils. (2) literature: Chen-Ye's bound may have an explicit f; read their theorems
+before using them (and note the characteristic condition). (3) error-prone: the claim that bounded-degree nu_ind is FPT
+needs a citation or a one-line argument (greedy branching on bounded-degree conflict graphs).
+Next round: the slice-rank-2 case: decide Q(x (x) M + y (x) N) >= r via the Kronecker form of the pencil and show it is
+FPT (or polynomial); and fetch Chen-Ye's main theorem statements.

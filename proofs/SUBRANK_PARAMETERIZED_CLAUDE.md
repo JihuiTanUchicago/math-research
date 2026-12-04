@@ -33,3 +33,24 @@ unbounded-order family. R141's upper bound n^{O(q r^3)} is for fixed order 3 and
    or Q = nu for k-partite structures built from multicoloured clique with a free factor at order 4, using R119's bound
    with a free leg and showing the lower bound by an explicit restriction).
 2. FPT side: over F_q at fixed order, is there a kernel? (Generic subrank ~ sqrt n shows no flattening-rank kernel.)
+
+## Round 857: fixed order, what the known exact-value families can and cannot do
+
+Observation. Every family in this repository where Q is known exactly gives an FPT parameter at fixed order:
+(i) free leg with private indices (R119): Q = nu of a k-partite k-uniform hypergraph; k-dimensional matching is FPT in
+the solution size (colour coding), so Q >= r is FPT on this family; (ii) degree-2 tight supports (R143 for no claws,
+C642 in general, R136): Q = nu_ind of a bounded-degree structure, FPT in the solution size (bounded degree);
+(iii) W-sums (R142), odd cycles (R139): bounded degree as well. A W[1]-hardness proof at fixed order therefore needs a
+new family with unbounded value degree and a matching upper bound for Q. The free-leg bound R119 with SHARED free-leg
+values does not help directly: it still counts elements distinct in the non-free legs (3-dimensional matching at
+order 4), while the lower bound needs distinctness in all legs; the gap between the two is where hardness would have
+to come from.
+Possible FPT route (from Chen-Ye, arXiv:2506.16132): if Q(T) < r then partition rank and geometric rank of T are at most
+f(r) (fixed order). An FPT algorithm would then have to decide Q(T) >= r on tensors of slice rank <= f(r), which still
+have unbounded dimensions (e.g. e_1 (x) I_n has slice rank 1); a structural normal form for bounded slice rank over F_q
+(finitely many 'types' of the matrix pencils involved, up to the action used by restrictions) would give a kernel.
+Next rounds: (1) test whether Q(T) >= r for slice rank <= s reduces to a bounded-size instance for s = 1 (T = e_1 (x) M
+plus nothing: Q = 1 when nonzero; T = x (x) M + y (x) N: Q depends on the pencil (M, N), which over F_q has a Kronecker
+canonical form with boundedly many block types up to multiplicities, giving an FPT rule for slice rank 2 in one
+direction); (2) generalise to slice rank s via pencils of s matrices (wild in general, so the argument must use only
+what a restriction to <r> sees).

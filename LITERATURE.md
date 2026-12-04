@@ -337,3 +337,19 @@ Round 836: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant p
 Round 838: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant paths; no overlap.
 
 Round 840: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant paths; no overlap.
+
+## Round 857 (parameterized subrank, queue item 10)
+- Arunachalam, Vrana, Zuiddam, 'The asymptotic induced matching number of hypergraphs: balanced binary strings'
+  (arXiv:1905.03148): states that not much is known about the complexity of computing subrank; induced matching number
+  of k-partite k-graphs as the combinatorial subrank. No parameterized results.
+- Christandl, Gesmundo, Zuiddam (and others) on symmetric subrank, independent sets and the induced-matching barrier
+  (arXiv:2104.01130); Kopparty, Moshkovitz, Zuiddam (arXiv:2002.09472): alpha(E) <= Q(T) for tensors supported on E plus
+  the diagonal. These relate subrank to independence numbers, not to parameterized complexity.
+- Chen, Ye, 'Bounds for geometric rank in terms of subrank' (arXiv:2506.16132, June 2025): for fixed order, geometric
+  rank (under a mild characteristic condition), partition rank and analytic rank are bounded by functions of the
+  subrank. Relevant to item 10: small subrank forces low geometric/partition rank, a possible first step toward a
+  kernel for 'Q(T) >= r' at fixed order.
+- Yang, 'Fixed-parameter tractability of canonical polyadic decomposition over finite fields' (arXiv:2405.11699):
+  tensor RANK is FPT in the rank over a fixed finite field. No analogue for subrank found.
+Conclusion: R210 (W[1]-hardness of Q(T) >= r for sparse unbounded-order tensors via Independent Set) is not found in
+the literature; it is close to folklore in spirit (Q = alpha on adjacency-type tensors with a free leg).
