@@ -3356,3 +3356,55 @@ re-run with the archived r351.c and agrees. NOT reproduced: table rows 1
 and 3 (about 3 x 10^9 tuples each), the random and SAT searches of
 section 2 (evidence, not proof).
 Verdict for sections 1 to 4: second AI audit: no gap found.
+
+## Auditor revision (2026-12-04, second AI audit, run 20): sections 5 to 11
+
+Scope: sections 5 to 11 only (sections 12 onward are not yet audited). No
+statement was changed. One MINOR wording point and three remarks; details
+in audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
+
+1. MINOR (section 6, "the per-line dimension seen so far is 2/3, 3/5,
+   <= 5/7 of p"). The three numbers are cost / p^2, that is
+   (dim U_i + dim V_j) / p for one line of each class, not the dimension of
+   one line (which is 1 of 3 at p = 3, and 1 and 2 of 5 at p = 5).
+
+2. Remark (section 5, fields). Over F_2 the statement used later is the
+   inequality sigma^H(Q_p) >= R^H_bal / 6 >= min(star over K) / 6: an
+   H-invariant decomposition over F_2 stays one over K, with the same
+   ranks. Equality R^H_bal = min(star) holds over K only, as section 6
+   says. The factor 6 is 3 blocks times rank(T) = 2 (number of products).
+
+3. Remark (section 5, "a translation subgroup of order p fixing a variable
+   group"). The reduction is written for the subgroup fixing the x group.
+   For the other three groups the same computation gives three parallel
+   classes and a target direction which form the same configuration of
+   four directions in Z_p^2: the four directions have a harmonic cross
+   ratio for lambda = 2, and the Klein four-group, which preserves the
+   cross ratio, moves any direction to the target position. So (star) is
+   the same problem for all four subgroups (checked by hand for the y
+   group: i = r_3, j = 2 r_4 gives e_{i+j} and the classes i, j, 2i + j).
+
+4. Remark (section 11). The hypothesis "pairwise distinct rows" is what
+   prevents hub additions of two spokes from cancelling (Z spokes v and -v
+   have the same hub additions and the same outer rows). For lambda = 3 a
+   perfect packing of Z_p minus {0, gamma} by spoke triples exists at
+   p = 11 and p = 17 (gamma = 1) and for no gamma at p = 23 and p = 29
+   (exhaustive exact cover); this is why the count at p = 23 is 332
+   (six spokes and three monomial rows) and not 286.
+
+Reproduced by independent programs (no SAT solver, archived scripts of
+rounds 342 and 356 to 358 not read): the Fourier form of Q_p in
+characteristic 2 (p = 3 over F_4, p = 5 over F_16); minimum 6 of the
+two-class problem at p = 3 over F_2 and F_4 (exhaustive); at p = 5 over
+F_2: no two-class solution with all dimensions one (exhaustive, 31^5
+tuples), a two-class solution with dimensions (1, 2), a three-class
+solution with 15 lines; the closed form of section 10 by direct expansion
+on 3721 triples (lambda, p, gamma) and for lambda = 3, gamma = 1 at all
+primes 5 <= p < 200, with negative controls; the criterion statement of
+section 9 at the 43 primes 7 <= p <= 199 (rows exactly 0 to 4, each
+product alone two rows); the hub-and-spoke identity on 216 random
+instances (up to 29 spokes); all numerical bounds quoted in sections 9
+and 11. NOT reproduced: the p = 7 and p = 11 data of section 6 (SAT), the
+random searches of sections 8 and 11 (evidence, not proof), the 550 third
+products of section 11.
+Verdict for sections 5 to 11: second AI audit: no gap found.
