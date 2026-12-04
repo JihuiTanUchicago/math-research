@@ -2290,3 +2290,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 908 (cont.): fix-check review (all fixes correct); E1-E4 applied; papers/subrank_complexity.pdf recompiled; item 16 closed.
 - Round 909: item 17 started (submission packaging): Appendix C (computations) in papers/subrank_complexity.tex, recompiled; checklist proofs/SUBMISSION_SUBRANK_CLAUDE.md; pequalnp recheck 5171dc9, no overlap.
 - Round 910: item 17 steps 3-4: abstract/introduction claims checked and corrected; appendix notation fixes; papers/subrank_complexity.pdf recompiled.
+- Round 911: Lemma K idea thread: K-O1 (<2,2,2> is a tight degree-two support with border subrank 3 > nu_ind 2; closed relaxations cannot prove C642, F116), idea K-I1 with test plan in proofs/LEMMA_K_IDEAS_CLAUDE.md; pequalnp recheck.

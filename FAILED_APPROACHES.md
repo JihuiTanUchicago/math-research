@@ -628,3 +628,10 @@ Local search and annealing (r885_search.py, r886_anneal.py) reach q = 9 (the ind
 as unknowns (r887_sat.py, symmetry breaking) cannot settle even n = 3, q = 7 (known UNSAT) in 240 s or n = 4, q = 10 in
 490 s. Not a negative result; the encoding is too weak. A better formulation would eliminate beta and enumerate
 inner-product patterns up to symmetry.
+
+## F116 (round 911): closed relaxations cannot prove C642 or Lemma K
+The support of <2,2,2> is a linear tight connected support with two cells per group and value degree two, with
+Q = nu_ind = 2 but border subrank 3 (Strassen). Any upper bound on Q that also bounds border subrank (degenerations,
+geometric rank, support/quantum functionals, torus-limit arguments with the tightness torus) is at least 3 there, so it
+cannot give Q <= nu_ind on this class. This explains F053, F101. Proofs must use non-closed information (exact
+restriction equations or zero patterns). Details: proofs/LEMMA_K_IDEAS_CLAUDE.md.
