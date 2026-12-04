@@ -738,3 +738,14 @@ the F_2 tests use random tight-looking supports without an explicit tightness ch
 Next round: write the all-pairs case with only two legs used (J_3 empty): show via R202 that the leg-1 and leg-2 parts
 behave like a two-cell-group support after a change of grouping, aiming to reduce this case to Lemma F; add the
 tightness check to r825_mlf.py.
+
+Round 826 (queue item 5, round 4 of 10). Topic check: gluing step of mixed Lemma F in a testable form (read-off).
+Done: r826_glue.py with exact tightness filter: {'tested': 519, 'tight': 468, 'Q=s': 226, 'nu=s': 226, 'r202ok': 226, 'readoff': 226} (no failure of mixed Lemma F, R198 block partition, or the
+read-off gluing); read-off conjecture recorded (OPEN_PROBLEMS). pequalnp no overlap. The first run (seed 826) was cut
+by its timeout before printing; the second prints progressively.
+Self-critique: (1) weakness: still no proof; the read-off conjecture is the precise target. (2) literature: none.
+(3) error-prone: read-off as tested allows any carrier at any index of the part's leg block; the proof must explain
+why distinct indices and the induced property come out together (R202 gives the cross constraints).
+Next round: try to prove read-off in the case where every part has two cells and every leg-l vector A e_v (resp. B, C)
+is a coordinate vector (monomial blocks), using R202; then the general block case by a change of basis inside blocks
+(Karam Construction 2 / R198 freedom).
