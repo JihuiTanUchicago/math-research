@@ -1,0 +1,10 @@
+d 6 supports 12388
+1355997 ('A1 configuration present', False)
+25610 ('A1 configuration present', True)
+25610 ('A1 models', 'F meets RC5 set', True)
+1381607 ('F nonempty', True)
+625055 ('RC5', 'classes', 'rank-2 count', 1, 'F meets rule set', True)
+484735 ('RC5', 'classes', 'rank-2 count', 2, 'F meets rule set', True)
+192599 ('RC5', 'classes', 'rank-2 count', 3, 'F meets rule set', True)
+79218 ('RC5', 'classes', 'rank-2 count', 4, 'F meets rule set', True)
+2503453 ('structure lemma S2/S3', True)

@@ -307,3 +307,22 @@ so the shared cell of p is its j-cell. Whether this configuration occurs in redu
 3.3 (Lemma 5.1: 'only its owner can take its values') survive it, is to be checked next round. The all-model checks of
 RC5 (d = 5, 6, round 757) passed, so the final theorem is not contradicted in that range; the finding concerns the
 written proof.
+
+## Round 835: finding A1 settled as a gap in the written proof (not a counterexample)
+
+Search (experiments/s22/r835_a1.py = r757_all.py plus A1 detection; random tight connected two-cell-group supports with a
+2-SAT-feasible PIM, all reduced models up to a cap): the A1 configuration (p rank 2 with rank-2 owner r = q_p, and a
+typed group g = q_r whose two values in the type's coordinate are shared with a cell of p and a cell of r) occurs in
+27876 of 1978186 models at d = 5 (14105 supports, r835_a1_d5.txt) and 25610 of 1381607 at d = 6 (12388 supports,
+r835_a1_d6.txt). In every A1 model the RC5 rule set still meets the feasible set F (rank-2 choices extendable by some
+admissible choice for the typed groups to a PIM). So Lemma F is not contradicted; the written proof is incomplete.
+Where it breaks: in A1 the shared cell of p is its j-cell x (b_x on {j_p}), and x's b-value is shared with the typed
+group g, not with the owner. Lemma 5.1 ('the unpicked j-cell of a shielded group loses at most one value: only its
+owner can take its values') and the assembly statement 'between rank-2 and typed groups only through owners' both use
+3.3 (iii) for this case. Concretely x can lose its b-value to g's pick and its c-value to a pick of the group of its
+c-partner z; the analysis gives c_x[j_p] != 0 (by (S1) and (D) at j_p) and restricts z: z cannot be in r unless
+c_x is on {j_p}, not in a type-c group (its index would be j_p = i_r), and a rank-2 z must be a sibling (same owner)
+or the 2-cycle partner; but z in a type-b group (sharing a c-value, which is not a cross-type contact) is not excluded.
+So the typed choices of RC5 (R158 orientation) must be shown to avoid picking both x's b-partner in g and its c-partner,
+which the written proof does not do. Status of Lemma F: the proof as written has this gap (F109); the statement is
+supported by the all-model checks (round 757, and the A1 models above).

@@ -1,0 +1,10 @@
+d 5 supports 14105
+1950310 ('A1 configuration present', False)
+27876 ('A1 configuration present', True)
+27876 ('A1 models', 'F meets RC5 set', True)
+1978186 ('F nonempty', True)
+1167015 ('RC5', 'classes', 'rank-2 count', 1, 'F meets rule set', True)
+547643 ('RC5', 'classes', 'rank-2 count', 2, 'F meets rule set', True)
+221678 ('RC5', 'classes', 'rank-2 count', 3, 'F meets rule set', True)
+41850 ('RC5', 'classes', 'rank-2 count', 4, 'F meets rule set', True)
+3101214 ('structure lemma S2/S3', True)

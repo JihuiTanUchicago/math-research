@@ -552,3 +552,6 @@ Lemma 3.3 (iii) of proofs/LEMMA_F_PROOF_CLAUDE.md ('no segment through typed gro
 rank-2 group', for p with rank-2 owner q_p) is proved only when the target r is not q_p. Open: does a free typed group
 g = q_{q_p} with one b-value shared with the j-cell of p and the other with q_p occur in reduced solutions on tight
 supports, and if so, do Lemma 5.1 and RC5 survive it? (RC5 passed the all-model checks at d = 5, 6.)
+
+A1 update (round 835): the configuration occurs (27876 models at d = 5, 25610 at d = 6); RC5 still meets the feasible set
+in all of them; the written proof of Lemma 5.1 / the assembly misses this case (F109). Repair is the next task.

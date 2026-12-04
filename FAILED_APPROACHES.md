@@ -557,3 +557,13 @@ as the gap-counting argument of R136 does. For degree-<=2 cell graphs mixed Lemm
 question (Q(C_{2k+1}) <= k for all colourings, F057/C584), and R199 alone does not settle even the triangle W.
 Decision (round 829): close queue item 5 after 7 of its 10 rounds with the partial result (R198, R199, R202, R203,
 mixed Lemma F and read-off conjectures with 226 F_2 cases), and start item 6 (audit-support packages) in round 830.
+
+## F109 (round 835): gap A1 in the written proof of Lemma F
+
+The shielding lemma 3.3 (iii) of proofs/LEMMA_F_PROOF_CLAUDE.md fails to cover the case where the typed group
+g = q_{q_p} shares values with the j-cell of p and with q_p (finding A1, round 834). The configuration occurs (27876
+models at d = 5, 25610 at d = 6, experiments/s22/r835_a1.py), RC5 still works in all of them, but Lemma 5.1 and the
+assembly step 'rank-2 and typed groups interact only through owners' are not proved in this case. Lemma F's status:
+statement supported by all-model checks (d <= 6) and the d <= 6 computer proofs (R160, R173); the general written proof
+needs a repair of this case (planned: show that the R158 orientation of the typed groups can be chosen so that the
+j-cell of p is not surrounded, or extend RC5 with a rule for g).

@@ -841,3 +841,14 @@ Self-critique: (1) weakness: A1 may be harmless or a real gap; it must be settle
 groups are distinct; a walk with q_p = q_r? excluded since q_p is rank 2. Next round: search reduced solutions (with
 experiments/s22/r752_enumlib.py enum_models on random tight supports, d = 5, 6) for the A1 configuration; if found,
 check where 3.3 (iii) is used (Lemma 5.1, Section 6) and repair the argument; if never found, try to prove it impossible.
+
+Round 835 (queue item 6, round 6 of 10). Topic check: settle finding A1 in the Lemma F proof. Result: A1 occurs in
+reduced solutions (r835_a1.py; d = 5: 27876 models, d = 6: 25610), RC5 still meets the feasible set in all of them, so it
+is a gap in the written proof, not a counterexample (F109). Lemma F stays supported for d <= 6 by the computer proofs
+(R160, R173); for d >= 7 the general proof needs a repair. README row 15 updated.
+Self-critique: (1) weakness: the audit package for Lemma F cannot be completed as 'no gap' within the budget unless
+the repair succeeds. (2) literature: none. (3) error-prone: the A1 detector checks values in the type's coordinate
+only (b for type c, c for type b), matching the segment lemma; a cross-coordinate variant is not counted. Next round:
+attempt the repair: in A1, show that R158's orientation of H_c can be chosen so that g does not pick its cell at the
+b-value of p's j-cell, or that then the c-partner of the j-cell is not picked; test the candidate rule on the A1
+models with r835_a1.py extended to check the typed choices explicitly.
