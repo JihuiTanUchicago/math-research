@@ -357,3 +357,7 @@ R034: contraction of a vanishing quotient cubic forces the span of k active plan
 ### R034 simultaneous row obstruction
 
 R034: the rank-ten 00 continuation with 14 replayed mixed-row probes produced a model admitting both separate cubic completions. Three shared coefficient equations give 0=1 on that model. The fixed probes missed all 6960 historical assignments; a weight-two kernel test added 1872 historical rejections to the block filter offline. After 120 s the leaf is UNKNOWN; all 54 leaves remain pending. [Proof and reproducible outputs](experiments/exterior-lb/r034_generalization/decision_p7/MIXED_ORBIT_REPLAY.md).
+
+### R034 shared-edge elimination
+
+R034: two shared coefficients give a minimum-size cubic contradiction on the individually feasible rank-ten assignment. Exact elimination at a fixed edge agrees with direct elimination in 168 checks and rejects 217 archived assignments. The 336-member three-slot orbit misses all archived models; the matched rank-ten prefix 00 run timed out without a model. All 54 leaves remain open. [English proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/SHARED_EDGE_ELIMINATION.md).
