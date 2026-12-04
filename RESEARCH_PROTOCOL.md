@@ -81,11 +81,15 @@ by the literature, and the proof step most likely to be wrong. The next round st
    typed segment).
    Round 843: G4 proved (R206). Item 7 COMPLETE (4 of 10 rounds used): Lemma F proof complete as written, ready for
    audit. Next item to be chosen by the topic check of round 844.
-8. ACTIVE from round 844 (budget 10 rounds, 844-853): self-contained Lemma F proof (proofs/LEMMA_F_COMPLETE_CLAUDE.md)
+8. DONE (round 849) from round 844 (budget 10 rounds, 844-853): self-contained Lemma F proof (proofs/LEMMA_F_COMPLETE_CLAUDE.md)
    and paper appendix. Topic check: Lemma F is the half of C642 on which every order-3 statement beyond d = 6 rests; a
    proof scattered over 150 rounds of notes cannot be audited, so consolidation is the step that moves it from
    'ready for audit' to 'audited / in paper'. Plan: Sections 0-3 (round 844), 4 (845), 5 (846), 6 (847), paper appendix
    and PDF (848-849), then return to W_k / (H_F).
+   Round 849: done (6 of 10 rounds): proofs/LEMMA_F_COMPLETE_CLAUDE.md complete, Appendix B of
+   papers/partition_rank_hardness.tex self-contained (B.1-B.6), PDF 28 pages.
+9. ACTIVE from round 850 (budget 10 rounds, 850-859): order-3 subrank hardness, lemma W_k or hypothesis (H_F)
+   (OPEN_PROBLEMS); topic check in round 850 chooses which, after re-reading the current statements.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

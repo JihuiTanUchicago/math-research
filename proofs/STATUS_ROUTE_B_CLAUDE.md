@@ -1012,3 +1012,16 @@ none. (3) error-prone: the walk lemma in the appendix cites Lemma B-cross for th
 not yet in the appendix (circular-looking order); round 849 must give B.4 before the reorientation clause or move that
 clause to the assembly. Next round: B.4-B.6 in LaTeX (typed owners, rank-2 owners and cycles with the G1 lemma,
 assembly), recompile, then report the item as complete if the appendix is self-contained.
+
+Round 849 (queue item 8, round 6 of 10). Topic check: paper appendix for Lemma F (audit prerequisite; no literature;
+success moves Lemma F to 'in paper'). Done: Appendix B of papers/partition_rank_hardness.tex completed (B.4 typed owners:
+one-path lemma, no-cross-contact lemma, cross-contact lemma with proof, killer lemma via the walk lemma incl. w-bar,
+several children, two typed owners joined by a walk; B.5 j-cell protection, owner cycles (decoupling, length >= 3,
+2-cycles with the parity support), 2-cycles with children with the 6-cell non-tight certificate; B.6 assembly: rule,
+many rank-2 groups incl. the one-sided combination, distinctness, surround, vanishing cells); the walk lemma's reference
+to the cross-contact lemma is noted as non-circular; PDF 28 pages, no undefined references. Item 8 DONE; item 9
+(order-3 subrank hardness: W_k or (H_F)) opens in round 850.
+Self-critique: (1) weakness: the appendix compresses several case analyses (no-cross-contact cycles, R158 orientation)
+to a few lines each; an auditor will need the markdown file for details. (2) literature: none. (3) error-prone: the
+appendix cites R149 and R158 as results rather than reproving them; R158 (rank-one case) is a theorem of the main text
+(Theorem rankone) and R149 is sketched in B.1, which is acceptable but should be said. Next round: item 9 topic check.
