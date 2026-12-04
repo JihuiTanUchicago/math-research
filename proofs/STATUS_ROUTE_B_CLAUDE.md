@@ -997,3 +997,18 @@ this combination (killer route with q forced) needs one explicit sentence. (2) l
 treatment of a typed cell whose partner is a rank-2 cell cites 4.3 only; partners of the non-cross coordinate are rank-2
 cells only via 2.1 (vector in Pi_p and on e_{i_g}), i.e. cross contact again, so it is complete, but the sentence should
 say so. Next round: fix (1) and (3), then start the paper appendix (papers/partition_rank_hardness.tex) and recompile.
+
+Round 848 (queue item 8, round 5 of 10). Topic check: consolidated Lemma F proof and paper appendix (audit
+prerequisite; no literature; success moves Lemma F to 'in paper'). Done: (a) 6.2 now treats a one-sided p whose forcing
+group q lies on an exceptional walk (a forced q cannot point toward the child's value, since j_p would lie in
+Pi_r = {i_r, i_p}; so the requirements agree), and 6.4 states that a rank-2 partner of a typed cell in its type
+coordinate is always a cross contact; (b) papers/partition_rank_hardness.tex: new Appendix B 'Proof of Lemma F' with
+B.1 setting and reduction (diagonal form, rules Z, D, O, S, reduction R149), B.2 single-group and sharing lemmas, B.3
+propagation, segment and walk lemmas with proofs, B.4 started (cross contact lemma stated); main-text proof outline now
+points to the appendix and mentions the self-audit; PDF recompiled (25 pages). pequalnp recheck (HEAD c04ffc7,
+unchanged): no overlap.
+Self-critique: (1) weakness: Appendix B.4-B.6 are still a pointer; the appendix is not yet self-contained. (2) literature:
+none. (3) error-prone: the walk lemma in the appendix cites Lemma B-cross for the cross-contact partner, whose proof is
+not yet in the appendix (circular-looking order); round 849 must give B.4 before the reorientation clause or move that
+clause to the assembly. Next round: B.4-B.6 in LaTeX (typed owners, rank-2 owners and cycles with the G1 lemma,
+assembly), recompile, then report the item as complete if the appendix is self-contained.

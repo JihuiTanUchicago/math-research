@@ -374,6 +374,12 @@ that end behaves like a path end, and the protection of p'''s unpicked cell is 4
 p are with q only (2.1(a)). Hence 4.1-4.3 hold verbatim in the general setting, with the additional constraints of
 4.4-4.6 at the ends of the exceptional walks; non-exceptional walks contain no other rank-2 value, so different
 constraints never compete for one walk.
+Combination with a one-sided p (4.1). If p is one-sided, the forcing group is q, forced toward p's value. The only
+exceptional walk that contains q is a killer route (4.4) joining a value of p to the j-cell value of a child r; a G4
+walk consists of free groups, so it does not contain a forced q. A forced q cannot point toward the child's value: by
+3.1 its index j_p would lie in the support of that vector, within Pi_r = {i_r, i_p}, and j_p = i_r would make q = r
+rank 2. So forced q points toward p's value, covers it, and leaves the child's value uncovered: the two requirements
+agree (and no killer arises from a forced q, since a killer needs q to cover the child's value).
 
 6.3 Distinct values. Rank-2/rank-2: a value shared by two rank-2 groups lies on the j-cell of a child and the i-cell of
 its owner, on j-cells of siblings, or on cells of a 2-cycle or of adjacent cycle groups (2.1(b)); picked non-j-cells
@@ -384,7 +390,10 @@ oriented away from picked rank-2 values (6.1). Typed/typed: R158 orientations.
 6.4 No surrounded cell. Unpicked rank-2 cells: 4.2-4.4 (typed owner), 5.1 (j-cells with rank-2 owner), 5.4-5.6 (cycles).
 Unpicked typed cells: R158 (2): a surrounded typed cell is non-vanishing; if of type b, its b-partner is a type-b cell
 (two unit vectors e_{i_g}, e_{i_g'} equal: impossible), a type-c cell (bad, never picked) or a rank-2 cell (cross
-contact: its group's owner rule leaves that cell unpicked, 4.3); dually for type c.
+contact: its group's owner rule leaves that cell unpicked, 4.3); dually for type c. Explicitly: a rank-2 cell sharing
+the type-coordinate value of a typed cell carries the unit vector e_{i_g} in that coordinate, so by 2.1(a) this is a
+cross contact with the owner; a rank-2 cell sharing the other value of a typed cell is a walk start (3.4), not a
+partner that can complete a surround on its own, because the type-coordinate value is already uncovered.
 
 6.5 Vanishing typed cells (G2, round 758).
 (a) If a cell w has b_w = 0, every cell with the same b-value has a zero b-vector, hence vanishes. Picked cells are

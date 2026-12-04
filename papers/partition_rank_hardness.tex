@@ -503,7 +503,7 @@ On a cycle the coordinate planes of the groups are closed, so typed groups canno
 Over every field, if $Q(T)=d$ for a tensor $T$ with tight support whose first coordinate takes $d$ values, then the support has a perfect induced matching.
 \end{theorem}
 \begin{proof}[Proof outline]
-By R149 it suffices to treat connected supports with two cells per group and a reduced solution of the four rules. A uniform rule chooses one cell per group: typed groups as in Theorem~\ref{thm:rankone}; a rank-$2$ group whose owner is rank $2$, and every leaf of the owner forest, takes the cell without a vector supported exactly on its second index; groups on owner cycles as in Theorem~\ref{thm:cycles}; a group with a rank-one owner takes its other cell exactly when the cell with a vector on its representative coordinate would take both values of a child's degenerate cell (a ``killer''). The ingredients are: a single-group structure lemma (no mixed cells, at most one cell with a vector exactly on each coordinate), a sharing lemma (values are shared between rank-$2$ groups only along the owner relation, on coordinate lines), a segment lemma (a walk through free rank-one groups between rank-$2$ groups uses only their owners), shielding (groups with rank-$2$ owners cannot be reached by rank-one groups), the killer lemma, and the cycle analysis; tightness enters only through two parity obstructions, the $4$-cell support of Theorem~\ref{thm:cycles} and a $6$-cell support arising when a $2$-cycle has children. The full proof is in \texttt{proofs/LEMMA\_F\_PROOF\_CLAUDE.md}; the rule was checked on all enumerated reduced solutions ($4{,}221{,}758$ for $d=5$ and $3{,}092{,}170$ for $d=6$, with capped enumeration) and Theorem~\ref{thm:r173} gives an independent exhaustive check for $d\le6$.
+By R149 it suffices to treat connected supports with two cells per group and a reduced solution of the four rules. A uniform rule chooses one cell per group: typed groups as in Theorem~\ref{thm:rankone}; a rank-$2$ group whose owner is rank $2$, and every leaf of the owner forest, takes the cell without a vector supported exactly on its second index; groups on owner cycles as in Theorem~\ref{thm:cycles}; a group with a rank-one owner takes its other cell exactly when the cell with a vector on its representative coordinate would take both values of a child's degenerate cell (a ``killer''). The ingredients are: a single-group structure lemma (no mixed cells, at most one cell with a vector exactly on each coordinate), a sharing lemma (values are shared between rank-$2$ groups only along the owner relation, on coordinate lines), a segment lemma (a walk through free rank-one groups between rank-$2$ groups uses only their owners), shielding (groups with rank-$2$ owners cannot be reached by rank-one groups), the killer lemma, and the cycle analysis; tightness enters only through two parity obstructions, the $4$-cell support of Theorem~\ref{thm:cycles} and a $6$-cell support arising when a $2$-cycle has children. The full proof is in Appendix~\ref{app:lemmaF} and \texttt{proofs/LEMMA\_F\_COMPLETE\_CLAUDE.md}; a self-audit (R204--R206) closed a gap in the earlier written version (the configuration A1, where a typed group reaches the degenerate cell of a group whose owner is rank $2$); shielding is replaced by the walk lemma (Lemma~\ref{lem:B-walk}); the rule was checked on all enumerated reduced solutions ($4{,}221{,}758$ for $d=5$ and $3{,}092{,}170$ for $d=6$, with capped enumeration) and Theorem~\ref{thm:r173} gives an independent exhaustive check for $d\le6$.
 \end{proof}
 
 With Theorem~\ref{thm:lemmaF}, route (B) below depends only on Lemma~K. Natural read-off rules for these and a Laplace-expansion induction (fullness passes to $Z-G_q$ for suitable $q$, R159) fail on rare instances (F070--F078).
@@ -538,6 +538,85 @@ For fixed $q$ and $r$, deciding $Q(T)\ge r$ over $\mathbb F_q$ takes time $n^{O(
 Exact partition rank over $\mathbb F_2$ by SAT (all bipartitions, all multisets of term types; archive scripts \texttt{experiments/s22/r537\_copy.py}, \texttt{r538\_check.py}): $d=4$: 320 random $T$ with $n\le4$, 30 adversarial $T$ supported on the $z$-indices of a random linear form, 5 dense $n=4$; $d=5$: 115 random $T$ with $n\le3$. In all 470 cases $\prk(C_k(T))=\sr(T)$.
 
 Further checks: labelled gadgets and gap bounds (\texttt{r541\_gap.py}, \texttt{r542\_*.py}); graph instances for R100--R101 (\texttt{r555\_graph.py}, \texttt{r557\_dcol.py}); point counts for geometric rank (\texttt{r565\_gr.py}, \texttt{r566\_gr.py}); exact counts and the trace construction for analytic rank (\texttt{r568\_count.py}, \texttt{r569\_ext.py}).
+
+\section{Proof of Lemma F}\label{app:lemmaF}
+This appendix gives the proof of Theorem~\ref{thm:lemmaF} in full; it follows \texttt{proofs/LEMMA\_F\_COMPLETE\_CLAUDE.md}, which also records the computer checks. All statements are pending independent audit.
+
+\subsection{Setting and reduction to patterns}
+Let $Z$ be a support with $d$ first-coordinate values (\emph{groups}), every second- and third-coordinate value in at most two cells, and two cells sharing at most one value (linear). A \emph{full restriction} of $T_Z$ is $(A,B,C)$ with $(A\otimes B\otimes C)T_Z=\langle d\rangle$. Write $b_x=Be_v$, $c_x=Ce_u$ for a cell $x=(p,v,u)$ and $M_p=\sum_{x\in p}b_xc_x^{\top}$.
+
+\begin{lemma}[diagonal form]\label{lem:B-diag}
+$Q(T_Z)=d$ iff there are $B,C$ such that every $M_p$ is diagonal and the $d\times d$ matrix $D$ whose rows are the diagonals of the $M_p$ is invertible.
+\end{lemma}
+\begin{proof}
+$A$ is invertible since the first flattening of $\langle d\rangle$ has rank $d$; writing $\langle d\rangle=\sum_p Ae_p\otimes M_p$, the $M_p$ span the space of the slices $E_{ii}$, so they are diagonal and $D$ is invertible. Conversely, given such $B,C$, take $A=D^{-\top}$.
+\end{proof}
+
+Let $S_p$ be the support of $\operatorname{diag}M_p$ (nonempty). If $p=\{x,y\}$ and $|S_p|=2$, then $M_p$ has rank $2$, so $b_x,b_y,c_x,c_y$ lie in $\operatorname{span}\{e_i:i\in S_p\}$ (\emph{rank 2}). If $S_p=\{i\}$, then either $b_x,b_y$ are both multiples of $e_i$ (\emph{type b}) or $c_x,c_y$ are (\emph{type c}): if $b_x,b_y$ are independent, Sylvester's inequality gives $\operatorname{rank}[c_x\,c_y]\le1$, and the row space argument puts $c_x,c_y$ into $\langle e_i\rangle$. A singleton group has $b_x,c_x\in\langle e_i\rangle$. Hence the zero pattern of every full restriction satisfies, over every field:
+\begin{itemize}\setlength\itemsep{0pt}
+\item[(Z)] every group is rank $2$ with all four vectors supported in $S_p=\{i_p,j_p\}$, or rank $1$ with $S_p=\{i_p\}$ and a type;
+\item[(D)] for $i\in S_p$ some cell $x$ of $p$ has $b_x[i]c_x[i]\ne0$;
+\item[(O)] for $k\ne l$ the two products $b_x[k]c_x[l]$, $b_y[k]c_y[l]$ of $p=\{x,y\}$ are both zero or both nonzero;
+\item[(S)] the indices $i_p\in S_p$ can be chosen pairwise distinct ($D$ invertible).
+\end{itemize}
+Such a pattern is a \emph{reduced solution}. By R149 (a singleton group or a vanishing cell, i.e.\ a cell with a zero vector, in a minimal counterexample gives a smaller full support; components of a full support are full, since a set of $d_1$ independent rows of $D$ has an invertible $d_1\times d_1$ minor), it suffices to prove:
+
+\begin{theorem}\label{thm:B-main}
+Every reduced solution on a tight connected support with two cells per group yields a perfect induced matching.
+\end{theorem}
+
+Notation: $P$ is the set of rank-$2$ groups; for $p\in P$, $\Pi_p=\operatorname{span}(e_{i_p},e_{j_p})$ and the \emph{owner} $q_p$ is the group with $i_{q_p}=j_p$. A cell is \emph{vanishing} if one of its vectors is $0$. A non-vanishing cell of a type-c group is \emph{bad} if its $b$-value is shared with a non-vanishing cell of a type-b group (dually). $H_c$ is the graph on $b$-values with an edge for each type-c group and each rank-$2$ group; $H_b$ dually on $c$-values. Both have maximum degree $2$. A typed group is \emph{free} if both cells are non-vanishing and not bad, \emph{forced} otherwise (then exactly one cell is admissible, R158).
+
+\subsection{Single-group and sharing lemmas}
+\begin{lemma}[typed vectors]
+A non-vanishing cell of a type-b group $g$ has $b$-vector a nonzero multiple of $e_{i_g}$; dually for type c.
+\end{lemma}
+
+\begin{lemma}[structure lemma]\label{lem:B-struct}
+Let $p=\{x,y\}\in P$, $S_p=\{i,j\}$. Both cells are non-vanishing, and:
+(S1) if $b_x$ is supported in $\{i\}$, then $c_y$ is supported in $\{j\}$ (and the same with $b,c$ or $i,j$ exchanged);
+(S2) no cell has one vector on $\{i\}$ and the other on $\{j\}$;
+(S3) at most one cell has a vector exactly on $e_i$ (the \emph{$i$-cell}), at most one has a vector exactly on $e_j$ (the \emph{$j$-cell}), and they are different.
+\end{lemma}
+\begin{proof}
+(S1) $b_x[j]=0$, so by (D) at $j$, $b_y[j]c_y[j]\ne0$; (O) at $(j,i)$ pairs $b_x[j]c_x[i]=0$ with $b_y[j]c_y[i]$, so $c_y[i]=0$. (S2) If $b_x\in\langle e_j\rangle$ and $c_x\in\langle e_i\rangle$, (S1) gives $c_y\in\langle e_i\rangle$ and $b_y\in\langle e_j\rangle$, and then (D) at $j$ fails. (S3) Two $i$-cells would, by (S1), give each other vectors on $\{j\}$, contradicting (S2); a cell that is both an $i$-cell and a $j$-cell is excluded by (S2).
+\end{proof}
+
+\begin{lemma}[sharing]\label{lem:B-share}
+If groups $g\ne h$ share a value, its vector is common to both cells. (a) If a typed group $g$ shares a value \emph{across type} (type b a $b$-value, type c a $c$-value) with $p\in P$, then $i_g=j_p$, i.e.\ $g=q_p$ (\emph{cross contact}). (b) If $p\ne r\in P$ share a value, its vector lies in $\Pi_p\cap\Pi_r$; so $r=q_p$ (the $j$-cell of $p$ and the $i$-cell of $r$, vector on $e_{j_p}$), $p=q_r$, $j_p=j_r$ (siblings, vector on $e_j$, their $j$-cells), or $S_p=S_r$ (a $2$-cycle).
+\end{lemma}
+\begin{proof}
+(a) The vector is nonzero, lies on $\langle e_{i_g}\rangle$ and in $\Pi_p$, and $i_g\ne i_p$. (b) $\Pi_p\cap\Pi_r$ is spanned by the common indices, and $i_p\ne i_r$.
+\end{proof}
+
+\subsection{Propagation, segments and walks}
+\begin{lemma}[propagation, R158]\label{lem:B-prop}
+In a type-c group with non-vanishing cells, the $b$-vectors at its two values have the same support outside $i_g$, and one contains $i_g$. If one cell vanishes, the other $b$-vector is on $e_{i_g}$; if it is bad with partner index $r$, the other $b$-vector is supported in $\{i_g,r\}$ and contains $i_g$. Consequently, along a walk of free type-c groups starting at a forced group $f$, the index $i_f$ belongs to the support of every vector on the walk. Dually in $H_b$.
+\end{lemma}
+\begin{proof}
+(O) at $(l,i_g)$ for $l\ne i_g$, with $c$-vectors nonzero exactly at $i_g$, and (D) at $i_g$; the indices of the other groups on the walk differ from $i_f$ by (S).
+\end{proof}
+
+\begin{lemma}[segment lemma, R166]\label{lem:B-seg}
+A walk in $H_c$ through free type-c groups between values of $p,p'\in P$ has all its groups in $\{q_p,q_{p'}\}$; hence it has length at most $2$.
+\end{lemma}
+\begin{proof}
+Each index $I_t$ of a group on the walk lies in the support of a vector at one of its ends (Lemma~\ref{lem:B-prop}), hence in $S_p\cup S_{p'}$, and $I_t\ne i_p,i_{p'}$.
+\end{proof}
+
+\begin{lemma}[walk lemma, R204--R205]\label{lem:B-walk}
+Let $\gamma$ be a $c$-value whose vector has support $S$ containing no index of a type-b group, and let $\sigma=\gamma-g_1-v_1-\dots-g_k-v_k$ be the maximal walk in $H_b$ from $\gamma$ through free type-b groups. Then no forced group points toward $\gamma$ along $\sigma$, and $\sigma$ reaches a value of a rank-$2$ group $p'$ only in the \emph{exceptional} case $S=\{i_{p'}\}$, $k=1$, $g_1=q_{p'}$. Outside the exceptional case, reorienting $\sigma$ away from $\gamma$ changes only the coverage of $\gamma$ (now uncovered) and of $v_k$ (now covered by $g_k$, previously uncovered), creates no surrounded cell, and changes no other constraint of the construction. Dually in $H_c$.
+\end{lemma}
+\begin{proof}
+A forced source $f$ would put $i_f$, an index of a type-b group, into $S$ (Lemma~\ref{lem:B-prop}). If $\sigma$ reaches $v_k$ of $p'$, each $I_t$ lies in $S$ or in $\Pi_{p'}$; as $I_t\notin S$ and $I_t\ne i_{p'}$, all $g_t=q_{p'}$ and $k=1$; the vectors at $\gamma$ and $v_1$ agree outside $j_{p'}\notin S$, so $S\subseteq\{i_{p'}\}$. For the reorientation: in any valid orientation in which $g_1$ covers $\gamma$, each $g_t$ covers $v_{t-1}$, and beyond $v_k$ there is a path end or a forced group pointing away (a rank-$2$ value is excluded, and a type-c cell at $v_k$ would make $g_k$'s cell bad), so $v_k$ is uncovered. After reversal, a newly unpicked cell of $g_t$ keeps its $b$-value (on $e_{i_{g_t}}$) uncovered: its $b$-partner is of type b (two different unit vectors: impossible), of type c (bad, never picked), or of a rank-$2$ group $p''$ (cross contact, $g_t=q_{p''}$, and that cell of $p''$ stays unpicked by Lemma~\ref{lem:B-cross} below). The other cell at $v_k$, if any, belongs to a forced group and is vanishing (no condition) or bad (its $b$-partner is bad, never picked).
+\end{proof}
+
+\subsection{Groups with a typed owner}
+Let $p=\{x,y\}\in P$, $S_p=\{i,j\}$, with typed owner $q$ ($i_q=j$). An unpicked cell is \emph{safe} if one of its two values (besides its group) is uncovered by the picked cells.
+\begin{lemma}[cross contact, R165]\label{lem:B-cross}
+Suppose $q$ has type b and a non-vanishing cell $w$ of $q$ has $b_w=b_x$ (the type-c case is dual). Then $b_x$ is on $e_j$, $c_y$ is supported in $\{i\}$, $c_x[j]\ne0$ and $b_y[i]\ne0$; $y$ has no cross contact. With $p$ on $y$, typed orientations exist in which $x$ is safe.
+\end{lemma}
+The proof of Lemma~\ref{lem:B-cross}, the one-path lemma (R164), the killer lemma (R168, with the walk lemma replacing the shielding argument), the cases of several children and of two typed owners joined by a walk (R206), the rank-$2$ owner and cycle cases (R169--R171, R205, and the $2$-cycle-with-children lemma), and the assembly are given in \texttt{proofs/LEMMA\_F\_COMPLETE\_CLAUDE.md}, Sections~4--6, and will be added here.
 
 \section*{References}
 \begin{itemize}\setlength\itemsep{0pt}\item S.~Kopparty, G.~Moshkovitz, J.~Zuiddam, Geometric rank of tensors and subrank of matrix multiplication, Discrete Analysis 2023.\item A.~Cohen, G.~Moshkovitz, Structure vs.\ randomness for bilinear maps, arXiv:2102.04657.
