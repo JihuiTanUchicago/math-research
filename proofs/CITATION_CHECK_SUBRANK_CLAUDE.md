@@ -10,4 +10,8 @@
 | CC | 95/94 for 3-DM, 48/47 for 4-DM (instances with two occurrences per element) | round 891: ECCC TR03-026 abstract states exactly these factors; journal version TCS 354(3) 2006, 320-338 (portal page) |
 | HSSeccc, HSS | 30/29 (5-DM), 23/22 (6-DM), Omega(k/ln k) | round 891: ECCC TR03-020 abstract (also 54/53 for 4-DM, not used); HSS Comput. Complexity 15(1) 2006, 20-39 gives Omega(k/ln k) |
 | README row 9 | 'APX-hard' wording | consistent with the paper's inapproximability statements (round 891) |
-| Strassen87, Hastad, BILPS, Karp, CFKLMPPS, CGZgap, GZ, DMZ, Dieudonne | various | to check (full referee session running) |
+| BILPS | slice rank of order-3 tensors NP-hard | round 892: arXiv:1911.02534, Section 8.1 (membership in slice rank varieties NP-hard; Section 2.5 overview) |
+| Hastad | tensor rank NP-complete | standard (J. Algorithms 11 (1990) 644-654); title states the result |
+| Karp | 3-DM NP-complete | standard (Karp 1972 list) |
+| Theorem 2 / Corollary 3 orders | k-DM -> order k+1 (3-DM -> 4, 4-DM -> 5, 5-DM -> 6, 6-DM -> 7) | round 892: consistent with thm:det (order k+1) and cor:hard |
+| Strassen87, CFKLMPPS, CGZgap, GZ, DMZ, Dieudonne | various | to check |
