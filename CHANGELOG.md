@@ -2289,3 +2289,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 908: final Appendix B review processed (complete up to fixable gaps); R-1..R-7 applied to papers/subrank_complexity.tex (22 pages, recompiled); R216 note; fix-check review launched.
 - Round 908 (cont.): fix-check review (all fixes correct); E1-E4 applied; papers/subrank_complexity.pdf recompiled; item 16 closed.
 - Round 909: item 17 started (submission packaging): Appendix C (computations) in papers/subrank_complexity.tex, recompiled; checklist proofs/SUBMISSION_SUBRANK_CLAUDE.md; pequalnp recheck 5171dc9, no overlap.
+- Round 910: item 17 steps 3-4: abstract/introduction claims checked and corrected; appendix notation fixes; papers/subrank_complexity.pdf recompiled.
