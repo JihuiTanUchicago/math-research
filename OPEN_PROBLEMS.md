@@ -602,3 +602,11 @@ geometric rank (which is tight for border subrank).
 
 G873 update (round 874): closed in writing by the consistency lemma R214 (paper Lemma lem:B-cons): one uniform rule (non-j-cell, except the j-cell for killers) satisfies every lemma; killer exclusive with one-sided, cross contact and G4; exceptional walks unique per typed group. Under independent review (proofs/REVIEW_CONS_AGENT.md). Lemma F status: complete as written, PENDING AUDIT, pending that review.
 G873 update (round 883): B-killsib reviewed, no false claim; G873 closed and reviewed. Lemma F: complete as written, all parts reviewed by separate sessions, PENDING AUDIT.
+
+## G898: both-cycles case of Lemma B-nocross with forced groups (round 898)
+For p in P with typed owner o and no cross contact, if both edges of p lie on cycles (of p and typed groups) in H_c'
+and H_b', the cycle of the type other than o's may carry forced groups pointing away from p; the written argument
+(Lemma B-toggle covers only free cycles) does not exclude this. Tests: the configuration never occurs (d = 3 exhaustive,
+6200 patterns; d = 4 sample, 1632 patterns; experiments/s22/r896_toggle.py mode 'both'). The same point affects the
+path claim in Lemma B-killsib(c). Independent attack launched (proofs/REVIEW_TOGGLE_AGENT.md). Lemma F status: complete
+except G898, PENDING AUDIT.

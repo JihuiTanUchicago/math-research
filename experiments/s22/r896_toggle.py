@@ -20,6 +20,8 @@ def comp_cycle(edges, start):
     # a connected max-degree-2 multigraph is a cycle iff #edges == #vertices
     return sorted(seen) if len(seen)==len(verts) else None
 FREEONLY=False
+FORCEDCHECK=False
+BOTHCHECK=False
 def check(cells,d,sol):
     t=sol['type']; ip=sol['i']; own={ip[g]:g for g in range(d)}
     R2=[p for p in range(d) if t[p]=='R2']
@@ -36,21 +38,32 @@ def check(cells,d,sol):
         f=1 if t[g]=='c' else 2; other='b' if t[g]=='c' else 'c'
         return any(y!=x and cells[y][f]==cells[x][f] and t[y//2]==other and not van(y) for y in range(2*d))
     def free(g): return not any(van(x) or badcell(x) for x in (2*g,2*g+1))
-    bad=[]
+    bad=[]; both={}
     for gtype,f in (('c',1),('b',2)):
         edges={g:(cells[2*g][f],cells[2*g+1][f]) for g in range(d) if t[g] in (gtype,'R2')}
         for p in R2:
             if p in oncyc: continue
             cyc=comp_cycle(edges,p)
             if cyc is None: continue
+            if BOTHCHECK:
+                if owner[p] in R2 or any(t[g]=='R2' for g in cyc if g!=p): continue
+                both.setdefault(p,set()).add(gtype); continue
+            if FORCEDCHECK:
+                if owner[p] in R2 or any(t[g]=='R2' for g in cyc if g!=p): continue
+                forced=[g for g in cyc if g!=p and not free(g)]
+                if any(g!=owner[p] for g in forced): bad.append(('forced',gtype,p,cyc,owner[p],forced))
+                continue
             if FREEONLY and not all(free(g) for g in cyc if t[g]!='R2'): continue
             others=[g for g in cyc if g!=p]
             ok = others==[] or (others==[owner[p]] and t[owner[p]]==gtype)
             if not ok: bad.append((gtype,p,cyc,owner[p],[t[g] for g in cyc]))
+    if BOTHCHECK:
+        for p,ts in both.items():
+            if len(ts)==2: bad.append(('both',p))
     return bad
 if __name__=="__main__":
     import builtins
-    d=int(sys.argv[1]); mode=sys.argv[2]; K=int(sys.argv[3]); pim=sys.argv[4]; globals()['FREEONLY']=len(sys.argv)>5
+    d=int(sys.argv[1]); mode=sys.argv[2]; K=int(sys.argv[3]); pim=sys.argv[4]; globals()['FREEONLY']=len(sys.argv)>5 and sys.argv[5]=='free'; globals()['FORCEDCHECK']=len(sys.argv)>5 and sys.argv[5]=='forced'; globals()['BOTHCHECK']=len(sys.argv)>5 and sys.argv[5]=='both'
     M=list(matchings(2*d)); seen=set(); st=dict(sup=0,pat=0,cyc=0,bad=0)
     pairs=itertools.product(M,M) if mode=='all' else ((random.choice(M),random.choice(M)) for _ in range(int(mode)))
     for mb,mc in pairs:
