@@ -2145,3 +2145,4 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 
 Of 120 choices, 104 now have checked local refutations and 16 remain pending. Eleven prior proofs transfer by affine image inclusion. The unrestricted rank-12 prefix 02 remains UNKNOWN and all 54 global leaves remain open. [English proof and reproducible audit](experiments/exterior-lb/r034_generalization/decision_p7/TRIPLE_CORE_TRANSFER.md).
 - Round 802: seed-191 support has Q < 3 over F_5 (exact, R188); F_3 batch restarted; pequalnp recheck: no overlap.
+- Round 803: R189 (hard support = polarized Segre map, compact criterion, GR = 3); paper updated with F_5 and R189.

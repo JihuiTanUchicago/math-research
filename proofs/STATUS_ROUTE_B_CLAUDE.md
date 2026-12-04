@@ -469,3 +469,14 @@ segment with found = 0; the final segments printed DONE after 2893488 counted so
 this support has Q < 3 over F_2, F_3 and F_5. The F_3 batch over the remaining 29 sampled supports was restarted.
 pequalnp recheck (round 802): 'L-meta-137599 (#164624)', Outside L_meta 56825, V_meta 31870, L_lib 6710, R_meta 3949,
 L_pcx 539, L_gct 121, L_clb 112; 6 tensor/matching/induced-named files, unchanged; no overlap.
+
+Round 803: R189 (PENDING AUDIT). The hard seed-191 support is, up to permuting the indices of each leg, the polarized
+Segre map S: (U + V) x (U + V) -> U (x) V, S((a, b), (d, c)) = a c^T + d b^T with U = V = F^2 (checked by an explicit
+permutation of the three legs). Its geometric rank is 3 (the zero set {S(x, z) = 0} has dimension 5: the components
+{a = 0 or c = 0} x {b = 0 or d = 0} of dimension 4, and the rank-one coincidences a c^T = -d b^T of dimension 5), so the
+geometric-rank bound does not give Q <= 2. Q(S) >= 3 iff there are x_i = (a_i, b_i), z_j = (d_j, c_j) and a nonzero
+2 x 2 matrix k with N_ij = a_i c_j^T + d_j b_i^T in span(k) for i != j and det[N_11, N_22, N_33, k] != 0; the group
+GL_2 x GL_2 acts by (g a, h b, h c, g d), so k in {E_11, I}, and for fixed x's the z_j are found by linear algebra and
+the determinant is multilinear. This compact criterion should make F_7 and larger fields feasible and is the natural
+starting point for a proof over every field. The paper's Lemma K paragraph now records the F_5 result and R189.
+F_3 batch over the 29 remaining sampled supports: running (support 2 in progress).

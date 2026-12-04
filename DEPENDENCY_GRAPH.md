@@ -602,3 +602,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R186 <- linear algebra; uniform codimension-one form: offdiag(M_g) = u_g X and det[diag(M_g); u] != 0.
 - R187 <- R186; full-circuit case as affinely independent points on a determinantal surface.
 - R188 <- R186; exact finite-field C642 checks at d = 4 by linear solving in (c, X).
+- R189 <- R186, R188; the hard d = 4 support is the polarized Segre map S((a,b),(d,c)) = a c^T + d b^T; compact Q >= 3 criterion.
