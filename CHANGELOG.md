@@ -2287,3 +2287,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 906: R160 orbit 13 reproduced with an independent encoder (identical counts); partition paper Appendix B replaced by a pointer to the subrank paper (23 pages).
 - Round 907: R160 orbit 7 reproduced (identical); README rows for the partition paper; item 17 planned (submission packaging + Lemma K idea thread); pequalnp recheck, no overlap.
 - Round 908: final Appendix B review processed (complete up to fixable gaps); R-1..R-7 applied to papers/subrank_complexity.tex (22 pages, recompiled); R216 note; fix-check review launched.
+- Round 908 (cont.): fix-check review (all fixes correct); E1-E4 applied; papers/subrank_complexity.pdf recompiled; item 16 closed.

@@ -158,14 +158,14 @@ by the literature, and the proof step most likely to be wrong. The next round st
    verified at source), novelty checks (R215 found known: KMZ Thm 6.1; ECCC TR25-131 no overlap), Section B.0
    (definitions and the rule), R216 (Lemma B-toggle) replacing a false sentence. Open: gap G898 (both-cycles case),
    the many-rank-2 assembly paragraph, the referee's remaining structural points (forward references, asserted steps).
-16. ACTIVE from round 900 (budget 10 rounds, 900-909): systematic verification of Appendix B (Lemma F).
+16. CLOSED round 908 (budget 900-909): systematic verification of Appendix B (Lemma F). Final independent review: complete up to fixable gaps, no false statement (proofs/REVIEW_APPB_FINAL_AGENT.md); fixes R-1..R-7 applied and confirmed correct by a second referee (proofs/REVIEW_APPB_FIXCHECK_AGENT.md), its exposition items E1-E4 applied.
    Topic check: Lemma F is half of the order-3 NP-hardness route and the paper's main open-ended claim; three written
    gaps were found in a week, so only a systematic rewrite makes it certifiable. Steps: (i) a complete, linear proof of
    Theorem B-main in proofs/LEMMA_F_V2_CLAUDE.md, every case named and proved, no forward references; (ii) a
    pattern-level regression checker verifying each lemma's statement on patterns up to d = 5 (sampled); (iii) close
    G898 and the many-rank-2 paragraph; (iv) independent review, then replace Appendix B in both papers. Fallback if
    not closed: state Lemma F in the paper as a theorem for d <= 6 (computer-verified, R160, R173) plus a conjecture.
-17. NEXT after item 16 (planned round 907; budget 10 rounds). Topic checks:
+17. ACTIVE from round 909, after item 16 (planned round 907; budget 10 rounds). Topic checks:
    (i) Lemma K (deletion lemma; with Lemma F it gives NP-hardness of order-3 subrank, the archive's headline open
    problem): impact very high, probability of success in 10 rounds low (estimate 5-10%; three routes failed, F111-F113;
    no new idea yet). (ii) Submission packaging of papers/subrank_complexity.pdf (arXiv-ready: author block decided by

@@ -1449,3 +1449,4 @@ Self-critique: (1) Item 17's choice favours packaging over research; justified b
 ## Round 908
 Topic check: item 16 round 9: the final Appendix B review arrived (verdict: complete up to fixable gaps, no false statement); all required changes R-1 to R-7 applied to the paper and recompiled (22 pages); a fix-check referee is launched, and item 16 closes when it confirms the fixes.
 Self-critique: (1) The new (vi) argument in the order paragraph (no (b0) in the graph not of o's type) is stated in one sentence; it is the most error-prone new text. (2) The B-rankone rewrite at pattern level silently assumes typed vectors for the partner of a bad cell; check it is stated. (3) The fixes themselves are unreviewed; closing item 16 before the fix-check would break the review-before-use rule.
+Round 908 (cont.): fix-check returned: all fixes correct, no new gap; E1-E4 applied; item 16 CLOSED (complete up to fixable gaps, fixed). Item 17 active from round 909.

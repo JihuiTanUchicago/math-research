@@ -144,3 +144,6 @@ Verdict received: complete up to fixable gaps. All required changes applied to p
 | R-7 | E | B-cross forced-cycle case shortened (k = 0 by B-toggle). |
 
 Fix-check: independent referee launched round 908, report to proofs/REVIEW_APPB_FIXCHECK_AGENT.md.
+
+## Response to proofs/REVIEW_APPB_FIXCHECK_AGENT.md (round 908)
+All R-1..R-7 fixes confirmed present and correct, no new gap. Exposition items applied: E1 (vanishing cross contact reworded as harmless contact, consistent with the definition in B-share(a)); E2 (B-jcell no-j-cell case cites (R1) instead of B-cons(a), covers p' = p, statement extended); E3 (remaining r' bad-partner indices renamed l'); E4 (order item (i) lists (D), (O), (S); item (ii) lists B-onepath-B-cross, with B-G4 using only (P2)). E5 (optional) left for item 17's final notation pass.
