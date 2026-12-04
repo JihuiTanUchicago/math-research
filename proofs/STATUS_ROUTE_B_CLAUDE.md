@@ -499,3 +499,15 @@ skipped). Hence C642 at d = 4 on this class holds over every field (R192, PENDIN
 machinery of rounds 759-803 is superseded for d = 4 by this classification; next targets: d = 5 (classify the
 nu_ind = 3 supports and apply the split-determinant method, which needs the 4 x 4 minors of the slice pencils), and
 the excluded cases (a-values with one cell, disconnected supports).
+
+Round 806. (1) README highlights updated (rows 17-20: R186-R188, R191, R190, R192) and 'What is still open'.
+Literature: Kopparty-Moshkovitz-Zuiddam state that determining the (non-border) subrank of the matrix multiplication
+tensors remains open; no statement of Q(<2,2,2>) = 2 was found (LITERATURE.md). (2) d = 5 classification by sampling
+(experiments/s22/r806_types.py, networkx WL/VF2 isomorphism under value and leg permutations): sanity check at d = 4
+reproduces exactly 2 types (40 samples: 29 and 11); at d = 5 with nu_ind = 3, 400 sampled supports fall into 10
+isomorphism types (counts 38, 29, 39, 41, 41, 56, 69, 17, 39, 31); 5 types have a leg with 6 values (a value in one
+cell). (3) The R190/R191 mechanism does not transfer verbatim: for all 10 types and all three choices of output leg the
+gcd of the 4 x 4 minors of the slice pencil is 1 (r806_gcd.py), so det R on k^perp is not forced to contain a fixed
+factor; the d = 5 argument must use the vectors X, Z in Cauchy-Binet, or induction from d = 4. pequalnp recheck
+(round 806): 'L-lib-12231 (#165388)', Outside L_meta 56966, V_meta 31872, L_lib 6816, R_meta 3949, L_pcx 539, L_gct
+121, L_clb 112; tensor/matching/induced-named files unchanged; no overlap.

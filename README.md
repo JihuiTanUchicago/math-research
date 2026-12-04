@@ -55,11 +55,15 @@ Proof notes compiled to PDF: [coordinate_inversion.pdf](proofs/coordinate_invers
 | 13 | Order-3 subrank on tight supports: Q ≥ 2 is decidable in polynomial time (iff an induced 2-matching exists) | R135 | PENDING AUDIT |
 | 14 | Order-3 subrank: NP-hard on tight degree-2 supports **if** conjecture C642 (Q = induced matching number) holds | R136, R145 | CONDITIONAL on C642 |
 | 15 | Lemma F: Q(T) = d (full) on a tight support implies a perfect induced matching (one half of C642) | R164–R173 | PENDING AUDIT |
-| 16 | Lemma K tools: circuit propagation, binomial lattice rule, linear substitution propagator and reduced exact check decide every hard d = 4 pattern found so far; independence of the diagonals is necessary (two relaxed-feasible patterns, F098) | R174–R182 | PENDING AUDIT (computational; d = 4 certificate in progress) |
+| 16 | Lemma K tools: circuit propagation, binomial lattice rule, linear substitution propagator and reduced exact check decide every hard d = 4 pattern found so far; independence of the diagonals is necessary (two relaxed-feasible patterns, F098) | R174–R182 | PENDING AUDIT (computational) |
+| 17 | Uniform form of codimension-one restrictions: offdiag(M_g) = u_g X for all groups with one determinant condition; exact finite-field certificates by linear algebra | R186–R188 | PENDING AUDIT |
+| 18 | The 2 x 2 matrix multiplication tensor has subrank 2 over every field (its border subrank is 3). Kopparty–Moshkovitz–Zuiddam state that the subrank of the matrix multiplication tensors remains open | R191 | PENDING AUDIT |
+| 19 | The polarized Segre tensor (a, b), (d, c) -> a c^T + d b^T has subrank 2 over every field (split-determinant method) | R189, R190 | PENDING AUDIT |
+| 20 | C642 (subrank = induced matching number) holds at d = 4 for tight connected supports with two cells per group and every value in at most two cells, over every field: the nu_ind = 2 supports are exactly the two tensors of rows 18 and 19 | R192 | PENDING AUDIT |
 
 ## What is still open
 
-The main open problem is NP-hardness of **order-3 subrank** (the case closest to matrix multiplication). By results 14 and 15 it reduces to Lemma K (C698): if Q < d, one value of the first coordinate can be deleted without lowering Q. Our current work is a complete computer-assisted certificate of the d = 4 case (see [proofs/STATUS_ROUTE_B_CLAUDE.md](proofs/STATUS_ROUTE_B_CLAUDE.md)).
+The main open problem is NP-hardness of **order-3 subrank** (the case closest to matrix multiplication). By results 14 and 15 it reduces to Lemma K (C698): if Q < d, one value of the first coordinate can be deleted without lowering Q. The d = 4 case of C642 is now proved on the two-cell-group class (result 20); the next steps are d = 5 and the cases with one-cell groups or disconnected supports (see [proofs/STATUS_ROUTE_B_CLAUDE.md](proofs/STATUS_ROUTE_B_CLAUDE.md) and [proofs/SEGRE_SUBRANK_CLAUDE.md](proofs/SEGRE_SUBRANK_CLAUDE.md)).
 
 None of these results proves a circuit lower bound or separates complexity classes; they concern the complexity of evaluating tensor measures that are used as tools in lower-bound arguments.
 

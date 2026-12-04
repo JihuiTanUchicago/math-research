@@ -293,3 +293,11 @@ open-goat/pequalnp-proofs at 'L-lib-11359 (#163473)' (2026-12-04 +0200): Outside
 ## Round 802: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-meta-137599 (#164624)' (2026-12-04 +0200): Outside L_meta 56825, V_meta 31870, L_lib 6710, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112. Tensor/matching/induced-named files unchanged. No overlap.
+
+## Round 806: subrank of 2 x 2 matrix multiplication
+
+Kopparty-Moshkovitz-Zuiddam (arXiv:2002.09472, Discrete Analysis 2023) determine the border subrank of <m,m,m> (= ceil(3m^2/4), Strassen's lower bound) and write that it remains open to determine the subrank (non-border) of the matrix multiplication tensors; earlier upper bound m^2 - m (Christandl-Lucia-Vrana-Werner). Our R191 gives Q(<2,2,2>) = 2 over every field (below the border subrank 3). Searches (standard and extended) found no statement of this value; it may be folklore, so it is recorded as "not found", not as new beyond doubt.
+
+## Round 806: pequalnp recheck
+
+open-goat/pequalnp-proofs at 'L-lib-12231 (#165388)' (2026-12-04 +0200): Outside L_meta 56966, V_meta 31872, L_lib 6816, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112. Tensor/matching/induced-named files unchanged. No overlap.

@@ -2148,3 +2148,4 @@ Of 120 choices, 104 now have checked local refutations and 16 remain pending. El
 - Round 803: R189 (hard support = polarized Segre map, compact criterion, GR = 3); paper updated with F_5 and R189.
 - Round 804: R190 Q(polarized Segre tensor) = 2 over every field (split-determinant argument): the hard d = 4 support satisfies C642 over every field; paper updated; F_3 batch support 2 certified.
 - Round 805: R191 Q(<2,2,2>) = 2 over every field; R192 C642 at d = 4 on the two-cell-group class over every field (exhaustive classification: Segre and <2,2,2>); paper and OPEN_PROBLEMS updated.
+- Round 806: README highlights for R186-R192; literature: subrank of <m,m,m> stated open by KMZ; d = 5 sampling: 10 isomorphism types with nu_ind = 3; gcd of slice-pencil minors is 1 for all, so the d = 4 mechanism needs extension; pequalnp recheck: no overlap.
