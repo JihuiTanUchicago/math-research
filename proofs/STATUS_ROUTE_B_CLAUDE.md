@@ -1147,3 +1147,16 @@ Self-critique: (1) weakness: item 10's only theorem (R210) is close to folklore;
 advanced. (2) literature: none beyond round 857. (3) error-prone: the paper paragraph's claim that hard instances would
 need slice rank polynomial in r relies on Chen-Ye's partition-rank bound, read only from the abstract.
 Next round: item 11 topic check.
+
+Round 860 (queue item 11 opened, round 1 of 10). Topic check: a short paper 'On the complexity of tensor subrank' with
+R119, R210, R191 and the order-3 status; experts care (subrank complexity described as unknown by
+Arunachalam-Vrana-Zuiddam; Q(<2,2,2>) not found in the literature, incl. Gesmundo-Zuiddam 2307.06115); success moves
+these results from 'in the long paper' to 'ready for submission'. Done: papers/subrank_complexity.tex with abstract,
+introduction, Section 2 (determinantal bound, Q(T_H) = nu(H), NP-hardness and inapproximability at order 4 and above),
+Section 3 (parameterized: W[1]-hardness for unbounded order, fixed-order remarks); compiled (3 pages). pequalnp recheck
+(HEAD 2c5d4ab, 107193 files): no overlap.
+Self-critique: (1) weakness: the novelty claims (first hardness for subrank, Q(<2,2,2>) = 2) rest on searches, not a
+survey; the introduction must say so carefully. (2) literature: check Strassen 1987/1991, Buergisser-Clausen-Shokrollahi
+and Lee-Svensson-Thiery (cited for k/(12+eps)) before submission; also Blaser et al. for slice-rank NP-hardness is cited
+from memory and needs the exact reference. (3) error-prone: the approximation factors (95/94 etc.) are taken from the
+round-813 note; their sources must be cited precisely in the references section.
