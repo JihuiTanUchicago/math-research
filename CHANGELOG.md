@@ -2295,3 +2295,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 913: renaming proofread (gKh fix); literature pass 2025-2026, no overlap (LITERATURE.md); pequalnp recheck e20392d, no overlap.
 - Round 914: Lemma K thread: K-I1 is C642 restated (F117); idea K-I2 (Cauchy-Binet on the degree-two pencil) with test plan.
 - Audit run 29 (second AI audit, 2026-12-04): R034_GENERALIZATION_CLAUDE_01.md sections 74 to 80; R065 no gap found; R066 gap repaired (missing case \(sx\) or \(sy\) in \(P\); statement unchanged); see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
+- Round 915: final referee pass on the subrank paper launched; arXiv build check (date, display split, LaTeX error from round 908 fixed, 0 errors); pequalnp recheck 60b8588, no overlap.

@@ -6,7 +6,8 @@
 \newcommand{\Det}{\mathrm{Det}}
 \title{On the complexity of tensor subrank}
 \author{math-research archive}
-\date{\today}
+\date{December 2026}
+\emergencystretch=2em
 \begin{document}\maketitle
 \begin{abstract}
 The subrank $Q(T)$ of a tensor, introduced by Strassen, is the largest $q$ such that the unit tensor $\langle q\rangle$ is a restriction of $T$. Little is known about its computational complexity. We show: (1) for every field, $Q(T)$ is at most the largest number of support elements that are pairwise distinct in all but one coordinate, via Cayley's first hyperdeterminant; consequently $Q(T_H)=\nu(H)$ for hypergraph tensors with private indices, so computing the subrank of $\{0,1\}$ tensors of order $4$ is NP-hard over every field and NP-hard to approximate within $95/94-\varepsilon$, and of order $k+1$ within $\Omega(k/\ln k)$ (factors transferred from $k$-dimensional matching); (2) for tensors whose order is part of the input, deciding $Q(T)\ge r$ is W[1]-hard in $r$ with an $n^{\Omega(r)}$ lower bound under ETH; (3) the $2\times2$ matrix multiplication tensor has subrank $2$ over every field, strictly below its border subrank $3$, and $Q(\langle n,n,n\rangle)\le n^2-n$ for $n\ge3$ (new only for $n=3$, where it gives $Q(\langle3,3,3\rangle)=6$, the lower bound from an induced matching, strictly below the border subrank $7$); (4) for order $3$, NP-hardness of subrank would follow from a deletion lemma (Lemma~K) together with Lemma~F (full subrank on tight supports of degree two forces a perfect induced matching); for Lemma~F we give a proof over every field (Appendix~B).
@@ -72,7 +73,7 @@ where $X,Z$ are the $4\times3$ matrices with columns $x_i$, $z_j$. The rows of $
 \emph{$K=I$ is impossible.} Then $K^\perp$ consists of the traceless matrices $\begin{pmatrix}a&b\\c&-a\end{pmatrix}$, on which $\det=-(a^2+bc)$. This quadric is irreducible over every field: from $(\alpha a+\beta b+\gamma c)(\alpha'a+\beta'b+\gamma'c)=a^2+bc$ we get $\alpha\alpha'=1$, $\beta\beta'=\gamma\gamma'=0$ and $\beta\gamma'+\beta'\gamma=1$; if $\beta\ne0$ then $\beta'=0$ and the coefficient $\alpha'\beta$ of $ab$ forces $\alpha'=0$; if $\beta=0$ then $\beta'\gamma=1$, so $\gamma'=0$ and the coefficient $\alpha'\gamma$ of $ac$ forces $\alpha'=0$. An irreducible quadric does not divide a product of linear forms (unique factorisation).
 
 \emph{$K=E_{11}$.} Now $K^\perp=\{\Phi_{11}=0\}$ and $\det=-\Phi_{12}\Phi_{21}$, so by unique factorisation, after renumbering, $t_1=\lambda\Phi_{12}$, $t_2=\mu\Phi_{21}$, $t_3=p\Phi_{12}+q\Phi_{21}+\nu\Phi_{22}$ with $\lambda\mu\nu\ne0$. With $\alpha_s,\beta_s,\gamma_s,\delta_s$ the $s$-th columns of $A,B,C,D$:
-\[R(E_{12})=\alpha_1\gamma_2^{\top}+\beta_1\delta_2^{\top}=\mathrm{diag}(\lambda,0,p),\quad R(E_{21})=\alpha_2\gamma_1^{\top}+\beta_2\delta_1^{\top}=\mathrm{diag}(0,\mu,q),\quad R(E_{22})=\alpha_2\gamma_2^{\top}+\beta_2\delta_2^{\top}=\mathrm{diag}(0,0,\nu).\]
+\begin{gather*}R(E_{12})=\alpha_1\gamma_2^{\top}+\beta_1\delta_2^{\top}=\mathrm{diag}(\lambda,0,p),\qquad R(E_{21})=\alpha_2\gamma_1^{\top}+\beta_2\delta_1^{\top}=\mathrm{diag}(0,\mu,q),\\ R(E_{22})=\alpha_2\gamma_2^{\top}+\beta_2\delta_2^{\top}=\mathrm{diag}(0,0,\nu).\end{gather*}
 The last matrix has rank one, so $\alpha_2,\beta_2$ are dependent or $\gamma_2,\delta_2$ are dependent. In the first case both are multiples of $e_3$ (the column space is $\langle e_3\rangle$), so rows $1,2$ of $R(E_{21})$ vanish, contradicting $\mu\ne0$. In the second case $\gamma_2,\delta_2$ are multiples of $e_3$, so columns $1,2$ of $R(E_{12})$ vanish, contradicting $\lambda\ne0$.
 \end{proof}
 \begin{theorem}\label{thm:mmn}
@@ -487,7 +488,7 @@ $\bar u$.
 (b2) If $f_1$ points toward $p$, Lemma~\ref{lem:B-prop} along the free groups between $f_1$ and $a$ gives
 $i_{f_1}\in\operatorname{supp}a\subseteq S_p$, so $i_{f_1}=j_p$ and $f_1=o$. Two forced groups pointing at each other across
 free groups are impossible. The index of the first propagates into the admissible vector of the second, which is supported in
-$\X the index of a group of the other type (Lemmas~\ref{lem:B-prop}, \ref{lem:B-rankone}(3)).
+$\{i_{f_{s+1}},\ell'\}$ with $\ell'$ the index of a group of the other type (Lemmas~\ref{lem:B-prop}, \ref{lem:B-rankone}(3)).
 If $f_m$ points toward $a''$, then likewise $i_{f_m}\in\operatorname{supp}a''\subseteq S_{p''}$, so $f_m=o_{p''}$ is typed and
 $p''$ is off the cycles. Then:
 \begin{itemize}\setlength\itemsep{0pt}
