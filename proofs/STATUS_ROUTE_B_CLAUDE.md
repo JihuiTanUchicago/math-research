@@ -1361,3 +1361,7 @@ Self-critique: (1) The annealing is badly tuned (it loses the known gap-9 state)
 ## Round 887
 Topic check: route C of item 14 (Q(<4,4,4>) >= 10 over F_2 via the rank-one ansatz); the 9-matching cannot be extended (its off-diagonal span is already full), and an exact SAT encoding now reproduces q = 6 (n = 3) and q = 9 (n = 4) in under a second; q = 10 is still running out of time. pequalnp recheck: no overlap (two known tensor-named files).
 Self-critique: (1) Without symmetry breaking the q = 10 SAT instance may be hopeless; the GL_4 x GL_4 x permutation symmetry should be broken. (2) The rank-one ansatz may be too narrow (the optimal restriction need not have rank-one X_i); an UNSAT answer would only exclude the ansatz. (3) The time limit failed silently; use solve_limited with a conflict budget.
+
+## Round 888
+Topic check: route C of item 14 (rank-one ansatz SAT for <4,4,4> -> <10>); with symmetry breaking the solver still cannot settle even n = 3, q = 7 (known UNSAT) in 240 s, nor n = 4, q = 10 in 490 s; the encoding is too weak for negative answers.
+Self-critique: (1) Item 14 has used 6 of 10 rounds with only R215 as a result; the realistic outcome is a written summary of partial results (R213, R215) and parking the item. (2) Literature check for rank-one restrictions still not done (third round in a row): do it next round. (3) The SAT runs give no information either way; I should not spend more compute on this encoding without a reformulation.

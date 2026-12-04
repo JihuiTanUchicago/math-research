@@ -34,9 +34,13 @@ for i in range(q):
         for k in range(q):
             terms=[AND([beta[k][m],w[m]]) for m in range(n*n)]
             XORsum(terms, 1 if (i==j==k) else 0)
-# symmetry breaking: lexicographic order not added (keep simple)
+# symmetry breaking: GL_n on the G index (a -> g a, c -> g^{-T} c) fixes a_0 = e_0; GL_n on b and on d fix b_0 = d_0 = e_0
+for v,first in ((a[0],0),(b[0],0),(d[0],0)):
+    for r in range(n): cl.append([v[r]] if r==first else [-v[r]])
 print("vars",cnt[0],"clauses",len(cl),flush=True)
-s=Cadical153(bootstrap_with=cl)
+SOLVER=sys.argv[4] if len(sys.argv)>4 else 'cadical'
+from pysat.solvers import Solver
+s=Solver(name=SOLVER,bootstrap_with=cl)
 import threading
 timer=threading.Timer(T, lambda: s.interrupt()); timer.start()
 t0=time.time(); r=s.solve_limited(expect_interrupt=True); timer.cancel()

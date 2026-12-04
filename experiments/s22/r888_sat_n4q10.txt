@@ -1,0 +1,1 @@
+vars 33620 clauses 117852

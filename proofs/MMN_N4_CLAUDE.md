@@ -111,3 +111,11 @@ beta(N_ij) = delta_ij e_i with N_ij = (a_i.c_j) b_i d_j^T, Tseitin XOR chains). 
 n = 4, q = 9 SAT in 0.8 s. n = 3, q = 7 (must be UNSAT by R212) and n = 4, q = 10 did not finish within the outer
 time limit (no result line; pysat's CaDiCaL ignores interrupt, so the 180 s/300 s budget was not enforced). Next: use
 a conflict budget or a solver with interrupt, add symmetry breaking (GL_n x GL_n normalisation of a_1, b_1, ...).
+
+## Round 888 (route C)
+Symmetry breaking added to r887_sat.py (a_0 = b_0 = d_0 = e_0; solver selectable). n = 3, q = 7 (UNSAT by R212):
+no answer within 240 s; n = 4, q = 10: no answer within 490 s (r888_sat_n4q10.txt). The direct encoding with beta as
+unknowns is too hard even for the known-UNSAT n = 3 case, so a negative answer at n = 4 is out of reach this way.
+Possible reformulation for next round: eliminate beta (the condition is that the q diagonal products are independent
+modulo the span K of the off-diagonal products, i.e. dim(K + D) - dim K = q), and enumerate the inner-product pattern
+P = A C^T (rank <= 4 over F_2, P_ii = 1) up to symmetry, then solve for b, d per pattern.
