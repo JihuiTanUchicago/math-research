@@ -24,10 +24,8 @@ private index outside S), so Q(T_G) >= alpha(G). Hence Q(T_G) = alpha(G) over ev
 m + 1 coordinates (size O(nm)), and r = k. QED.
 Remarks. (1) The order grows with the instance; for fixed order m + 1, hypergraph tensors with private indices give
 Q = nu (R119), and m-dimensional matching is FPT in the solution size, so this family cannot show W[1]-hardness at
-fixed order. (2) The reduction preserves the parameter exactly, so the ETH lower bound n^{Omega(r)} transfers; together
-with R141 (n^{O(q r^3)} over F_q) this pins the dependence on r between r and r^3 in the exponent for sparse inputs of
-unbounded order over fixed finite fields... (R141 is stated for fixed order 3; for order m it gives n^{O(q m r^m)}, so
-the bracket is only for fixed order and does not apply to this family.)
+fixed order. (2) The reduction preserves the parameter exactly, so the ETH lower bound n^{Omega(r)} transfers to this
+unbounded-order family. R141's upper bound n^{O(q r^3)} is for fixed order 3 and does not apply here.
 
 ## Plan (rounds 857-865)
 1. Fixed order 3 or 4: look for a family with Q equal to a W[1]-hard parameter (candidates: induced-matching type
