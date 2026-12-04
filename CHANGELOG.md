@@ -2152,3 +2152,7 @@ Of 120 choices, 104 now have checked local refutations and 16 remain pending. El
 - Round 807: general-d exact F_2 checker (r807_ffd.py), validated at d = 4; d = 5 F_2 runs on the 10 sampled types started (type 1 about one third done, no restriction); d = 5 structure: deleting any group leaves a perfect induced matching.
 - Round 808: d = 5 type 1 has Q < 4 over F_2 (exact); type 2 running; no d = 5 structural description yet.
 - Round 809: R193 (single-anchor codimension-one case is deletable), R194 (rank <= 2 restricted single-value slices); d = 5 F_2 type 2 running.
+
+### R034: checked 83-equation triple core
+
+The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The reduced core has a replayed 2610-derived-clause refutation. There are 105 checked and 15 open triple choices. The unrestricted rank-11 prefix 00 timed out; 54 global leaves remain pending. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/REDUCED_TRIPLE_CORE.md).

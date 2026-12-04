@@ -1,0 +1,17 @@
+checked source clauses (1991, 2610)
+extra [0, 6, 8] rank 168 joint 273 transfer False
+extra [0, 6, 15] rank 170 joint 296 transfer False
+extra [0, 7, 8] rank 178 joint 308 transfer False
+extra [0, 7, 14] rank 176 joint 320 transfer False
+extra [0, 7, 18] rank 181 joint 353 transfer False
+extra [0, 8, 9] rank 180 joint 338 transfer False
+extra [0, 8, 14] rank 170 joint 316 transfer False
+extra [0, 8, 15] rank 173 joint 324 transfer False
+extra [0, 8, 18] rank 180 joint 303 transfer False
+extra [0, 8, 21] rank 193 joint 370 transfer False
+extra [0, 8, 22] rank 168 joint 269 transfer False
+extra [0, 9, 21] rank 182 joint 347 transfer False
+extra [0, 14, 18] rank 186 joint 325 transfer False
+extra [0, 15, 21] rank 188 joint 360 transfer False
+extra [8, 15, 21] rank 164 joint 218 transfer False
+transfers 0 checked 105 open 15

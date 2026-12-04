@@ -337,3 +337,7 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 ### R034: three-coordinate repair checkpoint
 
 Of 120 choices, 104 now have checked local refutations and 16 remain pending. Eleven prior proofs transfer by affine image inclusion. The unrestricted rank-12 prefix 02 remains UNKNOWN and all 54 global leaves remain open. [English proof and reproducible audit](experiments/exterior-lb/r034_generalization/decision_p7/TRIPLE_CORE_TRANSFER.md).
+
+### R034: checked 83-equation triple core
+
+The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The reduced core has a replayed 2610-derived-clause refutation. There are 105 checked and 15 open triple choices. The unrestricted rank-11 prefix 00 timed out; 54 global leaves remain pending. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/REDUCED_TRIPLE_CORE.md).

@@ -8,8 +8,8 @@ from patch_refute import equations
 from row_lift_walk import indices
 from tangent_delta import witness
 
-def cnf(K):
-    n,rules=equations(witness(),K,set(json.loads(Path(f'patch-cores/{K}.json').read_text())))
+def cnf(K,core_path=None):
+    n,rules=equations(witness(),K,set(json.loads((core_path or Path(f'patch-cores/{K}.json')).read_text())))
     clauses=[]
     gates={}
     def gate(op,a,b):
