@@ -1226,3 +1226,11 @@ exists; literature unchanged (searched: subrank of <n,n,n> beyond border is open
 exact generic subrank, arXiv:2408.07550); success: confirmed issues fixed, paper closer to audit. Done: border subrank
 defined in Section 1 (fix from round 865); referee session launched; pequalnp recheck (HEAD c347036, 107833 files):
 no overlap.
+
+Round 867 (queue item 12, round 2 of 10). Topic check: independent referee pass on the subrank paper (unchanged).
+Status: the referee session launched in round 866 has not yet written proofs/REVIEW_SUBRANK_PAPER_AGENT.md (still
+running; no completion notice received). Nothing to classify yet; no edits to the paper this round.
+Self-critique: (1) weakness: waiting costs a round; next round must proceed with the review if present, or with an own
+computational check of Theorem 6 over F_2 (linear-in-(c, X) method of r799_ff.py adapted to <2,2,2> with 4-dim legs)
+if not. (2) literature: none. (3) error-prone: relaunching the referee while the first one still runs would duplicate
+work; check for the notification first.
