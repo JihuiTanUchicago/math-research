@@ -357,3 +357,8 @@ the literature; it is close to folklore in spirit (Q = alpha on adjacency-type t
   for fixed order, GR bounded by a function of Q over algebraically closed fields and over bounded-degree extensions
   (mild characteristic condition); also partition-rank and analytic-rank bounds in terms of Q; answers a question of
   Kopparty-Moshkovitz-Zuiddam and a gap question of Derksen-Makam-Zuiddam.
+- Round 863 (factor check for the subrank paper): Chlebik-Chlebikova (FCT 2003, LNCS 2751, 27-38; journal version TCS
+  354(3) (2006) 320-338): NP-hardness factor 95/94 for Max-3DM and 48/47 for Max-4DM, even with exactly two occurrences
+  of each element. Hazan-Safra-Schwartz (ECCC TR03-020; APPROX 2003): 54/53, 30/29, 23/22 for 4-DM, 5-DM, 6-DM;
+  Comput. Complexity 15(1) (2006) 20-39: Omega(k/ln k) for k-set packing, extending to k-DM. The factors used in
+  papers/subrank_complexity.tex (order 4: 95/94, 5: 48/47, 6: 30/29, 7: 23/22) match.

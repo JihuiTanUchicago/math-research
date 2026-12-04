@@ -1186,3 +1186,13 @@ for R136's details; a referee will ask for a self-contained version (an appendix
 48/47 factor for Max-4-DM attributed to Chlebik-Chlebikova and 30/29, 23/22 to HSS ECCC should be checked against the
 papers' statements. (3) error-prone: Theorem r136's sketch states 'nu_ind = sum 2 k_x iff satisfiable' without the
 direction that unsatisfiable gives at most sum 2 k_x - 1; the sketch should name both directions.
+
+Round 863 (queue item 11, round 4 of 10). Topic check: self-containedness of the short subrank paper. Done: Appendix A
+(full proof of the NP-hardness of nu_ind on tight degree-2 supports: Lemma A0, colouring A1, tightness labels A2, both
+directions of the gap counting) and Appendix B (full proof of Lemma F, adapted from the companion paper, with the
+rank-one case as Lemma B-rankone) added to papers/subrank_complexity.tex; compiled (13 pages, no undefined references);
+approximation factors checked against the sources (95/94, 48/47 Chlebik-Chlebikova; 30/29, 23/22 HSS ECCC TR03-020).
+Self-critique: (1) weakness: Appendix B still cites archive identifiers (R149, R158-R206) and 'the companion archive';
+a journal version needs them removed and R149 (reduction to two-cell groups and connected supports) proved in full.
+(2) literature: none new. (3) error-prone: copying Appendix B by line numbers may have cut or duplicated text at the
+boundaries; the next round must read the compiled appendix end to end.
