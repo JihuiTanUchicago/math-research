@@ -388,3 +388,4 @@ multiplication <n,n,n>. Wang, arXiv:2603.07280: rank (not subrank) lower bounds 
 finite fields by backtracking/substitution; methods (restriction classes up to symmetry) could inform a subrank search.
 No source found giving Q(<4,4,4>) or rank-one restrictions of matrix multiplication to unit tensors (2026-12-04).
 Round 892 lesson: R215 is a known consequence of KMZ Theorem 6.1 (geometric rank of rectangular matrix multiplication); search the literature for every corollary before registering.
+Round 893: arXiv:2607.02241 (Partition Rank and Algebraic Circuit Lower Bounds, 2026) appeared in a search; relevant to papers/partition_rank_hardness; not yet read. ECCC TR25-131 reported by the referee as a 'subrank NP-hard' search hit; page not accessible from this session (needs approval); overlap unknown.

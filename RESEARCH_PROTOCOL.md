@@ -152,6 +152,8 @@ by the literature, and the proof step most likely to be wrong. The next round st
    Steps: one full end-to-end referee pass by a fresh session on the whole paper, fix, unify notation, check every
    citation against its source, shorten the order-3 part, prepare an arXiv-style version. Lemma K stays parked
    (F111-F113) until a genuinely new idea appears.
+   Round 893: full referee report received (major revision; no false theorem; Appendix B needs restructuring);
+   quick fixes done; Appendix B restructure planned for rounds 894-897; ECCC TR25-131 overlap check pending.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

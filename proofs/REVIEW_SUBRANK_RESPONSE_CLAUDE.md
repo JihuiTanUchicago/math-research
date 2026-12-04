@@ -92,3 +92,26 @@ Reviewer's test (experiments/s22/review881_killsib/): 0 rule failures (d = 3 unc
 | corollary equivalent to the claim; known and weaker than KMZ Thm 6.1 | confirmed | paper remark rewritten (short proof, KMZ Thm 6.1 cited as stronger); registry and README updated |
 | our note 'no rectangular formula found' | confirmed wrong | corrected in MMN_N4_CLAUDE.md |
 Reviewer scripts copied to experiments/s22/review889_r215/.
+
+## Round 893: response to proofs/REVIEW_SUBRANK_FULL2_AGENT.md (full referee pass, recommendation: major revision)
+
+Main text and Appendix A: no error found (re-derived by the referee). Appendix B: no false step found, but not yet a
+certifiable proof (undefined notions, rule stated twice and late, forward references, the unstated 'toggling argument',
+several asserted steps).
+
+| Issue | Verdict | Action |
+|---|---|---|
+| drafting/audit language (lines 8, 12, 109, 154) | confirmed | removed (round 893) |
+| Lemma F status inconsistent across abstract, line 109, Theorem 10, line 154 | confirmed | unified: 'proof over every field (Appendix B)' (round 893) |
+| abstract claims 'exhaustive pattern-level checks for d <= 4' not in the body | confirmed | removed from the abstract |
+| BCLNWZ called 'weaker' without saying it reproves ceil(3n^2/4) | confirmed | reworded |
+| HSS: small-k constants are in the ECCC version | confirmed | attribution split |
+| border subrank defined over algebraically closed fields, Theorem 7 says 'every field' | confirmed | 'over the algebraic closure' added |
+| Dieudonne year 1948 vs 1949 | open | Arch. Math. 1 is dated 1948/49; to check |
+| Appendix B structure (definitions, rule, toggling lemma, asserted steps) | confirmed (major) | planned restructure, rounds 894-897: B.0 definitions (owner, child, sibling, owner forest/cycle, leaf, structural killer, orientation, safe), the rule stated once at the start, a stated and proved toggling lemma (including cycles through other rank-2 groups), proofs for the interval claim of B-onepath, the status-change claim of the walk lemma, and the assembly paragraphs; lemmas in dependency order |
+| line-94 threshold remark: make a proposition or delete | confirmed | to do with the restructure |
+| missing references (Amanov-Yeliussizov 2107.08864; cap set, sunflower, barrier papers; Hillar-Lim) | confirmed | to add |
+| novelty of Q(<2,2,2>) = 2 vs Strassen87 and BCS Ch. 15 | open | literature check pending (round 894) |
+| ECCC TR25-131 (appeared for 'subrank NP-hard'; page blocked) | open, high priority | could not open (fetch needs the owner's approval); must be checked for overlap |
+| SAT values n = 4, 5 reproducible | confirmed | scripts in experiments/s22 (r873_im_nnn.py, outputs); referee confirms 9 (n = 4) and >= 12 (n = 5) |
+| notation clashes (r, p, q, d, D, V, k, S) | confirmed | notation pass continues |
