@@ -2299,3 +2299,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 916: K-I2 acyclic-case census (d = 5: 37462 of 43095 supports without PIM have an acyclic (b,c) graph), experiments/s22/r916_acyclic.py; final referee pending.
 - Round 917: final referee of the subrank paper processed (minor fixes applied; 23 pages, 0 errors); item 17 closed; hard Lemma K cases mostly acyclic (r917_hardacyc.txt); item 18 (Lemma K, acyclic case) opened.
 - Round 918: item 18 started (Lemma K for acyclic supports): statement, forest rank = term rank, plan in proofs/LEMMA_K_ACYCLIC_CLAUDE.md; new bibliography entries verified; pequalnp recheck 36538cd, no overlap.
+- Round 919: item 18: leaf conjecture false (F118; r919_leaf.txt, r919_inner.txt).

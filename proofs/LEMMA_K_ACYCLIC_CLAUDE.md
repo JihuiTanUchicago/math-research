@@ -36,3 +36,18 @@ for every Phi, over every field. (Standard; e.g. matrices with a forest pattern 
    on the groups of a leaf path to force a zero column of A after a change of (B, C), via R150 (dependence of the M_p).
 4. (924-926) Write up, test the written proof at pattern level, independent review.
 5. (927) Budget end: proof in review, or record in FAILED_APPROACHES with the best partial result.
+
+## Round 919: leaf test (plan step 2)
+experiments/s22/r919_leaf.py (seed 9190, 420 s; acyclic hard codimension-one cases from the r917 generator, F2), output
+r919_leaf.txt: 1220 cases; some deletable group in all 1220; a deletable group in supp kappa in 1214 (6 without);
+a deletable group in supp kappa with a cell at a leaf value in 662 only (558 without). The leaf conjecture is FALSE.
+The three printed failures have the deletable group's cells at internal values (both values shared).
+Follow-up r919_inner.py (seed 9191, 240 s), output r919_inner.txt: 621 cases; an 'inner' group (no cell at a leaf value) in
+supp kappa exists in 358, and then one is deletable in 351 (7 failures), all of them deletable in 316 (42 not). So
+neither 'leaf' nor 'inner' identifies the deletable group; the deletable group is not a function of the forest position
+alone. Recorded as F118.
+Note on the data: most generated hard cases have groups with one cell, so 'cell at a leaf' is common; a two-cell-group
+restricted rerun is needed before drawing structural conclusions for the two-cell case.
+Next (920): instead of guessing the group from the forest, use consequence (a) of the setting: for Phi in U, the number
+of nonzero t_i(Phi) is at most the matching number of F(Z)[supp Phi]; compute, on the failures, the minimal supports of
+vectors in U and compare with the deletable groups (which groups are forced into every such support).

@@ -1,0 +1,12 @@
+FAIL [(0, 1, 4), (4, 2, 0), (1, 3, 2), (4, 1, 2), (3, 0, 3), (2, 3, 1)] kappa (0, 1, 1, 0, 0) dele [1] leafgrp [0, 2, 3, 4]
+FAIL [(0, 4, 3), (1, 3, 3), (2, 5, 0), (3, 0, 4), (4, 2, 0), (3, 3, 1), (2, 1, 4), (4, 0, 2)] kappa (0, 1, 0, 1, 0) dele [1] leafgrp [0, 2, 3, 4]
+FAIL [(0, 3, 1), (1, 2, 2), (3, 1, 0), (0, 0, 3), (2, 2, 0)] kappa (0, 1, 1, 0) dele [2] leafgrp [0, 1, 3]
+STATS
+1220 ('any deletable', True)
+1214 ('deletable in supp kappa', True)
+701 ('some leaf group deletable', True)
+662 ('leaf group in supp kappa deletable', True)
+558 ('leaf group in supp kappa deletable', False)
+519 ('some leaf group deletable', False)
+6 ('deletable in supp kappa', False)
+3 shown

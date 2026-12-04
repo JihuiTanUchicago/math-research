@@ -640,3 +640,8 @@ restriction equations or zero patterns). Details: proofs/LEMMA_K_IDEAS_CLAUDE.md
 For a tight support with injective weights, a homogeneous optimal restriction is monomial, hence an induced matching;
 conversely an induced matching gives one. So 'some optimal restriction is homogeneous' is equivalent to Q = nu_ind, and
 gives no leverage. Details: proofs/LEMMA_K_IDEAS_CLAUDE.md (round 914).
+
+## F118 (round 919): the deletable group in acyclic hard cases is not determined by leaf position
+Leaf conjecture (some group in supp kappa with a cell at a leaf value of the (b,c) forest is deletable) fails in 558 of 1220
+acyclic hard codimension-one F2 cases; the 'inner group' variant fails in 7 of 358 (r919_leaf.txt, r919_inner.txt). The
+deletable group must be found from the restriction (U, kappa), not from the forest alone.
