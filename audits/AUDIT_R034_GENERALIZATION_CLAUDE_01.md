@@ -1178,7 +1178,7 @@ So a usable U-combination is grounded, whatever Gamma_W is.
   [x u0 w1] and [x u0 w2], two points of the UV-line l(u0 x), which
   meets the diagonal once (checked for the three line types: the row
   index on l(z_a w_b) solves i (1 - lambda) = b - lambda a, unique
-  because lambda != 1). MINOR: the two facts in italics are not written
+  because lambda != 1). MINOR: "eps = 1" and "no point of Y_W on l(m0)" are not written
   in the text (recorded in the Auditor revision).
 - |Gamma_W| = 1: OK. Y_W = E_{w1} has the points [w1 u0 v_alpha] on l_1
   and the |B| distinct points [w1 u_beta v0] off l_1 and off l(m0). An
@@ -1249,5 +1249,5 @@ Y^2 X with a single X-variable, which is the safe pattern; then
 "{t, s, y} is private unless cancelled by E_y": a class with TWO
 Y-variables and one S-variable, the unsafe pattern, to be checked
 against [g^k y', y, s] = [y', g^-k y, g^-k s]) and 75 (Lemma on pairs
-{t - c, y0 - c}); section 90 or 91 cites section 63. These were not
+{t - c, y0 - c}); section 90 cites section 63. These were not
 audited in this run.
