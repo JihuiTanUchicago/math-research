@@ -3613,3 +3613,37 @@ depends on them.
 Verdict for sections 28 to 32: second AI audit: no gap found (R045 to
 R049 are upper bounds with verified witnesses); one inaccurate
 description (item 2) and two MINOR points annotated.
+
+## Auditor revision (2026-12-04, second AI audit, run 23): sections 33, 34
+
+No statement was changed and nothing was annotated inline. Details:
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 6. Script:
+audits/scripts/audit_r034_claude_sec33_34.py (one second; does not use
+`construct.py` or `r394.py`).
+
+1. Both proofs of R050 were checked term by term (every product of
+   \(\alpha\) with \(B\) or \(B'\), of \(A\) or \(A'\) with \(\beta\), and
+   \(\alpha\beta\); the reindexings \(b\to b\pm1\); the merging of the
+   corrections, using \(R_{02}(0)+T_4=T_2\)). No gap found. The count of
+   LB34's corrections (\(k+2\), isolated end \(x_0x_1R_{01}(0)\)) is
+   correct: \(T_c+T_{c'}\) determines \(\{c,c'\}\), so the quadrics
+   \(R_{01}(3j)\), \(0\le j\le k\), are pairwise different.
+2. The decompositions were built with exactly the displayed factors and
+   corrections and expanded: equal to \(Q_n\) with \((k+1)n+k+1\)
+   products, and the change of the orbit products equal to the stated
+   \(x_0x_1R_{01}(0)\), respectively \(\Delta\), for every prime
+   \(7\le p\le97\) (both residues).
+3. (Remark.) Neither proof uses that \(p\) is prime: the same test passes
+   for the odd composite \(n\le100\) prime to 3 (25, 35, 49, 55, 65, 77,
+   85, 91, 95). With the remark of the Auditor revision of
+   R034_GENERALIZATION_01.md, R050 holds for \(Q_n\) over \(\mathbb Z/n\)
+   for every odd \(n\ge7\) prime to 3. (Not used anywhere.)
+4. The witnesses `witness_r393_lam3_p19_151.json` (151 products) and
+   `witness_r382_lam2_p5_s01_12.json` (the case \(p=5\) of the theorem, 12
+   products) expand to \(Q_p\).
+
+Not reproduced: "six or fewer UNSAT" at \(p=11\) (section 33; no SAT
+solver; not used by the theorem).
+
+Verdict for sections 33, 34: second AI audit: no gap found (R050 for every
+prime \(p\ge5\), given LB34, which was audited in run 19).

@@ -602,3 +602,77 @@ closed form of section 33 for many primes with it, then read the proof.
 For p = 2 mod 3 compare with the stored witnesses at p = 23, 29, 41 (9
 changed monomials per orbit, rows 0, 3, p - 2).
 
+## Audit pass 6 (2026-12-04, run 23): sections 33, 34 (R050)
+
+Audited text: sections 33 and 34 of
+proofs/R034_GENERALIZATION_CLAUDE_01.md as of commit a54418b (the
+auditor's commit of pass 5; the two sections are unchanged since the
+research session wrote them). Scope: both proofs redone by hand, term by
+term, before running anything; then the constructions expanded.
+
+### Findings by statement
+
+- Section 33, description of LB34 and of its correction chain: OK
+  (R_01(r) = D_r, R_02(r) = D_{r+3}, R_12 = J in the notation of
+  R034_GENERALIZATION_01.md; k + 2 corrections; the end (x_0 x_1) R_01(0)
+  is alone because -3 is not a triple start and D_h = D_h' only for
+  h = h').
+- Theorem R050, p = 1 mod 3: OK. Triple r = 0: alpha B leaves
+  x_0 y_b (x_1 w_{2b+1} + z_{b+1} w_{2b+2}), A beta leaves
+  x_0 w_{2b+2} y_b z_{b+1}, alpha beta = 0; monomial row: alpha B = 0
+  (w twice), A beta = 0 (y_b twice), alpha beta = x_0 x_1 y_b w_{3k+2b},
+  3k = -1. Sum = x_0 x_1 R_01(0). The new factors are quadratic forms.
+- Section 33, totals 24, 70, 140, 352, 494, 660, 1302, 1564: OK
+  ((k+1)(p+1)).
+- Section 33, closed form for p = 2 mod 3 and its description (eight
+  monomials, four further pair blocks of p monomials each): OK, consistent
+  with section 34.
+- Theorem of section 34, p = 2 mod 3: OK. Triple r = 3 as in section 33
+  with r = 3 (x_3 x_4 T_4). Triple r = 0: A', B' as displayed; the three
+  terms of A' beta and five of alpha B' are right; yyz terms cancel after
+  b -> b - 1; remainder x_0 x_2 T_4 + x_0 x_1 (T_1 + T_{-1}) + x_0 row_0.
+  Two-row triple: A beta = 0, alpha beta cancels the first term of
+  alpha B, remainder x_0 x_{p-2} T_2 + x_0 x_{p-1} R_12 + x_0 row_0
+  (2b runs through F_p). Total Delta as stated; merging as stated; k + 1
+  corrections. Hypothesis p >= 11 is what makes the triples 0, 3 and
+  p - 2 three different products.
+- Final statement for every prime p >= 5: OK (p = 5 by the stored
+  12-product witness, verified).
+
+No MINOR, GAP or ERROR.
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec33_34.py 100      (one second)
+
+Output:
+
+    n = 1 mod 3: decomposition equals Q_n with (k+1)n + k+1 products, change of the orbit products equals the stated Delta:
+       primes: [7, 13, 19, 31, 37, 43, 61, 67, 73, 79, 97]
+       odd composites: [25, 49, 55, 85, 91]
+    n = 2 mod 3: decomposition equals Q_n with (k+1)n + k+1 products, change of the orbit products equals the stated Delta:
+       primes: [11, 17, 23, 29, 41, 47, 53, 59, 71, 83, 89]
+       odd composites: [35, 65, 77, 95]
+    failures: []
+    totals: {7: 24, 13: 70, 19: 140, 31: 352, 37: 494, 43: 660, 61: 1302, 67: 1564}
+    witness_r393_lam3_p19_151.json | p 19 lambda 3 | products 151 (claimed 151) | expansion equals Q_p: True | all factors quadratic: True
+    witness_r382_lam2_p5_s01_12.json | p 5 lambda 2 | products 12 (claimed 12) | expansion equals Q_p: True | all factors quadratic: True
+
+### Not checked
+
+"Six or fewer changed monomials UNSAT at p = 11" (no SAT solver);
+r394.py and its logs (replaced by the own construction).
+
+### Verdict (sections 33, 34)
+
+second AI audit: no gap found.
+
+### For the next part
+
+Sections 35 to 39 (R051, R052: explicit corrections for the five-row
+gadget and for hub-and-spoke tiles, lambda = 3; table of section 38; F022).
+Reuse class Code / hub_spokes of audit_r034_claude_sec8_11.py and
+sec12_14.py for the gadgets and Ctx / expand / flatten_rank of
+audit_r034_claude_sec28_32.py (lambda is a parameter of Ctx) for the
+expansions.
+
