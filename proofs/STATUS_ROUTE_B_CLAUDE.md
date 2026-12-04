@@ -635,3 +635,22 @@ rho_i are independent, which uses B X_i C^T = E_ii with B invertible; an indepen
 Next round: check Q(X) < 3 over F_3, F_5 (exact checker) as a test of Step 3; then attempt a deficiency version of R199:
 if T = sum of q slice parts and Q(T) = q - k, describe the structure (a restriction to <q-k> of a q-term slice sum:
 k terms are 'wasted'); target: two-clause instances.
+
+Round 818 (queue item 3, round 6 of 10). Topic check: multi-clause R136 instances need Q <= target although the slice
+cover exceeds the target by the number m of clauses; any argument that only counts slices loses m (deleting a clause
+cell, a cycle, or both costs exactly its cover). Expert interest and status change as before (C642 on R136 -> proved).
+Done: Step 3 of R200 confirmed exactly over F_2, F_3, F_5 with a positive control (r818_x5.py). Analysis: (i) every
+deletion/cover argument loses one per clause, so the needed statement is a deficiency version of R199: a restriction
+of T = T_1 + ... + T_q to <q - k> (here q = t + m, q - k = t + 1 for a contradiction, k = m - 1); (ii) the 2-SAT argument
+(R146) suggests deciding nu_ind >= s(Z) - k is polynomial for fixed k, so hardness needs unbounded deficiency and no
+bounded-k lemma suffices; (iii) the natural object is T - z = (other parts) restricting to <r+1> - u (x) v (x) w with u, v, w
+the images of the clause cell's three coordinate vectors: adding one clause cell can raise Q by one only if the rest
+restricts to the unit tensor minus a rank-one tensor whose three factors come from three different cycles.
+pequalnp recheck: no overlap.
+Self-critique: (1) weakness: no progress on the multi-clause case this round; 4 rounds of budget remain before the
+conditional theorem must be written. (2) literature: the subrank of <n> - u (x) v (x) w (unit tensor minus rank one) and
+the W-type degenerations (Christandl-Gesmundo-Zuiddam) may already describe when a rank-one term raises subrank; search
+before re-deriving. (3) error-prone: claim (ii) is unproved (a cell may lie in two cover slices); state it only after
+a proof. Next round: literature on Q(<n> - rank one) and on subrank increase by rank-one terms; then try the lemma 'if
+Q(T' + z) = Q(T') + 1 for a clause cell z then the restriction of T' to <r+1> - u v w forces each of the three cycles
+through z to use its attachment in the R200 pattern', and test it on the two-clause instance over F_2.

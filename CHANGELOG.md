@@ -2169,3 +2169,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 815: F103 (slice-level deletion search fails; exact characteristic-2 GR algorithm for degree-2 supports; GR = 7 > Q = 6 on the one-clause R136 gadget).
 - Round 816: R198 (rigidity of q-term slice decompositions of <q>, any field), R199 (cover-tight restrictions split into full leg parts); literature (Karam 2024, Chen-Ye 2025); pequalnp recheck, no overlap.
 - Round 817: R200 (one-clause R136 gadget has Q = nu_ind = 6 over every field, via R199 and a 5-cell rank-one argument); paper paragraph R198-R200.
+- Round 818: R200 Step 3 checked exactly over F_2, F_3, F_5 (r818_x5.py, with positive control); analysis of the multi-clause case (deficiency version of R199 needed); pequalnp recheck, no overlap.

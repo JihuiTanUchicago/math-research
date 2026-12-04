@@ -72,8 +72,10 @@ So rho_1, rho_2, rho_3 lie in span(s', t', r'), of dimension <= 2, contradicting
 
 Steps 1 to 3 contradict Q(T) = 7, so Q(T) <= 6 = nu_ind. QED
 
-Check (not used in the proof): Q_F2(X) >= 2 and not >= 3 by the SAT-based subrank test of
-experiments/s22/r572_subrank.py.
+Checks (not used in the proof): Q_F2(X) >= 2 and not >= 3 by the SAT-based subrank test of
+experiments/s22/r572_subrank.py; exact test of Step 3 over F_2, F_3, F_5 (experiments/s22/r818_x5.py: all B up to row
+scaling and order, C from the linear off-diagonal conditions, solution space enumerated): no restriction of X to <3>
+(28, 234, 3875 B-triples); positive control r818_x5_control.py (<3> plus one cell) finds one over F_3.
 
 ## Why it works, and what generalises
 
