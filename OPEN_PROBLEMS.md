@@ -393,6 +393,7 @@ C676 update (round 688): reduced (R148) to the existence of a clean full restric
 C676 update (round 692): R149 reduces it to all-pairs supports whose full restrictions all have no vanishing cell and contain a genuine cancellation group.
 
 ## C698: Lemma K, deleting an a-group (round 698)
+C698 update (round 925): by R218 it suffices (for NP-hardness of order-3 subrank) to prove Lemma K on tight degree-two supports whose (b,c)-graph is a forest; direct attempts on that class failed (F119), data in proofs/LEMMA_K_ACYCLIC_CLAUDE.md.
 
 For a tight value-degree-2 support Z with d values in some coordinate f: if Q(T_Z) < d, is Q(T_Z) = max over values v of coordinate f of Q(T_{Z - cells(v)})? (Equivalently, some optimal restriction has a zero column in factor f.) Holds in 357/357 F2 checks (r698_K.py, r698_K2.txt). Lemma K together with Lemma F (C676) implies C642 for all tight value-degree-2 supports by induction on d (if Q < d delete a group and use nu_ind(Z - G_p) <= nu_ind(Z); if Q = d use Lemma F), hence NP-hardness of order-3 subrank with R136. This is an alternative to L* (C665) in which the hard part is split into a deletion lemma (K) and the full case (F, partly proved: R148, R149).
 

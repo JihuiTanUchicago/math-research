@@ -1,0 +1,4 @@
+time 1
+400 ('(b,c) acyclic', True)
+400 ('deg<=2', True, 'linear', True)
+60 ('tight (first 60)', True)

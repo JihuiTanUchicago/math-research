@@ -645,3 +645,12 @@ gives no leverage. Details: proofs/LEMMA_K_IDEAS_CLAUDE.md (round 914).
 Leaf conjecture (some group in supp kappa with a cell at a leaf value of the (b,c) forest is deletable) fails in 558 of 1220
 acyclic hard codimension-one F2 cases; the 'inner group' variant fails in 7 of 358 (r919_leaf.txt, r919_inner.txt). The
 deletable group must be found from the restriction (U, kappa), not from the forest alone.
+
+## F119 (rounds 918-925): direct attempts at Lemma K on acyclic supports (queue item 18)
+Setting: (b,c)-graph a forest, so every minor of the slice pencil S(Phi) is a monomial and rank S(Phi) = nu(F[supp Phi]).
+Tried: leaf rule (false, F118); per-group features of the R151 normal form (no separation, 36 two-cell cases); single
+leaf-column changes of (B, C) (6/36 hard cases become non-hard); multi-column moves (columns of one group 23/36; supp-kappa
+columns 35/36; radius 1 around a group 34/36 at d = 5 and 24/28 at d = 6 with budget-limited SAT; radius 2 36/36 and 25/28),
+where at d = 6 the neighbourhoods are about half of all columns, so locality cannot be tested at accessible sizes. No lemma.
+What remains true and useful: the forest rank bound, and R218 (round 925), which shows that Lemma K is only needed on this
+class. Details: proofs/LEMMA_K_ACYCLIC_CLAUDE.md.

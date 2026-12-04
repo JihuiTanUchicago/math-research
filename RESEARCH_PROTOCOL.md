@@ -182,8 +182,20 @@ Report to the owner only when the status of a queue item changes; otherwise only
 The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this protocol and are left to finish
 (coordinator experiments/s22/r810_coord.py); no new per-d computation is started.
 
-18. ACTIVE from round 918 (budget 10 rounds, 918-927): Lemma K (C698) in the acyclic case (idea K-I2, proofs/LEMMA_K_IDEAS_CLAUDE.md).
+18. CLOSED round 925: direct proof not found (F119); conditional reduction R218 (Lemma K needed only on acyclic supports for NP-hardness), review requested. Was: ACTIVE from round 918 (budget 10 rounds, 918-927): Lemma K (C698) in the acyclic case (idea K-I2, proofs/LEMMA_K_IDEAS_CLAUDE.md).
    Topic check: Lemma K plus Lemma F gives NP-hardness of order-3 subrank (open, AVZ); the acyclic case (the (b, c)
    bipartite graph of the support is a forest, so every minor of the pencil S(Phi) is a monomial) covers 37462 of 43095
    supports without PIM at d = 5 and 2594 of 2648 hard codimension-one Lemma K cases (r917_hardacyc.txt); no literature
    result found. Success: a written proof of Lemma K (hence C642) for acyclic supports, reviewed, then in the paper.
+
+19. ACTIVE from round 926 (budget 10 rounds, 926-935). Topic checks (round 925):
+   (i) Q(<4,4,4>) in [9,12]: moderate interest (first unknown exact matrix multiplication subrank), probability low
+   (F114, F115), expected value low-moderate.
+   (ii) Lemma K on a further restricted class where the R218 reduction still works (e.g. acyclic and claw-free cell graph,
+   or the exact gadget class Z(phi) of R218, whose structure is explicit: variable cycles plus clause vertices): impact very
+   high (completes NP-hardness of order-3 subrank), probability low but higher than general Lemma K because the class is
+   explicit; expected value highest.
+   (iii) Standalone note on Lemma F: moderate impact, high probability, but the subrank paper already contains it.
+   Choice: (ii), starting by putting R218 into the paper (after review) and by characterising the gadget class exactly
+   (degree-3 clause cells, variable cycles of length 4k, private values) to see whether Lemma K for it reduces to a
+   finite local statement around clause cells.
