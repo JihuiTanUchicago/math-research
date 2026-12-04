@@ -553,6 +553,16 @@ By Lemmas~\ref{lem:B-cons} and~\ref{lem:B-killsib} the rule (R1)--(R3) satisfies
 This proves Theorem~\ref{thm:B-main}, and with Lemmas~\ref{lem:B-diag} and~\ref{lem:B-red}, Theorem~\ref{thm:lemmaF}. Tightness is used only in Lemmas~\ref{lem:B-cycles}(c) and \ref{lem:B-G1}.
 
 
+\section{Computations}\label{app:comp}
+The computer verification of Lemma~F for $d\le6$ (Remark after Lemma~F) and the pattern-level tests of Appendix~\ref{app:lemmaF} use the scripts of the accompanying repository, directory \texttt{experiments/s22/}. They are not used in any proof of the main text or of Appendix~\ref{app:lemmaF}.
+\begin{itemize}\setlength\itemsep{0pt}
+\item \texttt{r722\_sat.py}: SAT encoding of the rules (Z)(D)(O)(S) for a support; UNSAT certifies, over every field, that no full restriction exists. Census for $d=5$ with outputs in \texttt{r722\_out/}.
+\item \texttt{r723\_chunk.py}, \texttt{r737\_drive.py}: the $d=6$ census (29 orbits of the first matching under the symmetry group of order $46080$, all second matchings, outputs in \texttt{r723\_out/}).
+\item \texttt{r906\_recheck.py}: an independent re-implementation of the support filters and the pattern test, used to reproduce two $d=5$ orbits with satisfiable patterns.
+\item \texttt{r896\_toggle.py}, \texttt{r899\_cycledir.py}, and the directories \texttt{review*}: pattern-level tests of the individual lemmas and of the rule (R1)--(R3).
+\end{itemize}
+The SAT solvers are CaDiCaL and Glucose through PySAT. A satisfiable pattern is only a candidate; tightness of the support is checked by exact linear algebra over $\mathbb{Q}$.
+
 \begin{thebibliography}{99}\small
 \bibitem{BCLNWZ} M.~van den Berg, M.~Christandl, V.~Lysikov, H.~Nieuwboer, M.~Walter, J.~Zuiddam, The moment polytope of matrix multiplication is not maximal, arXiv:2503.22633.
 \bibitem{AY} A.~Amanov, D.~Yeliussizov, Tensor slice rank and Cayley's first hyperdeterminant, Linear Algebra Appl.\ 656 (2023) 224--246; arXiv:2107.08864.
