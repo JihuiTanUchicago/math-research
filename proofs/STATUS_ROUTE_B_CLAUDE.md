@@ -799,3 +799,16 @@ uses that attachments are at cycle distance >= 3 also across the wrap-around; ch
 Next round: write experiments/s22/r831_labels.py to construct the Lemma 2 labels (random rational values for free
 variables) and check injectivity and cell equations on random formulas; add the literature context; then start the
 Lemma F (R164-R173) package: collect its statements and proofs from the round notes into proofs/LEMMA_F_CLAUDE.md.
+
+Round 831 (queue item 6, round 2 of 10). Done: r831_labels.py machine-checks Lemma 1 (greedy colouring) and Lemma 2
+(tightness labels) of NU_IND_NP_HARD_CLAUDE.md on 500 random formulas, all pass; literature context added (graph
+induced matching hardness: Stockmeyer-Vazirani, Cameron, Lozin). The R136 audit package is complete.
+Lemma F inventory: an assembled proof already exists (proofs/LEMMA_F_PROOF_CLAUDE.md, rounds 757-758: reduction R149,
+pattern rules (Z), (D), (O), (S) from R154/R160, single-group lemmas, sharing, segment and propagation lemmas,
+typed-owner and rank-2-owner sections, assembly rule RC5; gaps G1-G3 closed in round 758; all-model checks d = 5, 6).
+The audit package for Lemma F therefore means: re-derive each section, make it self-contained (in particular R149 and
+the derivation of the four pattern rules from a full restriction, which are only cited there), and record any gap.
+Self-critique: (1) weakness: Lemma F's proof is long and partly argued at pattern level with all-model checks; a gap
+is more likely there than in R136. (2) literature: none. (3) error-prone: R149 (minimal counterexamples are connected
+and all-pairs) is used as a black box. Next round: write out R149 and the derivation of rules (Z), (D), (O), (S)
+(R154 two-cell group lemma) in full in proofs/LEMMA_F_PROOF_CLAUDE.md, Section 0, re-deriving each step.

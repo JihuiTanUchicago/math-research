@@ -130,5 +130,13 @@ true. So alpha satisfies phi. QED
   condition; the s_x = 0 case is separate.
 - The theorem is about nu_ind of the support; the link to subrank is R201 (conditional on (H_F)) and the unconditional
   lower bound Q(T_Z) >= nu_ind(Z) over every field.
+- Machine check of Lemmas 1 and 2 (round 831, experiments/s22/r831_labels.py): 500 random formulas; the greedy colouring
+  of Lemma 1 is proper and meets the prescribed free colours in all 500; the Lemma 2 labels (random integers up to 10^12
+  for the free variables) give zero cell sums and injective labels in each coordinate in all 500, and every value lies
+  in at most two cells.
+- Context: for graphs, the maximum induced matching problem is NP-complete (Stockmeyer-Vazirani 1982; Cameron 1989,
+  bipartite graphs; Lozin, bipartite graphs of maximum degree 3). The notion here is the induced matching of a 3-partite
+  3-uniform hypergraph (the support), which is the combinatorial lower bound for subrank; the reduction above is
+  self-contained and does not use the graph results.
 - Checks (not used): experiments/s22/r644_sat.py: 80 random formulas, nu_ind (ILP) = t iff satisfiable, nu_ind <= t,
   all supports tight by an LP test.
