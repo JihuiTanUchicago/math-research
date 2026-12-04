@@ -508,3 +508,9 @@ C642 is proved (PENDING AUDIT) for d = 4 on tight connected supports with two ce
 most two cells, over every field (R192): the nu_ind = 2 supports form exactly two isomorphism types, the polarized
 Segre tensor (R190) and <2,2,2> (R191), both of subrank 2 over every field. Open: d >= 5, and supports with a-values of
 degree one or disconnected supports at d = 4.
+
+## (H_F) (round 820): the exact missing inequality for order-3 subrank hardness
+
+For every unsatisfiable 3-CNF phi (three distinct variables per clause), Q_F(T_phi) <= t(phi) - 1 for the R136 tensor
+T_phi. Implies NP-hardness of order-3 subrank over F (R201). Smallest open case: 8-clause formula on 3 variables
+(104 cells, t = 48, nu_ind = 47). Proved base: one-clause gadget (R200). Candidate tool: a deficiency version of R199.

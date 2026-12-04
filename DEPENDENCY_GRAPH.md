@@ -614,3 +614,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R198 <- (none); rigidity of q-term slice decompositions of <q>.
 - R199 <- R198, R172; splitting of cover-tight restrictions into full leg parts.
 - R200 <- R199 (without its Lemma F remark); one-clause R136 gadget has Q = 6 over every field.
+- R201 <- R136 (+ hypothesis H_F); conditional NP-hardness of order-3 subrank.

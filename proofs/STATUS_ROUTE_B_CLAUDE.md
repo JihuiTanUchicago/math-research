@@ -664,3 +664,16 @@ was not searched this round (postponed twice). (3) error-prone: the local-search
 true minima; the 'not tight' reading is provisional. Next round (820): draft the conditional theorem in the paper and
 in a proof note: order-3 subrank is NP-hard over every field F for which C642 holds on the R136 family, with R136,
 R200 (base case, unconditional), and the exact missing statement; plus the literature search on Q(<n> - u v w).
+
+Round 820 (queue item 3, round 8 of 10). Topic check: write the conditional theorem with the weakest exact hypothesis.
+Expert interest: it isolates one inequality (H_F) whose proof gives NP-hardness of order-3 subrank. Status change:
+conditional theorem open -> proved (R201), hypothesis recorded in OPEN_PROBLEMS.
+Done: R201 (proofs/ORDER3_CONDITIONAL_CLAUDE.md, paper paragraph); literature on rank-one perturbations of subrank
+(none; only tensor rank); pequalnp no overlap; Q_F2 of the two-clause instance (Q >= 13?) started in background
+(experiments/s22/r820_q2.py, r820_q2.txt).
+Self-critique: (1) weakness: (H_F) is still the whole difficulty; R201 is a clean restatement plus the easy direction.
+(2) literature: conditional hardness via induced matchings may be implicit in the combinatorial subrank literature
+(Arunachalam-Vrana-Zuiddam treat the combinatorial subrank of supports); the tensor/support gap is the content.
+(3) error-prone: R136's upper bound argument (gap counting) is itself pending audit, and R201 relies on it for the
+'iff'. Next round: read r820_q2.txt; attempt the deficiency version of R199 for k = 1 (Q = q - 1): which parts can be
+'wasted'; test on the two-clause instance (q = 14, need Q <= 12, i.e. rule out Q = 13 = q - 1).
