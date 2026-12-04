@@ -374,3 +374,10 @@ multiplication (first 100k of 147k characters read). KMZ (Discrete Analysis 2023
 multiplication at most ceil(3m^2/4). Searches for an exact value of Q(<2,2,2>) or Q(<3,3,3>) found none (2026-12-04).
 
 Round 874: de Seguins Pazzis, A connection between Schur and Dieudonne's theorems on spaces of bounded rank matrices, arXiv:2409.19631, Theorem 1.1: Dieudonne's Theoreme 1 over an arbitrary field (affine subspaces of M_n(F) without invertible matrices have dimension <= n^2-n; equality: common kernel vector, or for transposes, or the affine exception n = |F| = 2). Used for Step 2-3 of R211 (citation fixed after the mmn review).
+
+Round 878 (queue item 14 preparation): van den Berg, Christandl, Lysikov, Nieuwboer, Walter, Zuiddam, The moment
+polytope of matrix multiplication is not maximal, arXiv:2503.22633 (over C): moment polytope separations
+Delta(U_c) not in Delta(M_n) for n^2-n+1 < c <= n^2 (Theorem 1.4) give border subrank Q-bar(M_n) <= n^2-n+1, called
+"not optimal" (KMZ gives ceil(3n^2/4)); no statement on the non-border subrank. Our R211 (Q(M_n) <= n^2-n, every
+field) is one below their border bound and of a different nature (restriction, determinantal); cite as related work.
+No known lower bound on Q(<4,4,4>) above the induced matching value 9 found (search 2026-12-04).

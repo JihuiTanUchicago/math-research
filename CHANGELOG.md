@@ -2249,3 +2249,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 875: queue item 12 closed (issue 6.4 fixed: AVZ Section 1.4.1); Lemma B-cons(c) made explicit (exceptional walks end at rank-2 values); item 14 (Q(<4,4,4>), 9 <= Q <= 12) queued after item 13; cons review still running.
 - Round 876: Lemma B-cons(b) one-sided case extended (forcing group behind free groups, via propagation), both papers; rule test r876_rule.py: 0 failures (d = 3 exhaustive, d = 4 sample); pequalnp recheck, no overlap.
 - Round 877: rule test with killer exception (r877_rule.py, r877_pat.py): 0 failures (d = 3: 6200 patterns; d = 4 sample: 8045 patterns); cons review alive.
+- Round 878: rule test at d = 5 (254 supports, 762 patterns, 0 failures, no killer configurations); literature arXiv:2503.22633 (border bound n^2-n+1 over C) cited; pequalnp recheck, no overlap.
