@@ -22,3 +22,21 @@ Case to handle (the referee's example): C = p, o_p, r with r a child of p (j_r =
 excluded. Plan: write the general proof by following the first group after b_y whose index is not in {i_p, j_p} and
 showing its index survives to b_x or to a rank-2 value where (3) forces an owner relation, then iterate along the
 owner relations, which are acyclic off the owner cycles.
+
+## Round 896: test and partial proof
+Test (experiments/s22/r896_toggle.py; tight connected supports with a perfect induced matching, up to 5 patterns per
+support): the toggling claim AS USED IN THE PAPER ('a cycle through an edge of p contains only p and possibly o') is
+FALSE when the cycle contains forced typed groups: d = 3 exhaustive, 229 of 6200 patterns violate it (example: support
+[(0,0,0),(0,1,1),(1,2,0),(1,3,3),(2,4,3),(2,5,1)], groups 0, 1 of type b, group 2 rank 2 with owner 0 forced by a
+vanishing cell; the H_b' cycle is {0, 1, 2}). Restricted to cycles whose typed groups are all free: 0 violations
+(d = 3 exhaustive: 6200 patterns; d = 4 sample: 859 supports, 2577 patterns).
+Consequences for the paper: Lemma B-nocross uses toggling only for a FREE cycle ('if the cycle is free ...') and in the
+'both cycles' case; Lemma B-killsib(c) uses it for a component through q's edge; each use must be checked for whether
+forced groups can lie on the cycle. In the 'forced group on the cycle' case B-nocross argues separately (the forced group
+propagates to a value of p, so it is o).
+Partial proof (free cycles): (G) strict growth: starting at b_x and crossing free typed groups h_1, ..., h_t (none equal to
+o_p), supp b(v_t) = supp b_x + {i_{h_1}, ..., i_{h_t}}: each crossing keeps the support outside i_h (O), the index i_h
+is not present before (distinct indices), and (D) at i_h puts it into the new value. Hence a cycle of free typed groups
+through p closes only if every crossed index lies in {i_p, j_p}, i.e. the cycle is {p} or {p, o_p} with o_p of type c.
+Remaining: cycles containing further rank-2 groups r: at the first such r, supp b_x + {i_h} lies in Pi_r, which forces
+r to be a child of p, a sibling of p, or h = o_r; these cases need a short case analysis (next round).
