@@ -389,3 +389,16 @@ finite fields by backtracking/substitution; methods (restriction classes up to s
 No source found giving Q(<4,4,4>) or rank-one restrictions of matrix multiplication to unit tensors (2026-12-04).
 Round 892 lesson: R215 is a known consequence of KMZ Theorem 6.1 (geometric rank of rectangular matrix multiplication); search the literature for every corollary before registering.
 Round 893: arXiv:2607.02241 (Partition Rank and Algebraic Circuit Lower Bounds, 2026) appeared in a search; relevant to papers/partition_rank_hardness; not yet read. ECCC TR25-131 reported by the referee as a 'subrank NP-hard' search hit; page not accessible from this session (needs approval); overlap unknown.
+
+Round 894 (novelty checks for the subrank paper):
+- ECCC TR25-131 is 'Hyperdeterminants are hard in four dimensions' (search snippet of the download page): NP-hardness
+  (randomised reductions) of deciding whether the geometric hyperdeterminant vanishes; not about subrank. No overlap
+  with our results; it concerns the geometric (GKZ) hyperdeterminant, not Cayley's first hyperdeterminant used in R119.
+- Amanov-Yeliussizov, Tensor slice rank and Cayley's first hyperdeterminant (LAA 656 (2023) 224-246, arXiv:2107.08864):
+  a nonzero Cayley first hyperdeterminant gives lower bounds on slice and partition rank. Our Theorem 1 (R119) uses the
+  same polynomial for an upper bound on subrank via support elements pairwise distinct in all but one coordinate; now
+  cited as related. No prior statement of Q(T) <= m(T) found.
+- Christandl-Fawzi-Ta-Zuiddam (arXiv:2104.01130) and Christandl-Lysikov-Steffan-Werner-Witteveen? (2111.08262 corner-free
+  sets): induced matching number <= subrank of the support tensor (lower bound direction); no matching-number upper bound
+  of the form Q(T_H) = nu(H).
+- No prior subrank value for <2,2,2> found (searches rounds 893-894).

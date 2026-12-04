@@ -2271,3 +2271,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 892 (later): R215 review processed: correct but not new (equivalent to Q(<n,n,n-1>) < n(n-1), superseded by KMZ Thm 6.1); paper remark replaced by the reviewer's short proof with KMZ citation; registry, README, MMN notes corrected.
 - Round 893: item 15 citations (Strassen via KMZ/BCLNWZ, absence claim for Q(<2,2,2>)); pequalnp recheck, no overlap.
 - Round 893 (later): full referee report processed (major revision: Appendix B restructure planned; quick fixes: drafting language removed, Lemma F status unified, abstract d<=4 claim removed, BCLNWZ and HSS attributions, border subrank field); ECCC TR25-131 overlap check pending.
+- Round 894: novelty checks: ECCC TR25-131 is about the geometric hyperdeterminant (no overlap); Amanov-Yeliussizov cited as related to Theorem 1; no prior statements found for the other new claims.

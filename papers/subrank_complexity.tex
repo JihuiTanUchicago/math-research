@@ -23,7 +23,7 @@ Let $m(T)$ be the largest size of a set of support elements that are pairwise di
 For every order-$(k+1)$ tensor $T$ over every field, $Q(T)\le m(T)$. The same bound holds for border subrank over algebraically closed fields.
 \end{theorem}
 \begin{proof}
-For $Y\in(F^q)^{\otimes(k+1)}$ let $\Det(Y)=\sum_{\sigma_1,\dots,\sigma_k\in S_q}\prod_f\mathrm{sgn}(\sigma_f)\prod_{i=1}^qY_{\sigma_1(i),\dots,\sigma_k(i),i}$ (Cayley's first hyperdeterminant with the permutation of the free factor fixed). Only the identity permutations contribute for $\langle q\rangle$, so $\Det(\langle q\rangle)=1$. For a restriction $Y=(A_1\otimes\cdots\otimes A_k\otimes C)T$, expanding every factor and exchanging the finite sums,
+For $Y\in(F^q)^{\otimes(k+1)}$ let $\Det(Y)=\sum_{\sigma_1,\dots,\sigma_k\in S_q}\prod_f\mathrm{sgn}(\sigma_f)\prod_{i=1}^qY_{\sigma_1(i),\dots,\sigma_k(i),i}$ (Cayley's first hyperdeterminant, used for slice and partition rank lower bounds by Amanov and Yeliussizov~\cite{AY}, with the permutation of the free factor fixed). Only the identity permutations contribute for $\langle q\rangle$, so $\Det(\langle q\rangle)=1$. For a restriction $Y=(A_1\otimes\cdots\otimes A_k\otimes C)T$, expanding every factor and exchanging the finite sums,
 \[\Det(Y)=\sum_{(a^i,e^i)_{i\le q}}\ \prod_{f=1}^k\det\big(A_f[:,a^1_f]\,|\cdots|\,A_f[:,a^q_f]\big)\ \prod_{i}C[i,e^i]\,T_{a^i,e^i},\]
 by the Leibniz formula in each non-free factor. A term is nonzero only if all $(a^i,e^i)$ lie in the support and, for each $f$, the coordinates $a^1_f,\dots,a^q_f$ are distinct (otherwise two columns coincide). If $q>m(T)$ no such family exists, so $\Det$ vanishes identically on restrictions of $T$ (as a polynomial in the entries of the $A_f$ and $C$, hence also on their Zariski closure), and $\langle q\rangle$ is not a restriction (nor a degeneration) of $T$.
 \end{proof}
@@ -335,6 +335,7 @@ This proves Theorem~\ref{thm:B-main}, and with Lemmas~\ref{lem:B-diag} and~\ref{
 
 \begin{thebibliography}{99}\small
 \bibitem{BCLNWZ} M.~van den Berg, M.~Christandl, V.~Lysikov, H.~Nieuwboer, M.~Walter, J.~Zuiddam, The moment polytope of matrix multiplication is not maximal, arXiv:2503.22633.
+\bibitem{AY} A.~Amanov, D.~Yeliussizov, Tensor slice rank and Cayley's first hyperdeterminant, Linear Algebra Appl.\ 656 (2023) 224--246; arXiv:2107.08864.
 \bibitem{AVZ} S.~Arunachalam, P.~Vrana, J.~Zuiddam, The asymptotic induced matching number of hypergraphs: balanced binary strings, Electron.\ J.\ Combin.\ 27(3) (2020); arXiv:1905.03148.
 \bibitem{BILPS} M.~Bl\"aser, C.~Ikenmeyer, V.~Lysikov, A.~Pandey, F.-O.~Schreyer, Variety membership testing, algebraic natural proofs, and geometric complexity theory, arXiv:1911.02534.
 \bibitem{ChenYe} Q.~Chen, K.~Ye, Bounds for geometric rank in terms of subrank, arXiv:2506.16132 (2025).
