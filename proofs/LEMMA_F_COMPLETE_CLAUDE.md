@@ -3,6 +3,11 @@
 Status: PENDING AUDIT. This file collects, in one place and in logical order, the proof of Lemma F written over rounds
 692-843 (proofs/SLICE_STRENGTH_FQ_CLAUDE.md, proofs/LEMMA_F_PROOF_CLAUDE.md), with the corrections of the self-audit
 (rounds 832-843: gap A1 closed by R204, R205; item G4 by R206). It is meant to be read without the history files.
+
+Round 873: an independent review (proofs/REVIEW_SUBRANK_PAPER_AGENT.md, response in
+proofs/REVIEW_SUBRANK_RESPONSE_CLAUDE.md) found one written gap, G873: the assembly for several rank-2 groups needs a
+lemma that the rules applying to one rank-2 group select the same cell and give compatible walk requirements. The
+corrected text of all lemmas is Appendix B of papers/subrank_complexity.tex, which supersedes this file where they differ.
 Queue item 8 (rounds 844-853) builds it section by section; all Sections 0-6 are written in full (rounds 844-847).
 
 Statement. Let Z be a support with d first-coordinate values (groups), every value in at most two cells, two cells

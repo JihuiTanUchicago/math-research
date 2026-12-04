@@ -126,6 +126,11 @@ by the literature, and the proof step most likely to be wrong. The next round st
    judged low-probability within 10 rounds (items 5, 9, 10). Statuses stay PENDING AUDIT; audits/ is not touched; the
    review is stored in proofs/REVIEW_SUBRANK_PAPER_AGENT.md. Remaining rounds after the fixes: a research target
    chosen then (candidate: upper bounds on Q(<n,n,n>) below 3n^2/4 via the split-determinant method of Section 4).
+   Round 873: review received and processed (proofs/REVIEW_SUBRANK_RESPONSE_CLAUDE.md): all issues confirmed, all but
+   6.4 fixed; main finding is gap G873 in Lemma F. Remaining rounds 874-875 and then item 13: close G873.
+13. NEXT (from round 874, budget 10 rounds): write the consistency lemma G873 for Lemma F (case table over owner type,
+   cross contact, killer, child/sibling relations, cycle membership), with a SAT check of each case at the pattern level;
+   if not closed within budget, Lemma F stays a conditional statement in both papers.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

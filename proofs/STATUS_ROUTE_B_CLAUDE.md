@@ -1293,3 +1293,7 @@ from known results on 3 x 3 matrix multiplication (e.g. Strassen's support funct
 subrank only); a targeted search found nothing; check once more. (3) error-prone: Step 3 uses that distinct maximal
 singular spaces intersect in small dimension; the kernel-kernel case with u, u' independent gives n^2 - 2n, the
 kernel-cokernel case n^2 - 2n + 1, cokernel-cokernel n^2 - 2n; all below n^2 - n - 1 for n >= 3.
+
+## Round 873
+Topic check: the referee report arrived; processing it is the highest expected value item, because it decides whether Lemma F, the strongest order-3 result, is actually proved. All issues were confirmed and all but one fixed; the main finding is a written gap (G873) in the assembly for several rank-2 groups, so Lemma F is now "complete except G873" and Theorem condK is conditional on Lemma F and Lemma K. G873 becomes queue item 13.
+Self-critique: (1) I reported Lemma F as "complete as written" for 30 rounds; my own self-audit missed the assembly gap and the false walk-lemma claim, so the self-audit standard was too weak, and every future "complete" needs an outside pass. (2) The fixes to the walk lemma and jcell follow the reviewer's sketches; I did not re-derive them independently from scratch, so they are themselves unchecked text. (3) Issue 6.4 (AVZ location) is still open, and the narrow mmn review and the <4,4,4> induced matching computation planned for this round were not done.

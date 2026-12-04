@@ -584,3 +584,12 @@ K1 status (round 855, queue item 9 closed early, 6 of 10 rounds): not proved. Pa
 F111 (merged zero patterns satisfiable on all 6912 sampled tight d = 4 supports with nu_ind = 2), F112 (supp u = {g, h}
 need not make g or h deletable over F_2). Conditional theorem R209: Lemma K implies C642 and NP-hardness of order-3
 subrank (paper Theorem thm:condK). Lemma K is now the only missing ingredient of Route B.
+
+## G873: consistency lemma for Lemma F (round 873)
+
+Found by the independent review (proofs/REVIEW_SUBRANK_PAPER_AGENT.md, issue 5.12). Lemma F (R172) is written in full
+except for: for every rank-2 group p, the rules that apply to p (one-sidedness, cross contact, killer, Lemma B-G4,
+owner cycles) select the same cell, and the induced requirements on typed walks are compatible. Needed: a case table over
+(owner type, cross contact, killer, child or sibling relations, cycle membership). Evidence: hand checks of three
+combinations; pattern-level SAT finds no counterexample for d <= 4 (exhaustive) and in a d = 5 sample; R160, R173.
+Lemma F status: complete except G873, PENDING AUDIT. Next queue target (rounds 874-).

@@ -1,0 +1,46 @@
+# Response to the independent review of papers/subrank_complexity.pdf (round 873)
+
+Review: proofs/REVIEW_SUBRANK_PAPER_AGENT.md (separate session, rounds 866-872). Review scripts copied to
+experiments/s22/review866/ (appA.py, appA2.py, irr.py, pat.py, q3.py, r1.py, sanity.py, sym.py).
+Line numbers in the review refer to the version before Theorem thm:mmn was inserted; the passages were located by text.
+Status of every result stays PENDING AUDIT.
+
+## Classification
+
+| Issue | Verdict | Action |
+|---|---|---|
+| 3.1 polarised Segre remark | confirmed (last step of the "same argument" fails; claim true) | remark rewritten with the corrected last step via R(E22) |
+| 3.2 KMZ attribution "subrank of matrix multiplication open" | confirmed (unverified) | clause deleted |
+| 4.1 Lemma A2 "different kinds differ in number of terms or signs" | confirmed (false sentence, conclusion true) | label shapes listed; two-negative-term labels identified with vertex edge pairs; distance >= 3 stated |
+| 4.2 unverifiable claims (computed cases, substitution argument, Lemma K partial results) | confirmed | removed |
+| 4.3 abstract item (4) overstated | confirmed | item (4) softened: Lemma F has a proof outline with one remaining gap |
+| 5.1 groups of at most two cells | confirmed | added to the setting |
+| 5.2 A = D^{-T} | confirmed (typo; with A e_p and rows diag M_p one needs A = D^{-1}) | fixed |
+| 5.3 patterns vs coefficients | confirmed (exposition) | sentence added after (Z)(D)(O)(S) |
+| 5.4 zero vector in "multiple of e_i" | confirmed | sentence added |
+| 5.5 t not in X'' | confirmed | sentence added |
+| 5.6 walk lemma reorientation claim | confirmed (intermediate claim false, conclusion true) | statement and proof now define the orientation directly (every g_t covers v_t) |
+| 5.7 other cell at v_k | confirmed (muddled) | simplified: that cell is vanishing |
+| 5.8 onepath false clause | confirmed (clause unused) | replaced by "b_{z-bar} is covered; z-bar must be protected in the other graph" |
+| 5.9 nocross free cycle | confirmed | toggling argument moved before the case split (both papers) |
+| 5.10 jcell siblings on owner cycles | confirmed | the two cases (length >= 3 via cycles(b); 2-cycle via G1) stated |
+| 5.11 G1 mixed case | confirmed | impossibility of the mixed case added |
+| 5.12 assembly for several rank-2 groups | confirmed (gap) | recorded as an explicit gap in both papers; Lemma F status changed (see below) |
+| 5.13 H_c vs H_c' | confirmed | convention fixed: H_c, H_b typed groups only |
+| killer (a),(c), G4, cycles small omissions | confirmed | sentences added |
+| 6.1 "bounds independence numbers from below" | confirmed (direction) | rewritten: Q >= nu_ind of the support, Q <= slice rank, geometric rank |
+| 6.2 analytic rank | confirmed (needs a precise form) | dropped |
+| 6.3 ChenYe uncited | confirmed | cited in the introduction |
+| 6.4 AVZ location | not fixed this round | location still to be checked (needs the source) |
+
+No issue was disputed.
+
+## Status change
+
+Lemma F (R172, paper Theorem thm:lemmaF): from "proof complete as written, PENDING AUDIT" to "proof outline complete
+except one written gap (G873), PENDING AUDIT". Gap G873: a lemma stating that for every rank-2 group the rules that
+apply to it (one-sidedness, cross contact, killer, Lemma B-G4, owner cycles) select the same cell and induce compatible
+requirements on typed walks. Evidence: three combinations checked by hand in the review; reviewer's SAT search finds no
+reduced pattern on tight connected two-cell-group supports without a perfect induced matching (d = 3: 512 tight supports,
+d = 4: 96,960, exhaustive; d = 5: 66,728 tight in a 300,000 sample); earlier full-restriction checks R160, R173 (d <= 6).
+Consequence: Theorem thm:condK of the short paper is now stated as conditional on Lemma F and Lemma K.
