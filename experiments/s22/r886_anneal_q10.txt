@@ -1,0 +1,18 @@
+t=0s best score 2 of 10
+t=0s best score 3 of 10
+t=1s best score 4 of 10
+t=1s best score 5 of 10
+t=191s best score 6 of 10
+final best 6
+t=0s restart 1 best rank-gap 4 (score 489)
+t=0s restart 1 best rank-gap 4 (score 491)
+t=0s restart 1 best rank-gap 4 (score 492)
+t=0s restart 1 best rank-gap 4 (score 493)
+t=0s restart 1 best rank-gap 5 (score 592)
+t=0s restart 1 best rank-gap 5 (score 593)
+t=0s restart 1 best rank-gap 6 (score 692)
+t=1s restart 1 best rank-gap 6 (score 693)
+t=2s restart 1 best rank-gap 6 (score 694)
+t=2s restart 1 best rank-gap 6 (score 695)
+t=6s restart 3 best rank-gap 7 (score 792)
+t=19s restart 7 best rank-gap 7 (score 793)

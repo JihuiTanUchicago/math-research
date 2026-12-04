@@ -614,3 +614,10 @@ rank(A), and for rank(A) independent rows a_u (u in U) the restriction selecting
 e_u in leg 2 gives <rank(A)>. So the algebra makes the problem easy; a fixed-order W[1]-hardness proof needs supports
 where Q equals a combinatorial induced-matching number, i.e. tight-type supports (C642), and those known families have
 bounded value degree (FPT). Together with the round-857 observation this closes queue item 10 early.
+
+## F114: structure of det R on V for Q(<4,4,4>) <= 11 (route A, rounds 884-885)
+Idea: at r = n^2 - n, after R215 (singular V impossible), find an obstruction in the non-singular case from the
+structure of det R(Phi) = t_1...t_r (Cauchy-Binet in block minors; vanishing on rank <= n-2; rank-(n-1) locus
+described by kernel/cokernel loci Y_Z, Y_X of degree n). Why it stalls: the n = 3, r = 6 restriction (Q = 6 attained)
+already has non-singular V with irreducible det|_V = ade + bcf, and every property derived so far holds there; no
+count separating n = 3 from n = 4 was found. Not refuted; parked.

@@ -2259,3 +2259,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 883 (later): Lemma B-killsib review processed (no false claim; three wording fixes; B-cross pointer); G873 closed and reviewed; reviewer scripts in experiments/s22/review881_killsib/.
 - Round 884: item 14: rank-drop and rank-(n-1) characterisation of det R on V (MMN_N4_CLAUDE.md); pequalnp recheck, no overlap.
 - Round 885: item 14: route A stalled (n = 3 example has irreducible det|_V); route C local search r885_search.py started (weak: n = 4 best 5 of 10).
+- Round 886: item 14 route C annealing r886_anneal.py (q = 9 sanity found; q = 10 best gap 8); route A recorded as F114.

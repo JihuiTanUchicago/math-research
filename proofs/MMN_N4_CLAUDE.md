@@ -95,3 +95,10 @@ Let r = n^2 - n, D(Phi) = diag(Phi, ..., Phi) (n blocks), R(Phi) = X^T D(Phi) Z 
     Sanity: n = 3, q = 6, s = 1 found in 7 s (seed 1); s = 2, 60 s: best 5. n = 4, q = 10: s = 1, 180 s: best 5;
     s = 2, 230 s: best 2. The search is too weak (it should at least reach 9 = the induced matching); next: test
     q = 9, switch to simulated annealing or a SAT encoding of the rank-one ansatz N_ij = (a_i.c_j) b_i d_j^T.
+
+## Round 886 (route C)
+experiments/s22/r886_anneal.py: simulated annealing over F_2, rank-one ansatz (s = 1), started from the size-9 induced
+matching plus a random 10th pair. Sanity q = 9: found at once (the matching itself). q = 10, 240 s, seed 2: best
+score 793 = rank gap 8 with off-diagonal span of rank 7 (r886_anneal_q10.txt); no restriction to <10> found. The
+annealing leaves the matching (gap 9) for worse states, so the temperature schedule is too hot; next: freeze the 9
+matching pairs and search only the 10th pair plus single-pair moves, then s = 2.

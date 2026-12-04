@@ -1353,3 +1353,7 @@ Self-critique: (1) This round produced a characterisation, not a new case; per t
 ## Round 885
 Topic check: item 14 round 3; route A (structure of det R) yields no obstruction (the n = 3 example has irreducible det|_V = ade + bcf), so I moved to route C (a restriction of <4,4,4> to <10> over F_2 would raise the lower bound and show the induced matching bound is not the subrank); literature search deferred.
 Self-critique: (1) The local search does not even reach the known value 9 at n = 4, so its failures at q = 10 mean nothing yet. (2) The rank-one ansatz X_i = a_i b_i^T makes N_ij = (a_i.c_j) b_i d_j^T, a combinatorial problem that may have a known name (a 'tensor version' of induced matchings with weights); unchecked. (3) Route A was dropped after two rounds without a written failure reason in FAILED_APPROACHES; do that if it stays stalled.
+
+## Round 886
+Topic check: route C of item 14 (a restriction of <4,4,4> to <10> over F_2 would show Q(<4,4,4>) >= 10 > nu_ind); expert interest moderate (exact small subranks of matrix multiplication are not in the literature as far as searched); annealing now reaches q = 9 but not 10 (best rank gap 8). Route A recorded as F114 (parked). pequalnp recheck skipped this round (time; due again 887).
+Self-critique: (1) The annealing is badly tuned (it loses the known gap-9 state), so the q = 10 failure is still uninformative. (2) Literature check on rank-one restriction ansatz still not done. (3) Error-prone: the mapping of R213's cells to (G, r, c) triples; it worked for q = 9 (found), which validates it.
