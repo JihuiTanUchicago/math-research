@@ -24,6 +24,7 @@ parser.add_argument("--block-planes",action="store_true")
 parser.add_argument("--mixed-orbit",action="store_true")
 parser.add_argument("--shared-orbit",action="store_true")
 parser.add_argument("--adaptive-edge",action="store_true")
+parser.add_argument("--coordinate-cover",action="store_true")
 args = parser.parse_args()
 if (args.tripartite or args.quotient_row or args.first_cubic) and not args.checkpoint:
     parser.error("projection options require an adaptive checkpoint")
@@ -87,6 +88,9 @@ if owners:
     command += ["--owners", *map(str,owners)]
 while log.exists():
     log = log.with_name(log.stem+"-retry.log")
+if args.coordinate_cover or (args.checkpoint and prior.get("coordinate_cover")):
+    restart["coordinate_cover"]=True
+    command.append("--coordinate-cover")
 if args.adaptive_edge or (args.checkpoint and prior.get("adaptive_edge")):
     if restart.get("learn_image") not in ("joint-staged","joint-mixed","joint-color","joint-pencil"):
         parser.error("--adaptive-edge requires a joint mixed checkpoint")

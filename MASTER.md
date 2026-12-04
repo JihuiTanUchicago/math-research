@@ -365,3 +365,7 @@ R034: two shared coefficients give a minimum-size cubic contradiction on the ind
 ### R034 simultaneous contraction
 
 R034: online edge elimination learned a two-equation shared obstruction before the unrestricted rank-ten prefix 00 timed out at 240 seconds. Simultaneous contraction has obstruction rank ten on the reference model and positive rank on all 88411 arrays within mixed-bit distance two. All 54 leaves remain open. [English proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ADAPTIVE_EDGE_CONTRACTION.md).
+
+### R034 coordinate repair projections
+
+R034: eleven odd cubic identities certify 1320 of 1330 triple-coordinate deletions of the rank-ten reference are inconsistent. The remaining ten projected completions multiplied back. One of 30 first-coordinate lifts of chosen representatives succeeded. Rank-ten 00 remained UNKNOWN after another mixed cut and four refinements; 54 global leaves pending. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COORDINATE_REPAIR_COVER.md).

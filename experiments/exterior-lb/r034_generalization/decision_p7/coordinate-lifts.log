@@ -1,0 +1,33 @@
+(15, 17, 19) restore 15 linear extension False
+(15, 17, 19) restore 17 linear extension False
+(15, 17, 19) restore 19 linear extension False
+(15, 18, 19) restore 15 linear extension True
+second restore 18 consistent False
+second restore 19 consistent False
+(15, 18, 19) restore 18 linear extension False
+(15, 18, 19) restore 19 linear extension False
+(16, 17, 20) restore 16 linear extension False
+(16, 17, 20) restore 17 linear extension False
+(16, 17, 20) restore 20 linear extension False
+(16, 18, 20) restore 16 linear extension False
+(16, 18, 20) restore 18 linear extension False
+(16, 18, 20) restore 20 linear extension False
+(17, 19, 20) restore 17 linear extension False
+(17, 19, 20) restore 19 linear extension False
+(17, 19, 20) restore 20 linear extension False
+(17, 19, 21) restore 17 linear extension False
+(17, 19, 21) restore 19 linear extension False
+(17, 19, 21) restore 21 linear extension False
+(17, 19, 22) restore 17 linear extension False
+(17, 19, 22) restore 19 linear extension False
+(17, 19, 22) restore 22 linear extension False
+(18, 19, 20) restore 18 linear extension False
+(18, 19, 20) restore 19 linear extension False
+(18, 19, 20) restore 20 linear extension False
+(18, 19, 21) restore 18 linear extension False
+(18, 19, 21) restore 19 linear extension False
+(18, 19, 21) restore 21 linear extension False
+(18, 19, 22) restore 18 linear extension False
+(18, 19, 22) restore 19 linear extension False
+(18, 19, 22) restore 22 linear extension False
+tested 30 consistent 1

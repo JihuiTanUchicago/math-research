@@ -1,0 +1,15 @@
+checked odd identities 11
+size 0 uncovered 0
+size 1 uncovered 0
+size 2 uncovered 0
+size 3 uncovered 10
+projected completion multiplied (15, 17, 19) target terms, pure coefficients (8, 63)
+projected completion multiplied (15, 18, 19) target terms, pure coefficients (9, 104)
+projected completion multiplied (16, 17, 20) target terms, pure coefficients (8, 48)
+projected completion multiplied (16, 18, 20) target terms, pure coefficients (8, 77)
+projected completion multiplied (17, 19, 20) target terms, pure coefficients (8, 60)
+projected completion multiplied (17, 19, 21) target terms, pure coefficients (8, 50)
+projected completion multiplied (17, 19, 22) target terms, pure coefficients (8, 50)
+projected completion multiplied (18, 19, 20) target terms, pure coefficients (8, 73)
+projected completion multiplied (18, 19, 21) target terms, pure coefficients (8, 52)
+projected completion multiplied (18, 19, 22) target terms, pure coefficients (8, 90)

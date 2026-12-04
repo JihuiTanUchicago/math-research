@@ -4592,6 +4592,43 @@
       "result": "unknown",
       "seconds": 240,
       "log": "leaf-10-00-240.log"
+    },
+    {
+      "rho": 10,
+      "prefix": "00",
+      "seed_in": "staged47063107401/51/seed.json",
+      "cubic_seed": "row-empty.json",
+      "learn_image": "joint-pencil",
+      "refinement_batch": 4,
+      "adaptive_replay": true,
+      "artifacts": [
+        "staged47063107401/51.zip"
+      ],
+      "exact_seeds": [
+        "uf-seven.json"
+      ],
+      "replay_logs": [
+        "row-batch/job51.log",
+        "staged47063107401/51/progress-10-00.replay",
+        "staged47063107401/51/solve.log",
+        "leaf-10-00-180.log",
+        "leaf-10-00-240.log"
+      ],
+      "replay_modes": [
+        "joint-scalar",
+        "joint-mixed",
+        "joint-staged",
+        "joint-pencil",
+        "joint-pencil"
+      ],
+      "checkpoint_models": 2,
+      "coordinate_cover": true,
+      "adaptive_edge": true,
+      "mixed_orbit": true,
+      "block_planes": true,
+      "result": "unknown",
+      "seconds": 90,
+      "log": "leaf-10-00-90-retry.log"
     }
   ],
   "unsat_to_certify": [],
