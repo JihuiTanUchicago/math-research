@@ -1373,3 +1373,7 @@ Self-critique: (1) The paper remark on R215 is in before its review returns; if 
 ## Round 890
 Topic check: close item 14 (R213, R215; F114, F115) and open item 15, submission readiness of the subrank paper (the archive's most expert-relevant output); a fresh full referee session was launched (proofs/REVIEW_SUBRANK_FULL2_AGENT.md) and a citation table started (proofs/CITATION_CHECK_SUBRANK_CLAUDE.md). R215 review still pending.
 Self-critique: (1) The AVZ location still rests on a fetch-tool summary. (2) The README row 18 previously repeated an unverified KMZ claim (removed from the paper in round 873); README text must be checked against the paper as part of item 15. (3) Two review sessions run in parallel and may report overlapping issues; process them in one response file.
+
+## Round 891
+Topic check: item 15 round 2 (citations and README consistency for the subrank paper): the approximation factors of Corollary 3 match their sources (CC: 95/94, 48/47; HSS: 30/29, 23/22, Omega(k/ln k)); README statements now match the paper; the full referee session is waiting on a web-fetch permission prompt that only the owner can answer; R215 review still pending; pequalnp recheck, no overlap.
+Self-critique: (1) Index shift check: the paper maps k-DM to order k+1 tensors (3-DM -> order 4), consistent with the corollary's orders 4, 5, 6, 7; confirm this mapping in the theorem statement once more. (2) Strassen87 and BILPS locations still unchecked. (3) Both review sessions depend on tools that may need permission; if blocked, do the checks myself.

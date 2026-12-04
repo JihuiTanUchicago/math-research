@@ -2266,3 +2266,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 889: item 14: R213/R215 remark in subrank paper (17 pages), R215 review launched, route C recorded F115; literature (2503.17273, 2603.07280); item 15 (submission readiness) planned; pequalnp recheck, no overlap.
 - Audit run 26, continued (second AI audit): R034_GENERALIZATION_CLAUDE_01.md sections 62 to 66 (R060 to R062): false intermediate statement of section 63 (U-group when Gamma_W = W) annotated with a counterexample, proof of R061(a) repaired, "Auditor revision" appended; see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
 - Round 890: queue item 14 closed (R213, R215; F114, F115); README row 18 corrected (unverified KMZ claim removed, R215 added); item 15 opened: full referee session launched, citation table started.
+- Round 891: item 15: approximation-factor citations verified (CC, HSS); README consistent with the paper; pequalnp recheck, no overlap.
