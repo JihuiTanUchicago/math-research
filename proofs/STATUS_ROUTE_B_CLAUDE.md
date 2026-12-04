@@ -654,3 +654,13 @@ before re-deriving. (3) error-prone: claim (ii) is unproved (a cell may lie in t
 a proof. Next round: literature on Q(<n> - rank one) and on subrank increase by rank-one terms; then try the lemma 'if
 Q(T' + z) = Q(T') + 1 for a clause cell z then the restriction of T' to <r+1> - u v w forces each of the three cycles
 through z to use its attachment in the R200 pattern', and test it on the two-clause instance over F_2.
+
+Round 819 (queue item 3, round 7 of 10). Topic check: find a deficiency mechanism for multi-clause R136 instances.
+Done: F104 (leg-split subadditivity false in general by DMZ non-additivity; combinatorial leg-split bound not tight on
+2-clause and 8-clause instances by local search). No positive mechanism yet.
+Self-critique: (1) weakness: rounds 818-819 produced no multi-clause progress; with 3 rounds left the conditional
+theorem should be drafted now so that the remaining rounds can still try a mechanism. (2) literature: Q(<n> - rank one)
+was not searched this round (postponed twice). (3) error-prone: the local-search minima in F104 are upper bounds on the
+true minima; the 'not tight' reading is provisional. Next round (820): draft the conditional theorem in the paper and
+in a proof note: order-3 subrank is NP-hard over every field F for which C642 holds on the R136 family, with R136,
+R200 (base case, unconditional), and the exact missing statement; plus the literature search on Q(<n> - u v w).

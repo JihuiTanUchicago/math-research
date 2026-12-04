@@ -498,3 +498,15 @@ full matching rank, a cycle is singular on a binomial hypersurface; dim V = max 
 GR = 3 for the Segre type (R189) and <2,2,2> (KMZ). For the one-clause gadget GR_char2 = 7 = nu_ind + 1, the slice cover
 number, while Q_F2 = 6 (r644_q.py). So Q < GR on the gadget, and no GR-based argument gives C642 on the R136 family
 (in characteristic 2). As at d = 4 (R190, R191), the proof has to see below geometric rank.
+
+## F104 (round 819): leg-split subadditivity
+
+Idea: generalise R199 to deficiency: if T = T^(1) + T^(2) + T^(3) with T^(l) supported on slices of leg l, then
+Q(T) <= Q(T^(1)) + Q(T^(2)) + Q(T^(3)). With a decomposition placing each clause cell in a non-full leg part (the R200
+obstruction) this would bound multi-clause R136 instances. False in general: for a direct sum T (+) S, put T in leg 1
+and S in leg 2; then the statement says Q(T (+) S) <= Q(T) + Q(S), contradicted by the non-additivity of subrank
+(Derksen-Makam-Zuiddam, JLMS 2024: generic T, S with Q(T), Q(S) <= sqrt(3n - 2) and Q(T (+) S) >= n). So any such bound
+must use the 0/1 tight structure. Combinatorial side (experiments/s22/r819_split.py, local search): with B = sum of
+nu_ind of the three leg parts, min B = nu_ind = 6 on the one-clause gadget, but the best found on the two-clause
+instance is 14 > nu_ind = 12 and on an unsatisfiable 8-clause instance 55 > 47 (search not exhaustive; annealing timed
+out). So even granting subadditivity on the class, a leg-split bound with Q(part) = nu_ind(part) is not evidently tight.
