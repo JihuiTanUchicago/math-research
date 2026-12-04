@@ -1066,3 +1066,16 @@ without a weak PIM (as F098 showed for the uniform form), so the pattern route m
 (nu_ind(Z - G_h) = d - 1 gives a full restriction of Z - G_h, whose uniform form has u = e_h): this direction is just
 'an induced matching gives a restriction', fine, but should be written. Next round: implement the SAT pattern test for
 one merged group (d = 4, 5) and run it.
+
+Round 853 (queue item 9, round 4 of 10). Topic check: K1 (Lemma K in codimension one), last ingredient of Route B; no
+literature; success proves K1. Done: converse of R208 (1) written (K1 iff some codimension-one restriction has
+|supp u| <= 1, given Lemma F); SAT pattern test of the merged-group system (r853_merged.py): satisfiable on all 6912
+tight d = 4 supports with nu_ind = 2 sampled; F111 recorded: the zero-pattern route through merged groups is dead.
+Self-critique: (1) weakness: four rounds spent on K1 have produced reformulations (R207, R208) and a negative result;
+the method that proved Lemma F does not transfer, and the algebraic attempts of rounds 774-806 (R174-R190) did not give a
+general argument either. (2) literature: none. (3) error-prone: the SAT encoding omits the (Z4) span condition and the
+common scalar; a stricter encoding might become UNSAT, but F098 suggests algebra is needed anyway.
+Next round: decide whether to continue K1 (algebraic: e.g. prove that rank(M_g) <= 2 for all g with |supp u| >= 2 forces
+a Plucker-type relation that allows an exchange) or to switch, within item 9's budget, to a conditional theorem that
+packages what is proved: 'Lemma K implies NP-hardness of order-3 subrank' with Lemma F now proved, plus K1 for supports
+where some optimal restriction has X = 0 or |supp u| = 1.

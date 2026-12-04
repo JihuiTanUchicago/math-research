@@ -91,3 +91,21 @@ Plan: test the pattern system {two-cell rules for unmerged groups, (Z4), (D4), (
 PIM conclusion (adapt the SAT pattern solver of R160, experiments/s22/r724_sat.py); if it holds at the pattern level,
 derive a four-cell structure lemma and extend Appendix B; if it fails, the counterexample patterns show what algebra
 beyond zero patterns is needed (as F098 did for the uniform form).
+
+## Round 853: converse of R208 (1), and the pattern test (F111)
+
+Converse of R208 (1). If nu_ind(Z) >= d - 1, an induced matching M of size d - 1 avoiding the group h gives a
+restriction of T_Z to <d - 1>: B and C select the second and third coordinates of M (B e_v = e_{i(v)} for the value v
+of the i-th cell of M, zero on other values, likewise C), so M_g = E_{ii} for the group g of the i-th cell (the cell
+of M contributes E_ii; another cell of g contributes b c^T with b or c zero, since it is not surrounded and its group
+is used... precisely: a cell y != the picked cell with both values among M's values would be surrounded, contradicting
+inducedness), and M_h = B T_h C^T is arbitrary. In uniform form u = e_h (up to scaling) and X = offdiag(M_h). So
+'some restriction with |supp u| <= 1' is equivalent to nu_ind >= d - 1 given Lemma F, and K1 is equivalent to:
+Q(T_Z) = d - 1 implies the existence of such a restriction.
+
+Pattern test (experiments/s22/r853_merged.py, d = 4, seed 8530, 240 s): among 606971 random connected supports, 6912
+are tight with nu_ind = 2 (<= d - 2); for every one of them the merged-group pattern system of R208 is satisfiable for
+some merged pair (in the printed examples for 4 of the 12 ordered pairs). So the zero patterns of R208 cannot prove K1:
+the pattern route fails already at d = 4 (F111). As for the uniform form (F098), the missing information is algebraic:
+the rank of M_W equals |S_W| with its column space spanned by unit vectors, which the encoding expresses only through
+(D4) and (O4); and the common scalar of the merged h-cells.

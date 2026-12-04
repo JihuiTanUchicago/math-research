@@ -2217,3 +2217,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 850: queue item 9 opened (K1, Lemma K in codimension one); R207 merged diagonal form; K1 reduced to (F4) when |supp u| = 2; proofs/LEMMA_K1_CLAUDE.md; pequalnp recheck, no overlap.
 - Round 851: K1 work: exact weak-PIM notion for merged groups; F_2 d = 4 data (r851_supp.py): all 508 supports with Q = 3 admit a restriction with |supp u| = 1; no counterexample; literature check, nothing.
 - Round 852: R208 (with X != 0 no deletion keeps B, C; K1 iff some codimension-one restriction has |supp u| <= 1; merged-group pattern rules Z4, D4, O4); F_3 exhaustive check at d = 4 infeasible; pequalnp recheck, no overlap.
+- Round 853: K1: converse of R208 (1); merged-group zero-pattern system satisfiable on all 6912 sampled tight d = 4 supports with nu_ind = 2 (r853_merged.py); F111.

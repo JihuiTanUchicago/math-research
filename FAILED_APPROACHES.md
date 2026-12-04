@@ -584,3 +584,12 @@ extended killer rule (r = q_p takes w-bar, g takes its away cell, other rank-2 g
 no PIM in 491 of 2175 A1 models. So the repair of A1 cannot fix g's or r's choice. In all 65 dangerous models a PIM
 exists in which the opposite-type typed group h does NOT pick the cell z sharing the j-cell's other value (Rule A1-R').
 F110 update (round 841): Rule A1-R' is proved (R204); the gap F109 is closed in the written proof (PENDING AUDIT).
+
+## F111 (round 853): the merged-group zero-pattern system does not decide K1
+
+R207/R208 turn a codimension-one restriction into a full restriction of a merged tensor with one four-cell group W.
+The zero-pattern system (unmerged groups: Lemma F rules; W: (D4), 'never exactly one nonzero product' (O4); SDR) is
+satisfiable for some merged pair on all 6912 tight connected d = 4 supports with nu_ind = 2 found in a 240 s random
+sample (experiments/s22/r853_merged.py), although these supports have Q < 3 wherever checked (R188, C642 data). So the
+Lemma F method (zero patterns plus local rules) does not extend to K1 through merged groups; a proof of K1 needs the
+rank/linear-algebra information (as F098 found for the uniform form).
