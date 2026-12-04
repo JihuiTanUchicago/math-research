@@ -1,0 +1,1 @@
+4 all 5 pim complete {'sup': 80160, 'pat': 400800, 'cyc': 16858, 'cyc_r2': 282, 'cyc_forced': 9792, 'cyc_forced_nono': 4741, 'cross': 6900, 'bad': 0}

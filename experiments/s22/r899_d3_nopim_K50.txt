@@ -1,0 +1,1 @@
+3 all 50 nopim complete {'sup': 1752, 'pat': 56720, 'cyc': 5888, 'cyc_r2': 352, 'cyc_forced': 2900, 'cyc_forced_nono': 1330, 'cross': 2422, 'bad': 0}

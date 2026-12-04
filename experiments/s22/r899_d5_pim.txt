@@ -1,0 +1,1 @@
+5 10000000 3 pim stopped at time limit 480s {'sup': 88906, 'pat': 266718, 'cyc': 6611, 'cyc_r2': 34, 'cyc_forced': 3979, 'cyc_forced_nono': 1732, 'cross': 2610, 'bad': 0}

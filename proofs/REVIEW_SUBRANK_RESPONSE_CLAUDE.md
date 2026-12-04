@@ -115,3 +115,9 @@ several asserted steps).
 | ECCC TR25-131 (appeared for 'subrank NP-hard'; page blocked) | open, high priority | could not open (fetch needs the owner's approval); must be checked for overlap |
 | SAT values n = 4, 5 reproducible | confirmed | scripts in experiments/s22 (r873_im_nnn.py, outputs); referee confirms 9 (n = 4) and >= 12 (n = 5) |
 | notation clashes (r, p, q, d, D, V, k, S) | confirmed | notation pass continues |
+
+## Round 900: response to proofs/REVIEW_TOGGLE_AGENT.md
+All items confirmed; no dispute. Applied in both papers: the reviewer's Lemma B-toggle (cycle lemma, with proof), the
+remark on forced groups, the new proof of B-nocross (statement no longer excludes 'both cycles'), the B-cross cycle
+case, the B-killsib(c) path argument, the B-cons(b) clause. G898 closed. Out of scope and still open: cycles through
+other rank-2 groups (many-rank-2 paragraph). Test outputs experiments/s22/r899_*.txt, script r899_cycledir.py.
