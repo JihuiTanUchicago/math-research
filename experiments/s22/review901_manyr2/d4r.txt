@@ -1,0 +1,1 @@
+4 3000000 20 stopped at time limit 500s {'sup': 12719, 'pat': 254380, 'multi': 15133, 'walks': 418, 'W1': 96, 'W2': 60, 'W3': 131, 'W3m': 131, 'W3m_endpicked': 0, 'stretch_forced': 12966, 'stretch_toward_end': 6469, 'direct': 13664, 'direct_picked': 9, 'e2e_fail': 0, 'e2e_fail_multi': 0, 'bad': 0}

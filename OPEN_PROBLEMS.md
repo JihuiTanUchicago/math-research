@@ -611,3 +611,5 @@ and H_b', the cycle of the type other than o's may carry forced groups pointing 
 path claim in Lemma B-killsib(c). Independent attack launched (proofs/REVIEW_TOGGLE_AGENT.md). Lemma F status: complete
 except G898, PENDING AUDIT.
 G898 update (round 900): CLOSED by the strengthened cycle lemma R216 (proofs/REVIEW_TOGGLE_AGENT.md, Section 2): a cycle of p with typed groups lies in the graph of o's type, so both edges of p never lie on such cycles. Remaining for Lemma F (item 16): the many-rank-2 paragraph as a proved lemma; the referee's structural points.
+
+Lemma F update (round 905): the many-rank-2 paragraph is now Lemma B-many (R217) with proof and tests; all steps of Appendix B known to be missing are written. Next: one final independent review of the whole appendix (item 16).

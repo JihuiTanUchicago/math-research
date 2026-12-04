@@ -285,7 +285,7 @@ and the value they share is exactly on $e_{j_p}$.
 \end{proof}
 Forced groups other than $o$ do occur on such cycles (computed examples from $d=3$ on); by the lemma they all point
 the same way as $o$.
-Cycles of $H_c'$ or $H_b'$ through the edge of $p$ that contain edges of other rank-$2$ groups do not occur in the orientation problem of $p$: the cells of those groups are fixed by (R1)--(R2), so their values split the component into typed paths, which are treated as path components (Section~\ref{app:B6}, many rank-$2$ groups).
+Cycles of $H_c'$ or $H_b'$ through the edge of $p$ that contain edges of other rank-$2$ groups do not occur in the orientation problem of $p$: the cells of those groups are fixed by (R1)--(R2), so their values split the component into typed paths, which are treated as path components (Lemma~\ref{lem:B-many}(b)).
 
 \begin{lemma}[one path]\label{lem:B-onepath}
 Let the component of $H_c'$ through $p$'s edge $(b_x,b_y)$ be a path, split by that edge into a left part ending at $b_x$ and a right part starting at $b_y$. Then $p$ can take $y$ (cover $b_y$) iff no edge of the right part is forced toward $p$, and similarly for $x$; at least one choice is possible, and if only one is (\emph{$p$ one-sided}) the forcing group is $o$, of type c. If $p$ is not one-sided, for either choice $z$ the other value $b_{\bar z}$ can be left uncovered; if it is one-sided with choice $z$, then $b_{\bar z}$ is covered, and $\bar z$ must be protected in the other graph. Dually in $H_b'$.
@@ -324,7 +324,7 @@ $k\ge1$: $i_{g_1}$ propagates into $\operatorname{supp}c_x\subseteq\{i,j\}$) giv
 The proof of Lemma~\ref{lem:B-cross} does not use Lemma~\ref{lem:B-walk}, so the reference to it in the proof of the walk lemma is not circular.
 
 \begin{lemma}[killers]\label{lem:B-killer}
-Let $r$ be a child of $p$ ($o_r=p$) off the owner cycles, taking its non-$j$-cell, with $j$-cell $x_r$. (a) A value of $x_r$ is covered only directly by the $i$-cell $w$ of $p$ (siblings of $r$ are unpicked at their $j$-cells), or through $o$, when $o$ joins a value of $p$'s picked cell to the other value of $x_r$. (b) At most one cell of $p$ (a \emph{killer}) covers both values of $x_r$. Being a killer is a property of the pattern, not of the choices: $w$ is a killer iff it shares a value with $x_r$ and the edge of $o$ joins a value of $w$ to the other value of $x_r$ (if $p$ picks $w$, then $o$ must pick its cell away from $w$, which covers that value; $o$ is free here, since a vanishing or bad cell at the value of $w$ would put $e_{i_o}=e_{j_p}$ into the support of the vector of $x_r$ at the other value, which lies in $\Pi_r$). (c) If $w$ is a killer, $p$ takes $\bar w$: its vectors are supported in $\{i,j\}$ and exactly on $e_j$, and $\bar w$ can be picked with its values uncovered by typed groups; then $x_r$ and $w$ are unpicked and share an uncovered value. (d) Without a killer $x_r$ is safe.
+Let $r$ be a child of $p$ ($o_r=p$) off the owner cycles, taking its non-$j$-cell, with $j$-cell $x_r$. (a) A value of $x_r$ is covered only directly by the $i$-cell $w$ of $p$ (siblings of $r$ are unpicked at their $j$-cells), and if $o$ joins a value of $\bar w$ to one value of $x_r$ while $w$ shares the other, (S1) at $p$ puts the vector of $\bar w$ at that value on $\{j_p\}$, which is excluded by Lemma~\ref{lem:B-many}(a) (W3); or through $o$, when $o$ joins a value of $p$'s picked cell to the other value of $x_r$. (b) At most one cell of $p$ (a \emph{killer}) covers both values of $x_r$. Being a killer is a property of the pattern, not of the choices: $w$ is a killer iff it shares a value with $x_r$ and the edge of $o$ joins a value of $w$ to the other value of $x_r$ (if $p$ picks $w$, then $o$ must pick its cell away from $w$, which covers that value; $o$ is free here, since a vanishing or bad cell at the value of $w$ would put $e_{i_o}=e_{j_p}$ into the support of the vector of $x_r$ at the other value, which lies in $\Pi_r$). (c) If $w$ is a killer, $p$ takes $\bar w$: its vectors are supported in $\{i,j\}$ and exactly on $e_j$, and $\bar w$ can be picked with its values uncovered by typed groups; then $x_r$ and $w$ are unpicked and share an uncovered value. (d) Without a killer $x_r$ is safe.
 \end{lemma}
 \begin{proof}
 (a) A typed partner of a value of $x_r$ has no cross contact with $r$ (that would be $o_r=p$, rank $2$), so it lies on a walk from the value, whose vector is supported in $\Pi_r=\{i_r,i_p\}$, containing no index of a typed group. By Lemma~\ref{lem:B-walk} the walk is reversed away unless it is exceptional, a single group $o_{p'}$ with $S=\{i_{p'}\}$; as $o_r=p$ is rank $2$, $p'=p$ and the group is $o$. A rank-$2$ partner shares a vector on $e_{i_p}$, the $i$-cell of $p$ (Lemmas~\ref{lem:B-share}, \ref{lem:B-struct}). (b) A killer takes one value directly and one through $o$; two killers would need two direct shares (then $x_r$ and $w$ share two values) or $o$ of both types. (c) Say the route is through $o$ of type b. (S1) and (O) give $c_{\bar w}$ on $e_j$ and $\operatorname{supp}b_{\bar w}=\{i,j\}$ (this uses $c_w[j]\ne0$, which holds because $o$ is free and $c_{x_r}$ is exactly on $e_i$). On the $H_c$ side Lemma~\ref{lem:B-walk} applies to $b_{\bar w}$ with no exceptional case (two indices, none of a type-c group). On the $H_b$ side a forced source toward $c_{\bar w}$ has index $j$, so it is $o$, whose two $c$-values are those of the killer route and differ from $c_{\bar w}$; a walk to a rank-$2$ value would consist of $o_{p'}$ with $j\in\Pi_{p'}$, so $o_{p'}=o$: impossible. Cross contact of $o$ with $\bar w$ would need $b_{\bar w}$ on $e_j$: no. (d) is (a).
@@ -364,7 +364,7 @@ A child of $p$ has its $j$-cell vectors on $e_i$; it loses both values to the pa
 \subsection{Assembly}\label{app:B6}
 \emph{The rule} is (R1)--(R3) of Section~\ref{app:B0}.
 
-\emph{Many rank-$2$ groups.} Lemmas~\ref{lem:B-onepath}--\ref{lem:B-cross} use: a forced edge toward a value of $p$ is $o$; the parts beside $p$'s edges are typed paths; other interactions are cross contacts with $o$. With other rank-$2$ groups, a maximal typed walk from a value of $p$ either ends as in the one-group case or reaches a value of $p''\in P$; then its groups lie in $\{o,o_{p''}\}$, and it is a killer route ($o_{p''}$ rank $2$, $p''$ a child of $p$) or a walk of Lemma~\ref{lem:B-G4} ($o_{p''}$ typed). In both cases $p''$'s value at the end is not covered by $p''$, so for $p$ it acts as a path end. If $p$ is one-sided with $o$ forced, $o$ cannot point toward a child's value (its index $j_p$ would lie in $\Pi_r=\{i_r,i_p\}$), so the requirements agree. Non-exceptional walks contain no other rank-$2$ value, so constraints never compete for a walk.
+\emph{Many rank-$2$ groups.} This is Lemma~\ref{lem:B-many}.
 
 \begin{lemma}[consistency]\label{lem:B-cons}
 Let $p\in P$ be off the owner cycles. (a) If $o_p$ is rank $2$, only Lemma~\ref{lem:B-jcell} constrains $p$, and $p$ has no killer. (b) If $o=o_p$ is typed, every rule that applies to $p$ is satisfied by its non-$j$-cell, except the killer rule, which asks for the $j$-cell $\bar w$; and the killer rule never applies together with one-sidedness, cross contact or Lemma~\ref{lem:B-G4}. (c) Every free typed group lies on at most one exceptional walk, and every non-exceptional walk is requested by at most one rank-$2$ value. Hence the rule below assigns one cell to every rank-$2$ group and one orientation to every typed walk, and all requirements of Lemmas~\ref{lem:B-walk}--\ref{lem:B-G1} hold simultaneously.
@@ -384,6 +384,159 @@ path by Lemma~\ref{lem:B-toggle} ($o=o_q$ is not of that type); it is not one-si
 \begin{proof}
 (a) A killer route of $q$ uses the edge of $o$, joining a value of the $i$-cell $w_q$ to a value of a child's $j$-cell; the edge of $o$ has two endpoints, so the two routes would give $w$ and $w_q$ a common value, or $w$ a common value with a child $r'$ of $q$; by Lemma~\ref{lem:B-share}(b) the first needs a vector on $e_j$, which $i$-cells do not have, and the second makes $p,r'$ owner, sibling or $2$-cycle related, which is impossible since $o_{r'}=q$, $o_p=o$ is typed and $j_{r'}=i_q\ne j_p$. (b) is the definition of the route. (c) A value of $x_q$ other than the one shared with $\bar w$ is covered only through $o$ (cross contact) or along the $H_c'$ or $H_b'$ component through $q$'s edge; $q$ is not one-sided because its owner $o$ is free on the killer route of $p$. (d) The value of $\bar w$ whose vector is on $e_j$ is not a value of $o$, whose two values on its own graph are those of $w$ and $x_r$ (Lemma~\ref{lem:B-killer}(c)), and cross contact with $p$ is excluded (Lemma~\ref{lem:B-cons}(b)); otherwise it is shared only with $j$-cells of siblings, which are unpicked by (a); its other value is handled by Lemma~\ref{lem:B-killer}(c).
 \end{proof}
+
+\begin{lemma}[many rank-$2$ groups]\label{lem:B-many}
+Let $p\in P$ lie off the owner cycles, $o=o_p$, and fix the cells of all rank-$2$ groups other than $p$ by (R1)--(R2).
+\begin{itemize}\setlength\itemsep{0pt}
+\item[(a)] Let $\omega=a-g_1-v_1-\dots-g_k-a''$, $k\ge1$, be a walk of free typed groups of one type from a value $a$ of a cell
+$u$ of $p$ to a value $a''$ of a cell $u''$ of $p''\in P\setminus\{p\}$. Then the $g_t$ are distinct, lie in $\{o,o_{p''}\}$, and
+exactly one of the following holds:
+ (W1) $k=1$, $g_1=o=o_{p''}$ is typed ($p,p''$ siblings), and $a,a''$ are exactly on $e_{j_p}=e_{j_{p''}}$, so $u,u''$ are the $j$-cells;
+ (W2) $k=2$, $\omega=a-o_{p''}-v_1-o-a''$ with $o\ne o_{p''}$ both typed, $\operatorname{supp}a=\{j_p\}$,
+      $\operatorname{supp}v_1=\{j_p,j_{p''}\}$, $\operatorname{supp}a''=\{j_{p''}\}$ ($u,u''$ the $j$-cells);
+ (W3) $k=1$, $g_1=o$ typed, $o_{p''}=p$, $\operatorname{supp}a=\{i_p,j_p\}$ and $a''$ is exactly on $e_{i_p}$ ($u''$ is the $j$-cell of the child $p''$);
+ (W3$'$) the mirror image of (W3): $g_1=o_{p''}$ typed, $o_p=p''$, $a$ exactly on $e_{i_{p''}}$ ($u$ the $j$-cell of $p$),
+      $\operatorname{supp}a''=\{i_{p''},j_{p''}\}$.
+In all cases $p''$ lies off the owner cycles. (W1), (W2) are the walks of Lemma~\ref{lem:B-G4}; (W3) and (W3$'$) are the
+exceptional walk of Lemma~\ref{lem:B-walk} at the value of the child's $j$-cell (a killer route of Lemma~\ref{lem:B-killer}
+exactly when $u$ also shares the other value of $u''$). If $o$ is typed, (W3$'$) does not occur, $\omega$ contains $o$ and lies
+in the graph of $o$'s type, and at most one maximal free typed walk from a value of $p$ reaches a value of another rank-$2$ group.
+\item[(b)] Let $o$ be typed, and let $L$ be a part beside $p$'s edge in $H_c'$ (dually $H_b'$): the maximal sequence of typed
+edges of the component starting at a value $a$ of $p$, away from $p$'s edge, that stops at a path end, at the other value of
+$p$ (a cycle of Lemma~\ref{lem:B-toggle}) or at a value $a''$ of a cell $u''$ of a rank-$2$ group $p''\neq p$.
+ (b0) If $L$ is empty, i.e.\ $a$ is a value of a cell $u''$ of $p''\in P$, then either $u''$ is unpicked, or $p''$ is a sibling
+      that takes its $j$-cell $u''$ by the killer rule, $u$ is the $j$-cell of $p$, and $p$ takes its non-$j$-cell.
+ (b1) If $L$ ends at $a''$ and all its groups are free, $L$ is a walk of type (W1), (W2) or (W3), and $u''$ is unpicked.
+ (b2) If $L$ contains forced groups $f_1,\dots,f_m$ (in order from $a$), then: if $f_1$ points toward $p$, $f_1=o$; no $f_s$
+      points toward $f_{s+1}$ while $f_{s+1}$ points toward $f_s$; if $L$ ends at $a''$ and $f_m$ points toward $a''$, then
+      $f_m=o_{p''}$, $u''$ is the $j$-cell of $p''$, and $u''$ is unpicked. Hence the groups of $L$ beyond $f_1$ have an
+      orientation, independent of the choices between $a$ and $f_1$, that respects the picks of all rank-$2$ groups and
+      orients every free run ending at a rank-$2$ value whose other end is a forced group pointing away from it, away from
+      that value.
+ (b3) Consequently, for the orientation problem of $p$ every part is a path of free typed groups from $a$ whose far end is
+      either \emph{free} (a value at which no cell outside the part is picked: a path end, a cell of the other type that
+      vanishes, a forced group pointing away from $p$, or an unpicked rank-$2$ cell) or the forced group $o$ pointing toward $p$;
+      parts with an empty free run ending at a killer sibling's picked $j$-cell are the case (b0).
+ (b4) Every free typed group lies on exactly one maximal free walk, and its orientation is requested only by the rank-$2$
+      values at the ends of that walk. If both ends are rank-$2$ values, the walk is (W1) or (W2), oriented by
+      Lemma~\ref{lem:B-G4}, which keeps both $j$-cells safe, or (W3)/(W3$'$), where only the parent $p$ requests an
+      orientation and the child's $j$-cell is safe under either orientation (Lemma~\ref{lem:B-killer}(d) without a killer,
+      Lemma~\ref{lem:B-killsib}(b) with one). So the requirements of different rank-$2$ groups never compete for a walk.
+\item[(c)] Lemmas~\ref{lem:B-onepath}--\ref{lem:B-cross} use, about the parts beside $p$'s edges, exactly:
+ (P1) each part is a path of typed groups of the graph's type whose far end is free, or the component is a cycle whose other
+      edges are typed (Lemma~\ref{lem:B-toggle});
+ (P2) a forced group pointing toward $p$ with only free groups between it and $p$ is $o$;
+ (P3) two forced groups of a part with only free groups between them never point at each other;
+ (P4) a typed group sharing a value of $p$ across type is $o$ (Lemma~\ref{lem:B-share}(a));
+ (P5) the orientation of each part that they request (away from $p$, or with every group covering its value on the side of
+      a given value) is not requested by any other rank-$2$ group, except on walks (W1), (W2), where Lemma~\ref{lem:B-G4}
+      replaces the request by a joint choice that keeps the $j$-cells safe.
+(b3) gives (P1)--(P3), and (b4) gives (P5).
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Path.} $H_c$ has maximum degree $2$, and $a$ lies in $u$ and in at most one other cell, so a walk from $a$ that does
+not reuse a group never returns to $a$; the $g_t$ are distinct and the indices $I_t=i_{g_t}$ are distinct (S).
+\emph{Groups.} For a free typed group the vectors at its two values agree outside its index, and one of them contains it ((O),
+(D)). Since $I_t$ is changed only when crossing $g_t$, it lies in $\operatorname{supp}a$ or in $\operatorname{supp}a''$, hence in
+$S_p\cup S_{p''}$; $I_t\ne i_p,i_{p''}$, so $g_t\in\{o,o_{p''}\}$ and $k\le2$ (Lemma~\ref{lem:B-seg}). All $g_t$ are typed and
+all vectors of rank-$2$ cells are nonzero (Lemma~\ref{lem:B-struct}).
+\emph{$k=1$, $g_1=o$.} Then $R:=\operatorname{supp}a\setminus\{j_p\}=\operatorname{supp}a''\setminus\{j_p\}\subseteq\{i_p\}\cap S_{p''}$.
+If $i_p\in S_{p''}$, then $i_p=j_{p''}$ (as $i_p\ne i_{p''}$), so $o_{p''}=p$, $S_{p''}=\{i_{p''},i_p\}\not\ni j_p$ ($j_p=i_o$ is
+the index of a typed group), hence $\operatorname{supp}a''=R=\{i_p\}$; one of $a,a''$ contains $j_p$, so $\operatorname{supp}a=\{i_p,j_p\}$:
+this is (W3). Otherwise $R=\emptyset$, $\operatorname{supp}a=\operatorname{supp}a''=\{j_p\}$, and $j_p\in S_{p''}$, $j_p\ne i_{p''}$,
+so $j_p=j_{p''}$, $o_{p''}=o$: this is (W1).
+\emph{$k=1$, $g_1=o_{p''}\ne o$.} Exchange $p,p''$: (W1) would need $o_{p''}=o$, so this is (W3$'$).
+\emph{$k=2$.} $o\ne o_{p''}$ are both typed, so $j_p\ne j_{p''}$, $j_p,j_{p''}\notin\{i_p,i_{p''}\}$, $j_{p''}\ne i_p$
+($o_{p''}\ne p$) and $j_p\ne i_{p''}$. In the order $a-o-v_1-o_{p''}-a''$:
+$\operatorname{supp}v_1\setminus\{j_p\}=\operatorname{supp}a\setminus\{j_p\}\subseteq\{i_p\}$ and
+$\operatorname{supp}v_1\setminus\{j_{p''}\}\subseteq\{i_{p''}\}$, so $\operatorname{supp}v_1=\emptyset$ and the cells at $v_1$
+vanish, against freeness. In the order $a-o_{p''}-v_1-o-a''$: $j_{p''}\notin S_p$, so $j_{p''}\notin\operatorname{supp}a$ and
+$j_{p''}\in\operatorname{supp}v_1$; likewise $j_p\in\operatorname{supp}v_1$, $j_p\notin\operatorname{supp}a''$; and
+$\operatorname{supp}v_1\setminus\{j_p,j_{p''}\}=\operatorname{supp}a\setminus\{j_p\}=\operatorname{supp}a''\setminus\{j_{p''}\}\subseteq\{i_p\}\cap\{i_{p''}\}=\emptyset$.
+This gives the supports of (W2), so $u,u''$ are the $j$-cells (Lemma~\ref{lem:B-struct}(S3)).
+\emph{Cycles.} In (W1), (W2), (W3$'$) the group $p''$ has a typed owner, so it is not a cycle group (on an owner cycle
+every owner is rank $2$); in (W3) $o_{p''}=p$ is off the owner cycles, hence so is $p''$.
+\emph{Exceptional walks.} In (W3) the vector at $a''$ is exactly $e_{i_p}$, with no typed index, and the walk from $a''$ is
+the single group $o_{p}$ with $S=\{i_p\}$: the exceptional case of Lemma~\ref{lem:B-walk}. It is a killer route iff $u$ is the
+$i$-cell and shares the other value of $u''$ (definition in Section~\ref{app:B0}).
+\emph{Typed owner.} If $o$ is typed, (W3$'$) needs $o_p=p''\in P$: impossible. (W1)--(W3) contain $o$, so they lie in
+the graph of $o$'s type. Since $o$ is one edge of one graph, it lies on one maximal free walk, which has at most two ends.
+
+(b0) By Lemma~\ref{lem:B-share}(b), $p''=o_p$ (excluded, $o$ typed), $p''$ is a child of $p$ (then $u''$ is its $j$-cell;
+$p''$ has the rank-$2$ owner $p$, so it has no killer, takes its non-$j$-cell, and $u''$ is unpicked), or a sibling ($u,u''$
+the $j$-cells), or $S_p=S_{p''}$ (a $2$-cycle, excluded). For a sibling, $p''$ has a typed owner, so it is off the cycles and
+takes its non-$j$-cell unless it has a killer; then $p$ has none (Lemma~\ref{lem:B-killsib}(a)) and takes its non-$j$-cell,
+and $u$ is protected by Lemma~\ref{lem:B-killsib}(c).
+
+(b1) $L$ is a free walk as in (a); (W3$'$) is excluded since $o$ is typed. In (W3), $u''$ is the $j$-cell of the child $p''$
+(off the cycles, rank-$2$ owner, no killer by Lemma~\ref{lem:B-cons}(a)), so $p''$ takes its non-$j$-cell. In (W1), (W2),
+$u''$ is the $j$-cell and $p''$ has the typed owner $o''=o_{p''}$. A killer of $p''$ would need the edge of $o''$ to join a
+value of the $i$-cell $w''$ of $p''$ to a value of a child's $j$-cell $x_{r''}$. But the edge of $o''$ is $(a,a'')$ in (W1)
+and $(a,v_1)$ in (W2). Each value lies in at most two cells: $a$ lies in $u\in p$ and in a cell of $o''$, $a''$ lies in
+$u''\neq w''$ (Lemma~\ref{lem:B-struct}(S3)) and in a cell of $o''$, and $v_1$ lies in two typed cells. Here $p\ne p''$ and
+$p\ne r''$, because $o_p$ is typed. So no endpoint of the edge of $o''$ is a value of $w''$ or of $x_{r''}$, and $p''$ has no
+killer. So $p''$ takes its non-$j$-cell, and $u''$ is unpicked. The same argument for $p$ shows that $p$ takes its non-$j$-cell
+$\bar u$.
+
+(b2) If $f_1$ points toward $p$, Lemma~\ref{lem:B-prop} along the free groups between $f_1$ and $a$ gives
+$i_{f_1}\in\operatorname{supp}a\subseteq S_p$, so $i_{f_1}=j_p$ and $f_1=o$. Two forced groups pointing at each other across
+free groups are impossible. The index of the first propagates into the admissible vector of the second, which is supported in
+$\{i_{f_{s+1}},r'\}$ with $r'$ the index of a group of the other type (Lemmas~\ref{lem:B-prop}, \ref{lem:B-rankone}(3)).
+If $f_m$ points toward $a''$, then likewise $i_{f_m}\in\operatorname{supp}a''\subseteq S_{p''}$, so $f_m=o_{p''}$ is typed and
+$p''$ is off the cycles. Then:
+\begin{itemize}\setlength\itemsep{0pt}
+\item $\operatorname{supp}a''\subseteq\{j_{p''},r,i_{g_1},\dots\}\cap S_{p''}$, as in the proof of Lemma~\ref{lem:B-cons}(b)
+(one-sided case), so $a''$ is exactly on $e_{j_{p''}}$ and $u''$ is the $j$-cell.
+\item A killer of $p''$ would need the edge of $o_{p''}$ to join a value of $w''$ to a value of $x_{r''}$. But one endpoint of
+that edge is $a''$ (in $u''$ and $o_{p''}$) or a value shared with a free typed group. Neither lies in $w''$ or $x_{r''}$.
+\item So $p''$ takes its non-$j$-cell, and $u''$ is unpicked.
+\end{itemize}
+Orientation beyond $f_1$: the forced groups are fixed; a free run between $f_s$ and $f_{s+1}$ is oriented as in
+Lemma~\ref{lem:B-rankone}(3) (at most one of them points into it), and a final run between $f_m$ and $a''$ (or a path end) is
+oriented away from $a''$ when $f_m$ points away from $a''$ (valid whatever $p''$ picks), and toward $a''$ when $f_m$ points
+toward it (valid since $u''$ is unpicked). These runs meet the segment between $a$ and $f_1$ only through the fixed cell of $f_1$.
+
+(b3) is (b0)--(b2): the segment between $a$ and the first forced group, or the whole of $L$ if there is none, is a path of
+free groups; its far end is $f_1$ (pointing toward $p$ only if it is $o$), a path end, a vanishing cell of the other type (a
+non-vanishing one would make the last cell bad, against freeness), or a rank-$2$ cell, which is unpicked by (b1).
+
+(b4) $H_c$ and $H_b$ have maximum degree $2$, so the free groups through a given free group form a unique maximal path.
+(R3) and Lemmas~\ref{lem:B-onepath}--\ref{lem:B-cross} request orientations only of walks starting at a rank-$2$ value, so only
+the ends of that path can request. If both ends are rank-$2$ values, the end groups are off the cycles by
+Lemma~\ref{lem:B-cycles}(a) (segments between cycle values have length $0$) or by (a), and (a) applies from an off-cycle end.
+In (W1), (W2) Lemma~\ref{lem:B-G4} gives a joint choice keeping $u,u''$ safe. Its proof needs the other values of $u,u''$ to
+be covered only through cross contact with the owner. This holds:
+\begin{itemize}\setlength\itemsep{0pt}
+\item the walk from that value lies in the graph not of $o$'s type, so it is not exceptional by (a), and B-walk orients it away;
+\item $p$ is not one-sided there, because a group forced toward $p$ would be $o$.
+\end{itemize}
+In (W3) let $r=p''$, so $u''=x_r$. A value of $x_r$ is covered only directly by the $i$-cell $w$ of $p$, or by $o$ through
+this walk (Lemma~\ref{lem:B-killer}(a)). If $o$ joins a value of $\bar w$ to $\beta$, and $w$ shares the other value $\alpha$
+of $x_r$, then (S1) at $p$ puts $\bar w$'s vector at $\beta$'s coordinate on $\{j_p\}$. That contradicts
+$\operatorname{supp}a=\{i_p,j_p\}$ from (a). So $x_r$ loses both values only through a killer:
+\begin{itemize}\setlength\itemsep{0pt}
+\item without a killer it is safe under both orientations of $o$;
+\item with a killer, $p$ takes $\bar w$ and $\alpha$ is uncovered under both orientations (Lemma~\ref{lem:B-killsib}(b)).
+\end{itemize}
+So $r$ requests nothing. Finally, a free group on no walk from a rank-$2$ value is requested by nobody. Its maximal path ends at
+path ends or forced groups and is oriented by Lemma~\ref{lem:B-rankone}(3).
+
+(c) Lemma~\ref{lem:B-onepath} uses (P1) and (P3) to solve each part by Lemma~\ref{lem:B-rankone}, (P2) to show that both parts
+cannot force toward $p$, and (P1)--(P3) for the interval of feasible uncovered vertices. Lemma~\ref{lem:B-nocross} uses (P2),
+(P1) (the cycle case only through Lemma~\ref{lem:B-toggle}) and (P5) to leave the value of $\bar z$ uncovered.
+Lemma~\ref{lem:B-cross} uses:
+\begin{itemize}\setlength\itemsep{0pt}
+\item (P4) for $y$;
+\item (P2) on the $c_x$ side;
+\item (P1) and (P5) to orient the $c_x$ side away from $c_x$.
+\end{itemize}
+When the $c_x$ side is a (W1)/(W2) walk at the $j$-cell $x$, Lemma~\ref{lem:B-G4} protects $x$ instead. Its case analysis
+covers the cross contact: the cross-contact cell of $o$ is its cell at the other end of the walk, by linearity. None of the
+three lemmas uses anything else about the parts.
+\end{proof}
+
 
 By Lemmas~\ref{lem:B-cons} and~\ref{lem:B-killsib} the rule (R1)--(R3) satisfies all lemmas at once.
 

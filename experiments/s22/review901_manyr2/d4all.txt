@@ -1,0 +1,1 @@
+4 all 5 stopped at time limit 500s {'sup': 48238, 'pat': 241190, 'multi': 1972, 'walks': 516, 'W1': 4, 'W2': 96, 'W3': 208, 'W3m': 208, 'W3m_endpicked': 0, 'stretch_forced': 1512, 'stretch_toward_end': 756, 'direct': 1542, 'direct_picked': 16, 'e2e_fail': 0, 'e2e_fail_multi': 0, 'bad': 0}

@@ -1429,3 +1429,7 @@ Self-critique: (1) The reference listing is syntactic; a statement can be used w
 ## Round 904
 Topic check: item 16 round 5: many-rank-2 report still pending; wrote the symmetry-reduction justification for the fallback censuses (hyperoctahedral group S_2 wr S_d; orbit representatives of b-matchings times all c-matchings cover all supports up to isomorphism).
 Self-critique: (1) The many-rank-2 session has run about 20 minutes; at round 906 relaunch if silent. (2) The fallback also needs R149's reduction to be in the paper (it is: Lemma B-red). (3) d = 7 is out of reach by census, so the fallback stays at d <= 6.
+
+## Round 905 (early)
+Topic check: the last known unproved step of Lemma F (many rank-2 groups) came back from the independent session as a lemma with proof and 832k-pattern tests; read and pasted (Lemma B-many, R217) into both papers (21 and 35 pages); one claim of the old paragraph was false and is corrected; all known steps of Appendix B are now written. Next: final independent review of the whole appendix.
+Self-critique: (1) The appendix grew by three pages of dense case analysis written by reviewers; readability for a journal is a concern. (2) The d = 4 exhaustive test of B-many stopped at 60% of supports. (3) My own line-by-line reading of B-many was quicker than its length warrants; the final review must check it in full.

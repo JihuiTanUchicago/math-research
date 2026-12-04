@@ -631,3 +631,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R214 <- Appendix B lemmas (onepath, nocross, cross, killer, G4, jcell, cycles, G1), R172.
 - R215 <- R211 setup, Dieudonne equality case, Cauchy-Binet, SL_{n-1} invariance.
 - R216 <- rules (O), (D), (S), propagation lemma; used by B-nocross, B-cross, B-killsib.
+- R217 <- R216, B-prop, B-seg, B-struct, B-share, B-killer, B-killsib, B-cons, B-G4, B-walk, B-cycles.

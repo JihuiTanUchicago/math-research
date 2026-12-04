@@ -2282,3 +2282,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 902: own line-by-line check of Lemma B-toggle (rank-2-owner case added); 'order of the arguments' paragraph in B.0 (three forward uses, non-circular); both papers recompiled.
 - Round 903: B-cross <-> B-killsib dependency check (well-founded); pequalnp recheck, no overlap.
 - Round 904: symmetry-reduction justification for the d = 5, 6 Lemma F censuses (fallback) in proofs/LEMMA_F_V2_CLAUDE.md.
+- Round 905: Lemma B-many (R217, many-rank-2 lemma, from proofs/REVIEW_MANYR2_AGENT.md) pasted into both papers (21, 35 pages); old paragraph's killer-route claim corrected; all known steps of Lemma F written.

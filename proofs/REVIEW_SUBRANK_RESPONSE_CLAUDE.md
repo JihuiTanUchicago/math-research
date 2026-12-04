@@ -121,3 +121,10 @@ All items confirmed; no dispute. Applied in both papers: the reviewer's Lemma B-
 remark on forced groups, the new proof of B-nocross (statement no longer excludes 'both cycles'), the B-cross cycle
 case, the B-killsib(c) path argument, the B-cons(b) clause. G898 closed. Out of scope and still open: cycles through
 other rank-2 groups (many-rank-2 paragraph). Test outputs experiments/s22/r899_*.txt, script r899_cycledir.py.
+
+## Round 905: proofs/REVIEW_MANYR2_AGENT.md (many-rank-2 lemma)
+Read line by line: classification (a) via the support argument (distinct indices, (O), (D), seg lemma); (b0)-(b4);
+(c) list of facts used. Accepted. Pasted as Lemma B-many after Lemma B-killsib in both papers (owner symbol q in the
+partition paper; lem:B-rankone -> thm:rankone there); the 'Many rank-2 groups' paragraph now points to it; the (S1) step
+added to Lemma B-killer(a). Correction accepted: walks through o to a child are exceptional walks, killer routes only
+when the parent's cell also shares the other value.
