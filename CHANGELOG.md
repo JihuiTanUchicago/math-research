@@ -2234,3 +2234,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 863: short subrank paper made self-contained: Appendix A (nu_ind NP-hardness) and Appendix B (Lemma F) added; approximation factors verified; 13 pages.
 - Round 864: short subrank paper polished: archive identifiers removed, reduction lemma written in full in Appendix B.1, read end to end; 13 pages; pequalnp recheck, no overlap.
 - Round 865: queue item 11 done: short paper papers/subrank_complexity.pdf (13 pages, self-contained) after a referee pass (notation, two over-claims fixed); README Highlights point to it; item 12 opens in round 866.
+- Audit run 22 (second AI audit, 2026-12-04): R034_GENERALIZATION_CLAUDE_01.md sections 15 to 27: one false data statement in section 17 (p = 29) and three minor points annotated in place; "Auditor revision" appended; see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 4.

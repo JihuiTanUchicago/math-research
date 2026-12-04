@@ -49,7 +49,8 @@ that is not an auditor commit.
 | 25b-1 | R034_GENERALIZATION_CLAUDE_01.md sections 1 to 4 (criterion R035, p = 5 enumeration) | done | 2026-12-04 | blob 0a61b7b645 before the auditor revision (HEAD d2566af) | no gap found; Proposition verified by full expansion on 300 pairs; independent criterion code agrees with r351.c on (1,2), (2,2); table row 2 re-run; two MINOR notes (informal hypothesis of the ceil(p/m) bound; table counts tuples, P' = 0 included) | table rows 1 and 3 not re-run |
 | 25b-2 | R034_GENERALIZATION_CLAUDE_01.md sections 5 to 11 (problem (star), linear lower bound, five-row gadget R040, hub and spokes R041) | done | 2026-12-04 | blob cc6278ade4 before the auditor revision (HEAD 3ea667c) | no gap found; hand proofs of sections 6, 10, 11 rechecked; closed form verified by direct expansion on 3721 triples and at all primes < 200 for lambda = 3; (star) data for p = 3, 5 reproduced without a solver; one MINOR wording note, three remarks | SAT data of section 6 at p = 7, 11 not reproduced; 'character twists' clause |
 | 25b-3 | R034_GENERALIZATION_CLAUDE_01.md sections 12 to 14 (R042, R043, R044: full decompositions, extra hubs, tiles) | done | 2026-12-04 | blob 7324541474 before the auditor revision (HEAD e2b1d73) | no gap found; six stored witnesses multiplied out by an independent verifier; all other values of R042, R043 re-obtained by an independent implementation; maximum packings confirmed exactly; tiles confirmed (exhaustive for N <= 44); one MINOR wording note; by-product: 346, 518, 656 products at p = 29, 37, 41 (R043: 347, 519, 658), witnesses in audits/witnesses/ | correction ranks 15, 53, 71 of the r376 checks not reproduced (different representatives); non-existence of tiles for N = 47 to 65 |
-| 25b-4 | R034_GENERALIZATION_CLAUDE_01.md sections 15 onward (next: 15 to 27, then 28 to 34; sections 33, 34 = hand proofs of R050 need a run of their own; registry rows R045, R047, R049, R050 point to sections 28, 30, 32 to 34) | no | | | | |
+| 25b-4 | R034_GENERALIZATION_CLAUDE_01.md sections 15 to 27 (rows <= monomials, sporadic six-row gadget, F017 to F021, line picture, star lemma) | done | 2026-12-04 | blob 510ebe3cbc before the auditor revision (HEAD 626f592) | hand arguments: no gap found; ERROR in a data statement of section 17 (closed form covers five rows at p = 29, not four), annotated, no consequence; three MINOR (wording in 20; misprint 333 015 in 23; r386.py skips 66 / 114 four-monomial configurations at p = 7 / 11, all connected configurations re-enumerated, conclusions unchanged); tables of 16, 17, 23, 25 and p = 7 of 24 reproduced | SAT runs not reproducible here; table of section 15 only re-run with the author's script; p = 11 of section 24 |
+| 25b-5 | R034_GENERALIZATION_CLAUDE_01.md sections 28 onward (next: 28 to 32 = R045 to R049; then 33, 34 = hand proofs of R050 in a run of their own; then 35 to 39; 40 to 116 = single-product theory R053 to R076, to be split by registry row) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -303,3 +304,20 @@ that is not an auditor commit.
   add_repo not available; wall clock still unreliable. Remove
   audits/scripts/__pycache__ before committing. Next: item 25b-4,
   sections 15 to 27.
+- 2026-12-04, run 22: item 25b-4 (sections 15 to 27 of
+  R034_GENERALIZATION_CLAUDE_01.md; item split, the rest is 25b-5). No
+  GAP; one ERROR in a data statement (section 17: at p = 29 the closed
+  form covers five rows; confirmed with the author's r364.run), annotated;
+  three MINOR. Short entries appended to AUDIT.md and CHANGELOG.md. Proof
+  file touched by the auditor: R034_GENERALIZATION_CLAUDE_01.md (four
+  inline annotations and "Auditor revision" for sections 15 to 27 at the
+  end). Script: audits/scripts/audit_r034_claude_sec15_27.py (modes
+  prop15, gadget16, enum16, witness22, lines26, enum25, diag23, diag24;
+  enum25 11 LAM takes about four minutes, everything else under a
+  minute; class XFix is reusable). Lesson: read the control flow of an
+  enumeration script, not only its header: r386.py reached the fourth
+  monomial only behind a 'continue' on the first three. Setup: the
+  session started in the repository on a detached HEAD, 'git checkout -B
+  main origin/main'; add_repo not needed. Running repository scripts
+  creates experiments/a-strength/__pycache__ (untracked): remove it
+  before committing. Next: item 25b-5, sections 28 to 32.

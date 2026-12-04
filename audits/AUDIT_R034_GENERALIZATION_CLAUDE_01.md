@@ -363,3 +363,130 @@ line picture and the star lemma, are hand arguments). Then 28 to 34
 of their own). The functions hub_spokes, corrections, decomposition and
 the witness verifier of audit_r034_claude_sec12_14.py can be reused for
 sections 28 to 38 (witness_r373_*, witness_r392_*, witness_r393_*).
+
+## Audit pass 4 (2026-12-04, run 22): sections 15 to 27
+
+Audited blob: 510ebe3cbc34a2df95b22800de427b60e996f736 of
+proofs/R034_GENERALIZATION_CLAUDE_01.md (HEAD 626f592), lines 569 to 971,
+read completely. Scope: the proposition of section 15, the two-product
+gadget of sections 16 and 17, the data sections 18 to 25 (F017 to F021),
+the line picture (26) and the star lemma (27). Repository scripts read:
+r364.py (header and interface), r377.py, r379.py, r384.py, r385.py,
+r386.py (to compare enumeration conventions). Not read: r378, r380, r381,
+r382, r383, r387, r388.
+
+### Findings by statement
+
+- Section 15, proposition (rows <= monomials): OK. The span is generated
+  by single orbit sums Tr(v m), all orbits have size p, distinct orbit
+  sums are independent, and T_a is one orbit sum, so T_a is in the span
+  iff it is one of the generators. The row formulas were rederived
+  (for z_j w_k: lambda j - k = (lambda - 1) a). Random test: 3600
+  instances, k = 1..3 products, pure parts with same-group monomials
+  allowed, no violation.
+- Section 15, table (r377.py): not reproduced independently. The line
+  lambda = 3, shape 3+1 was re-run with the author's script: 33760 /
+  33862 / 1244 / 14 as stated. Conjecture (<= 3k rows): stated as a
+  conjecture, no proof claimed.
+- Section 16: Tr(P_1P_1' + P_2P_2') = 0 checked by hand and by machine
+  (and Tr(P_1P_1') != 0). Rows of the six monomials rederived: 0, -9/2,
+  -17/8, 3/2, 3, -3/2. Normal-form enumeration over (c, e, g), e != 0,
+  reproduced exactly: p = 7: {2: 94, 3: 121, 4: 71, 5: 7, 6: 1}, six rows
+  at (4,6,6); p = 11: {2: 568, 3: 487, 4: 141, 5: 13, 6: 1} at (6,7,10);
+  p = 13: {2: 1058, 3: 796, 4: 150, 5: 22, 6: 2} at (7,1,4), (7,1,12).
+  No six rows for lambda = 2 (p = 11, 13) and lambda = 4 (p = 11): OK.
+  The tiling paragraph is moot after section 17.
+- Section 17: ERROR (data statement, no consequence). "for every prime
+  19 <= p <= 199 exactly the four rows {0, 3, 3/2, -3/2}" fails at
+  p = 29: five rows [0, 3, 10, 13, 16]. Counterexample confirmed with
+  the author's own checker:
+  run(29, 3, [("z0w0", "y15w26 + z0w26"), ("z1w0", "y28w0 + y16w3")])
+  returns ([0, 3, 10, 13, 16], True). The other claims are correct: six
+  rows at 7, 11, 13; five at 17 (but there e = 0, a degenerate triple
+  not among the 4624); four rows at the 41 other primes; histogram at
+  p = 17 {2: 2841, 3: 1505, 4: 261, 5: 17} reproduced. Later sections
+  (85 to 94) and papers/upper_bounds_Qp.tex speak of six-row pairs as
+  small-prime coincidences: nothing quotes section 16 as a family.
+- Sections 18, 19, 21: SAT runs with result UNKNOWN; the text itself
+  says they carry no information. Counts 969 = 4845/5 and 973 = 968 + 5
+  checked by hand; "(1,2,3,0) fixes w" checked. Variable counts not
+  checked.
+- Section 20: MINOR wording ("pure orbits cannot work" against the row
+  k = 5, e = 0 of section 19; no proof for fewer than p orbits). The SAT
+  rows were not re-run (no solver); the 15-product witness is covered by
+  the check of section 22.
+- Section 22: OK. The witness file has 15 products with sum Q_5; the
+  three displayed products have 11 monomials, their expansions are as
+  stated (junk x1x3y1z3 twice), and the orbit sum under
+  h = (x+1, y+1, z+2, w+3) is Q_5.
+- Section 23: MINOR misprint (333 015 products at p = 5, not 332 815).
+  Reproduced: p = 5: (1,0) 2220, (1,1) 30420, (2,1) 720, (2,2) 1080,
+  rest (0,0) 75, (0,2) 360, (1,2) 126000, (1,3) 172140; p = 7, lambda 2
+  and 3: (1,0) 4452, (1,1) 91098, (2,1) 1512, (2,2) 3780, total
+  1 802 829. Maximum two diagonals, never two without junk. The
+  deductions (every covering product has a pair m_1m_3 in Q_p up to
+  relabelling; two products cover at most 4 of 7 diagonals) follow.
+- Section 24: p = 7, lambda = 2 reproduced with the same convention
+  (898 338 products; junk <= 2: (1,0) 210, (1,2) 4914; three diagonals
+  need at least 3 junk classes). p = 7 lambda = 3 and p = 11: not re-run.
+- Section 25: MINOR, scope. See item 4 of the Auditor revision. The
+  auditor's enumeration with the convention of r386.py and WITHOUT its
+  gating gives 107 472 (p = 7) and 745 992 (p = 11, both lambda); minus
+  the gated 66 and 114 this is exactly 107 406 and 745 878. Histograms
+  of rows 2 and 3 agree in every case. The author's script was re-run at
+  p = 7, lambda = 2 (107406, as archived).
+- Section 26: OK. Invariant plane, lines, slopes rederived by hand;
+  harmonic iff lambda in {-1, 2, 1/2}: the cross ratio of 0, infinity,
+  1, lambda. Machine: invariants constant on orbits and injective on
+  classes, p^2 points, each line has p points and meets the diagonal
+  exactly at row(m) (p = 5, 7, 11; lambda = 2, 3).
+- Section 27: OK, with the remark of item 5 (unstated reasons for two
+  exclusions in the support bound). All six rows of the star table
+  rederived by hand. The "case analysis" is declared unfinished by the
+  text; nothing is claimed.
+
+### Tests
+
+    S=audits/scripts/audit_r034_claude_sec15_27.py
+    python3 $S prop15 ; python3 $S gadget16 ; python3 $S witness22 ; python3 $S lines26
+    for a in "7 3" "11 3" "13 3" "11 2" "13 2" "11 4" "17 3"; do python3 $S enum16 $a; done
+    python3 $S diag23 5 2 ; python3 $S diag23 7 2 ; python3 $S diag23 7 3 ; python3 $S diag24 7 2
+    python3 $S enum25 7 2 ; python3 $S enum25 7 3 ; python3 $S enum25 5 2 ; python3 $S enum25 11 3 ; python3 $S enum25 11 2   (minutes)
+
+Outputs (shortened):
+
+    prop15: random instances 3600 violations: 0 | covered rows {0: 1235, 1: 1085, 2: 634, 3: 346, 4: 206, 5: 94}
+    gadget16: rows covered 6: primes [7, 11, 13]; 5: [17, 29]; 4, equal to {0,3,3/2,-3/2}: all other primes < 200
+    witness22: products 15 sum equals Q_5: True; displayed three products, orbit sum under h equals Q_5: True
+    lines26: all True for p = 5, 7, 11 and lambda = 2, 3
+    star27: P one monomial, P' = y0z0: absorbed coordinate subspace of a group of m has dimension <= 2 (p = 5, 7)
+    enum25 p 7 lambda 2: r386 convention 107472 {1: 106728, 2: 696, 3: 48}; gated 66 {1: 66}; all connected 107478 {1: 106734, 2: 696, 3: 48}
+    enum25 p 7 lambda 3: 107472 {1: 106680, 2: 792}; gated 66; all connected 107478 {1: 106686, 2: 792}
+    enum25 p 11 lambda 3: 745992 {1: 744672, 2: 1320}; gated 114; all connected 745998 {1: 744678, 2: 1320}
+    enum25 p 11 lambda 2: 745992 {1: 744752, 2: 1160, 3: 80}; gated 114 {1: 114}; all connected 745998 {1: 744758, 2: 1160, 3: 80}
+    enum25 p 5 lambda 2: 24324 {1: 23828, 2: 464, 3: 32}; gated 42; all connected 24330
+
+### Not checked
+
+SAT runs (sections 18 to 22); r378.py (random search of section 16);
+the exact expansion "verified True" of the six-row gadgets beyond the
+criterion (the criterion is the proposition of section 1, audited in
+pass 1); r380.py; the 3000 and 2000 random instances of r387.py, r388.py
+(replaced by the exhaustive test lines26); references to the owner's
+LB38, LB41.
+
+### Verdict (sections 15 to 27)
+
+second AI audit: no gap found in the hand arguments; one ERROR in a data
+statement of section 17 (p = 29), annotated, without consequence; three
+MINOR points annotated.
+
+### For the next part
+
+Sections 28 to 32 (R045 to R049: witnesses witness_r373_*, witness_r392_*,
+witness_r393_*; reuse the verifier of audit_r034_claude_sec12_14.py), then
+33 and 34 (hand proofs of R050) in a run of their own. Class XFix of
+audit_r034_claude_sec15_27.py (criterion with integer variables, rows,
+trace_zero, row_of) is faster than the earlier helpers and can be reused
+for sections 40 to 116 (single-product theory: enum25 enumerates all
+connected configurations and can be extended to |P'| = 2).

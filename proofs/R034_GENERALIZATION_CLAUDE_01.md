@@ -651,7 +651,11 @@ The closed form guessed in section 16 (\(c=\tfrac12\), \(g=-1\),
 \(e=\tfrac{17}4\)) was fitted to \(p=7,11,13\) only. Checked with
 `r364.run` for all primes \(7\le p\le199\): it covers six rows only for
 \(p=7,11,13\); five rows at \(p=17\); for every prime \(19\le p\le199\)
-exactly the four rows \(\{0,3,\tfrac32,-\tfrac32\}\). The full
+exactly the four rows \(\{0,3,\tfrac32,-\tfrac32\}\). [Auditor, 2026-12-04,
+run 22: false at \(p=29\), where five rows \(\{0,3,\tfrac32,-\tfrac32,-\tfrac92\}=\{0,3,16,13,10\}\)
+are covered; true for the other primes \(19\le p\le199\). At \(p=17\) the
+closed form has \(e=0\), a degenerate triple outside the enumeration. The
+conclusion "sporadic" is unaffected. See the Auditor revision at the end.] The full
 enumeration of the normal form at \(p=17\) (`r379_p17.txt`: 4624 triples
 \((c,e,g)\)) has no six-row solution at all (maximum 5). So the six-row
 two-product gadgets at \(p=7,11,13\) are small-prime coincidences, not a
@@ -735,7 +739,11 @@ the independent `r372.py`. The encoding is now calibrated (it finds the
 12-product record in 21 s). New qualitative fact: \(Q_5\) is a sum of
 **three orbits** of a translation fixing no variable group, with no
 corrections at all (15 products); for the \(x\)-fixing shift pure
-orbits cannot work (rows need corrections). At \(p=5\) this does not
+orbits cannot work (rows need corrections) [Auditor, 2026-12-04, run 22:
+as written this contradicts the first line of the table of section 19,
+where five monomial orbits of the \(x\)-fixing shift give \(Q_5\) with no
+correction; the intended statement, for fewer than \(p\) orbit products,
+has no proof in this file]. At \(p=5\) this does not
 beat 12. The analogous count at \(p=7\) would be \(3\cdot7=21<25\)
 (record), so the decisive test is \(p=7\), shift \((1,1)\), \(k=3\),
 \(e=0\).
@@ -795,7 +803,7 @@ number of diagonals covered and number of junk classes left.
 
 | \(p\) | \(\lambda\) | products | (diagonals, junk) counts |
 |---|---|---|---|
-| 5 | 2 | 332 815 | (1,0) 2 220, (1,1) 30 420, (2,1) 720, (2,2) 1 080, rest 0 or 1 diagonal with more junk |
+| 5 | 2 | 332 815 [Auditor, run 22: 333 015 \(=15\cdot149^2\); the four counts are correct] | (1,0) 2 220, (1,1) 30 420, (2,1) 720, (2,2) 1 080, rest 0 or 1 diagonal with more junk |
 | 7 | 2 | 1 802 829 | (1,0) 4 452, (1,1) 91 098, (2,1) 1 512, (2,2) 3 780, rest 0 or 1 diagonal |
 | 7 | 3 | 1 802 829 | identical counts |
 
@@ -856,7 +864,14 @@ to 11) exists only through the link with the hub; a lone product cannot
 do it, in agreement with the owner's two-row results for nonharmonic
 codes (LB38, LB41). Not covered by the computation: disconnected \(P\)
 (a component sharing no variable with the rest), more than four
-monomials, and \(P'\) with several monomials.
+monomials, and \(P'\) with several monomials. [Auditor, 2026-12-04,
+run 22: also not covered by `r386.py`: four-monomial \(P\) whose three
+smallest monomials do not already have trace zero (the script reaches
+the fourth monomial only after the test on the first three), and
+connected \(P\) that cannot be built in increasing order. At \(p=7\)
+these are 66 + 6 configurations and at \(p=11\) they are 114 + 6, all
+with one row, so the table is unchanged except for the totals (107 478
+and 745 998 connected products). See the Auditor revision at the end.]
 
 ## 26. The line picture for one orbit product (round 373)
 
@@ -3441,3 +3456,74 @@ audit pass 3; script audits/scripts/audit_r034_claude_sec12_14.py.
    mechanism expanded for \(N=68\) at \(p=307\).
 
 Verdict for sections 12 to 14: second AI audit: no gap found.
+
+## Auditor revision (2026-12-04, second AI audit, run 22): sections 15 to 27
+
+No statement was deleted; four inline annotations marked "[Auditor ...]"
+(sections 17, 20, 23, 25). Full record:
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, audit pass 4; script
+audits/scripts/audit_r034_claude_sec15_27.py.
+
+1. (Section 17, ERROR in a data statement, no consequence.) "for every
+   prime \(19\le p\le199\) exactly the four rows" is false at \(p=29\):
+   the closed form \(c=\tfrac12\), \(g=-1\), \(e=\tfrac{17}4\) covers the
+   five rows \(\{0,3,16,13,10\}=\{0,3,\tfrac32,-\tfrac32,-\tfrac92\}\) there
+   (at \(p=29\) the row \(-\tfrac{17}8\) of \(z_0w_e\) coincides with the
+   row \(\tfrac32\) of \(z_1w_0\)). Confirmed by the auditor's criterion
+   code and by the author's own exact checker `r364.run`. For the other
+   41 primes in \(19\le p\le199\) the statement is correct, and so are
+   "six rows at \(p=7,11,13\)" and "five rows at \(p=17\)". At \(p=17\)
+   one has \(e=0\), so \(z_0w_e=P_1\): the closed form is degenerate there
+   and lies outside the 4624 triples of `r379_p17.txt`. The conclusion of
+   section 17 (the six-row gadget is sporadic) stands; the histograms of
+   the normal form at \(p=7,11,13,17\) were reproduced exactly.
+2. (Section 20, MINOR, wording.) "for the \(x\)-fixing shift pure orbits
+   cannot work" contradicts, as written, the row \(k=5\), \(e=0\) of
+   section 19. No proof is given that fewer than \(p\) orbit products of
+   the \(x\)-fixing shift always need corrections; it is an aside and
+   nothing uses it.
+3. (Section 23, MINOR, misprint.) The number of products at \(p=5\) is
+   \(15\cdot149^2=333\,015\), not 332 815. All listed counts of the table
+   (\(p=5\) and \(p=7\), both \(\lambda\)) were reproduced.
+4. (Section 25, MINOR, scope of the computation.) `r386.py` tests a
+   fourth monomial only when the first three already satisfy
+   \(\operatorname{Tr}(Pm_0)=0\), and it builds \(P\) in increasing order
+   of the monomials. So it misses the four-monomial configurations in
+   which the largest monomial is one of a cancelling pair
+   \(g^{j}m_0,g^{-j}m_0\) (66 at \(p=7\), 114 at \(p=11\)) and six
+   connected configurations that have no increasing build order. The
+   auditor enumerated ALL connected configurations with one to four
+   monomials: \(p=7\), \(\lambda=2\): 107 478 products, rows
+   106 734 / 696 / 48 / 0; \(p=7\), \(\lambda=3\): 106 686 / 792 / 0 / 0;
+   \(p=11\), \(\lambda=2\): 745 998 products, 744 758 / 1 160 / 80 / 0;
+   \(p=11\), \(\lambda=3\): 744 678 / 1 320 / 0 / 0. The
+   conclusions (at most 3 rows for \(\lambda=2\), at most 2 for
+   \(\lambda=3\)) are unchanged. With the script's own convention the
+   auditor's independent enumeration gives the script's numbers exactly.
+5. (Section 27, remark on the support bound.) The star at a line value
+   \(s\) has \(|\alpha|-1\) leaves when the index of the centre's own
+   variable lies in \(\alpha\) and \(|\alpha|\) leaves otherwise, so the
+   bound holds in both cases. Two situations where a star is absorbed
+   completely, so that no bound follows, are excluded for the following
+   reasons, which the text does not state: (a) \(m=m_0\in P\) (replace
+   \(B\) by \(B+A\), i.e. assume \(m_0\notin P\)); (b) \(m=g^{j}m_0\),
+   \(j\ne0\): then \(\operatorname{Tr}(Pm_0)=0\) forces \(g^{-j}m_0\in P\)
+   as well (the class of \(m_0\,g^jm_0\) is produced only by these two
+   monomials), so the line value \(c(m_0)\) is not singly occupied.
+6. (Sections 15, 26, 27.) The proposition "rows \(\le\) monomials", the
+   line picture and the invariants of the star lemma were rechecked by
+   hand; the invariants were verified exhaustively on all cubic monomials
+   for \(p=5,7,11\), \(\lambda=2,3\) (constant on orbits, injective on
+   classes, the stated counts). The three-orbit decomposition of section
+   22 was multiplied out (the witness and the three displayed products).
+
+Not reproduced: every SAT run of sections 18 to 22 (they are UNKNOWN or
+existence statements whose witnesses were checked), the random search
+`r378.py` of section 16, the table of section 15 independently (the
+\(\lambda=3\), \(3+1\) line was only re-run with the author's `r377.py`),
+and the \(p=11\) lines of section 24.
+
+Verdict for sections 15 to 27: second AI audit: no gap found in the hand
+arguments; one false data statement (item 1) and three MINOR points
+annotated. These sections contain no theorem of the registry beyond the
+proposition of section 15; the three-rows statement is a conjecture here.
