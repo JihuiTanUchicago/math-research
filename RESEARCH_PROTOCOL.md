@@ -1,7 +1,7 @@
 # Research protocol (adopted 2026-12-03 at the owner's request, from round 812)
 
-Goal: results an expert would care about, not a steady stream of small entries. Rounds run every 3 to 4 hours and may
-work longer inside a round.
+Goal: results an expert would care about, not a steady stream of small entries. Rounds run every hour (changed from 3 to 4 hours at the
+owner's request on 2026-12-03, 20:12 PST) and may work longer inside a round.
 
 ## 1. Topic check (start of every round, at most 3 sentences, written to proofs/STATUS_ROUTE_B_CLAUDE.md)
 1. Which problem does this round attack? Would an expert in the field care if it succeeds, and why?
@@ -28,8 +28,13 @@ by the literature, and the proof step most likely to be wrong. The next round st
    Status (round 812): literature check done (KMZ, CGZ, Gesmundo-Zuiddam, DMZ, moment-polytope paper: none states
    Q(<2,2,2>)); sympy step replaced by a hand-proved block lemma (proofs/SEGRE_SUBRANK_CLAUDE.md). Remaining from the
    self-critique: re-read Strassen 1987/1991 and Buergisser-Clausen-Shokrollahi for a possible earlier statement;
-   then the item waits for audit.
+   then the item waits for audit. Round 813: GL_2 x GL_2 normalisation written out; Strassen 1987 / BCS full texts are
+   not reachable from this environment (web search found only citations), so the remaining caveat is recorded in
+   LITERATURE.md; the item now waits for audit.
 2. R119 (NP-hardness of order-4 subrank): write a complete, self-contained proof for independent audit.
+   Status (round 813): done, proofs/ORDER4_SUBRANK_NP_HARD_CLAUDE.md; paper proof expanded; waits for audit.
+   Open literature point: whether the determinantal bound (a Cayley-type hyperdeterminant with one free factor) or
+   Q(T_H) = nu(H) appears earlier.
 3. Order-3 subrank: stop per-d computation; extract a structural lemma for general d from the d = 4 and d = 5
    classifications (R192, R197). Budget 10 rounds, counted from round 813.
 4. Write items 1 to 3 into papers/partition_rank_hardness.tex.

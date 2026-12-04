@@ -99,6 +99,17 @@ dependent or gamma_2, delta_2 are dependent. In the first case both are multiple
 side of (2) vanish, contradicting mu != 0. In the second case gamma_2, delta_2 are multiples of e_3, so columns 1 and 2 of
 the left side of (1) vanish, contradicting lambda != 0. QED
 
+Normalisation, written out (round 813). Let (x_i, z_j, beta) be a restriction of M to <3>: x_i = (x_{i,0}, x_{i,1}),
+z_j = (z_{j,0}, z_{j,1}) with x_{i,G}, z_{j,G} in F^2, and beta : M_2(F) -> F^3 linear with
+beta(M(x_i, z_j)) = delta_ij e_i. beta is onto (its image contains e_1, e_2, e_3), so ker beta is spanned by one nonzero
+k in M_2(F). For g, h in GL_2(F) put g.x = (g x_0, g x_1), h.z = (h z_0, h z_1). Then
+M(g.x, h.z) = sum_G g x_G (h z_G)^T = g M(x, z) h^T. Define beta'(N) = beta(g^{-1} N h^{-T}). Then
+beta'(M(g.x_i, h.z_j)) = beta(M(x_i, z_j)) = delta_ij e_i, so (g.x_i, h.z_j, beta') is again a restriction to <3>, and
+ker beta' = g (ker beta) h^T = span(g k h^T). Every nonzero 2 x 2 matrix is g' D h' with g', h' invertible and
+D = I (rank 2) or D = E_11 (rank 1); taking g = g'^{-1}, h^T = h'^{-1} gives ker beta' = span(D). So we may assume
+k in {I, E_11}. In the proof, Phi ranges over the annihilator k^perp = {Phi : <Phi, k> = 0} with <Phi, N> = sum Phi_rs N_rs;
+for k = I this is the traceless matrices, for k = E_11 it is {Phi_11 = 0}, as used above.
+
 Remark. The border subrank of <2,2,2> is 3 (Strassen 1987; matching upper bound by Kopparty-Moshkovitz-Zuiddam), so
 <2,2,2> is an explicit tensor with Q = 2 < border Q = 3.
 

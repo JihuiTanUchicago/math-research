@@ -565,3 +565,15 @@ general theorem. (2) possible prior coverage: Strassen 1987/1991 and Buergisser-
 subrank chapters) were not re-read and might state Q(<2,2,2>) = 2 as an example or exercise. (3) most error-prone step: the
 normalisation k in {I, E_11} uses the GL_2 x GL_2 symmetry of <2,2,2> in the coordinates M = diag(Phi, Phi); the induced
 action on k and on (A, B, C, D) should be written out explicitly. Next round: (2) then (3), then queue item 2 (R119).
+
+Round 813. Topic check: queue items 1 (finish) and 2. Item 2: an expert would care because no hardness result for subrank
+is known and order-4 hardness is the first; literature searched (none found); success moves R119 from "proved, terse" to
+"self-contained, ready for audit". Done: R191 normalisation written out; Strassen/BCS not reachable (recorded); R119
+standalone proof note proofs/ORDER4_SUBRANK_NP_HARD_CLAUDE.md, paper proof expanded and recompiled.
+Self-critique: (1) weakness: R119 is a short reduction once the private-index tensor is chosen; its value rests on being
+the first subrank hardness result, which a referee may consider close to folklore. (2) literature: the bound Q <= m(T)
+is a determinantal (Cayley first hyperdeterminant) argument with one free factor; similar term-rank bounds may exist for
+slice rank or for free tensors (Franz; Christandl-Vrana-Zuiddam support functionals). Next round: targeted search
+("free tensor" subrank, Cayley hyperdeterminant subrank, Tao-Sawin slice rank notes). (3) error-prone step: the transfer
+of approximation factors, which needs the cited hardness to be for the same objective (maximum k-dimensional matching on
+k-partite instances); Chlebik-Chlebikova and Hazan-Safra-Schwartz should be checked to state exactly this.
