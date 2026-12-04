@@ -577,3 +577,9 @@ K1: for a tight support Z with d groups (degree 2, two cells per group), Q(T_Z) 
 (Lemma K in codimension one). By R207 a codimension-one restriction is a full restriction of a 'merged' tensor whose
 slices are T_g - (u_g/u_h) T_h. K1 holds when |supp u| = 1 (Lemma F). (F4): Lemma F (weak sense, proofs/LEMMA_K1_CLAUDE.md)
 for supports with exactly one four-cell merged group; (F4) implies K1 when |supp u| = 2.
+
+K1 status (round 855, queue item 9 closed early, 6 of 10 rounds): not proved. Partial: R207 (merged diagonal form; its
+|supp u| = 1 part is R193), R208 (with X != 0 no deletion keeps B, C; K1 iff some restriction has |supp u| <= 1). Failed:
+F111 (merged zero patterns satisfiable on all 6912 sampled tight d = 4 supports with nu_ind = 2), F112 (supp u = {g, h}
+need not make g or h deletable over F_2). Conditional theorem R209: Lemma K implies C642 and NP-hardness of order-3
+subrank (paper Theorem thm:condK). Lemma K is now the only missing ingredient of Route B.

@@ -88,7 +88,7 @@ by the literature, and the proof step most likely to be wrong. The next round st
    and PDF (848-849), then return to W_k / (H_F).
    Round 849: done (6 of 10 rounds): proofs/LEMMA_F_COMPLETE_CLAUDE.md complete, Appendix B of
    papers/partition_rank_hardness.tex self-contained (B.1-B.6), PDF 28 pages.
-9. ACTIVE from round 850 (budget 10 rounds, 850-859): Lemma K in codimension one (K1: Q(T_Z) = d - 1 on a tight
+9. CLOSED EARLY (round 855, 6 of 10 rounds) from round 850 (budget 10 rounds, 850-859): Lemma K in codimension one (K1: Q(T_Z) = d - 1 on a tight
    support implies nu_ind >= d - 1), via the merged diagonal form R207 (proofs/LEMMA_K1_CLAUDE.md). Topic check
    (round 850): with Lemma F proved, Route B to NP-hardness of order-3 subrank needs only Lemma K; K1 is its first case
    and the merged form turns it into Lemma F for merged groups, where the proved pattern machinery applies; W_k and
@@ -96,6 +96,11 @@ by the literature, and the proof step most likely to be wrong. The next round st
    odd-cycle question (F108). Literature (web search 2026-12-04): no NP-hardness result for order-3 subrank found.
    Steps: test (F4) (one four-cell merged group), single-group lemma for four-cell diagonal groups, proof of (F4),
    general |U|.
+   Closed in round 855: the zero-pattern route fails (F111) and the natural exchange sub-claim is false (F112);
+   output: conditional theorem R209 (Lemma K implies NP-hardness of order-3 subrank), in the paper.
+10. ACTIVE from round 856 (budget 10 rounds, 856-865): to be fixed by the topic check of round 856. Default candidate:
+   (H_F) for the R136 family (only one inequality, Q <= t - 1 for unsatisfiable phi, is needed; R200 is the base case);
+   alternatives: audit preparation for R119 / R191, or another open problem from OPEN_PROBLEMS with a better chance.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

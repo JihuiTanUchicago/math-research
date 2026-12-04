@@ -1090,3 +1090,13 @@ negative results. (2) literature: none. (3) error-prone: F112's 9 failures are o
 same support might have a restriction with a deletable group in supp u; the claim is stated for F_2.
 Next round: (B) conditional theorem into papers/partition_rank_hardness.tex (Section sec:q3), OPEN_PROBLEMS, README,
 recompile; then choose item 10 by the topic check.
+
+Round 855 (queue item 9, round 6 of 10, closed). Topic check: close K1 with what is proved; Route B now needs only
+Lemma K. Done: conditional theorem R209 (Lemma K implies C642 and NP-hardness of order-3 subrank over every field, with
+Lemma F proved) written into papers/partition_rank_hardness.tex (Theorem thm:condK) with a paragraph on R207, R208, F111,
+F112; R207's |supp u| = 1 part identified as R193 (found again; noted in the registry); PDF recompiled (28 pages);
+OPEN_PROBLEMS, README, protocol updated; item 10 opens in round 856.
+Self-critique: (1) weakness: item 9 produced no new theorem beyond packaging; R207 partly duplicated R193 and the
+merging idea of F093, which a re-read of the registry before starting would have shown. (2) literature: none. (3)
+error-prone: R209's induction uses Lemma K for all tight degree-2 supports, including those with singleton groups after
+deletions; Lemma F covers them through R149, which is sketched in Appendix B.1 only.
