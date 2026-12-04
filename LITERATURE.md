@@ -362,3 +362,7 @@ the literature; it is close to folklore in spirit (Q = alpha on adjacency-type t
   of each element. Hazan-Safra-Schwartz (ECCC TR03-020; APPROX 2003): 54/53, 30/29, 23/22 for 4-DM, 5-DM, 6-DM;
   Comput. Complexity 15(1) (2006) 20-39: Omega(k/ln k) for k-set packing, extending to k-DM. The factors used in
   papers/subrank_complexity.tex (order 4: 95/94, 5: 48/47, 6: 30/29, 7: 23/22) match.
+- Round 871: Dieudonne (Arch. Math. 1 (1949) 282-287): a space of singular n x n matrices has dimension <= n^2 - n, with
+  equality only for a common kernel vector or a common column hyperplane (any field; see also Flanders, Meshulam 1985
+  for the bounded-rank generalisation, de Seguins Pazzis arXiv:1004.0298 for the history). Used in R211. No upper bound
+  on the subrank (not border subrank) of <3,3,3> below 7 found in the literature (search 2026-12-04).

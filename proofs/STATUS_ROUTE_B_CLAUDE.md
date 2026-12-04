@@ -1266,3 +1266,16 @@ pattern checks, d = 4 and d = 5 runs), so it was not relaunched. Theorem 2 alrea
 (experiments/s22/r597_q4.py, cited in R119). pequalnp recheck done (see below). No edits to the paper.
 Self-critique: (1) weakness: two rounds spent waiting; if the report does not arrive by round 872, close item 12 with the
 own checks (F_2, F_3 for Theorem 6) and move to a research target. (2) literature: none. (3) error-prone: none new.
+
+Round 871 (queue item 12, round 6 of 10). Topic check: the referee report is still pending, so the round went to the
+follow-up research target (upper bounds on Q(<n,n,n>) by the split-determinant method); experts care (KMZ: the subrank,
+as opposed to the border subrank, of matrix multiplication is open); no upper bound below 7 for Q(<3,3,3>) found. Done:
+R211, Q(<n,n,n>) <= n^2 - n for n >= 3 over every field, so Q(<3,3,3>) <= 6 < 7 = border subrank; proof via divisibility
+of the pencil determinant by det(Phi), Dieudonne's theorem and its equality case, and an adjugate argument; added to
+papers/subrank_complexity.tex as Theorem thm:mmn (14 pages).
+Self-critique: (1) weakness: the bound improves on ceil(3n^2/4) only for n = 3; the method gives nothing for n >= 4
+without a finer analysis (codimension >= n). (2) literature: Dieudonne's equality case is used over every field; the
+classical statement (common kernel or image in a hyperplane) is as quoted by de Seguins Pazzis; confirm with
+Dieudonne's paper or a textbook source. (3) error-prone: Step 3 compares dimensions of intersections; the case of two
+spaces of the same kind with proportional vectors is the same space, fine; also no lower bound for Q(<3,3,3>) is given
+(the true value could be smaller than 6).
