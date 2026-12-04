@@ -92,3 +92,17 @@ Status after 5 of 10 rounds: no candidate lemma. Rounds 923-924: last attempt (t
 leaf: change the columns of the values on a path in the forest, which by acyclicity affect only the cells on that path);
 round 925: if no lemma, F119 and a conditional statement (e.g. Lemma K for acyclic supports assuming the hard case has a
 path whose column changes make the restriction non-hard).
+
+## Round 923: multi-column moves (SAT, B and C free only on chosen columns, A free, one A-column forced zero)
+On the 36 stored two-cell acyclic hard cases (F2, d = 5, r = 4):
+- r923_groupmove.py (free the columns of the values of the cells of one group q): deleting q itself works in 3/36; deleting
+  some group works for some q in 23/36 (r923_groupmove.txt).
+- r923_v1.py: V1 (columns of all cells of the groups in supp kappa) gives a deletion in 35/36; V2 (one group q and the cells
+  sharing a value with it, i.e. radius 1 in the cell graph) gives a deletion for some q in 34/36; every case is covered by V1
+  or V2 (failures: case 10 for V1, cases 17 and 32 for V2) (r923_v1.txt).
+- r923_v3.py: radius 2 around one group gives a deletion in 36/36 (r923_v3.txt). At d = 5 radius 2 covers a large part of
+  the support, so this is weak evidence for locality.
+Candidate (not proved, F2 data only): LOCAL EXCHANGE. In an acyclic hard case some deletion is reachable by changing (B, C)
+only on the columns of values within bounded distance of one group in the cell graph. If a radius bound independent of d
+held, a proof could proceed by induction along the forest (changes on a subtree do not affect cells outside it, by
+acyclicity). Test needed at d = 6-7 where radius 1-2 is a small part of the support.

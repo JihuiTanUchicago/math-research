@@ -1507,3 +1507,7 @@ Self-critique: (1) Four of ten rounds used without a candidate lemma; if 922-923
 ## Round 922
 Topic check: item 18 round 5: leaf-column freedom tested: only 6 of 36 two-cell acyclic hard cases become non-hard by one leaf-column change; no candidate lemma yet; F3 check skipped (model is F2-only); pequalnp recheck d9210d8 (111366 paths, 2 name matches), no overlap.
 Self-critique: (1) Halfway through the budget with only negative tests; the protocol's switch to a conditional statement is approaching. (2) The path-move idea is still a guess; it should be derived from the R151 normal form (which columns does L live on?) before testing. (3) No over-F3 evidence at all for item 18.
+
+## Round 923
+Topic check: item 18 round 6: multi-column moves: freeing the columns near one group (radius 1) yields a deletion in 34/36 two-cell acyclic hard cases, radius 2 in 36/36, supp-kappa columns in 35/36; candidate 'local exchange' formulated (proofs/LEMMA_K_ACYCLIC_CLAUDE.md); needs testing at larger d, where locality is meaningful.
+Self-critique: (1) At d = 5 radius 2 is almost global, so 36/36 says little; the d = 6-7 test decides. (2) Generating two-cell acyclic hard cases at d = 6 needs the d = 6 census chunks (r723_out) and may be slow; budget it. (3) Even a true local-exchange statement is not yet a proof route: the induction step along the forest must be formulated precisely.
