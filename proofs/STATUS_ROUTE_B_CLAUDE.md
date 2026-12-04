@@ -511,3 +511,13 @@ gcd of the 4 x 4 minors of the slice pencil is 1 (r806_gcd.py), so det R on k^pe
 factor; the d = 5 argument must use the vectors X, Z in Cauchy-Binet, or induction from d = 4. pequalnp recheck
 (round 806): 'L-lib-12231 (#165388)', Outside L_meta 56966, V_meta 31872, L_lib 6816, R_meta 3949, L_pcx 539, L_gct
 121, L_clb 112; tensor/matching/induced-named files unchanged; no overlap.
+
+Round 807. (1) Exact F_2 checker for general d (experiments/s22/r807_ffd.py: b-vectors in F_2^{d-1} up to row
+permutations, u in F_2^d \ 0, linear solve for (c, X), and the R186 determinant on the solution space tested as a
+FUNCTION by reducing its polynomial modulo x^2 = x). Validation at d = 4: the Segre support gives 816 classes, 10305
+nonempty solution spaces, no restriction; the induced-3-matching control finds one. Running on the 10 sampled d = 5
+types (r807_types.txt, the leg with 5 values used as the b-leg; r807_run.sh, outputs r807_out/): type 1 is about one
+third done (about 9000 of 26180 b-classes per part, more than 480000 nonempty solution spaces so far, none with a
+nonzero determinant). (2) Structure of the d = 5 types: 8 of 10 have two c-values that lie in a single cell; in all 10,
+deleting any one group leaves a d = 4 support with nu_ind = 3 (a perfect induced matching), so by Lemma F every d = 5
+counterexample would be exactly a failure of the codimension-one Lemma K at d = 5 (Q(Z) = 4 with no deletable group).
