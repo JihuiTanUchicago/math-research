@@ -83,3 +83,15 @@ Let r = n^2 - n, D(Phi) = diag(Phi, ..., Phi) (n blocks), R(Phi) = X^T D(Phi) Z 
     compute Y_Z, Y_X for the explicit n = 3 restriction (induced matching), see which hyperplanes t_k = 0 meet
     {det = 0} in which kernel/cokernel loci, and look for a count (degrees: det|_V has degree n, Y_Z degree n) that
     works at n = 3 but fails at n = 4.
+
+## Round 885
+(a) n = 3 explicit restriction (induced matching): V = matrices supported on the 6 used output entries,
+    Phi = [[a,0,f],[b,d,0],[0,c,e]], det|_V = ade + bcf (not a product of linear forms), t-product = abcdef.
+    So the non-singular case genuinely occurs at n = 3 with det|_V irreducible; no constraint of the form
+    "det|_V splits" is available. The rank-(n-1) characterisation of round 884 gives no count that distinguishes
+    n = 3 from n = 4 that I could find; route A is stalled (not yet recorded as failed; budget runs to round 892).
+(c) Route C started: experiments/s22/r885_search.py (local search over F_2; X_i, Z_i sums of s rank-one terms;
+    success iff the diagonal products X_i^T Z_i are independent modulo K = span of off-diagonal products).
+    Sanity: n = 3, q = 6, s = 1 found in 7 s (seed 1); s = 2, 60 s: best 5. n = 4, q = 10: s = 1, 180 s: best 5;
+    s = 2, 230 s: best 2. The search is too weak (it should at least reach 9 = the induced matching); next: test
+    q = 9, switch to simulated annealing or a SAT encoding of the rank-one ansatz N_ij = (a_i.c_j) b_i d_j^T.

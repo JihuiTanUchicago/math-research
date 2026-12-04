@@ -2258,3 +2258,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 883: queue item 13 closed (budget end; B-killsib review pending); item 14 opened; R215: in a restriction of <n,n,n> to <n^2-n> the space V is not singular (n >= 3, any field); corollary Q(<n,n,n-1>) <= n(n-1)-1.
 - Round 883 (later): Lemma B-killsib review processed (no false claim; three wording fixes; B-cross pointer); G873 closed and reviewed; reviewer scripts in experiments/s22/review881_killsib/.
 - Round 884: item 14: rank-drop and rank-(n-1) characterisation of det R on V (MMN_N4_CLAUDE.md); pequalnp recheck, no overlap.
+- Round 885: item 14: route A stalled (n = 3 example has irreducible det|_V); route C local search r885_search.py started (weak: n = 4 best 5 of 10).
