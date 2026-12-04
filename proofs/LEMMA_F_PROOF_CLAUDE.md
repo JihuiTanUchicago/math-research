@@ -232,3 +232,39 @@ The algorithm of round 693 (experiments/s22/r693_s.py) implements S(Z, X) with a
 367960 full supports over F_2 without a failed assertion.
 No gap found in Section 0 or R149. Remaining audit items: Sections 1-6 (single-group lemmas through the assembly rule
 RC5), to be re-derived in the following rounds.
+
+## Round 833: Sections 1-2 re-derived in full (audit package)
+
+Conventions: P is the set of rank-2 groups; for p in P, S_p = {i_p, j_p} with i_p its SDR index, Pi_p = span(e_{i_p},
+e_{j_p}); a vector is 'on {k}' if it is a nonzero multiple of e_k; 'supported in K' allows zero.
+
+1.1 (typed vectors). Rule (Z) for a type-b group g says both b-vectors are supported in {i_g}; a non-vanishing cell has
+a nonzero b-vector, hence on {i_g}. Dually for type c. Only (Z) is used.
+
+1.2 (structure lemma). Let p in P with cells x, y, S_p = {i, j}. By (Z) all four vectors lie in Pi_p; both cells are
+non-vanishing (if x vanished, M_p = b_y c_y^T would have rank <= 1).
+(S1) b_x supported in {i} => c_y supported in {j}. Proof: b_x[j] = 0; (D) at j gives a cell with b[j] c[j] != 0, which
+must be y: b_y[j] != 0, c_y[j] != 0. (O) at (j, i): b_x[j] c_x[i] = 0, so b_y[j] c_y[i] = 0 and c_y[i] = 0. The variant
+with b and c exchanged uses (O) at (i, j): c_x[j] = 0 => b_x[i] c_x[j] = 0 => b_y[i] c_y[j] = 0, and c_y[j] != 0 by (D) at
+j, so b_y[i] = 0. Exchanging i and j is symmetric.
+(S2) No cell x has one vector supported in {i} and the other supported in {j}. Proof (b_x in {j}, c_x in {i}; the other
+case is symmetric with (D) at i): (S1) with i, j exchanged gives c_y in {i}; (S1) with b, c exchanged gives b_y in {j}.
+Then b_x[j] c_x[j] = 0 (c_x[j] = 0) and b_y[j] c_y[j] = 0 (c_y[j] = 0), contradicting (D) at j.
+(S3) Call a cell an i-cell if one of its vectors is on {i}. At most one cell of p is an i-cell, at most one is a j-cell,
+and no cell is both. Proof: no cell is both (its i-vector and j-vector would be different vectors, contradicting (S2),
+or the same vector, which cannot be on {i} and on {j}). If x and y were both i-cells: if b_x is on {i}, (S1) gives c_y
+in {j}; y's i-vector is then b_y (c_y cannot be on {i} and in {j}, being nonzero), so y has b_y on {i}, c_y in {j},
+contradicting (S2). If c_x is on {i}, (S1) gives b_y in {j}, and y's i-vector is c_y, again contradicting (S2). Same for j.
+
+2.1 (sharing lemma). If groups g != h share a value v, both cells carry the same vector w_v (b- or c-vector of v).
+For a typed cell whose type matches the coordinate of v, w_v lies in <e_{i_g}>; for a rank-2 cell of p, w_v lies in
+Pi_p and is nonzero.
+(a) If a typed group g shares, across type, a value with a cell of p in P (type b sharing a b-value, type c a c-value),
+then w_v is nonzero (it is a vector of the non-vanishing rank-2 cell), lies on {i_g} and in Pi_p, so i_g in S_p; since
+i_g != i_p (SDR), i_g = j_p, i.e. g is the owner q_p.
+(b) If p != r in P share a value, w_v is a nonzero vector in Pi_p cap Pi_r, which is spanned by the common indices of S_p
+and S_r. As i_p != i_r, a common index is j_p = i_r (r = q_p), i_p = j_r (p = q_r), j_p = j_r (same owner), or S_p = S_r
+(a 2-cycle). If exactly one index k is common, w_v is on {k}: in the case r = q_p the shared cells are the j-cell of p and
+the i-cell of r, as stated.
+No gap found in Sections 1-2. All statements use only (Z), (D), (O), (S) and the rank-2 non-vanishing remark; tightness
+and linearity are not needed here (they enter in Sections 3-6).

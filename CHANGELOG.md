@@ -2190,3 +2190,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 830: queue item 6 started: self-contained audit package for R136 (proofs/NU_IND_NP_HARD_CLAUDE.md: colouring existence, explicit tightness labels, full counting bound); pequalnp recheck, no overlap.
 - Round 831: R136 audit package complete (Lemmas 1-2 machine-checked on 500 formulas, r831_labels.py; literature context); Lemma F inventory (existing assembled proof, gaps G1-G3 closed in round 758; R149 and pattern rules to be written out).
 - Round 832: Lemma F audit package, Section 0 and R149 written out in full (LEMMA_F_PROOF_CLAUDE.md), no gap; pequalnp recheck, no overlap.
+- Round 833: Lemma F audit package, Sections 1-2 re-derived in full (structure lemma, sharing lemma), no gap.

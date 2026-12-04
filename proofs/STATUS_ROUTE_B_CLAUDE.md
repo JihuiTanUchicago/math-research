@@ -822,3 +822,12 @@ at d = 5, 6 for confidence. (2) literature: none. (3) error-prone: the R149 indu
 vector proportional to an index of X are not picked) must hold for the inherited restriction after deleting values;
 round 693's assertions checked it algorithmically. Next round: re-derive Sections 1 and 2 (single-group lemmas S1-S3,
 sharing lemma) of LEMMA_F_PROOF_CLAUDE.md in full.
+
+Round 833 (queue item 6, round 4 of 10). Topic check: Lemma F audit, Sections 1-2. Done: Sections 1-2 re-derived in
+full (typed vectors, structure lemma S1-S3 with both exchange variants written out, sharing lemma (a), (b) with the
+plane-intersection argument); no gap; tightness and linearity are not used there.
+Self-critique: (1) weakness: Sections 3-6 (propagation, segments, owners, cycles, RC5) carry the real difficulty and
+the d = 5, 6 all-model checks; 6 rounds remain. (2) literature: none. (3) error-prone: the notion 'bad cell' and the
+graphs H_b, H_c in Section 3 depend on conventions not fixed in Section 0; define them precisely next round.
+Next round: Section 3 (propagation 3.1, segment lemma 3.2, shielding 3.3) in full, fixing the definitions of free,
+forced and bad groups.
