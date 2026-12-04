@@ -106,7 +106,7 @@ by the literature, and the proof step most likely to be wrong. The next round st
    reductions. Round 856: R210 (W[1]-hardness and ETH bound for unbounded order). Next: fixed order 3 or 4.
    Closed in round 859: fixed order has no handle (all exact-value families are FPT at fixed order; the copy
    construction gives Q = rank, F113); R210 and the remarks are in papers/partition_rank_hardness.tex.
-11. ACTIVE from round 860 (budget 10 rounds, 860-869): a short submission-ready paper 'On the complexity of tensor
+11. DONE (round 865, 6 of 10 rounds) from round 860 (budget 10 rounds, 860-869): a short submission-ready paper 'On the complexity of tensor
    subrank' (papers/subrank_complexity.tex): R119 (determinantal bound, order-4 NP-hardness and inapproximability),
    R210 (W[1]-hardness, unbounded order), R191 (Q(<2,2,2>) = 2 over every field), and the order-3 status (Lemma F
    proved, R209 conditional on Lemma K). Topic check (round 860), expected value: (a) high probability (the proofs exist
@@ -117,6 +117,8 @@ by the literature, and the proof step most likely to be wrong. The next round st
    of Q(<2,2,2>) = 2. Plan: 860 sections 1-3; 861 section 4 (<2,2,2>, with the block lemma of R190); 862 section 5
    (order 3, Lemma F statement and outline, R209); 863 references and polish; 864 a careful re-read as referee;
    865 final compile and README.
+   Round 865: done; papers/subrank_complexity.pdf (13 pages) is self-contained and ready for an independent audit.
+12. ACTIVE from round 866 (budget 10 rounds, 866-875): to be fixed by the topic check of round 866.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

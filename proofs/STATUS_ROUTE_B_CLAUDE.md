@@ -1208,3 +1208,14 @@ p both groups and primes elsewhere; harmless but a referee will complain; rename
 (2) literature: the reduction lemma's singleton induction is ours; no source. (3) error-prone: Lemma B-red's
 'Vanishing cells' step assumes a group never loses both cells; that holds because M_p = 0 would make D singular, which
 should be stated.
+
+Round 865 (queue item 11, round 6 of 10, DONE). Topic check: finishing the short subrank paper. Done: owner symbol
+renamed (o_p, o, o'') in Appendix B so that q is only the threshold; the vanishing step states that no whole group is
+deleted (M_p = 0 would make D singular); referee pass over Sections 1-5: two over-claims fixed (Section 3 'families
+with known exact subrank' now names only proved families; Section 5's no-claw remark marked as not reproduced);
+compiled (13 pages, no undefined references); README Highlights rows 9 and 18 point to the paper; item 11 done.
+Self-critique: (1) weakness: the paper's strongest results (order-4 NP-hardness, Q(<2,2,2>) = 2) have been
+self-audited only; an independent check is the next real step. (2) literature: novelty claims rest on searches (noted
+in LITERATURE.md). (3) error-prone: Theorem 1's border-subrank clause uses that degenerations lie in the closure of
+restrictions; true over algebraically closed fields with the standard definitions, but the paper should define border
+subrank explicitly.
