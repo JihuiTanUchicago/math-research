@@ -1,0 +1,2 @@
+1 clause q 7 decompositions 24 max over decompositions of min removal 1 distribution [0, 1] 0 s
+2 clauses q 14 decompositions 72 max over decompositions of min removal 2 distribution [0, 1, 2] 0 s

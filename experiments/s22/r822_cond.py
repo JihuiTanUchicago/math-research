@@ -37,7 +37,8 @@ def check(cl, nv, k):
         if all(not full_ok([p for j, p in enumerate(parts) if j not in R], cells) for R in itertools.combinations(range(len(parts)), k)):
             good += 1
     return len(cells), len(parts), tot, good
-for name, nv, cl in [('1 clause', 3, [(1, 2, 3)]), ('2 clauses (satisfiable)', 3, [(1, 2, 3), (-1, -2, -3)])]:
-    for k in (0, 1, 2):
-        n, q, tot, good = check(cl, nv, k)
-        print(name, 'cells', n, 'q', q, 'k', k, 'decompositions', tot, 'satisfying C_k', good, flush=True)
+if __name__ == '__main__':
+    for name, nv, cl in [('1 clause', 3, [(1, 2, 3)]), ('2 clauses (satisfiable)', 3, [(1, 2, 3), (-1, -2, -3)])]:
+        for k in (0, 1, 2):
+            n, q, tot, good = check(cl, nv, k)
+            print(name, 'cells', n, 'q', q, 'k', k, 'decompositions', tot, 'satisfying C_k', good, flush=True)

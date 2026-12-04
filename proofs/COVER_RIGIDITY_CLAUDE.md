@@ -69,3 +69,12 @@ field, the first R136 gadget settled over all fields.
 Literature: Tao's proof that slice rank of <q> is q uses the contraction-with-v step; Karam (ITCS 2024, arXiv
 2308.07101) studies the structure of minimal-length slice rank decompositions in general. We did not find R198 or
 R199 stated; to be checked further.
+
+## R202 (cross-block vanishing), round 824
+
+In the setting of R199 let s be a leg-1 part and N_s = B T_s C^T (legs 2, 3). For j in J_1 u J_3 and k in J_1 u J_2,
+contract <q> in leg 2 with e_j and in leg 3 with e_k. Since j is not in J_2, beta_i[j] = 0 for every leg-2 term; since k
+is not in J_3, gamma_i[k] = 0 for every leg-3 term. What remains is sum over leg-1 parts s of (A e_{v_s}) N_s[j, k],
+which equals <q>(., e_j, e_k) = delta_jk e_j. If j != k, or j = k in J_3 (then e_j is not in F^{J_1}, while the left side
+is), the coefficients vanish: N_s[j, k] = 0 for all leg-1 parts s, because the A e_{v_s} are linearly independent.
+So the leg-1 part images live in the blocks (J_1 u J_3) x J_3, J_2 x (J_1 u J_2 u J_3) and the J_1 diagonal.

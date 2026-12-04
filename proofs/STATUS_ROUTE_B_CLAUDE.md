@@ -715,3 +715,16 @@ decomposition may do better; run all 52488 in the background next round.
 Next round: read Karam; run r823_ck.py on all structured decompositions in the background; decide whether to keep
 item 5 or switch (protocol topic check), e.g. to the gluing statement for deficiency 0 (mixed Lemma F), which is a
 clean any-field statement with R199 as the first half.
+
+Round 824 (queue item 5, round 2 of 10). Topic check: re-scope to mixed Lemma F (Q = slice cover => nu_ind = slice
+cover). Expert interest: a clean any-field rigidity theorem for subrank at the slice-rank bound on 0/1 tight supports,
+generalising Lemma F. Literature: Karam 2024 read (no such statement; R198 identifies minimal decompositions of <q> as his
+Construction 2 type). Status change if done: mixed Lemma F proved.
+Done: R196 completed (all ten d = 5 types certified over F_2; with R197 the whole d = 5 class with nu_ind = 3 has Q = 3
+over F_2); R202 (cross-block vanishing); full run of r823_ck.py over all 52488 decompositions started
+(r824_ck_full.txt); pequalnp no overlap.
+Self-critique: (1) weakness: the gluing step is still only formulated. (2) literature: Karam's Construction 2 suggests
+that R198 may be considered folklore by experts; present it as a lemma, not a highlight. (3) error-prone: R202's case
+j = k in J_3 uses that e_j is outside F^{J_1}; written out in the note. Next round: read r824_ck_full.txt; attempt the
+gluing for supports whose cover parts all have two cells (all-pairs case) using R202 and the per-leg perfect matchings
+(R199 + Lemma F), first by checking on small supports over F_2 which per-leg matchings occur in full restrictions.

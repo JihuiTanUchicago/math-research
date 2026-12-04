@@ -49,6 +49,11 @@ by the literature, and the proof step most likely to be wrong. The next round st
    slice-rank decomposition structure first. Budget 10 rounds, rounds 823-832. Also: compute, for the unsatisfiable
    8-clause instance, the minimum number of parts whose removal makes every leg part have a perfect induced matching
    (C_k holds iff this exceeds k), as a test of the combinatorial side.
+   Re-scoped in round 824 (after F106, F107): the active subgoal is 'mixed Lemma F' (deficiency 0): for a degree-2
+   tight support Z, Q_F(T_Z) = s(Z) (slice cover number) implies nu_ind(Z) = s(Z). R199 gives full leg parts, R202 the
+   cross-block vanishing; the gluing of the per-leg perfect induced matchings is the open step. It generalises Lemma F
+   (one leg) and R200, and is the deficiency-0 base case any proof of C642 needs. W_k stays in OPEN_PROBLEMS. Budget
+   unchanged (rounds 823-832; 824 is round 2).
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.
