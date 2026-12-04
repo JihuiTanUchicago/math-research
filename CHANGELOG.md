@@ -2198,3 +2198,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 836: gap A1 refined (free g: 1120 models at d = 5, uncontrolled sub-case in 103; r836_a1b.py), repair target stated; F109 updated; pequalnp recheck, no overlap.
 - Round 837: candidate repair Rule A1-R for gap A1 of Lemma F tested (all 64 dangerous models at d = 5 compatible, r837_rule.py); proof pending.
 - Round 838: Lemma F audit Section 4: A1 located in the first sentence of Lemma 4.2 (R168); repair = extended killer rule, one surround check remaining; d = 6 test running; pequalnp recheck, no overlap.
+- Round 839: queue item 6 closed (R136 package no gap; Lemma F audit: Sections 0-4 re-derived, gap A1 partly repaired, remaining step = H_b/H_c orientation compatibility); audit summaries; README row 15; item 7 = orientation compatibility lemma (rounds 840-849).

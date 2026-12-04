@@ -64,6 +64,17 @@ by the literature, and the proof step most likely to be wrong. The next round st
    order-3 statement rest on them; success moves R136 and R172 from 'proved, scattered across round notes' to
    'self-contained proof notes ready for independent audit' (like proofs/ORDER4_SUBRANK_NP_HARD_CLAUDE.md), with every
    step re-derived and re-checked, and any gap recorded. Budget 10 rounds (830-839).
+   CLOSED in round 839: R136 package complete, no gap. Lemma F: Section 0, R149, Sections 1-4 re-derived; gap A1
+   found (F109), partly repaired (extended killer rule), remaining step = compatibility of the H_b and H_c orientations
+   across opposite-type sharings; Sections 5-6 not re-derived.
+7. ACTIVE from round 840 (budget 10 rounds, 840-849): the orientation compatibility lemma for Lemma F. Topic check:
+   Lemma F carries Route B, R199's consequences and every order-3 statement beyond d = 6; the audit showed its proof
+   is incomplete exactly where the two orientation problems (H_c for type-c groups, H_b for type-b groups) interact
+   through opposite-type sharings (a type-b group sharing a c-value, or dually), which R158 treats as independent.
+   Target lemma: the R158 orientations can be chosen jointly so that no cell is surrounded through an opposite-type
+   sharing; first test it on all reduced models d = 5, 6 (pattern-level, experiments/s22/r752_enumlib.py), then prove it,
+   then finish A1 and re-derive Sections 5-6. Success moves Lemma F from 'computer-verified d <= 6' to 'proved, ready for
+   audit'. Literature: none expected (Lemma F is ours).
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

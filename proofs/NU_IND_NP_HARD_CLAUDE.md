@@ -2,6 +2,10 @@
 
 Status: PENDING AUDIT. Round 830 (queue item 6 of RESEARCH_PROTOCOL.md). Standalone version of the round-644 argument
 (proofs/SLICE_STRENGTH_FQ_CLAUDE.md, "Round 644"), with the edge colouring and the tightness proved instead of found by
+
+> **Audit status (round 839).** Re-derived in full (rounds 830-831): Lemma 0, the colouring existence (Lemma 1, greedy),
+> tightness (Lemma 2, explicit labels), both directions of the theorem; Lemmas 1-2 machine-checked on 500 random
+> formulas. No gap found. Ready for independent audit.
 computer. Nothing below depends on other results of this repository.
 
 ## 0. Definitions

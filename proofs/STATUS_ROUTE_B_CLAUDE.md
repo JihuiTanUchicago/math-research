@@ -883,3 +883,13 @@ rule is compatible, but compatibility of the rule set is weaker than this specif
 (3) error-prone: identification of roles between A1 and Lemma 4.2 (child, owner, typed owner) should be double-checked
 against R168's statement (p' owns j of p, q' owns k of p'): it matches. Next round (839, last of item 6): read the d = 6
 result; write the final audit summary; update README row 15 and the protocol; run the topic check for the next item.
+
+Round 839 (queue item 6, round 10 of 10; closed). The d = 6 run of r837_rule.py was stopped before printing (no
+result). Surround check for the owner's unpicked cell w: safe when w's third-value partner is in a type-c group (it is
+then g's unpicked cell) or rank-2 (2.1(b)); uncontrolled when it is in a type-b group: the gap moves one step (F109
+update). Final audit summaries written (LEMMA_F_PROOF_CLAUDE.md top, NU_IND_NP_HARD_CLAUDE.md top); README row 15
+updated; item 6 closed; item 7 = orientation compatibility lemma for Lemma F (rounds 840-849).
+Self-critique: (1) weakness: the audit found a real gap and did not close it; Route B beyond d = 6 is unproved.
+(2) literature: none. (3) error-prone: the claim 'opposite-type sharings are the only links between the H_b and H_c
+orientation problems' must be checked against Sections 1-3 before building on it. Next round: test the target lemma on
+all reduced models (d = 5) with an exact search for joint orientations.

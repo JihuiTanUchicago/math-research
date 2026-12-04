@@ -3,6 +3,16 @@
 Status: PENDING AUDIT. Assembled in round 757 from R149, R154, R158, R164-R172. Steps marked GAP are not yet written
 out in full; every lemma has a targeted all-model check listed under "Checks".
 
+> **Audit status (round 839, queue item 6 closed).** Section 0 (full restrictions, two-cell group lemma, rules Z/D/O/S),
+> R149 and Sections 1-4 were re-derived step by step (rounds 832-838). One gap was found: A1 (FAILED_APPROACHES F109),
+> located in the first sentence of Lemma 4.2 (R168), which overlooks a typed group of the opposite type sharing the
+> j-cell's other value. Proposed repair: the extended killer rule (the rank-2 owner takes w-bar whenever the typed owner
+> g joins w to the child's j-cell); its admissibility carries over from 4.2; the remaining step (w not surrounded) meets
+> the same kind of opposite-type sharing for w's third value and is open. Data: the repair rule is compatible with RC5 in
+> all 64 dangerous models at d = 5 (r837_rule.py; the d = 6 run was stopped before finishing). Sections 5-6 were not
+> re-derived in this package. Lemma F is computer-verified for d <= 6 (R160, R173); the general written proof is
+> incomplete at A1.
+
 ## 0. Statement and reduction
 
 Lemma F. Let T be an order-3 tensor over a field with support Z, whose first coordinate takes d values (the groups),
@@ -379,3 +389,13 @@ w-bar, its value shared with g is covered by g's picked cell; its third value mu
 not in the written proof and is the precise remaining step of the repair.
 Status: A1 reduced to one surround check (w not surrounded when r takes w-bar in A1). Data: Rule A1-R compatible in all
 64 dangerous models at d = 5 (r837_rule.py); d = 6 run in progress (experiments/s22/r838_rule_d6.txt).
+
+## Round 839: the remaining surround check, partial analysis
+
+With r taking w-bar, w loses its group value (to w-bar) and its b-value (to g's cell y_g). Its c-value c_w is shared with
+at most one other cell u. If u is in a type-c group, c_w is on {i_u} and lies in S_r = {j_r... } (i.e. {i_r, j_r}); as
+i_u != i_r, i_u = j_r = i_g, so u is a cell of g; u is not y_g (linearity), so u = x_g, which is unpicked: w is safe.
+If u is in a rank-2 group, 2.1(b) restricts it to the owner/sibling/2-cycle relations of r. If u is in a type-b group
+(sharing a c-value, which is not a cross-type contact), nothing in Sections 1-4 controls u's pick: the same
+opposite-type sharing as in A1 itself. So the repair moves the gap one step; a general compatibility lemma between the
+orientations of H_b and H_c (opposite-type sharings are the only links between the two orientation problems) is needed.

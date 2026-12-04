@@ -569,3 +569,8 @@ assembly step 'rank-2 and typed groups interact only through owners' are not pro
 statement supported by all-model checks (d <= 6) and the d <= 6 computer proofs (R160, R173); the general written proof
 needs a repair of this case (planned: show that the R158 orientation of the typed groups can be chosen so that the
 j-cell of p is not surrounded, or extend RC5 with a rule for g).
+
+F109 update (round 839): A1 is located in the first sentence of Lemma 4.2 (R168). The extended killer rule repairs the
+child's j-cell but moves the same kind of gap to the owner's unpicked cell w (its third value may be shared with a
+typed group of the opposite type). Needed: a compatibility lemma between the R158 orientations of H_b and H_c across
+opposite-type sharings. Lemma F remains computer-verified for d <= 6 only.
