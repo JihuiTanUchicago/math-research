@@ -1173,3 +1173,16 @@ it as a cited result of the archive. (2) literature: bibliographic details of Ch
 are from memory (journal, pages); verify by search next round. (3) error-prone: the identification of M(x, y) with
 <2,2,2> 'up to a linear change of variables in one factor' should be shown explicitly (index permutation of the 0/1
 tensor), since subrank is invariant only under invertible changes on each factor.
+
+Round 862 (queue item 11, round 3 of 10). Topic check: the short subrank paper; no literature change. Done: Section 5
+(order three: definitions, NP-hardness of nu_ind on tight degree-2 supports with proof sketch, C642, Lemma F as a
+theorem with an outline and a pointer to Appendix B of the companion paper, the conditional theorem with proof, status
+of Lemma K); explicit identification of M(x, y) with <2,2,2> (coordinate permutations of the first and third factors);
+bibliographic data of Chlebik-Chlebikova (TCS 354(3), 320-338, 2006) and Hazan-Safra-Schwartz (Comput. Complexity
+15(1), 20-39, 2006) verified by search; HSS ECCC TR03-020 added for 30/29 and 23/22; compiled (6 pages). pequalnp recheck
+(HEAD a3698d0, 107366 files): no overlap.
+Self-critique: (1) weakness: Section 5 relies on a companion document for the six-page Lemma F proof and on the archive
+for R136's details; a referee will ask for a self-contained version (an appendix in this paper). (2) literature: the
+48/47 factor for Max-4-DM attributed to Chlebik-Chlebikova and 30/29, 23/22 to HSS ECCC should be checked against the
+papers' statements. (3) error-prone: Theorem r136's sketch states 'nu_ind = sum 2 k_x iff satisfiable' without the
+direction that unsatisfiable gives at most sum 2 k_x - 1; the sketch should name both directions.

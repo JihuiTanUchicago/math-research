@@ -2230,3 +2230,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 859: queue item 10 closed early (4 of 10 rounds): F113 (copy construction gives Q = rank); R210 and the fixed-order remarks written into papers/partition_rank_hardness.tex (Proposition prop:r210); PDF recompiled; item 11 opens in round 860.
 - Round 860: queue item 11 opened: short paper papers/subrank_complexity.tex (sections 1-3: determinantal bound, order-4 NP-hardness and inapproximability, parameterized hardness); pequalnp recheck, no overlap.
 - Round 861: short subrank paper: Section 4 (Q(<2,2,2>) = 2, self-contained) and references; intro citations fixed; overly strong novelty claim removed; compiled (4 pages).
+- Round 862: short subrank paper: Section 5 (order three: R136 sketch, Lemma F outline with pointer, conditional theorem), explicit <2,2,2> identification, verified references; compiled (6 pages); pequalnp recheck, no overlap.
