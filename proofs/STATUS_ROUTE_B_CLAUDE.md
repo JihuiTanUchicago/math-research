@@ -1441,3 +1441,7 @@ Self-critique: (1) The remark quotes census counts from R160/R173 which have nev
 ## Round 906
 Topic check: independent reproduction of the census behind the d <= 6 remark (orbit 13 of d = 5, with the reviewer's independent encoder: identical counts 4427/3854/2/0) and removal of the duplicated Appendix B from the partition paper (now a pointer with a one-paragraph outline; 23 pages); final review still running.
 Self-critique: (1) Only one of 16 orbits was reproduced (the one with SAT cases, a meaningful test); d = 6 not reproduced. (2) The partition paper now depends on the subrank paper for Lemma F; its README row must say so. (3) Item 16 has 3 rounds left; if the final review finds new gaps, the fallback (d <= 6) is ready in the paper.
+
+## Round 907
+Topic check: item 16 round 8: d = 5 census orbit 7 reproduced (4464/2952/4/0, identical), README updated for the partition paper's pointer; item 17 planned (submission packaging first, low-cost Lemma K idea thread in parallel); final review pending; pequalnp recheck 62ca614, no overlap.
+Self-critique: (1) Item 17's choice favours packaging over research; justified by expected value, but the owner's stated aim is P vs NP impact, which only Lemma K-type results move. (2) d = 6 census not reproduced. (3) The final review has run 30+ minutes; if not back by round 909, close item 16 with 'review pending' and the fallback in place.

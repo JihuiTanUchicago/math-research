@@ -165,6 +165,15 @@ by the literature, and the proof step most likely to be wrong. The next round st
    pattern-level regression checker verifying each lemma's statement on patterns up to d = 5 (sampled); (iii) close
    G898 and the many-rank-2 paragraph; (iv) independent review, then replace Appendix B in both papers. Fallback if
    not closed: state Lemma F in the paper as a theorem for d <= 6 (computer-verified, R160, R173) plus a conjecture.
+17. NEXT after item 16 (planned round 907; budget 10 rounds). Topic checks:
+   (i) Lemma K (deletion lemma; with Lemma F it gives NP-hardness of order-3 subrank, the archive's headline open
+   problem): impact very high, probability of success in 10 rounds low (estimate 5-10%; three routes failed, F111-F113;
+   no new idea yet). (ii) Submission packaging of papers/subrank_complexity.pdf (arXiv-ready: author block decided by
+   the owner, abstract, final notation pass, reproducibility appendix listing scripts, one last full referee pass):
+   impact moderate-high (turns the results into a citable paper), probability high (80%+). (iii) Q(<4,4,4>) by structured
+   search: interest moderate, probability low (two routes parked, F114, F115).
+   Choice: (ii) first, with a parallel low-cost thread on (i): one round per three spent looking for a new idea for
+   Lemma K (literature on deletion/criticality of subrank, matroid-like exchange for restrictions).
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.
