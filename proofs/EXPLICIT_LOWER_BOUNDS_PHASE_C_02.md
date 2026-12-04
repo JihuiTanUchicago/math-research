@@ -65,3 +65,26 @@ A randomized fixed-factor XOR8 search used A=x0x1+x2x3+x4x5+x6x7 (mask 138420225
 Literature: Karam, Mathematika 70 (2024), e12277, DOI 10.1112/mtk.12277; standard diagonal sparsity lemma context https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2017.46; earlier crossing and prescribed-strength sources rechecked by search. No directly applicable general superlinear lower bound found, no exhaustive originality claim. R033 records the linear caps of the existing contraction, divided-power and rigidity methods. LB13 works instead on the Λ²V-level lift rank and shows exact rigidity within a specific factor space.
 
 Next target: enlarge S by outside directions, quantify their effect on rectangle identities and forced W-block, and try to bound rank reduction per added direction. Do not infer an ordinary lower bound from this restricted result. Current certified ordinary range p≤σ(Q_p)≤(p²+1)/2.
+
+## Auditor revision (2026-12-04, second AI audit, run 13)
+
+No statement was changed. Clarifications only; details and tests in
+[audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md](../audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md).
+
+1. LB13, reflections. With δ=(c−d)/2 the rectangle identity for pair type
+   (i,j) says h is unchanged when ℓ_j(δ) is negated and ℓ_i(δ) is kept. The
+   literal maps are (a,b)→(a,−2a−b), (a,−a−b), (−a−2b,b), (−a−4b,b) for the
+   types 13, 14, 23, 24; the maps printed in the proof are their negatives.
+   This is harmless because h_cd=h_dc, that is h depends on δ only up to
+   sign, and −1 lies in SL_2. The products of two reflections are the
+   shears stated.
+2. LB13, mixed coefficients. In both (2,1,1) steps the two codewords of a
+   contributing pair are automatically distinct (they have different labels
+   in the repeated group), and no term F_c∧B, F_c∧D or B∧D has that
+   multidegree, as stated. Only the multidegrees (2,2) of types 13, 14, 23,
+   24, then (1,1,2,0) and (2,0,1,1), then (1,1,1,1) are used as necessary
+   conditions; sufficiency is the identity AB=AD=BD.
+3. LB14. The bound on Z is nontrivial only for R<N. In the Fourier version
+   the tensors may have entries in K; binarity is not used there.
+4. Not checked by the auditor: the randomized XOR8 search, the balanced
+   rank-sum-eight witness for p=3, the cited papers.

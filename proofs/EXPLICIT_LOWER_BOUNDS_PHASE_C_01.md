@@ -63,3 +63,28 @@ Actual check.py output verifies all three ranks for m=6,12,18,24,30,36 (LB08), a
 A recent related result is Arth Singh, "Lower Bounds for Naslund's Crossing Problem", submitted 2026-11-15, https://www.alphaxiv.org/abs/2611.naslund-lower-bound. The reported Lean-verified lower bound is P(n)≥67n/49 for n≥7, over every field, for the crossing tensor δ_{i,l}δ_{j,k} with only the TWO allowed pairings 12|34 and 13|24. Source: https://github.com/Arth-Singh/crossing-lower-bounds, tag lean-v1, Challenge.lean definitions and statement sixtyseven_fortyninths; also inspected the beginning of the actual SixtySevenFortyNinths.lean source on main (hugo_L7_core, seven-slice certificate). Did not run Lean or audit the complete proof. The source reports a barrier to attaining even 2n using just its slice-space inequalities. This gives more recent context than Karam's 2023 question, but remains linear and does not resolve the all-three-pairing model: the crossing tensor has rank one in the third pairing. No novelty claim for LB08–LB11.
 
 Next work: focus on arbitrary (noninvariant) decompositions of Q_p, specifically quantify cancellation among the three Fourier-realized components. Do not infer a general lower bound from the invariant bound. Continue finite AP9/AP10/XOR10 certificate work where useful; Phase B unresolved cases remain explicitly recorded. Other agent's Phase A cross-check found no gap, and independent R032 witnesses corroborate the n=8 results. No proof of unrestricted superlinear strength or P != NP has been obtained.
+
+## Auditor revision (2026-12-04, second AI audit, run 13)
+
+No statement was changed. Clarifications only; details and tests in
+[audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md](../audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md).
+
+1. LB08. "Both traces vanish because there are an even number of identical
+   blocks" is imprecise: tr(M)=0 for any number of blocks (the companion
+   matrix of u³+u+1 has trace 0); only tr(M⁻¹) needs the even number (one
+   block has tr(M⁻¹)=α⁶+α⁵+α³=1). Consistently, for m=3 and m=9 the 12|34
+   flattening has rank m²−1 while the other two are full (computed). The
+   statement for 6 | m is unaffected.
+2. LB10. The involution (a,b)→(a,−a−b) is not a coordinatewise map of
+   labels: on vertices it is x_a↦x_a, y_b↦z_{−b}, z_c↦y_{−c}, w_d↦w_{−d}
+   (it exchanges groups 2 and 3). It is an automorphism of the code
+   hypergraph, which is all the argument uses. For p=3 the code has no two
+   disjoint codewords at all (computed), so γ_2=γ_3=0 trivially there.
+3. LB11. The proof of the lift bound uses only rank(T_ij) ≤ rank(H) for each
+   of the three blocks, that is p² ≤ 3·rank(H). The value R_bal^G(Q_3)=9 was
+   confirmed by exhausting the 2^18 invariant binary decompositions.
+4. Not checked by the auditor: the Z3 timeouts of the computational
+   follow-up, check.py and mds_gamma.py (heights 1, 3, 5 were recomputed with
+   independent code instead), and the literature paragraph (the cited
+   2026 preprint and repository were not opened; the alphaxiv address given
+   is not in the usual numeric form).
