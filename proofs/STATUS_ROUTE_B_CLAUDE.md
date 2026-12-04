@@ -872,3 +872,14 @@ re-derived and the rule proved in the remaining 2 rounds. (2) literature: none. 
 sample; rerun at d = 6 next round as a check while working on the proof.
 Next round (838): re-derive Section 4 (typed owners: R164, R165, R168; 4.1, 4.2) and use it to prove Rule A1-R; run
 r837_rule.py at d = 6 in the background as a check. Round 839: final audit summary and the next topic check.
+
+Round 838 (queue item 6, round 9 of 10). Topic check: Section 4 and the repair of A1. Finding: A1 is the
+configuration of Lemma 4.2 (R168); the gap is its first sentence, which overlooks a typed group of the opposite type
+sharing the j-cell's other value; the repair is the extended killer rule (owner takes w-bar whenever g joins w to the
+j-cell), whose admissibility argument carries over from 4.2; one surround check (w unpicked not surrounded) remains.
+d = 6 test of Rule A1-R running (r838_rule_d6.txt). pequalnp no overlap.
+Self-critique: (1) weakness: the remaining surround check might fail in some configuration; data at d = 5 says the
+rule is compatible, but compatibility of the rule set is weaker than this specific rule. (2) literature: none.
+(3) error-prone: identification of roles between A1 and Lemma 4.2 (child, owner, typed owner) should be double-checked
+against R168's statement (p' owns j of p, q' owns k of p'): it matches. Next round (839, last of item 6): read the d = 6
+result; write the final audit summary; update README row 15 and the protocol; run the topic check for the next item.

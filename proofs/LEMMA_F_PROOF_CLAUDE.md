@@ -355,3 +355,27 @@ Section 4 (groups with a typed owner); g's cell away from p's j-cell value share
 the Section 4 rule for r (R165 cell, or w-bar when the i-cell is a killer) has to be checked to leave w unpicked when
 g picks away; then g's choice is fixed by r's, not by the R158 orientation, and the j-cell of p keeps its value in g's
 coordinate. Writing this out needs the Section 4 statements, which are next in the audit.
+
+## Round 838: Section 4 and the location of A1
+
+Re-reading Section 4 with Sections 1-3 in hand. In Lemma 4.2 (R168) the roles are: a child (our p) with j-cell x,
+its rank-2 owner (our r = q_p), and the typed owner of that owner (our g = q_r). A1 is exactly the configuration of
+Lemma 4.2: 'q joins a value of the owner's picked cell to the other value of x'. So A1 is not an omission of Section 4
+as a whole; the gap sits in the first sentence of 4.2:
+  'A value of x_r is taken only directly by a cell of p or through the typed owner q of p.'
+This sentence relies on 3.3 (iii) and 2.1, which control typed groups sharing a value with x across type (they would be
+the owner, rank 2) and segments through typed groups; it does not control a typed group h of the OPPOSITE type that
+shares x's other value in the coordinate that is not h's type coordinate (for g of type c: h of type b sharing x's
+c-value). 2.1 gives no constraint there ('arbitrary for the other vector of a typed cell'). This is the dangerous
+sub-case found in round 836 (103 models at d = 5).
+Repair strategy (Rule A1-R is the right one, and matches 4.2's own fix): keep g from taking x's value. g takes x's
+value exactly when the owner r picks the cell w that shares a value with g's other cell (then g's other cell is
+blocked). 4.2's killer rule already makes r take w-bar when w is a killer, i.e. when w itself takes x's second value.
+The extended rule: r takes w-bar whenever g joins w to x (A1), regardless of who would take x's second value. What
+must then be proved is that w (unpicked) is not surrounded and that w-bar is admissible: 4.2's argument for w-bar
+(vectors forced to {i_r, j_r} and e_{j_r} by S1 and (O), no forcing reaches it, no cross contact) carries over
+verbatim, since it does not use who takes x's second value. The surround check for w: w's group value is covered by
+w-bar, its value shared with g is covered by g's picked cell; its third value must stay uncovered. This last check is
+not in the written proof and is the precise remaining step of the repair.
+Status: A1 reduced to one surround check (w not surrounded when r takes w-bar in A1). Data: Rule A1-R compatible in all
+64 dangerous models at d = 5 (r837_rule.py); d = 6 run in progress (experiments/s22/r838_rule_d6.txt).
