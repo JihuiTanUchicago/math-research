@@ -462,3 +462,10 @@ checks (A x B x C) T_Z = <3> entrywise; passes on the positive control). Field-i
 system is linear in (c, X) for fixed (b, u), so a certificate over every field amounts to showing that the cubic
 determinant vanishes on ker A(b, u) for all (b, u), a Nullstellensatz statement in about 35 variables, beyond sympy;
 the finite-field checks remain evidence only for other fields.
+
+Round 802: the F_5 check of the seed-191 support is complete: Q(T_Z) < 3 over F_5 (r800_ffp.py, parts 0 and 1, run in
+three segments because of two environment restarts: representatives 0-500, 501-1300 and 1301-5937 of each part, every
+segment with found = 0; the final segments printed DONE after 2893488 counted solves each). Together with rounds 799-800
+this support has Q < 3 over F_2, F_3 and F_5. The F_3 batch over the remaining 29 sampled supports was restarted.
+pequalnp recheck (round 802): 'L-meta-137599 (#164624)', Outside L_meta 56825, V_meta 31870, L_lib 6710, R_meta 3949,
+L_pcx 539, L_gct 121, L_clb 112; 6 tensor/matching/induced-named files, unchanged; no overlap.

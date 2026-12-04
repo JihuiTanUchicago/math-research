@@ -4,3 +4,7 @@ progress 600 / 5938 solves 62400 found 0 31
 progress 700 / 5938 solves 124800 found 0 59
 progress 800 / 5938 solves 187200 found 0 86
 progress 900 / 5938 solves 249600 found 0 120
+progress 1000 / 5938 solves 312000 found 0 164
+progress 1100 / 5938 solves 374400 found 0 189
+progress 1200 / 5938 solves 436800 found 0 227
+progress 1300 / 5938 solves 499200 found 0 263

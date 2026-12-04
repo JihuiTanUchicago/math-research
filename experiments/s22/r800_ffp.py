@@ -69,5 +69,5 @@ for n_, tup in enumerate(reps):
             if poly is not None and not poly.is_zero:
                 found += 1; print('FOUND Q>=3 over F_%d: B=%s u=%s' % (p, B.tolist(), u), flush=True)
                 if found >= 3: sys.exit(0)
-    if n_ % 100 == 0: print('progress', n_, '/', len(reps), 'solves', nsolve, 'found', found, round(time.time() - t0), flush=True)
+    if n_ % 25 == 0: print('progress', n_, '/', len(reps), 'solves', nsolve, 'found', found, round(time.time() - t0), flush=True)
 print('DONE p', p, 'reps', len(reps), 'solves', nsolve, 'found', found, round(time.time() - t0), flush=True)
