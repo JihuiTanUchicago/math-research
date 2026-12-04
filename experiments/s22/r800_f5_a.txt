@@ -2,3 +2,7 @@
 p 5 projective reps (this part) 5938 u 156 total solves 3705312
 progress 0 / 5938 solves 0 found 0 0
 progress 100 / 5938 solves 62400 found 0 42
+progress 200 / 5938 solves 124800 found 0 76
+progress 300 / 5938 solves 187200 found 0 115
+progress 400 / 5938 solves 249600 found 0 168
+progress 500 / 5938 solves 312000 found 0 195

@@ -6,7 +6,7 @@
 # space is a polynomial of total degree <= 3 < p in the coordinates, so it has a nonzero F_p point iff it is a nonzero
 # polynomial: decided exactly by sympy expansion.
 import sys, itertools, time, numpy as np, sympy as sp
-p = int(sys.argv[1]); H = eval(sys.argv[2]); part, nparts = int(sys.argv[3]), int(sys.argv[4])
+p = int(sys.argv[1]); H = eval(sys.argv[2]); part, nparts = int(sys.argv[3]), int(sys.argv[4]); start = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 assert p >= 5
 r = 3; groups = sorted(set(x[0] for x in H)); bv = sorted(set(x[1] for x in H)); cv = sorted(set(x[2] for x in H))
 inv = [0] + [pow(a, p - 2, p) for a in range(1, p)]
@@ -47,6 +47,7 @@ us = [u for u in itertools.product(range(p), repeat=len(groups)) if any(u) and u
 print('p', p, 'projective reps (this part)', len(reps), 'u', len(us), 'total solves', len(reps) * len(cosets) * len(us), flush=True)
 found = 0; t0 = time.time(); nsolve = 0
 for n_, tup in enumerate(reps):
+    if n_ < start: continue
     for s in cosets:
         B = np.array([[P[tup[k]][i] * s[k] % p for k in range(len(bv))] for i in range(3)], dtype=np.int64)
         if len({tuple(B[:, k]) for k in range(len(bv)) if any(B[:, k])}) == 0: continue

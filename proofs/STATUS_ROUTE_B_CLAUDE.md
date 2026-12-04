@@ -453,3 +453,12 @@ cosets, Q >= 3 found over F_5 immediately. Seed-191 support over F_5: |Lambda| =
 representatives x 156 projective u, about 7.4 million linear solves at about 1250 per second per core; running on both
 cores. (3) Paper: the Lemma K paragraph of papers/partition_rank_hardness.tex now states R186, R187 and R188; PDF
 recompiled (21 pages).
+
+Round 801. The environment restarted during the F_5 run of the seed-191 support; both parts had reached representative
+500 of 5938 with no restriction found (about 312000 solves each). r800_ffp.py now takes a start index; the run was
+resumed from representative 501 (r800_f5_a2.txt, r800_f5_b2.txt; about 2000 solves per second per part). Added
+r801_verify.py, an independent verifier for any restriction the search may report (builds A from the group matrices and
+checks (A x B x C) T_Z = <3> entrywise; passes on the positive control). Field-independent certificate: none yet; the
+system is linear in (c, X) for fixed (b, u), so a certificate over every field amounts to showing that the cubic
+determinant vanishes on ker A(b, u) for all (b, u), a Nullstellensatz statement in about 35 variables, beyond sympy;
+the finite-field checks remain evidence only for other fields.
