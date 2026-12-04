@@ -525,3 +525,47 @@ Item left (G4): R164/R165 are stated for one rank-2 group with a typed owner; wh
 typed owners and a typed segment (length <= 2, groups in {q_p, q_p''}) joins their values, the two R164 choices
 interact. The written proof (4.1) asserts the extension without proof. G4 is not related to A1; it is the next step.
 Status of item 7: A1 closed (R204 plus this round's walk lemma, R205); Section 5 re-derived; Section 6 has the item G4.
+
+## Round 843: item G4 proved (two typed-owner rank-2 groups joined by a typed segment)
+
+Setting. p != p'' rank 2 with typed owners q = q_p, q'' = q_p'' (i_q = j_p, i_q'' = j_p''); a walk of free typed
+groups, all of one type (type c, walk in H_c on b-values; type b is dual), joins a b-value a of p (cell u) to a b-value
+a'' of p'' (cell u''). By the segment lemma its groups lie in {q, q''}, so its length is 1 or 2.
+Lemma G4. (1) Length 1: q = q'' (p, p'' are siblings) and u, u'' are the j-cells of p, p'' (b-vectors exactly e_j,
+j = j_p = j_p''). (2) Length 2: the walk is crossed, u - q'' - v - q - u'', the joined cells are the j-cells, and the
+middle vector has support {j_p, j_p''}. (3) In both cases, with p and p'' on their non-j-cells (Lemma 4.1), the typed
+groups of the walk have an admissible choice leaving neither u nor u'' surrounded, and this choice is local (it does not
+affect anything outside the walk).
+Proof. Vectors at the two values of a free type-c group agree outside its index (3.1).
+(1) g in {q, q''}, say g = q: supp(a) minus {j_p} = supp(a'') minus {j_p}. supp(a) lies in {i_p, j_p}; i_p is not in
+Pi_p'' (i_p = j_p'' would make q'' = p rank 2; i_p = i_p'' is excluded by (S)), so supp(a) = {j_p} and supp(a'') lies in
+{j_p}: j_p is in Pi_p'', j_p != i_p'' (q typed, p'' rank 2), so j_p = j_p'' and q = q''. The cells with a vector
+exactly e_j are the j-cells (S3).
+(2) Order u - g1 - v - g2 - u''. If g1 = q (the uncrossed order): i_p in supp(a) would pass to v (i_p != j_p) and to a''
+(i_p != j_p''), impossible as above; so supp(a) = {j_p}, supp(v) lies in {j_p}; symmetrically supp(v) lies in {j_p''};
+j_p != j_p'' (q != q''), so the vector at v is zero and the cells of g1, g2 at v vanish, against freeness. So g1 = q''
+(crossed). The same argument gives supp(a) = {j_p}, supp(a'') = {j_p''}; then j_p is in supp(v) (j_p != j_p'') and
+supp(v) minus {j_p} = supp(a'') minus {j_p} = {j_p''}: supp(v) = {j_p, j_p''}.
+(3) Coverage of the j-cells. u is unpicked (p takes its non-j-cell; Lemma 4.2's killer would need q's H_c edge to
+join p's i-cell to a child's j-cell, but q's two b-values are on the walk, at j-cell values or at v, so there is no
+killer at p through this edge; the same for p''). u's group is covered. u's c-vector lies in Pi_p, contains j_p (it is
+not exactly e_{i_p}, by S2). Its c-partner is: a sibling's j-cell (unpicked), a cell of q (cross contact, q type c with
+c-vector e_{j_p}), or a type-b cell, whose H_b walk is non-exceptional by the walk lemma (R205: supp c_u contains only
+i_p (rank 2) and j_p = i_q (type c); the exceptional case would need {j_p} = {i_p'} with p' = q, typed): oriented away.
+So u's c-value is covered only by a cell of q sharing it (cross contact); dually u'''s c-value only by a cell of q''.
+Length 1: q has cells X (b at u) and Y (b at u''). Whichever cell q picks, it covers the b-value of one j-cell and the
+c-value of at most the other one (X can share its c-value with u'' only, Y with u only, by linearity): each j-cell keeps
+one value. Length 2: q'' has Y1 (at u), Y2 (at v); q has X1 (at v), X2 (at u''). Admissible pairs: (Y1, X1),
+(Y2, X2), (Y1, X2). (Y1, X1) leaves u'' uncovered in b and is safe for u unless X1 shares u's c-value; (Y2, X2) is safe
+for both unless Y2 shares u'''s c-value; if both happen, (Y1, X2) is safe: u's c-value lies only in u and X1, u'''s only
+in u'' and Y2, both unpicked; X1, Y2 keep v uncovered; the c-values of Y1 and X2 are on e_{j_p''} and e_{j_p}, distinct.
+Locality: the walk lies between the edges of p and p'' in H_c, whose picks point away from a and a'' (non-j-cells), so
+the walk's vertices a, v, a'' are constrained only by its own groups. A forced typed group on such a walk points toward a
+value of exactly one of p, p'' and is its owner (round 758 G2 (b)), so it is R164's one-forcing case for that group and
+does not couple p with p''.
+Data (experiments/s22/r843_g4.py, r843_g4b.py; random tight connected supports, all reduced models up to cap 200):
+G4 occurs in 1505 models at d = 5 (7581 supports, r843_d5.txt) and 2418 at d = 6 (10409 supports, r843_d6.txt); RC5
+meets the feasible set in all of them. Predictions (1), (2) hold in all 889 length-1 and 582 length-2 occurrences of a
+fresh d = 5 run (5822 supports, r843_pred_d5.txt).
+Status: G4 closed. With rounds 832-843 every step of Sections 0-6 has been re-derived (A1 by R204, R205; G4 by R206);
+Lemma F: proof complete as written, PENDING AUDIT (ready for audit).

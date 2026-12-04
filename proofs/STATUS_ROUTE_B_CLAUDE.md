@@ -930,3 +930,16 @@ Self-critique: (1) weakness: G4 is a genuine unwritten case; until it is done Le
 stop at rank-2 values; R164 was written for a single rank-2 group, so this is exactly where G4 lives. Next round: G4,
 first a census of its occurrences (d = 5, 6) and an RC5 check on them, then a proof (segment lemma: the joining groups
 are q_p, q_p''; at most two orientation constraints on a walk of length <= 2).
+
+Round 843 (queue item 7, round 4 of 10). Topic check: G4, the last unwritten case of Lemma F (carries Route B and all
+order-3 statements beyond d = 6); no literature; success completes item 7. Done: census (G4 in 1505 models at d = 5,
+2418 at d = 6; RC5 meets the feasible set in all); Lemma G4 proved (R206): length-1 walks join sibling j-cells through
+the common owner, length-2 walks are crossed (the uncrossed order forces a zero vector), and a local choice of the
+walk's typed groups protects both j-cells; structural predictions confirmed in 889 + 582 fresh occurrences. Item 7
+complete: Lemma F proof complete as written (self-audit rounds 832-843), ready for independent audit.
+Self-critique: (1) weakness: the whole Lemma F proof is now a chain of many PENDING AUDIT lemmas (R154-R206) written by
+one session; an independent check is what remains, and the protocol forbids building on it before that. (2) literature:
+none (Lemma F is ours). (3) error-prone: the locality claim in G4 (3) for forced groups on the walk relies on round 758
+G2 (b), whose bookkeeping was itself only sketched; the cross-contact c-partner analysis of u uses linearity of the
+support. Next round: topic check for a new queue item (candidates: write the complete Lemma F proof into the paper as
+a self-contained appendix, or return to W_k / (H_F) for order-3 hardness).

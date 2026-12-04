@@ -619,3 +619,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R203 <- R198, R199; carriers with distinct indices.
 - R204 <- R158, R166, R168, R154; Lemma A1' (closes gap A1 of the Lemma F proof).
 - R205 <- R204, R158, R164, R165, R166, R168, R171; walk lemma and j-cell protection (Section 5 of Lemma F).
+- R206 <- R205, R164, R165, R166, R168; item G4 of Lemma F; completes the self-audit of the Lemma F proof.

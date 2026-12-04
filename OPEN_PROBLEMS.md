@@ -566,3 +566,6 @@ Sections 5-6 with A1' in place.
 Round 842: walk lemma and Section 5 re-derived (R205). Open item G4 in Section 6: R164/R165 are proved for one rank-2
 group with a typed owner; two such groups p, p'' joined by a typed segment (groups in {q_p, q_p''}, length <= 2) are
 not treated in writing. Lemma F becomes 'proved, ready for audit' once G4 is done.
+
+Round 843: G4 proved (R206). The self-audit of Lemma F is complete (Sections 0-6 re-derived; A1 and G4 closed); the
+proof awaits an independent audit. Lemma F is no longer an open problem of this repository, PENDING AUDIT.

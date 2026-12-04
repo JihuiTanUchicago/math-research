@@ -67,7 +67,7 @@ by the literature, and the proof step most likely to be wrong. The next round st
    CLOSED in round 839: R136 package complete, no gap. Lemma F: Section 0, R149, Sections 1-4 re-derived; gap A1
    found (F109), partly repaired (extended killer rule), remaining step = compatibility of the H_b and H_c orientations
    across opposite-type sharings; Sections 5-6 not re-derived.
-7. ACTIVE from round 840 (budget 10 rounds, 840-849): the orientation compatibility lemma for Lemma F. Topic check:
+7. DONE (round 843) from round 840 (budget 10 rounds, 840-849): the orientation compatibility lemma for Lemma F. Topic check:
    Lemma F carries Route B, R199's consequences and every order-3 statement beyond d = 6; the audit showed its proof
    is incomplete exactly where the two orientation problems (H_c for type-c groups, H_b for type-b groups) interact
    through opposite-type sharings (a type-b group sharing a c-value, or dually), which R158 treats as independent.
@@ -79,6 +79,8 @@ by the literature, and the proof step most likely to be wrong. The next round st
    the j-cell's value); remaining: re-derive Sections 5-6 with A1' in place.
    Round 842: walk lemma and Section 5 re-derived (R205); remaining item G4 (two typed-owner rank-2 groups joined by a
    typed segment).
+   Round 843: G4 proved (R206). Item 7 COMPLETE (4 of 10 rounds used): Lemma F proof complete as written, ready for
+   audit. Next item to be chosen by the topic check of round 844.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.
