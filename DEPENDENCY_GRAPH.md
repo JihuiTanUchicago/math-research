@@ -608,3 +608,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R192 <- R190, R191, R135, R172; C642 at d = 4 on the two-cell-group class over every field (exhaustive classification: 2 types).
 - R193 <- R186, R172; single-anchor codimension-one case is deletable.
 - R194 <- R186; rank <= 2 of the restricted single-value slices.
+- R195 <- R194; full-support diagonal differences of rank-two slices.

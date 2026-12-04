@@ -540,3 +540,9 @@ contradict; for d >= 5 (r >= 4) it requires all 3 x 3 minors to vanish for every
 span F^r: next, classify zero-diagonal K0 admitting several diagonal completions of rank <= 2 (for K0 = 0 the
 restriction is diagonal for every Phi and each value meets at most two of the r coordinate functionals). F_2 checks at
 d = 5: type 1 done (Q < 4); type 2 more than half done, no restriction.
+
+Round 810: d = 5 F_2 checks now run through a resumable coordinator (experiments/s22/r810_coord.py, segment files
+r807_out/seg_p{part}_t{type}_s{start}.txt, coverage = contiguous union of segments). Type 2 resumed from 14001 / 13401 and
+finished: both parts DONE, found 0, so type 2 has Q < 4 over F_2 (exact), like type 1. Type 3 running. R195 (full-support
+diagonal differences of rank-two 4 x 4 matrices: complementary images and kernels, diag(tau) ker A = im A'); F100: no
+support bound follows from rank alone (char != 2 example). pequalnp recheck: no overlap.

@@ -301,3 +301,5 @@ Kopparty-Moshkovitz-Zuiddam (arXiv:2002.09472, Discrete Analysis 2023) determine
 ## Round 806: pequalnp recheck
 
 open-goat/pequalnp-proofs at 'L-lib-12231 (#165388)' (2026-12-04 +0200): Outside L_meta 56966, V_meta 31872, L_lib 6816, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112. Tensor/matching/induced-named files unchanged. No overlap.
+
+open-goat/pequalnp-proofs at 'L-meta-138397 (#164620)' (2026-12-04 +0200): L_meta 57192, V_meta 31872, L_lib 6845, R_meta 3949, L_pcx 539, L_gct 121, L_clb 113; no path mentions subrank, slice rank or partition rank; tensor path only Defs/TensorRank.lean (rank by evaluation, matrix multiplication tensor). No overlap (round 810).

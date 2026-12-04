@@ -458,3 +458,10 @@ Without a determinant constraint every converged solution (residual below 1e-13)
 most 3.4e-23, some coordinate or X entry near 0), which is consistent with infeasibility of the dense pattern but proves
 nothing. With a Rabinowitsch term det * s = 1 and unit-norm value vectors the residual stalled near 1e-3 both on this
 support and on a control support, so the experiment does not separate feasible from infeasible supports: inconclusive.
+
+## F100 (round 810): a support bound for diagonal perturbations in R194
+
+Hoped: if A has rank <= 2 and rank(A + diag(tau)) <= 2 then tau has at most two nonzero entries unless A is special, which
+would reduce the d >= 5 case of R194 to the diagonal case K0 = 0. False in characteristic != 2: A = [[I,I],[I,I]]
+(2 x 2 blocks, rank 2) and tau = (a, b, -a/(1+a), -b/(1+b)) give rank(A + diag(tau)) = 2 by the Schur complement
+(checked for tau = (1,1,-1/2,-1/2)). What survives is the structure of R195. The F_2 exhaustive checks remain the route at d = 5.

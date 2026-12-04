@@ -1,0 +1,2 @@
+type 1 segment finished 17:57:42
+type 2 segment finished 18:02:56

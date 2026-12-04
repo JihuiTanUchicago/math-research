@@ -2156,3 +2156,4 @@ Of 120 choices, 104 now have checked local refutations and 16 remain pending. El
 ### R034: checked 83-equation triple core
 
 The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The reduced core has a replayed 2610-derived-clause refutation. There are 105 checked and 15 open triple choices. The unrestricted rank-11 prefix 00 timed out; 54 global leaves remain pending. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/REDUCED_TRIPLE_CORE.md).
+- Round 810: d = 5 type 2 has Q < 4 over F_2 (exact, both parts complete after resume); resumable coordinator r810_coord.py; R195 and F100 on R194 slices; pequalnp recheck, no overlap.
