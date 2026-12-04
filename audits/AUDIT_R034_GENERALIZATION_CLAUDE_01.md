@@ -1147,3 +1147,107 @@ the same false paragraph.
 second AI audit: gap repaired (R061(a) with a full W-set; one false
 intermediate statement annotated with a counterexample and replaced by
 the correct criterion). R060, R061, R062 unchanged.
+
+## Audit pass 2026-12-04 (run 27): sections 66 (data), 67, 68 (R063)
+
+Audited state: blob da5e77b28d of the proof file (HEAD 127afd4), i.e.
+after the auditor revision for sections 62 to 66. Scope: section 67
+line by line; section 68 and the data paragraph of section 66 read and
+compared with independent computations (r426.py, r427.py and their
+result files not read, not run). Sections 69 onward: NOT audited (only
+a text search, see "For the next pass").
+
+### Preliminary question from run 26
+
+Does R063 use the false paragraph "Groups U, V" of section 63? No. R063
+is the case Gamma nonempty, Delta empty. There the U-generators carry
+only classes of profiles U^2 V and U^2 W; these profiles occur in no
+V- or W-generator, and the grounded U^2 V classes are unit generators.
+So a usable U-combination is grounded, whatever Gamma_W is.
+
+### Findings by step
+
+- Reduction to |Gamma_W| in {1, 2}: OK (R060, R061 as repaired in run
+  26, R062, Lemma of section 66; the case Delta nonempty, Gamma empty
+  is the same argument with U and V exchanged; tested for all six
+  ordered choices of the groups of u0, v0).
+- |Gamma_W| = 2: OK. Rederived: a covered row off l(m0) has eps = 1;
+  off l_2 it is congruent to Z_2 = Y_W + sum over S_2 of E_t, whose
+  yzw-part is O + l_1[S_1 xor S_2]; no point of Y_W lies on l(m0), so O
+  must be empty and S_1 xor S_2 = {x} up to v0; the two rows would be
+  [x u0 w1] and [x u0 w2], two points of the UV-line l(u0 x), which
+  meets the diagonal once (checked for the three line types: the row
+  index on l(z_a w_b) solves i (1 - lambda) = b - lambda a, unique
+  because lambda != 1). MINOR: the two facts in italics are not written
+  in the text (recorded in the Auditor revision).
+- |Gamma_W| = 1: OK. Y_W = E_{w1} has the points [w1 u0 v_alpha] on l_1
+  and the |B| distinct points [w1 u_beta v0] off l_1 and off l(m0). An
+  off row forces eps = 1, |B| = 1, T = A_V up to v0; the V^2 U part of
+  the sum over A_V: alpha-terms cancel in pairs, beta-terms {t, u1, v0}
+  are pairwise distinct (single U-variable) and grounded iff
+  t = g^e v0 (translate by g^-e and compare with {t', u0, v0}); so A_V
+  is inside {g^e v0}. A row on l_1 at d has eps = 0, T = {d}; its
+  beta-term is grounded iff d = g^e v0 and equals the alpha-term
+  {d, u0, g^e v0} only if 3e = 0. This is the only place where p >= 5
+  is needed. Final step: both G = [w1 u1 v0] and [(g^e v0) u0 w1] on
+  the diagonal; for (U, V, W) = (y, z, w) this gives lambda = 2 by a
+  two-line computation (in the Auditor revision); the other five
+  assignments by machine. MINOR: the appeal to "R054 case (ii)" is to
+  its table of diagonal conditions only, since P may contain the extra
+  alpha-monomial.
+- Theorem R063: follows. Verdict: no gap found.
+- Section 68 and data of section 66: consistent with the independent
+  runs below. Not reproduced as such.
+
+### Tests
+
+    gcc -O2 -o sec67 audits/scripts/audit_r034_claude_sec67_68.c
+    ./sec67 p lam GU GV k nsamp seed
+
+(GU, GV: groups of u0, v0, 0 = y, 1 = z, 2 = w; k = |Gamma_W|; nsamp = 0
+means all 2^(2p-2) pairs (A, B) for every Gamma_W of size k.) The
+program computes rows literally (span of the generators) and tests:
+k = 2: rows <= 2; k = 1: rows <= 3, and rows = 3 implies lambda
+harmonic, |B| = 1, A_V inside {g^e v0}, and the covered rows are G and
+[(g^e v0) u0 w1]; it also compares, in the family |B| = 1, A_V inside
+{g^e v0}, "three rows" with "both classes on the diagonal".
+
+Runs (all "violations: 0"):
+
+- p = 5 (lambda 2, 3, 4) and p = 7 (lambda 2 to 6), six (GU, GV), k = 1
+  and 2, exhaustive: 96 runs. p = 7, k = 1: rows 1/2/3 = 28624/36/12 in
+  the two harmonic assignments of each harmonic lambda, 28612/60/0
+  otherwise; k = 2: always one row.
+- p = 11, k = 1, exhaustive (11 534 336 products per run): lambda = 3
+  for the six (GU, GV): 11534236 / 100 / 0; lambda = 4, 5, 7, 8, 9 for
+  (y, z): the same; lambda = 2 for (y,z), (z,y), lambda = 6 for (y,w),
+  (w,y), lambda = 10 for (z,w), (w,z): 11534256 / 60 / 20, the 20
+  three-row products all of the predicted structure; converse family
+  (220 products per run): 20 with three rows, 0 mismatches.
+- p = 11, k = 2, exhaustive for (y, z), lambda = 2 and 3 (57 671 680
+  products each): always one row. Random (20 000 pairs (A, B) per
+  Gamma_W) for every lambda in 2..10 and the six (GU, GV): always one
+  row.
+- p = 13, random (200 000 per Gamma_W for k = 1, 30 000 for k = 2),
+  lambda = 2, 3, 5, 7, 12 and (y,z), (y,w), (w,z): at most 2 rows for
+  lambda = 3, 5; three rows seen only at harmonic lambda (2 and 12).
+
+Total time about 9 minutes on two cores.
+
+Limits: uniform random (A, B) are dense and almost never give a second
+row, so the random runs are weak; the weight is on the exhaustive
+ones (p <= 11). For p >= 13 the statement rests on the hand proof.
+
+Observation: for |Gamma_W| = 2, Delta empty, no product with a second
+row was found at all; the text only claims <= 2.
+
+### For the next pass (item 25b-13, sections 69 onward)
+
+Text search for later uses of the section-63 slip: the word "private"
+occurs in sections 74 (Lemma eps = 1: classes {t, y, x} of profile
+Y^2 X with a single X-variable, which is the safe pattern; then
+"{t, s, y} is private unless cancelled by E_y": a class with TWO
+Y-variables and one S-variable, the unsafe pattern, to be checked
+against [g^k y', y, s] = [y', g^-k y, g^-k s]) and 75 (Lemma on pairs
+{t - c, y0 - c}); section 90 or 91 cites section 63. These were not
+audited in this run.

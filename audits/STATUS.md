@@ -57,7 +57,8 @@ that is not an auditor commit.
 | 25b-9 | R034_GENERALIZATION_CLAUDE_01.md sections 44 to 52 (R057 data, R058: single product with two monomials on each side, both pairs sharing) | done | 2026-12-04 | blob a9f375f701 before the auditor revision (commit 0b479f8) | no gap found; R058 redone sub-case by sub-case; two MINOR missing lines completed (e = 0 in Step 2 case (2); [ca] != [db]); sharpening: the joined component has at most one row; all data of sections 44 to 51 reproduced independently (half counts: three representatives), p = 5 to 19 | sections 46, 47 hill climbing and |P| >= 4 data not reproduced; p >= 23 |
 | 25b-10 | R034_GENERALIZATION_CLAUDE_01.md sections 53 to 60 (R059: R057 for all primes) and the data paragraph of 61 | done | 2026-12-04 | blob c76999ed51 before the auditor revision (commit ebcd2a0) | gap repaired: Step 1 of section 60 omitted one case of partner class 3 (types SA, SB; impossible, argument supplied); three MINOR (Lemma E proves only equal types; section 59 reduction superseded; wording of classes 2, 4); Lemmas Z, E, M, Steps 1 to 3 and all counts of sections 54, 57, 59 confirmed exhaustively, p = 5 to 17 | p >= 19; Theorem 8 of the manuscript must contain the missing case (item 29) |
 | 25b-11 | R034_GENERALIZATION_CLAUDE_01.md sections 62 to 65 and the Lemma of 66 (R060, R061, R062) | done | 2026-12-04 | commit ebcd2a0 plus the auditor revision for 53 to 60 | gap repaired: 'Groups U, V' of section 63 is false for Gamma_W = W (counterexample), R061(a) completed for full W-sets; R060, R061(b), R062, lemma of 66: no gap found; all statements confirmed on all 2^(4p-2) sums P, p = 5, 7 | r425, r426 data not reproduced; p >= 11 only random |
-| 25b-12 | R034_GENERALIZATION_CLAUDE_01.md sections 66 (data) onward (next: 66 to 68 = R063; CHECK FIRST whether R063 and sections 72 to 82, 98 to 116 use the false paragraph 'Groups U, V' of section 63 with a full W-set; then 69 to 116 by registry row) | no | | | | |
+| 25b-12 | R034_GENERALIZATION_CLAUDE_01.md sections 66 (data), 67, 68 (R063: monomial P', at most two rows unless lambda is harmonic) | done | 2026-12-04 | blob da5e77b28d before the auditor revision of run 27 (HEAD 127afd4) | no gap found; two minor points written out; R063 independent of the false paragraph of section 63; exhaustive test for |Gamma_W| = 1, 2 at p = 5, 7, 11 | for p >= 13 only the hand proof and weak random runs; |Gamma_W| = 2 seems to give one row only (unproved) |
+| 25b-13 | R034_GENERALIZATION_CLAUDE_01.md sections 69 onward (next: 69 to 73 = data and R064; then 74 to 77 = R065, where the Lemma of section 74 says "{t, s, y} is private": CHECK it against the slip of section 63 (class with two variables in one group); then 78 to 116 by registry row) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -418,3 +419,17 @@ that is not an auditor commit.
   {t, u0, w} with varying w is not. Look for the same slip wherever a
   later section says 'private' or 'pairwise distinct'. Next: item
   25b-12, sections 66 to 68 (R063).
+- 2026-12-04, run 27: item 25b-12 (sections 66 data, 67, 68 of
+  R034_GENERALIZATION_CLAUDE_01.md, R063; the rest is 25b-13). No GAP
+  or ERROR; two MINOR (unstated facts written out). R063 does not use
+  the false paragraph of section 63. Proof file: "Auditor revision"
+  for sections 66 to 68 appended, no inline change. Script:
+  audits/scripts/audit_r034_claude_sec67_68.c (gcc -O2; arguments
+  p lam GU GV k nsamp seed; about 2 microseconds per product at
+  p = 11, so 2^20 pairs (A, B) per Gamma_W are cheap; reusable for a
+  binomial P' after changing the grounded set). Setup: session started
+  in the repository on a detached HEAD, 'git checkout -B main
+  origin/main'; add_repo not available and not needed; background
+  jobs die when the shell call returns: run long jobs in the
+  foreground with '&' and 'wait'. Next: item 25b-13, sections 69 to
+  73 (R064), and the "private" claim of section 74.

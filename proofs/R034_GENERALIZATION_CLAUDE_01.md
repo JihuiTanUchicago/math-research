@@ -3970,3 +3970,58 @@ Verdict for sections 62 to 66 (lemma): second AI audit: gap repaired
 R062 unchanged. Section 65 (r425 data) and the data of section 66 were
 not reproduced as such (the exhaustive test at \(p=5,7\) is stronger than
 a random sample there, but says nothing about \(p=11,13\)).
+
+## Auditor revision (2026-12-04, run 27): sections 66 (data) to 68 (R063)
+
+Second AI audit of the data paragraph of section 66 and of sections 67
+and 68 (state of the file: blob da5e77b28d, i.e. after the auditor
+revision for sections 62 to 66). Full record:
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md. No text was changed;
+remarks only.
+
+1. R063 does not depend on the false paragraph "Groups \(U\), \(V\)" of
+   section 63. In the case \(\Gamma\ne\emptyset=\Delta\) the generators \(E_t\), \(t\in U\), carry only
+   classes of profiles \(U^2V\) and \(U^2W\), which occur in no generator of
+   the \(V\)- or \(W\)-group, and the grounded classes of profile \(U^2V\) are
+   unit generators; so a \(U\)-combination that can be used is a sum of
+   grounded classes, whatever \(\Gamma_W\) is.
+2. (MINOR, \(|\Gamma_W|=2\).) "need \(O=\emptyset\)" is correct but uses two facts not
+   written out: a covered row off \(\ell(m_0)\) has \(\varepsilon=1\) (with \(\varepsilon=0\)
+   clearing the other \(\gamma\)-line forces \(T\subseteq\{v_0\}\)), and no point of
+   \(Y_W\) lies on \(\ell(m_0)\) (\([w_ju_\beta v_0]\in\ell(m_0)\) would need a translation
+   fixing \(v_0\) and moving \(u_\beta\) to \(u_0\)), so points of \(O\) cannot be
+   absorbed by grounded classes. With these, \(Z_2\) has \(yzw\)-part
+   \(O+\ell_1[S_1\triangle S_2]\) and the argument of the text goes through.
+3. (MINOR, \(|\Gamma_W|=1\).) The hypothesis \(p\ge5\) is used exactly at
+   "\(3e=0\)". The last sentence quotes R054 case (ii) for a product that
+   may contain the extra monomial \((u_0,g^ev_0)\); what is used is only the
+   pair of diagonal conditions \(G\in D\), \([(g^ev_0)u_0w_1]\in D\) of the table
+   of section 41, which do not involve \(A\). Direct check for
+   \(U,V,W=y,z,w\), \(u_0=y_a\), \(v_0=z_b\), \(w_1=w_c\), rows \([y_0z_iw_i]\):
+   \(G=[y_0z_{b-a-e}w_{c-\lambda(a+e)}]\) and \([(g^ev_0)u_0w_1]=[y_0z_{b+e-a}w_{c-\lambda a}]\);
+   both on the diagonal gives \(-2e=-\lambda e\), \(\lambda=2\). The six assignments
+   were confirmed by machine (item 4).
+4. Independent test (audits/scripts/audit_r034_claude_sec67_68.c; same
+   literal model as the program for sections 62 to 66): for every
+   \(\Gamma_W\) of size 1 or 2 and ALL \(2^{2p-2}\) pairs \((A,B)\): \(p=5\) and \(p=7\),
+   every \(\lambda\ne0,1\), the six ordered choices of the groups of \(u_0,v_0\);
+   \(p=11\), \(|\Gamma_W|=1\): \(\lambda=3\) for the six choices, \(\lambda=4,5,7,8,9\) for
+   \((y,z)\), and the harmonic values on the two choices where they act
+   (\(\lambda=2\): \((y,z),(z,y)\); \(1/2\): \((y,w),(w,y)\); \(-1\): \((z,w),(w,z)\));
+   \(p=11\), \(|\Gamma_W|=2\): \(\lambda=2,3\) for \((y,z)\) (57 671 680 products each);
+   random \((A,B)\) for the other combinations at \(p=11\) and for \(p=13\).
+   No violation. Every three-row product found has \(|B|=1\),
+   \(A_V\subseteq\{g^ev_0\}\) and the three rows of the text (20 per run at \(p=11\),
+   12 at \(p=7\)); conversely in the family \(|\Gamma_W|=1\), \(|B|=1\),
+   \(A_V\subseteq\{g^ev_0\}\) "three rows" coincided with the two diagonal
+   conditions in every case.
+5. Observation (not claimed in the text, not proved here): with
+   \(|\Gamma_W|=2\) and \(\Delta=\emptyset\) the exhaustive runs never show a second row
+   (only \(d(m_0)\)), so the bound 2 of the text is probably not attained
+   in this sub-case. Section 68 reports the same on samples.
+
+Verdict for sections 66 (data) to 68: second AI audit: no gap found.
+The files r426.py, r427.py and their result files were not read or
+run; the data paragraphs are confirmed only through the independent
+program (three-row products at \(p=11\), \(\lambda=2\), \(|P|\le3\) all contain
+the pair \(\gamma+\beta\) with a single \(\gamma\): consistent with item 4).
