@@ -2172,3 +2172,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 818: R200 Step 3 checked exactly over F_2, F_3, F_5 (r818_x5.py, with positive control); analysis of the multi-clause case (deficiency version of R199 needed); pequalnp recheck, no overlap.
 - Round 819: F104 (leg-split subadditivity false in general by Derksen-Makam-Zuiddam non-additivity; leg-split bound not tight on multi-clause instances by local search).
 - Round 820: R201 (order-3 subrank NP-hard over F if (H_F): Q_F(T_phi) <= t(phi) - 1 for unsatisfiable phi); OPEN_PROBLEMS (H_F); paper paragraph; literature (no subrank results on rank-one perturbations); pequalnp recheck, no overlap.
+- Round 821: conjecture W_k (wasted parts of slice decompositions; F_2 tests k = 1, 2 without failure) and its implication for (H_F), OPEN_PROBLEMS.

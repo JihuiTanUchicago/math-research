@@ -677,3 +677,18 @@ Self-critique: (1) weakness: (H_F) is still the whole difficulty; R201 is a clea
 (3) error-prone: R136's upper bound argument (gap counting) is itself pending audit, and R201 relies on it for the
 'iff'. Next round: read r820_q2.txt; attempt the deficiency version of R199 for k = 1 (Q = q - 1): which parts can be
 'wasted'; test on the two-clause instance (q = 14, need Q <= 12, i.e. rule out Q = 13 = q - 1).
+
+Round 821 (queue item 3, round 9 of 10). Topic check: a deficiency version of R199. Expert interest: with it (H_F)
+becomes a combinatorial statement. Status change if proved: (H_F) reduced to checkable combinatorics.
+Done: conjecture W_k (wasted parts) formulated, tested over F_2 (k = 1: 78 cases, k = 2: 80 cases, no failure),
+recorded in OPEN_PROBLEMS with the implication W_m + R199 + Lemma F + a 2-SAT-checkable condition => (H_F).
+The background test Q_F2 >= 13 of the two-clause instance (r820_q2.py) was killed before finishing (no result).
+d = 5: type 9 certified; type 10 running.
+Self-critique: (1) weakness: W_k is unproved and its F_2 evidence comes from small supports where C642 holds, so the
+tests are close to tests of C642. (2) literature: W_k resembles statements about minimal slice decompositions (Karam
+2024) and about 'tight' restrictions; check whether a removal lemma for slice decompositions is known. (3) error-prone:
+the combinatorial condition for the R136 family (every removal of m parts leaves a non-full leg part) has not been
+tested; it may fail, which would also kill this route. Next round (822, last of the budget): test the combinatorial
+condition on the two-clause instance (m = 2) by enumeration with the 2-SAT perfect-induced-matching test; then close
+item 3 per the protocol (conditional theorem R201 plus W_k as the recorded next lemma) and move to item 4 and a new
+topic check.

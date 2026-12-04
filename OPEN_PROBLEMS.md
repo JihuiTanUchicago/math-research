@@ -514,3 +514,15 @@ degree one or disconnected supports at d = 4.
 For every unsatisfiable 3-CNF phi (three distinct variables per clause), Q_F(T_phi) <= t(phi) - 1 for the R136 tensor
 T_phi. Implies NP-hardness of order-3 subrank over F (R201). Smallest open case: 8-clause formula on 3 variables
 (104 cells, t = 48, nu_ind = 47). Proved base: one-clause gadget (R200). Candidate tool: a deficiency version of R199.
+
+## W_k, wasted parts (round 821)
+
+Let T = T_1 + ... + T_q with each part inside one slice. If Q_F(T) = q - k, are there k parts whose removal keeps the
+subrank, Q_F(T - T_{s_1} - ... - T_{s_k}) = q - k? Then R199 applies to the remaining q - k parts (cover-tight), so every
+leg part of the remainder is full. Evidence (experiments/s22/r821_waste.py, F_2, random supports with every value in at
+most two cells, random part assignments): k = 1: 36 + 42 cases with Q = q - 1, a wasted part always exists; k = 2: 80
+cases, always. For 0/1 supports W_k follows from C642 (an induced matching of size q - k meets at most q - k parts),
+so it is weaker. Use for (H_F) (R201): with W_m, an unsatisfiable R136 instance with Q = t = q - m would have a
+cover-tight remainder after removing m parts; (H_F) then follows if for the chosen decomposition every removal of m
+parts leaves a leg part without a perfect induced matching (with Lemma F, R172) or containing an R200-type non-full
+piece; this last condition is combinatorial (perfect induced matchings are 2-SAT, R146).
