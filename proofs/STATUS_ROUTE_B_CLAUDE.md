@@ -1421,3 +1421,7 @@ Self-critique: (1) Delegating proofs means the main session must read the result
 ## Round 902
 Topic check: item 16 round 3: my own line-by-line reading of the copied Lemma B-toggle text (no error; one addition: the case of a rank-2 owner, where no such cycle exists) and the referee's forward-reference complaint, answered by an explicit 'order of the arguments' paragraph in B.0 listing the three forward uses and why none is circular (walk -> cross; cross <-> killsib(c) on disjoint cases; jcell -> cycles, G1); B.G1 cites no other B-lemma; both papers recompiled (18 and 32 pages). Many-rank-2 report not yet in.
 Self-critique: (1) The non-circularity of cross <-> killsib(c) is asserted case-wise; a dependency check by a reader is still needed. (2) The order paragraph does not replace a real linear reordering, which a journal referee may still request. (3) No new mathematics this round; the binding constraint remains the many-rank-2 lemma.
+
+## Round 903
+Topic check: item 16 round 4: dependency check of the mutual references B-cross <-> B-killsib(c): well-founded (recorded in APPENDIX_B_RESTRUCTURE_CLAUDE.md); many-rank-2 session alive (files at 20:05 UTC), report pending; pequalnp recheck 2d350f6, no overlap.
+Self-critique: (1) The reference listing is syntactic; a statement can be used without a \ref (e.g. 'as in the one-sided case'); a semantic check needs reading. (2) Four rounds of item 16 used; the linear proof file LEMMA_F_V2 is still a plan. (3) The fallback's symmetry reduction remains unwritten.

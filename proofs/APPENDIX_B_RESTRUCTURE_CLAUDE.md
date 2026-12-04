@@ -40,3 +40,12 @@ is not present before (distinct indices), and (D) at i_h puts it into the new va
 through p closes only if every crossed index lies in {i_p, j_p}, i.e. the cycle is {p} or {p, o_p} with o_p of type c.
 Remaining: cycles containing further rank-2 groups r: at the first such r, supp b_x + {i_h} lies in Pi_r, which forces
 r to be a child of p, a sibling of p, or h = o_r; these cases need a short case analysis (next round).
+
+## Round 903: dependency check B-cross <-> B-killsib
+References inside the blocks (statement + proof): B-cross uses B-toggle and points to B-killsib(c) only in the
+parenthesis 'unless c_x is the value of a killer's picked j-cell of a sibling'; B-killsib uses B-cons(b) (cross contact
+of o with p excluded under a killer), B-cross (for a second sibling q2 whose j-cell is NOT at the value of w-bar, i.e. the
+case of B-cross that does not invoke the parenthesis), B-killer, B-onepath, B-share, B-toggle. Hence the mutual
+reference is well-founded: B-cross minus its parenthetical case is proved without B-killsib; B-killsib(c) uses only that
+part; the parenthetical case of B-cross is B-killsib(c). B-cons does not cite B-killsib or B-cross in its proof
+(checked by reference listing).
