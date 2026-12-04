@@ -2208,3 +2208,5 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 845: consolidated Lemma F proof: Sections 0-3 cleaned, Section 4 written in full (R164, R165, R168 via walk lemma, G3, G4).
 - Round 846: consolidated Lemma F proof: 4.4' (killer partner with other rank-2 groups present) and Section 5 in full (j-cell protection, cycles R169-R171, G1); pequalnp recheck, no overlap.
 - Round 847: consolidated Lemma F proof complete in one file (Sections 0-6; G1 as a human-readable lemma with the non-tight certificate; Section 6 with the explicit reduction from one rank-2 group to many).
+
+- R034: online edge elimination learned a two-equation shared obstruction before the unrestricted rank-ten prefix 00 timed out at 240 seconds. Simultaneous contraction has obstruction rank ten on the reference model and positive rank on all 88411 arrays within mixed-bit distance two. All 54 leaves remain open. [English proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ADAPTIVE_EDGE_CONTRACTION.md).

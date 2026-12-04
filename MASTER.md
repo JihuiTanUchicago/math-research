@@ -361,3 +361,7 @@ R034: the rank-ten 00 continuation with 14 replayed mixed-row probes produced a 
 ### R034 shared-edge elimination
 
 R034: two shared coefficients give a minimum-size cubic contradiction on the individually feasible rank-ten assignment. Exact elimination at a fixed edge agrees with direct elimination in 168 checks and rejects 217 archived assignments. The 336-member three-slot orbit misses all archived models; the matched rank-ten prefix 00 run timed out without a model. All 54 leaves remain open. [English proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/SHARED_EDGE_ELIMINATION.md).
+
+### R034 simultaneous contraction
+
+R034: online edge elimination learned a two-equation shared obstruction before the unrestricted rank-ten prefix 00 timed out at 240 seconds. Simultaneous contraction has obstruction rank ten on the reference model and positive rank on all 88411 arrays within mixed-bit distance two. All 54 leaves remain open. [English proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/ADAPTIVE_EDGE_CONTRACTION.md).

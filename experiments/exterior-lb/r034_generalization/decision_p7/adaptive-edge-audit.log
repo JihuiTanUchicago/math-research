@@ -1,0 +1,4 @@
+edge trace sizes [(0, 6743), (2, 12), (3, 27), (4, 43), (5, 48), (6, 42), (7, 19), (8, 7), (9, 1), (10, 8), (11, 1), (12, 4), (14, 4), (16, 1)]
+common contraction obstruction ranks [(0, 2130), (1, 736), (2, 220), (3, 1884), (4, 266), (5, 1614), (6, 96), (7, 11), (8, 2), (10, 1)]
+edge-hit/common-hit [((False, False), 2122), ((False, True), 4621), ((True, False), 8), ((True, True), 209)]
+separately feasible reference: edge trace size, (kernel dimension, obstruction rank) (2, (10, 10))

@@ -1,0 +1,12 @@
+common kernel basis [4, 8, 16, 32, 64, 128, 256, 3072, 4096, 8192]
+equation indices [7, 15, 224] signature 128
+equation indices [53, 260] signature 256
+equation indices [61, 68, 71, 72, 280] signature 512
+equation indices [123, 127, 135, 139, 333, 336, 337, 348] signature 1
+equation indices [140, 151, 347, 358] signature 2
+equation indices [119, 120, 138, 142, 143, 149, 153, 154, 346, 351, 357, 362] signature 6
+equation indices [133, 160, 369] signature 8
+equation indices [134, 168, 171, 172, 380] signature 24
+equation indices [123, 126, 127, 138, 177, 333, 336, 337, 340, 352, 386] signature 64
+equation indices [128, 135, 138, 140, 141, 142, 176, 179, 180, 335, 347, 350, 388] signature 34
+directly checked independent signatures 10
