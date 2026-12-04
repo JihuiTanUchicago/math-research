@@ -2279,3 +2279,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 899: queue item 15 closed (budget end); item 16 opened (systematic verification of Appendix B; plan proofs/LEMMA_F_V2_CLAUDE.md); pequalnp recheck, no overlap.
 - Round 900: G898 closed (cycle lemma from proofs/REVIEW_TOGGLE_AGENT.md); B-toggle, B-nocross, B-cross cycle case, B-killsib(c), B-cons(b) replaced in both papers; tests r899_cycledir.py 0 violations.
 - Round 901: many-rank-2 lemma delegated to an independent session (proofs/REVIEW_MANYR2_AGENT.md pending); fallback text for Lemma F d <= 6 drafted; pequalnp recheck, no overlap.
+- Round 902: own line-by-line check of Lemma B-toggle (rank-2-owner case added); 'order of the arguments' paragraph in B.0 (three forward uses, non-circular); both papers recompiled.
