@@ -1,0 +1,38 @@
+# Item 18: Lemma K for acyclic supports (started round 918)
+
+## Setting
+Z is a support with value degree at most two in every coordinate and tight (groups need not have two cells). Its
+(b, c)-graph F(Z) is the bipartite multigraph on second- and third-coordinate values with one edge per cell; Z is
+*acyclic* if F(Z) is a forest (no cycles, no parallel edges; linearity already excludes parallel edges). For a first-factor
+vector Phi in F^d let S(Phi) = sum_p Phi_p S_p (S_p the slice of group p): the n2 x n3 matrix with Phi_p at (v, u) for every
+cell (p, v, u). F(Z)[Phi] denotes the subforest of cells whose group has Phi_p != 0.
+
+## Target statement (Lemma K_acyc)
+If Z is tight, of value degree <= 2 and acyclic, and Q(T_Z) < d, then Q(T_{Z-G}) = Q(T_Z) for some group G. Together with
+Lemma F this gives Q(T_Z) = nu_ind(Z) for acyclic tight degree-two supports by the induction of Theorem condK restricted to
+the class (deleting a group keeps a support acyclic, tight and of degree two, so the class is closed under the induction).
+
+## Basic fact (classical)
+A forest has at most one perfect matching, so a square submatrix of S(Phi) whose pattern has a perfect matching has
+determinant +- the product of the matched entries, which is nonzero. Hence rank S(Phi) = nu(F(Z)[Phi]) (term rank = rank)
+for every Phi, over every field. (Standard; e.g. matrices with a forest pattern have rank equal to term rank.)
+
+## Consequences to exploit
+(a) For a restriction (A, B, C) to <r> and Phi in the row space U of A, B S(Phi) C^T = diag(t_1(Phi), ..., t_r(Phi)), so
+    #{i : t_i(Phi) != 0} <= nu(F(Z)[supp Phi]): a purely combinatorial rank bound depending only on supp Phi.
+(b) In the hard codimension-one case (R151: d = r + 1, ker A = <kappa>, M_p = D_p + kappa_p L) the combinatorial bound
+    applies to every Phi in U = kappa^perp-type row space; minimal supports of vectors in U are the circuits of the matroid
+    dual to <kappa>, i.e. supports of size at most r+1 avoiding ... (to be worked out).
+(c) Rank bound for each row a_i of A: B S(a_i) C^T = E_ii, so nu(F(Z)[supp a_i]) >= 1, and for sums of rows
+    nu(F(Z)[supp(sum_{i in I} a_i)]) >= |I| for every I (Hall-type condition on the row supports).
+
+## Plan (rounds 919-927)
+1. (919) Literature: rank = term rank for forest patterns (classical; find a citable source); Strassen's free tensors
+   (linear supports are free, so free-tensor results apply to the whole class, not only the acyclic case; they are
+   asymptotic, hence closed, so F116 applies) recorded.
+2. (919) Test a concrete conjecture on the acyclic hard cases (r917 generator): some group in supp kappa that has a cell at
+   a leaf of F(Z) is deletable (Q(T_{Z-G}) = r, checked over F2). If true in the data, it suggests an induction on leaves.
+3. (920-923) Prove the leaf statement: a cell at a leaf value is the only cell with that value; use (a) with Phi supported
+   on the groups of a leaf path to force a zero column of A after a change of (B, C), via R150 (dependence of the M_p).
+4. (924-926) Write up, test the written proof at pattern level, independent review.
+5. (927) Budget end: proof in review, or record in FAILED_APPROACHES with the best partial result.
