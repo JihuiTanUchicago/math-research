@@ -84,3 +84,11 @@ Reviewer's test (rule.py, copied to experiments/s22/review874_cons/): 0 rule fai
 | optional: B-cross "orient it away" false when c_x = c_{w-bar} | confirmed | pointer to B-killsib(c) added |
 
 Reviewer's test (experiments/s22/review881_killsib/): 0 rule failures (d = 3 uncapped 473,792 patterns; d = 4 full shards capped, 5,137,224 patterns; d = 4 and d = 5 samples); sensitivity: the opposite choice of o fails in every cross case (14/14, 8/8, 2/2). No claim false: G873 closed, reviewed.
+
+## Round 892: response to proofs/REVIEW_R215_AGENT.md
+| Issue | Verdict | Action |
+|---|---|---|
+| connected group acting on a finite set: continuity not justified | confirmed (fixable) | superseded: the paper now uses the reviewer's short slice-rank proof |
+| corollary equivalent to the claim; known and weaker than KMZ Thm 6.1 | confirmed | paper remark rewritten (short proof, KMZ Thm 6.1 cited as stronger); registry and README updated |
+| our note 'no rectangular formula found' | confirmed wrong | corrected in MMN_N4_CLAUDE.md |
+Reviewer scripts copied to experiments/s22/review889_r215/.

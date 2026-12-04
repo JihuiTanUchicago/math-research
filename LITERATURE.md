@@ -387,3 +387,4 @@ subrank 2 for the 4x4x4 quaternion multiplication tensor and a 3x3x5 tensor of s
 multiplication <n,n,n>. Wang, arXiv:2603.07280: rank (not subrank) lower bounds for small matrix multiplication over
 finite fields by backtracking/substitution; methods (restriction classes up to symmetry) could inform a subrank search.
 No source found giving Q(<4,4,4>) or rank-one restrictions of matrix multiplication to unit tensors (2026-12-04).
+Round 892 lesson: R215 is a known consequence of KMZ Theorem 6.1 (geometric rank of rectangular matrix multiplication); search the literature for every corollary before registering.

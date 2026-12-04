@@ -119,3 +119,12 @@ unknowns is too hard even for the known-UNSAT n = 3 case, so a negative answer a
 Possible reformulation for next round: eliminate beta (the condition is that the q diagonal products are independent
 modulo the span K of the off-diagonal products, i.e. dim(K + D) - dim K = q), and enumerate the inner-product pattern
 P = A C^T (rank <= 4 over F_2, P_ii = 1) up to symmetry, then solve for b, d per pattern.
+
+## Round 892: review of R215 (proofs/REVIEW_R215_AGENT.md)
+Correct, with one fixable gap (the stabiliser of a factor line is Zariski closed of finite index, hence contains the
+identity component). But R215 is equivalent to Q(<n,n,n-1>) < n(n-1), which has a direct proof (bijective maps on the
+two n(n-1)-dimensional factors force a rank-one slice combination, while slices are Y^T (x) I_{n-1}) and is superseded
+by KMZ Theorem 6.1: Q(<n-1,n,n>) <= n(n-1) - floor((n-1)^2/4) (5, 10, 16 for n = 3, 4, 5). The round-883 statement
+"a rectangular formula was not found" was wrong. Reviewer's extra data: 4 <= Q(<3,3,2>) <= 5 over every field; F_2
+SAT for r = 5 undecided in 500 s.
+Lesson: a literature check on the corollary before registering would have caught this (KMZ Section 6).

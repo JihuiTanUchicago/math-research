@@ -2268,3 +2268,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 890: queue item 14 closed (R213, R215; F114, F115); README row 18 corrected (unverified KMZ claim removed, R215 added); item 15 opened: full referee session launched, citation table started.
 - Round 891: item 15: approximation-factor citations verified (CC, HSS); README consistent with the paper; pequalnp recheck, no overlap.
 - Round 892: item 15: BILPS location, order mapping check, notation pass on Section 4 (M(x,z)); paper recompiled.
+- Round 892 (later): R215 review processed: correct but not new (equivalent to Q(<n,n,n-1>) < n(n-1), superseded by KMZ Thm 6.1); paper remark replaced by the reviewer's short proof with KMZ citation; registry, README, MMN notes corrected.
