@@ -2237,3 +2237,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Audit run 22 (second AI audit, 2026-12-04): R034_GENERALIZATION_CLAUDE_01.md sections 15 to 27: one false data statement in section 17 (p = 29) and three minor points annotated in place; "Auditor revision" appended; see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 4.
 - Round 866: queue item 12 opened (independent referee pass on papers/subrank_complexity.pdf by a separate session); border subrank defined in the paper; pequalnp recheck, no overlap.
 - Round 867: item 12: referee session still running; no review yet.
+- Round 868: independent F_2 check of Q(<2,2,2>) = 2 (r868_q222_f2.py, 38700 (B, u) pairs, none; positive control passes); referee session still running; pequalnp recheck, no overlap.

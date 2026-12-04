@@ -1234,3 +1234,15 @@ Self-critique: (1) weakness: waiting costs a round; next round must proceed with
 computational check of Theorem 6 over F_2 (linear-in-(c, X) method of r799_ff.py adapted to <2,2,2> with 4-dim legs)
 if not. (2) literature: none. (3) error-prone: relaunching the referee while the first one still runs would duplicate
 work; check for the notification first.
+
+Round 868 (queue item 12, round 3 of 10). Topic check: independent checks of the subrank paper (unchanged). The referee
+session's report is still not written. Own independent computational check of Theorem 6 over F_2
+(experiments/s22/r868_q222_f2.py, R186 uniform form: for each rank-3 B in F_2^{3x4} and nonzero u in F_2^4 the
+conditions offdiag(B T_g C^T) = u_g X are linear in (C, X); all solutions enumerated and det[diag(M_g); u^T] tested):
+38700 (B, u) pairs, no restriction of <2,2,2> to <3> over F_2, so Q_F2(<2,2,2>) = 2, consistent with Theorem 6.
+Positive control (r868_q222_control.py, the unit tensor <4>): a restriction to <3> is found immediately.
+pequalnp recheck (HEAD dfdd870, 108036 files): no overlap.
+Self-critique: (1) weakness: the check relies on R186's equivalence (rows of B must have rank 3; this restriction is
+justified since a rank < 3 B cannot give diagonal matrices with independent diagonals of size 3); (2) literature: none;
+(3) error-prone: the determinant is computed with floating point on 0/1 4x4 matrices and reduced mod 2; exact for these
+sizes.
