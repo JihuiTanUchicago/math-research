@@ -623,3 +623,15 @@ and may be folklore; Karam's paper should be read for an explicit statement. (3)
 the minimum slice covers of the one-clause gadget, apply R199 with the cross constraints <q>(., e_j, e_k) = 0
 (j in J_1, k in J_2, ...) and try to derive Q <= 6 over every field by hand; test candidate gluing statements on small
 supports with Q_F2 computations only as checks.
+
+Round 817 (queue item 3, round 5 of 10). Topic check: settle the one-clause R136 gadget over every field with R199
+(the protocol's 'prove a new case' requirement for R198/R199). Expert interest: first gadget of the order-3 hardness
+reduction proved over all fields, below geometric rank. Status change: one-clause gadget open -> proved (R200).
+Done: R200, proofs/CLAUSE_GADGET_CLAUDE.md, paper paragraph. Karam 2308.07101 not yet read in full (postponed).
+Self-critique: (1) weakness: one clause only; for m clauses the slice cover exceeds the target by m and R199 only rules
+out Q = cover; a deficiency version is needed. (2) literature: none expected for this gadget; R198 may be folklore
+(check Karam). (3) error-prone: Step 3 of R200 (rank-one analysis), in particular the claim that the right factors
+rho_i are independent, which uses B X_i C^T = E_ii with B invertible; an independent check over F_3 and F_5 would help.
+Next round: check Q(X) < 3 over F_3, F_5 (exact checker) as a test of Step 3; then attempt a deficiency version of R199:
+if T = sum of q slice parts and Q(T) = q - k, describe the structure (a restriction to <q-k> of a q-term slice sum:
+k terms are 'wasted'); target: two-clause instances.

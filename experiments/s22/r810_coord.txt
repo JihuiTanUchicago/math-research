@@ -30,3 +30,11 @@ type 5 segment finished 21:31:22
 type 6 segment finished 21:31:22
 type 7 segment finished 21:31:22
 type 8 segment finished 21:31:22
+type 1 segment finished 21:39:36
+type 2 segment finished 21:39:36
+type 3 segment finished 21:39:36
+type 4 segment finished 21:39:36
+type 5 segment finished 21:39:36
+type 6 segment finished 21:39:36
+type 7 segment finished 21:39:36
+type 8 segment finished 21:39:36

@@ -278,6 +278,8 @@ For a 3-partite 3-uniform hypergraph $H$ in which every vertex lies in exactly t
 
 
 
+\paragraph{Restrictions that meet the slice cover bound (R198--R200, pending audit).} If $\langle q\rangle$ is written as a sum of $q$ slice-rank-one terms, $|I_\ell|$ of them in leg $\ell$, then $[q]=J_1\sqcup J_2\sqcup J_3$ with $|J_\ell|=|I_\ell|$ and the leg-$\ell$ vectors form a basis of the coordinate subspace $F^{J_\ell}$ (R198; pass to the algebraic closure, where the annihilator of the leg-1 vectors is a subspace all of whose vectors have support at most its dimension, hence a coordinate subspace). Consequently, if $T=\sum_{s=1}^qT_s$ with each $T_s$ inside one slice and $Q(T)=q$, the sum of the parts of each leg is full in that leg (R199). Applied to the one-clause gadget of R136 (three $4$-cycles and a clause cell, slice cover number $7$, $\nu_{\mathrm{ind}}=6$), with the clause cell alone in a leg-$1$ slice and one cycle covered by its two leg-$1$ edges, fullness of the leg-$1$ part and heredity under slice deletion would give a $5$-cell tensor $X$ with $Q(X)=3$, while a rank-one analysis of its slice space shows $Q(X)\le2$ over every field. Hence $Q=\nu_{\mathrm{ind}}=6$ for this gadget over every field (R200). Extending this to instances with many clauses needs a deficiency version of R199.
+
 \section{Border versions}
 \begin{theorem}[R117: border ranks]
 $\mathrm{GR}_D\le\underline{\prk}\le\underline{\sr}$, and the border strength of $f$ is at least $\frac12\operatorname{codim}V(\nabla f)$. Consequently border slice rank, border partition rank and border strength inherit the hardness factors of R100--R102, R114 and R116.

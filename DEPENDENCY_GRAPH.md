@@ -613,3 +613,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R197 <- R192, R196; exhaustive d = 5 classification: 10 types.
 - R198 <- (none); rigidity of q-term slice decompositions of <q>.
 - R199 <- R198, R172; splitting of cover-tight restrictions into full leg parts.
+- R200 <- R199 (without its Lemma F remark); one-clause R136 gadget has Q = 6 over every field.
