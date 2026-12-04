@@ -625,3 +625,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R209 <- R172, R204-R206, R136; conditional: Lemma K implies C642 and NP-hardness of order-3 subrank.
 - R210 <- R119; W[1]-hardness and ETH bound for subrank of sparse unbounded-order tensors.
 - R211 <- R191, Dieudonne (singular subspaces); Q(<n,n,n>) <= n^2 - n, Q(<3,3,3>) <= 6.
+- R212 <- R211 (+ explicit induced matching); Q(<3,3,3>) = 6.

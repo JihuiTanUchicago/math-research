@@ -1279,3 +1279,17 @@ classical statement (common kernel or image in a hyperplane) is as quoted by de 
 Dieudonne's paper or a textbook source. (3) error-prone: Step 3 compares dimensions of intersections; the case of two
 spaces of the same kind with proportional vectors is the same space, fine; also no lower bound for Q(<3,3,3>) is given
 (the true value could be smaller than 6).
+
+Round 872 (queue item 12, round 7 of 10). Topic check: verify and complete R211 (subrank of 3 x 3 matrix
+multiplication); KMZ state the subrank of matrix multiplication is open. Done: (a) Dieudonne's theorem with its
+equality case confirmed from de Seguins Pazzis (arXiv:1004.0298, introduction) and cited in the paper; (b) divisibility
+check: for 3 random singular integer Phi, all 3888 7 x 7 minors of diag(Phi, Phi, Phi) vanish (r872_minors333.py),
+consistent with det(Phi) dividing every such minor (det is irreducible); (c) lower bound: exhaustive search over the
+27 support triples of <3,3,3> finds an induced matching of size 6 and none of size 7 (r872_im333.py), so
+Q(<3,3,3>) = 6 over every field (R212); paper Theorem thm:mmn updated (14 pages). pequalnp recheck done.
+Self-critique: (1) weakness: R211/R212 have only self-checks; the referee session (still running) reviews the paper
+before these additions, so a second review of Theorem thm:mmn is needed. (2) literature: Q(<3,3,3>) = 6 may follow
+from known results on 3 x 3 matrix multiplication (e.g. Strassen's support functionals give upper bounds on asymptotic
+subrank only); a targeted search found nothing; check once more. (3) error-prone: Step 3 uses that distinct maximal
+singular spaces intersect in small dimension; the kernel-kernel case with u, u' independent gives n^2 - 2n, the
+kernel-cokernel case n^2 - 2n + 1, cokernel-cokernel n^2 - 2n; all below n^2 - n - 1 for n >= 3.
