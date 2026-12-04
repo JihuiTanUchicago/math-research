@@ -409,3 +409,48 @@ that its orientation avoid z; R158 orients H_b and H_c independently, so A1-R' i
 from the rank-2 side on H_b. To prove: in A1 the H_b orientation can always be chosen with h avoiding z (z's group h is
 free or forced, and a forcing toward z would have to come from a group whose index lies in the support of c_x, which
 is in {i_p, j_p}: by 3.1 such a forcing source would be p's own index set, i.e. a rank-2 group, not a typed one).
+
+## Round 841: proof of Rule A1-R' (closes the dangerous A1 sub-case, PENDING AUDIT)
+
+Setting (A1, dangerous sub-case; g of type c, the type-b case is dual). p in P with rank-2 owner r = q_p; g = q_r free
+of type c; p's j-cell x has b_x on {j_p}, its b-value shared with a cell of g; x's c-value gamma is shared with a cell z
+of a type-b group h, with other cell z'. Write c_gamma for the c-vector at gamma (common to x and z).
+Fact 0 (round 835): c_gamma is supported in Pi_p and c_gamma[j_p] != 0 ((S1) and (D) at j_p).
+Fact 1: h is not forced toward z, and z is not bad. z is not bad: the value gamma already lies in x and z, and a value
+lies in at most two cells. If z' vanishes, dual 3.1 (forced end) puts c_gamma on {i_h}; with Fact 0, i_h = j_p, so
+h = q_p = r, which is rank 2: contradiction. If z' is bad, dual 3.1 gives i_h in supp c_gamma within {i_p, j_p}; i_h != i_p
+(SDR), so again h = r: contradiction. (If z vanishes, h must pick z' and A1-R' holds trivially.)
+Lemma A1'. Let sigma = gamma - h = g_1 - v_1 - g_2 - ... - g_k - v_k be the maximal walk in H_b from gamma through
+h along free type-b groups (v_k the first vertex after which the walk stops: a path end, a rank-2 value, or a vertex
+whose next group is forced). Then:
+(a) no v_t with t >= 1 is a value of a rank-2 group;
+(b) no forced group adjacent to v_k is forced toward gamma (its admissible cell is not at v_k);
+(c) sigma is not closed into a cycle of typed groups.
+Hence orienting every g_t toward v_t (away from gamma) is consistent with the R158 orientation of the rest of H_b, and
+gamma is covered by no typed pick.
+Proof. (a) A walk through free type-b groups from gamma (a value of p) to a value of a rank-2 group p' is a segment
+(3.2 dual): its groups lie in {q_p, q_p'}; q_p = r is rank 2, so all of them equal q_p' and k = 1, h = q_p', i_h = j_p'.
+The c-vectors at gamma and v_1 agree outside i_h (3.1 dual); j_p is in supp c_gamma and j_p != i_h (else h = r), so
+j_p lies in supp at v_1, within Pi_p' = {i_p', j_p'}. j_p = j_p' would give q_p' = r, rank 2, against q_p' = h typed; so
+j_p = i_p', i.e. p' = r and h = q_r = g. But g is type c and h type b: contradiction. (p' = p is the case q_p' = r.)
+(b) A forced group f adjacent to v_k whose admissible cell is at v_k pushes i_f into the support at v_k (3.1 dual,
+forced end) and, through g_k, ..., g_1 (indices distinct from i_f), into supp c_gamma within {i_p, j_p}; i_f != i_p, so
+i_f = j_p and f = r, rank 2: contradiction.
+(c) gamma has degree 2 in H_b, its two edges being h and p's edge; a closed walk through typed groups back to gamma
+would have to use p's edge.
+Consequently the only rank-2 vertex of sigma is gamma itself, and gamma is not covered by p (p takes its non-j-cell by
+5.1, and p's other cell has a different c-value). If p lies on an owner cycle of length >= 3 and picks x, then gamma is
+covered by x and A1' is what keeps z unpicked (distinct c-values); a 2-cycle is impossible here (r = q_p and p = q_r
+would make g = q_r = p rank 2). With A1-R' the unpicked j-cell x keeps its c-value uncovered, so it
+is not surrounded, which is exactly the missing step of the first sentence of Lemma 4.2 (round 838).
+Compatibility with the rank-2 rules. The rank-2 rules of Sections 4-5 constrain H_b only through rank-2 values (which
+must be left uncovered or are covered by the rank-2 picks themselves) and through cross contacts of typed groups (a
+type-b g_t sharing a b-value with a rank-2 p'' is q_p'' by 2.1(a); R165 makes p'' take its contact-free cell whatever
+g_t picks, and its contact cell x'' then needs only its c-value, a rank-2 value, uncovered). By (a) no such rank-2
+value lies on sigma except gamma, so reorienting sigma away from gamma changes none of these constraints. Two dangerous
+configurations never compete for one walk sigma: the other one's gamma* is a rank-2 value, excluded by (a).
+Data (experiments/s22/r841_rp.py, joint test: all opposite-type groups h of all dangerous configurations of a model
+forced to avoid z at once, rank-2 groups by RC5): d = 5, seed 8410, 14950 supports: 69 dangerous models, a PIM exists
+in all 69 (also per single h: 69 of 69); output r841_d5.txt. d = 6 running in background (r841_d6.txt).
+Status: gap A1 (F109) is closed in the written proof, PENDING AUDIT; Sections 5-6 must still be re-read with A1' in
+place (next round).

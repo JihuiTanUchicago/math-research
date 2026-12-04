@@ -558,3 +558,7 @@ in all of them; the written proof of Lemma 5.1 / the assembly misses this case (
 
 A1 update (round 837): candidate repair Rule A1-R (g picks away from p's j-cell value) is compatible with RC5 in all 64
 dangerous A1 models at d = 5 (experiments/s22/r837_rule.py); proof pending, to be done with Section 4 (typed owners).
+
+A1 update (round 841): Rule A1-R was false (F110); the correct repair is Rule A1-R' (the opposite-type group h avoids
+the j-cell's partner z), proved as Lemma A1' (R204, PENDING AUDIT). A1 is closed in the written proof; remaining: re-read
+Sections 5-6 with A1' in place.

@@ -617,3 +617,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R201 <- R136 (+ hypothesis H_F); conditional NP-hardness of order-3 subrank.
 - R202 <- R198, R199; cross-block vanishing of part images.
 - R203 <- R198, R199; carriers with distinct indices.
+- R204 <- R158, R166, R168, R154; Lemma A1' (closes gap A1 of the Lemma F proof).

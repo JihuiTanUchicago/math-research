@@ -75,6 +75,8 @@ by the literature, and the proof step most likely to be wrong. The next round st
    sharing; first test it on all reduced models d = 5, 6 (pattern-level, experiments/s22/r752_enumlib.py), then prove it,
    then finish A1 and re-derive Sections 5-6. Success moves Lemma F from 'computer-verified d <= 6' to 'proved, ready for
    audit'. Literature: none expected (Lemma F is ours).
+   Round 841: A1 closed in writing by Lemma A1' (R204: the opposite-type group's walk in H_b can be oriented away from
+   the j-cell's value); remaining: re-derive Sections 5-6 with A1' in place.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

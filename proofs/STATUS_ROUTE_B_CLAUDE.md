@@ -903,3 +903,16 @@ Self-critique: (1) weakness: the round-837 'all 64 compatible' result was a smal
 same may happen to A1-R' (65 models). (2) literature: none. (3) error-prone: the proof idea assumes z's group h is
 reached only through forcing; cycles of H_b through h also constrain its orientation. Next round: run A1-R' at d = 5
 with more seeds and at d = 6 (background), and write the forcing/cycle argument for A1-R'.
+
+Round 841 (queue item 7, round 2 of 10). Topic check: orientation compatibility for Lemma F, which carries Route B and
+every order-3 statement beyond d = 6; no literature (Lemma F is ours); success closes the audit gap A1 and moves Lemma F
+toward 'proved, ready for audit'. Done: joint test of Rule A1-R' at d = 5 (seed 8410, 14950 supports, 69 of 69
+dangerous models admit a PIM with all h avoiding z at once, r841_rp.py); Lemma A1' proved (R204): the walk sigma in H_b
+from the j-cell's value gamma through free type-b groups reaches no other rank-2 value, no forced group pointing to
+gamma, and no cycle, so it can be oriented away from gamma; gap A1 closed in writing. d = 6 run in background.
+Self-critique: (1) weakness: the compatibility paragraph (rank-2 rules constrain H_b only through rank-2 values and
+cross contacts) is argued from the Section 4-5 statements as summarised, not re-derived; R164's one-sided paths through
+rank-2 edges should be checked explicitly. (2) literature: none. (3) error-prone: Lemma A1'(a) uses the segment lemma
+for walks ending at a rank-2 value; a walk ending at gamma's own group p via p's other c-value was treated as p' = p and
+needs one line of care (q_p = r rank 2). Next round: check the R164 one-sided-path interaction and re-derive Sections
+5-6 with A1' in place; read r841_d6.txt.

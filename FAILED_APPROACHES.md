@@ -583,3 +583,4 @@ exists there, but only with g picking toward p's j-cell (the round-837 sample of
 extended killer rule (r = q_p takes w-bar, g takes its away cell, other rank-2 groups by RC5, typed groups free) admits
 no PIM in 491 of 2175 A1 models. So the repair of A1 cannot fix g's or r's choice. In all 65 dangerous models a PIM
 exists in which the opposite-type typed group h does NOT pick the cell z sharing the j-cell's other value (Rule A1-R').
+F110 update (round 841): Rule A1-R' is proved (R204); the gap F109 is closed in the written proof (PENDING AUDIT).
