@@ -955,3 +955,15 @@ satisfied only because the file is the audit prerequisite, so it must finish wit
 (3) error-prone: Sections 0-3 were pasted from the audit rounds with their 'Confirmed' remarks; the text should be
 rewritten as clean proofs when Section 4 is added, and 3.3 (iii) should be removed rather than corrected in place.
 Next round: Section 4 in full (R164, R165, R168 with the 3.4 justification, G3, G4).
+
+Round 845 (queue item 8, round 2 of 10). Topic check: consolidated Lemma F proof (audit prerequisite for the half of
+C642 that all order-3 statements beyond d = 6 rest on); no literature; success moves Lemma F to 'in paper'. Done:
+Sections 0-3 cleaned (audit remarks and the false 3.3 (iii) removed); Section 4 written in full in
+proofs/LEMMA_F_COMPLETE_CLAUDE.md: 4.0 contacts, 4.1 one-path lemma, 4.2 R164, 4.3 Lemma S and R165 (path and cycle
+cases), 4.4 killers (R168) with (a) now derived from the walk lemma 3.4, 4.5 several children (G3), 4.6 G4 (R206).
+Self-critique: (1) weakness: 4.2 and 4.3 are stated for 'p with typed owner' inside a solution with other rank-2 groups,
+while their sources (R164, R165) assume p is the only rank-2 group; the reduction (other rank-2 groups interact with p's
+walks only at rank-2 values, 3.4, 3.5, 4.6) must be stated explicitly in Section 6. (2) literature: none. (3) error-prone:
+4.4 (c) 'no forcing reaches w-bar' was copied from R168 Step 4 (two-group setting); with more rank-2 groups the walk
+from w-bar's values must be checked with 3.4 (its support {i_p, j_p} contains j_p = i_q, a typed index). Next round:
+Section 5, and the check in (3).

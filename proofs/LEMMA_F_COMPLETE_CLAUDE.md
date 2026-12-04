@@ -3,7 +3,7 @@
 Status: PENDING AUDIT. This file collects, in one place and in logical order, the proof of Lemma F written over rounds
 692-843 (proofs/SLICE_STRENGTH_FQ_CLAUDE.md, proofs/LEMMA_F_PROOF_CLAUDE.md), with the corrections of the self-audit
 (rounds 832-843: gap A1 closed by R204, R205; item G4 by R206). It is meant to be read without the history files.
-Queue item 8 (rounds 844-853) builds it section by section; sections marked SOURCE are not yet copied in full.
+Queue item 8 (rounds 844-853) builds it section by section; sections marked SOURCE are not yet copied in full (Sections 0-4 written: rounds 844-845).
 
 Statement. Let Z be a support with d first-coordinate values (groups), every value in at most two cells, two cells
 sharing at most one value (linear), and let T_Z be the tensor with support Z and nonzero entries (any field). If Z is
@@ -41,8 +41,7 @@ This is rule (Z) (case zeroing) of Section 0: the coordinates outside S_p of the
 So the zero/nonzero pattern of every full restriction satisfies (Z), (D), (O), (S): it is a 'reduced solution'. No
 assumption on the field is used.
 
-0.4 (R149, reduction to connected all-pairs supports without vanishing cells). Re-derived from round 692
-(proofs/SLICE_STRENGTH_FQ_CLAUDE.md) with the following checks of the two steps that are only stated there:
+0.4 (R149, reduction to connected all-pairs supports without vanishing cells). (Round 692, proofs/SLICE_STRENGTH_FQ_CLAUDE.md, with the two steps stated there proved here.)
 - Step 2, 'a vanishing y2 or c_{y2} ~ e_i would make D singular': y shares its b-value with x, so b_y ~ e_i. If y2
   vanishes, M_{p_y} = b_y c_y^T is diagonal with b_y ~ e_i, so M_{p_y} ~ E_ii, proportional to M_{p_x}: D singular. If
   c_{y2} ~ e_i, then M = b_y c_y^T + b_{y2} c_{y2}^T has row space and column space forced into <e_i> by the
@@ -59,8 +58,6 @@ assumption on the field is used.
   (Note: subrank is not additive in general, Derksen-Makam-Zuiddam; the argument uses only fullness.)
 The algorithm of round 693 (experiments/s22/r693_s.py) implements S(Z, X) with assertions for every claim and ran on
 367960 full supports over F_2 without a failed assertion.
-No gap found in Section 0 or R149. Remaining audit items: Sections 1-6 (single-group lemmas through the assembly rule
-RC5), to be re-derived in the following rounds.
 
 ## 1-2. Single-group lemmas and the sharing lemma
 
@@ -95,8 +92,7 @@ i_g != i_p (SDR), i_g = j_p, i.e. g is the owner q_p.
 and S_r. As i_p != i_r, a common index is j_p = i_r (r = q_p), i_p = j_r (p = q_r), j_p = j_r (same owner), or S_p = S_r
 (a 2-cycle). If exactly one index k is common, w_v is on {k}: in the case r = q_p the shared cells are the j-cell of p and
 the i-cell of r, as stated.
-No gap found in Sections 1-2. All statements use only (Z), (D), (O), (S) and the rank-2 non-vanishing remark; tightness
-and linearity are not needed here (they enter in Sections 3-6).
+
 
 ## 3. Segment and propagation lemmas
 
@@ -114,7 +110,7 @@ of its two cells); H_b dually on c-values. Each value lies in at most two cells,
 of a type-b group (dually for type b). A typed group is free if both cells are non-vanishing and not bad, forced
 otherwise (then at most one cell is admissible; R158 (1): at most one bad cell per group, and its mate is non-vanishing).
 
-3.1 (propagation), re-derived. Let g be a type-c group with non-vanishing cells x, y (c_x, c_y nonzero, on {i_g}).
+3.1 (propagation) . Let g be a type-c group with non-vanishing cells x, y (c_x, c_y nonzero, on {i_g}).
 (O) at (l, i_g), l != i_g: the products b_x[l] c_x[i_g] and b_y[l] c_y[i_g] are both zero or both nonzero, and the
 c-factors are nonzero, so b_x[l] != 0 iff b_y[l] != 0: the b-vectors at the two b-values of g have the same support
 outside i_g. (D) at i_g: b_x[i_g] c_x[i_g] or b_y[i_g] c_y[i_g] is nonzero, so one of them contains i_g. (Badness is not
@@ -122,30 +118,18 @@ used.) Forced end: if y vanishes, (O) at (l, i_g) gives b_x[l] = 0 for l != i_g 
 on {i_g}; if y is bad with b_y on {r} (r the index of the type-b group sharing it), (O) at (l, i_g) for l not in
 {r, i_g} gives b_x[l] = 0 and (D) gives b_x[i_g] != 0 (y contributes b_y[i_g] = 0), so b_x is supported in {i_g, r} and
 contains i_g. Along a walk through type-c groups with non-vanishing cells, an index different from all their SDR indices
-keeps its membership in the supports, so i_f of a forced end f reaches the vector at the other end. Confirmed.
+keeps its membership in the supports, so i_f of a forced end f reaches the vector at the other end.
 
-3.2 (segment lemma), re-derived. Walk v_0 - g_1 - ... - g_k - v_k in H_c, g_t type c with non-vanishing cells, v_0 a
+3.2 (segment lemma) . Walk v_0 - g_1 - ... - g_k - v_k in H_c, g_t type c with non-vanishing cells, v_0 a
 b-value of p in P, v_k of p' in P, groups distinct. Each I_t = i_{g_t} lies in the support at v_{t-1} or v_t (3.1); the
 other g_s have indices different from I_t (SDR), so membership of I_t propagates to v_0 or v_k. Hence I_t lies in
-S_p or S_{p'}; I_t differs from i_p, i_{p'}, so I_t = j_p or j_{p'}: g_t in {q_p, q_{p'}}. Confirmed.
+S_p or S_{p'}; I_t differs from i_p, i_{p'}, so I_t = j_p or j_{p'}: g_t in {q_p, q_{p'}}.
 
-3.3 (shielding), re-derived, with a finding. Let p, q_p in P, so S_p = {i_p, i_{q_p}} consists of SDR indices of rank-2
-groups. (i) A typed forcing source f toward a value of p would put i_f in S_p (3.1): impossible. Confirmed. (ii) Cross
-contact of a typed group with p forces it to be q_p (2.1(a)), which is rank 2: impossible. Confirmed.
-(iii) 'No segment through typed groups joins a value of p to another rank-2 group r.' By 3.2 the interior groups are
-in {q_p, q_r}; q_p is rank 2, so all interior groups equal q_r =: g, typed, and k = 1. The b-vectors at v_0 (in Pi_p)
-and v_1 (in Pi_r) have the same support outside i_g = j_r. The round-757 argument assumed j_r in S_p. Re-derivation:
-if the support at v_0 lies in {j_r}, then j_r in S_p, so q_r in {p, q_p}, both rank 2, impossible. Otherwise some
-k != j_r lies in both supports, so k in S_p cap S_r with k != j_r, i.e. k = i_r, hence r = p or r = q_p.
-FINDING A1: the case r = q_p (a typed group q_{q_p} whose two b-values are shared with p and with q_p) is not excluded
-by this argument. In that case the support at v_0 is {j_p} (i_p is not in S_r, as j_r = i_p would make p = q_r typed),
-so the shared cell of p is its j-cell. Whether this configuration occurs in reduced solutions, and whether the uses of
-3.3 (Lemma 5.1: 'only its owner can take its values') survive it, is to be checked next round. The all-model checks of
-RC5 (d = 5, 6, round 757) passed, so the final theorem is not contradicted in that range; the finding concerns the
-written proof.
-
-Correction of 3.3 (iii) (rounds 834-843). The written claim fails exactly in the A1 configuration (r = q_p reached
-through g = q_r); 3.3 (iii) is not used below. Its role is taken by the walk lemma 3.4.
+3.3 (shielding) . Let p, q_p in P, so S_p = {i_p, i_{q_p}} consists of SDR indices of rank-2
+groups. (i) A typed forcing source f toward a value of p would put i_f in S_p (3.1): impossible. (ii) Cross
+contact of a typed group with p forces it to be q_p (2.1(a)), which is rank 2: impossible.
+(Earlier versions claimed a part (iii) about typed segments from p to other rank-2 groups; it fails in the
+configuration A1 of the self-audit and is replaced by the walk lemma 3.4.)
 
 3.4 Walk lemma (R205, generalising Lemma A1', R204).
 (b) Walk lemma (generalises A1'). Let gamma be a c-value (dually b-value) whose c-vector has support S, and suppose no
@@ -162,7 +146,7 @@ contain j_p' (a type-b index), so S lies in supp(v_1) minus {j_p'}, within {i_p'
 
 3.5 Reversing a walk (compatibility, round 842 (a), stated for the A1 walk; the same argument applies verbatim to every
 non-exceptional walk of 3.4).
-(a) Compatibility of A1' with the rest of H_b, re-derived (replaces the summary paragraph of round 841). Fix any valid
+(a) Compatibility of A1' with the rest of H_b  (replaces the summary paragraph of round 841). Fix any valid
 orientation in which h covers gamma. Then g_1 = h covers gamma, so g_2 must cover v_1, ..., g_k covers v_{k-1}, and v_k
 is not covered by g_k. What lies beyond v_k: a path end; or a forced group whose admissible cell is not at v_k (by
 A1'(b)); a rank-2 value or a closing of sigma are excluded by A1'(a), (c); a cross-type sharing at v_k would make g_k's
@@ -179,9 +163,97 @@ along sigma to gamma, a rank-2 value reached through free typed groups, which A1
 R158, R164, R165 or Sections 4-5 changes. Done.
 
 
-## 4. Groups with a typed owner  [SOURCE: R164, R165 (SLICE_STRENGTH_FQ_CLAUDE.md rounds 747-748), R168 with the first
-sentence of 4.2 now justified by 3.4 (proofs/LEMMA_F_PROOF_CLAUDE.md rounds 838, 842 (d)), G3 (round 758), G4 (R206,
-round 843). To be copied in full in round 845.]
+## 4. Groups with a typed owner
+
+Setting and notation. p in P with S_p = {i, j}, SDR index i, owner q (i_q = j) typed; cells x, y of p. An unpicked cell
+u is safe if at least one of its two values (other than its group) is uncovered by the picked cells. Throughout, the
+typed groups are oriented as in R158 (each typed group picks a non-vanishing non-bad cell; in H_c and H_b every path or
+cycle of typed edges is oriented so that values are distinct), and Sections 4-6 add constraints at rank-2 values.
+
+4.0 Observation (contacts of p). By 1.1 and 2.1(a), a typed group shares a value with p across type only if it is q
+(cross contact). Every other value of p is shared with a rank-2 group (2.1(b)) or with a typed group in the
+non-cross coordinate; the latter lies on a walk of H_c or H_b starting at p's value.
+
+4.1 One-path lemma (R164). Let P_c be the component of H_c' (typed edges plus p's edge e_c = (b_x, b_y)) through e_c and
+suppose it is a path; removing e_c splits it into a left part ending at b_x and a right part starting at b_y. p can
+take b_y iff no edge of the right part is forced toward p, and b_x iff no edge of the left part is forced toward p;
+within each part the remaining orientation problem has no rank-2 edge and is solved by R158 (a sub-path with both ends
+forced inward gives the R158 contradiction). If neither is possible, the nearest forced edges f (right) and g (left)
+have free groups between them and p, so 3.1 gives i_f, i_g in supp b_y, supp b_x within {i, j}: f = g = q, one edge,
+contradiction. If exactly one choice is possible ('one-sided'), the forcing group is q and q has type c. If p is not
+one-sided, the feasible positions of the uncovered vertex form an interval containing b_x and b_y, so for either choice
+z the vertex b_zbar can be left uncovered; if p is one-sided, say only z = x, then b_y can still be left uncovered (a
+forced edge on the right toward p would be q again). Dually in H_b' with c-vectors, a one-sided path needing q of type b.
+
+4.2 Theorem (R164, no cross contact). If q has no cross contact with p and e_c, e_b do not both lie on cycles of H_c',
+H_b', then a choice z for p and orientations of P_c, P_b exist with the unpicked zbar safe.
+Proof. q has one type, so at most one of P_c, P_b is one-sided (path case) or carries a forced group (cycle case: a forced
+group on the cycle propagates by 3.1 to a vertex of p, so it is q). Both paths: say P_b is not one-sided; take z allowed
+by P_c, orient P_c accordingly, and orient P_b with p taking c_z and c_zbar uncovered. P_c a cycle and P_b a path (or
+dually): if the cycle has a forced group it is q of type c, so P_b is not one-sided; choose z by the cycle and leave
+c_zbar uncovered in P_b; if the cycle is free, choose z allowed by P_b with c_zbar uncovered and orient the cycle so that
+p takes b_z. Both on cycles: the toggling argument on H_c' from b_y around to b_x (3.1 around the cycle) shows that a
+cycle through e_c contains only p and possibly q; then q is of type c and not in H_b, so a cycle through e_b would
+contain only p: impossible.
+
+4.3 Lemma S and the cross-contact case (R165). Suppose q has type b and a non-vanishing cell w of q has b_w = b_x (the
+type-c case is dual). Then b_x is on {j} (1.1), and (S1) gives c_y supported in {i}, (D) at j gives c_x[j] != 0, and
+b_y contains i (so y has no cross contact). p takes y. The only extra condition is that x is safe; b_x is held only by
+x and w, so b_x is covered iff q picks w.
+H_c': b_x has no other H_c edge (w is type b), so e_c ends at b_x; p can take b_y, since a forced edge toward b_y would
+put its index into supp b_y within {i, j}, i.e. be q, which is not in H_c.
+H_b' (path case): p takes c_y; no edge beyond c_y is forced toward p (index in supp c_y = {i}). On the c_x side, if no
+edge is forced toward p, orient that side away from p: c_x is uncovered and x is safe. Otherwise the nearest forced edge
+is q, with free type-b groups g_1, ..., g_k between q's cell and c_x. If q's cell toward p is w', q picks w' and b_x is
+uncovered. If it is w, then w' is vanishing or bad, and the (j, l) entries of M_q give supp c_w within {j} or {j, r}
+(r the index of the type-c group making w' bad); k = 0 would make w and x share two values (impossible, linearity); for
+k >= 1 the index i_1 is not in supp c_w, so by 3.1 it lies in the far vertex of g_1 and propagates to c_x, contradicting
+supp c_x within {i, j}. So this case does not occur.
+H_b' (cycle case): orient so that p takes c_y; a forced group pointing against this direction would propagate to c_y
+(impossible), one pointing with it propagates to c_x, so it is q. Toggling around the cycle from supp c_y = {i} shows
+every group on it other than p has index in {i, j}, so the cycle is p, q with c_w = c_y and c_w' = c_x; q takes w'
+(non-vanishing by the (j, i) entry of M_q, not bad since c_x is held only by x and w'), b_x is uncovered.
+Vanishing cells on a cycle: the carrier lies in the other cell, and the pairing rule pins that cell's vector to its
+group's coordinate, after which the same argument applies (round 758 G2 (b)).
+
+4.4 Lemma (killers, R168, with the self-audit correction). Let r be a rank-2 group with q_r = p (a child of p), off
+cycles, taking its non-j-cell, with j-cell x_r. (a) A value of x_r is covered only (i) directly by a cell of p (the
+shared vector is on {i_p} = {j_r}, so by 2.1(b) and S3 the cell is the i-cell w of p), or (ii) through the typed owner q
+of p, when q joins a value of p's picked cell to the other value of x_r. Justification of (a): a typed partner of a
+value of x_r either has cross contact with r (then it is q_r = p, rank 2: no) or lies on a walk from that value; the
+support of the vector at that value lies in Pi_r = {i_r, i_p}, which contains no SDR index of a typed group, so the
+walk lemma 3.4 applies: the walk is reversed away from x_r (3.5) unless it is exceptional, i.e. a single group q_{p'}
+joining the value to a value of a rank-2 p' with support exactly {i_p'}; as the support lies in {i_r, i_p} and
+q_r = p is rank 2, p' = p and the group is q = q_p: this is route (ii). (b) At most one killer (a cell of p whose pick
+covers both values of x_r): one value is taken directly and the other through q (two direct shares would make x_r and
+w share two values; two routes through q would need q of both types). (c) With a killer w, p takes w-bar: the rules
+on M_p give w-bar the vectors {i_p, j_p} and exactly e_{j_p}; no forcing reaches w-bar (index j_p is q's, whose two
+values are those of the killer route, and i_p is p's own), no cross contact of q touches it (its contact coordinate
+would need a vector exactly on e_{j_p} in the other coordinate). With p on w-bar, x_r and w are both unpicked and share
+a value, which is therefore uncovered: both are safe. (d) Without a killer, x_r is safe whatever p takes, and p follows
+4.2/4.3.
+
+4.5 Several children (G3, round 758). Every killer is the i-cell w of p (it shares a value with a child's j-cell,
+whose vector there is on e_{i_p}). If some child is killed, p takes w-bar, which has no vector exactly on e_{i_p} and
+shares nothing with any child; a cross contact of q with w-bar would need its contact-coordinate vector exactly on
+e_{j_p}, which by the shape of w-bar is in the other coordinate: none. If no child is killed, p takes its 4.2/4.3 cell
+and every child's j-cell keeps a value.
+
+4.6 Two groups with typed owners joined by a typed walk (G4, R206). Let p != p'' in P have typed owners q, q'' and let
+a walk of free typed groups of one type join a value a of p (cell u) to a value a'' of p'' (cell u''). By 3.2 the
+groups lie in {q, q''}. Vectors at the two values of a free typed group agree outside its index (3.1).
+(1) Length 1 (group q, say): supp(a) minus {j_p} = supp(a'') minus {j_p}; i_p is not in Pi_p'' (i_p = j_p'' would make
+q'' = p rank 2), so supp(a) = {j_p} and j_p in Pi_p'' with j_p != i_p'', so j_p = j_p'': q = q'', and u, u'' are the
+j-cells. (2) Length 2: the uncrossed order u - q - v - q'' - u'' forces supp(a) = {j_p}, supp(v) within {j_p} and within
+{j_p''}, so the vector at v is zero, against freeness; hence the order is u - q'' - v - q - u'', the joined cells are the
+j-cells and supp(v) = {j_p, j_p''}. (3) p, p'' take their non-j-cells (a killer route needs q's edge to join p's i-cell
+to a child's j-cell; q's values are here on the walk). The c-value of u (case of type-c walks) is covered only by a cell
+of q with cross contact (its other partners: sibling j-cells, unpicked; type-b walks, non-exceptional by 3.4 since supp
+c_u lies in {i_p, j_p}, with j_p = i_q of type c); dually for u'' and q''. Length 1: whichever cell q picks covers the
+b-value of one j-cell and the c-value of at most the other, so both stay safe. Length 2, cells Y1 (at a), Y2 (at v) of
+q'', X1 (at v), X2 (at a'') of q: one of (Y1, X1), (Y2, X2), (Y1, X2) keeps both j-cells safe ((Y1, X1) unless X1
+shares u's c-value; (Y2, X2) unless Y2 shares u'''s c-value; otherwise (Y1, X2), since those values then lie only in
+unpicked cells). The choice is local: the edges of p and p'' point away from a, a'' (non-j-cells picked).
 
 ## 5. Groups with a rank-2 owner, cycles  [SOURCE: Lemma 5.1' and 5.2' (round 842 (c)), R169-R171, G1 (round 758).
 To be copied in full in round 846.]

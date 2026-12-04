@@ -2205,3 +2205,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 842: walk lemma and j-cell protection (R205); Section 5 of Lemma F re-derived with A1 closed; d = 6 rerun of the A1-R' joint test (53 of 53); open item G4 (two typed-owner rank-2 groups joined by a typed segment); pequalnp recheck, no overlap.
 - Round 843: G4 proved (R206); queue item 7 complete; Lemma F proof complete as written after the self-audit of rounds 832-843 (A1 closed by R204, R205; G4 by R206), ready for independent audit; G4 census d = 5, 6 (r843_g4.py).
 - Round 844: queue item 8 opened (self-contained Lemma F proof and paper appendix); proofs/LEMMA_F_COMPLETE_CLAUDE.md with Sections 0-3 (walk lemma as 3.4); pequalnp recheck, no overlap.
+- Round 845: consolidated Lemma F proof: Sections 0-3 cleaned, Section 4 written in full (R164, R165, R168 via walk lemma, G3, G4).
