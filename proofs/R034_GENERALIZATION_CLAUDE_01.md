@@ -1544,7 +1544,12 @@ two variables of a group of \(A\)). So a row is covered iff its \(\delta\)-compo
 meets \(\ell(m_0)\).
 - type\((m_0)=A\): if both \(m_1,m_2\) share a variable with \(m_0\), all three lines
   are distinct and parallel, so no component of a point of \(\ell(m_1)\cup\ell(m_2)\)
-  meets \(\ell(m_0)\): 1 row. Otherwise \([m_1m_0]=[m_2m_0]\) forces \(m_1,m_2\) to be the two
+  meets \(\ell(m_0)\): 1 row. [Auditor, 2026-12-04, run 24: "all three lines are
+  distinct" fails when \(m_2\) is a translate of \(m_1\), e.g. \(m_0=y_0z_0\),
+  \(m_1=y_0z_1\), \(m_2=y_{-1}z_0\); then \(\ell(m_1)=\ell(m_2)\ne\ell(m_0)\), the
+  component of a point of that line is the line itself, parallel to
+  \(\ell(m_0)\), and the conclusion (1 row) is unchanged. See the Auditor
+  revision at the end.] Otherwise \([m_1m_0]=[m_2m_0]\) forces \(m_1,m_2\) to be the two
   translates \(g^{\pm c}m_0\) (decompose the quartic), all lines coincide: 1 row.
 - type\((m_0)\ne A\): \(\ell(m_1)=\ell(m_2)\) is impossible (sharing would put two
   different \(s\)-variables equal to the one of \(m_0\), \(s=A\cap\mathrm{type}(m_0)\);
@@ -3672,3 +3677,57 @@ No statement was changed. Details: `audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.m
    no theorem depends on them.
 
 Verdict for sections 35 to 39: second AI audit: no gap found.
+
+## Auditor revision (2026-12-04, second AI audit, sections 40 to 43)
+
+No statement of a theorem was changed. Details:
+`audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md` (second pass of run 24),
+script `audits/scripts/audit_r034_claude_sec40_43.py`.
+
+1. (Section 41, Case S, type\((m_0)=A\); MINOR, annotated inline.) The
+   sentence "all three lines are distinct and parallel" is false when
+   \(m_1=(u_0,v_1)\) and \(m_2=(u_2,v_0)\) are translates of each other.
+   Then \(\ell(m_1)=\ell(m_2)\), the edges \(v\mapsto v+\delta\) make this line one
+   cycle, and it is parallel to and different from \(\ell(m_0)\): still 1 row.
+2. (Section 43, case \((3,0)\); remark.) The bound can be read off
+   directly: for \(v\ne v_0\) no point \([v\gamma_i]\) lies on \(\ell(m_0)\)
+   (a translation fixing \(u_0\) is the identity), i.e. the three grounded
+   intersections \(\ell(\gamma_i)\cap\ell(m_0)=[v_0\gamma_i]\) all belong to the
+   triple of \(H_{v_0}\). So no usable triple has a grounded point and the
+   case gives 1 row (the text states \(\le2\), which is correct).
+3. (Section 43, case \((1,0)\); MINOR, missing lines.) (a) For
+   \(\beta\beta\) the two points of \(H_{w_\gamma}\) are not on \(\ell(\gamma)\); they
+   are ungrounded and occur in no other generator, so \(H_{w_\gamma}\) has
+   coefficient 0; this is what "all usable points are on \(\ell(\gamma)\)"
+   means. (b) For \(\alpha\beta\) the three "iff" use that only one \(H_v\) can
+   occur: in a representation of \(a_\beta\) (resp. of a row \(c_v\)) the
+   \(yzw\)-coordinates read \(a_\beta+c_{v_1}+\sum_{v'\in S}c_{v'}=a_\beta\)
+   (resp. \(\sum_{v'\in S}c_{v'}=c_v\), without \(H_{w_\gamma}\)), and the points
+   \(c_{v'}\), \(v'\ne v_0\), are distinct and ungrounded, so \(S=\{v_1\}\)
+   (resp. \(S=\{v\}\)). With one generator the \(V^2U\) part is as stated.
+   (For \(v_1=g^{-e}v_0\) there is a relation among many generators,
+   \(\sum_{v\ne v_0}H_v\equiv\sum_{v\ne v_0}c_v\); it has weight \(p-1\) and plays
+   no role.)
+4. Independent exhaustive test, with the row criterion of section 1
+   applied literally (no graph criterion, no line picture): all
+   \(\lambda\in\{2,\dots,p-1\}\) for \(p=5,7,11,13,17\); \(\lambda=2,3,1/2,-1\) for
+   \(p=19,23\); \(\lambda=3\) for \(p=29,31\); every valid \(P\) with
+   \(|P|\le3\) (products with \(m_0\in P\) included). In all 53 cases: at most
+   3 rows, 3 only for \(\lambda\in\{2,1/2,-1\}\); share1+pair at most 2; every
+   three-row share3 product contains a three-row pair; every share3
+   product with at least 2 rows is hereditary; maxima by kinds as in the
+   last paragraph of section 43. Counts per \((p-1)\), for the three
+   representatives \(y_0z_0,y_0w_0,z_0w_0\) of \(m_0\) and \(m_0\notin P\):
+   two-row products 18 (\(|P|=2\)) and 24 (share3) for non-harmonic
+   \(\lambda\); 14 and 20, plus 2 and 2 three-row products, for harmonic
+   \(\lambda\). These are half the numbers of the text (\(36(p-1)\),
+   \(48(p-1)\), \(4(p-1)\)), whose scripts use six representatives. This
+   extends R053 (\(s=3\), \(\lambda=3\)) from \(p\le19\) to \(p\le31\).
+5. (Remark.) A product with \(m_0\in P\) is not treated separately in
+   sections 41 to 43; it reduces to \(P+m_0\) because \(A\cdot A=0\) for a
+   quadratic form \(A\) in characteristic 2 (so \(AB=A(B+A)\)) and the span
+   of the criterion is the same.
+
+Verdict for sections 40 to 43: second AI audit: no gap found (R054,
+R055(a), R056: every case of the three proofs rechecked by hand; two
+MINOR points completed above).

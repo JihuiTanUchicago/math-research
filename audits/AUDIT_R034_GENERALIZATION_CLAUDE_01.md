@@ -789,3 +789,113 @@ the two formulas.
 
 second AI audit: no gap found (R051, R052; given R040, R041, R044,
 audited in runs 20, 21).
+
+## Audit pass 2026-12-04 (run 24, second item): sections 40 to 43 (R053 to R056)
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob 5cdad04b0e
+(state after the first auditor revision of this run, commit fefab9c),
+lines 1482 to 1712. Read completely; sections 1, 25 to 27
+re-read for the definitions (criterion, line picture).
+
+### Findings by statement
+
+- Section 40, validity condition (sharing monomials, plus possibly one
+  pair of non-sharing monomials with equal quartic class). OK: Tr(m m0) is
+  zero or a single orbit class. For |P| = 3 the kinds are share3 and
+  share1+pair only. OK.
+- R053 (computational). Reproduced and extended, see Tests.
+- Section 41, Lemma 1 (graph criterion). OK (the generators are unit
+  vectors of grounded classes and edge vectors; standard fact over F2).
+- Line picture. Coordinates, the three line types, intersection with the
+  diagonal (needs lambda not 0, 1). OK.
+- Case S, type(m0) = A. MINOR: "all three lines are distinct" is false
+  when m2 is a translate of m1 (m1 = (u0, v1), m2 = (u2, v0)); conclusion
+  unchanged (the common line is parallel to l(m0)). Annotated inline.
+  Non-sharing alternative (m1, m2 = g^{+-c} m0): OK.
+- Case S, type(m0) not A. OK (both must share s0; the lines l(m1), l(m2)
+  are distinct, components are pairs; r1 covered only if r1 = r0).
+- Case D. Degree of the leaves, profiles, component {r, N1(r), N2(r)},
+  list of grounded yzw-vertices, grounding of the leaves: OK. Sub-cases
+  type(m0) = {a,b}; (i); (ii): OK, including the computation
+  a_t = g^c a0.
+- Table of the six assignments: all twelve equations rederived from the
+  coordinates (m0 = (s0, a0), m2 = (g^c s0, a0), m1 = (s0, b1)), and the
+  six differences: lambda = 2, 2, 1/2, 1/2, -1, -1. OK.
+- Theorem R054 and the example (lambda = 2, P' = y0z0, P = y1z0 + y0w1,
+  rows 0, 1, -1: alpha = 0, sigma = 1, beta = 1). OK.
+- Section 42, support lemma; lemma share1+pair; R055(a). OK.
+  R055(b), heredity: reproduced (Tests).
+- Section 43. Peeling lemma: OK. H_{u0}, H_{v0} = 0 modulo grounded: OK.
+  Profiles and privacy of the U^2W, W^2U classes of a single gamma: OK.
+  Cases (1,1), (1,2), (2,1): OK. Case (3,0): the conclusion (<= 2) is
+  correct; the argument is terse; in fact the case gives 1 row (remark 2
+  of the Auditor revision). Case (2,0): every peeling step rechecked
+  (private W^2U for w outside {w1, w2}; H_{w1}, H_{w2} share one W^2U
+  class; U^2W classes private except the pair at g^{+-c} u0, which is
+  then peeled in two steps; exactly one v* survives, for X = alpha it is
+  v1, for X = beta the v with [v X] grounded); two weight-two vectors of
+  ungrounded points: OK, 1 row. Case (0,0): OK (with two equal lines the
+  third line still carries one point per generator). Case (1,0): MINOR,
+  two missing lines (why H_{w_gamma} is unusable for beta beta; why a
+  single H_v suffices for alpha beta), supplied in the Auditor revision;
+  the conditions v1 = g^e v0 and v1 = g^{-2e} v0 rederived with the
+  V^2U classes written as pairs (two stars with centres k1 and -e); the
+  exceptional relation for k1 = -e (sum over all v) noted, harmless.
+  3e = 0 excluded by p >= 5. Identification with R054 case (ii) for
+  gamma + beta: OK.
+- Theorem R056 and the check by kinds: OK; kinds table reproduced.
+
+No GAP, no ERROR. Two MINOR (one false intermediate sentence with
+unchanged conclusion; two missing lines), fixed by annotation.
+
+### Tests
+
+Script audits/scripts/audit_r034_claude_sec40_43.py: literal row
+criterion (F2 elimination on orbit classes computed by brute-force
+canonical forms), all valid P with |P| <= 3, m0 in P allowed.
+
+    python3 audits/scripts/audit_r034_claude_sec40_43.py 5 full          (0.6 s)
+    python3 audits/scripts/audit_r034_claude_sec40_43.py 7 full          (m0: all 3p monomials)
+    python3 audits/scripts/audit_r034_claude_sec40_43.py 11 ; ... 13 ; ... 17     (all lambda)
+    python3 audits/scripts/audit_r034_claude_sec40_43.py 19 2 3 10 18
+    python3 audits/scripts/audit_r034_claude_sec40_43.py 23 2 3 12 22
+    python3 audits/scripts/audit_r034_claude_sec40_43.py 29 3 ; ... 31 3          (7 minutes in all)
+
+The script asserts the bounds (it aborts on a violation); none occurred.
+Sample output:
+
+    p 23 lambda 3
+        s=1              rows -> number of products: {1: 9, 2: 264}
+        s=2 share2       rows -> number of products: {1: 11625, 2: 660}
+        s=2 pair         rows -> number of products: {1: 33}
+        s=3 share3       rows -> number of products: {1: 363531, 2: 924}
+        s=3 share1+pair  rows -> number of products: (maximum 2 in all cases)
+        share3 products with >= 2 rows not hereditary: 0 | three-row share3 products without a three-row pair: 0
+    p 23 lambda 2 (harmonic)
+        s=2 share2       rows -> number of products: {1: 11669, 2: 572, 3: 44}
+        s=3 share3       rows -> number of products: {1: 363619, 2: 748, 3: 88}
+    p 7 lambda 2: example of three rows with |P| = 2: m0 = y0z0 P = y0z1 + z0w1 rows [0, 1, 6]
+
+Summary over the 50 cases with p >= 7 (three representatives of m0,
+products with m0 in P removed, counts divided by p - 1):
+
+    32 non-harmonic cases: two-row |P|=1: 12 | |P|=2: two-row 18, three-row 0 | share3: two-row 24, three-row 0
+    18 harmonic cases:     two-row |P|=1: 12 | |P|=2: two-row 14, three-row 2 | share3: two-row 20, three-row 2
+    maxima by kinds: identical in all 32 (resp. 18) cases; 3 only for {alpha, beta, gamma}, {alpha, beta, delta} (harmonic);
+    2 for {alpha, gamma, delta}, {beta, gamma, delta}, {alpha, beta, gamma or delta}; 1 for all other kinds without m0.
+
+("s=2 pair": 3(p-1)/2 products, all with one row.) The text's 36(p-1), 48(p-1), 4(p-1) are
+twice these numbers (six representatives in r398 to r402). p = 5: all
+three lambda are harmonic, maximum 3.
+
+### Not checked
+
+r398.py to r404.py were not run (replaced by the own enumeration); the
+graph criterion was not machine-tested separately (r400); the owner's
+LB38, LB41 (quoted for comparison) are not part of this file.
+
+### Verdict (sections 40 to 43)
+
+second AI audit: no gap found (R054, R055(a), R056 by hand, case by
+case; R053, R055(b) and the heredity data reproduced and extended to
+p = 31 for lambda = 3).

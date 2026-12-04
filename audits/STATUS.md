@@ -53,7 +53,8 @@ that is not an auditor commit.
 | 25b-5 | R034_GENERALIZATION_CLAUDE_01.md sections 28 to 32 (R045 to R049: kernel re-choice of linear parts, SAT records, LB34 minus one for 7 <= p <= 43) | done | 2026-12-04 | blob 9420007798 before the auditor revision (HEAD 732f13b) | no gap found; all 16 stored witnesses verified by an independent verifier; inaccurate description of the corrections of the 48-product witness in section 29 annotated (no consequence); three MINOR (blank dim K, scope of UNSAT, dangling p = 11 file name and row sets without stored witness at p = 7, 11, 17); four-monomial change of section 32 made explicit and confirmed for p = 7, 13, 19, 31 | every UNSAT line (no SAT solver); p = 5, r = 1 exhaustively in C |
 | 25b-6 | R034_GENERALIZATION_CLAUDE_01.md sections 33, 34 (R050: LB34 minus one for every prime p >= 5) | done | 2026-12-04 | sections as of commit a54418b | no gap found; both proofs redone term by term; constructions with the displayed corrections expanded for all primes 7 <= p <= 97 (and odd composite n prime to 3: primality is not used) | "six or fewer UNSAT" at p = 11 (no SAT solver) |
 | 25b-7 | R034_GENERALIZATION_CLAUDE_01.md sections 35 to 39 (R051, R052: explicit corrections for the five-row gadget and for tiles; table of section 38; F022) | done | 2026-12-04 | blob 403e36d309 before the auditor revision (HEAD d952eb7) | no gap found; both block lists rederived; decompositions with exactly the displayed corrections expanded (N = 5 for all primes <= 67, N = 8, 11, 17, 20, N = 68 at p = 229, 233, 307); table recomputed, five witnesses p = 47..67 verified; one MINOR wording note | SAT reports of sections 37 to 39 (no SAT solver) |
-| 25b-8 | R034_GENERALIZATION_CLAUDE_01.md sections 40 onward (next: 40 to 43 = R053 to R056, single product with P' a monomial; then 44 to 60 = R057 to R059; then 61 to 116, to be split by registry row) | no | | | | |
+| 25b-8 | R034_GENERALIZATION_CLAUDE_01.md sections 40 to 43 (R053 to R056: one orbit product, P' a monomial, at most three monomials in P) | done | 2026-12-04 | blob 5cdad04b0e before the auditor revision (commit fefab9c) | no gap found; R054, R055(a), R056 rechecked case by case, table of six assignments rederived; two MINOR (false sentence "three distinct lines" in Case S, conclusion unchanged; two missing lines in case (1,0) of section 43) completed; exhaustive independent test with the literal criterion: all lambda for p = 5 to 17, selected lambda to p = 31 | graph criterion (Lemma 1) not machine-tested separately; a symbolic proof of the counts 18(p-1), 24(p-1) does not exist |
+| 25b-9 | R034_GENERALIZATION_CLAUDE_01.md sections 44 onward (next: 44 to 60 = R057 to R059, single product with two monomials on each side; probably two runs: 44 to 52, then 53 to 60; then 61 to 116, to be split by registry row) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -358,3 +359,13 @@ that is not an auditor commit.
   explicit corrections for any lambda). Item 29 added (manuscripts in
   papers/ not yet listed). Setup: detached HEAD, 'git checkout -B main
   origin/main'; add_repo not needed.
+- 2026-12-04, run 24 (continued): item 25b-8 (sections 40 to 43). No GAP
+  or ERROR; two MINOR. Proof file: one inline annotation (section 41,
+  Case S) and "Auditor revision" for sections 40 to 43 at the end.
+  Script: audits/scripts/audit_r034_claude_sec40_43.py (function run(p,
+  lam, full): literal row criterion on orbit classes; the inner function
+  covered(m0, P) accepts any list of cross monomials, so it can be reused
+  for sections 44 to 60 after generalizing P' to several monomials: add
+  the generators Tr(t P') instead of grounding [t m0]). The whole battery
+  takes 7 minutes; p = 31 alone about 2. Next: item 25b-9, sections 44
+  to 52 (R057, R058).
