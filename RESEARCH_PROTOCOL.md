@@ -55,13 +55,15 @@ by the literature, and the proof step most likely to be wrong. The next round st
    (one leg) and R200, and is the deficiency-0 base case any proof of C642 needs. W_k stays in OPEN_PROBLEMS. Budget
    unchanged (rounds 823-832; 824 is round 2).
    Round 828: partial write-up done (COVER_RIGIDITY note, paper paragraph); proved R202, R203; gluing open.
-6. NEXT (from round 833, decided in round 828 by the topic check): audit-support packages for the load-bearing
+   Round 829: CLOSED early (F108): partial result R198, R199, R202, R203 plus conjectures (mixed Lemma F, read-off);
+   the special classes tried either contain open odd-cycle questions or have no local obstruction.
+6. ACTIVE from round 830 (moved up after F108; budget 10 rounds, 830-839; decided in round 828 by the topic check): audit-support packages for the load-bearing
    unaudited results, starting with R136 (NP-hardness of nu_ind on degree-2 tight supports; carries R201) and then
    Lemma F (R164-R173, carries R199's consequences and Route B). Topic check: under the protocol's 'audit before
    building' rule nothing built on R136/R172 counts until they are reviewed; experts care because R201 and every
    order-3 statement rest on them; success moves R136 and R172 from 'proved, scattered across round notes' to
    'self-contained proof notes ready for independent audit' (like proofs/ORDER4_SUBRANK_NP_HARD_CLAUDE.md), with every
-   step re-derived and re-checked, and any gap recorded. Budget 10 rounds (833-842). Rounds 829-832 continue item 5.
+   step re-derived and re-checked, and any gap recorded. Budget 10 rounds (830-839).
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

@@ -2186,3 +2186,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 826: mixed Lemma F and read-off gluing tested with exact tightness filter (r826_glue.py, no failure); read-off conjecture recorded; pequalnp recheck, no overlap.
 - Round 827: R203 (carriers with distinct indices in each leg block, any field), first half of the read-off conjecture.
 - Round 828: partial write-up of mixed Lemma F (COVER_RIGIDITY note, paper paragraph); protocol queue item 6 (audit-support packages for R136 and Lemma F, from round 833); pequalnp recheck, no overlap.
+- Round 829: F108 (R200 obstruction needs a closed 4-cycle; open path version is full); queue item 5 closed early with its partial result; item 6 (audit-support packages for R136 and Lemma F) starts in round 830.

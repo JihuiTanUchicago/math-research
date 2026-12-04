@@ -545,3 +545,15 @@ F107 update (round 825): full run over all 52488 structured decompositions of th
 (experiments/s22/r825_ck_full.txt, 713 s): the maximum of the minimum removal is exactly 8, one short of the 9 needed.
 So no structured decomposition gives (H_F) there from per-leg conditions alone; confirmed exhaustively for this family
 of decompositions.
+
+## F108 (round 829): the R200 obstruction is a 4-cycle phenomenon; item 5 closed early
+
+The 5-cell core X of R200 (z, the attachment c5 and the cells c4, c6, c7 of its 4-cycle) is not full because the
+4-cycle closes (c4 and c7 share a leg-2 value). For a longer cycle the corresponding piece is an open path; the open
+version X' = [(0,0,0),(1,1,1),(1,0,2),(2,2,2),(2,3,3)] has a perfect induced matching {z, c4, c7} and Q_F2(X') = 3
+(full), while Q_F2(X) = 2 (checked with experiments/s22/r572_subrank.py). So for R136 instances with variables
+occurring more than once (cycles of length >= 8) no local 5-cell obstruction exists; any proof must use the whole cycle,
+as the gap-counting argument of R136 does. For degree-<=2 cell graphs mixed Lemma F contains the open odd-cycle
+question (Q(C_{2k+1}) <= k for all colourings, F057/C584), and R199 alone does not settle even the triangle W.
+Decision (round 829): close queue item 5 after 7 of its 10 rounds with the partial result (R198, R199, R202, R203,
+mixed Lemma F and read-off conjectures with 226 F_2 cases), and start item 6 (audit-support packages) in round 830.

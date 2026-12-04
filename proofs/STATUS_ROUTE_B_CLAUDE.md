@@ -777,3 +777,11 @@ exact tightness filter (they did, r826_glue.py with r666_lin.tight_lp).
 Next round: choose a special class where the gluing can be proved (candidate: supports whose cell graph has maximum
 degree 2 except at the cover parts' shared values, or bipartite cell graphs, where R137 already gives Q = nu_ind; then
 the next class up: one degree-3 cell, as in R200), and prove mixed Lemma F there.
+
+Round 829 (queue item 5, round 7 of 10; closed). Topic check: a provable special class of mixed Lemma F. Finding: the
+R200 obstruction X is not full only because the 4-cycle closes; the open-path analogue X' is full (Q_F2 = 3), so for
+cycles of length >= 8 there is no local obstruction; degree-<=2 classes contain the open odd-cycle problem. Item 5 closed
+with its partial result (F108); item 6 (audit-support packages for R136, then Lemma F) starts in round 830.
+Self-critique: (1) weakness: items 3 and 5 both ended without a proof of the order-3 core; the value delivered is
+structural (R198-R203) and conditional (R201). (2) literature: none new. (3) error-prone: the closure relies on F_2
+checks of X and X'; both are tiny exact SAT computations with a positive and a negative outcome, so not vacuous.
