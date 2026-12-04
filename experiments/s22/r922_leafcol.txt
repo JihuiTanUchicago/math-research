@@ -1,0 +1,44 @@
+0 leaves 8 ok 0 groups [] true [0, 1, 2, 3, 4]
+1 leaves 8 ok 1 groups [2] true [0, 1, 2, 3, 4]
+2 leaves 8 ok 0 groups [] true [0, 1, 2, 3, 4]
+3 leaves 8 ok 0 groups [] true [0, 1, 2, 3, 4]
+4 leaves 8 ok 0 groups [] true [0, 1, 2, 3, 4]
+5 leaves 8 ok 1 groups [3] true [0, 1, 2, 3, 4]
+6 leaves 8 ok 0 groups [] true [0, 1, 2, 3, 4]
+7 leaves 8 ok 0 groups [] true [0, 1, 2, 3, 4]
+8 leaves 8 ok 0 groups [] true [0, 1, 2, 3, 4]
+9 leaves 8 ok 0 groups [] true [0, 1, 2, 3, 4]
+10 leaves 8 ok 0 groups [] true [0, 1, 2, 3, 4]
+11 leaves 6 ok 0 groups [] true [3, 4]
+12 leaves 6 ok 1 groups [3] true [3, 4]
+13 leaves 6 ok 0 groups [] true [3, 4]
+14 leaves 6 ok 0 groups [] true [3, 4]
+15 leaves 6 ok 0 groups [] true [3, 4]
+16 leaves 6 ok 0 groups [] true [3, 4]
+17 leaves 6 ok 0 groups [] true [3, 4]
+18 leaves 6 ok 0 groups [] true [3, 4]
+19 leaves 6 ok 0 groups [] true [3, 4]
+20 leaves 8 ok 0 groups [] true [2, 3, 4]
+21 leaves 6 ok 0 groups [] true [3, 4]
+22 leaves 6 ok 0 groups [] true [3, 4]
+23 leaves 8 ok 0 groups [] true [2, 3, 4]
+24 leaves 8 ok 0 groups [] true [2, 3, 4]
+25 leaves 6 ok 0 groups [] true [3, 4]
+26 leaves 6 ok 0 groups [] true [3, 4]
+27 leaves 6 ok 1 groups [3] true [3, 4]
+28 leaves 8 ok 0 groups [] true [2, 3, 4]
+29 leaves 8 ok 1 groups [4] true [2, 3, 4]
+30 leaves 6 ok 0 groups [] true [3, 4]
+31 leaves 8 ok 0 groups [] true [2, 3, 4]
+32 leaves 8 ok 0 groups [] true [2, 3, 4]
+33 leaves 6 ok 0 groups [] true [3, 4]
+34 leaves 6 ok 1 groups [4] true [3, 4]
+35 leaves 6 ok 0 groups [] true [3, 4]
+STATS
+30 ('case becomes non-hard by one leaf column', False)
+6 ('case becomes non-hard by one leaf column', True)
+6 ('groups made deletable subset of true deletable', True)
+15 ('leaves', 6, 'leaves giving a deletion', 0)
+3 ('leaves', 6, 'leaves giving a deletion', 1)
+15 ('leaves', 8, 'leaves giving a deletion', 0)
+3 ('leaves', 8, 'leaves giving a deletion', 1)

@@ -1503,3 +1503,7 @@ Self-critique: (1) Only 35 two-cell hard cases (3 of 16 orbits); a full census p
 ## Round 921
 Topic check: item 18 round 4: 36 two-cell acyclic hard cases stored; R151 form and the forest rank bound confirmed on them; no per-group feature separates deletable groups; the rank-bound argument gives constraints on the D_p but no deletion; next idea: leaf-cell column freedom plus re-solving A (one-column changes of B or C), testable by linear algebra.
 Self-critique: (1) Four of ten rounds used without a candidate lemma; if 922-923 give none, write the failure (F119) and switch to a conditional statement. (2) Over F2 the normal form has kappa_p = 1 on supp kappa, which hides scalar information present over larger fields; test over F3 before trusting F2 patterns. (3) Re-solving A after a one-column change explores only a tiny part of the restriction variety; a negative result there is weak evidence.
+
+## Round 922
+Topic check: item 18 round 5: leaf-column freedom tested: only 6 of 36 two-cell acyclic hard cases become non-hard by one leaf-column change; no candidate lemma yet; F3 check skipped (model is F2-only); pequalnp recheck d9210d8 (111366 paths, 2 name matches), no overlap.
+Self-critique: (1) Halfway through the budget with only negative tests; the protocol's switch to a conditional statement is approaching. (2) The path-move idea is still a guess; it should be derived from the R151 normal form (which columns does L live on?) before testing. (3) No over-F3 evidence at all for item 18.

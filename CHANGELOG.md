@@ -2303,3 +2303,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Audit run 30 (second AI audit, 2026-12-04): R034_GENERALIZATION_CLAUDE_01.md sections 83 to 98; R067 no gap found for \(l\notin\{x,y\}\); gap repaired for \(l\in\{x,y\}\) (auditor remark with proof; statement of section 98 unchanged); see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
 - Round 920: item 18: two-cell acyclic hard cases (35, all with a deletable group in supp kappa; r920_twocell.txt); pequalnp recheck.
 - Round 921: item 18: 36 two-cell acyclic hard cases stored (r921_cases.pkl); feature analysis (r921_feat.txt): R151 form and rank bound confirmed, no separating feature; next: leaf-cell column freedom.
+- Round 922: item 18: leaf-column freedom explains only 6 of 36 two-cell hard cases (r922_leafcol.txt); pequalnp recheck d9210d8, no overlap.

@@ -80,3 +80,15 @@ one-parameter family without affecting other cells; combine with the R151 normal
 into a single group (making the other M_p diagonal, Lemma K' then applies). Test on r921_cases.pkl: for each hard case, is
 there a leaf value whose column change (over F2: any new column) makes the restriction have a zero A-column after
 re-solving A? (Cheap: fix B, C except one column, solve for A by linear algebra.)
+
+## Round 922: leaf-cell column freedom (test)
+experiments/s22/r922_leafcol.py, output r922_leafcol.txt: for each of the 36 stored two-cell acyclic hard cases and each
+leaf value (6 or 8 per case), the B- or C-column of that value was replaced by every vector of F2^4 and A re-solved by linear
+algebra (zero column q possible iff every E_ii lies in span{M'_p : p != q}). Only 6 of 36 cases become non-hard by a single
+leaf-column change (in each, one leaf works, and the groups made deletable are truly deletable); 30 of 36 do not. So
+single leaf-column moves do not explain Lemma K in the acyclic case; deletions need simultaneous changes of several columns.
+The F2 SAT model (r698_pure.model) has no field parameter, so the F3 check (self-critique (2) of 921) was skipped.
+Status after 5 of 10 rounds: no candidate lemma. Rounds 923-924: last attempt (two-column moves along a forest path from a
+leaf: change the columns of the values on a path in the forest, which by acyclicity affect only the cells on that path);
+round 925: if no lemma, F119 and a conditional statement (e.g. Lemma K for acyclic supports assuming the hard case has a
+path whose column changes make the restriction non-hard).
