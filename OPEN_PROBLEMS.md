@@ -570,3 +570,10 @@ not treated in writing. Lemma F becomes 'proved, ready for audit' once G4 is don
 Round 843: G4 proved (R206). The self-audit of Lemma F is complete (Sections 0-6 re-derived; A1 and G4 closed); the
 proof awaits an independent audit. Lemma F is no longer an open problem of this repository, PENDING AUDIT.
 Round 849: the full proof is in Appendix B of papers/partition_rank_hardness.tex (and proofs/LEMMA_F_COMPLETE_CLAUDE.md).
+
+## K1 and (F4) (round 850, queue item 9)
+
+K1: for a tight support Z with d groups (degree 2, two cells per group), Q(T_Z) = d - 1 implies nu_ind(Z) >= d - 1
+(Lemma K in codimension one). By R207 a codimension-one restriction is a full restriction of a 'merged' tensor whose
+slices are T_g - (u_g/u_h) T_h. K1 holds when |supp u| = 1 (Lemma F). (F4): Lemma F (weak sense, proofs/LEMMA_K1_CLAUDE.md)
+for supports with exactly one four-cell merged group; (F4) implies K1 when |supp u| = 2.

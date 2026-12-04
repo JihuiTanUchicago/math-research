@@ -88,8 +88,14 @@ by the literature, and the proof step most likely to be wrong. The next round st
    and PDF (848-849), then return to W_k / (H_F).
    Round 849: done (6 of 10 rounds): proofs/LEMMA_F_COMPLETE_CLAUDE.md complete, Appendix B of
    papers/partition_rank_hardness.tex self-contained (B.1-B.6), PDF 28 pages.
-9. ACTIVE from round 850 (budget 10 rounds, 850-859): order-3 subrank hardness, lemma W_k or hypothesis (H_F)
-   (OPEN_PROBLEMS); topic check in round 850 chooses which, after re-reading the current statements.
+9. ACTIVE from round 850 (budget 10 rounds, 850-859): Lemma K in codimension one (K1: Q(T_Z) = d - 1 on a tight
+   support implies nu_ind >= d - 1), via the merged diagonal form R207 (proofs/LEMMA_K1_CLAUDE.md). Topic check
+   (round 850): with Lemma F proved, Route B to NP-hardness of order-3 subrank needs only Lemma K; K1 is its first case
+   and the merged form turns it into Lemma F for merged groups, where the proved pattern machinery applies; W_k and
+   (H_F) were set aside because F107 shows per-leg conditions cannot give (H_F) and mixed Lemma F contains the open
+   odd-cycle question (F108). Literature (web search 2026-12-04): no NP-hardness result for order-3 subrank found.
+   Steps: test (F4) (one four-cell merged group), single-group lemma for four-cell diagonal groups, proof of (F4),
+   general |U|.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

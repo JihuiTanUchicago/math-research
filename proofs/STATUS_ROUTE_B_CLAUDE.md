@@ -1025,3 +1025,19 @@ Self-critique: (1) weakness: the appendix compresses several case analyses (no-c
 to a few lines each; an auditor will need the markdown file for details. (2) literature: none. (3) error-prone: the
 appendix cites R149 and R158 as results rather than reproving them; R158 (rank-one case) is a theorem of the main text
 (Theorem rankone) and R149 is sketched in B.1, which is acceptable but should be said. Next round: item 9 topic check.
+
+Round 850 (queue item 9 opened, round 1 of 10). Topic check: with Lemma F proved, Route B to NP-hardness of order-3
+subrank needs only Lemma K; its first case K1 (codimension one) is what an expert would ask next; web search found no
+order-3 subrank hardness result; success changes K1 from open to proved and leaves Lemma K for codimension >= 2.
+Done: target chosen (K1, not W_k / (H_F): F107 and F108 show those routes need mixed Lemma F, which contains the open
+odd-cycle question); R207 merged diagonal form proved (column operations on the R186 determinant); K1 for |supp u| = 1
+(known diagonal case, via Lemma F); reduction of |supp u| = 2 to (F4), Lemma F with one four-cell merged group.
+pequalnp recheck (HEAD adc08a5, 106584 files): no file on subrank, induced matchings or Lemma F; no overlap.
+Self-critique: (1) weakness: R207 is close to a reformulation of R186; it earns its place only if (F4) is provable with
+the Lemma F machinery, which is untested. (2) literature: Lemma K is a deletion statement for subrank; nothing found, but
+'subrank of slice-deleted tensors' could be in Derksen-Makam-Zuiddam or Kopparty-Moshkovitz-Zuiddam; check next round.
+(3) error-prone: the weak PIM notion for the merged group (which unpicked merged cells must be unsurrounded) must be
+checked against the exact induced-matching definition in Z; the cells of the other original group are safe because
+their first coordinate is unused, but cells of the picked cell's own original group need the usual condition.
+Next round: test (F4) on small tight supports (find a merged full restriction, check the weak PIM), and the literature
+check in (2).
