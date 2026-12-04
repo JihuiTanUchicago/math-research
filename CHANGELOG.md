@@ -2272,3 +2272,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 893: item 15 citations (Strassen via KMZ/BCLNWZ, absence claim for Q(<2,2,2>)); pequalnp recheck, no overlap.
 - Round 893 (later): full referee report processed (major revision: Appendix B restructure planned; quick fixes: drafting language removed, Lemma F status unified, abstract d<=4 claim removed, BCLNWZ and HSS attributions, border subrank field); ECCC TR25-131 overlap check pending.
 - Round 894: novelty checks: ECCC TR25-131 is about the geometric hyperdeterminant (no overlap); Amanov-Yeliussizov cited as related to Theorem 1; no prior statements found for the other new claims.
+- Round 895: Appendix B restructure started: B.0 definitions and the rule (R1)-(R3) in both papers; duplicate rule statements removed; toggling lemma plan (proofs/APPENDIX_B_RESTRUCTURE_CLAUDE.md); pequalnp recheck, no overlap.
