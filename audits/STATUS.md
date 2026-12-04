@@ -60,7 +60,8 @@ that is not an auditor commit.
 | 25b-12 | R034_GENERALIZATION_CLAUDE_01.md sections 66 (data), 67, 68 (R063: monomial P', at most two rows unless lambda is harmonic) | done | 2026-12-04 | blob da5e77b28d before the auditor revision of run 27 (HEAD 127afd4) | no gap found; two minor points written out; R063 independent of the false paragraph of section 63; exhaustive test for |Gamma_W| = 1, 2 at p = 5, 7, 11 | for p >= 13 only the hand proof and weak random runs; |Gamma_W| = 2 seems to give one row only (unproved) |
 | 25b-13 | R034_GENERALIZATION_CLAUDE_01.md sections 69 to 73 (data of 69 to 71, reduction of 72, R064: normal form of P for P' = s(x+y) of two types) | done | 2026-12-04 | blob d9300f0a70 before the auditor revision of run 28 (HEAD 2f826be) | no gap found; R064 rederived from scratch and confirmed completely (kernel of P -> Tr(P P') has dimension (7p-1)/2 and equals the R064 span, every position and group assignment, p = 5 to 23); tables of sections 70, 71 reproduced up to a uniform factor 2; three minor remarks | section 69 (hill-climbing data, r410/r428) not reproduced; the same-type binomial has no normal form in the file; manuscript counterpart belongs to item 29 |
 | 25b-14 | R034_GENERALIZATION_CLAUDE_01.md sections 74 to 80 (lemmas of 74, 75, 77; R065; R066) | done | 2026-12-04 | blob e787999d02 before the auditor revision of run 29 (HEAD f31d7ab) | R065 and the lemmas: no gap found (the normalization by g^-c of section 75 is correct); R065 extended by the auditor to \|sigma\| = p - 1 (remark with proof); R066: gap repaired (the proof excluded sx, sy from P, the statement does not; case of exactly one of them supplied; bound 2 confirmed on all L at p = 5); the 'mixed' row of section 80 not re-run | paper: does papers/upper_bounds_Qp.tex quote R066 with x, y allowed in L (item 29) |
-| 25b-15 | R034_GENERALIZATION_CLAUDE_01.md sections 81 onward (next: 81, 82 = equations of the mixed form and the finite-support lemma, check the list of matches of B_c(t) when y is in L; then 83 to 97 are data and searches: read, reproduce only cheap claims; then R067 (98), R068 (101), R069 (103), R070 (105), R071 (106), R072 (110), R073 (113), R074 (114), R076 (116) by registry row) | no | | | | |
+| 25b-15 | R034_GENERALIZATION_CLAUDE_01.md sections 81, 82 (equation of the mixed form; finite-support lemma) | done | 2026-12-04 | same blob as 25b-14 | no gap found; equation verified on the formal kernel (15 000 samples); ERROR in a data sentence of sections 80, 81 ('mixed: at most 1 row' fails at harmonic lambda: p = 7, lambda = 2, sigma = y_1, L = {z_5}), annotated; consistent with R067, R071 | nothing specific |
+| 25b-16 | R034_GENERALIZATION_CLAUDE_01.md sections 83 onward (83 to 97: searches and data, read, reproduce only cheap claims; then R067 (98): unit statement with yzw_span, and the hypothesis l not in {x, y} against the registry row; then R068 (101), R069 (103), R070 (105), R071 (106), R072 (110), R073 (113), R074 (114), R075 (115), R076 (116)) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -467,3 +468,14 @@ that is not an auditor commit.
   started on a detached HEAD, 'git checkout main' and fast-forward;
   add_repo not available and not needed. Next: item 25b-15, sections
   81, 82, then R067 (section 98).
+- 2026-12-04, run 29 (continued): item 25b-15 (sections 81, 82). No
+  GAP; one ERROR in a data sentence (sections 80, 81: 'mixed: at most 1
+  row' is false at harmonic lambda; counterexample in the audit file;
+  the later R067, R071 state the right bound). Inline note in section
+  80, second "Auditor revision" of run 29, entry in AUDIT.md. Script:
+  audits/scripts/audit_r034_claude_sec81_82.py (function kernel: formal
+  dependencies of a list of labelled vectors; use it whenever a lemma
+  speaks of 'every combination with vanishing non-yzw part', because
+  yzw_span drops the combinations whose yzw-part is zero). A complete
+  enumeration of |sigma| <= 2, |L| <= 2 at p = 7 takes 7 minutes in
+  Python. Next: item 25b-16, R067 (section 98).

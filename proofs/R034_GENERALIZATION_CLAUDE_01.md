@@ -2647,6 +2647,14 @@ the end of this file. The statement is unchanged and correct.]*
 | R066: \(sL+\varepsilon xy\) | at most 2 | 2 |
 | mixed: \(\sigma\ne\emptyset\), \(L\ne\emptyset\) | at most 1 | open |
 
+*[Auditor note, 2026-12-04, second AI audit, run 29: the entry "mixed: at most 1" of this table
+and the sentence "at most 1 row in every instance" of section 81 are sampling statements that
+are false for harmonic \(\lambda\). Example: \(p=7\), \(\lambda=2\), \(s=y_0\), \(x=z_0\), \(y=w_0\), \(\sigma=y_1\), \(L=\{z_5\}\)
+(\(l=g^{-2d}x\)) covers 2 rows; 168 of the 21 168 forms with \(|\sigma|=|L|=1\), \(x,y\notin L\) do, and none at
+\(\lambda=3\). This is exactly the second family of R067 (section 98), which states the correct bound
+(2 for harmonic \(\lambda\)). No theorem depends on the data. See "Auditor revision (run 29,
+continued): sections 81, 82".]*
+
 No violation. In the mixed case the \(Y^2S\) equations couple the coefficients at \(t\) and
 \(t-c\) through the \(L\)-edges \(\{t,l\}\) (an edge \(\{t-c,y_0-c\}\) can be matched by \(\{t-c,l\}\) when
 \(l=y_0-c\in L_Y\)), so the shift-of-support argument must be refined; not done.
@@ -4156,3 +4164,34 @@ audits/scripts/audit_r034_claude_sec78_80.py.
    \(2\le|C|\le p-2\); 2 for \(\varepsilon=1\); \(p+1\) for \(\sigma=\emptyset\), \(\varepsilon=0\), one of
    \(L_X,L_Y\) empty) were reproduced. The "mixed" row of the table of
    section 80 was not re-run.
+
+## Auditor revision (2026-12-04, run 29, continued): sections 81, 82
+
+Second AI audit (same model family as the author; not an independent
+human review). One inline annotation (section 80, before "No
+violation"); no statement was changed. Details:
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass of run 29
+(continued); script audits/scripts/audit_r034_claude_sec81_82.py.
+
+1. The equation of section 81 and the Lemma of section 82: no gap
+   found. The list of matches of \(B_c(t)\) is complete, also when
+   \(y\in L\) (then \(D_y(y_0-c)\) coincides with \(A(y_0-c)\) and is the fourth
+   term with \(d=c\)) and when \(d=-c\), \(t-c\in L_Y\) (then \(B_c(t)\) and
+   \(D_{t-c}(t)\) are the same class inside \(E_t\) and cancel; the fourth
+   term is \(\beta_t\) itself). The equation was verified on a basis of the
+   formal kernel of the non-\(yzw\) part for 15 000 random \((C,L)\)
+   (\(p=7,11,13\)), and the support set of section 82 for every uncoupled
+   \(c\). The set of section 82 has at most \(|C|+|L_Y|+1\) elements (the
+   condition \(c-d\in C\), \(d\ne0\) leaves \(|C|-1\) values); "finite" means
+   bounded independently of \(p\). The formula of section 81 for the
+   finite set is to be read as
+   \(y_0+\bigcap_c\big((c-C_0)\cup(L_Y-y_0+c)\big)\).
+
+2. ERROR in a data statement (sections 80, 81): "mixed: at most 1 row"
+   fails for harmonic \(\lambda\); see the inline note of section 80.
+   Complete enumeration of the mixed forms with \(|\sigma|\le2\), \(|L|\le2\),
+   \(\varepsilon=0\) at \(p=7\): for \(\lambda=3\) at most 1 row; for \(\lambda=2\) two rows occur
+   exactly for \(|\sigma|=1\), \(x,y\notin L\) (168 forms with \(|L|=1\), 168 with
+   \(|L|=2\)), in agreement with the later statements R067 and R071;
+   never for \(|\sigma|=2\) (in agreement with R074). The same at \(p=5\),
+   \(\lambda=2\) (80 and 80).

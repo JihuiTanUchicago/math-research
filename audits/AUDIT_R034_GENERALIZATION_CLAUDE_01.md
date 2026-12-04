@@ -1509,3 +1509,61 @@ whether "coupled" should include y_0 - c = y_0, which cannot happen
 (c != 0). Then R067 (section 98) onward by registry row. The functions
 yzw_span (returns the combinations) and check of the two new scripts
 are generic for any P, P'.
+
+## Audit pass 2026-12-04 (run 29, continued): sections 81, 82
+
+Audited text: sections 81, 82 of the same blob (e787999d02 before the
+auditor revisions of run 29). Checklist item 25b-15, first part. Scope:
+the displayed equation of section 81, the finite set after it, the
+Lemma of section 82, and the data sentence of section 81 ("at most 1
+row"). Not in scope: the paragraph "Direction" of section 82.
+
+### Findings
+
+- Equation of section 81: OK. Rederived: B_c(t) = {t-c, y_0-c}, t = y_0+d,
+  equals B_c'(t') iff (t', c') = (y_0-d, c-d); A(t') iff d = c,
+  t' = y_0-c; D_l(t') iff (l, t') = (y_0-c, t-c) or (t-c, y_0-c). Two
+  degenerate coincidences checked (y in L; d = -c with t-c in L_Y):
+  both are covered by the formula as written.
+- Lemma of section 82: OK. MINOR: the size bound can be |C| + |L_Y| + 1.
+- ERROR (data, no theorem affected): "mixed, sigma and L nonempty: at
+  most 1 row" (table of section 80; r435 sentence of section 81, which
+  lists lambda = 2 at p = 7, 11, 13) is false for harmonic lambda.
+  Counterexample: p = 7, lambda = 2, s = y_0, x = z_0, y = w_0,
+  sigma = y_1, L = {z_5}: 2 rows. It belongs to the family l = g^-2d x of
+  R067, whose statement (2 rows for harmonic lambda) is the correct one.
+  Annotated inline in section 80.
+
+### Tests
+
+    python3 audit_r034_claude_sec81_82.py p lam 3000   for (7,3), (7,2), (11,3), (11,2), (13,6)
+    p 7 lambda 2: 3000 samples; equation of section 81 and lemma of section 82 hold on the formal kernel
+      all shifts coupled: rows 0 / 1 / 2 = 618 / 104 / 1;  some shift uncoupled: 1712 / 305 / 1
+    p 7 lambda 3: coupled 609 / 92; uncoupled 1730 / 310       (no 2)
+    p 11 lambda 2: coupled 624 / 53; uncoupled 1896 / 185      (no 2 in the sample)
+    p 11 lambda 3: coupled 609 / 55; uncoupled 1894 / 200
+    p 13 lambda 6: coupled 553 / 49; uncoupled 1976 / 167
+
+Complete enumeration (one-off script, not archived; it is the loop of
+check() over |C| = 1, 2, |L| = 1, 2, eps = 0, all group assignments and
+positions of x, y): numbers of forms by rows, with x, y not in L:
+
+    p 7 lambda 2: |C|=1,|L|=1: 17304 / 3696 / 168;  |C|=1,|L|=2: 99456 / 16800 / 168;
+                  |C|=2,|L|=1: 45360 / 7560 / 0;    |C|=2,|L|=2: 249480 / 41580 / 0
+    p 7 lambda 3: |C|=1,|L|=1: 17136 / 4032 / 0;    |C|=1,|L|=2: 99288 / 17136 / 0;   |C|=2: no 2
+    p 5 lambda 2: |C|=1,|L|=1: 3440 / 1280 / 80;    |C|=1,|L|=2: 13280 / 3440 / 80;   |C|=2: no 2
+    with x or y in L: never 2 rows in these ranges.
+
+### Verdict (sections 81, 82)
+
+second AI audit: no gap found in the equation and the lemma; one false
+data sentence annotated (superseded by R067, R071 in the file itself).
+
+### For the next pass
+
+Sections 83 to 97 are searches and data; then R067 (section 98). The
+enumeration above is an independent check of the ROW statement of R067
+at p = 5, 7 (two rows only at harmonic lambda, 168 = 6 assignments x 7
+x 4 at p = 7); the unit statement of R067 (second unit exactly for
+l in {g^d x, g^-2d x}) should be checked with yzw_span directly, and
+R067 assumes l not in {x, y}: compare with the registry row.
