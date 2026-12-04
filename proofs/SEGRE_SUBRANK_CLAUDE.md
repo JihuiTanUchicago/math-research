@@ -22,8 +22,17 @@ so we may assume k = I (k of rank 2) or k = E_11 (k of rank 1).
 ## 2. The determinant of R
 R(Phi) = X^T M(Phi) Z with X = [x_1 x_2 x_3], Z = [z_1 z_2 z_3] (4 x 3) and M(Phi) = [[0, Phi], [Phi^T, 0]].
 By Cauchy-Binet, det R(Phi) = sum_{I, J} det X_I det M(Phi)_{I,J} det Z_J over 3-subsets I, J. Every 3 x 3 minor
-of M(Phi) is divisible by det(Phi) as a polynomial in the entries of Phi (all 16 minors checked by sympy; it also
-follows from rank M(Phi) = 2 rank Phi). Hence det R(Phi) = det(Phi) L(Phi) for a linear form L. Restricted to k^perp:
+of M(Phi) is divisible by det(Phi) as a polynomial in the entries of Phi, by the following block lemma.
+
+Block lemma (hand proof, round 812). Let M = [[0, P0], [Q0, 0]] or M = [[P0, 0], [0, Q0]] with P0, Q0 of size 2 x 2.
+Choose 3 rows I and 3 columns J; split I = I_1 + I_2 (first / second block row) and J = J_1 + J_2. In the anti-diagonal
+case the submatrix is, after permuting rows and columns, [[0, P], [Q, 0]] with P = P0[I_1, J_2] and Q = Q0[I_2, J_1];
+in the diagonal case it is [[P, 0], [0, Q]] with P = P0[I_1, J_1] and Q = Q0[I_2, J_2]. If P is not square, say it has
+more rows than columns, then the rows of the submatrix through I_1 are supported on |J_2| < |I_1| columns and are
+dependent, so the minor is 0; the same if Q is not square. If both are square, the minor is +-det P det Q, and their
+sizes add up to 3 with each at most 2, so one of them is a 2 x 2 matrix, i.e. P0 or Q0 itself (a 2 x 2 matrix has only
+one 2 x 2 minor), and the other is a single entry. With P0 = Phi, Q0 = Phi^T (or P0 = Q0 = Phi for <2,2,2>) every
+3 x 3 minor is 0 or +-det(Phi) Phi_rs. Hence det R(Phi) = det(Phi) L(Phi) for a linear form L. Restricted to k^perp:
   t_1 t_2 t_3 = det(Phi)|_{k^perp} * L|_{k^perp}       (identity of polynomials on k^perp).
 The left side is a product of three independent linear forms, so it is nonzero.
 
@@ -58,8 +67,9 @@ Hence Q(S) <= 2. QED
 
 ## Checks
 Consistent with the exact finite-field computations (R188): Q < 3 over F_2, F_3 and F_5 for this support. The
-divisibility of the 16 minors and the factorizations det|_{I^perp} = -(a^2 + b c), det|_{E_11^perp} = -b c were checked
-with sympy (round 804).
+divisibility of the 16 minors was first checked with sympy (round 804); since round 812 it is proved by the block lemma
+of Section 2, and the factorizations det [[a, b], [c, -a]] = -(a^2 + b c), det [[0, b], [c, e]] = -b c are direct, so the
+proof no longer relies on a computer check.
 
 ## Method
 The argument uses only: (i) on k^perp the restricted pencil R is diagonal, so det R splits into independent linear
@@ -78,7 +88,7 @@ isomorphism type of d = 4 supports below.
 
 Proof. Same scheme as R190. A restriction to <3> gives x_i = (a_i, b_i), z_j = (c_j, d_j) and k; for Phi in k^perp,
 R(Phi) = A Phi C^T + B Phi D^T = diag(t_1, t_2, t_3). Here R(Phi) = X^T M(Phi) Z with M(Phi) = diag(Phi, Phi), whose
-3 x 3 minors are all divisible by det Phi (checked by sympy), so t_1 t_2 t_3 = det(Phi) L(Phi) on k^perp. GL_2 x GL_2
+3 x 3 minors are all 0 or +-det(Phi) Phi_rs by the block lemma of R190 (diagonal case), so t_1 t_2 t_3 = det(Phi) L(Phi) on k^perp. GL_2 x GL_2
 acts by (x_G -> g x_G, y_G -> h y_G), output -> g N h^T, so k in {I, E_11}; k = I is impossible because det restricted to
 the traceless matrices is irreducible. For k = E_11, as in R190, after renumbering
   (1) R(E_12) = alpha_1 gamma_2^T + beta_1 delta_2^T = diag(lambda, 0, p),
@@ -90,8 +100,17 @@ side of (2) vanish, contradicting mu != 0. In the second case gamma_2, delta_2 a
 the left side of (1) vanish, contradicting lambda != 0. QED
 
 Remark. The border subrank of <2,2,2> is 3 (Strassen 1987; matching upper bound by Kopparty-Moshkovitz-Zuiddam), so
-<2,2,2> is an explicit tensor with Q = 2 < border Q = 3; we did not find the value Q(<2,2,2>) = 2 stated in the
-literature we checked.
+<2,2,2> is an explicit tensor with Q = 2 < border Q = 3.
+
+Literature check (round 812). Kopparty-Moshkovitz-Zuiddam (CCC 2020 / arXiv 2002.09472) determine the border subrank
+of <m,m,m> and state that the subrank of the matrix multiplication tensors remains open. Christandl-Gesmundo-Zuiddam,
+"A gap in the subrank of tensors" (SIAGA 2023, arXiv 2212.01668), Gesmundo-Zuiddam, "The next gap in the subrank of
+3-tensors" (LAA 2025, arXiv 2307.06115), Derksen-Makam-Zuiddam, "Subrank and optimal reduction of scalar
+multiplications to generic tensors" (JLMS 2024, arXiv 2205.15168) and "The moment polytope of matrix multiplication is
+not maximal" (arXiv 2503.22633) treat asymptotic, generic or border subrank: none computes Q(<2,2,2>) or gives an
+explicit tensor with subrank strictly below its border subrank. We found no statement of Q(<2,2,2>) = 2. Caveat: the
+claim of novelty rests on these sources and web searches, not on an exhaustive survey (e.g. Strassen 1987/1991 and
+Buergisser-Clausen-Shokrollahi were not re-read).
 
 # C642 at d = 4 (R192, PENDING AUDIT)
 

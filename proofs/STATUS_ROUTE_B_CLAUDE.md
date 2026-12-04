@@ -555,3 +555,13 @@ Q < 4 over F_2 (R196); types 5-10 running. F101: point counts suggest GR = 4 for
 Round 812: R197, exhaustive d = 5 classification (r812_enum5.py): exactly 10 types, in bijection with the sampled ones, so
 the F_2 runs cover the whole d = 5 class. F_2 status: types 1-4 certified; type 5 workers stopped at 23450 / 26180 in both
 parts without DONE (to be resumed by r810_coord.py); type 6 running; 7-10 pending.
+
+Round 812 (new protocol, RESEARCH_PROTOCOL.md). Topic check: queue item 1, R191 Q(<2,2,2>) = 2. Experts care because the
+non-border subrank of matrix multiplication is stated open by KMZ and this is the first case; literature checked this
+round; success changes R191 from "proved with a computer step" to "computer-free proof, literature-checked, ready for audit".
+Done: hand-proved block lemma replaces sympy in R190 and R191; literature check recorded in LITERATURE.md; paper updated.
+Self-critique: (1) weakness: a single 4 x 4 x 4 tensor; its value for the queue is as a sharp example (Q < border Q), not a
+general theorem. (2) possible prior coverage: Strassen 1987/1991 and Buergisser-Clausen-Shokrollahi (degeneration and
+subrank chapters) were not re-read and might state Q(<2,2,2>) = 2 as an example or exercise. (3) most error-prone step: the
+normalisation k in {I, E_11} uses the GL_2 x GL_2 symmetry of <2,2,2> in the coordinates M = diag(Phi, Phi); the induced
+action on k and on (A, B, C, D) should be written out explicitly. Next round: (2) then (3), then queue item 2 (R119).

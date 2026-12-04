@@ -1,0 +1,42 @@
+# Research protocol (adopted 2026-12-03 at the owner's request, from round 812)
+
+Goal: results an expert would care about, not a steady stream of small entries. Rounds run every 3 to 4 hours and may
+work longer inside a round.
+
+## 1. Topic check (start of every round, at most 3 sentences, written to proofs/STATUS_ROUTE_B_CLAUDE.md)
+1. Which problem does this round attack? Would an expert in the field care if it succeeds, and why?
+2. Is there a literature result already? If not checked, check first.
+3. If the round succeeds, which status changes (open -> proved -> audited -> in the paper)? If none, change topic.
+
+## 2. Working rules
+- No case-by-case progress. After a case such as d = 4 is done, the next step is an argument for general d, not d = 5.
+  Computation only tests conjectures or looks for counterexamples; it does not replace proofs.
+- No mere equivalent reformulations. A reformulation is committed only together with why it is easier and at least one
+  new case proved with it.
+- Budget per subgoal: a lemma or conjecture gets at most 10 rounds. When the budget runs out without success, record it
+  in FAILED_APPROACHES.md (the failed-routes file) and decide between a different route and a conditional theorem.
+- Audit before building on it: a result marked proved is not used as a premise for later work until another session has
+  reviewed it.
+
+## 3. Self-critique (end of every round)
+Three criticisms as a demanding referee: the biggest weakness of this round's result, where it may already be covered
+by the literature, and the proof step most likely to be wrong. The next round starts with the most serious one.
+
+## 4. Priority queue (strict order)
+1. R191 (Q(<2,2,2>) = 2): literature check, in particular Christandl-Gesmundo-Zuiddam and Derksen-Makam-Zuiddam on
+   subrank gaps; then replace the sympy check by a hand proof.
+   Status (round 812): literature check done (KMZ, CGZ, Gesmundo-Zuiddam, DMZ, moment-polytope paper: none states
+   Q(<2,2,2>)); sympy step replaced by a hand-proved block lemma (proofs/SEGRE_SUBRANK_CLAUDE.md). Remaining from the
+   self-critique: re-read Strassen 1987/1991 and Buergisser-Clausen-Shokrollahi for a possible earlier statement;
+   then the item waits for audit.
+2. R119 (NP-hardness of order-4 subrank): write a complete, self-contained proof for independent audit.
+3. Order-3 subrank: stop per-d computation; extract a structural lemma for general d from the d = 4 and d = 5
+   classifications (R192, R197). Budget 10 rounds, counted from round 813.
+4. Write items 1 to 3 into papers/partition_rank_hardness.tex.
+
+## 5. Reporting
+Report to the owner only when the status of a queue item changes; otherwise only write to the repository.
+
+## Note on running computations
+The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this protocol and are left to finish
+(coordinator experiments/s22/r810_coord.py); no new per-d computation is started.
