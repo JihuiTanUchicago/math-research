@@ -35,3 +35,32 @@ Plan: (B) orbit count first (Burnside estimate), then decide between (A) and (C)
   so there are at least 2,250,862 orbits (orbit-stabilizer); exhaustive orbit search as for n = 3 (17 orbits) is not
   feasible naively. Route B must use extra structure (e.g. the singular-space dichotomy of Dieudonne at dim 12, which
   forces V or its complement into a small number of shapes in the singular case).
+
+## Round 883: the singular case at r = n^2 - n is impossible (R215)
+
+Claim (any field, n >= 3). In a restriction of <n,n,n> to <n^2 - n>, the space V (row space of beta, dim n^2 - n) is
+not a space of singular matrices. Equivalently (Dieudonne's equality case) V has no common kernel vector and no common
+left kernel vector.
+
+Proof. A restriction over F stays a restriction over the algebraic closure, so let F be algebraically closed.
+Suppose Phi u = 0 for all Phi in V; dim{Phi : Phi u = 0} = n^2 - n = dim V, so V equals this space; after a change
+of basis (normalisation as in R211) u = e_n and V = {[Phi' 0] : Phi' in M_{n x (n-1)}}. Then for Phi in V,
+<Phi, M(x, z)> = sum_G x_G^T Phi' z'_G with z' the first n - 1 coordinates, so
+R(Phi) = X^T diag(Phi', ..., Phi') Z' with Z' square of size r = n(n-1), and R(Phi) = diag(t_1, ..., t_r) with t_k a
+basis of V*. By Cauchy-Binet, det R = det Z' * sum_S det(X^T[:, S]) det(D[S, :]), D = diag(Phi', ..., Phi')
+(n^2 x n(n-1)); D[S, :] is nonzero only if S takes n - 1 rows from each block, and then det D[S, :] is a product of
+maximal minors m_i(Phi') (delete row i). Hence t_1 ... t_r = P(m_1, ..., m_n) for a polynomial P, a nonzero
+polynomial invariant under Phi' -> Phi' g, g in SL_{n-1}. By unique factorisation SL_{n-1} permutes the lines
+<t_k>; a connected group acting on a finite set acts trivially, so t_k(Phi' g) = chi_k(g) t_k(Phi') with a character
+chi_k of SL_{n-1}, which is trivial. An SL_{n-1}-invariant linear form on M_{n x (n-1)} vanishes (for n - 1 >= 2,
+SL_{n-1} is transitive on nonzero vectors f, so Phi' = e_a f^T gives a linear form in f constant on nonzero vectors).
+So t_k = 0: contradiction. The left kernel case is the transpose. QED.
+
+Corollary. Q(<n, n, n-1>) <= n(n-1) - 1 for n >= 3 over every field (the same computation with V the whole space
+M_{n x (n-1)}; the matrix multiplication tensor <n, n, n-1> is the quotient). Literature not yet checked.
+
+Remaining for Q(<4,4,4>) <= 11: the non-singular case, det|_V nonzero of degree 4 on a 12-dimensional V; there t_1...t_12
+is a polynomial in all minors of Phi (sizes summing to 12 over 4 blocks), with no group invariance available.
+Note: the corollary Q(<n,n,n-1>) <= n(n-1) - 1 is probably implied by geometric-rank bounds for rectangular matrix
+multiplication (KMZ treat square matrix multiplication; a rectangular formula was not found in a short search,
+round 883); the value of R215 is the singular case of r = n^2 - n for square matrix multiplication.
