@@ -441,3 +441,15 @@ space skipped, maximal dimension 12). Positive control {(0,0,0),(0,3,1),(1,1,1),
 (r799_supports.txt): all Q < 3 over F_2 (consistent with the earlier F_2 checks of C642). The F_3 run over the 30
 supports is in progress (about 4 minutes per support). F_5 needs about 10^8 linear solves per support and requires a
 further reduction (for example also linear elimination of one b-vector).
+
+Round 800. (1) F_3 batch (r799_run.sh): support 1 of r799_supports.txt finished with Q < 3 over F_3 (found = 0,
+nothing skipped); the batch was paused to free both cores for F_5. (2) r800_ffp.py makes F_p (p >= 5) exact checks
+feasible: b_v is enumerated as 0 or a projective point; the column scalings induced by cell scalings
+(lambda_v mu_w = kappa_g; subgroup Lambda of (F*)^4, computed per support) and row scalings/permutations are factored
+out (canonical 4-tuples, then all cosets of (F*)^4 / Lambda); for fixed (B, u) the R186 determinant on the solution space
+is a polynomial of total degree <= 3 < p, which has a nonzero F_p point iff it is a nonzero polynomial, decided exactly by
+expansion (no enumeration of the solution space). Positive control (induced 3-matching support): |Lambda| = 128, 2
+cosets, Q >= 3 found over F_5 immediately. Seed-191 support over F_5: |Lambda| = 64, 4 cosets, 2 x 5938 projective
+representatives x 156 projective u, about 7.4 million linear solves at about 1250 per second per core; running on both
+cores. (3) Paper: the Lemma K paragraph of papers/partition_rank_hardness.tex now states R186, R187 and R188; PDF
+recompiled (21 pages).

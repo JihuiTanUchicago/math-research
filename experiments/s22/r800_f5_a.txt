@@ -1,0 +1,4 @@
+|Lambda| 64 cosets 4
+p 5 projective reps (this part) 5938 u 156 total solves 3705312
+progress 0 / 5938 solves 0 found 0 0
+progress 100 / 5938 solves 62400 found 0 42

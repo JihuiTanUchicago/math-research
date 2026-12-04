@@ -2138,3 +2138,4 @@ Any full repair of the recorded rank-13 ten-term witness must change monomials i
 - Round 797: uniform CEGAR with short pre-checks (r797_uniform.py); dense full-circuit patterns remain hard; R187 geometric form (affinely independent points on det(X + diag e) = 0).
 - Round 798: dense full-circuit case: workers stalled and stopped; numerical exploration inconclusive (F099); pequalnp recheck: no overlap.
 - Round 799: R188 exact F_p certificate method (linear in (c, X) via R186): seed-191 support Q < 3 over F_2 and F_3; 30 nu_ind = 2 supports Q < 3 over F_2; F_3 batch running.
+- Round 800: F_p exact checker for p >= 5 with symmetry reduction and polynomial-identity test (r800_ffp.py); F_5 run on the seed-191 support started; F_3 support 1 certified; paper updated with R186-R188.
