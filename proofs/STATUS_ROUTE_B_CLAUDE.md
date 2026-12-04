@@ -943,3 +943,15 @@ none (Lemma F is ours). (3) error-prone: the locality claim in G4 (3) for forced
 G2 (b), whose bookkeeping was itself only sketched; the cross-contact c-partner analysis of u uses linearity of the
 support. Next round: topic check for a new queue item (candidates: write the complete Lemma F proof into the paper as
 a self-contained appendix, or return to W_k / (H_F) for order-3 hardness).
+
+Round 844 (queue item 8 opened, round 1 of 10). Topic check: consolidate the Lemma F proof into one self-contained file
+plus a paper appendix; an expert can only check Lemma F if it is in one place; no literature (Lemma F is ours); success
+moves Lemma F from 'ready for audit' to 'in paper'. Done: proofs/LEMMA_F_COMPLETE_CLAUDE.md with the statement and
+Sections 0-3 in full (reduction, single-group and sharing lemmas, propagation and segment lemmas, the corrected 3.3,
+walk lemma 3.4 and walk reversal 3.5); Sections 4-6 are SOURCE pointers. pequalnp recheck (HEAD c04ffc7, 105975 files):
+no file on subrank, induced matchings or Lemma F; no overlap.
+Self-critique: (1) weakness: this round is consolidation, no new mathematics; the protocol's 'no reformulation' rule is
+satisfied only because the file is the audit prerequisite, so it must finish within the budget. (2) literature: none.
+(3) error-prone: Sections 0-3 were pasted from the audit rounds with their 'Confirmed' remarks; the text should be
+rewritten as clean proofs when Section 4 is added, and 3.3 (iii) should be removed rather than corrected in place.
+Next round: Section 4 in full (R164, R165, R168 with the 3.4 justification, G3, G4).
