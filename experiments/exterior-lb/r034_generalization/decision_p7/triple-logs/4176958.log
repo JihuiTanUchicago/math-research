@@ -1,0 +1,6 @@
+extra [15, 18, 21] K 4176958
+assumed equations 46 core search sat
+assumed equations 187 core search sat
+assumed equations 1820 core search unsat
+core equations 4
+result unsat

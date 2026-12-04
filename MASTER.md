@@ -333,3 +333,7 @@ Seven factors of pure rank 13 multiply to the full first row and second-row indi
 ### R034: certified two-sided repair tests
 
 Any full repair of the recorded rank-13 ten-term witness must change monomials involving at least three of the ten coordinates outside the four missing quartets. Forty local spaces have direct coefficient certificates and five have independently replayed clause proofs. The unrestricted rank-13 prefix 03 timed out after strengthening. All 54 leaves remain open. [Proof, traces and full scope](experiments/exterior-lb/r034_generalization/decision_p7/TWO_SIDED_PATCH.md).
+
+### R034: three-coordinate repair checkpoint
+
+Of 120 choices, 104 now have checked local refutations and 16 remain pending. Eleven prior proofs transfer by affine image inclusion. The unrestricted rank-12 prefix 02 remains UNKNOWN and all 54 global leaves remain open. [English proof and reproducible audit](experiments/exterior-lb/r034_generalization/decision_p7/TRIPLE_CORE_TRANSFER.md).

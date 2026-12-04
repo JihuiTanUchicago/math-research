@@ -11,7 +11,7 @@ from tangent_delta import witness
 from row_lift_walk import indices, target, check
 from verify import verify
 
-def solve(forms,K,seconds,core_dir=None):
+def solve(forms,K,seconds,core_dir=None,staged=False):
     mapping,n=kernel_coordinates(K,forms)
     lib=C.CDLL(find_library('z3'))
     ptr=C.c_void_p
@@ -66,16 +66,28 @@ def solve(forms,K,seconds,core_dir=None):
         setup.append(f'(set-option :timeout {seconds*1000})')
         assert not send('\n'.join(setup))
         if core_dir:
-            for q,s in tests:
-                assert not send(f'(declare-const h{q} Bool) (assert (=> h{q} {s[8:-1]}))')
-            result=send('(check-sat-assuming ('+' '.join(f'h{q}' for q,_ in tests)+'))')
-            print('core search',result,flush=True)
-            if result=='unsat':
-                core=[int(t) for t in re.findall(r'h(\d+)',send('(get-unsat-core)'))]
-                assert core
-                Path(core_dir,f'{K}.json').write_text(json.dumps(core)+'\n')
-                print('core equations',len(core),flush=True)
-                return result
+            declared='\n'.join(f'(declare-const h{q} Bool) (assert (=> h{q} {s[8:-1]}))' for q,s in tests)
+            assert not send(declared)
+            supports=[q for q,_ in tests]
+            stages=[]
+            if staged:
+                prior=set(missing)
+                for path in Path('patch-cores').glob('*.json'):
+                    rows=json.loads(path.read_text())
+                    if len(rows)<100: prior.update(rows)
+                initial=prior.intersection(supports)
+                short=sorted(tests,key=lambda t:len(t[1]))
+                stages=[sorted(initial),sorted(initial|{q for q,_ in short[:150]})]
+            for stage in stages+[supports]:
+                result=send('(check-sat-assuming ('+' '.join(f'h{q}' for q in stage)+'))')
+                print('assumed equations',len(stage),'core search',result,flush=True)
+                if result=='unsat':
+                    core=[int(t) for t in re.findall(r'h(\d+)',send('(get-unsat-core)'))]
+                    assert core and set(core)<=set(stage)
+                    Path(core_dir,f'{K}.json').write_text(json.dumps(core)+'\n')
+                    print('core equations',len(core),flush=True)
+                    return result
+            if staged and result!='sat': return result
         batches=[[t for t in tests if t[0] in missing],[t for t in tests if t[0] not in missing]]
         for batch in batches:
             assert not send('\n'.join(s for _,s in batch))
