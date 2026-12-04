@@ -1466,3 +1466,7 @@ Self-critique: (1) K-O1 is a negative meta-observation, not progress on Lemma K.
 ## Round 912
 Topic check: item 17 round 4: main-text notation clashes fixed (kernel K, subspace U, forms l_s) and observation K-O1 added to the paper's order-3 section ('border subrank at least 3 (Strassen)', geometric rank cited to KMZ); recompiled.
 Self-critique: (1) The regex renaming of k and V was checked by diff only; a reader-level proofread of Theorems mm and mmn is due (round 913). (2) Remaining overloaded letters are kept on purpose; a referee may still object. (3) A stray CHANGELOG.md was briefly created outside the repo by a failed command chain (deleted; nothing committed); chain commands more carefully.
+
+## Round 913
+Topic check: item 17 round 5: proofread of Theorems mm and mmn after renaming found one missed occurrence (gkh -> gKh in the normalisation), fixed; literature pass 2025-2026 (three searches) found no overlap with the paper's results; pequalnp recheck e20392d (111032 paths, 2 name matches, the same files), no overlap.
+Self-critique: (1) Three web searches are a thin literature pass; the final referee (round 915) should be asked to check novelty too. (2) arXiv listing pages were not browsed directly (cs.CC, math.AG 2026). (3) The proofread of the renaming was by grep, not a full reading.

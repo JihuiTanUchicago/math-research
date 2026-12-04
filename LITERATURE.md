@@ -402,3 +402,6 @@ Round 894 (novelty checks for the subrank paper):
   sets): induced matching number <= subrank of the support tensor (lower bound direction); no matching-number upper bound
   of the form Q(T_H) = nu(H).
 - No prior subrank value for <2,2,2> found (searches rounds 893-894).
+
+## Round 913 literature pass (item 17, step 5)
+Searches: "subrank tensor NP-hard 2025", "subrank of matrix multiplication tensor exact value 3x3", "computational complexity of tensor subrank induced matching hypergraph 2026". No result on the complexity of computing subrank or on exact subrank of <2,2,2> / <3,3,3> found. Related recent work seen (no overlap): Gesmundo-Zuiddam, The next gap in the subrank of 3-tensors (LAA 2025; asymptotic subrank gaps); KMZ (border subrank of <m,m,m> at most ceil(3m^2/4), tight); arXiv:2603.07280 and arXiv:2609.18722 (rank lower bounds for small matrix multiplication over finite fields); arXiv:2604.01386 (edge of the asymptotic spectrum); arXiv:2602.11975 (tensor circuit complexity with many modes). AVZ's statement that little is known about the complexity of subrank still stands as the latest such remark found.
