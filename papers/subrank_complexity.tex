@@ -123,6 +123,12 @@ Suppose that over $F$ the following deletion lemma (Lemma~K) holds for tight sup
 \begin{proof}
 Deleting groups preserves tightness and degree two. Induct on $d$: if $Q(T_Z)=d$, Theorem~\ref{thm:lemmaF} gives $\nu_{\mathrm{ind}}(Z)=d$; otherwise delete $G$ as in Lemma~K and use $\nu_{\mathrm{ind}}(Z)\ge\nu_{\mathrm{ind}}(Z-G)$ (cells of $G$ have an unused first coordinate). Then apply Theorem~\ref{thm:r136}.
 \end{proof}
+\begin{proposition}\label{prop:acyclic}
+Call a linear support of degree two \emph{acyclic} if the bipartite graph on its second- and third-coordinate values, with one edge per cell, is a forest. Computing $\nu_{\mathrm{ind}}$ is NP-hard on tight acyclic supports of degree two. Consequently, if Lemma~K holds over $F$ for tight acyclic supports of degree two, then computing the subrank of order-$3$ tensors over $F$ is NP-hard.
+\end{proposition}
+\begin{proof}
+In the construction of Appendix~\ref{app:r136}, colour each variable cycle so that every segment between consecutive attachments contains an edge of colour $1$: if colour $1$ is not at either end of the segment, give its first interior edge colour $1$ and continue greedily (for $k_x=1$ with prescribed colour $1$, colour the cycle $2,1,c,3$ starting after the attachment, $c\notin\{1,3\}$). Cycles of the bipartite graph are cycles of the cell graph with all edges of colours $2$ and $3$. In the subgraph of these colours a walk along a variable cycle stops at the colour-$1$ edge of its segment, and through a clause vertex the walk is $a_2,c,a_3$ continued into one segment at each end (at $a_i$ the cycle edges avoid colour $i$), so every component is a path. Tightness (Lemma~\ref{lem:A2}) and the value of $\nu_{\mathrm{ind}}$ depend only on the cell graph and the attachment positions, so Theorem~\ref{thm:r136} holds for these acyclic supports. Deleting a group deletes edges of the forest, so the induction in the proof of Theorem~\ref{thm:condK} stays in the class.
+\end{proof}
 Lemma~K is open; we do not know how to extend the zero-pattern method that proves Lemma~F to it. The equality $Q(T_Z)=\nu_{\mathrm{ind}}(Z)$ fails for border subrank on this class: the support of $\langle2,2,2\rangle$ is tight and connected, of degree two, with two cells per group, and $Q=\nu_{\mathrm{ind}}=2$ (Theorem~\ref{thm:mm}) while its border subrank is at least $3$ (Strassen~\cite{Strassen87}). So no upper bound that is also valid for border subrank, such as geometric rank~\cite{KMZ}, can prove the conjecture on this class.
 
 \appendix

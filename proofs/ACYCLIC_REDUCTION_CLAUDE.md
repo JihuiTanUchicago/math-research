@@ -8,40 +8,57 @@ Let F be a field. Call a support Z (cells in V1 x V2 x V3, every value in at mos
 first-coordinate group G), then Q_F(T_Z) = nu_ind(Z) on all such supports, and computing the subrank of order-3 tensors over
 F is NP-hard.
 
-## Proof
-(i) Take the construction of Appendix A of papers/subrank_complexity.tex (Theorem r136): cycles C_x for the variables,
-clause vertices, cell graph G(phi), and a proper 3-edge-colouring in which the clause edge to the attachment of the i-th
-literal has colour i and both cycle edges at that attachment avoid i; coordinate f of a cell is its edge of colour f (or a
-private value). Choose the colouring of each variable cycle so that every segment of the cycle between consecutive
-attachments (the edges from one attachment to the next, both end edges included) contains an edge of colour 1. This is
-possible: the end edges of a segment have prescribed colours a, b, and the segment has d >= 3 edges (d = 4 when k_x = 1); if
-1 is in {a, b} nothing is needed; otherwise colour one interior edge 1 (allowed since a, b != 1) and complete greedily
-(three colours, consecutive edges distinct, at most two forbidden colours for each edge, the last interior edge avoiding
-its predecessor and b). The proof of Lemma A1 is otherwise unchanged.
-The (b, c)-graph of Z(phi) is the subgraph of colours 2 and 3 of the cell graph, read as a graph on the edges: two cells are
-joined in it through a shared second or third value, i.e. through an edge of colour 2 or 3 of G(phi). So a cycle in the
-(b, c)-graph is a cycle of G(phi) all of whose edges have colours 2 or 3. Such a cycle cannot use a clause vertex: at a
-clause vertex c its colour-2 and colour-3 edges go to the attachments a_2, a_3 of its second and third literals; at a_2
-the two cycle edges have colours 1 and 3 (they avoid 2), so the cycle continues along the colour-3 cycle edge into a segment
-of C_x adjacent to a_2, and it must stay in colours {2, 3} along that segment; the segment contains a colour-1 edge, and
-the walk cannot leave the cycle C_x before reaching the next attachment (non-attachment cycle vertices have degree 2 in
-G(phi) plus a private value), so it reaches the colour-1 edge and stops: the colour-{2,3} component of a_2 is a path.
-Likewise no cycle lies inside one C_x, since C_x contains colour-1 edges. Hence the (b, c)-graph is a forest. Tightness
-(Lemma A2) and the value of nu_ind (Lemmas A3 onward) depend only on the cell graph and the edge labels, not on which colour
-an edge has, so Theorem r136 holds for the acyclic supports Z(phi).
-(ii) Deleting a first-coordinate group deletes cells, i.e. edges of the forest, so Z - G is again acyclic, tight, linear and
-of degree two. Induct on d as in Theorem condK: if Q(T_Z) = d, Lemma F gives nu_ind(Z) = d; otherwise delete G as in
-Lemma K and use nu_ind(Z) >= nu_ind(Z - G) and Q(T_Z) = Q(T_{Z-G}) = nu_ind(Z - G) <= nu_ind(Z) <= Q(T_Z). With (i) and
-R136's polynomial reduction, deciding Q(T) >= q is NP-hard over F.
+## Proof (revised round 926 after proofs/REVIEW_R218_AGENT.md)
+(i) Take the construction of Appendix A of papers/subrank_complexity.tex (Theorem r136): cycles C_x of length 4k_x for the
+variables, clause vertices, cell graph G(phi), and a proper 3-edge-colouring in which the clause edge to the attachment of
+the i-th literal has colour i and both cycle edges at that attachment avoid i; coordinate f of a cell is its edge of colour
+f (or a private value).
+*Modified colouring (C2).* A segment of C_x is the set of edges from one attachment to the next (end edges included); it
+has 3, 4 or 5 edges (k_x = 1: the whole 4-cycle, both end edges at the same attachment). The end edges have the colours
+fixed at the attachments. If colour 1 is not an end colour, colour the *first* interior edge 1 (allowed: the first end edge
+is 2 or 3) and colour the remaining interior edges greedily (each has at most two forbidden colours: its predecessor, and b
+for the last one). For a segment with exactly 3 edges this colours the middle edge 1 (end colours in {2, 3}, equal or not).
+For k_x = 1 with prescribed colour 1 at the attachment, the end edges are 2 and 3; colour the second edge 1 and the third
+the colour not in {1, b}; with prescribed colour 2 or 3, colour 1 is already an end colour. The rest of Lemma A1 is unchanged.
+*Cycles of the (b,c)-graph (C1).* Its vertices are the second- and third-coordinate values, its edges the cells. Private
+values have degree one (leaves). A value of colour f in {2, 3} is an edge of G(phi), shared by its two end cells. So a cycle
+of the (b,c)-graph is a closed sequence of cells in which consecutive cells share a value of colour 2 or 3, i.e. a cycle of
+G(phi) whose edges all have colours 2 or 3 (linearity excludes 2-cycles). In the colour-{2,3} subgraph H of G(phi) every
+vertex has degree at most 2, so it suffices to show that every component of H is a path.
+*Components of H (C3).* A segment contains a colour-1 edge, so a walk in H along a segment stops before crossing it.
+Non-attachment cycle vertices have no edge outside C_x, so a walk in H that enters a segment stays in it until it stops.
+At the attachment a_1 of a first literal the two cycle edges have colours 2 and 3 and the clause edge colour 1: the walks
+in both directions along C_x stop inside the adjacent segments (for k_x = 1 both run into the same segment and stop at its
+colour-1 edge, so they do not meet). At the attachment a_2 of a second literal the cycle edges have colours 1 and 3: the H-walk
+uses the colour-3 cycle edge (and stops in that segment) and the colour-2 clause edge to the clause vertex c; at c the H-edges
+are the colour-2 edge to a_2 and the colour-3 edge to a_3; at a_3 the cycle edges have colours 1 and 2, and the H-walk
+continues along the colour-2 cycle edge and stops in that segment. A walk entering an attachment from a segment is one of
+these walks read backwards. Hence every component of H through a clause vertex is a path a_2-side segment piece, a_2, c,
+a_3, a_3-side segment piece; components inside one C_x are paths because C_x contains colour-1 edges. So the (b,c)-graph is
+a forest.
+*Independence of the colouring (C5).* Lemma A2 labels each cycle edge by a variable x_e and each clause edge and private
+value by a linear form in these; the labels and the vanishing of every cell sum use only which edges meet which vertex,
+not their colours, so Z(phi) is tight for every admissible colouring. The proof that nu_ind(Z(phi)) = t(phi) iff phi is
+satisfiable uses the characterisation of induced matchings of linear degree-two supports in terms of the cell graph
+(independent sets in which no outside cell has all its three values shared) and the attachment positions, again not the
+colours. So Theorem r136 holds for the acyclic supports Z(phi).
+(ii) Deleting a first-coordinate group deletes cells, i.e. edges of the forest, so Z - G is acyclic, tight, linear and of
+degree two (also for one-cell groups). Induct on d as in Theorem condK: if Q(T_Z) = d, Lemma F gives nu_ind(Z) = d;
+otherwise delete G as in Lemma K and use nu_ind(Z) >= nu_ind(Z - G), Q(T_Z) = Q(T_{Z-G}) = nu_ind(Z - G) <= nu_ind(Z) <=
+Q(T_Z). With (i) and R136's polynomial reduction, deciding Q(T) >= q is NP-hard over F.
+*Dependence (C4).* (ii) uses Lemma F for all tight degree-two supports (Theorem lemmaF, Appendix B; reviewed, PENDING
+AUDIT), so R218 inherits its status.
 
 ## Checks
 experiments/s22/r925_acycgadget.py builds Z(phi) for random 3-CNF formulas (3-6 variables, 1-4 clauses) with the modified
 colouring: 400 instances (seed 9250) and 3000 instances (seed 9252): all of degree two and linear, all with an acyclic
-(b, c)-graph; the first 60 of each run tight (exact rational test). With the colouring that avoids colour 1 in segments
-whenever possible (/tmp variant, seed 9251): 215 of 400 instances have a cycle in the (b, c)-graph, so the choice matters.
+(b, c)-graph; the first 60 of each run tight (exact rational test). The independent reviewer (proofs/REVIEW_R218_AGENT.md, scripts in experiments/s22/review925_r218/) enumerated all
+admissible modified colourings: 27,312 instances, none cyclic; without the colour-1 requirement 64 of 450 instances had a
+cycle, so the requirement is needed (C6: the earlier unarchived variant count is dropped).
 
 ## Status and significance
 PENDING AUDIT; independent review requested before use. It reduces the open part of the order-3 NP-hardness route (C642 =
-Lemma F + Lemma K) to Lemma K on acyclic supports, the class where all minors of the slice pencil are monomials (forest
-rank = term rank) and which contains almost all hard cases found (item 18 data). Literature: no result on this reduction
+Lemma F + Lemma K) to Lemma K on acyclic supports. Remark (not used by R218): on this class every square submatrix of the
+slice pencil whose pattern has a perfect matching has exactly one (forests have at most one perfect matching), so its
+determinant is a monomial (C7) and which contains almost all hard cases found (item 18 data). Literature: no result on this reduction
 (internal to the archive's route; searches of rounds 911-913, 918).

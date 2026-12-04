@@ -169,3 +169,16 @@ Verdict: minor fixes, then ready for arXiv. No error in Theorems det, TH, mm, mm
 | 14 | E (optional) | Not done (order paragraph kept; checked non-circular by the referee). |
 | 15 | E | Repository URL: owner's decision (with item 2). |
 Recompiled: 23 pages, 0 LaTeX errors, 0 undefined references or citations.
+
+## Response to proofs/REVIEW_R218_AGENT.md (round 926)
+Verdict: correct with small presentation gaps, no mathematical error (reviewer's exhaustive colouring check: 27,312 instances, none cyclic).
+| Item | Action |
+|---|---|
+| C1 | Correspondence (b,c)-graph cycles = colour-{2,3} cycles of the cell graph stated, with leaves and linearity. |
+| C2 | 'First interior edge', 3-edge segments and k_x = 1 spelled out. |
+| C3 | Forest argument completed (a_1 both directions, a_3, walks entering attachments). |
+| C4 | Dependence on Lemma F stated. |
+| C5 | Colouring-independence of Lemma A2 and of the nu_ind proof stated. |
+| C6 | Unarchived variant count dropped; reviewer's archived check cited (experiments/s22/review925_r218/). |
+| C7 | Monomial-minor statement marked as a remark not used by R218. |
+R218 added to papers/subrank_complexity.tex as Proposition prop:acyclic after Theorem condK (23 pages, 0 errors).
