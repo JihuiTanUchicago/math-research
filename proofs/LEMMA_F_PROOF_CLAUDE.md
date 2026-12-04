@@ -268,3 +268,42 @@ and S_r. As i_p != i_r, a common index is j_p = i_r (r = q_p), i_p = j_r (p = q_
 the i-cell of r, as stated.
 No gap found in Sections 1-2. All statements use only (Z), (D), (O), (S) and the rank-2 non-vanishing remark; tightness
 and linearity are not needed here (they enter in Sections 3-6).
+
+## Round 834: Section 3 re-derived (audit package), with one finding
+
+Definitions (from R158, R161, R166). A rank-1 group g has S_g = {i_g} and a type: type c (both c-vectors supported in
+{i_g}) or type b. H_c is the graph on b-values with one edge per type-c group and per rank-2 group (joining the b-values
+of its two cells); H_b dually on c-values. Each value lies in at most two cells, so H_b and H_c have maximum degree 2
+(paths and cycles). A non-vanishing cell x of a type-c group is bad if its b-value is shared with a non-vanishing cell
+of a type-b group (dually for type b). A typed group is free if both cells are non-vanishing and not bad, forced
+otherwise (then at most one cell is admissible; R158 (1): at most one bad cell per group, and its mate is non-vanishing).
+
+3.1 (propagation), re-derived. Let g be a type-c group with non-vanishing cells x, y (c_x, c_y nonzero, on {i_g}).
+(O) at (l, i_g), l != i_g: the products b_x[l] c_x[i_g] and b_y[l] c_y[i_g] are both zero or both nonzero, and the
+c-factors are nonzero, so b_x[l] != 0 iff b_y[l] != 0: the b-vectors at the two b-values of g have the same support
+outside i_g. (D) at i_g: b_x[i_g] c_x[i_g] or b_y[i_g] c_y[i_g] is nonzero, so one of them contains i_g. (Badness is not
+used.) Forced end: if y vanishes, (O) at (l, i_g) gives b_x[l] = 0 for l != i_g and (D) gives b_x[i_g] != 0, so b_x is
+on {i_g}; if y is bad with b_y on {r} (r the index of the type-b group sharing it), (O) at (l, i_g) for l not in
+{r, i_g} gives b_x[l] = 0 and (D) gives b_x[i_g] != 0 (y contributes b_y[i_g] = 0), so b_x is supported in {i_g, r} and
+contains i_g. Along a walk through type-c groups with non-vanishing cells, an index different from all their SDR indices
+keeps its membership in the supports, so i_f of a forced end f reaches the vector at the other end. Confirmed.
+
+3.2 (segment lemma), re-derived. Walk v_0 - g_1 - ... - g_k - v_k in H_c, g_t type c with non-vanishing cells, v_0 a
+b-value of p in P, v_k of p' in P, groups distinct. Each I_t = i_{g_t} lies in the support at v_{t-1} or v_t (3.1); the
+other g_s have indices different from I_t (SDR), so membership of I_t propagates to v_0 or v_k. Hence I_t lies in
+S_p or S_{p'}; I_t differs from i_p, i_{p'}, so I_t = j_p or j_{p'}: g_t in {q_p, q_{p'}}. Confirmed.
+
+3.3 (shielding), re-derived, with a finding. Let p, q_p in P, so S_p = {i_p, i_{q_p}} consists of SDR indices of rank-2
+groups. (i) A typed forcing source f toward a value of p would put i_f in S_p (3.1): impossible. Confirmed. (ii) Cross
+contact of a typed group with p forces it to be q_p (2.1(a)), which is rank 2: impossible. Confirmed.
+(iii) 'No segment through typed groups joins a value of p to another rank-2 group r.' By 3.2 the interior groups are
+in {q_p, q_r}; q_p is rank 2, so all interior groups equal q_r =: g, typed, and k = 1. The b-vectors at v_0 (in Pi_p)
+and v_1 (in Pi_r) have the same support outside i_g = j_r. The round-757 argument assumed j_r in S_p. Re-derivation:
+if the support at v_0 lies in {j_r}, then j_r in S_p, so q_r in {p, q_p}, both rank 2, impossible. Otherwise some
+k != j_r lies in both supports, so k in S_p cap S_r with k != j_r, i.e. k = i_r, hence r = p or r = q_p.
+FINDING A1: the case r = q_p (a typed group q_{q_p} whose two b-values are shared with p and with q_p) is not excluded
+by this argument. In that case the support at v_0 is {j_p} (i_p is not in S_r, as j_r = i_p would make p = q_r typed),
+so the shared cell of p is its j-cell. Whether this configuration occurs in reduced solutions, and whether the uses of
+3.3 (Lemma 5.1: 'only its owner can take its values') survive it, is to be checked next round. The all-model checks of
+RC5 (d = 5, 6, round 757) passed, so the final theorem is not contradicted in that range; the finding concerns the
+written proof.

@@ -831,3 +831,13 @@ the d = 5, 6 all-model checks; 6 rounds remain. (2) literature: none. (3) error-
 graphs H_b, H_c in Section 3 depend on conventions not fixed in Section 0; define them precisely next round.
 Next round: Section 3 (propagation 3.1, segment lemma 3.2, shielding 3.3) in full, fixing the definitions of free,
 forced and bad groups.
+
+Round 834 (queue item 6, round 5 of 10). Topic check: Lemma F audit, Section 3. Done: definitions fixed (types, H_b,
+H_c, bad, free, forced); 3.1 and 3.2 re-derived and confirmed; 3.3 (i), (ii) confirmed; 3.3 (iii) has a case not
+covered by the written argument (finding A1: target r = q_p), recorded in the proof file and OPEN_PROBLEMS.
+pequalnp no overlap.
+Self-critique: (1) weakness: A1 may be harmless or a real gap; it must be settled before Lemma F counts as audited.
+(2) literature: none. (3) error-prone: my re-derivation of 3.3 (iii) assumes the walk has k = 1 because interior
+groups are distinct; a walk with q_p = q_r? excluded since q_p is rank 2. Next round: search reduced solutions (with
+experiments/s22/r752_enumlib.py enum_models on random tight supports, d = 5, 6) for the A1 configuration; if found,
+check where 3.3 (iii) is used (Lemma 5.1, Section 6) and repair the argument; if never found, try to prove it impossible.

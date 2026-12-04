@@ -329,3 +329,5 @@ Round 830: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant p
 Round 831 (context for R136): maximum induced matching in graphs is NP-complete (Stockmeyer-Vazirani 1982), also for bipartite graphs (Cameron 1989) and bipartite graphs of maximum degree 3 (Lozin); R136 concerns induced matchings of 3-partite 3-uniform hypergraphs (supports of 3-tensors), a different object, and its reduction is self-contained.
 
 Round 832: pequalnp-proofs at 'L-lib-12546 (#165767)': no subrank / slice rank / hyperdeterminant paths; no overlap.
+
+Round 834: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant paths; no overlap.

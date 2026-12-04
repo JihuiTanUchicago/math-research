@@ -545,3 +545,10 @@ matching of Z. Result (seed 8261, F_2): {'tested': 519, 'tight': 468, 'Q=s': 226
 Read-off conjecture (the gluing step in a checkable form): in every restriction of T_Z to <s(Z)>, the carrier cells
 admit a system of distinct indices forming an induced matching. With R199 this is the three-leg analogue of the
 read-off lemma of the Lemma F work (C707 (a)).
+
+## Audit finding A1 in the Lemma F proof (round 834)
+
+Lemma 3.3 (iii) of proofs/LEMMA_F_PROOF_CLAUDE.md ('no segment through typed groups joins a value of p to another
+rank-2 group', for p with rank-2 owner q_p) is proved only when the target r is not q_p. Open: does a free typed group
+g = q_{q_p} with one b-value shared with the j-cell of p and the other with q_p occur in reduced solutions on tight
+supports, and if so, do Lemma 5.1 and RC5 survive it? (RC5 passed the all-model checks at d = 5, 6.)

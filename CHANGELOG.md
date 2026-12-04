@@ -2193,3 +2193,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 833: Lemma F audit package, Sections 1-2 re-derived in full (structure lemma, sharing lemma), no gap.
 
 - R034: two shared coefficients give a minimum-size cubic contradiction on the individually feasible rank-ten assignment. Exact elimination at a fixed edge agrees with direct elimination in 168 checks and rejects 217 archived assignments. The 336-member three-slot orbit misses all archived models; the matched rank-ten prefix 00 run timed out without a model. All 54 leaves remain open. [English proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/SHARED_EDGE_ELIMINATION.md).
+- Round 834: Lemma F audit, Section 3 re-derived; finding A1 (Lemma 3.3 (iii) not proved for target r = q_p), OPEN_PROBLEMS; pequalnp recheck, no overlap.
