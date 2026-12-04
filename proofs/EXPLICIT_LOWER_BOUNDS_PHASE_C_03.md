@@ -56,3 +56,20 @@ Computed the rank of K+K^Γ for ten odd primes 3 through 31, all exactly p²−p
 ## Next research decision
 
 LB15 considerably enlarges the region where exact quadratic rigidity holds. LB16 demonstrates why a naive low-rank-error approach to enlarging it further fails. To investigate arbitrary lifts, next use the joint system of clean/contaminated multidegrees and the common coefficient-space dimension of all deviations, not separate reshuffled ranks. In particular test whether small simultaneous perturbations can satisfy the repeated-group equations while changing the W-block by high rank. Do not treat this as an established obstruction to unrestricted linear strength. The only certified general MDS range is p≤σ(Q_p)≤(p²+1)/2. Literature search on balanced partition rank and Latin-square tensors located no directly applicable general lower bound in this round; the published Karam/Naslund and Brand–Kaski–Wang context remains as in earlier notes. No exhaustive novelty claim.
+
+## Auditor revision (second AI audit, 2026-12-04)
+
+No statement or proof step above was changed. Two remarks, see
+audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md.
+
+1. (LB15, role of |P| <= 2.) The hypothesis is used twice: at most one of
+   the four cross pairs is contaminated (step 1), and at least two indices
+   r lie outside P (step 2). It is needed for this proof: at p=3, split
+   12|34, for each of the four P with |P|=3 and for P={1,2,3,4}, the
+   kernel of mu on Lambda^2 S contains elements whose W-W block is not a
+   multiple of J and whose selected 12-by-34 block is nonzero
+   (audits/scripts/audit_lb_phase_c_03_04.py, "controls"). This does not
+   decide whether the minimum half-rank drops below (N+1)/2 for |P|=3.
+2. (LB16.) The centralizer of the cyclic shift P has dimension p over any
+   field, because P is a companion matrix (cyclic vector e_0); the
+   splitting field is not needed.

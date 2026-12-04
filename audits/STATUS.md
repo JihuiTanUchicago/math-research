@@ -37,7 +37,9 @@ that is not an auditor commit.
 | 24b | EXPLICIT_LOWER_BOUNDS_PHASE_B.md (LB05 = Theorem M, LB06, LB07) | done | 2026-12-04 | blob 5dff670aa4 (HEAD 1aae836) | no gap found; four remarks; planted tests of LB05, LB06 with negative controls; AP criterion of LB07 enumerated for odd n <= 27 | exhaustive sigma(zT) >= 2 in dim W = 6 (C); graph-cubic sentence against the historical notes |
 | 24c-1 | EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md (LB08 to LB11) | done | 2026-12-04 | blob 8627de4933 (commit b225077) | no gap found; two wording clarifications (traces in LB08; the involution of LB10 exchanges groups 2 and 3); heights 1, 3, 5 and the invariant rank sum 9 at p = 3 reproduced | lift bound of LB11 untested; literature paragraph not opened |
 | 24c-2 | EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md (LB12 to LB14) | done | 2026-12-04 | blob f820a91131 (commit b225077) | no gap found; one wording clarification (sign of the reflections in LB13); kernel dimension 2 and lift ranks N + 1 reproduced for p = 3, 5, 7 | LB13 over Z/9; Fourier-charge inequality with non-invariant components |
-| 24c-3 | EXPLICIT_LOWER_BOUNDS_PHASE_C_03 to _C_10 (hand lemmas; cheap scripts only; two or three files per run) | no | | | | |
+| 24c-3 | EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md (LB15, LB16) | done | 2026-12-04 | blob 178f801b6e (HEAD 352425a) | no gap found; LB15 confirmed on the complete kernel for p = 3 (33 spaces) and p = 5 (9 spaces); two remarks (|P| <= 2 is needed by the proof: controls with |P| = 3; centralizer without splitting field) | is the minimum still (N+1)/2 for |P| = 3; complete kernel at p = 7 |
+| 24c-4 | EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md (LB17, LB18) | done | 2026-12-04 | blob dbd7868add (HEAD 352425a) | no gap found; all finite data of LB17 (p = 3 complete, three p = 5 directions) and LB18 reproduced by an independent implementation | Z3 runs and walks are not evidence and were not re-run |
+| 24c-5 | EXPLICIT_LOWER_BOUNDS_PHASE_C_05 to _C_10 (hand lemmas; cheap scripts only; two or three files per run) | no | | | | |
 | 25 | R034_GENERALIZATION_01.md, R034_GENERALIZATION_CLAUDE_01.md | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
@@ -174,3 +176,18 @@ that is not an auditor commit.
   item 24c-3, starting with EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md and
   _C_04.md (LB15 to LB18; C_04 is computational: re-run phase_c4_check.py
   only if cheap).
+- 2026-12-04, run 14: items 24c-3 and 24c-4 (Phase C files 03 and 04).
+  No GAP or ERROR. Proof file touched by the auditor:
+  EXPLICIT_LOWER_BOUNDS_PHASE_C_03.md (appended "Auditor revision", two
+  remarks); C_04 untouched. Script:
+  audits/scripts/audit_lb_phase_c_03_04.py (default: p = 3, fast; --p5
+  adds LB15 at p = 5 for 9 spaces and LB17 at p = 5, several minutes;
+  --skip15 skips the former; class Ctx, space(), eliminate() with tags
+  and reduce() can be reused for C_05 onward: U of the R034 witness is
+  parsed from experiments/a-strength/r332_Q3_t4_witness.txt). Setup:
+  detached HEAD, 'git checkout -B main origin/main'; add_repo not
+  available. Restore experiments/exterior-lb/__pycache__ after running
+  repository scripts. The author-family *_AUDIT.md files were not read.
+  Next: item 24c-5, starting with EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md
+  (LB19 to LB21; the registry notes that the owner checked LB19, LB20)
+  and _C_06.md (LB22).
