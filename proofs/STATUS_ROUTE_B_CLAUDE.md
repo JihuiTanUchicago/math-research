@@ -546,3 +546,8 @@ r807_out/seg_p{part}_t{type}_s{start}.txt, coverage = contiguous union of segmen
 finished: both parts DONE, found 0, so type 2 has Q < 4 over F_2 (exact), like type 1. Type 3 running. R195 (full-support
 diagonal differences of rank-two 4 x 4 matrices: complementary images and kernels, diag(tau) ker A = im A'); F100: no
 support bound follows from rank alone (char != 2 example). pequalnp recheck: no overlap.
+
+Round 811: r811_ffd.py replaces the symbolic determinant expansion by evaluation at 0/1 points of Hamming weight <= r
+(exact, Moebius inversion; validated against r807_ffd.py: identical 490 FOUND pairs on a d = 4 test support, none on the
+two hard d = 4 types). With it a d = 5 type takes about 10 minutes. Types 3 and 4 certified (found 0), so types 1-4 have
+Q < 4 over F_2 (R196); types 5-10 running. F101: point counts suggest GR = 4 for all ten types.

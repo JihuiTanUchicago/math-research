@@ -1,4 +1,4 @@
-# Round 810: resumable coordinator for the d = 5 exact F_2 checks. Segment files r807_out/seg_p{part}_t{type}_s{start}.txt.
+# Round 810 (switched to r811_ffd.py in round 811): resumable coordinator for the d = 5 exact F_2 checks. Segment files r807_out/seg_p{part}_t{type}_s{start}.txt.
 # Coverage of a (type, part): union of [start, last progress index] over segments, or [start, end] if the segment
 # printed DONE. Runs one worker per part (two parts in parallel), resuming at the first uncovered representative.
 import glob, re, subprocess, sys, time
@@ -34,6 +34,6 @@ if __name__ == '__main__':
             if cv >= 10 ** 9: continue
             start = cv + 1
             f = open('r807_out/seg_p%d_t%d_s%d.txt' % (p, k, start), 'a')
-            procs.append(subprocess.Popen(['python3', 'r807_ffd.py', types[k - 1], str(p), '2', str(start)], stdout=f, stderr=subprocess.STDOUT))
+            procs.append(subprocess.Popen(['python3', 'r811_ffd.py', types[k - 1], str(p), '2', str(start)], stdout=f, stderr=subprocess.STDOUT))
         for pr in procs: pr.wait()
         print('type', k, 'segment finished', time.strftime('%H:%M:%S'), flush=True)

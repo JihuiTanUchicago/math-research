@@ -465,3 +465,11 @@ Hoped: if A has rank <= 2 and rank(A + diag(tau)) <= 2 then tau has at most two 
 would reduce the d >= 5 case of R194 to the diagonal case K0 = 0. False in characteristic != 2: A = [[I,I],[I,I]]
 (2 x 2 blocks, rank 2) and tau = (a, b, -a/(1+a), -b/(1+b)) give rank(A + diag(tau)) = 2 by the Schur complement
 (checked for tau = (1,1,-1/2,-1/2)). What survives is the structure of R195. The F_2 exhaustive checks remain the route at d = 5.
+
+## F101 (round 811): geometric rank for the d = 5 types
+
+Hoped: GR(T) <= 3 for some d = 5 type, which would give Q < 4 over every field (Q <= GR). Point counts of
+V = {(x, y): T(x, y, .) = 0} over F_2, F_3, F_5 (experiments/s22/r811_gr.py) give log_p |V| = 7.15, 6.58, 6.16 on a
+10-dimensional ambient space (types 1-5, 7, 9, 10; 7.27, 6.73, 6.33 for types 6, 8), decreasing towards dim V = 6, so GR = 4
+for every pairing of legs. Heuristic (point counts, not a proof), but it shows the geometric-rank bound does not decide d = 5,
+as R189 already showed for the Segre type at d = 4.

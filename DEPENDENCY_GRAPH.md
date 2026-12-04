@@ -609,3 +609,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R193 <- R186, R172; single-anchor codimension-one case is deletable.
 - R194 <- R186; rank <= 2 of the restricted single-value slices.
 - R195 <- R194; full-support diagonal differences of rank-two slices.
+- R196 <- R186, R188; exact F_2 decision for d = 5 sampled types 1-4.

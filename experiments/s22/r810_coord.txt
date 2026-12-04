@@ -1,2 +1,4 @@
-type 1 segment finished 17:57:42
-type 2 segment finished 18:02:56
+type 1 segment finished 18:17:03
+type 2 segment finished 18:17:03
+type 3 segment finished 18:22:07
+type 4 segment finished 18:27:43
