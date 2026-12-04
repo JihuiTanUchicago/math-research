@@ -812,3 +812,13 @@ Self-critique: (1) weakness: Lemma F's proof is long and partly argued at patter
 is more likely there than in R136. (2) literature: none. (3) error-prone: R149 (minimal counterexamples are connected
 and all-pairs) is used as a black box. Next round: write out R149 and the derivation of rules (Z), (D), (O), (S)
 (R154 two-cell group lemma) in full in proofs/LEMMA_F_PROOF_CLAUDE.md, Section 0, re-deriving each step.
+
+Round 832 (queue item 6, round 3 of 10). Topic check: audit package for Lemma F, Section 0 and R149. Done: Section 0 of
+proofs/LEMMA_F_PROOF_CLAUDE.md written out in full (0.1 full restrictions are diagonal with invertible D, 0.2 the
+two-cell group lemma with the Sylvester step, 0.3 rules (D), (O), (S), 0.4 R149 with the two stated-only steps of round
+692 re-derived and a component-splitting argument that uses only fullness). No gap found. pequalnp no overlap.
+Self-critique: (1) weakness: Sections 1-6 (the bulk of Lemma F) are not yet re-derived; these rely on all-model checks
+at d = 5, 6 for confidence. (2) literature: none. (3) error-prone: the R149 induction's 'avoidance' clause (cells with a
+vector proportional to an index of X are not picked) must hold for the inherited restriction after deleting values;
+round 693's assertions checked it algorithmically. Next round: re-derive Sections 1 and 2 (single-group lemmas S1-S3,
+sharing lemma) of LEMMA_F_PROOF_CLAUDE.md in full.

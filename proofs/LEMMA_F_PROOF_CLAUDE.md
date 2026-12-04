@@ -181,3 +181,54 @@ d = 5, 3092170 at d = 6), targeted checks of each lemma listed above.
 d = 7 check (r757_all.py, cap 60 per support, two independent runs r758_c.txt, r758_d.txt): 16653 supports, 827074
 reduced solutions with rank-2 groups; RC5 meets the feasible set in all of them; the structure lemma holds for all 1681419
 rank-2 groups.
+
+## Round 832: Section 0 written out in full (audit package, queue item 6)
+
+Setting. Z is a support with every value in at most two cells and two cells sharing at most one value (linear), d groups
+(first-coordinate values). T = T_Z. A full restriction is (A, B, C) with (A (x) B (x) C) T = <d>. Write b_v = B e_v,
+c_u = C e_u and, for a cell x = (p, v, u), b_x = b_v, c_x = c_u.
+
+0.1 (full restrictions are diagonal). A is invertible (the first flattening of <d> has rank d). Writing
+<d> = sum_p (A e_p) (x) M_p with M_p = sum_{x in p} b_x c_x^T, the matrices M_p span the same space as the slices E_ii
+of <d> (A invertible), so every M_p is diagonal, and the d x d matrix D whose rows are the diagonals of the M_p is
+invertible. Conversely, A = D^{-T}-type choices show that (B, C) with all M_p diagonal and D invertible extend to a full
+restriction. So Q(T) = d iff such (B, C) exist.
+
+0.2 (singleton and two-cell groups). Let S_p be the support of diag(M_p); S_p is nonempty (D invertible).
+(a) A singleton group {x}: M_p = b_x c_x^T is diagonal of rank 1, so b_x and c_x are nonzero multiples of one e_i; S_p = {i}.
+(b) A two-cell group {x, y}, M_p = [b_x b_y][c_x c_y]^T, which has rank |S_p| in {1, 2}.
+  |S_p| = 2: rank 2, so [b_x b_y] has rank 2 and its column space equals the column space of M_p, span{e_i : i in S_p};
+  likewise for c. So all four vectors lie in span{e_i : i in S_p}. (case 'rank 2')
+  |S_p| = {i}: if b_x, b_y are dependent, the column space of M_p (= <e_i>) lies in their span, which has dimension 1, so
+  both are multiples of e_i ('type b'); if they are independent, Sylvester's inequality rank M_p >= 2 + rank[c_x c_y] - 2
+  gives rank[c_x c_y] <= 1, and the same argument on rows gives c_x, c_y multiples of e_i ('type c'). Zero vectors are
+  allowed in both types (a vanishing cell).
+This is rule (Z) (case zeroing) of Section 0: the coordinates outside S_p of the vectors named in the case are zero.
+
+0.3 (the other three rules, any field).
+(D) For i in S_p, M_p[i, i] = sum_{x in p} b_x[i] c_x[i] != 0, so some cell x of p has b_x[i] c_x[i] != 0.
+(O) For k != l, 0 = M_p[k, l] = b_x[k] c_x[l] + b_y[k] c_y[l]; hence the two products are both zero or both nonzero.
+(S) D is invertible, so its determinant has a nonzero term: there is a bijection p -> i_p with i_p in S_p.
+So the zero/nonzero pattern of every full restriction satisfies (Z), (D), (O), (S): it is a 'reduced solution'. No
+assumption on the field is used.
+
+0.4 (R149, reduction to connected all-pairs supports without vanishing cells). Re-derived from round 692
+(proofs/SLICE_STRENGTH_FQ_CLAUDE.md) with the following checks of the two steps that are only stated there:
+- Step 2, 'a vanishing y2 or c_{y2} ~ e_i would make D singular': y shares its b-value with x, so b_y ~ e_i. If y2
+  vanishes, M_{p_y} = b_y c_y^T is diagonal with b_y ~ e_i, so M_{p_y} ~ E_ii, proportional to M_{p_x}: D singular. If
+  c_{y2} ~ e_i, then M = b_y c_y^T + b_{y2} c_{y2}^T has row space and column space forced into <e_i> by the
+  off-diagonal conditions (row i of the first term and column i of the second term must be diagonal), so M ~ E_ii again.
+- Step 2, the shape of y's group: for k != i with b_{y2}[k] != 0 the row k of M equals b_{y2}[k] c_{y2}^T, so c_{y2} ~ e_k;
+  hence b_{y2} has exactly one nonzero coordinate j outside i (none would give M ~ E_ii), c_{y2} ~ e_j, and row i,
+  lambda c_y + b_{y2}[i] c_{y2} ~ e_i, gives c_y in span(e_i, e_j) with c_y ~ e_i iff b_{y2}[i] = 0. Then in case (ii)
+  (b_{y2}[i] != 0) the c-partner t of y has c_t = c_y with a nonzero e_j coordinate, i.e. c_t ~ e_j after dropping i.
+- Components: if Z = Z_1 u Z_2 with no shared values (d_1 + d_2 = d groups) and T_Z is full, then each T_{Z_i} is full:
+  the rows of D belonging to the groups of Z_1 are d_1 independent diagonals, so some d_1 columns J give an invertible
+  d_1 x d_1 minor; restricting B and C to the coordinates J keeps the group matrices of Z_1 diagonal with invertible
+  D_1, which by 0.1 gives a full restriction of T_{Z_1}. Perfect induced matchings of the components combine (no shared
+  values, so no conflicts and no surrounded cells across components). So a minimal counterexample is connected.
+  (Note: subrank is not additive in general, Derksen-Makam-Zuiddam; the argument uses only fullness.)
+The algorithm of round 693 (experiments/s22/r693_s.py) implements S(Z, X) with assertions for every claim and ran on
+367960 full supports over F_2 without a failed assertion.
+No gap found in Section 0 or R149. Remaining audit items: Sections 1-6 (single-group lemmas through the assembly rule
+RC5), to be re-derived in the following rounds.
