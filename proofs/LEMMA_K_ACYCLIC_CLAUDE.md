@@ -62,3 +62,21 @@ of the general generator did not occur in this sample, and often every group is 
 An earlier attempt also checked Q = d over F2 by an UNSAT call, which did not finish in 420 s; that check is redundant
 (Lemma F) and was removed.
 Next (921): the minimal-support analysis of U on these 35 cases plus the 6 general failures of round 919.
+
+## Round 921: algebra on the two-cell hard cases
+Data: experiments/s22/r921_dump.py stored 36 two-cell acyclic hard cases (d = 5, r = 4, F2) in
+experiments/s22/r921_cases.pkl (H, dims, A, B, C, kappa, deletable groups). Features: r921_feat.py, output r921_feat.txt.
+- All 36 cases have exactly one nonzero off-diagonal part shared by the M_p with kappa_p = 1 (R151's normal form, F2), and
+  the forest rank bound rank(sum_{p in S} M_p) <= nu(F[S]) holds for every set S of groups (sanity check of the basic fact).
+- Per-group features do not separate deletable from non-deletable groups: for kappa_p = 1, M_p is never diagonal (70
+  deletable, 28 not); rank M_p = 1 gives 25 deletable vs 7 not, rank 2 gives 45 vs 21; for kappa_p = 0 (M_p diagonal) 42
+  deletable vs 40 not.
+Attempted argument: for p, q in supp kappa, M_p - M_q = D_p - D_q is diagonal, so B(S_p - S_q)C^T is diagonal, and its rank is
+at most nu of the forest on the cells of p and q (at most 4). This gives combinatorial restrictions on the D_p but no zero
+A-column: a deletion needs a change of (B, C) (R150), and the rank bound alone does not produce one. No candidate lemma yet.
+Remaining budget: rounds 922-927. Next idea (922): leaf-cell freedom. If a cell x = (p, v, u) is the only cell with value v,
+the column B e_v enters the restriction only through the term A e_p (x) B e_v (x) C e_u, so B e_v can be changed along a
+one-parameter family without affecting other cells; combine with the R151 normal form to try to move the off-diagonal L
+into a single group (making the other M_p diagonal, Lemma K' then applies). Test on r921_cases.pkl: for each hard case, is
+there a leaf value whose column change (over F2: any new column) makes the restriction have a zero A-column after
+re-solving A? (Cheap: fix B, C except one column, solve for A by linear algebra.)
