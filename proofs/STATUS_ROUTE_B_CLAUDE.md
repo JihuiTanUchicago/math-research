@@ -1369,3 +1369,7 @@ Self-critique: (1) Item 14 has used 6 of 10 rounds with only R215 as a result; t
 ## Round 889
 Topic check: decide the end of item 14 and the next item; literature (arXiv:2503.17273, 2603.07280) has no subrank value for <4,4,4>; route C recorded as F115; R215 and R213 now in the paper (remark after thm:mmn, 17 pages); R215 sent to an independent reviewer; next item 15 = submission readiness of the subrank paper; pequalnp recheck 244bf51, 110212 paths, no overlap.
 Self-critique: (1) The paper remark on R215 is in before its review returns; if the review finds an error it must come out. (2) Item 15 is polishing, not new mathematics; justified by expected value, but the P vs NP direction of the owner is only indirectly served. (3) The corollary Q(<n,n,n-1>) <= n(n-1)-1 may be weak relative to known geometric-rank bounds; the review should say.
+
+## Round 890
+Topic check: close item 14 (R213, R215; F114, F115) and open item 15, submission readiness of the subrank paper (the archive's most expert-relevant output); a fresh full referee session was launched (proofs/REVIEW_SUBRANK_FULL2_AGENT.md) and a citation table started (proofs/CITATION_CHECK_SUBRANK_CLAUDE.md). R215 review still pending.
+Self-critique: (1) The AVZ location still rests on a fetch-tool summary. (2) The README row 18 previously repeated an unverified KMZ claim (removed from the paper in round 873); README text must be checked against the paper as part of item 15. (3) Two review sessions run in parallel and may report overlapping issues; process them in one response file.

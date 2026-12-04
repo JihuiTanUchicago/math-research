@@ -143,7 +143,9 @@ by the literature, and the proof step most likely to be wrong. The next round st
    Round 889: route A parked (F114), route C stalled (F115); R213, R215 written into the paper (remark after
    thm:mmn); R215 under independent review (proofs/REVIEW_R215_AGENT.md). Item to be closed in round 890 unless the
    review requires work.
-15. NEXT (from round 890 or 891, budget 10 rounds): submission readiness of papers/subrank_complexity.pdf. Topic check:
+   CLOSED (round 890): results R213 (nu_ind of supp <n,n,n>), R215 (singular case at r = n^2 - n impossible, under
+   review); failed routes F114 (structure of det R), F115 (rank-one ansatz search). Q(<4,4,4>) stays in [9, 12].
+15. ACTIVE from round 890 (budget 10 rounds, 890-899): submission readiness of papers/subrank_complexity.pdf. Topic check:
    the paper's results (order-4 NP-hardness and inapproximability of subrank, W[1]-hardness, Q(<2,2,2>) = 2,
    Q(<3,3,3>) = 6, R215, order-3 conditional on Lemma K with Lemma F proved and reviewed) are the archive's most
    expert-relevant output; turning them into a clean, checked manuscript has high expected value and low risk.
