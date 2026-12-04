@@ -2263,3 +2263,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 887: item 14 route C: 9-matching not extendable (off-diagonal span full); exact SAT encoding r887_sat.py (sanity n = 3 q = 6, n = 4 q = 9 found; q = 10 unfinished); pequalnp recheck, no overlap.
 - Round 888: item 14 route C: SAT with symmetry breaking still unresolved (n = 3 q = 7 in 240 s; n = 4 q = 10 in 490 s).
 - Audit run 26 (second AI audit): R034_GENERALIZATION_CLAUDE_01.md sections 53 to 60 (R059): one missing case in Step 1 of section 60 repaired, three inline annotations and an "Auditor revision" appended; see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
+- Round 889: item 14: R213/R215 remark in subrank paper (17 pages), R215 review launched, route C recorded F115; literature (2503.17273, 2603.07280); item 15 (submission readiness) planned; pequalnp recheck, no overlap.

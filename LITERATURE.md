@@ -381,3 +381,9 @@ Delta(U_c) not in Delta(M_n) for n^2-n+1 < c <= n^2 (Theorem 1.4) give border su
 "not optimal" (KMZ gives ceil(3n^2/4)); no statement on the non-border subrank. Our R211 (Q(M_n) <= n^2-n, every
 field) is one below their border bound and of a different nature (restriction, determinantal); cite as related work.
 No known lower bound on Q(<4,4,4>) above the induced matching value 9 found (search 2026-12-04).
+
+Round 889 (item 14 literature): Real subrank of order-three tensors, arXiv:2503.17273: small formats over R, e.g.
+subrank 2 for the 4x4x4 quaternion multiplication tensor and a 3x3x5 tensor of subrank 2; no value for matrix
+multiplication <n,n,n>. Wang, arXiv:2603.07280: rank (not subrank) lower bounds for small matrix multiplication over
+finite fields by backtracking/substitution; methods (restriction classes up to symmetry) could inform a subrank search.
+No source found giving Q(<4,4,4>) or rank-one restrictions of matrix multiplication to unit tensors (2026-12-04).

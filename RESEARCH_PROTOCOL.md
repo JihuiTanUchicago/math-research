@@ -140,6 +140,16 @@ by the literature, and the proof step most likely to be wrong. The next round st
 14. ACTIVE from round 883 (budget 10 rounds, 883-892): Q(<4,4,4>), now 9 <= Q <= 12 (R213, KMZ). Expected value: an exact value
    or a split-determinant upper bound below ceil(3n^2/4) for some n >= 4 would be the first subrank/border-subrank
    separation for matrix multiplication beyond n = 2, 3. Fallback: Lemma K only with a genuinely new idea (F111-F113).
+   Round 889: route A parked (F114), route C stalled (F115); R213, R215 written into the paper (remark after
+   thm:mmn); R215 under independent review (proofs/REVIEW_R215_AGENT.md). Item to be closed in round 890 unless the
+   review requires work.
+15. NEXT (from round 890 or 891, budget 10 rounds): submission readiness of papers/subrank_complexity.pdf. Topic check:
+   the paper's results (order-4 NP-hardness and inapproximability of subrank, W[1]-hardness, Q(<2,2,2>) = 2,
+   Q(<3,3,3>) = 6, R215, order-3 conditional on Lemma K with Lemma F proved and reviewed) are the archive's most
+   expert-relevant output; turning them into a clean, checked manuscript has high expected value and low risk.
+   Steps: one full end-to-end referee pass by a fresh session on the whole paper, fix, unify notation, check every
+   citation against its source, shorten the order-3 part, prepare an arXiv-style version. Lemma K stays parked
+   (F111-F113) until a genuinely new idea appears.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

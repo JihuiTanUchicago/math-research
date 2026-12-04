@@ -1365,3 +1365,7 @@ Self-critique: (1) Without symmetry breaking the q = 10 SAT instance may be hope
 ## Round 888
 Topic check: route C of item 14 (rank-one ansatz SAT for <4,4,4> -> <10>); with symmetry breaking the solver still cannot settle even n = 3, q = 7 (known UNSAT) in 240 s, nor n = 4, q = 10 in 490 s; the encoding is too weak for negative answers.
 Self-critique: (1) Item 14 has used 6 of 10 rounds with only R215 as a result; the realistic outcome is a written summary of partial results (R213, R215) and parking the item. (2) Literature check for rank-one restrictions still not done (third round in a row): do it next round. (3) The SAT runs give no information either way; I should not spend more compute on this encoding without a reformulation.
+
+## Round 889
+Topic check: decide the end of item 14 and the next item; literature (arXiv:2503.17273, 2603.07280) has no subrank value for <4,4,4>; route C recorded as F115; R215 and R213 now in the paper (remark after thm:mmn, 17 pages); R215 sent to an independent reviewer; next item 15 = submission readiness of the subrank paper; pequalnp recheck 244bf51, 110212 paths, no overlap.
+Self-critique: (1) The paper remark on R215 is in before its review returns; if the review finds an error it must come out. (2) Item 15 is polishing, not new mathematics; justified by expected value, but the P vs NP direction of the owner is only indirectly served. (3) The corollary Q(<n,n,n-1>) <= n(n-1)-1 may be weak relative to known geometric-rank bounds; the review should say.

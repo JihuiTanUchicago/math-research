@@ -621,3 +621,10 @@ structure of det R(Phi) = t_1...t_r (Cauchy-Binet in block minors; vanishing on 
 described by kernel/cokernel loci Y_Z, Y_X of degree n). Why it stalls: the n = 3, r = 6 restriction (Q = 6 attained)
 already has non-singular V with irreducible det|_V = ade + bcf, and every property derived so far holds there; no
 count separating n = 3 from n = 4 was found. Not refuted; parked.
+
+## F115: rank-one ansatz search for <4,4,4> -> <10> over F_2 (route C, rounds 885-888)
+Local search and annealing (r885_search.py, r886_anneal.py) reach q = 9 (the induced matching) but not 10; the
+9-matching cannot be extended (its off-diagonal span is already the 7 unused entries); the exact SAT encoding with beta
+as unknowns (r887_sat.py, symmetry breaking) cannot settle even n = 3, q = 7 (known UNSAT) in 240 s or n = 4, q = 10 in
+490 s. Not a negative result; the encoding is too weak. A better formulation would eliminate beta and enumerate
+inner-product patterns up to symmetry.
