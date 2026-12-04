@@ -84,3 +84,8 @@ values in three different picks) the greedy argument needs the forbidden set of 
 y adjacent to two given picks is bounded, so the 'kill' set of each new pick relative to all previous picks is at most
 c'(D) k. Taking N > c''(D) k^2 cells gives a size-k induced matching greedily; otherwise the support has O(k^2) cells
 and brute force takes f(k) time. So nu_ind >= k is FPT in k on supports of bounded value degree.
+
+## Round 859: one concrete fixed-order attempt (F113) and closing
+Copy construction (u, v, u) for bipartite induced matching: Q = rank of the biadjacency matrix (F113), so it is
+polynomial. Item 10 is closed early (4 of 10 rounds): R210 and the structural remarks are in the paper (Proposition
+prop:r210 and the paragraph after it).

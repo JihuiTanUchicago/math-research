@@ -1138,3 +1138,12 @@ was revised mid-writing (pair-kill sets); it needs a clean statement before use.
 Next round: decide whether to continue item 10 (e.g. a W[1]-hardness attempt at order 4 from Multicoloured Clique with a
 non-private free leg, checking whether Q equals the R119 bound on the constructed supports by small exact computations),
 or to close it early with R210 and the structural remarks, and reallocate the remaining budget.
+
+Round 859 (queue item 10, round 4 of 10, closed). Topic check: one concrete fixed-order W[1]-hardness attempt, else
+close. Done: the copy construction for bipartite induced matching has Q = rank of the biadjacency matrix (F113), so it
+fails; item 10 closed early with R210 in the paper (Proposition prop:r210 and a paragraph on the fixed-order situation,
+citing Chen-Ye); PDF recompiled (28 pages).
+Self-critique: (1) weakness: item 10's only theorem (R210) is close to folklore; the fixed-order question was not
+advanced. (2) literature: none beyond round 857. (3) error-prone: the paper paragraph's claim that hard instances would
+need slice rank polynomial in r relies on Chen-Ye's partition-rank bound, read only from the abstract.
+Next round: item 11 topic check.

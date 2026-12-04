@@ -603,3 +603,14 @@ realised pairs {g, h}; E2 holds for 1306 and fails for 9 (e.g. support [(0,2,0),
 (3,3,1),(3,0,0)] with supp u = {0, 1}). So an exchange lemma must be allowed to move the support of u to groups outside
 it; the deletable group is not determined by a given restriction. Together with F111 this ends the attempt at K1 inside
 queue item 9 (5 of 10 rounds used).
+
+## F113 (round 859): the copy construction does not transfer W[1]-hardness of induced matching to subrank
+
+Induced matching in bipartite graphs is W[1]-hard in the solution size. Its natural order-3 encoding is the support
+{(u, v, u) : uv in E} (third coordinate a copy of the first), whose induced matchings are exactly the induced matchings
+of the bipartite graph. But for T = sum_{uv in E} e_u (x) e_v (x) e_u = sum_u e_u (x) a_u (x) e_u (a_u the row of u in the
+biadjacency matrix A), Q(T) = rank(A) over every field: Q is at most the rank of the second flattening, which is
+rank(A), and for rank(A) independent rows a_u (u in U) the restriction selecting U in legs 1 and 3 and mapping a_u to
+e_u in leg 2 gives <rank(A)>. So the algebra makes the problem easy; a fixed-order W[1]-hardness proof needs supports
+where Q equals a combinatorial induced-matching number, i.e. tight-type supports (C642), and those known families have
+bounded value degree (FPT). Together with the round-857 observation this closes queue item 10 early.

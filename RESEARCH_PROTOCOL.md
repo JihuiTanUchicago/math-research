@@ -98,12 +98,16 @@ by the literature, and the proof step most likely to be wrong. The next round st
    general |U|.
    Closed in round 855: the zero-pattern route fails (F111) and the natural exchange sub-claim is false (F112);
    output: conditional theorem R209 (Lemma K implies NP-hardness of order-3 subrank), in the paper.
-10. ACTIVE from round 856 (budget 10 rounds, 856-865): parameterized complexity of subrank (C658),
+10. CLOSED EARLY (round 859, 4 of 10 rounds) from round 856 (budget 10 rounds, 856-865): parameterized complexity of subrank (C658),
    proofs/SUBRANK_PARAMETERIZED_CLAUDE.md. Topic check (round 856): expected value. (H_F) has the highest impact but
    F107, F108 and items 5 and 9 show no handle within 10 rounds; C593 (Chow rank) is explicitly open in the literature
    but needs Hastad/Shitov-type machinery; C658 asks whether subrank is FPT in r, is open (tensor RANK is FPT over finite
    fields, Yang 2024; nothing on subrank found), and our exact-value families (R119, R136, R143) give concrete
    reductions. Round 856: R210 (W[1]-hardness and ETH bound for unbounded order). Next: fixed order 3 or 4.
+   Closed in round 859: fixed order has no handle (all exact-value families are FPT at fixed order; the copy
+   construction gives Q = rank, F113); R210 and the remarks are in papers/partition_rank_hardness.tex.
+11. ACTIVE from round 860 (budget 10 rounds, 860-869): to be fixed by the topic check of round 860, after re-reading
+   THEOREM_REGISTRY, FAILED_APPROACHES and OPEN_PROBLEMS.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.
