@@ -366,3 +366,9 @@ the literature; it is close to folklore in spirit (Q = alpha on adjacency-type t
   equality only for a common kernel vector or a common column hyperplane (any field; see also Flanders, Meshulam 1985
   for the bounded-rank generalisation, de Seguins Pazzis arXiv:1004.0298 for the history). Used in R211. No upper bound
   on the subrank (not border subrank) of <3,3,3> below 7 found in the literature (search 2026-12-04).
+
+Round 873 (literature check for the exact subrank of <n,n,n>): Chang, Gesmundo, Zuiddam, Border subrank of higher order
+tensors and algebras, arXiv:2604.19872 (April 2026): border subrank of k-fold matrix multiplication (k = 2 case
+[Str87, KMZ20]); no statement on the (non-border) subrank Q(<n,n,n>) and no subrank/border subrank gap for matrix
+multiplication (first 100k of 147k characters read). KMZ (Discrete Analysis 2023): (border) subrank of m x m matrix
+multiplication at most ceil(3m^2/4). Searches for an exact value of Q(<2,2,2>) or Q(<3,3,3>) found none (2026-12-04).

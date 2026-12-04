@@ -593,3 +593,9 @@ owner cycles) select the same cell, and the induced requirements on typed walks 
 (owner type, cross contact, killer, child or sibling relations, cycle membership). Evidence: hand checks of three
 combinations; pattern-level SAT finds no counterexample for d <= 4 (exhaustive) and in a d = 5 sample; R160, R173.
 Lemma F status: complete except G873, PENDING AUDIT. Next queue target (rounds 874-).
+
+## Subrank of <n,n,n> for n >= 4 (round 873)
+
+9 <= Q(<4,4,4>) <= 12 and 12 <= Q(<5,5,5>) <= 19 (R213 lower bounds by induced matchings, KMZ upper bounds). The
+support method cannot close n = 4; a better lower bound needs a non-monomial restriction, a better upper bound must beat
+geometric rank (which is tight for border subrank).
