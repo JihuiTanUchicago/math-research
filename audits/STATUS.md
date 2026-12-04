@@ -44,8 +44,9 @@ that is not an auditor commit.
 | 24c-7 | EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md (LB25, LB26) | done | 2026-12-04 | blob fd01ed74a4 before the auditor remark (HEAD dbc3354) | no gap found; structural lemma confirmed on all 788,035 subspaces; the whole enumeration re-implemented independently, all counts reproduced (5004, 1788, 9,550,572, 384, 0), final test strengthened to T_a in W.B; certificate, (rho, r) table and rank-two lemma checked; one clarification (gamma_2(lB) = 0 for a cubic) | kappa = 4 or 5 open; hand argument 'B inside P_a' has no independent machine test |
 | 24c-8 | EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md (LB27, LB28) | done | 2026-12-04 | blob bd9691dcbe before the auditor remark (commit 2b2c46b) | no gap found; every count used by LB28 reproduced by an independent C program (106812 maps, 36 / 72 survivors, 1179576, 7488, 36, 36, 0); positive controls pass; two clarifications | positive control for the Step 3 test; the count 3624250608 (unused) not reproduced |
 | 24c-9 | EXPLICIT_LOWER_BOUNDS_PHASE_C_09.md (LB29 to LB31) | done | 2026-12-04 | blob 0abacc1f08 before the auditor remark (commit 2b2c46b) | no gap found; missing derivation of P T_i = a_i P C_0 supplied; all finite data reproduced (215 / 176 / 160781, spectra, 7914, rank 81); LB29 conditional on the cited classification of alternating pencils over F_2, confirmed by brute force for n = 4, 5 only | block family completeness for n = 6; LB29 on random pencils without the classification; machine test of LB30 |
-| 24c-10 | EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md (hand lemmas; cheap scripts only; experiments/exterior-lb/phase_c10) | no | | | | |
-| 25 | R034_GENERALIZATION_01.md, R034_GENERALIZATION_CLAUDE_01.md | no | | | | |
+| 24c-10 | EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md (LB32, LB33) | done | 2026-12-04 | blob 2162ffc2c2 before the auditor revision (HEAD 4d7b3f7) | gap repaired: the archived zero-pair test saw 3 of 7 planes (counts 3465 / 3636 / 603 are 3411 / 3456 / 837); ten untested dimension-three projected spaces (two whole orbits) excluded by a supplementary run; conclusion unchanged; hand arguments: no gap found; 7914, 108, 12 orbits, c = 0 orbit, 8707 / 60 / 2574 reproduced | graph stage for the 8707 four-dimensional records and the 7616 final systems NOT reproduced (needs C); positive control for the final system |
+| 25a | R034_GENERALIZATION_01.md (LB34; 70 lines) | no | | | | |
+| 25b | R034_GENERALIZATION_CLAUDE_01.md (3312 lines: split by sections, several runs; registry rows R043, R045, R047, R049, R050 point to sections 13, 28, 30, 32 to 34) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -235,3 +236,21 @@ that is not an auditor commit.
   available; the wall clock is still unreliable. The repository scripts
   of phase_c8 and phase_c9 were not read. Next: item 24c-10
   (EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md), then item 25.
+- 2026-12-04, run 18: item 24c-10 only (a discrepancy had to be traced and
+  repaired). One ERROR (the archived zero-pair test of phase_c10 examines
+  3 of the 7 planes of D: five counts wrong) and one GAP (ten
+  dimension-three projected spaces never tested), repaired by
+  audits/scripts/audit_lb_phase_c_10_dim3.py (all 22 dimension-three
+  records excluded). Files touched by the auditor:
+  proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_10.md (three inline annotations and
+  "Auditor revision"), experiments/exterior-lb/phase_c10/README.md (note),
+  short entries in AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md. Scripts:
+  audit_lb_phase_c_10.py (about two minutes; 'brute N' and 'dump FILE'
+  options), audit_lb_phase_c_10_dim3.py (about two minutes). Lessons: (1)
+  comparing counts with results.txt is what exposed the error: always
+  reproduce the intermediate counts, not only the final one; (2) the
+  helper reduce() of the auditor scripts tests membership only, use nf()
+  for a normal form modulo a subspace. Setup: detached HEAD, 'git checkout
+  -B main origin/main'; add_repo not available; g++ available. Item 25
+  split into 25a and 25b. Next: item 25a (R034_GENERALIZATION_01.md,
+  LB34), then the first sections of 25b.
