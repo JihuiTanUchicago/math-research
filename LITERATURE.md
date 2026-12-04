@@ -353,3 +353,7 @@ Round 840: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant p
   tensor RANK is FPT in the rank over a fixed finite field. No analogue for subrank found.
 Conclusion: R210 (W[1]-hardness of Q(T) >= r for sparse unbounded-order tensors via Independent Set) is not found in
 the literature; it is close to folklore in spirit (Q = alpha on adjacency-type tensors with a free leg).
+- Round 858: Chen-Ye abstract details: for order-3 tensors over any field, GR is bounded by a quadratic polynomial in Q;
+  for fixed order, GR bounded by a function of Q over algebraically closed fields and over bounded-degree extensions
+  (mild characteristic condition); also partition-rank and analytic-rank bounds in terms of Q; answers a question of
+  Kopparty-Moshkovitz-Zuiddam and a gap question of Derksen-Makam-Zuiddam.

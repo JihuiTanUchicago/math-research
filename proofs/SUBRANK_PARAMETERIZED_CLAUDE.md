@@ -54,3 +54,33 @@ plus nothing: Q = 1 when nonzero; T = x (x) M + y (x) N: Q depends on the pencil
 canonical form with boundedly many block types up to multiplicities, giving an FPT rule for slice rank 2 in one
 direction); (2) generalise to slice rank s via pencils of s matrices (wild in general, so the argument must use only
 what a restriction to <r> sees).
+
+## Round 858
+
+(a) Chen-Ye (arXiv:2506.16132), from the abstract (formal statements not fetched): for fixed order, the geometric rank
+is bounded by a function of the subrank over a field extension of bounded degree (mild characteristic condition) and
+over every algebraically closed field; for ORDER THREE over ANY field, GR(T) <= a quadratic polynomial in Q(T); they also
+derive upper bounds for partition rank and analytic rank in terms of subrank. With Q <= GR <= SR (KMZ) this puts Q, GR
+(and, through their partition-rank bound, SR) within polynomial factors of each other at order 3.
+
+(b) Slice rank <= 2 (and in general): since Q(T) <= SR(T), a tensor of slice rank s has Q <= s, so for s < r the answer
+is 'no' and for r <= s <= s0 the threshold r is bounded by s0; R141 then decides Q >= r over F_q in time n^{O(q s0^3)},
+polynomial for fixed s0 but not FPT in r. The Kronecker form of a two-matrix pencil is not needed for this; it would only
+matter for an FPT algorithm whose dependence on n is uniform, which the bounded-slice-rank structure alone does not give
+(e_1 (x) I_n has slice rank 1 and unbounded dimensions; a restriction to <r> uses r-dimensional quotients only, so the
+question is whether those quotients can be enumerated in f(r, q) poly(n) time).
+Consequence for the FPT question at order 3 (from Chen-Ye plus Q <= SR): Q(T) >= r is guaranteed once SR(T) is larger
+than the partition-rank bound at r - 1, and impossible once SR(T) < r; the hard instances are those of slice rank
+between r and poly(r). Deciding slice rank is itself NP-hard (R100), so this is a structural statement, not yet an
+algorithm.
+
+(c) Bounded degree gives FPT for nu_ind (used in the Round 857 observation). If every coordinate value lies in at most
+D cells, picking a cell x into an induced matching forbids only cells sharing a value with x (at most 3(D - 1)) and
+cells w for which some third cell y would be surrounded by {x, w} (y shares a value with x and with w: at most
+3(D - 1) choices of y and at most 2(D - 1) choices of w for each): at most c(D) cells. Hence a greedy choice finds an
+induced matching of size k whenever the support has more than (c(D) + 1) k cells... only if the remaining picks are not
+forced into surround conflicts with three picks; with surround conditions involving three picks (y with its three
+values in three different picks) the greedy argument needs the forbidden set of a PAIR of picks; the number of cells
+y adjacent to two given picks is bounded, so the 'kill' set of each new pick relative to all previous picks is at most
+c'(D) k. Taking N > c''(D) k^2 cells gives a size-k induced matching greedily; otherwise the support has O(k^2) cells
+and brute force takes f(k) time. So nu_ind >= k is FPT in k on supports of bounded value degree.

@@ -1124,3 +1124,17 @@ before using them (and note the characteristic condition). (3) error-prone: the 
 needs a citation or a one-line argument (greedy branching on bounded-degree conflict graphs).
 Next round: the slice-rank-2 case: decide Q(x (x) M + y (x) N) >= r via the Kronecker form of the pencil and show it is
 FPT (or polynomial); and fetch Chen-Ye's main theorem statements.
+
+Round 858 (queue item 10, round 3 of 10). Topic check: parameterized subrank (C658); Chen-Ye's abstract read; success
+would settle FPT status at fixed order. Done: Chen-Ye recorded (order 3: GR <= quadratic in Q over any field); the
+slice-rank case analysed (Q <= SR makes bounded slice rank an XP case via R141, not FPT); FPT of nu_ind for bounded
+value degree written (greedy with pair-kill sets, kernel of O(k^2) cells). pequalnp recheck (HEAD 62f3e68, 107036
+files): no overlap.
+Self-critique: (1) weakness: three rounds into item 10, the only theorem is R210 (unbounded order); the fixed-order
+question has no handle yet, and the bounded-slice-rank route reduces to enumerating r-dimensional quotients, which is
+the original problem. (2) literature: Chen-Ye's formal statements (constants, the partition-rank bound) were not read;
+the claim 'SR within poly of Q at order 3' rests on the abstract. (3) error-prone: the greedy FPT argument for nu_ind
+was revised mid-writing (pair-kill sets); it needs a clean statement before use.
+Next round: decide whether to continue item 10 (e.g. a W[1]-hardness attempt at order 4 from Multicoloured Clique with a
+non-private free leg, checking whether Q equals the R119 bound on the constructed supports by small exact computations),
+or to close it early with R210 and the structural remarks, and reallocate the remaining budget.

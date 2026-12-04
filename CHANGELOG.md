@@ -2226,3 +2226,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 855: queue item 9 closed early (6 of 10 rounds): conditional theorem R209 (Lemma K implies C642 and NP-hardness of order-3 subrank; Lemma F proved) in papers/partition_rank_hardness.tex; R207 overlap with R193 noted; PDF recompiled; item 10 opens in round 856.
 - Round 856: queue item 10 opened (parameterized complexity of subrank, C658); R210: W[1]-hardness and ETH lower bound for sparse 0/1 tensors of unbounded order (Q(T_G) = alpha(G)); pequalnp recheck, no overlap.
 - Round 857: parameterized subrank: literature check (AVZ, CGZ, KMZ, Chen-Ye 2025, Yang 2024), R210 not found published; observation that all known exact-value families are FPT at fixed order; FPT route via Chen-Ye outlined.
+- Round 858: parameterized subrank: Chen-Ye bounds recorded; bounded slice rank is an XP case; FPT of nu_ind for bounded value degree; pequalnp recheck, no overlap.
