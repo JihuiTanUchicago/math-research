@@ -1259,3 +1259,10 @@ Self-critique: (1) weakness: both F_2 and F_3 checks rely on R186 (uniform form)
 (2) literature: none; (3) error-prone: the orbit reduction uses only right GL_2 (x) GL_2 and left monomial matrices;
 a mistake in the generators would only enlarge the set of representatives, not lose a case, as long as every generator
 is a genuine symmetry (checked above).
+
+Round 870 (queue item 12, round 5 of 10). Topic check: independent checks of the subrank paper (unchanged). The
+referee session of round 866 is alive (it is writing check scripts in /tmp/rev: Appendix A, irreducibility, symmetry,
+pattern checks, d = 4 and d = 5 runs), so it was not relaunched. Theorem 2 already has exact checks from round 597
+(experiments/s22/r597_q4.py, cited in R119). pequalnp recheck done (see below). No edits to the paper.
+Self-critique: (1) weakness: two rounds spent waiting; if the report does not arrive by round 872, close item 12 with the
+own checks (F_2, F_3 for Theorem 6) and move to a research target. (2) literature: none. (3) error-prone: none new.
