@@ -1,0 +1,33 @@
+p 3 b reps (this part) 6171 u 40
+progress 0 / 6171 found 0 maxdim 12 skipped 0 21
+progress 200 / 6171 found 0 maxdim 12 skipped 0 27
+progress 400 / 6171 found 0 maxdim 12 skipped 0 32
+progress 600 / 6171 found 0 maxdim 12 skipped 0 35
+progress 800 / 6171 found 0 maxdim 12 skipped 0 39
+progress 1000 / 6171 found 0 maxdim 12 skipped 0 42
+progress 1200 / 6171 found 0 maxdim 12 skipped 0 45
+progress 1400 / 6171 found 0 maxdim 12 skipped 0 48
+progress 1600 / 6171 found 0 maxdim 12 skipped 0 52
+progress 1800 / 6171 found 0 maxdim 12 skipped 0 55
+progress 2000 / 6171 found 0 maxdim 12 skipped 0 59
+progress 2200 / 6171 found 0 maxdim 12 skipped 0 62
+progress 2400 / 6171 found 0 maxdim 12 skipped 0 66
+progress 2600 / 6171 found 0 maxdim 12 skipped 0 69
+progress 2800 / 6171 found 0 maxdim 12 skipped 0 72
+progress 3000 / 6171 found 0 maxdim 12 skipped 0 75
+progress 3200 / 6171 found 0 maxdim 12 skipped 0 79
+progress 3400 / 6171 found 0 maxdim 12 skipped 0 82
+progress 3600 / 6171 found 0 maxdim 12 skipped 0 85
+progress 3800 / 6171 found 0 maxdim 12 skipped 0 88
+progress 4000 / 6171 found 0 maxdim 12 skipped 0 91
+progress 4200 / 6171 found 0 maxdim 12 skipped 0 95
+progress 4400 / 6171 found 0 maxdim 12 skipped 0 98
+progress 4600 / 6171 found 0 maxdim 12 skipped 0 102
+progress 4800 / 6171 found 0 maxdim 12 skipped 0 105
+progress 5000 / 6171 found 0 maxdim 12 skipped 0 109
+progress 5200 / 6171 found 0 maxdim 12 skipped 0 112
+progress 5400 / 6171 found 0 maxdim 12 skipped 0 115
+progress 5600 / 6171 found 0 maxdim 12 skipped 0 119
+progress 5800 / 6171 found 0 maxdim 12 skipped 0 122
+progress 6000 / 6171 found 0 maxdim 12 skipped 0 126
+DONE p 3 reps 6171 found 0 maxdim 12 skipped 0 129

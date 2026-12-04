@@ -430,3 +430,14 @@ R187 alone, and generic members of a restriction family have full kernel support
 nu_ind = 2 (it cannot hold on supports with nu_ind = 3). pequalnp recheck (round 798): 'L-lib-11359 (#163473)', Outside
 L_meta 56786, V_meta 31870, L_lib 6555, R_meta 3949, L_pcx 539, L_gct 121, L_clb 112; 6 tensor/matching/induced-named
 files, unchanged; no overlap. Certified supports: 0.
+
+Round 799: R188 (PENDING AUDIT), exact finite-field decision of Q >= 3 at d = 4 through R186. For fixed b-vectors and
+u the equations offdiag(M_g) = u_g X are linear in (c, X); enumerating b (up to coordinate scaling and permutation)
+and projective u, solving, and enumerating the solution space for a nonzero R186 determinant decides Q(T_Z) >= 3 over
+F_p exactly, with no zero-pattern enumeration (experiments/s22/r799_ff.py, r799_run.sh). Seed-191 support: Q < 3 over
+F_2 (816 b-classes, 5 s) and over F_3 (12341 b-classes x 40 projective u, about 2 minutes on two cores, no solution
+space skipped, maximal dimension 12). Positive control {(0,0,0),(0,3,1),(1,1,1),(1,3,2),(2,2,2),(2,0,3),(3,1,3),(3,2,0)}
+(induced 3-matching): Q >= 3 found over F_2 and F_3. 30 sampled tight connected d = 4 supports with nu_ind = 2
+(r799_supports.txt): all Q < 3 over F_2 (consistent with the earlier F_2 checks of C642). The F_3 run over the 30
+supports is in progress (about 4 minutes per support). F_5 needs about 10^8 linear solves per support and requires a
+further reduction (for example also linear elimination of one b-vector).
