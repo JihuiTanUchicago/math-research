@@ -916,3 +916,17 @@ rank-2 edges should be checked explicitly. (2) literature: none. (3) error-prone
 for walks ending at a rank-2 value; a walk ending at gamma's own group p via p's other c-value was treated as p' = p and
 needs one line of care (q_p = r rank 2). Next round: check the R164 one-sided-path interaction and re-derive Sections
 5-6 with A1' in place; read r841_d6.txt.
+
+Round 842 (queue item 7, round 3 of 10). Topic check: orientation compatibility for Lemma F (carries Route B and all
+order-3 statements beyond d = 6); no literature; success moves Lemma F to 'proved, ready for audit'. Done: compatibility
+of A1' re-derived explicitly (reversing sigma changes only the coverage of gamma and of sigma's far end); general walk
+lemma (R205) and Section 5 re-derived with it (j-cell protection: the only exceptional route is Lemma 4.2's killer;
+cycles and 2-cycle children have no exceptional walks); d = 6 rerun: 53 of 53 dangerous models pass (the background job
+had been killed). Section 6 re-read: one item G4 (two typed-owner rank-2 groups joined by a typed segment) is asserted
+in 4.1 without proof. pequalnp recheck (HEAD d97fba4, 105975 files): file names about tensor rank, matching and GCT
+helpers, no file on subrank, induced matchings of tensor supports or Lemma F; no overlap.
+Self-critique: (1) weakness: G4 is a genuine unwritten case; until it is done Lemma F is not 'proved, ready for audit'.
+(2) literature: none. (3) error-prone: the claim in R205 (a) that R164's walks cannot meet sigma uses that R164's walks
+stop at rank-2 values; R164 was written for a single rank-2 group, so this is exactly where G4 lives. Next round: G4,
+first a census of its occurrences (d = 5, 6) and an RC5 check on them, then a proof (segment lemma: the joining groups
+are q_p, q_p''; at most two orientation constraints on a walk of length <= 2).

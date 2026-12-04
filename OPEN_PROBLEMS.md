@@ -562,3 +562,7 @@ dangerous A1 models at d = 5 (experiments/s22/r837_rule.py); proof pending, to b
 A1 update (round 841): Rule A1-R was false (F110); the correct repair is Rule A1-R' (the opposite-type group h avoids
 the j-cell's partner z), proved as Lemma A1' (R204, PENDING AUDIT). A1 is closed in the written proof; remaining: re-read
 Sections 5-6 with A1' in place.
+
+Round 842: walk lemma and Section 5 re-derived (R205). Open item G4 in Section 6: R164/R165 are proved for one rank-2
+group with a typed owner; two such groups p, p'' joined by a typed segment (groups in {q_p, q_p''}, length <= 2) are
+not treated in writing. Lemma F becomes 'proved, ready for audit' once G4 is done.

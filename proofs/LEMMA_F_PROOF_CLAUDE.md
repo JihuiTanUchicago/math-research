@@ -451,6 +451,77 @@ value lies on sigma except gamma, so reorienting sigma away from gamma changes n
 configurations never compete for one walk sigma: the other one's gamma* is a rank-2 value, excluded by (a).
 Data (experiments/s22/r841_rp.py, joint test: all opposite-type groups h of all dangerous configurations of a model
 forced to avoid z at once, rank-2 groups by RC5): d = 5, seed 8410, 14950 supports: 69 dangerous models, a PIM exists
-in all 69 (also per single h: 69 of 69); output r841_d5.txt. d = 6 running in background (r841_d6.txt).
+in all 69 (also per single h: 69 of 69); output r841_d5.txt. d = 6 (round 842 rerun after the background job was killed; seed 8411, 500 s, 9774 supports): 53 of 53 dangerous models
+admit a PIM, jointly and per h (r841_d6.txt).
 Status: gap A1 (F109) is closed in the written proof, PENDING AUDIT; Sections 5-6 must still be re-read with A1' in
 place (next round).
+
+## Round 842: a general walk lemma, Section 5 re-derived with it, and one item left in Section 6
+
+(a) Compatibility of A1' with the rest of H_b, re-derived (replaces the summary paragraph of round 841). Fix any valid
+orientation in which h covers gamma. Then g_1 = h covers gamma, so g_2 must cover v_1, ..., g_k covers v_{k-1}, and v_k
+is not covered by g_k. What lies beyond v_k: a path end; or a forced group whose admissible cell is not at v_k (by
+A1'(b)); a rank-2 value or a closing of sigma are excluded by A1'(a), (c); a cross-type sharing at v_k would make g_k's
+cell bad, against g_k free. In each case v_k is uncovered in the given orientation. Reversing sigma (g_t covers v_t)
+changes the covered set by exactly: gamma becomes uncovered, v_k becomes covered. New surround candidates: (i) the
+cell of g_t at v_{t-1} (now unpicked): its group is covered, its c-value v_{t-1} is covered by g_{t-1} for t >= 2, its
+b-value carries the vector e_{i_{g_t}}, whose partner is a type-b cell (two unit vectors e_{i_{g_t}}, e_{i_{g'}} equal:
+impossible), a type-c cell (bad, never picked), or a rank-2 cell (cross contact, g_t = q_p'', and R165 leaves that cell
+of p'' unpicked): so its b-value is uncovered; for t = 1 the cell is z, whose c-value gamma is now uncovered. (ii) the
+other cell at v_k, if any: a cell of a forced group f at v_k, which is vanishing (no condition, round 758 G2 (a)) or bad
+(its b-partner is a type-c cell, which is bad, so never picked). (iii) R164's one-sided-path conditions concern maximal
+typed walks from values of rank-2 groups with a typed owner; such a walk meeting an interior vertex of sigma would run
+along sigma to gamma, a rank-2 value reached through free typed groups, which A1'(a) excludes. So no constraint of
+R158, R164, R165 or Sections 4-5 changes. Done.
+
+(b) Walk lemma (generalises A1'). Let gamma be a c-value (dually b-value) whose c-vector has support S, and suppose no
+index in S is the SDR index of a type-b group. Let sigma be the maximal walk in H_b from gamma through free type-b
+groups g_1, ..., g_k. Then: no forced group is forced toward gamma along sigma; sigma is not closed through typed groups
+unless gamma's other edge is typed; and sigma reaches a value of a rank-2 group p' only in the exceptional case
+S = {i_p'}, k = 1, g_1 = q_p' of type b. Outside the exceptional case sigma can be oriented away from gamma
+compatibly with everything else (argument (a)).
+Proof. A forced source f toward gamma puts i_f (a type-b index) into S by 3.1: excluded. If sigma reaches v_k of p',
+each I_t = i_{g_t} lies in the support at gamma or at v_k (3.2 argument); I_t is not in S, so I_t lies in Pi_p', and
+I_t != i_p' (SDR), so all g_t = q_p' and k = 1. The c-vectors at gamma and v_1 agree outside i_{g_1} = j_p'; S does not
+contain j_p' (a type-b index), so S lies in supp(v_1) minus {j_p'}, within {i_p'}: S = {i_p'}.
+
+(c) Section 5 re-derived. Lemma 5.1' (j-cell protection). Let p be rank 2, off any owner cycle, with rank-2 owner r,
+taking its non-j-cell; x its j-cell. Then x is not surrounded.
+Proof. Pi_p = {i_p, i_r} consists of SDR indices of rank-2 groups, so the walk lemma applies to both values of x
+(H_c for the b-value, H_b for the c-value). The exceptional case needs a support exactly {i_r} = {j_p} and q_r typed
+of the walk's type; q_r has one type, so at most one value of x (call it beta, in coordinate B) is exceptional. Let
+alpha be the other value (coordinate A).
+Rank-2 partners: a value of x shared with a rank-2 cell has its vector in Pi_p cap Pi_p' (2.1(b)): r's i-cell w_r
+(vector exactly e_{j_p}), or a sibling's j-cell; a child's j-cell would need x's vector exactly e_{i_p}, impossible
+by S2 since x has a vector exactly on {j_p}. A sibling's j-cell is unpicked (5.1' applied to it), except for a sibling on
+an owner cycle of length >= 3 (then r is on that cycle; see 5.2').
+Case 1: alpha is safe (no partner, an unpicked partner, or a typed partner whose walk is oriented away). Done.
+Case 2: alpha is covered by a picked rank-2 cell, i.e. alpha is shared with w_r and r picks w_r. Then beta must be safe.
+beta's partner is not w_r (a cell shares at most one value with x). A sibling partner is unpicked. A typed partner whose
+walk is not exceptional is oriented away. Exceptional: q_r typed joins beta to a value of r. If that value is on w-bar_r:
+by S1 at r (w_r's vector in coordinate A is exactly e_{i_r}), w-bar_r's vector in coordinate B is supported in {j_r};
+but the vectors at q_r's two values agree outside i_{q_r} = j_r and beta's vector is e_{i_r}, so w-bar_r's coordinate-B
+vector contains i_r: contradiction. So q_r joins beta to w_r's coordinate-B value: w_r is a killer (Lemma 4.2), r takes
+w-bar_r, contradicting 'r picks w_r'. Hence Case 2 always leaves beta safe.
+When r takes w-bar_r by the killer rule, x and w_r are both unpicked and share alpha, so alpha is uncovered and both x
+and w_r are safe (this answers the round-839 surround question for the genuine killer case; the round-839 worry came
+from the extended killer rule, which is false, F110).
+Lemma 5.2' (cycles). For an owner cycle of length >= 3 each group c takes its non-i-cell. Every plane Pi_c consists of
+SDR indices of rank-2 groups and q_c is rank 2, so the walk lemma applies with no exceptional case to every value of
+every cycle cell and every child j-cell: all typed walks from these values are oriented away. The rank-2 interactions
+are those of R171 and 5.1' (a sibling on the cycle picks its non-i-cell, which may be its j-cell and cover a value of
+x; then x's other value has partner w_r, unpicked since r takes its non-i-cell, or a typed partner with a non-exceptional
+walk). 2-cycles: G1 (round 758) handles the rank-2 sharings; typed partners of child j-cells and pair cells are
+non-exceptional (both planes are {i, j}, owners rank 2), so oriented away.
+Disjointness: each non-exceptional walk contains exactly one rank-2 value (its start), so walks from different starts
+are disjoint and the reorientations of (a) commute.
+
+(d) Section 6, re-read. Picked rank-2 cells of groups with a rank-2 owner: their non-j-cell has no vector exactly on
+{j_p} (S3), so no exceptional walk starts there; typed walks from its values are oriented away (distinctness). Groups
+with a typed owner: R164, R165 and Lemma 4.2 (now with its first sentence justified by the walk lemma: a value of a
+child's j-cell is taken through typed groups only via a non-exceptional walk, which is oriented away, or via the
+exceptional q, which is 4.2's killer route). Typed groups among themselves: R158 (2).
+Item left (G4): R164/R165 are stated for one rank-2 group with a typed owner; when two rank-2 groups p, p'' both have
+typed owners and a typed segment (length <= 2, groups in {q_p, q_p''}) joins their values, the two R164 choices
+interact. The written proof (4.1) asserts the extension without proof. G4 is not related to A1; it is the next step.
+Status of item 7: A1 closed (R204 plus this round's walk lemma, R205); Section 5 re-derived; Section 6 has the item G4.
