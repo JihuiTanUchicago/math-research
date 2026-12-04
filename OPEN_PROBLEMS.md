@@ -526,3 +526,6 @@ so it is weaker. Use for (H_F) (R201): with W_m, an unsatisfiable R136 instance 
 cover-tight remainder after removing m parts; (H_F) then follows if for the chosen decomposition every removal of m
 parts leaves a leg part without a perfect induced matching (with Lemma F, R172) or containing an R200-type non-full
 piece; this last condition is combinatorial (perfect induced matchings are 2-SAT, R146).
+
+W_k update (round 823): the image version is false (F106), and per-leg conditions do not suffice for the unsatisfiable
+8-clause instance (F107, sampled). Needed in addition: gluing of the per-leg perfect induced matchings (mixed Lemma F).

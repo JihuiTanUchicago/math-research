@@ -702,3 +702,16 @@ Self-critique: (1) weakness: everything after R200 depends on W_k and Lemma F (R
 (2) literature: removal lemmas for slice decompositions may exist (Karam 2024); read before proving. (3) error-prone:
 C_k uses nu_ind(part) = number of slices as the perfect-induced-matching test, which is exact only when each part's
 cells lie in distinct slices of that leg (true for these decompositions); state this when writing it up.
+
+Round 823 (queue item 5, round 1 of 10). Topic check: W_k (wasted parts). Expert interest: deficiency structure of
+restrictions to unit tensors. Status change if proved: (H_F) reduced to checkable conditions.
+Done: F106 (image version of W_1 false over F_2 and F_3 at r = 2, exhaustive); F107 (per-leg condition C_k too weak on
+the unsatisfiable 8-clause instance: max min-removal 6 < 9 over 1500 sampled decompositions; ILP r823_ck.py validated).
+Consequence: W_k is not enough; item 5 must include the cross-leg gluing (mixed Lemma F). Karam 2308.07101 still to read.
+Self-critique: (1) weakness: item 5's payoff shrank; W_k + gluing together are close to C642 itself, so the route may
+be circular in difficulty. (2) literature: Karam's paper not yet read (third postponement; do it next round first).
+(3) error-prone: F107 samples 1500 of 52488 decompositions and only structured ones (cycle parity pairing); a cleverer
+decomposition may do better; run all 52488 in the background next round.
+Next round: read Karam; run r823_ck.py on all structured decompositions in the background; decide whether to keep
+item 5 or switch (protocol topic check), e.g. to the gluing statement for deficiency 0 (mixed Lemma F), which is a
+clean any-field statement with R199 as the first half.

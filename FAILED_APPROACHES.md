@@ -523,3 +523,20 @@ decompositions; consistent with R200) but no k = 1 (correct: Q = q - 1 there), a
 instance with k = 1 (6 of 72) but not k = 2 (correct: Q = 12 = q - 2). So W_1 plus Lemma F plus R199 would give Q = 12
 for the two-clause instance over every field. Not a failure of the route; the budget ended. Decision: item 3 stands as
 'conditional theorem R201, base case R200, waits for audit'; W_k becomes a new subgoal (queue item 5).
+
+## F106 (round 823): the image version of the wasted-parts lemma is false
+
+W_1 would follow from: if <r> = Y_1 + ... + Y_{r+1} with each Y_s of slice rank <= 1, then Q(<r> - Y_s) = r for some s.
+False already for r = 2: exhaustive enumeration over F_2 (1062 decompositions, 63 with no such s) and F_3 (27100, 1368)
+(experiments/s22/r823_img.py; e.g. over F_2 the decomposition printed first there). So a proof of W_k must use the
+freedom of T before restriction (the parts are coordinate slices of T), not only the image decomposition of <r>.
+
+## F107 (round 823): per-leg perfect matchings are too weak for unsatisfiable instances
+
+The combinatorial condition C_k of OPEN_PROBLEMS 'W_k' only asks each leg part of the remainder to have a perfect
+induced matching (what R199 + Lemma F give). For the unsatisfiable 8-clause instance (q = 56, t = 48) (H_F) needs
+C_8, i.e. every structured decomposition... at least one with minimum removal >= 9. ILP over 1500 of the 52488
+structured decompositions (experiments/s22/r823_ck.py, validated on the 1- and 2-clause instances against
+r822_cond.py): the maximum of the minimum removal is 6. So W_k + R199 + Lemma F alone cannot give (H_F) on this
+instance (for these decompositions); a gluing statement across legs ('mixed Lemma F', COVER_RIGIDITY note) is needed
+in addition.
