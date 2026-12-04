@@ -131,6 +131,8 @@ by the literature, and the proof step most likely to be wrong. The next round st
 13. NEXT (from round 874, budget 10 rounds): write the consistency lemma G873 for Lemma F (case table over owner type,
    cross contact, killer, child/sibling relations, cycle membership), with a SAT check of each case at the pattern level;
    if not closed within budget, Lemma F stays a conditional statement in both papers.
+   Round 874: G873 written (R214, Lemma B-cons) in round 1 of the budget; independent review launched
+   (proofs/REVIEW_CONS_AGENT.md); remaining rounds: process that review, then fix or extend.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

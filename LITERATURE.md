@@ -372,3 +372,5 @@ tensors and algebras, arXiv:2604.19872 (April 2026): border subrank of k-fold ma
 [Str87, KMZ20]); no statement on the (non-border) subrank Q(<n,n,n>) and no subrank/border subrank gap for matrix
 multiplication (first 100k of 147k characters read). KMZ (Discrete Analysis 2023): (border) subrank of m x m matrix
 multiplication at most ceil(3m^2/4). Searches for an exact value of Q(<2,2,2>) or Q(<3,3,3>) found none (2026-12-04).
+
+Round 874: de Seguins Pazzis, A connection between Schur and Dieudonne's theorems on spaces of bounded rank matrices, arXiv:2409.19631, Theorem 1.1: Dieudonne's Theoreme 1 over an arbitrary field (affine subspaces of M_n(F) without invertible matrices have dimension <= n^2-n; equality: common kernel vector, or for transposes, or the affine exception n = |F| = 2). Used for Step 2-3 of R211 (citation fixed after the mmn review).

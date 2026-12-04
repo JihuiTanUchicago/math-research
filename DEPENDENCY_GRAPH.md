@@ -628,3 +628,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R212 <- R211 (+ explicit induced matching); Q(<3,3,3>) = 6.
 - Round 873: R172 (Lemma F) note: written gap G873 (consistency lemma for several rank-2 groups) found by the independent review; R209/thm:condK now conditional on Lemma F and Lemma K.
 - R213 <- SAT computation (experiments/s22/r873_im_nnn.py); compared with KMZ upper bound.
+- R214 <- Appendix B lemmas (onepath, nocross, cross, killer, G4, jcell, cycles, G1), R172.

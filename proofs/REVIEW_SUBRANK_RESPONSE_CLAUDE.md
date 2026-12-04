@@ -44,3 +44,17 @@ requirements on typed walks. Evidence: three combinations checked by hand in the
 reduced pattern on tight connected two-cell-group supports without a perfect induced matching (d = 3: 512 tight supports,
 d = 4: 96,960, exhaustive; d = 5: 66,728 tight in a 300,000 sample); earlier full-restriction checks R160, R173 (d <= 6).
 Consequence: Theorem thm:condK of the short paper is now stated as conditional on Lemma F and Lemma K.
+
+## Round 874: response to proofs/REVIEW_MMN_AGENT.md (Theorem thm:mmn)
+
+| Issue | Verdict | Action |
+|---|---|---|
+| Steps 1, 2, 4 and the induced matching | checked by the reviewer, no issue | none |
+| Step 3 citation: Dieudonne equality case over every field | confirmed (citation gap, statement true) | cite Dieudonne Theoreme 1 and arXiv:2409.19631 Theorem 1.1 (affine exception only for n = |F| = 2); unused bibitem dSP removed |
+| Step 2 does not need Dieudonne (Step 1 gives det|_V nonzero) | confirmed (remark) | kept as is (harmless) |
+| Border subrank 7 asserted without citation | confirmed | Strassen (lower) and KMZ (upper) cited in the theorem |
+
+Reviewer's computations (scripts in experiments/s22/review873_mmn/): no restriction of <3,3,3> to <7> over F_2 (exhaustive over the 17 orbits); singular 6-dimensional subspaces of M_3(F_2): 14, all with a common kernel or left-kernel vector. R211/R212 unchanged.
+
+## Round 874: G873
+Closed in writing by Lemma B-cons (R214); independent review launched (proofs/REVIEW_CONS_AGENT.md).
