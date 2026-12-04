@@ -62,3 +62,17 @@ requires.
 Test plan (round 917): take the hard codimension-one F2/F3 cases of C698 (every optimal restriction with non-diagonal group
 matrices), compute U and the component structure of S, and check (i) how many cycle components carry nonzero terms,
 (ii) whether U meets the coordinate subspaces of the deletable groups in a way visible from the monomials.
+
+## Round 916: K-I2, how common is the acyclic case
+Test experiments/s22/r916_acyclic.py on the complete d = 5 census (r722_out/data.pkl), output r916_acyclic.txt:
+conn_lin 64341, without PIM 43095, of which the (b, c) bipartite graph is acyclic for 37462 (36847 of them tight);
+among the first 2000 cyclic ones without PIM, 1832 are tight. So the acyclic case is the bulk (about 87% of the supports
+without a PIM at d = 5), not a corner case: proving C642 / Lemma K for acyclic (b, c) graphs would be a substantial new
+case, and in that case every minor of the pencil S(Phi) is a single monomial (a matching of a path forest).
+Known-results check: no result on subrank of tensors whose slice pencil has a forest support pattern was found in the
+searches of rounds 911 and 913; a targeted search is due before any claim.
+Next (round 917): (1) targeted literature search (sparse/forest support patterns, 'tree tensors', subrank of
+bidiagonal pencils); (2) for acyclic supports, attempt: with all minors monomial, the identity
+t_1 ... t_r = sum_{I,J} det B[:,I] det C[:,J] m_{IJ}(Phi) on U forces each monomial m_{IJ} that survives to be a product
+of r coordinates of U; aim to show U is spanned by coordinate vectors after changing (B, C) (Lemma K), first on d = 4
+acyclic tight supports with Q < d by computer over F2/F3.

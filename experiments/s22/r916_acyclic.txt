@@ -1,0 +1,1 @@
+orbits reached 15 {'conn_lin': 64341, 'nopim': 43095, 'nopim_acyc': 37462, 'nopim_acyc_tight': 36847, 'nopim_cyc_tight': 1832, 'tight_checked_cyc': 2000} time 40
