@@ -41,7 +41,8 @@ that is not an auditor commit.
 | 24c-4 | EXPLICIT_LOWER_BOUNDS_PHASE_C_04.md (LB17, LB18) | done | 2026-12-04 | blob dbd7868add (HEAD 352425a) | no gap found; all finite data of LB17 (p = 3 complete, three p = 5 directions) and LB18 reproduced by an independent implementation | Z3 runs and walks are not evidence and were not re-run |
 | 24c-5 | EXPLICIT_LOWER_BOUNDS_PHASE_C_05.md (LB19 to LB21) | done | 2026-12-04 | blob 8570093ad5 (HEAD 2c42f4e) | no gap found; every finite datum (ranks of mu_j, equation (1) on all 255 + 10,795 + 97,155 subspaces, the 13 / 43 / 42+1 cases of LB21) reproduced by an independent C program | machine test of 'gamma_2 determines K' in a small analogue; positive control for the relative one-product solver |
 | 24c-6 | EXPLICIT_LOWER_BOUNDS_PHASE_C_06.md (LB22 to LB24) | done | 2026-12-04 | blob ae02d832a3 before the auditor remark (HEAD 2c42f4e) | no gap found; all 10,795 planes of LB23 reproduced (sole survivor span(f_0,f_1), dim 46, fiber 659); exceptional plane and the 28 slices of LB24 reproduced; one remark (uniform proof of LB24 for all groups) | positive control for the LB22 test with a planted rank-six lift |
-| 24c-7 | EXPLICIT_LOWER_BOUNDS_PHASE_C_07 to _C_10 (hand lemmas; cheap scripts only; C_07 = LB25, LB26 has a heavy C++ enumeration: audit the structural lemma, the completeness argument and LB26 by hand, reproduce the 384 records only if cheap) | no | | | | |
+| 24c-7 | EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md (LB25, LB26) | done | 2026-12-04 | blob fd01ed74a4 before the auditor remark (HEAD dbc3354) | no gap found; structural lemma confirmed on all 788,035 subspaces; the whole enumeration re-implemented independently, all counts reproduced (5004, 1788, 9,550,572, 384, 0), final test strengthened to T_a in W.B; certificate, (rho, r) table and rank-two lemma checked; one clarification (gamma_2(lB) = 0 for a cubic) | kappa = 4 or 5 open; hand argument 'B inside P_a' has no independent machine test |
+| 24c-8 | EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md, _C_09.md, _C_10.md (hand lemmas; cheap scripts only; scripts in experiments/exterior-lb/phase_c8, phase_c9_*, phase_c10) | no | | | | |
 | 25 | R034_GENERALIZATION_01.md, R034_GENERALIZATION_CLAUDE_01.md | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
@@ -208,3 +209,14 @@ that is not an auditor commit.
   starting with EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md (LB25, LB26: probably
   one run by itself; attack the structural lemma, the claim 'the image of
   B_{a,j} is exactly d_{a,j}', and the (rho, r) table of LB26).
+- 2026-12-04, run 16: item 24c-7 (Phase C file 07 only; item split, files
+  08 to 10 are now item 24c-8). No GAP or ERROR. Proof file touched by the
+  auditor: EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md (appended "Auditor
+  revision", one clarification and the reproduction record). Scripts:
+  audits/scripts/audit_lb_phase_c_07.c (gcc -O2; about a minute; argument
+  'control' runs a planted positive control on one triple) and
+  audits/scripts/audit_lb_phase_c_07.py (seconds). Setup: detached HEAD,
+  'git checkout -B main origin/main'; add_repo not available. Lesson: an
+  unrestricted control run hit the 10 minute tool limit; always bound a
+  new run with 'timeout 100'. Next: item 24c-8, starting with
+  EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md and _C_09.md (LB30 is in C_09).

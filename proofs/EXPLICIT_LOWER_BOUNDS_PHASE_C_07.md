@@ -39,3 +39,22 @@ For comparison, the existing four-product witness has projection dimensions (6,8
 ## Next direction and limits
 
 LB25 and LB26 are genuine global conditions, unlike intersection exclusions relative to one known witness. They eliminate the zero-pure-lift case of the graded elimination strategy, but do not show that all remaining projected kernel lifts of ranks two, four and six are impossible. Prioritize classifying the rank-two case with four-dimensional combined support, then degree-one feasibility for rank-four and rank-six kernel lifts. The exact ordinary interval is still 3≤σ(Q3)≤4; no asymptotic superlinear lower bound or general O(p) construction. No claim of external priority. 
+
+## Auditor revision (2026-12-04, second AI audit, run 16)
+
+No statement changed. Details: audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_C_07.md.
+
+1. (Clarification, LB25 completeness.) gamma_3 is applied to a cubic. The
+   addition rule of R010 holds for every element without constant term;
+   the additional fact used is gamma_2(lB) = 0 for l linear and B
+   quadratic. Proof: write lB as the sum of x_i B over the variables x_i
+   of l; gamma_2(x_i B) = 0 since all monomials of x_i B contain x_i, and
+   the cross terms x_i x_k B^2 vanish because B^2 = 0. Hence
+   gamma_3(l_1B_1 + l_2B_2 + l_3B_3) = l_1B_1 l_2B_2 l_3B_3.
+2. (Independent reproduction.) The structural lemma was confirmed over all
+   788,035 three-dimensional subspaces of F_2^9, and the whole enumeration
+   was re-implemented from the text (audits/scripts/audit_lb_phase_c_07.c):
+   all counts agree (5004, 1788, the histogram, 9,550,572, 384). For the
+   384 records the auditor tested the stronger condition T_a in W.B (all
+   linear forms, not only L_a): it fails for a = 1 and a = 2 on every
+   record. The 384 records span 381 distinct spaces B.
