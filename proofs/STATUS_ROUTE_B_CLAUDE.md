@@ -967,3 +967,18 @@ walks only at rank-2 values, 3.4, 3.5, 4.6) must be stated explicitly in Section
 4.4 (c) 'no forcing reaches w-bar' was copied from R168 Step 4 (two-group setting); with more rank-2 groups the walk
 from w-bar's values must be checked with 3.4 (its support {i_p, j_p} contains j_p = i_q, a typed index). Next round:
 Section 5, and the check in (3).
+
+Round 846 (queue item 8, round 3 of 10). Topic check: consolidated Lemma F proof (audit prerequisite; no literature;
+success moves Lemma F to 'in paper'). Done: (a) 4.4' proves that w-bar (the killer's partner) is reached by no typed
+forcing and no exceptional walk also with other rank-2 groups present (H_c side by 3.4, which applies since supp b_wbar
+has two elements and no type-c index; H_b side directly: a forced source must be q, which is not on the walk, and a
+segment to a rank-2 p' would force q_p' = q); (b) Section 5 written in full: 5.1 j-cell protection, 5.2 walks at cycles,
+5.3 decoupling of cycles (R170), 5.4 cycles of length >= 3 (R171), 5.5 2-cycles and the parity support (R169, where
+tightness enters), 5.6 2-cycles with children (G1). pequalnp recheck (HEAD c04ffc7, unchanged since round 844): no
+overlap.
+Self-critique: (1) weakness: 5.6 (G1) still rests on a finite check (53 abstract configurations, r758_g1c.py) plus a
+non-tightness certificate for 2 of them; the appendix must present that check as a lemma with the explicit list or a
+human-readable case split. (2) literature: none. (3) error-prone: 4.4' (2) assumes the H_b walk from c_wbar starts with a
+free group; if the first group is forced pointing toward c_wbar, its index lies in {j_p}, so it is q, excluded as shown;
+this line should be added explicitly. Next round: Section 6 (assembly; explicit reduction of R164/R165 to the general
+setting; G2 bookkeeping), and the 4.4' line in (3).

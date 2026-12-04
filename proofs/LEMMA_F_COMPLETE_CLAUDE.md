@@ -3,7 +3,7 @@
 Status: PENDING AUDIT. This file collects, in one place and in logical order, the proof of Lemma F written over rounds
 692-843 (proofs/SLICE_STRENGTH_FQ_CLAUDE.md, proofs/LEMMA_F_PROOF_CLAUDE.md), with the corrections of the self-audit
 (rounds 832-843: gap A1 closed by R204, R205; item G4 by R206). It is meant to be read without the history files.
-Queue item 8 (rounds 844-853) builds it section by section; sections marked SOURCE are not yet copied in full (Sections 0-4 written: rounds 844-845).
+Queue item 8 (rounds 844-853) builds it section by section; sections marked SOURCE are not yet copied in full (Sections 0-5 written: rounds 844-846).
 
 Statement. Let Z be a support with d first-coordinate values (groups), every value in at most two cells, two cells
 sharing at most one value (linear), and let T_Z be the tensor with support Z and nonzero entries (any field). If Z is
@@ -233,6 +233,19 @@ would need a vector exactly on e_{j_p} in the other coordinate). With p on w-bar
 a value, which is therefore uncovered: both are safe. (d) Without a killer, x_r is safe whatever p takes, and p follows
 4.2/4.3.
 
+4.4' (w-bar in the presence of other rank-2 groups; round 846). Say the killer route is through q of type b (the type-c
+case is dual), so c_wbar is exactly e_{j_p} and supp b_wbar = {i_p, j_p}. (1) H_c side: supp b_wbar contains no SDR
+index of a type-c group (i_p is p's, j_p is q's and q is type b) and has two elements, so the walk lemma 3.4 applies
+with no exceptional case: the typed walk from b_wbar is reversed away from it. (2) H_b side: a free type-b walk from
+c_wbar has first group sharing c_wbar, which is not q (q's two c-values are c_w and c_{x_r}, both different from c_wbar
+by linearity: w and w-bar share their group, x_r and q already hold c_{x_r}). A forced source f on it has i_f in
+supp c_wbar = {j_p}, so f = q, which is not on the walk: none. If the walk reached a value of a rank-2 group p', its
+groups would lie in {q_p, q_p'} minus {q} (3.2), hence all equal q_p' with k = 1, and the vectors at the two ends
+would agree outside i_{q_p'}: j_p lies in Pi_p', so j_p = j_p' (j_p = i_p' would make p' = q typed), and then q_p' = q:
+contradiction. So the walk ends at a path end or a forced group pointing away, and it is reversed away from c_wbar (3.5).
+(3) Cross contact of q with w-bar needs b_wbar exactly on e_{j_p}: no. Hence w-bar can be picked with both values
+uncovered by typed groups, also when other rank-2 groups are present.
+
 4.5 Several children (G3, round 758). Every killer is the i-cell w of p (it shares a value with a child's j-cell,
 whose vector there is on e_{i_p}). If some child is killed, p takes w-bar, which has no vector exactly on e_{i_p} and
 shares nothing with any child; a cross contact of q with w-bar would need its contact-coordinate vector exactly on
@@ -255,8 +268,81 @@ q'', X1 (at v), X2 (at a'') of q: one of (Y1, X1), (Y2, X2), (Y1, X2) keeps both
 shares u's c-value; (Y2, X2) unless Y2 shares u'''s c-value; otherwise (Y1, X2), since those values then lie only in
 unpicked cells). The choice is local: the edges of p and p'' point away from a, a'' (non-j-cells picked).
 
-## 5. Groups with a rank-2 owner, cycles  [SOURCE: Lemma 5.1' and 5.2' (round 842 (c)), R169-R171, G1 (round 758).
-To be copied in full in round 846.]
+## 5. Groups with a rank-2 owner, and owner cycles
+
+5.1 Lemma (j-cell protection; R205 (2), round 842). Rule: an off-cycle rank-2 group with a rank-2 owner, and every leaf
+of the owner forest, takes its non-j-cell.
+Statement. Let p be rank 2, off any owner cycle, with rank-2 owner r,
+taking its non-j-cell; x its j-cell. Then x is not surrounded.
+Proof. Pi_p = {i_p, i_r} consists of SDR indices of rank-2 groups, so the walk lemma applies to both values of x
+(H_c for the b-value, H_b for the c-value). The exceptional case needs a support exactly {i_r} = {j_p} and q_r typed
+of the walk's type; q_r has one type, so at most one value of x (call it beta, in coordinate B) is exceptional. Let
+alpha be the other value (coordinate A).
+Rank-2 partners: a value of x shared with a rank-2 cell has its vector in Pi_p cap Pi_p' (2.1(b)): r's i-cell w_r
+(vector exactly e_{j_p}), or a sibling's j-cell; a child's j-cell would need x's vector exactly e_{i_p}, impossible
+by S2 since x has a vector exactly on {j_p}. A sibling's j-cell is unpicked (5.1' applied to it), except for a sibling on
+an owner cycle of length >= 3 (then r is on that cycle; see 5.2').
+Case 1: alpha is safe (no partner, an unpicked partner, or a typed partner whose walk is oriented away). Done.
+Case 2: alpha is covered by a picked rank-2 cell, i.e. alpha is shared with w_r and r picks w_r. Then beta must be safe.
+beta's partner is not w_r (a cell shares at most one value with x). A sibling partner is unpicked. A typed partner whose
+walk is not exceptional is oriented away. Exceptional: q_r typed joins beta to a value of r. If that value is on w-bar_r:
+by S1 at r (w_r's vector in coordinate A is exactly e_{i_r}), w-bar_r's vector in coordinate B is supported in {j_r};
+but the vectors at q_r's two values agree outside i_{q_r} = j_r and beta's vector is e_{i_r}, so w-bar_r's coordinate-B
+vector contains i_r: contradiction. So q_r joins beta to w_r's coordinate-B value: w_r is a killer (Lemma 4.2), r takes
+w-bar_r, contradicting 'r picks w_r'. Hence Case 2 always leaves beta safe.
+When r takes w-bar_r by the killer rule, x and w_r are both unpicked and share alpha, so alpha is uncovered and both x
+and w_r are safe (this answers the round-839 surround question for the genuine killer case; the round-839 worry came
+from the extended killer rule, which is false, F110).
+5.2 (walks at cycles). For an owner cycle of length >= 3 each group c takes its non-i-cell. Every plane Pi_c consists of
+SDR indices of rank-2 groups and q_c is rank 2, so the walk lemma applies with no exceptional case to every value of
+every cycle cell and every child j-cell: all typed walks from these values are oriented away. The rank-2 interactions
+are those of R171 and 5.1' (a sibling on the cycle picks its non-i-cell, which may be its j-cell and cover a value of
+x; then x's other value has partner w_r, unpicked since r takes its non-i-cell, or a typed partner with a non-exceptional
+walk). 2-cycles: G1 (round 758) handles the rank-2 sharings; typed partners of child j-cells and pair cells are
+non-exceptional (both planes are {i, j}, owners rank 2), so oriented away.
+Disjointness: each non-exceptional walk contains exactly one rank-2 value (its start), so walks from different starts
+are disjoint and the reorientations of (a) commute.
+
+
+5.3 Owner cycles decouple (R170). Let C be an owner cycle (closed under the owner map), I_C its SDR indices; every plane
+Pi_c (c in C) lies in I_C. A typed forcing toward a value of C, or a typed cross contact, would need an index in I_C,
+i.e. a group of C: none. A segment (3.2) between values of groups of C has interior among their owners, which lie in C:
+length 0. So in H_c' and H_b' typed edges never lie between two rank-2 edges of C and are oriented away from C's
+values (3.4 with no exceptional case), and the conditions on C's picks are: distinct values and no unpicked cell of C
+with both values taken by picks of C (children of C are handled by 5.1 and G1 below). Vectors of different cycles live
+on disjoint index sets, so different cycles share no values.
+
+5.4 Cycles of length m >= 3 (R171). C = (p_1, ..., p_m), S_{p_t} = {i_t, i_{t+1}} (indices mod m). Rule: each p_t takes
+its non-i-cell (either cell if it has no i-cell). The planes of p_s, p_t meet only when adjacent, in <e_{i_{t+1}}> for
+(p_t, p_{t+1}). So a value of p_t is shared backward only through a vector exactly on {i_t} (its i-cell) and forward only
+through a vector exactly on {i_{t+1}}, which for p_{t+1} is its i-cell. Distinctness: two picked cells sharing a value
+would be adjacent picks, the later one being an i-cell: excluded. Inducedness: the unpicked cell u of p_t is its i-cell;
+by (S2) its other vector is not exactly on {i_{t+1}}, so u shares values only backward with p_{t-1}, and it cannot share
+both values with one cell, so at most one of its values is taken; if p_t has no i-cell, its unpicked cell shares only
+forward, with the (unpicked) i-cell of p_{t+1}. Tightness is not used.
+
+5.5 2-cycles (R169). p, p' with S_p = S_p' = {i, j}. By 5.3 the feasible choices are exactly the pair-local ones L (the
+two picks have distinct values and neither unpicked pair cell has both values among the picks' values). L is empty only
+when the four cells share values in the crossed perfect pattern x1 = (b1, c1), x2 = (b2, c2), y1 = (b1, c2),
+y2 = (b2, c1), i.e. the parity support {(0,0,0), (0,1,1), (1,0,1), (1,1,0)}, which is not tight (alpha + beta + gamma = 0
+on it forces gamma_0 = gamma_1); subsets of tight supports are tight, so L is nonempty. This is where tightness enters.
+
+5.6 2-cycles with children (G1, round 758).
+G1 (2-cycle {p, p'} on {i, j} with children). By S3 the cells with a vector exactly on e_i are x (the i-cell of p) and
+y (the j-cell of p'), those exactly on e_j are x-bar (the j-cell of p) and y-bar (the i-cell of p'). A child r of p has
+j_r = i, and its j-cell u can lose both values to the pair only if both vectors of u lie exactly on e_i (a vector not in
+the plane {i, j} is shared with neither pair group, Lemma 2.1); then u shares its b-value with one of x, y and its c-value
+with the other. Children of p' do the same with x-bar, y-bar. So a child of p is killed only by the pair choice (x, y)
+and a child of p' only by (x-bar, y-bar), and each value slot of a pair cell serves at most one child. Finite check
+(experiments/s22/r758_g1c.py): over all 53 abstract configurations (children using the allowed slots (x, y), (y, x),
+(x-bar, y-bar), (y-bar, x-bar) as (b-source, c-source), plus all pair sharings of the remaining slots), a pair-local
+choice protecting all children exists except in 2 configurations. Both contain a 6-cell sub-support that is not tight
+(r758_g1d.py): for {(0,2,2), (0,3,3), (1,3,4), (1,4,2), (2,2,4), (3,4,3)} the sum of the tightness equations of cells
+1, 3, 6 minus those of cells 2, 4, 5 gives alpha_3 = alpha_2. (Both realize the four rules locally, so tightness is
+really used here, as in R169.) Hence on tight supports a protecting pair-local choice exists. G1 closed.
+
+Typed partners of the values of child j-cells and of pair cells are non-exceptional for 3.4 (both planes are {i, j},
+owners rank 2), so they are oriented away.
 
 ## 6. Assembly  [SOURCE: rule RC5 (Section 6 of LEMMA_F_PROOF_CLAUDE.md), G2 (round 758), round 842 (d). To be
 copied in full in round 847.]
