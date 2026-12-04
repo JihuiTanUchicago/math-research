@@ -1511,3 +1511,7 @@ Self-critique: (1) Halfway through the budget with only negative tests; the prot
 ## Round 923
 Topic check: item 18 round 6: multi-column moves: freeing the columns near one group (radius 1) yields a deletion in 34/36 two-cell acyclic hard cases, radius 2 in 36/36, supp-kappa columns in 35/36; candidate 'local exchange' formulated (proofs/LEMMA_K_ACYCLIC_CLAUDE.md); needs testing at larger d, where locality is meaningful.
 Self-critique: (1) At d = 5 radius 2 is almost global, so 36/36 says little; the d = 6-7 test decides. (2) Generating two-cell acyclic hard cases at d = 6 needs the d = 6 census chunks (r723_out) and may be slow; budget it. (3) Even a true local-exchange statement is not yet a proof route: the induction step along the forest must be formulated precisely.
+
+## Round 924
+Topic check: item 18 round 7: local exchange tested at d = 6 (28 hard cases): radius-1 neighbourhoods already free about half of all columns and still miss 4/28 (with budget-limited SAT), so the candidate is not supported; pequalnp recheck done. Round 925 writes F119 and a conditional statement per the protocol.
+Self-critique: (1) Budget-limited SAT makes the 'no' counts upper bounds on failures, not failures. (2) Seven rounds produced statistics and failed guesses but no lemma; the acyclic restriction did not make Lemma K easier in any way I could exploit. (3) The forest rank fact is the only real structural input found; the conditional statement should isolate exactly what more is needed.

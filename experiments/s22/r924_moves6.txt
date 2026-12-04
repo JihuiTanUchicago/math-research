@@ -1,0 +1,37 @@
+0 V1 [3] {('V1', True): 1, ('radius', 1, True): 1, 'budget hit': 4, ('radius', 2, True): 1} 13
+1 V1 [] {('V1', True): 1, ('radius', 1, True): 1, 'budget hit': 19, ('radius', 2, True): 1, ('V1', False): 1, ('radius', 1, False): 1, ('radius', 2, False): 1} 37
+2 V1 [0, 2] {('V1', True): 2, ('radius', 1, True): 2, 'budget hit': 31, ('radius', 2, True): 2, ('V1', False): 1, ('radius', 1, False): 1, ('radius', 2, False): 1} 51
+3 V1 [2, 4] {('V1', True): 3, ('radius', 1, True): 3, 'budget hit': 39, ('radius', 2, True): 3, ('V1', False): 1, ('radius', 1, False): 1, ('radius', 2, False): 1} 65
+4 V1 [1] {('V1', True): 4, ('radius', 1, True): 4, 'budget hit': 44, ('radius', 2, True): 4, ('V1', False): 1, ('radius', 1, False): 1, ('radius', 2, False): 1} 74
+5 V1 [3] {('V1', True): 5, ('radius', 1, True): 5, 'budget hit': 56, ('radius', 2, True): 5, ('V1', False): 1, ('radius', 1, False): 1, ('radius', 2, False): 1} 89
+6 V1 [4] {('V1', True): 6, ('radius', 1, True): 6, 'budget hit': 67, ('radius', 2, True): 6, ('V1', False): 1, ('radius', 1, False): 1, ('radius', 2, False): 1} 102
+7 V1 [4] {('V1', True): 7, ('radius', 1, True): 7, 'budget hit': 80, ('radius', 2, True): 7, ('V1', False): 1, ('radius', 1, False): 1, ('radius', 2, False): 1} 124
+8 V1 [] {('V1', True): 7, ('radius', 1, True): 7, 'budget hit': 100, ('radius', 2, True): 8, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 150
+9 V1 [2, 3] {('V1', True): 8, ('radius', 1, True): 8, 'budget hit': 106, ('radius', 2, True): 9, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 162
+10 V1 [1] {('V1', True): 9, ('radius', 1, True): 9, 'budget hit': 106, ('radius', 2, True): 10, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 166
+11 V1 [3] {('V1', True): 10, ('radius', 1, True): 10, 'budget hit': 109, ('radius', 2, True): 11, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 172
+12 V1 [3, 4] {('V1', True): 11, ('radius', 1, True): 11, 'budget hit': 115, ('radius', 2, True): 12, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 184
+13 V1 [3] {('V1', True): 12, ('radius', 1, True): 12, 'budget hit': 126, ('radius', 2, True): 13, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 201
+14 V1 [3, 5] {('V1', True): 13, ('radius', 1, True): 13, 'budget hit': 134, ('radius', 2, True): 14, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 213
+15 V1 [1] {('V1', True): 14, ('radius', 1, True): 14, 'budget hit': 141, ('radius', 2, True): 15, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 226
+16 V1 [2] {('V1', True): 15, ('radius', 1, True): 15, 'budget hit': 156, ('radius', 2, True): 16, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 243
+17 V1 [0] {('V1', True): 16, ('radius', 1, True): 16, 'budget hit': 179, ('radius', 2, True): 17, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 272
+18 V1 [5] {('V1', True): 17, ('radius', 1, True): 17, 'budget hit': 197, ('radius', 2, True): 18, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 298
+19 V1 [1, 4] {('V1', True): 18, ('radius', 1, True): 18, 'budget hit': 204, ('radius', 2, True): 19, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 307
+20 V1 [5] {('V1', True): 19, ('radius', 1, True): 19, 'budget hit': 219, ('radius', 2, True): 20, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 331
+21 V1 [2] {('V1', True): 20, ('radius', 1, True): 20, 'budget hit': 238, ('radius', 2, True): 21, ('V1', False): 2, ('radius', 1, False): 2, ('radius', 2, False): 1} 359
+22 V1 [] {('V1', True): 20, ('radius', 1, True): 20, 'budget hit': 251, ('radius', 2, True): 21, ('V1', False): 3, ('radius', 1, False): 3, ('radius', 2, False): 2} 380
+23 V1 [2] {('V1', True): 21, ('radius', 1, True): 21, 'budget hit': 260, ('radius', 2, True): 22, ('V1', False): 3, ('radius', 1, False): 3, ('radius', 2, False): 2} 396
+24 V1 [1] {('V1', True): 22, ('radius', 1, True): 22, 'budget hit': 272, ('radius', 2, True): 23, ('V1', False): 3, ('radius', 1, False): 3, ('radius', 2, False): 2} 410
+25 V1 [5] {('V1', True): 23, ('radius', 1, True): 23, 'budget hit': 288, ('radius', 2, True): 24, ('V1', False): 3, ('radius', 1, False): 3, ('radius', 2, False): 2} 430
+26 V1 [] {('V1', True): 23, ('radius', 1, True): 23, 'budget hit': 300, ('radius', 2, True): 24, ('V1', False): 4, ('radius', 1, False): 4, ('radius', 2, False): 3} 454
+27 V1 [5] {('V1', True): 24, ('radius', 1, True): 24, 'budget hit': 319, ('radius', 2, True): 25, ('V1', False): 4, ('radius', 1, False): 4, ('radius', 2, False): 3} 478
+STATS
+4 ('V1', False)
+24 ('V1', True)
+4 ('radius', 1, False)
+24 ('radius', 1, True)
+3 ('radius', 2, False)
+25 ('radius', 2, True)
+319 budget hit
+mean fraction of columns freed {'V1': 0.536, ('radius', 1): 0.518, ('radius', 2): 0.667}

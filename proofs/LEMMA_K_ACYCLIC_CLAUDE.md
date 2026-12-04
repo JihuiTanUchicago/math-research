@@ -106,3 +106,12 @@ Candidate (not proved, F2 data only): LOCAL EXCHANGE. In an acyclic hard case so
 only on the columns of values within bounded distance of one group in the cell graph. If a radius bound independent of d
 held, a proof could proceed by induction along the forest (changes on a subtree do not affect cells outside it, by
 acyclicity). Test needed at d = 6-7 where radius 1-2 is a small part of the support.
+
+## Round 924: local exchange at d = 6
+r924_gen6.py (seed 9240, 335 s): 2927 random two-cell supports tried, 202 acyclic tight without PIM with nu_ind = 5, of which
+the F2 restriction to <5> has a zero A-column in 174 and is hard in 28 (stored in r924_cases6.pkl).
+r924_moves6b.py (Glucose with a conflict budget of 30000 per call; 319 calls hit the budget and count as 'no'):
+supp-kappa columns (V1) give a deletion in 24/28, radius 1 in 24/28, radius 2 in 25/28. Mean fraction of B/C columns
+freed: V1 0.536, radius 1 0.518, radius 2 0.667. So at d = 6 the neighbourhoods are still about half of the support, and
+'locality' cannot be tested at accessible sizes; the failures may be budget artefacts. The local-exchange candidate is not
+supported as a bounded-radius statement. (An earlier unbudgeted run, r924_moves6.py, stalled on one case.)
