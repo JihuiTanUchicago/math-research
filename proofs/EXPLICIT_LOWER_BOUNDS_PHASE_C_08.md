@@ -43,3 +43,30 @@ By code coordinate permutations (LB26), the result applies to deletion of any gr
 ## Limits and next direction
 
 The ordinary interval 3≤σ(Q3)≤4 is NOT closed. The two remaining classes have larger pure kernel lifts of ranks four and six; no inference from the smaller classes to those cases. In particular R034's four-product witness is not used as a restriction or as evidence of global minimality. The four-dimensional common-generator parameter κ of LB25 remains 4 or 5. No general superlinear bound or O(p) construction established. Next study rank-four pure lifts, especially the case of a single kernel direction, and exploit the same all-slice constraints. Do not use number of excluded structural cases as a percentage progress measure.
+
+## Auditor revision (2026-12-04, second AI audit, run 17)
+
+No statement changed. Details: audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_C_08.md.
+
+1. (Clarification, LB28, the slice identity.) An element A of ker beta may
+   contain monomials x_i x_j in addition to the terms x_i a_i; under the
+   identification x_i -> c_i x these become c_i c_j x x = 0, so A does
+   become x a(c) with a linear in c. Writing F = F0 + x f + ..., G = G0 +
+   x g + ... after the identification, the x coefficient of the equation is
+   T(c) = a(c) C0 + b(c) D0 + f G0 + g F0, which gives the displayed
+   condition modulo L(c) with l_c = g, m_c = f.
+2. (Invariant form of the Step 2 test.) In W/L with u', v' the images of
+   u, v and T' the image of T(c): if u', v' are independent the test is
+   "u'v'T' = 0 and the kernel of m -> (m u'T', m v'T') has dimension at
+   least 3" (the kernel always contains u', v'); if they span a line
+   <w>, the test is "wT' = 0 and T' has support dimension 3". This is
+   the form used in the independent reproduction; it needs no choice of
+   complement.
+3. (Independent reproduction.) All finite data used by the proof were
+   reproduced from the text by audits/scripts/audit_lb_phase_c_08.c and
+   audit_lb_phase_c_08.py: the seven support histograms, no admissible
+   quotient by 0 or a line for the three even slices, 106812 normalized
+   maps, 36 maps with a common M and 72 pairs (map, M), and the counts
+   1179576, 7488, 36, 36, 0. Planted positive controls pass the tests of
+   Steps 1 and 2. The count 3624250608 (not used by the proof) was not
+   reproduced.
