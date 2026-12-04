@@ -26,3 +26,12 @@ So an upper bound 11 needs a new idea. Candidate routes:
 (C) Lower bound: search for a restriction to <10> over F_2 or Q with structured x_i, z_j (e.g. invariant under a
     cyclic group), starting from the induced matching of size 9.
 Plan: (B) orbit count first (Burnside estimate), then decide between (A) and (C).
+
+## Round 882 checks
+- Step 1 at n = 4, r = 12 (experiments/s22/r882_div.py, F_10007, random X, Z, random Phi of rank <= 3): det R(Phi)
+  nonzero at singular Phi in 20/20 trials, so det Phi does not divide det R(Phi) at r = 12 (confirmed). Controls:
+  n = 4, r = 13: 0/20; n = 3, r = 7: 0/20 (divisibility holds, as in R211); n = 3, r = 6: 20/20.
+- Route B size: the number of 4-dimensional subspaces of M_4(F_2) is 914807651274739 and |GL_4(F_2)|^2 = 406425600,
+  so there are at least 2,250,862 orbits (orbit-stabilizer); exhaustive orbit search as for n = 3 (17 orbits) is not
+  feasible naively. Route B must use extra structure (e.g. the singular-space dichotomy of Dieudonne at dim 12, which
+  forces V or its complement into a small number of shapes in the singular case).
