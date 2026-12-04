@@ -4025,3 +4025,39 @@ The files r426.py, r427.py and their result files were not read or
 run; the data paragraphs are confirmed only through the independent
 program (three-row products at \(p=11\), \(\lambda=2\), \(|P|\le3\) all contain
 the pair \(\gamma+\beta\) with a single \(\gamma\): consistent with item 4).
+
+## Auditor revision (2026-12-04, run 28): sections 69 to 73 (R064)
+
+Second AI audit (same model family as the author; not an independent
+human review). No statement was changed and no inline annotation was
+needed. Details: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass of
+run 28; script audits/scripts/audit_r034_claude_sec69_73.py.
+
+1. R064 and the two reductions of section 72 were rederived
+   independently and no gap was found. Implicit hypotheses of R064:
+   \(P\) is a sum of cross monomials, \(p\) is odd (a class \(A_f\) is not
+   its own partner because \(2f\ne0\)), \(\lambda\ne0\) (\(g\) moves every
+   variable). The rule "a single-variable group forces the trivial
+   translation" is used in sections 72, 73 only for a variable that is
+   the same in both 4-sets, which is the correct form.
+
+2. Equivalent formulation, verified completely by machine for
+   \(p=5,7,11,13,17,19,23\) (several \(\lambda\), all positions of \(x,y\), the
+   six assignments of groups): the kernel of the \(\mathbb F_2\)-linear map
+   \(P\mapsto\operatorname{Tr}(PP')\) on the \(3p^2\) cross monomials has dimension
+   \((7p-1)/2\), with basis \(s\,l\) (\(2p\) vectors), \(xy\), \(s'(x+y)\)
+   (\(s'\ne s\), \(p-1\) vectors) and \(g^fP'+g^{-f}P'\) (\(1\le f\le(p-1)/2\)).
+
+3. "Whole translates can be deleted": precisely, removing one copy
+   \(g^fP'\) from \(P\) does not change the span of the generators
+   \(\operatorname{Tr}(tP),\operatorname{Tr}(tP')\), hence not the covered rows. \(P\) minus a single
+   copy is not valid; the copies occur in pairs \(\pm f\) (\(D_a=-D_a\)) and
+   \(P\) minus a pair is valid.
+
+4. Data of sections 70, 71: reproduced. Every count in the text and in
+   `r429_results.txt`, `r430_results.txt` is exactly twice the number of
+   products with \(a\in\{y_0z_0,y_0w_0,z_0w_0\}\) (72 is 36 products, 48 is
+   24, 6552 is 3276, and so on); the maxima agree. The table of section
+   70 covers both kinds of \(P'\); the two-row products all have \(a,b\) of
+   two types (same type: maximum 1 for \(k=2,3\), \(\lambda=2,3\), \(p=7\)).
+   Section 69 (heuristic search) was not reproduced.

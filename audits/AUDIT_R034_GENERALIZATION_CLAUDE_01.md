@@ -1251,3 +1251,150 @@ Y-variables and one S-variable, the unsafe pattern, to be checked
 against [g^k y', y, s] = [y', g^-k y, g^-k s]) and 75 (Lemma on pairs
 {t - c, y0 - c}); section 90 cites section 63. These were not
 audited in this run.
+
+## Audit pass 2026-12-04 (run 28): sections 69 to 73 (data, reduction, R064)
+
+Audited state: blob d9300f0a70 of the proof file (HEAD 2f826be), lines
+2391 to 2501. Scope: sections 72 and 73 line by line, after rederiving
+the normal form from scratch without reading the proof; sections 70, 71
+(data) reproduced by an independent script; section 69 (hill-climbing
+data of r410.py, r428.py) read only, NOT reproduced. r428.py to r430.py
+were read (16 to 27 lines each) to learn the conventions, not run.
+
+### Setting, as used
+
+Variables y_i, z_i, w_i (i mod p), g: y, z -> +1, w -> +lambda, lambda
+not 0, p odd, so g^f (f != 0) moves every variable and no g^f with
+f != 0 has order two. P, P' are sums of cross monomials (two variables
+of different groups). Tr(P P') = 0 means: the XOR of the orbit classes
+[m m'] over the pairs without a common variable is empty. The rule used
+throughout: two 4-sets of the same class that contain THE SAME variable
+as their only variable of some group are equal (the translation fixes
+that variable). The rule is only applied in this form in sections 72,
+73 (checked at each use; this is the pattern that went wrong in
+section 63).
+
+### Independent derivation (before reading the proof)
+
+a = (s, x), b = (s, y). Classes by profile:
+
+- S X^2 Y: from m = (x', y') disjoint (class [m a]) and from
+  m = (y, z), z in X minus x. All contain s as the only S-variable, so
+  classes are equal only as sets; the sets are pairwise distinct. Hence
+  no such monomial. Likewise S X Y^2: no (x', y') and no (x, z), z in Y.
+- S^2 X^2: only from disjoint m = (s', x'), class {s', x', s, x}. A
+  nontrivial coincidence needs g^f s' = s, g^f x' = x, so m = g^-f a and
+  the partner is g^f a; a set is never its own partner (2f != 0). So
+  the disjoint SX-monomials are translates g^f a with D_a = -D_a.
+  Likewise S^2 Y^2: translates g^f b, D_b = -D_b.
+- S^2 X Y: C_f = {g^f s, g^f x, s, y} from g^f a (f in D_a), C_-h from
+  g^h b (h in D_b), {x, z, s, y} from (x, z), {y, z, s, x} from (y, z),
+  z in S minus s. The sets from the last two kinds contain x and y;
+  C_f contains y and g^f x != x. So C_f = C_f' iff f = f', C_f meets no
+  class of the other kinds, and (x, z), (y, z) cancel exactly each
+  other. Hence D_a = -D_b = D_b and (x, z) in P iff (y, z) in P.
+- Monomials with no class: those containing s, and (x, y).
+
+This is R064, with the same intermediate statements as sections 72, 73.
+
+### Findings by statement
+
+- Section 69: data of a heuristic search; no statement. Not reproduced.
+- Section 70 (table): reproduced, see Tests. MINOR: every count in the
+  file (72, 48, and the histograms of r429_results.txt) is exactly twice
+  the number of products with a in {y0 z0, y0 w0, z0 w0}; the author's
+  list of representatives is evidently twice as long (not traced). The
+  maxima, which are the content, agree. The table covers BOTH kinds of
+  P' (same type and two types), which the text does not say; split by
+  kind: two-row products occur only for two types; for same type the
+  maximum is 1 for k = 2, 3 and lambda = 2, 3.
+- Section 71: reproduced (same factor 2: 3276 + 3276 and 2592 + 3024
+  per side). "A monomial disjoint from both never occurs": confirmed for
+  |P| <= 3 (and for two types explained by 72 (ii): translates need at
+  least four monomials).
+- Section 72 (i): OK. The class {x, z, s, y}, z in Y, has profile
+  S X Y^2; "a b-class m' cup {s, y} with m' of type XY" covers both the
+  sharing m' = (x, z') and the disjoint m' = (x', y'); the single
+  S-variable s gives equality of sets, so m' = m.
+- Section 72 (ii): OK. Type XY: single S-variable s, sets pairwise
+  distinct. Type SX: the class [m b] = {s', x', s, y} can only meet a
+  class {s'', y'', s, x} (the other three kinds of S^2 X Y sets contain
+  y and are then equal to it as sets, which is impossible for x' != x
+  or gives the same monomial), with g^k x' = x, g^k s' = s: m is a
+  translate of a. The harmlessness of a whole translate
+  (Tr(t g^f P') = Tr(g^-f t P')): OK.
+- Section 73, "Translates come in whole copies": OK (A_f = A_h iff
+  h = +-f uses 2f != 0 only implicitly; C_f = C_h iff f = h; no
+  coincidence with the classes of sharing monomials; D_a = -D_a,
+  D_b = -D_b, f in D_a iff -f in D_b).
+- Section 73, "Pairing": OK.
+- Theorem R064: follows. MINOR: hypotheses left implicit (P a sum of
+  cross monomials; p odd; lambda != 0). MINOR: "can be deleted" is true
+  in the sense that the span of all generators Tr(t P), Tr(t P') does
+  not change when one whole translate g^f P' is removed from P (so the
+  covered rows do not change), although P minus ONE translate is no
+  longer valid (translates occur in pairs +-f; P minus the pair is
+  valid). Recorded in the Auditor revision.
+
+No GAP, no ERROR. Three MINOR (remarks).
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec69_73.py A p lam
+    python3 audits/scripts/audit_r034_claude_sec69_73.py B p lam k
+    python3 audits/scripts/audit_r034_claude_sec69_73.py C p lam
+    python3 audits/scripts/audit_r034_claude_sec69_73.py D p lam n
+
+Test A is a COMPLETE check of R064 for the given p, lambda: the map
+P -> Tr(P P') is F2-linear on the 3p^2 cross monomials; R064 says that
+its kernel is the span of s l (2p), x y (1), s'(x + y) (p - 1) and
+g^f P' + g^-f P' ((p - 1)/2), which have disjoint supports. The script
+checks that these (7p - 1)/2 vectors are in the kernel and that the
+rank of the map is 3p^2 - (7p - 1)/2, for the six assignments of groups
+and all p^2 positions of x, y. Runs (all pass): p = 5 (lambda 2, 3, 4),
+7 (2 to 6), 11 (2, 3, 6, 10), 13 (3, 4), 17 (3), 19 (2), 23 (3).
+
+    A: p 13 lambda 3: 1014 products P' = s(x+y) of three types; kernel of P -> Tr(P P') has dimension (7p-1)/2 = 45 and equals the R064 span in all of them
+
+Test B (section 70; a in three representatives, b sharing with a, P all
+k-sets of sharing monomials other than a, b):
+
+    B: p 7 lambda 3 |P| = 2: rows histogram {0: 5400, 1: 936, 2: 36}; by types {('same type', 0): 2664, ('same type', 1): 180, ('two types', 0): 2736, ('two types', 1): 756, ('two types', 2): 36}
+    B: p 7 lambda 3 |P| = 3: rows histogram {0: 26244, 1: 2580}; by types {('same type', 0): 13356, ('same type', 1): 180, ('two types', 0): 12888, ('two types', 1): 2400}
+    B: p 7 lambda 2 |P| = 2: rows histogram {0: 5400, 1: 936, 2: 36}; by types (as for lambda 3)
+    B: p 7 lambda 2 |P| = 3: rows histogram {0: 26268, 1: 2532, 2: 24}; by types {('same type', 0): 13356, ('same type', 1): 180, ('two types', 0): 12912, ('two types', 1): 2352, ('two types', 2): 24}
+
+(r429_results.txt: {0: 10800, 1: 1872, 2: 72}, {0: 52488, 1: 5160},
+{0: 52536, 1: 5064, 2: 48}: exactly twice.)
+
+Test C (section 71, p = 7, lambda = 3, all valid P with |P| = 2, 3 of
+arbitrary monomials other than a, b): no disjoint monomial; two types:
+252 + 252 (k = 2), 3276 + 3276 (k = 3), always of the type of the
+monomial shared with; same type: 216 common + 252 other per side
+(k = 2), 2592 + 3024 (k = 3). Twice these numbers are those of
+r430_results.txt.
+
+Test D (random normal forms sigma(x+y) + sL + eps xy, |sigma| <= 3,
+|L| <= 4; 1500 each for (p, lambda) = (7,2), (7,3), (11,2), (11,3),
+(11,6), (13,4)): all valid; adding pairs of whole translates, or one
+whole translate, never changes the set of covered rows; at most 2 rows
+(this last point is the data of section 74, not a statement of this
+pass).
+
+Total time about 5 minutes (test B, k = 3, dominates).
+
+### Preliminary check for the next pass (not an audit of section 74)
+
+Run 27 flagged "{t, s, y} is private" in the Lemma of section 74. By
+hand: for eps = 1 the generators E_t (t in Y minus y) are dropped first
+(class {t, y, x}, single X-variable x, the same in all: safe); the
+Y^2 S classes that remain are {t, s, y} in E'_t and {y, s, l} in E_y,
+which all contain s ITSELF as the only S-variable, so the rule applies
+and the lemma is correct as stated. The classes {t, g^c s, y} with a
+varying S-variable sit only in the dropped E_t. Section 75 (eps = 0)
+is where they stay; not checked.
+
+### Verdict (sections 69 to 73)
+
+second AI audit: no gap found. R064 unchanged; confirmed completely by
+linear algebra for the primes listed.
