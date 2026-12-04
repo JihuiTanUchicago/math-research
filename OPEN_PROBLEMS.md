@@ -601,3 +601,4 @@ support method cannot close n = 4; a better lower bound needs a non-monomial res
 geometric rank (which is tight for border subrank).
 
 G873 update (round 874): closed in writing by the consistency lemma R214 (paper Lemma lem:B-cons): one uniform rule (non-j-cell, except the j-cell for killers) satisfies every lemma; killer exclusive with one-sided, cross contact and G4; exceptional walks unique per typed group. Under independent review (proofs/REVIEW_CONS_AGENT.md). Lemma F status: complete as written, PENDING AUDIT, pending that review.
+G873 update (round 883): B-killsib reviewed, no false claim; G873 closed and reviewed. Lemma F: complete as written, all parts reviewed by separate sessions, PENDING AUDIT.

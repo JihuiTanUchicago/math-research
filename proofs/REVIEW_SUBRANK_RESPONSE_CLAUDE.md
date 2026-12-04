@@ -71,3 +71,16 @@ Closed in writing by Lemma B-cons (R214); independent review launched (proofs/RE
 | Distinct values / No surrounded cell paragraphs omit killer picks | confirmed | both paragraphs now cite Lemma B-killsib |
 
 Reviewer's test (rule.py, copied to experiments/s22/review874_cons/): 0 rule failures at d = 2, 3 exhaustive (473,792 patterns at d = 3, 96 killer patterns), d = 4 shard 1 of 2 (18,004,608 patterns, cap 20,000 on 536 supports), d = 5 sample; sensitivity check: killer rule off gives exactly the 96 killer failures at d = 3.
+
+## Round 883: response to proofs/REVIEW_KILLSIB_AGENT.md (Lemma B-killsib)
+
+| Claim | Verdict | Action |
+|---|---|---|
+| (a) no sibling has a killer | checked, no issue | none |
+| (b) either cell of o harmless | checked, no issue | none |
+| (c) cross-contact case: second sibling q2 at o's other cell not mentioned | confirmed (fixable) | sentence added (protected as in B-cross; its j-cell is not at the value of w-bar) |
+| (c) no-cross case: "is a path" and "not one-sided" reasons | confirmed (fixable) | toggling argument of B-nocross cited; reason: o free and not of that graph's type; walk not exceptional |
+| (d) wrong reason (sharing with o is o's edge, not cross contact) | confirmed | reason replaced by B-killer(c): o's values on its graph are those of w and x_r |
+| optional: B-cross "orient it away" false when c_x = c_{w-bar} | confirmed | pointer to B-killsib(c) added |
+
+Reviewer's test (experiments/s22/review881_killsib/): 0 rule failures (d = 3 uncapped 473,792 patterns; d = 4 full shards capped, 5,137,224 patterns; d = 4 and d = 5 samples); sensitivity: the opposite choice of o fails in every cross case (14/14, 8/8, 2/2). No claim false: G873 closed, reviewed.

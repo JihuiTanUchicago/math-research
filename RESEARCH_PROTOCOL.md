@@ -136,7 +136,7 @@ by the literature, and the proof step most likely to be wrong. The next round st
    Round 874: G873 written (R214, Lemma B-cons) in round 1 of the budget; independent review launched
    (proofs/REVIEW_CONS_AGENT.md); remaining rounds: process that review, then fix or extend.
    CLOSED (round 883, budget end): G873 written (R214 + Lemma B-killsib), B-cons reviewed (one fixable gap, closed),
-   B-killsib review pending (proofs/REVIEW_KILLSIB_AGENT.md; process when it arrives).
+   B-killsib reviewed (round 883: no false claim, three wording fixes applied). G873 closed and reviewed.
 14. ACTIVE from round 883 (budget 10 rounds, 883-892): Q(<4,4,4>), now 9 <= Q <= 12 (R213, KMZ). Expected value: an exact value
    or a split-determinant upper bound below ceil(3n^2/4) for some n >= 4 would be the first subrank/border-subrank
    separation for matrix multiplication beyond n = 2, 3. Fallback: Lemma K only with a genuinely new idea (F111-F113).
