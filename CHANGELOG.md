@@ -2250,3 +2250,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 876: Lemma B-cons(b) one-sided case extended (forcing group behind free groups, via propagation), both papers; rule test r876_rule.py: 0 failures (d = 3 exhaustive, d = 4 sample); pequalnp recheck, no overlap.
 - Round 877: rule test with killer exception (r877_rule.py, r877_pat.py): 0 failures (d = 3: 6200 patterns; d = 4 sample: 8045 patterns); cons review alive.
 - Round 878: rule test at d = 5 (254 supports, 762 patterns, 0 failures, no killer configurations); literature arXiv:2503.22633 (border bound n^2-n+1 over C) cited; pequalnp recheck, no overlap.
+- Round 879: killer made structural in Lemma B-killer(b) (both papers); forced-killer rule test: 0 failures (d = 3: 2208 patterns, 45 killers; d = 4 sample: 1653, 46; d = 5 sample: 260, 6); an earlier choice-dependent test definition produced 12 spurious failures (analysed).

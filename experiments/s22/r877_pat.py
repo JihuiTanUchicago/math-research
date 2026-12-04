@@ -47,7 +47,7 @@ def tight(cells):
         rows=[tuple(vec[idx[(f,v)]] for vec in N) for v in vals[f]]
         if len(set(rows))<len(rows): return False
     return True
-def pattern_sat(cells,d,extra=False,blocks=()):
+def pattern_sat(cells,d,extra=False,blocks=(),force_killer=False):
     cnt=[0]
     def new(): cnt[0]+=1; return cnt[0]
     bv=sorted(set(c[1] for c in cells)); cv=sorted(set(c[2] for c in cells))
@@ -95,6 +95,19 @@ def pattern_sat(cells,d,extra=False,blocks=()):
                     cl+=[[-P[(x,k,l)],P[(y,k,l)]],[P[(x,k,l)],-P[(y,k,l)]]]
     for k in range(d):
         cl+=card([I[(p,k)] for p in range(d)],'atmost',1)
+    if force_killer:
+        zs=[]
+        for p in range(d):
+            for r in range(d):
+                for o in range(d):
+                    if len({p,r,o})<3: continue
+                    for k in range(d):
+                        for l in range(d):
+                            if k==l: continue
+                            z=new(); zs.append(z)
+                            for lit in (R2[p],R2[r],-R2[o],I[(p,l)],S[(p,k)],I[(o,k)],S[(r,l)],-I[(r,l)]):
+                                cl.append([-z,lit])
+        cl.append(zs)
     for blk in blocks:
         lits=[]
         for v,ks in blk['b'].items():
