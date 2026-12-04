@@ -1079,3 +1079,14 @@ Next round: decide whether to continue K1 (algebraic: e.g. prove that rank(M_g) 
 a Plucker-type relation that allows an exchange) or to switch, within item 9's budget, to a conditional theorem that
 packages what is proved: 'Lemma K implies NP-hardness of order-3 subrank' with Lemma F now proved, plus K1 for supports
 where some optimal restriction has X = 0 or |supp u| = 1.
+
+Round 854 (queue item 9, round 5 of 10). Topic check: K1, last ingredient of Route B; no literature; decision between
+(A) an exchange lemma and (B) closing with a conditional theorem. Done: (A) gave a testable sub-claim E2 (a restriction
+with supp u = {g, h} makes G_g or G_h deletable); refuted on F_2 d = 4 data (9 of 1315 realised pairs fail, F112). So
+(B): item 9 closes next round with the conditional theorem 'Lemma K implies NP-hardness of order-3 subrank (Lemma F
+proved)', plus the partial results R207, R208, F111, F112. pequalnp recheck (HEAD b4c57d0, 106885 files): no overlap.
+Self-critique: (1) weakness: K1 remains open after 5 rounds; the only proved statements are reformulations and two
+negative results. (2) literature: none. (3) error-prone: F112's 9 failures are over F_2 only; over a larger field the
+same support might have a restriction with a deletable group in supp u; the claim is stated for F_2.
+Next round: (B) conditional theorem into papers/partition_rank_hardness.tex (Section sec:q3), OPEN_PROBLEMS, README,
+recompile; then choose item 10 by the topic check.

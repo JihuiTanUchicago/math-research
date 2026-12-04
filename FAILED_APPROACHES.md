@@ -593,3 +593,13 @@ satisfiable for some merged pair on all 6912 tight connected d = 4 supports with
 sample (experiments/s22/r853_merged.py), although these supports have Q < 3 wherever checked (R188, C642 data). So the
 Lemma F method (zero patterns plus local rules) does not extend to K1 through merged groups; a proof of K1 needs the
 rank/linear-algebra information (as F098 found for the uniform form).
+
+## F112 (round 854): a codimension-one restriction need not point to a deletable group
+
+Sub-claim E2 of the K1 exchange route: if some codimension-one restriction (uniform form, X != 0) has supp u = {g, h},
+then Z - G_g or Z - G_h has a perfect induced matching (is full). Test (experiments/s22/r854_e2.py, F_2, d = 4, random
+tight connected two-cell-group supports without a perfect induced matching, seed 8540, 480 s): 226 supports, 1315
+realised pairs {g, h}; E2 holds for 1306 and fails for 9 (e.g. support [(0,2,0),(0,1,3),(1,0,2),(1,3,4),(2,2,2),(2,1,1),
+(3,3,1),(3,0,0)] with supp u = {0, 1}). So an exchange lemma must be allowed to move the support of u to groups outside
+it; the deletable group is not determined by a given restriction. Together with F111 this ends the attempt at K1 inside
+queue item 9 (5 of 10 rounds used).
