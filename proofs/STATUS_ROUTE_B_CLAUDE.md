@@ -1445,3 +1445,7 @@ Self-critique: (1) Only one of 16 orbits was reproduced (the one with SAT cases,
 ## Round 907
 Topic check: item 16 round 8: d = 5 census orbit 7 reproduced (4464/2952/4/0, identical), README updated for the partition paper's pointer; item 17 planned (submission packaging first, low-cost Lemma K idea thread in parallel); final review pending; pequalnp recheck 62ca614, no overlap.
 Self-critique: (1) Item 17's choice favours packaging over research; justified by expected value, but the owner's stated aim is P vs NP impact, which only Lemma K-type results move. (2) d = 6 census not reproduced. (3) The final review has run 30+ minutes; if not back by round 909, close item 16 with 'review pending' and the fallback in place.
+
+## Round 908
+Topic check: item 16 round 9: the final Appendix B review arrived (verdict: complete up to fixable gaps, no false statement); all required changes R-1 to R-7 applied to the paper and recompiled (22 pages); a fix-check referee is launched, and item 16 closes when it confirms the fixes.
+Self-critique: (1) The new (vi) argument in the order paragraph (no (b0) in the graph not of o's type) is stated in one sentence; it is the most error-prone new text. (2) The B-rankone rewrite at pattern level silently assumes typed vectors for the partner of a bad cell; check it is stated. (3) The fixes themselves are unreviewed; closing item 16 before the fix-check would break the review-before-use rule.

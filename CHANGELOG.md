@@ -2286,3 +2286,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 905: remark after Lemma F in the subrank paper: computer verification for d <= 6 over every field (R160, R173; symmetry S_2 wr S_d); pequalnp recheck, no overlap.
 - Round 906: R160 orbit 13 reproduced with an independent encoder (identical counts); partition paper Appendix B replaced by a pointer to the subrank paper (23 pages).
 - Round 907: R160 orbit 7 reproduced (identical); README rows for the partition paper; item 17 planned (submission packaging + Lemma K idea thread); pequalnp recheck, no overlap.
+- Round 908: final Appendix B review processed (complete up to fixable gaps); R-1..R-7 applied to papers/subrank_complexity.tex (22 pages, recompiled); R216 note; fix-check review launched.

@@ -128,3 +128,19 @@ Read line by line: classification (a) via the support argument (distinct indices
 partition paper; lem:B-rankone -> thm:rankone there); the 'Many rank-2 groups' paragraph now points to it; the (S1) step
 added to Lemma B-killer(a). Correction accepted: walks through o to a child are exceptional walks, killer routes only
 when the parent's cell also shares the other value.
+
+## Response to proofs/REVIEW_APPB_FINAL_AGENT.md (round 908)
+Verdict received: complete up to fixable gaps. All required changes applied to papers/subrank_complexity.tex (Appendix B):
+
+| Item | Class | Action |
+|---|---|---|
+| R-1 dependency order | G | "Order of the arguments" rewritten with forward references (i)-(vi): B-many(a) dependencies, (P1)-(P5) as standing hypotheses discharged by B-many(b),(c), the walk lemma uses only the algebraic part of B-cross (with (R1) and B-cons(b)), the B-onepath / (b0) / B-killsib(c) chain is broken by the graph-not-of-o's-type case distinction. Stale sentence after B-cross replaced. |
+| R-2 rule (R3) | G | (R3) now includes the protection requests for unpicked rank-2 cells; uniqueness by B-cons(c) and B-many(b4). |
+| R-3 B-killer(a) | E+G | Statement rewritten (two sentences, (W3) cited); second half of "o is free" added ((S2) argument). |
+| R-4 B-nocross | G | Path/path case: always leave uncovered the value in the graph not of o's type; (b0) excluded there. B-many(c) "(b3) gives (P1)-(P3)" now states the (b0) exception. |
+| R-5(a) no j-cell / no i-cell | G | One-line case added at the end of B-jcell; B-cycles(b) proof covers partners outside the cycle. |
+| R-5(b) vanishing cross contact | G | Remark added to B-cross statement. |
+| R-6 | E | B-struct non-vanishing proved; B-onepath "interval" replaced by the two-case argument; B-rankone restated and proved at pattern level (FULL2 B-8); B-red wording (B-6) and the missing line (B-7); bad-partner index renamed l, walk-lemma support renamed Sigma; "protected" replaced by "safe"; "points toward" and "killer route" defined in B.0; "the rule below" and the stale B-cons(c) pointer fixed. |
+| R-7 | E | B-cross forced-cycle case shortened (k = 0 by B-toggle). |
+
+Fix-check: independent referee launched round 908, report to proofs/REVIEW_APPB_FIXCHECK_AGENT.md.
