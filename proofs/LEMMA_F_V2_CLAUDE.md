@@ -32,3 +32,19 @@ PIM, SAT on 60, none tight; R173). The rules use only zero/nonzero information, 
 Draft paper sentence: 'For $d\le6$, Lemma~F is verified by computer over every field (Appendix~B.x): ...'.
 Caveat: the d = 5, 6 censuses enumerate b-matchings up to the group symmetry; the symmetry reduction needs a written
 justification in the paper.
+
+## Symmetry reduction of the d = 5, 6 censuses (round 904)
+Encoding (r722_chunk.py, r723_chunk.py): a two-cell-group support with d groups has 2d cells x = 0..2d-1, cell x in
+group x // 2; the b-coordinate is given by a partial matching m_b of the cells (two cells share a b-value iff matched)
+and the c-coordinate by a partial matching m_c, both avoiding pairs inside one group. Every support with two cells per
+group and every value in at most two cells arises this way.
+Group: G = S_2 wr S_d (order 2^d d!: 3840 for d = 5, 46080 for d = 6), acting on cells by permuting groups and swapping
+the two cells inside groups. sigma in G maps the support (m_b, m_c) to (sigma m_b, sigma m_c), which is the same support
+with groups and cells renamed, hence isomorphic: linearity, connectivity, existence of a perfect induced matching,
+tightness and satisfiability of the four-rule zero-pattern system (whose variables are indexed by values and groups)
+are all invariant. The census takes one representative m_b per G-orbit of b-matchings and ALL c-matchings m_c: every
+pair (m_b, m_c) is equivalent to (sigma m_b, sigma m_c) with sigma m_b a representative, and sigma m_c ranges over all
+c-matchings. So the census covers every support up to isomorphism. (Representatives computed by explicit orbit
+enumeration in r722_chunk.py: 'syms' = all 2^d d! permutations.)
+Remaining for the fallback text: cite the census counts with the scripts, state that the SAT rules are field-free (R155),
+and the reduction R149 (minimal counterexamples connected, two cells per group, no singleton/vanishing).

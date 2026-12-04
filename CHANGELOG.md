@@ -2281,3 +2281,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 901: many-rank-2 lemma delegated to an independent session (proofs/REVIEW_MANYR2_AGENT.md pending); fallback text for Lemma F d <= 6 drafted; pequalnp recheck, no overlap.
 - Round 902: own line-by-line check of Lemma B-toggle (rank-2-owner case added); 'order of the arguments' paragraph in B.0 (three forward uses, non-circular); both papers recompiled.
 - Round 903: B-cross <-> B-killsib dependency check (well-founded); pequalnp recheck, no overlap.
+- Round 904: symmetry-reduction justification for the d = 5, 6 Lemma F censuses (fallback) in proofs/LEMMA_F_V2_CLAUDE.md.

@@ -1425,3 +1425,7 @@ Self-critique: (1) The non-circularity of cross <-> killsib(c) is asserted case-
 ## Round 903
 Topic check: item 16 round 4: dependency check of the mutual references B-cross <-> B-killsib(c): well-founded (recorded in APPENDIX_B_RESTRUCTURE_CLAUDE.md); many-rank-2 session alive (files at 20:05 UTC), report pending; pequalnp recheck 2d350f6, no overlap.
 Self-critique: (1) The reference listing is syntactic; a statement can be used without a \ref (e.g. 'as in the one-sided case'); a semantic check needs reading. (2) Four rounds of item 16 used; the linear proof file LEMMA_F_V2 is still a plan. (3) The fallback's symmetry reduction remains unwritten.
+
+## Round 904
+Topic check: item 16 round 5: many-rank-2 report still pending; wrote the symmetry-reduction justification for the fallback censuses (hyperoctahedral group S_2 wr S_d; orbit representatives of b-matchings times all c-matchings cover all supports up to isomorphism).
+Self-critique: (1) The many-rank-2 session has run about 20 minutes; at round 906 relaunch if silent. (2) The fallback also needs R149's reduction to be in the paper (it is: Lemma B-red). (3) d = 7 is out of reach by census, so the fallback stays at d <= 6.
