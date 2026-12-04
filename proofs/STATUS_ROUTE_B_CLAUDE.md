@@ -1100,3 +1100,15 @@ Self-critique: (1) weakness: item 9 produced no new theorem beyond packaging; R2
 merging idea of F093, which a re-read of the registry before starting would have shown. (2) literature: none. (3)
 error-prone: R209's induction uses Lemma K for all tight degree-2 supports, including those with singleton groups after
 deletions; Lemma F covers them through R149, which is sketched in Appendix B.1 only.
+
+Round 856 (queue item 10 opened, round 1 of 10). Topic check: parameterized complexity of subrank (C658): would an expert
+care: yes, subrank is a central tensor parameter and tensor rank's FPT status over finite fields was settled recently
+(Yang 2024), subrank's is not; literature search found nothing on subrank; success changes C658 from open to (partly)
+proved. Done: R210, W[1]-hardness and an ETH lower bound for sparse 0/1 tensors of unbounded order (Q(T_G) = alpha(G) via
+R119 with a free last leg). pequalnp recheck (HEAD b4c57d0, unchanged): no overlap.
+Self-critique: (1) weakness: unbounded order is a weak setting (the order is part of the input); the interesting question
+is fixed order 3, where no W[1]-hard family with known Q exists. (2) literature: parameterized complexity of 'induced
+matching in hypergraphs' and 'd-dimensional matching' is classical; R210 is essentially Independent Set encoded, which a
+referee may call folklore; check whether Q(T) >= r for unbounded order appears in work on tensor 'independence' or
+'slice rank of sparse tensors'. (3) error-prone: the remark bracketing r versus r^3 in the exponent mixes fixed and
+unbounded order; it was corrected in the note; the paper version must state only what holds.
