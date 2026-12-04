@@ -154,6 +154,17 @@ by the literature, and the proof step most likely to be wrong. The next round st
    (F111-F113) until a genuinely new idea appears.
    Round 893: full referee report received (major revision; no false theorem; Appendix B needs restructuring);
    quick fixes done; Appendix B restructure planned for rounds 894-897; ECCC TR25-131 overlap check pending.
+   CLOSED (round 899, budget end). Done: quick fixes of the full referee report, citation table (most entries
+   verified at source), novelty checks (R215 found known: KMZ Thm 6.1; ECCC TR25-131 no overlap), Section B.0
+   (definitions and the rule), R216 (Lemma B-toggle) replacing a false sentence. Open: gap G898 (both-cycles case),
+   the many-rank-2 assembly paragraph, the referee's remaining structural points (forward references, asserted steps).
+16. ACTIVE from round 900 (budget 10 rounds, 900-909): systematic verification of Appendix B (Lemma F).
+   Topic check: Lemma F is half of the order-3 NP-hardness route and the paper's main open-ended claim; three written
+   gaps were found in a week, so only a systematic rewrite makes it certifiable. Steps: (i) a complete, linear proof of
+   Theorem B-main in proofs/LEMMA_F_V2_CLAUDE.md, every case named and proved, no forward references; (ii) a
+   pattern-level regression checker verifying each lemma's statement on patterns up to d = 5 (sampled); (iii) close
+   G898 and the many-rank-2 paragraph; (iv) independent review, then replace Appendix B in both papers. Fallback if
+   not closed: state Lemma F in the paper as a theorem for d <= 6 (computer-verified, R160, R173) plus a conjecture.
 
 ## 5. Reporting
 Report to the owner only when the status of a queue item changes; otherwise only write to the repository.

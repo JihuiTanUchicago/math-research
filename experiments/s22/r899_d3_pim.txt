@@ -1,0 +1,1 @@
+3 all 5 pim {'sup': 1240, 'pat': 6200, 'cyc': 473, 'cyc_r2': 0, 'cyc_forced': 273, 'cyc_forced_nono': 215, 'cross': 200, 'bad': 0}
