@@ -621,3 +621,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R205 <- R204, R158, R164, R165, R166, R168, R171; walk lemma and j-cell protection (Section 5 of Lemma F).
 - R206 <- R205, R164, R165, R166, R168; item G4 of Lemma F; completes the self-audit of the Lemma F proof.
 - R207 <- R186, R172; merged diagonal form, reduction of K1 (|supp u| <= 2) to Lemma F for one four-cell group.
+- R208 <- R150, R186, R207; fixed (B, C) never suffice when X != 0; merged-group pattern rules (Z4), (D4), (O4).

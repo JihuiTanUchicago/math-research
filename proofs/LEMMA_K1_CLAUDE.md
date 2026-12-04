@@ -66,3 +66,28 @@ Lemma K step is always available directly, and the test does not distinguish (F4
 exchange lemma: from a codimension-one restriction with |supp u| = m >= 2, produce one with smaller support (data: at
 d = 4 the minimum is always 1). Literature (round 851 search: Derksen-Makam-Zuiddam, Christandl-Gesmundo-Zuiddam,
 Kopparty-Moshkovitz-Zuiddam, symmetric subrank and induced-matching barrier papers): no deletion lemma of this kind.
+
+## Round 852: fixed (B, C) never suffice when X != 0; the merged-group pattern rules (R208)
+
+Observation (fixed B, C). By R150 a group can be deleted keeping the same B, C iff the d matrices M_g are linearly
+dependent. In the uniform form M_g = D_g + u_g X, and with X != 0 the map M -> (diag M, coefficient of X) is injective on
+their span, so the M_g are independent iff det[diag(M_g); u^T] != 0, which holds. Hence: if X = 0 the deletion is
+immediate (all M_g diagonal, d vectors in F^{d-1}); if X != 0, every deletion must change B or C; and |supp u| = 1
+gives the deletion of h directly (R207 (a)). So K1 is exactly the statement that some codimension-one restriction has
+|supp u| <= 1.
+
+R208 (merged-group rules; any field). In R207 let g, h in U and W = G_g u G_h, M_W = M_g - (u_g/u_h) M_h (diagonal),
+S_W = supp diag(M_W). Then:
+(Z4) |S_W| = rank M_W <= 4, and span{e_i : i in S_W} lies in the span of the four b-vectors of W and in the span of the
+     four c-vectors of W (column and row spaces of a diagonal matrix of rank |S_W|);
+(D4) for i in S_W some cell of W has b[i] c[i] != 0;
+(O4) for k != l the number of cells x of W with b_x[k] c_x[l] != 0 is never exactly 1 (the four signed products sum to 0);
+(S) the SDR rule holds for the d - 1 merged and unmerged groups (R207: their diagonals are independent).
+Unmerged groups satisfy the two-cell rules (Z), (D), (O) of Lemma F. Proof: M_W is diagonal of rank |S_W| and a sum of
+four rank-one terms; the entry (k, l) of M_W is the signed sum of the four products.
+Weakening compared with Lemma F: (O) becomes (O4) (zero or at least two nonzero products), so the two-cell structure
+lemma (S1-S3) does not transfer directly; the analogue for W has to be derived from (Z4), (D4), (O4).
+Plan: test the pattern system {two-cell rules for unmerged groups, (Z4), (D4), (O4), (S)} on tight supports for the weak
+PIM conclusion (adapt the SAT pattern solver of R160, experiments/s22/r724_sat.py); if it holds at the pattern level,
+derive a four-cell structure lemma and extend Appendix B; if it fails, the counterexample patterns show what algebra
+beyond zero patterns is needed (as F098 did for the uniform form).

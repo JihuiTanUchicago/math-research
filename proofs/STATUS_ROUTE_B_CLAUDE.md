@@ -1053,3 +1053,16 @@ reduction to (F4) may be the wrong route, and an exchange lemma (reduce |supp u|
 with |supp u| >= 2 being necessary; F_3 at d = 4 is feasible and should be checked before building on 'minimum 1'.
 Next round: F_3 check at d = 4 (sample), and an attempt at the exchange lemma: given offdiag(M_g) = u_g X with |U| >= 2,
 use the 2-cell structure (rank M_g <= 2) to change B or C so that one u_g becomes 0.
+
+Round 852 (queue item 9, round 3 of 10). Topic check: K1, the remaining ingredient of Route B (no literature found in
+rounds 850-851); success proves K1. Done: (a) F_3 at d = 4 is not feasible with the exhaustive b-enumeration of r799_ff.py
+(27^nb canonical candidates for nb up to 6 b-values); skipped, F_2 data stands. (b) R208: with X != 0 no deletion keeps
+B, C (the group matrices are independent), so K1 is exactly 'some codimension-one restriction has |supp u| <= 1'; and
+the merged-group pattern rules (Z4) |S_W| <= 4 with coordinate vectors in the b- and c-spans, (D4), (O4) 'never exactly
+one nonzero product'. pequalnp recheck (HEAD 4057191, 106852 files): no overlap.
+Self-critique: (1) weakness: (O4) is much weaker than (O); the pattern system for one merged group may well be satisfiable
+without a weak PIM (as F098 showed for the uniform form), so the pattern route might fail; that test decides it.
+(2) literature: none. (3) error-prone: R208 (1) 'K1 iff |supp u| <= 1' uses Lemma F for the converse direction
+(nu_ind(Z - G_h) = d - 1 gives a full restriction of Z - G_h, whose uniform form has u = e_h): this direction is just
+'an induced matching gives a restriction', fine, but should be written. Next round: implement the SAT pattern test for
+one merged group (d = 4, 5) and run it.
