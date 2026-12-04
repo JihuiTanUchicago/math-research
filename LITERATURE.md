@@ -335,3 +335,5 @@ Round 834: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant p
 Round 836: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant paths; no overlap.
 
 Round 838: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant paths; no overlap.
+
+Round 840: pequalnp-proofs recheck: no subrank / slice rank / hyperdeterminant paths; no overlap.

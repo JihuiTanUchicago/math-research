@@ -574,3 +574,12 @@ F109 update (round 839): A1 is located in the first sentence of Lemma 4.2 (R168)
 child's j-cell but moves the same kind of gap to the owner's unpicked cell w (its third value may be shared with a
 typed group of the opposite type). Needed: a compatibility lemma between the R158 orientations of H_b and H_c across
 opposite-type sharings. Lemma F remains computer-verified for d <= 6 only.
+
+## F110 (round 840): Rule A1-R and the extended killer rule are false as stated
+
+Exact test on all A1 models with free g at d = 5 (experiments/s22/r840_ext.py, 15110 supports): (i) Rule A1-R (g picks
+its cell away from p's j-cell value) fails in 1 of 65 dangerous models: a PIM consistent with the RC5 rank-2 choices
+exists there, but only with g picking toward p's j-cell (the round-837 sample of 64 had no such case). (ii) The
+extended killer rule (r = q_p takes w-bar, g takes its away cell, other rank-2 groups by RC5, typed groups free) admits
+no PIM in 491 of 2175 A1 models. So the repair of A1 cannot fix g's or r's choice. In all 65 dangerous models a PIM
+exists in which the opposite-type typed group h does NOT pick the cell z sharing the j-cell's other value (Rule A1-R').

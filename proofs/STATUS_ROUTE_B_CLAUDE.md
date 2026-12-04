@@ -893,3 +893,13 @@ Self-critique: (1) weakness: the audit found a real gap and did not close it; Ro
 (2) literature: none. (3) error-prone: the claim 'opposite-type sharings are the only links between the H_b and H_c
 orientation problems' must be checked against Sections 1-3 before building on it. Next round: test the target lemma on
 all reduced models (d = 5) with an exact search for joint orientations.
+
+Round 840 (queue item 7, round 1 of 10). Topic check: orientation compatibility for Lemma F. Done: exact test at d = 5
+(r840_ext.py): Rule A1-R fails in 1 of 65 dangerous models and the extended killer rule fails in 491 of 2175 A1 models
+(F110); Rule A1-R' (the opposite-type group h avoids the j-cell's partner z) holds in all 65; proof idea recorded
+(a forcing toward z in H_b would need a source index in supp c_x within {i_p, j_p}, hence a rank-2 source).
+pequalnp no overlap.
+Self-critique: (1) weakness: the round-837 'all 64 compatible' result was a small sample and the rule was false; the
+same may happen to A1-R' (65 models). (2) literature: none. (3) error-prone: the proof idea assumes z's group h is
+reached only through forcing; cycles of H_b through h also constrain its orientation. Next round: run A1-R' at d = 5
+with more seeds and at d = 6 (background), and write the forcing/cycle argument for A1-R'.

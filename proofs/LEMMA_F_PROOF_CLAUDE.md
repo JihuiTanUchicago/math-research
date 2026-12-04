@@ -399,3 +399,13 @@ If u is in a rank-2 group, 2.1(b) restricts it to the owner/sibling/2-cycle rela
 (sharing a c-value, which is not a cross-type contact), nothing in Sections 1-4 controls u's pick: the same
 opposite-type sharing as in A1 itself. So the repair moves the gap one step; a general compatibility lemma between the
 orientations of H_b and H_c (opposite-type sharings are the only links between the two orientation problems) is needed.
+
+## Round 840: the repair must act on the opposite-type group (F110)
+
+Rule A1-R and the extended killer rule are false as stated (F110). The surviving candidate is Rule A1-R': the typed group
+h of the opposite type whose cell z shares the j-cell x's other value picks its other cell. It holds in all 65 dangerous
+models at d = 5. In orientation terms: h lies in the other orientation graph (H_b when g is of type c), and A1-R' asks
+that its orientation avoid z; R158 orients H_b and H_c independently, so A1-R' is exactly a compatibility constraint
+from the rank-2 side on H_b. To prove: in A1 the H_b orientation can always be chosen with h avoiding z (z's group h is
+free or forced, and a forcing toward z would have to come from a group whose index lies in the support of c_x, which
+is in {i_p, j_p}: by 3.1 such a forcing source would be p's own index set, i.e. a rank-2 group, not a typed one).
