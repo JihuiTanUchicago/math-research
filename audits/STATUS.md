@@ -33,7 +33,9 @@ that is not an auditor commit.
 | 22b | R007_LINEAR_HARDNESS.md (independently of its _AUDIT.md) | done | 2026-11-30 | blob 809069afae (commit 1c1715f); after note b6f1e4ea3e | no gap found (conditional on Quinlan via R006; unconditional via R029); forward direction machine checked on the full construction (58 and 114 variables); four reading notes | reverse soundness on a reduced model (steps 4, 5); forcing end to end for m = 1 |
 | 22c | HARD02_CLIQUE_HARDNESS.md (independently of its _AUDIT.md) | done | 2026-11-30 | blob 1c09c23450 (commit 1c1715f); after note e64f4e93d2 | no gap found; sections 2, 3, 4 confirmed exhaustively on small instances (section 3 over arbitrary subspaces; section 4 with 37 NO instances); four reading notes | section 4 test with K = 2; planted test of the section 6 chain |
 | 23 | GRAPH_STRENGTH_MOD_IDEAL.md, R009_DEFINITION.md, Q3_CASE_54.md, Q3_STRENGTH_STATUS.md | done | 2026-12-04 | blobs 7c9eb255f9, 4bfec9d165, d23d812572, c31655d6c7 (HEAD f0d636e) | hand arguments: no gap found; C_7 reproduced; ERROR in a count of Q3_CASE_54 section 2 (four inhomogeneous equations, not three), annotated; two reading remarks in Q3_STRENGTH_STATUS; R009 bounds conditional on R011, LB02 | C_7 plus chord; harder instance for Claim X; SAT data of the Q3 notes never re-run |
-| 24 | EXPLICIT_LOWER_BOUNDS_PHASE_A, _B, _C_01 to _C_10 (hand lemmas; cheap scripts only) | no | | | | |
+| 24a | EXPLICIT_LOWER_BOUNDS_PHASE_A.md (LB01 to LB04, small-case table) | done | 2026-12-04 | blob 9606d837ec (HEAD 1aae836) | no gap found; four remarks; all witnesses, h_gamma values and the n = 7 one-product exhaustion reproduced | O(n log n) recursion remark; cited papers not read |
+| 24b | EXPLICIT_LOWER_BOUNDS_PHASE_B.md (LB05 = Theorem M, LB06, LB07) | done | 2026-12-04 | blob 5dff670aa4 (HEAD 1aae836) | no gap found; four remarks; planted tests of LB05, LB06 with negative controls; AP criterion of LB07 enumerated for odd n <= 27 | exhaustive sigma(zT) >= 2 in dim W = 6 (C); graph-cubic sentence against the historical notes |
+| 24c | EXPLICIT_LOWER_BOUNDS_PHASE_C_01 to _C_10 (hand lemmas; cheap scripts only; two or three files per run) | no | | | | |
 | 25 | R034_GENERALIZATION_01.md, R034_GENERALIZATION_CLAUDE_01.md | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
@@ -146,3 +148,13 @@ that is not an auditor commit.
   Next: item 24 (EXPLICIT_LOWER_BOUNDS_PHASE_A first: LB02 is quoted by
   R009_DEFINITION.md; then PHASE_B for Theorem M = LB05, quoted by the Q3
   notes).
+- 2026-12-04, run 12: items 24a and 24b (item 24 split into 24a, 24b,
+  24c). No GAP or ERROR. Proof files touched by the auditor:
+  EXPLICIT_LOWER_BOUNDS_PHASE_A.md, EXPLICIT_LOWER_BOUNDS_PHASE_B.md
+  (appended "Auditor revision", remarks only). Script:
+  audits/scripts/audit_lb_phase_ab.py (about a minute; helper functions
+  mul, gamma_series, in_span, XOR, AP can be reused for Phase C). Setup:
+  detached HEAD, 'git checkout -B main origin/main'; add_repo not
+  available. The author-family files *_AUDIT.md next to the Phase files
+  were deliberately not read. Next: item 24c, starting with
+  EXPLICIT_LOWER_BOUNDS_PHASE_C_01.md and _C_02.md (LB12 is in C_02).

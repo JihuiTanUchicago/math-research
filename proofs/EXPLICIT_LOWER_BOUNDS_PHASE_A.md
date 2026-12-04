@@ -82,3 +82,23 @@ S4: verified the R011 constructive decomposition and computed gamma height direc
 ## Next work within the exterior lower-bound line
 
 Phase A initial comparison complete, not a comprehensive novelty or best-known audit. Phase B started; exact t=2 decisions for n=8 and higher are not yet complete. Prioritize a complete certificate method for these small cases, particularly cyclic AP. S4 and XOR are calibration examples, not asymptotic targets. Seek a new explicit dense candidate outside known O(n) constructions, with a computable coefficient rule and no trivial low-rank pair-color representation. If needed, continue literature checks on R_{2,2}. Do not mistake failure of a heuristic search for proof, or a finite h_gamma gap for an asymptotic gap. No SAT algorithm research is authorized; using a complete finite solver for strength certificates is a computational technique, not a new research line.
+
+## Auditor revision (2026-12-04, second AI audit, remarks only)
+
+No statement was changed. Blob audited: 9606d837ec. Details and tests:
+[audit file](../audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_A.md).
+
+1. LB02, count. The bound per rank j is 2^{jM−j²/2+j/2}, which increases
+   with j for j≤M; this is why the largest admissible rank j=2t bounds every
+   term and the factor 2t+1 suffices. The statement is asymptotic: with
+   lower-order terms the count is below 2^D when
+   (1/24−c+2c²)n⁴ exceeds about (1/4−c)n³, for example n≥287 for c=0.045.
+2. LB03 and LB04 use only the first statement of R011
+   (σ(γ_2(A))=floor(rank(A)/4)), which has a complete proof in
+   BASIC_IDENTITIES.md, Part B; they do not depend on the unproved slice
+   statements of R011.
+3. LB01: the case of a constant operand component (a=0 or b=0) is covered
+   by the sentence "a component of degree ≥2 of either operand belongs to
+   I", since then the other component has degree d≥2.
+4. Not checked by the auditor: the content of the cited papers in section A,
+   and the remark that the high-bit recursion gives O(n log n).

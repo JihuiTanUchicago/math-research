@@ -81,3 +81,23 @@ Actual computation:
 Read T. Karam, "The interplay between bounded ranks of tensors arising from partitions", arXiv:2310.11356v1, §1.2 Question 1.2, §1.3 Theorem 1.4, https://arxiv.org/html/2310.11356v1. The paper is uniform over fields. Question 1.2 asks for superlinear lower bounds for a two-balanced-partition rank on a product of two identity tensors; its 2023 discussion records no known explicit power-superlinear lower bound for that two-partition measure. Theorem 1.4 gives a small power bound for products of identity tensors not refined by allowed partitions, not a superlinear lower bound. Our R_{2,2} allows all three balanced bipartitions; the identity-pair tensor of Question 1.2 has R_{2,2}=1, so this candidate cannot be imported. A superlinear lower bound for all three would imply one for the two-partition measure as well. This is a useful difficulty calibration, not a current comprehensive state-of-the-art claim.
 
 LB05 is a duplicate of historical Theorem M and not counted as a new result; LB06 and LB07 await independent audit and novelty comparison. Phase B remains incomplete for AP9 and AP10 and XOR10. S4, XOR and the common-factor family have linear upper bounds and cannot serve as superlinear targets. AP is not eliminated by LB07, but no general superlinear lower bound has been proved. Continue with a restricted-balanced-rank candidate that does not admit any known O(n) representation, and with precise lower-bound certificates, within the same exterior line.
+
+## Auditor revision (2026-12-04, second AI audit, remarks only)
+
+No statement was changed. Blob audited: 5dff670aa4. Details and tests:
+[audit file](../audits/AUDIT_EXPLICIT_LOWER_BOUNDS_PHASE_B.md).
+
+1. LB05 and LB06 use Lemmas 2 and 3 of DIVIDED_POWER_BOUND.md, which are
+   stated there for arbitrary elements of E^+ (so for the cubic T and the
+   degree-three products a_iG_i, b_iF_i); γ_j(T) and γ_j(Q_0) do not depend
+   on the basis of W by Lemma B1 of BASIC_IDENTITIES.md.
+2. LB06, corollary. "Every generator vanishes for j>t+h_gamma(Q_0)" uses
+   only the definition h_gamma=max{j: γ_j≠0}; no monotonicity of the
+   vanishing of γ_j is needed.
+3. LB07. In the averaging step the translate by a of the form attached to h
+   is the form attached to the array (s,t)↦h(s−2a,t−2a), because the
+   translation sends A_s to A_{s+2a}; the sum of the n translates represents
+   n·Q_AP=Q_AP since n is odd. The criterion "AP iff the sign classes are
+   {[0],[q],[2q]}" was confirmed by enumeration for every odd n from 5 to 27.
+4. Not checked by the auditor: the historical source of Theorem M, the
+   sentence on graph cubics, the Z3 runs, and the content of the cited paper.
