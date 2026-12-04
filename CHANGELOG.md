@@ -2174,3 +2174,5 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 820: R201 (order-3 subrank NP-hard over F if (H_F): Q_F(T_phi) <= t(phi) - 1 for unsatisfiable phi); OPEN_PROBLEMS (H_F); paper paragraph; literature (no subrank results on rank-one perturbations); pequalnp recheck, no overlap.
 - Round 821: conjecture W_k (wasted parts of slice decompositions; F_2 tests k = 1, 2 without failure) and its implication for (H_F), OPEN_PROBLEMS.
 - Round 822: queue item 3 closed after 10 rounds (F105; R198-R201 proved/conditional); combinatorial condition C_k tested (r822_cond.py); README rows 21-23; paper; protocol item 5 = wasted-parts lemma W_k; pequalnp recheck, no overlap.
+
+- R034: a deficient three-column block forces a rank drop after its deletion. The filter is exact for a two-volume cubic over F2 and rejects 3208/6960 archived seven-block relaxation models. The LB39 control was multiplied back. Unrestricted rank 11 prefix 00 remains UNKNOWN with 54 global leaves open. [English proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/BLOCK_PLANE_FILTER.md).

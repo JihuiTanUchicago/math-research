@@ -32,7 +32,7 @@ def accepts(cols, blocks):
     return True
 
 
-def tiny():
+def tiny(test=accepts):
     # Enumerate W via unique reduced row-echelon bases, lowest bit pivots.
     total = valid = rejected = 0
     blocks = ((0,1,2),(3,4,5))
@@ -48,7 +48,7 @@ def tiny():
                                for x,y,z in itertools.combinations(W,3))
                 L = list(basis(v for v in range(64) if all((v&w).bit_count()%2==0 for w in W)).values())
                 cols = [sum((v>>k&1)<<j for j,v in enumerate(L)) for k in range(6)]
-                passed = accepts(cols,blocks)
+                passed = test(cols,blocks)
                 assert passed or not vanishes
                 total += 1
                 valid += vanishes
@@ -56,7 +56,7 @@ def tiny():
     print("two-block subspaces",total,"vanishing",valid,"rejected",rejected,"false exclusions",0)
 
 
-def archived():
+def archived(test=accepts):
     root = Path("staged47063107401")
     ix = [[pairs.index((r,k+2)) for k in range(21)] for r in range(2)]
     blocks = [[(b,7+(b+r)%7,14+(3*b+r)%7) for b in range(7)] for r in range(2)]
@@ -73,11 +73,11 @@ def archived():
                 for r in range(2):
                     cols = [sum((w>>k&1)<<i for i,w in enumerate(words)) for k in ix[r]]
                     has_zero |= any(not any(cols[i] for i in b) for b in blocks[r])
-                    failed |= (not accepts(cols,blocks[r]))<<r
+                    failed |= (not test(cols,blocks[r]))<<r
                 counts[failed] += 1
                 zero += has_zero
     print("archived models",sum(counts),"pass both / fail first only / second only / both",counts)
-    print("zero-block rejections",zero,"additional rank-one rejections",sum(counts[1:])-zero)
+    print("zero-block rejections",zero,"additional nonzero-block rejections",sum(counts[1:])-zero)
 
 
 if __name__ == "__main__":

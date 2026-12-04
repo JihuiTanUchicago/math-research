@@ -2,7 +2,7 @@
 from mixed_joint import partners
 
 
-def emit(lam, rho, names, index):
+def emit(lam, rho, names, index, planes=False):
     out = []
     for row in range(2):
         columns = []
@@ -26,6 +26,14 @@ def emit(lam, rho, names, index):
             def dot(col):
                 masked = f"(bvand {dual} {col})"
                 return "(xor " + " ".join(f"(= ((_ extract {k} {k}) {masked}) #b1)" for k in range(rho)) + ")"
-            tests = [dot(name)] + [f"(not {dot(col)})" for j,col in enumerate(columns) if j not in ids]
+            inside = dot(name)
+            if planes:
+                # Dependence of three columns over F2 has seven possible witnesses.
+                columns3 = (u,v,w)
+                sums = [u,v,w,f"(bvxor {u} {v})",f"(bvxor {u} {w})",
+                        f"(bvxor {v} {w})",f"(bvxor {u} (bvxor {v} {w}))"]
+                line = "(or " + " ".join(f"(= {c} {zero})" for c in sums) + ")"
+                inside = "(or " + " ".join(dot(c) for c in columns3) + ")"
+            tests = [inside] + [f"(not {dot(col)})" for j,col in enumerate(columns) if j not in ids]
             out.append(f"(assert (=> {line} (and {' '.join(tests)})))")
     return out

@@ -345,3 +345,7 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 ### R034 mixed block-line filter
 
 R034: mixed block-line separation for the unrestricted two-row solver. A rank-one block column must be independent of all outside columns. The filter rejects 219 of 6960 archived relaxation models and retains every valid two-block subspace in an exhaustive check. The LB39 control multiplies back. Rank 11 prefix 00 timed out at 120 s after one mixed cut and four quartet refinements. All 54 unrestricted leaves remain open. [Proof, code and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/BLOCK_LINE_FILTER.md).
+
+### R034 deficient block filter
+
+R034: a deficient three-column block forces a rank drop after its deletion. The filter is exact for a two-volume cubic over F2 and rejects 3208/6960 archived seven-block relaxation models. The LB39 control was multiplied back. Unrestricted rank 11 prefix 00 remains UNKNOWN with 54 global leaves open. [English proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/BLOCK_PLANE_FILTER.md).

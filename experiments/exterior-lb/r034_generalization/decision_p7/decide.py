@@ -20,7 +20,7 @@ def code_target(p, lam):
     }
 
 
-def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=(), learn_image=False, replay_runs=(), two_seed=None, checkpoint_models=0, tripartite=False, first_cubic=False, quotient_row=(), block_lines=False):
+def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, centers=False, gauge=False, matching=None, cube=(), cyclic=False, first=False, full_word=False, short_probes=False, owners=(), dual_probes=False, refinement_batch=0, refinement_seed=(), packed=False, packed_order="greedy", projected_cuts=0, dual_seed=(), exact_duals=False, factor_shear=False, sample_file=None, cubic_seed=(), coupled_seed=(), learn_image=False, replay_runs=(), two_seed=None, checkpoint_models=0, tripartite=False, first_cubic=False, quotient_row=(), block_lines=False, block_planes=False):
     n = 2 + 3*p
     pairs = list(combinations(range(n), 2))
     pair_index = {pair: index for index, pair in enumerate(pairs)}
@@ -46,10 +46,10 @@ def run_solver(p, lam, rho, local, timeout_ms, template=False, orbit=False, cent
     lines = [f"(set-option :timeout {timeout_ms})"]
     lines += [f"(declare-const {v} Bool)" for table in names.values()
               for row in table for v in row]
-    if block_lines:
+    if block_lines or block_planes:
         from block_line import emit
-        lines.extend(emit(lam,rho,names,pair_index))
-        print("mixed block-line constraints",2*p,flush=True)
+        lines.extend(emit(lam,rho,names,pair_index,planes=block_planes))
+        print("mixed block-plane constraints" if block_planes else "mixed block-line constraints",2*p,flush=True)
     if quotient_row:
         from quotient_row import emit as emit_quotient
         lines.extend(emit_quotient(quotient_row,lam,rho,names,pair_index))
@@ -587,6 +587,7 @@ if __name__ == "__main__":
     parser.add_argument("--refinement-batch",type=int,default=0,help="add up to this many violated off-target coefficients per Z3 check")
     parser.add_argument("--owners",type=int,nargs="+",default=[])
     parser.add_argument("--block-lines",action="store_true")
+    parser.add_argument("--block-planes",action="store_true")
     args = parser.parse_args()
     if args.first_cubic and not args.refinement_batch: parser.error("--first-cubic requires coefficient refinement")
     if args.checkpoint_models < 0 or (args.checkpoint_models and not args.refinement_batch):
@@ -651,4 +652,4 @@ if __name__ == "__main__":
     if args.samples and not args.refinement_batch:
         parser.error("--samples requires coefficient refinement")
     with (open(args.samples,"x") if args.samples else nullcontext()) as samples:
-        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed,args.learn_image,args.replay_run,args.two_seed,args.checkpoint_models,args.tripartite,args.first_cubic,quotient_row,args.block_lines)
+        run_solver(7,args.lam,args.rho,args.local,1000*args.seconds,args.template,args.orbit,args.centers,args.gauge,matching,tuple(map(int,args.cube)),args.cyclic,args.first,args.full_word,args.short_probes,tuple(args.owners),args.dual_probes,args.refinement_batch,refinement_seed,args.packed,args.packed_order,args.projected_cuts,dual_seed,args.exact_duals,args.factor_shear,samples,cubic_seed,coupled_seed,args.learn_image,args.replay_run,args.two_seed,args.checkpoint_models,args.tripartite,args.first_cubic,quotient_row,args.block_lines,args.block_planes)
