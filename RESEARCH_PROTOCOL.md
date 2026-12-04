@@ -1,7 +1,7 @@
 # Research protocol (adopted 2026-12-03 at the owner's request, from round 812)
 
-Goal: results an expert would care about, not a steady stream of small entries. Rounds run every hour (changed from 3 to 4 hours at the
-owner's request on 2026-12-03, 20:12 PST) and may work longer inside a round.
+Goal: results an expert would care about, not a steady stream of small entries. Rounds start 5 minutes after the previous one ends (owner's
+request 2026-12-03, 20:52 PST; earlier 3 to 4 hours, then hourly) and may work longer inside a round.
 
 ## 1. Topic check (start of every round, at most 3 sentences, written to proofs/STATUS_ROUTE_B_CLAUDE.md)
 1. Which problem does this round attack? Would an expert in the field care if it succeeds, and why?
