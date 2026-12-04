@@ -14,7 +14,9 @@ def rank_mod(M, p):
                 f = M[i][c]; M[i] = [(a - f * b) % p for a, b in zip(M[i], M[rk])]
         rk += 1
     return rk
-types = [ast.literal_eval(l) for l in open('r807_types.txt') if l.strip()]
+if __name__ == '__main__':
+  pass
+types = [] if __name__ != '__main__' else [ast.literal_eval(l) for l in open('r807_types.txt') if l.strip()]
 for k, H in enumerate(types, 1):
     res = []
     for perm in [(0, 1, 2), (1, 0, 2), (0, 2, 1), (2, 0, 1), (1, 2, 0), (2, 1, 0)]:

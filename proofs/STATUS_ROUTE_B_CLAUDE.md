@@ -591,3 +591,19 @@ r814_ess.py uses an ILP for nu_ind with the constraint form of r644 (degree-2 su
 supports was not re-validated against brute force. Next round: validate the ILP against brute-force nu_ind on small
 supports, then study the single-clause gadget directly: compute which slices are essential and try a two-slice deletion
 inequality Q(T) <= Q(T - {v, w}) + 1 for value pairs sharing a cell (a cell = one rank-one term).
+
+Round 815 (queue item 3, round 3 of 10). Topic check: is there a general bound that proves Q <= nu_ind on the R136 family?
+Expert interest: it would give NP-hardness of order-3 subrank. Status change if it works: C642 on R136 open -> proved.
+Done: nu_ind ILP validated (300 random supports); slice-level deletion search fails on 1- and 2-clause instances; exact
+characteristic-2 geometric rank algorithm for degree-2 supports (validated) shows GR = 7 > Q = 6 on the one-clause gadget
+(F103). Conclusion: like <2,2,2> and the Segre type, the gadget has Q < GR, so the argument must be of R190 type
+(split determinant on a codimension-one restriction) or new.
+Self-critique: (1) weakness: three rounds of item 3 produced only negative results (F102, F103); the remaining budget
+(7 rounds) needs a positive mechanism. (2) literature: Q < GR examples and techniques below GR (e.g. KMZ remarks,
+Christandl-Gesmundo-Zuiddam degenerations) were not searched for tools applicable to cycle-plus-claw tensors. (3)
+error-prone: GR_char2 ignores characteristic 0 sign conditions; the conclusion Q < GR is only claimed in characteristic 2.
+Next round: search literature for subrank upper bounds strictly below geometric rank; then set up the split-determinant
+analysis for the one-clause gadget: a restriction to <7> would be full on 7 of the... (Q <= 6 needs: no restriction to
+<7>); write the R186-type uniform form for the gadget and look for a structural argument (variable cycles force a
+parity, the clause cell forbids the all-false parity), aiming at a lemma for one clause cell attached to three cycles
+inside an arbitrary instance.

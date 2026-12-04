@@ -483,3 +483,18 @@ value). If every R136 instance reduced by essential deletions to nu_ind <= 1 (R1
 a leg, C642 and order-3 hardness would follow. Test (experiments/s22/r814_ess.py, exhaustive search with memo): the
 smallest R136 gadget (one clause, 13 cells, nu_ind = 6) admits no such chain (91 subproblems explored). The route is
 closed for the R136 family; the deletion inequality itself stands.
+
+## F103 (round 815): slice-level deletions and geometric rank on the R136 gadget
+
+(a) Extending F102: removing a single cell or all cells of one value changes T by a tensor of slice rank 1, so
+Q(T) <= Q(T - S) + 1; the search over such moves with nu_ind dropping by one each step, down to nu_ind <= 1, the
+flattening bound, finds no certificate on the one-clause gadgets (x1 v x2 v x3), (x1 v x2 v -x3) (13 cells, nu_ind 6)
+or on the two-clause instance (26 cells, nu_ind 12) (experiments/s22/r815_ess2.py). The nu_ind ILP used here agrees
+with the brute-force definition on 300 random degree-2 supports (r815_val.py).
+(b) Geometric rank: an exact algorithm for GR in characteristic 2 on supports with every value in <= 2 cells
+(r815_grexact.py: for x supported on S the slice matrix is a weighted y-z graph of paths and even cycles; paths have
+full matching rank, a cycle is singular on a binomial hypersurface; dim V = max over S and cycle sets K of
+|S| - rank(W_K) + n_y - rank_S + |K|), validated by exact F_2 point counts (gadget 2312 = 2312; Segre 58 = 58) and by
+GR = 3 for the Segre type (R189) and <2,2,2> (KMZ). For the one-clause gadget GR_char2 = 7 = nu_ind + 1, the slice cover
+number, while Q_F2 = 6 (r644_q.py). So Q < GR on the gadget, and no GR-based argument gives C642 on the R136 family
+(in characteristic 2). As at d = 4 (R190, R191), the proof has to see below geometric rank.
