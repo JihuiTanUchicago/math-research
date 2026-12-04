@@ -59,7 +59,8 @@ that is not an auditor commit.
 | 25b-11 | R034_GENERALIZATION_CLAUDE_01.md sections 62 to 65 and the Lemma of 66 (R060, R061, R062) | done | 2026-12-04 | commit ebcd2a0 plus the auditor revision for 53 to 60 | gap repaired: 'Groups U, V' of section 63 is false for Gamma_W = W (counterexample), R061(a) completed for full W-sets; R060, R061(b), R062, lemma of 66: no gap found; all statements confirmed on all 2^(4p-2) sums P, p = 5, 7 | r425, r426 data not reproduced; p >= 11 only random |
 | 25b-12 | R034_GENERALIZATION_CLAUDE_01.md sections 66 (data), 67, 68 (R063: monomial P', at most two rows unless lambda is harmonic) | done | 2026-12-04 | blob da5e77b28d before the auditor revision of run 27 (HEAD 127afd4) | no gap found; two minor points written out; R063 independent of the false paragraph of section 63; exhaustive test for |Gamma_W| = 1, 2 at p = 5, 7, 11 | for p >= 13 only the hand proof and weak random runs; |Gamma_W| = 2 seems to give one row only (unproved) |
 | 25b-13 | R034_GENERALIZATION_CLAUDE_01.md sections 69 to 73 (data of 69 to 71, reduction of 72, R064: normal form of P for P' = s(x+y) of two types) | done | 2026-12-04 | blob d9300f0a70 before the auditor revision of run 28 (HEAD 2f826be) | no gap found; R064 rederived from scratch and confirmed completely (kernel of P -> Tr(P P') has dimension (7p-1)/2 and equals the R064 span, every position and group assignment, p = 5 to 23); tables of sections 70, 71 reproduced up to a uniform factor 2; three minor remarks | section 69 (hill-climbing data, r410/r428) not reproduced; the same-type binomial has no normal form in the file; manuscript counterpart belongs to item 29 |
-| 25b-14 | R034_GENERALIZATION_CLAUDE_01.md sections 74 onward (next: 74 to 77 = R065; the Lemma of section 74 (eps = 1) was checked by hand in run 28 and is fine, because every Y^2 S class left after dropping E_t contains s itself; the unsafe pattern is section 75, where the classes {u, v, g^c s} have a VARYING S-variable: check the normalization by g^-c and the matching rule there; then 78 to 116 by registry row) | no | | | | |
+| 25b-14 | R034_GENERALIZATION_CLAUDE_01.md sections 74 to 80 (lemmas of 74, 75, 77; R065; R066) | done | 2026-12-04 | blob e787999d02 before the auditor revision of run 29 (HEAD f31d7ab) | R065 and the lemmas: no gap found (the normalization by g^-c of section 75 is correct); R065 extended by the auditor to \|sigma\| = p - 1 (remark with proof); R066: gap repaired (the proof excluded sx, sy from P, the statement does not; case of exactly one of them supplied; bound 2 confirmed on all L at p = 5); the 'mixed' row of section 80 not re-run | paper: does papers/upper_bounds_Qp.tex quote R066 with x, y allowed in L (item 29) |
+| 25b-15 | R034_GENERALIZATION_CLAUDE_01.md sections 81 onward (next: 81, 82 = equations of the mixed form and the finite-support lemma, check the list of matches of B_c(t) when y is in L; then 83 to 97 are data and searches: read, reproduce only cheap claims; then R067 (98), R068 (101), R069 (103), R070 (105), R071 (106), R072 (110), R073 (113), R074 (114), R076 (116) by registry row) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -447,3 +448,22 @@ that is not an auditor commit.
   the repository on a detached HEAD, 'git checkout main' and
   'git pull --rebase origin main'; add_repo not available and not
   needed. Next: item 25b-14, sections 74 to 77 (R065).
+- 2026-12-04, run 29: item 25b-14 (sections 74 to 80 of
+  R034_GENERALIZATION_CLAUDE_01.md: R065, R066; the rest is 25b-15).
+  R065 and the lemmas of 74, 75, 77: no gap. R066: small GAP, repaired
+  (the proof assumes x, y not in L, the statement allows sx, sy in P;
+  the case of exactly one of them was supplied; statement unchanged).
+  Remarks: R065 holds also for |sigma| = p - 1; for eps = 1 the bound
+  of section 79 is in fact 1 when |L| != 1. Entries appended to
+  AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md. Proof file: one inline
+  annotation (section 79) and "Auditor revision" for sections 74 to 80.
+  Scripts: audits/scripts/audit_r034_claude_sec74_77.py (yzw_span:
+  elimination with non-yzw pivots, returns the combination of
+  generators for each basis vector, per group or for all generators)
+  and audit_r034_claude_sec78_80.py (function check for one (L, eps);
+  exhaustive at p = 5 in 80 s per lambda). Lesson: compare the range of
+  the parameters in the STATEMENT (and registry row) with the range
+  assumed at the start of the proof ("other than x, y"). Setup: session
+  started on a detached HEAD, 'git checkout main' and fast-forward;
+  add_repo not available and not needed. Next: item 25b-15, sections
+  81, 82, then R067 (section 98).

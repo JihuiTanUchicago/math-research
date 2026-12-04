@@ -1398,3 +1398,114 @@ is where they stay; not checked.
 
 second AI audit: no gap found. R064 unchanged; confirmed completely by
 linear algebra for the primes listed.
+
+## Audit pass 2026-12-04 (run 29): sections 74 to 80 (lemmas of 74, 75, 77; R065; R066)
+
+Audited text: proofs/R034_GENERALIZATION_CLAUDE_01.md, sections 74 to 80,
+blob e787999d02 (HEAD f31d7ab; last change of the file: auditor commit
+a6ffacf). Checklist item 25b-14, first part. Scope: every lemma and both
+theorems read line by line and rederived; data of sections 77, 78 and
+the R065, R066 rows of the table of section 80 reproduced by new code.
+NOT in scope: the "mixed" row of section 80 (random data, not re-run);
+section 76 (a map of results, read only); sections 81 onward.
+
+### Setting, as used
+
+Variables in three groups of size p, shift g with steps (1, 1, lambda);
+classes = g-orbits of 3-sets; generators E_t = Tr(tP), E'_t = Tr(tP');
+a row is covered iff its class lies in the span of the generators. The
+non-yzw profiles of the generators of the three groups are different
+(Y^2 S, Y^2 X | X^2 S, X^2 Y | S^2 X, S^2 Y), so the yzw-vectors of the
+span are sums of yzw-vectors of the three group spans.
+
+### Findings by statement
+
+- Section 74, profiles: OK (checked monomial by monomial for
+  sigma(x+y), sL, eps xy and t in each group).
+- Section 74, Lemma (eps = 1): OK. MINOR: the sum is over
+  l in (L cap Y) minus y. Verified: test E.
+- Section 75, Lemma (support of T): OK. Rederived: {t-c, y_0-c} equals
+  {t'-c', y_0-c'} iff (t', c') = (t, c) or (2y_0 - t, c + y_0 - t);
+  with c' = 0 this is E'_{y_0-c}, t = y_0 + c. Needs p odd. The
+  normalization by g^-c is legitimate: a class {u, v, g^c s} has exactly
+  one S-variable, so it has a unique representative containing s. This
+  is the pattern flagged by runs 26 to 28 (varying S-variable); here it
+  is handled correctly. Verified on a basis of the Y-group kernel: test
+  R (d).
+- Section 77, Lemma: OK. The four supports and the shift rule were
+  rederived; "exactly <K_0, E_{y_0}>" holds (K_0 and the classes of
+  E_{y_0} are p distinct classes). Verified: test R (b).
+- R065: OK. MINOR: the proof does not say that the S-group has no
+  yzw-class (true: no XY monomial in P, P'). REMARK: the excluded case
+  |sigma| = p - 1 also has at most one row; proof in the Auditor
+  revision, item 2; dimension (p+3)/2 confirmed.
+- Section 79, eps = 0, L_X and L_Y nonempty: OK (edge by edge; the case
+  |L_Y| = 1 gives the same three vectors).
+- Section 79, eps = 0, L_Y empty: OK. MINOR: uses "a line has exactly
+  one row" without saying so; for |L_X| = 1 the span contains the whole
+  line l(sl).
+- Section 79, eps = 1: OK, and the argument gives at most ONE row for
+  |L| != 1 (K_0 is on l(xy)). The case L empty (P = xy) is not
+  mentioned; the same argument applies.
+- R066: GAP (small), repaired. The proof assumes x, y not in L; the
+  statement, the registry row and the normal form of R064 allow sx, sy
+  in P. Both in P: P + P' reduces to the text. Exactly one: not covered
+  by the text; the bound 2 holds (and is attained); complete argument
+  in the Auditor revision, item 3. Statement unchanged.
+- Section 80: the R065 and R066 rows agree with the tests below.
+
+### Tests
+
+audits/scripts/audit_r034_claude_sec74_77.py (new, Python 3 standard
+library; yzw-span by elimination with the non-yzw classes as pivots,
+keeping track of the combination of generators):
+
+    python3 audit_r034_claude_sec74_77.py R 5 2      (also R 5 3)
+    R: p 5 lambda 2: 2250 configurations (all group assignments, all positions of x, y); all assertions hold
+      ('2<=|C|<=p-2', 'rows', 0) 1200 / ('2<=|C|<=p-2', 'rows', 1) 300
+      ('|C|=1', 'dim all', 3, 'rows', 0) 360 / ('|C|=1', 'dim all', 3, 'rows', 1) 240
+      ('|C|=p-1', 'dimY', 4, 'dim all', 4, 'rows', 0) 120 / (... 'rows', 1) 30
+    python3 audit_r034_claude_sec74_77.py R 7 3 3    (also R 7 2 3): all C, 18522 configurations, all assertions hold;
+      rows 0 / 1: 14112 / 2352 (2 <= |C| <= p-2); |C| = p-1: dimension 5, rows <= 1
+    python3 audit_r034_claude_sec74_77.py R 11 3 3   (also R 11 6 3): 21780 configurations (3 random C per size), all hold;
+      |C| = p-1: dimension 7, rows <= 1
+    python3 audit_r034_claude_sec74_77.py R 13 4 3: 36504 configurations, all hold; |C| = p-1: dimension 8, rows <= 1
+    python3 audit_r034_claude_sec74_77.py E p lam 1500  for (7,3), (11,3), (11,2), (13,4):
+      Y- and X-group yzw-spans equal <K_0, E_z + sum E'_l>; dimensions 2 (about 93 percent) or 1
+
+In all runs with |C| = 1 the complete yzw-span has dimension 3 and at
+most one row was seen (R058 allows 2).
+
+audits/scripts/audit_r034_claude_sec78_80.py (new; imports the first):
+
+    python3 audit_r034_claude_sec78_80.py X 5 lam   for lam = 2, 3, 4 (about 80 s each):
+    X: p 5 lambda 2: 122880 configurations, all assertions hold
+      eps 0: LX, LY nonempty: rows 0 / 1 / 2 = 10656 / 2796 / 48
+             one of LX, LY empty: 1056 / 264 / 0;   |L| = 1: 0 / 384 / 96
+             x or y in L: 24288 / 6336 / 96;        x and y in L: 11760 / 3456 / 144
+      eps 1: L empty: 0 / 60;  LX, LY nonempty: 10752 / 2748;  one empty: 1056 / 264
+             |L| = 1: 288 / 192;  x or y in L: 24384 / 6336;  x and y in L: 12096 / 3264
+      (the three values of lambda give the same histogram)
+    python3 audit_r034_claude_sec78_80.py S 7 3 3000; S 11 2 4000; S 13 6 3000: all assertions hold;
+      2 rows occur for eps = 0 (most often with exactly one of x, y in L); never for eps = 1
+
+The assertions include: rows <= 2; span = <K_0, Y_1, Y_2> (eps = 0, both
+parts nonempty, x, y not in L); dimension p + 1 and the copies of B
+(one part empty); for eps = 1, every basis vector is a sum of points of
+l(xy) plus possibly Y_1; rows <= 1 for eps = 1, x, y not in L, |L| != 1.
+
+### Verdict (sections 74 to 80)
+
+Sections 74, 75, 77, R065: second AI audit: no gap found.
+R066: second AI audit: gap repaired (missing case sx or sy in P;
+statement unchanged, bound 2 confirmed exhaustively at p = 5).
+
+### For the next pass
+
+Sections 81, 82 (equations of the mixed form; finite-support lemma):
+check the four matches of B_c(t) listed in section 81 with L possibly
+containing y (the D-edges {t, l} with l = y coincide with A-edges), and
+whether "coupled" should include y_0 - c = y_0, which cannot happen
+(c != 0). Then R067 (section 98) onward by registry row. The functions
+yzw_span (returns the combinations) and check of the two new scripts
+are generic for any P, P'.
