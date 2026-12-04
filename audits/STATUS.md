@@ -52,10 +52,12 @@ that is not an auditor commit.
 | 25b-4 | R034_GENERALIZATION_CLAUDE_01.md sections 15 to 27 (rows <= monomials, sporadic six-row gadget, F017 to F021, line picture, star lemma) | done | 2026-12-04 | blob 510ebe3cbc before the auditor revision (HEAD 626f592) | hand arguments: no gap found; ERROR in a data statement of section 17 (closed form covers five rows at p = 29, not four), annotated, no consequence; three MINOR (wording in 20; misprint 333 015 in 23; r386.py skips 66 / 114 four-monomial configurations at p = 7 / 11, all connected configurations re-enumerated, conclusions unchanged); tables of 16, 17, 23, 25 and p = 7 of 24 reproduced | SAT runs not reproducible here; table of section 15 only re-run with the author's script; p = 11 of section 24 |
 | 25b-5 | R034_GENERALIZATION_CLAUDE_01.md sections 28 to 32 (R045 to R049: kernel re-choice of linear parts, SAT records, LB34 minus one for 7 <= p <= 43) | done | 2026-12-04 | blob 9420007798 before the auditor revision (HEAD 732f13b) | no gap found; all 16 stored witnesses verified by an independent verifier; inaccurate description of the corrections of the 48-product witness in section 29 annotated (no consequence); three MINOR (blank dim K, scope of UNSAT, dangling p = 11 file name and row sets without stored witness at p = 7, 11, 17); four-monomial change of section 32 made explicit and confirmed for p = 7, 13, 19, 31 | every UNSAT line (no SAT solver); p = 5, r = 1 exhaustively in C |
 | 25b-6 | R034_GENERALIZATION_CLAUDE_01.md sections 33, 34 (R050: LB34 minus one for every prime p >= 5) | done | 2026-12-04 | sections as of commit a54418b | no gap found; both proofs redone term by term; constructions with the displayed corrections expanded for all primes 7 <= p <= 97 (and odd composite n prime to 3: primality is not used) | "six or fewer UNSAT" at p = 11 (no SAT solver) |
-| 25b-7 | R034_GENERALIZATION_CLAUDE_01.md sections 35 onward (next: 35 to 39 = R051, R052, table, F022; then 40 to 116 = single-product theory R053 to R076, to be split by registry row) | no | | | | |
+| 25b-7 | R034_GENERALIZATION_CLAUDE_01.md sections 35 to 39 (R051, R052: explicit corrections for the five-row gadget and for tiles; table of section 38; F022) | done | 2026-12-04 | blob 403e36d309 before the auditor revision (HEAD d952eb7) | no gap found; both block lists rederived; decompositions with exactly the displayed corrections expanded (N = 5 for all primes <= 67, N = 8, 11, 17, 20, N = 68 at p = 229, 233, 307); table recomputed, five witnesses p = 47..67 verified; one MINOR wording note | SAT reports of sections 37 to 39 (no SAT solver) |
+| 25b-8 | R034_GENERALIZATION_CLAUDE_01.md sections 40 onward (next: 40 to 43 = R053 to R056, single product with P' a monomial; then 44 to 60 = R057 to R059; then 61 to 116, to be split by registry row) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
+| 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
 
 ## Run log
 
@@ -347,3 +349,12 @@ that is not an auditor commit.
   script; sets sys.dont_write_bytecode, so no __pycache__). A rebase
   conflict in CHANGELOG.md (both sides appended a line) was resolved by
   keeping both. Next: item 25b-7, sections 35 to 39.
+- 2026-12-04, run 24: item 25b-7 (sections 35 to 39 of
+  R034_GENERALIZATION_CLAUDE_01.md; the rest is 25b-8). No GAP or ERROR;
+  one MINOR wording note. Proof file: "Auditor revision" for sections 35
+  to 39 appended at the end. Script:
+  audits/scripts/audit_r034_claude_sec35_39.py (functions system,
+  decomposition, tile_run reusable: hub-and-spoke systems with their
+  explicit corrections for any lambda). Item 29 added (manuscripts in
+  papers/ not yet listed). Setup: detached HEAD, 'git checkout -B main
+  origin/main'; add_repo not needed.

@@ -676,3 +676,116 @@ sec12_14.py for the gadgets and Ctx / expand / flatten_rank of
 audit_r034_claude_sec28_32.py (lambda is a parameter of Ctx) for the
 expansions.
 
+
+## Audit pass 2026-12-04 (run 24): sections 35 to 39 (R051, R052, table, F022)
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob 403e36d309
+(HEAD d952eb7), lines 1350 to 1480. Read completely. Sections 9, 10, 11,
+14 (definitions of the gadget, hub, spokes, tiles; audited in runs 20, 21)
+were re-read for the interface.
+
+### Findings by statement
+
+- Section 35, Theorem R051. Restated: with T = floor(p/5) translated
+  copies of the five-row gadget (lambda = 3, gamma = 1) and the other rows
+  monomial, the x-degree-two residual is a sum of at most 4T + 1 products.
+  Checked: the x-terms of the four factors are as listed (from the closed
+  form of section 10 with c = 2, beta = -4/3, c_1 = 8/3, c_2 = 4/3); the
+  products x-term times x-term give exactly the five blocks (0,1), (1,2),
+  (2,3), (2,4), (3,4) (the sixth, x_4 z_{c_1} x_4 z_{c_2}, is zero);
+  different copies are different products, so there are no blocks between
+  copies; the translation fixes y, hence Tr(y_0 y_{-1}) is the same for
+  all copies. Count 2pT + (p mod 5)p + 4T + 1. OK. Remark: the statement
+  also holds for p = 5 (value 15, of no interest). The same argument
+  holds verbatim for lambda = 2 with gamma = 4 (tested).
+- Section 36: pointer to the manuscript; the two formulas in
+  papers/upper_bounds_Qp.tex (lines 21, 22, 129, 157) agree with R051,
+  R052. The manuscript itself is not audited here (new checklist item 29).
+- Section 37, residual of one hub-and-spoke system. Rederived from the
+  factors of section 11: hub (0, gamma); per Z-spoke two blocks with
+  gamma (from the hub additions) and two ww blocks; per S-spoke one block
+  with gamma, one yy block, two yz blocks. Total 1 + 4 m_Z + 4 m_S. OK.
+- Lemma (invariance of Tr(y_i y_j), Tr(w_i w_j) under a -> a + s). OK
+  (lambda invertible mod p is what is used for w).
+- Theorem R052. J = floor((p - 1 - w)/N) + 1 is the number of copies
+  with -lo + (J-1)N + hi <= p - 1; rows of different copies are distinct
+  integers in [0, p) (section 14); within a copy the rows are distinct
+  mod p because p > w. Count as stated. OK. "The tile with N = 5 is
+  R051": J = floor(p/5), formula identical. OK.
+- Table of tiles: m_Z, m_S, per copy / shared, leading coefficient
+  recomputed; windows 4, 18, 31, 40, 57, 228 reproduced by an own
+  normalization of the tiles of r396.py and of r375_l3.txt (N = 68:
+  17 Z-spokes, 5 S-spokes). OK.
+- Bound 23/68 p^2 + 320 p + 39 (p > 228): the three inequalities are
+  correct; actually p - NJ <= w (not only w + N) and the linear
+  coefficient is below 151 for every prime 229 <= p < 20000 (computed);
+  320 is a valid, generous constant. OK.
+- Quoted checks: p = 61, N = 8: 1925 = formula; p = 71: 2591 against
+  2595: the formula value 2595 is reproduced; my construction with the
+  displayed corrections has 39 corrections of which 35 distinct quadrics,
+  which explains 2591 (the author merges equal quadrics). OK.
+- Section 38, table: columns R050 = (floor(p/3)+1)(p+1), R051 formula and
+  (p^2+1)/2 recomputed, all 16 rows correct. Column "lambda = 3 best
+  explicit": p = 47 to 67 verified from the five stored witnesses
+  (850, 1065, 1253, 1350, 1597 products, expansion equals Q_p); p <= 43
+  come from R043 (section 13: 228, 347, 369, 519, 658, 691) and sections
+  29 to 32 (24, 56, 76, 120, 151), all verified in earlier passes.
+  MINOR (wording): "All other entries as in sections 30 to 35" should
+  include section 13. Remark: the auditor's by-products of run 21 are one
+  or two smaller at p = 29, 37, 41 (346, 518, 656; audits/witnesses/).
+- Sections 37 (last paragraph), 38 (last paragraph), 39: reports of SAT
+  runs (UNSAT / UNKNOWN / timings). They are stated as data, no theorem
+  depends on them. NOT reproduced (no SAT solver in the audit
+  environment). The conclusion of section 39 ("stays open") claims nothing.
+
+No GAP, no ERROR. One MINOR (wording).
+
+### Tests
+
+Script audits/scripts/audit_r034_claude_sec35_39.py (own typing of the
+factors from sections 10, 11 and of the corrections from the block list
+of section 37; the corrections are NOT read off the residual; nothing
+imported from r370.py, r395.py, r396.py).
+
+    python3 audits/scripts/audit_r034_claude_sec35_39.py r051      (1.5 s)
+    python3 audits/scripts/audit_r034_claude_sec35_39.py random 300 (2 s)
+    python3 audits/scripts/audit_r034_claude_sec35_39.py tiles     (18 s)
+    python3 audits/scripts/audit_r034_claude_sec35_39.py table     (0.2 s)
+
+Output (abridged where marked):
+
+    lambda 3 p 7 total 33 corrections 5 distinct quadrics 4
+    lambda 3 p 11 total 64 corrections 9 distinct quadrics 8
+    lambda 3 p 43 total 850 corrections 33 distinct quadrics 33
+    lambda 3 p 61 total 1574 corrections 49 distinct quadrics 49
+    lambda 3 : orbit products + the 4T+1 displayed corrections = covered rows of Q_p, total = R051 formula, primes: [5, 7, 11, ..., 61, 67] failures: []
+    lambda 2 : (same line) primes: [5, 7, 11, ..., 61, 67] failures: []
+    negative control (one correction dropped, p = 31): equality False
+    300 random systems (lambda 2..5, p < 60, random shift), residual = the 1 + 4 mZ + 4 mS blocks of section 37; failures: 0 | (mZ, mS) seen: [(0, 0), ..., (3, 1)]
+    N  8 mZ,mS 2,0 window  18 | p  61 J 6 | orbit  1098 corrections  34 (distinct quadrics  34) | total   1925 formula   1925 | per copy/shared 5/4 | equality True
+    N  8 mZ,mS 2,0 window  18 | p  71 J 7 | orbit  1491 corrections  39 (distinct quadrics  35) | total   2595 formula   2595 | per copy/shared 5/4 | equality True
+    N 11 mZ,mS 2,1 window  31 | p  67 J 4 | orbit  1072 corrections  37 (distinct quadrics  31) | total   2650 formula   2650 | per copy/shared 8/5 | equality True
+    N 17 mZ,mS 1,4 window  40 | p  59 J 2 | orbit   708 corrections  36 (distinct quadrics  33) | total   2219 formula   2219 | per copy/shared 15/6 | equality True
+    N 20 mZ,mS 4,2 window  57 | p  79 J 2 | orbit  1106 corrections  40 (distinct quadrics  40) | total   4227 formula   4227 | per copy/shared 15/10 | equality True
+    N 68 mZ,mS 17,5 window 228 | p 229 J 1 | orbit  5267 corrections  89 (distinct quadrics  86) | total  42225 formula  42225 | per copy/shared 50/39 | equality True
+    N 68 mZ,mS 17,5 window 228 | p 307 J 2 | orbit 14122 corrections 139 (distinct quadrics 131) | total  66758 formula  66758 | per copy/shared 50/39 | equality True
+    (17 tile lines in all: N = 8 at p = 19, 31, 41, 61, 71; N = 11 at 37, 61, 67; N = 17 at 41, 43, 59; N = 20 at 59, 61, 79; N = 68 at 229, 233, 307; all "equality True", total = formula)
+    N = 68 bound 23/68 p^2 + 320 p + 39: violations for primes 229..20000: [] | largest (formula - 39 - 23/68 p^2)/p = 150.95
+    table of section 38, columns R050, R051 formula, (p^2+1)/2: wrong rows: []
+    witness p 47 lambda 3 | products 850 (table 850) | expansion equals Q_p: True | all factors quadratic: True
+    (same for p = 53: 1065, 59: 1253, 61: 1350, 67: 1597)
+
+New with respect to the author's checks: the corrections are the ones
+displayed in the proof (the author's scripts group the residual, which
+cannot detect a wrong block list); the tiles N = 17, 20 and 68 are
+expanded (the author expanded N = 5, 8, 11 only); lambda = 2..5.
+
+### Not checked
+
+Every SAT statement of sections 37 to 39; r397.py; the manuscript beyond
+the two formulas.
+
+### Verdict (sections 35 to 39)
+
+second AI audit: no gap found (R051, R052; given R040, R041, R044,
+audited in runs 20, 21).

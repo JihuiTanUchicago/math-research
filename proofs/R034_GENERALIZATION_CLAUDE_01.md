@@ -3647,3 +3647,28 @@ solver; not used by the theorem).
 
 Verdict for sections 33, 34: second AI audit: no gap found (R050 for every
 prime \(p\ge5\), given LB34, which was audited in run 19).
+
+## Auditor revision (2026-12-04, second AI audit, sections 35 to 39)
+
+No statement was changed. Details: `audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md`
+(pass of run 24), script `audits/scripts/audit_r034_claude_sec35_39.py`.
+
+1. R051 and R052 were rechecked by hand (block lists of sections 35 and
+   37 rederived from the factors of sections 10, 11) and by an
+   independent construction in which the corrections are exactly the
+   displayed ones (not read off the residual): equality with \(Q_p\) for
+   the tile \(N=5\) at all primes \(5\le p\le67\) (\(\lambda=3\) and
+   \(\lambda=2\), \(\gamma=4\)), for \(N=8,11,17,20\) at several primes and
+   for \(N=68\) at \(p=229,233,307\); the block list of section 37 on 300
+   random systems with \(\lambda\in\{2,3,4,5\}\).
+2. (Remark.) In the bound from \(N=68\) one has \(p-NJ\le w\); the linear
+   coefficient is below 151 for all primes \(229\le p<20000\). The stated
+   constant 320 is valid.
+3. (Wording, section 38.) "All other entries as in sections 30 to 35":
+   the entries 228, 347, 369, 519, 658, 691 are those of R043 (section
+   13). The auditor's witnesses of run 21 (`audits/witnesses/`) have 346,
+   518, 656 products at \(p=29,37,41\).
+4. Not reproduced: the SAT reports of sections 37 to 39 (no SAT solver);
+   no theorem depends on them.
+
+Verdict for sections 35 to 39: second AI audit: no gap found.
