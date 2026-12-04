@@ -58,3 +58,16 @@ Reviewer's computations (scripts in experiments/s22/review873_mmn/): no restrict
 
 ## Round 874: G873
 Closed in writing by Lemma B-cons (R214); independent review launched (proofs/REVIEW_CONS_AGENT.md).
+
+## Round 881: response to proofs/REVIEW_CONS_AGENT.md (Lemma B-cons)
+
+| Claim / issue | Verdict | Action |
+|---|---|---|
+| (a), one-sided, cross contact, nocross, no-j-cell groups, killer exclusivities | checked by the reviewer, no issue | none |
+| typo O in the G4 exclusivity | confirmed | fixed (o / q) |
+| uniqueness of exceptional walks: citation incomplete at values containing j_p | confirmed | segment lemma and many-rank-2 paragraph cited |
+| killer pick w-bar vs a sibling's j-cell at the same value (example at d = 4 in the review) | confirmed (gap, fixable; rule still completable) | new Lemma B-killsib: (b) either cell of o is harmless on the killer route, (c) o avoids x_q under cross contact, else onepath protects x_q's other value |
+| at most one killer per typed owner | confirmed (missing fact) | Lemma B-killsib(a) |
+| Distinct values / No surrounded cell paragraphs omit killer picks | confirmed | both paragraphs now cite Lemma B-killsib |
+
+Reviewer's test (rule.py, copied to experiments/s22/review874_cons/): 0 rule failures at d = 2, 3 exhaustive (473,792 patterns at d = 3, 96 killer patterns), d = 4 shard 1 of 2 (18,004,608 patterns, cap 20,000 on 536 supports), d = 5 sample; sensitivity check: killer rule off gives exactly the 96 killer failures at d = 3.
