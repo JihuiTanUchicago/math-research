@@ -1357,3 +1357,7 @@ Self-critique: (1) The local search does not even reach the known value 9 at n =
 ## Round 886
 Topic check: route C of item 14 (a restriction of <4,4,4> to <10> over F_2 would show Q(<4,4,4>) >= 10 > nu_ind); expert interest moderate (exact small subranks of matrix multiplication are not in the literature as far as searched); annealing now reaches q = 9 but not 10 (best rank gap 8). Route A recorded as F114 (parked). pequalnp recheck skipped this round (time; due again 887).
 Self-critique: (1) The annealing is badly tuned (it loses the known gap-9 state), so the q = 10 failure is still uninformative. (2) Literature check on rank-one restriction ansatz still not done. (3) Error-prone: the mapping of R213's cells to (G, r, c) triples; it worked for q = 9 (found), which validates it.
+
+## Round 887
+Topic check: route C of item 14 (Q(<4,4,4>) >= 10 over F_2 via the rank-one ansatz); the 9-matching cannot be extended (its off-diagonal span is already full), and an exact SAT encoding now reproduces q = 6 (n = 3) and q = 9 (n = 4) in under a second; q = 10 is still running out of time. pequalnp recheck: no overlap (two known tensor-named files).
+Self-critique: (1) Without symmetry breaking the q = 10 SAT instance may be hopeless; the GL_4 x GL_4 x permutation symmetry should be broken. (2) The rank-one ansatz may be too narrow (the optimal restriction need not have rank-one X_i); an UNSAT answer would only exclude the ansatz. (3) The time limit failed silently; use solve_limited with a conflict budget.

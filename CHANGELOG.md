@@ -2260,3 +2260,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 884: item 14: rank-drop and rank-(n-1) characterisation of det R on V (MMN_N4_CLAUDE.md); pequalnp recheck, no overlap.
 - Round 885: item 14: route A stalled (n = 3 example has irreducible det|_V); route C local search r885_search.py started (weak: n = 4 best 5 of 10).
 - Round 886: item 14 route C annealing r886_anneal.py (q = 9 sanity found; q = 10 best gap 8); route A recorded as F114.
+- Round 887: item 14 route C: 9-matching not extendable (off-diagonal span full); exact SAT encoding r887_sat.py (sanity n = 3 q = 6, n = 4 q = 9 found; q = 10 unfinished); pequalnp recheck, no overlap.

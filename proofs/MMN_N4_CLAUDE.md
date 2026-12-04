@@ -102,3 +102,12 @@ matching plus a random 10th pair. Sanity q = 9: found at once (the matching itse
 score 793 = rank gap 8 with off-diagonal span of rank 7 (r886_anneal_q10.txt); no restriction to <10> found. The
 annealing leaves the matching (gap 9) for worse states, so the temperature schedule is too hot; next: freeze the 9
 matching pairs and search only the 10th pair plus single-pair moves, then s = 2.
+
+## Round 887 (route C)
+Observation: keeping the 9 induced-matching pairs fixed, the off-diagonal span already has rank 7 = 16 - 9 (all unused
+entries), so adding a 10th pair can never work; a restriction to <10> must change the matching pairs themselves.
+Exact SAT encoding of the rank-one ansatz (experiments/s22/r887_sat.py: variables a_i, b_i, c_i, d_i in F_2^n and beta;
+beta(N_ij) = delta_ij e_i with N_ij = (a_i.c_j) b_i d_j^T, Tseitin XOR chains). Sanity: n = 3, q = 6 SAT in 0.2 s;
+n = 4, q = 9 SAT in 0.8 s. n = 3, q = 7 (must be UNSAT by R212) and n = 4, q = 10 did not finish within the outer
+time limit (no result line; pysat's CaDiCaL ignores interrupt, so the 180 s/300 s budget was not enforced). Next: use
+a conflict budget or a solver with interrupt, add symmetry breaking (GL_n x GL_n normalisation of a_1, b_1, ...).
