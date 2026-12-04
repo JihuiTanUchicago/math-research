@@ -24,6 +24,7 @@ parser.add_argument("--block-planes",action="store_true")
 parser.add_argument("--mixed-orbit",action="store_true")
 parser.add_argument("--shared-orbit",action="store_true")
 parser.add_argument("--adaptive-edge",action="store_true")
+parser.add_argument("--column-repair",action="store_true")
 parser.add_argument("--coordinate-cover",action="store_true")
 args = parser.parse_args()
 if (args.tripartite or args.quotient_row or args.first_cubic) and not args.checkpoint:
@@ -88,6 +89,9 @@ if owners:
     command += ["--owners", *map(str,owners)]
 while log.exists():
     log = log.with_name(log.stem+"-retry.log")
+if args.column_repair or (args.checkpoint and prior.get("column_repair")):
+    restart["column_repair"] = True
+    command.append("--column-repair")
 if args.coordinate_cover or (args.checkpoint and prior.get("coordinate_cover")):
     restart["coordinate_cover"]=True
     command.append("--coordinate-cover")

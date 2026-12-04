@@ -1,0 +1,29 @@
+Z3 4.13.3.0
+mixed block-plane constraints 14
+coordinate cover cuts 11
+mixed row orbit assertions 14
+forced pure columns=2 residual boxes=2532
+pure projection probes=2660 column tests=3866
+quotient gauge: 24 radical pivot zeros
+rho=10 local=False template=False orbit=False centers=False gauge=True matching=None cube=(0, 0)
+coefficient equations emitted=8855 AND occurrences=195510
+cyclic canonical parity word
+affine group minimum first digit [0, 0, 0, 3]
+full incidence parity-word normalization
+p=7 lambda=3 n=23 products=7 booleans=3542 equations=8855 timeout_ms=180000
+replayed duals=9 mode=exact
+restored row-batch/job51.log: 8 cuts, 32 coefficient masks
+restored staged47063107401/51/progress-10-00.replay: 187 cuts, 748 coefficient masks
+restored staged47063107401/51/solve.log: 54 cuts, 216 coefficient masks
+restored leaf-10-00-180.log: 0 cuts, 0 coefficient masks
+restored leaf-10-00-240.log: 1 cuts, 4 coefficient masks
+restored leaf-10-00-90-retry.log: 1 cuts, 4 coefficient masks
+replayed coefficient assertions=991
+initial coefficient assertions=1005 deferred=7850
+adaptive edge pass
+F4 pencil obstruction
+mixed_joint_cut [0, 1, 5, 7, 15, 33, 35, 38, 40, 50, 54, 56, 68, 71, 73, 81, 83, 100, 110, 131, 190, 191, 194, 200, 204, 206, 208, 213, 217, 223, 225, 229, 237, 239, 241, 242, 243, 244, 248, 256, 268, 270, 293, 298, 302, 336, 338, 356, 361, 363, 364, 365, 366, 370, 374, 376, 379, 381, 386, 409, 411, 419, 421, 423, 428, 436, 444, 446, 451, 455, 457, 514, 515, 517, 518, 522, 526, 528, 530, 531, 532, 545, 559, 591, 625, 645, 650, 652, 653, 667, 675, 677, 680, 684, 692, 700, 702, 707, 713, 745, 770, 772, 784, 785, 797, 816, 818, 850, 852, 876, 961, 966, 987, 1021, 1105, 1140, 1290, 1333, 1335, 1347, 1349, 1350, 1353, 1355, 1363, 1365, 1367, 1368, 1370, 1384, 1388, 1396, 1398, 1401, 1403, 1430, 1515, 1521, 1523, 1524, 1525, 1526, 1530, 1538, 1539, 1540, 1542, 1543, 1547, 1553, 1557, 1559, 1567, 1571, 1573, 1574, 1582, 1584, 1588, 1596, 1598, 1601, 1605, 1611, 1613, 1621, 1623, 1628, 1632, 1634, 1666, 1686, 1691, 1693, 1694, 1695, 1709, 1711, 1712, 1739, 1741, 1753, 1754, 1766, 1785, 1787, 1819, 1821, 1845, 1846, 1847, 1856, 1863, 1867, 1871, 1873, 1885, 1890, 1894, 1900, 1910, 1921, 1955, 1975, 1983, 1987, 1995, 1997, 2005, 2009, 2014, 2022, 2030, 2041, 2043, 2077, 2110, 2112, 2115, 2119, 2135, 2137, 2142, 2180, 2182, 2216, 2237, 2291, 2306, 2311, 2351, 2381, 2435, 2470, 2490]
+violated=3935 add_masks=2369,33297,34833,34946
+unknown
+(:reason-unknown "canceled")
+elapsed_seconds=180.01

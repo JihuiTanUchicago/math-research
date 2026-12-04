@@ -369,3 +369,7 @@ R034: online edge elimination learned a two-equation shared obstruction before t
 ### R034 coordinate repair projections
 
 R034: eleven odd cubic identities certify 1320 of 1330 triple-coordinate deletions of the rank-ten reference are inconsistent. The remaining ten projected completions multiplied back. One of 30 first-coordinate lifts of chosen representatives succeeded. Rank-ten 00 remained UNKNOWN after another mixed cut and four refinements; 54 global leaves pending. [Proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COORDINATE_REPAIR_COVER.md).
+
+### R034. Unrestricted p7 decision, mixed-column restoration
+
+The complete affine-kernel restoration scan and a rank-based cross-check rule out seven of ten three-coordinate repair neighborhoods of the stored rank-ten mixed reference. Three neighborhoods survive these tests. The guarded solver adds 49 translated clauses. Two unrestricted rank-ten `00` continuations reported UNKNOWN (180 s and 120 s). No leaf was closed or split. The disjoint frontier has 54 pending leaves over ranks 8 through 14. The harmonic control reproduced LB39, checked by independent multiplication. See [proof and reproduction](experiments/exterior-lb/r034_generalization/decision_p7/COLUMN_EXTENSION_SPACE.md) and [frontier audit](experiments/exterior-lb/r034_generalization/decision_p7/column-cut-cover.log).
