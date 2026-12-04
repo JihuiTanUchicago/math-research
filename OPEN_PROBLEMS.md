@@ -555,3 +555,6 @@ supports, and if so, do Lemma 5.1 and RC5 survive it? (RC5 passed the all-model 
 
 A1 update (round 835): the configuration occurs (27876 models at d = 5, 25610 at d = 6); RC5 still meets the feasible set
 in all of them; the written proof of Lemma 5.1 / the assembly misses this case (F109). Repair is the next task.
+
+A1 update (round 837): candidate repair Rule A1-R (g picks away from p's j-cell value) is compatible with RC5 in all 64
+dangerous A1 models at d = 5 (experiments/s22/r837_rule.py); proof pending, to be done with Section 4 (typed owners).

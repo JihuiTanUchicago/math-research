@@ -863,3 +863,12 @@ the refined detector uses the pattern-level 'bad' definition of r757_all.py; con
 Next round: try the compatibility step: in the 103 dangerous models, record the orientations of H_c and H_b that RC5's
 feasible choices use, look for a local rule (e.g. orient g's H_c path away from p's j-cell, which is possible when that
 path's other end is free), test it, and prove it if it survives.
+
+Round 837 (queue item 6, round 8 of 10). Topic check: repair of gap A1. Done: Rule A1-R (g picks its cell away from
+p's j-cell value) tested on all 64 dangerous A1 models at d = 5 (r837_rule.py): always compatible with RC5; proof sketch
+via Section 4 (r has the typed owner g); proof not completed.
+Self-critique: (1) weakness: Lemma F's audit will end with A1 repaired only by a tested rule unless Section 4 is
+re-derived and the rule proved in the remaining 2 rounds. (2) literature: none. (3) error-prone: 64 models is a small
+sample; rerun at d = 6 next round as a check while working on the proof.
+Next round (838): re-derive Section 4 (typed owners: R164, R165, R168; 4.1, 4.2) and use it to prove Rule A1-R; run
+r837_rule.py at d = 6 in the background as a check. Round 839: final audit summary and the next topic check.

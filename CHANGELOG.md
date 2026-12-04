@@ -2196,3 +2196,4 @@ The extra coordinates 8,14,21 admit no full repair of the rank-13 reference. The
 - Round 834: Lemma F audit, Section 3 re-derived; finding A1 (Lemma 3.3 (iii) not proved for target r = q_p), OPEN_PROBLEMS; pequalnp recheck, no overlap.
 - Round 835: finding A1 settled as a gap in the written proof of Lemma F (F109): the configuration occurs (27876 / 25610 models at d = 5 / 6) and RC5 still works there; README row 15 status updated (computer-verified d <= 6, written proof gap for d >= 7).
 - Round 836: gap A1 refined (free g: 1120 models at d = 5, uncontrolled sub-case in 103; r836_a1b.py), repair target stated; F109 updated; pequalnp recheck, no overlap.
+- Round 837: candidate repair Rule A1-R for gap A1 of Lemma F tested (all 64 dangerous models at d = 5 compatible, r837_rule.py); proof pending.

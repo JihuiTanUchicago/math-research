@@ -341,3 +341,17 @@ Repair target (precise). In A1 with g free and z in a typed group h of the oppos
 (R158 orientation of H_c and H_b) can be made so that g does not pick its cell at the value of p's j-cell x or h does
 not pick z. The two choices live in different graphs (g in H_c, h in H_b when g is type c), so the R158 argument, which
 orients each graph independently, must be extended by a compatibility step for this pair.
+
+## Round 837: a candidate repair rule for A1 (tested, not yet proved)
+
+Rule A1-R. In the A1 configuration with g free, let g pick its cell away from the value of p's j-cell (its cell at the
+value shared with r = q_p).
+Test (experiments/s22/r837_rule.py, d = 5, 14310 supports): 64 dangerous A1 models (the j-cell's other partner z in a
+typed group h of the opposite type: 28 with g of type c, 36 with g of type b). In all 64 there is a perfect induced
+matching consistent with the RC5 rank-2 choices in which g picks away from p's j-cell value; also one in which h does
+not pick z, and one with both. So Rule A1-R is compatible with RC5 in all tested dangerous models.
+Why it should hold (sketch, to be completed with Section 4): g = q_r is the typed owner of r, so r falls under
+Section 4 (groups with a typed owner); g's cell away from p's j-cell value shares its value with a cell w of r, and
+the Section 4 rule for r (R165 cell, or w-bar when the i-cell is a killer) has to be checked to leave w unpicked when
+g picks away; then g's choice is fixed by r's, not by the R158 orientation, and the j-cell of p keeps its value in g's
+coordinate. Writing this out needs the Section 4 statements, which are next in the audit.
