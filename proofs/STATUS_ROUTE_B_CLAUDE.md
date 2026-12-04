@@ -529,3 +529,14 @@ and 8): every bipartite graph between two legs is 2-regular on 5 + 5 vertices; n
 d = 4 Segre / <2,2,2> descriptions was found yet. Remark on the obvious inductive bound: deleting a group lowers Q by
 at most one and leaves a d = 4 support with nu_ind = 3, whose Q is 3 (Q = 4 would need a perfect induced matching by
 Lemma F), so Q(Z) <= 4 only; the codimension-one statement Q(Z) <= 3 needs a genuinely new argument at d = 5.
+
+Round 809. Theory for codimension one at general d via R186. R193: if supp(u) = {h}, all other group matrices are
+diagonal and their diagonals are independent (expand the R186 determinant along the u-row), so the same B, C restrict
+Z - G_h to <d-1>; by Lemma F, nu_ind(Z) >= d - 1. So only |supp(u)| >= 2 can fail (as the circuit rounds suggested).
+R194: for an output value w in at most two cells, the restricted slice R(e_w) = X^T M(e_w) Z has rank <= 2; writing
+R(e_w) = diag(t(pi e_w) + s_w kd) + s_w K0 with K0 a fixed zero-diagonal matrix, every value gives a diagonal
+perturbation of s_w K0 of rank <= 2. For d = 4 (r = 3) this is the cubic-surface condition of R187 and alone does not
+contradict; for d >= 5 (r >= 4) it requires all 3 x 3 minors to vanish for every value, and the diagonals t(pi e_w)
+span F^r: next, classify zero-diagonal K0 admitting several diagonal completions of rank <= 2 (for K0 = 0 the
+restriction is diagonal for every Phi and each value meets at most two of the r coordinate functionals). F_2 checks at
+d = 5: type 1 done (Q < 4); type 2 more than half done, no restriction.
