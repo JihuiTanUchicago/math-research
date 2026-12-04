@@ -2300,3 +2300,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 917: final referee of the subrank paper processed (minor fixes applied; 23 pages, 0 errors); item 17 closed; hard Lemma K cases mostly acyclic (r917_hardacyc.txt); item 18 (Lemma K, acyclic case) opened.
 - Round 918: item 18 started (Lemma K for acyclic supports): statement, forest rank = term rank, plan in proofs/LEMMA_K_ACYCLIC_CLAUDE.md; new bibliography entries verified; pequalnp recheck 36538cd, no overlap.
 - Round 919: item 18: leaf conjecture false (F118; r919_leaf.txt, r919_inner.txt).
+- Audit run 30 (second AI audit, 2026-12-04): R034_GENERALIZATION_CLAUDE_01.md sections 83 to 98; R067 no gap found for \(l\notin\{x,y\}\); gap repaired for \(l\in\{x,y\}\) (auditor remark with proof; statement of section 98 unchanged); see audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.

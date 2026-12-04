@@ -1567,3 +1567,109 @@ at p = 5, 7 (two rows only at harmonic lambda, 168 = 6 assignments x 7
 x 4 at p = 7); the unit statement of R067 (second unit exactly for
 l in {g^d x, g^-2d x}) should be checked with yzw_span directly, and
 R067 assumes l not in {x, y}: compare with the registry row.
+
+## Audit pass 2026-12-04, run 30: sections 83 to 98 (data of 83 to 97; R067)
+
+Audited blob: d2431a9ade (HEAD c97b5d7), before the auditor revision of this run.
+Checklist item 25b-16 (item split: sections 99 onward are 25b-17).
+
+### Scope
+
+Sections 83 to 97 read completely; they contain no proof except the one-line
+lemma of section 96 (K_0 is a unit: x.P' = [x s y], correct). Their data come
+from hill climbing, SAT and chunked scans; only the claims that are cheap to
+recompute were recomputed (list below). Section 98 (R067): every step redone
+by hand, and the result tested exhaustively at small primes.
+
+### Findings
+
+Sections 83 to 97:
+- OK. All displayed products recomputed with the literal row criterion
+  (yzw-part of the span of all generators of both products, independent
+  code): the seven six-row pairs of sections 85, 89, 91 give exactly the
+  stated row sets; separately the pairs of section 90 cover 2 + 1 rows;
+  the product of section 86 covers rows 4, 6; the four products of section
+  87 cover all 11 rows.
+- OK. Arithmetic: 3^2+3+1 = 13, 5^2+1 = 26, 8^2+1 = 65, 3^2-3+1 = 7,
+  7^2+7+1 = 57 = 3.19, 3^2+2 = 11; family size p^2 (p-1) C(p-1,2) = 54 450,
+  554 880, 994 194 for p = 11, 17, 19; histogram of section 92 sums to
+  554 880; chunks of sections 92, 93 sum to 984 844 (99.06 %), the two gaps
+  to 9 350; 6.4(p-1)p^2 = 7 056, 29 040 and 4.12.169 = 8 112.
+- OK. Table of section 96 at p = 7, 11 (max 2 units; 168 and 440
+  configurations with two unit rows at lambda = 2, none at lambda = 3) and
+  the location of the second unit of section 97 (exactly l in g^d{x,y} u
+  g^-2d{x,y}, eps = 0; 4(p-1)p^2 configurations per group assignment):
+  consequences of the R067 run below.
+- NOT CHECKED: hill-climbing maxima (83, 84, 85, 89), SAT reports and the
+  82- and 65-product witnesses (86, 87), the scans of 91 to 93 (r442,
+  r442c), section 95 (r443), the stratified samples of 96, p = 13 of 97.
+
+Section 98, R067:
+- Setting, decoupling of the three groups: OK.
+- eps = 0, Y-group (alpha on {y-c}, beta on {y, y+c}, alpha_{y-c} =
+  beta_{y+c}; K_0, W_1, Z): OK.
+- eps = 0, X-group, pairs through x and the remaining system: OK. Generic l:
+  OK; MINOR: the last step ("{x+e, l} forces gamma_{x+e} = 0") uses that an
+  edge {t, l} with t not in {x, l, x-e} can only be matched by an edge
+  through x-e; written out in the revision. l = g^d x, g^-2d x, g^-d x: OK
+  (V, U, V' recomputed; in the last case gamma is constant on X minus {x}).
+- MINOR: for eps = 0 the proof does not say why the S-group is absent (it
+  has no yzw class); written out.
+- Units for eps = 0, case eps = 1 (all three groups), rows (line map and
+  the six assignments; lambda = 2 for (S,X,Y) = (y,z,w), (z,y,w) as the
+  proof says): OK.
+- Interface: the statement requires l not in {x, y}; the registry row
+  ("one l") and the normal form of R064 do not. For l in {x, y} the unit
+  clause is FALSE (the second unit [sigma x y] always exists, also for
+  eps = 1), the row bound is true. Classified as a small coverage GAP of
+  the single-product classification (|sigma| = |L| = 1), repaired by an
+  auditor remark with a complete proof (units exactly K_0 and [sigma x y],
+  at most one row for every lambda).
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec98.py p lam      (hypothesis of R067)
+    python3 audits/scripts/audit_r034_claude_sec98.py p lam xy   (l in {x, y})
+    python3 audits/scripts/audit_r034_claude_sec83_97.py
+
+sec98, default mode: all six group assignments, all x, y, d, all l in
+(X u Y) minus {x, y}, eps = 0, 1. Asserted in every configuration: the
+yzw-span of each group and of all generators equals the span written in
+the proof; the units are K_0, and U exactly in the two families; two rows
+only for l = g^-2d x and harmonic lambda; rows <= 1 otherwise.
+
+    p 5  lambda 2, 3, 4 (all harmonic):   9 600 configurations each; 80 with two rows
+    p 7  lambda 2, 4, 6 (harmonic):      42 336 each; 168 with two rows
+    p 7  lambda 3, 5 (non-harmonic):     42 336 each; never two rows
+    p 11 lambda 2:                      290 400; 440 with two rows (S,X,Y = yzw, zyw)
+    p 11 lambda 3:                      290 400; never two rows
+    dimension of the full span: 2 (eps = 1), 3 (generic), 4 (three special l)
+
+p = 11 takes 5 minutes per lambda in Python (the machine has 2 cores: do
+not start more than two jobs). Two rows occur for lambda = 2 with
+(S,X,Y) = (y,z,w), (z,y,w); lambda = 1/2 with (w,y,z), (y,w,z); lambda = -1
+with (w,z,y), (z,w,y) (after exchanging X, Y so that l is in X).
+
+sec98, mode xy: asserted units = {K_0, [sigma x y]} and rows <= 1:
+p 5 (lambda 2, 3), p 7 (2, 3, 6), p 11 (2, 3): 2 400, 7 056, 29 040
+configurations each, all pass.
+
+sec83_97: output "all claimed row sets reproduced" (nine cases).
+
+### Verdict (sections 83 to 98)
+
+R067 for l not in {x, y}: second AI audit: no gap found. Case l in {x, y}
+(allowed by R064 and by the registry wording): second AI audit: gap
+repaired (auditor remark; statement of section 98 unchanged). Data of
+sections 83 to 97: displayed instances reproduced, searches not re-run.
+
+### For the next pass
+
+Item 25b-17: sections 99 to 106 (R068, R069, R070, R071). In each of them
+check whether x or y may belong to L (R071 has |L| = 2: is L = {x, l}
+covered? P + P' turns L = {x, l} into {y, l}, and L = {x, y} into the
+form with L empty, i.e. R058). audit_r034_claude_sec98.py is easily
+generalized to |L| = 2 (replace the loop over l by pairs; at p = 7 this is
+about 20 times more configurations). The manuscript
+papers/upper_bounds_Qp.tex must state R067 with l not in {x, y} or add the
+remark (item 29).
