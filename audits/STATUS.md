@@ -89,7 +89,10 @@ that is not an auditor commit.
 | 26c-10a | R034_GENERALIZATION_02.md (fixed-pure-seed obstruction; 16 lines) | done | 2026-12-05 | blob 10a224f51e (commit ce349e2, HEAD f14e734) | no gap found; image dimensions 62, 74 and rows [0,1,2] reproduced | nothing specific |
 | 26c-10b | R034_GENERALIZATION_03.md (LB35, LB36, LB37; 55 lines) | done | 2026-12-05 | blob 0495634fe8 (commit ce349e2, HEAD f14e734) | no gap found; LB35 confirmed for p <= 13 and all lambda, t; both gadgets, classes, heights, 16^2 claim reproduced | 16^3 search and correction counts 2, 3, 3, 3; x-line projection height claim |
 | 26c-10c | R034_GENERALIZATION_04.md (LB38, LB39; 37 lines) | done | 2026-12-05 | blob 7e915fb20f (commit ce349e2, HEAD f14e734) | no gap found; LB39 verified for p <= 17 and all row pairs; LB38 derivation and counts verified, enumeration NOT reproduced | independent enumeration of the 1163067 records of LB38 |
-| 26c-5 | remaining proof files added later: ONE_COORDINATE_COVER, RANK_TWO_COMMON_DIVISOR, RANK_TWO_PENCIL_EXCLUSION, TWO_ROW_COORDINATE_COVERS, ZERO_PURE_LIFT_EXCLUSION, BLOCK_DECOMPOSITION_COUNTEREXAMPLE (all with the prefix R034_ in proofs/), then SUBRANK_GAIN_CLAUDE (70 lines), R220, rounds 963 to 993 | no | | | | |
+| 26c-11a | R034_TWO_ROW_COMPATIBILITY_02.md (LB40, LB41; 43 lines; taken first because LB43 to LB47 rest on LB40) | done | 2026-12-05 | blob 5a2879a09b before the auditor revision (commit 52273a3, HEAD 7e18db8) | no gap found; equality lemma exhaustive for p = 2, 3 (49, 343 subspaces); two-row isotropy sentence written out (auditor note); LB41 uniqueness claim confirmed for p <= 17 and all lambda | check.py, local_pair.py not run; nothing else specific |
+| 26c-11b | R034_TWO_ROW_COORDINATE_COVERS.md (LB43; 31 lines) | done | 2026-12-05 | blob 9d65684b6c (commit 52273a3, HEAD 7e18db8) | no gap found; archived script reproduced; statement covered by the grid test of LB44 | nothing specific |
+| 26c-11c | R034_ONE_COORDINATE_COVER.md (LB44; 23 lines) | done | 2026-12-05 | blob fa90601100 (commit 52273a3, HEAD 7e18db8) | no gap found; statement confirmed by direct solution of all 172872 linear systems on the 3 x 3 grid (p = 3); archived script reproduced | p = 5 only sampled (weak); an exhaustive p = 5 test is out of reach |
+| 26c-5 | remaining proof files added later, in dependency order: R034_ZERO_PURE_LIFT_EXCLUSION (LB45), R034_RANK_TWO_COMMON_DIVISOR (LB46), R034_RANK_TWO_PENCIL_EXCLUSION (LB47), then R034_TWO_ROW_EQUALITY_OBSTRUCTION, R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE (LB42), then SUBRANK_GAIN_CLAUDE (70 lines), R220, rounds 963 to 1002 | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -698,3 +701,13 @@ that is not an auditor commit.
   HEAD f14e734. Not reproduced: LB38 enumeration, the 16^3 search of file 03. Setup: 'git checkout main; git reset --hard
   origin/main' (the checkout was detached and local main was stale; nothing local to lose); add_repo not available. The files
   ONE_COORDINATE_COVER etc. of the queue carry the prefix R034_ in proofs/. Next: those, then SUBRANK_GAIN_CLAUDE, R220, rounds 963 to 993, then items 27 to 29.
+- 2026-12-05, run 46: items 26c-11a, b, c = R034_TWO_ROW_COMPATIBILITY_02 (LB40, LB41), R034_TWO_ROW_COORDINATE_COVERS (LB43),
+  R034_ONE_COORDINATE_COVER (LB44). No GAP, no ERROR; one MINOR (two-row isotropy of LB40 written out as an auditor note in the
+  proof file; no statement changed); nothing appended to the shared files. Audit files: audits/AUDIT_R034_TWO_ROW_COMPATIBILITY_02.md,
+  _TWO_ROW_COORDINATE_COVERS.md, _ONE_COORDINATE_COVER.md. Scripts: audits/scripts/audit_lb40_lb43_lb44.py (class Sys: direct solver of
+  T0 = sum a_i C_i, T1 = sum b_i C_i for given linear forms; modes lemma, grid, sample; 173k systems in 9 s) and audit_lb41_pairs.py.
+  node is available (/opt/node22/bin/node): the .js scripts of experiments/.../two_row run in seconds. Setup: 'git checkout main;
+  git reset --hard origin/main' (checkout detached; the fetch reported a forced update of origin/main, a14632e...7e18db8: local ref
+  was stale or main was rewritten by someone else; audits/ was intact); add_repo not available. Next: LB45 (use Sys on the grid:
+  343 x 343 x 168 systems for p = 3, port to C or use grid symmetries; check the translate argument and the 343-case script), LB46,
+  LB47 (take LB46 alone if dense: it quotes Theorem M for the cover number and 'LB45's translate argument'), then the rest of 26c-5.

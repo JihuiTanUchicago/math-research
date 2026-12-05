@@ -41,3 +41,16 @@ Independent finite corroboration: local_pair.py searches the narrower explicit c
 At p5 lambda3=1/2, an affine group relabeling of LB39 (swap z,w, scale y indices by 2) gives exactly 5 products, explicitly verified. Thus the proposed solver test at p5 cannot distinguish nonharmonic behavior. p7 lambda3 is the first actual nonharmonic target with interval [7,8]. Neither it nor the general interval [p,p+1] has been closed. A future compatibility argument must allow nonzero pure products canceling across products or multi-monomial pure factors. LB40 does not remove the other pure ranks. No claim of ordinary nonharmonic lower bound p+1, no frozen branches reopened.
 
 Reproduction: experiments/exterior-lb/r034_generalization/two_row/check.py and local_pair.py, actual output in results.txt and local_pair_results.txt. Both run locally, all found decompositions multiplied back.
+
+## Auditor revision (2026-12-05, second AI audit, run 46)
+
+No statement changed. One clarification of LB40, paragraph "For two rows" (sentence "the same isotropic-kernel
+argument uses either full-height single-row slice"), because LB43 to LB47 rest on it. The one-row argument cannot be
+repeated literally: two elements x0 a + x1 b + s x0 x1 and x0 a' + x1 b' + s' x0 x1 of the two-row kernel have product
+x0 x1 (a b' + a' b), which need not vanish. The complete argument: let s be the substitution x1 = 0. The image s(omega)
+of the lift is a lift of x0 T0, whose strength is p, so s is injective on the support S and s(S) is symplectic for
+s(omega). By the one-row statement the kernel K' of "delete x0" on s(S) is isotropic. Deleting both variables is
+"delete x0" after s, hence K = s^{-1}(K') is isotropic for omega, dim K <= p and rho >= p. For rho = p take a basis
+k_i = x0 a_i + x1 b_i + s_i x0 x1 of K and partners C_i + x0 m_i + x1 m'_i + t_i x0 x1; the coefficients of x0 and x1
+give T0 = sum a_i C_i and T1 = sum b_i C_i with the same C_i, and (a_i), (b_i) are independent by the slices x1 = 0 and
+x0 = 0. Details and tests: audits/AUDIT_R034_TWO_ROW_COMPATIBILITY_02.md.
