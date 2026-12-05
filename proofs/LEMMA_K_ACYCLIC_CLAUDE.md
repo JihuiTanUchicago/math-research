@@ -115,3 +115,17 @@ supp-kappa columns (V1) give a deletion in 24/28, radius 1 in 24/28, radius 2 in
 freed: V1 0.536, radius 1 0.518, radius 2 0.667. So at d = 6 the neighbourhoods are still about half of the support, and
 'locality' cannot be tested at accessible sizes; the failures may be budget artefacts. The local-exchange candidate is not
 supported as a bounded-radius statement. (An earlier unbudgeted run, r924_moves6.py, stalled on one case.)
+
+## Auditor revision (2026-12-05, recurring audit session, run 37)
+
+Second AI audit (same model family as the author, not an independent human review): no gap found in the statements
+of this file (basic fact, consequences (a) and (c), the quotations of R150 and R151). Record:
+audits/AUDIT_LEMMA_K_ACYCLIC_CLAUDE.md. Nothing in the original text was changed. Two remarks:
+
+1. Round 921: "M_p - M_q = D_p - D_q is diagonal for p, q in supp kappa" holds when kappa_p = kappa_q (always over
+   F_2); over a general field the diagonal combination is M_p / kappa_p - M_q / kappa_q.
+2. Since every value lies in at most two cells, the (b, c)-graph has maximum degree two, so an acyclic F(Z) is a
+   disjoint union of paths. For supports with two cells in every group this makes the matching bound of
+   consequence (a) automatic; see the Auditor revision of proofs/LEMMA_K_GADGET_CLAUDE.md, remark 2.
+
+The data of rounds 919 to 924 were not reproduced (the scripts need a SAT solver that the audit sandbox lacks).
