@@ -255,3 +255,11 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (via R201 / (H_F)); probability low-moderate; not a reformulation of Lemma K (a disjunction over the two values of one
    variable rather than one deletion), not tried before (grep: no branching/DPLL/resolution entry in FAILED_APPROACHES).
 
+26. ACTIVE from round 949 (budget 10 rounds, 949-958): the subrank gain g(A) = sup_R [Q(A (+) R) - Q(R)] (R223).
+   Topic check (round 949): g is a one-shot, monotone, subadditive parameter with Q <= g <= sr that measures
+   non-additivity of subrank; it controls the conflict inequality (C) of C947 (via g(T_conf)) and C584 (via g(W)), and
+   over F2 it exceeds the asymptotic subrank of W. Targets G1-G4 (OPEN_PROBLEMS); first G1 (char != 2, the R113 condition
+   for W, where the F2 counterexample R138 is not available) and G2 (g = sr over F2, by structured search for R138-type
+   witnesses). Impact moderate (new invariant, C584, (C)); probability of a theorem on G1 or G2 moderate. Not a route in
+   FAILED_APPROACHES (F116 concerns closed bounds; g is not closed).
+

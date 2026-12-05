@@ -2332,4 +2332,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 946: R220 independently reviewed (correct; wording fixes in the partition paper); F126 certificate barrier; queue item 25 opened (branching lemma for (H_F)); pequalnp recheck 3cf9869 (no overlap).
 - Round 947: item 25: R221 (multiset R136 family, closed under restriction), R222 (conditional: (U), (B), (C) imply (H_F)), C947; proofs/BRANCHING_HF_CLAUDE.md; experiments r947_*.
 - Round 948: item 25 CLOSED (F127); R221 independently reviewed (proofs/REVIEW_R221_AGENT.md); smallest open (H_F) instance 26 cells; r948_symsat.py; pequalnp recheck aeae676 (no overlap).
+- Round 949: queue item 26 opened (subrank gain g); R223; G1-G4 in OPEN_PROBLEMS; proofs/SUBRANK_GAIN_CLAUDE.md; experiments/s23/r949_gain.py.
 - 2026-12-05, second AI audit (run 36): MMN_N4_CLAUDE (R215): no gap found. LEMMA_K1_CLAUDE: wording ERROR in R208 (1) first half annotated and corrected (deletion with fixed B, C is possible for X != 0 exactly when |supp u| = 1); audits/AUDIT_LEMMA_K1_CLAUDE.md.

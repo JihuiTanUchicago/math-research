@@ -624,3 +624,8 @@ For the multiset R136 family (R221) over a field F: (U) Q(T_phi) <= Q(T_{phi|x=1
 (x x x) and (-x -x -x) occur. By R222 they imply (H_F). Smallest instance of (C): (x x x)(-x -x -x), 26 cells, t = 12,
 nu_ind = 11. Plain conflict-budgeted SAT cannot decide Q >= nu_ind + 1 even on the 13-cell gadget (r947_xxx.txt).
 Details: proofs/BRANCHING_HF_CLAUDE.md.
+
+## G1-G4: the subrank gain g (round 949, queue item 26)
+g(A) = sup_R [Q(A (+) R) - Q(R)], Q <= g <= sr (R223). G1: g_F(W) = 1 for char F != 2? (implies C584 over F). G2: over
+F2, g = sr? G3: g <= GR over algebraically closed fields? G4: g of the 26-cell conflict gadget (11 would give (C) of C947
+against every R). Details: proofs/SUBRANK_GAIN_CLAUDE.md.

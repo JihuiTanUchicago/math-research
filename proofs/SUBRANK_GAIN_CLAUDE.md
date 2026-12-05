@@ -1,0 +1,44 @@
+# The subrank gain g(A) (queue item 26, from round 949)
+
+Definition. For a 3-tensor A over a field F let g(A) = sup_R [Q(A (+) R) - Q(R)], the supremum over all 3-tensors R
+over F. It measures how much A can add to the subrank of anything; non-additivity of subrank (Derksen-Makam-Zuiddam,
+Chen-Ye, R138) is the statement that g(A) > Q(A) for some A.
+
+## Lemma (R223, round 949)
+(i) g(A) = max over n >= 0 and restrictions S of A into (F^n)^{(x)3} of n - Q(<n> - S); in particular the supremum is
+attained.
+(ii) Q(A) <= g(A) <= sr(A); g is monotone under restriction; g(A (+) B) <= g(A) + g(B); g(<1>) = 1.
+(iii) Q(A^{(+)k} (+) R) <= Q(R) + k g(A) for all R; in particular Q(A^{(+)k}) <= k g(A).
+(iv) g(A) = Q(A) iff Q(A (+) R) <= Q(A) + Q(R) for every R ("A is additive against everything"); this holds when
+Q(A) = sr(A).
+
+Proof. (i) Given n and S = (a_1 (x) a_2 (x) a_3)A, put R = <n> - S. The block maps [a_i | id] restrict A (+) R to
+S + R = <n>, so Q(A (+) R) >= n, i.e. Q(A (+) R) - Q(R) >= n - Q(<n> - S). Conversely, if q = Q(A (+) R) is witnessed by
+block maps [alpha_i | beta_i], then <q> = S + beta(R) with S = alpha(A) a restriction of A, so beta(R) = <q> - S is a
+restriction of R and Q(R) >= Q(<q> - S); hence Q(A (+) R) - Q(R) <= q - Q(<q> - S). By R220, n - Q(<n> - S) <= sr(S)
+<= sr(A), so the values are bounded integers and the maximum is attained.
+(ii) R = 0 gives Q(A) <= g(A); the bound g(A) <= sr(A) is R220. If A' <= A then A' (+) R <= A (+) R. Subadditivity:
+Q(A (+) B (+) R) - Q(R) = [Q(A (+) (B (+) R)) - Q(B (+) R)] + [Q(B (+) R) - Q(R)] <= g(A) + g(B). Finally
+1 = Q(<1>) <= g(<1>) <= sr(<1>) = 1. (iii) follows from (ii) by induction, (iv) from the definitions and (ii).
+
+Relation to earlier work. For A = W, (i) is R113 (round 585), which reduced the W-additivity question C584 to
+Q(<r> - S) >= r - 1 for restrictions S of W; R223 is the general form, with the bounds and subadditivity.
+
+## First values and consequences
+- g(W) = 2 over F_2: R138 gives Q(W (+) A) = Q(A) + 2, and g(W) <= sr(W) = 2.
+- Hence over F_2, g is not bounded by the asymptotic subrank or by any spectral point: the asymptotic subrank of W is
+  2^{h(1/3)} ~ 1.89 < 2. (g is not multiplicative or asymptotic; it is a one-shot quantity.)
+- The conflict inequality (C) of C947 needs Q(T_conf (+) R) <= 11 + Q(R) for R in the R136 family; if g(T_conf) = 11 it
+  holds against every R; R220 gives only g(T_conf) <= 13.
+- If g_F(W) = 1 for a field F, then Q(W^{(+)k}) = k over F (C584) by (iii).
+
+## Questions (item 26)
+G1. Is g_F(W) = 1 when char F != 2? (Equivalent to the R113 condition; true would settle C584 over F.)
+G2. Over F_2, is g(A) = sr(A) for all A? (Then over F_2 every A with Q(A) < sr(A) is superadditive against some R.)
+G3. Is g(A) <= GR(A) over algebraically closed fields? (GR is additive under direct sums.)
+G4. g(T_conf) for the 26-cell conflict gadget (R221): is it 11, 12 or 13?
+
+## Computation (round 949)
+r949_gain.py (experiments/s23): random restrictions S of W into n = 2, 3, 4 (30 per n, 20 s SAT limit) did not reach
+gain 2; the R138 witness uses n = 5 and a specific S, so random search at small n is not effective. Random 3x3x3 tensors
+were too slow with this method in the time limit.

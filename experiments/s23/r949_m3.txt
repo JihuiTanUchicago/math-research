@@ -1,0 +1,1 @@
+W Q 1 sr 2 gain lower bound 1 witness (n,Q(R)) None 18
