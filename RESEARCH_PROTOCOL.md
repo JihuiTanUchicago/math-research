@@ -314,7 +314,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    Steps: new subsection sec:barriers (done round 967), R228 remark, independent referee pass, bibliography check,
    response table. Impact moderate (publishable state of the archive's second paper), probability high.
 
-32. ACTIVE from round 970 (budget 10 rounds, 970-979): characteristic-p term-rank bounds for subrank. Topic check
+32. CLOSED round 973 (R229 reviewed, R230 reviewed, both in papers/term_rank_char2.tex Section 5, paper retitled "Subrank and term rank in positive characteristic"; the F129 barrier persists in every characteristic; the finer parameter hq^{(p)} rarely closes the gap on small data). Was: ACTIVE from round 970 (budget 10 rounds, 970-979): characteristic-p term-rank bounds for subrank. Topic check
    (round 970): the first-hyperdeterminant method gives, for odd order in characteristic p, Q <= nu^{(p)} (cells distinct
    in all but one coordinate, the remaining coordinate's values used at most p-1 times; R229), interpolating between
    R226 (p = 2) and the characteristic-0 bound m(T); plan: independent review, sharpness families for every p, relation

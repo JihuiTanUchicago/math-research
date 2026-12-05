@@ -726,7 +726,10 @@ cell and exactly one transversal (r958_pq.py, r958_detail.py). So Q <= pq (R227)
 unsatisfiable gadgets; the boxes of independent sets of the cell graph are too sparse for parity cancellations. Item 28
 closed in its second round. General version (round 961, from the paper referee): for every formula and all nonzero
 coefficients the even-position cells of all variable cycles form a box with a unique transversal, so pq >= t always
-(papers/term_rank_char2.tex, Proposition on limitations).
+(papers/term_rank_char2.tex, Proposition on limitations). Round 973: the unique-transversal box gives a single nonzero term over every field, so the characteristic-p
+parameters of R229 (hq^{(p)}_f and min_f nu^{(p)}_f) are also >= t on every Z(phi); the barrier persists in every
+characteristic. Small data (experiments/s25/r973_hqp.py, F_3, 3x3x3, 25 samples, 9 undecided): among 10 decided samples
+with Q < min_f nu^{(p)}_f, min_f hq^{(p)}_f = Q in only 1, so the finer parameter rarely closes the gap.
 
 ## F130 (rounds 962-966): graph tensors beyond characteristic 2 (queue item 30)
 C572 (Q(T_G) = nu(G) over every field) reduces by R228 to disjoint unions of factor-critical graphs, which needs the
