@@ -1,0 +1,6 @@
+PATTERN COUNTEREXAMPLE [(0, 1, 1), (0, 3, 4), (1, 4, 3), (1, 5, 4), (2, 2, 0), (2, 0, 3), (3, 2, 1), (3, 0, 2), (4, 3, 0), (4, 1, 2)] [(0, 3), (3, 0)]
+PATTERN COUNTEREXAMPLE [(0, 2, 2), (0, 4, 3), (1, 1, 2), (1, 3, 3), (2, 0, 4), (2, 2, 5), (3, 3, 1), (3, 0, 0), (4, 4, 0), (4, 1, 1)] [(1, 3), (3, 1)]
+PATTERN COUNTEREXAMPLE [(0, 4, 4), (0, 5, 2), (1, 3, 0), (1, 1, 3), (2, 2, 3), (2, 0, 0), (3, 0, 2), (3, 2, 1), (4, 3, 1), (4, 1, 4)] [(1, 3), (2, 4), (3, 1), (4, 2)]
+d 5 supports seen 886008 400
+721 ('acyclic', True, 'nu', 3, 'merged pattern SAT for some pair', False)
+3057 ('acyclic', True, 'nu', 3, 'merged pattern SAT for some pair', True)

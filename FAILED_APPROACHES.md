@@ -665,3 +665,10 @@ The forest rank fact gives only the necessary condition nu_match(F minus cells o
 r = d - 1 it holds on all 795 (d = 5) and 9803 (d = 6) acyclic tight two-cell supports with nu_ind = d - 2 tested
 (r929_rankcert.py). Since patterns alone also fail (F111, F120), a proof of Lemma K / C642 needs both kinds of information at
 once. Closes queue item 19 (Lemma K on the R218 gadget class).
+
+## F122 (round 930): pattern system plus forest rank constraints is no stronger (queue item 20)
+In the merged-group full restriction of codimension-one Lemma K all group matrices are diagonal, so the forest rank bound
+becomes |union of the diagonal supports of a set S of groups| <= nu_match(cells of S). Added to the r928 system
+(r930_combined.py): acyclic d = 5 supports with nu = 3 remain satisfiable for some merged pair in 3057 of 3778 (r930_d5.txt),
+the same proportion as without the constraint (932/1154, r928). The constraint is essentially never active (any two groups
+already have matching number >= r). Item 20 closed in its first round.
