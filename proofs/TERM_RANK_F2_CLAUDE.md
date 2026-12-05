@@ -50,5 +50,13 @@ Proof. By Lemma A the support lies in a star, in some M(p), or in an even cube.
 Remarks. The classification is elementary and very likely folklore (intersecting families in products are a classical
 topic); it was checked on all maximal intersecting families in [m]^3, m <= 5 (r953_classify.py: only stars, majority
 families and even cubes occur). It explains the F2/char-0 difference of F045: the even cube is the only intersecting
-configuration whose tensor is not dominated by W, and its tensor is W exactly when 2 = 0 (for general coefficients over
-other fields it can be the split algebra F x F).
+configuration whose tensor is not dominated by W. Sharpening (independent review, round 954): for a full even cube with
+coefficients alpha, beta, gamma, delta, Q = 2 iff char F != 2 and alpha beta gamma delta is a nonzero square (slice pencil
+determinant lambda mu^2 - nu^2; checked by brute force over F3); hence (b) holds over every field of characteristic 2.
+
+Independent review (round 954, proofs/REVIEW_R224_AGENT.md): correct, no required fixes; sharpening above adopted.
+
+## Round 954: search for nu = 2 supports with Q >= 3 over F2
+r954_nu2.py: unions of two maximal intersecting families (stars, majority families, even cubes; each cell kept with
+probability 0.8) and random supports, filtered by nu = 2, SAT test of Q >= 3 (20 s limit): m = 4: 3950 supports
+(3949 unions, 1 random), all Q <= 2; m = 5: 451 unions, all Q <= 2. No unknowns.
