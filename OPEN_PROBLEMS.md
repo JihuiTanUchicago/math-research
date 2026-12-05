@@ -635,3 +635,8 @@ C598 update (round 952, queue item 27): threshold 2 over F2: every non-slice sub
 C598 update (round 953): C952 proved (R224: intersecting support implies Q_F2 <= 1, via a classification of intersecting families in [m]^3). Next case: nu = 2 implies Q_F2 <= 2.
 C598 update (round 956): PROVED in characteristic 2 (R226: Q <= nu(supp T) over every field of characteristic 2, via a char-2 Cauchy-Binet identity for Cayley's first hyperdeterminant). False otherwise (F045).
 C572 update (round 957): holds in characteristic 2 by R227 (reviewed round 960); open in characteristic != 2. (C584 was already settled over every field by R142.)
+
+## C962: private-value supports (round 962, queue item 30)
+If every support cell of a 3-tensor has a private value, is Q = nu(supp) over every field? (Q >= nu always, since every
+matching is induced.) Known: characteristic 2 (R226); all private values in one coordinate ([Sub] Theorem det, R119);
+every value in <= 2 cells (R143). Open core: C572 for graph tensors of maximum degree 3 when 2 is invertible.
