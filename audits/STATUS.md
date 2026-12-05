@@ -71,7 +71,9 @@ that is not an auditor commit.
 | 26c-2 | SEGRE_SUBRANK_CLAUDE.md (R190, R191, R192; 133 lines) | done | 2026-12-05 | blob 732f405901 before the auditor revision (commit 346a6c1, HEAD 54dcacd) | no gap found; Q < 3 confirmed by complete search over F_2 and F_3 for both tensors; R192 reproduced independently (2 types; 192 labeled supports, not 60: convention) ; leg permutation needed in the Setting (annotated) | R135, R172 (used by R192); R211 reuses the scheme |
 | 26c-3 | BORDER_SUBRANK_ORDER3_CLAUDE.md (F123, F124; 50 lines) | done | 2026-12-05 | blob ddce4dc89f before the auditor revision (commit 35d9161, HEAD 353533a) | no gap found; border Q(W) = 1 rederived (hyperdeterminant), Q(W) = 1 over F_2, F_3 exhaustively; private-index case rederived by Konig + closedness of slice rank; two annotations | cited values (border Q(<2,2,2>) = 3, GR(W) = 2) not verified from the sources; border Q(T_G) for C_5 |
 | 26c-4 | ORDER3_CONDITIONAL_CLAUDE.md (R201, conditional; 60 lines) | done | 2026-12-05 | blob 2e1386d9d8 before the auditor revision (commit d613722, HEAD 353533a) | no gap found in the conditional theorem; (H_F) open; nu_ind = 47 on the 104-cell instance confirmed in both directions; slice-deletion inequality proved in the auditor revision | R198 to R200, F102 to F104 not audited (COVER_RIGIDITY_CLAUDE, CLAUSE_GADGET_CLAUDE in the queue) |
-| 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: MMN_N4_CLAUDE) | no | | | | |
+| 26c-5a | MMN_N4_CLAUDE.md (R215 and rounds 881 to 885 (a); 130 lines) | done | 2026-12-05 | blob 67e8de0732 before the auditor revision (commit 4d00cbb, HEAD ca23ee4) | no gap found; determinant identity of R215 and the criterion of round 884 confirmed numerically; Dieudonne equality case over F_2, n = 3 confirmed exhaustively (14 spaces); three remarks | R211 itself (papers/subrank_complexity.tex) belongs to item 29; search data of rounds 885 to 888 not reproduced; citations not read |
+| 26c-5b | LEMMA_K1_CLAUDE.md (R207, R208; 111 lines) | done | 2026-12-05 | blob 4c503c2e75 before the auditor revision (commit 4d00cbb, HEAD ca23ee4) | R207, R208 (2), round 853 converse: no gap found (conditional on Lemma F); ERROR in R208 (1) first half ('X != 0: no group can be deleted keeping B, C' is false for |supp u| = 1; counterexample with 3 cells), corrected by annotation, later statements unaffected | K1 untested by the auditor (d = 3 test vacuous; a d = 4 exhaustive test over F_2 needs C and a smarter search); data of rounds 851, 853 not reproduced; R150 lives in SLICE_STRENGTH_FQ_CLAUDE (not audited) |
+| 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: LEMMA_K_ACYCLIC_CLAUDE) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -576,3 +578,13 @@ that is not an auditor commit.
   the setup of R211: find the file defining X, Z, beta, M(x, z) first; the author's own review is
   proofs/REVIEW_R215_AGENT.md, read it only after an independent attempt), then LEMMA_K1_CLAUDE and the rest of the
   queue of run 33; then items 27 to 29.
+- 2026-12-05, run 36: items 26c-5a and 26c-5b (MMN_N4_CLAUDE: R215; LEMMA_K1_CLAUDE: R207, R208). No GAP. One ERROR:
+  R208 (1), first half ("with X != 0 no group can be deleted keeping B, C"), false for |supp u| = 1 (misquote of R150,
+  which has the alternative "A has a zero column"); annotated with the corrected statement; short entries appended to
+  AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md. "Auditor revision" appended to both proof files. 25b-19 checked: no
+  section after 116 at HEAD ca23ee4. Scripts: audits/scripts/audit_mmn_n4.py (about a minute; T3 enumerates the 788035
+  subspaces), audit_lemma_k1.py (seconds), audit_lemma_k1.c (seconds; vacuous for K1). Setup as in run 34
+  (repository already cloned; 'git checkout -B main origin/main'; add_repo not available). The setup of R211
+  (X, Z, beta, M(x, z)) is in papers/subrank_complexity.tex, Theorem thm:mmn. Next: LEMMA_K_ACYCLIC_CLAUDE,
+  LEMMA_K_GADGET_CLAUDE, then the rest of the queue of run 33; then items 27 to 29. Lemma F (LEMMA_F_*_CLAUDE,
+  APPENDIX_B) is the black box behind most of the route B files and should be audited early, in slices.

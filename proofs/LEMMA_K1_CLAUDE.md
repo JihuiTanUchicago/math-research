@@ -109,3 +109,32 @@ some merged pair (in the printed examples for 4 of the 12 ordered pairs). So the
 the pattern route fails already at d = 4 (F111). As for the uniform form (F098), the missing information is algebraic:
 the rank of M_W equals |S_W| with its column space spanned by unit vectors, which the encoding expresses only through
 (D4) and (O4); and the common scalar of the merged h-cells.
+
+## Auditor revision (2026-12-05, second AI audit, recurring audit session, checklist item 26c-5b)
+
+Nothing above was changed. Verdict: R207, R208 (2), the weak-PIM bookkeeping and the converse of round 853: second AI
+audit: no gap found. R208 (1), first half: ERROR in the statement (corrected below; the second half, which is the part
+used later, stands). Details and tests: audits/AUDIT_LEMMA_K1_CLAUDE.md, audits/scripts/audit_lemma_k1.py.
+
+1. ERROR (round 852, "Observation (fixed B, C)", the title "fixed (B, C) never suffice when X != 0", and registry row
+   R208 (1)). The sentence "by R150 a group can be deleted keeping the same B, C iff the d matrices M_g are linearly
+   dependent" drops the first alternative of R150 (A has a zero column). ~~if X != 0, every deletion must change B or
+   C~~ is false when |supp u| = 1, and contradicts the next clause of the same sentence. Counterexample (tight, degree
+   two, d = 3): cells (1, a1, c1), (2, a2, c2), (3, a1, c2) with labels u_1 = (0, -4, -3), u_2 = (0, 1), u_3 = (0, 3);
+   B, C select (a1, a2), (c1, c2); then M_1 = E_11, M_2 = E_22, M_3 = E_12, so u = e_3, X = E_12 != 0, the M_g are
+   linearly independent, and A = [[1,0,0],[0,1,0]] deletes group 3 with the same B, C.
+   Corrected statement. In the uniform form with X != 0 the M_g are linearly independent, so A is unique; its rows
+   span u^perp, so column p of A vanishes iff u is a multiple of e_p. Hence: for X != 0, group p can be deleted
+   keeping B, C iff supp u = {p}; for X = 0 some group can always be deleted keeping B, C. In both cases a deletion
+   with the same B, C exists iff (u, X) can be chosen with |supp u| = 1 (for X = 0 take u = e_h with the other d - 1
+   diagonals independent). The conclusion "K1 is exactly the statement that some codimension-one restriction has
+   |supp u| <= 1" is unaffected (it uses R207 (a), Lemma F and the converse of round 853, not the false clause).
+2. All uses of Lemma F here (R207 (a), the equivalences of rounds 852, 853) are conditional on Lemma F (R172,
+   PENDING AUDIT, not yet audited by this session).
+3. Groups of a degree-two support have one or two cells; "two-cell groups" in (b) and in the weak-PIM notion should
+   read "groups with at most two cells" (a merged group then has 2, 3 or 4 cells). Nothing else changes.
+4. (O4) uses that all four coefficients are nonzero (1 on G_g, -u_g/u_h on G_h; g, h in supp u), and "supported on
+   G_g u G_h" uses linearity of Z (no two cells in the same position (b, c)).
+5. Not reproduced: the data of rounds 851 and 853 (the author's scripts need pysat/numpy). An exhaustive test of K1
+   at d = 3 over F_2 with three values per coordinate (audits/scripts/audit_lemma_k1.c) is vacuous: all 4014
+   supports have nu_ind >= 2. K1 remains untested by the auditor beyond that.
