@@ -149,6 +149,8 @@ So an upper bound for unsatisfiable instances has to be uniform in $\varphi$ and
 
 \emph{Matchings in characteristic two.} Over fields of characteristic $2$ the subrank (and border subrank) of every $3$-tensor is at most the matching number of its support~\cite{TR2}, which is exact on graph tensors; but on $Z(\varphi)$ this bound and its finer hyperdeterminantal version are at least $t(\varphi)$ for every $\varphi$~\cite[Section ``Limitations'']{TR2}.
 
+\emph{Graph tensors.} For the graph tensors $T_G$ of~\cite[Section on inapproximability]{PRH} (a $3$-coloured graph, one cell per edge with a private index in the third part) one has $\nu(G)\le Q(T_G)$ over every field, equality in characteristic $2$~\cite{TR2}, and in general the question reduces to graphs all of whose components are factor-critical: deleting the slice of a vertex lying in every maximum matching lowers $\nu$ by one and $Q$ by at most one (the slice has slice rank one), and when no such vertex is left every component is factor-critical by Gallai's lemma. Exact computation over $\mathbb F_3$ confirms $Q=\nu$ on the small instances tested (factor-critical graphs with at most $5$ vertices, and the prism $C_3\times K_2$, where $Q=3$).
+
 \emph{Small instances.} The construction of Appendix~\ref{app:r136} works verbatim for clauses that are multisets of three literals (one attachment per occurrence). Indeed, occurrence positions on a cycle ($4j$ or $4j+1$) are pairwise at cycle distance at least $3$, so attachments are distinct vertices with disjoint pairs of cycle edges, no cycle edge meets two attachments and no other cycle vertex is adjacent to two attachments; these are the only properties of distinct variables used in Lemmas~\ref{lem:A0}--\ref{lem:A2} and in the proof of Theorem~\ref{thm:r136}, where ``literal'' is read as ``occurrence'' in the count. Then the smallest unsatisfiable instance is $(x\vee x\vee x)\wedge(\bar x\vee\bar x\vee\bar x)$, with $26$ cells, $t=12$ and $\nu_{\mathrm{ind}}=11$; whether its subrank is $11$ is open over every field.
 
 \appendix
@@ -615,6 +617,7 @@ The SAT solvers are CaDiCaL and Glucose through PySAT. A satisfiable pattern is 
 \bibitem{HL} C.~J.~Hillar, L.-H.~Lim, Most tensor problems are NP-hard, J.\ ACM 60(6) (2013) 45.
 \bibitem{NS} E.~Naslund, W.~Sawin, Upper bounds for sunflower-free sets, Forum Math.\ Sigma 5 (2017) e15.
 \bibitem{Tao} T.~Tao, A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound, blog post (2016).
+\bibitem{PRH} Hardness of rank measures of tensors, companion paper (math-research archive, papers/partition\_rank\_hardness.pdf), 2026.
 \bibitem{TR2} Subrank is at most the term rank in characteristic two, companion paper (math-research archive, papers/term\_rank\_char2.pdf), 2026.
 \bibitem{Strassen87} V.~Strassen, Relative bilinear complexity and matrix multiplication, J.\ Reine Angew.\ Math.\ 375/376 (1987) 406--443.
 \end{thebibliography}

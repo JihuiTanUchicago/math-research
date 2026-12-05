@@ -42,3 +42,10 @@ Ear step: for an odd ear with k interior vertices the slice and R220 tools give 
 than needed. Exact data over F3 (r966_fc.py, r966_f3.txt): factor-critical graphs with 3 and 5 vertices (4 instances)
 have Q = nu; all 7-vertex factor-critical graphs (6 instances) and disjoint unions with 8 and 10 vertices (2) time out
 at q = nu + 1 within 60 s. Item 30 closed (F130). pequalnp recheck: 7a6d7c1, 112448 paths, 0 name matches.
+
+Independent review of R228 (round 968, proofs/REVIEW_R228_AGENT.md): all four claims correct. Fixes: the slice step uses
+the sum form of R220 (<r> = B + C with sr(C) <= 1 gives <r-1> <= B); the remaining tensor is T_{G-v} up to zero slices;
+isolated vertices count as factor-critical; the reduction keeps maximum degree 3; the sorting normalisation in
+r963_gfp.py is justified by S_q and the torus of <q>, not by permutations and vertex rescaling alone. The reviewer's
+unnormalised restriction model confirms Q_F3(T_{prism-v0}) = 2 (Q >= 3 false in 23 s) and agrees with r963_gfp.py on 141
+random small instances (experiments/s24/review_r228).

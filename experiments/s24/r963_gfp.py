@@ -1,7 +1,8 @@
 # Round 963 (item 30): is Q(T_G) >= q over F_p for a 3-coloured graph tensor T_G? Decomposition model:
 # <q> = sum_e x_{u(e)} (x) x_{v(e)} (x) c_e placed in the factors of the colours of u, v and the remaining factor,
 # x_w in F_p^q per vertex (possibly zero; first nonzero entry normalised to 1, by rescaling c_e), c_e in F_p^q free per edge.
-# One-hot SAT encoding over F_p; S_q symmetry broken by requiring the vertex vector of a fixed vertex to be e_0-led.
+# One-hot SAT encoding over F_p. Symmetry breaking: sorting the first vertex vector is justified by S_q together with the
+# diagonal torus of <q> (D1 D2 D3 = I), not by coordinate permutations and vertex rescaling alone (review R228).
 import sys, itertools, time, threading
 from pysat.formula import IDPool
 from pysat.solvers import Glucose4
@@ -15,7 +16,7 @@ def model(p, q, colours, edges, sym=True):
         return name
     X = {(w, i): elem(('x', w, i)) for w in V for i in range(q)}
     C = {(e, k): elem(('c', e, k)) for e in range(len(edges)) for k in range(q)}
-    # vertex vector nonzero, first nonzero entry = 1
+    # vertex vectors may be zero; first nonzero entry = 1
     for w in V:
         for i in range(q):
             # if entries before i are 0 and entry i nonzero then entry i == 1
