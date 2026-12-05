@@ -86,3 +86,15 @@ right-hand sides contain Q of an arbitrary formula.
 induced matching, so Q <= t), not by SAT. The plain restriction SAT model with strict lex order on the rows of A
 (breaking the S_r symmetry, r948_symsat.py) still does not decide Q >= 7 on the 13-cell gadget (x x x) in 250 s, so the
 26-cell question Q >= 12 is far out of reach of SAT; slice deletions plus Lemma F give only the slice cover bound 13.
+
+## Auditor revision (2026-12-05, second AI audit, run 51)
+
+No statement changed. Two remarks on Section 2 (details and tests in audits/AUDIT_BRANCHING_HF_CLAUDE.md):
+1. (U) should be read as "if phi contains (x x x) and not (-x -x -x)": otherwise phi|x=1 is undefined. The proof of
+   the Proposition applies (U) only after the conflict case, so it is not affected.
+2. The proof uses (U) and (B) only for unsatisfiable phi; it is enough to assume them there. As stated (for all phi)
+   they would, with (C), also give Q(T_phi) <= t(phi) for satisfiable phi, which (H_F) does not require.
+The induction was executed for every choice of the variable on 300 random unsatisfiable multiset formulas, and
+R221 was checked by an independent builder and an exact search on 130 multiset formulas
+(audits/scripts/audit_branching_parity.py). The slice cover number 13 of the conflict gadget (Section 4 (b)) is
+confirmed. Verdict: second AI audit: no gap found.
