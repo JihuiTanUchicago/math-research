@@ -98,8 +98,8 @@ audits/AUDIT_SUBRANK_PARAMETERIZED_CLAUDE.md. No statement above is changed; two
 1. R210, upper bound. The result used is Theorem A of proofs/ORDER4_SUBRANK_NP_HARD_CLAUDE.md (Q(T) <= m(T) for every
    order k + 1 and every field), which is stated and proved there for arbitrary k, so the growing order m + 1 is
    covered; Theorem B (Q = nu) is not needed. Conventions used implicitly: G is simple (no loops), the vertices are
-   1, ..., n so that the value 0 is not a vertex, and m >= 1 (for m = 0, Q = alpha = n trivially when n <= 1; the
-   reduction may assume at least one edge).
+   1, ..., n so that the value 0 is not a vertex, and m >= 1 (the reduction may assume at least one edge; the edgeless case is a
+   degenerate order-1 tensor and is not needed).
 2. Round 858 (c), clean version of the greedy argument (the text above corrects itself midway). Let every value lie
    in at most D cells and let P be an induced matching. A cell x outside P cannot be added only if (i) x shares a value
    with a cell of P, at most 3(D - 1)|P| cells, or (ii) some cell y outside P + {x} has all three values among those
