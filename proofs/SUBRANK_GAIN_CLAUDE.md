@@ -42,3 +42,19 @@ G4. g(T_conf) for the 26-cell conflict gadget (R221): is it 11, 12 or 13?
 r949_gain.py (experiments/s23): random restrictions S of W into n = 2, 3, 4 (30 per n, 20 s SAT limit) did not reach
 gain 2; the R138 witness uses n = 5 and a specific S, so random search at small n is not effective. Random 3x3x3 tensors
 were too slow with this method in the time limit.
+
+## Round 950: G1 is C650, and a G2 test on 2x2x2 tensors
+- G1 (g_F(W) = 1 in characteristic != 2) is exactly the open question C650 ("is there a characteristic-0 tensor A with
+  Q(W (+) A) = Q(A) + 2?") combined with the star lemma C647 outside characteristic 2 (R113 reduction; F056 refutes C647
+  only over F2). Rounds 585-588 and 648-650 already attacked it: coordinate restrictions give only r - 2 in the disjoint
+  case, one-hyperplane constructions fail in about a quarter of the r = 4 cases although Q >= r - 1 holds, over F3 no
+  counterexample was found (40 instances), and the F2 witness R138 has GR >= 4 in characteristic 0 (AR_p grows to 4.13).
+  So G1 is not a new question; the gain framework adds only the consequence Q(W^{(+)k}) <= k g(W).
+- The asymptotic subrank of W is 2^{h(1/3)} over every field (W has a tight support; Strassen's lower bound for tight
+  tensors and the support functional upper bound hold over any field, see R111 and CVZ Thm. 4.4/Cor. 4.5), so g_F2(W) = 2
+  exceeds it, as stated in round 949.
+- G2 test (r950_g222.py, r950_g222.txt): for W and for the F4-multiplication tensor M (2x2x2 over F2, Q = 1, sr = 2),
+  random restrictions S into n = 5 and SAT checks of Q(<5> - S) >= 4 with a 10 s limit: W 50 tried, 0 failures, 15
+  unknown; M 35 tried, 0 failures, 18 unknown. The R138 witness was found in round 648 at a rate of about 1 in 40 among
+  disjoint-support stars, so random maps at n = 5 are too sparse, and the unknowns (all potential witnesses, since a
+  failure needs an UNSAT answer) make the test inconclusive.

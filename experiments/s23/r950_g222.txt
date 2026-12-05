@@ -1,0 +1,4 @@
+W Q 1 sr 2
+W tried 50 Q(<5>-S) < 4 found 0 unknown 15 time 253
+M Q 1 sr 2
+M tried 35 Q(<5>-S) < 4 found 0 unknown 18 time 503
