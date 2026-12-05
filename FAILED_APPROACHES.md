@@ -701,3 +701,12 @@ border subrank and support functionals); (2) the "Konig route" (a support class 
 the cover number is NP-hard) cannot exist unless NP = coNP, since nu_ind >= t and cover <= t-1 both have NP witnesses.
 A proof of (H_F) must therefore be uniform in phi and must not produce short refutation certificates; deletion arguments
 (Lemma K) and proof-system driven arguments (item 25) are of this kind.
+
+## F127 (round 948): the DPLL decomposition (item 25) does not localise (H_F)
+The conflict inequality (C) of C947 for phi = (x x x)(-x -x -x) and rho (rho without x) is an additivity statement
+Q(T_conf (+) T_rho) <= Q(T_conf) + t(rho) against all formulas rho; subrank is not subadditive in general (R138) and the
+only general tool, R220, gives the slice cover 13 instead of 11 (tight supports are antichains, so sr = slice cover by
+Sawin-Tao). (U) and (B) likewise contain Q of arbitrary formulas. So R222 splits (H_F) into three statements each of the
+same difficulty; no local lemma results. Exact evidence is also out of reach: symmetry-broken SAT does not decide even the
+13-cell gadget (r948_symsat.py). Positive residue: R221 (multiset family, independently reviewed) and the 26-cell smallest
+open instance of (H_F). Details: proofs/BRANCHING_HF_CLAUDE.md Section 4.

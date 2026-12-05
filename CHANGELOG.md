@@ -2331,3 +2331,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 945: item 24 CLOSED: partition paper archive labels removed (E12), Lemma lem:Qsr / R220 (Q(X+Y) <= Q(X)+sr(Y)) proved for R138 (E8), E6, E9, E15-E18 done; GSS cited; 19 pages, 0 errors; registry R220, DEPENDENCY_GRAPH, RESEARCH_PROTOCOL, LITERATURE updated.
 - Round 946: R220 independently reviewed (correct; wording fixes in the partition paper); F126 certificate barrier; queue item 25 opened (branching lemma for (H_F)); pequalnp recheck 3cf9869 (no overlap).
 - Round 947: item 25: R221 (multiset R136 family, closed under restriction), R222 (conditional: (U), (B), (C) imply (H_F)), C947; proofs/BRANCHING_HF_CLAUDE.md; experiments r947_*.
+- Round 948: item 25 CLOSED (F127); R221 independently reviewed (proofs/REVIEW_R221_AGENT.md); smallest open (H_F) instance 26 cells; r948_symsat.py; pequalnp recheck aeae676 (no overlap).

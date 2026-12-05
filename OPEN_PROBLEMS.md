@@ -514,7 +514,7 @@ degree one or disconnected supports at d = 4.
 ## (H_F) (round 820): the exact missing inequality for order-3 subrank hardness
 
 For every unsatisfiable 3-CNF phi (three distinct variables per clause), Q_F(T_phi) <= t(phi) - 1 for the R136 tensor
-T_phi. Implies NP-hardness of order-3 subrank over F (R201). Smallest open case: 8-clause formula on 3 variables
+T_phi. Implies NP-hardness of order-3 subrank over F (R201). Smallest open case (round 948): the 26-cell multiset conflict gadget (x x x)(-x -x -x) (R221; t = 12, nu_ind = 11). Previously: 8-clause formula on 3 variables
 (104 cells, t = 48, nu_ind = 47). Proved base: one-clause gadget (R200). Candidate tool: a deficiency version of R199.
 
 ## W_k, wasted parts (round 821)

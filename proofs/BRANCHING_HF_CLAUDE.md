@@ -10,12 +10,15 @@ A *multiset 3-clause* is a multiset of three literals; repetition is allowed, so
 (l l l), (l1 l2 l2). Build Z(phi) exactly as in Appendix A of the companion paper: each occurrence of a variable gets its
 own attachment on the cycle C_x (length 4 k_x), and the clause cell is joined to the three attachments of its three
 occurrences, with clause-edge colours 1, 2, 3. Two occurrences of the same literal in one clause are two different
-attachments on C_x (distance >= 3), so:
+attachments on C_x. Fact (F): occurrence positions (4j or 4j+1) are pairwise at cycle distance >= 3, so attachments are
+distinct vertices, have disjoint pairs of cycle edges, no cycle edge meets two attachments, and no non-attachment vertex
+is adjacent to two attachments. Hence:
 
 - Lemma A0 is unchanged (it is about linear degree-two supports).
 - Lemma A1 (colouring) is unchanged: it only uses the attachments on one cycle and their prescribed colours.
-- Lemma A2 (tightness) is unchanged: the six cycle edges at the three attachments of a clause are still distinct, and the
-  distinctness of the label forms used only that two edges of a cycle of length >= 4 determine their common vertex.
+- Lemma A2 (tightness) is unchanged: the six cycle edges at the three attachments of a clause are distinct by (F),
+  different clauses have disjoint edge sets, the label with five positive and one negative term has no cancellation
+  (no non-attachment vertex is next to two attachments), and two edges of a cycle of length >= 4 determine their vertex.
 - The proof of Theorem R136 (nu_ind <= t with equality iff phi is satisfiable) uses only that distinct occurrences have
   distinct attachments, so it is unchanged.
 
@@ -27,8 +30,8 @@ nu_ind = t = 6; (x x x)(-x -x -x): 26 cells, t = 12, nu_ind = 11; two 39-cell ca
 
 Restriction. For a variable x and b in {0,1}, phi|x=b deletes the clauses satisfied by x = b, deletes the false literals
 of x from the other clauses and pads each shortened clause back to size three by repeating one of its remaining literals
-(a fixed rule, e.g. the first). It is undefined if some clause consists only of false literals of x. The family is closed
-under this operation.
+(a fixed rule, e.g. the first). It is undefined if some clause consists only of false literals of x. Any fixed padding rule works; t is summed
+over the variables still occurring (the empty formula has nu_ind = t = 0). The family is closed under this operation.
 
 ## 2. Three inequalities that imply (H_F)
 
@@ -59,3 +62,27 @@ The induction follows a tree-like resolution refutation, so it is consistent wit
 - Exact tests: Q >= nu_ind + 1 is out of reach of conflict-budgeted SAT already at 13 cells (r947_xxx.txt). Tests of (U),
   (B), (C) must use structure (e.g. symmetry of the cycle, or a reduced model with the tightness torus) rather than the
   plain restriction model.
+
+Independent review of R221 (round 948, proofs/REVIEW_R221_AGENT.md): correct, wording fixes applied above; 821 further
+formulas (1-4 variables, up to 7 clauses, tautologies included) with an independent builder: nu_ind = t on all 781
+satisfiable and t - 1 on all 40 unsatisfiable formulas, all tight, linear, degree two.
+
+## 4. Round 948: what (C) requires, and the computational limit
+
+(a) The smallest open instance of (H_F) is now the 26-cell conflict gadget (x x x)(-x -x -x) (t = 12, nu_ind = 11),
+instead of the 104-cell 8-clause formula of OPEN_PROBLEMS (H_F).
+
+(b) (C) does not reduce to the bare conflict gadget. If phi = (x x x)(-x -x -x) and rho with rho not containing x, then
+T_phi = T_conf (+) T_rho (disjoint values), and (C) says Q(T_conf (+) T_rho) <= 11 + t(rho). For satisfiable rho
+(Q(T_rho) >= t(rho)) this is an additivity statement Q(T_conf (+) R) <= Q(T_conf) + Q(R) with R ranging over the family.
+Subadditivity of subrank fails in general (R138: Q(W (+) A) = Q(W) + Q(A) + 1), and the general tool R220 gives only
+Q(T_conf (+) R) <= Q(R) + sr(T_conf) = Q(R) + 13: tight supports are antichains (order each coordinate by the injective
+labels; a + b + c = 0 forbids two cells comparable in all coordinates), so sr = slice cover = n - mu = 13 by Sawin-Tao.
+So (C) is at least as hard as an additivity statement for the conflict gadget against the whole family, of the same type
+as (H_F); the DPLL decomposition does not localise the difficulty. The same remark applies to (U) and (B), whose
+right-hand sides contain Q of an arbitrary formula.
+
+(c) Exact methods. Satisfiable 13-cell gadgets with first dimension t + 1 are settled by Lemma F (Q = d forces a perfect
+induced matching, so Q <= t), not by SAT. The plain restriction SAT model with strict lex order on the rows of A
+(breaking the S_r symmetry, r948_symsat.py) still does not decide Q >= 7 on the 13-cell gadget (x x x) in 250 s, so the
+26-cell question Q >= 12 is far out of reach of SAT; slice deletions plus Lemma F give only the slice cover bound 13.

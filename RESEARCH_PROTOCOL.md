@@ -243,7 +243,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    items 18-23 have not moved the core open problem; turning the archive's main results into a checked, citable paper has the
    highest expected value now (probability high). Author line and repository URL stay the owner's decision.
 
-25. ACTIVE from round 946 (budget 10 rounds, 946-955): a branching (DPLL) lemma for (H_F). Topic check (round 946): by F116
+25. CLOSED round 948 (F127: the DPLL decomposition does not localise (H_F); outcome R221 multiset family, independently reviewed, R222 conditional reduction, F126 barrier, smallest open (H_F) instance now 26 cells). Was: ACTIVE from round 946 (budget 10 rounds, 946-955): a branching (DPLL) lemma for (H_F). Topic check (round 946): by F116
    and F126 an upper bound proving (H_F) (Q(T_phi) <= t(phi)-1 for unsatisfiable phi, R136 family) can be neither a closed
    bound nor a short certificate, so it has to follow a refutation of phi; the simplest such scheme is tree-like resolution
    (DPLL): for a variable x, Q(T_phi) <= max_b [Q(T_{phi|x=b}) + c(x)] with an explicit c(x) (the cycle C_x contributes 2k_x
