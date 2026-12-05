@@ -33,3 +33,21 @@ Observations:
 - Next (928): the deficiency form R147 (nu >= d - k iff removing some k groups leaves a PIM) suggests the right local target:
   show Q >= d - k implies that some k groups can be removed leaving a full tensor (a 'Lemma K for k deletions at once'),
   on the gadget class; test whether the k removable groups can be taken among the one-cell groups and the clause-edge groups.
+
+## Round 928: decision
+- The k-deletion form ('Q >= d - k implies some k groups can be removed leaving a full tensor') is a reformulation: with
+  Lemma F and R147 it is equivalent to Q <= nu_ind (C642), i.e. to Lemma K iterated k times; it gives no easier case.
+- Codimension-one C642 (near-full Lemma F: Q = d - 1 implies nu = d - 1) is the first open case. The archive's pattern
+  route for it is F111 (merged-group zero patterns satisfiable). New test r928_mergedacyc.py (F111's system split by
+  acyclicity): d = 4 (240 s, seed 9280): all 6912 tight connected two-cell supports with nu = 2 are cyclic (none acyclic),
+  and the pattern system is satisfiable for each; d = 5 (420 s, seed 9281): acyclic supports with nu = 3: 1154, the pattern
+  system satisfiable on 932 of them; cyclic 3234, satisfiable on 1689. So acyclicity does not rescue the zero-pattern route
+  (F111 extends to the acyclic class).
+- Expected value of the remaining item-19 rounds (929-935): (a) near-full C642 needs non-pattern (rank) information that we
+  do not know how to use (F111, F119); (b) a non-closed computable upper bound on Q is the missing tool overall (F116), with
+  no candidate beyond split determinants, which worked only for matrix multiplication. Both have low probability (< 5% in 7
+  rounds). Decision: spend 929-930 on one concrete attempt at (b) for d - nu = 2 on the smallest acyclic supports (a
+  Cauchy-Binet certificate that rank B S(Phi) C^T < r on the hyperplanes U of A, using forest rank = term rank to enumerate
+  monomials), and close item 19 at round 931 if it fails, moving to a new item chosen by topic checks.
+Note: at d = 4 every tight two-cell support with nu_ind = 2 has a cycle in its (b,c)-graph, so on acyclic supports Lemma K
+(hence C642) holds trivially for d <= 4 by Lemma F and this census (nu >= d - 1 there); not registered (case-level).

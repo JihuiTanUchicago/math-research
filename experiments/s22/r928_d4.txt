@@ -1,0 +1,2 @@
+d 4 supports seen 607563 240
+6912 ('acyclic', False, 'nu', 2, 'merged pattern SAT for some pair', True)

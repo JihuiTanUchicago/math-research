@@ -654,3 +654,8 @@ columns 35/36; radius 1 around a group 34/36 at d = 5 and 24/28 at d = 6 with bu
 where at d = 6 the neighbourhoods are about half of all columns, so locality cannot be tested at accessible sizes. No lemma.
 What remains true and useful: the forest rank bound, and R218 (round 925), which shows that Lemma K is only needed on this
 class. Details: proofs/LEMMA_K_ACYCLIC_CLAUDE.md.
+
+## F120 (round 928): F111 persists on acyclic supports
+The merged-group zero-pattern system for codimension-one Lemma K (F111) is satisfiable on 932 of 1154 tight connected
+two-cell acyclic supports with d = 5, nu = 3 (r928_mergedacyc.py, r928_d5.txt). Acyclicity of the (b,c)-graph does not make
+the pattern method work for Lemma K.
