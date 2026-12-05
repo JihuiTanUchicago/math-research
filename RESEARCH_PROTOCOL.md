@@ -314,3 +314,12 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    Steps: new subsection sec:barriers (done round 967), R228 remark, independent referee pass, bibliography check,
    response table. Impact moderate (publishable state of the archive's second paper), probability high.
 
+32. ACTIVE from round 970 (budget 10 rounds, 970-979): characteristic-p term-rank bounds for subrank. Topic check
+   (round 970): the first-hyperdeterminant method gives, for odd order in characteristic p, Q <= nu^{(p)} (cells distinct
+   in all but one coordinate, the remaining coordinate's values used at most p-1 times; R229), interpolating between
+   R226 (p = 2) and the characteristic-0 bound m(T); plan: independent review, sharpness families for every p, relation
+   to Glynn's p-modular invariants, consequences (graph tensors in characteristic 3; whether nu^{(p)} can be combined
+   over the choice of the special coordinate), and a section in papers/term_rank_char2.tex. Chosen because the
+   order-3 hardness cluster is blocked (F116-F130) and C582/C636 have no new route (F039, F054; R134). Impact moderate
+   (a clean characteristic-dependent family of bounds), probability high for the theorem, moderate for sharpness.
+
