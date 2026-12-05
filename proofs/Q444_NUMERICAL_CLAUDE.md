@@ -16,3 +16,16 @@ border signature). For n = 4, q = 9 the runs stall at residual 2.8e-03, so the m
 iterations, or the penalty biases the solution): calibration incomplete; the q = 10 run was not attempted.
 Next (936): raise max_nfev, use lam schedule (1e-4 then 1e-8 restart from the solution), and reach residual < 1e-8 for
 n = 4, q = 9 before running q = 10.
+
+## Round 936
+Two-phase schedule (experiments/s22/r936_numsub.py: lam = 1e-3, then restart from the solution with lam2 = 1e-10, max_nfev
+2000 per phase):
+- calibration n = 4, q = 9 (seed 11, r936_n4q9.txt): 4 starts: one exact solution (residual 3.0e-10, norm 5.20 = sqrt(27),
+  the norm of the induced-matching restriction), one border-type run (residual 5.4e-05, norm 14.0), two runs at residual 1.00
+  (one diagonal entry lost). The method now finds the known q = 9 restriction.
+- n = 4, q = 10 (seed 12, r936_n4q10.txt; 4 starts finished before the time limit, summary line cut by the timeout): three runs
+  at residual 1.00 with norm 5.20 (they found a q = 9 restriction and lost the tenth diagonal entry) and one run at residual
+  1.9e-04 with norm 37.2 (border-type: small residual only at large norm).
+So far no bounded-norm solution for q = 10, in 4 starts; the border-type run is the expected signature of border subrank
+12 > Q. Each start takes about 2 minutes; more starts (and more varied initialisations, e.g. near the 9-solution with a
+random tenth row) are needed before calling this evidence.

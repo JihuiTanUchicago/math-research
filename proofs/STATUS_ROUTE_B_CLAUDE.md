@@ -1559,3 +1559,7 @@ Self-critique: (1) Three items (20-22) closed within one to three rounds each; q
 ## Round 935
 Topic check: item 23 round 1 (Q(<4,4,4>) lower bound; experts care: first unknown exact matrix-multiplication subrank, and Q >= 10 would separate subrank from the induced matching number for matrix multiplication; no literature value): numerical LM search set up; calibration for n = 3 behaves as expected (q = 6 exact, q = 7 only border-type), n = 4 q = 9 stalls at residual 2.8e-3, so q = 10 not yet tested.
 Self-critique: (1) The n = 4 calibration failure means no conclusion about q = 10 can be drawn yet. (2) A real-number search says nothing about other fields; an exact restriction found over Q would hold over fields of characteristic 0 and most primes only. (3) Each n = 4 run takes about 50 s; budget the q = 10 runs (expect few starts per round).
+
+## Round 936
+Topic check: item 23 round 2: calibration fixed (n = 4, q = 9 exact solution found with norm sqrt(27)); n = 4, q = 10: 4 starts, three reduce to the 9-solution (residual 1) and one is border-type (residual 1.9e-4, norm 37); no bounded solution yet; pequalnp recheck done.
+Self-critique: (1) Four starts are far too few to be evidence; at about 2 minutes per start, 3-4 rounds give about 40 starts. (2) Starting points were random Gaussians; starts near the 9-solution plus perturbation would test the neighbourhood that matters for extending the matching. (3) A summary line was lost to the timeout; set tlimit well below the command timeout.

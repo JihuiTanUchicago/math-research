@@ -1,0 +1,5 @@
+start 0 resid 1.000e+00 norm 4.90
+start 1 resid 2.999e-10 norm 5.20
+start 2 resid 1.000e+00 norm 4.90
+start 3 resid 5.361e-05 norm 14.00
+n 4 q 9 lam 0.001 starts 4 best5 [('3.00e-10', np.float64(5.2)), ('5.36e-05', np.float64(14.0)), ('1.00e+00', np.float64(4.9)), ('1.00e+00', np.float64(4.9))] time 238
