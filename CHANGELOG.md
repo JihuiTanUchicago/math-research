@@ -2315,3 +2315,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 929: F121 (rank-only certificates cannot refute near-full subrank on acyclic supports; r929_rankcert.py); item 19 closed; item 20 opened (combined pattern + rank test).
 - Round 930: item 20 closed (F122, r930_combined.py); item 21 opened (constant-factor bound Q <= C nu_ind, gap question); pequalnp recheck.
 - Round 931: item 21 closed (constant factor trivial, gap route impossible); R219 NP-hardness of border subrank at order >= 4 (paper Corollary cor:hard, abstract); README status sentence; item 22 opened (border subrank at order 3).
+- Round 932: literature check for R219 (no prior hardness of border subrank); item 22 plan and C932 (border subrank of graph tensors = VC?); pequalnp recheck.
