@@ -940,3 +940,23 @@ No result on full strength or on positive characteristic was found.
 **Decision.** Pause G1. New direction with a concrete, plausibly reachable target: extend Brand-Kaski-Wang's NP-hardness of slice
 strength to finite fields (positive characteristic), where their characteristic-zero assumption must be removed or circumvented. Next round:
 read their proof of Theorem 4 and locate every use of characteristic 0.
+
+## Auditor revision (2026-12-05, second AI audit, rounds 463 to 473)
+
+See [audits/AUDIT_LOWER_BOUND_PROGRAM_CLAUDE_01.md](../audits/AUDIT_LOWER_BOUND_PROGRAM_CLAUDE_01.md).
+Second AI audit of R077 to R083: no gap found (R083 and the general-field forms of R077 to R080 conditional
+on the cited matrix-space theorem of round 471). No statement changed. Reading notes:
+
+1. R079, reverse: the hypothesis gives a lift of rank \(\rho'\le\rho\); run the argument at \(\rho'\) (\(\Theta\) is
+   nondecreasing). \(D\) is the support \(\operatorname{im}K^\sharp\) of \(K\), which may be smaller than \(\operatorname{span}\beta(e_j)\); only
+   \(\operatorname{im}K^\sharp\) is used.
+2. R078 can be sharpened to \(a\,f(a)\) (for \(u=v\) the right side is \(\sum_j(\partial_u\Phi_j)^2\), of rank \(\le a\)); likewise
+   the \(M\)-part of R079. Not needed.
+3. R082: "strength exactly \(t\) on YES instances" needs \(\operatorname{str}\ge s+k\), not written out: \(\operatorname{str}\le s+k-1\) gives
+   \(\rho\le2s+2k-2\), hence by R079 \(\rho_{U'}(Q_*)\le2s-2\), contradicting \(\rho_{U'}(Q_*)\ge2s\) (projection to the anchor
+   and R080).
+4. R081: over a field the Boolean blocks are redundant (\(\alpha\beta\gamma=0\) already makes one literal of the clause
+   Boolean and true); they are harmless.
+5. Steps 4 and 5 of R081, the ideal criterion and the forward direction were re-checked by an independent
+   program (audits/scripts/audit_r081_guards.py); the reverse argument of R079 was executed on planted lifts
+   (audits/scripts/audit_r079_planted.py).
