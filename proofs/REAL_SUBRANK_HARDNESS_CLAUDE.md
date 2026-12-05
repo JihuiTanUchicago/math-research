@@ -139,3 +139,19 @@ t = 12, nu_ind = 11; experiments/s25/r977_lm26.py): q = 11 best residual 1.260e-
 residual 4.888e-04 after 4 starts (373 s). The control q = 11 (attainable exactly via an induced matching) did not converge
 either, so the run says nothing about q = 12; random-start LM is too slow at q >= 11. A meaningful test would start from
 the exact q = 11 restriction and search for a one-dimensional extension, or use a homotopy from the satisfiable variant.
+
+## Round 978: every fixed threshold is polynomial over R, for all formats (R233)
+Lemma (coordinate projection; any field). Let m = min(k^2, n_3). Then Q_F(T) >= k iff Q_F(T[:, :, S]) >= k for some
+S subset [n_3] with |S| = m.
+Proof. "If": T[:, :, S] is a restriction of T. "Only if": take a witness x_i, y_j (diagonal vectors v_ii independent
+modulo W = span of the off-diagonal v_ij) and U = span{v_ij}, dim U <= m. A basis of U forms an n_3 x dim U matrix of full
+column rank, so some dim U of its rows are independent; extend to a set S of m rows. The coordinate projection to S is
+injective on U, hence preserves linear independence modulo W, and x, y is a witness for T[:, :, S].
+Theorem (R233). For every fixed k, deciding Q_R(T) >= k for rational 3-tensors of arbitrary format takes polynomial bit
+time: run R232 (n_3 replaced by m <= k^2) on the at most C(n_3, k^2) <= n_3^{k^2} coordinate projections.
+The lemma holds over every field, so for fixed k the threshold question reduces to the case n_3 <= k^2 over any field
+(over finite fields R141 already gives polynomial time). Numerical sanity check of the row-selection step is trivial
+(full column rank), so no experiment was needed; a check that random subspaces admit injective coordinate or Vandermonde
+projections (60 subspaces, 0 failures) was run inline in round 978.
+Consequence for item 33: over R there is no fixed-threshold hardness at all; any hardness of real order-3 subrank must use
+a growing threshold, i.e. it is the real version (H_R) of the original problem (implied by (H_C), as open as (H_F)).

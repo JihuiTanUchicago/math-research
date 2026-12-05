@@ -649,3 +649,4 @@ are independent modulo the span of the two off-diagonal values; for n_3 = 2 this
 (Q_C = 2, Q_R = 1). Over finite fields every fixed threshold is polynomial (R141). proofs/REAL_SUBRANK_HARDNESS_CLAUDE.md.
 C974 update (round 975): Q_R(T) >= 2 iff the 2 x 2 minors of the slice pencil span dimension >= 2 or one indefinite form (R231); polynomial time. Next question: threshold 3 over R.
 C974 update (round 976): for every fixed k and one fixed dimension, Q_R(T) >= k is polynomial (R232, Grigoriev-Pasechnik). Open: (a) fixed k >= 3 with all dimensions unbounded; (b) growing k over R (NP-hardness of real order-3 subrank).
+C974 update (round 978): every fixed threshold is polynomial over R for all formats (R233, coordinate projection to k^2 third-factor coordinates plus R232). Remaining real question: growing threshold, i.e. (H_R).
