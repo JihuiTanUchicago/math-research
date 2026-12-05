@@ -306,3 +306,56 @@ Lines 680 to 942 (rounds 500 to 519; the 2 + 2 case, R091): reuse audit_killers_
 lists (dimension 6: check feasibility first). Derive the K-graded second-order test (round 493) by hand and
 compare with so_test_gen. A SAT-free treatment of the 119 rank-4 killers of class 7 would make R089 independent
 of the solver except for the s <= 1 rows.
+
+## Audit pass 2026-12-05, run 54 (slice 5): lines 680 to 942, rounds 500 to 519 (2 + 2 additivity, R091)
+
+Audited blob 2494b2ff20 (last commit touching the file: 0a840d0, an auditor commit). Scope: rounds 500 to 519 read in full;
+rounds 492 to 499 re-read for the definitions. Nothing imported from experiments/; pysat is absent, so no SAT run of
+the author was repeated.
+
+### What was rederived by hand
+
+1. Killer classification (Lemma SPLIT as used in rounds 496, 507, 509, 512). For K in V1 + V2 with a = dim K cap V1,
+   b = dim K cap V2, the quotient (V1 + V2)/K is W1 and W2 (Wi = Vi/(K cap Vi)) glued along a space C of dimension
+   c = dim K - a - b, and Lambda^3 W1 cap Lambda^3 W2 = Lambda^3 C. So K kills T1 + T2 iff both reductions are the same
+   element of Lambda^3 C: either both zero (K cap Vi are killers), or both nonzero with c >= 3 and at most c essential
+   variables. This gives exactly the case list of the file: split, zero reductions with a graph part (case (i)),
+   nonzero reductions (case (ii)); dimension <= 3: none; dimension 4: only K1 + K2 with dim 2 + 2; dimension 5: split
+   (2,3), (3,2), one-vector superspaces of (2,2), and (1,1) + graph for B + B only. OK.
+2. Counts: 10,795 = [8,2]_2; 12,096 = 168 * 3 * 3 * 8 graph killers of shape (1,1) per pair (P1, P2); 168 per pair for
+   shape (2,1). OK.
+3. Gauge: Sp(6) acts on the six factors because P^2 = 0 for P = a l + A in characteristic 2; kernels of the slot map
+   of dimension 1 (rank 5) and 2 (rank 4: isotropic or symplectic, the two Sp-orbits of planes). OK.
+4. Rank 4 tests of round 509 (first order with two formless slots, and W = A1 B1 for a formless pair) and the
+   second-order conditions of rounds 493 and 511: necessary conditions, derived again from (L), (S). In basis-free form:
+   with T = sum z_j Q_j and (S) = sum_{j<k} pi_jk Q_j Q_k, pi an alternating form on K^*, the K-degree 1 part of (S) is
+   sum_{j != k} pi_jk C_j n_kl = 0 for every l, and (L) in K-degree 2 is n_jl + n_lj = t_jl. OK.
+5. Round 514 observation (binom(n-d, 2) >= d is necessary for independent forced quadrics) and the identity
+   ab * cd = ac * bd of round 515: OK. Rounds 517 to 519 contain decisions and no new claim.
+
+### Tests (audits/scripts/audit_r500_r512_twoplustwo.py, standard library, own implementation)
+
+| command | result | agrees with |
+|---|---|---|
+| `table` (1 s) | deficiency histograms A: {0:1}, {0:63}, {1:630, 4:21}, {0:720, 3:675}; B: {0:1}, {0:49, 2:14}, {1:602, 4:49}, {0:688, 3:707}; 651 killers of dimension 4 for both; admissible graph shapes from the table: dim 5: (1,1,3) for B+B only; dim 6: (0,0,6), (2,1,3) [A+B], (1,1,4) and (2,1,3)/(1,2,3) [B+B] | round 507 table and shape list, exactly ((0,0,6) for A+B is excluded because A and B are not isomorphic) |
+| `diag` | diagonal killer of A+A and of B+B: 64 first-order solutions, none of full rank | round 507 |
+| `control` | 12 planted 3-pair decompositions on 12 variables: the planted pairing passes FO and SO in 12 of 12 | (positive control of the audit code) |
+| `graph 40 1512` (about 2 min) | A+B (2,1): 40 random planes, 168 killers each, all excluded by FO. B+B (2,1): 40 random planes: 17 with 168 of 168 FO-excluded, 23 with 0 of 168; 1512 random FO-passing killers (380,160 full-rank pi): none passes SO. B+B (1,1): 12,096 distinct killers, FO excludes 10,584, the other 1,512 have 112 full-rank pi each and all fail SO | round 508 table (the (1,1) row completely; the (2,1) rows on samples over all planes, not only the orbit representatives) |
+| `rank4` (8 s) | for ALL pairs of 2-dim killers (441, 1029, 2401): isotropic kernel: every one of the 35 slot choices excluded. Symplectic kernel: W is never zero; W is not a product whenever its annihilator in Lambda^2 has dimension <= 10 (81 of 252, 729 of 756, 1053 of 2268 data); undecided by the audit (annihilator of dimension 12 or 16; enumeration too slow in the time box): 171, 27, 1215 | round 509 isotropic part completely; symplectic part partly |
+
+Two errors of my own script were caught by the control (reduction modulo K that kept the pivot variables; pairing taken
+on K instead of K^*); a third (a 10 minute timeout on the symplectic enumeration) cost the time for a third file.
+
+### Not checked (exact scope)
+
+- Split killers and case (i) (rounds 492 to 506): about 11,000 + several thousand fixed-form SAT calls; not reproducible
+  here (pysat absent). Only the case analysis and the symmetry arguments (block swap) were read.
+- Rank 5 (rounds 510 to 512: FO5 / SO5): derivation read, not re-implemented.
+- Symplectic rank 4 for the data with annihilator dimension 12 or 16.
+- Orbit representative claims under the stabilizers (rounds 492, 504) except where the audit ran over all objects.
+
+### Verdict
+
+Second AI audit: no gap found in the hand arguments of rounds 500 to 519; case (ii) of R091 (graph killers) and the
+isotropic half of rank 4 are confirmed by an independent solver-free program; R091 as a whole still rests on the
+author's SAT runs without proof logs (split killers, case (i)) and on FO5 / SO5, which no audit has reproduced.

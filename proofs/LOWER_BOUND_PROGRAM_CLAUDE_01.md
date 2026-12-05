@@ -998,3 +998,20 @@ statement changed. Notes:
    killers, checked by `audits/scripts/audit_r490_strength2.py`), and 9 of 21 when \(c_1c_2=0\) (class 7 of R089: 63 of 147).
 4. The killer lists of the corrected procedure were compared with a brute-force enumeration of all killers of dimension
    at most 4 for the seven \(s=2\) cases of R088 and R089 (`audits/scripts/audit_r488_killers.py`): nothing is missing.
+
+## Auditor revision (2026-12-05, run 54): rounds 500 to 519
+
+Second AI audit of lines 680 to 942; details in `audits/AUDIT_LOWER_BOUND_PROGRAM_CLAUDE_01.md` (slice 5). No
+statement changed, no gap found in the hand arguments. Notes:
+
+1. The case list for killers of \(T_1\oplus T_2\) is complete: the quotient by \(K\) is \(W_1\) and \(W_2\) glued along a space
+   \(C\) of dimension \(c\), and \(\Lambda^3W_1\cap\Lambda^3W_2=\Lambda^3C\); so both reductions are zero, or they are one nonzero cubic
+   of \(\Lambda^3C\) (\(c\ge3\)). The table of round 507 and the shape list were reproduced exactly.
+2. Reproduced without SAT by an independent program (`audits/scripts/audit_r500_r512_twoplustwo.py`): diagonal
+   killers (FO); B+B shape (1,1): 12,096 killers, FO 10,584, SO 1,512; shapes (2,1) on random planes (not only orbit
+   representatives); rank 4 with isotropic kernel for all pairs of 2-dim killers.
+3. Rank 4 with symplectic kernel can be decided without SAT: if \(W=A_1B_1\) then \(A_1W=0\), a linear condition on
+   \(A_1\); enumerate that annihilator. Done where its dimension is at most 10 (always "not a product"); the cases of
+   dimension 12 and 16 were not finished by the audit.
+4. Not reproduced by any audit: the fixed-form SAT runs of rounds 494 to 506 (split killers and case (i)) and the
+   rank-5 tests FO5 / SO5 of rounds 510 to 512. R091 rests on them.
