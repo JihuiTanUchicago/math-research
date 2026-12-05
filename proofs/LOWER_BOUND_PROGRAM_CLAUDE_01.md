@@ -974,3 +974,27 @@ matrix-space theorem, as stated). No statement changed. Reading notes:
 8. Round 484: the parenthetical reason for "strength \(t\) implies bias \(\ge q^{-O(t)}\)" (vanishing on the common zero
    set of the factors) is not a proof; the standard argument goes through the associated multilinear form
    (analytic rank at most partition rank) and needs characteristic larger than 4. Nothing depends on this remark.
+
+## Auditor revision (2026-12-05, run 53): rounds 487 to 499
+
+Second AI audit of lines 463 to 678; details in `audits/AUDIT_LOWER_BOUND_PROGRAM_CLAUDE_01.md` (slice 4). No
+statement changed. Notes:
+
+1. Round 488, "rank 3: 7 slot choices per killer": the invariant is indeed the plane \(\langle l_2,m_2\rangle\) (7 planes), but
+   `forms_for_rank` lists every independent pair, 21 per killer; the counts 1029 and 441 of rounds 498 and 510 are per pair.
+2. Round 498 table and round 499, orbit 166656 ("377 / 52", "52 remaining slots"): superseded by round 510 (FO3 excludes
+   all 441). The archived `r496_recheck.txt`, `r498_linear.txt`, `r499_linear.txt` still contain the old figures. Before
+   round 510 the rank-3 SAT calls of rounds 489 to 496 used slot forms that were not always in \(K\); the rank-3 path
+   rests on the corrected FO3 / SO3 runs only.
+3. Hand proof of the rank-3 exclusion (auditor). Let \(K_1=\langle k_1,k_2\rangle\) be a killer of \(T\) with forced quadrics
+   \(c_1,c_2\) (in the four variables \(w\) complementary to \(K_1\)), \(K'=K_1+\langle x\rangle\), slots \((0,m_1,l_2,m_2)\). The forced
+   quadrics of \(S=T+xuv\) in the basis \(k_1,k_2,x\) are \(c_1,c_2,uv\). The FO3 condition
+   \(C_{l_2}C_{m_2}\in C_{m_1}\Lambda^2\) depends only on the plane \(P=\langle l_2,m_2\rangle\). If \(x\in P\), then \(C_{m_1}\in\langle c_1,c_2\rangle\) is nonzero, say \(c_1\) after a
+   change of basis of \(K_1\), and the condition reads \(c_2\,uv\in c_1\Lambda^2\); comparing \(uv\)-components gives \(c_2\in\langle c_1\rangle\), so
+   \(T\in(k)\) for one form \(k\), impossible when \(\lambda(T)=2\): excluded. If \(x\notin P\), then \(C_{m_1}=uv+c\) with \(c\in\langle c_1,c_2\rangle\) and the
+   other two quadrics span \(\langle c_1,c_2\rangle\) modulo \(C_{m_1}\); writing \(q=q_{ww}+uq_u+vq_v+\epsilon uv\), the equation \((uv+c)q=c_1c_2\) gives
+   \(q_{ww}=\epsilon c\) and then \(c_1c_2=c\,q_{ww}=\epsilon c^2=0\). So the slot is excluded exactly when \(c_1c_2\ne0\).
+   Consequently: all 21 slot choices are excluded when \(c_1c_2\neq0\) (orbits 166656 and 357120: true for all 21 resp. 49
+   killers, checked by `audits/scripts/audit_r490_strength2.py`), and 9 of 21 when \(c_1c_2=0\) (class 7 of R089: 63 of 147).
+4. The killer lists of the corrected procedure were compared with a brute-force enumeration of all killers of dimension
+   at most 4 for the seven \(s=2\) cases of R088 and R089 (`audits/scripts/audit_r488_killers.py`): nothing is missing.

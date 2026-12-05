@@ -220,3 +220,89 @@ digits). r481.py needs sympy: not run; its two structural claims are covered by 
 Lines 463 to 942 (rounds 487 to 519: ADD-K2 and 2 + 2 additivity, R088 to R091, mostly computational; the
 round 496 gap and the round 510 bug fix deserve a hostile read of the scripts). R087 has no end-to-end test
 over F_4; an exhaustive check of R004 for tiny parameters over F_4 would be a useful datum.
+
+## Audit pass 2026-12-05 (run 53), slice 4: lines 463 to 678 (rounds 487 to 499: ADD-K2, R088, R089, R090)
+
+Audited blob: 8a5eae4832 (last commit touching the file: d2d02ed), before the auditor revision of this run.
+Scope: the logic of the structured decision procedure (experiments/s22/r488.py, function decide, read completely),
+the hand lemmas it rests on (SPLIT, FO, the Sp(4) gauge, in sources/claude-session/ADDITIVITY.md sections 1, 2, 4),
+the round-496 gap, and every solver-free number of rounds 496 to 499 as corrected by round 510. NOT in scope:
+anything that needs pysat (absent): the plain-SAT rows (s <= 1 orbits plus xuv), the 119 rank-4 killers of R089
+class 7, all controls with planted decompositions, the orbit computations r490_orbits.py / r491_orbits7.py and the
+cited orbit count of arXiv:2606.28473 (not read). Rounds 500 to 519 (lines 680 to 942): not audited yet.
+
+### Findings
+
+- Lemma SPLIT. OK. Re-derived: K-bar meets both sides trivially, so it is a graph; in the quotient by the graph the
+  monomials containing a C_1 variable occur only in T_1-bar, hence T_1-bar is a cubic in D alone and c >= 3 if it is
+  not zero.
+- Lemma FO and the fixed-form step. OK. With f = M y the forced quadrics transform by C^f = M^{-T} C^y, so the
+  pairing matrix in the y basis is pi = M^{-1} J M^{-T}: the forms are a symplectic basis of pi, any two such
+  bases differ by Sp(4), which acts on decompositions. `symplectic_basis` and the slots [(1,2),(4,8)] implement
+  exactly this.
+- Rank <= 3 normal forms (`forms_for_rank`). OK and complete. Rank 3: the coefficient space W is a hyperplane
+  n^perp, the image of Stab(n) in GL(H/n) is the full stabilizer of a plane (order 24), so the invariant is the
+  plane <l_2, m_2> of K; the code lists every independent pair (21 per killer, three per plane: redundant, not
+  wrong). MINOR (wording): round 488 says "7 slot choices per killer"; the counts of rounds 498 and 510 (1029 =
+  49 x 21, 441 = 21 x 21) are per pair. Rank 2: isotropic or hyperbolic W, one representative each; rank 1: one.
+- Killer enumeration after the round-496 fix. OK, and now confirmed by brute force, which is the main new test of
+  this pass: for all seven s = 2 cases (two orbits of R088, classes 3, 6, 7, 9, 10 of R089) the list of ALL
+  killers of T + xuv of dimension <= 4 was computed independently (every subspace U of the dual on which the
+  alternating form vanishes; C program) and compared with the candidate sets of r488.decide: the candidate sets
+  have the archived sizes, every candidate is a killer, there is no killer of dimension <= 2, and every
+  brute-force killer of dimension 3 or 4 is carried into the candidate set by an element of GL_3(F_2) acting on
+  <x,u,v>. So the case analysis (split (2,1), (2,2), (3,1); non-split (2,1,1); graph (1,0,3)) loses nothing.
+- Round 496 (gap found by the author): the description is accurate; the fix is the one tested above.
+- Rounds 498, 499, table of round 498. The archived files r498_linear.txt, r499_linear.txt and r496_recheck.txt
+  still show the pre-510 numbers for orbit 166656 (FO3 377, 52 left; total 429, not 21 x 21). With the present
+  code I get FO3 441 of 441, as round 510 states. MINOR (record keeping): lines 658, 665, 676 to 678 are
+  superseded by round 510 and say so nowhere near the table; pointer added in the auditor revision. Consequence of
+  the round-510 bug that the text does not spell out: before round 510 the rank-3 SAT calls of rounds 489 to 496
+  ran on slot forms that were not always in K, so the "UNSAT" of the rank-3 path in those rounds proves nothing by
+  itself; the rank-3 path now rests only on FO3 (and SO3 for class 7), which I re-ran.
+- Hand proof replacing the rank-3 computation (new, by the auditor; details in the auditor revision of the proof
+  file): if K_1 is a 2-dimensional killer of T with forced quadrics c_1, c_2 and c_1 c_2 != 0 mod (K_1), then FO3
+  excludes every slot choice on K_1 + <x>; if c_1 c_2 = 0, exactly the slot choices whose plane <l_2, m_2>
+  contains x are excluded (9 of 21). This predicts 441 / 0 for orbit 166656, 1029 / 0 for orbit 357120 and
+  63 / 84 for class 7, in agreement with the corrected runs, and shows that the old figure 377 / 52 could not be
+  right.
+- s(T) = 2 for the two orbit representatives of R088: lower bound confirmed without a solver (lambda = 2 and
+  C_0 C_1 != 0 mod (K) on all 21 resp. 49 killers of dimension 2); the upper bound is s <= lambda.
+- Rounds 487, 489 (random sweeps), 492 to 495 (2 + 2, split rank-6 killers), 497: records of SAT runs; read, not
+  reproducible here. Nothing in them is used by R088 to R090 except through the corrected procedure.
+
+No GAP, no ERROR beyond the two the author found and repaired (round 496, round 510).
+Verdict: R090 and R088 (s = 2 rows): second AI audit: no gap found (solver-free part reproduced; hand lemmas
+re-derived). R088 s <= 1 rows and R089: not reproducible without a SAT solver; R089 also depends on an orbit
+count quoted from a preprint that no audit run has read.
+
+### Tests
+
+    $ python3 -B audits/scripts/audit_r488_killers.py        # compiles audit_killers_bf.c; 107 s
+    R088 orbit 166656: killers of T by dim {1: 0, 2: 21, 3: 675, 4: 651}; candidates k4=1683 k_small=21 (archived (1683, 21)); graph-only candidates 0; brute force: dim3=147 dim4=11487; brute-force killers NOT covered up to GL3: 0
+    R088 orbit 357120: killers of T by dim {1: 0, 2: 49, 3: 707, 4: 651}; candidates k4=5411 k_small=49 (archived (5411, 49)); graph-only candidates 2352; brute force: dim3=343 dim4=23079; brute-force killers NOT covered up to GL3: 0
+    R089 class 3: ... candidates k4=2595 k_small=13 ...; brute force: dim3=91 dim4=15967; ... NOT covered up to GL3: 0
+    R089 class 6: ... candidates k4=1059 k_small=3 ...; brute force: dim3=21 dim4=7371; ... 0
+    R089 class 7: ... candidates k4=1611 k_small=7 ...; brute force: dim3=49 dim4=10171; ... 0
+    R089 class 9: ... candidates k4=651 k_small=0 ...; brute force: dim3=0 dim4=4557; ... 0
+    R089 class 10: ... candidates k4=627 k_small=1 ...; brute force: dim3=7 dim4=4375; ... 0
+    ALL OK
+    $ python3 -B audits/scripts/audit_r490_strength2.py
+    [(0, 1, 5), (0, 2, 4), (1, 2, 3)] -> 35 killers of dim 2, C_0 C_1 = 0 mod (K) on 35 of them
+    [(0, 2, 4), (0, 2, 5), (0, 3, 5), (1, 2, 5), (1, 3, 4)] -> 21 killers of dim 2, C_0 C_1 = 0 mod (K) on 0 of them
+    [(0, 4, 5), (1, 2, 3)] -> 49 killers of dim 2, C_0 C_1 = 0 mod (K) on 0 of them
+    $ r498_linear.run (author's code, r487 replaced by a stub, no solver), all seven cases:
+    orbit 166656: FO 1305, SO 378, survivors 0; rank 3: FO3 441, not excluded 0
+    orbit 357120: FO 3843, SO 1568, survivors 0; rank 3: FO3 1029
+    class 3: 2263 / 332 / 0; 273.  class 6: 1005 / 54 / 0; 63.  class 7: 736 / 756 / 119; FO3 63, SO3 84.
+    class 9: 651 / 0 / 0.  class 10: 609 / 18 / 0; 21.
+
+The second-order tests (so_test_gen, so3_passes) were re-run but their derivation was not rechecked term by term in
+this pass.
+
+### For a later pass
+
+Lines 680 to 942 (rounds 500 to 519; the 2 + 2 case, R091): reuse audit_killers_bf.c for the 12-variable killer
+lists (dimension 6: check feasibility first). Derive the K-graded second-order test (round 493) by hand and
+compare with so_test_gen. A SAT-free treatment of the 119 rank-4 killers of class 7 would make R089 independent
+of the solver except for the s <= 1 rows.
