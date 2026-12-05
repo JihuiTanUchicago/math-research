@@ -642,8 +642,9 @@ matching is induced.) Known: characteristic 2 (R226); all private values in one 
 every value in <= 2 cells (R143). Open core: C572 for graph tensors of maximum degree 3 when 2 is invertible.
 C572 update (round 965): reduced to graphs whose components are factor-critical (R228); this needs both the factor-critical case and additivity of Q over disjoint unions (direct sums). Prism: Q = 3 = nu over F3.
 
-## C974: real subrank at threshold 2 (round 974, queue item 33)
+## C974: real subrank at threshold 2 (round 974, queue item 33) [ANSWERED NEGATIVELY round 975: polynomial, R231]
 Is deciding Q_R(T) >= 2 NP-hard (or ER-hard) for real n_1 x n_2 x 3 tensors? Q_F(T) >= 2 iff two diagonal values T(x_i, y_i)
 are independent modulo the span of the two off-diagonal values; for n_3 = 2 this should reduce to the real Kronecker form
 (polynomial), for n_3 >= 4 the generic stratum agrees with C. Real and complex differ already for C as an R-algebra
 (Q_C = 2, Q_R = 1). Over finite fields every fixed threshold is polynomial (R141). proofs/REAL_SUBRANK_HARDNESS_CLAUDE.md.
+C974 update (round 975): Q_R(T) >= 2 iff the 2 x 2 minors of the slice pencil span dimension >= 2 or one indefinite form (R231); polynomial time. Next question: threshold 3 over R.

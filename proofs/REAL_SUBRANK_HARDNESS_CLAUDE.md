@@ -37,3 +37,46 @@ positive (the GL-orbit of <2> over R).
    conditional theorem.
 Literature (round 974): Biaggi-Draisma-Eggleston, Real subrank of order-three tensors (arXiv:2503.17273) study typical real
 subranks of small formats and give no complexity results; no hardness result for real subrank was found.
+
+## Round 975: threshold 2 is linear algebra over R (R231); C974 has a negative answer
+Theorem (R231). Let T be a real n_1 x n_2 x n_3 tensor, M(c) = sum_k c_k T[:, :, k], and let L(T) be the linear span of
+the 2 x 2 minors det M(c)[{i, i'}, {j, j'}], viewed as quadratic forms in c in R^{n_3}. Then Q_R(T) >= 2 if and only if
+dim L(T) >= 2, or L(T) is spanned by one indefinite form. In particular Q_R(T) >= 2 is decidable in polynomial time
+(exact rank and inertia computations over Q for rational T). Over C (and any algebraically closed field of
+characteristic != 2) the same holds with "indefinite" replaced by "of rank >= 2".
+Proof.
+(a) Q_R(T) >= 2 iff some restriction S = (A x B x C)T, A in R^{2 x n_1}, B in R^{2 x n_2}, C in R^{2 x n_3}, has positive
+Cayley hyperdeterminant: the real GL_2^3-orbit of <2> is {Delta > 0} (real 2 x 2 x 2 tensors with Delta > 0 have real
+rank two with independent factors; Delta < 0 gives the C-over-R type, Delta = 0 the degenerate types, de Silva-Lim 2008),
+and Delta changes by the positive factor (det g_1 det g_2 det g_3)^2 under GL_2^3.
+(b) Delta(S) is the discriminant of the binary quadratic (s, t) -> det(s S_1 + t S_2) of the two third-factor slices.
+For S = (A x B x C)T this binary form is the restriction of f_{A,B}(c) = det(A M(c) B^T) to the row space of C. A real
+quadratic form has a plane on which it is indefinite (positive discriminant) iff it is indefinite. So Q_R(T) >= 2 iff
+some f_{A,B} is indefinite.
+(c) Write A, B with rows a_1, a_2 and b_1, b_2. Then F(a_1, a_2, b_1, b_2) := f_{A,B} =
+sum a_{1i} a_{2i'} b_{1j} b_{2j'} (M_{ij} M_{i'j'} - M_{ij'} M_{i'j}) is a multilinear map into quadratic forms whose
+image spans L(T). If Q_R(T) <= 1, every value of F is semidefinite. Fixing three arguments, the values form a linear
+space of semidefinite forms; such a space has dimension <= 1 (if K is the cone of positive semidefinite forms in a plane
+P, then P = K u (-K), so the closed convex cone K is at least a half-plane and contains a line {tu}, whence u = 0).
+A multilinear map all of whose one-variable partial maps have rank <= 1 has image in a line (for generic arguments,
+change one argument at a time; each intermediate value is nonzero and stays on the line of the first; continuity).
+So L(T) is spanned by one semidefinite form (or is 0). Conversely, if L(T) = R S with S semidefinite (or L = 0), every
+f_{A,B} is semidefinite and Q_R(T) <= 1 by (b).
+Over C, (a) becomes "Delta != 0" and (b) "the restriction to some plane has nonzero discriminant", which fails for all
+planes iff the form is a square of a linear form; a linear space of squares has dimension <= 1.
+Checks (experiments/s25/r975_q2.py): <2>, the even cube: Q_R >= 2; W, C over R: Q_R = 1; quaternion multiplication
+tensor: dim L = 10, Q_R >= 2 (agrees with Biaggi-Draisma-Eggleston: Q = 2); 200 random sparse +-1 tensors of formats up to
+3 x 3 x 3: criterion versus numerical search for a restriction with Delta > 0: 0 mismatches (126 with Q >= 2, 74 with
+Q = 1).
+Literature: Christandl-Gesmundo-Zuiddam (arXiv:2212.01668, Theorem 1.10) classify Q(T) = 1 over algebraically closed
+fields (a rank-one flattening, or T equivalent to W in both directions: the tangential variety); they do not treat R and
+give no criterion of this linear-algebra type. Seigal-Sturmfels (Real rank two geometry, arXiv:1609.09245) characterise
+real border rank <= 2 by nonnegative 2 x 2 x 2 sub-hyperdeterminants.
+Consequence for item 33: real hardness cannot come from the threshold 2 (C974 answered negatively). The real-algebraic
+phenomenon at k = 2 is exactly semidefiniteness of one quadratic form. Next: threshold 3 (does the analogous statement
+"Q_R(T) >= k iff some restriction to k x k x k has a positive-type invariant" reduce to a semidefinite or polynomial
+condition, or can it encode an NP-hard sign condition?), or general k with k growing.
+What real hardness would and would not imply: NP-hardness over R would settle the complexity of order-3 subrank over R
+(open), but not over finite fields, so it would give no information on (H_F); conversely (H_F) over F_p says nothing about
+R. Over a fixed finite field every fixed threshold is polynomial (R141), so real fixed-threshold hardness would be a
+genuinely real phenomenon.
