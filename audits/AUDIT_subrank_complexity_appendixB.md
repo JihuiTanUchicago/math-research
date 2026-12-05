@@ -97,3 +97,101 @@ Lines 287 to 374 plus the second half of B-walk. Reuse solutions() and pattern_t
 support, every labelled reduced solution with types, owners, bad and forced cells); a C port of pair_tuples and of
 the join is needed for d = 4, 5, where the owner and killer configurations of Section B.4 first occur. Read the
 forward-reference scheme (i) to (vi) again when slice 4 is audited.
+
+## Pass 2, 2026-12-05 (run 42): slice 2
+
+Audited text: papers/subrank_complexity.tex at commit b844278 (Appendix B unchanged since pass 1 except the comment
+line of run 41), lines 287 to 374: Section B.4 (Lemmas B-toggle, B-onepath, B-nocross, B-cross, B-killer, B-G4 and
+the two connecting paragraphs), and the second half of the proof of the walk lemma (line 277). Read completely, every
+step rederived by hand from (Z)(D)(O)(S). The statements of (W3), (P1) to (P5), B-killsib and B-many were looked up
+only to understand the references; their proofs are NOT audited (slices 3 and 4). The author-family review files were
+not read.
+
+Standing limitation: the lemmas of this slice are local. B-onepath, B-nocross and B-cross assume that the "parts"
+beside the edge of p are typed paths that can be oriented away from p without a conflict at their far end; this is
+(P1) to (P5) of Lemma B-many(c), a forward reference (scheme (ii), (vi) of B.0). So "no gap found" below means: each
+lemma follows from its stated or standing hypotheses. Whether the hypotheses are discharged without circularity is
+slice 4.
+
+### Findings by statement
+
+- B-walk, second half: OK. Checked: the cell beyond v_k is absent, or the inadmissible cell of a forced type-b group
+  (an admissible one would be a forced source, excluded by the first half), or a vanishing type-c cell; the walk
+  cannot return to gamma (the index of g_1 would enter Sigma); each newly unpicked cell of g_t keeps its b-value
+  uncovered (partner of type b: zero b-vector; of type c: bad or vanishing; of rank 2: the j-cell of p'' with
+  g_t = o_p'', unpicked by (R1) because a group with a killer has no cross contact, which I verified directly from
+  B-killer(c): b of w-bar has support {i, j}, b of w is on e_i). A vanishing cell is never surrounded (all cells at its
+  zero value are vanishing). MINOR (wording): "type b (two different unit vectors: impossible)" and "a type-c cell at
+  v_k would make g_k's cell bad" forget vanishing partners; they are harmless. MINOR (wording): "changes no other
+  constraint of the construction" is not literally true: the picked cell of g_t can cover the cross-contact value of
+  the j-cell of a group p'' with o_p'' = g_t; that cell is kept safe by B-cross and B-G4, so this is a statement about
+  the assembly (slice 4), not of this lemma.
+- B-toggle: OK. Free case, forced case (directions backward^a forward^b, a = 0 or b = 0), "no cell of C is bad", the
+  growth argument, and "o of rank 2 excludes such a cycle" all rederived. Confirmed by test (toggle).
+- B-onepath: OK under (P1) to (P3). The compressed step "the nearest edge forced toward p is o" needs that no group
+  forced away lies between it and p; that is the two-ends-forced-inward exclusion quoted in the first sentence.
+  Auditor addition (remark, verified by hand and by test): when p is one-sided, o is adjacent to p, its inadmissible
+  cell is vanishing (not bad), and the value of p covered by o is exactly on e_{j_p}. Hence the forced choice is the
+  non-j-cell and agrees with (R1). The lemma does not say this; slice 4 must check that the assembly uses it.
+- B-nocross: OK under the same hypotheses. The hypothesis "no cross contact" is used implicitly: without it the
+  b-values of p are covered only through H_c', the c-values only through H_b'.
+- B-cross: OK. Algebraic part rederived and confirmed by test (cross). Path case (k = 0 contradicts linearity, k >= 1
+  the index of the group next to o propagates into Pi_p) and cycle case rederived. The parenthesis on vanishing
+  cross contact is correct.
+- B-killer: OK, one MINOR. (a): partners of a value of x_r classified correctly (children of r excluded by (S2),
+  siblings of r never have a killer because their owner p has rank 2, 2-cycles excluded because r is off the cycles).
+  MINOR (statement too strong as written): the last sentence of (a) reads as if the configuration "the edge of o joins
+  a value of w-bar to a value of x_r while w shares the other" never occurred. As a zero pattern it does occur, for
+  example on the tight support with cells (group, b, c) = (0,0,0) (0,1,1) (1,1,2) (1,3,3) (2,4,2) (2,5,0), vectors
+  b_0 = e_0, b_1 = e_1, b_3 = e_2, b_4 = 0, b_5 = e_0, c_0 = e_0, c_1 = c_2 = e_1, c_3 = e_2, indices (1, 2, 0):
+  p = group 0, r = group 1, o = group 2 of type b. It occurs only when the cell of o at the value of x_r is vanishing
+  or bad (test: 792 occurrences in the d = 3 run, never with that cell admissible), and then that value is uncovered,
+  so there is no consequence. With o free the paper's argument applies; with the cell of o at the value of w-bar
+  vanishing or bad, B-prop puts j_p into the vector of x_r, impossible. (b), (c): rederived, including "o is free",
+  c of w has support {i, j}, the supports of w-bar, and that o is an isolated edge of its graph (both its values lie
+  in a rank-2 cell), which makes the H_b part of (c) immediate. (d) and "several children": OK.
+- B-G4: OK. Both shapes rederived; the three-option argument for two groups is complete (the three options fail
+  together only if two cells of one group share a value). MINOR (wording): "sibling j-cells are unpicked" forgets
+  killer siblings, whose picked cell is the j-cell; it meets other cells only in the coordinate of o's type, where the
+  value of u already lies in two cells, so the conclusion stands. "Affects nothing outside the walk": same remark as
+  for the walk lemma. Also checked: a free walk from p to a group p'' with rank-2 owner forces p = o_p'' (this is
+  (W3)), so the hypothesis "both owners typed" loses nothing.
+
+Verdict of pass 2: second AI audit: no gap found (slice 2 only; local statements under the standing hypotheses
+(P1) to (P5); four wording-level MINOR remarks recorded as one tex comment line before Section B.5; no text changed).
+
+### Tests (audits/scripts/audit_lemmaF_slice2.py, written for this pass; imports the enumerator of slice 1)
+
+Assertions on every pattern, SDR and type choice: toggle, onepath (structural part and the auditor addition), cross
+(algebra), killer (a restricted as above, b, c), g4 (shape), and an end-to-end assertion R1: on tight supports a
+perfect induced matching exists in which typed groups take admissible cells and rank-2 groups off the owner cycles
+follow (R1) with the killer exception (cycle groups unconstrained).
+
+    $ timeout 170 python3 audit_lemmaF_slice2.py 3 600          (600 of the 1824 connected supports, seed 11; about one minute)
+    d 3 supports 600 tight 576 patterns 725058
+    checks [('R1_tight', 936546), ('cross', 290394), ('g4_1', 1920), ('killer', 168), ('killer_a_harmless', 792), ('onepath', 1528908), ('onepath_onesided', 129552), ('toggle_forced', 9444), ('toggle_forced_extra', 480), ('toggle_free', 5280)]
+    SLICE2 OK
+    exit 0
+    $ timeout 150 python3 audit_lemmaF_slice2.py 4 12 1500 any  (12 random supports, at most 1500 patterns each; 105 s)
+    d 4 supports 12 tight 12 patterns 4308
+    checks [('R1_tight', 4936), ('cross', 3726), ('onepath', 13824), ('onepath_onesided', 528), ('toggle_forced', 604),
+    ('toggle_forced_extra', 0), ('toggle_free', 584)]
+    SLICE2 OK
+    $ timeout 170 python3 audit_lemmaF_slice2.py 4 40 400       (near-perfect matchings: only 24 patterns, all rank one)
+
+The first version of the killer (a) assertion (configuration never occurs) FAILED on the example above; the
+assertion was then restricted to "not with an admissible cell of o at the value of x_r", which is what the paper needs.
+
+Limits, stated plainly: d = 3 is one third of the supports; d = 4 is a small sample in which no killer and no G4
+configuration occurred (G4 with two groups needs d >= 4 and was never exercised; G4 with one group 1920 times,
+killers 168 times, all at d = 3); the R1 assertion never saw a non-tight support with patterns, so it has no negative
+control; owner cycles are left unconstrained in R1, so (R2) is untested.
+
+### For the next pass (slice 3)
+
+Section B.5 (B-jcell, B-cycles, B-G1). Then slice 4: B-cons, B-killsib, B-many, and the scheme (i) to (vi). Points
+carried forward: (1) where does the assembly use that one-sidedness forces the non-j-cell; (2) "changes no other
+constraint" and "affects nothing outside the walk" must be justified by B-cross for the j-cells in cross contact with
+a group of the walk; (3) a negative control for R1 on the two non-tight obstructions (4-cell parity support, 6-cell
+support); (4) a targeted generator for the G4 two-group shape and for killers at d = 4, 5 (sampling does not reach
+them).
