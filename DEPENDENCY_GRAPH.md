@@ -636,3 +636,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R219 <- R119 (border part), R120, R125.
 - R219: duplicate of R121(a).
 - R220 <- (none; linear algebra); used by R138 (upper bound).
+- R221 <- R136 (Appendix A lemmas A0-A2).
+- R222 <- R221, R201, C947 (U, B, C).

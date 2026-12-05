@@ -1,0 +1,2 @@
+formula x0 x0 x0 cells 13 dims [7, 7, 10] deg 2 linear True t 6 nu_ind 6
+Q>=nu+1 over F2: unknown (timeout 520 s with conflict budget 3e7)

@@ -617,3 +617,10 @@ Lemma F update (round 905): the many-rank-2 paragraph is now Lemma B-many (R217)
 
 ## C932: border subrank of graph tensors (round 932, queue item 22) [FALSE, F123: triangle gives W, border Q = 1 < VC = 2]
 For the R100 graph tensors T_G (where GR = slice rank = VC(G), R103), is the border subrank equal to VC(G)? Would give NP-hardness (and 100/99 inapproximability) of border subrank at order 3. Lower bound route: combinatorial degeneration of supp T_G to a matching of size VC(G).
+
+## C947: unit propagation, branching and conflict inequalities for (H_F) (round 947, queue item 25)
+For the multiset R136 family (R221) over a field F: (U) Q(T_phi) <= Q(T_{phi|x=1}) + t(phi) - t(phi|x=1) if (x x x) occurs;
+(B) Q(T_phi) <= max_b [Q(T_{phi|x=b}) + t(phi) - t(phi|x=b)] if no unit clause on x occurs; (C) Q(T_phi) <= t(phi) - 1 if
+(x x x) and (-x -x -x) occur. By R222 they imply (H_F). Smallest instance of (C): (x x x)(-x -x -x), 26 cells, t = 12,
+nu_ind = 11. Plain conflict-budgeted SAT cannot decide Q >= nu_ind + 1 even on the 13-cell gadget (r947_xxx.txt).
+Details: proofs/BRANCHING_HF_CLAUDE.md.
