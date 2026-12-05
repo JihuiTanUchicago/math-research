@@ -1,0 +1,6 @@
+k=1: N_2(k,k) = 1 (optimal, dual bound 1.0), Griesmer 1, time 0.0s
+k=2: N_2(k,k) = 3 (optimal, dual bound 3.0), Griesmer 3, time 0.0s
+k=3: N_2(k,k) = 6 (optimal, dual bound 6.0), Griesmer 6, time 0.0s
+k=4: N_2(k,k) = 8 (optimal, dual bound 8.0), Griesmer 8, time 0.0s
+k=5: N_2(k,k) = 13 (optimal, dual bound 12.999999999994042), Griesmer 12, time 63.8s
+k=6: N_2(k,k) = 15 (status 1, dual bound 14.0), Griesmer 14, time 400.0s

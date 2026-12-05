@@ -83,3 +83,29 @@ Over large fields the multiplication tensor has small rank: for q = 2^r >= 16, m
 (Ballet et al., arXiv math/0410193, Theorem 21), and mu_{q^2}(n) <= 2(1 + o(1)) n type bounds hold for square q
 (Chudnovsky-type, arXiv 1107.1184). So the field-multiplication tensor has rank close to 2n to 3n over large fields;
 a field-independent (3 + eps) n tensor must be of a different kind. Next: Q1 only over F_2, Q2 needs a new family.
+
+## 6. Round 1076: small data for Q1 (code bound vs exact mu_2(n))
+
+Exact least lengths N_2(k, k) of binary linear [N, k, >= k] codes by integer programming over column multiplicities
+(experiments/s27/r1076_codes.py, output r1076_codes.txt):
+
+| n | N_2(n, n) (computed) | Griesmer | mu_2(n) (literature) | joint structure gain |
+|---|---|---|---|---|
+| 2 | 3 | 3 | 3 (2n-1, n <= q/2 + 1) | 0 |
+| 3 | 6 | 6 | > 2n-1 = 5 (Winograd / de Groote), so >= 6 | 0 if mu_2(3) = 6 |
+| 4 | 8 | 8 | 9 (Barbulescu-Detrey-Estibals-Zimmermann 2012; Ballet et al. survey, Remark 9.3) | +1 |
+| 5 | 13 (proved optimal) | 12 | not checked this round | ? |
+| 6 | 15 found, dual bound 14 after 400 s (open in this run) | 14 | 15 (Ballet et al. survey: obtained from a code-length bound) | 0 if N_2(6,6) = 15 |
+
+Observation. At n = 4 the code bound is not tight: the unique [8, 4, 4] code (extended Hamming / RM(1,3)) cannot be
+the A-code of a rank-8 decomposition. So the joint B/C conditions do cut at least one rank unit in small cases.
+Candidate mechanism (to be proved next): if a(x) has weight exactly n, then {b_l : l in S(x)} and {c_l : l in S(x)}
+are bases and the slice is a sum of n rank-one terms in "diagonal" position; an [r, n, n] code with many
+minimum-weight words then forces many simultaneous diagonalisations of multiplication maps M_x, M_x', which fails
+when x' x^{-1} is not in a small subfield. If this can be quantified it gives a correction term over the plain code
+bound; whether it survives asymptotically (MRRW-extremal codes need not have many minimum-weight words) is the
+real question.
+
+Calibration for Q2. A tensor with rank > 3n needs n large: the generic rank of n x n x n tensors over C is
+ceil(n^3 / (3n - 2)) for n != 3 (Lickteig, quoted from memory; to verify), which exceeds 3n only from n = 9
+(n = 8 gives 24 = 3n). So Q2 cannot be tested by exact small computation; a candidate family must come with a proof.
