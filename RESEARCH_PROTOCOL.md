@@ -344,7 +344,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    in parallel the first case of subrank over Q (threshold 2: rational version of R231 via Hasse-Minkowski). Topic check:
    the parameterized picture is settled at fixed order (R234, R235), so the paper must be made consistent before further
    additions; the Q question is the only fixed-order case left.
-38. ACTIVE from round 993 (budget 10 rounds, 993-1002): bring papers/term_rank_char2.tex to submission state (full
+38. CLOSED round 995 (term-rank paper: referee pass 3 incorporated, final apart from owner decisions; C572: R229 gives only a b-matching bound on graph tensors in odd characteristic and adds nothing beyond R119 and R227; odd cycles are covered by the known maximum-degree-2 case, so the open cases are factor-critical graphs with degree-3 vertices, e.g. the prism, for which no new idea was found). Was: ACTIVE from round 993 (budget 10 rounds, 993-1002): bring papers/term_rank_char2.tex to submission state (full
    referee pass after Section 5, proofs/REVIEW_TERMRANK_PAPER_AGENT3.md; response table), then return to the main problem:
    C572 for graph tensors outside characteristic 2 using the char-p bound R229 (multiplicity p - 1) together with the
    factor-critical reduction R228. Topic check: both papers should be final before new research items; C572 is the most
