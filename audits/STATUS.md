@@ -81,7 +81,11 @@ that is not an auditor commit.
 | 26c-8a | ADDITIVITY_VALUE_CLAUDE.md (strategy note, round 517; 27 lines) | done | 2026-12-05 | blob 31cc420bc8 before the auditor revision (commit 8418793, HEAD 3781883) | no gap found; the file contains no proof, its factual statements are correct as quoted | nothing; R084 and R085 belong to LOWER_BOUND_PROGRAM_CLAUDE_01.md (in the queue) |
 | 26c-8b | TERM_RANK_F2_CLAUDE.md (R224, R225, R226, R227; 146 lines) | done | 2026-12-05 | blob 3d32929122 before the auditor revision (commit 3781883 = HEAD) | no gap found; R225 conditional on R220 (not audited); R226 exhaustive for 3 x 3 x 3 over F_2; three wording remarks | papers/term_rank_char2.tex against this file (not audited); R220 = lem:Qsr of papers/partition_rank_hardness.tex; citations of Remark (4); later rounds appended to the file |
 | 26c-9 | papers/term_rank_char2.tex against TERM_RANK_F2_CLAUDE.md (163 lines) | done | 2026-12-05 | b6251f7 (HEAD b182ebc) | no gap found; compiles (7 pages); Lemma 2.1 with signs tested for even d over F_3, F_5; Proposition 7.1 rederived and tested; one wording remark (Theorem 6.2) | novelty against Glynn 1998; AY Theorem 1.2 and journal data unverified; rest of the bibliography |
-| 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: ADDITIVITY_VALUE_CLAUDE, then the Lemma F files) | no | | | | |
+| 30a | papers/subrank_complexity.tex Appendix B (current proof of Lemma F), slice 1: lines 185 to 286 (B-diag, rules, B-red, B-struct, B-share, B-prop, B-seg, first half of B-walk, B-rankone) | done | 2026-12-05 | 76e0943 (blob aa65837) | no gap found; MINOR: invariant of S(Z,X) not verified for I in the singleton induction (comment line added to the tex) | second half of B-walk goes with slice 2 |
+| 30b | Appendix B slice 2: lines 287 to 374 (Section B.4: free cycles, one path, no cross contact, cross contact, killers, G4) and the second half of B-walk | no | | | | needs a C port of the pattern enumerator for d = 4, 5 |
+| 30c | Appendix B slice 3: Section B.5 (j-cell protection, owner cycles, 2-cycles with children) | no | | | | |
+| 30d | Appendix B slice 4: Section B.6 assembly (consistency, killer picks, many rank-2 groups, final verification) and the forward-reference scheme (i) to (vi) of B.0 | no | | | | circularity of the scheme as a whole |
+| 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: short R034 files, SUBRANK_GAIN_CLAUDE, R220, rounds 963 to 970) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -638,3 +642,13 @@ that is not an auditor commit.
   LEMMA_F_COMPLETE, LEMMA_F_PROOF, APPENDIX_B_RESTRUCTURE: first decide which one is the current proof and audit it in slices
   against Appendix B of papers/subrank_complexity.tex), then the short R034 files, SUBRANK_GAIN_CLAUDE, R220 (lem:Qsr), new
   files of rounds 963 to 965 (item 30 graph tensors, R228), and the rest of the queue of run 33; then items 27 to 29.
+- 2026-12-05, run 41: item 30a only (one item: the text is dense and the test script took two iterations). Decided which Lemma F
+  file is current: Appendix B of papers/subrank_complexity.tex (lines 185 to 584; LEMMA_F_COMPLETE says it is superseded by the
+  appendix; LEMMA_F_PROOF is the old assembly with gap A1; LEMMA_F_V2 and APPENDIX_B_RESTRUCTURE are plans/logs, no proofs to audit
+  beyond the round 904 symmetry argument, which was read and is fine). Split into slices 30a to 30d. Slice 1: no GAP, no ERROR; one
+  MINOR (missing verification of the invariant in the singleton induction of B-red) recorded as a tex comment line after the proof;
+  nothing appended to the shared files. Audit file: audits/AUDIT_subrank_complexity_appendixB.md. Script:
+  audits/scripts/audit_lemmaF_slice1.py (modes 'pattern D cap', 'field D [cap]'; d = 3 runs in seconds with a cap of 150 supports;
+  d = 4 is too slow in Python: port pair_tuples and the join to C before slice 2). Setup as in run 37 ('git checkout -B main
+  origin/main'; add_repo not available). Next: slice 30b (most valuable: Lemma F is the black box of route B), then 30c, 30d, then
+  the short R034 files, SUBRANK_GAIN_CLAUDE, R220 (lem:Qsr), files of rounds 963 to 970 (R228, R229), then items 27 to 29.
