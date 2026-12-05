@@ -1,0 +1,4 @@
+planes: 14
+permutations pi with P and pi(P) disjoint: 10752
+distinct families disjoint from P: 8
+pairs of families pairwise disjoint with P (triples P, Q1, Q2): 0

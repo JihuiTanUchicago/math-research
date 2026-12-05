@@ -144,3 +144,30 @@ So Q2' is a rigidity-type explicit-construction problem (in the spirit of Valian
 tensors and open explicitly; it is the precise form in which the substitution route can pass 3n.
 Growing order: the same scheme for order d gives at most sum of the side lengths with a residual bound bounded by the
 largest residual side, so it stays linear; it does not reach the Raz regime by itself (calibration).
+
+## 8. Round 1078: tight-support lemma and mu_2(4) >= 9 (R236; Q1 pivot)
+
+Decision on round 1077 self-critique 1: Q2' cannot be tested at small sizes (restrictions n x t x t with
+t about 2 sqrt n need n >= 9 before rank can exceed 3n), so item 40 pivots to Q1, where a gain over the code bound is
+visible.
+
+Lemma (tight support). Let T in A (x) B (x) C with dim A = dim B = dim C = n be nonsingular in direction A, i.e.
+rank T(x) = n for every nonzero x in A^*. Let T = sum_{l <= r} a_l (x) b_l (x) c_l. Then
+(i) C_A = {(x(a_l))_l : x in A^*} is an [r, n, >= n] code (classical);
+(ii) if x(a) := (x(a_l))_l has weight exactly n with support S, then {b_l : l in S} is a basis of B and
+{c_l : l in S} is a basis of C; equivalently S is an information set of C_B = {(y(b_l))_l} and of C_C.
+Proof. T(x) = sum_{l in S} x(a_l) b_l (x) c_l has rank n and is a sum of n rank-one terms, so the b_l (l in S) are
+independent, hence a basis; same for c_l. A set S is an information set of C_B exactly when {b_l : l in S} spans B. QED.
+
+Application (n = 4, q = 2). Multiplication in F_16 is nonsingular in all three directions (x -> xy invertible; the
+trace form (x, y) -> Tr(xyz) nondegenerate). Suppose r = 8. Each of C_A, C_B, C_C is an [8, 4, >= 4] binary code with no
+zero coordinate (a zero coordinate would give a rank-7 decomposition, below N_2(4,4) = 8), hence the extended Hamming
+code (unique), and they differ by coordinate permutations. Its weight-4 supports are the 14 affine planes of AG(3,2);
+a 4-set is an information set iff it is not a plane. By the lemma applied in all three directions, the plane families
+P_A, P_B, P_C (images of the 14 planes under the permutations) are pairwise disjoint. Exhaustive check
+(experiments/s27/r1078_tight.py): 10752 of the 40320 permutations pi give P disjoint from pi(P), forming 8 distinct
+families, and no two of these 8 are disjoint from each other. Hence no rank-8 decomposition: mu_2(4) >= 9.
+
+Status: mu_2(4) = 9 is known (literature value); the content is the short joint-support proof, which is exactly the
+mechanism of Q1. Next: quantify the lemma asymptotically. For r near the MRRW length, does every extremal code have
+enough weight-n words whose supports must be information sets of the other two codes? Calibration only (order 3).

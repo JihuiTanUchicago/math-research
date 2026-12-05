@@ -651,3 +651,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R233 <- R232, coordinate-projection lemma (any field).
 - R234 <- witness formulation (R233), eps-biased distributions; supersedes R141 and the finite-field part of prop:fixedk (since round 990: Lemma lem:proj and Theorem thm:fptR); context R210.
 - R235 <- witness formulation (R233), Schwartz-Zippel, Gabizon-Raz explicit families, Renegar; supersedes R232, R233 (XP); parallels R234.
+- R236 <- code argument (classical slice-code lemma), uniqueness of the binary [8,4,4] code, exhaustive check experiments/s27/r1078_tight.py; independent of R1-R235.
