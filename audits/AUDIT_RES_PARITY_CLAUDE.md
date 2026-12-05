@@ -29,7 +29,7 @@ computed data; Sections 1 and 4 are literature statements and were NOT checked a
       Tseitin triangle n=3 DT,PDT = (3, 3)   Tseitin C4 n=4 (3, 3)   Tseitin K4 n=6 (5, 4)   Tseitin K23 n=6 (5, 4)
       XOR-lifted triangle n=6 DT,PDT = (6, 5)
       XOR-lift lemma on 60 random unsatisfiable CNFs (3 variables, width 2 or 3): holds; largest PDT increase 2
-    python3 audits/scripts/audit_r1080_r1082_pdt.py php    (same lines, then) PHP(3->2) n=6 DT,PDT = (4, 4)
+    python3 audits/scripts/audit_r1080_r1082_pdt.py php    (prints only) PHP(3->2) n=6 DT,PDT = (4, 4)
 
 ### Verdict
 

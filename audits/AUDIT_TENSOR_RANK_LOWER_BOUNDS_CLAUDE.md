@@ -10,7 +10,7 @@ were not read, their outputs were recomputed with independent programs.
 ### Findings
 
 - Section 2, lemma (slice code). OK. Table Plotkin / Elias-Bassalygo / MRRW for q = 2, 3, 4: recomputed, all
-  twelve digits agree. "For q >= 7 GV gives about 2.9 n": g_7 = 2.8755, g_8 = 2.8170. OK.
+  nine entries agree. "For q >= 7 GV gives about 2.9 n": g_7 = 2.8755, g_8 = 2.8170. OK.
 - Section 4, proposition (GV ceiling). OK. phi(delta) = delta / (1 - H_q(delta)) is increasing; for t <= 1,
   N / k = 1 / (1 - H_q(delta(t))) is increasing in t. g_2 = 4.4035, g_3 = 3.5530 recomputed. MINOR: the finite
   check depends on the form of GV (81, 168, 256 in the file; 78, 165, 253 with Varshamov's form). MINOR: for
