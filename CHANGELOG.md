@@ -2309,3 +2309,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 924: item 18: d = 6 acyclic hard cases (28, r924_cases6.pkl); local exchange not supported (r924_moves6.txt); pequalnp recheck.
 - Round 925: item 18 closed: F119 (direct attempts), new R218 (order-3 NP-hardness needs Lemma K only on acyclic supports; recoloured Appendix A gadget; r925_acycgadget.py); item 19 planned (Lemma K on the gadget class).
 - Round 926: R218 review processed (correct), fixes applied, Proposition prop:acyclic in papers/subrank_complexity.tex (23 pages); item 19 started (proofs/LEMMA_K_GADGET_CLAUDE.md); pequalnp recheck f44f15a.
+- Round 927: prop:acyclic proof completed in the paper; gadget data (r927_gadgetK.txt): exact F2 subrank beyond nu out of reach; Lemma K on gadgets equals C642 there; next: k-deletion form.

@@ -1,0 +1,6 @@
+STATS
+6 ('Q >= nu+1 over F2', None)
+3 ('cells', 13, 'groups', 7, 'one-cell groups', 1, 'nu', 6)
+1 ('cells', 26, 'groups', 14, 'one-cell groups', 2, 'nu', 12)
+1 ('cells', 26, 'groups', 15, 'one-cell groups', 4, 'nu', 12)
+1 ('cells', 26, 'groups', 16, 'one-cell groups', 6, 'nu', 12)
