@@ -306,3 +306,11 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (c) a proof or a counterexample. Impact moderate (closes C572, a polynomial class of subrank over every field);
    probability moderate-low (round 608-609 got only an 8-edge example).
 
+31. ACTIVE from round 967 (budget 10 rounds, 967-976): bring papers/subrank_complexity.tex up to date with rounds
+   944-966 and make it arXiv-ready except the author line. Topic check (round 967): the order-3 complexity question is
+   blocked by F116, F126, F127, F129, F130, while the companion paper still describes only the round-930 state; adding the
+   barrier section (closed bounds, the certificate barrier, characteristic-2 matchings, the multiset family and the
+   26-cell smallest open instance) and, after review, the R228 reduction for graph tensors gives a definite deliverable.
+   Steps: new subsection sec:barriers (done round 967), R228 remark, independent referee pass, bibliography check,
+   response table. Impact moderate (publishable state of the archive's second paper), probability high.
+

@@ -2351,5 +2351,6 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 964: item 30: numerical evidence Q_R(prism graph tensor) = 3 = nu (r964_lm.py, 150 starts); pequalnp recheck ede8eb3.
 - Round 965: item 30: R228 (C572 reduces to disjoint unions of factor-critical graphs); prism graph tensor Q = 3 = nu over F3 (exact).
 - Round 966: item 30 CLOSED (F130); r966_fc.py data (Q = nu on all decided factor-critical graphs, limit 6 vertices); pequalnp recheck 7a6d7c1.
+- Round 967: item 31 opened (packaging papers/subrank_complexity); new subsection sec:barriers (prop:cert, characteristic-2 matchings, multiset family, 26-cell instance), 24 pages, 0 errors; R228 sent to independent review.
 - 2026-12-05, second AI audit (run 36): MMN_N4_CLAUDE (R215): no gap found. LEMMA_K1_CLAUDE: wording ERROR in R208 (1) first half annotated and corrected (deletion with fixed B, C is possible for X != 0 exactly when |supp u| = 1); audits/AUDIT_LEMMA_K1_CLAUDE.md.
 - 2026-12-05, second AI audit (run 37): LEMMA_K_ACYCLIC_CLAUDE: no gap found. LEMMA_K_GADGET_CLAUDE: closing note of round 928 annotated (the d <= 4 base case is justified only for two-cell supports; 212 acyclic tight d = 4 supports with one-cell groups have nu_ind = 2); remark that the Hall condition of F121 is automatic; audits/AUDIT_LEMMA_K_GADGET_CLAUDE.md.
