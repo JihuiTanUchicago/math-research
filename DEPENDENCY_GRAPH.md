@@ -643,3 +643,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R225 <- R220, R224.
 - R226 <- (none; char-2 Cauchy-Binet for Cayley's first hyperdeterminant); contains R224.
 - R227 <- R226 (and its order-d version), R100 construction.
+- R228 <- R225, R220, Gallai's lemma.

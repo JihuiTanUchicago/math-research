@@ -23,3 +23,16 @@ triangle q = 2 (best residual 0.707, no solution, Q = 1), C5 q = 3 (0.707, Q = 2
 restriction onto <3> and misses one diagonal entry; numerical evidence that Q_R(T_prism) = 3 = nu. (Block coordinate
 descent r964_als.py is unreliable: it did not even find the q = 3 solution in 60 starts.) Over F3 still undecided.
 pequalnp recheck: ede8eb3, 112143 paths, 0 name matches.
+
+## Round 965: reduction to factor-critical components; the prism over F3
+R228. Over every field, deleting the slice of a vertex v of G lowers Q(T_G) by at most one (R220 with a slice-rank-one
+summand); if v lies in every maximum matching, it also lowers nu by one. Iterating, Q(T_G) <= (nu(G) - nu(F)) + Q(T_F)
+where F is obtained by deleting such vertices until none is left; then every vertex of F is missed by some maximum
+matching, so every component of F is factor-critical (Gallai's lemma). Hence C572 (over a field) follows from
+Q(T_F) <= nu(F) for disjoint unions F of factor-critical graphs, i.e. from (a) the factor-critical case and (b)
+additivity of Q over direct sums of such tensors.
+Prism over F3: deleting vertex 0 leaves a 5-vertex factor-critical graph (triangle 3,4,5 plus the path 4-1-2-5) with
+nu = 2; exact SAT (r963_gfp.py, 'prism-v0'): Q >= 3 false over F3 (2.2 s; sanity: Q >= 2 true, and Q >= 3 false over
+F2), so Q_F3(T_prism) <= 1 + 2 = 3 = nu. Over F5 the 5-vertex question is undecided after 270 s.
+Note on the m(T) bound: with one free factor the determinantal bound of [Sub] gives only m_f >= nu, and it is not tight
+already for the triangle (m_3 = 2 > nu = 1), so it cannot settle the factor-critical case.

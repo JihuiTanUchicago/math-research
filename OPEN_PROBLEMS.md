@@ -640,3 +640,4 @@ C572 update (round 957): holds in characteristic 2 by R227 (reviewed round 960);
 If every support cell of a 3-tensor has a private value, is Q = nu(supp) over every field? (Q >= nu always, since every
 matching is induced.) Known: characteristic 2 (R226); all private values in one coordinate ([Sub] Theorem det, R119);
 every value in <= 2 cells (R143). Open core: C572 for graph tensors of maximum degree 3 when 2 is invertible.
+C572 update (round 965): reduced to graphs whose components are factor-critical (R228); this needs both the factor-critical case and additivity of Q over disjoint unions (direct sums). Prism: Q = 3 = nu over F3.
