@@ -1,0 +1,5 @@
+S [(6, 0, 7), (4, 13, 0), (12, 8, 6), (9, 9, 16), (10, 10, 18), (11, 14, 1), (8, 1, 2), (0, 2, 8), (1, 7, 3), (2, 3, 10), (3, 4, 5), (5, 5, 13)]
+pairwise disjoint: True
+box cells 13 extra cells [(8, 7, 5)]
+exact transversal count 1
+which cells (cycle index vs clause): indices [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]

@@ -273,7 +273,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    identity, or find a counterexample at larger q. Impact: a clean char-2 analogue of rank <= term rank for tensors
    (and with R118 the F2 case of hardness consequences); probability moderate for q = 2, low-moderate in general.
 
-28. ACTIVE from round 957 (budget 10 rounds, 957-966): the parity bound pq on the R136 gadgets in characteristic 2.
+28. CLOSED round 958 (F129: pq >= t on the unsatisfiable conflict gadget). Was: ACTIVE from round 957 (budget 10 rounds, 957-966): the parity bound pq on the R136 gadgets in characteristic 2.
    Topic check (round 957): R226/R227 give Q <= pq(T) <= nu(supp T) in characteristic 2, where pq(T) is the largest q such
    that some q x q x q sub-box of the support carries an odd number of transversals; if pq(T_phi) <= t(phi) - 1 for
    unsatisfiable phi (multiset family R221), then (H_F) and NP-hardness of order-3 subrank hold over every field of
@@ -283,4 +283,14 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    points over GF(2^k) (nonzero iff pq >= q, Plucker coordinates are independent), in C if Python is too slow; then try to
    prove the parity statement. Impact very high if true (order-3 subrank NP-hard in characteristic 2); probability
    low-moderate (the parity of transversals may not track satisfiability).
+
+29. ACTIVE from round 958 (budget 10 rounds, 958-967): write the short paper papers/term_rank_char2.tex, "Subrank is at
+   most the term rank in characteristic 2": R226 (char-2 Cauchy-Binet for Cayley's first hyperdeterminant, Q <= nu(supp)),
+   R227 (order d, border subrank <= pq <= nu, graph tensors Q = nu(G) and Q(W^{(+)k}) = k in characteristic 2), R224
+   (classification of intersecting families; nu = 1 over every field without a full even cube), sharpness F045 and the
+   even-cube criterion (product of coefficients a square), the limitation F129, related work (Amanov-Yeliussizov,
+   term rank for matrices, C572/C584 context). Topic check (round 958): R224 and R226 are independently reviewed and form a
+   self-contained note of real interest (a char-2 phenomenon for subrank with a short proof); packaging it is the highest
+   value use of the next rounds while the hardness question is blocked (F116, F126, F127, F129). Then an independent
+   referee pass on the note, as in item 24.
 

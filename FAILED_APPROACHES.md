@@ -718,3 +718,10 @@ only at n >= 5 with structured S, SAT times out there, and slice-rank certificat
 tensor has sr_F2 = 5 > Q = 3). No theoretical handle on G3 found (R220's information-set argument uses a slice
 decomposition of C; a geometric-rank version would need a restriction built from the variety {C(x, y, .) = 0}, which has
 no linear structure in general). Details: proofs/SUBRANK_GAIN_CLAUDE.md.
+
+## F129 (round 958): the characteristic-2 parity bound pq does not give (H_F) (queue item 28)
+On the unsatisfiable 26-cell conflict gadget (x x x)(-x -x -x) (R221; t = 12, nu_ind = 11), pq >= 12 = t: an
+alternating class of the variable cycle is a set of 12 coordinate-disjoint cells whose box contains one extra support
+cell and exactly one transversal (r958_pq.py, r958_detail.py). So Q <= pq (R227) cannot certify Q <= t - 1 on
+unsatisfiable gadgets; the boxes of independent sets of the cell graph are too sparse for parity cancellations. Item 28
+closed in its second round.
