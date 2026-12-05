@@ -2334,4 +2334,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 948: item 25 CLOSED (F127); R221 independently reviewed (proofs/REVIEW_R221_AGENT.md); smallest open (H_F) instance 26 cells; r948_symsat.py; pequalnp recheck aeae676 (no overlap).
 - Round 949: queue item 26 opened (subrank gain g); R223; G1-G4 in OPEN_PROBLEMS; proofs/SUBRANK_GAIN_CLAUDE.md; experiments/s23/r949_gain.py.
 - Round 950: item 26: G1 identified with C650/C647 (not new); G2 random test on 2x2x2 inconclusive (r950_g222.py); pequalnp recheck 89f016f (no overlap).
+- Round 951: item 26: slice-rank certificates fail (R138 tensor has sr_F2 = 5, Q = 3; r951_srcert.py); <2,2,2> gain probe (r951_mm.py) inconclusive.
 - 2026-12-05, second AI audit (run 36): MMN_N4_CLAUDE (R215): no gap found. LEMMA_K1_CLAUDE: wording ERROR in R208 (1) first half annotated and corrected (deletion with fixed B, C is possible for X != 0 exactly when |supp u| = 1); audits/AUDIT_LEMMA_K1_CLAUDE.md.

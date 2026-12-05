@@ -58,3 +58,13 @@ were too slow with this method in the time limit.
   unknown; M 35 tried, 0 failures, 18 unknown. The R138 witness was found in round 648 at a rate of about 1 in 40 among
   disjoint-support stars, so random maps at n = 5 are too sparse, and the unknowns (all potential witnesses, since a
   failure needs an UNSAT answer) make the test inconclusive.
+
+## Round 951: slice-rank certificates do not see the gain; <2,2,2> probe
+- Exact F2 slice rank (subspace enumeration, r951_srcert.py, checked on S (sr 2), <5> (sr 5) and two-slice tensors):
+  the R138 tensor A = <5> - S has sr_F2(A) = 5 (sr <= 4 is false) although Q(A) = 3. So the gain certificate
+  "n - sr(<n> - S)" gives nothing for W, and any search filter for gain witnesses must use a bound strictly between Q and
+  sr (in characteristic 2: GR over the algebraic closure of F2, or exhaustive restriction search). Consistent with F126:
+  the cheap certificate (slice rank) is far from Q on the very instances that matter.
+- G3 probe over F2 (r951_mm.py): A = <2,2,2> (Q 2, GR 3, sr 4); random images S into <n>, test of Q(<n> - S) <= n - G
+  with a 5 s SAT limit: gain 4 (would exceed GR): n = 5: 300 and n = 6: 300 tried, all have Q >= n - 3; gain 3: n = 5:
+  2000 tried, all have Q >= n - 2; at n >= 6 almost all tests time out. No evidence either way beyond n = 5.
