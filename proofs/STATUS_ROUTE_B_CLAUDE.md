@@ -1575,3 +1575,7 @@ Self-critique: (1) Items 20-23 each closed within 1-4 rounds without results; th
 ## Round 939
 Topic check: item 24 round 1: partition paper builds cleanly (23 pages, 0 errors, 7 overfull boxes); abstract read; final referee launched. Correction found: R219 (round 931) duplicates R121(a) and the partition paper already states border-subrank hardness at order 4; registry marked, LITERATURE corrected; the owner was told R219 was new and must be corrected in the next report.
 Self-critique: (1) Round 931 broke the protocol rule 're-read THEOREM_REGISTRY before a new item'; the duplicate was registered and reported as new. (2) The subrank paper's added sentence (border subrank in Cor hard) is correct but should cite the partition paper's statement or simply remain as a consequence; no 'new' claim is made in the paper text. (3) Abstract item (v) of the partition paper may be outdated relative to R218 and Lemma F's review status.
+
+## Round 940
+Topic check: item 24 round 2: referee report not back; partition paper: overfull boxes 7 -> 1, abstract item (v) and the Lemma K paragraph updated to the current status (Lemma F proved in the companion paper, R218 reduction); 23 pages, 0 errors, 0 undefined references; pequalnp recheck 217a9b3 (unchanged), no overlap.
+Self-critique: (1) The abstract now relies on the companion paper for Lemma F; both papers must be posted together or the reference made precise. (2) The referee was given the pre-edit version; tell it, or diff its findings against the edits. (3) One overfull box left.
