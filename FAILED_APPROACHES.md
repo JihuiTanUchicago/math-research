@@ -672,3 +672,8 @@ becomes |union of the diagonal supports of a set S of groups| <= nu_match(cells 
 (r930_combined.py): acyclic d = 5 supports with nu = 3 remain satisfiable for some merged pair in 3057 of 3778 (r930_d5.txt),
 the same proportion as without the constraint (932/1154, r928). The constraint is essentially never active (any two groups
 already have matching number >= r). Item 20 closed in its first round.
+
+## F123 (round 933): C932 false: border subrank of graph tensors is not the vertex cover number
+For the triangle the R100 graph tensor is the W tensor (after relabelling), with border subrank 1, while VC = GR = 2.
+Geometric rank is not tight for border subrank on graph tensors; the graph-tensor route cannot give hardness of border
+subrank at order 3 (border subrank there may equal the polynomial matching number). proofs/BORDER_SUBRANK_ORDER3_CLAUDE.md.

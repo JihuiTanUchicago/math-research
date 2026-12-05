@@ -615,5 +615,5 @@ G898 update (round 900): CLOSED by the strengthened cycle lemma R216 (proofs/REV
 
 Lemma F update (round 905): the many-rank-2 paragraph is now Lemma B-many (R217) with proof and tests; all steps of Appendix B known to be missing are written. Next: one final independent review of the whole appendix (item 16).
 
-## C932: border subrank of graph tensors (round 932, queue item 22)
+## C932: border subrank of graph tensors (round 932, queue item 22) [FALSE, F123: triangle gives W, border Q = 1 < VC = 2]
 For the R100 graph tensors T_G (where GR = slice rank = VC(G), R103), is the border subrank equal to VC(G)? Would give NP-hardness (and 100/99 inapproximability) of border subrank at order 3. Lower bound route: combinatorial degeneration of supp T_G to a matching of size VC(G).

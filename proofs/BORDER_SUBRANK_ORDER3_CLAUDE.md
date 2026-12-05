@@ -20,3 +20,20 @@ matchings by integer weights (u_1, u_2, u_3) (small ILP/SAT search), and compare
 934-936: if the combinatorial degeneration matches VC on small graphs, try a general construction (for an odd cycle, then
 for any graph via a minimum vertex cover); if not, try non-combinatorial degenerations for the triangle by hand.
 937-941: write-up, review.
+
+## Round 933: C932 is false (triangle)
+R100 construction (experiments/s22/r555_graph.py): a 3-coloured graph G gives one cell per edge uv, with u's index in
+coordinate colour(u), v's index in coordinate colour(v), and a private index in the third coordinate. For the triangle
+a (colour 0), b (colour 1), c (colour 2): cells (a, b, p1), (p2, b, c), (a, p3, c). Relabel coordinate 1 {a -> 0, p2 -> 1},
+coordinate 2 {b -> 0, p3 -> 1}, coordinate 3 {c -> 0, p1 -> 1}: the cells become (0,0,1), (1,0,0), (0,1,0), the W tensor.
+Border subrank of W is 1: border subrank >= 2 would put <2> (whose GL_2^3-orbit is dense in C^2 (x) C^2 (x) C^2) in the
+orbit closure of W, forcing the orbit closures to coincide, but the orbit of W is not dense (W is a degeneration of <2>,
+not conversely). So border Q(T_triangle) = 1 = nu(triangle) < VC(triangle) = 2 = GR(T_triangle). C932 is false; geometric
+rank is not tight for border subrank on graph tensors. (The asymptotic subrank of W is about 1.89 by Strassen, so the
+three parameters 1 < 1.89 < 2 all differ.)
+Consequence: on graph tensors border Q may equal the matching number nu(G) (lower bound: a matching of G gives an induced
+matching of supp T_G, since every other cell has a private coordinate), which is polynomial, so graph tensors cannot give
+hardness of border subrank. Recorded as F123.
+Next (934): look for order-3 classes where border subrank equals an NP-hard combinatorial quantity with both bounds
+available: e.g. tensors whose support is a tight set with a known combinatorial degeneration structure; or prove the
+negative statement 'border Q(T_G) = nu(G)' for graph tensors (would be a clean theorem, but gives no hardness).
