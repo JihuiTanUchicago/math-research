@@ -349,4 +349,8 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    C572 for graph tensors outside characteristic 2 using the char-p bound R229 (multiplicity p - 1) together with the
    factor-critical reduction R228. Topic check: both papers should be final before new research items; C572 is the most
    concrete open subrank equality with partial results in every characteristic.
+39. ACTIVE from round 996 (budget 10 rounds, 996-1005): registry and paper consistency (low-cost maintenance). Topic check:
+   no route to (H_F) or C572 is currently available (OPEN_PROBLEMS status notes), so the expected value of a new research
+   item is low; consistency of THEOREM_REGISTRY rows R141, R229-R235 with the final paper labels and of README is cheap and
+   protects the finished work. Round 996: R141, R229, R230 rows and README updated to the final labels.
 
