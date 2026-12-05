@@ -322,4 +322,9 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    over the choice of the special coordinate), and a section in papers/term_rank_char2.tex. Chosen because the
    order-3 hardness cluster is blocked (F116-F130) and C582/C636 have no new route (F039, F054; R134). Impact moderate
    (a clean characteristic-dependent family of bounds), probability high for the theorem, moderate for sharpness.
+33. ACTIVE from round 974 (budget 10 rounds, 974-983): order-3 subrank over the reals, a real-algebraic route to hardness
+   (proofs/REAL_SUBRANK_HARDNESS_CLAUDE.md). Topic check: support parameters (F129 in every characteristic), closed bounds
+   (F116) and short certificates (F126) all block (H_F) over finite fields, while over R a reduction may use sign conditions;
+   target NP- or ER-hardness of Q_R(T) >= k, first for k = 2 on nets n_1 x n_2 x 3 (over finite fields fixed k is polynomial,
+   R141).
 
