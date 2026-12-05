@@ -633,3 +633,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R216 <- rules (O), (D), (S), propagation lemma; used by B-nocross, B-cross, B-killsib.
 - R217 <- R216, B-prop, B-seg, B-struct, B-share, B-killer, B-killsib, B-cons, B-G4, B-walk, B-cycles.
 - R218 <- R136 (Appendix A construction, recoloured), Lemma F (R172), Theorem condK; used to restrict C698 to acyclic supports.
+- R219 <- R119 (border part), R120, R125.

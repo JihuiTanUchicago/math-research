@@ -209,7 +209,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    and move to Q(<4,4,4>) or to the standalone Lemma F note. Impact high if it works (first case of Lemma K beyond Lemma F),
    probability low-moderate (about 10%); cost 2-3 rounds to decide.
 
-21. ACTIVE from round 931 (budget 10 rounds, 931-940). Topic check (round 930): after F111, F119-F122 the exact route to
+21. CLOSED round 931: (a) is trivial (Q <= |V_1| <= n cells and nu_ind >= n/10 via an independent set of the square of the cell graph, max degree 9), not registered; (b) impossible as posed (a gap route needs a provable C below the APX gap of nu_ind, essentially C642). Side result R219 (NP-hardness of border subrank at order 4, free corollary of R119). Was: ACTIVE from round 931 (budget 10 rounds, 931-940). Topic check (round 930): after F111, F119-F122 the exact route to
    NP-hardness of order-3 subrank (C642) has no viable tool. A different, unconditional target: (a) prove an upper bound
    Q(T_Z) <= C * nu_ind(Z) for tight (or all linear) degree-two supports with an explicit constant C, via
    Q <= slice rank <= tau (minimum set of values covering all cells) and tau <= 3 nu_match <= C nu_ind (bounded degree);
@@ -218,3 +218,11 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    nu_ind on tight degree-two supports with a gap larger than C) exists, which would give unconditional NP-hardness of
    approximating order-3 subrank. Impact of (a) moderate, probability high; (b) high impact, low probability (the gap
    needed is large). Start with (a) and the exact constant.
+
+22. ACTIVE from round 932 (budget 10 rounds, 932-941). Topic check (round 931): border subrank at order 3. R219 settles
+   order >= 4; at order 3 the border subrank of degree-two tight supports can exceed nu_ind (<2,2,2>: 3 > 2), so a hardness
+   proof needs a different combinatorial quantity: the largest combinatorial degeneration to a matching (Strassen's
+   combinatorial degeneration, a lower bound on border subrank) versus an upper bound valid for border subrank (geometric
+   rank, support functionals). Target: find a support class where these coincide and the combinatorial quantity is NP-hard
+   (e.g. the R136 gadget or an antichain class where GR = slice cover, C565/C576, R103, R107). Impact high (complexity of
+   border subrank at order 3 is open, like border rank), probability low-moderate.

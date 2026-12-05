@@ -2314,3 +2314,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Second AI audit, run 32 (2026-12-05): R034_GENERALIZATION_CLAUDE_01.md sections 107 to 116 audited; R073 to R076 no gap found; R072 needs \(x\notin L_X\) (false otherwise); conjecture of section 109 needs \(x,y\notin L\) (false otherwise); notes in the proof file, record in audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
 - Round 929: F121 (rank-only certificates cannot refute near-full subrank on acyclic supports; r929_rankcert.py); item 19 closed; item 20 opened (combined pattern + rank test).
 - Round 930: item 20 closed (F122, r930_combined.py); item 21 opened (constant-factor bound Q <= C nu_ind, gap question); pequalnp recheck.
+- Round 931: item 21 closed (constant factor trivial, gap route impossible); R219 NP-hardness of border subrank at order >= 4 (paper Corollary cor:hard, abstract); README status sentence; item 22 opened (border subrank at order 3).
