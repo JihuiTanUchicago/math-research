@@ -2327,3 +2327,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 941: item 24: literature pass (LITERATURE.md), Brand-Kaski-Wang cited as ESA 2026; partition paper recompiled.
 - Round 942: item 24: partition paper final referee processed, G1-G4 fixed (labelling lemma, R114 range, order >= 4 asymptotic claims withdrawn/reproved, 3DM citation); registry notes; pequalnp recheck.
 - Round 943: item 24: partition paper overlap with the companion removed (23 -> 18 pages), border strength factors corrected, abstract (i) and Discussion rephrased; 0 errors.
+- Round 944: item 24: partition paper bibliography (29 entries, all inline citations converted to \cite, arXiv titles checked), 19 pages, 0 errors, 0 undefined citations; README pointer to Appendix B corrected; pequalnp recheck 315a097 (no overlap).

@@ -14,4 +14,5 @@ Verdict received: mathematics minor fixes, presentation not ready. 18 required c
 | 5 | E | done (943) | Border strength: halved factors only, D >= 7 (NP), D >= 6 (UG); table row split. |
 | 6 | E | partly (943) | Abstract (i): analytic rank removed from the order-D statement; (iv) GR largeness wording still to make exact. |
 | 7 | E | done (943) | Discussion paragraph 2 rephrased (subrank at order 3 open, powers only exactly hard, border strength halved, 'approximable to any precision'). |
-| 8, 9, 11, 12, 15-18 | E | todo (944-) | R138 proof, R136 realisability (now in the companion's Appendix A; check that it addresses tightness and colours), bibliography, archive residue, R097, R102, sketches, intro citations. |
+| 11 | E | done (944) | thebibliography with 29 entries; inline citations converted to \cite; titles of arXiv entries checked on arXiv; page numbers only where known. arXiv:1502.03316 entry has no title (could not be checked this round). |
+| 8, 9, 12, 15-18 | E | todo (945-) | R138 proof, R136 realisability (now in the companion's Appendix A; check that it addresses tightness and colours), bibliography, archive residue, R097, R102, sketches, intro citations. |
