@@ -1811,3 +1811,7 @@ Self-critique: (1) Minimal mode is a holding pattern; each minimal round should 
 ## Round 998 (minimal mode)
 Topic check: no queue item active; no changes by other surfaces since round 997 (last commits are this session's); pequalnp recheck: 24b0407, 128655 paths, only TensorRank.lean matches, no overlap. No new research idea for (H_F), C572 or C991.
 Self-critique: (1) Minimal mode produces no research; it should continue only while waiting for owner input or a new idea. (2) The 5-minute cadence is costly for a holding pattern; a longer interval would be more proportionate, but the owner's last explicit instruction set 5 minutes, so it is kept. (3) Nothing else.
+
+## Round 999 (minimal mode)
+Topic check: no queue item active; no changes by other surfaces since round 998; no new research idea for (H_F), C572 or C991.
+Self-critique: (1) Holding pattern continues without owner input. (2) The pequalnp recheck is due in round 1000. (3) Nothing else.
