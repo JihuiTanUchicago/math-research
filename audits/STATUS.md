@@ -78,6 +78,8 @@ that is not an auditor commit.
 | 26c-7a | ACYCLIC_REDUCTION_CLAUDE.md (R218; 64 lines) | done | 2026-12-05 | blob 96f2ce8bbc before the auditor revision (commit 085635a, HEAD ce07566) | no gap found; (ii) conditional on Lemma K and Lemma F; forest claim confirmed on all 262,864 admissible colourings of 40 small formulas | Lemma F (not audited); the unsatisfiable direction of nu_ind was tested in run 33 only |
 | 26c-7b | CLAUSE_GADGET_CLAUDE.md (R200; 87 lines) | done | 2026-12-05 | blob 9f97f1501c before the auditor revision (HEAD ce07566) | no gap found; Q(X) <= 2 confirmed by complete search over F_2, F_3, F_5, F_7, F_11; one wording remark (Step 2) | Q(T) <= 6 for the 13-cell tensor itself is not tested by computer; GF(4) not tested |
 | 26c-7c | COVER_RIGIDITY_CLAUDE.md (R198, R199, R202, R203; 121 lines) | done | 2026-12-05 | blob 0acfc13df1 before the auditor revision (HEAD ce07566) | no gap found; R198 exhaustive over F_2 (q <= 4), F_3 (q <= 3); two wording remarks | evidence of r826_glue.py not reproduced; R198 with q = 4 over F_3 or F_4 |
+| 26c-8a | ADDITIVITY_VALUE_CLAUDE.md (strategy note, round 517; 27 lines) | done | 2026-12-05 | blob 31cc420bc8 before the auditor revision (commit 8418793, HEAD 3781883) | no gap found; the file contains no proof, its factual statements are correct as quoted | nothing; R084 and R085 belong to LOWER_BOUND_PROGRAM_CLAUDE_01.md (in the queue) |
+| 26c-8b | TERM_RANK_F2_CLAUDE.md (R224, R225, R226, R227; 146 lines) | done | 2026-12-05 | blob 3d32929122 before the auditor revision (commit 3781883 = HEAD) | no gap found; R225 conditional on R220 (not audited); R226 exhaustive for 3 x 3 x 3 over F_2; three wording remarks | papers/term_rank_char2.tex against this file (not audited); R220 = lem:Qsr of papers/partition_rank_hardness.tex; citations of Remark (4); later rounds appended to the file |
 | 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: ADDITIVITY_VALUE_CLAUDE, then the Lemma F files) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -616,3 +618,13 @@ that is not an auditor commit.
   LEMMA_F_PROOF, APPENDIX_B_RESTRUCTURE: first decide which one is the current proof and audit it in slices against Appendix B
   of papers/subrank_complexity.tex; it is the black box behind R218 (ii), condK and most route B files), then the short R034
   files, SUBRANK_GAIN_CLAUDE, TERM_RANK_F2_CLAUDE (R224), and the rest of the queue of run 33; then items 27 to 29.
+- 2026-12-05, run 39: items 26c-8a and 26c-8b (ADDITIVITY_VALUE_CLAUDE: a strategy note, no proof; TERM_RANK_F2_CLAUDE: R224 to R227,
+  taken before the Lemma F files because a paper draft, papers/term_rank_char2.tex, is being built on it). No GAP, no ERROR; wording
+  remarks only; "Auditor revision" appended to both proof files; nothing appended to the shared files. Script:
+  audits/scripts/audit_term_rank.py (modes lemmaA, cube, q1, cb, orbit, r220; all under 15 s; contains a field-generic P_d and
+  Cauchy-Binet check, a brute-force "Q = 2" test for 2 x 2 x 2 tensors over F_p and F_4, and a "Q >= 2" test for 3 x 3 x 3 over F_2:
+  rows (0,0), (1,1) of the flattening independent modulo rows (0,1), (1,0)). Setup as in run 37 ('git checkout -B main origin/main';
+  add_repo not available). Next: papers/term_rank_char2.tex against TERM_RANK_F2_CLAUDE.md (short), then the Lemma F files
+  (LEMMA_F_V2, LEMMA_F_COMPLETE, LEMMA_F_PROOF, APPENDIX_B_RESTRUCTURE: first decide which one is the current proof and audit it in
+  slices against Appendix B of papers/subrank_complexity.tex), then the short R034 files, SUBRANK_GAIN_CLAUDE, R220 (lem:Qsr), and
+  the rest of the queue of run 33; then items 27 to 29.

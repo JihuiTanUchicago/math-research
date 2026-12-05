@@ -25,3 +25,8 @@ form verified. Ranked next steps:
    P(success) ~ 10 percent; value: NP-hardness of quartic strength (Schmidt rank) over finite fields and char != 2, a natural open question.
 2. G2: look for a multiplicative construction (tensor-power-like) for exterior strength; no candidate yet; P < 3 percent.
 3. Additivity small cases: stop unless cheap.
+
+## Auditor revision (2026-12-05, audit run 39)
+
+Second AI audit (audits/AUDIT_ADDITIVITY_VALUE_CLAUDE.md): this file is a strategy note without lemmas; its factual
+statements (the gap ratio under direct sums, the quotation of R084) are correct as quoted. Nothing above was changed.

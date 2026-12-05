@@ -144,3 +144,22 @@ eps^{hq} + O(eps^{hq+1}) != 0, so some P(T[J]) != 0).
 
 Independent review of R227 (round 960, proofs/REVIEW_R227_AGENT.md): all four claims correct; fixes applied (R142 cited
 for C584, 'odd number of transversals' only over F2, border definition stated in the paper, items (a), (c) reworded).
+
+## Auditor revision (2026-12-05, audit run 39)
+
+Second AI audit (audits/AUDIT_TERM_RANK_F2_CLAUDE.md): no gap found in R224, R226, R227; R225 no gap found,
+conditional on R220 (not audited by the audit session). Nothing above was changed. Remarks:
+1. R224, sharpening: the parenthesis "slice pencil determinant lambda mu^2 - nu^2" should read: the first-coordinate
+   slices of the cube are diag(alpha, beta) and antidiag(gamma, delta), with pencil determinant
+   alpha beta s^2 - gamma delta t^2; Q = 2 iff this form has two distinct roots in P^1(F). In characteristic 2 the
+   equation (s/t)^2 = gamma delta / (alpha beta) has at most one solution in F, also over non-perfect fields.
+2. Round 957 (a): the lower bound nu(G) <= Q(T_G) needs the private indices: every cell of T_G has an index used by no
+   other cell, so the sub-box spanned by a matching contains the matched cells only. (For general tensors
+   nu(supp T) <= Q(T) is false: the all-ones 2 x 2 x 2 tensor has rank 1 and nu = 2.)
+3. Round 957 (c): the R119 hypergraph tensors have order >= 4, and Q = nu for them is R119 itself (every field); the
+   sentence "For order 3 ..." applies to the R100 graph tensors only.
+4. Lemma A: the case |Z| <= 1 is trivial and not mentioned.
+5. Independent checks (audits/scripts/audit_term_rank.py, standard library only): Lemma A on all maximal intersecting
+   families in ten box formats up to 5 x 5 x 5; the even-cube criterion exhaustively over F_2, F_3, F_4, F_5; all 5949
+   intersecting supports in [3]^3 have Q <= 1 over F_2 (complete search, no SAT); the Cauchy-Binet identity on random
+   instances over F_2 and F_4 for orders 3 and 4; all 790272 tensors of the orbit of <3> over F_2 have P = 1.
