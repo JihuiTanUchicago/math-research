@@ -49,17 +49,21 @@ Proof.
 Cayley hyperdeterminant: the real GL_2^3-orbit of <2> is {Delta > 0} (real 2 x 2 x 2 tensors with Delta > 0 have real
 rank two with independent factors; Delta < 0 gives the C-over-R type, Delta = 0 the degenerate types, de Silva-Lim 2008),
 and Delta changes by the positive factor (det g_1 det g_2 det g_3)^2 under GL_2^3.
+Self-contained argument (review round 975, P1): if Delta(S) > 0 the slice pencil has two distinct real roots; the slice
+at each root is nonzero (else S_1, S_2 are proportional and Delta = 0), hence of rank 1; the two left vectors are
+independent and so are the two right vectors (else the whole pencil has rank <= 1 and Delta = 0); so S ~ <2>.
 (b) Delta(S) is the discriminant of the binary quadratic (s, t) -> det(s S_1 + t S_2) of the two third-factor slices.
 For S = (A x B x C)T this binary form is the restriction of f_{A,B}(c) = det(A M(c) B^T) to the row space of C. A real
 quadratic form has a plane on which it is indefinite (positive discriminant) iff it is indefinite. So Q_R(T) >= 2 iff
 some f_{A,B} is indefinite.
 (c) Write A, B with rows a_1, a_2 and b_1, b_2. Then F(a_1, a_2, b_1, b_2) := f_{A,B} =
 sum a_{1i} a_{2i'} b_{1j} b_{2j'} (M_{ij} M_{i'j'} - M_{ij'} M_{i'j}) is a multilinear map into quadratic forms whose
-image spans L(T). If Q_R(T) <= 1, every value of F is semidefinite. Fixing three arguments, the values form a linear
+image spans L(T) (by Cauchy-Binet every f_{A,B} lies in L(T), and coordinate choices of the rows give each minor; P2). If Q_R(T) <= 1, every value of F is semidefinite. Fixing three arguments, the values form a linear
 space of semidefinite forms; such a space has dimension <= 1 (if K is the cone of positive semidefinite forms in a plane
 P, then P = K u (-K), so the closed convex cone K is at least a half-plane and contains a line {tu}, whence u = 0).
-A multilinear map all of whose one-variable partial maps have rank <= 1 has image in a line (for generic arguments,
-change one argument at a time; each intermediate value is nonzero and stays on the line of the first; continuity).
+A multilinear map all of whose one-variable partial maps have rank <= 1 has image in a line (if F = 0 trivially; otherwise the arguments
+for which all intermediate values are nonzero form a nonempty Zariski-open set, on which changing one argument at a time
+keeps the value on the line of the first; 'F(y) in the line' is closed, so Zariski density finishes; P3).
 So L(T) is spanned by one semidefinite form (or is 0). Conversely, if L(T) = R S with S semidefinite (or L = 0), every
 f_{A,B} is semidefinite and Q_R(T) <= 1 by (b).
 Over C, (a) becomes "Delta != 0" and (b) "the restriction to some plane has nonzero discriminant", which fails for all
@@ -80,3 +84,11 @@ What real hardness would and would not imply: NP-hardness over R would settle th
 (open), but not over finite fields, so it would give no information on (H_F); conversely (H_F) over F_p says nothing about
 R. Over a fixed finite field every fixed threshold is polynomial (R141), so real fixed-threshold hardness would be a
 genuinely real phenomenon.
+
+Independent review of R231 (round 975, proofs/REVIEW_R231_AGENT.md): correct in both directions, over R and over
+algebraically closed fields of characteristic != 2; editorial fixes P1-P3 applied above. Reviewer checks
+(experiments/s25/review_r231): Delta > 0 => <2> on 1571 random tensors; the C-over-R tensor embedded in five formats
+under random GL (dim L = 1, PSD rank 2) gives Q_R = 1; explicit (A, B, C) from the proof give Delta > 0 for all 276
+criterion-True tensors of 400; criterion-False tensors have max normalised Delta 1.7e-17. Literature: not found
+(Biaggi-Draisma-Eggleston Lemma 4.7 is only necessary; CGZ Theorem 1.10 is over algebraically closed fields); new but
+elementary.
