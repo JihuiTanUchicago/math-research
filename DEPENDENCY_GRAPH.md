@@ -650,3 +650,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R232 <- witness formulation (R231 proof, part (a)/(c) generalised), Grigoriev-Pasechnik 2005, Basu-Pollack-Roy sign-condition reduction.
 - R233 <- R232, coordinate-projection lemma (any field).
 - R234 <- witness formulation (R233), eps-biased distributions; supersedes R141 and the finite-field part of prop:fixedk; context R210.
+- R235 <- witness formulation (R233), Schwartz-Zippel, Gabizon-Raz explicit families, Renegar; supersedes R232, R233 (XP); parallels R234.

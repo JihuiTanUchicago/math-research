@@ -512,6 +512,7 @@ Segre tensor (R190) and <2,2,2> (R191), both of subrank 2 over every field. Open
 degree one or disconnected supports at d = 4.
 
 ## (H_F) (round 820): the exact missing inequality for order-3 subrank hardness
+(Round 987 note: by R234 over F_q and R235 over R, C, Q(T) >= k is FPT at fixed order, so any NP-hardness reduction must use thresholds k growing at least like (log n)^{1/3} at order 3 (q^{O(k^3)} poly(n) must be superpolynomial).)
 
 For every unsatisfiable 3-CNF phi (three distinct variables per clause), Q_F(T_phi) <= t(phi) - 1 for the R136 tensor
 T_phi. Implies NP-hardness of order-3 subrank over F (R201). Smallest open case (round 948): the 26-cell multiset conflict gadget (x x x)(-x -x -x) (R221; t = 12, nu_ind = 11). Previously: 8-clause formula on 3 variables
@@ -658,3 +659,4 @@ of the system (A x B x C)T_phi = <t>? Test beds: <2,2,2> at q = 3 (Q = 2 < borde
 non-closed), <3,3,3> at q = 7 (R212), the 26-cell conflict gadget at q = 12. proofs/ALGEBRAIC_CERTIFICATES_CLAUDE.md.
 C658 update (round 983, queue item 35): XP over finite fields and R by prop:fixedk; FPT route via Chen-Ye (Q < k => slice rank <= f(k)) plus a kernel for bounded slice rank (proofs/PARAMETERIZED_SUBRANK_CLAUDE.md).
 C658 update (round 985): FPT over every finite field at every fixed order (R234, random completion of affine subspaces, q^{O(d k^d)} poly(n)); open over R, Q and C (R233 gives XP over R).
+C658 update (round 987): FPT over R and C at fixed order by generic projection (R235); over Q the bounded instance needs rational points.

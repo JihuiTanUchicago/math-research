@@ -335,4 +335,8 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    in k (proofs/PARAMETERIZED_SUBRANK_CLAUDE.md). Topic check: XP is known (prop:fixedk), W[1]-hardness only at unbounded
    order (R210); route to FPT: Chen-Ye give Q < k => sr <= f(k), leaving FPT slice-rank detection and a kernel for
    bounded-slice-rank tensors; the projection lemma localises witnesses to 3k^2 indices.
+36. ACTIVE from round 987 (budget 10 rounds, 987-996): parameterized subrank over infinite fields (C658 over R, C, Q)
+   (proofs/FPT_INFINITE_FIELDS_CLAUDE.md). Topic check: random completion (R234) fails over infinite fields, but a generic
+   projection of each factor to dimension k^{d-1} preserves Q >= k, giving FPT over R and C (R235, first round); remaining:
+   review, deterministic family, Q (rational points), and the consequences for the papers.
 
