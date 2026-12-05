@@ -707,7 +707,7 @@ that is not an auditor commit.
   _TWO_ROW_COORDINATE_COVERS.md, _ONE_COORDINATE_COVER.md. Scripts: audits/scripts/audit_lb40_lb43_lb44.py (class Sys: direct solver of
   T0 = sum a_i C_i, T1 = sum b_i C_i for given linear forms; modes lemma, grid, sample; 173k systems in 9 s) and audit_lb41_pairs.py.
   node is available (/opt/node22/bin/node): the .js scripts of experiments/.../two_row run in seconds. Setup: 'git checkout main;
-  git reset --hard origin/main' (checkout detached; the fetch reported a forced update of origin/main, a14632e...7e18db8: local ref
-  was stale or main was rewritten by someone else; audits/ was intact); add_repo not available. Next: LB45 (use Sys on the grid:
+  git reset --hard origin/main' (checkout detached; the fetch reported a forced update of origin/main, a14632e...7e18db8: the clone
+  is shallow (52 commits), so git cannot see the ancestry and reports 'forced'; not evidence of a rewrite; audits/ was intact); add_repo not available. Next: LB45 (use Sys on the grid:
   343 x 343 x 168 systems for p = 3, port to C or use grid symmetries; check the translate argument and the 343-case script), LB46,
   LB47 (take LB46 alone if dense: it quotes Theorem M for the cover number and 'LB45's translate argument'), then the rest of 26c-5.
