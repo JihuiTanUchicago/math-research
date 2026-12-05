@@ -441,3 +441,7 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 ## Round 1080: resolution over parities (queue item 41)
 - Itsykson, Sokolov 2014 (Res(+)); Efremenko, Garlik, Itsykson, STOC 2024 (bottom-regular); Alekseev, Itsykson, ECCC TR24-128 and STOC 2025 (top-regular, bounded depth via games); ECCC TR25-039 (amortized closure, depth N log N); Bhattacharya, Chattopadhyay, arXiv 2507.23008 (depth nearly quadratic); Efremenko, Itsykson, ECCC TR25-188 (SETH for depth-n); Byramji, Impagliazzo, arXiv 2511.20023 (bit PHP); Itsykson, Knop, ECCC TR25-116 (supercritical tradeoff); ECCC TR26-007 (conditional polynomial depth).
 - Candidate for comparison not chosen: Chen, Tal, Wang, ECCC TR26-039 (super-quadratic lower bounds for THR o THR via the algorithmic method); Chen, arXiv 1805.10698.
+
+## Round 1083: R(<3,3,3>) over F_2 (queue item 42)
+- Chengu Wang, Automated lower bounds for bilinear complexity over finite fields (arXiv 2603.07280, 2026): R(<3,3,3>) >= 20 over F_2, improving Blaser 2003 (19); also R(<2,3,4>) >= 19 and R(<3,3,4>) >= 25 over F_2.
+- Laderman 1976: R(<3,3,3>) <= 23.

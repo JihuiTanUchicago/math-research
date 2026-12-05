@@ -687,3 +687,8 @@ C1074 status (round 1080): item 40 closed (F132, F133, F134, R236); Q1 and Q2' r
 Exponential lower bounds for Res(+) are known for regular, top-regular and bounded-depth fragments (depth up to nearly N^2)
 and SETH-type for depth n; general Res(+) is open. Target: identify the exact point where closure-based arguments stop and
 test a strengthening. proofs/RES_PARITY_CLAUDE.md.
+C1080 status (round 1083): item 41 closed early, resumable when full texts are accessible; no own route reached.
+
+## C1083: R(<3,3,3>) >= 21 over F_2 (round 1083, queue item 42)
+Known 20 <= R <= 23 over F_2. The slice-rank-weighted code bound is only 16 to 18; target: joint support constraints plus
+substitution to reach 21. proofs/MATMUL_333_F2_CLAUDE.md.

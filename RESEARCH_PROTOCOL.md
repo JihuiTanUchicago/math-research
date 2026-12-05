@@ -364,7 +364,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    by the code argument (known), while the TCS statements of "best explicit 3n - o(n)" are field-independent; target
    (a) a multi-directional / star-product code bound beating 3.5276n for mu_2(n), (b) a field-independent (3+eps)n.
    Rules for the item: every round produces a lemma, a computation or a FAILED_APPROACHES entry; no maintenance-only rounds.
-41. ACTIVE from round 1080 (budget 10 rounds, 1080-1089): lower bounds for resolution over parities, Res(+) (Itsykson-Sokolov),
+41. CLOSED round 1083, early and resumable (no own route reachable: full texts of the depth-N^2 papers blocked pending approval, exact PDT solver capped at about 7 variables, inner-product-lifted instances need at least 12; outputs: literature map, cited ceiling of the restart framework, small Tseitin data, XOR-lift calibration lemma; resume if full-text access is approved). Was: ACTIVE from round 1080 (budget 10 rounds, 1080-1089): lower bounds for resolution over parities, Res(+) (Itsykson-Sokolov),
    the simplest fragment of AC0[2]-Frege without superpolynomial lower bounds; a step on the proof-complexity route to
    NP != coNP (hence P != NP). Topic check: item 40 closed without a route to a linear gain; among the two candidates
    (Williams' algorithmic method for THR o THR, Res(+)), Res(+) has a fast-moving frontier with incremental targets
@@ -373,3 +373,10 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    Notes: proofs/RES_PARITY_CLAUDE.md. Round 1080: literature map and an exact parity-decision-tree depth solver
    (tree-like Res(+) depth) for small CNFs (experiments/s28/r1080_pdt.py). First target: locate exactly where the
    closure / lifting technique stops at depth about N^2 and state it as a ceiling, then test a strengthening.
+42. ACTIVE from round 1083 (budget 10 rounds, 1083-1092): raise the lower bound R(<3,3,3>) >= 20 over F_2 (Wang 2026,
+   automated substitution and backtracking; upper bound 23, Laderman) to 21, by adding joint support / code constraints
+   (R236-type, slice-rank-weighted) to the search. Topic check: items 40 and 41 produced calibration only; this is a
+   recognised open problem with a concrete, machine-checkable target that uses our tensor tools; P vs NP relevance is
+   low (explicit bilinear lower bounds, linear regime), stated openly. Round 1083: the plain code bound for <3,3,3>
+   (weights >= 3 rank(X)) lies between 16 and 18 (LP 15.75, ILP 18 found, dual 16 at 500 s), so codes alone are weaker
+   than 20; joint constraints are needed. Notes: proofs/MATMUL_333_F2_CLAUDE.md.
