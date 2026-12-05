@@ -2340,5 +2340,6 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 954: R224 independently reviewed (correct, sharpened to all fields of characteristic 2); nu = 2 search over F2 (4401 supports, no counterexample; r954_nu2.py); pequalnp recheck e0891ae.
 - Round 955: item 27: R225 (minimal counterexamples to Q <= nu are vertex-critical); 4916 vertex-critical nu = 2 supports over F2 with Q <= 2 (r955_crit.py).
 - Round 956: item 27 CLOSED: R226 (Q <= nu(supp T) in characteristic 2, char-2 Cauchy-Binet for Cayley's first hyperdeterminant); r956_cb.py, r956_full.py; pequalnp recheck 8164ec0.
+- Round 957: R227 (order-d version of R226; C572 and C584 hold in characteristic 2).
 - 2026-12-05, second AI audit (run 36): MMN_N4_CLAUDE (R215): no gap found. LEMMA_K1_CLAUDE: wording ERROR in R208 (1) first half annotated and corrected (deletion with fixed B, C is possible for X != 0 exactly when |supp u| = 1); audits/AUDIT_LEMMA_K1_CLAUDE.md.
 - 2026-12-05, second AI audit (run 37): LEMMA_K_ACYCLIC_CLAUDE: no gap found. LEMMA_K_GADGET_CLAUDE: closing note of round 928 annotated (the d <= 4 base case is justified only for two-cell supports; 212 acyclic tight d = 4 supports with one-cell groups have nu_ind = 2); remark that the Hall condition of F121 is automatic; audits/AUDIT_LEMMA_K_GADGET_CLAUDE.md.

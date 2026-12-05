@@ -642,3 +642,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R224 <- Q(W) = 1 (standard), F045 (sharpness); settles C952.
 - R225 <- R220, R224.
 - R226 <- (none; char-2 Cauchy-Binet for Cayley's first hyperdeterminant); contains R224.
+- R227 <- R226 (and its order-d version), R100 construction.

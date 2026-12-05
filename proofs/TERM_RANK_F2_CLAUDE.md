@@ -106,3 +106,24 @@ GL-orbit of <n> has P(T) = det A det B det C != 0 (checked on 1200 random F2 ins
 has a full transversal. (4) Related literature: Amanov-Yeliussizov (arXiv:2107.08864) use Cayley's first
 hyperdeterminant to lower-bound slice-type ranks; the characteristic-2 Cauchy-Binet identity and the term-rank bound for
 subrank were not found there in this round's search (to be checked on the full text).
+
+## Round 957: order d and consequences (R227)
+Order d. For S of format q x ... x q (d factors) put P_d(S) = sum_{sigma_2,...,sigma_d in S_q} prod_i
+S[i, sigma_2(i), ..., sigma_d(i)]. In characteristic 2 the same proof gives Cauchy-Binet in every factor: in the first
+factor, compose all sigma_k with the transposition (i i') (a fixed-point-free involution preserving the product when rows
+i, i' use the same slice); in factor k >= 2, summing over sigma_k produces the permanent (= determinant) of the columns
+of the k-th map, which vanishes unless they are distinct. With P_d(<q>) = 1 this gives Q(T) <= nu(supp T) for every
+d-tensor over a field of characteristic 2 (nu = largest set of support cells pairwise distinct in all d coordinates).
+
+Consequences in characteristic 2 (all assuming R226; status PENDING AUDIT):
+(a) C572 holds: for the R100 graph tensors T_G (a 3-coloured graph, one cell per edge with the two endpoints in their
+    colour parts and a private index in the third part) two cells are coordinate-disjoint iff the edges are disjoint, so
+    nu(supp T_G) = nu(G) and nu(G) <= Q(T_G) <= nu(G): Q(T_G) = nu(G), computable in polynomial time. So graph tensors
+    cannot give hardness of order-3 subrank in characteristic 2 (they can only in characteristic != 2, where C572 is open).
+(b) C584 holds: Q(W^{(+)k}) = k (supp W is intersecting, nu(supp W^{(+)k}) = k); the earlier F2 values Q(2W) = 2,
+    Q(3W) = 3 are special cases.
+(c) For every tensor, nu(supp) is an upper bound computable... only for order 3 is nu a 3-dimensional matching number,
+    itself NP-hard; so R226 gives an upper bound by an NP-hard combinatorial quantity, with equality on the R100 and R119
+    families.
+(d) The order-3 hardness question in characteristic 2 therefore needs supports where Q < nu(supp) strictly and the gap is
+    controlled (the R136 gadgets have nu(supp) = alpha(cell graph) > t).
