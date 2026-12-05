@@ -2080,3 +2080,7 @@ Self-critique: (1) The SOS bit-size question (real subrank only) stays unexamine
 ## Round 1064 (minimal mode)
 Topic check: commits by other surfaces since round 1063: 95cde9f and d2d02ed (audit run 52 on proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md, R077-R087: no gap found, reading notes only); checked note 6 (budget t = k + s quadratic in m for the disjoint-block anchor): the R086, R087 registry rows do not state the 86m bound, so no wording change is needed; pequalnp recheck: HEAD 1636261, 142572 paths, only lean/PEqualNP/Defs/TensorRank.lean matches; no new research idea for (H_F), C572 or C991.
 Self-critique: (1) The SOS bit-size question (real subrank only) stays unexamined. (2) pequalnp comparison is by file names only. (3) Holding pattern continues without owner input.
+
+## Round 1065 (minimal mode)
+Topic check: no queue item active; commits by other surfaces since round 1064: none; no new research idea for (H_F), C572 or C991.
+Self-critique: (1) The SOS bit-size question (real subrank only) stays unexamined. (2) Next pequalnp recheck in round 1066 (last: 1636261, 142572 paths). (3) Holding pattern continues without owner input.
