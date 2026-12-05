@@ -49,3 +49,13 @@ isolated vertices count as factor-critical; the reduction keeps maximum degree 3
 r963_gfp.py is justified by S_q and the torus of <q>, not by permutations and vertex rescaling alone. The reviewer's
 unnormalised restriction model confirms Q_F3(T_{prism-v0}) = 2 (Q >= 3 false in 23 s) and agrees with r963_gfp.py on 141
 random small instances (experiments/s24/review_r228).
+
+## Auditor revision (2026-12-05, second AI audit, run 50)
+No statement changed. Verdict: second AI audit: no gap found for R228 (audits/AUDIT_PRIVATE_VALUE_CLAUDE.md). Data
+supplement (auditor computation, not a status change): with an exact enumeration that needs no SAT solver
+(audits/scripts/audit_subrank_full_third.c: for a tensor with third side q, <q> <= T iff some A_1, A_2 make all
+third-direction slices A_1 T_c A_2^t diagonal with an invertible matrix of diagonals; rows of A_1 over projective points,
+kernels and Rado's condition for A_2), Q(T_{prism-v0}) >= 3 is false over F_2, F_3, F_5 and F_7. So the question left
+"undecided over F5" in round 965 is decided by this computation: Q(T_{prism-v0}) = 2 and hence Q(T_prism) = 3 = nu over
+F_5 and F_7 as well (by R228's slice step), subject to the usual caveat that this is one AI-written program; its controls
+are listed in the audit file. The same program confirms triangle Q = 1 and C5 Q = 2 over F_2, F_3, F_5, F_7.

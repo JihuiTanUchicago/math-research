@@ -45,3 +45,11 @@ L + d m (n - 1) log(D + 1) + d log n bits (deterministic). Bounded sentence: Ren
 imaginary parts. Reviewer tests (experiments/s26/review_r235/proj_test.py): exact rank-k tensors projected to k^{d-1}:
 0/40 failures in each of four settings; Vandermonde family: at most 2 bad t in small cases; real negative control (C over R
 embedded and projected) has no witness (best residual 0.707).
+
+## Auditor revision (2026-12-05, second AI audit, run 50)
+No statement changed. Verdict: second AI audit: no gap found (audits/AUDIT_FPT_INFINITE_FIELDS_CLAUDE.md), conditional on
+the cited decision procedure for the existential theory of the reals. One MINOR note on a constant: with k^d equations of
+degree d in d k^d variables, the bound (number of polynomials x degree)^{O(variables)} is 2^{O(d k^d (d log k + log d))};
+the exponent d k^d log(dk) written above is reached after merging the equations into one sum of squares of degree 2d
+(over R). In both forms f depends on k and d only, so R235 is unaffected. The bound D = (n - 1) m (m + 1)/2 for the family
+V_t was rederived (lowest term by Gale's inequality, degree at most sum_j j (s_j - 1)) and tested over prime fields.
