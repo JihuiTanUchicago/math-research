@@ -2318,3 +2318,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 932: literature check for R219 (no prior hardness of border subrank); item 22 plan and C932 (border subrank of graph tensors = VC?); pequalnp recheck.
 - Round 933: C932 false (triangle graph tensor = W, border subrank 1 < VC 2), F123.
 - Round 934: item 22 closed (F124: no order-3 class for border subrank hardness); item 23 opened (numerical search for Q(<4,4,4>) >= 10); pequalnp recheck.
+- Round 935: item 23: numerical LM search (r935_numsub.py); calibration n = 3 ok, n = 4 q = 9 stalls (proofs/Q444_NUMERICAL_CLAUDE.md).
