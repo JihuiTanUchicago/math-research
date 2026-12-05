@@ -40,3 +40,12 @@ force rank-one factors on the other sides, which is the structure behind Blaser-
 pequalnp check (round 1084): HEAD 0ead441, 142618 paths; its ProofComplexity front defines Res(+) exactly as
 Itsykson-Sokolov (LinEq, LinClause, IsLinResolvent, derivations with weakening; Defs/ProofComplexityLin.lean) and holds
 72 statement files; no overlap with item 42.
+
+## 4. Round 1085: weight-profile counting forces nothing
+
+Question: for a decomposition of length r <= 20, must some rank-one X have A-weight exactly 3 (so that the lemma of
+Section 3 forces rank-one factors)? Integer program (experiments/s29/r1085_profile.py): minimise the number of rank-one X
+with weight exactly 3 subject to wt(X) >= 3 rank(X) and total multiplicity r. The integer program found no feasible
+point within 150 s for r = 18, 19, 20 (no information), and its LP relaxation has optimum 0.0000 for r = 19, 20, 22. So
+counting with the weight constraints alone does not force any tight rank-one support; any forcing must come from the
+B- and C-sides or from substitution. Recorded as F135.

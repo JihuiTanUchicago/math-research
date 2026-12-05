@@ -780,3 +780,9 @@ words of weight exactly n. Once r >= N_q(n, n+1) the three codes can have distan
 "every support contains an information set" remains, which near-random codes satisfy. Data: N_2(n, n) = 3, 6, 8, 13
 (n = 2..5), N_2(5,6) = 14, N_2(6,7) = 17. So the method gives additive O(1) gains (as at n = 4, mu_2(4) = 9 > 8), not
 (3.5276 + eps) n. With F132 and F133 this closes item 40. Details: proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md, Sections 8, 9.
+
+## F135 (round 1085): weight-profile counting does not force tight supports for <3,3,3> over F_2 (queue item 42)
+With the slice-rank-weighted code constraints wt(X) >= 3 rank(X) and total length r, the LP relaxation of "minimise the
+number of rank-one X with A-weight exactly 3" has optimum 0 for r = 19, 20, 22 (the integer program found no feasible point
+in 150 s). So the tight-support lemma cannot be triggered by counting alone; joint B/C constraints or substitution are
+required. Details: proofs/MATMUL_333_F2_CLAUDE.md, Section 4; experiments/s29/r1085_profile.py.

@@ -1,0 +1,6 @@
+r=18: min #rank-one X with weight exactly 3 = None (status 1, dual None, 150s)
+r=19: min #rank-one X with weight exactly 3 = None (status 1, dual None, 150s)
+r=20: min #rank-one X with weight exactly 3 = None (status 1, dual None, 150s)
+LP r=19: lower bound on #rank-one X of weight 3 = 0.0000
+LP r=20: lower bound on #rank-one X of weight 3 = 0.0000
+LP r=22: lower bound on #rank-one X of weight 3 = 0.0000
