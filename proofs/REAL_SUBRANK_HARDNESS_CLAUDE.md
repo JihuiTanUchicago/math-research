@@ -155,3 +155,11 @@ The lemma holds over every field, so for fixed k the threshold question reduces 
 projections (60 subspaces, 0 failures) was run inline in round 978.
 Consequence for item 33: over R there is no fixed-threshold hardness at all; any hardness of real order-3 subrank must use
 a growing threshold, i.e. it is the real version (H_R) of the original problem (implied by (H_C), as open as (H_F)).
+
+## Auditor revision (2026-12-05, second AI audit, run 49)
+No statement changed. Notes: (1) the multilinear lemma used in R231 (c) ("one-variable partial maps of rank <= 1 imply
+image in a line") needs an infinite field (Zariski density); both uses (R, algebraically closed fields) are covered.
+(2) The proof of R232 to read is the paragraph "Corrected proof"; the audit confirmed its rank encoding and the
+degree and component counts, but did not check the cited Grigoriev-Pasechnik statements (theorem numbers, bit-size
+clause) against the source, so R232 and R233 are, as far as this audit goes, conditional on that citation. Verdict:
+second AI audit: no gap found. Details and tests: audits/AUDIT_REAL_SUBRANK_HARDNESS_CLAUDE.md.

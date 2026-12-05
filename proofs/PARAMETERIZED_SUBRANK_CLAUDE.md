@@ -87,3 +87,9 @@ decomposition over finite fields) and follow-ups arXiv:2411.14676, arXiv:2502.12
 for the subrank result only; the random-completion step is elementary. Reviewer's empirical test (experiments/s26/
 review_r234): the per-step probability is never below the bound and reaches exactly 2^{-8} for k = 2, n = 4 (n_j >=
 k^{d-1}); planted k = 3 cases: per-step completion probability 2^{-9} (codim k n_1 = 9), pairs 6/2^18.
+
+## Auditor revision (2026-12-05, second AI audit, run 49)
+No statement changed. Note on round 984 (KMW): with M_a of size n_2 x n_3 the vectors are v_ij = N_i^T y_j (the text
+writes N_i y_j). In the derandomisation of R234 only positivity of each step probability is used: some support point
+lies in S_1, then some support point lies in S_2 for that A_1, and so on. Verdict: second AI audit: no gap found.
+Details and tests: audits/AUDIT_PARAMETERIZED_SUBRANK_CLAUDE.md.
