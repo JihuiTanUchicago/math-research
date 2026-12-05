@@ -109,8 +109,16 @@ standard reduction from realizable sign conditions of a fixed family P_1, ..., P
 sums of squares of polynomials P_j +- eps (infinitesimal eps; Basu-Pollack-Roy, Algorithms in Real Algebraic Geometry,
 Ch. 13) yields points meeting every realizable sign condition of (P_j o Phi), with s fixed. Testing the finitely many
 sample points decides the existence of a witness. Time (N)^{O(k^2 n_3)} times a function of k and n_3.
-Status: the use of Grigoriev-Pasechnik with infinitesimals and the sign-condition reduction is standard but only cited
-from the abstract and from BPR; to be checked by an independent review before use.
+Corrected proof (independent review round 976, proofs/REVIEW_R232_AGENT.md; replaces the infinitesimal / BPR step,
+which Grigoriev-Pasechnik do not state and whose bit complexity was not covered). Scale T to integer entries. Since
+rank(all columns) <= rank(off-diagonal columns) + k, the witness condition is the disjunction over r = 0, ..., n_3 - k of:
+all (r+1)-minors of the off-diagonal block vanish and some (r+k)-minor of the full n_3 x k^2 matrix is nonzero. Let F_r and
+G_r be the sums of squares of these two families of minors, Q' = (Phi(x, y), t^2) (m + 1 quadratic components) and
+p_r(Y, s) = F_r(Y) + (s G_r(Y) - 1)^2, of degree <= 4 n_3 + 2. As G_r >= 0, G_r != 0 iff s G_r = 1 has a solution s = t^2.
+So Q_R(T) >= k iff Z(p_r(Q')) is nonempty for some r. Grigoriev-Pasechnik (Comput. Complexity 14 (2005) 20-52),
+Theorem 1.2 with its bitsize clause for D = Z and Corollary 1.6 (emptiness), decide this in (dN)^{O(k^2 n_3)} operations on
+integers of bitsize (dN)^{O(k^2 n_3)} L (L the input bitsize): polynomial bit complexity for fixed k and n_3. Novelty is
+modest (a routine application); no complexity result for real subrank was found in the literature.
 Consequences for item 33: real fixed-threshold hardness, if it exists, needs all three dimensions unbounded (the
 condition then involves unboundedly many quadratic forms). Nets (n_3 = 3) are polynomial for every fixed k, so C974's
 format restriction was misguided. Natural remaining targets: (a) fixed k, all dimensions growing (no polynomial algorithm
