@@ -2000,3 +2000,7 @@ Correction to round 1044 critique (1): audit run 50 (41f5bbf) did cover R235 (an
 ## Round 1045 (minimal mode)
 Topic check: no queue item active; commits by other surfaces since round 1044: none; R229 to R235 all have a second-session audit (runs 49, 50); no new research idea for (H_F), C572 or C991.
 Self-critique: (1) Holding pattern continues without owner input (author line, repository URL). (2) Next pequalnp recheck in round 1046 (last: fee1559, 142310 paths). (3) Nothing else.
+
+## Round 1046 (minimal mode)
+Topic check: no queue item active; commits by other surfaces since round 1045: none; pequalnp recheck: HEAD b9e8f2e, 142437 paths, matches: lean/PEqualNP/Defs/TensorRank.lean ; no new research idea for (H_F), C572 or C991.
+Self-critique: (1) Holding pattern continues without owner input. (2) pequalnp comparison is by file names only. (3) Nothing else.
