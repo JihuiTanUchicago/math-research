@@ -124,12 +124,12 @@ Consequences in characteristic 2 (all assuming R226; status PENDING AUDIT):
 (a) C572 holds: for the R100 graph tensors T_G (a 3-coloured graph, one cell per edge with the two endpoints in their
     colour parts and a private index in the third part) two cells are coordinate-disjoint iff the edges are disjoint, so
     nu(supp T_G) = nu(G) and nu(G) <= Q(T_G) <= nu(G): Q(T_G) = nu(G), computable in polynomial time. So graph tensors
-    cannot give hardness of order-3 subrank in characteristic 2 (they can only in characteristic != 2, where C572 is open).
-(b) C584 holds: Q(W^{(+)k}) = k (supp W is intersecting, nu(supp W^{(+)k}) = k); the earlier F2 values Q(2W) = 2,
-    Q(3W) = 3 are special cases.
-(c) For every tensor, nu(supp) is an upper bound computable... only for order 3 is nu a 3-dimensional matching number,
-    itself NP-hard; so R226 gives an upper bound by an NP-hard combinatorial quantity, with equality on the R100 and R119
-    families.
+    cannot give hardness of order-3 subrank in characteristic 2 (they could only in characteristic != 2, where C572 is
+    open); the lower bound nu(G) <= Q(T_G) holds over every field and for all nonzero coefficients.
+(b) Q(W^{(+)k}) = k in characteristic 2 in one line (supp W is intersecting, nu(supp W^{(+)k}) = k); C584 itself was
+    already settled over every field by R142 (round 660), so this is only an alternative proof.
+(c) For order 3, nu(supp T) is a 3-dimensional matching number, NP-hard to compute in general; R226 bounds Q by it,
+    with equality on the R100 graph tensors and the R119 hypergraph tensors.
 (d) The order-3 hardness question in characteristic 2 therefore needs supports where Q < nu(supp) strictly and the gap is
     controlled (the R136 gadgets have nu(supp) = alpha(cell graph) > t).
 
@@ -138,6 +138,9 @@ wording fixes applied above. Own checks of the reviewer: identity on 899 random 
 F4 (0 mismatches; F3 control about 50% mismatches); Q >= nu + 1 tested by SAT on 281 random tensors with nu in {1, 2}:
 155 over F2 (up to 5x5x5) and 93 over F4 decided, 0 violations, 33 F4 cases timed out.
 Strengthenings noted by the review (part of R227): Q <= pq(T) <= nu(supp T), where pq(T) is the largest q such that
-P(T[J1, J2, J3]) != 0 for some q x q x q subtensor (the number of transversals of that sub-box is odd); and border
+P(T[J1, J2, J3]) != 0 for some q x q x q subtensor (over F2: the number of transversals of that sub-box is odd); and border
 subrank <= pq (run the identity over F[[eps]]: if (A x B x C)T = eps^h <q> + O(eps^{h+1}), then P of it is
 eps^{hq} + O(eps^{hq+1}) != 0, so some P(T[J]) != 0).
+
+Independent review of R227 (round 960, proofs/REVIEW_R227_AGENT.md): all four claims correct; fixes applied (R142 cited
+for C584, 'odd number of transversals' only over F2, border definition stated in the paper, items (a), (c) reworded).
