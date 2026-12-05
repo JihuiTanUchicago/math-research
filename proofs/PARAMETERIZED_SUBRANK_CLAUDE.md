@@ -75,3 +75,15 @@ Check (experiments/s26/r985_fpt.py, F_2, random 3 x 3 x 3 and 4 x 4 x 4 0/1 tens
 randomised test agrees with the exact SAT decision on all (24 yes, 1 no; at most 597 trials needed, theory bound
 2^{16}); k = 3: the theory bound 2^{54} exceeds the 3000 trials used, so 17 yes-instances were not found (expected; no
 false positives, which are impossible by construction).
+
+Independent review of R234 (round 985, proofs/REVIEW_R234_AGENT.md): correct, no mathematical gap. Corrections applied:
+(1) eps-bias over F_q: D is eps-biased if |E_D omega^{Tr(a . x)}| <= eps for all nonzero a; expanding 1[Mx = b] over
+characters gives |Pr_D[Mx = b] - q^{-c}| <= (1 - q^{-c}) eps. (2) Constructions: Alon-Goldreich-Hastad-Peralta (Random
+Structures Algorithms 1992) for F_2, Azar-Motwani-Naor (Combinatorica 18 (1998)) for Z_p (their bias notion differs by at
+most a factor q, absorbed into eps); for q = p^s identify F_q^m with F_p^{sm} (trace characters are nonzero F_p-characters).
+(3) Running time q^{O(d k^d)} (k n)^{O(d)}: FPT at each fixed d. (4) Codimension at step j is k rank(M_j) <=
+k min(n_j, k^{d-1}) <= k^d, M_j the n_j x k^{d-1} flattening. (5) Rank analogue: J. Yang, arXiv:2405.11699 (FPT of CP
+decomposition over finite fields) and follow-ups arXiv:2411.14676, arXiv:2502.12390; arXiv:2401.06857. Novelty is claimed
+for the subrank result only; the random-completion step is elementary. Reviewer's empirical test (experiments/s26/
+review_r234): the per-step probability is never below the bound and reaches exactly 2^{-8} for k = 2, n = 4 (n_j >=
+k^{d-1}); planted k = 3 cases: per-step completion probability 2^{-9} (codim k n_1 = 9), pairs 6/2^18.
