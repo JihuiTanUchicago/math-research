@@ -12,7 +12,16 @@ Verdict received: mathematics minor fixes, presentation not ready. 18 required c
 | 10 | E | done (943) | Outdated Lemma F statements removed with the section above. |
 | 14 | E | done (943) | 'pairwise distinct in each of the first k coordinates'; 30/29, 23/22 attributed to Hazan-Safra-Schwartz (in the citation paragraph). |
 | 5 | E | done (943) | Border strength: halved factors only, D >= 7 (NP), D >= 6 (UG); table row split. |
-| 6 | E | partly (943) | Abstract (i): analytic rank removed from the order-D statement; (iv) GR largeness wording still to make exact. |
+| 6 | E | done (943, 945) | Abstract (i): analytic rank removed from the order-D statement; (iv) GR largeness wording still to make exact. |
 | 7 | E | done (943) | Discussion paragraph 2 rephrased (subrank at order 3 open, powers only exactly hard, border strength halved, 'approximable to any precision'). |
 | 11 | E | done (944) | thebibliography with 29 entries; inline citations converted to \cite; titles of arXiv entries checked on arXiv; page numbers only where known. arXiv:1502.03316 entry has no title (could not be checked this round). |
-| 8, 9, 12, 15-18 | E | todo (945-) | R138 proof, R136 realisability (now in the companion's Appendix A; check that it addresses tightness and colours), bibliography, archive residue, R097, R102, sketches, intro citations. |
+| 6 (rest) | E | done (945) | Abstract (iv): 'GR >= (1-eps)n-1 fails with probability at most D(n,eps)/q, so only for q >= q(n,eps)'. |
+| 8 | E | done (945) | Lemma lem:Qsr (R220): <r> = B + C with sr(C) <= s implies <r-s> <= B, hence Q(X+Y) <= Q(X)+sr(Y); information sets plus induction on |J1 cap J2 cap J3|; used in the proof of R138. |
+| 9 | E | done (945) | Checked the companion's Appendix A: Lemma A1 (colouring with prescribed free colours at attachments) and Lemma A2 (tightness: labels distinct as linear forms, generic point); the partition paper's pointer now names both. |
+| 12 | E | done (945) | All R/C/F labels removed from the text (0 left in the PDF); theorem headers use \label keys; C642 renamed Conjecture (Q); pending-audit notes removed; file paths moved to Appendix A with a repository statement; 'Theorem numbers R094--R147' line removed. |
+| 15 | E | done (945) | R097 proof: coordinates reordered so the contracted coordinate is outside the three projected ones (the d = 5 claim was already gone). |
+| 16 | E | done (945) | R102: remark that R114 supersedes it for d >= max(d0(eps), 6); bare arXiv numbers replaced by authors and \cite (1502.03316 citation dropped, could not be checked). |
+| 17 | E | done (945) | R133(b) and R135 proofs labelled as sketches in the proof headers. |
+| 18 | E | done (945) | Survey cited (JN); BILPS credited for exact slice rank in the table; the KMZ subrank-of-MM sentence was already gone; bare 'KMZ' replaced by \cite. |
+
+All 18 changes done (round 945). Open: author line and repository URL (owner decision).

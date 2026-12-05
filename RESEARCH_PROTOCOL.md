@@ -236,7 +236,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    then, if found, a field-independent verification. Literature: no exact value of Q(<4,4,4>) known (round 913 search,
    KMZ bounds). Probability of a lower bound 10: low-moderate; cost of the numerical test: 1-2 rounds.
 
-24. ACTIVE from round 939 (budget 10 rounds, 939-948): submission packaging of papers/partition_rank_hardness.tex (the
+24. CLOSED round 945 (all 18 referee changes of proofs/REVIEW_PARTITION_FINAL_AGENT.md done, see proofs/REVIEW_PARTITION_RESPONSE_CLAUDE.md; remaining arXiv blocker: author line and repository URL, owner decision). Was: ACTIVE from round 939 (budget 10 rounds, 939-948): submission packaging of papers/partition_rank_hardness.tex (the
    archive's main paper: hardness of slice rank, partition rank, geometric and analytic rank, strength and subrank), as item 17
    did for the subrank paper: abstract versus body check, notation, citations, computations appendix, arXiv build check
    (0 LaTeX errors), final independent referee pass with novelty check, processing of the report. Topic check: the research

@@ -6,18 +6,18 @@
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \DeclareMathOperator{\prk}{prk}\DeclareMathOperator{\sr}{sr}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\str}{str}
 \title{Hardness of rank measures of tensors: slice rank, partition rank, geometric and analytic rank, strength and subrank}
-\author{math-research archive (all results pending audit)}
+\author{math-research archive}
 \date{December 2026}
 \emergencystretch=2em
 \begin{document}\maketitle
 \begin{abstract}
-We prove hardness and inapproximability results, over arbitrary fields, for the main rank measures of tensors and polynomials used in algebraic complexity and additive combinatorics. Using graph and hypergraph tensors with private indices, a constant-sum labelling lemma (which makes the supports antichains and tight), the Sawin--Tao covering lemma, a copy construction ($\prk(C_k(T))=\sr(T)$), torus degenerations, explicit stratifications of zero sets and singular loci, and a new determinantal upper bound for subrank, we show:
+We prove hardness and inapproximability results, over arbitrary fields, for the main rank measures of tensors and polynomials used in algebraic complexity and additive combinatorics. Using graph and hypergraph tensors with private indices, a constant-sum labelling lemma (which makes the supports antichains and tight), the Sawin--Tao covering lemma, a copy construction ($\prk(C_k(T))=\sr(T)$), torus degenerations, explicit stratifications of zero sets and singular loci, and the determinantal upper bound for subrank of the companion paper, we show:
 (i) slice rank, partition rank, slice strength, geometric rank, analytic rank and the strength of cubic forms are NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$ for 3-tensors; for order $D=k+1$ the factors for slice rank, partition rank, slice strength and geometric rank grow linearly, $k/2-1+1/(2k)$ (NP, $k\ge4$) and $k/2$ (UG, $k\ge3$), also for border slice rank and border partition rank; the strength of degree-$D$ forms and border strength get half of these factors (nontrivial for $D\ge7$ (NP) and $D\ge6$ (UG));
-(ii) subrank and border subrank of order-$4$ tensors are NP-hard and APX-hard, and within $\Omega(k/\ln k)$ at order $k+1$, via $Q(T_H)=\nu(H)$ for hypergraph tensors; on the same tensors slice rank equals the vertex cover number, so $\sr/Q$ is the Ryser ratio;
+(ii) (recalled from the companion paper) subrank and border subrank of order-$4$ tensors are NP-hard and APX-hard, and within $\Omega(k/\ln k)$ at order $k+1$, via $Q(T_H)=\nu(H)$ for hypergraph tensors; on the same tensors slice rank equals the vertex cover number, so $\sr/Q$ is the Ryser ratio;
 (iii) on these tight families of $3$-tensors the asymptotic slice rank and geometric rank can be approximated to any precision in polynomial time, while every fixed tensor power remains NP-hard to compute exactly, and deciding whether a one-shot value equals its asymptotic value is coNP-hard (order $3$, slice and geometric rank) or NP-hard (order $4$, subrank, on regular instances);
-(iv) near-maximal slice rank, partition rank, geometric rank and analytic rank ($\ge(1-\varepsilon)n$) are coNP-hard to decide on $\{0,1\}$ tensors, although almost all tensors over $\mathbb F_q$ satisfy them (for geometric rank we prove this only over large fields): they are large but, unless $\mathrm{P}=\mathrm{NP}$, not constructive properties.
+(iv) near-maximal slice rank, partition rank, geometric rank and analytic rank ($\ge(1-\varepsilon)n$) are coNP-hard to decide on $\{0,1\}$ tensors, although almost all tensors over $\mathbb F_q$ satisfy them (for geometric rank we prove only that $\mathrm{GR}\ge(1-\varepsilon)n-1$ fails with probability at most $D(n,\varepsilon)/q$, so only for $q\ge q(n,\varepsilon)$): they are large but, unless $\mathrm{P}=\mathrm{NP}$, not constructive properties.
 (v) At order $3$ we show that the largest induced matching of tight supports of degree $2$ is NP-hard and equals the subrank in all computed cases, and, with Lemma~F (full subrank forces a perfect induced matching; proof in the companion paper on subrank), NP-hardness of order-3 subrank reduces to a deletion lemma (Lemma~K), needed only on supports whose second- and third-coordinate graph is a forest, and we give an explicit $5\times5\times5$ tensor $A$ with $Q(W\oplus A)=Q(A)+2$ over $\mathbb F_2$.
-Prior work: exact NP-hardness of slice rank of 3-tensors (Bl\"aser et al., SODA 2021) and of slice strength in characteristic zero (Brand--Kaski--Wang, ESA 2026, arXiv:2607.02241). All results are pending independent audit.
+Prior work: exact NP-hardness of slice rank of 3-tensors (Bl\"aser, Ikenmeyer, Lysikov, Pandey, Schreyer) and of slice strength in characteristic zero (Brand, Kaski, Wang).
 \end{abstract}
 
 \section{Introduction}
@@ -27,27 +27,27 @@ Partition rank (Naslund~\cite{Naslund}), slice rank (Tao~\cite{Tao}), strength (
 \resizebox{\textwidth}{!}{\begin{tabular}{lccc}
 \hline
 quantity & exact & NP-hard factor & UG-hard factor\\\hline
-slice rank (3-tensors) & BILPS 2021 & $100/99-\varepsilon$ (Thm.~\ref{R100}) & $4/3-\varepsilon$\\
+slice rank (3-tensors) & \cite{BILPS} & $100/99-\varepsilon$ (Thm.~\ref{R100}) & $4/3-\varepsilon$\\
 slice rank ($d$-tensors) & & $100/99$; $1.36$ for large $d$ & $2(d-1)/d-\varepsilon$\\
 partition rank ($d\ge4$) & Thm.~\ref{thm} & as slice rank & $2(d-1)/d-\varepsilon$\\
 strength of cubics & char.\ free & $100/99-\varepsilon$ & $4/3-\varepsilon$\\
 slice strength $S_{d-1,1}$ & char.\ free & as slice rank & $2(d-1)/d-\varepsilon$\\
 geometric rank & Thm.~\ref{R103} & $100/99-\varepsilon$ & $2(d-1)/d-\varepsilon$\\
 analytic rank over $\mathbb F_q$ & & $c<100/99$, every $q$ & $c<4/3$\\
-order $D=k+1$: sr, prk, $S_{D-1,1}$, $\mathrm{GR}_D$ (R114) & & $k/2-1+1/(2k)-\varepsilon$ ($k\ge4$) & $k/2-\varepsilon$ ($k\ge3$)\\
-strength of degree-$D$ forms (R116) & & $\tfrac12(k/2-1+1/(2k))-\varepsilon$ & $k/4-\varepsilon$\\
-border sr, border prk (R117) & & as above & as above\\
-border strength (R117) & & half of R114 & half of R114\\
-asymptotic sr, GR, $Q$ on these families (R110, R111) & in P & -- & --\\
-subrank, order $k+1\ge4$ (R119) & NP-hard & APX-hard; $\Omega(k/\ln k)$ & \\
-$Q=\mathrm{GR}$, $Q=\tilde Q$ (R126, R127, order 4) & NP-hard & & \\
-$\sr=$ asympt.\ $\sr$, $\mathrm{GR}=$ asympt.\ $\mathrm{GR}$ (R129, order 3) & coNP-hard & & \\
-$\sr,\prk,\mathrm{GR},\mathrm{AR}\ge(1-\varepsilon)n$ (R130--R132) & coNP-hard & & \\
-order-3 subrank, $Q\ge2$ on tight supports (R135) & in P & & \\
-order-3 subrank on degree-2 tight supports (R136) & NP-hard if C642 (equivalently L$^*$, R145) & & \\\hline
+order $D=k+1$: sr, prk, $S_{D-1,1}$, $\mathrm{GR}_D$ (Theorem~\ref{R114}) & & $k/2-1+1/(2k)-\varepsilon$ ($k\ge4$) & $k/2-\varepsilon$ ($k\ge3$)\\
+strength of degree-$D$ forms (Theorem~\ref{R116}) & & $\tfrac12(k/2-1+1/(2k))-\varepsilon$ & $k/4-\varepsilon$\\
+border sr, border prk (Theorem~\ref{R117}) & & as above & as above\\
+border strength (Theorem~\ref{R117}) & & half of Theorem~\ref{R114} & half of Theorem~\ref{R114}\\
+asymptotic sr, GR, $Q$ on these families (Theorem~\ref{R111}, Corollary~\ref{R110}) & in P & -- & --\\
+subrank, order $k+1\ge4$ \cite{Sub} & NP-hard & APX-hard; $\Omega(k/\ln k)$ & \\
+$Q=\mathrm{GR}$, $Q=\tilde Q$ (Remark~\ref{R126}, order 4) & NP-hard & & \\
+$\sr=$ asympt.\ $\sr$, $\mathrm{GR}=$ asympt.\ $\mathrm{GR}$ (Theorem~\ref{R129}, order 3) & coNP-hard & & \\
+$\sr,\prk,\mathrm{GR},\mathrm{AR}\ge(1-\varepsilon)n$ (Theorem~\ref{R130}) & coNP-hard & & \\
+order-3 subrank, $Q\ge2$ on tight supports (Theorem~\ref{R135}) & in P & & \\
+order-3 subrank on degree-2 tight supports (Theorem~\ref{R136}) & NP-hard if Conjecture~(Q) (equivalently L$^*$, Proposition~\ref{R145}) & & \\\hline
 \end{tabular}}
 \end{center}
-Related work used: the Sawin--Tao covering lemma~\cite{SawinTao} (slice rank of an antichain-supported tensor equals its slice covering number; see Karam~\cite[Prop.~1.3]{Karam}), KMZ's basic properties of geometric rank, the equality of Schmidt rank and slice rank for trilinear forms stated by Adiprasito--Kazhdan--Ziegler~\cite[Remark~1.2]{AKZ}, and hardness of vertex cover (Chleb\'{\i}k--Chleb\'{\i}kov\'a~\cite{CC}; Dinur--Safra~\cite{DS}; B\'erczi et al.~\cite{Berczi} for $k$-partite graphs). Theorem numbers R094--R147 refer to the research archive.
+Related work used: the Sawin--Tao covering lemma~\cite{SawinTao} (slice rank of an antichain-supported tensor equals its slice covering number; see Karam~\cite[Prop.~1.3]{Karam}), the basic properties of geometric rank from~\cite{KMZ}, the equality of Schmidt rank and slice rank for trilinear forms stated by Adiprasito--Kazhdan--Ziegler~\cite[Remark~1.2]{AKZ}, and hardness of vertex cover (Chleb\'{\i}k--Chleb\'{\i}kov\'a~\cite{CC}; Dinur--Safra~\cite{DS}; B\'erczi et al.~\cite{Berczi} for $k$-partite graphs).
 
 \section{Preliminaries}
 For a $d$-tensor $A\in V_1\otimes\cdots\otimes V_d$ over a field $F$, a \emph{partition-rank-one} tensor is $P\otimes Q$ with $P\in\bigotimes_{i\in S}V_i$, $Q\in\bigotimes_{i\notin S}V_i$, $\emptyset\ne S\subsetneq[d]$; $\prk(A)$ is the least number of such terms summing to $A$, and slice rank $\sr$ uses only $|S|=1$. Partition rank does not increase under linear maps on factors. The \emph{slice covering number} $\mathrm{sc}(Z)$ of a support $Z$ is the least number of coordinate slices covering it. A support is an \emph{antichain} if no two distinct points are comparable coordinatewise for given total orders on the index sets; the Sawin--Tao lemma states $\sr(T)=\mathrm{sc}(\operatorname{supp}T)$ for antichain supports, over every field.
@@ -62,7 +62,7 @@ Let $N$ be the number of vertices and $K=4^{N+5}$. Give fresh powers $4^j$ to al
 For $T\in F^{a}\otimes F^{b}\otimes F^{n}$ and $k\ge0$ define $C_k(T)=\sum T_{a'b'c}\,x_{a'}\otimes y_{b'}\otimes z_c\otimes w^1_c\otimes\cdots\otimes w^k_c$, $C_0(T)=T$.
 
 \section{Partition rank}
-\begin{theorem}[R094]\label{thm}
+\begin{theorem}\label{R094}\label{thm}
 For every field $F$, every $T$ and every $k\ge1$: $\prk(C_k(T))=\sr(T)$.
 \end{theorem}
 \begin{proof}
@@ -91,52 +91,53 @@ Bl\"aser et al.\ (SODA 2021, Thm.~1.4/5.1) prove that deciding $\sr(T)\le r$ is 
 
 \subsection{Covering formulas (toward Karam's question)}
 Karam (arXiv:2311.03344, Question 5.2) asks for support conditions under which partition-type ranks equal covering numbers; for slice rank, antichain support suffices (Sawin--Tao). For partition rank of 4-tensors antichain support does not suffice: $\sum_{a,b}x_ay_bz_{n-1-a}w_{n-1-b}$ has antichain support, slice covering number $n$ and partition rank $1$.
-\begin{theorem}[R096]
+\begin{theorem}\label{R096}
 Let $T$ be a 4-tensor over any field whose support $Z$ is an antichain for the order (lexicographic on $(x_1,x_2)$, $\le$ on $x_3$, $\le$ on $x_4$). Then every decomposition of $T$ into slice terms and terms $M(x_1,x_2)N(x_3,x_4)$ has at least $\mathrm{sc}(Z)$ terms.
 \end{theorem}
 \begin{proof}
 For a subspace $Y$ of a coordinate space with a total order let $\mathrm{Lead}(Y)$ be the set of maximal nonzero positions of its elements; $|\mathrm{Lead}(Y)|=\dim Y$, and if $s\notin\mathrm{Lead}(Y)$ there is a functional orthogonal to $Y$, supported on $\{q\succeq s\}$, equal to $1$ at $s$. Let $V_i$ be the span of the group-$i$ factors of the slice terms ($r_i=\dim V_i$, $P_i=\mathrm{Lead}(V_i)$), $W$ the span of the $M$'s ($w=\dim W$), and $X=V_1\otimes F+F\otimes V_2+W$ in the pair space with the lexicographic order. Then $\mathrm{Lead}(V_1\otimes F+F\otimes V_2)=P_1\times[n]\cup[n]\times P_2$, so $\mathrm{Lead}(X)$ is this set plus a set $E$ with $|E|\le w$. If some $s\in Z$ had $(s_1,s_2)\notin\mathrm{Lead}(X)$, $s_3\notin P_3$, $s_4\notin P_4$, the functional $\Phi(x_1,x_2)\psi_3(x_3)\psi_4(x_4)$ built from these facts kills every term but evaluates $T$ to $T(s)\neq0$ by the antichain hypothesis. Hence $Z$ is covered by the slices $\{x_i=a\}$, $a\in P_i$, and the slices $\{x_1=q_1\}$, $q\in E$: at most $r_1+r_2+r_3+r_4+w$ slices.
 \end{proof}
 
-\begin{theorem}[R097]
+\begin{theorem}\label{R097}
 Let $d\ge3$ and let $T$ be a $d$-tensor over any field whose support $Z$ has an injective projection $\pi$ onto three coordinates with $\pi(Z)$ an antichain. Then $\prk(T)=\mathrm{sc}(Z)$.
 \end{theorem}
 \begin{proof}
-Induction on $d$; $d=3$ is Sawin--Tao. Given $r$ partition-rank-one terms, let $V$ be the span of the last-group factors of the $r_d$ terms whose bipartition has the singleton block $\{d\}$, $P=\mathrm{Lead}(V)$. For $c\notin P$ pick $\psi^{(c)}\perp V$ with $\psi^{(c)}(c)=1$ supported on $\{c'\ge c\}$, and set $\psi=\sum\lambda_c\psi^{(c)}$ with $\lambda_c\in\{0,1\}$ chosen in increasing order of $c$ so that $\psi(c)\ne0$ for all $c\notin P$. Contracting the last group with $\psi$ kills the $r_d$ singleton terms and maps the others to partition-rank-$\le1$ terms; by injectivity of $\pi$ there is no cancellation, so the contraction $T'$ has support the projection of $\{t\in Z:\psi(t_d)\ne0\}$, which again satisfies the hypothesis. By induction $\mathrm{sc}(\operatorname{supp}T')\le r-r_d$; lifting these slices and adding $\{x_d=a\}$, $a\in P$, covers $Z$ with at most $r$ slices.
+Induction on $d$; $d=3$ is Sawin--Tao. Reorder the coordinates so that $\pi$ is the projection onto coordinates $1,2,3$; for $d\ge4$ the contracted coordinate $d$ is then outside them, and $\pi$ stays injective on the support of the contraction. Given $r$ partition-rank-one terms, let $V$ be the span of the last-group factors of the $r_d$ terms whose bipartition has the singleton block $\{d\}$, $P=\mathrm{Lead}(V)$. For $c\notin P$ pick $\psi^{(c)}\perp V$ with $\psi^{(c)}(c)=1$ supported on $\{c'\ge c\}$, and set $\psi=\sum\lambda_c\psi^{(c)}$ with $\lambda_c\in\{0,1\}$ chosen in increasing order of $c$ so that $\psi(c)\ne0$ for all $c\notin P$. Contracting the last group with $\psi$ kills the $r_d$ singleton terms and maps the others to partition-rank-$\le1$ terms; by injectivity of $\pi$ there is no cancellation, so the contraction $T'$ has support the projection of $\{t\in Z:\psi(t_d)\ne0\}$, which again satisfies the hypothesis. By induction $\mathrm{sc}(\operatorname{supp}T')\le r-r_d$; lifting these slices and adding $\{x_d=a\}$, $a\in P$, covers $Z$ with at most $r$ slices.
 \end{proof}
-Both hypotheses are needed: repeating triples ($T=R(x_1,x_2,x_3)\otimes(w_0+w_2)$) breaks it, and for $d=5$ a 4-coordinate injective antichain projection does not suffice. For an antichain-supported $T_3$ the copy $C_k(T_3)$ satisfies the hypothesis, so R097 alone already yields the hardness and inapproximability of partition rank for $\{0,1\}$ tensors. This covers all splits at once on its class of supports; the tensor $\sum x_ay_bz_{n-1-a}w_{n-1-b}$ is excluded because its 3-projections are not antichains.
-For R096, the tensor above satisfies the hypothesis, so allowing a second split ($\{1,3\}|\{2,4\}$) can drop the rank from $n$ to $1$; exact computations over $\mathbb F_2$ suggest the two-split analogue holds under a double lexicographic antichain hypothesis (open).
+Both hypotheses are needed: repeating triples ($T=R(x_1,x_2,x_3)\otimes(w_0+w_2)$) breaks it, and for $d=5$ a 4-coordinate injective antichain projection does not suffice. For an antichain-supported $T_3$ the copy $C_k(T_3)$ satisfies the hypothesis, so Theorem~\ref{R097} alone already yields the hardness and inapproximability of partition rank for $\{0,1\}$ tensors. This covers all splits at once on its class of supports; the tensor $\sum x_ay_bz_{n-1-a}w_{n-1-b}$ is excluded because its 3-projections are not antichains.
+For Theorem~\ref{R096}, the tensor above satisfies the hypothesis, so allowing a second split ($\{1,3\}|\{2,4\}$) can drop the rank from $n$ to $1$; exact computations over $\mathbb F_2$ suggest the two-split analogue holds under a double lexicographic antichain hypothesis (open).
 
 
 
 \section{Inapproximability via graph and hypergraph vertex cover}
-\begin{theorem}[R100]\label{R100}
+\begin{theorem}\label{R100}
 Over every field, for every $\varepsilon>0$: approximating the slice rank of $\{0,1\}$ 3-tensors within $100/99-\varepsilon$ is NP-hard, and within $4/3-\varepsilon$ is Unique-Games-hard. The same holds for the partition rank of $d$-tensors ($d\ge4$), the strength of cubic forms and the slice strength $S_{d-1,1}$ of $d$-forms.
 \end{theorem}
 \begin{proof}
-Given a graph $G$ with a proper 3-colouring, replace each edge $uv$ by the hyperedge $\{u,v,p_{uv}\}$ with a fresh vertex $p_{uv}$ in the third colour class. Lemma~\ref{lab} applies (every edge has a private vertex), so the edge set is an antichain and Tao--Sawin gives $\sr(T_H)=\mathrm{VC}(H)=\mathrm{VC}(G)$ (a private vertex in a cover can be swapped for an endpoint). Vertex cover is NP-hard to approximate within $100/99-\varepsilon$ on 3-regular graphs (Chlebík--Chlebíková), which are 3-colourable in polynomial time except for $K_4$ components (Brooks), and UG-hard within $4/3-\varepsilon$ on 3-partite graphs with the partition given (\cite{Berczi}, Section 3.5). The transfers R094/R097, R098 and R099 preserve values exactly.
+Given a graph $G$ with a proper 3-colouring, replace each edge $uv$ by the hyperedge $\{u,v,p_{uv}\}$ with a fresh vertex $p_{uv}$ in the third colour class. Lemma~\ref{lab} applies (every edge has a private vertex), so the edge set is an antichain and Tao--Sawin gives $\sr(T_H)=\mathrm{VC}(H)=\mathrm{VC}(G)$ (a private vertex in a cover can be swapped for an endpoint). Vertex cover is NP-hard to approximate within $100/99-\varepsilon$ on 3-regular graphs (Chlebík--Chlebíková), which are 3-colourable in polynomial time except for $K_4$ components (Brooks), and UG-hard within $4/3-\varepsilon$ on 3-partite graphs with the partition given (\cite{Berczi}, Section 3.5). The transfers in Theorems~\ref{R094} and~\ref{R097}, Theorem~\ref{R098} and Theorem~\ref{R099} preserve values exactly.
 \end{proof}
 
-\begin{theorem}[R101]
+\begin{theorem}\label{R101}
 Over every field and for every $d\ge3$ and $\varepsilon>0$, the slice rank of $\{0,1\}$ $d$-tensors, the partition rank of $d$-tensors ($d\ge4$) and the slice strength $S_{d-1,1}$ of $d$-forms are UG-hard to approximate within $2(d-1)/d-\varepsilon$.
 \end{theorem}
 \begin{proof}
-Given a graph with a proper $d$-colouring (given as input), use one hyperedge per edge, with the endpoints in their colour classes and fresh private vertices in the other $d-2$ parts. All edges have private vertices, so Lemma~\ref{lab} (on all $d$ coordinates) gives an antichain and Tao--Sawin gives $\sr=\mathrm{VC}(G)$; R099 gives the same for $S_{d-1,1}$. For $d\ge4$ each edge has a private vertex among the first three parts, so the projection to those coordinates is injective and Lemma~\ref{lab} applied to them makes it an antichain; R097 gives $\prk=\mathrm{VC}(G)$. Vertex cover on $d$-partite graphs with the partition given is UG-hard within $2(d-1)/d-\varepsilon$ (\cite{Berczi}).
+Given a graph with a proper $d$-colouring (given as input), use one hyperedge per edge, with the endpoints in their colour classes and fresh private vertices in the other $d-2$ parts. All edges have private vertices, so Lemma~\ref{lab} (on all $d$ coordinates) gives an antichain and Tao--Sawin gives $\sr=\mathrm{VC}(G)$; Theorem~\ref{R099} gives the same for $S_{d-1,1}$. For $d\ge4$ each edge has a private vertex among the first three parts, so the projection to those coordinates is injective and Lemma~\ref{lab} applied to them makes it an antichain; Theorem~\ref{R097} gives $\prk=\mathrm{VC}(G)$. Vertex cover on $d$-partite graphs with the partition given is UG-hard within $2(d-1)/d-\varepsilon$ (\cite{Berczi}).
 \end{proof}
 
-\begin{theorem}[R102]
+\begin{theorem}\label{R102}
 Over every field, for every $\varepsilon>0$ there is $d_0(\varepsilon)$ such that for all $d\ge d_0$ the slice rank and partition rank of $\{0,1\}$ $d$-tensors and the slice strength $S_{d-1,1}$ of $d$-forms are NP-hard to approximate within $1.36-\varepsilon$.
 \end{theorem}
 \begin{proof}
-Vertex cover is NP-hard to approximate within $1.36-\varepsilon$ on graphs of maximum degree $D(\varepsilon)$ (Dinur--Safra~\cite{DS}; see~\cite[Corollary~15]{AS1502}). Colour greedily with $D+1$ colours and apply the construction of R101; parts beyond the colours used receive private vertices.
+Vertex cover is NP-hard to approximate within $1.36-\varepsilon$ on graphs of maximum degree $D(\varepsilon)$ (Dinur--Safra~\cite{DS}). Colour greedily with $D+1$ colours and apply the construction of Theorem~\ref{R101}; parts beyond the colours used receive private vertices.
 \end{proof}
+For slice rank, partition rank and slice strength Theorem~\ref{R114} below gives larger factors as soon as $d\ge6$ ($k/2-1+1/(2k)\ge1.6$ for $k\ge5$), so Theorem~\ref{R102} is superseded for $d\ge\max(d_0(\varepsilon),6)$; we keep it for its short proof.
 
 
-\begin{theorem}[R114: factors growing with the order]
+\begin{theorem}[factors growing with the order]\label{R114}
 Let $k\ge3$ and $D=k+1$. Over every field, the slice rank of $\{0,1\}$ $D$-tensors, the slice strength $S_{D-1,1}$, the order-$D$ geometric rank and (for $D\ge4$) the partition rank are NP-hard to approximate within $k/2-1+1/(2k)-\varepsilon$ for $k\ge4$ and UG-hard within $k/2-\varepsilon$ for $k\ge3$.
 \end{theorem}
 \begin{proof}
-Vertex cover on $k$-uniform $k$-partite hypergraphs with the partition given has these hardness factors (Sachdeva--Saket~\cite{SS}; Guruswami--Sachdeva--Saket; Guruswami--Saket~\cite{GS}). Give each hyperedge a fresh private index in part $D$. Private indices can be replaced by vertices in any cover, so the slice covering number equals $\mathrm{VC}(H)$; Lemma~\ref{lab} makes the support an antichain, so $\sr=\mathrm{VC}(H)$ (Sawin--Tao), $S_{D-1,1}=\sr$ (R099), and $\prk=\mathrm{VC}(H)$ because $\mathrm{GR}_D\le\prk\le\sr$ (proof of R117) and $\mathrm{GR}_D=\mathrm{VC}(H)$ (below). (The projection to parts $\{1,2,D\}$ need not be an antichain when two hyperedges share their vertices in parts $1$ and $2$, so R097 is not used here.) For geometric rank, the coefficient of the private variable of $e$ is $\prod_{v\in e}x_v$, so the zero set is the union of the coordinate subspaces given by vertex covers, of codimension $\mathrm{VC}(H)$.
+Vertex cover on $k$-uniform $k$-partite hypergraphs with the partition given has these hardness factors (Sachdeva--Saket~\cite{SS}; Guruswami--Sachdeva--Saket~\cite{GSS}; Guruswami--Saket~\cite{GS}). Give each hyperedge a fresh private index in part $D$. Private indices can be replaced by vertices in any cover, so the slice covering number equals $\mathrm{VC}(H)$; Lemma~\ref{lab} makes the support an antichain, so $\sr=\mathrm{VC}(H)$ (Sawin--Tao), $S_{D-1,1}=\sr$ (Theorem~\ref{R099}), and $\prk=\mathrm{VC}(H)$ because $\mathrm{GR}_D\le\prk\le\sr$ (proof of Theorem~\ref{R117}) and $\mathrm{GR}_D=\mathrm{VC}(H)$ (below). (The projection to parts $\{1,2,D\}$ need not be an antichain when two hyperedges share their vertices in parts $1$ and $2$, so Theorem~\ref{R097} is not used here.) For geometric rank, the coefficient of the private variable of $e$ is $\prod_{v\in e}x_v$, so the zero set is the union of the coordinate subspaces given by vertex covers, of codimension $\mathrm{VC}(H)$.
 \end{proof}
 
 
@@ -145,7 +146,7 @@ Vertex cover on $k$-uniform $k$-partite hypergraphs with the partition given has
 
 
 
-\subsection{A direct reduction from 3-SAT (R095, superseded constants)}
+\subsection{A direct reduction from 3-SAT}\label{sec:direct}
 \paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge. Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
 
 \begin{lemma}[gap]\label{gap}
@@ -155,13 +156,13 @@ $9n+\tfrac13\,\mathrm{minUnsat}(\varphi)\le \mathrm{VC}(G_\varphi)\le 9n+\mathrm
 Upper bound: the $9n$ true-literal nodes of an optimal assignment plus one node per unsatisfied clause. Lower bound: in a minimum cover replace each private vertex by another vertex of its edge. On each gadget the local edges form an $18$-cycle on the literal nodes, so the cover uses $9+\mathrm{ex}_k$ of them with $\mathrm{ex}_k\ge0$, and $\mathrm{ex}_k=0$ only for the two alternating sets. Read the assignment from gadgets containing an alternating set (arbitrary otherwise, where $\mathrm{ex}_k\ge1$). A clause edge left unsatisfied is covered by a false literal node; a consistent gadget has at most $\mathrm{ex}_k$ such nodes in the cover and an inconsistent one at most $3\le3\,\mathrm{ex}_k$ used literal nodes, each in at most one clause edge. So $\mathrm{minUnsat}\le3\sum_k\mathrm{ex}_k=3(\mathrm{VC}-9n)$.
 
 
-\noindent\textbf{R095.}
+\noindent\textbf{Direct reduction.}
 Let $(\varepsilon,B)$ be such that, for 3-CNF with every variable occurring at most $B$ times, distinguishing satisfiable formulas from formulas with $\mathrm{minUnsat}\ge\varepsilon m$ is NP-hard (e.g.\ $B=5$, Feige 1998). Then over every field it is NP-hard to approximate $\sr$ of 3-tensors, and $\prk$ of $d$-tensors for every $d\ge4$, within factor $1+\varepsilon/(81B)$.
 
 \emph{Proof.}
 Copy cycles map $\psi$ ($m$ clauses) to $\varphi$ with $n=3m$ variables, preserving satisfiability, and $\mathrm{minUnsat}(\varphi)\ge\mathrm{minUnsat}(\psi)/B$: from an assignment of $\varphi$ set each original variable to its first copy; each newly falsified 3-clause uses a disagreeing copy, at most $B$ per variable whose copies disagree, and each such variable violates a cycle 2-clause. By Lemma~\ref{gap}, YES instances have $\sr=9n$ and NO instances $\sr\ge 9n+\varepsilon m/(3B)=9n(1+\varepsilon/(81B))$. Theorem~\ref{thm} transfers the gap to $\prk(C_{d-3}(T))$.
 
-Checks (\texttt{experiments/s22/r541\_gap.py}, \texttt{r542\_label.py}, \texttt{r542\_two.py}): for 9 formulas (up to $n=48$, $\mathrm{minUnsat}\in\{0,1,2\}$) the labelled gadget is 3-partite with constant edge sums, injective labels and an antichain edge set; on these and on 36 further unlabelled instances the bounds of Lemma~\ref{gap} hold, in fact with $\mathrm{VC}=9n+\mathrm{minUnsat}$ in every case.
+Checks (Appendix~\ref{app:comp}): for 9 formulas (up to $n=48$, $\mathrm{minUnsat}\in\{0,1,2\}$) the labelled gadget is 3-partite with constant edge sums, injective labels and an antichain edge set; on these and on 36 further unlabelled instances the bounds of Lemma~\ref{gap} hold, in fact with $\mathrm{VC}=9n+\mathrm{minUnsat}$ in every case.
 
 
 
@@ -169,26 +170,26 @@ Checks (\texttt{experiments/s22/r541\_gap.py}, \texttt{r542\_label.py}, \texttt{
 
 
 \section{Strength}
-\begin{theorem}[R098]
+\begin{theorem}\label{R098}
 Let $f$ be a trilinear form in variable groups $X,Y,Z$, viewed as a cubic polynomial, over a field $F$ with algebraic closure $K$. Then $\sr_K(f)\le \mathrm{str}_F(f)\le\sr_F(f)$, where $\mathrm{str}$ is the strength (Schmidt rank). If the support of $f$ is an antichain, all three equal the slice covering number.
 \end{theorem}
 \begin{proof}
 If $f=\sum_{i\le r}L_iQ_i$ then $f$ vanishes on $W=\{L_i=0\}$, of codimension $\le r$, and on all its translates under the torus acting by scalars on $X,Y,Z$ (as $f$ is multihomogeneous). The subspaces on which $f$ vanishes form a closed subset of the Grassmannian, so it contains the limit $W_0=\lim_{t\to0}(t^a,t^b,t^c)W$ (distinct weights), which is graded: $W_0=A\oplus B\oplus C$ with the same codimension. As $f(a+b+c)=f(a,b,c)$, the trilinear form vanishes on $A\times B\times C$, giving a slice decomposition with $\operatorname{codim}A+\operatorname{codim}B+\operatorname{codim}C\le r$ terms over $K$. The upper bound is trivial, and Sawin--Tao gives the antichain statement. (Equality of Schmidt rank and slice rank for trilinear forms is stated in Adiprasito--Kazhdan--Ziegler, arXiv:2102.03659, Remark 1.2; we include the short degeneration proof of the inequality we need.)
 \end{proof}
 
-\begin{theorem}[R099]
-For every $d\ge3$ and every set-multilinear $d$-form $f$ over $F$, the slice strength satisfies $S_{d-1,1}(f)\ge\sr_{\bar F}(f)$. For antichain support, $S_{d-1,1}(f)=\sr(f)=\mathrm{sc}$; with the copy construction (an antichain $T_3$ gives an antichain copy support with the same covering number) and the gadget of R095, approximating $S_{d-1,1}$ of $\{0,1\}$ $d$-forms within $1+\varepsilon/(81B)$ is NP-hard over every field.
+\begin{theorem}\label{R099}
+For every $d\ge3$ and every set-multilinear $d$-form $f$ over $F$, the slice strength satisfies $S_{d-1,1}(f)\ge\sr_{\bar F}(f)$. For antichain support, $S_{d-1,1}(f)=\sr(f)=\mathrm{sc}$; with the copy construction (an antichain $T_3$ gives an antichain copy support with the same covering number) and the gadget of Section~\ref{sec:direct}, approximating $S_{d-1,1}$ of $\{0,1\}$ $d$-forms within $1+\varepsilon/(81B)$ is NP-hard over every field.
 \end{theorem}
 \begin{proof}
-As for R098 with the $d$-group torus: $f$ vanishes on the graded limit $A_1\oplus\cdots\oplus A_d$ of $\{L_i=0\}$, whose total codimension is at most the number of products.
+As for Theorem~\ref{R098} with the $d$-group torus: $f$ vanishes on the graded limit $A_1\oplus\cdots\oplus A_d$ of $\{L_i=0\}$, whose total codimension is at most the number of products.
 \end{proof}
 \begin{corollary}
-Over every field, approximating the strength of cubic forms within $1+\varepsilon/(81B)$ is NP-hard (apply R098 to the antichain gadget of R095).
+Over every field, approximating the strength of cubic forms within $1+\varepsilon/(81B)$ is NP-hard (apply Theorem~\ref{R098} to the antichain gadget of Section~\ref{sec:direct}).
 \end{corollary}
 
 
-\begin{theorem}[R116: strength in higher degree]
-For $f_H=\sum_{e\in H}\big(\prod_{v\in e}x_v\big)z_e$ (the form of the tensor in R114, degree $D=k+1$) and every field, $\tfrac12\mathrm{VC}(H)\le\tfrac12\psi(H)\le\mathrm{str}(f_H)\le\mathrm{VC}(H)$, where $\psi(H)=\min_S\big(|S|+\#\{v\in S:\exists e,\ e\cap S=\{v\}\}\big)$ over vertex covers $S$. Hence the strength of degree-$D$ forms is NP-hard to approximate within $\tfrac12(k/2-1+1/(2k))-\varepsilon$ and UG-hard within $k/4-\varepsilon$.
+\begin{theorem}[strength in higher degree]\label{R116}
+For $f_H=\sum_{e\in H}\big(\prod_{v\in e}x_v\big)z_e$ (the form of the tensor in Theorem~\ref{R114}, degree $D=k+1$) and every field, $\tfrac12\mathrm{VC}(H)\le\tfrac12\psi(H)\le\mathrm{str}(f_H)\le\mathrm{VC}(H)$, where $\psi(H)=\min_S\big(|S|+\#\{v\in S:\exists e,\ e\cap S=\{v\}\}\big)$ over vertex covers $S$. Hence the strength of degree-$D$ forms is NP-hard to approximate within $\tfrac12(k/2-1+1/(2k))-\varepsilon$ and UG-hard within $k/4-\varepsilon$.
 \end{theorem}
 \begin{proof}
 If $f=\sum_{i\le r}g_ih_i$ then $f$ and $\nabla f$ lie in $(g_1,\dots,h_r)$, so $\mathrm{str}(f)\ge\frac12\operatorname{codim}V(\nabla f)$. Stratify $V(\nabla f_H)$ by the zero set $S$ of $x$: $S$ is a cover, the equations $\partial f/\partial x_v$ are trivial for $v\notin S$, and for $v\in S$ give one linear equation in the variables $z_e$ with $e\cap S=\{v\}$ (disjoint sets for different $v$). So $\operatorname{codim}V(\nabla f_H)=\psi(H)\ge\mathrm{VC}(H)$. The upper bound is $\mathrm{str}\le\prk\le\mathrm{VC}$.
@@ -196,8 +197,8 @@ If $f=\sum_{i\le r}g_ih_i$ then $f$ and $\nabla f$ lie in $(g_1,\dots,h_r)$, so 
 
 \section{Geometric and analytic rank}
 The geometric rank $\mathrm{GR}(T)$ of a 3-tensor (Kopparty--Moshkovitz--Zuiddam) is the codimension of $\{(x,y):T(x,y,\cdot)=0\}$ over an algebraically closed field; $Q(T)\le\mathrm{GR}(T)\le\sr(T)$.
-\begin{theorem}[R103]\label{R103}
-For the tensors $T_G$ of R100 (a 3-coloured graph $G$, one cell per edge with a private index in the third colour class), $\mathrm{GR}(T_G)=\mathrm{VC}(G)$. Consequently computing geometric rank is NP-hard, NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$.
+\begin{theorem}\label{R103}
+For the tensors $T_G$ of Theorem~\ref{R100} (a 3-coloured graph $G$, one cell per edge with a private index in the third colour class), $\mathrm{GR}(T_G)=\mathrm{VC}(G)$. Consequently computing geometric rank is NP-hard, NP-hard to approximate within $100/99-\varepsilon$ and UG-hard within $4/3-\varepsilon$.
 \end{theorem}
 \begin{proof}
 The variety is cut out by $x_uy_v=0$ for edges $uv$ between $V_1,V_2$ and, for $w\in V_3$, by $f_w=\sum_{u\in V_1,\,uw\in E}x_u\,y_{p_{uw}}+\sum_{v\in V_2,\,vw\in E}x_{p_{vw}}\,y_v$. Stratify by $A=\{u\in V_1:x_u=0\}$ and $B=\{v\in V_2:y_v=0\}$, which must cover the edges between $V_1$ and $V_2$. On a stratum each $f_w$ is linear in private variables occurring in no other equation, with coefficients the nonzero $x_u$, $y_v$; it imposes one condition iff $w$ has a neighbour outside $A\cup B$. So the stratum has codimension $|A|+|B|+|\{w:N(w)\not\subseteq A\cup B\}|$, whose minimum over $(A,B)$ is $\mathrm{VC}(G)$.
@@ -206,7 +207,7 @@ The variety is cut out by $x_uy_v=0$ for edges $uv$ between $V_1,V_2$ and, for $
 
 
 
-\begin{theorem}[R107]
+\begin{theorem}\label{R107}
 Let $H$ be a 3-partite 3-uniform hypergraph in which every edge has a private vertex or belongs to a matching $M$, and let $T_H$ have nonzero coefficients on the edges. Then $\mathrm{GR}(T_H)=\mathrm{VC}(H)$; in particular $\mathrm{GR}=\sr=\mathrm{sc}$ on this class.
 \end{theorem}
 \begin{proof}
@@ -214,31 +215,31 @@ The equations are $f_c=\sum_{e_3=c}c_e\,x_{e_1}y_{e_2}$. A private $c$ gives a m
 \end{proof}
 
 
-\begin{theorem}[R109, extending R107]
+\begin{theorem}[extending Theorem~\ref{R107}]\label{R109}
 The conclusion $\mathrm{GR}(T_Z)=\mathrm{VC}(Z)$ (all nonzero coefficients) holds whenever some part $g$ has the property that every $g$-vertex is private or carries at most one edge without a private coordinate in the other two parts.
 \end{theorem}
-The proof of R107 uses only this property (and geometric rank is symmetric in the three factors).
+The proof of Theorem~\ref{R107} uses only this property (and geometric rank is symmetric in the three factors).
 
-\begin{remark}[coefficients matter; F038]
+\begin{remark}[coefficients matter]\label{F038}
 The Levi-Civita tensor $\varepsilon=\sum_{\sigma\in S_3}\mathrm{sgn}(\sigma)\,x_{\sigma1}y_{\sigma2}z_{\sigma3}$ has antichain support and $\sr=\mathrm{sc}=3$, but $\varepsilon(x,y,\cdot)=x\times y$ vanishes exactly on parallel pairs, so $\mathrm{GR}(\varepsilon)=2$. Thus geometric rank is not determined by an antichain support.
 \end{remark}
 
-\begin{theorem}[R108]
-For a support $Z$ and generic coefficients, $\mathrm{GR}\ge\max\{\mathrm{VC}(Z'):Z'\subseteq Z\text{ of the type in R109}\}$.
+\begin{theorem}\label{R108}
+For a support $Z$ and generic coefficients, $\mathrm{GR}\ge\max\{\mathrm{VC}(Z'):Z'\subseteq Z\text{ of the type in Theorem~\ref{R109}}\}$.
 \end{theorem}
 \begin{proof}
-$\{c:\mathrm{GR}(T_c)\le r\}$ is closed in the coefficient space (monotonicity of GR under degeneration, KMZ), so generic GR is the maximum over coefficient vectors; setting the coefficients outside $Z'$ to zero is a specialization.
+$\{c:\mathrm{GR}(T_c)\le r\}$ is closed in the coefficient space (monotonicity of GR under degeneration~\cite{KMZ}), so generic GR is the maximum over coefficient vectors; setting the coefficients outside $Z'$ to zero is a specialization.
 \end{proof}
 For example the Levi-Civita support contains the matching $\{012,120,201\}$, so its generic geometric rank is $3$.
 
-\begin{theorem}[R106]
-For the order-$d$ graph tensors of R101 the geometric rank $\mathrm{GR}_d$ (codimension of $\{T(x_1,\dots,x_{d-1},\cdot)=0\}$) equals $\mathrm{VC}(G)$. Hence $\mathrm{GR}_d$ is UG-hard to approximate within $2(d-1)/d-\varepsilon$ and NP-hard within $100/99-\varepsilon$.
+\begin{theorem}\label{R106}
+For the order-$d$ graph tensors of Theorem~\ref{R101} the geometric rank $\mathrm{GR}_d$ (codimension of $\{T(x_1,\dots,x_{d-1},\cdot)=0\}$) equals $\mathrm{VC}(G)$. Hence $\mathrm{GR}_d$ is UG-hard to approximate within $2(d-1)/d-\varepsilon$ and NP-hard within $100/99-\varepsilon$.
 \end{theorem}
 \begin{proof}
 Equations: $m_e=0$ for edges avoiding $V_d$ ($m_e$ the product of the $d-1$ coordinates of $e$ outside group $d$) and $f_w=\sum_{e\ni w}m_e$ for $w\in V_d$; every private coordinate occurs in one $m_e$. Stratify by the exact zero set $S$ of coordinates. On a stratum, $f_w$ restricted to the surviving edges $L(w)$ is a nonvanishing monomial if $|L(w)|=1$ (so the piece is empty) and otherwise cuts out codimension one by solving for a private coordinate; different $w$ use disjoint coordinates. Charging each surviving $w$ and each zero coordinate (an endpoint, or a private coordinate standing for one endpoint of its edge) yields a vertex cover of size at most the codimension; conversely a minimum cover gives a nonempty piece of codimension $\mathrm{VC}(G)$.
 \end{proof}
 
-\begin{theorem}[R104]
+\begin{theorem}\label{R104}
 Over $\mathbb F_q$ the same stratification gives $|Z(\mathbb F_q)|=\sum_{(A,B)}(q-1)^{|V_1\setminus A|+|V_2\setminus B|}q^{F-|W(A,B)|}$, hence for the analytic rank $\mathrm{AR}_q(T_G)=N-\log_q|Z(\mathbb F_q)|$:
 \[\mathrm{VC}(G)-n_{12}\log_q2\ \le\ \mathrm{AR}_q(T_G)\ \le\ \mathrm{VC}(G)+n_{12}\log_q\tfrac{q}{q-1},\qquad n_{12}=|V_1|+|V_2|.\]
 For bounded-degree graphs $n_{12}=O(\mathrm{VC}(G))$, so for every $c<100/99$ ($c<4/3$ under UGC) there is $q_0(c)$ such that approximating the analytic rank of $\{0,1\}$ 3-tensors over $\mathbb F_q$, $q\ge q_0$, within $c$ is NP-hard (UG-hard).
@@ -247,11 +248,11 @@ For bounded-degree graphs $n_{12}=O(\mathrm{VC}(G))$, so for every $c<100/99$ ($
 On each stratum $(A,B)$ every $f_w$ that is not identically zero is a nonzero linear form in private variables occurring in no other equation, so it has exactly a $1/q$ fraction of zeros; this gives the formula. Each term is at most $q^{N-(|A|+|B|+|W(A,B)|)}\le q^{N-\mathrm{VC}(G)}$ and there are at most $2^{n_{12}}$ strata; the optimal stratum alone contributes at least $(1-1/q)^{n_{12}}q^{N-\mathrm{VC}(G)}$. Isolated vertices contribute a factor $q$ to every term and can be ignored, so for graphs of maximum degree $D$ without isolated vertices $n_{12}\le 2D\,\mathrm{VC}(G)$.
 \end{proof}
 
-\begin{theorem}[R105]
+\begin{theorem}\label{R105}
 For every fixed finite field $\mathbb F_q$ and $c<100/99$ ($c<4/3$ under UGC), approximating the analytic rank of 3-tensors over $\mathbb F_q$ within $c$ is NP-hard (UG-hard).
 \end{theorem}
 \begin{proof}
-For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb F_q$-trilinear form on $\mathbb F_q^{mn}$. Nondegeneracy of the trace form gives $T'(x,y,\cdot)=0\iff T(x,y,\cdot)=0$, so $\mathrm{AR}_q(T')=m\,\mathrm{AR}_{q^m}(T)$. By R104 applied over $\mathbb F_{q^m}$ to bounded-degree instances, $\mathrm{AR}_q(T'_G)=m\,\mathrm{VC}(G)(1\pm O(D/m))$; take $m$ a large constant.
+For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb F_q$-trilinear form on $\mathbb F_q^{mn}$. Nondegeneracy of the trace form gives $T'(x,y,\cdot)=0\iff T(x,y,\cdot)=0$, so $\mathrm{AR}_q(T')=m\,\mathrm{AR}_{q^m}(T)$. By Theorem~\ref{R104} applied over $\mathbb F_{q^m}$ to bounded-degree instances, $\mathrm{AR}_q(T'_G)=m\,\mathrm{VC}(G)(1\pm O(D/m))$; take $m$ a large constant.
 \end{proof}
 
 
@@ -261,49 +262,49 @@ For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb 
 From the companion paper~\cite{Sub}: for every order-$(k+1)$ tensor $T$ over every field, $Q(T)\le m(T)$, the largest number of support elements pairwise distinct in each of the first $k$ coordinates (via Cayley's first hyperdeterminant; the bound also holds for border subrank over algebraically closed fields); for the hypergraph tensor $T_H=\sum_{e\in E}u_{e_1}\otimes\cdots\otimes u_{e_k}\otimes w_e$ with a private index per edge this gives $Q(T_H)=\underline{Q}(T_H)=\nu(H)$, so subrank and border subrank of order-$4$ tensors are NP-hard and APX-hard, with the factors $95/94$ and $48/47$ (Chleb\'ik--Chleb\'ikov\'a), $30/29$ and $23/22$ (Hazan--Safra--Schwartz~\cite{HSS}) and $\Omega(k/\ln k)$ at order $k+1$.
 
 
-\begin{remark}[R120, R121]
+\begin{remark}\label{R120}\label{R121}
 On the hypergraph tensors $Q=\nu(H)$ while $\sr=\prk=\mathrm{GR}=\tau(H)$, so the worst ratio $\sr/Q$ on this family is the Ryser constant ($\sr\le2Q$ at order $4$ by Aharoni's theorem~\cite{Aharoni}). Since $\mathrm{Det}$ vanishes on the closure of the restrictions of $T$ when $m(T)<q$, the bound $Q\le m(T)$ also holds for border subrank, which is therefore NP-hard as well. Finally $T_H^{\otimes n}=T_{H^{\otimes n}}$, so $Q(T_H^{\otimes n})=\nu(H^{\otimes n})$: each fixed power is NP-hard (padding with disjoint edges and digit extraction). We do not claim a formula for $\lim_n Q(T_H^{\otimes n})^{1/n}$ at order $\ge4$ (Strassen's support-functional formula~\cite{Strassen91} for tight tensors is a statement about $3$-tensors).
 \end{remark}
 
 
-\begin{remark}[R126: tightness of the sandwich $Q\le\mathrm{GR}\le\sr$]
-For a 3-partite 3-uniform hypergraph $H$ in which every vertex lies in exactly three edges (3-dimensional matching remains NP-complete on these: Garey and Johnson~\cite{GJ} prove it for at most three occurrences, and Proposition D.2 of~\cite{Scoring} reduces to exactly three), the weights $1/3$ give a fractional perfect matching, so $\tau(H)=n$. Hence $Q(T_H)=\mathrm{GR}(T_H)$ iff $H$ has a perfect matching: deciding whether subrank equals geometric rank (or slice rank, partition rank, border slice rank) is NP-hard for $\{0,1\}$ order-4 tensors. Also $\tilde Q(T_H)=n$: $H^{\otimes n}$ is again regular with $n^n$ vertices per part, so its fractional perfect matching gives $\tau(H^{\otimes n})=n^n$, and Aharoni's theorem ($\tau\le2\nu$ for $3$-partite $3$-uniform hypergraphs) gives $Q(T_H^{\otimes n})=\nu(H^{\otimes n})\ge n^n/2$, while $Q(T_H^{\otimes n})\le n^n$; hence deciding whether the subrank equals the asymptotic subrank is NP-hard as well (R127).
+\begin{remark}[tightness of the sandwich $Q\le\mathrm{GR}\le\sr$]\label{R126}
+For a 3-partite 3-uniform hypergraph $H$ in which every vertex lies in exactly three edges (3-dimensional matching remains NP-complete on these: Garey and Johnson~\cite{GJ} prove it for at most three occurrences, and Proposition D.2 of~\cite{Scoring} reduces to exactly three), the weights $1/3$ give a fractional perfect matching, so $\tau(H)=n$. Hence $Q(T_H)=\mathrm{GR}(T_H)$ iff $H$ has a perfect matching: deciding whether subrank equals geometric rank (or slice rank, partition rank, border slice rank) is NP-hard for $\{0,1\}$ order-4 tensors. Also $\tilde Q(T_H)=n$: $H^{\otimes n}$ is again regular with $n^n$ vertices per part, so its fractional perfect matching gives $\tau(H^{\otimes n})=n^n$, and Aharoni's theorem ($\tau\le2\nu$ for $3$-partite $3$-uniform hypergraphs) gives $Q(T_H^{\otimes n})=\nu(H^{\otimes n})\ge n^n/2$, while $Q(T_H^{\otimes n})\le n^n$; hence deciding whether the subrank equals the asymptotic subrank is NP-hard as well.
 \end{remark}
 
 
 
-\paragraph{Restrictions that meet the slice cover bound (R198--R200, pending audit).} If $\langle q\rangle$ is written as a sum of $q$ slice-rank-one terms, $|I_\ell|$ of them in leg $\ell$, then $[q]=J_1\sqcup J_2\sqcup J_3$ with $|J_\ell|=|I_\ell|$ and the leg-$\ell$ vectors form a basis of the coordinate subspace $F^{J_\ell}$ (R198; pass to the algebraic closure, where the annihilator of the leg-1 vectors is a subspace all of whose vectors have support at most its dimension, hence a coordinate subspace). Consequently, if $T=\sum_{s=1}^qT_s$ with each $T_s$ inside one slice and $Q(T)=q$, the sum of the parts of each leg is full in that leg (R199). Applied to the one-clause gadget of R136 (three $4$-cycles and a clause cell, slice cover number $7$, $\nu_{\mathrm{ind}}=6$), with the clause cell alone in a leg-$1$ slice and one cycle covered by its two leg-$1$ edges, fullness of the leg-$1$ part and heredity under slice deletion would give a $5$-cell tensor $X$ with $Q(X)=3$, while a rank-one analysis of its slice space shows $Q(X)\le2$ over every field. Hence $Q=\nu_{\mathrm{ind}}=6$ for this gadget over every field (R200). Extending this to instances with many clauses needs a deficiency version of R199. More generally we conjecture a three-leg version of Lemma~F: for a tight support $Z$ with every value in at most two cells, $Q_F(T_Z)=s(Z)$ (the slice cover number) implies $\nu_{\mathrm{ind}}(Z)=s(Z)$. Towards it, the images of the parts of each leg vanish on the cross blocks (R202), and each leg has carrier cells at distinct indices of its block (R203); the remaining gluing step contains Lemma~F. The statement holds in all $226$ tight cases with $Q=s$ that we tested over $\mathbb F_2$.
+\paragraph{Restrictions that meet the slice cover bound.} If $\langle q\rangle$ is written as a sum of $q$ slice-rank-one terms, $|I_\ell|$ of them in leg $\ell$, then $[q]=J_1\sqcup J_2\sqcup J_3$ with $|J_\ell|=|I_\ell|$ and the leg-$\ell$ vectors form a basis of the coordinate subspace $F^{J_\ell}$ (pass to the algebraic closure, where the annihilator of the leg-1 vectors is a subspace all of whose vectors have support at most its dimension, hence a coordinate subspace). Consequently, if $T=\sum_{s=1}^qT_s$ with each $T_s$ inside one slice and $Q(T)=q$, the sum of the parts of each leg is full in that leg. Applied to the one-clause gadget of Theorem~\ref{R136} (three $4$-cycles and a clause cell, slice cover number $7$, $\nu_{\mathrm{ind}}=6$), with the clause cell alone in a leg-$1$ slice and one cycle covered by its two leg-$1$ edges, fullness of the leg-$1$ part and heredity under slice deletion would give a $5$-cell tensor $X$ with $Q(X)=3$, while a rank-one analysis of its slice space shows $Q(X)\le2$ over every field. Hence $Q=\nu_{\mathrm{ind}}=6$ for this gadget over every field. Extending this to instances with many clauses needs a deficiency version of this fullness statement. More generally we conjecture a three-leg version of Lemma~F: for a tight support $Z$ with every value in at most two cells, $Q_F(T_Z)=s(Z)$ (the slice cover number) implies $\nu_{\mathrm{ind}}(Z)=s(Z)$. Towards it, the images of the parts of each leg vanish on the cross blocks, and each leg has carrier cells at distinct indices of its block; the remaining gluing step contains Lemma~F. The statement holds in all $226$ tight cases with $Q=s$ that we tested over $\mathbb F_2$.
 
-\paragraph{Order three: the exact missing inequality (R201, pending audit).} For a 3-CNF formula $\varphi$ with three distinct variables per clause let $T_\varphi$ be the tensor of R136 and $t(\varphi)=\sum_x2k_x$. R136 gives $\nu_{\mathrm{ind}}(T_\varphi)=t(\varphi)$ if $\varphi$ is satisfiable and $\nu_{\mathrm{ind}}(T_\varphi)<t(\varphi)$ otherwise; an induced matching gives a restriction to the unit tensor over every field. Hence, for any field $F$ satisfying
+\paragraph{Order three: the exact missing inequality.} For a 3-CNF formula $\varphi$ with three distinct variables per clause let $T_\varphi$ be the tensor of Theorem~\ref{R136} and $t(\varphi)=\sum_x2k_x$. Theorem~\ref{R136} gives $\nu_{\mathrm{ind}}(T_\varphi)=t(\varphi)$ if $\varphi$ is satisfiable and $\nu_{\mathrm{ind}}(T_\varphi)<t(\varphi)$ otherwise; an induced matching gives a restriction to the unit tensor over every field. Hence, for any field $F$ satisfying
 \[(H_F)\qquad Q_F(T_\varphi)\le t(\varphi)-1\quad\text{for every unsatisfiable }\varphi,\]
-deciding $Q_F(T)\ge t$ for $\{0,1\}$ $3$-tensors is NP-hard (NP-complete for finite $F$). $(H_F)$ is weaker than C642 on this family. Towards it, R200 settles the one-clause gadget over every field; slice-counting, geometric rank and leg-split subadditivity cannot give $(H_F)$ (F102--F104), and the natural next step is a deficiency version of R199. The smallest open instance is the unsatisfiable $8$-clause formula on three variables ($104$ cells, $t=48$, $\nu_{\mathrm{ind}}=47$). A natural route is a removal lemma: if $T=\sum_{s=1}^qT_s$ with parts in slices and $Q(T)=q-k$, then some $k$ parts can be removed without lowering $Q$ (tested over $\mathbb F_2$); with R199 and Lemma~F this reduces $(H_F)$ to combinatorial conditions on perfect induced matchings (2-SAT), which hold, for instance, for the two-clause instance $(x_1\vee x_2\vee x_3)\wedge(\neg x_1\vee\neg x_2\vee\neg x_3)$.
+deciding $Q_F(T)\ge t$ for $\{0,1\}$ $3$-tensors is NP-hard (NP-complete for finite $F$). $(H_F)$ is weaker on this family than Conjecture~(Q) ($Q=\nu_{\mathrm{ind}}$ on tight supports of degree $2$, Section~\ref{sec:q3}). Towards it, the fullness statement settles the one-clause gadget over every field; slice-counting, geometric rank and leg-split subadditivity did not give $(H_F)$ in our attempts, and the natural next step is a deficiency version of this fullness statement. The smallest open instance is the unsatisfiable $8$-clause formula on three variables ($104$ cells, $t=48$, $\nu_{\mathrm{ind}}=47$). A natural route is a removal lemma: if $T=\sum_{s=1}^qT_s$ with parts in slices and $Q(T)=q-k$, then some $k$ parts can be removed without lowering $Q$ (tested over $\mathbb F_2$); with the fullness statement and Lemma~F this reduces $(H_F)$ to combinatorial conditions on perfect induced matchings (2-SAT), which hold, for instance, for the two-clause instance $(x_1\vee x_2\vee x_3)\wedge(\neg x_1\vee\neg x_2\vee\neg x_3)$.
 
 \section{Border versions}
-\begin{theorem}[R117: border ranks]
-$\mathrm{GR}_D\le\underline{\prk}\le\underline{\sr}$, and the border strength of $f$ is at least $\frac12\operatorname{codim}V(\nabla f)$. Consequently border slice rank and border partition rank inherit the hardness factors of R100--R102 and R114, while border strength inherits only the halved factors of R116 (nontrivial for $D\ge7$ (NP) and $D\ge6$ (UG)).
+\begin{theorem}[border ranks]\label{R117}
+$\mathrm{GR}_D\le\underline{\prk}\le\underline{\sr}$, and the border strength of $f$ is at least $\frac12\operatorname{codim}V(\nabla f)$. Consequently border slice rank and border partition rank inherit the hardness factors of Theorems~\ref{R100}--\ref{R102} and Theorem~\ref{R114}, while border strength inherits only the halved factors of Theorem~\ref{R116} (nontrivial for $D\ge7$ (NP) and $D\ge6$ (UG)).
 \end{theorem}
 \begin{proof}
-A partition-rank-one term has a factor not involving $x_D$, which vanishes on a hypersurface of $(x_1,\dots,x_{D-1})$-space; so $\mathrm{GR}_D\le\prk$. The loci $\{\mathrm{GR}_D\le r\}$ and $\{\operatorname{codim}V(\nabla f)\le 2r\}$ are closed by upper semicontinuity of fibre dimension. On the graph and hypergraph tensors $\mathrm{GR}_D=\mathrm{VC}=\sr$ (R103, R106, R114).
+A partition-rank-one term has a factor not involving $x_D$, which vanishes on a hypersurface of $(x_1,\dots,x_{D-1})$-space; so $\mathrm{GR}_D\le\prk$. The loci $\{\mathrm{GR}_D\le r\}$ and $\{\operatorname{codim}V(\nabla f)\le 2r\}$ are closed by upper semicontinuity of fibre dimension. On the graph and hypergraph tensors $\mathrm{GR}_D=\mathrm{VC}=\sr$ (Theorem~\ref{R103}, Theorem~\ref{R106}, Theorem~\ref{R114}).
 \end{proof}
-Border subrank: see the remark after Theorem R119 (the polynomial $\mathrm{Det}$ vanishes on the closure of the restrictions).
+Border subrank: see the companion paper~\cite{Sub}.
 
 \section{Asymptotic versions}
-A support $\Phi\subseteq I_1\times I_2\times I_3$ is \emph{tight} (Strassen) if there are injective $u_i:I_i\to\mathbb Z$ with $u_1+u_2+u_3=0$ on $\Phi$. Lemma~\ref{lab} produces exactly such labels, so the graph tensors $T_G$ of R100 are tight. Let $H(\Phi)=\max_{P}\min_iH(P_i)$, the maximum over probability distributions on $\Phi$ of the smallest marginal entropy.
-\begin{theorem}[R111]
+A support $\Phi\subseteq I_1\times I_2\times I_3$ is \emph{tight} (Strassen) if there are injective $u_i:I_i\to\mathbb Z$ with $u_1+u_2+u_3=0$ on $\Phi$. Lemma~\ref{lab} produces exactly such labels, so the graph tensors $T_G$ of Theorem~\ref{R100} are tight. Let $H(\Phi)=\max_{P}\min_iH(P_i)$, the maximum over probability distributions on $\Phi$ of the smallest marginal entropy.
+\begin{theorem}\label{R111}
 If $T$ has a tight support $\Phi$, then over any field $\lim_n\mathrm{GR}(T^{\otimes n})^{1/n}=\lim_n\sr(T^{\otimes n})^{1/n}=\tilde Q(T)=2^{H(\Phi)}$.
 \end{theorem}
 \begin{proof}
-$Q\le\mathrm{GR}\le\sr$ (KMZ). Strassen's theorem for tight tensors (see Christandl--Vrana--Zuiddam~\cite[Thm.~4.4, Cor.~4.5]{CVZ}) gives $\tilde Q(T)=2^{H(\Phi)}$, and the Tao--Sawin entropy bound gives $\sr(T^{\otimes n})\le 2^{(H(\Phi)+o(1))n}$.
+$Q\le\mathrm{GR}\le\sr$~\cite{KMZ}. Strassen's theorem for tight tensors (see Christandl--Vrana--Zuiddam~\cite[Thm.~4.4, Cor.~4.5]{CVZ}) gives $\tilde Q(T)=2^{H(\Phi)}$, and the Tao--Sawin entropy bound gives $\sr(T^{\otimes n})\le 2^{(H(\Phi)+o(1))n}$.
 \end{proof}
-\begin{corollary}[R110, R111]
+\begin{corollary}\label{R110}
 On the graph tensors the asymptotic subrank, slice rank and geometric rank equal $2^{H(\Phi)}$, a concave program solvable in polynomial time, whereas $\sr(T_G)=\mathrm{GR}(T_G)=\mathrm{VC}(G)$ is NP-hard to approximate. Numerically $\tilde Q(T_G)/\mathrm{VC}(G)\in[1.18,1.41]$ on random instances.
 \end{corollary}
 \begin{remark}[Example]
-$T=x_0y_1z_a+x_1y_1z_2+x_2y_0z_2+x_2y_2z_b$ (a path with four edges) has $Q=\mathrm{GR}=\sr=2$, while $Q=\mathrm{GR}=\sr$ equals $6$ on $T^{\otimes2}$ and $14$ on $T^{\otimes3}$ (induced matchings and slice covers found by computer; powers of tight supports are antichains), and $\tilde Q(T)=2^{3/2}$. Thus geometric rank can grow strictly faster than multiplicatively along powers of a single tensor; KMZ (Remarks 6.3, 6.5) show failure of submultiplicativity for products of different tensors and a strict drop for the W tensor.
+$T=x_0y_1z_a+x_1y_1z_2+x_2y_0z_2+x_2y_2z_b$ (a path with four edges) has $Q=\mathrm{GR}=\sr=2$, while $Q=\mathrm{GR}=\sr$ equals $6$ on $T^{\otimes2}$ and $14$ on $T^{\otimes3}$ (induced matchings and slice covers found by computer; powers of tight supports are antichains), and $\tilde Q(T)=2^{3/2}$. Thus geometric rank can grow strictly faster than multiplicatively along powers of a single tensor; Kopparty--Moshkovitz--Zuiddam~\cite[Remarks 6.3, 6.5]{KMZ} show failure of submultiplicativity for products of different tensors and a strict drop for the W tensor.
 \end{remark}
 
 
-\begin{theorem}[R112]
+\begin{theorem}\label{R112}
 For every fixed $n\ge1$, computing $\sr(T^{\otimes n})$ or $\mathrm{GR}(T^{\otimes n})$ exactly for tight $\{0,1\}$ 3-tensors $T$ is NP-hard.
 \end{theorem}
 \begin{proof}
@@ -312,27 +313,27 @@ Let $A=T_G$ and $T=A\oplus\langle m\rangle$ (tight). Up to permuting factors, $T
 The padding destroys approximation gaps; whether $\sr(T^{\otimes2})$ is hard to approximate is open. Two related facts: $\sr(A\otimes B)\ge\sr(A)\,Q(B)$ and $\mathrm{GR}(A\otimes B)\ge\mathrm{GR}(A)\,Q(B)$ (restrict $B$ to a unit tensor), and for the cycle $C_{3k}$ one has $H(\Phi)=\log_2k+h(1/3)$ (average an optimal distribution over the rotations; one of the three class weights is at most $1/3$).
 
 
-\begin{remark}[R122, R123: checking tightness]
+\begin{remark}[checking tightness]\label{R122}\label{R123}
 Tightness of a given support is decidable in polynomial time: $\Phi$ is tight iff the rational solution space of $u_1(a)+u_2(b)+u_3(c)=0$ $((a,b,c)\in\Phi)$ lies in none of the hyperplanes $u_f(a)=u_f(a')$. Tightness of a tensor with rational entries, with respect to complex bases, is in RP: by the characterization of Strassen and Conner--Gesmundo--Landsberg--Ventura it holds iff the annihilator Lie algebra $\mathfrak g_T$ contains an element whose three components have distinct eigenvalues, which a random element of $\mathfrak g_T$ detects (Schwartz--Zippel on the product of discriminants). The complexity of obliqueness and freeness is open.
 \end{remark}
 
 
-\begin{remark}[R124: antichain orderings are hard to find]
-Deciding whether total orders on $I_1,I_2,I_3$ make a given support $\Phi$ an antichain is NP-complete (reduction from NAE-3SAT: pairs of indices encode literals by their relative order, clause pairs of support elements sharing no coordinate encode NAE constraints, and elements sharing one coordinate copy variables; sum-labelled group positions make all other pairs incomparable). In contrast, sum labels certifying tightness are found in polynomial time (R122), and this is how the antichain hypothesis of the Sawin--Tao lemma is certified throughout this paper.
+\begin{remark}[antichain orderings are hard to find]\label{R124}
+Deciding whether total orders on $I_1,I_2,I_3$ make a given support $\Phi$ an antichain is NP-complete (reduction from NAE-3SAT: pairs of indices encode literals by their relative order, clause pairs of support elements sharing no coordinate encode NAE constraints, and elements sharing one coordinate copy variables; sum-labelled group positions make all other pairs incomparable). In contrast, sum labels certifying tightness are found in polynomial time (Remark~\ref{R122}), and this is how the antichain hypothesis of the Sawin--Tao lemma is certified throughout this paper.
 \end{remark}
 
 
 \section{One-shot versus asymptotic values, and natural proofs}\label{sec:np}
-\begin{theorem}[R128, R129]
+\begin{theorem}\label{R128}\label{R129}
 Over every field, deciding whether $\sr(T)$ equals the asymptotic slice rank $\lim\sr(T^{\otimes n})^{1/n}$ is coNP-hard for $\{0,1\}$ tensors with tight support, already at order $3$; at order $3$ the same holds for geometric rank versus asymptotic geometric rank.
 \end{theorem}
 \begin{proof}
-Slice rank is not submultiplicative, and for tight $3$-tensors the asymptotic slice rank equals $\tilde Q=2^{\max_P\min_fH(P_f)}$ (Sawin--Tao upper bound, Strassen lower bound; also for $\mathrm{GR}$ by R111). \emph{Order 3.} Given a graph $G_0$ on $n$ vertices and $t<n$, let $G$ be $G_0$ joined to an independent set $Y$ of size $n-t-1$, so $\mathrm{VC}(G)=\min(n,|Y|+\mathrm{VC}(G_0))$, which equals $n$ iff $\mathrm{VC}(G_0)>t$. Subdivide every edge of $G$ twice (raising the vertex cover number by exactly one per edge) and $3$-colour the result with $V(G_0)$ in class $A$, $Y$ in class $B$, a $G_0$-edge $uv$ becoming $u(A)\,x(B)\,y(C)\,v(A)$ and an edge $wy_j$ becoming $w(A)\,x(C)\,y'(A)\,y_j(B)$. In the graph tensor of R100 the first part (class $A$ and the private vertices of $B$--$C$ edges) is a vertex cover containing $V(G_0)$ and exactly one vertex per subdivided path; it is minimum iff $\mathrm{VC}(G)=n$. Add as many stars as there are part-one vertices, each with $2k$ edges to fresh vertices ($2k$ the new size of part one). Then $\sr=\mathrm{GR}=\mathrm{VC}$ (Lemma~\ref{lab}, Sawin--Tao, R103), part one has $2k$ vertices so $\tilde Q\le2k$, and the distribution uniform on part one (each vertex's mass spread over its edges) has marginal entropies $\ge\log(2k)$ on the other two parts, because the $2k^2$ fresh leaves of each part carry mass $1/2$ in equal amounts; so $\tilde Q=2k$, and $\sr=\tilde Q$ iff $\mathrm{VC}(G_0)>t$. (An order-$4$ analogue would need the support-functional formula for tight $4$-tensors; we do not claim it.)
+Slice rank is not submultiplicative, and for tight $3$-tensors the asymptotic slice rank equals $\tilde Q=2^{\max_P\min_fH(P_f)}$ (Sawin--Tao upper bound, Strassen lower bound; also for $\mathrm{GR}$ by Theorem~\ref{R111}). \emph{Order 3.} Given a graph $G_0$ on $n$ vertices and $t<n$, let $G$ be $G_0$ joined to an independent set $Y$ of size $n-t-1$, so $\mathrm{VC}(G)=\min(n,|Y|+\mathrm{VC}(G_0))$, which equals $n$ iff $\mathrm{VC}(G_0)>t$. Subdivide every edge of $G$ twice (raising the vertex cover number by exactly one per edge) and $3$-colour the result with $V(G_0)$ in class $A$, $Y$ in class $B$, a $G_0$-edge $uv$ becoming $u(A)\,x(B)\,y(C)\,v(A)$ and an edge $wy_j$ becoming $w(A)\,x(C)\,y'(A)\,y_j(B)$. In the graph tensor of Theorem~\ref{R100} the first part (class $A$ and the private vertices of $B$--$C$ edges) is a vertex cover containing $V(G_0)$ and exactly one vertex per subdivided path; it is minimum iff $\mathrm{VC}(G)=n$. Add as many stars as there are part-one vertices, each with $2k$ edges to fresh vertices ($2k$ the new size of part one). Then $\sr=\mathrm{GR}=\mathrm{VC}$ (Lemma~\ref{lab}, Sawin--Tao, Theorem~\ref{R103}), part one has $2k$ vertices so $\tilde Q\le2k$, and the distribution uniform on part one (each vertex's mass spread over its edges) has marginal entropies $\ge\log(2k)$ on the other two parts, because the $2k^2$ fresh leaves of each part carry mass $1/2$ in equal amounts; so $\tilde Q=2k$, and $\sr=\tilde Q$ iff $\mathrm{VC}(G_0)>t$. (An order-$4$ analogue would need the support-functional formula for tight $4$-tensors; we do not claim it.)
 \end{proof}
 
 A property of tensors is \emph{large} if it holds for most tensors over $\mathbb F_q$ and \emph{constructive} if it is decidable in time polynomial in the number of entries (Razborov--Rudich~\cite{RR}; algebraic versions: Forbes--Shpilka--Volk, Grochow--Kumar--Saks--Saraf). Our hardness results are for thresholds far below the maximum; padding moves them to the top.
 
-\begin{theorem}[R130--R132]\label{thm:np}
+\begin{theorem}\label{R130}\label{R131}\label{R132}\label{thm:np}
 Let $0<\varepsilon<1$ be rational.
 \begin{enumerate}\setlength\itemsep{0pt}
 \item Over every field, deciding $\sr(T)\ge\lceil(1-\varepsilon)n\rceil$ for $\{0,1\}$ tensors $T\in F^{n\times n\times n}$ is coNP-hard, and so is the same question for $\mathrm{GR}$; for order $D\ge4$ the same holds for partition rank, slice rank and $\mathrm{GR}_D$.
@@ -341,90 +342,98 @@ Let $0<\varepsilon<1$ be rational.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) For a vertex cover instance $(G,t)$ take $S=T_G\oplus\langle m\rangle\oplus0$ in format $n\times n\times n$: the diagonal cells of $\langle m\rangle$ are disjoint edges, so Lemma~\ref{lab} still applies and $\sr(S)=\mathrm{VC}(G)+m$; $\mathrm{GR}(S)=\mathrm{VC}(G)+m$ by the stratification for supports whose edges have a private vertex or lie in a matching (R107). Choose $m$ minimal with $m+t+1\ge\lceil(1-\varepsilon)(n_0+m)\rceil$ and then zero coordinates so that $\lceil(1-\varepsilon)n\rceil=m+t+1$ (possible since $1-\varepsilon<1$). For order $D$ pad the R114 tensors the same way; the diagonal cells have private last index, so $\mathrm{GR}_D=\mathrm{VC}+m$ (monomial zero sets), and $\mathrm{GR}_D\le\prk\le\sr\le\mathrm{VC}+m$. (2) A tensor of slice rank $\le r$ is determined by $r$ choices of direction and $r$ pairs (vector, matrix): at most $3^rq^{r(n+n^2)}$ tensors; for partition rank use $<2^{D-1}$ bipartitions and at most $n^{D-1}+n$ entries per term. (3) For nonzero $x,y$ the vector $T(x,y,\cdot)$ is uniform, so $\mathbb E[\mathrm{bias}]\le3q^{-n}$ and Markov applies. Bias is multiplicative under direct sums, $\mathrm{AR}(\langle1\rangle)=2-\log_q(2q-1)$, and the point count of the graph tensors (Section~6) pins $\mathrm{AR}(T_G)$ within $n_{12}\log_q2$ of $\mathrm{VC}(G)$; with $q\ge2^{4(n_{12}+m)}$ all errors are below $\frac12$.
+(1) For a vertex cover instance $(G,t)$ take $S=T_G\oplus\langle m\rangle\oplus0$ in format $n\times n\times n$: the diagonal cells of $\langle m\rangle$ are disjoint edges, so Lemma~\ref{lab} still applies and $\sr(S)=\mathrm{VC}(G)+m$; $\mathrm{GR}(S)=\mathrm{VC}(G)+m$ by the stratification for supports whose edges have a private vertex or lie in a matching (Theorem~\ref{R107}). Choose $m$ minimal with $m+t+1\ge\lceil(1-\varepsilon)(n_0+m)\rceil$ and then zero coordinates so that $\lceil(1-\varepsilon)n\rceil=m+t+1$ (possible since $1-\varepsilon<1$). For order $D$ pad the Theorem~\ref{R114} tensors the same way; the diagonal cells have private last index, so $\mathrm{GR}_D=\mathrm{VC}+m$ (monomial zero sets), and $\mathrm{GR}_D\le\prk\le\sr\le\mathrm{VC}+m$. (2) A tensor of slice rank $\le r$ is determined by $r$ choices of direction and $r$ pairs (vector, matrix): at most $3^rq^{r(n+n^2)}$ tensors; for partition rank use $<2^{D-1}$ bipartitions and at most $n^{D-1}+n$ entries per term. (3) For nonzero $x,y$ the vector $T(x,y,\cdot)$ is uniform, so $\mathbb E[\mathrm{bias}]\le3q^{-n}$ and Markov applies. Bias is multiplicative under direct sums, $\mathrm{AR}(\langle1\rangle)=2-\log_q(2q-1)$, and the point count of the graph tensors (Section~6) pins $\mathrm{AR}(T_G)$ within $n_{12}\log_q2$ of $\mathrm{VC}(G)$; with $q\ge2^{4(n_{12}+m)}$ all errors are below $\frac12$.
 \end{proof}
 
 So near-maximal slice rank, partition rank and analytic rank are large properties that are not constructive unless $\mathrm{P}=\mathrm{NP}$; a natural proof through these measures would have to use a smaller constructive sub-property (flattening or Koszul--Young type bounds), not the measure itself.
 
-\begin{theorem}[R133, R134]
+\begin{theorem}\label{R133}\label{R134}
 Let $T$ be uniform in $\mathbb F_q^{n\times n\times n}$. (a) For $j=1$ or $j$ prime with $j\le n$ and $Q=q^j$, $\mathbb E_T[\mathrm{bias}_{\mathbb F_Q}(T)]\le(2+16j^2)Q^{-n}$. (b) For every $\varepsilon$ there are $n_0(\varepsilon)$ and $D(n,\varepsilon)$ independent of $q$ with $\Pr[\mathrm{GR}(T)<(1-\varepsilon)n-1]\le D(n,\varepsilon)/q$ for $n\ge n_0$.
 \end{theorem}
-\begin{proof}
+\begin{proof}[Proof ((b) is a sketch: the codimension count for the resultant system is not written out)]
 (a) For $x,y\in\mathbb F_Q^n$ let $X,Y\subseteq\mathbb F_Q$ be the $\mathbb F_q$-spans of their coordinates; $\Pr_T[T(x,y,\cdot)=0]=q^{-n\dim XY}$, and $\dim XY\ge\min(j,\dim X+\dim Y-1)$ by the linear Cauchy--Davenport inequality for prime-degree extensions (Eliahou--Lecouvey; Bachoc--Serra--Z\'emor). Counting $x$ with $\dim X=a$ ($\le4q^{a(j-a)+an}$) shows every $(a,b)$ term is at most $16Q^{-n}$. (b) If the first $n-\lfloor\varepsilon n\rfloor$ slices span a matrix space avoiding rank $\le\lfloor(1-\varepsilon)n\rfloor$ over the algebraic closure, then the locus of low-rank $x$ has dimension $\le\varepsilon n$ and $\mathrm{GR}\ge(1-\varepsilon)n-1$; the failure of this condition is cut out by universal resultant systems that do not vanish identically in any characteristic (codimension count), and Schwartz--Zippel applies.
 \end{proof}
 Analytic rank over $\mathbb F_Q$ can exceed $\mathrm{GR}$ when the top components of $\{T(x,y,\cdot)=0\}$ have no $\mathbb F_Q$-points, so (a) does not give largeness of near-maximal $\mathrm{GR}$ over a fixed field; this remains open.
 
 \section{Toward NP-hardness of order-3 subrank}\label{sec:q3}
-At order $4$ subrank is NP-hard (R119), but at order $3$ the determinantal bound reduces to bipartite matching. We reduce order-3 hardness to one combinatorial-algebraic statement.
+At order $4$ subrank is NP-hard~\cite{Sub}, but at order $3$ the determinantal bound reduces to bipartite matching. We reduce order-3 hardness to one combinatorial-algebraic statement.
 
 \paragraph{Cell graphs.} Let $T$ be a 3-tensor whose support $Z$ is \emph{tight}. Two distinct cells of $Z$ agree in at most one coordinate (if they agree in two, the label equation forces the third). The \emph{cell graph} $\Gamma$ has vertex set $Z$ and an edge of colour $f$ between two cells with the same $f$-th coordinate; it is properly edge-coloured. An \emph{induced matching} of $Z$ is a set of cells with pairwise distinct coordinates such that no other cell of $Z$ lies in their box; $\nu_{\mathrm{ind}}$ denotes its maximum size. Restricting to the box of an induced matching shows $Q(T)\ge\nu_{\mathrm{ind}}$ for all coefficients.
 
-\begin{theorem}[R135]\label{thm:q2}
+\begin{theorem}\label{R135}\label{thm:q2}
 Let $T$ be a 3-tensor over any field with tight support $Z$ (any nonzero coefficients). Then $Q(T)\ge2$ iff $\nu_{\mathrm{ind}}(Z)\ge2$.
 \end{theorem}
-\begin{proof}
+\begin{proof}[Proof (sketch; the star case check is not written out)]
 Tight supports contain no quadruple $(x_1,x_2,e_3),(f_1,x_2,x_3),(x_1,g_2,x_3),(f_1,g_2,e_3)$ with $f_1\ne x_1$, $g_2\ne x_2$, $e_3\ne x_3$: adding the label equations of the first and last and of the second and third cell gives $2\gamma(e_3)=2\gamma(x_3)$. If $\nu_{\mathrm{ind}}\le1$, two cells that differ in all coordinates would have a third cell in their box sharing two coordinates with one of them, which is impossible; so any two cells share exactly one coordinate. If $Z$ is not in a slice, three cells $e,f,g$ sharing coordinates $i,j,k$ pairwise define a centre $x$ agreeing with each of them in two coordinates, and a case check shows that every further cell agrees with $x$ in at least two coordinates unless it completes the excluded quadruple. So $Z$ lies in a slice or in a star, and $T=x\otimes y\otimes u+x\otimes v\otimes z+w\otimes y\otimes z$. Every $2\times2\times2$ restriction of such a tensor has the same form; its slice space lies in $\langle y'\otimes u'+v'\otimes z',\,y'\otimes z'\rangle$, which contains at most one rank-one direction unless $v'\parallel y'$ or $u'\parallel z'$, and in these cases a flattening has rank $\le1$. Hence it is never $\langle2\rangle$, and $Q(T)=1$.
 \end{proof}
 
-\begin{proposition}[F055]
+\begin{proposition}\label{F055}
 The induced matching number is not the answer for $r\ge3$: the tight support $\{(0,2,3),(0,4,1),(1,3,1),(2,4,0),(3,0,1)\}$ has $\nu_{\mathrm{ind}}=2$, but the functionals $(a_3,a_2,a_0-a_1)$, $(b_0,b_3+b_4,b_2)$, $(c_1,c_0,c_3)$ restrict it to $\langle3\rangle$ over $\mathbb Z$: the extra cells $(0,4,1)$ and $(1,3,1)$ cancel.
 \end{proposition}
 The cancellation uses a coordinate value shared by three cells. On supports of \emph{degree $2$} (every coordinate value in at most two cells) we found no cancellation: $Q=\nu_{\mathrm{ind}}$ in all $1090$ random cases computed over $\mathbb F_2$, $804$ of them with $Q\ge3$. In this case $\Gamma$ is subcubic, and $\nu_{\mathrm{ind}}$ is the largest independent set of $\Gamma$ such that no vertex of degree $3$ outside it has all three neighbours in it.
 
-\begin{theorem}[R136]\label{thm:r136}
+\begin{theorem}\label{R136}\label{thm:r136}
 Computing $\nu_{\mathrm{ind}}$ for $\{0,1\}$ 3-tensors with tight support of degree $2$ is NP-hard.
 \end{theorem}
 \begin{proof}
-See Appendix~A of the companion paper~\cite{Sub} (3-SAT; variable cycles of length $4k$ and degree-$3$ clause cells, with a tightness lemma and a gap-counting bound).
+See Appendix~A of the companion paper~\cite{Sub} (3-SAT; variable cycles of length $4k$ and degree-$3$ clause cells, with a colouring lemma realising the prescribed free colours at the attachments, a tightness lemma (explicit labels, distinct as linear forms, then a generic point) and a gap-counting bound).
 \end{proof}
 
 \begin{corollary}
-If $Q=\nu_{\mathrm{ind}}$ on tight supports of degree $2$ over a field $F$ (conjecture C642), then computing the subrank of $\{0,1\}$ 3-tensors over $F$ is NP-hard.
+If $Q=\nu_{\mathrm{ind}}$ on tight supports of degree $2$ over a field $F$ (Conjecture~(Q)), then computing the subrank of $\{0,1\}$ 3-tensors over $F$ is NP-hard.
 \end{corollary}
 
-\begin{proposition}[R137]
-C642 holds when every cell has a private coordinate and $\Gamma$ has no odd cycle: then $\nu_{\mathrm{ind}}=\alpha(\Gamma)$, and $\sr(T)$, which equals the slice covering number $|Z|-\nu(\Gamma)$ by Sawin--Tao, equals $\alpha(\Gamma)$ by K\"onig's theorem.
+\begin{proposition}\label{R137}
+Conjecture~(Q) holds when every cell has a private coordinate and $\Gamma$ has no odd cycle: then $\nu_{\mathrm{ind}}=\alpha(\Gamma)$, and $\sr(T)$, which equals the slice covering number $|Z|-\nu(\Gamma)$ by Sawin--Tao, equals $\alpha(\Gamma)$ by K\"onig's theorem.
 \end{proposition}
-Odd cycles are the first open case, and the triangle is the tensor $W$; so C642 contains the question whether $Q(W^{\oplus k})=k$. This holds for every $k$:
+Odd cycles are the first open case, and the triangle is the tensor $W$; so Conjecture~(Q) contains the question whether $Q(W^{\oplus k})=k$. This holds for every $k$:
 
-\begin{theorem}[R142]
+\begin{theorem}\label{R142}
 Over every field, if $\langle r\rangle$ is a sum of $m$ restrictions of $W$ then $m\ge r$; equivalently $Q(W^{\oplus k})=k$.
 \end{theorem}
 \begin{proof}
 A restriction of $W$ is a star $S=u\otimes u'\otimes w+u\otimes v'\otimes w'+v\otimes u'\otimes w'$, and $W^{\oplus k}\ge\langle r\rangle$ iff $\langle r\rangle$ is a sum of $k$ stars. Induct on $r$. Some star in a decomposition of $\langle r\rangle$ has $S(1,1,1)=u_1u_1'w_1+u_1v_1'w_1'+v_1u_1'w_1'\ne0$, so two of $u_1,u_1',w_1'$ are nonzero, say $u_1,u_1'$. The functionals $e_l^*-(u_l/u_1)e_1^*$, $e_l^*-(u'_l/u'_1)e_1^*$, $e_l^*$ ($l\ge2$) on the three factors kill all three terms of $S$, map $\langle r\rangle$ to $\langle r-1\rangle$ and map the other stars to stars; the cases $(u_1,w_1')$ and $(u_1',w_1')$ are the same with the roles of the factors permuted. So $\langle r-1\rangle$ is a sum of $m-1$ stars.\end{proof}
-For $W\oplus A$ the analogous step fails, since the image of $W$ may have zero diagonal; this is what happens in Proposition~R138 below.
+For $W\oplus A$ the analogous step fails, since the image of $W$ may have zero diagonal; this is what happens in Proposition~Proposition~\ref{R138} below.
 
-\begin{theorem}[R143]
+\begin{theorem}\label{R143}
 If every coordinate value of the support of $T$ lies in at most two cells and every cell has a private value, then $Q(T)=\alpha(\Gamma)$ over every field and for all nonzero coefficients.
 \end{theorem}
 \begin{proof}
 An independent set of $\Gamma$ is an induced matching, since a cell in its box would have degree $3$. Conversely, a restriction to $\langle r\rangle$ writes $\langle r\rangle$ as a sum of rank-one terms $a_x\otimes b_x\otimes c_x$, one per cell, with equal factors along shared values. Some cell $x$ covers the entry $(1,1,1)$; two hyperplanes through index $1$, in the (at most two) coordinates of the shared values of $x$, kill $x$ and its neighbours and map $\langle r\rangle$ to $\langle r-1\rangle$, leaving a patterned decomposition over $\Gamma-N[x]$. By induction $r-1\le\alpha(\Gamma-N[x])\le\alpha(\Gamma)-1$.
 \end{proof}
-Theorem~R143 contains Theorem~R142 (disjoint triangles) and settles all odd cycles. Hence C642 is open exactly when cells of degree $3$ occur, and these are unavoidable in Theorem~\ref{thm:r136}: for a single claw the substitution bound is $3$ while $Q=2$ (the example $e_{000}+e_{111}+e_{222}+e_{102}$). An earlier, longer proof of the case $k=2$ (R140) went as follows: a restriction of $W\oplus W$ to $\langle3\rangle$ would give three matrices $M_i$ in the slice space $\{\mathrm{diag}(N_1,N_2)\}$, $N_j=\begin{pmatrix}s_j&t_j\\t_j&0\end{pmatrix}$, and hyperplanes $U,V$ with bases $x_j,y_k$ and $x_j^TM_iy_k=\delta_{ijk}$; rank counting puts two of the $M_i$ into $\{t_1=0\}$, and a case analysis on whether $e_1\in U$ or $e_1\in V$ contradicts the zero pattern of the slices. Single odd cycles whose edge colours are used $1,k,k$ times also satisfy C642, by Strassen's upper support functionals (R139); for other colourings and for $W\oplus W$ the asymptotic subrank exceeds $\nu_{\mathrm{ind}}$, so one-shot arguments are necessary. A natural approach, adding one $W$ at a time, fails:
+Theorem~\ref{R143} contains Theorem~\ref{R142} (disjoint triangles) and settles all odd cycles. Hence Conjecture~(Q) is open exactly when cells of degree $3$ occur, and these are unavoidable in Theorem~\ref{thm:r136}: for a single claw the substitution bound is $3$ while $Q=2$ (the example $e_{000}+e_{111}+e_{222}+e_{102}$). An earlier, longer proof of the case $k=2$ went as follows: a restriction of $W\oplus W$ to $\langle3\rangle$ would give three matrices $M_i$ in the slice space $\{\mathrm{diag}(N_1,N_2)\}$, $N_j=\begin{pmatrix}s_j&t_j\\t_j&0\end{pmatrix}$, and hyperplanes $U,V$ with bases $x_j,y_k$ and $x_j^TM_iy_k=\delta_{ijk}$; rank counting puts two of the $M_i$ into $\{t_1=0\}$, and a case analysis on whether $e_1\in U$ or $e_1\in V$ contradicts the zero pattern of the slices. Single odd cycles whose edge colours are used $1,k,k$ times also satisfy Conjecture~(Q), by Strassen's upper support functionals; for other colourings and for $W\oplus W$ the asymptotic subrank exceeds $\nu_{\mathrm{ind}}$, so one-shot arguments are necessary. A natural approach, adding one $W$ at a time, fails:
 
-\begin{proposition}[R138]
+The gap between $Q(X\oplus Y)$ and $Q(X)+Q(Y)$ is also studied by Chen--Ye~\cite{ChenYe}; we give a self-contained proof of the inequality we need.
+\begin{lemma}\label{lem:Qsr}
+Over every field, if $\langle r\rangle=B+C$ with $\sr(C)\le s$, then $\langle r-s\rangle\le B$. Consequently $Q(X\oplus Y)\le Q(X)+\sr(Y)$ for all $3$-tensors $X,Y$.
+\end{lemma}
+\begin{proof}
+Induction on $s$; $s=0$ is trivial. Write $C$ as a sum of slice-rank-one terms, those of leg $i$ having their leg-$i$ vectors in a subspace $L_i\subseteq F^r$ of dimension $l_i$, $l_1+l_2+l_3\le s$. Choose an information set $J_i\subseteq[r]$ of $L_i$ ($|J_i|=l_i$, the coordinates in $J_i$ are an isomorphism on $L_i$), and let $G_i$ be the linear map with $x|_{[r]\setminus J_i}=G_i(x|_{J_i})$ for $x\in L_i$. The map $P_i(x)=x|_{[r]\setminus J_i}-G_i(x|_{J_i})$ kills $L_i$ and fixes $e_k$ for $k\notin J_i$. Let $K=[r]\setminus(J_1\cup J_2\cup J_3)$ and $\pi_K$ the coordinate projection. Then $(\pi_KP_1\otimes\pi_KP_2\otimes\pi_KP_3)C=0$, and the image of $\langle r\rangle$ is $\langle K\rangle+C'$: the term $e_k^{\otimes3}$ is kept for $k\in K$, vanishes if $k$ lies in one or two of the $J_i$ (a factor $\pi_Ke_k=0$), and is a rank-one tensor for $k\in J_{123}:=J_1\cap J_2\cap J_3$. So $\langle K\rangle=B'-C'$ with $B'$ a restriction of $B$ and $\sr(C')\le m:=|J_{123}|$. If $m=0$ we are done since $|K|\ge r-s$. Otherwise $m\le\min_il_i\le s/3<s$, and by induction $\langle |K|-m\rangle\le B'\le B$, where $|K|-m=r-\sum l_i+\sum_{i<j}|J_i\cap J_j|-2m\ge r-s$ because $\sum_{i<j}|J_i\cap J_j|\ge3m$. For the consequence, apply the first part to the image of $X\oplus 0+0\oplus Y$ under a restriction onto $\langle r\rangle$; a restriction of $X\oplus0$ is a restriction of $X$.
+\end{proof}
+
+\begin{proposition}\label{R138}
 Let $S=u\otimes u'\otimes w+u\otimes v'\otimes w'+v\otimes u'\otimes w'$ with $u=e_0$, $v=(1,0,1,1,1)$, $u'=(0,0,1,0,1)$, $v'=(0,1,1,0,1)$, $w=(0,0,1,1,1)$, $w'=(0,1,0,1,0)$, and $A=\langle5\rangle-S$. Over every field $W\oplus A\ge\langle5\rangle$; over $\mathbb F_2$, $Q(A)=3$ and $Q(W\oplus A)=5=Q(W)+Q(A)+1$.
 \end{proposition}
 \begin{proof}
-Send the basis of each factor of $W$ to $(u,v)$, $(u',v')$, $(w',w)$ and keep $A$ fixed; a direct sum has no cross terms, so the image is $S+A=\langle5\rangle$. The upper bound is $Q(A)+\sr(W)$. $Q(A)=3$ over $\mathbb F_2$ is an exhaustive SAT computation.
+Send the basis of each factor of $W$ to $(u,v)$, $(u',v')$, $(w',w)$ and keep $A$ fixed; a direct sum has no cross terms, so the image is $S+A=\langle5\rangle$. The upper bound is $Q(A)+\sr(W)=Q(A)+2$ by Lemma~\ref{lem:Qsr}. $Q(A)=3$ over $\mathbb F_2$ is checked by exhaustive computation.
 \end{proof}
-In characteristic $0$ the same $A$ has geometric rank at least $4$ (analytic rank $4.13$ over $\mathbb F_{17}$), so the example is specific to characteristic $2$ as far as known (C650).
+In characteristic $0$ the same $A$ has geometric rank at least $4$ (analytic rank $4.13$ over $\mathbb F_{17}$), so the example is specific to characteristic $2$ as far as known.
 
 
-\begin{proposition}[R145: a local lemma suffices]\label{prop:r145}
+\begin{proposition}[a local lemma suffices]\label{R145}\label{prop:r145}
 Call a cell a centre if it has no private coordinate value. Let $\mathcal Z$ be the tight supports of degree $2$ in which every connected component of the cell graph contains a non-centre; it is closed under deleting cells and contains the instances of Theorem~\ref{thm:r136}. Over a field $F$ the following are equivalent:
 (i) $Q=\nu_{\mathrm{ind}}$ on $\mathcal Z$ for all nonzero coefficients;
 (ii) (local lemma L$^*$) for every $Z\in\mathcal Z$ and every centre $z$ with a non-centre neighbour, $Q(T_Z)\le\max_{y\in N(z)}Q(T_{Z_y})$, where $Z_y=Z-y$ if $y$ is not a centre and $Z_y=Z-\{y,z\}$ if $y$ is a centre.
 In particular (ii) implies that computing the subrank of $\{0,1\}$ 3-tensors over $F$ is NP-hard.
 \end{proposition}
 \begin{proof}
-On degree-2 supports an induced matching is an independent set of $\Gamma$ that covers all values of no centre outside it. If $y\notin I$ is not a centre, or $y,z\notin I$ are adjacent, then a valid $I$ for $Z_y$ is valid for $Z$: a centre that shares a value with a deleted cell has that value uncovered, and $z$, $y$ protect each other. So $\nu_{\mathrm{ind}}(Z_y)\le\nu_{\mathrm{ind}}(Z)$. Conversely an optimal $I$ for $Z$ is valid for some $Z_y$: if $z\in I$ take a non-centre neighbour, and if $z\notin I$ take a neighbour $y\notin I$ sharing an uncovered value of $z$. Hence (i) and $Q\ge\nu_{\mathrm{ind}}$ give (ii). For (ii)$\Rightarrow$(i) induct on $|Z|$: without centres Theorem~R143 gives $Q=\alpha(\Gamma)=\nu_{\mathrm{ind}}$; otherwise a centre adjacent to a non-centre exists in every component containing a centre, deletions keep $\mathcal Z$, and $Q(Z)\le Q(Z_y)=\nu_{\mathrm{ind}}(Z_y)\le\nu_{\mathrm{ind}}(Z)\le Q(Z)$.
+On degree-2 supports an induced matching is an independent set of $\Gamma$ that covers all values of no centre outside it. If $y\notin I$ is not a centre, or $y,z\notin I$ are adjacent, then a valid $I$ for $Z_y$ is valid for $Z$: a centre that shares a value with a deleted cell has that value uncovered, and $z$, $y$ protect each other. So $\nu_{\mathrm{ind}}(Z_y)\le\nu_{\mathrm{ind}}(Z)$. Conversely an optimal $I$ for $Z$ is valid for some $Z_y$: if $z\in I$ take a non-centre neighbour, and if $z\notin I$ take a neighbour $y\notin I$ sharing an uncovered value of $z$. Hence (i) and $Q\ge\nu_{\mathrm{ind}}$ give (ii). For (ii)$\Rightarrow$(i) induct on $|Z|$: without centres Theorem~\ref{R143} gives $Q=\alpha(\Gamma)=\nu_{\mathrm{ind}}$; otherwise a centre adjacent to a non-centre exists in every component containing a centre, deletions keep $\mathcal Z$, and $Q(Z)\le Q(Z_y)=\nu_{\mathrm{ind}}(Z_y)\le\nu_{\mathrm{ind}}(Z)\le Q(Z)$.
 \end{proof}
 Lemma L$^*$ held in all $61$ cases tested over $\mathbb F_2$ on random tight degree-2 supports with adjacent centres, and fails only on non-tight supports where $Q>\nu_{\mathrm{ind}}$. It is the remaining step to NP-hardness of order-3 subrank.
 
 
-\paragraph{Polynomial cases.} The following shows where the hardness of $\nu_{\mathrm{ind}}$ (and, under C642, of subrank) can live. Call the number $d$ of values of one coordinate minus the target the \emph{deficiency}.
-\begin{proposition}[R146, R147]\label{prop:r146}
+\paragraph{Polynomial cases.} The following shows where the hardness of $\nu_{\mathrm{ind}}$ (and, under Conjecture~(Q), of subrank) can live. Call the number $d$ of values of one coordinate minus the target the \emph{deficiency}.
+\begin{proposition}\label{R146}\label{R147}\label{prop:r146}
 Let $Z$ be a support with every coordinate value in at most two cells and any two cells sharing at most one value, and let $d$ be the number of its first-coordinate values.
 (i) An induced matching using all $d$ values exists iff one can pick one cell from each first-coordinate group so that no two picked cells are in conflict, where $u,v$ conflict if they share a second or third coordinate value, or if they are the second- and third-coordinate partners of a common cell. This is a 2-SAT instance, hence decidable in polynomial time.
 (ii) $\nu_{\mathrm{ind}}(Z)\ge d-k$ iff some $k$ groups can be removed so that the rest has such a perfect induced matching; this is decidable in time $O(d^k\,\mathrm{poly})$.
@@ -432,52 +441,53 @@ Let $Z$ be a support with every coordinate value in at most two cells and any tw
 \begin{proof}
 (i) If every group contributes a picked cell, an unpicked cell $y$ has its first coordinate covered, so it lies in the box of the picked set iff its two partners $u,v$ are picked; if $y$ is picked, $u$ and $v$ are excluded anyway by the shared values. So the condition at $y$ is that at most one of $y,u,v$ is picked, which is pairwise. (ii) A cell whose first coordinate is unused is never in the box, and the conditions at the other cells do not change when the unused groups are deleted.
 \end{proof}
-So the instances of Theorem~\ref{thm:r136}, whose deficiency grows with the number of clauses, are necessarily far from full; in particular gadgets whose smallest dimension equals the target cannot be NP-hard unless $\mathrm{P}=\mathrm{NP}$, and the case $Q=d$ (fullness) is expected to be polynomial (it is, if C676 holds: $Q=d$ implies $\nu_{\mathrm{ind}}=d$, checked on all random tight supports over $\mathbb F_2$ and $\mathbb F_3$).
+So the instances of Theorem~\ref{thm:r136}, whose deficiency grows with the number of clauses, are necessarily far from full; in particular gadgets whose smallest dimension equals the target cannot be NP-hard unless $\mathrm{P}=\mathrm{NP}$, and the case $Q=d$ (fullness) is expected to be polynomial (it is if $Q=d$ always implies $\nu_{\mathrm{ind}}=d$, which holds on all random tight supports we checked over $\mathbb F_2$ and $\mathbb F_3$).
 
 
 \paragraph{Lemma F and the conditional route.} The following theorem is proved, over every field, in Appendix~B of the companion paper~\cite{Sub}, which also contains computer checks for $d\le6$.
 \begin{theorem}[Lemma F]\label{thm:lemmaF}
 Over every field, if $Q(T)=d$ for a tensor $T$ with tight support of degree $2$ whose first coordinate takes $d$ values, then the support has a perfect induced matching.
 \end{theorem}
-\begin{theorem}[R209, conditional]\label{thm:condK}
-Fix a field $F$. Suppose Lemma~K holds over $F$ for tight supports in which every coordinate value lies in at most two cells: if $Q_F(T_Z)<d$, where $d$ is the number of first-coordinate values of $Z$, then $Q_F(T_{Z-G})=Q_F(T_Z)$ for some first-coordinate group $G$. Then $Q_F(T_Z)=\nu_{\mathrm{ind}}(Z)$ for all such supports (C642), and computing the subrank of order-$3$ tensors over $F$ is NP-hard.
+\begin{theorem}[conditional]\label{R209}\label{thm:condK}
+Fix a field $F$. Suppose Lemma~K holds over $F$ for tight supports in which every coordinate value lies in at most two cells: if $Q_F(T_Z)<d$, where $d$ is the number of first-coordinate values of $Z$, then $Q_F(T_{Z-G})=Q_F(T_Z)$ for some first-coordinate group $G$. Then $Q_F(T_Z)=\nu_{\mathrm{ind}}(Z)$ for all such supports (Conjecture~(Q)), and computing the subrank of order-$3$ tensors over $F$ is NP-hard.
 \end{theorem}
 \begin{proof}
 A tight support is linear (two cells agreeing in two coordinates agree in the third), and deleting groups keeps tightness and degree~$2$. Always $Q_F(T_Z)\ge\nu_{\mathrm{ind}}(Z)$. Induct on $d$: if $Q_F(T_Z)=d$, Theorem~\ref{thm:lemmaF} gives $\nu_{\mathrm{ind}}(Z)=d$; otherwise delete a group $G$ with $Q_F(T_{Z-G})=Q_F(T_Z)$ and use $\nu_{\mathrm{ind}}(Z)\ge\nu_{\mathrm{ind}}(Z-G)$ (an induced matching of $Z-G$ is induced in $Z$, the cells of $G$ having an unused first coordinate). NP-hardness follows from Theorem~\ref{thm:r136}.
 \end{proof}
-For NP-hardness it suffices to prove Lemma~K on supports whose bipartite graph of second- and third-coordinate values (one edge per cell) is a forest: recolouring the variable cycles of the construction of Theorem~\ref{thm:r136} makes every hard instance of this kind (R218; proof in the companion paper on subrank).
+For NP-hardness it suffices to prove Lemma~K on supports whose bipartite graph of second- and third-coordinate values (one edge per cell) is a forest: recolouring the variable cycles of the construction of Theorem~\ref{thm:r136} makes every hard instance of this kind (proof in the companion paper on subrank).
 Constant thresholds ($Q(T)\ge r$ over $\mathbb F_q$ for fixed $q,r$ is polynomial) and W[1]-hardness of $Q(T)\ge r$ with the order part of the input are proved in~\cite{Sub}.
 
 \section{Discussion: consequences for lower-bound methods}
 \paragraph{How the measures are used.} The quantities studied here enter lower-bound arguments as intermediaries: slice and partition rank bound cap sets and sunflower-free sets (Tao, Naslund--Sawin), geometric and analytic rank bound subrank and independence numbers (Kopparty--Moshkovitz--Zuiddam), strength controls the structure of polynomials (Ananyan--Hochster, Schmidt), and subrank, asymptotic subrank and the quantum or support functionals measure how useful a tensor is as an intermediate tensor in the laser method for matrix multiplication. In each case a target quantity is bounded by evaluating or estimating a tensor measure on a specific, highly structured tensor.
 \paragraph{What our results say.} On explicit families of $\{0,1\}$ tensors (graph and hypergraph tensors with private indices) the one-shot measures considered are NP-hard to compute, and all except subrank at order $3$ (open) are NP-hard to approximate within constants (growing linearly with the order for slice rank, partition rank and geometric rank; halved for strength and border strength); border slice rank and border partition rank behave like their one-shot versions, and every fixed tensor power is NP-hard to compute exactly. On the tight families of $3$-tensors the asymptotic slice rank and geometric rank can be approximated to any precision in polynomial time, by Strassen's formula for tight $3$-tensors. Hence, unless $\mathrm{P}=\mathrm{NP}$, there is no polynomial-time algorithm that evaluates any of these one-shot measures, even approximately, on all inputs; uses of these measures must exploit the structure of the tensor at hand. On the other hand the asymptotic quantities, which are the ones relevant for the laser method and for asymptotic spectra, are not obstructed by our reductions: on tight tensors they are easy. Section~\ref{sec:np} shows that the comparison between one-shot and asymptotic values is itself hard, and that near-maximal values of these measures are large properties that are hard to decide.
 \paragraph{Relation to barrier results.} Algebraic natural proofs argue about lower-bound methods that are themselves efficiently computable; hardness of border-type measures is a known source of limitations there (for instance, NP-hardness of border completion rank, Bl\"aser--Ikenmeyer--Jindal--Lysikov, ECCC TR18-064). Our results place slice rank, partition rank, geometric rank, strength, subrank and their border versions in the same category: as functions of an explicitly given tensor they are not efficiently computable unless $\mathrm{P}=\mathrm{NP}$. The complexity of border rank itself remains open, and Section~\ref{sec:open} records why our gadgets do not decide it. The dichotomy one-shot hard versus asymptotic easy on tight families is consistent with the role of asymptotic quantities in the barriers for the laser method.
-\paragraph{What is not implied.} None of these results gives a circuit lower bound, an improved bound on the matrix multiplication exponent, or a separation of complexity classes. They concern the computational complexity of evaluating tensor measures, not the strength of the lower bounds those measures can prove. All results are pending independent audit.
+\paragraph{What is not implied.} None of these results gives a circuit lower bound, an improved bound on the matrix multiplication exponent, or a separation of complexity classes. They concern the computational complexity of evaluating tensor measures, not the strength of the lower bounds those measures can prove.
 
 \section{Open problems}\label{sec:open}
 \begin{itemize}\setlength\itemsep{0pt}
-\item Subrank of 3-tensors: is it NP-hard? On the graph tensors $\nu(G)\le Q(T_G)\le\mathrm{VC}(G)$ and $Q=\nu$ in all computed cases (C572); the determinantal bound of R119 reduces to bipartite matching at order 3 and is not tight there.
-\item Order-3 subrank: two sufficient routes are open. (A) By Proposition~\ref{prop:r145} it suffices to prove the local lemma L$^*$. (B) It suffices to prove Lemma~K (if $Q<d$ for the $d$ values of one coordinate, one value can be deleted without lowering $Q$; true when some optimal restriction has diagonal group matrices) and Lemma~F ($Q=d$ implies an induced matching using all $d$ values; proved over every field in Theorem~\ref{thm:lemmaF}, pending audit, and independently checked for $d\le6$), by induction on $d$. Lemma~K is equivalent, for fixed $B,C$, to the linear dependence of the group matrices (R150). For route (A): The obstacles found so far: substitution alone certifies only an invariant exceeding $\nu_{\mathrm{ind}}$ by one per isolatable claw (already $7$ versus $6$ on the smallest gadget), and adding exact values or additivity rules for single local pieces (claws, a $4$-cycle with a pendant cell) does not close the gap; no polynomial-time computable upper bound can match $\nu_{\mathrm{ind}}$ on these instances unless $\mathrm{P}=\mathrm{NP}$. Linearity of the support cannot replace tightness: the Wagner-graph support has $\nu_{\mathrm{ind}}=2$ and $Q=3$ over $\mathbb F_2$ and $\mathbb F_3$. Equivalently: prove C642 ($Q=\nu_{\mathrm{ind}}$ on tight supports of degree $2$), which with Theorem~\ref{thm:r136} would make it NP-hard; the first open cases are odd cycles with balanced colourings (the $W$-components are settled by R142, Section~\ref{sec:q3}).
-\item Largeness of $\mathrm{GR}\ge(1-\varepsilon)n$ over a fixed $\mathbb F_q$ (C636).
+\item Subrank of 3-tensors: is it NP-hard? On the graph tensors $\nu(G)\le Q(T_G)\le\mathrm{VC}(G)$ and $Q=\nu$ in all computed cases; the determinantal bound of~\cite{Sub} reduces to bipartite matching at order 3 and is not tight there.
+\item Order-3 subrank: two sufficient routes are open. (A) By Proposition~\ref{prop:r145} it suffices to prove the local lemma L$^*$. (B) It suffices to prove Lemma~K (if $Q<d$ for the $d$ values of one coordinate, one value can be deleted without lowering $Q$; true when some optimal restriction has diagonal group matrices) and Lemma~F ($Q=d$ implies an induced matching using all $d$ values; proved over every field in Theorem~\ref{thm:lemmaF} and independently checked for $d\le6$), by induction on $d$. Lemma~K is equivalent, for fixed $B,C$, to the linear dependence of the group matrices. For route (A): The obstacles found so far: substitution alone certifies only an invariant exceeding $\nu_{\mathrm{ind}}$ by one per isolatable claw (already $7$ versus $6$ on the smallest gadget), and adding exact values or additivity rules for single local pieces (claws, a $4$-cycle with a pendant cell) does not close the gap; no polynomial-time computable upper bound can match $\nu_{\mathrm{ind}}$ on these instances unless $\mathrm{P}=\mathrm{NP}$. Linearity of the support cannot replace tightness: the Wagner-graph support has $\nu_{\mathrm{ind}}=2$ and $Q=3$ over $\mathbb F_2$ and $\mathbb F_3$. Equivalently: prove Conjecture~(Q) ($Q=\nu_{\mathrm{ind}}$ on tight supports of degree $2$), which with Theorem~\ref{thm:r136} would make it NP-hard; the first open cases are odd cycles with balanced colourings (the $W$-components are settled by Theorem~\ref{R142}, Section~\ref{sec:q3}).
+\item Largeness of $\mathrm{GR}\ge(1-\varepsilon)n$ over a fixed $\mathbb F_q$.
 \item Border rank: its complexity is open; the lower bound $\mathrm{GR}\le$ border rank cannot be matched by slice decompositions on private-index gadgets.
 \item Chow rank (two-slice strength) of cubics: is $\mathrm{Chow}(f_T)=R(T)$ for block-trilinear cubics? (True in all small cases computed; $R/4\le\mathrm{Chow}\le R$ in characteristic $\ne2$.)
-\item Question 6.1 of~\cite{ChenZhao} ($\mathrm{str}(f_T)=\prk(T)$?), which would remove the factor 2 in R116.
-\item Constant-factor hardness of $\sr(T^{\otimes2})$ (padding gives only exact hardness). For hypergraph tensors $\sr(T_H^{\otimes2})=\tau(H^2)$ and $\tau(H\times H')\ge\max(\tau\nu',\nu\tau')$, but $\tau(H^2)$ is not determined by $\tau(H)$ (C582, F054).
-\item Geometric rank versus slice covering number for generic coefficients on antichain supports (R108; the Levi-Civita tensor shows coefficients matter).
-\item A characteristic-0 tensor $A$ with $Q(W\oplus A)=Q(A)+2$ (R138 is over $\mathbb F_2$; Chen--Ye~\cite{ChenYe} show that gaps in subrank additivity are at most quadratic).
+\item Question 6.1 of~\cite{ChenZhao} ($\mathrm{str}(f_T)=\prk(T)$?), which would remove the factor 2 in Theorem~\ref{R116}.
+\item Constant-factor hardness of $\sr(T^{\otimes2})$ (padding gives only exact hardness). For hypergraph tensors $\sr(T_H^{\otimes2})=\tau(H^2)$ and $\tau(H\times H')\ge\max(\tau\nu',\nu\tau')$, but $\tau(H^2)$ is not determined by $\tau(H)$.
+\item Geometric rank versus slice covering number for generic coefficients on antichain supports (Theorem~\ref{R108}; the Levi-Civita tensor shows coefficients matter).
+\item A characteristic-0 tensor $A$ with $Q(W\oplus A)=Q(A)+2$ (Proposition~\ref{R138} is over $\mathbb F_2$; Chen--Ye~\cite{ChenYe} show that gaps in subrank additivity are at most quadratic).
 \end{itemize}
 
 \appendix
-\section{Computational checks}
-Exact partition rank over $\mathbb F_2$ by SAT (all bipartitions, all multisets of term types; archive scripts \texttt{experiments/s22/r537\_copy.py}, \texttt{r538\_check.py}): $d=4$: 320 random $T$ with $n\le4$, 30 adversarial $T$ supported on the $z$-indices of a random linear form, 5 dense $n=4$; $d=5$: 115 random $T$ with $n\le3$. In all 470 cases $\prk(C_k(T))=\sr(T)$.
+\section{Computational checks}\label{app:comp}
+Scripts are in the folder \texttt{experiments/s22} of the accompanying repository.
 
-Further checks: labelled gadgets and gap bounds (\texttt{r541\_gap.py}, \texttt{r542\_*.py}); graph instances for R100--R101 (\texttt{r555\_graph.py}, \texttt{r557\_dcol.py}); point counts for geometric rank (\texttt{r565\_gr.py}, \texttt{r566\_gr.py}); exact counts and the trace construction for analytic rank (\texttt{r568\_count.py}, \texttt{r569\_ext.py}).
+Exact partition rank over $\mathbb F_2$ by SAT (all bipartitions, all multisets of term types; scripts \texttt{r537\_copy.py}, \texttt{r538\_check.py}): $d=4$: 320 random $T$ with $n\le4$, 30 adversarial $T$ supported on the $z$-indices of a random linear form, 5 dense $n=4$; $d=5$: 115 random $T$ with $n\le3$. In all 470 cases $\prk(C_k(T))=\sr(T)$.
+
+Further checks: labelled gadgets and gap bounds for 9 formulas (Section~\ref{sec:direct}; \texttt{r541\_gap.py}, \texttt{r542\_*.py}); graph instances for Theorems~\ref{R100}--\ref{R101} (\texttt{r555\_graph.py}, \texttt{r557\_dcol.py}); point counts for geometric rank (\texttt{r565\_gr.py}, \texttt{r566\_gr.py}); exact counts and the trace construction for analytic rank (\texttt{r568\_count.py}, \texttt{r569\_ext.py}).
 
 \begin{thebibliography}{99}\small
-\bibitem{Aharoni} R.~Aharoni, Ryser's conjecture for tripartite 3-graphs, Combinatorica 21 (2001) 1--4.
-\bibitem{AH} T.~Ananyan, M.~Hochster, Small subalgebras of polynomial rings and Stillman's conjecture, J.\ Amer.\ Math.\ Soc.\ 33 (2020) 291--309.
+\bibitem{Aharoni} R.~Aharoni, Ryser's conjecture for tripartite 3-graphs, Combinatorica 21 (2001).
+\bibitem{AH} T.~Ananyan, M.~Hochster, Small subalgebras of polynomial rings and Stillman's conjecture, J.\ Amer.\ Math.\ Soc.\ 33 (2020).
 \bibitem{AKZ} K.~Adiprasito, D.~Kazhdan, T.~Ziegler, On the Schmidt and analytic ranks for trilinear forms, arXiv:2102.03659.
-\bibitem{AS1502} arXiv:1502.03316.
 \bibitem{Berczi} K.~B\'erczi et al., Global and fixed-terminal cuts in digraphs, arXiv:1612.00156.
 \bibitem{BILPS} M.~Bl\"aser, C.~Ikenmeyer, V.~Lysikov, A.~Pandey, F.-O.~Schreyer, Variety membership testing, algebraic natural proofs, and geometric complexity theory, SODA 2021; arXiv:1911.02534.
 \bibitem{BKW} C.~Brand, P.~Kaski, J.~Wang, Partition rank and algebraic circuit lower bounds, ESA 2026, LIPIcs 388, 63:1--63:13; arXiv:2607.02241.
@@ -485,21 +495,22 @@ Further checks: labelled gadgets and gap bounds (\texttt{r541\_gap.py}, \texttt{
 \bibitem{ChenYe} Q.~Chen, K.~Ye, Bounds for geometric rank in terms of subrank, arXiv:2506.16132.
 \bibitem{ChenZhao} Q.~Chen, Y.~Zhao, Lower bounds on the strength of the determinant, arXiv:2607.21015.
 \bibitem{CVZ} M.~Christandl, P.~Vrana, J.~Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851.
-\bibitem{DS} I.~Dinur, S.~Safra, On the hardness of approximating minimum vertex cover, Ann.\ of Math.\ 162 (2005) 439--485.
+\bibitem{DS} I.~Dinur, S.~Safra, On the hardness of approximating minimum vertex cover, Ann.\ of Math.\ 162 (2005).
 \bibitem{GJ} M.~R.~Garey, D.~S.~Johnson, Computers and Intractability, Freeman, 1979.
 \bibitem{GS} V.~Guruswami, R.~Saket, On the inapproximability of vertex cover on $k$-partite $k$-uniform hypergraphs, ICALP 2010.
-\bibitem{GW} W.~T.~Gowers, J.~Wolf, Linear forms and higher-degree uniformity for functions on $\mathbb F_p^n$, Geom.\ Funct.\ Anal.\ 21 (2011) 36--69.
-\bibitem{HSS} E.~Hazan, S.~Safra, O.~Schwartz, On the complexity of approximating $k$-set packing, Comput.\ Complexity 15(1) (2006) 20--39.
+\bibitem{GSS} V.~Guruswami, S.~Sachdeva, R.~Saket, Inapproximability of minimum vertex cover on $k$-uniform $k$-partite hypergraphs, ECCC TR13-071 (2013).
+\bibitem{GW} W.~T.~Gowers, J.~Wolf, Linear forms and higher-degree uniformity for functions on $\mathbb F_p^n$, Geom.\ Funct.\ Anal.\ 21 (2011).
+\bibitem{HSS} E.~Hazan, S.~Safra, O.~Schwartz, On the complexity of approximating $k$-set packing, Comput.\ Complexity 15(1) (2006).
 \bibitem{JN} M.~Juvekar, A.~Nadjimzadah, Notions of tensor rank, Online J.\ Anal.\ Comb.\ 18 (2023).
 \bibitem{Karam} T.~Karam, Simple proofs for lattice coverings and sparse tensors, arXiv:2311.03344.
 \bibitem{KMZ} S.~Kopparty, G.~Moshkovitz, J.~Zuiddam, Geometric rank of tensors and subrank of matrix multiplication, Discrete Analysis 2023:1.
 \bibitem{Naslund} E.~Naslund, The partition rank of a tensor and $k$-right corners in $\mathbb F_q^n$, J.\ Combin.\ Theory Ser.\ A (2020).
-\bibitem{RR} A.~A.~Razborov, S.~Rudich, Natural proofs, J.\ Comput.\ System Sci.\ 55 (1997) 24--35.
+\bibitem{RR} A.~A.~Razborov, S.~Rudich, Natural proofs, J.\ Comput.\ System Sci.\ 55 (1997).
 \bibitem{SawinTao} T.~Tao, W.~Sawin, Notes on the `slice rank' of tensors, blog post (2016).
-\bibitem{Schmidt} W.~M.~Schmidt, The density of integer points on homogeneous varieties, Acta Math.\ 154 (1985) 243--296.
+\bibitem{Schmidt} W.~M.~Schmidt, The density of integer points on homogeneous varieties, Acta Math.\ 154 (1985).
 \bibitem{Scoring} E.~Hemaspaandra, H.~Schnoor, Complexity dichotomies for unweighted scoring rules, arXiv:1604.05264.
 \bibitem{SS} S.~Sachdeva, R.~Saket, Nearly optimal NP-hardness of vertex cover on $k$-uniform $k$-partite hypergraphs, arXiv:1105.4175.
-\bibitem{Strassen91} V.~Strassen, Degeneration and complexity of bilinear maps: some asymptotic spectra, J.\ reine angew.\ Math.\ 413 (1991) 127--180.
+\bibitem{Strassen91} V.~Strassen, Degeneration and complexity of bilinear maps: some asymptotic spectra, J.\ reine angew.\ Math.\ 413 (1991).
 \bibitem{Sub} On the complexity of tensor subrank, companion paper (2026).
 \bibitem{Tao} T.~Tao, A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound, blog post (2016).
 \end{thebibliography}

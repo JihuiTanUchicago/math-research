@@ -635,3 +635,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R218 <- R136 (Appendix A construction, recoloured), Lemma F (R172), Theorem condK; used to restrict C698 to acyclic supports.
 - R219 <- R119 (border part), R120, R125.
 - R219: duplicate of R121(a).
+- R220 <- (none; linear algebra); used by R138 (upper bound).
