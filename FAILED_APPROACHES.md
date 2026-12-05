@@ -773,3 +773,10 @@ Field multiplication passes 3n only over F_2 through the code argument (F132), a
 fields. Passing 3n field-independently inside this scheme needs Q2': an explicit tensor whose restrictions
 (id x beta x gamma)T to n x t x t, t = O(sqrt n), all have rank >= (1 + eps) n + 2t (true for random tensors by counting;
 a rigidity-type problem). Details: proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md, Section 7.
+
+## F134 (rounds 1078-1080): joint-support arguments do not give a linear gain over the code bound for mu_2(n) (queue item 40)
+The tight-support lemma (R236: weight-n supports of the A-code are information sets of the B- and C-codes) constrains only
+words of weight exactly n. Once r >= N_q(n, n+1) the three codes can have distance n+1 and only the weak condition
+"every support contains an information set" remains, which near-random codes satisfy. Data: N_2(n, n) = 3, 6, 8, 13
+(n = 2..5), N_2(5,6) = 14, N_2(6,7) = 17. So the method gives additive O(1) gains (as at n = 4, mu_2(4) = 9 > 8), not
+(3.5276 + eps) n. With F132 and F133 this closes item 40. Details: proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md, Sections 8, 9.

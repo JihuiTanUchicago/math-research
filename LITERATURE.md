@@ -437,3 +437,7 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Raz, Tensor-rank and lower bounds for arithmetic formulas, STOC 2010 / ECCC TR10-002.
 - Brown, Dobkin, IEEE Trans. Comput. 1980: 3.52n for polynomial multiplication over F_2 via codes; Kaminski, Bshouty, J. ACM 1989: M_q(n) >= 3n - o(n); Boyar, Find (arXiv 1407.6169): bilinear circuits for multiplication in F_{2^n} need >= 3.52n multiplications.
 - Landsberg, Michalek: explicit border rank 2.02n via border substitution (arXiv 1912.11927).
+
+## Round 1080: resolution over parities (queue item 41)
+- Itsykson, Sokolov 2014 (Res(+)); Efremenko, Garlik, Itsykson, STOC 2024 (bottom-regular); Alekseev, Itsykson, ECCC TR24-128 and STOC 2025 (top-regular, bounded depth via games); ECCC TR25-039 (amortized closure, depth N log N); Bhattacharya, Chattopadhyay, arXiv 2507.23008 (depth nearly quadratic); Efremenko, Itsykson, ECCC TR25-188 (SETH for depth-n); Byramji, Impagliazzo, arXiv 2511.20023 (bit PHP); Itsykson, Knop, ECCC TR25-116 (supercritical tradeoff); ECCC TR26-007 (conditional polynomial depth).
+- Candidate for comparison not chosen: Chen, Tal, Wang, ECCC TR26-039 (super-quadratic lower bounds for THR o THR via the algorithmic method); Chen, arXiv 1805.10698.

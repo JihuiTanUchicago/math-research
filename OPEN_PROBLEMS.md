@@ -681,3 +681,9 @@ rank-r decomposition force mu_2(n) >= (3.5276 + eps) n? Q2: an explicit 0/1 tens
 field. proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md.
 C1074 update (round 1075): code amplification is capped at a factor g_2 = 4.40 per order (F132); field multiplication has rank near 2n to 3n over large fields, so Q2 needs a different family.
 C1074 update (round 1077): inside the substitution scheme, Q2 is equivalent to Q2' (restriction-robust rank: explicit T with all restrictions (id x beta x gamma)T to n x t x t, t = O(sqrt n), of rank >= (1 + eps) n + 2t); true for random T by counting; F133.
+C1074 status (round 1080): item 40 closed (F132, F133, F134, R236); Q1 and Q2' remain open, no route.
+
+## C1080: Res(+) lower bounds beyond depth about N^2 (round 1080, queue item 41)
+Exponential lower bounds for Res(+) are known for regular, top-regular and bounded-depth fragments (depth up to nearly N^2)
+and SETH-type for depth n; general Res(+) is open. Target: identify the exact point where closure-based arguments stop and
+test a strengthening. proofs/RES_PARITY_CLAUDE.md.

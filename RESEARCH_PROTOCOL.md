@@ -354,7 +354,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    item is low; consistency of THEOREM_REGISTRY rows R141, R229-R235 with the final paper labels and of README is cheap and
    protects the finished work. Round 996: R141, R229, R230 rows and README updated to the final labels.
 
-40. ACTIVE from round 1074 (budget 10 rounds, 1074-1083; opened on the user's instruction of 2026-12-05 to stop
+40. CLOSED round 1080 (F132 code amplification capped; F133 substitution ceiling and Q2'; R236 tight-support lemma with a joint-support proof of mu_2(4) >= 9; F134 tight-support gains are additive O(1); no route to a linear gain over 3.5276n or a field-independent (3+eps)n). Was: ACTIVE from round 1074 (budget 10 rounds, 1074-1083; opened on the user's instruction of 2026-12-05 to stop
    maintenance-only rounds and choose a route toward P vs NP after studying open-goat/pequalnp-proofs): explicit tensor
    rank lower bounds beyond the 3n ceiling (Strassen / Raz route to arithmetic formula lower bounds). Topic check: the
    pequalnp project has no viable end-to-end route (its Evasion chain reduces P != NP to an alternation-speedup hypothesis
@@ -364,3 +364,12 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    by the code argument (known), while the TCS statements of "best explicit 3n - o(n)" are field-independent; target
    (a) a multi-directional / star-product code bound beating 3.5276n for mu_2(n), (b) a field-independent (3+eps)n.
    Rules for the item: every round produces a lemma, a computation or a FAILED_APPROACHES entry; no maintenance-only rounds.
+41. ACTIVE from round 1080 (budget 10 rounds, 1080-1089): lower bounds for resolution over parities, Res(+) (Itsykson-Sokolov),
+   the simplest fragment of AC0[2]-Frege without superpolynomial lower bounds; a step on the proof-complexity route to
+   NP != coNP (hence P != NP). Topic check: item 40 closed without a route to a linear gain; among the two candidates
+   (Williams' algorithmic method for THR o THR, Res(+)), Res(+) has a fast-moving frontier with incremental targets
+   (regular, top-regular, bounded depth up to about N^{2-eps}, SETH-type for depth n) and computable small cases, and it
+   overlaps the pequalnp ProofComplexity front (linear clauses) and our F131 analysis of algebraic proof systems.
+   Notes: proofs/RES_PARITY_CLAUDE.md. Round 1080: literature map and an exact parity-decision-tree depth solver
+   (tree-like Res(+) depth) for small CNFs (experiments/s28/r1080_pdt.py). First target: locate exactly where the
+   closure / lifting technique stops at depth about N^2 and state it as a ceiling, then test a strengthening.

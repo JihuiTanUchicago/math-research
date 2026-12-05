@@ -1,0 +1,9 @@
+PHP 3->2 (n=6): DT depth 4, PDT depth 4
+random 3-CNF n=6 m=30 seed 0: DT 4, PDT 4
+random 3-CNF n=6 m=30 seed 1: DT 4, PDT 4
+random 3-CNF n=6 m=30 seed 2: DT 4, PDT 4
+random 3-CNF n=6 m=32 seed 3: DT 4, PDT 4
+random 3-CNF n=6 m=31 seed 4: DT 4, PDT 4
+random 3-CNF n=7 m=43 seed 0: DT 4, PDT 4
+random 3-CNF n=7 m=40 seed 1: DT 4, PDT 4
+random 3-CNF n=7 m=41 seed 2: DT 4, PDT 4

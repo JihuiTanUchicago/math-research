@@ -1,0 +1,35 @@
+# Lower bounds for resolution over parities, Res(+) (queue item 41)
+
+Opened round 1080. Lines of a Res(+) proof are disjunctions of F_2-linear equations; it is a subsystem of AC0[2]-Frege
+(Itsykson-Sokolov 2014; also called ResLin, Raz-Tzameret). Superpolynomial lower bounds for general Res(+) are open.
+Route relevance: superpolynomial lower bounds for every propositional proof system are equivalent to NP != coNP
+(Cook-Reckhow), which implies P != NP; Res(+) is the frontier just above resolution where linear algebra enters.
+Calibration warning, as for item 40: a lower bound for Res(+) is a step, not a route to NP != coNP by itself.
+
+## 1. Literature map (round 1080)
+
+| Subsystem | Result | Source |
+|---|---|---|
+| tree-like Res(+) | exponential lower bounds; general techniques via parity decision trees | Itsykson-Sokolov 2014; Beame-Koroth 2023; Chattopadhyay et al. |
+| bottom-regular Res(+) | first exponential lower bound | Efremenko-Garlik-Itsykson, STOC 2024 |
+| top-regular Res(+) | exponential lower bound (answers Gryaznov-Pudlak-Talebanfard) | Alekseev-Itsykson (ECCC TR24-128) |
+| depth-bounded Res(+) | exponential for depth about N log log N, then N log N (amortized closure), then exp(N^eps) up to depth nearly N^2 | Alekseev-Itsykson STOC 2025; ECCC TR25-039; Bhattacharya-Chattopadhyay (arXiv 2507.23008) |
+| depth-n Res(+) | SETH-type lower bounds | Efremenko-Itsykson, ECCC TR25-188 |
+| bit pigeonhole in bounded-depth Res(+) | lower bounds for depth N^{1.5-eps} | Byramji-Impagliazzo, arXiv 2511.20023 |
+| size-depth tradeoff | supercritical tradeoff for Res(+) | Itsykson-Knop, ECCC TR25-116 |
+| general Res(+) | open; conditional polynomial-depth lower bound for CBPHP | ECCC TR26-007 |
+
+## 2. Round 1080 instrument
+
+experiments/s28/r1080_pdt.py computes the exact depth of parity decision trees (equivalently tree-like Res(+)
+refutation depth) and of ordinary decision trees for the falsified-clause search problem, by memoised search over
+affine subspaces given as point bitmasks (feasible up to about n = 7). Results (r1080_pdt.txt): PHP(3 -> 2) and nine
+random unsatisfiable 3-CNFs with n = 6, 7 all have DT depth 4 = PDT depth 4. So small dense instances show no parity
+advantage; the instrument is only useful on structured families (Tseitin-type, lifted formulas), where parity queries
+change the picture, and at sizes beyond exhaustive search it gives nothing. Calibration only.
+
+## 3. First target
+
+Locate where the closure / lifting technique of the bounded-depth results stops (depth about N^2 for lifted Tseitin
+and similar formulas) and write it as a ceiling statement; then test one strengthening (amortized closure with a
+different potential, or a different gadget) on the smallest instance where the ceiling bites.
