@@ -1979,3 +1979,7 @@ Self-critique: (1) R235 still lacks a second audit run (not run from this sessio
 ## Round 1040 (minimal mode)
 Topic check: no queue item active; commits by other surfaces since round 1039: none; pequalnp recheck: HEAD 2ca68ca, 141224 paths, matches: lean/PEqualNP/Defs/TensorRank.lean ; no new research idea for (H_F), C572 or C991.
 Self-critique: (1) R235 still lacks a second audit run (not run from this session). (2) pequalnp comparison is by file names only. (3) Holding pattern continues without owner input.
+
+## Round 1041 (minimal mode)
+Topic check: no queue item active; commits by other surfaces since round 1040: none; no new research idea for (H_F), C572 or C991.
+Self-critique: (1) R235 still lacks a second audit run (not run from this session). (2) Next pequalnp recheck in round 1042 (last: 2ca68ca, 141224 paths). (3) Holding pattern continues without owner input.
