@@ -677,3 +677,8 @@ already have matching number >= r). Item 20 closed in its first round.
 For the triangle the R100 graph tensor is the W tensor (after relabelling), with border subrank 1, while VC = GR = 2.
 Geometric rank is not tight for border subrank on graph tensors; the graph-tensor route cannot give hardness of border
 subrank at order 3 (border subrank there may equal the polynomial matching number). proofs/BORDER_SUBRANK_ORDER3_CLAUDE.md.
+
+## F124 (round 934): no route to order-3 hardness of border subrank found (queue item 22)
+Graph tensors fail (F123); private-index constructions and flattenings of R219's order-4 tensors have polynomial (border)
+subrank by Theorem TH with k = 2; combinatorial degenerations lack a matching upper bound on known hard classes.
+proofs/BORDER_SUBRANK_ORDER3_CLAUDE.md.

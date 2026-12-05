@@ -219,10 +219,19 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    approximating order-3 subrank. Impact of (a) moderate, probability high; (b) high impact, low probability (the gap
    needed is large). Start with (a) and the exact constant.
 
-22. ACTIVE from round 932 (budget 10 rounds, 932-941). Topic check (round 931): border subrank at order 3. R219 settles
+22. CLOSED round 934 (F123, F124: no order-3 class for border subrank hardness). Was: ACTIVE from round 932 (budget 10 rounds, 932-941). Topic check (round 931): border subrank at order 3. R219 settles
    order >= 4; at order 3 the border subrank of degree-two tight supports can exceed nu_ind (<2,2,2>: 3 > 2), so a hardness
    proof needs a different combinatorial quantity: the largest combinatorial degeneration to a matching (Strassen's
    combinatorial degeneration, a lower bound on border subrank) versus an upper bound valid for border subrank (geometric
    rank, support functionals). Target: find a support class where these coincide and the combinatorial quantity is NP-hard
    (e.g. the R136 gadget or an antichain class where GR = slice cover, C565/C576, R103, R107). Impact high (complexity of
    border subrank at order 3 is open, like border rank), probability low-moderate.
+
+23. ACTIVE from round 935 (budget 10 rounds, 935-944): Q(<4,4,4>) in [9, 12], lower bound side. Topic check (round 934):
+   the first unknown exact subrank of a matrix multiplication tensor; Q(<4,4,4>) >= 10 would show that subrank exceeds the
+   induced matching number for matrix multiplication (a natural question after Q(<3,3,3>) = 6 = nu_ind), and Q <= 11 is
+   the parked route A (F114). New angle: numerical optimisation over the reals/complex numbers of
+   ||(A (x) B (x) C)<4,4,4> - <10>||^2 with norm control (bounded entries, to avoid converging to border solutions, since
+   the border subrank is 12), followed by rational reconstruction of any exact-looking solution and an exact check;
+   then, if found, a field-independent verification. Literature: no exact value of Q(<4,4,4>) known (round 913 search,
+   KMZ bounds). Probability of a lower bound 10: low-moderate; cost of the numerical test: 1-2 rounds.

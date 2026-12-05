@@ -2317,3 +2317,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 931: item 21 closed (constant factor trivial, gap route impossible); R219 NP-hardness of border subrank at order >= 4 (paper Corollary cor:hard, abstract); README status sentence; item 22 opened (border subrank at order 3).
 - Round 932: literature check for R219 (no prior hardness of border subrank); item 22 plan and C932 (border subrank of graph tensors = VC?); pequalnp recheck.
 - Round 933: C932 false (triangle graph tensor = W, border subrank 1 < VC 2), F123.
+- Round 934: item 22 closed (F124: no order-3 class for border subrank hardness); item 23 opened (numerical search for Q(<4,4,4>) >= 10); pequalnp recheck.

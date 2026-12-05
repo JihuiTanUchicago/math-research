@@ -1551,3 +1551,7 @@ Self-critique: (1) For non-bipartite G, border subrank might be strictly between
 ## Round 933
 Topic check: item 22 round 2: C932 refuted by the triangle (its graph tensor is W, border subrank 1 < VC = 2), F123; graph tensors cannot give border-subrank hardness; next: search for another order-3 class or settle border Q(T_G) = nu(G).
 Self-critique: (1) The refutation uses the standard fact that W does not degenerate to <2>; correct but should cite (e.g. BCS97 or CGZ on W). (2) Item 22 now lacks a candidate class; if round 934 finds none, close the item early. (3) The R100 construction's coefficients (all 1) were used; for other coefficients the triangle tensor is still in the W orbit (rescaling), so the refutation holds for all nonzero coefficients.
+
+## Round 934
+Topic check: item 22 closed: flattenings and private-index constructions make (border) subrank a bipartite matching number (polynomial, Theorem TH with k = 2), graph tensors fail (F123), so no order-3 class for border-subrank hardness (F124); item 23 opened: numerical search for Q(<4,4,4>) >= 10 with norm control; pequalnp recheck done.
+Self-critique: (1) Three items (20-22) closed within one to three rounds each; quick closure is correct when the idea is refuted, but the queue now needs a target with a real chance. (2) Numerical optimisation will tend to find border solutions (border subrank 12); norm control must be strict and any 'solution' must be checked exactly. (3) A restriction found over the reals may not exist over every field; the claim must name its field.

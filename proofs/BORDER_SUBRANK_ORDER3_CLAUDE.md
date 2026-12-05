@@ -37,3 +37,14 @@ hardness of border subrank. Recorded as F123.
 Next (934): look for order-3 classes where border subrank equals an NP-hard combinatorial quantity with both bounds
 available: e.g. tensors whose support is a tight set with a known combinatorial degeneration structure; or prove the
 negative statement 'border Q(T_G) = nu(G)' for graph tensors (would be a clean theorem, but gives no hardness).
+
+## Round 934: no order-3 class found; item 22 closed
+(i) Flattening the order-4 T_H of R219 (merge coordinates 1 and 2) gives T' = sum_e (u_{e1} (x) u_{e2}) (x) u_{e3} (x) w_e, an
+order-3 tensor of the form 'bipartite graph with private indices' (pairs (e1, e2) versus e3, private w_e): by Theorem TH with
+k = 2, Q(T') = border Q(T') = the bipartite matching number of that graph, computable in polynomial time. Flattening destroys
+hardness.
+(ii) Any order-3 tensor with a private index per cell is of this form, so R119 (k = 2) makes its (border) subrank a bipartite
+matching number: polynomial.
+(iii) The combinatorial-degeneration lower bound has no matching upper bound on a hard class: geometric rank fails on graph
+tensors (F123), and on degree-two tight supports border subrank exceeds nu_ind (<2,2,2>).
+No candidate class; item 22 closed (F124). The complexity of border subrank at order 3 remains open.
