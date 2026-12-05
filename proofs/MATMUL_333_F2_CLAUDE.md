@@ -21,3 +21,22 @@ a rank-decomposition of the slice) and with substitution.
    <3,3,3>) as constraints; measure the bound.
 3. Combine with the substitution / backtracking scheme of Wang (one restriction class at a time) and look for the classes
    where the joint conditions cut.
+
+## 3. Round 1084: tight support for rank-deficient slices
+
+Lemma (slice-rank-weighted tight support). Let T in A (x) B (x) C, x in A^* with k = rank T(x), and
+T = sum_{l <= r} a_l (x) b_l (x) c_l. If the support S of (x(a_l))_l has exactly k elements, then {b_l : l in S} is a basis
+of the B-support of T(x) (the least U with T(x) in U (x) C) and {c_l : l in S} a basis of its C-support.
+Proof: T(x) = sum_{l in S} x(a_l) b_l (x) c_l has rank k = |S|; the b_l (l in S) span a space containing the B-support,
+of dimension <= k = dim(B-support); so they form a basis of it. Same for C. QED. (Classical in substance; R236 is the
+case of full-rank slices.)
+
+Consequence for <3,3,3>. For X = u v^T of rank 1, the slice is the bilinear form (Y, Z) -> tr(X Y Z) = v^T Y Z u, whose
+B-support is {Y -> v^T Y w : w in F_2^3}, i.e. the rank-one functionals with left factor v (dimension 3), and whose C-support
+is {Z -> w'^T Z u}. So if a(X) has weight exactly 3 for X = u v^T, the three b_l on its support are rank-one functionals
+v (x) w_l with w_1, w_2, w_3 independent, and the three c_l are w'_l (x) u. Rank-one X with weight exactly 3 therefore
+force rank-one factors on the other sides, which is the structure behind Blaser-type arguments.
+
+pequalnp check (round 1084): HEAD 0ead441, 142618 paths; its ProofComplexity front defines Res(+) exactly as
+Itsykson-Sokolov (LinEq, LinClause, IsLinResolvent, derivations with weakening; Defs/ProofComplexityLin.lean) and holds
+72 statement files; no overlap with item 42.
