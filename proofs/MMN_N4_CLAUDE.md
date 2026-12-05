@@ -128,3 +128,25 @@ by KMZ Theorem 6.1: Q(<n-1,n,n>) <= n(n-1) - floor((n-1)^2/4) (5, 10, 16 for n =
 "a rectangular formula was not found" was wrong. Reviewer's extra data: 4 <= Q(<3,3,2>) <= 5 over every field; F_2
 SAT for r = 5 undecided in 500 s.
 Lesson: a literature check on the corollary before registering would have caught this (KMZ Section 6).
+
+## Auditor revision (2026-12-05, second AI audit, recurring audit session, checklist item 26c-5a)
+
+Nothing above was changed. Verdict for R215 (round 883) and for the statements of rounds 881, 882, 884, 885 (a):
+second AI audit: no gap found. Remarks (details and tests: audits/AUDIT_MMN_N4_CLAUDE.md, audits/scripts/audit_mmn_n4.py).
+1. Order of the reductions in the proof of R215. Dieudonne's equality case must be applied over F itself (to get u in
+   F^n with V = {Phi : Phi u = 0}); only then extend scalars. A space of singular matrices over a finite field need
+   not stay singular over the closure, so the two sentences of the proof cannot be exchanged. For linear subspaces the
+   equality case holds over every field; for n = 3 over F_2 the auditor confirmed it exhaustively (788035 subspaces of
+   dimension 6 in M_3(F_2); exactly 14 consist of singular matrices: 7 common kernels, 7 common cokernels).
+2. "A connected group acting on a finite set acts trivially" (the point of the round 892 review): alternatively no
+   topology is needed. SL_{n-1}(F) is a perfect group for an algebraically closed F and n - 1 >= 2, the image of the
+   permutation action on the r lines is a finite group, and the kernel N is a normal subgroup of finite index; since
+   PSL_{n-1}(F) is an infinite simple group, N is everything. The direct proof of round 892 (slice ranks) needs none
+   of this.
+3. Round 884 (1): the dimension bound is garbled in the text. Correct statement: over an algebraically closed field
+   every irreducible component of V cap {rank <= n - 2} has dimension >= dim V - 4 = n^2 - n - 4 (the locus
+   {rank <= n - 2} has codimension 4 in M_n and both are cones through 0), i.e. >= 8 for n = 4.
+4. Round 884 (2) uses that Z and X have rank r; this holds in a restriction (sum_j c_j z_j = 0 implies
+   c_i e_i = sum_j c_j beta(M(x_i, z_j)) = 0).
+5. Not checked by the auditor: the search data of rounds 885 (c) to 888 (author's scripts need pysat) and the rank 7
+   observation of round 887 for the specific matching of the script.
