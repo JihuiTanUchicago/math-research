@@ -95,7 +95,9 @@ that is not an auditor commit.
 | 26c-12a | R034_ZERO_PURE_LIFT_EXCLUSION.md (LB45; 23 lines) | done | 2026-12-05 | blob 400d3ff5a2 (commit 447149e, HEAD 5f00bf5) | no gap found; 'T1 = 0 mod A exactly for coordinate common transversals' confirmed on all 7^p covers for p = 3 (all row pairs), p = 5 (all lambda), p = 7 (lambda = 3); archived script reproduced | full system over all 343 x 343 x 168 choices at p = 3 (would not use LB44) |
 | 26c-12b | R034_RANK_TWO_COMMON_DIVISOR.md (LB46; 27 lines) | done | 2026-12-05 | blob d5ce489335 (commit 447149e, HEAD 5f00bf5) | no gap found; pair counts 50 / 182 / 168 reproduced; the linear system T_r = sum l_ri F_i + u G_r unsolvable on all 50 configurations at p = 5 (lambda = 2, 3) with all permutation matchings, plus 150 random covers each | all 20160 bases per configuration; non-coordinate covers systematically; p = 7 |
 | 26c-12c | R034_RANK_TWO_PENCIL_EXCLUSION.md (LB47; 21 lines) | done | 2026-12-05 | blob a12929ed38 before the auditor revision (commit 447149e, HEAD 5f00bf5) | no gap found; one MINOR (origin of C D = 0 written out as an auditor note); pencil classification confirmed exhaustively in Lambda^2 F2^4 (105 + 210 pencils, one orbit) and by kernel dimensions for ranks 6, 8 | nothing specific |
-| 26c-5 | remaining proof files added later, in dependency order: R034_TWO_ROW_EQUALITY_OBSTRUCTION (25 lines), R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE (LB42; 81 lines), then SUBRANK_GAIN_CLAUDE (70 lines), R220, rounds 963 to 1012 | no | | | | |
+| 26c-13a | R034_TWO_ROW_EQUALITY_OBSTRUCTION.md (25 lines) | done | 2026-12-05 | blob 5396a96412 before the auditor revision (commit 3c64a7c, HEAD 7ed82b3) | no gap found; two clarifications (equality identity written out; LB39 slice valid for every odd p); the opening-paragraph error was already retracted by the author | source of the upper bound p + 1 of the nonharmonic two-row form |
+| 26c-13b | R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md (LB42; 81 lines) | done | 2026-12-05 | blob 8334d74021 before the auditor revision (commit 3c64a7c, HEAD 7ed82b3) | no gap found; three notes (conjecture stated; archived script covers rho = p, p + 1 only, auditor script all rho for p <= 4; Z3 model read, not run) | run the two-row model with a solver if one becomes available |
+| 26c-5 | remaining proof files added later, in dependency order: SUBRANK_GAIN_CLAUDE (70 lines), R220, rounds 963 to 1022 (STATUS_ROUTE_B_CLAUDE, SUBMISSION_*, REAL_SUBRANK_HARDNESS_CLAUDE, REVIEW_APPB_* if they contain proofs) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -723,3 +725,13 @@ that is not an auditor commit.
   fetch reports 'forced update' because the clone is shallow); add_repo not available. Next: R034_TWO_ROW_EQUALITY_OBSTRUCTION
   (note the correction to its opening paragraph recorded at the top of R034_TWO_ROW_COMPATIBILITY_02.md),
   R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE (LB42), then SUBRANK_GAIN_CLAUDE, R220, rounds 963 to 1012, then items 27 to 29.
+- 2026-12-05, run 48: items 26c-13a, 26c-13b = R034_TWO_ROW_EQUALITY_OBSTRUCTION and R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE (LB42).
+  No GAP, no ERROR (the false p = 7 sentence of the first file was already retracted by the author); MINOR notes only, appended
+  as "Auditor revision" to both proof files, no statement changed; nothing appended to the shared files. Audit files:
+  audits/AUDIT_R034_TWO_ROW_EQUALITY_OBSTRUCTION.md, _BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md. Script:
+  audits/scripts/audit_equality_obstruction_lb42.py (under two seconds; modes pairs, identity, random, lb39, lb42; reusable:
+  gamma(T, k), scramble (random symplectic change of a factor list), pure_data (rho and projected lift rank), identity_rhs).
+  Not run: the Z3 model of check.py (no z3 module, no SAT solver). Setup: 'git checkout -B main origin/main' (checkout detached,
+  clone shallow, local main stale and unrelated; nothing local to lose); add_repo not available. The research session is in
+  'minimal-mode status' rounds (1014 to 1022 touch only proofs/STATUS_ROUTE_B_CLAUDE.md). Next: SUBRANK_GAIN_CLAUDE, R220, the
+  files of rounds 963 to 1022 listed in row 26c-5, then items 27 to 29.

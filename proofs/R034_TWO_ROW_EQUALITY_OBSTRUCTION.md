@@ -23,3 +23,19 @@ The nonharmonic two-row exact value remains [p,p+1]. The equality identity and e
 ## Correction and follow-up
 
 The opening paragraph's p=7 assertion is incorrect: the harmonic class at p=7 is {2,4,6}, so lambda=3 is nonharmonic and p=7 is the first genuine test. At p=5 lambda=3=1/2 is harmonic. [Follow-up](R034_TWO_ROW_COMPATIBILITY_02.md) gives every pure dimension p,...,2p, the zero-pure-lift classification, and a local monomial-pair harmonic iff criterion. The equality identity above is retained.
+
+## Auditor revision (2026-12-05, second AI audit, run 48)
+
+No statement changed. Second AI audit: no gap found. Two clarifications; details and tests in
+audits/AUDIT_R034_TWO_ROW_EQUALITY_OBSTRUCTION.md.
+
+1. The equality identity, written out. Here F_i, G_i lie in Lambda^2 W, a_i, b_i in W, and x is outside W, so
+   T = sum_i t_i with t_i = a_i G_i + b_i F_i, and sum_i P_i = 0. Since gamma_2(a_i G_i) = gamma_2(b_i F_i) = 0,
+   gamma_2(t_i) = a_i b_i P_i and gamma_3(t_i) = 0. Hence gamma_p(T) is the sum over partitions D, S, U of [p] with
+   2|D| + |S| = p (that is |D| = |U|) of (prod_D a_i b_i P_i)(prod_S t_i). With d = |D|, prod_D P_i =
+   gamma_d(sum_D P_i) = gamma_d(sum_{i notin D} P_i) = sum over d-subsets E of S + U of prod_E P_i (each P_i has
+   gamma_2 = 0), and P_i t_i = 0 because F_i^2 = G_i^2 = 0. So only E = U survives after multiplication by
+   prod_S t_i, which is the displayed form. The identity holds for any number of products in place of p.
+2. The last paragraph quotes LB39, which is stated for odd primes; the slice used here only needs 2 invertible
+   modulo p, so it holds for every odd p (checked at p = 9). The opening paragraph's statements about lambda = 3 at
+   p = 7 and p = 11 are the ones retracted in "Correction and follow-up" above.

@@ -79,3 +79,20 @@ Reproduce with Python 3 and the Z3 shared library:
 
 See the actual output in the same directory. A timeout gives UNKNOWN.
 The unrestricted interval [7,8] remains open.
+
+## Auditor revision (2026-12-05, second AI audit, run 48)
+
+No statement changed. Second AI audit: no gap found. Three notes; details and tests in
+audits/AUDIT_R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md.
+
+1. The "fixed-lift conjecture" is not stated anywhere in the repository. What is refuted is: every minimal lift of
+   xT is carried by a symplectic change of its factor basis to a lift whose products are supported on the spaces
+   span(x) + W_i. The registry row of LB42 states only the invariance failure of P, which is what is proved.
+2. The archived script covers the two families with all other blocks of the first type, that is rho = p and
+   rho = p + 1 only. The other values of rho rest on the hand argument (the cross-block monomials of the corrected
+   factor occur in no other generator). The auditor script audits/scripts/audit_equality_obstruction_lb42.py
+   (mode lb42) checks both families with every ell and every choice of types in the other blocks for p = 2, 3, 4:
+   rho = p + j in all cases, and P is preserved by all block projections exactly when ell = 0.
+3. The Z3 model of the two-row form was read but not run (no solver in the audit environment). Its recorded
+   outcome is UNKNOWN, so nothing depends on it. The remarks on LB22, LB37 and LB30 only explain why no redundant
+   constraint was added; they were not checked and are not used.
