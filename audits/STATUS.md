@@ -65,7 +65,9 @@ that is not an auditor commit.
 | 25b-17 | R034_GENERALIZATION_CLAUDE_01.md sections 99 to 106: R068 (101), R069 (103), R070 (105), R071 (106) | done | 2026-12-04 | blob 0dc6b907a1 before the auditor revision of run 31 (HEAD 97cbffd) | R069, R070, section 102: no gap found; R068: no gap for x not in L_X, false for x in L_X (counterexample L_X = {x, x-e}; hypothesis annotated); R071: gap repaired (subcase l = x-e, m != y-c missing from the nine types; x or y in L not covered: L = {x, y} has the second unit [sigma x y], so the unit clause needs L != {x, y}; row bound true for all 2-subsets); all units confirmed in every configuration at p = 5, 7 (lambda = 2, 3), partly p = 11 | exhaustive data of 99, 100, 102 (r447, r447x, r448; p = 13) not re-run; p = 11 only for two of nine (group, x) slices; manuscript thm:mixed2 (item 29) |
 | 25b-18 | R034_GENERALIZATION_CLAUDE_01.md sections 107 to 116: R072 (110), R073 (113), R074 (114), R075 (115), R076 (116); data of 108, 109, 111, 112 | done | 2026-12-05 | blob 74064c6d23 before the auditor revision of run 32 (HEAD 036e415) | R073, R074, R075, R076: no gap found (R074, R076 also for x in L); R072: no gap for x not in L_X, false for x in L_X (L_X = {x}, {x, x-2e}; hypothesis annotated); conjecture of section 109 false as worded when x, y in L (L = {x, y, g^{-2d}x}, eps = 0, harmonic lambda: two rows); needs x, y not in L | R076 at k = p-1; family 'exactly one of x, y in L', |L| >= 3; p = 11, 13 data not re-run; OPEN_PROBLEMS.md wording of the conjecture |
 | 25b-19 | R034_GENERALIZATION_CLAUDE_01.md: any section added after 116 (none at HEAD 036e415) | no | | | | |
-| 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
+| 26a | ORDER4_SUBRANK_NP_HARD_CLAUDE.md (R119; 125 lines) | done | 2026-12-05 | blob fea9bd91d3 before the auditor revision (commit da3af89, HEAD 2d72604) | no gap found; Theorem A confirmed exhaustively on a family with m(T) = 1 and full flattening ranks over F_2, F_3; remark: Remark A' holds over every field | constants quoted in Theorem C (2) not checked against the papers; uses of R119 in R120, R121(b), R210, R219 |
+| 26b | NU_IND_NP_HARD_CLAUDE.md (R136; 146 lines) | done | 2026-12-05 | blob eccd24ef2a before the auditor revision (commit da3af89, HEAD 2d72604) | no gap found; nu_ind <= t and (= t iff satisfiable) confirmed by exact search on 39 formulas incl. the smallest unsatisfiable one; remark: three unstated facts in Lemma 2 | more unsatisfiable instances (C search); interface with R201 / C642 |
+| 26c | remaining proof files added later, in the order of the queue in the log of run 33 | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -530,3 +532,28 @@ that is not an auditor commit.
   the container clock is unreliable for timing. Next: item 26 (proof files
   added later: list them with 'ls proofs' against the audits/ directory),
   then 27 to 29.
+- 2026-12-05, run 33: items 26a and 26b (item 26 split; R034_GENERALIZATION_CLAUDE_01.md
+  had no section after 116 at HEAD 2d72604, item 25b-19 stays open as a watch
+  item). ORDER4_SUBRANK_NP_HARD_CLAUDE.md (R119) and NU_IND_NP_HARD_CLAUDE.md
+  (R136): no GAP, no ERROR; "Auditor revision" remarks appended to both.
+  Nothing appended to the shared files. Scripts:
+  audits/scripts/audit_order4_subrank.py (27 s), audits/scripts/audit_nu_ind.py
+  (4 min). Trick: <q> is a restriction of T iff for some A_1..A_k the q
+  diagonal units lie in the span of the free-factor slices, so C never has
+  to be enumerated. WebSearch works in the session (Bash has no network)
+  but returns only links; citations were not verified.
+  Queue for item 26c (proof-type files in proofs/ with no audit yet; the
+  files REVIEW_*, STATUS_*, SELFCHECK_*, *_AUDIT.md, NEXT_TARGETS,
+  SUBMISSION, SURVEY_PROOFREAD, CITATION_CHECK are records, not proofs):
+  SUBRANK_PARAMETERIZED_CLAUDE (R210), SEGRE_SUBRANK_CLAUDE,
+  BORDER_SUBRANK_ORDER3_CLAUDE, ORDER3_CONDITIONAL_CLAUDE, MMN_N4_CLAUDE,
+  LEMMA_K1_CLAUDE, LEMMA_K_ACYCLIC_CLAUDE, LEMMA_K_GADGET_CLAUDE,
+  ACYCLIC_REDUCTION_CLAUDE, CLAUSE_GADGET_CLAUDE, COVER_RIGIDITY_CLAUDE,
+  ADDITIVITY_VALUE_CLAUDE, LEMMA_F_V2_CLAUDE, LEMMA_F_COMPLETE_CLAUDE,
+  LEMMA_F_PROOF_CLAUDE, APPENDIX_B_RESTRUCTURE_CLAUDE, the short R034 files
+  (R034_GENERALIZATION_02, 03, 04, ONE_COORDINATE_COVER, RANK_TWO_COMMON_DIVISOR,
+  RANK_TWO_PENCIL_EXCLUSION, TWO_ROW_COORDINATE_COVERS, ZERO_PURE_LIFT_EXCLUSION,
+  BLOCK_DECOMPOSITION_COUNTEREXAMPLE), VP_VNP_TRANSFER_NOTE, the five .tex
+  files in proofs/, then the long ones in slices: LOWER_BOUND_PROGRAM_CLAUDE_01
+  (942 lines), STATUS_ROUTE_B_CLAUDE (1553), SLICE_STRENGTH_FQ_CLAUDE (2512).
+  Then items 27 to 29.

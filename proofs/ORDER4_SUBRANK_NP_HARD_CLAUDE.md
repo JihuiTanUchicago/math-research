@@ -123,3 +123,16 @@ exactly the objective nu(H) here. QED
 - Literature (round 813 search): we found no earlier hardness result for subrank; the literature describes the
   complexity of subrank as largely unknown (e.g. Arunachalam-Vrana-Zuiddam, arXiv 1905.03148: "Not much is known about
   the complexity of computing subrank").
+
+## Auditor revision (2026-12-05, second AI audit, run 33)
+
+No statement was changed. Second AI audit: no gap found; record and tests in
+audits/AUDIT_ORDER4_SUBRANK_NP_HARD_CLAUDE.md (script audits/scripts/audit_order4_subrank.py).
+
+Auditor remark on Remark A'. The restriction to algebraically closed fields is not needed. Over any field F, if
+eps^d <q> + O(eps^{d+1}) = (A_1(eps) (x) ... (x) A_k(eps) (x) C(eps)) T with matrices over F[eps], apply Theorem A to T
+over the field F((eps)) (the number m(T) does not depend on the field): for q > m(T), Det of the right side is 0,
+while Det(eps^d <q> + O(eps^{d+1})) = eps^{dq} (1 + O(eps)) != 0 because Det is homogeneous of degree q with
+Det(<q>) = 1. So the border subrank defined by degenerations is at most m(T) over every field.
+
+Not re-checked in this audit: the constants quoted in Theorem C (2) against the cited papers.

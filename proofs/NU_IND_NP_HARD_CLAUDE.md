@@ -144,3 +144,20 @@ true. So alpha satisfies phi. QED
   self-contained and does not use the graph results.
 - Checks (not used): experiments/s22/r644_sat.py: 80 random formulas, nu_ind (ILP) = t iff satisfiable, nu_ind <= t,
   all supports tight by an LP test.
+
+## Auditor revision (2026-12-05, second AI audit, run 33)
+
+No statement was changed. Second AI audit: no gap found; record and tests in
+audits/AUDIT_NU_IND_NP_HARD_CLAUDE.md (script audits/scripts/audit_nu_ind.py).
+
+Auditor remark on Lemma 2. The proof uses three facts that are not written out; each follows from "two attachments of
+one cycle are at cycle distance >= 3":
+1. the dependent edge g_1(c) of a clause does not occur in the defining formula of the dependent edge of another
+   clause (edges at different attachments are different), so every dependent variable is a form in free variables;
+2. in type (vi) the edge h is free: its two ends are at cycle distance 1 and 2 from a_1, so neither is an attachment;
+3. a non-attachment cell never has two dependent edges (it would be adjacent to two attachments, which would be at
+   distance 2), so types (v) and (vi) are all the private labels.
+
+Auditor remark on Lemma 0. The three cells sharing the three values of y are pairwise different because Z is linear.
+
+Cosmetic: in the header, the "Audit status" block quote splits the sentence "... proved instead of found by computer."
