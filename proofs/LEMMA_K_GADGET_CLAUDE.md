@@ -51,6 +51,11 @@ Observations:
   monomials), and close item 19 at round 931 if it fails, moving to a new item chosen by topic checks.
 Note: at d = 4 every tight two-cell support with nu_ind = 2 has a cycle in its (b,c)-graph, so on acyclic supports Lemma K
 (hence C642) holds trivially for d <= 4 by Lemma F and this census (nu >= d - 1 there); not registered (case-level).
+[Auditor note, 2026-12-05, run 37: the parenthesis "nu >= d - 1 there" is correct for supports with at most one one-cell
+group (confirmed exhaustively for d = 2, 3, 4, connected or not) but FALSE for the acyclic class as defined in item 18
+(groups may have one cell): at d = 4 there are acyclic tight supports with nu_ind = 2, for example W (+) W and the path
+(0,0,0), (1,1,0), (2,2,1), (3,3,1). The sentence should read "on acyclic supports with two cells in every group". See the
+Auditor revision at the end of this file.]
 
 ## Round 929: the rank (Cauchy-Binet) certificate cannot work; item 19 closed
 Self-critique (3) of 928: the split-determinant proofs for <2,2,2> and <3,3,3> (R211, R212) work because det of the matrix
@@ -64,3 +69,35 @@ Test r929_rankcert.py (r = d - 1 on acyclic tight connected two-cell supports wi
 Cauchy-Binet information alone can never refute Q >= d - 1 on these supports; any certificate must use the vanishing of
 off-diagonal entries (patterns), and pattern information alone is insufficient too (F111, F120). Recorded as F121; item 19
 closed at round 929 (criterion of round 928).
+
+## Auditor revision (2026-12-05, recurring audit session, run 37)
+
+Second AI audit (same model family as the author, not an independent human review). Record:
+audits/AUDIT_LEMMA_K_GADGET_CLAUDE.md; scripts audits/scripts/audit_lemma_k_acyclic_gadget.py and
+audit_lemma_k_acyclic_q3.c. The original text is unchanged except for the bracketed auditor note in round 928.
+The observations of round 927 (Lemma K is equivalent to C642 on a deletion-closed class; d - nu >= m/2 on the
+gadgets), the equivalence of round 928 and the necessary condition of round 929 were rechecked: no gap found.
+
+1. ERROR in the closing note of round 928 (case-level, not registered, used nowhere). "On acyclic supports Lemma K
+   holds trivially for d <= 4 by Lemma F and this census (nu >= d - 1 there)" is justified only for supports with two
+   cells in every group. Exhaustive enumeration of all linear degree-two supports with d = 4 groups of one or two
+   cells (216223 labeled supports, 194915 of them acyclic and tight):
+   - no one-cell group, or exactly one: nu_ind >= 3 always, connected or not (this confirms and extends the census
+     of the note; the same holds for d = 2 and d = 3);
+   - two or more one-cell groups: 212 labeled acyclic tight supports have nu_ind = 2 = d - 2. Examples: W (+) W,
+     cells (0,0,0), (0,1,1), (2,1,0), (1,2,2), (1,3,3), (3,3,2); the path (0,0,0), (1,1,0), (2,2,1), (3,3,1);
+     the connected support (0,0,0), (0,1,1), (1,2,0), (1,3,1), (2,2,2), (3,3,2).
+   For these 212 supports Q = nu_ind still holds, but not by Lemma F and the census: 36 have slice covering number 2
+   (so Q <= 2 over every field), 32 more have a private value in every cell (R143, PENDING AUDIT, not audited here;
+   W (+) W is among them, R142), and for the remaining 144 the auditor verified Q < 3 over F_2 only, by complete
+   enumeration of (A, B). Over other fields the 144 supports are not settled by this audit. Since the class of
+   Lemma K_acyc and the gadget class Z(phi) both contain one-cell groups, the small-d base case is NOT trivial there.
+2. Remark on round 929 (F121). For supports with two cells in every group the Hall-type condition is a one-line
+   theorem, not an empirical finding: every b- and c-value lies in at most two cells, so the (b, c)-graph minus the
+   cells of S is a disjoint union of paths and even cycles with 2(d - |S|) edges, and a path or even cycle with e
+   edges has a matching of size at least e/2; hence nu_match >= d - |S| for every S. This holds with r = d as well
+   (and for cyclic supports), so the rank information cannot even refute Q = d, which Lemma F refutes whenever there
+   is no perfect induced matching. The conclusion of F121 stands and is strengthened; the runs of r929_rankcert.py
+   (795 and 9803 supports) carry no information. (The step "a subspace of dimension k contains a vector with at least
+   k nonzero entries" is valid over every field, F_2 included: add the vectors of a reduced echelon basis.)
+3. The SAT data of rounds 927 and 928 were not reproduced (no SAT solver in the audit sandbox).
