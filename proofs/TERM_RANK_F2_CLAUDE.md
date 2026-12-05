@@ -88,9 +88,11 @@ N(phi) = sum_{sigma, tau} prod_i X[phi(i), sigma(i), tau(i)]. If phi(i) = phi(i'
 (sigma, tau) -> (sigma o (i i'), tau o (i i')) is a fixed-point-free involution preserving the product (rows i and i'
 use the same slice phi(i)), so N(phi) = 0 in characteristic 2. For injective phi with image J, N(phi) = P(X[J]) (P is
 invariant under reordering the first index: substitute sigma -> sigma o pi), and summing prod_i A[i, phi(i)] over the
-bijections [q] -> J gives per A[:, J] = det A[:, J]. Second factor: prod_i sum_j B[sigma(i), j] X[i, j, tau(i)]; summing
-over sigma gives per of the q x q matrix with columns B[:, j_i], which is det = 0 in characteristic 2 unless the j_i
-are distinct, and Cauchy-Binet for det gives the claim; the third factor is identical. (Checked on 200 random F2
+bijections [q] -> J gives per A[:, J] = det A[:, J]. (The transposition (i i') is chosen canonically from phi, e.g. the
+lexicographically first repeated pair.) Second factor: prod_i sum_j B[sigma(i), j] X[i, j, tau(i)]; summing over sigma
+gives per of the q x q matrix with columns B[:, j_i], which equals its determinant in characteristic 2: it is 0 if the j_i
+repeat, and for distinct j_i it is det B[:, J] (a column permutation changes the sign only); grouping by J = {j_i}
+gives the claim; the third factor is identical. (Checked on 200 random F2
 instances, r956_cb.py.)
 
 Theorem (R226). Over every field of characteristic 2, Q(T) <= nu(supp T) for every 3-tensor T, where nu is the largest
@@ -99,13 +101,16 @@ Proof. If <q> = (A x B x C) T, then 1 = P(<q>) = sum det A[:,J1] det B[:,J2] det
 P(T[J1, J2, J3]) != 0; hence some sigma, tau make T[j1_i, j2_{sigma(i)}, j3_{tau(i)}] != 0 for all i, and these q
 support cells are pairwise distinct in every coordinate.
 
-Remarks. (1) This settles C598 over F2 (and over every field of characteristic 2), and contains R224 (nu = 1). (2) In
+Remarks. (1) This settles C598 over F2 (and over every field of characteristic 2), and contains R224(b) (nu = 1 in
+characteristic 2; R224(a) for other fields is not contained). (2) In
 characteristic != 2 the involution pairs terms of equal sign (sgn(sigma)sgn(tau) is unchanged), so they add instead of
 cancelling, and per != det: this is exactly why F045 (F[Z/2], nu = 1, Q = 2) exists. (3) Full case: T in the
 GL-orbit of <n> has P(T) = det A det B det C != 0 (checked on 1200 random F2 instances, r956_full.py), so its support
-has a full transversal. (4) Related literature: Amanov-Yeliussizov (arXiv:2107.08864) use Cayley's first
-hyperdeterminant to lower-bound slice-type ranks; the characteristic-2 Cauchy-Binet identity and the term-rank bound for
-subrank were not found there in this round's search (to be checked on the full text).
+has a full transversal. (4) Literature (full-text check in the round-957 review): Amanov-Yeliussizov (arXiv:2107.08864) prove invariance of
+Cayley's first hyperdeterminant for even order only (Prop. 3.6) and note in Remark 3.4 that for odd order it is symmetric,
+not alternating, in direction 1, which is exactly the defect that disappears in characteristic 2; their Thm 1.2 at p = 2,
+d = 3 (P(T) != 0 implies full slice rank) is the closest published result and should be cited. Neither the rectangular
+characteristic-2 Cauchy-Binet identity nor Q <= nu(supp) was found in the literature checked.
 
 ## Round 957: order d and consequences (R227)
 Order d. For S of format q x ... x q (d factors) put P_d(S) = sum_{sigma_2,...,sigma_d in S_q} prod_i
@@ -127,3 +132,12 @@ Consequences in characteristic 2 (all assuming R226; status PENDING AUDIT):
     families.
 (d) The order-3 hardness question in characteristic 2 therefore needs supports where Q < nu(supp) strictly and the gap is
     controlled (the R136 gadgets have nu(supp) = alpha(cell graph) > t).
+
+Independent review of R226 (round 957, proofs/REVIEW_R226_AGENT.md): correct over every field of characteristic 2;
+wording fixes applied above. Own checks of the reviewer: identity on 899 random instances per field per seed over F2 and
+F4 (0 mismatches; F3 control about 50% mismatches); Q >= nu + 1 tested by SAT on 281 random tensors with nu in {1, 2}:
+155 over F2 (up to 5x5x5) and 93 over F4 decided, 0 violations, 33 F4 cases timed out.
+Strengthenings noted by the review (part of R227): Q <= pq(T) <= nu(supp T), where pq(T) is the largest q such that
+P(T[J1, J2, J3]) != 0 for some q x q x q subtensor (the number of transversals of that sub-box is odd); and border
+subrank <= pq (run the identity over F[[eps]]: if (A x B x C)T = eps^h <q> + O(eps^{h+1}), then P of it is
+eps^{hq} + O(eps^{hq+1}) != 0, so some P(T[J]) != 0).

@@ -273,3 +273,14 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    identity, or find a counterexample at larger q. Impact: a clean char-2 analogue of rank <= term rank for tensors
    (and with R118 the F2 case of hardness consequences); probability moderate for q = 2, low-moderate in general.
 
+28. ACTIVE from round 957 (budget 10 rounds, 957-966): the parity bound pq on the R136 gadgets in characteristic 2.
+   Topic check (round 957): R226/R227 give Q <= pq(T) <= nu(supp T) in characteristic 2, where pq(T) is the largest q such
+   that some q x q x q sub-box of the support carries an odd number of transversals; if pq(T_phi) <= t(phi) - 1 for
+   unsatisfiable phi (multiset family R221), then (H_F) and NP-hardness of order-3 subrank hold over every field of
+   characteristic 2. pq is a closed (polynomial) bound, so F116 applies only if the gadgets' border subrank reaches t,
+   and pq <= t - 1 is not a short certificate (F126 does not apply). Plan: compute pq exactly on small gadgets (13-cell
+   satisfiable, 26-cell conflict) by a dynamic program over the sub-box choices or by evaluating P((A x B x C)T) at random
+   points over GF(2^k) (nonzero iff pq >= q, Plucker coordinates are independent), in C if Python is too slow; then try to
+   prove the parity statement. Impact very high if true (order-3 subrank NP-hard in characteristic 2); probability
+   low-moderate (the parity of transversals may not track satisfiability).
+
