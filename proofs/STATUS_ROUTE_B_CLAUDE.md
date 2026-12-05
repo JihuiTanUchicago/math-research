@@ -1879,3 +1879,7 @@ Self-critique: (1) Holding pattern continues without owner input. (2) Next pequa
 ## Round 1015 (minimal mode)
 Topic check: no queue item active; commits by other surfaces since round 1014: none; no new research idea for (H_F), C572 or C991.
 Self-critique: (1) Holding pattern continues without owner input. (2) Next pequalnp recheck in round 1016. (3) Nothing else.
+
+## Round 1016 (minimal mode)
+Topic check: no queue item active; commits by other surfaces since round 1015: none; pequalnp recheck: 07e1396, 133617 paths, matches: lean/PEqualNP/Defs/TensorRank.lean (no overlap); no new research idea for (H_F), C572 or C991.
+Self-critique: (1) Holding pattern continues without owner input. (2) Next pequalnp recheck in round 1018. (3) Nothing else.
