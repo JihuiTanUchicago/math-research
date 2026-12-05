@@ -22,10 +22,37 @@ nonzero: q support cells, pairwise distinct in coordinates 2..d, with every coor
 Border subrank: run the identity over F(eps) as in the term-rank paper (Det(eps^h Y) = eps^{hq} Det(Y)).
 
 Checks. The first-factor identity (only phi with fibres < p survive) on random instances (r970_charp.py): p = 3, 60
-samples (q = 2, 3, n <= q + 2), 0 mismatches; p = 5, 40 samples; p = 2, 40 samples; 0 mismatches.
+samples (q = 2, 3, n <= q + 2), 0 mismatches; p = 2, 40 samples, 0 mismatches. (The p = 5 run tests nothing, since
+q <= 3 < p excludes no map.)
 
-Sharpness example. The even cube E_3 (F[Z/2]) over F_3: Q = 2; nu = 1, but nu^{(3)}_1 = 2 (two cells with distinct
-(b, c) and first coordinate used twice), so the bound is attained where the characteristic-2 bound fails.
+Sharpness example. The even cube E_3 (F[Z/2], all coefficients 1) over F_3: Q = 2 = min_f nu^{(3)}_f, while the
+bound nu = 1 fails over F_3; so the characteristic-3 bound is attained.
 
 Literature. Glynn (Bull. Austral. Math. Soc. 57 (1998)) constructs p-modular invariants det_p of hypermatrices; the
 multiplicity-(p-1) phenomenon is plausibly related; full text not yet read (needs a fetch approval).
+
+## Round 971: a sharpness family for every odd prime (R230)
+Let m >= 2 be even and p a prime with m | p - 1, and let T_m be the structure tensor of the group algebra F_p[Z/m]
+(cells (a, b, a + b mod m)). Then Q(T_m) = m = nu^{(p)}_3(supp T_m) while nu(supp T_m) <= m - 1.
+- Q = m: F_p contains a primitive m-th root of unity, so F_p[Z/m] is isomorphic to F_p^m and its structure tensor is
+  equivalent to <m>.
+- nu^{(p)}_3 = m: for any permutation sigma of Z/m the cells (a, sigma(a), a + sigma(a)) are distinct in coordinates
+  1, 2, and each sum value occurs at most m <= p - 1 times; m is also an upper bound (format m).
+- nu <= m - 1: a full set of coordinate-distinct cells is a transversal of the Cayley table of Z/m (a complete
+  mapping), which does not exist for cyclic groups of even order (Euler; Hall-Paige).
+So the characteristic-p bound is attained with a gap of one over the characteristic-2-type bound nu, for every odd p
+(take m = 2: the even cube; m = 4 for p = 5, ...). For p = 2 no even m divides p - 1, consistent with R226.
+
+Literature (round 971): Glynn's det_p (Bull. Austral. Math. Soc. 57 (1998) 479-492) is a multiplicative invariant of all
+hypercubes over fields of characteristic p ('third hyperdeterminant', Wikipedia); its formula could not be checked
+without the full text, so the relation to R229 remains open.
+
+Independent review of R229 (round 971, proofs/REVIEW_R229_AGENT.md): correct. Order of the argument made explicit: with
+Y = (I x A_2 x ... x A_d)T, expand factor 1 of (A_1 x I ...)Y; for each phi with fibres < p, Y_phi = (I x A_2 ...)T_phi
+and Lemma 2.1 (factors k >= 2, any commutative ring) gives N(phi) = sum_J prod_k det A_k[:, J_k] N_J(phi) with
+N_J(phi) := Det(T_phi[:, J_2, ..., J_d]); since 1 = Det(<q>), some N_J(phi) != 0. Border version: over F[eps], Det is
+homogeneous of degree q, so Det((A(eps) x ...)T) = eps^{hq}(1 + O(eps)) != 0, while the N_J(phi) lie in F; hence some
+N_J(phi) != 0. The bound also holds for even d (nu <= nu^{(p)} and R227). Reviewer checks (experiments/s25/review_r229):
+divisibility of N(phi) by prod m_j! over Z (544 tests), the full identity for (p, d, q) in {(3,3,3), (2,3,2), (3,5,3),
+(2,5,2)} (52 instances), and Q <= min_f nu^{(p)}_f on about 1850 random tensors over F_2, F_3, F_5 (0 violations; 24
+side-4 cases timed out). Glynn 1998: abstract only; relation unverified.

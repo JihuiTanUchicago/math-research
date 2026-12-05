@@ -645,3 +645,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R227 <- R226 (and its order-d version), R100 construction.
 - R228 <- R225, R220, Gallai's lemma.
 - R229 <- R226 (method), [Sub] Theorem det (characteristic 0 case).
+- R230 <- R229 (bound), classical complete-mapping facts.
