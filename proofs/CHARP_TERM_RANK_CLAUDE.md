@@ -39,7 +39,7 @@ Let m >= 2 be even and p a prime with m | p - 1, and let T_m be the structure te
 - nu^{(p)}_3 = m: for any permutation sigma of Z/m the cells (a, sigma(a), a + sigma(a)) are distinct in coordinates
   1, 2, and each sum value occurs at most m <= p - 1 times; m is also an upper bound (format m).
 - nu <= m - 1: a full set of coordinate-distinct cells is a transversal of the Cayley table of Z/m (a complete
-  mapping), which does not exist for cyclic groups of even order (Euler; Hall-Paige).
+  mapping), which does not exist for cyclic groups of even order (parity argument; Maillet 1894, Paige 1947, Hall-Paige 1955).
 So the characteristic-p bound is attained with a gap of one over the characteristic-2-type bound nu, for every odd p
 (take m = 2: the even cube; m = 4 for p = 5, ...). For p = 2 no even m divides p - 1, consistent with R226.
 
@@ -56,3 +56,9 @@ N_J(phi) != 0. The bound also holds for even d (nu <= nu^{(p)} and R227). Review
 divisibility of N(phi) by prod m_j! over Z (544 tests), the full identity for (p, d, q) in {(3,3,3), (2,3,2), (3,5,3),
 (2,5,2)} (52 instances), and Q <= min_f nu^{(p)}_f on about 1850 random tensors over F_2, F_3, F_5 (0 violations; 24
 side-4 cases timed out). Glynn 1998: abstract only; relation unverified.
+
+Independent review of R230 (round 972, proofs/REVIEW_R230_AGENT.md): correct, no gaps; nu = m - 1 exactly and
+nu^{(p)}_f = m for all f. Attribution: Euler is cited in the surveys only for the 36-officers problem; the even cyclic case
+goes back to Maillet 1894 (Wanless survey), the abelian case to Paige 1947, finite groups to Hall-Paige 1955. Exhaustive
+check (experiments/s25/review_r230/check_r230.py) for (p, m) in (3,2), (5,2), (5,4), (7,2), (7,6), (13,4), (13,6), (17,8),
+(31,6); odd m = 3, 5, 7 give nu = m as a control.
