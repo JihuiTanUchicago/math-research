@@ -960,3 +960,17 @@ on the cited matrix-space theorem of round 471). No statement changed. Reading n
 5. Steps 4 and 5 of R081, the ideal criterion and the forward direction were re-checked by an independent
    program (audits/scripts/audit_r081_guards.py); the reverse argument of R079 was executed on planted lifts
    (audits/scripts/audit_r079_planted.py).
+
+### Auditor revision, rounds 474 to 486 (2026-12-05)
+
+Second AI audit of R084 to R087: no gap found (R086, R087 conditional on R004, R006, R007 and the cited
+matrix-space theorem, as stated). No statement changed. Reading notes:
+
+6. R086, R087: with the disjoint-block anchor \(\dim Z=4s\ell=O(s^2)\), so \(k=\dim U=O(s^2)\) and the budget \(t=k+s\)
+   is quadratic in \(m\); the bound \(t\le86m\) of R007 belongs to the field-multiplication anchor only. NP-completeness
+   is unaffected.
+7. R087: the counts of R004 over \(\mathbb F_q\) were redone: \((q^u-1)q^{n-4r-2}<q^{n-2r-2}\), \((q^r-1)q^{n-4r-2}<q^{n-1}\), and the
+   good set has more than \(q^n-q^{n-1}\ge q^{n-1}\) elements.
+8. Round 484: the parenthetical reason for "strength \(t\) implies bias \(\ge q^{-O(t)}\)" (vanishing on the common zero
+   set of the factors) is not a proof; the standard argument goes through the associated multilinear form
+   (analytic rank at most partition rank) and needs characteristic larger than 4. Nothing depends on this remark.

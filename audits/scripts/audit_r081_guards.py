@@ -11,8 +11,11 @@ round 468): commutative relative construction.  Standard library only
            variables other than y, z (s = 2 blocks), list every monomial
            outside the criterion together with its coefficient, and check
            the table of step 4 and the reading of step 5
-  forward  forward direction for every satisfying assignment of three
-           3-CNFs (clause blocks and Boolean blocks, integer coefficients)
+  forward  forward direction for every satisfying assignment of four
+           3-CNFs (clause blocks and Boolean blocks, integer coefficients);
+           also the two facts used by R086 (round 480): the factors F_i, G_i
+           have disjoint variable supports and Q_* - sum F_i G_i is
+           multilinear (asserted for every assignment)
 Polynomials: dict {sorted tuple of names: integer}.  Names starting with '#'
 are coefficient indeterminates.
 """
@@ -205,7 +208,12 @@ def forward():
                 M = [[sum(c * val.get(k, 0) for k, c in e.items()) for e in row] for row in mats[i]]
                 # M = v u^T with v = (1, M10) (rows a, b), u = (1, M01) (columns c, d); valid iff det = 0
                 u = S(V('c%d' % i), sc(V('d%d' % i), M[0][1])); v = S(V('a%d' % i), sc(V('b%d' % i), M[1][0]))
-                diff = add(diff, mul(S(P[i], A[i], mul(V('y'), u)), S(R[i], B[i], mul(V('z'), v))), -1)
+                Fi, Gi = S(P[i], A[i], mul(V('y'), u)), S(R[i], B[i], mul(V('z'), v))
+                # R086: the two factors of every relative product have disjoint variable supports
+                assert not ({x for m in Fi for x in m} & {x for m in Gi for x in m})
+                diff = add(diff, mul(Fi, Gi), -1)
+            # R086: the difference is multilinear, so every cofactor monomial is disjoint from its generator
+            assert all(len(set(m)) == len(m) for m in diff)
             rest = {m: c for m, c in diff.items() if not gen_divisible(m)}
             # must be yz * (element of D) = yz * (C_0 - C(assignment point)) for a satisfying assignment
             want = mul(yz, add(C0, Cat(val), -1))

@@ -154,3 +154,69 @@ Rounds 474 onward of the same file (R084 to R091). papers/quartic_strength_hardn
 quartic_strength_hardness_full.tex against rounds 465 to 471. A human expert should read R079 and step 1 of
 R081 (the only places where the symmetric setting differs in substance from R006 / R007), and confirm the
 hypothesis-free form of the matrix-space theorem used for F_3.
+
+## Pass 1, slice 3: 2026-12-05 (run 52, checklist item 26c-18c)
+
+Same blob. Scope: lines 251 to 461 (rounds 474 to 486: R084, R085, the negative notes of rounds 476, 479, 480,
+484, 486, R086 with its verification round 481, R087, the survey of round 483), read line by line. For R086 and
+R087 the files proofs/HALF_DIMENSION.md and proofs/R006_SHARP_FORCING.md were re-read completely with the field
+F_q, q = 2^k, in mind (every count and every use of "F_2").
+
+### Findings
+
+- R084. OK. ">=": the common zero space of the l_i has codimension <= a; a subspace of codimension exactly a
+  inside it exists when a <= n, and a minimal decomposition has a <= n (the l_i can be taken independent).
+  "<=": in coordinates with V' = {x_1 = .. = x_a = 0}, every monomial of f - f o pi contains some x_i, i <= a
+  (an identity of polynomials, as needed over finite fields); S_{2,2}(f o pi) <= S_{2,2}(f|V') by pull-back.
+- R085. OK. An element of span(B_i) vanishing on Y' lies in the ideal of <= a linear forms (rank <= 2a);
+  rank B <= rank B|Y' + 2a; the change of basis (A') = g (A|), (B') = g^{-T} (B|) keeps sum A_i| B_i|; R079 is
+  applied with k' <= k probes, and its threshold is nondecreasing in k. Accounting re-derived:
+  rho_{U|X'} <= 2b - 2k' = 2(a + b) - 2a - 2k + 2 delta, and the displayed robustness statement would suffice.
+  Stated as open by the author; nothing claimed beyond the lemma.
+- Rounds 476, 479, 486 (negative notes, no theorem). The gauge expansion of round 480 was recomputed:
+  F_j -> F_j + lambda y a_j + lambda^2 y^2 c_j gives exactly the stated K_2, K_3, K_4. OK.
+- R086. OK (conditional on R007, as stated). Checked: theta is an algebra homomorphism F_2[x] -> Lambda(V) and
+  sends quadrics to Lambda^2; a sum of products of pairs with disjoint variable supports is multilinear, and a
+  multilinear polynomial is determined by its image; the disjoint-block anchor has minimum rank 2l > 8s for
+  l > 4s (hypothesis of R004) and > 4s (Lemma 2); F_i and G_i have disjoint supports only with this anchor
+  (with the field-multiplication anchor P_i and R_i share variables, which is why it is replaced); the
+  cofactors of the monomial generators are sums of monomials disjoint from the generator because Delta is
+  multilinear; D-basis elements have cofactor yz. Both facts are asserted by the auditor script (mode forward).
+  Remark (not an error; nothing in R086, R087 or their registry rows claims otherwise): with the disjoint-block
+  anchor dim Z = 4 s l = O(s^2), so k = dim U = O(s^2) and the budget t = k + s is quadratic in m; the linear
+  bound t <= 86m of R007 belongs to the field-multiplication anchor only.
+- R087. OK (conditional on R004, R006, R007 and the cited matrix-space theorem). Field check redone
+  independently: H2: the x lying in the radical of a nonzero C in U' number at most (q^u - 1) q^{n-4r-2}
+  < q^{n-2r-2} < q^n (alternating ranks are even, u <= 2r); H4(iii): bad x at most (q^r - 1) q^{n-4r-2} < q^{n-1};
+  H4(iv): the good set has more than q^n - q^{n-1} >= q^{n-1} elements, so it spans V^*; H1, H1', H3 and the
+  final theorem use only R001 and linear algebra (T = H + H' in characteristic 2). R006: I + L invertible with
+  L a linear space gives no nonzero eigenvalue in F for every element of L; the completion step (L + L^T = C
+  with C alternating) and the probes (F[z] is a domain) are field free. mu: Lambda^2 E -> Lambda^4 is well
+  defined over F_q because F^2 = 0 for F in Lambda^2 (Frobenius). The Boolean blocks are again redundant over
+  a field (see slice 2) and harmless.
+- Round 484, MINOR (justification of a side remark; no statement depends on it): "a quartic of strength t
+  over F_q has bias at least q^{-O(t)} (it vanishes on the common zero set of the t factors)". Vanishing on a
+  set of density delta does not by itself bound the bias from below (the remaining values could cancel). The
+  standard route is analytic rank <= partition rank for the associated multilinear form, which needs the
+  characteristic to exceed the degree 4. The remark is only a "candidate bridge" inside a negative finding.
+- Round 483 (survey from abstracts): not checked against the papers; no result of the archive depends on it.
+
+No GAP, no ERROR. Verdict for R084 to R087: second AI audit: no gap found (R086, R087 conditional as stated).
+
+### Tests
+
+    $ python3 audits/scripts/audit_r081_guards.py forward     # now also asserts the two facts used by R086
+    (output as in slice 2)
+    $ (cd experiments/s22 && python3 -B r478.py)              # author's script, numpy; 3 s
+    s 2 unknowns 1536 equations 2600 nullity 174 | max |forbidden coordinate| over nullspace basis = 2.27e-15 | allowed u_i(c_i,d_i) free: 4.54e-01
+    $ (cd experiments/s22 && python3 -B r486.py)              # author's script; reproduces r486_results.txt exactly
+    kernel dims: 18 of 20 zero (independent supports), 12 of 20 zero (shared supports)
+
+r478.py: only the default case s = 2 was run (nullity 174 as stored; the floating-point values differ in the last
+digits). r481.py needs sympy: not run; its two structural claims are covered by the assertions above.
+
+### For a later pass
+
+Lines 463 to 942 (rounds 487 to 519: ADD-K2 and 2 + 2 additivity, R088 to R091, mostly computational; the
+round 496 gap and the round 510 bug fix deserve a hostile read of the scripts). R087 has no end-to-end test
+over F_4; an exhaustive check of R004 for tiny parameters over F_4 would be a useful datum.
