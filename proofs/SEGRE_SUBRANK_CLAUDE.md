@@ -131,3 +131,26 @@ labeled supports, exactly 2 isomorphism types (permutations within and of the le
 (R189, R190) and <2,2,2> (R191). 25 of the 30 randomly sampled supports of round 799 are of the first type and 5 of the
 second. Hence on this class Q = 2 = nu_ind over every field; with R135 (nu_ind <= 1) and Lemma F (R172, Q = 4 iff a perfect
 induced matching) this gives C642 (Q = nu_ind) for d = 4 on this class over every field.
+
+## Auditor revision (2026-12-05, run 34): R190, R191, R192
+
+Second AI audit (same model family as the author, not an independent human review): no gap found in R190 and R191;
+the classification of R192 is reproduced by an independent exact enumeration. Details: audits/AUDIT_SEGRE_SUBRANK_CLAUDE.md.
+No statement above is changed; three clarifications.
+
+1. Setting of R190, "up to permuting the indices of each leg": a permutation OF the legs is also needed. With the
+   natural coordinates (x-leg a_1, a_2, b_1, b_2; z-leg d_1, d_2, c_1, c_2; output E_11, E_12, E_21, E_22) the support
+   of S is {(a_r, c_s, E_rs), (b_s, d_r, E_rs)}, and it is isomorphic to the listed support only after exchanging the
+   second and third legs (the output leg of S is the middle leg of the list); with index permutations alone the two
+   are not isomorphic (audits/scripts/audit_segre_r210.py and a 3 * 24^3 search). Subrank does not depend on the order
+   of the legs, so nothing in the proof is affected.
+2. Section 4, "renumbering the indices i": the same permutation is applied to the x_i, to the z_j and to the
+   coordinates of F^3 (so that the restriction stays diagonal). The identity t_1 t_2 t_3 = det * L is an identity of
+   polynomials (not only of functions, which would be weaker over a finite field) because R(Phi) = diag(t_i(Phi)) is an
+   equality of matrices of linear forms on k^perp, and a linear form is determined by its values.
+3. R192, "60 labeled supports": the independent enumeration (audits/scripts/audit_r192_enum.py: all 513^2 ordered pairs
+   of b- and c-partitions of the 8 cells into blocks of size at most 2, exact rational tightness test) finds 192
+   supports in the class with nu_ind = 2, namely 144 of the polarized Segre type and 48 of the <2,2,2> type, all with
+   exactly four b-values and four c-values. The number 60 belongs to the deduplication convention of r805_enum.py,
+   which is not stated in the text; the conclusion (exactly 2 isomorphism types) is the same. The last sentence of
+   R192 also depends on R135 and R172, which were not audited in this pass.

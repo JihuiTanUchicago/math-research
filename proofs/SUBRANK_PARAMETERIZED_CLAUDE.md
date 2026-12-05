@@ -89,3 +89,23 @@ and brute force takes f(k) time. So nu_ind >= k is FPT in k on supports of bound
 Copy construction (u, v, u) for bipartite induced matching: Q = rank of the biadjacency matrix (F113), so it is
 polynomial. Item 10 is closed early (4 of 10 rounds): R210 and the structural remarks are in the paper (Proposition
 prop:r210 and the paragraph after it).
+
+## Auditor revision (2026-12-05, run 34): R210 and Round 858 (c)
+
+Second AI audit (same model family as the author, not an independent human review): no gap found in R210. Details:
+audits/AUDIT_SUBRANK_PARAMETERIZED_CLAUDE.md. No statement above is changed; two clarifications.
+
+1. R210, upper bound. The result used is Theorem A of proofs/ORDER4_SUBRANK_NP_HARD_CLAUDE.md (Q(T) <= m(T) for every
+   order k + 1 and every field), which is stated and proved there for arbitrary k, so the growing order m + 1 is
+   covered; Theorem B (Q = nu) is not needed. Conventions used implicitly: G is simple (no loops), the vertices are
+   1, ..., n so that the value 0 is not a vertex, and m >= 1 (for m = 0, Q = alpha = n trivially when n <= 1; the
+   reduction may assume at least one edge).
+2. Round 858 (c), clean version of the greedy argument (the text above corrects itself midway). Let every value lie
+   in at most D cells and let P be an induced matching. A cell x outside P cannot be added only if (i) x shares a value
+   with a cell of P, at most 3(D - 1)|P| cells, or (ii) some cell y outside P + {x} has all three values among those
+   of P + {x}; since P is induced, y uses a value of x, and since y != x, y uses a value of some p in P; there are at
+   most 3(D - 1)|P| such y and at most 3(D - 1) cells x sharing a value with each. So at most
+   c(D)|P| cells are forbidden, c(D) = 3(D - 1) + 9(D - 1)^2, and a support with more than (c(D) + 1) k cells has an
+   induced matching of size k: the bound is linear in k (the k^2 above is correct but not needed). Otherwise the
+   support has at most (c(D) + 1) k cells and brute force decides nu_ind >= k in time depending on k and D only.
+   Tested on 400 random supports with D in {2, 3} (audits/scripts/audit_segre_r210.py, part 4).

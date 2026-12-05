@@ -67,7 +67,9 @@ that is not an auditor commit.
 | 25b-19 | R034_GENERALIZATION_CLAUDE_01.md: any section added after 116 (none at HEAD 036e415) | no | | | | |
 | 26a | ORDER4_SUBRANK_NP_HARD_CLAUDE.md (R119; 125 lines) | done | 2026-12-05 | blob fea9bd91d3 before the auditor revision (commit da3af89, HEAD 2d72604) | no gap found; Theorem A confirmed exhaustively on a family with m(T) = 1 and full flattening ranks over F_2, F_3; remark: Remark A' holds over every field | constants quoted in Theorem C (2) not checked against the papers; uses of R119 in R120, R121(b), R210, R219 |
 | 26b | NU_IND_NP_HARD_CLAUDE.md (R136; 146 lines) | done | 2026-12-05 | blob eccd24ef2a before the auditor revision (commit da3af89, HEAD 2d72604) | no gap found; nu_ind <= t and (= t iff satisfiable) confirmed by exact search on 39 formulas incl. the smallest unsatisfiable one; remark: three unstated facts in Lemma 2 | more unsatisfiable instances (C search); interface with R201 / C642 |
-| 26c | remaining proof files added later, in the order of the queue in the log of run 33 | no | | | | |
+| 26c-1 | SUBRANK_PARAMETERIZED_CLAUDE.md (R210; 91 lines) | done | 2026-12-05 | blob dc4d5c5353 before the auditor revision (commit 346a6c1, HEAD 54dcacd) | no gap found; R210 confirmed on 300 random graphs; clean linear-bound version of Round 858 (c) appended | literature statements of Rounds 857 to 859 not verified |
+| 26c-2 | SEGRE_SUBRANK_CLAUDE.md (R190, R191, R192; 133 lines) | done | 2026-12-05 | blob 732f405901 before the auditor revision (commit 346a6c1, HEAD 54dcacd) | no gap found; Q < 3 confirmed by complete search over F_2 and F_3 for both tensors; R192 reproduced independently (2 types; 192 labeled supports, not 60: convention) ; leg permutation needed in the Setting (annotated) | R135, R172 (used by R192); R211 reuses the scheme |
+| 26c-3 | remaining proof files added later, in the order of the queue in the log of run 33 | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -557,3 +559,10 @@ that is not an auditor commit.
   files in proofs/, then the long ones in slices: LOWER_BOUND_PROGRAM_CLAUDE_01
   (942 lines), STATUS_ROUTE_B_CLAUDE (1553), SLICE_STRENGTH_FQ_CLAUDE (2512).
   Then items 27 to 29.
+- 2026-12-05, run 34: items 26c-1 and 26c-2 (SUBRANK_PARAMETERIZED_CLAUDE R210, SEGRE_SUBRANK_CLAUDE R190 to R192):
+  no GAP, no ERROR; "Auditor revision" remarks appended to both; nothing appended to the shared files. 25b-19 checked:
+  no section after 116 at HEAD 54dcacd. Scripts: audits/scripts/audit_segre_subrank.c (17 s),
+  audit_segre_r210.py (seconds), audit_r192_enum.py (27 s). The author's s22 scripts need pysat, numpy, scipy and do
+  not run here; write independent ones. Setup as in run 33 (repository already cloned; 'git checkout -B main
+  origin/main'). Next in the queue of run 33: BORDER_SUBRANK_ORDER3_CLAUDE (50 lines), ORDER3_CONDITIONAL_CLAUDE,
+  MMN_N4_CLAUDE, then the rest of that list; then items 27 to 29.
