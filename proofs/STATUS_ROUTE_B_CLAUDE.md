@@ -1815,3 +1815,7 @@ Self-critique: (1) Minimal mode produces no research; it should continue only wh
 ## Round 999 (minimal mode)
 Topic check: no queue item active; no changes by other surfaces since round 998; no new research idea for (H_F), C572 or C991.
 Self-critique: (1) Holding pattern continues without owner input. (2) The pequalnp recheck is due in round 1000. (3) Nothing else.
+
+## Round 1000 (minimal mode)
+Topic check: no queue item active; no changes by other surfaces since round 999; pequalnp recheck: f0893d5, 128796 paths, matches: lean/PEqualNP/Defs/TensorRank.lean (no overlap); no new research idea for (H_F), C572 or C991.
+Self-critique: (1) Holding pattern continues without owner input. (2) Next pequalnp recheck in round 1002. (3) Nothing else.
