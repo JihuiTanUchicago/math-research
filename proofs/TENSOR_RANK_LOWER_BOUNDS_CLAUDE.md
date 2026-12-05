@@ -171,3 +171,20 @@ families, and no two of these 8 are disjoint from each other. Hence no rank-8 de
 Status: mu_2(4) = 9 is known (literature value); the content is the short joint-support proof, which is exactly the
 mechanism of Q1. Next: quantify the lemma asymptotically. For r near the MRRW length, does every extremal code have
 enough weight-n words whose supports must be information sets of the other two codes? Calibration only (order 3).
+
+## 9. Round 1079: does the tight-support lemma scale?
+
+Computation (experiments/s27/r1079_n5.py): N_2(5, 6) = 14 and N_2(6, 7) = 17 (both proved optimal by the integer
+program). Hence every [13, 5, >= 5] binary code has minimum distance exactly 5, so at r = 13 = N_2(5, 5) the A-, B- and
+C-codes of a hypothetical rank-13 decomposition of F_32 multiplication all have weight-5 words and R236 applies; the
+full n = 5 test (pairwise information-set compatibility of the weight-5 supports of three [13, 5, 5] codes on common
+coordinates) is set up for the next round.
+
+Scaling limit (analysis, not yet a theorem). R236 constrains only words of weight exactly n. For words of weight
+w > n the lemma weakens to: supp a(x) contains an information set of C_B and of C_C (the b_l over the support span B).
+As soon as r >= N_q(n, n + 1), the three codes can have distance >= n + 1 and only the weak spanning condition is
+left. So the tight-support lemma can raise the plain code bound only to about N_q(n, n + 1); a linear gain eps n
+requires (a) the weak spanning condition to be restrictive for near-extremal codes, or (b) N_q(n, n + 1) - N_q(n, n)
+to grow linearly (it does not in the data: 3, 6, 8, 13 versus 14 at n = 5, 17 versus 15 at n = 6 is +2). For random-
+like codes a support of size n + Omega(1) contains an information set with high probability, so (a) is doubtful.
+Provisional conclusion: R236-type arguments give additive O(1) gains (small cases), not (3.5276 + eps) n.
