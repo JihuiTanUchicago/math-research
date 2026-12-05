@@ -769,8 +769,8 @@ Details: proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md, Section 4; experiments/s27/r
 A substitution certificate gives rank(T) >= (3n - a - b - c) + min over restrictions of f(residual), the minimum over all
 restrictions to an a x b x c residual (the substitutions are chosen by the decomposition). If f is bounded by the largest
 residual side (flattenings, single-slice arguments), the bound is at most 3n; this is why AFT stops at 3n - Theta(log n).
-Field multiplication passes 3n only over F_2 through the code argument (F132), and drops to about 2n to 3n over large
-fields. Passing 3n field-independently inside this scheme needs Q2': an explicit tensor whose restrictions
+Field multiplication passes 3n only over F_2 through the code argument (F132); over a field containing F_{2^n} it has rank
+exactly n (the algebra splits), and over F_{2^m} with gcd(m, n) = 1 the cited mu_q bounds give about 2n to 3n (audit run 55). Passing 3n field-independently inside this scheme needs Q2': an explicit tensor whose restrictions
 (id x beta x gamma)T to n x t x t, t = O(sqrt n), all have rank >= (1 + eps) n + 2t (true for random tensors by counting;
 a rigidity-type problem). Details: proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md, Section 7.
 
