@@ -21,7 +21,7 @@ All results below are **PENDING AUDIT**: proofs are written, and many claims are
 | [slice_strength_all_fields.pdf](papers/slice_strength_all_fields.pdf) | Slice-type strengths are NP-hard over every field | 2 | [source](papers/slice_strength_all_fields.tex) |
 | [strength_hardness_survey.pdf](papers/strength_hardness_survey.pdf) | Complexity of strength-type invariants of polynomials over all fields:  results, open problems and an audit checklist | 10 | [source](papers/strength_hardness_survey.tex) |
 | [subrank_complexity.pdf](papers/subrank_complexity.pdf) | On the complexity of tensor subrank | 23 | [source](papers/subrank_complexity.tex) |
-| [term_rank_char2.pdf](papers/term_rank_char2.pdf) | Subrank is at most the term rank in characteristic two | 6 | [source](papers/term_rank_char2.tex) |
+| [term_rank_char2.pdf](papers/term_rank_char2.pdf) | Subrank is at most the term rank in characteristic two | 7 | [source](papers/term_rank_char2.tex) |
 | [upper_bounds_Qp.pdf](papers/upper_bounds_Qp.pdf) | Upper bounds for the strength of the code quartics $Q_p$ | 8 | [source](papers/upper_bounds_Qp.tex) |
 
 Proof notes compiled to PDF: [coordinate_inversion.pdf](proofs/coordinate_inversion.pdf), [gauge_normalization.pdf](proofs/gauge_normalization.pdf), [general_fpt.pdf](proofs/general_fpt.pdf), [high_rank_uniqueness.pdf](proofs/high_rank_uniqueness.pdf), [universal_projection.pdf](proofs/universal_projection.pdf). Other proof notes are Markdown files in [proofs/](proofs/).
@@ -72,7 +72,7 @@ The main open problem is NP-hardness of **order-3 subrank** (the case closest to
 
 Round 948: by the certificate barrier F126, no short-certificate upper bound (slice covers, rank certificates) can prove the missing inequality (H_F); a DPLL decomposition (R222) does not localise it (F127). The smallest open instance of (H_F) is now a 26-cell gadget (R221).
 
-Round 956: in characteristic 2 subrank is bounded by the term rank of the support, Q(T) <= nu(supp T) (R226, via a characteristic-2 Cauchy-Binet identity for Cayley's first hyperdeterminant); this fails when 2 is invertible (F045). Independently reviewed in round 957; consequences (R227, reviewed): the graph tensors have Q = nu(G) in characteristic 2, and border subrank <= nu(supp T); short paper draft: [papers/term_rank_char2.pdf](papers/term_rank_char2.pdf).
+Round 956-961: subrank (and border subrank) is bounded by the term rank of the support, Q(T) <= nu(supp T), in characteristic 2 for every order (R226, via a characteristic-2 Cauchy-Binet identity for Cayley's first hyperdeterminant) and over every field for even order; it fails for odd order when 2 is invertible (F045). Independently reviewed in round 957; consequences (R227, reviewed): the graph tensors have Q = nu(G) in characteristic 2, and border subrank <= nu(supp T); short paper draft: [papers/term_rank_char2.pdf](papers/term_rank_char2.pdf).
 
 Packaging (round 945): all 18 referee changes to the main paper are done (see [proofs/REVIEW_PARTITION_RESPONSE_CLAUDE.md](proofs/REVIEW_PARTITION_RESPONSE_CLAUDE.md)); the remaining arXiv blocker is the author line and repository URL (owner decision). The new Lemma lem:Qsr (R220) was independently reviewed in round 946 (correct).
 

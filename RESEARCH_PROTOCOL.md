@@ -284,7 +284,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    prove the parity statement. Impact very high if true (order-3 subrank NP-hard in characteristic 2); probability
    low-moderate (the parity of transversals may not track satisfiability).
 
-29. ACTIVE from round 958 (budget 10 rounds, 958-967): write the short paper papers/term_rank_char2.tex, "Subrank is at
+29. CLOSED round 961 (paper papers/term_rank_char2 revised after an independent referee pass: all G items fixed, see proofs/REVIEW_TERMRANK_RESPONSE_CLAUDE.md; remaining arXiv blockers: author line, repository URL and public companion papers, owner decision). Was: ACTIVE from round 958 (budget 10 rounds, 958-967): write the short paper papers/term_rank_char2.tex, "Subrank is at
    most the term rank in characteristic 2": R226 (char-2 Cauchy-Binet for Cayley's first hyperdeterminant, Q <= nu(supp)),
    R227 (order d, border subrank <= pq <= nu, graph tensors Q = nu(G) and Q(W^{(+)k}) = k in characteristic 2), R224
    (classification of intersecting families; nu = 1 over every field without a full even cube), sharpness F045 and the

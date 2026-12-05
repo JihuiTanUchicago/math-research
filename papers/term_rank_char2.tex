@@ -8,134 +8,154 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}\newtheorem{question}[theorem]{Question}
-\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\per}{per}\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\per}{per}\DeclareMathOperator{\Det}{Det}\DeclareMathOperator{\sgn}{sgn}
 \newcommand{\Q}{\mathrm{Q}}\newcommand{\BQ}{\underline{\mathrm{Q}}}
 \title{Subrank is at most the term rank in characteristic two}
 \author{math-research archive}
 \date{December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-For a matrix, the rank is at most the term rank: the largest number of nonzero entries no two of which share a row or a column. We prove the analogue for the subrank of tensors in characteristic two: over every field of characteristic $2$, the subrank (and even the border subrank) of a $d$-tensor $T$ is at most $\nu(\supp T)$, the largest number of support entries pairwise distinct in every coordinate. The statement is false whenever $2$ is invertible: the structure tensor of the group algebra $F[\mathbb Z/2]$ has subrank $2$ and pairwise intersecting support. The proof is a characteristic-two Cauchy--Binet identity for Cayley's first hyperdeterminant, which in characteristic two holds in every factor, including the one it is not alternating in. As a consequence, in characteristic two the subrank of the graph tensors used for hardness of slice rank equals the matching number of the graph, and we obtain a one-line proof of $\Q(W^{\oplus k})=k$ in characteristic two (known over every field). We also classify intersecting supports of $3$-tensors (stars, majority families and even cubes), which gives $\Q\le1$ over every field for intersecting supports without a full even cube, and we determine exactly when the even cube has subrank $2$. Finally we show that the parity parameter behind the proof does not separate satisfiable from unsatisfiable formulas on the standard gadgets for order-three subrank, so it gives no hardness result.
+For a matrix, the rank is at most the term rank, the largest number of nonzero entries no two of which share a row or a column. For a $d$-tensor $T$ let $\nu(\supp T)$ be the largest number of support entries that are pairwise distinct in every coordinate. We show that the subrank and the border subrank of $T$ are at most $\nu(\supp T)$ (i) over every field when $d$ is even and (ii) over every field of characteristic $2$ for every $d$. Part (i) follows from the classical relative invariance of Cayley's first hyperdeterminant in even order; part (ii), the new case, rests on a Cauchy--Binet identity for the first hyperdeterminant in characteristic $2$ that also holds in the factor in which the hyperdeterminant is not alternating. For odd $d$ the bound fails whenever $2$ is invertible: the tensor $\sum_{|x|\text{ even}}e_x$, $x\in\{0,1\}^d$ (for $d=3$ the group algebra $F[\mathbb Z/2]$), has subrank $2$ and pairwise intersecting support. This strengthens, in characteristic $2$, a bound by matchings with one unconstrained coordinate that holds over every field. Consequences: in characteristic $2$ the graph tensors used for hardness of slice rank have subrank equal to the matching number of the graph, and we determine the subrank of every $3$-tensor with intersecting support over every field. Finally we show that the parameter behind the proof is at least the target value on every instance of a standard reduction from $3$-SAT, so it does not give hardness of order-three subrank.
 \end{abstract}
 
 \section{Introduction}
-A $d$-tensor $T\in F^{n_1}\otimes\cdots\otimes F^{n_d}$ restricts to $S$, written $S\le T$, if $S=(A_1\otimes\cdots\otimes A_d)T$ for linear maps $A_i$. The \emph{subrank} $\Q(T)$ (Strassen~\cite{Strassen87}) is the largest $q$ with $\langle q\rangle\le T$, where $\langle q\rangle=\sum_{i=1}^q e_i^{\otimes d}$; the \emph{border subrank} $\BQ(T)$ is the largest $q$ for which there are matrices $A_f(\varepsilon)$ with entries in $F[\varepsilon]$ and an integer $h\ge0$ with $(A_1(\varepsilon)\otimes\cdots\otimes A_d(\varepsilon))T=\varepsilon^h\langle q\rangle+O(\varepsilon^{h+1})$. Subrank is a central quantity in algebraic complexity (matrix multiplication) and additive combinatorics, and it is bounded above by slice rank, geometric rank and analytic rank~\cite{Tao,ST,KMZ,DMZ}; its asymptotic version is described by the asymptotic spectrum~\cite{CVZ}, and exact slice rank is NP-hard~\cite{BILPS}.
+A $d$-tensor $T\in F^{n_1}\otimes\cdots\otimes F^{n_d}$ \emph{restricts} to $S$, written $S\le T$, if $S=(A_1\otimes\cdots\otimes A_d)T$ for linear maps $A_f$. The \emph{subrank} $\Q(T)$ (Strassen~\cite{Strassen87}) is the largest $q$ with $\langle q\rangle\le T$, where $\langle q\rangle=\sum_{i=1}^q e_i^{\otimes d}$. The \emph{border subrank} $\BQ(T)$ is the largest $q$ for which there are matrices $A_f(\varepsilon)$ with entries in $F[\varepsilon]$ and an integer $h\ge0$ with $(A_1(\varepsilon)\otimes\cdots\otimes A_d(\varepsilon))T=\varepsilon^h\langle q\rangle+O(\varepsilon^{h+1})$. Subrank is bounded above by slice rank~\cite{Tao,ST} and by geometric rank~\cite{KMZ} (and by analytic rank up to a constant factor depending on the field); its asymptotic version is governed by Strassen's asymptotic spectrum~\cite{Strassen88,CVZ}. Exact slice rank is NP-hard~\cite{BILPS}.
 
-For matrices, $\mathrm{rank}\,M$ is at most the \emph{term rank}, the maximum number of nonzero entries in distinct rows and columns, because a nonzero minor needs a nonzero term in its Leibniz expansion. For a $d$-tensor let
-\[\nu(\supp T)=\max\{q:\ \text{there are } c^{(1)},\dots,c^{(q)}\in\supp T\text{ with } c^{(i)}_f\ne c^{(j)}_f\text{ for all } i\ne j\text{ and all } f\}\]
-(the matching number of the $d$-partite hypergraph $\supp T$). The tensor analogue $\Q(T)\le\nu(\supp T)$ fails in general: $F[\mathbb Z/2]$ has structure tensor $T=e_{000}+e_{011}+e_{101}+e_{110}$, whose four support cells pairwise share a coordinate, but $F[\mathbb Z/2]\cong F\times F$ when $2\in F^\times$, so $\Q(T)=2$.
+For a $d$-tensor let
+\[\nu(\supp T)=\max\{q:\ \text{there are } c^{(1)},\dots,c^{(q)}\in\supp T\text{ with } c^{(i)}_f\ne c^{(j)}_f\text{ for all } i\ne j\text{ and all } f\},\]
+the matching number of the $d$-partite hypergraph $\supp T$; for $d=2$ it is the term rank. Let $m(T)$ be the same quantity with one coordinate left unconstrained. The companion paper~\cite{Sub} shows, using Cayley's first hyperdeterminant with one free factor, that $\Q(T)\le\BQ(T)\le m(T)$ over every field (the border version over algebraically closed fields), and observes that the version with all coordinates constrained fails for $F[\mathbb Z/2]$ when $2\in F^\times$. At order $3$, $m(T)$ is only a bipartite matching number; the difference between $m$ and $\nu$ is what the applications below use.
 
 \begin{theorem}\label{thm:main}
-Let $F$ be a field of characteristic $2$ and $T$ a $d$-tensor over $F$, $d\ge2$. Then $\Q(T)\le\BQ(T)\le\nu(\supp T)$.
+Let $T$ be a $d$-tensor over a field $F$, $d\ge2$. If $d$ is even, or if $\mathrm{char}\,F=2$, then $\Q(T)\le\BQ(T)\le\nu(\supp T)$.
 \end{theorem}
 
-The proof (Section~\ref{sec:proof}) uses Cayley's first hyperdeterminant~\cite{AY}, which for odd $d$ is not invariant in the first factor. In characteristic two the obstruction disappears: we prove a Cauchy--Binet identity in every factor (Lemma~\ref{lem:CB}), and the theorem follows from $P(\langle q\rangle)=1$. Amanov and Yeliussizov~\cite{AY} show that a nonzero first hyperdeterminant forces full slice-type ranks; their invariance results are for even order, and their Remark~3.4 isolates the failure of alternation in the first direction for odd order. Our identity is the characteristic-two repair of this defect, and the conclusion is an upper bound on subrank rather than a lower bound on slice rank.
+For even $d$ this is a direct consequence of the relative invariance of Cayley's first hyperdeterminant~\cite{Cayley}, \cite[Proposition~3.6]{AY} (Remark~\ref{rem:even}). For odd $d$ the first hyperdeterminant is symmetric rather than alternating in the first direction~\cite[Remark~3.4]{AY}, and the theorem fails when $2$ is invertible (Proposition~\ref{prop:sharp}). Our contribution is the case of odd $d$ in characteristic $2$, via a Cauchy--Binet identity in every factor (Lemma~\ref{lem:CB}). Amanov and Yeliussizov~\cite[Theorem~1.2]{AY} also prove a characteristic-$p$ statement, that a nonzero first hyperdeterminant forces large partition-type rank; we use the hyperdeterminant in the opposite direction, as an obstruction to restrictions onto $\langle q\rangle$.
 
-\paragraph{Consequences.} In characteristic two: the graph tensors $T_G$ of~\cite{PR} (one cell per edge of a $3$-coloured graph, a private index per edge) satisfy $\Q(T_G)=\nu(G)$ (Corollary~\ref{cor:graph}); and $\Q(W^{\oplus k})=k$ for $W=e_{100}+e_{010}+e_{001}$ (Corollary~\ref{cor:W}). The first statement is open when $2$ is invertible; the second holds over every field by a substitution argument~\cite[Theorem on sums of restrictions of $W$, Section ``Toward NP-hardness of order-3 subrank'']{PR}, and Corollary~\ref{cor:W} is a one-line proof in characteristic two of this instance of additivity, which fails for general summands~\cite{DMZ,CY}.
+\paragraph{Consequences.} In characteristic $2$ the graph tensors $T_G$ of~\cite{PR} satisfy $\Q(T_G)=\BQ(T_G)=\nu(G)$ (Corollary~\ref{cor:graph}); when $2\in F^\times$ this is known only for graphs of maximum degree at most $2$. We also obtain a one-line proof in characteristic $2$ of $\Q(W^{\oplus k})=k$ (proved over every field in~\cite{PR}), an instance of additivity of subrank, which fails in general~\cite{DMZ,CY}. We classify intersecting families in $X_1\times X_2\times X_3$ and determine the subrank of every $3$-tensor with intersecting support over every field (Theorem~\ref{thm:nu1}).
 
-\paragraph{Sharpness and structure.} We classify the intersecting families of cells in $X_1\times X_2\times X_3$ (Lemma~\ref{lem:intersecting}) and determine the subrank of every $3$-tensor with intersecting support over every field (Theorem~\ref{thm:nu1}): it is at most $1$ except for the full even cube, which has subrank $2$ exactly when $\mathrm{char}\,F\ne2$ and the product of its four coefficients is a nonzero square.
+\paragraph{Limitations.} The motivating open question is whether the subrank of $3$-tensors is NP-hard to compute~\cite{PR,Sub}. Theorem~\ref{thm:main} bounds subrank by matchings, not induced matchings, and the finer parameter behind its proof is at least the target value on every instance of the reduction of~\cite{Sub} (Proposition~\ref{prop:limit}).
 
-\paragraph{Limitations.} The bound is in terms of matchings, not induced matchings, and the parity parameter $pq$ behind the proof is too large on the gadgets that encode satisfiability (Section~\ref{sec:limits}); so the theorem does not bear on the open question whether order-three subrank is NP-hard~\cite{PR,Sub}.
-
-\section{A Cauchy--Binet identity in characteristic two}\label{sec:proof}
-For a $d$-tensor $S$ of format $q\times\cdots\times q$ put
-\[P(S)=\sum_{\sigma_2,\dots,\sigma_d\in S_q}\ \prod_{i=1}^q S[i,\sigma_2(i),\dots,\sigma_d(i)].\]
-Over a field of characteristic $2$ this is Cayley's first hyperdeterminant (the signs are $\pm1=1$). Clearly $P(\langle q\rangle)=1$, and $P(S)$ is unchanged if the first index is reordered (substitute $\sigma_k\mapsto\sigma_k\circ\pi$). For index sets $J_f$ we write $S[J_1,\dots,J_d]$ for the subtensor.
+\section{The first hyperdeterminant and a Cauchy--Binet identity}\label{sec:proof}
+For a $d$-tensor $S$ of format $q\times\cdots\times q$ let
+\[\Det(S)=\sum_{\sigma_2,\dots,\sigma_d\in S_q}\ \prod_{k=2}^d\sgn(\sigma_k)\ \prod_{i=1}^q S[i,\sigma_2(i),\dots,\sigma_d(i)],\]
+Cayley's first hyperdeterminant~\cite{Cayley,AY}. Clearly $\Det(\langle q\rangle)=1$. In characteristic $2$ the signs disappear. For $q$-subsets $J_f\subseteq[n_f]$, listed increasingly, $T[J_1,\dots,J_d]$ denotes the subtensor, and $\iota_J:[q]\to J$ the increasing bijection.
 
 \begin{lemma}\label{lem:CB}
-Let $\mathrm{char}\,F=2$, let $T$ have format $n_1\times\cdots\times n_d$ and let $A_f$ be $q\times n_f$ matrices. Then
-\[P\big((A_1\otimes\cdots\otimes A_d)T\big)=\sum_{J_1,\dots,J_d}\ \prod_{f=1}^d\det A_f[:,J_f]\ \cdot P\big(T[J_1,\dots,J_d]\big),\]
-the sum over all $q$-subsets $J_f\subseteq[n_f]$ (each listed in increasing order).
+Let $T$ have format $n_1\times\cdots\times n_d$ and let $A_f$ be $q\times n_f$ matrices over $F$. If $\mathrm{char}\,F=2$ or $d$ is even, then
+\[\Det\big((A_1\otimes\cdots\otimes A_d)T\big)=\sum_{J_1,\dots,J_d}\ \prod_{f=1}^d\det A_f[:,J_f]\ \cdot \Det\big(T[J_1,\dots,J_d]\big).\]
 \end{lemma}
 \begin{proof}
-It suffices to treat one factor at a time, since acting on different factors commutes with taking subtensors in the others.
+$\Det$ is defined only for cubical formats, so we act on one factor at a time. It suffices to prove, for a tensor $X$ which has size $n$ in one factor $f$ and size $q$ in all others, and for $S=(I\otimes\cdots\otimes A\otimes\cdots\otimes I)X$ with a $q\times n$ matrix $A$ in factor $f$, that
+\[\Det(S)=\sum_{J}\det A[:,J]\ \Det(X[\dots,J,\dots]).\tag{$*$}\]
+Indeed, apply $(*)$ to $X=(A_1\otimes\cdots\otimes A_{d-1}\otimes I)T$ in factor $d$, then to the resulting subtensors in factor $d-1$, and so on; taking a subtensor in one factor commutes with acting on the others.
 
-\emph{First factor.} Let $X$ have format $n_1\times q\times\cdots\times q$ and $S=(A\otimes I\otimes\cdots\otimes I)X$. Expanding the products,
-\[P(S)=\sum_{\phi:[q]\to[n_1]}\ \prod_iA[i,\phi(i)]\ N(\phi),\qquad N(\phi)=\sum_{\sigma_2,\dots,\sigma_d}\prod_iX[\phi(i),\sigma_2(i),\dots,\sigma_d(i)].\]
-If $\phi$ is not injective, let $(i,i')$ be the lexicographically first pair with $\phi(i)=\phi(i')$ and $i<i'$. The map $(\sigma_2,\dots,\sigma_d)\mapsto(\sigma_2\circ(i\,i'),\dots,\sigma_d\circ(i\,i'))$ is an involution without fixed points (each $\sigma_k$ is injective) and it preserves the product, which only exchanges the factors of rows $i$ and $i'$, both taken from the slice $\phi(i)$. Hence $N(\phi)=0$ in characteristic $2$. If $\phi$ is injective with image $J$, then $N(\phi)=P(X[J,:,\dots,:])$ by the reordering invariance, and summing $\prod_iA[i,\phi(i)]$ over the bijections $[q]\to J$ gives $\per A[:,J]=\det A[:,J]$.
+\emph{Factor $f=k\ge2$ (any field and any $d$).} Expanding,
+\[\Det(S)=\sum_{\psi:[q]\to[n]}\ \sum_{(\sigma_l)_{l\ne k}}\ \prod_{l\ne k}\sgn(\sigma_l)\ D(\psi)\ \prod_iX[i,\sigma_2(i),\dots,\psi(i),\dots,\sigma_d(i)],\]
+with $\psi(i)$ in position $k$ and $D(\psi)=\sum_{\sigma_k}\sgn(\sigma_k)\prod_iA[\sigma_k(i),\psi(i)]$, the determinant of the matrix with columns $A[:,\psi(1)],\dots,A[:,\psi(q)]$. It vanishes if $\psi$ is not injective. If $\psi=\iota_J\circ\rho$ with $\rho\in S_q$, then $D(\psi)=\sgn(\rho)\det A[:,J]$, and the remaining sum is the part of $\Det(X[\dots,J,\dots])$ with $\sigma_k=\rho$, without the factor $\sgn(\rho)$. Summing over $\rho$ gives $\det A[:,J]\,\Det(X[\dots,J,\dots])$.
 
-\emph{Factor $k\ge2$.} Let $S=(I\otimes\cdots\otimes B\otimes\cdots\otimes I)X$ with $B$ in factor $k$. Then
-\[P(S)=\sum_{\psi:[q]\to[n_k]}\ \sum_{(\sigma_l)_{l\ne k}}\Big(\sum_{\sigma_k}\prod_iB[\sigma_k(i),\psi(i)]\Big)\prod_iX[i,\dots,\psi(i),\dots].\]
-The inner sum is the permanent, hence the determinant, of the $q\times q$ matrix with columns $B[:,\psi(1)],\dots,B[:,\psi(q)]$; it vanishes if $\psi$ repeats a column and equals $\det B[:,J]$ for $J=\psi([q])$ otherwise (a permutation of columns changes the sign only). Grouping the injective $\psi$ by their image $J$ gives $\det B[:,J]\,P(X[\dots,J,\dots])$.
+\emph{Factor $f=1$.} Here
+\[\Det(S)=\sum_{\phi:[q]\to[n]}\ \prod_iA[i,\phi(i)]\ N(\phi),\qquad N(\phi)=\sum_{\sigma_2,\dots,\sigma_d}\ \prod_k\sgn(\sigma_k)\prod_iX[\phi(i),\sigma_2(i),\dots,\sigma_d(i)].\]
+If $\phi$ is not injective, let $(i,i')$, $i<i'$, be the lexicographically first pair with $\phi(i)=\phi(i')$. The map $(\sigma_2,\dots,\sigma_d)\mapsto(\sigma_2\circ(i\,i'),\dots,\sigma_d\circ(i\,i'))$ is a fixed-point-free involution; it preserves the product (it only exchanges the factors of rows $i$ and $i'$, which are read from the same slice $\phi(i)$) and multiplies the sign by $(-1)^{d-1}$. So paired terms cancel when $d$ is even or $\mathrm{char}\,F=2$, and $N(\phi)=0$. If $\phi=\iota_J\circ\rho$ is injective, reindexing $i\mapsto\rho^{-1}(i)$ and substituting $\sigma_k\mapsto\sigma_k\circ\rho$ gives $N(\phi)=\sgn(\rho)^{d-1}\Det(X[J,:,\dots,:])$, and $\sum_\rho\sgn(\rho)^{d-1}\prod_iA[i,\iota_J(\rho(i))]$ is $\det A[:,J]$ for even $d$ and $\per A[:,J]=\det A[:,J]$ in characteristic $2$.
 \end{proof}
 
-\begin{remark}
-In characteristic $\ne2$ the involution in the first factor pairs terms of the same sign, since $\prod_k\mathrm{sgn}(\sigma_k\circ(i\,i'))=(-1)^{d-1}\prod_k\mathrm{sgn}(\sigma_k)$ and $d-1$ is even for $d=3$; the terms add up instead of cancelling, and $\per\ne\det$. This is the exact point where $F[\mathbb Z/2]$ escapes.
+\begin{remark}\label{rem:even}
+For even $d$ and invertible $A_f$, Lemma~\ref{lem:CB} is the classical relative invariance $\Det(g\cdot T)=\prod_f\det A_f\cdot\Det(T)$~\cite{Cayley}, \cite[Proposition~3.6]{AY}. For odd $d$ the first-factor involution pairs terms of equal sign, which add up, and $\per\ne\det$; this is the source of Proposition~\ref{prop:sharp}. For $d=2$ the lemma is the Cauchy--Binet formula and Theorem~\ref{thm:main} is the inequality rank $\le$ term rank.
 \end{remark}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}, subrank]
-If $\langle q\rangle=(A_1\otimes\cdots\otimes A_d)T$, Lemma~\ref{lem:CB} gives $1=P(\langle q\rangle)=\sum\prod_f\det A_f[:,J_f]\,P(T[J_1,\dots,J_d])$, so $P(T[J_1,\dots,J_d])\ne0$ for some $J$. Then some term of $P(T[J])$ is nonzero: there are permutations with $T[j^{(1)}_i,j^{(2)}_{\sigma_2(i)},\dots,j^{(d)}_{\sigma_d(i)}]\ne0$ for all $i$, and these $q$ support cells are pairwise distinct in every coordinate.
+\begin{proof}[Proof of Theorem~\ref{thm:main} for subrank]
+If $\langle q\rangle=(A_1\otimes\cdots\otimes A_d)T$, Lemma~\ref{lem:CB} gives $1=\Det(\langle q\rangle)=\sum\prod_f\det A_f[:,J_f]\,\Det(T[J_1,\dots,J_d])$, so $\Det(T[J])\ne0$ for some $J$. Then some term of $\Det(T[J])$ is nonzero: there are permutations $\sigma_k$ with $T[j^{(1)}_i,j^{(2)}_{\sigma_2(i)},\dots,j^{(d)}_{\sigma_d(i)}]\ne0$ for all $i$, and these $q$ support cells are pairwise distinct in every coordinate.
 \end{proof}
 
-\section{Border subrank and the parity parameter}
+\section{Border subrank and the hyperdeterminantal parameter}
 \begin{definition}
-For $\mathrm{char}\,F=2$ let $pq(T)$ be the largest $q$ such that $P(T[J_1,\dots,J_d])\ne0$ for some $q$-subsets $J_f$. Over $\mathbb F_2$, $pq(T)\ge q$ iff some $q\times\cdots\times q$ sub-box of $\supp T$ contains an odd number of transversals ($q$ support cells pairwise distinct in every coordinate).
+Under the hypotheses of Theorem~\ref{thm:main} let $hq(T)$ be the largest $q$ such that $\Det(T[J_1,\dots,J_d])\ne0$ for some $q$-subsets $J_f$.
 \end{definition}
+The condition is downward closed: expanding along the last index of the first factor, $\Det(S)=\sum_{j_2,\dots,j_d}\pm S[q,j_2,\dots,j_d]\,\Det(S_{j_2\dots j_d})$, where $S_{j_2\dots j_d}$ deletes index $q$ in factor $1$ and $j_k$ in factor $k$; so a nonzero $q\times\cdots\times q$ value gives a nonzero $(q-1)\times\cdots\times(q-1)$ value. Over $\mathbb F_2$ all nonzero coefficients are $1$, and $hq(T)\ge q$ if and only if some $q\times\cdots\times q$ sub-box of $\supp T$ contains an odd number of transversals ($q$ support cells pairwise distinct in every coordinate).
 
 \begin{proposition}\label{prop:border}
-In characteristic $2$, $\Q(T)\le\BQ(T)\le pq(T)\le\nu(\supp T)$.
+Under the hypotheses of Theorem~\ref{thm:main}, $\Q(T)\le\BQ(T)\le hq(T)\le\nu(\supp T)$.
 \end{proposition}
 \begin{proof}
-The last inequality is the argument above. If $\BQ(T)\ge q$, there are matrices $A_f(\varepsilon)$ over $F[\varepsilon]$ with $(A_1(\varepsilon)\otimes\cdots\otimes A_d(\varepsilon))T=\varepsilon^h\langle q\rangle+O(\varepsilon^{h+1})$. Lemma~\ref{lem:CB} holds over the field $F(\varepsilon)$ (its proof uses only that $2=0$), every term of $P$ is a product of $q$ entries, so $P(\varepsilon^hY)=\varepsilon^{hq}P(Y)$, so the left side has $P=\varepsilon^{hq}+O(\varepsilon^{hq+1})\ne0$. The right side is $\sum\prod_f\det A_f(\varepsilon)[:,J_f]\,P(T[J])$ with $P(T[J])\in F$, so some $P(T[J])\ne0$.
+The last inequality is the argument above. If $\BQ(T)\ge q$, take $A_f(\varepsilon)$ with $(A_1(\varepsilon)\otimes\cdots\otimes A_d(\varepsilon))T=\varepsilon^h\langle q\rangle+O(\varepsilon^{h+1})$. Lemma~\ref{lem:CB} holds over the field $F(\varepsilon)$ (its proof uses only that $d$ is even or $2=0$). Every term of $\Det$ is a product of $q$ entries, so $\Det(\varepsilon^hY)=\varepsilon^{hq}\Det(Y)$, and $\Det(\langle q\rangle+O(\varepsilon))=1+O(\varepsilon)$; hence the left side is $\varepsilon^{hq}+O(\varepsilon^{hq+1})\ne0$. The right side is $\sum\prod_f\det A_f(\varepsilon)[:,J_f]\,\Det(T[J])$ with $\Det(T[J])\in F$, so some $\Det(T[J])\ne0$.
 \end{proof}
 
+\section{Sharpness}
+\begin{proposition}\label{prop:sharp}
+Let $d\ge3$ be odd and $E_d=\sum_{x\in\{0,1\}^d,\ |x|\text{ even}}e_x$. Then any two support cells of $E_d$ share a coordinate, so $\nu(\supp E_d)=1$, and $\Q(E_d)=2$ if $2\in F^\times$.
+\end{proposition}
+\begin{proof}
+Two words that differ in every coordinate are complements, and the complement of an even-weight word of odd length has odd weight. If $2$ is invertible, put $f_\pm=e_0\pm e_1$; then $f_+^{\otimes d}+f_-^{\otimes d}=\sum_x(1+(-1)^{|x|})e_x=2E_d$, so $E_d=\tfrac12(f_+^{\otimes d}+f_-^{\otimes d})$ is equivalent to $\langle2\rangle$.
+\end{proof}
+For $d=3$, $E_3$ is the structure tensor of $F[\mathbb Z/2]$. For even $d$ the support of $E_d$ contains complementary words, in accordance with Theorem~\ref{thm:main}.
+
 \section{Consequences}
+Let $G$ be a graph with a proper colouring by $\{1,2,3\}$. The graph tensor $T_G$ of~\cite{PR} is the $3$-tensor whose part $c$ consists of the vertices of colour $c$ and one private index for each edge whose endpoints have the two other colours; each edge $uv$ gives one cell, with $u$ and $v$ in the parts of their colours and its private index in the remaining part, with an arbitrary nonzero coefficient.
+
 \begin{corollary}\label{cor:graph}
-Let $G$ be a graph with a proper $3$-colouring and $T_G$ the $3$-tensor with one cell per edge $uv$: the coordinates of $u$ and $v$ in the parts of their colours and a private index in the third part (the graph tensors of~\cite{PR}). Over every field of characteristic $2$, $\Q(T_G)=\BQ(T_G)=\nu(G)$.
+In characteristic $2$, $\Q(T_G)=\BQ(T_G)=\nu(G)$.
 \end{corollary}
 \begin{proof}
-A matching of $G$ is an induced matching of $\supp T_G$: the box spanned by its cells contains no other cell, because every cell has its own private index. Restricting to that box gives a diagonal tensor with nonzero diagonal, so $\nu(G)\le\Q(T_G)$ over every field and for all nonzero coefficients (see also~\cite{PR}, Section ``Subrank''). Two cells are distinct in every coordinate iff their edges share no vertex: a common vertex gives a common coordinate in the part of its colour, and the private indices are distinct. So $\nu(\supp T_G)=\nu(G)$, and Proposition~\ref{prop:border} gives the upper bound.
+A matching $M$ of $G$ gives an induced matching of $\supp T_G$: the box spanned by the cells of $M$ contains no other cell, because every cell has its own private index. Restricting to that box gives a diagonal tensor with nonzero diagonal, so $\nu(G)\le\Q(T_G)$ over every field. Two cells are distinct in every coordinate if and only if their edges share no vertex: a common vertex gives a common coordinate in the part of its colour, and private indices are never shared. So $\nu(\supp T_G)=\nu(G)$, and Proposition~\ref{prop:border} gives the upper bound.
 \end{proof}
-In characteristic two the subrank of graph tensors is therefore computable in polynomial time; in~\cite{PR} these tensors give NP-hardness of slice rank and geometric rank ($=\mathrm{VC}(G)$), and whether $\Q(T_G)=\nu(G)$ holds in characteristic $\ne2$ is open.
+In~\cite{PR} these tensors give NP-hardness of slice rank and geometric rank (both equal to the vertex cover number). When $2\in F^\times$, the equality $\Q(T_G)=\nu(G)$ is known for graphs of maximum degree at most $2$: then the support has values in at most two cells and every cell has a private value, and~\cite{PR} shows that $\Q$ is the independence number of the cell graph; for instance a triangle gives a tensor supported in a majority family, so $\Q\le1$ by Theorem~\ref{thm:nu1}. The case of maximum degree $3$ is open.
 
 \begin{corollary}\label{cor:W}
 In characteristic $2$, $\Q(W^{\oplus k})=\BQ(W^{\oplus k})=k$ for $W=e_{100}+e_{010}+e_{001}$.
 \end{corollary}
 \begin{proof}
-$\supp W$ is intersecting, so $\nu(\supp W^{\oplus k})=k$; and $\Q(W^{\oplus k})\ge k$.
+Any two support cells of $W$ share a coordinate, so $\nu(\supp W^{\oplus k})=k$, and $\Q(W^{\oplus k})\ge k$.
 \end{proof}
-The equality $\Q(W^{\oplus k})=k$ holds over every field~\cite{PR}, by a substitution argument specific to $W$; the point of Corollary~\ref{cor:W} is that in characteristic two it is an immediate consequence of a general support bound.
-Subrank is not additive in general~\cite{DMZ}, and over $\mathbb F_2$ there is a $5\times5\times5$ tensor $A$ with $\Q(W\oplus A)=\Q(A)+2$~\cite{PR}; so the additivity in Corollary~\ref{cor:W} depends on the second summand being a copy of $W$.
+The equality $\Q(W^{\oplus k})=k$ is proved over every field in~\cite{PR} by a substitution argument specific to $W$; Corollary~\ref{cor:W} shows that in characteristic $2$ it is an instance of a general support bound. Subrank is not additive in general over algebraically closed fields~\cite{DMZ}, the maximal gap question of~\cite{DMZ} is settled in~\cite{CY}, and over $\mathbb F_2$ there is a $5\times5\times5$ tensor $A$ with $\Q(W\oplus A)=\Q(A)+2$, found by exhaustive computation~\cite{PR}.
 
-\section{Intersecting supports and sharpness}
-A family of cells $Z\subseteq X_1\times X_2\times X_3$ is \emph{intersecting} if any two cells share a coordinate, i.e.\ $\nu(Z)=1$. A \emph{star} is $\{c:c_f=a\}$; the \emph{majority family} of a cell $p$ is $M(p)=\{c:\ c\text{ agrees with }p\text{ in at least two coordinates}\}$; an \emph{even cube} is $\{(a,b,c),(a,b',c'),(d,b,c'),(d,b',c)\}$ with $a\ne d$, $b\ne b'$, $c\ne c'$.
+\section{Intersecting supports of $3$-tensors}
+A family of cells $Z\subseteq X_1\times X_2\times X_3$ is \emph{intersecting} if every two cells share a coordinate, i.e.\ $\nu(Z)=1$. A \emph{star} is $\{c:c_f=a\}$; the \emph{majority family} of a cell $p$ is $M(p)$, the set of cells that agree with $p$ in at least two coordinates; an \emph{even cube} is $\{(a,b,c),(a,b',c'),(d,b,c'),(d,b',c)\}$ with $a\ne d$, $b\ne b'$, $c\ne c'$ (the support of $E_3$ up to relabelling).
 
 \begin{lemma}\label{lem:intersecting}
 Every intersecting family lies in a star, in a majority family, or in an even cube.
 \end{lemma}
 \begin{proof}
-If any two distinct cells share at least two coordinates, take distinct $u=(a,b,c)$, $v=(a,b,c')$ (after renaming coordinates); a cell $w$ with $(w_1,w_2)\ne(a,b)$ would have to agree with $u$ and with $v$ in the third coordinate, so $Z\subseteq\{(a,b,\cdot)\}$. Otherwise some $u=(a,b,c)$, $v=(a,b',c')$ share only the first coordinate. A cell $w$ with $w_1\ne a$ meets $u$ and $v$ in coordinates $2,3$, so $(w_2,w_3)\in\{(b,c'),(b',c)\}$, and two such cells of different types share a coordinate only if their first coordinates agree. If no cell has $w_1\ne a$, $Z$ is in a star. If all such cells have type $(\cdot,b,c')$, every cell $(a,y,z)$ must meet them, so $y=b$ or $z=c'$, and $Z\subseteq M(a,b,c')$; similarly for the other type. If both types occur, they all have the same first coordinate $d$, and a cell $(a,y,z)$ must satisfy $(y=b$ or $z=c')$ and $(y=b'$ or $z=c)$, so $(y,z)\in\{(b,c),(b',c')\}$: $Z$ lies in an even cube.
+Suppose first that every two distinct cells share at least two coordinates, and take distinct cells $u=(a,b,c)$, $v=(a,b,c')$ (after renaming coordinates). A cell $w$ with $(w_1,w_2)\ne(a,b)$ would have to agree with both $u$ and $v$ in the third coordinate, so $Z\subseteq\{(a,b,\cdot)\}$. Otherwise some $u=(a,b,c)$, $v=(a,b',c')$ share only the first coordinate. A cell $w$ with $w_1\ne a$ meets $u$ and $v$ in coordinates $2,3$, so $(w_2,w_3)\in\{(b,c'),(b',c)\}$, and two such cells of different types share a coordinate only if their first coordinates agree. If no cell has $w_1\ne a$, $Z$ is in a star. If all such cells have type $(\cdot,b,c')$, every cell $(a,y,z)$ meets them, so $y=b$ or $z=c'$, and $Z\subseteq M(a,b,c')$; similarly for the other type. If both types occur, they all have the same first coordinate $d$, and a cell $(a,y,z)$ satisfies ($y=b$ or $z=c'$) and ($y=b'$ or $z=c$), so $(y,z)\in\{(b,c),(b',c')\}$ and $Z$ lies in an even cube.
 \end{proof}
-(This classification is elementary; we checked it by computer on all maximal intersecting families in $[m]^3$, $m\le5$.)
+The lemma is elementary and probably folklore (compare the structure of intersecting $3$-partite hypergraphs in the literature on Ryser's conjecture); we verified it by computer on all maximal intersecting families in $[m]^3$, $m\le5$.
 
 \begin{theorem}\label{thm:nu1}
 Let $T$ be a $3$-tensor over a field $F$ with intersecting support. If $\supp T$ is not a full even cube, then $\Q(T)\le1$. If $\supp T$ is a full even cube with coefficients $\alpha,\beta,\gamma,\delta$, then $\Q(T)=2$ if and only if $\mathrm{char}\,F\ne2$ and $\alpha\beta\gamma\delta$ is a nonzero square in $F$; otherwise $\Q(T)=1$.
 \end{theorem}
 \begin{proof}
-A tensor supported in a star has slice rank $1$. A tensor supported in $M(p)$, $p=(a,b,c)$, is $x\otimes e_b\otimes e_c+e_a\otimes y\otimes e_c+e_a\otimes e_b\otimes z$ for vectors $x,y,z$ (put the coefficient of $p$ into $z$), the image of $W$ under $e_0\mapsto e_a,e_1\mapsto x$; $e_0\mapsto e_b,e_1\mapsto y$; $e_0\mapsto e_c,e_1\mapsto z$, so $\Q(T)\le\Q(W)=1$. Any three cells of an even cube lie in the majority family of the antipode of the fourth, and two cells lie in a slice. For the full even cube on $\{0,1\}^3$ write $T=\alpha e_{000}+\beta e_{011}+\gamma e_{101}+\delta e_{110}$; it is concise, and a concise $2\times2\times2$ tensor has subrank $2$ iff it is equivalent to $\langle2\rangle$, iff its slice pencil $\lambda M_0+\mu M_1=\begin{pmatrix}\lambda\alpha&\mu\beta\\ \mu\gamma&\lambda\delta\end{pmatrix}$ contains two non-proportional singular members over $F$. The determinant $\lambda^2\alpha\delta-\mu^2\beta\gamma$ has two distinct roots in $\mathbb P^1(F)$ iff $\beta\gamma/(\alpha\delta)$, equivalently $\alpha\beta\gamma\delta$, is a nonzero square and $\mathrm{char}\,F\ne2$ (in characteristic $2$ a square root is unique).
+A full even cube lies in no star and in no majority family, while every proper subfamily of an even cube lies in a majority family (three cells lie in the majority family of the antipode of the fourth); with Lemma~\ref{lem:intersecting} the following cases are exhaustive. A tensor supported in a star has slice rank $1$. A tensor supported in $M(p)$, $p=(a,b,c)$, equals $x\otimes e_b\otimes e_c+e_a\otimes y\otimes e_c+e_a\otimes e_b\otimes z$ for vectors $x,y,z$ (the coefficient of $p$ is put into $z$); this is the image of $W$ under $e_0\mapsto e_a,e_1\mapsto x$; $e_0\mapsto e_b,e_1\mapsto y$; $e_0\mapsto e_c,e_1\mapsto z$, so $\Q(T)\le\Q(W)=1$. For the full even cube on $\{0,1\}^3$ write $T=\alpha e_{000}+\beta e_{011}+\gamma e_{101}+\delta e_{110}$. It is concise, so $\Q(T)=2$ iff $T$ is equivalent to $\langle2\rangle$, iff the pencil of its slices along the third factor contains two non-proportional matrices of rank one over $F$ (a change of basis in the third factor makes them the two slices, and two rank-one matrices whose sum has rank two can be moved to $E_{11},E_{22}$ by changes of basis in the first two factors). These slices are $\alpha E_{00}+\delta E_{11}$ and $\beta E_{01}+\gamma E_{10}$; the pencil $\begin{pmatrix}\lambda\alpha&\mu\beta\\ \mu\gamma&\lambda\delta\end{pmatrix}$ has determinant $\lambda^2\alpha\delta-\mu^2\beta\gamma$, which has two distinct roots in $\mathbb P^1(F)$ iff $\beta\gamma/(\alpha\delta)$, equivalently $\alpha\beta\gamma\delta$, is a nonzero square and $\mathrm{char}\,F\ne2$ (in characteristic $2$ square roots are unique).
 \end{proof}
-For $\alpha=\beta=\gamma=\delta=1$ this is $F[\mathbb Z/2]$; Theorem~\ref{thm:nu1} gives the case $\nu=1$ of Theorem~\ref{thm:main} by a different route and shows that the hypothesis $\mathrm{char}\,F=2$ cannot be dropped.
+For $\alpha=\beta=\gamma=\delta=1$ this is $F[\mathbb Z/2]$; in characteristic $2$, Theorem~\ref{thm:nu1} is the case $\nu=1$ of Theorem~\ref{thm:main}.
 
-\section{Limitations and questions}\label{sec:limits}
-The motivating question is whether computing the subrank of order-three tensors is NP-hard~\cite{PR,Sub}. Known reductions encode a $3$-CNF formula $\varphi$ in a tight support $Z(\varphi)$ whose largest \emph{induced} matching is $t(\varphi)$ if $\varphi$ is satisfiable and at most $t(\varphi)-1$ otherwise~\cite{Sub}; what is missing is the upper bound $\Q\le t-1$ on unsatisfiable instances. Theorem~\ref{thm:main} bounds $\Q$ by matchings, which on these supports are independent sets of the cell graph and exceed $t$. Even the finer bound $pq$ does not help: for the unsatisfiable formula $(x\vee x\vee x)\wedge(\bar x\vee\bar x\vee\bar x)$ (with repeated literals allowed, which the construction of~\cite{Sub} accommodates) the support has $26$ cells, $t=12$ and induced matching number $11$, but an alternating class of the variable cycle is a set of $12$ coordinate-disjoint cells whose box contains $13$ support cells and exactly one transversal, so $pq\ge12$.
+\section{Limitations}\label{sec:limits}
+A standard reduction~\cite[Appendix~A]{Sub} encodes a $3$-CNF formula $\varphi$ in a tight $3$-dimensional support $Z(\varphi)$ in which every value lies in at most two cells. Each variable $x$ with $k_x$ occurrences gives a cycle $C_x$ of $4k_x$ cells, consecutive cells sharing one value (an edge of the cycle); occurrence $j$ is attached at position $4j$ or $4j+1$ according to its sign; each clause gives one cell sharing one value with each of its three attachments; all other coordinates of cycle cells are private values. With $t(\varphi)=\sum_x2k_x$, the largest induced matching of $Z(\varphi)$ is $t$ if $\varphi$ is satisfiable and at most $t-1$ otherwise, and NP-hardness of order-three subrank would follow from $\Q\le t-1$ on unsatisfiable instances.
+
+\begin{proposition}\label{prop:limit}
+For every $\varphi$ and all nonzero coefficients on $Z(\varphi)$, over a field of characteristic $2$, $hq(T)\ge t(\varphi)$.
+\end{proposition}
+\begin{proof}
+Let $S$ be the set of cells at even positions of all cycles: $t$ cells pairwise distinct in every coordinate. A cycle cell outside $S$ has a value not used by $S$: a private value or, for an attachment, the value it shares with its clause cell (clause cells are not in $S$). So the box of $S$ consists of $S$ and of the clause cells all of whose three values are used by $S$. Let $R$ be a transversal of this box: $t$ cells covering every value of $S$ once in every coordinate. If $R$ contains such a clause cell $c$, the attachment $a$ sharing a value with $c$ in some coordinate is not in $R$; the two cycle-edge values of $a$ occur only in $a$ and in its two cycle neighbours, which lie outside the box, so they are not covered, a contradiction. Hence $S$ is the only transversal, $\Det(T[\text{box}])=\prod_{s\in S}T_s\ne0$, and $hq(T)\ge t$.
+\end{proof}
+So the bound of Proposition~\ref{prop:border} is at least $t$ on all these instances, and the matchings bounding $\Q$ in Theorem~\ref{thm:main} are always at least $t$. For example, the unsatisfiable formula $(x\vee x\vee x)\wedge(\bar x\vee\bar x\vee\bar x)$ (with repeated literals, which the construction admits with one attachment per occurrence) gives $26$ cells, $t=12$ and induced matching number $11$.
 
 \begin{question}
-Is there a characteristic-two identity of Cauchy--Binet type whose nonvanishing forces an induced matching rather than a matching? Does $\Q(T_G)=\nu(G)$ hold for the graph tensors in characteristic $0$?
+Is there an identity of Cauchy--Binet type whose nonvanishing forces an induced matching rather than a matching? Does $\Q(T_G)=\nu(G)$ hold for graph tensors of maximum degree $3$ when $2\in F^\times$?
 \end{question}
 
-\paragraph{Computations.} Scripts are in the folder \texttt{experiments/s23} of the accompanying repository: \texttt{r956\_cb.py} (Lemma~\ref{lem:CB} on random instances over $\mathbb F_2$), \texttt{r956\_full.py} ($P=\det A\det B\det C$ on the orbit of $\langle n\rangle$), \texttt{r952\_c598.py}, \texttt{r953\_classify.py} (intersecting families), \texttt{r958\_pq.py} (the parity parameter on the gadgets).
+\paragraph{Computations.} Scripts are in the folder \texttt{experiments/s23} of the accompanying repository, with the gadget builder in \texttt{experiments/s22/r947\_branch.py}: \texttt{r956\_cb.py} (Lemma~\ref{lem:CB} on random instances over $\mathbb F_2$), \texttt{r956\_full.py} (the orbit of $\langle n\rangle$), \texttt{r952\_c598.py} (subrank of all non-slice intersecting supports in $[m]^3$, $m\le4$, over $\mathbb F_2$), \texttt{r953\_classify.py} (Lemma~\ref{lem:intersecting} for $m\le5$), \texttt{r958\_pq.py} (the $26$-cell example).
 
 \begin{thebibliography}{99}\small
-\bibitem{AY} A.~Amanov, D.~Yeliussizov, Tensor slice rank and Cayley's first hyperdeterminant, arXiv:2107.08864.
-\bibitem{BILPS} M.~Bl\"aser, C.~Ikenmeyer, V.~Lysikov, A.~Pandey, F.-O.~Schreyer, Variety membership testing, algebraic natural proofs, and geometric complexity theory, SODA 2021; arXiv:1911.02534.
-\bibitem{CVZ} M.~Christandl, P.~Vrana, J.~Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851.
-\bibitem{CY} Q.~Chen, K.~Ye, Bounds for geometric rank in terms of subrank, arXiv:2506.16132.
-\bibitem{DMZ} H.~Derksen, V.~Makam, J.~Zuiddam, Subrank and optimal reduction of scalar multiplications to generic tensors, J.\ London Math.\ Soc.\ 110 (2024) e12963.
+\bibitem{AY} A.~Amanov, D.~Yeliussizov, Tensor slice rank and Cayley's first hyperdeterminant, Linear Algebra Appl.\ 656 (2023) 224--246; arXiv:2107.08864.
+\bibitem{BILPS} M.~Bl\"aser, C.~Ikenmeyer, V.~Lysikov, A.~Pandey, F.-O.~Schreyer, On the orbit closure containment problem and slice rank of tensors, Proc.\ SODA 2021, 2565--2584.
+\bibitem{Cayley} A.~Cayley, On the theory of determinants, Trans.\ Cambridge Philos.\ Soc.\ 8 (1843).
+\bibitem{CY} Q.~Chen, K.~Ye, Bounds for geometric rank in terms of subrank, arXiv:2506.16132 (2025).
+\bibitem{CVZ} M.~Christandl, P.~Vrana, J.~Zuiddam, Universal points in the asymptotic spectrum of tensors, J.\ Amer.\ Math.\ Soc.\ 36 (2023) 31--79.
+\bibitem{DMZ} H.~Derksen, V.~Makam, J.~Zuiddam, Subrank and optimal reduction of scalar multiplications to generic tensors, J.\ London Math.\ Soc.\ (2) 110 (2024) e12963.
 \bibitem{KMZ} S.~Kopparty, G.~Moshkovitz, J.~Zuiddam, Geometric rank of tensors and subrank of matrix multiplication, Discrete Analysis 2023:1.
 \bibitem{PR} Hardness of rank measures of tensors, companion paper (math-research archive, papers/partition\_rank\_hardness.pdf), 2026.
-\bibitem{ST} T.~Tao, W.~Sawin, Notes on the `slice rank' of tensors, blog post (2016).
-\bibitem{Strassen87} V.~Strassen, Relative bilinear complexity and matrix multiplication, J.\ reine angew.\ Math.\ 375/376 (1987).
+\bibitem{Strassen87} V.~Strassen, Relative bilinear complexity and matrix multiplication, J.\ reine angew.\ Math.\ 375/376 (1987) 406--443.
+\bibitem{Strassen88} V.~Strassen, The asymptotic spectrum of tensors, J.\ reine angew.\ Math.\ 384 (1988) 102--152.
 \bibitem{Sub} On the complexity of tensor subrank, companion paper (math-research archive, papers/subrank\_complexity.pdf), 2026.
-\bibitem{Tao} T.~Tao, A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound, blog post (2016).
+\bibitem{ST} T.~Tao, W.~Sawin, Notes on the `slice rank' of tensors, blog post (August 2016).
+\bibitem{Tao} T.~Tao, A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound, blog post (May 2016).
 \end{thebibliography}
 \end{document}

@@ -724,4 +724,6 @@ On the unsatisfiable 26-cell conflict gadget (x x x)(-x -x -x) (R221; t = 12, nu
 alternating class of the variable cycle is a set of 12 coordinate-disjoint cells whose box contains one extra support
 cell and exactly one transversal (r958_pq.py, r958_detail.py). So Q <= pq (R227) cannot certify Q <= t - 1 on
 unsatisfiable gadgets; the boxes of independent sets of the cell graph are too sparse for parity cancellations. Item 28
-closed in its second round.
+closed in its second round. General version (round 961, from the paper referee): for every formula and all nonzero
+coefficients the even-position cells of all variable cycles form a box with a unique transversal, so pq >= t always
+(papers/term_rank_char2.tex, Proposition on limitations).
