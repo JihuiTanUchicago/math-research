@@ -327,7 +327,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (F116) and short certificates (F126) all block (H_F) over finite fields, while over R a reduction may use sign conditions;
    target NP- or ER-hardness of Q_R(T) >= k, first for k = 2 on nets n_1 x n_2 x 3 (over finite fields fixed k is polynomial,
    R141).
-34. ACTIVE from round 980 (budget 10 rounds, 980-989): algebraic refutations of the restriction system (A x B x C)T = <q>
+34. CLOSED round 982 (F131: polynomial-size algebraic refutations are NP witnesses, so they cannot prove (H) unless NP = coNP; <2,2,2> -> <3> needs Nullstellensatz degree > 4). Was: ACTIVE from round 980 (budget 10 rounds, 980-989): algebraic refutations of the restriction system (A x B x C)T = <q>
    (Nullstellensatz, polynomial calculus, real Positivstellensatz) as non-closed upper bounds for subrank
    (proofs/ALGEBRAIC_CERTIFICATES_CLAUDE.md, OPEN_PROBLEMS C980). Topic check: they are complete and avoid F116 (not
    closed) and F126 (not finite-field NP witnesses); test beds <2,2,2> (q = 3), <3,3,3> (q = 7), the 26-cell gadget.

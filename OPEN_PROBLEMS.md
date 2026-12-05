@@ -652,7 +652,7 @@ C974 update (round 976): for every fixed k and one fixed dimension, Q_R(T) >= k 
 C974 update (round 978): every fixed threshold is polynomial over R for all formats (R233, coordinate projection to k^2 third-factor coordinates plus R232). Remaining real question: growing threshold, i.e. (H_R).
 C974 closed with queue item 33 (round 979): real fixed thresholds are polynomial (R231-R233). (H_R) (the real version of (H_F); implied by (H_C)) remains open. Warm-start evidence (experiments/s25/r979_warm.py): real LM from an exact restriction onto <q-1> extends to <q> on the satisfiable gadget (x x x) (q = 6, residual 4.179e-09 after 5 starts, 9 s) but not on the 26-cell conflict gadget (q = 12, best residual 7.956e-05 after 5 starts, 348 s): weak numerical support for Q_R <= 11 there.
 
-## C980: refutation degree of restriction systems (round 980, queue item 34)
+## C980: refutation degree of restriction systems (round 980, queue item 34) [CLOSED round 982 by F131: polynomial-size refutations are excluded unless NP = coNP; growing degree remains, as for every uniform argument]
 For the R136 tensors of unsatisfiable phi, what is the Nullstellensatz / polynomial-calculus / Positivstellensatz degree
 of the system (A x B x C)T_phi = <t>? Test beds: <2,2,2> at q = 3 (Q = 2 < border subrank 3, so every refutation must be
 non-closed), <3,3,3> at q = 7 (R212), the 26-cell conflict gadget at q = 12. proofs/ALGEBRAIC_CERTIFICATES_CLAUDE.md.

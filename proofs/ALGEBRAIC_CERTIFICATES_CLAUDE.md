@@ -53,3 +53,11 @@ expected degree-1 certificate. Results: no certificate with multiplier degree d 
 degree; so the Nullstellensatz degree of this 36-variable system exceeds 4 (total degree > 7), although R191's proof is
 one page. Interpretation: Nullstellensatz degree does not capture R191's argument (which uses case distinctions and
 irreducibility of the determinant on a pencil); polynomial calculus or a gauge-fixed system may behave differently.
+
+## Round 982: the transfer written carefully; item closed (F131)
+Correction of round 981: no reduction modulo primes is needed. A degree-d refutation 1 = sum p_i g_i over Q of a system
+with integer data of size n is a solution of a linear system with poly(n^d) unknowns and equations and entries of
+bounded bit size; if it exists, one exists with polynomial bit size (Cramer), verifiable in polynomial time. It certifies
+infeasibility over C, hence Q_C(T_phi) < t, hence unsatisfiability. The same holds over any F_p (infeasibility over the
+algebraic closure, Q_{F_p} < t). So polynomial-size refutations for all unsatisfiable phi give UNSAT in NP; F126 applies
+to every polynomial-size algebraic proof system, not only to slice decompositions. Recorded as F131.

@@ -739,3 +739,15 @@ the one-free-factor determinantal bound m_f is not tight already for the triangl
 (r963_gfp.py, r966_fc.py) decides only graphs with at most 6 vertices (all Q = nu: triangle, C5, three 5-vertex
 factor-critical graphs, the prism via one deletion); 7-vertex factor-critical graphs and unions with 8-10 vertices time
 out at q = nu + 1 (60 s each). Numerically over R the prism has Q = 3 (r964_lm.py). Item 30 closed in its fifth round.
+
+## F131 (rounds 980-982): algebraic refutations of the restriction system do not escape F126 (queue item 34)
+Nullstellensatz / polynomial-calculus / Positivstellensatz refutations of (A x B x C)T_phi = <t> are complete and not
+closed (so F116 does not apply), but any family of polynomial-size refutations is an NP witness: a degree-d refutation
+over Q of a system with 0/1 data is a solution of a polynomial-size linear system with small integer entries, so by
+Cramer's rule it has polynomial bit size and can be verified in polynomial time; a refutation over any F_p certifies
+infeasibility over the algebraic closure, hence Q < t, hence (since satisfiable phi have Q >= t over every field) that phi
+is unsatisfiable. So constant-degree refutations for all unsatisfiable phi would put UNSAT in NP (NP = coNP); only
+superpolynomial-size (growing-degree) refutations remain, i.e. uniform non-certificate arguments, as in F126. Data: the
+smallest degeneration gap <2,2,2> -> <3> (Q = 2 < border subrank 3) has no Nullstellensatz certificate with multiplier
+degree <= 4 over F_32003 (experiments/s26/r981_ns.py, 2467530 Macaulay columns; controls correct), although R191 proves
+infeasibility in a page. Item 34 closed in its third round. Details: proofs/ALGEBRAIC_CERTIFICATES_CLAUDE.md.
