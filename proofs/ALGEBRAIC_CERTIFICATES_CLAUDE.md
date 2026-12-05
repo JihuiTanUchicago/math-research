@@ -61,3 +61,25 @@ bounded bit size; if it exists, one exists with polynomial bit size (Cramer), ve
 infeasibility over C, hence Q_C(T_phi) < t, hence unsatisfiability. The same holds over any F_p (infeasibility over the
 algebraic closure, Q_{F_p} < t). So polynomial-size refutations for all unsatisfiable phi give UNSAT in NP; F126 applies
 to every polynomial-size algebraic proof system, not only to slice decompositions. Recorded as F131.
+
+## Auditor revision (2026-12-05, second AI audit, run 51)
+
+No computation is contradicted. Three annotations (details in audits/AUDIT_ALGEBRAIC_CERTIFICATES_CLAUDE.md):
+1. Scope of the transfer (round 982, and the phrase "F126 applies to every polynomial-size algebraic proof system").
+   The step "constant degree implies a certificate of polynomial bit size" is proved above for Nullstellensatz
+   identities only (a rational linear system). It is not proved for Positivstellensatz refutations over R: a
+   degree-d certificate -1 = sigma + sum p_i g_i is a solution of a semidefinite feasibility problem, and a bounded
+   degree does not by itself give polynomial bit size (known for sum-of-squares proofs; O'Donnell 2017,
+   Raghavendra-Weitz 2017, quoted from memory by the auditor). So "constant-degree refutations cannot prove (H)
+   unless NP = coNP" is established for Nullstellensatz degree, and for any proof system when "size" includes bit
+   size; it is NOT established for constant-degree Positivstellensatz refutations (nor is a bit-size argument given
+   for polynomial calculus over Q).
+2. Round 981, "the Nullstellensatz degree over Q of R_t(T_phi) on unsatisfiable phi is unbounded": this presupposes
+   that a refutation exists, i.e. (H_C), which is open. Read: unless NP = coNP, no constant degree works for all
+   unsatisfiable phi.
+3. Strengthening of the round 981 datum. Weights (1,0), (-1,1), (0,-1) on the X-, Y-, Z-variables make every
+   equation homogeneous of weight 0, so only multipliers with equal degrees in X, Y, Z matter: multiplier degrees
+   1, 2 are equivalent to 0 and 4, 5 to 3. An independent implementation on the reduced system (46683 columns)
+   confirms "no certificate" and gives it for multiplier degree <= 5 (total degree <= 8), over F_32003, F_65521
+   and F_{2^31-1} (audits/scripts/audit_ns_graded.py, one second).
+Verdict: second AI audit: gap repaired (scope restricted as in 1).

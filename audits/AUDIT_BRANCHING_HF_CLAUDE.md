@@ -5,7 +5,7 @@
 Audited file: proofs/BRANCHING_HF_CLAUDE.md, blob fca3ebc9bd before the auditor revision (last commit touching it:
 321cdcf; HEAD dda46b2). Scope: the whole file (88 lines), read line by line. Taken from earlier audits: R136
 (item 26b, proofs/NU_IND_NP_HARD_CLAUDE.md, whose text I reread for the multiset case), R220 (item 26c-14),
-Lemma F (items 26c-4). Not read: Appendix A of papers/subrank_complexity.tex (the file says it is the same
+Lemma F (items 30a onward, Appendix B of papers/subrank_complexity.tex). Not read: Appendix A of papers/subrank_complexity.tex (the file says it is the same
 construction as R136; I checked the multiset claim against the standalone proof of R136, not against the appendix),
 proofs/REVIEW_R221_AGENT.md was read after my own check and agrees with it.
 

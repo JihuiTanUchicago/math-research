@@ -46,3 +46,11 @@ entry lost; norms 5.2-26.6), 1 near start border-type (residual 3.27e-03, norm 1
 936-938: 16 starts, 0 bounded exact, 3 border-type, 13 stuck at residual 1. The exact alternative 'fix the nine
 induced-matching rows and search the tenth' is already impossible (F115: the off-diagonal span of the 9-matching is the
 seven unused entries). Numerical evidence only (consistent with Q(<4,4,4>) = 9 over R, not a proof): item 23 closed (F125).
+
+## Auditor revision (2026-12-05, second AI audit, run 51)
+
+No statement changed. (1) Round 935 table, row n = 4, q = 9: the output r935_n4q9.txt has five starts at 2.82e-03 and
+one at 3.25e-03 (norm 9.15), not "all". (2) The 9-cell induced matching of r937_near9.txt and the statement that it
+cannot be extended by a tenth row were checked exactly; the second holds over every field (the conditions with two
+matching rows already force the tenth rows to vanish). Details: audits/AUDIT_Q444_NUMERICAL_CLAUDE.md.
+Verdict: second AI audit: no gap found (numerical evidence only, as the file says).
