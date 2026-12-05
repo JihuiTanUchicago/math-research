@@ -306,7 +306,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (c) a proof or a counterexample. Impact moderate (closes C572, a polynomial class of subrank over every field);
    probability moderate-low (round 608-609 got only an 8-edge example).
 
-31. ACTIVE from round 967 (budget 10 rounds, 967-976): bring papers/subrank_complexity.tex up to date with rounds
+31. CLOSED round 969 (papers/subrank_complexity updated with sec:barriers and the graph-tensor reduction, full referee pass applied: all G items fixed, see proofs/REVIEW_SUBRANK_RESPONSE3_CLAUDE.md; remaining blockers are owner decisions: author line, repository URL, public companion papers). Was: ACTIVE from round 967 (budget 10 rounds, 967-976): bring papers/subrank_complexity.tex up to date with rounds
    944-966 and make it arXiv-ready except the author line. Topic check (round 967): the order-3 complexity question is
    blocked by F116, F126, F127, F129, F130, while the companion paper still describes only the round-930 state; adding the
    barrier section (closed bounds, the certificate barrier, characteristic-2 matchings, the multiset family and the
