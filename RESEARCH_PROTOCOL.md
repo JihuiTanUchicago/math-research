@@ -331,4 +331,8 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (Nullstellensatz, polynomial calculus, real Positivstellensatz) as non-closed upper bounds for subrank
    (proofs/ALGEBRAIC_CERTIFICATES_CLAUDE.md, OPEN_PROBLEMS C980). Topic check: they are complete and avoid F116 (not
    closed) and F126 (not finite-field NP witnesses); test beds <2,2,2> (q = 3), <3,3,3> (q = 7), the 26-cell gadget.
+35. ACTIVE from round 983 (budget 10 rounds, 983-992): parameterized complexity of order-3 subrank (C658), FPT or W[1]-hard
+   in k (proofs/PARAMETERIZED_SUBRANK_CLAUDE.md). Topic check: XP is known (prop:fixedk), W[1]-hardness only at unbounded
+   order (R210); route to FPT: Chen-Ye give Q < k => sr <= f(k), leaving FPT slice-rank detection and a kernel for
+   bounded-slice-rank tensors; the projection lemma localises witnesses to 3k^2 indices.
 
