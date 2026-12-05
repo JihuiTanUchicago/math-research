@@ -143,13 +143,13 @@ Theorem~\ref{thm:condK} needs $Q(T_{Z(\varphi)})\le t(\varphi)-1$ for unsatisfia
 Let $\varphi\mapsto(T_\varphi,t_\varphi)$ be computable in polynomial time with $Q(T_\varphi)\ge t_\varphi$ whenever $\varphi$ is satisfiable. If for every unsatisfiable $\varphi$ there is a witness of $Q(T_\varphi)\le t_\varphi-1$ of polynomial size that can be checked in polynomial time (for instance a slice decomposition of $T_\varphi$ with $t_\varphi-1$ terms over a fixed finite field), then $\mathrm{NP}=\mathrm{coNP}$.
 \end{proposition}
 \begin{proof}
-The witnesses would put unsatisfiability of $3$-CNF formulas in NP.
+The witnesses would put unsatisfiability of $3$-CNF formulas in NP. (This is the standard observation that a promise problem whose yes- and no-instances both have NP witnesses is not NP-hard under Karp reductions unless $\mathrm{NP}=\mathrm{coNP}$; see Even, Selman and Yacobi~\cite{ESY}.)
 \end{proof}
 So an upper bound for unsatisfiable instances has to be uniform in $\varphi$ and cannot produce short refutations; in particular, unless $\mathrm{NP}=\mathrm{coNP}$, slice rank and slice covers exceed $t-1$ on some unsatisfiable instances, and there is no class of supports on which $\nu_{\mathrm{ind}}$ equals the slice cover number and is NP-hard.
 
 \emph{Matchings in characteristic two.} Over fields of characteristic $2$ the subrank (and border subrank) of every $3$-tensor is at most the matching number of its support~\cite{TR2}, which is exact on graph tensors; but on $Z(\varphi)$ this bound and its finer hyperdeterminantal version are at least $t(\varphi)$ for every $\varphi$~\cite[Section ``Limitations'']{TR2}.
 
-\emph{Small instances.} The construction of Appendix~\ref{app:r136} works verbatim for clauses that are multisets of three literals (one attachment per occurrence; the proofs of Lemmas~\ref{lem:A0}--\ref{lem:A2} and of Theorem~\ref{thm:r136} use only that distinct occurrences have distinct attachments at cycle distance at least $3$). Then the smallest unsatisfiable instance is $(x\vee x\vee x)\wedge(\bar x\vee\bar x\vee\bar x)$, with $26$ cells, $t=12$ and $\nu_{\mathrm{ind}}=11$; whether its subrank is $11$ is open over every field.
+\emph{Small instances.} The construction of Appendix~\ref{app:r136} works verbatim for clauses that are multisets of three literals (one attachment per occurrence). Indeed, occurrence positions on a cycle ($4j$ or $4j+1$) are pairwise at cycle distance at least $3$, so attachments are distinct vertices with disjoint pairs of cycle edges, no cycle edge meets two attachments and no other cycle vertex is adjacent to two attachments; these are the only properties of distinct variables used in Lemmas~\ref{lem:A0}--\ref{lem:A2} and in the proof of Theorem~\ref{thm:r136}, where ``literal'' is read as ``occurrence'' in the count. Then the smallest unsatisfiable instance is $(x\vee x\vee x)\wedge(\bar x\vee\bar x\vee\bar x)$, with $26$ cells, $t=12$ and $\nu_{\mathrm{ind}}=11$; whether its subrank is $11$ is open over every field.
 
 \appendix
 
@@ -610,6 +610,7 @@ The SAT solvers are CaDiCaL and Glucose through PySAT. A satisfiable pattern is 
 \bibitem{KMZ} S.~Kopparty, G.~Moshkovitz, J.~Zuiddam, Geometric rank of tensors and subrank of matrix multiplication, Discrete Analysis 2023:1; arXiv:2002.09472.
 \bibitem{AW} J.~Alman, V.~Vassilevska Williams, Limits on all known (and some unknown) approaches to matrix multiplication, FOCS 2018, 580--591.
 \bibitem{Cameron} K.~Cameron, Induced matchings, Discrete Appl.\ Math.\ 24 (1989) 97--102.
+\bibitem{ESY} S.~Even, A.~L.~Selman, Y.~Yacobi, The complexity of promise problems with applications to public-key cryptography, Inform.\ and Control 61 (1984) 159--173.
 \bibitem{EG} J.~S.~Ellenberg, D.~Gijswijt, On large subsets of $\mathbb F_q^n$ with no three-term arithmetic progression, Ann.\ of Math.\ 185 (2017) 339--343.
 \bibitem{HL} C.~J.~Hillar, L.-H.~Lim, Most tensor problems are NP-hard, J.\ ACM 60(6) (2013) 45.
 \bibitem{NS} E.~Naslund, W.~Sawin, Upper bounds for sunflower-free sets, Forum Math.\ Sigma 5 (2017) e15.
