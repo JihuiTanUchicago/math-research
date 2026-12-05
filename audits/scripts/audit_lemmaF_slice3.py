@@ -7,6 +7,12 @@ Usage: python3 audit_lemmaF_slice3.py D nsupports [patterns_per_support [rk2]]
   D >= 4: nsupports random connected supports (arbitrary partial matchings), at most patterns_per_support patterns
   each (0 = all).  'rk2': only patterns in which EVERY group has rank 2 (then every component of the owner graph
   contains an owner cycle; this is what reaches 2-cycles with children and 3-cycles with a child at D = 4).
+  'mixNN' instead of 'rk2': all rank-2 group patterns plus a random NN per mille of the rank-1 ones (a biased sample that
+  reaches killers and walks (W2) at D = 4).
+Added for pass 4a (slice 30d-1): many_a (every free typed walk between values of two rank-2 groups is (W1), (W2), (W3) or
+  (W3') with the stated supports, p'' off the cycles), killer_group (the killer pick is the j-cell; no sibling has a killer;
+  no cross contact of o with a killer group; the killer pick shares no value with a possibly picked rank-2 cell, is not on
+  the edge of o, has no typed cell forced toward it and no cross contact).
 Assertions on every pattern and every SDR (tight or not, unless said otherwise):
   s13     : (S3); AUDITOR REMARK: a rank-2 group has an i-cell iff it has a j-cell (by (S1)).
   jpart   : p off the cycles with rank-2 owner r, x its j-cell: rank-2 partners of x are the i-cell of r or j-cells of
@@ -177,6 +183,46 @@ def tests(cells, d, bval, cval, S, is_tight):
                             kp[p] = mate[wc]
             def picks(g):
                 return [kp[g]] if g in kp else base_picks(g)
+            # ---- (added for pass 4a) B-many(a): classification of free typed walks between rank-2 values;
+            #      B-killsib(a),(d) and the exclusions of B-cons(b) for killers
+            for p in rk2:
+                I, J = 1 << ig[p], 1 << jg[p]; o = own[p]
+                for u in by[p]:
+                    for f in (1, 2):
+                        w = vecf[f]; groups = []; cur = u; mids = []
+                        while True:
+                            z = part[cur, f]
+                            if z is None: end = None; break
+                            h = grp[z]
+                            if h in ty and fc[ty[h]] == f and free[h] and h not in groups:
+                                groups.append(h); cur = mate[z]; mids.append(w[cur]); continue
+                            end = z; break
+                        if end is None or not groups or grp[end] not in rk2 or grp[end] == p: continue
+                        p2 = grp[end]; I2, J2 = 1 << ig[p2], 1 << jg[p2]; o2 = own[p2]
+                        if cl[p2]: fail("many(a): p'' on an owner cycle", *ctx)
+                        if groups == [o] and o2 == o and w[u] == J and w[end] == J: kind = "W1"
+                        elif groups == [o2, o] and o != o2 and w[u] == J and mids[0] == (J | J2) and w[end] == J2: kind = "W2"
+                        elif groups == [o] and o2 == p and w[u] == (I | J) and w[end] == I and end == jc[p2]: kind = "W3"
+                        elif groups == [o2] and o == p2 and w[u] == I2 and u == jc[p] and w[end] == (I2 | J2): kind = "W3p"
+                        else: fail("many(a): walk of no type W1, W2, W3, W3'", *ctx)
+                        bump("many_a_" + kind)
+                if p in kp:
+                    if kp[p] != jc[p]: fail("cons(b): killer pick is not the j-cell", *ctx)
+                    if any(q != p and own[q] == o for q in kp): fail("killsib(a): two siblings with killers", *ctx)
+                    fo = fc[ty[o]]; g_ = 3 - fo
+                    for a in by[p]:
+                        z = part[a, g_]
+                        if z is not None and grp[z] == o and not van[z]: fail("cons(b): killer together with cross contact", *ctx)
+                    for f in (1, 2):
+                        z = part[kp[p], f]
+                        if z is None: continue
+                        q = grp[z]
+                        if q in rk2 and z in picks(q): fail("killsib(d): killer pick shares a value with a picked rank-2 cell", *ctx)
+                        if q in ty and fc[ty[q]] == f:
+                            if q == o: fail("killsib(d): the j-cell of the killer group is on the edge of o", *ctx)
+                            if not free[q] and adm[q] == [z]: fail("killer(c): forced toward the killer pick", *ctx)
+                        if q in ty and fc[ty[q]] != f and not van[z]: fail("killer(c): cross contact at the killer pick", *ctx)
+                    bump("killer_group")
             # ---- cyc_a (typed part) and jsafe
             for p in rk2:
                 r = own[p]
@@ -244,8 +290,11 @@ def main():
     d = int(sys.argv[1]); cap = int(sys.argv[2]); pcap = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     rk2only = len(sys.argv) > 4
     V2 = s1.pair_tuples(d, False)
-    if rk2only: V2 = [t for t in V2 if bin(t[4]).count('1') == 2]
     rnd = random.Random(13)
+    if rk2only and sys.argv[4] == 'rk2': V2 = [t for t in V2 if bin(t[4]).count('1') == 2]
+    elif rk2only:      # 'mixNN': all rank-2 group patterns plus a random NN per mille of the rank-1 ones (biased SAMPLE)
+        frac = int(sys.argv[4][3:]) / 1000.0
+        V2 = [t for t in V2 if bin(t[4]).count('1') == 2 or rnd.random() < frac]
     if d <= 3:
         sup = [c for c in s1.supports([2] * d) if s1.connected(c)]; rnd.shuffle(sup); sup = sup[:cap]
     else:

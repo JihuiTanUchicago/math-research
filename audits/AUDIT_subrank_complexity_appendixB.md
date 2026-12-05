@@ -297,3 +297,70 @@ check that the assembly lets o_r take its cell at v_1 when alpha is covered and 
 cannot happen by the lemma (it would be a killer), but the assembly should say which cell o_r takes when alpha is
 uncovered and the walk lands on the picked w_r (then beta is covered, alpha must stay uncovered: is that request
 recorded in (R3)?).
+
+## Pass 4a, 2026-12-05 (run 43, same run as pass 3): first half of slice 4
+
+Audited text: same blob (ed6c55df02), lines 404 to 421 (Lemma B-cons, Lemma B-killsib with proofs), lines 426 to 439
+(statement of Lemma B-many(a)) and lines 475 to 501 (its proof). Read completely and rederived by hand. NOT audited:
+Lemma B-many(b), (c) and their proofs (lines 440 to 472 and 503 onward), the final verification, the scheme (i) to
+(vi) as a whole. Where B-cons or B-killsib quote B-many(b4) or (P1) to (P5), the quotation is taken on trust.
+
+### Findings by statement
+
+- B-many(a): OK. Rederived all four cases from "the vectors at the two values of a free typed group agree outside
+  its index and one contains it": k = 1 with g_1 = o gives (W3) when i_p lies in S_p'' and (W1) otherwise; g_1 = o_p''
+  different from o gives (W3') by symmetry; k = 2 in the straight order forces a zero vector at v_1 (vanishing
+  cells, against freeness), in the crossed order the supports of (W2). The four cases are mutually exclusive. "At
+  most one maximal free walk from a value of p reaches another rank-2 group" (o typed): all such walks contain o,
+  which is on one maximal free walk; if both its ends are at p it is the free cycle {p, o} and reaches nobody else.
+- B-cons(a): OK (a killer is defined only for a typed owner; cross contact is o_p by B-share(a)).
+- B-cons(b): OK. One-sided: the support argument gives b_x on e_j, so the covered cell is the j-cell. Cross contact:
+  the contact cell is the j-cell (B-cross algebra). Cycle with forced groups: o covers the value of the j-cell
+  (B-toggle). Killer against one-sidedness: o free against o forced. Killer against cross contact: the i-cell is the
+  cell y of B-cross with c_y on e_i, while a killer has c_w[j] != 0 (o free, c of x_r has no j). Killer against G4:
+  also immediate from "exactly one of (W1) to (W3')" in B-many(a), since the killer route is a (W3) through o.
+- B-cons(c): OK as far as it goes, MINOR wording: "an exceptional walk (a killer route or a walk of Lemma B-G4)"
+  omits (W3) walks that are not killer routes; they are maximal free walks with two rank-2 ends as well. The second
+  claim (a non-exceptional walk reaches no other rank-2 value) is true by the definition of "exceptional" in B.0
+  together with B-many(a). The closing sentence "all requirements hold simultaneously" depends on B-many(b2), (b4)
+  for parts with forced groups: slice 30d-2.
+- B-killsib(a): OK; the proof can be shortened (comment (2) in the tex file).
+- B-killsib(b): OK (alpha lies in w and x_r only).
+- B-killsib(c): OK. The shared value is the one whose vector is e_j, i.e. the c-value when o is of type b. Cross
+  contact case: o free, either cell allowed by (b), so o avoids the cell at b of x_q. Second sibling q_2: verified
+  by hand that its j-cell keeps its c-value uncovered (no forced source: it would be o; not exceptional: the maximal
+  free walk through o is the killer route; rank-2 partners there are sibling j-cells, unpicked by (a), and not
+  w-bar, whose value is taken by x_q). MINOR: "as in Lemma B-cross" does not say which alternative. Other case: the
+  component in the other graph is a path, q is not one-sided there, the walk is not exceptional: OK.
+- B-killsib(d): OK (c-value of w-bar: not on the edge of o; rank-2 partners are sibling j-cells; b-value with
+  support {i, j}: no rank-2 partner, no cross contact).
+- MINOR (terminology): "coordinate of o's type" is the coordinate of the graph of o's type, opposite to the "across
+  type" convention of B-share(a).
+
+Verdict of pass 4a: second AI audit: no gap found (B-many(a), B-cons, B-killsib; statements of B-many(b), (c) taken
+on trust where quoted; four wording-level remarks as one tex comment line before Lemma B-many; no text changed).
+
+### Tests
+
+Assertions many_a and killer_group added to audit_lemmaF_slice3.py (docstring), new audit_lemmaF_w2_target.py.
+
+    $ timeout 285 python3 audit_lemmaF_slice3.py 3 100000             (all supports, all patterns)
+    d 3 supports 1824 tight 1752 patterns 2204592 rk2only False
+    checks [... ('killer_group', 576), ('many_a_W1', 5760), ('many_a_W3', 5184), ('many_a_W3p', 5184), ...]   (the others as in pass 3)
+    SLICE3 OK
+    $ timeout 200 python3 audit_lemmaF_slice3.py 4 400 0 mix3          (biased sample)
+    d 4 supports 400 tight 390 patterns 17692 rk2only True
+    checks [... ('jsafe_exceptional', 14), ('killer_group', 12), ('many_a_W3', 14), ('many_a_W3p', 14), ('rule_ex_tight', 1960), ...]
+    SLICE3 OK
+    $ timeout 200 python3 audit_lemmaF_w2_target.py 100000 100000      (363 supports with a fixed b-pattern, 36 s)
+    supports 363 patterns 384
+    checks [('many_a_W2', 768), ('rule_ex_tight', 384), ('s13', 768)]
+    W2 TARGET OK
+
+Limits: (W2) is tested only on that one family (two rank-2 and two free type-c groups, d = 4); killsib(c) (a
+sibling's j-cell at the killer pick) has no assertion of its own, only the existence test rule_ex; cons(b) "killer
+against one-sidedness" is true by construction of the test (a killer is recorded only with o free).
+
+### For the next pass (slice 30d-2)
+
+Lemma B-many(b0) to (b4), (c), the final verification and the scheme (i) to (vi). Carry-forward points (1) to (6).
