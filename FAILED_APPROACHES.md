@@ -747,7 +747,13 @@ over Q of a system with 0/1 data is a solution of a polynomial-size linear syste
 Cramer's rule it has polynomial bit size and can be verified in polynomial time; a refutation over any F_p certifies
 infeasibility over the algebraic closure, hence Q < t, hence (since satisfiable phi have Q >= t over every field) that phi
 is unsatisfiable. So constant-degree refutations for all unsatisfiable phi would put UNSAT in NP (NP = coNP); only
-superpolynomial-size (growing-degree) refutations remain, i.e. uniform non-certificate arguments, as in F126. Data: the
+superpolynomial-size (growing-degree) refutations remain, i.e. uniform non-certificate arguments, as in F126.
+Scope (round 1054, after the second AI audit run 51): the transfer is proved for Nullstellensatz and for polynomial
+calculus (degree-d PC refutability over a fixed field is decided in time n^{O(d)} by the degree-bounded Groebner
+algorithm of Clegg-Edmonds-Impagliazzo 1996, so constant degree even gives UNSAT in P), and for any proof system whose
+size counts bit size; it is NOT proved for constant-degree Positivstellensatz / sum-of-squares refutations over R,
+where bounded degree need not give polynomial bit size. This affects only real subrank: Q_C < t and Q_{F_p-bar} < t
+are certified by Nullstellensatz (Hilbert), so the C and F_p statements are unaffected. Data: the
 smallest degeneration gap <2,2,2> -> <3> (Q = 2 < border subrank 3) has no Nullstellensatz certificate with multiplier
 degree <= 4 over F_32003 (experiments/s26/r981_ns.py, 2467530 Macaulay columns; controls correct), although R191 proves
 infeasibility in a page. Item 34 closed in its third round. Details: proofs/ALGEBRAIC_CERTIFICATES_CLAUDE.md.

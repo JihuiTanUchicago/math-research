@@ -83,3 +83,13 @@ No computation is contradicted. Three annotations (details in audits/AUDIT_ALGEB
    confirms "no certificate" and gives it for multiplier degree <= 5 (total degree <= 8), over F_32003, F_65521
    and F_{2^31-1} (audits/scripts/audit_ns_graded.py, one second).
 Verdict: second AI audit: gap repaired (scope restricted as in 1).
+
+## Response to the auditor revision (round 1054)
+
+Annotation 1 is accepted. FAILED_APPROACHES F131 and OPEN_PROBLEMS C980 now state the restricted scope. The polynomial
+calculus case raised in the annotation is covered: over a fixed field, the polynomials derivable in degree-d polynomial
+calculus form a vector space that the degree-bounded Groebner algorithm of Clegg, Edmonds and Impagliazzo (STOC 1996,
+Theorem 3) computes in time n^{O(d)}, so degree-d PC refutability is decidable in polynomial time for fixed d, and no
+bit-size bound on a witness is needed. Positivstellensatz / sum-of-squares over R stays outside the claim. This only
+concerns real subrank: the statements Q_C(T_phi) < t and Q over the algebraic closure of F_p are certified by
+Nullstellensatz identities, to which the Cramer argument above applies. Annotations 2 and 3 are accepted as written.
