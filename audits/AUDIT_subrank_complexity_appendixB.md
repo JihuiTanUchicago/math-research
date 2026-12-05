@@ -364,3 +364,108 @@ against one-sidedness" is true by construction of the test (a killer is recorded
 ### For the next pass (slice 30d-2)
 
 Lemma B-many(b0) to (b4), (c), the final verification and the scheme (i) to (vi). Carry-forward points (1) to (6).
+
+## Pass 4b, 2026-12-05 (run 44): second half of slice 4 (item 30d-2)
+
+Audited text: papers/subrank_complexity.tex, blob f1cabdcb81 (HEAD 3c64a7c; Appendix B unchanged since blob
+ed6c55df02 apart from the auditor comment lines; the diff 8d4c6b4..3c64a7c touches lines 56 to 70 and 639 only).
+Scope, read completely and rederived by hand: statement of Lemma B-many(b), (c) (lines 453 to 484), proofs (b0) to
+(b4) and (c) (lines 516 to 586), the final verification (lines 590 to 598: distinct values, no surrounded cell,
+vanishing cells) and the forward-reference scheme (i) to (vi) of Section B.0 (line 246) as a whole. The sections
+B.1 to B.5 and B-many(a), B-cons, B-killsib were audited in passes 1 to 4a and are used here as audited there.
+
+### Findings by statement
+
+- (b0): OK. The four cases of B-share(b) are exhaustive (the common indices of S_p and S_p'' with i_p != i_p'').
+  Child: its owner p is off the cycles, hence so is the child, which follows (R1) without killer. Killer sibling:
+  the shared value is the one of w-bar'' whose vector is e_j, i.e. the value in the graph of o's type (checked
+  against B-killer(c)); consistent with the last sentence of (c).
+- (b1): OK. For "no killer of p''" one endpoint is enough: no endpoint of the edge of o'' is a value of the i-cell
+  w'' (a lies in u in p and in o''; a'' lies in u'' != w''; v_1 in two typed cells). MINOR: "the same argument for
+  p" holds in (W1), (W2) only; in (W3) the walk may be the killer route of p.
+- (b2): OK. Each claim rederived from B-prop: the admissible cell of a forced group carries its index (by (D); the
+  other cell is vanishing, or bad with a vector on e_l); both cells inadmissible is impossible (two bad: B-rankone
+  (1); one bad and one vanishing: (O) at (l, i) makes the mate non-vanishing; two vanishing: M = 0). f_m pointing
+  toward a'': a'' exactly on e_{j_p''} because l is the index of a typed group and i_{g_t} are indices of typed
+  groups, none equal to i_p''. No killer of p'': also immediate, since a killer needs o_p'' free. Orientation
+  beyond f_1: every run between consecutive forced groups has at most one of them pointing into it; a run entered
+  by f_s ends at the unpicked cell of f_{s+1}. OK.
+- (b3): OK as a summary of (b0) to (b2). The far end "cell of the other type that vanishes" may have a nonzero
+  vector at the shared value (it vanishes through its other vector); it is never picked, which is all that is used.
+- (b4): OK. Both-ends-rank-2 walks: an end at a cycle group is impossible (B-seg for two cycle ends; "p'' off the
+  cycles" of (a) for a mixed pair). (W1), (W2): the case analysis of B-G4 redone, including cross contact of o (and
+  of o'') with the j-cells: with cells Y_1, Y_2 of o'' and X_1, X_2 of o, the choice (Y_1, X_1) works when the
+  cross-contact cell of o is X_2, and one of (Y_2, X_2), (Y_1, X_2) works when it is X_1 (the cross-contact cell of
+  o'' is at most one of Y_1, Y_2). (W3): redone in all sub-cases (u picked or not, u the i-cell or the j-cell or
+  neither); the child's j-cell x_r keeps alpha uncovered unless w is a killer, and then p takes w-bar. The walk
+  from alpha itself is a different, non-exceptional walk with the single requester x_r.
+- (c), (P1) to (P5): OK as bookkeeping. MINOR: (P1) says "far end is free" where (b3) has two alternatives (free,
+  or the forced o pointing toward p).
+- Final verification, distinct values: OK. Checked pair by pair: child/owner (the child's shared cell is its
+  j-cell: unpicked, a child of a rank-2 group has no killer), siblings (two j-cells: unpicked unless one is a
+  killer pick, and then the other is unpicked by B-killsib(a)), cycles (B-cycles(b), (c)), rank-2 against typed
+  (the walk from the value of a picked rank-2 cell is oriented away: feasible by B-onepath and B-cons(b) for a typed
+  owner, by B-killer(c) for a killer pick, by B-walk otherwise; I checked that a picked non-j-cell of a group with
+  rank-2 owner has no exceptional walk: its vectors are not exactly on e_{i_r}).
+- Final verification, no surrounded cell: OK. Unpicked typed cells are safe through their own-type value; a
+  vanishing cell has a value that is never covered.
+- Scheme (i) to (vi): no circularity found. Dependency graph written out by hand: B-many(a) depends on B.1 to B.3
+  only; B-walk needs the algebraic first part of B-cross and the killer-versus-cross-contact clause of B-cons(b),
+  both pure pattern algebra; the only loop on paper is B-onepath -> (P1) -> (b0, picked case) -> B-killsib(c) ->
+  B-onepath, and B-killsib(c) calls B-onepath in the graph not of o's type, where a picked rank-2 cell at a value
+  of p does not occur (a killer pick meets siblings only at its e_j-value, which is in the graph of o's type). The
+  underlying reason: the picks of rank-2 groups are functions of the pattern, (b0) to (b2) are statements about
+  pattern and picks, and orientations are chosen afterwards, walk by walk.
+- Carry-forward points: (1) one-sidedness forces the non-j-cell: B-cons(b). (2) "changes no other constraint":
+  B-cross (algebra) with B-cons(b), confirmed by the assertion typed_safe. (5) requests from unpicked cells are
+  covered by (b4) (only the ends of a maximal free walk request). (6) in B-jcell with r on w_r and no killer, (R3)
+  orients o_r away from the picked value, covering beta; alpha is then uncovered (otherwise w_r is a killer).
+  (3), (4): see limits below.
+
+Verdict of pass 4b: second AI audit: no gap found (B-many(b), (c), final verification, scheme). Two wording MINOR
+and two remarks recorded as one tex comment line before the paragraph "By Lemmas B-cons and B-killsib ..."; no
+text changed; the file still compiles (pdflatex, exit 0, no error line).
+
+With this pass every part of Appendix B has been read by the auditor once (passes 1, 2, 3, 4a, 4b): no gap found in
+any slice. This is a second AI audit by a session of the same family as the author; it is not the independent
+human review that the status PROVEN requires.
+
+### Tests (audits/scripts/audit_lemmaF_slice4b.py, written for this pass; imports the enumerator of slice 1)
+
+Assertions b0, b1, b2_first, b2_pair, b2_last, forced1, typed_safe, rule_ex_all (docstring of the script).
+rule_ex_all is stronger than rule_ex of pass 3: EVERY combination of rank-2 picks allowed by the rule extends to a
+perfect induced matching with admissible typed cells (tight supports).
+
+    $ timeout 280 python3 audit_lemmaF_slice4b.py 3 100000            (ALL 1824 connected supports, all patterns)
+    d 3 supports 1824 tight 1752 patterns 2204592 mode
+    checks [('b0_unpicked', 300672), ('b1_W12', 5760), ('b1_W3', 5184), ('b2_first_away', 483840), ('b2_first_is_o', 426240),
+    ('b2_last_away', 28800), ('b2_last_toward', 14976), ('b2_pair', 63360), ('forced1', 4752576), ('rule_ex_all', 1903104),
+    ('typed_safe', 893952)]
+    SLICE4B OK
+    $ timeout 170 python3 audit_lemmaF_slice4b.py 4 40 1500 mix60     (40 random supports, biased pattern sample)
+    d 4 supports 40 tight 40 patterns 2489 mode mix60
+    checks [('b0_unpicked', 1737), ('b1_W3', 6), ('b2_first_away', 159), ('b2_first_is_o', 454), ('b2_last_away', 192),
+    ('b2_last_toward', 47), ('b2_pair', 13), ('forced1', 1270), ('rule_ex_all', 1771), ('typed_safe', 1036)]
+    SLICE4B OK
+    $ timeout 150 python3 audit_lemmaF_slice4b.py w2 100000 100000    (the (W2) family of pass 4a, 363 supports)
+    w2 family: supports 363 patterns 384
+    checks [('b1_W12', 768), ('rule_ex_all', 384), ('typed_safe', 384)]
+    SLICE4B OK
+
+Runs that did not help: 'audit_lemmaF_slice4b.py 4 500 0 mix3' produced 29040 patterns and no check at all (with
+this seed the sample had no pattern with a rank-2 group off the cycles and a typed owner); the w2 family with an
+unrestricted list of rank-one tuples did not finish in 200 s and was restricted again to free type-c tuples.
+
+Limits, stated plainly. (i) The picked case of (b0) (a killer sibling's j-cell at a value of p) NEVER occurred: it
+needs four groups (o, the killer group, its child, the sibling) and was not reached by the d = 4 sample; B-killsib(c)
+therefore has only the hand check. (ii) d = 3 is complete; d = 4 is a sample of 40 supports plus one family; nothing
+at d >= 5. (iii) rule_ex_all is an existence test for the typed cells; it does not test that the specific
+orientations requested by (R3) are the ones that work. (iv) The independent computer verification of Lemma F for
+d <= 6 quoted in the remark after Theorem thm:lemmaF (SAT search) was not reproduced (no SAT solver here).
+
+### For a later pass
+
+A targeted family for the killer-sibling configuration at d = 4 (fix the b- and c-pattern of o, q with killer, child
+r, sibling p sharing the e_j-value of the killer pick; method of audit_lemmaF_w2_target.py). Then, as a different
+angle on the whole appendix: implement (R1) to (R3) literally as an algorithm (static picks, then walk orientations
+with the requests) and compare its output with is_pim on all d = 3 patterns and on d = 4 samples.
