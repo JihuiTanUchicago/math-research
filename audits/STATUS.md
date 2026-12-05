@@ -80,6 +80,7 @@ that is not an auditor commit.
 | 26c-7c | COVER_RIGIDITY_CLAUDE.md (R198, R199, R202, R203; 121 lines) | done | 2026-12-05 | blob 0acfc13df1 before the auditor revision (HEAD ce07566) | no gap found; R198 exhaustive over F_2 (q <= 4), F_3 (q <= 3); two wording remarks | evidence of r826_glue.py not reproduced; R198 with q = 4 over F_3 or F_4 |
 | 26c-8a | ADDITIVITY_VALUE_CLAUDE.md (strategy note, round 517; 27 lines) | done | 2026-12-05 | blob 31cc420bc8 before the auditor revision (commit 8418793, HEAD 3781883) | no gap found; the file contains no proof, its factual statements are correct as quoted | nothing; R084 and R085 belong to LOWER_BOUND_PROGRAM_CLAUDE_01.md (in the queue) |
 | 26c-8b | TERM_RANK_F2_CLAUDE.md (R224, R225, R226, R227; 146 lines) | done | 2026-12-05 | blob 3d32929122 before the auditor revision (commit 3781883 = HEAD) | no gap found; R225 conditional on R220 (not audited); R226 exhaustive for 3 x 3 x 3 over F_2; three wording remarks | papers/term_rank_char2.tex against this file (not audited); R220 = lem:Qsr of papers/partition_rank_hardness.tex; citations of Remark (4); later rounds appended to the file |
+| 26c-9 | papers/term_rank_char2.tex against TERM_RANK_F2_CLAUDE.md (163 lines) | done | 2026-12-05 | b6251f7 (HEAD b182ebc) | no gap found; compiles (7 pages); Lemma 2.1 with signs tested for even d over F_3, F_5; Proposition 7.1 rederived and tested; one wording remark (Theorem 6.2) | novelty against Glynn 1998; AY Theorem 1.2 and journal data unverified; rest of the bibliography |
 | 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: ADDITIVITY_VALUE_CLAUDE, then the Lemma F files) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -628,3 +629,12 @@ that is not an auditor commit.
   (LEMMA_F_V2, LEMMA_F_COMPLETE, LEMMA_F_PROOF, APPENDIX_B_RESTRUCTURE: first decide which one is the current proof and audit it in
   slices against Appendix B of papers/subrank_complexity.tex), then the short R034 files, SUBRANK_GAIN_CLAUDE, R220 (lem:Qsr), and
   the rest of the queue of run 33; then items 27 to 29.
+- 2026-12-05, run 40: item 26c-9 only (papers/term_rank_char2.tex against the notes; one item because ten minutes were lost
+  to a non-terminating first version of my own test). No GAP, no ERROR; tex not modified; nothing appended to the shared files.
+  Audit file: audits/AUDIT_term_rank_char2.md. Script: audits/scripts/audit_term_rank_paper.py (modes cb, expand, sharp, limit;
+  all under 1 s; contains a signed first hyperdeterminant over F_p and an own builder of a Z(phi)-like support with a memoised
+  cycle colouring). Lesson: run every new script under 'timeout 120'. Setup as in run 37 ('git checkout -B main origin/main';
+  add_repo not available). WebSearch and the web-fetch agent work for citation checks. Next: the Lemma F files (LEMMA_F_V2,
+  LEMMA_F_COMPLETE, LEMMA_F_PROOF, APPENDIX_B_RESTRUCTURE: first decide which one is the current proof and audit it in slices
+  against Appendix B of papers/subrank_complexity.tex), then the short R034 files, SUBRANK_GAIN_CLAUDE, R220 (lem:Qsr), new
+  files of rounds 963 to 965 (item 30 graph tensors, R228), and the rest of the queue of run 33; then items 27 to 29.
