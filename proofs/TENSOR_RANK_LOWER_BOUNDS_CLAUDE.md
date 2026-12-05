@@ -1,0 +1,57 @@
+# Explicit tensor rank lower bounds (queue item 40)
+
+Opened round 1074. Goal: explicit order-3 tensors T in F^n (x) F^n (x) F^n with rank >= (3 + eps) n, and methods
+that are neither rank methods (flattenings) nor slice substitution. Motivation: Strassen and Raz (TR10-002) turn
+strong explicit tensor rank bounds into arithmetic formula lower bounds (order r <= log n / log log n, rank
+n^{r(1-o(1))}); linear constants for r = 3 are a first frontier, not the Raz regime.
+
+## 1. Literature map (round 1074)
+
+| Method | Best explicit bound, n x n x n | Ceiling of the method | Source |
+|---|---|---|---|
+| Slice substitution (Gaussian elimination) | 3n - Theta(log n), any field, 0/1 tensor | each step removes one slice, so at most n_A + n_B + n_C = 3n | Alexeev-Forbes-Tsimerman 2011, Cor. 5.7 |
+| Rank methods (flattenings, Koszul) | about 2n for border rank (2.02n, Landsberg-Michalek) | no rank method proves > 8n for 3-tensors | Efremenko-Garg-Oliveira-Wigderson 2018 |
+| Dimension expanders | (2 - eps) n for D x n x n, D = poly(1/eps), also border rank | n + t - s <= 2n | Dvir 2025 (arXiv 2511.02670) |
+| Code argument (Hamming distance of the slice code) | mu_2(n) >= 3.52 n - o(n) over F_2 for multiplication in F_{2^n}; mu_q(n) >= 3n - o(n), q >= 3 (Kaminski) | length of q-ary [r, n, >= n] codes | Brown-Dobkin 1980 (polynomial multiplication); Kaminski-Bshouty 1989; Boyar-Find 2014 state it for field multiplication |
+
+Observation (no new mathematics, but it changes the target). The multiplication tensor of F_{2^n} over F_2 is an
+explicit n x n x n tensor (irreducible polynomial found deterministically in poly(n) time, or AFT's explicit
+x^{2 3^l} + x^{3^l} + 1). Its F_2-rank is at least 3.52n - o(n), which exceeds 3n. So the open problem "explicit
+(3 + eps) n" (AFT 2011; Dvir 2025; arXiv 2505.09824, Problem 2, stated over a finite field) is open only in the
+field-independent form (rank bound valid over every field, or over large fields). AFT Appendix D proves only
+(2q-1)/(q-1) n - Theta(log_q n) for this tensor, which is exactly the Plotkin-bound value of the code argument.
+
+## 2. The code argument and its ceiling
+
+Lemma (classical). If T has A-slice space in which every nonzero element has matrix rank >= d, and
+T = sum_{l <= r} a_l (x) b_l (x) c_l, then x -> (a_l(x))_l is an injective linear map onto an [r, n_A, >= d]_q code.
+Proof: T(x) = sum_l a_l(x) b_l (x) c_l has rank <= #{l : a_l(x) != 0}.
+
+So rank(T) >= N_q(n_A, d), the least length of a q-ary linear code of dimension n_A and distance d. For MRD slice
+spaces (d = n_A = n, e.g. field multiplication) the asymptotic value is r/n >= 1/delta* where delta* solves
+R(delta) = delta for an upper bound R on the rate. experiments/s27/r1074_lp.py:
+
+| q | Plotkin | Elias-Bassalygo | MRRW (first LP) |
+|---|---|---|---|
+| 2 | 3.0000 | 3.2857 | 3.5276 |
+| 3 | 2.5000 | 2.6774 | 2.8273 |
+| 4 | 2.3333 | 2.4549 | 2.5711 |
+
+(Kaminski's 3n - o(n) for q >= 3 uses Hankel-matrix structure beyond the plain code bound.) The ceiling of the
+single-direction code argument is the true value of N_q(n, n); for q >= 7 Gilbert-Varshamov gives codes of length
+about 2.9n (Kaminski-Bshouty), so the plain code argument cannot give 3n for large q.
+
+## 3. Questions for item 40
+
+Q1 (multi-directional codes). A rank-r decomposition of the multiplication tensor gives three codes C_A, C_B, C_C of
+length r, each [r, n, >= n], plus the star-product condition: for x != 0 the support S(x) of a(x) must carry
+an information set of C_B and of C_C (the restriction of sum b_l (x) c_l to S(x) is invertible). Does the joint
+condition force r >= (3.5276 + eps) n over F_2? Known related tools: squares of codes (Cascudo, Cramer, Xing,
+Randriambololona) and their use for upper bounds on mu_q(n).
+
+Q2 (field-independent (3 + eps) n). Is there an explicit 0/1 tensor whose rank over every field is >= (3 + eps) n?
+Substitution alone stops at 3n; a combination of a code-type argument (needs small fields) and substitution is the
+natural candidate.
+
+Q3 (relevance check). Linear constants for order 3 do not reach the Raz regime. Record after each sub-result whether
+it extends to order d with exponent growing in d; if not, the item stays a calibration exercise.

@@ -354,3 +354,13 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    item is low; consistency of THEOREM_REGISTRY rows R141, R229-R235 with the final paper labels and of README is cheap and
    protects the finished work. Round 996: R141, R229, R230 rows and README updated to the final labels.
 
+40. ACTIVE from round 1074 (budget 10 rounds, 1074-1083; opened on the user's instruction of 2026-12-05 to stop
+   maintenance-only rounds and choose a route toward P vs NP after studying open-goat/pequalnp-proofs): explicit tensor
+   rank lower bounds beyond the 3n ceiling (Strassen / Raz route to arithmetic formula lower bounds). Topic check: the
+   pequalnp project has no viable end-to-end route (its Evasion chain reduces P != NP to an alternation-speedup hypothesis
+   HLint that relativizes in the same way); our subrank results are hardness results and do not move P vs NP; explicit
+   tensor rank is the nearest live frontier that uses our tensor tools. Round 1074: literature map
+   (proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md): over F_2 the field-multiplication tensor already has rank >= 3.52n - o(n)
+   by the code argument (known), while the TCS statements of "best explicit 3n - o(n)" are field-independent; target
+   (a) a multi-directional / star-product code bound beating 3.5276n for mu_2(n), (b) a field-independent (3+eps)n.
+   Rules for the item: every round produces a lemma, a computation or a FAILED_APPROACHES entry; no maintenance-only rounds.

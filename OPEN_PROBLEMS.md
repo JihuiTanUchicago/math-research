@@ -673,3 +673,9 @@ decidability was not settled. By Lemma lem:proj of the subrank paper the general
 bounded formats.
 C572 update (round 994): on graph tensors in characteristic p > 2, R229 with distinguished factor f gives the largest edge set with degree <= p - 1 at vertices of colour f and <= 1 elsewhere (a b-matching bound); its minimum over f exceeds nu(G) already for the triangle (2 > 1), and for bipartite (two-colour) graphs it equals nu, which is already given by the one-free-factor bound R119. So R229 adds nothing to C572 beyond R119 and R227; the factor-critical cases (R228) remain open outside characteristic 2.
 (H_F) status note (round 994): (H_F) is not the current queue item because every available upper-bound mechanism is excluded on the gadgets Z(phi): closed bounds (F116), short or polynomial-size certificates over finite fields including algebraic refutations (F126, F131), support/term-rank parameters in every characteristic (F129), and fixed thresholds are easy (R234, R235); no uniform non-certificate argument is known. It will be reopened when such an idea exists.
+
+## C1074: explicit tensor rank beyond 3n (round 1074, queue item 40)
+Over F_2 the multiplication tensor of F_{2^n} has rank >= 3.52n - o(n) (code argument, known); the field-independent
+(3 + eps) n is open (AFT 2011, Dvir 2025). Q1: does the joint (three-direction, star-product) code structure of a
+rank-r decomposition force mu_2(n) >= (3.5276 + eps) n? Q2: an explicit 0/1 tensor with rank >= (3 + eps) n over every
+field. proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md.

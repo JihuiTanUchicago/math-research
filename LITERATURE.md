@@ -429,3 +429,11 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 
 ## Round 1054: scope of F131 (after audit run 51)
 - M. Clegg, J. Edmonds, R. Impagliazzo, Using the Groebner basis algorithm to find proofs of unsatisfiability, STOC 1996, 174-183: degree-d polynomial calculus refutations are found in time n^{O(d)} (the derivable polynomials form a vector space). Used to cover polynomial calculus in F131.
+
+## Round 1074: explicit tensor rank (queue item 40)
+- Alexeev, Forbes, Tsimerman, Tensor rank: some lower and upper bounds, CCC 2011 (arXiv 1102.0072): explicit 0/1 tensors of rank 3n - Theta(log n) over any field (Cor. 5.7); Appendix D: field-multiplication tensor over F_2 with the Plotkin-level bound (2q-1)/(q-1) n.
+- Efremenko, Garg, Oliveira, Wigderson, Barriers for rank methods in arithmetic complexity, ITCS 2018: rank methods give at most 8n for 3-tensors.
+- Dvir, Tensor rank and dimension expanders, arXiv 2511.02670 (2025): (2 - eps) n for explicit D x n x n tensors, also border rank; states AFT as best explicit.
+- Raz, Tensor-rank and lower bounds for arithmetic formulas, STOC 2010 / ECCC TR10-002.
+- Brown, Dobkin, IEEE Trans. Comput. 1980: 3.52n for polynomial multiplication over F_2 via codes; Kaminski, Bshouty, J. ACM 1989: M_q(n) >= 3n - o(n); Boyar, Find (arXiv 1407.6169): bilinear circuits for multiplication in F_{2^n} need >= 3.52n multiplications.
+- Landsberg, Michalek: explicit border rank 2.02n via border substitution (arXiv 1912.11927).
