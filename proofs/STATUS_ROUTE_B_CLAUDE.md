@@ -1579,3 +1579,7 @@ Self-critique: (1) Round 931 broke the protocol rule 're-read THEOREM_REGISTRY b
 ## Round 940
 Topic check: item 24 round 2: referee report not back; partition paper: overfull boxes 7 -> 1, abstract item (v) and the Lemma K paragraph updated to the current status (Lemma F proved in the companion paper, R218 reduction); 23 pages, 0 errors, 0 undefined references; pequalnp recheck 217a9b3 (unchanged), no overlap.
 Self-critique: (1) The abstract now relies on the companion paper for Lemma F; both papers must be posted together or the reference made precise. (2) The referee was given the pre-edit version; tell it, or diff its findings against the edits. (3) One overfull box left.
+
+## Round 941
+Topic check: item 24 round 3: referee report not back; literature pass for the partition paper: Brand-Kaski-Wang is now ESA 2026 (citation updated), Lysikov 2023 lists hardness of strength as open, no other overlap found; recompiled (0 errors).
+Self-critique: (1) The referee has run over 15 minutes; check its progress next round. (2) Three searches only; the referee's novelty check is the main safeguard. (3) The symmetric slice rank hardness of Brand-Kaski-Wang may overlap the paper's statements on cubic-form strength; compare when the report arrives.
