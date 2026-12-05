@@ -195,3 +195,105 @@ constraint" and "affects nothing outside the walk" must be justified by B-cross 
 a group of the walk; (3) a negative control for R1 on the two non-tight obstructions (4-cell parity support, 6-cell
 support); (4) a targeted generator for the G4 two-group shape and for killers at d = 4, 5 (sampling does not reach
 them).
+
+## Pass 3, 2026-12-05 (run 43): slice 3
+
+Audited text: papers/subrank_complexity.tex, blob ed6c55df02 (HEAD 317b781; Appendix B unchanged since pass 2 except
+the comment line of run 42), lines 377 to 397: Section B.5 (Lemmas B-jcell, B-cycles, B-G1). Read completely; every
+step rederived by hand from (Z)(D)(O)(S), Lemmas B-struct, B-share, B-prop, B-seg, B-walk and the definition of a
+killer. The statements of (R1) to (R3) were used as definitions. The author-family review files were not read.
+
+Standing limitation (same as pass 2): the three lemmas say which cells are picked and which values must stay
+uncovered; they REQUEST orientations of typed walks through (R3). That all requests are compatible (Lemma B-cons(c),
+Lemma B-many(b4)) is slice 4 and is not audited here. "No gap found" means: each lemma follows from its hypotheses,
+given that non-exceptional typed walks can be oriented away from the values named.
+
+### Findings by statement
+
+- B-jcell: OK, one MINOR (presentation). Checked: Pi_p = {i_p, i_r} has no typed index, so the walk lemma applies at
+  both values of x; an exceptional walk needs Sigma = {i_r} and o_r typed of the type of the walk's graph, hence at
+  most one value (the two values of x lie in different graphs); rank-2 partners by B-share(b): r (its i-cell),
+  siblings (their j-cells), no child (S2), no 2-cycle (p is off the cycles); no cross contact (it would be o_p = r).
+  Case r off the cycles: alpha covered forces alpha shared with w_r and r on w_r; then beta is not at w_r
+  (linearity); an exceptional walk at beta lands on a value v_1 of r whose vector contains i_r. On w-bar_r: since beta
+  and v_1 are in one coordinate, alpha is in the other, the vector of w_r there is exactly e_{i_r}, and (S1) puts the
+  vector of w-bar_r at v_1 on {j_r}: contradiction, as claimed. On w_r: this is literally the definition of a killer
+  (o_r free because the walk consists of free groups; r has a typed owner, so it is off the cycles), so (R1) makes r
+  take w-bar_r. Case r on a cycle of length >= 3: r takes its non-i-cell, so w_r is unpicked; o_r has rank 2, so no
+  walk is exceptional; the only picked rank-2 cell that can meet x is the j-cell of the cycle predecessor of r, and it
+  shares at most one value with x. MINOR: this last conclusion is not written (the text passes to 2-cycles), and the
+  following sentence "Otherwise alpha is shared with w_r and r picks w_r" is true only for r off the cycles.
+  Case "no j-cell": OK and in fact vacuous, see the remark.
+- AUDITOR REMARK (verified by hand and by test s13): by (S1) a rank-2 group has an i-cell iff it has a j-cell, and
+  they are the two cells of the group. So "non-j-cell" is "i-cell" and "non-i-cell" is "j-cell" whenever these exist,
+  and a group without j-cell shares no value with any rank-2 group.
+- B-cycles (a): OK. Index sets of different cycles are disjoint; forced toward, cross contact, segments and
+  exceptional walks all reduce to "an index of a typed group would lie in the index set of the cycle" or "the owner
+  of a cycle group has rank 2".
+- B-cycles (b): OK. For m >= 3 two planes of the cycle meet only for consecutive groups, in one line. Rederived the
+  full list of rank-2 partners of a value of p_t: p_{t+1} (j-cell of p_t with i-cell of p_{t+1}); p_{t-1} and
+  off-cycle children of p_t (i-cell of p_t with their j-cells); off-cycle children of p_{t+1}, which are siblings of
+  p_t (two j-cells). The text's "j-cells of children" must be read as including the last family (MINOR wording).
+  Picks (j-cells) pairwise share nothing; the unpicked i-cell meets picked cells only in the j-cell of p_{t-1}, at
+  most one value ((S3): one j-cell; linearity); off-cycle children are unpicked at their j-cells by (R1) (rank-2
+  owner, so no killer exception) and their picked i-cells have no vector on e_{j}.
+- B-cycles (c): OK. The four-choices-all-share configuration is forced to be p = {(0,0),(1,1)}, p' = {(0,1),(1,0)};
+  not tight (sum of the equations of p equals that of p' up to gamma: alpha_0 = alpha_1 after the b- and c-terms
+  cancel; the paper's "gamma_0 = gamma_1" depends on the labelling, either way injectivity fails). Negative control
+  in the test: 4 patterns at d = 2, all on non-tight supports.
+- B-G1: OK. Rederived: both values of a child's j-cell that meet the pair carry vectors exactly on e_i, and the only
+  cells of the pair with such a vector are x and y ((S2) for x-bar and y-bar); mixed case impossible (both free values
+  in one coordinate); double case gives exactly the six cells listed, and the combination 1+3+6-2-4-5 of the
+  equations gives alpha_3 = alpha_2. MINOR: the lemma names an i-cell and a j-cell in both groups; if a group has
+  none, no child loses both values, and only the 4-cell pattern can fail.
+
+Verdict of pass 3: second AI audit: no gap found (slice 3 only; local statements, compatibility of the requested
+orientations is slice 4; four wording-level remarks recorded as one tex comment line before Section B.6; no text
+changed).
+
+### Tests (audits/scripts/audit_lemmaF_slice3.py, written for this pass; imports the enumerator of slice 1)
+
+Assertions are listed in the docstring of the script (s13, jpart, cyc_a, cyc_b, g1, jsafe, rule_all, rule_ex). The
+strongest one is rule_all: on a pattern without typed groups, EVERY choice allowed by (R1), B-cycles(b) and the
+admissible choices of 2-cycles is a perfect induced matching (asserted on tight and non-tight supports).
+
+    $ timeout 60 python3 audit_lemmaF_slice3.py 2 100000              (all 34 connected supports, 0.2 s)
+    d 2 supports 34 tight 32 patterns 3426 rk2only False
+    checks [('g1_admissible', 528), ('g1_no_admissible_nontight', 4), ('rule_all', 1312), ('rule_ex_tight', 4232), ('s13', 2728)]
+    SLICE3 OK
+    $ timeout 280 python3 audit_lemmaF_slice3.py 3 100000             (ALL 1824 connected supports, all patterns; 171 s)
+    checks [('cyc_a_typed', 94464), ('cyc_b', 42624), ('g1_admissible', 151488), ('g1_child', 57024), ('jpart', 209088),
+    ('jsafe', 198720), ('jsafe_exceptional', 5184), ('rule_all', 157440), ('rule_ex_tight', 2776320), ('s13', 2049696)]
+    SLICE3 OK
+    $ timeout 250 python3 audit_lemmaF_slice3.py 4 6000 0 rk2         (6000 random supports, ALL patterns with four rank-2 groups; 58 s)
+    checks [('cyc_b', 722304), ('g1_admissible', 399312), ('g1_child', 638304), ('g1_no_admissible_nontight', 480),
+    ('jpart', 1070496), ('jsafe', 264672), ('rule_all', 1169424), ('s13', 2118528)]
+    SLICE3 OK
+    $ timeout 200 python3 audit_lemmaF_slice3.py 4 40 3000            (40 random supports, at most 3000 patterns each; 168 s)
+    checks [('cyc_a_typed', 636), ('cyc_b', 1536), ('g1_admissible', 642), ('g1_child', 152), ('jpart', 4844), ('jsafe', 5144),
+    ('jsafe_exceptional', 112), ('rule_all', 288), ('rule_ex_tight', 32432), ('s13', 30390)]
+    SLICE3 OK
+
+(The first output line of the second and fourth run was cut by my `tail`; the check counts are complete.)
+Negative control for B-G1 (ad hoc, not archived as a script): the six cells
+(0,2,2),(0,3,3),(1,3,4),(1,4,2),(2,2,4),(3,4,3) completed by (2,5,5),(3,6,6): not tight, 24 patterns with four rank-2
+groups, every one with a 2-cycle without admissible choice, and the support has no perfect induced matching. So the
+obstruction of the lemma is real and the test sees it.
+
+Limits, stated plainly: d = 3 is complete; d = 4 is complete per support only for all-rank-2 patterns, on 6000
+random supports of an unknown number; patterns with typed groups at d = 4 are a small sample; owner cycles of length
+>= 4 with children, and children of cycle groups with typed grandparents, need d >= 5 and were not exercised;
+'jsafe' treats every allowed pick as possible (conservative) and skips owners on 2-cycles (covered by rule_all,
+rule_ex and g1); rule_ex is an existence statement and does not test that the orientation requests are compatible.
+
+### For the next pass (slice 4)
+
+Section B.6 (B-cons, B-killsib, B-many) and the scheme (i) to (vi). Carried forward: points (1) to (4) of pass 2,
+and (5) Section B.5 issues requests of two kinds: walks from both values of every picked cycle cell and from the
+free value of every unpicked cycle cell or child's j-cell; B-cons(c) must cover requests coming from UNPICKED cells
+(a non-exceptional walk from a rank-2 value reaches no other rank-2 value, so each walk has one requester: check that
+this argument is stated for values of unpicked cells too); (6) in B-jcell the exceptional walk at beta is (W3'):
+check that the assembly lets o_r take its cell at v_1 when alpha is covered and r is on w_r without killer... this
+cannot happen by the lemma (it would be a killer), but the assembly should say which cell o_r takes when alpha is
+uncovered and the walk lands on the picked w_r (then beta is covered, alpha must stay uncovered: is that request
+recorded in (R3)?).

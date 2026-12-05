@@ -83,7 +83,7 @@ that is not an auditor commit.
 | 26c-9 | papers/term_rank_char2.tex against TERM_RANK_F2_CLAUDE.md (163 lines) | done | 2026-12-05 | b6251f7 (HEAD b182ebc) | no gap found; compiles (7 pages); Lemma 2.1 with signs tested for even d over F_3, F_5; Proposition 7.1 rederived and tested; one wording remark (Theorem 6.2) | novelty against Glynn 1998; AY Theorem 1.2 and journal data unverified; rest of the bibliography |
 | 30a | papers/subrank_complexity.tex Appendix B (current proof of Lemma F), slice 1: lines 185 to 286 (B-diag, rules, B-red, B-struct, B-share, B-prop, B-seg, first half of B-walk, B-rankone) | done | 2026-12-05 | 76e0943 (blob aa65837) | no gap found; MINOR: invariant of S(Z,X) not verified for I in the singleton induction (comment line added to the tex) | second half of B-walk goes with slice 2 |
 | 30b | Appendix B slice 2: lines 287 to 374 (Section B.4: free cycles, one path, no cross contact, cross contact, killers, G4) and the second half of B-walk | done | 2026-12-05 | b844278 (before the auditor comment line) | no gap found (local statements, under the standing hypotheses (P1) to (P5) of B-many); four wording MINOR as one tex comment; B-killer(a) last sentence too strong as a pattern statement (occurs only with a never-picked cell of o, no consequence); tests at d = 3 (600 supports) and a d = 4 sample | G4 two-group shape and killers never exercised at d >= 4: targeted generator; negative control for the R1 test on non-tight obstructions |
-| 30c | Appendix B slice 3: Section B.5 (j-cell protection, owner cycles, 2-cycles with children) | no | | | | |
+| 30c | Appendix B slice 3: Section B.5 (j-cell protection, owner cycles, 2-cycles with children), lines 377 to 397 | done | 2026-12-05 | blob ed6c55df02 (HEAD 317b781), before the auditor comment line | no gap found (local statements; compatibility of the requested orientations is slice 30d); four wording MINOR as one tex comment line; d = 3 complete, d = 4 all-rank-2 patterns on 6000 supports; both non-tight obstructions seen as negative controls | cycles of length >= 4 with children (d >= 5); requests from unpicked cells in B-cons(c) |
 | 30d | Appendix B slice 4: Section B.6 assembly (consistency, killer picks, many rank-2 groups, final verification) and the forward-reference scheme (i) to (vi) of B.0 | no | | | | circularity of the scheme as a whole |
 | 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: short R034 files, SUBRANK_GAIN_CLAUDE, R220, rounds 963 to 970) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
@@ -661,4 +661,13 @@ that is not an auditor commit.
   sentence is loose but harmless. Setup as in run 37 ('git checkout -B main origin/main'; add_repo not available). Next: slice
   30c (Section B.5), then 30d (assembly: B-cons, B-killsib, B-many, scheme (i) to (vi); carry-forward points at the end of pass 2
   in the audit file), then the short R034 files, SUBRANK_GAIN_CLAUDE, R220, files of rounds 963 to 972 (R228 to R230), then
+  items 27 to 29.
+- 2026-12-05, run 43: item 30c (Section B.5 of Appendix B: B-jcell, B-cycles, B-G1). No GAP, no ERROR; four wording MINOR recorded
+  as one tex comment line before Section B.6 of papers/subrank_complexity.tex (no text changed); nothing appended to the shared
+  files. Audit file: audits/AUDIT_subrank_complexity_appendixB.md (pass 3). Script: audits/scripts/audit_lemmaF_slice3.py (own
+  tests(); modes 'D n', 'D n cap', 'D n 0 rk2' = only patterns with all groups of rank 2, fast and the way to reach owner cycles:
+  d = 4 with 6000 supports takes one minute, so d = 5 rk2 is probably feasible after porting nothing). Useful fact found: a rank-2
+  group has an i-cell iff it has a j-cell (S1). Setup as in run 37 ('git checkout -B main origin/main'; add_repo not available).
+  Next: slice 30d (assembly: B-cons, B-killsib, B-many, scheme (i) to (vi); carry-forward points (1) to (6) in the audit file;
+  long, take it alone), then the short R034 files, SUBRANK_GAIN_CLAUDE, R220, files of rounds 963 to 978 (R228 to R233), then
   items 27 to 29.
