@@ -49,3 +49,12 @@ with weight exactly 3 subject to wt(X) >= 3 rank(X) and total multiplicity r. Th
 point within 150 s for r = 18, 19, 20 (no information), and its LP relaxation has optimum 0.0000 for r = 19, 20, 22. So
 counting with the weight constraints alone does not force any tight rank-one support; any forcing must come from the
 B- and C-sides or from substitution. Recorded as F135.
+
+## 5. Round 1086: exact span-search engine; item 42 closed (F136)
+
+experiments/s29/r1086_span.py decides R(S) <= r for an A-slice space S by adding rank-one matrices one at a time to a
+canonical (reduced echelon) subspace until dimension r and checking that the result is spanned by its rank-one elements.
+Validation: R(<2,2,2>) <= 6 is false and <= 7 is true over F_2 (0.2 s and 2.8 s), the known value 7. Scaling: <2,2,3>
+needs 6 additions among 3969 rank-one 6 x 6 matrices and <3,3,3> needs 11 among 261121; without the orbit and
+restriction-class reductions of Wang 2026 this is out of reach, and F135 shows that the joint support constraints do not
+cut by counting. Item 42 is closed with no route to 21.

@@ -373,10 +373,19 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    Notes: proofs/RES_PARITY_CLAUDE.md. Round 1080: literature map and an exact parity-decision-tree depth solver
    (tree-like Res(+) depth) for small CNFs (experiments/s28/r1080_pdt.py). First target: locate exactly where the
    closure / lifting technique stops at depth about N^2 and state it as a ceiling, then test a strengthening.
-42. ACTIVE from round 1083 (budget 10 rounds, 1083-1092): raise the lower bound R(<3,3,3>) >= 20 over F_2 (Wang 2026,
+42. CLOSED round 1086 (F135 counting forces no tight supports; F136 the exact span-search engine reproduces R(<2,2,2>) = 7 over F_2 but cannot reach <2,2,3> or <3,3,3>, and our joint constraints add nothing a restriction-class backtracking engine (Wang) lacks; no route to 21). Was: ACTIVE from round 1083 (budget 10 rounds, 1083-1092): raise the lower bound R(<3,3,3>) >= 20 over F_2 (Wang 2026,
    automated substitution and backtracking; upper bound 23, Laderman) to 21, by adding joint support / code constraints
    (R236-type, slice-rank-weighted) to the search. Topic check: items 40 and 41 produced calibration only; this is a
    recognised open problem with a concrete, machine-checkable target that uses our tensor tools; P vs NP relevance is
    low (explicit bilinear lower bounds, linear regime), stated openly. Round 1083: the plain code bound for <3,3,3>
    (weights >= 3 rank(X)) lies between 16 and 18 (LP 15.75, ILP 18 found, dual 16 at 500 s), so codes alone are weaker
    than 20; joint constraints are needed. Notes: proofs/MATMUL_333_F2_CLAUDE.md.
+43. ACTIVE from round 1086 (budget 10 rounds, 1086-1095): C991, subrank over Q at threshold 2: describe the set
+   Sigma(T) of square classes of hyperdeterminants of rational 2 x 2 x 2 restrictions of a rational tensor T
+   (Q_Q(T) >= 2 iff 1 in Sigma(T)) and decide Q_Q(T) >= 2. Topic check: items 40-42 gave calibration and negative results
+   only and full-text access to the Res(+) papers is still blocked; C991 is our own self-contained open problem where an
+   actual theorem is within reach; P vs NP relevance is low and stated openly (item 41 resumes if full texts become
+   readable). Round 1086 data: for the 3-dimensional algebras Q(cbrt 2), the cyclic cubic field and Q[x]/(x^3 - 2x), random
+   integer restrictions already hit the square class 1 (721, 601, 1439 of 4000 samples), so Q_Q >= 2 for them, unlike
+   the 2 x 2 x 2 case Q(sqrt 2) where the class is GL-invariant. Conjecture C43: for concise T with Q_C(T) >= 2 and some
+   factor of dimension >= 3, Q_Q(T) >= 2 (the obstruction lives only in format 2 x 2 x 2 up to conciseness).

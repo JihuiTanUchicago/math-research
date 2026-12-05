@@ -1,0 +1,3 @@
+Q(cbrt 2): x^3-2: 817 square classes; square (class 1) hit 721 times; most frequent [(1, 721), (-1, 68), (6, 64), (-15, 57), (-3, 53), (3, 52), (33, 50), (-2, 49), (5, 46), (-11, 40), (-39, 40), (2, 39)]
+cyclic cubic x^3-3x+1: 1090 square classes; square (class 1) hit 601 times; most frequent [(1, 601), (33, 59), (13, 53), (2, 53), (3, 52), (21, 48), (17, 48), (7, 47), (6, 44), (145, 42), (5, 41), (19, 37)]
+Q(sqrt2) x Q via x^3-2x... (x^3 - 2x): 559 square classes; square (class 1) hit 1439 times; most frequent [(1, 1439), (2, 218), (5, 43), (17, 39), (21, 37), (13, 36), (33, 35), (7, 34), (37, 31), (57, 31), (3, 26), (-3, 24)]

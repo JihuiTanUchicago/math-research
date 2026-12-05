@@ -786,3 +786,9 @@ With the slice-rank-weighted code constraints wt(X) >= 3 rank(X) and total lengt
 number of rank-one X with A-weight exactly 3" has optimum 0 for r = 19, 20, 22 (the integer program found no feasible point
 in 150 s). So the tight-support lemma cannot be triggered by counting alone; joint B/C constraints or substitution are
 required. Details: proofs/MATMUL_333_F2_CLAUDE.md, Section 4; experiments/s29/r1085_profile.py.
+
+## F136 (round 1086): plain span search and joint supports cannot reach R(<3,3,3>) >= 21 over F_2 (queue item 42)
+An exact engine (add rank-one matrices to a canonical subspace until its dimension is r, check it is spanned by rank-one
+elements) reproduces R(<2,2,2>) = 7 over F_2 but needs 11 additions among 261121 rank-one matrices for <3,3,3>; with F135
+(counting forces no tight supports) our joint constraints add nothing to a restriction-class backtracking engine such as
+Wang's, which already gives 20. Item 42 closed. Details: proofs/MATMUL_333_F2_CLAUDE.md, Section 5.
