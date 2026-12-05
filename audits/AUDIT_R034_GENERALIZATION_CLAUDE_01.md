@@ -1773,3 +1773,139 @@ generic in L (replace the 2-subsets by any family) and in sigma after
 changing makeP; the membership test for units avoids the 2^dim loop.
 Item 29: papers/upper_bounds_Qp.tex, thm:mixed2 (line 410) must exclude
 L = {x, y} in its unit clause, and its support lemma needs x not in L_X.
+
+## Audit pass 2026-12-05, run 32: sections 107 to 116 (R072 to R076; data of 108, 109, 111, 112)
+
+Audited blob: 74064c6d23b0f8a41c57cab43b8d8e84a4e9fdef (proof file before the auditor
+revision of run 32; HEAD 036e415). Scope: lines 3210 to 3406 read line by line;
+sections 98 and 101 and the auditor revisions of runs 30, 31 re-read for the
+setting. Every lemma rederived by hand before running the script. Not in scope:
+the author's scripts r453 to r462 (not read), the p = 11, 13 data.
+
+### Findings
+
+- Section 107 (wrap-up): status text; consistent with R067 to R071 as corrected
+  in run 31. OK.
+- Section 108, 111, 112 (data): the counts show x, y are excluded from L
+  (776 160 = 6 * 49 * 6 * 2 * C(12,3); 105 840 = 6 * 49 * 15 * 2 * 12).
+  Reproduced partly at p = 7, lambda = 2 (below). OK as data.
+- Section 109, |L| = 3 family: both generators and the sum [sigma x y]
+  recomputed. OK.
+- Section 109, Conjecture (also OPEN_PROBLEMS.md, update of round 457): ERROR
+  in scope. "For |L| >= 3 at most one row for every lambda" is false when
+  x, y in L: eps = 0, L = {x, y, g^{-2d} x} has the span of L = {g^{-2d} x}
+  (P + P' has L symmetric-difference {x, y}), two unit rows for harmonic
+  lambda (R067). Counterexample found by the script: p = 7, lambda = 2, S = y,
+  X = z, s = y_0, x = z_0, y = w_0, sigma = y_1, L = {z_0, z_5, w_0}, eps = 0.
+  Needed hypothesis: x, y not in L. Exactly one of x, y in L is a separate
+  family, not covered by the author's data (auditor: |L| = 3, p = 7, lambda = 2,
+  one x position: at most one row). Annotated inline. No theorem depends on it.
+- R072 (section 110): OK for x not in L_X. ERROR for x in L_X (setting says
+  "any L"): L_X = {x} has the singleton x+e, L_X = {x, x-2e} has x-e. The
+  proof forgets the pair {t, x}, which passes through x. Correct for all L
+  with L_X minus {x}. Annotated inline; the use in section 110 is unaffected.
+- R073 (section 113): (a) OK (p >= 5; special case of R075 + lemma of 116).
+  (b) OK for l != x; MINOR: for l = x the proof does not apply; (b) is unused.
+- R074 (section 114): OK, including x in L (MINOR: then the delta_x solution
+  has output B + K_0, not B; conclusion unchanged) and eps = 1 with l = x.
+- R075 (section 115), lemma and R076 (section 116): OK. k <= p-2 is sharp for
+  the lemma (k = p-1: T = Z_p^*, nonempty B' exist).
+
+### Tests (audits/scripts/audit_r034_claude_sec107_116.py)
+
+    python3 audit_r034_claude_sec107_116.py N 7 3      (4 s)
+    counterexample (x in L_X): x index 0 d 1 L_X [0] singletons [1]
+      counterexample (x in L_X): x index 0 d 1 L_X [0, 1] singletons [1]
+    N: p 11 lambda 2  [N 11 2, 93 s]
+          ('x in L_X', 'lemma as stated', False) 2640
+          ('x in L_X', 'lemma as stated', True) 34320
+          ('x in L_X', 'lemma with L_X minus {x}', True) 36960
+          ('x not in L_X', 'lemma as stated', True) 116160
+          ('x not in L_X', 'lemma with L_X minus {x}', True) 116160
+    N 7 3: x not in L_X: as stated 10 584 of 10 584; x in L_X: as stated false in 1 008 of 5 544,
+           with L_X minus {x} true in 5 544 of 5 544
+
+    python3 audit_r034_claude_sec107_116.py C 13       (0.1 s)
+    for every p in 5, 7, 11, 13 and every 2 <= k <= p-2: all k-subsets C, max |T| = 1,
+    no nonempty solution B'; k = p-1: |T| = p-1 and a nonempty solution exists
+
+    python3 audit_r034_claude_sec107_116.py Y 7 3      (0.3 s)
+    Y: p 7 lambda 3
+          ('k', 2, 'Y-kernel supported on y', True) 180
+          ('k', 3, 'Y-kernel supported on y', True) 240
+          ('k', 4, 'Y-kernel supported on y', True) 180
+          ('k', 5, 'Y-kernel supported on y', True) 72
+          ('k', 6, 'Y-kernel supported on y', False) 12
+
+    python3 audit_r034_claude_sec107_116.py K 7 2 2    (153 s)
+    K: p 7 lambda 2, y positions < 2
+          ('k<=p-2', 'eps', 0, 'x in L', 'units == {K0}', True) 32928
+          ('k<=p-2', 'eps', 0, 'x not in L', 'units == {K0}', True) 98784
+          ('k<=p-2', 'eps', 1, 'x in L', 'units == {K0}', True) 1260
+          ('k<=p-2', 'eps', 1, 'x not in L', 'units == {K0}', True) 7560
+          ('k=p-1', 'eps', 0, 'x in L', 'units == {K0}', True) 588
+          ('k=p-1', 'eps', 0, 'x not in L', 'units == {K0}', True) 1764
+    python3 audit_r034_claude_sec107_116.py K 7 3 1    (79 s)
+    K: p 7 lambda 3, y positions < 1
+          ('k<=p-2', 'eps', 0, 'x in L', 'units == {K0}', True) 16464
+          ('k<=p-2', 'eps', 0, 'x not in L', 'units == {K0}', True) 49392
+          ('k<=p-2', 'eps', 1, 'x in L', 'units == {K0}', True) 630
+          ('k<=p-2', 'eps', 1, 'x not in L', 'units == {K0}', True) 3780
+          ('k=p-1', 'eps', 0, 'x in L', 'units == {K0}', True) 294
+          ('k=p-1', 'eps', 0, 'x not in L', 'units == {K0}', True) 882
+
+    python3 audit_r034_claude_sec107_116.py M 7 2 3 1  (77 s; |sigma| = 1, |L| = 3, X < Y)
+    two rows: S=y X=z x 0 y 0 shifts (1,) L [('X', 0), ('X', 5), ('Y', 0)] eps 0
+      two rows: S=y X=z x 0 y 0 shifts (2,) L [('X', 0), ('X', 3), ('Y', 0)] eps 0
+    M: p 7 lambda 2, |sigma| = 1, |L| = 3, x positions < 1, GS [0, 1, 2]
+          ('|L & {x,y}| =', 0, 'units', 1, 'rows', 0) 47304
+          ('|L & {x,y}| =', 0, 'units', 1, 'rows', 1) 7884
+          ('|L & {x,y}| =', 0, 'units', 2, 'rows', 0) 180
+          ('|L & {x,y}| =', 0, 'units', 2, 'rows', 1) 72
+          ('|L & {x,y}| =', 1, 'units', 1, 'rows', 0) 28296
+          ('|L & {x,y}| =', 1, 'units', 1, 'rows', 1) 4716
+          ('|L & {x,y}| =', 1, 'units', 2, 'rows', 0) 180
+          ('|L & {x,y}| =', 1, 'units', 2, 'rows', 1) 72
+          ('|L & {x,y}| =', 2, 'units', 1, 'rows', 0) 2160
+          ('|L & {x,y}| =', 2, 'units', 1, 'rows', 1) 360
+          ('|L & {x,y}| =', 2, 'units', 2, 'rows', 0) 372
+          ('|L & {x,y}| =', 2, 'units', 2, 'rows', 1) 120
+          ('|L & {x,y}| =', 2, 'units', 2, 'rows', 2) 12
+    python3 audit_r034_claude_sec107_116.py D 7 2 1 7  (50 s; |sigma| = 2, |L| = 1)
+    D: p 7 lambda 2, |sigma| = 2, |L| = 1, x positions < 7, GS [0, 1, 2]
+          ('|L & {x,y}| =', 0, 'units', 1, 'rows', 0) 45360
+          ('|L & {x,y}| =', 0, 'units', 1, 'rows', 1) 7560
+          ('|L & {x,y}| =', 1, 'units', 1, 'rows', 0) 7560
+          ('|L & {x,y}| =', 1, 'units', 1, 'rows', 1) 1260
+    python3 audit_r034_claude_sec107_116.py D 7 2 2 1  (52 s; |sigma| = 2, |L| = 2)
+    D: p 7 lambda 2, |sigma| = 2, |L| = 2, x positions < 1, GS [0, 1, 2]
+          ('|L & {x,y}| =', 0, 'units', 1, 'rows', 0) 35532
+          ('|L & {x,y}| =', 0, 'units', 1, 'rows', 1) 5922
+          ('|L & {x,y}| =', 0, 'units', 2, 'rows', 0) 90
+          ('|L & {x,y}| =', 0, 'units', 2, 'rows', 1) 36
+          ('|L & {x,y}| =', 1, 'units', 1, 'rows', 0) 12960
+          ('|L & {x,y}| =', 1, 'units', 1, 'rows', 1) 2160
+          ('|L & {x,y}| =', 2, 'units', 1, 'rows', 0) 540
+          ('|L & {x,y}| =', 2, 'units', 1, 'rows', 1) 90
+
+The script takes s in each group and X < Y (the exchange of X and Y is a
+symmetry), so its counts are half of the author's six-permutation counts:
+252 * 14 = 3 528 (section 108), 126 * 14 = 1 764 (section 112).
+
+### Verdict (sections 107 to 116)
+
+R073, R074, R075, R076: second AI audit: no gap found (R074, R076 also for
+x in L). R072: second AI audit: no gap found for x not in L_X; statement
+false for x in L_X (hypothesis must be added; annotated). Conjecture of
+section 109: false as worded when x, y in L (hypothesis annotated).
+
+### For the next pass
+
+Item 25b is finished up to section 116; new sections added by the research
+session after 116 (if any) become item 25b-19. Item 26: proof files added
+later. Item 29: papers/upper_bounds_Qp.tex must carry the hypotheses found in
+runs 30 to 32 (l not in {x, y} in thm:mixed; L != {x, y} in thm:mixed2;
+x not in L_X in the support and singleton lemmas; x, y not in L in the
+|L| >= 3 conjecture). Re-audit angle for 107 to 116: R076 at k = p-1 (units
+were {K_0} at p = 7 although the lemma fails), and the family "exactly one of
+x, y in L" for |L| >= 3.

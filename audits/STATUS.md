@@ -63,7 +63,8 @@ that is not an auditor commit.
 | 25b-15 | R034_GENERALIZATION_CLAUDE_01.md sections 81, 82 (equation of the mixed form; finite-support lemma) | done | 2026-12-04 | same blob as 25b-14 | no gap found; equation verified on the formal kernel (15 000 samples); ERROR in a data sentence of sections 80, 81 ('mixed: at most 1 row' fails at harmonic lambda: p = 7, lambda = 2, sigma = y_1, L = {z_5}), annotated; consistent with R067, R071 | nothing specific |
 | 25b-16 | R034_GENERALIZATION_CLAUDE_01.md sections 83 to 98 (data of 83 to 97; R067) | done | 2026-12-04 | blob d2431a9ade before the auditor revision of run 30 (HEAD c97b5d7) | R067 for l not in {x, y}: no gap found; all spans, units and rows of the proof confirmed in every configuration at p = 5, 7 (all lambda), p = 11 (lambda = 2, 3); gap repaired: the case l in {x, y} (allowed by R064 and by the registry wording) is not covered and the unit clause is false there; auditor remark with proof (units K_0 and [sigma x y], at most one row); two MINOR steps written out; the nine displayed product systems of sections 85 to 91 reproduced | searches of 83 to 95 not re-run; p = 13; the manuscript's statement of R067 (item 29) |
 | 25b-17 | R034_GENERALIZATION_CLAUDE_01.md sections 99 to 106: R068 (101), R069 (103), R070 (105), R071 (106) | done | 2026-12-04 | blob 0dc6b907a1 before the auditor revision of run 31 (HEAD 97cbffd) | R069, R070, section 102: no gap found; R068: no gap for x not in L_X, false for x in L_X (counterexample L_X = {x, x-e}; hypothesis annotated); R071: gap repaired (subcase l = x-e, m != y-c missing from the nine types; x or y in L not covered: L = {x, y} has the second unit [sigma x y], so the unit clause needs L != {x, y}; row bound true for all 2-subsets); all units confirmed in every configuration at p = 5, 7 (lambda = 2, 3), partly p = 11 | exhaustive data of 99, 100, 102 (r447, r447x, r448; p = 13) not re-run; p = 11 only for two of nine (group, x) slices; manuscript thm:mixed2 (item 29) |
-| 25b-18 | R034_GENERALIZATION_CLAUDE_01.md sections 107 onward: R072 (110), R073 (113), R074 (114), R075 (115), R076 (116); in each: may x or y belong to L (also 'L in one group' when the group contains x)? | no | | | | |
+| 25b-18 | R034_GENERALIZATION_CLAUDE_01.md sections 107 to 116: R072 (110), R073 (113), R074 (114), R075 (115), R076 (116); data of 108, 109, 111, 112 | done | 2026-12-05 | blob 74064c6d23 before the auditor revision of run 32 (HEAD 036e415) | R073, R074, R075, R076: no gap found (R074, R076 also for x in L); R072: no gap for x not in L_X, false for x in L_X (L_X = {x}, {x, x-2e}; hypothesis annotated); conjecture of section 109 false as worded when x, y in L (L = {x, y, g^{-2d}x}, eps = 0, harmonic lambda: two rows); needs x, y not in L | R076 at k = p-1; family 'exactly one of x, y in L', |L| >= 3; p = 11, 13 data not re-run; OPEN_PROBLEMS.md wording of the conjecture |
+| 25b-19 | R034_GENERALIZATION_CLAUDE_01.md: any section added after 116 (none at HEAD 036e415) | no | | | | |
 | 26 | any proof file added later (see the list in the log of run 6) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -514,3 +515,18 @@ that is not an auditor commit.
   started on a detached HEAD, 'git checkout -B main origin/main';
   add_repo not available and not needed. Next: item 25b-18, sections 107
   to 116.
+- 2026-12-05, run 32: item 25b-18 (sections 107 to 116; R034_GENERALIZATION_CLAUDE_01.md
+  is now audited to its end). R073 to R076: no gap. R072: false for x in
+  L_X (hypothesis missing; annotated). Conjecture of section 109 (copied in
+  OPEN_PROBLEMS.md): false as worded when x, y in L; annotated. Entries
+  appended to AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md. Proof file: two
+  inline notes and "Auditor revision (run 32)" at the end. Script:
+  audits/scripts/audit_r034_claude_sec107_116.py (modes N, C, Y, K, M, D;
+  about 1 600 configurations per second at p = 7; generic in the number of
+  sigma). Lesson: P + P' replaces L by L symmetric-difference {x, y}; test
+  every "for all L" statement on L containing x, y first. Only one item
+  this run (ten sections, five results). Setup: detached HEAD at start,
+  'git checkout main' then pull; add_repo not available and not needed;
+  the container clock is unreliable for timing. Next: item 26 (proof files
+  added later: list them with 'ls proofs' against the audits/ directory),
+  then 27 to 29.

@@ -3253,6 +3253,10 @@ with a second unit other than \([\sigma xy]\) (by R070 it is one of \(D_{\pm d/2
 second unit is an \(S\)-move \(D_j\) of \(K_0\). Evidence: \(|L|=3\) at \(p=7\) (all permutations, section 108), \(|L|=4\) at \(p=7\)
 (one permutation), and the two explicit families above. Results in `r455_results.txt`.
 
+[Auditor note, 2026-12-05, run 32: the conjecture needs the hypothesis \(x,y\notin L\) (all the data have it). As worded
+it is false: \(\varepsilon=0\), \(L=\{x,y,g^{-2d}x\}\) has two rows for harmonic \(\lambda\), because \(P+P'\) is the form with
+\(L\,\triangle\,\{x,y\}=\{g^{-2d}x\}\) (R067). See "Auditor revision (run 32)" at the end of the file.]
+
 ## 110. R072: singleton solutions of one group (round 456)
 
 Setting of R068 (\(\varepsilon=0\), any \(L\)). Call \(t\ne x\) a *singleton* of the \(X\)-group if \(\gamma=\delta_t\) (with \(\gamma_x=0\)) plus some \(\alpha\) has
@@ -3261,6 +3265,10 @@ vanishing \(X^2S\) part.
 **Lemma R072.** \(t\) is a singleton iff \(t=x-e\) and \(L_X\in\{\{x-2e\},\{x-e,x-2e\}\}\), or \(t=x+e\) and \(L_X\in\{\emptyset,\{x+e\}\}\). The
 \(yzw\)-output of the first is \((x-2e,y-c)+\sum_{m\in L_Y}(x-e,m)\); of the second (with \(\alpha_{x-e}=1\)) it is
 \((x,y-c)+(x-e,y)+\sum_{m\in L_Y}(x+e,m)\).
+
+[Auditor note, 2026-12-05, run 32: lemma and proof need \(x\notin L_X\). With \(x\in L_X\) the lemma is false, for example
+\(L_X=\{x\}\) (singleton \(t=x+e\)) or \(L_X=\{x,x-2e\}\) (singleton \(t=x-e\)); it holds with \(L_X\setminus\{x\}\) in place of \(L_X\).
+See "Auditor revision (run 32)" at the end of the file.]
 
 *Proof.* The \(X^2S\) pairs of \(t\cdot P\) are \(\{t-e,x-e\}\) and \(\{t,l\}\), \(l\in L_X\setminus\{t\}\) (pairwise distinct); \(\alpha\) cancels exactly
 the pairs through \(x\), and only \(\{t-e,x-e\}\) can pass through \(x\) (iff \(t=x+e\)). If \(t\ne x+e\), all pairs must cancel
@@ -4340,4 +4348,71 @@ range \(p\ge7\)); two unit rows occur only for harmonic \(\lambda\) in the \(\va
 \(x,y\) in \(L\) there is one unit, for \(L=\{x,y\}\) two units and at most one row. R068: all \(L_X\) of size
 1 to 3 at \(p=7,11\) (\(\lambda=2,3\)), with the counterexamples above for \(x\in L_X\). R069, R070 and the
 singleton solutions used in R071 (\(\varepsilon=1\)): all \(K_X,K_Y\) of size at most 2 at \(p=7,11\).
+
+## Auditor revision (2026-12-05, run 32): sections 107 to 116 (R072 to R076; data of 108, 109, 111, 112)
+
+Second AI audit (same model family as the author; not an independent human review). Two inline
+notes (after the statement of R072 and after the conjecture of section 109); no statement was
+changed. Record: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md (run 32); script
+`audits/scripts/audit_r034_claude_sec107_116.py`.
+
+**General remark used below (already in run 31).** \(P\) and \(P+P'\) generate the same span together with
+\(P'\), and \(P+P'\) is the same form with \(L\,\triangle\,\{x,y\}\) in place of \(L\). So every statement about "a set \(L\)" is
+really a statement about the class \(\{L,\ L\triangle\{x,y\}\}\), and \(|L|\) is not an invariant when \(x\) or \(y\) is in \(L\).
+
+**R072 (section 110): no gap found when \(x\notin L_X\); false when \(x\in L_X\).** The setting says "any \(L\)". The proof
+lists the \(X^2S\) pairs of \(t\cdot P\) as \(\{t-e,x-e\}\), \(\{t,l\}\) and says that only the first can pass through \(x\); with
+\(x\in L_X\) the pair \(\{t,x\}\) also does, and \(\alpha_t\) cancels it. Counterexamples: \(L_X=\{x\}\), \(t=x+e\) (the lemma
+allows only \(\emptyset\), \(\{x+e\}\)); \(L_X=\{x,x-2e\}\), \(t=x-e\). Correct statement for all \(L\): the lemma with
+\(L_X\setminus\{x\}\) in place of \(L_X\) (same proof; the outputs get the extra point \((t,y)\) from \(\alpha_t=1\)). For
+\(x\notin L_X\) every step was checked: the pairs \(\{t,l\}\) are pairwise distinct, \(\{t-e,x-e\}=\{t,l\}\) forces
+\(t=x-e\), \(l=x-2e\), and both outputs are as stated. The use in section 110 ("Consequence") has
+\(x\notin L_X\).
+
+**Conjecture of section 109 (and its copy in OPEN_PROBLEMS.md, round 457): hypothesis \(x,y\notin L\) missing.**
+All the data of sections 108, 109, 111 exclude \(x,y\) from \(L\) (the counts \(776\,160=6\cdot49\cdot6\cdot2\cdot\binom{12}{3}\) show
+it). As worded ("for \(|L|\ge3\) at most one row for every \(\lambda\)") the conjecture is false: for \(\varepsilon=0\),
+\(L=\{x,y,g^{-2d}x\}\) the span is that of \(L=\{g^{-2d}x\}\), which has the two unit rows of R067 for harmonic
+\(\lambda\); likewise \(|L|=4\), \(L=\{x,y,g^{-d}x,g^{-2d}x\}\) (R071). Machine confirmation: \(p=7\), \(\lambda=2\), \(S=y\), \(X=z\),
+\(s=y_0\), \(x=z_0\), \(y=w_0\), \(\sigma=y_1\), \(L=\{z_0,z_5,w_0\}\), \(\varepsilon=0\): two unit rows. The conjecture should be stated for \(x,y\notin L\), \(|L|\ge3\), which is what the data
+test. The sets containing both \(x\) and \(y\) then reduce to \(L\setminus\{x,y\}\) (so R067, R071 or the conjecture,
+according to \(|L|-2\)); the sets containing exactly one of \(x,y\) form a separate family (closed under
+\(L\mapsto L\triangle\{x,y\}\)) that the author's data do not cover: for \(|L|=3\) the auditor's run found at most one
+row there (\(p=7\), \(\lambda=2\), \(x\) at one position, 33 264 configurations).
+No theorem depends on the conjecture.
+
+**Section 109, first paragraph (the \(|L|=3\) family gives \([\sigma xy]\)): no gap found.** Both generators and the
+sum \((x-e,y-c)\) recomputed by hand.
+
+**R073 (section 113): no gap found** ((a) for \(p\ge5\), also a special case of R075 and the lemma of
+section 116; (b) for \(l\ne x\): for \(l=x\) the pair \(\{u,l\}\) also occurs in \(\alpha_u\), so the proof does not apply,
+but (b) is not used anywhere).
+
+**R074 (section 114): no gap found; also valid when \(x\in L\).** Points checked: the groups decouple;
+for \(\varepsilon=0\) the rows \(y-c_1\ne y-c_2\) (both \(\ne y\)) carry the translates of \(\Gamma\triangle b\{x\}\), and nothing else has a
+point there (\(K_0\), the \(\alpha\)-outputs and the points \((l,y)\) of \(B\) are in row \(y\)). One detail: if \(x\in L\) the
+solution with \(\gamma=\delta_x\) has \(\alpha=\mathbf 1_{L\setminus\{x\}}\) and output \(B+K_0\), not \(B\) (\(B\) then contains \([sxy]=K_0\)); the
+combination is \((a+b)K_0\), same conclusion. For \(\varepsilon=1\), \(l=x\): \(B+K_0=D_{d_1}+D_{d_2}\) has weight 2, same
+conclusion; the \(S\)-group argument does not use \(k\ne0\).
+
+**R075, lemma of section 116, R076: no gap found.** Star argument rederived: an edge from the centre
+\(y-c_i\) to a non-centre lies in star \(i\) only; an edge \(\{y,y-c_i\}\) lies in the star of \(y\) and in star \(i\)
+only; an edge \(\{y-c_i,y-c_j\}\) in stars \(i\), \(j\) only. In the lemma: \(\tau\in T\), \(\tau\ne c_i\) for some \(i\), gives
+\(\tau=c_i-c_j\) with \(j\ne i\), so the symmetry condition applies to every \(\tau\in B'\); the walk argument is
+correct (first exit from \(C\) lands in \(C'\setminus C=\{0\}\); forward and backward arcs cover the cycle). The
+bound \(k\le p-2\) is sharp for the lemma (for \(k=p-1\), \(T=\mathbb Z_p^*\) and nonempty \(B'\) exist), although at
+\(p=7\), \(k=6\) the unit set was still \(\{K_0\}\) in every case computed. R076 holds for \(x\in L\) as R074 does.
+
+**Machine checks** (independent script, modes N, C, Y, K, M, D; outputs in the audit record).
+R072: all \(L_X\) of size \(\le3\), all permutations, \(x\), \(d\), \(p=7\) (\(\lambda=3\)), \(p=11\) (\(\lambda=2\)): as stated for
+\(x\notin L_X\) (10 584 / 116 160 cases); false in 1 008 / 2 640 of the cases with \(x\in L_X\); true in all cases
+with \(L_X\setminus\{x\}\). Lemma of section 116: all \(C\), \(2\le k\le p-1\), \(p\le13\): no nonempty \(B'\) for \(k\le p-2\),
+\(|T|\le1\); nonempty solutions for \(k=p-1\). \(Y\)-group kernel at \(p=7\), all \(C\): supported on \(y\) for
+\(k\le5\). R074/R076: units \(=\{K_0\}\) for all \(C\) with \(2\le k\le5\), all \(L\subseteq X\) of size 1, 2 (\(x\) included),
+\(\varepsilon=0\), and \(\varepsilon=1\), \(k=2\), \(|L|=1\) (dimension 2): \(p=7\), \(\lambda=2\) (140 532 configurations), \(\lambda=3\)
+(70 266). Data: section 108 reproduced for \(x\) at one position (\(p=7\), \(\lambda=2\): 252 two-unit
+configurations \(=3528/14\), never two rows with \(x,y\notin L\)); section 112 reproduced at \(p=7\), \(\lambda=2\)
+(\(|L|=1\): one unit in all 61 740 configurations with \(X<Y\), \(l\in\{x,y\}\) included; \(|L|=2\), \(x\) at one position: 126 two-unit
+configurations \(=1764/14\), never two rows). Not re-run: \(p=11\) data of 111, 112; `r455.py` (\(|L|=4\));
+\(p=13\) samples of section 115.
 
