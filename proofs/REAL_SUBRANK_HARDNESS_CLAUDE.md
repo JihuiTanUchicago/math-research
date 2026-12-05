@@ -92,3 +92,31 @@ under random GL (dim L = 1, PSD rank 2) gives Q_R = 1; explicit (A, B, C) from t
 criterion-True tensors of 400; criterion-False tensors have max normalised Delta 1.7e-17. Literature: not found
 (Biaggi-Draisma-Eggleston Lemma 4.7 is only necessary; CGZ Theorem 1.10 is over algebraically closed fields); new but
 elementary.
+
+## Round 976: fixed threshold with one fixed dimension is polynomial over R (R232)
+Theorem (R232). For fixed k and fixed n_3, deciding Q_R(T) >= k for rational n_1 x n_2 x n_3 tensors takes polynomial time
+(by symmetry, any one of the three dimensions may be the fixed one).
+Proof. Q_R(T) >= k iff there are x_1, ..., x_k in R^{n_1} and y_1, ..., y_k in R^{n_2} such that, with v_ij =
+T(x_i, y_j, .) in R^{n_3}, the diagonal vectors v_ii are linearly independent modulo W = span{v_ij : i != j} (then a
+k x n_3 matrix C with C v_ij = delta_ij e_i exists; conversely the rows of A, B of a restriction to <k> give such x, y).
+The map Phi: (x, y) -> (v_ij) is a quadratic (bilinear) map R^N -> R^m with N = k(n_1 + n_2) and m = k^2 n_3 fixed.
+The witness condition is "Phi(x, y) lies in S", where S subset R^m is defined by sign conditions on a fixed family of
+minors of the n_3 x k^2 matrix (v_ij) (rank of all columns minus rank of the off-diagonal columns equals k); the family
+has a size and degrees (<= n_3) bounded in terms of k and n_3 only. Grigoriev-Pasechnik (Comput. Complexity 14 (2005)
+20-52) compute, for a quadratic map Q: K^N -> K^m over a real closed field and a polynomial p of degree d, sampling points
+meeting every connected component of Z(p(Q(X))) in (dN)^{O(m)} operations; they work over any real closed field, so the
+standard reduction from realizable sign conditions of a fixed family P_1, ..., P_s (in Y) to algebraic sets defined by
+sums of squares of polynomials P_j +- eps (infinitesimal eps; Basu-Pollack-Roy, Algorithms in Real Algebraic Geometry,
+Ch. 13) yields points meeting every realizable sign condition of (P_j o Phi), with s fixed. Testing the finitely many
+sample points decides the existence of a witness. Time (N)^{O(k^2 n_3)} times a function of k and n_3.
+Status: the use of Grigoriev-Pasechnik with infinitesimals and the sign-condition reduction is standard but only cited
+from the abstract and from BPR; to be checked by an independent review before use.
+Consequences for item 33: real fixed-threshold hardness, if it exists, needs all three dimensions unbounded (the
+condition then involves unboundedly many quadratic forms). Nets (n_3 = 3) are polynomial for every fixed k, so C974's
+format restriction was misguided. Natural remaining targets: (a) fixed k, all dimensions growing (no polynomial algorithm
+known: the restriction equations C T(x_i, y_j) are cubic, and a generic projection of the third factor to dimension k^2
+need not preserve witnesses uniformly); (b) growing k (the analogue of the finite-field question, where F126 does not
+apply over R).
+Finite-field analogue of R231 (remark, odd q): over F_q, <2>-equivalence of a 2 x 2 x 2 tensor means Delta a nonzero
+square (split pencil), so Q_{F_q}(T) >= 2 iff some f_{A,B} restricts to a plane as a binary form with nonzero square
+discriminant; since forms in >= 3 variables over F_q are isotropic, this differs from R; consistent with R141.

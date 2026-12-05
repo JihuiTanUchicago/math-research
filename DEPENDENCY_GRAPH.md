@@ -647,3 +647,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R229 <- R226 (method), [Sub] Theorem det (characteristic 0 case).
 - R230 <- R229 (bound), classical complete-mapping facts.
 - R231 <- classical real 2 x 2 x 2 orbit classification (de Silva-Lim), Cayley hyperdeterminant as pencil discriminant; independent of R1-R230.
+- R232 <- witness formulation (R231 proof, part (a)/(c) generalised), Grigoriev-Pasechnik 2005, Basu-Pollack-Roy sign-condition reduction.
