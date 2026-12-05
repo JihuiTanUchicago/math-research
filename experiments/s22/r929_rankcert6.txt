@@ -1,0 +1,2 @@
+d 6 time 200
+9803 ('Hall-type rank condition for r = d-1 holds', True)

@@ -659,3 +659,9 @@ class. Details: proofs/LEMMA_K_ACYCLIC_CLAUDE.md.
 The merged-group zero-pattern system for codimension-one Lemma K (F111) is satisfiable on 932 of 1154 tight connected
 two-cell acyclic supports with d = 5, nu = 3 (r928_mergedacyc.py, r928_d5.txt). Acyclicity of the (b,c)-graph does not make
 the pattern method work for Lemma K.
+
+## F121 (round 929): rank-only certificates cannot refute near-full subrank on acyclic supports
+The forest rank fact gives only the necessary condition nu_match(F minus cells of S) >= r - |S| for all sets S of groups; for
+r = d - 1 it holds on all 795 (d = 5) and 9803 (d = 6) acyclic tight two-cell supports with nu_ind = d - 2 tested
+(r929_rankcert.py). Since patterns alone also fail (F111, F120), a proof of Lemma K / C642 needs both kinds of information at
+once. Closes queue item 19 (Lemma K on the R218 gadget class).

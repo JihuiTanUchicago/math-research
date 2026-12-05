@@ -1,0 +1,2 @@
+d 5 time 150
+795 ('Hall-type rank condition for r = d-1 holds', True)

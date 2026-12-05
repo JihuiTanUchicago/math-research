@@ -2312,3 +2312,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 927: prop:acyclic proof completed in the paper; gadget data (r927_gadgetK.txt): exact F2 subrank beyond nu out of reach; Lemma K on gadgets equals C642 there; next: k-deletion form.
 - Round 928: item 19: k-deletion form is a reformulation; F120 (zero-pattern route fails on acyclic supports too); decision to try a Cauchy-Binet certificate for d - nu = 2; pequalnp recheck.
 - Second AI audit, run 32 (2026-12-05): R034_GENERALIZATION_CLAUDE_01.md sections 107 to 116 audited; R073 to R076 no gap found; R072 needs \(x\notin L_X\) (false otherwise); conjecture of section 109 needs \(x,y\notin L\) (false otherwise); notes in the proof file, record in audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md.
+- Round 929: F121 (rank-only certificates cannot refute near-full subrank on acyclic supports; r929_rankcert.py); item 19 closed; item 20 opened (combined pattern + rank test).

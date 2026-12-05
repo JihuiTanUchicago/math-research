@@ -51,3 +51,16 @@ Observations:
   monomials), and close item 19 at round 931 if it fails, moving to a new item chosen by topic checks.
 Note: at d = 4 every tight two-cell support with nu_ind = 2 has a cycle in its (b,c)-graph, so on acyclic supports Lemma K
 (hence C642) holds trivially for d <= 4 by Lemma F and this census (nu >= d - 1 there); not registered (case-level).
+
+## Round 929: the rank (Cauchy-Binet) certificate cannot work; item 19 closed
+Self-critique (3) of 928: the split-determinant proofs for <2,2,2> and <3,3,3> (R211, R212) work because det of the matrix
+pencil restricted to U has a rigid factorisation (Dieudonne's theorem on spaces of singular matrices); F114 records that at
+n = 4 the non-singular case has no such rigidity. For degree-two supports the analogous information is the forest rank fact:
+rank B S(Phi) C^T <= rank S(Phi) = nu_match(F[supp Phi]). A restriction to <r> needs, for every set S of groups, a vector of
+U vanishing on S with at least r - |S| nonzero diagonal entries, so nu_match(F minus the cells of S) >= r - |S|. This is a
+condition on ordinary matchings of the forest, blind to inducedness.
+Test r929_rankcert.py (r = d - 1 on acyclic tight connected two-cell supports with nu_ind = d - 2, no PIM): d = 5 (seed 9290,
+150 s) 795 supports, d = 6 (seed 9291, 200 s) 9803 supports: the Hall-type condition holds on all of them. So rank and
+Cauchy-Binet information alone can never refute Q >= d - 1 on these supports; any certificate must use the vanishing of
+off-diagonal entries (patterns), and pattern information alone is insufficient too (F111, F120). Recorded as F121; item 19
+closed at round 929 (criterion of round 928).

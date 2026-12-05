@@ -188,7 +188,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    supports without PIM at d = 5 and 2594 of 2648 hard codimension-one Lemma K cases (r917_hardacyc.txt); no literature
    result found. Success: a written proof of Lemma K (hence C642) for acyclic supports, reviewed, then in the paper.
 
-19. ACTIVE from round 926 (budget 10 rounds, 926-935). Topic checks (round 925):
+19. CLOSED round 929 (F120, F121: neither patterns nor rank information alone can certify near-full subrank on acyclic supports; R218 in the paper). Was: ACTIVE from round 926 (budget 10 rounds, 926-935). Topic checks (round 925):
    (i) Q(<4,4,4>) in [9,12]: moderate interest (first unknown exact matrix multiplication subrank), probability low
    (F114, F115), expected value low-moderate.
    (ii) Lemma K on a further restricted class where the R218 reduction still works (e.g. acyclic and claw-free cell graph,
@@ -199,3 +199,12 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    Choice: (ii), starting by putting R218 into the paper (after review) and by characterising the gadget class exactly
    (degree-3 clause cells, variable cycles of length 4k, private values) to see whether Lemma K for it reduces to a
    finite local statement around clause cells.
+
+20. ACTIVE from round 930 (budget 10 rounds, 930-939). Topic check (round 929): F120 and F121 show that patterns alone and
+   rank alone both fail for near-full C642 (codimension-one Lemma K) on acyclic supports; the next honest test is the
+   combined system: the zero-pattern SAT of F111/r928 (merged group) plus the forest rank constraints (for every set S of
+   groups and every pattern, the number of diagonal coordinates forced nonzero on vectors vanishing on S is at most the
+   forest matching number) encoded as extra clauses. If the combined system is UNSAT on all acyclic d = 5 supports with
+   nu = 3, it is a certificate method for near-full C642 on this class, to be turned into a proof; if it stays SAT, record
+   and move to Q(<4,4,4>) or to the standalone Lemma F note. Impact high if it works (first case of Lemma K beyond Lemma F),
+   probability low-moderate (about 10%); cost 2-3 rounds to decide.
