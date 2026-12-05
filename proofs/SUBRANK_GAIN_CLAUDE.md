@@ -68,3 +68,19 @@ were too slow with this method in the time limit.
 - G3 probe over F2 (r951_mm.py): A = <2,2,2> (Q 2, GR 3, sr 4); random images S into <n>, test of Q(<n> - S) <= n - G
   with a 5 s SAT limit: gain 4 (would exceed GR): n = 5: 300 and n = 6: 300 tried, all have Q >= n - 3; gain 3: n = 5:
   2000 tried, all have Q >= n - 2; at n >= 6 almost all tests time out. No evidence either way beyond n = 5.
+
+## Auditor revision (2026-12-05, second AI audit, run 48)
+
+No statement of the Lemma changed. Second AI audit: no gap found in R223 and in R220 (lem:Qsr of
+papers/partition_rank_hardness.tex), on which it rests. Details and tests in audits/AUDIT_SUBRANK_GAIN_CLAUDE.md.
+
+1. Wording (first values, second item, and the registry row of R223): "g is not bounded by ... any spectral point"
+   must be read as "g is not bounded by every spectral point", equivalently not by the asymptotic subrank, which is
+   their minimum. Some spectral points do bound g: by (ii), g(A) <= sr(A) <= each flattening rank, and the three
+   gauge points are the flattening ranks. For W they equal 2 = g(W).
+2. g(W) = 2 over F_2 needs Q(A) <= 3 for the tensor A of R138, recorded there as an exhaustive SAT computation.
+   Confirmed here by an independent exhaustive search without a solver (audits/scripts/audit_r138_subrank.c:
+   no restriction of A to <4> over F_2, a restriction to <3> exists; under two seconds).
+3. Not reproduced: the experiments of rounds 949 to 951 (SAT with time limits; the file itself calls them
+   inconclusive), sr_F2(<5> - S) = 5, the bound g(T_conf) <= 13, and the literature statement on the asymptotic
+   subrank of W (2^{h(1/3)} = 1.8899; only the arithmetic was checked).

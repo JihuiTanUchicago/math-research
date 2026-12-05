@@ -97,7 +97,8 @@ that is not an auditor commit.
 | 26c-12c | R034_RANK_TWO_PENCIL_EXCLUSION.md (LB47; 21 lines) | done | 2026-12-05 | blob a12929ed38 before the auditor revision (commit 447149e, HEAD 5f00bf5) | no gap found; one MINOR (origin of C D = 0 written out as an auditor note); pencil classification confirmed exhaustively in Lambda^2 F2^4 (105 + 210 pencils, one orbit) and by kernel dimensions for ranks 6, 8 | nothing specific |
 | 26c-13a | R034_TWO_ROW_EQUALITY_OBSTRUCTION.md (25 lines) | done | 2026-12-05 | blob 5396a96412 before the auditor revision (commit 3c64a7c, HEAD 7ed82b3) | no gap found; two clarifications (equality identity written out; LB39 slice valid for every odd p); the opening-paragraph error was already retracted by the author | source of the upper bound p + 1 of the nonharmonic two-row form |
 | 26c-13b | R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md (LB42; 81 lines) | done | 2026-12-05 | blob 8334d74021 before the auditor revision (commit 3c64a7c, HEAD 7ed82b3) | no gap found; three notes (conjecture stated; archived script covers rho = p, p + 1 only, auditor script all rho for p <= 4; Z3 model read, not run) | run the two-row model with a solver if one becomes available |
-| 26c-5 | remaining proof files added later, in dependency order: SUBRANK_GAIN_CLAUDE (70 lines), R220, rounds 963 to 1022 (STATUS_ROUTE_B_CLAUDE, SUBMISSION_*, REAL_SUBRANK_HARDNESS_CLAUDE, REVIEW_APPB_* if they contain proofs) | no | | | | |
+| 26c-14 | SUBRANK_GAIN_CLAUDE.md (R223; 70 lines) together with R220 = lem:Qsr and the proof of R138 in papers/partition_rank_hardness.tex | done | 2026-12-05 | blob d7d1ca5847 before the auditor revision (commit 3c64a7c, HEAD 0a5c923) | no gap found (R223, R220); one MINOR wording (spectral points: pointer appended to AUDIT.md); proof of R220 executed on 4000 instances over F2; Q(A) = 3 of R138 re-decided exhaustively without SAT | R220 over F3; sr of <5> - S and of the conflict gadget; the rest of partition_rank_hardness.tex |
+| 26c-5 | remaining proof files added later: rounds 963 to 1022 (R228 onward; STATUS_ROUTE_B_CLAUDE, SUBMISSION_*, REAL_SUBRANK_HARDNESS_CLAUDE, REVIEW_APPB_* if they contain proofs; list proofs/ by date and compare with the audits/ file names) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -735,3 +736,9 @@ that is not an auditor commit.
   clone shallow, local main stale and unrelated; nothing local to lose); add_repo not available. The research session is in
   'minimal-mode status' rounds (1014 to 1022 touch only proofs/STATUS_ROUTE_B_CLAUDE.md). Next: SUBRANK_GAIN_CLAUDE, R220, the
   files of rounds 963 to 1022 listed in row 26c-5, then items 27 to 29.
+- 2026-12-05, run 48 (continued): item 26c-14 = SUBRANK_GAIN_CLAUDE (R223) with R220 (lem:Qsr) and the computation of R138.
+  No GAP, no ERROR; one MINOR wording (annotated in the proof file; one line appended to AUDIT.md because the registry row of
+  R223 carries the same wording). Scripts: audits/scripts/audit_r220_r223.py (executes the proof of R220; under a second),
+  audit_r220_brute.c, audit_r138_subrank.c (exhaustive decision of Q(T) >= q for 5 x 5 x 5 tensors over F2 without SAT, under
+  two seconds: reusable for any small subrank claim; change main()). Compile C in the scratch directory, not in the repository.
+  Next: row 26c-5 (files of rounds 963 to 1022), then items 27 to 29.
