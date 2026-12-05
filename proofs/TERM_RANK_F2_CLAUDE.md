@@ -60,3 +60,15 @@ Independent review (round 954, proofs/REVIEW_R224_AGENT.md): correct, no require
 r954_nu2.py: unions of two maximal intersecting families (stars, majority families, even cubes; each cell kept with
 probability 0.8) and random supports, filtered by nu = 2, SAT test of Q >= 3 (20 s limit): m = 4: 3950 supports
 (3949 unions, 1 random), all Q <= 2; m = 5: 451 unions, all Q <= 2. No unknowns.
+
+## Round 955: reduction to vertex-critical supports; nu = 2 data
+Lemma (R225). Let F be any field and k >= 1. Suppose Q(T') <= nu(supp T') for all tensors T' over F with
+nu(supp T') <= k - 1. If T has nu(supp T) = k and some value v (in some coordinate) meets every maximum matching, i.e.
+deleting the cells through v lowers nu, then Q(T) <= k. Hence a minimal counterexample to Q <= nu over F is
+vertex-critical: for every value v, the support without the cells through v still has nu = k.
+Proof. Deleting the slice of v is the restriction to the complement of v in that coordinate; T is that restriction plus
+a slice-rank-one tensor, so Q(T) <= Q(T') + 1 by R220 (Q(B + C) <= Q(B) + sr(C)), and nu(supp T') <= k - 1.
+(For k = 1 the vertex-critical intersecting supports are exactly the non-star ones, handled by R224.)
+Data (r955_crit.py; unions of 2-3 random R224-type families with random thinning, filtered by nu = 2 and vertex-
+criticality, SAT test of Q >= 3 over F2, 20 s limit): m = 4: 4118 vertex-critical nu = 2 supports (7 to 18+ cells), all
+Q <= 2; m = 5: 798, all Q <= 2; no unknowns. (Non-critical: 6479 and 941; these are covered by R225 and R224.)

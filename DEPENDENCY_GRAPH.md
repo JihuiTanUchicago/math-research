@@ -640,3 +640,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R222 <- R221, R201, C947 (U, B, C).
 - R223 <- R220 (upper bound), R138 (g(W) = 2 over F2); generalises R113.
 - R224 <- Q(W) = 1 (standard), F045 (sharpness); settles C952.
+- R225 <- R220, R224.
