@@ -1567,3 +1567,7 @@ Self-critique: (1) Four starts are far too few to be evidence; at about 2 minute
 ## Round 937
 Topic check: item 23 round 3: near-9 starts added; 2 starts finished (one near start drifted to norm 209, border-type; one random start stuck); cumulative q = 10: 0 bounded exact in 6 starts.
 Self-critique: (1) The runtime per start (4 minutes) makes this search weak evidence even after the full budget; a negative result will not be publishable, only a positive one would be. (2) A lower nfev may stop runs before convergence and inflate 'stuck' counts. (3) Consider exact methods instead: Gröbner/SAT over small fields for q = 10 with symmetry (F115 found plain SAT too weak).
+
+## Round 938
+Topic check: item 23 closed (F125): 16 numerical starts for q = 10, none bounded exact; the fixed-9-rows exact alternative is already impossible (F115); item 24 opened: packaging and final review of the main partition-rank paper; pequalnp recheck 217a9b3, no overlap.
+Self-critique: (1) Items 20-23 each closed within 1-4 rounds without results; the queue has been choosing low-probability targets, and item 24 corrects that. (2) The partition paper's last full review predates rounds 906-938 changes (Appendix B pointer only), so a fresh referee is needed. (3) The numerical evidence for Q(<4,4,4>) = 9 is weak (16 starts) and should not be stated anywhere as more than that.

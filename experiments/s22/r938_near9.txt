@@ -1,0 +1,12 @@
+induced matching [(1, 6, 8), (3, 12, 0), (4, 1, 5), (6, 10, 9), (7, 15, 13), (8, 0, 2), (9, 7, 14), (13, 5, 7), (14, 8, 3)]
+rand 1.000e+00 5.2 stuck~1 8
+rand 1.000e+00 26.6 stuck~1 62
+rand 1.000e+00 13.7 stuck~1 117
+rand 1.000e+00 13.3 stuck~1 190
+rand 1.000e+00 5.2 stuck~1 197
+near 1.000e+00 5.2 stuck~1 203
+near 1.000e+00 5.2 stuck~1 210
+near 3.272e-03 137.5 other 268
+near 1.000e+00 21.6 stuck~1 361
+rand 1.000e+00 13.1 stuck~1 432
+SUMMARY [(('near', 'other'), 1), (('near', 'stuck~1'), 3), (('rand', 'stuck~1'), 6)]

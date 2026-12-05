@@ -227,7 +227,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (e.g. the R136 gadget or an antichain class where GR = slice cover, C565/C576, R103, R107). Impact high (complexity of
    border subrank at order 3 is open, like border rank), probability low-moderate.
 
-23. ACTIVE from round 935 (budget 10 rounds, 935-944): Q(<4,4,4>) in [9, 12], lower bound side. Topic check (round 934):
+23. CLOSED round 938 (F125: 16 numerical starts, no bounded q = 10 solution; numerical evidence only). Was: ACTIVE from round 935 (budget 10 rounds, 935-944): Q(<4,4,4>) in [9, 12], lower bound side. Topic check (round 934):
    the first unknown exact subrank of a matrix multiplication tensor; Q(<4,4,4>) >= 10 would show that subrank exceeds the
    induced matching number for matrix multiplication (a natural question after Q(<3,3,3>) = 6 = nu_ind), and Q <= 11 is
    the parked route A (F114). New angle: numerical optimisation over the reals/complex numbers of
@@ -235,3 +235,10 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    the border subrank is 12), followed by rational reconstruction of any exact-looking solution and an exact check;
    then, if found, a field-independent verification. Literature: no exact value of Q(<4,4,4>) known (round 913 search,
    KMZ bounds). Probability of a lower bound 10: low-moderate; cost of the numerical test: 1-2 rounds.
+
+24. ACTIVE from round 939 (budget 10 rounds, 939-948): submission packaging of papers/partition_rank_hardness.tex (the
+   archive's main paper: hardness of slice rank, partition rank, geometric and analytic rank, strength and subrank), as item 17
+   did for the subrank paper: abstract versus body check, notation, citations, computations appendix, arXiv build check
+   (0 LaTeX errors), final independent referee pass with novelty check, processing of the report. Topic check: the research
+   items 18-23 have not moved the core open problem; turning the archive's main results into a checked, citable paper has the
+   highest expected value now (probability high). Author line and repository URL stay the owner's decision.

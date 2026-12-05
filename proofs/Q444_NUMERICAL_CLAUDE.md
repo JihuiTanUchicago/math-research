@@ -39,3 +39,10 @@ over rounds 936-937: 6 starts, 0 bounded exact, 2 border-type, 4 stuck at residu
 The drift of the near-9 start towards large norm is consistent with the 9-restriction extending only in the border sense
 (border subrank 12). The method is too slow for a statistically meaningful count (about 15 starts per round at best with
 max_nfev reduced); round 938 uses max_nfev 300 per phase to get more starts.
+
+## Round 938: item 23 closed
+r938_near9.py (max_nfev 300 per phase, seed 938, 420 s; r938_near9.txt): 10 starts: 9 stuck at residual 1.00 (one diagonal
+entry lost; norms 5.2-26.6), 1 near start border-type (residual 3.27e-03, norm 137.5). Cumulative q = 10 over rounds
+936-938: 16 starts, 0 bounded exact, 3 border-type, 13 stuck at residual 1. The exact alternative 'fix the nine
+induced-matching rows and search the tenth' is already impossible (F115: the off-diagonal span of the 9-matching is the
+seven unused entries). Numerical evidence only (consistent with Q(<4,4,4>) = 9 over R, not a proof): item 23 closed (F125).

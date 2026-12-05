@@ -682,3 +682,9 @@ subrank at order 3 (border subrank there may equal the polynomial matching numbe
 Graph tensors fail (F123); private-index constructions and flattenings of R219's order-4 tensors have polynomial (border)
 subrank by Theorem TH with k = 2; combinatorial degenerations lack a matching upper bound on known hard classes.
 proofs/BORDER_SUBRANK_ORDER3_CLAUDE.md.
+
+## F125 (rounds 935-938): numerical search for Q(<4,4,4>) >= 10 over R (queue item 23)
+Levenberg-Marquardt with a two-phase norm penalty (r936_numsub.py, r937_near9.py, r938_near9.py), calibrated on n = 3
+(q = 6 found, q = 7 border-type only) and n = 4, q = 9 (exact solution of norm sqrt(27) found): for q = 10, 16 starts gave
+no bounded exact solution (13 stuck one diagonal entry short, 3 border-type with norms 37-209). Evidence consistent with
+Q(<4,4,4>) = 9 over R; not a proof, and say nothing about other fields. proofs/Q444_NUMERICAL_CLAUDE.md.
