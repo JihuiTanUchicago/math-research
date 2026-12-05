@@ -2320,3 +2320,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 934: item 22 closed (F124: no order-3 class for border subrank hardness); item 23 opened (numerical search for Q(<4,4,4>) >= 10); pequalnp recheck.
 - Round 935: item 23: numerical LM search (r935_numsub.py); calibration n = 3 ok, n = 4 q = 9 stalls (proofs/Q444_NUMERICAL_CLAUDE.md).
 - Round 936: item 23: calibration fixed (n = 4 q = 9 exact found); q = 10: 4 starts, no bounded solution (r936_*.txt); pequalnp recheck.
+- Round 937: item 23: near-9 starts (r937_near9.py): no bounded q = 10 solution; cumulative 0/6.

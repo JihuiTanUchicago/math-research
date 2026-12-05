@@ -29,3 +29,13 @@ Two-phase schedule (experiments/s22/r936_numsub.py: lam = 1e-3, then restart fro
 So far no bounded-norm solution for q = 10, in 4 starts; the border-type run is the expected signature of border subrank
 12 > Q. Each start takes about 2 minutes; more starts (and more varied initialisations, e.g. near the 9-solution with a
 random tenth row) are needed before calling this evidence.
+
+## Round 937
+experiments/s22/r937_near9.py (seed 937, 400 s; induced matching of size 9 found by SAT, printed in r937_near9.txt; 'near'
+starts = that restriction with a random tenth row plus noise 0.05; two-phase LM, max_nfev 1500 per phase): only 2 starts
+finished (about 4 minutes each): one 'near' start drifted to residual 2.35e-03 at norm 209 (border-type: the tenth diagonal
+entry is approached only by blowing up the norm), one random start stuck at residual 1.00 (norm 14.0). Cumulative q = 10
+over rounds 936-937: 6 starts, 0 bounded exact, 2 border-type, 4 stuck at residual 1.
+The drift of the near-9 start towards large norm is consistent with the 9-restriction extending only in the border sense
+(border subrank 12). The method is too slow for a statistically meaningful count (about 15 starts per round at best with
+max_nfev reduced); round 938 uses max_nfev 300 per phase to get more starts.

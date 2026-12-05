@@ -1563,3 +1563,7 @@ Self-critique: (1) The n = 4 calibration failure means no conclusion about q = 1
 ## Round 936
 Topic check: item 23 round 2: calibration fixed (n = 4, q = 9 exact solution found with norm sqrt(27)); n = 4, q = 10: 4 starts, three reduce to the 9-solution (residual 1) and one is border-type (residual 1.9e-4, norm 37); no bounded solution yet; pequalnp recheck done.
 Self-critique: (1) Four starts are far too few to be evidence; at about 2 minutes per start, 3-4 rounds give about 40 starts. (2) Starting points were random Gaussians; starts near the 9-solution plus perturbation would test the neighbourhood that matters for extending the matching. (3) A summary line was lost to the timeout; set tlimit well below the command timeout.
+
+## Round 937
+Topic check: item 23 round 3: near-9 starts added; 2 starts finished (one near start drifted to norm 209, border-type; one random start stuck); cumulative q = 10: 0 bounded exact in 6 starts.
+Self-critique: (1) The runtime per start (4 minutes) makes this search weak evidence even after the full budget; a negative result will not be publishable, only a positive one would be. (2) A lower nfev may stop runs before convergence and inflate 'stuck' counts. (3) Consider exact methods instead: Gröbner/SAT over small fields for q = 10 with symmetry (F115 found plain SAT too weak).
