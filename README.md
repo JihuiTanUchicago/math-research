@@ -15,7 +15,7 @@ All results below are **PENDING AUDIT**: proofs are written, and many claims are
 | [invariant_lower_bound.pdf](papers/invariant_lower_bound.pdf) | A superlinear lower bound for symmetric decompositions of code quartics in the exterior algebra over F_2 | 6 | [source](papers/invariant_lower_bound.tex) |
 | [np_completeness.pdf](papers/np_completeness.pdf) | NP-completeness of exterior strength of quartic forms over F_2 | 6 | [source](papers/np_completeness.tex) |
 | [paper_I.pdf](papers/paper_I.pdf) | Quadratic Product Decompositions of Quartic Exterior Forms | 4 | [source](papers/paper_I.tex) |
-| [partition_rank_hardness.pdf](papers/partition_rank_hardness.pdf) | Hardness of rank measures of tensors: slice rank, partition rank, geometric and analytic rank, strength and subrank | 23 | [source](papers/partition_rank_hardness.tex) |
+| [partition_rank_hardness.pdf](papers/partition_rank_hardness.pdf) | Hardness of rank measures of tensors: slice rank, partition rank, geometric and analytic rank, strength and subrank | 18 | [source](papers/partition_rank_hardness.tex) |
 | [quartic_strength_hardness.pdf](papers/quartic_strength_hardness.pdf) | Computing the $(2,2)$-strength of quartic forms is NP-hard over every field of characteristic not two | 4 | [source](papers/quartic_strength_hardness.tex) |
 | [quartic_strength_hardness_full.pdf](papers/quartic_strength_hardness_full.pdf) | The $(2,2)$-strength of quartic forms is NP-hard to compute Detailed version | 8 | [source](papers/quartic_strength_hardness_full.tex) |
 | [slice_strength_all_fields.pdf](papers/slice_strength_all_fields.pdf) | Slice-type strengths are NP-hard over every field | 2 | [source](papers/slice_strength_all_fields.tex) |
