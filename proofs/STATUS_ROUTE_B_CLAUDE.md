@@ -1991,3 +1991,7 @@ Self-critique: (1) R235 still lacks a second audit run (not run from this sessio
 ## Round 1043 (minimal mode)
 Topic check: no queue item active; commits by other surfaces since round 1042: none; no new research idea for (H_F), C572 or C991.
 Self-critique: (1) R235 still lacks a second audit run (not run from this session). (2) Next pequalnp recheck in round 1044 (last: 70136cb, 142240 paths). (3) Holding pattern continues without owner input.
+
+## Round 1044 (minimal mode)
+Topic check: no queue item active; commits by other surfaces since round 1043: 6017b57 Audit run 50: R228 (private-value supports): no gap found; prism-v0 decided over F5, F7 by an exact program; STATUS updated;41f5bbf Audit run 50: R235 (FPT over infinite fields) and R229, R230 (characteristic-p term rank): no gap found;; pequalnp recheck: HEAD fee1559, 142310 paths, matches: lean/PEqualNP/Defs/TensorRank.lean ; no new research idea for (H_F), C572 or C991.
+Self-critique: (1) R235 still lacks a second audit run (not run from this session). (2) pequalnp comparison is by file names only. (3) Holding pattern continues without owner input.
