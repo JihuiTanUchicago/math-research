@@ -2322,3 +2322,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 936: item 23: calibration fixed (n = 4 q = 9 exact found); q = 10: 4 starts, no bounded solution (r936_*.txt); pequalnp recheck.
 - Round 937: item 23: near-9 starts (r937_near9.py): no bounded q = 10 solution; cumulative 0/6.
 - Round 938: item 23 closed (F125, numerical evidence only); item 24 opened (packaging of papers/partition_rank_hardness.tex); pequalnp recheck 217a9b3.
+- Round 939: item 24 started (partition paper build check, checklist); final referee launched; R219 found to duplicate R121(a) (registry and LITERATURE corrected).

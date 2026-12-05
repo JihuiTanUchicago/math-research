@@ -408,3 +408,5 @@ Searches: "subrank tensor NP-hard 2025", "subrank of matrix multiplication tenso
 
 ## Round 932: complexity of border subrank (check for R219)
 Searches: '"border subrank" hardness NP-hard hypergraph matching tensor', 'Chang Gesmundo Zuiddam border subrank higher order tensors algebras 2026 complexity'. Found: Chang-Gesmundo-Zuiddam, Border subrank of higher order tensors and algebras (arXiv:2604.19872, April 2026; exact border subrank of structure tensors of algebras, no complexity results); Biaggi-Chang-Draisma-Rupniewski, Border subrank via a generalised Hilbert-Mumford criterion (Adv. Math. 2025; generic border subrank); BILPS (orbit closure containment and slice rank NP-hard). No statement of NP-hardness of border subrank found; R219 kept as is.
+
+Round 939 correction: R219 (border subrank NP-hard at order >= 4) is not new even inside the archive: it is R121(a) (round 601) and appears in papers/partition_rank_hardness.tex (abstract item (ii), Section on subrank). The round-931/932 searches were external only.
