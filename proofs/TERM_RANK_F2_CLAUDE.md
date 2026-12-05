@@ -12,3 +12,43 @@ Q >= 2 over F2 by SAT on every subset not inside a slice:
 - m = 2: 16 maximal families (all of size 4), 18 supports tested, none with Q >= 2.
 - m = 3: 90 maximal families (sizes 4, 7, 9), 1512 supports tested, none.
 - m = 4: 508 maximal families (sizes 4, 10, 16; the 16 are slices), 44336 supports tested, none (48 s).
+
+## Round 953: C952 proved (R224)
+
+Lemma A (intersecting families in [m]^3). Let Z be a family of cells in X1 x X2 x X3 in which every two cells share a
+coordinate. Then Z is contained in (i) a star {c : c_f = a} for some f and a, or (ii) a majority family
+M(p) = {c : c agrees with p in at least two coordinates} for some cell p, or (iii) an even cube
+E = {(a,b,c), (a,b',c'), (d,b,c'), (d,b',c)} with a != d, b != b', c != c'.
+Proof. If every two distinct cells share at least two coordinates, take distinct u = (a,b,c), v = (a,b,c') (after
+renaming coordinates). A cell w with (w1, w2) != (a, b) shares two coordinates with u only if w3 = c, and with v only if
+w3 = c', which is impossible; so Z lies in the star {(a,b,.)} (in particular in {c_1 = a}).
+Otherwise some u = (a,b,c), v = (a,b',c') share exactly coordinate 1. A cell w with w1 != a must meet u in coordinate 2
+or 3 and v in coordinate 2 or 3, so (w2, w3) is (b, c') or (b', c). Two off-a cells (x, b, c') and (y, b', c) share a
+coordinate only if x = y. Hence either
+ - there is no off-a cell: Z is in the star {c_1 = a};
+ - all off-a cells are of one type, say (x, b, c'): an on-a cell (a, y, z) must meet them, so y = b or z = c', and Z lies
+   in M((a, b, c')); the other type gives M((a, b', c));
+ - both types occur: then all off-a cells have the same first coordinate d, and an on-a cell (a, y, z) must satisfy
+   (y = b or z = c') and (y = b' or z = c), i.e. (y, z) in {(b, c), (b', c')}; so Z lies in the even cube on
+   {a, d} x {b, b'} x {c, c'}.
+
+Theorem (R224). (a) Over every field, a 3-tensor whose support is intersecting (nu(supp T) = 1) and does not contain
+a full even cube has subrank Q(T) <= 1. (b) Over F2 every 3-tensor with intersecting support has Q(T) <= 1. (c) This is
+sharp in characteristic != 2: the full even cube with all coefficients 1 is the structure tensor of F[Z/2], Q = 2 (F045).
+Proof. By Lemma A the support lies in a star, in some M(p), or in an even cube.
+ - Star: slice rank 1, so Q <= 1.
+ - Inside M(p), p = (a, b, c'): T = x (x) e_b (x) e_c' + e_a (x) y (x) e_c' + e_a (x) e_b (x) z, where x, y, z collect the
+   cells off p in each coordinate together with the coefficient of p (put into z). This is the image of
+   W = e1 e0 e0 + e0 e1 e0 + e0 e0 e1 under e0 -> e_a, e1 -> x; e0 -> e_b, e1 -> y; e0 -> e_c', e1 -> z, so T <= W and
+   Q(T) <= Q(W) = 1.
+ - Inside an even cube with at most three cells: if two cells are missing, the remaining two share exactly one
+   coordinate and lie in a slice; three cells, e.g. (a,b,c), (a,b',c'), (d,b,c'), all agree with p = (a, b, c') in two
+   coordinates, so they lie in M(p) (each triple of an even cube does, by symmetry).
+ - Over F2 the full even cube (coefficients 1) is the structure tensor of F2[Z/2] = F2[e]/(e^2), e = 1 + g; in the basis
+   1, e its cells are (0,0,0), (0,1,1), (1,0,1), which agree with (0,0,1) in two coordinates, so it is W up to relabeling
+   and Q = 1.
+Remarks. The classification is elementary and very likely folklore (intersecting families in products are a classical
+topic); it was checked on all maximal intersecting families in [m]^3, m <= 5 (r953_classify.py: only stars, majority
+families and even cubes occur). It explains the F2/char-0 difference of F045: the even cube is the only intersecting
+configuration whose tensor is not dominated by W, and its tensor is W exactly when 2 = 0 (for general coefficients over
+other fields it can be the split algebra F x F).
