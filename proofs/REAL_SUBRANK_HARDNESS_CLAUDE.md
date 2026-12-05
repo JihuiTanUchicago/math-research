@@ -125,6 +125,17 @@ format restriction was misguided. Natural remaining targets: (a) fixed k, all di
 known: the restriction equations C T(x_i, y_j) are cubic, and a generic projection of the third factor to dimension k^2
 need not preserve witnesses uniformly); (b) growing k (the analogue of the finite-field question, where F126 does not
 apply over R).
-Finite-field analogue of R231 (remark, odd q): over F_q, <2>-equivalence of a 2 x 2 x 2 tensor means Delta a nonzero
-square (split pencil), so Q_{F_q}(T) >= 2 iff some f_{A,B} restricts to a plane as a binary form with nonzero square
-discriminant; since forms in >= 3 variables over F_q are isotropic, this differs from R; consistent with R141.
+Finite-field analogue of R231 (remark, odd q; proved round 977): a 2 x 2 x 2 tensor S over F_q is equivalent to <2> iff
+Delta(S) is a nonzero square. (If Delta is a nonzero square, the slice pencil det(s S_1 + t S_2) has two distinct roots in
+P^1(F_q), and the P1 argument of the R231 review applies verbatim; conversely Delta(<2>) = 1 and Delta changes by the
+square (det g_1 det g_2 det g_3)^2.) As in R231 (b), Q_{F_q}(T) >= 2 iff some f_{A,B} has a restriction to a plane that is
+a binary form with nonzero square discriminant, i.e. a product of two independent linear forms over F_q. Unlike R, this
+is not a linear-algebra condition on L(T) alone (the semidefinite-space lemma has no F_q analogue); fixed thresholds over
+F_q are polynomial anyway (R141). Not registered.
+
+## Round 977: numerical (H_R) test on the 26-cell gadget (inconclusive)
+Levenberg-Marquardt over R for (A x B x C) T = <q> on the 26-cell conflict gadget (x x x)(-x -x -x) (dims 14 x 15 x 19,
+t = 12, nu_ind = 11; experiments/s25/r977_lm26.py): q = 11 best residual 1.260e-04 after 2 starts (121 s), q = 12 best
+residual 4.888e-04 after 4 starts (373 s). The control q = 11 (attainable exactly via an induced matching) did not converge
+either, so the run says nothing about q = 12; random-start LM is too slow at q >= 11. A meaningful test would start from
+the exact q = 11 restriction and search for a one-dimensional extension, or use a homotopy from the satisfiable variant.
