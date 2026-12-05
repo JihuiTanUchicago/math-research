@@ -73,7 +73,9 @@ that is not an auditor commit.
 | 26c-4 | ORDER3_CONDITIONAL_CLAUDE.md (R201, conditional; 60 lines) | done | 2026-12-05 | blob 2e1386d9d8 before the auditor revision (commit d613722, HEAD 353533a) | no gap found in the conditional theorem; (H_F) open; nu_ind = 47 on the 104-cell instance confirmed in both directions; slice-deletion inequality proved in the auditor revision | R198 to R200, F102 to F104 not audited (COVER_RIGIDITY_CLAUDE, CLAUSE_GADGET_CLAUDE in the queue) |
 | 26c-5a | MMN_N4_CLAUDE.md (R215 and rounds 881 to 885 (a); 130 lines) | done | 2026-12-05 | blob 67e8de0732 before the auditor revision (commit 4d00cbb, HEAD ca23ee4) | no gap found; determinant identity of R215 and the criterion of round 884 confirmed numerically; Dieudonne equality case over F_2, n = 3 confirmed exhaustively (14 spaces); three remarks | R211 itself (papers/subrank_complexity.tex) belongs to item 29; search data of rounds 885 to 888 not reproduced; citations not read |
 | 26c-5b | LEMMA_K1_CLAUDE.md (R207, R208; 111 lines) | done | 2026-12-05 | blob 4c503c2e75 before the auditor revision (commit 4d00cbb, HEAD ca23ee4) | R207, R208 (2), round 853 converse: no gap found (conditional on Lemma F); ERROR in R208 (1) first half ('X != 0: no group can be deleted keeping B, C' is false for |supp u| = 1; counterexample with 3 cells), corrected by annotation, later statements unaffected | K1 untested by the auditor (d = 3 test vacuous; a d = 4 exhaustive test over F_2 needs C and a smarter search); data of rounds 851, 853 not reproduced; R150 lives in SLICE_STRENGTH_FQ_CLAUDE (not audited) |
-| 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: LEMMA_K_ACYCLIC_CLAUDE) | no | | | | |
+| 26c-6a | LEMMA_K_ACYCLIC_CLAUDE.md (item 18 log: forest rank fact, consequences; 117 lines) | done | 2026-12-05 | blob e7a3803fae before the auditor revision (commit f8064d8, HEAD 37047e9) | no gap found; forest rank = term rank tested over F_2, F_3, F_5; one MINOR (round 921 needs kappa_p = kappa_q) | SAT data of rounds 919 to 924 not reproduced; nothing else unless item 18 is reopened |
+| 26c-6b | LEMMA_K_GADGET_CLAUDE.md (item 19 log; 66 lines) | done | 2026-12-05 | blob 85404ed90f before the auditor revision (commit b19b1fd, HEAD 37047e9) | observations of rounds 927 to 929: no gap found; ERROR in the unregistered closing note of round 928 (d <= 4 base case false with one-cell groups: 212 acyclic tight supports with nu_ind = 2), annotated; remark: Hall condition of F121 automatic for two-cell supports | Q over fields other than F_2 for the 144 exceptional d = 4 supports; SAT data not reproduced |
+| 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: ACYCLIC_REDUCTION_CLAUDE) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -588,3 +590,15 @@ that is not an auditor commit.
   (X, Z, beta, M(x, z)) is in papers/subrank_complexity.tex, Theorem thm:mmn. Next: LEMMA_K_ACYCLIC_CLAUDE,
   LEMMA_K_GADGET_CLAUDE, then the rest of the queue of run 33; then items 27 to 29. Lemma F (LEMMA_F_*_CLAUDE,
   APPENDIX_B) is the black box behind most of the route B files and should be audited early, in slices.
+- 2026-12-05, run 37: items 26c-6a and 26c-6b (LEMMA_K_ACYCLIC_CLAUDE, LEMMA_K_GADGET_CLAUDE: research logs of the closed
+  items 18, 19). No GAP. One ERROR in an unregistered case-level note (round 928 of the gadget file: "nu >= d - 1" at d <= 4
+  holds for two-cell supports only); annotated; short entries appended to AUDIT.md and CHANGELOG.md (no registry row).
+  Remark: the Hall-type test of round 929 is vacuous for two-cell supports (one-line proof), F121 stands. "Auditor revision"
+  appended to both proof files. 25b-19 checked: no section after 116 at HEAD 37047e9. Scripts:
+  audits/scripts/audit_lemma_k_acyclic_gadget.py (modes forest, hall, census D [min one-cell groups] [dump file]; census 4
+  takes several minutes), audit_lemma_k_acyclic_q3.c (33 s; complete F_2 test of Q >= 3 for supports with first dimension 4;
+  reusable for any small support). Lesson: whenever a census is quoted, compare its class (two cells per group, connected)
+  with the class of the statement that uses it. Setup: repository already cloned; 'git checkout -B main origin/main'; the
+  fetch showed a forced update of the remote-tracking ref only (stale local ref, as in run 7). Next: ACYCLIC_REDUCTION_CLAUDE,
+  CLAUSE_GADGET_CLAUDE, COVER_RIGIDITY_CLAUDE, then the rest of the queue of run 33; Lemma F files early, in slices; new
+  since run 33: SUBRANK_GAIN_CLAUDE, TERM_RANK_F2_CLAUDE (R224), ADDITIVITY_VALUE_CLAUDE; then items 27 to 29.
