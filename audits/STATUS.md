@@ -75,7 +75,10 @@ that is not an auditor commit.
 | 26c-5b | LEMMA_K1_CLAUDE.md (R207, R208; 111 lines) | done | 2026-12-05 | blob 4c503c2e75 before the auditor revision (commit 4d00cbb, HEAD ca23ee4) | R207, R208 (2), round 853 converse: no gap found (conditional on Lemma F); ERROR in R208 (1) first half ('X != 0: no group can be deleted keeping B, C' is false for |supp u| = 1; counterexample with 3 cells), corrected by annotation, later statements unaffected | K1 untested by the auditor (d = 3 test vacuous; a d = 4 exhaustive test over F_2 needs C and a smarter search); data of rounds 851, 853 not reproduced; R150 lives in SLICE_STRENGTH_FQ_CLAUDE (not audited) |
 | 26c-6a | LEMMA_K_ACYCLIC_CLAUDE.md (item 18 log: forest rank fact, consequences; 117 lines) | done | 2026-12-05 | blob e7a3803fae before the auditor revision (commit f8064d8, HEAD 37047e9) | no gap found; forest rank = term rank tested over F_2, F_3, F_5; one MINOR (round 921 needs kappa_p = kappa_q) | SAT data of rounds 919 to 924 not reproduced; nothing else unless item 18 is reopened |
 | 26c-6b | LEMMA_K_GADGET_CLAUDE.md (item 19 log; 66 lines) | done | 2026-12-05 | blob 85404ed90f before the auditor revision (commit b19b1fd, HEAD 37047e9) | observations of rounds 927 to 929: no gap found; ERROR in the unregistered closing note of round 928 (d <= 4 base case false with one-cell groups: 212 acyclic tight supports with nu_ind = 2), annotated; remark: Hall condition of F121 automatic for two-cell supports | Q over fields other than F_2 for the 144 exceptional d = 4 supports; SAT data not reproduced |
-| 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: ACYCLIC_REDUCTION_CLAUDE) | no | | | | |
+| 26c-7a | ACYCLIC_REDUCTION_CLAUDE.md (R218; 64 lines) | done | 2026-12-05 | blob 96f2ce8bbc before the auditor revision (commit 085635a, HEAD ce07566) | no gap found; (ii) conditional on Lemma K and Lemma F; forest claim confirmed on all 262,864 admissible colourings of 40 small formulas | Lemma F (not audited); the unsatisfiable direction of nu_ind was tested in run 33 only |
+| 26c-7b | CLAUSE_GADGET_CLAUDE.md (R200; 87 lines) | done | 2026-12-05 | blob 9f97f1501c before the auditor revision (HEAD ce07566) | no gap found; Q(X) <= 2 confirmed by complete search over F_2, F_3, F_5, F_7, F_11; one wording remark (Step 2) | Q(T) <= 6 for the 13-cell tensor itself is not tested by computer; GF(4) not tested |
+| 26c-7c | COVER_RIGIDITY_CLAUDE.md (R198, R199, R202, R203; 121 lines) | done | 2026-12-05 | blob 0acfc13df1 before the auditor revision (HEAD ce07566) | no gap found; R198 exhaustive over F_2 (q <= 4), F_3 (q <= 3); two wording remarks | evidence of r826_glue.py not reproduced; R198 with q = 4 over F_3 or F_4 |
+| 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: ADDITIVITY_VALUE_CLAUDE, then the Lemma F files) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -602,3 +605,14 @@ that is not an auditor commit.
   fetch showed a forced update of the remote-tracking ref only (stale local ref, as in run 7). Next: ACYCLIC_REDUCTION_CLAUDE,
   CLAUSE_GADGET_CLAUDE, COVER_RIGIDITY_CLAUDE, then the rest of the queue of run 33; Lemma F files early, in slices; new
   since run 33: SUBRANK_GAIN_CLAUDE, TERM_RANK_F2_CLAUDE (R224), ADDITIVITY_VALUE_CLAUDE; then items 27 to 29.
+- 2026-12-05, run 38: items 26c-7a, 26c-7b, 26c-7c (ACYCLIC_REDUCTION_CLAUDE: R218; CLAUSE_GADGET_CLAUDE: R200; COVER_RIGIDITY_CLAUDE:
+  R198, R199, R202, R203; three short files). No GAP, no ERROR; wording remarks only; "Auditor revision" appended to the three
+  proof files; nothing appended to the shared files. Stale count in the registry row R218 ("215/400 cyclic") noted in the audit
+  file only. Scripts: audits/scripts/audit_acyclic_cover.py (modes rule, all, gadget, r198; build_with(phi, colourer) builds
+  Z(phi) for any cycle colouring and returns the tuple of audit_nu_ind.build plus the attachment map; rank_span and in_span are
+  a generic mod p elimination), audits/scripts/audit_clause_gadget_x.c (exact "restricts to <3>" test for a 3 x 3 x 4 tensor
+  over F_p; 0.5 s at p = 7, about 30 s at p = 11; edit the cell list to reuse). Setup as in run 37 ('git checkout -B main
+  origin/main'; add_repo not available). Next: ADDITIVITY_VALUE_CLAUDE, then the Lemma F files (LEMMA_F_V2, LEMMA_F_COMPLETE,
+  LEMMA_F_PROOF, APPENDIX_B_RESTRUCTURE: first decide which one is the current proof and audit it in slices against Appendix B
+  of papers/subrank_complexity.tex; it is the black box behind R218 (ii), condK and most route B files), then the short R034
+  files, SUBRANK_GAIN_CLAUDE, TERM_RANK_F2_CLAUDE (R224), and the rest of the queue of run 33; then items 27 to 29.

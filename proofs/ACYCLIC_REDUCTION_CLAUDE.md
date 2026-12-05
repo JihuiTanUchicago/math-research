@@ -62,3 +62,14 @@ Lemma F + Lemma K) to Lemma K on acyclic supports. Remark (not used by R218): on
 slice pencil whose pattern has a perfect matching has exactly one (forests have at most one perfect matching), so its
 determinant is a monomial (C7) and which contains almost all hard cases found (item 18 data). Literature: no result on this reduction
 (internal to the archive's route; searches of rounds 911-913, 918).
+
+## Auditor revision (2026-12-05, audit run 38)
+
+Second AI audit (audits/AUDIT_ACYCLIC_REDUCTION_CLAUDE.md): no gap found; (ii) remains conditional on Lemma K and on
+Lemma F (not yet audited by the audit session). Nothing above was changed. Remarks:
+1. (C3) uses only that every segment contains a colour-1 edge, not where it is; so every admissible colouring with
+   this property gives a forest. Independent enumeration (audits/scripts/audit_acyclic_cover.py, mode all): 262,864
+   such colourings of 40 small formulas, none cyclic; among all 489,784 admissible colourings 52,424 are cyclic.
+2. In the last sentence of "Status and significance", "and which contains almost all hard cases found" refers to
+   the class of acyclic supports.
+3. The registry row R218 still quotes "215/400 cyclic", a count this file dropped in (C6).

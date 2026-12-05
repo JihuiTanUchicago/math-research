@@ -85,3 +85,14 @@ cycle is used. For an instance with m clauses the slice cover number is (sum of 
 (sum of cycle halves); R199 only rules out Q = cover. The next step is a deficiency version of R199 (Q = cover - k),
 or an inductive use: delete clause cells one at a time (each deletion costs at most one) and show at each step that
 the local obstruction forbids the +1.
+
+## Auditor revision (2026-12-05, audit run 38)
+
+Second AI audit (audits/AUDIT_CLAUSE_GADGET_CLAUDE.md): no gap found; R198 and R199 were audited in the same run
+with no gap. Nothing above was changed. Remarks:
+1. Step 2, slice deletion: "deleting one index" means the index j (with u_j != 0) in all three legs, after the map
+   L(w) = w - (w_j / u_j) u on leg 1; L e_j need not vanish.
+2. Step 3 confirmed by an independent exact search over F_2, F_3, F_5, F_7, F_11
+   (audits/scripts/audit_clause_gadget_x.c): no restriction of X to <3>; with c5 removed, or with one cell added,
+   restrictions exist (positive controls).
+3. The listing of the 13 cells agrees with r644_sat.py; nu_ind = 6 and minimum slice cover 7 by brute force.

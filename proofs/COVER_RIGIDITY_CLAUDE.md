@@ -119,3 +119,13 @@ Evidence: 226 tight supports over F_2 with Q = s (experiments/s22/r826_glue.py),
 gluing hold in all; the evidence also covers C642 on these supports.
 Use: mixed Lemma F is the deficiency-0 case of C642; R200 is an instance (the one-clause gadget has s = 7, nu_ind = 6,
 and R200 shows Q < s directly).
+
+## Auditor revision (2026-12-05, audit run 38)
+
+Second AI audit (audits/AUDIT_COVER_RIGIDITY_CLAUDE.md): no gap found in R198, R199, R202, R203; mixed Lemma F
+remains open as stated. Nothing above was changed. Remarks:
+1. R199, statement: the parenthesis should read "its support meets at most |I_l| slices of leg l".
+2. R202: the case "j = k in J_3" cannot occur (k lies in J_1 u J_2); j = k forces j in J_1. The conclusion is as
+   stated.
+3. R198 confirmed exhaustively over F_2 (q <= 4) and F_3 (q <= 3) for all sets of pairwise non-proportional leg
+   vectors (audits/scripts/audit_acyclic_cover.py, mode r198).
