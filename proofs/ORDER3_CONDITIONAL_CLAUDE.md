@@ -58,3 +58,16 @@ NP-complete. QED
 The smallest unsatisfiable formula with three distinct variables per clause has 8 clauses (all sign patterns on three
 variables); T_phi has 104 cells, t = 48 and nu_ind = 47 (r819_split.py). (H_F) for it, Q_F <= 47, is open over every
 field.
+
+## Auditor revision (2026-12-05, audit run 35)
+
+Second AI audit (audits/AUDIT_ORDER3_CONDITIONAL_CLAUDE.md): no gap found in the conditional theorem R201; it remains
+conditional on (H_F). Nothing above was changed. Remarks:
+1. The proof of R136 that was audited (run 33) is proofs/NU_IND_NP_HARD_CLAUDE.md.
+2. Slice-deletion inequality, proof for the record (every field). If (A, B, C) T = <q> and S lies in the slice
+   x_1 = v, then (A, B, C)(T - S) = <q> - a (x) M with a = A e_v. If a = 0 there is nothing to do. If a_j != 0, apply
+   L(w) = w - (w_j / a_j) a in leg 1 and the projection killing e_j in legs 2 and 3: the result is
+   sum_{i != j} L e_i (x) e_i (x) e_i with the L e_i (i != j) independent, that is <q - 1>.
+3. nu_ind = 47 for the 104-cell instance: confirmed in both directions (no induced matching of size 48: run 33; one of
+   size 47: audits/scripts/audit_border_order3.py, part E). The cover by t + m slices is exhibited by the same script.
+4. R198, R199, R200 and F102 to F104 were not audited in this pass.

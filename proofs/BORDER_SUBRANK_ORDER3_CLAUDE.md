@@ -48,3 +48,19 @@ matching number: polynomial.
 (iii) The combinatorial-degeneration lower bound has no matching upper bound on a hard class: geometric rank fails on graph
 tensors (F123), and on degree-two tight supports border subrank exceeds nu_ind (<2,2,2>).
 No candidate class; item 22 closed (F124). The complexity of border subrank at order 3 remains open.
+
+## Auditor revision (2026-12-05, audit run 35)
+Second AI audit (audits/AUDIT_BORDER_SUBRANK_ORDER3_CLAUDE.md): no gap found. Nothing above was changed. Remarks:
+1. "Known", first line: R219 is recorded in the registry (round 939) as a duplicate of R121(a); same statement.
+2. Round 933, border subrank of W: an equivalent argument without density, valid over every algebraically closed
+   field: Cayley's hyperdeterminant satisfies Det((A, B, C) T) = (det A det B det C)^2 Det(T), so it vanishes on the
+   closure of {(A, B, C) W}, since Det(W) = 0, while Det(<2>) = 1.
+3. Round 933: nu_ind(supp T_G) = nu(G) exactly (a set of cells is an induced matching iff its edges are pairwise
+   disjoint). So nu(G) <= Q(T_G) <= border Q(T_G) <= VC(G); equality with nu(G) is proved for bipartite G and for the
+   triangle only.
+4. Round 934 (ii): read "a private index per cell" as "a private index in the same coordinate for every cell".
+   The graph tensors T_G have private indices in varying coordinates and are not covered by (ii). For the fixed
+   coordinate case a proof independent of Theorem TH: Q >= nu(B) by the induced matching; a vertex cover of the
+   bipartite multigraph B gives slice rank <= tau(B) = nu(B) (Konig); slice rank <= r is a closed condition and
+   bounds Q, so border Q <= nu(B).
+Test: audits/scripts/audit_border_order3.py (parts A to D).

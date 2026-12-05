@@ -69,7 +69,9 @@ that is not an auditor commit.
 | 26b | NU_IND_NP_HARD_CLAUDE.md (R136; 146 lines) | done | 2026-12-05 | blob eccd24ef2a before the auditor revision (commit da3af89, HEAD 2d72604) | no gap found; nu_ind <= t and (= t iff satisfiable) confirmed by exact search on 39 formulas incl. the smallest unsatisfiable one; remark: three unstated facts in Lemma 2 | more unsatisfiable instances (C search); interface with R201 / C642 |
 | 26c-1 | SUBRANK_PARAMETERIZED_CLAUDE.md (R210; 91 lines) | done | 2026-12-05 | blob dc4d5c5353 before the auditor revision (commit 346a6c1, HEAD 54dcacd) | no gap found; R210 confirmed on 300 random graphs; clean linear-bound version of Round 858 (c) appended | literature statements of Rounds 857 to 859 not verified |
 | 26c-2 | SEGRE_SUBRANK_CLAUDE.md (R190, R191, R192; 133 lines) | done | 2026-12-05 | blob 732f405901 before the auditor revision (commit 346a6c1, HEAD 54dcacd) | no gap found; Q < 3 confirmed by complete search over F_2 and F_3 for both tensors; R192 reproduced independently (2 types; 192 labeled supports, not 60: convention) ; leg permutation needed in the Setting (annotated) | R135, R172 (used by R192); R211 reuses the scheme |
-| 26c-3 | remaining proof files added later, in the order of the queue in the log of run 33 | no | | | | |
+| 26c-3 | BORDER_SUBRANK_ORDER3_CLAUDE.md (F123, F124; 50 lines) | done | 2026-12-05 | blob ddce4dc89f before the auditor revision (commit 35d9161, HEAD 353533a) | no gap found; border Q(W) = 1 rederived (hyperdeterminant), Q(W) = 1 over F_2, F_3 exhaustively; private-index case rederived by Konig + closedness of slice rank; two annotations | cited values (border Q(<2,2,2>) = 3, GR(W) = 2) not verified from the sources; border Q(T_G) for C_5 |
+| 26c-4 | ORDER3_CONDITIONAL_CLAUDE.md (R201, conditional; 60 lines) | done | 2026-12-05 | blob 2e1386d9d8 before the auditor revision (commit d613722, HEAD 353533a) | no gap found in the conditional theorem; (H_F) open; nu_ind = 47 on the 104-cell instance confirmed in both directions; slice-deletion inequality proved in the auditor revision | R198 to R200, F102 to F104 not audited (COVER_RIGIDITY_CLAUDE, CLAUSE_GADGET_CLAUDE in the queue) |
+| 26c-5 | remaining proof files added later, in the order of the queue in the log of run 33 (next: MMN_N4_CLAUDE) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -566,3 +568,11 @@ that is not an auditor commit.
   not run here; write independent ones. Setup as in run 33 (repository already cloned; 'git checkout -B main
   origin/main'). Next in the queue of run 33: BORDER_SUBRANK_ORDER3_CLAUDE (50 lines), ORDER3_CONDITIONAL_CLAUDE,
   MMN_N4_CLAUDE, then the rest of that list; then items 27 to 29.
+- 2026-12-05, run 35: items 26c-3 and 26c-4 (BORDER_SUBRANK_ORDER3_CLAUDE: F123, F124; ORDER3_CONDITIONAL_CLAUDE: R201
+  conditional): no GAP, no ERROR; "Auditor revision" remarks appended to both; nothing appended to the shared files.
+  Script: audits/scripts/audit_border_order3.py (73 s; imports the builder of audit_nu_ind.py; tight_generic of that
+  file asserts independent cell equations and cannot be used on supp <2,2,2>). 25b-19 checked: no section after 116
+  at HEAD 353533a. Setup as in run 34. Next: MMN_N4_CLAUDE (130 lines; R215 = round 883 is the only proof; it needs
+  the setup of R211: find the file defining X, Z, beta, M(x, z) first; the author's own review is
+  proofs/REVIEW_R215_AGENT.md, read it only after an independent attempt), then LEMMA_K1_CLAUDE and the rest of the
+  queue of run 33; then items 27 to 29.
