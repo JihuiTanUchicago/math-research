@@ -294,7 +294,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    value use of the next rounds while the hardness question is blocked (F116, F126, F127, F129). Then an independent
    referee pass on the note, as in item 24.
 
-30. ACTIVE from round 962 (budget 10 rounds, 962-971): private-value supports. Conjecture C962: if every support cell
+30. CLOSED round 966 (F130: factor-critical and additivity barrier; outcome R228 and the prism over F3). Was: ACTIVE from round 962 (budget 10 rounds, 962-971): private-value supports. Conjecture C962: if every support cell
    of a 3-tensor has a private value (a coordinate value used by no other cell), then Q = nu(supp) over every field.
    Topic check (round 962): in such supports every matching is induced, so Q >= nu always; Q <= nu is R226 in
    characteristic 2, R119/[Sub] Theorem det when all private values lie in one coordinate, and R143 when every value lies

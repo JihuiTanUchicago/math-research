@@ -36,3 +36,9 @@ nu = 2; exact SAT (r963_gfp.py, 'prism-v0'): Q >= 3 false over F3 (2.2 s; sanity
 F2), so Q_F3(T_prism) <= 1 + 2 = 3 = nu. Over F5 the 5-vertex question is undecided after 270 s.
 Note on the m(T) bound: with one free factor the determinantal bound of [Sub] gives only m_f >= nu, and it is not tight
 already for the triangle (m_3 = 2 > nu = 1), so it cannot settle the factor-critical case.
+
+## Round 966: data limit and closing (F130)
+Ear step: for an odd ear with k interior vertices the slice and R220 tools give Q(T_G) <= Q(T_{G'}) + k/2 + 1, one more
+than needed. Exact data over F3 (r966_fc.py, r966_f3.txt): factor-critical graphs with 3 and 5 vertices (4 instances)
+have Q = nu; all 7-vertex factor-critical graphs (6 instances) and disjoint unions with 8 and 10 vertices (2) time out
+at q = nu + 1 within 60 s. Item 30 closed (F130). pequalnp recheck: 7a6d7c1, 112448 paths, 0 name matches.

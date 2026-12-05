@@ -727,3 +727,12 @@ unsatisfiable gadgets; the boxes of independent sets of the cell graph are too s
 closed in its second round. General version (round 961, from the paper referee): for every formula and all nonzero
 coefficients the even-position cells of all variable cycles form a box with a unique transversal, so pq >= t always
 (papers/term_rank_char2.tex, Proposition on limitations).
+
+## F130 (rounds 962-966): graph tensors beyond characteristic 2 (queue item 30)
+C572 (Q(T_G) = nu(G) over every field) reduces by R228 to disjoint unions of factor-critical graphs, which needs the
+factor-critical case and additivity over direct sums. The available tools leave an additive slack of one: slice deletion
+(R220) and R220 with sr(ear) = k/2 + 1 give Q(T_G) <= Q(T_{G'}) + k/2 + 1 for an odd ear with k interior vertices, and
+the one-free-factor determinantal bound m_f is not tight already for the triangle (m = 2 > nu = 1). Exact SAT over F3
+(r963_gfp.py, r966_fc.py) decides only graphs with at most 6 vertices (all Q = nu: triangle, C5, three 5-vertex
+factor-critical graphs, the prism via one deletion); 7-vertex factor-critical graphs and unions with 8-10 vertices time
+out at q = nu + 1 (60 s each). Numerically over R the prism has Q = 3 (r964_lm.py). Item 30 closed in its fifth round.

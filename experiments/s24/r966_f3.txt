@@ -1,0 +1,13 @@
+single n 7 edges 8 nu 3 Q>=nu+1: None 60.1
+single n 5 edges 5 nu 2 Q>=nu+1: False 0.3
+single n 7 edges 9 nu 3 Q>=nu+1: None 60.0
+single n 5 edges 6 nu 2 Q>=nu+1: False 1.3
+single n 7 edges 9 nu 3 Q>=nu+1: None 60.0
+single n 5 edges 7 nu 2 Q>=nu+1: False 1.9
+single n 7 edges 8 nu 3 Q>=nu+1: None 60.0
+single n 7 edges 8 nu 3 Q>=nu+1: None 60.1
+single n 7 edges 8 nu 3 Q>=nu+1: None 60.2
+union n 10 edges 11 nu 4 Q>=nu+1: None 60.0
+single n 3 edges 3 nu 1 Q>=nu+1: False 0.0
+union n 8 edges 9 nu 3 Q>=nu+1: None 60.2
+STATS {('single', None): 6, ('single', False): 4, ('union', None): 2} 485
