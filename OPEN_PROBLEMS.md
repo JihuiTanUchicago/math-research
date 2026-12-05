@@ -679,3 +679,4 @@ Over F_2 the multiplication tensor of F_{2^n} has rank >= 3.52n - o(n) (code arg
 (3 + eps) n is open (AFT 2011, Dvir 2025). Q1: does the joint (three-direction, star-product) code structure of a
 rank-r decomposition force mu_2(n) >= (3.5276 + eps) n? Q2: an explicit 0/1 tensor with rank >= (3 + eps) n over every
 field. proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md.
+C1074 update (round 1075): code amplification is capped at a factor g_2 = 4.40 per order (F132); field multiplication has rank near 2n to 3n over large fields, so Q2 needs a different family.

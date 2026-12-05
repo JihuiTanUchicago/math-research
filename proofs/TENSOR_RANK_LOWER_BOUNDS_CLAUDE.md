@@ -55,3 +55,31 @@ natural candidate.
 
 Q3 (relevance check). Linear constants for order 3 do not reach the Raz regime. Record after each sub-result whether
 it extends to order d with exponent growing in d; if not, the item stays a calibration exercise.
+
+## 4. Round 1075: ceiling of the slice-code argument at growing order (answers self-critique 1 of round 1074)
+
+Setting. T in F_q^{k} (x) V, V any tensor space (order d - 1); D = min over nonzero x of rank(T(x)) (rank of the
+order-(d-1) slice). The slice-code argument gives rank(T) >= N_q(k, D). Elementary bounds already give
+rank(T) >= max(k, D) (flattening and one slice).
+
+Proposition (ceiling, GV). Let rho_q(t) = inf{a : 1/a <= 1 - H_q(t/a), t/a < 1 - 1/q} and
+g_q = rho_q(1). Then N_q(k, D) <= (g_q + o(1)) max(k, D) as k -> infinity with D/k bounded below, and g_2 = 4.4035,
+g_3 = 3.5530 (experiments/s27/r1075_gv.py).
+Proof. Gilbert-Varshamov gives a linear [N, k, >= D] code once k/N <= 1 - H_q(D/N) - o(1). Put t = D/k and
+delta = D/N. The condition reads delta / t <= 1 - H_q(delta), i.e. phi(delta) := delta / (1 - H_q(delta)) <= t.
+phi is increasing on (0, 1 - 1/q), so the largest admissible delta, delta(t), increases with t, and
+N/D = 1/delta(t) decreases with t. For t >= 1: N/D <= 1/delta(1) = g_q, so N <= g_q D = g_q max(k, D). For t <= 1:
+N = rho_q(t) k <= rho_q(1) k = g_q max(k, D), since rho_q is increasing in t. (Finite check, q = 2:
+GV lengths 81, 168, 256 for k = D = 20, 40, 60, ratios 4.05, 4.20, 4.27 < 4.4035.)
+
+Consequence. One application of the code argument multiplies the elementary bound by at most g_q (4.40 over F_2).
+Iterating over the order (each slice bounded by the same argument one order down) gives at most g_q^{d-2} n for an
+order-d tensor with sides n. In the Raz regime d <= log n / log log n this is n^{1 + o(1)}, far from n^{d(1-o(1))}.
+So code-type amplification is calibration only for the P vs NP route (recorded as F132).
+
+## 5. Round 1075: field multiplication cannot answer Q2
+
+Over large fields the multiplication tensor has small rank: for q = 2^r >= 16, mu_q(n) <= 3(1 + 4/(q - 3)) n
+(Ballet et al., arXiv math/0410193, Theorem 21), and mu_{q^2}(n) <= 2(1 + o(1)) n type bounds hold for square q
+(Chudnovsky-type, arXiv 1107.1184). So the field-multiplication tensor has rank close to 2n to 3n over large fields;
+a field-independent (3 + eps) n tensor must be of a different kind. Next: Q1 only over F_2, Q2 needs a new family.

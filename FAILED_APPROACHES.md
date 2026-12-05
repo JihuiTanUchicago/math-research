@@ -757,3 +757,10 @@ are certified by Nullstellensatz (Hilbert), so the C and F_p statements are unaf
 smallest degeneration gap <2,2,2> -> <3> (Q = 2 < border subrank 3) has no Nullstellensatz certificate with multiplier
 degree <= 4 over F_32003 (experiments/s26/r981_ns.py, 2467530 Macaulay columns; controls correct), although R191 proves
 infeasibility in a page. Item 34 closed in its third round. Details: proofs/ALGEBRAIC_CERTIFICATES_CLAUDE.md.
+
+## F132 (round 1075): slice-code amplification cannot reach the Raz regime (queue item 40)
+The code argument (slice space of minimal slice rank D gives an [r, k, >= D]_q code) yields rank >= N_q(k, D), and by
+Gilbert-Varshamov N_q(k, D) <= (g_q + o(1)) max(k, D) with g_2 = 4.4035, g_3 = 3.5530 (monotonicity of
+delta / (1 - H_q(delta))). Iterated over the order this gives at most g_q^{d-2} n = n^{1+o(1)} for d <= log n / log log n,
+far from the n^{d(1-o(1))} that Raz needs. Useful only for linear constants at order 3 (mu_2(n) >= 3.52n - o(n)).
+Details: proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md, Section 4; experiments/s27/r1075_gv.py.
