@@ -92,7 +92,10 @@ that is not an auditor commit.
 | 26c-11a | R034_TWO_ROW_COMPATIBILITY_02.md (LB40, LB41; 43 lines; taken first because LB43 to LB47 rest on LB40) | done | 2026-12-05 | blob 5a2879a09b before the auditor revision (commit 52273a3, HEAD 7e18db8) | no gap found; equality lemma exhaustive for p = 2, 3 (49, 343 subspaces); two-row isotropy sentence written out (auditor note); LB41 uniqueness claim confirmed for p <= 17 and all lambda | check.py, local_pair.py not run; nothing else specific |
 | 26c-11b | R034_TWO_ROW_COORDINATE_COVERS.md (LB43; 31 lines) | done | 2026-12-05 | blob 9d65684b6c (commit 52273a3, HEAD 7e18db8) | no gap found; archived script reproduced; statement covered by the grid test of LB44 | nothing specific |
 | 26c-11c | R034_ONE_COORDINATE_COVER.md (LB44; 23 lines) | done | 2026-12-05 | blob fa90601100 (commit 52273a3, HEAD 7e18db8) | no gap found; statement confirmed by direct solution of all 172872 linear systems on the 3 x 3 grid (p = 3); archived script reproduced | p = 5 only sampled (weak); an exhaustive p = 5 test is out of reach |
-| 26c-5 | remaining proof files added later, in dependency order: R034_ZERO_PURE_LIFT_EXCLUSION (LB45), R034_RANK_TWO_COMMON_DIVISOR (LB46), R034_RANK_TWO_PENCIL_EXCLUSION (LB47), then R034_TWO_ROW_EQUALITY_OBSTRUCTION, R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE (LB42), then SUBRANK_GAIN_CLAUDE (70 lines), R220, rounds 963 to 1002 | no | | | | |
+| 26c-12a | R034_ZERO_PURE_LIFT_EXCLUSION.md (LB45; 23 lines) | done | 2026-12-05 | blob 400d3ff5a2 (commit 447149e, HEAD 5f00bf5) | no gap found; 'T1 = 0 mod A exactly for coordinate common transversals' confirmed on all 7^p covers for p = 3 (all row pairs), p = 5 (all lambda), p = 7 (lambda = 3); archived script reproduced | full system over all 343 x 343 x 168 choices at p = 3 (would not use LB44) |
+| 26c-12b | R034_RANK_TWO_COMMON_DIVISOR.md (LB46; 27 lines) | done | 2026-12-05 | blob d5ce489335 (commit 447149e, HEAD 5f00bf5) | no gap found; pair counts 50 / 182 / 168 reproduced; the linear system T_r = sum l_ri F_i + u G_r unsolvable on all 50 configurations at p = 5 (lambda = 2, 3) with all permutation matchings, plus 150 random covers each | all 20160 bases per configuration; non-coordinate covers systematically; p = 7 |
+| 26c-12c | R034_RANK_TWO_PENCIL_EXCLUSION.md (LB47; 21 lines) | done | 2026-12-05 | blob a12929ed38 before the auditor revision (commit 447149e, HEAD 5f00bf5) | no gap found; one MINOR (origin of C D = 0 written out as an auditor note); pencil classification confirmed exhaustively in Lambda^2 F2^4 (105 + 210 pencils, one orbit) and by kernel dimensions for ranks 6, 8 | nothing specific |
+| 26c-5 | remaining proof files added later, in dependency order: R034_TWO_ROW_EQUALITY_OBSTRUCTION (25 lines), R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE (LB42; 81 lines), then SUBRANK_GAIN_CLAUDE (70 lines), R220, rounds 963 to 1012 | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -711,3 +714,12 @@ that is not an auditor commit.
   is shallow (52 commits), so git cannot see the ancestry and reports 'forced'; not evidence of a rewrite; audits/ was intact); add_repo not available. Next: LB45 (use Sys on the grid:
   343 x 343 x 168 systems for p = 3, port to C or use grid symmetries; check the translate argument and the 343-case script), LB46,
   LB47 (take LB46 alone if dense: it quotes Theorem M for the cover number and 'LB45's translate argument'), then the rest of 26c-5.
+- 2026-12-05, run 47: items 26c-12a, b, c = R034_ZERO_PURE_LIFT_EXCLUSION (LB45), R034_RANK_TWO_COMMON_DIVISOR (LB46),
+  R034_RANK_TWO_PENCIL_EXCLUSION (LB47). No GAP, no ERROR; one MINOR (LB47: why C D = 0, written out as an auditor note in the proof
+  file; no statement changed); nothing appended to the shared files. Audit files: audits/AUDIT_R034_ZERO_PURE_LIFT_EXCLUSION.md,
+  _RANK_TWO_COMMON_DIVISOR.md, _RANK_TWO_PENCIL_EXCLUSION.md. Script: audits/scripts/audit_lb45_lb46_lb47.py (modes blockq, blockq7
+  (a few minutes), pairs, pencil, system; class Sys2 solves T_r = sum l_ri F_i + u G_r for given linear data). The three archived
+  node scripts reproduce their JSON outputs. Setup: 'git checkout main; git pull --rebase origin main' worked (checkout detached,
+  fetch reports 'forced update' because the clone is shallow); add_repo not available. Next: R034_TWO_ROW_EQUALITY_OBSTRUCTION
+  (note the correction to its opening paragraph recorded at the top of R034_TWO_ROW_COMPATIBILITY_02.md),
+  R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE (LB42), then SUBRANK_GAIN_CLAUDE, R220, rounds 963 to 1012, then items 27 to 29.
