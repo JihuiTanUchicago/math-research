@@ -242,3 +242,16 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (0 LaTeX errors), final independent referee pass with novelty check, processing of the report. Topic check: the research
    items 18-23 have not moved the core open problem; turning the archive's main results into a checked, citable paper has the
    highest expected value now (probability high). Author line and repository URL stay the owner's decision.
+
+25. ACTIVE from round 946 (budget 10 rounds, 946-955): a branching (DPLL) lemma for (H_F). Topic check (round 946): by F116
+   and F126 an upper bound proving (H_F) (Q(T_phi) <= t(phi)-1 for unsatisfiable phi, R136 family) can be neither a closed
+   bound nor a short certificate, so it has to follow a refutation of phi; the simplest such scheme is tree-like resolution
+   (DPLL): for a variable x, Q(T_phi) <= max_b [Q(T_{phi|x=b}) + c(x)] with an explicit c(x) (the cycle C_x contributes 2k_x
+   in the satisfiable case), iterated down to formulas containing an empty clause, where the gadget must lose 1. Plan:
+   (a) extend the R136 gadget to clauses of size 1-3 keeping tightness and nu_ind = t on satisfiable formulas; (b) state the
+   branching inequality and test it exactly on small formulas over F_2 (sizes reachable by the existing SAT tools);
+   (c) if it holds on the data, prove it by a restriction argument on the cycle C_x (restrictions to <r> split according to
+   which alternating class the cycle cells' coordinates favour). Impact: NP-hardness of order-3 subrank over finite fields
+   (via R201 / (H_F)); probability low-moderate; not a reformulation of Lemma K (a disjunction over the two values of one
+   variable rather than one deletion), not tried before (grep: no branching/DPLL/resolution entry in FAILED_APPROACHES).
+

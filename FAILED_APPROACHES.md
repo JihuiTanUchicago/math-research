@@ -688,3 +688,16 @@ Levenberg-Marquardt with a two-phase norm penalty (r936_numsub.py, r937_near9.py
 (q = 6 found, q = 7 border-type only) and n = 4, q = 9 (exact solution of norm sqrt(27) found): for q = 10, 16 starts gave
 no bounded exact solution (13 stuck one diagonal entry short, 3 border-type with norms 37-209). Evidence consistent with
 Q(<4,4,4>) = 9 over R; not a proof, and say nothing about other fields. proofs/Q444_NUMERICAL_CLAUDE.md.
+
+## F126 (round 946): certificate barrier for (H_F) and for every sandwich proof of order-3 subrank hardness
+Let f be any polynomial-time map phi -> (T_phi, t) with phi satisfiable => nu_ind(supp T_phi) >= t (true for the R136
+family). If for every unsatisfiable phi there were a polynomial-size, polynomial-time checkable witness of Q(T_phi) <= t-1
+(a slice cover or slice decomposition of size t-1 over a fixed finite field, a rank certificate of an explicit matrix, a
+bounded-size combinatorial obstruction, ...), then UNSAT would be in NP, so NP = coNP. (Standard: a promise problem with NP
+witnesses on both sides is not NP-hard under Karp reductions unless NP = coNP; Even-Selman-Yacobi 1984.) Consequences:
+(1) for every finite field F and unless NP = coNP, some unsatisfiable phi has sr_F(T_phi) >= t, so slice-rank or slice-cover
+upper bounds cannot prove (H_F) in general (explains F102-F104 structurally; F116 excludes closed bounds such as GR,
+border subrank and support functionals); (2) the "Konig route" (a support class with nu_ind = slice cover number on which
+the cover number is NP-hard) cannot exist unless NP = coNP, since nu_ind >= t and cover <= t-1 both have NP witnesses.
+A proof of (H_F) must therefore be uniform in phi and must not produce short refutation certificates; deletion arguments
+(Lemma K) and proof-system driven arguments (item 25) are of this kind.
