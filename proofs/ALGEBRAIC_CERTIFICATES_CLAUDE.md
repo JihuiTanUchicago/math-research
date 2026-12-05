@@ -30,3 +30,26 @@ mechanically; a growing degree on unsatisfiable gadgets would explain why (H_F) 
 3. If feasible, the same for the smallest open (H_F) instance (26 cells, q = 12) restricted by the induced-matching
    structure, and for single claws (F052).
 4. Close with either a degree statement (theorem or conditional) or FAILED_APPROACHES.
+
+## Precise scope relative to F126 (round 981)
+F126 is avoided only for DEGREE over C or R. Over a fixed finite field F_p, a Nullstellensatz or polynomial-calculus
+refutation of polynomial SIZE (number of monomials) for every unsatisfiable phi would be a short NP witness of
+Q_{F_p}(T_phi) <= t - 1, so F126 applies to size bounds over F_p exactly as to any other certificate. Degree bounds
+over C or R are not ruled out by F126: a refutation of constant degree d over Q can have size n^{O(d)} (polynomial), so
+a constant-degree bound for all unsatisfiable phi would put UNSAT for these instances in NP via Q-certificates reduced mod
+a prime only if the prime avoids the denominators; since Q_C(T_phi) <= Q_{F_p}... the relation between fields must be
+handled with care: a degree-d refutation over Q reduces to one over F_p for all but finitely many p, so a constant-degree
+statement over Q for all unsatisfiable phi WOULD give polynomial-size F_p certificates for almost all p, hence NP = coNP
+by F126 (for those p). Conclusion: unless NP = coNP, the Nullstellensatz degree over Q of R_t(T_phi) on unsatisfiable
+phi is unbounded (non-constant), and constant-degree refutations cannot prove (H). Only growing-degree refutations (or
+refutations whose size is superpolynomial) remain; F126 thus constrains this item too. (Hilbert NS degree is at most
+exponential in general, so no contradiction arises.)
+
+## Round 981: <2,2,2> onto <3> has no Nullstellensatz certificate of degree <= 4 (multipliers) over F_32003
+experiments/s26/r981_ns.py: Macaulay-matrix elimination mod 32003 for the 27 cubic equations tr(X_i Y_j Z_k) =
+delta_ijk in 36 unknowns. Controls: the feasible system onto <2> has no certificate (d = 0, 1), and {xy - 1, y} has the
+expected degree-1 certificate. Results: no certificate with multiplier degree d = 0, 1, 2, 3, 4 (columns 27, 999, 18981,
+246753, 2467530; d = 4 took 47 s). Since Q(<2,2,2>) = 2 over every field (R191), a certificate exists over F_32003 at some
+degree; so the Nullstellensatz degree of this 36-variable system exceeds 4 (total degree > 7), although R191's proof is
+one page. Interpretation: Nullstellensatz degree does not capture R191's argument (which uses case distinctions and
+irreducibility of the determinant on a pencil); polynomial calculus or a gauge-fixed system may behave differently.
