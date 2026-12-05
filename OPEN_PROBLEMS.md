@@ -680,3 +680,4 @@ Over F_2 the multiplication tensor of F_{2^n} has rank >= 3.52n - o(n) (code arg
 rank-r decomposition force mu_2(n) >= (3.5276 + eps) n? Q2: an explicit 0/1 tensor with rank >= (3 + eps) n over every
 field. proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md.
 C1074 update (round 1075): code amplification is capped at a factor g_2 = 4.40 per order (F132); field multiplication has rank near 2n to 3n over large fields, so Q2 needs a different family.
+C1074 update (round 1077): inside the substitution scheme, Q2 is equivalent to Q2' (restriction-robust rank: explicit T with all restrictions (id x beta x gamma)T to n x t x t, t = O(sqrt n), of rank >= (1 + eps) n + 2t); true for random T by counting; F133.

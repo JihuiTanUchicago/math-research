@@ -764,3 +764,12 @@ Gilbert-Varshamov N_q(k, D) <= (g_q + o(1)) max(k, D) with g_2 = 4.4035, g_3 = 3
 delta / (1 - H_q(delta))). Iterated over the order this gives at most g_q^{d-2} n = n^{1+o(1)} for d <= log n / log log n,
 far from the n^{d(1-o(1))} that Raz needs. Useful only for linear constants at order 3 (mu_2(n) >= 3.52n - o(n)).
 Details: proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md, Section 4; experiments/s27/r1075_gv.py.
+
+## F133 (round 1077): slice substitution with a dimension-bounded final step cannot pass 3n (queue item 40)
+A substitution certificate gives rank(T) >= (3n - a - b - c) + min over restrictions of f(residual), the minimum over all
+restrictions to an a x b x c residual (the substitutions are chosen by the decomposition). If f is bounded by the largest
+residual side (flattenings, single-slice arguments), the bound is at most 3n; this is why AFT stops at 3n - Theta(log n).
+Field multiplication passes 3n only over F_2 through the code argument (F132), and drops to about 2n to 3n over large
+fields. Passing 3n field-independently inside this scheme needs Q2': an explicit tensor whose restrictions
+(id x beta x gamma)T to n x t x t, t = O(sqrt n), all have rank >= (1 + eps) n + 2t (true for random tensors by counting;
+a rigidity-type problem). Details: proofs/TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md, Section 7.

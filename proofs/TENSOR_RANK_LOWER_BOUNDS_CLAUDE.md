@@ -109,3 +109,38 @@ real question.
 Calibration for Q2. A tensor with rank > 3n needs n large: the generic rank of n x n x n tensors over C is
 ceil(n^3 / (3n - 2)) for n != 3 (Lickteig, quoted from memory; to verify), which exceeds 3n only from n = 9
 (n = 8 gives 24 = 3n). So Q2 cannot be tested by exact small computation; a candidate family must come with a proof.
+
+## 7. Round 1077: why the natural families stop at 3n, and what is needed to pass it (F133)
+
+Substitution scheme. A substitution certificate eliminates s_A, s_B, s_C slices (each step: one variable is
+replaced by a linear combination of the others, chosen by the unknown decomposition; rank drops by at least 1 if the
+current tensor is concise in that direction), and ends with a lower bound f on the residual tensor R, which is
+(alpha (x) beta (x) gamma) T for surjections alpha, beta, gamma onto spaces of dimensions a = n - s_A, b = n - s_B,
+c = n - s_C. Since the substitutions are chosen by the decomposition, f must bound every such R:
+
+  rank(T) >= (3n - a - b - c) + min over (alpha, beta, gamma) of f((alpha (x) beta (x) gamma) T).      (*)
+
+Proposition (ceiling). If f(R) <= max(a, b, c) for every residual (true for flattening rank and for any single-slice
+argument), the right side of (*) is at most 3n - a - b - c + max(a, b, c) <= 3n. AFT's 3n - Theta(log n) is of this
+type, and so is every argument that only uses one flattening at the end.
+
+Exceptions. (i) Over F_2 the code argument is a residual bound with f up to g_2 max(a, b, c) (F132), which is how
+field multiplication passes 3n there; it is field-dependent and fails over large fields (Section 5). (ii) Border-rank
+methods (Koszul flattenings, 2.02n of Landsberg-Michalek) bound f by about 2 max(a, b, c), but only for the specific
+residual, not uniformly over all restrictions.
+
+What (*) needs to reach (3 + eps) n field-independently. Take a = n, b = c = t (substitute only in B and C).
+Then (*) gives 2n - 2t + min_{beta, gamma} rank((id (x) beta (x) gamma) T), and (3 + eps) n follows from
+
+  Q2' (restriction-robust rank): an explicit T in F^n (x) F^n (x) F^n and t = O(sqrt n) such that every
+  (id (x) beta (x) gamma) T, beta, gamma : F^n -> F^t surjective, has rank >= (1 + eps) n + 2t.
+
+Since such a residual has rank <= t^2, Q2' needs t >= sqrt((1 + eps) n).
+Random tensors satisfy Q2' over F_q (counting): there are at most q^{2tn} pairs (beta, gamma); a restriction of a
+uniformly random T is uniformly random in F_q^{n x t x t} for fixed (beta, gamma); the number of tensors of rank <= R
+in that space is at most q^{R(n + 2t)}. The union bound succeeds when 2tn + R(n + 2t) < n t^2, i.e. for
+R < (t^2 - 2t) n / (n + 2t). With t = ceil(2 sqrt n) this allows R about 4n - O(sqrt n) > (1 + eps) n + 2t.
+So Q2' is a rigidity-type explicit-construction problem (in the spirit of Valiant's matrix rigidity), true for random
+tensors and open explicitly; it is the precise form in which the substitution route can pass 3n.
+Growing order: the same scheme for order d gives at most sum of the side lengths with a residual bound bounded by the
+largest residual side, so it stays linear; it does not reach the Raz regime by itself (calibration).
