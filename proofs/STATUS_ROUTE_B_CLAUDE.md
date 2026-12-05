@@ -1583,3 +1583,7 @@ Self-critique: (1) The abstract now relies on the companion paper for Lemma F; b
 ## Round 941
 Topic check: item 24 round 3: referee report not back; literature pass for the partition paper: Brand-Kaski-Wang is now ESA 2026 (citation updated), Lysikov 2023 lists hardness of strength as open, no other overlap found; recompiled (0 errors).
 Self-critique: (1) The referee has run over 15 minutes; check its progress next round. (2) Three searches only; the referee's novelty check is the main safeguard. (3) The symmetric slice rank hardness of Brand-Kaski-Wang may overlap the paper's statements on cubic-form strength; compare when the report arrives.
+
+## Round 942
+Topic check: item 24 round 4: final referee report processed: G1-G4 fixed in the partition paper (labelling lemma hypothesis, R114 range, order >= 4 asymptotic claims withdrawn or reproved directly, 3DM regular citation); registry notes on R114, R121, R127, R128; 23 pages, 0 errors; E5-E18 remain (bibliography, archive residue, overlap with the companion are the large ones); pequalnp recheck done.
+Self-critique: (1) The overlap with the companion (E13) suggests merging the two papers or cutting the subrank part of the partition paper; a decision is needed before polishing further. (2) The 3DM exactly-three citation is to an arXiv paper by number and title; authors to be added with the bibliography. (3) The withdrawn order-4 claims must also be removed from README rows and the table (line 42 still lists R127 at order 4, which is now proved directly, fine).

@@ -2325,3 +2325,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 939: item 24 started (partition paper build check, checklist); final referee launched; R219 found to duplicate R121(a) (registry and LITERATURE corrected).
 - Round 940: item 24: partition paper overfull boxes 7 -> 1, abstract (v) and Lemma K paragraph updated (Lemma F, R218); recompiled; pequalnp recheck.
 - Round 941: item 24: literature pass (LITERATURE.md), Brand-Kaski-Wang cited as ESA 2026; partition paper recompiled.
+- Round 942: item 24: partition paper final referee processed, G1-G4 fixed (labelling lemma, R114 range, order >= 4 asymptotic claims withdrawn/reproved, 3DM citation); registry notes; pequalnp recheck.
