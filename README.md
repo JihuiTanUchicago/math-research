@@ -21,6 +21,7 @@ All results below are **PENDING AUDIT**: proofs are written, and many claims are
 | [slice_strength_all_fields.pdf](papers/slice_strength_all_fields.pdf) | Slice-type strengths are NP-hard over every field | 2 | [source](papers/slice_strength_all_fields.tex) |
 | [strength_hardness_survey.pdf](papers/strength_hardness_survey.pdf) | Complexity of strength-type invariants of polynomials over all fields:  results, open problems and an audit checklist | 10 | [source](papers/strength_hardness_survey.tex) |
 | [subrank_complexity.pdf](papers/subrank_complexity.pdf) | On the complexity of tensor subrank | 23 | [source](papers/subrank_complexity.tex) |
+| [term_rank_char2.pdf](papers/term_rank_char2.pdf) | Subrank is at most the term rank in characteristic two | 5 | [source](papers/term_rank_char2.tex) |
 | [upper_bounds_Qp.pdf](papers/upper_bounds_Qp.pdf) | Upper bounds for the strength of the code quartics $Q_p$ | 8 | [source](papers/upper_bounds_Qp.tex) |
 
 Proof notes compiled to PDF: [coordinate_inversion.pdf](proofs/coordinate_inversion.pdf), [gauge_normalization.pdf](proofs/gauge_normalization.pdf), [general_fpt.pdf](proofs/general_fpt.pdf), [high_rank_uniqueness.pdf](proofs/high_rank_uniqueness.pdf), [universal_projection.pdf](proofs/universal_projection.pdf). Other proof notes are Markdown files in [proofs/](proofs/).
