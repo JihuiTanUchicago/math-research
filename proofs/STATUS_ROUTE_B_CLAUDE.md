@@ -2064,3 +2064,7 @@ Self-critique: (1) The SOS bit-size question (real subrank only) stays unexamine
 ## Round 1060 (minimal mode)
 Topic check: no queue item active; commits by other surfaces since round 1059: none; pequalnp recheck: HEAD 678c9ac, 142570 paths, only lean/PEqualNP/Defs/TensorRank.lean matches; no new research idea for (H_F), C572 or C991.
 Self-critique: (1) The SOS bit-size question (real subrank only) stays unexamined. (2) pequalnp comparison is by file names only. (3) Holding pattern continues without owner input.
+
+## Round 1061 (minimal mode)
+Topic check: no queue item active; commits by other surfaces since round 1060: none; no new research idea for (H_F), C572 or C991.
+Self-critique: (1) The SOS bit-size question (real subrank only) stays unexamined. (2) Next pequalnp recheck in round 1062 (last: 678c9ac, 142570 paths). (3) Holding pattern continues without owner input.
