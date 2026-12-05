@@ -662,8 +662,9 @@ C658 update (round 985): FPT over every finite field at every fixed order (R234,
 C658 update (round 987): FPT over R and C at fixed order by generic projection (R235); over Q the bounded instance needs rational points.
 
 ## C991: subrank over Q at threshold 2 (round 991, queue item 37; not pursued further)
-A rational 2 x 2 x 2 tensor is <2>-equivalent over Q iff its hyperdeterminant is a nonzero rational square (as in R231's
-P1 argument). Hence Q_Q(T) >= 2 iff for some rational A, B the quadratic form f_{A,B}(c) = det(A T(c) B^T) contains a
+A rational 2 x 2 x 2 tensor is <2>-equivalent over Q iff its hyperdeterminant is a nonzero rational square (the P1
+argument of the R231 review works over every field of characteristic != 2: a square discriminant gives two distinct
+rational roots of the slice pencil). Hence Q_Q(T) >= 2 iff for some rational A, B the quadratic form f_{A,B}(c) = det(A T(c) B^T) contains a
 hyperbolic plane over Q (a rational isotropic vector outside its radical). Example: Q(sqrt 2) as a Q-algebra has
 f = c_1^2 - 2 c_2^2 (up to scaling), anisotropic over Q, so Q_Q = 1 < 2 = Q_C. Unlike R (R231) this is not a condition on
 the span L(T) alone; for each fixed (A, B) isotropy is decidable (Hasse-Minkowski; forms of rank >= 5 are isotropic iff

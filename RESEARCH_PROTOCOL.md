@@ -339,7 +339,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (proofs/FPT_INFINITE_FIELDS_CLAUDE.md). Topic check: random completion (R234) fails over infinite fields, but a generic
    projection of each factor to dimension k^{d-1} preserves Q >= k, giving FPT over R and C (R235, first round); remaining:
    review, deterministic family, Q (rational points), and the consequences for the papers.
-37. ACTIVE from round 989 (budget 10 rounds, 989-998): bring papers/subrank_complexity.tex to submission state after the
+37. CLOSED round 992 (fourth full referee pass incorporated, Section 3 rewritten with lem:proj, thm:fptR at every fixed order (independently checked, proofs/REVIEW_FPTR_ORDERD_AGENT.md), prop:thr2; R8 fixed; Q question recorded as C991; papers/subrank_complexity.tex final apart from owner decisions: author line and public companion papers PRH, TR2). Was: ACTIVE from round 989 (budget 10 rounds, 989-998): bring papers/subrank_complexity.tex to submission state after the
    additions of rounds 969-988 (full independent referee pass, proofs/REVIEW_SUBRANK_PAPER_AGENT4.md; response table), and
    in parallel the first case of subrank over Q (threshold 2: rational version of R231 via Hasse-Minkowski). Topic check:
    the parameterized picture is settled at fixed order (R234, R235), so the paper must be made consistent before further
