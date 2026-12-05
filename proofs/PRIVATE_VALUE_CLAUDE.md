@@ -15,3 +15,11 @@ Prism C3 x K2 (cubic, nu = 3, 9 edges, parts of size 5): over F2, Q >= 4 false i
 Q >= 4 undecided after 440 s (5172 variables). The model with this symmetry breaking is too slow at q = 4 over F3.
 Next: stronger normalisation (the target torus and the S_q action on all vertex vectors, e.g. fix a maximum matching's
 vertex vectors as unit vectors up to the residual group), or a proof of the pinning lemma for the prism.
+
+## Round 964: numerical evidence over R
+r964_lm.py (trust-region least squares on all vertex and edge vectors, real numbers, random starts): sanity checks
+triangle q = 2 (best residual 0.707, no solution, Q = 1), C5 q = 3 (0.707, Q = 2), prism q = 3 (solution, residual
+1.9e-11 after 3 starts). Prism q = 4: best residual 1.00 over 150 starts (459 s), i.e. the optimiser reaches a
+restriction onto <3> and misses one diagonal entry; numerical evidence that Q_R(T_prism) = 3 = nu. (Block coordinate
+descent r964_als.py is unreliable: it did not even find the q = 3 solution in 60 starts.) Over F3 still undecided.
+pequalnp recheck: ede8eb3, 112143 paths, 0 name matches.
