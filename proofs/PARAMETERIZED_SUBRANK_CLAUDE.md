@@ -27,3 +27,25 @@ specific gadgets beyond structure theorems that already exist.
    shows that such instances must have slice rank at most f(k) when Q < k, which constrains the gadgets.
 First step (round 983): the dichotomy in step 1 is recorded as a consequence of Chen-Ye, to be checked against the paper's
 exact statement (the abstract states the partition-rank bound only qualitatively).
+
+## Round 984: structure of the bounded-slice-rank case and a first FPT reduction
+(Chen-Ye full text could not be read this round: fetching the arXiv HTML needs an approval that was not given; the
+dichotomy remains as stated from the abstract.)
+Normal form. If T = T_1 + T_2 + T_3 with T_f having its factor-f vectors in a subspace U_f of dimension s_f, then after a
+change of basis in each factor supp T is contained in {i <= s_1} u {j <= s_2} u {l <= s_3}: every support cell has a
+"special" coordinate in some factor. Q(T) <= s_1 + s_2 + s_3, so only k <= s matters.
+Case s_2 = s_3 = 0 (T = sum_{a <= s} e_a (x) M_a, a space of s matrices of size n_2 x n_3). Over F_q this case reduces in
+FPT time to a matrix-space problem: enumerate the q^{ks} choices of A in F_q^{k x s} (rows x_i); for each, put
+N_i = sum_a A_{ia} M_a; then, by the witness characterisation, Q >= k with this A iff
+  (KMW) there are y_1, ..., y_k in F_q^{n_2} such that the vectors N_i^T-images v_ij = N_i y_j satisfy: v_11, ..., v_kk are
+        linearly independent modulo span{v_ij : i != j}
+(the functionals z_l are then obtained by linear algebra). So FPT for this case is equivalent to FPT for KMW with
+parameter k over F_q. KMW is a k-matrix generalisation of 'find a vector y with N y not in a subspace': for k = 1 it is
+'N_1 != 0'; for k = 2 it asks for y_1, y_2 with N_1 y_1, N_2 y_2 independent modulo span{N_1 y_2, N_2 y_1}.
+Open sub-question (KMW): is KMW FPT in k over F_q (n unbounded)? Random choice of y works with constant probability when
+it works at all? Not in general: the condition is not open (W can have lower dimension at special y), but over F_q the
+set of good y is a constructible set defined by rank conditions of bounded size; a Schwartz-Zippel-type argument on the
+open stratum (rank W = r maximal among witnesses) would give a randomised FPT algorithm if the good set has density
+bounded below by a function of q and k. To be examined next round.
+General case. With all three s_f > 0 the factor-1 enumeration still applies to the special part U_1 only; the
+non-special coordinates of all three factors interact through the 'cross' slices, so a further reduction is needed.
