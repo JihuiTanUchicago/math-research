@@ -2,7 +2,7 @@
 
 ## Question
 Is deciding Q_F(T) >= k for order-3 tensors fixed-parameter tractable in k (time f(k) poly(n)), or W[1]-hard? Known:
-XP over every finite field and over R (Proposition prop:fixedk / R233: a witness lives in a k^2 x k^2 x k^2 coordinate
+XP over every finite field and over R (Proposition prop:fixedk (since round 990: Lemma lem:proj and Theorem thm:fptR) / R233: a witness lives in a k^2 x k^2 x k^2 coordinate
 subtensor, time (n_1 n_2 n_3)^{k^2} times the cost of one bounded instance); W[1]-hard with ETH lower bound for unbounded
 order (R210, Q(T_G) = alpha(G)); open at order 3 and 4 (C658). Why this item can produce a positive theorem: unlike (H_F),
 both answers are plausible, and an FPT algorithm would be a theorem that does not require any lower bound on subrank of
@@ -68,7 +68,7 @@ x in F_q^{k n_j}; for an eps-biased distribution on F_q^{k n_j} (support poly(k 
 Peralta and its F_q versions), |Pr[M x = b] - q^{-c}| <= eps, so eps = q^{-k^d}/2 gives probability >= q^{-k^d}/2;
 enumerate the product of the d - 1 supports.
 Remarks. (1) The argument is specific to finite fields (random points of an affine subspace); over R only XP is known
-(R233). (2) It improves R141 (n^{O(q r^3)}) and Proposition prop:fixedk over F_q ((n_1 n_2 n_3)^{k^2} q^{3k^3}) for order 3
+(R233). (2) It improves R141 (n^{O(q r^3)}) and Proposition prop:fixedk (since round 990: Lemma lem:proj and Theorem thm:fptR) over F_q ((n_1 n_2 n_3)^{k^2} q^{3k^3}) for order 3
 to q^{O(k^3)} poly(n). (3) It is consistent with NP-hardness questions: the exponent grows with k, and at unbounded order d
 the bound q^{(d-1) k^d} is not FPT (R210). (4) It does not touch (H_F), which concerns growing k.
 Check (experiments/s26/r985_fpt.py, F_2, random 3 x 3 x 3 and 4 x 4 x 4 0/1 tensors): k = 2: 25 decided instances, the
