@@ -629,3 +629,6 @@ Details: proofs/BRANCHING_HF_CLAUDE.md.
 g(A) = sup_R [Q(A (+) R) - Q(R)], Q <= g <= sr (R223). G1: g_F(W) = 1 for char F != 2? (implies C584 over F). G2: over
 F2, g = sr? G3: g <= GR over algebraically closed fields? G4: g of the 26-cell conflict gadget (11 would give (C) of C947
 against every R). Details: proofs/SUBRANK_GAIN_CLAUDE.md.
+
+C598 update (round 952, queue item 27): threshold 2 over F2: every non-slice subset of a maximal intersecting family in
+[m]^3, m <= 4 (45866 supports, r952_c598.py), has Q_F2 <= 1. Conjecture C952: an intersecting support has Q_F2 <= 1.

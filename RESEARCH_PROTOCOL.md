@@ -255,11 +255,21 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (via R201 / (H_F)); probability low-moderate; not a reformulation of Lemma K (a disjunction over the two values of one
    variable rather than one deletion), not tried before (grep: no branching/DPLL/resolution entry in FAILED_APPROACHES).
 
-26. ACTIVE from round 949 (budget 10 rounds, 949-958): the subrank gain g(A) = sup_R [Q(A (+) R) - Q(R)] (R223).
+26. CLOSED round 952 (F128: no handle on G1-G4; outcome R223). Was: ACTIVE from round 949 (budget 10 rounds, 949-958): the subrank gain g(A) = sup_R [Q(A (+) R) - Q(R)] (R223).
    Topic check (round 949): g is a one-shot, monotone, subadditive parameter with Q <= g <= sr that measures
    non-additivity of subrank; it controls the conflict inequality (C) of C947 (via g(T_conf)) and C584 (via g(W)), and
    over F2 it exceeds the asymptotic subrank of W. Targets G1-G4 (OPEN_PROBLEMS); first G1 (char != 2, the R113 condition
    for W, where the F2 counterexample R138 is not available) and G2 (g = sr over F2, by structured search for R138-type
    witnesses). Impact moderate (new invariant, C584, (C)); probability of a theorem on G1 or G2 moderate. Not a route in
    FAILED_APPROACHES (F116 concerns closed bounds; g is not closed).
+
+27. ACTIVE from round 952 (budget 10 rounds, 952-961): the term-rank inequality for subrank in characteristic 2 (C598
+   over F2): Q_F2(T) <= nu(supp T) for every 3-tensor T over F2, where nu is the largest set of support cells pairwise
+   distinct in all coordinates. Topic check (round 952): C598 is false in characteristic != 2 (F045, the group algebra
+   F[Z/2]) but no F2 counterexample is known (441 random checks, rounds 598-599); the first case, "intersecting support
+   (nu = 1) implies Q <= 1 over F2", holds on all 45866 non-slice subsets of maximal intersecting families in [m]^3 for
+   m <= 4 (r952_c598.py). Plan: prove the threshold-2 case (a parity argument on the 2x2x2 restriction, using that
+   T(a_i, b_j, c_k) counts support cells in boxes mod 2), then the general case by induction or a char-2 polynomial
+   identity, or find a counterexample at larger q. Impact: a clean char-2 analogue of rank <= term rank for tensors
+   (and with R118 the F2 case of hardness consequences); probability moderate for q = 2, low-moderate in general.
 

@@ -710,3 +710,11 @@ Sawin-Tao). (U) and (B) likewise contain Q of arbitrary formulas. So R222 splits
 same difficulty; no local lemma results. Exact evidence is also out of reach: symmetry-broken SAT does not decide even the
 13-cell gadget (r948_symsat.py). Positive residue: R221 (multiset family, independently reviewed) and the 26-cell smallest
 open instance of (H_F). Details: proofs/BRANCHING_HF_CLAUDE.md Section 4.
+
+## F128 (rounds 949-952): the subrank gain g (queue item 26) gives no new handle
+R223 (g(A) = max_{n,S} [n - Q(<n> - S)], Q <= g <= sr, subadditive) is the only outcome. G1 (g(W) = 1 outside
+characteristic 2) is the old C650/C647; G2 (g = sr over F2) and G3 (g <= GR) could not be tested: gain witnesses appear
+only at n >= 5 with structured S, SAT times out there, and slice-rank certificates cannot filter candidates (the R138
+tensor has sr_F2 = 5 > Q = 3). No theoretical handle on G3 found (R220's information-set argument uses a slice
+decomposition of C; a geometric-rank version would need a restriction built from the variety {C(x, y, .) = 0}, which has
+no linear structure in general). Details: proofs/SUBRANK_GAIN_CLAUDE.md.
