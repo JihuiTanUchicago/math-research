@@ -660,3 +660,13 @@ non-closed), <3,3,3> at q = 7 (R212), the 26-cell conflict gadget at q = 12. pro
 C658 update (round 983, queue item 35): XP over finite fields and R by prop:fixedk; FPT route via Chen-Ye (Q < k => slice rank <= f(k)) plus a kernel for bounded slice rank (proofs/PARAMETERIZED_SUBRANK_CLAUDE.md).
 C658 update (round 985): FPT over every finite field at every fixed order (R234, random completion of affine subspaces, q^{O(d k^d)} poly(n)); open over R, Q and C (R233 gives XP over R).
 C658 update (round 987): FPT over R and C at fixed order by generic projection (R235); over Q the bounded instance needs rational points.
+
+## C991: subrank over Q at threshold 2 (round 991, queue item 37; not pursued further)
+A rational 2 x 2 x 2 tensor is <2>-equivalent over Q iff its hyperdeterminant is a nonzero rational square (as in R231's
+P1 argument). Hence Q_Q(T) >= 2 iff for some rational A, B the quadratic form f_{A,B}(c) = det(A T(c) B^T) contains a
+hyperbolic plane over Q (a rational isotropic vector outside its radical). Example: Q(sqrt 2) as a Q-algebra has
+f = c_1^2 - 2 c_2^2 (up to scaling), anisotropic over Q, so Q_Q = 1 < 2 = Q_C. Unlike R (R231) this is not a condition on
+the span L(T) alone; for each fixed (A, B) isotropy is decidable (Hasse-Minkowski; forms of rank >= 5 are isotropic iff
+indefinite by Meyer's theorem), but the quantifier over (A, B) is a Diophantine question in (A, B, c) of degree 6 whose
+decidability was not settled. By Lemma lem:proj of the subrank paper the general threshold-k question over Q reduces to
+bounded formats.
