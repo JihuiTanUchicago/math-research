@@ -56,3 +56,25 @@ nothing, or an argument that is not a single random walk.
 Consequence for the item. Pushing the depth past N^2 is the live frontier question; the technique-level ceiling is
 stated by the authors themselves, so a ceiling proposition here would be a restatement. The useful next step is a
 concrete alternative to the restarting walk, which requires the full technical sections.
+
+## 5. Round 1082: small Tseitin data and the XOR-lift calibration
+
+experiments/s28/r1082_tseitin.py (output r1082_tseitin.txt; Tseitin with one odd charge):
+
+| formula | n | DT depth | PDT depth |
+|---|---|---|---|
+| Tseitin, triangle | 3 | 3 | 3 |
+| Tseitin, C4 | 4 | 3 | 3 |
+| Tseitin, K4 | 6 | 5 | 4 |
+| Tseitin, K_{2,3} | 6 | 5 | 4 |
+| XOR-lifted Tseitin, triangle | 6 | 6 | 5 |
+| XOR-lifted Tseitin, C4 | 8 | timed out (540 s) | timed out |
+
+Lemma (XOR-lift calibration; folklore, stated for the record). For a CNF F of width w and the XOR-lifted CNF F o XOR
+(x_e -> y_e + z_e, clauses expanded), PDT-depth(F o XOR) <= PDT-depth(F) + w, and a Res(+) refutation of F of size s
+gives one of F o XOR of size at most s + O(2^{w} |F|). Proof: replace every query or linear form in x by the same form
+in y + z (linear substitution preserves linear clauses); at a leaf where a clause C of F is falsified on the affine space,
+fixing y_e for the w variables of C determines z_e and falsifies one expanded clause, costing w further queries. QED.
+The triangle data fit exactly: PDT(F o XOR) = 5 = 3 + 2 (w = 2). This is why all Res(+) lifting results use stifling or
+inner-product gadgets of size Omega(log n) or with small correlation with every parity; XOR-type gadgets give nothing
+against Res(+). Calibration only; parity queries save one level on K4 and K_{2,3} (5 versus 4) at these sizes.

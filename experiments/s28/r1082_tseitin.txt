@@ -1,0 +1,5 @@
+Tseitin triangle: n=3, DT 3, PDT 3 (0.0s)
+Tseitin C4: n=4, DT 3, PDT 3 (0.0s)
+Tseitin K4: n=6, DT 5, PDT 4 (0.6s)
+Tseitin K23: n=6, DT 5, PDT 4 (0.5s)
+XOR-lifted Tseitin triangle: n=6, DT 6, PDT 5 (0.5s)
