@@ -649,3 +649,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R231 <- classical real 2 x 2 x 2 orbit classification (de Silva-Lim), Cayley hyperdeterminant as pencil discriminant; independent of R1-R230.
 - R232 <- witness formulation (R231 proof, part (a)/(c) generalised), Grigoriev-Pasechnik 2005, Basu-Pollack-Roy sign-condition reduction.
 - R233 <- R232, coordinate-projection lemma (any field).
+- R234 <- witness formulation (R233), eps-biased distributions; supersedes R141 and the finite-field part of prop:fixedk; context R210.

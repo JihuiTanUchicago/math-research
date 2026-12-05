@@ -657,3 +657,4 @@ For the R136 tensors of unsatisfiable phi, what is the Nullstellensatz / polynom
 of the system (A x B x C)T_phi = <t>? Test beds: <2,2,2> at q = 3 (Q = 2 < border subrank 3, so every refutation must be
 non-closed), <3,3,3> at q = 7 (R212), the 26-cell conflict gadget at q = 12. proofs/ALGEBRAIC_CERTIFICATES_CLAUDE.md.
 C658 update (round 983, queue item 35): XP over finite fields and R by prop:fixedk; FPT route via Chen-Ye (Q < k => slice rank <= f(k)) plus a kernel for bounded slice rank (proofs/PARAMETERIZED_SUBRANK_CLAUDE.md).
+C658 update (round 985): FPT over every finite field at every fixed order (R234, random completion of affine subspaces, q^{O(d k^d)} poly(n)); open over R, Q and C (R233 gives XP over R).

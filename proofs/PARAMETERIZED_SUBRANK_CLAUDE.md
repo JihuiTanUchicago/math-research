@@ -49,3 +49,29 @@ open stratum (rank W = r maximal among witnesses) would give a randomised FPT al
 bounded below by a function of q and k. To be examined next round.
 General case. With all three s_f > 0 the factor-1 enumeration still applies to the special part U_1 only; the
 non-special coordinates of all three factors interact through the 'cross' slices, so a further reduction is needed.
+
+## Round 985: subrank over F_q is fixed-parameter tractable at every fixed order (R234)
+Theorem (R234). Fix an order d >= 3 and a finite field F_q. Deciding Q(T) >= k for d-tensors over F_q (dense input,
+dimensions n_1, ..., n_d) takes deterministic time q^{O(d k^d)} poly(n); a one-sided randomised algorithm with expected
+q^{(d-1) k^d} trials of polynomial cost is immediate. In particular C658 has a positive answer at every fixed order over
+finite fields (FPT in k and q), in contrast with W[1]-hardness at unbounded order (R210).
+Proof. Let (A_1*, ..., A_d*) be a witness: (A_1* x ... x A_d*)T = <k>. For fixed A_2*, ..., A_d*, the map
+A_1 -> (A_1 x A_2* x ... x A_d*)T is linear, so S_1 = {A_1 : (A_1 x A_2* ... )T = <k>} is an affine subspace of
+F_q^{k x n_1}, nonempty (A_1* in S_1), cut out by k^d affine equations: a uniformly random A_1 lies in S_1 with
+probability q^{-codim S_1} >= q^{-k^d}. Given such A_1, (A_1, A_2*, ..., A_d*) is again a witness, and the same argument
+applies to A_2 with A_1, A_3*, ..., A_d* fixed. Continuing up to A_{d-1}, Pr[(A_1, ..., A_{d-1}, A_d*) is a witness] >=
+q^{-(d-1)k^d}. Finally, given A_1, ..., A_{d-1}, the existence of some A_d is linear algebra: with
+v_{i_1...i_{d-1}} = T(a^1_{i_1}, ..., a^{d-1}_{i_{d-1}}, .), A_d exists iff the k diagonal vectors v_{i...i} are
+independent modulo the span of the off-diagonal ones (the rows of A_d are functionals vanishing on that span and dual to the
+diagonal vectors). Derandomisation: each event "A_j in S_j" is "M x = b" for a consistent system of rank c <= k^d on
+x in F_q^{k n_j}; for an eps-biased distribution on F_q^{k n_j} (support poly(k n_j, 1/eps), e.g. Alon-Goldreich-Hastad-
+Peralta and its F_q versions), |Pr[M x = b] - q^{-c}| <= eps, so eps = q^{-k^d}/2 gives probability >= q^{-k^d}/2;
+enumerate the product of the d - 1 supports.
+Remarks. (1) The argument is specific to finite fields (random points of an affine subspace); over R only XP is known
+(R233). (2) It improves R141 (n^{O(q r^3)}) and Proposition prop:fixedk over F_q ((n_1 n_2 n_3)^{k^2} q^{3k^3}) for order 3
+to q^{O(k^3)} poly(n). (3) It is consistent with NP-hardness questions: the exponent grows with k, and at unbounded order d
+the bound q^{(d-1) k^d} is not FPT (R210). (4) It does not touch (H_F), which concerns growing k.
+Check (experiments/s26/r985_fpt.py, F_2, random 3 x 3 x 3 and 4 x 4 x 4 0/1 tensors): k = 2: 25 decided instances, the
+randomised test agrees with the exact SAT decision on all (24 yes, 1 no; at most 597 trials needed, theory bound
+2^{16}); k = 3: the theory bound 2^{54} exceeds the 3000 trials used, so 17 yes-instances were not found (expected; no
+false positives, which are impossible by construction).
