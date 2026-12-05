@@ -78,3 +78,20 @@ fixing y_e for the w variables of C determines z_e and falsifies one expanded cl
 The triangle data fit exactly: PDT(F o XOR) = 5 = 3 + 2 (w = 2). This is why all Res(+) lifting results use stifling or
 inner-product gadgets of size Omega(log n) or with small correlation with every parity; XOR-type gadgets give nothing
 against Res(+). Calibration only; parity queries save one level on K4 and K_{2,3} (5 versus 4) at these sizes.
+
+## Auditor revision (2026-12-05, run 55): rounds 1080 to 1082
+
+Second AI audit (same model family as the author, not an independent human review). No statement above was changed.
+Details: audits/AUDIT_RES_PARITY_CLAUDE.md.
+
+1. XOR-lift lemma, DAG part: the proof above treats the tree (PDT) part; for the size bound one line is missing.
+   After the substitution x_e -> y_e + z_e each axiom C of F becomes the linear clause
+   L = OR_e (y_e + z_e = b_e), which is not a clause of F o XOR. It is derived from the 2^w expanded clauses in
+   O(2^w) Res(+) steps: the expanded clause for alpha in {0,1}^w, OR_e (y_e != alpha_e or z_e != alpha_e + b_e + 1),
+   weakens (semantic weakening) to OR_e (y_e != alpha_e or y_e + z_e = b_e), and resolving these 2^w clauses on
+   y_1, ..., y_w gives L. Hence size at most s + O(2^w |F|), as stated.
+2. The table of Section 5 (five rows with n <= 6) and PHP(3 -> 2) = (4, 4) of Section 2 were reproduced with an
+   independent solver (audits/scripts/audit_r1080_r1082_pdt.py); the lemma was tested on 60 random unsatisfiable
+   CNFs. The nine random 3-CNFs of round 1080 were not rerun.
+3. Sections 1 and 4 are literature statements; none was checked against a source by the audit (the author marks
+   Section 4 as resting on abstracts and snippets).

@@ -188,3 +188,35 @@ requires (a) the weak spanning condition to be restrictive for near-extremal cod
 to grow linearly (it does not in the data: 3, 6, 8, 13 versus 14 at n = 5, 17 versus 15 at n = 6 is +2). For random-
 like codes a support of size n + Omega(1) contains an information set with high probability, so (a) is doubtful.
 Provisional conclusion: R236-type arguments give additive O(1) gains (small cases), not (3.5276 + eps) n.
+
+## Auditor revision (2026-12-05, run 55): whole file, rounds 1074 to 1079
+
+Second AI audit (same model family as the author, not an independent human review). No statement above was changed.
+Details and commands: audits/AUDIT_TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md.
+
+1. Section 7, "(3 + eps) n follows from Q2'": small gap, repaired. Formula (*) is stated under the proviso that the
+   current tensor is concise in the direction of each substitution, and Q2' as stated does not say that
+   (id (x) beta) T stays concise in direction C. The implication holds without any conciseness assumption:
+   let T = sum_{l <= r} a_l (x) b_l (x) c_l. If dim span{b_l} <= n - t, choose a surjection beta : F^n -> F^t whose
+   kernel contains all b_l; then (id (x) beta (x) gamma) T = 0, against Q2'. So there are n - t independent vectors
+   b_l, l in L_B; let beta have kernel span{b_l : l in L_B}. The surviving terms are indexed by L' (r - (n - t) of them
+   at most). If dim span{c_l : l in L'} <= n - t, a gamma killing them gives residual 0, against Q2'. Otherwise pick
+   n - t independent c_l, l in L_C, a subset of L', and gamma with that kernel. The residual is a sum of at most
+   r - 2(n - t) rank-one terms, so r >= 2n - 2t + (1 + eps) n + 2t = (3 + eps) n.
+2. Section 5: a simpler and stronger form of the same conclusion. For a field K containing F_{2^n} the algebra
+   F_{2^n} (x) K splits as K^n, so the multiplication tensor of F_{2^n} over F_2 has rank exactly n over K. The cited
+   bounds on mu_q(n) apply to K = F_{2^m} with gcd(m, n) = 1 (then F_{2^n} (x) K is the field F_{2^{mn}}). The two
+   citations of this section were not checked by the audit.
+3. Section 6: N_2(6, 6) = 15 is now proved (the table left the dual bound 14 open): exhaustive search finds no
+   [14, 6, >= 6] code (audits/scripts/audit_code_minlen.c, 2.6 million nodes, 3 s). The values N_2(n, n) = 3, 6, 8, 13
+   for n = 2..5, N_2(5, 6) = 14 and N_2(6, 7) = 17 are confirmed by the same program, independent of the integer
+   program (for [16, 6, 7]: parity extension would give [17, 6, 8], whose residual at a word of weight 8 is
+   [9, 5, >= 4], which does not exist; a [17, 6, 7] code is printed by audit_code_climb.py).
+4. Section 6, calibration for Q2: the generic rank formula bounds generic tensors; the maximal rank over C can be
+   larger, so "rank > 3n needs n >= 9" is established only for generic tensors. The conclusion drawn from it (no
+   exact small-case test of Q2) is not affected.
+5. Section 4: the "GV lengths 81, 168, 256" depend on the form of the bound; Varshamov's form gives 78, 165, 253.
+   Both are below 4.4035 k. If D / k is unbounded the entropy form needs a word (k / N may be below the o(1) term);
+   there N_q(k, D) <= (q / (q - 1) + o(1)) D by repeated simplex codes, so the proposition holds.
+6. Sections 2, 4 (table, g_2, g_3; also g_7 = 2.8755), Section 7 (counting) and Section 8 (10752 permutations,
+   8 families, no disjoint pair; information sets = non-planes) were recomputed: all agree.
