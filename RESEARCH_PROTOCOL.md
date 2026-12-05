@@ -263,7 +263,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    witnesses). Impact moderate (new invariant, C584, (C)); probability of a theorem on G1 or G2 moderate. Not a route in
    FAILED_APPROACHES (F116 concerns closed bounds; g is not closed).
 
-27. ACTIVE from round 952 (budget 10 rounds, 952-961): the term-rank inequality for subrank in characteristic 2 (C598
+27. CLOSED round 956 (goal reached: R226 proves C598 in characteristic 2; R224, R225 on the way). Was: ACTIVE from round 952 (budget 10 rounds, 952-961): the term-rank inequality for subrank in characteristic 2 (C598
    over F2): Q_F2(T) <= nu(supp T) for every 3-tensor T over F2, where nu is the largest set of support cells pairwise
    distinct in all coordinates. Topic check (round 952): C598 is false in characteristic != 2 (F045, the group algebra
    F[Z/2]) but no F2 counterexample is known (441 random checks, rounds 598-599); the first case, "intersecting support

@@ -633,3 +633,4 @@ against every R). Details: proofs/SUBRANK_GAIN_CLAUDE.md.
 C598 update (round 952, queue item 27): threshold 2 over F2: every non-slice subset of a maximal intersecting family in
 [m]^3, m <= 4 (45866 supports, r952_c598.py), has Q_F2 <= 1. Conjecture C952: an intersecting support has Q_F2 <= 1.
 C598 update (round 953): C952 proved (R224: intersecting support implies Q_F2 <= 1, via a classification of intersecting families in [m]^3). Next case: nu = 2 implies Q_F2 <= 2.
+C598 update (round 956): PROVED in characteristic 2 (R226: Q <= nu(supp T) over every field of characteristic 2, via a char-2 Cauchy-Binet identity for Cayley's first hyperdeterminant). False otherwise (F045).

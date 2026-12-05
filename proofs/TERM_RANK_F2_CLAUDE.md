@@ -72,3 +72,37 @@ a slice-rank-one tensor, so Q(T) <= Q(T') + 1 by R220 (Q(B + C) <= Q(B) + sr(C))
 Data (r955_crit.py; unions of 2-3 random R224-type families with random thinning, filtered by nu = 2 and vertex-
 criticality, SAT test of Q >= 3 over F2, 20 s limit): m = 4: 4118 vertex-critical nu = 2 supports (7 to 18+ cells), all
 Q <= 2; m = 5: 798, all Q <= 2; no unknowns. (Non-critical: 6479 and 941; these are covered by R225 and R224.)
+
+## Round 956: C598 holds in characteristic 2 (R226)
+
+For a q x q x q tensor S over a field of characteristic 2 put
+  P(S) = sum_{sigma, tau in S_q} prod_{i=1}^q S[i, sigma(i), tau(i)]
+(Cayley's first hyperdeterminant reduced mod 2; signs disappear). P(<q>) = 1 (only sigma = tau = id contributes).
+
+Lemma (char-2 Cauchy-Binet). Let X be an n1 x q x q tensor and A a q x n1 matrix over a field of characteristic 2. Then
+P((A x I x I) X) = sum_{J subset [n1], |J| = q} det(A[:, J]) P(X[J, :, :]); the same holds in the second and third
+factors. Hence for T of format n1 x n2 x n3 and q x n_f matrices A, B, C:
+  P((A x B x C) T) = sum_{J1, J2, J3} det A[:, J1] det B[:, J2] det C[:, J3] P(T[J1, J2, J3]).
+Proof (first factor). Expanding, P((A x I x I)X) = sum over maps phi: [q] -> [n1] of prod_i A[i, phi(i)] N(phi) with
+N(phi) = sum_{sigma, tau} prod_i X[phi(i), sigma(i), tau(i)]. If phi(i) = phi(i') for some i != i', the map
+(sigma, tau) -> (sigma o (i i'), tau o (i i')) is a fixed-point-free involution preserving the product (rows i and i'
+use the same slice phi(i)), so N(phi) = 0 in characteristic 2. For injective phi with image J, N(phi) = P(X[J]) (P is
+invariant under reordering the first index: substitute sigma -> sigma o pi), and summing prod_i A[i, phi(i)] over the
+bijections [q] -> J gives per A[:, J] = det A[:, J]. Second factor: prod_i sum_j B[sigma(i), j] X[i, j, tau(i)]; summing
+over sigma gives per of the q x q matrix with columns B[:, j_i], which is det = 0 in characteristic 2 unless the j_i
+are distinct, and Cauchy-Binet for det gives the claim; the third factor is identical. (Checked on 200 random F2
+instances, r956_cb.py.)
+
+Theorem (R226). Over every field of characteristic 2, Q(T) <= nu(supp T) for every 3-tensor T, where nu is the largest
+number of support cells pairwise distinct in all three coordinates.
+Proof. If <q> = (A x B x C) T, then 1 = P(<q>) = sum det A[:,J1] det B[:,J2] det C[:,J3] P(T[J1, J2, J3]), so some
+P(T[J1, J2, J3]) != 0; hence some sigma, tau make T[j1_i, j2_{sigma(i)}, j3_{tau(i)}] != 0 for all i, and these q
+support cells are pairwise distinct in every coordinate.
+
+Remarks. (1) This settles C598 over F2 (and over every field of characteristic 2), and contains R224 (nu = 1). (2) In
+characteristic != 2 the involution pairs terms of equal sign (sgn(sigma)sgn(tau) is unchanged), so they add instead of
+cancelling, and per != det: this is exactly why F045 (F[Z/2], nu = 1, Q = 2) exists. (3) Full case: T in the
+GL-orbit of <n> has P(T) = det A det B det C != 0 (checked on 1200 random F2 instances, r956_full.py), so its support
+has a full transversal. (4) Related literature: Amanov-Yeliussizov (arXiv:2107.08864) use Cayley's first
+hyperdeterminant to lower-bound slice-type ranks; the characteristic-2 Cauchy-Binet identity and the term-rank bound for
+subrank were not found there in this round's search (to be checked on the full text).
