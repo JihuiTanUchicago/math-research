@@ -19,3 +19,11 @@ If all nonzero generators have rank two, write C,D as decomposable bivectors. Va
 ## Finite check
 
 Run node punctured_cover_matching.js in the two_row experiment folder. For every LB46 pair the script deletes the common coordinate and compares the required A,B matchings in the two residual rows. The output counts that necessary condition, not full SAT calls. The analytic argument excludes all such pairs. Actual output: punctured_cover_results.json. The residual normal form and all higher pure dimensions are open. Unrestricted p7 strength remains 7 or 8.
+
+## Auditor revision (2026-12-05, second AI audit, run 47)
+
+No statement changed. One clarification of the section "Remaining pencil normal form", which starts from
+"C D = 0" without a reason. In the adapted symplectic basis of LB46 the kernel elements k_i have no pure part, so
+the pure part of the product sum, sum_i k_i f_i + e f, equals C D; the target x0 T0 + x1 T1 has no pure part.
+Hence C D = 0 for the two pure components C, D of the final pair, which span the support of the projected lift.
+Details and tests: audits/AUDIT_R034_RANK_TWO_PENCIL_EXCLUSION.md.
