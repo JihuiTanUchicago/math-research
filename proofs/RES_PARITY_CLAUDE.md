@@ -33,3 +33,26 @@ change the picture, and at sizes beyond exhaustive search it gives nothing. Cali
 Locate where the closure / lifting technique of the bounded-depth results stops (depth about N^2 for lifted Tseitin
 and similar formulas) and write it as a ceiling statement; then test one strengthening (amortized closure with a
 different potential, or a different gadget) on the smallest instance where the ceiling bites.
+
+## 4. Round 1081: the depth-N^2 ceiling (from accessible sources only)
+
+Full texts could not be read this round (the PDF fetches of arXiv 2507.23008 and ECCC TR25-039 required an approval
+that was not given); the statements below rest on abstracts and search snippets and are marked accordingly.
+
+Ceiling (cited, not re-proved). Bhattacharya and Chattopadhyay state that their depth bound "achieves the best possible
+lower bound of N^2 on depth of efficient proofs that can be obtained using the random-walk-with-restart framework of
+Alekseev and Itsykson". All nearly-quadratic results known to us use that framework: BC25 (Tseitin on expanders lifted
+with an inner-product gadget of size O(log m), size exp(Omega~(N^eps)) for depth O(N^{2-eps})), Byramji-Impagliazzo
+(constant-size gadget, lifting from (p, q)-DT-hardness), and ECCC TR26-018 / CCC 2026 (resolution width lifts to
+near-quadratic-depth Res(+) size, with the walk defined relative to the refutation graph).
+
+Heuristic reason (our reading, to be checked against the full texts). The walk descends the refutation DAG keeping an
+affine space of codimension at most about N (each step adds at most one linear constraint); it must restart before the
+codimension exhausts the N variables, so a depth-D path needs about D / N restarts; each restart costs a constant or
+1/N-type loss in the probability that the walk avoids small-size traps, and the argument tolerates about N^{1-eps}
+restarts. Hence D up to about N^{2-eps}. A general (unbounded-depth) lower bound needs either restarts that cost
+nothing, or an argument that is not a single random walk.
+
+Consequence for the item. Pushing the depth past N^2 is the live frontier question; the technique-level ceiling is
+stated by the authors themselves, so a ceiling proposition here would be a restatement. The useful next step is a
+concrete alternative to the restarting walk, which requires the full technical sections.
