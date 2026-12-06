@@ -2419,3 +2419,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1097: R243 registered (sign-rank transfer: Clique needs 2^(Omega(N))/poly(NW) gates in LTF o L^TF, also under the regular promise); edge-partitioned IP-to-Clique projection on 6m vertices; plan for C1094 (c).
 - Round 1098: R244 registered (unconditional unbalanced-Andreev-to-Clique projection with T = Theta(N^2); conditional on H_KW, Clique needs N^(5/2)/polylog gates in LTF o LTF); C1098.
 - Round 1099: R245 registered (unconditional: Clique needs Omega(N^(5/2)/log^(9/2) N) gates in LTF o LTF; restriction lemma via Erdos-Littlewood-Offord; R244 (ii) made unconditional); Monte Carlo check experiments/s31/r1099_lo.py.
+- Round 1100: R245 re-derived step by step (no gap found; not an independent check); R246 registered (Clique needs Omega(N^3/log^(9/2) N) wires in LTF o LTF; sW = Omega(N^6/polylog)).

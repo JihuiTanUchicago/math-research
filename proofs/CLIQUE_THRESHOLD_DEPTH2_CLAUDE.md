@@ -210,3 +210,41 @@ much larger class (the abstract notes earlier bounds were sub-quadratic, for a h
 NP-complete Clique, weaker exponent (M^(5/4)), elementary proof.
 Bearing on P vs NP: direct: a super-linear (in input length) gate lower bound for an NP-complete problem against
 depth-two threshold circuits with arbitrary weights.
+
+## 10. Round 1100: re-derivation of R245 and a wire bound (R246)
+
+Re-derivation of R245 (by this session, step by step; not an independent check: no subagent was launched because the
+user has not asked for subagents; the independent check is left to an audit run).
+- Lemma A. Given the live set J, the fixed bits are independent uniform; the non-constancy interval for S depends only
+  on J, theta and the live weights; its length is D = sum_i |v_{j_i}| <= kM. Writing a 0/1 variable as (1 + eps)/2, the
+  heavy weights become >= M/2 and Erdos gives Pr[S in an interval of length < M] <= C(m, floor(m/2)) 2^(-m) <= 1/sqrt(m)
+  (m >= 1); k + 1 pieces of length kM/(k+1) < M cover the interval; lighter fixed variables are conditioned on (shift).
+  The events {block i attains the maximum} depend on J only, so the union bound over i is legitimate; the sorted
+  position p of j_i in block i is uniform on {1..L} and m >= p - 1; E[min(1, (k+1)/sqrt(p-1))] <= (1 + 2(k+1) sqrt L)/L
+  <= 3(k+1)/sqrt L. OK.
+- Lemma B. At most 2^(k^2) threshold functions on k bits; a top gate on S gate outputs and k inputs dichotomises the 2^k
+  image points in at most 2 sum_{i <= S+k} C(2^k - 1, i) <= 2^(k(S+k)+1) ways. OK (the bound used was slightly weaker).
+- Markov/uniformity. {s' <= S} implies f_R in F_S because C|R computes f_R; given the a-part of R, x -> f_R is a
+  bijection onto all functions, so Pr[f_R in F_S] = |F_S| 2^(-T); hence |F_S| >= 2^(T-1). OK. The top gate reading
+  fixed inputs only shifts its threshold. OK.
+- Clique corollary. T = 2^k, k even, L = floor(sqrt(T)/k) >= 1: N = 2 sqrt T + 2kL <= 4 sqrt T, K = 2 + k(L+1);
+  arbitrary N by padding with isolated vertices (constant-0 edges). OK.
+No gap found in this pass.
+
+Lemma A' (gate survival in terms of a-fan-in). With f_{g,i} the number of block-i a-variables with non-zero weight in g,
+  Pr_R[g|R non-constant] <= sum_i 3(k+1) sqrt(f_{g,i}) / L.
+Proof. As in Lemma A, but on the piece where block i attains the maximal live weight, the live variable j_i must lie in
+the support of g in block i (otherwise all live weights vanish and g|R is constant); its position p among the f_{g,i}
+support variables sorted by weight gives m >= p - 1 heavier fixed variables, and
+(1/L) sum_{p <= f} min(1, (k+1)/sqrt(p-1)) <= (1 + 2(k+1) sqrt f)/L <= 3(k+1) sqrt(f)/L. QED.
+
+Theorem (R246). Every LTF o LTF circuit with s bottom gates and W wires computing A_{k1,k2,L} satisfies
+  sqrt(s W) >= L (T - 2(k+1)^2) / (6 k^(3/2) (k+1)^2),  in particular  W >= L (T - 2(k+1)^2) / (6 k^(3/2) (k+1)^2).
+Proof. E[s'] <= (3(k+1)/L) sum_g sum_i sqrt(f_{g,i}) <= (3(k+1) sqrt(k)/L) sum_g sqrt(f_g) <= (3(k+1) sqrt(k)/L) sqrt(s W)
+(Cauchy-Schwarz twice, f_g <= fan-in of g), and 2 E[s'] >= (T - 2(k+1)^2)/(k(k+1)) as in R245. W >= s gives the second form.
+Corollary (Clique). With the parameters of the R245 corollary (T ~ N^2/16, L ~ N/(4k), k ~ 2 log N): every LTF o LTF
+circuit deciding K-Clique on N vertices has Omega(N^3 / log^(9/2) N) wires, i.e. Omega(M^(3/2)/polylog M) in the
+M = C(N,2) inputs; and gates s and wires W satisfy s W = Omega(N^6/polylog N).
+Sanity: for balanced Andreev the same argument gives only n^2/polylog wires, below Kane-Williams' n^(5/2): their wire
+argument is sharper; R246 is a weaker method applied to a better-shaped function.
+Bearing on P vs NP: direct; super-quadratic-in-N, super-linear-in-input wire bound for Clique in LTF o LTF.
