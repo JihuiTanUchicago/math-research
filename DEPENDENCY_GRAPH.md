@@ -714,3 +714,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R296 <- Russo-Margulis, density mixture; C1225 (size n^O(1)) <- R296 with C_n <= Delta n (log n)^(o(1))/k^2.
 - R297 <- R296 (HYB), Russo-Margulis; reduces C1225 for constant-width DNFs to the multiplicity bound M (planted-clique form of the lambda-reduction problem, R288/R293).
 - R298 <- auditor Lemma EW (generalised); C1229 + R295 + hypothesis (S) -> milestone B; R296/R297 not applicable (non-ordered).
+- R299 <- Russo-Margulis (pair-dependent probabilities), R298 (density matching); reduces C1229 to averaged mixed-derivative bounds plus a third-order remainder.

@@ -3553,3 +3553,37 @@ of non-ordered laws (e.g. a coupling Y = X - A + E(K) with A a random set of abo
 pivotal analysis for removals and additions together).
 Bearing: direct: Lemma EW does not exclude planted cliques once the null is density-matched (the ordered form Y >= X was
 the obstruction); milestone B via planted cliques is reopened in the non-ordered form, with C1229 as the target.
+
+## 90. Round 1230 (item 65): a comparison identity for the density-matched pair (Lemma NOC, R299)
+Setting. N = C(n,2) pairs; for fixed p let a = C(k,2), delta' = a(1 - p)/(N - a) (so p' = p - delta' is the matched density of
+Proposition DM); K a uniform k-set. Interpolation: for t in [0, 1] let mu_{K,t} be the product measure with
+q_e(t) = p + t(1 - p) for e in E(K) and q_e(t) = p - t delta' otherwise. Then mu_{K,0} = G(n, p) (the law of X) and
+mu_{K,1} averaged over K is the law of Y. For monotone m put I_e(K, t) = d E m / d q_e (Russo influence under mu_{K,t}) and
+J_{ee'}(K, t) = d^2 E m / d q_e d q_e' (e != e'; m is multilinear so J_{ee} = 0).
+Lemma NOC. (a) (exact identity) E m(Y) - E m(X) = a (1 - p) int_0^1 Gap(t) dt, where
+    Gap(t) = E_K[ avg_{e in E(K)} I_e(K, t) - avg_{e not in E(K)} I_e(K, t) ].
+(b) Gap(0) = 0.
+(c) (second order) With the direction vector c_e = (1 - p) for e in E(K) and c_e = -delta' otherwise (sum_e c_e = 0),
+    E m(Y) - E m(X) = (1/2) E_K[ c^T J(0) c ] + R_3, with R_3 the third-order Taylor remainder along t (sums of third mixed
+    derivatives over triples of pairs weighted by c c c). Averaging E_K[c_e c_e'] by symmetry, with q_j = (k)_j / (n)_j:
+    pairs e, e' sharing a vertex ('cherries'): E[c_e c_e'] = (1 - p)^2 q_3 (1 + O(k^2 / n));
+    disjoint pairs: E[c_e c_e'] = (1 - p)^2 (q_4 - q_2^2)(1 + o(1)) = -(4/k) (1 - p)^2 q_2^2 (1 + O(1/k));
+    hence (1/2) E_K[c^T J c] = (1/2)(1 - p)^2 [ q_3 S_ch - (4 q_2^2 / k) S_dj ] (1 + o(1)), where S_ch and S_dj are the sums of
+    J_{ee'}(0) over ordered cherry pairs and over ordered disjoint pairs under G(n, p).
+Proof. (a) The law of Y given K is the product measure mu_{K,1}; d/dt E_{mu_{K,t}} m = sum_e q_e'(t) I_e = (1 - p) sum_{E(K)} I_e
+- delta' sum_{not E(K)} I_e (Russo for product measures with pair-dependent probabilities), and (1 - p) a = delta'(N - a)
+by the choice of delta', so the derivative is a(1 - p)[avg_{E(K)} I_e - avg_{not E(K)} I_e]; integrate over t and average
+over K. (b) At t = 0 the measure is G(n, p), independent of K, and E(K) is a uniformly random a-subset of the pairs, so
+both averages have mean avg_e I_e. (c) Taylor expansion of t -> E_{mu_{K,t}} m to second order: the first-order term is
+sum_e c_e I_e(0), whose K-average vanishes by (b); the second-order term is (1/2) c^T J(0) c; then average c_e c_e' over K
+using Pr[e in E(K)] = q_2, Pr[e, e' in E(K)] = q_3 (sharing a vertex) or q_4 (disjoint) and delta' = a(1 - p)/(N - a). []
+Checks. For any m depending only on the edge count, J_{ee'} is the same for all e != e', so c^T J c = J ((sum c)^2 - sum c^2)
+= -J sum_e c_e^2, a diagonal correction of order a/N^2 times J: negligible; consistent with exact edge-count matching.
+Reading for milestone B. With tau = (log N)^(o(1)) the target tau / N requires, up to the remainder R_3,
+    q_3 |S_ch| <= tau / N  and  (q_2^2 / k) |S_dj| <= tau / N,
+i.e. with about n^3 cherry pairs and N^2 disjoint pairs: the AVERAGE mixed second derivative over cherry pairs and over
+disjoint pairs must both be at most about tau / (k^3 N). The cherry term is the planted-clique signal: E(K) contains a
+fraction about 1/k of cherries among its pairs of pairs, against about 4/n in a random set of the same size.
+Bearing: direct: C1229 is reduced, at second order, to two averaged mixed-derivative bounds for polynomial-size monotone
+circuits under G(n, p) (no ordering needed); the third-order remainder R_3 (triples of planted pairs, triangles inside K)
+is not controlled here.
