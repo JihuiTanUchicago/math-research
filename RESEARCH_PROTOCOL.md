@@ -569,7 +569,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    homogeneous. Start with depth-2/3 circuits on VTW and with the grouping issue (large-lambda DNFs). Next pequalnp
    recheck in round 1224.
 
-65. ACTIVE from round 1225 (budget 10 rounds, 1225-1234): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+65. CLOSED in round 1234 (budget 10 rounds, 1225-1234; summary: Section 94 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R295-R300, F172, C1225 withdrawn, C1228, C1229, (SPR), audit 76): JOINT with the ChatGPT line (ChatGPT results taken as correct):
    planted-clique witnesses for milestone B. Since a single planted pair cannot carry a K_k in the regime k = Theta(log n)
    (Lemma BT, R294, with auditor Proposition TT), use the Razborov / Rossman distributions X = G(n, p) versus
    Y = G(n, p) + planted K_k and formulate the B-target as a bound on the advantage of every monotone circuit of size
@@ -579,3 +579,13 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    R288 / R293 to the planted-clique measure (orbital structure = symmetric group); (iii) check the known obstructions
    (twins F170 do not exist in G(n, p); elevation F171: the planted clique's vertices have elevated degree, quantify).
    Next pequalnp recheck in round 1234.
+
+66. ACTIVE from round 1235 (budget 10 rounds, 1235-1244): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+   (SPR) in marginal form: for every monotone m of polynomial size and p in the window,
+   Pr[m(G(n, p') + E(K)) = 1] <= Pr[m(G(n, p + delta)) = 1] + tau/N with delta N = (log N)^(O(1)) small enough that
+   delta/Delta <= tau/N fails only by polylog (precise budget to be fixed in round 1235: Lemma RDOM needs delta/Delta <= tau/N,
+   i.e. delta N <= tau Delta, while the degree computation r1234 needs delta N of order k^3 sqrt(log n)/sqrt(n), compatible
+   only asymptotically). First rounds: (i) prove (SPR) for monotone DNFs of constant width via missing-set / peeling
+   arguments (R297 adapted to structured versus random sprinkling); (ii) identify the class of monotone functions for
+   which the planted clique beats random sprinkling at second order (degree-type) and bound it; (iii) relate (SPR) to the
+   ChatGPT round-25 scalar sprinkling approximation lemma (premise). Next pequalnp recheck in round 1244.

@@ -3681,3 +3681,32 @@ properties is used to compare random geometric graphs with Erdos-Renyi graphs (s
 advantage bound delta/Delta for every monotone function.
 Bearing: direct: C1229 reduces to (SPR), a one-density comparison of a planted clique against the same number of random
 pairs, with a defect target tau/N; remark (ii) shows the pair counts must be coupled exactly.
+
+## 94. Round 1234: (SPR) in marginal form; the max-degree defect (computation); closing item 65
+Marginal form of (SPR). Lemma RDOM holds for each m separately with a coupling chosen for that m; for a single monotone
+event the best coupling of the indicators gives defect max(0, Pr[m(Y_p) = 1] - Pr[m(X'_p) = 1]). So (SPR) needs no joint
+coupling: it is the marginal inequality Pr[m(W + E(K)) = 1] <= Pr[m(G(n, p + delta)) = 1] + tau/N, i.e. 'adding a planted
+clique to G(n, p') triggers m at most tau/N more often than G(n, p + delta)', at one density. (The count-coupling remark of
+Section 93 (ii) concerns joint couplings and is superseded by this marginal form.)
+Computation (experiments/s41/r1234_spr_maxdeg.py, r1234_out.txt; max-degree thresholds at one density p = 0.55,
+independence approximation; defect(dN) = max over thresholds of Pr[max deg(W + E(K)) >= th] - Pr[max deg(G(n, p + dN/N)) >= th];
+RDOM total N * (delta/Delta + defect) = dN/Delta + N * defect, Delta = 0.1):
+  N * defect at dN = 0 (no extra pairs): 7841 (n = 200), 36220 (1000), 70010 (5000), 105600 (20000), 179100 (100000): GROWS
+  (one density: no mixture smoothing; the planted second-order degree excess is resolved by the sharp max-degree law);
+  extra random pairs needed to absorb it (grid 0, 1, 3, 10, ..., 30000): defect drops to <= 617 at dN = 300 for n = 200,
+  20000, 100000 and to 12.7 / 0.016 at dN = 1000 for n = 1000 / 5000; best RDOM totals 3593, 10010, 10000, 3617, 3000.
+Reading. At one density the max-degree threshold separates the planted clique from G(n, p) with N * defect growing (about
+k^3 log n), but a density shift of a few hundred extra random pairs (heuristically k^3 sqrt(log n) / (2 sqrt n) pairs, i.e.
+the second-order degree excess converted into edges) absorbs it; the RDOM total is then dominated by dN/Delta, about 3 * 10^3
+at n <= 10^5, and tends to 0 only for n >> (log n)^7. Same conclusion as Section 91: no counterexample, not testable
+numerically; (SPR) must be used with delta of order k^3 sqrt(log n) / (sqrt(n) N), not with delta = 0.
+Closing summary of item 65 (rounds 1225-1234). Results: R295 (Lemma SLC, slice reduction in total-variation form; audit 76:
+no gap), R296 (HYB, identity correct; 'polynomial slack' an artefact of the scale error), R297 (DPC; bearing withdrawn for
+milestone B), R298 (Lemma MM: threshold-sum moment conditions; Proposition DM: density-matched planted clique, sketch),
+R299 (Lemma NOC: exact comparison identity, second-order cherry / disjoint terms), R300 (Lemma RDOM: approximate domination
+along the mixture; reduction of C1229 to (SPR)). Failed: F172 (planted-clique witnesses Y >= X for milestone B; auditor
+Lemma EW; my scale error of Sections 84-85). Conjectures: C1225 withdrawn; C1228 (scale B'); C1229 (density-matched pair,
+milestone B); (SPR) (one-density structured-versus-random sprinkling, marginal form). Computations r1226-r1234: natural and
+local statistics consistent with C1229 asymptotically; degree tails dominate up to n >> (log n)^7; monotonicity is
+essential (non-monotone centred tests distinguish the matched pair). Audit 76 (scale error, EW). Open: (SPR) for any
+nontrivial class; hypothesis (S).
