@@ -793,7 +793,9 @@ of spanning). (b) Given (pi, X, p), e is uniform on O_pi and independent of X an
 O_u). (c) CLIQUE_k(Y) = 1 iff the endpoints of e have a common transversal K_{k-2} in X; the expected number of such
 cliques is ((m/(k-1))^(k-2) (1 + o(1))) p^(C(k,2) - 1), which tends to infinity for k <= (2 - eps) log_{1/p} m / ... in
 particular for k <= (1 - eps) log_{1/p1} m; so f(Y) = 1 with probability 1 - o(1) in that range (first moment; the
-second moment step is standard for transversal cliques and is not written here).
+second moment step is standard for transversal cliques and is not written here). [Auditor, run 68: ERROR in the range: read log_{1/p0}, not log_{1/p1} (the count is smallest at p = p0; for
+[p0, p1] = [0.1, 0.9] the stated range gives Pr[f(Y) = 1] bounded away from 1). The unwritten step is supplied, with
+failure probability m^(-omega(1)), by auditor Lemma EXT in 'Auditor revision (run 68)'.]
 Computation (experiments/s41/r1163_clique_witness.py, output r1163_out.txt): Pr[CLIQUE_k(X + e) = 1] = 200/200
 (m = 60, k = 4, p in [0.5, 0.75]), 200/200 (m = 90, k = 5), 120/120 (m = 120, k = 6, p in [0.6, 0.85]), 80/80 (m = 150,
 k = 7, p in [0.7, 0.9]); CLIQUE_k(X) = 0 by construction.
@@ -808,7 +810,9 @@ Transfer of the ChatGPT theorems (rounds 20-25, taken as true). Their proofs use
 holds (Lemma CW1 (b)); (T2) f(Y) = 1 w.h.p.: holds in the range of Lemma CW1 (c); (T3) p uniform on an interval
 independent of the structure: holds; (T4) t-wise (here t >= rho r) independence of the mask bits on the probe sets, used
 to condition on whole probe masks (round 23 Section 2, round 24 Section 1 assumptions): FAILS for CLIQUE, where
-independence holds only on forests (Lemma FI); probe sets of size beta n contain many triangles. Hence the single-probe
+independence holds only on forests (Lemma FI); probe sets of size beta n contain many triangles. [Auditor, run 68: MINOR: a forest has fewer than
+m = O(sqrt n) pairs, so no forest probe meets |B_j| >= beta n; the 'verbatim transfer to forests' of the next sentence
+is empty for the large-probe theorems and was not checked for the others.] Hence the single-probe
 and sprinkling theorems transfer verbatim to probe families whose pair sets are forests (stars around vertices,
 matchings), and do not transfer to general probes; (T5) the outside set has constant density (|O_u| ~ r/2) versus
 |O_pi| ~ n/(k - 1): wherever their bounds scale with r/|O|, the CLIQUE analogue loses a factor k - 1 = Theta(log m),
@@ -834,7 +838,9 @@ Computation (experiments/s41/r1164_unbalanced.py, output r1164_out.txt; alpha = 
 120/120 (m = 120, k = 6, p in [0.7, 0.9]), 80/80 (m = 160, k = 7, p in [0.75, 0.9]).
 Lemma TR (transitivity). Every maxterm of CLIQUE_k is a complete (k-1)-partite graph, so in every witness whose negatives
 are thinnings of maxterms the outside set O (non-edges of the maxterm) is an equivalence relation's off-diagonal part:
-the mask bits satisfy xi_ab xi_bc <= xi_ac. Hence for any distribution of the partition with
+the mask bits satisfy xi_ab xi_bc <= xi_ac. [Auditor, run 68: ERROR in the first sentence: not every maxterm
+(edge-maximal K_k-free graph) is complete (k-1)-partite: C5 joined with K_{k-3}. Lemma TR holds for complete
+multipartite hosts only; F158 survives in the weaker form of auditor Lemma TR' in 'Auditor revision (run 68)'.] Hence for any distribution of the partition with
 0 < Pr[xi = 1] < 1 the mask bits are never 3-wise independent (on a triangle, Pr[xi_ab = xi_bc = 1, xi_ac = 0] = 0).
 F158. Step T4 of the ChatGPT discrepancy theorems (t-wise independence of the mask on linear-size probes, t >= rho r)
 cannot be transferred to CLIQUE by any choice of maxterm distribution (uniform, unbalanced, pseudorandom colourings):
@@ -858,7 +864,11 @@ normalised form n Delta x (bound of Lemma SP) <= C'(alpha) for all B. With Claim
 discrepancy O(1/n) on CW, with NO loss in k (the k - 2 small parts only increase |B cap H_pi|).
 Partial proof of GR. For an edge uv of B, |B cap H_pi| is at least the number of B-edges from u or v to vertices outside
 S (other than uv); given u, v in S this dominates Bin(d_u + d_v, 1 - alpha) up to the equipartition correction, so the
-contribution of uv is <= alpha^2 / ((1 - alpha)(d_u + d_v + 1)); summing gives GR for every B whose edges satisfy
+contribution of uv is <= alpha^2 / ((1 - alpha)(d_u + d_v + 1)); [Auditor, run 68: false by a constant (common neighbours
+are counted twice; triangle, alpha = 1/2: 1/6 > 1/10); read 2 alpha^2 / ((1 - alpha)(d_u + d_v)). Matchings and
+bounded-degree graphs do NOT satisfy the condition sum 1/(d_u + d_v + 1) = O(1) of the next line (the sum is |B|/3 for
+a matching). Claim GR is proved for all B, in the independent-label model, by auditor Lemma GR-ind in 'Auditor
+revision (run 68)'.] summing gives GR for every B whose edges satisfy
 sum_{uv in B} 1/(d_u + d_v + 1) = O(1) (stars, matchings, bounded-degree-sum graphs), but not for dense B (a clique on u
 vertices gives u/4); for dense B the global cut |B cap H_pi| is concentrated around a constant fraction of |B| and GR
 holds by a second-moment argument that is not written here. Status: GR proved for sparse probes, open in general.
@@ -887,7 +897,10 @@ With Lemma SP, every single-probe test with b >= C m log m has discrepancy <= (a
 except for probes with m <~ b <~ m log m whose edges have small degree sums (e.g. unions of about log m perfect
 matchings); for those an edge-wise bound (condition on the bits of u, v; the cut of the edges disjoint from u, v is
 independent of them) gives GR as soon as that cut is concentrated, which fails only for probes dominated by a few
-high-degree vertices, where the incident bound applies. A complete case analysis is not written.
+high-degree vertices, where the incident bound applies. A complete case analysis is not written. [Auditor, run 68: the
+uncovered range was larger than stated (every probe with b < C m log m and unbounded sum of 1/(d_u + d_v), e.g. any
+matching, any clique on fewer than sqrt(m log m) vertices); it is now closed by auditor Lemma GR-ind (independent
+labels).]
 Computation (experiments/s41/r1166_codegree_tests.py, output r1166_out.txt): giant-part witness with m = 40, k = 6,
 alpha = 1/2, p in [0.6, 0.85] (n = 780), 30000 coupled samples (X, X + e). Statistic C_theta = number of edges with
 codegree >= theta (monotone; designed to see the extra giant-giant edge, whose codegree is about (1-alpha) m p^2,
@@ -935,7 +948,9 @@ Consequences. (a) F158 is circumvented for this theorem: the needed input is con
 vertex labels, not t-wise independence of the mask. (b) T5 is irrelevant here (the law of e does not enter), so the
 balanced CW works as well as the giant-part version for large probes. (c) The error term J exp(-c m) is exp(-Omega(sqrt n))
 for polynomial J: negligible at the B-scale. (d) For C = polylog(n) and w = polyloglog(n) the bound is at the B-scale
-O(polyloglog/n) for the CLIQUE witness, exactly as ChatGPT states for the matroid witness. So route (a) of C1162 now
+O(polyloglog/n) for the CLIQUE witness, exactly as ChatGPT states for the matroid witness. [Auditor, run 68: GAP,
+repaired: this needs Pr[f(X + e) = 0] = O(1/n), while Lemma CW1 (c) claims only o(1) and does not prove it; auditor
+Lemma EXT gives m^(-omega(1)) for k <= (1 - eps) log_{1/p0} m.] So route (a) of C1162 now
 covers the large-probe composition class; small probes are covered by Lemma SP / Claim GR.
 Bearing: direct (transfers the strongest proved ChatGPT composition theorem to CLIQUE; the remaining gap for milestone B
 is the same as on the matroid side: all polynomial-size monotone circuits, not only probe compositions).
@@ -975,3 +990,110 @@ all probes with |B| >= C d_max(B) log n (for spread probes, |B| >= C' sqrt(n) lo
 not written in full.
 Bearing: direct (maps exactly what of the ChatGPT programme transfers to CLIQUE; identifies "re-prove rounds 25-29 with
 the hidden partition revealed" as the remaining step of route (a)).
+## Auditor revision (2026-12-06, second AI audit, run 68)
+
+Scope: Sections 20 to 26 (rounds 1161 to 1167), commit 84637e0 (blob 03dc0ec) of this file, before this revision.
+This revision stands after Section 27 (round 1168, pushed during the run) only because of the merge order; Section 27
+and later sections are NOT audited. No original text was
+deleted; six bracketed annotations were inserted (Sections 22, 22, 23, 24, 25, 26). The ChatGPT round-24 theorem was
+read (its Sections 1, 2) only to check the inspection claim of Section 26; it is not audited here.
+Test: audits/scripts/audit_r1161_r1167_clique_witness.py (modes tr, cw, sp, gr, gr2, ext). Details:
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 68.
+
+1. Lemma BR, R266, Lemma WB, Lemma IMP, Lemma CW1 (a), (b), Lemma FI, Lemma UNB, Lemma SP, Lemma GR-dense, Theorem
+   SPR-CW steps (i) to (iii): second AI audit: no gap found. MINOR: R266 covers band starts w <= t(m - m1, k - 1), not
+   literally "every middle position"; in SPR-CW (ii) the equipartition is handled rigorously by conditioning: exact
+   part sizes have probability >= (m + 1)^(-(k-1)) under independent labels, so the failure bound exp(-c m) becomes
+   (m + 1)^(k-1) exp(-c m) = exp(-Omega(m)) for k = o(m / log m).
+
+2. Lemma CW1 (c): ERROR in the range, corrected. The expected number of extensions increases with p, so the condition
+   must hold at p0: k <= (1 - eps) log_{1/p0} m. With log_{1/p1} it is false: for [p0, p1] = [0.1, 0.9] and
+   k = (1 - eps) log_{1/p1} m the first moment tends to 0 for all p in an interval [p0, p*] of positive length, so
+   Pr[f(Y) = 1] <= 1 - (p* - p0)/(p1 - p0) + o(1) (test: 166/300 at m = 40, k = 5; 130/300 at m = 60, k = 6).
+
+   Auditor Lemma EXT (replaces the unwritten second moment). In construction CW (balanced, or giant part with e inside
+   the giant part), let s be the size of the smallest part not containing e, p >= p0 and k <= (1 - eps) log_{1/p0} m.
+   Then Pr[f(X + e) = 0] <= k^2 exp(-s p0^k / (8 k^2)) <= exp(-m^(eps/2)) for large m.
+   Proof. Fix pi, e = uv and p; let V_1, ..., V_{k-2} be the parts other than the part of e. Expose first the pairs at
+   u and v: C_j^0 = common neighbours of u, v in V_j, |C_j^0| ~ Bin(|V_j|, p^2). For i = 1, ..., k - 2: pick any x_i in
+   C_i^(i-1) (fail if empty) and put C_j^i = C_j^(i-1) cap N(x_i) for j > i. The pairs between x_i and V_j (j > i)
+   have not been exposed before step i (earlier exposures are pairs at u, v, x_1, ..., x_(i-1), and x_i lies in V_i),
+   so |C_j^i| ~ Bin(|C_j^(i-1)|, p) given the past. If no step fails, u, v, x_1, ..., x_(k-2) is a K_k in X + e.
+   By the Chernoff bound P(Bin(N, q) < (1 - 1/k) N q) <= exp(-N q / (2 k^2)), with probability at least
+   1 - k^2 exp(-N_min p / (2 k^2)) every set keeps at least a (1 - 1/k) fraction of its mean at every step, so all
+   sets have size >= s p^2 p^(k-3) (1 - 1/k)^(k-1) >= s p^(k-1) / 4 =: N_min throughout, and
+   N_min p / (2 k^2) >= s p0^k / (8 k^2). Finally p0^k >= m^(-(1-eps)) and s >= c m / k, so s p0^k >= c m^eps / k
+   (in particular N_min >= 1). []
+   Consequently, in the stated range, T2 holds with failure probability m^(-omega(1)), far below 1/n; this is what
+   Consequence (d) of Section 26 needs (item 5 below).
+
+3. Lemma TR: ERROR in the first sentence, F158 restated. Counterexample: C5 is edge-maximal triangle-free and not
+   complete bipartite; C5 joined with K_{k-3} is edge-maximal K_k-free and not complete (k-1)-partite (test mode tr,
+   k = 3, 4, 5); its non-edges are not transitive. So "any choice of maxterm distribution" in F158 is not covered by
+   the transitivity argument. What is true:
+   Auditor Lemma TR'. Let M be a random K_k-free graph on [m] (any law; in particular any law on maxterms) and
+   xi_ab = [ab is not an edge of M], with Pr[xi_ab = 1] < 1 for the pairs inside some k-set K. Then the C(k, 2) mask
+   bits inside K are not independent: Pr[all are 0] = 0 < prod (1 - Pr[xi_ab = 1]). For complete multipartite hosts
+   (the witnesses CW, UNB actually used) the original Lemma TR holds: not even 3-wise independence.
+   So T4 fails for every host law on every probe containing the pairs of a k-set (in particular every probe of density
+   above 1 - 1/(k-1), by Turan); C(k, 2) = polylog(m) is far below t >= rho r. NOT settled: whether some law on
+   non-multipartite maxterms has mask bits independent on a fixed K_k-free probe of linear size (for example a
+   bipartite probe), or 3-wise independent mask bits when k >= 4. The conclusions drawn from F158 for CW and UNB are
+   unaffected.
+
+4. Claim GR (Sections 24, 25): scope of the "Partial proof" corrected, and the claim proved in the independent-label
+   model. (a) The incident bound alpha^2 / ((1 - alpha)(d_u + d_v + 1)) is false by a constant (a common neighbour w
+   of u, v gives two cut edges with ONE label bit; triangle, alpha = 1/2: the contribution is 1/6 > 1/10); the number
+   of distinct other neighbours is N >= (d_u + d_v - 2)/2 and E[1/(1 + Bin(N, 1 - alpha))] <= 1/((N + 1)(1 - alpha))
+   gives 2 alpha^2 / ((1 - alpha)(d_u + d_v)). (b) The condition sum_{uv in B} 1/(d_u + d_v + 1) = O(1) holds for
+   stars but not for matchings or bounded-degree graphs (the sum is of order |B|), so before this revision GR was
+   unproved for every probe with b < C m log m and unbounded sum.
+
+   Auditor Lemma GR-ind. Let B be any graph on [m], let every vertex lie in S independently with probability alpha in
+   (0, 1), e(S) = number of B-edges inside S, cut(S) = number of B-edges with exactly one endpoint in S. Then
+   E[e(S) / (1 + cut(S))] <= C(alpha), a constant depending only on alpha.
+   Proof. Notation: N(v) = B-neighbours of v, d_v = |N(v)|; for a set S' and v not in S', c_v = |N(v) cap S'| and
+   o_v = d_v - c_v; T = cut(S') = sum_{v not in S'} c_v.
+   Step 1 (shift identity). e(S) = (1/2) sum_{v in S} |N(v) cap S|. Writing S = S' + v and using
+   P(S) = (alpha/(1 - alpha)) P(S') and cut(S' + v) = T - c_v + o_v,
+     E[e(S)/(1 + cut(S))] = (alpha / (2 (1 - alpha))) E[W(S')],   W(S') = sum_{v not in S'} c_v / (1 + T - c_v + o_v),
+   with S' again an alpha-random set.
+   Step 2 (pointwise). The v with c_v <= T/2 have denominators >= 1 + T/2 and numerators summing to at most T: they
+   contribute < 2. At most one v has c_v > T/2 (event D_v); its term is at most c_v/(1 + o_v), which is <= K if
+   o_v >= c_v/K and <= d_v otherwise. With K = ceil(2/(1 - alpha)) and E_v = {o_v < d_v/K}:
+     W(S') <= 2 + K + sum_v d_v 1[D_v and E_v].
+   Step 3 (expectation of the last sum). The events D_v are disjoint. Group the vertices by 2^i <= d_v < 2^(i+1),
+   d = 2^i, N_i vertices in the group; the group contributes at most 2 d Pr[some v in the group has D_v and E_v].
+   (i) o_v ~ Bin(d_v, 1 - alpha) and d_v/K <= (1 - alpha) d_v / 2, so Pr[E_v] <= exp(-c d), c = (1 - alpha)/8.
+   (ii) D_v implies T < 2 c_v < 4 d. B has at least N_i non-isolated vertices, hence a star forest F with at least
+   N_i / 2 edges (spanning star forest of the non-isolated part); given the labels of the centres, the leaf edges are
+   cut independently with probability alpha or 1 - alpha >= q = min(alpha, 1 - alpha), so T stochastically dominates
+   Bin(ceil(N_i/2), q), and Pr[T < 4 d] <= exp(-q N_i / 16) as soon as q N_i >= 16 d.
+   Hence the group contributes at most 2 d exp(-c d / 2) if N_i <= exp(c d / 2); at most 2 d exp(-q exp(c d / 2) / 16)
+   if N_i > exp(c d / 2) and q N_i >= 16 d; and at most 2 d otherwise, which happens only when exp(c d / 2) < 16 d / q,
+   i.e. for d <= d0(alpha). The sum over i of these bounds is a constant C1(alpha). So
+   E[e(S)/(1 + cut(S))] <= (alpha / (2 (1 - alpha))) (2 + K + C1(alpha)). []
+   Consequence. For the giant-part witness with INDEPENDENT giant-membership labels (each vertex in S with probability
+   alpha; e uniform among the pairs inside S; the small parts arbitrary given S), |B cap H_pi| >= cut(S), and
+   |G_pi| = C(|S|, 2) >= alpha^2 n / 5 outside the event |S| < alpha m / 2 of probability exp(-Omega(m)) (on that
+   event bound the increment by 1). Lemma SP then gives, for every pair set B and every a,
+     E g(X + e) - E g(X) <= 5 C(alpha) / (alpha^2 Delta n) + exp(-Omega(m)).
+   So single-probe tests have discrepancy O(1/n) for EVERY probe, with no restriction on b: Claim GR is proved in this
+   model. NOT proved: the same statement when |S| is exactly alpha m (the shift of Step 1 changes |S|; conditioning
+   on |S| = alpha m loses a factor sqrt m). Use the independent-label variant of the witness, for which Lemma CW1 (a),
+   (b), Lemma UNB, Lemma EXT (small parts of size >= (1 - alpha) m / (2 (k - 2)) with probability 1 - exp(-Omega(m/k)))
+   and steps (i) to (iii) of Theorem SPR-CW hold unchanged.
+   Tests (mode gr): exact maximum of E[e/(1 + cut)] over ALL graphs on at most 6 vertices at alpha = 1/2: 0.25, 0.5,
+   0.6375, 0.6786, 0.6786 for 2, ..., 6 vertices (K_5 extremal); Step 1 identity exact to 2e-15 and Step 2 inequality
+   without violation on 300 random graphs; (mode gr2) matchings, unions of matchings, small cliques, disjoint K_5,
+   K_{3,150}, disjoint stars at m = 200: all about 0.5.
+
+5. Theorem SPR-CW, Consequence (d): GAP, repaired. The bound contains the additive term Pr[f(X + e) = 0]; the B-scale
+   claim needs it to be O(polyloglog / n), and Section 22 has only "1 - o(1)", unproved (and 195/200 in the
+   computation of Section 23). By Lemma EXT it is m^(-omega(1)) for k <= (1 - eps) log_{1/p0} m. (Alternative:
+   condition BOTH laws on the event f(X + e) = 1, as the ChatGPT note does with its spanning event; the increment of a
+   monotone test is pointwise nonnegative, so this costs only the factor 1/(1 - delta).)
+   The inspection claim "the hyperplane structure enters only in step 2a" was checked against Sections 2a to 2c of the
+   ChatGPT note: correct (2b uses only that Y and X differ in one coordinate, the guards and the certificate; 2c uses
+   only that Z given the host and p is a p'-thinning of the host).
+

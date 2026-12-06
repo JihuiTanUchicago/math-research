@@ -161,3 +161,102 @@ Section 20 (Lemma BR, R266); where OPEN_PROBLEMS (note on C1159), the registry n
 quote Theorem MSC, check that only the chain case or the corrected order is used; R258 (Lemma D0) from scratch;
 a lower bound model for strip simulators with merely monotone slice simulators plus thresholds (Lemma DEG does not
 cover it).
+
+## Audit pass 2026-12-06 (run 68): Sections 20 to 26 (rounds 1161 to 1167)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md lines 709 to 941 of commit 84637e0 (blob 03dc0ec), read completely.
+Also read (not audited): Sections 1, 2 of proofs/MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md, to check the
+inspection claim of Section 26; statement of Theorem SNC (R264, audited in run 67). The ChatGPT premises of Sections
+21 to 26 are taken as given, as the author does. Author scripts: only experiments/s41/r1164_unbalanced.py was re-run
+(output reproduced exactly, 195/200, 200/200, 120/120, 80/80); the others were not re-run.
+
+Findings by statement.
+- Lemma BR (Section 20): OK. A k-clique (k >= 2) in G1 + F with no V1-V2 edge lies in V1 or in V2; F is K_k-free.
+- R266: OK given Cavalar-Kumar-Rossman (quoted, not checked against the paper). MINOR: the theorem covers band starts
+  w <= t(m - m1, k - 1); "every middle position" is slightly more than is proved (bands starting between
+  t(m - m1, k - 1) and t(m, k - 1) are not covered). Consequences (a), (b), (c) rechecked (2^t bands by SNC (a);
+  t <= log2 n - log2 b).
+- Lemma WB (Section 21): OK (rederived: g(Y) = 1 iff |X| >= w - 1, g(X) = 1 iff |X| >= w + b + 1). The constant
+  8 (b + 2) / r is 1/((p1 - p0) |H_u|) times the number of weights.
+- Lemma IMP: OK as a conditional statement (i), (ii), (iii).
+- Lemma CW1 (a), (b): OK. (c): ERROR in the range (p1 instead of p0), and the "1 - o(1)" was not proved. Corrected
+  and proved with failure probability m^(-omega(1)) (auditor Lemma EXT, greedy exposure).
+- Lemma FI: OK for independent labels. MINOR: the "verbatim transfer to forest probes" is empty for large probes
+  (a forest has fewer than m pairs).
+- Lemma UNB: OK ("(b) unchanged" means e uniform on the giant-part pairs).
+- Lemma TR: ERROR in the first sentence (maxterms of CLIQUE_k are not all complete multipartite: C5 join K_{k-3}).
+  F158 restated as auditor Lemma TR' (K_k-freeness forbids independence on the pairs of any k-set, for every host
+  law); what is not settled is stated in the revision.
+- Lemma SP: OK (Beta integral bound, independence of e and X given pi).
+- Claim GR, partial proof: incident bound false by a constant (corrected); the stated coverage "stars, matchings,
+  bounded-degree-sum graphs" is wrong for matchings and bounded-degree graphs; the summary in Section 25 understates
+  the uncovered range. REPAIRED: auditor Lemma GR-ind proves E[e(S)/(1 + cut(S))] <= C(alpha) for every graph in the
+  independent-label model (shift identity, one dominant vertex, star-forest lower tail). Open: exact size |S| = alpha m.
+- Lemma GR-dense: OK (identity, McDiarmid with sum d^2 <= 2 b m, b exp(-c b/m) = o(1) for C alpha^2 (1-alpha)^2 > 2).
+  The identity E[X/(d - X + 1)] is correct but not used in the proof.
+- Section 25 computation and "Interpretation": heuristic, labelled as such; not audited.
+- Theorem SPR-CW (R267): steps (i), (ii), (iii) OK (McDiarmid constant is weaker than necessary, fine); the
+  equipartition is handled by conditioning (probability of exact sizes >= (m + 1)^(-(k-1))). Inspection claim about
+  the ChatGPT proof: confirmed for 2a, 2b, 2c. GAP in Consequence (d): additive term Pr[f(X + e) = 0] must be
+  O(1/n); repaired by Lemma EXT.
+
+Tests: python3 audits/scripts/audit_r1161_r1167_clique_witness.py <mode>, modes tr cw sp gr gr2 ext (about 3 minutes
+in all, mode gr is the slow one). Output:
+```
+== tr
+k=3: C5 join K_0 on 5 vertices: K_k-free=True, edge-maximal=True, complete multipartite=False
+k=4: C5 join K_1 on 6 vertices: K_k-free=True, edge-maximal=True, complete multipartite=False
+k=5: C5 join K_2 on 7 vertices: K_k-free=True, edge-maximal=True, complete multipartite=False
+== cw
+m=40 k=5 p in [0.1,0.9]: log_(1/p1) m = 35.0, log_(1/p0) m = 1.60, first moment at p0 = 1e-06, Pr[f(X+e)=1] = 166/300
+m=60 k=6 p in [0.1,0.9]: log_(1/p1) m = 38.9, log_(1/p0) m = 1.78, first moment at p0 = 2.07e-10, Pr[f(X+e)=1] = 130/300
+m=60 k=6 p in [0.6,0.9]: log_(1/p1) m = 38.9, log_(1/p0) m = 8.02, first moment at p0 = 16.2, Pr[f(X+e)=1] = 295/300
+== sp
+alpha=1/2: triangle edge contribution = 1/6 = 0.1667; claimed bound alpha^2/((1-alpha)(d_u+d_v+1)) = 0.1000; repaired 2 alpha^2/((1-alpha)(d_u+d_v)) = 0.2500
+alpha=1/3: triangle edge contribution = 5/81 = 0.0617; claimed bound alpha^2/((1-alpha)(d_u+d_v+1)) = 0.0333; repaired 2 alpha^2/((1-alpha)(d_u+d_v)) = 0.0833
+== gr
+alpha=0.5 n=2: max E[e(S)/(1+cut(S))] = 0.2500 (alpha/(1-alpha) = 1.000) at |B| = 1
+alpha=0.5 n=3: max E[e(S)/(1+cut(S))] = 0.5000 (alpha/(1-alpha) = 1.000) at |B| = 3
+alpha=0.5 n=4: max E[e(S)/(1+cut(S))] = 0.6375 (alpha/(1-alpha) = 1.000) at |B| = 6
+alpha=0.5 n=5: max E[e(S)/(1+cut(S))] = 0.6786 (alpha/(1-alpha) = 1.000) at |B| = 10
+alpha=0.5 n=6: max E[e(S)/(1+cut(S))] = 0.6786 (alpha/(1-alpha) = 1.000) at |B| = 10
+alpha=0.3 n=2: max E[e(S)/(1+cut(S))] = 0.0900 (alpha/(1-alpha) = 0.429) at |B| = 1
+alpha=0.3 n=3: max E[e(S)/(1+cut(S))] = 0.1440 (alpha/(1-alpha) = 0.429) at |B| = 3
+alpha=0.3 n=4: max E[e(S)/(1+cut(S))] = 0.1582 (alpha/(1-alpha) = 0.429) at |B| = 6
+alpha=0.3 n=5: max E[e(S)/(1+cut(S))] = 0.1726 (alpha/(1-alpha) = 0.429) at |B| = 4
+alpha=0.3 n=6: max E[e(S)/(1+cut(S))] = 0.1882 (alpha/(1-alpha) = 0.429) at |B| = 6
+alpha=0.7 n=2: max E[e(S)/(1+cut(S))] = 0.4900 (alpha/(1-alpha) = 2.333) at |B| = 1
+alpha=0.7 n=3: max E[e(S)/(1+cut(S))] = 1.1760 (alpha/(1-alpha) = 2.333) at |B| = 3
+alpha=0.7 n=4: max E[e(S)/(1+cut(S))] = 1.8022 (alpha/(1-alpha) = 2.333) at |B| = 6
+alpha=0.7 n=5: max E[e(S)/(1+cut(S))] = 2.2641 (alpha/(1-alpha) = 2.333) at |B| = 10
+alpha=0.7 n=6: max E[e(S)/(1+cut(S))] = 2.3170 (alpha/(1-alpha) = 2.333) at |B| = 13
+step 1 identity: max |lhs - rhs| over 300 random graphs = 1.78e-15
+step 2 pointwise bound W <= 2 + K + sum d_v 1[D_v, E'_v]: max violation = 0.000 (must be <= 0)
+== gr2
+m = 200, alpha = 0.5, independent labels, 4000 samples (bound of GR-dense: alpha/(1-alpha) = 1)
+  matching of 5                          |B| =     5  E[e/(1+cut)] ~ 0.482
+  perfect matching                       |B| =   100  E[e/(1+cut)] ~ 0.498
+  union of 8 perfect matchings (circulant) |B| =   800  E[e/(1+cut)] ~ 0.499
+  clique on 12                           |B| =    66  E[e/(1+cut)] ~ 0.500
+  clique on 30                           |B| =   435  E[e/(1+cut)] ~ 0.502
+  20 disjoint K_5                        |B| =   200  E[e/(1+cut)] ~ 0.499
+  K_{3,150}                              |B| =   450  E[e/(1+cut)] ~ 0.493
+  5 disjoint stars K_{1,30}              |B| =   150  E[e/(1+cut)] ~ 0.498
+  K_6 plus perfect matching on the rest  |B| =   112  E[e/(1+cut)] ~ 0.496
+== ext
+giant part alpha=1/2, m=60 k=4 p in [0.5,0.75]: s p0^(k-1) = 1.9; Pr[f(X+e)=1] = 299/300; greedy succeeds 288/300
+giant part alpha=1/2, m=120 k=4 p in [0.5,0.75]: s p0^(k-1) = 3.8; Pr[f(X+e)=1] = 300/300; greedy succeeds 300/300
+giant part alpha=1/2, m=240 k=4 p in [0.5,0.75]: s p0^(k-1) = 7.5; Pr[f(X+e)=1] = 120/120; greedy succeeds 120/120
+giant part alpha=1/2, m=90 k=5 p in [0.6,0.85]: s p0^(k-1) = 1.9; Pr[f(X+e)=1] = 299/300; greedy succeeds 293/300
+giant part alpha=1/2, m=180 k=5 p in [0.6,0.85]: s p0^(k-1) = 3.9; Pr[f(X+e)=1] = 120/120; greedy succeeds 120/120
+```
+Note: mode ext gives 299/300 at (m, k) = (60, 4) where the author's run gives 195/200; pooled 6/500, compatible with
+a failure probability near 1 percent at that size (both parts must contain a common neighbour).
+
+Verdict. Sections 20, 21: second AI audit: no gap found. Section 22 (Lemma CW1 (c)): ERROR corrected, gap repaired.
+Section 23 (Lemma TR, F158): ERROR, statement restricted and replaced by Lemma TR'. Sections 24, 25 (Claim GR):
+second AI audit: gap repaired in the independent-label model; exact-size model OPEN. Section 26 (R267): second AI
+audit: gap repaired (Lemma EXT). Everything rests on the unaudited ChatGPT round-24 theorem.
+What a later pass should look at: (1) Lemma GR-ind is new auditor mathematics and has had no second reading: redo
+Step 3 (the dyadic sum and the star-forest domination) from scratch; (2) the ChatGPT round-24 note itself (row
+26c-34); (3) Cavalar-Kumar-Rossman range k <= m1^(1/3 - o(1)) against the paper.
