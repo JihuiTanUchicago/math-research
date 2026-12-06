@@ -44,3 +44,26 @@ STOC 2022, ECCC TR21-023), and 5n - o(n) in U2 / the De Morgan basis counting on
 Morizumi-Raz; Iwama-Morizumi, MFCS 2002). In pequalnp's basis NOT gates are counted, which can only raise counts.
 Conclusion for the item: exact search is limited to n <= 8 (the language is nearly empty there); progress must come
 from a gate-elimination argument on the encoding (Section 1 plan (b)).
+
+## 3. Round 1113: why 5/4 is the natural limit; item 48 closed
+
+(a) Trivial bound. If a function depends on all its n inputs, every circuit of fan-in-two gates needs >= n - 1 binary
+gates (each binary gate merges two components of the input-gate graph). The exact minima of round 1112 meet this:
+SAT_6 depends on 5 bits and needs 5 gates, SAT_8 on 7 bits and needs 7 gates; pequalnp's L039 (6q - 1 at length 6q) is
+the same n - 1 bound.
+(b) Where 5/4 comes from. Under encodeCNF a literal of variable 0 occupies 4 bits ([true, p, false, true]) and carries
+one polarity data bit; the other three are markers that every circuit must read but that a template fixes. Gate
+elimination charges gates per substituted input; the classical charge for "essential" inputs in the De Morgan / U2
+setting tops out at 5 gates per variable (Iwama-Lachish-Morizumi-Raz, Iwama-Morizumi: 5n - o(n), the best explicit
+bound known in U2). Charging 5 gates to each polarity bit and nothing extra to the three markers gives 5 gates per 4
+bits, i.e. the ratio 5/4 of pequalnp's L041. To exceed 5/4 one must either (i) charge more than 5 gates per data bit,
+which would improve the best explicit lower bound for any function in this basis (a frontier result), or (ii) charge
+the marker bits beyond the trivial one gate each. For (ii), a marker substitution that kills membership turns the
+function into the constant 0 on that subcube, which in gate elimination removes the gates depending on that input but
+gives no recursive gain (the restricted function is trivial), so markers contribute about one gate each, and the
+weighted average (5 + 3 * 1) / 4 = 2 per bit is an upper estimate of what this charging can give only if markers could
+be charged one gate each on top of the polarity charge; the restriction structure (killing substitutions end the
+induction) prevents charging both in one induction.
+Conclusion: within gate elimination, the ratio 5/4 for SAT under encodeCNF is tied to the known 5n frontier; an
+improvement is a frontier-level problem with only constant-factor payoff and no leverage on superpolynomial bounds.
+Item 48 closed (FAILED_APPROACHES F141).

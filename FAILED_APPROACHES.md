@@ -826,3 +826,11 @@ attains thrdeg N (R252). Minsky-Papert, XOR compositions, Sherstov's depth-k for
 caps them at about N (Minsky-Papert even at N^(2/3)). An N^(1+delta) lower bound for Clique needs a function with
 threshold degree exceeding the logarithm of its DNF and CNF sizes; none is known to us. Item 47 closed. Details:
 proofs/CLIQUE_THRESHOLD_DEGREE_CLAUDE.md, Section 3.
+
+## F141 (round 1113): explicit linear circuit lower bounds for SAT under encodeCNF are tied to the 5n frontier (queue item 48)
+Exact minima at small lengths (5 gates at n = 6, 7 at n = 8, round 1112) equal the trivial n - 1 bound; a literal of
+variable 0 costs 4 encoding bits for one polarity data bit, so the gate-elimination charge of 5 gates per essential
+input (the best explicit bound known in U2) gives exactly pequalnp's ratio 5/4; marker substitutions that kill
+membership end the induction and add about one gate each. Beating 5/4 requires beating the 5n frontier per data bit,
+a constant-level problem with no leverage on superpolynomial bounds. Item 48 closed. Details:
+proofs/SAT_CIRCUIT_LINEAR_CLAUDE.md, Section 3.

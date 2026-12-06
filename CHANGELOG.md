@@ -2437,3 +2437,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1110: F140 (known high-threshold-degree families project into Clique only up to ~N); queue item 47 closed (R252, LP data).
 - Round 1111: pequalnp recheck (277e19e: SAT circuit fronts L039-L041 under encodeCNF); queue item 48 opened (explicit circuit lower bounds for SAT at length n); data-density lemma for template lower bounds (proofs/SAT_CIRCUIT_LINEAR_CLAUDE.md Section 1).
 - Round 1112: exact SAT_n data under encodeCNF (empty for n <= 4; |SAT_6| = |SAT_8| = 2, |SAT_10| = 8) and minimum circuit sizes 5 (n = 6), 7 (n = 8) over {AND2, OR2, NOT}; n = 10 open after 500 s; best known explicit linear lower bounds checked (experiments/s32).
+- Round 1113: F141 (SAT circuit lower bounds under encodeCNF: ratio 5/4 tied to the 5n gate-elimination frontier); queue item 48 closed.
