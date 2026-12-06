@@ -1,0 +1,4 @@
+k=1 L=1: vertices=5, K=3, inputs checked=8, mismatches=0
+k=1 L=2: vertices=7, K=4, inputs checked=16, mismatches=0
+k=2 L=1: vertices=10, K=5, inputs checked=64, mismatches=0
+k=2 L=2: vertices=14, K=7, inputs checked=256, mismatches=0

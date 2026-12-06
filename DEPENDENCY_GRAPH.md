@@ -656,3 +656,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R238 <- R237, C991 2x2x2 criterion (R231 review P1), compression spaces of rank-<= 1 matrices (classical).
 - R239 <- restriction criterion (x_i y_j with functionals, elementary), Lagrange interpolation (classical), norm-form lemma of round 1089 for the product-algebra examples; independent of R1-R238.
 - R240 <- R239 (i) (field case of the upper bound), restriction criterion of Section 5 (elementary); lower bound by direct sum and R239 (ii).
+- R241 <- Kane-Williams (STOC 2016, external, statement from abstract), closure of LTF o LTF under projections (elementary), Lemma 1 gadget (proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md); independent of R1-R240.

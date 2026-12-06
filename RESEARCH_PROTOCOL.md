@@ -396,3 +396,11 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    P vs NP relevance is low and stated openly; item 41 resumes first if full texts become readable.
    Round 1090: the bounded-list question is answered negatively by R239 (field multiplication of degree n: Q_Q = ceil(n/2),
    Q_C = n, gap unbounded); remaining budget goes to C1090 (etale additivity) and a decision procedure at threshold 3.
+
+45. ACTIVE from round 1094 (budget 10 rounds, 1094-1103): Clique against depth-two threshold circuits (LTF o LTF, MAJ o LTF,
+   LTF o MAJ) by projections and beyond; reference: pequalnp CircuitLowerBounds fronts (L297-L299). Topic check: depth-two
+   threshold circuits are the frontier model for explicit lower bounds; round 1094 transfers Kane-Williams to Clique
+   (R241) and shows projections saturate at N^(3/2) gates; remaining targets: (a) the same bounds under the regular-graph
+   promise used by pequalnp (regularise the gadget), (b) Forster sign-rank transfer (LTF o MAJ size 2^(Omega(N)) for
+   Clique via IP with an edge partition), (c) a non-projection argument (random restriction of Clique, Kane-Williams style)
+   aiming beyond N^(3/2) gates. Direct relevance to the P vs NP circuit route; item 41 resumes first if fetches are approved.
