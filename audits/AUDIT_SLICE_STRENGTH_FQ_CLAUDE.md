@@ -58,3 +58,58 @@ Lines 1 to 80 (Lemma, R092, R093 with round 524): second AI audit: no gap found;
 proof file as "Auditor revision" (at the end of the file). Nothing appended to the shared files.
 Next slice: from line 141 (round 532 onward). A later pass should look at: Lemmas 9 and 10 of arXiv:2607.02241 in the
 original. (The registry rows R092, R093 were compared with the file: same ranges of (k, d), same statements.)
+
+## Pass 1, slice 2: 2026-12-06 (run 58), lines 141 to 232 (rounds 532 to 540; R094)
+
+Audited version: blob 51a4c6dc99 (last commit touching the file: e021f76; the only change since slice 1 is the auditor
+revision at the end). Lines 141 to 232 read completely. Registry row R094 compared with the file: same statement.
+
+### Findings
+
+- Rounds 532, 533 (lines 145 to 165): data and failed attempts, "nothing proved"; the two formal remarks of round
+  533 (multidegree parts; rank(T_x) <= 3r because each derivative of a product of three linear forms lies in the
+  span of the three pairwise products) are correct. SAT data not re-run.
+- Round 535: the structured instance is (sum_a x_a z_{n-1-a})(sum_b y_b w_{n-1-b}), partition rank 1; its support
+  is an antichain with slice cover n (n^2 cells, n per slice). OK; n = 2 confirmed.
+- Round 536 item 1: support {(a,b,2-a,2-b): a != b}: antichain, rectangle-free for the three splits, slice cover 3,
+  13|24 flattening J + I of F_2-rank 2: all confirmed by the script; so prk <= 2 < 3. OK. Items 2 to 4: data, not
+  re-run.
+- Round 537 item 2: upper bound and partial lower bound: OK (superseded by round 538).
+- Round 538, Theorem R094 (prk(C_k(T3)) = sr(T3), every field). Upper bound: C_k is linear in T3 and the lift of
+  each slice term is one partition term ({x} | rest, {y} | rest, {z, w^1..w^k} | {x,y}): OK. Lower bound, checked
+  step by step: (a) K = common kernel of the t bad linear forms, dim m >= n - t; an information set I exists and
+  v in K with v = 1 on I exists (the projection K -> F^I is bijective): OK over every field including F_2.
+  (b) Contraction of w^k with v: bad terms vanish; a good term keeps both blocks non-empty (the block of w^k has
+  size >= 2), so it stays a partition term of the remaining 2 + k groups or becomes 0; for k = 1 every bipartition
+  of {x,y,z} is a slice: OK. (c) The contraction of C_k(T3) is C_{k-1}(T3 diag_z(v)): OK. (d) Rescaling z on
+  S = supp(v) and killing the other z-coordinates is a linear map on one factor, so prk(C_{k-1}(T3|_S)) <= r - t:
+  OK. (e) The n - |S| <= n - m <= t missing layers cost one term each: OK. (f) Induction on k with the SAME T3 and
+  base prk = sr for 3-tensors: OK. No gap found.
+  Corollary: the map T3 -> C_{d-3}(T3) has size a b n^(d-2), polynomial for fixed d; NP membership over finite
+  fields for fixed d: OK. The field-independence of the slice-rank hardness of Blaeser et al. (round 539) is quoted,
+  NOT checked by the auditor.
+- Round 539 self-audit items (i) to (iv): agree with (b) to (e) above.
+- Round 540 item 1: the (1,1,1,1)-component of G H with deg G = e is the sum over alpha in {0,1}^4, |alpha| = e, of
+  G^alpha H^(1-alpha): 4, 6, 4 terms for e = 1, 2, 3, each a partition term (alpha and its complement non-zero):
+  sr(T) = prk(C_1(T)) <= 6 str(F_T), and <= 3 str for cubics: OK. Items 2, 3: an obstacle and data (C540 is a
+  conjecture). Item 4: immediate from R094.
+
+### Tests
+
+    python3 -u audits/scripts/audit_r532_r540_copy.py        (0.7 s)
+      partition-rank-1 terms: 2x2x2: 81   2x2x2x2: 2601
+      slice rank, all 2x2x2 tensors over F_2: 1 / 81 / 174 tensors of rank 0 / 1 / 2
+      partition rank, all 2x2x2x2 tensors: 1 / 2601 / 62934 of rank 0 / 1 / 2
+      R094, k = 1, all 256 tensors T3 of format 2x2x2: (sr, prk(C_1)) = (0,0) x 1, (1,1) x 81, (2,2) x 174, mismatches 0
+      round 535 instance n = 2: prk = 1
+      round 536 item 1: antichain True, rectangle-free [True, True, True], slice cover 3, flattening ranks [6, 2, 6]
+  Scope of the test: exhaustive but small (ranks <= 2). Larger formats (sr = 3 needs 3x3x3, i.e. 81 cells for
+  C_1) were not computed by the auditor; the author's SAT runs (d = 4, 5) were not re-run. The verdict rests on the
+  hand check of the proof.
+
+### Verdict
+
+Lines 141 to 232: R094 and its Corollary: second AI audit: no gap found (Corollary conditional on the quoted
+field-independence of Blaeser et al.). Nothing appended to the proof file or to the shared files.
+Next slice: from line 233 (round 541, R095 onward). A later pass should look at: Blaeser et al. Theorem 1.4 / 5.1 in
+the original; papers/partition_rank_hardness.tex against round 538 (row 26c-5).
