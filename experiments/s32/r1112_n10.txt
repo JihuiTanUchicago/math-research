@@ -1,0 +1,1 @@
+n=10: |SAT_10| = 8; circuit existence at size 9 not decided within ~500 s

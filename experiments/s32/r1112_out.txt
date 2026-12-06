@@ -1,0 +1,4 @@
+n=2: |SAT_n| = 0 of 4, depends on 0 bits, constant
+n=4: |SAT_n| = 0 of 16, depends on 0 bits, constant
+n=6: |SAT_n| = 2 of 64, depends on 5 bits, minimum circuit size = 5 (0.1s), ratio = 0.8333333333333334
+n=8: |SAT_n| = 2 of 256, depends on 7 bits, minimum circuit size = 7 (2.7s), ratio = 0.875

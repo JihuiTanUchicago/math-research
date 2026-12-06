@@ -29,3 +29,18 @@ Plan for the item: (a) compute exact minimum circuit sizes of SAT at small lengt
 basis with NOT counted, to see the true ratio for small n; (b) a gate-elimination argument that charges the marker bits
 of a satisfiable skeleton (each marker substitution kills membership) together with polarity bits.
 Bearing on P vs NP: direct (explicit lower bounds for SAT), constants only.
+
+## 2. Round 1112: exact data for small n; literature check
+
+Exact computation (experiments/s32/r1112_satmin.py, r1112_out.txt, r1112_n10.txt): decoding all strings of length n by
+encodeCNF and deciding satisfiability: SAT_n is empty for n = 2, 4 (the shortest formula with a literal needs 6 bits; the
+empty clause alone, 2 bits, is unsatisfiable); |SAT_6| = 2 (depends on 5 bits), |SAT_8| = 2 (depends on 7 bits),
+|SAT_10| = 8. Exact minimum circuit sizes over {AND2, OR2, NOT} with NOT counted (CNF encoding of circuit existence,
+CaDiCaL via pysat): n = 6: 5 gates; n = 8: 7 gates (ratio 0.83, 0.88). For n = 10 the size-9 instance did not finish in
+about 500 s. At these lengths the language is tiny (a few strings), so small-n data says little about the asymptotic
+ratio; pequalnp's L039 (6q - 1 at length 6q, q >= 2) is consistent with n = 6 (5 = 6 - 1).
+Literature (web search): the best explicit lower bounds remain linear: 3.1n - o(n) in B2 for affine dispersers (Li-Yang,
+STOC 2022, ECCC TR21-023), and 5n - o(n) in U2 / the De Morgan basis counting only AND, OR gates (Iwama-Lachish-
+Morizumi-Raz; Iwama-Morizumi, MFCS 2002). In pequalnp's basis NOT gates are counted, which can only raise counts.
+Conclusion for the item: exact search is limited to n <= 8 (the language is nearly empty there); progress must come
+from a gate-elimination argument on the encoding (Section 1 plan (b)).
