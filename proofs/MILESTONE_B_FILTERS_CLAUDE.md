@@ -3123,3 +3123,39 @@ larger by 1/(1 - p) <= 1/(1 - p1).
    alone gives C lambda / (Delta n_H) per DNF, which is useful only for lambda = O(1), so the count-threshold step for
    thresholds above 1 rests entirely on that transfer. Read CT63 as conditional on it as a third hypothesis until it
    is written out.
+
+## 80. Round 1221: spread grouping by collapsing saturated cores (Lemma SPG, R293); why the group dependency of R292 is too coarse (F169)
+Problem with R292 used directly. Riordan-Warnke counts g ~ h whenever the groups share a pair. A sunflower group covers all
+pairs of all its petals, so the dependency graph of groups is dense and Delta_grp >= (density) Lambda^2 up to correlation
+corrections; then (a) of R292 gives nothing (F169). The repair: apply Janson at the TERM level to a modified DNF in which
+saturated cores are replaced by their principal events.
+Setting. Fixed (L, p); X a product measure on pairs (probability p1 A[label, label]). D = OR_t [T_t subset of X] monotone
+DNF with S terms of width <= w (edges per term), delta = Pr[D = 0] > 0. For U a nonempty edge set and a family F of edge
+sets put mu_U(F) = sum_{T in F, T contains U} Pr[T - U subset of X] (link mass of U).
+Collapsing procedure. Put C = 4 log(4 w S / delta) and theta_s = (2^w C)^(w - s + 1) for s = w, w-1, ..., 1. For
+s = w down to 1: for every U with |U| = s and mu_U(F) >= theta_s, replace all terms containing U by the single term U
+(the group g_U = terms containing U, original terms below it, with E_g contained in [U subset of X]). The final family F_f
+is a DNF D_f >= D (pointwise), and the groups g (one per final term) partition the original terms; D = OR_g E_g.
+Lemma SPG. (a) After the procedure every nonempty U has mu_U(F_f) < theta_1 = (2^(w+2) log(4 w S / delta))^w.
+(b) Pr[D_f = 0] >= Pr[D = 0] - delta / 4.
+(c) Lambda = sum_g Pr[E_g] <= lambda(D_f) <= 2 (log(1/delta) + 1)(1 + 2^w theta_1).
+Hence, with R288: disc <= C_max (2 (ell + 1)(1 + 2^w theta_1)) / (Delta n_H), C_max the largest orbital creation
+constant of the final (nested) groups. For constant width w, S = poly(n) and delta >= 1/n: Lambda = O(ell (log n)^w).
+Proof. (a) When level s is processed every U with |U| = s and mu_U >= theta_s is collapsed, after which mu_U = 1 < theta_s
+(the only term containing U is U itself; later collapses at smaller levels only remove terms); theta_s is decreasing in s,
+so mu_U < theta_{|U|} <= theta_1 at the end. (b) D_f = 1 and D = 0 forces, for some collapsed U, [U subset of X] and no
+term of the link of U present. At the moment U is collapsed, its link family F_U' = {T - U} has, for nonempty W in a link
+set, link mass mu_{U union W} < theta_{s+1} (larger cores already processed), so Janson's Delta for F_U' is at most
+mu_U 2^w theta_{s+1}, and Pr[no link set | U] <= exp(-mu_U^2 / (2 (mu_U + mu_U 2^w theta_{s+1}))) <= exp(-theta_s / (2^(w+2) theta_{s+1}))
+= exp(-C/4) = delta/(4 w S) (the link events are principal up-sets on pairs outside U, independent of [U subset of X]).
+Summing over at most S collapsed cores per level and w levels gives at most delta/4. (c) Term-level Janson for D_f:
+Delta_f <= sum_t Pr[T_t] sum_{nonempty W subset of T_t} mu_W(F_f) <= lambda_f 2^w theta_1; Pr[D_f = 0] >= 3 delta/4 by (b)
+and Pr[D_f = 0] <= exp(-lambda_f^2 / (2 (lambda_f + Delta_f))), so lambda_f <= 2 log(4/(3 delta)) (1 + 2^w theta_1);
+Lambda <= lambda_f since E_g is contained in the principal event of its final term. []
+Bearing: direct but lossy. The DNF case of (H2) on VTW is reduced to: (i) orbital constants of the final nested groups
+(collapsed cores; SFV' of the auditor for one level), and (ii) a (log n)^w loss in Lambda against the B-target
+polyloglog / n. For constant clique size k (w <= C(k,2)) this is a polylog n loss, too large for log2 n - o(log log n)
+NOT gates unless the loss can be reduced; the source is the geometric threshold ladder theta_s / theta_{s+1} = 2^w C, needed
+because a link is only certified saturated through Janson with the next-level link masses.
+Relation to the literature: the procedure is the 'core collapsing' of sunflower / spread arguments (Erdos-Rado; ALWZ; Rao;
+Frankston-Kahn-Narayanan-Park); the new point is only its use with Janson to bound the group mass by log(1/Pr[D = 0]).
