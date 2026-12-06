@@ -1,0 +1,1 @@
+n=8, 200 random monotone F with random two-sided sandwich D_v; bands [w,t] for all 0<=w<t<=7 built by downward extension: checked 5400, failures 0

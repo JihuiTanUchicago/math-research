@@ -677,3 +677,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R259 <- Lemma D0 depth/formula form (proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 9), Raz-Wigderson monotone depth of perfect matching (classical).
 - R260 <- R259 (Lemma D0 depth/formula form), Goos-Pitassi monotone depth bound, Pitassi-Robere monotone formula bound, CCC 2025 monotone formula bound for a P function (all external), counting (classical).
 - R261 <- Karp's SAT-to-CLIQUE reduction (classical), Turan's theorem (classical), Lemma CS (proofs/SLICE_FUNCTIONS_CLAUDE.md Section 3), Lemma LW1 (Section 5, for the monotone remark).
+- R262 <- Lemma SAND and Theorem BAND (proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 11, 12), Berkowitz pseudo-complements (classical), Lemma ASM with Fischer's inverter (Fischer 1975, Beals-Nishino-Tanaka; external), Kardes Thm 5.2 (external, constant-width case).

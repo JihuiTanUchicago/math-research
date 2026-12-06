@@ -336,3 +336,48 @@ Bearing: direct (identifies the band-hardness threshold b* as the quantity miles
 excluded by BB2). Literature: Lemma SAND and ASM are implicit in Berkowitz and Fischer (slice argument, inverter);
 BB2 and the corollary as stated were not found in this round's search (slice functions, negation-limited, Fischer,
 Beals-Nishino-Tanaka, Jukna); novelty uncertain, likely folklore for (a).
+
+## 12. Round 1153: strip simulation by downward extension (Theorem BAND) and the size-deficit barrier
+Restricted gluing (computation experiments/s41/r1153_restricted_glue.py, outputs r1153_out.txt, r1153_out2.txt). With
+the criterion "a monotone phi of generators g agrees with F on a set iff no pair u, v with F(u) = 1, F(v) = 0,
+g(u) <= g(v)", random two-sided sandwich functions (n = 7, w = 3, 200 trials): generators {D_w, D_{w+1}, thresholds}
+glue in 116/200 trials (two-sided slack; 115/200 with one-sided slack), but adding the restricted copies
+D_v(x|_{i <- 0}), D_v(x|_{i <- 1}) glues in 200/200 (also with two-variable restrictions). The obstruction of Lemma BB2
+is an artefact of forbidding restrictions; the separating generator is D_{w+1}(x|_{j <- 1}) with j in v \ u. This leads
+to an explicit small construction.
+Theorem BAND. Let f be monotone with a general circuit of size s0 (negations at the inputs). For every band [w, t] of
+consecutive slices there is a monotone circuit G_{[w,t]} of size (n + 1)^(t - w) (2 s0 + O(n^2 log n)) agreeing with f
+on all slices w, ..., t. Consequently f has circuits with ceil(log2(n/b + 1)) NOT gates and size n^(O(b)) s0 for
+every b (Lemma ASM).
+Construction (downward extension). G_{[t,t]} = D_t; for w < t:
+  G_{[w,t]} = (Th_{w+1} AND G_{[w+1,t]}) OR (D_w AND Th_{n-w}(G_{[w+1,t]}(x|_{1 <- 1}), ..., G_{[w+1,t]}(x|_{n <- 1}))).
+Proof. Monotone: restrictions to constant 1 and thresholds of monotone functions are monotone. Slices w+1..t: Th_{w+1} = 1
+and G_{[w+1,t]} = f there, so G >= f; if f(v) = 0 with |v| = w + c (1 <= c <= t - w), then for the w + c indices
+j in v, v|_{j <- 1} = v and G_{[w+1,t]}(v) = 0, so at most n - w - c < n - w of the arguments of the threshold are 1 and
+the second term is 0: G = f. Slice w: Th_{w+1} = 0 and D_w = f; if f(u) = 1, then for the n - w indices j not in u,
+u + e_j lies on slice w + 1 where G_{[w+1,t]} = f(u + e_j) = 1 (monotonicity of f), so the threshold is 1 and G = 1;
+if f(u) = 0 then D_w(u) = 0. Size: each step uses n restricted copies of the previous circuit, one D_w and one
+threshold. []
+Computation (experiments/s41/r1153_band_construction.py, output r1153_out3.txt): n = 8, 200 random monotone f with
+random two-sided sandwich functions D_v for all v, every band [w, t] (0 <= w < t <= 7) built by downward extension:
+5400 bands checked, 0 failures (agreement on the band and monotonicity).
+Corollary (size-deficit barrier). Let f = CLIQUE or HALF-CLIQUE and suppose a lower bound L(n) holds for circuits with
+log2 n - g(n) NOT gates. If f has general circuits of size s0 = poly(n), Theorem BAND with b = 2^(g - O(1)) gives
+circuits with that many NOT gates and size n^(O(2^g)) poly(n). Hence any proof of L(n) > n^(C 2^(g(n))) (C large)
+proves NP not in P/poly. In particular: (a) g = O(1) (log2 n - O(1) NOT gates) can only give polynomial bounds unless
+NP not in P/poly (this case is Kardes's Thm 5.2: monotone functions in P/poly have polynomial circuits with
+ceil(log n) - c NOT gates); (b) a lower bound 2^((log n)^(1 + delta)) needs deficit g >= delta log2 log2 n - O(1); (c) at
+milestone-B deficits g = o(log log n) the provable lower bounds are at most 2^((log n)^(1 + o(1))) (quasi-polynomial
+of exponent 1 + o(1)) unless the proof proves NP not in P/poly. So milestone B, if true without proving
+NP not in P/poly, is a statement about lower bounds of size between n^(omega(1)) and n^((log n)^(o(1))).
+Consequences for C1152 and C1151. b* (band-hardness threshold) tends to infinity: every band of constant width is cheap
+(and width b costs at most n^(O(b)) s0). By Lemma SLS-b, in the dual frame a witness step's f-difference must be spread
+so that every band of width b has mass difference <= eps_i whenever the test size covers n^(O(b)) s0; for a fixed
+polynomial test size this is a constant b, so the shape constraint of SLS improves only by constant factors.
+Converse of ASM: not proved (band hardness at width b does not obviously give a bound for circuits with
+log2(n/b) - O(1) NOT gates, because NOT-gate inputs of a general circuit are not weight-determined).
+Bearing: direct (quantitative barrier on milestone-B lower bounds: sizes above n^(O(2^g)) at deficit g need
+NP not in P/poly). Priority: the constant-width case is Kardes's Thm 5.2 (and his Section 5 strip simulations, cited
+in proofs/MONOTONE_SPARSE_HAMMING_BALL_SIMULATION_CHATGPT.md, not readable here); the downward-extension construction
+and the n^(O(b)) trade-off as a barrier for milestone B were not found in this round's search (slice functions,
+multislices in secret sharing, Berkowitz, Wegener) but may be in Kardes Section 5; no priority claimed.
