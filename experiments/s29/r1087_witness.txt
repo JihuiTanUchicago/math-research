@@ -1,0 +1,11 @@
+Q(cbrt2) (3, 3, 3): max generic span dim 3; witness: ((0, 2, 1), 3, (-6883470, 47382159240900))
+   check: Det = 47382159240900, P^2 = 47382159240900, equal: True
+cyclic cubic (3, 3, 3): max generic span dim 3; witness: ((0, 2, 1), 3, (156816, 24591257856))
+   check: Det = 24591257856, P^2 = 24591257856, equal: True
+Q(sqrt2) x Q (3, 3, 3): max generic span dim 3; witness: ((0, 2, 1), 3, (8743952, 76456696578304))
+   check: Det = 76456696578304, P^2 = 76456696578304, equal: True
+Q(sqrt2) 2x2x2 (2, 2, 2): max generic span dim 2; witness: None
+random 3x2x2 (3, 2, 2): max generic span dim 3; witness: ((2, 0, 1), 3, (28910336, 835807527632896))
+   check: Det = 835807527632896, P^2 = 835807527632896, equal: True
+Q(sqrt2) slices + identity-free extra slice 3x2x2 (3, 2, 2): max generic span dim 3; witness: ((2, 0, 1), 3, (228327, 52133218929))
+   check: Det = 52133218929, P^2 = 52133218929, equal: True

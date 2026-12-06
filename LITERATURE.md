@@ -445,3 +445,6 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 ## Round 1083: R(<3,3,3>) over F_2 (queue item 42)
 - Chengu Wang, Automated lower bounds for bilinear complexity over finite fields (arXiv 2603.07280, 2026): R(<3,3,3>) >= 20 over F_2, improving Blaser 2003 (19); also R(<2,3,4>) >= 19 and R(<3,3,4>) >= 25 over F_2.
 - Laderman 1976: R(<3,3,3>) <= 23.
+
+## Round 1087: subrank over non-closed fields (queue item 43)
+- Real subrank of order-three tensors (arXiv 2503.17273, 2025): upper bound on real subrank in terms of complex subrank; a 3 x 3 x 5 tensor with real subrank 2; the 4 x 4 x 4 quaternion multiplication tensor has real subrank 2 (consistent with R237: an invertible slice and n_b >= 3 give subrank >= 2 over any infinite field of characteristic != 2). Not read in full (fetch blocked).

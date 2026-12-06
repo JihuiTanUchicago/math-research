@@ -20,3 +20,38 @@ So these have Q_Q >= 2. Conjecture C43: if T is concise, Q_C(T) >= 2 and some fa
 Q_Q(T) >= 2. Proof idea: vary one row of A along a line; Det becomes a quadratic q(t) in t, and s^2 = q(t) is a conic with
 the rational point at infinity when the leading coefficient is a square; one needs a choice of line whose leading
 coefficient is a square, using the extra dimension.
+
+## 2. Round 1087: witness identity and span criterion (R237)
+
+Notation: for x in F^{n_a}, T(x) is the n_b x n_c slice matrix. A 2 x 2 x 2 restriction with rows x, y (factor a),
+b_1, b_2 (factor b) and c_1, c_2 (factor c) has slices M_x = B T(x) C^T and M_y = B T(y) C^T, and its hyperdeterminant is
+the discriminant of the binary form f(s, t) = det(s M_x + t M_y).
+
+Lemma 1 (witness identity). If B T(x) c_2 = 0, then M_x = [u, 0] with u = B T(x) c_1, det M_x = 0, and
+f(s, t) = t (s P + t det M_y) with P = tr(adj(M_x) M_y) = (b_1 T(x) c_1)(b_2 T(y) c_2) - (b_2 T(x) c_1)(b_1 T(y) c_2).
+Hence Det = P^2. Conversely, if Q_F(T) >= 2 there is a restriction whose pencil has two distinct F-rational roots; a root
+gives a rank-one slice M_x, and a GL_2 change on factor c makes its second column zero (B T(x) c_2 = 0) while P stays
+nonzero (P^2 is the discriminant, scaled by a nonzero square). So Q_F(T) >= 2 iff data with B T(x) c_2 = 0 and P != 0 exist.
+
+Lemma 2. P = <b_1 ^ b_2, p ^ q> with p = T(x) c_1, q = T(y) c_2. For fixed v = T(x) c_2 != 0, the pairs b_1, b_2 in v^perp
+give P = 0 identically iff p ^ q lies in the annihilator of Lambda^2(v^perp), which is v ^ F^{n_b}, i.e. iff p, q, v are
+linearly dependent (for n_b >= 3; for n_b = 2, v^perp has dimension 1 and P = 0 always).
+
+Theorem (span criterion, F infinite, char F != 2). If for generic x in F^{n_a}, c in F^{n_c} the subspace
+T(x) F^{n_c} + T(F^{n_a}) c of F^{n_b} has dimension >= 3, then Q_F(T) >= 2.
+Proof. The conditions "v = T(x) c_2, p = T(x) c_1, q = T(y) c_2 are linearly independent" define a Zariski-open subset of
+the affine space of (x, y, c_1, c_2); it is nonempty because the span hypothesis gives generic x, c_2 with
+dim(T(x) F^{n_c} + T(F^{n_a}) c_2) >= 3, so c_1 and y can be chosen with p, q, v independent. F is infinite, so the open set
+has F-points. Then choose b_1, b_2 in v^perp over F with <b_1 ^ b_2, p ^ q> != 0 (Lemma 2; again a nonempty open
+condition on a vector space over F). Lemma 1 gives a restriction with hyperdeterminant P^2 != 0, a nonzero square, so
+Q_F(T) >= 2. QED.
+
+Checks (experiments/s29/r1087_witness.py): explicit integer witnesses with Det = P^2 for Q(cbrt 2), the cyclic cubic
+field, Q(sqrt 2) x Q (all 3 x 3 x 3, span dimension 3) and two 3 x 2 x 2 tensors (one built from the Q(sqrt 2) slices plus
+an extra slice); for Q(sqrt 2) in format 2 x 2 x 2 the span dimension is 2 in every role and no witness exists (Q_Q = 1).
+
+Corollary. If T is the multiplication tensor of a field extension K / F of degree >= 3 (or any T with an invertible slice
+and n_b >= 3), then Q_F(T) >= 2. The threshold-2 gap between F and its algebraic closure can only occur when every role
+assignment fails the span condition; in particular C43 holds whenever some role assignment satisfies it.
+Remaining (C43'): characterise concise T with a factor of dimension >= 3 for which the span dimension is <= 2 in every
+role, and decide Q_F there (the witness must then come from the special locus T(x) c_2 = 0 or other non-generic points).

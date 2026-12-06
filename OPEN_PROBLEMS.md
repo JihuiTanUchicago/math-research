@@ -694,3 +694,4 @@ Known 20 <= R <= 23 over F_2. The slice-rank-weighted code bound is only 16 to 1
 substitution to reach 21. proofs/MATMUL_333_F2_CLAUDE.md.
 C1083 status (round 1086): item 42 closed (F135, F136).
 C991 update (round 1086, queue item 43): Sigma(T) (square classes of Det of rational 2x2x2 restrictions) is one class in format 2x2x2; for the 3x3x3 multiplication tensors of Q(cbrt 2), the cyclic cubic field and Q(sqrt 2) x Q, class 1 occurs (Q_Q >= 2). Conjecture C43: concise T with Q_C >= 2 and a factor of dimension >= 3 has Q_Q >= 2. proofs/SUBRANK_Q_THRESHOLD2_CLAUDE.md.
+C991 update (round 1087): R237 (span criterion): Q_F(T) >= 2 over any infinite field of characteristic != 2 whenever some role assignment has generic span T(x)F^{n_c} + T(F^{n_a})c of dimension >= 3; exact witness identity Det = P^2. Open (C43'): tensors with span dimension <= 2 in every role (e.g. format 2 x 2 x 2).
