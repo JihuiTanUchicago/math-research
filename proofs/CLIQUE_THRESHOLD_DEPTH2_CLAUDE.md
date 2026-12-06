@@ -460,3 +460,22 @@ depth-three bound of order N^(5/2) in total size would need a different argument
 also fixes the middle layer, as in switching-lemma style arguments for AC0, which threshold gates do not satisfy).
 Assessment: R251 adds a wire-type trade-off (W' replaces t of R250 at the price of a sqrt(L) factor); total-size bounds
 for depth three remain weak (N^(5/4) gates from R250). Bearing on P vs NP: direct but weak.
+
+## 17. Round 1107: Lemma M is tight (staircase family); the Section 16 heuristic corrected
+
+Exact identity (k = 1). For any Boolean f of one block, Pr_R[f|R non-constant] = I_block(f)/L, the normalised total
+influence on the block (the live variable is uniform and the rest is uniform).
+Staircase family. Bottom gates b_r = [sum of block >= c_r] for m consecutive levels c_r around L/2, middle gate
+[sum_r (-1)^r b_r >= 1/2] (with all L + 1 levels this is the parity of the block). The middle gate is non-constant iff
+the dead sum S has S + 1 in {c_r}, so Pr = sum_r Pr[S = c_r - 1] ~ min(1, m sqrt(2/(pi L))), while each bottom gate
+survives with probability <= sqrt(2/(pi L)). Exact values (experiments/s31/r1107_staircase.py, r1107_staircase.txt):
+L = 64..4096: m = 4: ratio middle / (m * best bottom) = 0.94..0.999; m = sqrt(L): 0.845..0.855 (middle ~ 0.68);
+m = 4 sqrt(L): middle 0.9999; m = L + 1 (parity): middle 1.0000 while a single bottom gate survives with probability
+0.0993, 0.0498, 0.0249, 0.0125. So Lemma M (middle survival <= fan-in times bottom survival) is tight up to a constant for
+m <= sqrt(L), and a middle gate with m >= ~sqrt(L) bottom inputs can survive with probability ~1: no fan-in-free middle
+lemma exists. (This replaces the anti-concentration heuristic of Section 16. A second family, majority of m = L majorities
+of random half-blocks, r1107_middle_family.py / r1107_out.txt, has middle survival ~0.7-0.9 / sqrt(L): heavy overlap makes
+the dead constants strongly correlated, so not every large-fan-in middle gate survives.)
+Consequence: under the block restriction, the depth-three counting arguments of R250/R251 are the best this method
+gives up to polylog factors: surviving middle gates can number min(t, W' / sqrt(L)), and the counting needs only
+t' S k ~ T. FAILED_APPROACHES F139.

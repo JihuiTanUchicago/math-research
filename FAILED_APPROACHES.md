@@ -810,3 +810,11 @@ T sqrt(L) polylog gates and T L^(3/2) polylog wires: the one-block shrinkage 1/s
 T <= C(N,2) + N (every truth-table bit is an input), and kL <= N + k (DNF ceiling, R241 Lemma 2). R245 (gates) and R248
 (wires) reach these caps up to polylog factors, so further progress for Clique needs depth >= 3 or a different restricted
 object. Item 45 closed. Details: proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md, Section 13.
+
+## F139 (round 1107): the block restriction cannot shrink the middle layer of depth-three threshold circuits (queue item 46)
+For one block of length L, a middle LTF over m bottom LTFs (staircase [sum >= c_r] at m consecutive levels with alternating
+weights; parity for m = L + 1) is non-constant after the restriction with probability ~min(1, m sqrt(2/(pi L))), exactly
+computed for L up to 4096 (experiments/s31/r1107_staircase.py), while each bottom gate survives with probability
+<= sqrt(2/(pi L)). So the middle-survival bound of R251 (fan-in times bottom survival) is tight up to constants and no
+fan-in-free middle lemma holds; depth-three bounds from block restriction plus counting stay at the R250/R251 trade-offs
+(total size N^(5/4)/polylog for Clique). Details: proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md, Section 17.

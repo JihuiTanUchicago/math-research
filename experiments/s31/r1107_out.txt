@@ -1,0 +1,6 @@
+L=32: Pr[bottom non-constant]=0.0978 (x sqrt L = 0.55), Pr[middle non-constant]=0.1207
+L=64: Pr[bottom non-constant]=0.0692 (x sqrt L = 0.55), Pr[middle non-constant]=0.0953
+L=128: Pr[bottom non-constant]=0.0495 (x sqrt L = 0.56), Pr[middle non-constant]=0.0683
+L=256: Pr[bottom non-constant]=0.0348 (x sqrt L = 0.56), Pr[middle non-constant]=0.0500
+L=512: Pr[bottom non-constant]=0.0250 (x sqrt L = 0.57), Pr[middle non-constant]=0.0392
+L=1024: Pr[bottom non-constant]=0.0172 (x sqrt L = 0.55), Pr[middle non-constant]=0.0267
