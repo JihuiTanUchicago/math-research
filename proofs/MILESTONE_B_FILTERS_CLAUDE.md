@@ -1259,3 +1259,38 @@ k); R268 (rigorous for clique-count circuits) and this corollary (pattern counts
 (*) for all polynomial-size monotone circuits is the remaining statement on the CLIQUE side, parallel to the ChatGPT
 conjecture on the matroid side.
 Bearing: direct.
+
+## 34. Round 1175: one sprinkling theorem for mixed primitives; closure under AND/OR; the substitute-set criterion (R269)
+Setting: giant-part CLIQUE witness (alpha >= 1/2); Z = X plus an independent q-sprinkling of the absent host pairs
+(independent of e). For a monotone h and delta in (0, 1) define its saturation parameter
+  s_h(delta) = inf { s : for q = s/n, Pr[h(Z) = 1 | sample] >= 1 - delta on every typical sample with h(X) = 0, h(Y) = 1 }.
+Lemma SUB (substitute sets). If on every typical critical sample the substitute set Sub_h(X) = {j in H minus X :
+h(X + j) = 1} has size >= n/s, then s_h(delta) <= s ln(1/delta). Proof: Z contains some j in Sub_h(X) except with
+probability (1 - q)^(n/s) <= exp(-q n / s); monotonicity gives h(Z) >= h(X + j) = 1. []
+Examples. Probe guards (R267): s = O(w + ln(1/delta)) (count of available coordinates in the probe). Pattern-count
+thresholds (R268 and Section 33): s = O(C_P + ln(1/delta)) (count saturation). CLIQUE_k: Sub = empty, s = infinity.
+Lemma CL (closure). (a) OR: s_(OR h_i)(delta) <= max_i s_(h_i)(delta) (on a critical sample some child is critical;
+saturate it). (b) AND of fan-in F: s_(AND h_i)(delta) <= max_i s_(h_i)(delta/F) (children true at X stay true at Z by
+monotonicity, Z >= X; the critical children, at most F, all saturate with probability >= 1 - delta by a union bound).
+(c) Monotone outer function Phi with positive certificates of size <= C: s(delta) <= max_i s_(h_i)(delta/C) (round-24
+certificate argument).
+Theorem MS (R269). If every primitive h_i of g = Phi(h_1, ..., h_L) has s_(h_i)(delta) <= K (w + ln(1/delta)), and Phi
+has positive certificates of size <= C, then
+  E g(X + e) - E g(X) <= 2 K (w + ln(2C)) / (Delta n) + Pr[atypical] + Pr[f(Y) = 0].
+In particular probe guards and pattern-count thresholds (bounded C_P) may be mixed freely in one monotone circuit:
+discrepancy O((w + max C_P + log(C + 1))/n). Proof: on a typical critical sample, Lemma CL (c) gives g(Z) = 1 with
+probability >= 1/2; hence Pr[critical] <= 2 E[g(Z) - g(X)] <= 2q/Delta (density-shift integral, given pi Z is a
+p'-thinning of H_pi). []
+Bounded depth. Iterating Lemma CL, a depth-d monotone circuit of fan-in <= S whose LEAVES are primitives with
+s <= K (w + ln(1/delta)) has s_top(1/2) <= K (w + d ln S + ln 2), i.e. discrepancy O((w + d log S)/n): polynomial-size
+constant-depth (even polylog-depth) monotone circuits over saturating primitives are at the B-scale.
+Where it fails (precise obstacle). Raw input literals are not saturating: x_e is critical only through e itself, which is
+never sprinkled (Sub_(x_e) = empty). Every gate of an actual circuit over the inputs x_i sits above literals, so the
+induction must start from gates whose substitute sets are large on critical samples. The pointwise requirement fails in
+general (ChatGPT round 29: pointwise counterexample with average discrepancy O(1/r)); the averaged requirement is exactly
+host domination (*) of Lemma COMP. So: (*) holds for every circuit that can be rewritten, with polylog depth and
+polynomial fan-in, over saturating primitives (probe guards, pattern-count thresholds of bounded C_P, any gate with
+linear substitute sets); the remaining class is circuits whose critical gates are narrow (depend on few host pairs) for a
+non-negligible fraction of critical samples.
+Bearing: direct (unifies R267 and R268; reduces (*) to rewriting circuits over wide primitives; identifies narrow critical
+gates as the obstacle, matching the ChatGPT round-29 obstruction).
