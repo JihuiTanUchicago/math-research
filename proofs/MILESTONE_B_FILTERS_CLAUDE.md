@@ -78,3 +78,34 @@ remaining question is sharp: can poly-size monotone circuits distinguish k-WL-eq
 numbers, for k growing with m? (Reachability-type statistics (f) are WL-captured, so they also fail on such pairs.)
 This is the next target; it must avoid Lemma OBS (the family must not have a monotone-P characterisation of the clique
 threshold). Bearing: direct.
+
+## 6. Round 1147: Tseitin-Karp pairs (CFI type) match all small statistics exactly (Lemma TS, C1147)
+Construction. Base: a 3-regular graph B on N vertices; edge variables; at vertex v the constraint "parity of the three
+incident edge variables = c(v)". Karp graph K(B, c): one vertex per (v, local satisfying assignment) (4 per v, m = 4N),
+two vertices of different constraints adjacent iff their local assignments agree on shared edge variables. A clique
+of size N exists iff the Tseitin system is satisfiable iff sum_v c(v) is even; otherwise the clique number is N - 1
+(one constraint dropped). So P = random relabelling of K(B, even), N = random relabelling of K(B, odd) has Delta = 1 for
+CLIQUE(m, N) (HALF-CLIQUE after padding with a universal clique, which preserves all statements below).
+Computation (experiments/s40/r1147_tseitin_clique.py, output r1147_out.txt), even versus odd:
+| base B | m | edges | degrees | triangles | 4-cycles | K4 | clique number | 1-WL | 2-WL | isomorphic |
+| K4 | 16 | 48 / 48 | 6 / 6 | 32 / 32 | 60 / 60 | 8 / 0 | 4 / 3 | equal | equal | no |
+| K3,3 | 24 | 168 / 168 | 14 / 14 | 416 / 416 | 3834 / 3834 | 336 / 336 | 6 / 5 | equal | equal | no |
+| Petersen | 40 | 600 / 600 | 30 / 30 | 4320 / 4320 | 93270 / 93270 | 16000 / 16000 | 10 / 9 | equal | equal | (skipped) |
+(For K4 the K4-count differs because K4 = the clique size itself; from K3,3 on, the pattern sizes tested are below the
+clique size and all agree.)
+Lemma TS (structure; WL part by the CFI argument, stated for use, to be written in full). The pair (K(B, even),
+K(B, odd)) is a CFI-type pair: the two graphs differ by a twist along a cycle of B and are locally isomorphic; by the
+Cai-Furer-Immerman argument they are indistinguishable by k-WL (hence have equal homomorphism counts from all patterns
+of treewidth <= k, hence equal subgraph counts of all patterns whose quotients have treewidth <= k) for k below a
+constant times the treewidth of B; for expanders B this is k = Omega(N) = Omega(m). The computation confirms 1-WL and
+2-WL equivalence and equal small counts on three bases. Lemma OBS is not violated: on this support the clique threshold
+is the Tseitin parity, and lifted Tseitin functions need exponential monotone circuits (Garg-Goos-Kamath-Sokolov 2018:
+monotone size n^(Omega(w(F))) for cert of F o IND, w = resolution width, Omega(N) for Tseitin on expanders).
+C1147 (the sharpened milestone-B question). For 3-regular expanders B on N vertices (m = 4N), is the advantage of every
+monotone circuit of size m^c in distinguishing a random relabelling of K(B, even) from one of K(B, odd) at most
+O((log log m)^C / m^2)? A positive answer gives, through the ChatGPT dual (Lambda_s >= (Delta - alpha)/(alpha + beta)),
+milestone B: superpolynomial size for CLIQUE / HALF-CLIQUE with log2 n - o(log log n) NOT gates. Known facts point both
+ways: all statistics of Lemma BAT agree exactly (WL-captured), worst-case monotone hardness of lifted Tseitin is
+exponential, but average-case indistinguishability at precision 1/m^2 against all poly-size monotone circuits is a
+much stronger statement (it would follow from a symmetric-circuit-type limitation of monotone circuits on random
+relabellings). Bearing: direct (first candidate pair passing the whole battery exactly).

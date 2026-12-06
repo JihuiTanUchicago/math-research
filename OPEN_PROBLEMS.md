@@ -743,3 +743,12 @@ superpolynomial size for CLIQUE(m, k) with log2 n - c log2 k - O(1) NOT gates, i
 growing k, beyond the halving barrier. Random G(m, p) backgrounds cannot work (Lemma MC1: deficit Theta(log log n)).
 Details: proofs/STATE_REGIONS_CLAUDE.md Section 6.
 Note on C1142 (round 1143): refuted for random subgraphs of hidden complete (k-1)-partite backgrounds by the codegree-tail statistic (Lemma MC2, F150); dense K_k-free backgrounds are essentially of this type (Kolaitis-Promel-Rothschild), so C1142 would need a non-partite dense background with clique number < k, which does not exist generically.
+
+## C1147 (round 1147): Tseitin-Karp (CFI-type) pairs against monotone circuits
+For 3-regular expanders B on N vertices let K(B, c) be the Karp clause graph of the Tseitin system with charges c
+(m = 4N vertices; clique number N for even total charge, N - 1 for odd). Is every monotone circuit of size m^c unable to
+distinguish random relabellings of K(B, even) and K(B, odd) with advantage more than O((log log m)^C / m^2)? Yes would
+give milestone B (log2 n - o(log log n) NOT gates for CLIQUE / HALF-CLIQUE) via the ChatGPT fractional dual. The pairs
+match edge counts, degrees, triangle, 4-cycle and K4 counts and are 1-WL and 2-WL equivalent on the bases tested
+(experiments/s40/r1147_tseitin_clique.py); CFI theory gives k-WL equivalence for k = Omega(treewidth(B)).
+Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 6.
