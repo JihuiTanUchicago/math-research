@@ -63,3 +63,24 @@ min((m - s)^2, s^2)/2 pairs, maximised at s = m/2; vertex-based splits (also for
 factor 4 of inputs per NOT gate, giving (1/2) log n. Reaching log n - O(log log n) for CLIQUE needs a split that keeps half
 of the inputs per NOT gate, i.e. an edge-based family of monotone sub-instances of CLIQUE on which both cases of the
 dichotomy leave a clique instance of half the input size; this is the open part of item 50 (C1118).
+
+## 4. Round 1119: the general dichotomy lemma and why edge splits do not obviously beat the factor 4
+
+General dichotomy lemma. Let F be monotone on inputs X = P1 u P2, C a circuit for F whose first NOT gate reads the
+monotone B, and H a family of assignments h to P1 with F(h, 0) = 0. Either (A) some h in H has B(h, 0) = 1; then with P1
+fixed to h, f_1 AND B computes F(h, .) on P2 with one NOT gate fewer; or (B) B(h, 0) = 0 for every h in H; then on the
+domain D = H u {h : F(h, 0) = 1} of assignments to P1 (with P2 = 0), f_0 OR B computes F(., 0). (Proof: as Section 1.)
+For a negation-limited lower bound, both outcomes must contain a hard instance: every F(h, .) with h in H (the adversary,
+i.e. the circuit, chooses h) and F(., 0) on D.
+Vertex splits (Section 1): P1 = pairs meeting S, H = k-free graphs inside S, D = graphs inside S; outcome A is CLIQUE on
+V \ S, outcome B is CLIQUE on S; balancing gives a quarter of the inputs in both outcomes, and no choice of |S| does better.
+Edge splits. To keep half of the inputs in outcome B, D must contain all assignments of a set P1 of about n/2 pairs that
+carries a clique instance (e.g. all pairs among vertex sets U_i of size t/sqrt(2) in a k-partite instance with classes of
+size t). Then H must contain the k-free graphs of D, and outcome A must be hard for every such h. But P2 then consists of
+pairs with an endpoint outside the U_i, and an adversarial k-free h on the U-part can contain (k-1)-cliques; with them,
+F(h, y) becomes true as soon as y adds one suitable vertex adjacent to such a (k-1)-clique, i.e. F(h, .) is an OR of small
+monotone terms, which has polynomial monotone size. So the hardness of outcome A is destroyed unless H forbids large
+cliques in h, and forbidding them shrinks D (outcome B) back towards the vertex-split situation. This is the obstruction;
+it is not a proof that every split loses a factor 4 (FAILED_APPROACHES F143 records the attempt).
+Comparison with Jukna's log n - O(log log n): his functions (in P) presumably admit splits keeping half of the inputs in
+both outcomes; CLIQUE's vertex structure does not, which is why the method gives (1/2) log n for CLIQUE.

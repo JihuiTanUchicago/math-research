@@ -842,3 +842,10 @@ sum_i log DNF(g_i), sum_i log DNF(not g_i) <= N; a block survives a p-random res
 Boppana's bound I(g) = O(log DNF(g)) forces p >= Omega(k/N); with T <= C(N,2) + N, shrinkage yields at most
 T/p^2 = O(N^4/k^2) = O(M^2) (De Morgan) and O(M^(3/2)) (B2), which R253/R254 attain up to polylog. Item 49 closed.
 Details: proofs/CLIQUE_FORMULA_CLAUDE.md, Section 3.
+
+## F143 (round 1119): edge-based dichotomies for CLIQUE do not obviously keep half of the inputs per NOT gate (queue item 50)
+In the general first-NOT dichotomy (outcome A: F(h, .) on P2 for an adversarial k-free h on P1; outcome B: F(., 0) on the
+P1-domain D), keeping half of the inputs in outcome B forces D to contain all k-free graphs on about n/2 pairs; an adversarial
+h with (k-1)-cliques then turns outcome A into an OR of small terms (polynomial monotone size). Restricting H to forbid large
+cliques shrinks D back to the vertex-split regime (a quarter of the inputs, R255). No proof that a factor 4 is forced; the
+factor-2 gap of R255 to Fischer's bound remains open (C1118). Details: proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md, Section 4.
