@@ -2281,3 +2281,30 @@ petals; R273 / SF' shows that a single sunflower's critical pairs are controlled
 a recursive plucking with per-level critical-pair error.
 Bearing: direct (DNF case of C1179 on SPW reduced to a quantitative sunflower / lambda-reduction statement, with the
 discrepancy bounded by expected counts rather than by Harris-weighted influences).
+
+## 56. Round 1197: grouped creation counts (Lemma GRP, R284): the lambda-reduction as a choice of grouping
+Lemma GRP. On SPW let D = OR_g E_g where the E_g are monotone events (groups of terms), and define for each group its
+first-order constant C_g = (planted creation rate of E_g) / (Russo-weighted average host creation rate of E_g), where
+"creation by a pair j" means E_g(X) = 0 and E_g(X + j) = 1. Then
+  E D(X + e) - E D(X) <= max_g C_g * Lambda(p1) / (Delta n_beta),   Lambda = sum_g Pr[E_g].
+Proof. D(X + e) - D(X) <= #{g : E_g created by e}; take expectations, compare planted and host creations group by group
+(constant C_g), and use Russo's formula for N = sum_g 1[E_g]: sum_j beta_j E[#groups created by j] = d Lambda / dp
+(for a monotone event, the pivotal probability along j equals the creation probability at X_j = 0 times (1 - p_j),
+and (1 - p_j) >= 1 - p1 is absorbed in the constant); integrate over p. []
+The two extremes: singleton groups give LAM (R283) with C_g <= C_UNI and Lambda = lambda; one group (E = D) gives
+Lambda <= 1 and C_g = the (*) constant of D itself. So C1196 is the choice of an intermediate grouping with both small:
+sunflower groups E_i = K_i AND (OR_j P_ij) have Lambda = sum_i Pr[K_i and some petal] (smaller than lambda by the mean
+number of present petals), and C_g controlled by SF' (audit run 71) when no petal pair lies inside V(K_i) (the SPW
+version of SF' is the same label transfer with the factor of UNI; not written out here).
+Computation (experiments/s41/r1197_lambda_check.py, output r1197_out.txt; SPW m = 80, q = 4, w_a = 0.3, rho = 0.5, 1500
+samples; exact discrepancy given X):
+- spread DNFs: 40 random P3 copies: n * disc 0.54, lambda 3.65 (ratio 0.15); 60 random triangles: n * disc 1.55,
+  lambda 1.68 (ratio 0.92);
+- sunflower DNFs (cores = triangles, petals = single edges from a core vertex): r = 3, 20 petals: n * disc 0.41,
+  lambda 0.50, Lambda_grp 0.08; r = 6, 20 petals: 0.85, 0.98, 0.15; r = 3, 60 petals: 0.40, 1.61, 0.08.
+  n * disc / Lambda_grp = 5.12, 5.66, 4.74: the group constant is about 5 and stable while lambda / Lambda_grp grows
+  with the number of petals (6.3 to 20).
+So n * disc / lambda <= 0.92 in all runs (LAM's constant is far from tight), and grouping by sunflowers trades a
+bounded constant (about 5) for a reduction of lambda by the petal multiplicity, which is the behaviour C1196 needs.
+Bearing: direct (C1196 restated as an optimal grouping problem with an exact inequality; first quantitative evidence
+that sunflower grouping has a bounded constant on SPW).

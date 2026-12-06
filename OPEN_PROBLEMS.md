@@ -799,3 +799,4 @@ Conjecture DC (round 1194): on SPW with eps <= p/2, every rooted pattern R with 
 Note (round 1195) on C1179 for SPW: depth-2 narrow circuits reduced to omega, kappa - pi (R282). Open: omega for structured DNFs, overlapping sunflowers (kappa <= pi), depth >= 3.
 ## C1196 (round 1196): lambda-reduction on SPW
 Can every monotone DNF D of size s on SPW with bounded-degree term patterns be replaced by a monotone DNF D' with lambda(D') = C(s) (expected number of satisfied terms) such that the critical pairs of D are covered by those of D' up to probability C(s)/n? With R283 a YES settles the DNF case of C1179 on SPW. Tools: sunflower plucking with per-level critical-pair error; R273 / SF' for single sunflowers. Status: OPEN.
+Note (round 1197) on C1196: by R284, C1196 is equivalent to finding, for every small DNF, a grouping with max_g C_g = polyloglog and Lambda = polyloglog; sunflower grouping has group constant about 5 numerically (r1197).

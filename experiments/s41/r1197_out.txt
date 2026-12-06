@@ -1,0 +1,5 @@
+A: P3 copies: n*disc 0.54, lambda 3.65, Lambda_grp 3.65, n*disc/lambda 0.15
+A: triangle copies: n*disc 1.55, lambda 1.68, Lambda_grp 1.68, n*disc/lambda 0.92
+B: sunflowers r=3 petals=20: n*disc 0.41, lambda 0.50, Lambda_grp 0.08, n*disc/lambda 0.82, n*disc/Lambda_grp 5.12
+B: sunflowers r=6 petals=20: n*disc 0.85, lambda 0.98, Lambda_grp 0.15, n*disc/lambda 0.86, n*disc/Lambda_grp 5.66
+B: sunflowers r=3 petals=60: n*disc 0.40, lambda 1.61, Lambda_grp 0.08, n*disc/lambda 0.25, n*disc/Lambda_grp 4.74

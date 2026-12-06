@@ -699,3 +699,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R281 <- R269 (Theorem MS, Lemma CL), Lemma SUB with two rates, R278, R280 (primitives on SPW).
 - R282 <- R274 (JH, constant kappa per audit run 71), R278 (UNI) term by term; witness SPW (R276).
 - R283 <- R278 (UNI), Russo's formula for counts, density integration over p; supersedes the omega factor of R282 for the B-target; C1196.
+- R284 <- R283 (LAM), Russo's formula for event counts, SF' (audit run 71) for sunflower groups; C1196.
