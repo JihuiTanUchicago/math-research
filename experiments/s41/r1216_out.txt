@@ -1,0 +1,4 @@
+two-level VTW(H_97, m=194) r=2 links=6 petals/link=6: n_H*disc 0.823, lambda 0.949, Lambda_top 0.137; proxy n_H*disc/Lambda_top 6.024 (C about 1.20)
+two-level VTW(H_97, m=194) r=3 links=6 petals/link=6: n_H*disc 1.127, lambda 1.553, Lambda_top 0.219; proxy n_H*disc/Lambda_top 5.152 (C about 1.03)
+two-level VTW(H_97, m=194) r=2 links=10 petals/link=6: n_H*disc 0.710, lambda 1.761, Lambda_top 0.157; proxy n_H*disc/Lambda_top 4.532 (C about 0.91)
+two-level VTW(H_97, m=194) r=3 links=4 petals/link=12: n_H*disc 1.087, lambda 2.215, Lambda_top 0.218; proxy n_H*disc/Lambda_top 4.985 (C about 1.00)

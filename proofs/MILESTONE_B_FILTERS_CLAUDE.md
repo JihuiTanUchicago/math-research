@@ -2904,3 +2904,25 @@ the SPW numbers of r1197, proxies 4.74-5.66, also gives C about 1), while lambda
 (12.7 to 34.3). Grouping by cores therefore costs nothing at one level on VTW; the multi-level question (audit 73: R285
 open, R286 false) remains.
 Bearing: direct (one level of grouping on VTW with constant about 1).
+
+## 75. Round 1216: two-level hierarchies on VTW as whole group events (computation); the correct form of the recursion
+Correct form (avoiding the R286 error). R288 (VGRP) already allows ANY grouping into monotone events; a multi-level
+hierarchy is used by taking its TOP-level groups as the events and comparing each whole top-level event (core of cores
+plus everything below it) between the planted orbital and the host orbitals. No level-by-level host comparison is made, so
+the counterexample of audit run 73 to R286 does not apply. The content of the recursion is then entirely in the single
+number C_top(H) = max over top groups of the orbital creation constant of the whole event, and Lambda_top.
+Computation (experiments/s41/r1216_vtw_two_level.py, output r1216_out.txt; VTW blow-up of H_97, m = 194, random labels,
+1500 samples; terms = triangle core + (core vertex, link vertex v) + (v, petal vertex w); top groups = cores; with
+1/Delta = 5 the proxy n_H disc / Lambda_top is <= 5 C_top):
+  r = 2 cores, 6 links, 6 petals per link: n_H disc 0.823, lambda 0.949, Lambda_top 0.137, proxy 6.024 (C_top about 1.20);
+  r = 3, 6, 6:   1.127, 1.553, 0.219, proxy 5.152 (about 1.03);
+  r = 2, 10, 6:  0.710, 1.761, 0.157, proxy 4.532 (about 0.91);
+  r = 3, 4, 12:  1.087, 2.215, 0.218, proxy 4.985 (about 1.00).
+So whole two-level groups have C_top about 0.91-1.20 on VTW, the same range as one-level sunflower groups (0.82-1.03,
+r1215): the constants do not multiply across levels in these examples, and lambda / Lambda_top is 6.9 to 11.2.
+What a proof needs: a bound on the orbital creation constant of an arbitrary nested group event on VTW. Since the event is
+monotone and the planted / host comparison is a comparison of orbital creation rates of ONE event, the natural tool is the
+host-level homomorphism expansion of the event's creation probability (a polynomial in p whose coefficients are orbital
+pattern counts); C_top is then a weighted average of orbital constants of the patterns appearing, provided the weights are
+positive (inclusion-exclusion signs are the danger).
+Bearing: direct (multi-level grouping on VTW at constant about 1 numerically, in the correct whole-event form).
