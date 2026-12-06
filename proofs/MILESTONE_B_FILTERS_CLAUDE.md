@@ -3823,3 +3823,29 @@ noc, tilt, edge, pred, deg). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md
    S 2^w (kappa/n)^3 holds directly from Pr[T_t - F subset of W, D(W) = 0] <= 1 and v(F) >= 3. The parenthetical example
    'terms on a fixed set of O(n^(1/2)) vertices' is not an example (such DNFs can have more than n terms); the
    statement 'at most about 2 tau n / (2^w kappa^3) terms' is the correct one.
+
+## 96. Round 1236 (item 66): Lemma SDNF for every monotone function (Lemma SMON, R302); the union bound over multi-pair completions fails for star completions (F173)
+Audit run 77 (addendum): Section 95 (R301) no gap found.
+Lemma SMON. Binomial planting (rate kappa/n) and density matching as in Section 95. For a monotone m and a graph W with
+m(W) = 0 let C_1(W) = {e not in W : m(W + e) = 1} and let M_2(W) be the family of minimal sets F of pairs absent from W with
+|F| >= 2 and m(W + F) = 1. Then
+    Pr[m(W + E(K)) = 1] - Pr[m(G(n, p)) = 1] <= E_W[ Pr_K[ E(K) contains some F in M_2(W) and E(K) cap C_1(W) = empty ] ; m(W) = 0 ]
+                                              <= E_W[ sum_{F in M_2(W)} (kappa/n)^(v(F)) ; m(W) = 0 ].
+Proof. As for Lemma SDNF: if m(W) = 0 < m(W + E(K)), then E(K) minus W contains a minimal completion set; either one of them
+is a single pair (in C_1(W)), or all are in M_2(W). The single-pair case is dominated by Z (Harris on the vertex
+indicators, Pr[E(K) cap C_1 = empty] >= (1 - q_2)^|C_1| = Pr[Z cap C_1 = empty]); the rest is bounded by the first line and
+then by the union bound over M_2(W). [] (The first line keeps the event exact; only the second inequality is a union bound.)
+Computation (experiments/s41/r1236_smon_star.py, r1236_out.txt; m = [max degree >= th], one density p = 0.55, independence
+approximation, planted vertex gains Poisson(lambda) new pairs, lambda = kappa(1 - p'); threshold maximising the true defect):
+  true N * defect: 1.21e4 (n = 200, kappa = 23, lambda = 10.49), 6.755e4 (1000), 1.528e5 (5000), 2.969e5 (20000), 7.584e5 (100000);
+  union bound of the second line, N * RHS: 1.888e8, 9.172e9, 1.836e11, 2.454e12, 1.073e14; ratio 1.56e4 to 1.41e8.
+Reading. For star completions (a vertex at degree deficit j is completed by any j new pairs at it) the union bound counts
+C(n(1 - p), j)(kappa/n)^(j+1) per deficit-j vertex, i.e. the Poisson tail P(Poi(lambda) >= j) is replaced by lambda^j / j!, and
+summing over j gives a factor about e^lambda = n^Theta(1) for lambda = kappa(1 - p) = Theta(log n): the second line of SMON
+is useless whenever a planted vertex brings many pairs at once. The exact first line remains valid. (The true one-density
+defect itself grows here as in r1234 and must be absorbed by the density budget delta, Section 94.)
+Consequence. A proof of (SPR) must treat the planted clique vertex by vertex (each planted vertex brings a star of about
+kappa(1 - p) pairs) rather than set by set: a 'vertex-block' version of the comparison, in which the planted star at v is
+compared with the extra degree that the density shift delta gives to v (about n delta), is the natural next form. For
+degree-type functions this reproduces the second-order analysis of Sections 91 and 94 (absorbable for n >> (log n)^7).
+Bearing: direct: SMON holds for all monotone functions (exact form); its union-bound form fails for star completions (F173).

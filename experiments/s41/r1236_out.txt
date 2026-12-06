@@ -1,0 +1,5 @@
+n=200 kappa=23 lam=10.49: true N*defect=1.21e+04 at th=131; SMON multi-pair union bound N*RHS=1.888e+08; ratio 1.56e+04
+n=1000 kappa=30 lam=13.51: true N*defect=6.755e+04 at th=601; SMON multi-pair union bound N*RHS=9.172e+09; ratio 1.36e+05
+n=5000 kappa=36 lam=16.20: true N*defect=1.528e+05 at th=2876; SMON multi-pair union bound N*RHS=1.836e+11; ratio 1.2e+06
+n=20000 kappa=41 lam=18.45: true N*defect=2.969e+05 at th=11275; SMON multi-pair union bound N*RHS=2.454e+12; ratio 8.26e+06
+n=100000 kappa=48 lam=21.60: true N*defect=7.584e+05 at th=55673; SMON multi-pair union bound N*RHS=1.073e+14; ratio 1.41e+08

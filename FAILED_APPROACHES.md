@@ -1041,3 +1041,10 @@ auditor Lemma EW: the edge-count thresholds give max advantage >= (E e(Y) - E e(
 with k = Theta(log n) adds Theta(log^2 n) pairs in mean, so the per-slice target (log N)^(o(1)) / N of milestone B fails
 by a factor Theta(log^2 n / Delta). C1225 is withdrawn as a route to milestone B; the planted-clique mixture can serve at
 most t = log2 N - 2 log2 k + O(1) negations (milestone B', Conjecture C1228), a deficit Theta(log log N).
+
+## F173 (round 1236): union bound over multi-pair minimal completion sets in Lemma SMON (item 66)
+Bounding Pr[E(K) contains a minimal completion set F with |F| >= 2] by sum_F (kappa/n)^(v(F)) loses a factor about
+e^(kappa(1 - p)) = n^Theta(1) for functions whose completions are stars (degree thresholds): each planted vertex brings
+about kappa(1 - p) pairs at once, and the union bound replaces the Poisson tail P(Poi(lambda) >= j) by lambda^j / j!.
+Computed ratio (union bound / true defect) 1.56e4 to 1.41e8 at n = 200 to 100000 (r1236). The exact (first-line) form of
+SMON remains valid; a vertex-block comparison is needed instead of the set-level union bound.
