@@ -218,6 +218,11 @@ $sW'=\Omega(N^3/\mathrm{polylog})$ with $W'$ the number of middle wires (R251). 
 better: for one block, a middle gate over $m$ thresholds of the block sum at consecutive levels with alternating weights
 survives the restriction with probability $\sim\min(1,m\sqrt{2/(\pi L)})$, exactly computed for $L\le4096$, while every
 bottom gate survives with probability $\le\sqrt{2/(\pi L)}$ (registry F139).
+% Auditor note (second AI audit, run 59, 2026-12-06): (1) the statement s(t + log N) = Omega(N^{5/2}/polylog) is proved
+% for all t only when middle gates read bottom gates only; if middle gates may read inputs it needs t <= T/(c k^2) and
+% fails at s = 0. (2) R251: the proof gives three branches; add "unless s or W' is Omega(N^{5/2}/polylog)" (the stated
+% form fails at s = 0 with input-to-middle wires). See the 'Auditor revision (run 59)' of
+% proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md, items 2 and 3. Section 8: registry entries are R241--R251.
 
 \section{Small-weight models}
 With an edge-partitioned projection of inner product into Clique on $6m$ vertices and Forster's sign-rank bound, a top

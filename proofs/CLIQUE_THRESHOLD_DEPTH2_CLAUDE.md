@@ -550,4 +550,5 @@ Two bracketed notes were inserted above (Sections 15, 16); no original text was 
    brute force; the table values reproduced. The heuristic of Section 16 ("Why not more") is superseded, as the file says.
 7. Paper: Section 8 of papers/clique_threshold_depth2.tex says "Registry entries: R241--R247"; Theorem thm:wires2 is
    R248. R249 to R251 are not in the paper; if they are added, items 2 and 3 apply.
-
+8. Addendum (same run): round 1108, pushed during the audit, added a section 'Depth three' to the paper with the
+   statements of R250 and R251 in their original form; a comment with items 2 and 3 was added to the tex after that section.
