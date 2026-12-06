@@ -141,3 +141,31 @@ underlying function. So lifting supplies no monotone leverage on slices: a slice
 exactly a general lower bound (formula depth beyond Hastad's ~3 log n, i.e. KRW-type statements). Together with F147
 (approximation method) both families of monotone techniques reduce, on slices, to the general problem. Bearing: direct
 (negative), explains Wegener's remark for the two modern technique families.
+
+## Auditor revision (2026-12-06, second AI audit, run 63)
+
+Scope: Sections 3 to 5 (rounds 1128 to 1130; blob 4e5a0b1b82, commit 30e1c2a). Second AI audit: no gap found in Lemmas
+CS, BP1, LW1, LW2. No statement was changed. Lemma BP2 is a parameter count, as the text says, and was not audited as a
+theorem. Notes (all MINOR).
+1. Lemma CS (a), implementation. A sorting network applied to the indicator vector h of the high-degree vertices returns
+   only their number. What the proof needs is rank selection: w_i = v iff h(v) = 1 and exactly i - 1 vertices u < v have
+   h(u) = 1 (prefix counts, polynomial size). With these one-hot addresses the rest is as written; if fewer than i
+   high-degree vertices exist, the address w_i is zero and every pair through it evaluates to 0. The count "polynomial
+   for d = O(k log m / log k)" uses C(k + c, c) <= min((2k)^c, 2^(2c)) (first bound when c <= k, second when c > k).
+   k >= 2 is assumed. Checked on m = 6, k = 3, 4, all slices: the number of vertices of degree >= k - 1 is < k + c, and the
+   k-clique-free graphs with exactly t(m, k-1) edges are complete multipartite (10 and 15 graphs)
+   (audits/scripts/audit_r1128_r1134_slices_emb.py cs).
+2. Lemma CS, consequence. "Wegener's canonical slice" is the low end d = 0 (see the run 62 note); the lemma says nothing
+   about slices just below t(m, k-1), which may also be easy (stability), so "hard slices only in
+   C(k,2) + omega(k) <= e < t" is a necessary condition, not a description of the hard range.
+3. Lemma BP2, parenthetical remark. "A k-free graph contains a fixed small graph A with probability at most about p^|A|"
+   has the inequality in the wrong direction for many A: for a path with two edges the fraction of copies present is
+   >= p^2 (1 - o(1)) for every graph of density p (convexity of the degree sum), with strict excess for irregular
+   graphs. The count needs "about p^|A|" for the chosen mu-, which holds for quasirandom-like negatives; it stays a
+   heuristic.
+4. Lemma LW2, notation. Here L, L_mon are circuit sizes (as in Section 2), not formula sizes as in
+   proofs/CLIQUE_SLICE_KW_CLAUDE.md. If NOT gates are counted, the lower bound reads L(f) <= L_mon(f^dr) + n. The upper
+   bound with an additive term is Berkowitz/Valiant for circuits; for formula size the same argument gives only a
+   polynomial relation; for depth it is as stated (LW1).
+5. Lemma LW1 (iii): the players first exchange |x|, |y| (O(log n) bits) to know which case they are in; this is inside
+   the O(log^2 n) term.
