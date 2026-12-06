@@ -1,0 +1,4 @@
+two-level r=3 links=5 petals/link=8: n*disc 0.49 (rerun 0.25), lambda 0.34, Lambda_top 0.067, Lambda_mid 0.125; n*disc/Lambda_top 7.33, n*disc/Lambda_mid 1.96, n*disc/lambda 1.45
+two-level r=3 links=10 petals/link=8: n*disc 0.29 (rerun 0.27), lambda 0.56, Lambda_top 0.064, Lambda_mid 0.226; n*disc/Lambda_top 4.51, n*disc/Lambda_mid 1.20, n*disc/lambda 0.51
+two-level r=6 links=5 petals/link=8: n*disc 0.49 (rerun 0.73), lambda 0.69, Lambda_top 0.136, Lambda_mid 0.237; n*disc/Lambda_top 3.62, n*disc/Lambda_mid 3.07, n*disc/lambda 0.71
+two-level r=3 links=5 petals/link=20: n*disc 0.27 (rerun 0.31), lambda 0.98, Lambda_top 0.078, Lambda_mid 0.137; n*disc/Lambda_top 3.43, n*disc/Lambda_mid 2.29, n*disc/lambda 0.27

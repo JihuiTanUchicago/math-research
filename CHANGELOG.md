@@ -2539,3 +2539,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1197 (item 62): R284 (Lemma GRP, grouped creation counts on SPW), computation r1197 (lambda versus discrepancy, sunflower grouping); MILESTONE_B_FILTERS Section 56.
 - Round 1198 (item 62): R285 (Lemma REC, conditional recursion; per-level loss must be 1 + O(1/t)); MILESTONE_B_FILTERS Section 57.
 - Audit run 72: MILESTONE_B_FILTERS Sections 49 to 56: R280 (SP2) proof gap repaired by auditor Lemma PM (constant 4); R279, R281, R283, R284 no gap found; annotations and 'Auditor revision (run 72)' in the proof file; audits/scripts/audit_r1190_r1197_spw.py.
+- Round 1199 (item 62): R286 (Lemma ADD, additive accounting of hierarchical groups), computation r1199 (two-level sunflower DNFs); alignment with audit run 72; MILESTONE_B_FILTERS Section 58.

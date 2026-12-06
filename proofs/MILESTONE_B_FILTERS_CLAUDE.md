@@ -2394,3 +2394,36 @@ Script: audits/scripts/audit_r1190_r1197_spw.py (modes hd, sp2, sup). Details: a
 5. Lemma LAM (R283) and Lemma GRP (R284): no gap found; MINOR annotations in Sections 55 and 56 (1 + o(1) in the
    iid-label limit; the factor 1/(1 - p1) belongs to the singleton comparison, not to the Russo step).
 
+
+## 58. Round 1199: additive accounting of levels (Lemma ADD, R286) and two-level sunflower DNFs (computation)
+Alignment (audit run 72): R280 (SP2) holds with constant 4 in place of 2 via the auditor's Lemma PM; R284 for singleton
+groups reads C_g <= C_UNI/(1 - p1).
+Lemma ADD. On SPW let D be organised as a hierarchy of groups (levels l = 0..L; level-0 groups are the top cores with
+their links; a level-l group is a core S plus its link family of level-(l+1) groups; level-L groups are terms). For a
+direction j let piv_l(j) be the expected number of level-l groups that are PIVOTAL along j inside their parent (the parent
+core present, no sibling satisfied, the group created by j). Then
+  E D(X + e) - E D(X) <= sum_l C_l^cr * (sum_j beta_j piv_l(j)) / n_beta + sum_l Err_l,
+where C_l^cr is the term-level creation constant of the level-l patterns (UNI type) and Err_l is the expected number of
+planted-pair creations at level l that are not pivotal (another sibling already satisfied), so that the losses ADD over
+levels instead of multiplying. By Russo, sum_j beta_j piv_l(j) = d/dp of the expected number of satisfied level-l groups
+whose parent is otherwise unsatisfied, which integrates to at most Lambda_l^piv / Delta with Lambda_l^piv <= Lambda_l.
+Proof. D(X + e) - D(X) = 1 forces a chain: a top group created by e, inside it either the core completed by e with a
+link already satisfied (level-0 core creation) or a link created by e while the core is present and no sibling link is
+satisfied (pivotal at level 1), and so on down to a term. Each such chain is counted once at the level where e lies in
+the core of the created group; compare planted and host pivotal creations at that level by the label transfer (UNI,
+term-level constant), keeping the non-pivotal planted creations as Err_l. Sum over levels; Russo and p-integration as in
+LAM. []
+So the multiplicative loss of R285 is replaced by sum_l (C_l^cr Lambda_l^piv / (Delta n_beta) + Err_l); the bound is
+useful when the pivotal counts Lambda_l^piv are small (spread links: a link is pivotal only if its siblings are absent)
+and Err_l is controlled by the local Janson parameter of level l (Err_l <= Delta_l times the planted creation count at
+level l).
+Computation (experiments/s41/r1199_two_level.py, output r1199_out.txt; SPW m = 80, q = 4, w_a = 0.3, rho = 0.5; terms =
+triangle core + edge to a new vertex v + edge from v; 1500 samples, two independent runs of the estimator):
+r = 3 cores, 5 links, 8 petals: n * disc 0.49 (rerun 0.25), lambda 0.34, Lambda_top 0.067, Lambda_mid 0.125;
+r = 3, 10 links, 8 petals: 0.29 (0.27), 0.56, 0.064, 0.226; r = 6, 5 links, 8 petals: 0.49 (0.73), 0.69, 0.136, 0.237;
+r = 3, 5 links, 20 petals: 0.27 (0.31), 0.98, 0.078, 0.137. So n * disc / Lambda_top lies between 3.43 and 7.33, the same
+range as for one-level sunflowers (4.74-5.66, r1197), not the product of two level constants (about 25): in these
+examples the per-level constants do not multiply, consistent with the additive accounting of Lemma ADD. (The two runs
+of the estimator differ by up to a factor 2 at this sample size; the conclusion uses only the range.)
+Bearing: direct (removes the multiplicative per-level loss in favour of additive pivotal counts; numerical evidence on
+two-level hierarchies).
