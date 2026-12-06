@@ -1,0 +1,6 @@
+M=1: 3 monotone functions, 3 distinct level-count vectors; max ratio R = 0.0000 at q = 0.095, counts [0, 1] (0.0s)
+M=2: 6 monotone functions, 5 distinct level-count vectors; max ratio R = 0.4088 at q = 0.210, counts [0, 0, 1] (0.0s)
+M=3: 20 monotone functions, 10 distinct level-count vectors; max ratio R = 0.9158 at q = 0.950, counts [0, 0, 0, 1] (0.0s)
+M=4: 168 monotone functions, 26 distinct level-count vectors; max ratio R = 1.5680 at q = 0.875, counts [0, 0, 0, 0, 1] (0.0s)
+M=5: 7581 monotone functions, 96 distinct level-count vectors; max ratio R = 1.9791 at q = 0.855, counts [0, 0, 0, 0, 0, 1] (0.0s)
+M=6: 7828354 monotone functions, 553 distinct level-count vectors; max ratio R = 2.1212 at q = 0.150, counts [0, 6, 15, 20, 15, 6, 1] (17.3s)

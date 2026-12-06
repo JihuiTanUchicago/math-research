@@ -580,7 +580,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (twins F170 do not exist in G(n, p); elevation F171: the planted clique's vertices have elevated degree, quantify).
    Next pequalnp recheck in round 1234.
 
-66. ACTIVE from round 1235 (budget 10 rounds, 1235-1244): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+66. CLOSED in round 1244 (budget 10 rounds, 1235-1244; summary: Section 104 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R301-R307, F173-F175, C1243', audits 77-78): JOINT with the ChatGPT line (ChatGPT results taken as correct):
    (SPR) in marginal form: for every monotone m of polynomial size and p in the window,
    Pr[m(G(n, p') + E(K)) = 1] <= Pr[m(G(n, p + delta)) = 1] + tau/N with delta N = (log N)^(O(1)) small enough that
    delta/Delta <= tau/N fails only by polylog (precise budget to be fixed in round 1235: Lemma RDOM needs delta/Delta <= tau/N,
@@ -589,3 +589,12 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    arguments (R297 adapted to structured versus random sprinkling); (ii) identify the class of monotone functions for
    which the planted clique beats random sprinkling at second order (degree-type) and bound it; (iii) relate (SPR) to the
    ChatGPT round-25 scalar sprinkling approximation lemma (premise). Next pequalnp recheck in round 1244.
+
+67. ACTIVE from round 1245 (budget 10 rounds, 1245-1254): Conjecture C1243' (second-derivative sharp-threshold inequality for
+   monotone functions: |phi''(q)| q(1-q) <= C phi'(q) sqrt(M (1 + log^+(1/phi'(q))))), as a self-contained analytic problem with
+   direct bearing (it gives single-star (SPR), R307), together with the multi-vertex extension (measure change MC' of R304).
+   First rounds: (i) prove C1243' or find a counterexample beyond M = 6 (random and structured monotone functions for M up to
+   30: thresholds of weighted sums, compositions, tribes, recursive majority); (ii) attempt a proof via phi'' = sum_{i != j}
+   E[D_i D_j g], the 0/1 functions D_i g and level-2 inequalities (Talagrand-type L1-L2 bounds, hypercontractivity);
+   (iii) state the two-star (multi-vertex) analogue of Lemma STAR. JOINT with the ChatGPT line. Next pequalnp recheck in
+   round 1254.

@@ -832,3 +832,4 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - (SPR) marginal form (round 1234): Pr[m(G(n, p') + E(K)) = 1] <= Pr[m(G(n, p + delta)) = 1] + tau/N; the joint coupling of Section 93 is not needed (best coupling of indicators). r1234: for max-degree thresholds delta = 0 fails (N * defect 7841-179100 at n = 200-100000) and a few hundred extra random pairs absorb it.
 
 - C1243 (round 1243, item 66): second-derivative sharp-threshold inequality: for every monotone g on M bits and q in (0,1), |phi''(q)| <= C phi'(q) sqrt(M log(e/phi'(q)))/(q(1-q)), phi(q) = mu_q(g). Consistent with thresholds, ANDs, tribes, dictators (orders). With R306 it gives single-star (SPR) (R307).
+- C1243' (round 1244, corrected form of C1243, which is ill-posed (F175)): |phi''(q)| q(1-q) <= C phi'(q) sqrt(M (1 + log^+(1/phi'(q)))) for every monotone g on M bits; exhaustive maximum of the ratio over all monotone functions with M <= 6: 0.6292 (r1244).

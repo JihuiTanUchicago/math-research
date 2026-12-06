@@ -4104,3 +4104,29 @@ the comparison needs sup_[p', q1] phi' <= C (1 + phi'(p)), which holds when phi'
 a^3 N = kappa^3 / (2n). []
 Bearing: direct (conditional): the single-star case of (SPR) follows from one analytic inequality (C1243); the triangle-closing
 signal adds no new order for local statistics.
+
+## 104. Round 1244: exhaustive test of C1243 for M <= 6 (computation); corrected form C1243'; closing item 66
+Computation (experiments/s41/r1244_c1243_search.py, r1244_out.txt and r1244b_out.txt; all monotone Boolean functions on M <= 6
+variables, 7,828,354 for M = 6, reduced to 553 distinct level-count vectors; phi, phi', phi'' exact; 197-point q grid).
+(1) C1243 as stated is ill-posed: log(e/phi') is negative when phi' > e (e.g. AND of M bits near q = 1, OR near q = 0), and the
+ratio blows up; max of |phi''| q(1-q) / (phi' sqrt(M log(e/phi'))) over the grid (where defined): 0.4088 (M = 2), 0.9158 (3), 1.568 (4),
+1.979 (5), 2.121 (6), at AND / OR. F175 records this.
+(2) Corrected form. With L(phi') = 1 + max(0, log(1/phi')) in place of log(e/phi'):
+    max over monotone g on M bits and q of R = |phi''(q)| q (1 - q) / (phi'(q) sqrt(M L(phi'(q)))):
+    0.0000 (M = 1), 0.4088 (2), 0.5319 (3), 0.5866 (4), 0.6142 (5), 0.6292 (6);
+    maximisers: AND of all M bits (M = 3, 4, 6), the symmetric OR-like vector (0, 5, 10, 10, 5, 1) (M = 5), AND of 2 bits (M = 2).
+For AND of M bits, R = (M - 1)(1 - q) / sqrt(M (1 + log^+(1/(M q^(M-1))))), bounded by an absolute constant uniformly in M
+(at constant q it is about (1 - q)/sqrt(log(1/q)) <= 1; for q = 1 - c/M it is about c/sqrt(M)); thresholds and tribes have
+R = O(1) by the order checks of Section 103.
+Conjecture C1243' (corrected). There is an absolute constant C (numerically C >= 0.6292 is needed) such that for every monotone
+g on M bits and q in (0, 1): |phi''(q)| q (1 - q) <= C phi'(q) sqrt(M (1 + log^+(1/phi'(q)))).
+R307 is restated with C1243' (the factor sqrt(log(e/phi')) becomes sqrt(1 + log^+(1/phi'))); its conclusion is unchanged.
+Closing summary of item 66 (rounds 1235-1244). Results: R301 (SDNF: Harris domination of single-pair completions; audit 77 no
+gap), R302 (SMON, all monotone functions; audit 78 no gap), R303 (VB, exact vertex-exposure identity, corrected; audit 78 no
+gap), R304 (SXC, star excess = cherry second differences; no gap), R305 (RCH, budgeted relative condition; no gap),
+R306 (STAR, single-star functions; comparison clause restricted after audit 78), R307 (D2S, conditional on C1243 / C1243').
+Failed: F173 (union bound over multi-pair completions), F174 (absolute / budget-free cherry conditions), F175 (C1243 ill-posed
+as stated). Computations r1236-r1244. Status of (SPR): proved for single-pair completions (all monotone functions) and for
+sparse DNFs; reduced exactly to cherry excess plus measure change; the relative condition holds asymptotically for every
+star-local family tested (rate (log n)^3.5/sqrt(n)); single-star case conditional on C1243'. Open: multi-vertex functions
+(measure change MC'), C1243', hypothesis (S).

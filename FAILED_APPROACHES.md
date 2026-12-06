@@ -1054,3 +1054,9 @@ For m = [max degree >= theta] (polynomial-size monotone), the averaged absolute 
 Theta(sqrt(log n)/n^(3/2)), exceeding the required 6 tau/((1-p')^2 kappa^3 N) by Theta(kappa^3 sqrt(n log n)/tau); even the signed
 cherry term gives N * CH = Theta(kappa^3 log n) > tau (consistent with r1234). So (SPR) cannot be proved through J_abs, nor at
 delta = 0. Replaced by the budgeted relative condition of Lemma RCH (R305): N * int (CH + MC') <= tau (1 + Delta min I(m)).
+
+## F175 (round 1244): Conjecture C1243 as stated (item 66)
+|phi''| <= C phi' sqrt(M log(e/phi'))/(q(1-q)) is ill-posed: log(e/phi') < 0 when phi' > e (AND near q = 1, OR near q = 0), and on
+the defined range the ratio grows with M (0.41, 0.92, 1.57, 1.98, 2.12 for M = 2..6, maximised at AND / OR; r1244). Replaced by
+C1243' with 1 + log^+(1/phi'), for which the exhaustive maximum over all monotone functions with M <= 6 is 0.6292 and AND is
+bounded uniformly in M.
