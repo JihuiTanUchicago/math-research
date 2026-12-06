@@ -207,3 +207,30 @@ multiplication tensor of a finite extension of an infinite perfect field via int
 3.7 gives Q_{F_q}(T_{d,F_{q^n}}) >= n / (48 d^2 q). The interpolation lower bound of R239 (ii) very likely overlaps
 Proposition 3.1; whether the upper bound ceil(n/2) appears there could not be checked. R239 is to be read as
 "lower bound probably known (Chen-Ye Prop. 3.1), upper bound novelty unverified".
+
+## 7. Round 1092: C1090 for two factors (R240)
+
+Unit lemma (any finite-dimensional commutative F-algebra A of dimension n). If (x_i, y_i)_{i <= r} is a witness
+(Section 5 criterion) and some x_i or some y_j is a unit of A, then r <= (n + 1)/2.
+Proof: as R239 (i): for j != i, y_j lies in x_i^{-1} W, dimension n - r, and the y_j are independent. QED.
+
+Restriction-to-a-factor lemma. Let A = K_1 x ... x K_m and suppose every x_i and every y_i of a witness is supported on a
+single factor. Let I_t be the pairs with x_i, y_i in K_t (x_i y_i != 0 forces both on the same factor). Then for each
+t the pairs in I_t form a witness in the field K_t: the off-diagonal products x_i y_j (i != j in I_t) lie in W cap K_t,
+and the diagonal products are independent modulo W, hence modulo W cap K_t. By R239 (i), |I_t| <= ceil(n_t / 2), so
+r <= sum_t ceil(n_t / 2).
+
+Theorem (R240). For fields K_1, K_2 over F (any F, any degrees n_1, n_2),
+  Q_F(Mult_{K_1 x K_2}) <= ceil(n_1/2) + ceil(n_2/2),
+with equality whenever both R239 (ii) lower bounds apply (direct sum), e.g. F infinite and K_t / F simple.
+Proof. If a witness contains a unit, r <= floor((n + 1)/2) <= ceil(n_1/2) + ceil(n_2/2) (n = n_1 + n_2; check the
+parities). Otherwise every x_i, y_i is a nonzero non-unit of K_1 x K_2, i.e. supported on exactly one factor, and
+the restriction-to-a-factor lemma applies. QED.
+This generalises R239 (iii) and agrees with all exact F_2 values of round 1091 for two factors (F_4 x F_8 = 3,
+F_8 x F_8 = 4, F_4 x F_16 = 3).
+
+Where the general case (m >= 3) is blocked: a non-unit can be supported on several factors (e.g. x_i on {1, 2}, y_i on
+{2, 3}), so neither lemma applies; products x_i y_j then mix factors and W need not split along the factors. A proof
+needs a relative unit lemma for the idempotent e_S of the support of x_i: e_S y_j lies in (e_S x_i)^{-1} e_S W, but
+dim e_S W is not controlled by r. F_4^3 (where m = 3) remains the smallest unsettled case.
+Bearing on P vs NP: calibration only.
