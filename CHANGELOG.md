@@ -2552,3 +2552,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1208 (item 63): computation r1208 (saturation pattern of cyclotomic hosts: single vs two-class omission); MILESTONE_B_FILTERS Section 67.
 - Round 1209 (item 63): F168 (square-order cyclotomic hosts codegree-elevated), computation r1209; MILESTONE_B_FILTERS Section 68.
 - Round 1210 (item 63): computation r1210 (bitset scan of prime-order cyclotomic hosts; 5 selected VTW hosts with k up to 21); MILESTONE_B_FILTERS Section 69.
+- Round 1211 (item 63): R287 (Lemma VLAM, count layer on VTW with orbital constants about 1); random blob labels necessary; MILESTONE_B_FILTERS Section 70; experiments/s41/r1211_*.

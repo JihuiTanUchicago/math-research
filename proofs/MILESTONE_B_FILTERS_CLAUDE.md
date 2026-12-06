@@ -2727,3 +2727,31 @@ numbers of order d and clique numbers of generalized Paley graphs, beyond curren
 Bearing: direct (positive at the computational level: the tension suspected in round 1209 is absent in prime order; VTW
 hosts with k up to 21 and positive margins exist; C1202 reduces to an infinitude-of-selected-primes statement plus the
 rooted statistics beyond edges).
+
+## 70. Round 1211: VTW needs random blob labels; orbital pattern constants are about 1 (Lemma VLAM, R287)
+Remark (random labels are necessary). If the blob assignment of the VTW blow-up were FIXED, the monotone DNF
+OR_{uv of planted type} x_uv (all pairs between non-adjacent distinct blobs, a fixed set) would be 0 on X and 1 on Y:
+discrepancy 1. So VTW must use a uniformly random assignment of the m vertices to the blobs (equivalently a uniformly random
+labelling by V(H) with equal blob sizes), exactly as CW / SPW use a random partition; all statements below are for random
+labels. The labels are then hidden, and since H is vertex-transitive every vertex has the same label-marginal behaviour
+(no degree-type label revealing as in F166/F167); pair TYPES (orbitals) are still inferable from X, but a monotone circuit
+can only certify presence of structure, and planted-type pairs are characterised by absence of edges between their blobs.
+Lemma VLAM (transfer of LAM, R283, to VTW). On a VTW blow-up of a vertex-transitive host H (random labels, density p uniform
+on [p0, p1] on adjacent blob pairs), define for a pattern P its orbital constant
+  C_P(H) = [sum_{ab in E(P)} avg_{x in non-edge orbital} hom(P - ab; a -> 0, b -> x)] / [same with the edge orbital].
+Then every monotone DNF D whose term patterns P satisfy C_P(H) <= C has E D(X + e) - E D(X) <= C lambda(p1) / (Delta n_H),
+lambda the expected number of satisfied terms and n_H the number of host pairs.
+Proof. As LAM: discrepancy <= expected number of terms completed by the planted pair; with random labels, the planted
+creation rate of a term with pattern P is proportional to the numerator of C_P(H) (labels of the term's vertices are a
+uniformly random injective labelling, homomorphisms up to o(1)), and the average host creation rate to the denominator;
+Russo for the term count and integration over p conclude. []
+So on VTW the role of the label transfer (UNI) is played by a property of the HOST: the orbital constants C_P(H).
+Computation (experiments/s41/r1211_vtw_constants.py, output r1211_out.txt; exact homomorphism counts on the five selected
+hosts, all connected patterns on 3 and 4 vertices, every edge as the planted position): max C_P(H) = 1.0124 (p = 61, d = 6,
+attained at K_4), 1.0000 (p = 89, d = 4), 1.0000 (p = 97, d = 6), 1.0206 (p = 109, d = 6, at K_4), 1.0000 (p = 233, d = 4);
+max rooted ratio (non-edge orbital / best edge class) = 1.0000 on all five hosts (attained by the degree-type pattern, where
+the two orbitals tie exactly).
+So for small patterns the orbital constants are 1 + O(0.02): VLAM gives discrepancy (1 + o(1)) lambda/(Delta n_H) for DNFs
+of 3-4-vertex terms, the best constant of any witness so far (SPW: C_UNI = 2 max(1, 1/rho)/(w_a (1 - w_a))).
+Bearing: direct (the count layer transfers to VTW with constant about 1; the remaining issues are the same as on SPW minus
+the label revealing: large-lambda DNFs (grouping) and the second-order / general-circuit statement C1179).
