@@ -682,3 +682,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R264 <- Markov-type alternation counting (classical), Lemma ASM (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 11), Fischer's inverter (external).
 - R265 <- R264 (a), Lemma PAD (Section 15), Fischer's construction (external), de Rezende-Vinyals monotone lower bound (external, CCC 2025).
 - R266 <- Lemma BR (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 20), Turan's theorem (classical), Cavalar-Kumar-Rossman clique lower bound (external), R264 (for the symmetric-NOT corollary).
+- R267 <- ChatGPT round 24 simultaneous-sprinkling theorem (premise by user instruction), McDiarmid's inequality (classical), Lemmas CW1 and UNB (proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 22, 23).

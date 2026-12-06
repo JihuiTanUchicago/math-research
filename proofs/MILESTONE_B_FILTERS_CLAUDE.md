@@ -900,3 +900,42 @@ the joint law lies in a band of positive slope, so the boundary meets the band i
 O(1/(n width)): two monotone statistics jointly give O(1/n), not O(1/sqrt n).
 Bearing: direct (C1162 route (a): base case nearly complete; the identifiable giant part does not help these monotone
 statistics).
+
+## 26. Round 1167: the round-24 sprinkling composition theorem holds for the CLIQUE witness (Theorem SPR-CW)
+Premise (ChatGPT round 24, proofs/MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md, taken as correct): primitives
+g_j monotone with guards g_j = 0 if |x cap B_j| < a_j, g_j = 1 if |x cap B_j| > b_j, |B_j| >= beta r, J <= r^c,
+w = max (b_j - a_j + 1), G any monotone outer function with positive certificates of size <= C; then
+E_P g - E_N g <= O((w + log(C+1))/r) + O(J exp(-c r)).
+Inspection of its proof (Sections 2a-2c there): the hyperplane structure enters ONLY in step 2a ("every large probe has
+>= alpha r available coordinates A cap B_j, A = H_u minus X, with probability 1 - J exp(-Omega(r))", proved from
+independence of the mask bits on min(|B_j|, t) coordinates). Steps 2b (sprinkling inside A, certificate saturation:
+uses only that Y = X + e differs in one coordinate and monotonicity) and 2c (Z given the structure is a p'-thinning of
+the same host; integrate the density shift: <= q / Delta) are generic. In particular the law of e (hence the outside
+density, T5) never enters.
+Theorem SPR-CW. For the CLIQUE witness CW (balanced or giant-part partition; p uniform on an interval of length Delta
+inside (0, 1); n = C(m, 2) pair coordinates), with the same primitives (|B_j| >= beta n), J <= n^c and certificate
+bound C:
+  E g(X + e) - E g(X) <= O_{alpha, beta, Delta}((w + log(C + 1))/n) + O(J exp(-c m)) + Pr[f(X + e) = 0].
+Proof. Only step 2a must be redone. Fix B = B_j. (i) E |B cap H_pi| >= c0 |B| with c0 = 1 - alpha^2 - (1-alpha)^2/(k-2)
+(balanced: 1 - 1/(k-1)) >= 1/2 for alpha <= 1/2, since each pair is inter-part with probability c0 up to o(1).
+(ii) |B cap H_pi| is a function of the m vertex labels; changing one label changes it by at most d_B(v) <= m, so by
+McDiarmid (with the equipartition handled by the standard switching version, or vertices labelled independently)
+Pr[|B cap H_pi| < c0 |B| / 2] <= exp(-c0^2 |B|^2 / (8 sum_v d_B(v)^2)) <= exp(-c0^2 beta n / (16 m)) = exp(-Omega(m)),
+using sum d_B(v)^2 <= 2 |B| m. (iii) Given pi, the available set A cap B = (B cap H_pi) minus X is a (1 - p)-thinning of
+B cap H_pi with 1 - p >= 1 - p1 > 0, so |A cap B| >= (1 - p1) c0 |B| / 4 with probability 1 - exp(-Omega(n)). Union bound
+over J <= n^c probes: Good holds with probability 1 - J exp(-Omega(m)). Steps 2b and 2c then go through verbatim with r
+replaced by n and the availability constant alpha' = (1 - p1) c0 beta / 4; finally condition on f(X + e) = 1
+(Lemma CW1 (c), or Lemma UNB). []
+Computation (experiments/s41/r1167_probe_availability.py, output r1167_out.txt; giant part alpha = 1/2, beta = 0.1,
+worst natural probe = clique on the smallest vertex set with C(u, 2) >= beta n, 20000 partitions): fraction of
+partitions with |B cap H_pi| below half its mean: 0.00300 (m = 40), 0.00025 (m = 80), 0 (m = 160), 0 (m = 320); minimum
+ratio |B cap H_pi| / |B| = 0.154, 0.342, 0.439, 0.509; the mean ratio is about 0.71 to 0.73. Consistent with
+exp(-Omega(m)).
+Consequences. (a) F158 is circumvented for this theorem: the needed input is concentration of |B cap H_pi| over the
+vertex labels, not t-wise independence of the mask. (b) T5 is irrelevant here (the law of e does not enter), so the
+balanced CW works as well as the giant-part version for large probes. (c) The error term J exp(-c m) is exp(-Omega(sqrt n))
+for polynomial J: negligible at the B-scale. (d) For C = polylog(n) and w = polyloglog(n) the bound is at the B-scale
+O(polyloglog/n) for the CLIQUE witness, exactly as ChatGPT states for the matroid witness. So route (a) of C1162 now
+covers the large-probe composition class; small probes are covered by Lemma SP / Claim GR.
+Bearing: direct (transfers the strongest proved ChatGPT composition theorem to CLIQUE; the remaining gap for milestone B
+is the same as on the matroid side: all polynomial-size monotone circuits, not only probe compositions).
