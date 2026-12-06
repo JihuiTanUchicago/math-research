@@ -1000,3 +1000,6 @@ proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 38.
 
 ## F164 (round 1181): uniform host-domination constant for (k-1)-colourable patterns (uniform Conjecture PC)
 Bridge patterns P_N (two complete (k-1)-partite blocks with a big part of size N joined by an edge between the big parts) have C_{P_N} of order (alpha/x)^N / N (R270), so no constant bounds C_P over all (k-1)-colourable patterns, and (*) cannot hold with C = polyloglog(n) for all circuits of size n^(omega(log log log n)). The target must be (*) with C(s) of size (alpha/x)^(O(log s / log n)). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 40.
+
+## F165 (round 1186): giant-part CLIQUE witness at the B-scale (route (a) of C1162 with CW)
+A degree-gated local codegree test at one vertex (R275) has discrepancy Theta(1/(q m)) = n^(-1/2 + o(1)) and host influence O(1/m^2): host domination (*), C1179 and the B-target are false for this witness, so Theorem CT60 is vacuous. Generic cause: a planted pair inside a part of a (k-1)-partite host has codegree larger than every host edge at its endpoints by p^2 times a part size, and p-mixing only costs a window factor 1/q. Missed earlier because all tested classes were global or fixed-set indicators. A B-scale CLIQUE witness must equalise the codegree of the planted pair. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 45.

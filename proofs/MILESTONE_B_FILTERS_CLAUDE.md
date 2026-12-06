@@ -1883,3 +1883,47 @@ different cores, which is again of JH type one level up (cores as terms). So the
 a recursive spread decomposition with a bounded number of levels per term size, each level costing omega e^Delta.
 Bearing: direct (first statement covering all monotone DNFs, with explicit spreadness costs; it isolates omega, the
 label-revealing weight variation, as the one parameter with no counterpart on the matroid side).
+
+## 45. Round 1186: a degree-gated local codegree test breaks the giant-part CLIQUE witness at the B-scale (Lemma LCT, R275; F165)
+Test. Fix a vertex v and thresholds theta, theta2 tuned at p* = p0 + Delta/2:
+  g_v(x) = [deg_x(v) >= theta]  OR  OR_u ( x_vu AND [codeg_x(v, u) >= theta2] ),
+theta between the giant degree p*(1 - alpha) m and the small degree p*(1 - (1 - alpha)/q) m, theta2 between the
+giant-small codegree p*^2 (1 - alpha)(1 - 1/q) m and the giant-giant codegree p*^2 (1 - alpha) m. g_v is monotone and has
+polynomial size (threshold gates over m and m^2 inputs, or sorting networks).
+Lemma LCT. On the giant-part witness (alpha in [1/2, 1), q = k - 2, p uniform on [p0, p0 + Delta]), if
+m >= C q^2 log m / (p0^4 (1 - alpha)^2), then
+  E g_v(X + e) - E g_v(X) >= c(alpha, p0) / (q Delta m),
+while the average host-direction influence of g_v is O(1/(q Delta m^2)) (only O(m) host pairs at v can flip it, plus
+O(m) codegree-critical pairs inside N(v), each with probability O(1/sqrt(m)) of being critical). Hence (*) fails for
+g_v by a factor of order m, and the B-target (discrepancy polyloglog(n)/n, n = C(m, 2)) fails by a factor
+m / (q polyloglog(n)) = n^(1/2 - o(1)).
+Proof. Condition on v giant (probability alpha) and on p in the window W = {p : p^2 (1 - alpha)(1 - 1/q) m + t < theta2 <
+p^2 (1 - alpha) m - t}, t = C sqrt(m log m); W has length >= c p0 / q once the hypothesis holds. Then deg(v) is
+Bin(|small|, p) with mean p (1 - alpha) m, below theta by Theta(m) (the small degree is about twice as large), and every
+present neighbour u of v is small with codeg(v, u) concentrated below theta2 (Chernoff and a union bound over m
+neighbours); so g_v(X) = 0 with probability 1 - o(1). Every giant u != v has codeg(v, u) concentrated above theta2, and
+adding vu does not move deg(v) past theta; so g_v(X + vu) = 1. Since e is uniform among the C(alpha m, 2) giant pairs,
+Pr[e meets v | v giant] = 2/(alpha m). Altogether the discrepancy is >= alpha * (c p0/(q Delta)) * (2/(alpha m))
+(1 - o(1)). For host directions, g_v(X) = 0 forces v giant and p in or below W; a host pair flips g_v only if it is
+at v (then u is small and stays below theta2 except with probability o(1)) or lies inside N(v) and raises a codegree
+that sits exactly at theta2 - 1 (point mass O(1/sqrt(m)) per neighbour, O(m) host pairs per neighbour, |N(v)| = O(m)),
+so sum_{j in H} Inf_j = O(m^(3/2)) * O(1/sqrt(m)) / ... = O(m), i.e. avg_H Inf = O(1/m) * (1/|H|) * m = O(1/m^2). []
+Computation (experiments/s41/r1186_local_codegree.py, output r1186_out.txt; k = 5, alpha = 0.5, p uniform on [0.4, 0.6];
+discrepancy computed exactly given X by counting flipping giant pairs): m = 1000: discrepancy 4.228e-04 (n * disc
+= 211.2, m * disc = 0.423), average host influence 5.175e-07; m = 2000: 2.813e-04 (n * disc = 562.3, m * disc = 0.563),
+1.865e-06; m = 3000: 2.247e-04 (n * disc = 1010.7, m * disc = 0.674), 7.300e-07; k = 6, m = 2000: 1.816e-04 (n * disc
+= 363.0), 4.121e-07. So n * discrepancy grows linearly in m, and the ratio avg_G Inf / avg_H Inf is in the hundreds.
+F165 and consequences. (1) Host domination (*) and C1179 are FALSE on the giant-part CLIQUE witness, already for a
+depth-2 monotone threshold circuit of polynomial size; Theorem CT60 is vacuous (its hypothesis fails) and route (a) of
+C1162 with this witness is closed. (2) Why the earlier rounds missed it: every tested class was global (counts,
+probes, pattern counts, random circuits) or used fixed-vertex-set indicators (Lemma RC); the failure is a LOCAL
+narrow gate (exactly the HYB / narrow-critical-gate obstacle) that uses the revealed labels (Lemma LR) through a degree
+gate. Lemma GATE and R268/R269 are not contradicted (g_v is not a combination of bounded-C_P count thresholds; its
+codegree gate is a count of a pattern with a FIXED vertex, whose first-order constant is of order m). (3) The mechanism
+is generic for planted within-part pairs in a (k-1)-partite host: a within-part pair has codegree larger than every
+cross pair at the same vertex by p^2 times a part size, which is >> sqrt(m) whenever parts have size >> sqrt(m log m);
+p-mixing costs only the window factor 1/q. Any repaired CLIQUE witness must equalise the codegree of the planted pair
+with the codegrees of the host edges at its endpoints (or make parts of size O(sqrt m), which conflicts with
+k <= log m).
+Bearing: direct and negative (refutes the target inequality for the giant-part witness; identifies codegree
+equalisation as a necessary property of any B-scale CLIQUE witness).

@@ -1,0 +1,4 @@
+m=1000 k=5 alpha=0.5 p in [0.4,0.6000000000000001] T=400: discrepancy 4.228e-04 (n*disc = 211.2, m*disc = 0.423); avg host influence 5.175e-07; Pr[v giant] 0.50; Pr[g(X)=0] 0.27; theta 333, theta2 105
+m=2000 k=5 alpha=0.5 p in [0.4,0.6000000000000001] T=300: discrepancy 2.813e-04 (n*disc = 562.3, m*disc = 0.563); avg host influence 1.865e-06; Pr[v giant] 0.51; Pr[g(X)=0] 0.29; theta 666, theta2 209
+m=3000 k=5 alpha=0.5 p in [0.4,0.6000000000000001] T=200: discrepancy 2.247e-04 (n*disc = 1010.7, m*disc = 0.674); avg host influence 7.300e-07; Pr[v giant] 0.53; Pr[g(X)=0] 0.33; theta 1000, theta2 313
+m=2000 k=6 alpha=0.5 p in [0.4,0.6000000000000001] T=300: discrepancy 1.816e-04 (n*disc = 363.0, m*disc = 0.363); avg host influence 4.121e-07; Pr[v giant] 0.49; Pr[g(X)=0] 0.25; theta 687, theta2 219
