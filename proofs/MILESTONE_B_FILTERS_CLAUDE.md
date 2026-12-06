@@ -3363,3 +3363,26 @@ n^(O(1)) 2^(O(t)) = n^(O(1)) for t <= log2 n, so C1225 is restated with size n^(
 with constants allowed to depend on c).
 Bearing: direct (the planted-clique target has polynomial slack in the elevation of planted-edge influences; the natural
 statistics are far below the target; the size class is polynomial).
+
+## 86. Round 1227 (item 65): planted-edge elevation of local monotone statistics (computation); position of C1225 in the literature
+Literature (web search). Rossman (FOCS 2010 / SICOMP 2014): the average-case complexity of k-CLIQUE on monotone circuits is
+n^(k/4 + O(1)) (constant k, threshold density, constant success probability). Rossman, Correlation bounds against
+monotone NC1 (CCC 2015): the average-case k-CYCLE problem is 1/2 + 1/poly(n) hard for monotone formulas (mNC1). C1225
+asks for much more on the circuit side: advantage <= (log n)^(o(1))/n against monotone CIRCUITS of polynomial size, for a
+planted K_k with k = Theta(log n) in dense G(n, p) under a density mixture. Known correlation bounds at inverse-polynomial
+advantage are for formulas (mNC1); for circuits only constant-advantage average-case bounds are known. C1225 is therefore
+a correlation-bound statement beyond the current literature (consistent with milestone B being open).
+Computation (experiments/s41/r1227_local_elevation.py, r1227_out.txt; p0 = 0.5, Delta = 0.1, p = 0.55; C_n = shift per
+planted edge / shift per average edge, equivalent-density-shift approximation; n = 400, 800, 1600 with 60, 30, 10 samples):
+  edges 0.452, 0.454, 0.452 (= 1 - p, exact first order); max rooted triangles 1.377, 1.524, 0.842; max codegree 1.984,
+  1.749, 0.000 (n = 1600: no change in 10 samples); max degree-of-degree 0.654, 0.586, 0.349; max two-level
+  (neighbours with many common neighbours) 1.140, 1.464, 1.293.
+  Slack Delta n / k^2 at these sizes: 0.059, 0.095, 0.166 (below 1).
+Reading. Local monotone statistics have planted-edge elevation C_n = O(1) (0.35-1.98 here), not growing with n, while
+the slack allowed by Lemma HYB grows like Delta n / log^2 n; but at n <= 1600 the slack is below 1, so the target is not
+testable numerically at accessible sizes (it needs n of order k^2 / Delta, i.e. n >= 10^4 for these k). No statistic
+found exploits the planted clique beyond a constant factor per planted edge; what a proof must exclude is a polynomial-size
+circuit whose planted-edge pivotal probability grows polynomially, which requires detecting the clique structure itself
+(non-local, Rossman-type lower bound at advantage 1/n).
+Bearing: direct calibration for C1225 (no counterexample among local statistics; the open core is a correlation bound for
+polynomial-size monotone circuits at advantage n^(-1) (log n)^(o(1))).
