@@ -2560,3 +2560,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1216 (item 64): computation r1216 (two-level whole-event groups on VTW: C_top about 0.91-1.20); correct whole-event form of the recursion; MILESTONE_B_FILTERS Section 75.
 - Round 1217 (item 64): R289 (Lemma JHV, analytic group constants on VTW with factor e^(2 lambda^max)); MILESTONE_B_FILTERS Section 76.
 - Round 1218 (item 64): R290 (Lemma LW, label weight on VTW: core bound and locality); MILESTONE_B_FILTERS Section 77.
+- Round 1219 (item 64): R291 (Lemma SFV, exact sunflower formula on VTW); computation r1219; MILESTONE_B_FILTERS Section 78.

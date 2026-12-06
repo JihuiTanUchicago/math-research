@@ -2977,3 +2977,35 @@ the exact product formula of Lemma SF (R273 / SF', no inclusion-exclusion) shoul
 'no other petal' factor is common to planted and host directions given the core labels.
 Bearing: direct (removes the exponential label-weight loss: the label weight costs at most 1/(1 - p1^(e(core))) for
 core-grouped events on VTW; the remaining loss is local Janson inside groups, handled exactly for sunflowers by SF).
+
+## 78. Round 1219: the exact sunflower formula on VTW (Lemma SFV, R291)
+Setting. VTW blow-up of a selected host H, labels uniform, edge probability p1 * A[label, label] between blobs. A sunflower
+group event E = [K subset of X] AND OR_{i <= s} [P_i subset of X], core K, petals P_i pairwise edge-disjoint, edge-disjoint
+from K, with private vertex sets Z_i (Z_i disjoint from each other and from V(K)).
+Lemma SFV. (a) Exact product: Pr[E | L] = Pr[K | L] (1 - prod_i (1 - Pr[P_i | L])).
+(b) Petal pair j in P_i: the creation probability is Pr[K | L] Pr[P_i - j | L] F_i(L), F_i = prod_{i' != i}(1 - Pr[P_i' | L]);
+    F_i depends only on the core labels and the labels of Z_{i'} (i' != i), which are uniform given the core labels up to
+    O(1/m). Hence the planted / host ratio of the petal-position discrepancy is at most
+    rho_pet(H) = max over core labellings of E[Pr[P_i - j | L] | core, planted type] / E[... | core, host type].
+(c) Core pair j in K: the creation probability is Pr[K - j | L] (1 - prod_i (1 - Pr[P_i | L])); since 1 - (1-a)^s over
+    1 - (1-b)^s is at most max(1, a/b), the ratio is at most C_pat(K)(H) * max(1, rho_cod(H)), rho_cod the ratio of the
+    petal-completion probabilities for the two orbital types of j (for single-vertex petals: the codegree ratio).
+(d) Hence C_sunflower(H) <= max(rho_pet(H), C_pat(K)(H) max(1, rho_cod(H))) (1 + O(1/m)), with no inclusion-exclusion
+    and no label-weight factor (the factor 1/(1 - p1^(e(K))) of R290 is not needed: the core indicator multiplies both
+    directions exactly).
+Proof. (a) independence of edge-disjoint events given L. (b) differentiate (a) in x_j: only Pr[P_i | L] depends on j.
+F_i is a function of the other petals' labels and the core labels; conditioning on the type of j fixes the orbital of the
+labels of j's endpoints (in Z_i or V(K)) and leaves Z_{i'} uniform, so E[A F | core, type] = E[A | core, type] E[F | core];
+the ratio of sums of products with a common nonnegative factor is at most the max pointwise ratio. (c) same, with
+monotonicity of 1 - (1 - a)^s / (1 - (1 - b)^s) in s (it decreases from a/b to 1 when a > b). []
+Computation (experiments/s41/r1219_sunflower_exact.py, r1219_out.txt): triangle core, single-vertex petals joined to
+two core vertices, on the five selected hosts. Worst-case conditional ratio max rho_pet: 1.2564 (p=61), 1.1315 (89),
+1.1572 (97), 1.2535 (109), 1.0174 (233); codegree ratios 0.96-1.014. The actual weighted constants for p1 in {0.3, 0.6},
+s in {2, 8, 32}: petal constants 0.9557-1.0413, core constants 0.9628-1.0131 (consistent with the measured 0.82-1.03 of r1215).
+Nested sunflowers (outline). A nested sunflower is a sunflower whose petals are themselves sunflower events with a
+common sub-core; (a) holds level by level, (b) and (c) apply recursively, giving C <= max over levels of the level ratio,
+i.e. a constant independent of the depth when every level ratio is bounded by max(rho_pet, rho_cod, C_pat) of the
+host. Gap: general DNFs are not sunflowers; the sunflower lemma (Erdos-Rado / ALWZ) gives a decomposition into
+sunflowers plus a spread remainder, where R288/R289 apply; the interface between the two is open.
+Bearing: direct (sunflower group events on VTW have constants bounded by host orbital ratios, about 1.26 in the worst case
+and about 1 weighted, with no exponential or label-weight loss).

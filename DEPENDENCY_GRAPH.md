@@ -706,3 +706,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R288 <- R284 (GRP), R287 (orbital rates), Russo; VTW.
 - R289 <- R274 (JH, audit-71 constant), R287 (orbital pattern constants), R288; Harris inequality.
 - R290 <- R289 (JHV), Harris inequality, exchangeable labels; improves R289; uses SF (R273/SF') for sunflower groups.
+- R291 <- R288 (VGRP), R290 (LW), SF' (R273 as revised by audit); replaces the JHV route for sunflower groups.

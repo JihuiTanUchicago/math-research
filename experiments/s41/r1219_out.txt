@@ -1,0 +1,35 @@
+p=61 d=6: petal-pair conditional ratio rho(y): max=1.2564 min=0.8167; codegree ratio non-edge/edge=1.0049
+   p1=0.3 s=2: petal constant=0.9816, core constant=1.0047
+   p1=0.3 s=8: petal constant=0.9829, core constant=1.0039
+   p1=0.3 s=32: petal constant=0.9881, core constant=1.0016
+   p1=0.6 s=2: petal constant=0.9825, core constant=1.0042
+   p1=0.6 s=8: petal constant=0.9889, core constant=1.0015
+   p1=0.6 s=32: petal constant=1.0174, core constant=1.0000
+p=89 d=4: petal-pair conditional ratio rho(y): max=1.1315 min=0.8111; codegree ratio non-edge/edge=0.9796
+   p1=0.3 s=2: petal constant=0.9606, core constant=0.9801
+   p1=0.3 s=8: petal constant=0.9620, core constant=0.9830
+   p1=0.3 s=32: petal constant=0.9674, core constant=0.9915
+   p1=0.6 s=2: petal constant=0.9615, core constant=0.9818
+   p1=0.6 s=8: petal constant=0.9679, core constant=0.9915
+   p1=0.6 s=32: petal constant=0.9936, core constant=0.9999
+p=97 d=6: petal-pair conditional ratio rho(y): max=1.1572 min=0.8843; codegree ratio non-edge/edge=0.9848
+   p1=0.3 s=2: petal constant=0.9705, core constant=0.9853
+   p1=0.3 s=8: petal constant=0.9713, core constant=0.9879
+   p1=0.3 s=32: petal constant=0.9748, core constant=0.9951
+   p1=0.6 s=2: petal constant=0.9711, core constant=0.9869
+   p1=0.6 s=8: petal constant=0.9753, core constant=0.9953
+   p1=0.6 s=32: petal constant=0.9931, core constant=1.0000
+p=109 d=6: petal-pair conditional ratio rho(y): max=1.2535 min=0.7706; codegree ratio non-edge/edge=1.0135
+   p1=0.3 s=2: petal constant=0.9982, core constant=1.0131
+   p1=0.3 s=8: petal constant=0.9999, core constant=1.0107
+   p1=0.3 s=32: petal constant=1.0067, core constant=1.0043
+   p1=0.6 s=2: petal constant=0.9993, core constant=1.0116
+   p1=0.6 s=8: petal constant=1.0077, core constant=1.0041
+   p1=0.6 s=32: petal constant=1.0413, core constant=1.0000
+p=233 d=4: petal-pair conditional ratio rho(y): max=1.0174 min=0.8971; codegree ratio non-edge/edge=0.9618
+   p1=0.3 s=2: petal constant=0.9557, core constant=0.9628
+   p1=0.3 s=8: petal constant=0.9559, core constant=0.9682
+   p1=0.3 s=32: petal constant=0.9567, core constant=0.9843
+   p1=0.6 s=2: petal constant=0.9558, core constant=0.9660
+   p1=0.6 s=8: petal constant=0.9568, core constant=0.9843
+   p1=0.6 s=32: petal constant=0.9605, core constant=0.9997
