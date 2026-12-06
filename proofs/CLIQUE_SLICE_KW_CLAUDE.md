@@ -53,7 +53,9 @@ and the KW game of F is a sub-game of KWS(m, k, e) (via G(.)).
 Construction. Balance: for each i add the tautological clause (z_i OR NOT z_i) as often as needed so that z_i and NOT z_i
 have the same number o_i of occurrences (at most N extra clauses after merging into one clause per variable with
 repeated literals counted; simplest: add, for each i, |occ(z_i) - occ(NOT z_i)| copies of the 2-literal clause, which
-keeps width <= 3 and satisfiability unchanged since such a clause is always satisfied). Vertices: a special vertex u,
+keeps width <= 3 and satisfiability unchanged since such a clause is always satisfied). [Auditor, run 63: this
+balancing does not balance (the clause adds one occurrence of each sign) and the bounds on s' and m are not justified;
+see the Auditor revision at the end, where the construction is repaired with k = s + 2N + 1.] Vertices: a special vertex u,
 and one vertex (c, l) per clause c and literal occurrence l in c. Edges: (c, l) -- (c', l') for c != c' gets the
 constant 1 unless l, l' are complementary (constant 0); vertices of the same clause: constant 0; u -- (c, l): the literal
 l if l is a z-literal, constant 1 if l is a w-literal. Weight: the variable edges are exactly the u-edges of z-literal
@@ -72,3 +74,57 @@ NC1 (the converse being trivial). (ii) By LW1, the monotone formula depth of the
 O(log^2 n). (iii) Item 53 therefore carries no slice-specific leverage: its target is exactly the general NP-vs-NC1
 problem, with CLIQUE slices as complete instances (a weight-preserving form of the Skyum-Valiant projection
 completeness of CLIQUE). Bearing: direct (reduction); closes the route as a separate approach (to be closed in round 1134).
+
+## Auditor revision (2026-12-06, second AI audit, run 63)
+
+Scope: whole file (rounds 1131 to 1133; blob f50b921c29, commit b94dd7d). Original text kept; one bracketed annotation
+inserted in the construction of Lemma EMB.
+
+1. ERROR in the construction of Lemma EMB (balancing), repaired; the conclusion of R261 stands with other parameters.
+   The clause (z_i OR NOT z_i) contains one occurrence of z_i and one of NOT z_i, so adding copies of it leaves
+   occ(z_i) - occ(NOT z_i) unchanged and |G(z)| is not constant. Example: Psi = (z_0)(z_0 OR w_0) with two copies of
+   (z_0 OR NOT z_0) gives |G(0)| = 15, |G(1)| = 17. Balancing by clauses with repeated literals is possible (for
+   instance (z_i OR NOT z_i OR NOT z_i)), but then the number of extra clauses is sum_i |occ(z_i) - occ(NOT z_i)|, which
+   can be about 3s, not N, and m <= 1 + 3s + 4N fails (N = 1, z_1 in every clause).
+   Repaired construction (Lemma EMB'). Introduce a new existential variable c_i for every i, replace every literal of
+   z_i in Psi by the same literal of c_i, and add the 2N clauses (NOT z_i OR c_i), (z_i OR NOT c_i). Call the result
+   Psi'(z; w, c). The added clauses force c = z, so Psi'(z, .) is satisfiable iff Psi(z, .) is. In Psi' every z_i occurs
+   exactly once positively and once negatively: o_i = 1, no balancing is needed. Apply the construction of the text
+   (vertex u, one vertex per literal occurrence, same edge labels) to Psi'. Then
+     s' = s + 2N clauses, k = s + 2N + 1, m = 1 + (number of literal occurrences) <= 1 + 3s + 4N, e = e_0 + N,
+   where e_0 is the number of constant-1 edges; for every z exactly one of the two variable edges u -- (NOT z_i),
+   u -- (z_i) is present, so |G(z)| = e. The correctness argument of the text applies verbatim (G(z) is contained in a
+   complete (s' + 1)-partite graph; a k-clique is u plus one true, pairwise non-complementary literal per clause).
+   The width of the clauses plays no role. So Lemma EMB holds with "k = s' + 1, s' = s + 2N" in place of
+   "s' = s + N"; the bound on m is the one stated.
+2. GAP in the paragraph "Range", repaired for the construction of item 1. "Every vertex has degree Omega(m)" is false
+   in general (a literal whose complement occurs in most clauses), "e >= C(k,2) + omega(k)" cannot hold "whenever F is
+   not constant" for fixed-size instances, and e <= t(m, k-1) is not the strict inequality that Lemma CS needs
+   (at e = t the slice is easy). What holds for Psi' when F is not constant:
+     C(k,2) + N (k - 4) <= e < t(m, k-1).
+   Upper end: for z with F(z) = 0 the graph G(z) is K_k-free with e edges, so e <= t(m, k-1); if equality held, G(z)
+   would be the Turan graph, in which non-adjacency is transitive; but with a = (NOT z_i), b = (c_i) in one added
+   clause and d = (NOT c_i) in the other, a, b are non-adjacent (same clause), b, d are non-adjacent (complementary)
+   and a, d are adjacent. Lower end: take z with F(z) = 1 and a k-clique Q; for each i let v_i be the false one of the
+   two vertices (NOT z_i), (z_i); v_i is not in Q (its u-edge is absent) and is adjacent to every vertex outside its
+   clause except its single complement, so deg(v_i) >= m - 4; the edges at v_1, ..., v_N number at least
+   N(m - 4) - C(N,2) and none lies in Q; with m >= k + 2N (each added clause has two vertices) this is >= N(k - 4).
+   So the slice is in the range not covered by Lemma CS (a) as soon as N(k - 4) exceeds the O(k log m / log k) of
+   that lemma, i.e. N >> log m / log k; this is "middle" only in the sense of Lemma CS (not at either end).
+3. Consequences (i) to (iii): unchanged by items 1, 2 (m = O(s + N), k = O(s + N)). The equivalence with NP not in NC1
+   is for non-uniform NC1, infinitely often, with e = e(N) non-uniform.
+4. MINOR, Lemma SK (missing case). A leaf of the KW protocol carries a literal x_i or NOT x_i. The proof treats the
+   leaf x_i (x_i = 1, y_i = 0): given x the partner is fixed by j with x_j = 0 (n - w choices), given y by j with
+   y_j = 1 (w choices). For a leaf NOT x_i (x_i = 0, y_i = 1) the roles are exchanged: |S_leaf| <= |A'| w and
+   |S_leaf| <= |B'| (n - w). In both cases |S_leaf|^2 <= |A'| |B'| w (n - w), so the lemma holds as stated. Tested
+   against exact formula sizes: for n = 4 and n = 5, every function with fewer than w(n-w)-cap leaves (312 and 29694
+   functions) satisfies L >= bound with full A, B on every weight; the bound is attained for single literals.
+5. MINOR, Section 2. A fooling set of a KW game (in the sense of the script, and also in the usual rectangle sense) has
+   at most one pair per answer: if g is a valid answer for (x, y) and for (a, b), it is valid for (x, b) and (a, y).
+   So fooling sets never exceed n for the monotone game (2n for the general game), i.e. depth log2 n + 1: the sentence
+   "cannot exceed the number of answers squared" can be sharpened to "the number of answers", and the computation of
+   round 1131 could not have given more than log2 n for any m. Both scripts of experiments/s35 were rerun: outputs
+   identical to the archived ones.
+
+Tests: audits/scripts/audit_r1128_r1134_slices_emb.py (modes emb, sk, fool). Record: audits/AUDIT_CLIQUE_SLICE_KW_CLAUDE.md.
+Second AI audit: gap repaired (Lemma EMB / R261, with k = s + 2N + 1 and the range of item 2); Lemma SK: no gap found.
