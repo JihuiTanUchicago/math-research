@@ -3590,6 +3590,10 @@ fraction about 1/k of cherries among its pairs of pairs, against about 4/n in a 
 Bearing: direct: C1229 is reduced, at second order, to two averaged mixed-derivative bounds for polynomial-size monotone
 circuits under G(n, p) (no ordering needed); the third-order remainder R_3 (triples of planted pairs, triangles inside K)
 is not controlled here.
+[Auditor note, run 77: R_3 is not of lower order. The weight of a set of pairs is q_(number of its vertices), so the
+triangle triples inside K carry the same weight q_3 as the cherries; for m = triangle count R_3 / second order =
+(1 - p)/(3p) exactly in the limit (0.273 at p = 0.55). The expansion must be ordered by vertices, not by pairs. See
+Auditor revision, run 77, item 3.]
 
 ## 91. Round 1231 (item 65): degree-tail statistics on the density-matched pair (computation); the cherry term in action
 Computation (experiments/s41/r1231_maxdeg_matched.py, r1231_out.txt; p0 = 0.5, Delta = 0.1, k = ceil(2 log n / log(1/0.6)) + 2;
@@ -3603,7 +3607,9 @@ Second-order reading (heuristic, consistent with Lemma NOC: the cherry term). Fo
 terms cancel exactly (k vertices gain k(1 - p) each, all n vertices lose n delta' ~ k^2 (1 - p)/n each); the second-order
 term is about (1/2) k (k(1 - p))^2 f'(theta), f the degree density, f'/f ~ z/sigma with sigma = sqrt(n p (1 - p)) and
 z = (theta - n p)/sigma <= sqrt(2 log n) at the tail. Against the Lemma MM allowance tau Delta n^2 f / N ~ 2 tau Delta f this
-gives N * advantage ~ (1 - p)^2 k^3 z / (2 Delta sigma) = Theta((log n)^(3.5) / sqrt(n)): it tends to 0, but only once
+gives N * advantage ~ (1 - p)^2 k^3 z / (2 Delta sigma) = Theta((log n)^(3.5) / sqrt(n)) [Auditor note, run 77: with N = n^2/2 the
+constant is 4, not 2: (1 - p)^2 k^3 z / (4 Delta sigma); the 'predicted values 1680-3160' below are those of the formula
+with 4.]: it tends to 0, but only once
 n >> (log n)^7, i.e. far beyond any computable size (the predicted values 1680-3160 at n = 10^3 to 10^5 are within a factor
 about 3 of the computed ones; the computed sequence is not monotone, grid effects).
 Consequences. (i) C1229 is not contradicted asymptotically by degree-tail statistics, but it cannot be tested numerically:
@@ -3623,7 +3629,10 @@ threshold) and S = e(G[H]) thresholded at theta2 (monotone, polynomial size). A 
 about Q e^s, s = k(1 - p) z / sigma, sigma = sqrt(n p (1 - p)); the planted clique adds about (1 - p) C(k Q e^s, 2) edges inside H.
 Against the Lemma MM allowance (the mixture moves E S by Delta dE S/dp, dominated by the shift of Q, of order
 Delta (nQ)^2 z sqrt(n)), this gives N * advantage of order k^2 / (Delta z sqrt(n)): smaller than the plain degree-tail rate
-k^3 z / (Delta sigma) of Section 91. Selecting high-degree vertices does not amplify: with k = Theta(log n) the planted
+k^3 z / (Delta sigma) of Section 91. [Auditor note, run 77: this counts only the clique pairs inside H. The planted vertices
+also change |H| at second order (by about k Q s^2 / 2 vertices, each with about n Q p neighbours in H), which gives the
+SAME order k^3 z / (Delta sqrt n) as Section 91, since e(G[H]) is essentially a function of |H|. 'Does not amplify'
+stands; 'smaller' does not.] Selecting high-degree vertices does not amplify: with k = Theta(log n) the planted
 vertices are only e^s = 1 + O(k z / sqrt n) times more likely to be selected. Iterating the selection repeats the same
 factor. (Consistent with Kucera's degree method needing k = Omega(sqrt(n log n)).)
 (2) Monotonicity is essential (computation, experiments/s41/r1232_upset_geometry.py, r1232_out.txt; density-matched pair,
@@ -3664,7 +3673,10 @@ W + Z ~ G(n, p + delta)). Then
 where Z adds about r N = C(k,2)(1 - p) + delta N (1 + o(1)) uniformly random pairs to W, while E(K) adds the C(k,2) pairs of a
 k-clique. Choosing delta = tau Delta / N: C1229 (upper side) follows from the structured-versus-random sprinkling bound
     (SPR) for every monotone m of size N^(O(1)) and every p in the window: Pr[m(W + E(K)) = 1, m(W + Z_tau) = 0] <= tau / N,
-with Z_tau a random set of C(k,2)(1 - p) + tau Delta uniformly random pairs (in mean). The lower side is the same with Z of
+with Z_tau a random set of C(k,2)(1 - p) + tau Delta uniformly random pairs (in mean). [Auditor note, run 77: in this JOINT
+form (Z independent of K) the bound fails for edge thresholds (remark (ii); exact N * defect = 271, 595, 1350 at n = 100,
+200, 400), and the count-matched coupling proposed in remark (ii) does not have X'_p ~ G(n, .), so RDOM does not apply to
+it. The marginal form of Section 94 is the correct one. See Auditor revision, run 77, item 5.] The lower side is the same with Z of
 C(k,2)(1 - p) - tau Delta random pairs and the roles reversed (Pr[m(W + Z) = 1, m(W + E(K)) = 0] <= tau / N), which is the
 statement that random pairs do not trigger m more often than the structured clique pairs.
 Remarks. (i) (SPR) is a statement at ONE density with no mixture: the mixture has been used up by Lemma RDOM, which converts
@@ -3747,3 +3759,57 @@ associated and the inequality goes the wrong way, hence the change of witness (h
 planted-clique sprinkling with matched random sprinkling.
 Bearing: direct: first rigorous case of (SPR) (sparse DNFs, any width-w with n/polylog terms) and the exact reduction of
 (SPR) for DNFs to counting multi-pair missing sets given D = 0.
+
+## Auditor revision (2026-12-06, second AI audit, run 77: Sections 86 to 94, rounds 1227 to 1234)
+Scope: Sections 86 to 94 (R297 DPC, F172, C1228, R298 MM and Proposition DM, C1229, R299 NOC, R300 RDOM, (SPR) in both
+forms). Original text unchanged except for four bracketed annotations (Sections 90, 91, 92, 93). Computations r1227,
+r1231, r1232, r1234 were NOT rerun (they use sampling or an independence approximation; the audit replaces them by exact
+computations of means where it needs numbers). Script: audits/scripts/audit_r1228_r1233_matched_pair.py (modes dpc, dm,
+noc, tilt, edge, pred, deg). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 77. No ERROR in this pass.
+1. Lemma DPC (R297): (a), (b), (c) no gap found (rederived; exhaustive check on 5 vertices, 60 random DNFs, 566 peeling
+   triples, mode dpc). MINOR: in (b) under the mixture M must be read as sup over p in the window of M(p). Consequence
+   (ii) is an outline, as the text says; nothing is proved for the non-singleton part.
+2. Lemma MM (R298): no gap found. In (b) the loss is at most eps (R - W), so '2 eps R' is safe. Proposition DM: the
+   matching E[e(Y) | p] = E[e(X) | p] is exact; the claim O_F(k^3 n^(v-3)) is confirmed exactly for the two graphs with
+   v = 3 (triangles: shift / k^3 between 0.060 and 0.068; cherries: 0.085 to 0.098; n = 10^3 to 10^6, k = 20 to 80, mode
+   dm). For general F it remains a sketch (as stated). The degree-type paragraph is heuristic (as stated).
+3. Lemma NOC (R299): (a), (b), (c) no gap found (the averages E_K[c_e c_e'] were recomputed: cherries (1 - p)^2 q_3
+   (1 + O(k/n)); disjoint pairs -(4/k)(1 - p)^2 q_2^2 (1 + O(1/k)); the sum over all ordered pairs including the diagonal
+   vanishes, as it must). The 'Bearing' is overstated (MINOR, with an exact example): R_3 is NOT of lower order than the
+   second-order term. The weight of a set of planted pairs is q_j with j the number of its vertices, so the triangle
+   triples inside K have weight q_3, the same as the cherries. For m = triangle count (multilinear, so (a) to (c) apply
+   verbatim) the expansion stops at order 3 and second order = 3 C(n,3) p E[c c'], R_3 = C(n,3) E[c c' c''], with
+   R_3 / second order -> (1 - p)/(3p) (0.273 at p = 0.55; exact values in mode noc, e.g. n = 10^5, k = 40: 3299.80 +
+   900.32 = 4200.12). So C1229 is not 'reduced at second order to two averaged mixed-derivative bounds': an expansion
+   that isolates a small parameter must be ordered by the number of vertices met in K (weight (k/n)^j), and at j = 3 it
+   contains the triangle term as well as the cherry term; at j = 4 all graphs on 4 vertices, and so on.
+4. Section 91: the displayed constant should be 4, not 2 (N = n^2 / 2): N * advantage ~ (1 - p)^2 k^3 z / (4 Delta sigma);
+   the quoted predictions 1680 to 3160 are those of the formula with 4 (mode pred: 3229 at n = 10^3, 1708 at n = 10^5).
+   Section 92 (1): the estimate k^2 / (Delta z sqrt n) omits the second-order change of |H| itself, which is of the
+   order k^3 z / (Delta sqrt n) of Section 91; the conclusion 'no amplification' is not affected. Both MINOR, heuristics.
+5. Lemma RDOM (R300): no gap found. The application in Section 93 has a GAP, which Section 94 (round 1234, pushed while
+   this audit was running) closes; second AI audit: gap repaired (by the author; confirmed here).
+   (i) (SPR) in the joint form of Section 93 (Z independent of K) is false for edge thresholds, as remark (ii) says:
+   exact N * defect = 271.5, 594.9, 1349.9 at n = 100, 200, 400 (p = 0.55, tau = 1, Delta = 0.1; about 0.26 k N / n; mode
+   edge).
+   (ii) The cure proposed in remark (ii) (X' = W + as many uniformly random absent pairs as E(K) adds) does not satisfy
+   the hypothesis of RDOM: that X' is not G(n, q) nor a mixture of G(n, M): given its number of edges it is not uniform.
+   Exact, p' = 1/2: n = 5, k = 3: probabilities of graphs with 3 edges differ by a factor 3.73, total variation 0.0113
+   to the exchangeable law with the same edge-count distribution; n = 6, k = 3: factor 8, TV 0.0063 (mode tilt). The
+   weight of W is tilted by the number of k-sets of W with a given number of edges, which is a planted-type tilt.
+   (iii) The marginal form of Section 94 is correct: RDOM uses only the law of X'_p, and for one monotone m the infimum
+   over couplings of Pr[m(Y_p) = 1, m(X'_p) = 0] is (E m(Y_p) - E m(X_(p+delta)))^+. So RDOM is exactly
+       E m(Y) - E m(X) <= delta/Delta + avg_p (E m(Y_p) - E m(X_(p+delta)))^+,
+   and no joint coupling can do better. What RDOM gives up is the cancellation in p between positive and negative
+   one-density advantages (the mechanism of Sections 91 and 92).
+   (iv) Exact calibration of the marginal form (no independence approximation; E #{v : deg v >= theta} is a sum of
+   binomial tails; Lemma MM (a) at one density): with delta N = tau Delta = 0.1, some threshold [#{deg >= theta} >= s]
+   has N * (E m(Y_p) - E m(X_(p+delta))) >= 1095, 2644, 5105 at n = 10^3, 10^4, 10^5 (about 0.045 k^3, growing). The
+   number of extra random pairs that absorbs the mean shift is about (1 - p)^2 k^3 z / (4 sigma): 33 (z = 1) to 157
+   (z = 4) pairs at n = 10^5 (mode deg). So with delta = tau Delta / N and tau = (log N)^(o(1)), as written in Section
+   93, (SPR) fails at every accessible n and can hold only once k^3 sqrt(log n) / sqrt(n) << tau Delta; this agrees
+   with the last sentence of the Reading of Section 94 and makes its numbers independent of the approximation.
+6. Sections 86, 88 and the closing summary of 94: read for logic; no gap found. C1228, C1229 and (SPR) are conjectures;
+   attacks tried on C1229 without success (all give N * advantage of order at most k^3 / (Delta sqrt n) up to
+   logarithms): slice functions [e >= theta + 1] OR ([e = theta] AND g) (mass 1/(Delta N) per slice), the monotone
+   convex degree statistic sum_v ((deg v - T)^+)^2, quadrants in (e, sum deg^2), thresholds of K_j counts for fixed j.

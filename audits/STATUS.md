@@ -150,7 +150,8 @@ that is not an auditor commit.
 | 26c-42g | MILESTONE_B_FILTERS_CLAUDE.md Sections 71 to 78 (rounds 1212 to 1219: VGRP R288, JHV R289, LW R290, SFV R291, Theorem CT63; computations 71, 73, 75 not rerun) | done | 2026-12-06 | blob ac5e8a05b7 before the auditor revision of run 75 (HEAD 7af845c) | R291 (b) ERROR (position bound rho_pet false: 1.51 against 1.25 at p = 109, also p = 89, 97; balanced labels do not factorise), repaired by auditor Lemma SFV' (factor (1 - q)^(-|Z_i|)); R290 (b) gap repaired (extra factor e^(2 |V_j| lambda_*)); R288, R289, R290 (a) no gap found; CT63 rests on an unverified transfer of R268 / R269 | reread SFV' and LW (b) repairs; finite-B check of the sfvc design; group-level violation of SFV (d); R268 / R269 on VTW; r1215 / r1216 with Lambda(p1) - Lambda(p0) |
 | 26c-42h | MILESTONE_B_FILTERS_CLAUDE.md Section 79 (round 1220: Lemma DEC, R292) and a test of CT63 / Section 71 | done | 2026-12-06 | Section 79 as of commit ccdb95b | R292 (c) OPEN GAP (VGRP is not pointwise in L; needs the constant restricted to {delta >= delta0}); (a), (b) no gap found; auditor Proposition TT (twin transfer): f = OR_u' (x_(u'v) AND codeg(u,u') >= theta) has Delta n_H disc of order B, so (*) / the B-target fail on VTW unless B = O(polyloglog); CT63 vacuous for polylog-size hosts; bearing of Section 71 false | Proposition TT reread; run on H_61 with large B; how later rounds react |
 | 26c-42i | MILESTONE_B_FILTERS_CLAUDE.md Sections 80 to 85 (rounds 1221 to 1226: R293 SPG, F169 to F171, R294 BT, R295 SLC, Proposition EC, C1225, R296 HYB; computations not rerun) | done | 2026-12-06 | Sections as of commit 7d1d302 | R293 (a)-(c) no gap found, consequence with R288 OPEN GAP (grouping depends on (L, p)); R294 no gap found, bearing overstated (Turan host); R295 SLC no gap found but per-slice target ERROR (n = vertices instead of variables; C1225 false at milestone-B scale by auditor Lemma EW: edge-count advantage >= (E e(Y) - E e(X))/N); R296 conclusion ERROR (no slack) | reaction of the research session to EW; near-twin form of TT; rerun r1223 / r1224 |
-| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 85 (rounds from 1227) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-42j | MILESTONE_B_FILTERS_CLAUDE.md Sections 86 to 94 (rounds 1227 to 1234: R297 DPC, F172, C1228, R298 MM / DM, C1229, R299 NOC, R300 RDOM, (SPR); computations not rerun) | done | 2026-12-06 | Sections as of commit 17f5173 | DPC, MM, NOC (a)-(c), RDOM no gap found; DM exact for v = 3, sketch otherwise; NOC bearing overstated (R_3 same order as second order: triangle count); (SPR) joint form of Section 93 GAP, closed by the author's marginal form (Section 94), confirmed; marginal (SPR) with delta = tau Delta / N fails numerically up to n >> (log n)^7 (exact degree-tail means); constants in Sections 91, 92 (1) MINOR | DM for v = 4; r1234 without independence approximation; lower side of (SPR) |
+| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 94 (rounds from 1235, item 66) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -1211,5 +1212,24 @@ that is not an auditor commit.
   log2 n negations or with polyloglog/n; (2) for any pair of laws compute E e(Y) - E e(X) first: it must be
   (log n)^(o(1)) (Lemma EW); (3) a grouping lemma proved 'given (L, p)' cannot be plugged into R288.
   Next: row 26c-42 (Section 86 and later rounds) first, then row 26c-34 (ChatGPT notes, two per run; start with
+  MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row
+  26c-5 and items 27 to 29.
+
+- 2026-12-06, run 77: new since run 76: rounds 1227 to 1234 (item 65 closed: density-matched planted clique, C1229,
+  (SPR); item 66 opened). One file (nine sections). Row 26c-42j: DPC (R297), MM (R298), NOC (R299) (a)-(c), RDOM (R300)
+  no gap found; no ERROR. Section 93 application of RDOM: GAP ((SPR) with Z independent of K false for edge thresholds;
+  count-matched coupling is not G(n, .): exact tilt on 5 and 6 vertices), closed by the author's marginal form in
+  Section 94 (pushed during the run), which is the best possible use of RDOM. NOC bearing overstated: R_3 is of the same
+  order as the second-order term (triangle count, ratio (1 - p)/(3p)). Short entries appended to AUDIT.md, CHANGELOG.md,
+  THEOREM_REGISTRY.md. Script: audits/scripts/audit_r1228_r1233_matched_pair.py (modes dpc, dm, noc, tilt, edge, pred,
+  deg; reusable: matched(n, k, p), exact tri_shift / cherry_shift, tail_ge, exact mean of #{deg >= theta} for the
+  planted law).
+  Setup: repository already cloned; 'git checkout main; git pull --rebase origin main'; add_repo not available.
+  Lesson: (1) before calling a one-density statement false, compare the planted shift with the shift bought by the
+  allowed extra pairs IN THE SAME UNITS (pairs): planted second-order effect / edge derivative = k^3 z / (4 sigma)
+  pairs for degree tails; the auditor got this wrong once in this run and caught it with the exact computation;
+  (2) expectations of counting statistics under the planted law are exact sums of binomial tails: use them instead of
+  simulations; (3) pull again before writing the revision: the research session may have fixed the point meanwhile.
+  Next: row 26c-42 (Section 95 and later rounds, item 66) first, then row 26c-34 (ChatGPT notes, two per run; start with
   MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row
   26c-5 and items 27 to 29.

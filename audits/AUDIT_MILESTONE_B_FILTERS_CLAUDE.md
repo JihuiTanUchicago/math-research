@@ -995,3 +995,32 @@ R296: second AI audit: ERROR in the conclusion (no slack at the milestone-B scal
 What a later pass should look at: whether the research session intends C1225 at the (1/2) log2 N level (then it is
 not refuted, but it is not milestone B); Lemma EW against every later witness (compute E e(Y) - E e(X) first);
 the Turan example and a near-twin form of Proposition TT; rerun r1223 / r1224 with another seed.
+
+## Audit pass 2026-12-06 (run 77): Sections 86 to 94 (rounds 1227 to 1234; R297 DPC, R298 MM / DM, R299 NOC, R300 RDOM, (SPR))
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 17f5173 (Sections 86 to 93 read at 8020291, Section 94
+read after the pull). Scope: every lemma and its proof read line by line and rederived; conjectures attacked;
+computations r1227, r1231, r1232, r1234 NOT rerun. Verdict of the pass: no ERROR; one gap (application of RDOM in
+Section 93) already closed by the author in Section 94; five MINOR points. The findings are written out in the proof
+file, section 'Auditor revision (run 77)', items 1 to 6; they are not repeated here.
+Findings by lemma (one line each).
+- DPC (a), (b), (c): OK. (b): M = sup over p (MINOR). (c): equality cases occur (max lhs - rhs = 3e-17).
+- MM (a), (b), (c): OK. DM: OK for v = 3 exactly; sketch otherwise.
+- NOC (a), (b), (c): OK. Bearing: MINOR overstatement, R_3 same order as the second-order term (triangle count).
+- Section 91 constant 4 instead of 2 (MINOR). Section 92 (1) omitted term of the same order as Section 91 (MINOR).
+- RDOM: OK. (SPR) joint form: GAP (false for edge thresholds with independent Z; the count-matched coupling leaves the
+  hypothesis X'_p ~ G(n, p + delta)); marginal form (Section 94): OK, and equal to the best possible use of RDOM.
+A mistake of the auditor during this pass, recorded for later runs: a first estimate 'the marginal (SPR) is false
+asymptotically by degree-tail counts' was wrong (it compared k^3 / n^(3/2) with tau Delta / n instead of k^3 / sqrt n
+with tau Delta); the exact computation of mode deg shows the mean shift is absorbed by about (1 - p)^2 k^3 z / (4 sigma)
+extra pairs, which tends to 0. The annotation was corrected before the commit.
+Tests (cd audits/scripts; python3 audit_r1228_r1233_matched_pair.py <mode>):
+  dpc : 60 random DNFs on 5 vertices; max(lhs - rhs): (a) -6.723e-03 (b) -5.031e-02 (c) 2.776e-17 over 566 triples
+  dm  : triangles shift/k^3 = 0.0596 ... 0.0682, cherries 0.0848 ... 0.0975 (n = 10^3 ... 10^6, k = 20, 40, 80)
+  noc : n=100000 k=40: second = 3299.80, third (R_3) = 900.32, exact = 4200.12, R_3/second = 0.273 (assert exact identity)
+  pred: n=1000: 6459 (constant 2), 3229 (constant 4); n=100000: 3415, 1708; text: 1680-3160
+  tilt: n=5 k=3: ratio 3.7273 at M = 3, TV 0.01132; n=5 k=4: ratio 4.0 at M = 6, TV 0.01599; n=6 k=3: ratio 8.0, TV 0.00629
+  edge: N * defect = 271.5 (n=100, k=21), 594.9 (200, 23), 1349.9 (400, 26); defect * n / k = 0.26
+  deg : N * shift / n = 1094.6 (n=1000, k=30), 2644.2 (10^4, 39), 5104.9 (10^5, 48); absorbing dN* at n = 10^5:
+        15.4 (z=0.5), 33.2 (1.0), 51.6 (1.5), 71.0 (2.0), 112.2 (3.0), 157.4 (4.0)
+A later pass should look at: Proposition DM for a graph with v = 4 (exact formula by number of vertices in K); rerun
+r1234 without the independence approximation (max degree, small n by simulation); the lower side of RDOM / (SPR).
