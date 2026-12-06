@@ -1,0 +1,5 @@
+gamma=0.1
+  Tribes b=4 w=2 k=8 p=0.3989 eta=0.43037 eta*sqrt(k)=1.217 eta*k=3.443
+  Tribes b=8 w=3 k=24 p=0.4362 eta=0.40803 eta*sqrt(k)=1.999 eta*k=9.793
+  Tribes b=16 w=4 k=64 p=0.4538 eta=0.38856 eta*sqrt(k)=3.108 eta*k=24.868
+  Tribes b=32 w=5 k=160 p=0.4637 eta=0.37118 eta*sqrt(k)=4.695 eta*k=59.388

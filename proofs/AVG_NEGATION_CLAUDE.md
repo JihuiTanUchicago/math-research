@@ -90,3 +90,21 @@ technical quantity is the expected bias (noise sensitivity) of monotone combinin
 where monotone functions can have total influence up to about sqrt(n / (p (1 - p))) instead of sqrt(n).
 Bearing: direct (sharpens C1135 into a concrete amplification question; caps settled: 1/2 under uniform, 1 under any
 product measure).
+
+## 5. Round 1137: p-biased expected bias, first computation and the right regime
+
+Definition. For a monotone C on k inputs, a bias p in (0,1) and gamma in (0,1), let a random restriction rho leave each
+coordinate free with probability gamma and otherwise fix it to 1 with probability p (0 otherwise), and put
+ExpBias_{gamma,p}(C) = E_rho max(P_p[C|rho = 1], P_p[C|rho = 0]). In O'Donnell's amplification (inner function
+delta-hard, gamma = 2 delta) the amplified advantage is governed by ExpBias_{gamma}(C) - 1/2 = eta: small eta at small
+gamma (C highly noise sensitive) means strong amplification; the KKL barrier says eta >= Omega(1/k) under the uniform
+measure; its p-biased form (p-biased KKL) gives eta >= Omega(1/(k log(1/p)))-type bounds, so the barrier allows
+advantage about 1/k, i.e. about log2 k NOT gates via Lemma AV2: with k = n / polylog(n) this is log2 n - O(log log n),
+no obstruction to c close to 1.
+Computation (experiments/s36/r1137_expbias.py, output r1137_out.txt; the run was cut at 540 s by the exact dictionary
+DP): Tribes(b, w) at the balancing p, gamma = 0.1: (b, w, k) = (4, 2, 8): p = 0.3989, eta = 0.43037; (8, 3, 24):
+p = 0.4362, eta = 0.40803; (16, 4, 64): p = 0.4538, eta = 0.38856; (32, 5, 160): p = 0.4637, eta = 0.37118.
+At gamma = 0.1 and k <= 160 the restriction fixes most coordinates and eta stays near 0.4 with slow decay; the
+amplification regime needs k >> 1/gamma^(Theta(1)) (gamma = 1/poly), out of reach of exact small computations;
+the next step is analytic (p-biased noise sensitivity of Tribes / Talagrand-type DNFs) plus Monte Carlo at large k.
+Bearing: calibration (regime identified; no amplification statement yet).
