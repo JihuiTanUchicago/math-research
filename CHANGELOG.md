@@ -2491,3 +2491,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1156 (item 58): Lemma PAD (R263 for central strips; registry note), Lemma CNT and F155 (threshold-count extension steps need about n raise sets at middle density); experiments/s41/r1156_count_families.py.
 - Round 1157 (item 58): Lemma DEG and F156 (copy-counting model for strip simulators degenerate); R263 note (exponent 1/3 via de Rezende-Vinyals); LITERATURE entries.
 - Round 1158 (item 58): R264 (Theorem SNC: exact band characterisation of symmetric-NOT circuits; converse of Lemma ASM for that class); experiments/s41/r1158_symmetric_not.py; de Rezende-Vinyals citation confirmed (LITERATURE).
+- Round 1159 (item 58): R265 (converse of Lemma ASM false; symmetric-NOT circuits exponentially weaker), F157, C1159.

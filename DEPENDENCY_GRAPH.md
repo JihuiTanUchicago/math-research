@@ -680,3 +680,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R262 <- Lemma SAND and Theorem BAND (proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 11, 12), Berkowitz pseudo-complements (classical), Lemma ASM with Fischer's inverter (Fischer 1975, Beals-Nishino-Tanaka; external), Kardes Thm 5.2 (external, constant-width case).
 - R263 <- R258, Lemma ASM (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 11), Tardos monotone lower bound (external, classical). Central-strip form: Lemma PAD (Section 15).
 - R264 <- Markov-type alternation counting (classical), Lemma ASM (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 11), Fischer's inverter (external).
+- R265 <- R264 (a), Lemma PAD (Section 15), Fischer's construction (external), de Rezende-Vinyals monotone lower bound (external, CCC 2025).

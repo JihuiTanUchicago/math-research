@@ -950,3 +950,10 @@ In the model "monotone combination of restricted slice simulators", n generators
 the number of copies (n^(Omega(b)) or otherwise) is possible; any meaningful lower bound must charge the combining
 circuit, which turns the question into plain monotone strip complexity (current best: R263 with exponent 1/3).
 Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 16.
+
+## F157 (round 1159): band hardness as a route to milestone B for general circuits (queue item 58 (ii))
+The converse of Lemma ASM is false (R265): padding a hard monotone function in P with dummy variables makes every band
+of width (log n)^(3+eps) monotone-hard while O(log log n) NOT gates (reading the original block) suffice for polynomial
+size. Band hardness only lower-bounds symmetric-NOT circuits (R264); a milestone-B proof must use structure of CLIQUE
+excluding padding (e.g. graph invariance, C1159) or work with non-symmetric NOT inputs directly (ChatGPT dual,
+subgraph restrictions). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 18.

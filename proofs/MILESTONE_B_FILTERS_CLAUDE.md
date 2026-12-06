@@ -578,3 +578,34 @@ position (open; Lemma PAD gives central positions).
 Bearing: direct (item 58 (ii) solved for the symmetric-NOT class; isolates non-symmetric NOT inputs as the gap).
 Literature: Markov/Fischer counting of alternations is classical; Blais et al. (structural decomposition) and the
 negation-limited literature found in this round's search do not state the band characterisation; no priority claimed.
+
+## 18. Round 1159: the converse of Lemma ASM is false for general circuits (Theorem CF); symmetric-NOT circuits are exponentially weaker
+Theorem CF. Let T be monotone on n1 variables with general circuit size u and monotone circuit size L = L_mon(T). Let
+n2 >= n1, n = n1 + n2 and f(x, y) = T(x) (x in {0,1}^(n1), y in {0,1}^(n2) ignored).
+(1) f has a circuit with ceil(log2(n1 + 1)) NOT gates and size poly(n1) u (Fischer's construction on the x-block; its
+    NOT gates read functions of x alone, not of |x| + |y|).
+(2) For every a in [0, n2], every monotone circuit agreeing with f on the band of total weights [a, a + n1] has size
+    >= L (fix y of weight a: the restriction is monotone and equals T on all x).
+(3) Every symmetric-NOT circuit for f with t NOT gates and 2^t <= n / (n1 + 1) has size >= L.
+Proof of (3). By R264 (a) [0, n] is split into at most 2^t bands with monotone band circuits of size <= s; their total
+length is n + 1 > 2^t n1, so some band has >= n1 + 1 weights, ends at <= n and therefore starts at a <= n - n1 = n2;
+by (2) s >= L. []
+Instance. T = the de Rezende-Vinyals function in P (L = exp(n1^(1/3 - o(1)))), n1 = (log n)^(3 + eps): f is an
+explicit monotone function in P with
+  - polynomial-size circuits with (3 + eps) log2 log2 n + O(1) NOT gates (non-symmetric NOT inputs), but
+  - superpolynomial size exp((log n)^(1 + eps/3 - o(1))) for every symmetric-NOT circuit with at most
+    log2 n - (3 + eps) log2 log2 n - O(1) NOT gates;
+and every band of width (log n)^(3 + eps) + 1 starting in [0, n2] is monotone-hard (superpolynomial).
+Consequences. (a) The converse of Lemma ASM ("band hardness at width b implies a lower bound for circuits with
+log2(n/b) - O(1) NOT gates") is FALSE in general: here b = n1 + 1 = (log n)^(3 + eps) + 1 and log2(b) NOT gates already
+suffice, far below log2(n/b) - O(1). (b) R264 is tight in the sense that the restriction to symmetric NOT inputs
+matters: non-symmetric NOT gates can be exponentially more efficient (O(log log n) versus log2 n - O(log log n) NOT
+gates at polynomial size). (c) For milestone B the band route (item 58 (ii)) can only work through properties of
+CLIQUE that rule out padding-like structure; CLIQUE is invariant under vertex permutations, and the natural replacement
+of "symmetric" is "graph-invariant" NOT inputs (functions invariant under S_m acting on edges): open whether
+graph-invariant NOT inputs admit a band-type characterisation (degree sequences give many non-symmetric graph
+invariants, so a weight-band picture cannot be expected; the right picture is likely bands in several invariant
+coordinates, e.g. edge count and degree profile). (d) Item 58 target (ii) is answered NO in general (F157).
+Bearing: direct (refutes the general converse of ASM; shows band hardness alone cannot give milestone B).
+Literature: the padding idea is elementary (it underlies Lemma PAD); this round's search (symmetric-function negation
+gates, Tanaka-Sung 2002 found only as a title) did not show the statement; no priority claimed.
