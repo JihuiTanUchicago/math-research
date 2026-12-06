@@ -4199,3 +4199,38 @@ Bearing: direct. The analytic premise of single-star (SPR) (R307) is now proved,
 up to sqrt(1 + log M) in general. Open: whether D2S (R307) tolerates the extra sqrt(log M) (the per-slice target has only (log N)^{o(1)}
 slack, so it does not automatically), or whether the phi' > 1 regime can be avoided in D2S (phi' > 1 means the star statistic is in its
 sharp-threshold window).
+
+## 108. Round 1248 (item 67): single-star (SPR) without C1243'': window regularity from PL1 (Lemma WR) and Theorem SST (R310)
+Question of round 1247: does D2S (R307) need |phi''| in the sharp-threshold window phi' > 1, where PL1 (R309) loses sqrt(log M)?
+Answer: no. In D2S the bound enters as sup_[p', q1] |phi''| with M = n - 1; PL1 gives |phi''| q(1-q) <= C sqrt(M) phi' sqrt(log(eM/phi')),
+and the resulting condition sqrt(n) >= C' kappa^3 sqrt(log n)/(tau Delta) already carries sqrt(log n) under C1243'' (Section 103):
+for phi' >= n^(-K), log(eM/phi') = O(K log n) in both forms. The only remaining gap of D2S was the audit-78 restriction
+sup_[p', q1] phi' <= C (1 + phi'(p)); it follows from PL1 itself.
+Lemma WR (window regularity). Assume LV1 on [p', q1] and let sigma_*^2 = min_{[p', q1]} q(1-q), u(q) = log(eM/phi'(q)) (>= 1 since
+phi' <= M), eta = C kappa / (2 sigma_*^2 sqrt(n)) with C from PL1. Then for q in [p', q1] (an interval of length <= kappa/n containing p),
+    phi'(q) <= phi'(p) exp(2 eta sqrt(u(p)) + eta^2).
+Proof. PL1 reads |u'| = |phi''|/phi' <= C sqrt(M u)/sigma^2, i.e. |d sqrt(u)/dq| <= C sqrt(M)/(2 sigma_*^2); integrate over length
+<= kappa/n (M <= n): |sqrt(u(q)) - sqrt(u(p))| <= eta, so u(p) - u(q) >= -(2 eta sqrt(u(p)) + eta^2). []
+Theorem SST (single-star (SPR), conditional on LV1 only; registered as R310). Let p' be fixed in (0,1), kappa = kappa(n) with
+kappa^2 log n / n -> 0, K >= 1 fixed. For every monotone function g of the star of one vertex (M = n - 1 pairs):
+(i) if phi'(p) >= n^(-K): N |Pr_planted[g] - Pr_random[g]| <= (1 + o(1)) C kappa^3 (1 - p')^2 phi'(p) sqrt(log(eM/phi'(p))) / (4 p (1-p) sqrt(n));
+(ii) if phi'(p) < n^(-K): N |Pr_planted[g] - Pr_random[g]| <= C kappa^3 e^(3 eta^2) e M n^(-K/2) sqrt(log n) / (p (1-p) sqrt(n)) (1 + o(1)).
+Hence the RCH single-star condition N * defect <= tau (1 + Delta phi'(p)) holds for all monotone single-star g once
+sqrt(n) >= C' kappa^3 sqrt(K log n) / (tau Delta) and tau >= n^(2 - K/2). The o(1) terms are uniform in g.
+Proof. Lemma STAR (a): N |defect| <= (1/2) a^3 N (1 - p')^2 sup |phi''| with a^3 N = kappa^3 (1 + o(1)) / (2n); PL1 with M = n - 1:
+sup |phi''| <= C sqrt(n) sup [phi' sqrt(log(eM/phi'))] / sigma_*^2, and x sqrt(log(eM/x)) is increasing on (0, M].
+(i) u(p) <= (K + 1) log n + 1, so 2 eta sqrt(u(p)) + eta^2 = O(kappa sqrt(log n / n)) -> 0: sup phi' <= (1 + o(1)) phi'(p) by WR, and
+sigma_*^2 = p (1 - p)(1 + o(1)). (ii) Writing phi'(p) = eM e^(-u), WR gives sup phi' <= eM exp(-u + 2 eta sqrt(u) + eta^2)
+<= eM exp(-u/2 + 3 eta^2) <= eM e^(3 eta^2) n^(-K/2), using 2 eta sqrt(u) <= u/2 + 2 eta^2 and u >= K log n; the log factor is
+then at most sqrt(log(eM) + u) handled by the same exponential slack. []
+So the second-derivative conjecture C1243'' is NOT needed for single-star (SPR); R307 holds with PL1 + WR in place of C1243''.
+Computation (experiments/s41/r1248_star_defect.py, r1248_out.txt; g = [B fixed star pairs] AND [at least t of the other M - B],
+B in {0, 1, 2, 5, 20}, t over offsets z in [-6, 12]; exact defect by mpmath at 80 digits): with C set to 1 in the core
+kappa^3 (1-p')^2 phi'(p) sqrt(log(eM/phi'(p))) / (4 p (1-p) sqrt(n)), among cases with phi'(p) >= 1e-30, max N|defect| / core and
+max sup_[p',q1] phi' / phi'(p) are, for (kappa, p') = (10, 0.5): 25.09 and 1076 (n = 200), 3.348 and 38.59 (n = 1000), 1.593 and 8.695
+(n = 3000); for (30, 0.25): 4.205e9 and 3.846e12 (n = 200), 1.848e5 and 5.132e7 (n = 1000), 472.9 and 4.667e4 (n = 3000); maximisers are
+large-deviation thresholds (z between 6 and 12), where u(p) is large and eta sqrt(u(p)) is not yet small. Cases with
+phi'(p) < 1e-30 have N|defect| <= 8.09e-25 throughout. So the theorem is asymptotic in the same way as the universal obstruction
+rate (Section 99 to 101): the window factor exp(2 eta sqrt(u)) decreases with n but is far from 1 at computable n for kappa = 30.
+Bearing: direct. Single-star (SPR) is now proved modulo the standard q-biased level-1 inequality (LV1), uniformly over all monotone
+single-star functions; the remaining parts of (SPR) are the multi-vertex measure change MC' (R304) and hypothesis (S).

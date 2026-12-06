@@ -725,3 +725,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R307 <- R306 (STAR), C1243 (conjecture).
 - R308 <- p-biased Fourier expansion; C1243'' <=> signed level-2 inequality; F177 (Talagrand level-2 + Cauchy-Schwarz insufficient).
 - R309 <- R308 + LV1 (q-biased level-1 inequality) + Russo-Margulis; gives C1243'' for phi' <= 1 (and up to sqrt(1 + log M)), feeding R307 (D2S).
+- R310 <- R306 (a) + R309 + LV1 (Lemma WR, Theorem SST); replaces C1243'' in R307: single-star (SPR) given LV1. Remaining for (SPR): MC' (R304), hypothesis (S).
