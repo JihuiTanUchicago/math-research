@@ -1,0 +1,4 @@
+H = C_18([1, 2, 4, 5, 6, 7, 9]), blob size 40 (m = 720): max over theta2 of n * discrepancy = 0.719 (theta2 = 146)
+H = C_18([1, 2, 4, 5, 6, 7, 9]), blob size 80 (m = 1440): max over theta2 of n * discrepancy = 0.555 (theta2 = 283)
+H = C_13([1, 2, 3, 5]), blob size 60 (m = 780): max over theta2 of n * discrepancy = 0.617 (theta2 = 64)
+H = C_13([1, 2, 3, 5]), blob size 120 (m = 1560): max over theta2 of n * discrepancy = 0.520 (theta2 = 130)

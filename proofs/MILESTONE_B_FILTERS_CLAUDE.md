@@ -2510,3 +2510,16 @@ first-order elevation of codegree and rooted triangle counts at these sizes; mar
 (fluctuation) effects decide the local layer. For a CLIQUE lower bound one needs a FAMILY with k = Theta(log m), i.e.
 vertex-transitive K_k-saturated graphs H_k with non-elevated rooted statistics up to polynomial cost (C1202).
 Bearing: direct (first CLIQUE witness candidate in which the F166/F167 obstruction is absent by symmetry).
+
+## 62. Round 1203: optimised local codegree test on VTW blow-ups (computation)
+Computation (experiments/s41/r1203_vtw_stress.py, output r1203_out.txt). Blow-up of a circulant H with blobs of size B,
+density p uniform on [0.4, 0.6] between adjacent blobs; planted pair uniform among pairs between non-adjacent distinct
+blobs; test g = OR_u (x_vu AND [codeg(v, u) >= theta2]) at a fixed vertex (no degree gate: all vertices typical), the
+threshold maximised over all values, discrepancy exact given X, 300 samples. Maximum of n * discrepancy:
+  H = C_18({1,2,4,5,6,7,9}) (k = 7, codegree margin 0): 0.719 (B = 40, m = 720), 0.555 (B = 80, m = 1440);
+  H = C_13({1,2,3,5}) (k = 5, codegree margin 0):        0.617 (B = 60, m = 780), 0.520 (B = 120, m = 1560).
+So with first-order ties the optimised test reaches only n * disc = O(1), decreasing in m (fluctuation level: a planted
+pair must beat the maximum of about p (deg H) B fluctuating codegrees of present edges at v), compared with 209 / 488 on
+the giant-part witness (r1193). The R275 mechanism is absent on VTW at margin 0; the C_13 host is separated only by the
+rooted triangle count (margin -2, Section 61), not by codegree.
+Bearing: direct (VTW passes the optimised codegree test at the fluctuation level; ties are harmless for this test).
