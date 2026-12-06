@@ -3856,7 +3856,11 @@ included independently with probability s (0 <= s <= a), Z_s = pairs included in
 W + E(K_a) is the planted law and W + Z_a ~ G(n, p) (rate a^2 = q_2 on the pairs absent from W). For monotone m put
 F(s) = E m(W + E(K_s)) and G(s) = E m(W + Z_s).
 Lemma VB. (a) (exact identity)
-    Pr[m(W + E(K))] - Pr[m(G(n, p))] = int_0^a sum_v ( E[Delta_v(s)] - s sum_{u != v} E[I_uv(s)] ) ds,
+    Pr[m(W + E(K))] - Pr[m(G(n, p))] = int_0^a sum_v ( E[Delta_v(s)] - s (1 - p') sum_{u != v} E[I_uv(s)] ) ds,
+[Correction, round 1238: the factor (1 - p') was missing in the first version; with I_uv the product-measure influence
+m(X + uv) - m(X - uv) under the random law X ~ G(n, q(s)), q(s) = p' + (1 - p') s^2, the derivative is
+G'(s) = 2 s (1 - p') sum_e E[I_e]; equivalently I_uv may be read as the influence of the sprinkling variable, which carries
+the factor Pr[uv not in W] = 1 - p'. The same factor enters the split (b). Verified by exact enumeration, Section 98.]
 where Delta_v(s) = m(W + E(K_s + v)) - m(W + E(K_s - v)) is the effect of adding vertex v (its star to K_s - v), evaluated
 under the planted law at rate s, and I_uv(s) = m(W + Z_s + uv) - m(W + Z_s - uv) is the pair influence under the random law
 at rate s^2.
@@ -3881,3 +3885,24 @@ Bearing: direct: (SPR) is reduced exactly to per-vertex star-excess and measure-
 averaged cherry mixed-difference bound J_ch <= 6 tau/(kappa^3 N) for polynomial-size monotone circuits (open). For degree
 functions SX_v is the convexity of the degree-threshold in the number of added pairs at v, which is the second-order degree
 effect of Sections 91 and 94.
+
+## 98. Round 1238 (item 66): exact star excess and measure change at n = 6 (computation); correction of Lemma VB
+Computation (experiments/s41/r1238_star_excess.py, r1238_out.txt; n = 6 (15 pairs), exact enumeration over all W and all
+K; p = 0.4, vertex rate a = 0.5, q_2 = 0.25, p' = 0.2; 30-point Gauss-Legendre in s). The first run, with Lemma VB as first
+written, had identity errors of order 1e-2 to 1e-1; adding the missing factor (1 - p') (correction noted in Section 97)
+gives identity errors <= 2e-14. Results (F(a) - G(a) = planted minus matched-random probability; SX, MC integrated):
+  maxdeg >= 4:  F - G = +0.042251, SX = +0.081043, MC = -0.038791 (Pr_random[m] = 0.3739)
+  maxdeg >= 5:  +0.065176, +0.032848, +0.032328 (0.0578)
+  triangle:     +0.110051, +0.235381, -0.125329 (0.6134)
+  K4:           +0.302794, +0.206225, +0.096568 (0.0497)
+  random DNF A (5 terms, 2-4 pairs): +0.004736, +0.019681, -0.014945 (0.2644)
+  random DNF B (10 terms, 3-5 pairs): +0.051550, +0.060596, -0.009045 (0.1904)
+  random DNF C (3 terms, 2-3 pairs): +0.030720, +0.046159, -0.015439 (0.3174)
+Reading. (i) The star excess is positive in all seven cases, including OR-dominated DNFs: adding a whole star at once
+completes multi-pair terms that single pairs cannot (complementarity inside terms dominates substitution between terms),
+so a gate-by-gate sign argument (AND positive, OR negative) does not separate the cases. (ii) The measure change is negative
+for frequent events (Pr[m] >= 0.19: planted laws make single-pair influences smaller, the star having already completed
+structure) and positive for rare clique-like events (maxdeg >= 5, K4). (iii) At this tiny size the planted law is far from
+the matched random one (q_2 = 0.25), so the numbers calibrate signs, not the asymptotic scale.
+Bearing: calibration of R303 (identity confirmed after correction; star excess positive throughout; the measure change
+partly cancels it for frequent events).

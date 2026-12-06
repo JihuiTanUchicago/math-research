@@ -1,0 +1,8 @@
+n=6 p=0.4 a=0.5 p'=0.2000
+maxdeg>=4: F(a)-G(a)=+0.042251; int sum SX=+0.081043; int sum MC=-0.038791; SX+MC=+0.042251 (identity error -5.0e-15); Pr_random[m]=0.3739
+maxdeg>=5: F(a)-G(a)=+0.065176; int sum SX=+0.032848; int sum MC=+0.032328; SX+MC=+0.065176 (identity error -5.3e-16); Pr_random[m]=0.0578
+triangle: F(a)-G(a)=+0.110051; int sum SX=+0.235381; int sum MC=-0.125329; SX+MC=+0.110051 (identity error -1.8e-14); Pr_random[m]=0.6134
+K4: F(a)-G(a)=+0.302794; int sum SX=+0.206225; int sum MC=+0.096568; SX+MC=+0.302794 (identity error -3.2e-15); Pr_random[m]=0.0497
+dnf A: F(a)-G(a)=+0.004736; int sum SX=+0.019681; int sum MC=-0.014945; SX+MC=+0.004736 (identity error -4.5e-15); Pr_random[m]=0.2644
+dnf B: F(a)-G(a)=+0.051550; int sum SX=+0.060596; int sum MC=-0.009045; SX+MC=+0.051550 (identity error -3.7e-15); Pr_random[m]=0.1904
+dnf C: F(a)-G(a)=+0.030720; int sum SX=+0.046159; int sum MC=-0.015439; SX+MC=+0.030720 (identity error -6.5e-15); Pr_random[m]=0.3174
