@@ -429,7 +429,7 @@ f = up(u) (single minterm u), so f(u) = 1, f(v) = 0. Off-band values: D_w = 1 ab
 G = 0 on slice w (minimal underestimate) and 1 above slice w + 1. Then the symmetric part at v dominates that at u
 (|v| > |u|); D_w(v) = 1 >= D_w(u); for j in J with j in v: v|_{j <- 1} = v, G(v) = 0, and j in u (since k, l not in J),
 so u|_{j <- 1} = u and G(u) = 0 (slice w); for j in J not in v: G(v + e_j) = 1 (slice w + 2). So every generator is at
-least as large at v as at u, and phi(v) >= phi(u) for every monotone phi. []
+least as large at v as at u, and phi(v) >= phi(u) for every monotone phi. [] [Auditor, run 67: GAP for t >= w + 2, repaired. "G = 1 above slice w + 1" is admissible only for t = w + 1; for t >= w + 2, G(v + e_j) = f(v + e_j) = 0 for f = up(u), and a gluing then exists (n = 6, 7 checked). Take instead f = [x contains u] OR [x strictly contains v] (the function of Lemma CNT); also w >= 1 is needed. See 'Auditor revision (run 67)', item 1.]
 Computation (experiments/s41/r1154_extension_J.py, output r1154_out.txt; n = 7, w = 3): adversarial instance
 f = up({0, 1, 2}): the gluing exists exactly for the sets J whose missing coordinates contain at most one coordinate
 outside u (all 7 sets missing one coordinate, all 15 pairs meeting u, and so on), as Lemma RL predicts; random
@@ -443,7 +443,7 @@ support <= D cost (D+1)^(2w + O(1)) poly(n, u) by colour-coding the support into
 for middle strips (D = Theta(n)) this is n^(O(w)) poly, the same order as Theorem BAND. CLIQUE / HALF-CLIQUE hard
 instances sit on middle slices, so the barrier of R262 is not improved there. Open (item 58): is there a
 2^(O(b)) poly(n, s0) monotone simulator for middle strips? A YES would move the size-deficit barrier to 2^(O(2^g)) poly
-and confine milestone B (without proving NP not in P/poly) to deficits g >= log2 log2 log2 n - O(1) for any
+and confine milestone B (without proving NP not in P/poly) to deficits g >= log2 log2 log2 n - O(1) [Auditor, run 67: ERROR, read g >= log2 log2 n + omega(1): 2^(O(2^g)) poly(n) is superpolynomial only if 2^g / log n is unbounded; so a YES would leave NO superpolynomial bound at any milestone-B deficit g = o(log log n) without proving NP not in P/poly; item 2 of 'Auditor revision (run 67)'] for any
 superpolynomial bound of the form n^(omega(1)) with explicit rate.
 Bearing: calibration of R262 (explains the n per slice in the restriction scheme); direct for item 58 target (i).
 
@@ -452,7 +452,7 @@ Question (item 58 (i)): what is the worst-case monotone cost S(b) of agreeing wi
 size on a strip of b consecutive slices? Theorem BAND: S(b) <= n^(O(b)) s0. Lemma RL: single-restriction schemes need a
 factor ~n per slice. Here: a lower bound valid for EVERY monotone circuit, from R258 and Lemma ASM.
 Lemma SLB. Let g be monotone on r variables, f = OR_N o g (N disjoint copies, n = N r), t = floor(log2 N), and
-b = ceil(n / (2^t - 1)) (so r < b <= 2r + 1 for N >= 2). For the aligned partition of [0, n] into strips of width b,
+b = ceil(n / (2^t - 1)) (so r < b <= 2r + 1 for N >= 2) [Auditor, run 67: MINOR, b <= 2r + 1 holds iff r <= 2^t - 1 or so; in general only r < b <= 3r (N = 3, r = 2: b = 6); harmless]. For the aligned partition of [0, n] into strips of width b,
 some strip I satisfies
   L_mon(f restricted to agree on I) >= (L_mon(g) - t - O(n log n)) / (n/b + 1).
 Proof. If every aligned strip had a monotone agreeing circuit of size < S, Lemma ASM (ceil(log2(n/b + 1)) <= t NOT
@@ -499,7 +499,7 @@ contains v]: monotone, f(u) = 1, f(v) = 0, and every proper superset of v is pos
 G(u) = 0 (u lies below the band of G) and G = 1 above t. Then the count at u is at most |F| - c(u) (sets B inside u
 give G(u) = 0) and the count at v equals |F| - c(v) (B inside v gives G(v) = f(v) = 0; any other B gives a proper
 superset, value 1 inside the band and 1 above it). So |F| - c(u) >= theta > |F| - c(v) for all such pairs; every v
-has some u not contained in it, so max c on slice w < min c on slice w + 1. Averaging over uniform u, v:
+has some u not contained in it, so max c on slice w < min c on slice w + 1 [Auditor, run 67: this step does not follow from pairs with u not contained in v (families satisfying only those pairs can have max = min); correct argument: theta and F do not depend on f, so use f_1 = up(u) for the first inequality and f_2 = [x strictly contains v] for the second, for arbitrary u and v; item 3 of 'Auditor revision (run 67)']. Averaging over uniform u, v:
 E c(v) - E c(u) = sum_B Delta_{|B|} >= 1. []
 At middle density w = n/2: max_s Delta_s = (1 + o(1))/n (attained at s = 1, 2), so |F| >= (1 - o(1)) n: raising whole
 colour classes does NOT reduce the branching below n. Near the top (w = rho n, rho -> 1): max_s s rho^(s-1) is about
@@ -529,7 +529,7 @@ D_v(y + e_i) = f(y + e_i) = 1 when x_i = 1; D_v(y) <= ... is adversarial below s
 taking the slice simulator of SAND (D_v <= f below v), D_v(y) <= f(y) = 0. So g_i = x_i, and phi = f (as a monotone
 formula in the x_i) agrees with f everywhere. For an arbitrary adversarial D_v below v (only monotone), replace v by
 the slice of y: g_i(x) = D_{|y|}(rho_i(x)) at x_i = 0 equals f(y) = 0, and at x_i = 1 is >= f(y + e_i)... (overestimate
-above, value 1 if adversarial) so g_i = x_i again. []
+above, value 1 if adversarial) so g_i = x_i again. [] [Auditor, run 67: ERROR in this last sentence and in "whatever the off-slice adversary": a merely monotone D may be 0 above its slice and 1 below. For f = Th_k every D_v that is the maximal monotone extension below slice v and the minimal one above is CONSTANT, so no restriction circuit exists at all. Lemma DEG holds for simulators with the sandwich property (first half of the proof); item 4 of 'Auditor revision (run 67)'.]
 Consequence (F156). Lower bounds for strip simulation in any "copies of slice simulators" model must charge the size of
 the combining circuit; with that charge the model is ordinary monotone circuit complexity of the strip, whose best
 lower bounds come from monotone lower bounds through R263. Lemmas RL and CNT remain meaningful only for their
@@ -615,7 +615,7 @@ Theorem MSC (convex cells). Let sigma: {0,1}^n -> Sigma be monotone into a poset
 and let a circuit of size s with t NOT gates compute a monotone f such that every NOT input q_i is a function of
 sigma(x) (and, through the circuit, of earlier NOT outputs). Then Sigma (restricted to the image) splits into at most
 2^t cells, each CONVEX (of the form U intersect D with U an up-set and D a down-set of Sigma), on each of which f agrees
-with a monotone circuit of size <= s.
+with a monotone circuit of size <= s. [Auditor, run 67: ERROR as stated for a general poset: sigma = identity of {0,1}^2 into the chain 00 < 01 < 10 < 11, q_1 = x_2 gives the cell {01, 11}, not convex. True for the order on the image generated by the pairs (sigma(x), sigma(y)) with x <= y (every relation of a chain of weights is of this kind, so R264 (a) is unaffected); item 6 of 'Auditor revision (run 67)'.]
 Proof. The cells are the level sets of (z_1, ..., z_t). For a fixed value c, the cell is the intersection over i of
 {q_i(., c_<i) = 1 - c_i}; with c_<i fixed, q_i is monotone in x and a function of sigma, hence an up-set of Sigma
 (on the image); so each cell is an intersection of up-sets and complements of up-sets, i.e. U intersect D. Substituting
@@ -632,7 +632,7 @@ Lemma DSL (degree-sequence slices). Let d = (d_1, ..., d_m) be a labelled degree
 size s0 on the edges of K_m. There is a monotone circuit C' of size O(s0 + m^2 log m) agreeing with h on all graphs
 with deg(v) = d_v for every v.
 Proof. For an edge e = uv replace NOT x_e by Th_{d_u}(star(u) minus e) (the other edges at u): on the cell, it equals 1
-iff deg(u) - x_e >= d_u iff x_e = 0. Thresholds on stars cost O(m log m) each, O(m^2 log m) in all if shared. []
+iff deg(u) - x_e >= d_u iff x_e = 0. Thresholds on stars cost O(m log m) each, O(m^2 log m) in all if shared. [] [Auditor, run 67: MINOR, the sharing is not shown; the plain count is one threshold per edge, O(m^3 log m); polynomial in any case.]
 Lemma SL-DEG (filter for chain steps, item 58 (iii)). If P and N have the same law of labelled degree sequences, then
 for s >= 2 s0 + O(m^2 log m) (s0 the general size of f):
   d_s(P, N) >= max_d [ P(sigma = d, f = 1) - N(sigma = d, f = 1) ],
@@ -644,6 +644,67 @@ degree sequences (e.g. regular hosts), complementing Lemma SLS (edge counts).
 Bearing: Theorem MSC: calibration (general form of R264; shows C1159's graph-invariant class is not restrictive);
 SL-DEG: direct filter for item 58 (iii). Literature: DSL is Berkowitz's pseudo-complement applied per star (folklore
 style); no claim of novelty.
+
+## Auditor revision (2026-12-06, second AI audit, run 67)
+
+Scope: Sections 13 to 19 (rounds 1154 to 1160), blob 3ce03b9bbb of commit 60f0888. No original text was deleted; seven
+bracketed annotations were inserted (Sections 13, 13, 14, 15, 16, 19, 19). Section 20 (round 1161) is NOT audited.
+Test: audits/scripts/audit_r1154_r1160_strips.py (modes rl, slb, cnt, cnt2, deg, snc, msc, dsl). Details:
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md.
+
+1. Lemma RL (Section 13): second AI audit: gap repaired. The proof sets G = 1 above slice w + 1, which contradicts
+   G = f on [w + 1, t] when t >= w + 2: there G(v + e_j) = f(v + e_j) = 0 for f = up(u) and j != i, while
+   G(u + e_j) = 1, so the generators G(x|_{j <- 1}), j in J \ u, separate u from v; with f = up(u) and t = w + 2 a
+   gluing exists (checked: n = 6, 7; w = 2, 3; J missing k, l). Repair: f = [x contains u] OR [x strictly contains v].
+   Then f(u) = 1, f(v) = 0, f is monotone, f(v + e_j) = 1 for every j not in v, and the proof goes through for every
+   t >= w + 1 with the admissible values G = 0 on slices <= w, G = f on [w + 1, t], G = 1 above t, D_w = f on slice w,
+   1 above, 0 below (checked: no gluing for t = w + 1, w + 2, w + 3). The lemma needs w >= 1 (an i in u) and
+   w <= n - 2; "n - 2 >= w + 1" is not needed. The author's computation has t = w + 1 only.
+2. Section 13, last paragraph: ERROR (in a conditional remark; nothing depends on it). A 2^(O(b)) poly simulator
+   would give the barrier 2^(C 2^g) poly(n), which is polynomial for g <= log2 log2 n + O(1). So the conclusion is
+   g >= log2 log2 n + omega(1), not g >= log2 log2 log2 n - O(1): under a YES answer, every superpolynomial bound at a
+   milestone-B deficit g = o(log log n) would prove NP not in P/poly.
+3. Lemma SLB (R263), Lemma PAD, Lemma CNT, F155: second AI audit: no gap found in SLB and PAD (number of aligned
+   strips ceil((n+1)/b) <= 2^t checked for N < 300, r < 40; MINOR: b <= 3r, not 2r + 1, when N = 2^k - 1).
+   Lemma CNT: gap repaired (exposition). The single function f = up(u) OR strict-up(v) only treats pairs with u not
+   contained in v, and "max c on slice w < min c on slice w + 1" does not follow from those pairs alone (n = 4,
+   w = 2: 114 families satisfy all such pairs with max = min). Correct argument: F and theta are fixed before f. For
+   any u take f_1 = up(u) and G(u) = 0: theta <= |F| - c(u). For any v take f_2 = [x strictly contains v], G = 1 above
+   t: |F| - c(v) < theta. Hence c(u) < c(v) for ALL u, v, and the averaging gives sum_B Delta_|B| >= 1. Delta_s and
+   the six averaging bounds were recomputed (99.0, 47.6, 11.9, 999.0, 256.8, 25.7). Exhaustive n = 4, w = 2, t = 3:
+   no valid (F, theta) violates max < min. The Tardos exponent and the ChatGPT round 16 cost are quoted, not checked.
+4. Lemma DEG (Section 16): ERROR in the scope, corrected. With the definition of the section (D_v merely monotone,
+   equal to f on slice v) the lemma is false: for f = Th_k, the maximal monotone extension below slice v and the
+   minimal one above give D_v = constant for every v (D_k = 1, since all of slice k is positive), so every restricted
+   copy is a constant and no phi agrees with f on a strip containing k - 1 and k. The second half of the proof
+   assumes D_{|y|}(y + e_i) = 1, which the sandwich gives and plain monotonicity does not. Correct statement: for
+   simulators with the sandwich property (D_v <= f below slice v, >= f above; Berkowitz's D_v have it by Lemma SAND),
+   n generators suffice (first half of the proof). F156 stands for sandwich simulators, which are the ones the
+   constructions use; "whatever the off-slice adversary" must be dropped.
+   The de Rezende-Vinyals bound (exponent 1/3) is quoted from the literature and was NOT checked.
+5. Theorem SNC (R264), Theorem CF (R265): second AI audit: no gap found. In SNC (a) the step "q_i is nondecreasing
+   in the weight on the interval" uses that any two weights p < p' in the interval are carried by some x < x' whose
+   earlier NOT outputs are the same constants; in CF (3) some band has at least n1 + 2 weights. Breakpoint bound
+   tested on 4000 random symmetric-NOT skeletons built from formulas (never exceeded).
+6. Theorem MSC (Section 19): ERROR as stated, corrected. Counterexample: n = 2, sigma = identity into the chain
+   00 < 01 < 10 < 11 (monotone), one NOT gate reading q_1 = x_2: the cell {q_1 = 1} = {01, 11} is not convex. The
+   proof fails at "q_i is monotone in x and a function of sigma, hence an up-set of Sigma": a relation
+   sigma(x) <= sigma(y) of Sigma need not come from comparable points. Correct statement: let <=* be the transitive
+   closure on the image of the relation "sigma(x), sigma(y) with x <= y"; then each cell is convex for <=*.
+   Proof: let s_0 <=* s_1 <=* ... <=* s_k be a chain of generating steps with s_0, s_k in the cell of c. By
+   induction on i all s_j have z_<i = c_<i; on such points q_i = M_i(x, c_<i) with M_i monotone in x, and each
+   generating step has representatives x <= y, so q_i is nondecreasing along the chain (q_i is a function of sigma,
+   so the choice of representatives does not matter); equal at both ends, hence constant. []
+   For sigma = |x| every relation is generating, so the re-proof of R264 (a) is valid. For labelled degree sequences
+   with the componentwise order the two orders differ (star K_{1,3} versus the edge 23), so the corrected order must
+   be used there. The author's computation takes NOT inputs monotone on a grid directly and cannot see the
+   difference. Tested: block weights (|x_A|, |x_B|, x_7), 1.49 million triples, 0 violations.
+7. Lemmas DSL, SL-DEG: second AI audit: no gap found (K_4 all degree sequences, K_5 sample: 723 cells, C' = h on
+   the cell, C' monotone, g = [some degree exceeds d] OR [sigma = d and f = 1]). MINOR: size O(m^3 log m) by the
+   plain count; "m^(-Theta(m)) mass per labelled sequence" not checked.
+Second AI audit: R263, R264, R265 no gap found; Lemma RL and Lemma CNT gap repaired; Lemma DEG and Theorem MSC false
+as stated and corrected (neither has a registry row). Never PROVEN.
+
 
 ## 20. Round 1161: CLIQUE is band-hard at polylogarithmic width at every middle position (Lemma BR, R266)
 Lemma BR (band restriction). Let 3 <= k <= m1 < m, and let w <= t(m - m1, k - 1) (the Turan number on the remaining
