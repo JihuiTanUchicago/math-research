@@ -2662,3 +2662,24 @@ B of order 2^10.5. Since |H_p| is about k^2/4, the blow-up has m = |H_p| B verti
 i.e. the CLIQUE range is reachable with a host of size polylog(m) (second moment not checked).
 Bearing: direct (CS6 is K_k-saturated at 61, 97, 109 but not at 73: the family needs a selection rule for p; k grows like
 2 sqrt(p)).
+
+## 67. Round 1208: saturation pattern of cyclotomic hosts (computation)
+Remark. x -> g x maps Cay(Z_p, S) onto Cay(Z_p, g S), so omitting any ONE sextic class gives isomorphic hosts (the choice of
+the omitted class is irrelevant); non-isomorphic variants arise from omitting unions of classes. Also, saturation may be
+required only for the class in which the pair is PLANTED: non-edges of other omitted classes are neither host nor planted.
+Computation (experiments/s41/r1208_cs6_criterion.py, output r1208_out.txt; symmetry breaking w = 2 + max over class
+representatives x of w(N(0) cap N(x)); saturation per omitted class; p = A^2 + 3 B^2):
+  p = 61  (A, B) = (7, 2): omit {0}: k = 15, saturated; omit {0,1}: k = 8, class 1 saturated; {0,2}: k = 11, none; {0,3}: k = 9, none.
+  p = 73  (5, 4):  omit {0}: k = 17, NOT saturated; {0,1}: k = 13, class 1 saturated; {0,2}: k = 10, none; {0,3}: k = 9, none.
+  p = 97  (7, 4):  omit {0}: k = 20, saturated; {0,1}: k = 11, both; {0,2}: k = 12, class 2; {0,3}: k = 9, both.
+  p = 109 (1, 6):  omit {0}: k = 21, saturated; {0,1}: k = 13, class 1; {0,2}: k = 11, none; {0,3}: k = 10, both.
+  p = 157 (7, 6):  omit {0}: timeout; {0,1}: k = 13, class 1; {0,2}: k = 14, none; {0,3}: k = 12, both.
+Observations. (i) No visible dependence of the single-class saturation on (A, B) at these primes (73 fails with
+(5, 4), 97 succeeds with (7, 4)). (ii) Omitting two ADJACENT classes {0, 1} and planting in class 1 is saturated at all
+five primes, but k does not grow (8, 13, 11, 13, 13), because the host is sparser (4/6 of the residues). (iii) The only
+variant with k growing like 2 sqrt(p) is the single omission, saturated at 61, 97, 109 and not at 73.
+So a growing saturated family needs either a proof that single-omission saturation holds for a positive-density set of
+p (with the failures characterised), or a different construction in which k grows and saturation is forced (e.g. the
+planted class chosen among several omitted classes adaptively).
+Bearing: direct (narrows C1202: the growth of k comes only from dense hosts, and saturation of dense cyclotomic hosts is
+irregular in p).
