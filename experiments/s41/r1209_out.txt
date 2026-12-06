@@ -1,0 +1,16 @@
+q=25 (r=5) d=3 omit class 1: |S|=16, w=5, k=6, r=sqrt(q)=5, saturated=False, codegree margin -3, rooted-edge margin -18
+q=25 (r=5) d=3 omit class 1: |S|=16, w=5, k=6, r=sqrt(q)=5, saturated=False, codegree margin -3, rooted-edge margin -18
+q=25 (r=5) d=6 omit class 1: |S|=20, w=5, k=6, r=sqrt(q)=5, saturated=True, codegree margin -5, rooted-edge margin -75
+q=25 (r=5) d=6 omit class 3: |S|=20, w=5, k=6, r=sqrt(q)=5, saturated=True, codegree margin -5, rooted-edge margin -75
+q=49 (r=7) d=4 omit class 1: |S|=36, w=7, k=8, r=sqrt(q)=7, saturated=False, codegree margin -5, rooted-edge margin -100
+q=49 (r=7) d=4 omit class 2: |S|=36, w=7, k=8, r=sqrt(q)=7, saturated=False, codegree margin -5, rooted-edge margin -100
+q=49 (r=7) d=8 omit class 1: |S|=42, w=7, k=8, r=sqrt(q)=7, saturated=True, codegree margin -7, rooted-edge margin -245
+q=49 (r=7) d=8 omit class 4: |S|=42, w=7, k=8, r=sqrt(q)=7, saturated=True, codegree margin -7, rooted-edge margin -245
+q=121 (r=11) d=3 omit class 1: |S|=80, w=11, k=12, r=sqrt(q)=11, saturated=False, codegree margin -5, rooted-edge margin -174
+q=121 (r=11) d=3 omit class 1: |S|=80, w=11, k=12, r=sqrt(q)=11, saturated=False, codegree margin -5, rooted-edge margin -174
+q=121 (r=11) d=4 omit class 1: |S|=90, w=11, k=12, r=sqrt(q)=11, saturated=False, codegree margin -7, rooted-edge margin -357
+q=121 (r=11) d=4 omit class 2: |S|=90, w=11, k=12, r=sqrt(q)=11, saturated=False, codegree margin -7, rooted-edge margin -357
+q=121 (r=11) d=6 omit class 1: |S|=100, w=11, k=12, r=sqrt(q)=11, saturated=False, codegree margin -9, rooted-edge margin -648
+q=121 (r=11) d=6 omit class 3: |S|=100, w=11, k=12, r=sqrt(q)=11, saturated=False, codegree margin -9, rooted-edge margin -648
+q=169 d=7 omit 1: timeout
+q=169 d=7 omit 3: timeout

@@ -1009,3 +1009,6 @@ The vertex-label transfer behind R277-R286 moves a real vertex from the sparse p
 
 ## F167 (round 1201): pair-level couplings with fixed labels on SPW (item 62)
 With the labelling fixed, the planted pair uv and a host pair uw concern different pairs and admit no inequality for a fixed DNF; averaging over labels (exchangeability) turns the comparison into a change of an endpoint label, i.e. the vertex-label transfer of F166. On SPW the planted pair differs from host pairs only through endpoint labels, which degrees reveal, so every coupling meets the label-sensitivity of D(X) = 0. Exact reformulation as a posterior-odds bound: C1201. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 60.
+
+## F168 (round 1209): square-order (semi-primitive) cyclotomic hosts for VTW (item 63)
+Over F_q, q = r^2, with d | r + 1, the host Cay(F_q, F_q^* minus one class) has clique number exactly r (subfield lines) and is saturated for d = r + 1, but at q = 25, 49, 121 and every tested d the omitted (planted) class has codegree and rooted-edge counts ABOVE every host edge class (margins -3 to -9 and -18 to -648), so the R275 / R276(a) mechanism detects the planted pair. Semi-primitive Gauss sums make the omitted class extremal. VTW hosts must come from non-semi-primitive (e.g. prime) orders. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 68.

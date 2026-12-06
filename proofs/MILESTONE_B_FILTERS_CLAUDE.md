@@ -2683,3 +2683,27 @@ p (with the failures characterised), or a different construction in which k grow
 planted class chosen among several omitted classes adaptively).
 Bearing: direct (narrows C1202: the growth of k comes only from dense hosts, and saturation of dense cyclotomic hosts is
 irregular in p).
+
+## 68. Round 1209: square-order cyclotomic hosts are rigid but codegree-elevated (F168)
+Computation (experiments/s41/r1209_square_order.py, output r1209_out.txt). F_q with q = r^2 (r = 5, 7, 11; F_r[t]/(t^2 - c)),
+d | r + 1 so that F_r^* lies in the d-th powers; host H = Cay(F_q, F_q^* minus C_j), j != 0. Results (w = clique number,
+k = w + 1, margins = best edge class minus the omitted class):
+  q = 25:  d = 3: w = 5, not saturated, margins -3 / -18;  d = 6: w = 5, saturated, margins -5 / -75;
+  q = 49:  d = 4: w = 7, not saturated, -5 / -100;          d = 8: w = 7, saturated, -7 / -245;
+  q = 121: d = 3, 4, 6: w = 11, not saturated, codegree margins -5, -7, -9, rooted-edge margins -174, -357, -648;
+  q = 169: timeout.
+So the clique number is exactly r = sqrt(q) (the subfield lines a F_r + b with a outside C_j), as the subspace structure
+predicts, saturation holds only for d = r + 1, and in EVERY case the codegree and rooted-edge margins are NEGATIVE: the
+planted pair (a non-edge in the omitted class) has more common neighbours and more edges in its common neighbourhood
+than every host edge, i.e. it is detected by the R275 / R276(a) mechanism.
+Reason (heuristic). The omitted class C_j is a single multiplicative class, and in square order the cyclotomic numbers of
+the classes are given by semi-primitive Gauss sums (Stickelberger), which make the omitted class a "uniform" class with
+the extremal Gauss sum; its self-difference count (codegree of its non-edges) is the extremal one, the square-order
+analogue of the twin obstruction. In prime order the Gauss sums are generic and the omitted class need not be extremal
+(CS6 has positive margins).
+F168 (recorded in FAILED_APPROACHES). Square-order (semi-primitive) cyclotomic hosts as VTW hosts: rigid cliques
+(subfield lines) but the planted class is codegree-elevated at q = 25, 49, 121 for all tested d; R275-type tests detect
+the planted pair. The VTW family must come from prime (non-semi-primitive) orders, where saturation is irregular
+(Section 67).
+Bearing: direct (negative: closes the subfield route to forced saturation; the margins and the saturation pull in
+opposite directions in the two cyclotomic regimes).
