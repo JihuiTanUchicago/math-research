@@ -644,3 +644,44 @@ degree sequences (e.g. regular hosts), complementing Lemma SLS (edge counts).
 Bearing: Theorem MSC: calibration (general form of R264; shows C1159's graph-invariant class is not restrictive);
 SL-DEG: direct filter for item 58 (iii). Literature: DSL is Berkowitz's pseudo-complement applied per star (folklore
 style); no claim of novelty.
+
+## 20. Round 1161: CLIQUE is band-hard at polylogarithmic width at every middle position (Lemma BR, R266)
+Lemma BR (band restriction). Let 3 <= k <= m1 < m, and let w <= t(m - m1, k - 1) (the Turan number on the remaining
+vertices). Every monotone circuit agreeing with CLIQUE(m, k) on the band of edge counts [w, w + C(m1, 2)] has size
+>= L_mon(CLIQUE(m1, k)).
+Proof. Split the vertices into V1 (m1 vertices) and V2. Fix the edges inside V2 to a subgraph F of the Turan graph
+T(m - m1, k - 1) with exactly w edges (K_k-free), and all V1-V2 edges to 0; leave the edges inside V1 free. The
+restricted circuit is monotone in G1 = G[V1]; the total edge count w + |G1| lies in the band; and
+CLIQUE_k(G1 + F) = CLIQUE_k(G1) because F is K_k-free and has no edge to V1. So it computes CLIQUE(m1, k) on all
+inputs. []
+Computation (experiments/s41/r1161_band_restriction.py, output r1161_out.txt): (m1, m2, k) = (4, 6, 3), (4, 8, 4),
+(5, 6, 4), fillers of size 0, half and full Turan: CLIQUE(G1 + F) = CLIQUE(G1) in 192/192, 192/192, 3072/3072 cases.
+Theorem (R266). For CLIQUE(m, k) with k = (log m)^(1 + delta) (delta > 0) and m1 = k^(3 + o(1)) (Cavalar-Kumar-Rossman:
+L_mon(CLIQUE(m1, k)) = m1^(Omega(k)) for k <= m1^(1/3 - o(1))): every band of width b = k^(6 + o(1)) starting at any
+w <= t(m - m1, k - 1) = (1 - 1/(k-1) - o(1)) n has monotone complexity 2^(Omega(k log k)), superpolynomial in n.
+Consequences. (a) C1152: the band-hardness threshold of CLIQUE satisfies b* <= k^(6 + o(1)) = (log n)^(6 + o(1)) for
+suitable k (previously C m (log m)^4.5 via R255 and ASM), unconditionally and at every middle position. (b) With R264:
+symmetric-NOT circuits for CLIQUE(m, (log m)^(1+delta)) with at most log2 n - (6 + 6 delta + o(1)) log2 log2 m - O(1) NOT
+gates need superpolynomial size (some band of any 2^t-partition below the Turan number has width >= b). This is weaker
+than the general-circuit deficits already known (4 + eps, Kardes / ChatGPT notes) and is recorded only as the band
+picture; by R265 no general NOT bound follows from band hardness. (c) Milestone B for symmetric-NOT circuits would need
+b* <= (log n)^(o(1)), which Lemma BR cannot give: L_mon(CLIQUE(m1, k)) is superpolynomial in n only if m1 >= k and
+k log m1 >= omega(log m), forcing C(m1, 2) >= (log m)^(2 - o(1)) and, with known monotone bounds, (log m)^(6+o(1)).
+The best conceivable via this restriction is width (log m)^(2+o(1)) (if CLIQUE(m1, k) for k ~ m1 were exponentially
+hard), i.e. symmetric-NOT deficit (2 + o(1)) log2 log2 m.
+Bearing: direct for the band picture (answers C1152 up to the exponent 6; shows band hardness of CLIQUE is unconditional
+at polylog width, so the band picture cannot reach milestone B below deficit 2 log log m even for symmetric-NOT
+circuits). Literature: this is the vertex-restriction of R255 made weight-local; no claim of novelty beyond the
+statement.
+
+### Joint summary for the ChatGPT line: shape constraints a milestone-B proof must satisfy (rounds 1145-1161)
+1. Dual witnesses (P, N) must spread their edge-count laws over Omega(n / (log log n)^C) weights (Lemma SL) and each
+   chain step must itself be spread (Lemma SLS); steps at fixed density are useless (F154); steps with a common
+   law of labelled degree sequences need per-sequence f-difference <= eps (SL-DEG).
+2. Size window: a lower bound above n^(C 2^g) at deficit g proves NP not in P/poly (R262), so milestone B is a bound
+   between n^(omega(1)) and 2^((log n)^(1+o(1))).
+3. Band hardness is not enough: it lower-bounds only symmetric-NOT circuits (R264), and the converse of the band
+   assembly fails in general (R265); for CLIQUE, band hardness holds unconditionally at width (log n)^(6+o(1)) (R266)
+   and the band picture cannot go below deficit about 2 log2 log2 m.
+4. Hence a proof must exploit NOT gates reading non-symmetric functions, as the halving / subgraph-restriction lemmas
+   (R255-R258) and the fractional dual do, and must stay inside the size window of item 2.

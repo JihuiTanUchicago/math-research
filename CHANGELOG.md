@@ -2493,3 +2493,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1158 (item 58): R264 (Theorem SNC: exact band characterisation of symmetric-NOT circuits; converse of Lemma ASM for that class); experiments/s41/r1158_symmetric_not.py; de Rezende-Vinyals citation confirmed (LITERATURE).
 - Round 1159 (item 58): R265 (converse of Lemma ASM false; symmetric-NOT circuits exponentially weaker), F157, C1159.
 - Round 1160 (item 58): Theorem MSC (convex cells; R264 note), Lemmas DSL and SL-DEG (degree-sequence slices and witness filter), C1159 note; experiments/s41/r1160_statistic_cells.py.
+- Round 1161 (item 58): R266 (Lemma BR: CLIQUE band-hard at polylog width at every middle position; symmetric-NOT corollary), C1152 note, joint summary of milestone-B shape constraints; experiments/s41/r1161_band_restriction.py.
