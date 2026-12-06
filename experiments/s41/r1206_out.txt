@@ -1,0 +1,4 @@
+p=61: non-edge (codeg, edges, triangles, K4 in common nbhd) = [41, 684, 6163, 33521]; max over edge classes = [42, 714, 6502, 35349]; margins = [1, 30, 339, 1828]
+p=97: non-edge (codeg, edges, triangles, K4 in common nbhd) = [65, 1747, 25871, 237207]; max over edge classes = [67, 1853, 28168, 264169]; margins = [2, 106, 2297, 26962]
+p=109: non-edge (codeg, edges, triangles, K4 in common nbhd) = [75, 2291, 37945, 383293]; max over edge classes = [77, 2433, 41978, 444582]; margins = [2, 142, 4033, 61289]
+p=157: non-edge (codeg, edges, triangles, K4 in common nbhd) = [105, 4600, 112540, 1734220]; max over edge classes = [111, 5124, 131494, 2114070]; margins = [6, 524, 18954, 379850]

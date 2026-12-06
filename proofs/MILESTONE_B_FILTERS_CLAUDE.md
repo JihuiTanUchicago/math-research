@@ -2617,3 +2617,24 @@ Script: audits/scripts/audit_r1198_r1204_spw.py (modes rec, add, vtw). Details: 
    codegree / rooted-triangle margins (0, 0), (0, 1), (0, -2), (1, 0), (1, 3), (3, 12) all agree with the text. Not
    rechecked: the counts 285 / 34 / 12 of r1202, the simulations r1203, the search statistics of r1204.
 
+## 65. Round 1206: rooted clique statistics of the CS6 hosts (computation)
+Computation (experiments/s41/r1206_cs6_rooted.py, output r1206_out.txt). H_p = Cay(Z_p, Z_p^* minus the sextic class C_0),
+p = 1 mod 12. For the non-edge (0, j), j in C_0, and the edges (0, i), one i per included class (the sextic subgroup acts
+as automorphisms fixing 0), count K_r inside the common neighbourhood, r = 1 (codegree), 2 (edges), 3 (triangles), 4 (K_4):
+  p = 61:  non-edge (41, 684, 6163, 33521),       max over edges (42, 714, 6502, 35349),       margins (1, 30, 339, 1828);
+  p = 97:  non-edge (65, 1747, 25871, 237207),    max over edges (67, 1853, 28168, 264169),    margins (2, 106, 2297, 26962);
+  p = 109: non-edge (75, 2291, 37945, 383293),    max over edges (77, 2433, 41978, 444582),    margins (2, 142, 4033, 61289);
+  p = 157: non-edge (105, 4600, 112540, 1734220), max over edges (111, 5124, 131494, 2114070), margins (6, 524, 18954, 379850).
+All margins are positive and grow with p; relative margins at p = 157: codegree 5.7%, edges 11.4%, triangles 16.8%,
+K_4 21.9% (the relative margin grows with r, as the rooted K_r count of a planted pair lags behind the best edge class by
+a factor that compounds with r). So on CS6 every rooted K_r statistic with r <= 4 is strictly larger on some host edge than
+on the planted pair, at first order. (K_k-saturation was verified in round 1205 for p = 61, 97 only.)
+Towards a proof for all p = 1 mod 12. The codegree of (0, j) in a Cayley graph of a union of cyclotomic classes is a sum
+of cyclotomic numbers (i, l)_6 of order 6, which have closed forms (Dickson; via Jacobi sums of order 6) with main term
+p/36 and error O(sqrt(p)); the codegree margin is a fixed combination of these errors, so its sign is decided by Jacobi
+sums, and a margin of order sqrt(p) (as observed: 1, 2, 2, 6) is the natural scale. Rooted K_r counts are r-fold
+cyclotomic sums with error O(p^(r - 1/2)) by the Weil bound; positivity of their margins needs the main terms to differ,
+which they do not (all classes have the same density 5/6), so the margins live at the square-root scale and their sign
+comes from character sums: a structural proof needs the exact Jacobi-sum evaluation, not only the Weil bound.
+Bearing: direct (CS6 passes rooted clique tests up to K_4 at four primes; identifies cyclotomic numbers of order 6 as
+the tool for the margins and shows that margins are square-root-scale, i.e. fluctuation-level, at first order).
