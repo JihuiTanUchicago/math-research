@@ -47,3 +47,28 @@ was changed. Notes.
    threshold T_k(x without x_i), which has monotone depth O(log n) (given monotone NC1 formulas for threshold). The
    conclusion drawn in the plan (a monotone depth bound on a slice is a general depth bound up to O(log n)) stands.
 Details: audits/AUDIT_SLICE_FUNCTIONS_CLAUDE.md.
+
+## 3. Round 1128: which slices of CLIQUE can be hard (Lemma CS)
+
+CLIQUE_k on m vertices, slice e (graphs with exactly e edges); t = t(m, k-1) is the Turan number.
+Lemma CS. (a) Low end: if e = C(k,2) + d, then the e-slice of CLIQUE_k has circuits (hence, by Berkowitz/Valiant,
+monotone circuits) of size m^O(1) * C(k + c, c) with c = floor(2d/(k-1)) + 1; in particular polynomial for
+d = O(k log m / log k)... and for d = O(k). (b) Top: for e = t the slice is 1 except on graphs isomorphic to the Turan
+graph T(m, k-1), and has polynomial circuit size. (c) Above t the slice is constant 1; below C(k,2) it is constant 0.
+Proof. (a) A k-clique in G uses C(k,2) of the e edges, so G has at most d further edges; every clique vertex has degree
+>= k - 1, and the number of vertices of degree >= k - 1 is at most 2e/(k-1) = k + 2d/(k-1) < k + c. A circuit computes
+the degrees (threshold T_{k-1} of each vertex's row: poly size), and for each candidate set U of size < k + c the
+predicate "U contains a k-clique" depends only on pairs inside U; since the vertices of degree >= k-1 form a set of size
+< k + c, the clique (if any) lies inside the set W of such vertices. Implement: for every k-set S and every vertex v of
+S, require deg(v) >= k-1 and all pairs of S present; this alone is CLIQUE_k (exponential). Instead enumerate W
+explicitly as a sorted list via a sorting network on the indicator vector of high-degree vertices (poly size), giving
+the first k + c positions w_1 < ... (as one-hot address vectors), and evaluate, for each of the C(k+c, k) index subsets
+I of [k + c], the conjunction of the pairs {w_i, w_j}, i < j in I (each pair value is a poly-size multiplexer over the
+one-hot addresses). Total size poly(m) * C(k+c, k) = poly(m) * C(k+c, c). (b) By Turan's theorem with uniqueness the only
+K_k-free graph with t edges is T(m, k-1); G is isomorphic to it iff its complement is a disjoint union of k - 1 cliques
+of sizes floor(m/(k-1)) or ceil(m/(k-1)), i.e. iff non-adjacency is transitive (an equivalence relation) with these class
+sizes; this is a poly-size test. (c) Turan. []
+Consequence. Superpolynomial complexity of a CLIQUE slice is possible only for C(k,2) + omega(k) <= e < t(m, k-1); the
+natural candidate is the middle density e ~ (1/2) C(m,2) with k ~ m^(1/2) (CLIQUE stays NP-hard there by padding), where
+both k-cliques and k-free graphs are abundant. This locates the hard slices (calibration for item 52; bearing: it
+excludes the ends, including Wegener's canonical slice, as targets).
