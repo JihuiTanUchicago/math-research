@@ -3508,3 +3508,48 @@ Bearing: negative for milestone B via planted objects adding many edges (F172); 
 remaining milestone-B options listed by the audit are witnesses adding (log N)^(o(1)) pairs in mean (single-pair or
 near-complete-clique witnesses, i.e. back to the families of items 58-64 with their obstructions F165-F171, R294 and TT) or
 laws with E e(Y) = E e(X) not of the form Y >= X.
+
+## 89. Round 1229 (item 65): threshold-sum moment conditions (Lemma MM, R298) and the density-matched planted clique (Proposition DM)
+Scale: N = C(n, 2) pair variables, n vertices; milestone B needs per-slice advantage tau / N with tau = (log N)^(o(1)).
+Lemma MM (threshold sums; generalises auditor Lemma EW). Let S be a monotone statistic with values in {0, 1, ..., R}
+(e.g. the number S_F of copies of a fixed graph F) and mu_X, mu_Y any two laws.
+(a) sum_{theta = 1}^{R} (Pr_Y[S >= theta] - Pr_X[S >= theta]) = E_Y S - E_X S; hence max_theta |adv| >= |E_Y S - E_X S| / R.
+(b) (windows) If S(X), S(Y) lie in an interval (a, a + W] except with probability eps each, then
+    max_{theta in (a, a + W]} |adv_theta| >= (|E_Y S - E_X S| - 2 eps R) / W.
+(c) For fixed F the thresholds [S_F >= theta] are computed by monotone circuits of size n^(O(v(F))) (an AND per copy and a
+    monotone threshold / sorting network on n^(v(F)) bits), so for every fixed F a milestone-B witness must satisfy
+    |E_Y S_F - E_X S_F| <= tau W_F / N + 2 eps R_F, with W_F the window of (b). Under the density mixture
+    p ~ U[p0, p0 + Delta], W_F is about Delta mu_F'(p) (spread of the mean over the window), so the condition reads
+    'the mean shift of every fixed subgraph count is at most tau Delta / N times mu_F'(p)', i.e. at most tau Delta
+    average edges' worth of F-copies.
+Proof. (a) sum_theta 1[S >= theta] = S. (b) Restrict the sum to the window; the thresholds outside contribute at most
+eps R in each law. (c) Size of the threshold circuits: standard; the rest is (b). []
+Consequence for ordered witnesses (Y >= X). Every added pair adds one edge, so E e(Y) - E e(X) = mean number of added pairs
+must be <= tau Delta: only witnesses adding (log N)^(o(1)) pairs in mean (single-pair-type) survive (this is EW).
+Proposition DM (density-matched planted clique). Let X: p ~ U[p0, p0 + Delta], X ~ G(n, p); Y: the same p, Y = G(n, p') +
+E(K) with K a uniform k-set and p' = (N p - C(k, 2)) / (N - C(k, 2)), so that E[e(Y) | p] = E[e(X) | p] exactly. Then for
+every fixed F with v = v(F) vertices: E[S_F(Y) | p] - E[S_F(X) | p] = O_F(k^3 n^(v - 3)), while the allowed shift of
+Lemma MM (c) is of order tau Delta n^(v - 2). The ratio is O_F(k^3 / (tau Delta n)) -> 0: the density-matched pair
+satisfies every fixed-subgraph moment condition at milestone-B scale (k = Theta(log n)).
+Proof sketch. Write E S_F as a sum over copies of F of products of edge probabilities. The density change p -> p' lowers
+every pair by delta = p - p' = C(k,2)(1 - p')/N; to first order in delta it lowers E S_F by delta * sum over copies of
+sum over their edges of p^(f - 1) = delta mu_F'(p) (1 + O(1/n)). The planted K adds, for each of the C(k,2) pairs inside K,
+(1 - p') times the number of copies through that pair with all other vertices outside K, times p^(f-1): this equals the
+average-pair term up to a relative error O(v k / n), so the first-order terms cancel up to O(C(k,2) k n^(v-3)) =
+O(k^3 n^(v-3)). Copies using two or more planted pairs need >= 3 vertices in K: O(k^3 n^(v-3)) of them. The delta^2
+terms are O(k^4 n^(v-4)). [] (Sketch: constants depend on F; uniformity in v(F) up to O(log n / log log n) not checked.)
+Degree-type statistics (max degree, max codegree): first-order terms cancel by symmetry (the argmax is uniform, and the
+average planted degree increase k(k-1)(1-p')/n equals the average density decrease (n-1) delta); the second-order term is of
+order (k/n) k^2 g with g the density of near-ties at the maximum (about sqrt(log n / n)), i.e. O(k^3 sqrt(log n) / n^(3/2)),
+below the allowed O(tau Delta / n). (Heuristic; not a proof.)
+Literature: matching the null's edge density to the planted law is standard in detection problems for planted structures
+(e.g. planted matchings and spanning trees use G(n, q) with the same expected number of edges); new here is only the use
+of the threshold-sum identity at the milestone-B scale tau / N and the observation that density matching cancels the first
+order of every fixed subgraph count simultaneously.
+Conjecture C1229 (density-matched planted-clique slice target). For the pair (X, Y) of Proposition DM, every monotone circuit
+of size N^(O(1)) has advantage at most (log N)^(o(1)) / N. With R295 (Lemma SLC, which needs no ordering) and hypothesis (S)
+this gives milestone B. Caveat: the hybrid lemmas R296 / R297 need Y >= X and do not apply; a proof needs a comparison
+of non-ordered laws (e.g. a coupling Y = X - A + E(K) with A a random set of about C(k,2)(1 - p) removed pairs, and
+pivotal analysis for removals and additions together).
+Bearing: direct: Lemma EW does not exclude planted cliques once the null is density-matched (the ordered form Y >= X was
+the obstruction); milestone B via planted cliques is reopened in the non-ordered form, with C1229 as the target.
