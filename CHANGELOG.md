@@ -2541,3 +2541,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Audit run 72: MILESTONE_B_FILTERS Sections 49 to 56: R280 (SP2) proof gap repaired by auditor Lemma PM (constant 4); R279, R281, R283, R284 no gap found; annotations and 'Auditor revision (run 72)' in the proof file; audits/scripts/audit_r1190_r1197_spw.py.
 - Round 1199 (item 62): R286 (Lemma ADD, additive accounting of hierarchical groups), computation r1199 (two-level sunflower DNFs); alignment with audit run 72; MILESTONE_B_FILTERS Section 58.
 - Round 1200 (item 62): F166 (label transfer under the conditioning D(X) = 0 fails on SPW); pair-level coupling proposed; MILESTONE_B_FILTERS Section 59.
+- Round 1201 (item 62): F167 (pair-level couplings reduce to endpoint relabelling), C1201 (posterior-odds bound, exact form of the B-target on SPW); MILESTONE_B_FILTERS Section 60.

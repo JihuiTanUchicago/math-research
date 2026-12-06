@@ -2455,3 +2455,31 @@ CLIQUE analogue of the matroid-side comparison U_i = 1 versus U_i = 0 of ChatGPT
 matroid element carries no vertex label.
 Bearing: direct (negative: identifies vertex-label densification as the reason the label-transfer method cannot reach
 general DNFs on SPW; points to pair-level couplings as the remaining route).
+
+## 60. Round 1201: pair-level couplings on SPW reduce to a label change (F167) and the posterior-odds formulation (C1201)
+Attempt. Keep the labelling L fixed, take u, v in the planted part and a host pair (u, w), and compare
+I_uv(L) = Pr[D(X) = 0, D(X + uv) = 1 | L] with I_uw(L) under the SAME product measure mu_L (no relabelling).
+Why it fails. Under fixed L the two events concern different pairs, and a DNF may contain terms through uv and none
+through uw (or the converse); there is no inequality between them for a fixed DNF. Averaging over the random labelling
+is the only source of symmetry, and by exchangeability of labels the comparison of a planted pair uv with host pairs is
+exactly the comparison of I_uv under labellings with v in the planted part against I_uv under labellings with v in a
+dense part: a change of the label of an endpoint, i.e. the vertex-label transfer of F166 again. On SPW the planted pair
+differs from host pairs ONLY through the labels of its endpoints, so every planted/host coupling changes an endpoint
+label, and the conditioning D(X) = 0 is label-sensitive (degree gates).
+F167 (recorded in FAILED_APPROACHES). Pair-level couplings with fixed labels (CLIQUE analogue of the round-28 U_i
+comparison): they reduce by exchangeability to endpoint relabelling (F166). The matroid-side comparison works because the
+planted element and host elements differ in membership of a random hyperplane but not in a per-element label visible
+to local statistics; on SPW the label of a vertex is visible through its degree (Lemma LR).
+Posterior-odds formulation (exact). Write F_uv(X) = {D(X) = 0, D(X + uv) = 1, uv not in X}, an event of X alone. Then the
+discrepancy and the Russo-weighted host average are
+  disc = sum_uv Pr[F_uv(X), u, v in a] / E|G_a|,   host = sum_uv Pr[F_uv(X), uv host] beta(uv) / n_beta,
+so the host-domination constant is an average of POSTERIOR ODDS: for each pair uv and each X in F_uv, the ratio of
+Pr[u, v in a | X] to Pr[uv host, weighted by beta | X], normalised by the prior ratio. Since labels are revealed by
+degrees, these posterior odds can be large for individual X (label-gated configurations), and the B-target holds iff
+the F_uv-weighted average of the posterior odds is polyloglog, i.e.
+C1201 (OPEN_PROBLEMS). On SPW, for every monotone circuit g of size s: sum_uv E[1{F_uv(X)} Pr[u, v in a | X]] <=
+C(s) sum_uv E[1{F_uv(X)} beta-weighted Pr[uv host | X]] * (E|G_a| / n_beta) + C(s)/n.
+This is the precise form of "critical gates are wide on most critical samples" on SPW: the posterior of the planted type
+given a critical configuration must not concentrate on planted-type pairs beyond polyloglog odds on average.
+Bearing: direct (negative for the pair-coupling route; exact reformulation of C1179 on SPW as a posterior-odds bound,
+which isolates label revealing as THE obstruction).
