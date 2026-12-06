@@ -152,7 +152,8 @@ that is not an auditor commit.
 | 26c-42i | MILESTONE_B_FILTERS_CLAUDE.md Sections 80 to 85 (rounds 1221 to 1226: R293 SPG, F169 to F171, R294 BT, R295 SLC, Proposition EC, C1225, R296 HYB; computations not rerun) | done | 2026-12-06 | Sections as of commit 7d1d302 | R293 (a)-(c) no gap found, consequence with R288 OPEN GAP (grouping depends on (L, p)); R294 no gap found, bearing overstated (Turan host); R295 SLC no gap found but per-slice target ERROR (n = vertices instead of variables; C1225 false at milestone-B scale by auditor Lemma EW: edge-count advantage >= (E e(Y) - E e(X))/N); R296 conclusion ERROR (no slack) | reaction of the research session to EW; near-twin form of TT; rerun r1223 / r1224 |
 | 26c-42j | MILESTONE_B_FILTERS_CLAUDE.md Sections 86 to 94 (rounds 1227 to 1234: R297 DPC, F172, C1228, R298 MM / DM, C1229, R299 NOC, R300 RDOM, (SPR); computations not rerun) | done | 2026-12-06 | Sections as of commit 17f5173 | DPC, MM, NOC (a)-(c), RDOM no gap found; DM exact for v = 3, sketch otherwise; NOC bearing overstated (R_3 same order as second order: triangle count); (SPR) joint form of Section 93 GAP, closed by the author's marginal form (Section 94), confirmed; marginal (SPR) with delta = tau Delta / N fails numerically up to n >> (log n)^7 (exact degree-tail means); constants in Sections 91, 92 (1) MINOR | DM for v = 4; r1234 without independence approximation; lower side of (SPR) |
 | 26c-42k | MILESTONE_B_FILTERS_CLAUDE.md Section 95 (round 1235, Lemma SDNF, R301) | done | 2026-12-06 | Section as of commit 72d5031 | no gap found; Corollary 1 chain in the wrong direction (final bound correct) | SLC and (S) for the binomial-planting witness |
-| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 95 (rounds from 1236, item 66) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-42l | MILESTONE_B_FILTERS_CLAUDE.md Sections 96 to 102 (rounds 1236 to 1242: R302 SMON, R303 VB, R304 SXC, R305 RCH, R306 STAR, F173, F174; r1236, r1238 not rerun) | done | 2026-12-06 | Sections as of commit 9f13f44 | R302, R303 (a), R304, R305 no gap found (exhaustive check on 5 vertices); R306 (a), (b), bound of (c) no gap found, comparison clause of (c) ERROR as stated (sup over [p', q1] against phi'(p); AND of the whole star), restricted statement given; three MINOR | STAR for OR-like g; sup phi' <= C (1 + phi'(p)); exact max-degree orders of F174 |
+| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 102 (rounds from 1243, item 66) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -1236,3 +1237,18 @@ that is not an auditor commit.
   26c-5 and items 27 to 29.
   Run 77, second part (row 26c-42k): Section 95 (Lemma SDNF, R301) audited: no gap found, two MINOR points; script
   mode sdnf. Next (corrected): row 26c-42 = Section 96 and later, then as above.
+
+- 2026-12-06, run 78: new since run 77: rounds 1236 to 1242 (item 66: SMON, VB, SXC, RCH, STAR). One file (seven
+  sections). Row 26c-42l: R302 to R305 no gap found; R306 (STAR) lemma no gap found, but the comparison clause of (c) with
+  the RCH allowance is an ERROR as stated (sup over [p', q1] of phi' against phi'(p); counterexample AND of the whole star,
+  magnitudes 1e-245, harmless against tau (1 + Delta I)); restricted statement written in the proof file. MINOR: VB (b)
+  display, F174 constants, r1241 heuristic factor. Short entries appended to AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md.
+  Script: audits/scripts/audit_r1236_r1241_star_identities.py (modes exact, deg, n6, star; reusable: full enumeration of
+  (W, K) on 5 vertices with tables A[K] = E_W m(W + E(K)), exact Russo influences by edge count, SMON lines, SXC
+  telescoping; exact binomial tails by lgamma up to n = 10^6).
+  Setup: repository already cloned; 'git checkout -B main origin/main'; add_repo not available; numpy / scipy absent.
+  Lesson: (1) whenever a bound has a sup over a density interval and is then compared with a quantity at ONE density,
+  test AND-like functions (phi' varies by exp(M |q - p|)); (2) float cancellation when phi is near 1: compute complements.
+  Next: row 26c-42 (Section 103 and later rounds) first, then row 26c-34 (ChatGPT notes, two per run; start with
+  MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row
+  26c-5 and items 27 to 29.

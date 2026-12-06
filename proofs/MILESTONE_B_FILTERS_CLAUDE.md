@@ -3871,6 +3871,10 @@ minus the sum of its single-pair effects: by telescoping along the star's pairs 
 sharing the vertex v (cherries at v) and higher, with no union bound. MC_v compares single-pair influences under the planted
 and the random law at the same rate: it has the same structure one level down (the planted law differs from the random one
 only by vertex-star correlations), so (a) can be iterated.
+[Auditor note, run 78: (b) as displayed predates the round 1238 correction: with the product-measure influences the
+identity is E[Delta_v] - s (1 - p') sum_u E[I_uv] = SX_v + MC_v with the factor (1 - p') in SX_v and MC_v as well, and I^K
+must be read as E[D_uv(Y) | uv not in W] at the planted graph. The exact and unambiguous form of the split is Lemma SXC (b),
+Section 99, which was checked by exhaustive enumeration. See Auditor revision, run 78, item 2.]
 Proof. (a) F and G are differentiable in s; by Russo's formula for the product measure on vertex indicators,
 F'(s) = sum_v E[m(W + E(K_s + v)) - m(W + E(K_s - v))]; for pair indicators at rate s^2, G'(s) = 2s sum_e E[I_e(s)] =
 s sum_v sum_{u != v} E[I_uv(s)] (each pair counted at both endpoints); F(0) = G(0) = E m(W); integrate from 0 to a.
@@ -3944,6 +3948,10 @@ The signed cherry term cancels at first order (f(2) - f(1) about f z/sigma), lea
 Theta(kappa^3 log n / n^2) per unit, i.e. N * CH = Theta(kappa^3 log n): still above tau = (log N)^(o(1)), consistent with the
 one-density defect of r1234 (N * defect 7841 to 179100 at n = 200 to 10^5, growing). So at delta = 0 the cherry condition fails
 already for max degree even with signs; absolute values make it fail polynomially.
+[Auditor note, run 78: constants only. J_abs of Lemma SXC (c) is an average over cherries of S_v, whose pairs are already
+absent from W, so the factor (1 - p)^2 in the display belongs to E C(|S_v|, 2) and is counted twice here; and the signed
+term carries the factor 1/2 ('no other vertex at or above theta') that the absolute term has. The orders Theta(.) and the
+conclusion (F174) are unaffected. See Auditor revision, run 78, item 4.]
 (2) Budgeted form. With the density budget of Lemma RDOM the comparison is against G(n, p + delta), not G(n, p).
 Lemma RCH. For delta >= 0, with F_m(q) = E m(G(n, q)) and I_q(m) = F_m'(q) = sum_e Inf_e^q(m) (Russo):
     Pr[m(W + E(K))] - Pr[m(G(n, p + delta))] = int_0^a sum_v (CH_v + MC'_v) ds - int_p^{p+delta} I_q(m) dq,
@@ -3978,6 +3986,10 @@ sigma = sqrt(n p (1 - p)): about 463 at n = 10^6 (computed 382.9). Hence star-lo
 for sqrt(n) >> kappa^3 z / Delta, i.e. n >> (log n)^7 times constants (about n >= 10^15 for these parameters); the ratio decays
 like (log n)^3.5 / sqrt(n), the same rate as Sections 91, 94 and 100. Variants restricted to a fixed set A are smaller and
 decay (|A| = sqrt n: 35.45 -> 4.07).
+[Auditor note, run 78: the five single-vertex rows were recomputed exactly with the standard library (same thresholds,
+N * defect, allowances and ratios). In the heuristic the ratio is N * defect / allowance = kappa^3 (1 - p)^2 z / (4 Delta sigma)
+* (1 - 1/allowance), with z the standardised worst threshold (z = 2.40 and allowance 5.50 at n = 10^6, not allowance 2):
+452.5 * 0.818 = 370.2 against the exact 382.9. Rate and conclusion unchanged.]
 Reading. No star-local candidate violates the relative condition asymptotically; all violate it at computable sizes by up to
 about 760 (single-vertex degree threshold), with the universal second-order rate kappa^3 z/(Delta sigma). A violation would
 need a polynomial-size monotone function whose second star derivative exceeds its first edge derivative by much more than the
@@ -3996,6 +4008,13 @@ whose mean density is (1 - a) p' + a q1 = p; under the random law it is mu_p. He
 (b) For every monotone g on M bits, |phi''(q)| <= M phi'(q) / (q (1 - q)).
 (c) Consequently N |Pr_planted[g] - Pr_random[g]| <= kappa^3 (1 - p')^2 sup_q phi'(q) / (4 q (1 - q)) (1 + o(1)), i.e. at most
     kappa^3 / (4 q (1 - q) Delta) times the RCH allowance Delta I(g): a polylog factor, not o(tau).
+    [Auditor note, run 78: the first clause is proved, with the sup over q in [p', q1]. The 'i.e.' clause is FALSE as
+    stated: I(g) = phi'(p) is taken at p, while the sup is over [p', q1], and phi' can change by a factor n^Theta(1) on that
+    interval (length kappa (1 - p')/n; by (b) only phi'(q) <= phi'(p) exp(M |q - p| / (q (1 - q)))). Counterexample: g = AND of
+    (almost) the whole star: at n = 1000, kappa = 30, N |defect| = 5.0e6 * kappa^3 phi'(p) / (4 p (1 - p)), both sides of order
+    1e-245. Against the full allowance tau (1 + Delta I) the clause is harmless there (the '1' dominates) and no violation
+    was found in the family AND(B pairs) AND [threshold on the rest]; in general the clause needs
+    sup_[p', q1] phi' <= C (1 + phi'(p)), which is not proved. See Auditor revision, run 78, item 6.]
 Proof. (a) Given v not in K (probability 1 - a) the star pairs are present independently with probability p'; given v in K each
 pair to K is added, so each star pair is present independently with probability p' + (1 - p') a (the other endpoint is in K
 with probability a, independently). The mixture has the stated mean; E phi(Q) - phi(E Q) = (1/2) E[phi''(xi)(Q - EQ)^2] for the
@@ -4012,3 +4031,47 @@ phi is tiny'. Literature: threshold-interval results for monotone functions (Fri
 Theta(1/sqrt M) for majority) suggest such bounds but are not stated for phi''.
 Bearing: direct (rigorous single-star bound, tight up to polylog; isolates the remaining analytic gap: a second-derivative
 sharp-threshold inequality).
+
+## Auditor revision (2026-12-06, second AI audit, run 78: Sections 96 to 102, rounds 1236 to 1242)
+Scope: Sections 96 to 102 (R302 SMON, F173, R303 VB as corrected in round 1238, R304 SXC, F174, R305 RCH, r1241, R306 STAR).
+Original text unchanged except for four bracketed annotations (Sections 97, 100, 101, 102). Computations r1236 and r1238
+were not rerun as scripts (they need numpy / scipy); the four n = 6 values of Section 98 that the audit recomputed
+independently agree to 6 digits, and r1241 (single-vertex rows) was recomputed exactly. Script:
+audits/scripts/audit_r1236_r1241_star_identities.py (modes exact, deg, n6, star). Details:
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 78.
+1. Lemma SMON (R302): no gap found. Rederived: on {m(W) = 0}, {m(W + E(K)) = 1} is contained in {E(K) meets C_1(W)} union
+   {E(K) misses C_1(W) and contains some F in M_2(W)} (a minimal completion inside E(K) - W is a single pair of C_1 or a set
+   of M_2); Harris on the decreasing events {e not in E(K)}; {Z meets C_1} subset of {m(W + Z) = 1}; Pr[F subset of E(K)] =
+   (kappa/n)^(v(F)). Exhaustive check on 5 vertices (15 monotone functions, 2 parameter sets): lhs <= line 1 <= line 2 always.
+   The left side is often negative (for example max degree >= 3, edge count, random up-sets), so SMON is one-sided
+   information only. F173 (factor e^lambda of the union bound): reading agreed, r1236 not rerun.
+2. Lemma VB (R303): (a) in the corrected form: no gap found (F'(s) and G'(s) = 2 s (1 - p') sum_e Inf_e at density
+   q(s) = p' + (1 - p') s^2 checked pointwise by finite differences, error 7e-10; the integral identity by Simpson, error
+   1e-11). MINOR: (b) as displayed still lacks the factor (1 - p') and leaves I^K ambiguous (annotation); it is superseded
+   by Lemma SXC (b).
+3. Lemma SXC (R304): no gap found. (a) checked for two orderings of every star on 5 vertices (assertion, all W, K, v);
+   (b) checked with MC'_v computed from its conditional definition (error 9e-15); E C(|S_v|, 2) = C(n - 1, 2) s^2 (1 - p')^2
+   (error 2e-13). (c) is a definition of J_abs (the size-biased average of E|D2| over cherries of S_v at the intermediate
+   graphs), so it has no content beyond the count; the display is correct with that reading.
+   Remark on Section 98 (i): 'star excess positive in all seven cases' is not a general fact: for a submodular m (an OR of
+   single pairs, [e >= 1]) every D2 is <= 0, hence CH_v <= 0.
+4. F174 and Lemma RCH (R305): no gap found. RCH is VB + SXC + Russo; with delta = tau Delta / N the RDOM total is
+   2 tau / N and the condition N * int <= tau (1 + Delta min I_q) follows (identity checked for delta = 0, 0.01, 0.1).
+   MINOR: constants in F174 (1) (annotation). The max-degree orders (J_abs, N * CH = Theta(kappa^3 log n),
+   I = Theta(sqrt(n log n))) were rederived by hand only, not computed.
+5. Section 101 (r1241): single-vertex rows reproduced exactly; heuristic constant corrected by the factor (1 - 1/allowance)
+   (annotation). The set-restricted rows were not recomputed.
+6. Lemma STAR (R306, Section 102, pushed during this run): (a), (b) and the first clause of (c): no gap found (two-point
+   Jensen remainder with Var Q = a (1 - a)(1 - p')^2 a^2; E|D_j h| <= E[h](1/q + 1/(1 - q)); the proved bound was never
+   exceeded on the family AND(B pairs) AND [at least th of the others], n = 200 and 1000: largest ratio 0.027).
+   ERROR in the 'i.e.' clause of (c) (comparison with the RCH allowance Delta I(g)): the sup over [p', q1] is replaced by
+   the value at p. Counterexample: AND of 20 fixed star pairs and at least 979 of the other 979 pairs (the whole star) at n = 1000: N |defect| is 5.0e6 times
+   kappa^3 phi'(p) / (4 p (1 - p)) (magnitudes 1e-245). Correct statement: N |defect| <= kappa^3 (1 - p')^2
+   sup_[p', q1] phi' / (4 q (1 - q)) (1 + o(1)); it is at most kappa^3 / (4 q (1 - q) Delta) times Delta I(g) when phi' varies by
+   a bounded factor on [p', q1], which holds for degree thresholds (window 1/sqrt(n) >> kappa/n). Against the full
+   allowance tau (1 + Delta I) no violation was found in that family (largest N |defect| / (kappa^3 (1 + Delta I) / (4 p (1 - p)
+   Delta)) = 0.003, at the degree threshold of r1241). What is missing for the clause in general:
+   sup_[p', q1] phi' <= C (1 + phi'(p)) for monotone single-star g. The bearing 'tight up to polylog' should be read with
+   this restriction.
+Verdict: second AI audit: no gap found for R302, R303 (a), R304, R305; R306 (a), (b), (c) first clause no gap found, the
+comparison clause of (c) false as stated (harmless counterexample), restricted statement given above.

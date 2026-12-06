@@ -1036,3 +1036,44 @@ Test: python3 audit_r1228_r1233_matched_pair.py sdnf
   sdnf: 80 random DNFs on 5 vertices: max(lhs - rhs) = 1.110e-16; max Harris violation = 3.331e-16; largest lhs = 0.0502
 A later pass should look at: whether Lemma SLC and hypothesis (S) are restated for the binomial-planting witness.
 
+## Audit pass 2026-12-06 (run 78): Sections 96 to 102 (rounds 1236 to 1242: R302 SMON, F173, R303 VB, R304 SXC, F174, R305 RCH, r1241, R306 STAR)
+Audited text: Sections 96 to 102 as of commit 9f13f44 (Section 102 was pushed during the run and is included). Scope: every
+lemma and proof read line by line and rederived; readings and heuristics checked for orders of magnitude by hand;
+computations r1236, r1238 not rerun (numpy / scipy not available), four values of r1238 and five rows of r1241 recomputed
+independently. Verdict: second AI audit: no gap found for R302, R303 (a), R304, R305 and for R306 (a), (b), (c) first
+clause; one ERROR (comparison clause of R306 (c)), three MINOR points. Annotations and 'Auditor revision (run 78)' in the
+proof file.
+Findings by lemma.
+- SMON (R302): OK. Case split on a minimal completion inside E(K) - W; Harris for decreasing events in the vertex
+  indicators; second line is the union bound with Pr[F subset of E(K)] = (kappa/n)^(v(F)).
+- F173: OK (reading; per deficit-j vertex the union bound gives a lambda^j / j! against the Poisson tail).
+- VB (R303): (a) corrected form OK: F' = sum_v E Delta_v (Russo, vertex indicators), G' = 2 s (1 - p') sum_e Inf_e at
+  q(s) = p' + (1 - p') s^2. (b): MINOR, the display predates the correction (factor (1 - p'), meaning of I^K); superseded
+  by SXC (b).
+- Section 98: values of F - G and Pr_random for maxdeg >= 4, maxdeg >= 5, triangle, K4 at n = 6 reproduced. Reading (i)
+  is not general: CH_v <= 0 for submodular m.
+- SXC (R304): (a), (b) OK; (c) is a definition of J_abs plus E C(|S_v|, 2) = C(n - 1, 2) s^2 (1 - p')^2, OK.
+- F174 (1): MINOR constants ((1 - p)^2 counted twice in J_abs; factor 1/2 missing in the signed term). Orders OK by hand.
+- RCH (R305): OK (VB + SXC + Russo; delta = tau Delta / N gives total 2 tau / N in RDOM).
+- Section 101: rows reproduced; MINOR: heuristic needs the factor (1 - 1/allowance) and the actual z.
+- STAR (R306): (a) OK (mixture (1 - a) mu_p' + a mu_q1, mean p; remainder (1/2) Var(Q) sup |phi''|). (b) OK
+  (E|D_j h| <= E[h | x_j = 1] + E[h | x_j = 0] <= E[h]/(q(1 - q))). (c) first clause OK. (c) 'i.e.' clause: ERROR as stated:
+  sup over [p', q1] replaced by phi'(p); phi' can vary by n^Theta(1) on [p', q1]. Counterexample g = AND of the whole
+  star. Restricted statement: true when phi' varies by a bounded factor on [p', q1]. Missing in general:
+  sup_[p', q1] phi' <= C (1 + phi'(p)).
+Tests (cd audits/scripts; python3 audit_r1236_r1241_star_identities.py <mode>):
+  exact (13 s): n = 5, 15 monotone functions (degree, triangle, K4, edge count, 6 random up-sets, a random CNF), (a, p') =
+        (0.5, 0.2) and (0.3, 0.35): SMON lhs <= line 1 <= line 2 in all 30 cases (for example triangle: +0.154387, 0.327103,
+        0.888144; edges >= 5: -0.014209, 0.260257, 3.834013); SXC (a) asserted for two orderings of every star;
+        max errors: vbF=4.34e-10, vbG=6.72e-10, vbint=9.22e-12, sxcb=8.77e-15, bin=2.31e-13, rch=9.22e-12
+  n6 (2 s): maxdeg>=4 F-G=+0.042251 Pr_random=0.3739; maxdeg>=5 +0.065176, 0.0578; triangle +0.110051, 0.6134;
+        K4 +0.302794, 0.0497 (equal to Section 98)
+  deg (0.2 s): ratios 266.9, 674.8, 760.4, 592.2, 382.9 at thresholds 63, 576, 5590, 55328, 551194 (equal to r1241);
+        n = 10^6: z = 2.401, kappa^3 (1 - p)^2 z / (4 Delta sigma) = 452.5, times (1 - 1/allowance) = 370.2
+  star (0.4 s): n=1000 kappa=30: max R1 = 4.995e+06 at B=20 th=979 (N|defect|=1.037e-245, phi'(p)=7.613e-257);
+        max R2 = 0.002474 at B=0 th=576; max R3 = 0.02717 (R1: literal clause, R2: against 1 + Delta I, R3: proved bound);
+        n=200: R1 = 5166, R2 = 0.002954, R3 = 0.02709. Cases with phi within 1e-11 of float cancellation are skipped
+        (OR-like functions: not tested).
+A later pass should look at: Lemma STAR for OR-like functions (phi near 1, needs exact complements); whether
+sup_[p', q1] phi' <= C (1 + phi'(p)) can fail with N |defect| of order 1; the max-degree orders of F174 by an exact
+computation; r1236 and r1238 with numpy if available.

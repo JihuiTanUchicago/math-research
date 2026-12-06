@@ -2589,3 +2589,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1240 (item 66): F174; R305 (Lemma RCH, budgeted relative cherry condition); MILESTONE_B_FILTERS Section 100.
 - Round 1241 (item 66): computation r1241 (star-local functions against RCH); MILESTONE_B_FILTERS Section 101.
 - Round 1242 (item 66): R306 (Lemma STAR, single-star functions); MILESTONE_B_FILTERS Section 102.
+- Audit run 78 (2026-12-06, second AI audit): MILESTONE_B_FILTERS Sections 96 to 102 (R302 to R306). R302 to R305 no gap found. R306 (c): comparison clause with the RCH allowance false as stated (sup over [p', q1] against the value at p), restricted statement written in the proof file; the proved bound stands. See audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, run 78.
