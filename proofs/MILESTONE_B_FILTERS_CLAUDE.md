@@ -4218,6 +4218,13 @@ Bearing: direct. The analytic premise of single-star (SPR) (R307) is now proved,
 up to sqrt(1 + log M) in general. Open: whether D2S (R307) tolerates the extra sqrt(log M) (the per-slice target has only (log N)^{o(1)}
 slack, so it does not automatically), or whether the phi' > 1 regime can be avoided in D2S (phi' > 1 means the star statistic is in its
 sharp-threshold window).
+    [Auditor note, run 79: (1) Theorem PL1: no gap found; the constant C = sqrt(C_0) suffices for phi' <= 1. (2) LV1 can hold
+    only with C_0 >= 1 (slices [Bin(m, 1/2) = k], the pivot indicators of thresholds: the quotient tends to 2 min(q, 1-q);
+    AND of m bits gives 1/(2 ln 2)), so the empirical 0.6377 is not the constant. (3) The 'Open' question is settled at the level of
+    R307 AS STATED: log(eM/phi') <= 1 + log M + log^+(1/phi'), which is not larger than the bound 1 + log n + 2 log^+(1/phi') used in
+    Section 105, so PL1 with LV1 gives the conclusion of Proposition D2S (RCH relative condition once sqrt(n) >= C' kappa^3
+    sqrt(log n) / (tau Delta), same window restriction) without C1243''. Whether sqrt(log n) in that condition is affordable
+    is a question about R307 itself, not about PL1. See Auditor revision, run 79, items 4 and 5.]
 
 ## 108. Round 1248 (item 67): single-star (SPR) without C1243'': window regularity from PL1 (Lemma WR) and Theorem SST (R310)
 Question of round 1247: does D2S (R307) need |phi''| in the sharp-threshold window phi' > 1, where PL1 (R309) loses sqrt(log M)?
@@ -4242,6 +4249,11 @@ sup |phi''| <= C sqrt(n) sup [phi' sqrt(log(eM/phi'))] / sigma_*^2, and x sqrt(l
 sigma_*^2 = p (1 - p)(1 + o(1)). (ii) Writing phi'(p) = eM e^(-u), WR gives sup phi' <= eM exp(-u + 2 eta sqrt(u) + eta^2)
 <= eM exp(-u/2 + 3 eta^2) <= eM e^(3 eta^2) n^(-K/2), using 2 eta sqrt(u) <= u/2 + 2 eta^2 and u >= K log n; the log factor is
 then at most sqrt(log(eM) + u) handled by the same exponential slack. []
+    [Auditor note, run 79: MINOR (constant and wording in (ii)). The clean argument: X = sup phi' <= X_0 := eM e^(3 eta^2) n^(-K/2)
+    and x sqrt(log(eM/x)) is increasing on (0, M], so sup [phi' sqrt(log(eM/phi'))] <= X_0 sqrt(log(eM/X_0)) <= X_0 sqrt((K/2) log n).
+    This gives (ii) with the factor (1 - p')^2 sqrt(K/2) / 4 in front, which is <= 1 as printed only when K <= 32/(1 - p')^4; for
+    larger fixed K read sqrt(K log n) in place of sqrt(log n). The final condition (which has sqrt(K log n) and tau >= n^(2 - K/2))
+    is unaffected. Lemma WR and part (i): no gap found. See Auditor revision, run 79, item 6.]
 So the second-derivative conjecture C1243'' is NOT needed for single-star (SPR); R307 holds with PL1 + WR in place of C1243''.
 Computation (experiments/s41/r1248_star_defect.py, r1248_out.txt; g = [B fixed star pairs] AND [at least t of the other M - B],
 B in {0, 1, 2, 5, 20}, t over offsets z in [-6, 12]; exact defect by mpmath at 80 digits): with C set to 1 in the core
@@ -4253,14 +4265,6 @@ phi'(p) < 1e-30 have N|defect| <= 8.09e-25 throughout. So the theorem is asympto
 rate (Section 99 to 101): the window factor exp(2 eta sqrt(u)) decreases with n but is far from 1 at computable n for kappa = 30.
 Bearing: direct. Single-star (SPR) is now proved modulo the standard q-biased level-1 inequality (LV1), uniformly over all monotone
 single-star functions; the remaining parts of (SPR) are the multi-vertex measure change MC' (R304) and hypothesis (S).
-
-    [Auditor note, run 79: (1) Theorem PL1: no gap found; the constant C = sqrt(C_0) suffices for phi' <= 1. (2) LV1 can hold
-    only with C_0 >= 1 (slices [Bin(m, 1/2) = k], the pivot indicators of thresholds: the quotient tends to 2 min(q, 1-q);
-    AND of m bits gives 1/(2 ln 2)), so the empirical 0.6377 is not the constant. (3) The 'Open' question is settled at the level of
-    R307 AS STATED: log(eM/phi') <= 1 + log M + log^+(1/phi'), which is not larger than the bound 1 + log n + 2 log^+(1/phi') used in
-    Section 105, so PL1 with LV1 gives the conclusion of Proposition D2S (RCH relative condition once sqrt(n) >= C' kappa^3
-    sqrt(log n) / (tau Delta), same window restriction) without C1243''. Whether sqrt(log n) in that condition is affordable
-    is a question about R307 itself, not about PL1. See Auditor revision, run 79, items 4 and 5.]
 
 ## Auditor revision (2026-12-06, second AI audit, run 79: Sections 103 to 107, rounds 1243 to 1247)
 Scope: Sections 103 to 107 (R307 Proposition D2S, C1243 / C1243' / C1243'', F175, F176, R308 Lemma FD2, F177, R309 Theorem PL1).
@@ -4298,7 +4302,20 @@ slice). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 79.
    tau (1 + Delta phi'(p)) once sqrt(n) >= C' kappa^3 sqrt(1 + log n) / (tau min(1, Delta)). R307 can therefore be restated as
    conditional on LV1 (a literature statement) and on the window restriction, instead of on a conjecture.
    (Section 108, round 1248, R310, pushed by the author while this audit was running, states the same reduction and adds
-   Lemma WR on the window restriction; Section 108 is NOT audited in this pass.)
-Verdict: second AI audit: no gap found for R308 and R309 (R309 conditional on LV1); R307 unchanged (conditional), and
-reducible to LV1 by item 5; one false explanation (F177) and three MINOR points annotated.
+   Lemma WR on the window restriction; Section 108 was then audited in the same run, see item 6.)
+6. Section 108 (added to this pass after the author pushed it; version of commit 9350406c): Lemma WR and Theorem SST (R310):
+   second AI audit: no gap found, conditional on LV1 through PL1. WR: with u = log(eM/phi') >= 1, PL1 is |u'| <= C sqrt(M u)/sigma^2,
+   so |d sqrt(u)/dq| <= C sqrt(M)/(2 sigma_*^2); the window has length (1 - p') kappa / n <= kappa/n; the case sqrt(u(p)) < eta is
+   covered because u(q) >= 1 > u(p) - 2 eta sqrt(u(p)) - eta^2 there. SST (i): u(p) <= 1 + (K + 1) log n, window factor
+   exp(O(kappa sqrt(log n / n))), uniform in g; the RCH condition follows from the Delta phi'(p) term alone for every
+   phi'(p) >= n^(-K). SST (ii): MINOR constant for K > 32/(1 - p')^4 (annotation); the condition tau >= n^(2 - K/2) suffices
+   because kappa^3 sqrt(log n) <= n^(3/2)/log n. WR is consistent with the run 78 example (AND of the whole star: u(p) of order n,
+   so the window factor exp(2 eta sqrt(u)) is n^Theta(1) or more and that function falls under (ii)). Numbers of r1248
+   reproduced in exact decimal arithmetic for n = 200 and 1000 (25.09 and 1076; 4.205e9 and 3.846e12; 3.348 and 38.59; 1.848e5
+   and 5.132e7); n = 3000 not recomputed. Additional test: with C replaced by the observed supremum of the PL1 quotient on the
+   window (at most 0.6766 in the family), the inequality of Lemma WR holds in all 895 cases, and STAR (a) is never exceeded.
+   Script: audits/scripts/audit_r1248_window_regularity.py. The audit-78 window restriction on R306 (c) / R307 is thereby
+   removed for the single-star statement, at the price of case (ii).
+Verdict: second AI audit: no gap found for R308, R309 and R310 (all conditional on LV1, a literature statement the audit
+did not check against sources); R307 superseded by R310; one false explanation (F177) and four MINOR points annotated.
 

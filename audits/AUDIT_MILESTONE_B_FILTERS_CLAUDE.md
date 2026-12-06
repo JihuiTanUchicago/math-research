@@ -1126,3 +1126,32 @@ reducible to LV1 (item 5 of the Auditor revision in the proof file); F177 explan
 A later pass should look at: LV1 and the q-biased Talagrand lemma in the literature (exact dependence on min(q,1-q));
 rerun r1244 (M = 6), r1246, r1247 if numpy is available; a direct numerical test of the PL1-based D2S bound on
 single-star families with phi' in the sharp window.
+
+## Pass of run 79, second part (2026-12-06): Section 108 (round 1248: Lemma WR, Theorem SST, R310)
+Audited version: Section 108 as of commit 9350406c (pushed by the author during run 79). Scope: read completely. Not rerun:
+r1248_star_defect.py (mpmath); its n = 3000 rows were not recomputed. LV1 is taken as a hypothesis.
+Findings.
+- Lemma WR: OK. u = log(eM/phi') >= 1; PL1 gives |u'| <= C sqrt(M u)/sigma^2, hence |(sqrt u)'| <= C sqrt(M)/(2 sigma_*^2); window
+  length (1 - p') kappa/n; |sqrt u(q) - sqrt u(p)| <= eta; u(q) >= u(p) - 2 eta sqrt(u(p)) - eta^2 in both cases
+  (sqrt u(p) >= eta: square; sqrt u(p) < eta: the right side is < 0 < 1 <= u(q)). phi' > 0 on (0,1) unless g is constant.
+- Theorem SST (i): OK. sup [x sqrt(log(eM/x))] by monotonicity on (0, M]; (1 + eps) x sqrt(log(eM/((1 + eps) x))) <=
+  (1 + eps) x sqrt(log(eM/x)); sigma_*^2 = p(1 - p)(1 + o(1)); o(1) depends on n, kappa, K, p', C only.
+- Theorem SST (ii): MINOR. Correct bound: C kappa^3 (1 - p')^2 e M e^(3 eta^2) n^(-K/2) sqrt((K/2) log n) / (4 sigma_*^2 sqrt n);
+  the printed form (no K, no (1 - p')^2 / 4) needs K <= 32/(1 - p')^4. The sentence 'the log factor is then at most
+  sqrt(log(eM) + u)' should be replaced by the monotonicity argument (log(eM/sup phi') is not bounded above, but
+  x sqrt(log(eM/x)) is increasing).
+- 'Hence' clause: OK. Case (i): quotient by phi'(p) is at most c kappa^3 sqrt((K + 2) log n)/sqrt n <= tau Delta. Case (ii):
+  at most c kappa^3 sqrt(K log n) n^(1/2 - K/2) <= c n^(2 - K/2) sqrt(K) / log n <= tau for large n.
+- Agreement with item 5 of the run 79 revision (same reduction, found independently) and with the run 78 counterexample
+  (falls under (ii)).
+Tests (cd audits/scripts; python3 audit_r1248_window_regularity.py; 13 s; decimal, 70 digits; closed forms for phi', phi''):
+  n=200 kappa=10 p'=0.5 (232 cases): max N|defect|/core = 25.09 at (2,174); max sup phi'/phi'(p) = 1076 at (20,156);
+        max C_obs = 0.6552; WR with C_obs: max slack -4.7e-11 (<= 0 required); STAR (a) quotient <= 1
+  n=200 kappa=30 p'=0.25 (201 cases): 4.205e+09 at (5,123); 3.846e+12 at (5,123); C_obs 0.6548; slack -1.2e-11; <= 1
+  n=1000 kappa=10 p'=0.5 (251 cases): 3.348 at (1,686); 38.59 at (1,686); C_obs 0.6766; slack -1.0e-08; <= 1
+  n=1000 kappa=30 p'=0.25 (211 cases): 1.848e+05 at (5,414); 5.132e+07 at (5,414); C_obs 0.6259; slack -1.6e-08; <= 1
+  (all eight values of r1248 for these parameters reproduced; sup over a 33-point grid of the window plus p)
+Verdict: second AI audit: no gap found (R310, conditional on LV1); one MINOR constant.
+A later pass should look at: LV1 in the literature; whether tau >= n^(2 - K/2) is compatible with the tau used in RCH
+(Section 100) for a fixed K; the n = 3000 rows.
+
