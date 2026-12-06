@@ -3985,3 +3985,30 @@ degree scale sigma (sharpness at scale O(1) in one vertex's degree while the glo
 functions the binomial smoothing at scale sigma prevents this.
 Bearing: calibration for (SPR) / C1229 (no asymptotic counterexample among star-local functions; the binding rate is
 (log n)^3.5 / sqrt(n)).
+
+## 102. Round 1242 (item 66): single-star functions: an exact second-order bound (Lemma STAR, R306) and why it is only polylog-tight
+Setting: binomial planting a = kappa/n, density matching p = p' + (1 - p') a^2. Let g be a monotone function of the star of one vertex
+v (the M = n - 1 pair variables at v) and phi_g(q) = mu_q(g) (product measure of density q on the star).
+Lemma STAR. (a) Under the planted law the star of v is distributed as the mixture (1 - a) mu_{p'} + a mu_{q1}, q1 = p' + (1 - p') a,
+whose mean density is (1 - a) p' + a q1 = p; under the random law it is mu_p. Hence
+    Pr_planted[g] - Pr_random[g] = (1 - a) phi(p') + a phi(q1) - phi(p),
+    |Pr_planted[g] - Pr_random[g]| <= (1/2) a (1 - a) (q1 - p')^2 sup_{[p', q1]} |phi''| = (1/2) a^3 (1 - a) (1 - p')^2 sup |phi''|.
+(b) For every monotone g on M bits, |phi''(q)| <= M phi'(q) / (q (1 - q)).
+(c) Consequently N |Pr_planted[g] - Pr_random[g]| <= kappa^3 (1 - p')^2 sup_q phi'(q) / (4 q (1 - q)) (1 + o(1)), i.e. at most
+    kappa^3 / (4 q (1 - q) Delta) times the RCH allowance Delta I(g): a polylog factor, not o(tau).
+Proof. (a) Given v not in K (probability 1 - a) the star pairs are present independently with probability p'; given v in K each
+pair to K is added, so each star pair is present independently with probability p' + (1 - p') a (the other endpoint is in K
+with probability a, independently). The mixture has the stated mean; E phi(Q) - phi(E Q) = (1/2) E[phi''(xi)(Q - EQ)^2] for the
+two-point variable Q. (b) Russo: phi'' = sum_i sum_{j != i} E[D_j D_i g]; for h = D_i g in {0, 1}, D_j h != 0 needs h = 1 at
+x^{j = 1} or at x^{j = 0}, so E|D_j h| <= E[h] (1/q + 1/(1 - q)) = E[h]/(q(1 - q)); sum over j and i with sum_i E[D_i g] = phi'. (c)
+Multiply (a) by N = n^2/2 with a^3 = kappa^3/n^3 and M = n - 1. []
+Comparison with the true size. For the degree threshold [deg v >= theta] the computed ratio (r1241) is kappa^3 (1 - p)^2 z/(4 Delta
+sigma), smaller than (c) by the factor z/(sigma) * q(1 - q) ~ sqrt(log n / n): the crude bound (b) on phi'' (worst case AND-like
+functions, phi''/phi' up to M/q) loses exactly the binomial smoothing. AND-type single-star functions [B subset of N(v)] have
+phi''/phi' = (|B| - 1)/q but probability q^|B|, so their absolute defect N * defect ~ kappa^3 |B|^2 q^|B| / n is negligible.
+What would close the single-star case: a bound phi''(q) <= C phi'(q) sqrt(M log(1/phi'(q)))/(q(1-q)) (sharp-threshold type, the
+second derivative controlled by the first at the scale of the threshold window) or the absolute form 'phi'' large only where
+phi is tiny'. Literature: threshold-interval results for monotone functions (Friedgut-Kalai; Bourgain-Kalai; window length
+Theta(1/sqrt M) for majority) suggest such bounds but are not stated for phi''.
+Bearing: direct (rigorous single-star bound, tight up to polylog; isolates the remaining analytic gap: a second-derivative
+sharp-threshold inequality).

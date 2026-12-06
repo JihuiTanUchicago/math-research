@@ -721,3 +721,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R303 <- Russo (vertex and pair variables), R301/R302 (binomial planting, matched sprinkling), R299 (cherry term); avoids F173.
 - R304 <- R303 (VB, corrected); reduces (SPR) to the absolute cherry bound J_abs and the single-pair measure change MC'.
 - R305 <- R303, R304, R300 (budget); F174 refutes the absolute / budget-free cherry conditions.
+- R306 <- binomial planting (R301), Russo; complements r1241 (star-local computation).
