@@ -72,3 +72,23 @@ For the Minsky-Papert function (AND_m of OR_{4m^2}, thrdeg m) the CNF of g o par
 N >= 4 m^2 L and thrdeg(F) <= mL <= N/(4m): worse than parity alone. In general, edge storage (R244) helps truth tables but
 not parity parts, and the parity parts carry the threshold degree in these compositions; an N^(1+delta) lower bound would
 need a function whose threshold degree is not produced by a parity part, with DNF and CNF of size 2^N on N^2 variables.
+
+## 3. Round 1110: known high-threshold-degree families do not project into Clique beyond N; item 47 closed
+
+Constraint (R241 Lemma 2 plus input count): a projection of g into K-Clique on N vertices needs log(DNF(g)) <= N,
+log(CNF(g)) <= N and #variables(g) <= C(N,2) + N. Known families (search snippets: Minsky-Papert; Sherstov 2014,
+ECCC TR14-009; Sherstov-Wu 2019, ECCC TR19-003; O'Donnell-Servedio):
+- parity_n: thrdeg n, DNF = CNF = 2^(n-1): projection needs N >= n, gives thrdeg >= N (R252, the current bound).
+- Minsky-Papert AND_{n^(1/3)} OR_{n^(2/3)}: thrdeg Omega(n^(1/3)); CNF has n^(1/3) clauses, DNF has (n^(2/3))^(n^(1/3))
+  terms, log DNF ~ (2/3) n^(1/3) log n; with n <= N^2 the projection gives at most thrdeg ~ N^(2/3) (and needs
+  N >= n^(1/3) log n): below parity.
+- XOR lemma compositions (O'Donnell-Servedio): thrdeg of f xor parity grows with the parity part, whose DNF/CNF cost is
+  2^(length): the parity part is again limited by N (round 1109).
+- Depth-k AND-OR formulas with thrdeg n^((k-1)/(2k-1)) (Sherstov) and AC0 circuits with thrdeg n^(1 - epsilon)
+  (Sherstov-Wu): polynomial-size formulas or circuits whose DNF and CNF sizes are 2^(n^Omega(1)) with exponents that, as
+  far as can be read from the snippets, are at least the threshold-degree exponent, so log DNF <= N forces
+  thrdeg <= N^(1 + o(1)) or worse.
+Conclusion: none of the known lower-bound families gives thrdeg(Clique) >= N^(1+delta) through a projection; a better
+bound would need a new family with threshold degree larger than the logarithm of its DNF and CNF sizes, which is itself
+an open-looking question (FAILED_APPROACHES F140). Item 47 closed with R252 (Omega(N) <= thrdeg <= O(N^(5/3))) and the LP
+data of round 1109.

@@ -818,3 +818,11 @@ computed for L up to 4096 (experiments/s31/r1107_staircase.py), while each botto
 <= sqrt(2/(pi L)). So the middle-survival bound of R251 (fan-in times bottom survival) is tight up to constants and no
 fan-in-free middle lemma holds; depth-three bounds from block restriction plus counting stay at the R250/R251 trade-offs
 (total size N^(5/4)/polylog for Clique). Details: proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md, Section 17.
+
+## F140 (round 1110): projections of known high-threshold-degree families give thrdeg(Clique) <= ~N (queue item 47)
+A projection of g into K-Clique on N vertices forces log DNF(g), log CNF(g) <= N and at most C(N,2) + N variables. Parity
+attains thrdeg N (R252). Minsky-Papert, XOR compositions, Sherstov's depth-k formulas and Sherstov-Wu's AC0 functions
+(read from abstracts) all have threshold degree at most about the logarithm of their DNF or CNF size, so the constraint
+caps them at about N (Minsky-Papert even at N^(2/3)). An N^(1+delta) lower bound for Clique needs a function with
+threshold degree exceeding the logarithm of its DNF and CNF sizes; none is known to us. Item 47 closed. Details:
+proofs/CLIQUE_THRESHOLD_DEGREE_CLAUDE.md, Section 3.

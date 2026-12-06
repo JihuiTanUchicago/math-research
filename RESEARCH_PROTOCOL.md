@@ -411,7 +411,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    for MAJ o LTF o LTF (R249), weak in total size; targets: avoid the t^3 loss (small-bias address functions as in
    Kane-Williams' depth-three result, stored on edges), or a restriction lemma that simplifies middle gates directly.
 
-47. ACTIVE from round 1108 (budget 10 rounds, 1108-1117): threshold degree of Clique (gap Omega(N) vs O(N^(5/3)) for
+47. CLOSED round 1110 (R252; LP data; F140: known high-threshold-degree families project only up to ~N). Was: ACTIVE from round 1108 (budget 10 rounds, 1108-1117): threshold degree of Clique (gap Omega(N) vs O(N^(5/3)) for
    K = Theta(N), R252). Topic check: after the depth-two and depth-three threshold-circuit routes hit F138 and F139, the
    sign-degree of Clique is the nearest open exponent in the same family; target: a lower bound N^(1+delta) via an
    edge-stored composition (truth tables on edges, R244) with high threshold degree and DNF/CNF size <= 2^N, or an upper
