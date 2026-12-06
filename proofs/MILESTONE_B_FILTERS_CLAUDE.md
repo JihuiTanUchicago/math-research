@@ -782,3 +782,42 @@ SL-DEG and Lemma BR (R266) shows CLIQUE contains every small CLIQUE instance on 
 witness can exploit.
 Bearing: direct (quantifies what the ChatGPT conjecture means in the band picture; identifies the transfer to CLIQUE as
 the remaining gap). Calibration of Lemma WB against an independent check is not done (user instruction).
+
+## 22. Round 1163: a CLIQUE-native analogue of the hyperplane witness (C1162 route (a))
+Construction CW. Parameters m, k, an interval [p0, p1] (0 < p0 < p1 < 1). Draw a uniformly random equipartition pi of
+[m] into k - 1 parts (the analogue of the row functional u), p uniform on [p0, p1], and X = the p-thinning of the
+complete (k-1)-partite graph K_pi (inter-part pairs H_pi = analogue of the hyperplane complement H_u); e uniform among
+the intra-part pairs O_pi (analogue of O_u); N = law of X, P = law of Y = X + e.
+Lemma CW1. (a) CLIQUE_k(X) = 0 always (X is (k-1)-partite; K_pi is a maxterm of CLIQUE_k, as a hyperplane is a maxterm
+of spanning). (b) Given (pi, X, p), e is uniform on O_pi and independent of X and p (as in the witness, e uniform on
+O_u). (c) CLIQUE_k(Y) = 1 iff the endpoints of e have a common transversal K_{k-2} in X; the expected number of such
+cliques is ((m/(k-1))^(k-2) (1 + o(1))) p^(C(k,2) - 1), which tends to infinity for k <= (2 - eps) log_{1/p} m / ... in
+particular for k <= (1 - eps) log_{1/p1} m; so f(Y) = 1 with probability 1 - o(1) in that range (first moment; the
+second moment step is standard for transversal cliques and is not written here).
+Computation (experiments/s41/r1163_clique_witness.py, output r1163_out.txt): Pr[CLIQUE_k(X + e) = 1] = 200/200
+(m = 60, k = 4, p in [0.5, 0.75]), 200/200 (m = 90, k = 5), 120/120 (m = 120, k = 6, p in [0.6, 0.85]), 80/80 (m = 150,
+k = 7, p in [0.7, 0.9]); CLIQUE_k(X) = 0 by construction.
+Shape constraints. Edge counts: |Y| = |X| + 1 and |X| ~ Bin(|H_pi|, p) with p mixed over an interval, so the slice masses
+are about 1/((p1 - p0) |H_pi|) = O(1/n) and band tests of width b give O((b + 2)/n), exactly as Lemma WB (SL, SLS
+satisfied). Degrees: e raises two degrees by one, so the laws differ and SL-DEG does not apply.
+Lemma FI (what replaces column independence). The mask bits xi_{ab} = [a, b in the same part] are independent on every
+acyclic set of pairs (forest) (colour a spanning tree vertex by vertex: each new vertex's colour is uniform given the
+past) up to the o(1) effect of exact equipartition; on a triangle they are dependent:
+Pr[all three intra] = 1/(k-1)^2 versus 1/(k-1)^3 under independence (ratio k - 1), and two intra pairs force the third.
+Transfer of the ChatGPT theorems (rounds 20-25, taken as true). Their proofs use: (T1) e uniform on O given (u, X, p):
+holds (Lemma CW1 (b)); (T2) f(Y) = 1 w.h.p.: holds in the range of Lemma CW1 (c); (T3) p uniform on an interval
+independent of the structure: holds; (T4) t-wise (here t >= rho r) independence of the mask bits on the probe sets, used
+to condition on whole probe masks (round 23 Section 2, round 24 Section 1 assumptions): FAILS for CLIQUE, where
+independence holds only on forests (Lemma FI); probe sets of size beta n contain many triangles. Hence the single-probe
+and sprinkling theorems transfer verbatim to probe families whose pair sets are forests (stars around vertices,
+matchings), and do not transfer to general probes; (T5) the outside set has constant density (|O_u| ~ r/2) versus
+|O_pi| ~ n/(k - 1): wherever their bounds scale with r/|O|, the CLIQUE analogue loses a factor k - 1 = Theta(log m),
+which by itself would cost a deficit log2 log2 m and must be avoided (bounds that depend only on slice densities, such
+as Lemma WB, have no such loss).
+Gap statement (route (a)). A CLIQUE-native B-scale witness of hyperplane type exists structurally (CW), and the
+remaining step is an analogue of the ChatGPT discrepancy theorems with forest-independence instead of t-wise
+independence and without losses in |O_pi|/n. Natural next step: replace the random equipartition by a pseudorandom
+(k-1)-colouring of [m] whose same-colour indicators are as independent as transitivity allows (e.g. colourings by
+low-degree polynomials over F_q, giving t-wise independent vertex colours), and redo (T4) with vertex-level t-wise
+independence: probes then see colour vectors of at most |V(B)| vertices.
+Bearing: direct (route (a) of C1162: construction plus exact list of what transfers; the failing step is identified).

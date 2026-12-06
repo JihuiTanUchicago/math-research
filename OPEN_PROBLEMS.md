@@ -770,3 +770,4 @@ Note on C1152 (round 1161): answered up to the exponent: b* <= (log n)^(6+o(1)) 
 
 ## C1162 (round 1162): transfer of the hyperplane witness to CLIQUE
 Given the ChatGPT hyperplane witness for binary matroid spanning (taken as correct), find either a CLIQUE-native witness with the same features (one added edge flips the clique number; density mixture over an interval; matching edge-count and degree laws as required by SL, SLS, SL-DEG) or a monotone projection of binary matroid spanning into HALF-CLIQUE with n (log n)^(o(1)) variables. Status: OPEN.
+Note on C1162 (round 1163): route (a) construction CW (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 22); missing: discrepancy theorems under forest-independence / vertex-level t-wise independent colourings, without losses in |O_pi|/n = 1/(k-1).

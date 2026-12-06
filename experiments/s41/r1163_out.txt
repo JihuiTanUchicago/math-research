@@ -1,0 +1,4 @@
+m=60 k=4 p in [0.5,0.75]: Pr[CLIQUE_k(X+e)=1] ~ 200/200; CLIQUE_k(X)=0 always ((k-1)-partite)
+m=90 k=5 p in [0.5,0.75]: Pr[CLIQUE_k(X+e)=1] ~ 200/200; CLIQUE_k(X)=0 always ((k-1)-partite)
+m=120 k=6 p in [0.6,0.85]: Pr[CLIQUE_k(X+e)=1] ~ 120/120; CLIQUE_k(X)=0 always ((k-1)-partite)
+m=150 k=7 p in [0.7,0.9]: Pr[CLIQUE_k(X+e)=1] ~ 80/80; CLIQUE_k(X)=0 always ((k-1)-partite)
