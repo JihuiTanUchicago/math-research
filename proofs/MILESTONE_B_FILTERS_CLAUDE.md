@@ -2025,3 +2025,29 @@ sunflower machinery (R273, R274) whose spreadness parameters omega, Delta, pi mu
 depending on labels; with a light planted part the label-revealing effect should be weaker).
 Bearing: direct (the global pattern-count layer on SPW has a uniform constant for bounded-degree patterns: the first
 witness candidate for which the R270 obstruction disappears).
+
+## 49. Round 1190: high-degree roots on SPW (Lemma HD, R279)
+Lemma HD. On SPW let R be a rooted pattern (roots v, u, vu not an edge) such that every vertex of N_R(u) has degree
+<= q/2 in R. Then, for every dense part b,
+  t_R(planted) <= ( eps / (p (1 - 2/q)) )^(d_u) * t_R(host, u in b),
+with NO condition on d_u. For eps <= p (1 - 2/q) the ratio is <= 1 and decays geometrically in d_u.
+Proof. Write the planted density as an expectation over the planted-weighted labelling measure nu of the extras. Given
+the labels of all other vertices, an extra x in N_R(u) cannot take part 0 (it is adjacent to u in part 0), and every
+dense part not used by its other neighbours carries the same weight w p^(#dense neighbours) eps^(#sparse neighbours);
+at least q - (deg_R(x) - 1) >= q/2 dense parts are allowed, so nu(sigma(x) = c | rest) <= 2/q for every dense c.
+Revealing N_R(u) one vertex at a time, nu(no vertex of N_R(u) has label c) >= (1 - 2/q)^(d_u), so the expected number of
+dense parts unused on N_R(u) is >= q (1 - 2/q)^(d_u). Every such labelling is admissible for the host density with u in
+an unused part, with weight multiplied by (p/eps)^(d_u) (the d_u edges at u); averaging over b as in Lemma DOM,
+t_R(host) >= (1/q) E_nu[#unused] (p/eps)^(d_u) t_R(planted) >= (1 - 2/q)^(d_u) (p/eps)^(d_u) t_R(planted). []
+Together with DOM (R277) this covers every rooted pattern except those in which some neighbour of u has degree > q/2;
+the same argument applied to the endpoint b in Lemma UNI extends R278 to all patterns in which every edge has an endpoint
+whose neighbours have degree <= q/2. What remains are patterns with two adjacent vertices of degree > q/2 next to the
+roots, i.e. dense cores around both endpoints; reaching colour-forcing needs cliques of size about q, which cost
+p^(-Omega(q^2)), but a uniform statement for intermediate dense cores is open.
+Computation (experiments/s41/r1190_high_degree.py, output r1190_out.txt; exact rooted densities): star at u with t
+leaves, K_(2,t) and fans, t = 1..7 at q = 4 (so t > q is included) and t = 1..5 at q = 6: all planted/host ratios lie
+below the Lemma HD bound, e.g. q = 4, eps = 0.25, p = 0.6: star t = 7: 0.0045 (bound 0.2791), K_(2,7): 0.0163 (bound
+0.2791), fan t = 7: 0.0192; q = 6, eps = 0.3, p = 0.7: star t = 5: 0.0162 (bound 0.1098), K_(2,5): 0.0360.
+Probes on SPW (Lemma SP / Claim GR with nonuniform densities) not done this round.
+Bearing: direct (the local layer on SPW now covers high-degree roots; the only uncovered local structures are dense
+cores adjacent to both roots).

@@ -2528,3 +2528,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1187 (item 61): R276 (Lemma GRAM, local codegree detectability criterion), sparse-part witness SPW; MILESTONE_B_FILTERS Section 46; experiments/s41/r1187_*.
 - Round 1188 (item 61): R277 (Lemma DOM, rooted-pattern domination on SPW); MILESTONE_B_FILTERS Section 47; experiments/s41/r1188_*.
 - Round 1189 (item 61): R278 (Lemma UNI, uniform pattern constants on SPW); MILESTONE_B_FILTERS Section 48; experiments/s41/r1189_*.
+- Round 1190 (item 61): R279 (Lemma HD, high-degree roots on SPW); MILESTONE_B_FILTERS Section 49; experiments/s41/r1190_*.
