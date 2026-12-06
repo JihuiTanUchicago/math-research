@@ -2427,3 +2427,31 @@ examples the per-level constants do not multiply, consistent with the additive a
 of the estimator differ by up to a factor 2 at this sample size; the conclusion uses only the range.)
 Bearing: direct (removes the multiplicative per-level loss in favour of additive pivotal counts; numerical evidence on
 two-level hierarchies).
+
+## 59. Round 1200: pivotal counts and the conditioning on D(X) = 0: the label transfer breaks (F166)
+Goal of the round: bound sum_l Lambda_l^piv of Lemma ADD for every DNF of size s, or find the obstruction.
+Two ways to close ADD, and why each fails as stated.
+(a) Without conditioning (pivotal = parent core present and siblings absent, D otherwise arbitrary): by Russo the host
+side integrates to E[N_l^piv(p1)]/Delta, where N_l^piv counts satisfied level-l groups that are the unique satisfied
+child of a present parent. This count is not bounded by Pr[D] or by s: different parents are independent sources, and
+for a DNF that is balanced at p0 it can be of order lambda(p1) at the top of the p-range (the DNF saturates). So (a) is
+LAM / GRP again, with the same dependence on expected counts.
+(b) With the conditioning D(X) = 0 (the natural one: a flip needs D(X) = 0): the host side is controlled by Russo for
+Pr[D] itself, sum_j beta_j Pr[j pivotal for D] = d Pr[D]/dp, which integrates to <= 1/Delta (the right B-scale quantity).
+But the planted side must be compared with the host side ON THE EVENT D(X) = 0, and the label transfer (UNI, DOM, HD)
+changes the label of a real vertex b from the sparse part to a dense part; under the monotone coupling this densifies
+EVERY pair at b (density eps -> p on about (1 - w_a) m pairs), so D(X') >= D(X) and the event {D = 0} shrinks by the
+factor Pr[D(X') = 0 | D(X) = 0, chain]. That factor is not bounded below in general: in the label-gated example of
+Section 55 (degree gates at a set V0 plus pairs inside V0) it is 0 whenever b is in V0, since a dense b passes its
+degree gate. So the transfer cannot be applied under the conditioning, and the per-direction comparison is genuinely
+false there (as in the audit-71 sunflower example and the omega example).
+F166 (recorded in FAILED_APPROACHES). Label transfer under the conditioning D(X) = 0 (vertex-label densification
+destroys the conditioning). Consequence: on SPW the B-scale statement for DNFs cannot be proved by any argument that
+compares planted and host creations configuration by configuration through vertex relabelling; what remains possible is
+(i) absolute bounds on the planted side for label-gated configurations (their probability is small: the gated example
+has discrepancy O(1/n) although its ratio is infinite) or (ii) a comparison that relabels only the planted PAIR's
+contribution (e.g. a pair-level coupling that adds one host pair instead of relabelling a vertex). Option (ii) is the
+CLIQUE analogue of the matroid-side comparison U_i = 1 versus U_i = 0 of ChatGPT round 28, which works there because a
+matroid element carries no vertex label.
+Bearing: direct (negative: identifies vertex-label densification as the reason the label-transfer method cannot reach
+general DNFs on SPW; points to pair-level couplings as the remaining route).
