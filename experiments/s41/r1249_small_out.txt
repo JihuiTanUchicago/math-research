@@ -1,0 +1,10 @@
+p'=0.3 a=0.05 triangle     defect=+6.024066e-04 D2=+2.894682e-04 D2/defect=+0.4805 D3tri=+4.033697e-04 (D2+D3tri)/defect=+1.1501 bound(sum_v|phi_v''|)=2.894682e-04
+p'=0.3 a=0.05 K4           defect=+1.914245e-04 D2=+7.214603e-05 D2/defect=+0.3769 D3tri=+6.021907e-05 (D2+D3tri)/defect=+0.6915 bound(sum_v|phi_v''|)=7.214603e-05
+p'=0.3 a=0.05 maxdeg>=4    defect=+3.027270e-04 D2=+3.829159e-04 D2/defect=+1.2649 D3tri=-6.150203e-05 (D2+D3tri)/defect=+1.0617 bound(sum_v|phi_v''|)=3.829159e-04
+p'=0.3 a=0.05 edges>=8     defect=+2.306463e-04 D2=+2.078216e-04 D2/defect=+0.9010 D3tri=+2.435059e-05 (D2+D3tri)/defect=+1.0066 bound(sum_v|phi_v''|)=2.078216e-04
+p'=0.3 a=0.05 tri_or_deg5  defect=+6.012143e-04 D2=+2.913073e-04 D2/defect=+0.4845 D3tri=+4.000842e-04 (D2+D3tri)/defect=+1.1500 bound(sum_v|phi_v''|)=2.913073e-04
+p'=0.3 a=0.01 triangle     defect=+5.551300e-06 D2=+2.440372e-06 D2/defect=+0.4396 D3tri=+3.274217e-06 (D2+D3tri)/defect=+1.0294 bound(sum_v|phi_v''|)=2.440372e-06
+p'=0.3 a=0.01 K4           defect=+1.172679e-06 D2=+5.899315e-07 D2/defect=+0.5031 D3tri=+4.781971e-07 (D2+D3tri)/defect=+0.9108 bound(sum_v|phi_v''|)=5.899315e-07
+p'=0.3 a=0.01 maxdeg>=4    defect=+2.669686e-06 D2=+3.188304e-06 D2/defect=+1.1943 D3tri=-4.890698e-07 (D2+D3tri)/defect=+1.0111 bound(sum_v|phi_v''|)=3.188304e-06
+p'=0.3 a=0.01 edges>=8     defect=+1.915836e-06 D2=+1.714237e-06 D2/defect=+0.8948 D3tri=+1.995090e-07 (D2+D3tri)/defect=+0.9989 bound(sum_v|phi_v''|)=1.714237e-06
+p'=0.3 a=0.01 tri_or_deg5  defect=+5.540613e-06 D2=+2.455772e-06 D2/defect=+0.4432 D3tri=+3.247687e-06 (D2+D3tri)/defect=+1.0294 bound(sum_v|phi_v''|)=2.455772e-06

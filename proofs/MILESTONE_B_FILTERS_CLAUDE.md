@@ -4319,3 +4319,48 @@ slice). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 79.
 Verdict: second AI audit: no gap found for R308, R309 and R310 (all conditional on LV1, a literature statement the audit
 did not check against sources); R307 superseded by R310; one false explanation (F177) and four MINOR points annotated.
 
+
+## 109. Round 1249 (item 67): all monotone graph functions: exact vertex-moment expansion of the defect; the full order-a^3 part (cherries + triangles) has the 1/sqrt(n) gain (Theorem MV3, R311); remainder over >= 4 vertices (C1249)
+Setting: binomial planting xi_v iid Bernoulli(a), a = kappa/n; given xi the planted graph is the product measure with pair densities
+q_e = p' + (1 - p') xi_u xi_v (e = uv); random law G(n, p), p = p' + (1 - p') a^2 = E q_e. g is ANY monotone function of the N pairs.
+Lemma EXP (exact). With delta_e = q_e - p = (1 - p')(xi_u xi_v - a^2) and the p-biased expansion g = sum_S ghat(S) chi_S,
+    Pr_planted[g] - Pr_random[g] = sum_{S} ghat(S) sigma^(-|S|) E prod_{e in S} delta_e,
+and E prod_{e in S} delta_e = 0 unless every connected component of the graph S has at least 2 edges; if S spans v vertices,
+|E prod delta_e| <= (1 - p')^|S| 2^|S| a^v. Proof: E_{mu_q} chi_S = prod (q_e - p)/sigma (Lemma FD2); average over xi; a
+single-edge component is independent of the rest with mean 0; each factor is at most 1 + a^2 in absolute value and the product
+vanishes unless all v spanned vertices are in K, up to the a^2 corrections, which carry further powers of a. []
+Order a^3 (spanning 3 vertices): exactly the cherries {uv, uw} (moment (1 - p')^2 (a^3 - a^4)) and the triangles (moment
+(1 - p')^3 (a^3 - 3 a^5 + 2 a^6)). Write D = D_2 + D_3 + R_4 (R_4: all S spanning >= 4 vertices).
+Theorem MV3 (registered as R311). Assume LV1 and LV2 at density p (q-biased level-1 and level-2 inequalities: W_k(h) <=
+K_k mu^2 log^k(e/mu) for Boolean h, k = 1, 2; both follow from hypercontractivity of the p-biased cube with constants depending on p
+only). Let I = sum_e Inf_e(g) (total influence at p). Then
+  (a) D_2 = (1/2)(1 - p')^2 a^3 (1 - a) sum_v phi_v''(p), phi_v = density derivative along the star of v, and
+      N |D_2| <= C_1 kappa^3 I sqrt(log(e n^2 / I)) / (p(1 - p) sqrt(n));
+  (b) D_3 = (1 - p')^3 (a^3 - 3a^5 + 2a^6) sigma^(-3) sum_{triangles T} ghat(T), and
+      N |D_3| <= C_2 kappa^3 I log(e n^2 / I) / (p(1 - p) sqrt(n)).
+So the whole order-a^3 part of the defect satisfies the RCH-type condition N |D_2 + D_3| <= tau (1 + Delta I) once
+sqrt(n) >= C' kappa^3 log n / (tau Delta) (for I >= n^(-K)), for every monotone g, not only star-local ones.
+Proof. (a) The cherry coefficients at v sum to (sigma^2/2) phi_v''. Conditioning on the pairs outside star(v), phi_v'' = E_y phi_{g_y}''
+with g_y monotone on M = n - 1 bits; PL1 (R309) gives |phi_{g_y}''| <= C sqrt(M) F(phi_{g_y}')/sigma^2, F(x) = x sqrt(log(eM/x)); F is concave
+and increasing on (0, M], so |phi_v''| <= C sqrt(n) F(I_v)/sigma^2 with I_v the star influence; sum_v I_v = 2I and Jensen over the n
+vertices give sum_v F(I_v) <= 2 I sqrt(log(e n M/(2I))). Multiply by (1/2)(1 - p')^2 a^3 N = (1 - p')^2 kappa^3 (1 + o(1))/(4n).
+(b) For monotone g and e not in S, ghat(S + e) = sigma hhat_e(S), h_e = g(x^{e=1}) - g(x^{e=0}) in {0,1} (mean Inf_e). Each triangle
+is counted from each of its 3 edges: sum_T ghat(T) = (sigma/3) sum_e sum_{w} hhat_e({uw, vw}) (e = uv, w over the n - 2 other
+vertices; the n - 2 cherries closing e are disjoint pairs, i.e. distinct level-2 coefficients of h_e). Cauchy-Schwarz over w and LV2:
+|sum_w hhat_e({uw, vw})| <= sqrt(n W_2(h_e)) <= sqrt(n K_2) Inf_e log(e/Inf_e); Jensen for x log(e/x) over the N pairs:
+sum_e Inf_e log(e/Inf_e) <= I log(eN/I). Multiply by (1 - p')^3 a^3 sigma^(-3) (sigma/3) N. []
+Computation (experiments/s41/r1249_mv_expansion.py; r1249_out.txt, r1249_small_out.txt; n = 6, all 2^15 graphs, exact planted law by
+summing over xi in {0,1}^6). Functions: triangle, K4, max degree >= 4, edges >= 8, triangle-or-degree-5. At a = 0.3, 0.2, 0.5 the
+cherry part alone is 0.31 to 7.3 times the defect (higher orders dominate at large a). At p' = 0.3, (D_2 + D_3)/defect is
+1.1501, 0.6915, 1.0617, 1.0066, 1.1500 (a = 0.05) and 1.0294, 0.9108, 1.0111, 0.9989, 1.0294 (a = 0.01), confirming that cherries and
+triangles are exactly the order-a^3 part (D_2/defect alone stays at 0.44 to 1.19 as a -> 0, so the triangle term is not negligible
+for global g such as triangle or K4 indicators).
+Conjecture C1249 (remainder). For every monotone g: N |R_4| <= C kappa^4 I polylog(n) / n (each additional spanned vertex costs a
+factor a = kappa/n against at most O(sqrt(n log n)) from the corresponding level). Route: S spanning v >= 4 vertices with all
+components of >= 2 edges; per component, peel one edge e (ghat(S) = sigma hhat_e(S - e)) and apply Cauchy-Schwarz over the choices of
+the new vertices with the level-|S - e| inequality LVk for h_e. The number of shapes grows with v, so a uniform bound needs the
+a^v decay to beat the shape count (v up to the clique scale is not needed: v >= C log n terms are already below n^(-K) if the level-k
+constants grow at most like k^(O(k))).
+Bearing: direct. (SPR) for arbitrary monotone functions is reduced to C1249: the full leading order (the only order where the
+planted vertex set enters with a^3, matching N a^3 = kappa^3 / (2n)) is proved with the 1/sqrt(n) gain, uniformly over all monotone g.
+This bypasses the measure-change term MC' of R304 (the expansion is over vertex indicators, not a vertex-exposure hybrid).
