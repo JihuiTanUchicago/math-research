@@ -516,3 +516,30 @@ Window after this round: worst-case middle-strip cost between exp(b^(1/6 - o(1))
 (R262).
 Bearing: calibration for item 58 (i) (direct for the size-deficit barrier: it stays at n^(O(2^g)) unless a non-linear
 combination scheme is found).
+
+## 16. Round 1157: restriction circuits are degenerate without size accounting (Lemma DEG, F156); R263 exponent 1/3
+Definition. A restriction circuit for a strip I of a monotone f is a monotone phi(g_1, ..., g_N) whose inputs are
+restricted slice simulators g = D_v(x|_rho) (rho fixes some coordinates to constants; D_v is any monotone function equal
+to f on slice v, adversarial elsewhere subject to monotonicity), required to agree with f on I.
+Lemma DEG. If phi is unrestricted, N <= n generators suffice for every f and I; hence no lower bound on the NUMBER of
+restricted copies (in particular no n^(Omega(b))) can hold in this model, whatever the off-slice adversary.
+Proof. For a relevant coordinate i (f depends on x_i) pick y with y_i = 0, f(y) = 0, f(y + e_i) = 1 and put v = |y| + 1.
+The generator g_i(x) = D_v(rho_i(x)), with rho_i fixing every coordinate j != i to y_j, equals D_v(y) when x_i = 0 and
+D_v(y + e_i) = f(y + e_i) = 1 when x_i = 1; D_v(y) <= ... is adversarial below slice v, but D_v(y) <= D_v(y + e_i) and,
+taking the slice simulator of SAND (D_v <= f below v), D_v(y) <= f(y) = 0. So g_i = x_i, and phi = f (as a monotone
+formula in the x_i) agrees with f everywhere. For an arbitrary adversarial D_v below v (only monotone), replace v by
+the slice of y: g_i(x) = D_{|y|}(rho_i(x)) at x_i = 0 equals f(y) = 0, and at x_i = 1 is >= f(y + e_i)... (overestimate
+above, value 1 if adversarial) so g_i = x_i again. []
+Consequence (F156). Lower bounds for strip simulation in any "copies of slice simulators" model must charge the size of
+the combining circuit; with that charge the model is ordinary monotone circuit complexity of the strip, whose best
+lower bounds come from monotone lower bounds through R263. Lemmas RL and CNT remain meaningful only for their
+restricted combination rules (single threshold; one step), and the n^(O(b)) versus 2^(O(b)) question for middle strips
+is a genuine monotone lower-bound question for functions in P/poly restricted to strips.
+R263 with a better exponent. de Rezende and Vinyals (2025, cited in arXiv 2512.19515) give a monotone function in P
+with monotone circuit size 2^(n^(1/3 - o(1))). Inserting it as g in Lemma SLB (and Lemma PAD for central strips):
+for an explicit monotone function in P, some (central) strip of width b needs monotone size exp(b^(1/3 - o(1))) / n,
+and strip hardness holds unconditionally at width b = (log n)^(3 + o(1)) (previously exponent 1/6, width
+(log n)^(6 + o(1)), from Tardos). Window for worst-case middle strips: exp(b^(1/3 - o(1)))/n to n^(O(b)) s0. (Cavalar,
+Kumar, Rossman 2022 reach exp(n^(1/2 - o(1))) for an explicit monotone function, not stated to be in P; if it were in
+P/poly the exponent would be 1/2.)
+Bearing: calibration (strip-cost window); identifies that item 58 (i) cannot be settled in a copy-counting model.

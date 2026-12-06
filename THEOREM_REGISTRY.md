@@ -561,3 +561,4 @@ Note on R255-R258 (round 1139, alignment with the ChatGPT note proofs/CLIQUE_NEG
 
 
 Note on R263 (round 1156): by padding (Lemma PAD, proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 15, f'(x, y) = f(x) on 2n variables) the lower bound holds for the CENTRAL strip [n, n + b) of an explicit monotone function in P; so middle strips are no easier in the worst case than arbitrary strips.
+Note on R263 (round 1157): with the de Rezende-Vinyals monotone function in P of monotone size 2^(n^(1/3-o(1))) (2025, cited in arXiv 2512.19515) in place of Tardos's function, the strip lower bound improves to exp(b^(1/3-o(1)))/n (central strips by Lemma PAD) and unconditional strip hardness holds at width (log n)^(3+o(1)). proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 16.

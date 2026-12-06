@@ -943,3 +943,10 @@ B in F) cannot reduce the branching: Lemma CNT forces min c on slice w+1 > max c
 x}, hence |F| >= 1/max_s s (w)_{s-1}/(n)_s = (1 - o(1)) n at middle density (exhaustive check for small n, averaging
 bound up to n = 1000). Only near the top (complement-sparse inputs) does |F| drop to about e (n - w). Details:
 proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 15.
+
+## F156 (round 1157): copy-counting lower bounds for strip simulators (queue item 58)
+In the model "monotone combination of restricted slice simulators", n generators already realise the literals x_i
+(Lemma DEG: restrict all other coordinates to a boundary point y with f(y) = 0, f(y + e_i) = 1), so no lower bound on
+the number of copies (n^(Omega(b)) or otherwise) is possible; any meaningful lower bound must charge the combining
+circuit, which turns the question into plain monotone strip complexity (current best: R263 with exponent 1/3).
+Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 16.

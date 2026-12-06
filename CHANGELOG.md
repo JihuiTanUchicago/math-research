@@ -2489,3 +2489,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1154: Lemma RL and computation experiments/s41/r1154_extension_J.py; queue item 57 closed (summary in RESEARCH_PROTOCOL.md), item 58 opened (rounds 1155-1164); pequalnp recheck at FETCH_HEAD 43de6ce (93 new Lean archive files since aa7dd19; nothing on negation-limited circuits or strips found in file headers).
 - Round 1155 (item 58): R263 (strip-simulation lower bound exp(b^(1/6-o(1)))/n for an explicit monotone function in P, from R258 and Lemma ASM); C1152 note; audit run 66 corrections noted.
 - Round 1156 (item 58): Lemma PAD (R263 for central strips; registry note), Lemma CNT and F155 (threshold-count extension steps need about n raise sets at middle density); experiments/s41/r1156_count_families.py.
+- Round 1157 (item 58): Lemma DEG and F156 (copy-counting model for strip simulators degenerate); R263 note (exponent 1/3 via de Rezende-Vinyals); LITERATURE entries.
