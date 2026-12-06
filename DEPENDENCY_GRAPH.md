@@ -683,3 +683,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R265 <- R264 (a), Lemma PAD (Section 15), Fischer's construction (external), de Rezende-Vinyals monotone lower bound (external, CCC 2025).
 - R266 <- Lemma BR (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 20), Turan's theorem (classical), Cavalar-Kumar-Rossman clique lower bound (external), R264 (for the symmetric-NOT corollary).
 - R267 <- ChatGPT round 24 simultaneous-sprinkling theorem (premise by user instruction), McDiarmid's inequality (classical), Lemmas CW1 and UNB (proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 22, 23).
+- R268 <- Lemma KC and Lemma ALPHA (proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 29, 31), sprinkling and density-shift steps of R267 / ChatGPT round 24 (premise), Chernoff and McDiarmid inequalities (classical).

@@ -2507,3 +2507,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1170 (item 59): Lemma ALPHA (giant witness needs alpha >= 1/2), local-statistic battery experiments/s41/r1170_local_battery.py (no advantage), alignment with audit run 68 corrections (Section 29).
 - Round 1171 (item 59): Lemma COMP (B-target for the CLIQUE witness reduced to a host-domination influence inequality), computation experiments/s41/r1171_influence_ratio.py (ratio about 2 for codegree-count tests); C1162 note.
 - Round 1172 (item 59): Lemma KC (host-domination constant < 3 for clique-creation tests below size k, infinite at k); experiments/s41/r1172_clique_creation_ratio.py.
+- Round 1173 (item 59): R268 (clique-count tests below size k cannot see the giant-part CLIQUE witness: discrepancy O(log L / n)); experiments/s41/r1173_sprinkle_dominance.py.

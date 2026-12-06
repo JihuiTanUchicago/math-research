@@ -1,0 +1,4 @@
+m=60 k=6 r=1: avg_G Delta / avg_H Delta = 1.04; q (K=8) = 0.01678 (q*n = 29.7); Pr[sprinkle gain >= Delta_e] = 1.000
+m=60 k=6 r=2: avg_G Delta / avg_H Delta = 1.32; q (K=8) = 0.02129 (q*n = 37.7); Pr[sprinkle gain >= Delta_e] = 1.000
+m=100 k=6 r=1: avg_G Delta / avg_H Delta = 1.04; q (K=8) = 0.00604 (q*n = 29.9); Pr[sprinkle gain >= Delta_e] = 1.000
+m=100 k=6 r=2: avg_G Delta / avg_H Delta = 1.31; q (K=8) = 0.00763 (q*n = 37.8); Pr[sprinkle gain >= Delta_e] = 1.000

@@ -1205,3 +1205,34 @@ influence profile; tests of clique size <= k - 1 (even of cost m^(k-1)) cannot. 
 Caveat: first order only (influence = point mass x expected creations; correlations between creation counts and the
 count near threshold ignored); the round-1171 Monte Carlo for r = 1 (codegree counts) gave C about 2, consistent.
 Bearing: direct (route (a): (*) verified at first order for the natural hierarchy of tests below clique size k).
+
+## 32. Round 1173: rigorous host domination for monotone combinations of clique-count tests (Theorem CC)
+Theorem CC. Giant-part witness (alpha >= 1/2), q = k - 2 small parts, p uniform on [p0, p1] (length Delta, p1 < 1). Let
+N_1, ..., N_L (L <= n^c) be counts of copies of cliques K_(r_l + 2) with r_l + 2 <= k - 1, and g = Phi(1[N_1 >= c_1], ...,
+1[N_L >= c_L]) for any monotone Phi and thresholds c_l. Then
+  E g(X + e) - E g(X) <= O((C* + log(L + 1)) / (Delta (1 - p1) n)) + L exp(-Omega(m p0^2)),
+where C* = max_l C_(r_l) < 3 (Lemma KC; exact expectations given pi, p).
+Proof (sprinkling domination, as in R267 but with count saturation instead of probe guards).
+(i) For a pair i not in X let Delta_i^l(X) be the number of copies of K_(r_l + 2) in X + i containing i (K_(r_l) inside the
+common neighbourhood). Copies created by different sprinkled pairs that contain exactly one non-X pair are distinct, so
+for Z = X plus an independent q-sprinkling of the absent host pairs, N_l(Z) - N_l(X) >= sum_{j sprinkled} Delta_j^l(X).
+(ii) Given (pi, p), E Delta_e^l <= C_(r_l) avg_{j in H} E Delta_j^l (Lemma KC is an identity for these expectations up to
+(1 + O(1/m)) finite-size corrections), and by vertex-exposure McDiarmid (a vertex lies in at most M^(r-1) cliques of the
+common neighbourhood of size M = Theta(m p^2)) both Delta_e^l and the host average are within a factor 2 of their means
+with probability 1 - exp(-Omega(m p0^2)).
+(iii) Choose q = K (C* + ln(2L)) / ((1 - p1) |H|) with K absolute. Given X (typical), sum_{j sprinkled} Delta_j^l(X) is a
+sum of independent bounded terms with mean q (1 - p) |H| avg_H Delta^l >= K (C* + ln 2L) avg_H Delta^l / 2 >=
+4 Delta_e^l and maximal term <= 2 avg_H Delta^l (typical X); a Chernoff bound gives failure <= 1/(2L) for each l, so with
+probability >= 1/2 all l satisfy N_l(Z) >= N_l(X) + Delta_e^l >= N_l(Y). Hence on the critical event g(X) = 0, g(Y) = 1
+every true coordinate of Phi at Y is true at Z, and g(Z) = 1 by monotonicity of Phi (count saturation replaces
+certificate saturation).
+(iv) Therefore Pr[g(X) = 0, g(Y) = 1] <= 2 E[g(Z) - g(X)] + failures, and given pi, Z is a p'-thinning of H_pi with
+p' = p + (1 - p) q, so the density-shift integral gives E[g(Z) - g(X)] <= q / Delta. []
+Computation (experiments/s41/r1173_sprinkle_dominance.py, output r1173_out.txt; k = 6, alpha = 1/2, p = 0.6, 40 trials,
+K = 8): avg_G Delta / avg_H Delta = 1.04 (triangles, r = 1) and 1.31 to 1.32 (K4, r = 2), matching Lemma KC (1.05 and
+1.29 for q = 4); q n = 29.7 to 37.8 (constant in m = 60, 100); Pr[sprinkle gain >= Delta_e] = 1.000 in all cases.
+Consequences. Monotone combinations of polynomially many clique-count threshold tests of clique size <= k - 1 have
+discrepancy O(log L / n) on the giant-part CLIQUE witness: they cannot detect the planted extra edge at the B-scale. Only
+tests involving K_k (C = infinity) escape the argument, i.e. CLIQUE_k itself. The class is incomparable with R267 (count
+tests read all pairs; their primitives are not probe guards).
+Bearing: direct (rigorous host domination for a natural nontrivial class; route (a) of C1162).
