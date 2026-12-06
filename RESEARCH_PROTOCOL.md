@@ -498,10 +498,19 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    deficit Theta(log log n); C1142 refuted for partite backgrounds). The negation-limited frontier is left to the ChatGPT
    line (deficit (4 + eps) log log n). pequalnp recheck (round 1144): 65 new Lean files since 96612d0 (12 L_clb clique-
    lower-bound lemmas, 50 L_lib including circuit wiring/plugging lemmas, 3 L_meta); nothing beyond F145-F150-type routes.
-56. ACTIVE from round 1144 (budget 10 rounds, 1144-1153): algebraic route via high-order tensor rank (Raz: an explicit
+56. PAUSED (round 1144, owner instruction 2026-12-06 00:48 PT: keep attacking the negation-limited problem jointly with ChatGPT) from round 1144 (budget 10 rounds, 1144-1153): algebraic route via high-order tensor rank (Raz: an explicit
    order-d tensor of rank n^(d(1 - o(1))) for suitable d gives superpolynomial formula lower bounds). Topic check: the
    repository's tensor tools (slice rank, partition rank, subrank, strength) are capped at n or n^(floor(d/2)) and
    cannot reach Raz's regime; the item first maps these caps against the literature (rank-method barriers), then looks
    for a measure in the repository's characteristic-2 toolkit that is not a flattening/rank method. Direct bearing
    (algebraic analogue, formula lower bounds).
+57. ACTIVE from round 1145 (budget 10 rounds, 1145-1154): JOINT attack with the ChatGPT line on milestone B
+   (superpolynomial size for CLIQUE / HALF-CLIQUE with log2 n - o(log log n) NOT gates, beyond every halving or
+   disjoint-block argument). Owner instruction (2026-12-06 00:48 PT): do not leave the problem; attack it together.
+   Division of labour (proofs/JOINT_MILESTONE_B.md): ChatGPT develops the dual / LP witness side (fractional monotone
+   dual, signed witnesses, graphic-rank obstructions, block-host constructions); this session supplies (i) obstruction
+   filters for candidate positive/negative families (simple monotone statistics: edge count, degrees, triangle and
+   small-subgraph counts, codegree tails; Lemmas MC1, MC2, PREC) and (ii) constructions of dense entangled positive
+   families with overlapping k-cliques and growing blocker sets that pass these filters, tested by simulation.
+   Direct bearing.
 

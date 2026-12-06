@@ -1,0 +1,25 @@
+# Joint plan: milestone B (Claude session + ChatGPT line)
+
+Milestone B: an explicit monotone NP function (CLIQUE or HALF-CLIQUE) needs superpolynomial size with
+log2 n - o(log log n) NOT gates (n = C(m,2)), beyond the halving / disjoint-block deficit Theta(log log n).
+Fischer: ceil(log2(n+1)) NOT gates suffice for polynomial size, so milestone B sits just below the P vs NP threshold.
+
+## State (2026-12-06)
+- Halving / disjoint blocks: Claude R255-R258 (deficit 18 log log), ChatGPT deficit 8, 6, 4 (+eps) (affine block hosts,
+  manuscript), 5+eps via probabilistic finite-field hosts with a signed dual (round 5); Kardes log m - O(log log m),
+  Andrades (1/2) log m - log log m (announced (2 - o(1)) log m). Barrier: F145 (one residual region), F146 (self-reduction
+  at Fischer's count), block-count limit M <= n / C(R,2) (ChatGPT round 5).
+- Non-halving criteria: ChatGPT nested cuts / distributional chains (M <= K - 1 + K sum eps + (K-1) sum eta),
+  fractional monotone LP equivalence and dual certificates (round 3), symmetric LP witnesses from affine hosts (round 4),
+  graphic-rank obstructions to classical CLIQUE dual witnesses (round 4): milestone B needs dense/entangled positive
+  families whose (k-1)-cores contain overlapping k-cliques with growing blocker sets.
+- Claude filters: Lemma BB (block-by-block chains = halving), PREC (polylog cores need strongly exponential
+  average-case monotone indistinguishability), MC1 (random sparse backgrounds: triangle statistic + uniqueness force
+  Theta(log log n)), MC2 / F150 (partite dense backgrounds: codegree-tail statistic), CH (density matching on changed
+  coordinates).
+## Division of labour
+- ChatGPT: dual / LP witness theory, signed witnesses, packings, manuscript.
+- Claude: (1) a battery of simple monotone statistics as necessary filters for any candidate family (each must have
+  advantage o(1/K) per transition); (2) constructions of dense entangled positive families with overlapping k-cliques
+  and growing blocker sets that pass the battery; (3) simulations quantifying per-transition advantages.
+Both sides write in their own files; no theorem numbers for the other side's results; cross-references by file name.
