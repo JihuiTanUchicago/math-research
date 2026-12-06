@@ -3243,17 +3243,21 @@ planted pair (0, s) creates a clique of size omega(H) + 1 iff omega(N(0) cap N(s
 0.000, 0.286 (151), 0.113, 0.196 (211), 0.012, 0.012 (307), 0.011, 0.011 (401). Typically omega(N(0) cap N(s)) is
 omega(H) - 2 or less, as for G(n, 1/2) (the common neighbourhood has about N/4 vertices, clique number about
 2 log2(N/4) = 2 log2 N - 4). Over 24 hosts with N = 211-449 (r1223b) the saturated class has 0 to 37 differences and is
-empty for 5 of them.
+empty for 4 of them.
 (2) Restricting the planted pair to the saturated class elevates rooted counts. Ratios of the rooted counts at saturated
 differences to the edge-difference average: codegree 0.862-1.305, edges inside the common neighbourhood (K4 - e)
-0.764-1.732; in most hosts the saturated differences have K4 - e ratio above 1 (selection effect: being saturated means
-a large clique in the common neighbourhood, which correlates with more edges and more small cliques there).
+0.764-1.732; of the 20 hosts with a nonempty saturated class, 18 have a saturated difference with K4 - e ratio above 1
+and 8 have all of them above 1 (selection effect: being saturated means a large clique in the common neighbourhood,
+which correlates with more edges there). Correction (same round): this is a constant-factor elevation for r = 2 only;
+growth with r of the K_r count in the common neighbourhood is the heuristic behind the conclusion below and was NOT
+measured. A constant elevation alone would be tolerated by a polyloglog B-target constant.
 Orbital constants for uniform planting are 0.958-1.261 for K4 - e and 0.983-1.195 for the codegree (r1223), but uniform
 planting is not a valid witness by (1).
 Conclusion. On random Cayley hosts saturation (the planted pair completes a K_k) and non-elevation (planted rooted counts
 not above host counts) conflict: saturated differences are a thin, selected class whose rooted clique counts are
 elevated, and a monotone count of K_r in the common neighbourhood of the pair grows with r on that class by construction.
 The cyclotomic hosts avoided this conflict only through symmetry (all non-edge differences equivalent), and they are
-excluded by the twin obstruction at large blob size (F170). So no VTW-type witness is left at the present level (F171).
-Bearing: direct, negative: the VTW / SBW line of items 63-64 is exhausted; (H1)+(H2) of CT63 cannot be met by
-cyclotomic hosts (F170) nor by random Cayley hosts (F171).
+excluded by the twin obstruction at large blob size (F170). Solid: uniform planting on random Cayley hosts is not a witness (F171). Not established: that the saturated-class
+variant fails; this needs the K_r growth (r >= 3) to be measured or proved.
+Bearing: direct, negative for uniform planting; (H1)+(H2) of CT63 cannot be met by cyclotomic hosts with large blobs
+(F170) nor by random Cayley hosts with uniform planting (F171); the saturated-class variant remains open.
