@@ -49,3 +49,27 @@ level 1/(2K). For K ~ n / polylog n and cores on R = polylog vertices, this asks
 distributions on a polylog-size graph with equal edge densities that no poly(n)-size monotone circuit separates with
 advantage polylog(n)/n.
 Bearing: direct (turns the ChatGPT checkpoint into a concrete core-distribution problem for item 55).
+
+## 5. Round 1141: block-by-block chains reproduce halving; overlapping transitions are necessary (Lemmas BB, PREC)
+
+Lemma BB. In the distributional-chain criterion (ChatGPT, M <= K - 1 + K sum eps + (K-1) sum eta), take a block host with
+N vertex-disjoint or edge-disjoint blocks and a chain in which each step P_i -> N_i -> P_{i+1} changes only block i
+(previous blocks frozen at negative cores, the current block positive in P_i and negative in N_i, the next block turned
+on in P_{i+1}). Then M <= N, and even with all eps_i = eta_i = 0 the criterion gives only K >= (M + 1)/2, i.e.
+T >= log2 N - 1 NOT gates: exactly the halving bound of Lemma D0 / R257. Proof. One step per block; (2) with zero errors. []
+Lemma PREC (precision needed on a core). If the chain has M > 2K steps and eps_i <= 1/(2K) is needed for the forcing,
+then for every coordinate e and step i, P_i[x_e = 1] - N_i[x_e = 1] <= 1/(2K) (coordinate functions are monotone of size
+0), and every monotone statistic of size <= S on the changed coordinates has advantage <= 1/(2K). For a target
+T = log2 n - o(log log n), K = n / polylog(n); with cores on R = (log m)^c vertices and n = C(m,2) this asks for
+monotone indistinguishability at advantage 2^(-Theta(R^(1/c))) against monotone circuits of size 2^(O(R^(1/c))) on the
+R-vertex core: a strongly exponential AVERAGE-CASE monotone bound on the core, beyond Rossman's 1/poly correlation; with
+large cores R = m^eps the precision is polynomial but then the number of disjoint blocks is m^(2 - 2 eps) and Lemma BB
+caps the gain at (1 - eps) log2 n.
+Consequence. Beating halving through the criterion needs chains with overlapping transitions: about n / polylog(n)
+steps in total, each changing polylog(n) coordinates that are reused across steps, with one-sided monotone
+distinguishability polylog(n)/n per step (capacity M - 1 <= n + n sum eps). The natural CLIQUE instance is a "moving
+clique" chain: P_i a graph with a unique k-clique Q_i, N_i = P_i minus one edge of Q_i, P_{i+1} = N_i plus one edge
+completing a new clique Q_{i+1}; its per-step hardness is an average-case critical-edge statement (Amano-Maruoka edge
+covers, Andrades Lemma 3.1 telescoping over clique/Turan distributions), i.e. exactly the line along which Andrades
+announces (2 - o(1)) log m. Bearing: direct (rules out the block-by-block design; identifies the overlapping
+critical-edge chain, where prior work is active, as the only route through the criterion).
