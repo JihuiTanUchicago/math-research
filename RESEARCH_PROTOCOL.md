@@ -475,11 +475,21 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    exactly NP vs NC1 with no slice-specific leverage. pequalnp recheck (round 1134): 77 new Lean files since round 1124
    (32 L_clb clique-lower-bound lemmas, e.g. degree bounds and pair deletion for set families over Fin q, char-2 field
    lemmas; 43 L_lib; 2 L_meta): approximation-method combinatorics, nothing beyond F147/F148-type routes.
-54. ACTIVE from round 1134 (budget 10 rounds, 1134-1143): average-case negation-limited lower bounds beyond Rossman.
+54. CLOSED EARLY (round 1139, 6 of 10 rounds) from round 1134 (budget 10 rounds, 1134-1143): average-case negation-limited lower bounds beyond Rossman.
    Topic check: Rossman (CCC 2015) gets average-case NC1 lower bounds with (1/2 - eps) log n NOT gates via a transfer
    losing a factor 2^(t+1) - 1; Lemma D0 is loss-free in the worst case but uses the all-zero point, which is atypical
    under product distributions. The item asks whether an OR-composition dichotomy with subexponential loss in t exists
    for average-case hardness, which would push average-case bounds past (1/2) log n; the first step is a barrier for
    transfers with loss c^t (O'Donnell-Wimmer correlation of monotone functions with mNC1). Direct bearing (NC1 with
    negations, average case).
+   Outcome (round 1139): Lemmas AV, AV2, AV3/AV4 (Rossman-type transfers: cap (1/2) log2 n under the uniform measure,
+   exactly log2 n under any product measure), C1135 open (monotone amplification under biased measures), Monte Carlo
+   evidence that Tribes gains nothing from biasing. Literature alignment (ChatGPT note d1badbc): Kardes and Andrades
+   already reach log m - O(log log m) NOT gates for HALF-CLIQUE, so R255's order is not new; ChatGPT improved R257's
+   deficit to (8 + eps) log log n.
+55. ACTIVE from round 1139 (budget 10 rounds, 1139-1148): beyond the halving barrier: state regions with a shared
+   monotone skeleton. Topic check: a circuit with T NOT gates partitions the cube into at most 2^T regions on which it
+   equals monotone circuits with the same skeleton (NOT outputs frozen); every halving argument (R255-R260, Kardes,
+   Andrades) uses ONE region, which forces the residual log log n loss (F145); the item seeks lower bounds that use all
+   regions simultaneously (the ChatGPT note's "next target"). Direct bearing: the last log log n NOT gates.
 

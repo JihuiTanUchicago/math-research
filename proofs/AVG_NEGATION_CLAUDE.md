@@ -126,3 +126,10 @@ below 1/2, and small p (towards 0) hurts. This is evidence (not a proof) that th
 different combining function (Talagrand-type random monotone DNF, iterated compositions), and that single-layer
 symmetric combiners do not exploit the larger total influence available under p-biased measures.
 Bearing: calibration (negative evidence for the simplest candidate).
+
+## 7. Round 1139: item 54 closed
+No combining function with p-biased expected-bias decay exponent > 1/2 was found: Tribes is bias-insensitive
+(Section 6); the Talagrand-type random monotone DNF and iterated RecMaj-then-Tribes compositions were not computed
+(nested Monte Carlo too costly within the round budget). Item 54 is closed with Lemmas AV-AV4 (caps: 1/2 under the
+uniform measure, log2 n under any product measure), C1135 (open: biased-measure monotone amplification to n^(-c),
+c > 1/2) and the Tribes evidence. Bearing: direct (frontier of Rossman-type average-case arguments located).
