@@ -1803,3 +1803,47 @@ br, ld, size, rc). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of 
    SPARSE' supersedes auditor Lemma LD of item 6 for d <= q/2, q >= 3 (LD remains for q = 2 and for D <= q + 1).
    (d): the sentence '(*) holds with an absolute constant for spread DNFs ...' is first order (Poisson heuristic of (a)),
    not a theorem; gaps (i), (ii) are stated by the note itself.
+
+## 43. Round 1184: sunflowers with disjoint petals (Lemma SF, R273); closing summary of item 60 and the conditional theorem
+Alignment with audit run 70: Lemma SPARSE is read as the auditor's Lemma SPARSE' (C_P <= 4/(1 - 1/(q - d)) <= 8 for
+d <= q/2, q - d >= 2, all alpha); the regime correction of Section 42(b) was confirmed independently.
+Lemma SF (sunflower with count-threshold core; first order, iid-label limit). Let g = OR_j (K and P_j), j = 1..r, where K
+(core) and the petals P_j are edge sets on fixed vertices, the P_j pairwise pair-disjoint, and every petal's vertices
+outside V(K) disjoint from those of the other petals. Then for every direction i, with L the labelling of V(K),
+  Inf_i(g) = E_L[ 1{i in K} Pr[K - i present | L] (1 - prod_j (1 - pi_j(L)))... ] : precisely,
+  Inf_i(g) = E_L[ Pr[K - i | L] 1{i in K} (1 - prod_j (1 - pi_j(L))) + Pr[K | L] sum_j 1{i in P_j} Pr[P_j - i | L]
+              prod_{l != j} (1 - pi_l(L)) ],
+pi_j(L) = Pr[P_j present | L], all factors independent given L (petal events are pair-disjoint and, given L, depend on
+disjoint sets of free labels). Consequently the host-domination ratio of g is at most the maximum, over L and j, of the
+conditional pattern constants of K and of K + P_j (constants computed with the labels of V(K) frozen at L), and
+[#petals completed >= c] behaves the same way for every c (the product becomes a Poisson-binomial point mass that does
+not depend on the direction). With SPARSE' (whose marginal argument is local and survives freezing the labels of
+V(K) \ {a, b}), every sunflower whose core-plus-petal patterns have maximum degree <= q/2 satisfies (*) with C <= 8.
+Proof. Expand Inf_i(g) = Pr[g(X) = 0, g(X + i) = 1] according to whether i lies in K or in some P_j (the P_j are
+pair-disjoint); given L the events {P_j present} are independent, which gives the display. For the ratio, compare the
+G- and H-averages term by term: each term is a nonnegative weight that depends on the direction only through one
+pattern (K or K + P_j) and the frozen L; apply the per-edge bound of SPARSE' to that pattern conditional on L. []
+So Razborov's plucking is not needed for a single sunflower: the petals' OR is itself a count threshold with exactly
+computable, direction-independent conditioning, avoiding the clique-indicator saturation of F163. What Lemma SF does
+not handle: petals sharing vertices outside the core (labels then couple the petal events) and interaction between
+different sunflowers of one DNF (the DNF is a union of many overlapping sunflowers; the conditioning on all of them
+being false couples their cores). This is the precise residual of C1179 for DNFs.
+Closing summary of item 60 (rounds 1175-1184; ChatGPT results taken as correct).
+- Established classes for (*) on the giant-part witness: single probes and large probes (R267), clique / pattern-count
+  thresholds with bounded C_P (R268 / Theorem CC'), mixed wide primitives at polylog depth (R269), random threshold
+  circuits (computation, C < 2), AND / OR of count thresholds (Lemma GATE, first order), spread sparse DNFs (R272 /
+  SPARSE'), single sunflowers with disjoint petals (R273).
+- Negative / structural: the partition is revealed (LR, F162), indicator approximators saturate (F163), no uniform
+  pattern constant (R270, F164) but matching upper bound (R271); in the witness regime k = Theta(log m) the amplifying
+  patterns need superpolynomial size (Section 42(b)).
+- Conditional theorem (Theorem CT60). Assume C1179 in the corrected form: every monotone circuit of size s on the
+  giant-part witness has its critical pairs covered, up to probability C(s)/n with C(s) = polyloglog(n)
+  (alpha/x)^(O(log s / log n)), by a monotone combination of poly(s) count thresholds of (k-1)-colourable patterns with
+  maximum degree <= q/2 plus O(1) high-degree vertices. Then every polynomial-size monotone circuit has discrepancy
+  E g(Y) - E g(X) <= polyloglog(n)/n on the witness, i.e. the B-target holds for the CLIQUE witness, and with the
+  ChatGPT line's reduction (premise) milestone B follows for CLIQUE with log2 n - o(log log n) NOT gates.
+  Proof. Reduction of Section 38 (critical-pair coverage) plus Lemma GATE / R268 for the approximator, whose pattern
+  constants are bounded by SPARSE' (sparse part) and the O(1) high-degree vertices (assumed bounded, Section 42(d)(i)),
+  then Lemma COMP. []
+Bearing: direct (largest class so far; the residual is a DNF/sunflower-overlap statement, identical in type to the
+ChatGPT round-25 scalar sprinkling approximation lemma).

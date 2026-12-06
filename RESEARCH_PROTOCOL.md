@@ -542,8 +542,13 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    refuted (F159); F158 / TR'; R267 (probe compositions), R268 + Section 33 corollary (pattern-count circuits with bounded
    C_P), Lemmas SP, GR, ID, NP, MED, CD, ALPHA, COMP, KC, PC. Remaining: host domination (*) for all small monotone
    circuits.
-60. ACTIVE from round 1175 (budget 10 rounds, 1175-1184): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+60. CLOSED round 1184 (R267-R273 classes, F162-F164, conditional Theorem CT60: corrected C1179 implies the B-target for the giant-part witness; residual = overlapping sunflowers). Was: ACTIVE from round 1175 (budget 10 rounds, 1175-1184): JOINT with the ChatGPT line (ChatGPT results taken as correct):
    host domination (*) (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 30) on the giant-part CLIQUE witness for broader
    circuit classes: merged probe + count circuits, pattern-count circuits (Conjecture PC), bounded-depth monotone
    circuits, and the general case; search for violations (a violation refutes the witness). Next pequalnp recheck in
    round 1184.
+61. ACTIVE from round 1185 (budget 10 rounds, 1185-1194): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+   overlapping-sunflower lemma for (*) on the giant-part CLIQUE witness: DNFs as unions of sunflowers with petals
+   sharing vertices and coupled cores (Section 43 residual), with count-threshold replacements and per-critical-pair
+   error C(s)/n; then depth-3 / general circuits via Lemma GATE; in parallel, the matroid-side analogue (ChatGPT
+   round-25 scalar sprinkling approximation lemma). Next pequalnp recheck in round 1194.
