@@ -1,0 +1,5 @@
+m=400 R=3 N0=m^2/(2R^4)=987 N_linear=947 log2N=9.89 2log2m-4log2R-2=8.95 clique_number(H)=4 largest_multi_block_clique=4
+m=800 R=3 N0=m^2/(2R^4)=3950 N_linear=3738 log2N=11.87 2log2m-4log2R-2=10.95 clique_number(H)=4 largest_multi_block_clique=4
+m=1500 R=4 N0=m^2/(2R^4)=4394 N_linear=4112 log2N=12.01 2log2m-4log2R-2=11.10 clique_number(H)=5 largest_multi_block_clique=5
+m=3000 R=4 N0=m^2/(2R^4)=17578 N_linear=16403 log2N=14.00 2log2m-4log2R-2=13.10 clique_number(H)=5 largest_multi_block_clique=5
+m=3000 R=5 N0=m^2/(2R^4)=7200 N_linear=6664 log2N=12.70 2log2m-4log2R-2=11.81 clique_number(H)=5 largest_multi_block_clique=5

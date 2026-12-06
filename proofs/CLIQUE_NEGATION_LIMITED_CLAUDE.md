@@ -192,3 +192,57 @@ pequalnp, and the sentence of Section 5 on "graded families H", which is stated 
 F144 (Section 5 'Consequence') is exact only under its stated hypothesis (both outcomes are CLIQUE on complete or
 complete k-partite sub-hosts of edge-disjoint G1, G2); it is not a barrier for other arguments.
 Details and tests: audits/AUDIT_CLIQUE_NEGATION_LIMITED_CLAUDE.md.
+
+## 7. Round 1122: dropping the triangle condition gives log2 n - O(log log n) NOT gates (R257)
+
+Definition. A k-block family on [m] is a family of N blocks of size R such that (L) two blocks share at most one point
+and (K) every k-clique of the union graph H lies inside one block (its vertex set is contained in a block). (T) of
+Section 6 implies (K) for every k >= 3; (K) is much weaker for large k.
+
+Lemma D'. Lemma D holds verbatim for k-block families. Proof. Only case A used (T): a k-clique of h u y (h <= H_{F1}
+k-free, y <= H_{F2}) is a k-clique of H, so by (K) its vertex set lies in a block Q; its edges belong to Q and, by (L),
+to no other block; since they are edges of H_F, Q is in F; Q in F1 would put the clique in h; so Q is in F2 and the
+clique lies in y. Case B and the rest are unchanged. Theorem R256 then holds with "block family" replaced by "k-block
+family". []
+
+Lemma E' (dense k-block families). Let R >= 4, m large, k >= 3, and put a0 = ceil(4 log m / log R). Suppose there is an
+integer j with j + C(j,2) a0 <= k and (j - 1) log R >= 2 log m. Then [m] carries a k-block family with
+N >= m^2 / (4 R^4) blocks.
+Proof. Choose N0 = floor(m^2/(2R^4)) independent uniform R-subsets Q_1..Q_N0. For two fixed points and a fixed block,
+P(both in the block) <= (R/m)^2.
+(i) Pairs violating (L): expected number <= C(N0,2) C(R,2)^2/C(m,2) <= N0^2 R^4/(2 m^2) <= N0/4; by Markov, with
+probability >= 1/2 at most N0/2 blocks are deleted when one block of each violating pair is removed.
+(ii) Configuration of type 1 (a0): distinct indices Q, Q_1..Q_a0 and distinct points v, u_1..u_a0 with all u_i in Q and
+{v, u_i} in Q_i. Expected number <= N0^(a0+1) m^(a0+1) (R/m)^a0 (R/m)^(2 a0) = N0 m (N0 R^3/m^2)^a0 <= m^3 (2R)^(-a0)
+<= 1/m.
+(iii) Configuration of type 2 (j): j distinct points and C(j,2) distinct indices, one for each pair, the block containing
+that pair. Expected number <= m^j (N0 (R/m)^2)^C(j,2) <= m^j R^(-j(j-1)) <= m^(-j) <= 1/m.
+Take an outcome where (i) deletes <= N0/2 blocks and no configuration of type 1 or 2 exists (probability >= 1/2 - 2/m),
+delete, and let F be the remaining linear family (N >= N0/2). Claim: F satisfies (K). Let K be a k-clique of the union
+graph of F not inside one block, and Q a block of F with a = |K n Q| maximal (a >= 2). If a >= a0: pick v in K \ Q
+(exists) and a0 points u_i of K n Q; the edge v u_i lies in a block Q_i of F with Q_i != Q (v not in Q), and the Q_i are
+distinct (two u's in one Q_i would give |Q_i n Q| >= 2); this is a type-1 configuration among the original blocks,
+excluded. If a < a0: choose points x_1, x_2, ... of K greedily, each new point outside every block that contains two
+earlier points; each such block meets K in < a0 points, so after j points at most j + C(j,2)(a0 - 2) points are
+excluded, and the greedy reaches j points because j + C(j,2) a0 <= k. The C(j,2) blocks through the pairs are distinct
+(a block through two pairs would contain three chosen points), a type-2 configuration, excluded. []
+(Note: (ii), (iii) are first-moment counts over the original independent blocks, so deletion in (i) does not affect them.)
+
+Corollary (R257). Take k = (log2 m)^3 and R = c (log2 m)^(9/2) log2 log2 m with c chosen so that k <= (R/log R)^(2/3)/4
+(Alon-Boppana range). Then a0 = O(log m / log log m), j can be taken about sqrt(k/a0) = Theta(log m sqrt(log log m)),
+which satisfies (j - 1) log R >= 2 log m for large m. Hence circuits over {AND2, OR2, NOT} computing CLIQUE(m, (log m)^3)
+with at most floor(log2 N) >= 2 log2 m - 4 log2 R - 2 = log2 n - 18 log2 log2 m - O(log log log m) NOT gates
+(n = C(m,2)) have size >= 2^(Omega((log m)^(3/2))). Fischer: log2(n+1) NOT gates suffice for polynomial size; the gap is
+now O(log log n) NOT gates instead of a factor (R255: 2; R256: 4/3). With R = m^eps and k = m^(eps') one gets
+(1 - 4 eps') log2 n... (any (1 - delta) log2 n) with size 2^(m^Omega(1)).
+Structure behind it: on a k-block host, CLIQUE_k is the OR of N copies of CLIQUE(R, k) on disjoint variables; Lemma D'
+says that each NOT gate can at best halve the number of copies that still have to be computed monotonically. Fischer's
+inverter needs log2(N R^2) = log2 N + 2 log2 R NOT gates for this OR; R257 shows the first log2 N cannot be saved. The
+remaining 2 log2 R = O(log log n) NOT gates are exactly the ones a lower bound for P != NP would have to handle inside a
+single block, where the input size is polylogarithmic; so R257 does not approach a separation by itself.
+Computation (experiments/s33/r1122_dense.py, output r1122_out.txt): random linear families with N0 = m^2/(2R^4) for
+(m, R) = (400,3), (800,3), (1500,4), (3000,4), (3000,5) kept N = 947, 3738, 4112, 16403, 6664 blocks after pair deletion
+(log2 N above 2 log2 m - 4 log2 R - 2 in all five), and the largest clique of the union graph not inside one block had
+size 4, 4, 5, 5, 5 (so (K) holds there for every k >= 6).
+Bearing: direct. This answers C1121 in the weaker form (K): N = m^2/polylog(m) with R = polylog(m). C1121 in its
+original form (T) is no longer needed for the bound.

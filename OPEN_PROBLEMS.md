@@ -721,3 +721,7 @@ By R256 this would give superpolynomial size for CLIQUE(m, (log m)^3) with log2 
 suffice). Known: random deletion N ~ m^(3/2)/R^3; GQ(q, q^2) N ~ m^(5/4) with R ~ m^(1/4); both give (3/4) log2 n.
 Upper bounds for C6-free bipartite graphs (de Caen-Szekely type) bound N R by about (m N)^(2/3), i.e. N <~ m^2/R^3, which
 would still allow log2 n - O(log log n); this bound has not been checked here against the literature.
+Note on C1121 (round 1122): answered in the weaker form needed for the bound: k-block families (every k-clique of the union graph inside one block, k = (log m)^3) with R = polylog m and N = m^2/polylog m exist by random deletion (R257). The original form with the triangle condition (T) remains open but is no longer needed.
+
+## C1122 (round 1122): the last O(log log n) NOT gates
+R257 handles log2 n - O(log log n) NOT gates for CLIQUE(m, (log m)^3) by reducing to an OR of disjoint copies of CLIQUE(R, k) with R = polylog m. Is there a monotone function f (or a restriction of CLIQUE) for which the analogue of Lemma D halves the residual instance while the final instance keeps superpolynomial monotone complexity in the ORIGINAL input size n with only n^o(1) inputs per remaining NOT gate budget? Concretely: can the residual 2 log2 R NOT gates be reduced to o(log log n), e.g. by blocks of size R = (log m)^(1+o(1)) with a monotone lower bound for CLIQUE(R, k) still superpolynomial in m (needs k >> log^2 m / log R ... impossible with Alon-Boppana's k <= R^(2/3)), or by a monotone lower bound stronger than Alon-Boppana at polylog input size?
