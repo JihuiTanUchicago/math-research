@@ -2127,3 +2127,26 @@ Script: audits/scripts/audit_r1184_r1189_spw.py (modes jh, uni, dom, gram, sf). 
    with d_u <= q/2 and pattern counts of maximum degree <= q/2 at first order. Section 49 (round 1190) arrived during
    this run and is not audited.
 
+## 50. Round 1191: probes on SPW (Lemma SP2, R280) and gated-pair tests
+Lemma SP2 (single-probe discrepancy with two density levels). On SPW with p uniform on [p0, p0 + Delta], for every pair
+set B and threshold a, the test g = [|x cap B| >= a] satisfies
+  E g(X + e) - E g(X) <= (2 / (rho Delta |G_a|)) E_pi[ e_B(a) / (1 + |B cap H_pi|) ],
+G_a = pairs inside the planted part, e_B(a) = |B cap G_a|.
+Proof. As Lemma SP: given pi, |X cap B| is the sum of Bin(h1, p) (dense-dense pairs of B) and Bin(h2, rho p)
+(sparse-dense pairs), with p uniform on an interval of length Delta. The point mass of a sum of independent variables is
+at most the point mass of each summand; the Beta integral gives <= 1/(Delta (h1 + 1)) for the first and, substituting
+s = rho p, <= 1/(rho Delta (h2 + 1)) for the second, so the point mass is <= 2/(rho Delta (h1 + h2 + 2)). The planted
+pair lies in B with probability e_B(a)/|G_a| independently of X given pi. []
+Computation (experiments/s41/r1191_probes_spw.py, output r1191_out.txt; iid labels, m = 200, q = 10, w_a = 0.3, 3000
+labellings each): graph ratio R(B) = n E_pi[e_B(a)/(1 + |B cap H_pi|)] / |G_a| for cliques on U, |U| = 2..60: 0.974,
+1.755, 1.585, 1.289, 1.253, 1.184, 1.165; stars t = 1, 5, 20, 100: 1.071, 1.337, 1.505, 1.343; K_(s,s), s = 5, 20, 50:
+1.208, 1.185, 1.167; random B of size 10, 200, 2000: 1.154, 1.158, 1.162. So the analogue of Claim GR holds numerically
+with constant < 2: single probes have discrepancy O(1/(rho Delta n)) on SPW, i.e. B-scale.
+Gated-pair tests. The label-revealing effect (part a has low degree) cannot be used to aim a probe at part a: a monotone
+gate can only certify HIGH statistics, and by R277 / R279 every monotone rooted statistic is at least as high on host
+edges as on pairs inside part a. The fixed-pair test [deg v >= theta] OR [deg u >= theta] OR x_vu has discrepancy
+Pr[v, u in a] / |G_a| = 2/m^2 (1 + o(1)) = O(1/n); OR over pairs is identically 1 (dense endpoints pass the gate);
+AND over a set S of pairs is 0 as soon as one pair of S lies in a, and flips only if exactly one does and e is that pair,
+so its discrepancy is <= |S| w_a^2 (1 - w_a^2)^(|S| - 1) / |G_a| = O(1/n). So gated-pair tests stay at the B-scale.
+Bearing: direct (the probe layer transfers to SPW at the B-scale; together with R277-R279 the local and single-probe
+layers on SPW are covered; remaining: dense cores at both endpoints, probe compositions (R267-type), DNF parameters).

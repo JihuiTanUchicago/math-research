@@ -1,0 +1,17 @@
+m=200 q=10 w_a=0.3 clique |U|=2: graph ratio R(B) = 0.974
+m=200 q=10 w_a=0.3 clique |U|=3: graph ratio R(B) = 1.755
+m=200 q=10 w_a=0.3 clique |U|=5: graph ratio R(B) = 1.585
+m=200 q=10 w_a=0.3 clique |U|=10: graph ratio R(B) = 1.289
+m=200 q=10 w_a=0.3 clique |U|=20: graph ratio R(B) = 1.253
+m=200 q=10 w_a=0.3 clique |U|=40: graph ratio R(B) = 1.184
+m=200 q=10 w_a=0.3 clique |U|=60: graph ratio R(B) = 1.165
+m=200 q=10 w_a=0.3 star t=1: graph ratio R(B) = 1.071
+m=200 q=10 w_a=0.3 star t=5: graph ratio R(B) = 1.337
+m=200 q=10 w_a=0.3 star t=20: graph ratio R(B) = 1.505
+m=200 q=10 w_a=0.3 star t=100: graph ratio R(B) = 1.343
+m=200 q=10 w_a=0.3 K_(s,s) s=5: graph ratio R(B) = 1.208
+m=200 q=10 w_a=0.3 K_(s,s) s=20: graph ratio R(B) = 1.185
+m=200 q=10 w_a=0.3 K_(s,s) s=50: graph ratio R(B) = 1.167
+m=200 q=10 w_a=0.3 random |B|=10: graph ratio R(B) = 1.154
+m=200 q=10 w_a=0.3 random |B|=200: graph ratio R(B) = 1.158
+m=200 q=10 w_a=0.3 random |B|=2000: graph ratio R(B) = 1.162
