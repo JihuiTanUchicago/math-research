@@ -1993,3 +1993,35 @@ and 2.3148 for q = 4, eps = 0.5, p = 0.6, attained by K_3 in the common neighbou
 (eps/p)^3 * 4/1, the regime excluded by the Lemma. So eps <= p/2 and q large are the safe parameters.
 Bearing: direct (SPW passes all constant-radius local monotone statistics of polynomial cost at first order; the remaining
 tests are global ones, to be redone on SPW: probes R267, counts R268, sparse patterns R272, sunflowers R273, DNFs R274).
+
+## 48. Round 1189: pattern-count tests on SPW have a uniform constant (Lemma UNI, R278): no R270 amplification
+Setting: SPW with iid labels (part 0 sparse, weight w_a; q dense parts, weight w = (1 - w_a)/q), densities eps = rho p
+(sparse-dense) and p (dense-dense), p uniform on an interval, so the Russo weights are beta = rho (sparse-dense pairs)
+and 1 (dense-dense pairs); host average normalised by norm = sum_{x != y} w_x w_y beta_xy <= 1. First-order constant of
+a count test of a pattern P: C_P = [sum_ab sum_{sigma: a, b -> 0} wt_{E - ab}(sigma) / w_a^2] / [sum_ab sum_{sigma(a) !=
+sigma(b)} beta wt_{E - ab}(sigma) / norm], wt = prod of label weights times prod of densities.
+Lemma UNI. If every vertex of P has degree <= q/2, then
+  C_P <= (norm / (w_a w)) max_{b} rho^(d_b - 2) / (q - d_b) <= 2 max(1, 1/rho) / (w_a (1 - w_a)),
+uniformly in the size of P (the maximum may be taken over the better endpoint of each edge).
+Proof. Fix an edge ab and a planted labelling sigma (a, b -> part 0, P - ab proper with nonzero weight, so all of
+N(b) \ {a} is dense). For every dense part c unused on N(b) (at least q - d_b of them) relabel b to c: the labelling is
+proper for P with (sigma(a), sigma(b)) = (0, c), and the weight changes by w/w_a (label of b) and by (p/eps)^(d_b - 1)
+(edges at b other than ab), while the Russo weight of the host pair is rho. Summing, the host numerator is at least
+sum_ab (q - d_b) (w/w_a) rho^(2 - d_b) (planted numerator of ab), which gives the first inequality; then
+w (q - d_b) >= (1 - w_a)/2 for d_b <= q/2 and rho^(d_b - 2) <= max(1, 1/rho). []
+Contrast with R270: on the giant-part witness the bridge patterns amplified the planted direction by (alpha/x)^N because
+the planted part was the heaviest colour class; on SPW the planted part is light and sparse, and the label transfer
+moves one endpoint into a dense part at a bounded cost, so no pattern of bounded degree amplifies.
+Computation (experiments/s41/r1189_spw_pattern_constants.py, output r1189_out.txt; exact first-order C_P over all
+connected graphs on <= 7 vertices; 7-vertex graphs only for q = 4): q = 4, w_a = 0.3, rho = 0.5, p = 0.6: max C_P by size
+1.000, 0.568, 0.528, 0.550 (2..5 vertices) and inf at 6 and 7 vertices, attained by K_6 = K_k (chromatic number k,
+CLIQUE itself; degree 5 > q/2, excluded by the Lemma). q = 6, w_a = 0.3, rho = 0.5: 1.000, 0.524, 0.479, 0.440, 0.419
+(2..6 vertices). q = 6, w_a = 0.2, rho = 0.4, p = 0.7: 1.000, 0.454, 0.390, 0.350, 0.326. q = 4, rho = 0.8: 1.000, 0.926,
+1.043, 1.715, inf (rho close to 1 approaches the giant-part regime). So for rho <= 1/2 the constants DECREASE with pattern
+size and the maximum is the single edge (C = 1).
+Remaining for the global layer on SPW: patterns with vertices of degree > q/2 (a star K_(1, q/2) costs only
+p^(-q/2) = n^O(1) as a DNF term, so these are reachable at polynomial size), probes (R267 transfer), and the DNF /
+sunflower machinery (R273, R274) whose spreadness parameters omega, Delta, pi must be recomputed on SPW (omega: Pr[D = 0]
+depending on labels; with a light planted part the label-revealing effect should be weaker).
+Bearing: direct (the global pattern-count layer on SPW has a uniform constant for bounded-degree patterns: the first
+witness candidate for which the R270 obstruction disappears).

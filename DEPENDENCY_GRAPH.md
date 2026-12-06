@@ -693,3 +693,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R275 <- construction CW with the giant-part partition (Sections 22-24), Chernoff bounds, Lemma ID; refutes (*) / C1179 for that witness; makes Theorem CT60 vacuous.
 - R276 <- R275 (mechanism), Cauchy-Schwarz, LP duality (von Neumann minimax), first-moment count of transversal cliques; candidate witness SPW for C1186.
 - R277 <- R276 (witness SPW), label-transfer argument (elementary); bears on C1186.
+- R278 <- R276 (witness SPW), Lemma COMP with Russo weights (Section 30), label transfer as in R277; contrasts R270.
