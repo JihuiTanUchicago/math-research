@@ -676,3 +676,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R258 <- Lemma D0 (proved in proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 8), Cavalar-Kumar-Rossman monotone circuit lower bound (external), counting bound r 2^r for monotone functions (classical).
 - R259 <- Lemma D0 depth/formula form (proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 9), Raz-Wigderson monotone depth of perfect matching (classical).
 - R260 <- R259 (Lemma D0 depth/formula form), Goos-Pitassi monotone depth bound, Pitassi-Robere monotone formula bound, CCC 2025 monotone formula bound for a P function (all external), counting (classical).
+- R261 <- Karp's SAT-to-CLIQUE reduction (classical), Turan's theorem (classical), Lemma CS (proofs/SLICE_FUNCTIONS_CLAUDE.md Section 3), Lemma LW1 (Section 5, for the monotone remark).
