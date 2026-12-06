@@ -2308,3 +2308,37 @@ So n * disc / lambda <= 0.92 in all runs (LAM's constant is far from tight), and
 bounded constant (about 5) for a reduction of lambda by the petal multiplicity, which is the behaviour C1196 needs.
 Bearing: direct (C1196 restated as an optimal grouping problem with an exact inequality; first quantitative evidence
 that sunflower grouping has a bounded constant on SPW).
+
+## 57. Round 1198: recursive grouping: the per-level constant must be 1 + O(1/t) (Lemma REC, R285) and what spreadness gives
+Setting: D a monotone DNF of size s on SPW whose terms are pair sets of size <= t with bounded-degree patterns; balanced
+DNFs (Pr[D = 0] bounded away from 0 and 1) have t = O(log n / log(1/p)).
+Observation (the naive recursion loses n^Omega(1)). Group by cores (sunflower extraction), then group the cores, and so
+on; each level replaces a family by (core AND OR of links). If each level multiplies the group constant by a fixed
+C0 > 1 (as SF' gives: about 5 numerically, r1197), then after up to t levels (core sizes decrease by >= 1 per level) the
+constant is C0^t = n^(Omega(log C0 / log(1/p))): polynomial, far from the B-scale. So a level must cost 1 + O(1/t).
+Lemma REC (conditional recursion). Suppose the terms of D admit a hierarchical decomposition of depth L <= t: level-l
+groups are events E = [S subset of X] AND OR_{T in F} [T subset of X], where S is the level-l core and the link family F
+(of level-(l+1) groups) is R_l-spread relative to S on the label-conditioned product measure, i.e.
+Pr[T1 and T2 | S, T1] <= Pr[T2 | S] (1 + 1/R_l) summed in the Janson sense: Delta_l <= 1/R_l. Then the group constants
+satisfy C(level l) <= C(level l + 1) * kappa_l^(-1) with kappa_l >= 1 - Delta_l - pi_l (Lemma JH with the audit-71
+constant, applied to the link family given the core), and with the bottom constant C_UNI,
+  E D(X + e) - E D(X) <= C_UNI prod_l (1 - Delta_l - pi_l)^(-1) Lambda_top / (Delta n_beta).
+In particular, if Delta_l + pi_l <= 1/(2t) at every level, the product is <= e and the discrepancy is
+O(C_UNI Lambda_top / (Delta n)).
+Proof. Induction from the bottom: for a level-l group, JH (a) and (b) applied to the link family on the conditioned
+measure given the core S (still a product measure given the labelling) compare planted and host creations of the group
+with those of its links, losing omega_l / (kappa_l - pi_l); within a group the label weight variation omega_l is
+absorbed into the link constants because the links are compared on the same conditioned measure (creation counts, as
+in LAM, not Harris-weighted influences, so only kappa_l - pi_l enters). Lemma GRP at the top level finishes. []
+What remains (the exact obstruction for DNFs on SPW). Two quantitative inputs are needed and neither is proved:
+(i) spreadness strong enough that Delta_l + pi_l <= 1/(2t) at each level: the ALWZ / Rao spread lemma gives cores with
+spreadness R = O(t log t) (relative to the uniform measure on pairs), which yields Delta_l = O(1/log t), not O(1/t);
+whether the label-conditioned SPW measure allows R = Omega(t^2) at the price of more cores is open; (ii) Lambda_top
+small: the top-level cores may themselves be numerous and individually likely; Lambda_top <= #top groups is useless.
+So the DNF case of C1179 on SPW reduces to a quantitative "fine spread decomposition": cores with relative spreadness
+Omega(t^2) and polyloglog expected number of satisfied top cores. This is the CLIQUE / SPW form of the obstruction that
+the ChatGPT round-25 lemma meets on the matroid side (probes must be grouped without multiplicative losses per level).
+Bearing: direct (locates the DNF obstruction precisely: the per-level loss must be 1 + O(1/t), which standard spread
+bounds do not give).
+Literature: Alweiss, Lovett, Wu, Zhang (sunflowers, spread lemma); Rao (coding for sunflowers); Frankston, Kahn,
+Narayanan, Park (spread families and thresholds); Harris and Janson inequalities (already in LITERATURE.md).

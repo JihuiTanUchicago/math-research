@@ -2537,3 +2537,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1195 (item 62): R282 (Theorem DNF-SPW, narrow depth-2 circuits on SPW); MILESTONE_B_FILTERS Section 54; experiments/s41/r1195_*.
 - Round 1196 (item 62): R283 (Lemma LAM, creation-count bound for DNFs on SPW), C1196 (lambda-reduction); MILESTONE_B_FILTERS Section 55.
 - Round 1197 (item 62): R284 (Lemma GRP, grouped creation counts on SPW), computation r1197 (lambda versus discrepancy, sunflower grouping); MILESTONE_B_FILTERS Section 56.
+- Round 1198 (item 62): R285 (Lemma REC, conditional recursion; per-level loss must be 1 + O(1/t)); MILESTONE_B_FILTERS Section 57.
