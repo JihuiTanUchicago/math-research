@@ -125,6 +125,8 @@ that is not an auditor commit.
 | 26c-23 | CLIQUE_THRESHOLD_DEGREE_CLAUDE.md (R252, round 1108; 29 lines) | done | 2026-12-06 | blob 16ff9a9bd4 before the auditor revision (commit a9dd8d0) | ERROR in a corollary sentence (thrdeg >= min(K-1, N/2) is false: K = N is an AND), corrected to min(K-1, N-K+1) with proof and exhaustive check; rest: no gap found | later rounds of item 47; Klivans-Servedio and Minsky-Papert as quoted |
 | 26c-23b | CLIQUE_THRESHOLD_DEGREE_CLAUDE.md Sections 2, 3 (rounds 1109, 1110; F140) | done | 2026-12-06 | blob 45c7d47283 before the auditor revision (commit 90782af) | ERROR: the CNF constraint (R241 Lemma 2, CNF half) is false; composition ceiling: gap repaired (Lemma C, DNF only); F140 closing argument weaker than stated (OPEN); LP data reproduced, (6,4) and (6,5) added | does a DNF with 2^(sqrt n) terms reach threshold degree n^(1/2+delta); thrdeg for N = 7; whether the research session corrected F140 and the paper lemma |
 | 26c-24 | SAT_CIRCUIT_LINEAR_CLAUDE.md (rounds 1111 to 1113; F141; 69 lines) | done | 2026-12-06 | blob 2cf6f92cb9 before the auditor revision (commit 0a269e2) | lemma and data: no gap found; ERROR in a quotation (L041 at k = 1 against the exact value 5 at n = 6); n = 10 minimum is 10 or 11; Section 3 (b) heuristic | exact statement of L041 (pequalnp not read); 10 or 11 at n = 10 |
+| 26c-25 | CLIQUE_FORMULA_CLAUDE.md (rounds 1114 to 1116: R253, R254, F142; 38 lines) | done | 2026-12-06 | blob cb31410cb0 before the auditor revision (commit a8d1ca5) | R253, R254: no gap found (conditional on the cited shrinkage theorem); ERROR in the Nechiporuk remark (transversal partition gives L_B2(A) = Omega(TL), so Omega(N^3/log N) for Clique over B2); F142: two ERRORs in the argument (DNF size not multiplicative, certificate 24 < 25; Pr[non-constant] <= p I(g) false for OR_3), gap repaired, conclusion stands | exact constant of Nechiporuk's theorem; Nechiporuk on Clique directly; the half-density promise (R247) |
+| 26c-26 | CLIQUE_NEGATION_LIMITED_CLAUDE.md (rounds 1117 to 1120: R255, dichotomy lemma, Lemmas S, T, F143, F144; 120 lines) | done | 2026-12-06 | blob 83a5c2e764 before the auditor revision (commit 4ff087a) | no gap found (R255 conditional on Alon-Boppana); MINOR: NOT-gate count has a further - log log log m | circuit-level test with real NOT gates; literature status needs a human expert; cited theorems not read |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -920,3 +922,18 @@ that is not an auditor commit.
   Next: new rounds or files first (the research session opens item 49 next), then SLICE_STRENGTH_FQ_CLAUDE from line 233 in
   slices of 300 to 400 lines (its auditor revisions are at its end: read them first), then the rest of row 26c-5 and items
   27 to 29.
+- 2026-12-06, run 61: new since run 60: rounds 1114 to 1120 (items 49 and 50 of the research queue), two new proof files.
+  Item 26c-25 = proofs/CLIQUE_FORMULA_CLAUDE.md: R253, R254 no gap found; ERROR: "Nechiporuk gives O(n log n) for address
+  functions" (transversals give T L, so L_B2(A) = Omega(T L) and R254 holds without log factors); F142: "DNF size of a
+  disjoint AND is the product" is false (4-variable f, 24 < 25; audits/scripts/audit_r1116_dnf_product_cert.py, standard
+  library) and "Pr[g|rho non-constant] <= p I(g)" is false (OR_3); both repaired (fractional covers; switching lemma),
+  conclusion of F142 unchanged. Item 26c-26 = proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md: R255, Lemmas S, T no gap found;
+  one MINOR. Short entries appended to AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md (formula file only); tex comment in
+  papers/clique_threshold_depth2.tex (compiles, 6 pages). Script: audits/scripts/audit_r1114_r1120_formula_negation.py
+  (modes surv, nech, halve, lemS, params: seconds; dnfprod needs scipy; reusable: pr_nonconstant = exact survival
+  probability under p-random restrictions, subfunction counter, set-cover via scipy milp).
+  Setup: 'git checkout main; git reset --hard origin/main' (local main was a stale shallow branch with no auditor
+  commits), 'git fetch --unshallow origin main'; add_repo not available; WebSearch returns titles only.
+  The last research commit is round 1120; no new round arrived during this run.
+  Next: new rounds or files first, then SLICE_STRENGTH_FQ_CLAUDE from line 233 in slices of 300 to 400 lines (its auditor
+  revisions are at its end: read them first), then the rest of row 26c-5 and items 27 to 29.

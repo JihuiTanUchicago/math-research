@@ -239,6 +239,10 @@ $\Omega(N^4/\mathrm{polylog}\,N)=\Omega(M^2/\mathrm{polylog}\,M)$ (registry R253
 Over the full binary basis (shrinkage exponent 1) the same argument gives $\Omega(N^3/\mathrm{polylog}\,N)=\Omega(M^{3/2})$
 (R254). These are the limits of the method: block survival needs $p\gtrsim1/I(g)$, Boppana's influence bound and the DNF
 constraint give $I(g)=O(N/k)$, and $T\le\binom N2+N$ (F142).
+% Auditor comment (second AI audit, run 61, 2026-12-06): 'block survival needs p >~ 1/I(g)' is not correct as a
+% general statement (OR of 3 variables, p = 1/2: survival 13/32 > p I(g) = 12/32). The conclusion p >~ k/N holds by the
+% switching lemma; also Nechiporuk's method gives L_B2(A) = Omega(TL) with no logarithmic loss, so R254 can be stated as
+% Omega(N^3/log N). See 'Auditor revision (run 61)' of proofs/CLIQUE_FORMULA_CLAUDE.md.
 
 \section{Small-weight models}
 With an edge-partitioned projection of inner product into Clique on $6m$ vertices and Forster's sign-rank bound, a top
