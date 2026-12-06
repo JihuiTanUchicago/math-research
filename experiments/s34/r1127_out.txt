@@ -1,0 +1,1 @@
+n=4 k=2: classes tested=11 solved=11 max(L_mon - L)=0 at L_mon=7 L=7; mean L_mon=4.91 mean L=4.91; classes with L_mon > L: 0; time 2s

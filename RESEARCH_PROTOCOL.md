@@ -451,4 +451,10 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    Outcome (round 1126): R259 (depth via perfect matching), R260 (tight halving frontier log2 n - (1 + o(1)) log2 log2 n
    for depth and formulas), F146 (halving is a self-reduction: the residual NOT gates are equivalent to general lower
    bounds for the inner function). Next item chosen in round 1127.
+52. ACTIVE from round 1127 (budget 10 rounds, 1127-1136): monotone lower bounds for slice functions. Topic check: on
+   slices negation is powerless (Berkowitz/Valiant: monotone size <= O(size) + O(n log^2 n)), so a superpolynomial
+   monotone lower bound for a slice of an NP function is equivalent to NP not in P/poly; all known monotone methods fail
+   on slices (Wegener). The item determines exactly where approximation, lifting/KW and restriction arguments fail on a
+   single slice, and looks for a slice-compatible measure (balanced test pairs on one weight). Direct bearing. Notes:
+   proofs/SLICE_FUNCTIONS_CLAUDE.md; experiments/s34.
 

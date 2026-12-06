@@ -2454,3 +2454,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1124: item 50 closed (R255-R258, F143-F145; frontier log2 n - Theta(log log n)); item 51 opened (negation-limited depth/formula via OR-compositions); R259 (depth Omega((log n)^(1+delta)) with log2 n - (2+o(1)) log2 log2 n NOT gates for OR of perfect matchings); pequalnp recheck (17 new Lean files, nothing on negations).
 - Round 1125: R260 (tight halving frontier for depth and formulas: log2 n - (1 + o(1)) log2 log2 n NOT gates with Goos-Pitassi / Pitassi-Robere functions; optimal for the method).
 - Round 1126: F146 (Lemmas G, H: halving is a self-reduction; residual NOT gates equivalent to general lower bounds); item 51 closed early (R259, R260, F146).
+- Round 1127: item 52 opened (monotone lower bounds for slice functions); proofs/SLICE_FUNCTIONS_CLAUDE.md; experiments/s34/r1127_slicemin.py (exact SAT: 11 classes of 2-slices on 4 variables, L_mon = L in all).
