@@ -896,3 +896,11 @@ Details: proofs/SLICE_FUNCTIONS_CLAUDE.md Section 5.
 Fooling sets found for KWS(m, k, e), m <= 6, give only about log2 n (round 1131); the swap-Khrapchenko bound
 L >= |S|^2/(|A||B| w(n-w)) (Lemma SK) is capped at w(n-w) <= n^2/4, i.e. depth 2 log2 n, below Hastad's 3 log2 n, and the
 computed values for m <= 6 stay below n. Both measures are too weak for item 53. Details: proofs/CLIQUE_SLICE_KW_CLAUDE.md Sections 2-3.
+
+## F150 (round 1143): moving-clique chains in the distributional criterion do not beat Theta(log log n) (queue item 55, C1142)
+Random G(m, p) backgrounds: uniqueness forces p <= m^(-2/(k-1)) and the triangle statistic gives eps >= c k/(n p^(5/2)),
+so the deficit is Theta(log log n) (Lemma MC1). Dense structured backgrounds (random subgraphs of a hidden complete
+(k-1)-partite graph; by Kolaitis-Promel-Rothschild essentially all dense K_k-free graphs): the clique-completing edge is
+intra-part with codegree gap m q^2/(k-1), and the codegree-tail statistic gives eps ~ n^(-1) exp(Theta(q sqrt(m log n)/k)),
+forcing k ~ sqrt(m) (Lemma MC2; simulation r1143). C1142 is refuted for partite backgrounds; the halving deficit order
+stands for this chain family. Details: proofs/STATE_REGIONS_CLAUDE.md Sections 6-7.

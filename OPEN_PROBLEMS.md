@@ -742,3 +742,4 @@ destroying it, one edge creating the next) of length M >= 2K whose steps have on
 superpolynomial size for CLIQUE(m, k) with log2 n - c log2 k - O(1) NOT gates, i.e. log2 n - o(log log n) for slowly
 growing k, beyond the halving barrier. Random G(m, p) backgrounds cannot work (Lemma MC1: deficit Theta(log log n)).
 Details: proofs/STATE_REGIONS_CLAUDE.md Section 6.
+Note on C1142 (round 1143): refuted for random subgraphs of hidden complete (k-1)-partite backgrounds by the codegree-tail statistic (Lemma MC2, F150); dense K_k-free backgrounds are essentially of this type (Kolaitis-Promel-Rothschild), so C1142 would need a non-partite dense background with clique number < k, which does not exist generically.

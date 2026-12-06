@@ -152,3 +152,29 @@ consistent with C1142 at constant density (shift k, sd ~ m^2). The hypothesis is
 statement at precision about k/n: plausible for statistics on O(1) vertices (the only subgraph counts poly(m)-size
 monotone circuits compute exactly when k = omega(1)), unproved in general. Bearing: direct (a precise target strictly
 beyond the halving frontier, and a barrier for its random-background version).
+
+## 7. Round 1143: structured backgrounds fail too (Lemma MC2, F150)
+
+Construction (bookkeeping). Background B: random subgraph of density q of a balanced complete (k-1)-partite graph with
+hidden parts. P_i = B_i + one intra-part edge xy (it completes k-cliques: x, y plus a rainbow (k-2)-clique in their
+common neighbourhood, which exists w.h.p. for constant q and slowly growing k); N_i = P_i after the degree-preserving
+switch removing xy and an inter-part edge cd and adding the inter-part edges xc, yd; P_{i+1} = N_i + a new intra-part
+edge. Uniqueness is not needed by the criterion; N_i is k-free because it has no intra-part edge; eta_i = 0; the chain
+length is about the number of inter-part non-edges, ~ n (1 - q). So the bookkeeping of C1142 works.
+Lemma MC2 (codegree tail statistic). The intra-part edge xy has expected codegree m q^2 (k-2)/(k-1), an inter-part edge
+m q^2 (k-3)/(k-1); the gap is m q^2/(k-1), i.e. g = Theta(q sqrt(m) / k) standard deviations. The monotone statistic
+"some edge has codegree >= tau" (an OR over pairs of [edge AND threshold of common neighbours], size poly(m)), with tau
+at the level where about one inter-part edge exceeds it, has advantage about the probability that the intra-part edge
+exceeds tau, i.e. about n^(-1) exp(Theta(g sqrt(log n))) for g <= sqrt(2 log n), and Theta(1) for g >> sqrt(log n).
+Since C1142 needs eps_i <= C k^c / n, this forces exp(Theta(q sqrt(m log n) / k)) <= C k^c, i.e. k >= Omega(q sqrt(m log m)
+/ log k): the NOT-gate count log2 n - c log2 k is then about (1 - c/4 + o(1)) log2 n, far worse than halving.
+Sparser partite backgrounds (q small) reduce g but bring back the triangle/uniqueness trade-off of Lemma MC1.
+Simulation (experiments/s37/r1143_codegree.py, output r1143_out.txt; 5 trials each): intra-part codegree mean versus
+inter-part mean/sd/max: m = 300, k = 4: 47.4 vs 25.0/4.3/42.2 (intra above the maximum in 4/5 trials); m = 600, k = 6:
+126.2 vs 89.8/8.2/125.8 (3/5); m = 1000, k = 10: 218.6 vs 194.1/12.0/249.2 (0/5); m = 1000, k = 40: 238.4 vs 236.8/13.2/297.4
+(0/5). The gap matches m q^2/(k-1) and is several standard deviations at moderate k, enough for the tail statistic to
+reach advantages far above k^c/n.
+F150. By Kolaitis-Promel-Rothschild almost all dense K_k-free graphs are (k-1)-partite, so dense structured backgrounds are
+essentially of this type; together with Lemma MC1 (random backgrounds) the moving-clique chains through the
+distributional criterion stay at deficit Theta(log log n) against simple statistics (triangle counts, codegree tails).
+C1142 is refuted for partite backgrounds. Bearing: direct (negative).
