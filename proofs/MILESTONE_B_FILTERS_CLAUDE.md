@@ -3486,3 +3486,25 @@ planted-clique form: many near-complete terms through one pair given D = 0; the 
 the symmetric group, so M can be replaced by a group-level multiplicity (open).
 Bearing: direct: for constant-width DNFs, C1225 reduces to a bound M <= Delta n (log n)^(o(1))/k^2 on the conditional
 multiplicity (plus the unchecked recursion bookkeeping of (ii)); this is polynomial slack, unlike the single-pair witnesses.
+
+## 88. Round 1228 (continued): response to audit run 76; the planted-clique slice route at milestone-B scale fails (F172); rescaled target B' (Conjecture C1228)
+The scale error of Sections 84 and 85 (n vertices used where the project's n is the number N = C(n, 2) of pair variables)
+is mine; the audit's Lemma EW is accepted: for any two laws, max over thresholds of the edge-count advantage is at least
+(E e(Y) - E e(X)) / N, so a witness adding Theta(log^2 n) pairs in mean (planted K_k, k = Theta(log n)) cannot meet the
+per-slice target (log N)^(o(1)) / N of milestone B. C1225 as a route to milestone B is withdrawn (F172). Lemma DPC (R297,
+written before the audit arrived) is a correct inequality but its bearing for milestone B falls with C1225.
+Rescaled target. With Lemma SLC a per-slice bound tau / N gives a superpolynomial lower bound for t negations as long as
+2^(t+1) tau < 1 - 2 eta. The planted-clique mixture can at best have tau of order C(k,2)(1 - p)/Delta (edge count, EW), so
+t <= log2 N - 2 log2 k + O(1): a deficit Theta(log log N), as the audit notes. Define milestone B' as 'superpolynomial size
+for CLIQUE with log2 N - O(log log N) negations'. B' is NOT milestone B (deficit o(log log N), Lemma SCALE / Theorem BAND),
+and it does not bear on P vs NP by itself; it would still exceed Amano-Maruoka's (1/6) log log negations by far.
+Conjecture C1228 (planted-clique slice target at scale B'). Under the density mixture, every monotone circuit of size
+N^(O(1)) has advantage at most (log N)^(O(1)) / N between G(n, p) and G(n, p) + planted K_k (k = Theta(log n), above the
+clique number of G(n, p0 + Delta)). With R295 and hypothesis (S): superpolynomial size with log2 N - O(log log N)
+negations (milestone B'). In this scale Lemma HYB needs C_n <= Delta (log N)^(O(1)) / C(k,2) times C(k,2), i.e.
+planted-edge elevation C_n <= polylog, and Lemma DPC needs the multiplicity M <= polylog: both consistent with the O(1)
+elevations of r1227 (local statistics) and with EW (the edge count has C_n = 1 - p).
+Bearing: negative for milestone B via planted objects adding many edges (F172); B' is calibration below milestone B. The
+remaining milestone-B options listed by the audit are witnesses adding (log N)^(o(1)) pairs in mean (single-pair or
+near-complete-clique witnesses, i.e. back to the families of items 58-64 with their obstructions F165-F171, R294 and TT) or
+laws with E e(Y) = E e(X) not of the form Y >= X.

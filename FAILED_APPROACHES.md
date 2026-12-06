@@ -1034,3 +1034,10 @@ pair to the saturated class (0-37 differences per host, empty for 4 of 24 hosts,
 against the edge-difference average, a constant-factor elevation; whether the elevation grows with r for K_r counts in
 the common neighbourhood was not measured, so the saturated-class variant is NOT refuted. C1222 is withdrawn in the
 uniform-planting form only.
+
+## F172 (round 1228): planted-clique witnesses for milestone B via the slice lemma (item 65)
+Audit run 76: Sections 84-85 used n = number of vertices where the project's n is the number N = C(n, 2) of variables;
+auditor Lemma EW: the edge-count thresholds give max advantage >= (E e(Y) - E e(X)) / N for any two laws. A planted K_k
+with k = Theta(log n) adds Theta(log^2 n) pairs in mean, so the per-slice target (log N)^(o(1)) / N of milestone B fails
+by a factor Theta(log^2 n / Delta). C1225 is withdrawn as a route to milestone B; the planted-clique mixture can serve at
+most t = log2 N - 2 log2 k + O(1) negations (milestone B', Conjecture C1228), a deficit Theta(log log N).
