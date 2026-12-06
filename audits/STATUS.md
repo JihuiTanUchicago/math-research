@@ -132,7 +132,7 @@ that is not an auditor commit.
 | 26c-29 | SLICE_FUNCTIONS_CLAUDE.md Sections 3 to 5 (rounds 1128 to 1130: Lemmas CS, BP1, BP2, LW1, LW2, F147, F148) | done | 2026-12-06 | blob 4e5a0b1b82 before the auditor revision (commit 30e1c2a) | no gap found (CS, BP1, LW1, LW2); BP2 is a heuristic; four MINOR | simulate LW1; exact BP1 error for small m; quoted sources |
 | 26c-30 | CLIQUE_SLICE_KW_CLAUDE.md (rounds 1131 to 1133: fooling sets, Lemma SK, Lemma EMB = R261, range) | done | 2026-12-06 | blob f50b921c29 before the auditor revision (commit b94dd7d) | R261: gap repaired (balancing step false; copy variables, k = s + 2N + 1; range C(k,2) + N(k-4) <= e < t); Lemma SK no gap found | do later rounds quote R261 with s' <= s + N; EMB test with larger s |
 | 26c-31 | AVG_NEGATION_CLAUDE.md (round 1134: Lemma AV, obstacle) | done | 2026-12-06 | blob 05f20e47f3 before the auditor revision (commit b61a7a1) | no gap found (conditional on O'Donnell-Wimmer); one MINOR (class must contain majorities) | later rounds of item 54 in this file |
-| 26c-32 | new files or rounds after 1134 (item 54, average-case negation-limited bounds) | no | | | | |
+| 26c-32 | AVG_NEGATION_CLAUDE.md Section 3 (round 1135: Lemmas AV2, AV3, C1135; pushed during run 63, NOT audited) and anything after round 1135 | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -973,3 +973,6 @@ that is not an auditor commit.
   Next: new rounds or files first (item 54: AVG_NEGATION_CLAUDE.md will grow), then SLICE_STRENGTH_FQ_CLAUDE from line 233
   in slices of 300 to 400 lines (its auditor revisions are at its end: read them first), then the rest of row 26c-5 and
   items 27 to 29.
+  Round 1135 (Section 3 of AVG_NEGATION_CLAUDE.md: Lemmas AV2, AV3, C1135) was pushed during the run: not audited, row
+  26c-32, first item of run 64 (in the file it stands before the 'Auditor revision (run 63)', whose scope is Sections
+  1, 2 only). Rebase conflicts in CHANGELOG.md and AVG_NEGATION_CLAUDE.md resolved by keeping both texts.
