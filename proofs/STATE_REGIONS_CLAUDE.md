@@ -134,9 +134,9 @@ the planted structure, independent of Q_i). (i) Uniqueness of the k-clique needs
 has many k-cliques). (ii) The triangle-count threshold is a monotone statistic of size poly(m); its systematic shift
 between P_i and N_i is about k - 2 (triangles through ab inside Q_i) while its standard deviation is about
 m^2 p^(5/2) (Var of the triangle count in G(m,p) is dominated by pairs of triangles sharing an edge), so
-eps_i >= c (k - 2) / (n p^(5/2)) for large m. (iii) The criterion forces only when K sum eps_i < M - K + 1, i.e.
+eps_i >= c (k - 2) / (n p^(5/2)) for large m [Auditor, run 65: for a uniformly random switch the mean shift is (k - 2)(1 - p)^2 and the standard deviation is about m^2 p^(5/2) sqrt(1 - p), so eps_i >= c (k - 2)(1 - p)^(3/2) / (n p^(5/2)); same order only for p <= 1 - delta; see 'Auditor revision (run 65)' note 1]. (iii) The criterion forces only when K sum eps_i < M - K + 1, i.e.
 K < c' n p^(5/2) / k. With (i), log2 K <= log2 n - (5/(k-1)) log2 m - log2 k + O(1); minimising the deficit
-5 log2 m/(k - 1) + log2 k over k gives k ~ log m / log log m and a deficit Theta(log log n). So moving-clique chains on
+5 log2 m/(k - 1) + log2 k over k gives k ~ log m / log log m and a deficit Theta(log log n) [Auditor, run 65: the minimiser is k = (5 + o(1)) ln m; and the conclusion is established only for k = O(log m): for k >= (ln m)^3 the corrected triangle bound gives no cap, OPEN GAP, see note 2]. So moving-clique chains on
 random backgrounds, already against the triangle statistic, cannot beat the halving deficit order Theta(log log n).
 Proof sketch. (i) First-moment/second-moment for k-cliques in G(m, p). (ii) Standard variance computation for
 triangle counts; the shift is deterministic given the planted clique; a threshold at the median of the P_i-distribution
@@ -178,3 +178,46 @@ F150. By Kolaitis-Promel-Rothschild almost all dense K_k-free graphs are (k-1)-p
 essentially of this type; together with Lemma MC1 (random backgrounds) the moving-clique chains through the
 distributional criterion stay at deficit Theta(log log n) against simple statistics (triangle counts, codegree tails).
 C1142 is refuted for partite backgrounds. Bearing: direct (negative).
+
+## Auditor revision (2026-12-06, second AI audit, run 65)
+
+Scope: Sections 6 and 7 (rounds 1142, 1143; blob e2887fab3a, commit b0e9ba9). No original text was deleted; two
+bracketed annotations were inserted in Lemma MC1. Tests: audits/scripts/audit_r1142_r1147_chains_filters.py (modes
+mc1, opt). Lemma MC1 is a proof sketch in the file and stays one: the laws of P_i, N_i for i >= 2 (after i - 1
+earlier switches) and the rule choosing the switch (c, d) are not specified; the notes below concern step 1 with
+a uniformly random background edge cd (ac, bd non-edges).
+
+1. Lemma MC1 (ii): MINOR/GAP (shift and variance). T(P_i) - T(N_i) = codeg(a,b) + codeg(c,d) - codeg'(a,c) -
+   codeg'(b,d) (codeg' in N_i). The clique vertices other than a, b are common neighbours of a, b with probability 1,
+   of a, c (and of b, d) with probability p, of c, d with probability p^2, so
+     E[T(P_i) - T(N_i)] = (k - 2)(1 - 2p + p^2) = (k - 2)(1 - p)^2,   not k - 2
+   (simulation, 6000 samples each: m = 300, k = 12: p = 0.2: 6.36 +- 0.07 against 6.40; p = 0.5: 2.47 +- 0.11 against
+   2.50; p = 0.7: 0.73 +- 0.09 against 0.90; k = 30, p = 0.9: 0.29 +- 0.04 against 0.28). The shift is not
+   deterministic: its standard deviation is of order sqrt(m) p >> k; this does not hurt (second-order term
+   m p^2 / sd(T)^2 << k / sd(T)). Var T = (1 + o(1)) (m^4/2) p^5 (1 - p) (simulation m = 200: p = 0.5: sd 3678 against
+   3536; p = 0.9: 7070 against 6873), so the correct bound is
+     eps_i >= c (k - 2)(1 - p)^(3/2) / (n p^(5/2)).
+   For p <= 1 - delta this is the stated bound up to a constant; for p -> 1 it is much weaker.
+2. Lemma MC1 (iii): MINOR (minimiser) and OPEN GAP (range of k). (a) 5 log2 m/(k - 1) + log2 k is minimised at
+   k = (5 + o(1)) ln m with minimum log2 log2 m + O(1), not at k ~ log m / log log m (where the value is about
+   6 log2 log2 m: still Theta(log log m), so the order is right; numbers in mode opt). (b) The formula of
+   (iii) grows like log2 k for large k, which is what makes the minimum Theta(log log n). With note 1 the true triangle
+   constraint is log2 K <= log2 n - log2(k (1 - p)^(3/2) p^(-5/2)) + O(1), and (i) allows p = m^(-2/(k-1)) =
+   1 - (2 + o(1)) ln m / k for k >> ln m, where the deficit is (3/2) log2 ln m - (1/2) log2 k + O(1): O(1) for
+   k >= (ln m)^3. So "random backgrounds cap the gain at Theta(log log n)" is established (at sketch level) only for
+   k = O(log m), i.e. backgrounds of density bounded away from 1; for dense (complement-sparse) random backgrounds
+   with k >= (ln m)^3 the triangle statistic gives no cap. Missing: a poly-size monotone statistic with one-sided
+   advantage >= (log n)^c / n on P_i against N_i when the complement of the background is G(m, q), q ~ 2 ln m / k.
+   Not repaired. The same overstatement is in F150 (FAILED_APPROACHES.md), OPEN_PROBLEMS.md ("Random G(m, p)
+   backgrounds cannot work") and JOINT_MILESTONE_B.md (there correctly restricted to "random sparse backgrounds").
+3. Lemma MC2: second AI audit: no gap found at the level of the computation claimed (expected codegrees
+   m q^2 (k-2)/(k-1) and m q^2 (k-3)/(k-1), g = q sqrt(m)/k up to the factor (1 - q^2)^(-1/2), Gaussian tail
+   n^(-1) exp(g sqrt(2 ln n) - g^2/2), the condition k >= Omega(q sqrt(m log m) / log k), NOT count
+   (1 - c/4 + o(1)) log2 n: recomputed). The simulation table agrees with experiments/s37/r1143_out.txt (not re-run).
+   MINOR: "Sparser partite backgrounds ... bring back the trade-off of Lemma MC1" is not argued.
+4. F150: MINOR (scope). What is shown is a statement about two families (G(m, p) with p <= 1 - delta, sketch; random
+   subgraphs of a balanced hidden complete (k-1)-partite graph with one intra-part edge). Kolaitis-Promel-Rothschild
+   is a statement about the uniform measure on K_k-free graphs and does not restrict the backgrounds a designer may
+   choose (unbalanced parts, codegree-corrected backgrounds); "C1142 is refuted for partite backgrounds" should read
+   "for uniformly random subgraphs of balanced hidden partite backgrounds".
+Second AI audit: Lemma MC1 OPEN GAP (range k >= (ln m)^3; constants corrected); Lemma MC2 no gap found.

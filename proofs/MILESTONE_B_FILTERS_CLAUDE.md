@@ -98,7 +98,7 @@ K(B, odd)) is a CFI-type pair: the two graphs differ by a twist along a cycle of
 Cai-Furer-Immerman argument they are indistinguishable by k-WL (hence have equal homomorphism counts from all patterns
 of treewidth <= k, hence equal subgraph counts of all patterns whose quotients have treewidth <= k) for k below a
 constant times the treewidth of B; for expanders B this is k = Omega(N) = Omega(m). The computation confirms 1-WL and
-2-WL equivalence and equal small counts on three bases. Lemma OBS is not violated: on this support the clique threshold
+2-WL equivalence and equal small counts on three bases. [Auditor, run 65: the next sentence is FALSE; Lemma OBS is violated by a poly-size monotone slice separator, d_s(P, N) = 1, and C1147 has a negative answer: see 'Auditor revision (run 65)', Lemma SL and note 5.] Lemma OBS is not violated: on this support the clique threshold
 is the Tseitin parity, and lifted Tseitin functions need exponential monotone circuits (Garg-Goos-Kamath-Sokolov 2018:
 monotone size n^(Omega(w(F))) for cert of F o IND, w = resolution width, Omega(N) for Tseitin on expanders).
 C1147 (the sharpened milestone-B question). For 3-regular expanders B on N vertices (m = 4N), is the advantage of every
@@ -138,3 +138,64 @@ Relation to the ChatGPT obstructions (CLIQUE_NOISE_SIGNED_EXCHANGEABILITY_CHATGP
 measures are useless, a vertex-relabelling-invariant law is not excluded; the Tseitin-Karp pair is vertex-invariant
 with genuine incidence structure (constraint classes, consistency edges), as required there.
 Bearing: direct (C1147 reduced to a class-sensitivity comparison).
+
+## Auditor revision (2026-12-06, second AI audit, run 65)
+
+Scope: Sections 1 to 6 (rounds 1145 to 1147; blob 5510231d19 of commit 3cd4f5a for these sections). Section 7
+(round 1148, pushed during the run) is NOT audited. No original text was deleted; one bracketed annotation was inserted
+in Lemma TS. Test: audits/scripts/audit_r1142_r1147_chains_filters.py (mode ts).
+
+Lemma SL (slice filter; auditor; the "equal-weight negative control" of CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md
+Section 3, i.e. Berkowitz's slice argument, turned into a member of the battery). Let h be any Boolean function of the
+n edge variables with a GENERAL circuit of size s0, and 0 <= w <= n. Then the function
+  g_w(x) = 1 if |x| > w,   h(x) if |x| = w,   0 if |x| < w
+has a monotone circuit of size <= 2 s0 + O(n^2 log n). Consequently, if d_s(P, N) + d_s(N, P) <= eps at this size:
+(g1) for every w and every such h: |P[|x| = w, h = 1] - N[|x| = w, h = 1]| <= 2 eps;
+(g2) if the edge counts of P and N lie in a set of W weights: |E_P h - E_N h| <= 2 W eps.
+Proof. Push the negations of the circuit to the inputs (both polarities of every gate, size <= 2 s0) and replace each
+negated input NOT x_j by the monotone threshold [sum_{i != j} x_i >= w] (n thresholds, O(n log n) gates each). On
+|x| = w this threshold equals NOT x_j (x_j = 1: the others sum to w - 1; x_j = 0: to w), so the resulting monotone
+circuit C' agrees with h on the slice; g_w = T_{w+1} OR (T_w AND C') is monotone and equals [|x| > w] + [|x| = w] h.
+E_P g_w - E_N g_w = (P[|x| > w] - N[|x| > w]) + (P[|x| = w, h = 1] - N[|x| = w, h = 1]); both g_w and T_{w+1} are
+monotone of size <= s, which gives (g1); summing (g1) over the W weights gives (g2). []
+Consequences. (i) A pair P, N on ONE weight (in particular random relabellings of two fixed graphs with equal edge
+numbers, Sections 5 and 6) is eps-indistinguishable by monotone circuits only if it is 2 eps-indistinguishable by
+general circuits of polynomial size; if the two isomorphism classes can be told apart in P/poly then d_s(P, N) = 1.
+(ii) For f = CLIQUE or HALF-CLIQUE and a witness with Delta >= const: Delta <= 2 W eps unless f has no general
+circuits of size s0. So a milestone-B witness (eps = (log log n)^C / n) whose proof does not itself prove
+NP not in P/poly must spread the edge counts of P and N over W >= Delta n / (2 (log log n)^C) different weights:
+"exact matching of the edge-count law" (end of Section 1) is necessary, but the common law must be almost as broad as
+the whole range [0, n]. (Consistent with Fischer's construction, which works slice by slice.)
+
+Notes.
+1. Lemma BAT: second AI audit: no gap found (each statistic is monotone of polynomial size; the dual circuit computes
+   [complement is bipartite]). Incomplete as a battery: add (g1), (g2).
+2. Lemma CS2: second AI audit: no gap found (d >= 1 and m even are needed; counting the d|I| edges leaving an
+   independent set I). MINOR: the pair "random bipartite d-regular versus random d-regular of girth >= g" passes
+   (a) to (e) exactly only if BOTH are conditioned on girth >= g and the patterns have fewer than g vertices.
+3. Lemma OBS: second AI audit: no gap found (one line). By Lemma SL (i) it applies far more often than the text
+   assumes: on a single slice "monotone-P characterisation" can be replaced by "characterisation in P/poly".
+4. Lemma SCALE: not a proof (the 1/m rate of local laws under quiet planting is asserted). MINOR: "Lambda_s = O(m)"
+   should read "such witnesses certify only Lambda_s >= c m". The planting simulation of Section 4 was not re-run.
+5. Section 6, Lemma TS and C1147: ERROR. Construction, m = 4N, degree 4N - 10, edge numbers 2N(4N - 10), clique
+   numbers N and N - 1 (B connected): confirmed by an independent implementation (K3,3: 6/5, Petersen: 10/9). The WL
+   part of Lemma TS is declared unwritten by the file and was not audited. The sentence "Lemma OBS is not violated"
+   is false. K(B, even) and K(B, odd) have the same number of edges, and their isomorphism classes are separated by a
+   polynomial-time algorithm: the complement has degree 9, so isomorphism to the fixed graph K(B, even) is decidable
+   in polynomial time (Luks, bounded degree); for triangle-free B there is an elementary decoder: two vertices of one
+   constraint class have 4 common neighbours in the complement, two adjacent vertices of different classes have 2;
+   the classes give back B, the complement edges between two adjacent classes split each class into two pairs (the
+   two values of the shared variable, up to a common flip), and the sum over the classes of the parity of the
+   3-bit label of any of its vertices equals sum_v c(v) mod 2, independently of the flips. Mode ts runs this decoder
+   on uniformly random relabellings without access to the labelling: correct on 60/60 copies (K3,3, Petersen, random
+   connected triangle-free cubic B with N = 12, 20, 30; even and odd). By Lemma SL (i) there is a MONOTONE circuit
+   of polynomial size (exponent not computed; O(n^2 log n) plus twice the decoder) with E_P g - E_N g = 1. So
+   d_s(P, N) = 1 for s = m^c with c a fixed constant, the witness gives Lambda_s >= (Delta - alpha)/(alpha + beta) = 0,
+   and the answer to C1147 as posed ("every monotone circuit of size m^c") is NO for all c above that constant. GGKS
+   lower bounds concern the lifted function on all inputs, not its restriction to two isomorphism classes on one
+   slice. The same applies to every pair of Section 5 type (two fixed graphs with equal edge numbers, randomly
+   relabelled): it can only work if the two classes are hard to tell apart for general circuits.
+6. Section 7 (round 1148; Lemmas TW, DEL, HYB): not audited. Whatever their correctness, they analyse a pair for
+   which note 5 gives advantage 1 (in HYB: the class sensitivities of the slice separator differ by 1).
+Second AI audit: Lemmas BAT, CS2, OBS no gap found; Lemma TS / C1147: ERROR (candidate refuted by Lemma SL; not
+repairable inside one slice).

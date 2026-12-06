@@ -134,7 +134,10 @@ that is not an auditor commit.
 | 26c-31 | AVG_NEGATION_CLAUDE.md (round 1134: Lemma AV, obstacle) | done | 2026-12-06 | blob 05f20e47f3 before the auditor revision (commit b61a7a1) | no gap found (conditional on O'Donnell-Wimmer); one MINOR (class must contain majorities) | later rounds of item 54 in this file |
 | 26c-32 | AVG_NEGATION_CLAUDE.md Sections 3 to 7 (rounds 1135 to 1139: Lemmas AV2, AV3, AV4, C1135, expected-bias computations) | done | 2026-12-06 | blob ac477968b3 before the auditor revision (commit 70d35d3) | no gap found (AV2 conditional on Rossman's lemma); exact cap t < log2(n+1) - 1; three exact and two Monte Carlo values reproduced | read Rossman's lemma (product measures, unbalanced monotone circuits); Tribes(32,5) and the other Monte Carlo entries not re-run |
 | 26c-33 | STATE_REGIONS_CLAUDE.md (whole file, rounds 1139 to 1141: Lemmas SR, CH, BB, PREC; 75 lines) | done | 2026-12-06 | blob 593cea0498 before the auditor revision (commit 35ae05e) | SR no gap found (cuts strengthened to monotone size s + T); CH gap repaired (threshold 1/(2K) false, mean eps < 1/K); BB constant corrected (K >= M + 1) | the file will grow (item 55): audit sections after round 1141; n = 5 SAT line not re-run (no pysat) |
-| 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
+| 26c-35 | STATE_REGIONS_CLAUDE.md Sections 6, 7 (rounds 1142, 1143: Lemma MC1, C1142, Lemma MC2, F150) | done | 2026-12-06 | blob e2887fab3a before the auditor revision of run 65 (commit b0e9ba9) | Lemma MC1: OPEN GAP (triangle shift is (k-2)(1-p)^2, sd has a factor sqrt(1-p); the cap Theta(log log n) is shown only for k = O(log m); void for k >= (ln m)^3); minimiser corrected; Lemma MC2 no gap found | a statistic for complement-sparse random backgrounds; the chain after step 1 |
+| 26c-36 | MILESTONE_B_FILTERS_CLAUDE.md Sections 1 to 6 (rounds 1145 to 1147: Lemmas BAT, CS2, OBS, SCALE, TS, C1147) | done | 2026-12-06 | blob 5510231d19 (commit 3cd4f5a) | BAT, CS2, OBS no gap found; ERROR in Section 6: Tseitin-Karp pairs lie on one slice and are separated by a poly-time decoder, hence by a poly-size monotone circuit (auditor Lemma SL): d_s = 1, C1147 answered NO; new filter: edge counts must spread over ~ n / polylog weights | Lemma SL itself (classical slice argument) by a human; gate count |
+| 26c-37 | MILESTONE_B_FILTERS_CLAUDE.md Section 7 onward (round 1148: Lemmas TW, DEL, HYB; later rounds) and TENSOR_RANK_ROUTE_CLAUDE.md (18 lines, round 1144: Lemma ST, F151) | no | | | | they analyse the pair refuted in row 26c-36 |
+| 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -991,3 +994,18 @@ that is not an auditor commit.
   numbers.
   Next: new rounds first (STATE_REGIONS_CLAUDE.md after round 1141), then row 26c-34 (ChatGPT notes, two per run), then
   SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row 26c-5 and items 27 to 29.
+- 2026-12-06, run 65: new since run 64: rounds 1142 to 1147 (item 55 closed, item 56 paused, item 57 = joint milestone B
+  opened), eight more ChatGPT notes (rounds 4 to 9). Two files. Item 26c-35 = proofs/STATE_REGIONS_CLAUDE.md Sections
+  6, 7: Lemma MC1 OPEN GAP (shift (k-2)(1-p)^2 and sd factor sqrt(1-p); cap shown only for k = O(log m)), Lemma MC2 no
+  gap found. Item 26c-36 = proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 1 to 6: ERROR in Section 6 ("Lemma OBS is not
+  violated"): the Tseitin-Karp pair is on one slice and poly-time decodable, so a poly-size monotone circuit separates
+  it (auditor Lemma SL = slice filter, added to the proof file); C1147 answered NO. Short entries appended to AUDIT.md
+  and CHANGELOG.md (no registry row concerned). Script: audits/scripts/audit_r1142_r1147_chains_filters.py (modes mc1,
+  opt, ts; reusable: planted-clique switch simulation, karp(B, c) = Tseitin-Karp graph, decode = parity from an
+  unlabelled copy, random connected triangle-free cubic graphs). numpy 2.5.3 is available. Setup: 'git checkout -B main
+  origin/main'; add_repo not available.
+  Lesson: for every candidate pair P, N first ask (1) are they on few Hamming weights, (2) can a general polynomial
+  algorithm tell them apart; if both, monotone circuits can too (ChatGPT rank-budget note, Section 3).
+  Round 1148 (Section 7 of MILESTONE_B_FILTERS_CLAUDE.md) was pushed during the run: not audited, row 26c-37.
+  Next: row 26c-37 and new rounds first, then row 26c-34 (ChatGPT notes, two per run), then SLICE_STRENGTH_FQ_CLAUDE
+  from line 233, the rest of row 26c-5 and items 27 to 29.
