@@ -2534,3 +2534,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1192 (item 61): R281 (Theorem MS2, sprinkling on SPW); alignment of R273-R276 with audit run 71; MILESTONE_B_FILTERS Section 51.
 - Round 1193 (item 61): computation r1193 (optimised R275 tests: giant-part n*disc 209 / 488, SPW 0); MILESTONE_B_FILTERS Section 52.
 - Round 1194: computation r1194 (dense cores on SPW), Conjecture DC, item 61 CLOSED, item 62 opened (C1179 on SPW); pequalnp recheck at ccfc48d; MILESTONE_B_FILTERS Section 53.
+- Round 1195 (item 62): R282 (Theorem DNF-SPW, narrow depth-2 circuits on SPW); MILESTONE_B_FILTERS Section 54; experiments/s41/r1195_*.

@@ -2224,3 +2224,29 @@ Closing summary of item 61 (rounds 1185-1194).
   critical pair, by wide / count primitives; equivalently (JOINT with the ChatGPT round-25 scalar sprinkling lemma)
   critical gates are wide on most critical samples.
 Bearing: direct.
+
+## 54. Round 1195: narrow depth-2 circuits (monotone DNFs) on SPW (Theorem DNF-SPW, R282)
+Theorem DNF-SPW. On SPW (iid labels, densities p and rho p, p uniform on an interval, Russo-weighted host average), let D
+be a monotone DNF whose terms are edge sets T_t on fixed vertices, and suppose every term pattern has maximum degree
+<= q/2. Then
+  avg_G Inf(D) / avg_H Inf(D) <= (omega / (kappa - pi)) * 2 max(1, 1/rho) / (w_a (1 - w_a)),
+with omega, kappa, pi the spreadness parameters of Lemma JH (kappa as repaired by audit run 71), whenever kappa > pi.
+Proof. Lemma JH (a) (Harris, given the labelling L) bounds the planted-direction influence by w(L) cr_i(L); JH (b) (Harris
+on the conditioned product measure plus inclusion-exclusion, constant kappa) bounds the host influence below by
+w(L) kappa cr_j(L) - Pi_j(L); both use only that X given L is a product measure, true on SPW. Averaging over L and
+directions leaves the creation ratio (E_L sum_{i in G} cr_i / |G|) / (E_L sum_{j in H} beta_j cr_j / sum beta), which is
+the weighted average over terms of the first-order constants of their patterns; by the label transfer of Lemma UNI (R278),
+applied term by term, each is <= 2 max(1, 1/rho)/(w_a (1 - w_a)). []
+So on SPW narrow gates are harmless one level up: an OR / threshold of narrow AND gates is controlled by the term
+patterns (no R275-type amplification, since there is no heavy planted part) and by the spreadness parameters.
+Computation (experiments/s41/r1195_narrow_dnf.py, output r1195_out.txt; exact influences given X; random DNFs of copies
+of edge / P3 / triangle / K_(1,3) / C4 / K4 - e on random vertices, number of terms set so that Pr[D = 0] is between 0.1
+and 0.85; 1500 samples; q = 4). Ratio avg_G Inf / avg_H Inf on SPW (w_a = 0.3, rho = 0.5), m = 60 / 120:
+edge 0.99 / 0.91, P3 0.65 / 0.59, triangle 0.49 / 0.47, K_(1,3) 0.39 / 0.32, C4 0.35 / 0.42, K4 - e 0.48 / 0.33.
+Control on the giant-part witness (w_a = 0.5): edge 0.98 / 1.03, P3 0.75 / 0.63, triangle 1.12 / 1.08, K_(1,3) 0.44 /
+0.47, C4 0.46 / 0.45, K4 - e 0.89 / 0.87. All SPW ratios are <= 1 and smaller than the giant-part ones for every pattern
+with a triangle.
+What remains for C1179 on SPW: (i) omega (label dependence of Pr[D = 0 | L]) for structured DNFs, (ii) kappa - pi > 0
+fails for overlapping sunflowers (the audit-71 example: per-direction domination false, averaged domination true), (iii)
+depth >= 3 (narrow gates feeding narrow gates), where the inputs of a top gate are no longer edge indicators.
+Bearing: direct (depth-2 narrow circuits on SPW reduced to spreadness parameters, with a uniform term constant).
