@@ -504,7 +504,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    cannot reach Raz's regime; the item first maps these caps against the literature (rank-method barriers), then looks
    for a measure in the repository's characteristic-2 toolkit that is not a flattening/rank method. Direct bearing
    (algebraic analogue, formula lower bounds).
-57. ACTIVE from round 1145 (budget 10 rounds, 1145-1154): JOINT attack with the ChatGPT line on milestone B
+57. CLOSED in round 1154 (was active rounds 1145-1154): JOINT attack with the ChatGPT line on milestone B
    (superpolynomial size for CLIQUE / HALF-CLIQUE with log2 n - o(log log n) NOT gates, beyond every halving or
    disjoint-block argument). Owner instruction (2026-12-06 00:48 PT): do not leave the problem; attack it together.
    Division of labour (proofs/JOINT_MILESTONE_B.md): ChatGPT develops the dual / LP witness side (fractional monotone
@@ -514,3 +514,15 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    families with overlapping k-cliques and growing blocker sets that pass these filters, tested by simulation.
    Direct bearing.
 
+   Closing summary (round 1154): no milestone-B witness found. Filters and barriers obtained: BAT, CS2, OBS (rounds
+   1145-1147); Tseitin-Karp candidate refuted by audit Lemma SL (F152); dense moving-clique chains capped (Lemma DC,
+   F153); Lemma SLS (SL per chain step) makes every fixed-density chain useless (F154); band simulation: SAND, BB2,
+   ASM, SLS-b (round 1152); R262 Theorem BAND (strips of width b in monotone size n^(O(b)) s0) and the size-deficit
+   barrier (at deficit g, lower bounds above n^(C 2^g) prove NP not in P/poly); Lemma RL (one downward-extension step
+   needs n - 1 restricted copies in the restriction-combination scheme, round 1154). Joint state:
+   proofs/JOINT_MILESTONE_B.md; ChatGPT rounds 10-16 (sparse strips (D+1)^(O(w)) poly).
+58. ACTIVE from round 1155 (budget 10 rounds, 1155-1164): JOINT with the ChatGPT line: milestone B in the window between
+   n^(omega(1)) and 2^((log n)^(1+o(1))) left by R262. Targets: (i) the monotone cost of MIDDLE strips of width b
+   (n^(O(b)) upper bound; 2^(O(b)) poly open; sparse strips are (D+1)^(O(w)) poly by ChatGPT round 16); (ii) the converse
+   of Lemma ASM (band hardness at width b implying bounds for log2(n/b) - O(1) NOT gates); (iii) witnesses whose steps
+   are density mixtures (C1151) checked against R262 and Lemma SLS-b. Next pequalnp recheck in round 1164.

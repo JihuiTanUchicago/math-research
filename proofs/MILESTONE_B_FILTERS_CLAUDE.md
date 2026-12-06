@@ -417,3 +417,32 @@ Test: audits/scripts/audit_r1148_r1153_bands.py (modes tw, band, nots, mass). De
    checked: the source is not in the repository.
 Second AI audit: Sections 7, 10, 11, 12 no gap found (two constants corrected); Section 9 is heuristic (see 2).
 
+
+## 13. Round 1154: cost of one downward-extension step (Lemma RL); comparison with sparse strips
+Lemma RL (restriction lower bound for one extension step). Fix w and a band [w+1, t]. Consider monotone combinations
+phi of: symmetric monotone functions, D_w (any monotone function equal to f on slice w), and G(x|_{j <- 1}) for j in a
+set J of coordinates, where G is any monotone function equal to f on [w+1, t] (arbitrary monotone values elsewhere,
+subject only to the sandwich inequalities). If |[n] \ J| >= 2 (and n - 2 >= w + 1), there are f and admissible
+off-band values for which no phi agrees with f on slices w and w + 1.
+Proof. Pick k, l not in J, a w-set u avoiding k, l with some i in u, and put v = u - i + k + l (|v| = w + 1); let
+f = up(u) (single minterm u), so f(u) = 1, f(v) = 0. Off-band values: D_w = 1 above slice w (maximal overestimate),
+G = 0 on slice w (minimal underestimate) and 1 above slice w + 1. Then the symmetric part at v dominates that at u
+(|v| > |u|); D_w(v) = 1 >= D_w(u); for j in J with j in v: v|_{j <- 1} = v, G(v) = 0, and j in u (since k, l not in J),
+so u|_{j <- 1} = u and G(u) = 0 (slice w); for j in J not in v: G(v + e_j) = 1 (slice w + 2). So every generator is at
+least as large at v as at u, and phi(v) >= phi(u) for every monotone phi. []
+Computation (experiments/s41/r1154_extension_J.py, output r1154_out.txt; n = 7, w = 3): adversarial instance
+f = up({0, 1, 2}): the gluing exists exactly for the sets J whose missing coordinates contain at most one coordinate
+outside u (all 7 sets missing one coordinate, all 15 pairs meeting u, and so on), as Lemma RL predicts; random
+instances usually need few copies (minimal |J| histogram over 150 trials: 0: 90, 1: 37, 2: 21, 3: 1, 4: 1), so the
+n - 1 bound is a worst-case phenomenon. Consequence: in schemes that only restrict single coordinates to 1 and
+combine monotonically, each slice of a middle strip costs a factor about n, matching Theorem BAND; a 2^(O(b)) poly
+middle-strip simulator must use other substitutions (whole colour classes, as in ChatGPT round 16, or non-restriction
+gadgets).
+Comparison with ChatGPT round 16 (proofs/MONOTONE_SPARSE_STRIP_EFFICIENCY_BARRIER_CHATGPT.md): strips of inputs of
+support <= D cost (D+1)^(2w + O(1)) poly(n, u) by colour-coding the support into D^2 colours and deleting colour classes;
+for middle strips (D = Theta(n)) this is n^(O(w)) poly, the same order as Theorem BAND. CLIQUE / HALF-CLIQUE hard
+instances sit on middle slices, so the barrier of R262 is not improved there. Open (item 58): is there a
+2^(O(b)) poly(n, s0) monotone simulator for middle strips? A YES would move the size-deficit barrier to 2^(O(2^g)) poly
+and confine milestone B (without proving NP not in P/poly) to deficits g >= log2 log2 log2 n - O(1) for any
+superpolynomial bound of the form n^(omega(1)) with explicit rate.
+Bearing: calibration of R262 (explains the n per slice in the restriction scheme); direct for item 58 target (i).
