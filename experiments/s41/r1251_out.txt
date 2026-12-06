@@ -1,0 +1,10 @@
+p=0.5 n=1e3: t=17, kappa_max=4.2013, kappa_max/ln n=0.6082, kappa_max/t=0.2471
+p=0.5 n=1e4: t=23, kappa_max=5.4777, kappa_max/ln n=0.5947, kappa_max/t=0.2382
+p=0.5 n=1e6: t=35, kappa_max=8.0498, kappa_max/ln n=0.5827, kappa_max/t=0.23
+p=0.5 n=1e9: t=54, kappa_max=12.328, kappa_max/ln n=0.5949, kappa_max/t=0.2283
+p=0.5 n=1e12: t=73, kappa_max=16.588, kappa_max/ln n=0.6004, kappa_max/t=0.2272
+p=0.25 n=1e3: t=10, kappa_max=1.3868, kappa_max/ln n=0.2008, kappa_max/t=0.1387
+p=0.25 n=1e4: t=13, kappa_max=1.6281, kappa_max/ln n=0.1768, kappa_max/t=0.1252
+p=0.25 n=1e6: t=19, kappa_max=2.1368, kappa_max/ln n=0.1547, kappa_max/t=0.1125
+p=0.25 n=1e9: t=29, kappa_max=3.1828, kappa_max/ln n=0.1536, kappa_max/t=0.1098
+p=0.25 n=1e12: t=39, kappa_max=4.2222, kappa_max/ln n=0.1528, kappa_max/t=0.1083

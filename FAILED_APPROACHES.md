@@ -1073,3 +1073,10 @@ trivial order M of Lemma STAR (b), not sqrt(M). A signed level-2 inequality (exp
 level-2 coefficients) is required.
 
 Note on F177 (audit run 79, second AI audit): the loss of sqrt(M) in this chain is at the step sum_i ghat(i)^2 <= W_1^2, not in Cauchy-Schwarz over pairs (which is tight for thresholds). With the true level-1 weight the route gives |phi''| q(1-q) <= 2 sqrt(K_T) M sqrt(W^1 log(e/W^1)), which is the C1243'' form for functions with equal level-1 coefficients (degree thresholds); the general loss factor is sqrt(M sum Inf_i^2)/sum Inf_i. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 79.
+
+## F178 (round 1251): the tail of C1249 for arbitrary monotone g (item 67)
+Revised C1249 asked for N |sum_{v > v_0} L_v| <= tau (1 + Delta I) for every monotone g. False at milestone-B scale: with the planted
+set a t-clique with constant probability (kappa >= t(n, p) = Theta(log n)), g = CLIQUE_t has defect Omega(1) while its total influence
+is at most C sqrt(N); computation r1251 shows N Pr[Bin(n, kappa/n) >= t] <= 1 only for kappa <= 0.23 t (p = 1/2) or 0.11 t (p = 1/4).
+The trivial Mobius bound covers v >= 2 e^2 kappa, Lemma RV covers v <= c log n / log log n; the defect of CLIQUE_t lives in between.
+Any proof of the high layers must use the circuit-size restriction of (SPR) (an average-case monotone clique lower bound).

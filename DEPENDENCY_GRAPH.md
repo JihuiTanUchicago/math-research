@@ -728,3 +728,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R310 <- R306 (a) + R309 + LV1 (Lemma WR, Theorem SST); replaces C1243'' in R307: single-star (SPR) given LV1. Remaining for (SPR): MC' (R304), hypothesis (S).
 - R311 <- R308 + R309 + LV1 + LV2 (vertex-moment expansion; order a^3 = cherries + triangles). (SPR) for all monotone g <- R311 + C1249; bypasses MC' (R304).
 - R312 <- R311 + LVk; (SPR) for all monotone g <- R311 + R312 + tail of C1249 (v > c log n / log log n).
+- F178: (SPR) = low layers (R311, R312, all monotone g) + high layers (circuit-size dependent; open, average-case monotone clique lower bound at k = Theta(log n)).

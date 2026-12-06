@@ -4394,3 +4394,28 @@ R_{>=4} = defect - D_2 - D_3 has log2 successive ratios 3.958, 3.979 (triangle),
 |R_{>=4}| / |defect| <= 0.0471.
 Bearing: direct. (SPR) for all monotone g is now reduced to the tail of the vertex-moment expansion over sets spanning more than
 about log n / log log n vertices.
+
+## 111. Round 1251 (item 67): the tail of C1249 is false for arbitrary monotone g at milestone-B scale (F178, computation r1251); the tail is where circuit size must enter
+U-expansion (exact, no centering). Expanding mu_{q_K} around p' instead of p (q_e = p' + (1 - p') 1[e subset of K]) and Mobius-inverting over
+vertex sets: Pr_planted[g] = sum_U a^|U| Dpsi(U), Dpsi(U) = sum_{S spans exactly U} ghat_{p'}(S) ((1 - p')/sigma')^|S|, so
+defect = [a^2 (1 - p') phi'(p') - (phi(p) - phi(p'))] + sum_{v >= 3} L_v, L_v = a^v sum_{|U| = v} Dpsi(U). The first bracket is
+O(a^4 sup |phi''|), small by PL1 at M = N (N * bracket <= C kappa^4 I sqrt(log)/(n p(1-p))); the proof of Lemma RV (R312) applies
+verbatim to each L_v (it only uses the count n^(v-2) of sets containing a pair and spanning v vertices, and |a^v| moments).
+Trivially |Dpsi(U)| <= 2^|U| (alternating sum of values in [0,1]), so N sum_{v >= t} |L_v| <= N sum_{v >= t} (2 e kappa / v)^v, negligible
+for t >= 2 e^2 kappa + 3 ln n. Lemma RV is summable only up to v_0 = c log n / log log n. Gap: v in [c log n / log log n, 2 e^2 kappa].
+The gap is genuine (F178). Milestone B needs the planted clique to be a clique that the random graph does not have: k >= t(n, p),
+t(n, p) = least t with E #K_t(G(n, p)) <= 1/n. The monotone function g = CLIQUE_t then has Pr_planted[g] >= Pr[Bin(n, a) >= t] and
+Pr_random[g] <= 1/n, so (SPR) at scale tau/N for this g forces N Pr[Bin(n, kappa/n) >= t] <= tau + N/n.
+Computation (experiments/s41/r1251_clique_constraint.py, r1251_out.txt): kappa_max = largest kappa with N Pr[Bin(n, kappa/n) >= t] <= 1:
+p = 0.5: t = 17, 23, 35, 54, 73 and kappa_max/t = 0.2471, 0.2382, 0.23, 0.2283, 0.2272 at n = 1e3, 1e4, 1e6, 1e9, 1e12
+(kappa_max/ln n about 0.58 to 0.61); p = 0.25: kappa_max/t = 0.1387, 0.1252, 0.1125, 0.1098, 0.1083 (kappa_max/ln n about 0.15 to 0.20).
+So at the milestone-B scale (kappa >= t, i.e. the planted set is a t-clique with constant probability) the defect of CLIQUE_t is
+Omega(1), and (SPR) for ALL monotone g is false; the contribution sits exactly in the layers v near t = Theta(log n), inside the gap.
+Consequences. (1) R311 and R312 remain true as stated (bounds on the layers v <= c log n / log log n for every monotone g). (2) The
+remaining step of (SPR) is NOT a Fourier-analytic inequality: it must use the size bound N^(O(1)) of (SPR), i.e. show that
+polynomial-size monotone circuits have negligible high layers sum_{v > v_0} L_v. This is an average-case monotone lower bound for
+k-clique with k = Theta(log n) at constant density, of the type proved by Rossman for constant k at threshold densities (monotone
+size n^(k/4 + O(1)) on G(n, p) versus G(n, 2p)); the needed version (k ~ log n, constant p, advantage 1/N, planted versus random at
+matched density) is open and is close to the classical hardness of planted clique for monotone circuits.
+Bearing: direct (negative): identifies that (SPR) splits into a proved low-layer part (R311, R312) and a high-layer part that is an
+average-case monotone clique lower bound; no Fourier route can close it.
