@@ -1662,19 +1662,33 @@ about e^(-lambda)). Per copy, Pr[present in X] = p^(e(P)) hom_w(P) and Pr[comple
 p^(e(P)-1) sum_ab M_G(ab) / |G| (labels iid in the limit). Hence (Lemma ID) the discrepancy is
   D = E g(X + e) - E g(X) ~ lambda e^(-lambda) * C_P e(P) / (h p |G|) ~ lambda e^(-lambda) C_P e(P) / (alpha^2 h p n),
 n = C(m, 2) the number of pair variables. So for such DNFs host domination holds with C = C_P, and D n = Theta(C_P e(P)).
+[Auditor, run 70: MINOR. (1) Constants: sum_ab M_G(ab) = C_P alpha^2 e(P) hom_w(P)/h, so the first expression is
+lambda e^(-lambda) C_P alpha^2 e(P)/(h p |G|) and, with |G| ~ alpha^2 n, D ~ lambda e^(-lambda) C_P e(P)/(h p n) (no
+alpha^2). (2) This is at a FIXED p. In the witness p is uniform on [p0, p1] and lambda(p) is in [1/2, 2] only on a
+window of relative width about 1/e(P), so the witness discrepancy is O(C_P/(Delta h n)), in agreement with Lemma COMP;
+'D n = Theta(C_P e(P))' must not be read as a discrepancy of order log n / n.]
 (b) Regime correction of R270, Section 40 consequence (2). In the witness regime k = Theta(log m) (Theorem CC':
 k <= (1 - eps) log_{1/p0} m), q = k - 2 and alpha/x = q alpha/(1 - alpha) grow, and every bridge pattern contains the
 K_(k-2) on the singletons, so p^(e(P)) <= p^(C(k-2, 2)) = m^(-Theta(log m)): the balanced random-copy DNF of (a) and the
 full count test both have superpolynomial size. So R270's amplification is NOT reachable by polynomial-size circuits in
 the witness regime; the size cap n^(Theta(log log log n)) of Section 40 applies only for constant k (where no lower bound
-is possible anyway). Consequence (1) of Section 40 (no uniform constant over all patterns) stands. In a balanced
+is possible anyway). [Auditor, run 70: agrees with item 6 of 'Auditor revision (run 70)', found independently. Precisely: no
+polynomial-size circuit realising the amplification is EXHIBITED; 'not reachable' is not proved (that would be (*)).
+The target (*)_s of Section 41 should be withdrawn accordingly, see item 7.] Consequence (1) of Section 40 (no uniform constant over all patterns) stands. In a balanced
 polynomial-size DNF the term patterns have e(P) = O(log n / log(1/p)) edges.
 (c) Lemma SPARSE (R272). Let P be any pattern with maximum degree d <= q/2, alpha in [1/2, 1). Then
   C_P <= h (alpha_d/alpha)^2 / (1 - alpha_d^2 - 1/(q - d)),   alpha_d = alpha / (alpha + (1 - alpha)(1 - d/q)),
 an absolute constant (alpha = 1/2, q >= 8: alpha_d <= 2/3 and C_P <= 4.37).
+[Auditor, run 70: ERROR in the statement as written, repaired. The denominator 1 - alpha_d^2 - 1/(q - d) is not positive
+in general (alpha = 1/2, q = 2, d = 1: -0.44; alpha = 9/10, q = 8, d = 4: -0.15), and then the inequality is false (the
+single edge has C_P = 1), so the bound is not 'an absolute constant' for alpha in [1/2, 1). The proof is correct
+whenever the denominator is positive. Uniform version (auditor Lemma SPARSE'): for every alpha in (0, 1) and d <= q/2
+with q - d >= 2, C_P <= h (alpha_d/alpha)^2 / ((1 - alpha_d)(1 - 1/(q - d))) <= 4/(1 - 1/(q - d)) <= 8. See 'Auditor
+revision (run 70)', item 8.]
 Proof. Work with the weighted colouring model on P - ab (weights alpha giant, x for each of the q small colours,
 conditioned on properness). Given all other labels, vertex a sees at most d forbidden small colours, so
-Pr[a giant | rest] <= alpha / (alpha + x (q - d)) = alpha_d and Pr[a gets small colour c | rest] <= x/(alpha + x(q - d))
+Pr[a giant | rest] <= alpha / (alpha + x (q - d)) = alpha_d and Pr[a gets small colour c | rest] <= x/(alpha + x(q - d)) [Auditor, run 70: the
+middle expression is wrong when colour 0 is forbidden at a; the bound <= 1/(q - d) that is used is correct.]
 <= 1/(q - d). The same bounds hold for b given a and the rest (ab is not an edge of P - ab). Let E1 = {P - ab proper}.
 Then Pr[a, b giant | E1] <= alpha_d^2 and Pr[a, b same small colour | E1] <= 1/(q - d), so
 hom_w(P) = Pr[E1] (1 - Pr[a, b same colour | E1]) >= Pr[E1] (1 - alpha_d^2 - 1/(q - d)), while M_G(ab) =
@@ -1771,3 +1785,21 @@ br, ld, size, rc). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of 
    polyloglog(n)/n), and treat R270 / R271 as statements about pattern constants for |P| >= 2k - 2. The remark on
    modified witnesses (rate log(alpha/x) -> 0 only at the balanced point) is then not a constraint either.
 
+8. Section 42 (round 1183, R272; blob 3ab0f2a of dfc3f93, pushed during the run, read completely). (a): MINOR
+   (constants; fixed p versus the witness average; annotation). (b): agrees with item 6. (c) Lemma SPARSE: second AI
+   audit: gap repaired. The proof is correct when 1 - alpha_d^2 - 1/(q - d) > 0; the statement as written fails
+   otherwise (counterexample: single edge, alpha = 1/2, q = 2, d = 1: C_P = 1, right side negative; alpha = 9/10,
+   q = 8, d = 4 likewise), and the constant depends on alpha (alpha = 9/10, q = 20, d = 10: bound 84).
+   Auditor Lemma SPARSE'. For alpha in (0, 1), P of maximum degree d <= q/2 with q - d >= 2:
+     C_P <= h (alpha_d/alpha)^2 / ((1 - alpha_d)(1 - 1/(q - d))) <= 4/(1 - 1/(q - d)) <= 8.
+   Proof. With the notation of the note, Pr[a != b | E1] >= sum over small c of Pr[b = c | E1] Pr[a != c | b = c, E1]
+   >= Pr[b small | E1] (1 - 1/(q - d)) >= (1 - alpha_d)(1 - 1/(q - d)), using Pr[b giant | rest] <= alpha_d and
+   Pr[a = c | rest] <= 1/(q - d). The numerator is as in the note. For d <= q/2: alpha_d <= 2 alpha/(1 + alpha), so
+   (alpha_d/alpha)^2 <= 4/(1 + alpha)^2, 1 - alpha_d >= (1 - alpha)/(1 + alpha), and h <= 1 - alpha^2; the product is
+   <= 4. []
+   Test (mode sp): Lemma SPARSE on 195 random patterns with positive denominator (max exact/bound 0.762; void in 102
+   cases); SPARSE' on 274 patterns (max exact/bound 0.524). In these samples every pattern with d <= q/2 had C_P <= 1
+   (maximum 1.000, the single edge): 'C_P <= 1 for d <= q/2' is a natural conjecture, not proved.
+   SPARSE' supersedes auditor Lemma LD of item 6 for d <= q/2, q >= 3 (LD remains for q = 2 and for D <= q + 1).
+   (d): the sentence '(*) holds with an absolute constant for spread DNFs ...' is first order (Poisson heuristic of (a)),
+   not a theorem; gaps (i), (ii) are stated by the note itself.

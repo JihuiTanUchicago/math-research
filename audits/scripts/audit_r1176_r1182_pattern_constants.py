@@ -7,6 +7,7 @@ Modes:
   br   : bridge patterns P_N: exact C against Lemma BR (lower), Lemma UBP (upper), and the note's table
   ld   : auditor Lemma LD: C_P <= h q^2 / ((1-alpha)^2 (q-1) (q+2-D)), D = max_{ab in E} d(a)+d(b); random patterns
   size : cost of the P_N count test (number of vertices) against CLIQUE_k
+  sp   : Lemma SPARSE (R272, Section 42): C_P <= h (a_d/alpha)^2 / (1 - a_d^2 - 1/(q-d)); corner where it is void
   rc   : Lemma RC by exact formula versus Monte Carlo (small case)
 Usage: python3 audit_r1176_r1182_pattern_constants.py MODE
 Standard library only.
@@ -153,5 +154,45 @@ def mode_rc(seed=2, trials=200000):
     print("Monte Carlo %.5f  exact %.5f  bound k^2 p^(C(k,2)-1)/(alpha^2 n) = %.5f" %
           (hits / trials, exact, k * k * p**5 / (0.25 * n)))
 
+def sparse_bound(alpha, q, d):
+    x = (1 - alpha) / q; h = 1 - alpha**2 - q * x * x
+    ad = alpha / (alpha + (1 - alpha) * (1 - F(d, q)))
+    den = 1 - ad * ad - F(1, q - d)
+    return h * (ad / alpha)**2, den
+
+def mode_sp(seed=3, trials=600):
+    rnd = random.Random(seed); n_ok = 0; n_void = 0; worst = 0; n2 = [0, 0, 0]
+    for _ in range(trials):
+        q = rnd.choice((2, 3, 4, 6, 8, 10)); alpha = rnd.choice((F(1, 2), F(3, 5), F(3, 4), F(9, 10)))
+        nv = rnd.randint(2, 7); pr = rnd.choice((0.2, 0.4, 0.6))
+        E = [e for e in itertools.combinations(range(nv), 2) if rnd.random() < pr]
+        if not E:
+            continue
+        deg = [0] * nv
+        for a, b in E:
+            deg[a] += 1; deg[b] += 1
+        d = max(deg)
+        if 2 * d > q:
+            continue
+        c = C_P(nv, E, alpha, q)
+        num, den = sparse_bound(alpha, q, d)
+        if q - d >= 2:      # auditor variant SPARSE': denominator (1 - a_d)(1 - 1/(q-d)), always positive; C_P <= 8
+            ad = alpha / (alpha + (1 - alpha) * (1 - F(d, q)))
+            b2 = num / ((1 - ad) * (1 - F(1, q - d)))
+            assert c <= b2 and b2 <= F(4) / (1 - F(1, q - d)) <= 8, (nv, E, alpha, q)
+            n2[0] += 1; n2[1] = max(n2[1], c / b2); n2[2] = max(n2[2], c)
+        if den <= 0:
+            n_void += 1; continue
+        assert c <= num / den, (nv, E, alpha, q, float(c), float(num / den))
+        worst = max(worst, c / (num / den)); n_ok += 1
+    print("Lemma SPARSE holds on", n_ok, "random patterns with d <= q/2 and positive denominator; max exact/bound = %.3f;"
+          % worst, "denominator <= 0 (statement void) in", n_void, "cases")
+    print("auditor SPARSE' (C_P <= 4/(1 - 1/(q-d)) <= 8) holds on", n2[0], "patterns; max exact/bound = %.3f; max C_P = %.3f"
+          % (n2[1], n2[2]))
+    for alpha, q, d in ((F(1, 2), 2, 1), (F(1, 2), 8, 4), (F(9, 10), 8, 4), (F(9, 10), 20, 10), (F(99, 100), 60, 30)):
+        num, den = sparse_bound(alpha, q, d)
+        print("alpha=%s q=%d d=%d: denominator %.4f, bound %s; single edge has C_P = %.3f" %
+              (alpha, q, d, den, ("%.3f" % (num / den)) if den > 0 else "VOID", C_P(2, [(0, 1)], alpha, q)))
+
 if __name__ == "__main__":
-    {"br": mode_br, "ld": mode_ld, "size": mode_size, "rc": mode_rc}[sys.argv[1]]()
+    {"br": mode_br, "sp": mode_sp, "ld": mode_ld, "size": mode_size, "rc": mode_rc}[sys.argv[1]]()

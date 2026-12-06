@@ -401,3 +401,27 @@ CF-sparse, GATE, F163: heuristic or conditional, not theorems.
 What a later pass should look at: (1) Lemma LD, a second reading; (2) whether a monotone circuit of size n^(o(k))
 realises the bridge amplification (would refute (*)); (3) re-run r1180 with an independent implementation;
 (4) Lemma CF-sparse conditioning step.
+
+### Addendum of run 70: Section 42 (round 1183, R272), pushed during the run
+
+Audited: blob 3ab0f2a (commit dfc3f93), lines of Section 42, read completely.
+- (a) first-order DNF formula: MINOR (alpha^2 misplaced; the formula is at fixed p, the witness average is
+  O(C_P/(Delta h n)), consistent with Lemma COMP).
+- (b) regime correction of R270: OK, same conclusion as the auditor's (found independently); "not reachable" should
+  read "not exhibited".
+- (c) Lemma SPARSE: second AI audit: gap repaired. Proof correct when 1 - alpha_d^2 - 1/(q - d) > 0; statement false
+  otherwise (single edge, alpha = 1/2, q = 2, d = 1). Auditor Lemma SPARSE': C_P <= 4/(1 - 1/(q - d)) <= 8 for all
+  alpha in (0, 1), d <= q/2, q - d >= 2.
+
+    $ python3 audits/scripts/audit_r1176_r1182_pattern_constants.py sp
+    Lemma SPARSE holds on 195 random patterns with d <= q/2 and positive denominator; max exact/bound = 0.762; denominator <= 0 (statement void) in 102 cases
+    auditor SPARSE' (C_P <= 4/(1 - 1/(q-d)) <= 8) holds on 274 patterns; max exact/bound = 0.524; max C_P = 1.000
+    alpha=1/2 q=2 d=1: denominator -0.4444, bound VOID; single edge has C_P = 1.000
+    alpha=1/2 q=8 d=4: denominator 0.3056, bound 4.182; single edge has C_P = 1.000
+    alpha=9/10 q=8 d=4: denominator -0.1475, bound VOID; single edge has C_P = 1.000
+    alpha=9/10 q=20 d=10: denominator 0.0025, bound 84.222; single edge has C_P = 1.000
+    alpha=99/100 q=60 d=30: denominator -0.0233, bound VOID; single edge has C_P = 1.000
+
+- (d): first-order assessment, not a theorem.
+Later pass: SPARSE' second reading; is C_P <= 1 whenever d <= q/2 (observed on all samples)?
+
