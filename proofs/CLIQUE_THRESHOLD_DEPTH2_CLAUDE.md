@@ -116,7 +116,7 @@ Proof. A bottom gate g = [a.x + b.y >= theta] equals sum over the at most 2mW + 
 Forster: the sign-rank of the IP_m matrix is at least 2^(m/2) (Hadamard matrix, operator norm 2^(m/2)).
 
 Theorem (R243). Every circuit consisting of an arbitrary linear threshold gate on top of s linear threshold gates whose
-weights are integers of absolute value <= W, deciding K-Clique on N-vertex graphs (K = (N + 6)/3), has
+weights are integers of absolute value <= W, deciding K-Clique on N-vertex graphs (K = (N + 3)/3), has
 s >= (2^(N/12) - 1) / (8 N W + 1); under the regular half-density promise of R242 (N = 24m + O(1)) the same holds with
 2^(N/48 - O(1)) / (O(N W)). Proof: substitute Lemma 3 (merged weights <= 4W, resp. 16W per variable), apply Lemma 4 and
 Forster. So Clique needs exponential size in LTF o L^TF (FKLMSS model) as long as W = 2^(o(N)).
