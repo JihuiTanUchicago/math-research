@@ -929,3 +929,10 @@ condition 1 - p > (2+o(1)) ln m/k the criterion gives K <~ n k^(-2/5) with k >= 
 >= (2/3 + o(1)) log2 log2 n (Lemma DC). Sparse (MC1, k = O(log m)) and partite (MC2) regimes as before. Milestone B needs
 chains whose per-step triangle-type shifts vanish faster than k (1-p)^(3/2)/n, or non-clique-moving designs.
 Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 9.
+
+## F154 (round 1151): chain steps at fixed density are useless in the dual frame (queue item 57)
+Lemma SLS (Lemma SL applied to each chain step): eps_i >= max slice mass of the step's edge-count law (equal laws,
+deterministic flip). Fixed-density steps (G(m, p_i) backgrounds) have slice mass >= c/m, so eps_i >= c/m and K = O(sqrt n).
+This disposes of every chain of items 55 and 57 (MC1, MC2, Lemma DC, count-neutral gadget chains), unless the proof
+proves NP not in P/poly; the conditional remark after Lemma DC (round 1150) is vacuous and withdrawn. Useful steps must
+each be density mixtures of width >= (log log n)^(-C). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 10.

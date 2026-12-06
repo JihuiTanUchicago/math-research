@@ -1,0 +1,16 @@
+k=4 s=9 |E|=12 tri=5->5 omega=4->3 degvec_equal=True census3 [24, 41, 14, 5] vs [24, 41, 14, 5] equal=True census4_L1diff=12 |Delta|=4 tries=34
+k=4 s=9 |E|=12 tri=4->4 omega=4->3 degvec_equal=True census3 [26, 36, 18, 4] vs [26, 36, 18, 4] equal=True census4_L1diff=22 |Delta|=4 tries=131
+k=4 s=9 |E|=12 tri=5->5 omega=4->3 degvec_equal=True census3 [23, 43, 13, 5] vs [23, 43, 13, 5] equal=True census4_L1diff=20 |Delta|=4 tries=179
+k=4 s=9: found 3 in 179 tries
+k=5 s=11 |E|=18 tri=10->10 omega=5->4 degvec_equal=True census3 [48, 82, 25, 10] vs [48, 82, 25, 10] equal=True census4_L1diff=58 |Delta|=4 tries=303
+k=5 s=11 |E|=18 tri=11->11 omega=5->4 degvec_equal=True census3 [51, 77, 26, 11] vs [51, 77, 26, 11] equal=True census4_L1diff=18 |Delta|=4 tries=324
+k=5 s=11 |E|=18 tri=11->11 omega=5->4 degvec_equal=True census3 [49, 81, 24, 11] vs [49, 81, 24, 11] equal=True census4_L1diff=26 |Delta|=4 tries=395
+k=5 s=11: found 3 in 395 tries
+k=6 s=13 |E|=25 tri=22->22 omega=6->5 degvec_equal=True census3 [100, 119, 45, 22] vs [100, 119, 45, 22] equal=True census4_L1diff=52 |Delta|=4 tries=375
+k=6 s=13 |E|=25 tri=24->24 omega=6->5 degvec_equal=True census3 [101, 119, 42, 24] vs [101, 119, 42, 24] equal=True census4_L1diff=24 |Delta|=4 tries=691
+k=6 s=13 |E|=25 tri=22->22 omega=6->5 degvec_equal=True census3 [98, 123, 43, 22] vs [98, 123, 43, 22] equal=True census4_L1diff=32 |Delta|=4 tries=1970
+k=6 s=13: found 3 in 1970 tries
+k=7 s=15 |E|=33 tri=38->38 omega=7->6 degvec_equal=True census3 [152, 215, 50, 38] vs [152, 215, 50, 38] equal=True census4_L1diff=72 |Delta|=4 tries=8378
+k=7 s=15 |E|=33 tri=40->40 omega=7->6 degvec_equal=True census3 [162, 197, 56, 40] vs [162, 197, 56, 40] equal=True census4_L1diff=78 |Delta|=4 tries=8457
+k=7 s=15 |E|=33 tri=39->39 omega=7->6 degvec_equal=True census3 [164, 192, 60, 39] vs [164, 192, 60, 39] equal=True census4_L1diff=62 |Delta|=4 tries=9918
+k=7 s=15: found 3 in 9918 tries

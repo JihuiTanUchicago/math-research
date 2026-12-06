@@ -754,3 +754,6 @@ match edge counts, degrees, triangle, 4-cycle and K4 counts and are 1-WL and 2-W
 Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 6.
 Note on C1147 (round 1149): answered NO by audit run 65 (Lemma SL: single-slice pairs that are separable in P/poly are separable by poly-size monotone circuits; Tseitin parity is in P). See F152.
 Note on C1142 (round 1149): the refutation covers partite backgrounds (MC2); for random backgrounds Lemma MC1 has an open gap (shift (k-2)(1-p)^2), so the random dense case is not settled.
+
+## C1151 (round 1151): density-mixture chain steps against monotone circuits
+Let P_i (resp. N_i) be G(m, p) plus a planted K_k (resp. plus the count-neutral switched gadget of proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 10), with p drawn from a window of width (log log n)^(-C) inside a range where G(m, p) has clique number < k. Is d_s(P_i, N_i) = O((log log n)^C / n) for all poly-size monotone circuits? Lemma SLS gives only the lower bound max slice mass ~ (log log n)^C / n. Status: OPEN (PENDING AUDIT of the setting).

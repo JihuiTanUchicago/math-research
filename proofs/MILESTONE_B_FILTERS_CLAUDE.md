@@ -241,3 +241,52 @@ with advantage at most the triangle level c k (1 - p)^(3/2) / n (a strong plante
 1/n; SL makes general circuits the relevant per-slice class), the chain would give log2 n - (2/3 + o(1)) log2 log2 n NOT
 gates: a better coefficient than the unconditional (4 + eps) of the ChatGPT line, but conditional and still not
 milestone B. Bearing: direct (closes the moving-clique family; identifies a conditional constant improvement).
+
+## 10. Round 1151: count-neutral local moves, and the per-step slice barrier (Lemmas PN, SLS; F154)
+Lemma PN (no universally count-neutral moves). Let S be a vertex set of a host graph G, and let H, H' be two graphs on S
+(the move replaces G[S] = H by H', all other pairs unchanged). If the triangle count of G is the same before and after
+the move for EVERY choice of the host edges (as a polynomial identity in the host variables x_uw, u in S, w not in S),
+then H = H'.
+Proof. For a, b in S and w not in S, the monomial x_aw x_bw occurs in the triangle count exactly with coefficient
+[ab in H] before and [ab in H'] after (triangles abw); equality of coefficients for all a, b gives E(H) = E(H'). []
+So exact neutrality is only possible in expectation over a random host, not universally (degree-preserving switches
+are neutral for all r <= 2 statistics in every host; triangles are the first obstruction).
+Neutrality in expectation. Over a host G(m, p) (or a slice of it), the expected shift of the count of any fixed pattern
+on r vertices under the move H -> H' is a combination of the differences of the induced j-vertex censuses of H, H'
+(j <= r) weighted by host factors; the j = 1, 2, 3 terms vanish when H, H' have the same vertex-by-vertex degree
+vector and the same triangle count (these fix all four induced 3-vertex types). The remaining first-order shift of an
+r-pattern count is at most the 4-census difference times m^(r-4), against a slice standard deviation of order
+m^(r-3/2) (edge-count fluctuation removed), i.e. relative size O(diff4 / m^(5/2)) = o(1/n) for gadgets of size polylog;
+the mean-zero fluctuation terms (copies through the |H Delta H'| changed pairs) contribute at second order,
+O(|H Delta H'| / n) for threshold tests. Heuristic, not a proof (no uniformity over all monotone statistics).
+Computation (experiments/s41/r1151_neutral_gadgets.py, output r1151_out.txt). H = K_k plus random extra edges on s
+vertices with omega(H) = k; H' = H after ONE switch (remove ab inside the clique and cd elsewhere, add ac, bd),
+|H Delta H'| = 4. Pairs with equal degree vectors, equal edge and triangle counts, equal induced 3-vertex censuses and
+omega(H') = k - 1 were found for (k, s) = (4, 9), (5, 11), (6, 13), (7, 15) (3 each, e.g. k = 7, s = 15: 38 -> 38
+triangles, census3 [152, 215, 50, 38] equal, census4 L1 difference 72). So count-neutral (to order 3) clique-killing
+moves with |Delta| = 4 exist; in the dense moving-clique chain they remove the (k - 2)(1 - p)^2 triangle drift of
+Lemma DC.
+Lemma SLS (per-step form of Lemma SL). Assume f has general circuits of size s0 (the hypothesis that any proof of a
+negation-limited lower bound by the dual method works under, unless it proves NP not in P/poly). For every chain step
+(P_i, N_i) and s >= 2 s0 + O(n^2 log n):
+  eps_i := d_s(P_i, N_i) >= max_w [ (P_i[|x| > w] - N_i[|x| > w]) + (P_i[|x| = w, f = 1] - N_i[|x| = w, f = 1]) ].
+Proof. Apply (g1) of Lemma SL to the pair (P_i, N_i) itself. []
+Corollary (F154). In a chain with f(P_i) = 1, f(N_i) = 0 almost surely and equal edge-count laws in each step, if the
+common law of step i has maximal slice mass mu_i then eps_i >= mu_i. (a) A step supported on one slice has eps_i = 1
+(Lemma SL (i) per step). (b) A step at fixed density (background G(m, p_i), or its slice mixtures of width O(m)) has
+mu_i >= c / m, so eps_i >= c / m and the criterion M <= K - 1 + K sum eps_i gives K = O(m) = O(sqrt n): no information.
+Hence, in the dual frame, ALL chains built so far (moving cliques on sparse, partite and dense random backgrounds:
+MC1, MC2, Lemma DC, and the count-neutral gadget chains above) are useless, and any per-step hardness hypothesis that
+would make them work implies CLIQUE not in P/poly, from which milestone B follows directly (every circuit is a
+negation-limited circuit). In particular the conditional remark after Lemma DC (round 1150) is VACUOUS and is
+withdrawn: its hypothesis already implies the conclusion. (c) A useful chain needs eps_i <= (log log n)^C / n, hence
+each single step must spread its edge-count law over at least n / (log log n)^C slices: every step is a mixture over
+background densities in a window of width >= (log log n)^(-C) (not just the whole chain, as in Lemma SL (g2)).
+Bearing: direct (shape constraint for milestone B witnesses, stronger than SL (g2); removes a vacuous conditional).
+Literature: Lemma SL is Berkowitz's slice argument (audit run 65); the per-step application and the vacuity remark were
+not found in the search done this round (search: monotone complexity of functions on bands of slices; only slice
+results: Berkowitz, Valiant, Wegener; Chen-Guo-Li-Lin-Sun on Fourier concentration of middle slices of
+negation-limited circuits).
+Open question for the next rounds (C1151). For density-mixture steps of width w = (log log n)^(-C), with count-neutral
+gadgets, is d_s(P_i, N_i) = O((log log n)^C / n) against poly-size monotone circuits? The slice trick gives only
+mu_i ~ (log log n)^C / n, so SLS does not refute it; a refutation must combine many slices monotonically.
