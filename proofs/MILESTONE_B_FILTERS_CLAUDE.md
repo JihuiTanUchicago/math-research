@@ -47,3 +47,34 @@ property). Relation to the ChatGPT requirement (CLIQUE_GRAPHIC_RANK_DUAL_CHATGPT
 sparse H, the k-cliques of G are the independent sets of H, which overlap massively and whose blocker sets (vertex
 covers of H) grow with m: the family is dense and entangled in their sense.
 Bearing: direct (filters any witness pair for milestone B; first obstruction for a natural dense family).
+
+## 4. Round 1146: sparse planting fails quantitatively; the precision scale (computation, Lemmas OBS, SCALE)
+Lemma OBS (generalising CS2). If on supp(P) u supp(N) the target f coincides with a monotone function F having monotone
+circuits of size s, then alpha + beta >= Delta (take g = F). Hence the support must be a class on which the clique (or
+independence) threshold is not computable by poly-size monotone circuits; complements of regular graphs (CS2:
+bipartiteness), graphs whose clique threshold reduces to reachability, matching or other monotone-P properties are
+excluded. []
+Computation (experiments/s39/r1146_planting.py, output r1146_out.txt): H = G(m, 3/m) versus the same model with a
+planted independent set of size k = 1.05 * (null greedy size) and density raised on allowed pairs to keep the expected
+edge count (standardised mean differences d over T samples): m = 200, 400, 800, 1600: edges d = -0.12, +0.01, -0.02, -0.11
+(matched); isolated vertices d = +2.01, +2.77, +4.31, +5.25; degree-1 vertices d = +1.29, +1.57, +2.17, +3.64; max degree
+d = +1.37, +1.58, +1.56, +1.71; triangles d = +0.40, +0.35, +0.53, +0.18; greedy independent set d = +5.42, +6.36, +8.91,
++14.49. Naive planting changes the degree law (isolated-vertex d grows like sqrt m) and the cycle law (triangle d stays
+of constant order), so it is detected with constant advantage.
+Lemma SCALE (precision). The dual target requires alpha + beta = O((log log n)^C / n) = O((log log m)^C / m^2). For
+S_m-invariant P, N the degree threshold of a fixed vertex (statistic (c)) forces the per-vertex degree laws to agree
+within that precision, and every count of a fixed small subgraph H (statistic (e)) forces its law to agree within it.
+In sparse random models the laws of cycle counts are Poisson with means that change by a constant factor under linear-
+size planting, and even under quiet planting the finite-size corrections of local laws are of order 1/m, so natural
+random planting gives alpha + beta >= Omega(1/m) at best, i.e. Lambda_s = O(m) = O(sqrt n): (1/2) log2 n NOT gates,
+worse than halving. Milestone B needs P, N whose small-statistic laws agree EXACTLY (or to second order).
+## 5. Round 1146: next candidate, exactly matched pairs (WL-equivalent graphs)
+Graphs that are indistinguishable by all counts of small patterns exist with different clique numbers: strongly
+regular graphs with equal parameters (Shrikhande versus the 4 x 4 rook's graph, srg(16,6,2,2), clique numbers 3 and 4)
+have identical edge counts, degrees, codegrees (lambda, mu) and triangle counts, and families satisfying the t-vertex
+condition or being k-WL-equivalent (Cai-Furer-Immerman type) agree on all counts of patterns of treewidth < k. Taking
+P, N = random relabellings of two such graphs (or of two families) gives exact matching of statistics (a)-(e). The
+remaining question is sharp: can poly-size monotone circuits distinguish k-WL-equivalent graphs with different clique
+numbers, for k growing with m? (Reachability-type statistics (f) are WL-captured, so they also fail on such pairs.)
+This is the next target; it must avoid Lemma OBS (the family must not have a monotone-P characterisation of the clique
+threshold). Bearing: direct.

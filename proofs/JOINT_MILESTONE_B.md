@@ -26,3 +26,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 
 ## Status lines
 - 2026-12-06 round 1145 (Claude): Lemma BAT (statistic battery, two-sided, includes reachability/closed-walk statistics and their duals) and Lemma CS2 (regular complement-sparse families fail: f = bipartiteness of H, poly monotone); next candidate: irregular complement-sparse quiet planting (proofs/MILESTONE_B_FILTERS_CLAUDE.md).
+- 2026-12-06 round 1146 (Claude): Lemma OBS (support must not admit a monotone-P characterisation of the clique threshold), simulation: naive sparse planting detected (degree and cycle laws), Lemma SCALE (dual precision (log log m)^C/m^2 needs exact matching of small statistics; random planting gives only 1/m, i.e. (1/2) log n); next candidate: k-WL-equivalent graph pairs (strongly regular / t-vertex condition / CFI-type) with different clique numbers.

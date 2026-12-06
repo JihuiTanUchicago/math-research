@@ -1,0 +1,4 @@
+m=200 c=3.0 k=111 (greedy null mean 105.6, k/m=0.555) T=120 time=0s | edges: dP-N=-1.96 d=-0.12; isolated: dP-N=+6.87 d=+2.01; deg1: dP-N=+6.72 d=+1.29; maxdeg: dP-N=+1.57 d=+1.37; triangles: dP-N=+0.97 d=+0.40; greedyIS: dP-N=+14.52 d=+5.42
+m=400 c=3.0 k=222 (greedy null mean 211.7, k/m=0.555) T=120 time=0s | edges: dP-N=+0.20 d=+0.01; isolated: dP-N=+14.45 d=+2.77; deg1: dP-N=+11.92 d=+1.57; maxdeg: dP-N=+1.74 d=+1.58; triangles: dP-N=+0.79 d=+0.35; greedyIS: dP-N=+27.62 d=+6.36
+m=800 c=3.0 k=445 (greedy null mean 423.8, k/m=0.556) T=120 time=1s | edges: dP-N=-0.62 d=-0.02; isolated: dP-N=+29.71 d=+4.31; deg1: dP-N=+25.67 d=+2.17; maxdeg: dP-N=+1.61 d=+1.56; triangles: dP-N=+1.23 d=+0.53; greedyIS: dP-N=+56.66 d=+8.91
+m=1600 c=3.0 k=891 (greedy null mean 848.6, k/m=0.557) T=60 time=2s | edges: dP-N=-4.85 d=-0.11; isolated: dP-N=+57.02 d=+5.25; deg1: dP-N=+55.57 d=+3.64; maxdeg: dP-N=+2.07 d=+1.71; triangles: dP-N=+0.42 d=+0.18; greedyIS: dP-N=+112.60 d=+14.49
