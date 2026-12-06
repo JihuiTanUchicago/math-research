@@ -4097,7 +4097,10 @@ sharp thresholds') controls phi' and threshold windows, but no statement for phi
 Proposition D2S (conditional; registered as R307). Assume C1243. Then for every monotone function g of the star of one vertex,
     N |Pr_planted[g] - Pr_random[g]| <= C kappa^3 (1 - p')^2 phi' sqrt(log(e/phi')) / (4 q (1 - q) sqrt(n)) (1 + o(1)),
 so the RCH condition N * defect <= tau (1 + Delta phi') holds for all such g as soon as sqrt(n) >= C' kappa^3 sqrt(log n) / (tau Delta)
-(when phi' >= n^(-O(1)); when phi' is smaller the left side is itself tiny). Proof: Lemma STAR (a) with |phi''| from C1243, M = n - 1,
+(when phi' >= n^(-O(1)); when phi' is smaller the left side is itself tiny). [Correction after audit run 78, item 6: phi' and
+log(e/phi') on the right are the values at the maximising point of [p', q1], while the RCH allowance uses phi' on [p, p + delta];
+the comparison needs sup_[p', q1] phi' <= C (1 + phi'(p)), which holds when phi' varies by a bounded factor on the window
+(degree thresholds) but not for all monotone single-star g.] Proof: Lemma STAR (a) with |phi''| from C1243, M = n - 1,
 a^3 N = kappa^3 / (2n). []
 Bearing: direct (conditional): the single-star case of (SPR) follows from one analytic inequality (C1243); the triangle-closing
 signal adds no new order for local statistics.
