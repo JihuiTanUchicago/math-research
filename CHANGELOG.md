@@ -2548,3 +2548,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1205 (item 63): computation r1205 (cyclotomic VTW hosts, k up to 20; candidate family CS6 = complements of GP(p,6)); MILESTONE_B_FILTERS Section 64; LITERATURE (Yip).
 - Audit run 73: MILESTONE_B_FILTERS Sections 57 to 63: R286 (ADD) ERROR (counterexample, star-gate DNF), R285 (REC) OPEN GAP (recursion step false), F166 / F167 / C1201 / VTW examples no gap found; annotations and 'Auditor revision (run 73)' in the proof file; audits/scripts/audit_r1198_r1204_spw.py.
 - Round 1206 (item 63): computation r1206 (rooted K_r margins r <= 4 on CS6 at p = 61, 97, 109, 157, all positive); MILESTONE_B_FILTERS Section 65.
+- Round 1207 (item 63): computation r1207 (CS6 clique numbers; saturation at 61, 97, 109, fails at 73); alignment with audit run 73 (R286 false as stated, R285 open gap); MILESTONE_B_FILTERS Section 66.

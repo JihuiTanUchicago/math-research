@@ -1,0 +1,9 @@
+p=61: |S|=50, clique number w=14, k=15, 2*sqrt(p)=15.6, max clique in common nbhd of a non-edge = 13 (need k-2 = 13): saturated=True
+p=73: |S|=60, clique number w=16, k=17, 2*sqrt(p)=17.1, max clique in common nbhd of a non-edge = 14 (need k-2 = 15): saturated=False
+p=97: |S|=80, clique number w=19, k=20, 2*sqrt(p)=19.7, max clique in common nbhd of a non-edge = 18 (need k-2 = 18): saturated=True
+p=109: |S|=90, clique number w=20, k=21, 2*sqrt(p)=20.9, max clique in common nbhd of a non-edge = 19 (need k-2 = 19): saturated=True
+p=157: time budget 150s exceeded
+p=181: time budget 150s exceeded
+p=193: time budget 150s exceeded
+p=229: time budget 18s exceeded
+p=241: time budget 10s exceeded

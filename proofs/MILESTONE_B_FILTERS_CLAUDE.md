@@ -2638,3 +2638,27 @@ which they do not (all classes have the same density 5/6), so the margins live a
 comes from character sums: a structural proof needs the exact Jacobi-sum evaluation, not only the Weil bound.
 Bearing: direct (CS6 passes rooted clique tests up to K_4 at four primes; identifies cyclotomic numbers of order 6 as
 the tool for the margins and shows that margins are square-root-scale, i.e. fluctuation-level, at first order).
+
+## 66. Round 1207: clique number and saturation of CS6 (computation); alignment with audit run 73
+Alignment (audit run 73). R286 (Lemma ADD) is FALSE as stated (auditor counterexample E1); only the chain decomposition
+disc <= sum_l (planted pivotal creation rates) survives, without the host comparison. R285 (Lemma REC) is an OPEN GAP (the
+per-level factor must include omega_l). Neither is cited as established below; the two-level computation r1199 stands as a
+computation only.
+Computation (experiments/s41/r1207_cs6_clique.py, output r1207_out.txt; exact maximum cliques by branch and bound, using
+vertex-transitivity: w(H_p) = 1 + w(H_p[N(0)]); saturation checked on one non-edge (0, j), j in C_0, which suffices since
+the sextic group fixes 0 and is transitive on C_0):
+  p = 61:  w = 14, k = 15, 2 sqrt(p) = 15.6, max clique in the common neighbourhood 13 = k - 2: saturated;
+  p = 73:  w = 16, k = 17, 2 sqrt(p) = 17.1, max clique in the common neighbourhood 14 < k - 2 = 15: NOT saturated;
+  p = 97:  w = 19, k = 20, 2 sqrt(p) = 19.7, 18 = k - 2: saturated;
+  p = 109: w = 20, k = 21, 2 sqrt(p) = 20.9, 19 = k - 2: saturated;
+  p = 157, 181, 193, 229, 241: time budget exceeded (no result).
+So w(H_p) is close to 2 sqrt(p) - 1 at all four primes computed, but K_k-saturation fails at p = 73: there a planted pair
+(an edge of GP(73, 6)) completes only a K_16, which H_73 already contains, so the blow-up of H_73 is not a CLIQUE witness.
+CS6 is therefore a family with gaps; the saturated primes found are 61, 97, 109.
+K_k first moment of the blow-up. With blobs of size B, density p_d between adjacent blobs and N_H >= 1 copies of K_(k-2) in
+the blob-level common neighbourhood of the planted blobs, the expected number of K_k created by the planted pair is
+N_H B^(k-2) p_d^(C(k,2) - 1); it is >= 1 as soon as B >= p_d^(-(k+1)/2) N_H^(-1/(k-2)) (roughly), e.g. k = 20, p_d = 1/2:
+B of order 2^10.5. Since |H_p| is about k^2/4, the blow-up has m = |H_p| B vertices with k = Theta(log m) when B = m^(Theta(1)),
+i.e. the CLIQUE range is reachable with a host of size polylog(m) (second moment not checked).
+Bearing: direct (CS6 is K_k-saturated at 61, 97, 109 but not at 73: the family needs a selection rule for p; k grows like
+2 sqrt(p)).
