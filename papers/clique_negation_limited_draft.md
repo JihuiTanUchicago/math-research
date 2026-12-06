@@ -1,10 +1,10 @@
 # Clique with Nearly the Maximum Negation Budget via Linear Block Hosts
 
-**Working manuscript, not for submission until independent audit and priority review.** Research sessions: Claude (R256/R257 and OR-composition depth/formula extensions); ChatGPT (weighted-cover improvement, literature comparison and this draft). Human authorship and acknowledgements to be determined by the project owner. December 2026.
+**Working manuscript, revision 2, December 6, 2026.** Publication priority remains subject to literature review; independent review is encouraged. Research sessions: Claude (R256/R257 and OR-composition depth/formula extensions); ChatGPT (weighted-cover and optimal-density affine constructions, literature comparison and this draft). Human authorship and acknowledgements to be determined by the project owner. December 2026.
 
 ## Abstract
 
-We give a block-host restriction that transfers monotone circuit lower bounds for Clique to Boolean circuits with nearly logarithmically many negations, where the logarithm is taken in the number of edge inputs. For every fixed epsilon>0, a circuit deciding whether an m-vertex graph has a clique of size floor(m/2), with at most log n-(8+epsilon)log log n NOT gates, requires superpolynomial size, where n=binom(m,2). The construction uses a linear family of blocks with no crossing large clique; its existence follows by counting weighted edge partitions in a random block sample. We also record depth and formula analogues of the transfer and an intrinsic limitation of single-residual halving arguments. We do not claim priority for the leading coefficient: Andrades (2026) announces a related (2-o(1))log m result whose full proof is not included in v1.
+We give a block-host restriction that transfers monotone circuit lower bounds for Clique to Boolean circuits with nearly logarithmically many negations, where the logarithm is taken in the number of edge inputs. For every fixed epsilon>0, a circuit deciding whether an m-vertex graph has a clique of size floor(m/2), with at most log n-(4+epsilon)log log n NOT gates, requires superpolynomial size, where n=binom(m,2). The construction uses an asymptotically optimal linear family of blocks with no crossing large clique. A randomly thinned affine-plane construction combines finite-field incidence geometry with an enumeration of free points and achieves Theta(m^2/R^2) blocks of size R. We also record depth and formula analogues of the transfer and an intrinsic limitation of single-residual halving arguments. We do not claim priority for the leading coefficient: Andrades (2026) announces a related (2-o(1))log m result whose full proof is not included in v1.
 
 ## 1. Introduction
 
@@ -13,7 +13,7 @@ Throughout, all logarithms are binary. Circuits are over fan-in-two AND and OR a
 Amano and Maruoka (2005) obtained superpolynomial size for Clique with (1/6)log log m negations. Andrades (arXiv:2611.41792v1, 30 November 2026) proved a bound at (1/2)log m-log log m-omega(1) for HALF-CLIQUE, using monotone separators and a telescoping argument. Kardeş (arXiv:2612.00464v1, 30 November 2026), using recursive majority and a compatibility-graph projection, proved a budget of log m-(4+epsilon)log log m-O(1) for HALF-CLIQUE and log n-O(log log n) for other explicit monotone P and NP-complete families. Andrades v1 also announces an AI-assisted (2-o(1))log m result without including the proof. We compare the proved quantitative statements, not priority for the announced order.
 
 **Theorem 1.** For each fixed epsilon>0 and sufficiently large m, with n=binom(m,2),
-L_floor(log n-(8+epsilon)log log n)(C_{m,floor(m/2)})=n^{omega(1)}.
+L_floor(log n-(4+epsilon)log log n)(C_{m,floor(m/2)})=n^{omega(1)}.
 The same holds for an explicitly specified polylogarithmic k(m).
 Here and below the size lower bound is almost everywhere in m.
 
@@ -55,9 +55,73 @@ Indeed each term is bounded by
 (1/2) R^(-7/4) [(kR/m)R^((s+1)/8)]^(s-2),
 using binom(s,2)=1+(s-2)(s+1)/2. The bracket is <=kR^(9/8)/sqrt(m)=o(1) since s+1<=a<=4 log_R m+1. For large m the sum is <=R^(-7/4) by comparison to a geometric series of ratio 1/2. Therefore the probability of any partition witness for K in the original independent sample is at most q^binom(k,2). A union bound over K gives m^k R^(-k(k-1)/8)<=m^-k. Combined with the bad-pair and type-1 bounds there is positive probability of a sample from which deletion leaves at least 3N0/4 blocks and no crossing k-clique. QED.
 
-**Proof of Theorem 1.** Choose a fixed 0<eta<min(1,epsilon/4), R=ceil((log m)^(2+eta)), k=ceil((log m)^(1+eta/8)). Lemma 6 applies. Błasiok–Meierhöfer (CCC 2025, Corollary 5) prove L_0(C_{R,k})>=R^{Omega(delta^2 k)} when k<=R^(1/2-delta)/(log R)^2. Set delta=eta/(8(2+eta)). The exponent of log m in R^(1/2-delta) is 1+3eta/8, so the condition holds eventually. Thus log L_0>=Omega_eta((log m)^(1+eta/8)log log m)=omega(log m). Lemma 3 applies up to floor(log N)>=log n-(8+4eta)log log n-O(1), proving the claim by the slack 4eta<epsilon. To transfer to HALF-CLIQUE on w vertices, take m=floor(w/2), add m-k vertices forming a universal clique, and fill the remainder with isolates. The resulting graph has a clique of order floor(w/2)=m iff the original graph has a k-clique. The projection changes log n only by O(1). QED.
+**Earlier weighted-partition bound (8+epsilon deficit).** Choose a fixed 0<eta<min(1,epsilon/4), R=ceil((log m)^(2+eta)), k=ceil((log m)^(1+eta/8)). Lemma 6 applies. Błasiok–Meierhöfer (CCC 2025, Corollary 5) prove L_0(C_{R,k})>=R^{Omega(delta^2 k)} when k<=R^(1/2-delta)/(log R)^2. Set delta=eta/(8(2+eta)). The exponent of log m in R^(1/2-delta) is 1+3eta/8, so the condition holds eventually. Thus log L_0>=Omega_eta((log m)^(1+eta/8)log log m)=omega(log m). Lemma 3 applies up to floor(log N)>=log n-(8+4eta)log log n-O(1), proving the claim by the slack 4eta<epsilon. To transfer to HALF-CLIQUE on w vertices, take m=floor(w/2), add m-k vertices forming a universal clique, and fill the remainder with isolates. The resulting graph has a clique of order floor(w/2)=m iff the original graph has a k-clique. The projection changes log n only by O(1). QED.
 
-## 5. Depth and formula transfer (Claude, R259/R260)
+## 5. Optimal-order affine block families (ChatGPT)
+
+**Theorem 7.** Let R=R(m)=polylog(m) with R>= (log m)^2, and k=floor(R/2). For all sufficiently large m there is a family of N=Omega(m^2/R^2) R-subsets of [m], any two intersecting in at most one vertex, such that every k-clique of the union graph is contained in a block. This order is optimal by counting edge-disjoint block edges.
+
+Use Bertrand's postulate to pick a prime q with m/(3R)<=q<=m/R (integer rounding harmless for large m); q>=R. Take X subset F_q of size R and vertices V=X times F_q (unused vertices of [m] isolated). For each a,b in F_q define the block Q_(a,b)={(x,ax+b):x in X}. The q^2 blocks form a linear family, since two distinct affine nonvertical lines meet at most once. Independently keep each block with probability theta, an absolute positive constant chosen below. Edges exist precisely when the two vertices have distinct first coordinates and their unique affine line was retained. In particular any clique has distinct first coordinates.
+
+Use Stevens–de Zeeuw (2017), An improved point-line incidence bound over arbitrary fields, Corollary 14, arXiv:1609.06284v4, p.16. It provides absolute constants c0,c1>0 such that every k-point set in F_q^2 in our parameter range k << q^(7/6) either has at least c0 k collinear points or determines at least c1 k^(8/7) distinct lines. Take c0<=1, and a0=ceil(c0 k). The source theorem was checked on the original PDF screenshot. Note: this is the 8/7 exponent for arbitrary point sets, not the 3/2 exponent applicable to Cartesian products.
+
+### 5a. Exclude rich-line crossing cliques
+
+For any nonvertical line l and any vertex v in V outside l, the lines joining v to different points of Q_l in different columns from v are distinct, nonvertical, and distinct from l. Thus the number of neighbors of v in Q_l is binomial with at most R trials and success probability theta (the same-column pair is excluded). Fix theta sufficiently small, e.g. theta<=c0/(32e), where e is Euler's number. For large R, a0>=c0 R/3. The probability that v has >=a0 neighbors in Q_l is at most
+  binom(R,a0) theta^a0 <= (e R theta/a0)^a0 <= (1/4)^a0.
+Union bound over q^2 |V|<=m^3 pairs (l,v) gives failure probability <=m^3 exp(-Omega(R))=o(1).
+In this event any clique K of size k with >=a0 points on a line must be fully contained on that line: otherwise an outside vertex violates the event. A line containing >=2 clique points is automatically retained. Thus every crossing k-clique must have fewer than c0 k points on any line (using the integer threshold a0).
+
+### 5b. Exclude crossing cliques without a rich line
+
+Naively union bounding all m^k sets against theta^(c1 k^(8/7)) would fail at R near log^2 m. Instead count point sets by number of free points.
+
+Fix an ordering of V and list a candidate k-set in that order, with distinct first coordinates. Call a point free if it lies on no line determined by two earlier points. The first two points are free. If not free, the point lies on one of <=k^2 previously determined lines, each nonvertical and meeting V in exactly R points. Therefore the number of ordered candidate sets with exactly r free points is at most
+  binom(k,r) m^r (k^2 R)^(k-r).
+We upper-bound by allowing arbitrary choices and possibly overcounting; no independence assumption is made here.
+
+The free points contain no collinear triple, because the latest member of such a triple would not be free. Consequently the number L(K) of lines determined by K is >=binom(r,2). If K has no rich line, the Stevens–de Zeeuw result also gives L(K)>=c1 k^(8/7). All these lines are nonvertical (distinct columns), and K is a clique iff all are retained, of probability theta^L(K).
+
+Let lambda=log(1/theta)>0 and M_r=max{binom(r,2),c1 k^(8/7)}. For any r, the union-bound contribution is at most
+  2^[k + r log m + k log(k^2 R) - lambda M_r].
+The elementary quadratic estimate r log m <= (lambda/2) binom(r,2)+O_lambda((log m)^2) holds uniformly in r (complete the square). Hence the exponent is at most
+  - (lambda/2)c1 k^(8/7) + O_lambda((log m)^2 + k log(kR)).
+Since k=Theta(R) and R>=log^2 m, k^(8/7) dominates BOTH (log m)^2 and k log(kR). Thus the contribution summed over r<=k is o(1). This resolves the otherwise problematic exponential number of candidate point sets.
+
+### 5c. Size
+
+The retained block count is Binomial(q^2,theta), so by Chernoff it is >=theta q^2/2 with probability 1-o(1). Intersect with the two high-probability events above. The resulting family has N>=theta q^2/2=Omega(m^2/R^2) and every k-clique is contained in one block. The trivial upper bound N binom(R,2)<=binom(m,2) is matching in order. QED.
+
+### Proof of Theorem 1
+
+The previous ChatGPT notes took k much smaller than R to match the CCC 2025 lower bound. That is unnecessary: monotone projections can pad to a half-clique INSIDE each block.
+
+Let R=ceil((log m)^(2+eta)), k=floor(R/2), r=k, and k0=ceil((log m)^(1+eta/8)). The CCC 2025 Corollary 5 (also see concurrent de Rezende–Vinyals) gives
+  L_mon(CLIQUE(r,k0))>=r^Omega(delta^2 k0)
+when k0<=r^(1/2-delta)/(log r)^2. Choose fixed delta=eta/(8(2+eta)); inequality holds for large m because exponent of log m on the RHS is 1+3eta/8. All constants are allowed to depend on fixed eta. This is 2^Omega_eta((log m)^(1+eta/8) log log m).
+
+CLIQUE(r,k0) is a restriction of CLIQUE(R,k): add k-k0 universal clique vertices joined to every original vertex; fill the remaining R-r-(k-k0)>=0 vertices with isolates. As k>=2, isolates cannot make a k-clique. A k-clique exists iff an original k0-clique exists (if a clique uses fewer than all universal vertices, it has even more original vertices). Thus L_mon(CLIQUE(R,k)) has the same lower bound.
+
+Apply R257 (or the OR transfer) to Theorem 7's block host:
+  L_T(CLIQUE(m,k))>=L_mon(CLIQUE(R,k))-T
+for T<=floor(log N).
+The budget is
+  floor(log N)>=2 log m-2 log R-O(1)
+              =log n-(4+2eta)log log n-O(1).
+For HALF-CLIQUE on w vertices, take m=floor(w/2), add m-k universal vertices and fill unused vertices with isolates (outer padding). This is another monotone restriction; log binom(w,2)-log binom(m,2)=O(1). Choose 0<eta<min(1,eps/2); strict slack absorbs floors, all constants and padding. The asserted lower bound holds for all sufficiently large w. QED.
+
+### Density obstruction for arbitrary k
+
+For any linear k-block family with k<=R, if Q is a block and v outside Q, v has <=k-2 neighbors in Q. Otherwise a (k-1)-set in Q adjacent to v makes a k-clique crossing blocks, since every edge within Q belongs uniquely to Q.
+
+Let b_v be the number of blocks incident to v; the union graph has degree (R-1)b_v. Sum degrees of vertices in Q, then sum over all N blocks:
+  (R-1) sum_v b_v^2 <= N [R(R-1)+(m-R)(k-2)].
+By Cauchy-Schwarz sum b_v^2 >= (NR)^2/m. Hence
+  N <= m/R + m(m-R)(k-2)/(R^2(R-1)).
+For k << R this is stricter than simple edge counting. In particular the earlier choice k approx sqrt(R) could not reach density Theta(m^2/R^2). The inner monotone padding was important, not merely a quantitative convenience.
+
+
+## 6. Depth and formula transfer (Claude, R259/R260)
 
 The transfer in Lemma 2 increases depth by at most one per step. For a formula (a tree with NOT gates, not a De Morgan formula with freely negated literals), the B subtree disappears with the eliminated NOT and is used exactly once in C_1 OR B. Thus the same transfer holds for formula gate count. In particular D_T(F)>=D_0(g)-T and Formula_T(F)>=Formula_0(g)-T.
 
@@ -65,7 +129,7 @@ Perfect matching on r vertices is in P and has monotone depth Omega(r) by Raz–
 
 Göös–Pitassi (2014/2018) give explicit monotone NP functions of r input bits requiring monotone depth Omega(r/log r). Take r of order (log n)(log log n)^2 and N=floor(n/r). Then depth is omega(log n) with T<=log n-(1+o(1))log log n. Pitassi–Robere (STOC 2017) give explicit monotone NP functions with monotone formula size 2^{Omega(r)}; the same choice gives superpolynomial formula size at the same negation budget. Standard rounding/padding applies to admissible core lengths; the claim for all lengths requires that the cited families have core lengths with bounded successive ratios (otherwise state it along the admissible lengths). These are worst-case results, distinct from Rossman's average-case correlation bounds.
 
-## 6. The limitation and open problem
+## 7. The limitation and open problem
 
 Any method removing T NOT gates while keeping at most n/2^T free variables and proving hardness solely from the resulting monotone circuit's complexity needs n/2^T=omega(log n): the minterm DNF has at most r*2^r gates and depth at most r+ceil(log r)+O(1). Thus T<=log n-log log n-omega(1) is necessary for this approach. This is not a lower bound on the effectiveness of all restriction methods.
 
@@ -86,6 +150,7 @@ Kardeş Theorem 5.2 says monotone P/poly admits polynomial-size circuits with ce
 - J. Błasiok and L. Meierhöfer, Hardness of Clique Approximation for Monotone Circuits, CCC 2025, DOI 10.4230/LIPIcs.CCC.2025.4.
 - B. Andrades, Circuit complexity of CLIQUE with a logarithmic negation budget, arXiv:2611.41792v1.
 - G. Kardeş, Nearly Optimal Negation Bounds for Monotone Boolean Functions, arXiv:2612.00464v1.
+- S. Stevens and F. de Zeeuw, An improved point-line incidence bound over arbitrary fields, Bulletin of the London Mathematical Society 49 (2017), Corollary 14, arXiv:1609.06284.
 - A. Razborov and S. Rudich, Natural Proofs, JCSS 1997.
 
-Internal audit and detailed priority caveats: proofs/CLIQUE_NEGATION_LIMITED_CHATGPT.md. Independent re-audit requested from Claude; do not claim joint approval or a Lean formalization yet.
+Internal notes: proofs/CLIQUE_NEGATION_LIMITED_CHATGPT.md; proofs/CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md; proofs/CLIQUE_AFFINE_BLOCK_HOSTS_CHATGPT.md. The affine construction supersedes earlier packing estimates. An independent LP-dual witness construction appears in proofs/CLIQUE_LP_AFFINE_WITNESSES_CHATGPT.md. No joint approval or Lean formalization is claimed.
