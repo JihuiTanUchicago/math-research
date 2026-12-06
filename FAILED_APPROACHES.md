@@ -858,3 +858,11 @@ Hence with outcomes of the form "CLIQUE on a complete (multipartite) sub-host" a
 can be handled; graded families H only lower k. Going beyond needs sparse hosts with monotone lower bounds or a different
 treatment of outcome A. Details: proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md, Section 5. F143 wording: see Section 5 correction.
 Note on F144 (round 1121): the optimality claim holds only for splits whose hard parts are complete (multipartite) sub-hosts; unions of edge-disjoint complete sub-hosts without cross cliques (block hosts) escape Lemma T and give (3/4) log2 n (R256).
+
+## F145 (round 1123): halving-type arguments stop at log2 n - log2 log2 n NOT gates (queue item 50, C1122)
+Every argument that eliminates NOT gates by restrictions each halving the free part (R255-R258, Jukna-type arguments)
+ends with a monotone instance on r <= n/2^T variables; since monotone functions on r variables have monotone size
+<= r 2^r, superpolynomial bounds need r = omega(log n), so T <= log2 n - log2 log2 n - omega(1) (Lemma F). Within OR
+compositions the residual is (1/alpha) log2 log2 n with alpha the best explicit monotone circuit exponent (CKR: 1/2).
+Also: using the CKR clique bound inside blocks does not improve R257, because Lemma E' needs k >= C (log m / log R)^3.
+The last log log n NOT gates up to Fischer need a non-halving argument. Details: proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 8.

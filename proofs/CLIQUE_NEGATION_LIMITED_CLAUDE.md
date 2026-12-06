@@ -246,3 +246,49 @@ Computation (experiments/s33/r1122_dense.py, output r1122_out.txt): random linea
 size 4, 4, 5, 5, 5 (so (K) holds there for every k >= 6).
 Bearing: direct. This answers C1121 in the weaker form (K): N = m^2/polylog(m) with R = polylog(m). C1121 in its
 original form (T) is no longer needed for the bound.
+
+## 8. Round 1123: OR-compositions, the residual exponent, and the log log n barrier (R258, F145)
+
+Lemma D0 (OR of disjoint copies). Let g be monotone on r variables and f = OR_N o g on n = N r variables (N disjoint
+copies). A circuit over {AND2, OR2, NOT} with T <= floor(log2 N) NOT gates computing f has size >= L_mon(g) - T.
+Proof. Lemma D with the copies in place of blocks: split the current set of copies into F1, F2 of sizes floor/ceil of
+half. Case A: B(h) = 1 for some h on the F1-variables with g = 0 on every F1-copy (other variables 0); fixing the F1
+variables to h makes B identically 1 (monotone), so C_0 computes OR over F2 (the F1 part contributes 0). Case B:
+otherwise, on inputs supported on F1, C_1 OR B computes OR over F1 (if every F1-copy is 0 then B = 0 and C_1 = C = 0;
+if some copy is 1 then B = 1 or C_1 = C = 1). After T steps one copy survives (others fixed to 0): a monotone circuit of
+size <= size + T computes g. [] (No geometry is needed: disjoint variables make every split one-sided. R257 is the
+special case where a restriction of CLIQUE to a k-block host realises OR_N o CLIQUE(R, k).)
+
+Theorem (R258). (a) If an explicit family g_r has L_mon(g_r) >= exp(r^(alpha - o(1))), then f = OR_N o g_r with
+r = (log n)^(1/alpha + o(1)) needs superpolynomial size with log2 n - (1/alpha + o(1)) log2 log2 n NOT gates. With the
+Cavalar-Kumar-Rossman explicit function (monotone circuit size exp(n^(1/2 - o(1))), improving Andreev and Harnik-Raz)
+this is log2 n - (2 + o(1)) log2 log2 n. (b) For CLIQUE itself: with the CKR bound n^(Omega(k)) for CLIQUE_k for all
+k <= n^(1/3 - o(1)) inside a block (R vertices, k = R^(1/3 - o(1))), superpolynomiality in m needs k log R >> log m,
+i.e. R = (log m)^(3 + o(1)); with the k-block families of R257 (N >= m^2/(4R^4)) the number of NOT gates becomes
+log2 n - (12 + o(1)) log2 log2 n (R257 had 18 with Alon-Boppana and k = (log m)^3).
+Proof. (a) Lemma D0; L_mon(g_r) >= exp(r^(alpha-o(1))) = n^(omega(1)) for r = (log n)^(1/alpha + o(1)) with a suitable
+o(1); T = log2 N = log2 n - log2 r. (b) Theorem R257 with L_mon(CLIQUE(R, k)) >= R^(Omega(k)) (CKR) replacing
+Alon-Boppana; T >= 2 log2 m - 4 log2 R - 2 and log2 n = 2 log2 m - 1 + o(1); the conditions of Lemma E' hold for
+k = R^(1/3 - o(1)) >= (log m)^(1 + o(1)) j-wise as in Section 7 (k grows faster than log^2 m / log R ... note: Lemma E'
+needs j with j + C(j,2) a0 <= k and (j - 1) log R >= 2 log m, i.e. k >~ (log m)^3 / (log R)^3 * ... ; with
+a0 = 4 log m / log R and j = 2 log m / log R + 1 this needs k >= C (log m / log R)^3, which holds for
+k = R^(1/3 - o(1)) when R >= (log m)^(3 + o(1)) since then k >= (log m)^(1+o(1)) and (log m / log R)^3 =
+(log m)^3 / (log log m)^3 ... this fails: (log m)^(1+o(1)) < (log m)^3 / (3 log log m)^3). Correction: for (b) take
+R = (log m)^(9 + o(1)) so that k = R^(1/3 - o(1)) = (log m)^(3 + o(1)) satisfies Lemma E'; then T >= log2 n -
+(36 + o(1)) log2 log2 n, worse than R257. So (b) with CKR does not improve R257 through Lemma E'; the improvement would
+need a version of Lemma E' for small k (sharper treatment of type-2 configurations). Only (a) is claimed. []
+
+Lemma F (barrier for restriction-and-halving arguments). Any argument that, after eliminating T NOT gates, leaves a
+monotone circuit of size <= poly(size) computing a restriction of f with at most n/2^T free variables cannot give a
+superpolynomial lower bound for T >= log2 n - log2 log2 n - O(1): every monotone function on r variables has a monotone
+circuit of size <= r 2^r (DNF over minterms), so the residual function needs r >= omega(log n), i.e.
+T <= log2 n - log2 log2 n - omega(1).
+Consequence. For OR-compositions the residual is (1/alpha) log2 log2 n where alpha is the exponent of the best explicit
+monotone circuit lower bound; closing the residual to (1 + o(1)) log2 log2 n is equivalent within this method to a
+strongly exponential explicit monotone circuit lower bound exp(Omega(r^(1 - o(1)))) (open; CKR discuss limits of robust
+sunflowers), and the last (1 + o(1)) log2 log2 n NOT gates up to Fischer's log2(n + 1) are out of reach of every
+halving-type argument (Lemma F; F145).
+Bearing: direct. The method now gives the frontier log2 n - (2 + o(1)) log2 log2 n for an explicit function in NP
+(assuming the CKR function is in NP, as Harnik-Raz type functions are defined by polynomial-time checkable families;
+full text not fetched) and log2 n - (18 + o(1)) log2 log2 n for CLIQUE (R257); P vs NP via negation-limited circuits needs
+a genuinely non-halving argument for the last log log n NOT gates.
