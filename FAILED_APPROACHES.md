@@ -936,3 +936,10 @@ deterministic flip). Fixed-density steps (G(m, p_i) backgrounds) have slice mass
 This disposes of every chain of items 55 and 57 (MC1, MC2, Lemma DC, count-neutral gadget chains), unless the proof
 proves NP not in P/poly; the conditional remark after Lemma DC (round 1150) is vacuous and withdrawn. Useful steps must
 each be density mixtures of width >= (log log n)^(-C). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 10.
+
+## F155 (round 1156): complement colour recursion for middle strips inside threshold-count steps (queue item 58)
+Raising whole colour classes (multi-coordinate substitutions x_B := 1) in a downward-extension step Z = Th(G(x OR B) :
+B in F) cannot reduce the branching: Lemma CNT forces min c on slice w+1 > max c on slice w for c(x) = #{B in F inside
+x}, hence |F| >= 1/max_s s (w)_{s-1}/(n)_s = (1 - o(1)) n at middle density (exhaustive check for small n, averaging
+bound up to n = 1000). Only near the top (complement-sparse inputs) does |F| drop to about e (n - w). Details:
+proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 15.

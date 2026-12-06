@@ -1,0 +1,10 @@
+n=100 w=50: |F| >= 99.0 (maximising set size s=2); n-w=50
+n=100 w=80: |F| >= 47.6 (maximising set size s=5); n-w=20
+n=100 w=95: |F| >= 11.9 (maximising set size s=20); n-w=5
+n=1000 w=500: |F| >= 999.0 (maximising set size s=2); n-w=500
+n=1000 w=900: |F| >= 256.8 (maximising set size s=10); n-w=100
+n=1000 w=990: |F| >= 25.7 (maximising set size s=100); n-w=10
+exhaustive n=5 w=2 (sets of size <= 3): minimal |F| = 5; bound 5.00; example ['00001', '00010', '00100', '01000', '10000']
+exhaustive n=6 w=3 (sets of size <= 2): minimal |F| = 6; bound 5.00; example ['000001', '000010', '000100', '001000', '010000', '100000']
+exhaustive n=6 w=4 (sets of size <= 3): minimal |F| = 4; bound 3.33; example ['000111', '011001', '101010', '110100']
+exhaustive n=7 w=5 (sets of size <= 2): minimal |F| = 7; bound 3.50; example ['0000001', '0000010', '0000100', '0001000', '0010000', '0100000', '1000000']

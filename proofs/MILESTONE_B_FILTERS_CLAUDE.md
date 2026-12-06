@@ -476,3 +476,43 @@ shows that the window relevant to milestone B (widths (log n)^(o(1))) is exactly
 monotone lower bounds reaches. Literature: Jukna (IPL 2004, ECCC TR01-058) proves superpolynomial bounds for explicit
 monotone functions in P with log n - O(log log n) negations; Lemma SLB is its strip form via Lemma ASM; not found
 stated as a strip-simulation lower bound in this round's search.
+
+## 15. Round 1156: middle strips inherit R263 (Lemma PAD); threshold-count steps need Omega(n) raise sets (Lemma CNT, F155)
+Lemma PAD (padding). Let f be monotone on n variables and f'(x, y) = f(x) on 2n variables (y ignored). If some strip
+[a, a + b) of f (a <= n) needs monotone agreeing circuits of size S, then the CENTRAL strip [n, n + b) of f' needs
+size >= S.
+Proof. Let G agree with f' on |x| + |y| in [n, n + b). Fix y0 with |y0| = n - a (0 <= n - a <= n). Then G(., y0) is
+monotone in x and agrees with f on |x| in [a, a + b). []
+So R263 holds for central (middle) strips: for an explicit monotone function in P (OR-composition of Tardos's function,
+padded), the central strip of width b needs monotone size exp(b^(1/6 - o(1))) / n. The "sparse versus middle"
+distinction (ChatGPT round 16: sparse strips cost (D+1)^(O(w)) poly) is therefore not intrinsic: middle strips of a
+padded function contain arbitrary strips of the original.
+Lemma CNT (threshold-count extension steps). Consider one downward-extension step
+  Z(x) = Th_theta( G(x OR B) : B in F )
+for a family F of raise sets (multi-coordinate substitutions x_B := 1; F = singletons is Theorem BAND), where G agrees
+with f on [w + 1, t] and is otherwise arbitrary monotone (in particular 0 at points of slice w). If Z equals 1 on all
+positives of slice w and 0 on all negatives of slice w + 1 for every monotone f, then, with c(x) = #{B in F : B
+subset of x},
+  min_{|v| = w+1} c(v) > max_{|u| = w} c(u),   hence   |F| >= 1 / max_s Delta_s,  Delta_s = s (w)_{s-1} / (n)_s.
+Proof. Given u (slice w) and v (slice w + 1) with u not contained in v, take f = [x contains u] OR [x strictly
+contains v]: monotone, f(u) = 1, f(v) = 0, and every proper superset of v is positive. Adversarial off-band values:
+G(u) = 0 (u lies below the band of G) and G = 1 above t. Then the count at u is at most |F| - c(u) (sets B inside u
+give G(u) = 0) and the count at v equals |F| - c(v) (B inside v gives G(v) = f(v) = 0; any other B gives a proper
+superset, value 1 inside the band and 1 above it). So |F| - c(u) >= theta > |F| - c(v) for all such pairs; every v
+has some u not contained in it, so max c on slice w < min c on slice w + 1. Averaging over uniform u, v:
+E c(v) - E c(u) = sum_B Delta_{|B|} >= 1. []
+At middle density w = n/2: max_s Delta_s = (1 + o(1))/n (attained at s = 1, 2), so |F| >= (1 - o(1)) n: raising whole
+colour classes does NOT reduce the branching below n. Near the top (w = rho n, rho -> 1): max_s s rho^(s-1) is about
+1/(e rho ln(1/rho)), so |F| can drop to about e (n - w): the complement-sparse regime, mirroring ChatGPT round 16.
+Computation (experiments/s41/r1156_count_families.py, output r1156_out.txt): averaging bound n = 100, w = 50: 99.0;
+w = 80: 47.6; w = 95: 11.9; n = 1000, w = 500: 999.0; w = 900: 256.8; w = 990: 25.7. Exhaustive minimal |F|: n = 5,
+w = 2: 5 (bound 5.00); n = 6, w = 3: 6 (5.00); n = 6, w = 4: 4 with four 3-sets (3.33), fewer than the 6 singletons;
+n = 7, w = 5 (sets of size <= 2): 7 (3.50).
+F155. The complement colour recursion for middle strips (raising whole colour classes under a promise on the positions
+to be raised) fails inside threshold-count extension steps: by Lemma CNT each step needs at least (1 - o(1)) n raise
+sets at middle density, whatever their sizes. A 2^(O(b)) poly middle-strip simulator, if it exists, must combine the
+restricted copies non-linearly (not by a single threshold of counts) or use substitutions other than raising.
+Window after this round: worst-case middle-strip cost between exp(b^(1/6 - o(1)))/n (PAD + R263) and n^(O(b)) s0
+(R262).
+Bearing: calibration for item 58 (i) (direct for the size-deficit barrier: it stays at n^(O(2^g)) unless a non-linear
+combination scheme is found).
