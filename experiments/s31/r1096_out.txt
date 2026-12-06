@@ -1,0 +1,10 @@
+k=1 L=1 s=2: skipped (s does not divide N0)
+k=1 L=1 s=3: skipped (s does not divide N0)
+k=1 L=2 s=2: skipped (s does not divide N0)
+k=1 L=2 s=3: skipped (s does not divide N0)
+k=1 L=3 s=2: skipped (s does not divide N0)
+k=1 L=3 s=3: N0=9, N=37, K=5, threshold K+s+1=9, degree violations=0, omega A=0: [7], A=1: [8], separates=False
+k=2 L=1 s=2: N0=10, N=41, K=5, threshold K+s+1=8, degree violations=0, omega A=0: [6], A=1: [7], separates=False
+k=2 L=1 s=3: skipped (s does not divide N0)
+k=2 L=2 s=2: N0=14, N=57, K=7, threshold K+s+1=10, degree violations=0, omega A=0: [8], A=1: [9], separates=False
+k=2 L=2 s=3: skipped (s does not divide N0)

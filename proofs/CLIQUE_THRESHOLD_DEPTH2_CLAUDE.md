@@ -66,3 +66,31 @@ Consequence for the plan: a regular version needs either a gadget in which non-a
 large cliques (e.g. classes replaced by co-cliques of size 2 whose two vertices are twins with identical neighbourhoods,
 so C1 is forced into the classes of C0), or a weighted z side (a clique Z of size t adjacent to all p0, with the p1 side
 compensated by a second matching), so that cliques through Z beat (C0, C1) cliques by t - 1. Next round tests the second.
+
+## 5. Round 1096: regular version (R242)
+
+Construction (experiments/s31/r1096_weightedZ.py, output r1096_out.txt). Let G = G(x, a) be the Lemma 1 graph on V,
+|V| = N0 (pad with isolated dummy vertices so that N0 is even), t = N0, s = 2. H has vertex set
+V x {0,1}  u  Z  u  Z'  u  {w},   |Z| = |Z'| = t,   N = 4 N0 + 1:
+- signed lift: for p != q, p0q0 and p1q1 are edges iff pq is an edge of G; p0q1 and p1q0 iff pq is not; twins non-adjacent;
+- w adjacent to every p0 and p1; Z adjacent to all p0; Z' adjacent to all p1;
+- Z and Z' are each a perfect matching of edges (disjoint K_2's); between Z and Z' a (t - 1)-regular bipartite circulant.
+Degrees: p_a: (N0 - 1) + 1 (w) + t = 2 N0; w: 2 N0; z: N0 + 1 + (t - 1) = 2 N0. So H is (N - 1)/2-regular and has exactly
+half of all pairs as edges, for every input; every edge is a literal or a constant (projection).
+Claim: omega(H) >= K + 2 iff A(x, a) = 1, provided K >= 8 (K = 1 + k(L + 1)).
+Proof. Cliques meeting Z: they avoid Z' and w and all p1 (z is adjacent to none of them... z is adjacent to some of Z';
+a clique with z and z' contains no vertex of V x {0,1}, and has size <= 4 since Z, Z' have clique number 2), so they are
+(a clique of Z, size <= 2) u {p0 : p in S} with S a clique of G: size <= omega(G) + 2, and = K + 2 when A = 1. Same for Z'
+(all signs 1). Cliques avoiding Z u Z': {w} plus signed vertices p_{a_p}; adjacency p_a ~ q_b iff [pq in G] = [a = b], so the
+set is C0 u C1 with C0, C1 cliques of G and no G-edge between them. In G (Lemma 1), a vertex v(i,j,s) is non-adjacent
+across classes only to layers (i, j +- 1) and, for j = L or (i,j) = (0,0), to address vertices; so if C1 contains a
+v-vertex then C0 lies in at most 4 classes, |C0| <= 4, and symmetrically; if one side contains only address vertices it is
+a single vertex (the address class is independent); isolated dummies only pair with a single vertex. Hence
+|C0| + |C1| <= max(8, omega(G) + 1) and these cliques have size <= max(9, omega(G) + 2). When A = 0, omega(G) <= K - 1, so
+every clique has size <= max(K + 1, 9, 4) < K + 2 for K >= 8. QED.
+Check: exhaustive for (k, L) = (1, 3), (2, 1), (2, 2) (here also K < 8): omega(H) = K + 1 when A = 0 and K + 2 when A = 1
+for every input, 0 degree violations (s = 2 rows of r1096_out.txt; the script prints the threshold K + s + 1, the
+separating value is K + s).
+Consequence (R242): the bounds of R241 (Omega(N^(3/2)/log^3 N) gates, Omega(N^(5/2)/log^(7/2) N) wires for LTF o LTF)
+hold already for K-Clique on N-vertex (N - 1)/2-regular graphs with exactly half the edges (the input promise of the
+pequalnp CircuitLowerBounds fronts L297-L299), with N = 4 N0 + 1 = 6n + O(log n), K ~ N/12.
