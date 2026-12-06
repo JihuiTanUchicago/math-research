@@ -521,8 +521,20 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    barrier (at deficit g, lower bounds above n^(C 2^g) prove NP not in P/poly); Lemma RL (one downward-extension step
    needs n - 1 restricted copies in the restriction-combination scheme, round 1154). Joint state:
    proofs/JOINT_MILESTONE_B.md; ChatGPT rounds 10-16 (sparse strips (D+1)^(O(w)) poly).
-58. ACTIVE from round 1155 (budget 10 rounds, 1155-1164): JOINT with the ChatGPT line: milestone B in the window between
+58. CLOSED in round 1164 (was active rounds 1155-1164): JOINT with the ChatGPT line: milestone B in the window between
    n^(omega(1)) and 2^((log n)^(1+o(1))) left by R262. Targets: (i) the monotone cost of MIDDLE strips of width b
    (n^(O(b)) upper bound; 2^(O(b)) poly open; sparse strips are (D+1)^(O(w)) poly by ChatGPT round 16); (ii) the converse
    of Lemma ASM (band hardness at width b implying bounds for log2(n/b) - O(1) NOT gates); (iii) witnesses whose steps
    are density mixtures (C1151) checked against R262 and Lemma SLS-b. Next pequalnp recheck in round 1164.
+   Closing summary (round 1164): R263 (strip lower bound exp(b^(1/3-o(1)))/n, central strips by Lemma PAD), R264
+   (symmetric-NOT circuits = partitions into 2^t weight bands; Theorem MSC general form), R265 (converse of the band
+   assembly false; symmetric-NOT circuits exponentially weaker), R266 (CLIQUE band-hard at width k^(6+o(1)) at every
+   middle position), Lemmas DEG, CNT, PAD, DSL, SL-DEG, F155-F158; with ChatGPT results taken as correct (user
+   instruction 2026-12-06 03:30 PT): Lemmas WB, IMP (what the hyperplane-witness conjecture means), construction CW and
+   Lemmas CW1, FI, UNB, TR (CLIQUE-native witness; T5 fixed; T4 impossible via independence). Milestone B open; joint
+   shape constraints at the end of proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 20.
+59. ACTIVE from round 1165 (budget 10 rounds, 1165-1174): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+   transfer of the hyperplane witness to CLIQUE / HALF-CLIQUE (C1162). Route (a): the CLIQUE-native witness CW with an
+   unbalanced maxterm (Lemma UNB); prove the discrepancy theorems with vertex-label conditioning in place of t-wise
+   independence (F158). Route (b): near-linear monotone projections of binary matroid spanning into HALF-CLIQUE.
+   Next pequalnp recheck in round 1174.

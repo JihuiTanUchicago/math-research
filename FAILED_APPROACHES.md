@@ -957,3 +957,9 @@ of width (log n)^(3+eps) monotone-hard while O(log log n) NOT gates (reading the
 size. Band hardness only lower-bounds symmetric-NOT circuits (R264); a milestone-B proof must use structure of CLIQUE
 excluding padding (e.g. graph invariance, C1159) or work with non-symmetric NOT inputs directly (ChatGPT dual,
 subgraph restrictions). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 18.
+
+## F158 (round 1164): transferring the hyperplane-witness proofs to CLIQUE via t-wise independence (queue item 58)
+Every maxterm of CLIQUE_k is complete (k-1)-partite, so the outside set of a maxterm witness is transitive
+(xi_ab xi_bc <= xi_ac) and the mask is never 3-wise independent (Lemma TR). Step T4 of the ChatGPT theorems (whole-probe
+conditioning with t-wise independent remainder) therefore cannot be transferred by choosing the partition law; a CLIQUE
+proof needs conditioning on vertex labels. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 23.

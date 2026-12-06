@@ -821,3 +821,25 @@ independence and without losses in |O_pi|/n. Natural next step: replace the rand
 low-degree polynomials over F_q, giving t-wise independent vertex colours), and redo (T4) with vertex-level t-wise
 independence: probes then see colour vectors of at most |V(B)| vertices.
 Bearing: direct (route (a) of C1162: construction plus exact list of what transfers; the failing step is identified).
+
+## 23. Round 1164: fixing T5 by an unbalanced maxterm; T4 cannot come from independence (Lemmas UNB, TR; F158)
+Lemma UNB (constant outside density). Replace the equipartition of construction CW by a partition with one giant part of
+size alpha m and k - 2 parts of size (1 - alpha) m/(k - 2), and draw e uniformly among the pairs inside the giant part.
+Then (a), (b) of Lemma CW1 hold unchanged, the outside set has density alpha^2 + O(1/k) (constant), and f(Y) = 1 iff the
+endpoints of e have a common transversal K_{k-2} through the small parts, with expected number
+((1 - alpha) m/(k - 2))^(k-2) p^(C(k,2) - 1) (1 + o(1)), so the range of Lemma CW1 (c) changes only by the factor
+(1 - alpha) inside the logarithm. This removes the loss T5 (factor k - 1).
+Computation (experiments/s41/r1164_unbalanced.py, output r1164_out.txt; alpha = 1/2, giant-part pair fraction about
+0.25): Pr[CLIQUE_k(X + e) = 1] = 195/200 (m = 60, k = 4, p in [0.5, 0.75]), 200/200 (m = 90, k = 5, p in [0.6, 0.85]),
+120/120 (m = 120, k = 6, p in [0.7, 0.9]), 80/80 (m = 160, k = 7, p in [0.75, 0.9]).
+Lemma TR (transitivity). Every maxterm of CLIQUE_k is a complete (k-1)-partite graph, so in every witness whose negatives
+are thinnings of maxterms the outside set O (non-edges of the maxterm) is an equivalence relation's off-diagonal part:
+the mask bits satisfy xi_ab xi_bc <= xi_ac. Hence for any distribution of the partition with
+0 < Pr[xi = 1] < 1 the mask bits are never 3-wise independent (on a triangle, Pr[xi_ab = xi_bc = 1, xi_ac = 0] = 0).
+F158. Step T4 of the ChatGPT discrepancy theorems (t-wise independence of the mask on linear-size probes, t >= rho r)
+cannot be transferred to CLIQUE by any choice of maxterm distribution (uniform, unbalanced, pseudorandom colourings):
+transitivity forbids even 3-wise independence. A CLIQUE version must replace "condition on the whole probe mask, the
+rest is t-wise independent" by an argument through the vertex labels: condition on the labels of the vertices touched
+by revealed pairs (the mask is a function of m labels, not of n pair bits), which requires probes of small vertex
+support or a new decoupling for dense probes. This is the precise remaining obstruction of route (a) of C1162.
+Bearing: direct (route (a): T5 fixed, T4 shown impossible in its original form; the needed replacement is stated).
