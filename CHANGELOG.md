@@ -2568,3 +2568,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1222 (item 64): computation r1222 (single-threshold collapsing); F170 (VTW with large blobs, after auditor Proposition TT); C1222 (small-blob witness on random Cayley hosts); MILESTONE_B_FILTERS Section 81.
 - Round 1223 (item 64): computations r1223 / r1223b (random Cayley hosts: saturation vs elevation); F171; C1222 withdrawn in the uniform-planting form; MILESTONE_B_FILTERS Section 82.
 - Round 1224: computation r1224 (elevation grows with r on the saturated class); R294 (Lemma BT, blob trade-off); item 64 closed, item 65 opened (planted-clique witnesses); pequalnp recheck (e52b39c, nothing relevant); MILESTONE_B_FILTERS Section 83.
+- Round 1225 (item 65): R295 (Lemma SLC, slice reduction in total-variation form; Proposition EC); C1225 (planted-clique slice target); MILESTONE_B_FILTERS Section 84; LITERATURE Amano-Maruoka, BCOST.

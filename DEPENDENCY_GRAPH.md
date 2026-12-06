@@ -710,3 +710,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R292 <- R288 (VGRP), R291 (SFV), R287; Riordan-Warnke (Janson for up-sets).
 - R293 <- R288 (VGRP), Janson inequality (principal up-sets); replaces the direct use of R292 (F169).
 - R294 <- first moment; combined with auditor Proposition TT (F170) and F171 closes item 64.
+- R295 <- Markov alternation theorem, Blais-Canonne-Oliveira-Servedio-Tan structure theorem, hypothesis (S) (Amano-Maruoka reduction); C1225 -> milestone B via R295.

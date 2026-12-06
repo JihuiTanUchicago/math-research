@@ -3292,3 +3292,43 @@ hosts), F169 (group-level Janson), F170 (VTW with large blobs, auditor Propositi
 planting). Audits 73-75. Conclusion: the single-pair witness route to the B-target is closed by BT + TT; the DNF lemmas
 R288-R293 are statements about grouped creation counts on product measures with orbital structure and transfer to any
 witness with that structure.
+
+## 84. Round 1225 (item 65): the planted-clique slice target (Lemma SLC, R295), the edge-count obstruction at fixed density, Conjecture C1225
+Literature (web search): Fischer (1974): every polynomial-size circuit can be converted to one with about log2 n negations,
+so log2 n is the P vs NP threshold; Amano-Maruoka (SICOMP 2005): superpolynomial size for CLIQUE detection with at most
+(1/6) log log m negations, and a reduction of negation-limited size to the maximum monotone complexity of a class of
+monotone functions; Blais-Canonne-Oliveira-Servedio-Tan (RANDOM 2015): structural extension of Markov's theorem (a
+function computed with t negations is h(m_1, ..., m_T) with T = O(2^t) monotone m_i). Rossman: average-case monotone
+lower bounds for k-clique on G(n, p) (planted-clique distributions).
+Setting. mu_X and mu_Y two distributions on graphs; f a Boolean function with f = 0 w.p. >= 1 - eta under mu_X and
+f = 1 w.p. >= 1 - eta under mu_Y. Markov / BCOST: if f has alternation number at most T, there are monotone functions
+m_1 >= m_2 >= ... >= m_T (pointwise) with f(x) = J(x) mod 2 (or its complement), J(x) = max{i : m_i(x) = 1} (0 if none).
+Lemma SLC (slice lemma, total-variation form). sum_i |E_Y m_i - E_X m_i| >= 1 - 2 eta; hence some slice has
+|E_Y m_i - E_X m_i| >= (1 - 2 eta) / T. No coupling of X and Y is needed.
+Proof. Pr[J >= i] = E m_i, so the law of J is determined by (E m_i)_i and
+TV(law J(X), law J(Y)) <= sum_i |Pr_Y[J >= i] - Pr_X[J >= i]| (write Pr[J = i] as a difference of consecutive tails;
+the telescoping gives the bound with a factor 1 that is absorbed since each tail appears in two point masses: precisely
+TV = (1/2) sum_i |Delta_i - Delta_(i+1)| <= sum_i |Delta_i|, Delta_i = Pr_Y[J >= i] - Pr_X[J >= i]). f is a function of J,
+so TV(law J(X), law J(Y)) >= |Pr_Y[f = 1] - Pr_X[f = 1]| >= 1 - 2 eta. []
+Conditional theorem (form). With a circuit of size s and t negations computing CLIQUE_k: T <= 2^(t+1) (Markov), and under
+the hypothesis (S) 'each m_i is computed by a monotone circuit of size s_i <= poly(s) 2^(O(t))' (the Amano-Maruoka
+reduction gives a statement of this kind; the exact form must be read from the paper, not fetched here), Lemma SLC shows:
+if every monotone circuit of size poly(n) 2^(O(t)) has advantage < (1 - 2 eta) 2^(-t-1) between mu_X and mu_Y, then
+CLIQUE_k needs superpolynomial size with t negations. For t = log2 n - o(log log n) the per-slice target is
+advantage <= (log n)^(o(1)) / n (the B-target scale).
+Proposition EC (edge-count obstruction at fixed density). For mu_X = G(n, p) and mu_Y = G(n, p) + planted K_k with fixed
+p, the monotone threshold [e(x) >= C(n,2) p + c] has advantage Theta(min(1, k^2 / n)) (the planted clique adds
+(1 - p) C(k,2) edges in mean; the edge count has standard deviation Theta(n)), so for k = Theta(log n) the per-slice
+target fails by a factor Theta(log^2 n / (log n)^(o(1))). The density mixture used throughout the project (p uniform on
+[p0, p0 + Delta] for both distributions) reduces the edge-count advantage to O(k^2 / (Delta n^2)), and every subgraph
+count of fixed size agrees at first order between the mixture and the planted law (each added edge contributes its
+rooted count), so the first nonvanishing differences are second order (pairs of planted edges sharing a vertex).
+Conjecture C1225 (planted-clique slice target). With p ~ Unif[p0, p0 + Delta], mu_X = G(n, p), mu_Y = G(n, p) + K_k on a
+uniform k-set, k = (2 - eps) log_(1/p0) n... (any k with G(n, p0 + Delta) K_k-free w.h.p. and k = Theta(log n)): every
+monotone circuit of size 2^(polylog n) has advantage at most (log n)^(o(1)) / n.
+Relation to the pair B-target. Adding the C(k,2) planted edges one at a time (hybrids), advantage <= C(k,2) max_e disc_e,
+so the pair-level B-target polyloglog / n gives only k^2 polyloglog / n = polylog / n here: C1225 needs cancellation
+across the planted edges or a pair target of order (log n)^(o(1)) / (k^2 n). This quantifies what a planted-clique witness
+must add to the pair results.
+Bearing: direct (the slice reduction for planted cliques in total-variation form, the necessity of the density mixture,
+and the exact per-slice target scale).
