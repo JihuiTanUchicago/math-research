@@ -1097,3 +1097,36 @@ audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 68.
    ChatGPT note: correct (2b uses only that Y and X differ in one coordinate, the guards and the certificate; 2c uses
    only that Z given the host and p is a p'-thinning of the host).
 
+
+## 28. Round 1169: the balanced CLIQUE witness is broken by a max-codegree test; the giant-part version survives it (Lemma CD, F159)
+Test. g_theta(x) = [some edge uv of x has codeg_x(u, v) >= theta] (monotone, polynomial size: OR over pairs of
+x_uv AND a threshold of the 2(m-2) products x_uw x_vw ... realised monotonically by thresholds of ANDs).
+Lemma CD (balanced CW). In the balanced CW (k - 1 equal parts, p fixed), an intra-part pair has expected codegree
+(1 - 1/(k-1)) m p^2 and an inter-part edge (1 - 2/(k-1)) m p^2: the gap m p^2/(k-1) exceeds sigma sqrt(2 ln n), sigma^2 =
+m p^2 (1 - p^2), as soon as k <= c p sqrt(m / ln m). Then for theta between the maximal inter-part codegree of X and the
+typical codegree of e, g_theta(X) = 0 and g_theta(X + e) = 1 with probability 1 - o(1): discrepancy 1 - o(1). With p
+mixed over an interval of length Delta, a fixed theta separates only on a sub-interval of p of relative length about
+p/(2 (k-1) Delta), so the discrepancy stays Omega(1/k). In the range required by Lemma CW1 (c), k = O(log m), this is
+Omega(1/log m), far above the B-scale O(polyloglog/n). Proof sketch: Gaussian approximation of codegrees (sums of
+independent indicators), union bound over the n edges for the maximum, and the p-window computation; constants not
+optimised.
+Computation (experiments/s41/r1169_codegree_attack.py and r1169_codegree_attack_giant.py, outputs r1169_out.txt and
+r1169_giant_out.txt; 300 coupled samples, theta fitted on half, advantage on the other half):
+| witness | m, k | fixed p = 0.6 | p uniform [0.5, 0.7] |
+| balanced | 200, 5 | 0.267 | 0.153 |
+| balanced | 400, 5 | 0.567 | 0.207 |
+| balanced | 400, 8 | 0.013 | 0.013 |
+| giant alpha = 1/2 | 200, 5 / 400, 5 / 400, 8 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 |
+(m = 400, k = 8 is below the separation condition at this size, in line with k <= c p sqrt(m / ln m).)
+F159. The balanced CLIQUE witness is not a B-scale witness: max-codegree tests distinguish it with advantage Omega(1/k)
+under the density mixture (and 1 - o(1) at fixed density). In the giant-part version the extra edge e joins two giant
+vertices, whose codegree (1 - alpha) m p^2 is BELOW that of the small-small edges ((1 - 2(1-alpha)/(k-2)) m p^2), so the
+maximum is never attained by e and the test fails (0.000 in all runs); together with round 1166 (codegree counts), the
+giant-part version survives all codegree tests tried so far. Correction to Section 26 consequence (b): "the balanced CW
+works as well" holds only for the probe-composition class of R267; the balanced witness itself fails (this test is not a
+large-probe composition: its primitives read 2(m - 2) pairs). R267 is unaffected as a statement.
+Lesson for witness design (both sides): the extra element e must not be extreme in any monotone local statistic
+(codegree, degree, local subgraph counts) relative to the host's own edges; in the matroid witness this is guaranteed by
+symmetry of the column structure, for CLIQUE it needs the giant-part asymmetry, which places e's local statistics in the
+middle of the host's range.
+Bearing: direct (kills one candidate, keeps the other; adds a design rule).

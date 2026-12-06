@@ -1,0 +1,6 @@
+GIANT alpha=1/2: m=200 k=5 fixed p=0.6: best theta=62, held-out advantage P(g(Y))-P(g(X)) = 0.000
+GIANT alpha=1/2: m=200 k=5 p uniform [0.5,0.7]: best theta=47, held-out advantage P(g(Y))-P(g(X)) = 0.000
+GIANT alpha=1/2: m=400 k=5 fixed p=0.6: best theta=120, held-out advantage P(g(Y))-P(g(X)) = 0.000
+GIANT alpha=1/2: m=400 k=5 p uniform [0.5,0.7]: best theta=89, held-out advantage P(g(Y))-P(g(X)) = 0.000
+GIANT alpha=1/2: m=400 k=8 fixed p=0.6: best theta=144, held-out advantage P(g(Y))-P(g(X)) = 0.000
+GIANT alpha=1/2: m=400 k=8 p uniform [0.5,0.7]: best theta=112, held-out advantage P(g(Y))-P(g(X)) = 0.000

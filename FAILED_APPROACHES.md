@@ -963,3 +963,9 @@ Every maxterm of CLIQUE_k is complete (k-1)-partite, so the outside set of a max
 (xi_ab xi_bc <= xi_ac) and the mask is never 3-wise independent (Lemma TR). Step T4 of the ChatGPT theorems (whole-probe
 conditioning with t-wise independent remainder) therefore cannot be transferred by choosing the partition law; a CLIQUE
 proof needs conditioning on vertex labels. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 23.
+
+## F159 (round 1169): the balanced CLIQUE-native hyperplane witness (queue item 59)
+With k - 1 equal parts, the extra intra-part edge has codegree (1 - 1/(k-1)) m p^2 versus (1 - 2/(k-1)) m p^2 for host
+edges, so the monotone test [some edge has codegree >= theta] distinguishes X from X + e with advantage 1 - o(1) at fixed
+p and Omega(1/k) under the density mixture (computation: 0.567 and 0.207 at m = 400, k = 5). The giant-part witness is
+immune (0.000). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 28.

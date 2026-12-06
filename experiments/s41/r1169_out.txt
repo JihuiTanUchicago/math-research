@@ -1,0 +1,6 @@
+m=200 k=5 fixed p=0.6: best theta=56, held-out advantage P(g(Y))-P(g(X)) = 0.267
+m=200 k=5 p uniform [0.5,0.7]: best theta=64, held-out advantage P(g(Y))-P(g(X)) = 0.153
+m=400 k=5 fixed p=0.6: best theta=105, held-out advantage P(g(Y))-P(g(X)) = 0.567
+m=400 k=5 p uniform [0.5,0.7]: best theta=123, held-out advantage P(g(Y))-P(g(X)) = 0.207
+m=400 k=8 fixed p=0.6: best theta=137, held-out advantage P(g(Y))-P(g(X)) = 0.013
+m=400 k=8 p uniform [0.5,0.7]: best theta=164, held-out advantage P(g(Y))-P(g(X)) = 0.013
