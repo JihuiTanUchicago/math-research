@@ -48,3 +48,19 @@ monotone DNF-like detector covers a poly/#minterms fraction, suggesting tiny cor
 AV3 then becomes the binding constraint, not O'Donnell-Wimmer.
 Bearing: direct (reformulates the average-case negation frontier as a monotone correlation problem under biased
 product measures, with caps 1/2 (uniform, AV) and 1 (any product measure, AV3)).
+## Auditor revision (2026-12-06, second AI audit, run 63)
+
+Scope: Sections 1, 2 (round 1134; blob 05f20e47f3, commit b61a7a1). Second AI audit: no gap found in Lemma AV given the
+cited theorem (O'Donnell-Wimmer, not read by the auditor; used in the form: every monotone f on n variables agrees on
+a 1/2 + Omega(log n / sqrt n) fraction of inputs with a constant or with a monotone majority on a subset of the
+variables). No statement was changed. Notes.
+1. MINOR (hypothesis). The lemma is about classes that contain the constants and the monotone majorities, for instance
+   size poly(n) and depth O(log n) (Valiant's monotone formulas for majority), as the proof says; the statement should
+   carry this. For a smaller class (size s, depth d below what majority needs) the best delta can be smaller and the
+   count changes: with constants and single variables only, the guaranteed agreement is 1/2 + Omega(log n / n)
+   (Kahn-Kalai-Linial), which caps exponential-loss transfers at about log2 n / log2 c instead of half of it.
+2. The arithmetic: 1/2 + c^t delta >= 1 iff c^t >= 1/(2 delta) = O(sqrt n / log n), i.e.
+   t >= ((1/2) log2 n - log2 log2 n + O(1)) / log2 c. As stated.
+3. "Rossman's transfer has loss 2^(t+1) - 1" and "Rossman's (1/2 - eps) log n" are quoted; not checked.
+4. Section 2 describes an obstacle and makes no claim to audit; its reading of Lemma D0 (cases A and B fix the other
+   half to the all-zero assignment) agrees with proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 9 as audited in run 62.

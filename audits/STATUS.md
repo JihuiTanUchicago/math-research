@@ -129,7 +129,10 @@ that is not an auditor commit.
 | 26c-26 | CLIQUE_NEGATION_LIMITED_CLAUDE.md (rounds 1117 to 1120: R255, dichotomy lemma, Lemmas S, T, F143, F144; 120 lines) | done | 2026-12-06 | blob 83a5c2e764 before the auditor revision (commit 4ff087a) | no gap found (R255 conditional on Alon-Boppana); MINOR: NOT-gate count has a further - log log log m | circuit-level test with real NOT gates; literature status needs a human expert; cited theorems not read |
 | 26c-27 | CLIQUE_NEGATION_LIMITED_CLAUDE.md Sections 6 to 11 (rounds 1121 to 1126: Lemma D, R256, Lemmas E, D', E', R257, Lemma D0, R258, Lemma F, R259, R260, Lemmas G, H, F145, F146) | done | 2026-12-06 | blob 149c3421e1 before the auditor revision of run 62 (commit 171f530) | R256, R257, R258 (a), R259, R260 and all lemmas except H: no gap found (conditional on cited bounds); Lemma H / F146: gap repaired in restricted form (Lemma H': equivalence only at Fischer's exact count); R258 (b) withdrawn by its own proof; five MINOR | cited theorems unread (Alon-Boppana, CKR, Goos-Pitassi, Pitassi-Robere, CCC 2025, Fischer); converse of Lemma G below Fischer's count |
 | 26c-28 | SLICE_FUNCTIONS_CLAUDE.md (round 1127: quoted facts on slice functions, exact sizes of the 11 classes of 2-slices on 4 variables, plan; 30 lines) | done | 2026-12-06 | blob 0dae44745f before the auditor revision (commit bc84313) | no gap found; computation reproduced by exhaustive enumeration without SAT (values 7,5,5,4,6,3,4,5,3,5,7); one MINOR (KW sentence) | later rounds of item 52 in this file; quoted literature unread |
-| 26c-29 | new files or rounds after 1127 (item 52, slice functions) | no | | | | |
+| 26c-29 | SLICE_FUNCTIONS_CLAUDE.md Sections 3 to 5 (rounds 1128 to 1130: Lemmas CS, BP1, BP2, LW1, LW2, F147, F148) | done | 2026-12-06 | blob 4e5a0b1b82 before the auditor revision (commit 30e1c2a) | no gap found (CS, BP1, LW1, LW2); BP2 is a heuristic; four MINOR | simulate LW1; exact BP1 error for small m; quoted sources |
+| 26c-30 | CLIQUE_SLICE_KW_CLAUDE.md (rounds 1131 to 1133: fooling sets, Lemma SK, Lemma EMB = R261, range) | done | 2026-12-06 | blob f50b921c29 before the auditor revision (commit b94dd7d) | R261: gap repaired (balancing step false; copy variables, k = s + 2N + 1; range C(k,2) + N(k-4) <= e < t); Lemma SK no gap found | do later rounds quote R261 with s' <= s + N; EMB test with larger s |
+| 26c-31 | AVG_NEGATION_CLAUDE.md (round 1134: Lemma AV, obstacle) | done | 2026-12-06 | blob 05f20e47f3 before the auditor revision (commit b61a7a1) | no gap found (conditional on O'Donnell-Wimmer); one MINOR (class must contain majorities) | later rounds of item 54 in this file |
+| 26c-32 | new files or rounds after 1134 (item 54, average-case negation-limited bounds) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -956,3 +959,17 @@ that is not an auditor commit.
   Section 2 reproduced by audits/scripts/audit_r1127_slice_min.c (gcc, 18 s; reusable: exact minimum circuit size of
   every 4-variable function up to 6 general or 7 monotone gates by plain enumeration). No shared-file entry.
   Row 26c-29 = whatever the research session adds after round 1127: first item of run 63.
+- 2026-12-06, run 63: new since run 62: rounds 1128 to 1134 (items 52, 53 of the research queue closed, item 54 opened).
+  Three files. Item 26c-29 = proofs/SLICE_FUNCTIONS_CLAUDE.md Sections 3 to 5: no gap found, four MINOR. Item 26c-30 =
+  proofs/CLIQUE_SLICE_KW_CLAUDE.md: ERROR in Lemma EMB (R261): balancing by copies of (z_i OR NOT z_i) does nothing
+  (weights 15, 17 on a two-clause example); repaired by copy variables (k = s + 2N + 1, m <= 1 + 3s + 4N); GAP in the
+  range paragraph repaired (C(k,2) + N(k-4) <= e < t); Lemma SK no gap found (negated-literal leaf added); fooling sets
+  of KW games are <= n. Item 26c-31 = proofs/AVG_NEGATION_CLAUDE.md: no gap found, one MINOR. Short entries appended to
+  AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md (R261 only). Script: audits/scripts/audit_r1128_r1134_slices_emb.py (modes
+  emb, sk, cs, fool; 2 s in total; reusable: build/graph = clause-literal clique reduction with labelled edges,
+  has_clique = generic bitmask clique search, exact formula sizes (leaves) of all functions on 4, 5 variables up to 5
+  leaves, turan). Setup: 'git checkout -B main origin/main', 'git fetch --unshallow origin main'; add_repo not available.
+  Lesson: when a construction says "balance by adding X", compute the balance on a two-clause example before reading on.
+  Next: new rounds or files first (item 54: AVG_NEGATION_CLAUDE.md will grow), then SLICE_STRENGTH_FQ_CLAUDE from line 233
+  in slices of 300 to 400 lines (its auditor revisions are at its end: read them first), then the rest of row 26c-5 and
+  items 27 to 29.
