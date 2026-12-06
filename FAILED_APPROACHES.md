@@ -997,3 +997,6 @@ k = 6), so ORs of clique indicators over all vertex sets of a size are identical
 sets are negligible (Lemma RC); the classical approximation method (per-input errors on sparse/complete test laws) has
 no handle here. Needed instead: count-based approximators with per-critical-pair error (C1179). Details:
 proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 38.
+
+## F164 (round 1181): uniform host-domination constant for (k-1)-colourable patterns (uniform Conjecture PC)
+Bridge patterns P_N (two complete (k-1)-partite blocks with a big part of size N joined by an edge between the big parts) have C_{P_N} of order (alpha/x)^N / N (R270), so no constant bounds C_P over all (k-1)-colourable patterns, and (*) cannot hold with C = polyloglog(n) for all circuits of size n^(omega(log log log n)). The target must be (*) with C(s) of size (alpha/x)^(O(log s / log n)). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 40.

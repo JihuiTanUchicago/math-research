@@ -1563,3 +1563,44 @@ order; the error terms are the same as in R268's saturation argument and are not
 Bearing: direct but calibration-level: (*) and C1179 survive an empirical search over three circuit families and
 depths 1-3; the remaining gap is entirely the approximation step (circuits whose gates are not count thresholds with
 Gaussian counts, e.g. narrow critical gates of Lemma HYB).
+
+## 40. Round 1181: adversarial patterns: the host-domination constant of (k-1)-colourable patterns grows exponentially with pattern size (Lemma BR, R270; F164)
+Setting: first-order constant of a count test [#copies of P >= c] (Lemma KC regime, limit m -> infinity), with part
+weights w_0 = alpha (giant), w_i = x = (1 - alpha)/q (i = 1..q), h = 1 - alpha^2 - q x^2:
+  C_P = [sum_{ab in E(P)} M_G(ab) / alpha^2] / [e(P) hom_w(P) / h],
+M_G(ab) = weighted colourings of V(P) proper on P - ab with a, b both giant, hom_w(P) = weighted proper colourings.
+Computation 1 (experiments/s41/r1181_pattern_sup.py, output r1181_out.txt): exhaustive over all connected graphs on
+<= 7 vertices with chi <= k - 1. Maximum C_P by number of vertices: k = 5, alpha = 0.5: 1.000, 1.200, 2.000, 1.778,
+1.917, 2.880 (2..7 vertices); k = 6, alpha = 0.5: max 2.200; k = 6, alpha = 0.75: max 1.800.
+Computation 2 (r1181_pattern_climb.py, output r1181_climb_out.txt; hill climbing, lower bounds): k = 5, alpha = 0.5:
+3.963 (8 vertices), 5.228 (9 vertices); k = 6: 2.327 (8 vertices). Growth with |P| suggested a structural family:
+Lemma BR (bridge patterns). Let A_N be the complete (k-1)-partite graph with one part of size N (containing a) and
+k - 2 singleton parts, B_N a disjoint copy (containing b), P_N = A_N + B_N + ab. Then chi(P_N) = k - 1 and
+  C_{P_N} >= h (alpha/x)^(N-1) / (alpha^2 q (q + 2) e(P_N)),   e(P_N) = 2(N(k-2) + C(k-2, 2)) + 1,
+so C_{P_N} grows like (alpha/x)^N / N (alpha/x = q alpha/(1 - alpha) >= q >= 2).
+Proof. Proper colourings of a block: the big part gets one colour, the singletons the other k - 2 colours bijectively,
+so the block weight is W_g = (k-2)! alpha^N x^(k-2) if the big part is giant and W_s = (k-2)! x^N alpha x^(k-3) for each
+of the q small colours; W_g / W_s = (alpha/x)^(N-1) >= 1. In P_N, a and b must get different colours, so
+hom_w(P_N) = (W_g + q W_s)^2 - W_g^2 - q W_s^2 <= 2q W_g W_s + q^2 W_s^2 <= q (q + 2) W_g W_s. The bridge term alone gives
+M_G(ab) / alpha^2 >= W_g^2 / alpha^2 (both big parts giant; every other summand is >= 0). Divide. []
+Computation 3 (r1181_bridge_family.py, output r1181_bridge_out.txt; exact C_{P_N}): k = 4, alpha = 0.5: 1.488, 1.545,
+1.778, 2.260, 3.136 (N = 1..5, |P| = 6..14); k = 5: 1.863, 1.947 (N = 1, 2). The ratio of consecutive values approaches
+alpha/x = 2 at k = 4, as the lemma predicts.
+Mechanism. Each block wants its big part in the giant colour (weight ratio (alpha/x)^N); the bridge ab forbids both
+at once in X, but a giant-internal pair e = ab allows exactly that. So a pattern can 'amplify' the giant direction by
+the weight of a large forced colour class. This is a (k-1)-colourable analogue of CLIQUE_k's infinite ratio, damped
+only by the pattern size.
+Consequences. (1) F164: no uniform version of Conjecture PC: sup_P C_P over (k-1)-colourable patterns with |P| <= t is
+at least (alpha/x)^(t/2 - O(k)) / t. R268 / R269 hold with max C_P over the patterns actually used, so they are at the
+B-scale only for patterns of size O(log log log n / log(alpha/x)) (C_P = polyloglog), plus the R269 depth condition.
+(2) First-order size calibration: [#copies of P_N >= c] has a monotone circuit of size n^(O(N)) (AND terms for copies,
+then a monotone threshold over n^(O(N)) inputs via a sorting network), and its discrepancy is about C_{P_N}/n. So for
+size s = n^(t) the CLIQUE witness can at best give discrepancy (alpha/x)^(Omega(t)) / n: host domination (*) with
+C = polyloglog(n) can hold at most for s <= n^(O(log log log n)), and in general (*) must be stated with
+C(s) >= (alpha/x)^(Omega(log s / log n)). This does not contradict milestone B (a superpolynomial bound needs every
+fixed polynomial size only), but it caps what the giant-part witness can certify at n^(Theta(log log log n)) at the
+B-scale and tells the proof of (*) / C1179 which form the constant must take.
+Bearing: direct (a sharp quantitative limit of route (a) and the corrected form of the target inequality; no violation
+of (*) for any fixed polynomial size).
+Literature: web search found no prior statement of this colouring-weight amplification for planted-edge increments
+(closest: colour-critical graphs and supersaturation, Turan numbers of K_{s,t} plus an edge); recorded as new.

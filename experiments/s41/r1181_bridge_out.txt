@@ -1,0 +1,7 @@
+k=4 alpha=0.5 N=1 |P|=6 e(P)=7: C_P=1.488; (alpha/x)^N=2.0; C_P*e(P)/(alpha/x)^N=5.208
+k=4 alpha=0.5 N=2 |P|=8 e(P)=11: C_P=1.545; (alpha/x)^N=4.0; C_P*e(P)/(alpha/x)^N=4.250
+k=4 alpha=0.5 N=3 |P|=10 e(P)=15: C_P=1.778; (alpha/x)^N=8.0; C_P*e(P)/(alpha/x)^N=3.333
+k=4 alpha=0.5 N=4 |P|=12 e(P)=19: C_P=2.260; (alpha/x)^N=16.0; C_P*e(P)/(alpha/x)^N=2.684
+k=4 alpha=0.5 N=5 |P|=14 e(P)=23: C_P=3.136; (alpha/x)^N=32.0; C_P*e(P)/(alpha/x)^N=2.254
+k=5 alpha=0.5 N=1 |P|=8 e(P)=13: C_P=1.863; (alpha/x)^N=3.0; C_P*e(P)/(alpha/x)^N=8.074
+k=5 alpha=0.5 N=2 |P|=10 e(P)=19: C_P=1.947; (alpha/x)^N=9.0; C_P*e(P)/(alpha/x)^N=4.111
