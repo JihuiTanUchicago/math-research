@@ -2569,3 +2569,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1223 (item 64): computations r1223 / r1223b (random Cayley hosts: saturation vs elevation); F171; C1222 withdrawn in the uniform-planting form; MILESTONE_B_FILTERS Section 82.
 - Round 1224: computation r1224 (elevation grows with r on the saturated class); R294 (Lemma BT, blob trade-off); item 64 closed, item 65 opened (planted-clique witnesses); pequalnp recheck (e52b39c, nothing relevant); MILESTONE_B_FILTERS Section 83.
 - Round 1225 (item 65): R295 (Lemma SLC, slice reduction in total-variation form; Proposition EC); C1225 (planted-clique slice target); MILESTONE_B_FILTERS Section 84; LITERATURE Amano-Maruoka, BCOST.
+- Round 1226 (item 65): computation r1226 (natural statistics under the density mixture); R296 (Lemma HYB, hybrid slack); C1225 corrected to polynomial size; MILESTONE_B_FILTERS Section 85.

@@ -3333,3 +3333,32 @@ across the planted edges or a pair target of order (log n)^(o(1)) / (k^2 n). Thi
 must add to the pair results.
 Bearing: direct (the slice reduction for planted cliques in total-variation form, the necessity of the density mixture,
 and the exact per-slice target scale).
+
+## 85. Round 1226 (item 65): natural statistics under the mixture (computation), the hybrid slack (Lemma HYB, R296), and the size class of C1225 (correction)
+Computation (experiments/s41/r1226_mixture_stats.py, r1226_out.txt; p0 = 0.5, Delta = 0.1, p = 0.55, k = ceil(2 log n /
+log(1/0.6)) + 2; paired coupling for the planted shift E[Delta S], coupled finite difference for mu'(p); advantage of the
+best threshold test estimated as E[Delta S] / (Delta mu'(p)), the equivalent density shift divided by Delta, valid when the
+per-p fluctuations of S are smooth). n * advantage:
+  n = 400 (k = 26): edges 7.233, sum deg^2 7.353, triangles 7.562, max degree 26.86, #(deg >= theta) 16.22;
+  n = 800 (k = 29): 4.542, 4.567, 4.625, 12.69, 6.455;
+  n = 1600 (k = 31, 12 samples only): 2.647, 2.642, 2.649, 0.8696, 3.863.
+The global counts agree to first order (equal n * advantage, about k^2 / (2 Delta n) as predicted: the planted clique acts
+as a density shift of C(k,2)(1 - p)/C(n,2)), and decrease like k^2 / n; the degree-tail statistics are larger at small n
+but also decrease (the max-degree value at n = 1600 rests on 12 samples). No natural statistic approaches the per-slice
+scale (log n)^(o(1)) / n; all are O(k^2 / n) times that scale.
+Lemma HYB (hybrid decomposition and slack). Order the planted pairs e_1, ..., e_K (K = C(k,2), uniformly random order),
+H_j = X + e_1 + ... + e_j. For monotone m: E m(Y) - E m(X) = sum_j E[piv_j], piv_j = 1[m(H_j + e_(j+1)) = 1 > m(H_j)]
+(telescoping; each step adds one pair). Under the mixture the average pair influence in G(n, p) integrates to
+(1/Delta) int sum_e Inf_e dp / C(n,2) <= 1/(Delta C(n,2)). Hence if E[piv_j] <= C_n / (Delta C(n,2)) for all j (planted-edge
+influence at most C_n times the average), then advantage <= C(k,2) C_n / (Delta C(n,2)) ~ C_n k^2 / (Delta n^2), and the
+per-slice target (log n)^(o(1)) / n holds as soon as C_n <= Delta n (log n)^(o(1)) / k^2. []
+So on the planted-clique witness the elevation of planted-edge influences may be as large as Delta n / k^2 (polynomial in
+n), whereas the single-pair witnesses of items 60-64 needed elevation at most polyloglog: the planted-clique target is
+weaker by a factor about n / polylog. (The comparison is between the hybrid measures H_j and G(n, p); a planted edge that
+closes many partial cliques may be strongly elevated, which is exactly what CLIQUE-like circuits exploit.)
+Correction to C1225 (size class). C1225 as written ('size 2^polylog') is FALSE: the monotone circuit for CLIQUE_k has size
+O(n^k k^2) = 2^(O(log^2 n)) and advantage 1 - o(1). The per-slice target only needs monotone circuits of size
+n^(O(1)) 2^(O(t)) = n^(O(1)) for t <= log2 n, so C1225 is restated with size n^(O(1)) (equivalently n^c for every fixed c,
+with constants allowed to depend on c).
+Bearing: direct (the planted-clique target has polynomial slack in the elevation of planted-edge influences; the natural
+statistics are far below the target; the size class is polynomial).
