@@ -16,3 +16,12 @@ quantities capped at n or n^(floor(d/2)); none of them can certify the tensor ra
 superpolynomial algebraic lower bounds. Item 56 must look for a non-flattening measure. Literature check pending
 (rank-method barriers of Efremenko-Garg-Oliveira-Wigderson, Alexeev-Forbes-Tsimerman explicit tensor-rank bounds:
 to be confirmed by web search before use). Bearing: direct (negative, scoping).
+
+## Auditor revision (2026-12-06, second AI audit, run 66)
+Scope: whole file (round 1144, blob ace66ec840). No original text changed. Lemma ST (a), (b), (c): second AI audit: no
+gap found. MINOR: (1) in (a) the decomposition f = sum_i x_i f_i should be justified by assigning every monomial to its
+least variable (valid over every field); Euler's identity sum_i x_i df/dx_i = d f is useless when the characteristic
+divides d. (2) "Raz's route" gives superpolynomial FORMULA lower bounds (tensors of order r <= log n / log log n and
+rank n^(r(1 - o(1)))), so F151 concerns formula size / VP_e, not VP versus VNP directly. The literature items marked
+"to be confirmed" in the file remain unconfirmed.
+

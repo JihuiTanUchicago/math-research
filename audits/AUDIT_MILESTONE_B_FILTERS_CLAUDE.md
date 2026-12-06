@@ -47,3 +47,59 @@ any polynomial threshold circuit suffices).
 
 Section 7 (Lemmas TW, DEL, HYB) and later rounds; an explicit gate count of the monotone separator; whether (g2) can
 be sharpened when the edge-count law is broad but concentrated (mass outside W weights <= delta gives 2 W eps + 2 delta).
+
+## Audit pass 2026-12-06 (run 66): Sections 7 to 12 (rounds 1148 to 1153)
+
+Audited blob: d817482e71 (commit 0773978, HEAD 6e2b7db). Scope: Section 7 (Lemmas TW, DEL, HYB), Section 8 (F152
+consequences), Section 9 (Lemma DC), Section 10 (Lemmas PN, SLS, Corollary F154), Section 11 (Lemmas SAND, BB2, ASM,
+SLS-b, corollary), Section 12 (Theorem BAND = R262, size-deficit corollary). Read completely. NOT checked: the
+literature attributions (Kardes Thm 5.2, Fischer / Beals-Nishino-Tanaka inverter size, R255 itself: audited in run 61),
+the Fischer inverter was not implemented, the calibration computation r1149 and the triangle sd computation r1150 were
+not re-run, the "neutrality in expectation" paragraph of Section 10 is declared heuristic by the file and was only read.
+
+### Findings
+
+- Lemma TW: OK. The flip of x_uv in the classes of u and v preserves agreement on every shared variable and changes
+  both parities (B simple). Lemma DEL: OK (K(B, c) and K(B, c + e_v) are EQUAL outside class(v)). Lemma HYB: OK
+  (E g(P^(-C)) = E g(N^(-C)) because the two graphs with the edges at one class removed are isomorphic).
+- Section 8: OK. MINOR: "decidable by Gaussian elimination" presupposes the decoding of the relabelled graph (run 65).
+- Section 9, Lemma DC: arithmetic OK; MINOR / heuristic: (i) advantage = shift / sd without a local limit argument,
+  (ii) the chain P_{i+1} = N_i + ab does not keep a G(m, p) background. Triangle shift rederived by hand:
+  -(k-2) - (m-k)p^2 - (m-2)p^2 + 2[(k-2)p + (m-k)p^2] = -(k-2)(1-p)^2 up to O(p^2) terms. Var of the triangle count
+  ~ (m^4/2) p^5 (1-p): agrees. Not used later (superseded by F154).
+- Lemma PN: OK (coefficient of x_aw x_bw is [ab in H]). Lemma SLS: OK (direct from g_w; MINOR wording "(g1)").
+- Corollary F154: OK. (b) max slice mass of Bin(n, p) is >= 1.13 / m (mode mass). MINOR: "almost surely".
+- Lemma SAND: OK. Lemma BB2: OK (types (1,1), (1,0), (0,0) on both slices; only (1,0) is ambiguous). Lemma ASM: OK at
+  function level; NOT-gate count quoted from Fischer. Corollary (a): arithmetic OK with R255 (n/b <= c m / (log m)^4.5).
+  Corollary (b): MINOR, the hard band has width 2^(g+1), not 2^(g - O(1)) (mode nots). Lemma SLS-b: OK.
+- Theorem BAND: OK, see the test. Size recursion gives an extra factor (1 + 1/n). Corollary: MINOR, b = 2^(g+1).
+  (b), (c) of the corollary: arithmetic OK.
+
+### Tests
+
+    python3 audits/scripts/audit_r1148_r1153_bands.py tw      (0.2 s)
+    K33 / Petersen / cubic12 / cubic16: TW flip map is an isomorphism and DEL holds as labelled equality: 6 / 6 trials each
+    python3 audits/scripts/audit_r1148_r1153_bands.py band    (2.4 s)
+    {'two_sided': 53, 'funcs': 120, 'sand': 960, 'bands': 3360, 'band_fail': 0, 'mono_fail': 0, 'bb2': 840, 'bb2_obstructed': 134, 'asm': 360}
+    python3 audits/scripts/audit_r1148_r1153_bands.py nots
+    n = 10^6, g = 4: (b, ceil(log2(n/b+1)), log2 n - g) = (8, 17, 15.93), (16, 16, 15.93), (32, 15, 15.93)
+    python3 audits/scripts/audit_r1148_r1153_bands.py mass
+    m * max mass = 1.13 (p = 0.5), 1.88 (p = 0.9), 5.68 (p = 0.99), m = 50 to 400
+    Author scripts re-run, outputs identical to the stored ones: experiments/s40/r1148_cfi_checks.py (75 s),
+    s41/r1151_neutral_gadgets.py (1 s), s41/r1152_band_blackbox.py (3 s), s41/r1153_band_construction.py (3 s).
+
+A first version of the band test used only minterm DNFs and plain decision trees; for these D_v <= f everywhere, the
+BB2 obstruction never occurs and BAND is trivial. The final version adds mixed OR/AND-form Shannon trees with DNF or
+CNF leaves, which give genuine two-sided slack (53 of 120 functions).
+
+### Verdict
+
+Second AI audit: no gap found in Lemmas TW, DEL, HYB, PN, SLS, SAND, BB2, ASM, SLS-b, Corollary F154 and Theorem BAND
+(R262); two constants corrected by annotation (2^(g+1)). Lemma DC is a heuristic budget, not a proof. Never PROVEN.
+
+### For a later pass
+
+Kardes (Thm 5.2, Section 5) against Theorem BAND when the source is available; an explicit sorted-chain inverter with
+ceil(log2(L + 1)) NOT gates for Lemma ASM; whether the (n+1)^(b-1) factor can be lowered (the n restricted copies share
+most of their structure); later rounds of Section 13 onward.
+

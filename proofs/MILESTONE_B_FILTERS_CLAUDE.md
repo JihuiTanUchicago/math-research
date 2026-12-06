@@ -322,7 +322,7 @@ Corollary (band hardness thresholds). (a) With R255 (CLIQUE(m, (log m)^3) needs 
 at most log2 m - 4.5 log2 log2 m - O(1) NOT gates), ASM gives: some band of width b >= C m (log m)^(4.5) (C an absolute
 constant) on which every monotone circuit agreeing with CLIQUE(m, (log m)^3) has size 2^(Omega((log m)^(3/2))) (the
 assembly overhead is polynomial). (b) Contrapositively, milestone B (superpolynomial size with log2 n - g(n) NOT gates,
-g = o(log log n)) implies that for every such g some band of width 2^(g(n) - O(1)) = (log n)^(o(1)) has superpolynomial
+g = o(log log n)) implies that for every such g some band of width 2^(g(n) - O(1)) [Auditor, run 66: read 2^(g(n) + 1); ASM needs ceil(log2(n/b + 1)) <= log2 n - g, i.e. b >= 2^(g+1) up to rounding; see 'Auditor revision (run 66)'] = (log n)^(o(1)) has superpolynomial
 monotone band complexity for CLIQUE; Berkowitz gives polynomial complexity for b = 1. So the band-hardness threshold b*
 of CLIQUE lies in [2, C sqrt(n) polylog n], and milestone B needs b* <= (log n)^(o(1)).
 Lemma SLS-b (SLS with cheap bands). If f agrees on a band B = [w, w + b) with a monotone circuit of polynomial size,
@@ -362,7 +362,7 @@ Computation (experiments/s41/r1153_band_construction.py, output r1153_out3.txt):
 random two-sided sandwich functions D_v for all v, every band [w, t] (0 <= w < t <= 7) built by downward extension:
 5400 bands checked, 0 failures (agreement on the band and monotonicity).
 Corollary (size-deficit barrier). Let f = CLIQUE or HALF-CLIQUE and suppose a lower bound L(n) holds for circuits with
-log2 n - g(n) NOT gates. If f has general circuits of size s0 = poly(n), Theorem BAND with b = 2^(g - O(1)) gives
+log2 n - g(n) NOT gates. If f has general circuits of size s0 = poly(n), Theorem BAND with b = 2^(g - O(1)) [Auditor, run 66: read b = 2^(g + 1); with b = 2^(g - c) the circuit has about log2 n - g + c NOT gates, too many; the size bound n^(O(2^g)) is unchanged] gives
 circuits with that many NOT gates and size n^(O(2^g)) poly(n). Hence any proof of L(n) > n^(C 2^(g(n))) (C large)
 proves NP not in P/poly. In particular: (a) g = O(1) (log2 n - O(1) NOT gates) can only give polynomial bounds unless
 NP not in P/poly (this case is Kardes's Thm 5.2: monotone functions in P/poly have polynomial circuits with
@@ -381,3 +381,39 @@ NP not in P/poly). Priority: the constant-width case is Kardes's Thm 5.2 (and hi
 in proofs/MONOTONE_SPARSE_HAMMING_BALL_SIMULATION_CHATGPT.md, not readable here); the downward-extension construction
 and the n^(O(b)) trade-off as a barrier for milestone B were not found in this round's search (slice functions,
 multislices in secret sharing, Berkowitz, Wegener) but may be in Kardes Section 5; no priority claimed.
+
+## Auditor revision (2026-12-06, second AI audit, run 66)
+
+Scope: Section 7 (round 1148) and Sections 8 to 12 (rounds 1149 to 1153), blob d817482e71 of commit 0773978. No
+original text was deleted; two bracketed annotations were inserted (Section 11 Corollary (b), Section 12 Corollary).
+Test: audits/scripts/audit_r1148_r1153_bands.py (modes tw, band, nots, mass). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md.
+
+1. Lemmas TW, DEL, HYB (Section 7): second AI audit: no gap found (B simple and connected; in HYB "edges at class(C)
+   removed" leaves 4 isolated vertices, which does not affect the equality of laws). They concern the withdrawn pair.
+2. Section 9, Lemma DC: not a proof but a budget computation resting on two unproved inputs: (i) "advantage of the
+   triangle threshold >= c k (1 - p)^(3/2) / n" is mean shift divided by standard deviation and needs a local limit
+   statement for the triangle count under the coupling; (ii) the chain "P_{i+1} = N_i + ab" does not have a G(m, p_{i+1})
+   background (it is G_i with cd removed and ac, bd added), so the chain as defined is not the family whose statistics
+   are used. The arithmetic (sum eps >= (2/5) c k delta^(5/2), delta = k^(-2/5), k >= (2 ln m)^(5/3), coefficient 2/3)
+   was rechecked: no error. Since the conclusion is an upper bound on what the chain can give and Corollary F154 (b)
+   supersedes it under CLIQUE in P/poly, nothing depends on it. Read "Lemma DC" as "heuristic DC".
+3. Lemma PN: no gap found (needs at least one vertex outside S). Lemma SLS: no gap found; it follows from the
+   function g_w of Lemma SL directly, not from (g1) (which has a factor 2). Corollary F154 (a), (b), (c): no gap
+   found; (b) checked numerically: m * max_w Pr[Bin(n, p) = w] = 1.13, 1.88, 5.68 for p = 0.5, 0.9, 0.99 (mode mass);
+   "f(N_i) = 0 almost surely" holds for the moving-clique chains only with probability 1 - o(1), which changes eps_i
+   by that o(1) term and must be made explicit if the bound is ever used at precision 1/m.
+4. Lemmas SAND, BB2, ASM, SLS-b (Section 11): no gap found. Tested with GENUINE Berkowitz circuits (n = 7, 120 monotone
+   functions, three kinds of circuits with negations at the inputs, 53 of them with two-sided slack): SAND and
+   monotonicity 960/960; the criterion of BB2 agrees with the exact gluing criterion in 840/840 neighbouring pairs,
+   and the obstruction (i) and (ii) does occur for genuine circuits (134 pairs), not only for the random sandwich
+   functions of the author's script. MINOR: Corollary (b), width 2^(g + 1) instead of 2^(g - O(1)) (annotated).
+5. Theorem BAND (R262): second AI audit: no gap found. The proof was checked step by step and the construction was
+   run on genuine Berkowitz circuits: 3360 bands (all 0 <= w < t <= 7, n = 7), 0 failures of agreement or monotonicity.
+   Remarks. (a) The proof uses only D_w = f on slice w, monotonicity of D_w and of f; the sandwich inequalities are not
+   needed. (b) Size: S(w) = (n + 1) S(w + 1) + (2 s0 + O(n^2 log n)) gives the stated bound times (1 + 1/n), harmless.
+   (c) The author's script covers t = 2, ..., 7 only (27 bands per function, 5400 = 200 * 27), not "all 0 <= w < t <= 7".
+   (d) Corollary: b = 2^(g + 1) (annotated); "C large" depends on the exponent of s0, so for bounded g the statement
+   is "superpolynomial", as in (a) of the corollary. (e) The attribution to Kardes (Thm 5.2 and Section 5) was NOT
+   checked: the source is not in the repository.
+Second AI audit: Sections 7, 10, 11, 12 no gap found (two constants corrected); Section 9 is heuristic (see 2).
+

@@ -136,7 +136,7 @@ that is not an auditor commit.
 | 26c-33 | STATE_REGIONS_CLAUDE.md (whole file, rounds 1139 to 1141: Lemmas SR, CH, BB, PREC; 75 lines) | done | 2026-12-06 | blob 593cea0498 before the auditor revision (commit 35ae05e) | SR no gap found (cuts strengthened to monotone size s + T); CH gap repaired (threshold 1/(2K) false, mean eps < 1/K); BB constant corrected (K >= M + 1) | the file will grow (item 55): audit sections after round 1141; n = 5 SAT line not re-run (no pysat) |
 | 26c-35 | STATE_REGIONS_CLAUDE.md Sections 6, 7 (rounds 1142, 1143: Lemma MC1, C1142, Lemma MC2, F150) | done | 2026-12-06 | blob e2887fab3a before the auditor revision of run 65 (commit b0e9ba9) | Lemma MC1: OPEN GAP (triangle shift is (k-2)(1-p)^2, sd has a factor sqrt(1-p); the cap Theta(log log n) is shown only for k = O(log m); void for k >= (ln m)^3); minimiser corrected; Lemma MC2 no gap found | a statistic for complement-sparse random backgrounds; the chain after step 1 |
 | 26c-36 | MILESTONE_B_FILTERS_CLAUDE.md Sections 1 to 6 (rounds 1145 to 1147: Lemmas BAT, CS2, OBS, SCALE, TS, C1147) | done | 2026-12-06 | blob 5510231d19 (commit 3cd4f5a) | BAT, CS2, OBS no gap found; ERROR in Section 6: Tseitin-Karp pairs lie on one slice and are separated by a poly-time decoder, hence by a poly-size monotone circuit (auditor Lemma SL): d_s = 1, C1147 answered NO; new filter: edge counts must spread over ~ n / polylog weights | Lemma SL itself (classical slice argument) by a human; gate count |
-| 26c-37 | MILESTONE_B_FILTERS_CLAUDE.md Section 7 onward (round 1148: Lemmas TW, DEL, HYB; later rounds) and TENSOR_RANK_ROUTE_CLAUDE.md (18 lines, round 1144: Lemma ST, F151) | no | | | | they analyse the pair refuted in row 26c-36 |
+| 26c-37 | MILESTONE_B_FILTERS_CLAUDE.md Sections 7 to 12 (rounds 1148 to 1153: Lemmas TW, DEL, HYB, DC, PN, SLS, F154, SAND, BB2, ASM, SLS-b, Theorem BAND = R262) and TENSOR_RANK_ROUTE_CLAUDE.md (18 lines, round 1144: Lemma ST, F151) | done | 2026-12-06 | blobs d817482e71 (commit 0773978), ace66ec840 (commit af70096), HEAD 6e2b7db | no gap found; two constants corrected (band width 2^(g+1), not 2^(g - O(1))); Lemma DC is heuristic; BAND confirmed on genuine Berkowitz circuits (3360 bands) | Kardes Thm 5.2 / Section 5 against BAND; explicit inverter for ASM; sections after 12 |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -1009,3 +1009,17 @@ that is not an auditor commit.
   Round 1148 (Section 7 of MILESTONE_B_FILTERS_CLAUDE.md) was pushed during the run: not audited, row 26c-37.
   Next: row 26c-37 and new rounds first, then row 26c-34 (ChatGPT notes, two per run), then SLICE_STRENGTH_FQ_CLAUDE
   from line 233, the rest of row 26c-5 and items 27 to 29.
+- 2026-12-06, run 66: new since run 65: rounds 1149 to 1153 (item 57; Tseitin-Karp withdrawn as F152 after run 65;
+  R262 Theorem BAND) and ChatGPT rounds 10 to 16 (7 more notes). Two files. Item 26c-37 = MILESTONE_B_FILTERS_CLAUDE.md
+  Sections 7 to 12 and TENSOR_RANK_ROUTE_CLAUDE.md: no GAP, no ERROR; MINOR only (2^(g+1) twice, Lemma DC heuristic,
+  size factor 1 + 1/n, script covers 27 of 28 bands). Nothing appended to the shared files (no gap, no repair).
+  Script: audits/scripts/audit_r1148_r1153_bands.py (modes tw, band, nots, mass; reusable: karp(Badj, c) with labelled
+  vertices, eval_mixed = circuits with negations at the inputs and two-sided slack, Berkowitz tables D_v, band tables).
+  Setup: repository already cloned; 'git checkout -B main origin/main'; add_repo not available.
+  Lesson: a test of a Berkowitz-type statement with DNF-only circuits is vacuous (D_v <= f everywhere); use mixed
+  DNF/CNF circuits.
+  Next: new rounds first (MILESTONE_B_FILTERS_CLAUDE.md after Section 12, STATUS_ROUTE_B_CLAUDE.md), then row 26c-34
+  (ChatGPT notes, two per run; start with MONOTONE_SPARSE_HAMMING_BALL_SIMULATION_CHATGPT.md and
+  MONOTONE_SPARSE_STRIP_EFFICIENCY_BARRIER_CHATGPT.md, which overlap R262, then the 20 older ones), then
+  SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row 26c-5 and items 27 to 29.
+
