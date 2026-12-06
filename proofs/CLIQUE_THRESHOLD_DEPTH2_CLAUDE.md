@@ -340,3 +340,38 @@ gates >= 2^(-12.07) N^(5/2) / log2(N)^(9/2) and wires >= 2^(-13.07) N^3 / log2(N
 Write-up: papers/clique_threshold_depth2.tex (compiled, 0 errors), using the audit's tighter count for the regular
 padding (a walk vertex of the Lemma 5 graph has non-neighbours in at most 2 classes besides its own, giving
 max(7, omega(G) + 3)) and the corrected vertex count N = 2^k1 + 2^k2 + k(2L+1).
+
+## 13. Round 1103: wires N^(7/2) via two-live-variable survival (R248); limits of the method; item 45 closed
+
+Observation. A restricted bottom gate that depends on exactly one live variable z_i is z_i or its negation; there are at
+most 2k such functions, and the top gate merges duplicates (weights add). So only gates depending on >= 2 live variables
+count beyond 2k.
+
+Lemma A'' . Pr_R[g|R depends on >= 2 live variables] <= sum_{i*} sum_{i' != i*} (f_{i'}/L) * 3(k+1) sqrt(f_{i*})/L
+<= 3(k+1) sqrt(k) f_g^(3/2) / L^2  (f_i = support of g in block i, f_g = sum_i f_i).
+Proof. Dependence on two live variables j_{i*}, j_{i'} requires both in the support and g|R non-constant. Split by the
+block i* attaining the maximal live weight; on that piece the Lemma A' bound min(1, (k+1)/sqrt(p-1)) depends only on
+j_{i*} given the live set, and the indicator [j_{i'} in support] has probability f_{i'}/L independently of j_{i*}.
+Sum, then sum_{i*} sqrt(f_{i*}) <= sqrt(k f_g). QED. Monte Carlo (experiments/s31/r1103_two_live.py, r1103_out.txt):
+k = 2, 3, L = 16..256, f_i from 1 to L: observed probability / bound <= 0.019 in all 24 cells; at f_i = L the observed
+probability decays like 1/sqrt(L) (0.161, 0.068, 0.031 for k = 2).
+
+Theorem (R248). Every LTF o LTF circuit with W wires computing A_{k1,k2,L} has
+  W >= L^(3/2) (T - 2(k+1)^2 - 2k^2(k+1)) / (6 k^2 (k+1)^2).
+Proof. Let S2 be the number of bottom gates of C|R depending on >= 2 live variables; f_R is computed by a top gate over
+<= S2 + 2k distinct non-constant bottom functions, so as in R245, 2E[S2] + 2k >= (T - 2(k+1)^2)/(k(k+1)). By Lemma A''
+and f_g <= kL, E[S2] <= 3(k+1) sqrt(k) sum_g f_g^(3/2)/L^2 <= 3(k+1) k sqrt(L) W / L^2. Rearrange. QED.
+For balanced Andreev (T = kL = n/2) this gives n^(5/2)/polylog wires, the Kane-Williams wire exponent.
+Corollary (Clique). With T ~ N^2/16, L ~ N/(4k): every LTF o LTF circuit deciding K-Clique on N vertices has
+Omega(N^(7/2)/log^(11/2) N) wires = Omega(M^(7/4)/polylog M). This supersedes the wire part of R246 (N^3); also under the
+regular promise (R247 padding).
+
+Limits of the method (FAILED_APPROACHES F138). Any argument of the form "block restriction + counting a random k-bit
+function" applied to an address function g that is a projection of K-Clique on N vertices gives at most
+T sqrt(L) polylog gates and T L^(3/2) polylog wires, because (a) Lemma A is tight up to polylog (a majority gate on one
+block survives with probability Theta(1/sqrt L)), so the shrinkage cannot beat 1/sqrt(L); (b) the restricted function
+has at most T = 2^k truth-table bits, all of which must be edge or vertex variables, so T <= C(N,2) + N; (c) Lemma 2
+(DNF ceiling) forces kL <= N + k. Hence this route is capped at N^(5/2) polylog gates and N^(7/2) polylog wires for
+Clique; R245 and R248 reach these caps up to polylog factors. Going beyond needs either depth >= 3 or a different
+restricted object (not a random function on k = O(log N) live bits).
+Item 45 closed (10 rounds; R241-R248).

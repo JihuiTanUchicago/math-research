@@ -802,3 +802,11 @@ Q-versus-C gap is unbounded, R239). What was obtained instead is the exact answe
 algebras with at most two factors (R239, R240) and exhaustive F_2 evidence for the additivity conjecture C1090 (F_4^3:
 Q = 3, size 4 refuted exhaustively with orbit pruning, experiments/s30/r1093_f4cube.py; larger m >= 3 cases time out).
 Item 44 closed at round 1093 (6 of 10 rounds used). Details: proofs/SUBRANK_Q_THRESHOLD2_CLAUDE.md, Sections 4-8.
+
+## F138 (round 1103): block restriction plus counting is capped at N^(5/2) gates and N^(7/2) wires for Clique (queue item 45)
+For an address function that is a projection of K-Clique on N vertices, the Kane-Williams-type argument (random block
+restriction, then counting LTF o LTF circuits on the k live bits against a random truth table) gives at most
+T sqrt(L) polylog gates and T L^(3/2) polylog wires: the one-block shrinkage 1/sqrt(L) is tight (majority on one block),
+T <= C(N,2) + N (every truth-table bit is an input), and kL <= N + k (DNF ceiling, R241 Lemma 2). R245 (gates) and R248
+(wires) reach these caps up to polylog factors, so further progress for Clique needs depth >= 3 or a different restricted
+object. Item 45 closed. Details: proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md, Section 13.

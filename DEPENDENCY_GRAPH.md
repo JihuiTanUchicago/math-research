@@ -663,3 +663,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R245 <- Erdos-Littlewood-Offord inequality (classical), counting of threshold functions (classical), R244 (i) projection (Lemma 5); replaces the H_KW hypothesis of R244 (ii).
 - R246 <- R245 (counting step, projection), Lemma A' (Erdos-Littlewood-Offord, support refinement).
 - R247 <- R245, R246, R242 padding (with triangles in Z, Z'), Lemma 5.
+- R248 <- R245 (counting, projection), Lemma A'' (Erdos-Littlewood-Offord, support refinement, literal merging), R247 padding for the regular version.

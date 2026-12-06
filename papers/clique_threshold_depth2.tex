@@ -7,7 +7,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\LTF}{\mathsf{LTF}}
-\title{Clique Requires $N^{5/2-o(1)}$ Gates and $N^{3-o(1)}$ Wires\\ in Depth-Two Threshold Circuits}
+\title{Clique Requires $N^{5/2-o(1)}$ Gates and $N^{7/2-o(1)}$ Wires\\ in Depth-Two Threshold Circuits}
 \author{} % deliberately empty: author line is an open decision of the repository owner
 \date{Draft, December 2026. All results PENDING AUDIT (see Section~8).}
 \begin{document}
@@ -16,7 +16,7 @@
 \begin{abstract}
 We show that every depth-two linear threshold circuit ($\LTF\circ\LTF$, arbitrary real weights) deciding whether an
 $N$-vertex graph contains a clique of size $K=\Theta(N)$ has $\Omega(N^{5/2}/\log^{9/2}N)$ gates and
-$\Omega(N^{3}/\log^{9/2}N)$ wires, i.e.\ $\Omega(M^{5/4}/\mathrm{polylog}\,M)$ gates and $\Omega(M^{3/2}/\mathrm{polylog}\,M)$
+$\Omega(N^{7/2}/\log^{11/2}N)$ wires, i.e.\ $\Omega(M^{5/4}/\mathrm{polylog}\,M)$ gates and $\Omega(M^{7/4}/\mathrm{polylog}\,M)$
 wires in the number $M=\binom N2$ of input bits. The bounds also hold under the promise that the graph is
 $\frac{N-1}{2}$-regular with exactly half of all edges. The proof stores the truth table of an Andreev-type address
 function on the \emph{edges} between two address classes, so that a graph on $N$ vertices carries a truth table of
@@ -145,10 +145,30 @@ $\mathbb Es'\le\frac{3(k+1)}{L}\sum_g\sum_i\sqrt{f_{g,i}}\le\frac{3(k+1)\sqrt k}
 For the balanced function ($T=kL$) Theorem~\ref{thm:gates} gives $n^{3/2}/\log^{9/2}n$ gates (Kane--Williams:
 $n^{3/2}/\log^3n$) but Theorem~\ref{thm:wires} only $n^2/\mathrm{polylog}$ wires (Kane--Williams: $n^{5/2}/\mathrm{polylog}$).
 
+
+\begin{lemma}\label{lem:Atwo}
+$\Pr_R[g|_R\text{ depends on}\ge2\text{ live variables}]\le\sum_{i^*}\sum_{i'\ne i^*}\frac{f_{i'}}{L}\cdot\frac{3(k+1)\sqrt{f_{i^*}}}{L}\le\frac{3(k+1)\sqrt k\,f_g^{3/2}}{L^2}$, $f_g=\sum_if_i$.
+\end{lemma}
+\begin{proof}
+Both live variables must lie in the support and $g|_R$ must be non-constant. On the piece where block $i^*$ attains the
+maximal live weight the bound of Lemma~\ref{lem:Aprime} depends only on $j_{i^*}$, and $[j_{i'}\in\mathrm{supp}]$ has
+probability $f_{i'}/L$ independently.
+\end{proof}
+\begin{theorem}\label{thm:wires2}
+Every $\LTF\circ\LTF$ circuit computing $A$ has $W\ge L^{3/2}(T-2(k+1)^2-2k^2(k+1))/(6k^2(k+1)^2)$ wires.
+\end{theorem}
+\begin{proof}
+A restricted bottom gate depending on one live variable is a literal; at most $2k$ distinct ones exist and the top gate
+merges duplicates. With $S_2$ the number of gates depending on $\ge2$ live variables, as in Theorem~\ref{thm:gates},
+$2\mathbb ES_2+2k\ge(T-2(k+1)^2)/(k(k+1))$, and by Lemma~\ref{lem:Atwo} with $f_g\le kL$,
+$\mathbb ES_2\le3(k+1)k\sqrt L\,W/L^2$.
+\end{proof}
+For the balanced function this recovers the Kane--Williams wire exponent $n^{5/2}$ up to polylogarithmic factors.
+
 \section{Consequences for Clique}
 \begin{corollary}\label{cor:clique}
 Every $\LTF\circ\LTF$ circuit deciding $K$-Clique on $N$-vertex graphs, $K\sim N/4$, has $\Omega(N^{5/2}/\log^{9/2}N)$ gates
-and $\Omega(N^3/\log^{9/2}N)$ wires. Explicitly, for the parameters $k_1=k_2=k/2$, $L=\lfloor2^{k/2}/k\rfloor$, $k$ even,
+and $\Omega(N^{7/2}/\log^{11/2}N)$ wires (Theorem~\ref{thm:wires2}; the explicit wire constant below refers to Theorem~\ref{thm:wires}). Explicitly, for the parameters $k_1=k_2=k/2$, $L=\lfloor2^{k/2}/k\rfloor$, $k$ even,
 $20\le k\le1000$: gates $\ge2^{-12.07}N^{5/2}/\log_2^{9/2}N$ and wires $\ge2^{-13.07}N^3/\log_2^{9/2}N$.
 \end{corollary}
 \begin{proof}
@@ -182,6 +202,10 @@ $Z$-cliques reach $K+3$.
 Checks: exhaustive or random-sample verification of Lemma~\ref{lem:proj} and Theorem~\ref{thm:regular} for small parameters
 (\texttt{experiments/s31/r1098\_unbalanced.py}, \texttt{r1101\_regular\_unbalanced.py}); exact rational checks of
 Lemma~\ref{lem:A} in 81 cases by an independent audit script.
+
+\paragraph{Limits.} The argument is capped at $T\sqrt L$ gates and $TL^{3/2}$ wires up to polylogarithmic factors: the
+one-block shrinkage $1/\sqrt L$ is tight (majority on one block), $T\le\binom N2+N$, and $kL\le N+k$ by
+Lemma~\ref{lem:ceiling}. For Clique these caps are $N^{5/2}$ gates and $N^{7/2}$ wires, reached up to polylog factors.
 
 \section{Small-weight models}
 With an edge-partitioned projection of inner product into Clique on $6m$ vertices and Forster's sign-rank bound, a top

@@ -397,7 +397,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    Round 1090: the bounded-list question is answered negatively by R239 (field multiplication of degree n: Q_Q = ceil(n/2),
    Q_C = n, gap unbounded); remaining budget goes to C1090 (etale additivity) and a decision procedure at threshold 3.
 
-45. ACTIVE from round 1094 (budget 10 rounds, 1094-1103): Clique against depth-two threshold circuits (LTF o LTF, MAJ o LTF,
+45. CLOSED round 1103 (R241-R248; limits in F138: block restriction + counting caps at N^(5/2) gates and N^(7/2) wires for Clique, both reached up to polylog). Was: ACTIVE from round 1094 (budget 10 rounds, 1094-1103): Clique against depth-two threshold circuits (LTF o LTF, MAJ o LTF,
    LTF o MAJ) by projections and beyond; reference: pequalnp CircuitLowerBounds fronts (L297-L299). Topic check: depth-two
    threshold circuits are the frontier model for explicit lower bounds; round 1094 transfers Kane-Williams to Clique
    (R241) and shows projections saturate at N^(3/2) gates; remaining targets: (a) the same bounds under the regular-graph
