@@ -3963,3 +3963,25 @@ Literature: monotone total influence <= Inf(MAJ) ~ sqrt(2N/pi) at p = 1/2 and C_
 Boolean Functions; Garban-Steif, Lectures on noise sensitivity, Exercise III.5); Russo-Margulis formula.
 Bearing: direct: (SPR) reduces to the relative cherry condition N * int (CH + MC') <= tau (1 + Delta I(m)); absolute and
 budget-free forms are refuted by max degree (F174).
+
+## 101. Round 1241 (item 66): star-local functions against the relative condition of Lemma RCH (computation and heuristic)
+Computation (experiments/s41/r1241_star_local.py, r1241_out.txt; exact binomials; p = 0.55, Delta = 0.1, tau = 1; binomial
+planting a = kappa/n; planted Pr = (1 - a) T(p') + a T(p' + (1 - p') a), random T(p); worst ratio over thresholds of
+N * (planted - random) at delta = 0 against the RCH allowance 1 + Delta I(m)):
+  single-vertex threshold [deg(1) >= th]: worst ratio 266.9 (n = 100), 674.8 (1000), 760.4 (10^4), 592.2 (10^5), 382.9 (10^6);
+  max N * defect 331.3, 1250, 2906, 5466, 9165;
+  [|N(1) cap A| >= th], |A| = n/kappa: ratios 14.64, 34.7, 44.91, 42.06, 30.53; |A| = sqrt(n): 35.45, 32.46, 20.35, 9.889, 4.07.
+Heuristic formula. For a single-vertex star threshold with tail T(theta) and gain g = kappa(1 - p) of a planted vertex, the
+planted-minus-random difference is a T(theta) (g z / sigma)^2 / 2 to second order (first orders matched), the allowance is
+1 + Delta n T z/sigma, and the worst threshold (allowance about 2) gives ratio about kappa^3 (1 - p)^2 z / (4 Delta sigma), with
+sigma = sqrt(n p (1 - p)): about 463 at n = 10^6 (computed 382.9). Hence star-local functions satisfy the RCH condition only
+for sqrt(n) >> kappa^3 z / Delta, i.e. n >> (log n)^7 times constants (about n >= 10^15 for these parameters); the ratio decays
+like (log n)^3.5 / sqrt(n), the same rate as Sections 91, 94 and 100. Variants restricted to a fixed set A are smaller and
+decay (|A| = sqrt n: 35.45 -> 4.07).
+Reading. No star-local candidate violates the relative condition asymptotically; all violate it at computable sizes by up to
+about 760 (single-vertex degree threshold), with the universal second-order rate kappa^3 z/(Delta sigma). A violation would
+need a polynomial-size monotone function whose second star derivative exceeds its first edge derivative by much more than the
+degree scale sigma (sharpness at scale O(1) in one vertex's degree while the global influence stays small); for degree-sequence
+functions the binomial smoothing at scale sigma prevents this.
+Bearing: calibration for (SPR) / C1229 (no asymptotic counterexample among star-local functions; the binding rate is
+(log n)^3.5 / sqrt(n)).

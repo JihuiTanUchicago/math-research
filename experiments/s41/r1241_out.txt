@@ -1,0 +1,15 @@
+n=100 kappa=21 deg(1): max N*defect=331.3; at worst ratio th=63: N*defect=322.7, allowance=1.209, ratio=266.9
+n=100 kappa=21 |N(1) cap A|, s=n/kap: max N*defect=15.62; at worst ratio th=4: N*defect=15.62, allowance=1.067, ratio=14.64
+n=100 kappa=21 |N(1) cap A|, s=sqrt n: max N*defect=39.38; at worst ratio th=8: N*defect=39.38, allowance=1.111, ratio=35.45
+n=1000 kappa=30 deg(1): max N*defect=1250; at worst ratio th=576: N*defect=1106, allowance=1.639, ratio=674.8
+n=1000 kappa=30 |N(1) cap A|, s=n/kap: max N*defect=42.69; at worst ratio th=22: N*defect=42.69, allowance=1.23, ratio=34.7
+n=1000 kappa=30 |N(1) cap A|, s=sqrt n: max N*defect=40.17; at worst ratio th=21: N*defect=39.06, allowance=1.203, ratio=32.46
+n=10000 kappa=39 deg(1): max N*defect=2906; at worst ratio th=5590: N*defect=1943, allowance=2.555, ratio=760.4
+n=10000 kappa=39 |N(1) cap A|, s=n/kap: max N*defect=75.08; at worst ratio th=151: N*defect=72.24, allowance=1.608, ratio=44.91
+n=10000 kappa=39 |N(1) cap A|, s=sqrt n: max N*defect=29.22; at worst ratio th=61: N*defect=29.18, allowance=1.434, ratio=20.35
+n=100000 kappa=48 deg(1): max N*defect=5466; at worst ratio th=55328: N*defect=2298, allowance=3.881, ratio=592.2
+n=100000 kappa=48 |N(1) cap A|, s=n/kap: max N*defect=114.1; at worst ratio th=1180: N*defect=92.6, allowance=2.202, ratio=42.06
+n=100000 kappa=48 |N(1) cap A|, s=sqrt n: max N*defect=17.36; at worst ratio th=186: N*defect=15.74, allowance=1.592, ratio=9.889
+n=1000000 kappa=57 deg(1): max N*defect=9165; at worst ratio th=551194: N*defect=2105, allowance=5.498, ratio=382.9
+n=1000000 kappa=57 |N(1) cap A|, s=n/kap: max N*defect=160.9; at worst ratio th=9767: N*defect=95.95, allowance=3.143, ratio=30.53
+n=1000000 kappa=57 |N(1) cap A|, s=sqrt n: max N*defect=9.185; at worst ratio th=572: N*defect=8.116, allowance=1.994, ratio=4.07
