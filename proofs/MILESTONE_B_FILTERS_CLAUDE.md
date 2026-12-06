@@ -3038,3 +3038,88 @@ balanced (Pr[D = 0] bounded below), which is the regime of C1179 (ell = O(1) the
 Bearing: direct (the DNF case of (H2) on VTW reduces to choosing a grouping with small pairwise dependency mass; for
 balanced gates the bound is O(1)/n_H times (1 + sqrt(Delta_grp))).
 Literature: Riordan, Warnke, The Janson inequalities for general up-sets, Random Structures Algorithms (2015), arXiv:1203.1024.
+
+## Auditor revision (2026-12-06, second AI audit, run 75)
+Scope: Sections 71 to 78 (rounds 1212 to 1219): Lemmas VGRP (R288), JHV (R289), LW (R290), SFV (R291) read line by
+line and tested; Theorem CT63 read for logic only; the computations r1212 to r1216 were NOT rerun. Original text
+unchanged; this section adds corrections. Script: audits/scripts/audit_r1215_r1219_vtw_groups.py (standard library,
+written from the definitions). Details and outputs: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 75.
+Convention used below: 'creation' is E(X) = 0, E(X + j) = 1 as in GRP (R284); for a host pair this is (1 - p) times the
+pivotal probability. All ratios below are in pivotal form (host side without the factor 1 - p); the creation form is
+larger by 1/(1 - p) <= 1/(1 - p1).
+1. Lemma SFV (R291), part (b): ERROR (second AI audit). The step 'E[A F | core, type] = E[A | core, type] E[F | core]'
+   is false: with balanced labels, the labels of the other petals are not independent of the labels of Z_i, and the
+   dependence is of constant order (not O(1/m)) as soon as the petals cover a constant fraction of the vertices.
+   Counterexample (exact in the limit B -> infinity, mode sfvc). Triangle core (c0, c1, c2); petal i = one vertex z
+   joined to c0 and c1; j = (c0, z); three families of n = 1000 single-vertex petals joined to (c0, c1), (c0, c2),
+   (c1, c2); every remaining vertex w is a single-edge petal {w c2}; p1 = 0.6. Given all labels, the number of
+   single-edge petals whose label is adjacent to the label of c2 is deterministic (B deg(H) minus the number of named
+   vertices with such a label), so F_i carries the factor (1 - p1)^(-[label(z) adjacent to label(c2)]); the three small
+   families concentrate the weight on core labellings whose three pairs lie in the edge class of least codegree.
+   Limiting planted / host ratio of the creation probability at j against rho_pet(H) = max over core labellings of the
+   conditional ratio of E[Pr[P_i - j | L]] (the quantity of r1219):
+     p = 89, d = 4: 1.2316 against 1.1315;  p = 97, d = 6: 1.2004 against 1.1572;  p = 109, d = 6: 1.5101 against 1.2535
+   (p = 61: 1.1628 against 1.2564, no violation). So 'the planted / host ratio of the petal-position discrepancy is at
+   most rho_pet(H)' is false on three of the selected hosts. Without the small families the ratio conditional on the
+   core labelling already exceeds rho_pet (max over cores 1.4881, 1.2857, 1.2950, 1.5101 at p = 61, 89, 97, 109,
+   exact at B = 2000, mode sfv), while the core-averaged ratio is below it (1.0075, 0.9670, 0.9770, 1.0154), and
+   differs from the value predicted by the cancellation (1.0015, 0.9752, 0.9827, 1.0091) by an amount that does not
+   decrease with B.
+   Repair (auditor Lemma SFV'). Let q = max over i' != i and over L of Pr[P_i' | L] (<= p1^(min e(P_i'))) and
+   z_i = |Z_i|. Then for every core labelling, E[A F_i | core, planted] / E[A F_i | core, host]
+   <= (1 - q)^(-z_i) E[A | core, planted] / E[A | core, host], hence the petal-position ratio is at most
+   rho_pet(H) (1 - q)^(-z_i) (1 + O(|H|/m)).
+   Proof. Fix the core labels. For two labellings l, l' of Z_i the conditional laws of the remaining labels are the
+   uniform balanced completions with count vectors differing by at most z_i unit moves. Coupling: move, z_i' <= z_i
+   times, a uniformly random vertex of an over-full label to an under-full label; this maps the uniform completion of l
+   to the uniform completion of l' (each target has the same number of preimages with the same probability). A moved
+   vertex lies in at most one private set Z_i', so each move changes at most one factor 1 - Pr[P_i' | L] of F_i, and
+   every factor lies in [1 - q, 1]. So F_i changes by a factor in [(1 - q)^(z_i), (1 - q)^(-z_i)] pointwise under the
+   coupling, and E[F_i | core, l] <= (1 - q)^(-z_i) E[F_i | core, l'] for all l, l'. Since A depends only on the core
+   labels and l, E[A F_i | core, planted] <= max_l E[F_i | core, l] E[A | core, planted] and the host side is bounded
+   below with min_l. The factor 1 + O(|H|/m) is Pr[type | core] against Pr[type]. QED.
+   In the counterexample the bound reads 1.2535 / 0.4 = 3.13 against the true 1.51. When all petals outside petal i
+   have only o(m/|H|) private vertices in total, the factor (1 - q)^(-z_i) can presumably be replaced by 1 + o(1); this
+   is not proved here.
+2. Lemma SFV, parts (c), (d). (c): no counterexample found, but rho_cod must be the WORST-CASE ratio over core
+   labellings compatible with K - j (max over planted-type labellings of the petal-completion probability divided by
+   the min over host-type labellings), not the ratio of averages printed by r1219 (codegrees of the edge classes at
+   p = 61 are 39, 41, 42 against 41 for the planted class: worst case 1.051, average 1.005); with that reading the
+   proof is correct for independent uniform petal labels (the inequality (1 - prod(1 - a_i))/(1 - prod(1 - b_i)) <=
+   max(1, max a_i/b_i) also holds for unequal petals: t -> 1 - prod(1 - t b_i) is concave; mode conc). For s = 1 the
+   averaged form was not violated in the tests (mode core). The correction for balanced labels in (c) was not
+   checked for petals with more than one private vertex. (d) must be read with item 1:
+     C_sunflower(H) <= max(rho_pet(H) (1 - q)^(-max z_i), C_pat(K)(H) max(1, rho_cod^wc(H))) (1 + O(|H|/m)).
+   Whether the GROUP constant (all positions together) can exceed the bound stated in (d) is not decided: the
+   counterexample of item 1 violates the position-level claim (b), and its group constant is dominated by the
+   single-edge petal positions. A petal pair with both endpoints in V(K) is not covered by (b) (its type is a function
+   of the core labels); treat it as a core pair. 'Nested sunflowers (outline)' inherits the factor at every level
+   (nothing in the outline prevents it from multiplying across levels), so 'a constant independent of the depth' is
+   not established.
+3. Lemma LW (R290), part (b): GAP in the proof, repaired with a weaker constant (second AI audit: gap repaired). The
+   step 'E_L[w'' cr_j | type] = E[w''] E[cr_j | type] (1 + o(1))' is false in general: for
+   E = [uv and uz] or OR over all pairs xy outside {u, v, z} [xy], j = uv, the number of host pairs outside V_j is
+   e(H) B^2 - 3 deg(H) B + #(host pairs among u, v, z) exactly, so w'' = (1 - p)^(that number) and the planted / host
+   ratio of E[w'' cr_j | type] is 1.993 (p = 61) and 2.021 (p = 97) times the ratio of E[cr_j | type] at p = 1/2, for
+   every B (mode lw): a factor 1/(1 - p), not 1 + O(1/m). The final bound of (b) is not violated by this example
+   (kappa_g <= 1 - p absorbs it). Correct form (same coupling as in item 1, with Harris): for labellings l, l' of V_j,
+   E[w'' | l] <= e^(2 |V_j| lambda_*) E[w'' | l'], lambda_* = max over vertices x outside V_j of the sum of p1^(e_t)
+   over the terms t outside N_j through x (each move of a vertex x changes w'' by a factor >= prod over these terms of
+   (1 - p1^(e_t)), since the event 'no term avoiding x' does not see the label of x). So (b) and (c) hold with
+   e^(2 lambda(N_j)) replaced by e^(2 lambda(N_j) + 2 |V_j| lambda_*). Also note that (b) is void for groups with a
+   common core: every term meets V_j, so N_j = g. Part (a): no gap found.
+4. Lemma JHV (R289): no gap found, given JH (b) in the audit-71 form. MINOR: kappa_g contains the factor
+   Pr[not B_t | A_t^j] = 1 - p of the term t itself (creation needs j absent), so kappa_g <= 1 - p0 and in Section 77
+   'whenever kappa - pi is close to 1' cannot happen: the JHV' bound for the sunflowers of r1215 is at least
+   1.28 C_pat / (1 - p). The lower bound on w(L) needs p1^(e_t) <= 1/2, so single-edge terms are excluded at p1 = 0.6.
+5. Lemma VGRP (R288): no gap found (it is GRP with the orbital definition of C_g; C_g is a supremum over p in
+   [p0, p1], and the bound is with Lambda(p1) - Lambda(p0)). MINOR on 'Reading of the numbers' (Sections 74, 75): the
+   scripts report Lambda_grp as the average over p uniform on [p0, p1], not Lambda(p1) - Lambda(p0); for groups with a
+   triangle core the latter is about 1.17 times the former (0.152 against 0.130 in units of the p^3 coefficient), so
+   'proxy <= 5 C' should read 'proxy <= 5.85 C' and the constants read off (0.82 to 1.03, 0.91 to 1.20) are about 15
+   per cent too large as lower bounds for C_g; they are constants in pivotal form and say nothing about tightness.
+6. Theorem CT63 (Section 72): conditional statement, proof is a sketch. Not verified this run: that R268 / R269
+   (count saturation and mixed-primitive sprinkling, proved on the giant-part witness) 'apply verbatim' on VTW; R287
+   alone gives C lambda / (Delta n_H) per DNF, which is useful only for lambda = O(1), so the count-threshold step for
+   thresholds above 1 rests entirely on that transfer. Read CT63 as conditional on it as a third hypothesis until it
+   is written out.

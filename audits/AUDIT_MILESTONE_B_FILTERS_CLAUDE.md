@@ -811,3 +811,93 @@ p 109 d 6 max C_P = 1.0206 at ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3))  
 Verdict. Section 70 (R287): second AI audit: no gap found (three MINOR points recorded in the proof file).
 What a later pass should look at: p = 233 constants; C_P(H) for patterns on 5 and more vertices and near K_(k-1)
 (where the non-edge / edge ratio of rooted clique counts can be large); sections after 70.
+
+## Audit pass 2026-12-06 (run 75): Sections 71 to 78 (rounds 1212 to 1219; R288 VGRP, R289 JHV, R290 LW, R291 SFV, Theorem CT63)
+Audited blob: ac5e8a05b7 (proof file before the auditor revision of run 75; HEAD 7af845c).
+Scope: Sections 74 to 78 read line by line, every lemma rederived and tested; Section 72 (CT63) read for logic;
+Sections 71, 73 and the computations r1212 to r1216 read, NOT rerun (only the way r1215 computes Lambda was read in the
+script; r1219 was read completely and its rho_pet recomputed).
+Model used: host H vertex-transitive on N labels, balanced uniformly random labels (blob size B, m = N B), X has each
+pair with adjacent labels independently with probability p; planted pair uniform among pairs of non-adjacent distinct
+labels. Creation = E(X) = 0 and E(X + j) = 1.
+
+Findings by lemma.
+- VGRP (R288): OK. D(X + e) - D(X) <= #groups created by e; sum over host pairs of creation probabilities
+  = sum (1 - p) Pr[pivotal] <= d Lambda / dp given L (L does not depend on p); integrate. MINOR: C_g is a sup over p;
+  the bound is with Lambda(p1) - Lambda(p0); r1215 / r1216 report the p-average of Lambda instead (factor about 1.17
+  for triangle cores), so the constants read off the proxies are about 15 per cent too large.
+- JHV (R289): OK given JH (b) (audit-71 form). Planted side by Harris given L; host side JH (b); w(L) >= prod (1 - p1^e_t)
+  by Harris; the ratio of averaged cr_j is a mediant of the C_P. MINOR: kappa_g <= 1 - p (factor of the term t
+  itself), so kappa - pi cannot be close to 1.
+- LW (R290): (a) OK. (b) GAP: the factorisation E[w'' cr_j | type] = E[w''] E[cr_j | type] (1 + o(1)) is false
+  (example below: factor 1/(1 - p) for every B). Repaired with the extra factor e^(2 |V_j| lambda_*) by a coupling of
+  balanced completions plus Harris. The stated final bound is not violated by the example. (b) is void for common-core
+  groups (N_j = g). (c) follows with the corrected factor.
+- SFV (R291): (a) OK (edge-disjoint events are independent given L). (b) ERROR: position-level bound rho_pet(H) is
+  false; counterexample below on three of the four hosts tested; repaired with the factor (1 - q)^(-|Z_i|) (auditor
+  Lemma SFV' in the proof file). (c) OK with worst-case rho_cod and independent petal labels; averaged rho_cod not
+  refuted for s = 1. (d) to be read with the corrected (b); group-level violation of (d) not decided. Outline on
+  nested sunflowers: not a proof; depth-independence not established.
+- CT63: conditional; sketch. The transfer of R268 / R269 to VTW ('verbatim') was not verified and is a hidden third
+  hypothesis.
+- Sections 71, 73, 75: computations, not rerun; no logical step depends on them.
+
+Why the cancellation fails (both lemmas). Balanced labels are a sample without replacement. A function of the labels
+of ALL remaining vertices (w'' or F_i) can see the count vector of the labels already used: if every remaining vertex
+carries a term whose compatibility depends on its label, the number of compatible terms is a deterministic function of
+the labels of the conditioned vertices. Conditioning on the type of j changes that number by a bounded amount, hence
+the weight by a bounded FACTOR, independent of m.
+
+Tests (python3, standard library).
+python3 audits/scripts/audit_r1215_r1219_vtw_groups.py sfvc      (limit B -> infinity, p1 = 0.6; n = size of the three small families)
+  p=61 d=6 n=0: rho_pet=1.2564  limiting exact ratio at j=(c0,z): 1.0075
+  p=61 d=6 n=200: rho_pet=1.2564  limiting exact ratio at j=(c0,z): 1.1890
+  p=61 d=6 n=1000: rho_pet=1.2564  limiting exact ratio at j=(c0,z): 1.1628
+  p=61 d=6 n=5000: rho_pet=1.2564  limiting exact ratio at j=(c0,z): 1.1628
+  p=89 d=4 n=0: rho_pet=1.1315  limiting exact ratio at j=(c0,z): 0.9670
+  p=89 d=4 n=200: rho_pet=1.1315  limiting exact ratio at j=(c0,z): 1.1879
+  p=89 d=4 n=1000: rho_pet=1.1315  limiting exact ratio at j=(c0,z): 1.2316
+  p=89 d=4 n=5000: rho_pet=1.1315  limiting exact ratio at j=(c0,z): 1.2316
+  p=97 d=6 n=0: rho_pet=1.1572  limiting exact ratio at j=(c0,z): 0.9770
+  p=97 d=6 n=200: rho_pet=1.1572  limiting exact ratio at j=(c0,z): 1.1922
+  p=97 d=6 n=1000: rho_pet=1.1572  limiting exact ratio at j=(c0,z): 1.2004
+  p=97 d=6 n=5000: rho_pet=1.1572  limiting exact ratio at j=(c0,z): 1.1964
+  p=109 d=6 n=0: rho_pet=1.2535  limiting exact ratio at j=(c0,z): 1.0154
+  p=109 d=6 n=200: rho_pet=1.2535  limiting exact ratio at j=(c0,z): 1.4588
+  p=109 d=6 n=1000: rho_pet=1.2535  limiting exact ratio at j=(c0,z): 1.5101
+  p=109 d=6 n=5000: rho_pet=1.2535  limiting exact ratio at j=(c0,z): 1.5101
+  (rho_pet agrees with r1219_out.txt: 1.2564, 1.1315, 1.1572, 1.2535. Derivation of the limit: the named vertices
+  (core, z, 3n family vertices) have iid uniform labels as B -> infinity; given them, the single-edge petals {w c2}
+  with compatible label number B deg - 2 - [label(z) ~ label(c2)] - #(family vertices with label ~ label(c2)).)
+python3 audits/scripts/audit_r1215_r1219_vtw_groups.py sfv       (exact at finite B, no small families; variant one = other petals {w c2}, two = {w c1, w c2})
+  p=61 d=6 variant=one B=20: rho_pet(max over cores)=1.2564  exact ratio=1.0080  ratio if F cancelled=1.0027  max over cores of exact conditional ratio=1.4890
+  p=61 d=6 variant=one B=2000: rho_pet(max over cores)=1.2564  exact ratio=1.0075  ratio if F cancelled=1.0015  max over cores of exact conditional ratio=1.4881
+  p=89 d=4 variant=one B=2000: rho_pet(max over cores)=1.1315  exact ratio=0.9670  ratio if F cancelled=0.9752  max over cores of exact conditional ratio=1.2857
+  p=97 d=6 variant=one B=2000: rho_pet(max over cores)=1.1572  exact ratio=0.9770  ratio if F cancelled=0.9827  max over cores of exact conditional ratio=1.2950
+  p=109 d=6 variant=one B=20: rho_pet(max over cores)=1.2535  exact ratio=1.0157  ratio if F cancelled=1.0098  max over cores of exact conditional ratio=1.5106
+  p=109 d=6 variant=one B=2000: rho_pet(max over cores)=1.2535  exact ratio=1.0154  ratio if F cancelled=1.0091  max over cores of exact conditional ratio=1.5101
+  (variant two: exact ratios 0.9972, 0.9544, 0.9776, 0.9997 at B = 2000; conditional maxima 1.3982, 1.2250, 1.2415, 1.4028.)
+python3 audits/scripts/audit_r1215_r1219_vtw_groups.py lw        (p = 1/2)
+  p=61 d=6 B=5: [E w'' cr | planted]/[E w'' cr | host] divided by the cr ratio = 1.9988 (claimed 1 + O(1/m)); cr ratio = 1.0040
+  p=61 d=6 B=50: ... = 1.9938; cr ratio = 1.0004
+  p=61 d=6 B=5000: ... = 1.9932; cr ratio = 1.0000
+  p=97 d=6 B=5: ... = 2.0248;  B=50: 2.0216;  B=5000: 2.0213
+python3 audits/scripts/audit_r1215_r1219_vtw_groups.py core      (SFV (c), s = 1, iid labels)
+  p=61 d=6: C_pat(K)=1.0049; bound with average rho_cod=1.0098; with worst-case rho_cod=1.0564; exact ratio, petal on (c0,c1): 1.0092; petal on (c0,c2): 1.0014
+  p=89 d=4: C_pat(K)=0.9796; bound with average rho_cod=0.9796; with worst-case rho_cod=1.0004; exact ratio, petal on (c0,c1): 0.9585; petal on (c0,c2): 0.9752
+  p=97 d=6: C_pat(K)=0.9848; bound with average rho_cod=0.9848; with worst-case rho_cod=1.0002; exact ratio, petal on (c0,c1): 0.9696; petal on (c0,c2): 0.9827
+  p=109 d=6: C_pat(K)=1.0135; bound with average rho_cod=1.0272; with worst-case rho_cod=1.0706; exact ratio, petal on (c0,c1): 1.0265; petal on (c0,c2): 1.0091
+  p=233 d=4: C_pat(K)=0.9618; bound with average rho_cod=0.9618; with worst-case rho_cod=0.9618; exact ratio, petal on (c0,c1): 0.9250; petal on (c0,c2): 0.9612
+python3 audits/scripts/audit_r1215_r1219_vtw_groups.py conc
+  max of G(a)/(rho G(b)) over random a <= rho b: 0.999885370228631
+
+Limits of this pass. The counterexample to SFV (b) is exact in the limit B -> infinity with n fixed; no finite-B
+computation with the three small families was made (it needs a contingency-table sum). The repairs (SFV', corrected
+LW (b)) are short coupling arguments written by the auditor and have not been read by anyone else.
+
+Verdict. R288, R289: second AI audit: no gap found. R290: second AI audit: gap repaired (part (b), weaker constant).
+R291: second AI audit: ERROR in part (b) (counterexample), repaired with the factor (1 - q)^(-|Z_i|); (d) holds in the
+corrected form only. CT63: conditional, with an unverified transfer step.
+What a later pass should look at: (1) reread SFV' and the corrected LW (b); (2) a finite-B exact check of the sfvc
+design; (3) whether the GROUP constant of a sunflower can exceed max(rho_pet, C_pat max(1, rho_cod)); (4) the transfer
+of R268 / R269 to VTW used by CT63; (5) rerun r1215 / r1216 with Lambda(p1) - Lambda(p0); (6) sections after 78.
