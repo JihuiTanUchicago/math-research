@@ -794,3 +794,4 @@ Note (round 1189) on C1186: on SPW the bounded-degree pattern-count layer has a 
 Note (round 1190) on C1186: SPW local/count layers now cover all patterns except dense cores (degree > q/2 vertices) adjacent to both endpoints of the pair (R277-R279); probes on SPW still to do.
 Note (round 1191) on C1186: single probes and gated-pair tests on SPW are at the B-scale (R280; Claim GR analogue numerically < 1.76). Remaining on SPW: dense cores at both endpoints, probe compositions (R267-type sprinkling with two densities), DNF parameters omega, Delta, pi.
 Note (round 1192) on C1186: on SPW the composition layer (R269-type) transfers with a factor 1/rho (R281). What remains for SPW is C1179 itself (narrow critical gates in general) plus the dense-core local structures; SPW is the working witness for the next item.
+Note (round 1193) on C1186: adversarially tuned R275 tests have zero discrepancy on SPW at m = 1000, 2000 (experiments/s41/r1193_out.txt).

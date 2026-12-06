@@ -2181,3 +2181,17 @@ type; on SPW the local rooted statistics are dominated (R277, R279), so the natu
 critical with useful probability, but a general statement (all small monotone circuits) is still C1179 for SPW.
 Bearing: direct (the global composition layer transfers to SPW; SPW now carries the full B-scale machinery of the
 giant-part witness except where the giant-part witness itself was incomplete, plus the local layer it failed).
+
+## 52. Round 1193: adversarially tuned R275 tests on SPW versus the giant-part witness (computation)
+Computation (experiments/s41/r1193_spw_stress.py, output r1193_out.txt). Test g = [deg v >= theta] OR OR_u (x_vu AND
+[codeg(v, u) >= theta2]) at a fixed vertex v, p uniform on [0.4, 0.6], q = 4; the thresholds are OPTIMISED over a grid
+(12 degree quantiles times about 60 codegree levels) to maximise the discrepancy, computed exactly given X (number of
+planted pairs at v that flip g). Maximum of n * discrepancy over the grid:
+  giant-part witness (w_a = 0.5): 208.96 (m = 1000, at theta = 314, theta2 = 153), 487.94 (m = 2000, at 559, 240);
+  SPW (w_a = 0.3, rho = 0.5):     0.00 (m = 1000), 0.00 (m = 2000) at every grid point.
+On SPW the planted pairs at v have codegree below the maximum codegree of the present edges at v in every sample, so
+g(X) = 0 forces theta2 above every planted codegree and no planted pair can flip g (the exact first-order statement is
+R276(b) / R277; here it holds sample by sample). The giant-part control reproduces F165 with the optimiser (n * disc
+grows linearly in m).
+Bearing: direct (computational confirmation at the fluctuation level that SPW removes the mechanism of F165; R275-type
+narrow gates have zero discrepancy on SPW in all samples).

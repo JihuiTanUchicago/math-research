@@ -1,0 +1,4 @@
+giant m=1000 q=4 wa=0.5: max over (theta, theta2) grid of n * discrepancy = 208.96 at (314, 153)
+giant m=2000 q=4 wa=0.5: max over (theta, theta2) grid of n * discrepancy = 487.94 at (559, 240)
+spw m=1000 q=4 wa=0.3 rho=0.5: max over (theta, theta2) grid of n * discrepancy = 0.00 at None
+spw m=2000 q=4 wa=0.3 rho=0.5: max over (theta, theta2) grid of n * discrepancy = 0.00 at None
