@@ -3573,8 +3573,9 @@ Lemma NOC. (a) (exact identity) E m(Y) - E m(X) = a (1 - p) int_0^1 Gap(t) dt, w
 Proof. (a) The law of Y given K is the product measure mu_{K,1}; d/dt E_{mu_{K,t}} m = sum_e q_e'(t) I_e = (1 - p) sum_{E(K)} I_e
 - delta' sum_{not E(K)} I_e (Russo for product measures with pair-dependent probabilities), and (1 - p) a = delta'(N - a)
 by the choice of delta', so the derivative is a(1 - p)[avg_{E(K)} I_e - avg_{not E(K)} I_e]; integrate over t and average
-over K. (b) At t = 0 the measure is G(n, p), independent of K, and E(K) is a uniformly random a-subset of the pairs, so
-both averages have mean avg_e I_e. (c) Taylor expansion of t -> E_{mu_{K,t}} m to second order: the first-order term is
+over K. (b) At t = 0 the measure is G(n, p), independent of K, and every pair lies in E(K) with the same probability q_2 = a/N
+(E(K) is not a uniform a-subset, but its marginals are uniform, which is all that is used), so
+E_K[(1/a) sum_{E(K)} I_e] = (q_2/a) sum_e I_e = avg_e I_e, and likewise off E(K). (c) Taylor expansion of t -> E_{mu_{K,t}} m to second order: the first-order term is
 sum_e c_e I_e(0), whose K-average vanishes by (b); the second-order term is (1/2) c^T J(0) c; then average c_e c_e' over K
 using Pr[e in E(K)] = q_2, Pr[e, e' in E(K)] = q_3 (sharing a vertex) or q_4 (disjoint) and delta' = a(1 - p)/(N - a). []
 Checks. For any m depending only on the edge count, J_{ee'} is the same for all e != e', so c^T J c = J ((sum c)^2 - sum c^2)
