@@ -2412,3 +2412,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1090: R239 registered (Q_F(Mult_K) = ceil([K:F]/2) for simple extensions with |F| >= ceil(n/2), upper bound for all fields; two quadratic fields give 2); C1090 additivity conjecture for etale algebras; R237 row amended with the hypothesis added by audit run 56.
 - Round 1091: C1090 tested over F_2 (exact Q for F_8 x F_8 = 4, F_4 x F_16 = 3, F_32 = F_64 = 3, all matching sum ceil(n_i/2)); R239 novelty note updated (Chen-Ye Prop. 3.1 overlap); experiments/s30.
 - Round 1092: R240 registered (C1090 for two factors: Q_F(Mult_{K_1 x K_2}) = ceil(n_1/2) + ceil(n_2/2)); obstruction for m >= 3 recorded.
+- Round 1093: F_4^3 settled (Q_{F_2} = 3, orbit-pruned exhaustive search); F137 recorded; queue item 44 closed (6/10 rounds). Next item chosen in round 1094 together with the pequalnp recheck.

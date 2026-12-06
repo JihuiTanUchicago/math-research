@@ -234,3 +234,13 @@ Where the general case (m >= 3) is blocked: a non-unit can be supported on sever
 needs a relative unit lemma for the idempotent e_S of the support of x_i: e_S y_j lies in (e_S x_i)^{-1} e_S W, but
 dim e_S W is not controlled by r. F_4^3 (where m = 3) remains the smallest unsettled case.
 Bearing on P vs NP: calibration only.
+
+## 8. Round 1093: F_4^3 settled; item 44 closed
+
+Orbit-pruned exhaustive search (group: unit scaling of x and of y, permutations of equal factors, Frobenius on each
+factor; size R > (n + 1)/2 forces zero-divisor pairs; after an orbit representative p is processed its orbit is removed
+from the pool): F_4 x F_4 x F_4 over F_2 has no size-4 witness (5 orbits, 52594 nodes, 65.6 s), so with the size-3 witness
+of round 1091 Q_{F_2}(Mult_{F_4^3}) = 3, as C1090 predicts. Timeouts at 125 s: F_2^2 x F_4^2 (size 5), F_4^2 x F_8
+(size 5), F_2 x F_8^2 (size 6), F_2 x F_4^3 (size 5). Support-poset induction for m >= 3 was not found: the obstacle of
+Section 7 (non-units with support on several factors, W not split) remains. Decision on the general threshold-3 question:
+not reachable within the item budget; FAILED_APPROACHES F137. Item 44 closed.

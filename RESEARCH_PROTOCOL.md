@@ -389,7 +389,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    integer restrictions already hit the square class 1 (721, 601, 1439 of 4000 samples), so Q_Q >= 2 for them, unlike
    the 2 x 2 x 2 case Q(sqrt 2) where the class is GL-invariant. Conjecture C43: for concise T with Q_C(T) >= 2 and some
    factor of dimension >= 3, Q_Q(T) >= 2 (the obstruction lives only in format 2 x 2 x 2 up to conciseness).
-44. ACTIVE from round 1088 (budget 10 rounds, 1088-1097): subrank over Q at threshold 3 (C991 general threshold): is
+44. CLOSED round 1093 (F137; results R239, R240; C1090 open for m >= 3, F_4^3 settled). Was: ACTIVE from round 1088 (budget 10 rounds, 1088-1097): subrank over Q at threshold 3 (C991 general threshold): is
    Q_Q(T) >= 3 decidable, and is there a concise-core criterion as in R238 (gap between Q_Q and Q_C only in a bounded list
    of small formats)? Topic check: R238 closes threshold 2 with a clean dichotomy; threshold 3 is the next case of the
    same question and uses the same witness technique (rank-one roots of slice pencils, now for 3 x 3 x 3 restrictions);

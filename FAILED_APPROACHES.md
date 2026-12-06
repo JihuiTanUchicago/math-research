@@ -792,3 +792,13 @@ An exact engine (add rank-one matrices to a canonical subspace until its dimensi
 elements) reproduces R(<2,2,2>) = 7 over F_2 but needs 11 additions among 261121 rank-one matrices for <3,3,3>; with F135
 (counting forces no tight supports) our joint constraints add nothing to a restriction-class backtracking engine such as
 Wang's, which already gives 20. Item 42 closed. Details: proofs/MATMUL_333_F2_CLAUDE.md, Section 5.
+
+## F137 (round 1093): no threshold-3 subrank criterion for general 3 x 3 x 3 cores over Q from the threshold-2 technique (queue item 44)
+The R237/R238 witness technique (rank-one roots of a 2-dimensional slice pencil, discriminant a square) has no working
+analogue at threshold 3: a <3>-restriction of a 3 x 3 x 3 core needs a 3-dimensional slice space whose determinant cubic
+splits into three independent rational linear forms with rank-one slices on the three lines, and the cubic-form and
+pencil data do not reduce to one squareness-type test (cubic fields already give Q_Q = 2 < 3 = Q_C, round 1089; the
+Q-versus-C gap is unbounded, R239). What was obtained instead is the exact answer for multiplication tensors of etale
+algebras with at most two factors (R239, R240) and exhaustive F_2 evidence for the additivity conjecture C1090 (F_4^3:
+Q = 3, size 4 refuted exhaustively with orbit pruning, experiments/s30/r1093_f4cube.py; larger m >= 3 cases time out).
+Item 44 closed at round 1093 (6 of 10 rounds used). Details: proofs/SUBRANK_Q_THRESHOLD2_CLAUDE.md, Sections 4-8.

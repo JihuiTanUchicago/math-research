@@ -1,0 +1,5 @@
+A = F_2^2 x F_2^2 x F_2^2: n = 6, size-4 witness exists: False; orbits processed 5, nodes 52594, 65.6s 
+A = [1, 1, 2, 2]: size 5: TIMEOUT
+A = [2, 2, 3]: size 5: TIMEOUT
+A = [1, 3, 3]: size 6: TIMEOUT
+A = [1, 2, 2, 2]: size 5: TIMEOUT
