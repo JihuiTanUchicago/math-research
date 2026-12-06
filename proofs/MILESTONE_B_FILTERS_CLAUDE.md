@@ -3932,3 +3932,34 @@ is a single-pair comparison between the planted law (conditioned on u in K) and 
 the random one by star correlations, so (ii) has the same structure one level down and can be expanded again.
 Bearing: direct: the star excess is reduced, exactly and without union bounds, to absolute cherry second differences at
 partially built stars plus a single-pair measure-change term. Open: both bounds for polynomial-size monotone circuits.
+
+## 100. Round 1240 (item 66): the absolute cherry bound fails for the max-degree threshold (F174); the budgeted (relative) form of the condition (Lemma RCH, R305)
+(1) The absolute bound is false (F174). For m = [max degree >= theta] with theta at the median of the maximum (n Pr[deg >= theta]
+about ln 2), a cherry (uv, u'v) at v has |D2| = 1 when v is at degree deficit 1 (substitution: either pair suffices, D2 = -1)
+or deficit 2 (complementarity: both needed, D2 = +1), the two new pairs absent and no other vertex at or above theta. With
+f(j) = Pr[deg v = theta - j] about (z/sigma) Pr[deg v >= theta] about 0.69 z/(sigma n), z about sqrt(2 log n), sigma = sqrt(n p(1-p)):
+    J_abs about (1 - p)^2 (f(1) + f(2)) * 1/2 = Theta(sqrt(log n) / (sigma n)) = Theta(sqrt(log n) / n^(3/2)),
+against the required 6 tau/((1-p')^2 kappa^3 N) = Theta(tau/(kappa^3 n^2)): too large by a factor Theta(kappa^3 sqrt(n log n)/tau).
+The signed cherry term cancels at first order (f(2) - f(1) about f z/sigma), leaving CH about kappa^3 (1 - p)^2 f z/(6 sigma) =
+Theta(kappa^3 log n / n^2) per unit, i.e. N * CH = Theta(kappa^3 log n): still above tau = (log N)^(o(1)), consistent with the
+one-density defect of r1234 (N * defect 7841 to 179100 at n = 200 to 10^5, growing). So at delta = 0 the cherry condition fails
+already for max degree even with signs; absolute values make it fail polynomially.
+(2) Budgeted form. With the density budget of Lemma RDOM the comparison is against G(n, p + delta), not G(n, p).
+Lemma RCH. For delta >= 0, with F_m(q) = E m(G(n, q)) and I_q(m) = F_m'(q) = sum_e Inf_e^q(m) (Russo):
+    Pr[m(W + E(K))] - Pr[m(G(n, p + delta))] = int_0^a sum_v (CH_v + MC'_v) ds - int_p^{p+delta} I_q(m) dq,
+so (SPR) with budget delta holds as soon as int sum_v (CH_v + MC'_v) ds <= tau/N + delta min_{q in [p, p + delta]} I_q(m).
+With delta = tau Delta / N (the largest budget Lemma RDOM allows at cost tau/N) the condition reads
+    N * int sum_v (CH_v + MC'_v) ds <= tau (1 + Delta min_q I_q(m)).
+Proof. Lemma VB / SXC give the first difference against G(n, p); F_m(p + delta) - F_m(p) = int I_q dq >= delta min I_q. []
+Reading. The allowance grows with the total influence of m: for m with I(m) large the cherry excess may be correspondingly
+large. Total influence of a monotone function is at most of order sqrt(N) (maximised by majority at p = 1/2; C_p sqrt(N) at
+level p), so the relative allowance is at most of order tau Delta sqrt(N)/N. For max degree, I(m) is of order n f n (1 - p) =
+Theta(sqrt(n log n)) (each vertex near the top has about n(1 - p) pivotal absent pairs), so the allowance is
+tau Delta Theta(sqrt(n log n)) against N * CH = Theta(kappa^3 log n): satisfied once sqrt(n) >> kappa^3 sqrt(log n)/(tau Delta),
+the same n >> (log n)^7 regime as Sections 91 and 94. (The budget delta = tau Delta / N corresponds to a fraction of a pair, not
+to the 'hundreds of pairs' of r1234: the relative form shows that a sharp function with large I(m) is absorbed by a tiny
+density shift, which is exactly what r1234's large-dN table did not capture at small n.)
+Literature: monotone total influence <= Inf(MAJ) ~ sqrt(2N/pi) at p = 1/2 and C_p sqrt(N) at level p (O'Donnell, Analysis of
+Boolean Functions; Garban-Steif, Lectures on noise sensitivity, Exercise III.5); Russo-Margulis formula.
+Bearing: direct: (SPR) reduces to the relative cherry condition N * int (CH + MC') <= tau (1 + Delta I(m)); absolute and
+budget-free forms are refuted by max degree (F174).

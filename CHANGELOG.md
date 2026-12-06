@@ -2586,3 +2586,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1237 (item 66): R303 (Lemma VB, vertex-block comparison identity); MILESTONE_B_FILTERS Section 97.
 - Round 1238 (item 66): R303 corrected (factor 1 - p'); computation r1238 (exact star excess and measure change at n = 6); MILESTONE_B_FILTERS Section 98.
 - Round 1239 (item 66): R304 (Lemma SXC, star excess as cherry second differences); MILESTONE_B_FILTERS Section 99.
+- Round 1240 (item 66): F174; R305 (Lemma RCH, budgeted relative cherry condition); MILESTONE_B_FILTERS Section 100.

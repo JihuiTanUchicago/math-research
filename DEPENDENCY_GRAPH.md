@@ -720,3 +720,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R302 <- R301 generalised; F173 limits its union-bound form.
 - R303 <- Russo (vertex and pair variables), R301/R302 (binomial planting, matched sprinkling), R299 (cherry term); avoids F173.
 - R304 <- R303 (VB, corrected); reduces (SPR) to the absolute cherry bound J_abs and the single-pair measure change MC'.
+- R305 <- R303, R304, R300 (budget); F174 refutes the absolute / budget-free cherry conditions.

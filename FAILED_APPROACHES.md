@@ -1048,3 +1048,9 @@ e^(kappa(1 - p)) = n^Theta(1) for functions whose completions are stars (degree 
 about kappa(1 - p) pairs at once, and the union bound replaces the Poisson tail P(Poi(lambda) >= j) by lambda^j / j!.
 Computed ratio (union bound / true defect) 1.56e4 to 1.41e8 at n = 200 to 100000 (r1236). The exact (first-line) form of
 SMON remains valid; a vertex-block comparison is needed instead of the set-level union bound.
+
+## F174 (round 1240): budget-free and absolute cherry conditions for (SPR) (item 66)
+For m = [max degree >= theta] (polynomial-size monotone), the averaged absolute cherry second difference is
+Theta(sqrt(log n)/n^(3/2)), exceeding the required 6 tau/((1-p')^2 kappa^3 N) by Theta(kappa^3 sqrt(n log n)/tau); even the signed
+cherry term gives N * CH = Theta(kappa^3 log n) > tau (consistent with r1234). So (SPR) cannot be proved through J_abs, nor at
+delta = 0. Replaced by the budgeted relative condition of Lemma RCH (R305): N * int (CH + MC') <= tau (1 + Delta min I(m)).
