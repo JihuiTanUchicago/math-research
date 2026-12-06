@@ -27,3 +27,22 @@ Literature: no De Morgan formula lower bound for Clique beyond the balanced tran
 the shrinkage theorem is cited from Hastad (SIAM J. Comput. 1998) and Tal (ECCC TR14-048), abstracts only.
 Bearing on P vs NP: direct (formula lower bound for an NP-complete problem), quadratic in the input length, below the cubic
 frontier for explicit functions but above the M^(3/2) given by the standard transfer.
+
+## 2. Round 1115: full binary basis (R254); Nechiporuk does not apply to address functions; literature
+
+Formulas over B2 (all binary gates; size = number of leaves). Under a p-random restriction every leaf whose variable is
+fixed disappears, so E[L_B2(F|rho)] <= p L_B2(F) (shrinkage exponent 1, trivial and tight for B2).
+Theorem (R254). L_B2(A_{k1,k2,L}) = Omega(T L/(log T log k)); hence every B2 formula deciding K-Clique on N vertices
+(K ~ N/4) has size Omega(N^3/polylog N) = Omega(M^(3/2)/polylog M), also under the regular half-density promise. The
+balanced Andreev transfer gives only N^2/polylog = M/polylog.
+Proof. As R253 with exponent 1: fix x to h with L_B2(h) >= T/(c log T) (counting B2 formulas on k variables: at most
+(c k)^s formulas of size s); p = 2 ln k/L; with probability >= 1/2 - 1/k every block keeps a live variable and
+L_B2(F|rho) <= 2 p L_B2(F); so 2 p s >= T/(c log T). Projection closure as before. QED.
+Why Nechiporuk does not help here: for any block of variables of A (a parity block or a set of truth-table bits), the
+subfunctions obtained by fixing the other variables are constants, a single variable, or a parity of the block and its
+negation, i.e. O(1) or O(|block|) many, so Nechiporuk's sum is O(n log n) for A; Nechiporuk-type bounds for Clique need
+indirect-addressing structure (Schurfeld 1983 proved non-linear Nechiporuk bounds for k-clique-related functions; the
+exponent could not be read from the abstract).
+Literature (web search, two phrasings): no general De Morgan or B2 formula lower bound for Clique beyond the balanced
+transfer was found; monotone bounds (Razborov, Alon-Boppana) and Schurfeld's Nechiporuk-type bounds are the closest.
+Bearing: direct (NP vs NC^1 direction), modest exponents (M^2 De Morgan, M^(3/2) B2).

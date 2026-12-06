@@ -669,3 +669,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R251 <- R245 (Lemma A), R250 (depth-three counting), union bound over middle-gate inputs.
 - R252 <- walk gadget (parity projection), Minsky-Papert (threshold degree of parity, classical), Klivans-Servedio (DNF threshold degree, external).
 - R253 <- R244 Lemma 5 (edge-storage projection), shrinkage of De Morgan formulas (Hastad 1998, Tal 2014; external), counting of formulas.
+- R254 <- R244 Lemma 5, trivial shrinkage of B2 formulas, counting of B2 formulas.
