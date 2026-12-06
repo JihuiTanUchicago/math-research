@@ -2580,3 +2580,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1232 (item 65): computation r1232 (amplification by selection; up-set versus arbitrary tests on the density-matched pair); MILESTONE_B_FILTERS Section 92.
 - Round 1233 (item 65): R300 (Lemma RDOM, approximate domination along the mixture); (SPR) in OPEN_PROBLEMS; MILESTONE_B_FILTERS Section 93.
 - Round 1234: (SPR) marginal form; computation r1234 (max-degree defect at one density); item 65 closed, item 66 opened; pequalnp recheck (bc7bca1, nothing relevant); MILESTONE_B_FILTERS Section 94.
+- Round 1235 (item 66): R301 (Lemma SDNF, single-pair completions cancel by Harris; (SPR) for sparse DNFs); MILESTONE_B_FILTERS Section 95.

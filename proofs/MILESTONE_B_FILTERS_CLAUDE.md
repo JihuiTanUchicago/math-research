@@ -3710,3 +3710,40 @@ milestone B); (SPR) (one-density structured-versus-random sprinkling, marginal f
 local statistics consistent with C1229 asymptotically; degree tails dominate up to n >> (log n)^7; monotonicity is
 essential (non-monotone centred tests distinguish the matched pair). Audit 76 (scale error, EW). Open: (SPR) for any
 nontrivial class; hypothesis (S).
+
+## 95. Round 1235 (item 66): (SPR) for DNFs: the singleton part cancels exactly by Harris on the vertex sampling (Lemma SDNF, R301)
+Witness variant (binomial planting). Plant K by including every vertex independently with probability kappa/n
+(|K| = kappa +- O(sqrt(kappa log n)) w.h.p.; CLIQUE_k with k = kappa - C sqrt(kappa log n) is then present in Y w.h.p.,
+and k > 2 log_(1/(p0+Delta)) n keeps X K_k-free). Every pair lies in E(K) with probability q_2 = (kappa/n)^2, and
+E|E(K)| = N q_2. Density matching: p' with N p = N p' + N q_2 (1 - p'), i.e. p - p' = (1 - p') q_2. Then G(n, p) = W + Z with
+W ~ G(n, p') and Z the set of pairs absent from W, each kept independently with probability exactly r = q_2.
+Lemma SDNF. Let D = OR_t [T_t subset of X] be a monotone DNF and W ~ G(n, p'). For a graph W let C_1(W) be the set of pairs
+e not in W such that D(W) = 0 and D(W + e) = 1, and let F range over edge sets with |F| >= 2 such that, for some term t,
+F = T_t - W. Then
+    Pr[D(W + E(K)) = 1] - Pr[D(G(n, p)) = 1] <= sum_t sum_{F subset of T_t, |F| >= 2} (kappa/n)^(v(F)) Pr[T_t - F subset of W, D(W) = 0].
+In particular (SPR) holds at delta = 0 with defect equal to the right-hand side: the single-pair completions of the planted
+clique are never more likely than those of the matched random sprinkling.
+Proof. Both sides contain Pr[D(W) = 1]. On {D(W) = 0}: D(W + E(K)) = 1 implies E(K) meets C_1(W) or E(K) contains a set F with
+|F| >= 2 completing a term. Given W, the events {e not in E(K)} (e in C_1(W)) are decreasing in the independent vertex
+indicators of K, so by Harris' inequality Pr[E(K) cap C_1(W) = empty | W] >= prod_{e in C_1(W)} (1 - q_2) = Pr[Z cap C_1(W) = empty | W];
+hence Pr[E(K) meets C_1(W) | W] <= Pr[Z meets C_1(W) | W] <= Pr[D(W + Z) = 1 | W] on {D(W) = 0}. The remaining event has
+probability at most the sum over (t, F) of Pr[V(F) subset of K] = (kappa/n)^(v(F)) times Pr[T_t - F subset of W, D(W) = 0]
+(K independent of W). Since W + Z ~ G(n, p), subtracting gives the claim. []
+Corollary 1 (sparse DNFs). |F| >= 2 forces v(F) >= 3, so for a DNF with S terms of width <= w the defect is at most
+S 2^w p'^(-w) (kappa/n)^3 max_t p'^(|T_t|) <= S 2^w (kappa/n)^3. Hence (SPR) with tau holds for every monotone DNF with at most
+tau n^3 / (2^w kappa^3 N) ~ 2 tau n / (2^w kappa^3) terms: constant-width DNFs with n / polylog(n) terms (a weak but
+nontrivial class: e.g. all DNFs whose terms live on a fixed set of O(n^(1/2)) vertices... any family of <= n/polylog terms).
+Corollary 2 (what is needed for polynomial-size DNFs). The defect is a sum over 'multi-pair missing sets' F (v(F) >= 3
+vertices) weighted (kappa/n)^(v(F)); for the per-slice target tau/N one needs
+    sum_{v >= 3} (kappa/n)^v E[#{distinct F with v(F) = v completing a term of D} ; D(W) = 0] <= tau / N,
+i.e. given D(W) = 0, at most about tau n / kappa^3 distinct 3-vertex missing sets (cherries / triangles), tau n^2 / kappa^4
+distinct 4-vertex ones, etc. Peeling (R297 (c)) bounds a 3-vertex count by p^(-1) times single-pair completions plus
+smaller sets, but the passage from terms to DISTINCT missing sets is the multiplicity problem again (open).
+Remarks. (i) The density budget: the singleton part cancels at delta = 0 exactly; the degree-tail defects of r1234 are
+multi-pair effects (a planted vertex gains k(1 - p) pairs at once), consistent with this lemma: they live in the F-sum.
+(ii) Harris needs the product (binomial) vertex sampling; for a uniform k-set the vertex indicators are negatively
+associated and the inequality goes the wrong way, hence the change of witness (harmless for CLIQUE).
+(iii) Literature: Harris / FKG inequality for product measures (Harris 1960); the novelty is only its use to compare
+planted-clique sprinkling with matched random sprinkling.
+Bearing: direct: first rigorous case of (SPR) (sparse DNFs, any width-w with n/polylog terms) and the exact reduction of
+(SPR) for DNFs to counting multi-pair missing sets given D = 0.
