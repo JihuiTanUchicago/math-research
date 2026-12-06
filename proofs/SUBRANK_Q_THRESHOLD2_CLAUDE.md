@@ -101,3 +101,52 @@ Consequence with R238: for every cubic field K / Q, Q_Q(Mult_K) = 2 while Q_C(Mu
 3 x 3 x 3 carries a Q-versus-C gap, exactly as 2 x 2 x 2 does at threshold 2 (Q(sqrt 2)). Next: is every concise core with
 all sides >= 3, one side >= 4 and Q_C >= 3 also of Q_Q >= 3, or does the gap persist in larger formats (e.g. quartic
 fields, where Q_C = 4 and the question is Q_Q >= 3)?
+
+## Auditor revision (second AI audit, run 56, 2026-12-06)
+
+Full record: audits/AUDIT_SUBRANK_Q_THRESHOLD2_CLAUDE.md. Original text above is unchanged.
+
+1. ERROR in the Theorem of Section 2 (span criterion, R237 (ii)) as stated, and in the clause "or any T with an
+   invertible slice and n_b >= 3" of its Corollary. Counterexample: T = e_1 (x) I_3 of format 1 x 3 x 3, or the
+   2 x 3 x 3 tensor with slices I_3 and 0, or with slices I_3 and I_3 (T(x) = (x_1 + x_2) I_3). For generic x, c the
+   space T(x) F^{n_c} + T(F^{n_a}) c contains Im T(x) = F^3, so the span hypothesis holds and a slice is invertible, but
+   the a-flattening has rank 1, hence Q_F(T) = 1. The step that fails is "so c_1 and y can be chosen with p, q, v
+   independent": with U = T(x) F^{n_c}, W = T(F^{n_a}) c_2 and v = T(x) c_2 in U cap W, one needs p in U and q in W, and
+   dim(U + W) >= 3 does not give this when W = F v (here W = F c_2) or U = F v (symmetric example
+   sum_i e_i (x) e_i (x) e_1 of format 3 x 3 x 2: span dimension 3, c-flattening rank 1, Q = 1).
+
+   Corrected statement (R237 (ii)'). F infinite. If for generic x, c the space U + W has dimension >= 3 AND the
+   a-flattening and the c-flattening of T have rank >= 2, then Q_F(T) >= 2.
+   Proof of the missing step. Elementary fact: if v != 0 lies in U cap W, then there are p in U, q in W with v, p, q
+   independent iff dim(U + W) >= 3, dim U >= 2 and dim W >= 2. (Only if: clear. If: when dim W >= 3 take q, q' in W
+   independent modulo v; U is not contained in both <v, q> and <v, q'>, whose intersection is F v, since dim U >= 2.
+   When dim W = 2, W = <v, q>, and U is not contained in W because dim(U + W) >= 3.) Now dim U is the generic rank r
+   of the slices T(x), and dim W is the generic rank r' of the n_b x n_a matrices T(.)c. If r <= 1, the slice space
+   consists of matrices of rank <= 1, so all slices have a common column space of dimension <= 1 (then U + W has
+   dimension <= 1, excluded) or a common row space of dimension <= 1 (c-flattening rank <= 1, excluded). If r' <= 1,
+   the same fact for the space {T(.)c} of n_b x n_a matrices gives b-flattening rank <= 1 (excluded) or a-flattening
+   rank <= 1 (excluded). So r, r' >= 2, and for generic (x, c_2) also v != 0; the independence of (v, p, q) is then a
+   nonempty open condition on (x, y, c_1, c_2), and the rest of the original proof (choice of b_1, b_2, Lemma 1) goes
+   through unchanged. The two flattening hypotheses are necessary for Q_F(T) >= 2 in any case.
+   Corrected Corollary clause: "any T with an invertible slice, n_b >= 3, and a-flattening rank >= 2" (an invertible
+   slice gives c-flattening rank n_c = n_b >= 3). The field-extension case is unaffected (W = K c = K, U = x K).
+
+2. GAP in the proof of the Theorem of Section 3 (R238), repaired; the statement of R238 is not affected. The cases
+   "r >= 3" and "r = 2" conclude with "so R237 applies", i.e. from the span condition alone, which by item 1 is not
+   enough. Under the hypotheses of that proof (concise core, n_a, n_c >= 2, n_b >= 3) the a- and c-flattenings have
+   ranks n_a, n_c >= 2, so the corrected criterion (ii)' applies and the proof is complete. (The proof already shows
+   r >= 2; the point that was not addressed is r' >= 2, which needs n_a >= 2 and conciseness in the a-direction.)
+
+3. MINOR, Lemma 1, converse. Shorter: if (A, B, C) . T = <2>, then M_x = diag(1, 0), M_y = diag(0, 1) with
+   x, y the rows of A, so B T(x) c_2 = 0 and P = 1; no change of basis is needed. Also the direction "P != 0 gives
+   Q_F >= 2" holds in every characteristic: f = t (s P + t det M_y) has the two distinct roots (1 : 0) and
+   (- det M_y : P), the slices at the roots are a b^T and c d^T with det(s a b^T + t c d^T) = s t det[a c] det[b d] != 0.
+   Characteristic != 2 is needed only for the (2, 2, 2) case of R238 (hyperdeterminant = discriminant, square test).
+
+4. MINOR, threshold-3 lemma (Section 4). The Galois argument assumes K / F separable. An argument valid for every
+   finite field extension: a linear factor l over F of the norm form has a nonzero F-rational zero z (n >= 2), and
+   N_{K/F}(z) != 0 for z != 0. The slice determinant is exactly det B det C N(A^T x) when the slice at x is taken as
+   the matrix of multiplication by x (tensor in K^* (x) K^* (x) K); with the trace form convention the constant is
+   the discriminant, which vanishes for inseparable K / F, so the first convention should be used.
+
+Tests: audits/scripts/audit_r1087_r1088_subrank2.py (modes cex, random, norm).
