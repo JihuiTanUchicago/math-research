@@ -2861,3 +2861,25 @@ What is proved and what remains.
   analogue of the ChatGPT round-25 scalar sprinkling lemma; the same open core as on every witness).
 Bearing: direct (the cleanest conditional theorem so far: one combinatorial-number-theoretic hypothesis on the host and the
 universal approximation statement).
+
+## 73. Round 1214: growth of clique-pattern constants on VTW hosts (computation); closing summary of item 63
+Computation (experiments/s41/r1214_kr_growth.py, output r1214_out.txt; exact clique counts by bitset recursion;
+C_(K_r)(H) = #K_(r-2) in the common neighbourhood of a non-edge / average over edge classes):
+  p = 61, d = 6 (k = 15): K_3..K_7: 1.0049, 1.0124, 1.0249, 1.0451, 1.0770 (ratio to the best edge class 0.976-0.948);
+  p = 89, d = 4 (k = 14): 0.9796, 0.9596, 0.9443, 0.9362, 0.9375 (best-class ratio 0.941 down to 0.810);
+  p = 97, d = 6 (k = 20): 0.9848, 0.9725, 0.9631, 0.9573, 0.9558 (best-class ratio 0.970 down to 0.882).
+At p = 89 and 97 the clique constants stay BELOW 1 up to K_7; at p = 61 they grow by a factor of about 1.02-1.03 per step.
+They must diverge as r -> k (only planted pairs complete K_k), so the bound required in (H1) can hold only for patterns
+well below the clique size; cliques of size close to k cost p^(-Omega(k^2)) and are out of reach of polynomial size, so the
+relevant range is r = O(sqrt(log n)) for cliques and size O(log n) for sparse patterns. Among the selected hosts, p = 97
+(the largest d = 6 host) has the most favourable profile.
+Closing summary of item 63 (rounds 1205-1214).
+- Hosts: cyclotomic Cayley graphs; CS6 family; saturation irregular in prime order (61, 97, 109 yes; 73 no); square
+  order fails (F168: codegree-elevated); bitset scan: 5 selected hosts with saturation and non-elevated counts (p = 61,
+  89, 97, 109, 233; k up to 21); saturation and non-elevation independent in prime order.
+- VTW theory: random blob labels necessary; R287 (VLAM, count layer with orbital constants, audit 74 no gap); orbital
+  constants <= 1.0249 for all patterns <= 5 vertices, clique constants < 1 up to K_7 at p = 89, 97.
+- Local layer: optimised codegree tests (r1203) and type-exploiting tests (r1212) at fluctuation level.
+- Conditional Theorem CT63: (H1) selected host family with bounded orbital constants plus (H2) C1179 on VTW imply the
+  B-target and milestone B. (H2) is the shared open core with the ChatGPT round-25 lemma.
+Bearing: direct.

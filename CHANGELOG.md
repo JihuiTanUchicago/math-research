@@ -2555,3 +2555,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1211 (item 63): R287 (Lemma VLAM, count layer on VTW with orbital constants about 1); random blob labels necessary; MILESTONE_B_FILTERS Section 70; experiments/s41/r1211_*.
 - Round 1212 (item 63): computation r1212 (type-exploiting local tests on VTW: n*disc <= 0.61, twin test 0); audit run 74 noted; MILESTONE_B_FILTERS Section 71.
 - Round 1213 (item 63): computation r1213 (5-vertex orbital constants <= 1.0249), conditional Theorem CT63 for VTW; MILESTONE_B_FILTERS Section 72.
+- Round 1214: computation r1214 (clique-pattern orbital constants up to K_7), item 63 CLOSED, item 64 opened ((H2) = C1179 on VTW); pequalnp recheck at 19fad78; MILESTONE_B_FILTERS Section 73.
