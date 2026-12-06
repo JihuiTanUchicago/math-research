@@ -781,3 +781,4 @@ Note on C1174 (round 1177, after audit run 69): Conjecture PC is to be stated fo
 
 ## C1179 (round 1179): critical-pair count approximation on the CLIQUE witness
 Is every size-s monotone circuit g on the giant-part CLIQUE witness covered, up to probability polyloglog(n)/n, by the critical pairs of a monotone combination A of poly(s) pattern-count thresholds of chromatic number <= k - 1 (i.e. Pr[(g(X), g(Y)) = (0,1) and (A(X), A(Y)) != (0,1)] <= polyloglog(n)/n)? By R268 / R269 a YES gives the B-target for the witness. CLIQUE analogue of the ChatGPT round-25 scalar sprinkling approximation lemma (open). Status: OPEN.
+Note (round 1180) on C1179: empirical support: 108 random monotone threshold circuits (depth <= 3, m <= 50) satisfy (*) with C < 2 (experiments/s41/r1180_out.txt); Lemma GATE (first order) shows the approximator class is closed under AND / OR with C <= max C_P.

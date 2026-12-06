@@ -2515,3 +2515,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1177 (item 60): F161 (round-23 cofactor theorem does not transfer to the CLIQUE witness as proved), Lemma CF-sparse (vertex-degree loss for sparse blocks), alignment with audit run 69 (Conjecture PC with chromatic number).
 - Round 1178 (item 60): Lemma LR and F162 (CLIQUE witness reveals its partition through vertex stars; hidden-structure proofs cannot transfer), Lemma SC (host-subcube derivative form of (*)); experiments/s41/r1178_label_recovery.py.
 - Round 1179 (item 60): F163 (clique-indicator approximators saturate on the dense witness), reduction to critical-pair count approximation, C1179; experiments/s41/r1179_indicator_saturation.py.
+- Round 1180 (item 60): computation r1180 (random monotone circuits satisfy (*) with C < 2), Lemma GATE (first-order closure of the host-domination ratio under AND / OR of count thresholds); MILESTONE_B_FILTERS Section 39.

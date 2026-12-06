@@ -1535,3 +1535,31 @@ which is OPEN there; R268 / R269 show that the approximator side is fine, so C11
 (*).
 Bearing: direct (rules out the classical approximation method in its standard form; formulates the precise remaining
 statement on the CLIQUE side, parallel to the ChatGPT open lemma).
+
+## 39. Round 1180: random small monotone circuits satisfy host domination with C < 2 (computation); first-order closure of the ratio under AND / OR of count thresholds (Lemma GATE)
+Computation (experiments/s41/r1180_random_circuits.py, output r1180_out.txt). Giant-part witness k = 6, alpha = 0.5,
+p = 0.6, m = 30, 40, 50. Layered monotone threshold circuits of depth 1, 2, 3 with 400 gates per layer; bottom layer of
+three kinds: 'random' (12 uniform pair variables), 'star' (10 pairs at one random vertex, degree type), 'dense' (all
+pairs inside a random 6-set, induced density type); upper layers threshold over 12 random gates of the layer below;
+every gate threshold calibrated at the median of its input count under X; output [number of top gates true >= c],
+influences averaged over c in the central 20-80% range; 4 independent circuits per configuration, 2000 coupled samples
+(X, X + i, X + j), i uniform giant pair, j uniform absent host pair. Ratio Inf_G / Inf_H over all 108 circuits:
+between 1.01 and 1.81; 'random' 1.01-1.15, 'dense' 1.08-1.53, 'star' 1.11-1.81; no growth with depth (depth 3 ranges
+1.02-1.52) or with m (m = 50 maximum 1.81 at depth 2 star, depth 3 maximum 1.43). So (*) holds with C < 2 for every
+random circuit tried; no candidate violation. The excess over 1 comes from the bottom layer (vertex-local gates see
+the giant vertices' depressed degree), and upper layers do not amplify it.
+Lemma GATE (first order, same regime as Lemma KC). Let f1 = [N1 >= a], f2 = [N2 >= b] be count thresholds whose counts
+are jointly approximately Gaussian under X and whose increments under a single added pair are O(1) and asymptotically
+independent of (N1, N2) given the direction. Then for every direction i,
+  Inf_i(f1 AND f2) = phi_1(a) E[D1_i] Pr[N2 >= b | N1 = a] + phi_2(b) E[D2_i] Pr[N1 >= a | N2 = b] + lower order,
+and the same with N_Q < b for OR; the conditional factors do not depend on i. Hence C(f1 AND f2), C(f1 OR f2) <=
+max(C(f1), C(f2)) to first order, and by induction every monotone circuit over count thresholds (in particular every
+circuit of the C1179 approximator class) has host-domination constant at most the largest pattern constant C_P (< 3 by
+Lemma KC for chromatic number <= k - 1). Proof sketch: write Inf_i(f1 f2) = Pr[f1 f2 (X + i) = 1 > f1 f2 (X)], split by
+which threshold is crossed, and use the local limit for the count crossing a with the other count conditioned. []
+This is the gate-level identity requested in round 1179: AND of two count thresholds is not a count threshold, but its
+ratio is a convex combination of the two ratios, so the approximator side of C1179 is closed under composition (first
+order; the error terms are the same as in R268's saturation argument and are not controlled uniformly in depth here).
+Bearing: direct but calibration-level: (*) and C1179 survive an empirical search over three circuit families and
+depths 1-3; the remaining gap is entirely the approximation step (circuits whose gates are not count thresholds with
+Gaussian counts, e.g. narrow critical gates of Lemma HYB).
