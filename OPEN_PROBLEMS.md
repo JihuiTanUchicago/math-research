@@ -699,3 +699,4 @@ C991 update (round 1087): R237 (span criterion): Q_F(T) >= 2 over any infinite f
 ## C1088: subrank over Q at threshold 3 (round 1088, queue item 44)
 Is Q_Q(T) >= 3 decidable, and does the gap between Q_Q and Q_C at threshold 3 occur only on concise cores of a bounded list of
 small formats (as format 2 x 2 x 2 at threshold 2, R238)? Witnesses would be 3 x 3 x 3 restrictions equivalent to <3>.
+C1088 update (round 1089): for a field extension K/F of degree n >= 2, Q_F(Mult_K) <= n - 1 (norm form has no linear factor); with R238 every cubic field K/Q has Q_Q(Mult_K) = 2 < 3 = Q_C, so format 3x3x3 carries a threshold-3 gap. Next test: quartic fields (Q_Q >= 3?).

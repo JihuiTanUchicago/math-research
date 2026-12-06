@@ -77,3 +77,27 @@ squareness test of a rational number; polynomial time. C991 answered.
 Literature caveat: Christandl-Gesmundo-Zuiddam (complex threshold-2 criterion, CGZ Theorem 1.10) and the real-subrank paper
 arXiv 2503.17273 may contain overlapping statements; the full texts were not read (fetch blocked), so the result is
 registered as PENDING AUDIT with this caveat.
+
+## 4. Round 1089: density steps of R238 made explicit; threshold 3 starts
+
+Step (a) of R237/R238. "v = T(x)c_2, p = T(x)c_1, q = T(y)c_2 are independent" means that some 3 x 3 minor of the
+n_b x 3 matrix [v | p | q] is nonzero. Each minor is a polynomial in (x, y, c_1, c_2) with coefficients in F; the span
+hypothesis says one of them is not the zero polynomial; a nonzero polynomial over an infinite field has an F-point where
+it does not vanish. Likewise <b_1 ^ b_2, p ^ q> is a polynomial in (b_1, b_2) restricted to the F-vector space
+(v^perp)^2, nonzero by Lemma 2, so it has an F-point where it does not vanish.
+Step (b) of R238 (generic slice rank 2). Fix x_0 over F with rank T(x_0) = 2 (exists: the 2 x 2 minors of T(x) are not all
+the zero polynomial). If the span condition fails, then for every 3 x 3 minor m of [T(x) | T(y)c] (columns: the n_c
+columns of T(x) and the vector T(y)c), m(x, y, c) is the zero polynomial; specialising x = x_0 gives T(y)c in
+Im T(x_0) for all y, c, i.e. the image of the b-flattening lies in the 2-dimensional Im T(x_0), contradicting n_b >= 3.
+
+Threshold 3, first lemma (folklore in substance). Let K / F be a field extension of degree n >= 2 and Mult_K its
+multiplication tensor over F (format n x n x n, concise). Then Q_F(Mult_K) <= n - 1.
+Proof. If (A, B, C) . Mult_K = <n>, then A, B, C are invertible (flattening ranks). The A-slices satisfy
+det(B M_{A^T x} C^T) = det B det C N_{K/F}(A^T x) up to a fixed nonzero constant, while for <n> the A-slice at x is
+diag(x) with determinant x_1 ... x_n. So the norm form N_{K/F} would be a product of n linear forms over F, but the norm
+form of a field extension of degree >= 2 has no linear factor over F (its linear factors over the normal closure are the
+conjugates sigma(x), permuted transitively by the Galois group, none fixed). QED.
+Consequence with R238: for every cubic field K / Q, Q_Q(Mult_K) = 2 while Q_C(Mult_K) = 3. So at threshold 3 the format
+3 x 3 x 3 carries a Q-versus-C gap, exactly as 2 x 2 x 2 does at threshold 2 (Q(sqrt 2)). Next: is every concise core with
+all sides >= 3, one side >= 4 and Q_C >= 3 also of Q_Q >= 3, or does the gap persist in larger formats (e.g. quartic
+fields, where Q_C = 4 and the question is Q_Q >= 3)?
