@@ -42,6 +42,7 @@ Second AI audit: no gap found (R255 conditional on the cited Alon-Boppana theore
 ### For a later pass
 
 R255 is short and its consequence is strong ((1/2) log2 n - O(log log n) NOT gates for Clique, against (1/6) log log m
-quoted from the literature). Two AI passes of the same family agree; a human expert in circuit complexity should
-confirm the argument and, above all, the literature status. A circuit-level test (actual small circuits with NOT gates,
+quoted from the literature). Two AI passes of the same family agree on the argument. [Run 61, after the owner's reply: the owner does not want
+referrals to a human expert; gaps are to be repaired directly by the auditor. What remains unverified is the literature
+status only: the cited papers could not be read.] A circuit-level test (actual small circuits with NOT gates,
 not only the function-level case analysis) would be a different angle.
