@@ -3454,3 +3454,35 @@ Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 76.
    k-set already present in X, which is a different X), or laws with E e(Y) = E e(X) that are not of the form
    Y >= X. Not analysed further (audit finding).
 
+
+## 87. Round 1228 (item 65): monotone DNFs on the planted-clique witness: the missing-set inequality and peeling (Lemma DPC, R297)
+Setting. X ~ G(n, p) (fixed p, then integrate over the mixture), K a uniform k-set independent of X, Y = X + E(K).
+D = OR_t [T_t subset of X], terms T_t edge sets of size <= w. For an edge set F let v(F) = |V(F)| and
+q(F) = Pr[V(F) subset of K] = (k)_v(F) / (n)_v(F) <= (k/n)^v(F). For a term t and a nonempty F subset of T_t put
+r_t(F) = Pr[T_t - F subset of X, D(X) = 0], and N_e = #{t : e in T_t, T_t - e subset of X}.
+Lemma DPC. (a) (missing-set inequality) E D(Y) - E D(X) <= sum_t sum_{nonempty F subset of T_t} q(F) r_t(F).
+(b) (singletons) sum_t sum_{e in T_t} q({e}) r_t({e}) <= q_2 M(p) dE_p D/dp, where q_2 = k(k-1)/(n(n-1)) and
+    M(p) = max_e E[N_e | N_e >= 1, D(X) = 0] (multiplicity of near-complete terms through a pair, given D = 0); under the
+    mixture the singleton part integrates to at most q_2 M / Delta = k(k-1) M / (Delta n(n-1)).
+(c) (peeling) For |F| >= 2 and e in F, with G = F - e:
+    r_t(F) <= p^(-(|F|-1)) r_t({e}) + sum_{t'} sum_{nonempty F' subset of G cap T_t'} r_t'(F').
+Proof. (a) D(Y) = 1 > D(X) needs a term t with T_t subset of X + E(K) and T_t not subset of X; with F = T_t - X this means
+F subset of E(K) (so V(F) subset of K) and T_t - F subset of X; K is independent of X; union bound over (t, F). (b) The
+singleton sum is q_2 sum_e E[N_e 1(D(X) = 0)] <= q_2 M sum_e Pr[N_e >= 1, D(X) = 0]; on that event e is not in X and
+D(X + e) = 1 > D(X - e) = 0, so e is pivotal, and Russo-Margulis gives sum_e Pr[e pivotal] = dE_p D/dp; the integral of
+dE_p D/dp over [p0, p0 + Delta] is at most 1. (c) Split on D(X + G): if D(X + G) = 0, the event {T_t - F subset of X,
+D(X + G) = 0} has probability Pr[T_t - e subset of X, D(X) = 0 | G subset of X] <= p^(-|G|) r_t({e}) (product measure:
+X + G has the law of X conditioned on G subset of X, and T_t - F plus G is T_t - e); if D(X) = 0 < D(X + G), apply (a)'s
+argument with E(K) replaced by G. []
+Consequences. (i) The singleton part is exactly the hybrid slack of R296 with the multiplicity M in place of C_n: it meets
+the per-slice target (log n)^(o(1))/n whenever M <= Delta n (log n)^(o(1)) / k^2. (ii) Peeling expresses every F-term by
+singleton rooted masses with factor p^(-(|F|-1)) plus terms with strictly smaller missing sets F' contained in V(F); since
+q(F) <= (k/n)^v(F) and v(F) >= 3 for |F| >= 2, iterating (c) at most w times bounds the non-singleton part by
+(k/n) * w 2^(w^2) p^(-w) times the singleton-type quantities, PROVIDED the counting of (t', F') produced by the recursion is
+controlled; this bookkeeping is not done here (outline only). For w = O(1) the factors are constants; for w = Theta(log n)
+the factor p^(-w) = n^(Theta(1)) and 2^(w^2) are too large, so the method gives nothing for logarithmic width.
+(iii) The remaining hypothesis M is the multiplicity / grouping problem of items 60-64 (lambda-reduction) in its
+planted-clique form: many near-complete terms through one pair given D = 0; the grouped versions R288 / R293 apply with
+the symmetric group, so M can be replaced by a group-level multiplicity (open).
+Bearing: direct: for constant-width DNFs, C1225 reduces to a bound M <= Delta n (log n)^(o(1))/k^2 on the conditional
+multiplicity (plus the unchecked recursion bookkeeping of (ii)); this is polynomial slack, unlike the single-pair witnesses.
