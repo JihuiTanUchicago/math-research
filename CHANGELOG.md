@@ -2578,3 +2578,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1230 (item 65): R299 (Lemma NOC, comparison identity for the density-matched planted clique); MILESTONE_B_FILTERS Section 90.
 - Round 1231 (item 65): computation r1231 (degree-tail statistics on the density-matched pair; second-order cherry effect); MILESTONE_B_FILTERS Section 91.
 - Round 1232 (item 65): computation r1232 (amplification by selection; up-set versus arbitrary tests on the density-matched pair); MILESTONE_B_FILTERS Section 92.
+- Round 1233 (item 65): R300 (Lemma RDOM, approximate domination along the mixture); (SPR) in OPEN_PROBLEMS; MILESTONE_B_FILTERS Section 93.

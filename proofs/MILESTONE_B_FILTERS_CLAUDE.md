@@ -3646,3 +3646,39 @@ is below tau / N: no contradiction.
 Bearing: calibration for C1229, with a structural conclusion: any proof of C1229 must use monotonicity in an essential way
 (the matched pair is NOT low-degree indistinguishable at the 1/N scale: centred degree-2 statistics have N * advantage of
 order k^3 sqrt(n)).
+
+## 93. Round 1233 (item 65): approximate domination along the mixture (Lemma RDOM, R300): reduction of C1229 to a one-density structured-versus-random sprinkling comparison
+Lemma RDOM. Let X_q ~ G(n, q), p ~ U[p0, p0 + Delta], and for each p let Y_p be any law of graphs. For delta >= 0 and any
+coupling (Y_p, X'_p) with X'_p ~ G(n, p + delta), every monotone m satisfies
+    E m(Y) - E m(X) <= delta / Delta + avg_p Pr[m(Y_p) = 1, m(X'_p) = 0],
+and symmetrically, for couplings with X''_p ~ G(n, p - delta),
+    E m(Y) - E m(X) >= -delta / Delta - avg_p Pr[m(X''_p) = 1, m(Y_p) = 0].
+Proof. Pr[m(Y_p) = 1] <= Pr[m(X'_p) = 1] + Pr[m(Y_p) = 1, m(X'_p) = 0]. Averaging over p, with f(q) = E m(X_q) nondecreasing
+and in [0, 1]: (1/Delta) int_{p0}^{p0+Delta} (f(q + delta) - f(q)) dq = (1/Delta)(int_{p0+Delta}^{p0+Delta+delta} f - int_{p0}^{p0+delta} f)
+<= delta/Delta. The lower bound is the same argument reversed. [] (No size restriction on m; for an exact domination
+Y_p <= X'_p the defect is 0; CLIQUE shows that no coupling makes the defect small for all monotone m at once.)
+Application to the density-matched pair (Proposition DM). Write Y_p = W + E(K) with W ~ G(n, p'), and couple
+X'_p = W + Z with Z an independent random set containing each pair with probability r = (p + delta - p')/(1 - p') (so that
+W + Z ~ G(n, p + delta)). Then
+    E m(Y) - E m(X) <= delta/Delta + avg_p D_m(p, delta),   D_m = Pr[m(W + E(K)) = 1, m(W + Z) = 0],
+where Z adds about r N = C(k,2)(1 - p) + delta N (1 + o(1)) uniformly random pairs to W, while E(K) adds the C(k,2) pairs of a
+k-clique. Choosing delta = tau Delta / N: C1229 (upper side) follows from the structured-versus-random sprinkling bound
+    (SPR) for every monotone m of size N^(O(1)) and every p in the window: Pr[m(W + E(K)) = 1, m(W + Z_tau) = 0] <= tau / N,
+with Z_tau a random set of C(k,2)(1 - p) + tau Delta uniformly random pairs (in mean). The lower side is the same with Z of
+C(k,2)(1 - p) - tau Delta random pairs and the roles reversed (Pr[m(W + Z) = 1, m(W + E(K)) = 0] <= tau / N), which is the
+statement that random pairs do not trigger m more often than the structured clique pairs.
+Remarks. (i) (SPR) is a statement at ONE density with no mixture: the mixture has been used up by Lemma RDOM, which converts
+it into the budget tau Delta of extra random pairs. (ii) For the edge-count threshold, D_m is 0 up to the Poisson
+fluctuation of |Z| against C(k,2)(1 - p): with tau Delta extra pairs the defect is of order exp(-c tau^2 Delta^2 / k^2) or
+more precisely governed by the overlap of two counts differing by tau Delta in mean with standard deviation about k; so
+tau must be at least of order k sqrt(log N) / Delta for a pure count comparison, which is (log N)^(1/2 + o(1)) / Delta
+times k: larger than (log N)^(o(1)) when k = Theta(log n). So the coupling of Z with E(K) must also match the NUMBER of
+added pairs exactly (take |Z| = C(k,2)(1 - p) rounded plus a Binomial correction coupled with the edge count), otherwise
+RDOM loses a factor k. (iii) (SPR) is exactly a 'structured versus random sprinkling' comparison, the form of the
+ChatGPT round-25 scalar sprinkling approximation lemma (taken as a premise per the user: a planted-clique version of it
+with defect tau / N would give C1229 with RDOM). (iv) Literature: approximate stochastic dominance for all edge-monotone
+properties is used to compare random geometric graphs with Erdos-Renyi graphs (sandwiching, arXiv:2408.00995); sprinkling
+(two-round exposure) is classical; new here is the mixture-integration step converting a density shift delta into the
+advantage bound delta/Delta for every monotone function.
+Bearing: direct: C1229 reduces to (SPR), a one-density comparison of a planted clique against the same number of random
+pairs, with a defect target tau/N; remark (ii) shows the pair counts must be coupled exactly.
