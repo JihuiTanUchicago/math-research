@@ -727,3 +727,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R309 <- R308 + LV1 (q-biased level-1 inequality) + Russo-Margulis; gives C1243'' for phi' <= 1 (and up to sqrt(1 + log M)), feeding R307 (D2S).
 - R310 <- R306 (a) + R309 + LV1 (Lemma WR, Theorem SST); replaces C1243'' in R307: single-star (SPR) given LV1. Remaining for (SPR): MC' (R304), hypothesis (S).
 - R311 <- R308 + R309 + LV1 + LV2 (vertex-moment expansion; order a^3 = cherries + triangles). (SPR) for all monotone g <- R311 + C1249; bypasses MC' (R304).
+- R312 <- R311 + LVk; (SPR) for all monotone g <- R311 + R312 + tail of C1249 (v > c log n / log log n).

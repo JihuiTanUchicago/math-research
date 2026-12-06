@@ -4364,3 +4364,33 @@ constants grow at most like k^(O(k))).
 Bearing: direct. (SPR) for arbitrary monotone functions is reduced to C1249: the full leading order (the only order where the
 planted vertex set enters with a^3, matching N a^3 = kappa^3 / (2n)) is proved with the 1/sqrt(n) gain, uniformly over all monotone g.
 This bypasses the measure-change term MC' of R304 (the expansion is over vertex indicators, not a vertex-exposure hybrid).
+
+## 110. Round 1250 (item 67): the remainder at each fixed number of spanned vertices (Lemma RV, R312); C1249 reduced to the tail v >= v_0
+Notation of Section 109: R_v = sum over valid S (every component >= 2 edges) spanning exactly v vertices of ghat(S) sigma^(-|S|) m(S),
+m(S) = E prod_{e in S} delta_e. Hypothesis LVk(p): W_k(h) <= K_k mu^2 log^k(e/mu) for Boolean h on the p-biased cube (k >= 1).
+Moment bound. |m(S)| <= (2(1 - p'))^|S| a^v. Proof: expand prod (xi_u xi_v - a^2) over subsets A of S replaced by -a^2; the xi part
+has mean a^|V(S - A)|, and every spanned vertex not in V(S - A) lies on an edge of A, so 2|A| >= v - |V(S - A)| and each term is
+at most a^v in absolute value; there are 2^|S| terms. []
+Lemma RV (registered as R312). For every monotone g and every v >= 3, with I the total influence at p and E_v = C(v, 2),
+    N |R_v| <= kappa^v n^(1 - v/2) I * B_v(p) * (log(e N / I) + E_v)^(E_v / 2) (1 + o(1)),
+    B_v(p) = (1/2) sum_{k=2}^{E_v} (2(1 - p')/sigma)^k sigma sqrt( C(E_v, k - 1) v! K_{k-1} ) / k.
+In particular for each fixed v >= 4: N |R_v| <= C_v kappa^v I polylog(n) / n^(v/2 - 1), so C1249 holds for every fixed v
+(v = 4 gives the conjectured kappa^4 I polylog / n; v = 3 recovers the order of R311 up to the log power).
+Proof. Distribute each S over its edges: R_v = sum_e sum_{S containing e} |S|^(-1) sigma^(1 - |S|) hhat_e(S - e) m(S) (ghat(S) = sigma
+hhat_e(S - e) for monotone g, h_e the pivot indicator of e, mean Inf_e). Fix e and k = |S|. The sets S containing e that span v
+vertices with k edges number at most n^(v - 2) C(E_v, k - 1) v! (choose the v - 2 further vertices, a labelling, and k - 1 of the
+pairs among the v vertices); distinct S give distinct Fourier sets S - e of h_e. Cauchy-Schwarz and LV(k-1):
+|sum_S hhat_e(S - e) m(S)| <= (2(1 - p'))^k a^v sqrt(n^(v - 2) C(E_v, k - 1) v!) sqrt(K_{k-1}) Inf_e log^((k-1)/2)(e / Inf_e).
+Sum over e: sum_e Inf_e log^s(e/Inf_e) <= I (log(eN/I) + s)^s for 0 <= s (split the e with Inf_e >= e^(-s) where F_s(x) = x log^s(e/x) is
+concave, use Jensen there, and bound the others by e^(-s) s^s... absorbed in the (log(eN/I) + s)^s form). Multiply by N a^v =
+kappa^v n^(2 - v)(1 + o(1))/2 and by n^((v - 2)/2). []
+What remains of C1249 (uniformity in v). The constant B_v(p) grows like exp(O(v^2)) (the sum over k <= C(v,2) edge subsets and the level-k
+constants), against the gain (kappa / sqrt(n))^v n. Summing Lemma RV over 4 <= v <= v_0 is fine while v_0^2 (log log n + O(1))
+<= (v_0 / 2 - 1) log n - O(v_0 log kappa), i.e. for v_0 up to about c log n / log log n. The tail v > v_0 needs a different argument
+(the shape count, not the moments, is what explodes): open, recorded as the revised C1249.
+Computation (experiments/s41/r1250_remainder_scaling.py, r1250_raw.txt, r1250_out.txt; n = 6 exact, p' = 0.3, a = 0.02, 0.01, 0.005):
+R_{>=4} = defect - D_2 - D_3 has log2 successive ratios 3.958, 3.979 (triangle), 3.964, 3.982 (K4), 4.005, 4.003 (max degree >= 4),
+2.835, 3.644 (edges >= 8), i.e. R_{>=4} = Theta(a^4) as predicted (edges >= 8 approaching from a small a^4 coefficient); at a = 0.005
+|R_{>=4}| / |defect| <= 0.0471.
+Bearing: direct. (SPR) for all monotone g is now reduced to the tail of the vertex-moment expansion over sets spanning more than
+about log n / log log n vertices.

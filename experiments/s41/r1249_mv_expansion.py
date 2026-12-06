@@ -27,7 +27,7 @@ def prob(g, qvec):
     w = np.prod(np.where(G == 1, qvec, 1 - qvec), axis=1)
     return (g * w).sum()
 import sys
-for (pp, a) in ([(0.3, 0.3), (0.5, 0.2), (0.2, 0.5)] if len(sys.argv) < 2 else [(0.3, 0.05), (0.3, 0.01)]):
+for (pp, a) in ([(0.3, 0.3), (0.5, 0.2), (0.2, 0.5)] if len(sys.argv) < 2 else [(0.3, 0.02), (0.3, 0.01), (0.3, 0.005)]):
     p = pp + (1 - pp) * a * a; s = np.sqrt(p * (1 - p))
     w0 = np.prod(np.where(G == 1, p, 1 - p), axis=1)
     chi = (G - p) / s
