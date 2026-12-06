@@ -5,7 +5,7 @@ explicit lower bounds for SAT itself (as a language of strings) are the most dir
 project (open-goat/pequalnp-proofs, recheck round 1111, commit 277e19e) proves, for its encoding encodeCNF (bit pairs:
 [true, d] a digit, [false, true] end of literal, [false, false] end of clause; a literal is its polarity digit, then the
 binary digits of the variable index without leading zeros), that circuits of fan-in-two AND, OR, NOT gates (NOT gates
-counted) deciding SAT need at least 6q - 1 gates at length 6q (L039), 5k + 1 gates at length 4k + 2 (L041, ratio 5/4), and
+counted) deciding SAT need at least 6q - 1 gates at length 6q (L039), 5k + 1 gates at length 4k + 2 (L041, for k >= 4, ratio 5/4), and
 that no size bound 0.99 n + c works for all n (L040). The best known explicit lower bounds for any function are about
 5n in the basis with free negations (Iwama-Lachish-Morizumi-Raz) and 3.1n in the full binary basis (Li-Yang 2022).
 

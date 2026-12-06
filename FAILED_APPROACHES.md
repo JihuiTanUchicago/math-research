@@ -834,3 +834,4 @@ input (the best explicit bound known in U2) gives exactly pequalnp's ratio 5/4; 
 membership end the induction and add about one gate each. Beating 5/4 requires beating the 5n frontier per data bit,
 a constant-level problem with no leverage on superpolynomial bounds. Item 48 closed. Details:
 proofs/SAT_CIRCUIT_LINEAR_CLAUDE.md, Section 3.
+Note on F140 (round 1115, after audit run 60): the CNF half of R241 Lemma 2 is false (K-Clique has exponentially large minimum CNF), so the projection constraint is "log DNF(g) <= N" only; F140's conclusion is weaker than stated (it relied on the CNF bound for Minsky-Papert type functions) and is to be read as heuristic.
