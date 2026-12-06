@@ -127,7 +127,8 @@ that is not an auditor commit.
 | 26c-24 | SAT_CIRCUIT_LINEAR_CLAUDE.md (rounds 1111 to 1113; F141; 69 lines) | done | 2026-12-06 | blob 2cf6f92cb9 before the auditor revision (commit 0a269e2) | lemma and data: no gap found; ERROR in a quotation (L041 at k = 1 against the exact value 5 at n = 6); n = 10 minimum is 10 or 11; Section 3 (b) heuristic | exact statement of L041 (pequalnp not read); 10 or 11 at n = 10 |
 | 26c-25 | CLIQUE_FORMULA_CLAUDE.md (rounds 1114 to 1116: R253, R254, F142; 38 lines) | done | 2026-12-06 | blob cb31410cb0 before the auditor revision (commit a8d1ca5) | R253, R254: no gap found (conditional on the cited shrinkage theorem); ERROR in the Nechiporuk remark (transversal partition gives L_B2(A) = Omega(TL), so Omega(N^3/log N) for Clique over B2); F142: two ERRORs in the argument (DNF size not multiplicative, certificate 24 < 25; Pr[non-constant] <= p I(g) false for OR_3), gap repaired, conclusion stands | exact constant of Nechiporuk's theorem; Nechiporuk on Clique directly; the half-density promise (R247) |
 | 26c-26 | CLIQUE_NEGATION_LIMITED_CLAUDE.md (rounds 1117 to 1120: R255, dichotomy lemma, Lemmas S, T, F143, F144; 120 lines) | done | 2026-12-06 | blob 83a5c2e764 before the auditor revision (commit 4ff087a) | no gap found (R255 conditional on Alon-Boppana); MINOR: NOT-gate count has a further - log log log m | circuit-level test with real NOT gates; literature status needs a human expert; cited theorems not read |
-| 26c-27 | CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 6 (round 1121: block families, Lemma D, R256, Lemma E, corollary (3/4) log2 n NOT gates) and any later round | no | | | | pushed during run 61; audit first in run 62: Lemma D case A (no AND with B), property (T) for subfamilies, probabilities in Lemma E, the exponent 15 in the corollary |
+| 26c-27 | CLIQUE_NEGATION_LIMITED_CLAUDE.md Sections 6 to 11 (rounds 1121 to 1126: Lemma D, R256, Lemmas E, D', E', R257, Lemma D0, R258, Lemma F, R259, R260, Lemmas G, H, F145, F146) | done | 2026-12-06 | blob 149c3421e1 before the auditor revision of run 62 (commit 171f530) | R256, R257, R258 (a), R259, R260 and all lemmas except H: no gap found (conditional on cited bounds); Lemma H / F146: gap repaired in restricted form (Lemma H': equivalence only at Fischer's exact count); R258 (b) withdrawn by its own proof; five MINOR | cited theorems unread (Alon-Boppana, CKR, Goos-Pitassi, Pitassi-Robere, CCC 2025, Fischer); converse of Lemma G below Fischer's count |
+| 26c-28 | new files or rounds after 1126 (round 1127 opened item 52, slice functions: 'exact monotone vs general sizes of small slices'; find its proof file with git log) | no | | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -936,5 +937,17 @@ that is not an auditor commit.
   Setup: 'git checkout main; git reset --hard origin/main' (local main was a stale shallow branch with no auditor
   commits), 'git fetch --unshallow origin main'; add_repo not available; WebSearch returns titles only.
   Round 1121 (R256, Section 6 of the negation file) was pushed during the run: not audited, row 26c-27, first item of run 62.
+  Next: new rounds or files first, then SLICE_STRENGTH_FQ_CLAUDE from line 233 in slices of 300 to 400 lines (its auditor
+  revisions are at its end: read them first), then the rest of row 26c-5 and items 27 to 29.
+- 2026-12-06, run 62: new since run 61: rounds 1121 to 1126 (items 50, 51 of the research queue closed), all in
+  proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Sections 6 to 11 = item 26c-27, the only file of this run (six rounds, eleven
+  statements). No gap found in R256 to R260 and their lemmas; GAP in Lemma H / F146 (Lemma G read as an equivalence; only
+  one direction is proved), repaired in restricted form by Lemma H' (auditor revision in the proof file); R258 (b)
+  withdrawn by its own proof and now marked; five MINOR. Short entries appended to AUDIT.md and CHANGELOG.md (not to the
+  registry: F146 is not a registry row and no R-row changes). Script: audits/scripts/audit_r1121_r1126_blocks_orcomp.py
+  (modes lemD, circ, famE, claimK, arith; 4 s in total; reusable: Circ = circuits with NOT gates as truth-table ints,
+  run_circ = executes first-NOT elimination on a circuit, random linear families and their cross cliques).
+  Setup: 'git checkout -B main origin/main', 'git fetch --unshallow origin main'; add_repo not available.
+  Round 1127 (item 52, slice functions) was pushed during the run: not audited, row 26c-28, first item of run 63.
   Next: new rounds or files first, then SLICE_STRENGTH_FQ_CLAUDE from line 233 in slices of 300 to 400 lines (its auditor
   revisions are at its end: read them first), then the rest of row 26c-5 and items 27 to 29.

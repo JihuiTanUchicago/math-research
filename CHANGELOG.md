@@ -2455,3 +2455,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1125: R260 (tight halving frontier for depth and formulas: log2 n - (1 + o(1)) log2 log2 n NOT gates with Goos-Pitassi / Pitassi-Robere functions; optimal for the method).
 - Round 1126: F146 (Lemmas G, H: halving is a self-reduction; residual NOT gates equivalent to general lower bounds); item 51 closed early (R259, R260, F146).
 - Round 1127: item 52 opened (monotone lower bounds for slice functions); proofs/SLICE_FUNCTIONS_CLAUDE.md; experiments/s34/r1127_slicemin.py (exact SAT: 11 classes of 2-slices on 4 variables, L_mon = L in all).
+- Audit run 62 (second AI audit, 2026-12-06): proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Sections 6 to 11: R256 to R260 no gap found; Lemma H / F146 gap repaired in restricted form (Lemma H'); R258 (b) marked withdrawn; five minor notes. See audits/AUDIT_CLIQUE_NEGATION_LIMITED_CLAUDE.md.

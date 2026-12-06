@@ -235,6 +235,9 @@ with at most floor(log2 N) >= 2 log2 m - 4 log2 R - 2 = log2 n - 18 log2 log2 m 
 (n = C(m,2)) have size >= 2^(Omega((log m)^(3/2))). Fischer: log2(n+1) NOT gates suffice for polynomial size; the gap is
 now O(log log n) NOT gates instead of a factor (R255: 2; R256: 4/3). With R = m^eps and k = m^(eps') one gets
 (1 - 4 eps') log2 n... (any (1 - delta) log2 n) with size 2^(m^Omega(1)).
+  [Auditor, run 62: MINOR. The count is floor(log2 N) >= (2 - 4 eps) log2 m - 3 = (1 - 2 eps) log2 n - O(1), governed by
+  R = m^eps, not by eps'; k = m^(eps') needs eps' < 2 eps / 3 (Alon-Boppana range) and gives size 2^(Omega(m^(eps'/2))).
+  Lemma E' applies: a0 = ceil(4/eps), j = ceil(2/eps) + 1 are constants. "Any (1 - delta) log2 n" is correct.]
 Structure behind it: on a k-block host, CLIQUE_k is the OR of N copies of CLIQUE(R, k) on disjoint variables; Lemma D'
 says that each NOT gate can at best halve the number of copies that still have to be computed monotonically. Fischer's
 inverter needs log2(N R^2) = log2 N + 2 log2 R NOT gates for this OR; R257 shows the first log2 N cannot be saved. The
@@ -258,6 +261,8 @@ otherwise, on inputs supported on F1, C_1 OR B computes OR over F1 (if every F1-
 if some copy is 1 then B = 1 or C_1 = C = 1). After T steps one copy survives (others fixed to 0): a monotone circuit of
 size <= size + T computes g. [] (No geometry is needed: disjoint variables make every split one-sided. R257 is the
 special case where a restriction of CLIQUE to a k-block host realises OR_N o CLIQUE(R, k).)
+  [Auditor, run 62: the proof uses g(0) = 0 (case B and the last step fix the other copies to 0). If g(0) = 1 then g is
+  the constant 1, L_mon(g) = 0 and the statement is empty, so the lemma holds as stated.]
 
 Theorem (R258). (a) If an explicit family g_r has L_mon(g_r) >= exp(r^(alpha - o(1))), then f = OR_N o g_r with
 r = (log n)^(1/alpha + o(1)) needs superpolynomial size with log2 n - (1/alpha + o(1)) log2 log2 n NOT gates. With the
@@ -266,6 +271,8 @@ this is log2 n - (2 + o(1)) log2 log2 n. (b) For CLIQUE itself: with the CKR bou
 k <= n^(1/3 - o(1)) inside a block (R vertices, k = R^(1/3 - o(1))), superpolynomiality in m needs k log R >> log m,
 i.e. R = (log m)^(3 + o(1)); with the k-block families of R257 (N >= m^2/(4R^4)) the number of NOT gates becomes
 log2 n - (12 + o(1)) log2 log2 n (R257 had 18 with Alon-Boppana and k = (log m)^3).
+  [Auditor, run 62: part (b) is WITHDRAWN by the author's own correction inside the proof below ("Only (a) is claimed");
+  the statement is kept here for the record and must not be quoted. The registry row R258 states (a) only.]
 Proof. (a) Lemma D0; L_mon(g_r) >= exp(r^(alpha-o(1))) = n^(omega(1)) for r = (log n)^(1/alpha + o(1)) with a suitable
 o(1); T = log2 N = log2 n - log2 r. (b) Theorem R257 with L_mon(CLIQUE(R, k)) >= R^(Omega(k)) (CKR) replacing
 Alon-Boppana; T >= 2 log2 m - 4 log2 R - 2 and log2 n = 2 log2 m - 1 + o(1); the conditions of Lemma E' hold for
@@ -365,7 +372,62 @@ OR_N o g (Lemma G). So the halving method transforms the target at size n into t
   Fischer is a general (negation-free) circuit lower bound of exponential type 2^(r^Omega(1)) for an explicit function,
   a stronger statement than NP not in P/poly;
 - with r = n^eps it is NP not in P/poly for g at size r.
+  [Auditor, run 62: GAP in the wording, repaired in restricted form; see the Auditor revision of run 62 at the end.
+  Lemma G is one-directional (a bound for g gives a bound for OR_N o g). The converse used in "implies ... only" and in
+  "equivalent" (a small circuit for g with t NOT gates gives a small circuit for OR_N o g with t + log2 N + O(1) NOT gates)
+  is not proved in this file. What is proved is Lemma H' of the revision: at Fischer's exact count the halving step
+  cannot give more than poly(L(g)), and there the two targets are equivalent.]
 In no parameter range does the method reduce NP not in P/poly to something weaker. Recorded as F146; item 51 closed early
 (rounds 1124-1126) with R259, R260 (tight halving frontier for depth and formulas) and this self-reduction.
 Bearing: direct (negative): the negation-limited route through halving is complete; it cannot give NP not in P/poly by
 itself, and the residual log log n NOT gates are equivalent to general lower bounds.
+
+## Auditor revision (2026-12-06, second AI audit, run 62)
+
+Scope: Sections 6 to 11 (rounds 1121 to 1126), blob 149c3421e1 (commit 171f530), read line by
+line. Lemma D, Theorem R256, Lemma E, Lemma D', Lemma E' and the Claim (K), Corollary R257, Lemma D0, Theorem R258 (a),
+Lemma F, Lemma D0 in depth and formula form, R259, R260, Lemma G: second AI audit: no gap found. All of these are
+conditional on the cited theorems, which the auditor could not read (Alon-Boppana; Fischer; Cavalar-Kumar-Rossman;
+Raz-Wigderson; Goos-Pitassi; Pitassi-Robere; the CCC 2025 paper) and on the claimed membership of the cited functions in
+NP or P. Novelty is not audited.
+
+Findings.
+1. MINOR (Section 6, Lemma E; Section 7, Lemma E'): N0 is a floor, so "N >= N0/2" is not literally
+   "N >= m^(3/2)/(4R^3)". The slack in the proofs covers it. Lemma E: the expected number of bad configurations is at
+   most (3/8) N0, so at least (5/8) N0 >= (5/8)(x - 1) >= x/2 blocks remain, where x = m^(3/2)/(2R^3) >= 32. Lemma E':
+   the expected number of violating pairs is at most N0^2 R^4/(4 m^2) <= N0/8, so by Markov with probability >= 1/2 at
+   most N0/4 blocks are deleted and N >= (3/4) N0 >= x/2 for x = m^2/(2R^4) >= 3. In Corollary R257,
+   floor(log2 N) >= 2 log2 m - 4 log2 R - 3 (one less than written; absorbed by the O(log log log m)).
+2. MINOR (Section 6, Corollary): R = c (log2 m)^(9/2) log2 log2 m already satisfies the Alon-Boppana range (as used in
+   Section 7); with it R256 gives (3/2) log2 m - 13.5 log2 log2 m - O(log log log m). The stated 15 is correct but not
+   the best the argument gives.
+3. MINOR (Section 7, last line of the Corollary): bracketed note in place ((1 - 2 eps) log2 n with R = m^eps).
+4. MINOR (Section 8, Theorem R258 (b)): withdrawn by its own proof; bracketed note in place.
+5. MINOR (Section 8, Lemma D0): g(0) = 0 is used; bracketed note in place.
+6. GAP, repaired in restricted form (Section 11, Lemma H and the bearing sentences "identical target", "equivalent to
+   general lower bounds"). Lemma G only transfers lower bounds from g to OR_N o g. The reverse implication for fewer
+   NOT gates than Fischer's count would need: "L_{t + log2 N + O(1)}(OR_N o g) <= poly(N, L_t(g))", which is not proved
+   here (N copies of a circuit with t NOT gates have N t NOT gates, and no polynomial-size construction with t + log2 N + O(1)
+   NOT gates is given). The following is what the text supports.
+
+   Lemma H' (auditor). Let g be monotone on r variables with g(0) = 0, N >= 1, n = N r, s = floor(log2 N),
+   t_n = ceil(log2(n + 1)), t_r = ceil(log2(r + 1)). Then t_n - s >= t_r. Consequently the bound that Lemma G gives for
+   f = OR_N o g against t_n NOT gates, namely L_{t_n - s}(g) - s, is at most L_{t_r}(g) <= poly(L(g), r) (Fischer), and
+   for T = t_n the two statements "L_T(f) = n^(omega(1))" and "L(g) = n^(omega(1))" are equivalent.
+   Proof. (n + 1)/2^s >= (N r + 1)/N > r, and t_n - s = ceil(log2((n + 1)/2^s)) =: b with 2^b > r, so 2^b >= r + 1 and
+   b >= t_r. L_t is non-increasing in t, which gives the second claim with Fischer's theorem. Equivalence: if
+   L_{t_n}(f) is superpolynomial then so is L(f) (Fischer: L_{t_n}(f) <= poly(L(f), n)), and L(f) <= N L(g) + N with
+   N <= n, hence L(g) is superpolynomial in n; conversely L(g) <= L(f) <=
+   L_{t_n}(f) by restriction (g(0) = 0). []
+   So, at Fischer's count, halving returns exactly the general circuit lower bound for g measured in n, which is the
+   content of F146. For T = t_n - c with c >= 1, Lemma G needs L_t(g) with t >= t_r - c: a negation-limited target of
+   the same shape for g; that it is "equivalent to general lower bounds" is not shown (and is not needed for the negative
+   conclusion that the method does not make the target easier).
+
+Tests (audits/scripts/audit_r1121_r1126_blocks_orcomp.py, standard library, 4 s in total): function-level dichotomy of
+Lemma D on three small block hosts (0 failures) with a negative control violating (T) (fails, as it must);
+circuit-level run of the step of Lemma D0 and Lemma G on 1200 explicit circuits with 1 to 5 NOT gates (every
+intermediate circuit computes the OR over the surviving copies; NOT count drops by one per step; at most one gate added
+per step); Lemma E by direct construction and verification of (L), (T); the deterministic claim inside Lemma E' on 48
+small linear families; the arithmetic of Lemmas E, E' and of the range of R257 up to log2 m = 65536.
+Details: audits/AUDIT_CLIQUE_NEGATION_LIMITED_CLAUDE.md, Pass 2.
