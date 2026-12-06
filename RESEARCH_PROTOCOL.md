@@ -422,3 +422,9 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    5/4). Topic check: the most direct form of P vs NP progress available at small scale; round 1111 shows that template
    (projection) arguments with polarity data cannot beat 5/4 without new gate-elimination bounds (data-density lemma), so
    the item targets the well-formedness bits and exact small-n computations. Item 41 resumes first if fetches are approved.
+
+49. ACTIVE from round 1114 (budget 10 rounds, 1114-1123): formula lower bounds for Clique via edge storage (De Morgan
+   formulas, then formulas over the full binary basis B2 and the KRW-type compositions of Filmus-Meir-Tal). Topic check:
+   R253 gives Omega(M^2/polylog) De Morgan formula size for Clique (the standard transfer gives M^(3/2)); targets: the B2
+   formula bound (shrinkage exponent 1 there, so a different argument: Nechiporuk-type counting on edge-stored truth
+   tables), average-case versions, and whether an edge-stored KRW composition can exceed M^2. Direct bearing (NP vs NC^1).

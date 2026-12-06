@@ -1,0 +1,29 @@
+# De Morgan formula size of Clique via edge-stored Andreev functions (queue item 49, from round 1114)
+
+Route link. De Morgan formula size is the classical frontier for explicit lower bounds (n^(3-o(1)) for Andreev's function,
+Hastad 1998, Tal 2014); a superpolynomial formula lower bound for an NP-complete problem would separate NP from NC^1.
+For K-Clique on N vertices (M = C(N,2) inputs), projecting the balanced Andreev function (R241 Lemma 1, N = Theta(n))
+gives only N^(3-o(1)) = M^(3/2 - o(1)). The edge-storage projection of R244 (truth table on edges between two address
+classes) stores T = Theta(N^2) truth-table bits with a parity part of length Theta(N), which raises this to M^(2-o(1)).
+
+## 1. Round 1114: Theorem (R253)
+
+Let A = A_{k1,k2,L} (truth table T = 2^k, k = k1 + k2 parity blocks of length L) and let L(.) denote De Morgan formula
+size (number of leaves). Then L(A) = Omega(T L^2 / (log T * log^2 k)). Consequently every De Morgan formula deciding
+K-Clique on N-vertex graphs (K ~ N/4) has size Omega(N^4/polylog N) = Omega(M^2/polylog M).
+Proof. Fix x to a function h: {0,1}^k -> {0,1} with L(h) >= T/(c log T) (exists by counting formulas). Apply a p-random
+restriction to the a-variables with p = 2 ln(k)/L. Each block keeps a live variable except with probability
+<= k (1 - p)^L <= 1/k; extra live variables are fixed arbitrarily (a further restriction). If every block keeps a live
+variable, the restricted function is h(z xor c), so its formula size is >= L(h). By the shrinkage theorem (Hastad;
+Tal: E[L(F|rho)] <= O(p^2 L(F) + p sqrt(L(F)))), and Markov, with probability >= 1/2 - 1/k the restricted size is
+<= 2 E[...]; hence O(p^2 s + p sqrt(s)) >= T/(c log T), which gives s = Omega(T L^2/(log T log^2 k)) (the p sqrt(s) branch
+gives the larger s >= T^2 L^2 / polylog). For Clique use the projection of R244 Lemma 5 with k1 = k2 = k/2,
+L = floor(2^(k/2)/k): T ~ N^2/16, L ~ N/(4k), k ~ 2 log N; formulas are closed under projections (leaf literals are
+replaced by literals or constants, size does not increase). QED.
+Checks: the projection (Lemma 5) was verified exhaustively and by sampling in round 1098 (experiments/s31/r1098_unbalanced.py)
+and in audit run 58; the regular half-density version (R247 padding) also applies, so the bound holds under that promise.
+Ceiling of the method: T L^2 <= (C(N,2) + N) * (N + k)^2 / k^2 (R241 Lemma 2), so this route cannot exceed N^4 polylog = M^2.
+Literature: no De Morgan formula lower bound for Clique beyond the balanced transfer was found by web search (round 1114);
+the shrinkage theorem is cited from Hastad (SIAM J. Comput. 1998) and Tal (ECCC TR14-048), abstracts only.
+Bearing on P vs NP: direct (formula lower bound for an NP-complete problem), quadratic in the input length, below the cubic
+frontier for explicit functions but above the M^(3/2) given by the standard transfer.
