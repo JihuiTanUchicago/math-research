@@ -1,0 +1,3 @@
+m=40 k=5 alpha=0.5 p=0.6: mean number of K_l in X: l=2: 312 (min 305), l=3: 588 (min 518), l=4: 238 (min 150); K_5 count is 0 by construction
+m=60 k=6 alpha=0.5 p=0.6: mean number of K_l in X: l=2: 744 (min 723), l=3: 2546 (min 2396), l=4: 2467 (min 1968), l=5: 586 (min 346); K_6 count is 0 by construction
+m=60 k=6 alpha=0.5 p=0.5: mean number of K_l in X: l=2: 616 (min 599), l=3: 1422 (min 1215), l=4: 759 (min 498), l=5: 78 (min 32); K_6 count is 0 by construction

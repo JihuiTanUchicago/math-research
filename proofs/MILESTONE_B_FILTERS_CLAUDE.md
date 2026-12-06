@@ -1508,3 +1508,30 @@ approximation-method bound in which errors are charged per critical pair (as in 
 now applied with pi revealed.
 Bearing: direct (rules out a whole proof family for CW; recasts (*) as a sharp critical-pair version of the monotone
 clique-versus-colouring problem).
+
+## 38. Round 1179: Razborov's clique-indicator approximators saturate on the dense witness (F163); count approximators and the critical-pair approximation conjecture (C1179)
+Razborov / Alon-Boppana approximators replace each gate by an OR of clique indicators [U] (U a vertex set of size <= l,
+[U](x) = 1 iff U spans a clique of x), with sunflower plucking, and count errors on sparse positives (a planted K_k) and
+complete (k-1)-partite negatives. On the CLIQUE witness both X and Y are dense and contain K_l for every l <= k - 1 in
+large numbers (X contains transversal cliques of the small parts plus one giant vertex).
+Computation (experiments/s41/r1179_indicator_saturation.py, output r1179_out.txt; 5 graphs each): mean numbers of K_l in X
+for m = 40, k = 5, p = 0.6: 312, 588, 238 (l = 2, 3, 4; minima 305, 518, 150); m = 60, k = 6, p = 0.6: 744, 2546, 2467,
+586 (minima 723, 2396, 1968, 346); m = 60, k = 6, p = 0.5: 616, 1422, 759, 78 (minima 599, 1215, 498, 32); K_k never.
+F163. Any approximator that is an OR of clique indicators of size <= k - 1 is identically 1 on X and on Y (every such OR
+with at least one nontrivially satisfiable term is triggered by some copy, if the terms range over all vertex sets of
+a size; for FIXED vertex sets the indicators are rare, Lemma RC, and their discrepancy is negligible), so the classical
+approximation method has no handle on this witness: its error counts are per input on sparse positive / complete
+negative laws, while here every gate's value on X and Y is decided by dense counts. The method must be rebuilt with
+COUNT-based approximators.
+Reduction (trivial but exact). For any monotone A,
+  E g(Y) - E g(X) <= E A(Y) - E A(X) + Pr[(g(X), g(Y)) = (0, 1) and (A(X), A(Y)) != (0, 1)],
+so if every polynomial-size monotone circuit g admits a monotone combination A of pattern-count thresholds (bounded C_P,
+R268 / R269) whose critical pairs cover those of g up to probability eta, then (*) / the B-target holds with error eta.
+C1179 (critical-pair count approximation, recorded in OPEN_PROBLEMS). Is every size-s monotone g on the giant-part CLIQUE
+witness covered, up to probability polyloglog(n)/n, by the critical pairs of a monotone combination of poly(s) pattern-count
+thresholds of chromatic number <= k - 1? This is the CLIQUE analogue of the ChatGPT round-25 "scalar sprinkling
+approximation" request (approximate every size-s monotone circuit by poly(s) narrow probes preserving the increment),
+which is OPEN there; R268 / R269 show that the approximator side is fine, so C1179 is exactly the remaining content of
+(*).
+Bearing: direct (rules out the classical approximation method in its standard form; formulates the precise remaining
+statement on the CLIQUE side, parallel to the ChatGPT open lemma).

@@ -990,3 +990,10 @@ Each vertex label of the giant-part witness is revealed by its own star (degree 
 structure, unlike the matroid witness (hidden up to Theta(n) coordinates). Proofs in the style of ChatGPT rounds 23,
 25-29 and the proposed vertex-piece cofactor theorem cannot work for CW; only e's position and the thinning can be used
 (Lemma ID route). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 37.
+
+## F163 (round 1179): Razborov clique-indicator approximators on the CLIQUE witness (queue item 60)
+X and Y contain K_l for every l <= k - 1 in large numbers (computation: e.g. 2467 copies of K_4 and 586 of K_5 at m = 60,
+k = 6), so ORs of clique indicators over all vertex sets of a size are identically 1 on both laws, and indicators on fixed
+sets are negligible (Lemma RC); the classical approximation method (per-input errors on sparse/complete test laws) has
+no handle here. Needed instead: count-based approximators with per-critical-pair error (C1179). Details:
+proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 38.
