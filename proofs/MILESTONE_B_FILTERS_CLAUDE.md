@@ -109,3 +109,32 @@ ways: all statistics of Lemma BAT agree exactly (WL-captured), worst-case monoto
 exponential, but average-case indistinguishability at precision 1/m^2 against all poly-size monotone circuits is a
 much stronger statement (it would follow from a symmetric-circuit-type limitation of monotone circuits on random
 relabellings). Bearing: direct (first candidate pair passing the whole battery exactly).
+
+## 7. Round 1148: CFI structure of the Tseitin-Karp pairs (Lemmas TW, DEL, HYB)
+Notation: K(B, c) as in Section 6; class(v) = the 4 vertices of constraint v (an independent set); an edge variable
+x_{uv} of B is shared by the constraints u and v.
+Lemma TW (twist moving). For an edge uv of B, the map that flips the value of x_{uv} in the local assignments of u and
+of v is a graph isomorphism K(B, c) -> K(B, c + e_u + e_v). Hence K(B, c) depends up to isomorphism only on the parity
+of sum_v c(v) (B connected), and the odd charge can be moved to any vertex.
+Proof. Flipping a shared variable consistently in both endpoints preserves agreement on that variable and changes the
+parity of both constraints; other agreements are untouched. []
+Lemma DEL (deletion isomorphism). For every constraint v, K(B, even) - class(v) is isomorphic to K(B, odd) - class(v).
+Proof. By TW move the odd charge to v; deleting class(v) removes the only constraint whose charge differs. []
+Computation (experiments/s40/r1148_cfi_checks.py, output r1148_out.txt): deletion isomorphism verified for all 6
+constraints (K3,3 base) and all 10 constraints (Petersen base); on the K3,3 base the census of induced 5-vertex subgraphs
+(29 isomorphism classes) is identical for even and odd, while the 6-vertex census differs in 26 classes (6 = N, the
+clique size: K6 occurs only in the even graph, and induced counts of 6-sets differ by inclusion-exclusion). This matches
+the CFI picture: the twist is visible only to patterns of size about the treewidth of B (tw(K3,3) = 3, N = 6); for
+expanders B patterns must have size Omega(N) = Omega(m).
+Lemma HYB (reduction of the advantage to class-deletion effects). Let P, N be random relabellings of K(B, even),
+K(B, odd), C a uniformly random constraint, and X^(-C) the graph X with all edges at class(C) removed. Then
+X^(-C) has the same law for X = P and X = N, so for every function g (monotone or not)
+  E_P g - E_N g = E[g(P) - g(P^(-C))] - E[g(N) - g(N^(-C))],
+and for monotone g both brackets are non-negative "class sensitivities". Iterating over sets S of classes:
+E_P g - E_N g = E[g(P) - g(P^(-S))] - E[g(N) - g(N^(-S))] for every non-empty random S. So C1147 is equivalent to: for
+every poly-size monotone g, the expected drop of g when a random constraint class is cut out is the same, up to
+(log log m)^C/m^2, on the even and on the odd graph. For g = CLIQUE_N the drops are 1 and 0.
+Relation to the ChatGPT obstructions (CLIQUE_NOISE_SIGNED_EXCHANGEABILITY_CHATGPT.md): fully edge-exchangeable signed
+measures are useless, a vertex-relabelling-invariant law is not excluded; the Tseitin-Karp pair is vertex-invariant
+with genuine incidence structure (constraint classes, consistency edges), as required there.
+Bearing: direct (C1147 reduced to a class-sensitivity comparison).

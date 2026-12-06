@@ -1,0 +1,9 @@
+K4: |V(B)|=4 even: {'n': 16, 'e': 48, 'omega': 4, 'tri': 32, 'k4': 8, 'c4': 60, 'degs': [6]} | odd: {'n': 16, 'e': 48, 'omega': 3, 'tri': 32, 'k4': 0, 'c4': 60, 'degs': [6]} | 1-WL equal: True | 2-WL equal: True | isomorphic: False
+K33: |V(B)|=6 even: {'n': 24, 'e': 168, 'omega': 6, 'tri': 416, 'k4': 336, 'c4': 3834, 'degs': [14]} | odd: {'n': 24, 'e': 168, 'omega': 5, 'tri': 416, 'k4': 336, 'c4': 3834, 'degs': [14]} | 1-WL equal: True | 2-WL equal: True | isomorphic: False
+Petersen: |V(B)|=10 even: {'n': 40, 'e': 600, 'omega': 10, 'tri': 4320, 'k4': 16000, 'c4': 93270, 'degs': [30]} | odd: {'n': 40, 'e': 600, 'omega': 9, 'tri': 4320, 'k4': 16000, 'c4': 93270, 'degs': [30]} | 1-WL equal: True | 2-WL equal: True | isomorphic: skipped
+K3,3: deletion isomorphism for all 6 constraints: True (6/6); time 0s
+Petersen: deletion isomorphism for all 10 constraints: True (10/10); time 0s
+/usr/local/lib/python3.13/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+K3,3 base, induced 5-vertex census: 29 classes (even), 29 (odd); identical: True; time 10s
+K3,3 base, induced 6-vertex census: identical: False; differing classes: 26; time 45s
