@@ -168,3 +168,45 @@ restriction also fixes T truth-table bits, and gates reading many x-bits and few
 case analysis that must be rechecked when the full text can be read. If H_KW holds, R244 becomes unconditional.
 Bearing on P vs NP: direct; first route in this repository to a super-linear gate bound (in input length) for an
 NP-complete problem in LTF o LTF.
+
+## 9. Round 1099: H_KW proved (in the form needed); unconditional N^(5/2) gate bound for Clique (R245)
+
+Setting. f = A_{k1,k2,L} (or any address function x[b(par(a_1), ..., par(a_k))] with truth table x of T = 2^k bits and k
+blocks of length L). Restriction R: x uniform; in each block a uniformly random live position j_i; all other a-variables
+uniform. The restricted function f_R(z) = x[b(z xor c)] (c = parities of the fixed parts) is a bijective relabelling of x,
+so conditional on the a-part of R it is a uniformly random function {0,1}^k -> {0,1}.
+
+Lemma A (one LTF). For every LTF g(x, a) = [w.x + v.a >= theta], Pr_R[g|R is not constant] <= 3 k (k + 1) / sqrt(L).
+Proof. Let S be the contribution of the fixed variables and D = sum_i |v_{j_i}|, M = max_i |v_{j_i}|. g|R is non-constant
+iff S lies in a fixed interval of length D <= kM (depending only on the live weights). If M = 0, g|R is constant. Else
+write the event as a union over the block i attaining the maximum. On that piece, M = |v_{j_i}|, and block i contains at
+least rank_i(j_i) - 1 fixed variables of weight >= M, where rank_i(j) = #{j' in block i : |v_{j'}| >= |v_j|}. Conditional
+on the live set, the fixed variables are independent uniform bits; by the Erdos-Littlewood-Offord inequality (writing
+bits as (1 + eps)/2), S hits a given interval of length < M with probability <= 1/sqrt(m) for m such variables, and an
+interval of length kM is covered by k + 1 of them. Since j_i is uniform in its block, rank_i(j_i) dominates a uniform
+variable on {1, ..., L}, and E[min(1, (k+1)/sqrt(rank - 1))] <= (k+1)(1/L)(1 + sum_{r<L} r^(-1/2)) <= 3(k+1)/sqrt(L).
+Summing over the k blocks gives the bound. QED. (Gates with no a-weights, or whose weight lies on x only, are constant
+after R; x-variables only add independent randomness, so no case analysis is needed.)
+
+Lemma B (counting, KW-2). The number of functions {0,1}^k -> {0,1} computed by an LTF o LTF circuit whose top gate reads
+S bottom gates (and possibly the k inputs) is at most 2^(S k^2) * 2^(k (S + k + 1) + 1) (at most 2^(k^2) LTFs on k
+bits; a halfspace in R^(S+k) cuts the 2^k image points in at most 2 sum_{i <= S+k} C(2^k - 1, i) ways).
+
+Theorem (R245). Every LTF o LTF circuit computing f = A_{k1,k2,L} has
+  s >= sqrt(L) (T - 2(k+1)^2) / (6 k^2 (k+1)^2)
+bottom gates. Proof. Let s' be the number of bottom gates of C|R that are not constant; E[s'] <= s * 3k(k+1)/sqrt(L) by
+Lemma A. With probability >= 1/2, s' <= 2E[s'] =: S; C|R computes f_R exactly, and f_R is uniform given the a-part, so
+1/2 <= 2^(S k^2 + k(S + k + 1) + 1 - T), i.e. S >= (T - 2(k+1)^2)/(k(k+1)). QED.
+For balanced Andreev (T = n/2, kL = n/2) this reproduces a Kane-Williams-type bound n^(3/2)/log^(4.5) n (theirs has
+log^3 n); for the unbalanced function it is new as far as we know.
+Corollary (Clique). Take k1 = k2 = k/2, L = floor(sqrt(T)/k). Lemma 5 gives a projection into K-Clique on
+N = 2 sqrt(T) + 2kL <= 4 sqrt(T) vertices, K = 2 + k(L + 1) ~ N/4, and LTF o LTF is closed under projections, so
+  every LTF o LTF circuit deciding K-Clique on N-vertex graphs has Omega(N^(5/2) / log^(9/2) N) gates,
+i.e. Omega(M^(5/4) / polylog M) in the M = C(N,2) input bits. R244 (ii) is thereby unconditional (H_KW holds in this
+form). Numerical check of Lemma A (experiments/s31/r1099_lo.py, r1099_out.txt): Monte Carlo for gaussian, Cauchy,
+geometric and x-heavy weights, k = 1, 2, 4, L = 16..1024: p * sqrt(L) / k^2 stays below 0.7 in all 48 cells.
+Context: Chen-Tal-Wang (ECCC TR26-039, 2026) prove super-quadratic gate lower bounds for THR o THR for a function in a
+much larger class (the abstract notes earlier bounds were sub-quadratic, for a hard function in E^NP); R245 is for the
+NP-complete Clique, weaker exponent (M^(5/4)), elementary proof.
+Bearing on P vs NP: direct: a super-linear (in input length) gate lower bound for an NP-complete problem against
+depth-two threshold circuits with arbitrary weights.
