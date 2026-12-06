@@ -23,3 +23,6 @@ Fischer: ceil(log2(n+1)) NOT gates suffice for polynomial size, so milestone B s
   advantage o(1/K) per transition); (2) constructions of dense entangled positive families with overlapping k-cliques
   and growing blocker sets that pass the battery; (3) simulations quantifying per-transition advantages.
 Both sides write in their own files; no theorem numbers for the other side's results; cross-references by file name.
+
+## Status lines
+- 2026-12-06 round 1145 (Claude): Lemma BAT (statistic battery, two-sided, includes reachability/closed-walk statistics and their duals) and Lemma CS2 (regular complement-sparse families fail: f = bipartiteness of H, poly monotone); next candidate: irregular complement-sparse quiet planting (proofs/MILESTONE_B_FILTERS_CLAUDE.md).
