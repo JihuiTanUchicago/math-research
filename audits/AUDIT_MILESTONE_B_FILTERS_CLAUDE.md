@@ -753,3 +753,61 @@ proof file as 'Auditor revision, run 74'; the totals 224 / 64 not rerun).
 What a later pass should look at: (1) Section 70 (round 1211, R287 Lemma VLAM) and later; (2) the totals 224 / 64 of
 Section 64; (3) the Baumert-Mills-Ward formula quoted in revision item 2 against the source (sign convention), and a
 proof that w = r in square order; (4) r1203-type optimised tests if they are run on cyclotomic blow-ups.
+
+## Audit pass 2026-12-06 (run 74, second part): Section 70 (round 1211, Lemma VLAM, R287)
+Audited blob: the version of commit c5d4ce7 (Section 70 as added by round 1211). Scope: Section 70 complete.
+Lemma VLAM, rederivation. Model: balanced uniformly random labels l: [m] -> V(H), N = |H|, X has each pair uv with
+l(u) l(v) in E(H) independently with probability p; planted pair e uniform among the n_pl pairs of planted type.
+(1) D(X + e) - D(X) <= #{t : e in T_t, T_t - e subset of X}: union bound, D monotone. OK.
+(2) Pr[e = ab, T - ab in X] = E[ 1[l(a) l(b) planted type] / n_pl * p^(|T|-1) 1[labels map T - ab into E(H)] ]
+    = p^(|T|-1) / C(m,2) * avg_{x in non-edge orbital} hom(P - ab; 0, x) / N^(v-2) * (1 + O(v^2 N/m)),
+    using vertex-transitivity for a -> 0 and n_pl = Pr[planted type] C(m,2) (deterministic for balanced labels).
+(3) Russo for lambda(p) = sum_t p^|T_t| Pr[labels map T_t into E(H)]: d lambda/dp = sum_t sum_{ab in T_t} p^(|T|-1)
+    (deg/N) avg_{x in N(0)} hom(P - ab; 0, x) / N^(v-2) (1 + O(v^2 N/m)); n_H = (deg/N) C(m,2) (1 + O(N/m)).
+(4) Hence sum over ab in T_t of (2) = C_P(H) * (term t of d lambda/dp) / n_H up to the factor in (1 + O(v^2 N/m)); sum
+    over t, average over p uniform on [p0, p1]: disc <= C (lambda(p1) - lambda(p0)) / (Delta n_H). OK.
+Findings: Lemma VLAM: OK up to MINOR (missing 1 + o(1) factor in the statement; 'injective' slip; denominator is the
+average over all neighbours; patterns with hom(P, H) = 0 excluded). Remark on fixed labels: OK (trivial).
+Computation: reproduced for four of the five hosts.
+
+python3 audits/scripts/audit_r1211_vlam.py 61 6 89 4 97 6 109 6   (about two minutes)
+  p 61 d 6 pattern ((0, 1), (0, 2)) C_P = 1.0000
+  p 61 d 6 pattern ((0, 1), (0, 2), (1, 2)) C_P = 1.0049
+  p 61 d 6 pattern ((0, 1), (0, 2), (0, 3)) C_P = 1.0000
+  p 61 d 6 pattern ((0, 1), (0, 2), (1, 3)) C_P = 1.0000
+  p 61 d 6 pattern ((0, 1), (0, 2), (0, 3), (1, 2)) C_P = 1.0037
+  p 61 d 6 pattern ((0, 1), (0, 2), (1, 3), (2, 3)) C_P = 0.9928
+  p 61 d 6 pattern ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3)) C_P = 1.0030
+  p 61 d 6 pattern ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)) C_P = 1.0124
+p 61 d 6 max C_P = 1.0124 at ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3))  max rooted ratio non-edge / best edge class = 1.0000
+  p 89 d 4 pattern ((0, 1), (0, 2)) C_P = 1.0000
+  p 89 d 4 pattern ((0, 1), (0, 2), (1, 2)) C_P = 0.9796
+  p 89 d 4 pattern ((0, 1), (0, 2), (0, 3)) C_P = 1.0000
+  p 89 d 4 pattern ((0, 1), (0, 2), (1, 3)) C_P = 1.0000
+  p 89 d 4 pattern ((0, 1), (0, 2), (0, 3), (1, 2)) C_P = 0.9847
+  p 89 d 4 pattern ((0, 1), (0, 2), (1, 3), (2, 3)) C_P = 0.9908
+  p 89 d 4 pattern ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3)) C_P = 0.9718
+  p 89 d 4 pattern ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)) C_P = 0.9596
+p 89 d 4 max C_P = 1.0000 at ((0, 1), (0, 2))  max rooted ratio non-edge / best edge class = 1.0000
+  p 97 d 6 pattern ((0, 1), (0, 2)) C_P = 1.0000
+  p 97 d 6 pattern ((0, 1), (0, 2), (1, 2)) C_P = 0.9848
+  p 97 d 6 pattern ((0, 1), (0, 2), (0, 3)) C_P = 1.0000
+  p 97 d 6 pattern ((0, 1), (0, 2), (1, 3)) C_P = 1.0000
+  p 97 d 6 pattern ((0, 1), (0, 2), (0, 3), (1, 2)) C_P = 0.9886
+  p 97 d 6 pattern ((0, 1), (0, 2), (1, 3), (2, 3)) C_P = 0.9952
+  p 97 d 6 pattern ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3)) C_P = 0.9800
+  p 97 d 6 pattern ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)) C_P = 0.9725
+p 97 d 6 max C_P = 1.0000 at ((0, 1), (0, 2))  max rooted ratio non-edge / best edge class = 1.0000
+  p 109 d 6 pattern ((0, 1), (0, 2)) C_P = 1.0000
+  p 109 d 6 pattern ((0, 1), (0, 2), (1, 2)) C_P = 1.0135
+  p 109 d 6 pattern ((0, 1), (0, 2), (0, 3)) C_P = 1.0000
+  p 109 d 6 pattern ((0, 1), (0, 2), (1, 3)) C_P = 1.0000
+  p 109 d 6 pattern ((0, 1), (0, 2), (0, 3), (1, 2)) C_P = 1.0101
+  p 109 d 6 pattern ((0, 1), (0, 2), (1, 3), (2, 3)) C_P = 0.9940
+  p 109 d 6 pattern ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3)) C_P = 1.0126
+  p 109 d 6 pattern ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)) C_P = 1.0206
+p 109 d 6 max C_P = 1.0206 at ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3))  max rooted ratio non-edge / best edge class = 1.0000
+
+Verdict. Section 70 (R287): second AI audit: no gap found (three MINOR points recorded in the proof file).
+What a later pass should look at: p = 233 constants; C_P(H) for patterns on 5 and more vertices and near K_(k-1)
+(where the non-edge / edge ratio of rooted clique counts can be large); sections after 70.

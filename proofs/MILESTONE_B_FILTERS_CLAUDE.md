@@ -2796,3 +2796,17 @@ Result: every number recomputed agrees with the text (list in the audit file); n
    edge class); the planted class is not below every edge class (p = 61: edge classes 42, 41, 41, 39, 41, planted 41).
 Not rerun: the totals 224 / 64 of Section 64 (only the three quoted hosts, p = 61, 97 with d = 6 and p = 71 with d = 5).
 Section 70 (round 1211, R287) arrived during the run and is not audited.
+
+## Auditor revision (2026-12-06, second AI audit, run 74, addendum: Section 70, Lemma VLAM, R287)
+Lemma VLAM rederived term by term (audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md): no gap found. Three MINOR points.
+1. The bound holds with a factor 1 + O(v^2 |H| / m) for terms on at most v vertices (balanced random labels against
+   independent uniform labels: each label assignment of the v - 2 free vertices has probability
+   |H|^(-(v-2)) (1 + O(v^2 |H| / m)) uniformly), not exactly as displayed; n_H = (deg H / |H|) C(m, 2) (1 + O(|H|/m)).
+2. In the proof, 'uniformly random injective labelling' should read 'nearly independent uniform labels': the
+   homomorphisms counted in C_P(H) need not be injective (two term vertices may lie in one blob).
+3. 'The edge orbital' in the denominator of C_P(H) means ALL neighbours x of 0 (the union of the edge orbitals; this is
+   what Russo's formula produces and what r1211 computes), and patterns with hom(P, H) = 0 (e.g. P containing K_k) have
+   C_P = infinity and are excluded by the hypothesis. Since the denominator is an average, C_P can exceed 1 although
+   the planted class is below the BEST edge class (K_4 at p = 61: 1.0124).
+Recomputed from the definition (audits/scripts/audit_r1211_vlam.py): max C_P = 1.0124 (p = 61, d = 6, K_4), 1.0000
+(p = 89, d = 4), 1.0000 (p = 97, d = 6), 1.0206 (p = 109, d = 6, K_4); rooted ratio 1.0000: agree. p = 233 not rerun.
