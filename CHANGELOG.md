@@ -2531,3 +2531,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1190 (item 61): R279 (Lemma HD, high-degree roots on SPW); MILESTONE_B_FILTERS Section 49; experiments/s41/r1190_*.
 - Audit run 71 (second AI audit): MILESTONE_B_FILTERS Sections 43 to 48: R273 open gap (auditor Lemma SF'), R274(b) constant corrected, R276(b) restriction added, R275 host bound corrected (F165 stands), R277 and R278 no gap found; annotations and 'Auditor revision (run 71)' in the proof file; audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, audits/scripts/audit_r1184_r1189_spw.py.
 - Round 1191 (item 61): R280 (Lemma SP2, probes on SPW), gated-pair tests; MILESTONE_B_FILTERS Section 50; experiments/s41/r1191_*.
+- Round 1192 (item 61): R281 (Theorem MS2, sprinkling on SPW); alignment of R273-R276 with audit run 71; MILESTONE_B_FILTERS Section 51.

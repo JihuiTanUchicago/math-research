@@ -696,3 +696,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R278 <- R276 (witness SPW), Lemma COMP with Russo weights (Section 30), label transfer as in R277; contrasts R270.
 - R279 <- R277 (DOM), R278 (UNI, label transfer), weighted colouring measure local bound (as in SPARSE').
 - R280 <- Lemma SP (Section 24) with two density levels, Beta integral; Claim GR analogue numerical; R277 / R279 for the gated-pair remark.
+- R281 <- R269 (Theorem MS, Lemma CL), Lemma SUB with two rates, R278, R280 (primitives on SPW).

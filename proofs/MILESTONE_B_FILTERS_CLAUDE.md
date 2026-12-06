@@ -2150,3 +2150,34 @@ AND over a set S of pairs is 0 as soon as one pair of S lies in a, and flips onl
 so its discrepancy is <= |S| w_a^2 (1 - w_a^2)^(|S| - 1) / |G_a| = O(1/n). So gated-pair tests stay at the B-scale.
 Bearing: direct (the probe layer transfers to SPW at the B-scale; together with R277-R279 the local and single-probe
 layers on SPW are covered; remaining: dense cores at both endpoints, probe compositions (R267-type), DNF parameters).
+
+## 51. Round 1192: the mixed-primitive sprinkling theorem transfers to SPW with a factor 1/rho (Theorem MS2, R281); alignment with audit run 71
+Alignment (audit run 71). R273 is read as the auditor's Lemma SF' (petals with no pair inside V(K); ratio <= 2 h /
+(alpha (1 - alpha))); the case of petal pairs inside V(K) is OPEN and direction-by-direction domination is false there
+(auditor example), so a proof must average over directions. R274(b) is read with kappa_j = min_t prod_{s near t}
+(1 - Pr[B_s | A_t^j]) in place of e^(-Delta_j), and (c) with omega / (kappa - pi). R275: the host influence is of order
+1/(Delta |H|), so the failure factor of (*) is m/q, not m; F165 unchanged. R276(b): mu ranges over parts adjacent to a.
+Sprinkling on SPW. Densities are p (dense-dense) and rho p (sparse-dense) with p uniform on [p0, p0 + Delta]. Let Z be X
+plus an independent sprinkling of the absent host pairs at rate q' on dense-dense pairs and rho q' on sparse-dense pairs;
+given pi, Z is distributed as X at the shifted parameter p + q'(1 - p) (up to the identical shift on both levels, since
+1 - (1 - rho p)(1 - rho q') = rho (p + q' - p q') + O(rho^2 p q') and the second-order term is absorbed by taking the
+sprinkling rate rho q' (1 - p)/(1 - rho p) on sparse-dense pairs, which is between rho q'(1 - p) and rho q').
+Lemma SUB2. If on every typical critical sample the substitute set Sub_h(X) has size >= n/s, then
+s_h(delta) <= s ln(1/delta) / (rho (1 - p1)) on SPW.
+Proof. Each pair of Sub_h(X) enters Z independently with probability >= rho q' (1 - p1); so Z misses Sub_h(X) with
+probability <= exp(-rho (1 - p1) q' n / s). []
+Theorem MS2 (R281). On SPW, if every primitive h_i of g = Phi(h_1, ..., h_L) has a substitute-set parameter
+s_(h_i)(delta) <= K (w + ln(1/delta)) in the sense of SUB2 and Phi has positive certificates of size <= C, then
+  E g(X + e) - E g(X) <= 2 K (w + ln(2C)) / (rho (1 - p1) Delta n) + Pr[atypical] + Pr[f(Y) = 0].
+Proof. Lemma CL (closure) is witness-independent; SUB2 replaces SUB; the density-shift integral E[g(Z) - g(X)] <=
+q'/Delta holds because Z is X at a shifted p. The rest is the proof of Theorem MS (Section 34). []
+Primitive inputs on SPW: probe guards (substitute = available coordinates of the probe; R280 for the single-probe base
+case) and pattern-count thresholds of maximum degree <= q/2 (count saturation with C_P <= 2 max(1, 1/rho)/(w_a (1 - w_a)),
+R278). So mixed probe / count circuits of polynomial size and polylog depth have discrepancy
+O((w + 1/(rho w_a (1 - w_a)) + d log S) / (rho Delta n)) on SPW: the factor 1/rho is harmless at the B-scale for
+constant rho.
+What MS2 does not cover: primitives with no substitute set (narrow critical gates, raw literals), i.e. exactly the R275
+type; on SPW the local rooted statistics are dominated (R277, R279), so the natural narrow gates of R275 are not
+critical with useful probability, but a general statement (all small monotone circuits) is still C1179 for SPW.
+Bearing: direct (the global composition layer transfers to SPW; SPW now carries the full B-scale machinery of the
+giant-part witness except where the giant-part witness itself was incomplete, plus the local layer it failed).
