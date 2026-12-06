@@ -72,3 +72,39 @@ Consequence. Superpolynomial complexity of a CLIQUE slice is possible only for C
 natural candidate is the middle density e ~ (1/2) C(m,2) with k ~ m^(1/2) (CLIQUE stays NP-hard there by padding), where
 both k-cliques and k-free graphs are abundant. This locates the hard slices (calibration for item 52; bearing: it
 excludes the ends, including Wegener's canonical slice, as targets).
+
+## 4. Round 1129: the approximation method on one slice (balanced test pairs)
+
+Setting. Approximation method for a monotone f: test distributions mu+ on f^(-1)(1), mu- on f^(-1)(0), a class of
+approximators closed under approximate OR (with plucking, error only on mu-) and approximate AND (error only on mu+),
+and a final step: a nonempty approximator errs on mu- with probability >= delta, an approximator covering mu+ needs
+many terms. Balanced means mu+ and mu- live on the same weight e. For CLIQUE_k, p = e/C(m,2).
+Observation (where Alon-Boppana uses unbalanced pairs). AB's positive inputs are bare k-cliques (C(k,2) edges), so for
+clique indicators [X] (X a vertex set) one has [X] AND [Y] = [X u Y] exactly on positives; this exactness is what makes
+the AND step cost nothing on mu+. Their negatives have about (1 - 1/(k-1)) C(m,2) edges.
+Lemma BP1 (clique indicators fail at the first AND gate on dense slices). Let mu+ be the planted model on the e-slice:
+a uniform k-set K made a clique, the remaining e - C(k,2) edges uniform among the other pairs. For disjoint pairs
+uv, wz (the AND of two input variables), the AB replacement [uv] AND [wz] -> [{u,v,w,z}] errs on mu+ with probability
+>= q^2 (1 - q) (1 - o(1)) - O((k/m)^2), where q = (e - C(k,2))/(C(m,2) - C(k,2)) ~ p.
+Proof. With probability >= 1 - O((k/m)^2) at most one of u, v, w, z... precisely, the event that none of the pairs
+uv, wz, uw lies inside K has probability >= 1 - 3 (k/m)^2 (1 + o(1)); conditioned on it, uv and wz are present and uw
+absent with probability q^2 (1 - q) (1 - o(1)) (three distinct non-K pairs of a uniformly random edge set of fixed size);
+then [uv] AND [wz] = 1 while [{u,v,w,z}] = 0. []
+So on any slice of constant density the AB-style AND step has constant error at a single gate; the method can give at
+most a constant lower bound with clique indicators. (On AB's sparse positives q = 0 and the error vanishes.)
+Lemma BP2 (exact AND forces large plucking cost; heuristic count). With edge-set monomials (ell-DNFs over the edge
+variables) AND is exact up to discarding monomials of more than ell edges, which errs on mu+ with probability about
+L^2 q^(ell+1) per gate (two monomials whose union has > ell edges, each present with probability about q^|A| in a
+q-dense positive). The final step needs every monomial of <= ell edges to be accepted by mu- with probability
+delta >= about p^ell (negatives are k-free graphs of density p; a k-free graph contains a fixed small graph A with
+probability at most about p^|A| on average over copies of A, by edge counting), and plucking with robust sunflowers
+needs L >= (C ell log(1/eps) / p)^ell for a plucking error eps on mu- (the hitting probability of a petal is at most
+p^|petal|). Then the per-gate positive error L^2 q^(ell+1) >= (C ell log(1/eps))^(2 ell) p^(1 - ell) >> 1 for q ~ p
+and ell >= 2: the accounting collapses. (This is a parameter count under the stated densities, not a theorem about all
+distributions.)
+Conclusion (F147). The two standard approximator families both fail on a slice of constant density: clique indicators
+because AND is no longer exact on dense positives (BP1, rigorous for the planted model), edge monomials because the
+discard error on dense positives beats the robust-sunflower budget (BP2, parameter count). Both failures come from the
+same source: on a slice the positive test inputs must carry e edges, so they are dense, while every known approximator
+argument needs positives that are sparse relative to the approximator size. Bearing: direct (negative); it pins down
+why balanced test pairs do not rescue Razborov/Alon-Boppana/CKR on slices, consistent with Wegener's remark.
