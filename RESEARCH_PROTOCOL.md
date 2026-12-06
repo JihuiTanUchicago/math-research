@@ -463,11 +463,23 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    budget for edge monomials); F148 (lifting / KW: on a slice the monotone KW game is the general KW game on equal-weight
    pairs up to O(log^2 n), and constant-weight encodings turn monotone complexity into general complexity). Barrier
    picture: both modern monotone technique families reduce on slices to the general problem.
-53. ACTIVE from round 1131 (budget 10 rounds, 1131-1140): the equal-weight KW game of the middle CLIQUE slice as a
+53. CLOSED EARLY (round 1134, 3 of 10 rounds) from round 1131 (budget 10 rounds, 1131-1140): the equal-weight KW game of the middle CLIQUE slice as a
    concrete KRW-type target. Topic check: by LW1 the formula depth of a CLIQUE slice equals the communication complexity
    of finding a differing edge (present in the clique side, absent in the k-free side) between two graphs with the same
    edge count; an omega(log n) lower bound for a middle slice would give NP not in NC1. The item studies lower-bound
    measures for this specific game (fooling sets, rectangle/rank measures, information complexity under natural
    distributions such as planted clique vs random k-free graphs), computes small cases exactly, and identifies which
    measure could exceed the known (3 - o(1)) log n formula-depth frontier. Direct bearing (P vs NC1 route).
+   Outcome (round 1134): F149 (fooling sets about log2 n; swap-Khrapchenko Lemma SK capped at depth 2 log2 n) and R261
+   (middle CLIQUE slices are complete for NP/poly under weight-preserving literal projections): the target of item 53 is
+   exactly NP vs NC1 with no slice-specific leverage. pequalnp recheck (round 1134): 77 new Lean files since round 1124
+   (32 L_clb clique-lower-bound lemmas, e.g. degree bounds and pair deletion for set families over Fin q, char-2 field
+   lemmas; 43 L_lib; 2 L_meta): approximation-method combinatorics, nothing beyond F147/F148-type routes.
+54. ACTIVE from round 1134 (budget 10 rounds, 1134-1143): average-case negation-limited lower bounds beyond Rossman.
+   Topic check: Rossman (CCC 2015) gets average-case NC1 lower bounds with (1/2 - eps) log n NOT gates via a transfer
+   losing a factor 2^(t+1) - 1; Lemma D0 is loss-free in the worst case but uses the all-zero point, which is atypical
+   under product distributions. The item asks whether an OR-composition dichotomy with subexponential loss in t exists
+   for average-case hardness, which would push average-case bounds past (1/2) log n; the first step is a barrier for
+   transfers with loss c^t (O'Donnell-Wimmer correlation of monotone functions with mNC1). Direct bearing (NC1 with
+   negations, average case).
 
