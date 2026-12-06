@@ -435,3 +435,28 @@ the middle layer is small. Bearing on P vs NP: direct but weak.
 eps range of R249 (experiments/s31/r1105_eps.txt): the gate bound of R249 is positive exactly for eps above about
 4.8 k / sqrt(T) (k = 20, 40, 80, 160: eps >= 9.7e-2, 1.85e-4, 3.5e-10, 6.3e-22, i.e. 99.6, 194, 383, 759 times 1/sqrt(T));
 with sqrt(T) ~ N/4 this is eps >= N^(-1) polylog N, as stated.
+
+## 16. Round 1106: middle layer (R251) and why a fan-in-free middle lemma is not to be expected
+
+Lemma M (middle survival). Under the block restriction, a middle LTF is non-constant only if one of its bottom inputs is
+non-constant (or it reads a live input directly). Hence, with W_mid = number of bottom-to-middle wires and W_in = number of
+input-to-middle wires, E[t'] <= (W_mid + W_in) * 3k(k+1)/sqrt(L) (Lemma A for each bottom gate; an input wire to a middle
+gate is live with probability <= 1/L <= 3k(k+1)/sqrt(L)).
+
+Theorem (R251). For an LTF o LTF o LTF circuit with s bottom gates and W' = W_mid + W_in middle wires computing
+A_{k1,k2,L}: with probability >= 1/2, s' <= S := 12 s k(k+1)/sqrt(L) and t' <= 12 W' k(k+1)/sqrt(L) (Markov twice), so
+  S k^2 + t'(k(S + k) + 1) + k(t' + S + k) + 1 >= T - 1,
+i.e. either s >= T sqrt(L)/(c k^4) (the depth-two regime of R245) or s W' >= T L/(c k^5) (c absolute). For K-Clique on N
+vertices: s W' = Omega(N^3/polylog N) unless s = Omega(N^(5/2)/polylog N).
+Numerical check (experiments/s31/r1106_middle.py, r1106_out.txt): random depth-three circuits, k = 2, 3, L = 16..256:
+surviving middle gates 0.82 to 8.30 per restriction, always far below the bound; but in the case fan_m = 30 the middle
+survivors (8.30) exceed the bottom survivors (2.78): a middle gate with many bottom inputs survives more often than any
+single bottom gate.
+Why not more. A middle LTF over m dead bottom gates whose constant values are random bits behaves like an LTF over m
+random inputs plus a few live ones; its survival probability is about (number of surviving inputs)/sqrt(m) in the
+anti-concentration regime, which can be of order 1 when m ~ 1/p^2 ~ L/k^4. So no bound on Pr[middle gate non-constant]
+independent of its fan-in can be expected, and the restriction does not shrink the middle layer beyond Lemma M; a
+depth-three bound of order N^(5/2) in total size would need a different argument (for example a second restriction that
+also fixes the middle layer, as in switching-lemma style arguments for AC0, which threshold gates do not satisfy).
+Assessment: R251 adds a wire-type trade-off (W' replaces t of R250 at the price of a sqrt(L) factor); total-size bounds
+for depth three remain weak (N^(5/4) gates from R250). Bearing on P vs NP: direct but weak.

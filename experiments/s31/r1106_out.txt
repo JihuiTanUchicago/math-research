@@ -1,0 +1,5 @@
+k=2 L=16 s=40 t=40 fan_b=6 fan_m=5: E[surv bottom]=3.69 (bound 180.0), E[surv middle]=5.17 (bound 900.0)
+k=2 L=64 s=40 t=40 fan_b=20 fan_m=5: E[surv bottom]=1.55 (bound 90.0), E[surv middle]=1.96 (bound 450.0)
+k=2 L=256 s=40 t=40 fan_b=60 fan_m=5: E[surv bottom]=0.68 (bound 45.0), E[surv middle]=0.82 (bound 225.0)
+k=3 L=64 s=60 t=60 fan_b=30 fan_m=10: E[surv bottom]=3.37 (bound 270.0), E[surv middle]=5.94 (bound 2700.0)
+k=2 L=256 s=60 t=60 fan_b=300 fan_m=30: E[surv bottom]=2.78 (bound 67.5), E[surv middle]=8.30 (bound 2025.0)

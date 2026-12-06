@@ -666,3 +666,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R248 <- R245 (counting, projection), Lemma A'' (Erdos-Littlewood-Offord, support refinement, literal merging), R247 padding for the regular version.
 - R249 <- R245, R248 (Lemmas A, A'', B, projection), Hoeffding inequality, discriminator lemma (Hajnal-Maass-Pudlak-Szegedy-Turan 1993, external).
 - R250 <- R245 (Lemma A, projection), depth-three extension of Lemma B (halfspace dichotomy counting), uniformity of the restricted truth table.
+- R251 <- R245 (Lemma A), R250 (depth-three counting), union bound over middle-gate inputs.
