@@ -1627,3 +1627,40 @@ alpha between 1/(q+1) and 1/2 trades the R270 rate against the F159 advantage; q
 function of alpha is open (OPEN_PROBLEMS note).
 Bearing: direct (two-sided control of the pattern constants; the corrected form (*)_s is consistent with milestone B for
 every polynomial size).
+
+## 42. Round 1183: DNFs on the witness: first-order formula for random-copy DNFs, sparse patterns have bounded constant (Lemma SPARSE, R272), and the regime correction of R270
+(a) Random-copy DNFs (first order, Poisson regime). Let g be the OR of s terms, each term the edge set of a copy of a
+pattern P placed on a uniformly random vertex tuple, with lambda = s p^(e(P)) hom_w(P) in [1/2, 2] (so Pr[g(X) = 0] is
+about e^(-lambda)). Per copy, Pr[present in X] = p^(e(P)) hom_w(P) and Pr[completed by the giant pair e] =
+p^(e(P)-1) sum_ab M_G(ab) / |G| (labels iid in the limit). Hence (Lemma ID) the discrepancy is
+  D = E g(X + e) - E g(X) ~ lambda e^(-lambda) * C_P e(P) / (h p |G|) ~ lambda e^(-lambda) C_P e(P) / (alpha^2 h p n),
+n = C(m, 2) the number of pair variables. So for such DNFs host domination holds with C = C_P, and D n = Theta(C_P e(P)).
+(b) Regime correction of R270, Section 40 consequence (2). In the witness regime k = Theta(log m) (Theorem CC':
+k <= (1 - eps) log_{1/p0} m), q = k - 2 and alpha/x = q alpha/(1 - alpha) grow, and every bridge pattern contains the
+K_(k-2) on the singletons, so p^(e(P)) <= p^(C(k-2, 2)) = m^(-Theta(log m)): the balanced random-copy DNF of (a) and the
+full count test both have superpolynomial size. So R270's amplification is NOT reachable by polynomial-size circuits in
+the witness regime; the size cap n^(Theta(log log log n)) of Section 40 applies only for constant k (where no lower bound
+is possible anyway). Consequence (1) of Section 40 (no uniform constant over all patterns) stands. In a balanced
+polynomial-size DNF the term patterns have e(P) = O(log n / log(1/p)) edges.
+(c) Lemma SPARSE (R272). Let P be any pattern with maximum degree d <= q/2, alpha in [1/2, 1). Then
+  C_P <= h (alpha_d/alpha)^2 / (1 - alpha_d^2 - 1/(q - d)),   alpha_d = alpha / (alpha + (1 - alpha)(1 - d/q)),
+an absolute constant (alpha = 1/2, q >= 8: alpha_d <= 2/3 and C_P <= 4.37).
+Proof. Work with the weighted colouring model on P - ab (weights alpha giant, x for each of the q small colours,
+conditioned on properness). Given all other labels, vertex a sees at most d forbidden small colours, so
+Pr[a giant | rest] <= alpha / (alpha + x (q - d)) = alpha_d and Pr[a gets small colour c | rest] <= x/(alpha + x(q - d))
+<= 1/(q - d). The same bounds hold for b given a and the rest (ab is not an edge of P - ab). Let E1 = {P - ab proper}.
+Then Pr[a, b giant | E1] <= alpha_d^2 and Pr[a, b same small colour | E1] <= 1/(q - d), so
+hom_w(P) = Pr[E1] (1 - Pr[a, b same colour | E1]) >= Pr[E1] (1 - alpha_d^2 - 1/(q - d)), while M_G(ab) =
+Pr[E1] Pr[a, b giant | E1] <= Pr[E1] alpha_d^2. Insert into C_P = (h / (alpha^2 e(P) hom_w)) sum_ab M_G(ab). []
+(The local marginal bound is the standard one for Gibbs colouring measures; cf. the marginal bounds used by Bencs,
+Berrekkal and Regts, arXiv:2408.04727, for colourings of bounded-degree graphs.)
+(d) What remains for DNFs. By (a)-(c), (*) holds with an absolute constant for spread DNFs whose term patterns have
+maximum degree <= q/2. Two gaps: (i) terms with O(log n / q) = O(1) vertices of degree > q/2 (affordable within
+e(P) = O(log n)); amplification needs a vertex whose neighbourhood blocks all q small colours, which by (b) is
+superpolynomially rare, so their constant should also be O(1), but this is not proved; (ii) non-spread term families
+(sunflowers, heavily overlapping terms): the Poisson step of (a) fails and the conditioning on g(X) = 0 correlates terms,
+which is exactly the HYB / F160 frontier issue; Razborov's plucking would replace petals by cores, but cores are
+clique-type indicators, which saturate (F163). So the DNF case reduces to: (*) for non-spread DNFs, i.e. a sunflower
+lemma whose cores are count thresholds, not indicators.
+Bearing: direct (DNF class: first-order (*) with absolute constant for spread sparse DNFs; R270's cap removed in the
+witness regime; the obstruction for DNFs is located precisely at non-spread families).
