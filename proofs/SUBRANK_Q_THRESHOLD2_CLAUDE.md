@@ -194,9 +194,8 @@ witnesses, so backtracking with pruning is exhaustive (experiments/s30/r1091_eta
 r1091_out.txt, r1091_refute_out.txt).
 Exact values Q_{F_2}(Mult_A) obtained (lower bound = explicit witness found, upper bound = exhaustive refutation or
 the norm-form lemma / R239 (i)):
-  F_4 x F_4: 2 (R239 (iii)); F_4 x F_8: 3 (norm-form bound n - 1 = 4 not tight? no: witness of size 3 found, size 4
-  excluded because a size-4 witness would need n - 1 = 4 and the norm form has an irreducible factor); F_2 x F_4 x F_4:
-  3 (same); F_8 x F_8: 4 (size 5 refuted exhaustively, 98 zero-divisor pairs); F_4 x F_16: 3 (size 4 refuted
+  F_4 x F_4: 2 (R239 (iii)); F_4 x F_8: 3 and F_2 x F_4 x F_4: 3 (complete backtracking runs of r1091_etale.py that
+  finished without timeout; first pair canonical under the unit-group action, so the search is exhaustive); F_8 x F_8: 4 (size 5 refuted exhaustively, 98 zero-divisor pairs); F_4 x F_16: 3 (size 4 refuted
   exhaustively, 234 pairs); F_32: 3; F_64: 3.
 All agree with C1090 (sum of ceil(n_i / 2)). Unresolved within the time limit: F_4 x F_4 x F_4 (size 4 not refuted),
 F_2 x F_2 x F_4 x F_4 (size 5), F_2 x F_8 x F_8 (size 6), F_4 x F_32 (size 5).
