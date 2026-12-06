@@ -3159,3 +3159,53 @@ NOT gates unless the loss can be reduced; the source is the geometric threshold 
 because a link is only certified saturated through Janson with the next-level link masses.
 Relation to the literature: the procedure is the 'core collapsing' of sunflower / spread arguments (Erdos-Rado; ALWZ; Rao;
 Frankston-Kahn-Narayanan-Park); the new point is only its use with Janson to bound the group mass by log(1/Pr[D = 0]).
+
+## Auditor revision (2026-12-06, second AI audit, run 75, addendum: Section 79 and the twin-transfer test)
+Scope: Section 79 (round 1220, Lemma DEC, R292), which arrived during the run, and a test of the conclusion of Theorem
+CT63 / the bearing of Section 71. Original text unchanged. Scripts: audits/scripts/audit_vtw_twin_transfer.py,
+audits/scripts/audit_r1220_dec.py. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 75 (addendum).
+7. Auditor Proposition TT (twin transfer): the host-domination target fails on VTW blow-ups with large blobs
+   (second AI audit: ERROR in the bearing of Section 71; the conclusion of Theorem CT63 is false for B >> polyloglog).
+   Let H be the host (N labels, degree d_H), r = max over distinct labels h, h' of |N(h) cap N(h')| / d_H, and assume
+   r < 1 (C_17 of Section 61: r = 9/12; H_61: r = 42/50). Fix an interval [a, a'] inside [p0, p1] with (a'/a)^2 r < 1,
+   theta = (a^2 + a'^2 r) d_H B / 2, two vertices u, v, and the monotone function
+     f(X) = OR over u' of ( x_(u'v) AND [codeg_X(u, u') >= theta] )      (size polynomial in m).
+   Claim: if B >= C(H, a, a') log m then E f(X + e) - E f(X) >= ((a' - a)/Delta) (B / C(m, 2)) (1 - o(1)), that is
+     Delta n_H disc >= (a' - a) (d_H / N) B (1 - o(1)).
+   Proof. For p in [a, a']: codeg(u, u') is Bin(d_H B, p^2) for a twin u' of u (mean >= a^2 d_H B) and Bin(c B, p^2)
+   with c <= r d_H for u' in another blob (mean <= a'^2 r d_H B); by Chernoff and a union bound over m vertices, with
+   probability 1 - o(1) the certified u' are exactly the vertices of the blob of u (including u). If (u, v) is of
+   planted type (probability n_pl / C(m, 2)), there is no edge between the two blobs, so f(X) = 0, and for each of the
+   B pairs e = (u', v), u' in the blob of u (all of planted type), f(X + e) = 1. The planted pair is uniform among the
+   n_pl pairs of planted type, and f is monotone, so the other values of p contribute >= 0. QED.
+   Simulation (C_17({1,2,3,4,5,8}), the k = 7 host of Section 61; p uniform on [0.4, 0.6]; exact lower bound for the
+   discrepancy given X; theta = 0.20 d_H B): C(m, 2) * disc >= 3.36 (B = 30, 960 samples), 2.9 to 5.4 over the
+   thresholds (B = 60, 480 samples), 28.6 (B = 120, 240 samples); the tests of Sections 62 and 71 have n * disc <= 0.72,
+   decreasing in m. The asymptotic value is ((a' - a)/Delta) B, about 0.35 B for this host.
+   Consequences. (i) The planted-direction influence of f exceeds the average host influence 1/(Delta n_H) by a factor
+   of order B, so (*) and the B-target with C = polyloglog(n) fail on VTW unless B = O(polyloglog(n)). With
+   |H| <= k^O(1) and k = Theta(log m) (hypothesis (H1) of CT63, Section 61) the blob size is m / polylog(m): the
+   conclusion of CT63 is false there, so (H2) (or the unverified transfer of R268 / R269, item 6) fails for f. CT63
+   is vacuous in that regime. (ii) The bearing of Section 71, 'inferable pair types do not help monotone local tests
+   on VTW', is false: the tests of r1212 keep the literal x_(vu) on the pair whose type is certified; f puts the
+   literal on a certified TWIN of u, so that the planted pair itself completes the certificate, and host pairs
+   cannot (there is none between the two blobs). (iii) The mechanism is the monotone certifiability of twins (largest
+   codegree, the 'twin obstruction' lemma of Section 61); it does not use the choice of host beyond r < 1, and it
+   persists for any witness in which planted pairs come in classes of B mutually certifiable copies. The only regime
+   not excluded is B = O(polyloglog), that is |H| >= m / polyloglog(m) with clique number of the order wanted for k;
+   the cyclotomic hosts have w about 2 sqrt(|H|) and do not fit k = Theta(log m) there. Not analysed further (this is
+   an audit finding, not a new line of research).
+8. Lemma DEC (R292). (a): no gap found in the derivation from the quoted inequality (Riordan-Warnke; the source was
+   not read; the inequality in the quoted form, with Delta over ordered pairs sharing a coordinate, and the
+   consequence Lambda <= 2 l + sqrt(2 l Delta), passed 4000 random brute-force tests, audit_r1220_dec.py). (b): OK.
+   (c): GAP (second AI audit: OPEN GAP). VGRP is not a statement 'pointwise in (L, p)': C_g(H) is a ratio of
+   LABEL-AVERAGED creation rates, and the bound is on the integral of d Lambda / dp. In p the restriction to
+   {delta >= delta0} is harmless (delta is decreasing in p, so for fixed L the set is an interval [p0, p*(L)] and the
+   integral of d Lambda_L / dp over it is at most Lambda_L(p*(L)) <= 2 l0 + sqrt(2 l0 Delta_grp)). In L it is not: the
+   indicator of {delta(L, p) >= delta0} is a function of the label weight w(L) = delta(L, p), and the planted / host
+   ratio of creation rates averaged over the labellings with delta >= delta0 is not bounded by C_g(H); this is the
+   label-weight problem of R289 / R290 again. What is proved is (c) with max_g C_g(H) replaced by
+   C^(delta0) = sup over p and g of the ratio of the label-averages restricted to {L : delta(L, p) >= delta0}. In
+   addition the constant 1.2564 quoted from R291 is subject to item 1 (and is in pivotal form).
+   The example f of item 7 is consistent with DEC only because its groups have unbounded C_g(H): group constants are
+   bounded for sunflower groups of small patterns, not for groups containing codegree thresholds.
