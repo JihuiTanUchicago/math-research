@@ -1,0 +1,4 @@
+m=100 k=6 alpha=0.5 p=0.6: label error, degree threshold 0.0030; after one refinement 0.0055 (20 graphs)
+m=200 k=6 alpha=0.5 p=0.6: label error, degree threshold 0.0005; after one refinement 0.0000 (20 graphs)
+m=400 k=8 alpha=0.5 p=0.6: label error, degree threshold 0.0000; after one refinement 0.0000 (20 graphs)
+m=400 k=8 alpha=0.6 p=0.5: label error, degree threshold 0.0000; after one refinement 0.0000 (20 graphs)

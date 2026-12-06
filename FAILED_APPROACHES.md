@@ -983,3 +983,10 @@ revealed; and the exponential-moment bound for a fixed pivotal set fails for set
 (Pr[U inside the giant part] = alpha^u with sum of weights C(u,2)), so the maximum over a family of K clique sets is of
 order u^2 while ln K = u ln m. What survives (Lemma CF-sparse): a loss factor equal to the maximal vertex degree of the
 pivotal sets, for sparse blocks only. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 36.
+
+## F162 (round 1178): hidden-structure conditioning proofs for the CLIQUE witness (queue item 60)
+Each vertex label of the giant-part witness is revealed by its own star (degree gap of order m p; computation: label error
+0.0000 at m = 400), so conditioning on any input set containing whole stars (O(sqrt n) coordinates) leaves no hidden
+structure, unlike the matroid witness (hidden up to Theta(n) coordinates). Proofs in the style of ChatGPT rounds 23,
+25-29 and the proposed vertex-piece cofactor theorem cannot work for CW; only e's position and the thinning can be used
+(Lemma ID route). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 37.

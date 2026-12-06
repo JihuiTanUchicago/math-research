@@ -1480,3 +1480,31 @@ hidden partition through z. The right graph analogue of the input-weighted separ
 VERTICES, and blocks must be vertex-disjoint induced pieces with the labels of each piece averaged out; that changes the
 counting in (c) from pairs to vertices and is the next step.
 Bearing: direct (identifies exactly why the strongest ChatGPT amortisation tool does not carry over, and what survives).
+
+## 37. Round 1178: the CLIQUE witness reveals its partition through vertex stars (Lemma LR, F162); (*) as a derivative comparison on the host subcube (Lemma SC)
+Lemma LR (label revelation). In the giant-part witness the label of a vertex v is determined, up to error exp(-Omega(m p)),
+by the X-pairs at v alone (its star, m - 1 pairs = O(sqrt n) coordinates): giant vertices have degree about (1-alpha) m p,
+small-part vertices about (1 - (1-alpha)/(k-2)) m p, a gap of order m p (Chernoff); the whole partition into giant / small
+is then recovered from X. Computation (experiments/s41/r1178_label_recovery.py, output r1178_out.txt; 20 graphs each):
+degree-threshold label error 0.0030 (m = 100), 0.0005 (m = 200), 0.0000 (m = 400, k = 8, alpha = 0.5 and 0.6); after one
+refinement (vertices with < 2 neighbours inside the guessed giant set) 0.0055, 0.0000, 0.0000, 0.0000.
+F162 (hidden-structure proofs). Every proof method that conditions on the input outside a block of coordinates and uses
+residual randomness of the hidden structure inside the block (ChatGPT rounds 23, 25-29; the vertex-piece cofactor
+theorem proposed in round 1177) fails for the CLIQUE witness as soon as the conditioned input contains whole vertex
+stars: O(sqrt n) coordinates reveal a vertex label, whereas in the matroid witness hidden structure survives
+conditioning on up to t = rho r = Theta(n) coordinates. For CW the only randomness that hides e is (i) the uniform
+position of e in G_pi and (ii) the thinning; proofs must go through Lemma ID with the partition fully revealed, i.e.
+through the comparison (*) of directional influences under the product law, exactly as in R267-R269.
+Lemma SC (reformulation of (*) on the host subcube). Given (pi, p), let mu_(p, eps) be the product law with Bernoulli(p)
+on host pairs H_pi and Bernoulli(eps) on giant-internal pairs G_pi (0 on small-intra pairs). Then
+  sum_{i in G} Inf_i = d/d eps E_(mu_(p, eps)) g at eps = 0,   (1 - p) sum_{j in H} Inf_j = d/dp E_(mu_(p, 0)) g,
+so (*) with constant C says: per pair, the rate at which g turns on when giant-internal pairs are sprinkled in is at most C
+times the rate for host pairs. On the host subcube {x subset K_pi} CLIQUE_k is identically 0, so it violates (*)
+maximally; a small monotone circuit satisfying (*) must not "anticipate" leaving the (k-1)-colourable subcube K_pi, for a
+random hidden pi. This is the critical-pair (one-edge) version of the classical Razborov / Alon-Boppana distinction
+between planted cliques and complete (k-1)-partite graphs; the approximation method controls constant-advantage
+distinguishers, while (*) needs advantage at scale polyloglog/n per critical pair. Natural next tool: a fractional
+approximation-method bound in which errors are charged per critical pair (as in ChatGPT round 28's gatewise truncation),
+now applied with pi revealed.
+Bearing: direct (rules out a whole proof family for CW; recasts (*) as a sharp critical-pair version of the monotone
+clique-versus-colouring problem).
