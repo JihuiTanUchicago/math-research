@@ -1183,3 +1183,25 @@ Bearing: direct (route (a) reduced to one inequality (*) for all small monotone 
 local tests explained).
 Other surfaces: ChatGPT round 31 (707d99d) and the owner/ChatGPT note e727c87 closing "milestone B-prime" (re-proof of
 Kardes Thm 5.2 with explicit nested inverter) noted; R262's constant-width case cites Kardes Thm 5.2 and is consistent.
+
+## 31. Round 1172: clique-creation statistics satisfy host domination with C < 3 below the threshold size (Lemma KC)
+For a count test g = [number of K_(r+2) in x >= c] the influence of a direction is, to first order, the point mass of the
+count at c - 1 times the expected number of K_(r+2) created by adding that pair, and the point mass does not depend on the
+direction; so the host-domination constant of Lemma COMP is C_r = (expected creations by a G-pair) / (host-weighted
+average over H-pairs). Creations are K_r inside the common neighbourhood; by the computation of Lemma ALPHA, with
+x = (1 - alpha)/q (common factor (m p^2)^r p^C(r,2) dropped):
+  G-pair: C(q, r) x^r;  giant-small: C(q-1, r) x^r;  small-small: C(q-2, r) x^r + alpha C(q-2, r-1) x^(r-1),
+host weights proportional to alpha (1-alpha) (giant-small) and (1-alpha)^2 (1 - 1/q)/2 (small-small).
+Lemma KC (first order). For every 1 <= r <= q - 1 = k - 3 (created cliques of size <= k - 1) and alpha in [1/2, 1),
+C_r < 3; at r = q (created K_k) the host count is 0 and C_r is infinite (this is CLIQUE_k itself).
+Computation (experiments/s41/r1172_clique_creation_ratio.py, output r1172_out.txt): max over r <= q - 1 of C_r:
+q = 4: 2.20, 2.00, 1.75, 1.63 for alpha = 0.5, 0.6, 0.8, 0.95; q = 10: 2.64, 2.36, 2.02, 1.86; q = 30: 2.87, 2.56, 2.17,
+1.98; always attained at r = q - 1 (created K_(k-1)), and C_r < 1 for most intermediate r.
+Consequence. Inequality (*) of Lemma COMP holds with C < 3, to first order, for every clique-creation count test of
+clique size up to k - 1, uniformly in q = k - 2; the host-domination constant jumps from below 3 to infinity exactly at
+clique size k. So any polynomial-size monotone circuit violating (*) must behave like a k-clique detector in its
+influence profile; tests of clique size <= k - 1 (even of cost m^(k-1)) cannot. This is the sharpest form so far of
+"the giant-part witness hides e from everything except CLIQUE_k itself".
+Caveat: first order only (influence = point mass x expected creations; correlations between creation counts and the
+count near threshold ignored); the round-1171 Monte Carlo for r = 1 (codegree counts) gave C about 2, consistent.
+Bearing: direct (route (a): (*) verified at first order for the natural hierarchy of tests below clique size k).
