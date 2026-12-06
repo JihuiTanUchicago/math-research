@@ -543,3 +543,38 @@ and strip hardness holds unconditionally at width b = (log n)^(3 + o(1)) (previo
 Kumar, Rossman 2022 reach exp(n^(1/2 - o(1))) for an explicit monotone function, not stated to be in P; if it were in
 P/poly the exponent would be 1/2.)
 Bearing: calibration (strip-cost window); identifies that item 58 (i) cannot be settled in a copy-counting model.
+
+## 17. Round 1158: exact band characterisation of circuits whose NOT gates read symmetric functions (Theorem SNC)
+Definition. A circuit over {AND2, OR2, NOT} is symmetric-NOT if the input of every NOT gate, as a function of x, is
+symmetric (depends only on |x|). Fischer's inverter, Lemma ASM and Theorem BAND (R262) produce such circuits.
+Theorem SNC. Let f be monotone.
+(a) If f has a symmetric-NOT circuit of size s with t NOT gates, then [0, n] splits into at most 2^t bands (consecutive
+    weights) on each of which f agrees with a monotone circuit of size <= s.
+(b) If [0, n] splits into L bands on each of which f agrees with a monotone circuit of size <= S, then f has a
+    symmetric-NOT circuit with ceil(log2 L) NOT gates and size O(L S + n log n).
+So, up to polynomial factors, minimum symmetric-NOT size with t NOT gates = min over partitions into 2^t bands of the
+maximal monotone band complexity (sum <= 2^t times max).
+Proof. (a) Let q_i be the input of the i-th NOT gate (topological order) and z_i = NOT q_i; all are functions of |x|.
+Let S_i be the set of weights at which (z_1, ..., z_i) changes. Between consecutive points of S_{i-1} the z_j (j < i)
+are constant, and q_i is computed by a subcircuit monotone in (x, z_1, ..., z_{i-1}); as a symmetric function that is
+monotone in x on that interval, q_i is nondecreasing in the weight there, so it changes at most once per interval:
+|S_i| <= |S_{i-1}| + (|S_{i-1}| + 1), |S_0| = 0, hence |S_t| <= 2^t - 1. On each of the <= 2^t bands between points of
+S_t all z_i are constants c_i; substituting them gives a monotone circuit of size <= s agreeing with f on the band.
+(b) Lemma ASM with L - 1 internal boundaries: the sorted thresholds Th_{boundary} are inverted by Fischer's inverter with
+ceil(log2 L) NOT gates whose inputs are functions of the thresholds, i.e. symmetric. []
+Computation (experiments/s41/r1158_symmetric_not.py, output r1158_out.txt): random symmetric-NOT skeletons (q_i
+monotone in (weight, z)), n = 20, 60, 200, t = 1..6, 300 trials each: the number of breakpoints never exceeds 2^t - 1;
+it is attained for t <= 3 (1, 3, 7) and for larger t random skeletons stay far below (e.g. n = 200, t = 6: 13 versus 63);
+Fischer's inverter attains the bound.
+Consequences. (1) For symmetric-NOT circuits the converse of Lemma ASM HOLDS exactly: band hardness for every partition
+into 2^t bands is equivalent to superpolynomial symmetric-NOT size with t NOT gates. (2) Milestone B restricted to
+symmetric-NOT circuits is exactly the statement "for t = log2 n - g, g = o(log log n), every partition of [0, n] into
+2^t bands (average width about 2^g = (log n)^(o(1))) contains a band of superpolynomial monotone complexity for
+CLIQUE"; R262 bounds such complexity by n^(O(2^g)) s0. (3) The whole remaining difficulty of the converse of ASM for
+general circuits is NOT gates reading non-symmetric functions (R255-R258 exploit exactly those, through restrictions to
+subgraphs rather than weights). (4) For symmetric-NOT circuits and the explicit P function of R263, Lemma SLB gives a
+hard band only in the aligned partition; a lower bound for every partition needs the hardness to hold for every band
+position (open; Lemma PAD gives central positions).
+Bearing: direct (item 58 (ii) solved for the symmetric-NOT class; isolates non-symmetric NOT inputs as the gap).
+Literature: Markov/Fischer counting of alternations is classical; Blais et al. (structural decomposition) and the
+negation-limited literature found in this round's search do not state the band characterisation; no priority claimed.
