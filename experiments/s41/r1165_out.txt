@@ -1,0 +1,13 @@
+m=200 k=12 alpha=0.5 n=19900, 400 partitions per probe: n * Delta * bound
+clique on 2 vertices (|B|=1): 0.945
+clique on 3 vertices (|B|=3): 1.980
+clique on 5 vertices (|B|=10): 2.517
+clique on 10 vertices (|B|=45): 1.719
+clique on 20 vertices (|B|=190): 1.563
+clique on 50 vertices (|B|=1225): 1.414
+clique on 100 vertices (|B|=4950): 1.390
+clique on 200 vertices (|B|=19900): 1.372
+star of one vertex (|B|=199): 1.872
+complete bipartite 50 x 150 (|B|=7500): 1.384
+random 30% of pairs (|B|=5970): 1.375
+matching of size 100 (|B|=100): 1.366

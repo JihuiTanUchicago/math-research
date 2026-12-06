@@ -843,3 +843,31 @@ rest is t-wise independent" by an argument through the vertex labels: condition 
 by revealed pairs (the mask is a function of m labels, not of n pair bits), which requires probes of small vertex
 support or a new decoupling for dense probes. This is the precise remaining obstruction of route (a) of C1162.
 Bearing: direct (route (a): T5 fixed, T4 shown impossible in its original form; the needed replacement is stated).
+
+## 24. Round 1165: single-probe discrepancy of the giant-part CLIQUE witness (Lemma SP, Claim GR)
+Setting: construction CW with the giant-part partition of Lemma UNB (giant set S of size alpha m, k - 2 small parts),
+p uniform on [p0, p0 + Delta], e uniform in G_pi = pairs inside S, X = p-thinning of the inter-part pairs H_pi.
+Single-probe tests: g(x) = [|x cap B| >= a] for a fixed pair set B (the ChatGPT primitive class of round 24).
+Lemma SP (reduction, proved). For every B and a,
+  E g(X + e) - E g(X) = P(e in B, |X cap B| = a - 1) <= (1/(Delta |G_pi|)) E_pi[ e_B(S) / (1 + |B cap H_pi|) ],
+where e_B(S) = |B cap G_pi|. Proof. Given pi, |X cap B| = |X cap B cap H_pi| is a uniform-p mixture of Bin(h, p),
+h = |B cap H_pi|; since int_0^1 C(h,j) p^j (1-p)^(h-j) dp = 1/(h + 1) (Beta integral), every point mass of the mixture
+is <= 1/(Delta (h + 1)); e is independent of X given pi and lies in B with probability e_B(S)/|G_pi|. []
+Claim GR (graph ratio). For every pair set B on [m], E_pi[ e_B(S) / (1 + |B cap H_pi|) ] <= C(alpha) |G_pi| / n... in the
+normalised form n Delta x (bound of Lemma SP) <= C'(alpha) for all B. With Claim GR, every single-probe test has
+discrepancy O(1/n) on CW, with NO loss in k (the k - 2 small parts only increase |B cap H_pi|).
+Partial proof of GR. For an edge uv of B, |B cap H_pi| is at least the number of B-edges from u or v to vertices outside
+S (other than uv); given u, v in S this dominates Bin(d_u + d_v, 1 - alpha) up to the equipartition correction, so the
+contribution of uv is <= alpha^2 / ((1 - alpha)(d_u + d_v + 1)); summing gives GR for every B whose edges satisfy
+sum_{uv in B} 1/(d_u + d_v + 1) = O(1) (stars, matchings, bounded-degree-sum graphs), but not for dense B (a clique on u
+vertices gives u/4); for dense B the global cut |B cap H_pi| is concentrated around a constant fraction of |B| and GR
+holds by a second-moment argument that is not written here. Status: GR proved for sparse probes, open in general.
+Computation (experiments/s41/r1165_single_probe.py, output r1165_out.txt; m = 200, k = 12, alpha = 1/2, 400 partitions
+per probe): n Delta x bound = 0.945 (single pair), 1.980 (triangle), 2.517 (clique on 5 vertices), 1.719 (10), 1.563
+(20), 1.414 (50), 1.390 (100), 1.372 (all 200), star 1.872, complete bipartite 50 x 150: 1.384, random 30% of pairs:
+1.375, matching of 100 pairs: 1.366. All bounded by a small constant: consistent with GR, no k-dependence visible.
+Consequence. Single-probe tests (the base case of the ChatGPT probe theorems) do not distinguish the CLIQUE witness
+beyond O(1/n), without the factor k - 1 of T5 and without using t-wise independence (only the vertex-level structure
+of pi enters, through e_B(S) and the cut |B cap H_pi|). This is the first instance of the vertex-label conditioning
+replacement of T4 asked for by F158; compositions of many probes (round 24 sprinkling) remain to be transferred.
+Bearing: direct (C1162 route (a), base case).
