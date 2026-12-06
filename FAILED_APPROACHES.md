@@ -835,3 +835,10 @@ membership end the induction and add about one gate each. Beating 5/4 requires b
 a constant-level problem with no leverage on superpolynomial bounds. Item 48 closed. Details:
 proofs/SAT_CIRCUIT_LINEAR_CLAUDE.md, Section 3.
 Note on F140 (round 1115, after audit run 60): the CNF half of R241 Lemma 2 is false (K-Clique has exponentially large minimum CNF), so the projection constraint is "log DNF(g) <= N" only; F140's conclusion is weaker than stated (it relied on the CNF bound for Minsky-Papert type functions) and is to be read as heuristic.
+
+## F142 (round 1116): edge-stored address compositions cannot give formula bounds for Clique beyond M^2 by shrinkage (queue item 49)
+For x[b(g_1(a_1), ..., g_k(a_k))] projected into K-Clique on N vertices: the DNF half of R241 Lemma 2 gives
+sum_i log DNF(g_i), sum_i log DNF(not g_i) <= N; a block survives a p-random restriction with probability <= p I(g_i), and
+Boppana's bound I(g) = O(log DNF(g)) forces p >= Omega(k/N); with T <= C(N,2) + N, shrinkage yields at most
+T/p^2 = O(N^4/k^2) = O(M^2) (De Morgan) and O(M^(3/2)) (B2), which R253/R254 attain up to polylog. Item 49 closed.
+Details: proofs/CLIQUE_FORMULA_CLAUDE.md, Section 3.

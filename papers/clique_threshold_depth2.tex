@@ -228,6 +228,18 @@ bottom gate survives with probability $\le\sqrt{2/(\pi L)}$ (registry F139).
 % form fails at s = 0 with input-to-middle wires). See the 'Auditor revision (run 59)' of
 % proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md, items 2 and 3. Section 8: registry entries are R241--R251.
 
+
+\section{Formula size}
+The edge-storage projection also improves formula lower bounds for Clique. Fix the truth table to a function $h$ on $k$
+bits of De Morgan formula size $\ge T/(c\log T)$ (counting) and apply a $p$-random restriction to the parity variables
+with $p=2\ln k/L$; every block keeps a live variable with probability $\ge1-1/k$, and the restricted function is a
+relabelling of $h$. By the shrinkage theorem of H\aa stad and Tal, $\mathbb E\,L(F|_\rho)\le O(p^2L(F)+p\sqrt{L(F)})$,
+so $L(A)=\Omega(TL^2/(\log T\log^2k))$, and K-Clique on $N$ vertices needs De Morgan formulas of size
+$\Omega(N^4/\mathrm{polylog}\,N)=\Omega(M^2/\mathrm{polylog}\,M)$ (registry R253; the balanced transfer gives $M^{3/2}$).
+Over the full binary basis (shrinkage exponent 1) the same argument gives $\Omega(N^3/\mathrm{polylog}\,N)=\Omega(M^{3/2})$
+(R254). These are the limits of the method: block survival needs $p\gtrsim1/I(g)$, Boppana's influence bound and the DNF
+constraint give $I(g)=O(N/k)$, and $T\le\binom N2+N$ (F142).
+
 \section{Small-weight models}
 With an edge-partitioned projection of inner product into Clique on $6m$ vertices and Forster's sign-rank bound, a top
 threshold gate over $s$ threshold gates with integer weights $\le W$ deciding Clique needs

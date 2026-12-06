@@ -46,3 +46,22 @@ exponent could not be read from the abstract).
 Literature (web search, two phrasings): no general De Morgan or B2 formula lower bound for Clique beyond the balanced
 transfer was found; monotone bounds (Razborov, Alon-Boppana) and Schurfeld's Nechiporuk-type bounds are the closest.
 Bearing: direct (NP vs NC^1 direction), modest exponents (M^2 De Morgan, M^(3/2) B2).
+
+## 3. Round 1116: the M^2 ceiling holds for every edge-stored address composition (F142); item 49 closed
+
+Setting. f = an address function x[b(g_1(a_1), ..., g_k(a_k))] with truth table T bits and inner functions g_i on blocks
+of length L_i, projected into K-Clique on N vertices; lower bound by fixing x to a hard h and applying a p-random
+restriction to the a-variables (the route of R253; KRW-type inner functions included).
+(i) DNF constraint (DNF half of R241 Lemma 2, valid after audit run 60): for x = e_b, f = AND_i [g_i(a_i) = b_i] on
+disjoint variables, whose minimum DNF size is the product of the minimum DNF sizes of the factors; hence
+sum_i log2 DNF(g_i^{b_i}) <= log2 C(N,K) <= N for every b, i.e. sum_i log2 DNF(g_i) <= N and sum_i log2 DNF(not g_i) <= N.
+(ii) Survival. For one block, Pr_rho[g|rho non-constant] <= p I(g) (union over live variables: a restricted function is
+non-constant only if some live variable is influential at the random point; summing influences gives p I(g)), and by
+Boppana's bound the total influence of a function with a DNF of size S is O(log S); so the restriction must have
+p >= Omega(1 / max_i I(g_i)) >= Omega(k/N) for most blocks to survive.
+(iii) Shrinkage then gives at most s >= T/p^2 <= T * O(N/k)^2, and T <= C(N,2) + N (every truth-table bit is an input).
+So any such argument gives at most O(N^4/k^2) = O(M^2) for De Morgan formulas (and O(T N/k) = O(M^(3/2)) for B2 formulas),
+which R253 and R254 reach up to polylog factors. Parity is the optimal inner function here (I = L with log DNF = L).
+Beyond M^2 would need either a different restricted object than a random function on k = O(log N) live bits, or a
+non-shrinkage method (KRW-type composition theorems for a hard outer function whose truth table is not stored bitwise).
+FAILED_APPROACHES F142. Item 49 closed (R253, R254); written into papers/clique_threshold_depth2.tex (formula section).
