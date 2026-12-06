@@ -1927,3 +1927,40 @@ with the codegrees of the host edges at its endpoints (or make parts of size O(s
 k <= log m).
 Bearing: direct and negative (refutes the target inequality for the giant-part witness; identifies codegree
 equalisation as a necessary property of any B-scale CLIQUE witness).
+
+## 46. Round 1187: which planted parts are locally detectable (Lemma GRAM, R276) and the sparse-part witness SPW
+Setting: X a random (k-1)-partite graph with parts of weights w_a and independent edges of density p_ab between parts
+a != b (p_aa = 0); planted pair e inside a part. For v in part a, the codegree with a vertex u of part b is about
+m G_ab, G = M D M with M = (p_ab), D = diag(w): G_ab = <z_a, z_b>, z_a = D^(1/2) M e_a. More generally a weighted
+common-neighbour statistic with nonnegative weights lambda_d on parts gives G^lambda = M D_lambda M.
+Lemma GRAM. (a) For every weighting lambda, the part a* maximising |z_a*|_lambda satisfies G^lambda_{a*a*} >
+G^lambda_{a*b} for every b with z_b != z_a* (Cauchy-Schwarz), and z_b = z_a* forces p_{b a*} = p_{a* b} = 0 (b and a*
+are not adjacent and have the same profile, i.e. they are one part). So a planted pair in the norm-maximal part is
+detected by the gated local codegree test of R275 (gate: degree or any monotone statistic that is high outside a*).
+(b) A planted pair in part a defeats all weighted codegree tests [x_vu AND G^lambda(v, u) >= theta] at v in a (for
+every lambda >= 0 simultaneously, with one threshold per lambda) iff there is a probability distribution mu on the
+parts b != a with sum_b mu_b p_bd >= p_ad for every part d (with p_bb = 0).
+Proof. (b) By LP duality (minimax over lambda in the simplex and mu over b): the within-a value sum_d lambda_d w_d p_ad^2
+is below max_b sum_d lambda_d w_d p_ad p_bd for every lambda iff min_lambda max_mu sum_d lambda_d w_d p_ad
+(sum_b mu_b p_bd - p_ad) >= 0, which by the minimax theorem equals max_mu min_d of the bracket weighted by w_d p_ad. []
+Consequences. Equal densities (Turan type, F159) and the giant-part witness (R275) violate (b) for the planted part.
+The sparse-part witness SPW satisfies it: part a of weight w_a with density eps to all other parts, q = k - 2 dense parts
+with density p among themselves; (b) holds with mu uniform on the dense parts iff eps <= p (1 - 1/q). Rooted clique
+statistics also favour host edges: the number of K_r in the common neighbourhood is about C(q, r) eps^(2r) p^C(r,2) (w m)^r
+for a planted pair and C(q - 1, r) eps^r p^r p^C(r,2) (w m)^r for an edge from v to a dense part, a ratio
+(eps/p)^r q/(q - r) < 1 for eps <= p/2 and r <= q - 1 (this is the Lemma KC test, now suppressed exponentially in r).
+And Y = X + e contains K_k with first moment (w m)^q eps^(2q) p^C(q,2), which is large in the CLIQUE range
+k <= (1 - eps') log_{1/p} m up to a constant factor in k.
+Computation (experiments/s41/r1187_sparse_part.py, output r1187_out.txt; means over 20 vertices v of part a):
+m = 1200, q = 4, w_a = 0.3, eps = 0.25, p = 0.6: max within-a codegree 71.4 versus max codegree of edges at v 112.2;
+restricted to N(w0) (w0 a dense vertex): 35.7 versus 70.5; degrees 211.4 (part a) and 468.7 (dense); K_k first moment
+1.38e+03. m = 2000: 111.5 versus 180.8; 58.1 versus 123.0; first moment 1.07e+04. m = 2000, q = 6, eps = 0.3, p = 0.7:
+154.2 versus 268.9; 93.9 versus 191.9; first moment 4.07e+05. So the R275 mechanism is absent on SPW.
+Status of SPW: a candidate B-scale CLIQUE witness that passes the codegree and rooted-clique local tests; the degree gate
+still reveals part a (low degree), which is harmless once no rooted monotone statistic separates the planted pair from
+host edges at v. Not yet tested: rooted statistics whose value depends on many dense parts at once (e.g. u adjacent
+to a transversal K_q of dense parts: equal value q-wise, see Section 47 plan), global classes R267-R274 (to be redone for
+SPW), and the matching of the planted pair's degree profile at u (both endpoints have low degree, so a test needing
+BOTH endpoints high-degree is useless, but tests at u are symmetric to tests at v).
+Bearing: direct (a necessary and sufficient condition for local codegree tests; first CLIQUE witness candidate not
+broken by the R275 mechanism).
