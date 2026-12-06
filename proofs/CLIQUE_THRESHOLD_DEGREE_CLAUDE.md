@@ -69,14 +69,21 @@ projection constraint of R241 Lemma 2 needs both DNF and CNF of F of size <= 2^N
 width w produces terms of width wL with 2^((L-1)w) copies per term, so N >= (L - 1) * (minimal width of a DNF and a CNF of
 g) >= (L - 1) * max(C_1(g), C_0(g)) (certificate complexities), while thrdeg(F) <= L * thrdeg(g) <= L * C_0(g) C_1(g)...
 For the Minsky-Papert function (AND_m of OR_{4m^2}, thrdeg m) the CNF of g o parity has 2^(4 m^2 (L-1)) clauses, so
-N >= 4 m^2 L and thrdeg(F) <= mL <= N/(4m): worse than parity alone. In general, edge storage (R244) helps truth tables but
+N >= 4 m^2 L and thrdeg(F) <= mL <= N/(4m): worse than parity alone.
+[Auditor note, run 60: the CNF half of R241 Lemma 2 is false (the minimum CNF of K-Clique has one clause per maximal
+K-clique-free graph: 7 > C(4,3) for N = 4, K = 3, and more than 2^N from N = 6 on). So 'N >= (L - 1) C_0(g)' and
+'N >= 4 m^2 L' are not justified. The conclusion of the paragraph survives by the DNF half alone: thrdeg(g o parity_L)
+<= L C_1(g) and N >= (L - 1) C_1(g), hence thrdeg <= 2N. See 'Auditor revision, run 60' at the end.] In general, edge storage (R244) helps truth tables but
 not parity parts, and the parity parts carry the threshold degree in these compositions; an N^(1+delta) lower bound would
 need a function whose threshold degree is not produced by a parity part, with DNF and CNF of size 2^N on N^2 variables.
 
 ## 3. Round 1110: known high-threshold-degree families do not project into Clique beyond N; item 47 closed
 
 Constraint (R241 Lemma 2 plus input count): a projection of g into K-Clique on N vertices needs log(DNF(g)) <= N,
-log(CNF(g)) <= N and #variables(g) <= C(N,2) + N. Known families (search snippets: Minsky-Papert; Sherstov 2014,
+log(CNF(g)) <= N and #variables(g) <= C(N,2) + N.
+[Auditor note, run 60: 'log(CNF(g)) <= N' is false; the correct constraint is min(DNF(g), DNF(not g)) <= C(N,K) and
+#variables(g) <= C(N,2). See 'Auditor revision, run 60' at the end.]
+ Known families (search snippets: Minsky-Papert; Sherstov 2014,
 ECCC TR14-009; Sherstov-Wu 2019, ECCC TR19-003; O'Donnell-Servedio):
 - parity_n: thrdeg n, DNF = CNF = 2^(n-1): projection needs N >= n, gives thrdeg >= N (R252, the current bound).
 - Minsky-Papert AND_{n^(1/3)} OR_{n^(2/3)}: thrdeg Omega(n^(1/3)); CNF has n^(1/3) clauses, DNF has (n^(2/3))^(n^(1/3))
@@ -92,3 +99,52 @@ Conclusion: none of the known lower-bound families gives thrdeg(Clique) >= N^(1+
 bound would need a new family with threshold degree larger than the logarithm of its DNF and CNF sizes, which is itself
 an open-looking question (FAILED_APPROACHES F140). Item 47 closed with R252 (Omega(N) <= thrdeg <= O(N^(5/3))) and the LP
 data of round 1109.
+
+## Auditor revision, run 60 (2026-12-06, second AI audit)
+
+Scope: Sections 2 and 3 (rounds 1109, 1110). Details and tests: audits/AUDIT_CLIQUE_THRESHOLD_DEGREE_CLAUDE.md, Pass 2;
+script audits/scripts/audit_r1109_r1113_thrdeg_sat.py (modes cnf, lp). Two bracketed notes inserted above; no original
+text removed.
+
+1. ERROR in the constraint used by Sections 2 and 3 (inherited from R241 Lemma 2, which the auditor wrongly accepted in
+   run 58): "a projection of g into K-Clique on N vertices needs log CNF(g) <= N". K-Clique is monotone, and a clause
+   of any CNF of a monotone function is falsified by at most one maximal zero (if x and y are distinct maximal zeros in
+   the falsifying subcube of a clause, so is x or y, which is a one). So the minimum CNF size of K-Clique_N is the
+   number of maximal K-clique-free graphs on N labelled vertices: 7, 27, 211, 1743 for K = 3 and N = 4, 5, 6, 7
+   (C(N,3) = 4, 10, 20, 35; 2^N = 16, 32, 64, 128), and 25, 162 for K = 4 and N = 5, 6. Counterexample to the lemma:
+   g = 3-Clique on 4 vertices (identity projection) has no CNF with fewer than 7 clauses. For large N the number is at
+   least 2^(N^2/8) (N divisible by 4: a perfect matching on N/2 vertices X, an independent set Y of N/2 vertices, each y
+   joined to exactly one endpoint of every matching edge; these 2^(N^2/8) graphs are triangle-free and have pairwise
+   different maximal triangle-free extensions, because an extension can never join y to the other endpoint; checked for
+   N = 8). So no bound of the form 2^(O(N)) on the CNF size of a projection of Clique holds.
+   Correct constraint: if g is a projection of K-Clique_N then DNF(g) <= C(N,K) and g has at most C(N,2) variables;
+   since thrdeg(g) = thrdeg(not g), a lower bound for Clique can equally use a projection of not g, so the constraint on
+   a candidate family is min(DNF(g), DNF(not g)) <= C(N,K) <= 2^N, with at most C(N,2) variables.
+2. Section 2, composition ceiling: the conclusion is true, with this proof replacing the CNF count.
+   Lemma C (auditor). Let C_1(g) be the 1-certificate complexity of g and F = g o parity_L. Then
+   (a) thrdeg(F) <= L thrdeg(g) <= L C_1(g), and (b) every DNF of F has at least 2^((L-1) C_1(g)) terms.
+   Hence if F is a projection of K-Clique_N then (L - 1) C_1(g) <= N and thrdeg(F) <= L N/(L - 1) <= 2N for L >= 2.
+   (If not F is the projection, the same holds with C_0(g).)
+   Proof. (a) g is an OR of conjunctions of width <= C_1(g), so (sum of the term indicators) - 1/2 sign-represents g in
+   degree C_1(g); substituting block parities (monomials of degree L in +-1 variables) multiplies the degree by at most L.
+   (b) Take a 1-input z of g all of whose certificates have size >= C_1(g); it has 2^((L-1)n) preimages. Let t be a term
+   of a DNF of F covering one of them, and B the set of blocks all of whose L variables t fixes. On the subcube of t the
+   parities of the blocks outside B take all values, so B is a certificate for z and |B| >= C_1(g). Then t covers at most
+   2^((L-1)(n - C_1(g))) preimages of z. QED
+   The sentence about the Minsky-Papert function (N >= 4 m^2 L, thrdeg <= N/(4m), "worse than parity alone") rests on
+   the CNF count and is not established; what is established is thrdeg <= 2N for this composition.
+3. Section 3 and F140: the bullets on parity, Minsky-Papert (DNF and number of variables) and XOR compositions use only
+   the DNF half and the variable count: no gap found. The last bullet (Sherstov; Sherstov-Wu) rests on DNF sizes "read
+   from snippets": NOT verified, and nothing in this file proves it. The conclusion "a better bound would need a family
+   with threshold degree larger than the logarithm of its DNF and CNF sizes, an open-looking question" is wrong as
+   phrased: the CNF size is not constrained, and functions with threshold degree far above log min(DNF, CNF) are
+   classical (Minsky-Papert: CNF with m clauses, threshold degree m). The correct requirement is: a function on
+   n <= C(N,2) variables with a DNF (or CNF) of at most 2^N terms and threshold degree N^(1+delta), that is, threshold
+   degree n^(1/2+delta') at DNF size 2^(sqrt n). Klivans-Servedio allows up to n^(5/6) there. Whether such functions
+   exist is not settled by this file; item 47 is closed on a weaker basis than F140 states.
+4. Section 2, LP data: reproduced by an independent LP over S_N-invariant polynomials (2 s in total): thrdeg = 3 for
+   (N, K) = (4,3), (5,3), (5,4), (6,3), with exact certificates (degree 2 excluded by an exact rational Farkas
+   certificate, degree 3 sign representation verified in exact arithmetic). Auditor data for the two unfinished cases:
+   thrdeg(4-Clique on 6 vertices) = 3 and thrdeg(5-Clique on 6 vertices) = 3 (same certificates). Hand proof of
+   thrdeg(3-Clique_N) >= 3 for N >= 4: an invariant polynomial of degree <= 2 is a combination of 1, #edges, #paths of
+   length 2, #pairs of disjoint edges; the star K_{1,3} and the triangle (plus isolated vertices) agree on all four.

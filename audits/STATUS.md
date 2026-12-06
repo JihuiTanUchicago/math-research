@@ -123,6 +123,8 @@ that is not an auditor commit.
 | 26c-5 | remaining proof files added later (compare proofs/ with the audits/ file names): (TENSOR_RANK_LOWER_BOUNDS_CLAUDE and RES_PARITY_CLAUDE done: rows 26c-19a, b); the long ones: SLICE_STRENGTH_FQ_CLAUDE (2512 lines, slice it), LOWER_BOUND_PROGRAM_CLAUDE_01 (done: rows 26c-18a to 26c-18d-2), STATUS_ROUTE_B_CLAUDE (proof content only), main body of papers/subrank_complexity.tex (prop:thr2, lem:proj, thm:fptR, prop:fpt), papers/partition_rank_hardness.tex, quartic_strength_hardness*.tex, slice_strength_all_fields.tex, additivity_small_cases.tex; REVIEW_*, STATUS_CLAUDE_*, SUBMISSION_* are records, not proofs | no | | | |
 | 26c-22b | CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md Sections 12 to 17 (rounds 1102 to 1107: R248 to R251, F138, F139) and the new parts of papers/clique_threshold_depth2.tex | done | 2026-12-06 | blob 89489578ef before the auditor revision of run 59 (commit 959e07a) | R248, R249: no gap found (Lemma A'' exact in 56 cases); R250: gap repaired (displayed constant valid only if middle gates read bottom gates only; product statement proved in that model by Lemma S, false at s = 0 otherwise); R251: third branch W' >= T sqrt(L)/(c k^4) missing, false as stated at s = 0, corrected; MINOR: limit of the constant is 2^(-12.085) | is the displayed R250 inequality false in the general model; discriminator lemma and Kane-Williams as quoted; new rounds of item 46 |
 | 26c-23 | CLIQUE_THRESHOLD_DEGREE_CLAUDE.md (R252, round 1108; 29 lines) | done | 2026-12-06 | blob 16ff9a9bd4 before the auditor revision (commit a9dd8d0) | ERROR in a corollary sentence (thrdeg >= min(K-1, N/2) is false: K = N is an AND), corrected to min(K-1, N-K+1) with proof and exhaustive check; rest: no gap found | later rounds of item 47; Klivans-Servedio and Minsky-Papert as quoted |
+| 26c-23b | CLIQUE_THRESHOLD_DEGREE_CLAUDE.md Sections 2, 3 (rounds 1109, 1110; F140) | done | 2026-12-06 | blob 45c7d47283 before the auditor revision (commit 90782af) | ERROR: the CNF constraint (R241 Lemma 2, CNF half) is false; composition ceiling: gap repaired (Lemma C, DNF only); F140 closing argument weaker than stated (OPEN); LP data reproduced, (6,4) and (6,5) added | does a DNF with 2^(sqrt n) terms reach threshold degree n^(1/2+delta); thrdeg for N = 7; whether the research session corrected F140 and the paper lemma |
+| 26c-24 | SAT_CIRCUIT_LINEAR_CLAUDE.md (rounds 1111 to 1113; F141; 69 lines) | done | 2026-12-06 | blob 2cf6f92cb9 before the auditor revision (commit 0a269e2) | lemma and data: no gap found; ERROR in a quotation (L041 at k = 1 against the exact value 5 at n = 6); n = 10 minimum is 10 or 11; Section 3 (b) heuristic | exact statement of L041 (pequalnp not read); 10 or 11 at n = 10 |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -902,3 +904,19 @@ that is not an auditor commit.
   vertices), proof in the file, script audits/scripts/audit_r1108_thrdeg_clique.py (5 s; reusable: omega, gadget). Round 1108
   also put R250, R251 into the paper (section 'Depth three'): tex comment added. The research session is now on item 47
   (threshold degree of Clique): expect new rounds in CLIQUE_THRESHOLD_DEGREE_CLAUDE.md; audit them first next run.
+- 2026-12-06, run 60: new since run 59: rounds 1109 to 1113 (items 47 and 48 closed by the research session).
+  Item 26c-23b = proofs/CLIQUE_THRESHOLD_DEGREE_CLAUDE.md Sections 2, 3. ERROR: "log CNF(g) <= N for a projection of g into
+  Clique" is false (minimum CNF of K-Clique_N = number of maximal K-clique-free graphs; 7 > 4 at N = 4, K = 3). It comes
+  from R241 Lemma 2, which run 58 had accepted: the auditor's own miss, corrected in AUDIT_CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md;
+  R241 to R251 use the DNF half only (re-checked). Composition ceiling repaired (Lemma C). F140 weaker than stated.
+  Item 26c-24 = proofs/SAT_CIRCUIT_LINEAR_CLAUDE.md: L041 as quoted contradicts the exact value at n = 6; SAT_10 needs 10 or
+  11 gates. Short entries appended to AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md; tex comment in
+  papers/clique_threshold_depth2.tex (compiles, 5 pages). Script: audits/scripts/audit_r1109_r1113_thrdeg_sat.py (modes cnf
+  1 s, lp 2 s, sat 0.2 s; reusable: decode (encodeCNF), invariant-polynomial LP for threshold degree of graph properties,
+  count of maximal K-clique-free graphs). numpy and scipy ARE available in this container (the LP mode uses them).
+  Setup: 'git checkout -B main origin/main', then 'git fetch --unshallow origin main' works (1090 commits); add_repo not
+  available. Lesson for later passes: when a lemma has two halves ("DNF and CNF", "rows and columns"), test both on the
+  smallest instance before writing OK.
+  Next: new rounds or files first (the research session opens item 49 next), then SLICE_STRENGTH_FQ_CLAUDE from line 233 in
+  slices of 300 to 400 lines (its auditor revisions are at its end: read them first), then the rest of row 26c-5 and items
+  27 to 29.

@@ -39,7 +39,9 @@ bound is Omega(M^(5/4) / polylog M), superlinear in the input length.
 ## 3. Ceiling of the projection route (Lemma 2)
 
 If g is a projection of K-Clique on N vertices, then g has a DNF and a CNF with at most C(N, K) <= 2^N terms (substitute
-into the clique DNF, OR over K-sets of AND of C(K,2) edge literals, and into its dual CNF). Andreev's function restricted
+into the clique DNF, OR over K-sets of AND of C(K,2) edge literals, and into its dual CNF) [Auditor, 2026-12-06, run 60:
+the CNF half is false, the dual CNF has one clause per maximal K-clique-free graph; only the DNF half holds and only it
+is used below; see 'Auditor revision, run 60' at the end]. Andreev's function restricted
 to x = e_b has every minterm of full width in the a-variables, so any DNF of it has >= 2^(k(L-1)) terms; hence a projection
 of A into Clique needs N >= kL - k = n/2 - k. So Lemma 1 is optimal up to a factor 3 + o(1), and the Kane-Williams
 transfer cannot give more than N^(3/2) gates for Clique [Auditor, 2026-12-06: true only for the balanced function
@@ -552,3 +554,18 @@ Two bracketed notes were inserted above (Sections 15, 16); no original text was 
    R248. R249 to R251 are not in the paper; if they are added, items 2 and 3 apply.
 8. Addendum (same run): round 1108, pushed during the audit, added a section 'Depth three' to the paper with the
    statements of R250 and R251 in their original form; a comment with items 2 and 3 was added to the tex after that section.
+
+## Auditor revision, run 60 (2026-12-06, second AI audit): Lemma 2, CNF half
+
+ERROR in Lemma 2 (Section 3), missed by the auditor in run 58 (whose note 1 says "Lemma 2 itself is correct": that is
+true of the DNF half only). Statement: "a projection g of K-Clique on N vertices has a CNF with at most C(N,K) <= 2^N
+terms". Counterexample: g = 3-Clique on 4 vertices; its minimum CNF has 7 clauses (the 3 four-cycles and the 4 stars
+K_{1,3} are the maximal triangle-free graphs), C(4,3) = 4. In general the minimum CNF size of K-Clique_N equals the
+number of maximal K-clique-free graphs (211 > 2^6 for K = 3, N = 6; at least 2^(N^2/8) for K = 3 and 4 | N). Proof,
+counts and script: proofs/CLIQUE_THRESHOLD_DEGREE_CLAUDE.md, 'Auditor revision, run 60', item 1, and
+audits/AUDIT_CLIQUE_THRESHOLD_DEGREE_CLAUDE.md, Pass 2.
+What is affected. Nothing among R241 to R251: every use of Lemma 2 in this file is of the DNF half (Andreev restricted to
+x = e_b, parity_m, IP_m, the top-weight cap C(N,K) of the OR o AND circuit). The phrases "DNF and CNF size 2^N"
+(Sections 7 and 8) should be read "DNF size at most 2^N". Affected outside this file: Lemma 'DNF/CNF ceiling' of
+papers/clique_threshold_depth2.tex (same false half, unused there), and Sections 2, 3 of
+proofs/CLIQUE_THRESHOLD_DEGREE_CLAUDE.md with F140, which do use it.

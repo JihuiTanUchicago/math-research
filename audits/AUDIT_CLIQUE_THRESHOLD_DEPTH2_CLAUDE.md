@@ -194,3 +194,13 @@ bounds are vacuous below N about 1000).
 Whether the displayed R250 inequality is actually false in the general model (needs a depth-two circuit for the
 multiplexer with fewer than T/(k+1) gates; not settled). New rounds of item 46 in this file. A human expert in
 threshold circuits should read Lemma A (run 58) and Lemma A'' first: all Clique bounds rest on them.
+
+## Correction to Pass 1 (run 58), made in run 60 (2026-12-06): Lemma 2, CNF half
+
+Pass 1 recorded "Section 3, Lemma 2. DNF/CNF of a projection of Clique has <= C(N,K) terms: OK". The CNF half is false
+and the auditor missed it: the minimum CNF of K-Clique_N has one clause per maximal K-clique-free graph (7 for N = 4,
+K = 3; 211 > 2^6 for N = 6; >= 2^(N^2/8)). Found while auditing rounds 1109, 1110, which use the CNF half. Checked
+again, line by line, every use of Lemma 2 in this file (Sections 3, 7, 8, the run 58 revision) and in
+papers/clique_threshold_depth2.tex: all use the DNF half only, so R241 to R251 are not affected. Annotation and
+'Auditor revision, run 60' added to the proof file; a comment added before Lemma 'DNF/CNF ceiling' in the paper
+(compiles, 5 pages). Details: audits/AUDIT_CLIQUE_THRESHOLD_DEGREE_CLAUDE.md, Pass 2.

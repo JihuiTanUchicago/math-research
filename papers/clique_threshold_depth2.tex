@@ -73,6 +73,10 @@ Taking $k_1=k_2=k/2$ and $L=\lfloor\sqrt T/k\rfloor$ gives $N\le4\sqrt T$, i.e.\
 $kL\le\sqrt T$. (With a single address class carrying $x$ on edges to one walk vertex one gets the balanced Andreev function
 on $N=\Theta(n)$ vertices, which transfers~\cite{KW16} directly.)
 
+% Auditor (second AI audit, run 60, 2026-12-06): the CNF half of this lemma is false. The minimum CNF of K-Clique_N has one
+% clause per maximal K-clique-free graph (7 > C(4,3) for N = 4, K = 3; 211 > 2^6 for N = 6; >= 2^(N^2/8) in general).
+% Only the DNF half is true, and only it is used in this note. Suggested statement: "then g has a DNF with at most
+% C(N,K) terms". See proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md, 'Auditor revision, run 60'.
 \begin{lemma}[DNF/CNF ceiling]\label{lem:ceiling}
 If $g$ is a projection of $K$-Clique on $N$ vertices, then $g$ has a DNF and a CNF with at most $\binom NK\le2^N$ terms.
 For Andreev-type functions this bounds the parity part: restricting $x$ to a unit vector shows that any DNF has
