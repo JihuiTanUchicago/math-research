@@ -901,3 +901,45 @@ corrected form only. CT63: conditional, with an unverified transfer step.
 What a later pass should look at: (1) reread SFV' and the corrected LW (b); (2) a finite-B exact check of the sfvc
 design; (3) whether the GROUP constant of a sunflower can exceed max(rho_pet, C_pat max(1, rho_cod)); (4) the transfer
 of R268 / R269 to VTW used by CT63; (5) rerun r1215 / r1216 with Lambda(p1) - Lambda(p0); (6) sections after 78.
+
+## Audit pass 2026-12-06 (run 75, addendum): Section 79 (round 1220, Lemma DEC, R292) and the twin-transfer test of CT63 / Section 71
+Audited version: Section 79 as added by commit ccdb95b. Scope: Section 79 complete; Theorem CT63 (Section 72) and the
+bearing of Section 71 tested by an explicit monotone function. Section 80 (round 1221, R293) arrived later: not audited.
+
+Twin transfer (auditor Proposition TT, item 7 of the addendum in the proof file). Finding: ERROR in the bearing of
+Section 71 and the conclusion of CT63 is false for blob size B >> polyloglog: f(X) = OR_u' (x_(u'v) AND
+[codeg(u, u') >= theta]) has discrepancy about ((a' - a)/Delta) B / C(m, 2), a factor of order B above the average
+host influence 1/(Delta n_H). Proof in the proof file (Chernoff for the twin certificate; B planted-type pairs
+(u', v) complete the certificate when (u, v) is of planted type). Check of the proof by simulation:
+python3 audits/scripts/audit_vtw_twin_transfer.py 17 1,2,3,4,5,8 30 960 5
+  host C_17(...) deg 12, codegrees of distinct label pairs [7, 8, 9]; B 30, m 510, n_pl 30600, n_H 91800
+  samples 960, fraction with (u, v) of planted type 0.224
+  theta 57 (0.16 deg B): disc >= 9.906e-06;  Delta n_H disc >= 0.182;  C(m,2) disc >= 1.286
+  theta 64 (0.18 deg B): disc >= 1.862e-05;  Delta n_H disc >= 0.342;  C(m,2) disc >= 2.417
+  theta 72 (0.20 deg B): disc >= 2.591e-05;  Delta n_H disc >= 0.476;  C(m,2) disc >= 3.362
+  theta 79 (0.22 deg B): disc >= 2.665e-05;  Delta n_H disc >= 0.489;  C(m,2) disc >= 3.460
+python3 audits/scripts/audit_vtw_twin_transfer.py 17 1,2,3,4,5,8 60 480 4
+  samples 480, fraction with (u, v) of planted type 0.192
+  theta 115 (0.16 deg B): C(m,2) disc >= 3.308;  theta 129: 4.202;  theta 144 (0.20): 2.937;  theta 158: 5.352
+python3 audits/scripts/audit_vtw_twin_transfer.py 17 1,2,3,4,5,8 120 240 3
+  samples 240, fraction with (u, v) of planted type 0.275
+  theta 230 (0.16 deg B): C(m,2) disc >= 15.700;  theta 259: 29.258;  theta 288 (0.20): 28.638;  theta 316: 32.461
+  (Delta n_H disc >= 2.217, 4.132, 4.045, 4.585.)
+(thresholds 0.12 and 0.14 give about 0: every vertex is certified at most p.) The values are lower bounds (only flips
+through (u', v) are counted), noisy (each contributing sample adds B / n_pl), and grow faster than linearly at these
+sizes because the certification window opens as B grows; the proved asymptotic slope for this host is about 0.35 B.
+Not done: a run on the cyclotomic hosts (H_61 needs B of several hundred, m > 30000, for the certificate to
+concentrate; the proof covers them, r = 42/50).
+
+Lemma DEC (R292).
+- (a) OK given the quoted inequality (source not read). Algebra: Lambda^2 <= 2 l (Lambda + Delta) gives
+  Lambda <= l + sqrt(l^2 + 2 l Delta) <= 2 l + sqrt(2 l Delta). Brute force:
+  python3 audits/scripts/audit_r1220_dec.py 1
+  4000 random families: max of log Pr[none] + Lambda^2/(2(Lambda+Delta)) = -0.0002 (<= 0 required); max of Lambda - 2 l - sqrt(2 l Delta) = -0.0004 (<= 0 required)
+- (b) OK.
+- (c) GAP, open: 'pointwise in (L, p)' is not available for VGRP in L (C_g(H) is a ratio of label averages); the
+  restriction to {delta >= delta0} is a label event. Valid with C^(delta0) in place of max_g C_g(H) (see item 8).
+
+Verdict. R292: second AI audit: OPEN GAP in (c); (a), (b) no gap found. Section 71 bearing and CT63: second AI audit:
+ERROR (Proposition TT). What a later pass should look at: Proposition TT reread by someone else (it decides whether
+VTW with polylog-size hosts is a witness at all); a run on H_61 with large B; Section 80 (R293) and later.
