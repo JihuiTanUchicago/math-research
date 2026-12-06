@@ -64,3 +64,29 @@ variables). No statement was changed. Notes.
 3. "Rossman's transfer has loss 2^(t+1) - 1" and "Rossman's (1/2 - eps) log n" are quoted; not checked.
 4. Section 2 describes an obstacle and makes no claim to audit; its reading of Lemma D0 (cases A and B fix the other
    half to the all-zero assignment) agrees with proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 9 as audited in run 62.
+
+## 4. Round 1136: the balancing gap closed (Lemma AV4) and the amplification picture
+
+Lemma AV4. Let mu be a product measure, f monotone with E_mu f = 1/2, and h any Boolean function. Then
+P_mu[f = h] = 1/2 + 2 Cov_mu(f, h). In particular, with h = x_i (monotone, unbalanced allowed),
+max_i P[f = x_i] - 1/2 = 2 max_i Cov(f, x_i) >= 2 Var(f)/n = 1/(2n) (Lemma AV3), so every balanced monotone f has
+monotone-correlation delta >= 1/(2n) under every product measure, and Rossman's transfer (Lemma AV2) can never certify
+more than t <= log2(1/delta) - 1 <= log2 n NOT gates.
+Proof. P[f = h] = P[f = 1, h = 1] + P[f = 0, h = 0] = 1 - E f - E h + 2 E[f h] = 1/2 - E h + 2 (E f E h + Cov) = 1/2 + 2 Cov,
+using E f = 1/2. Rossman's lemma is stated for agreement with monotone circuits, not necessarily balanced ones, so the
+balancing gap of AV3 disappears. []
+Refinements. Under the p-biased measure with p = n^(-a), the p-biased KKL/Talagrand theorem gives
+max_i Inf_i >= c Var(f) log n / (n p log(1/p)), hence max_i Cov(f, x_i) = p(1-p) max Inf_i >= c' log n / (n log(1/p)) =
+Omega(1/(a n)): the single-variable cap stays at about 1/n for polynomially small p (versus O'Donnell-Wimmer's
+log n / sqrt n at p = 1/2).
+Amplification picture (literature via web search). O'Donnell's monotone hardness amplification (Construction g(f,...,f)
+with a monotone combining function) reaches 1/2 + n^(-1/2 + alpha), and he proved that this form cannot go beyond
+1/2 + 1/k (k the combining function's input length; a KKL argument); Healy-Vadhan-Viola pass 1/n only with
+non-monotone tools (derandomisation, nondeterminism). Rossman's 1/2 + n^(-1/2 + eps) for mSAC^1 under the uniform
+measure comes from O'Donnell's amplification of his k-CYCLE bound on Erdos-Renyi graphs. So C1135 is equivalent, within
+this method, to monotone amplification against mNC1 under a biased product measure from 1/poly to n^(-c), c > 1/2: the
+uniform obstruction (O'Donnell-Wimmer) is absent there, the KKL barrier 1/k remains and matches the cap of AV4. The
+technical quantity is the expected bias (noise sensitivity) of monotone combining functions under p-biased measures,
+where monotone functions can have total influence up to about sqrt(n / (p (1 - p))) instead of sqrt(n).
+Bearing: direct (sharpens C1135 into a concrete amplification question; caps settled: 1/2 under uniform, 1 under any
+product measure).

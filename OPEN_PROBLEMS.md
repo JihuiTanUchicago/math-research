@@ -732,3 +732,4 @@ monotone NC1 circuits under mu. By Rossman's transfer (Lemma AV2, proofs/AVG_NEG
 average-case NC1 lower bounds against (c - o(1)) log2 n NOT gates, beyond Rossman's 1/2; the Poincare cap (Lemma AV3)
 shows c <= 1 + o(1) is the limit (consistent with Fischer). Uniform-measure correlation is >= Omega(log n/sqrt n)
 (O'Donnell-Wimmer), so the measure must be biased.
+Note on C1135 (round 1136): Lemma AV4 closes the balancing gap (P[f = h] = 1/2 + 2 Cov(f, h) for balanced f), so the cap is exactly log2 n NOT gates; within Rossman's method C1135 is monotone hardness amplification against mNC1 under a p-biased product measure from 1/poly to n^(-c), c > 1/2 (O'Donnell's monotone combining barrier is 1/2 + 1/k; the uniform obstruction of O'Donnell-Wimmer does not apply to biased measures).
