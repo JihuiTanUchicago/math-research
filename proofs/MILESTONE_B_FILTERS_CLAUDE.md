@@ -3009,3 +3009,32 @@ host. Gap: general DNFs are not sunflowers; the sunflower lemma (Erdos-Rado / AL
 sunflowers plus a spread remainder, where R288/R289 apply; the interface between the two is open.
 Bearing: direct (sunflower group events on VTW have constants bounded by host orbital ratios, about 1.26 in the worst case
 and about 1 weighted, with no exponential or label-weight loss).
+
+## 79. Round 1220: the decomposition interface: Janson for up-sets bounds Lambda (Lemma DEC, R292)
+Setting. VTW blow-up; labels L; given (L, p) the edges form a product measure. D = OR_t B_t a monotone DNF; a grouping
+D = OR_g E_g into monotone groups (sunflower groups with cores, nested groups, singletons for the spread remainder).
+Lambda = sum_g Pr[E_g | L, p]; g ~ h if E_g, E_h depend on a common pair; Delta_grp = sum_{g ~ h, g != h} Pr[E_g and E_h | L, p]
+(ordered pairs); delta = Pr[D = 0 | L, p]; ell = log(1/delta).
+Lemma DEC. (a) Lambda <= 2 ell + sqrt(2 ell Delta_grp).
+(b) For every pair j: Pr[D(X) = 0, D(X + j) = 1 | L, p] <= min(delta, sum_g Pr[E_g created along j | L, p]).
+(c) Plugging (a) into VGRP (R288) pointwise in (L, p) and using (b) on the set {delta < delta0}:
+    disc <= delta0 + max_g C_g(H) (2 log(1/delta0) + sqrt(2 log(1/delta0) Delta_grp^max)) / (Delta n_H),
+    where Delta_grp^max = sup over (L, p) with delta >= delta0. With delta0 = 1/n and groups from R291 (C_g <= 1.2564 on the
+    selected hosts, sunflower groups) plus singletons (C_pat <= 1.0249, R287): disc = O((log n + sqrt(log n Delta_grp^max))/(Delta n_H)).
+Proof. (a) The E_g are up-sets in the product space; Riordan-Warnke (Janson inequalities for general up-sets, RSA 2015):
+Pr[no E_g] <= exp(-Lambda^2 / (2 (Lambda + Delta_grp))). Since {D = 0} = {no E_g}, delta <= that bound, so
+Lambda^2 <= 2 ell (Lambda + Delta_grp), whence Lambda <= ell + sqrt(ell^2 + 2 ell Delta_grp) <= 2 ell + sqrt(2 ell Delta_grp).
+(b) Creation along j requires D(X) = 0, and if D is created some group is created (union bound). (c) R288 bounds the
+discrepancy by the group-creation count, which (R288's proof, Russo for the group count) is at most C_max Lambda/(Delta n_H)
+pointwise; split on delta >= delta0. []
+What this settles. The interface asked for in round 1219: overlapping parts cost nothing beyond Delta_grp; no
+inclusion-exclusion between groups is needed, only the pairwise dependency mass of the chosen groups.
+Gap (two items). (i) Choice of grouping with Delta_grp^max = O(log n): the spread decomposition (ALWZ / Rao / FKNP: take a
+maximal core S whose link family is over-represented, group by S, iterate) makes the core family spread, which is exactly a
+bound on the pairwise overlap mass of the groups; the quantitative form at the densities of VTW is the next step.
+(ii) The loss log n: the B-target asks polyloglog / n; DEC gives log n / n (from ell <= log n). The log n is the Janson
+lower-tail cost of an arbitrary gate with Pr[D = 0] >= 1/n; it can only be beaten using that gates feeding the NOT gates are
+balanced (Pr[D = 0] bounded below), which is the regime of C1179 (ell = O(1) there gives disc = O(1 + sqrt(Delta_grp))/(Delta n_H)).
+Bearing: direct (the DNF case of (H2) on VTW reduces to choosing a grouping with small pairwise dependency mass; for
+balanced gates the bound is O(1)/n_H times (1 + sqrt(Delta_grp))).
+Literature: Riordan, Warnke, The Janson inequalities for general up-sets, Random Structures Algorithms (2015), arXiv:1203.1024.
