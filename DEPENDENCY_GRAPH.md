@@ -659,3 +659,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R241 <- Kane-Williams (STOC 2016, external, statement from abstract), closure of LTF o LTF under projections (elementary), Lemma 1 gadget (proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md); independent of R1-R240.
 - R242 <- R241 (Lemma 1 gadget and Kane-Williams transfer), signed-lift padding (proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md Section 5).
 - R243 <- Forster (sign-rank of Hadamard matrices, external), Lemma 4 (elementary), Lemma 3 IP-to-Clique projection, R242 padding for the regular version.
+- R244 <- Lemma 5 gadget (unconditional), hypothesis H_KW (Kane-Williams restriction lemma for unbalanced blocks, unverified), KW random-function lemma (external), projection closure (R241).

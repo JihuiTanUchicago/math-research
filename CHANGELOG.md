@@ -2417,3 +2417,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1095: regular-graph version of R241 (C1094 (a)): signed 2-lift gives exact regular half-density graphs but breaks the clique threshold (exhaustive mismatches); recorded in proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md Section 4; experiments/s31/r1095_regular.py.
 - Round 1096: R242 registered (R241 under the regular half-density promise of pequalnp, via signed lift plus matched Z, Z', w; exhaustive checks); C1094 (a) answered.
 - Round 1097: R243 registered (sign-rank transfer: Clique needs 2^(Omega(N))/poly(NW) gates in LTF o L^TF, also under the regular promise); edge-partitioned IP-to-Clique projection on 6m vertices; plan for C1094 (c).
+- Round 1098: R244 registered (unconditional unbalanced-Andreev-to-Clique projection with T = Theta(N^2); conditional on H_KW, Clique needs N^(5/2)/polylog gates in LTF o LTF); C1098.

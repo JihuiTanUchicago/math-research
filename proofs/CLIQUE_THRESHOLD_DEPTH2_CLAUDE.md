@@ -133,3 +133,38 @@ restricted function). For Clique on N vertices with M = C(N,2) edge variables, t
 random set of edges inside a planted structure so that the restricted function is an Andreev-like address function of
 size M^(1 - o(1)) rather than N. Round 1098: write the restriction (which planted family keeps Clique hard on M^(1-o(1))
 live edges?) and test the degree of the restricted function by computation on small N.
+
+## 8. Round 1098: beating the projection ceiling with an unbalanced Andreev function (conditional, R244)
+
+Why Lemma 2 of R241 does not block this. Lemma 2 bounds DNF/CNF size by 2^N; for Andreev-type functions the DNF size is
+governed by the parity part (2^(k(L-1)) full-width terms per address), not by the truth-table size T. So the truth table
+can be quadratically larger than N if it is stored on EDGES.
+
+Lemma 5 (unbalanced Andreev projection). Let A_{k1,k2,L}(x, a) = x[b1][b2], b1 = (par(a_1), ..., par(a_k1)),
+b2 = (par(a_{k1+1}), ..., par(a_k)), k = k1 + k2, truth table x of size T = 2^k. It is a projection of K-Clique,
+K = 2 + k(L + 1), on N = 2^k1 + 2^k2 + k(2L + 1) - k vertices: two address classes U1 = {u1_b1}, U2 = {u2_b2}, the walk
+classes of Lemma 1; u1_b1 - u2_b2 is the literal x[b1][b2]; u1_b1 - v(i,L,s) is [s = b1_i] for blocks i <= k1 and 1 otherwise
+(symmetrically for U2); walk edges as in Lemma 1. With 2^k1 = 2^k2 = sqrt T and kL ~ sqrt T: T = Theta(N^2), parity part
+kL = Theta(N), input length n' = T + kL = Theta(N^2). Checks (experiments/s31/r1098_unbalanced.py, r1098_out.txt):
+exhaustive (k1,k2,L) = (1,1,1), (1,1,2), (2,1,1) (64, 256, 2048 inputs); random samples (2,2,1) 3000, (2,2,2) 2000,
+(3,3,1) 600; 0 mismatches. N = 10, 14, 15, 20, 28, 34.
+
+Structure of the Kane-Williams proof (from the arXiv abstract page, Section 5 overview, and Williams' 2016 talk slides;
+full text not read): a random restriction R fixes the truth table x uniformly and all but one variable in each address
+block; (KW-1) a size-s LTF o LTF circuit becomes one of expected size s * O(log n) / n^(1/2); (KW-2) the restricted
+function is a uniformly random k-bit function, which needs Omega(2^k / k^2) gates. The factor n^(1/2) comes from
+anti-concentration (Littlewood-Offord) over the ~ L fixed variables of a block, L = Theta(n / log n).
+
+Hypothesis H_KW(T, L): (KW-1) holds for the unbalanced restriction with n^(1/2) replaced by L^(1/2) and log n by log T,
+i.e. expected restricted size <= s * O(log T) / L^(1/2).
+
+Conditional theorem (R244). Under H_KW, LTF o LTF circuits for A_{k1,k2,L} need Omega(T * L^(1/2) / polylog T) gates; with
+Lemma 5 (T = Theta(N^2), L = Theta(N / log N)), every LTF o LTF circuit deciding K-Clique on N vertices (K = Theta(N))
+needs Omega(N^(5/2) / polylog N) gates, i.e. Omega(M^(5/4) / polylog M) in the M = C(N,2) edge variables: a super-linear
+GATE bound for Clique, beyond the N^(3/2) ceiling of all balanced projections (R241 Lemma 2).
+Proof. Combine (KW-1) under H_KW and (KW-2): s * O(log T)/L^(1/2) >= Omega(T / log^2 T). Projection closure as in R241. QED.
+Status of H_KW: plausible (the anti-concentration in KW-1 is per block and does not use the balance T ~ kL), but the
+restriction also fixes T truth-table bits, and gates reading many x-bits and few a-bits are handled in KW by a
+case analysis that must be rechecked when the full text can be read. If H_KW holds, R244 becomes unconditional.
+Bearing on P vs NP: direct; first route in this repository to a super-linear gate bound (in input length) for an
+NP-complete problem in LTF o LTF.
