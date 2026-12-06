@@ -1,0 +1,4 @@
+k=20: R249 gate bound positive for eps >= 9.728e-02; compare 1/sqrt(T) = 9.766e-04, ratio 99.6
+k=40: R249 gate bound positive for eps >= 1.850e-04; compare 1/sqrt(T) = 9.537e-07, ratio 194.0
+k=80: R249 gate bound positive for eps >= 3.479e-10; compare 1/sqrt(T) = 9.095e-13, ratio 382.5
+k=160: R249 gate bound positive for eps >= 6.281e-22; compare 1/sqrt(T) = 8.272e-25, ratio 759.3

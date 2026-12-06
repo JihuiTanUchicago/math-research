@@ -405,3 +405,33 @@ bottom gates; the total size bound min_t (s + t) is only N^(5/8)/polylog. This i
 of item 46: the loss t^3 comes from eps^3 in the average-case bound and from the discriminator; Kane-Williams obtain
 n^(3/2) gates for depth three with a modified (small-bias) Andreev function, which presumably avoids it.
 Bearing on P vs NP: direct (depth-three threshold circuits for an NP-complete problem), but quantitatively weak.
+
+## 15. Round 1105: depth three by direct counting (R250); eps range of R249
+
+Reading of Kane-Williams' depth-three result (abstract and talk slides only): a new function in P "based on small-biased
+sets" cannot be computed by a majority vote of depth-two threshold circuits with o(n^(3/2)/log^3 n) gates. The structure
+of that proof could not be reconstructed from snippets; instead, the observation below avoids the discriminator loss of
+R249 altogether for any top gate.
+
+Observation. The counting step (Lemma B) does not care about depth: after the block restriction, a depth-three circuit
+LTF o LTF o LTF with s bottom gates and t middle gates becomes a depth-three circuit on k live bits with s' non-constant
+bottom gates (E[s'] <= 3sk(k+1)/sqrt(L), Lemma A) and at most t middle gates (constant middle gates are absorbed).
+Counting depth-three threshold circuits on k bits with S bottom and t middle gates: at most
+  2^(S k^2) * (2^(k(S+k)+1))^t * 2^(k(t+S+k)+1)
+functions (each middle or top gate dichotomises the 2^k image points by a halfspace of dimension <= S + t + k).
+
+Theorem (R250). Every LTF o LTF o LTF circuit (arbitrary real weights in all layers; the top gate may read anything) with
+s bottom gates and t middle gates computing A_{k1,k2,L} satisfies
+  6 s k(k+1) (k^2 + k(t+1)) / sqrt(L) + (k+1)(t + k + 2) + 2 >= T,
+so s * max(k, t) >= T sqrt(L) / (c k^4) for an absolute c (c = 24 suffices once T >= 4(k+1)(t+k+2)). For Clique
+(Lemma 5): s (t + log N) = Omega(N^(5/2)/polylog N), hence every depth-three threshold circuit deciding K-Clique on N
+vertices has Omega(N^(5/4)/polylog N) gates, and Omega(N^(5/2)/polylog) bottom gates if it has polylog N middle gates.
+Proof. With probability >= 1/2, s' <= S = 2E[s']; then f_R (uniform given the a-part) is one of the counted functions,
+so the logarithm of the count is >= T - 1: S k^2 + t(k(S+k)+1) + k(t+S+k) + 1 >= T - 1. Insert S <= 6sk(k+1)/sqrt(L). QED.
+Assessment. This removes the t^3 loss of R249 and allows arbitrary weights in all layers, but the total gate bound
+N^(5/4) = M^(5/8) is sublinear in the input length M = C(N,2), so it is weak; the bottom-layer bound is strong only when
+the middle layer is small. Bearing on P vs NP: direct but weak.
+
+eps range of R249 (experiments/s31/r1105_eps.txt): the gate bound of R249 is positive exactly for eps above about
+4.8 k / sqrt(T) (k = 20, 40, 80, 160: eps >= 9.7e-2, 1.85e-4, 3.5e-10, 6.3e-22, i.e. 99.6, 194, 383, 759 times 1/sqrt(T));
+with sqrt(T) ~ N/4 this is eps >= N^(-1) polylog N, as stated.
