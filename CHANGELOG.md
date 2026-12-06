@@ -2526,3 +2526,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1185 (item 61): R274 (Lemma JH, Janson-Harris comparison for monotone DNFs); MILESTONE_B_FILTERS Section 44; LITERATURE (Harris, Janson, spread lemma).
 - Round 1186 (item 61): R275 (Lemma LCT, local codegree test breaks the giant-part witness at the B-scale), F165, C1186; notes on R267-R274 / CT60; item 61 redirected; MILESTONE_B_FILTERS Section 45; experiments/s41/r1186_*.
 - Round 1187 (item 61): R276 (Lemma GRAM, local codegree detectability criterion), sparse-part witness SPW; MILESTONE_B_FILTERS Section 46; experiments/s41/r1187_*.
+- Round 1188 (item 61): R277 (Lemma DOM, rooted-pattern domination on SPW); MILESTONE_B_FILTERS Section 47; experiments/s41/r1188_*.

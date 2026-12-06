@@ -1964,3 +1964,32 @@ SPW), and the matching of the planted pair's degree profile at u (both endpoints
 BOTH endpoints high-degree is useless, but tests at u are symmetric to tests at v).
 Bearing: direct (a necessary and sufficient condition for local codegree tests; first CLIQUE witness candidate not
 broken by the R275 mechanism).
+
+## 47. Round 1188: rooted patterns cannot separate the planted pair on SPW (Lemma DOM, R277)
+Setting: SPW (Section 46): planted part a (weight w_a, density eps to every dense part), q dense parts of weight
+w = (1 - w_a)/q with density p between them, planted pair e inside a. A rooted pattern R has roots v, u (the pair vu is
+not an edge of R), extra vertices x_1..x_r, and N_R(u) of size d_u >= 1. Its rooted density at a pair (v, u) with labels
+(a, l_u) is t_R(l_u) = sum over labellings sigma of the extras of prod w_sigma(x) prod_{edges} P[labels]; the count of
+R-copies rooted at (v, u) is m^r t_R(l_u) (1 + o(1)) whp.
+Lemma DOM. For every rooted pattern R with d_u <= q/2,
+  t_R(planted: l_u = a) <= (eps/p)^(d_u) * q/(q - d_u) * t_R(host: l_u = b)   for every dense part b,
+so for eps <= p/2 the ratio is <= 2 (eps/p) <= 1, and < 1 strictly when d_u >= 2 or eps < p/2.
+Proof. In the planted density every extra adjacent to u has a dense label (p_aa = 0). Fix such a labelling sigma and a
+dense part b not used on N_R(u); then sigma is also admissible for the host density with l_u = b, and its weight changes
+only on the d_u edges at u, from eps each to p each. So sum over b of t_R(b) >= sum_sigma #{b unused on N_R(u)}
+(p/eps)^(d_u) w(sigma) >= (q - d_u) (p/eps)^(d_u) t_R(a), and all t_R(b) are equal by symmetry of the dense parts. []
+Consequences. (1) Every first-order local monotone statistic at v built from rooted pattern counts (thresholds, and
+AND / OR of thresholds: one host edge to any dense part has the same, coordinatewise larger, vector of rooted densities
+by symmetry) is at least as large on some host edge at v as on the planted pair; so no such statistic fires on X + e
+without already firing on X, up to fluctuations. The R275 mechanism and all its rooted variants are absent on SPW.
+(2) The only escape is d_u > q/2 with labellings that use all dense parts on N_R(u); this forces many distinct labels,
+e.g. a clique of size close to q in N_R(u), which costs p^(-Omega(q^2)) = m^(Omega(log m)) and is out of reach of
+polynomial size in the CLIQUE range; sparse patterns with d_u > q/2 spread their labels and the averaged version of the
+proof applies (q - |sigma(N_R(u))| is typically Omega(q)), but a uniform statement for them is not written here.
+Computation (experiments/s41/r1188_rooted_patterns.py, output r1188_out.txt; exhaustive over all rooted patterns with
+<= 3 extra vertices and u non-isolated, exact profile formula): max planted/host ratio 0.5556 (q = 4, eps = 0.25,
+p = 0.6), 0.5143 (q = 6, eps = 0.3, p = 0.7), 0.5556 (q = 10, eps = 0.3, p = 0.6), 0.9259 (q = 10, eps = 0.5, p = 0.6),
+and 2.3148 for q = 4, eps = 0.5, p = 0.6, attained by K_3 in the common neighbourhood (d_u = 3 > q/2): exactly
+(eps/p)^3 * 4/1, the regime excluded by the Lemma. So eps <= p/2 and q large are the safe parameters.
+Bearing: direct (SPW passes all constant-radius local monotone statistics of polynomial cost at first order; the remaining
+tests are global ones, to be redone on SPW: probes R267, counts R268, sparse patterns R272, sunflowers R273, DNFs R274).
