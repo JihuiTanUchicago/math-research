@@ -891,3 +891,8 @@ dual-rail (constant-weight) encodings give slice functions whose monotone comple
 underlying function up to O(n log^2 n). Hence lifted monotone lower bounds do not transfer to slices; a slice bound via
 lifting is a general depth/size bound. With F147, approximation and lifting both reduce to the general problem on slices.
 Details: proofs/SLICE_FUNCTIONS_CLAUDE.md Section 5.
+
+## F149 (round 1132): fooling sets and Khrapchenko-type measures on the CLIQUE slice KW game (queue item 53)
+Fooling sets found for KWS(m, k, e), m <= 6, give only about log2 n (round 1131); the swap-Khrapchenko bound
+L >= |S|^2/(|A||B| w(n-w)) (Lemma SK) is capped at w(n-w) <= n^2/4, i.e. depth 2 log2 n, below Hastad's 3 log2 n, and the
+computed values for m <= 6 stay below n. Both measures are too weak for item 53. Details: proofs/CLIQUE_SLICE_KW_CLAUDE.md Sections 2-3.

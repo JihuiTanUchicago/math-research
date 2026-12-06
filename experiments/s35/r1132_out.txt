@@ -1,0 +1,10 @@
+m=5 k=3 e=4 n=10: |A|=70 |B|=140 |S|=1020 bound=4.42; A1(one clique)=70 S1=1020 bound1=4.42; cap e(n-e)=24, n=10
+m=5 k=3 e=5 n=10: |A|=180 |B|=72 |S|=1140 bound=4.01; A1(one clique)=150 S1=1020 bound1=3.85; cap e(n-e)=25, n=10
+m=6 k=3 e=5 n=15: |A|=1230 |B|=1773 |S|=26730 bound=6.55; A1(one clique)=1140 S1=25920 bound1=6.65; cap e(n-e)=50, n=15
+m=6 k=3 e=6 n=15: |A|=3445 |B|=1560 |S|=42480 bound=6.22; A1(one clique)=2520 S1=37440 bound1=6.60; cap e(n-e)=54, n=15
+m=6 k=3 e=7 n=15: |A|=5775 |B|=660 |S|=26760 bound=3.35; A1(one clique)=2340 S1=18720 bound1=4.05; cap e(n-e)=56, n=15
+m=6 k=3 e=8 n=15: |A|=6330 |B|=105 |S|=5160 bound=0.72; A1(one clique)=720 S1=1800 bound1=0.77; cap e(n-e)=56, n=15
+m=6 k=4 e=8 n=15: |A|=540 |B|=5895 |S|=21600 bound=2.62; A1(one clique)=540 S1=21600 bound1=2.62; cap e(n-e)=56, n=15
+m=6 k=4 e=9 n=15: |A|=1200 |B|=3805 |S|=36540 bound=5.42; A1(one clique)=1140 S1=35640 bound1=5.42; cap e(n-e)=54, n=15
+m=6 k=4 e=10 n=15: |A|=1566 |B|=1437 |S|=28350 bound=7.14; A1(one clique)=1260 S1=24750 bound1=6.77; cap e(n-e)=50, n=15
+m=6 k=4 e=11 n=15: |A|=1125 |B|=240 |S|=7380 bound=4.58; A1(one clique)=450 S1=3960 bound1=3.30; cap e(n-e)=44, n=15
