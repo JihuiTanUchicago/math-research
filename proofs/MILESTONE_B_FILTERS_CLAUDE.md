@@ -2707,3 +2707,23 @@ the planted pair. The VTW family must come from prime (non-semi-primitive) order
 (Section 67).
 Bearing: direct (negative: closes the subfield route to forced saturation; the margins and the saturation pull in
 opposite directions in the two cyclotomic regimes).
+
+## 69. Round 1210: bitset scan of prime-order cyclotomic hosts: saturation and non-elevation are independent (computation)
+Computation (experiments/s41/r1210_bitset_scan.py, output r1210_out.txt; bitset branch and bound with greedy colouring,
+symmetry breaking as in Section 67; H = Cay(Z_p, Z_p^* minus one class of d-th powers), (p - 1)/d even, d in {4, 6},
+p = 37..313, 40 s per host). Completed hosts (k = w + 1; margins = best edge class minus the omitted class):
+  saturated AND both margins >= 0: p = 61 d = 6 (k = 15; 1, 30), p = 89 d = 4 (k = 14; 3, 105), p = 97 d = 6 (k = 20; 2, 106),
+    p = 109 d = 6 (k = 21; 2, 142), p = 233 d = 4 (k = 20; 7, 636);
+  saturated, margins negative: p = 37 d = 6 (k = 10), 73 d = 4 (k = 12), 137 d = 4 (k = 11), 193 d = 4 (k = 15), 241 d = 4 (k = 14);
+  not saturated, margins positive: p = 41 d = 4, 97 d = 4, 157 d = 6 (w = 26 > 2 sqrt(p)), 257 d = 4, 281 d = 4;
+  not saturated, margins negative: p = 73 d = 6, 113 d = 4;
+  timeouts: p = 181, 193, 229, 241, 277, 313 (d = 6) and 313 (d = 4).
+Reading. Among the 17 completed hosts the two properties look independent (5 both, 5 saturated only, 5 non-elevated only,
+2 neither); saturation does NOT force elevation in prime order (contrast F168 for square order). The hosts satisfying
+both have k = 14, 15, 20, 20, 21 at p = 89, 61, 233, 97, 109: VTW hosts exist at a positive fraction of the primes tested,
+with k growing roughly like sqrt(p) (more slowly for d = 4). A family for C1202 can therefore be defined by SELECTION
+(primes for which both hold), provided the selected set is infinite; this is a number-theoretic statement about cyclotomic
+numbers of order d and clique numbers of generalized Paley graphs, beyond current methods for the clique-number part.
+Bearing: direct (positive at the computational level: the tension suspected in round 1209 is absent in prime order; VTW
+hosts with k up to 21 and positive margins exist; C1202 reduces to an infinitude-of-selected-primes statement plus the
+rooted statistics beyond edges).

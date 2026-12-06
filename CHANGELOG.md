@@ -2551,3 +2551,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1207 (item 63): computation r1207 (CS6 clique numbers; saturation at 61, 97, 109, fails at 73); alignment with audit run 73 (R286 false as stated, R285 open gap); MILESTONE_B_FILTERS Section 66.
 - Round 1208 (item 63): computation r1208 (saturation pattern of cyclotomic hosts: single vs two-class omission); MILESTONE_B_FILTERS Section 67.
 - Round 1209 (item 63): F168 (square-order cyclotomic hosts codegree-elevated), computation r1209; MILESTONE_B_FILTERS Section 68.
+- Round 1210 (item 63): computation r1210 (bitset scan of prime-order cyclotomic hosts; 5 selected VTW hosts with k up to 21); MILESTONE_B_FILTERS Section 69.

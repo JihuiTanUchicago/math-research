@@ -1,0 +1,24 @@
+p=37 d=6: w=9 k=10 2sqrt(p)=12.2 saturated=True codegree margin -2 rooted-edge margin -43
+p=41 d=4: w=10 k=11 2sqrt(p)=12.8 saturated=False codegree margin 2 rooted-edge margin 24
+p=61 d=6: w=14 k=15 2sqrt(p)=15.6 saturated=True codegree margin 1 rooted-edge margin 30
+p=73 d=4: w=11 k=12 2sqrt(p)=17.1 saturated=True codegree margin -1 rooted-edge margin -29
+p=73 d=6: w=16 k=17 2sqrt(p)=17.1 saturated=False codegree margin -1 rooted-edge margin -45
+p=89 d=4: w=13 k=14 2sqrt(p)=18.9 saturated=True codegree margin 3 rooted-edge margin 105
+p=97 d=4: w=15 k=16 2sqrt(p)=19.7 saturated=False codegree margin 4 rooted-edge margin 137
+p=97 d=6: w=19 k=20 2sqrt(p)=19.7 saturated=True codegree margin 2 rooted-edge margin 106
+p=109 d=6: w=20 k=21 2sqrt(p)=20.9 saturated=True codegree margin 2 rooted-edge margin 142
+p=113 d=4: w=13 k=14 2sqrt(p)=21.3 saturated=False codegree margin -3 rooted-edge margin -138
+p=137 d=4: w=10 k=11 2sqrt(p)=23.4 saturated=True codegree margin -6 rooted-edge margin -360
+p=157 d=6: w=26 k=27 2sqrt(p)=25.1 saturated=False codegree margin 6 rooted-edge margin 524
+p=181 d=6: timeout
+p=193 d=4: w=14 k=15 2sqrt(p)=27.8 saturated=True codegree margin -2 rooted-edge margin -158
+p=193 d=6: timeout
+p=229 d=6: timeout
+p=233 d=4: w=19 k=20 2sqrt(p)=30.5 saturated=True codegree margin 7 rooted-edge margin 636
+p=241 d=4: w=13 k=14 2sqrt(p)=31.0 saturated=True codegree margin -8 rooted-edge margin -825
+p=241 d=6: timeout
+p=257 d=4: w=19 k=20 2sqrt(p)=32.1 saturated=False codegree margin 3 rooted-edge margin 327
+p=277 d=6: timeout
+p=281 d=4: w=21 k=22 2sqrt(p)=33.5 saturated=False codegree margin 5 rooted-edge margin 567
+p=313 d=4: timeout
+p=313 d=6: timeout
