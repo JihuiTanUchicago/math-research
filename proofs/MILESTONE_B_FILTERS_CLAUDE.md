@@ -3668,13 +3668,12 @@ with Z_tau a random set of C(k,2)(1 - p) + tau Delta uniformly random pairs (in 
 C(k,2)(1 - p) - tau Delta random pairs and the roles reversed (Pr[m(W + Z) = 1, m(W + E(K)) = 0] <= tau / N), which is the
 statement that random pairs do not trigger m more often than the structured clique pairs.
 Remarks. (i) (SPR) is a statement at ONE density with no mixture: the mixture has been used up by Lemma RDOM, which converts
-it into the budget tau Delta of extra random pairs. (ii) For the edge-count threshold, D_m is 0 up to the Poisson
-fluctuation of |Z| against C(k,2)(1 - p): with tau Delta extra pairs the defect is of order exp(-c tau^2 Delta^2 / k^2) or
-more precisely governed by the overlap of two counts differing by tau Delta in mean with standard deviation about k; so
-tau must be at least of order k sqrt(log N) / Delta for a pure count comparison, which is (log N)^(1/2 + o(1)) / Delta
-times k: larger than (log N)^(o(1)) when k = Theta(log n). So the coupling of Z with E(K) must also match the NUMBER of
-added pairs exactly (take |Z| = C(k,2)(1 - p) rounded plus a Binomial correction coupled with the edge count), otherwise
-RDOM loses a factor k. (iii) (SPR) is exactly a 'structured versus random sprinkling' comparison, the form of the
+it into the budget tau Delta of extra random pairs. (ii) For the edge-count threshold m = [e >= theta], E(K) adds the |E(K) - W| ~ C(k,2)(1 - p) +- O(k) missing clique pairs
+while Z adds |Z| ~ C(k,2)(1 - p) + delta N +- O(k) random pairs; the defect is the probability that theta falls between
+e(W) + |Z| and e(W) + |E(K) - W|, about Pr[|Z| < |E(K) - W|] * E[gap] / sd(e(W)) ~ (1/2) * O(k) / Theta(n) when delta N = tau Delta
+is much smaller than k: far above tau / N = 2 tau / n^2. So the coupling must match the NUMBER of added pairs exactly
+(Z = |E(K) - W| uniformly random absent pairs, plus delta N extra), otherwise RDOM loses a factor of order k n.
+(Correction in the same round: an earlier draft of this remark gave an exponential defect estimate, which was wrong.) (iii) (SPR) is exactly a 'structured versus random sprinkling' comparison, the form of the
 ChatGPT round-25 scalar sprinkling approximation lemma (taken as a premise per the user: a planted-clique version of it
 with defect tau / N would give C1229 with RDOM). (iv) Literature: approximate stochastic dominance for all edge-monotone
 properties is used to compare random geometric graphs with Erdos-Renyi graphs (sandwiching, arXiv:2408.00995); sprinkling
