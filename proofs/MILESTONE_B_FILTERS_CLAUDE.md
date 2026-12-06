@@ -3342,8 +3342,9 @@ per-p fluctuations of S are smooth). n * advantage:
   n = 400 (k = 26): edges 7.233, sum deg^2 7.353, triangles 7.562, max degree 26.86, #(deg >= theta) 16.22;
   n = 800 (k = 29): 4.542, 4.567, 4.625, 12.69, 6.455;
   n = 1600 (k = 31, 12 samples only): 2.647, 2.642, 2.649, 0.8696, 3.863.
-The global counts agree to first order (equal n * advantage, about k^2 / (2 Delta n) as predicted: the planted clique acts
-as a density shift of C(k,2)(1 - p)/C(n,2)), and decrease like k^2 / n; the degree-tail statistics are larger at small n
+The global counts agree to first order (equal n * advantage; the planted clique acts as a density shift of
+C(k,2)(1 - p)/C(n,2), so the prediction is n * advantage = 2 C(k,2)(1 - p)/(Delta (n - 1)): 7.33 at n = 400 against the
+measured 7.23; correction in the same round: an earlier draft wrote k^2 / (2 Delta n)), and decrease like k^2 / n; the degree-tail statistics are larger at small n
 but also decrease (the max-degree value at n = 1600 rests on 12 samples). No natural statistic approaches the per-slice
 scale (log n)^(o(1)) / n; all are O(k^2 / n) times that scale.
 Lemma HYB (hybrid decomposition and slack). Order the planted pairs e_1, ..., e_K (K = C(k,2), uniformly random order),
