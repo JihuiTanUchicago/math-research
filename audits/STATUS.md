@@ -147,7 +147,8 @@ that is not an auditor commit.
 | 26c-42d | MILESTONE_B_FILTERS_CLAUDE.md Sections 57 to 63 (rounds 1198 to 1204: REC R285, ADD R286, F166, F167, C1201, VTW computations) | done | 2026-12-06 | blob d6645fa58c before the auditor revision of run 73 (HEAD 509391a) | R285 OPEN GAP (recursion step false: omega cannot be dropped, example E2); R286 ERROR (counterexample E1, star gates, rho = 1/10; Russo identity for pivotal counts false); F166, F167, C1201 no gap found; six VTW circulants recomputed, agree | later uses of R285 / R286; r1199, r1202 to r1204 not rerun |
 | 26c-42e | MILESTONE_B_FILTERS_CLAUDE.md Sections 64 to 69 (rounds 1205 to 1210: cyclotomic VTW hosts CS6, saturation tables, F168, bitset scan; computations) | done | 2026-12-06 | blob 7306c97c89 before the auditor revision of run 74 (HEAD 1497fa1) | no gap found: all quoted hosts recomputed independently and agree; five MINOR remarks; auditor Lemma CM (codegree margin = max (e,e) - (0,0) - 2) and closed form for F168 added | totals 224 / 64 of Section 64 not rerun; Baumert-Mills-Ward formula quoted from memory of the literature, check the source |
 | 26c-42f | MILESTONE_B_FILTERS_CLAUDE.md Section 70 (round 1211: Lemma VLAM, R287) | done | 2026-12-06 | version of commit c5d4ce7 | no gap found; rederived; three MINOR points (1 + O(v^2 |H|/m) factor, non-injective homs, denominator = all neighbours); constants recomputed for four of five hosts | p = 233; patterns on 5+ vertices and near K_(k-1) |
-| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 70 (rounds from 1212) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-42g | MILESTONE_B_FILTERS_CLAUDE.md Sections 71 to 78 (rounds 1212 to 1219: VGRP R288, JHV R289, LW R290, SFV R291, Theorem CT63; computations 71, 73, 75 not rerun) | done | 2026-12-06 | blob ac5e8a05b7 before the auditor revision of run 75 (HEAD 7af845c) | R291 (b) ERROR (position bound rho_pet false: 1.51 against 1.25 at p = 109, also p = 89, 97; balanced labels do not factorise), repaired by auditor Lemma SFV' (factor (1 - q)^(-|Z_i|)); R290 (b) gap repaired (extra factor e^(2 |V_j| lambda_*)); R288, R289, R290 (a) no gap found; CT63 rests on an unverified transfer of R268 / R269 | reread SFV' and LW (b) repairs; finite-B check of the sfvc design; group-level violation of SFV (d); R268 / R269 on VTW; r1215 / r1216 with Lambda(p1) - Lambda(p0) |
+| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 78 (rounds from 1220) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -1167,3 +1168,20 @@ that is not an auditor commit.
   Run 74, second part: Section 70 (Lemma VLAM, R287) audited as well (row 26c-42f): rederived, no gap found, three
   MINOR points; script audits/scripts/audit_r1211_vlam.py (patterns(v): connected graphs up to isomorphism; hom with
   two rooted vertices). Next (corrected): row 26c-42 = sections after 70, then as above.
+
+- 2026-12-06, run 75: new since run 74: rounds 1212 to 1219 (item 63 closed, item 64: group constants on VTW). One
+  file (eight sections). Row 26c-42g: Lemma SFV (R291) part (b) ERROR (the label weight of the other petals does not
+  cancel under balanced labels; exact limiting counterexample on H_89, H_97, H_109), repaired by auditor Lemma SFV';
+  Lemma LW (R290) part (b) gap repaired (same failure, weaker constant); VGRP, JHV, LW (a) no gap found; CT63 read for
+  logic only (hidden hypothesis: R268 / R269 on VTW). Short entries appended to AUDIT.md, CHANGELOG.md,
+  THEOREM_REGISTRY.md. Script: audits/scripts/audit_r1215_r1219_vtw_groups.py (modes sfv, sfvc, lw, core, conc;
+  reusable: host(p, d) = adjacency of Cay(F_p, F_p^* minus C_0) with the smallest primitive root, pure Python).
+  Setup: repository already cloned; 'git checkout -B main origin/main'; add_repo not available.
+  Lesson: (1) under BALANCED random labels, any claim 'this factor depends only on the other labels, so it cancels'
+  must be tested on a DNF that puts a term on every remaining vertex: the count of compatible terms is then a
+  deterministic function of the conditioned labels and the factor shifts by a constant; (2) a bound 'max over core
+  labellings of a conditional ratio' is attacked by adding small families of petals that concentrate the weight on the
+  worst core labelling; (3) check which Lambda a script reports (p-average or Lambda(p1) - Lambda(p0)).
+  Next: row 26c-42 (Section 79 and later rounds) first, then row 26c-34 (ChatGPT notes, two per run; start with
+  MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row
+  26c-5 and items 27 to 29.

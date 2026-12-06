@@ -2562,3 +2562,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1218 (item 64): R290 (Lemma LW, label weight on VTW: core bound and locality); MILESTONE_B_FILTERS Section 77.
 - Round 1219 (item 64): R291 (Lemma SFV, exact sunflower formula on VTW); computation r1219; MILESTONE_B_FILTERS Section 78.
 - Round 1220 (item 64): R292 (Lemma DEC, decomposition interface via Janson for up-sets); MILESTONE_B_FILTERS Section 79; LITERATURE Riordan-Warnke.
+- Audit run 75: MILESTONE_B_FILTERS Sections 71 to 78: R291 (SFV) part (b) ERROR (counterexample on H_89, H_97, H_109; repaired by auditor Lemma SFV' with the factor (1 - q)^(-|Z_i|)), R290 (LW) part (b) gap repaired (weaker constant), R288 / R289 no gap found; 'Auditor revision (run 75)' in the proof file; audits/scripts/audit_r1215_r1219_vtw_groups.py.
