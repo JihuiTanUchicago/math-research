@@ -609,3 +609,38 @@ coordinates, e.g. edge count and degree profile). (d) Item 58 target (ii) is ans
 Bearing: direct (refutes the general converse of ASM; shows band hardness alone cannot give milestone B).
 Literature: the padding idea is elementary (it underlies Lemma PAD); this round's search (symmetric-function negation
 gates, Tanaka-Sung 2002 found only as a title) did not show the statement; no priority claimed.
+
+## 19. Round 1160: NOT inputs factoring through a statistic (Theorem MSC); degree-sequence slices (Lemmas DSL, SL-DEG)
+Theorem MSC (convex cells). Let sigma: {0,1}^n -> Sigma be monotone into a poset (x <= y implies sigma(x) <= sigma(y)),
+and let a circuit of size s with t NOT gates compute a monotone f such that every NOT input q_i is a function of
+sigma(x) (and, through the circuit, of earlier NOT outputs). Then Sigma (restricted to the image) splits into at most
+2^t cells, each CONVEX (of the form U intersect D with U an up-set and D a down-set of Sigma), on each of which f agrees
+with a monotone circuit of size <= s.
+Proof. The cells are the level sets of (z_1, ..., z_t). For a fixed value c, the cell is the intersection over i of
+{q_i(., c_<i) = 1 - c_i}; with c_<i fixed, q_i is monotone in x and a function of sigma, hence an up-set of Sigma
+(on the image); so each cell is an intersection of up-sets and complements of up-sets, i.e. U intersect D. Substituting
+the constants c gives a monotone circuit of size <= s. []
+For Sigma a chain (sigma = |x|) convex cells are intervals: this re-proves R264 (a) without counting breakpoints. The
+statement is only useful when membership in the cells is cheap; for sigma = isomorphism type of a graph (all graph-
+invariant NOT inputs) the cells may be as hard as CLIQUE itself (q_1 = CLIQUE gives two cells with constant f), so the
+graph-invariant class of C1159 imposes no restriction by itself; what matters is the cost of the up-sets, which is the
+ordinary monotone complexity of the NOT inputs.
+Computation (experiments/s41/r1160_statistic_cells.py, output r1160_out.txt): random monotone NOT inputs on grids
+[0..a]^d (d = 1, 2, 3), t = 1..5, 200 trials each; convexity of the cells tested on 1351152 random triples a <= b <= c
+with a, c in one cell: 0 violations (the number of cells is trivially <= 2^t).
+Lemma DSL (degree-sequence slices). Let d = (d_1, ..., d_m) be a labelled degree sequence and h a general circuit of
+size s0 on the edges of K_m. There is a monotone circuit C' of size O(s0 + m^2 log m) agreeing with h on all graphs
+with deg(v) = d_v for every v.
+Proof. For an edge e = uv replace NOT x_e by Th_{d_u}(star(u) minus e) (the other edges at u): on the cell, it equals 1
+iff deg(u) - x_e >= d_u iff x_e = 0. Thresholds on stars cost O(m log m) each, O(m^2 log m) in all if shared. []
+Lemma SL-DEG (filter for chain steps, item 58 (iii)). If P and N have the same law of labelled degree sequences, then
+for s >= 2 s0 + O(m^2 log m) (s0 the general size of f):
+  d_s(P, N) >= max_d [ P(sigma = d, f = 1) - N(sigma = d, f = 1) ],
+using the monotone g = OR_v Th_{d_v + 1}(star(v)) OR (AND_v Th_{d_v}(star(v)) AND C'): g = 1 iff some degree exceeds d_v
+or (sigma = d and f = 1), so the first event cancels between P and N. Degree-preserving switch chains (moving-clique
+steps) with deterministic couplings therefore need per-degree-sequence f-difference <= eps; since random backgrounds put
+mass m^(-Theta(m)) on each labelled sequence this filter is weak for random hosts but kills chains built on a few fixed
+degree sequences (e.g. regular hosts), complementing Lemma SLS (edge counts).
+Bearing: Theorem MSC: calibration (general form of R264; shows C1159's graph-invariant class is not restrictive);
+SL-DEG: direct filter for item 58 (iii). Literature: DSL is Berkowitz's pseudo-complement applied per star (folklore
+style); no claim of novelty.
