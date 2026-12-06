@@ -39,3 +39,27 @@ formalised in Lean by the pequalnp project (L115547, "no floor claimed") and re-
 Alon-Boppana is ours. Either the combination is new, or the stronger bound is known and not visible in the snippets, or
 there is an error not yet seen; an independent audit is the priority.
 Bearing on P vs NP: direct; the factor 2 gap to Fischer's bound is exactly what separates this from NP not in P/poly.
+
+## 3. Round 1118: known, wrong, or new? (outcome) and the source of the factor 2
+
+Re-derivation from scratch (looking for hidden assumptions): the first NOT gate in topological order reads a wire computed
+by AND/OR gates only, so B is monotone in the inputs; replacing that NOT gate by a constant gives circuits with one NOT
+gate fewer, of the same size, and C = f_1 on {B = 1}, C = f_0 on {B = 0} pointwise; NOT gates may have any fan-out (only
+the gate count matters); restrictions are substitutions of constants and keep the remaining circuit's later NOT gates
+reading functions of the free inputs, so the induction applies to the restricted circuit. Fischer's theorem is stated for
+the same model (AND, OR, NOT gates, size = gates, log(n+1) NOT gates suffice with polynomial overhead). No gap found.
+Literature (web search, round 1118): Amano-Maruoka (MFCS 1998 / SIAM 2005): CLIQUE with <= (1/6) log log m NOT gates;
+Jukna (note "Superpolynomial lower bounds for circuits with almost maximal number of negations"): some explicit monotone
+functions in P need superpolynomial size with log n - O(log log n) NOT gates; Koroth-Sarma (ECCC TR14-072) quote a bound
+with log n - 16 log log n negations (for such functions); Rossman (2015): NC^1 with about (1/2) log n negations;
+arXiv 2612.00464 (abstract): Theta(sqrt(log m)) NOT gates for CLIQUE at the Amano-Maruoka clique size and "more NOT
+gates" for CLIQUE via a monotone projection from an NP-complete family (number not visible). So: negation bounds of order
+log n are known for functions in P (Jukna), and R255 transfers this order to CLIQUE with constant 1/2; whether
+2612.00464 already reaches c log n for CLIQUE could not be determined from the abstract. Status: no error found; novelty
+for CLIQUE uncertain (possibly overlapping 2612.00464 or folklore around Jukna's note).
+Source of the factor 2. Each NOT gate halves the vertex set, i.e. keeps one quarter of the n = C(m,2) inputs. For any split
+by a vertex set S of size s, case A keeps the pairs inside V \ S, case B the pairs inside S, so the worst case keeps
+min((m - s)^2, s^2)/2 pairs, maximised at s = m/2; vertex-based splits (also for k-partite clique instances) therefore cost a
+factor 4 of inputs per NOT gate, giving (1/2) log n. Reaching log n - O(log log n) for CLIQUE needs a split that keeps half
+of the inputs per NOT gate, i.e. an edge-based family of monotone sub-instances of CLIQUE on which both cases of the
+dichotomy leave a clique instance of half the input size; this is the open part of item 50 (C1118).
