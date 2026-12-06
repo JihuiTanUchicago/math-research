@@ -2250,3 +2250,34 @@ What remains for C1179 on SPW: (i) omega (label dependence of Pr[D = 0 | L]) for
 fails for overlapping sunflowers (the audit-71 example: per-direction domination false, averaged domination true), (iii)
 depth >= 3 (narrow gates feeding narrow gates), where the inputs of a top gate are no longer edge indicators.
 Bearing: direct (depth-2 narrow circuits on SPW reduced to spreadness parameters, with a uniform term constant).
+
+## 55. Round 1196: omega is not needed: a creation-count bound for monotone DNFs on SPW (Lemma LAM, R283); the lambda-reduction problem
+Example (why omega can be large but harmless). Fix a vertex set V0 of size r and a set W; let D1 = OR_{v in V0} [v has
+>= t neighbours in W] (a DNF of stars) with t between the planted-part and dense-part degree into W, and D2 = OR_{u, v in
+V0} x_uv. Then Pr[D = 0 | L] is about 1{V0 inside the planted part} (omega is of order w_a^(-r)), and on that event the
+planted pair flips D exactly when it lies inside V0, while host directions almost never do; so the per-direction ratio of
+(*) is large. But the discrepancy is Pr[V0 inside a] C(r, 2)/|G_a| = O(1/n): host domination in the multiplicative form
+(*) fails while the B-target holds. This says the right target is the additive discrepancy bound, and suggests bounding
+the discrepancy by expected creation counts instead of Pr[D = 0]-weighted influences.
+Lemma LAM. On SPW (iid labels, densities p and rho p, p uniform on [p0, p1], Delta = p1 - p0), let D = OR_t [T_t subset of X]
+be a monotone DNF whose term patterns have maximum degree <= q/2, and lambda(p) = sum_t Pr_p[T_t subset of X] (expected
+number of satisfied terms). Then
+  E D(X + e) - E D(X) <= C_UNI * lambda(p1) / (Delta * n_beta),
+C_UNI = 2 max(1, 1/rho)/(w_a (1 - w_a)) (R278), n_beta = sum_{host pairs} beta = Theta(n) (Russo weights 1 and rho).
+Proof. D(X + e) - D(X) <= #{t : T_t - e subset of X, e in T_t} (number of terms completed by e). Its expectation over
+the planted pair is the planted creation count of the term patterns; by the label transfer of Lemma UNI (term by term, in
+the iid-label limit) it is at most C_UNI times the Russo-weighted average host creation count,
+(1/n_beta) sum_j beta_j E[#terms completed by j]. By Russo's formula for the count N = #satisfied terms (a sum of
+products of independent indicators), sum_j beta_j E[#terms completed by j] = d lambda/dp. Averaging over p uniform on
+[p0, p1] gives (1/Delta) (lambda(p1) - lambda(p0)) <= lambda(p1)/Delta. []
+Consequence. For DNFs with lambda = polyloglog(n) the B-target holds on SPW, with no spreadness parameter at all
+(omega, kappa, pi of R282 are not needed). The remaining DNFs are those with Pr[D = 0] bounded below but lambda large,
+i.e. with strongly positively correlated (overlapping, sunflower-like) terms.
+Problem C1196 (lambda-reduction, recorded in OPEN_PROBLEMS). On SPW, can every monotone DNF D of size s with bounded-degree
+term patterns be replaced by a monotone DNF D' with lambda(D') = polyloglog(n) (C(s)) such that the critical pairs of D
+are covered by those of D' up to probability C(s)/n? Sunflower plucking (Erdos-Rado; Alweiss-Lovett-Wu-Zhang) is the
+natural tool: plucking replaces petals by cores, which lowers lambda only if the core is rarer than the union of
+petals; R273 / SF' shows that a single sunflower's critical pairs are controlled without plucking, so the target is
+a recursive plucking with per-level critical-pair error.
+Bearing: direct (DNF case of C1179 on SPW reduced to a quantitative sunflower / lambda-reduction statement, with the
+discrepancy bounded by expected counts rather than by Harris-weighted influences).
