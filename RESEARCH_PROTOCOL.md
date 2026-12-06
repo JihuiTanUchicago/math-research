@@ -416,3 +416,9 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    sign-degree of Clique is the nearest open exponent in the same family; target: a lower bound N^(1+delta) via an
    edge-stored composition (truth tables on edges, R244) with high threshold degree and DNF/CNF size <= 2^N, or an upper
    bound below N^(5/3) exploiting Clique's structure. Indirect P vs NP relevance, stated openly.
+
+48. ACTIVE from round 1111 (budget 10 rounds, 1111-1120): explicit circuit lower bounds for SAT at length n (pequalnp
+   encoding encodeCNF; basis AND, OR, NOT of fan-in <= 2 with NOT counted); pequalnp has 5k + 1 at length 4k + 2 (ratio
+   5/4). Topic check: the most direct form of P vs NP progress available at small scale; round 1111 shows that template
+   (projection) arguments with polarity data cannot beat 5/4 without new gate-elimination bounds (data-density lemma), so
+   the item targets the well-formedness bits and exact small-n computations. Item 41 resumes first if fetches are approved.
