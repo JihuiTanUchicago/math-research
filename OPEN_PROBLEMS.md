@@ -713,3 +713,11 @@ C1103 (round 1103, after item 45): Clique against depth-three threshold circuits
 C1107 (round 1107): for one block, survival under the block restriction equals I_block(f)/L; middle gates over m LTFs reach influence ~min(m sqrt L, L) (staircase, parity). Depth-three lower bounds via restrictions need structure beyond influence (F139).
 C1108 (round 1108, item 47): threshold degree of K-Clique on N vertices for K = Theta(N): Omega(N) <= thrdeg <= O(N^(5/3)) (R252); close the gap.
 C1118 (round 1118, item 50): an edge-based dichotomy for CLIQUE that keeps half of the inputs per NOT gate would raise R255 from (1/2) log n to log n - O(log log n) NOT gates, the order of Fischer's bound (where NP not in P/poly would follow at log(n+1)); vertex splits keep a quarter (Section 3 of proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md).
+
+## C1121 (round 1121): dense block families with polylogarithmic blocks
+Does [m] carry a block family (N blocks of size R, any two sharing <= 1 point, every triangle of the union graph inside one
+block; equivalently a point-block incidence graph of girth >= 8 with block size R) with R = polylog(m) and N = m^(2 - o(1))?
+By R256 this would give superpolynomial size for CLIQUE(m, (log m)^3) with log2 n - o(log n) NOT gates (Fischer: log2(n+1)
+suffice). Known: random deletion N ~ m^(3/2)/R^3; GQ(q, q^2) N ~ m^(5/4) with R ~ m^(1/4); both give (3/4) log2 n.
+Upper bounds for C6-free bipartite graphs (de Caen-Szekely type) bound N R by about (m N)^(2/3), i.e. N <~ m^2/R^3, which
+would still allow log2 n - O(log log n); this bound has not been checked here against the literature.

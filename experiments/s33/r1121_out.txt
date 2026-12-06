@@ -1,0 +1,4 @@
+m=2000 R=4 N0=698 N=690 bound m^1.5/(4R^3)=349.4 log2N=9.43 1.5log2m-3log2R-2=8.45 verify=ok
+m=4000 R=5 N0=1011 N=990 bound m^1.5/(4R^3)=506.0 log2N=9.95 1.5log2m-3log2R-2=8.98 verify=ok
+m=6000 R=6 N0=1075 N=1048 bound m^1.5/(4R^3)=537.9 log2N=10.03 1.5log2m-3log2R-2=9.07 verify=ok
+tiny family: blocks=19 verify=ok cliques(k=3,4)=95 multi-block cliques=0

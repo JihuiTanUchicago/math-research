@@ -671,3 +671,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R253 <- R244 Lemma 5 (edge-storage projection), shrinkage of De Morgan formulas (Hastad 1998, Tal 2014; external), counting of formulas.
 - R254 <- R244 Lemma 5, trivial shrinkage of B2 formulas, counting of B2 formulas.
 - R255 <- pequalnp L115544/L115547 (halving reduction, Lean, external; re-proved in proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md), Alon-Boppana monotone lower bound for CLIQUE (classical), Fischer (negation upper bound, for context only).
+- R256 <- Lemma D (first-NOT dichotomy for block hosts, proved in proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 6; same case analysis as R255, not using R255 as a premise), Alon-Boppana monotone lower bound (classical), random deletion (probabilistic method).

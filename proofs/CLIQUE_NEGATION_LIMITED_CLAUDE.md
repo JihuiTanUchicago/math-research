@@ -118,3 +118,58 @@ or a non-restriction argument for outcome A). Recorded as F144. Bearing: direct 
 half the negations that would separate P from NP).
 Correction to Section 4 / F143: with the cross pairs fixed to 0, outcome A is always CLIQUE on the complementary vertex
 set; the triviality in F143 concerns keeping cross pairs free. Lemma S is the exact form of that obstruction.
+
+## 6. Round 1121: sparse block hosts beat the factor 1/2 (R256)
+
+Definition. A block family on [m] is a family of N subsets ("blocks") of size R such that (L) two blocks share at most
+one point and (T) every triangle of the union graph H = union of the complete graphs K_Q (Q a block) has all three edges in
+one block. By (L) every edge of H lies in a unique block; by (T) every clique of H with >= 3 vertices lies in one block
+(take an edge uv in block Q; for every other vertex w of the clique, the triangle uvw lies in a block containing u, v,
+which is Q). The same holds for the union graph of any subfamily.
+
+Lemma D (first-NOT dichotomy for block hosts). Let 3 <= k <= R, let a circuit C with T >= 1 NOT gates compute CLIQUE_k
+on the host H_F = union of K_Q over a subfamily F (pairs outside H_F fixed to 0), and split F = F1 u F2. Let B be the
+input of a topologically first NOT gate (a monotone circuit) and C_c the circuit with that NOT gate replaced by the
+constant c. (A) If B(h) = 1 for some k-free h <= H_{F1}, then with the pairs of H_{F1} fixed to h, C_0 computes CLIQUE_k on
+the host H_{F2}. (B) Otherwise C_1 OR B computes CLIQUE_k on the host H_{F1}. In both cases the new circuit has T - 1 NOT
+gates and at most size(C) + 1 gates.
+Proof. Always C(x) = C_{not B(x)}(x). (A) By monotonicity B(h, y) >= B(h, 0) = 1, so C(h, y) = C_0(h, y) for y <= H_{F2};
+a k-clique of h u y lies in one block Q (the union graph of F); if Q is in F1 all its edges are in h, impossible since h
+is k-free; so Q is in F2 and the clique lies in y; hence C_0(h, y) = CLIQUE_k(y). (B) For x <= H_{F1}: if x is k-free,
+B(x) = 0 by assumption, so C_1(x) = C(x) = 0; if x has a k-clique, either B(x) = 1 or C_1(x) = C(x) = 1. []
+
+Theorem (R256). If a block family with N blocks of size R exists on [m], then every circuit over {AND2, OR2, NOT} computing
+CLIQUE(m, k), 3 <= k <= R, with T <= floor(log2 N) NOT gates has size >= L_mon(CLIQUE(R, k)) - T.
+Proof. Fix the pairs outside H to 0 (the circuit then computes CLIQUE_k on H). Apply Lemma D T times, each time splitting
+the current subfamily into halves of sizes floor and ceil; whichever case occurs, the surviving subfamily has at least
+floor(N/2^T) >= 1 blocks. The final circuit is monotone of size <= size(C) + T and computes CLIQUE_k on the union of the
+surviving blocks; fixing all but one block to 0 gives CLIQUE_k on K_R. []
+
+Lemma E (existence, random deletion). For R >= 2 and m >= 16 R^2, there is a block family on [m] with
+N >= m^(3/2) / (4 R^3) blocks.
+Proof. Choose N0 = floor(m^(3/2)/(2R^3)) independent uniform R-subsets. A pair of blocks violates (L) with probability
+<= C(R,2)^2 / C(m,2) <= R^4/m^2 (expected number of common pairs of points); three blocks Q1, Q2, Q3 violate (T) only if
+there are distinct u in Q1 n Q3, v in Q1 n Q2, w in Q2 n Q3, with probability <= m^3 (R/m)^6 = R^6/m^3. Expected bad
+configurations: <= N0^2 R^4/m^2 + N0^3 R^6/m^3 <= N0 (R/(2 sqrt m) + 1/4) <= N0/2 for m >= 16 R^2 (note R/(2 sqrt m) <= 1/8).
+Deleting one block per bad configuration leaves >= N0/2 blocks in some outcome, and the remaining family satisfies (L)
+and (T). []
+(Check: experiments/s33/r1121_blocks.py, output r1121_out.txt: (m, R) = (2000, 4), (4000, 5), (6000, 6) gave N = 690,
+990, 1048 against the bound 349.4, 506.0, 537.9, each family verified directly for (L) and (T); a tiny family (19 blocks on
+60 points) has 95 cliques of sizes 3 and 4 in its union graph, none spanning two blocks.)
+
+Corollary. Take k = (log2 m)^3 and R = c (log2 m)^5 log2 log2 m so that k <= (R/log R)^(2/3)/4 (Alon-Boppana range).
+Then circuits for CLIQUE(m, (log m)^3) with at most (3/2) log2 m - 15 log2 log2 m - O(log log log m) NOT gates, i.e.
+(3/4) log2 n - O(log log n) with n = C(m,2) inputs, need size 2^(Omega((log m)^(3/2))). This improves R255's
+(1/2) log2 n; the gap to Fischer's log2(n+1) shrinks from a factor 2 to a factor 4/3.
+Limit of the block method. Blocks are edge-disjoint, so N C(R,2) <= C(m,2) and T <= log2 n - 2 log2 R + 1. Within the
+method the question is the maximal N of a block family with R = polylog(m) (Levi graph of girth >= 8 on m points and N
+blocks): N = m^(2 - o(1)) would give log2 n - o(log n) NOT gates (C1121). Generalized quadrangles GQ(q, q^2) give
+N ~ m^(5/4) with R ~ m^(1/4) (blocks then halved by vertex splits), again (3/4) log2 n; random deletion is limited to
+N ~ m^(3/2)/R^3 by the triangle count.
+Relation to F144: F144 assumed that every intermediate host is (contains as hard part) a complete or complete multipartite
+sub-host; block hosts are unions of many edge-disjoint complete sub-hosts with no cross cliques, which Lemma T does not
+constrain. F144 stays correct for its stated family; its "optimal within the restriction method" applies only to it.
+Bearing: direct; the number of NOT gates handled for an NP-complete function is now (3/4) log2 n - O(log log n), and any
+block family with N = m^(2 - o(1)), R = polylog m would reach log2 n - o(log n), the regime where a further o(log n)
+improvement (to log2(n+1)) would give NP not in P/poly. Caveat: R255 and R256 share the dichotomy, which has not been
+audited; until audit neither is a premise.

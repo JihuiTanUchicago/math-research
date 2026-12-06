@@ -857,3 +857,4 @@ at most one vertex (complete k-partite hosts: at most one part index), so each N
 Hence with outcomes of the form "CLIQUE on a complete (multipartite) sub-host" at most (1/2) log2 n - O(log log n) NOT gates
 can be handled; graded families H only lower k. Going beyond needs sparse hosts with monotone lower bounds or a different
 treatment of outcome A. Details: proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md, Section 5. F143 wording: see Section 5 correction.
+Note on F144 (round 1121): the optimality claim holds only for splits whose hard parts are complete (multipartite) sub-hosts; unions of edge-disjoint complete sub-hosts without cross cliques (block hosts) escape Lemma T and give (3/4) log2 n (R256).
