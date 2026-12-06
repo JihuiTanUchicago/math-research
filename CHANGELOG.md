@@ -2594,3 +2594,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1244: computation r1244 (C1243 exhaustive test, M <= 6); F175; C1243'; item 66 closed, item 67 opened; pequalnp recheck (d9b4df6); MILESTONE_B_FILTERS Section 104.
 - Round 1245 (item 67): F176; C1243'' (computations r1245: structured families, exhaustive M <= 6 with log(M/phi'^2)); R307 restated; note on ChatGPT round 51 in JOINT; MILESTONE_B_FILTERS Section 105.
 - Round 1246 (item 67): R308 (Lemma FD2, Fourier form of C1243''); F177; computation r1246 (random DNF/CNF up to M = 20); MILESTONE_B_FILTERS Section 106.
+- Round 1247 (item 67): R309 (Theorem PL1, C1243'' for phi' <= 1 and up to sqrt(1 + log M), given LV1); computation r1247; OPEN_PROBLEMS C1243'' updated; MILESTONE_B_FILTERS Section 107; note on ChatGPT round 52.

@@ -724,3 +724,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R306 <- binomial planting (R301), Russo; complements r1241 (star-local computation).
 - R307 <- R306 (STAR), C1243 (conjecture).
 - R308 <- p-biased Fourier expansion; C1243'' <=> signed level-2 inequality; F177 (Talagrand level-2 + Cauchy-Schwarz insufficient).
+- R309 <- R308 + LV1 (q-biased level-1 inequality) + Russo-Margulis; gives C1243'' for phi' <= 1 (and up to sqrt(1 + log M)), feeding R307 (D2S).

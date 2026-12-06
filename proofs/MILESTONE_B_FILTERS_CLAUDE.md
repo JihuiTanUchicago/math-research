@@ -4171,3 +4171,31 @@ M = 12 (150 functions), 16 (150), 20 (60), exact level counts over all 2^M point
 0.4125 (20), all at width-1-dominated (OR / AND-like) functions; below the exhaustive M <= 6 maximum 0.4263 only slightly above it.
 Bearing: direct (exact Fourier reformulation of the analytic premise of single-star (SPR); the standard level-2 machinery is shown
 insufficient; numerical support up to M = 20).
+
+## 107. Round 1247 (item 67): Theorem PL1 (R309): C1243'' holds when phi' <= 1 and up to sqrt(1 + log M) in general, given the q-biased level-1 inequality
+Hypothesis LV1(q). For every h: {0,1}^m -> {0,1} with mean mu = mu_q(h) in (0,1), W_1(h) := sum_j hhat(j)^2 <= K_q mu^2 log(e/mu),
+with K_q min(q, 1-q) <= C_0. (Level-1 inequality for the q-biased cube; it follows from hypercontractivity of general product spaces,
+whose constants depend on the minimum atom probability lambda = min(q, 1-q) (O'Donnell, Analysis of Boolean Functions, Ch. 10); the
+dictator shows K_q >= (1-q)/(q log(e/q)), so the order 1/min(q,1-q) cannot be improved by more than a logarithm.)
+Theorem PL1. Let g be monotone on M bits, phi(q) = mu_q(g), sigma^2 = q(1-q). Under LV1(q),
+    |phi''(q)| q(1-q) <= sqrt(C_0 (1 - lambda)) sqrt(M) phi'(q) sqrt(log(e M / phi'(q))).
+Consequently C1243'' holds (with C = 2 sqrt(C_0)) whenever phi'(q) <= 1, and in general up to the factor
+sqrt(log(eM/phi') / (1 + log^+(M/phi'^2))) <= sqrt(1 + log M).
+Proof. (i) Pivot indicators. For each i let h_i(x_{-i}) = g(x_{-i}, 1) - g(x_{-i}, 0) in {0,1} (monotonicity). Russo-Margulis:
+phi'(q) = sum_i Inf_i, Inf_i = mu_q(h_i). (ii) Derivative of an influence. h_i does not depend on q, so by Lemma FD2 (R308) applied on
+the M - 1 other coordinates, d/dq mu_q(h_i) = (1/sigma) sum_{j != i} hhat_i(j); hence phi'' = (1/sigma) sum_i sum_{j != i} hhat_i(j).
+(iii) Cauchy-Schwarz over j (M - 1 terms, not C(M,2)) and LV1:
+|sum_j hhat_i(j)| <= sqrt(M W_1(h_i)) <= sqrt(M K_q) Inf_i sqrt(log(e / Inf_i)). (iv) Jensen: F(x) = x sqrt(1 - log x) is concave on
+(0,1] (F'' = -(1/(2x)) L^{-1/2} - (1/(4x)) L^{-3/2} < 0, L = 1 - log x), so sum_i F(Inf_i) <= M F(phi'/M) = phi' sqrt(log(eM/phi')).
+(v) Multiply by sigma^2: |phi''| sigma^2 <= sigma sqrt(K_q) sqrt(M) phi' sqrt(log(eM/phi')), and sigma^2 K_q <= C_0 (1 - lambda).
+For phi' <= 1: log(eM/phi') <= 1 + log(M/phi'^2). []
+Why this beats F177. Cauchy-Schwarz is applied per pivot coordinate i over the M - 1 neighbours j, with the level-1 inequality for the
+pivot indicator h_i (mean Inf_i) instead of the level-2 weight of g; the signed sum over i is never squared. Thresholds show the
+remaining log loss is real for this method when phi' ~ sqrt(M)/sigma: there C1243'' allows phi' sqrt(M) and PL1 gives phi' sqrt(M log M).
+Computation (experiments/s41/r1247_pivot_level1.py, r1247_out.txt; random monotone DNFs, their duals, and all thresholds; q in
+{0.02, ..., 0.95}): max R = |phi''| q(1-q) / (sqrt(M) phi' sqrt(log(eM/phi'))) is 0.5653 (M = 8), 0.5791 (M = 10), 0.5890 (M = 12),
+attained by OR / AND; empirical level-1 constant over all pivot indicators: max min(q,1-q) K_emp = 0.5981, 0.6217, 0.6377.
+Bearing: direct. The analytic premise of single-star (SPR) (R307) is now proved, modulo the standard LV1, in the regime phi' <= 1, and
+up to sqrt(1 + log M) in general. Open: whether D2S (R307) tolerates the extra sqrt(log M) (the per-slice target has only (log N)^{o(1)}
+slack, so it does not automatically), or whether the phi' > 1 regime can be avoided in D2S (phi' > 1 means the star statistic is in its
+sharp-threshold window).

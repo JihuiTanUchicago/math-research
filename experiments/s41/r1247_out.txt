@@ -1,0 +1,3 @@
+M=8: max R = 0.5653 at ('thr1', False, 0.8); max min(q,1-q)*K_emp = 0.5981
+M=10: max R = 0.5791 at ('thr1', True, 0.3); max min(q,1-q)*K_emp = 0.6217
+M=12: max R = 0.5890 at ('thr1', True, 0.3); max min(q,1-q)*K_emp = 0.6377
