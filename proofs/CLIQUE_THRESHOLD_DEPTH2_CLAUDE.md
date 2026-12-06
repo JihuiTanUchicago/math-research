@@ -375,3 +375,33 @@ has at most T = 2^k truth-table bits, all of which must be edge or vertex variab
 Clique; R245 and R248 reach these caps up to polylog factors. Going beyond needs either depth >= 3 or a different
 restricted object (not a random function on k = O(log N) live bits).
 Item 45 closed (10 rounds; R241-R248).
+
+## 14. Round 1104 (queue item 46, round 1): average-case version and a depth-three trade-off (R249)
+
+Average-case theorem. Let C be an LTF o LTF circuit with s bottom gates and W wires that agrees with A_{k1,k2,L} on a
+(1 + eps)/2 fraction of uniformly random inputs (x, a), k >= 2. Then
+  s >= eps^3 sqrt(L) (T/(8 ln 2) - 4 eps^(-2)((k+1)^2 + log2(8/eps))) / (12 k^2 (k+1)^2),
+  W >= eps^3 L^(3/2) (T/(8 ln 2) - 4 eps^(-2)((k+1)^2 + 2k^2(k+1) + log2(8/eps))) / (12 k^2 (k+1)^2).
+Proof. The block restriction R followed by a uniform assignment of the live bits gives a uniform input, so
+eps = E_R[corr_R], corr_R = correlation of C|R with f_R (values in [-1, 1]); hence Pr_R[corr_R >= eps/2] >= eps/2. By
+Markov, Pr[s' > 4E[s']/eps] <= eps/4. So with probability >= eps/4 both corr_R >= eps/2 and s' <= S := 4E[s']/eps.
+Given the a-part, f_R is a uniformly random function on 2^k = T points; for a fixed g, Hoeffding gives
+Pr[corr(g, f_R) >= eps/2] <= exp(-eps^2 T / 8). Union over the <= 2^(S k^2 + k(S+k) + 1) functions of Lemma B:
+eps/4 <= 2^(S(k^2+k) + k^2 + 1) exp(-eps^2 T/8), which gives S(k^2+k) >= eps^2 T/(8 ln 2) - (k+1)^2 - log2(4/eps).
+With E[s'] <= 3 s k(k+1)/sqrt(L) (Lemma A) this is the gate bound. For wires use S2 + 2k bottom functions and Lemma A''
+(E[S2] <= 3(k+1) k sqrt(L) W / L^2), as in R248. QED.
+For Clique: the projection of Lemma 5 maps the uniform distribution on (x, a) to an explicit samplable distribution D_N
+on N-vertex graphs; every LTF o LTF circuit that decides K-Clique correctly with probability >= 1/2 + eps/2 under D_N has
+Omega(eps^3 N^(5/2)/log^(9/2) N) gates and Omega(eps^3 N^(7/2)/log^(11/2) N) wires (for eps >= N^(-1+o(1)), so that the
+eps^(-2) correction is lower order: eps^2 T >> k^2).
+
+Depth-three trade-off. Let C = MAJ(C_1, ..., C_t) where each C_j is a middle LTF over a common layer of s bottom LTFs (a
+MAJ o LTF o LTF circuit with t middle gates; a weighted top gate with integer weights of total |weight| t is the same).
+By the discriminator lemma (Hajnal-Maass-Pudlak-Szegedy-Turan), under any distribution some C_j has correlation >= 1/t
+with the computed function; each C_j is an LTF o LTF circuit with <= s bottom gates. With eps = 1/t:
+  s * t^3 >= T sqrt(L) / polylog,  i.e. for Clique  s * t^3 = Omega(N^(5/2)/polylog N).
+So depth-three MAJ o LTF o LTF circuits for Clique with t <= N^(1/2 - delta) middle gates need s >= N^(1 + 3 delta)/polylog
+bottom gates; the total size bound min_t (s + t) is only N^(5/8)/polylog. This is weak, and recorded as the starting point
+of item 46: the loss t^3 comes from eps^3 in the average-case bound and from the discriminator; Kane-Williams obtain
+n^(3/2) gates for depth three with a modified (small-bias) Andreev function, which presumably avoids it.
+Bearing on P vs NP: direct (depth-three threshold circuits for an NP-complete problem), but quantitatively weak.

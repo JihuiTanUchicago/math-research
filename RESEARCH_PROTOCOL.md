@@ -404,3 +404,9 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    promise used by pequalnp (regularise the gadget), (b) Forster sign-rank transfer (LTF o MAJ size 2^(Omega(N)) for
    Clique via IP with an edge partition), (c) a non-projection argument (random restriction of Clique, Kane-Williams style)
    aiming beyond N^(3/2) gates. Direct relevance to the P vs NP circuit route; item 41 resumes first if fetches are approved.
+
+46. ACTIVE from round 1104 (budget 10 rounds, 1104-1113): Clique against depth-three threshold circuits (MAJ o LTF o LTF, then
+   LTF o LTF o LTF). Topic check: depth two is capped for our method (F138) and depth-three threshold circuits are the next
+   frontier on the TC0 route to P vs NP; round 1104 gives the average-case form of R245/R248 and a trade-off s t^3 >= N^(5/2)
+   for MAJ o LTF o LTF (R249), weak in total size; targets: avoid the t^3 loss (small-bias address functions as in
+   Kane-Williams' depth-three result, stored on edges), or a restriction lemma that simplifies middle gates directly.

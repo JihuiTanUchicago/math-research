@@ -664,3 +664,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R246 <- R245 (counting step, projection), Lemma A' (Erdos-Littlewood-Offord, support refinement).
 - R247 <- R245, R246, R242 padding (with triangles in Z, Z'), Lemma 5.
 - R248 <- R245 (counting, projection), Lemma A'' (Erdos-Littlewood-Offord, support refinement, literal merging), R247 padding for the regular version.
+- R249 <- R245, R248 (Lemmas A, A'', B, projection), Hoeffding inequality, discriminator lemma (Hajnal-Maass-Pudlak-Szegedy-Turan 1993, external).
