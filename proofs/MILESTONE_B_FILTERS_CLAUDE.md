@@ -1130,3 +1130,29 @@ Lesson for witness design (both sides): the extra element e must not be extreme 
 symmetry of the column structure, for CLIQUE it needs the giant-part asymmetry, which places e's local statistics in the
 middle of the host's range.
 Bearing: direct (kills one candidate, keeps the other; adds a design rule).
+
+## 29. Round 1170: local-statistic battery on the giant-part witness; constraint alpha >= 1/2 (Lemma ALPHA); audit-68 alignment
+Alignment with audit run 68 (audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md): Lemma CW1 (c) holds with p0 (not p1) in the
+range and without the claimed 1 - o(1) (auditor's correction); Lemma TR's first sentence is false (maxterms of CLIQUE_k
+need not be complete multipartite, e.g. C5 join K_{k-3}); F158 is to be read as the auditor's Lemma TR' (K_k-freeness
+forbids independence on the pairs of any k-set); Claim GR is proved in the independent-label model (auditor's Lemma
+GR-ind), exact-size model open; R267's gap was repaired by the auditor. Statements in Sections 22-26 are to be read with
+these corrections.
+Lemma ALPHA (where e sits in clique-in-common-neighbourhood statistics). Let s_r(uv) be the number of K_r inside the
+common neighbourhood of an edge uv (s_1 = codegree, s_2 = K4 through uv). With q = k - 2 small parts of size
+(1-alpha) m/q and inter-part density p, the expected values are, up to the common factor (m p^2)^r p^C(r,2):
+  e (giant-giant):        C(q, r) ((1-alpha)/q)^r,
+  giant-small edge:       C(q-1, r) ((1-alpha)/q)^r,
+  small-small edge:       C(q-2, r) ((1-alpha)/q)^r + alpha C(q-2, r-1) ((1-alpha)/q)^(r-1)
+(a small-small edge also sees giant vertices, an independent set, so at most one of them per clique). For r = q - 1 the
+ratio e : small-small is (1-alpha)/alpha. Hence for alpha < 1/2 the edge e is extreme in s_(k-3) (the statistic is
+expensive for large k but cheap for constant k), and the design must take alpha >= 1/2; for alpha >= 1/2 and every r the
+maximum of E s_r over host edges is at least that of e (for r = 1 and small r the small-small term with one giant vertex
+dominates by a factor of order alpha r/(1-alpha)), so e is never extreme in expectation.
+Computation (experiments/s41/r1170_local_battery.py, output r1170_out.txt; m = 120, k = 6, alpha = 0.5 and 0.6, p
+uniform on [0.5, 0.7], 160 coupled samples, thresholds fitted on half and evaluated on the other half): statistics
+codegree, K4 through an edge, and degree-weighted codegree (sum of degrees of common neighbours); tests "max over edges
+>= theta" and "number of edges with statistic >= level" (three levels): held-out advantage 0.000 in all 12 cases
+(resolution 1/80). Together with rounds 1166 and 1169 the giant-part witness (alpha >= 1/2) survives every monotone local
+statistic tried.
+Bearing: direct (narrows the witness design to alpha >= 1/2; evidence, not proof, that local statistics cannot see e).

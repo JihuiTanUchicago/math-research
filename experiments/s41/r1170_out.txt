@@ -1,0 +1,6 @@
+m=120 k=6 alpha=0.5 stat=codeg: max-test held-out advantage 0.000; best count-test held-out advantage 0.000
+m=120 k=6 alpha=0.5 stat=K4: max-test held-out advantage 0.000; best count-test held-out advantage 0.000
+m=120 k=6 alpha=0.5 stat=wdeg: max-test held-out advantage 0.000; best count-test held-out advantage 0.000
+m=120 k=6 alpha=0.6 stat=codeg: max-test held-out advantage 0.000; best count-test held-out advantage 0.000
+m=120 k=6 alpha=0.6 stat=K4: max-test held-out advantage 0.000; best count-test held-out advantage 0.000
+m=120 k=6 alpha=0.6 stat=wdeg: max-test held-out advantage 0.000; best count-test held-out advantage 0.000
