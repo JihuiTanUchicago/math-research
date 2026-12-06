@@ -33,8 +33,9 @@ def build(k, L, x, a):
 def andreev(k, x, a):
     b = tuple(sum(r) % 2 for r in a)
     return x[int(''.join(map(str, b)), 2)]
-res = []
-for k, L in [(1, 1), (1, 2), (2, 1), (2, 2)]:
+def _main():
+  res = []
+  for k, L in [(1, 1), (1, 2), (2, 1), (2, 2)]:
     bad = 0; tot = 0
     for x in itertools.product((0, 1), repeat=2 ** k):
         for flat in itertools.product((0, 1), repeat=k * L):
@@ -44,4 +45,6 @@ for k, L in [(1, 1), (1, 2), (2, 1), (2, 2)]:
             tot += 1; bad += (has != bool(andreev(k, x, a)))
     res.append(f"k={k} L={L}: vertices={NV}, K={K}, inputs checked={tot}, mismatches={bad}")
     print(res[-1], flush=True)
-open('r1094_out.txt', 'w').write("\n".join(res) + "\n")
+  open('r1094_out.txt', 'w').write("\n".join(res) + "\n")
+if __name__ == '__main__':
+    _main()

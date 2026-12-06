@@ -50,3 +50,19 @@ top weight C(N, K) <= 2^N.
 Bearing on P vs NP: direct but weak: an explicit NP-complete problem with superlinear wire lower bounds against LTF o LTF;
 the projection route is now saturated at N^(3/2) gates. Novelty: the transfer is a short corollary of Kane-Williams; a
 literature statement for Clique was not found in round 1094 (web search only).
+
+## 4. Round 1095: the signed 2-lift does not regularise the gadget (negative computation)
+
+Construction tested (experiments/s31/r1095_regular.py, output r1095_out.txt): H on V x {0,1} plus a vertex z; a pair {p,q}
+with label l becomes p0q0 = p1q1 = l, p0q1 = p1q0 = not l (each endpoint gains exactly one edge whatever l is); a perfect
+matching of constant-0 pairs gets the pattern {p1q1, p0q1, p1q0}; twins non-adjacent; z adjacent to all p0. Then H is
+regular of degree (|H| - 1)/2 with exactly half of all pairs as edges for every input (0 degree violations), and the cliques
+through z are the cliques of G plus z. But cliques avoiding z are pairs (C0, C1) of cliques of G with no G-edge between
+them (signs 0 and 1), and these reach omega(G) + 1 without a K-clique: for (k, L) = (1, 1), A = 0 gives omega(H) = 4 = K + 1
+(4 of 8 inputs wrong); for (1, 2) omega(H) = 5 = K + 1 for every input (8 of 16 wrong); for (2, 1), (2, 2) the constant-0
+pairs have no perfect matching. The non-edges inside the vertex classes and the literal non-edges of the parity walks are
+exactly what lets C0 and C1 coexist.
+Consequence for the plan: a regular version needs either a gadget in which non-adjacent pairs never extend to two disjoint
+large cliques (e.g. classes replaced by co-cliques of size 2 whose two vertices are twins with identical neighbourhoods,
+so C1 is forced into the classes of C0), or a weighted z side (a clique Z of size t adjacent to all p0, with the p1 side
+compensated by a second matching), so that cliques through Z beat (C0, C1) cliques by t - 1. Next round tests the second.

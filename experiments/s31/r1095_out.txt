@@ -1,0 +1,4 @@
+k=1 L=1: |V(G)|=6, N=13, K+1=4, inputs=8, degree violations=0, mismatches=4, omega(H) values A=0: [4], A=1: [4, 5]
+k=1 L=2: |V(G)|=8, N=17, K+1=5, inputs=16, degree violations=0, mismatches=8, omega(H) values A=0: [5], A=1: [5]
+k=2 L=1: no perfect matching of constant-0 pairs
+k=2 L=2: no perfect matching of constant-0 pairs
