@@ -1,0 +1,4 @@
+n=100 k=21 M=6000 (1s): best up-set half-plane advantage 0.0298 (angle 90.0 deg), best arbitrary half-plane 0.5912 (angle 134.5 deg); sampling noise about 0.0248; N*up=148, N*all=2926; corr(e,s) under X 0.9996
+n=200 k=23 M=6000 (2s): best up-set half-plane advantage 0.0177 (angle 86.0 deg), best arbitrary half-plane 0.2253 (angle 133.5 deg); sampling noise about 0.0248; N*up=352, N*all=4484; corr(e,s) under X 0.9997
+n=100 k=21: best quadrant up-set advantage 0.0215 (noise about 0.0248, grid search inflates), N*adv=106; heuristic prediction N*adv ~ k^3/(Delta n) = 926
+n=200 k=23: best quadrant up-set advantage 0.0340 (noise about 0.0248, grid search inflates), N*adv=677; heuristic prediction N*adv ~ k^3/(Delta n) = 608

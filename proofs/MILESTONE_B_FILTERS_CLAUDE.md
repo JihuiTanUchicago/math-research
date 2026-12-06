@@ -3616,3 +3616,33 @@ selecting the top-degree vertices and then testing density among them (the Kucer
 k = Omega(sqrt(n log n)) for degrees alone; with k = Theta(log n) the planted vertices are not among the top degrees).
 Bearing: calibration for C1229 (no counterexample; the dominating natural statistic decays like (log n)^(3.5)/sqrt(n) at the
 variable scale).
+
+## 92. Round 1232 (item 65): amplification of the degree signal, and why monotonicity is essential (computation)
+(1) Amplification by selection (heuristic analysis). Let H = {v : deg v >= theta1} (tail probability Q, z = standardised
+threshold) and S = e(G[H]) thresholded at theta2 (monotone, polynomial size). A planted vertex lies in H with probability
+about Q e^s, s = k(1 - p) z / sigma, sigma = sqrt(n p (1 - p)); the planted clique adds about (1 - p) C(k Q e^s, 2) edges inside H.
+Against the Lemma MM allowance (the mixture moves E S by Delta dE S/dp, dominated by the shift of Q, of order
+Delta (nQ)^2 z sqrt(n)), this gives N * advantage of order k^2 / (Delta z sqrt(n)): smaller than the plain degree-tail rate
+k^3 z / (Delta sigma) of Section 91. Selecting high-degree vertices does not amplify: with k = Theta(log n) the planted
+vertices are only e^s = 1 + O(k z / sqrt n) times more likely to be selected. Iterating the selection repeats the same
+factor. (Consistent with Kucera's degree method needing k = Omega(sqrt(n log n)).)
+(2) Monotonicity is essential (computation, experiments/s41/r1232_upset_geometry.py, r1232_out.txt; density-matched pair,
+p0 = 0.5, Delta = 0.1; statistics e (edges) and s = sum deg^2; 6000 samples per law; sampling noise about 0.025):
+  best half-plane test with nonnegative normal (an up-set): advantage 0.0298 (n = 100, k = 21), 0.0177 (n = 200, k = 23),
+  i.e. at noise level;
+  best ARBITRARY half-plane (normal at about 134 degrees, i.e. s - c e, a centred cherry statistic): 0.5912 and 0.2253;
+  best quadrant up-set [e >= a, s >= b] (AND of two monotone thresholds, grid search): 0.0215 and 0.0340, at noise level.
+  corr(e, s) under X: 0.9996, 0.9997 (the mixture moves both along a ridge).
+Reading. The planted clique raises s at fixed e by about k (k(1 - p))^2 (the cherry term), against a conditional standard
+deviation of order n^(3/2); a non-monotone test aligned with the normal of the ridge sees it with advantage of order
+k^3 / n^(3/2) (the low-degree chi-square scale of the density-matched pair), i.e. N * advantage of order k^3 sqrt(n), GROWING.
+Up-sets cannot align with that normal (it has a negative e-component), so they only see the shift along the ridge, which
+the density matching has removed; quadrants see it only in a strip of e-width about sqrt(n) around the corner, of mixture
+mass about sqrt(n)/(Delta N). So the planted-clique target C1229 is far from the 'low-degree' indistinguishability of
+the matched pair: it holds (if at all) only because the slices are monotone and the density is mixed. A consistency check
+with Lemma SLC: the centred test f = [s >= g(e)] realised as a staircase of J ~ Delta N / sqrt(n) quadrants and edge
+thresholds has advantage of order k^3 / n^(3/2), so its best slice has advantage at least of order k^3 / (Delta n^3), which
+is below tau / N: no contradiction.
+Bearing: calibration for C1229, with a structural conclusion: any proof of C1229 must use monotonicity in an essential way
+(the matched pair is NOT low-degree indistinguishable at the 1/N scale: centred degree-2 statistics have N * advantage of
+order k^3 sqrt(n)).

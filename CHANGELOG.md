@@ -2577,3 +2577,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1229 (item 65): R298 (Lemma MM, threshold-sum moment conditions; Proposition DM, density-matched planted clique); C1229; MILESTONE_B_FILTERS Section 89.
 - Round 1230 (item 65): R299 (Lemma NOC, comparison identity for the density-matched planted clique); MILESTONE_B_FILTERS Section 90.
 - Round 1231 (item 65): computation r1231 (degree-tail statistics on the density-matched pair; second-order cherry effect); MILESTONE_B_FILTERS Section 91.
+- Round 1232 (item 65): computation r1232 (amplification by selection; up-set versus arbitrary tests on the density-matched pair); MILESTONE_B_FILTERS Section 92.
