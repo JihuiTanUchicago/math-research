@@ -83,7 +83,7 @@ Kardeş Theorem 5.2 says monotone P/poly admits polynomial-size circuits with ce
 - M. Göös and T. Pitassi, Communication Lower Bounds via Critical Block Sensitivity, arXiv:1311.2355; SIAM J. Comput. 2018.
 - T. Pitassi and R. Robere, Strongly Exponential Lower Bounds for Monotone Computation, STOC 2017.
 - B. Cavalar, M. Kumar and B. Rossman, Monotone Circuit Lower Bounds from Robust Sunflowers, arXiv:2012.03883.
-- J. Błasiok and A. Meierhöfer, Hardness of Clique Approximation for Monotone Circuits, CCC 2025, DOI 10.4230/LIPIcs.CCC.2025.4 (check author given names against proceedings before submission).
+- J. Błasiok and L. Meierhöfer, Hardness of Clique Approximation for Monotone Circuits, CCC 2025, DOI 10.4230/LIPIcs.CCC.2025.4.
 - B. Andrades, Circuit complexity of CLIQUE with a logarithmic negation budget, arXiv:2611.41792v1.
 - G. Kardeş, Nearly Optimal Negation Bounds for Monotone Boolean Functions, arXiv:2612.00464v1.
 - A. Razborov and S. Rudich, Natural Proofs, JCSS 1997.
