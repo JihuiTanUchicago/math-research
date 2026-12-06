@@ -675,3 +675,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R257 <- Lemma D' (Lemma D of R256 with the weaker clique condition; proved in proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 7), Alon-Boppana (classical), first-moment method and Markov (probabilistic method).
 - R258 <- Lemma D0 (proved in proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 8), Cavalar-Kumar-Rossman monotone circuit lower bound (external), counting bound r 2^r for monotone functions (classical).
 - R259 <- Lemma D0 depth/formula form (proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 9), Raz-Wigderson monotone depth of perfect matching (classical).
+- R260 <- R259 (Lemma D0 depth/formula form), Goos-Pitassi monotone depth bound, Pitassi-Robere monotone formula bound, CCC 2025 monotone formula bound for a P function (all external), counting (classical).

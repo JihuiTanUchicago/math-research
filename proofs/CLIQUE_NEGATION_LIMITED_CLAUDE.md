@@ -315,3 +315,34 @@ size) with log2 n - O(log log n) NOT gates. For a function in mP use GEN (Raz-Mc
 n-variable instances): residual (1/eps') log2 log2 n NOT gates (exponent from Raz-McKenzie, not checked here).
 Bearing: direct for NC1 vs P with negations; the residual log log n is again forced by Lemma F (depth analogue: a
 monotone function on r variables has monotone depth <= r + log r, so mdepth >> log n needs r >> log n).
+
+## 10. Round 1125: the halving frontier is tight for depth and formulas (R260)
+
+Inputs (abstracts via web search, full texts not fetched):
+- Goos-Pitassi (Communication lower bounds via critical block sensitivity, arXiv 1311.2355): a monotone function in NP
+  on N bits with monotone depth Omega(N / log N) (lifted Tseitin, a monotone CSP-satisfiability variant); also a
+  monotone-P function with monotone depth N^(Omega(1)) via Raz-McKenzie's pebbling transformation.
+- Pitassi-Robere (STOC 2017): an explicit monotone function in NP on N variables needing size 2^(alpha N) for monotone
+  formulas (and switching networks, real monotone span programs, comparator circuits).
+- CCC 2025 (lifting, LIPIcs.CCC.2025.36): monotone formula lower bound exp(Omega(n^(1/3 - eps))) for a function in P.
+Theorem (R260). Write T* = log2 n - (1 + o(1)) log2 log2 n.
+(a) Depth. f = OR_N o GP_r (GP_r the Goos-Pitassi function, r = (log n)^(1 + o(1)) chosen with r / log r = omega(log n)),
+  an explicit monotone function in NP, needs depth omega(log n) (not in NC1) with T* NOT gates.
+(b) Formulas. f = OR_N o PR_r (Pitassi-Robere), r = omega(log n) with r = (log n)^(1 + o(1)), needs superpolynomial
+  formula size with T* NOT gates; for a function in P (CCC 2025 function) the same holds with
+  log2 n - (3 + o(1)) log2 log2 n NOT gates.
+(c) Tightness within the method. A monotone function on r variables has monotone depth <= r + ceil(log2 r) + 1 and
+  monotone formula size <= r 2^r (DNF over minterms), so any restriction-and-halving argument (Lemma D0 type) leaves
+  r >= omega(log n) variables and cannot handle more than log2 n - log2 log2 n - omega(1) NOT gates (Lemma F, depth and
+  formula versions). Hence (a) and (b) are optimal for this method up to the o(1) in the coefficient of log log n.
+Proof. Lemma D0 (depth/formula form, Section 9) with T = log2 N = log2 n - log2 r: (a) depth >= mdepth(GP_r) - T >=
+c r / log r - log2 n = omega(log n) for r = (log n)(log log n) w(n) with w -> infinity slowly; log2 r =
+(1 + o(1)) log2 log2 n. (b) formula size >= 2^(alpha r) - T = n^(omega(1)) for r = omega(log n), same r; for the P
+function exp(r^(1/3 - eps)) needs r = (log n)^(3 + O(eps)). (c) counting. []
+Summary of the negation frontier reached by halving (worst case): circuits size: log2 n - (2 + o(1)) log2 log2 n (CKR,
+NP function) and log2 n - O(log log n) for CLIQUE (R257); depth and formulas: log2 n - (1 + o(1)) log2 log2 n for
+explicit NP functions (tight for the method), (2 + o(1)) for depth with a P function (R259), (3 + o(1)) for formulas with a
+P function, (1/eps) for depth with an mP function (Raz-McKenzie / pebbling exponent eps). Fischer: log2(n + 1) NOT
+gates suffice (circuits; also for NC1 per Rossman's remark).
+Bearing: direct; it pins down exactly how far the halving method can go (one log log n short of Fischer, coefficient 1
+attained for depth and formulas); the last (1 + o(1)) log2 log2 n NOT gates are the whole remaining difficulty.
