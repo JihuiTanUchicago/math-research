@@ -862,8 +862,9 @@ that is not an auditor commit.
   Auditor datum: Q_{F_2}(Mult_{F_4 x F_4 x F_4}) = 3 (the smallest unsettled case of C1090; size 4 refuted exhaustively in 28 s).
   Scripts: audits/scripts/audit_r1090_r1092_etale.c (modes naive, nonunit R, canon R; gcc -O2; 'canon' is the fast one) and
   audit_r520_r524_slice.py (modes lemma, constr; exact slice strength S_{d-1,1} over F_p by enumerating subspaces, reusable:
-  rref_spaces, phi, slice_strength, hs). 'canon 5 1,1,2,2' (F_2 x F_2 x F_4 x F_4, size 5): still running when the run ended (limit 250 s): not settled.
+  rref_spaces, phi, slice_strength, hs). 'canon 5 1,1,2,2' (F_2 x F_2 x F_4 x F_4, size 5): no answer in 250 s, not settled
+  (round 1093 also timed out on it). Round 1093 (Section 8, pushed during this run) reports F_4^3 = 3 too: independent, agrees;
+  its script was not read (addendum in the audit file). Item 44 is closed by the research session (F137).
   Setup: 'git checkout -B main origin/main' (detached checkout; fetch reports 'forced update'); add_repo not available.
-  The research session is on item 44 (C1090 for m >= 3, threshold 3 for general cores): expect new rounds in
-  SUBRANK_Q_THRESHOLD2_CLAUDE or a new file. Next: those first, then SLICE_STRENGTH_FQ_CLAUDE from line 141 in slices of 300
+  Next: any new proof file or round of the research session first (it moves to a new queue item after 44), then SLICE_STRENGTH_FQ_CLAUDE from line 141 in slices of 300
   to 400 lines (the file's auditor revisions are at its end: read them first), then the rest of row 26c-5 and items 27 to 29.

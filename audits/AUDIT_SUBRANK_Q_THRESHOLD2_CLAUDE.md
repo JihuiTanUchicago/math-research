@@ -112,7 +112,7 @@ R239 (ii) is complete by hand).
     /tmp/audit_etale canon 5 2,5        -> NO (exhaustive), 970 pairs
     /tmp/audit_etale canon 3 1,1,2 ; canon 3 1,2,2 -> YES (control: the canon mode finds existing witnesses)
     /tmp/audit_etale nonunit 4 2,2,2    -> no answer in 100 s (plain order; use canon)
-    /tmp/audit_etale canon 5 1,1,2,2    -> see the run note in audits/STATUS.md
+    /tmp/audit_etale canon 5 1,1,2,2    -> no answer in 250 s (not settled)
   F_64, witness (1,1), (2,2), (16,16) with theta^6 = theta + 1 checked by hand: diagonal 1, theta^2,
   theta^3 + theta^2; off-diagonal span {theta, theta^4, theta^5}.
 
@@ -122,3 +122,12 @@ Sections 5 to 7 (R239, R240, C1090 data): second AI audit: no gap found; three M
 Q_{F_2}(Mult_{F_4^3}) = 3 appended to the proof file as "Auditor revision". Nothing appended to the shared files.
 A later pass should look at: Chen-Ye Proposition 3.1 against R239 once the text can be read; any proof of C1090 for
 m >= 3; the claim Q_C(Mult_K) = n uses separability (true for number fields).
+
+### Addendum to pass 2 (same run): Section 8, round 1093 (commit cf78286, pushed while this pass ran)
+
+Section 8 reports Q_{F_2}(Mult_{F_4^3}) = 3 from an orbit-pruned search. Scope: the paragraph only; the script of
+round 1093 was NOT read or rerun. The pruning rule as described is sound: unit scalings of all x_i and of all y_j,
+permutations of equal factors and Frobenius on a factor (algebra automorphisms over F_2) map witnesses to
+witnesses, so once an orbit representative p has been tried as a member of a witness, no witness meets the orbit
+of p. The value agrees with the independent computation of this pass ('canon 4 2,2,2' above), made before
+Section 8 was seen. The decision part (F137, item 44 closed) contains no proof. Not audited further.
