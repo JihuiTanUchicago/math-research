@@ -1785,7 +1785,7 @@ br, ld, size, rc). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of 
    polyloglog(n)/n), and treat R270 / R271 as statements about pattern constants for |P| >= 2k - 2. The remark on
    modified witnesses (rate log(alpha/x) -> 0 only at the balanced point) is then not a constraint either.
 
-8. Section 42 (round 1183, R272; blob 3ab0f2a of dfc3f93, pushed during the run, read completely). (a): MINOR
+8. Section 42 (round 1183, R272; blob 174064a of dfc3f93, pushed during the run, read completely). (a): MINOR
    (constants; fixed p versus the witness average; annotation). (b): agrees with item 6. (c) Lemma SPARSE: second AI
    audit: gap repaired. The proof is correct when 1 - alpha_d^2 - 1/(q - d) > 0; the statement as written fails
    otherwise (counterexample: single edge, alpha = 1/2, q = 2, d = 1: C_P = 1, right side negative; alpha = 9/10,

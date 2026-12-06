@@ -404,7 +404,7 @@ realises the bridge amplification (would refute (*)); (3) re-run r1180 with an i
 
 ### Addendum of run 70: Section 42 (round 1183, R272), pushed during the run
 
-Audited: blob 3ab0f2a (commit dfc3f93), lines of Section 42, read completely.
+Audited: blob 174064a (commit dfc3f93), lines of Section 42, read completely.
 - (a) first-order DNF formula: MINOR (alpha^2 misplaced; the formula is at fixed p, the witness average is
   O(C_P/(Delta h n)), consistent with Lemma COMP).
 - (b) regime correction of R270: OK, same conclusion as the auditor's (found independently); "not reachable" should
