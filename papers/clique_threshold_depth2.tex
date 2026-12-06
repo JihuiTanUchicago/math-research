@@ -207,6 +207,18 @@ Lemma~\ref{lem:A} in 81 cases by an independent audit script.
 one-block shrinkage $1/\sqrt L$ is tight (majority on one block), $T\le\binom N2+N$, and $kL\le N+k$ by
 Lemma~\ref{lem:ceiling}. For Clique these caps are $N^{5/2}$ gates and $N^{7/2}$ wires, reached up to polylog factors.
 
+
+\section{Depth three}
+The counting of Lemma~\ref{lem:B} does not depend on depth: after the restriction, an $\LTF\circ\LTF\circ\LTF$ circuit with
+$s$ bottom and $t$ middle gates becomes a depth-three circuit on $k$ bits with $s'$ non-constant bottom gates and at most $t$
+middle gates, and each middle or top gate dichotomises the $2^k$ image points by a halfspace of dimension $\le s'+t+k$.
+Hence $s\,(t+\log N)=\Omega(N^{5/2}/\mathrm{polylog}\,N)$ for Clique, so such circuits need $\Omega(N^{5/4}/\mathrm{polylog}\,N)$
+gates in total (registry R250); a middle gate is non-constant only if one of its inputs is, which gives
+$sW'=\Omega(N^3/\mathrm{polylog})$ with $W'$ the number of middle wires (R251). These are weak, and the method cannot do
+better: for one block, a middle gate over $m$ thresholds of the block sum at consecutive levels with alternating weights
+survives the restriction with probability $\sim\min(1,m\sqrt{2/(\pi L)})$, exactly computed for $L\le4096$, while every
+bottom gate survives with probability $\le\sqrt{2/(\pi L)}$ (registry F139).
+
 \section{Small-weight models}
 With an edge-partitioned projection of inner product into Clique on $6m$ vertices and Forster's sign-rank bound, a top
 threshold gate over $s$ threshold gates with integer weights $\le W$ deciding Clique needs
