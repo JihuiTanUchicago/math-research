@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\LTF}{\mathsf{LTF}}
+\title{Clique Requires $N^{5/2-o(1)}$ Gates and $N^{3-o(1)}$ Wires\\ in Depth-Two Threshold Circuits}
+\author{} % deliberately empty: author line is an open decision of the repository owner
+\date{Draft, December 2026. All results PENDING AUDIT (see Section~8).}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show that every depth-two linear threshold circuit ($\LTF\circ\LTF$, arbitrary real weights) deciding whether an
+$N$-vertex graph contains a clique of size $K=\Theta(N)$ has $\Omega(N^{5/2}/\log^{9/2}N)$ gates and
+$\Omega(N^{3}/\log^{9/2}N)$ wires, i.e.\ $\Omega(M^{5/4}/\mathrm{polylog}\,M)$ gates and $\Omega(M^{3/2}/\mathrm{polylog}\,M)$
+wires in the number $M=\binom N2$ of input bits. The bounds also hold under the promise that the graph is
+$\frac{N-1}{2}$-regular with exactly half of all edges. The proof stores the truth table of an Andreev-type address
+function on the \emph{edges} between two address classes, so that a graph on $N$ vertices carries a truth table of
+$\Theta(N^2)$ bits, and combines a Littlewood--Offord block-restriction lemma with counting of threshold circuits on few
+variables, in the style of Kane and Williams. We also record that every projection of a function $g$ into $K$-Clique
+forces small DNF and CNF size of $g$, and what this does and does not limit.
+\end{abstract}
+
+\section{Introduction}
+Depth-two threshold circuits are a frontier model for explicit lower bounds. Kane and Williams~\cite{KW16} proved that
+Andreev's function on $n$ inputs needs $n^{3/2-o(1)}$ gates and $n^{5/2-o(1)}$ wires in $\LTF\circ\LTF$; Chen, Tal and
+Wang~\cite{CTW26} recently obtained super-quadratic gate bounds for a function in a larger class. For NP-complete
+problems, known bounds of this kind are obtained by reductions. Projections of parity or inner product into Clique give
+exponential bounds in models with small weights~\cite{HMPST93,FKLMSS01}; the formalisation project~\cite{PNP} proves bounds
+of this type for Clique on regular graphs (its bound for arbitrary threshold circuits of depth two is $\Omega(\sqrt N)$
+gates). A direct projection of Andreev's function into Clique (Section~3) transfers the Kane--Williams bounds but only in the
+form $N^{3/2-o(1)}$ gates, because a graph on $N$ vertices can store an $n$-bit Andreev instance only for $n=O(N)$ when the
+truth table sits on vertices.
+
+\paragraph{Contribution.} (1) An unbalanced Andreev function whose truth table has $T=\Theta(N^2)$ bits and whose parity
+part has $\Theta(N)$ bits is a projection of $K$-Clique on $N$ vertices (Lemma~\ref{lem:proj}). (2) An elementary
+restriction lemma (Lemma~\ref{lem:A}) and its support refinement (Lemma~\ref{lem:Aprime}) give gate and wire bounds for this
+function in terms of $T$ and the block length $L$ (Theorems~\ref{thm:gates}, \ref{thm:wires}). (3) Consequences for Clique,
+with explicit constants, and their versions under the regular half-density promise (Section~6).
+Novelty caveat: the bound for the unbalanced function is in the spirit of~\cite{KW16} and may be implicit there; we did
+not have access to its full text. The new ingredient is the edge-storage projection.
+
+\section{Preliminaries}
+An $\LTF$ is $[\sum_i w_iz_i\ge\theta]$ with real $w,\theta$. An $\LTF\circ\LTF$ circuit has $s$ bottom gates on the inputs
+and one output $\LTF$ on the bottom gates (and possibly inputs); wires are the input occurrences of bottom gates.
+A \emph{projection} replaces each input by a literal or a constant; $\LTF\circ\LTF$ is closed under projections without
+increasing gates or wires (a negated literal is $1-z$; constants shift thresholds; parallel wires merge).
+$K$-Clique on $N$ vertices is the Boolean function of the $M=\binom N2$ edge indicators.
+
+For $k=k_1+k_2$ and $L\ge1$, the \emph{unbalanced Andreev function} is
+$A(x,a)=x[b_1][b_2]$ with $x\in\{0,1\}^{2^{k_1}\times 2^{k_2}}$, $a=(a_1,\dots,a_k)$, $a_i\in\{0,1\}^L$,
+$b_1=(\mathrm{par}(a_1),\dots,\mathrm{par}(a_{k_1}))$, $b_2=(\mathrm{par}(a_{k_1+1}),\dots,\mathrm{par}(a_k))$. Put
+$T=2^k$; the input length is $T+kL$.
+
+\section{Projections into Clique}
+\begin{lemma}\label{lem:proj}
+$A$ is a projection of $K$-Clique on $N=2^{k_1}+2^{k_2}+k(2L+1)$ vertices, $K=2+k(L+1)$.
+\end{lemma}
+\begin{proof}
+Vertex classes (each an independent set): $U_1=\{u^1_{b}\}$, $U_2=\{u^2_{b}\}$, and for each block $i$ and layer
+$j=0,\dots,L$ a class $\{v(i,j,\sigma)\}$ ($\sigma\in\{0,1\}$; only $\sigma=0$ at $j=0$). Cross-class pairs:
+$v(i,j,\sigma)v(i,j{+}1,\tau)$ is the literal $[\tau=\sigma\oplus a_{i,j+1}]$; $u^1_{b}v(i,L,\sigma)$ is
+$[\sigma=b_i]$ for $i\le k_1$ (symmetrically for $U_2$ and $i>k_1$); $u^1_{b_1}u^2_{b_2}$ is the literal
+$x[b_1][b_2]$; every other cross-class pair is an edge. There are $K$ classes, so a $K$-clique has one vertex per class;
+consecutive layers force the prefix parities of each block, the address vertices are then forced to $b_1,b_2$, and the
+edge between them is present iff $x[b_1][b_2]=1$. Conversely these choices form a clique.
+\end{proof}
+Taking $k_1=k_2=k/2$ and $L=\lfloor\sqrt T/k\rfloor$ gives $N\le4\sqrt T$, i.e.\ $T\ge N^2/16$, with parity part
+$kL\le\sqrt T$. (With a single address class carrying $x$ on edges to one walk vertex one gets the balanced Andreev function
+on $N=\Theta(n)$ vertices, which transfers~\cite{KW16} directly.)
+
+\begin{lemma}[DNF/CNF ceiling]\label{lem:ceiling}
+If $g$ is a projection of $K$-Clique on $N$ vertices, then $g$ has a DNF and a CNF with at most $\binom NK\le2^N$ terms.
+For Andreev-type functions this bounds the parity part: restricting $x$ to a unit vector shows that any DNF has
+$\ge2^{k(L-1)}$ terms, so $kL\le N+k$. It does not bound the truth-table size $T$ or any circuit size.
+\end{lemma}
+\begin{proof}
+Substitute into the DNF $\bigvee_{|S|=K}\bigwedge_{e\subseteq S}y_e$ and its dual CNF. For the second part,
+$A(e_b,a)=[\mathrm{par}(a_i)=b_i\ \forall i]$ has only full-width implicants and $2^{k(L-1)}$ satisfying assignments.
+\end{proof}
+
+\section{The restriction lemma}
+Let $R$ be the random restriction: $x$ uniform; in each block a uniformly random live position $j_i$; all other
+$a$-variables uniform. Then $A|_R(z)=x[b(z\oplus c)]$ for the parities $c$ of the fixed parts, a bijective relabelling of
+$x$; conditional on the $a$-part of $R$, $A|_R$ is a uniformly random function $\{0,1\}^k\to\{0,1\}$.
+
+\begin{lemma}\label{lem:A}
+For every $\LTF$ $g$ on $(x,a)$, $\Pr_R[g|_R\text{ non-constant}]\le 3k(k+1)/\sqrt L$.
+\end{lemma}
+\begin{proof}
+Write $g=[w\cdot x+v\cdot a\ge\theta]$, let $S$ be the contribution of the fixed variables, $M=\max_i|v_{j_i}|$ and
+$D=\sum_i|v_{j_i}|\le kM$. Given the live set, $g|_R$ is non-constant iff $S$ lies in an interval of length $D$
+determined by the live set; if $M=0$ it is constant. Split according to the block $i$ attaining $M$ (an event depending
+only on the live set). In that block, at least $\mathrm{rk}_i(j_i)-1$ fixed variables have weight $\ge M$, where
+$\mathrm{rk}_i(j)=|\{j':|v_{j'}|\ge|v_j|\}|$. Conditioning on all other fixed variables and writing bits as
+$(1+\epsilon)/2$, the Erd\H{o}s--Littlewood--Offord inequality bounds the probability that $S$ hits an interval of length
+$<M$ by $\binom m{\lfloor m/2\rfloor}2^{-m}\le m^{-1/2}$; the interval of length $D$ is covered by $k+1$ such intervals.
+The sorted position of a uniform $j_i$ is uniform on $\{1,\dots,L\}$ and $\mathrm{rk}_i(j_i)$ dominates it, so the
+contribution of block $i$ is at most $\frac1L\big(1+\sum_{p=2}^{L}\frac{k+1}{\sqrt{p-1}}\big)\le\frac{3(k+1)}{\sqrt L}$.
+Sum over $i$.
+\end{proof}
+
+\begin{lemma}\label{lem:Aprime}
+If $g$ has $f_i$ variables of block $i$ with non-zero weight, then
+$\Pr_R[g|_R\text{ non-constant}]\le\sum_i 3(k+1)\sqrt{f_i}/L$.
+\end{lemma}
+\begin{proof}
+As above; on the piece of block $i$ the live variable must lie in the support (otherwise all live weights vanish), and its
+position among the $f_i$ support variables sorted by weight gives $\frac1L(1+2(k+1)\sqrt{f_i})\le3(k+1)\sqrt{f_i}/L$.
+\end{proof}
+
+\begin{lemma}[counting]\label{lem:B}
+For $k\ge2$, at most $2^{Sk^2+k(S+k)+1}$ functions on $k$ bits are computed by $\LTF\circ\LTF$ circuits with $S$ bottom
+gates (the top gate may also read the inputs).
+\end{lemma}
+\begin{proof}
+There are at most $2^{k^2}$ threshold functions on $k$ bits ($k\ge2$), and a halfspace in $\mathbb R^{S+k}$ cuts $2^k$
+points in at most $2\sum_{i\le S+k}\binom{2^k-1}{i}\le2^{k(S+k)+1}$ ways.
+\end{proof}
+
+\section{Gate and wire bounds for the unbalanced Andreev function}
+\begin{theorem}\label{thm:gates}
+Every $\LTF\circ\LTF$ circuit computing $A$ has $s\ge\sqrt L\,(T-2(k+1)^2)/(6k^2(k+1)^2)$ bottom gates.
+\end{theorem}
+\begin{proof}
+Let $s'$ be the number of bottom gates of $C|_R$ that are not constant; $\mathbb E s'\le 3sk(k+1)/\sqrt L$ by
+Lemma~\ref{lem:A}. With probability $\ge\frac12$, $s'\le S:=2\,\mathbb Es'$, and then $A|_R$ is computed with $\le S$
+bottom gates. As $A|_R$ is uniform, $\frac12\le 2^{Sk^2+k(S+k)+1-T}$, so $S\ge(T-2(k+1)^2)/(k(k+1))$.
+\end{proof}
+
+\begin{theorem}\label{thm:wires}
+Every $\LTF\circ\LTF$ circuit with $s$ bottom gates and $W$ wires computing $A$ satisfies
+$\sqrt{s_1W}\ge L\,(T-2(k+1)^2)/(6k^{3/2}(k+1)^2)$, where $s_1\le\min(s,W)$ is the number of bottom gates reading some
+$a$-variable; in particular $W\ge L(T-2(k+1)^2)/(6k^{3/2}(k+1)^2)$.
+\end{theorem}
+\begin{proof}
+Gates without $a$-wires are constant under $R$. By Lemma~\ref{lem:Aprime} and Cauchy--Schwarz,
+$\mathbb Es'\le\frac{3(k+1)}{L}\sum_g\sum_i\sqrt{f_{g,i}}\le\frac{3(k+1)\sqrt k}{L}\sum_g\sqrt{f_g}\le
+\frac{3(k+1)\sqrt k}{L}\sqrt{s_1W}$; conclude as in Theorem~\ref{thm:gates}.
+\end{proof}
+For the balanced function ($T=kL$) Theorem~\ref{thm:gates} gives $n^{3/2}/\log^{9/2}n$ gates (Kane--Williams:
+$n^{3/2}/\log^3n$) but Theorem~\ref{thm:wires} only $n^2/\mathrm{polylog}$ wires (Kane--Williams: $n^{5/2}/\mathrm{polylog}$).
+
+\section{Consequences for Clique}
+\begin{corollary}\label{cor:clique}
+Every $\LTF\circ\LTF$ circuit deciding $K$-Clique on $N$-vertex graphs, $K\sim N/4$, has $\Omega(N^{5/2}/\log^{9/2}N)$ gates
+and $\Omega(N^3/\log^{9/2}N)$ wires. Explicitly, for the parameters $k_1=k_2=k/2$, $L=\lfloor2^{k/2}/k\rfloor$, $k$ even,
+$20\le k\le1000$: gates $\ge2^{-12.07}N^{5/2}/\log_2^{9/2}N$ and wires $\ge2^{-13.07}N^3/\log_2^{9/2}N$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:proj}, closure under projections, Theorems~\ref{thm:gates} and~\ref{thm:wires}; other $N$ by isolated
+vertices. The constants are evaluated exactly for each $k$ in the range (script \texttt{experiments/s31/r1102\_constants.py};
+the normalised values decrease to $2^{-12.06}$, $2^{-13.06}$).
+\end{proof}
+\begin{remark}
+The bounds are asymptotic: the gate bound exceeds $N$ from $\log_2N\approx21$ and exceeds the input length $M$ only from
+$\log_2N\approx79$; the wire bound exceeds $M$ from $\log_2N\approx35$ (same script).
+\end{remark}
+
+\paragraph{Regular half-density promise.} Let $G$ be the graph of Lemma~\ref{lem:proj}, padded with isolated vertices to
+$N_0\equiv0\pmod3$. Form $H$ on $V\times\{0,1\}\cup Z\cup Z'\cup\{w\}$, $|Z|=|Z'|=N_0$: for $p\ne q$, $p_0q_0$ and $p_1q_1$
+are edges iff $pq\in G$, and $p_0q_1,p_1q_0$ iff $pq\notin G$; twins are non-adjacent; $w$ is adjacent to all $p_a$; $Z$ to all
+$p_0$ and $Z'$ to all $p_1$; $Z$ and $Z'$ are disjoint unions of triangles, joined by an $(N_0-2)$-regular bipartite
+circulant. Every vertex has degree $2N_0=(N-1)/2$ with $N=4N_0+1$.
+\begin{theorem}\label{thm:regular}
+For $K\ge7$, $\omega(H)\ge K+3$ iff $A=1$. Hence Corollary~\ref{cor:clique} holds for $(K+3)$-Clique on
+$\frac{N-1}2$-regular $N$-vertex graphs with exactly half of all edges.
+\end{theorem}
+\begin{proof}
+Cliques meeting $Z$ are a clique of $Z$ ($\le3$ vertices) plus $\{p_0:p\in S\}$ for a clique $S$ of $G$; those meeting $Z$
+and $Z'$ contain no lifted vertex and have $\le6$ vertices. Other cliques are $w$ (possibly) plus $C_0\cup C_1$ where
+$C_0,C_1$ are cliques of $G$ with no edge between them. A walk vertex of $G$ has non-neighbours in at most two classes besides
+its own, so if $C_1$ contains a walk vertex then $|C_0|\le3$, and symmetrically; a side without walk vertices has
+$\le2$ vertices. Hence $|C_0|+|C_1|\le\max(6,\omega(G)+2)$ and all cliques avoiding $Z\cup Z'$ have
+$\le\max(7,\omega(G)+3)$ vertices. If $A=0$ then $\omega(G)\le K-1$ and every clique has $\le K+2$ vertices; if $A=1$,
+$Z$-cliques reach $K+3$.
+\end{proof}
+Checks: exhaustive or random-sample verification of Lemma~\ref{lem:proj} and Theorem~\ref{thm:regular} for small parameters
+(\texttt{experiments/s31/r1098\_unbalanced.py}, \texttt{r1101\_regular\_unbalanced.py}); exact rational checks of
+Lemma~\ref{lem:A} in 81 cases by an independent audit script.
+
+\section{Small-weight models}
+With an edge-partitioned projection of inner product into Clique on $6m$ vertices and Forster's sign-rank bound, a top
+threshold gate over $s$ threshold gates with integer weights $\le W$ deciding Clique needs
+$s\ge(2^{N/12}-1)/(8NW+1)$ (registry R243); sign-rank cannot reach $\LTF\circ\LTF$~\cite{CM17}.
+
+\section{Provenance and review status}
+Produced by an AI research session (Claude) of the math-research repository. All statements are PENDING AUDIT; one
+AI audit pass (run 58) found no gap in the proofs of Theorems~\ref{thm:gates} and~\ref{thm:wires}, corrected a false
+remark about a projection ceiling (now Lemma~\ref{lem:ceiling}, last sentence) and a vertex count. The Kane--Williams and
+Chen--Tal--Wang results are cited from their abstracts. Registry entries: R241--R247.
+
+\begin{thebibliography}{9}
+\bibitem{KW16} D.~M.~Kane, R.~Williams. Super-linear gate and super-quadratic wire lower bounds for depth-two and
+depth-three threshold circuits. STOC 2016; arXiv:1511.07860.
+\bibitem{CTW26} L.~Chen, A.~Tal, Y.~Wang. Super-quadratic lower bounds for depth-2 linear threshold circuits. ECCC
+TR26-039, 2026.
+\bibitem{HMPST93} A.~Hajnal, W.~Maass, P.~Pudl\'ak, M.~Szegedy, G.~Tur\'an. Threshold circuits of bounded depth. JCSS
+46(2), 1993.
+\bibitem{FKLMSS01} J.~Forster, M.~Krause, S.~V.~Lokam, R.~Mubarakzjanov, N.~Schmitt, H.~U.~Simon. Relations between
+communication complexity, linear arrangements, and computational complexity. FSTTCS 2001.
+\bibitem{CM17} A.~Chattopadhyay, N.~Mande. Weights at the bottom matter when the top is heavy. ECCC TR17-083.
+\bibitem{PNP} open-goat/pequalnp-proofs, Lean formalisation project, CircuitLowerBounds fronts L297--L299 (2026).
+\end{thebibliography}
+\end{document}

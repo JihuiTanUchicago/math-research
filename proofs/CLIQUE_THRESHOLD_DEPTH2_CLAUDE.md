@@ -328,3 +328,15 @@ R241 (transfer), R242, R243, R244 (i), R245, R246 is changed. Four bracketed ann
    both: <= max(9, omega(G) + 3) (a walk vertex of the Lemma 5 graph has non-neighbours in its own class and at most 2
    others; a side without walk vertices has at most 2 vertices); threshold K + 3 for K >= 7. Reproduced independently
    for (k1,k2,L) = (1,1,1) and (1,1,2), all inputs: omega(H) - K = 2 for A = 0 and 3 for A = 1, no degree violation.
+
+## 12. Round 1102: explicit constants; write-up
+
+Explicit constants (experiments/s31/r1102_constants.py, r1102_out.txt; log2 arithmetic, exact integers for N, L): for
+k1 = k2 = k/2, L = floor(2^(k/2)/k), N = 2^(k/2+1) + k(2L+1), even k in [20, 1000]:
+gates >= 2^(-12.07) N^(5/2) / log2(N)^(9/2) and wires >= 2^(-13.07) N^3 / log2(N)^(9/2) (minima over the range
+2^(-12.062), 2^(-13.062), the normalised values decrease to these limits). The gate bound exceeds N from k = 38
+(log2 N = 21.0) and exceeds M = C(N,2) only from k = 154 (log2 N = 79.0); the wire bound exceeds M from k = 66
+(log2 N = 35.0). So the statements are asymptotic in a strong sense.
+Write-up: papers/clique_threshold_depth2.tex (compiled, 0 errors), using the audit's tighter count for the regular
+padding (a walk vertex of the Lemma 5 graph has non-neighbours in at most 2 classes besides its own, giving
+max(7, omega(G) + 3)) and the corrected vertex count N = 2^k1 + 2^k2 + k(2L+1).

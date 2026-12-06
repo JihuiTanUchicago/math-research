@@ -1,0 +1,11 @@
+k=8: log2 N=6.17, log2(gate bound)=-7.87, log2(wire bound)=-5.87, log2(c_g)=-11.481, log2(c_w)=-12.566
+k=10: log2 N=7.07, log2(gate bound)=-5.74, log2(wire bound)=-3.29, log2(c_g)=-10.715, log2(c_w)=-11.795
+k=12: log2 N=8.02, log2(gate bound)=-4.12, log2(wire bound)=-1.17, log2(c_g)=-10.657, log2(c_w)=-11.715
+k=14: log2 N=9.03, log2(gate bound)=-2.47, log2(wire bound)=1.02, log2(c_g)=-10.754, log2(c_w)=-11.779
+k=16: log2 N=10.02, log2(gate bound)=-0.77, log2(wire bound)=3.23, log2(c_g)=-10.865, log2(c_w)=-11.877
+k=18: log2 N=11.00, log2(gate bound)=0.98, log2(wire bound)=5.47, log2(c_g)=-10.956, log2(c_w)=-11.968
+k=998: log2 N=501.00, log2(gate bound)=1200.08, log2(wire bound)=1449.58, log2(c_g)=-12.062, log2(c_w)=-13.062
+k=1000: log2 N=502.00, log2(gate bound)=1202.57, log2(wire bound)=1452.57, log2(c_g)=-12.062, log2(c_w)=-13.062
+min over even k in [20, 1000]: c_g = gates*log2(N)^4.5/N^2.5 >= 2^-12.062; c_w = wires*log2(N)^4.5/N^3 >= 2^-13.062
+gate bound > N first at k = 38 (log2 N = 21.0); gate bound > M first at k = 154 (log2 N = 79.0)
+wire bound > M first at k = 66 (log2 N = 35.0)

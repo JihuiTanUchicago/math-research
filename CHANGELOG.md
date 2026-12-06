@@ -2424,3 +2424,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 
 
 - Audit run 58 (2026-12-06): proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md audited (R241 to R246); false "ceiling" remark of R241 annotated, proof of the regular version of R243 completed for all m >= 3, misprint in the vertex count of Lemma 5 noted; R245, R246: no gap found. See audits/AUDIT_CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md.
+- Round 1102: papers/clique_threshold_depth2.tex/.pdf (self-contained note on R244-R247 with full proofs, tighter regular-padding count max(7, omega+3) from audit run 58, explicit constants 2^-12.07 (gates) and 2^-13.07 (wires) for even k in [20, 1000], thresholds where the bounds exceed N and M: experiments/s31/r1102_constants.py); registry wording of R241 (ceiling remark) and R244 (vertex count) corrected per audit run 58; README Highlights row added.
