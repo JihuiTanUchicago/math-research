@@ -757,3 +757,6 @@ Note on C1142 (round 1149): the refutation covers partite backgrounds (MC2); for
 
 ## C1151 (round 1151): density-mixture chain steps against monotone circuits
 Let P_i (resp. N_i) be G(m, p) plus a planted K_k (resp. plus the count-neutral switched gadget of proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 10), with p drawn from a window of width (log log n)^(-C) inside a range where G(m, p) has clique number < k. Is d_s(P_i, N_i) = O((log log n)^C / n) for all poly-size monotone circuits? Lemma SLS gives only the lower bound max slice mass ~ (log log n)^C / n. Status: OPEN (PENDING AUDIT of the setting).
+
+## C1152 (round 1152): band-hardness threshold of CLIQUE
+Let b*(m, k) be the least b such that some band of b consecutive edge-count slices has superpolynomial monotone band complexity for CLIQUE(m, k) (monotone circuits agreeing with CLIQUE on the band). Known: b* >= 2 (Berkowitz), b* <= C m (log m)^4.5 for k = (log m)^3 (R255 plus Lemma ASM, proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 11). Milestone B needs b* <= (log n)^(o(1)). Question: is b* = O(1)? In particular, is there a two-slice band with superpolynomial monotone complexity, and is that already equivalent to a negation-limited bound with log2 n - O(1) NOT gates? Status: OPEN.

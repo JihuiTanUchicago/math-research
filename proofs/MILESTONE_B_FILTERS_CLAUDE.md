@@ -290,3 +290,49 @@ negation-limited circuits).
 Open question for the next rounds (C1151). For density-mixture steps of width w = (log log n)^(-C), with count-neutral
 gadgets, is d_s(P_i, N_i) = O((log log n)^C / n) against poly-size monotone circuits? The slice trick gives only
 mu_i ~ (log log n)^C / n, so SLS does not refute it; a refutation must combine many slices monotonically.
+
+## 11. Round 1152: band simulation (Lemmas SAND, BB2, ASM, SLS-b)
+Setting. h is a general circuit (negations pushed to the inputs, size <= 2 s0) computing a MONOTONE f on all inputs;
+D_v is Berkowitz's monotone circuit obtained by replacing each literal NOT x_j by Th_v(x - e_j) := [sum_{i != j} x_i >= v].
+A band is a set of consecutive slices [w, w + b).
+Lemma SAND (sandwich). D_v = f on slice v, D_v <= f on slices below v and D_v >= f on slices above v.
+Proof. On |x| = u < v, Th_v(x - e_j) = 0 for every j (the others sum to <= u < v), so each replaced literal is <= the
+true NOT x_j; on |x| = u > v, Th_v(x - e_j) = 1 >= NOT x_j. The circuit is monotone in its literals and computes f with
+the true literals. []
+Lemma BB2 (black-box obstruction, exact). Let D_w, D_{w+1} be any monotone functions with the sandwich properties for
+f at w and w + 1, and let G be any set of monotone symmetric functions (functions of |x|). A monotone combination
+phi(D_w, D_{w+1}, G) agreeing with f on slices w and w + 1 exists iff NOT both of: (i) some x with |x| = w, f(x) = 1,
+D_{w+1}(x) = 0; (ii) some y with |y| = w + 1, f(y) = 0, D_w(y) = 1.
+Proof. On slice w the pair (D_w, D_{w+1}) equals (f, <= f), on slice w + 1 it equals (>= f, f); the only type that can
+need different values is (1, 0), which needs 1 on slice w (case (i)) and 0 on slice w + 1 (case (ii)); since every
+g in G is monotone in |x|, the symmetric part on slice w + 1 dominates that on slice w, so phi(1, 0, G(w)) = 1 forces
+phi(1, 0, G(w + 1)) = 1: no phi if (i) and (ii). If (ii) fails, phi = D_w works; if (i) fails, phi = D_{w+1} works. []
+Computation (experiments/s41/r1152_band_blackbox.py, output r1152_out.txt): n = 8, w = 3, 300 random monotone f with
+random sandwich functions; exhaustive search over all 7581 monotone phi of 5 variables (D_w, D_{w+1}, T_3, T_4, T_5):
+obstruction present in 138 trials, phi exists in 162, the two never coincide and never both fail (mismatch counter
+300/300 consistent with Lemma BB2). So two neighbouring slice simulators cannot be glued monotonically as black boxes
+in general; a monotone two-slice simulation must open the circuit (consistent with Fischer's construction, which spends
+one NOT gate per halving of the weight range).
+Lemma ASM (assembly). If for every j there is a monotone circuit G_j of size <= S agreeing with f on the band
+[j b, (j + 1) b), then f has a circuit of size O((n/b) S + n log n) with ceil(log2(n/b + 1)) NOT gates.
+Proof. f = OR_j (G_j AND Th_{j b} AND NOT Th_{(j+1) b}). The L = n/b thresholds Th_{jb} are a sorted chain; Fischer's
+inverter (Fischer 1975; Beals-Nishino-Tanaka size O(L log L)) produces all their negations with ceil(log2(L + 1)) NOT
+gates. []
+Corollary (band hardness thresholds). (a) With R255 (CLIQUE(m, (log m)^3) needs size 2^(Omega((log m)^(3/2))) with
+at most log2 m - 4.5 log2 log2 m - O(1) NOT gates), ASM gives: some band of width b >= C m (log m)^(4.5) (C an absolute
+constant) on which every monotone circuit agreeing with CLIQUE(m, (log m)^3) has size 2^(Omega((log m)^(3/2))) (the
+assembly overhead is polynomial). (b) Contrapositively, milestone B (superpolynomial size with log2 n - g(n) NOT gates,
+g = o(log log n)) implies that for every such g some band of width 2^(g(n) - O(1)) = (log n)^(o(1)) has superpolynomial
+monotone band complexity for CLIQUE; Berkowitz gives polynomial complexity for b = 1. So the band-hardness threshold b*
+of CLIQUE lies in [2, C sqrt(n) polylog n], and milestone B needs b* <= (log n)^(o(1)).
+Lemma SLS-b (SLS with cheap bands). If f agrees on a band B = [w, w + b) with a monotone circuit of polynomial size,
+then for every chain step eps_i >= (P_i[|x| >= w + b] - N_i[|x| >= w + b]) + (P_i[B, f = 1] - N_i[B, f = 1]).
+Proof. g = Th_{w+b} OR (Th_w AND G_B) is monotone, equals 1 above B, f on B, 0 below. []
+Consequence for C1151. A step whose f-difference is spread over n/(log log n)^C slices gains nothing from cheap bands of
+width b only if b <= (log log n)^(C') or the bands carrying the f-difference are band-hard: the ChatGPT witness must
+live on slices where CLIQUE has band complexity superpolynomial already at width (log log n)^(O(1)). Hence C1152 below
+is a necessary condition for both milestone B (Corollary (b)) and the C1151 programme.
+Bearing: direct (identifies the band-hardness threshold b* as the quantity milestone B is about; black-box gluing
+excluded by BB2). Literature: Lemma SAND and ASM are implicit in Berkowitz and Fischer (slice argument, inverter);
+BB2 and the corollary as stated were not found in this round's search (slice functions, negation-limited, Fischer,
+Beals-Nishino-Tanaka, Jukna); novelty uncertain, likely folklore for (a).

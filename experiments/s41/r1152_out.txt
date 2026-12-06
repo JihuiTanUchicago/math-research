@@ -1,0 +1,2 @@
+{'trials': 300, 'obstruction': 138, 'phi_exists': 162, 'mismatch': 0}
+(mismatch counts trials where phi exists AND obstruction present, or neither)
