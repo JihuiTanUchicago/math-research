@@ -943,3 +943,55 @@ Lemma DEC (R292).
 Verdict. R292: second AI audit: OPEN GAP in (c); (a), (b) no gap found. Section 71 bearing and CT63: second AI audit:
 ERROR (Proposition TT). What a later pass should look at: Proposition TT reread by someone else (it decides whether
 VTW with polylog-size hosts is a witness at all); a run on H_61 with large B; Section 80 (R293) and later.
+
+## Audit pass 2026-12-06 (run 76): Sections 80 to 85 (rounds 1221 to 1226; R293 SPG, R294 BT, R295 SLC, Proposition EC, C1225, R296 HYB)
+Audited version: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 7d1d302 (Sections 80 to 85 as of that commit).
+Scope: Sections 80, 83 (Lemma BT and bearing), 84, 85 read line by line and rederived; Sections 81, 82 and the
+computations of 83 and 85 read only (scripts r1222, r1223, r1223b, r1224, r1226 NOT rerun; F169 heuristic not checked;
+literature statements of Section 84 not checked against the papers; hypothesis (S) not examined).
+
+Findings.
+- Lemma SPG (R293) (a): OK. Checked: collapsing U1 never increases mu_U for |U| >= |U1|, U != U1 (terms are removed,
+  the new term U1 does not contain U), and decreases mu_U for U inside U1 because mu_(U1) >= theta_s >= 1.
+- SPG (b): OK after two clarifications (MINOR): union bound over all collapse steps with the telescoping events
+  {D^(j) = 1, D^(j-1) = 0}; at most S - 1 collapses in total. Janson step: link sets nonempty unless U is itself a
+  term (then the collapse does not change the function); Delta_link <= mu_U 2^w theta_(s+1) uses mu_(U+W) < theta_(s+1)
+  at the time of the collapse, which holds by (a)'s monotonicity; 2 (1 + 2^w theta) <= 2^(w+2) theta; exp(-C/4) =
+  delta/(4wS). The form exp(-mu^2/(2(mu + Delta))) with ordered-pair Delta is weaker than the standard one. No
+  numerical test: with the thresholds of the lemma a collapse needs mu_U >= 2^w * 4 log(4wS/delta), out of reach of
+  brute force; a test with lowered thresholds would not test the lemma.
+- SPG (c): OK (log(4/3) < 1).
+- SPG consequence 'Hence, with R288': GAP, OPEN. The grouping depends on (L, p); R288 needs one decomposition.
+  Same family as R292 (c). Details in the proof file, Auditor revision (run 76), item 1.
+- Section 81: MINOR ('about N/2 of each type' should be N pairs of each of about N/2 types). Conjecture, not audited.
+- Section 82: identities omega(H) = 1 + omega(N(0)) and the saturation criterion: OK. Numbers not rerun.
+- Lemma BT (R294): OK. Corollary exponent (k + 1)/2: OK. Bearing overstated (MINOR): Turan host T(N, k-1) satisfies
+  the BT requirement with B = 1 (checked by hand: (N/(k-1))^(k-2) cliques through each non-edge inside a part, none
+  through an edge); excluded only by a twin argument on parts.
+- Lemma SLC (R295): OK. Test: mode slc, 20000 random nested chains on cubes of dimension 2 to 4, T <= 6.
+- Sections 84 / 85 scale: ERROR. n = vertices there, n = variables in the definition of milestone B and of the
+  B-target. Correct per-slice target: (log n)^(o(1)) / C(n, 2). Auditor Lemma EW: max_theta advantage of edge-count
+  thresholds >= (E e(Y) - E e(X)) / N. For the planted clique this is C(k,2)(1 - E p)/N, Theta(log^2 n) times the
+  target: C1225 is false at the milestone-B scale, and as written it only reaches (1/2) log2 N negations.
+- Proposition EC: OK in its own notation; exact bound C(k,2)/(Delta (C(n,2) + 1)) for the mixture.
+- Lemma HYB (R296): identity and bound OK; 'polynomial slack' ERROR (artefact of the scale); at the right scale the
+  hypothesis needs C_n < 1.
+- k values of r1226 (26, 29, 31) and the first-order prediction 2 C(k,2)(1 - p)/(Delta (n - 1)) = 7.33, 4.57, 2.62:
+  recomputed by hand, agree with the quoted 7.23, 4.54, 2.65.
+
+Tests run.
+  python3 audits/scripts/audit_r1225_r1226_slice_scale.py slc
+    SLC: 20000 random instances, sum_i |E_Y m_i - E_X m_i| >= |Pr_Y[f=1] - Pr_X[f=1]| always; min slack -1.1e-16
+  python3 audits/scripts/audit_r1225_r1226_slice_scale.py ec      (3 s; exact binomial tails, Simpson in p)
+    n=100 k=21 N=4950  theta/N=0.55: adv=1.994e-01  N*adv=987.12   n*adv=19.942
+    n=200 k=23 N=19900 theta/N=0.55: adv=5.795e-02  N*adv=1153.17  n*adv=11.590
+    n=400 k=26 N=79800 theta/N=0.55: adv=1.840e-02  N*adv=1468.48  n*adv=7.361   (prediction 1.833e-02)
+    sum_theta adv = K(1 - E p) = 94.5, 113.9, 146.2 (Lemma EW)
+
+Verdict. R293: (a) to (c) second AI audit: no gap found; consequence with R288: second AI audit: OPEN GAP.
+R294: second AI audit: no gap found (bearing overstated). R295 Lemma SLC: second AI audit: no gap found; per-slice
+target and C1225: second AI audit: ERROR (scale; counterexample edge-count threshold at the milestone-B scale).
+R296: second AI audit: ERROR in the conclusion (no slack at the milestone-B scale); identity no gap found.
+What a later pass should look at: whether the research session intends C1225 at the (1/2) log2 N level (then it is
+not refuted, but it is not milestone B); Lemma EW against every later witness (compute E e(Y) - E e(X) first);
+the Turan example and a near-twin form of Proposition TT; rerun r1223 / r1224 with another seed.

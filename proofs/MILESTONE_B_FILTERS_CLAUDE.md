@@ -3140,7 +3140,7 @@ Lemma SPG. (a) After the procedure every nonempty U has mu_U(F_f) < theta_1 = (2
 (b) Pr[D_f = 0] >= Pr[D = 0] - delta / 4.
 (c) Lambda = sum_g Pr[E_g] <= lambda(D_f) <= 2 (log(1/delta) + 1)(1 + 2^w theta_1).
 Hence, with R288: disc <= C_max (2 (ell + 1)(1 + 2^w theta_1)) / (Delta n_H), C_max the largest orbital creation
-constant of the final (nested) groups. For constant width w, S = poly(n) and delta >= 1/n: Lambda = O(ell (log n)^w).
+constant of the final (nested) groups. [Auditor, run 76: GAP in this consequence (second AI audit: OPEN GAP): the collapsed grouping depends on (L, p) through mu_U and delta, while R288 needs one decomposition for all labels and all p; (a), (b), (c) at fixed (L, p): no gap found. See 'Auditor revision (run 76)', item 1.] For constant width w, S = poly(n) and delta >= 1/n: Lambda = O(ell (log n)^w).
 Proof. (a) When level s is processed every U with |U| = s and mu_U >= theta_s is collapsed, after which mu_U = 1 < theta_s
 (the only term containing U is U itself; later collapses at smaller levels only remove terms); theta_s is decreasing in s,
 so mu_U < theta_{|U|} <= theta_1 at the end. (b) D_f = 1 and D = 0 forces, for some collapsed U, [U subset of X] and no
@@ -3229,7 +3229,7 @@ with clique number of order k = Theta(log m). Random Cayley graphs on Z_N have c
 (2 + o(1)) log2 N with high probability (Green-Morris 2015), so the small-blob witness SBW: host = uniform random Cayley
 graph Cay(Z_N, A), A symmetric random, B = O(1) blobs, random blob labels, planted pair between non-adjacent blobs, is the
 only VTW-type candidate left. Differences: the orbitals of Cay(Z_N, A) are the single differences +-s (about N/2 of each
-type), so the orbital constants C_P are averages over random differences and should be 1 + O(N^(-1/2)) by concentration,
+type) [Auditor, run 76: MINOR: about N/2 types, N pairs of each], so the orbital constants C_P are averages over random differences and should be 1 + O(N^(-1/2)) by concentration,
 the twin obstruction costs a factor B = O(1), and the host is no longer explicit (random A; a fixed A is chosen once).
 Conjecture C1222 (OPEN_PROBLEMS): on SBW with B = O(1) and k = (2 - eps) log2 N, every monotone circuit of size
 2^(polylog) has discrepancy <= polyloglog(n) / n (the B-target), equivalently (H2) of CT63 with a random Cayley host.
@@ -3285,7 +3285,7 @@ planted pair satisfies both clique survival and the twin bound unless its host h
 through every non-edge and none through any edge: an extreme rooted elevation of K_(k-2) counts.
 Bearing: direct, negative: single-planted-pair blow-up witnesses are excluded in the regime of milestone B (k = Theta(log n),
 constant p, B = O(polyloglog)); the planted object must be a whole clique (many pairs), as in the Razborov / Rossman
-planted-clique distributions.
+planted-clique distributions. [Auditor, run 76: overstated on both sides. (i) BT + TT as proved do not exclude all hosts: the Turan host T(N, k-1) meets the BT requirement with B = 1; it fails only by a twin argument on its parts. (ii) A planted object with many new pairs is excluded at the milestone-B scale by the edge count (auditor Lemma EW). See 'Auditor revision (run 76)', items 2 and 3.]
 Closing summary of item 64 (rounds 1215-1224). Results: R287 (VLAM), R288 (VGRP), R289 (JHV), R290 (LW, (b) repaired by
 audit 75), R291 (SFV, (b) false; auditor SFV'), R292 (DEC, (c) open gap), R293 (SPG), R294 (BT). Failed: F168 (square-order
 hosts), F169 (group-level Janson), F170 (VTW with large blobs, auditor Proposition TT), F171 (random Cayley hosts, uniform
@@ -3315,7 +3315,7 @@ the hypothesis (S) 'each m_i is computed by a monotone circuit of size s_i <= po
 reduction gives a statement of this kind; the exact form must be read from the paper, not fetched here), Lemma SLC shows:
 if every monotone circuit of size poly(n) 2^(O(t)) has advantage < (1 - 2 eta) 2^(-t-1) between mu_X and mu_Y, then
 CLIQUE_k needs superpolynomial size with t negations. For t = log2 n - o(log log n) the per-slice target is
-advantage <= (log n)^(o(1)) / n (the B-target scale).
+advantage <= (log n)^(o(1)) / n (the B-target scale). [Auditor, run 76: ERROR of scale (second AI audit). Here n is the number of VERTICES, but Fischer's threshold and milestone B are in the number of variables N = C(n, 2) (the convention n = C(m, 2) of Sections 4 to 83): t = log2 N - o(log log N) gives the per-slice target (log n)^(o(1)) / n^2, and the B-target scale is polyloglog / N. With the target as written, the conditional theorem is about t = (1/2) log2 N negations only. At the correct scale C1225 is false (edge-count thresholds; auditor Lemma EW). See 'Auditor revision (run 76)', item 3.]
 Proposition EC (edge-count obstruction at fixed density). For mu_X = G(n, p) and mu_Y = G(n, p) + planted K_k with fixed
 p, the monotone threshold [e(x) >= C(n,2) p + c] has advantage Theta(min(1, k^2 / n)) (the planted clique adds
 (1 - p) C(k,2) edges in mean; the edge count has standard deviation Theta(n)), so for k = Theta(log n) the per-slice
@@ -3355,7 +3355,7 @@ influence at most C_n times the average), then advantage <= C(k,2) C_n / (Delta 
 per-slice target (log n)^(o(1)) / n holds as soon as C_n <= Delta n (log n)^(o(1)) / k^2. []
 So on the planted-clique witness the elevation of planted-edge influences may be as large as Delta n / k^2 (polynomial in
 n), whereas the single-pair witnesses of items 60-64 needed elevation at most polyloglog: the planted-clique target is
-weaker by a factor about n / polylog. (The comparison is between the hybrid measures H_j and G(n, p); a planted edge that
+weaker by a factor about n / polylog. [Auditor, run 76: ERROR, artefact of the vertex / variable confusion: at the milestone-B scale (log n)^(o(1)) / C(n, 2) the hypothesis needed is C_n <= Delta (log n)^(o(1)) / C(k, 2) < 1, which the edge count violates (its C_n is 1 - p). No slack; see 'Auditor revision (run 76)', item 3.] (The comparison is between the hybrid measures H_j and G(n, p); a planted edge that
 closes many partial cliques may be strongly elevated, which is exactly what CLIQUE-like circuits exploit.)
 Correction to C1225 (size class). C1225 as written ('size 2^polylog') is FALSE: the monotone circuit for CLIQUE_k has size
 O(n^k k^2) = 2^(O(log^2 n)) and advantage 1 - o(1). The per-slice target only needs monotone circuits of size
@@ -3386,3 +3386,71 @@ circuit whose planted-edge pivotal probability grows polynomially, which require
 (non-local, Rossman-type lower bound at advantage 1/n).
 Bearing: direct calibration for C1225 (no counterexample among local statistics; the open core is a correlation bound for
 polynomial-size monotone circuits at advantage n^(-1) (log n)^(o(1))).
+
+## Auditor revision (2026-12-06, second AI audit, run 76: Sections 80 to 85, rounds 1221 to 1226)
+Scope: Sections 80 to 85 (R293 SPG, F169 to F171, R294 BT, R295 SLC, Proposition EC, C1225, R296 HYB). Original text
+unchanged except for five bracketed annotations. Computations of Sections 81 to 83 and 85 were NOT rerun (r1226 numbers
+checked against an exact computation for the edge count only). Script: audits/scripts/audit_r1225_r1226_slice_scale.py.
+Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 76.
+1. Lemma SPG (R293). (a), (b), (c) at fixed (L, p): no gap found, with two clarifications of the proof of (b):
+   (i) the union bound is over ALL collapse steps (a core collapsed at level s may be absorbed later, and the links of
+   a later core contain earlier cores, whose presence does not give D = 1): with F^(j) the family after j collapses,
+   {D^(j) = 1, D^(j-1) = 0} is contained in {U_j in X, no link set of F^(j-1) at U_j in X}, and the events telescope;
+   (ii) each collapse removes at least two terms and adds one (mu_U >= theta_s > 1 needs two terms, or U itself is a
+   term and then nothing changes), so there are at most S - 1 collapses in total; level w is never collapsed.
+   The consequence 'Hence, with R288: disc <= ...' has a GAP (second AI audit: OPEN GAP). The procedure is run on the
+   product measure given (L, p): mu_U, delta, hence the set of collapsed cores and the groups, depend on L and on p.
+   R288 (VGRP) is a statement about ONE decomposition D = OR_g E_g, label-averaged creation rates and the integral of
+   d Lambda / dp; a decomposition that changes with L has no orbital constants C_g(H), and one that changes with p has no
+   Russo identity for the group count. This is the gap of R292 (c) (run 75, item 8) in a stronger form. A
+   label-independent variant (collapse with respect to the dominating measure 'every pair present with probability p1')
+   gives a fixed grouping, but then (c) bounds Lambda by log(1/delta^+), delta^+ = Pr[D = 0] under the dominating
+   measure, which is not controlled by delta. What is proved: for each fixed (L, p), a grouping of D with
+   Lambda_(L,p) <= 2 (ell + 1)(1 + 2^w theta_1). What is missing: a single grouping valid for most L and all p in the
+   window, or a version of R288 for (L, p)-dependent groupings.
+2. Lemma BT (R294): no gap found (first moment; with random blob labels read B = m / |H| and p = p1; the product of
+   k - 2 blob sizes has mean at most B^(k-2) by negative correlation). Exponent (C(k,2) - 1)/(k - 2) = (k + 1)/2: OK.
+   The bearing 'single-planted-pair blow-up witnesses are excluded' is not proved in that generality (MINOR,
+   overstatement): the Turan graph H = T(N, k - 1) is K_k-free, no edge lies in a K_k, and every non-edge hh' inside a
+   part lies in (N/(k-1))^(k-2) k-cliques of H + hh', so the BT requirement B^(k-2) N_k >= c p^(-(k-2)(k+1)/2) holds
+   with B = 1 as soon as N/(k-1) >= c' p^(-(k+1)/2), that is k <= 2 log_(1/p) N - O(log log N). That host is excluded
+   only by the twin argument applied to its parts (vertices of one part are mutually certifiable twins: blobs of size
+   N/(k-1) in disguise), which is Proposition TT for a coarser twin structure and is not covered by 'B = O(polyloglog)'.
+   Correct summary: BT + TT exclude random-like hosts and polylog-size hosts; a general exclusion needs TT stated for
+   classes of near-twins (codegree-certifiable classes) rather than for blobs.
+3. Sections 84 and 85: scale ERROR (second AI audit: ERROR), and C1225 is false at the scale milestone B needs.
+   (i) Convention. From Section 4 to Section 83, n = C(m, 2) is the number of pair variables (m vertices), milestone B
+   is 'log2 n - o(log log n) NOT gates' in that n (Fischer's threshold is log2 of the number of inputs), and the
+   B-target is polyloglog(n)/n in that n. Sections 84 and 85 write G(n, p) with n VERTICES and keep 't = log2 n -
+   o(log log n)' and the target '(log n)^(o(1)) / n'. In the number of variables N = C(n, 2) these are
+   t = (1/2) log2 N + O(1) and a target of about N^(-1/2). So Lemma SLC + (S) + C1225 as written would give a
+   superpolynomial bound with about HALF of Fischer's number of negations, not milestone B, and the entry of
+   OPEN_PROBLEMS 'With R295 and hypothesis (S) it implies milestone B' is not correct.
+   (ii) Auditor Lemma EW (edge-weight obstruction; no coupling, no computation). For any two laws mu_X, mu_Y on
+   graphs with N pair variables, the monotone thresholds Th_theta = [e(x) >= theta], theta = 1, ..., N, satisfy
+       sum_theta (E_Y Th_theta - E_X Th_theta) = E e(Y) - E e(X),   so   max_theta advantage >= (E e(Y) - E e(X)) / N.
+   Proof: sum_theta 1[e >= theta] = e. [] Thresholds have polynomial-size monotone circuits. Hence a witness pair
+   meets a per-slice target tau / N only if E e(Y) - E e(X) <= tau; for milestone B, tau = (log N)^(o(1)).
+   (iii) For the planted-clique mixture E e(Y) - E e(X) = C(k, 2)(1 - E p) = Theta(log^2 n) for k = Theta(log n), so at
+   the scale of milestone B the edge-count threshold alone beats the target by a factor Theta(log^2 n / (log n)^(o(1))),
+   and under the mixture by a further 1/Delta: exact values N * advantage = 987 (n = 100, k = 21), 1153 (n = 200,
+   k = 23), 1468 (n = 400, k = 26) at theta = 0.55 N, equal to C(k,2)(1 - p)/Delta up to 5 percent (script, mode ec; the
+   last agrees with the 7.23 to 7.33 of r1226 after multiplying by (n - 1)/2). In negations: the planted-clique mixture
+   with Lemma SLC can only serve t <= log2 N - 2 log2 k + O(1), a deficit of 2 log2 log n, outside milestone B
+   (deficit o(log log n)); this is the precision requirement of Lemma SCALE (Section 4) and of Theorem BAND (R262) again.
+   (iv) Lemma HYB (R296): the identity and the bound advantage <= C(k,2) C_n/(Delta C(n,2)) are correct. The
+   conclusion 'polynomial slack' is the artefact of (i). At the milestone-B scale HYB needs C_n <= Delta
+   (log n)^(o(1)) / C(k, 2) < 1, i.e. planted-edge influences BELOW the average by a factor k^2, false for the edge count
+   (every hybrid step of a monotone function is >= 0; there is no cancellation across planted edges). The paragraph
+   'Relation to the pair B-target' of Section 84 (pair target (log n)^(o(1))/(k^2 n) needed) is the correct reading,
+   and Lemma EW shows it cannot hold.
+   (v) Lemma SLC (R295) itself: no gap found (20000 random instances, script mode slc; in fact Pr_Y[f = 1] -
+   Pr_X[f = 1] = sum_i (-1)^(i+1) (E_Y m_i - E_X m_i) directly). Proposition EC: correct in vertex notation
+   (mixture advantage <= C(k,2)/(Delta (C(n,2) + 1)), exact, since the p-integral of a binomial point mass over [0, 1]
+   is 1/(N + 1)); only its comparison with the target is affected by (i). Hypothesis (S) remains a hypothesis.
+   (vi) Consequence for the choice of witness: by BT (with item 2) a single planted pair fails on blow-ups, and by EW
+   a planted object adding more than (log n)^(o(1)) pairs in mean fails at the edge count. What is left for the slice
+   route at milestone-B scale: Y = X plus (log n)^(o(1)) pairs in mean (for instance completing a nearly complete
+   k-set already present in X, which is a different X), or laws with E e(Y) = E e(X) that are not of the form
+   Y >= X. Not analysed further (audit finding).
+

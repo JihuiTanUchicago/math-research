@@ -149,7 +149,8 @@ that is not an auditor commit.
 | 26c-42f | MILESTONE_B_FILTERS_CLAUDE.md Section 70 (round 1211: Lemma VLAM, R287) | done | 2026-12-06 | version of commit c5d4ce7 | no gap found; rederived; three MINOR points (1 + O(v^2 |H|/m) factor, non-injective homs, denominator = all neighbours); constants recomputed for four of five hosts | p = 233; patterns on 5+ vertices and near K_(k-1) |
 | 26c-42g | MILESTONE_B_FILTERS_CLAUDE.md Sections 71 to 78 (rounds 1212 to 1219: VGRP R288, JHV R289, LW R290, SFV R291, Theorem CT63; computations 71, 73, 75 not rerun) | done | 2026-12-06 | blob ac5e8a05b7 before the auditor revision of run 75 (HEAD 7af845c) | R291 (b) ERROR (position bound rho_pet false: 1.51 against 1.25 at p = 109, also p = 89, 97; balanced labels do not factorise), repaired by auditor Lemma SFV' (factor (1 - q)^(-|Z_i|)); R290 (b) gap repaired (extra factor e^(2 |V_j| lambda_*)); R288, R289, R290 (a) no gap found; CT63 rests on an unverified transfer of R268 / R269 | reread SFV' and LW (b) repairs; finite-B check of the sfvc design; group-level violation of SFV (d); R268 / R269 on VTW; r1215 / r1216 with Lambda(p1) - Lambda(p0) |
 | 26c-42h | MILESTONE_B_FILTERS_CLAUDE.md Section 79 (round 1220: Lemma DEC, R292) and a test of CT63 / Section 71 | done | 2026-12-06 | Section 79 as of commit ccdb95b | R292 (c) OPEN GAP (VGRP is not pointwise in L; needs the constant restricted to {delta >= delta0}); (a), (b) no gap found; auditor Proposition TT (twin transfer): f = OR_u' (x_(u'v) AND codeg(u,u') >= theta) has Delta n_H disc of order B, so (*) / the B-target fail on VTW unless B = O(polyloglog); CT63 vacuous for polylog-size hosts; bearing of Section 71 false | Proposition TT reread; run on H_61 with large B; how later rounds react |
-| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 79 (rounds from 1221: R293 SPG, F169) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-42i | MILESTONE_B_FILTERS_CLAUDE.md Sections 80 to 85 (rounds 1221 to 1226: R293 SPG, F169 to F171, R294 BT, R295 SLC, Proposition EC, C1225, R296 HYB; computations not rerun) | done | 2026-12-06 | Sections as of commit 7d1d302 | R293 (a)-(c) no gap found, consequence with R288 OPEN GAP (grouping depends on (L, p)); R294 no gap found, bearing overstated (Turan host); R295 SLC no gap found but per-slice target ERROR (n = vertices instead of variables; C1225 false at milestone-B scale by auditor Lemma EW: edge-count advantage >= (E e(Y) - E e(X))/N); R296 conclusion ERROR (no slack) | reaction of the research session to EW; near-twin form of TT; rerun r1223 / r1224 |
+| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 85 (rounds from 1227) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -1195,3 +1196,20 @@ that is not an auditor commit.
   Lesson: (4) for every witness built from classes of interchangeable vertices, test 'transfer' functions: certify
   class membership monotonically (largest codegree) and put the literal on a class-mate of the fixed vertex.
   Next (corrected): row 26c-42 = Section 80 (R293 SPG) and later, then as above.
+
+- 2026-12-06, run 76: new since run 75: rounds 1221 to 1226 (item 64 closed, item 65: planted-clique slice target). One
+  file (six sections). Row 26c-42i: Sections 84 / 85 scale ERROR (n = number of vertices, while milestone B and the
+  B-target are in the number of variables: the per-slice target is (log n)^(o(1))/C(n, 2), not /n); auditor Lemma EW
+  (sum over thresholds of the edge-count advantage = E e(Y) - E e(X)) refutes C1225 at that scale (factor log^2 n) and
+  removes the 'polynomial slack' of R296; R293 consequence with R288 OPEN GAP ((L, p)-dependent grouping); R293
+  (a)-(c), R294, Lemma SLC no gap found; BT bearing overstated (Turan host). Computations r1222 to r1226 not rerun.
+  Short entries appended to AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md.
+  Script: audits/scripts/audit_r1225_r1226_slice_scale.py (modes ec, slc; reusable: tail(M, a, p) exact binomial tail,
+  exact threshold advantage under a density mixture).
+  Setup: repository already cloned; 'git checkout -B main origin/main'; add_repo not available.
+  Lesson: (1) at every change of witness check what 'n' is (vertices m or variables C(m, 2)) before comparing with
+  log2 n negations or with polyloglog/n; (2) for any pair of laws compute E e(Y) - E e(X) first: it must be
+  (log n)^(o(1)) (Lemma EW); (3) a grouping lemma proved 'given (L, p)' cannot be plugged into R288.
+  Next: row 26c-42 (Section 86 and later rounds) first, then row 26c-34 (ChatGPT notes, two per run; start with
+  MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row
+  26c-5 and items 27 to 29.
