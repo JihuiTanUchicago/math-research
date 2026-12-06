@@ -1026,3 +1026,10 @@ thresholds has discrepancy of order B / (Delta n_H) on a VTW blow-up with blob s
 cyclotomic hosts (|H| = polylog m) B = m / polylog m and Theorem CT63 is vacuous. The DNF lemmas R288-R293 stay valid but
 cannot rescue the witness: the obstruction is a depth-3 threshold function, not a small-pattern DNF. Remaining regime:
 B = O(1) on random Cayley hosts (C1222).
+
+## F171 (round 1223): small-blob witness on random Cayley hosts (C1222, item 64)
+On random Cayley graphs Cay(Z_N, A) (density 1/2), a uniformly random non-edge difference completes an (omega + 1)-clique
+for only about 1% of differences at N = 307-401 (r1223), so uniform planting is not a witness; restricting the planted
+pair to the saturated class (0-37 differences per host, empty for 5 of 24 hosts, r1223b) elevates rooted counts (K4 - e
+ratio up to 1.732 against the edge-difference average). Saturation and non-elevation conflict on random hosts; with
+F170 this exhausts the VTW-type witnesses of items 63-64. C1222 is withdrawn in the uniform-planting form.

@@ -1,0 +1,24 @@
+N=211 rep=0 omega=8: saturated differences 14/57; codeg ratio 0.972-1.280, K4-e ratio 0.864-1.573
+N=211 rep=1 omega=9: saturated differences 2/55; codeg ratio 1.105-1.257, K4-e ratio 1.212-1.578
+N=211 rep=2 omega=8: saturated differences 0/57; none
+N=211 rep=3 omega=7: saturated differences 12/62; codeg ratio 0.862-1.293, K4-e ratio 0.795-1.732
+N=251 rep=0 omega=8: saturated differences 9/72; codeg ratio 1.072-1.305, K4-e ratio 1.148-1.614
+N=251 rep=1 omega=10: saturated differences 7/61; codeg ratio 0.901-1.218, K4-e ratio 0.888-1.514
+N=251 rep=2 omega=10: saturated differences 0/62; none
+N=251 rep=3 omega=8: saturated differences 8/71; codeg ratio 1.056-1.236, K4-e ratio 1.155-1.612
+N=307 rep=0 omega=12: saturated differences 6/68; codeg ratio 0.973-1.166, K4-e ratio 0.908-1.331
+N=307 rep=1 omega=10: saturated differences 6/77; codeg ratio 0.942-1.184, K4-e ratio 0.881-1.410
+N=307 rep=2 omega=12: saturated differences 2/71; codeg ratio 1.054-1.111, K4-e ratio 1.132-1.247
+N=307 rep=3 omega=9: saturated differences 3/87; codeg ratio 1.031-1.155, K4-e ratio 1.069-1.395
+N=353 rep=0 omega=12: saturated differences 37/79; codeg ratio 0.904-1.130, K4-e ratio 0.818-1.260
+N=353 rep=1 omega=11: saturated differences 1/88; codeg ratio 0.947-0.947, K4-e ratio 0.901-0.901
+N=353 rep=2 omega=10: saturated differences 1/95; codeg ratio 1.018-1.018, K4-e ratio 1.082-1.082
+N=353 rep=3 omega=9: saturated differences 5/105; codeg ratio 0.956-1.154, K4-e ratio 0.834-1.342
+N=401 rep=0 omega=11: saturated differences 29/98; codeg ratio 0.881-1.175, K4-e ratio 0.764-1.375
+N=401 rep=1 omega=13: saturated differences 0/101; none
+N=401 rep=2 omega=10: saturated differences 1/109; codeg ratio 0.944-0.944, K4-e ratio 0.903-0.903
+N=401 rep=3 omega=12: saturated differences 1/110; codeg ratio 1.175-1.175, K4-e ratio 1.420-1.420
+N=449 rep=0 omega=12: saturated differences 2/115; codeg ratio 1.010-1.010, K4-e ratio 1.010-1.014
+N=449 rep=1 omega=15: saturated differences 5/98; codeg ratio 0.898-1.090, K4-e ratio 0.808-1.200
+N=449 rep=2 omega=12: saturated differences 0/112; none
+N=449 rep=3 omega=12: saturated differences 12/111; codeg ratio 0.958-1.072, K4-e ratio 0.902-1.159
