@@ -451,10 +451,23 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    Outcome (round 1126): R259 (depth via perfect matching), R260 (tight halving frontier log2 n - (1 + o(1)) log2 log2 n
    for depth and formulas), F146 (halving is a self-reduction: the residual NOT gates are equivalent to general lower
    bounds for the inner function). Next item chosen in round 1127.
-52. ACTIVE from round 1127 (budget 10 rounds, 1127-1136): monotone lower bounds for slice functions. Topic check: on
+52. CLOSED EARLY (round 1131, 4 of 10 rounds) from round 1127 (budget 10 rounds, 1127-1136): monotone lower bounds for slice functions. Topic check: on
    slices negation is powerless (Berkowitz/Valiant: monotone size <= O(size) + O(n log^2 n)), so a superpolynomial
    monotone lower bound for a slice of an NP function is equivalent to NP not in P/poly; all known monotone methods fail
    on slices (Wegener). The item determines exactly where approximation, lifting/KW and restriction arguments fail on a
    single slice, and looks for a slice-compatible measure (balanced test pairs on one weight). Direct bearing. Notes:
    proofs/SLICE_FUNCTIONS_CLAUDE.md; experiments/s34.
+   Outcome (round 1131): exact SAT check (L_mon = L on all 2-slices on 4 variables); Lemma CS (CLIQUE slices with
+   e <= C(k,2) + O(k) or e >= t(m, k-1) are polynomial; hard slices only in the middle range); F147 (approximation method
+   with balanced test pairs fails on dense slices: inexact AND for clique indicators, discard error vs robust-sunflower
+   budget for edge monomials); F148 (lifting / KW: on a slice the monotone KW game is the general KW game on equal-weight
+   pairs up to O(log^2 n), and constant-weight encodings turn monotone complexity into general complexity). Barrier
+   picture: both modern monotone technique families reduce on slices to the general problem.
+53. ACTIVE from round 1131 (budget 10 rounds, 1131-1140): the equal-weight KW game of the middle CLIQUE slice as a
+   concrete KRW-type target. Topic check: by LW1 the formula depth of a CLIQUE slice equals the communication complexity
+   of finding a differing edge (present in the clique side, absent in the k-free side) between two graphs with the same
+   edge count; an omega(log n) lower bound for a middle slice would give NP not in NC1. The item studies lower-bound
+   measures for this specific game (fooling sets, rectangle/rank measures, information complexity under natural
+   distributions such as planted clique vs random k-free graphs), computes small cases exactly, and identifies which
+   measure could exceed the known (3 - o(1)) log n formula-depth frontier. Direct bearing (P vs NC1 route).
 

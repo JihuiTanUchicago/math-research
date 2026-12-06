@@ -1,0 +1,4 @@
+m=5 k=3 e=4 n=10: |X|=70 |Y|=140 (searched 70x140) fooling set size=7 -> KW depth >= ceil(log2 S)=3; trivial upper bound ceil(log2 n)+ O(log^2 n)-type; note log2 n=3.32
+m=5 k=3 e=5 n=10: |X|=180 |Y|=72 (searched 180x72) fooling set size=8 -> KW depth >= ceil(log2 S)=3; trivial upper bound ceil(log2 n)+ O(log^2 n)-type; note log2 n=3.32
+m=6 k=3 e=6 n=15: |X|=3445 |Y|=1560 (searched 600x600) fooling set size=7 -> KW depth >= ceil(log2 S)=3; trivial upper bound ceil(log2 n)+ O(log^2 n)-type; note log2 n=3.91
+m=6 k=3 e=7 n=15: |X|=5775 |Y|=660 (searched 600x600) fooling set size=7 -> KW depth >= ceil(log2 S)=3; trivial upper bound ceil(log2 n)+ O(log^2 n)-type; note log2 n=3.91
