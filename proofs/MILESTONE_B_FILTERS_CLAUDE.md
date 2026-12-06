@@ -4139,8 +4139,15 @@ phi' ~ sqrt(M) phi_N(z)/sqrt(q(1-q)) >= 1 while |z| <= sqrt(log M), so L = 1 and
 sqrt(log M): computed 1.1698 at M = 400, theta = 200, q = 0.44 (z about 2.4; prediction 2.4 * 0.496 = 1.19), versus 0.4590 at M = 100,
 theta = 50. (The value 1.2164 at M = 400, theta = 100, q = 0.69 in r1245_out.txt is a precision artefact: phi is within 1e-70 of 1
 there and 60 digits do not resolve its derivatives.) F176.
+    [Auditor note, run 79: MINOR. The value 0.4590 at M = 100, theta = 50 is the C1243'' ratio (r1245_Lpp_out.txt); the C1243' ratio
+    there is 0.9702 on the author's grid (r1245_out.txt), 1.0004 on a grid of step 0.001. The growth of the C1243' ratio for
+    theta = M/2 recomputed from closed forms: 1.0004 (M = 100), 1.1698 (400), 1.3067 (1600), 1.4335 (6400). F176 stands.]
 (2) Corrected Conjecture C1243''. |phi''(q)| q (1 - q) <= C phi'(q) sqrt(M (1 + log^+(M / phi'(q)^2))).
 For thresholds: in the Gaussian range M/phi'^2 is about e^(z^2) q(1-q)/(2 pi), so the ratio is about |z| sqrt(q(1-q))/sqrt(1 + z^2) <= 1/2;
+    [Auditor note, run 79: MINOR misprint. M/phi'^2 is about 2 pi q(1-q) e^(z^2) (phi_N(z)^(-2) = 2 pi e^(z^2)); checked at
+    M = 6400, theta = 3200, q = 0.48: 40873 against 44640, while the printed expression gives 1131. The ratio is then about
+    |z| sigma / sqrt(1 + log^+(2 pi sigma^2 e^(z^2))), still at most 1/2 up to lower-order terms (computed maxima up to
+    M = 25600: 0.4973).]
 in the large-deviation range the ratio is |x - q| / sqrt(2 KL(x || q)) up to lower-order terms (x = theta/M), at most 1/2 by Pinsker.
 For AND of M bits at constant q the ratio is about (1 - q)/sqrt(2 log(1/q)): bounded.
 Exhaustive over all monotone functions with M <= 6: max ratio 0.3023, 0.3722, 0.4016, 0.4171, 0.4263 (M = 2..6).
@@ -4166,6 +4173,18 @@ i.e. |phi''| q(1-q) <= C' M phi' sqrt(log): the order M of Lemma STAR (b), not s
 the sign cancellation that C1243'' needs (for thresholds the level-2 coefficients all have the same sign but their sum is only
 sqrt(M) times W_1 because each is of size W_1 / M^(3/2) ... the cancellation is between the number of pairs and their size, which
 Cauchy-Schwarz over C(M,2) pairs does not see). A signed level-2 inequality is needed.
+    [Auditor note, run 79: ERROR in this explanation (the general statement 'the chain as written gives only order M' stands).
+    For thresholds all level-2 coefficients are EQUAL, so Cauchy-Schwarz over the C(M,2) pairs is an equality and loses
+    nothing. The factor sqrt(M) is lost in the step sum_i ghat(i)^2 <= W_1^2: for thresholds sum_i ghat(i)^2 = W_1^2 / M.
+    Keeping the true level-1 weight W^1 = sum_i ghat(i)^2 = sigma^2 sum_i Inf_i^2, the same route gives
+        |phi''| q(1-q) <= 2 sqrt(K_T) M sqrt( W^1 log(e / W^1) ),
+    and when all ghat(i) are equal (symmetric or transitive functions, in particular degree thresholds, the motivating case)
+    this is 2 sqrt(K_T) sigma sqrt(M) phi' sqrt(1 + log(M / (sigma^2 phi'^2))): the form of C1243'' up to log(1/sigma^2) inside
+    the logarithm, conditional on the q-biased Talagrand constant K_T. So 'any route through squared level-2 weight loses the
+    sign cancellation' is false for equal-influence functions; in general the route loses the factor
+    sqrt(M sum_i Inf_i^2) / sum_i Inf_i, between 1 and sqrt(M). Check (audit script, mode tal): for thresholds, M = 100 to
+    102400, |sum_2| / (M sqrt(W^1 log(e/W^1))) stays bounded (1.76 down to 0.52), while the F177 chain is off by sqrt(M) exactly.
+    See Auditor revision, run 79, item 3.]
 Computation (experiments/s41/r1246_random_dnf.py, r1246_out.txt; random monotone DNFs and CNFs with up to 3M terms of random widths,
 M = 12 (150 functions), 16 (150), 20 (60), exact level counts over all 2^M points): worst C1243'' ratio 0.4447 (M = 12), 0.4480 (16),
 0.4125 (20), all at width-1-dominated (OR / AND-like) functions; below the exhaustive M <= 6 maximum 0.4263 only slightly above it.
@@ -4234,3 +4253,52 @@ phi'(p) < 1e-30 have N|defect| <= 8.09e-25 throughout. So the theorem is asympto
 rate (Section 99 to 101): the window factor exp(2 eta sqrt(u)) decreases with n but is far from 1 at computable n for kappa = 30.
 Bearing: direct. Single-star (SPR) is now proved modulo the standard q-biased level-1 inequality (LV1), uniformly over all monotone
 single-star functions; the remaining parts of (SPR) are the multi-vertex measure change MC' (R304) and hypothesis (S).
+
+    [Auditor note, run 79: (1) Theorem PL1: no gap found; the constant C = sqrt(C_0) suffices for phi' <= 1. (2) LV1 can hold
+    only with C_0 >= 1 (slices [Bin(m, 1/2) = k], the pivot indicators of thresholds: the quotient tends to 2 min(q, 1-q);
+    AND of m bits gives 1/(2 ln 2)), so the empirical 0.6377 is not the constant. (3) The 'Open' question is settled at the level of
+    R307 AS STATED: log(eM/phi') <= 1 + log M + log^+(1/phi'), which is not larger than the bound 1 + log n + 2 log^+(1/phi') used in
+    Section 105, so PL1 with LV1 gives the conclusion of Proposition D2S (RCH relative condition once sqrt(n) >= C' kappa^3
+    sqrt(log n) / (tau Delta), same window restriction) without C1243''. Whether sqrt(log n) in that condition is affordable
+    is a question about R307 itself, not about PL1. See Auditor revision, run 79, items 4 and 5.]
+
+## Auditor revision (2026-12-06, second AI audit, run 79: Sections 103 to 107, rounds 1243 to 1247)
+Scope: Sections 103 to 107 (R307 Proposition D2S, C1243 / C1243' / C1243'', F175, F176, R308 Lemma FD2, F177, R309 Theorem PL1).
+Original text unchanged except for four bracketed annotations (Sections 105 (two), 106, 107). Author scripts r1244 to r1247
+need numpy / mpmath and were not rerun; the M = 6 exhaustive values, the random DNF/CNF values of r1246 and the values of
+r1247 were NOT recomputed. Script: audits/scripts/audit_r1243_r1247_second_derivative.py (modes exact, exh, lv1, thr, tal,
+slice). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 79.
+1. Section 103, Proposition D2S (R307): the arithmetic from Lemma STAR (a) is right ((1/2) a^3 (1 - a)(1 - p')^2 N =
+   kappa^3 (1 - p')^2 (1 - a) / (4 n), times sqrt(M)); conditional on the conjecture, with the window restriction of run 78.
+   Part (a) (orders of local triangle counts and codegrees) was checked by hand only. MINOR: the registry row of R307 still
+   prints sqrt(log(e/phi')) next to C1243''; with C1243'' the factor is sqrt(1 + log^+(n/phi'^2)).
+2. Sections 104, 105 (C1243', C1243'', F175, F176): exhaustive maxima for M = 2 to 5 reproduced exactly (C1243': 0.4088,
+   0.5319, 0.5866, 0.6142; C1243'': 0.3023, 0.3722, 0.4016, 0.4171). Thresholds from closed forms (phi' = M C(M-1, theta-1)
+   q^(theta-1) (1-q)^(M-theta), phi''/phi' = (theta-1)/q - (M-theta)/(1-q); no cancellation): 1.1698 at M = 400, theta = 200,
+   q = 0.44 confirmed; C1243'' maxima 0.4590 (M = 100, theta = 50), 0.4905 (400, 300), 0.4903 (400, 100) confirmed, the two
+   artefact values of r1245 are indeed artefacts. Two MINOR points annotated in Section 105 (a misquoted comparison value;
+   2 pi misplaced in M/phi'^2). The formula F'' in the AND discussion and the Pinsker step are right.
+3. Section 106: Lemma FD2 (R308): no gap found (expansion, phi', phi'' verified in exact rational arithmetic, 906 cases).
+   ERROR in the explanation attached to F177 (annotation): for thresholds Cauchy-Schwarz over pairs is tight; the loss is
+   in sum_i ghat(i)^2 <= W_1^2. With the true level-1 weight the Talagrand route gives C1243'' (up to log(1/sigma^2) and the
+   q-biased Talagrand constant, which the audit did not verify in the literature) for every monotone function with equal
+   level-1 coefficients, in particular for degree thresholds. F177 remains correct as a statement about the general case.
+   Notation: W_1 is the SUM of level-1 coefficients in Section 106 and the SUM OF SQUARES in Section 107.
+4. Section 107: Theorem PL1 (R309): second AI audit: no gap found, conditional on LV1. Steps (i) to (v) rederived; the pivot
+   formula phi'' = (1/sigma^2) sum_i sum_{j != i} E[h_i (x_j - q)] verified exactly (906 cases); F concave, sum_i F(Inf_i) <=
+   M F(phi'/M); sigma^2 K_q <= C_0 (1 - lambda). LV1 itself: for all Boolean h on m <= 4 bits and 23 values of q the quotient
+   min(q,1-q) W_1 / (mu^2 log(e/mu)) is at most 0.5301, but slices give 0.9954 at m = 10^6, so C_0 >= 1. Derivation of LV1
+   from the hypercontractive theorem as the auditor recalls it (O'Donnell Theorem 10.18: ||T_rho f||_r <= ||f||_2 for
+   rho = lambda^(1/2 - 1/r) / sqrt(r - 1)): by duality W_1 <= (r - 1) lambda^(-(1 - 2/r)) mu^(2 - 2/r); r = 2 ln(1/mu) for
+   mu <= 1/e gives W_1 <= (2e/lambda) mu^2 ln(1/mu), and W_1 <= mu(1 - mu) <= (e - 1) mu^2 for mu > 1/e. So C_0 <= 2e IF the
+   theorem is quoted correctly; the statement was not checked against the book (no network access to it).
+5. Consequence (logic only, no new mathematics): Proposition D2S (R307) as stated in Sections 103 and 105 follows from
+   PL1 and LV1, without C1243'': N |defect| <= sqrt(C_0) kappa^3 (1 - p')^2 sup_[p', q1] [phi' sqrt(log(e n / phi')) / (q(1-q))]
+   / (4 sqrt n), and x sqrt(log(e n / x)) is increasing on (0, n]. With sup phi' <= C (1 + phi'(p)) this is at most
+   tau (1 + Delta phi'(p)) once sqrt(n) >= C' kappa^3 sqrt(1 + log n) / (tau min(1, Delta)). R307 can therefore be restated as
+   conditional on LV1 (a literature statement) and on the window restriction, instead of on a conjecture.
+   (Section 108, round 1248, R310, pushed by the author while this audit was running, states the same reduction and adds
+   Lemma WR on the window restriction; Section 108 is NOT audited in this pass.)
+Verdict: second AI audit: no gap found for R308 and R309 (R309 conditional on LV1); R307 unchanged (conditional), and
+reducible to LV1 by item 5; one false explanation (F177) and three MINOR points annotated.
+

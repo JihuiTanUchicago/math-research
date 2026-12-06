@@ -1077,3 +1077,52 @@ Tests (cd audits/scripts; python3 audit_r1236_r1241_star_identities.py <mode>):
 A later pass should look at: Lemma STAR for OR-like functions (phi near 1, needs exact complements); whether
 sup_[p', q1] phi' <= C (1 + phi'(p)) can fail with N |defect| of order 1; the max-degree orders of F174 by an exact
 computation; r1236 and r1238 with numpy if available.
+
+## Pass of run 79 (2026-12-06): Sections 103 to 107 (rounds 1243 to 1247)
+Audited version: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 7459bb02 (lines 4079 to 4201 before the auditor revision).
+Scope: read completely: Sections 103 to 107. Not rerun: author scripts r1244 to r1247 (numpy / mpmath); the M = 6
+exhaustive maxima (0.6292, 0.4263), the random DNF/CNF values of r1246, the values of r1247 and the F175 maxima of the
+ill-posed form were NOT recomputed. Section 103 (a) (orders of triangle counts and codegrees) checked by hand only.
+Literature statements (LV1, Talagrand level-2 lemma, O'Donnell Theorem 10.18) were NOT checked against sources.
+Findings.
+- Section 103, D2S (R307): OK as a conditional statement. Arithmetic: Lemma STAR (a) gives |defect| <= (1/2) a^3 (1 - a)
+  (1 - p')^2 sup |phi''|, N a^3 = kappa^3 / (2n), sup |phi''| <= C phi' sqrt(M log)/(q(1-q)): constant kappa^3 (1-p')^2 / (4 q(1-q)
+  sqrt n). Window restriction of run 78 present. (a): orders rederived by hand (T_v has sd n p^2 sqrt(n p (1-p)); shift
+  kappa (1-p) n p^2; clique-specific part kappa^2). MINOR: registry row of R307 prints sqrt(log(e/phi')) with C1243''.
+- Section 104 (F175, C1243'): OK. Maxima M = 2..5 reproduced; AND formula R = (M-1)(1-q)/sqrt(M L) checked by hand.
+- Section 105 (F176, C1243''): OK. MINOR 1: '0.4590 at M = 100, theta = 50' is the C1243'' value; the C1243' value is 0.9702
+  (author's grid) / 1.0004. MINOR 2: M/phi'^2 ~ 2 pi sigma^2 e^(z^2), not sigma^2 e^(z^2)/(2 pi). Pinsker step OK
+  (KL >= 2 (x - q)^2). Bound on the logarithm for R307: 1 + log^+(n/phi'^2) <= 1 + log n + 2 log^+(1/phi'): OK.
+- Section 106, Lemma FD2 (R308): OK (E_{q+t} chi_S = (t/sigma)^|S| by independence). Equivalence with the signed level-2
+  inequality: OK. F177: the chain as written is valid and gives order M, but the EXPLANATION is an ERROR: for thresholds
+  the level-2 coefficients are equal and Cauchy-Schwarz is an equality; the loss sqrt(M) is in sum ghat(i)^2 <= W_1^2
+  (equality only when one coordinate carries the level-1 mass). With W^1 = sum ghat(i)^2 the route gives
+  |phi''| sigma^2 <= 2 sqrt(K_T) M sqrt(W^1 log(e/W^1)); for equal ghat(i) this is the C1243'' form with log(M/(sigma^2 phi'^2)).
+  General loss factor: sqrt(M sum Inf_i^2)/sum Inf_i in [1, sqrt M]. MINOR wording: '0.4447, 0.4480 ... below the
+  exhaustive maximum 0.4263 only slightly above it' should read 'slightly above the exhaustive maximum 0.4263'.
+- Section 107, Theorem PL1 (R309): OK conditional on LV1. (i) h_i in {0,1}; (ii) d/dq mu_q(h_i) = (1/sigma) sum_j hhat_i(j);
+  (iii) Cauchy-Schwarz over M - 1 terms, LV1 on m = M - 1 bits; (iv) F(x) = x sqrt(1 - log x) concave on (0, 1], Inf_i in
+  [0, 1], phi'/M <= 1; (v) sigma^2 K_q <= lambda (1 - lambda) K_q <= C_0 (1 - lambda). For phi' <= 1 the constant sqrt(C_0)
+  suffices (the file says 2 sqrt(C_0): not wrong). C_0 >= 1 necessarily (slices), C_0 <= 2e if Theorem 10.18 is as recalled.
+  The 'Open' sentence: PL1 + LV1 already imply the conclusion of D2S as stated (the stated condition has sqrt(log n)).
+Tests (cd audits/scripts; python3 audit_r1243_r1247_second_derivative.py <mode>):
+  exact (6 s): FD2 (expansion, phi', phi'') and the pivot formula hold exactly in 906 cases (M = 5; 302 monotone functions,
+        q = 1/7, 1/2, 5/6; Fractions)
+  exh:  M=2: C1243' 0.4088, C1243'' 0.3023, PL1 ratio 0.3531; M=3: 0.5319, 0.3722, 0.4499; M=4: 0.5866, 0.4016, 0.4971;
+        M=5: 0.6142 (AND, q = 0.380), 0.4171 (counts (0,5,10,10,5,1), q = 0.680), 0.5253   (197-point grid of r1244)
+  lv1 (2 s): sup of min(q,1-q) W_1/(mu^2 log(e/mu)) over ALL Boolean h: 0.3176 (m=1), 0.4236 (2), 0.4871 (3), 0.5301 (4),
+        attained by single points (AND type)
+  slice: slices [Bin(m, 1/2) = k]: 0.8034 (m=100), 0.9717 (10^4), 0.9954 (10^6); AND of m bits at q = 1/2: -> 1/(2 ln 2)
+  thr:  C1243' at M=400 th=200 q=0.44: 1.1698; maxima over q (step 0.001), (C1243', C1243'', PL1 ratio):
+        M=100 th=50: 1.0004, 0.4590, 0.5914; M=400 th=200: 1.1698, 0.4790, 0.6398; M=400 th=300: 1.0848, 0.4905, 0.6827;
+        M=400 th=100: 1.0749, 0.4903, 0.6827; M=1600 th=800: 1.3067, 0.4894, 0.6695; M=6400 th=3200: 1.4335, 0.4947, 0.6866;
+        M=25600 th=12800: 1.4431 (grid too coarse there), 0.4973, 0.6961.
+        Gaussian range M=6400 th=3200 q=0.48: z=3.203, M/phi'^2=40873, 2 pi s^2 e^(z^2)=44640, s^2 e^(z^2)/(2 pi)=1131
+  tal:  thresholds, T = |sum_2|/(M sqrt(W^1 log(e/W^1))): 1.7550 (M=100), 1.3905 (400), 0.8367 (1600), 0.6064 (6400),
+        0.5433 (25600), 0.5163 (102400); the F177 chain quotient U times sqrt(M): 1.77, 1.40, 1.13, 1.12, 0.94, 1.30
+        (so U ~ 1/sqrt(M): the chain is loose by sqrt(M) for thresholds, at the level-1 step)
+Verdict: second AI audit: no gap found for R308 and R309 (R309 conditional on LV1); R307 conditional as stated, and
+reducible to LV1 (item 5 of the Auditor revision in the proof file); F177 explanation false (corrected by annotation).
+A later pass should look at: LV1 and the q-biased Talagrand lemma in the literature (exact dependence on min(q,1-q));
+rerun r1244 (M = 6), r1246, r1247 if numpy is available; a direct numerical test of the PL1-based D2S bound on
+single-star families with phi' in the sharp window.

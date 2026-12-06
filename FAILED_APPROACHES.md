@@ -1071,3 +1071,5 @@ By Lemma FD2, C1243'' is a bound on the SIGNED level-2 sum sum_{|S|=2} ghat(S). 
 and using Talagrand's level-2 versus level-1 inequality for monotone functions gives |phi''| q(1-q) <= C M phi' sqrt(log), the
 trivial order M of Lemma STAR (b), not sqrt(M). A signed level-2 inequality (exploiting cancellation or the structure of monotone
 level-2 coefficients) is required.
+
+Note on F177 (audit run 79, second AI audit): the loss of sqrt(M) in this chain is at the step sum_i ghat(i)^2 <= W_1^2, not in Cauchy-Schwarz over pairs (which is tight for thresholds). With the true level-1 weight the route gives |phi''| q(1-q) <= 2 sqrt(K_T) M sqrt(W^1 log(e/W^1)), which is the C1243'' form for functions with equal level-1 coefficients (degree thresholds); the general loss factor is sqrt(M sum Inf_i^2)/sum Inf_i. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 79.
