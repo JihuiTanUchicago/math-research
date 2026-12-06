@@ -428,3 +428,10 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    R253 gives Omega(M^2/polylog) De Morgan formula size for Clique (the standard transfer gives M^(3/2)); targets: the B2
    formula bound (shrinkage exponent 1 there, so a different argument: Nechiporuk-type counting on edge-stored truth
    tables), average-case versions, and whether an edge-stored KRW composition can exceed M^2. Direct bearing (NP vs NC^1).
+
+50. ACTIVE from round 1117 (budget 10 rounds, 1117-1126): negation-limited circuits for Clique (the halving reduction of
+   pequalnp L115547 combined with monotone lower bounds). Topic check: R255 gives superpolynomial lower bounds for CLIQUE
+   with up to (1/2) log n - O(log log n) NOT gates (n inputs), a factor 2 from Fischer's log(n+1), which would give
+   NP not in P/poly; the result is surprisingly strong relative to the literature found, so the item first verifies it
+   (literature, independent re-derivation, audit), then studies the factor-2 gap (a halving per NOT gate is lossy: can one
+   NOT gate cost less than a factor 2 in vertices, e.g. by splitting edges rather than vertices?). Direct bearing.
