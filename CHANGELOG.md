@@ -2558,3 +2558,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1214: computation r1214 (clique-pattern orbital constants up to K_7), item 63 CLOSED, item 64 opened ((H2) = C1179 on VTW); pequalnp recheck at 19fad78; MILESTONE_B_FILTERS Section 73.
 - Round 1215 (item 64): R288 (Lemma VGRP), computation r1215 (sunflower group constants about 1 on VTW H_97); MILESTONE_B_FILTERS Section 74.
 - Round 1216 (item 64): computation r1216 (two-level whole-event groups on VTW: C_top about 0.91-1.20); correct whole-event form of the recursion; MILESTONE_B_FILTERS Section 75.
+- Round 1217 (item 64): R289 (Lemma JHV, analytic group constants on VTW with factor e^(2 lambda^max)); MILESTONE_B_FILTERS Section 76.

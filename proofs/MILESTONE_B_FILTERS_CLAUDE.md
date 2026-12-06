@@ -2926,3 +2926,29 @@ host-level homomorphism expansion of the event's creation probability (a polynom
 pattern counts); C_top is then a weighted average of orbital constants of the patterns appearing, provided the weights are
 positive (inclusion-exclusion signs are the danger).
 Bearing: direct (multi-level grouping on VTW at constant about 1 numerically, in the correct whole-event form).
+
+## 76. Round 1217: an analytic bound on group constants on VTW (Lemma JHV, R289) and its gap to the numbers
+Setting: VTW blow-up, labels L uniformly random (blob assignment), X given L a product measure (density p on pairs whose
+labels are adjacent in H, 0 otherwise). A group event E = OR_{t in g} B_t, B_t = {T_t subset of X}, T_t edge sets of
+bounded-degree patterns on fixed vertices. For a pair j put A_t^j = {T_t - j subset of X} (t with j in T_t),
+w(L) = Pr[E = 0 | L], cr_j(L) = sum_t Pr[A_t^j | L]. Orbital creation rates: planted = average of
+Pr[E(X) = 0, E(X + j) = 1] over planted-type j; host = Russo-weighted average over host-type j.
+Lemma JHV. Let lambda_g^max = sum_{t in g} p1^(e(T_t)) (expected number of satisfied terms if every term were
+label-compatible) and assume p1^(e(T_t)) <= 1/2 for all t. Then
+  C_g(H) <= e^(2 lambda_g^max) * C_pat(H) / (kappa_g - pi_g),
+where C_pat(H) = max over the term patterns of their orbital constants (R287), and kappa_g, pi_g are the local-Janson and
+double-creation parameters of the group (Lemma JH, audit-71 form), provided kappa_g > pi_g.
+Proof. Planted side: given L, {A_t^j} is increasing and {E = 0} decreasing, so by Harris
+Pr[E = 0, E(X + j) = 1 | L] <= w(L) cr_j(L) <= cr_j(L). Host side: as JH (b), Pr[E = 0, E(X + j) = 1 | L] >=
+w(L) kappa_g cr_j(L) - Pi_j(L) >= w(L) (kappa_g - pi_g) cr_j(L). Lower bound on w(L) uniform in L: labels can only make
+terms incompatible (probability 0), so Pr[E = 0 | L] >= Pr[no term satisfied | all compatible] >= prod_t (1 - p1^(e_t))
+(Harris for decreasing events) >= e^(-2 lambda_g^max). Averaging over L and over the two orbitals, the ratio of the
+averaged cr's is the weighted average of orbital pattern constants (R287), <= C_pat(H). []
+Comparison with the numbers. For the sunflower groups of r1215 (30 petals of 4 edges, p1 = 0.6) lambda_g^max is about 3.9
+and the factor e^(2 lambda^max) is about 2400, while the measured constants are about 1. So JHV proves bounded group
+constants only for groups with lambda_g^max = O(1) (e.g. groups of O(1) terms or of rare terms); for large groups the label
+weight w(L) evidently cancels between the planted and host averages (the numbers show it), but the proof loses it in the
+uniform lower bound on w(L). Closing this gap needs a comparison of w(L) on planted-type versus host-type labellings of the
+pair's endpoints (on VTW the two endpoints' labels enter w(L) symmetrically by vertex-transitivity, which is the reason to
+expect cancellation).
+Bearing: direct (first analytic bound for group constants on VTW; identifies the label weight as the only loss).
