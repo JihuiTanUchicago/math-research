@@ -133,3 +133,28 @@ No combining function with p-biased expected-bias decay exponent > 1/2 was found
 (nested Monte Carlo too costly within the round budget). Item 54 is closed with Lemmas AV-AV4 (caps: 1/2 under the
 uniform measure, log2 n under any product measure), C1135 (open: biased-measure monotone amplification to n^(-c),
 c > 1/2) and the Tribes evidence. Bearing: direct (frontier of Rossman-type average-case arguments located).
+
+## Auditor revision (2026-12-06, second AI audit, run 64)
+
+Scope: Sections 3 to 7 (rounds 1135 to 1139; blob ac477968b3, commit 70d35d3). Second AI audit: no gap found in Lemmas
+AV2, AV3, AV4 (AV2 conditional on Rossman's transfer lemma, quoted, not read by the auditor). No statement was changed.
+Tests: audits/scripts/audit_r1135_r1141_avg_regions.py (modes av, eb). Notes.
+1. AV2 arithmetic: (2^(t+1) - 1) delta < 1/2 iff 2^(t+1) < 1 + 1/(2 delta); t <= log2(1/delta) - 2 suffices. As stated.
+2. AV3. MINOR (wording): the first sentence breaks off ("* min_i ... precisely:"); the statement proved is
+   sum_i Cov_mu(f, x_i) >= Var_mu(f) for every monotone f and every product measure. Each step checked by hand and in
+   exact arithmetic on 3000 random pairs (f, mu), n <= 6: Cov(f, x_i) = p_i (1 - p_i) Inf_i(f) (Inf_i = probability
+   over the other coordinates that x_i is pivotal), sum Cov >= Var (equality for a dictator). The balancing remark at
+   the end of AV3 is superseded by AV4.
+3. AV4: identity P[f = h] = 1 - E f - E h + 2 E f E h + 2 Cov(f, h) checked for arbitrary h. The exact cap is slightly
+   better than stated: the transfer certifies agreement < 1 only if 2^(t+1) < 1 + 1/(2 delta) <= n + 1, i.e.
+   t < log2(n + 1) - 1. Hypothesis to carry: the class contains the single variables (true for every size and depth).
+4. Refinement (p-biased KKL/Talagrand) and the literature paragraph of Section 4 are quoted; not checked beyond the
+   derivation max Cov >= c (1 - p) Var log n / (n log(1/p)) from the quoted inequality and the example OR_n at
+   p = ln 2 / n (Cov = p (1 - p) / 2 ~ 0.35 / n, consistent). The bound I(f) <= (1/2) sqrt(n / (p (1 - p))) for
+   monotone f follows from Cauchy-Schwarz applied to Cov(f, sum x_i) (checked numerically).
+5. Sections 5, 6 (computations, no proof claims). Exact values recomputed by an independent implementation: Tribes(4,2),
+   (8,3), (16,4) at gamma = 0.1: eta = 0.43037, 0.40803, 0.38856, as in the file; (32,5) not re-run. Two Monte Carlo
+   entries of Section 6 compared with exact values: gamma = 0.05, b = 8, w = 10: exact 0.44863 (file 0.4475, within the
+   stated standard error); gamma = 0.6, w = 8, b = 16: exact 0.12933 (file 0.1295). The other entries, the fitted
+   exponents and "eta >= Omega(1/(k log(1/p)))-type bounds" (a heuristic, no statement) were not checked.
+

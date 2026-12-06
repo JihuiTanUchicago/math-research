@@ -41,7 +41,7 @@ distributional-chain criterion as the working framework of item 55 (attribution 
 problem it leaves open.
 ## 4. Round 1140: what a chain must look like (Lemma CH)
 Lemma CH. In the criterion with K = 2^t cuts and M > 2K, some step must have eps_i < 1/(2K) (if all eps_i >= 1/(2K)
-nothing is forced). If P_i and N_i are both product-like on a block of R^2 edge coordinates and agree elsewhere, then the
+nothing is forced) [Auditor, run 64: this sentence is false as stated; the threshold is 1/K and it concerns the mean of the eps_i, see 'Auditor revision (run 64)' note 3]. If P_i and N_i are both product-like on a block of R^2 edge coordinates and agree elsewhere, then the
 coordinate functions give eps_i >= max_e (P_i[x_e = 1] - N_i[x_e = 1]); so the two core distributions must have
 per-edge marginals within 1/(2K) of each other in the direction P above N, i.e. density-matched cores (a slice-type
 condition on the changed block), and every monotone small-subgraph count threshold must also fail to separate them at
@@ -56,7 +56,7 @@ Lemma BB. In the distributional-chain criterion (ChatGPT, M <= K - 1 + K sum eps
 N vertex-disjoint or edge-disjoint blocks and a chain in which each step P_i -> N_i -> P_{i+1} changes only block i
 (previous blocks frozen at negative cores, the current block positive in P_i and negative in N_i, the next block turned
 on in P_{i+1}). Then M <= N, and even with all eps_i = eta_i = 0 the criterion gives only K >= (M + 1)/2, i.e.
-T >= log2 N - 1 NOT gates: exactly the halving bound of Lemma D0 / R257. Proof. One step per block; (2) with zero errors. []
+T >= log2 N - 1 NOT gates [Auditor, run 64: (2) with zero errors reads M <= K - 1, i.e. K >= M + 1 and T >= log2(N + 1); see note 4]: exactly the halving bound of Lemma D0 / R257. Proof. One step per block; (2) with zero errors. []
 Lemma PREC (precision needed on a core). If the chain has M > 2K steps and eps_i <= 1/(2K) is needed for the forcing,
 then for every coordinate e and step i, P_i[x_e = 1] - N_i[x_e = 1] <= 1/(2K) (coordinate functions are monotone of size
 0), and every monotone statistic of size <= S on the changed coordinates has advantage <= 1/(2K). For a target
@@ -73,3 +73,51 @@ completing a new clique Q_{i+1}; its per-step hardness is an average-case critic
 covers, Andrades Lemma 3.1 telescoping over clique/Turan distributions), i.e. exactly the line along which Andrades
 announces (2 - o(1)) log m. Bearing: direct (rules out the block-by-block design; identifies the overlapping
 critical-edge chain, where prior work is active, as the only route through the criterion).
+
+## Auditor revision (2026-12-06, second AI audit, run 64)
+
+Scope: whole file, Sections 1 to 5 (rounds 1139 to 1141; blob 593cea0498, commit 35ae05e). The criterion (2) of
+proofs/CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md, on which Sections 3 to 5 rest, was rederived (identity
+sum B_i = r + f, inequality (1), telescoping): no gap found in (2) itself; the rest of the ChatGPT notes is not audited.
+No original text was deleted; two bracketed annotations were inserted (Lemma CH, Lemma BB). Tests:
+audits/scripts/audit_r1135_r1141_avg_regions.py (modes sr, ch) and audits/scripts/audit_r1140_negsave4.c.
+
+1. Lemma SR: second AI audit: no gap found; (a), (b) and the cut formulas checked on 1500 random circuits (n <= 5,
+   T <= 4, all 11196 pairs (circuit, z)). Strengthening of (d), which matters for Section 2 ("each computable in size
+   poly(s)") and for the monotone cuts of the nested-cut form: the complement of U_z is computed by a MONOTONE circuit
+   of size <= s + T, namely the skeleton C_z itself plus T gates. Let w_i(x) be the value at the input of g_i in C_z
+   (all w_i are gates of the one monotone circuit C_z). Then
+     z(x) <_lex z  iff  OR_{i : z_i = 1} ( w_i(x) AND AND_{j < i, z_j = 0} w_j(x) ).
+   Proof. Let i be the first index with NOT w_i(x) different from z_i (before i the true run and C_z coincide, so
+   z_j(x) = z_j for j < i and z_i(x) = NOT w_i(x)). If z_i = 1, w_i = 1 then z_i(x) = 0 < z_i; if z_i = 0, w_i = 0
+   then z_i(x) = 1 > z_i. So z(x) <_lex z iff a first such index exists and has (z_i, w_i) = (1, 1). If so, every
+   j < i with z_j = 0 has w_j = 1, and the right-hand side holds. Conversely, if the term of index i holds, then
+   (z_i, w_i) = (1, 1) is a disagreement and no j < i with z_j = 0 is one, so the first disagreement has z = 1. []
+   The backward recursion of CLIQUE_NESTED_CUTS_CHATGPT.md (F_i = w_i AND F_{i+1} if z_i = 0, w_i OR F_{i+1} if
+   z_i = 1) computes [z(x) <=_lex z] with T extra gates on the same single copy of C_z (also checked). Hence the bound
+   (t+1)(L_t + 1) of that note can be read as L_t + t: cuts and regional circuits share one skeleton per state.
+2. Section 3. The n = 4 line was confirmed without a SAT solver and in a stronger form (audit_r1140_negsave4.c, 14 s):
+   for all 166 nonconstant monotone functions on 4 variables the minimum size over {AND2, OR2, NOT} with ANY number
+   of NOT gates, every gate counted, equals the monotone minimum; max L_0 = 7. The n = 5 line was not re-run (python-sat
+   is not available to the auditor). MINOR (wording): in "NOT counted as a gate" the script counts each NOT gate as
+   one of the s gates (it is not free); with free NOT gates the experiment would be a different one and has not been
+   done. MINOR: the capacity bound M - 1 <= n + n sum eps_i needs the hypothesis that each N_i is dominated by
+   P_{i+1} under a pointwise comparable coupling (as in the ChatGPT note); with that hypothesis: no gap found.
+3. Lemma CH, first sentence: ERROR. "Some step must have eps_i < 1/(2K) (if all eps_i >= 1/(2K) nothing is forced)"
+   is the converse of the ChatGPT remark "all eps_i <= 1/(2K) implies M <= 2(K - 1)" and is false: K = 64, M = 4K,
+   all eps_i = 0.6/K, eta = 0 gives right-hand side of (2) = K - 1 + 2.4 K < M, so the criterion does force.
+   Correct statement: (2) is violated only if K sum eps_i < M - K + 1, i.e. the MEAN of the eps_i is
+   < 1/K - (K - 1)/(K M) < 1/K; so some eps_i < 1/K, fewer than half of the steps have eps_i >= 2/K, and if all
+   eps_i >= 1/K nothing is forced. The rest of Lemma CH (coordinate functions give
+   eps_i >= max_e (P_i[x_e = 1] - N_i[x_e = 1])) is correct; read "within 1/(2K)" as "within 2/K on more than half
+   of the steps". The asymptotic conclusion (advantage polylog(n)/n for K ~ n / polylog n) is unchanged.
+4. Lemma BB: MINOR (constant). With all errors zero (2) gives K >= M + 1, hence T >= log2(N + 1), not "(M + 1)/2,
+   T >= log2 N - 1". The content of the lemma (M <= N, so a block-by-block chain can never force more than
+   K = N + 1 states) stands.
+5. Lemma PREC: same correction as note 3: "eps_i <= 1/(2K) ... for every coordinate e and step i" should read
+   "eps_i < 2/K on more than half of the steps, and on those steps for every coordinate e". The orders of magnitude
+   (2^(-Theta(R^(1/c))) on cores of (log m)^c vertices; at most m^(2 - 2 eps) edge-disjoint blocks on m^eps vertices,
+   so (1 - eps) log2 n) were recomputed: as stated. Not audited: the references to F145, Andrades, Amano-Maruoka.
+Second AI audit: Lemma SR no gap found; Lemma CH gap repaired (threshold corrected); Lemmas BB, PREC no gap found
+after the correction of constants.
+

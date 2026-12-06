@@ -132,7 +132,9 @@ that is not an auditor commit.
 | 26c-29 | SLICE_FUNCTIONS_CLAUDE.md Sections 3 to 5 (rounds 1128 to 1130: Lemmas CS, BP1, BP2, LW1, LW2, F147, F148) | done | 2026-12-06 | blob 4e5a0b1b82 before the auditor revision (commit 30e1c2a) | no gap found (CS, BP1, LW1, LW2); BP2 is a heuristic; four MINOR | simulate LW1; exact BP1 error for small m; quoted sources |
 | 26c-30 | CLIQUE_SLICE_KW_CLAUDE.md (rounds 1131 to 1133: fooling sets, Lemma SK, Lemma EMB = R261, range) | done | 2026-12-06 | blob f50b921c29 before the auditor revision (commit b94dd7d) | R261: gap repaired (balancing step false; copy variables, k = s + 2N + 1; range C(k,2) + N(k-4) <= e < t); Lemma SK no gap found | do later rounds quote R261 with s' <= s + N; EMB test with larger s |
 | 26c-31 | AVG_NEGATION_CLAUDE.md (round 1134: Lemma AV, obstacle) | done | 2026-12-06 | blob 05f20e47f3 before the auditor revision (commit b61a7a1) | no gap found (conditional on O'Donnell-Wimmer); one MINOR (class must contain majorities) | later rounds of item 54 in this file |
-| 26c-32 | AVG_NEGATION_CLAUDE.md Section 3 (round 1135: Lemmas AV2, AV3, C1135; pushed during run 63, NOT audited) and anything after round 1135 | no | | | | |
+| 26c-32 | AVG_NEGATION_CLAUDE.md Sections 3 to 7 (rounds 1135 to 1139: Lemmas AV2, AV3, AV4, C1135, expected-bias computations) | done | 2026-12-06 | blob ac477968b3 before the auditor revision (commit 70d35d3) | no gap found (AV2 conditional on Rossman's lemma); exact cap t < log2(n+1) - 1; three exact and two Monte Carlo values reproduced | read Rossman's lemma (product measures, unbalanced monotone circuits); Tribes(32,5) and the other Monte Carlo entries not re-run |
+| 26c-33 | STATE_REGIONS_CLAUDE.md (whole file, rounds 1139 to 1141: Lemmas SR, CH, BB, PREC; 75 lines) | done | 2026-12-06 | blob 593cea0498 before the auditor revision (commit 35ae05e) | SR no gap found (cuts strengthened to monotone size s + T); CH gap repaired (threshold 1/(2K) false, mean eps < 1/K); BB constant corrected (K >= M + 1) | the file will grow (item 55): audit sections after round 1141; n = 5 SAT line not re-run (no pysat) |
+| 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -976,3 +978,16 @@ that is not an auditor commit.
   Round 1135 (Section 3 of AVG_NEGATION_CLAUDE.md: Lemmas AV2, AV3, C1135) was pushed during the run: not audited, row
   26c-32, first item of run 64 (in the file it stands before the 'Auditor revision (run 63)', whose scope is Sections
   1, 2 only). Rebase conflicts in CHANGELOG.md and AVG_NEGATION_CLAUDE.md resolved by keeping both texts.
+- 2026-12-06, run 64: new since run 63: rounds 1136 to 1141 (item 54 closed, item 55 = state regions opened) and five
+  ChatGPT notes plus papers/clique_negation_limited_draft.md (other author). Two files. Item 26c-32 =
+  proofs/AVG_NEGATION_CLAUDE.md Sections 3 to 7: no gap found. Item 26c-33 = proofs/STATE_REGIONS_CLAUDE.md (whole file):
+  ERROR in Lemma CH first sentence (necessary threshold is mean eps < 1/K, not some eps_i < 1/(2K)), corrected; Lemma BB
+  constant (K >= M + 1); Lemma SR no gap found and its cuts strengthened to monotone circuits of size s + T. Criterion
+  (2) of the ChatGPT rank-budget note rederived on the way (no gap). Short entries appended to AUDIT.md and CHANGELOG.md.
+  Scripts: audits/scripts/audit_r1135_r1141_avg_regions.py (modes av, sr, eb, ch; reusable: random circuits with NOT
+  gates and their state vectors, exact ExpBias of Tribes by dictionary DP) and audit_r1140_negsave4.c (14 s).
+  Setup: 'git checkout -B main origin/main'; add_repo not available; pysat not available.
+  Lesson: when the author turns a sufficient condition of another note into a necessary one, test the converse with
+  numbers.
+  Next: new rounds first (STATE_REGIONS_CLAUDE.md after round 1141), then row 26c-34 (ChatGPT notes, two per run), then
+  SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row 26c-5 and items 27 to 29.
