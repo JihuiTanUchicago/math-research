@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Audit run 77: MILESTONE_B_FILTERS_CLAUDE.md Sections 87 to 93 (R297 to R300).
-Modes: dpc | dm | noc | tilt | edge | pred | deg      (python3 standard library only)
+Modes: dpc | dm | noc | tilt | edge | pred | deg | sdnf      (python3 standard library only)
 Reusable: graphs on n vertices as bitmasks over pairs; dm_shift(F, n, k, p) exact Fractions."""
 import sys, itertools, random, math
 from fractions import Fraction as Fr
@@ -195,5 +195,41 @@ def mode_deg():
               % (n, k, z, sh, sh * n / k ** 3, N * sh / n, k ** 3, k ** 3 / sqrt(n)))
         print("      extra pairs dN* absorbing the mean shift: " + ", ".join(out))
 
+def mode_sdnf():
+    # Lemma SDNF (R301, Section 95): binomial planting (vertex in K with prob kap), p - p' = (1 - p') kap^2.
+    # Exhaustive over graphs W and vertex sets K on n = 5 vertices; random monotone DNFs.
+    n = 5; P = pairs(n); N = len(P); idx = {e: i for i, e in enumerate(P)}
+    rnd = random.Random(7); worst = -1e9; worst_h = -1e9; tight = 0.0
+    def subsets(m):
+        s = m
+        while s: yield s; s = (s - 1) & m
+    def vcount(F): return len({v for i in range(N) if F >> i & 1 for v in P[i]})
+    for trial in range(80):
+        kap = rnd.choice([0.3, 0.5, 0.8]); pp = rnd.choice([0.3, 0.5, 0.7]); q2 = kap * kap; p = pp + (1 - pp) * q2
+        w = rnd.choice([2, 3, 4]); S = rnd.choice([1, 2, 4, 6])
+        T = [sum(1 << i for i in rnd.sample(range(N), rnd.randint(1, w))) for _ in range(S)]
+        D = [any(x & t == t for t in T) for x in range(1 << N)]
+        def wt(x, pr): c = bin(x).count('1'); return pr ** c * (1 - pr) ** (N - c)
+        Ks = []
+        for K in range(1 << n):
+            EK = sum(1 << idx[(u, v)] for (u, v) in P if K >> u & 1 and K >> v & 1)
+            c = bin(K).count('1'); Ks.append((EK, kap ** c * (1 - kap) ** (n - c)))
+        PY = sum(wt(W, pp) * pk for W in range(1 << N) for EK, pk in Ks if D[W | EK])
+        PX = sum(wt(x, p) for x in range(1 << N) if D[x])
+        rhs = 0.0
+        for t in T:
+            for F in subsets(t):
+                if bin(F).count('1') >= 2:
+                    rhs += kap ** vcount(F) * sum(wt(W, pp) for W in range(1 << N) if not D[W] and W & (t & ~F) == t & ~F)
+        worst = max(worst, PY - PX - rhs); tight = max(tight, PY - PX)
+        # Harris step, for each W with D(W) = 0
+        for W in range(0, 1 << N, 7):
+            if D[W]: continue
+            C1 = [i for i in range(N) if not W >> i & 1 and D[W | 1 << i]]
+            cm = sum(1 << i for i in C1)
+            worst_h = max(worst_h, (1 - q2) ** len(C1) - sum(pk for EK, pk in Ks if not EK & cm))
+    print("sdnf: 80 random DNFs on 5 vertices: max(lhs - rhs) = %.3e (must be <= 0); max Harris violation = %.3e (must be <= 0); "
+          "largest lhs seen = %.4f (the defect at delta = 0 can be positive)" % (worst, worst_h, tight))
+
 if __name__ == "__main__":
-    {"dpc": mode_dpc, "dm": mode_dm, "noc": mode_noc, "tilt": mode_tilt, "edge": mode_edge, "pred": mode_pred, "deg": mode_deg}[sys.argv[1]]()
+    {"dpc": mode_dpc, "dm": mode_dm, "noc": mode_noc, "tilt": mode_tilt, "edge": mode_edge, "pred": mode_pred, "deg": mode_deg, "sdnf": mode_sdnf}[sys.argv[1]]()

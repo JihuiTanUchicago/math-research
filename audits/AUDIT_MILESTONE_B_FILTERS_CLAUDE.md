@@ -1024,3 +1024,15 @@ Tests (cd audits/scripts; python3 audit_r1228_r1233_matched_pair.py <mode>):
         15.4 (z=0.5), 33.2 (1.0), 51.6 (1.5), 71.0 (2.0), 112.2 (3.0), 157.4 (4.0)
 A later pass should look at: Proposition DM for a graph with v = 4 (exact formula by number of vertices in K); rerun
 r1234 without the independence approximation (max degree, small n by simulation); the lower side of RDOM / (SPR).
+
+## Audit pass 2026-12-06 (run 77, addendum): Section 95 (round 1235, Lemma SDNF, R301)
+Audited text: Section 95 as of commit 72d5031. Scope: lemma, proof, both corollaries, remarks; read line by line and
+rederived. Verdict: second AI audit: no gap found; two MINOR points (direction of the displayed chain in Corollary 1;
+a parenthetical example that is not one), written in the proof file, 'Auditor revision (run 77)', item 7.
+Checked in particular: p' + (1 - p') q_2 = p, so W + Z ~ G(n, p) with rate exactly q_2 on absent pairs; C_1(W) is a set
+of absent pairs; Harris is applied to decreasing events in the product measure of the vertex indicators; for a uniform
+k-set the product bound fails already for two disjoint pairs (q_4 < q_2^2), as remark (ii) says.
+Test: python3 audit_r1228_r1233_matched_pair.py sdnf
+  sdnf: 80 random DNFs on 5 vertices: max(lhs - rhs) = 1.110e-16; max Harris violation = 3.331e-16; largest lhs = 0.0502
+A later pass should look at: whether Lemma SLC and hypothesis (S) are restated for the binomial-planting witness.
+

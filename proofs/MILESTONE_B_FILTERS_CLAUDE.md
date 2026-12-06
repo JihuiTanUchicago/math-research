@@ -3814,3 +3814,12 @@ noc, tilt, edge, pred, deg). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md
    attacks tried on C1229 without success (all give N * advantage of order at most k^3 / (Delta sqrt n) up to
    logarithms): slice functions [e >= theta + 1] OR ([e = theta] AND g) (mass 1/(Delta N) per slice), the monotone
    convex degree statistic sum_v ((deg v - T)^+)^2, quadrants in (e, sum deg^2), thresholds of K_j counts for fixed j.
+7. Addendum of the same run: Section 95 (round 1235, Lemma SDNF, R301): no gap found (rederived: the case split on
+   F = T_t - W, Harris for the decreasing events {e not in E(K)} in the independent vertex indicators, and
+   {Z meets C_1(W)} subset of {D(W + Z) = 1}; exhaustive check on 5 vertices, 80 random DNFs, script mode sdnf: max
+   (lhs - rhs) = 1e-16, equality cases occur). It is a statement about the binomial-planting witness, not about the
+   uniform k-set of Sections 89 to 94 (as the text says). MINOR: in Corollary 1 the displayed chain is in the wrong
+   direction (S 2^w p'^(-w) (kappa/n)^3 max_t p'^(|T_t|) is >= S 2^w (kappa/n)^3, since min_t |T_t| <= w); the final bound
+   S 2^w (kappa/n)^3 holds directly from Pr[T_t - F subset of W, D(W) = 0] <= 1 and v(F) >= 3. The parenthetical example
+   'terms on a fixed set of O(n^(1/2)) vertices' is not an example (such DNFs can have more than n terms); the
+   statement 'at most about 2 tau n / (2^w kappa^3) terms' is the correct one.
