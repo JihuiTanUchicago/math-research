@@ -2421,3 +2421,6 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1099: R245 registered (unconditional: Clique needs Omega(N^(5/2)/log^(9/2) N) gates in LTF o LTF; restriction lemma via Erdos-Littlewood-Offord; R244 (ii) made unconditional); Monte Carlo check experiments/s31/r1099_lo.py.
 - Round 1100: R245 re-derived step by step (no gap found; not an independent check); R246 registered (Clique needs Omega(N^3/log^(9/2) N) wires in LTF o LTF; sW = Omega(N^6/polylog)).
 - Round 1101: R247 registered (R245/R246 under the regular half-density promise of pequalnp; s = 3 padding; exhaustive and random checks).
+
+
+- Audit run 58 (2026-12-06): proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md audited (R241 to R246); false "ceiling" remark of R241 annotated, proof of the regular version of R243 completed for all m >= 3, misprint in the vertex count of Lemma 5 noted; R245, R246: no gap found. See audits/AUDIT_CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md.

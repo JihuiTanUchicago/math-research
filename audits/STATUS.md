@@ -118,6 +118,7 @@ that is not an auditor commit.
 | 26c-20b | MATMUL_333_F2_CLAUDE.md (rounds 1083 to 1086: code bound, tight-support lemma, F135, F136; 60 lines) | done | 2026-12-06 | f36d42d (blob e7cdbb1636) | no gap found; LP bound 63/4 reproduced exactly by orbit reduction; integer programs not reproduced (no scipy) | nothing specific (item closed) |
 | 26c-20c | SUBRANK_Q_THRESHOLD2_CLAUDE.md Sections 5 to 7 (rounds 1090 to 1092: R239, R240, C1090 data; lines 154 to 236) | done | 2026-12-06 | blob c365336d72 before the auditor revision (commit 7945ab9) | no gap found; three MINOR notes (norm-form lemma for algebras written out; finite degree; which F_2 values now follow from R240); auditor datum Q_{F_2}(F_4^3) = 3 | Chen-Ye Prop. 3.1 against R239 when readable; any proof of C1090 for m >= 3; new rounds of item 44 |
 | 26c-21a | SLICE_STRENGTH_FQ_CLAUDE.md lines 1 to 140 (R092, R093, round 524; rounds 525 to 528 are notes) | done | 2026-12-06 | blob 047f374c74 before the auditor revision (commit 7fc5cbc) | no gap found; three MINOR notes (conventions of the Lemma; 0-based indices in round 524; dependence on BKW Lemmas 9, 10 as described in the file) | next slice from line 141 (round 532 onward); BKW paper in the original |
+| 26c-22 | CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md (whole file, rounds 1094 to 1101: R241 to R247; Sections 1 to 11) | done | 2026-12-06 | blob b4d89e2d73 (commit 47570f7) and Section 11 of commit 12a5fc4, before the auditor revision | ERROR in a remark ("projection route saturated at N^(3/2)": false, refuted by R245; annotated); gap repaired (R243 regular part, all m >= 3); R241, R242 no gap found conditional on Kane-Williams as quoted; R244 (i), R245, R246, R247: no gap found; Lemma A exact in 81 cases | full text of Kane-Williams against R241; whether the k^2 in Lemma A can be k (data say yes); rounds after 1101; R245 / R246 are the results that most need a human expert |
 | 26c-5 | remaining proof files added later (compare proofs/ with the audits/ file names): (TENSOR_RANK_LOWER_BOUNDS_CLAUDE and RES_PARITY_CLAUDE done: rows 26c-19a, b); the long ones: SLICE_STRENGTH_FQ_CLAUDE (2512 lines, slice it), LOWER_BOUND_PROGRAM_CLAUDE_01 (done: rows 26c-18a to 26c-18d-2), STATUS_ROUTE_B_CLAUDE (proof content only), main body of papers/subrank_complexity.tex (prop:thr2, lem:proj, thm:fptR, prop:fpt), papers/partition_rank_hardness.tex, quartic_strength_hardness*.tex, slice_strength_all_fields.tex, additivity_small_cases.tex; REVIEW_*, STATUS_CLAUDE_*, SUBMISSION_* are records, not proofs | no | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -868,3 +869,15 @@ that is not an auditor commit.
   Setup: 'git checkout -B main origin/main' (detached checkout; fetch reports 'forced update'); add_repo not available.
   Next: any new proof file or round of the research session first (it moves to a new queue item after 44), then SLICE_STRENGTH_FQ_CLAUDE from line 141 in slices of 300
   to 400 lines (the file's auditor revisions are at its end: read them first), then the rest of row 26c-5 and items 27 to 29.
+- 2026-12-06, run 58: item 26c-22 = proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md, whole file (new since run 57: rounds 1094 to 1100,
+  R241 to R246; one file only, because it carries the strongest claims of the repository so far: N^(5/2)/polylog gates and
+  N^3/polylog wires for Clique in LTF o LTF). One ERROR in a remark (the "ceiling of the projection route at N^(3/2)" of
+  R241, refuted by R245; annotated), one GAP repaired (R243 regular part proved for all m >= 3), MINOR: vertex count of
+  Lemma 5, 2^(k^2) at k = 1, W >= s. R245, R246 re-derived: no gap found. Short entries appended to AUDIT.md, CHANGELOG.md,
+  THEOREM_REGISTRY.md. Script: audits/scripts/audit_r1094_r1099_clique_ltf.py (modes proj, regular, lemmaA (61 s), lemmaB;
+  reusable: omega (bitmask max-clique), andreev_graph, ip_graph, pad, lemmaA_exact). Rounds 1100 and 1101 were pushed during the run
+  (Sections 10, 11: R246, R247) and are included: no gap found. Setup: 'git checkout -B main origin/main' (detached checkout; fetch reports 'forced
+  update'); add_repo not available.
+  Next: rounds after 1101 in the same file or new files first (the research session is on queue item 45), then
+  SLICE_STRENGTH_FQ_CLAUDE from line 141 in slices of 300 to 400 lines (its auditor revisions are at its end: read them
+  first), then the rest of row 26c-5 and items 27 to 29.

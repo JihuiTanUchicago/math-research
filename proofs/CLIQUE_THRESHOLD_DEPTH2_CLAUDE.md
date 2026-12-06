@@ -42,13 +42,15 @@ If g is a projection of K-Clique on N vertices, then g has a DNF and a CNF with 
 into the clique DNF, OR over K-sets of AND of C(K,2) edge literals, and into its dual CNF). Andreev's function restricted
 to x = e_b has every minterm of full width in the a-variables, so any DNF of it has >= 2^(k(L-1)) terms; hence a projection
 of A into Clique needs N >= kL - k = n/2 - k. So Lemma 1 is optimal up to a factor 3 + o(1), and the Kane-Williams
-transfer cannot give more than N^(3/2) gates for Clique. Likewise parity_m or IP_m need N >= m - 1, so the pequalnp
+transfer cannot give more than N^(3/2) gates for Clique [Auditor, 2026-12-06: true only for the balanced function
+with 2^k = kL; see Auditor revision, note 1]. Likewise parity_m or IP_m need N >= m - 1, so the pequalnp
 constructions (N = 4m + 1, 32m + 1) are within a constant factor of optimal, and the top-weight bounds of L299-type are
 tight up to the constant in the exponent: K-Clique itself has an OR o AND (hence MAJ o LTF with top weights 1) circuit of
 top weight C(N, K) <= 2^N.
 
 Bearing on P vs NP: direct but weak: an explicit NP-complete problem with superlinear wire lower bounds against LTF o LTF;
-the projection route is now saturated at N^(3/2) gates. Novelty: the transfer is a short corollary of Kane-Williams; a
+the projection route is now saturated at N^(3/2) gates [Auditor, 2026-12-06: false as a general statement, refuted by
+Sections 8, 9; see Auditor revision, note 1]. Novelty: the transfer is a short corollary of Kane-Williams; a
 literature statement for Clique was not found in round 1094 (web search only).
 
 ## 4. Round 1095: the signed 2-lift does not regularise the gadget (negative computation)
@@ -127,7 +129,8 @@ Bearing on P vs NP: direct but in a model where IP already has exponential lower
 ## 7. Plan for C1094 (c) (beyond the projection ceiling)
 
 Lemma 2 of R241 shows any projection-based bound is at most the bound for a function g with DNF and CNF size 2^N, so
-gate bounds beyond N^(3/2) need an argument on Clique itself. Candidate: the Kane-Williams method (random restriction
+gate bounds beyond N^(3/2) need an argument on Clique itself [Auditor, 2026-12-06: does not follow; R245 is a
+projection bound with N^(5/2) gates; see Auditor revision, note 1]. Candidate: the Kane-Williams method (random restriction
 under which each LTF becomes, with good probability, a junta or a constant; then a counting/"fooling" step on the
 restricted function). For Clique on N vertices with M = C(N,2) edge variables, the analogue would restrict all but a
 random set of edges inside a planted structure so that the restricted function is an Andreev-like address function of
@@ -142,7 +145,8 @@ can be quadratically larger than N if it is stored on EDGES.
 
 Lemma 5 (unbalanced Andreev projection). Let A_{k1,k2,L}(x, a) = x[b1][b2], b1 = (par(a_1), ..., par(a_k1)),
 b2 = (par(a_{k1+1}), ..., par(a_k)), k = k1 + k2, truth table x of size T = 2^k. It is a projection of K-Clique,
-K = 2 + k(L + 1), on N = 2^k1 + 2^k2 + k(2L + 1) - k vertices: two address classes U1 = {u1_b1}, U2 = {u2_b2}, the walk
+K = 2 + k(L + 1), on N = 2^k1 + 2^k2 + k(2L + 1) - k vertices [Auditor, 2026-12-06: misprint, the construction has
+N = 2^k1 + 2^k2 + k(2L + 1) vertices, as in the list N = 10, ..., 34 below; note 2]: two address classes U1 = {u1_b1}, U2 = {u2_b2}, the walk
 classes of Lemma 1; u1_b1 - u2_b2 is the literal x[b1][b2]; u1_b1 - v(i,L,s) is [s = b1_i] for blocks i <= k1 and 1 otherwise
 (symmetrically for U2); walk edges as in Lemma 1. With 2^k1 = 2^k2 = sqrt T and kL ~ sqrt T: T = Theta(N^2), parity part
 kL = Theta(N), input length n' = T + kL = Theta(N^2). Checks (experiments/s31/r1098_unbalanced.py, r1098_out.txt):
@@ -272,3 +276,55 @@ Check (experiments/s31/r1101_regular_unbalanced.py, r1101_out.txt): s = 3: (k1,k
 Consequence (R247): R245 and R246 hold for K'-Clique (K' = K + 3 ~ N/16) on N-vertex graphs that are (N-1)/2-regular
 with exactly half the edges (the pequalnp promise): Omega(N^(5/2)/log^(9/2) N) gates and Omega(N^3/log^(9/2) N) wires in
 LTF o LTF (N = 4 N0 + 1 = O(sqrt T)). Compare pequalnp L298 (same promise, arbitrary top over LTF): Omega(sqrt N) gates.
+
+## Auditor revision (2026-12-06, second AI audit, run 58)
+
+Scope: the whole file as of round 1100 (Sections 1 to 10; R241 to R246). Details, tests and outputs:
+audits/AUDIT_CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md; script audits/scripts/audit_r1094_r1099_clique_ltf.py. No statement of
+R241 (transfer), R242, R243, R244 (i), R245, R246 is changed. Four bracketed annotations were inserted above (Sections 3,
+7, 8); the original text is kept.
+
+1. ERROR in a remark (Sections 3 and 7, and the R241 registry row: "the projection route cannot exceed N^(3/2) gates").
+   Lemma 2 itself is correct: a projection of g into K-Clique_N gives g a DNF and a CNF with at most C(N, K) terms, hence
+   N >= kL - k for every Andreev-type function with k parity blocks of length L. This bounds the PARITY part kL by O(N);
+   it does not bound the truth-table size T, and it gives no upper bound on any circuit size. So the correct conclusion is
+   only: for the balanced function (2^k = kL) the transferred Kane-Williams bound cannot exceed order N^(3/2) gates. The
+   sentences "the projection route is saturated at N^(3/2) gates" and "gate bounds beyond N^(3/2) need an argument on
+   Clique itself" are false: R245 is obtained by a projection (Lemma 5) and gives N^(5/2)/polylog gates. Section 8 already
+   says why Lemma 2 does not block the unbalanced function; the earlier sentences were not corrected at the time.
+2. MINOR (Lemma 5, Sections 8 to 10). The vertex count is N = 2^k1 + 2^k2 + k(2L + 1) (each block has 2L + 1 walk
+   vertices, as in Lemma 1), not "... - k"; correspondingly N = 2 sqrt(T) + 2kL + k <= 4 sqrt(T) + k in the Corollaries of
+   Sections 9 and 10. The listed values N = 10, 14, 15, 20, 28, 34 and the script use the correct count. No effect on the
+   asymptotic statements. In Lemma 1 the blocks are called a_1, ..., a_k but the edge carrying x_b goes to "v(0,0,0)":
+   read "layer 0 of the first block".
+3. GAP, repaired (R243, regular half-density part). Section 5 proves omega(H) >= K + 2 iff A = 1 only for the Lemma 1
+   graph; for the Lemma 3 graph the file relies on the cases m = 2, 3 computed in round 1097. Complete argument, for
+   every m >= 3: let G be the Lemma 3 graph (N0 = 6m, even, no dummies; K = 2m + 1) and H its Section 5 padding. As in
+   Section 5, a clique meeting Z (or Z') has size <= max(4, omega(G) + 2), and a clique avoiding Z u Z' is contained in
+   {w} u C0 u C1 with C0, C1 cliques of G on disjoint vertex sets and no G-edge between them. In G a vertex v(i,s) has
+   non-neighbours only in V_i, M_(i-1), M_i and a vertex mid(i,s,c) only in M_i, V_i, V_(i+1): at most 3 classes. So if
+   C1 is non-empty, C0 lies in at most 3 classes and |C0| <= 3 (classes are independent sets); symmetrically |C1| <= 3.
+   Hence these cliques have size <= max(7, omega(G) + 1), and omega(H) <= max(7, omega(G) + 2). If IP = 0 then
+   omega(G) <= K - 1 and omega(H) <= max(7, K + 1) < K + 2 as soon as K >= 6, i.e. m >= 3; if IP = 1, a K-clique of G at
+   sign 0 with an edge of Z gives K + 2. For m = 2 (K = 5) the claim holds by the exhaustive check (reproduced by the
+   auditor: omega(H) - K = 1 for IP = 0 and 2 for IP = 1 on all 16 inputs). (The same count shows that "at most 4
+   classes" in Section 5 can be replaced by 3, so K >= 6 suffices there too.)
+4. MINOR (Lemma B). "At most 2^(k^2) LTFs on k bits" is false for k = 1 (there are 4) and true for k >= 2
+   (2 sum_{i <= k} C(2^k - 1, i) <= 2^(k^2)). The Theorem is vacuous for k <= 3 (T < 2(k+1)^2), so nothing changes.
+5. Remarks on R245, R246 (no gap found). (a) Lemma A, Lemma A', Lemma B, the Markov step and the arithmetic were
+   re-derived and hold; exact computation (integer weights, all thresholds, k <= 3, L <= 144, sparse supports included)
+   gives Pr[g|R non-constant] <= the intermediate bound of the proof in all 81 cases, with equality in some one-block
+   cases, and at most 0.14 times 3k(k+1)/sqrt(L). (b) The bounds are asymptotic: with the parameters of the Corollary the
+   R245 bound is below 1 gate for N < about 1000 (k <= 16), is 1.1 * 10^7 gates at N = 4.2 * 10^6 (M = 8.8 * 10^12
+   inputs), and exceeds the number M of inputs only from k = 154, N about 2^79. "Super-linear in the input length" is
+   to be read with this in mind. (c) In R246, "W >= s" assumes every bottom gate has a wire; use s_1 = number of gates
+   with an a-wire (sum_g sqrt(f_g) <= sqrt(s_1 W), s_1 <= W). (d) Not checked by the auditor: the Kane-Williams statement
+   used in R241, R242 (quoted from the abstract by the author; the auditor had no access to the paper), Forster's
+   theorem as quoted in R243, the description of the pequalnp fronts, and the literature claims (Chattopadhyay-Mande,
+   Chen-Tal-Wang, novelty). R245 and R246 do not depend on Kane-Williams; they use only the Erdos-Littlewood-Offord
+   inequality and the cover count of halfspace dichotomies.
+6. Section 11 (R247, round 1101; pushed during the audit run and read afterwards): no gap found. Degrees with triangles
+   in Z, Z' and the (t - 2)-regular circulant: 2 N0; cliques meeting Z or Z': <= max(6, omega(G) + 3); cliques avoiding
+   both: <= max(9, omega(G) + 3) (a walk vertex of the Lemma 5 graph has non-neighbours in its own class and at most 2
+   others; a side without walk vertices has at most 2 vertices); threshold K + 3 for K >= 7. Reproduced independently
+   for (k1,k2,L) = (1,1,1) and (1,1,2), all inputs: omega(H) - K = 2 for A = 0 and 3 for A = 1, no degree violation.
