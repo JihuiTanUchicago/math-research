@@ -2883,3 +2883,24 @@ Closing summary of item 63 (rounds 1205-1214).
 - Conditional Theorem CT63: (H1) selected host family with bounded orbital constants plus (H2) C1179 on VTW imply the
   B-target and milestone B. (H2) is the shared open core with the ChatGPT round-25 lemma.
 Bearing: direct.
+
+## 74. Round 1215: grouped counts on VTW (Lemma VGRP, R288) and sunflower group constants near 1 (computation)
+Lemma VGRP (transfer of GRP, R284, to VTW). On a VTW blow-up (random blob labels, p uniform on [p0, p0 + Delta]), for any
+decomposition D = OR_g E_g into monotone groups, E D(X + e) - E D(X) <= max_g C_g(H) Lambda(p1)/(Delta n_H), where
+C_g(H) is the ratio of the planted-orbital creation rate of E_g to its average host creation rate (orbital constant of
+the group event). Proof: as GRP (expected number of groups created by the planted pair; Russo for the group count;
+p-integration), with orbital rates in place of label-transferred rates. []
+Reading of the numbers. The bound reads n_H disc <= (C/Delta) Lambda; with Delta = 0.2 the proxy n_H disc / Lambda is
+at most 5 C, so a measured proxy of about 5 means C about 1.
+Computation (experiments/s41/r1215_vtw_grouping.py, output r1215_out.txt; VTW blow-up of H_97 (d = 6) with B = 2, m = 194;
+random labels; 1500 samples; exact discrepancy given X):
+  sunflowers (triangle cores, single-edge petals), grouped by core: r = 3, 30 petals: n_H disc 1.100, lambda 2.709,
+  Lambda_grp 0.213, proxy 5.172 (C about 1.03); r = 6, 30 petals: 1.723, 5.357, 0.418, proxy 4.123 (C about 0.82);
+  r = 3, 80 petals: 1.063, 7.918, 0.231, proxy 4.610 (C about 0.92); n_H disc / lambda = 0.41, 0.32, 0.13.
+  Spread families (200 random triangles, 60 random P3) are saturated at this size (lambda 15.0 and 10.6, Pr[D = 0] tiny):
+  n_H disc 0.040 and 0.000, uninformative.
+So on VTW sunflower grouping has group constant about 1 (0.82-1.03 after the 1/Delta normalisation; the same reading of
+the SPW numbers of r1197, proxies 4.74-5.66, also gives C about 1), while lambda / Lambda_grp grows with the petal number
+(12.7 to 34.3). Grouping by cores therefore costs nothing at one level on VTW; the multi-level question (audit 73: R285
+open, R286 false) remains.
+Bearing: direct (one level of grouping on VTW with constant about 1).

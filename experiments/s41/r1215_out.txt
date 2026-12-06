@@ -1,0 +1,5 @@
+VTW(H_97, B=2, m=194) spread: 200 random triangles: n_H*disc 0.040, lambda 14.970, Lambda_grp 14.970; n_H*disc/lambda 0.003, n_H*disc/Lambda_grp 0.003
+VTW(H_97, B=2, m=194) spread: 60 random P3: n_H*disc 0.000, lambda 10.564, Lambda_grp 10.564; n_H*disc/lambda 0.000, n_H*disc/Lambda_grp 0.000
+VTW(H_97, B=2, m=194) sunflowers r=3 petals=30: n_H*disc 1.100, lambda 2.709, Lambda_grp 0.213; n_H*disc/lambda 0.406, n_H*disc/Lambda_grp 5.172
+VTW(H_97, B=2, m=194) sunflowers r=6 petals=30: n_H*disc 1.723, lambda 5.357, Lambda_grp 0.418; n_H*disc/lambda 0.322, n_H*disc/Lambda_grp 4.123
+VTW(H_97, B=2, m=194) sunflowers r=3 petals=80: n_H*disc 1.063, lambda 7.918, Lambda_grp 0.231; n_H*disc/lambda 0.134, n_H*disc/Lambda_grp 4.610

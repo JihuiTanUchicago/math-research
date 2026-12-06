@@ -703,3 +703,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R285 <- R274 (JH, audit-71 constant), R283, R284; spread lemma literature (ALWZ, Rao, FKNP) for the open inputs; C1196.
 - R286 <- R283, R284, R285 (structure), R278 (UNI) per level, Russo for pivotal counts.
 - R287 <- R283 (LAM structure), Russo, orbital homomorphism counts of the host; witness VTW (Sections 61-70).
+- R288 <- R284 (GRP), R287 (orbital rates), Russo; VTW.
