@@ -3906,3 +3906,29 @@ structure) and positive for rare clique-like events (maxdeg >= 5, K4). (iii) At 
 the matched random one (q_2 = 0.25), so the numbers calibrate signs, not the asymptotic scale.
 Bearing: calibration of R303 (identity confirmed after correction; star excess positive throughout; the measure change
 partly cancels it for frequent events).
+
+## 99. Round 1239 (item 66): the star excess is a sum of cherry second differences at the partially built star (Lemma SXC, R304)
+Setting as in Lemma VB (R303, corrected). For a vertex v and rate s write Y_v = W + E(K_s - v) (the planted graph without v's
+star) and S_v = {uv : u in K_s - v, uv not in W} (the star that v brings), listed in any order e_1, ..., e_j. For a graph G and
+pairs e, f put D_e(G) = m(G + e) - m(G) and D2_{f,e}(G) = D_e(G + f) - D_e(G) (second difference).
+Lemma SXC. (a) Delta_v = m(Y_v + S_v) - m(Y_v) = sum_i D_{e_i}(Y_v) + sum_{h < i} D2_{e_h, e_i}(Y_v + e_1 + ... + e_(h-1)).
+(b) Hence, exactly,
+    sum_v ( E[Delta_v(s)] - s (1 - p') sum_u E[I_uv(s)] ) = sum_v CH_v(s) + sum_v MC'_v(s),
+    CH_v(s) = E sum_{h < i} D2_{e_h, e_i}(Y_v + e_1 + ... + e_(h-1))                       (cherries at v, all orders),
+    MC'_v(s) = s (1 - p') sum_{u != v} ( E[D_uv(Y_v) | u in K_s, uv not in W] - E[D_uv(X_q - uv)] ),  X_q ~ G(n, p' + (1 - p') s^2).
+(c) |CH_v(s)| <= E[C(|S_v|, 2)] * J_abs(v, s) with |S_v| ~ Bin(n - 1, s (1 - p')) given v, so E C(|S_v|, 2) = C(n - 1, 2) s^2 (1 - p')^2, and
+    J_abs(v, s) the average over ordered cherries (uv, u'v) of E|D2| at the intermediate graphs. Integrating,
+    int_0^a sum_v |CH_v| ds <= (1 - p')^2 kappa^3 J_abs / 6 (1 + O(1/n)), J_abs = sup_{s <= a} average_v J_abs(v, s).
+Proof. (a) Telescoping along the star: m(Y + S) - m(Y) = sum_i D_{e_i}(Y + e_1 + ... + e_(i-1)) and
+D_{e_i}(Y + e_1 + ... + e_(i-1)) - D_{e_i}(Y) = sum_{h < i} [D_{e_i}(Y + e_1 + ... + e_h) - D_{e_i}(Y + e_1 + ... + e_(h-1))]
+= sum_{h < i} D2_{e_h, e_i}(Y + e_1 + ... + e_(h-1)). (b) Take expectations; E sum_{e in S_v} D_e(Y_v) = sum_u Pr[u in K_s, uv not in W]
+E[D_uv(Y_v) | u in K_s, uv not in W] = s (1 - p') sum_u E[...], and E[I_uv] = E[D_uv(X_q - uv)] for the product measure. (c) Count
+ordered pairs h < i and average. [] (The decomposition is exact for every ordering of the star; CH collects all
+interactions within the star, MC' compares single-pair increments at the planted graph without v, given u planted, with
+those under the matched random law.)
+Consequence. The per-slice target tau/N follows from (i) J_abs <= 6 tau / ((1 - p')^2 kappa^3 N) (averaged absolute cherry
+second difference: the cherry condition of R299 / R303 in absolute form) and (ii) a bound int sum_v |MC'_v| <= tau/N. Term (ii)
+is a single-pair comparison between the planted law (conditioned on u in K) and the random law; the planted law differs from
+the random one by star correlations, so (ii) has the same structure one level down and can be expanded again.
+Bearing: direct: the star excess is reduced, exactly and without union bounds, to absolute cherry second differences at
+partially built stars plus a single-pair measure-change term. Open: both bounds for polynomial-size monotone circuits.
