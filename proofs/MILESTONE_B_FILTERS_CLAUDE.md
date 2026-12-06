@@ -2952,3 +2952,28 @@ uniform lower bound on w(L). Closing this gap needs a comparison of w(L) on plan
 pair's endpoints (on VTW the two endpoints' labels enter w(L) symmetrically by vertex-transitivity, which is the reason to
 expect cancellation).
 Bearing: direct (first analytic bound for group constants on VTW; identifies the label weight as the only loss).
+
+## 77. Round 1218: the label weight on VTW: locality and the core bound (Lemma LW, R290)
+Lemma LW. On a VTW blow-up let E = OR_{t in g} B_t be a group event and j = (u, v) a pair. Write w(L) = Pr[E = 0 | L].
+(a) (core bound) w(L) >= 1 - pi_g^max for every L, where pi_g^max = max_L Pr[E | L]; if all terms of g contain a common
+    core K (sunflower or nested groups), pi_g^max <= p1^(e(K)).
+(b) (locality) Let V_j be the vertex set of the terms through j and N_j the set of terms meeting V_j (including those
+    through j). Then for every L, w''(L) prod_{t in N_j}(1 - p1^(e_t)) <= w(L) <= w''(L), where w''(L) = Pr[no term outside
+    N_j is satisfied | L] depends only on the labels outside V_j; hence the planted / host ratio of E_L[w(L) cr_j(L)] is at
+    most e^(2 lambda(N_j)) C_pat(H) / (kappa_g - pi_g) with lambda(N_j) = sum_{t in N_j} p1^(e_t) (when all p1^(e_t) <= 1/2).
+(c) Consequently in Lemma JHV (R289) the factor e^(2 lambda_g^max) can be replaced by min(1/(1 - pi_g^max), e^(2 lambda(N_j))).
+Proof. (a) w(L) = 1 - Pr[E | L] >= 1 - max_L Pr[E | L]; every term contains K, so E is contained in {K subset of X}, whose
+probability given L is at most p1^(e(K)). (b) Terms outside N_j avoid V_j; by Harris (all events {B_t false} decreasing on
+the label-conditioned product measure) w(L) >= Pr[no term outside N_j] prod_{t in N_j} Pr[B_t false | L] and
+Pr[B_t false | L] >= 1 - p1^(e_t); the upper bound drops the constraint on N_j. Since cr_j(L) depends only on the labels of
+V_j and w''(L) only on the labels outside V_j, and labels are exchangeable (independent up to the equipartition
+constraint, an O(1/m) correction), E_L[w'' cr_j | type] = E[w''] E[cr_j | type] (1 + o(1)), so the w'' factors cancel in the
+planted / host ratio; the residual factor is the bound on prod_{t in N_j}. []
+Evaluation. For the sunflower groups of r1215 (triangle core, p1 = 0.6), (a) gives 1/(1 - 0.216) = 1.28 instead of
+e^(2 lambda^max) of about 2400; the measured constants (0.82-1.03) are below the JHV' bound C_pat * 1.28 / (kappa - pi)
+whenever kappa - pi is close to 1. The remaining weak point is kappa_g for sunflower groups: siblings of a petal through j
+are likely once the core is present (local Janson parameter of order (#petals) * p), so kappa_g is small; for sunflowers
+the exact product formula of Lemma SF (R273 / SF', no inclusion-exclusion) should be used instead of JH, and there the
+'no other petal' factor is common to planted and host directions given the core labels.
+Bearing: direct (removes the exponential label-weight loss: the label weight costs at most 1/(1 - p1^(e(core))) for
+core-grouped events on VTW; the remaining loss is local Janson inside groups, handled exactly for sunflowers by SF).
