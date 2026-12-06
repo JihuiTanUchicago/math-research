@@ -1,0 +1,6 @@
+m=40 k=6 alpha=0.5 p in [0.6,0.85] n=780 samples=30000 (half fit, half evaluate)
+weight threshold only: n * max_w P(W = w) = 6.84
+theta=6: mean C_X=354.3, sd=82.1; best 1D test n*adv=9.26; best 2D up-set (held out) n*adv=7.59
+theta=7: mean C_X=321.1, sd=99.9; best 1D test n*adv=10.56; best 2D up-set (held out) n*adv=8.32
+theta=8: mean C_X=279.9, sd=111.0; best 1D test n*adv=10.84; best 2D up-set (held out) n*adv=8.32
+theta=9: mean C_X=234.6, sd=111.0; best 1D test n*adv=11.62; best 2D up-set (held out) n*adv=10.66

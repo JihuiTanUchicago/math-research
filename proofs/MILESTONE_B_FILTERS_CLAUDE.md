@@ -871,3 +871,32 @@ beyond O(1/n), without the factor k - 1 of T5 and without using t-wise independe
 of pi enters, through e_B(S) and the cut |B cap H_pi|). This is the first instance of the vertex-label conditioning
 replacement of T4 asked for by F158; compositions of many probes (round 24 sprinkling) remain to be transferred.
 Bearing: direct (C1162 route (a), base case).
+
+## 25. Round 1166: Claim GR for dense probes; codegree statistics give no gain (Lemma GR-dense, computation)
+Model: vertices enter the giant set S independently with probability alpha (the exact alpha m equipartition changes
+constants only); B a pair set with b = |B| edges, degrees d(v) in B; cut >= e_B(S, S^c).
+Identity used. For X ~ Bin(d, alpha): E[X / (d - X + 1)] = (alpha/(1-alpha)) (1 - alpha^d) <= alpha/(1-alpha)
+(since C(d,x) x/(d-x+1) = C(d, x-1)).
+Lemma GR-dense. If b >= C m log m (C = C(alpha) large), then E[e_B(S) / (1 + cut)] <= alpha/(1-alpha) + o(1).
+Proof. E cut >= E e_B(S, S^c) = 2 alpha (1-alpha) b. The cut is a function of the m independent vertex bits that changes
+by at most d(v) when bit v flips; McDiarmid gives P(cut < alpha(1-alpha) b) <= exp(-2 (alpha(1-alpha) b)^2 / sum_v d(v)^2)
+<= exp(-alpha^2 (1-alpha)^2 b / m) since sum d(v)^2 <= 2 b max d <= 2 b m. Hence
+E[e/(1+cut)] <= E[e]/(alpha(1-alpha) b) + b exp(-alpha^2(1-alpha)^2 b/m) <= alpha^2 b/(alpha(1-alpha) b) + o(1). []
+With Lemma SP, every single-probe test with b >= C m log m has discrepancy <= (alpha/(1-alpha) + o(1)) / (Delta |G_pi|)
+= O(1/n). Together with the sparse case of round 1165 (sum over edges of 1/(d_u + d_v + 1) = O(1)), Claim GR is proved
+except for probes with m <~ b <~ m log m whose edges have small degree sums (e.g. unions of about log m perfect
+matchings); for those an edge-wise bound (condition on the bits of u, v; the cut of the edges disjoint from u, v is
+independent of them) gives GR as soon as that cut is concentrated, which fails only for probes dominated by a few
+high-degree vertices, where the incident bound applies. A complete case analysis is not written.
+Computation (experiments/s41/r1166_codegree_tests.py, output r1166_out.txt): giant-part witness with m = 40, k = 6,
+alpha = 1/2, p in [0.6, 0.85] (n = 780), 30000 coupled samples (X, X + e). Statistic C_theta = number of edges with
+codegree >= theta (monotone; designed to see the extra giant-giant edge, whose codegree is about (1-alpha) m p^2,
+above the giant-small codegrees). n x advantage: weight threshold alone 6.84; best threshold on C_theta 9.26, 10.56,
+10.84, 11.62 for theta = 6, 7, 8, 9 (in-sample maximum); best monotone up-set in the (weight, C_theta) plane, fitted on
+half of the samples and evaluated on the other half: 7.59, 8.32, 8.32, 10.66. All are O(1)/n at this size: the p-mixture
+spreads C_theta over a range of order n, and monotone up-sets cannot follow the positively sloped band of (weight, C).
+Interpretation (heuristic, not a proof): a monotone up-set boundary in the (W, C) plane is a decreasing staircase while
+the joint law lies in a band of positive slope, so the boundary meets the band in O(width) lattice points, each of mass
+O(1/(n width)): two monotone statistics jointly give O(1/n), not O(1/sqrt n).
+Bearing: direct (C1162 route (a): base case nearly complete; the identifiable giant part does not help these monotone
+statistics).
