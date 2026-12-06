@@ -625,3 +625,131 @@ What a later pass should look at: (1) Section 64 and later rounds (VTW, cyclotom
 with mode vtw extended to Paley-type graphs); (2) whether any later text uses R285 / R286 as proved; (3) an honest
 replacement of ADD (absolute bounds on the planted side for label-gated configurations); (4) items left from run 72.
 
+
+## Audit pass 2026-12-06 (run 74): Sections 64 to 69 (rounds 1205 to 1210, cyclotomic VTW hosts)
+Audited blob: 7306c97c898d (HEAD 1497fa1 at the start of the run). Scope: Sections 64 to 69 read completely; these are
+computations plus short reasoning, no numbered lemma. Method: independent recomputation from the definitions (own
+Cayley-graph construction, own clique code in C, own rooted K_r counts), without reading experiments/s41/r1205..r1210.
+Also read: the round 1205 to 1210 entries of STATUS_ROUTE_B_CLAUDE.md and JOINT_MILESTONE_B.md (they agree with the note
+and do not overstate; R285 / R286 are not used as proved).
+
+Findings by section.
+- Section 64 (r1205). OK for the quoted hosts: p = 61, d = 6: k = 15, margins 1, 30; p = 97: k = 20, margins 2, 106;
+  p = 71, d = 5, four of five classes: k = 15, margins 3, 97, all five omissions (isomorphic). Reasoning (automorphisms
+  x -> a x, complement = GP(p, 6)) OK. MINOR: the cited sqrt(p) bounds are for cliques of GP(p, 6), not for w(H_p);
+  replaced by the Hoffman bound (revision item 3). NOT rerun: the totals 224 / 64.
+- Section 65 (r1206). OK: all 32 rooted counts (r = 1..4 at p = 61, 97, 109, 157) agree exactly. The 'towards a proof'
+  paragraph is a heuristic; sharpened by auditor Lemma CM (codegree margin = max_(e != 0) (e,e) - (0,0) - 2, proved,
+  checked on 27 hosts).
+- Section 66 (r1207). OK: w = 14, 16, 19, 20 and common-neighbourhood cliques 13, 14, 18, 19 at p = 61, 73, 97, 109
+  (73 not saturated). First-moment formula checked by hand: N_H B^(k-2) p_d^(C(k,2)-1) >= 1 iff
+  B >= p_d^(-(k+1)/2) N_H^(-1/(k-2)) exactly, since (C(k,2) - 1)/(k - 2) = (k + 1)/2. X is K_k-free because blobs are
+  independent and w(H) = k - 1. OK.
+- Section 67 (r1208). OK: all 15 rows of the two-class table agree (with the smallest primitive root). MINOR: the class
+  named as saturated depends on the primitive root (revision item 4). Symmetry breaking w = 2 + max over class
+  representatives is valid (vertex-transitive, subgroup of d-th powers fixes 0 and is transitive on each class).
+- Section 68 (r1209, F168). OK: w, saturation, both margins agree at q = 25, 49, 121 (seven hosts). Added: closed form
+  of the codegree margin -(d - 2)(r + 1)/d - 1 from Lemma CM and uniform cyclotomy (quoted), verified also at
+  q = 121, d = 12 and q = 169. The 'Reason (heuristic)' paragraph is thereby made precise for the codegree.
+- Section 69 (r1210). OK: all 17 completed hosts agree (w, saturation, signs and the quoted margins); the count
+  5 + 5 + 5 + 2 = 17 is right. Codegree margins of the six d = 6 timeouts given by Lemma CM (revision item 1).
+MINOR (wording): rooted-triangle versus rooted-edge naming; margins are one-sided (revision item 5).
+
+Tests run (gcc -O2 -o mc audits/scripts/audit_r1205_r1210_clique.c; then
+python3 audits/scripts/audit_r1205_r1210_cyclotomic.py ./mc <mode> 100; total under one minute).
+
+mode rooted:
+61 {'nonedge': [41, 684, 6163, 33521], 'edgemax': [42, 714, 6502, 35349], 'margin': [1, 30, 339, 1828]}
+97 {'nonedge': [65, 1747, 25871, 237207], 'edgemax': [67, 1853, 28168, 264169], 'margin': [2, 106, 2297, 26962]}
+109 {'nonedge': [75, 2291, 37945, 383293], 'edgemax': [77, 2433, 41978, 444582], 'margin': [2, 142, 4033, 61289]}
+157 {'nonedge': [105, 4600, 112540, 1734220], 'edgemax': [111, 5124, 131494, 2114070], 'margin': [6, 524, 18954, 379850]}
+
+mode single:
+p 37 d 6 w 9 2sqrt(p) 12.2 {'nonedge': [27, 281], 'edgemax': [25, 238], 'margin': [-2, -43], 'cn_clique': 8, 'saturated': True}
+p 61 d 6 w 14 2sqrt(p) 15.6 {'nonedge': [41, 684], 'edgemax': [42, 714], 'margin': [1, 30], 'cn_clique': 13, 'saturated': True}
+p 73 d 6 w 16 2sqrt(p) 17.1 {'nonedge': [51, 1048], 'edgemax': [50, 1003], 'margin': [-1, -45], 'cn_clique': 14, 'saturated': False}
+p 97 d 6 w 19 2sqrt(p) 19.7 {'nonedge': [65, 1747], 'edgemax': [67, 1853], 'margin': [2, 106], 'cn_clique': 18, 'saturated': True}
+p 109 d 6 w 20 2sqrt(p) 20.9 {'nonedge': [75, 2291], 'edgemax': [77, 2433], 'margin': [2, 142], 'cn_clique': 19, 'saturated': True}
+p 157 d 6 w 26 2sqrt(p) 25.1 {'nonedge': [105, 4600], 'edgemax': [111, 5124], 'margin': [6, 524], 'cn_clique': 24, 'saturated': False}
+p 41 d 4 w 10 2sqrt(p) 12.8 {'nonedge': [21, 166], 'edgemax': [23, 190], 'margin': [2, 24], 'cn_clique': 8, 'saturated': False}
+p 73 d 4 w 11 2sqrt(p) 17.1 {'nonedge': [42, 623], 'edgemax': [41, 594], 'margin': [-1, -29], 'cn_clique': 10, 'saturated': True}
+p 89 d 4 w 13 2sqrt(p) 18.9 {'nonedge': [48, 856], 'edgemax': [51, 961], 'margin': [3, 105], 'cn_clique': 12, 'saturated': True}
+p 97 d 4 w 15 2sqrt(p) 19.7 {'nonedge': [51, 998], 'edgemax': [55, 1135], 'margin': [4, 137], 'cn_clique': 13, 'saturated': False}
+p 113 d 4 w 13 2sqrt(p) 21.3 {'nonedge': [66, 1549], 'edgemax': [63, 1411], 'margin': [-3, -138], 'cn_clique': 11, 'saturated': False}
+p 137 d 4 w 10 2sqrt(p) 23.4 {'nonedge': [81, 2338], 'edgemax': [75, 1978], 'margin': [-6, -360], 'cn_clique': 9, 'saturated': True}
+p 193 d 4 w 14 2sqrt(p) 27.8 {'nonedge': [111, 4474], 'edgemax': [109, 4316], 'margin': [-2, -158], 'cn_clique': 13, 'saturated': True}
+p 233 d 4 w 19 2sqrt(p) 30.5 {'nonedge': [126, 6049], 'edgemax': [133, 6685], 'margin': [7, 636], 'cn_clique': 18, 'saturated': True}
+p 241 d 4 w 13 2sqrt(p) 31.0 {'nonedge': [141, 7181], 'edgemax': [133, 6356], 'margin': [-8, -825], 'cn_clique': 12, 'saturated': True}
+p 257 d 4 w 19 2sqrt(p) 32.1 {'nonedge': [144, 7690], 'edgemax': [147, 8017], 'margin': [3, 327], 'cn_clique': 17, 'saturated': False}
+p 281 d 4 w 21 2sqrt(p) 33.5 {'nonedge': [156, 9106], 'edgemax': [161, 9673], 'margin': [5, 567], 'cn_clique': 18, 'saturated': False}
+
+mode double:
+p 61 omit [0, 1] k 8 {0: False, 1: True}
+p 61 omit [0, 2] k 11 {0: False, 2: False}
+p 61 omit [0, 3] k 9 {0: False, 3: False}
+p 73 omit [0, 1] k 13 {0: False, 1: True}
+p 73 omit [0, 2] k 10 {0: False, 2: False}
+p 73 omit [0, 3] k 9 {0: False, 3: False}
+p 97 omit [0, 1] k 11 {0: True, 1: True}
+p 97 omit [0, 2] k 12 {0: False, 2: True}
+p 97 omit [0, 3] k 9 {0: True, 3: True}
+p 109 omit [0, 1] k 13 {0: False, 1: True}
+p 109 omit [0, 2] k 11 {0: False, 2: False}
+p 109 omit [0, 3] k 10 {0: True, 3: True}
+p 157 omit [0, 1] k 13 {0: False, 1: True}
+p 157 omit [0, 2] k 14 {0: False, 2: False}
+p 157 omit [0, 3] k 12 {0: True, 3: True}
+
+mode p71:
+p 71 d 5 omit 0 w 14 {'nonedge': [43, 735], 'edgemax': [46, 832], 'margin': [3, 97], 'cn_clique': 13, 'saturated': True}
+p 71 d 5 omit 1 w 14 {'nonedge': [43, 735], 'edgemax': [46, 832], 'margin': [3, 97], 'cn_clique': 13, 'saturated': True}
+p 71 d 5 omit 2 w 14 {'nonedge': [43, 735], 'edgemax': [46, 832], 'margin': [3, 97], 'cn_clique': 13, 'saturated': True}
+p 71 d 5 omit 3 w 14 {'nonedge': [43, 735], 'edgemax': [46, 832], 'margin': [3, 97], 'cn_clique': 13, 'saturated': True}
+p 71 d 5 omit 4 w 14 {'nonedge': [43, 735], 'edgemax': [46, 832], 'margin': [3, 97], 'cn_clique': 13, 'saturated': True}
+
+mode square:
+q 25 d 3 w 5 {'nonedge': [12, 36], 'edgemax': [9, 18], 'margin': [-3, -18], 'cn_clique': 3, 'saturated': False} predicted codegree margin -3
+q 25 d 6 w 5 {'nonedge': [20, 150], 'edgemax': [15, 75], 'margin': [-5, -75], 'cn_clique': 4, 'saturated': True} predicted codegree margin -5
+q 49 d 4 w 7 {'nonedge': [30, 300], 'edgemax': [25, 200], 'margin': [-5, -100], 'cn_clique': 5, 'saturated': False} predicted codegree margin -5
+q 49 d 8 w 7 {'nonedge': [42, 735], 'edgemax': [35, 490], 'margin': [-7, -245], 'cn_clique': 6, 'saturated': True} predicted codegree margin -7
+q 121 d 3 w 11 {'nonedge': [56, 966], 'edgemax': [51, 792], 'margin': [-5, -174], 'cn_clique': 7, 'saturated': False} predicted codegree margin -5
+q 121 d 4 w 11 {'nonedge': [72, 1828], 'edgemax': [65, 1471], 'margin': [-7, -357], 'cn_clique': 8, 'saturated': False} predicted codegree margin -7
+q 121 d 6 w 11 {'nonedge': [90, 3240], 'edgemax': [81, 2592], 'margin': [-9, -648], 'cn_clique': 9, 'saturated': False} predicted codegree margin -9
+q 121 d 12 w 11 {'nonedge': [110, 5445], 'edgemax': [99, 4356], 'margin': [-11, -1089], 'cn_clique': 10, 'saturated': True} predicted codegree margin -11
+q 169 d 7 w None {'nonedge': [132, 7260], 'edgemax': [121, 6050], 'margin': [-11, -1210]} predicted codegree margin -11
+q 169 d 14 w None {'nonedge': [156, 11154], 'edgemax': [143, 9295], 'margin': [-13, -1859]} predicted codegree margin -13
+
+mode cm:
+p 37 d 6 diag cyclotomic numbers [2, 0, 2, 0, 0, 1] non-edge codegree 27 edge codegrees by class [24, 23, 23, 25, 23] margin -2 = max(e,e) - (0,0) - 2 = -2
+p 61 d 6 diag cyclotomic numbers [0, 2, 0, 2, 2, 3] non-edge codegree 41 edge codegrees by class [42, 41, 41, 39, 41] margin 1 = max(e,e) - (0,0) - 2 = 1
+p 73 d 6 diag cyclotomic numbers [2, 0, 2, 2, 3, 2] non-edge codegree 51 edge codegrees by class [49, 50, 49, 49, 47] margin -1 = max(e,e) - (0,0) - 2 = -1
+p 97 d 6 diag cyclotomic numbers [0, 4, 1, 4, 4, 2] non-edge codegree 65 edge codegrees by class [65, 67, 67, 64, 67] margin 2 = max(e,e) - (0,0) - 2 = 2
+p 109 d 6 diag cyclotomic numbers [2, 6, 4, 3, 2, 0] non-edge codegree 75 edge codegrees by class [71, 73, 74, 75, 77] margin 2 = max(e,e) - (0,0) - 2 = 2
+p 157 d 6 diag cyclotomic numbers [0, 8, 6, 5, 4, 2] non-edge codegree 105 edge codegrees by class [105, 107, 108, 109, 111] margin 6 = max(e,e) - (0,0) - 2 = 6
+p 181 d 6 diag cyclotomic numbers [2, 6, 2, 6, 6, 7] non-edge codegree 123 edge codegrees by class [126, 125, 125, 121, 125] margin 3 = max(e,e) - (0,0) - 2 = 3
+p 193 d 6 diag cyclotomic numbers [6, 4, 5, 4, 4, 8] non-edge codegree 135 edge codegrees by class [135, 131, 131, 132, 131] margin 0 = max(e,e) - (0,0) - 2 = 0
+p 229 d 6 diag cyclotomic numbers [12, 8, 6, 5, 4, 2] non-edge codegree 165 edge codegrees by class [153, 155, 156, 157, 159] margin -6 = max(e,e) - (0,0) - 2 = -6
+p 241 d 6 diag cyclotomic numbers [6, 6, 5, 6, 6, 10] non-edge codegree 167 edge codegrees by class [169, 165, 165, 164, 165] margin 2 = max(e,e) - (0,0) - 2 = 2
+p 277 d 6 diag cyclotomic numbers [0, 6, 8, 9, 10, 12] non-edge codegree 185 edge codegrees by class [195, 193, 192, 191, 189] margin 10 = max(e,e) - (0,0) - 2 = 10
+p 313 d 6 diag cyclotomic numbers [12, 6, 11, 6, 6, 10] non-edge codegree 221 edge codegrees by class [217, 213, 213, 218, 213] margin -3 = max(e,e) - (0,0) - 2 = -3
+p 41 d 4 diag cyclotomic numbers [0, 2, 3, 4] non-edge codegree 21 edge codegrees by class [23, 22, 21] margin 2 = max(e,e) - (0,0) - 2 = 2
+p 73 d 4 diag cyclotomic numbers [5, 2, 4, 6] non-edge codegree 42 edge codegrees by class [41, 39, 37] margin -1 = max(e,e) - (0,0) - 2 = -1
+p 89 d 4 diag cyclotomic numbers [3, 4, 6, 8] non-edge codegree 48 edge codegrees by class [51, 49, 47] margin 3 = max(e,e) - (0,0) - 2 = 3
+p 97 d 4 diag cyclotomic numbers [2, 8, 7, 6] non-edge codegree 51 edge codegrees by class [53, 54, 55] margin 4 = max(e,e) - (0,0) - 2 = 4
+p 113 d 4 diag cyclotomic numbers [9, 4, 6, 8] non-edge codegree 66 edge codegrees by class [63, 61, 59] margin -3 = max(e,e) - (0,0) - 2 = -3
+p 137 d 4 diag cyclotomic numbers [12, 6, 7, 8] non-edge codegree 81 edge codegrees by class [75, 74, 73] margin -6 = max(e,e) - (0,0) - 2 = -6
+p 193 d 4 diag cyclotomic numbers [14, 8, 11, 14] non-edge codegree 111 edge codegrees by class [109, 106, 103] margin -2 = max(e,e) - (0,0) - 2 = -2
+p 233 d 4 diag cyclotomic numbers [9, 18, 16, 14] non-edge codegree 126 edge codegrees by class [129, 131, 133] margin 7 = max(e,e) - (0,0) - 2 = 7
+p 241 d 4 diag cyclotomic numbers [20, 12, 13, 14] non-edge codegree 141 edge codegrees by class [133, 132, 131] margin -8 = max(e,e) - (0,0) - 2 = -8
+p 257 d 4 diag cyclotomic numbers [15, 12, 16, 20] non-edge codegree 144 edge codegrees by class [147, 143, 139] margin 3 = max(e,e) - (0,0) - 2 = 3
+p 281 d 4 diag cyclotomic numbers [15, 22, 18, 14] non-edge codegree 156 edge codegrees by class [153, 157, 161] margin 5 = max(e,e) - (0,0) - 2 = 5
+p 313 d 4 diag cyclotomic numbers [14, 24, 21, 18] non-edge codegree 171 edge codegrees by class [173, 176, 179] margin 8 = max(e,e) - (0,0) - 2 = 8
+p 71 d 5 diag cyclotomic numbers [0, 2, 2, 4, 5] non-edge codegree 43 edge codegrees by class [46, 45, 43, 43] margin 3 = max(e,e) - (0,0) - 2 = 3
+p 101 d 5 diag cyclotomic numbers [0, 6, 4, 6, 3] non-edge codegree 61 edge codegrees by class [62, 65, 63, 65] margin 4 = max(e,e) - (0,0) - 2 = 4
+p 131 d 5 diag cyclotomic numbers [6, 4, 8, 2, 5] non-edge codegree 85 edge codegrees by class [82, 79, 85, 81] margin 0 = max(e,e) - (0,0) - 2 = 0
+
+Verdict. Sections 64 to 69: second AI audit: no gap found (computations reproduced; five MINOR remarks added to the
+proof file as 'Auditor revision, run 74'; the totals 224 / 64 not rerun).
+What a later pass should look at: (1) Section 70 (round 1211, R287 Lemma VLAM) and later; (2) the totals 224 / 64 of
+Section 64; (3) the Baumert-Mills-Ward formula quoted in revision item 2 against the source (sign convention), and a
+proof that w = r in square order; (4) r1203-type optimised tests if they are run on cyclotomic blow-ups.

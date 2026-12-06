@@ -145,7 +145,8 @@ that is not an auditor commit.
 | 26c-42b | MILESTONE_B_FILTERS_CLAUDE.md Sections 43 to 48 (rounds 1184 to 1189: SF R273, JH R274, LCT R275, GRAM R276, DOM R277, UNI R278) | done | 2026-12-06 | blob e926d4cf6d before the auditor revision of run 71 (HEAD a4a4352) | R273 OPEN GAP (auditor Lemma SF' covers core directions and petal pairs with a free endpoint); R274(b) constant wrong, repaired (kappa); R276(b) needs mu on adjacent parts; R275 host bound off by q, F165 stands; R277, R278 no gap found | machine check of SF'; petal pairs inside V(K); SPW versus non-pattern tests |
 | 26c-42c | MILESTONE_B_FILTERS_CLAUDE.md Sections 49 to 56 (rounds 1190 to 1197: HD R279, SP2 R280, MS2 R281, DNF-SPW R282, LAM R283, GRP R284) | done | 2026-12-06 | blob d031fd90f8 before the auditor revision of run 72 (HEAD 7144aa5) | R280 gap repaired (auditor Lemma PM, constant 4; constant 1 numerically); R279, R281, R283, R284 no gap found; R282 read only | proof of 1/(rho (h + 1)); SPW Claim GR; Theorem MS reread; R282 rederived |
 | 26c-42d | MILESTONE_B_FILTERS_CLAUDE.md Sections 57 to 63 (rounds 1198 to 1204: REC R285, ADD R286, F166, F167, C1201, VTW computations) | done | 2026-12-06 | blob d6645fa58c before the auditor revision of run 73 (HEAD 509391a) | R285 OPEN GAP (recursion step false: omega cannot be dropped, example E2); R286 ERROR (counterexample E1, star gates, rho = 1/10; Russo identity for pivotal counts false); F166, F167, C1201 no gap found; six VTW circulants recomputed, agree | later uses of R285 / R286; r1199, r1202 to r1204 not rerun |
-| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 63 (rounds from 1205) and STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-42e | MILESTONE_B_FILTERS_CLAUDE.md Sections 64 to 69 (rounds 1205 to 1210: cyclotomic VTW hosts CS6, saturation tables, F168, bitset scan; computations) | done | 2026-12-06 | blob 7306c97c89 before the auditor revision of run 74 (HEAD 1497fa1) | no gap found: all quoted hosts recomputed independently and agree; five MINOR remarks; auditor Lemma CM (codegree margin = max (e,e) - (0,0) - 2) and closed form for F168 added | totals 224 / 64 of Section 64 not rerun; Baumert-Mills-Ward formula quoted from memory of the literature, check the source |
+| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 69 (rounds from 1211: Section 70, R287 Lemma VLAM) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -1145,3 +1146,20 @@ that is not an auditor commit.
   Next: row 26c-42 (Section 64 and later rounds: VTW / cyclotomic hosts) first, then row 26c-34 (ChatGPT notes, two per
   run; start with MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233,
   the rest of row 26c-5 and items 27 to 29.
+
+- 2026-12-06, run 74: new since run 73: rounds 1205 to 1210 (item 63: cyclotomic VTW hosts), all computations. One
+  file (six sections). Row 26c-42e: every quoted host of Sections 64 to 69 recomputed from the definitions (rooted K_r
+  counts r <= 4 at four primes, clique numbers and saturation for 17 + 15 + 5 prime-order hosts, square orders 25, 49,
+  121): all agree; no GAP, no ERROR; five MINOR remarks in the proof file (auditor Lemma CM: codegree margin =
+  max_(e != 0) (e,e) - (0,0) - 2; closed form -(d-2)(r+1)/d - 1 for F168 via uniform cyclotomy, quoted; Hoffman bound
+  w(H_p) < (d-1) sqrt(p) + 1 replaces a misdirected citation; class labels depend on the primitive root). Shared files
+  not touched (no GAP / ERROR / repair). Section 70 (round 1211, R287) arrived during the run, not audited.
+  Scripts: audits/scripts/audit_r1205_r1210_clique.c (max clique from an adjacency matrix on stdin, time limit argv[1];
+  reusable for any graph up to 400 vertices) and audit_r1205_r1210_cyclotomic.py (classes_prime, cayley_prime, rooted,
+  host_report; modes rooted, single, double, p71, square, cm). Whole recomputation takes under one minute.
+  Setup: repository already cloned and in sync with origin (no history rewrite this time); add_repo not available.
+  Lesson: for Cayley graphs on cyclotomic classes, reduce pair statistics to cyclotomic numbers by scaling the pair to
+  (0, 1) before computing: it gives exact identities (Lemma CM) that check the computations for free.
+  Next: row 26c-42 (Section 70, R287 Lemma VLAM, and later rounds) first, then row 26c-34 (ChatGPT notes, two per run;
+  start with MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the
+  rest of row 26c-5 and items 27 to 29.

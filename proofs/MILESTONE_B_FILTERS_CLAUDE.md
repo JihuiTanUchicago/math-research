@@ -2755,3 +2755,44 @@ So for small patterns the orbital constants are 1 + O(0.02): VLAM gives discrepa
 of 3-4-vertex terms, the best constant of any witness so far (SPW: C_UNI = 2 max(1, 1/rho)/(w_a (1 - w_a))).
 Bearing: direct (the count layer transfers to VTW with constant about 1; the remaining issues are the same as on SPW minus
 the label revealing: large-lambda DNFs (grouping) and the second-order / general-circuit statement C1179).
+
+## Auditor revision (2026-12-06, second AI audit, run 74)
+Scope: Sections 64 to 69 (rounds 1205 to 1210, computations on cyclotomic VTW hosts). Original text unchanged; this
+section only adds remarks. Script: audits/scripts/audit_r1205_r1210_cyclotomic.py with audit_r1205_r1210_clique.c
+(written from the definitions, without the s41 scripts). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md.
+Result: every number recomputed agrees with the text (list in the audit file); no GAP, no ERROR. Four MINOR remarks.
+1. Auditor Lemma CM (exact codegree margin; sharpens the 'sum of cyclotomic numbers' remark of Section 65). Let F be a
+   finite field with q elements, d | q - 1, -1 a d-th power, C_0, ..., C_(d-1) the cyclotomic classes, f = (q - 1)/d,
+   (i, j) = #{z in C_i : z + 1 in C_j}, and H = Cay(F, F^* minus C_o). For a pair (0, x) with x in C_c put
+   e = o - c mod d. Then codeg(0, x) = q - 2 - 2 f + 2 [e = 0] + (e, e).
+   Proof. y is a common neighbour iff y, y - x are non-zero and not in C_o; with z = y/x: z not in {0, 1}, z not in C_e,
+   z - 1 not in C_e. Among the q - 2 such z, f - [e = 0] have z in C_e (1 lies in C_0), f - [e = 0] have z - 1 in C_e
+   (-1 lies in C_0), and (e, e) have both. Inclusion-exclusion. QED.
+   Consequence: codegree margin (best edge class minus the planted class) = max over e != 0 of (e, e) - (0, 0) - 2:
+   only the DIAGONAL cyclotomic numbers enter. Checked against direct counts for 27 prime-order hosts (d = 4, 5, 6,
+   mode cm), including the six d = 6 primes that timed out for cliques in Section 69: margins 3, 0, -6, 2, 10, -3 at
+   p = 181, 193, 229, 241, 277, 313.
+2. Section 68 (F168), codegree part in closed form. For q = r^2, r prime, d | r + 1, the cyclotomy is uniform
+   (Baumert, Mills, Ward, Uniform cyclotomy, J. Number Theory 14 (1982); quoted, not reproved here): with
+   eta = -(r + 1)/d, (0, 0) = eta^2 - (d - 3) eta - 1 and (i, i) = eta^2 + eta for i != 0. With Lemma CM the codegree
+   margin is -(d - 2)(r + 1)/d - 1 < 0 for every such r and d. This reproduces all seven values of Section 68 and the
+   direct counts at q = 121, d = 12 (-11) and q = 169, d = 7, 14 (-11, -13) (mode square). So the codegree elevation
+   in F168 is not an accident of small q (conditional only on the quoted formula); the rooted-edge margins and the
+   clique numbers remain computations.
+3. Section 64, 'consistent with the classical sqrt(p) scale ... Hanson-Petridis bound'. The cited bounds concern
+   cliques of GP(p, 6), that is independent sets of H_p, not w(H_p). What is provable for w(H_p) = alpha(GP(p, 6)) is
+   the Hoffman ratio bound: the eigenvalues of GP(p, d) are the Gauss periods, of absolute value at most
+   ((d - 1) sqrt(p) + 1)/d, so w(H_p) <= p t/(f + t) with t = -(least period) <= ((d - 1) sqrt(p) + 1)/d, hence
+   w(H_p) < (d - 1) sqrt(p) + 1. (Values of p t/(f + t): 20.6, 18.4, 29.3, 30.2, 42.1 at p = 61, 73, 97, 109, 157 against
+   w = 14, 16, 19, 20, 26.) So O(sqrt(p)) is an upper bound; the growth w about 2 sqrt(p) is empirical (ratios
+   w/sqrt(p) = 1.79, 1.87, 1.93, 1.92, 2.07, increasing) and no lower bound of order sqrt(p) is proved. The conclusion
+   'host of size polylog(m)' needs the lower bound.
+4. Section 67, class labels. Replacing the primitive root g by g^a (a = 5 mod 6) and rescaling turns 'omit {0, 1},
+   plant in class 1' into 'omit {0, 1}, plant in class 0' (similarly for {0, 2}). The table is reproduced with the
+   SMALLEST primitive root; observation (ii) should be read as 'for the labelling by the smallest primitive root', or
+   canonically as 'at least one of the two adjacent omitted classes is saturated'.
+5. Wording. 'Rooted-triangle margin' (Sections 61, 64) and 'rooted-edge margin' / 'r = 2' (Sections 65, 68, 69) are the
+   same statistic (edges inside the common neighbourhood). The margins are one-sided (planted class against the BEST
+   edge class); the planted class is not below every edge class (p = 61: edge classes 42, 41, 41, 39, 41, planted 41).
+Not rerun: the totals 224 / 64 of Section 64 (only the three quoted hosts, p = 61, 97 with d = 6 and p = 71 with d = 5).
+Section 70 (round 1211, R287) arrived during the run and is not audited.
