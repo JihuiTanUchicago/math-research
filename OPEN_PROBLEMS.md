@@ -733,3 +733,12 @@ average-case NC1 lower bounds against (c - o(1)) log2 n NOT gates, beyond Rossma
 shows c <= 1 + o(1) is the limit (consistent with Fischer). Uniform-measure correlation is >= Omega(log n/sqrt n)
 (O'Donnell-Wimmer), so the measure must be biased.
 Note on C1135 (round 1136): Lemma AV4 closes the balancing gap (P[f = h] = 1/2 + 2 Cov(f, h) for balanced f), so the cap is exactly log2 n NOT gates; within Rossman's method C1135 is monotone hardness amplification against mNC1 under a p-biased product measure from 1/poly to n^(-c), c > 1/2 (O'Donnell's monotone combining barrier is 1/2 + 1/k; the uniform obstruction of O'Donnell-Wimmer does not apply to biased measures).
+
+## C1142 (round 1142): monotone indistinguishability of moving-clique chains on structured backgrounds
+Find k = k(m) -> infinity, a background distribution with clique number < k at constant density (e.g. random subgraphs
+of a hidden balanced complete (k-1)-partite graph) and a moving-clique chain (unique k-clique, degree-preserving switch
+destroying it, one edge creating the next) of length M >= 2K whose steps have one-sided monotone distinguishability
+<= C k^c / n against all poly-size monotone circuits. By the ChatGPT distributional-chain criterion this gives
+superpolynomial size for CLIQUE(m, k) with log2 n - c log2 k - O(1) NOT gates, i.e. log2 n - o(log log n) for slowly
+growing k, beyond the halving barrier. Random G(m, p) backgrounds cannot work (Lemma MC1: deficit Theta(log log n)).
+Details: proofs/STATE_REGIONS_CLAUDE.md Section 6.

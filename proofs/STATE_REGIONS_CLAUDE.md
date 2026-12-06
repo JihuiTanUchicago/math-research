@@ -121,3 +121,34 @@ audits/scripts/audit_r1135_r1141_avg_regions.py (modes sr, ch) and audits/script
 Second AI audit: Lemma SR no gap found; Lemma CH gap repaired (threshold corrected); Lemmas BB, PREC no gap found
 after the correction of constants.
 
+
+## 6. Round 1142: moving-clique chains, quantitatively (Lemma MC1, conditional statement C1142)
+
+Chain. P_i: a graph G with a unique k-clique Q_i; N_i: G after a degree-preserving 2-switch that removes one edge ab of
+Q_i (remove ab, cd; add ac, bd) and creates no k-clique; P_{i+1}: N_i plus one edge completing a new k-clique Q_{i+1}
+(comparable coupling N_i <= P_{i+1}, so eta_i = 0). Edge counts and degree sequences of P_i and N_i coincide, so edge-count
+and degree-threshold statistics have advantage 0 (without the switch, the edge-count threshold alone has advantage about
+1/sd(|E|) ~ 1/m = n^(-1/2) per step, and degree thresholds about 1/m: fatal).
+Lemma MC1 (random backgrounds cap the gain at Theta(log log n)). Let the background be G(m, p) (on the vertices outside
+the planted structure, independent of Q_i). (i) Uniqueness of the k-clique needs p <= C m^(-2/(k-1)) (otherwise G(m,p)
+has many k-cliques). (ii) The triangle-count threshold is a monotone statistic of size poly(m); its systematic shift
+between P_i and N_i is about k - 2 (triangles through ab inside Q_i) while its standard deviation is about
+m^2 p^(5/2) (Var of the triangle count in G(m,p) is dominated by pairs of triangles sharing an edge), so
+eps_i >= c (k - 2) / (n p^(5/2)) for large m. (iii) The criterion forces only when K sum eps_i < M - K + 1, i.e.
+K < c' n p^(5/2) / k. With (i), log2 K <= log2 n - (5/(k-1)) log2 m - log2 k + O(1); minimising the deficit
+5 log2 m/(k - 1) + log2 k over k gives k ~ log m / log log m and a deficit Theta(log log n). So moving-clique chains on
+random backgrounds, already against the triangle statistic, cannot beat the halving deficit order Theta(log log n).
+Proof sketch. (i) First-moment/second-moment for k-cliques in G(m, p). (ii) Standard variance computation for
+triangle counts; the shift is deterministic given the planted clique; a threshold at the median of the P_i-distribution
+gives advantage of order shift/sd. (iii) Telescoping in the criterion with all eps_i equal. []
+Conditional statement C1142. Suppose there are k = k(m) -> infinity and a structured background (e.g. a random
+subgraph of a balanced complete (k-1)-partite graph with a hidden partition, which has clique number < k at constant
+edge density, so (i) does not force sparsity) such that a moving-clique chain of length M >= 2K exists with
+one-sided monotone distinguishability eps_i <= C k^c / n against all monotone circuits of size S = poly(s). Then by the
+criterion, CLIQUE(m, k) needs size > s with up to log2 n - c log2 k - O(1) NOT gates; for k growing slowly
+(e.g. k = log log log m) this is log2 n - o(log log n), beyond every halving argument (F145) and beyond the known and
+announced bounds (R257 and ChatGPT: log2 n - O(log log n); Andrades: (2 - o(1)) log2 m). Triangle statistics are
+consistent with C1142 at constant density (shift k, sd ~ m^2). The hypothesis is an average-case monotone critical-edge
+statement at precision about k/n: plausible for statistics on O(1) vertices (the only subgraph counts poly(m)-size
+monotone circuits compute exactly when k = omega(1)), unproved in general. Bearing: direct (a precise target strictly
+beyond the halving frontier, and a barrier for its random-background version).
