@@ -28,3 +28,22 @@ general depth bound); Lemma D0 (restrictions keep slices but OR-compositions are
 (b) Look for a slice-compatible measure: e.g. a weighted approximation method where the positive and negative test
 inputs both lie on weight k (balanced test pairs), and quantify for which functions such pairs can have the
 sunflower/robustness properties the method needs.
+
+## Auditor revision (2026-12-06, second AI audit, run 62)
+
+Scope: Sections 1 to 3 as of round 1127 (blob 0dae44745f, commit bc84313). Second AI audit: no gap found. No statement
+was changed. Notes.
+1. Section 1, "Hence ...": the equivalence follows from the three quoted facts as stated (if some slice f^[k(n)] of an NP
+   function has superpolynomial monotone size, then by the first fact it has superpolynomial general size, and
+   C(f) >= C(f^[k]) - O(n); conversely the third fact and C_mon >= C). It is in the infinitely-often sense and the
+   slice index k(n) is not uniform. The three facts are quoted from abstracts; the auditor could not read the sources
+   (the attribution "Berkowitz (Valiant, ...)" merges two papers; only a polynomial overhead is used).
+2. Section 2: reproduced without a SAT solver by exhaustive enumeration of circuits
+   (audits/scripts/audit_r1127_slice_min.c, 18 s): 11 classes, L_mon = L in every class, values
+   7, 5, 5, 4, 6, 3, 4, 5, 3, 5, 7 (sum 54, mean 4.91, largest 7 at T_3^4 and T_2^4).
+3. MINOR (Section 3 (a), KW games): on equal-weight pairs the monotone game asks for i with x_i = 1, y_i = 0, the
+   general game for x_i != y_i; they are not literally the same game. The correct statement is that for a k-slice
+   function monotone depth <= general depth + O(log n), because on weight k the literal NOT x_i equals the monotone
+   threshold T_k(x without x_i), which has monotone depth O(log n) (given monotone NC1 formulas for threshold). The
+   conclusion drawn in the plan (a monotone depth bound on a slice is a general depth bound up to O(log n)) stands.
+Details: audits/AUDIT_SLICE_FUNCTIONS_CLAUDE.md.
