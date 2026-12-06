@@ -674,3 +674,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R256 <- Lemma D (first-NOT dichotomy for block hosts, proved in proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 6; same case analysis as R255, not using R255 as a premise), Alon-Boppana monotone lower bound (classical), random deletion (probabilistic method).
 - R257 <- Lemma D' (Lemma D of R256 with the weaker clique condition; proved in proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 7), Alon-Boppana (classical), first-moment method and Markov (probabilistic method).
 - R258 <- Lemma D0 (proved in proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 8), Cavalar-Kumar-Rossman monotone circuit lower bound (external), counting bound r 2^r for monotone functions (classical).
+- R259 <- Lemma D0 depth/formula form (proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 9), Raz-Wigderson monotone depth of perfect matching (classical).

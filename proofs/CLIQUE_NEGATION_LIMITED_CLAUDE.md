@@ -292,3 +292,26 @@ Bearing: direct. The method now gives the frontier log2 n - (2 + o(1)) log2 log2
 (assuming the CKR function is in NP, as Harnik-Raz type functions are defined by polynomial-time checkable families;
 full text not fetched) and log2 n - (18 + o(1)) log2 log2 n for CLIQUE (R257); P vs NP via negation-limited circuits needs
 a genuinely non-halving argument for the last log log n NOT gates.
+
+## 9. Round 1124: depth and formula versions (item 51, R259)
+
+Lemma D0 (depth/formula form). In Lemma D0, case A is a restriction (depth and formula size do not increase) and case B
+replaces C by C_1 OR B, where B is the sub-circuit feeding the eliminated NOT gate: depth(C_1 OR B) <= depth(C) + 1; if C
+is a formula (fan-out 1), B is a sub-formula disjoint from the rest and C_1 no longer contains it, so
+size(C_1 OR B) <= size(C) + 1. Hence, with L^d_t, L^F_t denoting depth and formula size with t NOT gates (fan-in 2):
+  depth_T(OR_N o g) >= mdepth(g) - T   and   formula_T(OR_N o g) >= mformula(g) - T   for T <= floor(log2 N).
+Theorem (R259). Let PM_r be perfect matching on r-vertex graphs (r^2/2 variables) and f = OR_N o PM_r with
+r = (log2 n)^(1 + delta), n = N C(r,2). By Raz-Wigderson, mdepth(PM_r) = Omega(r). Then every fan-in-2 circuit for f
+with at most log2 n - (2 + 2 delta) log2 log2 n - 1 NOT gates has depth Omega((log n)^(1 + delta)); f is monotone and in P,
+so f is not computed in NC1 with log2 n - (2 + o(1)) log2 log2 n NOT gates (worst case). Formulas: with a monotone formula
+lower bound exp(Omega(r^beta)) for an explicit monotone g in P on r variables (e.g. the Pitassi-Robere strongly
+exponential monotone formula bounds, beta = 1, if their hard function is in P; not checked in full text), formulas with
+log2 n - (1 + o(1)) log2 log2 n NOT gates need superpolynomial size.
+Proof. Lemma D0 (depth form) with T <= log2 N = log2 n - log2 C(r,2) >= log2 n - 2 log2 r; depth >= c r - T >=
+c (log n)^(1+delta) - log2 n. []
+Comparison: Rossman's bound is average-case (correlation) for a function in mSAC^1 with (1/2 - eps) log n NOT gates;
+R259 is worst-case for a function in P (monotone, but not in monotone P: perfect matching has superpolynomial monotone
+size) with log2 n - O(log log n) NOT gates. For a function in mP use GEN (Raz-McKenzie monotone depth n^(Omega(1)) on
+n-variable instances): residual (1/eps') log2 log2 n NOT gates (exponent from Raz-McKenzie, not checked here).
+Bearing: direct for NC1 vs P with negations; the residual log log n is again forced by Lemma F (depth analogue: a
+monotone function on r variables has monotone depth <= r + log r, so mdepth >> log n needs r >> log n).
