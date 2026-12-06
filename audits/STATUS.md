@@ -116,6 +116,8 @@ that is not an auditor commit.
 | 26c-19b | RES_PARITY_CLAUDE.md (rounds 1080 to 1082: literature map, small PDT data, XOR-lift lemma) | done | 2026-12-05 | 4a8f5f3 (blob db6a36c064) | no gap found; missing step of the lemma (derivation of the substituted axioms) written out; table reproduced | ACTIVE file of the research session: re-audit the rounds after 1082; literature statements unverified |
 | 26c-20a | SUBRANK_Q_THRESHOLD2_CLAUDE.md (rounds 1086 to 1089: R237, R238, threshold-3 lemma; 103 lines) | done | 2026-12-06 | 3cb5652 (blob 54477ad68d before the auditor revision) | ERROR in R237 (ii) as stated (span >= 3 with a- or c-flattening rank 1: e_1 (x) I_3 has Q = 1) and in one clause of its Corollary; corrected statement and proof appended; R238: gap repaired, statement unchanged | literature overlap (CGZ Theorem 1.10, arXiv 2503.17273) unread; later rounds of item 44 (threshold 3) |
 | 26c-20b | MATMUL_333_F2_CLAUDE.md (rounds 1083 to 1086: code bound, tight-support lemma, F135, F136; 60 lines) | done | 2026-12-06 | f36d42d (blob e7cdbb1636) | no gap found; LP bound 63/4 reproduced exactly by orbit reduction; integer programs not reproduced (no scipy) | nothing specific (item closed) |
+| 26c-20c | SUBRANK_Q_THRESHOLD2_CLAUDE.md Sections 5 to 7 (rounds 1090 to 1092: R239, R240, C1090 data; lines 154 to 236) | done | 2026-12-06 | blob c365336d72 before the auditor revision (commit 7945ab9) | no gap found; three MINOR notes (norm-form lemma for algebras written out; finite degree; which F_2 values now follow from R240); auditor datum Q_{F_2}(F_4^3) = 3 | Chen-Ye Prop. 3.1 against R239 when readable; any proof of C1090 for m >= 3; new rounds of item 44 |
+| 26c-21a | SLICE_STRENGTH_FQ_CLAUDE.md lines 1 to 140 (R092, R093, round 524; rounds 525 to 528 are notes) | done | 2026-12-06 | blob 047f374c74 before the auditor revision (commit 7fc5cbc) | no gap found; three MINOR notes (conventions of the Lemma; 0-based indices in round 524; dependence on BKW Lemmas 9, 10 as described in the file) | next slice from line 141 (round 532 onward); BKW paper in the original |
 | 26c-5 | remaining proof files added later (compare proofs/ with the audits/ file names): (TENSOR_RANK_LOWER_BOUNDS_CLAUDE and RES_PARITY_CLAUDE done: rows 26c-19a, b); the long ones: SLICE_STRENGTH_FQ_CLAUDE (2512 lines, slice it), LOWER_BOUND_PROGRAM_CLAUDE_01 (done: rows 26c-18a to 26c-18d-2), STATUS_ROUTE_B_CLAUDE (proof content only), main body of papers/subrank_complexity.tex (prop:thr2, lem:proj, thm:fptR, prop:fpt), papers/partition_rank_hardness.tex, quartic_strength_hardness*.tex, slice_strength_all_fields.tex, additivity_small_cases.tex; REVIEW_*, STATUS_CLAUDE_*, SUBMISSION_* are records, not proofs | no | | | |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -854,3 +856,14 @@ that is not an auditor commit.
   The research session is on item 44 (threshold-3 subrank over Q, rounds 1089+): expect new rounds in
   SUBRANK_Q_THRESHOLD2_CLAUDE or a new file. Next: those new rounds first, then SLICE_STRENGTH_FQ_CLAUDE in slices of 300 to 400
   lines, then the rest of row 26c-5 and items 27 to 29.
+- 2026-12-06, run 57: items 26c-20c, 26c-21a = proofs/SUBRANK_Q_THRESHOLD2_CLAUDE.md Sections 5 to 7 (new rounds 1090 to 1092:
+  R239, R240) and proofs/SLICE_STRENGTH_FQ_CLAUDE.md lines 1 to 140 (first slice; R092, R093). No GAP, no ERROR; MINOR notes
+  appended as "Auditor revision" to both proof files, no statement changed; nothing appended to the shared files.
+  Auditor datum: Q_{F_2}(Mult_{F_4 x F_4 x F_4}) = 3 (the smallest unsettled case of C1090; size 4 refuted exhaustively in 28 s).
+  Scripts: audits/scripts/audit_r1090_r1092_etale.c (modes naive, nonunit R, canon R; gcc -O2; 'canon' is the fast one) and
+  audit_r520_r524_slice.py (modes lemma, constr; exact slice strength S_{d-1,1} over F_p by enumerating subspaces, reusable:
+  rref_spaces, phi, slice_strength, hs). 'canon 5 1,1,2,2' (F_2 x F_2 x F_4 x F_4, size 5): still running when the run ended (limit 250 s): not settled.
+  Setup: 'git checkout -B main origin/main' (detached checkout; fetch reports 'forced update'); add_repo not available.
+  The research session is on item 44 (C1090 for m >= 3, threshold 3 for general cores): expect new rounds in
+  SUBRANK_Q_THRESHOLD2_CLAUDE or a new file. Next: those first, then SLICE_STRENGTH_FQ_CLAUDE from line 141 in slices of 300
+  to 400 lines (the file's auditor revisions are at its end: read them first), then the rest of row 26c-5 and items 27 to 29.

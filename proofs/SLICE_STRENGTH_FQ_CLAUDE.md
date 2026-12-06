@@ -2510,3 +2510,27 @@ F2 data on the merged group G = p u q in the |K| = 1 case (experiments/s22/r768_
 three indices, unlike a two-cell group); each index of supp D_p is carried (b[i] c[i] != 0) by exactly one of the four
 cells except in 23 and 23 cases; carriers come from p or from q. Next: structure lemma for a merged group with diagonal
 target (support size 1 to 3), then the relaxed-inducedness version of Lemma F.
+
+## Auditor revision (second AI audit, run 57, 2026-12-06): lines 1 to 140 (R092, R093, round 524)
+
+No statement is changed. Three notes (MINOR) on the first part of this file.
+
+1. (Characteristic-free Lemma.) Conventions used by the proof, implicit in the statement: the l_i are homogeneous
+   linear forms; the Gale order compares monomials of the same degree (as multisets of indices, sorted), and the
+   support elements b may be non-multilinear. Since the substitution phi is homogeneous of degree 0, only support
+   elements of degree |a| can contribute to the coefficient of X^a, so f need not be homogeneous. The step "then
+   after sorting b_i <= a_i" is the standard fact that a bijection between two multisets which does not decrease any
+   element gives componentwise domination of the sorted sequences.
+2. (Round 524, padding.) The formulas of this paragraph are 0-based: vertices j in {0, ..., n - 1}, sets
+   i in {0, ..., m - 1}, copies c_t(j) = tn + j in {0, ..., kn - 1}, fresh block of i = {B + p(m - 1 - i) + j : j < p}
+   with B = kn (this is also the convention of r524_audit.py). With the 1-based convention of the R093 construction
+   above (S_i in [n], copies tn + j up to kn) the index B = kn would be both the copy c_{k-1}(n) and a fresh index of
+   the last set; use B = kn + 1 there.
+3. (Theorem R092, dependence on arXiv:2607.02241.) The proof quotes the constructions of Lemmas 9 and 10 of that
+   paper. The audit could not read the paper; it checked the constructions as they are described in the self-audit
+   of round 521 (Lemma 9: S_i u {q + 1 - i} with the sets listed lexicographically; Lemma 10: (u, v, q + 1 - v,
+   q + 1 - u)), for which antichain, hs = original value and the upper bounds are proved in this file. Read that
+   way the NP-hardness proof is self-contained (source problems: vertex cover for d = 3 and for the twin
+   construction, hitting set with sets of size d - 1 >= 3 otherwise).
+
+Verdict for lines 1 to 80 (Lemma, R092, R093, round 524): second AI audit: no gap found. Not PROVEN.
