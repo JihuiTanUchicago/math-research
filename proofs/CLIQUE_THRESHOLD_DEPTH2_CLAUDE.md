@@ -426,6 +426,10 @@ s bottom gates and t middle gates computing A_{k1,k2,L} satisfies
 so s * max(k, t) >= T sqrt(L) / (c k^4) for an absolute c (c = 24 suffices once T >= 4(k+1)(t+k+2)). For Clique
 (Lemma 5): s (t + log N) = Omega(N^(5/2)/polylog N), hence every depth-three threshold circuit deciding K-Clique on N
 vertices has Omega(N^(5/4)/polylog N) gates, and Omega(N^(5/2)/polylog) bottom gates if it has polylog N middle gates.
+[Auditor note, run 59: the displayed inequality is what the proof gives when the middle gates read bottom gates only;
+the count of the Observation and of the proof (middle gates also read the k inputs) gives the constant term
+t(k^2 + k + 1) + k^2 + 2 instead of (k+1)(t+k+2) + 2, and then the product statement s (t + log N) fails for s = 0.
+The total-size bound N^(5/4)/polylog holds in both models. See 'Auditor revision (run 59)', item 2, at the end.]
 Proof. With probability >= 1/2, s' <= S = 2E[s']; then f_R (uniform given the a-part) is one of the counted functions,
 so the logarithm of the count is >= T - 1: S k^2 + t(k(S+k)+1) + k(t+S+k) + 1 >= T - 1. Insert S <= 6sk(k+1)/sqrt(L). QED.
 Assessment. This removes the t^3 loss of R249 and allows arbitrary weights in all layers, but the total gate bound
@@ -448,6 +452,9 @@ A_{k1,k2,L}: with probability >= 1/2, s' <= S := 12 s k(k+1)/sqrt(L) and t' <= 1
   S k^2 + t'(k(S + k) + 1) + k(t' + S + k) + 1 >= T - 1,
 i.e. either s >= T sqrt(L)/(c k^4) (the depth-two regime of R245) or s W' >= T L/(c k^5) (c absolute). For K-Clique on N
 vertices: s W' = Omega(N^3/polylog N) unless s = Omega(N^(5/2)/polylog N).
+[Auditor note, run 59: a third branch is missing: W' >= T sqrt(L)/(c k^4). With input-to-middle wires allowed (W_in),
+the dichotomy as stated is false for s = 0 (a depth-two circuit read as middle + top). It is true when W_in = 0
+(k >= 10), by a supplementary argument. See 'Auditor revision (run 59)', item 3, at the end.]
 Numerical check (experiments/s31/r1106_middle.py, r1106_out.txt): random depth-three circuits, k = 2, 3, L = 16..256:
 surviving middle gates 0.82 to 8.30 per restriction, always far below the bound; but in the case fan_m = 30 the middle
 survivors (8.30) exceed the bottom survivors (2.78): a middle gate with many bottom inputs survives more often than any
@@ -479,3 +486,68 @@ the dead constants strongly correlated, so not every large-fan-in middle gate su
 Consequence: under the block restriction, the depth-three counting arguments of R250/R251 are the best this method
 gives up to polylog factors: surviving middle gates can number min(t, W' / sqrt(L)), and the counting needs only
 t' S k ~ T. FAILED_APPROACHES F139.
+
+## Auditor revision (2026-12-06, second AI audit, run 59)
+
+Scope: Sections 12 to 17 (rounds 1102 to 1107; R248, R249, R250, R251, F138, F139), read completely, and the new parts of
+papers/clique_threshold_depth2.tex (Lemma lem:Atwo, Theorem thm:wires2; compiles, 0 errors). Details, commands and
+outputs: audits/AUDIT_CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md; script audits/scripts/audit_r1102_r1107_clique_depth3.py.
+Two bracketed notes were inserted above (Sections 15, 16); no original text was removed.
+
+1. R248 (Section 13): second AI audit: no gap found. Lemma A'' and the theorem were re-derived line by line (the
+   indicator [j_{i'} in supp] and the Littlewood-Offord factor depend on different, independent live positions; the
+   indicator "block i* attains the maximum" is bounded by 1; literals are affine in the live inputs, so the 2k one-variable
+   gates could even be absorbed into the top gate's direct inputs). Exact computation (k = 2, L = 16 to 1024, seven weight
+   families, all thresholds; k = 3, L = 3, 4, complete enumeration): probability <= intermediate bound <= final bound in
+   all 56 cases, ratio to the intermediate bound at most 0.375. For two majorities the exact value is 1.128/sqrt(L).
+   Remark: the final bound of Lemma A'' is above 1 for full supports until L > 1296 (k = 2); this is harmless.
+   F138 ("limits of the method") is a heuristic statement about one proof scheme, not a theorem; (a), (b), (c) are correct.
+2. R250 (Section 15): GAP in the statement, repaired by making the model explicit. Write c_0 for the part of the exponent
+   of the count that is not multiplied by S.
+   (a) Layered model (middle gates read bottom gates only; the top gate reads middle gates, bottom gates and inputs):
+       a middle gate is a halfspace on <= 2^k points in dimension S, so the exponent is
+       S k^2 + t(kS + 1) + k(t + S + k) + 1 and c_0 = (k+1)t + k^2 + 1 <= (k+1)(t+k+2). The displayed inequality
+       6 s k(k+1)(k^2 + k(t+1))/sqrt(L) + (k+1)(t+k+2) + 2 >= T is correct in this model, and c = 24 is correct for k >= 3
+       under T >= 4(k+1)(t+k+2) (checked for 3 <= k <= 60).
+   (b) General model (middle gates may also read inputs: this is the count k(S+k)+1 written in the Observation and in
+       the proof): c_0 = t(k^2 + k + 1) + k^2 + 1, so the inequality reads
+       6 s k(k+1)(k^2 + k(t+1))/sqrt(L) + t(k^2 + k + 1) + k^2 + 2 >= T,
+       and s max(k, t) >= T sqrt(L)/(c k^4) needs T >= 4(t(k^2+k+1) + k^2 + 2). The displayed inequality is NOT proved
+       in this model (the term t k^2 was dropped).
+   (c) The Clique statement "s (t + log N) = Omega(N^(5/2)/polylog N)" is given without a condition on t. In model (b) it
+       is false for s = 0 (any depth-two circuit, its gates called middle gates). In model (a) it is true for all t, by
+       the following supplement to the proof. Lemma S: in model (a), for k >= 10, every circuit computing A_{k1,k2,L} has
+       s >= sqrt(L)/(12(k+1)). Proof: after R, every middle gate and every bottom gate is a function of the vector
+       g(z) = (g_1(z), ..., g_S(z)) of the non-constant bottom gates, so f_R(z) = [H(g(z)) + u.z >= theta] for some
+       H : {0,1}^S -> R: a halfspace dichotomy of the <= 2^k points (e_{g(z)}, z) in dimension 2^S + k. Hence at most
+       2^(S k^2 + k(2^S + k) + 1) functions arise, and with probability >= 1/2 (S = 2E[s'] <= 6sk(k+1)/sqrt(L)) one needs
+       S k^2 + k 2^S + k^2 + 2 >= T. For k >= 10 this forces S >= k/2 (checked for 10 <= k < 300; for larger k,
+       k^3/2 + k 2^(k/2) + k^2 + 2 < 2^k), so s >= sqrt(L)/(12(k+1)). QED. Now if T < 4(k+1)(t+k+2), then
+       t >= T/(8(k+1)) (for T >= 8(k+1)(k+2)) and s t >= T sqrt(L)/(96(k+1)^2); otherwise use (a).
+   (d) Unchanged in both models: the total number of gates is Omega(N^(5/4)/polylog N) (if the condition on t fails, t
+       alone is >= T/(c k^2) = N^2/polylog), and s = Omega(N^(5/2)/polylog) when t = polylog N.
+3. R251 (Section 16): Lemma M is correct. The theorem's dichotomy is incomplete. With a = 12k(k+1)/sqrt(L), the
+   inequality of the proof is
+       a s (k^2 + k) + a^2 k s W' + a W' (k^2 + k + 1) + k^2 + 2 >= T,
+   so (for k >= 9, where k^2 + 2 <= T/4) one of THREE things holds: s >= T sqrt(L)/(c k^4), or s W' >= T L/(c k^5), or
+   W' >= T sqrt(L)/(c k^4). The third branch is not in the statement. ERROR as stated when W_in > 0 is allowed (as the
+   theorem does): a depth-two circuit for A read as "middle gates on inputs + top gate" has s = 0, so both stated
+   alternatives fail. Corrected statement: the trichotomy above; for K-Clique: s W' = Omega(N^3/polylog) unless
+   s = Omega(N^(5/2)/polylog) or W' = Omega(N^(5/2)/polylog). If W_in = 0 (model (a) of item 2) the original dichotomy is
+   true for k >= 10: in the third branch Lemma S gives s >= sqrt(L)/(12(k+1)), hence s W' >= T L/(c k^5).
+4. R249 (Section 14): second AI audit: no gap found. The stated bounds are weaker than what the proof gives (derived:
+   12 s k^2 (k+1)^2/(eps sqrt L) >= eps^2 T/(8 ln 2) - k^2 - 1 - log2(4/eps)); the union bound is over a fixed class, so
+   the dependence of C|R on x does not matter. MINOR: the discriminator step needs the top sum never to vanish (odd t, or
+   one constant gate added); for t above sqrt(T)/(5k) the average-case bound is empty and "s t^3 = Omega(N^(5/2)/polylog)"
+   holds only because t^3 alone exceeds it (and needs s >= 1). The eps thresholds of Section 15 were reproduced
+   (99.6, 194.0, 382.5, 759.3 times 1/sqrt(T)). Not checked: the discriminator lemma as quoted, the description of the
+   Kane-Williams depth-three result.
+5. Section 12: all numbers reproduced (minima 2^(-12.062), 2^(-13.062); thresholds k = 38, 154, 66). MINOR: the normalised
+   gate constant keeps decreasing beyond k = 1000, to the limit 2^(-4.5)/192 = 2^(-12.085), so 2^(-12.07) is a bound for
+   the stated range only (k = 4000: 2^(-12.079)). Auditor datum: the R248 wire bound exceeds M from k = 50 (log2 N = 27).
+6. Section 17 (F139): no gap found. Read the alternating sum with r starting at 0 (with r from 1 the gate
+   [sum_r (-1)^r b_r >= 1/2] is constant 0). Identity Pr = I(f)/L and the criterion "S + 1 is a level" confirmed by
+   brute force; the table values reproduced. The heuristic of Section 16 ("Why not more") is superseded, as the file says.
+7. Paper: Section 8 of papers/clique_threshold_depth2.tex says "Registry entries: R241--R247"; Theorem thm:wires2 is
+   R248. R249 to R251 are not in the paper; if they are added, items 2 and 3 apply.
+

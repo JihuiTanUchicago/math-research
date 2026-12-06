@@ -96,3 +96,101 @@ completely. Registry rows R241 to R246 compared with the file.
   exponents of the logarithms); re-derive R245 with the restriction of Kane-Williams to see whether the loss of
   log^(3/2) is an artifact of the union over blocks (the exact data suggest Pr = O(k/sqrt L), not k^2/sqrt L);
   audit any round after 1101.
+
+## Pass 2: 2026-12-06 (run 59), Sections 12 to 17 (rounds 1102 to 1107; R248 to R251, F138, F139)
+
+Audited version: blob 89489578ef (commit 959e07a, round 1107), before the auditor revision of run 59. Lines 332 to 481, read
+completely; Sections 9 and 10 (Lemma A, A', B, R245) re-read as the interface. Registry rows R248 to R251 and the new
+parts of papers/clique_threshold_depth2.tex (lem:Atwo, thm:wires2) compared with the file. Verdicts:
+R248: second AI audit: no gap found. R249: second AI audit: no gap found. R250: second AI audit: gap repaired (model
+made explicit; displayed constant valid only when middle gates read bottom gates only; missing regime of the product
+statement proved by Lemma S). R251: second AI audit: statement corrected (third branch missing; false as stated for
+s = 0 with input-to-middle wires).
+
+### Findings by section
+
+- Section 12 (constants). Recomputed independently for even k in [20, 4000]: min log2 c_g = -12.062, min log2 c_w =
+  -13.062 on [20, 1000]; gate bound > N from k = 38, > M from k = 154; R246 wire bound > M from k = 66. OK. MINOR: the
+  normalised constant does not converge to 2^(-12.06): limit 2^(-4.5)/192 = 2^(-12.085) (k = 2000: -12.073, k = 4000:
+  -12.079); the bound 2^(-12.07) is for the stated range only. Datum: R248 wire bound > M from k = 50.
+- Section 13, Observation. An LTF on k bits depending on one variable is a literal; <= 2k of them; a literal is affine
+  in the live inputs, which the top gate reads anyway. OK.
+- Section 13, Lemma A''. Claim: Pr_R[g|R depends on >= 2 live variables] <= sum_(i*) sum_(i' != i*) (f_i'/L)
+  3(k+1) sqrt(f_i*)/L <= 3(k+1) sqrt(k) f_g^(3/2)/L^2. Re-derived: the event implies (M > 0, some block i* attains M,
+  some other live position j_i' lies in the support, S in the non-constancy interval). Union over (i*, i'). Given the
+  live set, Pr[S in interval] <= min(1, (k+1)/sqrt(p - 1)) with p the sorted position of j_i* in the support of block
+  i* (Lemma A'), a function of j_i* alone; [j_i' in supp] is a function of j_i' alone; the live positions are
+  independent. Expectation factorises. Last step: sum_(i*) sqrt(f_i*) <= sqrt(k f_g). OK.
+  Exact test (mode two: k = 2, L = 16, 64, 256, 1024, seven families, max over all thresholds; mode brute: k = 3,
+  L = 3, 4, 28 weight vectors, full enumeration with the literal definition of dependence): exact <= intermediate <= final
+  in all 56 cases; max ratio exact/intermediate 0.375 (two), 0.286 (brute). Two majorities: Pr = 1.128/sqrt(L).
+- Section 13, Theorem R248. With probability >= 1/2, S2 <= 2E[S2]; f_R is then computed over <= S2 + 2k bottom
+  functions; Lemma B: (2E[S2] + 2k) k(k+1) >= T - 2(k+1)^2; E[S2] <= 3(k+1) sqrt(k) sum_g f_g^(3/2)/L^2 and
+  f_g^(3/2) <= sqrt(kL) f_g, sum_g f_g <= W: E[S2] <= 3k(k+1) W/L^(3/2). Rearranged: the stated bound. OK.
+  Corollary: T ~ N^2/16, L ~ N/(4k), k ~ 2 log2 N: N^(7/2)/log^(11/2). OK. Regular promise: projection (R247). OK.
+  Plausibility: no conflict with trivial upper bounds (wires <= gates * inputs; the function has T + kL inputs and the
+  known upper bounds on its depth-two size are far larger).
+- Section 13, limits (F138). Heuristic about one proof scheme; (a) one majority per block survives with probability
+  Theta(1/sqrt L) (confirmed in run 58), (b), (c) correct. Not a theorem and not registered as one. OK.
+- Section 14, average case (R249). Uniformity of R + live bits: OK. Pr[corr_R >= eps/2] >= eps/2, Markov eps/4,
+  intersection >= eps/4: OK. Hoeffding for a fixed g against a uniform truth table of T points: exp(-eps^2 T/8). OK.
+  The union bound is over the fixed class of Lemma B, so the dependence of C|R on x is irrelevant. Derived:
+  S(k^2+k) >= eps^2 T/(8 ln 2) - k^2 - 1 - log2(4/eps), S = 12 s k(k+1)/(eps sqrt L); the stated bounds (with the factor
+  4 eps^(-2) and log2(8/eps)) are weaker: mode eps, 288 of 288 parameter cases. Wires: same with S2 + 2k. OK.
+  Depth-three trade-off: discriminator with +-1 outputs: f * sum_j C_j >= 1 needs a non-vanishing sum (MINOR: odd t or
+  one constant gate). eps = 1/t gives s t^3 >= T sqrt(L)/polylog for t <= sqrt(T)/(5k); beyond, trivial (s >= 1).
+  Arithmetic of N^(1+3 delta) and N^(5/8): OK. NOT checked: the discriminator lemma as quoted from HMPST.
+- Section 15 (R250). Counting: bottom 2^(S k^2); top: dimension t + S + k. Middle gates: the Observation and the proof
+  use k(S+k)+1 each (inputs allowed), which gives the constant term t(k^2+k+1) + k^2 + 2; the displayed inequality has
+  (k+1)(t+k+2) + 2, which is what one gets with kS + 1 per middle gate (bottom gates only). GAP: the display does not
+  follow from the count written two lines above it. Numbers (k = 20, t = 100): 2564 displayed against 42502. Repair:
+  both versions stated (revision item 2 (a), (b)). c = 24 in the layered version: verified for 3 <= k <= 60, all t with
+  T >= 4(k+1)(t+k+2) (worst ratio 0.076). Product statement for Clique without a condition on t: false in the general
+  model at s = 0; proved in the layered model via Lemma S (revision item 2 (c); numerical condition checked for
+  10 <= k < 300). Total-size bound N^(5/4)/polylog: holds in both models. eps range: reproduced.
+  Reading of Kane-Williams depth three: the author says it is from the abstract only; not checked.
+- Section 16 (R251). Lemma M: OK (a middle gate all of whose inputs are constant is constant; union bound over wires;
+  an x-wire is never live, an a-wire is live with probability 1/L). Theorem: Markov twice (1/4 + 1/4): OK. Inequality:
+  OK. The conclusion omits the branch a W'(k^2+k+1) >= T/4. ERROR as stated (s = 0, W_in > 0). Corrected: trichotomy;
+  dichotomy true for W_in = 0, k >= 10, by Lemma S (revision item 3). The Monte Carlo of r1106 was not re-run (it is an
+  illustration, not used).
+- Section 17 (F139). Identity Pr = I(f)/L: brute force, 60 random functions. Staircase: with r from 0 the middle gate
+  is [#levels <= sum is odd]; non-constant iff S + 1 is a level: verified by evaluating the circuit, L = 6, 10, 14.
+  Values at L = 64..4096 reproduced (single bottom 0.0993, 0.0498, 0.0249, 0.0125; m = sqrt(L): 0.671 to 0.683, ratio
+  0.845 to 0.855; m = 4 sqrt(L): 0.9999). The second family (r1107_middle_family.py) was not re-run. "Best this method
+  gives" is a heuristic statement.
+- Paper. pdflatex: 0 errors. lem:Atwo, thm:wires2 agree with Section 13. "Registry entries: R241--R247" should include
+  R248. The sentence "the normalised values decrease to 2^(-12.06)" has the same MINOR issue as Section 12.
+
+### Tests (python3, standard library)
+
+    cd audits/scripts
+    python3 audit_r1102_r1107_clique_depth3.py const   (1 s)
+    python3 audit_r1102_r1107_clique_depth3.py two     (34 s)
+    python3 audit_r1102_r1107_clique_depth3.py brute   (35 s)
+    python3 audit_r1102_r1107_clique_depth3.py eps     (1 s)
+    python3 audit_r1102_r1107_clique_depth3.py count   (1 s)
+    python3 audit_r1102_r1107_clique_depth3.py stair   (1 s)
+
+Outputs (abridged):
+
+    const: min log2 c_g = -12.062, c_w(R246) = -13.062, c_w(R248) = -15.056; k = 1000, 2000, 4000: -12.062, -12.073,
+           -12.079; limit -12.085; gate > N at k = 38, gate > M at k = 154, R246 wire > M at k = 66, R248 wire > M at k = 50
+    two:   L=1024 majority: exact 0.03526, intermediate 0.3583, final 1.1250; ... ; max ratio exact/intermediate 0.375
+    brute: k = 3, L = 3, 4, 28 weight vectors, all thresholds: exact <= intermediate bound; max ratio 0.286
+    eps:   stated <= derived in 288 of 288 cases; thresholds 99.6, 194.0, 382.5, 759.3 times 1/sqrt(T)
+    count: k = 20, t = 100: 2502 (bottom only), 2564 (displayed), 42502 (inputs allowed); c = 24: worst 0.076;
+           supplement holds for all k in [10, 300)
+    stair: identity confirmed; level criterion confirmed; table values as above
+
+### Not checked
+
+Kane-Williams (depth two and depth three) and the discriminator lemma as quoted; novelty; Monte Carlo scripts r1103,
+r1106, r1107_middle_family (illustrations). No independent implementation of a small end-to-end instance exists (the
+bounds are vacuous below N about 1000).
+
+### For a later pass
+
+Whether the displayed R250 inequality is actually false in the general model (needs a depth-two circuit for the
+multiplexer with fewer than T/(k+1) gates; not settled). New rounds of item 46 in this file. A human expert in
+threshold circuits should read Lemma A (run 58) and Lemma A'' first: all Clique bounds rest on them.
