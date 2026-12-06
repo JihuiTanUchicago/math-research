@@ -244,3 +244,42 @@ of round 1091 Q_{F_2}(Mult_{F_4^3}) = 3, as C1090 predicts. Timeouts at 125 s: F
 (size 5), F_2 x F_8^2 (size 6), F_2 x F_4^3 (size 5). Support-poset induction for m >= 3 was not found: the obstacle of
 Section 7 (non-units with support on several factors, W not split) remains. Decision on the general threshold-3 question:
 not reachable within the item budget; FAILED_APPROACHES F137. Item 44 closed.
+
+## Auditor revision (second AI audit, run 57, 2026-12-06): Sections 5 to 7
+
+No statement of Sections 5 to 7 is changed. Three notes (MINOR) and one datum.
+
+1. (Section 5, test list.) The upper bounds "Q(sqrt 2) x Q x Q = 3" and "cubic field x Q = 3" quote the norm-form
+   lemma of Section 4, which is stated there for a field K only. The version used is:
+   Lemma (norm form, algebras). Let A be a commutative unital F-algebra of dimension n. If Q_F(Mult_A) = n, then the
+   norm form N_{A/F}(x) = det(multiplication by x) is a product of n linear forms over F.
+   Proof. Mult_A is concise (x . 1 = x, so the two argument flattenings are injective and the products span A). If
+   (alpha, beta, gamma) . Mult_A = <n>, the three maps are invertible, and the slice of the restricted tensor at x is
+   gamma M_{alpha^T x} beta^T with determinant det(beta) det(gamma) N_{A/F}(alpha^T x); for <n> it is x_1 ... x_n.
+   Substituting x -> alpha^{-T} x gives the factorisation. QED.
+   For A = K x F^j, N_{A/F} = N_{K/F}(x') x_{n-j+1} ... x_n, and F[x] is a unique factorisation domain, so
+   N_{K/F} would be a product of linear forms over F; by Section 4 (and its auditor revision, which is
+   characteristic-free) it has no linear factor when [K : F] >= 2. Hence Q_F(Mult_{K x F^j}) <= n - 1, which is what
+   the test list uses (both examples have sum of ceil(n_i / 2) = n - 1).
+2. (R239, R240, unit lemma.) All extensions and algebras are of finite degree / dimension over F (the count
+   r - 1 <= n - r needs it). In the unit lemma for a unit y_j one uses that the x_i are independent as well
+   (multiply sum c_i x_i = 0 by y_j and apply phi_j); this is the mirror of the note on the y_j in Section 5.
+3. (Section 6.) After R240 the values F_4 x F_8 = 3, F_8 x F_8 = 4, F_4 x F_16 = 3 over F_2 no longer depend on
+   the computer search: upper bound R240, lower bound R239 (ii) on each factor (|F_2| = 2 >= ceil(n_t / 2) for
+   n_t <= 4) and superadditivity. The search is still needed for F_2 x F_4 x F_4 (m = 3) and for the lower bounds
+   F_32, F_64 (ceil(n/2) = 3 > |F_2|).
+4. Auditor datum (independent C program, audits/scripts/audit_r1090_r1092_etale.c, no code shared with
+   experiments/s30): Q_{F_2}(Mult_{F_4 x F_4 x F_4}) = 3. A witness of size 4 would contain no unit (unit lemma,
+   4 > 7/2); the search over all 1080 pairs of non-units with nonzero product, first pair normalised to an
+   idempotent pair by the unit-group action (x, y) -> (ux, vy), other pairs in increasing order, is exhaustive and
+   finds none (28 s). So the "smallest unsettled case" of C1090 agrees with the conjectured value sum ceil(n_i / 2)
+   = 3 over F_2. This is data, not a proof of the m = 3 case; C1090 itself is stated for infinite F.
+   (Section 8, round 1093, was pushed by the research session while this audit ran and reports the same value
+   from an orbit-pruned search; the two computations are independent and agree.)
+   The same program reproduces: F_4, F_8, F_16, F_32 (1, 2, 2, 3), F_4 x F_4 = 2, F_2 x F_4 = 2, F_2 x F_2 x F_4 = 3,
+   F_4 x F_8 = 3, F_2 x F_4 x F_4 = 3 by plain backtracking with no unit pruning and no normalisation (which also
+   confirms the unit lemma: no witness of size > (n + 1)/2 contains a unit), and the refutations F_8 x F_8 (size 5),
+   F_4 x F_16 (size 4), F_4 x F_32 (size 5).
+
+Verdict for Sections 5 to 7 (R239, R240): second AI audit: no gap found. Not PROVEN (no independent human review).
+The literature statements of Section 6 (Chen-Ye) were not checked.

@@ -64,3 +64,61 @@ proof appended to the proof file. R238: second AI audit: gap repaired (statement
 threshold-3 lemma: second AI audit: no gap found. A later pass should look at: the overlap with the cited literature
 (CGZ Theorem 1.10; arXiv 2503.17273) once the texts can be read; finite fields and characteristic 2 are outside the
 statement.
+
+## Pass 2: 2026-12-06 (recurring audit session, run 57, checklist item 26c-20c)
+
+Audited file: blob c365336d72 before the auditor revision (last commit touching it: 7945ab9 = HEAD, round 1092).
+Scope: Sections 5, 6, 7 (lines 154 to 236, rounds 1090 to 1092: restriction criterion for algebra tensors, R239,
+unit lemma, restriction-to-a-factor lemma, R240), read line by line; the scripts experiments/s30/r1091_etale.py and
+r1091_refute.py read in full (not r1090_fieldsub.py; its output file only). NOT checked: the literature paragraph
+(Chen-Ye, Derksen-Makam-Zuiddam: no network); the Lagrange witness over Q(2^(1/n)) was not rerun (the proof of
+R239 (ii) is complete by hand).
+
+### Findings
+
+- Criterion (Section 5). Restriction of Mult_A to <r> = (x_i), (y_j), (phi_k) with phi_k(x_i y_j) = delta_ijk;
+  the phi_k are independent (phi_k(x_l y_l) = delta_kl), so codim W = r; converse by extending U to W: OK.
+  Independence of the y_j: OK (and of the x_i by symmetry; needed later for a unit y_j: noted, MINOR).
+- R239 (i). x_i != 0 is a unit; y_j in x_i^{-1} W for j != i; r - 1 <= n - r; floor((n+1)/2) = ceil(n/2): OK.
+- R239 (ii). deg L_i L_j = 2r - 2 <= n - 1 for r = ceil(n/2) (n even: n - 2; n odd: n - 1), so no reduction modulo
+  the minimal polynomial; for i != j every factor (theta - a_k) divides L_i L_j; evaluation at the a_k is defined on
+  P_{n-1}, kills U, and L_i^2(a_k) = delta_ik L_i(a_i)^2: OK. r = 1 (n <= 2): L_1 = 1, fine.
+- R239 (iii). Rederived: no unit among x_i, y_j when dim W = 1 (two independent y_j in a line); nonzero non-units
+  of K_1 x K_2 live on one factor; two pairs on K_1 put w in K_1 and two diagonal products in K_1 / F w of
+  dimension 1: OK. It is now the case n_1 = n_2 = 2 of R240.
+- Test list of Section 5: upper bounds for Q(sqrt 2) x Q x Q and cubic x Q use the norm-form lemma for an algebra
+  that is not a field. MINOR: the algebra version (same proof, plus unique factorisation) is written out in the
+  auditor revision of the proof file.
+- Section 6, scripts. rank(): the idiom v = min(v, v ^ b) over an insertion-ordered basis is a correct reduction
+  (each basis vector lacks the top bits of the earlier ones). ok(): rank(off + dia) = rank(off) + r is the criterion.
+  r1091_etale.py: first pair canonical under (x, y) -> (ux, vy), remaining pairs in increasing index order with the
+  unit pruning applied only when the new size exceeds (n + 1)/2: exhaustive. r1091_refute.py: non-unit pairs only
+  when R > (n + 1)/2: exhaustive by the unit lemma. All exact values reproduced by an independent program (below).
+- Unit lemma (Section 7), any commutative algebra: OK. Restriction-to-a-factor lemma: off-diagonal products of
+  I_t lie in W cap K_t, diagonal ones are independent modulo W; this is the criterion inside K_t: OK.
+- R240. floor((n_1 + n_2 + 1)/2) <= ceil(n_1/2) + ceil(n_2/2) in the four parity cases: OK. A nonzero non-unit
+  of K_1 x K_2 has exactly one zero component: OK. Equality by superadditivity of subrank under direct sum: OK.
+  MINOR: finite degrees are implicit.
+- "Where the general case is blocked": a remark, no claim.
+
+### Tests
+
+    gcc -O2 -o /tmp/audit_etale audits/scripts/audit_r1090_r1092_etale.c
+    /tmp/audit_etale naive K      for K = 2 | 3 | 4 | 5 | 2,2 | 1,2 | 1,1,2 | 2,3 | 1,2,2     (each under 10 s)
+      largest size with a witness: 1, 2, 2, 3, 2, 2, 3, 3, 3; number of witnesses of size > (n+1)/2 containing a
+      unit: 0 in every case (1,1,2: 243 witnesses of size 3, none with a unit).  F_32: 4805 witnesses of size 3.
+    /tmp/audit_etale nonunit 5 3,3 ; nonunit 4 2,4 ; nonunit 4 1,2,2         -> NO (exhaustive), 98 / 234 / 400 pairs
+    /tmp/audit_etale canon 4 2,2,2      -> NO (exhaustive), 1080 pairs, 28 s      [new: F_4^3 has Q = 3 over F_2]
+    /tmp/audit_etale canon 5 2,5        -> NO (exhaustive), 970 pairs
+    /tmp/audit_etale canon 3 1,1,2 ; canon 3 1,2,2 -> YES (control: the canon mode finds existing witnesses)
+    /tmp/audit_etale nonunit 4 2,2,2    -> no answer in 100 s (plain order; use canon)
+    /tmp/audit_etale canon 5 1,1,2,2    -> see the run note in audits/STATUS.md
+  F_64, witness (1,1), (2,2), (16,16) with theta^6 = theta + 1 checked by hand: diagonal 1, theta^2,
+  theta^3 + theta^2; off-diagonal span {theta, theta^4, theta^5}.
+
+### Verdict
+
+Sections 5 to 7 (R239, R240, C1090 data): second AI audit: no gap found; three MINOR notes and the datum
+Q_{F_2}(Mult_{F_4^3}) = 3 appended to the proof file as "Auditor revision". Nothing appended to the shared files.
+A later pass should look at: Chen-Ye Proposition 3.1 against R239 once the text can be read; any proof of C1090 for
+m >= 3; the claim Q_C(Mult_K) = n uses separability (true for number fields).
