@@ -3588,3 +3588,29 @@ fraction about 1/k of cherries among its pairs of pairs, against about 4/n in a 
 Bearing: direct: C1229 is reduced, at second order, to two averaged mixed-derivative bounds for polynomial-size monotone
 circuits under G(n, p) (no ordering needed); the third-order remainder R_3 (triples of planted pairs, triangles inside K)
 is not controlled here.
+
+## 91. Round 1231 (item 65): degree-tail statistics on the density-matched pair (computation); the cherry term in action
+Computation (experiments/s41/r1231_maxdeg_matched.py, r1231_out.txt; p0 = 0.5, Delta = 0.1, k = ceil(2 log n / log(1/0.6)) + 2;
+independence approximation for degrees and codegrees (binomial tails; calibration only, since degree correlations in
+G(n, p) are O(1/n) and may matter at the 1/N scale); best threshold over a grid; mixture over 41 values of p):
+  N * advantage of the max-degree threshold: 3132 (n = 200), 5873 (1000), 4551 (5000), 3674 (20000), 5393 (100000);
+  max-codegree threshold: 4338 (n = 200), 6432 (1000), 6563 (5000).
+So at accessible sizes the density-matched pair is distinguished by degree-tail tests with N * advantage of order 10^3,
+far above tau = (log N)^(o(1)).
+Second-order reading (heuristic, consistent with Lemma NOC: the cherry term). For S = #{v : deg v >= theta} the first-order
+terms cancel exactly (k vertices gain k(1 - p) each, all n vertices lose n delta' ~ k^2 (1 - p)/n each); the second-order
+term is about (1/2) k (k(1 - p))^2 f'(theta), f the degree density, f'/f ~ z/sigma with sigma = sqrt(n p (1 - p)) and
+z = (theta - n p)/sigma <= sqrt(2 log n) at the tail. Against the Lemma MM allowance tau Delta n^2 f / N ~ 2 tau Delta f this
+gives N * advantage ~ (1 - p)^2 k^3 z / (2 Delta sigma) = Theta((log n)^(3.5) / sqrt(n)): it tends to 0, but only once
+n >> (log n)^7, i.e. far beyond any computable size (the predicted values 1680-3160 at n = 10^3 to 10^5 are within a factor
+about 3 of the computed ones; the computed sequence is not monotone, grid effects).
+Consequences. (i) C1229 is not contradicted asymptotically by degree-tail statistics, but it cannot be tested numerically:
+the second-order degree term dominates up to astronomically large n. (ii) The cherry term of Lemma NOC is exactly this
+degree effect: mixed second derivatives on pairs sharing a vertex are large for degree-tail functions (S_ch of order
+n f'(theta) per vertex). (iii) For milestone B the needed decay (log n)^(3.5)/sqrt(n) -> 0 is polynomial, so degree tails are
+harmless asymptotically; the open question is whether some polynomial-size monotone circuit amplifies the cherry
+signal (k vertices with degree excess k(1 - p) each, a planted 'degree clique') beyond second order, e.g. by first
+selecting the top-degree vertices and then testing density among them (the Kucera-type algorithm, which needs
+k = Omega(sqrt(n log n)) for degrees alone; with k = Theta(log n) the planted vertices are not among the top degrees).
+Bearing: calibration for C1229 (no counterexample; the dominating natural statistic decays like (log n)^(3.5)/sqrt(n) at the
+variable scale).

@@ -1,0 +1,5 @@
+n=200 N=19900 k=23: max-degree threshold: N*adv=3132 at th=128; max-codegree threshold: N*adv=4338 at th=83
+n=1000 N=499500 k=30: max-degree threshold: N*adv=5873 at th=567; max-codegree threshold: N*adv=6432 at th=325
+n=5000 N=12497500 k=36: max-degree threshold: N*adv=4551 at th=2657; max-codegree threshold: N*adv=6563 at th=1439
+n=20000 N=199990000 k=41: max-degree threshold: N*adv=3674 at th=10328
+n=100000 N=4999950000 k=48: max-degree threshold: N*adv=5393 at th=50927
