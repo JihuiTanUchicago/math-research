@@ -1,0 +1,2 @@
+n=4: monotone classes=30; classes with L_1 < L_0: 0; max L_0=7; time 2s
+n=5: sampled classes=40; with L_1 < L_0: 0; unsolved=0; max L_0=7; time 6s
