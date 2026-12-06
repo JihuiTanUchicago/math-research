@@ -1823,6 +1823,13 @@ Proof. Expand Inf_i(g) = Pr[g(X) = 0, g(X + i) = 1] according to whether i lies 
 pair-disjoint); given L the events {P_j present} are independent, which gives the display. For the ratio, compare the
 G- and H-averages term by term: each term is a nonnegative weight that depends on the direction only through one
 pattern (K or K + P_j) and the frozen L; apply the per-edge bound of SPARSE' to that pattern conditional on L. []
+[Auditor, run 71: GAP in the 'Consequently' part (the displayed formula for Inf_i is correct). With L frozen, the
+endpoints of every core direction are frozen, so the 'conditional pattern constant' at fixed L is 0 or infinite and the
+maximum over L is void; SPARSE' needs the label of an endpoint to move, which changes L and with it the weights
+1 - prod_j (1 - pi_j(L)) and Pr[K | L] prod_{l != j} (1 - pi_l(L)), so they are NOT direction-independent. Repaired for
+core directions and for petal pairs with an endpoint outside V(K) (auditor Lemma SF', constant 2(1 + alpha)/alpha <= 6);
+OPEN for petal pairs with both endpoints in V(K), where term-by-term domination is false (double star, ratio
+exponential in the number of petals). See 'Auditor revision (run 71)', item 1.]
 So Razborov's plucking is not needed for a single sunflower: the petals' OR is itself a count threshold with exactly
 computable, direction-independent conditioning, avoiding the clique-indicator saturation of F163. What Lemma SF does
 not handle: petals sharing vertices outside the core (labels then couple the petal events) and interaction between
@@ -1872,6 +1879,13 @@ w(L) <= prod over far terms only fails in the wrong direction, so use w(L) <= Pr
 near terms can only increase the probability of D = 0), and the near product is >= e^(-Delta_j(L)) when each
 Pr[B_s | A_t^j] <= 1/2 (1 - y >= e^(-2y) for y <= 1/2; replace Delta by 2 Delta in general). (c) Average (a) over G and
 L, (b) over H and L, and divide; w(L) is pulled out between inf and sup. []
+[Auditor, run 71: ERROR in (b) as stated, repaired. The factor e^(-Delta_j) is wrong (1 - y <= e^(-y)): for
+D = x_1 OR (x_1 AND x_j) the influence of j is 0 while w e^(-Delta) cr_j - Pi_j = (1 - p) p / e > 0; 1647 of 14118 random
+small cases violate it. Correct forms (0 violations): replace e^(-Delta_j) by kappa_j = min_t prod_{s near t}
+(1 - Pr[B_s | A_t^j]) >= max(1 - Delta_j, 0), or by e^(-2 Delta_j) when every Pr[B_s | A_t^j] <= 1/2 ('replace Delta by
+2 Delta in general' is not available: a near term contained in T_t - j has conditional probability 1). In (c) read
+omega / (kappa - pi) with kappa = inf kappa_j. The far-term step is correct in its second version: Harris between
+{no far term} and the near events, and Pr[no far term | A_t^j] = Pr[no far term] >= w(L). (a): no gap found.]
 Reading. JH reduces host domination for an arbitrary monotone DNF to three spreadness parameters: omega (does the
 probability that D is off depend strongly on the hidden partition? this is the label-revealing effect of Lemma LR),
 Delta (local Janson: terms overlapping a creating term become likely once it is created; this is exactly the sunflower
@@ -1908,6 +1922,13 @@ Pr[e meets v | v giant] = 2/(alpha m). Altogether the discrepancy is >= alpha * 
 at v (then u is small and stays below theta2 except with probability o(1)) or lies inside N(v) and raises a codegree
 that sits exactly at theta2 - 1 (point mass O(1/sqrt(m)) per neighbour, O(m) host pairs per neighbour, |N(v)| = O(m)),
 so sum_{j in H} Inf_j = O(m^(3/2)) * O(1/sqrt(m)) / ... = O(m), i.e. avg_H Inf = O(1/m) * (1/|H|) * m = O(1/m^2). []
+[Auditor, run 71: MINOR, conclusion unchanged. (1) The last line is not a computation. Exact replacement (Russo, all host
+densities equal p): E_p sum_{j in H} Inf_j = (E g_v at p0 + Delta minus E g_v at p0)/Delta <= 1/Delta, so avg_H Inf <=
+1/(Delta |H|) = O(1/(Delta m^2)); when the top of W lies inside [p0, p0 + Delta] this is attained up to a constant, so
+the bound O(1/(q Delta m^2)) of the statement is too small by a factor q and (*) fails by a factor of order m/q, not m.
+(2) Pr[p in W] = min(1, c p0/(q Delta)); the lower bound is c(alpha, p0) min(1, 1/(q Delta))/m. (3) The simulated host
+influences below are noisy underestimates (rare critical events, T <= 400): the exact value for m = 1000 is about
+1.1e-05, not 5.2e-07; the ratio is about 0.04 m to 0.07 m in these runs, still linear in m. F165 stands.]
 Computation (experiments/s41/r1186_local_codegree.py, output r1186_out.txt; k = 5, alpha = 0.5, p uniform on [0.4, 0.6];
 discrepancy computed exactly given X by counting flipping giant pairs): m = 1000: discrepancy 4.228e-04 (n * disc
 = 211.2, m * disc = 0.423), average host influence 5.175e-07; m = 2000: 2.813e-04 (n * disc = 562.3, m * disc = 0.563),
@@ -1943,6 +1964,12 @@ parts b != a with sum_b mu_b p_bd >= p_ad for every part d (with p_bb = 0).
 Proof. (b) By LP duality (minimax over lambda in the simplex and mu over b): the within-a value sum_d lambda_d w_d p_ad^2
 is below max_b sum_d lambda_d w_d p_ad p_bd for every lambda iff min_lambda max_mu sum_d lambda_d w_d p_ad
 (sum_b mu_b p_bd - p_ad) >= 0, which by the minimax theorem equals max_mu min_d of the bracket weighted by w_d p_ad. []
+[Auditor, run 71: MINOR (missing restriction, false without it). Host edges at v exist only towards parts b with
+p_ab > 0, so the maximum over b and the distribution mu must be restricted to those parts. Counterexample to (b) as
+written: parts a, b, c with p_ac = p_bc = 1, p_ab = 0: mu = delta_b satisfies the condition, but G_aa = w_c > G_ac = 0.
+Also 'defeats' is with <=, so on the boundary fluctuations decide. On SPW all dense parts are adjacent to a: unaffected.
+In (a), for lambda with zeros read z_b = z_a* on the support of lambda. The remark '(eps/p)^r q/(q - r) < 1 for
+eps <= p/2 and r <= q - 1' needs q >= 3 or eps < p/2 (q = 2, r = 1 gives 1).]
 Consequences. Equal densities (Turan type, F159) and the giant-part witness (R275) violate (b) for the planted part.
 The sparse-part witness SPW satisfies it: part a of weight w_a with density eps to all other parts, q = k - 2 dense parts
 with density p among themselves; (b) holds with mu uniform on the dense parts iff eps <= p (1 - 1/q). Rooted clique
@@ -1978,6 +2005,9 @@ Proof. In the planted density every extra adjacent to u has a dense label (p_aa 
 dense part b not used on N_R(u); then sigma is also admissible for the host density with l_u = b, and its weight changes
 only on the d_u edges at u, from eps each to p each. So sum over b of t_R(b) >= sum_sigma #{b unused on N_R(u)}
 (p/eps)^(d_u) w(sigma) >= (q - d_u) (p/eps)^(d_u) t_R(a), and all t_R(b) are equal by symmetry of the dense parts. []
+[Auditor, run 71: no gap found (902 random rooted patterns with d_u <= q/2, 0 violations, bound attained). Scope of
+Consequence (1): it covers rooted pattern COUNTS with d_u <= q/2 only; it is not a statement about all local monotone
+tests (patterns whose N_R(u) needs all q dense colours are excluded by cost, not by the Lemma).]
 Consequences. (1) Every first-order local monotone statistic at v built from rooted pattern counts (thresholds, and
 AND / OR of thresholds: one host edge to any dense part has the same, coordinatewise larger, vector of rooted densities
 by symmetry) is at least as large on some host edge at v as on the planted pair; so no such statistic fires on X + e
@@ -2009,6 +2039,9 @@ proper for P with (sigma(a), sigma(b)) = (0, c), and the weight changes by w/w_a
 (edges at b other than ab), while the Russo weight of the host pair is rho. Summing, the host numerator is at least
 sum_ab (q - d_b) (w/w_a) rho^(2 - d_b) (planted numerator of ab), which gives the first inequality; then
 w (q - d_b) >= (1 - w_a)/2 for d_b <= q/2 and rho^(d_b - 2) <= max(1, 1/rho). []
+[Auditor, run 71: no gap found; the injection (sigma, c) -> relabelled sigma was rechecked and C_P recomputed
+independently (same maxima 1.000, 0.568, 0.528, 0.550). MINOR: the second inequality uses rho <= 1 (for rho > 1 and
+d_b >= 3 the step rho^(d_b - 2) <= max(1, 1/rho) fails); SPW has rho <= 1 - 1/q, so add 'rho <= 1' to the hypothesis.]
 Contrast with R270: on the giant-part witness the bridge patterns amplified the planted direction by (alpha/x)^N because
 the planted part was the heaviest colour class; on SPW the planted part is light and sparse, and the label transfer
 moves one endpoint into a dense part at a bounded cost, so no pattern of bounded degree amplifies.
@@ -2051,3 +2084,46 @@ below the Lemma HD bound, e.g. q = 4, eps = 0.25, p = 0.6: star t = 7: 0.0045 (b
 Probes on SPW (Lemma SP / Claim GR with nonuniform densities) not done this round.
 Bearing: direct (the local layer on SPW now covers high-degree roots; the only uncovered local structures are dense
 cores adjacent to both roots).
+
+## Auditor revision (2026-12-06, second AI audit, run 71)
+Scope: Sections 43 to 48 (rounds 1184 to 1189). Original text kept; annotations are marked '[Auditor, run 71: ...]'.
+Script: audits/scripts/audit_r1184_r1189_spw.py (modes jh, uni, dom, gram, sf). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md.
+1. Lemma SF (R273): GAP in the host-domination consequence, partly repaired.
+   Auditor Lemma SF' (giant-part witness, iid labels: giant weight alpha, q small colours of weight x = (1 - alpha)/q,
+   all cross densities p). Let g = K and (OR_j P_j) be as in Lemma SF, d = max over vertices b and petals j of
+   deg_{K + P_j}(b) <= q/2, and assume that no petal contains a pair with both endpoints in V(K). Then
+   avg_G Inf(g) / avg_H Inf(g) <= 2 h / (alpha (1 - alpha)) <= 2 (1 + alpha)/alpha (<= 6 for alpha >= 1/2), h = 1 - alpha^2 - q x^2.
+   Proof. (i) Core direction ab in K, labelling L of V(K) with a, b giant and K - ab proper. For a small colour c not
+   used by L on N_K(b) minus a (at least q + 1 - d_K(b) colours) let L_c be L with b recoloured c; K is proper under L_c
+   and Pr[K - ab | L_c] = Pr[K - ab | L]. Couple the two models by the same uniform variables on pairs and the same
+   labels tau of the free petal vertices. If a petal P_l is present under (L, tau), its pairs at b lead to small
+   vertices, so it is present under (L_c, tau) unless c is one of the at most deg_{P_l}(b) colours on N_{P_l}(b). Let
+   l* be the first petal present under L. Then sum_c 1[some petal present under L_c] >= (q + 1 - d_K(b) -
+   deg_{P_l*}(b)) 1[some petal present under L] >= (q + 1 - d) 1[...]. Taking expectations, and since the weight of L_c
+   is x/alpha times that of L and (L, c) -> L_c is injective for a fixed ordered pair (a, b): the host sum over core
+   directions is >= (x/alpha)(q + 1 - d) times the giant sum over core directions. (ii) Petal direction ab in P_j with
+   a outside V(K): recolour a (a vertex of P_j only) to a small colour unused on N_{P_j}(a) minus b; L and therefore
+   Pr[K | L] prod_{l != j} (1 - pi_l(L)) are unchanged, P_j - ab stays proper, same factor (x/alpha)(q + 1 - d).
+   (iii) All influences of g sit on these directions, so G-sum / H-sum <= alpha/(x (q + 1 - d)) <= 2 alpha/(1 - alpha),
+   and the averages carry the factor h/alpha^2. []  (Proof by hand; not machine-checked beyond the example below.)
+   Open: petal pairs with both endpoints in V(K). There the weight prod_{l != j} (1 - pi_l(L)) moves the wrong way and
+   domination direction by direction is FALSE: for g = x_ab OR OR_{l <= r} x_{a y_l} OR OR_{l <= r} x_{b y'_l}
+   (alpha = 1/2, q = 8, p = 1/2) the ratio for the direction ab alone is 7.5, 44.6, 1421, 1.4e6 for r = 5, 10, 20, 40,
+   while the ratio over all directions stays below 3 (script mode sf). So the statement of R273 may well be true, but a
+   proof must average over directions; 'C <= 8 for every sunflower with degree <= q/2' is not established.
+   Theorem CT60 quotes R273 only as a class; it is void anyway after F165.
+2. Lemma JH (R274): ERROR in the constant of (b), repaired: e^(-Delta_j) -> kappa_j = min_t prod_{s near t}
+   (1 - Pr[B_s | A_t^j]) >= (1 - Delta_j)_+ (or e^(-2 Delta_j) if all these conditional probabilities are <= 1/2);
+   (c) becomes omega/(kappa - pi) times the creation ratio, for kappa > pi. (a): no gap found.
+3. Lemma LCT (R275, F165): no gap found in the lower bound c min(1, 1/(q Delta))/m. Host side: by Russo the average host
+   influence is <= 1/(Delta |H|) and of that order, so the stated O(1/(q Delta m^2)) is too small by q and the failure
+   factor of (*) is of order m/q. Simulated host influences are underestimates. F165 (giant-part witness broken at the
+   B-scale) stands.
+4. Lemma GRAM (R276): (a) no gap found. (b): mu and the maximum must be restricted to parts adjacent to a
+   (counterexample in the annotation); SPW criterion eps <= p (1 - 1/q) unaffected. Numbers of Section 46 rechecked by
+   hand (codegree means 52.5 and 94.5 at m = 1200; first moment 1.38e+03).
+5. Lemma DOM (R277) and Lemma UNI (R278): second AI audit: no gap found (UNI needs rho <= 1 for its second inequality).
+   What these two lemmas do NOT give: SPW is not shown to satisfy (*) or the B-target; they cover rooted pattern counts
+   with d_u <= q/2 and pattern counts of maximum degree <= q/2 at first order. Section 49 (round 1190) arrived during
+   this run and is not audited.
+

@@ -425,3 +425,83 @@ Audited: blob 174064a (commit dfc3f93), lines of Section 42, read completely.
 - (d): first-order assessment, not a theorem.
 Later pass: SPARSE' second reading; is C_P <= 1 whenever d <= q/2 (observed on all samples)?
 
+## Pass of run 71 (2026-12-06): Sections 43 to 48 (rounds 1184 to 1189)
+
+Audited: blob e926d4cf6d (commit a4a4352 at HEAD; the sections were last changed by commits 42a0d2b to b25ac0d), lines of
+Sections 43 to 48 read completely. Section 49 (round 1190, Lemma HD, R279) arrived during the run: NOT audited.
+Not rerun: experiments/s41/r1186 and r1187 (numpy simulations); r1188 rerun (stdout identical to r1188_out.txt);
+r1189 not rerun, but its maxima for <= 5 vertices were reproduced by an independent implementation.
+
+Findings by lemma.
+- Section 43, Lemma SF (R273). Formula for Inf_i: OK (given the labelling of V(K), core and petal events are
+  independent). Host-domination consequence: GAP. The proof freezes L and applies SPARSE' 'conditional on L', but the
+  endpoints of a core direction lie in V(K), so at fixed L a direction is giant or host deterministically; SPARSE'
+  must move an endpoint label, which changes L and the weights 1 - prod(1 - pi_j(L)), Pr[K | L] prod_(l != j)
+  (1 - pi_l(L)). Repair (auditor Lemma SF' in the proof file): coupling / first-present-petal argument for core
+  directions; free-endpoint recolouring for petal pairs with an endpoint outside V(K); constant 2(1 + alpha)/alpha.
+  Still open: petals with a pair inside V(K); there per-direction domination is false (double star, script mode sf),
+  although the averaged ratio in that example is < 3. second AI audit: gap repaired in part, OPEN GAP for petal pairs
+  inside the core. SF' is a hand proof, not machine-checked.
+- Section 43, closing summary and Theorem CT60: conditional statement; not re-audited in detail because R275 makes its
+  hypothesis false (the note says so itself).
+- Section 44, Lemma JH (R274). (a) OK (Harris). (b) ERROR in the constant: e^(-Delta) is the wrong direction of
+  1 - y <= e^(-y); counterexample D = x_1 OR (x_1 AND x_j). Repaired with kappa_j = min_t prod_near (1 - Pr[B_s | A_t^j])
+  >= (1 - Delta_j)_+, or e^(-2 Delta_j) if all conditional probabilities are <= 1/2. The far-term step is correct in
+  the second version given in the proof. (c) follows with omega/(kappa - pi). 'Reading' paragraph (recursive spread
+  decomposition): a plan, not a result.
+- Section 45, Lemma LCT (R275, F165). Lower bound on the discrepancy: OK, with Pr[p in W] = min(1, c p0/(q Delta)).
+  Host side: the last line of the proof is not a computation; by Russo avg_H Inf <= 1/(Delta |H|), attained up to a
+  constant, so the stated O(1/(q Delta m^2)) is too small by q; failure factor of (*) is of order m/q. The simulated
+  host influences (5.2e-07 etc.) are underestimates by about 20 (exact via Russo for m = 1000: jump of E g_v about 0.75
+  over Delta = 0.2, |H| about 3.3e5, so about 1.1e-05). MINOR; F165 stands: second AI audit: no gap found for the
+  refutation of (*) on the giant-part witness.
+- Section 46, Lemma GRAM (R276). (a) OK. (b) MINOR / false as written: mu must be supported on parts adjacent to a
+  (counterexample: p_ac = p_bc = 1, p_ab = 0). SPW criterion eps <= p(1 - 1/q): OK. K_r ratio (eps/p)^r q/(q - r): OK;
+  '< 1' needs q >= 3 or eps < p/2. Numbers checked by hand: 0.25^2 * 0.7 * 1200 = 52.5 and 0.25 * 0.6 * 0.525 * 1200
+  = 94.5 (means; reported maxima 71.4 and 112.2 are consistent), first moment 210^4 * 0.25^8 * 0.6^6 = 1.38e+03.
+- Section 47, Lemma DOM (R277): OK. Checked the injection and ran 902 random rooted patterns (<= 4 extras, q in 3..6):
+  0 violations, bound attained (ratio/bound = 1.000). Consequence (1) is limited to rooted pattern counts with
+  d_u <= q/2. The auditor tried to break SPW with other cheap monotone local tests (iterated degree thresholds into
+  the common neighbourhood, reference-vertex guesses of the parts) and found none; this is not a proof of anything.
+- Section 48, Lemma UNI (R278): OK; needs rho <= 1 for the second inequality. Independent exact C_P: same maxima
+  (q = 4: 1.000, 0.568, 0.528, 0.550; q = 6: 1.000, 0.524, 0.479; rho = 0.8: 1.000, 0.926, 1.043, 1.715).
+
+Tests.
+
+    $ python3 audits/scripts/audit_r1184_r1189_spw.py all
+    JH (a): violations 0
+    JH (b) as stated (e^-Delta): violations 1647 of 14118 host directions
+       largest violation 0.0920: terms [[1, 4, 6], [0, 6], [0], [0, 1]] probs ['1/2', '3/4', '1/2', '3/4', '1/4', '1/2', '0'] direction 1
+    JH (b) corrected (prod(1-y) and (1-Delta)_+): violations 0
+    JH (b) with e^(-2 Delta) when all y <= 1/2: violations 0 of 9222
+    explicit: D = x1 OR (x1 AND xj), p = 1/2: influence of j = 0, stated bound = w e^-1 cr = 0.0920
+    UNI q=4 wa=0.3 rho=0.5: 2 vertices: max C_P = 1.000; degree <= q/2: 1 graphs, violations of first bound 0, max C_P/bound 0.136
+    UNI q=4 wa=0.3 rho=0.5: 3 vertices: max C_P = 0.568; degree <= q/2: 4 graphs, violations of first bound 0, max C_P/bound 0.087
+    UNI q=4 wa=0.3 rho=0.5: 4 vertices: max C_P = 0.528; degree <= q/2: 15 graphs, violations of first bound 0, max C_P/bound 0.072
+    UNI q=4 wa=0.3 rho=0.5: 5 vertices: max C_P = 0.550; degree <= q/2: 72 graphs, violations of first bound 0, max C_P/bound 0.071
+    UNI q=6 wa=0.3 rho=0.5: 2 vertices: max C_P = 1.000; degree <= q/2: 1 graphs, violations of first bound 0, max C_P/bound 0.142
+    UNI q=6 wa=0.3 rho=0.5: 3 vertices: max C_P = 0.524; degree <= q/2: 4 graphs, violations of first bound 0, max C_P/bound 0.087
+    UNI q=6 wa=0.3 rho=0.5: 4 vertices: max C_P = 0.479; degree <= q/2: 38 graphs, violations of first bound 0, max C_P/bound 0.074
+    UNI q=4 wa=0.3 rho=0.8: 2 vertices: max C_P = 1.000; degree <= q/2: 1 graphs, violations of first bound 0, max C_P/bound 0.179
+    UNI q=4 wa=0.3 rho=0.8: 3 vertices: max C_P = 0.926; degree <= q/2: 4 graphs, violations of first bound 0, max C_P/bound 0.140
+    UNI q=4 wa=0.3 rho=0.8: 4 vertices: max C_P = 1.043; degree <= q/2: 15 graphs, violations of first bound 0, max C_P/bound 0.114
+    UNI q=4 wa=0.3 rho=0.8: 5 vertices: max C_P = 1.715; degree <= q/2: 72 graphs, violations of first bound 0, max C_P/bound 0.111
+    UNI rho=2 (outside SPW range), star K_{1,3}, q=6: C_P = 1.234, second bound 2 max(1,1/rho)/(wa(1-wa)) = 9.524, first bound = 3.567
+    DOM: 902 rooted patterns with d_u <= q/2: violations 0, max (ratio/bound) 1.000; max planted/host ratio seen with d_u > q/2: inf
+    DOM remark: K_r count ratio (eps/p)^r q/(q-r) at eps = p/2, q = 2, r = 1 equals 1.0 (not < 1: needs q >= 3 or eps < p/2)
+    GRAM (b) as stated: mu = delta_b satisfies sum_b mu_b p_bd >= p_ad for d = a, b, c: True
+       but host edges at v in a go only to part c: within-a codegree G_aa = 0.333 > G_ac = 0.000 (test fires on the planted pair only)
+       with mu restricted to parts b with p_ab > 0 (here only c): p_cd >= p_ad fails at d = c: False
+    SF double star r= 1: direction ab alone: (G/alpha^2)/(H/h) =      1.549 ; all directions:  1.365
+    SF double star r= 5: direction ab alone: (G/alpha^2)/(H/h) =      7.478 ; all directions:  2.491
+    SF double star r=10: direction ab alone: (G/alpha^2)/(H/h) =     44.589 ; all directions:  2.947
+    SF double star r=20: direction ab alone: (G/alpha^2)/(H/h) =   1421.223 ; all directions:  2.979
+    SF double star r=40: direction ab alone: (G/alpha^2)/(H/h) = 1406372.846 ; all directions:  2.929
+
+    $ (cd experiments/s41 && python3 r1188_rooted_patterns.py | diff - r1188_out.txt)     # no difference in stdout
+
+Verdict. R275, R277, R278, R276(a), R274(a): second AI audit: no gap found. R274(b), R276(b): second AI audit: gap
+repaired (statements corrected). R273: second AI audit: OPEN GAP (repaired except for petal pairs inside the core).
+What a later pass should look at: (1) Section 49 (Lemma HD) and later rounds; (2) machine check of auditor Lemma SF'
+on a small exact model; (3) a proof or counterexample for sunflowers with petal pairs inside V(K); (4) SPW against
+tests that are not pattern counts (the only evidence so far is first order).
