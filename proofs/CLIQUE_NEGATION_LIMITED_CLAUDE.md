@@ -84,3 +84,37 @@ cliques in h, and forbidding them shrinks D (outcome B) back towards the vertex-
 it is not a proof that every split loses a factor 4 (FAILED_APPROACHES F143 records the attempt).
 Comparison with Jukna's log n - O(log log n): his functions (in P) presumably admit splits keeping half of the inputs in
 both outcomes; CLIQUE's vertex structure does not, which is why the method gives (1/2) log n for CLIQUE.
+
+## 5. Round 1120: within the restriction method the constant 1/2 is optimal for CLIQUE
+
+Setting. Consider the family of splits used so far: the free inputs form a host graph G (initially K_m; one may also use
+complete k-partite hosts), the first-NOT dichotomy is applied to edge-disjoint sub-hosts G1, G2 of G, outcome B is
+CLIQUE_k on host G1 (with H = k-free subgraphs of G1, the rest fixed to 0) and outcome A is obtained from F(h, .) by the
+restriction "pairs outside G2 are 0", required to equal CLIQUE_k on host G2 for every k-free h <= G1.
+
+Lemma S (separation). For edge-disjoint G1, G2 the requirement of outcome A holds iff every k-clique of the host G1 u G2
+lies entirely in G1 or entirely in G2.
+Proof. If every k-clique is one-sided, a k-clique of h u y (h <= G1 k-free, y <= G2) is one-sided, and it cannot lie in h,
+so it lies in y. Conversely, if K is a k-clique of G1 u G2 using edges of both, put h = E(K) n G1; h misses an edge of
+K, and any k-clique of h would be a k-clique of the host inside E(K) with all edges in G1, impossible since the only
+k-clique on V(K) is K; so h is k-free, and with y = E(K) n G2 (which is not a k-clique) CLIQUE_k(h u y) = 1 while
+CLIQUE_k(y) = 0. []
+(Brute-force check, experiments/s33/r1120_separation.py, output r1120_out.txt: 180 random edge-disjoint pairs on
+(m, k) in {(5,3), (6,3), (6,4)}; the two conditions agreed in all 180 trials, 63 of them separated.)
+
+Lemma T (halving is forced). (a) Host K_m: if G1 contains a complete sub-host K_{U1} and G2 contains K_{U2} with
+|U1|, |U2| >= 2, edge-disjointness gives |U1 n U2| <= 1, hence |U1| + |U2| <= m + 1 and min(|U1|, |U2|) <= (m+1)/2.
+(b) Host complete k-partite with parts V_1..V_k of size t: if G1 contains the complete k-partite sub-host on A_1..A_k and
+G2 the one on B_1..B_k (all nonempty), edge-disjointness forbids A_i n B_i and A_j n B_j both nonempty for i != j, so for
+at least k - 1 indices |A_i| + |B_i| <= t, and min over the two sides of the smallest part is <= t/2.
+Proof. (a) Two common vertices give a common edge. (b) Common vertices in parts i and j give a common edge. []
+Consequence. If the hard instances along the induction are CLIQUE on complete (or complete multipartite) sub-hosts, which
+is what Alon-Boppana needs, each NOT gate can at best halve the vertex count (part size), up to +1; after t NOT gates at
+most (m + 1)/2^t + 1 vertices remain, so t <= log2 m - log2 r_final + O(1) = (1/2) log2 n - O(log log n) when r_final is
+polylogarithmic. Graded families H (allowing (j)-cliques in h, cross pairs to a j-clique set to 1) only replace k by k - j
+on the same vertex set and do not change the count. Hence R255 is optimal within this method; reaching Fischer's
+log2 n needs outcomes that are not CLIQUE on complete sub-hosts (e.g. clique on sparse hosts with a monotone lower bound,
+or a non-restriction argument for outcome A). Recorded as F144. Bearing: direct (it fixes the ceiling of this route at
+half the negations that would separate P from NP).
+Correction to Section 4 / F143: with the cross pairs fixed to 0, outcome A is always CLIQUE on the complementary vertex
+set; the triviality in F143 concerns keeping cross pairs free. Lemma S is the exact form of that obstruction.

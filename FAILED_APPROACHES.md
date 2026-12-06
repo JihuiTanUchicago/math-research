@@ -849,3 +849,11 @@ P1-domain D), keeping half of the inputs in outcome B forces D to contain all k-
 h with (k-1)-cliques then turns outcome A into an OR of small terms (polynomial monotone size). Restricting H to forbid large
 cliques shrinks D back to the vertex-split regime (a quarter of the inputs, R255). No proof that a factor 4 is forced; the
 factor-2 gap of R255 to Fischer's bound remains open (C1118). Details: proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md, Section 4.
+
+## F144 (round 1120): the constant 1/2 in R255 is optimal within the restriction method (queue item 50)
+Lemma S: for edge-disjoint sub-hosts G1, G2, outcome A restricts to CLIQUE on G2 for every k-free h <= G1 iff every k-clique
+of G1 u G2 is one-sided (brute-force check: 180/180 agreements). Lemma T: two edge-disjoint complete sub-hosts of K_m share
+at most one vertex (complete k-partite hosts: at most one part index), so each NOT gate at best halves the vertex count.
+Hence with outcomes of the form "CLIQUE on a complete (multipartite) sub-host" at most (1/2) log2 n - O(log log n) NOT gates
+can be handled; graded families H only lower k. Going beyond needs sparse hosts with monotone lower bounds or a different
+treatment of outcome A. Details: proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md, Section 5. F143 wording: see Section 5 correction.
