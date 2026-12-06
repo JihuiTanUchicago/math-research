@@ -1,0 +1,5 @@
+N=4 K=3: thrdeg = 3
+N=5 K=3: thrdeg = 3
+N=5 K=4: thrdeg = 3
+N=6 K=3: thrdeg = 3 (332 s)
+N=6 K=4, K=5: not finished within 530 s

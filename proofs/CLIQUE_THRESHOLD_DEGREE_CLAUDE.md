@@ -56,3 +56,19 @@ script audits/scripts/audit_r1108_thrdeg_clique.py. Two bracketed notes inserted
    arithmetic n^(1/3) log s = O(N^(2/3) * N) correct. NOT checked: the Klivans-Servedio theorem and Minsky-Papert as quoted
    (standard statements), and the literature search.
 
+## 2. Round 1109: exact values for small N (LP) and composition ceiling
+
+Exact threshold degrees by LP feasibility over multilinear polynomials of degree <= d in +-1 variables
+(experiments/s31/r1109_thrdeg_lp.py, r1109_out.txt): 3-Clique on N = 4, 5, 6 vertices: 3 (= C(3,2)); 4-Clique on 5
+vertices: 3 (< C(4,2) = 6). N = 6, K = 4, 5 did not finish in 530 s (32768 constraints).
+So the trivial upper bound C(K,2) is attained for triangles but not for K = 4, N = 5; the lower bound min(K-1, N-K+1) (as corrected by audit run 59) = 2
+is not attained in any computed case.
+
+Composition ceiling (why the easy compositions do not beat N). For F = g o parity_L with g of threshold degree d, the
+projection constraint of R241 Lemma 2 needs both DNF and CNF of F of size <= 2^N; a DNF (resp. CNF) of g with clauses of
+width w produces terms of width wL with 2^((L-1)w) copies per term, so N >= (L - 1) * (minimal width of a DNF and a CNF of
+g) >= (L - 1) * max(C_1(g), C_0(g)) (certificate complexities), while thrdeg(F) <= L * thrdeg(g) <= L * C_0(g) C_1(g)...
+For the Minsky-Papert function (AND_m of OR_{4m^2}, thrdeg m) the CNF of g o parity has 2^(4 m^2 (L-1)) clauses, so
+N >= 4 m^2 L and thrdeg(F) <= mL <= N/(4m): worse than parity alone. In general, edge storage (R244) helps truth tables but
+not parity parts, and the parity parts carry the threshold degree in these compositions; an N^(1+delta) lower bound would
+need a function whose threshold degree is not produced by a parity part, with DNF and CNF of size 2^N on N^2 variables.
