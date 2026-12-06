@@ -28,24 +28,28 @@ def make_H(G, V, s):
     for i in range(t):
         for d in range(t - s + 1): H.add_edge(Z[i], Zp[(i + d) % t])
     return H
-out = []
-for k, L in [(1, 1), (1, 2), (1, 3), (2, 1), (2, 2)]:
-    xs = list(itertools.product((0, 1), repeat=2 ** k))
-    As = [[f[i * L:(i + 1) * L] for i in range(k)] for f in itertools.product((0, 1), repeat=k * L)]
-    for s in (2, 3):
-        res = {0: set(), 1: set()}; degbad = 0; N0 = None; skip = False
-        for x in xs:
-            for a in As:
-                G, K, _ = build(k, L, x, a)
-                V = sorted(G.nodes, key=str)
-                if len(V) % s: skip = True; break
-                H = make_H(G, V, s); N = H.number_of_nodes(); N0 = len(V)
-                if any(d != (N - 1) // 2 for _, d in H.degree()): degbad += 1
-                res[andreev(k, x, a)].add(max(len(c) for c in nx.find_cliques(H)))
-            if skip: break
-        if skip:
-            out.append(f"k={k} L={L} s={s}: skipped (s does not divide N0)"); print(out[-1]); continue
-        ok = (max(res[0]) < K + s + 1) and (min(res[1]) >= K + s + 1)
-        out.append(f"k={k} L={L} s={s}: N0={N0}, N={N}, K={K}, threshold K+s+1={K+s+1}, degree violations={degbad}, omega A=0: {sorted(res[0])}, A=1: {sorted(res[1])}, separates={ok}")
-        print(out[-1], flush=True)
-open('r1096_out.txt', 'w').write("\n".join(out) + "\n")
+def _main():
+    out = []
+    for k, L in [(1, 1), (1, 2), (1, 3), (2, 1), (2, 2)]:
+        xs = list(itertools.product((0, 1), repeat=2 ** k))
+        As = [[f[i * L:(i + 1) * L] for i in range(k)] for f in itertools.product((0, 1), repeat=k * L)]
+        for s in (2, 3):
+            res = {0: set(), 1: set()}; degbad = 0; N0 = None; skip = False
+            for x in xs:
+                for a in As:
+                    G, K, _ = build(k, L, x, a)
+                    V = sorted(G.nodes, key=str)
+                    if len(V) % s: skip = True; break
+                    H = make_H(G, V, s); N = H.number_of_nodes(); N0 = len(V)
+                    if any(d != (N - 1) // 2 for _, d in H.degree()): degbad += 1
+                    res[andreev(k, x, a)].add(max(len(c) for c in nx.find_cliques(H)))
+                if skip: break
+            if skip:
+                out.append(f"k={k} L={L} s={s}: skipped (s does not divide N0)"); print(out[-1]); continue
+            ok = (max(res[0]) < K + s + 1) and (min(res[1]) >= K + s + 1)
+            out.append(f"k={k} L={L} s={s}: N0={N0}, N={N}, K={K}, threshold K+s+1={K+s+1}, degree violations={degbad}, omega A=0: {sorted(res[0])}, A=1: {sorted(res[1])}, separates={ok}")
+            print(out[-1], flush=True)
+    open('r1096_out.txt', 'w').write("\n".join(out) + "\n")
+
+if __name__ == '__main__':
+    _main()

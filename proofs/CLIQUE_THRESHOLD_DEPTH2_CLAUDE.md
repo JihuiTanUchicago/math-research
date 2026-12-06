@@ -94,3 +94,42 @@ separating value is K + s).
 Consequence (R242): the bounds of R241 (Omega(N^(3/2)/log^3 N) gates, Omega(N^(5/2)/log^(7/2) N) wires for LTF o LTF)
 hold already for K-Clique on N-vertex (N - 1)/2-regular graphs with exactly half the edges (the input promise of the
 pequalnp CircuitLowerBounds fronts L297-L299), with N = 4 N0 + 1 = 6n + O(log n), K ~ N/12.
+
+## 6. Round 1097: sign-rank transfer (R243)
+
+Lemma 3 (edge-partitioned IP projection). IP_m(x, y) = sum_i x_i y_i mod 2 is a projection of K-Clique on N = 6m vertices,
+K = 2m + 1, with every x-literal on an edge between a walk vertex v(i,s) and a middle vertex mid(i,s,c), every y-literal on
+an edge between mid(i,s,c) and v(i+1,t), all other pairs constant. Classes: V_i = {v(i,s)} (V_0 = {v(0,0)},
+V_m = {v(m,1)}), M_i = {mid(i,s,c) : s, c in {0,1}}. Edges: v(i,s) - mid(i,s',c) is [s' = s] AND [x_i = c] (a literal or
+0); mid(i,s,c) - v(i+1,t) is [t = s] if c = 0 and [t = s xor y_i] if c = 1; other cross-class pairs 1; within classes 0.
+A K-clique picks one vertex per class, i.e. a walk s_0 = 0, c_i = x_i, s_{i+1} = s_i xor c_i y_i ending at s_m = 1, i.e.
+IP = 1. Each x_i and y_i labels at most 4 edges. Exhaustive check m = 1..4 (4, 16, 64, 256 inputs, 0 mismatches);
+regularised with the R242 padding (N = 4 * 6m + 1 + O(1)): m = 2, 3 give omega = K + 1 for IP = 0 and K + 2 for IP = 1,
+0 degree violations (experiments/s31/r1097_ip_clique.py, r1097_out.txt). The padding keeps the edge partition (lifted
+edges carry the same variable; added edges are constants), each variable then labels at most 16 edges.
+
+Lemma 4 (sign-rank of LTF o L^TF, standard). Let C be a circuit with top gate an arbitrary linear threshold gate over s
+bottom threshold gates with integer weights of absolute value <= W on the variables x in {0,1}^m (Alice) and y in {0,1}^m
+(Bob). Then the matrix [C(x, y)] has sign-rank <= s (2 m W + 1) + 1.
+Proof. A bottom gate g = [a.x + b.y >= theta] equals sum over the at most 2mW + 1 values v of a.x of
+[a.x = v][b.y >= theta - v], a sum of that many rank-one matrices; the top gate is the sign of sum_j c_j g_j - t J. QED.
+Forster: the sign-rank of the IP_m matrix is at least 2^(m/2) (Hadamard matrix, operator norm 2^(m/2)).
+
+Theorem (R243). Every circuit consisting of an arbitrary linear threshold gate on top of s linear threshold gates whose
+weights are integers of absolute value <= W, deciding K-Clique on N-vertex graphs (K = (N + 6)/3), has
+s >= (2^(N/12) - 1) / (8 N W + 1); under the regular half-density promise of R242 (N = 24m + O(1)) the same holds with
+2^(N/48 - O(1)) / (O(N W)). Proof: substitute Lemma 3 (merged weights <= 4W, resp. 16W per variable), apply Lemma 4 and
+Forster. So Clique needs exponential size in LTF o L^TF (FKLMSS model) as long as W = 2^(o(N)).
+Limit of the method: Chattopadhyay-Mande (Weights at the bottom matter when the top is heavy, ECCC TR17-083) give a
+function of sign-rank 2^(Omega(n^(1/4))) in LTF o LTF, so sign-rank cannot separate LTF o LTF; R243 does not touch C1094 (c).
+Bearing on P vs NP: direct but in a model where IP already has exponential lower bounds; novelty corollary-level.
+
+## 7. Plan for C1094 (c) (beyond the projection ceiling)
+
+Lemma 2 of R241 shows any projection-based bound is at most the bound for a function g with DNF and CNF size 2^N, so
+gate bounds beyond N^(3/2) need an argument on Clique itself. Candidate: the Kane-Williams method (random restriction
+under which each LTF becomes, with good probability, a junta or a constant; then a counting/"fooling" step on the
+restricted function). For Clique on N vertices with M = C(N,2) edge variables, the analogue would restrict all but a
+random set of edges inside a planted structure so that the restricted function is an Andreev-like address function of
+size M^(1 - o(1)) rather than N. Round 1098: write the restriction (which planted family keeps Clique hard on M^(1-o(1))
+live edges?) and test the degree of the restricted function by computation on small N.

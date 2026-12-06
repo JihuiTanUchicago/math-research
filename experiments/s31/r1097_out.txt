@@ -1,0 +1,6 @@
+m=1: N=6, K=3, inputs=4, mismatches=0
+m=2: N=12, K=5, inputs=16, mismatches=0
+m=3: N=18, K=7, inputs=64, mismatches=0
+m=4: N=24, K=9, inputs=256, mismatches=0
+regular m=2: N=49, K+2=7, degree violations=0, omega IP=0: [6], IP=1: [7]
+regular m=3: N=73, K+2=9, degree violations=0, omega IP=0: [8], IP=1: [9]

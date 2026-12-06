@@ -706,3 +706,4 @@ C1090 update (round 1092): proved for two factors (R240). Open for m >= 3; the b
 C1090 update (round 1093): F_4^3 over F_2 settled (Q = 3, exhaustive). Still open for m >= 3 in general. C1088 (general threshold 3 over Q) left open; see F137.
 C1094 (round 1094, item 45): (a) R241 under the regular-graph promise of pequalnp (degree exactly (N-1)/2, half the edges); (b) LTF o MAJ (Forster sign-rank) size 2^(Omega(N)) for Clique via an edge-partitioned IP projection; (c) beyond the projection ceiling N^(3/2) gates (Lemma 2 of R241) for Clique in LTF o LTF.
 C1094 update (round 1096): (a) answered by R242 (regular half-density promise, N = 6n + O(log n)). Open: (b) sign-rank transfer, (c) beyond N^(3/2).
+C1094 update (round 1097): (b) answered by R243 (LTF o L^TF size 2^(Omega(N))/poly(NW) for Clique, also under the regular promise). Open: (c), plan in proofs/CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md Section 7.
