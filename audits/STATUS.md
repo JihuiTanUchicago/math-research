@@ -144,7 +144,8 @@ that is not an auditor commit.
 | 26c-42a | MILESTONE_B_FILTERS_CLAUDE.md Section 42 (round 1183: first-order DNF formula, regime correction of R270, Lemma SPARSE = R272) | done | 2026-12-06 | blob 174064a (dfc3f93) | Lemma SPARSE: gap repaired (denominator not positive in general; auditor Lemma SPARSE': C_P <= 8 for d <= q/2, q - d >= 2, all alpha); (a) MINOR; (b) no gap found | SPARSE' second reading; conjecture C_P <= 1 for d <= q/2 |
 | 26c-42b | MILESTONE_B_FILTERS_CLAUDE.md Sections 43 to 48 (rounds 1184 to 1189: SF R273, JH R274, LCT R275, GRAM R276, DOM R277, UNI R278) | done | 2026-12-06 | blob e926d4cf6d before the auditor revision of run 71 (HEAD a4a4352) | R273 OPEN GAP (auditor Lemma SF' covers core directions and petal pairs with a free endpoint); R274(b) constant wrong, repaired (kappa); R276(b) needs mu on adjacent parts; R275 host bound off by q, F165 stands; R277, R278 no gap found | machine check of SF'; petal pairs inside V(K); SPW versus non-pattern tests |
 | 26c-42c | MILESTONE_B_FILTERS_CLAUDE.md Sections 49 to 56 (rounds 1190 to 1197: HD R279, SP2 R280, MS2 R281, DNF-SPW R282, LAM R283, GRP R284) | done | 2026-12-06 | blob d031fd90f8 before the auditor revision of run 72 (HEAD 7144aa5) | R280 gap repaired (auditor Lemma PM, constant 4; constant 1 numerically); R279, R281, R283, R284 no gap found; R282 read only | proof of 1/(rho (h + 1)); SPW Claim GR; Theorem MS reread; R282 rederived |
-| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 56 (rounds from 1198) and STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-42d | MILESTONE_B_FILTERS_CLAUDE.md Sections 57 to 63 (rounds 1198 to 1204: REC R285, ADD R286, F166, F167, C1201, VTW computations) | done | 2026-12-06 | blob d6645fa58c before the auditor revision of run 73 (HEAD 509391a) | R285 OPEN GAP (recursion step false: omega cannot be dropped, example E2); R286 ERROR (counterexample E1, star gates, rho = 1/10; Russo identity for pivotal counts false); F166, F167, C1201 no gap found; six VTW circulants recomputed, agree | later uses of R285 / R286; r1199, r1202 to r1204 not rerun |
+| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 63 (rounds from 1205) and STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -1127,3 +1128,20 @@ that is not an auditor commit.
   Next: row 26c-42 (Section 57 and later rounds) first, then row 26c-34 (ChatGPT notes, two per run; start with
   MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row
   26c-5 and items 27 to 29.
+- 2026-12-06, run 73: new since run 72: rounds 1198 to 1205 (item 62 closed, item 63: VTW). One file (seven sections).
+  Row 26c-42d: Lemma REC (R285) OPEN GAP (the step dropping omega is false: E2 = OR of all pairs in V0, Delta = Pi = 0,
+  group constant about 1.5^r); Lemma ADD (R286) ERROR (E1 = two star gates plus the pair uv, rho = 1/10: left side 1/n,
+  right side exponentially small; and the Russo identity for the non-monotone pivotal count is false); F166, F167,
+  C1201 no gap found; six VTW circulants recomputed exactly, all agree. Section 64 (round 1205) arrived during the run,
+  not audited. Short entries appended to AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md.
+  Script: audits/scripts/audit_r1198_r1204_spw.py (modes rec, add, vtw; reusable: compositions() for exact label sums
+  on a small vertex set, circ / clique_number / has_clique and the margin computation for circulant hosts).
+  Setup: repository already cloned; 'git checkout -B main origin/main' (history rewritten again: 50 commits at start);
+  add_repo not available.
+  Lesson: (1) whenever a lemma compares planted and host rates of an event that contains a DECREASING condition
+  ('no sibling satisfied', D = 0), test it on the degree-gate DNF of Section 55; (2) an error term 'counted with
+  multiplicity' can make a false inequality void instead of violated: vary rho before concluding; (3) Russo's
+  formula as an identity needs a monotone count.
+  Next: row 26c-42 (Section 64 and later rounds: VTW / cyclotomic hosts) first, then row 26c-34 (ChatGPT notes, two per
+  run; start with MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233,
+  the rest of row 26c-5 and items 27 to 29.

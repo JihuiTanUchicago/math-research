@@ -549,3 +549,79 @@ repaired (constant 4, Lemma PM). R282: not independently rederived.
 What a later pass should look at: (1) rounds after 1197 (Section 57 on); (2) a proof of the constant 1/(rho (h + 1))
 in Lemma PM; (3) the SPW analogue of Claim GR (numerical only); (4) Theorem MS (Section 34) reread against MS2;
 (5) R282 rederived from JH with the label-dependent weights; (6) STATUS_ROUTE_B_CLAUDE.md and JOINT_MILESTONE_B.md.
+
+## Pass of run 73 (2026-12-06): Sections 57 to 63 (rounds 1198 to 1204)
+Audited text: blob d6645fa58c of proofs/MILESTONE_B_FILTERS_CLAUDE.md before the auditor revision of run 73 (HEAD 509391a).
+Scope: Sections 57 (REC, R285), 58 (ADD, R286), 59 (F166), 60 (F167, C1201), 61 to 63 (VTW computations) read line by
+line. Section 64 (round 1205) arrived during the run: NOT audited. Simulations r1199, r1203 and the searches r1202,
+r1204 were not rerun (numpy unavailable); the six circulant examples quoted in the text were recomputed.
+
+Findings.
+- Lemma REC (R285): GAP, open. Claim: C(level l) <= C(level l+1) / kappa_l, kappa_l >= 1 - Delta_l - pi_l, hence
+  disc <= C_UNI prod_l (1 - Delta_l - pi_l)^(-1) Lambda_top / (Delta n_beta). The proof drops the label-weight factor
+  omega_l of JH (c) ('absorbed'). Example E2: D = OR of all pairs inside V0 (|V0| = r), L = 1. Terms are distinct
+  single pairs: no near terms, so Delta = Pi = 0, kappa = 1; C_edge = 1. Exact C(level 0) (planted creation rate over
+  Russo-weighted host pivotal rate, the smaller of the two possible readings of the host rate): see output below;
+  it grows like 1.5^r. Reason: w(L) = Pr[D = 0 | L] is largest when V0 lies in the sparse part, where V0 has no host
+  pair at all. So the recursion step is false; with omega_l restored one gets R282 for L = 1 and nothing written for
+  L >= 2 (core creations, where the planted pair lies in the core S and a link must already be satisfied, are not
+  treated by the proof). The final inequality is not refuted by E2 (n disc = O(1) there). Not repaired: I see no
+  argument that gives the final inequality without omega.
+- Lemma ADD (R286): ERROR. (1) Counterexample E1, D = [deg_W(u) >= t] OR [deg_W(v) >= t] OR x_uv as a one-level
+  hierarchy (top core empty, links = terms). Planted side: the pair uv, u, v sparse, both gates off: n disc >=
+  1 - 2 Pr[Bin(h, a0(p1)) >= t], a0 = (1 - w_a) rho p. Host pivotal directions: uv with a dense endpoint whose gate
+  is off (<= 2 (1 - w_a) Pr[Bin(h, a1(p0)) < t], a1 = w_a rho p + (1 - w_a - w) p), or a pair uw / vw with
+  deg_(W - w) = t - 1 exactly (2h pairs, each <= w_a Pr[Bin(h-1, a0(p1)) >= t-1] + (1 - w_a) Pr[Bin(h-1, a1(p0)) <=
+  t-1]). Err: non-pivotal planted creations, bounded by ALL planted creations of star terms with multiplicity,
+  2h C(h-1, t-1) a0(p1)^(t-1), plus uv created while a gate is on. All bounds are monotone in p, so they hold on the
+  whole interval. Term constants: C_edge = 1; C_star <= norm/(rho w_a (1 - w_a)) (leave the centre sparse and move
+  the leaf; each planted labelling maps to host labellings of weight ratio (1 - w_a)/w_a and Russo weight rho).
+  Output below: for h = 200 and 400 the inequality of ADD fails by many orders of magnitude even with the constant
+  C_UNI/(1 - p1). For rho = 1/2 the multiplicity term makes Err exponentially large and the inequality is void, not
+  violated: the Lemma has no content in either regime for gated DNFs. (2) The Russo identity for the pivotal count is
+  false (non-monotone count; two sibling pairs: integral of sum_j piv = 1, Lambda^piv(1) = 0). Correct: sum_j beta_j
+  piv_l(j) <= d Lambda_l / dp, i.e. LAM / GRP. What survives: disc <= sum_l (planted pivotal creation rates).
+- Section 59 (F166), Section 60 (F167, C1201): no error found in the negative statements; they are heuristic
+  ('cannot be proved by any argument that ...' is an opinion, not a theorem). F166 already invalidates ADD, which
+  the text does not say. MINOR on creation versus pivotal in the posterior-odds formula.
+- Section 61: twin statement correct (simpler proof noted); 'probability bounded below' unproved (candidate only).
+- Sections 61 to 63: quoted circulants recomputed, all agree (output below).
+
+Tests. python3 audits/scripts/audit_r1198_r1204_spw.py rec
+E2: q=4 w_a=3/10 rho=1/2 p=3/5; C_UNI=19.05; C_edge=1; Delta=Pi=0
+  r= 2  n*disc=1.0000e+00  n*host=1.0000e+00  C(level 0)=     1.000  omega=2.500e+00
+  r= 3  n*disc=1.9290e+00  n*host=1.1779e+00  C(level 0)=     1.638  omega=1.562e+01
+  r= 4  n*disc=1.7926e+00  n*host=6.8279e-01  C(level 0)=     2.625  omega=2.441e+02
+  r= 5  n*disc=1.0804e+00  n*host=2.6127e-01  C(level 0)=     4.135  omega=3.815e+03
+  r= 6  n*disc=4.8967e-01  n*host=7.6053e-02  C(level 0)=     6.438  omega=1.490e+05
+  r= 7  n*disc=1.8464e-01  n*host=1.8489e-02  C(level 0)=     9.986  omega=1.455e+07
+  r= 8  n*disc=6.2430e-02  n*host=4.0237e-03  C(level 0)=    15.515  omega=3.553e+09
+  r= 9  n*disc=1.9977e-02  n*host=8.2768e-04  C(level 0)=    24.136  omega=8.674e+11
+  r=10  n*disc=6.2651e-03  n*host=1.6773e-04  C(level 0)=    37.352  omega=5.294e+14
+  r=11  n*disc=1.9629e-03  n*host=3.4392e-05  C(level 0)=    57.076  omega=8.078e+17
+  r=12  n*disc=6.1958e-04  n*host=7.2188e-06  C(level 0)=    85.829  omega=3.081e+21
+  r=13  n*disc=1.9747e-04  n*host=1.5524e-06  C(level 0)=   127.202  omega=1.175e+25
+  r=14  n*disc=6.3516e-05  n*host=3.4066e-07  C(level 0)=   186.452  omega=1.121e+29
+
+python3 audits/scripts/audit_r1198_r1204_spw.py add
+E1: q=4 w_a=3/10 rho=1/10 p in [11/20,13/20]; C_edge=1, C_star<=19.50, generous constant C_UNI/(1-p1)=272.1
+  h= 50 t= 7: n*disc >= 0.985555;  n*host_piv <= 2.137e+00;  n*Err <= 1.242e+01;  C*host+Err <= 5.939e+02;  ADD violated: False
+  h=100 t=15: n*disc >= 0.999905;  n*host_piv <= 6.801e-02;  n*Err <= 1.239e+00;  C*host+Err <= 1.974e+01;  ADD violated: False
+  h=200 t=30: n*disc >= 1.000000;  n*host_piv <= 1.100e-04;  n*Err <= 2.971e-02;  C*host+Err <= 5.965e-02;  ADD violated: True
+  h=400 t=60: n*disc >= 1.000000;  n*host_piv <= 3.341e-10;  n*Err <= 1.204e-05;  C*host+Err <= 1.213e-05;  ADD violated: True
+
+python3 audits/scripts/audit_r1198_r1204_spw.py vtw
+  C_17([1, 2, 3, 4, 5, 8]): omega=6, k=7, K_k-saturated=True, codegree margin=0, triangle margin=0
+  C_18([1, 2, 4, 5, 6, 7, 9]): omega=6, k=7, K_k-saturated=True, codegree margin=0, triangle margin=1
+  C_13([1, 2, 3, 5]): omega=4, k=5, K_k-saturated=True, codegree margin=0, triangle margin=-2
+  C_31([1, 2, 3, 4, 6, 8, 12, 14, 15]): omega=5, k=6, K_k-saturated=True, codegree margin=1, triangle margin=0
+  C_33([2, 3, 4, 6, 7, 10, 11, 12, 14, 16]): omega=6, k=7, K_k-saturated=True, codegree margin=1, triangle margin=3
+  C_35([2, 5, 6, 7, 8, 9, 11, 13, 15, 16, 17]): omega=7, k=8, K_k-saturated=True, codegree margin=3, triangle margin=12
+
+Verdict. R285: second AI audit: OPEN GAP (recursion step false; final bound unproved). R286: second AI audit: ERROR
+(false as stated; counterexample E1). F166, F167, C1201, VTW examples: second AI audit: no gap found within the scope
+above.
+What a later pass should look at: (1) Section 64 and later rounds (VTW, cyclotomic hosts: recompute the quoted hosts
+with mode vtw extended to Paley-type graphs); (2) whether any later text uses R285 / R286 as proved; (3) an honest
+replacement of ADD (absolute bounds on the planted side for label-gated configurations); (4) items left from run 72.
+

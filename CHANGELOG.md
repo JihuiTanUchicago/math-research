@@ -2546,3 +2546,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1203 (item 62): computation r1203 (optimised codegree test on VTW blow-ups: n*disc 0.52-0.72); MILESTONE_B_FILTERS Section 62.
 - Round 1204: computation r1204 (VTW family search up to k = 8), item 62 CLOSED, item 63 opened (VTW, C1202); pequalnp recheck at 3c1d8f5; MILESTONE_B_FILTERS Section 63.
 - Round 1205 (item 63): computation r1205 (cyclotomic VTW hosts, k up to 20; candidate family CS6 = complements of GP(p,6)); MILESTONE_B_FILTERS Section 64; LITERATURE (Yip).
+- Audit run 73: MILESTONE_B_FILTERS Sections 57 to 63: R286 (ADD) ERROR (counterexample, star-gate DNF), R285 (REC) OPEN GAP (recursion step false), F166 / F167 / C1201 / VTW examples no gap found; annotations and 'Auditor revision (run 73)' in the proof file; audits/scripts/audit_r1198_r1204_spw.py.

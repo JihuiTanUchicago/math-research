@@ -2353,6 +2353,14 @@ measure given the core S (still a product measure given the labelling) compare p
 with those of its links, losing omega_l / (kappa_l - pi_l); within a group the label weight variation omega_l is
 absorbed into the link constants because the links are compared on the same conditioned measure (creation counts, as
 in LAM, not Harris-weighted influences, so only kappa_l - pi_l enters). Lemma GRP at the top level finishes. []
+[Auditor, run 73: second AI audit: OPEN GAP. The step 'omega_l is absorbed' is false, and with it the recursion
+C(level l) <= C(level l + 1) kappa_l^(-1). Example E2 (L = 1): D = OR of all pairs inside a fixed vertex set V0,
+|V0| = r; the terms are distinct single pairs, so no term is near another (Delta_0 = 0, Pi_0 = 0, kappa_0 = 1) and the
+bottom constant is C_edge = 1; but the group constant of D (planted creation rate over Russo-weighted host pivotal
+rate) is 1.64, 4.1, 37.4, 186.5 for r = 3, 5, 10, 14 (q = 4, w_a = 0.3, rho = 0.5, p = 0.6; exact), growing
+geometrically in r, because Pr[D = 0 | L] is carried by labellings with V0 inside the sparse part, where no pair of V0
+is a host pair. The factor omega_l of R274 (c) / R282 cannot be dropped. The final inequality of the Lemma is therefore
+not proved (it is not refuted by E2, where n * disc stays O(1)). See 'Auditor revision (run 73)' at the end.]
 What remains (the exact obstruction for DNFs on SPW). Two quantitative inputs are needed and neither is proved:
 (i) spreadness strong enough that Delta_l + pi_l <= 1/(2t) at each level: the ALWZ / Rao spread lemma gives cores with
 spreadness R = O(t log t) (relative to the uniform measure on pairs), which yields Delta_l = O(1/log t), not O(1/t);
@@ -2413,6 +2421,20 @@ satisfied (pivotal at level 1), and so on down to a term. Each such chain is cou
 the core of the created group; compare planted and host pivotal creations at that level by the label transfer (UNI,
 term-level constant), keeping the non-pivotal planted creations as Err_l. Sum over levels; Russo and p-integration as in
 LAM. []
+[Auditor, run 73: second AI audit: ERROR; Lemma ADD is false as stated. (1) The comparison of planted and host
+PIVOTAL creations by the label transfer is the transfer under a decreasing conditioning ('no sibling satisfied'),
+which Section 59 (F166) itself shows to fail. Counterexample E1 (one level, empty top core; the example of Section
+55 with |V0| = 2): D = [deg_W(u) >= t] OR [deg_W(v) >= t] OR x_uv, |W| = h, terms = stars K_(1,t) and the pair uv, with
+q = 4, w_a = 0.3, rho = 0.1, p in [0.55, 0.65], t = 3h/20. Term-level constants: C_edge = 1, C_star <= norm/(rho w_a
+(1 - w_a)) = 19.5. For every p in the interval (exact binomial bounds): h = 200: n * disc >= 0.999999, n * (host
+pivotal rate) <= 1.1e-4, n * Err <= 3.0e-2 (ALL planted star creations counted with multiplicity); h = 400:
+>= 1 - 1e-9, <= 3.4e-10, <= 1.3e-5. So the right side is exponentially small in h and the left side is 1/n, even with
+the constant C_UNI/(1 - p1) = 272. (For rho = 1/2 the term Err_l, counted with multiplicity, is exponentially LARGE
+in this example, so the inequality is void there rather than violated.) (2) 'By Russo, sum_j beta_j piv_l(j) = d/dp
+of the expected number of satisfied groups whose parent is otherwise unsatisfied' is false: that count is not
+monotone. Two sibling single pairs x_1, x_2: sum_j piv(j) = 2(1 - p), d/dp E[N^piv] = 2 - 4p, and on [0, 1] the
+integral of the left side is 1 while Lambda^piv(1) = 0. The correct bound is sum_j beta_j piv_l(j) <= d Lambda_l/dp,
+which is LAM / GRP again. See 'Auditor revision (run 73)' at the end.]
 So the multiplicative loss of R285 is replaced by sum_l (C_l^cr Lambda_l^piv / (Delta n_beta) + Err_l); the bound is
 useful when the pivotal counts Lambda_l^piv are small (spread links: a link is pivotal only if its siblings are absent)
 and Err_l is controlled by the local Janson parameter of level l (Err_l <= Delta_l times the planted creation count at
@@ -2479,6 +2501,9 @@ degrees, these posterior odds can be large for individual X (label-gated configu
 the F_uv-weighted average of the posterior odds is polyloglog, i.e.
 C1201 (OPEN_PROBLEMS). On SPW, for every monotone circuit g of size s: sum_uv E[1{F_uv(X)} Pr[u, v in a | X]] <=
 C(s) sum_uv E[1{F_uv(X)} beta-weighted Pr[uv host | X]] * (E|G_a| / n_beta) + C(s)/n.
+[Auditor, run 73: MINOR. With 'uv not in X' inside F_uv the host expression is the creation rate, i.e. the Russo
+pivotal rate with an extra factor 1 - p_uv <= 1 per pair (as in the run-72 note on GRP); the formulas are otherwise
+exact in the iid-label model with |G_a| replaced by its mean.]
 This is the precise form of "critical gates are wide on most critical samples" on SPW: the posterior of the planted type
 given a critical configuration must not concentrate on planted-type pairs beyond polyloglog odds on average.
 Bearing: direct (negative for the pair-coupling route; exact reformulation of C1179 on SPW as a posterior-odds bound,
@@ -2566,3 +2591,29 @@ be needed: saturation asks that the common neighbourhood of every GP(p, 6)-edge 
 of size k - 2); (ii) margins for rooted K_4 and larger statistics; (iii) the optimised local tests on blow-ups of H_61 and
 H_97.
 Bearing: direct (first algebraic candidate family for C1202 with k growing; VTW becomes a plausible B-scale CLIQUE witness).
+
+## Auditor revision (2026-12-06, second AI audit, run 73)
+Scope: Sections 57 to 63 (rounds 1198 to 1204). Original text kept; annotations are marked '[Auditor, run 73: ...]'.
+Script: audits/scripts/audit_r1198_r1204_spw.py (modes rec, add, vtw). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md.
+1. Lemma REC (R285): OPEN GAP. The recursion step C(level l) <= C(level l + 1) kappa_l^(-1) is false (example E2:
+   OR of all pairs inside V0; Delta = Pi = 0, bottom constant 1, group constant growing geometrically in |V0|). What
+   the cited tools give is the per-level factor omega_l / (kappa_l - pi_l) of R274 (c) / R282 (for L = 1 this is R282
+   itself; for L >= 2 no proof is written: core creations and nested conditioning are not treated). The Observation
+   (a fixed per-level constant C0 > 1 costs C0^t) and the 'What remains' paragraph are unaffected, and become stronger:
+   the per-level loss includes omega_l.
+2. Lemma ADD (R286): ERROR (counterexample E1, annotation in Section 58), and the Russo identity for pivotal counts is
+   false (the pivotal count is not monotone). What survives is the chain decomposition itself:
+     E D(X + e) - E D(X) <= sum_l (planted rate of level-l pivotal creations),
+   with no host comparison; the host comparison is exactly what F166 (Section 59) shows to be unavailable. The
+   computation r1199 (per-level constants do not multiply in the two-level sunflower examples) is numerical evidence
+   about those examples only and was not rerun (numpy is not available to the auditor).
+3. Sections 59 and 60 (F166, F167, C1201): negative results and a reformulation; the label-gated example was checked
+   quantitatively (it is E1). MINOR annotation on the posterior-odds formula. F166 applies already to the 'no sibling
+   satisfied' conditioning of ADD, not only to D(X) = 0.
+4. Section 61: the twin statement needs no Cauchy-Schwarz: |N(h) cap N(h')| <= deg with equality iff N(h) = N(h'), and
+   h' adjacent to h has h in N(h') but not in N(h). 'Y contains K_k with probability bounded below' is a first-moment
+   heuristic, not proved (the text presents VTW as a candidate). Rechecked exactly (mode vtw): the six circulants quoted
+   in Sections 61 to 63 (n = 17, 18, 13, 31, 33, 35): clique numbers 6, 6, 4, 5, 6, 7, K_k-saturation, and the
+   codegree / rooted-triangle margins (0, 0), (0, 1), (0, -2), (1, 0), (1, 3), (3, 12) all agree with the text. Not
+   rechecked: the counts 285 / 34 / 12 of r1202, the simulations r1203, the search statistics of r1204.
+

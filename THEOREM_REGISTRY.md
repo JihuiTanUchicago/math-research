@@ -603,3 +603,5 @@ Note on R273-R276 (round 1192, alignment with audit run 71): R273 read as the au
 Note on R280 (audit run 72, second AI audit): the proof of Lemma SP2 is replaced by auditor Lemma PM (point mass of a sum of Bernoulli(c_i p), rho <= c_i <= 1, under uniform p); the statement is established with constant 4 in place of 2. R284: for singleton groups C_g <= C_UNI/(1 - p1). See 'Auditor revision (run 72)' in proofs/MILESTONE_B_FILTERS_CLAUDE.md.
 
 Note on R280 / R284 (round 1199, alignment with audit run 72): R280 holds with constant 4 via the auditor's Lemma PM; R284 singleton-group constant C_UNI/(1 - p1).
+
+Note on R285 / R286 (audit run 73, second AI audit): R286 (Lemma ADD) is FALSE as stated (second AI audit: ERROR; counterexample E1 in audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 73); only the chain decomposition disc <= sum_l (planted pivotal creation rates) survives. R285 (Lemma REC): second AI audit: OPEN GAP (the per-level factor must include omega_l; the stated bound is unproved). Neither should be cited as established. See 'Auditor revision (run 73)' in proofs/MILESTONE_B_FILTERS_CLAUDE.md.
