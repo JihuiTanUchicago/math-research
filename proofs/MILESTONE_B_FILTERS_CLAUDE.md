@@ -987,7 +987,11 @@ Pr[|B cap H_pi| < c0 |B| / 2] <= n^(-C'), by McDiarmid over vertex labels (Lipsc
 2 |B| d_max(B)). With the union bound over polynomially many probes this extends step 2a of R267 from |B| >= beta n to
 all probes with |B| >= C d_max(B) log n (for spread probes, |B| >= C' sqrt(n) log n suffices); star-dominated probes
 (d_max comparable to |B|) are handled by conditioning on the labels of their top vertices (leaves then independent),
-not written in full.
+not written in full. [Auditor, run 69: MINOR, two points. (1) The McDiarmid bound needs independent labels; with exact part sizes the
+conditioning used in run 68 costs a factor (m + 1)^(k-1), which n^(-C') does not absorb when k grows. Read Lemma MED in
+the independent-label variant. (2) Only step 2a (availability) extends; the conclusion of R267 does not: the sprinkling
+rate must be about (w + log C)/min_j |B_j|, so the bound becomes O((w + log(C+1))/(Delta min_j |B_j|)), which is at the
+scale 1/n only for probes of linear size. See 'Auditor revision (run 69)', item 1.]
 Bearing: direct (maps exactly what of the ChatGPT programme transfers to CLIQUE; identifies "re-prove rounds 25-29 with
 the hidden partition revealed" as the remaining step of route (a)).
 ## Auditor revision (2026-12-06, second AI audit, run 68)
@@ -1160,7 +1164,10 @@ Bearing: direct (narrows the witness design to alpha >= 1/2; evidence, not proof
 ## 30. Round 1171: reduction of the B-target for the CLIQUE witness to a host-domination inequality (Lemma COMP)
 Notation: for fixed (pi, p) let mu = mu_{pi,p} be the product law of X (Bernoulli(p) on H_pi, 0 elsewhere) and, for a
 monotone g and a pair i not in X's support, Inf_i(p) = E_mu[g(X + i) - g(X)] (for i in H_pi: E over X with X_i = 0,
-i.e. the usual pivotal probability times 1/(1-p)).
+i.e. the usual pivotal probability times 1/(1-p)). [Auditor, run 69: MINOR: E[g(X + i) - g(X) | X_i = 0] is exactly the
+pivotal probability (no factor), and without conditioning it is (1 - p) times it. In the proof below, 'd/dp E_mu g =
+(1 - p) sum Inf_j' is wrong in both readings; the correct relation is sum_{j in H} Inf_j <= d/dp E_mu g, and the Lemma
+holds as stated (even without the factor 1/(1 - p1)). See 'Auditor revision (run 69)', item 3.]
 Lemma COMP. Suppose that for all (pi, p) in the support,
   (1/|G_pi|) sum_{i in G_pi} Inf_i(p) <= C (1/|H_pi|) sum_{j in H_pi} Inf_j(p).          (*)
 Then E g(X + e) - E g(X) <= C / (Delta (1 - p1) min_pi |H_pi|) = O(C/n).
@@ -1219,7 +1226,11 @@ for Z = X plus an independent q-sprinkling of the absent host pairs, N_l(Z) - N_
 (ii) Given (pi, p), E Delta_e^l <= C_(r_l) avg_{j in H} E Delta_j^l (Lemma KC is an identity for these expectations up to
 (1 + O(1/m)) finite-size corrections), and by vertex-exposure McDiarmid (a vertex lies in at most M^(r-1) cliques of the
 common neighbourhood of size M = Theta(m p^2)) both Delta_e^l and the host average are within a factor 2 of their means
-with probability 1 - exp(-Omega(m p0^2)).
+with probability 1 - exp(-Omega(m p0^2)). [Auditor, run 69: GAP, repaired. McDiarmid with Lipschitz constant M^(r-1) gives
+exp(-Omega(m p0^(4r + r(r-1)))): exp(-Omega_r(m)) for bounded r and nothing when r grows with k. Replaced by auditor Lemma
+UE (all extension counts within [1/4, e] of their means, failure exp(-m^(eps/2)) for k <= (1 - eps) log_{1/p0} m). Also
+'maximal term <= 2 avg_H' in (iii) is false (ratio 7.6 at q = 4, r = 3); the true bound is 4e/(1 - alpha) times the
+average, so K depends on alpha. See 'Auditor revision (run 69)', item 4.]
 (iii) Choose q = K (C* + ln(2L)) / ((1 - p1) |H|) with K absolute. Given X (typical), sum_{j sprinkled} Delta_j^l(X) is a
 sum of independent bounded terms with mean q (1 - p) |H| avg_H Delta^l >= K (C* + ln 2L) avg_H Delta^l / 2 >=
 4 Delta_e^l and maximal term <= 2 avg_H Delta^l (typical X); a Chernoff bound gives failure <= 1/(2L) for each l, so with
@@ -1234,7 +1245,10 @@ K = 8): avg_G Delta / avg_H Delta = 1.04 (triangles, r = 1) and 1.31 to 1.32 (K4
 Consequences. Monotone combinations of polynomially many clique-count threshold tests of clique size <= k - 1 have
 discrepancy O(log L / n) on the giant-part CLIQUE witness: they cannot detect the planted extra edge at the B-scale. Only
 tests involving K_k (C = infinity) escape the argument, i.e. CLIQUE_k itself. The class is incomparable with R267 (count
-tests read all pairs; their primitives are not probe guards).
+tests read all pairs; their primitives are not probe guards). [Auditor, run 69: with L = n^c the stated bound is
+O(log n / n), which is NOT the B-scale O((log log n)^C / n). Sharpened by the auditor: the union bound is needed only
+over the distinct clique sizes (at most k - 3), not over the L thresholds, so the bound is O_alpha((1 + log k)/(Delta (1 - p1) n))
+for ANY number of threshold tests: this is at the B-scale. See 'Auditor revision (run 69)', item 4.]
 Bearing: direct (rigorous host domination for a natural nontrivial class; route (a) of C1162).
 
 ## 33. Round 1174: pattern-count tests (Lemma PC, Corollary of R268); item 59 closing
@@ -1250,7 +1264,11 @@ type): m = 100, k = 6, alpha = 0.5, p = 0.6: P3 (2-edge path) 0.68, triangle 1.0
 0.65, 0.30. All at most about 1: degree-driven patterns are created LESS often by giant-internal pairs (giant vertices
 have lower degree), and clique-like patterns follow Lemma KC (< 3 below size k).
 Conjecture PC (recorded in OPEN_PROBLEMS as part of item 60): for every pattern P of bounded size with clique number
-<= k - 1, C_P <= C absolute (Lemma KC is the clique case).
+<= k - 1, C_P <= C absolute (Lemma KC is the clique case). [Auditor, run 69: ERROR: false as stated. The host is
+(k-1)-partite, so what matters is the chromatic number, not the clique number: P = C5 join K_(k-3) (k + 2 vertices,
+clique number k - 1, chromatic number k) has no copy in X, and copies in X + e: C_P is infinite (C5 at k = 3, the
+wheel W5 at k = 4 confirmed by computation). Read 'chromatic number <= k - 1'; likewise 'patterns containing K_k have
+C = infinity' above should read 'patterns that are not (k-1)-colourable'. See 'Auditor revision (run 69)', item 5.]
 Item 59 summary (rounds 1165-1174; ChatGPT results taken as correct per user instruction): CLIQUE-native witness CW;
 balanced version broken (F159), giant-part version (alpha >= 1/2) survives every test tried; F158 / TR' (no bounded
 independence for CLIQUE maxterms) circumvented by vertex-label concentration; R267 (large-probe compositions,
@@ -1283,7 +1301,10 @@ probability >= 1/2; hence Pr[critical] <= 2 E[g(Z) - g(X)] <= 2q/Delta (density-
 p'-thinning of H_pi). []
 Bounded depth. Iterating Lemma CL, a depth-d monotone circuit of fan-in <= S whose LEAVES are primitives with
 s <= K (w + ln(1/delta)) has s_top(1/2) <= K (w + d ln S + ln 2), i.e. discrepancy O((w + d log S)/n): polynomial-size
-constant-depth (even polylog-depth) monotone circuits over saturating primitives are at the B-scale.
+constant-depth (even polylog-depth) monotone circuits over saturating primitives are at the B-scale. [Auditor, run 69: ERROR in
+the last clause: the inequality O((w + d log S)/n) is correct, but with polynomial fan-in S it is O(log n / n) already at
+depth 1, and polylog(n)/n at polylog depth; the B-scale is (log log n)^C / n. The clause holds only when d log S =
+(log log n)^O(1) (for example fan-in polylog n and depth (log log n)^O(1)). See 'Auditor revision (run 69)', item 6.]
 Where it fails (precise obstacle). Raw input literals are not saturating: x_e is critical only through e itself, which is
 never sprinkled (Sub_(x_e) = empty). Every gate of an actual circuit over the inputs x_i sits above literals, so the
 induction must start from gates whose substitute sets are large on critical samples. The pointwise requirement fails in
@@ -1320,3 +1341,107 @@ Consequence. The narrow/wide split does not by itself prove (*); it shows that (
 R269, (ii) narrow gates individually have local discrepancy O(1/n) (Lemma RC, local COMP), and (iii) the missing step is
 an output-level amortisation over many narrow gates, the same gap as on the ChatGPT side.
 Bearing: direct (sharpens the obstacle; one failed method recorded).
+## Auditor revision (2026-12-06, second AI audit, run 69)
+
+Scope: Sections 27 to 34 (rounds 1168 to 1175), blob b76c8f8ab4 of this file before this revision (HEAD 0380cd9). No
+original text was deleted; six bracketed annotations were inserted (Sections 27, 30, 32, 32, 33, 34). This revision stands
+after Section 35 (round 1176, pushed during the run) only because of the merge order; Section 35 is NOT audited. The ChatGPT notes of
+rounds 25 to 29 quoted in the table of Section 27 were NOT read: the column 'CW' of that table is not audited beyond
+Lemma NP. Test: audits/scripts/audit_r1168_r1175_host_domination.py (modes kc, np, comp, pc, cd, cc). Details:
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 69.
+
+1. Section 27. Lemma ID, Lemma NP: second AI audit: no gap found (NP: the two numbers are limits in q; at q = 4 they are
+   0.328 and 0.325, so the constant separation needs q large). Lemma MED: MINOR. (a) The proof is for independent labels
+   (the cost (m + 1)^(k-1) of conditioning on exact sizes is not absorbed by n^(-C')). (b) |B| >= C m log n suffices for
+   every probe (d_max <= m), so 'spread' is not needed. (c) What extends is the availability step 2a only. In steps 2b,
+   2c of R267 the sprinkling rate theta must satisfy theta |A cap B_j| >= c (w + log C) for every probe, so the resulting
+   bound is O((w + log(C+1))/(Delta min_j |B_j|)): for probes of size n^(1/2 + o(1)) this is n^(-1/2 - o(1)), not O(1/n).
+   For non-linear probes the O(1/n) bound comes from Pr[e in B] (Lemma SP), which the sprinkling argument does not see;
+   a composition theorem covering medium probes at the scale 1/n is NOT proved.
+
+2. Sections 28, 29. Lemma CD and F159: second AI audit: no gap found at the level claimed (proof sketch; the window
+   computation p/(2 (k-1) Delta) was redone). Independent run (mode cd, m = 400, k = 5, p = 0.6, 60 samples): balanced:
+   e exceeds the host maximum in 75 percent of the samples, held-out advantage 0.600 (the note: 0.567); giant part:
+   codegree of e 70.6 against host maximum 125.5, advantage 0.000. Lemma ALPHA: no gap found; the inequality
+   'small-small >= e for alpha >= 1/2 and all r <= q - 1' was checked algebraically (it reads
+   alpha q >= (1 - alpha)(2 + (r - 1)/(q - r))) and numerically (q <= 1000). It is a statement about expectations only.
+
+3. Section 30, Lemma COMP: second AI audit: no gap found in the statement; MINOR in the normalisation. With
+   Inf_j = E_mu[g(X + j) - g(X)] (so Inf_j = (1 - p) Pr[j pivotal] for j in H), Russo-Margulis gives
+   sum_{j in H} Inf_j = (1 - p) d/dp E_mu g <= d/dp E_mu g, hence E_p[(1/|H|) sum_H Inf_j] <= 1/(Delta |H|) and the
+   conclusion holds with C/(Delta min |H_pi|) (mode comp: derivative 1.909 = pivotal sum; unconditional sum 0.764).
+
+4. Sections 31, 32 (Lemma KC, Theorem CC = R268): second AI audit: gap repaired, statement sharpened.
+   Lemma KC. The bound C_r < 3 is now proved, not only computed: dividing by C(q, r) x^r, the giant-small term is
+   (q - r)/q >= 1/q and the small-small term is >= alpha r (q - r)/((q - 1)(1 - alpha)) >= alpha/(1 - alpha), with
+   equality in both at r = q - 1; hence C_r <= C_(q-1) = ((1 + alpha) q - (1 - alpha))/(alpha (q + 1)) < (1 + alpha)/alpha
+   <= 3 for alpha >= 1/2. The supremum 3 is approached (q -> infinity, alpha = 1/2). Mode kc reproduces the table.
+   GAP in step (ii) of Theorem CC. For clique sizes growing with k the vertex-exposure McDiarmid bound is void, and the
+   stated error term L exp(-Omega(m p0^2)) is not proved (for bounded r the proof gives exp(-Omega_r(m))). In step (iii)
+   'maximal term <= 2 avg_H' is false: small-small pairs create more copies than the average by a factor up to
+   |H|/w_ss (measured 7.6 at q = 4, r = 3). Repair:
+
+   Auditor Lemma UE (uniform extension counts). Fix pi with small parts of size >= s, p >= p0, and r* >= 1. For a vertex
+   set T and a part V (the giant part or a small part) containing no vertex of T let C_V(T) be the set of vertices of
+   V adjacent in X to all of T. Then |C_V(T)| ~ Bin(|V|, p^|T|) (all pairs between V and T are host pairs, and they
+   are disjoint from the pairs inside T), so the event U = {every |C_V(T)| with |T| <= r* + 1 is within a factor
+   1 +- 1/k of its mean} fails with probability at most delta_U = 2 (q + 1) m^(r* + 1) exp(-s p0^(r* + 1)/(3 k^2)).
+   On U, for every pair ab (present or not, of any type) and every r <= min(r*, k): the number Delta_ab^r(X) of K_r in the
+   common neighbourhood of a, b is the sum over r-sets of parts W_1, ..., W_r avoiding the parts of a and b of
+   sum_{x_1 in C_{W_1}(a,b)} sum_{x_2 in C_{W_2}(a,b,x_1)} ..., a product of r factors each within 1 +- 1/k of
+   |W_i| p^(i+1); so mu/4 <= Delta_ab^r(X) <= e mu with mu = E Delta_ab^r (exponent check: sum_{i<=r} (i+1) = 2r + C(r,2)).
+   For k <= (1 - eps) log_{1/p0} m and r* <= k - 3: s p0^(r*+1) >= (1 - alpha) m^eps / (2k), so delta_U <= exp(-m^(eps/2)).
+
+   Theorem CC' (replaces Theorem CC). Giant-part witness with alpha in [1/2, 1), q = k - 2 >= 2 small parts of equal size
+   s, p uniform on [p0, p1], p1 < 1. Let g = Phi(1[N_1 >= c_1], ..., 1[N_L >= c_L]) with Phi monotone, L ARBITRARY, each
+   N_l the number of K_(r_l + 2) with r_l <= r* <= k - 3, and let R <= k - 3 be the number of distinct clique sizes. Then
+     E g(X + e) - E g(X) <= 2 K (C* + ln(2R)) / (Delta (1 - p1) |H|) + delta_U + 2 exp(-(1 - p1) w_ss / 8),
+   with K = 700/(1 - alpha), C* = max_l C_(r_l) < 3, w_ss the number of small-small host pairs, |H| = (1 - alpha^2 - (1 - alpha)^2/q) n (1 + o(1)).
+   In the range k <= (1 - eps) log_{1/p0} m this is O_alpha((1 + log k)/(Delta (1 - p1) n)) = O(log log n / n).
+   Proof. Typical X: U holds and, for both types t (giant-small, small-small), at least (1 - p) w_t / 2 of the w_t host
+   pairs of type t are absent (Chernoff: failure <= exp(-(1 - p1) w_t / 8)). Write mu_t^r for the mean creation count
+   of a pair of type t, mu-bar = (w_gs mu_gs + w_ss mu_ss)/|H|, and mu_G = C_r mu-bar (the identity behind Lemma KC,
+   exact for equal part sizes). On a typical X, for each size r: (a) Delta_e <= e C_r mu-bar; (b) T = sum over absent
+   host pairs of Delta_j >= (1/4)((1 - p)/2) sum_t w_t mu_t = (1 - p)|H| mu-bar / 8; (c) every Delta_j <= b = e max_t mu_t
+   <= 4 e mu-bar/(1 - alpha), because w_gs/|H| >= alpha and w_ss/|H| >= (1 - alpha)/4. Sprinkle the absent host pairs
+   independently with rate theta = K (C* + ln 2R)/((1 - p1)|H|). The gain S_r = sum of Delta_j over sprinkled j has mean
+   M >= theta T >= K (C* + ln 2R) mu-bar/8 and independent terms in [0, b], so Pr[S_r <= M/2] <= exp(-M/(8b)) <=
+   exp(-K (1 - alpha)(C* + ln 2R)/(256 e)) <= 1/(2R), and M/2 >= K C* mu-bar/16 >= e C_r mu-bar >= Delta_e. By step (i)
+   and a union bound over the R sizes (not over the L thresholds: the event N_l(Z) >= N_l(Y) does not depend on c_l),
+   with probability >= 1/2 over the sprinkling, N_l(Z) >= N_l(X) + Delta_e^(r_l) = N_l(Y) for all l, so g(Z) >= g(Y).
+   Z is independent of e given X, hence Pr[g(X) = 0, g(Y) = 1, X typical] <= 2 E[g(Z) - g(X)]. Given pi, Z is a
+   p'-thinning of H_pi with p' = p + (1 - p) theta; the substitution u = p + (1 - p) theta gives
+   E[g(Z) - g(X)] <= theta (1 - p0)/((1 - theta) Delta) <= theta/Delta for theta <= p0. []
+   Remarks. (1) The alpha >= 1/2 hypothesis is used only for C* < 3; for any alpha in (0, 1) the theorem holds with
+   C* < (1 + alpha)/alpha and K = 175 max(1/alpha, 4/(1 - alpha)). (2) With independent labels the part sizes vary by a factor 1 + O(sqrt(k log m / m)) and
+   the ratio mu_G/mu-bar changes by 1 + o(1) for r <= k; not written out. (3) Test (mode cc; m = 64, 96, k = 6, sizes
+   K_3, K_4, K_5 simultaneously): Delta_e / average = 1.07, 1.36, 2.46 (Lemma KC: 1.05, 1.29, 2.20); max_j Delta_j /
+   average = 2.3, 4.2, 7.7; Pr[gain >= Delta_e for all three sizes] = 0.64, 0.92, 0.999, 1.000 at
+   theta |H| (1 - p) = 1, 2, 4, 8 times (C* + ln 2R). The constant 700/(1 - alpha) is far from optimal.
+
+5. Section 33. The corollary (pattern counts) is conditional on bounded C_P, on concentration, and (not stated) on
+   max_j E Delta_j^P <= c avg_H; with these the proof of Theorem CC' applies, with the union over distinct patterns.
+   Lemma PC is a computation (not re-run). Conjecture PC (C1174): ERROR, false as stated. Counterexample: P = C5 join
+   K_(k-3). It has clique number k - 1 and chromatic number k; X is (k-1)-partite, so X + j contains no copy of P for a
+   host pair j, while X + e does: colour the k - 3 apex vertices and the C5 path u, a, w, b, v with u, v, w in the giant
+   part (e = uv; a, b and the apexes in distinct small parts; this needs q = k - 2 parts: a, b may share one colour).
+   Mode pc: C5 at k = 3: 77.5 embeddings through a giant pair, 0 through host pairs; wheel W5 at k = 4: 12.6 and 0.
+   Corrected statement: 'for every bounded-size pattern P with chromatic number <= k - 1'. For constant k this matters
+   as it stands; for k -> infinity and bounded |V(P)| every P is (k-1)-colourable and the conjecture is unaffected,
+   but the 'known' line should say that the obstruction to finite C_P is non-(k-1)-colourability, not containing K_k.
+   Consequence for the reading of Sections 31, 32 ('only CLIQUE_k itself escapes'): within clique counts, yes; in
+   general every monotone test that vanishes on (k-1)-colourable graphs escapes, for example subgraph tests for
+   edge-critical k-chromatic graphs such as C5 join K_(k-3) (which have k + 2 vertices, so cost m^(k+2) by brute force).
+
+6. Section 34 (R269). Lemma SUB, Lemma CL (a), (b), (c), Theorem MS: second AI audit: no gap found (the definition of
+   s_h is monotone in the rate by coupling; in Theorem MS the term Pr[f(Y) = 0] is superfluous; the density-shift
+   constant is theta (1 - p0)/((1 - theta) Delta)). The example 'pattern-count thresholds: s = O(C_P + ln(1/delta))'
+   holds with the constant K = 700/(1 - alpha) of Theorem CC' and typicality = Lemma UE. ERROR in the interpretation
+   'polynomial-size constant-depth (even polylog-depth) circuits over saturating primitives are at the B-scale': the
+   bound O((w + d log S)/n) is O(log n / n) for fan-in S = n^c at depth 1. The target is (log log n)^C / n; a factor
+   log n costs log2 log2 n in the deficit, the loss that Section 22 (T5) says must be avoided. True as stated only for
+   d log S = (log log n)^O(1). Partial remedy inside the note: in Lemma CL the union bound is over distinct saturation
+   EVENTS, not gates (as in Theorem CC', where all thresholds of one count saturate together); an AND of n^c thresholds
+   of the same O(log n) counts costs log log n, not log n. For AND gates over genuinely different probes the log S loss
+   stands, and the matching statement on the matroid side (certificate size C = polylog) has the same restriction.
+

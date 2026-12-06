@@ -260,3 +260,77 @@ audit: gap repaired (Lemma EXT). Everything rests on the unaudited ChatGPT round
 What a later pass should look at: (1) Lemma GR-ind is new auditor mathematics and has had no second reading: redo
 Step 3 (the dyadic sum and the star-forest domination) from scratch; (2) the ChatGPT round-24 note itself (row
 26c-34); (3) Cavalar-Kumar-Rossman range k <= m1^(1/3 - o(1)) against the paper.
+
+## Pass of run 69 (2026-12-06): Sections 27 to 34 (rounds 1168 to 1175)
+
+Audited blob: b76c8f8ab4 (git hash-object of proofs/MILESTONE_B_FILTERS_CLAUDE.md before the auditor revision of this
+run; HEAD 0380cd9). Scope: Sections 27 to 34 read completely. NOT in scope: the ChatGPT notes of rounds 25 to 29 (the
+'CW' column of the table in Section 27 was not checked against them), the computations r1170, r1171, r1174 (not
+re-run), Section 30 'Other surfaces'.
+
+Findings by statement.
+- Lemma ID (27): OK.
+- Lemma NP (27): OK. Formula confirmed by Monte Carlo; the constant separation is a statement for large q (at q = 4:
+  0.328 against 0.325).
+- Lemma MED (27): MINOR. Needs independent labels; 'spread' unnecessary (|B| >= C m log n suffices); and only the
+  availability step extends: the R267 bound for medium probes is O((w + log C)/(Delta min |B_j|)), not O(1/n).
+- Lemma CD, F159 (28): OK as a proof sketch. Window computation redone; simulation reproduced independently.
+- Lemma ALPHA (29): OK (expectations). Inequality verified algebraically and for q <= 1000.
+- Lemma COMP (30): statement OK; MINOR: wrong normalisation of Inf_j and of the Russo-Margulis line (the correct
+  relation gives the conclusion without the factor 1/(1 - p1)).
+- Lemma KC (31): OK; C_r < 3 proved by the auditor (C_r <= C_(q-1) < (1 + alpha)/alpha), table reproduced.
+- Theorem CC = R268 (32): GAP in step (ii) (concentration and error term valid for bounded clique size only; void for
+  r growing with k), false constant in step (iii) (max term <= 2 avg). Repaired: auditor Lemma UE and Theorem CC' in
+  the proof file. Sharpened: union bound over clique sizes, so no restriction on L and the bound is O(log log n / n);
+  as stated (log L with L = n^c) the bound was O(log n / n), above the B-scale.
+- Corollary / Lemma PC / Conjecture PC (33): corollary conditional (three conditions, one unstated); ERROR in
+  Conjecture PC: clique number must be chromatic number (C5 join K_(k-3)).
+- Lemma SUB, Lemma CL, Theorem MS = R269 (34): OK. ERROR in the interpretation 'constant-depth polynomial-size circuits
+  over saturating primitives are at the B-scale' (the bound is O(log n / n) for polynomial fan-in).
+
+Tests (python3 audits/scripts/audit_r1168_r1175_host_domination.py MODE; total about 12 s):
+```
+== kc
+max C_r over q in 2..200, 300, 500, 1000, 10 values of alpha in [0.5, 0.999], 1 <= r <= q-1: 2.996004 at (q, r, alpha) = (1000, 999, 0.5)
+number of (q, alpha) where the max over r is NOT at r = q-1: 0
+violations of 'small-small expectation >= e expectation' (Lemma ALPHA, alpha >= 1/2): 0
+q = 4: ['2.20', '2.00', '1.75', '1.63']
+q = 10: ['2.64', '2.36', '2.02', '1.86']
+q = 30: ['2.87', '2.56', '2.17', '1.98']
+limit (1 + alpha)/alpha at r = q-1, q -> infinity: alpha = 0.5 gives 3; C_{q-1} at q = 10^6, alpha = 0.5: 2.999996
+alpha = 0.4, q = 5, r = q-1: e / small-small = 1.500 (formula (1-alpha)/alpha = 1.5)
+== np
+q =    4: formula 0.3281, Monte Carlo (independent labels) 0.3273, c0^3 = 0.3250
+q =   10: formula 0.4275, Monte Carlo (independent labels) 0.4281, c0^3 = 0.3811
+q = 1000: formula 0.4993, Monte Carlo (independent labels) 0.5002, c0^3 = 0.4215
+== comp
+d/dp E g = 1.909094; sum_j Pr[j pivotal] = 1.909094; sum_j E[g(X+j) - g(X)] = 0.763638 = (1-p) x pivotal sum = 0.763638
+== pc
+C5, k = 3 (clique number 2 = k-1, chromatic number 3 = k): mean embeddings created by a giant pair = 77.5, by an absent host pair = 0.0  (C_P = infinite)
+wheel W5 = C5 join K1, k = 4 (clique number 3 = k-1, chromatic number 4 = k): mean embeddings created by a giant pair = 12.6, by an absent host pair = 0.0  (C_P = infinite)
+== cd
+balanced m = 400 k = 5 p = 0.6: mean max host codegree 100.8, mean codegree of e 108.2, Pr[e exceeds the host max] = 0.750, held-out advantage of the fitted threshold = 0.600
+giant    m = 400 k = 5 p = 0.6: mean max host codegree 125.5, mean codegree of e 70.6, Pr[e exceeds the host max] = 0.000, held-out advantage of the fitted threshold = 0.000
+== cc
+m = 64, k = 6, alpha = 0.5, p = 0.7, clique sizes r + 2 = 3..5 (R = 3 sizes), C* = 2.20
+   r = 1: Delta_e / avg_absent-host Delta = 1.07 (Lemma KC: 1.05);  max_j Delta_j / avg = 2.27
+   r = 2: Delta_e / avg_absent-host Delta = 1.36 (Lemma KC: 1.29);  max_j Delta_j / avg = 4.20
+   r = 3: Delta_e / avg_absent-host Delta = 2.46 (Lemma KC: 2.20);  max_j Delta_j / avg = 7.68
+   K = 1 (q |H| = 13.3): Pr[sprinkled gain >= Delta_e for ALL sizes simultaneously] = 0.639
+   K = 2 (q |H| = 26.6): Pr[sprinkled gain >= Delta_e for ALL sizes simultaneously] = 0.922
+   K = 4 (q |H| = 53.2): Pr[sprinkled gain >= Delta_e for ALL sizes simultaneously] = 0.999
+   K = 8 (q |H| = 106.4): Pr[sprinkled gain >= Delta_e for ALL sizes simultaneously] = 1.000
+m = 96, k = 6: 1.06, 1.33, 2.29; max 2.17, 4.06, 7.63; 0.670, 0.938, 1.000, 1.000
+```
+Limits of the tests: mode cc is at sizes where k = 6 is far above (1 - eps) log_{1/p0} m; it checks the mechanism
+(simultaneous domination, the false constant 2), not Lemma UE, which is a Chernoff plus union bound argument with no
+machine check.
+
+Verdict. Sections 27 to 31, 34: second AI audit: no gap found in the proved statements (MINOR points annotated; two
+interpretive sentences wrong: medium probes in 27, 'B-scale' in 34). Section 32 (R268): second AI audit: gap repaired
+(Lemma UE, Theorem CC'). Section 33: Conjecture PC (C1174) false as stated, corrected wording given.
+What a later pass should look at: (1) Lemma UE and Theorem CC' are new auditor mathematics without a second reading:
+redo the Chernoff constants and the density-shift substitution; (2) the 'CW' column of the table of Section 27 against
+the ChatGPT notes of rounds 25 to 29 (row 26c-34); (3) a composition theorem for medium probes at the scale 1/n does
+not exist; (4) Remark (2) of Theorem CC' (independent labels) is not written out.
+
