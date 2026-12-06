@@ -2543,3 +2543,26 @@ Closing summary of item 62 (rounds 1195-1204).
   test n * disc 0.52-0.72 (r1203).
 - Next: C1202 (a family with k = Theta(log m)) and the transfer of the SPW machinery (R277-R286) to VTW.
 Bearing: direct.
+
+## 64. Round 1205: cyclotomic VTW hosts with growing k: complements of sextic cyclotomic classes (computation)
+Computation (experiments/s41/r1205_cyclotomic.py, output r1205_out.txt). Cayley graphs Cay(Z_p, S), p prime 13..97,
+S a union of r < d cosets of the subgroup of d-th powers (d in {3, 4, 5, 6, 8}, -1 in the subgroup so S = -S); clique
+number w, k = w + 1, K_k-saturation, codegree margin and rooted-triangle margin (largest value on an edge at 0 minus the
+largest value on a non-edge at 0; the d-th powers act as automorphisms fixing 0, so one non-edge per coset suffices).
+Result: 224 K_k-saturated hosts; 64 with both margins >= 0; k values among those: 7, 8, 9, 10, 11, 12, 14, 15, 20.
+Largest: p = 97, d = 6, S = union of 5 of the 6 sextic classes (|S| = 80): k = 20, codegree margin 2, triangle margin
+106; p = 61, d = 6, five of six classes (|S| = 50): k = 15, margins 1 and 30 (all six choices of the omitted class
+qualify); p = 71, d = 5, four of five classes (|S| = 56): k = 15, margins 3 and 97.
+Candidate family CS6 (recorded for C1202): H_p = Cay(Z_p, Z_p^* minus one sextic cyclotomic class), p = 1 mod 12. Its
+complement is the generalized Paley graph GP(p, 6) (up to the choice of class), so the clique number of H_p is the
+independence number of GP(p, 6), and the planted pairs (non-edges of H_p) are exactly the edges of GP(p, 6). In the two
+primes found k is about 2 sqrt(p) (15 at p = 61, 20 at p = 97), consistent with the classical sqrt(p) scale for
+cliques / independent sets of generalized Paley graphs (Yip, Exact values and improved bounds on the clique number of
+cyclotomic graphs, arXiv:2304.13213; Hanson-Petridis bound). If k ~ c sqrt(p), a host with k = Theta(log m) needs only
+p = Theta(log^2 m) vertices, so the blow-up has blobs of size m / polylog(m), and the K_k first moment in Y is governed by
+the blob-level transversal cliques as in CW.
+Open: (i) whether K_k-saturation and the positive margins persist for all p = 1 mod 12 (a character-sum argument would
+be needed: saturation asks that the common neighbourhood of every GP(p, 6)-edge contains an independent set of GP(p, 6)
+of size k - 2); (ii) margins for rooted K_4 and larger statistics; (iii) the optimised local tests on blow-ups of H_61 and
+H_97.
+Bearing: direct (first algebraic candidate family for C1202 with k growing; VTW becomes a plausible B-scale CLIQUE witness).
