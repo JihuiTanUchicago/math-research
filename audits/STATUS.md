@@ -154,6 +154,7 @@ that is not an auditor commit.
 | 26c-42k | MILESTONE_B_FILTERS_CLAUDE.md Section 95 (round 1235, Lemma SDNF, R301) | done | 2026-12-06 | Section as of commit 72d5031 | no gap found; Corollary 1 chain in the wrong direction (final bound correct) | SLC and (S) for the binomial-planting witness |
 | 26c-42l | MILESTONE_B_FILTERS_CLAUDE.md Sections 96 to 102 (rounds 1236 to 1242: R302 SMON, R303 VB, R304 SXC, R305 RCH, R306 STAR, F173, F174; r1236, r1238 not rerun) | done | 2026-12-06 | Sections as of commit 9f13f44 | R302, R303 (a), R304, R305 no gap found (exhaustive check on 5 vertices); R306 (a), (b), bound of (c) no gap found, comparison clause of (c) ERROR as stated (sup over [p', q1] against phi'(p); AND of the whole star), restricted statement given; three MINOR | STAR for OR-like g; sup phi' <= C (1 + phi'(p)); exact max-degree orders of F174 |
 | 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 102 (rounds from 1243, item 66) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-34a | MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md (ChatGPT round 24, 93 lines; R267, R269 rest on it) | done | 2026-12-06 | 993399d | no gap found (Sections 1 to 4 rederived); MINOR wording of the column-independence hypothesis | hypotheses of Section 1 for the round-22 / 23 candidates; tightness of (1) |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -1252,3 +1253,9 @@ that is not an auditor commit.
   Next: row 26c-42 (Section 103 and later rounds) first, then row 26c-34 (ChatGPT notes, two per run; start with
   MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row
   26c-5 and items 27 to 29.
+  Run 78, second part (row 26c-34a): MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md audited: no gap found, one
+  MINOR wording point; script audits/scripts/audit_multiprobe_sprinkling.py. The other ChatGPT notes (about 55 files in
+  proofs/, 40 to 146 lines each; list with 'ls proofs | grep CHATGPT', audited ones have an audits/AUDIT_<name> file)
+  are NOT audited; row 26c-34 lists only part of them. Suggested order after the new rounds: the MONOTONE_SPRINKLING_*
+  notes (round 25 and later: the 'scalar sprinkling approximation lemma' taken as a premise in Section 93 of
+  MILESTONE_B_FILTERS), then MONOTONE_HYPERPLANE_PROBE_REFUTATION_TOEPLITZ (round 22 hypotheses used here).

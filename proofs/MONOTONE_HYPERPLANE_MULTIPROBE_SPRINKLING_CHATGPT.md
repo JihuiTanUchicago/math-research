@@ -92,3 +92,19 @@ This theorem is a nontrivial closure result for the existing global critical-edg
 The next attack should determine whether a high-complexity family of overlapping probes can actually achieve super-polyloglog/r discrepancy, rather than merely requiring a logarithmic worst-case simultaneous hitting set. Another possibility is to show that the certificates relevant on critical pairs have small effective VC complexity, or exploit the variation of their probe weights jointly under p. Neither statement has been proved. Do not treat the structural theorem as evidence that every small monotone circuit is covered. B remains OPEN; task C not initiated.
 
 Literature check this round: Kardeş ECCC TR26-354 (https://eccc.weizmann.ac.il/report/2026/354/), Cavalar et al. ECCC TR25-219 (https://eccc.weizmann.ac.il/report/2025/219/; arXiv:2512.19515), CKR Algorithmica 2022 (https://doi.org/10.1007/s00453-022-01000-3). These do not directly supply the simultaneous-sprinkling lemma. For the standard VC uniform convergence and epsilon-net background see Haussler and Welzl, Epsilon-nets and simplex range queries, Discrete Comput Geom 2 (1987), and https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2019.87 . No paper/PDF analysis beyond the accessible search records/abstracts was needed for this elementary application. The Bernoulli coupling, Chernoff bound, and random-set hitting obstruction are proved above; no claim of priority for these standard ingredients. Academic priority for the combined probe theorem is unverified. No numerical experiments or independent Lean/human verification claimed.
+
+## Auditor revision (2026-12-06, second AI audit, run 78)
+Auditor: a Claude session (different author family from this note, still not the independent human review the repository
+requires). Original text unchanged. Scope: Sections 1 to 4 read line by line and rederived; Section 5 (literature) not
+checked; the claim of Section 1 that the round-22 and round-23 candidates satisfy the sampling hypotheses was NOT checked
+(it belongs to those notes). Verdict: second AI audit: no gap found. Details and tests:
+audits/AUDIT_MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md.
+MINOR (wording only). (1) Section 1: 'every t >= rho r columns are linearly independent' must be read as 'for some
+t >= rho r, every set of at most t columns is linearly independent' (this is what Section 2a uses for S_j, |S_j| =
+min(|B_j|, t)); read literally the hypothesis would be impossible for t above the rank. (2) What the proof uses of the
+witness, for transfers to other witnesses (R267): (i) Y = X + e with e outside the support H_u of the thinning; (ii) given
+(u, p), X is a p-thinning of H_u and p is uniform on an interval of length 1/4, independent of u; (iii) the event Good
+(every probe contains alpha r coordinates of H_u - X) has probability 1 - J exp(-Omega(r)). The law of e and the linear
+structure enter only through (iii) and the final conditioning. (3) Section 3: the 7/8 of the uniform convergence theorem
+is for samples with replacement; the passage to distinct coordinates (collision probability <= 1/32, success >= 27/32 >= 3/4
+for the uniform L-subset, then 9/16 with the cardinality event) is correct as written.
