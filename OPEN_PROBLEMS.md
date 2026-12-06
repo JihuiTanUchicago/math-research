@@ -830,3 +830,5 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 
 - (SPR) (round 1233, item 65): structured-versus-random sprinkling at one density: for every monotone m of size N^(O(1)) and p in the window, Pr[m(W + E(K)) = 1, m(W + Z) = 0] <= tau/N and Pr[m(W + Z') = 1, m(W + E(K)) = 0] <= tau/N, W ~ G(n, p'), Z / Z' random sets of C(k,2)(1 - p) +- tau Delta pairs (counts coupled), tau = (log N)^(o(1)). By R300 it implies C1229.
 - (SPR) marginal form (round 1234): Pr[m(G(n, p') + E(K)) = 1] <= Pr[m(G(n, p + delta)) = 1] + tau/N; the joint coupling of Section 93 is not needed (best coupling of indicators). r1234: for max-degree thresholds delta = 0 fails (N * defect 7841-179100 at n = 200-100000) and a few hundred extra random pairs absorb it.
+
+- C1243 (round 1243, item 66): second-derivative sharp-threshold inequality: for every monotone g on M bits and q in (0,1), |phi''(q)| <= C phi'(q) sqrt(M log(e/phi'(q)))/(q(1-q)), phi(q) = mu_q(g). Consistent with thresholds, ANDs, tribes, dictators (orders). With R306 it gives single-star (SPR) (R307).

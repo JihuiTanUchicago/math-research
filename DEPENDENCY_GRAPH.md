@@ -722,3 +722,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R304 <- R303 (VB, corrected); reduces (SPR) to the absolute cherry bound J_abs and the single-pair measure change MC'.
 - R305 <- R303, R304, R300 (budget); F174 refutes the absolute / budget-free cherry conditions.
 - R306 <- binomial planting (R301), Russo; complements r1241 (star-local computation).
+- R307 <- R306 (STAR), C1243 (conjecture).

@@ -4075,3 +4075,29 @@ audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 78.
    this restriction.
 Verdict: second AI audit: no gap found for R302, R303 (a), R304, R305; R306 (a), (b), (c) first clause no gap found, the
 comparison clause of (c) false as stated (harmless counterexample), restricted statement given above.
+
+## 103. Round 1243 (item 66): the triangle-closing signal is second order; a second-derivative sharp-threshold conjecture (C1243) and its consequence for single stars (Proposition D2S, R307)
+(a) Local triangle counts (analytic). Let T_v = e(G[N(v)]) (mean about n^2 p^3/2, standard deviation of order n^(3/2)). A planted
+vertex v gains about kappa(1 - p) neighbours, each bringing about n p^2 edges into N(v): a shift g_T of order kappa n p^2 (1 - p),
+i.e. g_T / sd(T_v) of order kappa / sqrt(n), the same relative size as the degree gain kappa(1 - p)/sigma. The clique-specific part
+(the C(kappa - 1, 2)(1 - p) planted edges among the planted neighbours) is of order kappa^2, i.e. kappa^2 / n^(3/2) in standard units:
+negligible against the star effect. Codegrees of planted pairs gain kappa - 2 against a standard deviation of order sqrt(n): again
+relative size kappa / sqrt(n). So triangle-closing among planted vertices does not create a new order of signal for local
+statistics: thresholds of max T_v and of max codegree fall under the same second-order rate kappa^3 z/(Delta sigma) as degree
+thresholds (Sections 91, 100, 101). (No new simulation: the 1/N-scale differences are below Monte Carlo resolution at n <= 2000.)
+(b) Conjecture C1243 (second-derivative sharp-threshold inequality). There is an absolute C such that for every monotone
+g: {0,1}^M -> {0,1} and q in (0, 1), with phi(q) = mu_q(g),
+    |phi''(q)| <= C phi'(q) sqrt( M log(e / phi'(q)) ) / (q (1 - q)).
+Checks (orders): thresholds [Bin(M, q) >= theta] at standardised offset z: phi''/phi' about z sqrt(M)/(sqrt(q(1-q)) q(1-q))... of the
+order z sqrt(M)/(q(1-q)) up to constants, with log(e/phi') >= z^2/2 - O(log M): consistent; AND of M bits: phi''/phi' = (M - 1)/q,
+log(e/phi') about M log(1/q): RHS about M sqrt(log(1/q))/(q(1-q)): consistent; tribes of width w about log M: phi''/phi' of order w/q
+<< sqrt(M): consistent; dictators: phi'' = 0. Literature (web search): the Margulis-Russo formula links phi' to total influence;
+sharp-threshold theory (Friedgut-Kalai, Bourgain, Keevash-Lifshitz-Long-Minzer 'hypercontractivity for global functions and
+sharp thresholds') controls phi' and threshold windows, but no statement for phi'' in this form was found.
+Proposition D2S (conditional; registered as R307). Assume C1243. Then for every monotone function g of the star of one vertex,
+    N |Pr_planted[g] - Pr_random[g]| <= C kappa^3 (1 - p')^2 phi' sqrt(log(e/phi')) / (4 q (1 - q) sqrt(n)) (1 + o(1)),
+so the RCH condition N * defect <= tau (1 + Delta phi') holds for all such g as soon as sqrt(n) >= C' kappa^3 sqrt(log n) / (tau Delta)
+(when phi' >= n^(-O(1)); when phi' is smaller the left side is itself tiny). Proof: Lemma STAR (a) with |phi''| from C1243, M = n - 1,
+a^3 N = kappa^3 / (2n). []
+Bearing: direct (conditional): the single-star case of (SPR) follows from one analytic inequality (C1243); the triangle-closing
+signal adds no new order for local statistics.
