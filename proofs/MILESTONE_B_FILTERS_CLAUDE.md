@@ -446,3 +446,33 @@ instances sit on middle slices, so the barrier of R262 is not improved there. Op
 and confine milestone B (without proving NP not in P/poly) to deficits g >= log2 log2 log2 n - O(1) for any
 superpolynomial bound of the form n^(omega(1)) with explicit rate.
 Bearing: calibration of R262 (explains the n per slice in the restriction scheme); direct for item 58 target (i).
+
+## 14. Round 1155: unconditional lower bounds for strip simulation (Lemma SLB)
+Question (item 58 (i)): what is the worst-case monotone cost S(b) of agreeing with a monotone f of polynomial general
+size on a strip of b consecutive slices? Theorem BAND: S(b) <= n^(O(b)) s0. Lemma RL: single-restriction schemes need a
+factor ~n per slice. Here: a lower bound valid for EVERY monotone circuit, from R258 and Lemma ASM.
+Lemma SLB. Let g be monotone on r variables, f = OR_N o g (N disjoint copies, n = N r), t = floor(log2 N), and
+b = ceil(n / (2^t - 1)) (so r < b <= 2r + 1 for N >= 2). For the aligned partition of [0, n] into strips of width b,
+some strip I satisfies
+  L_mon(f restricted to agree on I) >= (L_mon(g) - t - O(n log n)) / (n/b + 1).
+Proof. If every aligned strip had a monotone agreeing circuit of size < S, Lemma ASM (ceil(log2(n/b + 1)) <= t NOT
+gates, since n/b + 1 <= 2^t) gives a circuit for f with at most t NOT gates and size < (n/b + 1) S + O(n log n); R258
+says every such circuit has size >= L_mon(g) - t. []
+Instance (explicit, in P). Tardos's function on v-vertex graphs (r = C(v, 2) inputs; computable in polynomial time via
+the Lovasz theta function; monotone complexity exp(Omega((v / log v)^(1/3)))) gives, for f = OR_N o Tardos_v and
+b ~ 2r ~ v^2: some strip of width b needs monotone size >= exp(b^(1/6 - o(1))) / n. Hence:
+(a) for an explicit monotone f in P, strip hardness (superpolynomial monotone strip complexity) holds unconditionally
+    at width b = (log n)^(6 + o(1)); the band-hardness threshold of C1152 for this f is <= (log n)^(6 + o(1));
+(b) no general strip simulation theorem of the form S(b) <= poly(n, s0) b^(O(1)) (or 2^(o(b^(1/6 - o(1)))) poly) exists;
+    the true worst-case cost lies between exp(b^(1/6 - o(1))) / n and n^(O(b)) s0. A 2^(O(b)) poly simulator is not
+    excluded; a better exponent alpha for an explicit monotone function in P with monotone size exp(r^alpha) moves the
+    lower bound to exp(b^(alpha - o(1))) / n.
+(c) Strip hardness at polylogarithmic width is therefore NOT a P vs NP-strength statement by itself (it holds for
+    functions in P); for CLIQUE, milestone B needs strip hardness at width (log n)^(o(1)) (Corollary of Section 11 with
+    the audit correction b = 2^(g + 1)), which is below every width reached by this transfer (the transfer only reaches
+    widths >= r where L_mon(g) is superpolynomial, i.e. r >= (log n)^(1/alpha)).
+Bearing: calibration of the strip-cost question (item 58 (i)): it bounds the exponent from below by a power of b and
+shows that the window relevant to milestone B (widths (log n)^(o(1))) is exactly where no unconditional transfer from
+monotone lower bounds reaches. Literature: Jukna (IPL 2004, ECCC TR01-058) proves superpolynomial bounds for explicit
+monotone functions in P with log n - O(log log n) negations; Lemma SLB is its strip form via Lemma ASM; not found
+stated as a strip-simulation lower bound in this round's search.
