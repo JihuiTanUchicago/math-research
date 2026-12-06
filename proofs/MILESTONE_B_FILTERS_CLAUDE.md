@@ -2828,3 +2828,36 @@ monotone direction of every type certificate favours host pairs. So inferable pa
 on VTW at these sizes.
 Bearing: direct (VTW passes type-exploiting local tests; the inferability of orbitals is harmless for monotone tests of
 this form).
+
+## 72. Round 1213: 5-vertex orbital constants on VTW hosts; the conditional theorem for VTW (Theorem CT63)
+Computation (experiments/s41/r1213_vtw_5vertex.py, output r1213_out.txt; exact rooted homomorphism counts with three free
+vertices, all 21 connected 5-vertex patterns, every edge as the planted position):
+  p = 61, d = 6: max C_P(H) = 1.0249 (at K_5); max rooted ratio non-edge / best edge class = 1.0000;
+  p = 89, d = 4: max C_P(H) = 1.0000; max rooted ratio = 1.0000;
+  p = 97, d = 6: max C_P(H) = 1.0000; max rooted ratio = 1.0000.
+(The rooted maxima 1.0000 are attained by the star K_(1,4), a degree statistic, where the two orbitals tie.) Together with
+Section 70: on the selected hosts every connected pattern on <= 5 vertices has orbital constant <= 1.0249, increasing slowly
+with the clique size of the pattern (K_4: 1.0124 / 1.0206; K_5: 1.0249 at p = 61).
+Theorem CT63 (conditional, VTW). Assume
+  (H1) [C1202, selection] there are hosts H_j (vertex-transitive, K_(k_j)-saturated, k_j -> infinity, |H_j| <= k_j^O(1))
+       whose orbital constants satisfy C_P(H_j) <= C for every pattern P of size <= t_j = O(log n), C an absolute constant
+       (or polyloglog(n));
+  (H2) [C1179 on VTW] every monotone circuit of size s on the VTW blow-up of H_j has its critical pairs covered, up to
+       probability C(s)/n, by those of a monotone combination of poly(s) count thresholds of patterns of size <= t_j.
+Then every polynomial-size monotone circuit has discrepancy <= polyloglog(n)/n on the VTW witness, i.e. the B-target holds,
+and with the ChatGPT line's reduction (premise) milestone B follows for CLIQUE with log2 n - o(log log n) NOT gates.
+Proof. (H2) reduces a circuit to count thresholds (Section 38 reduction); count thresholds and their AND / OR combinations
+have discrepancy <= C lambda/(Delta n_H) per primitive by R287 (VLAM) with the constant of (H1), and the combination step
+uses the composition layer (R269-type substitute sets; on VTW the sprinkling is uniform since all host pairs have density
+p, so R269 applies verbatim with the host pairs of the blow-up). Random blob labels are part of the witness. []
+What is proved and what remains.
+  PROVED (pending audit): R287 (count layer with orbital constants; audit 74 no gap); the fixed-label obstruction (random
+  labels necessary); the absence of label revealing (vertex-transitivity).
+  COMPUTED: hosts with both saturation and non-elevated codegree / rooted-edge counts at p = 61, 89, 97, 109, 233 (k up to
+  21); orbital constants <= 1.0249 for patterns <= 5 vertices; local tests (codegree, triangles, twins) at fluctuation
+  level on blow-ups.
+  OPEN: (H1) infinitely many selected hosts and bounded constants for patterns up to size O(log n) (number theory:
+  cyclotomic numbers and clique numbers of generalized Paley graphs); (H2) the circuit-to-count reduction on VTW (the
+  analogue of the ChatGPT round-25 scalar sprinkling lemma; the same open core as on every witness).
+Bearing: direct (the cleanest conditional theorem so far: one combinatorial-number-theoretic hypothesis on the host and the
+universal approximation statement).
