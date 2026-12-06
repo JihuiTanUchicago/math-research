@@ -904,3 +904,9 @@ so the deficit is Theta(log log n) (Lemma MC1). Dense structured backgrounds (ra
 intra-part with codegree gap m q^2/(k-1), and the codegree-tail statistic gives eps ~ n^(-1) exp(Theta(q sqrt(m log n)/k)),
 forcing k ~ sqrt(m) (Lemma MC2; simulation r1143). C1142 is refuted for partite backgrounds; the halving deficit order
 stands for this chain family. Details: proofs/STATE_REGIONS_CLAUDE.md Sections 6-7.
+
+## F151 (round 1144): strength / partition-rank measures cannot reach algebraic lower bounds (queue item 56)
+Strength of any degree-d form in n variables is <= n, slice and partition rank of order-d tensors are <= n, flattening
+ranks <= n^(floor(d/2)); grouping Tavenas' depth-4 form into two factors destroys sparsity (n^(Theta(d)) monomials), so
+"sparse strength" bounds are not a necessary target either. The repository's quartic-form toolkit cannot certify Raz's
+tensor-rank regime n^(d(1 - o(1))). Details: proofs/TENSOR_RANK_ROUTE_CLAUDE.md Section 1.

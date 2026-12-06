@@ -487,9 +487,21 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    evidence that Tribes gains nothing from biasing. Literature alignment (ChatGPT note d1badbc): Kardes and Andrades
    already reach log m - O(log log m) NOT gates for HALF-CLIQUE, so R255's order is not new; ChatGPT improved R257's
    deficit to (8 + eps) log log n.
-55. ACTIVE from round 1139 (budget 10 rounds, 1139-1148): beyond the halving barrier: state regions with a shared
+55. CLOSED EARLY (round 1144, 5 of 10 rounds) from round 1139 (budget 10 rounds, 1139-1148): beyond the halving barrier: state regions with a shared
    monotone skeleton. Topic check: a circuit with T NOT gates partitions the cube into at most 2^T regions on which it
    equals monotone circuits with the same skeleton (NOT outputs frozen); every halving argument (R255-R260, Kardes,
    Andrades) uses ONE region, which forces the residual log log n loss (F145); the item seeks lower bounds that use all
    regions simultaneously (the ChatGPT note's "next target"). Direct bearing: the last log log n NOT gates.
+   Outcome (round 1144): Lemma SR (state regions), tiny-case SAT (no negation savings at <= 5 variables), adoption of the
+   ChatGPT distributional-chain criterion, Lemmas CH, BB (block-by-block chains reproduce halving), PREC (polylog cores
+   need strongly exponential average-case monotone indistinguishability), MC1, MC2 and F150 (moving-clique chains stay at
+   deficit Theta(log log n); C1142 refuted for partite backgrounds). The negation-limited frontier is left to the ChatGPT
+   line (deficit (4 + eps) log log n). pequalnp recheck (round 1144): 65 new Lean files since 96612d0 (12 L_clb clique-
+   lower-bound lemmas, 50 L_lib including circuit wiring/plugging lemmas, 3 L_meta); nothing beyond F145-F150-type routes.
+56. ACTIVE from round 1144 (budget 10 rounds, 1144-1153): algebraic route via high-order tensor rank (Raz: an explicit
+   order-d tensor of rank n^(d(1 - o(1))) for suitable d gives superpolynomial formula lower bounds). Topic check: the
+   repository's tensor tools (slice rank, partition rank, subrank, strength) are capped at n or n^(floor(d/2)) and
+   cannot reach Raz's regime; the item first maps these caps against the literature (rank-method barriers), then looks
+   for a measure in the repository's characteristic-2 toolkit that is not a flattening/rank method. Direct bearing
+   (algebraic analogue, formula lower bounds).
 
