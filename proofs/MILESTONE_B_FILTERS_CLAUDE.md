@@ -3324,7 +3324,8 @@ target fails by a factor Theta(log^2 n / (log n)^(o(1))). The density mixture us
 count of fixed size agrees at first order between the mixture and the planted law (each added edge contributes its
 rooted count), so the first nonvanishing differences are second order (pairs of planted edges sharing a vertex).
 Conjecture C1225 (planted-clique slice target). With p ~ Unif[p0, p0 + Delta], mu_X = G(n, p), mu_Y = G(n, p) + K_k on a
-uniform k-set, k = (2 - eps) log_(1/p0) n... (any k with G(n, p0 + Delta) K_k-free w.h.p. and k = Theta(log n)): every
+uniform k-set, k = Theta(log n) with k > 2 log_(1/(p0 + Delta)) n so that G(n, p0 + Delta) is K_k-free w.h.p.
+(correction in the same round: an earlier draft wrote k = (2 - eps) log_(1/p0) n, which is below the clique number): every
 monotone circuit of size 2^(polylog n) has advantage at most (log n)^(o(1)) / n.
 Relation to the pair B-target. Adding the C(k,2) planted edges one at a time (hybrids), advantage <= C(k,2) max_e disc_e,
 so the pair-level B-target polyloglog / n gives only k^2 polyloglog / n = polylog / n here: C1225 needs cancellation
