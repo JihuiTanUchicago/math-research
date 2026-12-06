@@ -150,3 +150,38 @@ Full record: audits/AUDIT_SUBRANK_Q_THRESHOLD2_CLAUDE.md. Original text above is
    the discriminant, which vanishes for inseparable K / F, so the first convention should be used.
 
 Tests: audits/scripts/audit_r1087_r1088_subrank2.py (modes cex, random, norm).
+
+## 5. Round 1090: exact subrank of field multiplication (R239)
+
+Criterion (any F-algebra A, any field F). Mult_A is the bilinear map A x A -> A. A restriction to <r> is the same as
+x_1, ..., x_r, y_1, ..., y_r in A and functionals phi_1, ..., phi_r on A with phi_k(x_i y_j) = delta_{ijk}. Put
+W = common kernel of the phi_k (codimension r). Then x_i y_j in W for i != j and the x_i y_i are a basis of A modulo W.
+Conversely, if the x_i y_i are independent modulo U = span{x_i y_j : i != j}, extend U to W of codimension r with
+W cap (U + span{x_i y_i}) = U and take the dual functionals. So:
+  Q_F(Mult_A) >= r  iff  some x, y in A^r have {x_i y_i} independent modulo span{x_i y_j : i != j}.
+Note the y_j are independent (apply phi_i to x_i y_j).
+
+Theorem (R239). Let K / F be a field extension of degree n.
+(i) Q_F(Mult_K) <= ceil(n/2).
+Proof. All x_i are nonzero, hence units. Fix i; for every j != i, y_j lies in x_i^{-1} W, a space of dimension n - r.
+These r - 1 vectors are independent, so r - 1 <= n - r, r <= (n + 1)/2. QED. (No separability used.)
+(ii) If K = F(theta) and F has r = ceil(n/2) distinct elements a_1, ..., a_r, then Q_F(Mult_K) = r.
+Proof. L_i = prod_{k != i} (theta - a_k), x_i = y_i = L_i. All products L_i L_j are polynomials in theta of degree
+2r - 2 <= n - 1, so the map polynomials of degree <= n - 1 -> K is injective on them and we may compute in the
+polynomial space P_{n-1}. For i != j, L_i L_j is divisible by g = prod_k (theta - a_k); evaluation at a_1, ..., a_r kills
+U and sends L_i^2 to L_i(a_i)^2 e_i with L_i(a_i) != 0. So the L_i^2 are independent modulo U. QED.
+(iii) Two quadratic fields: A = K_1 x K_2 over F (dim 4), r = 3 is impossible, so Q_F = 2 (lower bound 1 + 1 by
+direct sum). Proof: dim W = 1, W = F w. If some x_i is a unit, the two y_j (j != i) lie in F w x_i^{-1}, so are
+proportional, y_k = c y_j with c != 0; then x_j y_j = c^{-1} x_j y_k in W, contradiction. Same for the y_j. So each
+x_i, y_i is supported on one factor, the same one (x_i y_i != 0). If pairs 1, 2 sit on K_1, then x_1 y_2 != 0 lies in
+W, so w lies in K_1; x_1 y_1 and x_2 y_2 lie in K_1, whose quotient by F w has dimension 1: dependent modulo W. So at
+most one pair per factor, r <= 2. QED.
+
+Checks (experiments/s29/r1090_fieldsub.py, output r1090_out.txt): exhaustive over F_{2^2}, F_{2^3}, F_{2^4},
+F_{3^2}, F_{3^3}, F_{5^2}: Q = 1, 2, 2, 1, 2, 1 = ceil(n/2); Lagrange witness verified in Q(2^{1/n}) for n = 2, ..., 9.
+
+Answers to the round-1090 test list: Q_Q of Q(2^{1/4}) = 2; Q(sqrt 2) x Q(sqrt 3) = 2; Q(sqrt 2) x Q x Q = 3 (lower
+bound 1 + 1 + 1, upper bound by the norm-form lemma, the norm has the irreducible quadratic factor); cubic field x Q = 3
+(2 + 1; norm-form lemma). All values equal sum over factors of ceil(n_i / 2).
+Conjecture (C1090). For every etale F-algebra A = K_1 x ... x K_m with F infinite, Q_F(Mult_A) = sum_i ceil([K_i : F] / 2).
+Bearing on P vs NP: calibration only (shows subrank over Q can be half of subrank over C on the simplest algebras).

@@ -700,3 +700,4 @@ C991 update (round 1087): R237 (span criterion): Q_F(T) >= 2 over any infinite f
 Is Q_Q(T) >= 3 decidable, and does the gap between Q_Q and Q_C at threshold 3 occur only on concise cores of a bounded list of
 small formats (as format 2 x 2 x 2 at threshold 2, R238)? Witnesses would be 3 x 3 x 3 restrictions equivalent to <3>.
 C1088 update (round 1089): for a field extension K/F of degree n >= 2, Q_F(Mult_K) <= n - 1 (norm form has no linear factor); with R238 every cubic field K/Q has Q_Q(Mult_K) = 2 < 3 = Q_C, so format 3x3x3 carries a threshold-3 gap. Next test: quartic fields (Q_Q >= 3?).
+C1090 (round 1090): additivity conjecture for etale algebras: Q_F(Mult_{K_1 x ... x K_m}) = sum_i ceil([K_i:F]/2) over infinite F. Known: single fields (R239), two quadratic fields (R239 (iii)), K x F^j with the norm-form lemma when sum = n - 1. C1088 (threshold 3 over Q) is answered for field multiplication tensors by R239; the general threshold-3 criterion stays open.

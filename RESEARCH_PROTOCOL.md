@@ -394,3 +394,5 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    of small formats)? Topic check: R238 closes threshold 2 with a clean dichotomy; threshold 3 is the next case of the
    same question and uses the same witness technique (rank-one roots of slice pencils, now for 3 x 3 x 3 restrictions);
    P vs NP relevance is low and stated openly; item 41 resumes first if full texts become readable.
+   Round 1090: the bounded-list question is answered negatively by R239 (field multiplication of degree n: Q_Q = ceil(n/2),
+   Q_C = n, gap unbounded); remaining budget goes to C1090 (etale additivity) and a decision procedure at threshold 3.
