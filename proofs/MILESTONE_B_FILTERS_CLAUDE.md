@@ -4130,3 +4130,24 @@ as stated). Computations r1236-r1244. Status of (SPR): proved for single-pair co
 sparse DNFs; reduced exactly to cherry excess plus measure change; the relative condition holds asymptotically for every
 star-local family tested (rate (log n)^3.5/sqrt(n)); single-star case conditional on C1243'. Open: multi-vertex functions
 (measure change MC'), C1243', hypothesis (S).
+
+## 105. Round 1245 (item 67): C1243' fails for thresholds (F176); corrected C1243'' (log(M/phi'^2)) survives all tests
+Computations (experiments/s41/r1245_c1243p_families.py, r1245_out.txt; r1245_families_Lpp.py, r1245_Lpp_out.txt;
+r1245_exhaustive_Lpp.py, r1245_exh_out.txt; mpmath at 60 digits, rechecked at 400 digits where phi is within 1e-60 of 1).
+(1) C1243' (L = 1 + log^+(1/phi')) fails for thresholds. For [Bin(M, q) >= theta] at standardised offset z,
+phi' ~ sqrt(M) phi_N(z)/sqrt(q(1-q)) >= 1 while |z| <= sqrt(log M), so L = 1 and the ratio is about |z| sqrt(q(1-q)), which grows like
+sqrt(log M): computed 1.1698 at M = 400, theta = 200, q = 0.44 (z about 2.4; prediction 2.4 * 0.496 = 1.19), versus 0.4590 at M = 100,
+theta = 50. (The value 1.2164 at M = 400, theta = 100, q = 0.69 in r1245_out.txt is a precision artefact: phi is within 1e-70 of 1
+there and 60 digits do not resolve its derivatives.) F176.
+(2) Corrected Conjecture C1243''. |phi''(q)| q (1 - q) <= C phi'(q) sqrt(M (1 + log^+(M / phi'(q)^2))).
+For thresholds: in the Gaussian range M/phi'^2 is about e^(z^2) q(1-q)/(2 pi), so the ratio is about |z| sqrt(q(1-q))/sqrt(1 + z^2) <= 1/2;
+in the large-deviation range the ratio is |x - q| / sqrt(2 KL(x || q)) up to lower-order terms (x = theta/M), at most 1/2 by Pinsker.
+For AND of M bits at constant q the ratio is about (1 - q)/sqrt(2 log(1/q)): bounded.
+Exhaustive over all monotone functions with M <= 6: max ratio 0.3023, 0.3722, 0.4016, 0.4171, 0.4263 (M = 2..6).
+Structured families (98 instances: tribes and dual tribes up to w = 8, t = 100; thresholds, x_1 AND / OR threshold for M = 20, 100, 400;
+weighted thresholds M = 30, 200; recursive 3-majority depth <= 5; AND / OR of majorities): max 0.4904 (threshold M = 400, theta = 300),
+after replacing the artefact point (recomputed at 400 digits: threshold theta = 100: 0.49032; x_1 OR threshold theta = 100: 0.48964).
+Consequence for R307. With C1243'' the single-star bound reads N |defect| <= C kappa^3 (1 - p')^2 phi' sqrt(1 + log^+(n/phi'^2)) /
+(4 q (1 - q) sqrt(n)): the logarithm is at most log n + 2 log^+(1/phi'), so the conclusion (RCH relative condition once
+sqrt(n) >> kappa^3 sqrt(log n)/(tau Delta), with the window restriction of audit 78) is unchanged.
+Bearing: direct (the analytic inequality behind single-star (SPR) is now in a form consistent with every test; constant about 1/2).

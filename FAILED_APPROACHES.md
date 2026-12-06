@@ -1060,3 +1060,8 @@ delta = 0. Replaced by the budgeted relative condition of Lemma RCH (R305): N * 
 the defined range the ratio grows with M (0.41, 0.92, 1.57, 1.98, 2.12 for M = 2..6, maximised at AND / OR; r1244). Replaced by
 C1243' with 1 + log^+(1/phi'), for which the exhaustive maximum over all monotone functions with M <= 6 is 0.6292 and AND is
 bounded uniformly in M.
+
+## F176 (round 1245): Conjecture C1243' with log^+(1/phi') (item 67)
+For thresholds [Bin(M, q) >= theta] near the centre (|z| <= sqrt(log M)) phi' >= 1, so L = 1 and the ratio |phi''| q(1-q)/(phi' sqrt(M L))
+is about |z| sqrt(q(1-q)), growing like sqrt(log M) (computed 1.1698 at M = 400, theta = 200; r1245). Replaced by C1243'' with
+log^+(M/phi'^2), whose maximum over all tests is about 0.49 (exhaustive M <= 6: 0.4263).

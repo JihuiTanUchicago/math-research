@@ -1,0 +1,98 @@
+tribes w=2 t=8 (M=16): max R = 0.5143 at q = 0.71
+dual tribes w=2 t=8 (M=16): max R = 0.5143 at q = 0.29
+tribes w=3 t=10 (M=30): max R = 0.4589 at q = 0.73
+dual tribes w=3 t=10 (M=30): max R = 0.4589 at q = 0.27
+tribes w=4 t=12 (M=48): max R = 0.4282 at q = 0.69
+dual tribes w=4 t=12 (M=48): max R = 0.4282 at q = 0.31
+tribes w=5 t=20 (M=100): max R = 0.4004 at q = 0.69
+dual tribes w=5 t=20 (M=100): max R = 0.4004 at q = 0.31
+tribes w=6 t=40 (M=240): max R = 0.3530 at q = 0.66
+dual tribes w=6 t=40 (M=240): max R = 0.3530 at q = 0.34
+tribes w=8 t=100 (M=800): max R = 0.2966 at q = 0.87
+dual tribes w=8 t=100 (M=800): max R = 0.2966 at q = 0.13
+threshold th=1 (M=20): max R = 0.6519 at q = 0.66
+x1 AND threshold th=1 (M=20): max R = 0.1324 at q = 0.01
+x1 OR threshold th=1 (M=20): max R = 0.6519 at q = 0.66
+threshold th=2 (M=20): max R = 0.6952 at q = 0.22
+x1 AND threshold th=2 (M=20): max R = 0.2249 at q = 0.03
+x1 OR threshold th=2 (M=20): max R = 0.6839 at q = 0.22
+threshold th=5 (M=20): max R = 0.7785 at q = 0.40
+x1 AND threshold th=5 (M=20): max R = 0.4257 at q = 0.11
+x1 OR threshold th=5 (M=20): max R = 0.7311 at q = 0.39
+threshold th=10 (M=20): max R = 0.7553 at q = 0.66
+x1 AND threshold th=10 (M=20): max R = 0.6324 at q = 0.32
+x1 OR threshold th=10 (M=20): max R = 0.6324 at q = 0.68
+threshold th=15 (M=20): max R = 0.7917 at q = 0.55
+x1 AND threshold th=15 (M=20): max R = 0.7311 at q = 0.61
+x1 OR threshold th=15 (M=20): max R = 0.4257 at q = 0.89
+threshold th=19 (M=20): max R = 0.6952 at q = 0.78
+x1 AND threshold th=19 (M=20): max R = 0.6519 at q = 0.34
+x1 OR threshold th=19 (M=20): max R = 0.1324 at q = 0.99
+threshold th=20 (M=20): max R = 0.6519 at q = 0.34
+threshold th=1 (M=100): max R = 0.6446 at q = 0.70
+x1 AND threshold th=1 (M=100): max R = 0.0370 at q = 0.01
+x1 OR threshold th=1 (M=100): max R = 0.6446 at q = 0.70
+threshold th=2 (M=100): max R = 0.6509 at q = 0.69
+x1 AND threshold th=2 (M=100): max R = 0.0964 at q = 0.01
+x1 OR threshold th=2 (M=100): max R = 0.6508 at q = 0.69
+threshold th=25 (M=100): max R = 0.9660 at q = 0.34
+x1 AND threshold th=25 (M=100): max R = 0.5696 at q = 0.19
+x1 OR threshold th=25 (M=100): max R = 0.8711 at q = 0.33
+threshold th=50 (M=100): max R = 0.9702 at q = 0.60
+x1 AND threshold th=50 (M=100): max R = 0.8476 at q = 0.42
+x1 OR threshold th=50 (M=100): max R = 0.8476 at q = 0.58
+threshold th=75 (M=100): max R = 0.9650 at q = 0.65
+x1 AND threshold th=75 (M=100): max R = 0.8711 at q = 0.67
+x1 OR threshold th=75 (M=100): max R = 0.5696 at q = 0.81
+threshold th=99 (M=100): max R = 0.6509 at q = 0.31
+x1 AND threshold th=99 (M=100): max R = 0.6446 at q = 0.30
+x1 OR threshold th=99 (M=100): max R = 0.0370 at q = 0.99
+threshold th=100 (M=100): max R = 0.6446 at q = 0.30
+threshold th=1 (M=400): max R = 0.5346 at q = 0.34
+x1 AND threshold th=1 (M=400): max R = 0.0069 at q = 0.01
+x1 OR threshold th=1 (M=400): max R = 0.5346 at q = 0.34
+threshold th=2 (M=400): max R = 0.5826 at q = 0.35
+x1 AND threshold th=2 (M=400): max R = 0.0122 at q = 0.01
+x1 OR threshold th=2 (M=400): max R = 0.5811 at q = 0.35
+threshold th=100 (M=400): max R = 1.2164 at q = 0.69
+x1 AND threshold th=100 (M=400): max R = 0.7071 at q = 0.21
+x1 OR threshold th=100 (M=400): max R = 1.0315 at q = 0.30
+threshold th=200 (M=400): max R = 1.1698 at q = 0.44
+x1 AND threshold th=200 (M=400): max R = 1.0230 at q = 0.45
+x1 OR threshold th=200 (M=400): max R = 1.0230 at q = 0.55
+threshold th=300 (M=400): max R = 0.9850 at q = 0.70
+x1 AND threshold th=300 (M=400): max R = 1.0315 at q = 0.70
+x1 OR threshold th=300 (M=400): max R = 0.7071 at q = 0.79
+threshold th=399 (M=400): max R = 0.6429 at q = 0.29
+x1 AND threshold th=399 (M=400): max R = 0.6406 at q = 0.29
+x1 OR threshold th=399 (M=400): max R = 0.0069 at q = 0.99
+threshold th=400 (M=400): max R = 0.6406 at q = 0.29
+weighted W=2 th=7 (M=30): max R = 0.8128 at q = 0.36
+weighted W=2 th=15 (M=30): max R = 0.8077 at q = 0.63
+weighted W=2 th=22 (M=30): max R = 0.8248 at q = 0.54
+weighted W=5 th=7 (M=30): max R = 0.7737 at q = 0.36
+weighted W=5 th=15 (M=30): max R = 0.7019 at q = 0.61
+weighted W=5 th=22 (M=30): max R = 0.7371 at q = 0.45
+weighted W=7 th=7 (M=30): max R = 0.7730 at q = 0.36
+weighted W=7 th=15 (M=30): max R = 0.6799 at q = 0.61
+weighted W=7 th=22 (M=30): max R = 0.6799 at q = 0.39
+weighted W=2 th=50 (M=200): max R = 0.9955 at q = 0.32
+weighted W=2 th=100 (M=200): max R = 1.0501 at q = 0.57
+weighted W=2 th=150 (M=200): max R = 1.0128 at q = 0.67
+weighted W=5 th=50 (M=200): max R = 0.9430 at q = 0.32
+weighted W=5 th=100 (M=200): max R = 1.0143 at q = 0.41
+weighted W=5 th=150 (M=200): max R = 0.9878 at q = 0.66
+weighted W=50 th=50 (M=200): max R = 0.9111 at q = 0.32
+weighted W=50 th=100 (M=200): max R = 0.8858 at q = 0.56
+weighted W=50 th=150 (M=200): max R = 0.8858 at q = 0.44
+recursive 3-majority depth 1 (M=3): max R = 0.3638 at q = 0.11
+recursive 3-majority depth 2 (M=9): max R = 0.5047 at q = 0.25
+recursive 3-majority depth 3 (M=27): max R = 0.5740 at q = 0.69
+recursive 3-majority depth 4 (M=81): max R = 0.5911 at q = 0.36
+recursive 3-majority depth 5 (M=243): max R = 0.5637 at q = 0.39
+AND of 5 majorities of 5 (M=25): max R = 0.6086 at q = 0.53
+OR of 5 majorities of 5 (M=25): max R = 0.6086 at q = 0.47
+AND of 10 majorities of 10 (M=100): max R = 0.6130 at q = 0.53
+OR of 10 majorities of 10 (M=100): max R = 0.6293 at q = 0.37
+AND of 20 majorities of 10 (M=200): max R = 0.5730 at q = 0.28
+OR of 20 majorities of 10 (M=200): max R = 0.6057 at q = 0.70
