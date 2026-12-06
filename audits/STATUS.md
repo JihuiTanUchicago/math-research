@@ -127,6 +127,7 @@ that is not an auditor commit.
 | 26c-24 | SAT_CIRCUIT_LINEAR_CLAUDE.md (rounds 1111 to 1113; F141; 69 lines) | done | 2026-12-06 | blob 2cf6f92cb9 before the auditor revision (commit 0a269e2) | lemma and data: no gap found; ERROR in a quotation (L041 at k = 1 against the exact value 5 at n = 6); n = 10 minimum is 10 or 11; Section 3 (b) heuristic | exact statement of L041 (pequalnp not read); 10 or 11 at n = 10 |
 | 26c-25 | CLIQUE_FORMULA_CLAUDE.md (rounds 1114 to 1116: R253, R254, F142; 38 lines) | done | 2026-12-06 | blob cb31410cb0 before the auditor revision (commit a8d1ca5) | R253, R254: no gap found (conditional on the cited shrinkage theorem); ERROR in the Nechiporuk remark (transversal partition gives L_B2(A) = Omega(TL), so Omega(N^3/log N) for Clique over B2); F142: two ERRORs in the argument (DNF size not multiplicative, certificate 24 < 25; Pr[non-constant] <= p I(g) false for OR_3), gap repaired, conclusion stands | exact constant of Nechiporuk's theorem; Nechiporuk on Clique directly; the half-density promise (R247) |
 | 26c-26 | CLIQUE_NEGATION_LIMITED_CLAUDE.md (rounds 1117 to 1120: R255, dichotomy lemma, Lemmas S, T, F143, F144; 120 lines) | done | 2026-12-06 | blob 83a5c2e764 before the auditor revision (commit 4ff087a) | no gap found (R255 conditional on Alon-Boppana); MINOR: NOT-gate count has a further - log log log m | circuit-level test with real NOT gates; literature status needs a human expert; cited theorems not read |
+| 26c-27 | CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 6 (round 1121: block families, Lemma D, R256, Lemma E, corollary (3/4) log2 n NOT gates) and any later round | no | | | | pushed during run 61; audit first in run 62: Lemma D case A (no AND with B), property (T) for subfamilies, probabilities in Lemma E, the exponent 15 in the corollary |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
@@ -934,6 +935,6 @@ that is not an auditor commit.
   probability under p-random restrictions, subfunction counter, set-cover via scipy milp).
   Setup: 'git checkout main; git reset --hard origin/main' (local main was a stale shallow branch with no auditor
   commits), 'git fetch --unshallow origin main'; add_repo not available; WebSearch returns titles only.
-  The last research commit is round 1120; no new round arrived during this run.
+  Round 1121 (R256, Section 6 of the negation file) was pushed during the run: not audited, row 26c-27, first item of run 62.
   Next: new rounds or files first, then SLICE_STRENGTH_FQ_CLAUDE from line 233 in slices of 300 to 400 lines (its auditor
   revisions are at its end: read them first), then the rest of row 26c-5 and items 27 to 29.

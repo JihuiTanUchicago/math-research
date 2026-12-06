@@ -31,6 +31,8 @@ With Alon-Boppana (monotone circuits for CLIQUE(n', k) need 2^(Omega(sqrt k)) ga
 if k <= ((m/2^T)/log(m/2^T))^(2/3)/4, the size is 2^(Omega(sqrt k)) - T. Taking k = (log m)^3:
   circuits computing CLIQUE(m, (log m)^3) with at most log2 m - 4.5 log2 log2 m - O(1) NOT gates need size
   2^(Omega((log m)^(3/2))), superpolynomial;
+  [Auditor, run 61: MINOR. The O(1) is not constant: the Alon-Boppana range needs m'/log2 m' >= 8 (log m)^(4.5), i.e.
+  T <= log2 m - 4.5 log2 log2 m - log2 log2 log2 m - O(1). The summary (1/2) log2 n - O(log log n) is unaffected.]
 in terms of the n = C(m, 2) inputs this is (1/2) log2 n - O(log log n) NOT gates, half of Fischer's log2(n + 1). With
 k = m^(2 eps/3): T <= (1 - eps) log2 m - O(log log m) NOT gates force size 2^(Omega(m^(eps/3))).
 Caveat (important): this exceeds by far the negation bounds reported in the literature found (Amano-Maruoka (1/6) log log m;
@@ -173,3 +175,20 @@ Bearing: direct; the number of NOT gates handled for an NP-complete function is 
 block family with N = m^(2 - o(1)), R = polylog m would reach log2 n - o(log n), the regime where a further o(log n)
 improvement (to log2(n+1)) would give NP not in P/poly. Caveat: R255 and R256 share the dichotomy, which has not been
 audited; until audit neither is a premise.
+## Auditor revision (2026-12-06, second AI audit, run 61)
+
+Scope: Sections 1 to 5 (rounds 1117 to 1120). Section 6 (round 1121, R256) was pushed during the run and is NOT covered
+by this revision. R255 (halving reduction and theorem), the general dichotomy lemma, Lemma S and
+Lemma T: second AI audit: no gap found. Conditional on the cited Alon-Boppana bound (quoted form: size
+>= (1/8) (n/(4 k^(3/2) log n))^((sqrt(k)+1)/2) for 3 <= k <= (n/log n)^(2/3)/4, from memory) and Fischer's theorem.
+One MINOR (bracketed note in Section 2): the number of NOT gates for k = (log m)^3 is
+log2 m - 4.5 log2 log2 m - log2 log2 log2 m - O(1), not "- O(1)".
+Points checked that the text leaves implicit: k >= 2 is needed in Case A (for k = 1 a vertex of S is a clique);
+Case A leaves ceil(v/2) vertices and is cut down to floor(v/2) by isolating vertices; T-fold floor halving equals
+floor(m/2^T); each step adds one gate (the AND or OR with B), so the final monotone circuit has at most s + T gates;
+a NOT gate whose input becomes constant only lowers the count. Not audited: novelty (the comparison with Amano-Maruoka,
+Jukna's note and arXiv 2612.00464 was not redone; the auditor could not read these texts), the Lean formalisation of
+pequalnp, and the sentence of Section 5 on "graded families H", which is stated without proof and is not used by R255.
+F144 (Section 5 'Consequence') is exact only under its stated hypothesis (both outcomes are CLIQUE on complete or
+complete k-partite sub-hosts of edge-disjoint G1, G2); it is not a barrier for other arguments.
+Details and tests: audits/AUDIT_CLIQUE_NEGATION_LIMITED_CLAUDE.md.
