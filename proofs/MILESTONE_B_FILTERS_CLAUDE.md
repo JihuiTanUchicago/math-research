@@ -3742,9 +3742,10 @@ hence Pr[E(K) meets C_1(W) | W] <= Pr[Z meets C_1(W) | W] <= Pr[D(W + Z) = 1 | W
 probability at most the sum over (t, F) of Pr[V(F) subset of K] = (kappa/n)^(v(F)) times Pr[T_t - F subset of W, D(W) = 0]
 (K independent of W). Since W + Z ~ G(n, p), subtracting gives the claim. []
 Corollary 1 (sparse DNFs). |F| >= 2 forces v(F) >= 3, so for a DNF with S terms of width <= w the defect is at most
-S 2^w p'^(-w) (kappa/n)^3 max_t p'^(|T_t|) <= S 2^w (kappa/n)^3. Hence (SPR) with tau holds for every monotone DNF with at most
+S 2^w (kappa/n)^3 (each term has at most 2^w missing sets, each weighted at most (kappa/n)^3, and Pr[T_t - F subset of W] <= 1). Hence (SPR) with tau holds for every monotone DNF with at most
 tau n^3 / (2^w kappa^3 N) ~ 2 tau n / (2^w kappa^3) terms: constant-width DNFs with n / polylog(n) terms (a weak but
-nontrivial class: e.g. all DNFs whose terms live on a fixed set of O(n^(1/2)) vertices... any family of <= n/polylog terms).
+nontrivial class: any family of <= n/polylog terms of width w; correction in the same round: an earlier draft gave
+'all DNFs whose terms live on O(n^(1/2)) vertices' as an example, which is wrong, since such DNFs can have n^(w/2) terms).
 Corollary 2 (what is needed for polynomial-size DNFs). The defect is a sum over 'multi-pair missing sets' F (v(F) >= 3
 vertices) weighted (kappa/n)^(v(F)); for the per-slice target tau/N one needs
     sum_{v >= 3} (kappa/n)^v E[#{distinct F with v(F) = v completing a term of D} ; D(W) = 0] <= tau / N,
