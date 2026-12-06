@@ -185,3 +185,26 @@ bound 1 + 1 + 1, upper bound by the norm-form lemma, the norm has the irreducibl
 (2 + 1; norm-form lemma). All values equal sum over factors of ceil(n_i / 2).
 Conjecture (C1090). For every etale F-algebra A = K_1 x ... x K_m with F infinite, Q_F(Mult_A) = sum_i ceil([K_i : F] / 2).
 Bearing on P vs NP: calibration only (shows subrank over Q can be half of subrank over C on the simplest algebras).
+
+## 6. Round 1091: computational test of C1090 over F_2; literature
+
+Tool: the restriction criterion of Section 5 plus the unit lemma (if r > (n + 1)/2 no x_i, y_j is a unit, proof of
+R239 (i) verbatim for any algebra) reduce a size-r search to pairs of zero divisors; sub-families of witnesses are
+witnesses, so backtracking with pruning is exhaustive (experiments/s30/r1091_etale.py, r1091_refute.py; outputs
+r1091_out.txt, r1091_refute_out.txt).
+Exact values Q_{F_2}(Mult_A) obtained (lower bound = explicit witness found, upper bound = exhaustive refutation or
+the norm-form lemma / R239 (i)):
+  F_4 x F_4: 2 (R239 (iii)); F_4 x F_8: 3 (norm-form bound n - 1 = 4 not tight? no: witness of size 3 found, size 4
+  excluded because a size-4 witness would need n - 1 = 4 and the norm form has an irreducible factor); F_2 x F_4 x F_4:
+  3 (same); F_8 x F_8: 4 (size 5 refuted exhaustively, 98 zero-divisor pairs); F_4 x F_16: 3 (size 4 refuted
+  exhaustively, 234 pairs); F_32: 3; F_64: 3.
+All agree with C1090 (sum of ceil(n_i / 2)). Unresolved within the time limit: F_4 x F_4 x F_4 (size 4 not refuted),
+F_2 x F_2 x F_4 x F_4 (size 5), F_2 x F_8 x F_8 (size 6), F_4 x F_32 (size 5).
+Side result: F_32 and F_64 reach ceil(n/2) = 3 over F_2 although |F_2| = 2 < 3, so the hypothesis |F| >= ceil(n/2) of
+R239 (ii) is not necessary for n = 5, 6 (witnesses use non-polynomial x_i, e.g. (1,1), (2,2), (29,29) in F_32).
+Literature (web search only, full text not read): Chen-Ye, "Stability of ranks under field extensions" (Discrete
+Analysis 2025:27), Section 3 "Rank and subrank of a field extension", Proposition 3.1 bounds R and Q of the
+multiplication tensor of a finite extension of an infinite perfect field via interpolation at points of K, and Theorem
+3.7 gives Q_{F_q}(T_{d,F_{q^n}}) >= n / (48 d^2 q). The interpolation lower bound of R239 (ii) very likely overlaps
+Proposition 3.1; whether the upper bound ceil(n/2) appears there could not be checked. R239 is to be read as
+"lower bound probably known (Chen-Ye Prop. 3.1), upper bound novelty unverified".

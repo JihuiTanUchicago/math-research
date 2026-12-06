@@ -1,0 +1,6 @@
+A = F_2^2 x F_2^2: n = 4, Q found = 2, conjecture sum ceil(k/2) = 2, timed_out = False, time = 0.0s, witness = [(1, 1), (4, 4)]
+A = F_2^2 x F_2^3: n = 5, Q found = 3, conjecture sum ceil(k/2) = 3, timed_out = False, time = 5.2s, witness = [(1, 1), (4, 4), (8, 8)]
+A = F_2^1 x F_2^2 x F_2^2: n = 5, Q found = 3, conjecture sum ceil(k/2) = 3, timed_out = False, time = 37.2s, witness = [(1, 1), (2, 2), (8, 8)]
+A = F_2^3 x F_2^3: n = 6, Q found = 4, conjecture sum ceil(k/2) = 4, timed_out = True, time = 100.0s, witness = [(1, 1), (2, 2), (8, 8), (16, 16)]
+A = F_2^2 x F_2^2 x F_2^2: n = 6, Q found = 3, conjecture sum ceil(k/2) = 3, timed_out = True, time = 100.0s, witness = [(1, 1), (4, 4), (16, 16)]
+A = F_2^2 x F_2^4: n = 6, Q found = 3, conjecture sum ceil(k/2) = 3, timed_out = True, time = 100.0s, witness = [(1, 1), (4, 4), (8, 8)]

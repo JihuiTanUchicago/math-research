@@ -448,3 +448,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 
 ## Round 1087: subrank over non-closed fields (queue item 43)
 - Real subrank of order-three tensors (arXiv 2503.17273, 2025): upper bound on real subrank in terms of complex subrank; a 3 x 3 x 5 tensor with real subrank 2; the 4 x 4 x 4 quaternion multiplication tensor has real subrank 2 (consistent with R237: an invertible slice and n_b >= 3 give subrank >= 2 over any infinite field of characteristic != 2). Not read in full (fetch blocked).
+- Q. Chen, K. Ye, Stability of ranks under field extensions, Discrete Analysis 2025:27 (arXiv 2409.04034), Section 3: rank and subrank of the multiplication tensor of a field extension (Prop. 3.1 via interpolation over infinite perfect fields; Thm 3.7: Q_{F_q}(T_{d,F_{q^n}}) >= n/(48 d^2 q)). Probable overlap with the lower bound of R239 (round 1091; snippets only).
