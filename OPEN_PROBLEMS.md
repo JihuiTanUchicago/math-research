@@ -752,3 +752,5 @@ give milestone B (log2 n - o(log log n) NOT gates for CLIQUE / HALF-CLIQUE) via 
 match edge counts, degrees, triangle, 4-cycle and K4 counts and are 1-WL and 2-WL equivalent on the bases tested
 (experiments/s40/r1147_tseitin_clique.py); CFI theory gives k-WL equivalence for k = Omega(treewidth(B)).
 Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 6.
+Note on C1147 (round 1149): answered NO by audit run 65 (Lemma SL: single-slice pairs that are separable in P/poly are separable by poly-size monotone circuits; Tseitin parity is in P). See F152.
+Note on C1142 (round 1149): the refutation covers partite backgrounds (MC2); for random backgrounds Lemma MC1 has an open gap (shift (k-2)(1-p)^2), so the random dense case is not settled.

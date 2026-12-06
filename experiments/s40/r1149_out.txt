@@ -1,0 +1,9 @@
+m=40, density=0.769
+random h=10 q=0.3: edges=13 Pr_even=0.02605 Pr_odd=0.02640 diff=-0.00035 (std err ~ 0.00025)
+random h=15 q=0.2: edges=15 Pr_even=0.01602 Pr_odd=0.01601 diff=+0.00001 (std err ~ 0.00020)
+random h=20 q=0.15: edges=25 Pr_even=0.00082 Pr_odd=0.00090 diff=-0.00008 (std err ~ 0.00005)
+random h=30 q=0.1: edges=48 Pr_even=0.00001 Pr_odd=0.00000 diff=+0.00000 (std err ~ 0.00000)
+random h=12 q=0.6: edges=45 Pr_even=0.00000 Pr_odd=0.00000 diff=+0.00000 (std err ~ 0.00000)
+K8: edges=28 Pr_even=0.00009 Pr_odd=0.00005 diff=+0.00004 (std err ~ 0.00001)
+K9: edges=36 Pr_even=0.00000 Pr_odd=0.00000 diff=+0.00000 (std err ~ 0.00000)
+K10: edges=45 Pr_even=0.00000 Pr_odd=0.00000 diff=+0.00000 (std err ~ 0.00000)

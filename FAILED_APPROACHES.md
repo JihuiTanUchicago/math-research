@@ -910,3 +910,14 @@ Strength of any degree-d form in n variables is <= n, slice and partition rank o
 ranks <= n^(floor(d/2)); grouping Tavenas' depth-4 form into two factors destroys sparsity (n^(Theta(d)) monomials), so
 "sparse strength" bounds are not a necessary target either. The repository's quartic-form toolkit cannot certify Raz's
 tensor-rank regime n^(d(1 - o(1))). Details: proofs/TENSOR_RANK_ROUTE_CLAUDE.md Section 1.
+
+## F152 (round 1149, from audit run 65): single-slice witness pairs for milestone B (queue item 57, C1147)
+Random relabellings of two fixed graphs with equal edge numbers (Tseitin-Karp / CFI-type pairs, WL-equivalent pairs)
+lie on one slice; by Lemma SL (auditor, Berkowitz slice argument) poly-size monotone circuits there simulate general
+circuits, and the Tseitin parity is in P (Gaussian elimination), so d_s(P, N) = 1; C1147 has a negative answer. More
+generally (SL (g2)) a witness must spread its edge counts over Omega(n/(log log n)^C) weights unless its proof already
+gives NP not in P/poly. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 6-8 and the Auditor revision there.
+Note on F150 (round 1149, after audit run 65): Lemma MC1 has an OPEN GAP: the triangle shift is (k-2)(1-p)^2 and the
+"random backgrounds stay at Theta(log log n)" conclusion holds only for k = O(log m); for dense random backgrounds with
+k >= (ln m)^3 the triangle statistic gives no constraint. F150 is restricted accordingly (partite backgrounds, MC2,
+unaffected).

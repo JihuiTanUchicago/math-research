@@ -199,3 +199,22 @@ Notes.
    which note 5 gives advantage 1 (in HYB: the class sensitivities of the slice separator differ by 1).
 Second AI audit: Lemmas BAT, CS2, OBS no gap found; Lemma TS / C1147: ERROR (candidate refuted by Lemma SL; not
 repairable inside one slice).
+
+## 8. Round 1149: consequences of audit run 65 (Lemma SL); Tseitin-Karp candidate withdrawn (F152)
+Audit run 65 (other surface) proved Lemma SL (Berkowitz's slice argument as a filter): on one edge-count slice, monotone
+circuits of size 2 s0 + O(n^2 log n) simulate general circuits of size s0, so a pair supported on one weight is monotone
+eps-indistinguishable only if it is general-circuit 2eps-indistinguishable. The Tseitin-Karp pair has equal edge numbers
+2N(4N - 10) and is decidable in polynomial time (Gaussian elimination over F2), so d_s = 1 and C1147 has a NEGATIVE
+answer (auditor's decoder: 60/60 random relabellings). Withdrawn: Lemma TS's claim that OBS is not violated, C1147,
+and the WL-equivalent-pair candidate of Section 5 (all single-slice). Lemmas TW, DEL, HYB (Section 7) remain true as
+statements about the pair but no longer serve milestone B.
+Structural consequence (SL (g2)): a milestone-B witness with Delta >= const and alpha + beta <= eps = (log log n)^C / n,
+whose proof does not already prove NP not in P/poly, must spread the edge counts of P and N over W >= Delta/(2 eps) =
+Omega(n / (log log n)^C) weights, each carrying general-circuit f-mass difference <= 2 eps. Per slice the conditional laws
+may be distinguishable (even with constant advantage) because each slice carries mass about 1/W. So witnesses must be
+long cross-weight chains (the distributional-chain shape of ChatGPT's criterion), with total f-difference accumulated
+across about n / polylog slices, not concentrated in a hard core.
+Calibration computation (experiments/s40/r1149_pattern_mc.py, output r1149_out.txt; Petersen base, 400000 placements):
+single labelled pattern terms have tiny advantages (e.g. random pattern h = 10, 13 edges: Pr = 0.02605 vs 0.02640;
+h = 15: 0.01602 vs 0.01601; K8: 0.00009 vs 0.00005), consistent with Lemma DEL (patterns touching fewer than N classes
+have equal counts); irrelevant after SL, since non-pattern monotone circuits simulate the decoder on the slice.
