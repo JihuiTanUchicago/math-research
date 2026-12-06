@@ -2501,3 +2501,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1165 (item 59): Lemma SP and Claim GR (single-probe discrepancy O(1/n) for the giant-part CLIQUE witness; GR proved for sparse probes, numerical for dense); experiments/s41/r1165_single_probe.py.
 - Round 1166 (item 59): Lemma GR-dense (single-probe discrepancy O(1/n) for dense probes on the giant-part CLIQUE witness), codegree / 2D up-set computation experiments/s41/r1166_codegree_tests.py (no gain beyond O(1/n)).
 - Round 1167 (item 59): R267 (round-24 sprinkling composition theorem transferred to the CLIQUE witness CW via McDiarmid over vertex labels); experiments/s41/r1167_probe_availability.py.
+- Round 1168 (item 59): Lemmas ID, NP, MED; classification of ChatGPT rounds 24-29 for the CLIQUE witness (round 24 transfers, rounds 25 and 27-29 need re-proof with the partition revealed).

@@ -939,3 +939,39 @@ O(polyloglog/n) for the CLIQUE witness, exactly as ChatGPT states for the matroi
 covers the large-probe composition class; small probes are covered by Lemma SP / Claim GR.
 Bearing: direct (transfers the strongest proved ChatGPT composition theorem to CLIQUE; the remaining gap for milestone B
 is the same as on the matroid side: all polynomial-size monotone circuits, not only probe compositions).
+
+## 27. Round 1168: which ChatGPT theorems (rounds 25-29) transfer to the CLIQUE witness; exact identity; medium probes
+Lemma ID (exact discrepancy identity, both witnesses). Given the structure variable (pi for CW, u for the matroid
+witness), X is a product law (independent Bernoulli(p) on the host H, 0 off H) and e is uniform on the outside set O
+(G_pi for the giant-part CW), independent of X. Hence for every monotone g
+  E g(X + e) - E g(X) = E_{pi, p} [ (1/|O|) sum_{i in O} E_{X | pi, p} ( g(X + i) - g(X) ) ],
+the average, over the hidden structure, of the normalised O-directional total influence of g at the product law. The
+B-target says: every polynomial-size monotone g has O-directional total influence O(polyloglog) on average, although
+|O| = Theta(n). (For g = CLIQUE_k itself the O-influence is about |O|.) The identity uses only T1-T3 and holds verbatim
+for CW.
+Lemma NP (CW is not close to a product law, unlike the matroid witness). For a fixed triangle T of pairs,
+Pr[T subset H_pi] equals the probability that its three vertices get distinct labels: for the giant-part partition with
+q = k - 2 small parts, 3 alpha (1-alpha)^2 (1 - 1/q) + (1-alpha)^3 (1 - 1/q)(1 - 2/q), which tends to 0.5 for alpha = 1/2,
+while the product of the three marginals tends to c0^3 = 0.75^3 = 0.42. So width-3 monotone DNF terms already separate
+the CW negative law from every product law by a constant; the matroid witness has (t-1)-wise independent masks and is
+fooled by bounded independence (round 28 Section 2 uses exactly this).
+Classification of the ChatGPT theorems (taken as correct) by their structural input, for CW:
+| round / statement | structural input | CW |
+| 24 simultaneous sprinkling (large probes) | every large probe has linearly many available coordinates | transfers (R267) |
+| 25 fixed-added-coordinate sprinkling | mask bits of any <= t - 1 other columns independent fair bits given the mask at i | does not transfer as proved (transitivity, F158); the statement conditioned on pi is plausible but unproved |
+| 26 separator / treewidth theorem | round-23 local cofactor lemma (posterior product law on < t coordinates) | conditioned on pi the law of X is a product (Lemma ID), so the local cofactor counting can be redone given pi; transfer plausible, not written |
+| 27 selected-coordinate KL, adaptive raw queries | (t-1)-wise independence survives the first t - |V| queries | fails: queries among already-touched vertices have determined masks; replacement: condition on pi (then masks are constants and only thinning bits are random) |
+| 28 gatewise truncation, certified pivots | DNF/CNF tests on (t-1)-wise independent masks are fooled by fully independent bits (Bazzi) | fails by Lemma NP; must be re-proved with pi revealed |
+| 29 bidirectional adaptive sprinkling | conditional independence of <= t residual masks | same as 27 |
+So the transfer splits: arguments that average over the structure through large-probe counts (round 24) transfer by
+concentration over vertex labels; arguments that need bounded independence of the hidden masks (rounds 25, 27-29) must
+be re-proved with the structure revealed, where the law of X is a product but no longer close to a fixed product law
+independent of pi. This is the precise current gap of route (a).
+Lemma MED (medium probes). For a fixed pair set B with maximum degree d_max(B) and |B| >= C d_max(B) log n,
+Pr[|B cap H_pi| < c0 |B| / 2] <= n^(-C'), by McDiarmid over vertex labels (Lipschitz constants d_B(v), sum d_B(v)^2 <=
+2 |B| d_max(B)). With the union bound over polynomially many probes this extends step 2a of R267 from |B| >= beta n to
+all probes with |B| >= C d_max(B) log n (for spread probes, |B| >= C' sqrt(n) log n suffices); star-dominated probes
+(d_max comparable to |B|) are handled by conditioning on the labels of their top vertices (leaves then independent),
+not written in full.
+Bearing: direct (maps exactly what of the ChatGPT programme transfers to CLIQUE; identifies "re-prove rounds 25-29 with
+the hidden partition revealed" as the remaining step of route (a)).
