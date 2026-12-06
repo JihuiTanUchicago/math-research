@@ -2195,3 +2195,32 @@ R276(b) / R277; here it holds sample by sample). The giant-part control reproduc
 grows linearly in m).
 Bearing: direct (computational confirmation at the fluctuation level that SPW removes the mechanism of F165; R275-type
 narrow gates have zero discrepancy on SPW in all samples).
+
+## 53. Round 1194: dense cores on SPW (computation); closing summary of item 61
+Computation (experiments/s41/r1194_dense_core.py, output r1194_out.txt; exhaustive over all 13552 connected rooted
+patterns with 4 extra vertices; patterns with host density 0, i.e. K_k-completion patterns that cannot occur inside the
+(k-1)-partite host, are excluded and counted separately):
+- q = 4 (k = 6), w_a = 0.3, eps = 0.25 or 0.3, p = 0.6: 1 pattern with host density 0; maximum finite ratio 2.3333,
+  attained by u adjacent to a K_4 = K_q on the extras with v adjacent to three of them; it violates the HD hypothesis
+  (dense core next to u). In the planted density the K_q must use all q dense parts; for a host edge (u in a dense
+  part) one clique vertex is pushed into the sparse part, costing a factor eps per edge.
+- q = 6 (k = 8), eps = 0.3, p = 0.7: no pattern with host density 0, maximum ratio 0.5143 overall and among
+  HD-violating patterns (with 4 extras a dense core cannot force all 6 dense parts).
+Reading. The only violations of domination found on SPW come from colour-forcing cores: a set of vertices next to u
+whose proper colourings must use all q dense parts. Any such core has chromatic number at least q on the dense side,
+hence at least C(q, 2) edges, costing p^(-C(q,2)) = m^(Theta(log m)) in the CLIQUE range k = Theta(log m): out of reach
+of polynomial size. Conjecture DC (recorded in OPEN_PROBLEMS): on SPW with eps <= p/2, every rooted pattern R with
+t_R(host) > 0 and t_R(planted) > t_R(host) contains, within distance 1 of u, a subgraph whose dense-side colourings use
+all q dense parts; in particular e(R) >= C(q, 2).
+Closing summary of item 61 (rounds 1185-1194).
+- R274 (JH, DNFs up to spreadness parameters; constant repaired by audit 71), R273 aligned to SF'.
+- NEGATIVE: R275 / F165: the giant-part witness fails at the B-scale (local degree-gated codegree test, failure factor
+  m/q); route (a) with that witness closed, CT60 vacuous.
+- R276 (GRAM): criterion for local codegree detectability; norm-maximal parts are always detectable.
+- The sparse-part witness SPW: R277 (DOM), R279 (HD) local layer; R278 (UNI) count layer with a uniform constant (R270
+  amplification absent); R280 (SP2) probes; R281 (MS2) mixed-primitive sprinkling; computations r1187-r1194, including
+  zero discrepancy for adversarially tuned R275 tests (r1193) and dense cores only through colour-forcing K_q (r1194).
+- SPW is the working witness. The remaining statement is C1179 on SPW: every small monotone circuit is approximated, per
+  critical pair, by wide / count primitives; equivalently (JOINT with the ChatGPT round-25 scalar sprinkling lemma)
+  critical gates are wide on most critical samples.
+Bearing: direct.
