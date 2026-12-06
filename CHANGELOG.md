@@ -2510,3 +2510,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1173 (item 59): R268 (clique-count tests below size k cannot see the giant-part CLIQUE witness: discrepancy O(log L / n)); experiments/s41/r1173_sprinkle_dominance.py.
 - Round 1174: Lemma PC and R268 corollary (pattern counts), C1174; queue item 59 closed, item 60 opened (rounds 1175-1184); pequalnp recheck at FETCH_HEAD cce66d5 (88 new Lean archive files since c5d768a; nothing on negation-limited circuits in file headers); experiments/s41/r1174_pattern_ratios.py.
 - Round 1175 (item 60): R269 (mixed-primitive sprinkling, saturation parameters, closure under AND/OR, substitute-set criterion; obstacle: narrow critical gates).
+- Round 1176 (item 60): Lemmas HYB and RC, F160 (gate-by-gate charging loses the frontier size).

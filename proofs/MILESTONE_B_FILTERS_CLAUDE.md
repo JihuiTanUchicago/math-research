@@ -1294,3 +1294,29 @@ linear substitute sets); the remaining class is circuits whose critical gates ar
 non-negligible fraction of critical samples.
 Bearing: direct (unifies R267 and R268; reduces (*) to rewriting circuits over wide primitives; identifies narrow critical
 gates as the obstacle, matching the ChatGPT round-29 obstruction).
+
+## 35. Round 1176: hybrid charging of narrow and wide gates (Lemma HYB); gate-sum charging loses the frontier size (F160); narrow k-clique detectors are useless (Lemma RC)
+Frontier decomposition. Cut a monotone circuit g of size S at the narrow frontier: g = Phi(h_1, ..., h_L), L <= S, where
+each h_i depends only on pairs inside a vertex set W_i with |W_i| <= w0, and every gate above the frontier depends on
+more than w0 vertices (for an actual circuit the h_i are the maximal gates with support <= w0).
+Lemma HYB (hybrid inequality). For the giant-part witness,
+  E g(Y) - E g(X) <= sum_i E[h_i(Y) - h_i(X)] restricted to critical samples where h_i is the only flipped frontier
+  gate in a certificate, + (sprinkling bound of R269 for samples whose flipped certificate gates are all wide),
+and each local term satisfies E[h_i(Y) - h_i(X)] <= Pr[e subset W_i] * d_i, where d_i is the discrepancy of h_i on the
+witness restricted to W_i (again a giant-part instance, on |W_i| vertices). With Lemma COMP applied locally,
+d_i <= C_i / (Delta |H cap W_i|), so each term is O(C_i / (Delta n)) and the sum is O(L max C_i / (Delta n)).
+F160 (gate-by-gate charging). Summing local discrepancies over frontier gates loses the factor L (up to S): each local
+term is charged to its own density derivative, and these derivatives can add up to L/Delta. The loss is an artefact of
+the accounting, not of the witness: for g = OR of L narrow gates with disjoint supports, the output derivative
+d/dp E g is itself about the sum of the gate derivatives, so (*) holds at the output level with constant max C_i. The
+correct charging must go through output-level pivotality (Lemma COMP for g itself), as in ChatGPT round 25 ("scalar
+signed error alone is not compositional") and round 26 (separator context amortization). Recorded as a failed method.
+Lemma RC (narrow k-clique detectors). For a fixed vertex set W with |W| = k, Pr[W spans K_k in Y but not in X] <=
+(k^2 / |G_pi|) * Pr[W rainbow-compatible] * p^(C(k,2) - 1) <= k^2 p^(C(k,2) - 1) / (alpha^2 n), so an OR over S fixed k-sets
+(size O(S k^2)) has discrepancy <= S k^2 p^(C(k,2)-1) / (alpha^2 n) = o(1/n) whenever S <= p^(-C(k,2)/2). Narrow detectors
+of the planted structure are useless because any fixed small set rarely hosts the k-clique through e. So narrow gates can
+contribute only through their aggregation, which is again an output-level question.
+Consequence. The narrow/wide split does not by itself prove (*); it shows that (i) wide critical gates are handled by
+R269, (ii) narrow gates individually have local discrepancy O(1/n) (Lemma RC, local COMP), and (iii) the missing step is
+an output-level amortisation over many narrow gates, the same gap as on the ChatGPT side.
+Bearing: direct (sharpens the obstacle; one failed method recorded).

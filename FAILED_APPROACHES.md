@@ -969,3 +969,10 @@ With k - 1 equal parts, the extra intra-part edge has codegree (1 - 1/(k-1)) m p
 edges, so the monotone test [some edge has codegree >= theta] distinguishes X from X + e with advantage 1 - o(1) at fixed
 p and Omega(1/k) under the density mixture (computation: 0.567 and 0.207 at m = 400, k = 5). The giant-part witness is
 immune (0.000). Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 28.
+
+## F160 (round 1176): gate-by-gate charging of narrow critical gates (queue item 60)
+Cutting a size-S monotone circuit at the narrow frontier and charging each narrow gate h_i by Pr[e subset W_i] times its
+local discrepancy gives O(S max C_i / n): each local term is bounded through its own density derivative, and these add
+up to S/Delta. The loss is an accounting artefact (an OR of narrow gates on disjoint supports satisfies (*) at the output
+with constant max C_i), so host domination must be charged through output-level pivotality. Same lesson as ChatGPT
+rounds 25-26. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 35.
