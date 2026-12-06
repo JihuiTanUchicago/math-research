@@ -218,3 +218,26 @@ Calibration computation (experiments/s40/r1149_pattern_mc.py, output r1149_out.t
 single labelled pattern terms have tiny advantages (e.g. random pattern h = 10, 13 edges: Pr = 0.02605 vs 0.02640;
 h = 15: 0.01602 vs 0.01601; K8: 0.00009 vs 0.00005), consistent with Lemma DEL (patterns touching fewer than N classes
 have equal counts); irrelevant after SL, since non-pattern monotone circuits simulate the decoder on the slice.
+
+## 9. Round 1150: dense random moving-clique chains in the forced shape (Lemma DC, F153)
+Chain (cross-weight, as required by Lemma SL). Fix a planted k-set Q and a background G_i ~ G(m, p_i). P_i = G_i + K_Q;
+N_i = P_i with one edge ab of Q removed and a degree-preserving switch (remove cd, add ac, bd; edge count of N_i equals
+that of P_i); P_{i+1} = N_i + ab (comparable coupling, eta_i = 0). Each cycle raises the edge count by one, so the chain
+crosses about n (p_end - p_start) weights. f(P_i) = 1; f(N_i) = 0 requires that the background has no k-clique, i.e.
+clique number of G(m, p) ~ 2 ln m / ln(1/p) < k, i.e. 1 - p > (2 + o(1)) ln m / k.
+Per-step triangle advantage. The triangle shift between P_i and N_i is (k - 2)(1 - p)^2 (audit run 65), and the triangle
+count of G(m, p) has sd = (1 + o(1)) m^2 sqrt(p^5 (1 - p) / 2) (computation experiments/s41/r1150_triangle_sd.py, output
+r1150_out.txt: empirical/approximate sd ratios 0.92-1.05 for m = 100, 200 and p = 0.5, 0.8, 0.9, 0.95). Hence the
+monotone triangle-threshold statistic has advantage eps_i >= c k (1 - p_i)^(3/2) / n.
+Lemma DC (budget). With densities in [1 - delta, 1 - delta_0] (delta_0 ~ 2 ln m / k), M ~ n delta and
+sum_i eps_i >= c k delta^(5/2); the ChatGPT criterion forces only when K sum eps < M - K, hence
+K <~ min(n delta, n / (k delta^(3/2))), optimised at delta = k^(-2/5): K <~ n k^(-2/5), subject to delta >= delta_0, i.e.
+k >= (2 ln m)^(5/3). The NOT-gate count is then at most log2 n - (2/5) log2 k <= log2 n - (2/3 + o(1)) log2 log2 n.
+So, even if NO statistic other than triangle counts helped the distinguisher, dense random moving-clique chains stay at
+deficit Theta(log log n) (coefficient >= 2/3). Together with Lemma MC1 (sparse, k = O(log m)) and MC2 (partite), all
+random-background moving-clique chains are capped at Theta(log log n): the MC1 gap is closed for the dense regime (F153).
+Conditional remark. If, for these parameters, every poly-size general circuit distinguished P_i from N_i (same slice)
+with advantage at most the triangle level c k (1 - p)^(3/2) / n (a strong planted-clique-type hypothesis at precision
+1/n; SL makes general circuits the relevant per-slice class), the chain would give log2 n - (2/3 + o(1)) log2 log2 n NOT
+gates: a better coefficient than the unconditional (4 + eps) of the ChatGPT line, but conditional and still not
+milestone B. Bearing: direct (closes the moving-clique family; identifies a conditional constant improvement).

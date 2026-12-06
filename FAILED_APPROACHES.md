@@ -921,3 +921,11 @@ Note on F150 (round 1149, after audit run 65): Lemma MC1 has an OPEN GAP: the tr
 "random backgrounds stay at Theta(log log n)" conclusion holds only for k = O(log m); for dense random backgrounds with
 k >= (ln m)^3 the triangle statistic gives no constraint. F150 is restricted accordingly (partite backgrounds, MC2,
 unaffected).
+
+## F153 (round 1150): random-background moving-clique chains are capped at Theta(log log n) in every density regime (queue item 57)
+Dense regime (completing the MC1 gap of audit run 65): the triangle shift is (k-2)(1-p)^2 and sd(triangles in G(m,p)) =
+(1+o(1)) m^2 sqrt(p^5 (1-p)/2) (r1150 computation), so eps_i >= c k (1-p)^(3/2)/n; with the no-background-k-clique
+condition 1 - p > (2+o(1)) ln m/k the criterion gives K <~ n k^(-2/5) with k >= (2 ln m)^(5/3), i.e. a deficit
+>= (2/3 + o(1)) log2 log2 n (Lemma DC). Sparse (MC1, k = O(log m)) and partite (MC2) regimes as before. Milestone B needs
+chains whose per-step triangle-type shifts vanish faster than k (1-p)^(3/2)/n, or non-clique-moving designs.
+Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 9.
