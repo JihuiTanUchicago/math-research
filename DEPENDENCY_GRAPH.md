@@ -718,3 +718,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R300 <- monotonicity of q -> E m(G(n,q)), sprinkling coupling; C1229 <- (SPR) via R300; (SPR) is the planted-clique form of the ChatGPT round-25 sprinkling lemma.
 - R301 <- Harris inequality, R300 (RDOM, delta = 0), R297 (missing sets); witness changed to binomial vertex planting.
 - R302 <- R301 generalised; F173 limits its union-bound form.
+- R303 <- Russo (vertex and pair variables), R301/R302 (binomial planting, matched sprinkling), R299 (cherry term); avoids F173.

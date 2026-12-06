@@ -3849,3 +3849,35 @@ kappa(1 - p) pairs) rather than set by set: a 'vertex-block' version of the comp
 compared with the extra degree that the density shift delta gives to v (about n delta), is the natural next form. For
 degree-type functions this reproduces the second-order analysis of Sections 91 and 94 (absorbable for n >> (log n)^7).
 Bearing: direct: SMON holds for all monotone functions (exact form); its union-bound form fails for star completions (F173).
+
+## 97. Round 1237 (item 66): vertex-block comparison identity (Lemma VB, R303)
+Setting. Binomial planting with vertex rate a = kappa/n and density matching (Sections 95-96): W ~ G(n, p'), K_s = vertices
+included independently with probability s (0 <= s <= a), Z_s = pairs included independently with probability s^2. Then
+W + E(K_a) is the planted law and W + Z_a ~ G(n, p) (rate a^2 = q_2 on the pairs absent from W). For monotone m put
+F(s) = E m(W + E(K_s)) and G(s) = E m(W + Z_s).
+Lemma VB. (a) (exact identity)
+    Pr[m(W + E(K))] - Pr[m(G(n, p))] = int_0^a sum_v ( E[Delta_v(s)] - s sum_{u != v} E[I_uv(s)] ) ds,
+where Delta_v(s) = m(W + E(K_s + v)) - m(W + E(K_s - v)) is the effect of adding vertex v (its star to K_s - v), evaluated
+under the planted law at rate s, and I_uv(s) = m(W + Z_s + uv) - m(W + Z_s - uv) is the pair influence under the random law
+at rate s^2.
+(b) (split) E[Delta_v(s)] - s sum_u E[I_uv(s)] = SX_v(s) + MC_v(s), with the star excess
+    SX_v(s) = E[Delta_v(s)] - s sum_u E[I^K_uv(s)]   (I^K = pair influence of uv under the planted law at rate s)
+and the measure change MC_v(s) = s sum_u (E[I^K_uv(s)] - E[I_uv(s)]). SX_v is the effect of adding the whole star at v at once
+minus the sum of its single-pair effects: by telescoping along the star's pairs it is a sum of mixed differences of pairs
+sharing the vertex v (cherries at v) and higher, with no union bound. MC_v compares single-pair influences under the planted
+and the random law at the same rate: it has the same structure one level down (the planted law differs from the random one
+only by vertex-star correlations), so (a) can be iterated.
+Proof. (a) F and G are differentiable in s; by Russo's formula for the product measure on vertex indicators,
+F'(s) = sum_v E[m(W + E(K_s + v)) - m(W + E(K_s - v))]; for pair indicators at rate s^2, G'(s) = 2s sum_e E[I_e(s)] =
+s sum_v sum_{u != v} E[I_uv(s)] (each pair counted at both endpoints); F(0) = G(0) = E m(W); integrate from 0 to a.
+(b) is a rearrangement. []
+Scale check (second order). The star at v under rate s has about s n pairs; SX_v is to leading order sum over pairs of
+star pairs of the mixed difference J_(uv, u'v), i.e. about C(s n, 2) times the average cherry mixed difference J_ch.
+Integrating, int_0^a sum_v C(s n, 2) J_ch ds = J_ch n * n^2 a^3 / 6 = kappa^3 J_ch / 6. So the per-slice target tau/N requires
+J_ch <= 6 tau / (kappa^3 N): the cherry condition of Lemma NOC (R299 (c)), now obtained from an exact identity in which a
+whole star enters at once (so F173's union-bound blow-up does not occur: the Poisson number of star pairs is integrated
+exactly inside Delta_v).
+Bearing: direct: (SPR) is reduced exactly to per-vertex star-excess and measure-change terms; at second order this is the
+averaged cherry mixed-difference bound J_ch <= 6 tau/(kappa^3 N) for polynomial-size monotone circuits (open). For degree
+functions SX_v is the convexity of the degree-threshold in the number of added pairs at v, which is the second-order degree
+effect of Sections 91 and 94.

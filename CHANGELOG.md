@@ -2583,3 +2583,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1235 (item 66): R301 (Lemma SDNF, single-pair completions cancel by Harris; (SPR) for sparse DNFs); MILESTONE_B_FILTERS Section 95.
 - Audit run 77 (2026-12-06, second AI audit): MILESTONE_B_FILTERS Sections 86 to 94 (R297 to R300, (SPR)). No ERROR. Section 93 joint form of (SPR): gap, closed by the marginal form of Section 94 (confirmed). R299 bearing overstated (R_3 not of lower order). See audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, run 77.
 - Round 1236 (item 66): R302 (Lemma SMON); F173; computation r1236; MILESTONE_B_FILTERS Section 96.
+- Round 1237 (item 66): R303 (Lemma VB, vertex-block comparison identity); MILESTONE_B_FILTERS Section 97.
