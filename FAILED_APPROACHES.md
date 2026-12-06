@@ -883,3 +883,11 @@ model on the e-slice a single AND of two disjoint input edges already errs with 
 (Lemma BP1). Edge-monomial approximators keep AND exact but the discard error L^2 q^(ell+1) exceeds 1 once L is large
 enough for robust-sunflower plucking against p-dense k-free negatives (Lemma BP2, parameter count). Details:
 proofs/SLICE_FUNCTIONS_CLAUDE.md Section 4.
+
+## F148 (round 1130): lifting / KW games give no monotone leverage on slices (queue item 52)
+Lemma LW1: for a monotone F and weight w, mdepth(F^[w]) = KW^{=w}(F) +- O(log^2 n), where KW^{=w} is the GENERAL KW game on
+equal-weight pairs (pairs with |x| > |y| are solved by binary search on weight counts in O(log^2 n) bits). Lemma LW2:
+dual-rail (constant-weight) encodings give slice functions whose monotone complexity equals the general complexity of the
+underlying function up to O(n log^2 n). Hence lifted monotone lower bounds do not transfer to slices; a slice bound via
+lifting is a general depth/size bound. With F147, approximation and lifting both reduce to the general problem on slices.
+Details: proofs/SLICE_FUNCTIONS_CLAUDE.md Section 5.

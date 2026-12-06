@@ -108,3 +108,36 @@ discard error on dense positives beats the robust-sunflower budget (BP2, paramet
 same source: on a slice the positive test inputs must carry e edges, so they are dense, while every known approximator
 argument needs positives that are sparse relative to the approximator size. Bearing: direct (negative); it pins down
 why balanced test pairs do not rescue Razborov/Alon-Boppana/CKR on slices, consistent with Wegener's remark.
+
+## 5. Round 1130: KW games and lifting on slices (Lemmas LW1, LW2; F148)
+
+Lemma LW1 (only equal-weight pairs matter). (i) For x, y in {0,1}^n with |x| > |y|, Alice (x) and Bob (y) find i with
+x_i = 1, y_i = 0 using O(log^2 n) bits. (ii) For x != y with |x| = |y|, given any i with x_i != y_i, they find j with
+x_j = 1, y_j = 0 with O(log^2 n) further bits. (iii) Hence for every monotone F and every w, with
+KW^{=w}(F) := the (general) KW game of F restricted to pairs x in F^(-1)(1), y in F^(-1)(0), |x| = |y| = w:
+  KW^{=w}(F) <= mdepth(F^[w]) <= KW^{=w}(F) + O(log^2 n),  and  mdepth(F^[w]) = depth(F^[w]) +- O(log^2 n).
+Proof. (i) Keep an interval I with |x_I| > |y_I|; split I = L u R; Alice sends |x_L|; if |x_L| > |y_L| Bob answers
+"left", else |x_R| = |x_I| - |x_L| > |y_I| - |y_L| = |y_R| and Bob answers "right". After log2 n halvings I = {i} with
+x_i > y_i. (ii) If x_i = 1, y_i = 0 stop; otherwise x_i = 0, y_i = 1 and on [n] \ {i} the weights differ by one in
+favour of x; apply (i). (iii) The 1-inputs of F^[w] are F^(-1)(1) on weight w and everything above w, the 0-inputs are
+F^(-1)(0) on weight w and everything below w; every pair except the equal-weight ones has |x| > |y|, so (i) handles it;
+the lower bound is restriction of the monotone KW game (Karchmer-Wigderson) to equal-weight pairs, where any monotone
+answer is a general answer; the last claim follows from (ii) and the general KW theorem. []
+Lemma LW2 (balanced gadgets remove monotonicity). For any f on n variables let f^dr on 2n variables be the slice function
+of weight n that equals f(z) on dual-rail inputs (z_1, 1 - z_1, ..., z_n, 1 - z_n) (paired coordinates) and 0 on the
+other weight-n inputs. Then L(f) <= L_mon(f^dr) and L_mon(f^dr) <= O(L(f) + n) + O(n log^2 n), and the same for depth up
+to O(log^2 n). So a constant-weight (dual-rail or any constant-weight block) encoding of a lifted function turns its
+monotone complexity into the GENERAL complexity of the underlying function; the monotone lower bound obtained by lifting
+for the unencoded monotone function does not transfer.
+Proof. Lower bound: substituting the dual-rail input (negations as the second rails) into a monotone circuit for f^dr
+gives a general circuit for f of the same size. Upper bound: on weight-n inputs, "input is dual-rail" is the AND over
+blocks of (a_i OR b_i) (on weight n, every block has weight 1 iff no block is (0,0)); compute f from the first rails with
+a general circuit, AND it with validity, and apply Berkowitz/Valiant to the resulting slice function. Depth: same with
+LW1. []
+Conclusion (F148). Lifting theorems (Raz-McKenzie, Goos-Pitassi-Watson) bound the monotone KW game of composed monotone
+functions; by LW1 the KW game of a slice function is the general KW game on equal-weight pairs, and by LW2 every
+constant-weight encoding of a gadget reduces the slice question to a general (non-monotone) depth or size bound for the
+underlying function. So lifting supplies no monotone leverage on slices: a slice lower bound obtained this way is
+exactly a general lower bound (formula depth beyond Hastad's ~3 log n, i.e. KRW-type statements). Together with F147
+(approximation method) both families of monotone techniques reduce, on slices, to the general problem. Bearing: direct
+(negative), explains Wegener's remark for the two modern technique families.
