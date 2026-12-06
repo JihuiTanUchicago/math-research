@@ -725,3 +725,10 @@ Note on C1121 (round 1122): answered in the weaker form needed for the bound: k-
 
 ## C1122 (round 1122): the last O(log log n) NOT gates
 R257 handles log2 n - O(log log n) NOT gates for CLIQUE(m, (log m)^3) by reducing to an OR of disjoint copies of CLIQUE(R, k) with R = polylog m. Is there a monotone function f (or a restriction of CLIQUE) for which the analogue of Lemma D halves the residual instance while the final instance keeps superpolynomial monotone complexity in the ORIGINAL input size n with only n^o(1) inputs per remaining NOT gate budget? Concretely: can the residual 2 log2 R NOT gates be reduced to o(log log n), e.g. by blocks of size R = (log m)^(1+o(1)) with a monotone lower bound for CLIQUE(R, k) still superpolynomial in m (needs k >> log^2 m / log R ... impossible with Alon-Boppana's k <= R^(2/3)), or by a monotone lower bound stronger than Alon-Boppana at polylog input size?
+
+## C1135 (round 1135): monotone correlation under biased product measures
+Find a monotone f in NP, balanced under a product distribution mu, with correlation n^(-c), c > 1/2, with all poly-size
+monotone NC1 circuits under mu. By Rossman's transfer (Lemma AV2, proofs/AVG_NEGATION_CLAUDE.md Section 3) this gives
+average-case NC1 lower bounds against (c - o(1)) log2 n NOT gates, beyond Rossman's 1/2; the Poincare cap (Lemma AV3)
+shows c <= 1 + o(1) is the limit (consistent with Fischer). Uniform-measure correlation is >= Omega(log n/sqrt n)
+(O'Donnell-Wimmer), so the measure must be biased.

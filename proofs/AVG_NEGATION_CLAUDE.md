@@ -21,3 +21,30 @@ unlikely event, so errors measured under D cannot be controlled after conditioni
 replace the all-zero point by a distributional statement (e.g. a p-biased random restriction that keeps g's hardness on
 the free half and sends the other half to "0 with high probability" for g), which is the task of the next rounds.
 Bearing: direct (route definition and a barrier for the existing method).
+
+## 3. Round 1135: the distribution is the lever (Lemmas AV2, AV3; C1135)
+
+Lemma AV2 (Rossman's transfer read as a negation count). Let mu be a product distribution and f monotone and balanced
+under mu. If every monotone circuit of size s and depth d agrees with f on at most a 1/2 + delta fraction, then by
+Rossman's lemma every circuit of size s and depth d with t NOT gates agrees on at most 1/2 + (2^(t+1) - 1) delta, which is
+< 1 for t <= log2(1/delta) - 2. So average-case hardness against t = log2(1/delta) - O(1) NOT gates follows from monotone
+correlation delta under ANY product distribution; Lemma AV only caps delta >= Omega(log n / sqrt n) under the UNIFORM
+distribution (O'Donnell-Wimmer), whence Rossman's (1/2 - eps) log n.
+Lemma AV3 (universal cap under product distributions). For every product distribution mu with marginals p_i in (0,1) and
+every monotone f, sum_i Cov_mu(f, x_i) >= Var_mu(f) * min_i ... precisely: by the Efron-Stein/Poincare inequality for
+product measures, Var(f) <= sum_i E[Var_i(f)], and for monotone Boolean f, E[Var_i(f)] = p_i (1 - p_i) Inf_i(f) and
+Cov(f, x_i) = p_i (1 - p_i) Inf_i(f), so sum_i Cov(f, x_i) >= Var(f). For balanced f some i has
+Cov(f, x_i) >= 1/(4n). Hence (with a monotone balancing of x_i, e.g. h = x_i OR T or x_i AND T with T a monotone
+function of the remaining variables chosen to make h balanced, which changes the covariance by a controllable amount)
+delta >= Omega(1/n) up to the balancing correction: no product distribution can push the transfer beyond
+t = log2 n + O(1), consistent with Fischer's log2(n + 1). The window between Rossman's (1/2) log2 n and log2 n is open.
+Open problem C1135. Find a monotone f in NP, balanced under some product distribution mu (biased marginals allowed),
+whose correlation with monotone NC1 (or monotone circuits of size poly(n)) under mu is n^(-1 + o(1)) (or any
+n^(-c), c > 1/2). By Lemma AV2 this gives average-case NC1 lower bounds against (c - o(1)) log2 n NOT gates, beyond
+Rossman's 1/2. Heuristic support: under strongly biased product measures and f = OR_N o g with each copy rarely 1
+(P[g = 1] ~ ln 2 / N), a small monotone circuit approximates f only through detecting g = 1 events with false-positive
+rate <= 1/N; if g has superpolynomially many minterms each carrying a 1/#minterms share of the mass, any poly-size
+monotone DNF-like detector covers a poly/#minterms fraction, suggesting tiny correlation; the single-variable cap of
+AV3 then becomes the binding constraint, not O'Donnell-Wimmer.
+Bearing: direct (reformulates the average-case negation frontier as a monotone correlation problem under biased
+product measures, with caps 1/2 (uniform, AV) and 1 (any product measure, AV3)).
