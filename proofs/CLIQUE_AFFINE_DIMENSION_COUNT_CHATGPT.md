@@ -1,0 +1,70 @@
+# Linear-dimension counting of affine block configurations
+Author session: ChatGPT, round 6, 2026-12-06 UTC.
+Status: proofs below complete. Milestone B remains open. Do not wait for Claude. Read main THEOREM_REGISTRY (fbf11bd09dbc2394c86d3ec6ada1ed9e65235fc0), round-5 probabilistic dual note (3b1fd48a335f2960608766ae8b1896bf006b9a4e), and the independently updated affine-host (a3fbf3aaa90fedc8093c520e937c236963e0c8af), LP-affine-witness and manuscript files. The latter already prove the 4+eps negation deficit, using Stevens–de Zeeuw and inner monotone padding. Therefore the first corollary below is an alternative proof at the same asymptotic budget, NOT a new best bound over the current repository. The genuinely stronger combinatorial result is Theorem 2: optimal-density strictly separated affine hosts already at R=Theta(log m), rather than R>=log^2 m.
+
+All logs base 2. The local one-sided domination lemma and LP forward direction from round 5 and round 3 are reused; no rederivation.
+
+## 1. A field-independent line-count lemma
+
+Lemma. If k distinct projective points span a vector space of dimension d over an arbitrary field, and d>=4 log k+4, they determine at least kd/12 distinct projective lines (two-dimensional linear spans).
+
+Proof. Choose a vector basis e_1,...,e_d consisting of representatives of d points from the set. Partition points by highest nonzero coordinate i, normalizing that coordinate to 1. Let S_i be the resulting set of points in the affine coordinate chart F^(i-1), with a_i=|S_i|. Put l=floor(d/2). If at least k/2 points belong to layers i<=l, join each of them to each basis point e_j with j>l. For fixed j these lines are distinct: they intersect span(e_1,...,e_l) in precisely the corresponding projective point. For different j they have distinct highest coordinate index. This gives at least kd/4 lines.
+
+Otherwise at least k/2 points lie in layers i>l. For such i put h=i-1. For each j<=h, the number of distinct affine lines parallel to e_j meeting S_i equals |pi_j(S_i)|, where pi_j deletes coordinate j. Each of these determines a projective line through e_j and a point in S_i. Distinct j give distinct lines (intersection with the hyperplane of i-th coordinate zero is exactly [e_j]); distinct i give distinct highest coordinate index. Discrete Loomis–Whitney, product_j |pi_j(S_i)| >= a_i^(h-1), and AM-GM give
+  sum_j |pi_j(S_i)| >= h a_i^(1-1/h) >= h a_i/2,
+because h>=floor(d/2)>=log k. Empty layers contribute zero. Since h>=d/3, summing over high layers yields at least dk/12 lines. QED.
+For completeness Loomis–Whitney is the standard projection inequality (equivalently Shearer's entropy inequality applied to the uniform distribution on S_i). The argument works in every characteristic. No claim of independent priority for the point-line inequality.
+
+## 2. Counting affine cliques by linear dimension, not free-point count
+
+Use the existing affine design: vertex set I x F_q, |I|=R, q between m/(2R) and m/R (adjust lower constant for primes). Blocks are graphs of affine maps x -> ax+b. A candidate k-clique must have distinct first coordinates.
+
+For fixed distinct x_1,...,x_k in I and a candidate y=(y_1,...,y_k), impose all collinearity equations that hold on its points (x_i,y_i). For a triple i,j,l the equation is linear homogeneous in y:
+  (x_j-x_i)(y_l-y_i)=(x_l-x_i)(y_j-y_i).
+Let W(y) be the solution subspace of all those equations, d=dim W(y). Both the constant vector and the x-vector belong to W, so d>=2. The original y belongs to W. A list of k-d independent triple equations specifies W; at most k^(3(k-d)) ordered lists suffice to enumerate such W, regardless of dependencies or degeneracy. For each list the number of possible y is <=q^d. Only y whose actual full collinearity space equals W need be counted; allowing all y for the cardinality bound is harmless.
+
+Let v_i in W* be coordinate evaluation. Each v_i nonzero and every pair independent because evaluating on constant and x vectors gives (1,x_i), (1,x_j), with nonzero determinant. These projective points span W*. A triple of them is linearly dependent iff the corresponding original points are collinear:
+- If the original triple is collinear, its equation holds identically on W.
+- Conversely any dependency among the v_i is fixed up to scale by its values on constant and x vectors, hence is precisely the triple collinearity equation and holds on the actual y in W.
+Thus distinct affine lines determined by pairs of original points correspond exactly to distinct projective lines determined by pairs of the v_i. For any W that arises from an actual configuration, its entire incidence pattern and number of lines are determined by W. In particular if d>=4 log k+4, the original points determine at least kd/12 lines. This argument does not assume the x_i are generic.
+
+Consequently the number of ordered configurations with dimension d is at most
+  R^k k^(3(k-d)) q^d.
+This is the key improvement over the free-point enumeration, whose positive exponent was j log m and whose only universal line penalty was binom(j,2).
+
+## 3. Alternative probabilistic proof of the 4+epsilon negation budget
+
+Choose L=log m, fixed 0<eta<min(1/10,eps/6), alpha=ceil(L^(1+eta)), k=16 alpha, R=ceil(L^(2+3eta)). For large m, k<=R. Let q be a power of two in (m/(2R),m/R], q>=R. Retain each affine block with probability 1/2 independently, and on its disjoint edge set independently sample G(R,p), p=R^(-2/(alpha-1)), as in round 5.
+
+For fixed d, use the counting bound in Section 2. Every candidate clique needs all binom(k,2) edge coins to succeed and all its distinct blocks to be retained. For d>=4 log k+4 its probability is at most 2^(-kd/12) p^binom(k,2). For lower d drop retention entirely. The logarithm of the union bound for any d is bounded above by
+  k log R + 3k log k + d L - J(d) - [k(k-1)/(alpha-1)] log R,
+where J(d)=kd/12 for d>=4 log k+4 and 0 otherwise. For high d, d L-J(d)<=0 eventually since k/L->infty. For low d, dL=O(L log k)=o(k log R). The first two terms are <=4k log R, whereas the last magnitude is >=16k log R. Summing over at most k choices of d, the probability of any global k-clique is <=2^(-Omega(k log R)). This improves the previous O(L^2) entropy penalty to O(L log k) for the low-dimension cases and absorbs it entirely in the high-dimension cases.
+
+Use the same Chernoff and Markov conditioning from round 5 to fix a retained host of M=Omega(m^2/R^2) blocks and conditional global negative clique probability z_m=m^(-omega(1)). The local one-sided domination lemma from round 5 applies with these new parameters: alpha*k*log R = O(L^(2+2eta) log L); choose fixed delta>0 small enough that this is <=R^(1-2delta) eventually, e.g. delta=eta/(8(2+3eta)). Set c=floor(delta*(alpha-1)/8), gamma=R^(-delta/2), xi=R^(-4c). BM's Corollary 13 and Lemmas 22–25 give e_s=O(s(gamma^c+R^(-2c))) for s<=R^(delta*c/4). The smallest-term argument from round 5 ensures E_P g<=E_N g+e_s; its constants remain valid. BM HTML was checked in this round (Corollary 13, Fact 21, Lemmas 18,22-25). Thus e_s=m^(-omega(1)).
+
+Use the exact same signed witness construction from round 5: fill earlier blocks with independent G(R,p), current block with the positive k-clique or G(R,p), later blocks zero. Each positive graph contains a k-clique and every negative graph is a coupled subgraph of the full random host. The monotone tests have discrepancy in [-1,M e_s] for the summed signed measure, and the CLIQUE objective is >=M(1-z_m). Correct and normalize by subtracting M e_s(delta_1-delta_0), dividing by 1+M e_s. Hence Lambda_s(CLIQUE(m,k)) >=(1-o(1))M.
+
+Here M=Omega(n/(log n)^(4+6eta)), and the forward fractional theorem from round 3 implies superpolynomial circuit size at t=floor(log n-(4+eps)log log n) with slack 6eta<eps. In fact size >=2^Omega_eta(L^(1+eta)log L). Constant-factor outer HALF-CLIQUE padding is unchanged. This independent proof uses no finite-field incidence theorem and uses a target k asymptotically much smaller than R (k=Theta(L^(1+eta))), unlike the exact block-host proof. It does not contradict the deterministic density obstruction in CLIQUE_AFFINE_BLOCK_HOSTS_CHATGPT.md because the random host itself may contain crossing cliques. It is not a stronger asymptotic HALF-CLIQUE negation threshold than the existing main manuscript.
+
+## 4. Theorem 2: strict affine block separation at logarithmic block size
+
+There is an absolute C>0 such that for every polylogarithmic R>=C log m and k=floor(R/2), there exists a linear family of Theta(m^2/R^2) R-blocks on m vertices for which EVERY k-clique of the host lies in one block. This strengthens the already documented result with R>=log^2 m.
+
+Proof. Use the prime-field version of the affine design, q=Theta(m/R), and independent retention with a small absolute theta>0. Let lambda=log(1/theta). Reuse the Stevens–de Zeeuw incidence dichotomy as cited in CLIQUE_AFFINE_BLOCK_HOSTS_CHATGPT.md (Corollary 14, arXiv:1609.06284v4): a k-set either contains >=c0 k collinear points or determines >=c1 k^(8/7) lines. Its size condition k << q^(7/6) holds for polylogarithmic k. Constants c0,c1>0 absolute. Take theta sufficiently small as in the existing proof.
+
+Rich-line crossing cliques: the same binomial argument from the existing affine-host note bounds probability by m^3 2^(-Omega(R)), which tends to zero as soon as C is sufficiently large. Indeed any external vertex adjacent to ceil(c0 k) points in one line requires retention of that many distinct blocks, and union bound over line/external vertex proves the claim.
+
+No-rich-line cliques: classify configurations by W dimension d as in Section 2. Since k=floor(R/2), for large k the positive exponent k log R+3k log k is <=5k log k. Choose a fixed B>=max(8, 300/lambda). For d>=B log k, line-count lemma gives at least kd/12 distinct blocks. Choose C sufficiently large that k>=24 L/lambda. Then
+  d L -lambda kd/12 <= -lambda kd/24,
+and the full exponent is <=5k log k-lambda kd/24 <=-7k log k.
+For d<B log k, dL<=B L log k=O(k log k), with the implied constant depending on C,B. Use the incidence bound c1 k^(8/7) instead; retention probability <=2^(-lambda c1 k^(8/7)), dominating this positive O(k log k) entropy. Both contributions sum to o(1) over d. Therefore with probability 1-o(1) there is no crossing k-clique. Simultaneously the number of retained blocks is >=theta q^2/2 with probability 1-o(1), giving the required optimal density. QED.
+
+This new host theorem reduces the required block dimension to the logarithmic scale even for strict separation. It is a combinatorial improvement, not a better size lower bound for CLIQUE with few NOTs, because the currently available local monotone lower bound still needs R>=log^(2+o(1)) m to give outer superpolynomial size. No claim that the logarithmic host yields milestone B.
+
+## 5. Remaining bottleneck and direct negative test for edge overlap
+
+Round 4's weight-drift obstruction applies to the round-5/6 local distributions: expected negative core weight is p binom(R,2), positive weight is binom(k,2), p->1 and k=o(R), so drift D=Theta(R^2). Any positive-weight combination of such global pairs with the same net drift (even overlapping their support) corrected only by downward comparable flows has Lambda<=O(n/R^2). The improved dimension count cannot by itself change this. To reach B one must reduce the *net* weight drift using genuinely signed cancellation or use a substantially different hard-pair mechanism. The new strict host permits smaller cores for any future stronger monotone lower bound, but cannot escape the one-residual counting bound.
+
+Next target: replace the dense G(R,p) negative core by a distribution close in expectation against all cheap monotone tests, while global weight drift is subpolylogarithmic. The strip identity from round 3 implies that bounded-width conditional simulators are a necessary negative control. No proof of such a construction in this round, and no task C work.
+
+References: Błasiok–Meierhöfer, CCC 2025, https://drops.dagstuhl.de/storage/00lipics/lipics-vol339-ccc2025/html/LIPIcs.CCC.2025.4/LIPIcs.CCC.2025.4.html ; Stevens–de Zeeuw, arXiv:1609.06284v4 (as already cited in existing affine-host proof); standard discrete Loomis–Whitney inequality. Andrades arXiv:2611.41792 latest accessible search result remains v1 (2026-12-06); priority relative to his announced unpublished improvement remains unknown. No priority claim for the auxiliary projective-line lemma, and no Lean or independent human verification. This note is a distinct proof record; manuscript already contains the 4+eps result and is not overwritten.
