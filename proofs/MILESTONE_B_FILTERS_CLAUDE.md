@@ -2072,6 +2072,10 @@ Revealing N_R(u) one vertex at a time, nu(no vertex of N_R(u) has label c) >= (1
 dense parts unused on N_R(u) is >= q (1 - 2/q)^(d_u). Every such labelling is admissible for the host density with u in
 an unused part, with weight multiplied by (p/eps)^(d_u) (the d_u edges at u); averaging over b as in Lemma DOM,
 t_R(host) >= (1/q) E_nu[#unused] (p/eps)^(d_u) t_R(planted) >= (1 - 2/q)^(d_u) (p/eps)^(d_u) t_R(planted). []
+[Auditor, run 72: no gap found (503 random rooted patterns, d_u up to 5, q = 3..6, 0 violations). The chain step is
+valid because the event {x_1, ..., x_(i-1) != c} is measurable with respect to the other vertices, so
+nu(x_i = c | that event) is an average of nu(x_i = c | rest) <= 1/(q/2 + 1) < 2/q. The Lemma needs q >= 3 and
+t_R(planted) > 0 (else trivial); 'degree in R' counts the edges to the roots.]
 Together with DOM (R277) this covers every rooted pattern except those in which some neighbour of u has degree > q/2;
 the same argument applied to the endpoint b in Lemma UNI extends R278 to all patterns in which every edge has an endpoint
 whose neighbours have degree <= q/2. What remains are patterns with two adjacent vertices of degree > q/2 next to the
@@ -2137,6 +2141,11 @@ Proof. As Lemma SP: given pi, |X cap B| is the sum of Bin(h1, p) (dense-dense pa
 at most the point mass of each summand; the Beta integral gives <= 1/(Delta (h1 + 1)) for the first and, substituting
 s = rho p, <= 1/(rho Delta (h2 + 1)) for the second, so the point mass is <= 2/(rho Delta (h1 + h2 + 2)). The planted
 pair lies in B with probability e_B(a)/|G_a| independently of X given pi. []
+[Auditor, run 72: GAP in this proof, repaired; the statement is proved with the constant 4 in place of 2 (and holds
+with constant 1 on an exact grid). The step 'point mass of the sum <= point mass of each summand, then Beta integral'
+does not follow: given p the bound is sup_j Pr[Bin(h1, p) = j], where the maximising j depends on p, and
+int_0^1 sup_j Pr[Bin(h, p) = j] dp is of order h^(-1/2), not 1/(h + 1) (0.1505 against 0.0154 at h = 64); the two
+summands are independent only given p. Correct argument: see Auditor Lemma PM in 'Auditor revision (run 72)' below.]
 Computation (experiments/s41/r1191_probes_spw.py, output r1191_out.txt; iid labels, m = 200, q = 10, w_a = 0.3, 3000
 labellings each): graph ratio R(B) = n E_pi[e_B(a)/(1 + |B cap H_pi|)] / |G_a| for cliques on U, |U| = 2..60: 0.974,
 1.755, 1.585, 1.289, 1.253, 1.184, 1.165; stars t = 1, 5, 20, 100: 1.071, 1.337, 1.505, 1.343; K_(s,s), s = 5, 20, 50:
@@ -2148,6 +2157,10 @@ edges as on pairs inside part a. The fixed-pair test [deg v >= theta] OR [deg u 
 Pr[v, u in a] / |G_a| = 2/m^2 (1 + o(1)) = O(1/n); OR over pairs is identically 1 (dense endpoints pass the gate);
 AND over a set S of pairs is 0 as soon as one pair of S lies in a, and flips only if exactly one does and e is that pair,
 so its discrepancy is <= |S| w_a^2 (1 - w_a^2)^(|S| - 1) / |G_a| = O(1/n). So gated-pair tests stay at the B-scale.
+[Auditor, run 72: MINOR. The product formula assumes that the events 'pair inside a' are independent over S (true for
+pairwise disjoint pairs only) and an ideal gate (theta separates the degrees of part a from the dense ones). The
+conclusion does not need it: the AND flips only if e is in S, so the discrepancy is <= Pr[exactly one pair of S
+inside a] / |G_a| <= 1/|G_a| = O(1/n) under the ideal gate.]
 Bearing: direct (the probe layer transfers to SPW at the B-scale; together with R277-R279 the local and single-probe
 layers on SPW are covered; remaining: dense cores at both endpoints, probe compositions (R267-type), DNF parameters).
 
@@ -2270,6 +2283,11 @@ the iid-label limit) it is at most C_UNI times the Russo-weighted average host c
 (1/n_beta) sum_j beta_j E[#terms completed by j]. By Russo's formula for the count N = #satisfied terms (a sum of
 products of independent indicators), sum_j beta_j E[#terms completed by j] = d lambda/dp. Averaging over p uniform on
 [p0, p1] gives (1/Delta) (lambda(p1) - lambda(p0)) <= lambda(p1)/Delta. []
+[Auditor, run 72: no gap found, with one MINOR: the comparison with C_UNI holds up to a factor 1 + o(1) (|G_a| is
+replaced by its mean w_a^2 C(m, 2), and n_beta by C(m, 2) norm), and uses rho <= 1 as in R278. Checked: (i) the bound
+by completed terms; (ii) the planted and host creation counts of one term are exactly the numerator and denominator
+of C_P of Section 48 after dividing by C(m, 2); (iii) Russo: d lambda/dp = sum_t sum_{ab in T_t} E_L[beta_ab(L)
+Pr(T_t - ab in X | L)], with 'completed by j' NOT requiring j absent; (iv) C_P does not depend on p.]
 Consequence. For DNFs with lambda = polyloglog(n) the B-target holds on SPW, with no spreadness parameter at all
 (omega, kappa, pi of R282 are not needed). The remaining DNFs are those with Pr[D = 0] bounded below but lambda large,
 i.e. with strongly positively correlated (overlapping, sunflower-like) terms.
@@ -2291,6 +2309,11 @@ Proof. D(X + e) - D(X) <= #{g : E_g created by e}; take expectations, compare pl
 (constant C_g), and use Russo's formula for N = sum_g 1[E_g]: sum_j beta_j E[#groups created by j] = d Lambda / dp
 (for a monotone event, the pivotal probability along j equals the creation probability at X_j = 0 times (1 - p_j),
 and (1 - p_j) >= 1 - p1 is absorbed in the constant); integrate over p. []
+[Auditor, run 72: no gap found; MINOR on the parenthesis. With 'creation' defined as in the statement (E_g(X) = 0,
+E_g(X + j) = 1), sum_j beta_j Pr[E_g created by j] = sum_j beta_j (1 - p_j) Pr[j pivotal] <= d Pr[E_g]/dp, which is
+the direction needed, so nothing has to be absorbed and the inequality is exact with C_g as defined (sup over p in
+[p0, p1]). The price is elsewhere: for singleton groups this C_g is the C_P of R278 divided by an average of
+1 - p_j, so 'C_g <= C_UNI' in the next paragraph should read C_g <= C_UNI/(1 - p1).]
 The two extremes: singleton groups give LAM (R283) with C_g <= C_UNI and Lambda = lambda; one group (E = D) gives
 Lambda <= 1 and C_g = the (*) constant of D itself. So C1196 is the choice of an intermediate grouping with both small:
 sunflower groups E_i = K_i AND (OR_j P_ij) have Lambda = sum_i Pr[K_i and some petal] (smaller than lambda by the mean
@@ -2342,3 +2365,32 @@ Bearing: direct (locates the DNF obstruction precisely: the per-level loss must 
 bounds do not give).
 Literature: Alweiss, Lovett, Wu, Zhang (sunflowers, spread lemma); Rao (coding for sunflowers); Frankston, Kahn,
 Narayanan, Park (spread families and thresholds); Harris and Janson inequalities (already in LITERATURE.md).
+
+## Auditor revision (2026-12-06, second AI audit, run 72)
+Scope: Sections 49 to 56 (rounds 1190 to 1197). Original text kept; annotations are marked '[Auditor, run 72: ...]'.
+Script: audits/scripts/audit_r1190_r1197_spw.py (modes hd, sp2, sup). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md.
+1. Lemma SP2 (R280): GAP in the proof (a supremum over the point was taken inside the integral over p), repaired.
+   Auditor Lemma PM (point mass of a sum of Bernoulli variables with proportional parameters). Let X_1, ..., X_h be
+   independent given p with Pr[X_i = 1] = c_i p, rho <= c_i <= 1, S = sum X_i. Then for every k,
+     int_0^1 Pr_p[S = k] dp <= min( 1/k , 1/(rho (h - k)) ) <= (1 + rho)/(rho h) <= 4/(rho (h + 1))   (h >= 1).
+   Proof. Let F_k(p) = Pr_p[S >= k] and S^(i) = S - X_i. Then dF_k/dp = sum_i c_i Pr[S^(i) = k - 1] >= 0.
+   (i) k Pr[S = k] = sum_i Pr[X_i = 1, S = k] = p sum_i c_i Pr[S^(i) = k - 1] <= F_k'(p), so the integral is
+   <= (F_k(1) - F_k(0))/k <= 1/k. (ii) (h - k) Pr[S = k] = sum_i Pr[X_i = 0, S = k] <= sum_i Pr[S^(i) = k]
+   <= (1/rho) F_(k+1)'(p), so the integral is <= 1/(rho (h - k)). If k >= rho h/(1 + rho) use (i), otherwise
+   h - k > h/(1 + rho) and use (ii). For h >= 1, 1/h <= 2/(h + 1). []
+   Consequence: Lemma SP2 holds as stated with 4 in place of 2 (for h = 0 the point mass is <= 1 <= 4/rho); every use
+   of R280 is at the level O(1/(rho Delta n)) and is unaffected. Exact check (Fractions; rho in {1/10, 1/4, 1/2, 3/4,
+   9/10, 1}, h1, h2 <= 12, all k: 13176 cases): Lemma PM holds, and rho (h + 1) int_0^1 Pr[S = k] dp <= 1 in every
+   case, so the stated constant 2 (even 1) is numerically true but not proved. Not rechecked: the graph ratios R(B) of
+   r1191 (the SPW analogue of Claim GR is numerical only, as the text says).
+2. Lemma HD (R279): no gap found (annotation in Section 49). The extension of R278 claimed after the proof is correct
+   in the form C_P <= (norm/(w_a (1 - w_a))) max_b rho^(d_b - 2) (1 - 2/q)^(-(d_b - 1)), bounded for rho <= 1 - 2/q.
+3. Section 51 (SUB2, MS2, R281): the sprinkling rates were rederived (dense q', sparse-dense rho q'(1 - p)/(1 - rho p),
+   exact shift to p + q'(1 - p), no second-order remainder; each absent pair enters with probability >= rho q'(1 - p1));
+   the shift bound E[g(Z) - g(X)] <= q'(1 - p0)/Delta is the total variation of the two uniform laws. No gap found in
+   these steps; the proof of Theorem MS (Section 34) on which MS2 rests was not reread in this pass.
+4. Section 54 (Theorem DNF-SPW, R282): the reduction to JH and UNI was read, not rederived (it inherits the repaired
+   JH (b) and the 1 + o(1) of item 5). Sections 52, 53: computations, not rerun.
+5. Lemma LAM (R283) and Lemma GRP (R284): no gap found; MINOR annotations in Sections 55 and 56 (1 + o(1) in the
+   iid-label limit; the factor 1/(1 - p1) belongs to the singleton comparison, not to the Russo step).
+

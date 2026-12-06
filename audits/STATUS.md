@@ -143,7 +143,8 @@ that is not an auditor commit.
 | 26c-41 | MILESTONE_B_FILTERS_CLAUDE.md Sections 35 to 41 (rounds 1176 to 1182: Lemmas HYB, RC, F160, F161, CF-sparse, LR, F162, SC, F163, C1179, GATE, BR = R270, UBP = R271, (*)_s) | done | 2026-12-06 | blob ba99350 before the auditor revision of run 70 (a6ebe84, HEAD af4bc68) | Lemmas RC, BR, UBP, F161, reduction of Section 38: no gap found. ERROR in the consequences of R270 (count circuit of P_N has size n^(N + k - 2), not n^(O(N)); no cap on (*) for k -> infinity) and GAP in (*)_s of R271; ERROR in Lemma GATE's parenthesis (C_P < 3); MINOR in LR, SC, HYB, F163. New auditor Lemma LD (C_P bounded for low-degree patterns) | Lemma LD second reading; a monotone circuit of size n^(o(k)) with the bridge mechanism; r1180 not re-run |
 | 26c-42a | MILESTONE_B_FILTERS_CLAUDE.md Section 42 (round 1183: first-order DNF formula, regime correction of R270, Lemma SPARSE = R272) | done | 2026-12-06 | blob 174064a (dfc3f93) | Lemma SPARSE: gap repaired (denominator not positive in general; auditor Lemma SPARSE': C_P <= 8 for d <= q/2, q - d >= 2, all alpha); (a) MINOR; (b) no gap found | SPARSE' second reading; conjecture C_P <= 1 for d <= q/2 |
 | 26c-42b | MILESTONE_B_FILTERS_CLAUDE.md Sections 43 to 48 (rounds 1184 to 1189: SF R273, JH R274, LCT R275, GRAM R276, DOM R277, UNI R278) | done | 2026-12-06 | blob e926d4cf6d before the auditor revision of run 71 (HEAD a4a4352) | R273 OPEN GAP (auditor Lemma SF' covers core directions and petal pairs with a free endpoint); R274(b) constant wrong, repaired (kappa); R276(b) needs mu on adjacent parts; R275 host bound off by q, F165 stands; R277, R278 no gap found | machine check of SF'; petal pairs inside V(K); SPW versus non-pattern tests |
-| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 48 (rounds from 1190: Section 49 Lemma HD R279) and STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-42c | MILESTONE_B_FILTERS_CLAUDE.md Sections 49 to 56 (rounds 1190 to 1197: HD R279, SP2 R280, MS2 R281, DNF-SPW R282, LAM R283, GRP R284) | done | 2026-12-06 | blob d031fd90f8 before the auditor revision of run 72 (HEAD 7144aa5) | R280 gap repaired (auditor Lemma PM, constant 4; constant 1 numerically); R279, R281, R283, R284 no gap found; R282 read only | proof of 1/(rho (h + 1)); SPW Claim GR; Theorem MS reread; R282 rederived |
+| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 56 (rounds from 1198) and STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
 | 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
@@ -1110,5 +1111,19 @@ that is not an auditor commit.
   the wrong way: every Janson-type lower bound needs y <= 1/2 or the product itself; (3) for any average host
   influence under p-mixing use Russo exactly (E_p sum = jump/Delta) instead of simulating rare critical events.
   Next: row 26c-42 (Section 49 and later rounds) first, then row 26c-34 (ChatGPT notes, two per run; start with
+  MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row
+  26c-5 and items 27 to 29.
+- 2026-12-06, run 72: new since run 71: rounds 1191 to 1197 (item 61 closed, item 62: R280 to R284) and no new
+  ChatGPT note audited. One file (eight sections). Row 26c-42c: Lemma SP2 (R280) proof GAP (supremum over the point
+  taken inside the p-integral), repaired by auditor Lemma PM (constant 4 instead of 2; exact grid says 1); HD, SUB2 /
+  MS2 steps, LAM, GRP no gap found (four MINOR annotations); DNF-SPW read only. Short entries appended to AUDIT.md,
+  CHANGELOG.md, THEOREM_REGISTRY.md. Script: audits/scripts/audit_r1190_r1197_spw.py (modes hd, sp2, sup; reusable:
+  pmf_polys(h1, h2, rho) = exact pmf of Bin(h1, p) + Bin(h2, rho p) as polynomials in p, integ()).
+  Setup: repository already cloned; 'git checkout -B main origin/main' (local main had unrelated history: origin/main
+  was rewritten before this run, 50 commits at start); add_repo not available.
+  Lesson: (1) 'the point mass of a sum is at most that of a summand' holds only conditionally on the mixing parameter;
+  after integrating, use d/dp Pr[S >= k] (Russo) instead; (2) when a note says a factor is 'absorbed', check the
+  direction of the inequality first.
+  Next: row 26c-42 (Section 57 and later rounds) first, then row 26c-34 (ChatGPT notes, two per run; start with
   MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md), then SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row
   26c-5 and items 27 to 29.

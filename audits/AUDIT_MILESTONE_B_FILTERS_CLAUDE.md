@@ -505,3 +505,47 @@ repaired (statements corrected). R273: second AI audit: OPEN GAP (repaired excep
 What a later pass should look at: (1) Section 49 (Lemma HD) and later rounds; (2) machine check of auditor Lemma SF'
 on a small exact model; (3) a proof or counterexample for sunflowers with petal pairs inside V(K); (4) SPW against
 tests that are not pattern counts (the only evidence so far is first order).
+
+## Pass of run 72 (2026-12-06): Sections 49 to 56 (rounds 1190 to 1197)
+
+Audited state: blob d031fd90f8 of proofs/MILESTONE_B_FILTERS_CLAUDE.md (HEAD 7144aa5, before the auditor revision of
+run 72). Scope: Sections 49 (HD, R279), 50 (SP2, R280, gated pairs), 51 (SUB2, MS2, R281), 54 (DNF-SPW, R282),
+55 (LAM, R283), 56 (GRP, R284) read line by line; Sections 52, 53 (computations) read only, scripts not rerun.
+Not reread: Theorem MS (Section 34) under MS2; Lemma JH under R282 (audited in run 71).
+
+Findings.
+- Lemma HD (R279): OK. Conditional law of a neighbour x of u given all other labels: part 0 excluded (u is in part 0),
+  uniform on the dense parts not used by the other neighbours of x, at least q - (deg x - 1) >= q/2 + 1 of them. The
+  product (1 - 2/q)^(d_u) follows by conditioning on events of the other vertices. Host transfer and symmetry as in DOM.
+  Extension of UNI after the proof: correct, constant (norm/(w_a (1 - w_a))) rho^(d_b - 2) (1 - 2/q)^(-(d_b - 1)).
+- Lemma SP2 (R280): GAP in the proof, repaired. The author bounds the point mass of Bin(h1, p) + Bin(h2, rho p) given p
+  by the maximal point mass of one summand and then applies the Beta integral, which is valid for a FIXED point only;
+  the integral of the supremum is of order h^(-1/2). Auditor Lemma PM (written in the proof file): for independent
+  Bernoulli(c_i p), rho <= c_i <= 1, int_0^1 Pr[S = k] dp <= min(1/k, 1/(rho (h - k))) <= (1 + rho)/(rho h), by
+  k Pr[S = k] <= d/dp Pr[S >= k] and (h - k) Pr[S = k] <= (1/rho) d/dp Pr[S >= k + 1]. So SP2 is proved with constant
+  4 instead of 2; exact grid: constant 1 suffices in all 13176 cases (stated constant true numerically, unproved).
+- Gated-pair tests (Section 50): MINOR (independence over S and ideal gate assumed in the displayed formula; the O(1/n)
+  conclusion needs only Pr[exactly one] <= 1).
+- SUB2 / MS2 (R281): the rates and the shift were rederived: OK. Scope limit: Theorem MS not reread.
+- Theorem DNF-SPW (R282): read only; inherits kappa of run 71 and the 1 + o(1) below.
+- Lemma LAM (R283): OK; MINOR: 1 + o(1) from |G_a| and n_beta in the iid-label limit; rho <= 1.
+- Lemma GRP (R284): OK; MINOR: the (1 - p_j) factor goes in the favourable direction in the Russo step, and reappears
+  as C_g <= C_UNI/(1 - p1) for singleton groups.
+
+Tests (audits/scripts/audit_r1190_r1197_spw.py, about 1 minute in total):
+
+    $ for m in hd sp2 sup; do python3 audit_r1190_r1197_spw.py $m; done
+    HD: 503 patterns, max d_u 5, 0 violations, max (ratio/bound) = 0.8000
+    SP2: 13176 cases (rho, h1, h2 <= 12, k): auditor bound min(1/k, 1/(rho(h-k))) holds, max ratio 0.9600
+         max of I*rho*(h+2)/2 = 0.7500 at (Fraction(1, 1), 0, 1, 0) (<= 1 means the stated constant 2/(rho(h+2)) holds on the grid)
+         max of I*rho*(h+1)   = 1.0000
+    h =    4: int max_j Pr[Bin(h,p)=j] dp = 0.5021, 1/(h+1) = 0.2000, ratio 2.5
+    h =   16: int max_j Pr[Bin(h,p)=j] dp = 0.2858, 1/(h+1) = 0.0588, ratio 4.9
+    h =   64: int max_j Pr[Bin(h,p)=j] dp = 0.1505, 1/(h+1) = 0.0154, ratio 9.8
+    h =  256: int max_j Pr[Bin(h,p)=j] dp = 0.0769, 1/(h+1) = 0.0039, ratio 19.8
+
+Verdict. R279, R281 (steps specific to SPW), R283, R284: second AI audit: no gap found. R280: second AI audit: gap
+repaired (constant 4, Lemma PM). R282: not independently rederived.
+What a later pass should look at: (1) rounds after 1197 (Section 57 on); (2) a proof of the constant 1/(rho (h + 1))
+in Lemma PM; (3) the SPW analogue of Claim GR (numerical only); (4) Theorem MS (Section 34) reread against MS2;
+(5) R282 rederived from JH with the label-dependent weights; (6) STATUS_ROUTE_B_CLAUDE.md and JOINT_MILESTONE_B.md.
