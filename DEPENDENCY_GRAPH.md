@@ -689,3 +689,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R271 <- definition of C_P (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 40), R270 (for the two-sided statement); bears on Lemma COMP (*), C1179.
 - R272 <- definition of C_P (Section 40), Lemma ID, Gibbs-measure local marginal bound (elementary; cf. arXiv:2408.04727); corrects the scope of R270 consequence (2).
 - R273 <- Lemma ID, auditor Lemma SPARSE' (audit run 70; R272 as repaired), Lemma GATE (Section 39); Theorem CT60 <- R268, R272/SPARSE', R273, Lemma COMP, Section 38 reduction, C1179 (assumption), ChatGPT reduction to milestone B (premise).
+- R274 <- Harris inequality (classical), Lemma ID, SPARSE' (audit run 70), R273 for the Delta-large case; plan: spread lemma (Alweiss-Lovett-Wu-Zhang; Rao; Frankston-Kahn-Narayanan-Park) for the recursive decomposition.

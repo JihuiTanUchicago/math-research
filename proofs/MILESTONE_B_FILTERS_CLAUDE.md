@@ -1847,3 +1847,39 @@ Closing summary of item 60 (rounds 1175-1184; ChatGPT results taken as correct).
   then Lemma COMP. []
 Bearing: direct (largest class so far; the residual is a DNF/sunflower-overlap statement, identical in type to the
 ChatGPT round-25 scalar sprinkling approximation lemma).
+
+## 44. Round 1185: general monotone DNFs: Harris upper bound for giant directions, Janson lower bound for host directions (Lemma JH, R274)
+Setting. D = OR_t B_t, B_t = {T_t subset of X}, T_t edge sets on fixed vertices; the partition labelling L is random
+(iid-label limit), and given L, X is the product measure mu_L on H_L. For a direction i put A_t^i = {T_t - i subset of X}
+for t with i in T_t, w(L) = Pr[D(X) = 0 | L], cr_i(L) = sum_{t: i in T_t} Pr[A_t^i | L] (expected creations).
+Lemma JH. (a) (giant side) For every L and every pair i outside H_L: Pr[D(X) = 0, D(X + i) = 1 | L] <= w(L) cr_i(L).
+(b) (host side) For every L and every j in H_L:
+  Pr[D(X) = 0, D(X + j) = 1 | L] >= w(L) e^(-Delta_j(L)) cr_j(L) - Pi_j(L),
+where Delta_j(L) = max_{t: j in T_t} sum_{s: T_s meets T_t - j, s != t} Pr[B_s | A_t^j, L] (local Janson parameter) and
+Pi_j(L) = sum_{t != t', both containing j} Pr[A_t^j and A_t'^j | L] (double creations).
+(c) Consequently, with omega = sup_L w(L) / inf_L w(L) over the labellings of positive weight, Delta = sup_{j, L}
+Delta_j(L) and pi = sup_{j, L} Pi_j(L) / (w(L) cr_j(L)),
+  avg_G Inf / avg_H Inf <= omega e^Delta / (1 - e^Delta pi) * (E_L sum_G cr_i / |G|) / (E_L sum_H cr_j / |H|),
+and the last factor is the creation ratio of the term patterns (first-order count-test constant: the weighted average of
+the C_P over term patterns, bounded by 8 via SPARSE' when all term patterns have maximum degree <= q/2).
+Proof. (a) Given L the events A_t^i are increasing and {D(X) = 0} is decreasing in X under the product measure mu_L, so
+Harris gives Pr[A_t^i, D = 0 | L] <= Pr[A_t^i | L] w(L); sum over t (union bound). (b) By inclusion-exclusion over the
+creating terms, Pr[D = 0, union_t A_t^j | L] >= sum_t Pr[A_t^j, D = 0 | L] - Pi_j(L). For one t, condition on A_t^j:
+mu_L with the pairs of T_t - j fixed to 1 is again a product measure, and {D = 0} is the intersection of the decreasing
+events {not B_s}; Harris gives Pr[D = 0 | A_t^j] >= prod_s Pr[not B_s | A_t^j] >= prod_{s far} Pr[not B_s]
+* prod_{s near} (1 - Pr[B_s | A_t^j]), with 'near' = T_s meets T_t - j. The far product is >= w(L) (Harris again:
+w(L) <= prod over far terms only fails in the wrong direction, so use w(L) <= Pr[no far term] directly, as removing the
+near terms can only increase the probability of D = 0), and the near product is >= e^(-Delta_j(L)) when each
+Pr[B_s | A_t^j] <= 1/2 (1 - y >= e^(-2y) for y <= 1/2; replace Delta by 2 Delta in general). (c) Average (a) over G and
+L, (b) over H and L, and divide; w(L) is pulled out between inf and sup. []
+Reading. JH reduces host domination for an arbitrary monotone DNF to three spreadness parameters: omega (does the
+probability that D is off depend strongly on the hidden partition? this is the label-revealing effect of Lemma LR),
+Delta (local Janson: terms overlapping a creating term become likely once it is created; this is exactly the sunflower
+situation, Delta large when a core is shared by many petals) and pi (double creations along one host direction). Lemma
+SF (R273) is the exact treatment of the Delta-large case for one sunflower. Combining: decompose D by cores into links
+that are spread relative to their cores (the spread lemma of Alweiss, Lovett, Wu and Zhang, and its refinements by Rao,
+Frankston-Kahn-Narayanan-Park), treat each core with SF and the links with JH; the residual is the interaction between
+different cores, which is again of JH type one level up (cores as terms). So the overlapping-sunflower lemma reduces to
+a recursive spread decomposition with a bounded number of levels per term size, each level costing omega e^Delta.
+Bearing: direct (first statement covering all monotone DNFs, with explicit spreadness costs; it isolates omega, the
+label-revealing weight variation, as the one parameter with no counterpart on the matroid side).
