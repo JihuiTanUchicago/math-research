@@ -248,3 +248,27 @@ M = C(N,2) inputs; and gates s and wires W satisfy s W = Omega(N^6/polylog N).
 Sanity: for balanced Andreev the same argument gives only n^2/polylog wires, below Kane-Williams' n^(5/2): their wire
 argument is sharper; R246 is a weaker method applied to a better-shaped function.
 Bearing on P vs NP: direct; super-quadratic-in-N, super-linear-in-input wire bound for Clique in LTF o LTF.
+
+## 11. Round 1101: R245/R246 under the regular half-density promise (R247)
+
+Construction: G = the Lemma 5 graph (address classes U1, U2, truth table on U1-U2 edges), padded with isolated dummy
+vertices to N0 = 0 mod 3; H = the R242 padding with s = 3: signed lift of G, w adjacent to all lifted vertices, Z adjacent
+to all p0 and Z' to all p1, Z and Z' each a disjoint union of triangles, a (t - 2)-regular bipartite circulant between
+Z and Z' (t = N0). Every vertex has degree 2 N0 = (N - 1)/2, N = 4 N0 + 1, half of all pairs are edges, every edge is a
+literal or a constant, and the edge supports of the variables are as in Lemma 5 (each truth-table bit on 4 lifted edges).
+Claim: omega(H) >= K + 3 iff A = 1, for K >= 7.
+Proof. Cliques meeting Z: a clique of Z (<= 3 vertices) plus p0 for p in a clique of G: <= omega(G) + 3, equal to K + 3
+when A = 1; cliques meeting both Z and Z' contain no lifted vertex and have <= 6 < K + 3 vertices; same for Z'. Cliques
+avoiding Z u Z': w plus C0 u C1 with C0, C1 cliques of G and no G-edge between them. Non-adjacent pairs across classes in
+G are: consecutive walk layers, U1 (resp. U2) with mismatching end vertices of group-1 (resp. group-2) blocks, and U1-U2
+pairs with x = 0. A walk vertex has non-neighbours in at most 3 other classes, so if C1 contains a walk vertex then C0 lies
+in at most 4 classes, |C0| <= 4, and symmetrically. If C1 has no walk vertex, C1 lies in U1 u U2 (and dummies), so
+|C1| <= 2 (one vertex per class; a dummy is isolated and only pairs with C0 = a clique plus nothing else on its side).
+Hence |C0| + |C1| <= max(8, omega(G) + 2), and these cliques have size <= max(9, omega(G) + 3). When A = 0,
+omega(G) <= K - 1, so every clique has <= max(K + 2, 9, 6) < K + 3 vertices for K >= 7. QED.
+Check (experiments/s31/r1101_regular_unbalanced.py, r1101_out.txt): s = 3: (k1,k2,L) = (1,1,1) all 64 inputs,
+(1,1,2) all 256, (2,1,1) 400 random, (2,2,1) 300 random: omega = K + 2 for A = 0 and K + 3 for A = 1 in every case,
+0 degree violations (N = 49, 61, 61, 85); s = 2 on (1,1,2) also separates (not covered by the proof).
+Consequence (R247): R245 and R246 hold for K'-Clique (K' = K + 3 ~ N/16) on N-vertex graphs that are (N-1)/2-regular
+with exactly half the edges (the pequalnp promise): Omega(N^(5/2)/log^(9/2) N) gates and Omega(N^3/log^(9/2) N) wires in
+LTF o LTF (N = 4 N0 + 1 = O(sqrt T)). Compare pequalnp L298 (same promise, arbitrary top over LTF): Omega(sqrt N) gates.

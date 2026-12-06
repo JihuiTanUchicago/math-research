@@ -1,0 +1,5 @@
+k1=1 k2=1 L=1 s=3: N=49, K=6, K+s=9, inputs=all 64, degree violations=0, omega A=0: [8], A=1: [9], separates at K+s: True
+k1=1 k2=1 L=2 s=3: N=61, K=8, K+s=11, inputs=all 256, degree violations=0, omega A=0: [10], A=1: [11], separates at K+s: True
+k1=2 k2=1 L=1 s=3: N=61, K=8, K+s=11, inputs=random 400, degree violations=0, omega A=0: [10], A=1: [11], separates at K+s: True
+k1=2 k2=2 L=1 s=3: N=85, K=10, K+s=13, inputs=random 300, degree violations=0, omega A=0: [12], A=1: [13], separates at K+s: True
+k1=1 k2=1 L=2 s=2: N=57, K=8, K+s=10, inputs=all 256, degree violations=0, omega A=0: [9], A=1: [10], separates at K+s: True

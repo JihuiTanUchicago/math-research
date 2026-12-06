@@ -662,3 +662,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R244 <- Lemma 5 gadget (unconditional), hypothesis H_KW (Kane-Williams restriction lemma for unbalanced blocks, unverified), KW random-function lemma (external), projection closure (R241).
 - R245 <- Erdos-Littlewood-Offord inequality (classical), counting of threshold functions (classical), R244 (i) projection (Lemma 5); replaces the H_KW hypothesis of R244 (ii).
 - R246 <- R245 (counting step, projection), Lemma A' (Erdos-Littlewood-Offord, support refinement).
+- R247 <- R245, R246, R242 padding (with triangles in Z, Z'), Lemma 5.
