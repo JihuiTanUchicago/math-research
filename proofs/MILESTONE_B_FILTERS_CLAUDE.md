@@ -746,3 +746,39 @@ statement.
    and the band picture cannot go below deficit about 2 log2 log2 m.
 4. Hence a proof must exploit NOT gates reading non-symmetric functions, as the halving / subgraph-restriction lemmas
    (R255-R258) and the fractional dual do, and must stay inside the size window of item 2.
+
+## 21. Round 1162: building on the ChatGPT hyperplane witness (taken as correct, user instruction 2026-12-06 03:30 PT)
+Premises (ChatGPT rounds 17-24, used as stated): f = spanning predicate of an explicit binary matroid on r = Theta(n)
+columns, f in P; witness N = law of X (p-thinning of the hyperplane complement H_u, p uniform on [1/4, 1/2]; f(X) = 0)
+and P = law of Y = X + e (one added column outside the hyperplane; f(Y) = 1); B-target: d_s(P, N) = O((log log n)^C / n)
+for every polynomial s; proved for many restricted test classes (rounds 20-24), OPEN for all polynomial monotone
+circuits.
+Lemma WB (band tests on the witness). For any band [w, w + b], let G be a monotone circuit agreeing with f on it
+(size n^(O(b)) s0 by R262) and g = T_{w+b+1} OR (T_w AND G). Then E g(Y) - E g(X) = P(|X| in [w - 1, w + b]).
+Proof. |Y| = |X| + 1, f(Y) = 1, f(X) = 0: g(Y) = 1 iff |X| >= w - 1, g(X) = 1 iff |X| >= w + b + 1 or (|X| in [w, w+b]
+and f(X) = 1), the latter impossible; the difference is P(w - 1 <= |X| <= w + b). []
+Computation (experiments/s41/r1162_witness_band_test.py, output r1162_out.txt; |H_u| = r/2): r max_w P(|X| in
+[w-1, w+b]) = 15.98, 23.98, 39.96, 71.93, 135.87 for b = 0, 1, 3, 7, 15 at r = 1023 (16.00, 23.99, 39.99, 71.98,
+135.97 at r = 4095), i.e. about 8 (b + 2) / r. So size-n^(O(b)) monotone tests achieve discrepancy about 8 (b + 2)/r:
+the B-target constant must absorb every constant b, and the target is consistent only because b must stay O(1) at
+polynomial size (middle strips cost n^(O(b)) by R262 in the best known construction).
+Lemma IMP (what the ChatGPT B-conjecture implies). If d_s(P, N) <= (log log n)^C / n for every polynomial s, then:
+(i) for every polynomial s, every middle band of width b >= (log log n)^(C+1) (inside the weight range of X) has
+    monotone complexity > s for f (else Lemma WB gives discrepancy >= 8 b / r); so matroid spanning, a function in P,
+    would be strip-hard at width (log log n)^(O(1)), far below the unconditional (log n)^(3+o(1)) of R263;
+(ii) by R264, symmetric-NOT circuits for f with log2 n - O(log log log n) NOT gates would need superpolynomial size;
+(iii) by R262 (f in P, so the upper bound is unconditional), every lower bound obtained from the witness at deficit g
+    is at most n^(O(2^g)); at the B-scale deficit g = O(log log log n) this caps the size at n^((log log n)^(O(1))).
+So the conjecture is a polyloglog-width strip lower bound for a function in P; any proof of it must beat all middle-strip
+simulators of width (log log n)^(C+1) (in particular it implies that no 2^(O(b)) poly middle-strip simulator exists, the
+open item 58 (i)).
+Remaining gap to milestone B as defined (CLIQUE / HALF-CLIQUE). Even granting the conjecture, the witness is for matroid
+spanning (in P). Transfer to CLIQUE needs a monotone projection with n' = n (log n)^(o(1)) variables (each factor
+(log n)^c in n' costs c log2 log2 n in the deficit); generic monotone NP-completeness of CLIQUE gives n' = poly(n),
+useless. Two routes: (a) a CLIQUE-native analogue of the hyperplane witness (e.g. planted structures whose clique number
+jumps by one edge, with a density mixture p in an interval, as SLS requires), or (b) a near-linear monotone projection
+of binary matroid spanning (or of the round-23 minor-completion family) into HALF-CLIQUE. Route (a) must respect
+SL-DEG and Lemma BR (R266) shows CLIQUE contains every small CLIQUE instance on every middle band, which a native
+witness can exploit.
+Bearing: direct (quantifies what the ChatGPT conjecture means in the band picture; identifies the transfer to CLIQUE as
+the remaining gap). Calibration of Lemma WB against an independent check is not done (user instruction).

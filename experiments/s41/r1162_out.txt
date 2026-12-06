@@ -1,0 +1,15 @@
+r=255 b=0: r * max_w P(|X| in [w-1,w+b]) = 15.89
+r=255 b=1: r * max_w P(|X| in [w-1,w+b]) = 23.83
+r=255 b=3: r * max_w P(|X| in [w-1,w+b]) = 39.69
+r=255 b=7: r * max_w P(|X| in [w-1,w+b]) = 71.25
+r=255 b=15: r * max_w P(|X| in [w-1,w+b]) = 132.43
+r=1023 b=0: r * max_w P(|X| in [w-1,w+b]) = 15.98
+r=1023 b=1: r * max_w P(|X| in [w-1,w+b]) = 23.98
+r=1023 b=3: r * max_w P(|X| in [w-1,w+b]) = 39.96
+r=1023 b=7: r * max_w P(|X| in [w-1,w+b]) = 71.93
+r=1023 b=15: r * max_w P(|X| in [w-1,w+b]) = 135.87
+r=4095 b=0: r * max_w P(|X| in [w-1,w+b]) = 16.00
+r=4095 b=1: r * max_w P(|X| in [w-1,w+b]) = 23.99
+r=4095 b=3: r * max_w P(|X| in [w-1,w+b]) = 39.99
+r=4095 b=7: r * max_w P(|X| in [w-1,w+b]) = 71.98
+r=4095 b=15: r * max_w P(|X| in [w-1,w+b]) = 135.97
