@@ -686,3 +686,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R268 <- Lemma KC and Lemma ALPHA (proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 29, 31), sprinkling and density-shift steps of R267 / ChatGPT round 24 (premise), Chernoff and McDiarmid inequalities (classical).
 - R269 <- R267, R268 and Section 33 corollary, Lemma COMP (proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 30-34), ChatGPT round-24 certificate argument (premise).
 - R270 <- Lemma KC first-order regime (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 31), colouring count of complete multipartite blocks (elementary); bears on R268 / R269 (constants), Lemma COMP (*), C1179.
+- R271 <- definition of C_P (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 40), R270 (for the two-sided statement); bears on Lemma COMP (*), C1179.

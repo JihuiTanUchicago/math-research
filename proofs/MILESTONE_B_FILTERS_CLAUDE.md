@@ -1604,3 +1604,26 @@ Bearing: direct (a sharp quantitative limit of route (a) and the corrected form 
 of (*) for any fixed polynomial size).
 Literature: web search found no prior statement of this colouring-weight amplification for planted-edge increments
 (closest: colour-critical graphs and supersaturation, Turan numbers of K_{s,t} plus an edge); recorded as new.
+
+## 41. Round 1182: matching upper bound for pattern constants (Lemma UBP, R271) and the corrected host-domination target (*)_s
+Lemma UBP. For every pattern P with chi(P) <= k - 1 and alpha in [1/2, 1), q >= 2,
+  C_P <= h x^(-|P|) <= h (alpha/x)^(2|P|).
+Proof. M_G(ab) is a sum over colourings with phi(a) = phi(b) = 0 of prod_v w_phi(v); dropping the properness constraint
+on the other vertices, M_G(ab) <= alpha^2 (sum_c w_c)^(|P|-2) = alpha^2. Since P is (k-1)-colourable it has a proper
+colouring into the k - 1 parts, of weight >= x^|P| (x = min weight), so hom_w(P) >= x^|P|. Hence
+C_P = (h / (alpha^2 e(P) hom_w(P))) sum_ab M_G(ab) <= h x^(-|P|). Finally 1/x <= (alpha/x)^2 iff alpha^2 q >= 1 - alpha,
+true for alpha >= 1/2, q >= 2. []
+With R270 (C_{P_N} >= c (alpha/x)^(N-1)/N for |P_N| = 2N + 2k - 4), the pattern constants satisfy
+  (alpha/x)^(|P|/2 - O(k)) / |P|  <=  sup_{|P| = t, chi <= k-1} C_P  <=  (alpha/x)^(2t),
+so the growth is exactly exponential in pattern size, with rate log(alpha/x) up to a factor 4 in the exponent.
+Corrected target. (*)_s: every monotone circuit of size s on the giant-part CLIQUE witness satisfies (*) with
+C(s) = polyloglog(n) * (alpha/x)^(O(log s / log n)). For s = n^(O(1)) this is polyloglog(n) * O(1), so (*)_s for all
+polynomial sizes still gives the B-target and milestone B for the witness; for pattern-count tests (*)_s holds
+(Lemma KC regime) by UBP, since a size-s count circuit only uses patterns of size O(log s / log n). R270 shows the
+exponent cannot be improved beyond a constant factor. C1179 is to be read with this C(s).
+Modified witnesses (remark, no new claim). The amplification rate is log(alpha/x) = log(q alpha/(1 - alpha)); it tends
+to 0 only at the balanced point alpha = 1/(q + 1), where F159 (max-codegree test) breaks the witness. Interpolating
+alpha between 1/(q+1) and 1/2 trades the R270 rate against the F159 advantage; quantifying the F159 advantage as a
+function of alpha is open (OPEN_PROBLEMS note).
+Bearing: direct (two-sided control of the pattern constants; the corrected form (*)_s is consistent with milestone B for
+every polynomial size).

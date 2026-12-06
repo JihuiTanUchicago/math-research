@@ -2517,3 +2517,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1179 (item 60): F163 (clique-indicator approximators saturate on the dense witness), reduction to critical-pair count approximation, C1179; experiments/s41/r1179_indicator_saturation.py.
 - Round 1180 (item 60): computation r1180 (random monotone circuits satisfy (*) with C < 2), Lemma GATE (first-order closure of the host-domination ratio under AND / OR of count thresholds); MILESTONE_B_FILTERS Section 39.
 - Round 1181 (item 60): R270 (Lemma BR, bridge patterns amplify the giant direction exponentially in pattern size), F164 (no uniform pattern constant), notes on C1174 / C1179; MILESTONE_B_FILTERS Section 40; experiments/s41/r1181_*.
+- Round 1182 (item 60): R271 (Lemma UBP, C_P <= h (alpha/x)^(2|P|)), corrected target (*)_s; MILESTONE_B_FILTERS Section 41.
