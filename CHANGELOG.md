@@ -2593,3 +2593,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1243 (item 66): R307 (Proposition D2S, conditional single-star (SPR)); C1243 (second-derivative sharp-threshold conjecture); triangle-closing analysis; MILESTONE_B_FILTERS Section 103.
 - Round 1244: computation r1244 (C1243 exhaustive test, M <= 6); F175; C1243'; item 66 closed, item 67 opened; pequalnp recheck (d9b4df6); MILESTONE_B_FILTERS Section 104.
 - Round 1245 (item 67): F176; C1243'' (computations r1245: structured families, exhaustive M <= 6 with log(M/phi'^2)); R307 restated; note on ChatGPT round 51 in JOINT; MILESTONE_B_FILTERS Section 105.
+- Round 1246 (item 67): R308 (Lemma FD2, Fourier form of C1243''); F177; computation r1246 (random DNF/CNF up to M = 20); MILESTONE_B_FILTERS Section 106.

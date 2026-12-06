@@ -4151,3 +4151,23 @@ Consequence for R307. With C1243'' the single-star bound reads N |defect| <= C k
 (4 q (1 - q) sqrt(n)): the logarithm is at most log n + 2 log^+(1/phi'), so the conclusion (RCH relative condition once
 sqrt(n) >> kappa^3 sqrt(log n)/(tau Delta), with the window restriction of audit 78) is unchanged.
 Bearing: direct (the analytic inequality behind single-star (SPR) is now in a form consistent with every test; constant about 1/2).
+
+## 106. Round 1246 (item 67): Fourier form of C1243'' (Lemma FD2, R308); random DNF/CNF tests (computation); the Talagrand route loses sqrt(M) (F177)
+Lemma FD2 (p-biased Fourier form). Let chi_S = prod_{i in S} (x_i - q)/sigma, sigma = sqrt(q(1 - q)), and g = sum_S ghat(S) chi_S under mu_q.
+Then mu_{q+t}(g) = sum_S ghat(S) (t/sigma)^|S| exactly, hence
+    phi'(q) = (1/sigma) sum_i ghat({i}),   phi''(q) q (1 - q) = 2 sum_{|S| = 2} ghat(S),
+and C1243'' is equivalent to the signed level-2 inequality
+    | sum_{|S| = 2} ghat(S) | <= (C/2) (W_1 / sigma) sqrt( M (1 + log^+( M sigma^2 / W_1^2 )) ),   W_1 = sum_i ghat({i}) (>= 0 for monotone g).
+Proof. E_{q+t}[(x_i - q)/sigma] = t/sigma and the coordinates are independent, so E_{q+t} chi_S = (t/sigma)^|S|; differentiate at t = 0. []
+Talagrand route (F177). Talagrand's lemma bounds the level-2 Fourier weight of a monotone function by its level-1 weight (sum of
+squares), with p-biased versions (Keller-Kindler; Keller, 'A simple reduction from a biased measure'). Combined with Cauchy-Schwarz,
+|sum_{|S|=2} ghat(S)| <= sqrt(C(M,2)) (sum_{|S|=2} ghat(S)^2)^(1/2) <= C M W_1 sqrt(log(e/W_1^(2))) (using sum_i ghat(i)^2 <= W_1^2),
+i.e. |phi''| q(1-q) <= C' M phi' sqrt(log): the order M of Lemma STAR (b), not sqrt(M). Any route through squared level-2 weight loses
+the sign cancellation that C1243'' needs (for thresholds the level-2 coefficients all have the same sign but their sum is only
+sqrt(M) times W_1 because each is of size W_1 / M^(3/2) ... the cancellation is between the number of pairs and their size, which
+Cauchy-Schwarz over C(M,2) pairs does not see). A signed level-2 inequality is needed.
+Computation (experiments/s41/r1246_random_dnf.py, r1246_out.txt; random monotone DNFs and CNFs with up to 3M terms of random widths,
+M = 12 (150 functions), 16 (150), 20 (60), exact level counts over all 2^M points): worst C1243'' ratio 0.4447 (M = 12), 0.4480 (16),
+0.4125 (20), all at width-1-dominated (OR / AND-like) functions; below the exhaustive M <= 6 maximum 0.4263 only slightly above it.
+Bearing: direct (exact Fourier reformulation of the analytic premise of single-star (SPR); the standard level-2 machinery is shown
+insufficient; numerical support up to M = 20).

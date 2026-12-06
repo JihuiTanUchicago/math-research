@@ -1,0 +1,4 @@
+M=12: worst ratio 0.4447 at (np.str_('dnf'), 22, 1, np.float64(0.685)) (0s)
+M=16: worst ratio 0.4480 at (np.str_('dnf'), 45, 1, np.float64(0.6900000000000001)) (0s)
+M=20: worst ratio 0.4125 at (np.str_('cnf'), 37, 1, np.float64(0.305)) (4s)
+overall worst (np.float64(0.44796951155069126), 16, (np.str_('dnf'), 45, 1, np.float64(0.6900000000000001)))

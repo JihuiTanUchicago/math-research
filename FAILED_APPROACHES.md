@@ -1065,3 +1065,9 @@ bounded uniformly in M.
 For thresholds [Bin(M, q) >= theta] near the centre (|z| <= sqrt(log M)) phi' >= 1, so L = 1 and the ratio |phi''| q(1-q)/(phi' sqrt(M L))
 is about |z| sqrt(q(1-q)), growing like sqrt(log M) (computed 1.1698 at M = 400, theta = 200; r1245). Replaced by C1243'' with
 log^+(M/phi'^2), whose maximum over all tests is about 0.49 (exhaustive M <= 6: 0.4263).
+
+## F177 (round 1246): Talagrand's level-2 lemma plus Cauchy-Schwarz for C1243'' (item 67)
+By Lemma FD2, C1243'' is a bound on the SIGNED level-2 sum sum_{|S|=2} ghat(S). Bounding it by sqrt(C(M,2)) times the level-2 weight
+and using Talagrand's level-2 versus level-1 inequality for monotone functions gives |phi''| q(1-q) <= C M phi' sqrt(log), the
+trivial order M of Lemma STAR (b), not sqrt(M). A signed level-2 inequality (exploiting cancellation or the structure of monotone
+level-2 coefficients) is required.
