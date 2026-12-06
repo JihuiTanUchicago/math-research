@@ -777,3 +777,4 @@ Note on C1162 (round 1171): route (a) reduced (Lemma COMP) to the host-dominatio
 
 ## C1174 (round 1174): host-domination ratio for K_k-free patterns (Conjecture PC)
 On the giant-part CLIQUE witness (alpha >= 1/2), is C_P = E[copies of P created by a giant-internal pair]/(host-weighted average over host pairs) bounded by an absolute constant for every bounded-size pattern P with clique number <= k - 1? Known: cliques below size k (< 3, Lemma KC), P3, C4, diamond, K_(1,3), triangle (<= 1.04 numerically). Status: OPEN.
+Note on C1174 (round 1177, after audit run 69): Conjecture PC is to be stated for patterns of CHROMATIC number <= k - 1 (C5 join K_(k-3) has clique number k - 1 but chromatic number k and never occurs in X).

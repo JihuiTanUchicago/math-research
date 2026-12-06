@@ -1445,3 +1445,38 @@ audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 69.
    of the same O(log n) counts costs log log n, not log n. For AND gates over genuinely different probes the log S loss
    stands, and the matching statement on the matroid side (certificate size C = polylog) has the same restriction.
 
+
+## 36. Round 1177: the round-23 cofactor theorem does not transfer to the CLIQUE witness as proved (F161); sparse-block version (Lemma CF-sparse)
+Alignment with audit run 69: Conjecture PC must be stated with chromatic number <= k - 1 instead of clique number
+(C5 join K_(k-3) has clique number k - 1 but cannot occur in X); R268's gap repaired by the auditor (Lemma UE, Theorem
+CC'). Read Sections 32-34 with these corrections.
+What the ChatGPT round-23 cofactor theorem uses (taken as correct for the matroid witness). For a block B of at most t
+coordinates and z = X cap B: (a) conditional on z the mask bits on the absent coordinates of B are independent (t-wise
+independence: z depends only on the mask on B); (b) for every FIXED set S of absent coordinates, with Z_i = 1 on outside
+coordinates and Z_i = -4 on available host coordinates, E[exp(lambda sum_S Z_i) | z] <= 1; (c) the family of possible
+pivotal sets in B is fixed by z and g (K_j(z) sets), so the maximum D_j has E[D_j | z] <= lambda^(-1) ln(1 + K_j(z)).
+Both separator / treewidth corollaries (round 26) are built on (c).
+F161 (direct transfer fails). For the CLIQUE witness both (a) and (b) fail. (a): z on a dense block reveals vertex labels
+(present pairs join different parts; on a dense block the partition is recoverable), so the conditional mask law is far
+from product. (b): for S = all pairs inside a vertex set U of size u, with labels independent, Pr[U subset of the giant
+part] = alpha^u and then sum_S Z_i = C(u, 2), so E exp(lambda sum_S Z_i) >= alpha^u exp(lambda C(u,2)), unbounded for
+u >> (1/lambda) ln(1/alpha); a pivotal family containing the clique sets of C(m, u) vertex sets has
+max_S sum Z_i of order u^2 while ln K is only u ln m, so D_j >> ln K_j once u >> ln m. The exponential-moment step must
+therefore be replaced by a bound sensitive to the vertex structure of the pivotal sets.
+Lemma CF-sparse (what survives). Suppose every set in the pivotal family of block B has maximum vertex degree <= d (as a
+graph on [m]), and condition only on the labels of the vertices outside V(B) (vertex labels independent, the
+independent-label model of audit run 68). Then sum_S Z_i is a function of the labels of V(S) with Lipschitz constants
+d_S(v) <= d, its mean is <= -c |S| for weights Z = 1 on giant-internal and Z = -c' on available host pairs with c' a
+constant depending on (alpha, p1), and McDiarmid gives Pr[sum_S Z_i > t] <= exp(-t^2 / (2 d |S|)); optimising over t and
+taking the maximum over K sets yields E D_B <= O(d ln(1 + K_B)). Hence the cofactor theorem holds for CW with a loss
+factor d (the maximal vertex degree of pivotal sets): d(h) <= O((1 + sum_B d_B ln(1 + K_B))/n), PROVIDED the conditioning
+in (a) can be restricted to labels outside V(B), i.e. for blocks B whose present pairs z do not determine the labels of
+V(B) (sparse blocks, e.g. forests of pairs, where given z the labels are still nearly independent). Matchings (d = 1)
+recover the matroid bound. Proof sketch only for the conditioning step; the McDiarmid step is standard.
+Consequence. The output-level amortisation tools of the ChatGPT line (rounds 23 and 26) transfer to CLIQUE only for
+blocks that are sparse as graphs on the vertex set; dense blocks (which is what a vertex-separator decomposition of a
+circuit on graph inputs naturally produces, since a gate touching u vertices may read all C(u,2) pairs) reveal the
+hidden partition through z. The right graph analogue of the input-weighted separator number must therefore be measured in
+VERTICES, and blocks must be vertex-disjoint induced pieces with the labels of each piece averaged out; that changes the
+counting in (c) from pairs to vertices and is the next step.
+Bearing: direct (identifies exactly why the strongest ChatGPT amortisation tool does not carry over, and what survives).

@@ -2512,3 +2512,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1175 (item 60): R269 (mixed-primitive sprinkling, saturation parameters, closure under AND/OR, substitute-set criterion; obstacle: narrow critical gates).
 - Round 1176 (item 60): Lemmas HYB and RC, F160 (gate-by-gate charging loses the frontier size).
 - Audit run 69 (second AI audit): MILESTONE_B_FILTERS_CLAUDE.md Sections 27 to 34: R268 gap repaired (auditor Lemma UE, Theorem CC', bound O(log log n / n) for any number of thresholds); Conjecture PC (C1174) false as stated (C5 join K_(k-3)); 'B-scale' sentence of Section 34 corrected by annotation; see audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md.
+- Round 1177 (item 60): F161 (round-23 cofactor theorem does not transfer to the CLIQUE witness as proved), Lemma CF-sparse (vertex-degree loss for sparse blocks), alignment with audit run 69 (Conjecture PC with chromatic number).

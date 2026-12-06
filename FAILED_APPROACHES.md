@@ -976,3 +976,10 @@ local discrepancy gives O(S max C_i / n): each local term is bounded through its
 up to S/Delta. The loss is an accounting artefact (an OR of narrow gates on disjoint supports satisfies (*) at the output
 with constant max C_i), so host domination must be charged through output-level pivotality. Same lesson as ChatGPT
 rounds 25-26. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 35.
+
+## F161 (round 1177): direct transfer of the ChatGPT round-23 cofactor theorem to the CLIQUE witness (queue item 60)
+Its two inputs fail for CW: conditional on the present pairs of a dense block, the vertex labels (hence the mask) are
+revealed; and the exponential-moment bound for a fixed pivotal set fails for sets of all pairs inside a vertex set U
+(Pr[U inside the giant part] = alpha^u with sum of weights C(u,2)), so the maximum over a family of K clique sets is of
+order u^2 while ln K = u ln m. What survives (Lemma CF-sparse): a loss factor equal to the maximal vertex degree of the
+pivotal sets, for sparse blocks only. Details: proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 36.
