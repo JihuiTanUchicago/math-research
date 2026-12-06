@@ -108,3 +108,21 @@ At gamma = 0.1 and k <= 160 the restriction fixes most coordinates and eta stays
 amplification regime needs k >> 1/gamma^(Theta(1)) (gamma = 1/poly), out of reach of exact small computations;
 the next step is analytic (p-biased noise sensitivity of Tribes / Talagrand-type DNFs) plus Monte Carlo at large k.
 Bearing: calibration (regime identified; no amplification statement yet).
+
+## 6. Round 1138: Monte Carlo for p-biased Tribes (negative evidence)
+
+experiments/s36/r1138_tribes_mc.py (output r1138_out.txt) and r1138b_tribes_const.py (output r1138b_out.txt), Monte Carlo
+with 20000 / 40000 samples (std error <= 0.0035 / 0.0025), Tribes(b, w) at its balancing p.
+(1) Small gamma (0.05, 0.01; w from 0.5/gamma to 4/gamma; k up to 51200): eta stays between 0.37 and 0.49 and depends on
+b (blocks) but hardly on w (hence on p): gamma = 0.05: eta = 0.4475, 0.4235, 0.4044, 0.3812 for b = 8, 32, 128, 512 at
+w = 10, and 0.4523, 0.4292, 0.4025, 0.3777 at w = 80 (p from 0.97 to 0.92); gamma = 0.01: eta between 0.4757 and 0.4911.
+Empirically eta ~ 1/2 - Theta(gamma log b): one Tribes layer only removes about gamma per doubling of b, at every bias.
+(2) Constant gamma (the final stage after noise pre-amplification): gamma = 0.6, w = 8: eta = 0.1295, 0.0832, 0.0542,
+0.0372 for b = 16, 128, 1024, 8192 (k up to 65536), i.e. eta ~ b^(-0.2); w = 16: 0.1217, 0.0745, 0.0447 (b up to 1024);
+strongly biased towards 0 (w = 2, p down to 0.009) is worse (eta saturates near 0.105); gamma = 0.3: decay exponents
+about 0.1 in b.
+Reading. Biasing the measure does not make Tribes a better combiner: the decay exponent in k at constant gamma stays far
+below 1/2, and small p (towards 0) hurts. This is evidence (not a proof) that the biased-measure route of C1135 needs a
+different combining function (Talagrand-type random monotone DNF, iterated compositions), and that single-layer
+symmetric combiners do not exploit the larger total influence available under p-biased measures.
+Bearing: calibration (negative evidence for the simplest candidate).
