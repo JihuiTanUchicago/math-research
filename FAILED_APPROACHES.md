@@ -1018,3 +1018,11 @@ R292(a) bounds Lambda by 2 ell + sqrt(2 ell Delta_grp), with g ~ h when two grou
 groups cover all pairs of their petals, so for realistic groupings the dependency graph is dense and Delta_grp is of
 order Lambda^2 (nearly independent but dependent pairs still count), making the bound vacuous. Replaced by term-level
 Janson on the core-collapsed DNF (Lemma SPG, R293), which only needs link masses, not group dependencies.
+
+## F170 (round 1222): VTW blow-ups with large blobs as a witness for the B-target (items 63-64)
+Auditor Proposition TT (audit run 75, addendum): a polynomial-size monotone function certifying twins by codegree
+thresholds has discrepancy of order B / (Delta n_H) on a VTW blow-up with blob size B, against the average host influence
+1 / (Delta n_H). Hence the B-target with a polyloglog constant fails unless B = O(polyloglog n); with the selected
+cyclotomic hosts (|H| = polylog m) B = m / polylog m and Theorem CT63 is vacuous. The DNF lemmas R288-R293 stay valid but
+cannot rescue the witness: the obstruction is a depth-3 threshold function, not a small-pattern DNF. Remaining regime:
+B = O(1) on random Cayley hosts (C1222).

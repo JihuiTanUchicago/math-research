@@ -3209,3 +3209,28 @@ audits/scripts/audit_r1220_dec.py. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLA
    addition the constant 1.2564 quoted from R291 is subject to item 1 (and is in pivotal form).
    The example f of item 7 is consistent with DEC only because its groups have unbounded C_g(H): group constants are
    bounded for sunflower groups of small patterns, not for groups containing codegree thresholds.
+
+## 81. Round 1222: single-threshold collapsing (computation); consequence of auditor Proposition TT (F170) and the small-blob regime
+Computation (experiments/s41/r1222_single_threshold.py, r1222_out.txt; H_97 blow-up, B = 2, m = 194; random triangle /
+K4 DNFs on vertex pools of size 20-60, 200-1500 terms; collapse with ONE threshold theta in {1, 4}; Monte Carlo with
+N = 20000, so ell is truncated at log N = 9.903 when Pr[D = 0] = 0 is observed, and the ratios are then upper bounds):
+Lambda / ell <= 5.05 in all 14 runs (unsaturated runs: 1.06-1.25); lambda_C / ell (core mass) <= 7.84; collapsing with
+theta = 1 lowered Lambda in the dense runs (pool 25, p1 = 0.5: 50.0 -> 37.7; K4 pool 20, p1 = 0.6: 28.0 -> 15.9) while the
+core mass rose (77.6, 46.2). No (log n)^w growth is visible at this size; the single threshold suffices numerically.
+This is calibration for R293, not a proof that the ladder can be removed.
+Consequence of the audit (run 75 addendum, auditor Proposition TT, twin transfer). The monotone function
+f = OR_{u'} (x_{u'v} AND [codeg(u, u') >= theta]) certifies the twins of u (same blob) and lets the planted pair complete
+the certificate; on VTW with blob size B it has Delta n_H disc >= (a' - a)(d_H / N) B (1 - o(1)). So the B-target with a
+polyloglog constant fails on VTW unless B = O(polyloglog n), and Theorem CT63 is vacuous for the selected cyclotomic hosts
+(|H| = polylog m forces B = m / polylog m). This refutes the VTW route of items 63-64 in the large-blob regime (F170);
+the DNF results R288-R293 remain valid as statements but no longer feed a candidate witness there.
+Remaining regime and the natural host. B = O(polyloglog) requires a vertex-transitive host on m / polyloglog(m) vertices
+with clique number of order k = Theta(log m). Random Cayley graphs on Z_N have clique number O(log N) (Green 2005), indeed
+(2 + o(1)) log2 N with high probability (Green-Morris 2015), so the small-blob witness SBW: host = uniform random Cayley
+graph Cay(Z_N, A), A symmetric random, B = O(1) blobs, random blob labels, planted pair between non-adjacent blobs, is the
+only VTW-type candidate left. Differences: the orbitals of Cay(Z_N, A) are the single differences +-s (about N/2 of each
+type), so the orbital constants C_P are averages over random differences and should be 1 + O(N^(-1/2)) by concentration,
+the twin obstruction costs a factor B = O(1), and the host is no longer explicit (random A; a fixed A is chosen once).
+Conjecture C1222 (OPEN_PROBLEMS): on SBW with B = O(1) and k = (2 - eps) log2 N, every monotone circuit of size
+2^(polylog) has discrepancy <= polyloglog(n) / n (the B-target), equivalently (H2) of CT63 with a random Cayley host.
+Bearing: direct (negative for VTW with large blobs; redirects item 64 to the small-blob random Cayley regime).

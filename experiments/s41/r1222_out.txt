@@ -1,0 +1,14 @@
+tri pool=40 terms=200 p1=0.3 theta=1.0: groups=200 lambda=5.400 Pr[D=0]=0.0069 ell=4.984 lambda_C=5.400 Lambda=5.393 | lambda/ell=1.08 lambda_C/ell=1.08 Lambda/ell=1.08
+tri pool=40 terms=200 p1=0.3 theta=4.0: groups=200 lambda=5.400 Pr[D=0]=0.0060 ell=5.108 lambda_C=5.400 Lambda=5.404 | lambda/ell=1.06 lambda_C/ell=1.06 Lambda/ell=1.06
+tri pool=40 terms=600 p1=0.3 theta=1.0: groups=600 lambda=16.200 Pr[D=0]=0.0000 ell=9.903 lambda_C=16.200 Lambda=16.190 | lambda/ell=1.64 lambda_C/ell=1.64 Lambda/ell=1.63
+tri pool=40 terms=600 p1=0.3 theta=4.0: groups=600 lambda=16.200 Pr[D=0]=0.0000 ell=9.903 lambda_C=16.200 Lambda=16.219 | lambda/ell=1.64 lambda_C/ell=1.64 Lambda/ell=1.64
+tri pool=25 terms=400 p1=0.5 theta=1.0: groups=156 lambda=50.000 Pr[D=0]=0.0000 ell=9.903 lambda_C=77.625 Lambda=37.717 | lambda/ell=5.05 lambda_C/ell=7.84 Lambda/ell=3.81
+tri pool=25 terms=400 p1=0.5 theta=4.0: groups=400 lambda=50.000 Pr[D=0]=0.0000 ell=9.903 lambda_C=50.000 Lambda=49.979 | lambda/ell=5.05 lambda_C/ell=5.05 Lambda/ell=5.05
+tri pool=60 terms=1500 p1=0.3 theta=1.0: groups=1489 lambda=40.500 Pr[D=0]=0.0000 ell=9.903 lambda_C=40.476 Lambda=40.331 | lambda/ell=4.09 lambda_C/ell=4.09 Lambda/ell=4.07
+tri pool=60 terms=1500 p1=0.3 theta=4.0: groups=1500 lambda=40.500 Pr[D=0]=0.0000 ell=9.903 lambda_C=40.500 Lambda=40.453 | lambda/ell=4.09 lambda_C/ell=4.09 Lambda/ell=4.08
+k4 pool=30 terms=300 p1=0.5 theta=1.0: groups=300 lambda=4.688 Pr[D=0]=0.0244 ell=3.713 lambda_C=4.688 Lambda=4.659 | lambda/ell=1.26 lambda_C/ell=1.26 Lambda/ell=1.25
+k4 pool=30 terms=300 p1=0.5 theta=4.0: groups=300 lambda=4.688 Pr[D=0]=0.0219 ell=3.821 lambda_C=4.688 Lambda=4.713 | lambda/ell=1.23 lambda_C/ell=1.23 Lambda/ell=1.23
+k4 pool=20 terms=600 p1=0.6 theta=1.0: groups=77 lambda=27.994 Pr[D=0]=0.0000 ell=9.903 lambda_C=46.200 Lambda=15.907 | lambda/ell=2.83 lambda_C/ell=4.67 Lambda/ell=1.61
+k4 pool=20 terms=600 p1=0.6 theta=4.0: groups=600 lambda=27.994 Pr[D=0]=0.0000 ell=9.903 lambda_C=27.994 Lambda=27.842 | lambda/ell=2.83 lambda_C/ell=2.83 Lambda/ell=2.81
+k4 pool=40 terms=1500 p1=0.5 theta=1.0: groups=1469 lambda=23.438 Pr[D=0]=0.0000 ell=9.903 lambda_C=23.438 Lambda=23.204 | lambda/ell=2.37 lambda_C/ell=2.37 Lambda/ell=2.34
+k4 pool=40 terms=1500 p1=0.5 theta=4.0: groups=1500 lambda=23.438 Pr[D=0]=0.0000 ell=9.903 lambda_C=23.438 Lambda=23.425 | lambda/ell=2.37 lambda_C/ell=2.37 Lambda/ell=2.37
