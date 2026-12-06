@@ -334,3 +334,70 @@ redo the Chernoff constants and the density-shift substitution; (2) the 'CW' col
 the ChatGPT notes of rounds 25 to 29 (row 26c-34); (3) a composition theorem for medium probes at the scale 1/n does
 not exist; (4) Remark (2) of Theorem CC' (independent labels) is not written out.
 
+
+## Pass of run 70 (2026-12-06): Sections 35 to 41 (rounds 1176 to 1182)
+
+Audited: proofs/MILESTONE_B_FILTERS_CLAUDE.md, blob ba99350 (last modified by a6ebe84, HEAD af4bc68), lines 1319 to
+1343 and 1449 to 1629, read completely. Registry rows R270, R271; OPEN_PROBLEMS notes on C1179; FAILED_APPROACHES F164.
+Not audited: experiments r1178, r1179, r1180, r1181_pattern_sup, r1181_pattern_climb (not re-run); ChatGPT rounds 23,
+26 (Section 36 takes them as given).
+
+Findings by statement.
+
+- Section 35, Lemma HYB: MINOR. Heuristic; inequality not well formed; "restricted witness is a giant-part instance"
+  is false in detail. Unused later.
+- Section 35, Lemma RC: OK. Exact probability Pr[W compatible] E p^(C(k,2)-1) / |G_pi|. Mode rc (m = 12, k = 4):
+  Monte Carlo 0.00304, exact 0.00306, bound 0.163.
+- Section 36, F161: OK. Lemma CF-sparse: conditional (conditioning step unproved, as stated); McDiarmid step redone,
+  constant off ((1 + c')^2 instead of 2), conclusion E D_B = O(d ln(1 + K_B)) follows.
+- Section 37, Lemma LR: MINOR. One star does not determine the label when p is unknown and p1 (1 - alpha) >
+  p0 (1 - x). Lemma SC: MINOR, factor (1 - p) on the wrong side in the second identity.
+- Section 38, reduction: OK. F163: overclaim; "any OR of clique indicators is identically 1" is false for fixed vertex
+  sets (probability <= M p1^(C(l,2))).
+- Section 39, Lemma GATE: first order, conditional; algebra OK (mediant). ERROR in "(< 3 by Lemma KC for chromatic
+  number <= k - 1)": KC is for cliques; contradicted by Section 40.
+- Section 40, Lemma BR (R270): OK, rederived and confirmed by exact enumeration.
+  ERROR in Consequence (2) / last sentence of (1): the count circuit of P_N has size n^(N + k - 2), not n^(O(N));
+  for k -> infinity (the only regime where the B-target can hold) it is superpolynomial and larger than CLIQUE_k's
+  n^(k/2). No cap on (*) at polynomial size follows. Same wrong sentence in registry row R270, OPEN_PROBLEMS note
+  (round 1181), FAILED_APPROACHES (F164).
+- New: auditor Lemma LD: C_P <= h q^2 / ((1 - alpha)^2 (q - 1)(q + 2 - D)), D = max over edges of d(a) + d(b), valid
+  for D <= q + 1; so C_P <= 4 (1 + alpha)/(1 - alpha) for D <= q/2 + 2 and any pattern size. Proof in the proof file
+  ('Auditor revision (run 70)', item 6).
+- Section 41, Lemma UBP (R271): OK. "(*)_s": GAP ((a) "size-s count circuits only use patterns of size
+  O(log s / log n)" unproved; (b) alpha/x >= k - 2 is not constant, so (*)_s gives the B-target only for
+  k = polyloglog(n); (c) the motivation is void by the error in Section 40). Recommendation: keep (*).
+
+Tests. audits/scripts/audit_r1176_r1182_pattern_constants.py
+
+    $ python3 audits/scripts/audit_r1176_r1182_pattern_constants.py br
+    k alpha N |P| e(P)  exact C_P   BR lower   UBP upper h x^-|P|
+    4 1/2 1 6 7 1.488 0.0446 2.56e+03
+    4 1/2 2 8 11 1.545 0.0568 4.1e+04
+    4 1/2 3 10 15 1.778 0.0833 6.55e+05
+    4 1/2 4 12 19 2.260 0.1316 1.05e+07
+    5 1/2 1 8 13 1.863 0.0137 1.12e+06
+    5 1/2 2 10 19 1.947 0.0281 4.03e+07
+    $ python3 audits/scripts/audit_r1176_r1182_pattern_constants.py ld
+    Lemma LD checked on 269 random patterns (vacuous for 77 ); max exact/bound = 0.568
+    max exact C_P seen per q: {3: 2.714, 4: 1.789, 5: 2.333, 6: 1.227, 8: 1.011}
+    all graphs on <= 5 vertices, q = 8 alpha = 1/2 : max C_P = 1.0000  (1+alpha)/(1-alpha) = 3.00
+    (same value 1.0000 for q = 8, 12, 20 and alpha = 1/2, 3/4)
+    $ python3 audits/scripts/audit_r1176_r1182_pattern_constants.py rc
+    Monte Carlo 0.00304  exact 0.00306  bound k^2 p^(C(k,2)-1)/(alpha^2 n) = 0.16298
+
+(The maxima "per q" in mode ld include alpha = 1/4, outside the note's range alpha >= 1/2.) Mode size prints the
+exponents N + k - 2 against k/2.
+
+Limits. Lemma LD is new auditor mathematics, checked only by the enumeration above (patterns on <= 6 vertices). The
+statement "no polynomial-size test with a large constant follows from R270" is about what is proved, not a proof of
+(*): cheaper tests with the bridge mechanism are not excluded (rooted counting of P_N costs about m^(k-2), still
+n^(Omega(k))).
+
+Verdict. Lemma RC, F161, the reduction of Section 38, Lemma BR (R270 first sentence), Lemma UBP (R271 first sentence):
+second AI audit: no gap found. Consequences of R270 and the target (*)_s of R271: second AI audit: OPEN GAP / ERROR
+as described (the claimed limitation of route (a) is not established; (*) stands as the target). Lemmas HYB,
+CF-sparse, GATE, F163: heuristic or conditional, not theorems.
+What a later pass should look at: (1) Lemma LD, a second reading; (2) whether a monotone circuit of size n^(o(k))
+realises the bridge amplification (would refute (*)); (3) re-run r1180 with an independent implementation;
+(4) Lemma CF-sparse conditioning step.

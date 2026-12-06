@@ -2519,3 +2519,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1181 (item 60): R270 (Lemma BR, bridge patterns amplify the giant direction exponentially in pattern size), F164 (no uniform pattern constant), notes on C1174 / C1179; MILESTONE_B_FILTERS Section 40; experiments/s41/r1181_*.
 - Round 1182 (item 60): R271 (Lemma UBP, C_P <= h (alpha/x)^(2|P|)), corrected target (*)_s; MILESTONE_B_FILTERS Section 41.
 - Round 1183 (item 60): R272 (Lemma SPARSE, bounded constant for sparse patterns), first-order DNF formula, regime correction of R270 consequence (2); MILESTONE_B_FILTERS Section 42; LITERATURE (arXiv:2408.04727).
+
+- Audit run 70 (second AI audit): MILESTONE_B_FILTERS Sections 35 to 41: consequences of R270 and target (*)_s of R271 wrong for k -> infinity (P_N count test has size n^(N + k - 2)); auditor Lemma LD (pattern constants bounded for low-degree patterns); annotations and 'Auditor revision (run 70)' in the proof file; audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md.

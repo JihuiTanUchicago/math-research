@@ -1325,7 +1325,10 @@ Lemma HYB (hybrid inequality). For the giant-part witness,
   gate in a certificate, + (sprinkling bound of R269 for samples whose flipped certificate gates are all wide),
 and each local term satisfies E[h_i(Y) - h_i(X)] <= Pr[e subset W_i] * d_i, where d_i is the discrepancy of h_i on the
 witness restricted to W_i (again a giant-part instance, on |W_i| vertices). With Lemma COMP applied locally,
-d_i <= C_i / (Delta |H cap W_i|), so each term is O(C_i / (Delta n)) and the sum is O(L max C_i / (Delta n)).
+d_i <= C_i / (Delta |H cap W_i|), so each term is O(C_i / (Delta n)) and the sum is O(L max C_i / (Delta n)). [Auditor, run 70: MINOR: Lemma HYB is a heuristic, not a
+proved statement: the displayed inequality is not well formed (no definition of the restricted expectation), the witness
+restricted to W_i is not a giant-part instance (the numbers of giant and small vertices in W_i are random and parts may
+be empty), and C_i is an assumed local constant. Nothing later uses it. See 'Auditor revision (run 70)', item 1.]
 F160 (gate-by-gate charging). Summing local discrepancies over frontier gates loses the factor L (up to S): each local
 term is charged to its own density derivative, and these derivatives can add up to L/Delta. The loss is an artefact of
 the accounting, not of the witness: for g = OR of L narrow gates with disjoint supports, the output derivative
@@ -1485,7 +1488,10 @@ Bearing: direct (identifies exactly why the strongest ChatGPT amortisation tool 
 Lemma LR (label revelation). In the giant-part witness the label of a vertex v is determined, up to error exp(-Omega(m p)),
 by the X-pairs at v alone (its star, m - 1 pairs = O(sqrt n) coordinates): giant vertices have degree about (1-alpha) m p,
 small-part vertices about (1 - (1-alpha)/(k-2)) m p, a gap of order m p (Chernoff); the whole partition into giant / small
-is then recovered from X. Computation (experiments/s41/r1178_label_recovery.py, output r1178_out.txt; 20 graphs each):
+is then recovered from X. [Auditor, run 70: MINOR: 'by the X-pairs at v alone' needs p known. p is uniform on
+[p0, p1] and the two degree ranges overlap when p1 (1 - alpha) > p0 (1 - x) (alpha = 1/2, q = 4: p1/p0 > 1.75), so one
+star does not determine the label; the stars of O(log m) vertices, or the edge count of X, give p and then the claim
+holds. F162 is unaffected when (pi, p) or many stars are conditioned on.] Computation (experiments/s41/r1178_label_recovery.py, output r1178_out.txt; 20 graphs each):
 degree-threshold label error 0.0030 (m = 100), 0.0005 (m = 200), 0.0000 (m = 400, k = 8, alpha = 0.5 and 0.6); after one
 refinement (vertices with < 2 neighbours inside the guessed giant set) 0.0055, 0.0000, 0.0000, 0.0000.
 F162 (hidden-structure proofs). Every proof method that conditions on the input outside a block of coordinates and uses
@@ -1498,6 +1504,9 @@ through the comparison (*) of directional influences under the product law, exac
 Lemma SC (reformulation of (*) on the host subcube). Given (pi, p), let mu_(p, eps) be the product law with Bernoulli(p)
 on host pairs H_pi and Bernoulli(eps) on giant-internal pairs G_pi (0 on small-intra pairs). Then
   sum_{i in G} Inf_i = d/d eps E_(mu_(p, eps)) g at eps = 0,   (1 - p) sum_{j in H} Inf_j = d/dp E_(mu_(p, 0)) g,
+[Auditor, run 70: MINOR: the second identity has the factor on the wrong side (same slip as in Section 30): with
+Inf_j = E_mu[g(X + j) - g(X)] it reads sum_{j in H} Inf_j = (1 - p) d/dp E g; with Inf_j defined at X_j = 0 it reads
+sum_{j in H} Inf_j = d/dp E g. The first identity is correct. The verbal reading of (*) is unaffected up to 1 - p.]
 so (*) with constant C says: per pair, the rate at which g turns on when giant-internal pairs are sprinkled in is at most C
 times the rate for host pairs. On the host subcube {x subset K_pi} CLIQUE_k is identically 0, so it violates (*)
 maximally; a small monotone circuit satisfying (*) must not "anticipate" leaving the (k-1)-colourable subcube K_pi, for a
@@ -1517,7 +1526,11 @@ large numbers (X contains transversal cliques of the small parts plus one giant 
 Computation (experiments/s41/r1179_indicator_saturation.py, output r1179_out.txt; 5 graphs each): mean numbers of K_l in X
 for m = 40, k = 5, p = 0.6: 312, 588, 238 (l = 2, 3, 4; minima 305, 518, 150); m = 60, k = 6, p = 0.6: 744, 2546, 2467,
 586 (minima 723, 2396, 1968, 346); m = 60, k = 6, p = 0.5: 616, 1422, 759, 78 (minima 599, 1215, 498, 32); K_k never.
-F163. Any approximator that is an OR of clique indicators of size <= k - 1 is identically 1 on X and on Y (every such OR
+F163. Any approximator that is an OR of clique indicators of size <= k - 1 is identically 1 on X and on Y [Auditor, run 70:
+false as worded, and the parenthesis that follows concedes it: Razborov approximators are ORs of at most M FIXED vertex
+sets, and such an OR is 1 on X with probability at most M p1^(C(l,2)) for sets of size l, not identically 1. Only
+symmetric ORs saturate. F163 is therefore a heuristic remark (the classical error counts are taken on other
+distributions), not a proof that the approximation method cannot be adapted. See 'Auditor revision (run 70)', item 4.] (every such OR
 with at least one nontrivially satisfiable term is triggered by some copy, if the terms range over all vertex sets of
 a size; for FIXED vertex sets the indicators are rare, Lemma RC, and their discrepancy is negligible), so the classical
 approximation method has no handle on this witness: its error counts are per input on sparse positive / complete
@@ -1555,7 +1568,10 @@ independent of (N1, N2) given the direction. Then for every direction i,
 and the same with N_Q < b for OR; the conditional factors do not depend on i. Hence C(f1 AND f2), C(f1 OR f2) <=
 max(C(f1), C(f2)) to first order, and by induction every monotone circuit over count thresholds (in particular every
 circuit of the C1179 approximator class) has host-domination constant at most the largest pattern constant C_P (< 3 by
-Lemma KC for chromatic number <= k - 1). Proof sketch: write Inf_i(f1 f2) = Pr[f1 f2 (X + i) = 1 > f1 f2 (X)], split by
+Lemma KC for chromatic number <= k - 1) [Auditor, run 70: ERROR in the parenthesis: Lemma KC covers cliques only, and by
+Lemma BR of Section 40 C_P is unbounded over (k-1)-colourable patterns. What is true: C_P < (1 + alpha)/alpha for
+cliques, and C_P <= 4 (1 + alpha)/(1 - alpha) for patterns in which every edge ab has d(a) + d(b) <= q/2 + 2 (auditor
+Lemma LD, 'Auditor revision (run 70)', item 6).]. Proof sketch: write Inf_i(f1 f2) = Pr[f1 f2 (X + i) = 1 > f1 f2 (X)], split by
 which threshold is crossed, and use the local limit for the count crossing a with the other count conditioned. []
 This is the gate-level identity requested in round 1179: AND of two count thresholds is not a count threshold, but its
 ratio is a convex combination of the two ratios, so the approximator side of C1179 is closed under composition (first
@@ -1594,7 +1610,12 @@ Consequences. (1) F164: no uniform version of Conjecture PC: sup_P C_P over (k-1
 at least (alpha/x)^(t/2 - O(k)) / t. R268 / R269 hold with max C_P over the patterns actually used, so they are at the
 B-scale only for patterns of size O(log log log n / log(alpha/x)) (C_P = polyloglog), plus the R269 depth condition.
 (2) First-order size calibration: [#copies of P_N >= c] has a monotone circuit of size n^(O(N)) (AND terms for copies,
-then a monotone threshold over n^(O(N)) inputs via a sorting network), and its discrepancy is about C_{P_N}/n. So for
+then a monotone threshold over n^(O(N)) inputs via a sorting network), and its discrepancy is about C_{P_N}/n. [Auditor,
+run 70: ERROR: P_N has 2N + 2k - 4 vertices, so this circuit has size m^(2N + 2k - 4) = n^(N + k - 2), not n^(O(N)).
+The witness needs k -> infinity (CLIQUE_k itself has size n^(k/2) and infinite constant), so the test is NOT of
+polynomial size and is larger than the trivial CLIQUE_k circuit. The sentences that follow (cap n^(O(log log log n)),
+C(s) >= (alpha/x)^(Omega(log s / log n))) are valid only for bounded k, where the B-target is void anyway. For
+k -> infinity Lemma BR gives no restriction on (*) at polynomial size. See 'Auditor revision (run 70)', item 6.] So for
 size s = n^(t) the CLIQUE witness can at best give discrepancy (alpha/x)^(Omega(t)) / n: host domination (*) with
 C = polyloglog(n) can hold at most for s <= n^(O(log log log n)), and in general (*) must be stated with
 C(s) >= (alpha/x)^(Omega(log s / log n)). This does not contradict milestone B (a superpolynomial bound needs every
@@ -1619,7 +1640,13 @@ so the growth is exactly exponential in pattern size, with rate log(alpha/x) up 
 Corrected target. (*)_s: every monotone circuit of size s on the giant-part CLIQUE witness satisfies (*) with
 C(s) = polyloglog(n) * (alpha/x)^(O(log s / log n)). For s = n^(O(1)) this is polyloglog(n) * O(1), so (*)_s for all
 polynomial sizes still gives the B-target and milestone B for the witness; for pattern-count tests (*)_s holds
-(Lemma KC regime) by UBP, since a size-s count circuit only uses patterns of size O(log s / log n). R270 shows the
+(Lemma KC regime) by UBP, since a size-s count circuit only uses patterns of size O(log s / log n). [Auditor, run 70: GAP:
+this clause is asserted, not proved (no lower bound on the monotone size of a pattern-count threshold in terms of the
+pattern size is given, and rooted counting computes the P_N count with about m^(k-2) operations for every N). Also
+alpha/x = q alpha/(1 - alpha) >= k - 2 is not a constant: for polynomial s the factor (alpha/x)^(O(1)) is
+polyloglog(n) only if k = (log log n)^O(1), so 'still gives the B-target' fails for k >= (log n)^c. Since the
+lower bound that motivated (*)_s is void for k -> infinity (annotation in Section 40), the original target (*) with
+C = polyloglog(n) at polynomial size is NOT refuted and should be kept. See 'Auditor revision (run 70)', item 7.] R270 shows the
 exponent cannot be improved beyond a constant factor. C1179 is to be read with this C(s).
 Modified witnesses (remark, no new claim). The amplification rate is log(alpha/x) = log(q alpha/(1 - alpha)); it tends
 to 0 only at the balanced point alpha = 1/(q + 1), where F159 (max-codegree test) breaks the witness. Interpolating
@@ -1664,3 +1691,83 @@ clique-type indicators, which saturate (F163). So the DNF case reduces to: (*) f
 lemma whose cores are count thresholds, not indicators.
 Bearing: direct (DNF class: first-order (*) with absolute constant for spread sparse DNFs; R270's cap removed in the
 witness regime; the obstruction for DNFs is located precisely at non-spread families).
+
+## Auditor revision (2026-12-06, second AI audit, run 70)
+
+Scope: Sections 35 to 41 (rounds 1176 to 1182), blob ba99350 of this file before this revision (last modified by a6ebe84; HEAD af4bc68). No
+original text was deleted; seven bracketed annotations were inserted (Sections 35, 37, 37, 38, 39, 40, 41). Not re-run:
+the experiments r1178, r1179, r1180 (Monte Carlo) and r1181_pattern_sup / r1181_pattern_climb. The ChatGPT notes of
+rounds 23 and 26 quoted in Section 36 were not read. Test: audits/scripts/audit_r1176_r1182_pattern_constants.py (modes
+br, ld, size, rc). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 70.
+
+1. Section 35. Lemma RC: second AI audit: no gap found (exactly: Pr = Pr[W has two giant vertices and one vertex in each
+   small part] E[p^(C(k,2)-1)] / |G_pi|; the bound uses p <= p1 and the o(1/n) conclusion needs k -> infinity; mode rc).
+   F160: a remark, no gap. Lemma HYB: MINOR: heuristic only (annotation in place).
+
+2. Section 36. F161: no gap found ((b) is a two-line computation, redone). Lemma CF-sparse: the McDiarmid step was
+   redone: Lipschitz constants are (1 + c') d_S(v), sum of squares <= 2 (1 + c')^2 d |S|, so the tail is
+   exp(-t^2 / ((1 + c')^2 d |S|)) (the constant 2 of the note is off), and with mean <= -c |S| the bound
+   (t + c|S|)^2 >= 4 t c |S| gives Pr[sum_S Z > t] <= exp(-4 c t / ((1 + c')^2 d)) uniformly in |S|, hence
+   E D_B = O(d ln(1 + K_B)). The lemma is CONDITIONAL on the unproved conditioning step (as the note says): it is not a
+   theorem, and Section 37 (F162) argues that the conditioning step fails for dense blocks.
+
+3. Section 37. Lemma LR: MINOR (p must be known or estimated; annotation). Lemma SC: MINOR (factor 1 - p on the wrong
+   side; annotation). F162 is an assessment of methods, not a statement that can be audited.
+
+4. Section 38. The reduction inequality: no gap found. F163: overclaim (annotation): an OR of M fixed clique indicators
+   of size l is 1 on X with probability <= M p1^(C(l,2)), and is critical with probability <= M l^2 p1^(C(l,2)-1) /
+   (alpha^2 n) (the computation of Lemma RC with l in place of k). C1179 is a conjecture; its sentence 'the approximator
+   side is fine' holds only for pattern families with bounded C_P and with the restriction of run 69, item 6.
+
+5. Section 39. Lemma GATE: first order and conditional on a joint local limit theorem (stated as such). The algebra was
+   checked: the ratio is the mediant (a1 D1_G + a2 D2_G)/(a1 D1_H + a2 D2_H) with a1, a2 >= 0 independent of the
+   direction, hence <= max of the two ratios; the same formula holds directly for any monotone Phi of count thresholds
+   (weights = pivotality of threshold l for Phi given N_l = c_l), so no induction on depth is needed. ERROR in the
+   parenthesis '< 3 by Lemma KC for chromatic number <= k - 1' (annotation; contradicted by Section 40).
+
+6. Section 40 (R270). Lemma BR: second AI audit: no gap found. Block weights, hom_w(P_N) and the bridge term were
+   rederived; exact C_{P_N} by enumeration of weighted colourings reproduces the table (k = 4: 1.488, 1.545, 1.778,
+   2.260 for N = 1..4; k = 5: 1.863, 1.947) and lies between the bounds of Lemma BR and Lemma UBP (mode br).
+   ERROR in Consequence (2) and in the last sentence of Consequence (1) (and in the registry row R270, the note in
+   OPEN_PROBLEMS, the F164 entry of FAILED_APPROACHES): the count test of P_N is not a circuit of size n^(O(N)). P_N has
+   2N + 2k - 4 vertices and contains two copies of K_(k-1); the circuit described has size n^(N + k - 2). The witness is
+   used with k -> infinity (for bounded k, CLIQUE_k is a polynomial-size test with infinite constant and the B-target
+   is false), and then n^(N + k - 2) is superpolynomial and exceeds the size n^(k/2) of CLIQUE_k. So Lemma BR does not
+   show that (*) fails with C = polyloglog(n) at any size below n^(k/2), and gives no cap n^(Theta(log log log n)).
+   What Lemma BR does show: Conjecture PC cannot be uniform in pattern SIZE once |P| >= 2k - 2 and some edge has
+   d(a) + d(b) >= 2k - 2. The complementary positive statement is true and elementary:
+
+   Auditor Lemma LD (low-degree patterns). Let alpha in (0, 1), q >= 2, P a graph with at least one edge, and
+   D = max over edges ab of d(a) + d(b). If D <= q + 1 then
+     C_P <= h q^2 / ((1 - alpha)^2 (q - 1)(q + 2 - D)).
+   In particular C_P <= 2 h q / ((1 - alpha)^2 (q - 1)) <= 4 (1 + alpha)/(1 - alpha) whenever D <= q/2 + 2, for patterns
+   of ANY size.
+   Proof. Fix an edge ab, R = V(P) minus {a, b}, and for colours c, c' let E(c, c') be the weight (product of w over R)
+   of the colourings phi of R such that phi with a -> c, b -> c' is proper on P - ab. Then M_G(ab)/alpha^2 = E(0, 0) and
+   hom_w(P) = sum_{c != c'} w_c w_c' E(c, c') >= x^2 sum over ordered pairs of distinct SMALL colours of E(c, c').
+   Let phi be counted in E(0, 0): phi is proper on P[R] and no neighbour of a or b has colour 0. For small c != c', phi
+   is counted in E(c, c') unless c is the colour of one of the d(a) - 1 neighbours of a in R or c' is the colour of one of
+   the d(b) - 1 neighbours of b in R; this excludes at most (d(a) + d(b) - 2)(q - 1) of the q (q - 1) ordered pairs. So
+   sum_{c != c' small} E(c, c') >= (q - 1)(q + 2 - D) E(0, 0), hence M_G(ab)/alpha^2 <= hom_w(P) / (x^2 (q - 1)(q + 2 - D))
+   for every edge, and C_P = h (average over edges of M_G(ab)/alpha^2) / hom_w(P) gives the bound (x q = 1 - alpha).
+   hom_w(P) > 0 because the maximum degree is <= q. []
+   Test (mode ld): 269 random patterns on <= 6 vertices, q in {3, 4, 5, 6, 8}, alpha in {1/4, 1/2, 3/5, 3/4}, exact
+   rational arithmetic: C_P <= bound in all cases, largest ratio 0.568. All graphs on <= 5 vertices at q = 8, 12, 20:
+   max C_P = 1.0000 (the single edge).
+   Consequence. For k -> infinity every pattern of bounded maximum degree (in particular bounded size) has
+   C_P <= (1 + alpha)/(1 - alpha) + o(1): the corrected Conjecture PC (C1174, chromatic number <= k - 1) holds for all
+   patterns with D <= q/2 + 2, and amplification as in Lemma BR needs an edge with d(a) + d(b) >= k, plus a structure
+   that forces a large colour class. Whether a POLYNOMIAL-size monotone test has a large constant is exactly the open
+   statement (*); R270 does not decide it. (For Theorem CC' to apply to such patterns one still needs concentration
+   of creation counts and max_j E Delta_j <= c avg_H, see run 69, item 5; not done here.)
+
+7. Section 41 (R271). Lemma UBP: second AI audit: no gap found (three lines, redone; 1/x <= (alpha/x)^2 is
+   (1 - alpha)/q <= alpha^2). It is weak when q grows (x^(-|P|) = (q/(1 - alpha))^|P|); Lemma LD replaces it for
+   low-degree patterns. The two-sided display is correct for |P| >> k only (the lower bound is vacuous for |P| < 2k).
+   'Corrected target (*)_s': GAP and wrong motivation (annotation). (a) 'a size-s count circuit only uses patterns of
+   size O(log s / log n)' is not proved. (b) alpha/x >= k - 2 grows with k, so (*)_s gives the B-target for polynomial s
+   only when k = (log log n)^O(1). (c) By item 6 nothing forces the replacement of (*) by (*)_s when k -> infinity.
+   Recommendation: keep (*) with C = polyloglog(n) for polynomial size as the target (and C1179 with error
+   polyloglog(n)/n), and treat R270 / R271 as statements about pattern constants for |P| >= 2k - 2. The remark on
+   modified witnesses (rate log(alpha/x) -> 0 only at the balanced point) is then not a constraint either.
+
