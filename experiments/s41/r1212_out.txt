@@ -1,0 +1,8 @@
+H_61 blow-up B=10 (m=610): test x_vu AND [codeg >= theta]: max n*disc = 0.406 (theta = 136.0)
+H_61 blow-up B=10 (m=610): test x_vu AND [tri >= theta]: max n*disc = 0.609 (theta = 1590.0)
+H_61 blow-up B=10 (m=610): test x_vu AND [twin >= theta]: max n*disc = 0.000 (theta = None)
+H_61 blow-up B=10 (m=610): test x_vu AND [twinco >= theta]: max n*disc = 0.305 (theta = 113.0)
+H_61 blow-up B=20 (m=1220): test x_vu AND [codeg >= theta]: max n*disc = 0.203 (theta = 198.0)
+H_61 blow-up B=20 (m=1220): test x_vu AND [tri >= theta]: max n*disc = 0.406 (theta = 5201.0)
+H_61 blow-up B=20 (m=1220): test x_vu AND [twin >= theta]: max n*disc = 0.000 (theta = None)
+H_61 blow-up B=20 (m=1220): test x_vu AND [twinco >= theta]: max n*disc = 0.203 (theta = 188.0)

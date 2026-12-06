@@ -2810,3 +2810,21 @@ Lemma VLAM rederived term by term (audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md): 
    the planted class is below the BEST edge class (K_4 at p = 61: 1.0124).
 Recomputed from the definition (audits/scripts/audit_r1211_vlam.py): max C_P = 1.0124 (p = 61, d = 6, K_4), 1.0000
 (p = 89, d = 4), 1.0000 (p = 97, d = 6), 1.0206 (p = 109, d = 6, K_4); rooted ratio 1.0000: agree. p = 233 not rerun.
+
+## 71. Round 1212: type-exploiting local tests on a VTW blow-up (computation)
+Audit run 74 (other surface) reproduced Sections 64-69 and rederived R287 (VLAM) with no gap found; noted here.
+Computation (experiments/s41/r1212_vtw_typed_tests.py, output r1212_out.txt). VTW blow-up of H_61 (p = 61, d = 6) with
+uniformly random blob labels, blob size B, density p uniform on [0.4, 0.6], 60 samples. At a fixed vertex v, tests
+g_S = OR_u (x_vu AND [S(v, u) >= theta]) for four statistics, the threshold maximised over all values (adversarial), the
+discrepancy computed exactly given X with the planted pair uniform over all planted-type pairs:
+  codeg(v, u): n * disc 0.406 (B = 10, m = 610), 0.203 (B = 20, m = 1220);
+  tri(v, u) (edges inside the common neighbourhood): 0.609, 0.406;
+  twin(v, u) (number of TWINS of v adjacent to u; twins certified monotonically by codeg >= a threshold, set with oracle
+    knowledge above all non-twin codegrees, which only favours the test): 0.000, 0.000;
+  twinco(v, u) (max over twins w of v of codeg(w, u)): 0.305, 0.203.
+All values are O(1) and decrease with m (fluctuation level); the twin statistic, the natural certificate of blob structure,
+gives zero because a planted pair (non-adjacent blobs) has no twins of v adjacent to u, while host edges have many: the
+monotone direction of every type certificate favours host pairs. So inferable pair types do not help monotone local tests
+on VTW at these sizes.
+Bearing: direct (VTW passes type-exploiting local tests; the inferability of orbitals is harmless for monotone tests of
+this form).
