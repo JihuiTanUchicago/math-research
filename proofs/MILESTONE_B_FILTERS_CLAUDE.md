@@ -3540,8 +3540,10 @@ O(k^3 n^(v-3)). Copies using two or more planted pairs need >= 3 vertices in K: 
 terms are O(k^4 n^(v-4)). [] (Sketch: constants depend on F; uniformity in v(F) up to O(log n / log log n) not checked.)
 Degree-type statistics (max degree, max codegree): first-order terms cancel by symmetry (the argmax is uniform, and the
 average planted degree increase k(k-1)(1-p')/n equals the average density decrease (n-1) delta); the second-order term is of
-order (k/n) k^2 g with g the density of near-ties at the maximum (about sqrt(log n / n)), i.e. O(k^3 sqrt(log n) / n^(3/2)),
-below the allowed O(tau Delta / n). (Heuristic; not a proof.)
+order (k/n) k^2 g with g the density of near-ties at the maximum (about sqrt(log n / n)), i.e. O(k^3 sqrt(log n) / n^(3/2)).
+Correction (round 1231): against the allowed O(tau Delta / n) the ratio is k^3 sqrt(log n) / (tau Delta sqrt(n)), which tends to
+0 only for n >> (log n)^7; at computable sizes it is of order 10^3 (r1231, Section 91). So degree-type maxima are below the
+allowance only asymptotically. (Heuristic; not a proof.)
 Literature: matching the null's edge density to the planted law is standard in detection problems for planted structures
 (e.g. planted matchings and spanning trees use G(n, q) with the same expected number of edges); new here is only the use
 of the threshold-sum identity at the milestone-B scale tau / N and the observation that density matching cancels the first
