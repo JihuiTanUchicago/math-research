@@ -774,3 +774,6 @@ Note on C1162 (round 1163): route (a) construction CW (proofs/MILESTONE_B_FILTER
 Note on C1162 (round 1164): route (a) refined: unbalanced maxterms remove the outside-density loss (Lemma UNB); t-wise independence is impossible (Lemma TR, F158); the open step is a vertex-label conditioning version of the ChatGPT discrepancy theorems.
 Note on C1162 (round 1167): route (a) now covers single probes (Lemma SP, Claim GR up to a log window) and large-probe monotone compositions (R267); the remaining gap equals the matroid side's: discrepancy against all polynomial-size monotone circuits.
 Note on C1162 (round 1171): route (a) reduced (Lemma COMP) to the host-domination inequality avg_{G_pi} Inf <= polyloglog(n) avg_{H_pi} Inf for all polynomial-size monotone circuits on the giant-part witness; CLIQUE itself violates it maximally.
+
+## C1174 (round 1174): host-domination ratio for K_k-free patterns (Conjecture PC)
+On the giant-part CLIQUE witness (alpha >= 1/2), is C_P = E[copies of P created by a giant-internal pair]/(host-weighted average over host pairs) bounded by an absolute constant for every bounded-size pattern P with clique number <= k - 1? Known: cliques below size k (< 3, Lemma KC), P3, C4, diamond, K_(1,3), triangle (<= 1.04 numerically). Status: OPEN.

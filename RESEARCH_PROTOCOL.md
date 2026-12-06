@@ -533,8 +533,17 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    instruction 2026-12-06 03:30 PT): Lemmas WB, IMP (what the hyperplane-witness conjecture means), construction CW and
    Lemmas CW1, FI, UNB, TR (CLIQUE-native witness; T5 fixed; T4 impossible via independence). Milestone B open; joint
    shape constraints at the end of proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 20.
-59. ACTIVE from round 1165 (budget 10 rounds, 1165-1174): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+59. CLOSED in round 1174 (was active rounds 1165-1174): JOINT with the ChatGPT line (ChatGPT results taken as correct):
    transfer of the hyperplane witness to CLIQUE / HALF-CLIQUE (C1162). Route (a): the CLIQUE-native witness CW with an
    unbalanced maxterm (Lemma UNB); prove the discrepancy theorems with vertex-label conditioning in place of t-wise
    independence (F158). Route (b): near-linear monotone projections of binary matroid spanning into HALF-CLIQUE.
    Next pequalnp recheck in round 1174.
+   Closing summary (round 1174): giant-part CLIQUE witness (alpha >= 1/2) survives all tests tried; balanced version
+   refuted (F159); F158 / TR'; R267 (probe compositions), R268 + Section 33 corollary (pattern-count circuits with bounded
+   C_P), Lemmas SP, GR, ID, NP, MED, CD, ALPHA, COMP, KC, PC. Remaining: host domination (*) for all small monotone
+   circuits.
+60. ACTIVE from round 1175 (budget 10 rounds, 1175-1184): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+   host domination (*) (proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 30) on the giant-part CLIQUE witness for broader
+   circuit classes: merged probe + count circuits, pattern-count circuits (Conjecture PC), bounded-depth monotone
+   circuits, and the general case; search for violations (a violation refutes the witness). Next pequalnp recheck in
+   round 1184.

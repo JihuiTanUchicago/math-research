@@ -1236,3 +1236,26 @@ discrepancy O(log L / n) on the giant-part CLIQUE witness: they cannot detect th
 tests involving K_k (C = infinity) escape the argument, i.e. CLIQUE_k itself. The class is incomparable with R267 (count
 tests read all pairs; their primitives are not probe guards).
 Bearing: direct (rigorous host domination for a natural nontrivial class; route (a) of C1162).
+
+## 33. Round 1174: pattern-count tests (Lemma PC, Corollary of R268); item 59 closing
+Observation. The proof of R268 uses only (i) copies of a pattern P created by distinct sprinkled host pairs, each
+containing exactly one non-X pair, are distinct; (ii) the ratio C_P = E[copies of P created by a giant-internal pair] /
+(host-weighted average over host pairs) is bounded; (iii) concentration of the created counts (vertex-exposure
+McDiarmid for fixed-size patterns). Hence R268 holds verbatim for monotone combinations of threshold tests on counts of
+ANY fixed patterns P_1, ..., P_L with discrepancy O((max_l C_(P_l) + log L)/n), provided the ratios are bounded; patterns
+containing K_k have C = infinity.
+Lemma PC (computation of C_P; experiments/s41/r1174_pattern_ratios.py, output r1174_out.txt; 6 hosts x 400 pairs per
+type): m = 100, k = 6, alpha = 0.5, p = 0.6: P3 (2-edge path) 0.68, triangle 1.04, C4 0.47, diamond (K4 minus an edge)
+0.78, star K_(1,3) 0.44; m = 100, k = 8: 0.66, 0.95, 0.47, 0.69, 0.41; m = 150, k = 6, alpha = 0.6: 0.58, 1.02, 0.36,
+0.65, 0.30. All at most about 1: degree-driven patterns are created LESS often by giant-internal pairs (giant vertices
+have lower degree), and clique-like patterns follow Lemma KC (< 3 below size k).
+Conjecture PC (recorded in OPEN_PROBLEMS as part of item 60): for every pattern P of bounded size with clique number
+<= k - 1, C_P <= C absolute (Lemma KC is the clique case).
+Item 59 summary (rounds 1165-1174; ChatGPT results taken as correct per user instruction): CLIQUE-native witness CW;
+balanced version broken (F159), giant-part version (alpha >= 1/2) survives every test tried; F158 / TR' (no bounded
+independence for CLIQUE maxterms) circumvented by vertex-label concentration; R267 (large-probe compositions,
+ChatGPT round 24 transferred); Lemma COMP (B-target reduces to host domination (*)); Lemma KC (C < 3 below clique size
+k); R268 (rigorous for clique-count circuits) and this corollary (pattern counts with bounded C_P). Milestone B open:
+(*) for all polynomial-size monotone circuits is the remaining statement on the CLIQUE side, parallel to the ChatGPT
+conjecture on the matroid side.
+Bearing: direct.

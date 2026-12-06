@@ -1,0 +1,3 @@
+m=100 k=6 alpha=0.5 p=0.6: C4: 0.47; P3 (path, 2 edges): 0.68; diamond (K4 minus edge): 0.78; star K_{1,3}: 0.44; triangle: 1.04
+m=100 k=8 alpha=0.5 p=0.6: C4: 0.47; P3 (path, 2 edges): 0.66; diamond (K4 minus edge): 0.69; star K_{1,3}: 0.41; triangle: 0.95
+m=150 k=6 alpha=0.6 p=0.6: C4: 0.36; P3 (path, 2 edges): 0.58; diamond (K4 minus edge): 0.65; star K_{1,3}: 0.30; triangle: 1.02
