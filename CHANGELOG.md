@@ -2544,3 +2544,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1201 (item 62): F167 (pair-level couplings reduce to endpoint relabelling), C1201 (posterior-odds bound, exact form of the B-target on SPW); MILESTONE_B_FILTERS Section 60.
 - Round 1202 (item 62): computation r1202 (vertex-transitive K_k-saturated circulants without codegree / triangle elevation), candidate witness VTW, C1202; MILESTONE_B_FILTERS Section 61.
 - Round 1203 (item 62): computation r1203 (optimised codegree test on VTW blow-ups: n*disc 0.52-0.72); MILESTONE_B_FILTERS Section 62.
+- Round 1204: computation r1204 (VTW family search up to k = 8), item 62 CLOSED, item 63 opened (VTW, C1202); pequalnp recheck at 3c1d8f5; MILESTONE_B_FILTERS Section 63.

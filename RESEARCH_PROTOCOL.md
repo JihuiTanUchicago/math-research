@@ -552,8 +552,13 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    sharing vertices and coupled cores (Section 43 residual), with count-threshold replacements and per-critical-pair
    error C(s)/n; then depth-3 / general circuits via Lemma GATE; in parallel, the matroid-side analogue (ChatGPT
    round-25 scalar sprinkling approximation lemma). Next pequalnp recheck in round 1194.
-62. ACTIVE from round 1195 (budget 10 rounds, 1195-1204): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+62. CLOSED round 1204 (R282-R286 on SPW; F166, F167: label revealing blocks SPW beyond counts, exact form C1201; new witness candidate VTW with typical endpoints, circulant hosts up to k = 8). Was: ACTIVE from round 1195 (budget 10 rounds, 1195-1204): JOINT with the ChatGPT line (ChatGPT results taken as correct):
    C1179 on the sparse-part witness SPW (proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 46-53): every small monotone
    circuit has its critical pairs covered, up to C(s)/n, by wide / count primitives; equivalently, critical gates are
    wide on most critical samples (the averaged form of the ChatGPT round-25 scalar sprinkling approximation lemma).
    Also Conjecture DC (dense cores) and second-order local tests on SPW. Next pequalnp recheck in round 1204.
+63. ACTIVE from round 1205 (budget 10 rounds, 1205-1214): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+   the vertex-transitive witness VTW (proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 61-63): C1202 (a family of
+   vertex-transitive K_k-saturated hosts with k growing and non-elevated rooted statistics of polynomial cost, e.g.
+   algebraic Cayley graphs), transfer of R277-R286 to VTW (now without label revealing), and C1179 on VTW. Next
+   pequalnp recheck in round 1214.

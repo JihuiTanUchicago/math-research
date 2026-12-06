@@ -2523,3 +2523,23 @@ pair must beat the maximum of about p (deg H) B fluctuating codegrees of present
 the giant-part witness (r1193). The R275 mechanism is absent on VTW at margin 0; the C_13 host is separated only by the
 rooted triangle count (margin -2, Section 61), not by codegree.
 Bearing: direct (VTW passes the optimised codegree test at the fluctuation level; ties are harmless for this test).
+
+## 63. Round 1204: first growing-family search for VTW (computation); closing summary of item 62
+Computation (experiments/s41/r1204_family_search.py, output r1204_out.txt; random connection sets of circulants C_n(S),
+n = 23..41 odd, 400 tries per n, keeping K_k-saturated hosts with codegree margin >= 0 and rooted-triangle margin >= 0):
+found at n = 31 (k = 6, S = {1,2,3,4,6,8,12,14,15}, margins 1 and 0), n = 33 (k = 6 and k = 7; k = 7 example S =
+{2,3,4,6,7,10,11,12,14,16}, margins 1 and 3), n = 35 (k = 8, S = {2,5,6,7,8,9,11,13,15,16,17}, margins 3 and 12); none
+at n = 23..29 and 37..41 within 400 tries. So VTW hosts with STRICTLY positive codegree and triangle margins exist at least
+up to k = 8 (n = 35), and the hosts found have k growing with n in this range; random search does not give a family.
+Closing summary of item 62 (rounds 1195-1204).
+- SPW, DNF line: R282 (DNF-SPW, narrow depth-2 circuits up to spreadness), R283 (LAM, discrepancy <= C_UNI lambda /
+  (Delta n_beta)), R284 (GRP, grouped counts), R285 (REC, multiplicative per-level loss), R286 (ADD, additive levels);
+  computations r1195, r1197, r1199.
+- Obstruction: F166 (vertex-label transfer incompatible with conditioning on D(X) = 0), F167 (pair couplings reduce to
+  relabelling); exact form of the B-target on SPW: the posterior-odds bound C1201 (label revealing by degrees).
+- New witness candidate VTW (blow-ups of vertex-transitive K_k-saturated hosts; planted pair between non-adjacent blobs;
+  typical endpoints, so F166/F167 are absent by symmetry): circulant hosts with non-elevated codegree and rooted triangle
+  counts (r1202: 12 hosts at n <= 22; r1204: up to k = 8 at n = 35 with strictly positive margins); optimised codegree
+  test n * disc 0.52-0.72 (r1203).
+- Next: C1202 (a family with k = Theta(log m)) and the transfer of the SPW machinery (R277-R286) to VTW.
+Bearing: direct.
