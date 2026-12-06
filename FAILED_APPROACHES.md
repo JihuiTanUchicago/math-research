@@ -866,3 +866,11 @@ ends with a monotone instance on r <= n/2^T variables; since monotone functions 
 compositions the residual is (1/alpha) log2 log2 n with alpha the best explicit monotone circuit exponent (CKR: 1/2).
 Also: using the CKR clique bound inside blocks does not improve R257, because Lemma E' needs k >= C (log m / log R)^3.
 The last log log n NOT gates up to Fischer need a non-halving argument. Details: proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 8.
+
+## F146 (round 1126): restriction-and-halving is a self-reduction for negation-limited lower bounds (queue item 51)
+Lemma G: L_{t + log2 N}(OR_N o g) >= L_t(g) - log2 N, and L(g) <= L(OR_N o g) <= N L(g) + N. With Fischer's
+log2(n+1)-negation simulation, "OR_N o g needs superpolynomial size with log2(n+1) - c NOT gates" is exactly "g needs
+size n^(omega(1)) with about log2(r+1) - c NOT gates" (n = N r): the same problem at input size r. For r = polylog n
+this is an exponential-type general lower bound for g (stronger than NP not in P/poly); for r = n^eps it is NP not in
+P/poly for g. So the negation route via halving (R255-R260) cannot by itself separate NP from P/poly; the last
+(1 + o(1)) log2 log2 n NOT gates are as hard as general lower bounds. Details: proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 11.

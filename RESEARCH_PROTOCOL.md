@@ -442,10 +442,13 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    log2 n - Theta(log log n) NOT gates; the last log log n NOT gates up to Fischer's log2(n+1) need a non-halving idea
    (C1122). pequalnp recheck (round 1124, 17 new Lean files L_clb_629..653, L_lib, L_meta): no negation-related idea
    beyond the halving reduction in the files sampled.
-51. ACTIVE from round 1124 (budget 10 rounds, 1124-1133): negation-limited depth and formula size via OR-compositions.
+51. CLOSED EARLY (round 1126, 3 of 10 rounds) from round 1124 (budget 10 rounds, 1124-1133): negation-limited depth and formula size via OR-compositions.
    Topic check: Lemma D0 preserves depth up to +1 per NOT gate and formula size up to +1, so monotone depth and monotone
    formula lower bounds transfer to circuits with log2 n - O(log log n) NOT gates; Rossman (CCC 2015) obtained NC1 lower
    bounds (average case) with (1/2 - eps) log n NOT gates and called the previous record (1/6) log log n; the item derives
    the worst-case depth/formula frontier for explicit monotone functions in P and mP (perfect matching, GEN), compares
    with Rossman, and looks for a non-halving step for the residual log log n. Direct bearing (NC1 vs P with negations).
+   Outcome (round 1126): R259 (depth via perfect matching), R260 (tight halving frontier log2 n - (1 + o(1)) log2 log2 n
+   for depth and formulas), F146 (halving is a self-reduction: the residual NOT gates are equivalent to general lower
+   bounds for the inner function). Next item chosen in round 1127.
 

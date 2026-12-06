@@ -346,3 +346,26 @@ P function, (1/eps) for depth with an mP function (Raz-McKenzie / pebbling expon
 gates suffice (circuits; also for NC1 per Rossman's remark).
 Bearing: direct; it pins down exactly how far the halving method can go (one log log n short of Fischer, coefficient 1
 attained for depth and formulas); the last (1 + o(1)) log2 log2 n NOT gates are the whole remaining difficulty.
+
+## 11. Round 1126: halving is a self-reduction (F146); item 51 closed
+
+Notation: L_t(h) = minimum size of a circuit over {AND2, OR2, NOT} with at most t NOT gates computing h; L(h) = L_infinity.
+Lemma G (transfer). For monotone g with g(0) = 0, every t >= 0 and N >= 1:
+  L_{t + floor(log2 N)}(OR_N o g) >= L_t(g) - floor(log2 N)   and   L(g) <= L(OR_N o g) <= N L(g) + N.
+Proof. Apply the step of Lemma D0 only to the first floor(log2 N) NOT gates (each step removes the topologically first
+NOT gate; the remaining t NOT gates are untouched, and case A, case B do not create NOT gates); one copy survives with a
+circuit of size <= size + floor(log2 N) and <= t NOT gates. The second line: restriction (other copies 0) and direct
+construction. []
+Lemma H (self-reduction). Let n = N r. By Fischer, L_{ceil(log2(n+1))}(h) <= poly(L(h)) for every h on n variables. Hence
+"OR_N o g needs size n^(omega(1)) with log2(n + 1) - c NOT gates" implies, by Lemma G and Lemma F-type counting, only
+"g needs size n^(omega(1)) with log2(n + 1) - c - floor(log2 N) ~ log2(r + 1) - c NOT gates", which is the same kind of
+statement for g at input size r, with the size bound measured in n = N r. Conversely such a bound for g gives one for
+OR_N o g (Lemma G). So the halving method transforms the target at size n into the identical target at size r:
+- with r = polylog(n) the transformed target asks for size 2^(omega(r^(1/c))) against about log2 r NOT gates, which by
+  Fischer is a general (negation-free) circuit lower bound of exponential type 2^(r^Omega(1)) for an explicit function,
+  a stronger statement than NP not in P/poly;
+- with r = n^eps it is NP not in P/poly for g at size r.
+In no parameter range does the method reduce NP not in P/poly to something weaker. Recorded as F146; item 51 closed early
+(rounds 1124-1126) with R259, R260 (tight halving frontier for depth and formulas) and this self-reduction.
+Bearing: direct (negative): the negation-limited route through halving is complete; it cannot give NP not in P/poly by
+itself, and the residual log log n NOT gates are equivalent to general lower bounds.
