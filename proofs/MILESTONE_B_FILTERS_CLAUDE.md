@@ -1156,3 +1156,30 @@ codegree, K4 through an edge, and degree-weighted codegree (sum of degrees of co
 (resolution 1/80). Together with rounds 1166 and 1169 the giant-part witness (alpha >= 1/2) survives every monotone local
 statistic tried.
 Bearing: direct (narrows the witness design to alpha >= 1/2; evidence, not proof, that local statistics cannot see e).
+
+## 30. Round 1171: reduction of the B-target for the CLIQUE witness to a host-domination inequality (Lemma COMP)
+Notation: for fixed (pi, p) let mu = mu_{pi,p} be the product law of X (Bernoulli(p) on H_pi, 0 elsewhere) and, for a
+monotone g and a pair i not in X's support, Inf_i(p) = E_mu[g(X + i) - g(X)] (for i in H_pi: E over X with X_i = 0,
+i.e. the usual pivotal probability times 1/(1-p)).
+Lemma COMP. Suppose that for all (pi, p) in the support,
+  (1/|G_pi|) sum_{i in G_pi} Inf_i(p) <= C (1/|H_pi|) sum_{j in H_pi} Inf_j(p).          (*)
+Then E g(X + e) - E g(X) <= C / (Delta (1 - p1) min_pi |H_pi|) = O(C/n).
+Proof. By Lemma ID the left side of the conclusion is E_{pi,p}[(1/|G_pi|) sum_{G} Inf_i(p)]. By Russo-Margulis,
+d/dp E_mu g = sum_{j in H_pi} Pr_mu[j pivotal] = (1 - p) sum_{j in H_pi} Inf_j(p) (with Inf_j defined at X_j = 0).
+So E_p[(1/|H|) sum_H Inf_j] <= (1/(Delta (1 - p1) |H|)) integral d/dp E_mu g dp <= 1/(Delta (1-p1) |H|). Average (*) over
+p and pi. []
+So the B-target for the CLIQUE witness follows from the host-domination inequality (*) with C = polyloglog(n) for every
+polynomial-size monotone g; it is the CLIQUE form of the ChatGPT round-28 comparison (U_i = 1 versus U_i = 0), but
+averaged over i and with the partition revealed, so no bounded-independence step is needed. For g = CLIQUE_k itself (*)
+fails maximally: adding a host pair keeps X (k-1)-partite, so Inf_j = 0 for j in H_pi, while the G-influence is about 1.
+Thus (*) says exactly that small monotone circuits cannot tell giant-internal directions from host directions in their
+influence profile.
+Computation (experiments/s41/r1171_influence_ratio.py, output r1171_out.txt; giant-part witness k = 6, p = 0.6, test
+g = [number of edges with codegree >= theta is >= c], theta = median edge codegree + 2, influences averaged over the
+central 20-80% range of c, 600 samples): ratio avg_G Inf / avg_H Inf = 1.71 (m = 80), 2.18 (m = 120), 1.73 (m = 120,
+alpha = 0.6), 2.07 (m = 200), 1.97 (m = 300); mean count changes G 3.60 to 7.40 versus H 2.01 to 3.79. So C is about 2 and
+stable in m for codegree-count tests: discrepancy O(1/n) for this class, consistent with rounds 1166-1170.
+Bearing: direct (route (a) reduced to one inequality (*) for all small monotone circuits; first-order mechanism of all
+local tests explained).
+Other surfaces: ChatGPT round 31 (707d99d) and the owner/ChatGPT note e727c87 closing "milestone B-prime" (re-proof of
+Kardes Thm 5.2 with explicit nested inverter) noted; R262's constant-width case cites Kardes Thm 5.2 and is consistent.

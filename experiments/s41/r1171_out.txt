@@ -1,0 +1,5 @@
+m=80 k=6 alpha=0.5 p=0.6: mean count change G-direction 3.60, H-direction 2.01; avg influence G 0.0432, H 0.0253, ratio 1.71
+m=120 k=6 alpha=0.5 p=0.6: mean count change G-direction 4.50, H-direction 2.12; avg influence G 0.0276, H 0.0127, ratio 2.18
+m=120 k=6 alpha=0.6 p=0.6: mean count change G-direction 4.57, H-direction 2.69; avg influence G 0.0227, H 0.0131, ratio 1.73
+m=200 k=6 alpha=0.5 p=0.6: mean count change G-direction 6.21, H-direction 2.97; avg influence G 0.0153, H 0.0074, ratio 2.07
+m=300 k=6 alpha=0.5 p=0.6: mean count change G-direction 7.40, H-direction 3.79; avg influence G 0.0094, H 0.0048, ratio 1.97
