@@ -1,0 +1,1 @@
+format 2x3x2: 2580 concise 0/1 tensors; span-dimension histogram {3: 2580}; without witness: 0

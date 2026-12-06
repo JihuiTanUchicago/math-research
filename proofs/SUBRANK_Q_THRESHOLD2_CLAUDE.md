@@ -55,3 +55,25 @@ and n_b >= 3), then Q_F(T) >= 2. The threshold-2 gap between F and its algebraic
 assignment fails the span condition; in particular C43 holds whenever some role assignment satisfies it.
 Remaining (C43'): characterise concise T with a factor of dimension >= 3 for which the span dimension is <= 2 in every
 role, and decide Q_F there (the witness must then come from the special locus T(x) c_2 = 0 or other non-generic points).
+
+## 3. Round 1088: complete criterion (R238)
+
+Theorem. F infinite, char F != 2, T a 3-tensor over F, T_0 its concise core of format r_1 x r_2 x r_3 (restriction of T
+to the images of its flattenings; defined over F; Q_F(T) = Q_F(T_0)). Then Q_F(T) >= 2 iff all r_i >= 2 and either some
+r_i >= 3 or (2, 2, 2) with Det(T_0) a nonzero square in F.
+Proof. If some r_i <= 1, every restriction to 2 x 2 x 2 has a factor of rank <= 1, so Q <= 1. Format (2,2,2): C991.
+Otherwise put a side of size >= 3 in role b (n_b >= 3, n_a, n_c >= 2). Let r be the generic rank of the slices T(x)
+(n_b x n_c) over the algebraic closure. If r <= 1, the slice space is a space of matrices of rank <= 1, hence all slices
+share a column vector (then the b-flattening has rank 1 < n_b) or a row vector (then the c-flattening has rank 1 < n_c),
+contradicting conciseness. If r >= 3, Im T(x) alone has dimension >= 3, so the span condition of R237 holds. If r = 2 and
+the span condition failed, then T(y) c lies in the 2-dimensional space Im T(x) for generic x, c and all y; this is a
+closed condition in (y, c) holding on a dense set, so for one generic x the whole image of the b-flattening lies in
+Im T(x), giving b-flattening rank <= 2 < n_b, again a contradiction. So R237 applies and gives Q_F(T) >= 2. QED.
+
+Check: all 2580 concise 0/1 tensors of format 2 x 3 x 2 (side 3 in role b) have span dimension 3 and an explicit integer
+witness with Det = P^2 != 0 (experiments/s29/r1088_concise.py). Over R the theorem recovers R231 in concise-core form
+(a 2 x 2 x 2 core needs Det > 0). Decision over Q: flattening ranks, and in the (2,2,2) case one hyperdeterminant and one
+squareness test of a rational number; polynomial time. C991 answered.
+Literature caveat: Christandl-Gesmundo-Zuiddam (complex threshold-2 criterion, CGZ Theorem 1.10) and the real-subrank paper
+arXiv 2503.17273 may contain overlapping statements; the full texts were not read (fetch blocked), so the result is
+registered as PENDING AUDIT with this caveat.

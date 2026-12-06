@@ -653,3 +653,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R235 <- witness formulation (R233), Schwartz-Zippel, Gabizon-Raz explicit families, Renegar; supersedes R232, R233 (XP); parallels R234.
 - R236 <- code argument (classical slice-code lemma), uniqueness of the binary [8,4,4] code, exhaustive check experiments/s27/r1078_tight.py; independent of R1-R235.
 - R237 <- C991 criterion (square hyperdeterminant gives two rational roots of the slice pencil; R231 review, part P1, any field of characteristic != 2); independent of R1-R236 otherwise.
+- R238 <- R237, C991 2x2x2 criterion (R231 review P1), compression spaces of rank-<= 1 matrices (classical).

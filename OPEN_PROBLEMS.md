@@ -661,7 +661,7 @@ C658 update (round 983, queue item 35): XP over finite fields and R by prop:fixe
 C658 update (round 985): FPT over every finite field at every fixed order (R234, random completion of affine subspaces, q^{O(d k^d)} poly(n)); open over R, Q and C (R233 gives XP over R).
 C658 update (round 987): FPT over R and C at fixed order by generic projection (R235); over Q the bounded instance needs rational points.
 
-## C991: subrank over Q at threshold 2 (round 991, queue item 37; not pursued further)
+## C991: subrank over Q at threshold 2 (round 991, queue item 37) [ANSWERED round 1088 by R238: concise-core criterion, polynomial time over Q]
 A rational 2 x 2 x 2 tensor is <2>-equivalent over Q iff its hyperdeterminant is a nonzero rational square (the P1
 argument of the R231 review works over every field of characteristic != 2: a square discriminant gives two distinct
 rational roots of the slice pencil). Hence Q_Q(T) >= 2 iff for some rational A, B the quadratic form f_{A,B}(c) = det(A T(c) B^T) contains a
@@ -695,3 +695,7 @@ substitution to reach 21. proofs/MATMUL_333_F2_CLAUDE.md.
 C1083 status (round 1086): item 42 closed (F135, F136).
 C991 update (round 1086, queue item 43): Sigma(T) (square classes of Det of rational 2x2x2 restrictions) is one class in format 2x2x2; for the 3x3x3 multiplication tensors of Q(cbrt 2), the cyclic cubic field and Q(sqrt 2) x Q, class 1 occurs (Q_Q >= 2). Conjecture C43: concise T with Q_C >= 2 and a factor of dimension >= 3 has Q_Q >= 2. proofs/SUBRANK_Q_THRESHOLD2_CLAUDE.md.
 C991 update (round 1087): R237 (span criterion): Q_F(T) >= 2 over any infinite field of characteristic != 2 whenever some role assignment has generic span T(x)F^{n_c} + T(F^{n_a})c of dimension >= 3; exact witness identity Det = P^2. Open (C43'): tensors with span dimension <= 2 in every role (e.g. format 2 x 2 x 2).
+
+## C1088: subrank over Q at threshold 3 (round 1088, queue item 44)
+Is Q_Q(T) >= 3 decidable, and does the gap between Q_Q and Q_C at threshold 3 occur only on concise cores of a bounded list of
+small formats (as format 2 x 2 x 2 at threshold 2, R238)? Witnesses would be 3 x 3 x 3 restrictions equivalent to <3>.

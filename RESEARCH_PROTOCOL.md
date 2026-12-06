@@ -380,7 +380,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    low (explicit bilinear lower bounds, linear regime), stated openly. Round 1083: the plain code bound for <3,3,3>
    (weights >= 3 rank(X)) lies between 16 and 18 (LP 15.75, ILP 18 found, dual 16 at 500 s), so codes alone are weaker
    than 20; joint constraints are needed. Notes: proofs/MATMUL_333_F2_CLAUDE.md.
-43. ACTIVE from round 1086 (budget 10 rounds, 1086-1095): C991, subrank over Q at threshold 2: describe the set
+43. CLOSED round 1088 (R237 span criterion; R238 complete threshold-2 criterion over infinite fields of characteristic != 2: concise core with all sides >= 2 and one side >= 3, or 2x2x2 core with nonzero square hyperdeterminant; C991 answered, polynomial-time decidable over Q). Was: ACTIVE from round 1086 (budget 10 rounds, 1086-1095): C991, subrank over Q at threshold 2: describe the set
    Sigma(T) of square classes of hyperdeterminants of rational 2 x 2 x 2 restrictions of a rational tensor T
    (Q_Q(T) >= 2 iff 1 in Sigma(T)) and decide Q_Q(T) >= 2. Topic check: items 40-42 gave calibration and negative results
    only and full-text access to the Res(+) papers is still blocked; C991 is our own self-contained open problem where an
@@ -389,3 +389,8 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    integer restrictions already hit the square class 1 (721, 601, 1439 of 4000 samples), so Q_Q >= 2 for them, unlike
    the 2 x 2 x 2 case Q(sqrt 2) where the class is GL-invariant. Conjecture C43: for concise T with Q_C(T) >= 2 and some
    factor of dimension >= 3, Q_Q(T) >= 2 (the obstruction lives only in format 2 x 2 x 2 up to conciseness).
+44. ACTIVE from round 1088 (budget 10 rounds, 1088-1097): subrank over Q at threshold 3 (C991 general threshold): is
+   Q_Q(T) >= 3 decidable, and is there a concise-core criterion as in R238 (gap between Q_Q and Q_C only in a bounded list
+   of small formats)? Topic check: R238 closes threshold 2 with a clean dichotomy; threshold 3 is the next case of the
+   same question and uses the same witness technique (rank-one roots of slice pencils, now for 3 x 3 x 3 restrictions);
+   P vs NP relevance is low and stated openly; item 41 resumes first if full texts become readable.
