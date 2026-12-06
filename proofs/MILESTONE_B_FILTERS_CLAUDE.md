@@ -3261,3 +3261,34 @@ excluded by the twin obstruction at large blob size (F170). Solid: uniform plant
 variant fails; this needs the K_r growth (r >= 3) to be measured or proved.
 Bearing: direct, negative for uniform planting; (H1)+(H2) of CT63 cannot be met by cyclotomic hosts with large blobs
 (F170) nor by random Cayley hosts with uniform planting (F171); the saturated-class variant remains open.
+
+## 83. Round 1224: elevation grows with r on the saturated class (computation); the blob trade-off (Lemma BT, R294); closing item 64
+Computation (experiments/s41/r1224_kr_elevation.py, r1224_out.txt; 20 random Cayley hosts on Z_N, N = 211-401, density
+1/2; counts of K_r, r = 2, 3, 4, inside N(0) cap N(s); ratio to the mean over edge differences). Geometric mean over the
+16 hosts with a nonempty saturated class of the mean saturated ratio: K2 1.082, K3 1.128, K4 1.194; uniform non-edge
+ratios: K2 1.026, K3 1.023, K4 1.008. Largest single-host saturated ratio: K4 2.030 (N = 251). So the elevation of the
+saturated class grows with r (about 4-6% per level here), while uniform planting is flat. For constant r this costs only a
+constant, so it does not by itself refute the saturated variant; the decisive obstruction is Lemma BT below.
+Lemma BT (blob trade-off). Let X be the p-blow-up of a K_k-free host H with blob size B, e a planted pair between
+non-adjacent blobs h, h', and N_k(H, e) the number of k-cliques of H + hh' containing hh'. Then
+    Pr[X + e contains K_k] <= N_k(H, e) B^(k-2) p^(C(k,2) - 1).
+Proof. Blobs are independent sets and X is a subgraph of the blow-up of H, so X is K_k-free and every K_k of X + e
+contains e and is transversal to k blobs forming a K_k of H + hh' through hh'; for each such blob set there are B^(k-2)
+choices of the other vertices, each present with probability p^(C(k,2) - 1); first moment. []
+Corollary. If the witness needs Pr[X + e contains K_k] >= c, then B^(k-2) N_k(H, e) >= c p^(-(C(k,2) - 1)), i.e.
+B >= (c / N_k(H, e))^(1/(k-2)) p^(-(k+1)/2). Together with auditor Proposition TT (B = O(polyloglog n), F170): every
+planted non-edge of H must lie in at least c p^(-(C(k,2)-1)) / polyloglog(n)^(k-2) k-cliques of H + hh', while every edge
+of H lies in none (K_k-freeness). For k = Theta(log n) and constant p this is p^(-Theta(k^2)) = n^(Theta(log n)) cliques
+through each planted pair: in random-like hosts (random Cayley, G(n, p)) the planted pair lies in O(1) such cliques
+(F171, r1223), and in the cyclotomic hosts |H| = polylog forces B large (F170). So no p-blow-up witness with a single
+planted pair satisfies both clique survival and the twin bound unless its host has superpolynomially many k-cliques
+through every non-edge and none through any edge: an extreme rooted elevation of K_(k-2) counts.
+Bearing: direct, negative: single-planted-pair blow-up witnesses are excluded in the regime of milestone B (k = Theta(log n),
+constant p, B = O(polyloglog)); the planted object must be a whole clique (many pairs), as in the Razborov / Rossman
+planted-clique distributions.
+Closing summary of item 64 (rounds 1215-1224). Results: R287 (VLAM), R288 (VGRP), R289 (JHV), R290 (LW, (b) repaired by
+audit 75), R291 (SFV, (b) false; auditor SFV'), R292 (DEC, (c) open gap), R293 (SPG), R294 (BT). Failed: F168 (square-order
+hosts), F169 (group-level Janson), F170 (VTW with large blobs, auditor Proposition TT), F171 (random Cayley hosts, uniform
+planting). Audits 73-75. Conclusion: the single-pair witness route to the B-target is closed by BT + TT; the DNF lemmas
+R288-R293 are statements about grouped creation counts on product measures with orbital structure and transfer to any
+witness with that structure.

@@ -562,9 +562,20 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    vertex-transitive K_k-saturated hosts with k growing and non-elevated rooted statistics of polynomial cost, e.g.
    algebraic Cayley graphs), transfer of R277-R286 to VTW (now without label revealing), and C1179 on VTW. Next
    pequalnp recheck in round 1214.
-64. ACTIVE from round 1215 (budget 10 rounds, 1215-1224): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+64. CLOSED in round 1224 (budget 10 rounds, 1215-1224; summary: Section 83 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R287-R294, F168-F171, audits 73-75; single-pair blow-up witnesses closed by Lemma BT + auditor Proposition TT): JOINT with the ChatGPT line (ChatGPT results taken as correct):
    (H2) of Theorem CT63 = C1179 on the vertex-transitive witness VTW: every small monotone circuit has its critical pairs
    covered, up to C(s)/n, by count thresholds of patterns of size O(log n) (the circuit-to-count reduction), the CLIQUE
    analogue of the ChatGPT round-25 scalar sprinkling approximation lemma; both witnesses are now algebraic and
    homogeneous. Start with depth-2/3 circuits on VTW and with the grouping issue (large-lambda DNFs). Next pequalnp
    recheck in round 1224.
+
+65. ACTIVE from round 1225 (budget 10 rounds, 1225-1234): JOINT with the ChatGPT line (ChatGPT results taken as correct):
+   planted-clique witnesses for milestone B. Since a single planted pair cannot carry a K_k in the regime k = Theta(log n)
+   (Lemma BT, R294, with auditor Proposition TT), use the Razborov / Rossman distributions X = G(n, p) versus
+   Y = G(n, p) + planted K_k and formulate the B-target as a bound on the advantage of every monotone circuit of size
+   n^O(1) restricted to negation-limited compositions (Markov / Amano-Maruoka decomposition into monotone slices), with
+   the ChatGPT round-25 scalar sprinkling approximation lemma as premise. First rounds: (i) state the planted-clique
+   B-target precisely (advantage per slice) and the conditional theorem it implies; (ii) transfer the grouped-count lemmas
+   R288 / R293 to the planted-clique measure (orbital structure = symmetric group); (iii) check the known obstructions
+   (twins F170 do not exist in G(n, p); elevation F171: the planted clique's vertices have elevated degree, quantify).
+   Next pequalnp recheck in round 1234.

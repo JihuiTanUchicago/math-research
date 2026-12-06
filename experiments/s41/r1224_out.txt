@@ -1,0 +1,21 @@
+N=211 rep=0 omega=8 sat=0; uniform non-edge ratio K2 1.028 K3 1.027 K4 1.018
+N=211 rep=1 omega=13 sat=10: mean saturated ratio K2 1.015 K3 1.015 K4 1.017; uniform non-edge ratio K2 0.936 K3 0.882 K4 0.825
+N=211 rep=2 omega=12 sat=1: mean saturated ratio K2 1.210 K3 1.312 K4 1.395; uniform non-edge ratio K2 1.155 K3 1.219 K4 1.263
+N=211 rep=3 omega=10 sat=5: mean saturated ratio K2 1.133 K3 1.236 K4 1.385; uniform non-edge ratio K2 1.019 K3 1.019 K4 1.016
+N=251 rep=0 omega=12 sat=1: mean saturated ratio K2 1.152 K3 1.171 K4 1.164; uniform non-edge ratio K2 0.981 K3 0.963 K4 0.946
+N=251 rep=1 omega=17 sat=2: mean saturated ratio K2 0.901 K3 0.872 K4 0.873; uniform non-edge ratio K2 0.930 K3 0.883 K4 0.813
+N=251 rep=2 omega=11 sat=2: mean saturated ratio K2 1.373 K3 1.648 K4 2.030; uniform non-edge ratio K2 0.999 K3 0.997 K4 1.007
+N=251 rep=3 omega=9 sat=3: mean saturated ratio K2 1.160 K3 1.326 K4 1.687; uniform non-edge ratio K2 1.090 K3 1.110 K4 1.086
+N=307 rep=0 omega=12 sat=11: mean saturated ratio K2 1.047 K3 1.073 K4 1.113; uniform non-edge ratio K2 1.024 K3 1.013 K4 0.990
+N=307 rep=1 omega=12 sat=2: mean saturated ratio K2 1.108 K3 1.140 K4 1.192; uniform non-edge ratio K2 1.103 K3 1.118 K4 1.097
+N=307 rep=2 omega=10 sat=0; uniform non-edge ratio K2 1.026 K3 1.024 K4 1.006
+N=307 rep=3 omega=10 sat=0; uniform non-edge ratio K2 1.033 K3 1.031 K4 1.031
+N=353 rep=0 omega=13 sat=1: mean saturated ratio K2 0.854 K3 0.781 K4 0.719; uniform non-edge ratio K2 0.978 K3 0.947 K4 0.905
+N=353 rep=1 omega=11 sat=1: mean saturated ratio K2 1.130 K3 1.229 K4 1.367; uniform non-edge ratio K2 1.098 K3 1.160 K4 1.220
+N=353 rep=2 omega=12 sat=15: mean saturated ratio K2 1.022 K3 1.022 K4 1.011; uniform non-edge ratio K2 0.984 K3 0.942 K4 0.882
+N=353 rep=3 omega=9 sat=3: mean saturated ratio K2 1.237 K3 1.400 K4 1.671; uniform non-edge ratio K2 1.072 K3 1.120 K4 1.171
+N=401 rep=0 omega=11 sat=1: mean saturated ratio K2 1.068 K3 1.094 K4 1.127; uniform non-edge ratio K2 0.980 K3 0.945 K4 0.912
+N=401 rep=1 omega=13 sat=2: mean saturated ratio K2 0.879 K3 0.831 K4 0.791; uniform non-edge ratio K2 1.024 K3 1.030 K4 1.024
+N=401 rep=2 omega=10 sat=44: mean saturated ratio K2 1.152 K3 1.216 K4 1.276; uniform non-edge ratio K2 1.076 K3 1.087 K4 1.084
+N=401 rep=3 omega=12 sat=0; uniform non-edge ratio K2 1.012 K3 1.010 K4 1.003
+SUMMARY over hosts with saturated differences: geometric mean of mean saturated ratio: K2 1.082, K3 1.128, K4 1.194; uniform: K2 1.026, K3 1.023, K4 1.008
