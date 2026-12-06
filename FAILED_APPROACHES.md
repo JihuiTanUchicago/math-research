@@ -874,3 +874,4 @@ size n^(omega(1)) with about log2(r+1) - c NOT gates" (n = N r): the same proble
 this is an exponential-type general lower bound for g (stronger than NP not in P/poly); for r = n^eps it is NP not in
 P/poly for g. So the negation route via halving (R255-R260) cannot by itself separate NP from P/poly; the last
 (1 + o(1)) log2 log2 n NOT gates are as hard as general lower bounds. Details: proofs/CLIQUE_NEGATION_LIMITED_CLAUDE.md Section 11.
+Note on F146 (round 1129 wording, after audit run 62): the proved form is Lemma H' (auditor): at Fischer's exact count T = ceil(log2(n+1)), "OR_N o g needs superpolynomial size with T NOT gates" is equivalent to "L(g) = n^(omega(1))"; for T = log2(n+1) - c with c >= 1 the reverse transfer (from OR_N o g back to g with about log2 r - c NOT gates) is not proved, so "identical target" holds only at Fischer's count. The conclusion that halving alone cannot give NP not in P/poly stands in this restricted form.
