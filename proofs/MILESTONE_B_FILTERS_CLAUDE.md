@@ -2483,3 +2483,30 @@ This is the precise form of "critical gates are wide on most critical samples" o
 given a critical configuration must not concentrate on planted-type pairs beyond polyloglog odds on average.
 Bearing: direct (negative for the pair-coupling route; exact reformulation of C1179 on SPW as a posterior-odds bound,
 which isolates label revealing as THE obstruction).
+
+## 61. Round 1202: typical planted endpoints are possible: vertex-transitive K_k-saturated hosts without codegree elevation (computation; candidate witness VTW)
+Idea (from F166/F167). On SPW the obstruction is that the planted endpoints carry a locally visible label (low degree).
+A witness whose planted endpoints are statistically typical needs a host in which all vertices look alike. Take a fixed
+vertex-transitive K_k-free graph H, let X be the p-blow-up of H (blobs of size m/|H|, density p between adjacent blobs,
+0 inside blobs and between non-adjacent blobs), and plant e between two NON-ADJACENT DISTINCT blobs. If H is
+K_k-saturated (every non-edge of H lies in a K_k of H + that non-edge), Y = X + e contains K_k with probability bounded
+below (transversal clique through the planted blobs, first moment as in CW). Every vertex of X has the same local
+distribution (transitivity), so the label-revealing mechanism of F166/F167 is absent; what must be checked is that pair
+statistics of the planted pair (codegree, rooted counts) are not ELEVATED above those of host edges at the same vertex
+(the R275 / R276(a) mechanism). Within-blob pairs (twins) have maximal codegree, but they are neither host pairs nor
+planted pairs, so they never enter X or Y.
+Lemma (twin obstruction, Cauchy-Schwarz). In the blow-up, for a vertex x, the codegree of x with a vertex of blob h' is
+m p^2 |N_H(h) cap N_H(h')|/|H|; among all blobs the maximum is attained at h' = h (twins), strictly above every blob
+adjacent to h. Hence planting INSIDE a blob is always detected (this is R276(a)); planting between distinct non-adjacent
+blobs is not covered by the lemma and must be checked case by case.
+Computation (experiments/s41/r1202_circulant_search.py, output r1202_out.txt; all circulants C_n(S), n <= 22, clique
+number w >= 3, k = w + 1): 285 are K_k-saturated; 34 of them have codegree margin >= 0 (every non-edge (0, j) has codegree
+<= the largest codegree of an edge at 0); 12 have both codegree margin >= 0 and rooted-triangle margin >= 0 (number of
+edges inside the common neighbourhood). Examples: n = 17, S = {1, 2, 3, 4, 5, 8}, k = 7: codegree margin 0, triangle
+margin 0; n = 18, S = {1, 2, 4, 5, 6, 7, 9}, k = 7: codegree margin 0, triangle margin 1. (n = 13 and n = 19 cases with
+k = 5 have codegree margin 0 but triangle margin -2 and -4: the rooted triangle count separates them.)
+Status: the blow-up of such an H is a candidate witness VTW (vertex-transitive witness) with typical endpoints and no
+first-order elevation of codegree and rooted triangle counts at these sizes; margins are 0 (ties), so second-order
+(fluctuation) effects decide the local layer. For a CLIQUE lower bound one needs a FAMILY with k = Theta(log m), i.e.
+vertex-transitive K_k-saturated graphs H_k with non-elevated rooted statistics up to polynomial cost (C1202).
+Bearing: direct (first CLIQUE witness candidate in which the F166/F167 obstruction is absent by symmetry).
