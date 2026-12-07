@@ -2032,3 +2032,63 @@ R369: lemma: second AI audit: no gap found; Reading (near-locked regime, polylog
 A later pass should look at: the truncated Moebius bound of Section 164 as used in the repair (reread its proof); the allowance of
 an AND gate; closed walks at L growing with n; whether the registry rows R368, R369 are corrected by the author.
 
+## Pass of 2026-12-07, run 91: Sections 187 to 189 (rounds 1327 to 1329: R370 TAILF, R371 FLIP, Proposition FLIP vs SPR / F195)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md lines 7330 to 7352 and 7370 to 7432 at commit 404239c (HEAD at audit time).
+Scope: read completely, line by line. Context read: definition of L_v (Section 111), (SPR) and the run 77 note (Section 94),
+Lemma RCH (Section 100), CT68 / CT68' (v_0 constant), C1282, Lemma TAU, Section 186 with the run 90 revision. Not reread: R357
+(large-|K| bound; the remainder was recomputed directly instead), BIN-DIFF (R356), Rossman 2014 (citation unchecked).
+
+Findings.
+- Newton identity (Section 187): OK. sum_r w(r) [psi >= r] = sum_(r = 1..psi) w(r) and w(r) = sum_j (Delta^j w)(1) C(r - 1, j).
+  MINOR: needs psi >= 0, so min(Phi_1, Phi_2 - c) must be clipped at 0 for c > 0 (the script clips).
+- Lemma TAILF (R370): OK. Rederived: the inner sum is sum_(i >= m) (-1)^i C(a, i) with a = k - |V| >= 1, m = v_0 - |V| >= 1, equal to
+  -sum_(i < m) (-1)^i C(a, i) = (-1)^m C(a - 1, m - 1). Valid for k >= v_0 (the lemma says k > v_0). Tested against the direct
+  Moebius definition for k = 1..8, all 1 <= v_0 <= k.
+- Corollary (two-level gate): OK. sum_(i < v_0) C(k, i) C(k - i - 1, v_0 - i - 1) <= C(k, v_0) (2^(v_0) - 1). MINOR: the O(k^4 / sigma)
+  for the j >= 1 terms needs sigma >= C k^2 and the growth of C_j under control (as in run 89 point (iii)).
+- Reading 'decays only for c = 0 (where Tail(psi) = 0 in the computed cases)': MINOR, not general. Moebius degree of
+  min(Phi_1, Phi_2) is 3 (7-sets), 5 (6-sets), 8 (halves), 2 (K, K); the tail at c = 0 is 0 only when this degree is below v_0. The
+  section's table has 8 (6-sets, v_0 = 5), -30 and -66 (halves). Agrees with run 90 (offset 0 artefact).
+- Computation of Section 187: all printed tails and the growth sequence 16, 325, 2030, 7938, 23760 reproduced with the author's
+  script; MINOR: '15 of 24' is 19 of 24 (independent recount); 'degree about v_0' is pre-asymptotic, the true order is k^(v_0 - 1).
+- Lemma FLIP (R371): OK for constant v_0. Interface checked: L_v = a^v sum_(|U| = v) Dpsi(U), psi(U) = Pr_W[g(W + E(U))], so
+  sum_(v >= v_0) L_v = E_K E_W Tail_(v_0)(f_W on subsets of K). MINOR: (i) '|K| <= v_0: empty' should be '<'; (ii) the remainder
+  is E[B(|K|, v_0) 1{|K| >= T}] (computed: at most 2.8e-4 n^(-5) for n = 10^3 to 10^6, kappa = ln n or 3 ln n, v_0 = 5, 7); (iii) v_0
+  must be constant (it is in CT68'; in C1252 it is c log n / log log n, where the bound would be a power of n).
+- Corollary (C1282 from FLIP at tau polylog): OK.
+- B values and 'order (2k)^(v_0 - 1) / (v_0 - 1)!': values reproduced; the order is asymptotic only (ratio 0.003 to 0.07 for
+  v_0 = 7, k <= 64; 0.998 at k = 10^4).
+- Proposition (FLIP vs SPR): sketch, OK given regularity of I_q (unproved hypothesis, stated). The algebra
+  Pr[flip] = [E_planted(p') m - E_p m] + [E_p m - E_(p') m] is exact; p - p' = (1 - p') E C(|K|, 2) / N; Delta is the constant
+  window width, so C(kappa, 2) I / N is within polylog (1 + Delta I) / N. Typo: (1 - p) for (1 - p'). Additions (auditor):
+  (a) Pr[m(W + E(K)) = 1, m(W + Z) = 0] <= Pr[flip] for every Z >= 0 by monotonicity, so FLIP implies the joint form with the
+  influence allowance, no regularity; (b) Pr[flip] >= 0 gives the lower side of the marginal (SPR) at polylog allowance.
+- Section 189 computation: reproduced on other seeds (below). 'Russo: F_rand ~ M I / N' checked: one uniformly random absent pair
+  flips with probability sum_e Pr[e absent, pivotal] / ((1 - p) N) = I / N up to the fluctuation of the number of absent pairs.
+- No GAP, no ERROR.
+
+Tests.
+    python3 audits/scripts/audit_r1327_r1329_tailf_flip.py        (0.5 s)
+        (1) TAILF, k = 1..8, 1 <= v0 < k, 5 random f each: True | boundary case k = v0: True
+        (2) B values as printed in Section 188; B <= C(k,v0) 2^v0 for 1 <= v0 <= k <= 80: True; ratio to (2k)^(v0-1)/(v0-1)! at k = 10^4: 0.9998, 0.9992, 0.9982
+        (3) 7581 monotone functions on 5 points: no constant f with nonzero tail; max |Tail| = 1, 4, 9, 11, 6 for v0 = 1..5 (B = 2, 10, 32, 50, 32);
+            with f = 0 on |V| <= 1: 1, 1, 9, 11, 6
+        (4) FLIP on graph functions (7 vertices, threshold of random monotone terms): 2003 cases, 611 flips; nonzero tail without flip: 0;
+            |Tail| > B: 0; max |Tail| / B = 0.500
+        (5) j = 0 tail nonzero in 19 of 24 cases; c = 0: v0 = 5: 0, 8, -30, 0; v0 = 7: 0, 0, -66, 0; Moebius degrees 3, 5, 8, 2
+        (6) sum_(i<7) C(k,i) C(k-i-1,6-i) / k^6 = 0.0237, 0.0664, 0.0828, 0.0873 at k = 16, 64, 256, 1024 (limit 0.0889)
+        (7) E[B 1{|K| >= T}] n^5 <= 2.83e-4 in the 12 cases n = 10^3, 10^4, 10^6, kappa = ln n, 3 ln n, v0 = 5, 7
+    python3 experiments/s41/r1327_min_counts.py 1 1               (author's script; all printed values of Section 187 reproduced)
+    python3 experiments/s41/r1328_flip_bound.py                   (reproduced: max |Tail| 155, 125 against B = 770)
+    python3 experiments/s41/r1329_flip_stress.py 100 4000 {11,12,13}   (7 s each)
+        R (a) 1.35, 1.35, 1.23; (b) 1.34, 1.46, 1.62; (c) 1.31, 1.50, 1.51; (d) 1.13, 1.33, 1.30; (e) 1
+    python3 experiments/s41/r1329_flip_stress.py 200 3000 {11,12}      (34 s each)
+        R (a) 1.40, 1.31; (b) 1.52, 1.35; (c) 1.46, 1.40; (d) 1.39, 1.11; (e) 1
+    Not rerun: n = 400, 800.
+Verdict: R370, R371: second AI audit: no gap found. Proposition FLIP vs SPR (R372 / F195): sketch, second AI audit: no gap found
+given the stated regularity hypothesis. Ten MINOR, annotated.
+A later pass should look at: R357 as quoted for the large-|K| event; whether the regularity of I_q can fail for polynomial-size
+circuits in a way that separates FLIP from (SPR) (sharp thresholds); an adversarial statistic for C1308 (clique-like counts of
+size about log n, quasi-polynomial) at small n; registry rows R370 to R372.
+
