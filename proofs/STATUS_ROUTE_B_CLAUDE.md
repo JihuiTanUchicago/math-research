@@ -3287,3 +3287,6 @@ Topic check: for any monotone remainder, the Shapley charge of a gate is an Owen
 
 ## Round 1377 (item 80, round 3/10)
 Topic check: on balanced read-once AND/OR trees up to depth 10 the absolute Shapley charges stay within a factor 1.62 of the influence-weighted input advantages, with no loss in depth (R419). So the global budget C1321' reduces, for read-once remainders, to input advantages times total influence (C1322); the open difficulty is fan-out, where gates are shared among many paths.
+
+## Round 1378 (item 80, round 4/10)
+Topic check: path-integrated influences sum to R~(q) - R~(0), so in substitute-type remainders the absolute Shapley charges are bounded by twice the largest relative advantage a/q of an approximated gate, independently of circuit size, while complement-type remainders produce no cancellation at all (R420). Influence at the null point is the wrong weight (F215), and fan-out through shared gates did not inflate the charges.

@@ -1258,3 +1258,7 @@ False in general: in an OR remainder a gate with small advantage and high probab
 Fails for complementary (AND-like) remainders: three blocks of AND-of-spread-OR gates under an AND remainder at n = 60 give sum |phi| = 0.0784 against 0.0604. The correct first-order weight adds the interaction term sum_i q_i Int t |d2R~_ij(tq)| dt (Lemma OWEN, R418), with which the bound holds (0.0902). Section 237.
 
 - Round 1377: no new failed approach (R419: the R418 weight bound is loose by a depth factor but not wrong).
+
+
+## F215 (round 1378): C1322, absolute Shapley sums bounded by influence at the null point for read-once remainders
+False: a flat OR of J leaves with one signal leaf gives sum |phi|/sum a Inf(q) = 6.5, 62.7, 681.5, 8190.9 at J = 4, 8, 12, 16 (exact), since the influence at q decays like (1-q)^(J-1) while the path-integrated influence is about 1/(J q). The correct bound uses path-integrated influence: sum |phi| <= 2 max a/q for substitute remainders (R420). Section 239.

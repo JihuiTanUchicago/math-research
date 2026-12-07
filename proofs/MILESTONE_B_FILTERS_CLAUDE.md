@@ -9628,3 +9628,40 @@ Self-critique:
 1. Only alternating balanced trees at their critical point, with a single advantage value a = 0.01; skewed trees or leaves away from the critical point could change the constant.
 2. 'No depth loss' compares sum |phi| with sum a sens, which equals the total to first order; the statement is therefore mainly that cancellations between charges are bounded, not that the total is small.
 3. Independence of leaves is exactly what read-once trees with independent gate inputs give, but approximated gates in a graph circuit share edges and the planted clique; the product-law exactness does not transfer.
+
+
+## Section 239 (round 1378, item 80 round 4/10): the path-influence identity and the substitute/complement dichotomy (R420); C1322 is false (F215); fan-out test
+
+Lemma PIS (R420, proved). For every monotone R with multilinear extension R~ and every q in [0,1]^J, d/dt R~(t q) = sum_j q_j (dR~/dx_j)(t q), hence
+  sum_j q_j Ibar_j = R~(q) - R~(0) <= 1,  Ibar_j = Int_0^1 (dR~/dx_j)(t q) dt.
+Corollary (dichotomy, first order, independent gates with means q_j and q_j + a_j, a_j >= 0). Write phi_i = a_i Ibar_i + q_i sum_(j != i) a_j Int_0^1 t (d^2 R~/dx_i dx_j)(t q) dt (R418).
+(i) Substitute remainders (d^2 R~/dx_i dx_j <= 0 on the segment [0, q], e.g. OR-type): phi_i^+ <= a_i Ibar_i, so
+  sum_i |phi_i| = 2 sum_i phi_i^+ - total <= 2 sum_i a_i Ibar_i <= 2 max_j (a_j/q_j) (R~(q) - R~(0)) <= 2 max_j a_j/q_j,
+independently of the number of gates and of the depth.
+(ii) Complement remainders (d^2 R~ >= 0, e.g. AND-type): every phi_i >= 0, so sum |phi| = total (no cancellation at all).
+So cancellation (credit stealing) occurs only through substitution, and there it is bounded by the relative advantages a_j/q_j alone.
+
+F215 (recorded in FAILED_APPROACHES.md). C1322 (sum |phi| <= C sum_j a_j Inf_j(R; q) for read-once remainders) is false: the flat OR of J leaves (read-once, depth 1) with one signal leaf (a = 0.01) and J - 1 null leaves at q = 1/2 gives ratios 6.5, 62.7, 681.5, 8190.9 for J = 4, 8, 12, 16 (exact), because the influence at the null point (1 - q)^(J-1) is exponentially smaller than the path-integrated influence Ibar of about 1/(J q). In the same instances sum |phi| = 8.1e-3, 4.9e-3, 3.3e-3, 2.5e-3 stays below 2 max a/q = 0.04, as the corollary requires. The R419 trees did not show this because at their critical point the influence does not decay along the t-path. Lesson: the right weight is the path-integrated influence Ibar (or W), not the influence at q.
+
+Computation (experiments/s41/r1378_fanout.py; exact enumeration over 2^J states, product laws):
+(A) the flat-OR numbers above; the identity sum_j q_j Ibar_j = R~(q) - R~(0) holds to 4 decimals in every case (0.9375, 0.9961, 0.9998, 1.0000).
+(C) fan-out: J = 14 leaves, R = OR over the edges of a random graph G(14, rho) of (x_i AND x_j) (each leaf shared by many AND gates), q chosen with P_X[R] = 1/2, a = 0.01 on half the leaves:
+
+| rho | edges | q | total | sum |phi| (negative charges) | sum a Inf(q) | sum a Ibar | 2 max a/q |
+|---|---|---|---|---|---|---|---|
+| 0.15 | 9 | 0.308 | 1.12e-2 | 1.39e-2 (3) | 1.12e-2 | 8.7e-3 | 6.5e-2 |
+| 0.30 | 20 | 0.215 | 1.34e-2 | 1.35e-2 (2) | 1.35e-2 | 1.06e-2 | 9.3e-2 |
+| 0.50 | 43 | 0.162 | 1.97e-2 | 2.08e-2 (1) | 1.99e-2 | 1.70e-2 | 1.2e-1 |
+| 0.75 | 70 | 0.132 | 2.03e-2 | 2.04e-2 (2) | 2.05e-2 | 1.81e-2 | 1.5e-1 |
+| 1.00 | 91 | 0.117 | 2.36e-2 | 2.36e-2 (0) | 2.39e-2 | 2.14e-2 | 1.7e-1 |
+
+Fan-out through shared leaves does not inflate the charges: sum |phi| stays within 1.23 of the total and far below 2 max a/q at every density.
+
+Refined target C1322' (replaces C1322). For every monotone remainder with independent inputs, to first order, sum_i |phi_i| <= C max_j (a_j/q_j) max(1, sum_j q_j Inf_j(R; q)). Evidence: substitutes (proved, C = 2, first factor), complements (proved: equals the total, which is at most max(a/q) sum q Inf to first order), alternating trees (R419: total about (a/q) sum q Inf), flat OR (F215 instances), fan-out graphs (table). For C1321' this means: if every approximated gate has relative advantage a/q <= delta, the budget is delta times the q-weighted total influence of the remainder, which is at least 1 only when the remainder is complement-like.
+
+Bearing on P vs NP. Structural: identifies exactly where cancellation between charges can occur (substitution) and shows it is harmless there (bounded by relative advantages, independent of circuit size), while complement-like remainders produce no cancellation but pass through their total influence. This turns C1321' into a statement about relative advantages of approximated gates times q-weighted influence of the remainders.
+
+Self-critique:
+1. The dichotomy needs the second derivatives to have one sign on the whole segment [0, q]; most remainders (trees, OR-of-ANDs) are mixed, and C1322' for them is only supported numerically.
+2. Everything is first order in a and assumes independent gates; the relative advantages a/q of approximated gates at threshold density have not been estimated (gates that are rarely on have large a/q even with tiny a).
+3. The fan-out test has J = 14 only and a single random graph per density.

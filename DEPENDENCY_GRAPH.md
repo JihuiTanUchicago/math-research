@@ -894,3 +894,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1375: R416 -> R417 (SHF closed forms, sign criterion); F213 (credit stealing: Shapley charges not automatically nonnegative); C1321' target clarified: context-weighted input advantage sum_g a_g I_g.
 - Round 1376: R417 + multilinear extension -> R418 (OWEN); F214: the path-influence-only bound fails for complementary remainders; C1321' budget = sum_g a_g W_g (path influence plus interaction).
 - Round 1377: R418 -> R419 (RO): read-once trees show no depth blow-up of Shapley charges; C1322 (absolute Shapley sum <= C sum a_j Inf_j for read-once remainders); next obstacle: fan-out.
+- Round 1378: R418 + d/dt R~(tq) -> R420 (PIS, dichotomy); F215 refutes C1322 (influence at q is the wrong weight); C1322' (relative advantages times q-weighted influence); fan-out does not inflate charges.

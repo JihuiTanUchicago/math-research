@@ -942,6 +942,8 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1321' (status, round 1375): Shapley charges can be negative (F213); the quantity to bound is the context-weighted input advantage sum_g a_g I_g, which controls sum |phi_g| to first order for independent gates (R417). Section 236.
 - C1321' (status, round 1376): budget sum_g a_g W_g with W_g = Owen path influence plus interaction weight (R418); W_g <= 0.81 on a depth-3 instance; open whether bounded for deep remainders with planted correlations. Section 237.
 - C1322 (round 1377, item 80): for read-once monotone remainders with independent inputs (means q_j, q_j + a_j), sum_i |phi_i| <= C sum_j a_j Inf_j(R; q) + O(a^2) with an absolute constant C (1.62 suffices on alternating trees of depth <= 10, R419). Section 238.
+- C1322 (status, round 1378): false (F215).
+- C1322' (round 1378): for every monotone remainder with independent inputs, first order, sum |phi| <= C max_j (a_j/q_j) max(1, sum_j q_j Inf_j(R; q)); proved for substitute and complement remainders (R420), supported on trees, flat ORs and fan-out graphs. Section 239.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
 - C1313 (status, round 1364): check required whether the min-degree statistic violates the top-window bound with normalisation (1 + Delta I)/N of Section 202 under the planted-clique law (F207, Section 225 self-critique 3).
 - C1313 (status, round 1365): safe against the min-degree statistic (R407, independent-degree model): top window times N below 1 from n = 400; the F207 floor is a low-layer effect. Section 226.
