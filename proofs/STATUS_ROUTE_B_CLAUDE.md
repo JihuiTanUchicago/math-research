@@ -3206,3 +3206,6 @@ Topic check: the loose ends of CROSS close for clique-indicator DNFs: (SM) holds
 
 ## Round 1350 (item 77, round 6/10)
 Topic check: the regrouping gap of Section 113 is real. Window mass of clique-indicator DNFs comes from unions of small missing sets (Lemma MU, R393; F202), so CIDW and the first composition layer are now conditional on the union version C1316. This corrects last round's over-claim.
+
+## Round 1351 (item 77, round 7/10)
+Topic check: a deterministic family bound plus a Poisson generating function shows the union version of CID (C1316) for polynomially many random clique-indicator terms (R394), restoring the DNF part of the hybrid route in that model. The remaining gap is a correlation inequality for overlapping terms, which is exactly where the structured approximators of real circuits live.

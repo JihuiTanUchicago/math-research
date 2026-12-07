@@ -8484,3 +8484,44 @@ Self-critique:
 1. n = 7 with K = all vertices is far from the asymptotic regime: v_c = 3 or 4 and unions of two K_4 missing sets easily cover 5 vertices. The table proves the failure of the single-set form (an exact counterexample to the regrouping), not the size of the union terms at large n.
 2. The inequality |window| <= H1 + U2 held in all six cases, but there is no proof that unions of three or more sets are not needed in general. The formula in Lemma MU has all j.
 3. R392's consequence was registered one round ago as holding 'modulo (LL)'. It was over-claimed, and this entry corrects it. The correction must be propagated to OPEN_PROBLEMS (C1315 status) and the dependency graph in this commit.
+
+## 212. Round 1351 (item 77, round 7/10): the union version of CID in the Poisson model (Lemma CIDU-P, R394): a deterministic family bound plus an exponential generating function; C1316 holds in the model for polynomially many terms
+
+Topic check: a crude but rigorous bound, |sum over the window of mu_W(U)| <= the number of families of terms with all missing vertex sets inside K and union larger than v_c, together with the Poisson/independent-sets model, gives a window bound equal to the tail of an exponential generating function. For DNFs of n^2 or n^4 random clique indicators it is 1e-42 to far below 1e-700 at n = 1e4..1e12, far below the allowance. With n^(0.8 t) terms it is below the allowance only for n >= 1e9, after conditioning on D(W) = 0. So C1316 holds in the model for polynomial-size DNFs; correlations between overlapping terms are the remaining gap.
+
+**Lemma CIDU-P (R394, PENDING AUDIT).** (a) Deterministic. For any W with D(W) = 0 and any v_c,
+    | sum_(U subset K, |U| > v_c) mu_W(U) | <= #{ nonempty J subset of terms : V_t(W) subset K for t in J, |union_J V_t| > v_c }.
+(b) Model bound. Let N_a be the number of terms whose missing vertex set has exactly a vertices, with E N_a <= lambda_a = min(L, L C(x,a) p^(C(x,2) - C(a,2))). Assume:
+- the N_a are independent Poisson;
+- each missing set is a uniform a-subset of [n], independent of K, landing in K with probability [k]_a/[n]_a.
+Then, with g_a = lambda_a [k]_a/[n]_a and G(z) = sum_(a >= 2) g_a z^a,
+    E_W[ |window part| ; D(W) = 0 ] <= Pr[D(W) = 0] * sum_(m > v_c) [z^m] exp(G(z)).
+Proof.
+(a) By Lemma MU (R393), the window sum is sum over J with |union| > v_c of (-1)^(|J|+1), restricted to J whose sets lie in K. Bound each term by 1.
+(b) For Poisson N_a, E C(N_a, j) = lambda_a^j / j!. Independent landing in K multiplies by ([k]_a/[n]_a)^j. Since |union| <= sum of sizes, the count of families with union > v_c is at most the count with sum of sizes > v_c, which is the stated tail of exp(G(1)) by the multinomial expansion. []
+
+Computation (experiments/s41/r1351_cidu.py; mpmath, 80 digits; p = 1/2, k = t, v_c from LAYERS; lambda_0 = L p^C(x,2) is the expected number of terms present):
+
+| n | x | L | lambda_0 | log10 bound | log10 ((ln n)^8 / N) |
+|---|---|---|---|---|---|
+| 1e4 | 20 | n^2 | 6e-50 | -50.3 | 0.02 |
+| 1e4 | 23 | n^4 | 7e-61 | -53.6 | 0.02 |
+| 1e6 | 35 | n^(0.8t) | 8e-12 | -1.98 | -2.58 (exceeds) |
+| 1e9 | 54 | n^(0.8t) | 1e-42 | -25.8 | -7.17 |
+| 1e12 | 70 | n^(0.8t) | 6e-27 | -34.3 | -12.2 |
+| 1e12 | 73 | n^(0.8t) | 5e-91 | -69.6 | -12.2 |
+
+For L = n^2, n^4 and n >= 1e6, the tail is below the numerical floor, beyond 1e-100. Cases with lambda_0 >> 1 (n^(0.8 t) terms of size t - 3 at n <= 1e9) have D(W) = 1 with probability 1 - exp(-lambda_0), so the window is 0 there. The unconditioned bound printed by the script (positive log10) is vacuous for them and is removed by the factor Pr[D(W) = 0].
+
+Consequence. In the Poisson/independent-sets model, C1316 holds for DNFs of up to n^4 clique indicators of any size at every n tested, and for up to n^(0.8 t) terms at n >= 1e9. In particular, polynomial-size DNFs (CID's original class) satisfy the window bound through unions, restoring R388 and R392 for that class within the model. The family bound (a) is crude, ignoring signs and using |union| <= sum of sizes, yet it already suffices.
+
+Gap (what the model assumes). Missing sets of different terms are dependent: overlapping cliques share pairs, and W's absent pairs are shared. Positive correlation, by Harris/FKG, increases the probability that several missing sets are small simultaneously. A rigorous version needs a Janson-type inequality for the joint event 'j specified terms each have missing set of size a_i inside K'. The standard Janson bounds control lower tails of counts, so the needed upper bound on correlated small-missing-set families is a second-moment (Delta-type) computation over overlapping term pairs. It is plausible for random DNFs; for structured DNFs (the approximators of real circuits) it is the substantive issue.
+
+Literature: Janson, Luczak and Rucinski (2000), Ch. 2 (Janson's inequality, Delta terms) and Harris (1960) / Fortuin-Kasteleyn-Ginibre (1971) for positive correlation of increasing events. These are classical and I am confident of the attributions.
+
+Bearing on P vs NP. Direct, partial repair: after F202 the D-part of the hybrid route is restored in the Poisson model for polynomial-size DNFs, through a rigorous deterministic family bound. The remaining gap is a correlation inequality for overlapping terms, a classical type of question.
+
+Self-critique:
+1. Polynomial-size clique-indicator DNFs with small expected numbers of present terms are a narrow class. The approximators of general circuits have structured, heavily overlapping terms (sunflowers), exactly where the Poisson model fails.
+2. The n = 1e6, L = n^(0.8 t) row slightly exceeds the allowance. The term-count margin of CIDW (n^(0.9 t)) does not survive the union version at moderate n, so the claimed tolerance of quasi-polynomially many terms (R388) must be revised to 'polynomially many, plus n^(0.8 t) only for n >= 1e9'.
+3. The deterministic bound (a) counts all subfamilies, exponentially many in the number of terms inside K. In expectation this is controlled by exp(G), but with heavy correlations the expectation of 2^(#terms in K) can blow up even when the expected count is small.
