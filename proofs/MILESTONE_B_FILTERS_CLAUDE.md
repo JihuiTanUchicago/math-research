@@ -6520,3 +6520,37 @@ triangle LLT gives explicit rates (arXiv 1610.01281).
 Bearing. Direct: extending the signed-tail result to subgraph-count thresholds needs only mesoscopic, polynomial-accuracy Fourier bounds
 (C1296), of the type proved in the LLT literature, not unit-scale derivative bounds; the earlier route (R354 + R358 at unit scale) is
 recorded as inefficient (it would require exp(-kappa^2 n) decay).
+
+## 168. Round 1308: single-vertex decoupling for the triangle count (Lemma DEC1, R360); what it covers of C1296 (ii); the gaps near 0 and near pi
+
+Lemma DEC1 (R360). Let T be the triangle count of X ~ G(n, p') plus any statistic L that is linear in the pairs not touching a fixed vertex
+v (in particular the linear perturbation from conditioning on pairs touching K, for v outside K). Split the star of v as y = (y_1, y_2) with
+y_1 the pairs from v to A and y_2 the pairs from v to B (A, B a partition of the other vertices, |A| = m, |B| = n - 1 - m), and let Z be the
+A-B pairs. Then
+    |E e^(i theta (T + L))|^2 <= D(theta) := E_{Z, y_1, y_1'} prod_{u in B} |q + p' e^(2 i theta a_u)|,   a_u = sum_{w in A} Z_{uw} (y_1,w - y_1',w),
+q = 1 - p', y_1' an independent copy of y_1.
+Proof. Condition on all pairs other than y. T + L = Q(y) + (terms not involving y), with Q(y) = sum_{u<w} y_u y_w X_uw (triangles through v);
+the linear statistic L does not involve y (v not in its pairs). Cauchy-Schwarz over y_2: |E_y e^(i theta Q)|^2 <= E_{y_2} |E_{y_1} e^(i theta Q)|^2 =
+E_{y_1, y_1', y_2} e^(i theta (Q(y_1, y_2) - Q(y_1', y_2))); in the difference the terms depending on y_2 only cancel and the cross terms give
+theta sum_{u in B} y_2,u a_u (the A-B part) plus terms in y_1, y_1' only; averaging over the independent y_2,u gives, after writing the cross terms as 2 theta sum_u y_2,u a_u (each A-B triangle through v counted from both
+sides of the symmetric form), prod_u |q + p' e^(2 i theta a_u)|. Take absolute values and average over the
+conditioning. []
+Computation (experiments/s41/r1308_decoupling.py; p' = 1/2, |A| = (n - 1)/2, 4000 samples; -log D / n):
+    n = 30:  theta = 0.03: 0.001; 0.1: 0.008; 0.3: 0.057; 1: 0.202; pi/3: 0.201; pi/2: 1.456; 2: 0.207; pi: -0.000 (D = 1.00);
+    n = 60:  0.002, 0.015, 0.092, 0.206, 0.204, 3.803, 0.215, -0.000;
+    n = 120: 0.003, 0.025, 0.149, 0.209, 0.203, 4.917, 0.218, -0.000.
+Reading. (a) For theta bounded away from 0 and pi, D(theta) <= exp(-0.2 n) (rate about 0.20 to 0.22, stable in n): superpolynomial decay,
+uniformly in the linear perturbation. (b) For small theta, -log D grows like theta^2 n^2 (at theta = 0.03, n = 120: 0.37 total, with
+theta^2 n^2 = 13), so decay sets in only for theta >= n^(-1 + delta): the single-vertex star has fluctuations of order n, not sigma_T of
+order n^2. (c) At theta = pi the bound is vacuous (D = 1): the decoupling doubles the frequency (2 theta = 2 pi), so the parity
+E (-1)^T is not controlled; at theta = pi/2 the rate is largest (2 theta = pi).
+Consequence for C1296 (ii): int over theta in [n^(-1+delta), pi - n^(-1/2+delta)] of |phi(theta)| / theta is at most exp(-c n^(2 delta)) log n, far
+below n^(-2). Remaining: C1297 (a) the range [theta_1, n^(-1+delta)] with theta_1 about n^(-2) polylog, to be handled by a cumulant
+(Gaussian) expansion of log phi or by decoupling over many vertices at once; (b) a neighbourhood of theta = pi, where the parity of the
+triangle count must be shown to be nearly unbiased (|E(-1)^(T+L)| small) by a decoupling that does not double the frequency (e.g. a
+second-order Gowers-type bound for the GF(2) cubic T mod 2).
+Literature: Gilmer-Kopparty (2016) use decoupling of this kind together with a separate treatment of small theta; the bias of low-degree
+GF(2) polynomials is the subject of Gowers-norm estimates (e.g. Viola-Wigderson); not checked for the conditioned triangle count.
+
+Bearing. Direct: C1296 (ii) holds for the triangle count on most of [theta_1, pi] with superpolynomial decay, uniformly in the linear
+perturbation that the conditioning on pairs touching K introduces; the remaining ranges are explicit (C1297).

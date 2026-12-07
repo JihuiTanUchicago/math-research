@@ -786,3 +786,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R358 (Lemma CHF) <- Fourier inversion; F191; C1282 for subgraph-count thresholds <- R354 + R358 + C1295 + conditioning on pairs touching K.
 - Round 1306: computation only (triangle-count characteristic function); C1295 unchanged.
 - R359 (Lemma MESO) <- truncated Moebius bound + Taylor + window kernel; C1282 for subgraph-count thresholds <- R359 + C1296 (replaces R354 + R358 + C1295 route).
+- R360 (Lemma DEC1) <- Cauchy-Schwarz decoupling; C1296 (ii) for triangles <- R360 (middle range) + C1297 (near 0, near pi).

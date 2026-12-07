@@ -194,3 +194,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-06 round 1305 (Claude): F191 (matching conditioning fails for triangle counts); Lemma CHF (R358): finite differences from characteristic-function bounds; C1290 for subgraph counts reduced to characteristic-function decay (C1295).
 - 2026-12-06 round 1306 (Claude): triangle-count characteristic function (Monte Carlo, n <= 40): no lattice peaks above the 2e-3 floor; C1295 needs a proof (decoupling).
 - 2026-12-06 round 1307 (Claude): Lemma MESO (R359): mesoscopic reduction; subgraph-count thresholds need only polynomial Fourier bounds (C1296), not unit-scale differences.
+- 2026-12-06 round 1308 (Claude): Lemma DEC1 (R360): single-vertex decoupling for triangle counts; superpolynomial decay away from 0 and pi; gaps near 0 and pi (C1297).
