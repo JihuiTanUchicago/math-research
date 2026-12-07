@@ -10314,3 +10314,32 @@ Self-critique:
 1. MIX is loose by 6x or more at n = 60; its value is asymptotic, where W is tiny.
 2. The rows with l = k - 1 (forced by the cap at small k) lie outside C1324's range l <= 3k/4 and should be read as such; W there is dominated by a close to k.
 3. The vertex-budget argument for C1329 is a heuristic about one construction (nested stars); a general bound on Delta/mu in terms of n for non-robust families was not proved.
+
+
+## Section 258 (round 1397, item 82 round 3/10): two caps do not prove C1329 (F221); depth-2 nested stars reach ln(1/beta)^3 but only V^(0.2..0.46) (R440)
+
+(1) Two caps. For a present term T and a kernel B subset T (|B| = b), the partners meeting T exactly in B have conditional mass mu_B with (i) the recursion cap mu_B <= C_l ln(1/beta)^(l-1-b) (R431, R433; tight at b = l - 2 by STARS, R434) and (ii) the counting cap mu_B <= C(n, l-b) p^(C(l,2) - C(b,2)), the expected number of extensions of a b-clique to an l-clique in G(n,p), which at threshold density is about n^((l-b)(1 - (l+b-1)/(k-1)))/(l-b)!. For b small and l about sqrt(k ln n) both caps exceed n (the first is (ln n)^(2 sqrt(k ln n)), the second n^(Theta(l))), so their minimum does not give Delta/mu <= n^(1 - c/k).
+
+F221 (recorded in FAILED_APPROACHES.md). Proving C1329 by combining the kernel recursion cap with the extension-counting cap: both caps are superpolynomial for small kernels at l about sqrt(k ln n); a proof must couple non-robustness with the vertex consumption of the family (as the nested-star construction does), not bound each separately.
+
+(2) Proposition NS2 (R440, exact). Depth-2 nested stars for l = 5 through an edge kernel B = {x, y}: R centres c, each with D sub-centres d, each with L leaves v; terms {x, y, c, d, v}. All conditional events are independent, so non-robustness is exact: size-4 kernels B + c + d: (1 - p^4)^L > beta; size-3 kernels B + c: prod_d [1 - p^3 (1 - (1 - p^4)^L)] > beta; edge kernel B: prod_c [1 - p^2 (1 - prod_d[...])] > beta; the remaining kernels contain at most one sub-block and are non-robust when p^3 < 1 - beta. With L, D, R maximal (experiments/s41/r1397_nested_stars.py):
+
+| beta | p | L | D | R | vertices V | mu_B | mu_B/ln(1/beta)^3 | log mu_B / log V |
+|---|---|---|---|---|---|---|---|---|
+| 1e-3 | 0.3 | 849 | 252 | 73 | 1.6e7 | 307 | 0.933 | 0.346 |
+| 1e-3 | 0.2 | 4313 | 860 | 169 | 6.3e8 | 321 | 0.974 | 0.285 |
+| 1e-3 | 0.1 | 69074 | 6911 | 688 | 3.3e11 | 328 | 0.996 | 0.219 |
+| 1e-10 | 0.3 | 2831 | 841 | 244 | 5.8e8 | 11435 | 0.937 | 0.463 |
+| 1e-10 | 0.2 | 14379 | 2866 | 564 | 2.3e10 | 11900 | 0.975 | 0.393 |
+| 1e-10 | 0.1 | 230246 | 23014 | 2291 | 1.2e13 | 12140 | 0.994 | 0.312 |
+
+So the recursion cap ln(1/beta)^(l-1-b) is attained at depth 2 as well (ratio 0.93 to 0.996), confirming the depth-1 tightness of STARS one level deeper; but the overlap is only V^(0.22..0.46) in terms of the vertices it consumes. In general a depth-j nested star has mu about ln(1/beta)^j and uses about ln(1/beta)^j p^(-(2 + 3 + ... + (j+1))) vertices, so log mu/log V = j ln L1/(j ln L1 + Theta(j^2) ln(1/p)) < 1 and decreasing in j: nested stars cannot exceed V^(1 - Theta(j ln(1/p)/ln V)), consistent with C1329 (overlap below n^(1 - c/k)).
+
+C1329 (status). Supported by the exact depth-1 and depth-2 nested stars (overlap at most V^0.46 in all rows); not proved, and F221 shows that separate caps cannot prove it.
+
+Bearing on P vs NP. Direct but partial: the most overlap-heavy non-robust families known consume vertices polynomially faster than they build overlap, which is exactly what MIX needs for the approximator advantage.
+
+Self-critique:
+1. Only nested stars through one kernel were tested; families mixing many kernels with shared vertices (reusing vertices across blocks) could build overlap more economically.
+2. The 'remaining kernels' clause of NS2 (kernels with at most one sub-block) was argued, not enumerated exhaustively.
+3. The exponents in the table (0.22 to 0.46) are at constant p; at threshold density p decreases with n and the exponent should decrease further, but this was not computed with p = n^(-2/(k-1)) and V = n.

@@ -968,6 +968,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1328 (status, round 1395): pair part (a = 2) proved for every clique family (PAIR, R438); open for pivotal sets of size a >= 3. Section 256.
 - C1328 (status, round 1396): with MIX (R439) the a >= 3 part is controlled up to the overlap factor 1 + Delta/mu; C1328 reduces to C1329.
 - C1329 (round 1396, item 82): every family of l-sets (l <= 3k/4) with no beta-robust clique-sunflower at threshold density has Delta/mu <= n^(1 - c/k)/polylog(n); with MIX it gives C1324 for all plucked families. Section 257.
+- C1329 (status, round 1397): supported by exact depth-1 and depth-2 nested stars (overlap <= V^0.46, R440); separate caps fail (F221); a proof must couple non-robustness with vertex consumption. Section 258.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

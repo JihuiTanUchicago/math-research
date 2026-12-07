@@ -913,3 +913,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1394: R402 + R435 -> R437 (PIV: advantage <= weighted expected pivotal counts); item 81 CLOSED (Section 255), item 82 ACTIVE 1395-1404 (pivotal counting for C1324/C1327 and for AND-gate charges).
 - Round 1395: R437 + Russo -> R438 (PAIR): pair part of C1328 proved for every clique family; remaining: pivotal sets of size >= 3.
 - Round 1396: R437 + R438 + R429 -> R439 (MIX): overlap only multiplies the a >= 3 part; C1324 needs Delta/mu <= n^(1 - O(1/k)) (C1329) instead of polylog (C1325).
+- Round 1397: R434 one level deeper -> R440 (NS2: ln(1/beta)^3 reached, but overlap only V^0.46); F221 (separate caps cannot prove C1329).

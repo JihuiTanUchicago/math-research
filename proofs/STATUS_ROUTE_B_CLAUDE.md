@@ -3344,3 +3344,6 @@ Topic check: the expected number of pivotal pairs of any OR of cliques equals (1
 
 ## Round 1396 (item 82, round 2/10)
 Topic check: pivotal pairs carry no overlap factor, and pivotal sets of three or more vertices carry the overlap factor but weights smaller by powers of (k/n)/p^2, so at threshold density any local overlap up to about n^(1 - O(1/k)) is harmless (R439). The approximator advantage of plucked families now needs only a sub-polynomial overlap bound (C1329), which the vertex consumption of nested-star families plausibly provides.
+
+## Round 1397 (item 82, round 3/10)
+Topic check: nested stars two levels deep reach the full ln(1/beta)^3 overlap allowed by the kernel recursion, but they consume so many vertices that their overlap is only about the 0.2 to 0.46 power of the vertex count (R440). This supports the sub-polynomial overlap needed for the approximator advantage (C1329); bounding the two caps separately cannot prove it (F221).

@@ -681,3 +681,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1395: Russo's formula (Margulis-Russo: d/dp P_p[A] = sum over edges of the probability that the edge is pivotal) used; standard, no new bibliographic entry.
 
 - Round 1396: no new reference.
+
+- Round 1397: no new reference.
