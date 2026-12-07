@@ -768,3 +768,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R344 (Lemma GEO-Phi) <- binomial expansion of lambda^Phi; C1282 for subgraph-count thresholds <- R344 + local CLT (Gilmer-Kopparty, Berkowitz); C1282 in general <- R344 + C1285 (structural reduction).
 - R345 (Lemma COMP) <- R344 + multilinear expansion; C1282 for bounded combinations of smooth thresholds <- R345 + joint local CLT; C1282 for poly-size circuits <- C1286.
 - Round 1289: no counterexample to C1282 (count of high degrees cancels); C1287 (last-crossing principle) <- R342-R345; possible counterexamples need arithmetic last crossings.
+- R346 (Lemma LAT) <- roots-of-unity filter on R343 (a); C1287 <- C1288 (local smoothness of last crossings) + R342-R346.

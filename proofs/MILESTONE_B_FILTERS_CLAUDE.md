@@ -5818,3 +5818,28 @@ improvement to O(1/log^(2-gamma) n) (as cited in Goel-Rai-Krishnamachari, random
 
 Bearing. Direct: no counterexample to C1282 among the natural non-smooth candidates; the cancellation is governed by the last crossing
 (C1287 states it). A counterexample, if it exists, needs a last crossing with lattice or other arithmetic structure.
+
+## 150. Round 1290: lattice last crossings (Lemma LAT, R346): coset weights do not cancel, but exact lattices are removable
+
+Lemma LAT (R346). (a) For q >= 2, r_0 in [1, q] and omega = e^(2 pi i / q),
+    sum_{r = r_0 mod q} A(m, r, s) = (1/q) sum_{l=0}^{q-1} omega^(-l (r_0 - 1)) sum_{j >= s} C(m, j) (omega^l - 1)^(j - 1),
+and the terms with l != 0 have |omega^l - 1| = 2 sin(pi l / q) >= 2 sin(pi / q), not small; so threshold weights
+supported on a coset of qZ give signed tails of the order of max_r |A(m, r, s)|, with no cancellation.
+(b) If a count statistic satisfies Phi(G) = c mod q for EVERY graph G (a deterministic lattice), then Phi = q Psi + c with Psi integer-
+valued, and [Phi(W + E(U)) >= theta] = [Psi(W + E(U)) >= ceil((theta - c)/q)] for all U. So a deterministic lattice changes nothing: the
+relevant threshold law is that of Psi in its own unit, and Lemmas GEO / GEO-Phi apply to Psi (if Psi is a polynomial count statistic,
+with possibly larger monomials).
+Proof. (a) Roots-of-unity filter applied to Lemma GEO (a) at lambda = omega^l. (b) Immediate. []
+Computation (experiments/s41/r1290_lattice.py): the filter formula matches the direct coset sums for m in {6, 8, 10}, s in {4, 6},
+q in {2, 3}; max |coset sum| / max |A| ranges from 0.900 to 1.600 (for example m = 10, s = 6, q = 2: coset sums -1376, 1376 against
+max |A| = 1001).
+Consequence for C1287. A large signed tail needs the law of the last-crossing threshold to be non-smooth in the natural unit of the
+statistic that K moves; by (b) this cannot come from a deterministic congruence. For G(n, p') with p' constant every graph has positive
+probability, so the only remaining sources are (i) failure of a local limit theorem for the statistic (for subgraph counts excluded by
+Gilmer-Kopparty and Berkowitz), or (ii) approximate lattices: a law concentrated near a coset, e.g. Phi = 2 E(W) + X with X a rare
+event. In (ii) the threshold splits into a smooth threshold of E and the event X; if X is local (depends on few pairs) its repair
+mass is small (R324), and if X is global it has its own last crossing. So no counterexample arises from arithmetic structure of
+polynomial count statistics; a counterexample would need a statistic without a local limit theorem in its natural unit.
+
+Bearing. Direct: the lattice route to a counterexample of C1282 is closed for exact lattices and reduced to local limit theorems; the
+signed-tail program now rests on (1) local smoothness of last-crossing laws (C1287), and (2) the many-gate question (C1286).
