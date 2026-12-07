@@ -2595,3 +2595,99 @@ Verdict. R409: Yc moments second AI audit: no gap found; two null reference valu
 second AI audit: OPEN GAP (closure error at AND gates under the dominated law); OBST no gap found for l >= 3. R411 OBST-V:
 second AI audit: gap repaired; HARRIS-AND Harris step no gap found. R412 CLQF: second AI audit: no gap found; F211 boundary
 and coverage corrected. The obstruction results are unaffected by the gap; the positive targets C1320 and C1320' are.
+
+
+## Pass of run 98 (2026-12-07): Sections 232 to 239 (rounds 1371 to 1378)
+
+Audited version: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit f5ada03 (lines 9386 to 9667 before this run's
+annotations). Scope: R413 (RANDF), F212, C1321; R414 (DIFF); R415 (TL) and the synthesis of item 79; R416 (SHAP);
+R417 (SHF), F213; R418 (OWEN), F214; R419 (RO), C1322; R420 (PIS, dichotomy), F215, C1322'. Read line by line.
+
+Findings by statement.
+
+- R413 RANDF. Harris step: OK (given K_B the remaining edges are a product measure, the events 'K_A absent' are
+  decreasing). b = 0: OK when q = p^C(l,2) < 0.79; MINOR: for l = 3 and p near 1 the stated m gives
+  m (-ln(1 - q)) > ln(1/beta) (q = 0.87 at k = 1967, n = 2^64), repair: m = ln(1/beta)/(2 (-ln(1 - q))) or OBST-V.
+  b >= 1: the author scanned part of the b range with mpmath (absent here, script not rerun). Completed: every b with an
+  explicit Chernoff and union bound (V1): criterion holds for all b on the 8 table points, for all l = 4..699 at
+  k = (ln n)^2, n = 2^64, for l = 3..41 at k = ln n, l = 3..264 at k = (ln n)^1.5, and on sampled l elsewhere. MINOR: the
+  family does not fit (m > C(n,l)) for l within a few units of k when k <= (ln n)^1.5; CLQF with u = n covers these.
+  Consequence: the window l = 39..188 (k = (ln n)^2, n = 2^64) that run 97 found covered by neither OBST-V nor CLQF is
+  covered by RANDF. Verdict: second AI audit: no gap found (b >= 1 numerical).
+- F212. OK with two wording corrections (MINOR): 'OR of 2l-cliques' should be 'OR of pairs of l-cliques' (the closure
+  point of run 97; from here on the author charges the full event h != A~, so the closure loss is charged); 'Harris
+  charge P_Y(A) P_Y(D)' is not Harris for the mixture Y.
+- R414 DIFF. Telescoping identity: OK, rederived (m_(i-1) = R_i(h_i), m_i = R_i(A~_i), same R_i because gates below g_i
+  are replaced in both). Row n = 24 of the table reproduced with the author's script (0.2488, 0.0219, P_X[g] = 0.2500).
+  The input-advantage estimate (l k/n)^2/p is an order of magnitude only (0.15 against 0.015 measured at n = 120; the
+  constant C(l,2) m q (1 - P)(1/p - 1)/(l^2/p) is about 0.1). Verdict: no gap found.
+- R415 TL. (i) OK. (ii) MINOR, overstated: Delta_1 = a (1 - q)^(J-2) (1 - J q) to first order vanishes because
+  J q = 1 on the instance (V3); q = 0.4 gives absolute sum 2.07 times the total.
+- R416 SHAP. Efficiency: OK for every circuit (the hybrid with an arbitrary set of gates replaced by their final
+  approximators is well defined, so the telescoping holds for every order, not only topological ones). Table
+  arithmetic consistent (sums 0.0707 in all three columns; ratios 1.37, 1.81, 3.7). Verdict: no gap found.
+- R417 SHF. (i), (ii): OK, brute force over all orders (V2). (iii): OK; needs a_j >= 0; equal-gate value
+  a (1 - q)^(J-1) rederived by parts. Table arithmetic consistent. Verdict: no gap found.
+- R418 OWEN. OK (V2). MINOR: 'R = AND (dual)' is not R417 (ii). Added: auditor's lemma W_j <= Ibar_j + 2 <= 3 (proof
+  in the annotation; V4), answering the open question of the section.
+- R419 RO. Numerical lemma; rows d = 2, 4 with all leaves signal recomputed by enumeration (V6): agree. Author script
+  rerun: table reproduced. C1322 withdrawn by the author.
+- R420 PIS. OK. Corollary OK and exact; MINOR: case (i) (all second derivatives <= 0 on [0, q]) forces R to be a flat OR
+  (a minterm of size >= 2 gives a positive second derivative near t = 0); the dichotomy is relative to approximators 0.
+- F215. Numbers confirmed (6.5, 62.7, 681.5, 8190.9; sum |phi| = 8.1e-3, 4.9e-3, 3.3e-3, 2.5e-3).
+- C1322'. ERROR (false target): tribes counterexample, ratio w m/(2 (m - 1)) (V5). See the annotation for the first
+  order computation; exact values 5.26, 21.1, 84.2, 337, 1347 for m = 20, w = 10 .. 2560.
+
+Not audited: Monte Carlo tables of Sections 234 to 237 (only their internal arithmetic), rows n = 60, 120 of Section
+233, consistency claims of Section 235.1.
+
+Tests. python3 audits/scripts/audit_r1371_r1378_differential.py (6 s). Output:
+
+    V1  RANDF: worst over ALL kernels b = 0..l-1 of ln(d_B w_b / ln(1/beta)) (< 0: no robust kernel); fits: ln m < ln C(n,l) - 1
+        (ln n)^2  n=2^64 k=1967 l=295: ln|F|=1964.6 c=1.0039 worst=-0.693 (b=0) fits=True
+        (ln n)^2  n=2^64 k=1967 l=590: ln|F|=7849.8 c=1.0011 worst=-0.693 (b=0) fits=True
+        (ln n)^3  n=2^64 k=87300 l=1967: ln|F|=1972.7 c=1.0039 worst=-0.693 (b=0) fits=True
+        (ln n)^3  n=2^64 k=87300 l=3935: ln|F|=7874.9 c=1.0011 worst=-0.693 (b=0) fits=True
+        n^(1/4)   n=2^64 k=65536 l=1705: ln|F|=1974.2 c=1.0039 worst=-0.693 (b=0) fits=True
+        n^(1/4)   n=2^64 k=65536 l=3410: ln|F|=7877.4 c=1.0011 worst=-0.693 (b=0) fits=True
+        (ln n)^2  n=2^256 k=31486 l=2363: ln|F|=31466.5 c=1.0003 worst=-0.693 (b=0) fits=True
+        (ln n)^2  n=2^256 k=31486 l=4727: ln|F|=125915.7 c=1.0001 worst=-0.693 (b=0) fits=True
+        range ln n       n=2^64 k=44, l in [3, 43] (41 values): criterion fails at no l; family does not fit for l = [42, 43]; max worst = -0.692
+        range (ln n)^1.5 n=2^64 k=295, l in [3, 294] (292 values): criterion fails at no l; family does not fit for l = (265, '...', 294); max worst = -0.445
+        range (ln n)^2   n=2^64 k=1967, l in [3, 699] (697 values): criterion fails at [(3, 0, 0.17)]; family does not fit for l = []; max worst = 0.168
+        range (ln n)^2.5 n=2^64 k=13100, l in [3, 2963] (81 values): criterion fails at [(3, 0, 0.69)]; family does not fit for l = []; max worst = 0.690
+        range (ln n)^3   n=2^64 k=87300, l in [3, 4944] (82 values): criterion fails at [(3, 0, 1.07)]; family does not fit for l = []; max worst = 1.067
+        range (ln n)^2   n=2^256 k=31486, l in [3, 4944] (82 values): criterion fails at [(3, 0, 0.57)]; family does not fit for l = []; max worst = 0.566
+    V2  Shapley by all orders against closed forms (random correlated signed 'law differences' on {0,1}^J, J = 4)
+        max |orders - closed form|: OR shape 5.6e-17, AND shape (approximators 1) 5.6e-17, OWEN (random monotone R) 3.1e-17
+        AND of 4 independent gates, q = (.5,.5,.7,.7), a = (.05,.05,0,0): approximators 0: [0.00643 0.00643 0.00643 0.00643] ; approximators 1 (OR of complements): [ 0.02118  0.02118 -0.00832 -0.00832]
+    V3  OR of J equal independent gates, first gate of a fixed order: Delta_1 = (q+a)(1-q-a)^(J-1) - q(1-q)^(J-1)
+        J=4 q=0.25 a=0.06: exact -0.0036, first order a (1-q)^(J-2) (1 - J q) = +0.0000
+        J=4 q=0.25 a=0.02: exact -0.0004, first order a (1-q)^(J-2) (1 - J q) = +0.0000
+        J=4 q=0.15 a=0.06: exact +0.0114, first order a (1-q)^(J-2) (1 - J q) = +0.0173
+        J=4 q=0.4 a=0.06: exact -0.0140, first order a (1-q)^(J-2) (1 - J q) = -0.0130
+    V4  PIS identity, F215 (flat OR, one signal leaf a = 0.01, q = 1/2), and S_j = sum_(i != j) q_i Int t |d_ij R~(tq)| dt <= 2
+        J=4: sum|phi|=8.125e-03, ratio to a Inf = 6.5, sum q Ibar = 0.9375
+        J=8: sum|phi|=4.902e-03, ratio to a Inf = 62.7, sum q Ibar = 0.9961
+        J=12: sum|phi|=3.328e-03, ratio to a Inf = 681.5, sum q Ibar = 0.9998
+        J=16 (closed form): sum|phi|=2.500e-03, ratio = 8190.9
+        60 random monotone R on 6 inputs, random q: max_j S_j = 0.5544 (bound 2)
+    V5  tribes (OR of m ANDs of width w, read-once), leaves q; half of the tribes have every leaf at q (1 + delta):
+        cross-check m=6 w=2 q=0.8 delta=0.01: brute force phi_signal=1.008237e-03 phi_null=-9.707182e-04; closed form 1.008237e-03 -9.707182e-04
+        m  w  q | total | sum|phi| | max(a/q) | sum q Inf(q) | ratio sum|phi| / (max(a/q) max(1, sum q Inf)) | predicted w m/(2(m-1))
+        20 10 0.93303 | 9.537e-12 | 5.263e-07 | 1.00e-07 | 1.907e-04 | 5.26 | 5.3   (check sum phi - total = 4.7e-18)
+        20 40 0.98282 | 9.537e-12 | 5.263e-07 | 2.50e-08 | 7.629e-04 | 21.05 | 21.1   (check sum phi - total = -9.7e-17)
+        20 160 0.99568 | 9.537e-12 | 5.263e-07 | 6.25e-09 | 3.052e-03 | 84.21 | 84.2   (check sum phi - total = 1.7e-16)
+        20 640 0.99892 | 9.537e-12 | 5.263e-07 | 1.56e-09 | 1.221e-02 | 336.84 | 336.8   (check sum phi - total = -3.3e-16)
+        20 2560 0.99973 | 9.537e-12 | 5.263e-07 | 3.91e-10 | 4.883e-02 | 1347.37 | 1347.4   (check sum phi - total = -1.7e-15)
+        40 640 0.99784 | 6.704e-11 | 5.128e-07 | 1.56e-09 | 8.582e-02 | 328.20 | 328.2   (check sum phi - total = -2.3e-16)
+    V6  alternating AND/OR trees (bottom AND), all leaves at q* with a = 0.01: total, sum a W / total, sum a sens / total, max W
+        d=2: total=1.525e-02, sum a W/total=1.62, sum a sens/total=1.00, W=0.618, sum|phi|/total=1.00
+        d=4: total=2.322e-02, sum a W/total=2.21, sum a sens/total=1.01, W=0.321
+
+Author scripts rerun: experiments/s41/r1372_differential.py (row n = 24 reproduced), r1377_tree.py (table reproduced),
+r1378_fanout.py (tables reproduced). Not run: r1371 (needs mpmath), r1373 to r1376 (arguments not recorded or Monte Carlo
+time).
+
+Verdict. R413: second AI audit: no gap found (two exceptions noted). R414, R416, R417, R418, R420: second AI audit: no
+gap found. R415 (ii): overstated (MINOR). C1322': false, counterexample given. Added: W_j <= 3.
