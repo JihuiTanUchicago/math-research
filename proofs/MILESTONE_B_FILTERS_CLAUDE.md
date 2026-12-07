@@ -8404,3 +8404,41 @@ Self-critique:
 1. (SM) asks that D's acceptance probability vary slowly with the outside edge count at fixed local pattern. For ORs of clique indicators this is a derivative of order I(D)/N per unit of j'. I(D) can be as large as sqrt(N) polylog, so (SM) holds at scale sqrt(N), not N; then the Taylor terms are bounded by (C(k,2) rho)^(r+1) (sqrt N)^(-r), still summable but with weaker constants. To be checked.
 2. The link tails of D at fixed planted pairs are not literally covered by CIDW (R388), which was stated for an unconditioned planted set. The extension (fixing O(1) pairs) is plausible by the same missing-set count but not written out.
 3. No computation this round: the 1/N scale is out of reach of exhaustive small-n checks, and Monte Carlo cannot resolve 1e-50-size windows. The lemma is a proof sketch, to be audited.
+
+## 210. Round 1349 (item 77, round 5/10): the loose ends of CROSS: (SM) holds at the relative scale N/polylog for clique-indicator DNFs (Lemma SMD, R391); link and slice versions of CIDW (Lemma CIDW', R392)
+
+Topic check: both loose ends of Lemma CROSS (R390) close for ORs of clique indicators. One more outside edge changes the acceptance by a relative factor of about C(s,2)/j', so (SM) holds at the relative scale N/polylog, not sqrt N: self-critique 1 of Section 209 compared an absolute derivative with an O(1) quantity and overstated the loss. CID's missing-set count carries over to uniform edge-count slices with no loss and to links with O(1) fixed planted pairs at a constant factor p^(-|F|). So C1315 holds for edge-count thresholds G and DNF parts D, modulo the local limit law (LL), standard by R356. With PROD and CROSS this proves the D AND G and D OR G steps of the hybrid approximation C1314 (pending audit).
+
+**Lemma SMD (R391, PENDING AUDIT).** Let D be an OR of L clique indicators with terms having at most e pairs outside E(K), let W_out be uniform among j'-subsets of the M' outside pairs, and let h_(j')(U) = E[D(W_out + L + E(U)) | j']. In the Poisson/independent-terms model h = 1 - exp(-Lambda_(j')), Lambda_(j') = sum_terms [j']_(e_t)/[M']_(e_t). For Lambda <= polylog,
+    |Delta_(j')^r h_(j')(U)| <= C_r (e/j')^r polylog,
+uniformly in U. Without the Poisson model, the same holds for Pr[some term present] by inclusion-exclusion over at most polylog overlapping terms in expectation.
+Proof. [j' + 1]_e/[j']_e = (j' + 1)/(j' + 1 - e) = 1 + e/j' + O(e^2/j'^2). Each Lambda_(j') is a sum of such ratios times constants, so Delta^r Lambda = O((e/j')^r Lambda). Then compose with 1 - exp(-.) by the discrete Faa di Bruno formula. []
+Computation (experiments/s41/r1349_sm.py; mpmath; L chosen so that h is about 1/2 at j' = M'/2):
+
+| n | s | e | relative differences, r = 1..5 | e/j' | 1/sqrt(N) |
+|---|---|---|---|---|---|
+| 1e3 | 8 | 28 | 7.8e-5, 2.4e-9, 6.2e-13, 1.3e-16, 5.7e-22 | 1.1e-4 | 1.4e-3 |
+| 1e4 | 10 | 45 | 1.3e-6, 6.4e-13, 2.5e-18, 8.9e-24, 2.7e-30 | 1.8e-6 | 1.4e-4 |
+| 1e5 | 12 | 66 | 1.8e-8, 1.4e-16, 7.8e-24, 4.2e-31, 2.6e-39 | 2.6e-8 | 1.4e-5 |
+
+Successive ratios are at or below e/j' (for example 5e-7 to 4e-6 at n = 1e4), far below 1/sqrt(N). So in CROSS the r-th Taylor term carries (C(k,2) rho)^(r+1) (e/j')^r, and the series is dominated by its first term O(k^2/sqrt N).
+
+**Lemma CIDW' (R392, PENDING AUDIT; link and slice versions of CIDW).** Let D be an OR of L clique indicators [X_t].
+- (a) Slice: if W is uniform among graphs with j edges (or W_out uniform with j' outside edges), then Pr[a fixed set of m pairs present] = [j]_m/[N]_m <= (j/N)^m. So CID's bound Pr_W[v(F_t(W)) = v] <= C(x_t, v) p_j^(C(x_t,2) - C(v,2)) holds with p_j = j/N, and CIDW (R388) holds on each slice with p replaced by p_j.
+- (b) Link: if a set F of pairs inside K is forced present (|F| = O(1)), the missing set of each term shrinks by the pairs of F, and Pr_W[v(F_t(W)) = v | F forced] <= C(x_t, v) p^(C(x_t,2) - C(v,2) - |F|). So the link window, the tail of order v_0 - |V(F)| restricted to U containing V(F), is at most p^(-|F|) L sum_(v > v_c - |V(F)|) B_v [k]_v/[n]_v.
+Proof. (a) Hypergeometric probabilities of m fixed pairs are at most the binomial ones, since [j]_m/[N]_m <= (j/N)^m. The rest of CID's union bound is unchanged. (b) Forcing F removes at most |F| pairs from the set that must be present outside the missing vertex set V'; the union bound over V' is unchanged. The shift of the window by |V(F)| <= 2|F| levels changes v_c by O(1), which costs a factor of at most n^(O(1)) on (k/n)^v; this is absorbed since CIDW's margin is n^(0.9t)/L. []
+
+Consequence (status of the hybrid route). By PROD (R389), CROSS (R390), SMD (R391), CIDW' (R392) and (LL) (R356): for D an OR of at most n^(0.8 t) clique indicators and G an edge-count threshold,
+    |window(D AND G)|, |window(D OR G)| <= polylog (1 + Delta I)/N,
+at planted size k in [t, (1 + epsilon) t]. Degree-type and subset-count G follow with their local densities (Section 209). What is not covered:
+- iterated compositions H of many D- and G-parts (C1314's H, the depth question);
+- the approximation step itself (WERR's errors polylog/N at constant density, F193/F201).
+
+Literature: discrete Faa di Bruno formula (standard); hypergeometric-versus-binomial comparison of fixed-set inclusion probabilities (standard). No new external reference.
+
+Bearing on P vs NP. Direct, partial: the first composition layer of hybrid approximators (one clique-indicator DNF with one count threshold) satisfies the top-window bound, with all hypotheses standard. The route's remaining obstacles are now explicit and separate: (i) iterated composition, and (ii) the precision-1/N approximation of polynomial-size monotone circuits by hybrid functions at constant density (C1314 proper).
+
+Self-critique:
+1. SMD uses the Poisson/independent-terms model for the DNF. Overlapping clique terms are correlated, and the inclusion-exclusion remark controls this only when the expected number of present terms is polylog.
+2. CIDW' (b) absorbs the window shift into CIDW's margin n^(0.9 t)/L. For L close to n^(0.9 t) the margin disappears; the lemma is stated for L <= n^(0.8 t).
+3. The consequence assumes CIDW itself (R388), which is conditional on the missing-set/U-layer regrouping left open in Section 113. That condition is still the weakest link of the D-part bounds.

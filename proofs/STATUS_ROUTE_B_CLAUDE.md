@@ -3200,3 +3200,6 @@ Topic check: composing a clique-indicator DNF with a count threshold splits the 
 
 ## Round 1348 (item 77, round 4/10)
 Topic check: the cross term of D AND G factorises into a small density factor of G's statistic times a slightly shifted window of D (Lemma CROSS, R390, sketch). So C1315 holds for count thresholds modulo two smoothness hypotheses and a link version of CIDW. The low-span/high-span interaction costs only local shifts.
+
+## Round 1349 (item 77, round 5/10)
+Topic check: the loose ends of CROSS close for clique-indicator DNFs: (SM) holds at the relative scale N/polylog (R391), and CIDW extends to slices and links (R392). So one DNF composed with one count threshold satisfies the top-window bound. What remains for the hybrid route is iterated composition and the precision-1/N approximation of circuits at constant density.

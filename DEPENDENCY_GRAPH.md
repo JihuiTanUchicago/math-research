@@ -851,3 +851,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1347: R370 + R377 -> R389 (PROD); C1314 <= ... + C1315 (cross term) + CIDW on edge-count slices.
 
 - Round 1348: R356 + R388 + R389 -> R390 (CROSS); C1315 <= R390 + (LL) + (SM) + slice/link version of CIDW.
+
+- Round 1349: R314 + R388 -> R392 (CIDW'); R389 + R390 + R391 + R392 + R356 -> C1315 for edge-count G and DNF D (first composition layer of C1314).

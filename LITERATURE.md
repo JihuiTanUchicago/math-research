@@ -582,3 +582,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1347: no new reference.
 
 - Round 1348: no new reference.
+
+- Round 1349: no new reference (discrete Faa di Bruno formula and hypergeometric-versus-binomial comparison are standard).
