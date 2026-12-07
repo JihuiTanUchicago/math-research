@@ -612,3 +612,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1362: no new reference.
 
 - Round 1363: no new reference (item 78 synthesis uses Amano-Maruoka, Rossman 2015, Jukna, Guo-Komargodski, Fischer 1975, all already listed).
+
+- Round 1364: no new reference; pequalnp FETCH_HEAD 4db4bf9 unchanged.

@@ -673,7 +673,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (ii) extend CID (R314) from DNFs of clique indicators to Razborov / Alon-Boppana / Rossman approximators (ORs of clique indicators
    with sunflower-plucking error terms), bounding their window mass; (iii) consistency checks on explicit circuits (sorting-network
    thresholds composed with clique indicators). Next pequalnp recheck in round 1354.
-78. ACTIVE from round 1355 (budget 10 rounds, 1355-1364): reconsider the planted distribution of the slice-lemma route, jointly with the
+78. CLOSED in round 1364 (budget 10 rounds, 1355-1364; summary: Sections 224-225 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R397-R406, F203-F207, C1317-C1319). Was: ACTIVE from round 1355 (budget 10 rounds, 1355-1364): reconsider the planted distribution of the slice-lemma route, jointly with the
    ChatGPT line (ChatGPT results taken as correct). Items 75-77 returned to the round-1252 obstacle (precision-1/N average-case monotone
    clique hardness at constant density; R396). (i) Formalize what a planted distribution must satisfy for R295/R337: constant-advantage
    separation by an NP function, per-slice advantage tau/N for polynomial-size monotone circuits; (ii) test alternatives: sparse planted
@@ -681,3 +681,5 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    slice target needs only constant precision; (iii) revisit Lemma EW / F172 (planted cliques limited to milestone B'); (iv) literature
    check of negation-limited lower bounds (Amano-Maruoka; Blais-Canonne-Oliveira-Servedio-Tan; Rossman) for the precision their
    reductions actually need. Next pequalnp recheck in round 1364.
+
+79. ACTIVE from round 1365 (budget 10 rounds, 1365-1374): jointly with the ChatGPT line (ChatGPT results taken as correct). Thread A (main): quasi-sunflower error analysis of Rossman's threshold-density theorem with growing k, with explicit k-dependence of every error term, i.e. C1317 in the one-sided (dominated) regime at precision (log n)^(-C), C > 1/6. Thread B: C1319, degree-corrected planted laws: floors of codegree and local triangle statistics, and whether some moment-matched planting has floor N^(-1+o(1)). Thread C (one round): recheck C1313 against the min-degree statistic at the normalisation of Section 202. The C1318 check requested at item opening is already settled by TWODIR (R406, round 1364). Closing round 1374: summary section, pequalnp recheck, item 80 proposal.

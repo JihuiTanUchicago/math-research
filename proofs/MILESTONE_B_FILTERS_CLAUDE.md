@@ -9046,3 +9046,58 @@ Self-critique:
 1. (C) treats degrees as independent. They are weakly dependent (each edge touches two degrees), which changes the min-degree statistic by a relative O(1/sqrt n); the sign and order should survive but the constants are approximate.
 2. Only vertex-degree statistics were scanned for the negative side. Statistics that combine many vertex-disjoint AND-type tests (for example, min over vertex pairs of codegree) could be more negative; C1318 is a guess at the scale, not a fitted law.
 3. The PREC argument was set up with a dominated (one-sided) or matched (two-sided) law. Whether the slice lemma only needs the negative direction bounded in the hybrid case is asserted in C1318, not proved; if the positive direction also enters, R405 adds nothing and F206 holds in full.
+
+
+## Section 225 (round 1364, item 78 closing round): both slice directions, the universal planted-clique floor (R406, F207), and the closing summary of item 78
+
+### 225.1 pequalnp recheck and consistency check
+
+pequalnp: git fetch --depth=1 gives FETCH_HEAD 4db4bf9, unchanged since round 1334; nothing new to import. Registry consistency of R397-R405, C1317, C1318, F203-F206: all rows present in THEOREM_REGISTRY, DEPENDENCY_GRAPH, CHANGELOG and OPEN_PROBLEMS with status PENDING AUDIT; R405 refines F206 by a note (FAILED_APPROACHES.md). The check found one substantive defect, recorded below as F207 (COMP's matched-law ceiling), and one in C1318 (the one-direction premise).
+
+### 225.2 Lemma TWODIR and Lemma FLOOR (R406)
+
+Lemma TWODIR. In PREC (R397), a circuit with t negations computing f is written as f = sum_(i=0)^(2t) (-1)^i m_i with monotone slices m_0 >= m_1 >= ... >= m_(2t) (R295, R337). Then
+1 - 2 eta <= adv(f) = sum_(i even) adv(m_i) - sum_(i odd) adv(m_i) <= (t + 1) max_m adv^+(m) + t max_m adv^-(m),
+where adv^+ = max(adv, 0) and adv^- = max(-adv, 0). So both directions enter: the even slices use the positive side, the odd slices the negative side. Domination (R400) removes the negative side only because there adv^- = 0 identically. Consequently the premise of C1318 (only the negative direction is needed under hybrid laws) is false, and for Y_d the effective precision is eps(d) = max(pos(d), neg(d)).
+
+Computation (experiments/s41/r1364_two_direction.py; pos = edge-count advantage with h = n, exact; neg = most negative min-degree statistic, degrees independent; d = d*(1 - delta); ceiling = log2(1/eps) - 1):
+
+| n | k | delta | pos | neg | eps | ceiling |
+|---|---|---|---|---|---|---|
+| 200 | 17 | 1 (dominated) | 3.33e-1 | 0 | 3.33e-1 | 0.58 |
+| 200 | 17 | 0.5 | 1.87e-1 | 1.95e-2 | 1.87e-1 | 1.42 |
+| 200 | 17 | n^(-1/2) | 2.97e-2 | 6.31e-2 | 6.31e-2 | 2.99 |
+| 200 | 17 | 0 (matched) | 2.64e-3 | 7.03e-2 | 7.03e-2 | 2.83 |
+| 400 | 19 | 1 | 2.28e-1 | 0 | 2.28e-1 | 1.13 |
+| 400 | 19 | 0.5 | 1.19e-1 | 7.35e-3 | 1.19e-1 | 2.07 |
+| 400 | 19 | n^(-1/2) | 1.26e-2 | 2.91e-2 | 2.91e-2 | 4.10 |
+| 400 | 19 | 0 | 5.18e-4 | 3.15e-2 | 3.15e-2 | 3.99 |
+| 800 | 21 | 1 | 1.45e-1 | 0 | 1.45e-1 | 1.79 |
+| 800 | 21 | 0.5 | 7.37e-2 | 2.26e-3 | 7.37e-2 | 2.76 |
+| 800 | 21 | n^(-1/2) | 5.33e-3 | 1.27e-2 | 1.27e-2 | 5.30 |
+| 800 | 21 | 0 | 9.74e-5 | 1.35e-2 | 1.35e-2 | 5.21 |
+
+Lemma FLOOR (universal planted-clique floor). For every d in [0, d*] the pair (G(n,p), G(n, p - d) + K_k) has a polynomial-size monotone statistic with |adv| >= c min over d of max(pos(d), neg(d)), and
+- pos(d) is of order (1 - d/d*) k^2/n (edge count, R403/R405);
+- neg(d) is of order (d/d*) k^2 sqrt(log n)/n^(3/2) (min degree: the n - k non-clique degrees all drop by (n - 1)d, which is k^2/(2n) (1-p) at d = d*, against standard deviation sqrt(n p(1-p)), amplified by the extreme-value factor sqrt(2 ln n)).
+The minimum over d is at 1 - d/d* of order n^(-1/2), giving eps_min of order k^2 sqrt(log n)/n^(3/2) and the ceiling
+t_max about 1.5 log2 n - 2 log2 k - (1/2) log2 ln n - O(1) negations, for every planted-clique law of this family.
+Measured: the matched floor 7.0e-2, 3.2e-2, 1.35e-2 at n = 200, 400, 800 decays by 5.2 per factor 4 in n; the predicted ratio 8/(k^2 sqrt(ln n) growth) is 4.6.
+Status: the statistics and the scaling are numerical with heuristic constants; the lower bound side (existence of the statistic) is elementary.
+
+F207 (recorded in FAILED_APPROACHES.md). COMP's (R404) matched regime: 'no edge-count floor, ceiling log2 N - O(log log N)'. False: the min-degree statistic gives the matched law a negative-side floor of order k^2 sqrt(log n)/n^(3/2) (1.35e-2 at n = 800, far above 1/N = 3.1e-6), so the matched ceiling is about 1.5 log2 n, not log2 N. The two COMP regimes merge into a single family capped near 1.5 log2 n - 2 log2 k; the optimum is the near-matched law 1 - d/d* of order n^(-1/2), not d = d*.
+
+Bearing on C1313/C1314. C1314 is an approximation statement (agreement except with probability polylog/N), not an advantage bound, so F207 does not refute it. C1313 bounds the signed top-window U-tail at the B' scale; whether the min-degree statistic violates it depends on the normalisation (1 + Delta I)/N, which for min degree is not small. This must be checked against Section 202 before any further use of C1313 through the planted-clique law; recorded as a status line, not as a refutation.
+
+Way out (C1319, new). Degree-corrected planting: after planting K_k, delete edges at the clique vertices (outside K) so that every vertex has the null degree distribution, and match the edge count. Such laws remove both floors found so far (edge count, min degree). Floors from higher statistics (codegrees, triangle counts at a vertex) must then be computed; the question is whether some planted law with an NP-separating function has floor at most N^(-1 + o(1)).
+
+### 225.3 Closing summary of item 78 (rounds 1355-1364)
+
+Results: PREC (R397), Rossman placement (R398), C1317 reduction (R399), PREC1 (R400), union-bound failure (R401), HARRIS (R402), HARRIS-S and edge-count floor (R403), COMP (R404, matched clause refuted by F207), SIGN (R405), TWODIR and FLOOR (R406). Failed approaches: F203, F204, F205, F206 (with note), F207. Conjectures: C1317 (open, main realistic target), C1318 (premise false by TWODIR; superseded by FLOOR, which already gives the near-matched law and its ceiling about 1.5 log2 n as a precision target), C1319 (new).
+
+Final map. Every planted-clique law G(n, p - d) + K_k has a monotone precision floor of order at least k^2 sqrt(log n)/n^(3/2), so the slice route with these laws can reach at most about 1.5 log2 n negations, three quarters of Fischer's log2 N. Reaching unrestricted circuits through the slice lemma requires a different planted law (degree-corrected or otherwise moment-matched, C1319) whose floor is near 1/N. The realistic theorem inside the current family is C1317 (one-sided, (log n)^(-C), beating Amano-Maruoka's (1/6) log log n).
+
+Self-critique:
+1. FLOOR's neg(d) is measured with independent degrees and a scan over a single family of statistics; a rigorous lower bound on |adv| needs a second-moment computation for the min degree with the actual dependence, though the effect size (a shift of 0.13 standard deviations per vertex over 800 vertices) leaves little room for the sign to change.
+2. FLOOR is a lower bound on the floor only; the true floor of each law may be much higher (statistics not tested), so the 1.5 log2 n ceiling is an upper estimate of what the route can give.
+3. The bearing on C1313 is left open: Section 202's normalisation (1 + Delta I)/N was not recomputed for the min-degree statistic in this round; if it is violated, R385's chain to milestone B' needs a different planted law, which would make C1319 central rather than optional.

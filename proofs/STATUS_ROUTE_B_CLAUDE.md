@@ -3245,3 +3245,6 @@ Topic check: the planted-clique slice route has exactly two regimes. Dominated l
 
 ## Round 1363 (item 78, round 9/10)
 Topic check: item 78 is synthesized: the slice route has a one-sided regime (C1317, about log2 n negations) and a two-sided regime (the round-1252 obstacle). Under hybrid laws every monotone advantage is nonnegative to first order and the negative side is suppressed by about sqrt(n) (R405). Whether this opens a middle regime (C1318) depends on an unproved one-direction form of the slice lemma.
+
+## Round 1364 (item 78 closing round)
+Topic check: the negation-precision argument needs both advantage directions, and every planted-clique law has a monotone floor of about k^2 sqrt(log n)/n^(3/2) (edge count or min degree), so this family caps the slice route near 1.5 log2 n negations (R406, F207). The way beyond is a degree-corrected planted law (C1319), and C1313 must be rechecked against the min-degree statistic. Item 78 is closed; item 79 starts.
