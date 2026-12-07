@@ -3323,3 +3323,6 @@ Topic check: non-robustness of a kernel bounds its conditional mean by Janson's 
 
 ## Round 1389 (item 81, round 5/10)
 Topic check: for triangle approximators every plucked family has local overlap below 3 ln(1/beta), because edge kernels are sunflowers whose non-robustness bounds their mass exactly (R432); combined with the second-moment bound this settles the approximator advantage for triangles. For larger cliques only kernels of intermediate size remain open, and greedy plucking at n = 60 was too small to probe them.
+
+## Round 1390 (item 81, round 6/10)
+Topic check: for 4-clique approximators the degree caps coming from non-robust size-3 kernels make the Janson step close, so every plucked 4-clique family has local overlap below 24 ln(1/beta)^2 (R433). The search over petal graphs found kernel masses only about 3.3 ln(1/beta), which suggests a bound linear in ln(1/beta) for all clique sizes (C1325'), enough for C1324 on all plucked families.

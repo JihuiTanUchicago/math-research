@@ -906,3 +906,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1387: R413 (non-robustness) + R429 (SM) -> R430 (MSF): plucked sunflower unions have polylog local overlap, so C1324 holds under bounded multiplicity.
 - Round 1388: R428 + non-robustness -> R431 (LOD); F218 (recursion loses exp(l)); C1324 for plucked families reduced to C1325 (polylog local overlap of non-robust families).
 - Round 1389: R431 + sunflower structure of top kernels -> R432 (TRI: C1325 for triangles; top kernel level for all l); open: middle kernel sizes.
+- Round 1390: R432 + degree caps -> R433 (L4: C1325 for l = 4, fixed-l bound L1^(l-2)); C1325' (linear exponent) suggested by kernel-mass search.

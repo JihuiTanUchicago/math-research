@@ -10068,3 +10068,29 @@ Self-critique:
 1. The greedy experiment was uninformative at n = 60 (no intermediate plucks); it neither supports nor threatens C1325 for genuinely plucked families with mixed sizes.
 2. Plucking was certified by Janson (sufficient for robustness), so the procedure plucks less than an exact robustness test would; families left behind could contain robust kernels that the certificate missed, which is harmless for C1325 (more plucking only reduces overlap) but makes the experiment conservative.
 3. TRI uses only edge kernels; the reduction from Delta/mu to the maximum of D(T) is crude when D(T) varies a lot, though for an upper bound it is valid.
+
+
+## Section 251 (round 1390, item 81 round 6/10): middle kernels for 4-cliques (R433)
+
+Setting. l = 4, L1 = ln(1/beta), family F of 4-sets with no beta-robust clique-sunflower. For an edge kernel B = {x, y}, the members containing B are B u {u, v} with {u, v} an edge of a graph H_B on the other vertices. Given K_B, let S be the common neighbourhood of B (each vertex independently with probability p^2); a member is present iff u, v in S and uv is an edge: P[no member | K_B] = E_S[(1 - p)^(e_H(S))], mu_B = e(H_B) p^5. Size-3 kernels B + u are sunflowers with single-vertex petals (members B u {u, v}, v in N_H(u)), conditional probability p^3, so their non-robustness is exactly (1 - p^3)^(deg_H(u)) > beta, i.e. deg_H(u) p^3 < L1.
+
+Lemma L4 (R433, proved). (i) Two members through B share an edge outside E(B) iff their H_B-edges share a vertex, and then they share two such edges, so Delta_B = p^8 sum_u deg_H(u)(deg_H(u) - 1) <= p^8 max deg sum_u deg = 2 (p^3 max deg) mu_B < 2 L1 mu_B. (ii) Janson plus non-robustness of B (R431) gives mu_B < 2 L1 if Delta_B < mu_B, and mu_B < sqrt(2 Delta_B L1) < 2 L1 sqrt(mu_B) otherwise, hence mu_B < 4 L1^2. (iii) A 4-set T has six edge kernels and four size-3 kernels; partners meeting T exactly in an edge contribute at most mu_B each (conditional probability p^5 given T), partners meeting T in three vertices at most L1 each (sunflower). So D(T) < 24 L1^2 + 4 L1 and Delta/mu < 24 L1^2 + 4 L1: C1325 holds for l = 4 with exponent a = 2. For every fixed l the same recursion gives D <= C_l L1^(l-2), polylogarithmic for fixed l but not for l growing with n (consistent with F218).
+
+Computation (experiments/s41/r1390_l4_kernels.py; beta = 1e-3, L1 = 6.91; maximise mu_B/L1 over structured H_B subject to non-robustness of B (exact formula, Monte Carlo over S) and of every B + u (exact degree cap)):
+
+| p | degree cap | complete K_m | bipartite K_(t,t) | disjoint K_20's | K_(20,t) | Janson ceiling 4 L1 |
+|---|---|---|---|---|---|---|
+| 0.3 | 252 | 3.28 (m = 137) | 3.18 (t = 95) | 1.27 | 1.77 | 27.6 |
+| 0.2 | 860 | 3.20 (m = 372) | 2.43 (t = 229) | 1.12 | 0.80 | 27.6 |
+| 0.1 | 6904 | 2.36 (m = 1807) | 1.94 (t = 1157) | 1.02 | 0.20 | 27.6 |
+
+(entries are max mu_B/L1.) The largest non-robust edge kernel found has mu_B about 3.3 L1, well below the proved ceiling 4 L1^2 (27.6 L1 here): for dense H_B the common neighbourhood S already contains an H-edge with high probability once mu_B exceeds a few L1, so the Janson step (ii) is loose by a factor about L1.
+
+C1325' (refinement). For each fixed l, the proved bound is D <= C_l L1^(l-2); the data suggest the true exponent is 1: D <= C l^(O(1)) L1 for every non-robust family. With L1 about (ln n)^2 at S = n^(ln n), C1325' would give Delta/mu = O(l^(O(1)) (ln n)^2) even for l growing like sqrt(k ln n), and hence C1324 for all plucked families.
+
+Bearing on P vs NP. Direct but partial: plucked 4-clique families now have proved polylogarithmic local overlap, and the measured kernel masses indicate that a linear-in-L1 bound for all l (which would settle C1324 for all plucked families) is the true behaviour.
+
+Self-critique:
+1. The structured search covers four graph shapes; a non-robust H_B mixing dense and sparse parts (e.g. a dense core with pendant stars) could have larger mu_B, though the size-3 degree cap limits the stars.
+2. The Monte Carlo of P[no member | K_B] uses 1500 samples near the threshold beta = 1e-3, so the boundary t of each shape is uncertain by roughly the Monte Carlo error at probability 1e-3 (about 1e-3 relative error of order 1); the reported maxima could be off by a few percent.
+3. The p = 0.05 row was not completed within the time limit; small p is the threshold-density regime for larger k, so the trend toward smaller ratios at smaller p is not confirmed there.
