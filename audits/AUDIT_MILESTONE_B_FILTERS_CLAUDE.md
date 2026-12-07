@@ -2929,3 +2929,83 @@ Tests. python3 audits/scripts/audit_r1395_r1401_pivotal_cover.py (3 s). Output:
 Verdict. R438, R439, R441, R442 (i)(ii): second AI audit: no gap found. R440: no gap found (two wording corrections).
 R442 (iii), R443: second AI audit: gap repaired (two-sided / direction-matched switching sets). R444, F222: second AI
 audit: OPEN GAP (heuristic recorded as proved; proved replacement needs Var_X(D) of constant order).
+
+## Pass of run 102 (2026-12-07): Sections 263 to 269 (rounds 1402 to 1408)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 263 to 269 as of commit 0d9f65b (file last modified by
+round 1408 at audit time; Section 270, round 1409, arrived during the run and was NOT audited, only its Harris step was
+read). Scope: every lemma statement and proof step of R445, R446, R448, R449, R450, R451 read line by line; R447 is a
+record. Scripts of the author read: r1403_propagation.py (fully); the others not re-run (tables not reproduced, except
+arithmetic spot checks listed below).
+
+Findings by lemma.
+
+- R445 DIST. (i) OK (identity). (ii) OK, exact by independence: P[uv in Pi_2] = (1-p)(1-(1-p^2)^(n-2)); table row
+  n = 24, k = 5: 0.615 against 0.60 measured. MINOR: limit 1 - p needs n p^2 -> infinity (k >= 6). (iii) OK as a
+  statement about union bounds. (iv) ERROR in the word 'bounded': lambda(s) = C(n-2,s-2) p^(C(s,2)-1) grows like
+  n^((s-2)(1-(s+1)/(k-1))) (test A). Not used elsewhere. Interface (MINOR): DIST counts switched gates, C1331 / COVER
+  count switched gate errors; triangle gates err only for l = 2; F223 is valid at level l + 1 for l + 3 < k.
+- R446 PROP. (i) OK for triangle gates of the stated circuit; MINOR: false as a statement about every exact monotone
+  circuit; K4 gates feed nothing in the circuit as written, and the script uses the criterion without forcing.
+  MINOR: unweighted mass restricted to gates inside K, so the ratio is overstated against DIST's mass. F224 stands.
+- R447 CON82. Record; consistent with run 101.
+- R448 DROP3. (i), (ii) OK (test B). (iii) MINOR wording (M(W) in K, not W in K; 'responsible' is a definition).
+  (iv) OK; spot check against the table: bound G (l+1) p^l gives 0.31 >= 0.22 (n = 32, k = 5, l = 3), 0.174, 0.070,
+  0.038 against measured 0.175, 0.075, 0.040 (k = 5, l = 4; within sampling error, the bound is nearly tight).
+- R449 CAPS. (i) OK (wording). (ii) recorded 'proved' but an 'about' statement; proved two-sided order by Russo and
+  Poincare for this gate class (see annotation). (iv) / F225: rigorous for constant input probabilities.
+- R450 TWO-OFF. (i), (ii) OK. (iii) first sentence OK; rederived in the sharper form V' = union of M(T_i) over the off
+  inputs (if V' is a minimal on-switching set, every off input has a term completed inside V'; the union V'' of the
+  corresponding M(T_i) turns all inputs on and A_g(X + E(V'')) <= A_g(X + E(V')) = 0, so V'' switches and V' = V'').
+  ERROR: last clause of (iii) and the count of (iv) for d >= 3 (path counterexample; test C). Repaired: at most
+  L^(r(X)) minimal sets; d = 2: L^2 [k]_(l+1)/[n]_(l+1). The 'Size' paragraph uses d = 2 and is not affected.
+- R451 D2. (i) OK (union bound, independence of f_j1(X) from the switch of f_j2; test D: no violation). (ii) ERROR:
+  Harris gives beta >= prod (1 - P_j), which bounds ln(1/beta) from above, not sum P_j. Counterexample: S copies of
+  one gate (test D). (iii), (iv): OPEN GAP as worded. Replacements proved: (a) pairwise edge-disjoint gates;
+  (b) Janson term Delta'; (c) pair part by Russo: <= 2 C(l,2) ([k]_2/[n]_2)(1-p)(1-beta)/p. Statement (iii) itself
+  was not refuted (0 of 60 random families). Also: 'both inputs off' does not imply size > l (Setting), so the large
+  part is not the part covered by R450 (iv). What is missing for a proof of (iii) in general: a bound of the form
+  sum_(3 <= a <= l) ([k]_a/[n]_a) E N_a(C) <= o(1) (1 - beta) for an OR of overlapping AND gates (MIX for C itself).
+
+Test run: python3 audits/scripts/audit_r1402_r1408_twooff_d2.py (30 s). Output:
+
+```
+A. DIST (iv): lambda(s) = C(n-2,s-2) p^(C(s,2)-1), p = C(n,k)^(-1/C(k,2))
+  k=6 n=2e+01 p=0.4551  lambda(3)=4.56  lambda(4)=4.51  frac_2(tri)=0.542 vs 1-p=0.545
+  k=6 n=1e+03 p=0.0979  lambda(3)=9.57  lambda(4)=4.48  frac_2(tri)=0.902 vs 1-p=0.902
+  k=6 n=1e+06 p=0.0062  lambda(3)=38.1  lambda(4)=4.48  frac_2(tri)=0.994 vs 1-p=0.994
+  k=6 n=1e+09 p=0.0004  lambda(3)=152  lambda(4)=4.48  frac_2(tri)=1.000 vs 1-p=1.000
+  k=8 n=2e+01 p=0.6173  lambda(3)=8.38  lambda(4)=20.7  frac_2(tri)=0.383 vs 1-p=0.383
+  k=8 n=1e+03 p=0.2031  lambda(3)=41.2  lambda(4)=172  frac_2(tri)=0.797 vs 1-p=0.797
+  k=8 n=1e+06 p=0.0282  lambda(3)=795  lambda(4)=8.91e+03  frac_2(tri)=0.972 vs 1-p=0.972
+  k=8 n=1e+09 p=0.0039  lambda(3)=1.54e+04  lambda(4)=4.62e+05  frac_2(tri)=0.996 vs 1-p=0.996
+  k=12 n=2e+01 p=0.7990  lambda(3)=14  lambda(4)=75.2  frac_2(tri)=0.201 vs 1-p=0.201
+  k=12 n=1e+03 p=0.3859  lambda(3)=149  lambda(4)=4.26e+03  frac_2(tri)=0.614 vs 1-p=0.614
+  k=12 n=1e+06 p=0.1098  lambda(3)=1.21e+04  lambda(4)=7.98e+06  frac_2(tri)=0.890 vs 1-p=0.890
+  k=12 n=1e+09 p=0.0313  lambda(3)=9.78e+05  lambda(4)=1.5e+10  frac_2(tri)=0.969 vs 1-p=0.969
+B. DROP3: approximators as families of vertex sets
+  (i),(ii) hold for k in 5..7, l in 2..4: True
+C. TWO-OFF: minimal on-switching sets of D_g = AND_i A_i AND NOT A_g, n=6, l=3
+  d=2: minimal sets 3236 (size>l: 1939); violations: ceil(a/l) 0, union-of-M form 0, 'inside T_i u T_j' 0, count<=L^off 0
+  d=3: minimal sets 4013 (size>l: 2956); violations: ceil(a/l) 0, union-of-M form 0, 'inside T_i u T_j' 90, count<=L^off 0
+    example (inputs, X mask, set): ([[(0, 1, 3)], [(0, 4, 5)], [(0, 2, 4), (1, 4)]], 4163, [0, 2, 3, 4, 5])
+  explicit d=3: A_i = edges 01, 12, 23; X empty; A_g empty (union has 4 > l vertices);
+    minimal switching set {0,1,2,3}, size 4 in (l,2l], contained in no T_i u T_j (3 vertices each)
+D. D2 exact enumeration, n=6, k=3
+  duplicates of one gate x1          S= 1 beta=0.9993 sumP=0.0007 ln(1/b)/(1-max)=0.0007 | small=0.00416 (i)-bound=0.00416 (iii)-bound=0.00416 large=0.00000
+     (ii) claims sumP <= ln(1/beta)/(1-max): holds
+  duplicates of one gate x5          S= 5 beta=0.9993 sumP=0.0036 ln(1/b)/(1-max)=0.0007 | small=0.00416 (i)-bound=0.02079 (iii)-bound=0.00416 large=0.00000
+     (ii) claims sumP <= ln(1/beta)/(1-max): FAILS
+  duplicates of one gate x20         S=20 beta=0.9993 sumP=0.0146 ln(1/b)/(1-max)=0.0007 | small=0.00416 (i)-bound=0.08316 (iii)-bound=0.00416 large=0.00000
+     (ii) claims sumP <= ln(1/beta)/(1-max): FAILS
+  5 mutually edge-disjoint gates     S= 5 beta=0.6240 sumP=0.4500 ln(1/b)/(1-max)=0.5182 | small=0.25005 (i)-bound=0.42000 (iii)-bound=0.48364 large=0.01680
+     sumP <= ln(1/beta): True (exact product formula)
+  60 random overlapping families: (i) violated 0, (ii) violated 10, statement (iii) violated 0, max small/(iii)-bound = 0.590
+  repairs on the same families: sumP <= ln(1/beta) + Delta' (Janson) violated 0; E N_2(C) <= t (1-p)(1-beta)/p (Russo) violated 0
+  'large => minimal size > l': gate AND(edge 01, edge 12), l=3, X empty, K={0,1,2}: both inputs off,
+    switching set {0,1,2} has size 3 <= l. So 'both inputs off' does not imply size > l.
+```
+
+Verdict. R445 (i)-(iii), R446 (i) for triangle gates, R448, R449 (i), R450 (i)(ii): second AI audit: no gap found.
+R450 (iii)(iv): second AI audit: gap repaired (valid for d = 2; general d with L^(r(X))). R451 (ii) to (iv): second AI
+audit: OPEN GAP (wrong direction of Harris; proved under pairwise edge-disjoint gates or with the Janson term).
