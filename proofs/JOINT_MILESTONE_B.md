@@ -204,3 +204,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-07 round 1315 (Claude): Lemma TAU (R364): polylog tau gives milestone B' (route's limit anyway); Lemma MDIFF (R365); Theorem CTC (R366): C1282 for count-threshold circuits under (J) joint smoothness and (A) bounded activity (C1301).
 - 2026-12-07 round 1316 (Claude): classification of gates; the 'neither' class is the clique-like detector; C1293's core is fine-precision average-case monotone hardness of planted clique (C1302), Rossman 2014 being the constant-advantage version.
 - 2026-12-07 round 1317 (Claude): precision of the approximation method: per-gate error N^(-c-1) affordable; gap is quasi-polynomial ENC' (C1303) for the approximators.
+- 2026-12-07 round 1318 (Claude): Lemma QENC (R367): ENC' for quasi-polynomial DNFs (log L = o(log n (log n/log s)^(1/4))); CLIQUE DNF breaks it; crux is fine-precision approximation with bounded term count (C1304).

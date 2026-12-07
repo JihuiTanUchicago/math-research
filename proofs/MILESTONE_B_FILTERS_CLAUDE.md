@@ -6978,3 +6978,37 @@ Bearing. Direct: the precision gap between known average-case monotone bounds (c
 the approximation step (inverse-polynomial per-gate error is affordable) but in the analysis of the approximators, which here must be shown
 nearly indistinguishable at precision polylog / N; for quasi-polynomial local DNFs this is the encoding-type statement C1303, within the
 tools of items 68-70.
+
+## 178. Round 1318: quasi-polynomial ENC' (Lemma QENC, R367) and where the CLIQUE DNF breaks it
+
+Input (auditor Corollary ENC', audit run 83, Section 135 revision; taken as stated). For a monotone DNF D with L terms of support at most s
+vertices, j_0 >= 2, b = C(j_0 - 1, 2), k = v_0 b, q = C(s, 2), rho = (1 - p')/p':
+    Pr[B'_{v_0}(D)] <= L (e s a)^(j_0) + (2^(k+1) (q + 1)^k)^k max(1, rho)^k a^(v_0),   a = kappa / n.
+Lemma QENC (R367). Let kappa = O(log n), s <= n^(o(1)), v_0 >= 3 fixed, and choose j_0 = ceil(log L / ((1 - o(1)) log n)) + 4. Then
+    Pr[B'_{v_0}(D)] <= n^(-3) + exp(O(v_0^2 j_0^4 log s)) n^(-v_0 + o(1)),
+so Pr[B'_{v_0}(D)] = n^(-v_0 + o(1)) + n^(-3), and the first-moment quantity (**) E[2^(v_0) C(|K|, v_0) 1_{B'}] is O(polylog / n^3) (well inside the
+milestone-B' allowance of order n^(-2) / polylog), whenever
+    v_0^2 j_0^4 log s = o(log n),   i.e.   log L = o( log n (log n / log s)^(1/4) / sqrt(v_0) ).
+In particular every DNF with L <= n^(C log log n) terms of support s <= (log n)^(C) satisfies it (j_0 = O(log log n), j_0^4 log s =
+O((log log n)^5) = o(log n)).
+Proof. e s a = n^(-1 + o(1)), so L (e s a)^(j_0) <= exp(log L - j_0 (1 - o(1)) log n) <= n^(-4 (1 - o(1))) <= n^(-3) by the choice of j_0. In the second
+term, log[(2^(k+1)(q + 1)^k)^k max(1, rho)^k] = O(k^2 log q) = O(v_0^2 j_0^4 log s), which is o(log n) under the stated condition, giving the
+factor n^(o(1)). For (**), E[C(|K|, v_0) | B'] = polylog since |K| <= L' = O(log n) outside an event of probability n^(-5) (Section 164). []
+Where the CLIQUE DNF breaks. For CLIQUE_k with k = Theta(log n) (the planted size), L = C(n, k) = n^(Theta(log n)) and s = k: the choice of j_0
+forces j_0 = Theta(log n), and then (i) the encoding count is exp(Theta(v_0^2 (log n)^4 log log n)) = n^(omega(1)), so the second term is useless,
+and (ii) j_0 exceeds what the truncation can use: terms have only s = k = Theta(log n) support vertices, so the event 'some term has j_0
+support vertices in K' is the planted clique being found. Both factors fail exactly at the planted-clique scale, as they must (CLIQUE_k
+detects the planted clique). The threshold of QENC, log L = o(log n (log n / log s)^(1/4)), separates the quasi-polynomial approximators of
+Section 177 (log L = O(log n log log n)) from the clique DNF (log L = Theta(log^2 n)) by a margin of (log n)^(3/4) / polyloglog.
+Consequence. C1303 holds (modulo ENC', which is an auditor result taken as stated) for robust-sunflower approximators with w = polylog-size
+terms and L = n^(O(log log n)) terms. Hence C1302 reduces to: (1) the robust-sunflower approximation of every polynomial-size monotone
+circuit by DNFs with n^(O(log log n)) terms of polylog support, up to an inverse-polynomial per-gate error under BOTH the null mixture and the
+planted law, with (2) the non-local remainder of the approximation being count thresholds (R366). Point (1) is the classical approximation
+step at a new precision and for the planted law; whether the approximator's term count can be kept at n^(O(log log n)) while the per-gate
+error is N^(-c-1) is the quantitative crux (C1304).
+Literature: approximation method term counts (Rossman 2014; Cavalar-Kumar-Rossman 2022; ALWZ 2020): the bound (C w log(1/eps))^w with
+log(1/eps) = O(log n) and term size w (in pairs) gives (C w log n)^w terms, i.e. log L = w log(C w log n); QENC needs this to be o(log n (log n / log s)^(1/4)), true for w <= (log n)^(5/4 - epsilon);
+this is checked in C1304.
+
+Bearing. Direct: the encoding side of C1302 is settled for quasi-polynomial local DNFs (R367), with an explicit margin to the clique DNF; the
+remaining crux is the term count of fine-precision approximators (C1304).
