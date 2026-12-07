@@ -3317,3 +3317,6 @@ Topic check: a second-moment bound makes the approximator advantage at most g(l)
 
 ## Round 1387 (item 81, round 3/10)
 Topic check: a sunflower that plucking leaves in place is not robust, so its conditional petal mean is below ln(1/beta), and a union of such sunflowers has local overlap degree at most its multiplicity times ln(1/beta) plus cross overlap (R430). The approximator advantage is then g(l) times a polylogarithmic factor, uniformly in the number of terms, provided terms lie in boundedly many sunflowers.
+
+## Round 1388 (item 81, round 4/10)
+Topic check: non-robustness of a kernel bounds its conditional mean by Janson's inequality, but recursing this over kernel sizes loses a factor exponential in the term size (R431, F218). The extremal non-robust families have polylogarithmic local overlap, so the approximator advantage after plucking now rests on one combinatorial conjecture, C1325.

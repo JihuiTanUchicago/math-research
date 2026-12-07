@@ -1284,3 +1284,7 @@ Under the matched law (thinning coupling Y = thin(X) u K), a single clique gate'
 - Round 1386: no new failed approach (JH is loose under heavy overlap, recorded in R429, not a failure of the target).
 
 - Round 1387: no new failed approach (summing HARRIS-S over sunflowers is linear in their number, recorded in R430 as superseded).
+
+
+## F218 (round 1388): bounding the local overlap of non-robust families by recursing Janson over kernel sizes
+Each kernel level contributes a factor 2 ln(1/beta) and the binomial multiplicities compound, so the bound on Delta/mu is exponential in l (4.3e16 at l = 6, 7.5e67 at l = 17, overflow beyond l = 60), while the extremal non-robust families have polylog local overlap (at most 1.2e5). Lesson: a direct (non-recursive) argument is needed for C1325. Section 249; R431.

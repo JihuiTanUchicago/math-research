@@ -663,3 +663,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1386: Janson's inequality and its extended form confirmed by web search (statements as in Alon-Spencer, The Probabilistic Method, Theorems 8.1.1 and 8.1.2: Delta over ordered intersecting pairs; e^(-mu + Delta/2); e^(-mu^2/(2 Delta)) for Delta >= mu).
 
 - Round 1387: no new reference.
+
+- Round 1388: no new reference.

@@ -10005,3 +10005,36 @@ Self-critique:
 1. MSF (ii) bounds Delta/mu by the sunflower decomposition; a plucked family can have terms in exponentially many (in l) sunflowers, so s_max may not be bounded, and then the bound degrades by that factor.
 2. ln L enters ln(1/beta); by R411-R413 ln L is at least C(l,2) ln(1/p), which at l about sqrt(k ln n) is about (ln n)^2: still polylogarithmic, but this was not written into the bound explicitly.
 3. The Monte Carlo has constant k = 6 and cores chosen at random (cross overlap small); adversarial core placements that maximise D_cross were not tested.
+
+
+## Section 249 (round 1388, item 81 round 4/10): local overlap of non-robust families without the multiplicity assumption (R431, F218, C1325)
+
+(1) Per-kernel bound (Lemma LOD, R431, proved). Let F be a family of l-sets with no beta-robust clique-sunflower, L1 = ln(1/beta). For a kernel B (|B| = b >= 2) let F_B be the members containing B, mu_B = |F_B| p^(C(l,2) - C(b,2)) their conditional mean given K_B, and Delta_B the Janson sum of F_B given K_B (ordered pairs sharing an edge outside E(B), i.e. meeting in at least b + 1 vertices). Given K_B the law is a product measure, so Janson applies: P[no member of F_B | K_B] <= e^(-mu_B + Delta_B/2), and <= e^(-mu_B^2/(2 Delta_B)) if Delta_B >= mu_B. Non-robustness (this probability > beta) gives
+  mu_B < 2 L1 if Delta_B < mu_B,   mu_B < sqrt(2 Delta_B L1) if Delta_B >= mu_B,
+so mu_B <= max(2 L1, 2 L1 M_B) with M_B = max over T in F_B of the overlap of T with F_B through larger kernels, M_B <= sum_(B' strictly containing B, B' subset T) mu_(B'). For b = l - 1 the members of F_B pairwise meet exactly in B (a sunflower with single-vertex petals), Delta_B = 0 and mu_B < L1 exactly. The local overlap degree of a term T is D(T) = sum_(B subset T, |B| >= 2) (overlap with partners meeting T exactly in B) <= sum_(B subset T, 2 <= |B| <= l-1) mu_B.
+
+(2) Recursion and its loss. Writing Phi(b) for the maximum of mu_B over kernels of size b, the bound gives Phi(l-1) <= L1 and Phi(b) <= 2 L1 max(1, sum_(b' > b) C(l-b, b'-b) Phi(b')), hence D <= sum_b C(l,b) Phi(b), which is exponential in l (computed: 4.3e16 for l = 6, 7.5e67 for l = 17, 9.6e61 for l = 13 at n = 2^256, overflow for l >= 60).
+
+F218 (recorded in FAILED_APPROACHES.md). Bounding the local overlap of non-robust families by recursing Janson's inequality over kernel sizes: the recursion multiplies a factor 2 L1 at every kernel level and loses a factor exponential in l; it cannot give polylogarithmic local overlap for l of order sqrt(k ln n).
+
+(3) Extremal families do have small local overlap (experiments/s41/r1388_local_overlap.py; CLQF clique families of R412 with valid certificates, D = sum_(s=2)^(l-1) C(l,s) C(u-l,l-s) p^(C(l,2)-C(s,2)); ln(1/beta) about (ln n)^2):
+
+| k | n | l | u | D = Delta/mu | ln(1/beta) | recursion bound |
+|---|---|---|---|---|---|---|
+| ln n = 44 | 2^64 | 6 | 466 | 0.12 | 1968 | 4.3e16 |
+| (ln n)^1.5 = 295 | 2^64 | 17 | 85 | 258 | 1968 | 7.5e67 |
+| (ln n)^1.5 | 2^64 | 114 / 228 | 1.1e9 / 6.4e16 | 1.9e-4 / 2.6e-11 | 1968 | overflow |
+| (ln n)^2 = 1967 | 2^64 | 295 / 590 | 8.4e4 / 1.3e8 | 1.2e5 / 0.23 | 1968 | overflow |
+| ln n = 177 | 2^256 | 13 | 9.7e5 | 3.9e-4 | 31487 | 9.6e61 |
+| (ln n)^1.5 = 2363 | 2^256 | 48 / 647 | 654 / 2.9e23 | 2.3e4 / 1.3e-16 | 31487 | overflow |
+
+The random spread families of RANDF (R413) have D of order sum_b C(l,b) m (l/n)^b p^(-C(b,2)) ... dominated by the b = 0 term, i.e. D << 1. The largest D found among non-robust extremal families is 1.2e5 at n = 2^64 (about (ln n)^3.1, about 63 ln(1/beta)), and 2.3e4 at n = 2^256 (below ln(1/beta)): polylogarithmic, far below the recursion bound.
+
+C1325 (new). Every family of l-sets with no beta-robust clique-sunflower at threshold density has local overlap degree D <= (ln(1/beta))^(O(1)) polylog(n). With SM (R429) it gives C1324 for all plucked families: adv <= g(l) polylog(n).
+
+Bearing on P vs NP. Direct (C1317 through C1324): the approximator advantage after plucking reduces to the purely combinatorial statement C1325, supported by every extremal non-robust family constructed so far; the naive recursion is the only failed route.
+
+Self-critique:
+1. The greedy-plucking experiment at n = 60 planned for this round was not run; the evidence for C1325 comes from the two extremal constructions (clique and random families), not from families produced by an actual plucking process.
+2. The kernel bound uses Janson in the conditional product measure given K_B; this is valid, but the reduction D(T) <= sum_B mu_B counts partners once per kernel and may double count partners meeting T in different kernels only through the maximum, which was not made precise.
+3. The (ln n)^3.1 case at n = 2^64 is not far from the threshold of usefulness when multiplied by g(l); a family with somewhat larger D would already threaten polylog claims, so C1325 is less safe than the table suggests.
