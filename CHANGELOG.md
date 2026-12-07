@@ -2617,3 +2617,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1264 (item 68 closed): R324 (Lemma LOC), R325 (Theorem CT68, conditional); pequalnp unchanged; item 69 opened; MILESTONE_B_FILTERS Section 124.
 - Round 1265 (item 69): F182 (R323 too lossy); R326 (Lemma KFD'); C1265; MILESTONE_B_FILTERS Section 125.
 - Round 1266 (item 69): R327 (Lemma LIN); C1266; MILESTONE_B_FILTERS Section 126.
+- Round 1267 (item 69): R328 (Theorem LINB: (H2) for linear bounded-support DNFs, any size); C1266 proved for bounded support; C1267; MILESTONE_B_FILTERS Section 127.

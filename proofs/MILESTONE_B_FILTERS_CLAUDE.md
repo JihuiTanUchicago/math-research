@@ -4908,3 +4908,30 @@ E_K mu_t <= a^2 C(s,2) mu, the bound is small whenever mu is not too large and m
 exp(-(mu - mu_t)) dominates unless K captures almost all of mu, which costs a^(|K-relevant vertices|). (iii) Example: the OR of all pairs is
 linear, mu = N p', and the bound is <= exp(-N p' + k^2 p') k^(2r): negligible, as it should be.
 Bearing: direct. (H2) is reduced, for linear DNFs, to a concrete large-deviation estimate for a weighted edge count inside the random set K.
+
+## 127. Round 1267 (item 69): (H2) for linear DNFs with bounded term support, of any size (Theorem LINB, R328)
+Notation of Section 126: D linear (pairwise edge-disjoint terms), support <= s, C_s = C(s, 2), c_s = p'^(-C_s), mu = sum_t p'^|t|. For a pair e
+let w_e = p'^|t_e| for the unique term t_e containing e (0 if none); Lambda = sum_e w_e <= C_s mu; Lambda_max = max_u sum_{e containing u} w_e
+<= C_s mu; A = a C_s mu.
+Theorem LINB (registered as R328). For every linear monotone DNF with support <= s, every v_0 >= 2 and kappa = o(n):
+    Pr[B'_{v_0}(D)] <= C(s, v_0) a A^(v_0 - 1)                                          if mu <= mu_0 := 8 kappa^2,
+    Pr[B'_{v_0}(D)] <= C(s, v_0) mu^(ceil(v_0/s)) e^(-mu/2) + Pr[|K| >= sqrt(mu/2)]       if mu > mu_0,
+with C(s, v_0) depending only on s, v_0, p'. In particular, for kappa <= C log n: if mu <= mu_0 then A <= C' kappa^3 / n and
+Pr[B'] <= C (kappa/n)(C' kappa^3/n)^(v_0 - 1); if mu > mu_0 then Pr[B'] <= exp(-Omega(kappa^2)) + exp(-Omega(sqrt(mu) log(sqrt(mu)/kappa))).
+Hence condition (*') holds for all such D once v_0 >= 4 + o(1) in the first regime; in the second regime the bound is
+exp(-Omega(log^2 n)) for kappa = Theta(log n), superpolynomially small. So (H2) holds for every linear monotone DNF with bounded
+term support, without any size restriction.
+Proof. Start from R327: Pr[B'] <= E_K[exp(-(mu - mu_t(K))) * E#] where E# is the expected number of families of r = ceil(v_0/s) active terms
+whose in-parts span >= v_0 vertices, and mu_t(K) <= #{pairs inside K carrying a term} <= C(|K|, 2) (linearity: one term per pair).
+(i) Small mu. Drop the exponential factor (<= 1). A family of r touching terms is specified by one representative pair e_i of each
+term inside K (distinct terms, hence distinct pairs); the remaining in-vertices of t_i are determined by t_i and must also lie in K.
+Group the representative pairs into the connected components of the graph they form; a component with v_i vertices has a spanning
+tree, so the sum over its embeddings of prod w_{e} (non-tree pairs bounded by 1) is at most Lambda Lambda_max^(v_i - 2), and its vertices
+lie in K with probability a^(v_i). The extra determined vertices cost a factor a each with no sum. Each active term contributes
+p'^|t_out| <= c_s w_e. With A <= 1 (true for mu <= mu_0 and kappa^3 = o(n)), a component contributes <= a^2 Lambda (a Lambda_max)^(v_i - 2)
+<= a A^(v_i - 1), so a configuration spanning v' >= v_0 vertices in c >= 1 components contributes <= a^c A^(v' - c) <= a A^(v_0 - 1); the
+number of component shapes is bounded in terms of r and s.
+(ii) Large mu. On {C(|K|, 2) <= mu/2}: exp(-(mu - mu_t)) <= e^(-mu/2), and E# <= (c_s mu)^r / r! (each active term has probability <= c_s
+p'^|t| and the actives are independent by linearity). Otherwise |K| >= sqrt(mu/2) (roughly), a binomial tail. []
+Bearing: direct. First class of DNFs, closed under arbitrary size, for which (H2) is proved outright; the general DNF case now needs a
+decomposition into linear pieces plus overlap cores (F182 is an overlap core).
