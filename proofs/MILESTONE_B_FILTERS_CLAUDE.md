@@ -4561,3 +4561,27 @@ audits/scripts/audit_r1249_r1254_vertex_layers.py. Details: audits/AUDIT_MILESTO
    sources.
 Verdict: second AI audit: no gap found (R311, R312 conditional on LV1, LV2, LVk; R313, R314, R315 unconditional). Not PROVEN:
 this is an AI audit of the same family as the author.
+
+## 115. Round 1255 (item 68): depth 2: every polynomial-size monotone DNF has negligible high missing sets (Lemma DNFH, R316); computation r1255
+Setting and one-sided decomposition as in Section 113 (exact missing sets F_t(W) = T_t - W, high part H_{>= v_0}(D) =
+sum_t sum_{v >= v_0} a^v Pr_W[F_t(W) spans exactly v vertices]).
+Lemma DNFH (registered as R316). For an ARBITRARY monomial T (edge set with vertex support of size m) and |V'| = v:
+Pr_W[F_T(W) spans exactly V'] <= p'^(|T - E(V')|) <= p'^((m - v)/2). Hence, with B'_v = sup_m C(m, v) p'^((m - v)/2)
+<= max(1, C_p^v / sqrt(2 pi v)), C_p = 2 p'^(-1/2) / ln(1/p'), every monotone DNF D with L terms satisfies
+    N H_{>= v_0}(D) <= N L sum_{v >= v_0} B'_v (kappa/n)^v <= N L sum_{v >= v_0} (C_p kappa / n)^v,
+so for L <= N^c and kappa <= n^(o(1)) the high part is at most n^(2c + 2 - v_0 (1 - o(1))): negligible beyond a constant v_0, for
+every polynomial-size monotone DNF (any widths, any shapes), uniformly up to the milestone-B kappa.
+Proof. If F_T(W) spans exactly V', every edge of T not inside V' is present in W; each of the m - v support vertices outside V' lies on
+such an edge and an edge covers at most two of them, so there are at least (m - v)/2 such edges. Union over the C(m, v) choices of V'.
+Stirling at the maximiser m = 2v / ln(1/p') gives the bound on B'_v. []
+Computation (experiments/s41/r1255_monomial_B.py, r1255_out.txt): B'_v exactly (sup over m) versus the Stirling bound: p' = 0.5:
+10.6066 vs 15.6498 (v = 3), 96.6875 vs 201.847 (5), 32013.7 vs 161475.0 (10), 4.89446e9 vs 1.46146e11 (20), 1.60662e20 vs 1.69302e23
+(40), C_p = 4.081; p' = 0.25: 2.5 vs 5.53303, 7.875 vs 35.6819, 180.426 vs 5046.09, 131461.0 vs 1.4272e8, 9.77772e10 vs 1.61459e17,
+C_p = 2.885. Least v_0 with N L sum_{v >= v_0} B'_v (kappa/n)^v <= 1 at kappa = 3 t(n, p'): p' = 0.5: 7 (L = N), 10 (L = N^2) at n = 1e6;
+6, 8 at n = 1e12; p' = 0.25: 6, 9 (1e6); 5, 8 (1e12).
+Consequence. R314 extends from clique indicators to all monomials: the high-layer core C1252 holds (in the missing-set grouping)
+for all polynomial-size monotone DNFs, i.e. depth-2 OR-of-AND circuits. Open: (i) CNFs (AND of ORs): the analogue of a missing set
+is a hitting set of the failing clauses inside E(K), whose minimal hitting sets may span many vertices; (ii) depth >= 3, where
+expanding to DNF is exponential (this is exactly where F180 shows approximation must replace expansion); (iii) the low part and the
+reverse direction as in Section 113.
+Bearing: direct. The open core of milestone B via (SPR) is now confined to circuits of depth >= 3 and to CNF-type structure.

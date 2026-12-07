@@ -1,0 +1,18 @@
+p'=0.5 v=3: B'_v=10.6066  Stirling bound=15.6498  C_p=4.081
+p'=0.5 v=5: B'_v=96.6875  Stirling bound=201.847  C_p=4.081
+p'=0.5 v=10: B'_v=32013.7  Stirling bound=161475.0  C_p=4.081
+p'=0.5 v=20: B'_v=4.89446e+9  Stirling bound=1.46146e+11  C_p=4.081
+p'=0.5 v=40: B'_v=1.60662e+20  Stirling bound=1.69302e+23  C_p=4.081
+p'=0.5 n=1e6 kappa=105 L=N^1: least v0 = 7
+p'=0.5 n=1e6 kappa=105 L=N^2: least v0 = 10
+p'=0.5 n=1e12 kappa=219 L=N^1: least v0 = 6
+p'=0.5 n=1e12 kappa=219 L=N^2: least v0 = 8
+p'=0.25 v=3: B'_v=2.5  Stirling bound=5.53303  C_p=2.885
+p'=0.25 v=5: B'_v=7.875  Stirling bound=35.6819  C_p=2.885
+p'=0.25 v=10: B'_v=180.426  Stirling bound=5046.09  C_p=2.885
+p'=0.25 v=20: B'_v=131461.0  Stirling bound=1.4272e+8  C_p=2.885
+p'=0.25 v=40: B'_v=9.77772e+10  Stirling bound=1.61459e+17  C_p=2.885
+p'=0.25 n=1e6 kappa=57 L=N^1: least v0 = 6
+p'=0.25 n=1e6 kappa=57 L=N^2: least v0 = 9
+p'=0.25 n=1e12 kappa=117 L=N^1: least v0 = 5
+p'=0.25 n=1e12 kappa=117 L=N^2: least v0 = 8
