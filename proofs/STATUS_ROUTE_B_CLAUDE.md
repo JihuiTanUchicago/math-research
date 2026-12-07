@@ -3386,3 +3386,6 @@ Topic check: for formulas without sharing, the cheap background switches can pay
 
 ## Round 1410 (item 83, round 6/10)
 Topic check: charging each output switch to one canonical path removes the fan-out problem of last round, as long as the input-level pieces are not shared; the price is only the expected number of simultaneously-on witnesses below a gate (R453), and simulations with fan-out up to 8 show no growth. What remains is sharing at the leaves themselves and keeping these witness counts small over many levels (C1338).
+
+## Round 1411 (item 83, round 7/10)
+Topic check: sharing the bottom pieces of a circuit is also harmless for the cheap-switch ceiling, at the price of counting witnesses shared by both inputs of a gate (R454), and the earlier labeling of double switches is corrected. The one remaining ingredient is correlation between different bottom pieces that overlap in edges (gamma in C1339), which is where the random background really enters.

@@ -927,3 +927,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1408: R438 + R439 + R450 + Harris -> R451 (D2): C1336 for depth 2 with edge-disjoint inputs; C1337 (internal gates) + R450 + R443 -> C1336 -> S >= n^(Omega(log n)) (conditional).
 - Round 1409: R451 + Harris (two levels) -> R452 (D3): C1336 for read-once formulas with prod d_i <= n^(2-eps) p; remaining: sharing (C1337 for circuits).
 - Round 1410: R452 + canonical charging -> R453 (SHARE): fan-out above the leaves costs only nu; C1338 (product of witness counts, leaves read-once) + R450 + R443 -> C1336 for leaf-read-once circuits (conditional).
+- Round 1411: R453 + R450 -> R454 (LEAF): leaf sharing costs nu_sh; labeling of R452/R453 corrected (double switches through one leaf are small); C1339 (correlation factor gamma of overlapping supports) remains.

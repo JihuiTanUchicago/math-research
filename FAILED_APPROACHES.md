@@ -1358,3 +1358,7 @@ The per-level bound uses that a gate's input and its sibling depend on disjoint 
 
 ## Note (round 1410): independence step under leaf sharing
 Lemma SHARE (R453) needs each switching leaf to be used by one inner gate only; if the leaf also feeds the sibling input, its switch and the sibling's X-value are dependent and step (ii) fails. Gate sharing above the leaves is harmless (outer fan-out does not enter). Section 271.
+
+
+## Note (round 1411): labeling 'both inputs off' as large (Sections 270, 271)
+A switch with both inputs off in X can be caused by one leaf feeding both inputs; its minimal switching set is that leaf's (size <= l), so it is small in the TWO-OFF sense. The labeling of R452/R453 data is corrected in Section 272 (R454); the bounds of R452/R453 are unaffected because the double switch is bounded separately by rho* nu_sh.

@@ -10793,3 +10793,43 @@ Scope: Sections 263 (DIST, R445, F223), 264 (PROP, R446, F224), 265 (CON82, R447
 - R447 (CON82): record only; consistent with audit run 101.
 - Note for Section 270 (R452, not audited): its step 'by Harris lambda_h <= ln(1/(1 - P_h))/(1 - m)' is the same wrong direction; under the read-once hypothesis stated there the gates are independent and lambda_h <= ln(1/(1 - P_h)) holds by the exact product, so the hypothesis, not Harris, carries the step.
 - No statement was deleted and no status was changed.
+
+
+## Section 272 (round 1411, item 83 round 7/10): Lemma LEAF: leaf sharing costs only a shared-witness count nu_sh; double switches through one leaf are small and are now charged correctly (R454, C1339)
+
+Setting. As in Section 271, but leaves (l-clique ORs) are shared: inner gate = AND of two leaves drawn from a leaf pool (leaf fan-out phi_leaf), h = OR of T inner gates, outer AND of two h's, output OR. Hypothesis (L'): distinct leaves have pairwise disjoint edge supports (a leaf may feed many gates). 'Small' output switch, now in the TWO-OFF sense of R450: some single switching leaf, flipped alone from its X value to its Y value, turns the output on.
+
+Lemma LEAF (R454, proved under (L')).
+(i) If the charged switching leaf ell is off in X, every gate through ell is off in X, so h_b(X) = h_b^(-ell)(X), where h_b^(-ell) is h_b with the gates through ell deleted; h_b^(-ell) does not depend on ell, so under (L') the switch of ell is independent of (f_t(X), h_b^(-ell)(X)) and the bound of R453 (ii)-(iii) holds unchanged: case A <= rho* P[AND_t(X), h_b(X)].
+(ii) The dependent case is the double switch: ell switches and turns on both h_a and h_b, both off in X. Its minimal switching set is that of ell (size <= l), so it is small in the TWO-OFF sense; Sections 270 and 271 labeled it large, which was wrong (self-critique 1 there). Its probability is at most rho* sum over outer gates j and leaves ell of P[ell(X)] P[the partners of ell on both sides are on in X] = rho* sum_j E[number of such ell | AND_j(X)] P[AND_j(X)] (independence of distinct leaves and Harris at the output).
+(iii) Total: small <= 2 rho* (nu + nu_sh) ln(1/beta)/(1 - m), with nu as in R453 and nu_sh = max_j E[number of leaves shared by on witnesses of both inputs of AND_j | AND_j(X)].
+
+Computation (experiments/s41/r1411_leafshare.py; l = 3, I = 48 inner gates, H = 16, T = 3, J = 24; nu and nu_sh measured directly, averaged over outer gates on in X; 700 samples per row):
+
+| n | k | leaves | phi_leaf | beta | small | large | rho* | nu | nu_sh | bound | ratio |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 24 | 5 | 96 | 1 | 0.911 | 0.0357 | 0.0071 | 0.245 | 1.02 | 0.92 | 0.0903 | 0.40 |
+| 24 | 5 | 48 | 2 | 0.910 | 0.0571 | 0.0086 | 0.259 | 1.07 | 0.91 | 0.0990 | 0.58 |
+| 24 | 5 | 24 | 4 | 0.854 | 0.0500 | 0.0157 | 0.242 | 1.10 | 1.36 | 0.1934 | 0.26 |
+| 32 | 5 | 96 | 1 | 0.723 | 0.0800 | 0.0129 | 0.158 | 1.16 | 0.96 | 0.2329 | 0.34 |
+| 32 | 5 | 48 | 2 | 0.803 | 0.0614 | 0.0157 | 0.160 | 1.14 | 0.94 | 0.1554 | 0.40 |
+| 32 | 5 | 24 | 4 | 0.774 | 0.0700 | 0.0129 | 0.159 | 1.24 | 0.83 | 0.1783 | 0.39 |
+| 24 | 6 | 96 | 1 | 0.559 | 0.1343 | 0.0329 | 0.188 | 1.29 | 0.67 | 0.4871 | 0.28 |
+| 24 | 6 | 48 | 2 | 0.476 | 0.1257 | 0.0243 | 0.192 | 1.27 | 0.61 | 0.6173 | 0.20 |
+| 24 | 6 | 24 | 4 | 0.546 | 0.1286 | 0.0200 | 0.199 | 1.37 | 1.02 | 0.6627 | 0.19 |
+| 32 | 6 | 96 | 1 | 0.740 | 0.0886 | 0.0086 | 0.145 | 1.17 | 0.76 | 0.1799 | 0.49 |
+| 32 | 6 | 48 | 2 | 0.717 | 0.0786 | 0.0086 | 0.150 | 1.22 | 1.07 | 0.2505 | 0.31 |
+| 32 | 6 | 24 | 4 | 0.767 | 0.0771 | 0.0071 | 0.149 | 1.28 | 1.03 | 0.1927 | 0.40 |
+
+nu stays at 1.0 to 1.4 and nu_sh at 0.6 to 1.4 (at phi_leaf = 1 nu_sh is nonzero because h-gates already share inner gates); the ratio is at most 0.58 in every row and shows no trend in phi_leaf. With the corrected labeling the small part dominates (as expected at these sizes, where adv is small).
+
+Answer to task (1). The dependent part is exactly the double switch through one leaf; it is small in the TWO-OFF sense, and it is bounded by rho* nu_sh sum_j P[AND_j(X)]; no counterexample arises under (L'). The step that still needs (L') is the independence of distinct leaves: in real approximated circuits the leaves are approximators of lower gates, whose terms overlap in edges.
+
+C1339 (refines C1338). For approximated circuits at threshold density with canonical charging, small output switches have probability at most 2 rho* ln(1/beta) prod_i (nu_i + nu_sh,i) gamma, where gamma is the correlation factor of overlapping leaf supports, gamma <= max (1 + Delta/mu) over the term families of the leaves; all factors n^(o(1)) for circuits of size n^(O(log n)). With R450 and R443 this would give S >= n^(Omega(log n)) for k = ln n.
+
+Bearing on P vs NP. Partial: leaf sharing, the last structural obstruction listed in Section 271, is removed under disjoint supports of distinct leaves; what remains is purely correlational (overlapping supports, gamma) and the control of witness counts over many levels.
+
+Self-critique:
+1. (L') is still unrealistic: distinct approximator terms of a real circuit overlap in edges, so gamma is the whole remaining difficulty, not a technical factor.
+2. nu and nu_sh were averaged over outer gates rather than maximized, and the bound uses the averages.
+3. At these sizes the circuits have small advantage, so the data test the small-switch ceiling, not the claim that large switches carry the advantage of strong circuits.
