@@ -2749,3 +2749,62 @@ Author scripts: r1380_duplicates.py rerun (table reproduced). r1379_relative_adv
 Verdict. R421, R422, R424, R425, R427: second AI audit: no gap found (minor annotations). R428: second AI audit: gap
 repaired (envelope). R423, R426: numerical, not rerun. C1322': false and violated at C = 2 inside the author's search
 class; Sections 240, 244, 245 and OPEN_PROBLEMS should stop listing it as open.
+
+
+## Pass of run 100 (2026-12-07): Sections 247 to 253 (rounds 1386 to 1392)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 247 to 253 at commit d0274ef (R429 to R435, F218, F219, C1325,
+C1325', C1326, C1327). Read completely. Method: every proved statement rederived by hand; deterministic table columns
+recomputed; inequalities tested by exact enumeration; Monte Carlo scripts rerun with fresh samples.
+
+Findings by lemma.
+- Lemma SM (R429). OK. Var(X) <= mu + Delta (Cov <= E[I_i I_j]; pairs sharing no edge are independent), Chebyshev, then
+  R402. Table: mu, Delta, JH, g sqrt(Delta/e), g/e reproduced. MINOR: Delta/mu for l = 4, u = 8 is 0.128 (text 0.05) and
+  for u = 12 is 0.282 (text 0.30). Exact for l = 3, u = 6: P_X = 0.1229, adv = 0.0176 (text 0.125, 0.017).
+- Lemma CF (R429, numerical). Rerun (M = 8000): 0.013, 0.050, 0.024, 0.004, 0.000 (l = 3); 0.003, 0.020, 0.051 (l = 4);
+  consistent with the table at se 0.008.
+- Lemma MSF (R430). OK. (i) pair weight p^(2C(l,2) - C(c,2)), so within-sunflower Delta/mu = (m - 1) q_B; petals have
+  disjoint new edge sets; (m - 1) q_B < m (-ln(1 - q_B)) < L1. (ii) OK once D_cross is defined (annotation); vacuous for
+  the trivial decomposition. Deterministic entries (0.94 = 25 p^2, 0.41 = 56 p^3) reproduced; Monte Carlo rerun
+  (M = 5000) consistent.
+- Lemma LOD (R431). OK. Delta_B = sum_T P[T | K_B] D_B(T) <= mu_B M_B; exact intersections B' give M_B <= sum mu_(B').
+  Recursion values 4.32e16, 7.51e67, 9.62e61 reproduced; D of the clique families reproduced in log space for the four
+  rows where u is given (0.119, 258, 3.9e-4, 2.34e4); rows needing r1370's u to more digits not recomputed.
+  MINOR (interface): hypothesis is kernel robustness (Section 233), stronger than disjoint-petal robustness (Section 230).
+  The RANDF sentence ('dominated by the b = 0 term') was not checked.
+- Lemma TRI (R432). OK. D(T) = sum over the three edges of (d_B - 1) p^2 < 3 L1. Top-level statement for general l: OK
+  (q = p^(l-1)). Greedy table: deterministic columns reproduced by rerunning r1389 (M = 5000); MINOR: the bracketed mu0
+  of rows 4 to 6 is a target (realised mu 1.62, 0.027, 0.098).
+- Lemma L4 (R433). OK. Delta_B = p^8 sum deg (deg - 1) < 2 L1 mu_B; mu_B < max(2 L1, 4 L1^2). 399 random H_B on at most
+  11 vertices with exact P[no member | K_B] and beta at the non-robustness boundary: no violation (max ratio 0.354).
+  MINOR: table boundaries from Monte Carlo are off (exact: m = 140, 362, 1819; t = 90, 230, 1165); K_372 (p = 0.2) and
+  K_(95,95) (p = 0.3) are robust.
+- Section 252 (1). OK (Janson lower tail with Delta-bar = mu + Delta, t = mu/2); weaker than L4, as the text says.
+- Proposition STARS (R434). OK, exact. Completed: kernels not containing B have P[no member | K_(B')] >= 1 - p. All
+  table entries reproduced by rerunning r1391. D(T) = (r - 1) d p^5 + (d - 1) p^3.
+- C1326. Construction part proved for fixed depth (annotation); l = 5 computed; product formula checked by exact
+  enumeration on 7 vertices. Consequence: C1325 false for growing k. This is the main finding of the pass.
+- Lemma GATE (R435). OK with sup over W = K cap B. Exact check: 80 families on n = 6, k = 3, no violation.
+  Table: first term reproduced; second-order terms: author's bound omits leaf pairs and is cruder than needed; sharper
+  leading-order estimate 1.5% (beta = 1e-3), negligible otherwise. Not an exact enumeration.
+- Section 253, Part (2) and the last sentence of C1327: overclaim (GATE needs one common kernel). Annotated.
+
+Tests. python3 audits/scripts/audit_r1386_r1392_overlap_gate.py (4 s). Output, abridged:
+  T1 l=4 u=8 Delta/mu=0.128; l=4 u=12 Delta/mu=0.282; all other columns as in the text
+  T2 P_X=0.1229 adv=0.0176
+  T3 SM violated 0 of 60; max adv/(g mu P0) = 0.872
+  T4 recursion 4.32e+16, 7.51e+67, 9.62e+61; D = 0.119, 258, 0.000391, 2.34e+04
+  T5 instances 399, violations 0
+  T6 p=0.3: m=140 (3.42), author m=137; t=90 (2.85), author t=95 P=6.13e-04; p=0.2: m=362 (3.03), author m=372
+     P=7.75e-04; t=230; p=0.1: m=1819 (2.39), t=1165 (1.96)
+  T7 beta=1e-3 p=0.3: mu_B/L1^2=0.937, D(T)/L1^2=1.066; l=5: d=849 r2=252 r1=73 vertices=1.56e+07 mu_B/L1^3=0.933;
+     p=0.05: 1.000, 1.144; l=5 mu_B/L1^3=1.001 (1.69e+14 vertices)
+  T8 80 families: violations 0, max adv/bound 0.731
+  T9 second(x,c)/first: 1.49%, 1.39%, then < 1e-8; E[#K in V(H)] 1.5 to 2.9
+  T10 exact 0.9999606383 = formula; 0.9801267190 = formula
+Author scripts rerun: r1386 (M = 8000), r1387 (M = 5000), r1389 (M = 5000), r1391, r1392. Not rerun: r1388 (needs
+mpmath; replaced by T4), r1390 (Monte Carlo; replaced by exact T6).
+
+Verdict. R429 to R435: second AI audit: no gap found in the proved statements (minor annotations and numerical
+corrections). C1325: false for growing k (construction of C1326 completed). Section 253 Part (2): not proved as written.
+
