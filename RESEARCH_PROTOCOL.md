@@ -655,8 +655,14 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    clique approximators) and look for a gate type that escapes; (ii) BAL for correlated statistics (G2, G4); (iii) the window C1300 if a
    short argument is found. Next pequalnp recheck in round 1324.
 
-75. ACTIVE from round 1325 (budget 10 rounds, 1325-1334): the inductive step of C1306 (mean-field count-threshold approximation), jointly with
+75. CLOSED in round 1334 (budget 10 rounds, 1325-1334; summary: Sections 193-194 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R368-R377, F195-F196, audit 91). Was: ACTIVE from round 1325 (budget 10 rounds, 1325-1334): the inductive step of C1306 (mean-field count-threshold approximation), jointly with
    the ChatGPT line (ChatGPT results taken as correct). (i) One gate: AND / OR of two count-threshold combinations approximated by a
    count-threshold combination at per-gate error N^(-c-1) under both laws; (ii) the intermediate regime (few gates per pattern, several
    active thresholds) by MDIFF, with computations at larger n; (iii) consistency checks against further monotone tests (spectral-type
    monotone statistics, e.g. thresholds of the number of closed walks). Next pequalnp recheck in round 1334.
+76. ACTIVE from round 1335 (budget 10 rounds, 1335-1344): the clique-size profile scale C1310 by threshold-width methods, jointly with
+   the ChatGPT line (ChatGPT results taken as correct). (i) Formulate the clique-size variable as a monotone path in the edge lattice
+   (nested planted cliques V_0 < V_1 < ... along a uniformly random vertex order) and transfer the Friedgut-Kalai / Bourgain / Hatami
+   width bounds from the p-variable to the clique-size variable; (ii) the constant-clique bound a(v_0 - 1) - a(0) <= polylog (1 + Delta I)/N
+   for general polynomial-size monotone circuits ((H1)-type); (iii) consistency checks of C1310 on further circuit families (sorting-network
+   thresholds of local statistics, two-level circuits at larger n with higher differences resolved). Next pequalnp recheck in round 1344.

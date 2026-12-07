@@ -3155,3 +3155,6 @@ Topic check: Lemma INC (R375) shows that monotonicity bounds the Newton error on
 
 ## Round 1333 (item 75, round 9/10)
 Topic check: per-vertex and two-level circuits have profile scales of order sqrt(n), so C1310 survives (R376). Item 75 synthesis: the milestone-B' route now rests on one quantitative hypothesis, the clique-size profile scale C1310, with structural and monotonicity shortcuts proved or shown circular.
+
+## Round 1334 (item 75 closed)
+Topic check: NEWTON needed vertex-symmetric m. The corrected NEWTON' (R377) averages the profile over uniform i-sets and holds for the non-symmetric slices of R337 in the planted mixture model. Item 75 closes with the chain milestone B' <= (H1) + C1282 + R295 + R337 + R364, C1282 <=> C1309 <= C1310 + constant-clique bound. Item 76 attacks C1310.

@@ -821,3 +821,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1332: R373 -> R375 (INC); C1310 + (H1)-type constant-clique bound -> C1309; monotonicity route F196 (circular via R372).
 
 - Round 1333 (item 75 synthesis): milestone B' <= (H1) + C1282 + R295 + R337 + R364; C1282 (fixed |K|) <=> C1309 [R373]; C1309 <= C1310 + constant-clique bound [R375]; C1306/C1307 -> C1310 (one mechanism); circular routes F195, F196; evidence R368, R374, R376.
+
+- Round 1334: R370 -> R377 (NEWTON', replaces the symmetric clause of R373); C1282 <=> C1309 (averaged profile) via R377; item 75 closed, item 76 targets C1310.

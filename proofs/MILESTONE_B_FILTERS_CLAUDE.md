@@ -7645,3 +7645,51 @@ Self-critique:
 1. The majority-of-majorities estimates resolve only Delta^2. Higher differences are noise-dominated, so C1310 is untested beyond curvature at these sizes.
 2. The max-degree model is Poisson. Dependence between vertex degrees is ignored, which is accurate in the tail but not at the precision 1/N without proof.
 3. The synthesis rests on many PENDING AUDIT items (R368 to R376). In particular R373's exchangeability assumption needs K independent of W and exchangeable inside K, which holds for the planted model of Section 143 but should be checked against the actual slice construction of R337.
+
+## 194. Round 1334 (item 75, round 10/10): exchangeability in NEWTON corrected (Lemma NEWTON', R377); random-|K| form; pequalnp recheck; closing summary of item 75
+
+Topic check: R373 claimed that a(i) = E_W m(W + E(V)) depends only on |V| "by exchangeability", but that needs m to be vertex-symmetric, and the slices m_j of R337 are not graph properties in general. The corrected statement averages over the planted set instead: since K is uniform given |K| and independent of the vertex-exchangeable W (for G(n, p') and for the density mixture), NEWTON holds with the averaged profile a-bar(i) = E m(W + E(V)) over a uniformly random i-set V, the same function for every |K|. Nothing downstream changes, because C1309 and C1310 are restated for a-bar.
+
+**Lemma NEWTON' (R377, PENDING AUDIT; replaces the exchangeability clause of R373).** Let W have a law invariant under vertex permutations (G(n, p') or any mixture over p), K a random vertex set independent of W with Pr[K = A] depending only on |A| (e.g. each vertex independently with probability kappa/n), and m any function of the edges (no symmetry assumed). Put a-bar(i) = E m(W + E(V)) with V uniform among i-subsets of [n], independent of W. Then:
+- for every k, E[Tail_{v_0}(f_W) | |K| = k] = a-bar(k) - P_(v_0 - 1)[a-bar](k);
+- averaging over |K|, E Tail_{v_0} = E[a-bar(|K|) - P_(v_0 - 1)[a-bar](|K|)], where the interpolant P_(v_0 - 1)[a-bar] through a-bar(0), ..., a-bar(v_0 - 1) does not depend on |K|;
+- for |K| < v_0 the error term vanishes (the interpolant is exact), consistent with the empty tail.
+
+Proof. By TAILF, for fixed K, Tail_{v_0}(f_W) = sum_V c_V(|K|) m(W + E(V)), V subset of K, with c_V depending only on |V| and |K|. Given |K| = k, K is a uniform k-set, so for each i a uniformly chosen i-subset of K is a uniform i-subset of [n], independent of W. Hence E[sum_(|V| = i) m(W + E(V)) | |K| = k] = C(k, i) a-bar(i). Then E Tail = sum_i C(k, i) c_i(k) a-bar(i), which is the Newton form of R373 for the sequence a-bar. Averaging over k completes the proof. The vertex-exchangeability of W is used only to make a-bar independent of which uniform set is chosen; that holds without it, by the definition of a-bar as an average. []
+
+Consistency with the slice construction (R337) and the mixture. The slices m_j = [J >= j] are monotone circuits built from a circuit for f and its negation outputs. They need not be vertex-symmetric even when f is (the negation outputs a*(x) are arbitrary sub-functions). NEWTON' needs no symmetry of m, so it applies to every m_j. The milestone-B' planted model draws W from the density mixture p ~ U[p_0, p_0 + Delta] and then G(n, p') with density matching, which is vertex-exchangeable, and draws K independently by vertex-wise Bernoulli(kappa/n), so it is uniform given its size. Both hypotheses hold. The computations of Sections 190, 191 and 193 used symmetric statistics, where a = a-bar, and are unaffected.
+
+Restated conjectures (same content):
+- C1309: |E_(|K|)[a-bar(|K|) - P_(v_0 - 1)[a-bar](|K|)]| <= polylog (1 + Delta I(m))/N; it suffices for every k <= C log n.
+- C1310: a-bar = G_m + r on 0..C log n with the scale condition of Section 192.
+
+pequalnp recheck (/home/claude/ext/pequalnp-proofs, git fetch --depth=1): FETCH_HEAD = 4db4bf9, unchanged since round 1284. No new files and no bearing. Next recheck in round 1344.
+
+### Closing summary of item 75 (rounds 1325-1334)
+
+Results (all PENDING AUDIT; R370, R371 and the FLIP-SPR proposition passed audit 91 with MINOR annotations):
+- R368: closed-walk tests.
+- R369 (AND2): one-gate step with explicit errors.
+- R370 (TAILF): closed form of the tail.
+- R371 (FLIP): absolute, depth-free bound.
+- R372 (FLIP-SPR): equivalence, hence circular (F195).
+- R373/R377 (NEWTON, NEWTON'): the signed tail equals the Newton extrapolation error of the averaged clique-size profile.
+- R374: K_s circuits.
+- R375 (INC): increment form; monotonicity is circular (F196).
+- R376: profile scales of per-vertex and two-level circuits.
+
+Conditional chain at the close of item 75:
+    milestone B' <= (H1) + C1282 + R295 + R337 + R364,
+    C1282 <=> C1309 (profile smoothness of a-bar)   [R373, R377],
+    C1309 <= C1310 (profile scale) + constant-clique bound   [R375].
+
+Main open problem: C1310. It is a one-dimensional smoothness statement about how fast a polynomial-size monotone circuit's acceptance probability can change with the planted clique size, at sizes up to C log n and to precision polylog (1 + I)/N. Item 76 attacks it with threshold-width methods.
+
+Literature (round 1334): no new reference; the pequalnp repository is unchanged.
+
+Bearing on P vs NP. Direct: item 75 removed all circuit-structure and depth hypotheses from the tail condition (exact equivalence with profile smoothness, valid for the non-symmetric slices of R337 after the correction above), closed two circular shortcuts, and left a single, testable, non-circular hypothesis.
+
+Self-critique:
+1. NEWTON' averages over K. C1282 as stated in Section 143 is an expectation over (W, K), so the averaged form is what is needed, but any later use of per-K tails (for example in variance or Cauchy-Schwarz steps of ULR') would need the unaveraged form, which is not a function of |V| alone.
+2. The density matching shifts p' by C(kappa, 2)(1 - p)/N depending on |K|, so in the mixture W and |K| are not exactly independent. Conditioning on |K| first and then drawing W at the matched density keeps NEWTON' valid conditionally, but a-bar then depends on k through p'(k). That adds a smooth k-dependence of order k^2/N, which the extrapolation absorbs only up to its own v_0-th difference, of order k^(2 v_0)/N^(v_0), negligible.
+3. Item 75 produced reformulations and consistency checks, not a proof. The hard core, average-case monotone hardness of planted clique at polylog/N precision, is unchanged in substance; only its form is cleaner.
