@@ -1306,3 +1306,5 @@ The STARS family (R434) has local overlap about ln(1/beta)^2 but advantage only 
 - Round 1394: no new failed approach.
 
 - Round 1395: no new failed approach.
+
+- Round 1396: no new failed approach.

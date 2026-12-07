@@ -3341,3 +3341,6 @@ Topic check: the advantage of any monotone family under the planted clique is at
 
 ## Round 1395 (item 82, round 1/10)
 Topic check: the expected number of pivotal pairs of any OR of cliques equals (1-p) times the derivative of its probability, and edges that are pivotal and present all lie in one term, so it is at most C(l,2)(1-p)/p (R438). The dominant pair part of the approximator advantage is therefore bounded for every family, however many kernels it has; pivotal sets of three or more vertices remain.
+
+## Round 1396 (item 82, round 2/10)
+Topic check: pivotal pairs carry no overlap factor, and pivotal sets of three or more vertices carry the overlap factor but weights smaller by powers of (k/n)/p^2, so at threshold density any local overlap up to about n^(1 - O(1/k)) is harmless (R439). The approximator advantage of plucked families now needs only a sub-polynomial overlap bound (C1329), which the vertex consumption of nested-star families plausibly provides.

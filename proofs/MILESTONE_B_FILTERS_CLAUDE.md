@@ -10277,3 +10277,40 @@ Self-critique:
 1. The STARS row counts only kernel-edge pivotal pairs; pairs of the petals can also be pivotal (when xy is present and a petal misses one pair), which the formula omits, though the lemma's bound covers them.
 2. Part (ii) uses that a present term has C(l,2) edges; for families with terms of different sizes the bound becomes max_t C(l_t, 2), which is fine but was not written for mixed families.
 3. For a >= 3 there is no Russo formula; the analogue (pivotal a-sets bounded by C(l,a) p^(-C(a,2)) P[A]-type quantities) was not attempted in this round.
+
+
+## Section 257 (round 1396, item 82 round 2/10): pivotal sets of size >= 3 and the MIX bound (R439)
+
+Lemma MIX (R439, proved). For the OR A of any family of l-clique indicators under the dominated law,
+  adv(A) <= C(l,2) ([k]_2/[n]_2) (1 - p)/p + (1 + Delta/mu) sum_(a=3)^l ([k]_a/[n]_a) C(l,a) p^(-C(a,2)).
+Proof. In PIV (R437) the pivotal set can be taken as V' = T cap K for the completed term T, so V' is contained in a term. The a = 2 part is bounded by PAIR (R438). For a >= 3, E_X[N_a restricted to subsets of terms] <= sum_T C(l,a) P[A(N) = 0, all pairs of T outside E(V') present] <= C(l,a) p^(-C(a,2)) mu P[A(N) = 0] by Harris (as in R402), and mu P[A(N) = 0] <= 1 + Delta/mu by Chebyshev (SM, R429).
+Two exact facts used along the way: (i) for triangle families (a = l = 3) the pivotal triples inside terms number exactly |F| on {A(N) = 0}, so E N_3 = |F| P[A(N) = 0] (round 1394 measured E N_3 = 59.9 for u = 10, against 120 x 0.500 = 60); (ii) a change of measure gives E_X[N_a] = p^(-C(a,2)) E_X[M_a] with M_a the number of a-cliques V' of N whose edge removal switches A off.
+
+So the overlap factor 1 + Delta/mu multiplies only the a >= 3 part, whose weight is smaller than the a = 2 part by a factor of order l (k/n) p^(-2) per extra vertex. C1324 therefore needs only
+  Delta/mu <= W^(-1), W = (sum_(a >= 3) part)/(a = 2 part),
+instead of a polylogarithmic local overlap.
+
+Computation (experiments/s41/r1396_mix.py).
+(a) Triangle clique families, n = 60, k = 6: MIX = 0.105 + (1 + Delta/mu) 0.080 gives 0.248, 0.293, 0.338, 0.428 at u = 10, 15, 20, 30 against true advantages 0.041, 0.026, 0.003, 0.000 (loose by 6x and more at this small n, where (k/n)/p^2 is not small).
+(b) Threshold density, l = sqrt(k ln n) (capped at k - 1; a-sum truncated at 40):
+
+| n | k | l | W | allowed Delta/mu about 1/W | C1326 scale ln(1/beta)^(sqrt k) |
+|---|---|---|---|---|---|
+| 2^64 | 44 (ln n) | 43 (= k - 1, outside l <= 3k/4) | 8e16 | 1e-17 | 7e21 |
+| 2^64 | 295 | 114 | 4e-15 | 2.4e14 | 3.8e56 |
+| 2^64 | 1967 | 295 | 2.6e-13 | 3.9e12 | 1.2e146 |
+| 2^256 | 177 | 176 (= k - 1) | 5.7e-72 | 1.8e71 | 7.0e59 |
+| 2^256 | 2363 | 647 | 4.2e-71 | 2.4e70 | 4.5e218 |
+| 2^1024 | 709 | 708 (= k - 1) | 5.9e-302 | 1.7e301 | 6.8e151 |
+| 2^1024 | 18909 | 3663 | 2.1e-300 | 4.9e299 | 1.3e784 |
+
+The allowed local overlap is roughly n^(1 - O(1/k)): any sub-polynomial overlap suffices, a large relaxation of C1325. The C1326 scale ln(1/beta)^(sqrt k) exceeds it for k >= (ln n)^1.5 in the table, but that scale ignores the vertex budget: a nested-star family of depth j uses at least ln(1/beta)^j p^(-Theta(j^2)) vertices, so its overlap ln(1/beta)^j is at most about n^(1 - Theta(j^2/k)), which is of the same order as 1/W.
+
+C1329 (new, replaces C1325 as the needed input). Every family of l-sets (l <= 3k/4) with no beta-robust clique-sunflower at threshold density has Delta/mu <= n^(1 - c/k) / polylog(n) for an absolute c > 0 (sub-polynomial overlap relative to 1/W). With MIX this gives C1324 for all plucked families. Heuristic support: the vertex-budget bound on nested stars.
+
+Bearing on P vs NP. Direct (C1317 through C1324): the approximator advantage now needs only a sub-polynomial local overlap of plucked families, and the dangerous overlap growth of nested stars is plausibly paid for by their vertex consumption.
+
+Self-critique:
+1. MIX is loose by 6x or more at n = 60; its value is asymptotic, where W is tiny.
+2. The rows with l = k - 1 (forced by the cap at small k) lie outside C1324's range l <= 3k/4 and should be read as such; W there is dominated by a close to k.
+3. The vertex-budget argument for C1329 is a heuristic about one construction (nested stars); a general bound on Delta/mu in terms of n for non-robust families was not proved.
