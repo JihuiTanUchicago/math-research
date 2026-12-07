@@ -6796,3 +6796,37 @@ counting in Janson-type inequalities, not a cited result.
 Bearing. Direct: three correlated statistics at one vertex cancel at v_0 = 7; the feared growth of v_0 with the number of statistics does not
 appear because activity is rare and the statistics share their source; the remaining quantitative question is whether the per-
 configuration loss is O(1) or polylog (affects tau only).
+
+## 173. Round 1313: alignment with audit run 88; the balance lemma for degree-type ANDs (Lemma BAL, R362); synthesis of item 73 (first part)
+
+Alignment. Registry rows R358-R361 aligned with audit run 88: R358 and R361 no gap found; R359's Fourier form of the window error repaired
+(two extra terms, consequence unchanged); R360's factor corrected (D'(theta) = D(theta / 2)) with the auditor's DEC1' (any linear
+perturbation) and DEC1'' (|phi(theta)|^2 <= e^(-c n) + exp(-c min(n, n^2 theta^2)) for all |theta| <= pi), which removes the near-pi gap: C1297
+(b) is settled by DEC1'' and only C1297 (a), the window theta in [theta_1, n^(-1+delta)], remains for triangle thresholds.
+
+Lemma BAL (R362; activity balances lost order for degree-type ANDs). Let x in K, S_1, ..., S_k disjoint vertex classes, Abar_i the absent
+pairs from x to K cap S_i (m_i of them), and f(U) = [x in U] prod_{i=1}^{k} [|U cap Abar_i| >= r_i] with thresholds r_i drawn independently with
+laws w^(i) (the degree of x into S_i outside K is binomial, independent over i). Then
+    sum_r prod_i w^(i)_(r_i) Tail_{v_0}(f) = sum over (V_1, ..., V_k), V_i nonempty inside Abar_i, 1 + sum_i |V_i| >= v_0, of prod_i (Delta^(|V_i| - 1) w^(i))_1,
+and with BIN-DIFF (R356), max w^(i) <= C / sigma_i and sigma_i = sigma for all i:
+    |weighted tail| <= (C k)^(C v_0) sigma^(-(v_0 - 1)) polylog,
+which is the order of the single-threshold case (k = 1: (1/sigma) sigma^(-(v_0 - 2))).
+Proof. The factors depend on disjoint coordinates, so the Moebius transform of f is delta_{x} times the product of the threshold
+transforms mu_i(V_i) = (-1)^(|V_i| - r_i) C(|V_i| - 1, r_i - 1); averaging each over r_i gives (Delta^(|V_i|-1) w^(i))_1 (the per-set form of
+Lemma DIFF: sum_r w_r (-1)^(m - r) C(m - 1, r - 1) = (Delta^(m-1) w)_1 for m >= 1). A set V_i of size 1 contributes (Delta^0 w^(i))_1 = w^(i)_1 <= C / sigma
+(the 'activity probability' of threshold i); a set of size m_i contributes sigma^(-(m_i - 1)) times C / sigma. The total power is
+sum_i (|V_i| - 1) + k = sum_i |V_i| >= v_0 - 1. The number of tuples is at most (k + 1)^(v_0) times binomial factors in |K| = O(log n). []
+So each additional active threshold costs one order of the finite differences and pays exactly one factor 1/sigma of activity
+probability: the balance of Section 172 is exact for degree-type ANDs, and an AND of k such thresholds loses only a factor (C k)^(C v_0),
+polylogarithmic for k = O(log n) and constant for k = O(1).
+
+Synthesis of item 73 (first part; completed in round 1314).
+Proved (all PENDING AUDIT): count thresholds with binomial laws satisfy the signed-tail requirement C1282 (R354-R357); for triangle-count
+thresholds the requirement is reduced by MESO (R359) to Fourier bounds, of which the range |theta| >= n^(-1+delta) is settled by DEC1''
+(auditor) and the parity question by R361, leaving the window [theta_1, n^(-1+delta)] (C1297 (a)); ANDs of degree-type thresholds at one
+vertex lose no order (R362).
+Explained by computation: two- and three-statistic gates at one vertex (G2, G4) cancel at v_0 = 7, failing at v_0 = 5 as Lemma COMP predicts.
+Open: C1293 (what count structure a general gate has when restricted to subsets of K), C1297 (a), C1299 for statistics that are not
+binomial or not independent, and the tau question (polylog losses against tau = (log N)^(o(1))).
+Bearing. Direct: the signed-tail route is now proved for count-threshold gates and their ANDs at one vertex; the general-circuit gap is
+structural (C1293) plus the small-theta window for subgraph counts.
