@@ -1208,3 +1208,6 @@ For N ~ G(n, n^(-2/(k-1))) and Y = N + K_k, single clique-indicator terms have a
 
 ## F205 (round 1361): classical sunflower plucking at the k-clique threshold density with growing k
 Plucking errs on N ~ G(n, n^(-2/(k-1))) with probability p^(C(c,2))(1 - p^e)^r, e = C(l,2) - C(c,2). Error n^(-2) needs about p^(-e) 2 ln n petals (1e10 to 1e55 for n = 1e6..1e9, k = 16..32, l = 8..16), far more than the n/(l-c) disjoint petals available. Per-gate errors are therefore not superpolynomially small. This is the threshold-density twin of R396; consistent with the edge-count floor k^2/n (Section 222 (a)). Quasi-sunflowers are needed. Section 222.
+
+## F206 (round 1362): hybrid (nearly dominated) planted laws Y_d = G(n, p-d) + K_k
+For 0 < d < d* (d* = exact density matching) the edge-count ceiling rises only by log2(1/(1 - d/d*)), but domination is lost: statistics spread over many vertices acquire negative advantages, so two-sided bounds at the new precision are needed. No regime combines one-sided bounds with a ceiling above about log2 n - 2 log2 k. Section 223.

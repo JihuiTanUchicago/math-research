@@ -8942,3 +8942,41 @@ Self-critique:
 1. The 'half barrier' argument uses domination. Non-dominated laws with density matching (the original route) avoid the k^2/n floor but need two-sided bounds, i.e. the round-1252 obstacle. So the two families of laws have complementary obstructions: domination costs precision, density matching costs one-sidedness.
 2. HARRIS-S handles one sunflower with disjoint petals. Real approximators are unions of many overlapping sunflowers, with recursive core structure.
 3. Item 78 has three rounds left. A trimming/quasi-sunflower analysis with explicit k-dependence is a substantial undertaking, beyond what the remaining rounds can complete. The closing rounds should consolidate and propose the next item honestly.
+
+## 223. Round 1362 (item 78, round 8/10): complementary obstructions of the two families of planted laws (Lemma COMP, R404); hybrids give no free lunch (F206)
+
+Topic check: dominated laws need only one-sided bounds, but the edge count caps them at about log2 n - 2 log2 k negations: 10 at n = 1e6 and 19 at n = 1e9, against log2 N = 39 and 59. Density-matched laws remove the edge-count floor but need two-sided bounds (round 1252's obstacle). Interpolating, Y_d = G(n, p - d) + K_k with 0 < d < d*, raises the edge-count ceiling only by log2(1/(1 - d/d*)), and as soon as d > 0 domination is lost, so monotone statistics with negative advantage must be bounded too. Every gain in the ceiling is paid for by a two-sided bound at the new precision, so hybrids do not combine the benefits.
+
+**Lemma COMP (R404, PENDING AUDIT).** Let X = G(n, p), Y_d = G(n, p - d) + K_k (K a uniform k-set), d* = C(k,2)(1 - p)/N (exact mean matching), and let f separate X from Y_d with error eta -> 0 (k-CLIQUE with k above the clique number at constant p, or at the threshold density as in Rossman's setting).
+- (i) d = 0 (dominated). Every monotone m has E_Y m >= E_X m (PREC1, R400 applies with one-sided bounds). The edge-count threshold has advantage a_0 of about phi(0) C(k,2)(1 - p)/sqrt(N p (1 - p)), of order k^2/n. Any approach has per-slice precision >= a_0, hence a negation ceiling t <= log2(1/a_0) - 1, about log2 n - 2 log2 k.
+- (ii) 0 < d < d*. The edge-count advantage is a_0 (1 - d/d*) > 0, ceiling log2(1/(a_0 (1 - d/d*))) - 1. But Y_d no longer dominates X. Monotone statistics spread over many vertices (degree counts, bulk subgraph counts) feel the density deficit d N spread over all vertices more than the concentrated planted edges and acquire negative advantages of the same order. PREC1 no longer applies: PREC needs two-sided bounds at the target precision.
+- (iii) d = d* (density matched). The edge-count advantage vanishes (up to the mixture term C(k,2)/(Delta N) when p is mixed, R295), and the ceiling is the route's log2 N - O(log log N) (milestone B'), but two-sided bounds are needed, i.e. C1313/C1314.
+Proof. (i) is PREC1 plus the edge-count computation (local limit law of Bin(N, p)). (ii)-(iii): the signed edge-count advantage is phi(0)(C(k,2)(1 - p) - d N)/sd. Loss of domination for d > 0: the coupling X <= Y_d fails on pairs outside E(K) with probability d per pair, and monotone functions depending only on those pairs (e.g. edge counts outside a fixed vertex set) have advantage of order -d N_S/sd_S < 0. []
+
+Computation (experiments/s41/r1362_hybrid.py; p = 1/2, k = 2 log2 n + 2):
+
+| n | d/d* | edge-count advantage | ceiling t | regime |
+|---|---|---|---|---|
+| 1e6 | 0 | 4.6e-4 | 10.1 | dominated, one-sided |
+| 1e6 | 0.9 | 4.6e-5 | 13.4 | two-sided needed |
+| 1e6 | 0.999 | 4.6e-7 | 20.0 | two-sided needed |
+| 1e6 | 1 | 0 | (log2 N = 38.9) | matched, two-sided |
+| 1e9 | 0 | 1.0e-6 | 18.9 | dominated, one-sided |
+| 1e9 | 0.999 | 1.0e-9 | 28.9 | two-sided needed |
+| 1e9 | 1 | 0 | (log2 N = 58.8) | matched, two-sided |
+
+F206 (recorded in FAILED_APPROACHES.md). Hybrid (nearly dominated) planted laws Y_d = G(n, p - d) + K_k as a way to combine one-sided bounds with a higher negation ceiling. For any d > 0 the law is not dominated and negative advantages must be bounded at the target precision. The extra negations, log2(1/(1 - d/d*)), are exactly paid for by the precision of a two-sided bound. There is no regime with one-sided bounds and a ceiling above log2(1/a_0) of about log2 n - 2 log2 k.
+
+The resulting map of the slice-lemma route (Lemma PREC/PREC1 with planted cliques):
+- one-sided (dominated), unconditional ceiling about log2 n - 2 log2 k: needs monotone one-sided bounds at threshold density with growing k (C1317; quasi-sunflowers);
+- two-sided (matched), ceiling log2 N - O(log log N): needs the round-1252 obstacle (C1313/C1314).
+Known results sit far below the first ceiling for general circuits (Amano-Maruoka: (1/6) log log n). Rossman 2015 reaches the first ceiling's scale (1/2 log of the input size) for NC^1.
+
+Literature: Rossman 2015 (the 'half optimal' remark); Fischer 1975 (log2(N + 1) negations suffice); no new reference.
+
+Bearing on P vs NP. Structural: the planted-clique slice route has exactly two regimes, separated by the edge-count floor, and the more ambitious one is the old obstacle. This explains why item 75-77's work stayed at the round-1252 obstacle, and why the realistic target is in the one-sided regime (C1317).
+
+Self-critique:
+1. The negative-advantage statistics in (ii) are argued, not computed. A computation of the most negative monotone statistic for Y_d at moderate n (degree counts outside K) would make the claim quantitative.
+2. The edge-count floor a_0 assumes constant p. At Rossman's threshold density p = n^(-2/(k-1)) the floor is k^2/(n sqrt(p)) (larger), which lowers the one-sided ceiling slightly. The table uses p = 1/2.
+3. COMP is a classification of planted-clique laws only. Other planted structures (planted dense subgraphs, colourings with domination) might have different floors; item 79 could examine them, but each must still be separated by an NP function with constant advantage.

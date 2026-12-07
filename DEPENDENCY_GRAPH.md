@@ -877,3 +877,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1360: Harris + R401 -> R402 (HARRIS); C1317 <= R400 + R402 + (correlation control for approximator terms) + per-gate errors with l >> sqrt(k); sanity check flags the correlation step as the obstruction.
 
 - Round 1361: R402 + core conditioning -> R403 (HARRIS-S); dominated laws: precision floor k^2/n (edge count) -> negations <= log2 n - 2 log2 k; F205 (plucking at threshold density); C1317 needs quasi-sunflower error analysis with explicit k-dependence.
+
+- Round 1362: R400 + edge-count floor -> R404 (COMP); slice route = {one-sided regime: C1317, ceiling ~ log2 n} or {two-sided regime: C1313/C1314, ceiling ~ log2 N}; F206.

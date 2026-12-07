@@ -3239,3 +3239,6 @@ Topic check: Harris's inequality removes the term count from the advantage of cl
 
 ## Round 1361 (item 78, round 7/10)
 Topic check: dominated planted laws have an edge-count precision floor of about k^2/n, so they can give at most about half of Fischer's negation count, which matches the 'half' of Rossman's NC^1 result. Core conditioning fixes the sunflower case of HARRIS (R403). The approximation step fails with classical plucking at threshold density (F205), so C1317 needs quasi-sunflowers with explicit k-dependence.
+
+## Round 1362 (item 78, round 8/10)
+Topic check: the planted-clique slice route has exactly two regimes. Dominated laws need only one-sided bounds but are capped near log2 n negations by the edge count; matched laws reach log2 N but need two-sided bounds, the old obstacle. Hybrids pay for every extra negation with two-sided precision (F206).
