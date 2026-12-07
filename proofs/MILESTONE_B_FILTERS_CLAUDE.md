@@ -4716,3 +4716,26 @@ Reverse direction (note). (SPR) also needs Pr[m(W + Z') = 1, m(W + E(K)) = 0] sm
 missing-set decomposition of Sections 113-117 was one-sided; through R321 the reverse direction is covered by the same condition (*).
 Bearing: direct. The conditional statement for the closing theorem of item 68 is now: (SPR) (two-sided, marginal) for a monotone g follows
 from the level-k inequalities and (*).
+
+## 122. Round 1262 (item 68): multi-vertex anchored completions (Lemma ANCs, R322); what blocks C1261 for DNFs
+Setting: D a monotone DNF, X a vertex set (the part of the union of repairs already inside K), D^X = D with the pairs inside X forced.
+A term t is anchored at a vertex set S (S disjoint from X, |S| = s) if V(t) is contained in X + S and meets every vertex of S; then
+t - E(X) is contained in the free set F(S) = E(S, X) + E(S), and F(S), F(S') are disjoint when S, S' are disjoint.
+Lemma ANCs (registered as R322). Let A_s be the (structural, non-random) family of s-sets carrying at least one anchored term and
+f = s|X| + C(s, 2). Then
+    E_W[ 1[D^X(W) = 0] * #{S in A_s} ] <= s n^(s-1) / (e p'^f),   hence   E_W[ 1[D^X = 0] sum_{S in A_s} a^s ] <= s kappa^s / (e p'^f n).
+Proof. Let Q be a maximal vertex-disjoint subfamily of A_s (chosen once, structurally). Every S in A_s meets some member of Q, so
+|A_s| <= |Q| s n^(s-1). On {D^X = 0} every anchored term is incomplete; the events {no anchored term at S is complete}, S in Q, depend on the
+disjoint sets F(S) and each has probability <= 1 - p'^f; so Pr[D^X = 0] <= (1 - p'^f)^|Q| and |Q|(1 - p'^f)^|Q| <= 1/(e p'^f). []
+Use for C1261. While the union X of repairs inside K has fewer than v_0 vertices (v_0 constant), p'^(-f) is a constant, so each growth step
+by an anchored set of size s costs at most C(s, v_0) kappa^s / n in expectation: the rate (C kappa n^(-1/2))^(v) of C1261 is beaten by n^(-1/2)
+per step. For DNFs whose terms all have support <= s_1 (constant), every term is anchored at V(t) - X relative to every X.
+What blocks the full DNF case (honest gap). (i) A repair adds only V(F_t(W)) - X, which may be a proper subset S' of V(t) - X: the other
+vertices of t (edges present in W) are not in K, and t is then NOT anchored at S'; such 'pendant' vertices make candidacy random and
+correlated across different S'. (ii) The natural decoupling (Harris) goes the wrong way: candidacy is increasing in the pendant edges and
+failure is decreasing, so E[1_fail * #candidates] <= Pr[fail] E[#candidates] loses exactly the cancellation that ANC/ANCs exploit.
+(iii) Multi-step: the steps condition on earlier candidacy events, which include pendant edges that may be free edges of later steps.
+Needed: a conditional version of ANCs in which the pendant edges are revealed first (they are increasing; conditioning a product measure on
+increasing events gives a measure dominating it, under which 'all free sets incomplete' still has probability <= prod (1 - p'^f)): this
+works for each step separately; combining steps needs the free sets of a step to be disjoint from the pendant edges revealed earlier.
+Bearing: direct. C1261 for DNFs with bounded term support is reduced to the bookkeeping of (i)-(iii); for anchored structure it holds.
