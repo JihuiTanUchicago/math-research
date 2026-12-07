@@ -1432,3 +1432,57 @@ non-minimal families). Recursion paragraph of 138: the inequality Pr[kind (ii), 
 not follow (many heavy pairs can share the union; K-dependence of the two factors): annotated, part of a conjecture. No test run
 (nothing finite is claimed). Verdict: F185, F186: second AI audit: no gap found; C1277 false (as the author says); C1278 open, its
 supporting inequality unjustified as written.
+
+## Pass of run 84 (2026-12-07): Sections 139 to 144 (rounds 1279 to 1284; R337 to R341, F187, F188)
+
+Audited version: Sections as of commit f2f4bf5 (last author commit on the file; `git log -1 -- proofs/MILESTONE_B_FILTERS_CLAUDE.md`).
+Scope: lines 5352 to 5591, read completely. Definitions used from earlier sections were re-read: Lemma SLC and hypothesis (S)
+(Section 84), (SPR) and Lemma RDOM (Section 93), Lemma RCH (Section 100), B'_{v_0} and auditor Lemma ULR' (Section 121), CT68
+(Section 124), auditor Lemma ENC / Theorem ENC (run 83 revision). Not re-audited: those earlier results themselves; Section 100's
+claim that (SPR) holds for max degree; the cited literature (BCOST, Amano-Maruoka, Fischer: not read).
+
+Findings by statement.
+- Section 139, Lemma SLS (R337): OK. Step 1 rederived case by case (a* = b; first difference with a*_i = 0 < b_i; first
+  difference with a*_k = 1 > b_k, where g_k^b = 0 kills E_b and every T_i^b, i > k, and for i < k with b_i = 1 the prefix agrees
+  and g_i^b = 1 - a*_i = 0). Step 2: [K >= 2r] = [R >= r]; [K >= 2r + 1] = [R >= r + 1] or ([R >= r] and C_{b^(r)}). Monotone
+  circuits because b is a constant vector. Size: 3s + O(t^2) suffices (all g_j^b for one b are wires of one circuit). Interface with
+  SLC: matches (nested, f = J mod 2, T <= 2^(t+1)). Edge cases tested: negation as output gate, t = 0, negations feeding negations.
+- Section 140, Lemma ENC-m (R338): OK as a corollary of the auditor's Theorem ENC with k = v_0 C(j - 1, 2) (the constant
+  N(k, q) does not involve the number of terms). The reduction of B'_{v_0} to B'_{v_0, < j} plus L_j: OK. C1279: conjecture (refuted
+  by the author in 141; confirmed).
+- Section 141, F187: OK, and pointwise it is stronger than stated (Pr[B'] ~ c/n against an allowance O(1/n^2)).
+  Lemma FM (R339): implication OK. Remark (a): ERROR (mixed conventions: left side averaged over the mixture, right side with the
+  central-density influence). With one convention the ratio is >= 2 c (2 kappa)^(v_0) / (v_0! tau Delta), unbounded for
+  kappa = Theta(log n). Remark (b): OK given ENC / ENC' (E[C(|K|, v_0) | V(G) inside K] <= C (1 + kappa)^(v_0); the product is
+  n^(-v_0 + o(1)) against tau/(2N), so v_0 >= 3). MINOR: factor (1 - p') in the first paragraph.
+- Section 142, CT68' (R341): OK as a conditional statement (first inequality of ULR'). Lemma RMI (R340): OK; the map
+  (W, U) -> (e, S) is well defined since some pair of E(U) - W flips g; the bound counts each (W, U) at least once.
+  'Reading for (H2')': the averaged bound C kappa^u / (Delta N) is correct for the left side.
+- Section 143, F188: OK at the level of orders of magnitude (not a rigorous proof: 'Pr[maxdeg = d - 2] and Pr[maxdeg = d - 1] are
+  comparable' and E[#top ; maxdeg = d - 1] >= c I(g)/n are supported by the Monte Carlo and by standard facts about the maximum
+  degree of G(n, 1/2), not proved in the file). Consequence (a), second half: ERROR, same as 141 (a).
+- Section 144: the truncated Moebius formula is ULR' with v = v_0: OK. Heuristic mechanism: ERROR (Moebius transform of an OR has
+  full support; mu_f({x, y, z}) = -1). MINOR: 'factor >= 7'.
+
+Tests (commands and outputs).
+  python3 audits/scripts/audit_r1279_r1284_slices_repairs.py all        (0.5 s)
+    sls: circuits 400 (K non-constant in 400) inputs 10068 violations 0
+    rmi: functions 42 cases 504 violations 0; max lhs/bound for u >= 2: 1.0000; max |lhs - bound| at u = 2: 4.44e-16
+    moeb (1): f(U) = [x in U, U - x meets S]: mu(x + S') = (-1)^(|S'|+1) for every nonempty S' in S; tail_v0 = (-1)^v0 C(|S| - 1, v0 - 2); mismatches 0
+    moeb (1): |U| = 3 = 1 + r_x + 1, r_x = 1: mu_f({x, y, z}) = -1 (the aimed lemma of Section 144 says 0)
+    moeb (2): max degree >= 4, W = star {04, 05, 06}, K = {0,1,2,3}: nonzero Moebius coefficients: {(0, 1): 1, (0, 2): 1, (0, 3): 1, (0, 1, 2): -1, (0, 1, 3): -1, (0, 2, 3): -1, (0, 1, 2, 3): 1}
+    moeb (2): tail v0 = 3: -2 (formula -2); tail v0 = 4: 1 (formula 1)
+    moeb (3): deficit 2: mu(x + S') = (-1)^|S'| (|S'| - 1) for |S'| >= 2: True
+    thr (v0 = 3, kappa = log n, Delta = 0.1, tau = 1; lower bound of left side / upper bound of right side of (**)):
+      n = 1e3: pointwise 4.305e+03, averaged 2.191e+03;  n = 1e4: 1.040e+04, 5.207e+03;
+      n = 1e5: 2.034e+04, 1.017e+04;                     n = 1e6: 3.516e+04, 1.758e+04   (author's mixed reading: 5.8e3 down to 1.4e2)
+    (thr uses the i.i.d. approximation Pr[absent pairs cover a 3-set] = 1/2 on {|W| = theta - 1}; this is a numerical
+    illustration of the inequality in the revision, not an exact computation.)
+  Author scripts rerun: r1279 ('circuits 300 inputs 8736 violations 0'), r1281 (same numbers as the text), r1282 (same table),
+  r1283 (ratio/n 0.14, 0.112, 0.125, 0.0698), r1284 at n = 100, v_0 = 5, 30000 samples (N E[tail] = -56.27, se 56.2, N E|tail| = 797.8).
+  Not rerun: r1284 at v_0 = 3 and at n = 200.
+
+Verdict: R337, R338, R340: second AI audit: no gap found. R339: implication no gap found, remark (a) false as stated (ERROR).
+R341: no gap found (conditional; its hypothesis is false at kappa = Theta(log n)). Section 144 heuristic: ERROR (unregistered).
+A later pass should look at: a rigorous version of F188 (two-point comparability of the maximum-degree law); whether item 71 uses
+the corrected Moebius coefficients; Lemma SLS against the Amano-Maruoka paper if a human can read it (possible folklore).

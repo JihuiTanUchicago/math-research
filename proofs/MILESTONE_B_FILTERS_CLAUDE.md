@@ -5437,7 +5437,7 @@ R338 does not yet give (H2) in general: the factor (q + 1)^k is n^(O(k)) there.
 
 Question of round 1281: can the trace guesses of Lemma ENC-m (R338) be made independent of the minterm size q? Answer: no, and the
 reason is not technical. The quantity E[|Val_1(W)|; m(W) = 0] (expected number of pivotal absent pairs on {m = 0}) is the total
-influence up to the factor (1 - p')/p' (Russo), and the total influence of a monotone function on N pairs can be of order sqrt(N)
+influence up to the factor (1 - p')/p' (Russo), [Auditor, run 84: MINOR. With I(g) = sum_e Pr[e pivotal] (the convention of Lemma RCH and of Lemma RMI, where u = 2 is an equality) the factor is (1 - p'), not (1 - p')/p'. Nothing depends on it.] and the total influence of a monotone function on N pairs can be of order sqrt(N)
 (majority, O'Donnell, Ch. 2). So no bound on E|Val_k| independent of q exists, and long minterms are a real obstruction. Following it
 to the end gives a counterexample to (*') itself.
 
@@ -5464,7 +5464,7 @@ left side of (**). []
 of (**) is <= 2^(v_0) E[C(|K|, 2) C(|K|, v_0)] / (Delta (N + 1)) = O(kappa^(v_0 + 2) / (Delta n^2)), against a right side of order
 tau Delta / n; the ratio is O(kappa^(v_0 + 2) / (tau Delta^2 n)) -> 0. Computation (same script, v_0 = 3, kappa = log n): ratio 5.8e3,
 2.1e3, 6.0e2, 1.4e2 at n = 1e3 to 1e6, decreasing like (log n)^5 / n; it drops below 1 only near n = 1e9 to 1e10 (a real
-constant-factor cost, recorded). (b) Bounded-support and polynomial-size DNFs. Conditioning on V(G) inside K, E[C(|K|, v_0) | V(G)
+constant-factor cost, recorded). [Auditor, run 84: ERROR in (a) (second AI audit). The left side is averaged over the density mixture while the right side uses I(g) of order sqrt(N), which holds only at the one density where theta is central; Section 143 itself fixes the convention 'pointwise in p'. With one convention on both sides (**) FAILS for this g when kappa -> infinity. Pointwise at the central density: left side >= 2^(v_0) c E C(|K|, v_0) Pr[|W| = theta - 1], right side <= tau Delta Pr[Bin(N - 1, q) = theta - 1] (1 + o(1)) / 2, ratio >= c (2 kappa)^(v_0) / (v_0! tau Delta). Averaged over the mixture on both sides: left side >= c (2 kappa)^(v_0) / (v_0! Delta N), right side <= tau (1 + Delta (1/Delta)) / (2N) = tau / N by Russo. Script audits/scripts/audit_r1279_r1284_slices_repairs.py, mode thr (v_0 = 3, kappa = log n): ratio 4.3e3, 1.0e4, 2.0e4, 3.5e4 at n = 1e3 to 1e6, increasing like kappa^3 / (tau Delta). So the edge-count threshold already refutes (H2') at kappa = Theta(log n); it satisfies (**) only for kappa = O(1) and suitable constants. Lemma FM itself (the implication) is not affected. See 'Auditor revision (run 84)', item 1.] (b) Bounded-support and polynomial-size DNFs. Conditioning on V(G) inside K, E[C(|K|, v_0) | V(G)
 inside K] <= C(v_0) (1 + kappa)^(v_0), so the encoding bounds (auditor Theorem ENC, Corollary ENC', R338) give the left side of
 (**) <= n^(-v_0 + o(1)) (plus the term-truncation tail), and the right side is >= tau / (2N) = n^(-2 - o(1)): (**) holds for
 v_0 >= 3 instead of v_0 >= 5 or 8. (c) (**) is linear in the allowance, so sharp functions with large I(g) are absorbed: the
@@ -5541,7 +5541,7 @@ and tau = (log N)^(o(1)). So (H2') of CT68' (R341) is false for a polynomial-siz
 (Section 100: the relative cherry condition is met once n >> (log n)^7). The loss is the absolute value in the first inequality of ULR':
 the layers L_v of the vertex-moment expansion cancel for max degree, and any bound through E[... 1_{B'}] discards the signs.
 Consequences. (a) F187 (threshold) and F188 (max degree) together: no condition of the form 'mass of the repair event <= allowance'
-can serve as (H2) at kappa = Theta(log n); the threshold escaped (**) only because its repair mass is O(1/(Delta N)), independent of I.
+can serve as (H2) at kappa = Theta(log n); the threshold escaped (**) only because its repair mass is O(1/(Delta N)), independent of I. [Auditor, run 84: the threshold does not escape (**); see the annotation in Section 141 (a). F187's function and F188's function both violate (H2') at kappa = Theta(log n), by the same factor of order kappa^(v_0) / (tau Delta); the first half of (a) stands and is reinforced.]
 (b) For kappa = O(1) the example gives ratio O(1 / (tau Delta)) and does not refute (H2'); the obstruction is the size of K.
 (c) Lemma RMI is tight up to constants for minimal repairs at u = 3 (this example) and at u = 2 (equality).
 
@@ -5566,7 +5566,7 @@ which equals sum_{U inside K, |U| >= v_0} mu_f(U). Monte Carlo output:
     n = 200, v_0 = 3, 20000 samples: Pr[tail != 0] = 0.0181, N E[tail] = 236.8 (se 23.2), N E|tail| = 404, ratio 0.586.
 Reading. At v_0 = 3 the tail contains the order-3 layer, which is not small for this g (it is handled by (H1) / R311-R312 in CT68, and
 its size here reflects n = 100, 200 << (log n)^7, Section 100). At v_0 = 5 the signed tail is statistically indistinguishable from 0 at
-precision 56 / N while the absolute tail is 798 / N: a cancellation by a factor >= 7 within the sampling error, of the kind F188 says
+precision 56 / N while the absolute tail is 798 / N: a cancellation by a factor >= 7 within the sampling error, [Auditor, run 84: MINOR. With se 56.2 the data give |N E[tail]| <= 169 at two standard errors, i.e. a factor >= 4.7; the factor 14 is the point estimate.] of the kind F188 says
 any repair-event bound must miss. The absolute tail E|tail| is itself an upper bound of the repair-event type (|tail| <= 2^(v_0)
 C(|K|, v_0) 1_{B'}), so the gap between the two columns is exactly what C1282 has to capture. Not a proof; small n.
 Heuristic mechanism (to be proved in item 71). For max degree, f(U) = OR_{x in U} [c_x(U) >= r_x(W)], where c_x(U) is the number of
@@ -5575,7 +5575,7 @@ absent pairs from x to U - x and r_x = d - deg_W(x). When one vertex x is critic
 'star of order 2'); higher Moebius coefficients come only from interactions of several critical vertices or from r_x >= 2, both of which
 need more coincidences. So the high layers of degree-type functions are governed by the number of simultaneously critical vertices,
 not by the repair mass. Lemma to aim for (item 71): for f = OR of single-vertex threshold events with thresholds r_x, mu_f(U) = 0
-whenever |U| > 1 + sum over critical x in U of r_x, plus inclusion-exclusion over sets of critical vertices.
+whenever |U| > 1 + sum over critical x in U of r_x, plus inclusion-exclusion over sets of critical vertices. [Auditor, run 84: ERROR in this heuristic (second AI audit; nothing is registered). For one critical vertex x with r_x = 1 and S = the non-neighbours of x in K, f(U) = [x in U and U - x meets S] is an OR, and mu_f(x + S') = (-1)^(|S'| + 1) for EVERY nonempty S' inside S: the support is not 'sets of size <= 2'. Example: mu_f({x, y, z}) = -1 for y, z in S, although |U| = 3 > 1 + r_x. The signed tail of this configuration is sum_{|U| >= v_0} mu_f(U) = (-1)^(v_0) C(|S| - 1, v_0 - 2), nonzero for |S| >= v_0 - 1. For deficit r_x = 2 the coefficients are (-1)^|S'| (|S'| - 1), of the opposite sign at equal size, so the cancellation seen in r1284 must come from averaging over deficits and over K, not from a vanishing of the high coefficients. The lemma 'mu_f(U) = 0 whenever |U| > 1 + sum r_x' is false as stated. Script mode moeb, including the actual max-degree function on 7 vertices. See 'Auditor revision (run 84)', item 2.]
 
 pequalnp recheck (round 1284): FETCH_HEAD 4db4bf9 ('Land 59 proofs (record-first archive)'), unchanged since round 1254; no new material.
 
@@ -5589,3 +5589,44 @@ false for the max-degree threshold at kappa = Theta(log n); C1281 false). Supers
 and on planting with kappa = O(1).
 Bearing: direct. Item 70 removed one hypothesis ((S)) and showed that the remaining general-circuit hypothesis cannot be a
 repair-event bound: it must be a cancellation statement for the vertex-moment layers.
+
+## Auditor revision (2026-12-07, second AI audit, run 84: Sections 139 to 144, rounds 1279 to 1284)
+Scope: Sections 139 to 144 (R337 SLS, R338 ENC-m, F187, R339 FM, R341 CT68', R340 RMI, F188, the computation and heuristic of Section
+144), read completely. Original text unchanged except for five bracketed annotations (Sections 141 (two), 143, 144 (two)). Findings:
+two ERRORS in unregistered or auxiliary statements (one of them repeated in the registry row of R339), two MINOR points; no gap found
+in the four lemmas. Script: audits/scripts/audit_r1279_r1284_slices_repairs.py (0.5 s; modes sls, rmi, moeb, thr). Details:
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 84.
+1. Section 141 (a) and Section 143, Consequence (a): ERROR. 'The edge-count threshold satisfies (**) asymptotically' compares a left
+   side averaged over the density mixture with a right side evaluated at the single density where I(g) is of order sqrt(N). (SPR),
+   (*') and (**) are statements at one density, for every p in the window (Section 93, remark (i); Section 143, 'Allowance'). At the
+   central density, with g = [|W| >= theta]: B'_{v_0} contains {|W| = theta - 1} cap {the absent pairs inside K cover >= v_0
+   vertices}, K is independent of W, so the left side of (**) is >= 2^(v_0) c(v_0, p') E C(|K|, v_0) Pr[|W| = theta - 1] with
+   E C(|K|, v_0) = C(n, v_0) a^(v_0) ~ kappa^(v_0) / v_0!, and the right side is tau (1 + Delta I_q(g)) / (2N) with I_q(g) =
+   N Pr[Bin(N - 1, q) = theta - 1], which is at most (1 + o(1)) N Pr[|W| = theta - 1]. Ratio >= 2 c (2 kappa)^(v_0) / (v_0! tau Delta)
+   (1 - o(1)), unbounded for kappa = Theta(log n). The same ratio appears if both sides are averaged over the mixture (the average of
+   I_q is <= 1/Delta by Russo). Hence the threshold is a second, simpler counterexample to (H2') at kappa = Theta(log n); the
+   conclusion of Section 143 (no repair-event condition can serve at that scale) is unchanged and no longer depends on the Monte
+   Carlo estimates behind F188. What remains true: Lemma FM as an implication; (b) for DNFs; and for kappa = O(1) neither example
+   refutes (H2').
+2. Section 144, heuristic mechanism: ERROR (unregistered; target of item 71). See the annotation: the Moebius transform of an OR
+   over the non-neighbours of a critical vertex has full support on the stars x + S', with alternating signs, and the signed tail of
+   one critical vertex of deficit 1 is (-1)^(v_0) C(|S| - 1, v_0 - 2). A correct statement of this type: for
+   f(U) = [x in U and |U cap S| >= r], mu_f(x + S') = (-1)^(|S'| - r) C(|S'| - 1, r - 1) for |S'| >= r (checked for r = 1, 2), so the
+   tail is a signed binomial sum in |S cap K| whose sign alternates with r. Any proof of C1282 for degree-type functions has to
+   average these over the deficit distribution and over K; no coefficient vanishes.
+3. MINOR. (i) Section 141, first paragraph: the factor is (1 - p'), not (1 - p')/p'. (ii) Section 144: 'factor >= 7 within the
+   sampling error' is 4.7 at two standard errors.
+4. No gap found. R337 (Lemma SLS): the three cases of Step 1 and the two identities of Step 2 rederived; the size bound can be
+   improved to 3s + O(t^2) (for fixed b all g_j^b are wires of ONE monotone circuit of size <= s), not needed. Interface with Lemma
+   SLC (Section 84): nested slices, f = J mod 2, T = 2^(t+1) - 1 <= 2^(t+1): matches. Independent test: 400 random circuits with
+   up to 4 negations (also as output gate), 10068 inputs, 0 violations, slices monotone on every cube edge. R338 (Lemma ENC-m): a
+   minimal repair with fewer than j vertices is V(F) with |F| <= C(j - 1, 2), so |G| <= k = v_0 C(j - 1, 2) and the proof of
+   Theorem ENC applies verbatim with the minterm DNF; the number of terms does not enter N(k, q). R340 (Lemma RMI): the injection
+   (W, U) -> (e, S), the change of measure p'^(-|S|) and the three sums rederived; exhaustive test on 5 vertices, 42 monotone
+   functions, p' in {0.3, 0.5, 0.7}, u = 2 to 5: 0 violations, equality at u = 2 to 4e-16. R341 (CT68'): follows from the first
+   inequality of ULR'; it is a conditional theorem whose hypothesis (H2') is false at kappa = Theta(log n) (F188, and item 1), as
+   the author states. F187 against (*'): confirmed, and stronger pointwise (Pr[B'] is of order 1/n against an allowance of order
+   1/n^2). F188: orders of magnitude rederived by hand (I(g) = Theta(sqrt(n log n)); Pr[B'] >= c kappa I(g) / n^2); the Monte Carlo
+   scripts r1283, r1284 (v_0 = 5) rerun, same output. The truncated Moebius formula of Section 144 is Lemma ULR' with v = v_0.
+Verdict: R337, R338, R340: second AI audit: no gap found. R339: implication no gap found; remark (a) false as stated. R341: no gap
+found (conditional, hypothesis false at kappa = Theta(log n)). Not PROVEN: this is an AI audit of the same family as the author.
