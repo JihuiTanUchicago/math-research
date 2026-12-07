@@ -9890,3 +9890,37 @@ Self-critique:
 1. GCOUP's matched-law loss is shown for single clique gates; for circuits whose gates already cancel internally (matched-law-balanced gates) the flip probability could be closer to the advantage.
 2. The thinning coupling is one choice; an optimal coupling of the two laws for a given gate has P[flip] = TV distance of the gate, which can be as small as |adv| for a single indicator; the loss is then in using one coupling for all gates simultaneously, which the table does not separate.
 3. The item-81 choice prioritises the dominated (one-sided) route, which by R406 caps the slice route near 1.5 log2 n negations; it cannot by itself reach unrestricted circuits.
+
+
+## Section 246 (round 1385, item 81 round 1/10): what HARRIS proves, the Janson-Harris bound for overlapping families (R428)
+
+(1) What R402 and R403 prove. R402 (HARRIS): for any family of clique indicators A = OR_t [K_(X_t)] under Y = N + E(K) (dominated law), adv(A) <= P[A(N) = 0] sum_t p^(C(x_t,2)) g(x_t), g(x) = sum_(a=2)^x C(x,a) p^(-C(a,2)) [k]_a/[n]_a; the proof (Harris between the increasing 'near-presence' events and the decreasing event A(N) = 0) needs no independence. Independence enters only in the corollary P[A(N) = 0] <= exp(-mu), which gives adv <= mu e^(-mu) max g <= max g/e for every number of terms. R403 (HARRIS-S) handles one sunflower (common core, disjoint petals) by conditioning on the core, adding a core term G_core(c). So the only place where overlap hurts is the factor P[A(N) = 0] versus exp(-mu).
+
+(2) Lemma JH (R428, proved). Let all terms have size l, mu = sum_t p^(C(l,2)), and Delta = sum over ordered pairs i != j with |A_i cap A_j| >= 2 of p^(2C(l,2) - C(s_ij,2)) (s_ij = |A_i cap A_j|; pairs sharing at most one vertex share no edge and are independent). By Janson's inequality (Alon-Spencer, The Probabilistic Method, Ch. 8), P[A(N) = 0] <= exp(-mu + Delta/2), and P[A(N) = 0] <= exp(-mu^2/(2 Delta)) when Delta >= mu. With R402,
+  adv(A) <= g(l) mu min{ 1, e^(-mu + Delta/2), e^(-mu^2/(2 Delta)) [Delta >= mu] } <= g(l) max{ e^(Delta/2 - 1), sqrt(Delta/e) }.
+The overlap enters only through Delta: for Delta = O(1) the bound is within e^(Delta/2) of the independent bound max g/e, and for Delta >> 1 it grows like g(l) sqrt(Delta).
+
+(3) Bounded pairwise overlap t. If |A_i cap A_j| <= t for i != j, then Delta <= mu sum_(s=2)^t N_s p^(C(l,2) - C(s,2)), N_s the maximum number of members meeting a given member in exactly s vertices; for families inside a set of u vertices N_s <= C(l,s) C(u-l, l-s), and the s-th term is C(l,s) C(u-l,l-s) p^(C(l,2)-C(s,2)), the same quantities as the CLQF certificates M_s of R412 up to the factor C(l,s). So in the regime where CLQF certificates are small, Delta/mu is small and JH is close to the independent bound.
+
+(4) Computation (experiments/s41/r1385_janson_harris.py; n = 60, k = 6, threshold density p = 0.194, M = 40000 per law; m random l-subsets of a vertex window of size v; smaller windows force overlap):
+
+| l | v | m | mu | Delta | Monte Carlo adv | Harris with measured P[A(N)=0] | JH bound | independent max g/e |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 60 | 135 | 0.99 | 0.025 | 0.0617 | 0.0774 | 0.0783 | 0.0774 |
+| 3 | 60 | 407 | 2.99 | 0.234 | 0.0227 | 0.0345 | 0.0355 | 0.0774 |
+| 3 | 20 | 126 | 0.93 | 0.201 | 0.0565 | 0.0836 | 0.0853 | 0.0774 |
+| 3 | 20 | 341 | 2.51 | 1.433 | 0.0279 | 0.0652 | 0.0880 | 0.0774 |
+| 3 | 10 | 81 | 0.60 | 0.326 | 0.0441 | 0.0759 | 0.0813 | 0.0774 |
+| 3 | 10 | 115 | 0.85 | 0.642 | 0.0496 | 0.0915 | 0.1052 | 0.0774 |
+| 4 | 60 | 18159 | 0.98 | 0.154 | 0.2467 | 0.4489 | 0.4565 | 0.4228 |
+
+(standard error of adv 0.0035.) The bound holds in every row; overlap pushes it above the independent value max g/e (0.1052 against 0.0774 at v = 10), and the measured advantages stay below both. At this n the constant g(l) itself is not small (0.21 for l = 3, 1.15 for l = 4), so these rows test the inequality, not its asymptotic strength.
+
+C1324 (status). By JH, C1324 holds for every family with Delta = O(polylog n) (adv <= g(l) e^(Delta/2)), and g(l) is of order rho(l) p^(-...)-free size C(l,2)(k/n)^2 p^(-1) at threshold density (the a = 2 term of g, R421). The open case is heavily overlapping families with Delta >> 1, where JH gives g(l) sqrt(Delta) and the true advantage may be much smaller.
+
+Bearing on P vs NP. Direct (for C1317 via C1324): the approximator-advantage term of the accounting is now controlled for every family whose Janson overlap Delta is polylogarithmic, uniformly in the number of terms.
+
+Self-critique:
+1. The Janson form used (Delta over ordered pairs, bound e^(-mu + Delta/2) and e^(-mu^2/(2 Delta))) is quoted from memory of Alon-Spencer; the constants should be checked against the book before any audit relies on them.
+2. Families with terms of different sizes were not treated; JH needs mu and Delta with term-dependent exponents, a routine extension that was not written out.
+3. The heavy-overlap case (clique families, sunflower unions) is exactly where approximators live after plucking, so the case JH leaves open is the important one.

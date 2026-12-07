@@ -1278,3 +1278,5 @@ Feeding J copies of one gate into a majority makes the independent-gate q-weight
 
 ## F217 (round 1384): transferring the coupling bounds of items 79-80 to the matched-law obstacle C1313/C1314
 Under the matched law (thinning coupling Y = thin(X) u K), a single clique gate's advantage cancels to second order while its flip probability stays first order: P[flip]/|adv| = 3.9 at n = 60, 3.7e3 at n = 1e6 (k = 12), 3.9e16 at n = 2^64 (k = 44). Any bound through flip probabilities (COUP, WCOUP, GCOUP) misses exactly the cancellation that defines the matched-law problem. Section 245; R427.
+
+- Round 1385: no new failed approach.

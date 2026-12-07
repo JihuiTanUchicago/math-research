@@ -3308,3 +3308,6 @@ Topic check: item 80 turned the approximation errors into an exact, order-indepe
 
 ## Round 1384 (item 80 closing round)
 Topic check: the coupling bound holds for every coupling, but under the matched law a clique gate's advantage cancels to second order while its flip probability does not, so coupling tools lose up to 16 orders of magnitude and cannot reach C1313/C1314 (R427, F217). Item 80 closes with C1317 reduced to bounding totals of structured approximator families, which item 81 attacks through bounded-overlap extensions of the Harris bounds.
+
+## Round 1385 (item 81, round 1/10)
+Topic check: the Harris bound for the advantage of an OR of clique indicators needs no independence; overlap enters only through the probability that the OR is off, which Janson's inequality controls (R428). The approximator advantage is therefore bounded uniformly in the number of terms whenever the Janson overlap is polylogarithmic, and the open case is heavily overlapping families.

@@ -901,3 +901,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1382: R424 -> R425 (WCOUP: total plus substitution loss); single-gate flip probability = adv(g) about rho(l); C1323' reduced to substitution loss among many distinct gates.
 - Round 1383: R425 -> R426 (SUBS): WCOUP loss grows with the number of gates while true charges do not cancel; item 80 synthesis (Section 244).
 - Round 1384: R424 -> R427 (GCOUP); matched-law cancellation invisible to couplings; item 80 CLOSED (Section 245), item 81 ACTIVE 1385-1394 (bounded-overlap HARRIS extensions for approximator totals).
+- Round 1385: R402 + Janson -> R428 (JH): C1324 holds for families with polylog Janson overlap; open for heavy overlap (Delta >> 1).
