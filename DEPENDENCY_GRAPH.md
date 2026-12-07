@@ -907,3 +907,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1388: R428 + non-robustness -> R431 (LOD); F218 (recursion loses exp(l)); C1324 for plucked families reduced to C1325 (polylog local overlap of non-robust families).
 - Round 1389: R431 + sunflower structure of top kernels -> R432 (TRI: C1325 for triangles; top kernel level for all l); open: middle kernel sizes.
 - Round 1390: R432 + degree caps -> R433 (L4: C1325 for l = 4, fixed-l bound L1^(l-2)); C1325' (linear exponent) suggested by kernel-mass search.
+- Round 1391: R433 -> R434 (STARS: quadratic tight); F219 refutes C1325'; C1326 (nested stars, local overlap ln(1/beta)^(Theta(sqrt k))) threatens C1325 for growing k.

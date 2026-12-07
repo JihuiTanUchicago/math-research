@@ -3326,3 +3326,6 @@ Topic check: for triangle approximators every plucked family has local overlap b
 
 ## Round 1390 (item 81, round 6/10)
 Topic check: for 4-clique approximators the degree caps coming from non-robust size-3 kernels make the Janson step close, so every plucked 4-clique family has local overlap below 24 ln(1/beta)^2 (R433). The search over petal graphs found kernel masses only about 3.3 ln(1/beta), which suggests a bound linear in ln(1/beta) for all clique sizes (C1325'), enough for C1324 on all plucked families.
+
+## Round 1391 (item 81, round 7/10)
+Topic check: a petal graph made of many disjoint stars gives a non-robust edge kernel whose mass is ln(1/beta)^2 exactly, so the quadratic bound for 4-cliques is tight and no bound linear in ln(1/beta) exists (R434, F219). Nested stars may push the local overlap to ln(1/beta)^(sqrt k) (C1326), in which case the approximator advantage must be bounded directly rather than through the overlap.

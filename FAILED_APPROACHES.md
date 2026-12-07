@@ -1292,3 +1292,7 @@ Each kernel level contributes a factor 2 ln(1/beta) and the binomial multiplicit
 - Round 1389: no new failed approach (greedy plucking at n = 60 uninformative, recorded in R432).
 
 - Round 1390: no new failed approach.
+
+
+## F219 (round 1391): linear bound C1325' on the local overlap of non-robust families
+False for l = 4: a petal graph made of r = L1/p^2 disjoint stars with d = L1/p^3 leaves each gives a non-robust edge kernel (exact product formula) with mass (1 - o(1)) L1^2, L1 = ln(1/beta), and every term passes through it. The quadratic exponent of L4 (R433) is tight; dense petal graphs (searched in round 1390) are not extremal. Section 252; R434.

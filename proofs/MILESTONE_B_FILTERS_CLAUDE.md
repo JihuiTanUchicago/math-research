@@ -10094,3 +10094,37 @@ Self-critique:
 1. The structured search covers four graph shapes; a non-robust H_B mixing dense and sparse parts (e.g. a dense core with pendant stars) could have larger mu_B, though the size-3 degree cap limits the stars.
 2. The Monte Carlo of P[no member | K_B] uses 1500 samples near the threshold beta = 1e-3, so the boundary t of each shape is uncertain by roughly the Monte Carlo error at probability 1e-3 (about 1e-3 relative error of order 1); the reported maxima could be off by a few percent.
 3. The p = 0.05 row was not completed within the time limit; small p is the threshold-density regime for larger k, so the trend toward smaller ratios at smaller p is not confirmed there.
+
+
+## Section 252 (round 1391, item 81 round 7/10): the quadratic bound of L4 is tight; the linear bound C1325' is false (R434, F219)
+
+(1) Exponential lower tail instead of Janson. For an edge kernel B of a 4-clique family, e_H(S) = sum over uv in H_B of 1[u in S] 1[v in S] is a sum of products of independent indicators, with mean mu_e = e(H) p^4 and Janson overlap Delta_e = p^6 sum_u deg(deg - 1) <= 2 p^2 d_max mu_e. Janson's lower tail gives P[e_H(S) <= mu_e/2] <= exp(-mu_e^2/(8(mu_e + Delta_e))), and (1 - p)^(e_H(S)) <= e^(-p mu_e/2) on the complement, so with d_max p^3 < L1 (size-3 caps) and mu_B = p mu_e:
+  P[no member | K_B] <= exp(-mu_B/(16 L1) (1 + o(1))) + exp(-mu_B/2),
+so non-robustness forces mu_B < 16 L1^2 (1 + o(1)): the same quadratic order as L4 (R433). This round shows that the quadratic order is attained.
+
+(2) Proposition STARS (R434, proved, exact). Let H_B consist of r vertex-disjoint stars, centre c_i with d leaves. Given K_B, a centre lies in the common neighbourhood S with probability p^2, and a member B u {c_i, v} is present iff c_i in S, v in S and c_i v is an edge (probability p^3 given c_i in S), all independent; hence exactly
+  P[no member | K_B] = prod_i [1 - p^2 (1 - (1 - p^3)^d)].
+The size-3 kernels are B + c_i (d members, a sunflower: non-robust iff (1 - p^3)^d > beta) and B + v (one member). Taking d maximal with (1 - p^3)^d > beta (d about L1/p^3) and r maximal with the product > beta (r about L1/p^2) gives a family with no beta-robust clique-sunflower and
+  mu_B = r d p^5 = L1^2 (1 - o(1)).
+Every member passes through B, so each term has partners through its edge kernel B of total conditional weight about mu_B, and Delta/mu is about L1^2.
+
+Computation (experiments/s41/r1391_star_union.py; exact arithmetic):
+
+| beta | p | d | r | vertices | mu_B/L1 | mu_B/L1^2 |
+|---|---|---|---|---|---|---|
+| 1e-3 | 0.3 / 0.2 / 0.1 / 0.05 | 252 / 860 / 6904 / 55258 | 73 / 169 / 688 / 2762 | 1.8e4 .. 1.5e8 | 6.47 .. 6.90 | 0.937 .. 1.000 |
+| 1e-10 | same | 841 .. 184195 | 244 .. 9198 | 2.1e5 .. 1.7e9 | 21.7 .. 23.0 | 0.941 .. 0.999 |
+| 1e-30 | same | 2523 .. 552585 | 732 .. 27596 | 1.8e6 .. 1.5e10 | 65.0 .. 69.0 | 0.941 .. 0.999 |
+
+F219 (recorded in FAILED_APPROACHES.md). The linear bound C1325' (Delta/mu <= C l^(O(1)) ln(1/beta)) is false already for l = 4: the star-union family has no beta-robust clique-sunflower and Delta/mu = (1 - o(1)) ln(1/beta)^2, so the exponent 2 of L4 (R433) is tight. The round-1390 search (complete and bipartite H_B, maxima about 3.3 L1) missed it because dense petal graphs become robust through a single common-neighbourhood edge, while disjoint stars spread the mass over independent centres.
+
+Consequences. (i) For fixed l the bound D <= C_l L1^(l-2) is plausibly tight: nested star unions (stars of stars) should give Delta/mu of order L1^(l-2), subject to a vertex budget of about L1^(l-2) p^(-Theta(l^2)) vertices. (ii) At threshold density p^(-1) = n^(2/(k-1)), the budget allows nesting depth j with j^2 ln(1/p)/2 <= ln n, i.e. j up to about sqrt(k - 1), so families with Delta/mu about L1^(Theta(sqrt k)) may exist: if so, C1325 (polylog local overlap for all plucked families) fails for k >> (ln ln n)^2. Recorded as C1326 (to be decided).
+
+C1326 (new). Nested star unions of depth j <= sqrt(k-1) at threshold density give families of l-sets (l about j + 2) with no beta-robust clique-sunflower and Delta/mu >= (c L1)^(j) for an absolute c > 0. If true, the SM route to C1324 gives only adv <= g(l) L1^(O(sqrt k)), and C1324 for plucked families would need the true advantage (not Delta/mu) to stay small for such families.
+
+Bearing on P vs NP. Corrective: the local-overlap route cannot give a bound linear in ln(1/beta), and likely degrades to ln(1/beta)^(sqrt k) for deep families; whether the advantage itself degrades (as opposed to the overlap) is the open question.
+
+Self-critique:
+1. STARS checks the edge kernel and the size-3 kernels; the kernels of size <= 1 (vertices, empty set) were not checked for robustness, and the empty kernel of a family with mu_B about L1^2 terms through one edge has unconditional mean mu = p mu_B small, so it is non-robust, but the vertex kernels x and y were not written out.
+2. C1326 is a conjecture about nested stars; only one level (l = 4) is verified, and the vertex budget estimate is heuristic.
+3. Delta/mu about L1^2 does not mean the advantage is large: for STARS the advantage is still at most g(4) times the true mu P[A(N) = 0], which may be far below g(4) L1^2; the true advantage of STARS was not computed.

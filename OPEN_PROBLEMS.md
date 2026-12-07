@@ -960,6 +960,8 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1325 (status, round 1389): proved for l = 3 and for the top kernel level for every l (TRI, R432); open for kernels of size 2..l-2. Section 250.
 - C1325 (status, round 1390): proved for l = 3, 4 and with D <= C_l ln(1/beta)^(l-2) for each fixed l (R433); open uniformly in l.
 - C1325' (round 1390): every family of l-sets with no beta-robust clique-sunflower has Delta/mu <= C l^(O(1)) ln(1/beta); evidence: edge-kernel masses at most about 3.3 ln(1/beta) for l = 4 (R433). Section 251.
+- C1325' (status, round 1391): false (STARS, R434, F219).
+- C1326 (round 1391, item 81): nested star unions of depth j <= sqrt(k-1) at threshold density give non-robust families with Delta/mu >= (c ln(1/beta))^j; if true, C1325 fails for k >> (ln ln n)^2 and C1324 for plucked families must be argued through the true advantage, not the local overlap. Section 252.
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
 - C1313 (status, round 1364): check required whether the min-degree statistic violates the top-window bound with normalisation (1 + Delta I)/N of Section 202 under the planted-clique law (F207, Section 225 self-critique 3).

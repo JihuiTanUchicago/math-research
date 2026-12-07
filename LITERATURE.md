@@ -669,3 +669,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1389: no new reference.
 
 - Round 1390: no new reference.
+
+- Round 1391: Janson's lower-tail inequality (as in round 1386) used; no new reference.
