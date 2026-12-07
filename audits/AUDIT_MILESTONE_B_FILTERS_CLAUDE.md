@@ -1155,3 +1155,54 @@ Verdict: second AI audit: no gap found (R310, conditional on LV1); one MINOR con
 A later pass should look at: LV1 in the literature; whether tau >= n^(2 - K/2) is compatible with the tau used in RCH
 (Section 100) for a fixed K; the n = 3000 rows.
 
+## Pass of run 80 (2026-12-07): Sections 109 to 114 (rounds 1249 to 1254: R311 MV3, R312 RV, F178, R313 MONL, F179, C1252, R314 CID, R315 PLK, F180)
+Audited text: Sections 109 to 114 as of commit 4fe3bfeb (lines 4323 to 4521 of proofs/MILESTONE_B_FILTERS_CLAUDE.md), read line
+by line. Not in scope: later entries of STATUS_ROUTE_B_CLAUDE.md and JOINT_MILESTONE_B.md; the literature statements of Sections
+111 and 114 (Rossman, robust sunflowers, CCC 2025) and the 'pequalnp recheck'; LVk as a hypothesis (not derived here).
+Findings.
+- Lemma EXP: OK. E_{mu_q} chi_S = prod (q_e - p)/sigma; a single-edge component is vertex-disjoint from the rest, hence
+  independent with mean 0; moment bound proved in Section 110 (2|A| + |V(S - A)| >= v): OK. Cherry and triangle moments
+  rederived by hand (a^3 - a^4; a^3 - 3a^5 + 2a^6): OK. Verified numerically (n = 5, all 1024 edge sets).
+- Theorem MV3 (a): OK. Cherries at v sum to (sigma^2 / 2) phi_v'' (mixed second derivatives are ghat({e,f})/sigma^2); PL1 on the
+  n - 1 star bits conditionally on y; F(x) = x sqrt(log(eM/x)) concave increasing on (0, M] (F' >= 1/2, F'' < 0); Jensen twice;
+  constant (1/2)(1 - p')^2 a^3 N = (1 - p')^2 kappa^3 / (4n): OK. Wording: phi_v is the acceptance probability as a function of
+  the star density, not a 'density derivative'.
+- Theorem MV3 (b): OK. ghat(S + e) = sigma hhat_e(S) (g = g_0 + (p + sigma chi_e) h_e), checked numerically; each triangle from
+  its 3 edges; the n - 2 closing cherries are distinct level-2 sets; Cauchy-Schwarz, LV2, Jensen for x log(e/x).
+- Last sentence of MV3: MINOR, the restriction I >= n^(-K) is unnecessary (revision item 1).
+- Lemma RV: OK. Counting bound n^(v-2) C(E_v, k-1) v! is generous but valid; constants match B_v(p). MINOR: the proof of
+  sum_e Inf_e log^s(e/Inf_e) <= I (log(eN/I) + s)^s was only sketched ('absorbed'); complete proof by concavity of
+  x (log(e/x) + s)^s (revision item 2). Uniformity paragraph (v_0 ~ c log n / log log n): OK as an order statement, given
+  K_k = exp(O(k log k)).
+- Section 111, U-expansion: OK (Mobius form and Fourier form at p' agree; L_1 = 0; first bracket is the Taylor remainder),
+  verified numerically. MINOR: sup over [p', p] against one density (revision item 3, closed by Lemma WR at M = N). MINOR: end
+  of the gap interval.
+- F178: OK in substance. MINOR: the forced constraint is Pr <= 1/n + tau(1 + Delta I)/N; the table uses N Pr <= 1 (revision
+  item 4). Table reproduced exactly; corrected values given.
+- Lemma MONL (a), (b): OK. (c): OK with a MINOR (sign; exponent 0 as printed), revision item 5.
+- F179, C1252: no mathematical claim beyond MONL (b); the 'equivalent up to low-layer bounds' sentence uses item 3.
+- Lemma CID: OK. Exact missing set spanning V' forces all pairs of X_t outside V' to be present; B_v analysis: d <= v and d > v
+  cases checked by hand; B_v = 1 from v_1(p') on (v_1 = 2 for p' <= 0.5, 8 for 0.75, 34 for 0.9). First display is an equality.
+- Lemma PLK: OK (independence not even needed). F180 (b): arithmetic OK and reproduced; a statement about one error balance.
+Tests (cd audits/scripts; python3 audit_r1249_r1254_vertex_layers.py; 3 s; standard library):
+  exp (n = 5; 11 monotone functions: triangle, K4, edges >= 5, max degree >= 3, 6 random DNFs, AND of all pairs; (p', a) =
+      (0.3, 0.1), (0.5, 0.3), (0.25, 0.02)): |defect - series| <= 1e-16 relative to values 1e-8 .. 1e-2; m(S) on sets with a
+      single-edge component <= 1.3e-17; max |m(S)| / ((2(1-p'))^|S| a^v) = 0.2450; D_2 by star second differences against the
+      Fourier cherries: relative error <= 2.7e-6 (finite differences); pivot identity exact. (D_2 + D_3)/defect at a = 0.02:
+      1.034 (triangle), 0.745 (K4), 1.032, 1.036; at a = 0.3: 2.00 (triangle), 0.79 (K4).
+  uexp (p' = 0.3, a = 0.07): Mobius against Fourier <= 3e-14; sum_v L_v = planted probability; defect = bracket + sum_{v >= 3} L_v;
+      max |Dpsi(U)| / 2^|U| = 0.554.
+  jensen: max ratio 0.9911 over 20000 random vectors (N in {3, 10, 50, 300}, s in {0.5, ..., 15}); plain form violated 4037 times.
+  monl: 300 triples (x = 3..12, p', a): max |sum_{v >= 3} L_v| / (C(x,3) a^3) = 0.9928; signed sum never above Pr[>= 3].
+  cid: exact law of v(F(W)) for x = 3, 4, 5, p' = 0.25, 0.5, 0.8: bound holds in all cases.
+  cidv0: all 32 values of r1253 reproduced.
+  f178: t = 17, 23, 35, 54, 73 and 10, 13, 19, 29, 39; author ratios reproduced to 4 digits; forced-constraint ratios 0.4154 ..
+      0.3829 and 0.2970 .. 0.2471; Pr[Bin(n, t/n) >= t] in [0.516, 0.543].
+  f180: 10.17, 11.58, 12.98, 14.37 at l = 1 for both p (author: 10.2, 11.6, 13.0, 14.4).
+  Author scripts: r1254 rerun, output identical; r1251, r1253 need mpmath (absent), r1249, r1250 need numpy (absent).
+Verdict: second AI audit: no gap found (R311, R312 conditional on LV1 / LV2 / LVk; R313, R314, R315); five MINOR points, written
+into the proof file (run 80 revision).
+A later pass should look at: LVk with explicit K_k in the literature (p-biased); the n = 6 tables of r1249 / r1250; whether the
+K4 ratio (D_2 + D_3)/defect really tends to 1 (0.745 at a = 0.02, n = 5: slow); Rossman / CCC 2025 statements as quoted; the
+missing-set against U-layer comparison left open in Section 113 (item 68).
+

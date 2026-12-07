@@ -4339,7 +4339,7 @@ only). Let I = sum_e Inf_e(g) (total influence at p). Then
   (b) D_3 = (1 - p')^3 (a^3 - 3a^5 + 2a^6) sigma^(-3) sum_{triangles T} ghat(T), and
       N |D_3| <= C_2 kappa^3 I log(e n^2 / I) / (p(1 - p) sqrt(n)).
 So the whole order-a^3 part of the defect satisfies the RCH-type condition N |D_2 + D_3| <= tau (1 + Delta I) once
-sqrt(n) >= C' kappa^3 log n / (tau Delta) (for I >= n^(-K)), for every monotone g, not only star-local ones.
+sqrt(n) >= C' kappa^3 log n / (tau Delta) (for I >= n^(-K)), for every monotone g, not only star-local ones. [Auditor, run 80: the restriction I >= n^(-K) is not needed, see item 1 of the run 80 revision.]
 Proof. (a) The cherry coefficients at v sum to (sigma^2/2) phi_v''. Conditioning on the pairs outside star(v), phi_v'' = E_y phi_{g_y}''
 with g_y monotone on M = n - 1 bits; PL1 (R309) gives |phi_{g_y}''| <= C sqrt(M) F(phi_{g_y}')/sigma^2, F(x) = x sqrt(log(eM/x)); F is concave
 and increasing on (0, M], so |phi_v''| <= C sqrt(n) F(I_v)/sigma^2 with I_v the star influence; sum_v I_v = 2I and Jensen over the n
@@ -4382,7 +4382,7 @@ vertices with k edges number at most n^(v - 2) C(E_v, k - 1) v! (choose the v - 
 pairs among the v vertices); distinct S give distinct Fourier sets S - e of h_e. Cauchy-Schwarz and LV(k-1):
 |sum_S hhat_e(S - e) m(S)| <= (2(1 - p'))^k a^v sqrt(n^(v - 2) C(E_v, k - 1) v!) sqrt(K_{k-1}) Inf_e log^((k-1)/2)(e / Inf_e).
 Sum over e: sum_e Inf_e log^s(e/Inf_e) <= I (log(eN/I) + s)^s for 0 <= s (split the e with Inf_e >= e^(-s) where F_s(x) = x log^s(e/x) is
-concave, use Jensen there, and bound the others by e^(-s) s^s... absorbed in the (log(eN/I) + s)^s form). Multiply by N a^v =
+concave, use Jensen there, and bound the others by e^(-s) s^s... absorbed in the (log(eN/I) + s)^s form). [Auditor, run 80: the inequality is true, a complete one-line proof is in item 2 of the run 80 revision at the end of the file.] Multiply by N a^v =
 kappa^v n^(2 - v)(1 + o(1))/2 and by n^((v - 2)/2). []
 What remains of C1249 (uniformity in v). The constant B_v(p) grows like exp(O(v^2)) (the sum over k <= C(v,2) edge subsets and the level-k
 constants), against the gain (kappa / sqrt(n))^v n. Summing Lemma RV over 4 <= v <= v_0 is fine while v_0^2 (log log n + O(1))
@@ -4399,13 +4399,13 @@ about log n / log log n vertices.
 U-expansion (exact, no centering). Expanding mu_{q_K} around p' instead of p (q_e = p' + (1 - p') 1[e subset of K]) and Mobius-inverting over
 vertex sets: Pr_planted[g] = sum_U a^|U| Dpsi(U), Dpsi(U) = sum_{S spans exactly U} ghat_{p'}(S) ((1 - p')/sigma')^|S|, so
 defect = [a^2 (1 - p') phi'(p') - (phi(p) - phi(p'))] + sum_{v >= 3} L_v, L_v = a^v sum_{|U| = v} Dpsi(U). The first bracket is
-O(a^4 sup |phi''|), small by PL1 at M = N (N * bracket <= C kappa^4 I sqrt(log)/(n p(1-p))); the proof of Lemma RV (R312) applies
+O(a^4 sup |phi''|), small by PL1 at M = N (N * bracket <= C kappa^4 I sqrt(log)/(n p(1-p))) [Auditor, run 80: the sup is over [p', p] and I is taken at one density; the comparison needs Lemma WR at M = N, see item 3 of the run 80 revision]; the proof of Lemma RV (R312) applies
 verbatim to each L_v (it only uses the count n^(v-2) of sets containing a pair and spanning v vertices, and |a^v| moments).
 Trivially |Dpsi(U)| <= 2^|U| (alternating sum of values in [0,1]), so N sum_{v >= t} |L_v| <= N sum_{v >= t} (2 e kappa / v)^v, negligible
-for t >= 2 e^2 kappa + 3 ln n. Lemma RV is summable only up to v_0 = c log n / log log n. Gap: v in [c log n / log log n, 2 e^2 kappa].
+for t >= 2 e^2 kappa + 3 ln n. Lemma RV is summable only up to v_0 = c log n / log log n. Gap: v in [c log n / log log n, 2 e^2 kappa]. [Auditor, run 80: upper end 2 e^2 kappa + 3 ln n.]
 The gap is genuine (F178). Milestone B needs the planted clique to be a clique that the random graph does not have: k >= t(n, p),
 t(n, p) = least t with E #K_t(G(n, p)) <= 1/n. The monotone function g = CLIQUE_t then has Pr_planted[g] >= Pr[Bin(n, a) >= t] and
-Pr_random[g] <= 1/n, so (SPR) at scale tau/N for this g forces N Pr[Bin(n, kappa/n) >= t] <= tau + N/n.
+Pr_random[g] <= 1/n, so (SPR) at scale tau/N for this g forces N Pr[Bin(n, kappa/n) >= t] <= tau + N/n. [Auditor, run 80: plus tau Delta I(g), negligible here; the kappa_max below is computed with the stronger normalisation N Pr <= 1, not with this constraint, see item 4 of the run 80 revision. The conclusion at kappa >= t is not affected.]
 Computation (experiments/s41/r1251_clique_constraint.py, r1251_out.txt): kappa_max = largest kappa with N Pr[Bin(n, kappa/n) >= t] <= 1:
 p = 0.5: t = 17, 23, 35, 54, 73 and kappa_max/t = 0.2471, 0.2382, 0.23, 0.2283, 0.2272 at n = 1e3, 1e4, 1e6, 1e9, 1e12
 (kappa_max/ln n about 0.58 to 0.61); p = 0.25: kappa_max/t = 0.1387, 0.1252, 0.1125, 0.1098, 0.1083 (kappa_max/ln n about 0.15 to 0.20).
@@ -4429,7 +4429,7 @@ L_v(T) = a^v p'^|E_T| sum_{U subset X_T, |U| = v} sum_{U' subset U} (-1)^(|U| - 
 (b) For a monotone DNF A = OR_{j in [L]} T_j: Dpsi_A(U) = sum_{nonempty J subset [L]} (-1)^(|J|+1) Dpsi_{T_J}(U), T_J = AND_{j in J} T_j,
 so Dpsi_A(U) = 0 unless U subset of X_J for some J; the layers of A above max_j |X_j| come only from unions of supports.
 (c) For a clique indicator [X] (all pairs of a vertex set X present), sum_{v >= 2} L_v([X]) = E_K p'^(C(|X|,2) - C(|X cap K|, 2)) - p'^C(|X|,2),
-and the part with v >= 3 is at most Pr[|X cap K| >= 3] p'^(C(|X|,2) - C(|X|,2)) <= C(|X|, 3) a^3.
+and the part with v >= 3 is at most Pr[|X cap K| >= 3] p'^(C(|X|,2) - C(|X|,2)) <= C(|X|, 3) a^3. [Auditor, run 80: the exponent is 0 as printed; the part can be negative, and the bound C(|X|,3) a^3 holds in absolute value, see item 5 of the run 80 revision.]
 Proof. (a) The forced pairs that matter are E_T cap E(K) = E_T cap E(K cap X_T); Mobius transform of a function of K cap X_T vanishes
 off subsets of X_T. (b) 1 - prod_j (1 - T_j) = sum_J (-1)^(|J|+1) T_J pointwise, then take conditional expectations and Mobius
 transforms (linear). (c) Direct from (a) with the binomial law of |X cap K|. []
@@ -4519,3 +4519,45 @@ Computations r1245-r1254. Status of (SPR) at milestone-B scale: low layers prove
 high layers = C1252, open, provably beyond Fourier methods (F178) and beyond the standard approximation method (F180); hypothesis (S)
 and precise LVk constants still open. Item 68 opened on C1252.
 Bearing: direct (the obstruction to milestone B via (SPR) is now located in one conjecture, with two standard techniques excluded).
+
+## Auditor revision (2026-12-07, second AI audit, run 80: Sections 109 to 114, rounds 1249 to 1254)
+Scope: Sections 109 to 114 (R311 Theorem MV3 with Lemma EXP, R312 Lemma RV, F178, R313 Lemma MONL, F179, C1252, R314 Lemma CID,
+R315 Lemma PLK, F180). Original text unchanged except for six bracketed annotations (Sections 109, 110, 111 (three), 112). No GAP
+and no ERROR found; five MINOR points, each with a complete argument below. Author scripts need numpy / mpmath and were not
+rerun, except r1254 (identical output); the numbers of r1251 and r1253 were recomputed independently and agree; the n = 6 values of
+r1249 and r1250 were NOT recomputed (the same identities were checked at n = 5). Script:
+audits/scripts/audit_r1249_r1254_vertex_layers.py. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 80.
+1. Section 109, last sentence of Theorem MV3. The condition I >= n^(-K) can be dropped: for I < 1, I log(e n^2 / I) <=
+   3 I log n + 1/e, so N |D_2 + D_3| <= C kappa^3 (3 I log n + 1) / (p(1-p) sqrt(n)) <= tau (1 + Delta I) once
+   sqrt(n) >= C' kappa^3 log n / (tau min(1, Delta)).
+2. Section 110, the sum over e in the proof of Lemma RV. Claim: for x_e in (0, 1], I = sum_e x_e, s >= 0:
+   sum_e x_e log^s(e / x_e) <= I (log(eN/I) + s)^s. Proof: H(x) = x (log(e/x) + s)^s satisfies H >= x log^s(e/x) and, with
+   w = log(e/x) + s, H''(x) = -(s w^(s-2) / x)(w - s + 1) = -(s w^(s-2) / x)(log(e/x) + 1) < 0 on (0, 1]; Jensen for H gives
+   sum_e H(x_e) <= N H(I/N) = I (log(eN/I) + s)^s. [] The '+ s' is necessary: without it the inequality fails (x log^s(e/x) is
+   not concave near 1 for s > 2); the script finds violations of the plain form on random vectors.
+3. Section 111, the first bracket and 'verbatim'. The bracket is -(1/2)(p - p')^2 phi''(q*) for some q* in [p', p], and the proof of
+   RV applied to L_v gives the influence at p', while the allowance of (SPR) uses I = phi'(p). Lemma WR (Section 108) with M = N
+   on the window [p', p] of length (1 - p') kappa^2 / n^2 gives |sqrt(u(q)) - sqrt(u(p))| <= eta := C kappa^2 / n, u = log(eN/phi'),
+   hence phi'(q) <= phi'(p) exp(2 eta sqrt(u(p))): for I >= n^(-K) the factor is 1 + O(kappa^2 sqrt(log n) / n), and for I < n^(-K)
+   one has sup phi' <= e N n^(-K (1 - o(1))), so that N * bracket and the L_v bounds are below tau for K >= 4. So both statements hold, conditional on LV1 on
+   [p', p] (the same hypothesis as R309, R310).
+4. Section 111, F178. The argument forces Pr[Bin(n, kappa/n) >= t] <= 1/n + tau (1 + Delta I(g)) / N with I(CLIQUE_t) <=
+   C(t,2) E#K_t / p <= t^2 / (2 p n). The table uses the normalisation N Pr <= 1 (a different, stronger requirement). With the
+   forced constraint (tau = 1) the auditor finds kappa_max / t = 0.4154, 0.4026, 0.3904, 0.3856, 0.3829 (p = 0.5) and 0.2970,
+   0.2770, 0.2570, 0.2507, 0.2471 (p = 0.25) at n = 1e3, 1e4, 1e6, 1e9, 1e12, instead of 0.2471 ... 0.2272 and 0.1387 ... 0.1083
+   (these are reproduced exactly for N Pr <= 1). At kappa = t, Pr[Bin(n, t/n) >= t] is between 0.516 and 0.543 in all ten cases, so
+   the defect of CLIQUE_t is at least 0.5 and F178 stands. To get a constraint at scale 1/N from the same argument, take
+   t'' = least t with E#K_t <= 1/N^2 instead of 1/n.
+5. Section 112, Lemma MONL (c). sum_{v >= 3} L_v([X]) = sum_{j >= 3} Pr[|X cap K| = j] (p'^(C(x,2) - C(j,2)) - p'^C(x,2))
+   - C(x,2) a^2 (1 - (1 - a)^(x-2)) p'^(C(x,2) - 1) (1 - p'). The first term lies in [0, Pr[|X cap K| >= 3]] and the second in
+   [-3 C(x,3) a^3 p'^(C(x,2)-1)(1 - p'), 0], and 3 p'^(C(x,2)-1)(1 - p') <= 3 p'^2 (1 - p') <= 4/9 for x >= 3. So the signed sum
+   is at most Pr[|X cap K| >= 3] <= C(x,3) a^3 and its absolute value is at most C(x,3) a^3 (registry wording of R313 is right in
+   absolute value). Checked on 300 parameter triples (max ratio 0.9928).
+6. Not errors, recorded for the reader. (i) In Section 113 the first display is an equality (D(W) implies D(Y) and D(R)).
+   (ii) Lemma PLK does not use independence of K and W, only W subset of G and Y_0 subset of S for all S. (iii) F180 (b) is
+   elementary: L^2 p^(l+1) >= (2 ln(1/eps))^(2l) (l!)^2 p^(1-l) >= (6 ln N)^2 > 1 for every l >= 1; it excludes this particular
+   balance of truncation against robust-sunflower plucking, not every approximation scheme. (iv) LVk for all k (with K_k of
+   growth exp(O(k log k))) and the statements quoted from the literature in Sections 111 and 114 were not checked against
+   sources.
+Verdict: second AI audit: no gap found (R311, R312 conditional on LV1, LV2, LVk; R313, R314, R315 unconditional). Not PROVEN:
+this is an AI audit of the same family as the author.
