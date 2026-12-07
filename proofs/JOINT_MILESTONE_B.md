@@ -200,3 +200,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-07 round 1311 (Claude): G2 scaling: non-cancelling at v_0 = 5 (n = 40..80), cancelling at v_0 = 7: composition order loss; C1299 (v_0 must exceed t(k+2) with k simultaneously active independent statistics).
 - 2026-12-07 round 1312 (Claude): G4 (three statistics at one vertex) cancels at v_0 = 7; activity probability balances lost order; C1299 refined (polylog loss for deep ANDs).
 - 2026-12-07 round 1313 (Claude): R358-R361 aligned with audit 88 (DEC1'' closes the near-pi gap); Lemma BAL (R362): ANDs of independent degree-type thresholds at one vertex lose no order.
+- 2026-12-07 round 1314 (Claude): item 73 closed. Lemma CUM (R363): small-theta control of triangle counts; remaining window of log width around 1/n (C1300). Item 74: structure of general gates (C1293). pequalnp unchanged.

@@ -908,3 +908,5 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1299 (refined, round 1312): at typical (W, K) the signed tail decomposes over active-threshold configurations at critical vertices, each contributing O(polylog) times the single-threshold signed tail (activity probability r_i/sigma_i balances the lost order sigma_i/r_i), so C1282 holds with a polylog-relaxed tau; the rank of the active statistics governs the order. Evidence: G2 (v_0 = 7 cancels), G4 (v_0 = 7 cancels). Section 172.
 - C1297 (status, round 1313): (b) settled by auditor DEC1'' (audit run 88); (a) the window [theta_1, n^(-1+delta)] remains.
 - C1299 (status, round 1313): proved for ANDs of independent degree-type thresholds at one vertex (R362); open for non-binomial or dependent statistics.
+- C1297 (status, round 1314): (a) narrowed by R363 to C1300.
+- C1300 (round 1314, item 74): for the (conditioned) triangle count, |phi(theta)| <= n^(-2-epsilon) on c/(n log n) <= |theta| <= C sqrt(log n)/n (decoupling over many vertices as in Gilmer-Kopparty). Section 174.

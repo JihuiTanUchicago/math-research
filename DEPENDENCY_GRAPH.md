@@ -792,3 +792,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1311: C1298 resolved as composition loss (v_0 = 7 cancels); C1282 for general circuits <- C1299 (bounded number of simultaneously active independent statistics) + C1293.
 - Round 1312: G4 computation; C1299 refined (probability-weighted accounting); C1282 for general circuits <- C1299 (refined) + C1293 + single-threshold results (R357, R359-R361).
 - R362 (Lemma BAL) <- Moebius product structure + R349 + R356; C1299 for degree-type ANDs <- R362. R360 corrected by auditor DEC1'/DEC1'' (audit 88); C1297 (b) closed.
+- R363 (Lemma CUM) <- Feray-Meliot-Nikeghbali cumulant bound; C1296 (ii) for triangles <- R363 + auditor DEC1'' + C1300; item 73 closed.

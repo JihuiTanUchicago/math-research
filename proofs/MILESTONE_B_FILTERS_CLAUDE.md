@@ -6830,3 +6830,36 @@ Open: C1293 (what count structure a general gate has when restricted to subsets 
 binomial or not independent, and the tau question (polylog losses against tau = (log N)^(o(1))).
 Bearing. Direct: the signed-tail route is now proved for count-threshold gates and their ANDs at one vertex; the general-circuit gap is
 structural (C1293) plus the small-theta window for subgraph counts.
+
+## 174. Round 1314 (item 73, last round): the small-theta window by cumulants (Lemma CUM, R363); pequalnp recheck; closing summary of item 73
+
+Lemma CUM (R363). Let T be the triangle count of G(m, p') (or T plus a linear perturbation with coefficients bounded by O(log n), as after
+conditioning on pairs touching K), sigma^2 = Var T (of order m^4). There is c = c(p') > 0 such that for |theta| <= c / m,
+    |log E e^(i theta T) - i theta E T + sigma^2 theta^2 / 2| <= sigma^2 theta^2 / 4,   hence |phi(theta)| <= exp(-sigma^2 theta^2 / 4).
+Proof. T is a sum of N = C(m, 3) indicators (plus O(m^2) bounded linear terms) with a dependency graph of maximal degree D = O(m) (triples
+sharing a pair; pairs sharing a vertex for the linear part). By the Feray-Meliot-Nikeghbali bound, |kappa_r(T)| <= 2^(r-1) r^(r-2) N D^(r-1) A^r
+with A = O(log n) for the perturbed version. So for r >= 3, |kappa_r| |theta|^r / r! <= C (C' m |theta| log n)^(r-2) m^4 theta^2 e^r / r^2, while
+sigma^2 >= c'' m^4; summing over r >= 3 gives at most sigma^2 theta^2 / 4 once |theta| <= c / (m log n) (c / m without perturbation). []
+Consequence for C1297 (a). With DEC1'' (|phi|^2 <= e^(-c n) + exp(-c min(n, n^2 theta^2)), audit run 88) and CUM, |phi(theta)| <= n^(-C) holds for
+|theta| <= c / (n log n) only where sigma^2 theta^2 >= C log n (i.e. |theta| >= sqrt(C log n) / n^2, so the Gaussian region near theta_1 is fine),
+and for |theta| >= C sqrt(log n) / n by DEC1''. The remaining window is
+    c / (n log n) <= |theta| <= C sqrt(log n) / n,
+a window of logarithmic width around 1/n, where neither the cumulant series (it diverges for n |theta| log n of order 1) nor single-star
+decoupling (its exponent n^2 theta^2 is O(log n)) gives the needed n^(-2-epsilon). This is C1300; it is exactly the range Gilmer and
+Kopparty treat with an additional argument (decoupling over many vertices, exponent of order n^4 theta^2 / polylog), so C1300 is expected to
+hold by their method.
+Literature: Feray, Meliot, Nikeghbali, Mod-phi convergence I: normality zones and precise deviations (Springer Briefs, 2016), bound on
+cumulants for sums with a dependency graph (Theorem 9.8 there; restated as Theorem 34 of 'Mod-phi convergence II', arXiv 1705.10485).
+
+pequalnp recheck (round 1314): FETCH_HEAD 4db4bf9, unchanged since round 1254; no new material.
+
+Closing summary of item 73 (rounds 1305-1314; completes the synthesis of Section 173). Results: R358 (CHF), R359 (MESO, Fourier form
+repaired by audit 88), R360 (DEC1, corrected by auditor DEC1' / DEC1''), R361 (PAR), R362 (BAL), R363 (CUM). Failed / corrected: F191
+(matching conditioning), C1295 (replaced by C1296), C1297 (b) (closed by DEC1''). Computations r1306 (characteristic function), r1308
+(decoupling), r1309 (parity), r1310-r1312 (two- and three-statistic gates G2, G3, G4). Open: C1293 (structure of general gates), C1296/C1300
+(the window of logarithmic width around 1/n for triangle counts), C1299 for correlated statistics (G2, G4 cancel at v_0 = 7 numerically;
+BAL covers independent degree-type thresholds), and the tau question (polylog losses). Status of the route: milestone B <= (H1) + C1282 +
+R295 + R337; C1282 proved for count thresholds with binomial laws and their degree-type ANDs; for triangle thresholds up to C1300; for
+general circuits open (C1293). Item 74 opened.
+Bearing: direct; the probability side of the signed-tail route is nearly complete for count thresholds; the structural side (which
+circuits reduce to count thresholds) is now the main open problem.
