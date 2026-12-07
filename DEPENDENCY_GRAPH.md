@@ -730,3 +730,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R312 <- R311 + LVk; (SPR) for all monotone g <- R311 + R312 + tail of C1249 (v > c log n / log log n).
 - F178: (SPR) = low layers (R311, R312, all monotone g) + high layers (circuit-size dependent; open, average-case monotone clique lower bound at k = Theta(log n)).
 - R313 <- Mobius / inclusion-exclusion; F179; (SPR) <=> R311 + R312 + C1252.
+- R314 <- R301 (SDNF setting) + union bound over exact missing sets; first positive case of C1252 (clique-indicator DNFs of polynomial size).

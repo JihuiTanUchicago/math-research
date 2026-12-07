@@ -2601,3 +2601,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1250 (item 67): R312 (Lemma RV: fixed-v remainder bound); C1249 revised to the tail; computation r1250; MILESTONE_B_FILTERS Section 110; note on ChatGPT round 56.
 - Round 1251 (item 67): F178 (tail of C1249 false for arbitrary monotone g; high layers need circuit size); computation r1251; OPEN_PROBLEMS C1249 status; MILESTONE_B_FILTERS Section 111.
 - Round 1252 (item 67): R313 (Lemma MONL); F179; C1252; MILESTONE_B_FILTERS Section 112.
+- Round 1253 (item 67): R314 (Lemma CID: high missing sets of polynomial-size clique-indicator DNFs negligible); computation r1253; MILESTONE_B_FILTERS Section 113; note on ChatGPT round 57.

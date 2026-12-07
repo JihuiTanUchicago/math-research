@@ -4451,3 +4451,36 @@ fixed, kappa <= C log n: N |sum_{v > c log n / log log n} L_v(m)| <= tau (1 + De
 Section 111, C1252 is equivalent (up to the low-layer bounds) to (SPR) at milestone-B scale.
 Bearing: direct. The remaining step of (SPR) is isolated as a counting statement about polynomial-size monotone circuits on planted
 cliques of logarithmic size; width-based approximation alone cannot give it (F179).
+
+## 113. Round 1253 (item 67): polynomial-size DNFs of clique indicators have negligible high missing sets (Lemma CID, R314); computation r1253
+Setting: binomial planting a = kappa/n, density matching, W ~ G(n, p'), planted Y = W + E(K), random R = W + Z (Z rate a^2 on pairs
+absent from W, Lemma SDNF). D = OR_{t <= L} T_t a monotone DNF; for each term let F_t(W) = T_t - W be its EXACT missing set in W.
+One-sided decomposition. Pr[D(Y)] - Pr[D(R)] <= Pr[D(Y), not D(W)] - Pr[D(R), not D(W)], and {D(Y), not D(W)} is contained in
+the union over t of {F_t(W) subset of E(K)}; given W, Pr[F subset of E(K)] = a^v(F) (all spanned vertices in K). Split by v = v(F_t(W)):
+v = 2 (single pairs) cancels against Z as in SDNF (R301); 3 <= v < v_0 is the low part (relative bounds needed, Sections 108-110);
+the high part is H_{>= v_0}(D) = sum_t sum_{v >= v_0} a^v Pr_W[v(F_t(W)) = v].
+Lemma CID (registered as R314). If every term T_t is a clique indicator [X_t] (|X_t| = x_t, arbitrary sizes), then
+    Pr_W[v(F_t(W)) = v] <= C(x_t, v) p'^(C(x_t, 2) - C(v, 2)),
+and with B_v = max_{x >= v} C(x, v) p'^(C(x,2) - C(v,2)) (B_v <= 1 for v >= v_1(p'), an absolute function of p'),
+    N H_{>= v_0}(D) <= N L sum_{v >= v_0} B_v (kappa/n)^v.
+Hence for L <= N^c and kappa <= n^(o(1)): N H_{>= v_0}(D) <= n^(2c + 2 - v_0 (1 - o(1))) (1 + o(1)), negligible for every fixed
+v_0 > 2c + 2 and superpolynomially small for v_0 -> infinity, uniformly in the term sizes x_t and in kappa up to n^(o(1)), in
+particular at the milestone-B scale kappa >= t(n, p).
+Proof. If F_t(W) spans exactly the vertex set V' (|V'| = v), every pair of X_t not inside V' is present in W: probability
+p'^(C(x,2) - C(v,2)); union over the C(x, v) choices of V'. B_v: with x = v + d, C(v + d, d) p'^(d(2v + d - 1)/2) <= (e(v + d)/d)^d p'^(dv)
+<= 1 once p'^v <= 1/(2ev) (d <= v), and <= 4^d p'^(d^2/2) bounded for d > v. []
+Remark (consistency with F178). CLIQUE_t is an OR of L = C(n, t) = n^(Theta(log n)) clique indicators, so c = Theta(log n) and the
+bound gives nothing: the high-layer obstruction is exactly the super-polynomial number of terms. For polynomial size the high
+missing sets disappear already beyond a constant v_0.
+Computation (experiments/s41/r1253_cid_high.py, r1253_out.txt; x up to 6t): least v_0 with N L sum_{v >= v_0} B_v (kappa/n)^v <= 1, at
+kappa = t(n, p') and 3t: p' = 0.5: L = N: v_0 = 6, 8 (n = 1e4), 6, 6 (1e6), 5, 6 (1e9), 5, 5 (1e12); L = N^2: 9, 11 (1e4), 8, 9 (1e6),
+8, 8 (1e9), 8, 8 (1e12). p' = 0.25: L = N: 6, 7 (1e4), 5, 6 (1e6), 5, 6 (1e9), 5, 5 (1e12); L = N^2: 9, 10, 8, 9, 8, 8, 7, 8. So v_0 is a
+small constant (about 2c + 3 to 2c + 6), far below log n / log log n.
+Gap (what remains for DNFs of clique indicators). The low part 3 <= v < v_0 of this missing-set decomposition is an absolute sum
+(order L kappa^3/n at v = 3) and must be compared with the relative allowance tau (1 + Delta I); R311 / R312 do this for the U-layers,
+which are a different decomposition (U-layers group by vertex sets of Fourier supports, missing sets by vertex sets of exact missing
+pairs). Needed: a version of R311 / R312 in the missing-set grouping, or a proof that the two groupings agree up to negligible terms
+for v < v_0 = O(1). The other direction of (SPR) (random over planted) and the passage from circuits to clique-indicator DNFs
+(approximation errors at scale 1/N) are also open.
+Bearing: direct. First positive case of the high-layer statement C1252: for polynomial-size DNFs of clique indicators the high part is
+negligible (beyond a constant number of vertices), with the exact obstruction being the number of terms.
