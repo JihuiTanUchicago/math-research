@@ -660,9 +660,16 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    count-threshold combination at per-gate error N^(-c-1) under both laws; (ii) the intermediate regime (few gates per pattern, several
    active thresholds) by MDIFF, with computations at larger n; (iii) consistency checks against further monotone tests (spectral-type
    monotone statistics, e.g. thresholds of the number of closed walks). Next pequalnp recheck in round 1334.
-76. ACTIVE from round 1335 (budget 10 rounds, 1335-1344): the clique-size profile scale C1310 by threshold-width methods, jointly with
+76. CLOSED in round 1344 (budget 10 rounds, 1335-1344; summary: Sections 204-205 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R378-R386, F197-F199). Was: ACTIVE from round 1335 (budget 10 rounds, 1335-1344): the clique-size profile scale C1310 by threshold-width methods, jointly with
    the ChatGPT line (ChatGPT results taken as correct). (i) Formulate the clique-size variable as a monotone path in the edge lattice
    (nested planted cliques V_0 < V_1 < ... along a uniformly random vertex order) and transfer the Friedgut-Kalai / Bourgain / Hatami
    width bounds from the p-variable to the clique-size variable; (ii) the constant-clique bound a(v_0 - 1) - a(0) <= polylog (1 + Delta I)/N
    for general polynomial-size monotone circuits ((H1)-type); (iii) consistency checks of C1310 on further circuit families (sorting-network
    thresholds of local statistics, two-level circuits at larger n with higher differences resolved). Next pequalnp recheck in round 1344.
+77. ACTIVE from round 1345 (budget 10 rounds, 1345-1354): the top-window conjecture C1313 (equivalently C1252 at the B' scale) by
+   approximation-method counting, jointly with the ChatGPT line (ChatGPT results taken as correct). (i) State what approximation error
+   suffices on the top window: bound the window mass of m - A by error probabilities of m and A under the planted laws at planted sizes
+   k - C log log n..k only, and compare with the per-gate errors exp(-Omega(l)) of the approximation method at l of order log n;
+   (ii) extend CID (R314) from DNFs of clique indicators to Razborov / Alon-Boppana / Rossman approximators (ORs of clique indicators
+   with sunflower-plucking error terms), bounding their window mass; (iii) consistency checks on explicit circuits (sorting-network
+   thresholds composed with clique indicators). Next pequalnp recheck in round 1354.

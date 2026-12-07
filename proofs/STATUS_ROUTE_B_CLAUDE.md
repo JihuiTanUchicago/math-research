@@ -3185,3 +3185,6 @@ Topic check: VSPEC is the averaged U-expansion of round 1251, an honest rediscov
 
 ## Round 1343 (item 76, round 9/10)
 Topic check: given LAYERS, C1313 is the high-layer conjecture C1252 of round 1252 at the B' scale, localized to the top O(log log n) layers. DNFs of clique indicators satisfy it (CID) and CLIQUE violates it. Item 76 closes the middle layers unconditionally but leaves the core unchanged.
+
+## Round 1344 (item 76 closed)
+Topic check: items 75-76 reduce the route to C1313, the high-layer conjecture of round 1252 at the B' scale localized to the top O(log log n) layers, with LAYERS (R385) as the main new proof. Two registered identities were rediscoveries of Section 111 and are recorded as such. Item 77 attacks C1313 by approximation-method counting.

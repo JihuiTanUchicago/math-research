@@ -8149,3 +8149,59 @@ Self-critique:
 1. The equivalence C1313 <=> C1252 is at the B' scale and for fixed planted size. C1252 was stated at the milestone-B scale with Bin(n, kappa/n) planting, so the comparison is between closely related, not identical, statements.
 2. The DNF computation uses a Poisson model with independent random terms, so structured DNFs (overlapping terms) are not covered beyond CID's one-sided bound.
 3. The synthesis repeats the round-1252 bottom line. A referee would ask what item 76 contributes beyond LAYERS; the honest answer is that it closes the middle layers unconditionally and nothing more.
+
+## 205. Round 1344 (item 76, round 10/10): pequalnp recheck; status table of R368-R386; closing summary of item 76
+
+Topic check: no new external input (pequalnp unchanged). Of the nineteen results of items 75-76:
+- eleven are kept as they stand;
+- two are identities already present in Section 111 in another form;
+- two were corrected or superseded;
+- four are numerical consistency checks.
+The open core of the route is C1313, equivalent to the round-1252 high-layer conjecture C1252 at the B' scale.
+
+pequalnp recheck (/home/claude/ext/pequalnp-proofs, git fetch --depth=1): FETCH_HEAD = 4db4bf9, unchanged since round 1284; no bearing. Next recheck in round 1354.
+
+Status table of items 75-76:
+
+| result | content | status |
+|---|---|---|
+| R368 | closed-walk tests at polylog/N | kept (consistency) |
+| R369 | AND2, one-gate step with explicit errors | kept; its target C1306 is superseded by C1313 |
+| R370 | TAILF, closed form of the tail | kept (audit 91: no gap; c = 0 reading corrected) |
+| R371 | FLIP, absolute depth-free bound | kept as a bound; circular as a route (F195) |
+| R372 | FLIP equivalent to SPR | kept (audit 91: no gap given regularity of I_q) |
+| R373 | NEWTON, tail = extrapolation error | corrected by R377 (symmetry clause) |
+| R374 | K_s circuits at constant density | kept (consistency, model computation) |
+| R375 | INC, increment form | kept; monotonicity route circular (F196) |
+| R376 | profile scales of per-vertex and two-level circuits | kept (consistency) |
+| R377 | NEWTON' for non-symmetric m | kept (replaces the symmetry clause of R373) |
+| R378 | STAR, star-to-random ratio | kept |
+| R379 | VJUNTA | kept |
+| R380 | ORs of rare degree events | kept (consistency, Poisson model) |
+| R381 | ORs of subset clique events | kept (consistency, Poisson model) |
+| R382 | PROJ, projection variance bound | kept |
+| R383 | VSPEC + Corollary CS | identity = averaged U-expansion of Section 111 (rediscovery); Corollary CS new |
+| R384 | route regime above omega; separation | regime = F178 of Section 111 (rediscovery); separation numerics new |
+| R385 | LAYERS | kept, the main new result of item 76 |
+| R386 | top window: DNFs versus CLIQUE; C1313 <=> C1252 | kept (calibration) |
+
+Superseded conjectures: C1306, C1307, C1309, C1310, C1311 and C1312 are all subsumed by C1313 (Sections 200-202). C1308 is a restatement of (SPR) (F195).
+
+Closing summary of item 76. Item 76 set out to prove the profile scale condition C1310 by threshold-width methods.
+- It found that those methods point the wrong way (F197) and that junta approximation is too coarse (F198).
+- It checked every family of polynomial-size circuits it could think of: juntas, rare-event ORs, subset clique ORs, counts of local events.
+- It then reached the exact vertex-span form of the tail (VSPEC). That form turned out to be the averaged U-expansion of round 1251, and the regime statement turned out to be F178.
+- The new and lasting contribution is Lemma LAYERS (R385). At a fixed planted size near the clique number, every layer from 5 to k - O(log log n) is bounded for every Boolean function by a per-layer Cauchy-Schwarz bound. This shrinks round 1251's gap from [c log n / log log n, 2 e^2 kappa + 3 ln n] to a top window of 5 to 19 layers at n up to 1e12.
+- The remaining hypothesis C1313 is C1252 at the B' scale, localized to that window. It is known for polynomial-size DNFs of clique indicators (CID, R314) and fails for CLIQUE itself.
+
+Chain at the close of item 76:
+    milestone B' <= (H1) + C1313 + R295 + R337 + R364 + R385.
+
+Literature (round 1344): no new reference; the pequalnp repository is unchanged.
+
+Bearing on P vs NP. Direct, as a consolidation: items 75-76 cleaned the route down to one localized average-case monotone clique statement (C1313) and corrected the record about what was new. Item 77 attacks C1313 by extending the DNF counting of CID to general approximators.
+
+Self-critique:
+1. Two of the results registered as new (R383 identity, R384 regime) were rediscoveries, which shows that the earlier record (Sections 111-113) was not consulted early enough in item 75. Item 77 must start from Sections 112-113 and C1252 explicitly.
+2. LAYERS relies on Corollary CS with W_v <= 1/4. The table of R385 uses a polylog threshold (ln n)^8 chosen by hand, so the window width is robust only up to O(1) layers.
+3. Item 77's plan (approximators on the top window) inherits the obstacle noted in Section 112: approximation errors exp(-Omega(l)) at precision 1/N force l >= C log n, where approximator terms are clique-sized. Whether the window form relaxes this is the first question to settle, and it may simply reproduce the old obstruction.
