@@ -1974,3 +1974,61 @@ in Section 183: second AI audit: ERROR in the interpretation of the data (annota
 A later pass should look at: whether the author withdraws the 'two regimes' reading in OPEN_PROBLEMS.md; a test of C1306 that
 actually reaches the mean-field regime (m >> 2^|K|) and several n; the robust-sunflower bound against the source.
 
+## Pass of run 90, second part (2026-12-07): Sections 185, 186 (rounds 1325, 1326; R368, R369)
+
+Audited text: Sections 185 and 186 as of commit 6f2b144. Read line by line; both author scripts read and rerun (r1325: identical
+table; r1326 with v_0 = 5 and 7: identical to the table where the script prints the case; the row NA = NB = 16 is not printed by
+the script and was reproduced by the auditor implementation).
+
+Findings.
+- R368, Observation 185.1: ERROR (scaling). Claim: residual dominated by walks with all L vertices in K (order k^L), spread of order
+  Delta L n^(L-1) p^(L-1), hence N adv = O(k^L n^(3-L) / Delta), geometric decrease in L, n^(-Omega(log n)) at L = log n.
+  Refutation: density matching cancels the walks with one planted pair only; L-cycles with three consecutive vertices in K and
+  L - 3 outside number about k^3 n^(L-3) / 2 and gain a factor (1 - p^2) / p^2; they dominate k^L when k << n. The spread is
+  Delta dE/dp = Delta n^L p^(L-1) / 2 for the cycle count. So the proxy is Theta(k^3 / (Delta n)) for each fixed L. Exact computation
+  (cycle part of tr(A^L); enumeration of the (L-1)!/2 cycles by the number of vertices in K):
+        L = 3: proxy = 69.35, 26.67, 10.4, 4.06 at n = 200, 1000, 5000, 20000 (author: 69.3, 26.7, 10.4, 4.06); / (k^3/(Delta n)) = 0.28 to 0.30
+        L = 4: 55.64, 20.4, 7.845, 3.05 (author, all closed walks: 55.1, 20.4, 7.84, 3.05); 0.22 to 0.23
+        L = 5: 54.38, 20.28, 7.833, 3.049; 0.22 to 0.23       claimed order k^5 n^(-2) / Delta = 355, 40.8, 4.75, 0.607
+        L = 6: 53.75, 20.23, 7.83, 3.048; 0.22 to 0.23        claimed order k^6 n^(-3) / Delta = 30.2, 0.858, 0.0247, 0.000911
+  The ratio proxy / claimed order grows like n / k^2 (L = 5) and (n / k)^2 / k (L = 6): the O-bound is false for L >= 5. Conclusion for
+  fixed L unaffected (proxy -> 0, below the edge-count scale). Not covered by the auditor either: the non-cycle closed walks for
+  L >= 5, L growing with n, the passage from the mean-shift proxy to an actual threshold advantage.
+- R369, Lemma AND2:
+  * Statement and proof: OK. w(x, y) = sum_c b_C(c) b_A(theta_1 - x - c) b_B(theta_2 - y - c); the differences act on b_A, b_B;
+    first bound by sup norms; second by sup b_C and Cauchy-Schwarz; s_A^(-(j_1+1)) s_B^(-(j_2+1)) <= s^(-J) and
+    s_A^(-(j_1+1/2)) s_B^(-(j_2+1/2)) <= s^(-(J-1)); MDIFF with t = 2 kills 2J < v_0. The norm bounds follow from BIN-DIFF on
+    |z| <= sigma / 4 and from the trivial bound 2^j max b outside, for j <= c sigma^2 / log sigma: this range and sigma >= 1 are
+    hypotheses that the statement does not list (MINOR).
+  * Reading, near-locked regime: GAP, repaired. For s = O(1) BIN-DIFF does not apply beyond j <= s^2 / 4 and the J-sum does not
+    decay; with |K| <= L = O(log n) the constant is not polylogarithmic (terms up to C(Phi, j + 1) with Phi of order L^2).
+    Repair: |sum_r w Tail| <= 2^(v_0) C(|K|, v_0) Pr[1 <= r_1 <= R_1] <= 2^(v_0) C(|K|, v_0) C(|K|, 2) sup b_(A+C)
+    <= polylog / max(s_A, s_C) (sup of a convolution <= min of the sups; sup of a binomial pmf <= C / sigma). The MDIFF route keeps
+    polylog constants when s >= C L^2: term ratio C Phi_max / s per unit of J.
+  * Missing case s_A = 0 < s_B: MINOR, supplied (Leibniz rule; computation NA = 0, NB = NC: signed x s^2 = -10.6, -16.2, -7.83,
+    -2.38 at NC = 64 to 4096 for v_0 = 5, decaying like the generic case).
+  * Table, 'locked: decays': ERROR of generality. Moebius degree of min(Phi_1, Phi_2 - c) for P_1 = {0..6}, P_2 = {1..7}: 3 at
+    c = 0 (identity min = C(m, 2) + m x_0 x_7), 8 at c = 1, 2; Tail_5 = 0, 35, 4; Tail_7 = 0, 0, 9. Locked with offset 1, v_0 = 5:
+    signed x s_C -> 13.9 = 35 / sqrt(2 pi); offset 3: -34.7 (v_0 = 5), -16.7 (v_0 = 7); offset 1, v_0 = 7 decays (Tail_7 = 0).
+  * Near-locked saturation confirmed up to NC = 262144: 4.12 (NA = NB = 4, v_0 = 5), -0.256 (v_0 = 7), -0.913 (NA = NB = 16, v_0 = 7),
+    -3.98 (NA = NB = 16, v_0 = 5).
+  * The terms with one gate already satisfied (r_1 <= 0 < r_2) and the allowance of the AND gate are not treated in the lemma;
+    'C1282 holds for AND/OR of two edge-count thresholds in all overlap regimes' therefore also uses R357 for those terms and an
+    allowance of order tau Delta / s_C that the text does not derive (not verified by the auditor).
+
+Tests.
+    cd experiments/s41; python3 r1325_closed_walks.py; python3 r1326_and2.py 5; python3 r1326_and2.py 7     (3 s each; as in the text)
+    python3 audits/scripts/audit_r1325_r1326_walks_and2.py cycles      (output: the 16 lines summarized above)
+    python3 audits/scripts/audit_r1325_r1326_walks_and2.py and2        (0.3 s)
+        v_0 = 5: generic x s^2: -6.62, -5.85, -2.08, -0.571; locked c0=0 x s_C: -2.27, -0.766, -0.207, -0.0527, -0.0132, -0.00332;
+                 locked c0=1: 4.61, 10.9, 13.1, 13.8, 13.9, 13.9; locked c0=3: -19.5, -30.1, -33.5, -34.4, -34.6, -34.7;
+                 near-locked 4: -0.51, 2.58, 3.71, 4.02, 4.1, 4.12; near-locked 16: -4.83, -4.37, -4.09, -4.01, -3.98, -3.98
+        v_0 = 7: generic: -4.14, -1.69, -0.604, -0.168; locked c0=0: -0.722, -0.149, -0.0356, ...; locked c0=1: -0.864, -0.162, ... (decays);
+                 locked c0=3: -10.6, -14.8, -16.2, -16.6, -16.7, -16.7; near-locked 4: -0.996, -0.426, -0.297, -0.266, -0.258, -0.256;
+                 near-locked 16: -1.06, -0.922, -0.913, -0.913, -0.913, -0.913; semi-locked: -6.61, -1.52, -1.18, -0.439
+      (float binomial weights; NC = 256 to 262144 for the locked rows, 64 to 4096 for generic and semi-locked.)
+Verdict: R368: second AI audit: ERROR in the stated scaling (corrected statement in the annotation; conclusion for fixed L stands).
+R369: lemma: second AI audit: no gap found; Reading (near-locked regime, polylog constants): second AI audit: gap repaired.
+A later pass should look at: the truncated Moebius bound of Section 164 as used in the repair (reread its proof); the allowance of
+an AND gate; closed walks at L growing with n; whether the registry rows R368, R369 are corrected by the author.
+
