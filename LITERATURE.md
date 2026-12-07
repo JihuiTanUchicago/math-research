@@ -727,3 +727,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1418: no new reference.
 
 - Round 1419: no new reference (covering designs used only as an explicit construction).
+
+- Round 1420: no new reference.

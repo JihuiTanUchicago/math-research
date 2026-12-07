@@ -991,6 +991,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1344 (new, round 1417, refines C1343): split at t = k/2: for t <= k/2, gamma_A <= C^t (data C about 1.5 per shared vertex); for t > k/2 forced overlap gives Razborov-type weights; with W <= n^(o(1)) this would give adv <= n^(-2+o(1)) p^(-1) + S^(O(1)) n^(-Omega(k)). Section 278.
 - C1345 (new, round 1418, refines C1344): the small-t part is irrelevant for real detectors (R461); needed: the forced-overlap part T_large lost by the approximation is at most S^(O(1)) L^2 [k]_(l+1)/[n]_(l+1) (Razborov counting in the forced-overlap regime). Section 279.
 - C1346 (new, round 1419, refines C1345): small-t switches of approximated circuits are paid by local false positives (approximator term, C1329); large-t switches by Razborov-type AND errors (C1345). Open: union over perturbations X + E(A) in (a). Section 280.
+- C1347 (new, round 1420): C1346 (a) is reduced to C1329 by Lemma FP (R463); with C1345 this gives S >= n^(Omega(log n)) for k = ln n. Open: C1329 and C1345. Section 281.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

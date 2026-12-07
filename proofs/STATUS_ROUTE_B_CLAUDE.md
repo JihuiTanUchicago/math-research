@@ -3413,3 +3413,6 @@ Topic check: the canonical clique detector never switches through a few input pi
 
 ## Round 1419 (item 84, round 5/10)
 Topic check: some exact detectors do switch through a single input piece, but only when X already contains an almost complete copy of K, which is superpolynomially rare for k = ln n; for circuits that err, cheap switches are exactly their local false positives (R462). This ties the cheap channel to the approximator term and the expensive channel to Razborov counting, the two halves of the main open statement (C1346).
+
+## Round 1420 (item 84, round 6/10)
+Topic check: the cheap background channel is bounded, with no loss, by the approximator's own advantage, which is about n^(-2) per expected term unless the terms overlap heavily (R463). So the whole background question of items 82-84 collapses into the overlap condition C1329, and the remaining lower-bound content is Razborov's counting in the forced-overlap regime (C1345).

@@ -11127,3 +11127,38 @@ Self-critique:
 1. (iv) bounds small-t switches by false positives on perturbed graphs X + E(A); relating these to the unperturbed approximator advantage (C1329) needs a union over the possible A, which was not done.
 2. The asymptotic claim (iii) is a first-moment estimate; the overlap terms were bounded only in order of magnitude.
 3. At the simulated sizes the Bin tail is 0.47 to 0.84, so the data do not show the superpolynomial decay, only the inequality.
+
+
+## Section 281 (round 1420, item 84 round 6/10): Lemma FP: the small-t channel is at most the approximator's own advantage, which at threshold density is at most (1 + Delta/mu) mu n^(-1.7..-2); C1346 (a) reduces exactly to the overlap condition C1329 (R463, C1347)
+
+Lemma FP (R463, proved).
+(i) Exact monotone reduction. Let C~ be the approximated circuit (monotone; after approximation an OR of cliques on at most l vertices). For every set A of l-sets inside K, X + E(A) is a subgraph of Y = X plus the clique on K, so C~(X + E(A)) = 1 implies C~(Y) = 1. Hence
+P[exists A with |A| <= t0, C~(X + E(A)) = 1, C~(X) = 0] <= P[C~(X) = 0, C~(Y) = 1] = adv(C~),
+with no loss and no union over A: the small-t channel of C1346 (a) is bounded by the approximator's own advantage.
+(ii) By PIV (R437), adv(C~) <= sum_(a <= l) [k]_a/[n]_a E[N_a(C~)] (the minimal switching sets of an OR of cliques on at most l vertices have at most l vertices), and by MIX (R439) for an OR of l-cliques with mean mu and dependent-pair sum Delta,
+adv(C~) <= (1 + Delta/mu) mu rho(l), rho(l) = sum_(a=2..l) C(l,a) [k]_a/[n]_a p^(-C(a,2)).
+(iii) Computation (experiments/s41/r1420_falsepos.py, exact arithmetic in log scale, threshold density C(n,k) p^(C(k,2)) = 1, k = ln n):
+
+| bits of n | k | l | log10 p | log10 rho(l) | dominant a | rho(l) as power of n |
+|---|---|---|---|---|---|---|
+| 64 | 44 | 11 | -0.839 | -32.68 | 2 | n^-1.70 |
+| 64 | 44 | 22 | -0.839 | -32.05 | 2 | n^-1.66 |
+| 64 | 44 | 33 | -0.839 | -31.69 | 2 | n^-1.65 |
+| 256 | 177 | 44 | -0.855 | -145.80 | 2 | n^-1.90 |
+| 256 | 177 | 88 | -0.855 | -145.20 | 2 | n^-1.89 |
+| 256 | 177 | 133 | -0.855 | -144.84 | 2 | n^-1.88 |
+| 1024 | 710 | 178 | -0.863 | -605.75 | 2 | n^-1.97 |
+| 1024 | 710 | 355 | -0.863 | -605.15 | 2 | n^-1.97 |
+| 1024 | 710 | 532 | -0.863 | -604.80 | 2 | n^-1.96 |
+
+The pair term a = 2 dominates for every l up to 3k/4, so rho(l) = n^(-2+o(1)) p^(-1) uniformly in l.
+(iv) Consequence: the small-t channel is at most adv/2 unless (1 + Delta/mu) mu >= n^(1.65..1.97)/2. Since P[C~(X) = 1] >= mu/(1 + Delta/mu) (second moment), a large mu with small Delta/mu makes the approximator a false positive on the null side, which the approximation method already counts; so the only way the small channel can matter is Delta/mu >= n^(0.8..1), i.e. heavily overlapping approximator terms, which is exactly the regime excluded by the overlap condition C1329 (local overlap up to n^(1 - O(1/k)) is harmless, R439).
+
+C1347 (consolidation). Under C1329, the small-t channel of every approximated circuit is at most n^(-0.65+o(1)) at threshold density; together with C1345 (Razborov counting in the forced-overlap regime) this gives the planted-clique lower bound S >= n^(Omega(log n)) for k = ln n. Item 84 has thus reduced C1341 to C1329 plus C1345.
+
+Bearing on P vs NP. Structural: the background-driven channel, the subject of items 82 to 84, is now bounded by the approximator's own advantage through a one-line monotonicity argument, and that advantage is n^(-2+o(1)) per expected term unless the terms overlap heavily. What remains is the classical Razborov error counting in the forced-overlap regime and the overlap condition C1329, both stated as single conjectures.
+
+Self-critique:
+1. rho(l) is the MIX bound per unit mu; the factor (1 + Delta/mu) is exactly the C1329 quantity, so (iv) is a reduction, not a proof.
+2. The false-positive argument in (iv) presumes that null-side false positives of the approximator are charged elsewhere in the method; within this file the null side has not been re-derived under the planted law.
+3. The table fixes k = ln n; for k = (ln n)^2 the pair term changes through p and was not recomputed.

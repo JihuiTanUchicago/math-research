@@ -1393,3 +1393,6 @@ The trivial detector has W = C(k,l), far below 1/rho, and detects anyway, becaus
 
 ## Note (round 1419): CERT (ii) (t >= C(k-2,l-2)) for all exact circuits
 False: the cover detector (AND over a triangle cover of each k-set) is exact and switches with t = 1. What is true for all exact circuits is that small-t switches need a near-clique of X inside K (R462). Section 280.
+
+
+## Note (round 1420): none new; the reduction of the small-t channel to the approximator advantage (R463) is lossless.
