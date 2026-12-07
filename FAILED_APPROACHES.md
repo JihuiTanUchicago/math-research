@@ -1112,3 +1112,8 @@ the number of distinct in-K patterns per kernel, not the pair-degree; see C1269.
 
 ## F184 (round 1271): bounding the Section 123 union (all sets V(F_t(W)) inside E(K)) for DNFs with heavy pairs (item 69)
 For DNFs with a heavy pair inside K the Section 123 event (union over all candidate repair sets, not only minimal ones) can have probability (1 - p') a^2 (F182's DNF, audit run 82); arguments for heavy pairs must use the minimal-repair event of Section 121. R331 restricted accordingly.
+
+## F185 (round 1277): union bound over heavy configurations inside K for type-(B) repairs (item 70)
+With at most M = L C(s,2)/d heavy pairs (d = n^(1/2-eps)), the expected number of 2-edge heavy configurations inside K is about M^2 a^4 or
+M Delta_H a^3, which is >= 1 for polynomial-size DNFs with N^2 or more terms. Heavy structure inside K is not rare; type-(B) repairs must be
+controlled through the failure of D (C1277), not through rarity.

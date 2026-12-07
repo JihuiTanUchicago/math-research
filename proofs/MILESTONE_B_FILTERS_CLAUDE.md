@@ -5235,3 +5235,22 @@ exp(-c sum_{h present} nu_h)); for terms with several heavy pairs the Janson wei
 present (probability p'^(#heavy(t)) under P), so E_P exp(-X) with X = sum_t 1[heavy(t) inside P] p'^|light(t)| is not a product over heavy
 pairs; a Harris / FKG argument for E_P exp(-X) (X increasing in P) or a further cluster expansion over shared heavy pairs is needed.
 Bearing: direct. (H2) for DNFs is now reduced to type (B) repairs through heavy pairs of degree > n^(1/2 - eps).
+
+## 137. Round 1277 (item 70): heavy configurations inside K are not rare (F185); reduction of C1276 to an exponential-moment inequality over the heavy pattern (C1277)
+Attempt (from round 1276). Heavy pairs (degree > d = n^(1/2 - eps)) form a graph G_H with at most M = L q / d edges. A type-(B) term with >= 2 absent
+heavy pairs inside K forces K to contain the >= 3 vertices of a 2-edge subgraph of G_H; union-bound over such subgraphs.
+Why it fails (F185). M can be as large as N^c n^(-1/2 + eps + o(1)); two disjoint heavy edges inside K have expected count about M^2 a^4 =
+n^(4c - 1 + 2 eps - 4 + o(1)) kappa^4, and a heavy path of length 2 about sum_v deg_H(v)^2 a^3 <= M Delta_H a^3; both are >= 1 for c >= 2
+(polynomial-size DNFs with N^2 terms already allow this). So heavy configurations inside K occur with probability bounded away from 0 in
+general, and the bound must come from the failure of D, not from the rarity of heavy structure.
+What does hold (calibration). Discard terms with >= j_0 = 2c + 5 vertices in K (R335 (1)). For the remaining type-(B) terms t, with j = |V(t) cap K|
+and h_in(t) <= C(j_0, 2) absent heavy pairs inside K, the activity weight (heavy pairs inside K absent, all other pairs of t outside E(K) present)
+is at most (1 - p')^(h_in) p'^(|t| - |t cap E(K)|) <= p'^(-C(j_0, 2)) p'^|t|, i.e. within a CONSTANT factor of the weight with which t enters
+Janson's inequality for D^P once all its heavy pairs are present. So the activity is controlled by the same weights that drive failure; the
+only obstruction is that failure is computed under P (all heavy pairs of t present), activity under the complementary event for the heavy
+pairs inside K.
+Conjecture C1277 (replaces C1276 for multi-heavy terms). With X(P) = sum over terms t with heavy(t) inside P of p'^|light(t)| and Y(P) the
+expected number (over light pairs and K) of type-(B) active families with union >= v, E_P[exp(-c X(P)) Y(P)] <= n^(-4 - Omega(1)). Both factors are
+monotone in P in opposite directions for the heavy pairs outside K and in the same direction for those inside K; the proof should
+condition on the heavy pairs inside E(K) (at most C(|K|, 2) of them) and apply Harris to the rest.
+Bearing: direct (negative for the union-bound route; positive reduction to one exponential-moment inequality).
