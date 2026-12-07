@@ -833,3 +833,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1338: R379 + Poisson model -> R381; C1311 (dichotomy) -> C1310 (proposed mechanism).
 
 - Round 1339: Efron-Stein + R378 -> R382 (PROJ); R382 + local limit law -> spread side of C1311 for thresholds of counts.
+
+- Round 1340: R377 + p-biased Fourier -> R383 (VSPEC, Corollary CS); C1282 (averaged) <=> C1312 (high-span spectrum at spans >= omega(n,p)); C1306, C1307, C1309-C1311 subsumed (low spans unconditional by Corollary CS); F199.

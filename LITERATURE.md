@@ -564,3 +564,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1338: Bollobas, B. and Erdos, P. (1976) and Barbour-Holst-Janson (1992) for clique counts near the clique number; no new reference.
 
 - Efron, B. and Stein, C., The jackknife estimate of variance, Ann. Statist. 9 (1981) 586-596. Cited in round 1339 (Lemma PROJ).
+
+- O'Donnell, R., Analysis of Boolean Functions (Cambridge 2014), Ch. 8 (p-biased Fourier); Razborov, A. A., Lower bounds on the monotone complexity of some Boolean functions (1985); Alon, N. and Boppana, R. B., The monotone circuit complexity of Boolean functions, Combinatorica 7 (1987) 1-22. Cited in round 1340 (R383, C1312).

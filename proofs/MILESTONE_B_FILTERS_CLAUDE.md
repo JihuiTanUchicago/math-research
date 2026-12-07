@@ -7942,3 +7942,55 @@ Self-critique:
 1. Lemma PROJ bounds the variance, not the local shape. A count with a lattice or multimodal distribution (for example dominated by rare large jumps) could have Newton error beyond the Gaussian model even with a large variance.
 2. The PROJ model adds the projection variance to the independent part. The true variance may be larger (smoother profile), and the Gaussian approximation of the count near the clique number of G(t, 1/2) is questionable for t of order log n.
 3. For general monotone circuits m (not thresholds of one count), Lemma PROJ applied to m itself gives only Var(m) >= p(1-p) I^2 / N, which is trivial. The lemma helps when the circuit factors through a count statistic, as in C1306's mean-field picture.
+
+## 200. Round 1340 (item 76, round 6/10): the vertex-span spectrum (Lemma VSPEC, R383): exact Fourier form of the signed tail; unconditional below the clique number; the whole difficulty sits at spans >= the clique number (F199, C1312)
+
+Topic check: in the p-biased Fourier-Walsh basis the averaged signed tail is exactly sum_(v = v_0)^(k) c_v [k]_v / [n]_v, where c_v collects the Fourier coefficients of m on edge sets spanning v vertices. Cauchy-Schwarz then bounds it, for every Boolean m with no circuit hypothesis, by polylog n^(-v_0/2) as long as k stays below the clique number 2 log_(1/p) n - 2 log_(1/p) log n of G(n, p). Below that threshold the planted model is statistically undetectable, so this proves C1282 exactly where the route is vacuous (F199). Above it, the tail is governed by the high-span spectrum (spans >= the clique number), which is where circuit size must enter (C1312). This reduces C1306-C1311 to one Fourier statement about spans of order log n.
+
+**Lemma VSPEC (R383, PENDING AUDIT).** Let W ~ G(n, p) (pointwise in p), K independent and uniform given |K| = k, m any function of the edges with p-biased Fourier-Walsh expansion m = sum_S m-hat(S) chi_S, chi_e = (x_e - p)/sqrt(p(1 - p)). Then
+    E[Tail_(v_0) | |K| = k] = sum_(v = v_0)^(k) c_v [k]_v / [n]_v,   c_v = sum_(S : |V(S)| = v) m-hat(S) r^(|S|),   r = sqrt((1 - p)/p),
+where V(S) is the set of vertices spanned by S and [x]_v is the falling factorial. Equivalently, a-bar(i) = sum_v c_v [i]_v/[n]_v, and the Newton extrapolation error of [i]_v from 0..v_0 - 1 is exactly [k]_v for v >= v_0 and 0 for v < v_0.
+Proof.
+1. Setting the edges of E(V) to 1 sets chi_e = r on them. The other chi_e are independent with mean 0. So E_W m(W + E(V)) = sum_(S subset E(V)) m-hat(S) r^(|S|).
+2. For V uniform among i-sets, Pr[S subset E(V)] = Pr[V(S) subset V] = [i]_v/[n]_v with v = |V(S)|. This gives the formula for a-bar.
+3. [i]_v vanishes at i = 0..v - 1, which contains 0..v_0 - 1 when v >= v_0. So its interpolant through 0..v_0 - 1 is 0 and its Newton error at k is [k]_v. For v < v_0 the polynomial [i]_v has degree < v_0, so its error is 0.
+4. Conclude by NEWTON' (R377). []
+Computation (experiments/s41/r1340_vspec.py; exhaustive, n = 7, all 2^21 graphs, exact p-biased transform). For a random monotone DNF, a random weighted edge threshold and the triangle-count threshold, at p = 0.5 and 0.6 and (v_0, k) in {(3,5), (4,6), (4,7), (5,7)}, the direct averaged tail and the VSPEC formula agree to <= 2.3e-12 in all 24 cases.
+
+**Corollary CS (R383 continued).** With W_v = sum_(|V(S)| = v) m-hat(S)^2 <= Var(m) <= 1/4 and Cauchy-Schwarz over the at most C(n, v) 2^(C(v,2)) sets S spanning v vertices (sum of r^(2|S|) over S subset E(U) equals p^(-C(v,2))):
+    |E[Tail_(v_0) | |K| = k]| <= sum_(v = v_0)^(k) sqrt(W_v) T_v,   T_v = p^(-C(v,2)/2) [k]_v / sqrt(v! [n]_v).
+log T_v is convex in v, so the sum is controlled by its endpoints:
+- T_(v_0) = O_(v_0, p)(k^(v_0) n^(-v_0/2)), which is polylog/N for v_0 = 4 and o(1/N) for v_0 >= 5;
+- log T_k = k [ (k/4) ln(1/p) + (1/2) ln k - 1/2 - (1/2) ln n ] (1 + o(1)), which is negative iff k < 2 log_(1/p) n - 2 log_(1/p) k + O(1), i.e. k below the clique number omega(n, p) of G(n, p) (Matula; Bollobas-Erdos).
+Hence for k <= omega(n, p) - C, with C a large constant, the averaged signed tail is O(k^(v_0) n^(-v_0/2)) for every Boolean function m, with no size, depth or monotonicity assumption. Numerics (same script; v_0 = 4):
+
+| n | p | k / log_(1/p) n | max_v log10 T_v | log10 T_(v_0) | log10 (1/N) |
+|---|---|---|---|---|---|
+| 1e6 | 0.5 | 1.0 | -6.8 (at v_0) | -6.8 | -11.7 |
+| 1e6 | 0.5 | 1.5 | -6.0 (at v_0) | -6.0 | -11.7 |
+| 1e6 | 0.5 | 2.0 | +17.7 (at v = k) | -5.5 | -11.7 |
+| 1e9 | 0.5 | 1.5 | -11.3 (at v_0) | -11.3 | -17.7 |
+| 1e9 | 0.5 | 2.0 | +32.1 (at v = k) | -10.7 | -17.7 |
+| 1e9 | 0.6 | 1.5 | -11.0 (at v_0) | -11.0 | -17.7 |
+| 1e9 | 0.6 | 2.0 | +55.3 (at v = k) | -10.4 | -17.7 |
+
+(T_(v_0) of about k^4/n^2, polylog times 1/N.) The bound is uniform up to about 1.5 log_(1/p) n and explodes at 2 log_(1/p) n, exactly at the clique number.
+
+F199 (recorded in FAILED_APPROACHES.md). VSPEC with Cauchy-Schwarz as a proof of C1282 for the milestone route. It proves the tail bound for every Boolean function when |K| < omega(n, p) - C. In that range a planted clique is statistically undetectable: no function, in particular no f that the route needs to separate the laws with constant advantage (R295), distinguishes them. So the unconditional part is vacuous for the lower bound. The contribution of |K| >= omega(n, p) - C is where the route's f gains its advantage. There the high-span terms (v of order omega) dominate T_v by factors 10^17 to 10^55 at n = 1e6..1e9, and signs must cancel, which requires circuit structure. For kappa <= 0.6 ln n (p = 1/2), Pr[|K| >= omega] <= n^(-2), so C1282 holds for all functions but the route is vacuous. For kappa >= 0.7 ln n the large-|K| part carries the whole difficulty.
+
+**Conjecture C1312 (high-span spectrum of polynomial-size monotone circuits).** For every monotone circuit m of size N^(O(1)), every p in the mixture range and every k with omega(n, p) - C <= k <= C' log n,
+    | sum_(v = omega(n,p) - C)^(k) c_v(m) [k]_v / [n]_v | <= polylog (1 + Delta I(m)) / N.
+With VSPEC and Corollary CS (for v < omega - C), C1312 is equivalent to C1282 (averaged form), hence to C1309. It supersedes C1306, C1307, C1310 and C1311 as the precise remaining statement: all statistics tested in items 75-76 (counts, degrees, subset events, compositions) live on spans far below omega and are covered unconditionally by Corollary CS. Interpretation: c_v at v of about 2 log n is the signed Fourier mass of m on edge sets spanning a clique-sized vertex set. A circuit detecting cliques of size omega has this mass of order 1, as the CLIQUE function does; polynomial-size monotone circuits should not (Razborov 1985; Alon-Boppana 1987; Rossman 2014 in the average case). C1312 is a Fourier-analytic form of average-case monotone clique hardness, now localized at spans of order 2 log n, at precision polylog/N.
+
+Literature:
+- O'Donnell, R., Analysis of Boolean Functions (Cambridge 2014), Ch. 8 (p-biased Fourier analysis);
+- Matula 1976 and Bollobas-Erdos 1976 (clique number 2 log_(1/p) n - 2 log_(1/p) log_(1/p) n + O(1));
+- Razborov 1985 and Alon-Boppana 1987 (monotone clique lower bounds);
+- Rossman 2014 (average case). The statistical threshold for planted clique detection at 2 log_(1/p) n is classical.
+
+Bearing on P vs NP. Direct and decisive for the structure of the route: the signed-tail condition is unconditionally true below the clique number, which explains why every statistic in items 70-76 behaved, and it is vacuous there. The whole content of C1282 is C1312: polynomial-size monotone circuits carry negligible signed Fourier mass on clique-sized vertex spans, at precision polylog/N. This is a sharper and more standard-looking target than any previous form. Its precision (polylog/N rather than o(1)) is still far beyond Rossman's theorem.
+
+Self-critique:
+1. Corollary CS discards all signs (W_v <= 1/4). For k slightly above omega it may be far from tight; C1312 might hold for all functions in a window above omega, where the planted clique is detectable only by quasi-polynomial-size circuits. The exact threshold where C1312 needs circuit size is not determined.
+2. VSPEC is pointwise in p and uses a product measure. With the mixture and density matching, p' depends on k, which is harmless conditionally on k, but the formula must be averaged with Pr[|K| = k]. The large-|K| part, needed above omega, is not covered by Corollary CS.
+3. The identification of the route's regime (f must separate the laws with constant advantage, hence planted size above omega with non-negligible probability) rests on R295's statement, which I read as requiring advantage (1 - 2 eta)/T per slice from a constant-advantage f. If R295 only needs a smaller f-advantage, a regime below omega with weak detection could matter.

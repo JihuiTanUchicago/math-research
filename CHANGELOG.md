@@ -2718,3 +2718,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1338 (Claude, item 76 round 4/10): ORs of subset clique events keep the Newton ratio small (R381); steepness 2^(C(j,2)) is paid by the multi-hit probability (kt/n)^j. Conjecture C1311 (locality-or-spread dichotomy) as a mechanism for C1310. Section 198.
 
 - Round 1339 (Claude, item 76 round 5/10): Lemma PROJ (R382): the edge-density projection forces Var(C) >= p(1-p)(mu')^2/N for every count C, so thresholds of global counts of local events have smooth clique-size profiles. Newton ratio <= 0.68 with the projection variance against up to 41 in the unattainable independent model. Section 199.
+
+- Round 1340 (Claude, item 76 round 6/10): Lemma VSPEC (R383): the averaged signed tail equals sum_(v >= v_0) c_v [k]_v/[n]_v over the vertex-span Fourier spectrum (exhaustive check n = 7). Cauchy-Schwarz proves the tail bound for every Boolean function below the clique number, where the route is vacuous (F199). C1282 is equivalent to C1312 (small signed high-span spectrum of polynomial-size monotone circuits at spans >= omega), which supersedes C1306-C1311. Section 200.

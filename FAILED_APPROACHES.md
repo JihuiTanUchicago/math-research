@@ -1187,3 +1187,6 @@ Friedgut-Kalai, Bourgain/Friedgut and Hatami give lower bounds on total influenc
 
 ## F198 (round 1336): junta approximation (Friedgut, Hatami) for the low-influence case of C1310
 Junta theorems approximate m with I(m) <= C to error epsilon by juntas of size exp(O(C/epsilon)). C1309 needs the profile error at polylog/N under the planted laws X_i. That forces epsilon of about 1/N, hence junta size exp(N), and transferring closeness from W to X_i is circular (F195). Exact vertex-juntas are fine (R379) and rare events are harmless by absolute size, but constant-probability low-influence non-local functions are not reached. Section 196.
+
+## F199 (round 1340): the vertex-span spectrum with Cauchy-Schwarz as a proof of C1282 for the milestone route
+Lemma VSPEC (R383) with Cauchy-Schwarz gives |E Tail| <= sum_v sqrt(W_v) p^(-C(v,2)/2) [k]_v / sqrt(v! [n]_v) = O(k^(v_0) n^(-v_0/2)) for every Boolean function when |K| <= omega(n, p) - C, the clique number. In that range the planted clique is statistically undetectable, so no f separates the laws and the route is vacuous. Above omega the terms T_v explode (10^17 to 10^55 at n = 1e6..1e9) and signed cancellation in the high-span spectrum is needed (C1312). Section 200.
