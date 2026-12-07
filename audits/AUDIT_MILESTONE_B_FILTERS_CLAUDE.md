@@ -2338,3 +2338,101 @@ Tests. python3 audits/scripts/audit_r1352_r1358_sunflower_prec.py (7 s):
 Verdict. R395: second AI audit: gap repaired. R396: ERROR in the count and table (conclusion for classical plucking
 unaffected). R397, R400, F203: second AI audit: no gap found. R399: no gap found in the arithmetic, valid through PREC1 only.
 R398: not audited (literature).
+
+## Pass of run 96 (2026-12-07): Sections 220 to 226 (rounds 1359 to 1365)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 42fd324 (last author commit touching the file), Sections 220,
+221, 222, 223, 224, 225, 226 (lines 8821 to 9133 before the annotations), read completely. The author's scripts need mpmath
+(absent here) and were read, not run; everything below is from an independent script.
+
+Findings.
+- Section 220, F204: OK. a(x) is the exact advantage of one term. By hand: row 1 and the edge count of row 3. Other entries
+  not recomputed.
+- Lemma HARRIS (R402): OK. V' = X_t cap K, |V'| >= 2; E_(t,V') increasing, {A(N) = 0} decreasing, K independent of N.
+  MINOR: 'independent' = pairwise disjoint pair sets; P[A(N) = 0] = prod (1 - p_t) <= exp(-mu).
+- Section 221 'too strong' paragraph: withdrawn by the author in 222 (a). The replacement (edge-count floor a_0, ceiling
+  log2(1/a_0) - 1 for dominated laws) is a correct limit of the method.
+- Lemma HARRIS-S (R403): OK. Conditional Harris given the core clique; conditional weights <= those of g;
+  G_core(c) = p^(C(c,2)) g(c). Valid for all p.
+- F205: OK for the quoted cases. MINOR: r >= (2 ln n - C(c,2) ln(1/p))/p^e; cores with C(c,2) >= k - 1 need no petals.
+- Lemma COMP (R404): (i) OK. (ii) ERROR (marginal density of every pair under Y_d is p + (d* - d) + d d*/(1 - p) > p for
+  d < d*: no negative edge-count or degree-count advantage at first order); the author corrects this in 224. (iii) edge
+  count at d = d*: phi(0) C(k,2)^2 (1 - p)/(N sd), 2.6e-3 at n = 200 (matches the author's table (A)).
+- Lemma SIGN (R405): (i) OK as an identity. MINOR: script uses the normal approximation, text says exact; one sign
+  exception in table (A); proof sketch wrong about pairs sharing a vertex. (ii): pre-asymptotic (see FLOOR).
+- Lemma TWODIR (R406): ERROR, slice count. T = 2^(t+1) - 1 (R337, PREC), so 1 - 2 eta <= 2^t max adv^+ + (2^t - 1) max adv^-.
+  The table's ceiling log2(1/eps) - 1 already uses the right count.
+- Lemma FLOOR (R406): ERROR, order of neg(d). Table reproduced (T3, T4); Monte Carlo on true graphs at n = 200 agrees with
+  the independent-degree model (T4). In the same model for larger n (T6) the matched min-degree advantage follows
+  k^3 ln n/n^2, not k^2 sqrt(ln n)/n^(3/2). Derivation: shifts s_v = -delta on n - k vertices and b - delta' on k vertices
+  with sum 0 at d = d*; expected number of vertices below theta changes by (sum s_v^2) f'(theta)/2 = k b^2 f'/2 > 0, with
+  f' = f z/sd, f = (1 - Q) z/sd; adv = -x e^(-x) k b^2 z^2/(2 n sd^2) with x = n (1 - Q). Valid when b z << sd, i.e.
+  n >> k^2 log n; the author's regime (n <= 800, k about 2 log2 n) has b z/sd between 2.7 and 3.9.
+  Consequences: F207, the cap 1.5 log2 n, 'the two regimes merge', the necessity of C1319: unsupported for large n.
+  MINOR: per-vertex drop is k(k-1)(1-p)/n.
+- Lemma MDW (R407): table reproduced (T5). (i) OK for the model. (ii) ERROR of attribution: a(k) - a(0) >= 0; layers 1 to 4
+  are +5.78e-3 at n = 800, layers >= 5 are -4.4e-4, and adv = -4.48e-3 because a(0) - null = -9.82e-3.
+- Not audited: literature statements; pequalnp recheck; counting column of table (C); Section 220 table beyond two entries;
+  last column of the Section 221 table beyond the entry 882.
+
+Tests. python3 audits/scripts/audit_r1359_r1365_harris_floor.py (about 25 s; numpy, scipy). Output:
+
+    T1  HARRIS: 240 random families on 5 vertices, bound holds; largest adv/bound = 1.000
+    T1  independent form: 48 cases hold; largest adv/(max g / e) = 0.803
+    T1b HARRIS-S: 60 sunflower cases on 6 vertices hold; largest adv/bound = 0.238
+    T2  n k l | max g | g/e | index a of the largest term of g(l) | G_core(c = l/2)
+        1e+06  8  4 | 1.76e-08 | 6.48e-09 | a = 2 (share 0.988) | 5.60e-11
+        1e+06 16  8 | 4.24e-08 | 1.56e-08 | a = 2 (share 0.999) | 1.44e-13
+        1e+06 32  8 | 6.78e-08 | 2.49e-08 | a = 2 (share 1.000) | 6.91e-11
+        1e+06 32 16 | 2.91e-07 | 1.07e-07 | a = 2 (share 0.999) | 9.82e-19
+        1e+09  8  4 | 1.25e-13 | 4.61e-14 | a = 2 (share 0.999) | 5.60e-17
+        1e+09 16  8 | 1.07e-13 | 3.92e-14 | a = 2 (share 1.000) | 1.44e-21
+        1e+09 32 16 | 4.53e-13 | 1.67e-13 | a = 2 (share 1.000) | 5.84e-30
+        n = 1e+04, k = 32, x = k/2: largest term of g at a = 2; ln(term_a / term_2) = 0.0
+        n = 1e+06, k = 64, x = k/2: largest term of g at a = 2; ln(term_a / term_2) = 0.0
+        n = 1e+06, k = 100, x = k/2: largest term of g at a = 2; ln(term_a / term_2) = 0.0
+    T3  n k delta | pos exact (threshold ceil(mean)) | pos normal approx (author) | a_0 formula phi(0) C(k,2)(1-p)/sd
+        200 17 1.000 | 3.323e-01 | 3.333e-01 | 3.846e-01
+        200 17 0.500 | 1.866e-01 | 1.869e-01 | 1.923e-01
+        200 17 0.071 | 2.971e-02 | 2.971e-02 | 2.719e-02
+        200 17 0.000 | 2.641e-03 | 2.638e-03 | 0.000e+00
+        400 19 1.000 | 2.275e-01 | 2.277e-01 | 2.415e-01
+        400 19 0.500 | 1.192e-01 | 1.193e-01 | 1.207e-01
+        400 19 0.050 | 1.258e-02 | 1.258e-02 | 1.207e-02
+        400 19 0.000 | 5.185e-04 | 5.180e-04 | 0.000e+00
+        800 21 1.000 | 1.449e-01 | 1.449e-01 | 1.482e-01
+        800 21 0.500 | 7.373e-02 | 7.374e-02 | 7.409e-02
+        800 21 0.035 | 5.335e-03 | 5.335e-03 | 5.239e-03
+        800 21 0.000 | 9.748e-05 | 9.741e-05 | 0.000e+00
+    T4  independent-degree model: n k delta | neg | theta
+        200 17 0.500 | 1.951e-02 | 81
+        200 17 0.071 | 6.306e-02 | 81
+        200 17 0.000 | 7.028e-02 | 81
+        400 19 0.500 | 7.352e-03 | 171
+        400 19 0.050 | 2.909e-02 | 171
+        400 19 0.000 | 3.152e-02 | 171
+        800 21 0.500 | 2.263e-03 | 356
+        800 21 0.035 | 1.267e-02 | 357
+        800 21 0.000 | 1.347e-02 | 357
+        Monte Carlo true graphs n = 200, k = 17, matched, M = 30000: most negative adv = -0.0683 +- 0.0019 at theta = 81 (P_X[min deg >= theta] = 0.506)
+          theta = 80: Monte Carlo adv -0.0650 +- 0.0018, P_X 0.643 | independent model adv -0.0633, P_X 0.640
+          theta = 81: Monte Carlo adv -0.0683 +- 0.0019, P_X 0.506 | independent model adv -0.0703, P_X 0.500
+          theta = 82: Monte Carlo adv -0.0668 +- 0.0019, P_X 0.354 | independent model adv -0.0674, P_X 0.348
+    T5  n k theta | adv = a(k) - null | a(k) - a(0) | layer >= 5 tail | N * top window v_c = k-6 | v_c = k-4 | share of a(k)-a(0) in layers 1..4
+        100 9 38 | -3.880e-02 | 3.278e-02 | -4.777e-03 | 9.716e+01 | 3.693e+00 | 1.146
+        200 11 81 | -2.232e-02 | 1.872e-02 | -3.515e-03 | 1.263e+01 | 4.564e-01 | 1.188
+        400 13 171 | -1.150e-02 | 1.056e-02 | -1.723e-03 | 8.910e-01 | 1.828e-02 | 1.163
+        800 14 357 | -4.477e-03 | 5.340e-03 | -4.422e-04 | -8.826e-02 | -6.958e-04 | 1.083
+    T6  matched law, model: n k | most negative adv | / (k^2 sqrt(ln n)/n^1.5) [FLOOR] | / (k^3 ln n/n^2) [second order] | most positive adv
+        200 17 | -7.028e-02 | 0.299 | 0.108 | 0.0e+00
+        800 21 | -1.347e-02 | 0.267 | 0.139 | 9.3e-15
+        3200 25 | -2.136e-03 | 0.218 | 0.173 | 4.7e-14
+        12800 29 | -2.902e-04 | 0.162 | 0.206 | 4.1e-13
+        51200 33 | -3.483e-05 | 0.113 | 0.234 | 1.7e-12
+        204800 37 | -3.791e-06 | 0.073 | 0.257 | 1.1e-11
+        1000000 41 | -2.623e-07 | 0.042 | 0.275 | 8.3e-11
+
+Verdict. R402, R403: second AI audit: no gap found. R404: (ii) ERROR (already corrected by the author); (iii) not refuted
+asymptotically. R405: no gap found in (i); (ii) numerical, pre-asymptotic. R406: TWODIR ERROR in the slice count
+(conclusions unaffected); FLOOR ERROR in the scaling law (counter-evidence in the author's model up to n = 1e6).
+R407: (i) reproduced; (ii) ERROR of attribution; the absorption claim is second AI audit: OPEN GAP.
