@@ -10343,3 +10343,26 @@ Self-critique:
 1. Only nested stars through one kernel were tested; families mixing many kernels with shared vertices (reusing vertices across blocks) could build overlap more economically.
 2. The 'remaining kernels' clause of NS2 (kernels with at most one sub-block) was argued, not enumerated exhaustively.
 3. The exponents in the table (0.22 to 0.46) are at constant p; at threshold density p decreases with n and the exponent should decrease further, but this was not computed with p = n^(-2/(k-1)) and V = n.
+
+
+## Section 259 (round 1398, item 82 round 4/10): pivotal counting for gate errors (R441)
+
+Lemma PIVG (R441, proved). (i) For any event E of the graph (monotone or not) under the dominated law Y = N + E(K): if E(Y) = 1 and E(N) = 0, let V' be an inclusion-minimal subset of K with E(N + E(V')) = 1 (K itself qualifies); hence
+  adv(E) <= P[E(Y) = 1, E(N) = 0] <= sum_(a >= 2) ([k]_a/[n]_a) E_X[#{minimal switching a-sets of E}],
+a switching a-set being V' with E(N) = 0 and E(N + E(V')) = 1. This extends PIV (R437) to the non-monotone error events of the gate accounting (items 79-80). (ii) PAIR (R438) holds for every OR of monomials with at most m edges: E_X[N_2] = (1 - p) dP/dp <= m (1 - p) P_X[A]/p; for g = f_1 AND f_2 with f_i ORs of triangles, g is an OR of monomials E(T_1) u E(T_2) with m <= 6.
+
+Computation (experiments/s41/r1398_gate_pivots.py; the R414 instance: n = 60, k = 6, p = 0.194, three disjoint spread triangle families f_1, f_2, f_3 with P_X[f] about 1/2, M = 20000):
+
+| event | P_X | E_X[N_2] | bound | pair part [k]_2/[n]_2 E N_2 | measured (R414) |
+|---|---|---|---|---|---|
+| g = f_1 AND f_2 | 0.248 | 4.31 | 6.17 (m = 6) | 0.0365 | adv(g) = 0.059 |
+| E = g AND NOT f_3 (error of g propagated through R = x OR f_3) | | 2.16 | | 0.0183 | differential charge 0.013 |
+
+For g the pair part (0.037) is below the measured advantage (0.059): the planted K_6 also completes whole triangles, so pivotal triples contribute the remaining 0.022 or more. For the propagated error the pivotal pairs halve (an added pair cannot switch f_3 off, and pairs completing f_3 are excluded), and the pair part 0.018 is already of the size of the differential charge 0.013 (R414). So in pivotal terms the absorbing remainder removes switching sets rather than reducing their weight.
+
+Bearing on P vs NP. Direct (C1317, AND-gate side): gate errors, monotone or not, are charged by minimal switching sets with the same weights as the approximator term, and the pair part is bounded through Russo by the number of edges per monomial; the a >= 3 part of gate errors remains, as for the approximator term (C1329).
+
+Self-critique:
+1. Pivotal triples of g and E were not counted; the PIVG bound was not evaluated in full, only its pair part.
+2. Minimal switching sets of a non-monotone E need not lie inside one monomial; the reduction to terms used in MIX (R439) does not transfer directly, so the a >= 3 part of PIVG for errors has no overlap-type bound yet.
+3. One gate and one remainder at n = 60; how switching counts of errors add over n^(ln n) gates (the global budget question of items 79-80) is not addressed by a per-event bound.

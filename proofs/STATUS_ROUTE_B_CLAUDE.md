@@ -3347,3 +3347,6 @@ Topic check: pivotal pairs carry no overlap factor, and pivotal sets of three or
 
 ## Round 1397 (item 82, round 3/10)
 Topic check: nested stars two levels deep reach the full ln(1/beta)^3 overlap allowed by the kernel recursion, but they consume so many vertices that their overlap is only about the 0.2 to 0.46 power of the vertex count (R440). This supports the sub-polynomial overlap needed for the approximator advantage (C1329); bounding the two caps separately cannot prove it (F221).
+
+## Round 1398 (item 82, round 4/10)
+Topic check: gate errors, even non-monotone ones, are charged by the minimal vertex sets whose completion switches them on, with the same weights as the approximator term, and the pair part is bounded by Russo's formula for any OR of monomials (R441). On the tested gate an absorbing remainder halves the switching pairs, matching the drop of its differential charge; switching sets of three or more vertices for errors remain open (C1330).
