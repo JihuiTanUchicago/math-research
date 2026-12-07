@@ -5254,3 +5254,19 @@ expected number (over light pairs and K) of type-(B) active families with union 
 monotone in P in opposite directions for the heavy pairs outside K and in the same direction for those inside K; the proof should
 condition on the heavy pairs inside E(K) (at most C(|K|, 2) of them) and apply Harris to the rest.
 Bearing: direct (negative for the union-bound route; positive reduction to one exponential-moment inequality).
+
+## 138. Round 1278 (item 70): C1277 is false as stated (F186); minimality must enter the activity count; the recursion through forced heavy pairs (C1278)
+Counterexample to C1277. Let h be a pair and D = x_h AND D'_h with D'_h a polynomial-size DNF of support <= s rich enough that many terms
+through h contain any prescribed extra vertex u with weight w_{h,u} of order 1. Then X(P) = 1[h in P] mu'_h, and on {h absent} (probability
+1 - p'), Y counts the families of terms through h whose in-K parts have union >= v: with the a-costs of the private vertices, Y is about
+a^2 (sum_u a w_{h,u})^r ~ a^2 kappa^r. So E_P[exp(-c X) Y] >= (1 - p') a^2 kappa^r (1 - o(1)) = n^(-2 + o(1)), far above n^(-4). But (H2) holds
+for this D by Lemma KER1 (R330): on {h absent} the minimal repairs through h are h's endpoints plus minimal repairs of D'_h, and when
+D'_h(W) = 1 the endpoints alone are the unique minimal repair. C1277 counted all active families, not minimal ones.
+F186. Any formulation of the type-(B) bound must count MINIMAL repairs; by R332 a type-(B) minimal repair of size >= 3 forces every absent heavy
+pair inside it to have a failing full residual (kind (ii)).
+Recursion (C1278). On {h absent inside K, R_h(W) = 0} the minimal repairs through h are h's endpoints plus minimal repairs of the forced DNF
+D^h (Lemma KER1), so Pr[kind (ii), union >= v] <= sum over heavy h of a^2 Pr[B'_{v/2 - 2}(D^h)]. The prefactor M a^2 (M <= N^c n^(-1/2 + eps) heavy
+pairs) is n^(2c - 5/2 + o(1)), so the sub-problem must be solved at a correspondingly smaller scale; each recursion level forces a further
+absent heavy pair inside K (at least one new vertex, a factor a) and halves v. Conjecture C1278: the recursion closes with v_0 depending
+only on c (not on kappa), i.e. the number of levels at which the a-factors do not pay for the prefactors is bounded by a constant.
+Bearing: direct (negative for C1277; identifies the recursive structure of the last DNF configuration).

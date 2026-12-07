@@ -2630,3 +2630,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1275 (item 70): R335 (Theorem PDB'); C1274 resolved for pair-degree n^(o(1)); MILESTONE_B_FILTERS Section 135.
 - Round 1276 (item 70): R336 (Theorem PDB''); C1276; MILESTONE_B_FILTERS Section 136.
 - Round 1277 (item 70): F185; C1277; MILESTONE_B_FILTERS Section 137.
+- Round 1278 (item 70): F186 (C1277 false); C1278; MILESTONE_B_FILTERS Section 138.

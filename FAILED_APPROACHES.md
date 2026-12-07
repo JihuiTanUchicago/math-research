@@ -1117,3 +1117,8 @@ For DNFs with a heavy pair inside K the Section 123 event (union over all candid
 With at most M = L C(s,2)/d heavy pairs (d = n^(1/2-eps)), the expected number of 2-edge heavy configurations inside K is about M^2 a^4 or
 M Delta_H a^3, which is >= 1 for polynomial-size DNFs with N^2 or more terms. Heavy structure inside K is not rare; type-(B) repairs must be
 controlled through the failure of D (C1277), not through rarity.
+
+## F186 (round 1278): exponential-moment bound over the heavy pattern without minimality (C1277) (item 70)
+C1277 counted all type-(B) active families. For D = x_h AND D'_h with a rich residual, on {h absent} the active families through h have
+weight about a^2 kappa^r, giving E_P[exp(-cX) Y] >= n^(-2+o(1)), while (H2) holds for D by R330 (the endpoints of h are the unique minimal
+repair when D'_h is satisfied). Minimality (R332 kind (ii): failing residuals) must enter; see C1278.

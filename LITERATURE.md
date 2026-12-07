@@ -521,3 +521,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1275 (R335): no new literature (same tools as R329, R333).
 - Round 1276 (R336, C1276): FKG/Harris for exponential moments of increasing functions (E exp(-X) <= ... via positive association) is the candidate tool for C1276.
 - Round 1277 (F185, C1277): no new literature.
+- Round 1278 (F186, C1278): no new literature.

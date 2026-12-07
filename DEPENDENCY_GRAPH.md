@@ -756,3 +756,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R335 <- R328/R329/R333 techniques + j_0 union bound + Janson; (H2) for poly-size DNFs of pair-degree n^(o(1)) <- R334 + R335.
 - R336 <- R335 with split at n^(1/2); (H2) for DNFs <- R334 + R336 + C1276.
 - F185: heavy configurations inside K not rare; (H2) for DNFs <- R334 + R336 + R331/R333 + C1277.
+- F186: C1277 false (minimality); (H2) for DNFs <- R334 + R336 + R331/R333 + R330 recursion (C1278).
