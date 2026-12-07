@@ -6766,3 +6766,33 @@ tend to 1.6460, even m to 1.6234; MacWilliams' formula checked against all alter
 faster than the bound' compares with 2^(-(n-1)/2) without the constant, which the exact values exceed at n = 3, 4 (0.75 > 0.5,
 0.5 > 0.354); against E 2^(-rank/2) (0.75, 0.5625, 0.398, 0.289, 0.202 for n = 3..7) the statement holds. (6) Section 168 table: the
 column theta = pi/2 is a Monte Carlo artefact, see the annotation.
+## 172. Round 1312: three statistics at one vertex (G4, computation); probability-weighted accounting of active thresholds (C1299 refined)
+
+Computation (experiments/s41/r1312_g4.py; G4 = [exists x: deg x >= d AND tri(x) >= t AND c4(x) >= u], c4(x) the number of 4-cycles through x,
+n = 40, p' = 1/2, kappa = 6, 20000 samples per row, thresholds at matched quantiles: d = 23, t = 146 or 147, u = 2878 to 2927):
+    v_0 = 5: Pr[tail != 0] = 0.1588, N E[tail] = -97.11 (se 46.2, 2.1 se), N E|tail| = 807.5, |E| / E|.| = 0.120;
+    v_0 = 7: 0.1208, 66.73 (se 123, 0.5 se), 1855, 0.036;
+    v_0 = 9: 0.0597, 225.9 (se 436, 0.5 se), 2871, 0.079.
+Reading. With three statistics at one vertex, v_0 = 7 already suffices (consistent with 0), whereas C1299's literal bound t (k + 2) with
+t = 4 (4-cycle monomials) and k = 3 would ask for v_0 >= 20. The effective number of independent active statistics is smaller: degree,
+triangles and 4-cycles at x are all driven by the star of x (tri(x) and c4(x) are, to first order, functions of deg(x) and of the
+neighbourhood's edge count), which is Lemma ONE's 'rank' effect (Section 153), and only thresholds that are still unsatisfied and within
+reach of the pairs inside K are active.
+Probability-weighted accounting (heuristic). At a critical vertex x in K, a threshold i of statistic Y_i is active only if Y_i is within the
+reach r_i of the added pairs (r_i = O(kappa) for degree, O(kappa n) for triangles at x, ...) below its threshold, an event of relative
+probability about r_i / sigma_i given the other conditions (sigma_i the standard deviation of Y_i). Each extra simultaneously active
+threshold costs one order of cancellation, i.e. a factor of order sigma_i / r_i in the signed tail, and gains the probability factor r_i /
+sigma_i: the two balance. So the contribution of configurations with k active thresholds is of the same order for every k, and a gate that
+is an AND of k_total thresholds at one vertex has signed tail at most about k_total times the single-active case, not exponentially worse.
+For k_total = O(log n) this is a polylogarithmic loss, absorbed by the allowance's polylog freedom (tau = (log N)^(o(1)) is borderline:
+a loss of log n factors exceeds (log N)^(o(1)), so the accounting must be sharpened to constant loss, or tau relaxed).
+Conjecture C1299 (refined). For a polynomial-size monotone circuit, at a typical (W, K) the signed tail decomposes over the set A of active
+thresholds at the critical vertices, each configuration contributing O(polylog) times the single-threshold signed tail (which is small by
+R357 / R359 / R361 type results), with sum over A of the contributions O(polylog) times the single-threshold scale; C1282 then holds with a
+polylog-relaxed tau. The rank of the active statistics (not their number) governs the order, as G4 shows.
+Literature: no prior treatment of this accounting found; the balance 'probability of activity times lost order' is analogous to the
+counting in Janson-type inequalities, not a cited result.
+
+Bearing. Direct: three correlated statistics at one vertex cancel at v_0 = 7; the feared growth of v_0 with the number of statistics does not
+appear because activity is rare and the statistics share their source; the remaining quantitative question is whether the per-
+configuration loss is O(1) or polylog (affects tau only).
