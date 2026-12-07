@@ -1486,3 +1486,69 @@ Verdict: R337, R338, R340: second AI audit: no gap found. R339: implication no g
 R341: no gap found (conditional; its hypothesis is false at kappa = Theta(log n)). Section 144 heuristic: ERROR (unregistered).
 A later pass should look at: a rigorous version of F188 (two-point comparability of the maximum-degree law); whether item 71 uses
 the corrected Moebius coefficients; Lemma SLS against the Amano-Maruoka paper if a human can read it (possible folklore).
+
+## Pass of run 85 (2026-12-07): Sections 145 to 151 (rounds 1285 to 1291; R342 to R346)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md lines 5634 to 5872 as of commit f59f916 (last author commit touching the file).
+Scope: all seven sections read completely, line by line. Registry rows R342 to R346 and OPEN_PROBLEMS entries C1282 to C1288
+read. Not audited: FAILED_APPROACHES F189 beyond its summary in Section 151; the cited papers (not read).
+
+Findings by statement.
+- R342 Lemma CSV (Section 145). (a) OK: f = [x in U] phi(U cap Abar) on disjoint coordinates, so mu_f(x + V) = mu_phi(V) and 0
+  elsewhere; mu_phi(V) = (-1)^(|V|-r) C(|V|-1, r-1) rederived (induction on |V| with Pascal); tail = A(m, r, v_0 - 1).
+  (b) OK ((1-1)^(j-1) = 0 needs j >= 2, hence s >= 2). (c) OK (Abel; the stated bound includes the harmless extra term w_m).
+  Examples A(8, r, 4), A(8, r, 6) reproduced. Application paragraph: heuristic, labelled so; superseded by Section 146.
+- R343 Lemma GEO (Section 146). (a) OK. (b) OK: inclusion-exclusion over S, geometric sum valid because c_x <= m_x, expansion
+  lambda^c = prod (1 + (lambda - 1)[a in U]), |T| <= |S| + sum |V_x|. (c) OK. Computation (A): ERROR in two data values
+  (float lgamma; see revision item 1). Application paragraph: the 'non-geometric correction O(kappa^2 / n)' is not the right
+  order; replaced by the finite-difference identity (revision item 2). The statement that the Hermite-type corrections are of
+  relative order 1 / log n is the auditor's reading of the numbers and of the Gaussian approximation, not a proof.
+- R344 Lemma GEO-Phi (Section 147). OK (c_T >= 0 integers; each factor lambda^(c_T) - 1 = O(|lambda - 1|) with a constant depending on
+  c_T; families with union S have >= ceil(|S|/t) members). Triangle application: f(U) = [Phi(U) >= theta - #tri(W)] with
+  monomials V(M), |V(M)| in {2, 3}: OK. 'ratio 1 + O(1/n^2)': not supported (revision item 3).
+- R345 Lemma COMP (Section 148). OK (multilinear expansion, separate summation; exponent to be read as max(0, .)).
+- Section 149: computation reproduced (s = 2). The decomposition on {Z(W) = s - 1} is correct; the rest is heuristic.
+  Citations Friedgut-Kalai 1996, Bourgain-Kalai, Razborov, Alon-Boppana: consistent with the auditor's memory, not checked.
+- R346 Lemma LAT (Section 150). (a) formula OK (GEO (a) holds for complex lambda; l = 0 term vanishes); 'no cancellation' is
+  true for the largest coset, not for each coset (MINOR). (b) OK. 'Consequence for C1287': heuristic; see revision item 3.
+- Section 151: identity [2(E+e) + X >= 2t+1] = [E+e >= t+1] OR ([E+e >= t] AND X) OK; 'by R345' needs the direct computation of
+  revision item 4 (ii) (linked thresholds). Computation reproduced. Choice of direction: an opinion, not audited as mathematics.
+
+Tests (python3 audits/scripts/audit_r1285_r1291_signed_tail.py, 6 s, output):
+    csv: (a) brute force |K| <= 7: 378 tails, mismatches 0
+    csv: A(8,r,4) = [-35, 85, -55, 1, 1, 1, 1, 1]  A(8,r,6) = [-21, 99, -181, 155, -55, 1, 1, 1]
+    csv: (b) sum_r A = 0 for m < 40, 2 <= s < 15: True
+    csv: s = 1 (v_0 = 2 in (a)): sum_r A(m,r,1) = [1, 2, 3, 4, 5, 6] (= m, not 0: (b) and (c) need s >= 2, i.e. v_0 >= 3)
+    fd: finite-difference identity and binomial moments: 1040 cases, mismatches 0
+    geo: (b) valuation >= v_0 - 2k: 504 cases, violations 0, exponent attained in 404
+    geo: (c) unweighted sum of tails, v_0 > 2k: 171 cases, nonzero 0
+    geo: (a) exact rationals: True
+    phi: R344 valuation >= ceil(v_0/t) - 1 and zero at lambda = 1 for v_0 > t: 240 cases, violations 0, attained 163
+    comp: R345 valuation >= ceil(v_0/t) - k, zero at lambda = 1 for v_0 > kt: 180 cases, violations 0, attained 98
+    dep: linked thresholds (r, r - 1) of Section 151: 240 cases, valuation below ceil(v_0/t) - 2 in 0; min slack 0
+    lat: (a) filter formula matches direct coset sums (m <= 14, q <= 5): True
+    lat: m=10, s=6, q=2 coset sums: [-1376, 1376]  max|A| = 1001
+    lat: min / max of max|coset|/max|A| over the range: 0.425 at (m,s,q)=(14, 14, 3), 2.387
+    lat: single cosets with sum exactly 0: 26, e.g. [(2, 2, 3, 3), (2, 2, 4, 3), (2, 2, 4, 4), (2, 2, 5, 3), (2, 2, 5, 4), (2, 2, 5, 5)]
+    lat: (m,s,q) with ALL coset sums 0: []
+    rho: exact rational recomputation of r1286 (A) (same model: m ~ Bin(k-1,1/2), k ~ Poisson(ln n), w_r = P[Bin(n-1,1/2) = d-r])
+    rho: n=1000 d=549 lambda-1=0.2124: v0=5: rho=0.001401 (+)  v0=7: rho=1.287e-07 (+) | fixed m=8: E A/E|A| = 0.001932 (v0=5), 1.959e-07 (v0=7); /eps^(v0-2): 0.2016, 0.0004532; kappa^2/n = 0.0477
+    rho: n=10000 d=5186 lambda-1=0.07684: v0=5: rho=0.0001184 (+)  v0=7: rho=5.347e-08 (+) | fixed m=8: E A/E|A| = 0.0001287 (v0=5), 3.952e-08 (v0=7); /eps^(v0-2): 0.2835, 0.01475; kappa^2/n = 0.00848
+    rho: n=100000 d=50675 lambda-1=0.02733: v0=5: rho=7.165e-06 (+)  v0=7: rho=5.946e-10 (+) | fixed m=8: E A/E|A| = 6.491e-06 (v0=5), 3.806e-10 (v0=7); /eps^(v0-2): 0.318, 0.02497; kappa^2/n = 0.00133
+    rho: n=1000000 d=502377 lambda-1=0.009549: v0=5: rho=3.744e-07 (+)  v0=7: rho=4.376e-12 (+) | fixed m=8: E A/E|A| = 2.917e-07 (v0=5), 2.475e-12 (v0=7); /eps^(v0-2): 0.335, 0.03117; kappa^2/n = 0.000191
+    osc: m=10 s=6 eps=0.1: oscillating weights E A = 275.2 (E|A| = 2756); geometric lambda = 1 + 2 eps: 0.07548
+    osc: m=10 s=6 eps=0.01: oscillating weights E A = 27.52 (E|A| = 2756); geometric lambda = 1 + 2 eps: 6.797e-07
+    osc: m=8 s=4 eps=0.1: oscillating weights E A = 17.6 (E|A| = 179.6); geometric lambda = 1 + 2 eps: 0.6591
+    osc: m=8 s=4 eps=0.01: oscillating weights E A = 1.76 (E|A| = 180); geometric lambda = 1 + 2 eps: 0.0005691
+Author scripts rerun: r1285 (1295 cases, 0 mismatches), r1286 (same output as the text, including the two wrong values),
+r1287 with arguments '40 3000' (same numbers as the text; default 4000 samples gives -2.34 (15.6) / 148.6, 18.91 (39) / 305.6,
+-59.28 (41) / 270.3; part (B) same exponents), r1288 with default 3000 samples (AND: -9.36 (11.7) / 98.8, -27.3 (17.9) / 110.5;
+OR: -14.04 (11.6) / 100.9, -34.06 (23.9) / 160.4; the text quotes a 2500-sample run, not rerun), r1289 '100 30000 5 2' (same as
+the text; s = 4 not rerun), r1290 (same), r1291 '100 12000 5' (same).
+
+Verdict: R342 to R346: second AI audit: no gap found. ERROR in data (Section 146 table, v_0 = 7 at n = 1e5, 1e6). Heuristic
+applications: one over-pessimistic reading corrected (no kappa^2 / n term), one missing hypothesis stated (higher differences of
+the threshold law, not only consecutive ratios).
+A later pass should look at: whether rounds 1292, 1293 use 'ratios 1 + o(1)' (C1288) where higher differences are needed; a proof
+of 'differences of order j of the binomial law near the top are O((log n / n)^(j/2)) relative' (would make part (i) of C1284
+rigorous); the 2500-sample run of r1288; the literature attribution (Sah-Sawhney / Berkowitz) with network access.

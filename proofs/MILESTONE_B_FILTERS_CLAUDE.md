@@ -5678,7 +5678,7 @@ Computation (A) (experiments/s41/r1286_cancellation_scaling.py). Exact cancellat
 tail of the max-degree threshold in G(n, 1/2), with r = d - deg(x), deg(x) ~ Bin(n - 1, 1/2), d defined by n P[deg >= d] ~ 1,
 m ~ Bin(|K| - 1, 1/2), |K| ~ Poisson(kappa), kappa = ln n:
     n = 1e3: rho = 1.401e-3 (v_0 = 5), 1.287e-7 (v_0 = 7);    n = 1e4: 1.184e-4, 5.347e-8;
-    n = 1e5: 7.165e-6, 6.357e-10;                           n = 1e6: 3.74e-7, 8.266e-11.
+    n = 1e5: 7.165e-6, 6.357e-10;                           n = 1e6: 3.74e-7, 8.266e-11. [Auditor, run 85: ERROR in two data values (second AI audit). The script evaluates the binomial weights through floating-point lgamma, whose relative error (about 1e-9 at n = 1e6) exceeds the quantity computed. In exact rational arithmetic, same model: v_0 = 7 gives 5.946e-10 at n = 1e5 and 4.376e-12 at n = 1e6 (not 6.357e-10 and 8.266e-11); the v_0 = 5 column and the n = 1e3, 1e4 rows are confirmed (3.744e-7 at n = 1e6). Script mode rho. See 'Auditor revision (run 85)', item 1.]
 Section 145 predicted kappa sqrt(log n / n) (0.574, 0.280, 0.124, 0.051): the true cancellation is far stronger (about n^(-1.2) at
 v_0 = 5 over these three decades) and improves with v_0. The reason is the following identity.
 
@@ -5707,7 +5707,7 @@ Application (max degree; partly heuristic). Near the top of Bin(n - 1, 1/2) cons
 lambda = P[deg = d - r - 1] / P[deg = d - r] = 1 + Theta(sqrt(log n / n)), and lambda varies with r only at relative order 1/n, so the weights
 are geometric up to a correction of order m^2 / n. By (a) the single-critical signed tail is O((log n / n)^((v_0 - 2)/2)) relative to its
 absolute value, plus the non-geometric correction O(kappa^2 / n); the computed rho (n^(-1.2) at v_0 = 5) is consistent with the
-correction term dominating at these n. With k critical vertices in K (probability O((kappa I / n)^(k-1)) relative, heuristically) the
+correction term dominating at these n. [Auditor, run 85: this reading is wrong, in the favourable direction. For ARBITRARY weights sum_r w_r A(m, r, s) = sum_{j=s}^{m} C(m, j) (Delta^(j-1) w)(1) (Delta the forward difference), so only differences of order >= v_0 - 2 of the degree law enter and there is no separate correction of order kappa^2 / n: sum_r P(r) A(m, r, s) = 0 for every polynomial P of degree < s - 1. With exact binomial weights and m = 8 fixed, E A / E|A| divided by (lambda - 1)^(v_0 - 2) is 0.20, 0.28, 0.32, 0.34 (v_0 = 5) and 0.0005, 0.015, 0.025, 0.031 (v_0 = 7) for n = 1e3, ..., 1e6: the order (lambda - 1)^(v_0 - 2) is the true one, the non-geometric part only changes the constant by a relative O(1 / log n). See 'Auditor revision (run 85)', item 2.] With k critical vertices in K (probability O((kappa I / n)^(k-1)) relative, heuristically) the
 cancellation is O(|lambda - 1|^(v_0 - 2k)) by (b). Literature: (a) is a binomial-theorem identity; its use for planted vertex moments is
 not in the literature found.
 
@@ -5736,7 +5736,7 @@ Computation (B) (experiments/s41/r1287_triangle_tail.py): random Phi on |K| = 8 
 Triangle-count threshold. For g = [#triangles >= theta], given (W, K) with g(W) = 0, f(U) = g(W + E(U)) = [Phi(U) >= r] with
 r = theta - #tri(W) and Phi(U) = number of triangles whose missing pairs M all lie in E(K), counted when V(M) inside U (monomial size
 t <= 3). The threshold r is distributed like theta minus the triangle count, whose law is locally smooth on the scale of its standard
-deviation (order n^2 for G(n, 1/2)), so consecutive weights have ratio 1 + O(1/n^2) near theta, and by R344 the signed tail is
+deviation (order n^2 for G(n, 1/2)), so consecutive weights have ratio 1 + O(1/n^2) near theta, [Auditor, run 85: not supported by the cited theorems. A local limit theorem gives Pr[count = k] up to a relative error o(1), hence consecutive ratios 1 + o(1) only; and ratios 1 + O(eps) alone give a cancellation of first order in eps, not of order eps^(ceil(v_0/t) - 1) (weights 1 + eps (-1)^r: signed tail = eps times 2752 against absolute 2756 for m = 10, s = 6). What the mechanism needs is smallness of the finite differences of order >= ceil(v_0/t) - 1 of the threshold law. See 'Auditor revision (run 85)', item 3.] and by R344 the signed tail is
 O(n^(-2 (ceil(v_0/3) - 1))) relative to the absolute tail, up to the non-geometric correction. Computation (A) (same script, n = 40,
 kappa = 4, 3000 samples each, theta one above the median):
     v_0 = 4: N E[tail] = -10.92 (se 18.3), N E|tail| = 147.2;   v_0 = 5: 21.06 (se 44.8), 289.9;   v_0 = 6: -5.98 (se 36.1), 211.9.
@@ -5824,7 +5824,7 @@ Bearing. Direct: no counterexample to C1282 among the natural non-smooth candida
 Lemma LAT (R346). (a) For q >= 2, r_0 in [1, q] and omega = e^(2 pi i / q),
     sum_{r = r_0 mod q} A(m, r, s) = (1/q) sum_{l=0}^{q-1} omega^(-l (r_0 - 1)) sum_{j >= s} C(m, j) (omega^l - 1)^(j - 1),
 and the terms with l != 0 have |omega^l - 1| = 2 sin(pi l / q) >= 2 sin(pi / q), not small; so threshold weights
-supported on a coset of qZ give signed tails of the order of max_r |A(m, r, s)|, with no cancellation.
+supported on a coset of qZ give signed tails of the order of max_r |A(m, r, s)|, with no cancellation. [Auditor, run 85: MINOR. An individual coset sum can vanish (m = 6, s = 6, q = 3, r_0 = 2: sum 0, in the author's own output); what holds in the range tested (m <= 14, q <= 5) is that the cosets never all vanish and the largest coset sum is between 0.43 and 2.39 times max |A|. The formula itself is correct.]
 (b) If a count statistic satisfies Phi(G) = c mod q for EVERY graph G (a deterministic lattice), then Phi = q Psi + c with Psi integer-
 valued, and [Phi(W + E(U)) >= theta] = [Psi(W + E(U)) >= ceil((theta - c)/q)] for all U. So a deterministic lattice changes nothing: the
 relevant threshold law is that of Psi in its own unit, and Lemmas GEO / GEO-Phi apply to Psi (if Psi is a polynomial count statistic,
@@ -5853,7 +5853,7 @@ only from X = 1, so the threshold law in the unit of 2E + X is far from smooth. 
     2E + X: Pr[tail != 0] = 0.0865, N E[tail] = 250 (se 516), N E|tail| = 4877;
     E only ([2(E + e) >= theta + 1]): 0.0865, -118 (se 506), 4853;
     X only: 0.01033, 28.88 (se 33.1), 156.8.
-All signed tails are within 0.9 standard errors of 0. Explanation by R345: with theta = 2t + 1,
+All signed tails are within 0.9 standard errors of 0. Explanation by R345: with theta = 2t + 1, [Auditor, run 85: MINOR. R345 assumes independent weights for the k thresholds; here the two edge thresholds t + 1 - E and t - E are one variable, so R345 is not applicable as stated. The conclusion is right by a direct computation: with S = (lambda^Phi - 1)/(lambda - 1), sum_{r >= 1} lambda^(r-1) ([Phi >= r] OR ([Phi >= r - 1] AND X)) = S + X lambda^Phi, and both terms have Moebius coefficients of the orders of R344 / R345. Script mode dep.]
 [2(E + e) + X >= theta] = [E + e >= t + 1] OR ([E + e >= t] AND X(U)), a Boolean combination of the edge threshold (smooth in the unit of E,
 consecutive ratio 1 + O(1/n)) and the degree threshold behind X (smooth, R343). The approximate lattice in the unit of 2E + X is
 invisible once g is written through its two smooth constituents. (The edge part has a large absolute tail at n = 100 because the edge
@@ -5870,6 +5870,65 @@ along the first gate that flips (the 'first crossing'), not by independent weigh
 
 Bearing. Direct: approximate lattices built from smooth constituents cancel; the kappa = O(1) route is set aside with a reason; the
 last two research rounds of item 71 target C1286.
+
+## Auditor revision (2026-12-07, second AI audit, run 85: Sections 145 to 151, rounds 1285 to 1291)
+Scope: Sections 145 to 151 (R342 CSV, R343 GEO, R344 GEO-Phi, R345 COMP, R346 LAT, the computations and heuristic applications,
+the choice of direction of Section 151), read completely. Original text unchanged except for five bracketed annotations (Sections
+146 (two), 147, 150, 151). Findings: no gap found in the five lemmas; one ERROR in data (two values of the table of Section 146);
+two statements of the heuristic applications corrected (one in the favourable direction, one a missing hypothesis); two MINOR.
+Script: audits/scripts/audit_r1285_r1291_signed_tail.py (6 s; modes csv, fd, geo, phi, comp, dep, lat, rho, osc). Details:
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 85.
+1. Section 146, Computation (A): ERROR in data. r1286 computes Pr[Bin(n - 1, 1/2) = d - r] as exp of a difference of lgamma values;
+   at n = 1e6 these are of size 6e6, so the weights carry a relative error of about 1e-9, larger than the ratio rho being
+   computed for v_0 = 7. Exact rational recomputation (weights from the exact ratios k / (n - k)), same model:
+       n = 1e3: 1.401e-3, 1.287e-7;  n = 1e4: 1.184e-4, 5.347e-8;  n = 1e5: 7.165e-6, 5.946e-10;  n = 1e6: 3.744e-7, 4.376e-12.
+   The two v_0 = 7 entries at n = 1e5 and 1e6 (6.357e-10, 8.266e-11) are numerical noise (the second by a factor 19). The value
+   quoted in the registry row of R343 (3.74e-7, v_0 = 5) is confirmed. Lemma GEO does not depend on the table.
+2. Auditor identity (supersedes the 'non-geometric correction' of Section 146 and of C1284, refined). For arbitrary weights w_1..w_m,
+       sum_{r=1}^{m} w_r A(m, r, s) = sum_{j=s}^{m} C(m, j) (Delta^(j-1) w)(1),   (Delta w)(r) = w_(r+1) - w_r.
+   Proof: the inner sum of the definition of A is sum_{r=1}^{j} (-1)^(j-r) C(j - 1, r - 1) w_r = (Delta^(j-1) w)(1). []
+   Lemma CSV (b) is w = 1, Lemma GEO (a) is w_r = lambda^(r-1), Lemma LAT (a) is w = indicator of a coset. Consequences:
+   (i) sum_r C(r - 1, a) A(m, r, s) = C(m, a + 1) [a + 1 >= s]; in particular every polynomial weight of degree < s - 1 = v_0 - 2 is
+   annihilated; (ii) the single-critical signed tail is a combination of the differences of order v_0 - 2, ..., m - 1 of the
+   threshold law, and nothing else. For a law that is geometric up to a factor exp(O(r^2 / n)) (binomial near the top) the
+   differences of order j - 1 are of order (lambda - 1)^(j-1) (Hermite corrections of relative order 1 / log n), so there is no
+   separate term of order kappa^2 / n. Numerically (exact, m = 8): E A / E|A| / (lambda - 1)^(v_0 - 2) = 0.20, 0.28, 0.32, 0.34
+   (v_0 = 5) and 0.00045, 0.015, 0.025, 0.031 (v_0 = 7) at n = 1e3, 1e4, 1e5, 1e6. The observed n^(-1.2) at v_0 = 5 is
+   (log n / n)^(3/2) with a constant that still grows with kappa = ln n, not a kappa^2 / n term (which would be 1.9e-4 at
+   n = 1e6 against 3.7e-7 observed). Part (i) of C1284 (refined) should read: differences of order >= v_0 - 2 of the conditional
+   degree law are of relative order O((log n / n)^((v_0 - 2)/2)); this is a statement about a binomial law and looks provable.
+3. Sections 147, 149, 150 (applications of R344 to R346; C1287, C1288): missing hypothesis. 'Locally smooth law', 'consecutive
+   ratios 1 + o(1)' (C1288) and the cited local limit theorems give ratios 1 + o(1) and no more. By item 2 (and its analogue for
+   Phi: sum_r w_r [Phi >= r] = F(Phi), F(c) = sum_{r <= c} w_r, whose Moebius coefficients are mixed differences of F), what the
+   cancellation of order eps^(ceil(v_0/t) - 1) needs is that the differences of the threshold law of order ceil(v_0/t) - 1 and
+   higher are small. Ratios 1 + O(eps) alone give only first order: for w_r = 1 + eps (-1)^r, m = 10, s = 6, the signed tail is
+   2752 eps against an absolute tail 2756 (geometric weights with the same ratios: 6.8e-7 at eps = 0.01). So (a) the sentence of
+   Section 147 'ratio 1 + O(1/n^2) ..., by R344 the signed tail is O(n^(-2(ceil(v_0/3) - 1)))' does not follow from Gilmer-Kopparty;
+   it needs a local limit theorem with control of higher differences (an Edgeworth-type statement), which the auditor does not
+   know for triangle counts; (b) C1288 as worded would give a first-order cancellation only; whether first order suffices for
+   C1282 is not examined in the file. The lemmas R344 to R346 are unaffected (they are identities for exactly geometric weights).
+   Literature remark (from the auditor's memory, not checked online in this run): the local limit theorem for general connected
+   subgraph counts is due to Sah and Sawhney (2020); Berkowitz (2018) treats cliques.
+4. MINOR. (i) Section 150, Lemma LAT (a): single coset sums can vanish (m = 6, s = 6, q = 3, r_0 = 2); never all of them for
+   m <= 14, q <= 5; ratio max|coset| / max|A| between 0.43 and 2.39 on that range (the file's 0.90 to 1.60 is for its 12 cases).
+   (ii) Section 151: R345 is not applicable as stated to the two linked edge thresholds; direct identity
+   sum_{r >= 1} lambda^(r-1) ([Phi >= r] OR ([Phi >= r - 1] AND X)) = S + X lambda^Phi, S = (lambda^Phi - 1)/(lambda - 1); orders as claimed
+   (240 exact polynomial cases). (iii) Lemma CSV (b), (c) need s >= 2, i.e. v_0 >= 3, as stated; for v_0 = 2, sum_r A(m, r, 1) = m.
+   (iv) The archived r1287 runs 4000 samples by default; the numbers of Section 147 are those of 'r1287_triangle_tail.py 40 3000'
+   (reproduced). With 4000 samples the v_0 = 6 signed tail is -59 (se 41). All Monte Carlo tests of Sections 147 to 151 have
+   standard errors of 10 to 20 percent of the absolute tail: they exclude a signed tail above about one third of the absolute
+   tail and say nothing about the orders of magnitude predicted.
+5. No gap found. R342 (a): product structure and the threshold coefficients (-1)^(|V| - r) C(|V| - 1, r - 1) rederived; brute
+   force for |K| <= 7 (378 tails, every coefficient). (b), (c): rederived. R343 (a), (b), (c): rederived; (b) tested as an exact
+   polynomial identity in eps (lambda_x = 1 + c_x eps) for k = 1, 2, 3 critical vertices with overlapping sets, |K| <= 6: 504
+   cases, valuation >= v_0 - 2k always, attained in 404; (c) 171 cases. R344: 240 cases (t = 1, 2, 3, integer c_T in {1, 2}),
+   valuation >= ceil(v_0/t) - 1, attained in 163, constant term 0 for v_0 > t. R345: 180 cases with arbitrary (also non-monotone)
+   h of k = 2, 3 thresholds; valuation >= ceil(v_0/t) - k; zero at lambda = 1 for v_0 > kt. R346 (a): formula matches direct sums
+   for m <= 14, q <= 5; (b) immediate. The hypothesis R_i >= max Phi_i + 1 of R345 can be R_i >= max Phi_i. In R343 (b) and R345
+   the bound O(max |lambda - 1|^e) uses |lambda_x - 1| <= 1.
+Verdict: R342, R343, R344, R345, R346: second AI audit: no gap found (lemmas as stated). Table of Section 146: two values wrong.
+The heuristic applications (Sections 145 to 151) are not proofs, as the author says; item 3 states a hypothesis they need.
+Not PROVEN: this is an AI audit of the same family as the author.
 
 ## 152. Round 1292: only active gates cost an order (Lemma ACT, R347); many degree gates (computation)
 
