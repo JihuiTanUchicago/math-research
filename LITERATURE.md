@@ -649,3 +649,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1379: no new reference.
 
 - Round 1380: Owen's coalitional value (Shapley value with a priori unions; standard in cooperative game theory) used; no new bibliographic reference recorded.
+
+- Round 1381: no new reference.

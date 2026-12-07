@@ -948,6 +948,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1323 (round 1379, item 80): for monotone circuits of size n^(ln n) at threshold density, sum_g q_g Inf_g(R_g; q) <= n^(O(1)) (remainders as functions of the approximated gates). With C1322' and RA (R421) it gives C1321' for first-order, independent-gate charges. Section 240.
 - C1323 (status, round 1380): ill-posed under duplication (F216); replaced by C1323'.
 - C1323' (round 1380, item 80): for monotone circuits of size n^(ln n) at threshold density, the quotient-game Shapley charges over distinct approximated gate functions, under their true joint law, satisfy sum_d |phi'_d| <= (log n)^(-C). Section 241.
+- C1323' (status, round 1381): by COUP (R424) it suffices to bound P[the planted clique flips some error indicator] or a weighted version (flips weighted by the change of R(g) - R(0)); correlation produced no cancellation on the tested graph circuit (R423). Section 242.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
 - C1313 (status, round 1364): check required whether the min-degree statistic violates the top-window bound with normalisation (1 + Delta I)/N of Section 202 under the planted-clique law (F207, Section 225 self-critique 3).
 - C1313 (status, round 1365): safe against the min-degree statistic (R407, independent-degree model): top window times N below 1 from n = 400; the F207 floor is a low-layer effect. Section 226.

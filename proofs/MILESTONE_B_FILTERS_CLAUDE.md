@@ -9747,3 +9747,38 @@ Self-critique:
 1. The replacement convention (a replaced input becomes 0 inside a fixed-arity majority) is one choice; with re-normalised majorities the individual and quotient values differ differently, though the quotient value's dummy property holds in either convention.
 2. Grouping identical functions handles exact duplicates only; near-duplicates (gates agreeing except on rare graphs) still inflate influence in any independent-gate model and are not covered.
 3. C1323' has not been tested on any graph circuit with correlated distinct gates; the evidence for small budgets so far is entirely from independent-input models.
+
+
+## Section 242 (round 1381, item 80 round 7/10): correlated distinct gates on a graph circuit (R423) and a coupling bound valid for every joint law (R424)
+
+(1) Computation (experiments/s41/r1381_correlated.py). n = 60, k = 6, threshold density; four triangle-OR families of the P_X = 1/2 size drawn from a common pool (pool = 100 family sizes: nearly disjoint; pool = 1.3 family sizes: heavy overlap); six distinct approximated gates g_ab = f_a AND f_b (all pairs, approximators 0), correlated through shared triangles, shared edges and the planted clique. Joint law of the 6-bit gate vector by Monte Carlo (M = 40000 per law); quotient-game Shapley charges exact from the joint law; the independent-gate prediction uses the R418 product formula with the measured marginals.
+
+| overlap (mean corr under X) | R | true total | true sum |phi'| (negative charges) | independent prediction: total = sum |phi| | 2 max a/q |
+|---|---|---|---|---|---|
+| low (0.285) | OR | 0.0791 | 0.0791 (0) | 0.0709 | 0.534 |
+| low | AND | 0.0365 | 0.0365 (0) | 0.0007 | 0.534 |
+| low | MAJ (3 of 6) | 0.0917 | 0.0917 (0) | 0.1094 | 0.534 |
+| low | OR of 3 ANDs of gate pairs | 0.0365 | 0.0365 (0) | 0.0889 | 0.534 |
+| high (0.714) | OR | 0.0536 | 0.0536 (0) | 0.0146 | 0.244 |
+| high | AND | 0.0473 | 0.0473 (0) | 0.0057 | 0.244 |
+| high | MAJ | 0.0504 | 0.0504 (0) | 0.0993 | 0.244 |
+| high | OR of 3 ANDs | 0.0473 | 0.0473 (0) | 0.0847 | 0.244 |
+
+(Standard error of a difference 0.0035. The 'OR of 3 ANDs' remainder pairs complementary gates, so each AND is the AND of all four families, which is why its total equals the AND row.)
+
+Lemma CORR (R423, numerical). On this correlated graph circuit every quotient-game Shapley charge is nonnegative for all four remainders and both overlap levels, so sum |phi'| equals the total, and the total stays below 2 max a/q. The independent-gate prediction is wrong by factors from 0.12 to 52 (for the AND remainder positive correlation multiplies the total by 52 at low overlap), so the independent analysis cannot be used quantitatively; but correlation did not create cancellation between charges.
+
+(2) What a proof needs, and a correlation-free bound. The closed forms of R417 and the Owen representation phi_i = (E_Y - E_X)[g_i T_i(g_(-i))] of R418 hold for every joint law (they only average over random replacement sets independent of the graph); only R418's product formula and the R420 dichotomy used independence.
+
+Lemma COUP (R424, proved). Let the gates be increasing functions of the graph and let (X, Y) be the monotone coupling of the dominated law (Y = X plus the planted clique, so g(Y) >= g(X) coordinatewise). For every monotone remainder R and every joint law,
+  sum_i |phi'_i| <= 2 P[ g(X) != g(Y) ],
+because pointwise sum_i g_i T_i(g_(-i)) = Int_0^1 sum_i g_i (dR~/dx_i)(t g) dt = R(g) - R(0) <= 1 (the identity of R420 applied at the point g), so sum_i |g_i T_i(Y) - g_i T_i(X)| <= 2 on {g(X) != g(Y)} and 0 elsewhere. For the OR remainder the sharper bound sum_i phi_i^- <= P[N_Y > N_X] holds (phi_i^- <= E[g_i(X)(1/N_X - 1/N_Y)], summed).
+
+Assessment. COUP is a correlation-free bound in edge terms: the absolute charges are at most twice the probability that planting the clique changes some approximated gate's error indicator. It is strong when errors are localised (few gates whose error events the clique can touch) and trivial when the clique changes some error event with probability close to 1, which is the typical situation for circuits of size n^(ln n) with many gates near the clique. C1323' therefore needs a bound on P[g(X) != g(Y)] for the error indicators, or a refinement of COUP that weights each flip by R(g) - R(0) changes rather than by 2.
+
+Bearing on P vs NP. Structural: replaces the independence assumption by an exact coupling bound and identifies the quantity a proof must control, the probability that the planted clique flips some error event of the approximation.
+
+Self-critique:
+1. One circuit family (six ANDs over four triangle ORs, constant k = 6, n = 60); the nonnegativity of all charges may come from the symmetric construction rather than from correlation in general.
+2. COUP's bound 2 P[flip] is attained only when flips change R(g) - R(0) by a lot; for the instance above the true sum (0.05 to 0.09) was not compared with P[flip], which was not measured.
+3. For approximation errors the relevant g_i are error indicators (true gate value minus approximator), which are not increasing functions of the graph in general; COUP applies verbatim only when the approximators are 0 or 1, as in all instances so far.

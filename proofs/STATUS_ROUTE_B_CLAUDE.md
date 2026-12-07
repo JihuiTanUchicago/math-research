@@ -3296,3 +3296,6 @@ Topic check: a clique gate of size up to 3k/4 has relative advantage only about 
 
 ## Round 1380 (item 80, round 6/10)
 Topic check: duplicating a gate inflates any influence measured over gate inputs as if they were independent (like the square root of the number of copies), although the circuit still computes the single gate (F216). Grouping identical gates into one player of a quotient game fixes this (R422), and the budget is restated over distinct gate functions under their true joint law (C1323'); the remaining difficulty is the correlation between distinct gates.
+
+## Round 1381 (item 80, round 7/10)
+Topic check: on a graph circuit whose distinct gates share edges, every order-independent charge was nonnegative and their sum equalled the total, although the independent-gate predictions were off by up to a factor 52 (R423). A coupling argument valid for every joint law bounds the absolute charges by twice the probability that planting the clique changes some error indicator (R424), which is the quantity C1323' must now control.
