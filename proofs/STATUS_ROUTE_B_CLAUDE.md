@@ -3395,3 +3395,6 @@ Topic check: overlapping bottom pieces are now handled with an explicit Janson-t
 
 ## Round 1413 (item 83, round 9/10)
 Topic check: multiplying correction factors level by level makes the cheap-switch ceiling blow up with depth even though the measured cheap part does not (F226). Charging each cheap switch to the single input piece that causes it gives a depth-free ceiling, rho* times the expected number of pivotal input pieces (R456). The remaining statement is one expansion over how many input pieces must switch together (C1341).
+
+## Round 1414 (item 83 closed)
+Topic check: item 83 separated the cheap background switches from Razborov-type ones and ended with a depth-free ceiling for the cheap part (R456); the audit found that the per-level route used Harris in the wrong direction, now corrected with Janson (R457). The open statement is the leaf-level expansion over how many input pieces must switch together (C1341), which item 84 attacks.

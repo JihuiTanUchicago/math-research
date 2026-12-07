@@ -715,3 +715,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1412: no new reference (Harris inequality and Janson-type counting as already cited).
 
 - Round 1413: no new reference (Cauchy-Schwarz second-moment bound; pivotality/influence as in Russo's formula, standard).
+
+- Round 1414: Janson's inequality (Alon-Spencer, The Probabilistic Method, Theorem 8.1.1, already cited) used for the corrected output step; pequalnp FETCH_HEAD 4db4bf9 unchanged.

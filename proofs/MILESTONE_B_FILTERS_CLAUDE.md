@@ -10906,3 +10906,40 @@ Self-critique:
 1. Lemma INF is a bound in terms of the certificate size w; for approximated circuits with many leaves, w can be large, and w was not bounded.
 2. gamma_INF exceeded 1 in four rows (up to 1.31); with overlapping supports the independence in (ii) fails and only the measured factor is available.
 3. C1341 is essentially the leaf-level pivotal expansion; whether its higher terms are controlled by circuit size is the original difficulty in another form.
+
+
+## Section 275 (round 1414, item 83 closing round): consistency record against audit run 102, corrected output step (Janson instead of Harris), summary of item 83, item 84 (R457)
+
+pequalnp recheck: FETCH_HEAD 4db4bf9, unchanged since round 1364; nothing new. Next recheck in round 1424.
+
+Audit run 102 (Sections 263 to 269, commit 980243b; recorded here, audits/ not edited). Main findings: R451 (D2) step (ii) used Harris in the wrong direction (counterexample: S copies of one gate), so (iii), (iv) and 'C1336 holds for depth 2 with edge-disjoint inputs' are OPEN GAP; replacements proved by the auditor for pairwise edge-disjoint gates (exact product) and in general with a Janson term. R450 (iii) last clause and (iv) false for fan-in d >= 3, repaired: minimal on-switching sets are unions of M(T_i) over the off inputs, at most L^(r(X)) of them; for d = 2, kappa_(>l) <= L^2 [k]_(l+1)/[n]_(l+1). R445 (iv) false asymptotically; R446, R448, R449 no gap found (wording only); 'both inputs off' does not imply switching size > l.
+
+Lemma CON83 (R457, consistency and correction record of item 83).
+(i) Correct output step. Harris gives beta = P[no AND_j on] >= prod_j (1 - P[AND_j(X)]), which bounds ln(1/beta) from above, not sum_j P[AND_j(X)]. The correct replacement: expand each AND_j into its witness events (pairs of terms, each the event that a fixed edge set is present in X), with total mean mu_W and dependent-pair sum Delta_W; Janson's inequality (Alon-Spencer, Theorem 8.1.1, already in LITERATURE.md) gives beta <= exp(-mu_W + Delta_W/2), hence sum_j P[AND_j(X)] <= mu_W <= ln(1/beta) + Delta_W/2. For pairwise edge-disjoint gates the exact product gives sum_j -ln(1 - P[AND_j(X)]) = ln(1/beta).
+(ii) Affected statements (the factor ln(1/beta) must read ln(1/beta) + Delta_W/2, or the gates must be edge-disjoint): R451 (ii)-(iv); R452 (i) and (iii) (inside h the read-once hypothesis gives the exact product, as the audit notes); R453 (iii); R454 (ii)-(iii); R455 (iv). Their data tables are unaffected (they measure the left-hand sides).
+(iii) Unaffected: R448 (DROP3), R449 (CAPS), R450 (i)-(iii) first part and (iv) in the repaired form, R456 (NU, by Cauchy-Schwarz; INF, which bounds the small part by E[number of on pivotal leaves] <= w (1 - beta) without any output Harris step).
+(iv) Hypotheses on supports: edge-disjoint inputs R451; read-once R452; leaf read-once (L) R453; (L') R454; overlapping supports paid by gamma R455; INF (ii) disjoint supports or measured gamma_INF (0.71 to 1.31) R456.
+(v) Labeling: R454 corrected Sections 270-271 (double switches through one leaf are small); together with the audit remark, 'large' in R451-R453 means 'both inputs off in X', which is not the R450 (iv) large part; only R454 and R456 use the TWO-OFF notion (single-leaf flip).
+(vi) Conjecture chain at the end of item 83: C1334 refuted for constant-probability inputs (F225); C1335 superseded; C1336 open in general (its depth-2 case now OPEN GAP by audit run 102, provable with the Janson correction for edge-disjoint gates); C1337-C1340 superseded by C1341 after F226.
+
+Summary of item 83 (rounds 1405 to 1414).
+
+| round | result | content |
+|---|---|---|
+| 1405 | R448 DROP3, C1334 | in the drop-three circuit only (l+1)-gates err; small sets decay like p^(j l - C(j,2)) |
+| 1406 | R449 CAPS, F225, C1335 | constant-probability inputs: small sets do not decay |
+| 1407 | R450 TWO-OFF, C1336 | large switches need two inputs off; capacity L^2 [k]_(l+1)/[n]_(l+1) (repaired by audit) |
+| 1408 | R451 D2, C1337 | small part of depth 2 bounded independently of S (output step corrected here) |
+| 1409 | R452 D3 | read-once formulas: factor d_i per AND level |
+| 1410 | R453 SHARE, C1338 | sharing above the leaves costs nu only |
+| 1411 | R454 LEAF, C1339 | leaf sharing costs nu_sh; labeling corrected |
+| 1412 | R455 GAMMA, C1340 | overlapping supports cost gamma <= nu_g + Delta/(P P); measured 0.70-1.21 |
+| 1413 | R456 NU, INF, F226, C1341 | product ceiling geometric in depth; depth-free INF: small <= rho* gamma w (1 - beta) |
+| 1414 | R457 CON83 | this record; Janson replaces Harris at the output |
+
+Net outcome. The background-dependent small switches are separated from Razborov-type switches (R450), and their total is bounded without any reference to depth by Lemma INF, at the cost of the certificate size w and a correlation factor; the per-level route (R451-R455) is superseded both by F226 and by the audit correction. The remaining statement is the leaf-level pivotal expansion C1341, the target of item 84.
+
+Self-critique:
+1. The Janson correction adds Delta_W/2, which for circuits with heavily overlapping witnesses can be large; no bound on Delta_W for small circuits is given.
+2. The record accepts audit run 102 as stated and does not re-derive its counterexamples.
+3. Section 270 onward (R452 to R456) has not yet been audited; the list in (ii) is my own reading of where the wrong Harris direction was used.
