@@ -7449,6 +7449,7 @@ audits/scripts/audit_r1327_r1329_tailf_flip.py. AI audit of the same model famil
    regularity; the lower side of the two-sided marginal (SPR) at polylog allowance follows from Pr[flip] >= 0 and the same
    regularity, so the content of (SPR) at the B' scale is its upper side, which is FLIP. The circularity verdict F195 stands.
 4. Computations: r1327 (all printed values), r1328 (B values and maxima) and r1329 (five other seeds) reproduced.
+
 ## 190. Round 1330 (item 75, round 6/10): the signed tail is a Newton extrapolation error (Lemma NEWTON, R373); clique-size profiles (computation)
 
 Topic check: averaging TAILF over W turns the signed tail into an exact, depth-free statement about the clique-size profile a(i) = E_W m(W + E(V)), |V| = i: E Tail_{v_0} = a(|K|) - (Newton interpolant of degree v_0 - 1 through a(0..v_0 - 1)) evaluated at |K|. This is an exact reformulation of C1282 (not of (SPR)), so it is non-circular; its content is that high-order differences of the profile are small. Numerically the signed tail is consistent with 0 for the statistics of round 1329 at n = 100..400.
