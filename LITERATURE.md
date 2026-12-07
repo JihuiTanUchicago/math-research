@@ -592,3 +592,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1352: no new reference.
 
 - Round 1353: no new reference (Razborov 1985 and Alon-Boppana 1987 for plucking, already listed).
+
+- Round 1354: pequalnp-proofs recheck (git fetch --depth=1): FETCH_HEAD 4db4bf9, unchanged; no bearing. Next recheck in round 1364.

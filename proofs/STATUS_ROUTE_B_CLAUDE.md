@@ -3215,3 +3215,6 @@ Topic check: shared cores of sunflower DNFs raise the window bound by 1e9 to 1e3
 
 ## Round 1353 (item 77, round 9/10)
 Topic check: sunflower plucking at constant density has an error that cannot be driven to 1/N (R396), which quantifies F193. Item 77 cleared the clique-indicator parts of hybrid approximators on the top window, but the precision-1/N approximation step, the obstacle of round 1252, is unchanged.
+
+## Round 1354 (item 77 closed)
+Topic check: item 77 cleared the clique-indicator parts of hybrid approximators on the top window, but the precision-1/N approximation step at constant density is the unchanged core obstacle. Item 78 asks whether a different planted distribution can relax constant density or precision 1/N while keeping constant-advantage NP separation.

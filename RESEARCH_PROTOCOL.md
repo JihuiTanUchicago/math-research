@@ -666,10 +666,18 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    width bounds from the p-variable to the clique-size variable; (ii) the constant-clique bound a(v_0 - 1) - a(0) <= polylog (1 + Delta I)/N
    for general polynomial-size monotone circuits ((H1)-type); (iii) consistency checks of C1310 on further circuit families (sorting-network
    thresholds of local statistics, two-level circuits at larger n with higher differences resolved). Next pequalnp recheck in round 1344.
-77. ACTIVE from round 1345 (budget 10 rounds, 1345-1354): the top-window conjecture C1313 (equivalently C1252 at the B' scale) by
+77. CLOSED in round 1354 (budget 10 rounds, 1345-1354; summary: Sections 214-215 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R387-R396, F200-F202, C1314-C1316). Was: ACTIVE from round 1345 (budget 10 rounds, 1345-1354): the top-window conjecture C1313 (equivalently C1252 at the B' scale) by
    approximation-method counting, jointly with the ChatGPT line (ChatGPT results taken as correct). (i) State what approximation error
    suffices on the top window: bound the window mass of m - A by error probabilities of m and A under the planted laws at planted sizes
    k - C log log n..k only, and compare with the per-gate errors exp(-Omega(l)) of the approximation method at l of order log n;
    (ii) extend CID (R314) from DNFs of clique indicators to Razborov / Alon-Boppana / Rossman approximators (ORs of clique indicators
    with sunflower-plucking error terms), bounding their window mass; (iii) consistency checks on explicit circuits (sorting-network
    thresholds composed with clique indicators). Next pequalnp recheck in round 1354.
+78. ACTIVE from round 1355 (budget 10 rounds, 1355-1364): reconsider the planted distribution of the slice-lemma route, jointly with the
+   ChatGPT line (ChatGPT results taken as correct). Items 75-77 returned to the round-1252 obstacle (precision-1/N average-case monotone
+   clique hardness at constant density; R396). (i) Formalize what a planted distribution must satisfy for R295/R337: constant-advantage
+   separation by an NP function, per-slice advantage tau/N for polynomial-size monotone circuits; (ii) test alternatives: sparse planted
+   cliques at the K_k threshold density (where approximators work, Rossman's regime), planted dense subgraphs, distributions where the
+   slice target needs only constant precision; (iii) revisit Lemma EW / F172 (planted cliques limited to milestone B'); (iv) literature
+   check of negation-limited lower bounds (Amano-Maruoka; Blais-Canonne-Oliveira-Servedio-Tan; Rossman) for the precision their
+   reductions actually need. Next pequalnp recheck in round 1364.

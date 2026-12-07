@@ -8652,3 +8652,33 @@ Self-critique:
 1. R396 treats disjoint petals only. Overlapping petals (larger r for the same n) could reduce the error, but each petal still needs e = C(l,2) - C(c,2) specific pairs, and overlapping petals are positively correlated, so the reduction is limited.
 2. The incompatibility 'l <= sqrt(2 log2 n) versus l >= C log n' is stated for the classical plucking scheme. Robust-sunflower variants change the per-petal requirement only by constants in the exponent, but this was not re-derived.
 3. The synthesis is close to the conclusion of round 1252. Items 75-77 took thirty rounds to arrive back at it with peripheral parts proved. A referee would ask whether a different planted distribution or a non-approximation technique should be tried instead (item 78 should consider this).
+
+## 215. Round 1354 (item 77, round 10/10): pequalnp recheck; consistency check of item 77; closing summary
+
+Topic check: pequalnp is unchanged. The cross-references of item 77 are consistent after two clarifying notes (R388's single-set form is false; R392's consequence is conditional on C1316 outside the random and sunflower models). Item 77 closes with the D-parts of hybrid approximators cleared and the precision-1/N approximation step, round 1252's obstacle, unchanged; item 78 reconsiders the planted distribution itself.
+
+pequalnp recheck (/home/claude/ext/pequalnp-proofs, git fetch --depth=1): FETCH_HEAD = 4db4bf9, unchanged since round 1284; no bearing. Next recheck in round 1364.
+
+Consistency check:
+- OPEN_PROBLEMS: the C1315 status of round 1349 ('proved modulo audit') is superseded by the round-1350 entry above it ('DNF part conditional on C1316'); the order of entries (newest first) makes this unambiguous. C1314's status of round 1353 records R396. Consistent.
+- DEPENDENCY_GRAPH: round-1346 and round-1349 edges into R388/R392 are followed by the round-1350 edge recording F202 and the dependence on C1316, and by the round-1351 restoration in the Poisson model. Consistent.
+- THEOREM_REGISTRY: the rows of R388 and R392 do not mention F202. Fix: a note line is added in this commit (below the R396 row): 'R388's single-set form is false (F202); R388 and R392 hold through the union version C1316, proved in the Poisson model (R394) and for sunflower DNFs (R395).'
+- FAILED_APPROACHES F200-F202 match Sections 206, 207 and 211.
+
+Closing summary of item 77 (rounds 1345-1354):
+- WERR (R387): the top window needs approximation errors at precision polylog/N, no relaxation (F200).
+- On the top window, clique-indicator DNFs are safe. The single-set form of CID fails (F202), but the union version holds for random (R394) and sunflower-structured (R395) DNFs with margins of dozens to hundreds of orders of magnitude; term count is not the bottleneck (F201).
+- One composition layer with a count threshold is harmless (R389-R392).
+- The approximation step itself cannot be done by sunflower plucking at constant density (R396, quantifying F193).
+- The open problem of the route is C1314 proper, equivalently the round-1252 obstacle: an average-case monotone lower bound at precision 1/N at constant density.
+
+Why item 78 reconsiders the distribution. Three consecutive items (75-77) refined the planted-clique route at the B' scale and each time ended at the same obstacle. The constant-density requirement is imposed by the density mixture (needed against edge-count tests, R295's Proposition EC) and by Lemma EW. The precision-1/N requirement is imposed by the slice count T of order N/tau (R295, R337). Item 78 asks whether a different planted distribution can relax either requirement while keeping constant-advantage separation by an NP function.
+
+Literature (round 1354): no new reference; pequalnp unchanged.
+
+Bearing on P vs NP. Consolidation: item 77 completes the map of the planted-clique route at the B' scale, with every component either proved (in models), conditional on clearly stated correlation inequalities, or identified as the old core obstacle. The next item changes the question rather than refining the same one.
+
+Self-critique:
+1. Several item-77 lemmas hold in the Poisson or independent-terms models only (R391, R394). Their unconditional versions need correlation inequalities, which were not proved.
+2. The registry note is a patch, not a rewrite of R388's row. A reader of the row alone could still misread R388 as valid in its original form.
+3. Item 78's premise, that a different distribution might avoid precision 1/N, may be false for structural reasons: the slice count T in R295 is about 2^t with t close to log2 N negations, so per-slice precision 1/N seems inherent to milestone B'. This should be the first thing item 78 checks.
