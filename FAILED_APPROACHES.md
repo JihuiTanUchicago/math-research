@@ -1326,3 +1326,7 @@ An approximated AND gate of two l-clique ORs with constant input probabilities h
 
 ## F223 (round 1402): naive cross-gate covering (C1331, union of distinct switching sets of gate errors)
 For any circuit the distinct mass of size-a switching sets is C(k,a) frac_a, and the C(n,3) triangle gates alone give frac_2 -> 1-p, so a cubic-size circuit has distinct pair mass about C(k,2)(1-p) >> 1. Overlap between gates is real but bounded (multiplicity 2.5 to 5.3 for pairs at n <= 24). Switching an internal gate is not switching the output. Lesson: weight switching sets by propagation to the output (C1332). Section 263; R445.
+
+
+## F224 (round 1403): output-pivotal weighting as the source of decay in small switching sets
+In the exact shared-subclique circuit, the two-sided output-pivotal fraction of switched subclique gates is 0.24 to 0.41 at n = 16..24, k = 5, 6, flat in the set size a and in n; non-pivotality comes only from the extra k-cliques of Y that share most of K. Lesson: decay in a must come from the size of the circuit through the approximation step (C1333), not from propagation. Section 264; R446.

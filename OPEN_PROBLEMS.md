@@ -974,6 +974,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1331 (status, round 1400): on the trivial clique circuit distinct switching pairs are half the per-gate sum (OR remainder) and switching k-sets are disjoint across gates (R443); nontrivial circuits untested. Section 261.
 - C1331 (status, round 1401): now the only door to superpolynomial bounds in the covering framework (per-gate capacities are n^(-2+o(1)), F222, R444). Section 262.
 - C1331 (status, round 1402): naive form refuted (F223, R445). Replaced by C1332: propagation-weighted distinct switching mass at a <= k/2 is at most S^(O(1)) n^(-Omega(a)) at threshold density. Section 263.
+- C1332 (status, round 1403): refined to C1333: for S <= n^(ln n), after the approximation step the output-pivotal switching mass at size a <= l is at most S^2 n^(-c a); propagation alone gives only a constant factor (R446, F224). Section 264.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

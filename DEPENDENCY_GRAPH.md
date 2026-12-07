@@ -919,3 +919,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1400: R441 + R442 -> R443 (COVER): lower bounds = covering of planted k-sets by switching sets of gate errors; per-gate capacity measured by PIVG.
 - Round 1401: R443 + R432 -> R444 (CAP): per-gate capacity >= n^(-2+o(1)); F222: per-gate covering cannot give superpolynomial bounds; only C1331 (cross-gate overlap) remains in this framework.
 - Round 1402: R443 + R444 -> R445 (DIST); F223 (naive C1331); C1332 (propagation-weighted covering) replaces C1331.
+- Round 1403: R443 (two-sided, audit run 101) + R445 -> R446 (PROP); F224; C1332 refined to C1333 (decay must come from the approximation step).

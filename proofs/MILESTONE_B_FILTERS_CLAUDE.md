@@ -10507,3 +10507,36 @@ Self-critique:
 1. The circuit is a monotone shared-subclique family, not a minimal or adversarial circuit; overlap in real small circuits could differ.
 2. n <= 24 and k <= 6 are tiny; the multiplicity asymptotics in (iv) are from the formula, not from the data.
 3. C1332 as stated may be equivalent to the original lower-bound problem, so its value as a reduction is unclear.
+
+
+## Section 264 (round 1403, item 82 round 9/10): output-pivotal weighting costs only a constant factor in the exact circuit; propagation alone gives no n^(-Omega(a)) decay (R446, F224)
+
+Audit context (run 101). R442 (iii) and R443 (COVER) were repaired by the auditor to two-sided, direction-matched switching sets; R444 (CAP) is an OPEN GAP (heuristic). This round uses the two-sided form: a gate switched by the planting counts only if forcing it back to its X value turns the output of Y back to its X value.
+
+Setting. Exact shared-subclique circuit: triangle gates; K4 gates = AND of triangles; k-set gates = AND of their triangle gates; output = OR of k-set gates. X ~ G(n,p) at threshold density conditioned on output 0, K uniform k-set, Y = X plus the clique on K. A gate on V subset K that is off in X is switched on in Y; it is output-pivotal (two-sided form) iff every k-clique of Y contains V. Unweighted mass at size a: E_K of the number of distinct switching sets M(V) of size a with V subset K; weighted mass: the same restricted to switching sets carried by at least one pivotal gate.
+
+Lemma PROP (R446, proved part plus computation). (i) In a monotone circuit computing CLIQUE exactly, a switched subclique gate on V subset K is output-pivotal iff V lies in every k-clique of Y; hence the pivotal fraction is at least P[K is the only k-clique of Y], a quantity that does not depend on a. (ii) Computation (experiments/s41/r1403_propagation.py; 100 to 300 samples):
+
+| n | k | p | mean # k-cliques in Y | s = 3, a = 2: unweighted / weighted | s = 3, a = 3 | s = 4, a = 4 | pivotal ratio range |
+|---|---|---|---|---|---|---|---|
+| 16 | 5 | 0.432 | 3.40 | 2.57 / 0.96 | 6.20 / 2.30 | 3.85 / 1.17 | 0.28 to 0.40 |
+| 20 | 5 | 0.381 | 3.22 | 2.29 / 0.91 | 6.93 / 2.72 | 4.23 / 1.43 | 0.33 to 0.40 |
+| 24 | 5 | 0.344 | 3.19 | 2.13 / 0.86 | 7.29 / 3.00 | 4.35 / 1.49 | 0.33 to 0.41 |
+| 16 | 6 | 0.549 | 5.63 | 5.14 / 1.70 | 9.05 / 2.88 | 8.79 / 2.36 | 0.24 to 0.33 |
+| 20 | 6 | 0.494 | 5.38 | 5.14 / 1.86 | 10.27 / 3.45 | 9.85 / 2.88 | 0.29 to 0.36 |
+| 24 | 6 | 0.455 | 5.67 | 5.25 / 1.82 | 11.09 / 4.35 | 10.55 / 3.65 | 0.24 to 0.39 |
+
+(iii) The pivotal ratio is 0.24 to 0.41, flat in a and in n; the planted clique typically creates 2 to 5 further k-cliques of Y that share most of K, which is the only source of non-pivotality. The weighted mass at a = 2, 3 stays between 0.9 and 4.4, at or above 1.
+
+Reading. The exact circuit has size about C(n,k), so these data do not contradict C1332 (its bound S^(O(1)) n^(-Omega(a)) is vacuous at that S). They show that output-pivotality by itself does not produce decay in a: any proof of C1332 must use the size S of the circuit, through the approximation step, not propagation alone.
+
+F224 (recorded in FAILED_APPROACHES.md). Expecting the two-sided output-pivotal weighting to kill the small switching-set channel by itself: in the exact circuit the weighted small-set mass is a constant fraction (0.24 to 0.41) of the unweighted mass, independent of a and n. Lesson: decay must come from the size bound (approximators of small circuits discard the small-set switches), so C1332 is refined to C1333.
+
+C1333 (refines C1332). For circuits of size S <= n^(ln n) at threshold density, after the approximation step (discarding unions of size > l) the output-pivotal switching mass carried by sets of size a <= l is at most S^2 n^(-c a) for an absolute c > 0, while the exact circuit carries mass of order 1 there.
+
+Bearing on P vs NP. Structural: it locates the place where circuit size must enter a covering argument. Propagation to the output costs only a constant factor; whatever separates small from large circuits must be the approximation step itself.
+
+Self-critique:
+1. Only the exact circuit was tested; a genuinely small approximated circuit, the object of C1333, was not built.
+2. Conditioning on output 0 at threshold density selects atypical X; the pivotal ratio may change under the matched law.
+3. Pivotality was defined gate by gate; joint forcing of several gates (needed for the two-sided repair of R443 in full) was not tested.

@@ -3362,3 +3362,6 @@ Topic check: an approximated AND gate whose inputs are on with constant probabil
 
 ## Round 1402 (item 82, round 8/10)
 Topic check: different gates do share switching sets, but only by a bounded factor, and polynomially many small clique detectors already have total distinct switching mass far above 1 (R445). So counting switching sets globally also fails unless each switch is weighted by whether it reaches the output (F223, new C1332). This is the original difficulty restated.
+
+## Round 1403 (item 82, round 9/10)
+Topic check: asking that a gate's switch actually reach the output removes only a constant fraction (about 60 to 75 percent) of the small switching sets, whatever their size (R446). So reaching the output is not what separates small circuits from large ones; that must come from the approximation step (F224, C1333).
