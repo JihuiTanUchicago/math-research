@@ -5946,6 +5946,7 @@ and for gates each of which is active only if one of its own vertices lies in K 
 e.g. degree thresholds), Pr[|A| >= j] <= C(k, j) (rho kappa / n)^j, rho = max_i Pr[gate i within reach].
 Proof. (a) Inactive gates are constant on the lattice of subsets of K. (b) R345 for h_A with |A| thresholds. (c) Sum over A; for (c)'s
 bound, activity of j distinct vertex-local gates needs j vertices of K among their own vertices. []
+[Auditor, run 86: ERROR in the last display of (c), repaired for degree gates. Pr[|A| >= j] <= C(k, j) (rho kappa / n)^j is not an inequality: the proof gives the factor (kappa / n)^j only if the gates have pairwise distinct own vertices, and it gives no factor rho^j (the reach events are not independent, and they depend on K). Exact values in the model of the computation below (n = 100, kappa = 6, d = 50): Pr[one gate active] = 0.013526, Pr[two gates at distinct vertices both active] = 2.6413e-4 = 1.44 x the square; for k = 5 this gives Pr[|A| >= 2] about 0.0026 (measured below: 0.0025) against C(5, 2) x 0.013526^2 = 0.0018. For two gates at the SAME vertex (levels d and d + 1) the joint probability is 0.0095 = 52 x the square. What does hold: E|A| <= k max_i Pr[gate i active], and auditor Lemma ACT' in the run 86 revision at the end of the file (degree thresholds at pairwise distinct vertices: Pr[j given gates all active] <= (2 kappa (kappa + j) m* / n)^j, m* = max_k Pr[Bin(n - j, p') = k] = O(n^(-1/2))). For general 'vertex-local' gates a joint anti-concentration statement is needed and is not proved. Parts (a), (b): no gap found.]
 Computation (experiments/s41/r1292_many_gates.py; n = 100, kappa = 6, v_0 = 5, 20000 samples each; g = [#{i <= k : deg(i) >= d} >= ceil(k/2)]
 with d the median degree, vertices 1..k fixed):
     k = 5:  Pr[|A| >= 1] = 0.06505, Pr[|A| >= 2] = 0.0025; N E[tail] = 4.702 (se 63.6), N E|tail| = 463.1;
@@ -5979,6 +5980,7 @@ Proof. F is piecewise constant with jumps at the c_j; write it as the stated com
 shifted level; summing lambda^psi over the window gives the single-threshold generating function of Lemma GEO-Phi (R344), with the
 window end contributing a U-independent constant; the Moebius coefficients of lambda^(-Phi(U)) on sets of size >= v_0 are
 O(|lambda - 1|^(ceil(v_0/t))) and the division by 1 - lambda^(-1) costs one order. []
+[Auditor, run 86: MINOR, misprint in the displayed generating function. For the window psi in [m_0, M] (m_0 <= c_j - Phi(U) <= M), sum_psi lambda^psi [Phi(U) + psi >= c_j] = (lambda^(M+1) - lambda^(c_j - Phi(U))) / (lambda - 1): the coefficient of lambda^(-Phi(U)) is - lambda^(c_j) / (lambda - 1) and the constant is lambda^(M+1) / (lambda - 1), not as displayed (Phi = 1, c = 6, M = 12, lambda = 7/5, window from 0: direct sum 184.98, displayed formula 18.36). The function is still affine in lambda^(-Phi(U)), which is all the proof uses. Also F(x) = F(-infinity) + sum_j beta_j [x >= c_j] with at most k jumps and beta_j in {-1, 1}, so sum_j |beta_j| <= k; the constant has zero tail. Lemma ONE: no gap found (180 exact polynomial cases, k up to 6).]
 
 Computation (experiments/s41/r1293_rank_loss.py; |K| = 7, base statistics with 5 random monomials of size 2 each (t = 2), gates
 [a_i . (Psi(U) + psi) >= theta_i] with a_i in {1, 2}^d, h = [at least ceil(k/2) of k gates], weights prod lambda^(psi_l) on [-B, B]^d,
@@ -6021,6 +6023,7 @@ On a box [-B, B]^2 the line psi_1 + psi_2 = z has 2B + 1 - |z| points, so W is (
 fixed B (computation (B), exact rationals, B = 20: fitted exponents 1.008 and 2.004 at v_0 = 5, 7 with theta in the middle, against
 ceil(v_0/2) - 1 = 2, 3), and near the window edge (theta = -2B + 3) two further orders are lost (exponents -0.023, -0.024): the window's
 hard cut-off acts as a non-smooth weight. In both cases the relative slope of the prefactor is of order 1/B, which in a real joint law
+[Auditor, run 86: MINOR. At the far corner the fitted exponent is 0 for both v_0 (no cancellation at all): that is one order below the middle value for v_0 = 5 and two for v_0 = 7, not 'two further orders' in both cases. The other corner (theta = 2B - 3, also printed by r1294_corner.py) behaves like the middle (1.016, 2.014). Also W(z) is (linear) x (geometric) only for lambda = mu.]
 is comparable to lambda - 1 (both are 1/sigma), so by (c) the lost orders are paid back. Hence the 'd or d + 1' losses of Section 153
 are window artifacts of fixed-B boxes with lambda -> 1, and the correct smoothness hypothesis is finite-difference smoothness of the
 pushforward weight of each active gate statistic.
@@ -6056,6 +6059,7 @@ representations exist: (D) the DNF form, Phi_W(U) = number of minimal sets of F 
 inherited from W. Lemmas CSV-DIFF (R342-R349) give cancellation exactly when the threshold r(W) is random with a smooth law; in form (D)
 there is nothing to average, and the U-expansion tail is small only if the repair mass is small (auditor ENC, R338). The distance
 d_g(W) = min number of pairs to add to W to make g true is representation-free and equals r(W) in form (C).
+[Auditor, run 86: MINOR. d_g(W) = r(W) in form (C) only when Phi is the edge count (each added pair raises Phi by exactly 1), as in the computation below; for a triangle or K4 count the distance in pairs and theta - Phi(W) differ, and the relevant smoothness (C1290) is that of theta - Phi(W), not of d_g.]
 
 Computation (experiments/s41/r1295_local_dnf.py; n = 12, p' = 1/2, K a uniform 6-subset, 20000 samples):
     local DNF (44 random 4-clique terms): law of d_g at 1, 2, 3 = 0.52, 0.0544, 0.0004 (non-smooth, ratio about 0.1 per step);
@@ -6225,3 +6229,54 @@ whose restriction to subsets of K is a threshold of a count statistic with a smo
 C1292 is replaced by C1293: every gate of a polynomial-size monotone circuit, restricted to subsets of K at a typical (W, K), is either
 constant, a local function with a repair inside K (rare), or a threshold of a count statistic of the added pairs with a threshold law
 satisfying C1290; equivalently, the circuit can be cut at count-threshold gates.
+
+## Auditor revision (2026-12-07, second AI audit, run 86: Sections 152 to 159, rounds 1292 to 1299)
+Scope: Sections 152 to 159 (R347 ACT, R348 ONE, R349 DIFF, R350 SPLIT, R351 LOCPAT, R352 REM, the computations and the heuristic
+readings, C1289 to C1292), read completely. Section 160 (round 1300) was added during the run and is NOT covered. Original text
+unchanged except for four bracketed annotations (Sections 152, 153, 154, 155). Script: audits/scripts/audit_r1292_r1299_active_split.py
+(about 100 s; modes act, actc, one, diff, split, rem). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 86.
+1. Section 152, Lemma ACT (R347) (c): ERROR in the bound Pr[|A| >= j] <= C(k, j) (rho kappa / n)^j; (a) and (b): no gap found.
+   The proof of (c) shows only that j active gates with pairwise distinct own vertices need j vertices of K. Two things fail.
+   (i) Gates may share a vertex: [deg(1) >= d] and [deg(1) >= d + 1] are both active with probability 0.0095 at n = 100, kappa = 6,
+   d = 50, which is 52 times the square of the single-gate probability 0.013526. (ii) For distinct vertices the reach events are
+   positively correlated (two vertices of K serve as each other's absent neighbour, and all reach events grow with |K|): exact
+   ratio Pr[both active] / Pr[one active]^2 = 1.44 (n = 100, kappa = 6), 1.54 (n = 1000, kappa = 6), 2.99 (n = 1000, kappa = 2),
+   1.13 (n = 1000, kappa = 20); formula checked against brute force over all graphs and all K at n = 5. The author's own
+   measurement (k = 5: Pr[|A| >= 2] = 0.0025) already exceeds C(5, 2) x 0.013526^2 = 0.0018; exact union bound C(5, 2) Pr[both] = 0.0026.
+   Auditor Lemma ACT' (repair for degree gates). Let W ~ G(n, p'), K independent with vertex probability a = kappa / n, and let J be
+   a set of j pairwise distinct vertices with degree-threshold gates [deg(x) >= d_x], x in J (arbitrary levels). Then
+       Pr[all gates of J active] <= (kappa / n)^j m*^j E[(|K| - 1)^j | J inside K] <= (2 kappa (kappa + j) m* / n)^j,
+   m* = max_k Pr[Bin(n - j, p') = k] = O_(p')(n^(-1/2)). Hence for k such gates at distinct vertices
+       Pr[|A| >= j] <= C(k, j) (2 kappa (kappa + j) m* / n)^j   and   E|A| <= 2 k kappa (kappa + 1) m* / n.
+   Proof. Gate x is active iff x in K, deg_W(x) < d_x and deg_W(x) + #{absent K-neighbours of x} >= d_x; so deg_W(x) lies in a set
+   of at most |K| - 1 consecutive values determined by K and d_x. Write deg_W(x) = e_J(x) + deg'(x), where e_J(x) counts the pairs
+   inside J and deg'(x) the pairs from x to the complement of J. The deg'(x), x in J, are independent Bin(n - j, p'), independent of
+   the pairs inside J and of K. Conditionally on K and on the pairs inside J, each event has probability <= (|K| - 1) m*, and they
+   are independent. Multiply by Pr[J inside K] = a^j. Given J inside K, |K| - 1 = j - 1 + X with X ~ Bin(n - j, a); E[X^j] <=
+   sum_i S(j, i) kappa^i <= sum_i C(j, i) j^(j-i) kappa^i = (kappa + j)^j (factorial moments of a binomial are at most those of the
+   Poisson law; S(j, i) <= C(j, i) i^(j-i)), and E[(j + X)^j] <= 2^(j-1) (j^j + (kappa + j)^j) <= (2 (kappa + j))^j. []
+   Checked numerically for j = 1, 2 in four parameter sets (exact value <= middle <= right side). With eps at least of order n^(-1/2) the sum
+   sum_j Pr[|A| = j] eps^(-j) of (c) is then bounded by sum_j (C k kappa (kappa + j) / n)^j / j!, finite and O(1) for
+   k <= c n / kappa^2 distinct-vertex degree gates. So the conclusion of Section 152 for O(n / kappa^2) degree gates at distinct
+   vertices stands (with ACT' in place of the display); for general 'vertex-local' gates (several own vertices, shared vertices,
+   other statistics) the product bound needs a joint anti-concentration statement that is not in the file: OPEN.
+2. No gap found: R347 (a), (b) (the event {A(W, K) = A} is exactly r_i in [1, Phi_i(K)] for i in A, which is the range of R345 with
+   R_i = max Phi_i; 240 exact polynomial cases with frozen inactive gates). R348 (180 cases, k in {1, 2, 4, 6}; misprint in the
+   generating function, annotation in Section 153). R349 (same identity as item 2 of the run 85 revision, rederived by the
+   author's route through Newton's formula; 300 random integer instances; valuations s - 1 - D for r^D lambda^(r-1) confirmed
+   exactly: 3, 2, 1 and 5, 4, 3). R350, R351 (three cases each rederived; 400 + 400 random instances with random H, also
+   non-monotone; the bound 2^(v_0) C(|K|, v_0) is auditor ULR' and was retested on 400 arbitrary Boolean functions). R352: the
+   reduction to RMI (R340) is correct (non-constant L_i has a minimal repair inside K, of size < j_0; K independent of W); the
+   second bound follows from E[C(|K|, v_0) | U inside K] <= sum_i C(u, i) kappa^(v_0 - i) / (v_0 - i)! <= 2^(j_0) max(1, kappa)^(v_0),
+   so the constant depends on j_0 as stated in the final display (the intermediate 'C(v_0) (1 + kappa)^(v_0)' should read
+   C(v_0, j_0)). Exact check of Pr[NC] against the bound at n = 5 for three families of local parts and two values of kappa: holds
+   with large slack (a weak test: at n = 5 the bound exceeds 1 in three of six cases).
+3. MINOR: the three annotations of Sections 153, 154, 155. Author scripts rerun: r1293 (same exponents as the text, default
+   cases), r1294 (same). r1296 did not finish in 100 s and was not rerun; r1292, r1295, r1297, r1299 not rerun.
+4. Not audited as proofs (they are stated as heuristics or conjectures): 'the lost orders are paid back' (Section 154 (c) applied
+   to a real joint law), 'conditioning on a local event changes a global count's law at relative order O(1/sigma)' (Section 156),
+   C1289 to C1292, the readings of the Monte Carlo tables (standard errors of 30 to 100 percent of the absolute tail in Sections
+   152, 156, 157: they say nothing about orders of magnitude, as the author notes for Section 157).
+Verdict: R347 (a), (b), R348, R349, R350, R351, R352: second AI audit: no gap found. R347 (c): second AI audit: gap repaired for
+degree-threshold gates at distinct vertices (auditor Lemma ACT'); OPEN GAP for general vertex-local gates. Not PROVEN: this is an
+AI audit of the same family as the author.

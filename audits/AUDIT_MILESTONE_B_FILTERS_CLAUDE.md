@@ -1552,3 +1552,70 @@ the threshold law, not only consecutive ratios).
 A later pass should look at: whether rounds 1292, 1293 use 'ratios 1 + o(1)' (C1288) where higher differences are needed; a proof
 of 'differences of order j of the binomial law near the top are O((log n / n)^(j/2)) relative' (would make part (i) of C1284
 rigorous); the 2500-sample run of r1288; the literature attribution (Sah-Sawhney / Berkowitz) with network access.
+
+## Pass of run 86 (2026-12-07): Sections 152 to 159 (rounds 1292 to 1299; R347 to R352)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md lines 5933 to 6198 at commit 79b49c1 (Sections 152 to 159; last author commit
+touching them: 79b49c1, round 1299). Section 160 (round 1300, commit af6a442) arrived during the run: not audited.
+Scope: every lemma statement and proof read line by line and rederived; the computations compared with reruns where cheap; the
+heuristic paragraphs and conjectures C1289 to C1292 read but not audited as proofs (they are not claimed as proofs).
+
+Findings by lemma.
+- R347 Lemma ACT (a): OK. Inactive gates are constants on the Boolean lattice of K. (b): OK. On {A(W, K) = A} the thresholds of the
+  active gates range over r_i in [1, Phi_i(K)] (gate i = [Phi_i >= r_i] with Phi_i(empty) = 0 is non-constant iff 1 <= r_i <= Phi_i(K)),
+  which is the range of Lemma COMP with R_i = max Phi_i (admissible by the run 85 remark); the hypothesis 'geometric given the inactive
+  values' is part of the statement. (c): ERROR in the last display, Pr[|A| >= j] <= C(k, j) (rho kappa / n)^j. Counterexamples and
+  exact numbers: see the output below (actc) and item 1 of the run 86 revision in the proof file. Repaired for degree-threshold gates
+  at pairwise distinct vertices by auditor Lemma ACT' (complete proof in the proof file). OPEN for general vertex-local gates. The first
+  display of (c) (sum over j of Pr[|A| = j] O(eps^(ceil(v_0/t) - j))) is (b) summed over A; for j > ceil(v_0/t) it is weaker than the
+  trivial bound.
+- R348 Lemma ONE: OK. MINOR: misprint in the generating function (sign of the lambda^(-Phi) term and the constant); sum |beta_j| <= k.
+- R349 Lemma DIFF: OK. It is the auditor identity of run 85 with j shifted by one; the author's proof (Newton's forward formula plus
+  derivatives of Lemma GEO (a) at lambda = 1) is a second, independent derivation and was checked: (1/j!) d^j/d lambda^j of
+  sum_{i >= s} C(m, i) (lambda - 1)^(i-1) at 1 is C(m, j + 1) [j + 1 >= s]. Consequences (a), (b): OK. (c): OK as a conditional
+  statement (constants depend on m). 'Corner term' paragraph: MINOR wording (annotation in Section 154); its conclusion ('window
+  artifacts, paid back in a real joint law') is heuristic.
+- Section 155 (definition, C1291): MINOR (d_g = r(W) only for the edge count).
+- R350 Lemma SPLIT: OK (three cases; |R| <= 2 x 2^(v_0) C(|K|, v_0) by ULR').
+- R351 Lemma LOCPAT: OK (on Const, F = H_l(G) as functions on subsets of K; off Const, R = Tail(F)).
+- R352 Lemma REM: OK. Interface with R340 (RMI) checked: RMI counts all repairs of size u (not only minimal ones), with K
+  independent of W, and I = sum_e Pr[e pivotal]; REM uses it for minimal repairs of size < j_0 inside K, which is a sub-count.
+  Second bound: constant depends on j_0 (stated in the final display, not in the intermediate one).
+
+Tests run. Command: python3 audits/scripts/audit_r1292_r1299_active_split.py (act about 40 s, the rest about 65 s). Output:
+    act: R347 (b) valuation >= ceil(v_0/t) - |A| with inactive gates frozen: 240 cases, violations 0, attained 69
+    actc: n=5 a=0.4 d=3 brute force: P[one active]=0.135680 P[two vertices active]=0.046690 (formula 0.135680, 0.046690); ratio P2/P1^2 = 2.536; same vertex, levels d and d+1: P[both active]=0.031040, ratio to P1^2 = 1.69
+    actc: n=100 kappa=6.0 d=50: P[one active]=0.013526 P[two active]=0.00026413 ratio P2/P1^2=1.444 | same vertex, levels d and d+1: P[both active]=0.009514 = 52 P1^2 | k=5: k P1=0.0676, C(k,2) P1^2=0.00183, C(k,2) P2=0.00264 | k=10: k P1=0.1353, C(k,2) P1^2=0.00823, C(k,2) P2=0.01189 | k=20: k P1=0.2705, C(k,2) P1^2=0.03476, C(k,2) P2=0.05019 | k=40: k P1=0.5410, C(k,2) P1^2=0.14270, C(k,2) P2=0.20603
+    actc:    ACT' j=1: exact 0.013526 <= 0.028366 <= 0.066855: True
+    actc:    ACT' j=2: exact 0.00026413 <= 0.0012299 <= 0.0059564: True
+    actc: n=1000 kappa=6.0 d=500: P[one active]=0.00045135 P[two active]=3.1424e-07 ratio P2/P1^2=1.543
+    actc:    ACT' j=1: exact 0.00045135 <= 0.00090719 <= 0.0021189: True
+    actc:    ACT' j=2: exact 3.1424e-07 <= 1.2574e-06 <= 5.8759e-06: True
+    actc: n=1000 kappa=2.0 d=500: P[one active]=5.0416e-05 P[two active]=7.6078e-09 ratio P2/P1^2=2.993
+    actc:    ACT' j=1: exact 5.0416e-05 <= 0.0001008 <= 0.0003027: True
+    actc:    ACT' j=2: exact 7.6078e-09 <= 2.7972e-08 <= 1.6322e-07: True
+    actc: n=1000 kappa=20.0 d=500: P[one active]=0.0047285 P[two active]=2.5188e-05 ratio P2/P1^2=1.127
+    actc:    ACT' j=1: exact 0.0047285 <= 0.01008 <= 0.021189: True
+    actc:    ACT' j=2: exact 2.5188e-05 <= 0.00011703 <= 0.00049374: True
+    one: window sum = (lam^(M+1) - lam^(c-Phi))/(lam-1): mismatches 0; text formula at Phi=1,c=6,M=12,lam=7/5: 18.3590 vs direct 184.9831
+    one: R348 valuation >= ceil(v_0/t) - 1 for k in {1,2,4,6} gates of one statistic: 180 cases, violations 0, attained 43
+    diff: R349 identity on 300 random integer instances: mismatches 0; valuations for r^D lam^(r-1), (m,s)=(10,4),(12,6), D=0,1,2: [3, 2, 1, 5, 4, 3]
+    split: R350 on 400 random (F_loc, F_glob, v_0): violations 0; R351 on 400 random (H, L, G): violations 0 (Const failed in 264; max |R| / (2^v0 C(|K|,v0)) = 0.083); ULR' bound for 400 arbitrary Boolean h: violations 0
+    rem: n=5 kappa=1.0 parts=['triangle 012']: sum I = 0.7500, j_0 = 4, Pr[NC] = 0.01900, R352 bound = 0.15000, ok = True
+    rem: n=5 kappa=1.0 parts=['edge 01', '01 and 23']: sum I = 2.0000, j_0 = 5, Pr[NC] = 0.03000, R352 bound = 5.26000, ok = True
+    rem: n=5 kappa=1.0 parts=all five: sum I = 4.8125, j_0 = 5, Pr[NC] = 0.05462, R352 bound = 12.65688, ok = True
+    rem: n=5 kappa=2.5 parts=['triangle 012']: sum I = 0.7500, j_0 = 4, Pr[NC] = 0.15625, R352 bound = 2.20312, ok = True
+    rem: n=5 kappa=2.5 parts=['edge 01', '01 and 23']: sum I = 2.0000, j_0 = 5, Pr[NC] = 0.18750, R352 bound = 195.71875, ok = True
+    rem: n=5 kappa=2.5 parts=all five: sum I = 4.8125, j_0 = 5, Pr[NC] = 0.33008, R352 bound = 470.94824, ok = True
+Author scripts rerun: experiments/s41/r1293_rank_loss.py (default cases; exponents as in the text), r1294_corner.py (as in the text;
+it also prints a third case, theta = 2B - 3, exponents 1.016 and 2.014, not quoted in the text). r1296_split.py: no output within
+100 s, not rerun. r1292, r1295, r1297, r1299: not rerun (Monte Carlo; the exact values of the actc mode reproduce the activity
+probabilities of the r1292 table: k P1 and C(k, 2) P2 are 0.068 / 0.0026, 0.135 / 0.0119, 0.27 / 0.050 (union bounds) against the
+measured 0.065 / 0.0025, 0.123 / 0.011, 0.237 / 0.038).
+
+Verdict: R347 (a), (b), R348, R349, R350, R351, R352: second AI audit: no gap found. R347 (c): second AI audit: gap repaired for
+degree-threshold gates at distinct vertices (auditor Lemma ACT'); second AI audit: OPEN GAP for general vertex-local gates.
+A later pass should look at: Section 160 onward (R353 DISJ, F190, C1293); whether later rounds use the product bound of R347 (c)
+for gates that are not degree thresholds at distinct vertices; a joint anti-concentration statement for several count statistics
+(what a general ACT' needs); r1296 with a longer time limit.
+
