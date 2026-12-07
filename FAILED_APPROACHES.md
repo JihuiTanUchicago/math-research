@@ -1220,3 +1220,5 @@ For 0 < d < d* (d* = exact density matching) the edge-count ceiling rises only b
 Claim refuted: the density-matched law G(n, p - d*) + K_k has no monotone precision floor, giving ceiling log2 N - O(log log N). The min-degree statistic P[min degree >= theta] drops under the planted law (every non-clique degree falls by (n - 1)d*), with advantage -7.0e-2, -3.2e-2, -1.35e-2 at n = 200, 400, 800 (order k^2 sqrt(log n)/n^(3/2)), far above 1/N. The matched ceiling is about 1.5 log2 n. Lesson: precision floors must be scanned over AND-type (extreme-value) statistics, not only linear counts. Section 225; R406; experiments/s41/r1364_two_direction.py.
 
 - F207 note (round 1365, R407): F207 refutes COMP's matched-law ceiling for PREC (absolute precision) only; the min-degree statistic does not violate C1313's top window (Section 226), so the milestone-B' chain is unaffected.
+
+- Round 1366: no new failed approach (R408: degree-corrected planting lowers the floor but not yet by a power of n; C1319 stays open).

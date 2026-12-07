@@ -3251,3 +3251,6 @@ Topic check: the negation-precision argument needs both advantage directions, an
 
 ## Round 1365 (item 79, round 1/10)
 Topic check: the min-degree statistic that caps the negation count (F207) is a low-layer effect; its top-window U-tail is below polylog/N from n = 400, so C1313 and the milestone-B' chain are not affected (R407). The floor constrains only the PREC application to negation counts, which is where degree-corrected planting (C1319) is needed.
+
+## Round 1366 (item 79, round 2/10)
+Topic check: a degree-corrected planted clique keeps the CLIQUE_k separation and lowers the monotone precision floor by about a factor 10 (R408), so moment correction is a working lever against the negation-count cap of F207. The residual about 5e-3 at n = 200 comes from unmatched second-order structure (dispersion, triangles), still two orders above the 1/N target of C1319.

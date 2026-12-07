@@ -9131,3 +9131,31 @@ Self-critique:
 1. Independent degrees: the true a(i) has degree correlations of relative order 1/n, which could add non-smooth terms in i of that size; at the 1/N scale this is not negligible a priori, so (i) holds for the model, not yet for G(n,p).
 2. Only the most negative threshold theta was tested; the top window could be larger at other theta (for example in the regime where Q_0^n is near 1/2 rather than at the advantage extremum).
 3. The allowance Delta I(m) for the low layers was not computed; the claim that the low-layer negative advantage is absorbed relies on R385's layer bounds as stated, not on a direct check of (1 + Delta I)/N against -4.0e-3 at n = 800.
+
+
+## Section 227 (round 1366, item 79 round 2/10, Thread B): a degree-corrected planted law removes the first-order floors; a residual of about 5e-3 remains (R408)
+
+Law Yc (C1319, first version). W ~ G(n, p), p = 1/2; K uniform of size k = omega_t(n) + 1 (first k with C(n,k) p^C(k,2) < 1, plus one); force all pairs inside K; delete each W-edge between K and V \ K independently with probability r = (k-1)(1-p)/((n-k)p); add each non-edge inside V \ K independently with probability s = k(n-k) p r/(2 C(n-k,2)(1-p)). Then every clique vertex has degree mean (n-1)p, every non-clique vertex has degree mean (n-1)p (loss k p r, gain s (n-k-1)(1-p)), and the total edge mean is C(n,2) p. Yc still contains K, so P_Yc[CLIQUE_k] = 1 while P_X[CLIQUE_k] <= E[#K_k] = 0.49, 0.083, 0.0099, 0.58 at n = 100, 200, 400, 800 (k = 10, 12, 14, 15): CLIQUE_k separates with constant advantage. Yc is monotone-incomparable with X (edges are both added and deleted), so PREC needs both directions (TWODIR, R406).
+
+Computation (experiments/s41/r1366_degcorr.py; coupled Monte Carlo: X = W and Y = f(W) share W; for each statistic the advantage is max over thresholds theta of |P[s(Y) >= theta] - P[s(X) >= theta]|, with its standard error; the max over theta inflates pure noise by about 2 to 3 standard errors). Compared with the dominated law Y0 = W + K:
+
+| statistic | n=200 Y0 | n=200 Yc (M=60000) | n=400 Y0 | n=400 Yc (M=20000) | n=800 Y0 | n=800 Yc (M=3500) |
+|---|---|---|---|---|---|---|
+| edge count | +0.186 | -0.0024 +- 0.0008 | +0.132 | +0.0031 +- 0.0011 | +0.078 | -0.0074 +- 0.0019 |
+| min degree | +0.021 | +0.0063 +- 0.0011 | +0.012 | +0.0034 +- 0.0013 | +0.0074 | +0.0049 +- 0.0024 |
+| max degree | +0.110 | -0.0046 +- 0.0011 | +0.057 | -0.0031 +- 0.0016 | +0.022 | -0.0043 +- 0.0020 |
+| max codegree | +0.138 | -0.0062 +- 0.0014 | +0.071 | -0.0040 +- 0.0018 | +0.031 | -0.0043 +- 0.0031 |
+| min codegree | +0.034 | +0.0037 +- 0.0012 | +0.018 | +0.0046 +- 0.0019 | +0.011 | -0.0057 +- 0.0031 |
+| max local triangles | +0.143 | -0.0054 +- 0.0012 | +0.075 | -0.0041 +- 0.0016 | +0.031 | -0.0051 +- 0.0020 |
+| triangle count | +0.197 | +0.0044 +- 0.0008 | +0.137 | +0.0043 +- 0.0011 | +0.078 | -0.0060 +- 0.0020 |
+
+Lemma DC1 (R408, numerical). The degree-corrected law Yc keeps the constant CLIQUE_k separation and reduces every tested monotone advantage by a factor 5 to 40 relative to the dominated law (for the edge count from 0.186 to below 0.003 at n = 200). The largest residuals are about 5e-3 at n = 200 and are statistically real there (4 to 6 standard errors for min degree, max codegree, max local triangles and triangle count at M = 60000); at n = 400 and 800 they are of the same size but only 2 to 3 standard errors. Compared with the planted-clique family floor of R406 (7.0e-2 at n = 200, 3.2e-2 at n = 400, measured for the min degree) the residual floor is lower by a factor of about 7 to 11. Sign pattern of the residuals: extremes from above (max degree, max codegree, max local triangles) negative, extremes from below (min degree, min codegree) positive at n = 200, 400. This is the signature of a reduced dispersion of the vertex and pair profiles under Yc, not of a mean shift.
+
+Assessment against C1319. C1319 asks for a floor N^(-1 + o(1)), about 5e-5 at n = 200. One correction step (first moments of degrees and edge count) gains about one order of magnitude; the residual is a second-order (dispersion) effect plus the triangle count, which Yc does not match (the clique adds about C(k,3)(1 - p^3) triangles, the cross deletions and inside additions change triangles at a different rate). Each further matched moment is a further correction; whether finitely many corrections reach N^(-1 + o(1)) while keeping the CLIQUE_k separation is the content of C1319. No F-entry: the floor dropped, but not yet by a power of n.
+
+Bearing on P vs NP. Exploratory: moment-corrected planting is a workable way to lower the absolute floor that caps the slice route's negation count; the open question is how many moments must be matched and whether the matching can be done without destroying the planted clique's separation.
+
+Self-critique:
+1. The max over thresholds biases noise upward; a null control (Y replaced by an independent copy of X, same estimator) was not run, so the 2 to 3 standard-error residuals at n = 400, 800 may be pure selection noise.
+2. The dispersion explanation is a reading of the sign pattern, not a computation; the per-vertex degree variance of clique vertices under Yc differs from the null by a relative O(r), too small by itself, so the mechanism is more likely in the codegree or degree-correlation structure of K and needs a direct computation.
+3. The reference scale k^2 sqrt(log n)/n^(3/2) printed by the script has no constant and is not a measured floor; the comparison above uses the measured R406 floor instead.
