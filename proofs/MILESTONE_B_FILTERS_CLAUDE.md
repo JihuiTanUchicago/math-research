@@ -11162,3 +11162,38 @@ Self-critique:
 1. rho(l) is the MIX bound per unit mu; the factor (1 + Delta/mu) is exactly the C1329 quantity, so (iv) is a reduction, not a proof.
 2. The false-positive argument in (iv) presumes that null-side false positives of the approximator are charged elsewhere in the method; within this file the null side has not been re-derived under the planted law.
 3. The table fixes k = ln n; for k = (ln n)^2 the pair term changes through p and was not recomputed.
+
+
+## Section 282 (round 1421, item 84 round 7/10): Lemma RZ: negative errors occur only at AND gates and split into an X-side part, a small-switch part and the Razborov part; the Razborov part alone would give S >= n^(0.44 k) at k = ln n, but per-gate charging cannot exclude the other two parts (R464, F228, C1348)
+
+Setting. Monotone circuit C of size S with l-clique leaves; approximation: AND gate g, Ã_g = OR of the unions of size <= l of terms of its input approximators; OR gate, union of the input terms followed by sunflower plucking (replace a sunflower with P petals by its core) until at most L terms remain. Negative error at Y: delta^-_g(Y) = [op(input approximators)(Y) = 1 and Ã_g(Y) = 0]; positive error delta^+_g = [Ã_g = 1 and op(input approximators) = 0].
+
+Lemma RZ (R464, proved).
+(i) Plucking replaces petals by their core, which only enlarges the function, so OR gates make positive errors only; negative errors occur only at AND gates, where delta^-_g = D_g (the error of R450).
+(ii) If C(Y) = 1 and C~(Y) = 0, some AND gate has D_g(Y) = 1 (induction: without negative errors Ã_g >= g at every gate, leaves being exact). Similarly C~(X) = 1 and C(X) = 0 force some positive error at X. Hence adv(C) <= adv(C~) + sum_(AND gates) P[D_g(Y)] + sum_g P[delta^+_g(X)].
+(iii) Split of the AND-gate term: P[D_g(Y)] <= P[D_g(X)] + kappa_small(g) + kappa_large(g), where kappa_small (resp. kappa_large) is the probability that D_g switches 0 -> 1 with a minimal switching set of at most l (resp. more than l) vertices; by the repaired TWO-OFF (R450, audit run 102), for fan-in 2, kappa_large(g) <= L^2 [k]_(l+1)/[n]_(l+1).
+(iv) Plucking bound used: by the Erdős-Rado sunflower lemma, a family of more than (P-1)^l l! sets of size l contains a sunflower with P petals, so L <= (P-1)^l l! after plucking.
+
+Computation (experiments/s41/r1421_razborov.py): the conditional bound S >= (adv/2)/kappa_large with adv/2 = 1/2, k = ln n, l = k/2, L = (P-1)^l l!:
+
+| bits of n | k | l | petals P | log2 L | log2 kappa_large | log2 S (lower) | as power of n |
+|---|---|---|---|---|---|---|---|
+| 64 | 44 | 22 | 2 | 69.9 | -1216.8 | 1215.8 | n^19.0 |
+| 64 | 44 | 22 | 44 | 189.3 | -978.1 | 977.1 | n^15.3 |
+| 256 | 177 | 88 | 2 | 446.0 | -21266.5 | 21265.5 | n^83.1 |
+| 256 | 177 | 88 | 177 | 1102.5 | -19953.6 | 19952.6 | n^77.9 |
+| 1024 | 710 | 355 | 2 | 2500.8 | -356328.0 | 356327.0 | n^348.0 |
+| 1024 | 710 | 355 | 710 | 5862.6 | -349604.6 | 349603.6 | n^341.4 |
+
+The Razborov part alone gives about n^(0.44 k) = n^(Omega(log n)).
+
+F228 (recorded in FAILED_APPROACHES.md). C1345 by per-gate charging: the other two parts of (iii) cannot be made small gate by gate. The X-side part sum_g P[D_g(X)] counts approximation errors already present in the random background (near-cliques of size > l inside X make AND unions discarded while both inputs are on), and kappa_small(g) is the CAP-type part, up to n^(-2+o(1)) per gate (R449); summed over S gates both allow S of polynomial size only. The forced-overlap structure of the output switch (R461, R462) is not visible gate by gate. Lesson: charge only the gates on a canonical certificate path of each output switch missed by C~ (as R453 did for small switches), and show that on such a path at least one error is of Razborov size.
+
+C1348 (refines C1345). For every Y with C(Y) = 1 and C~(Y) = 0 (output switch missed by the approximation, t > k/2 by R462 up to n^(-k+o(k))), the AND gates on a canonical certificate path of C at Y include one whose error D_g switches with a minimal set of more than l vertices, except on an event of probability at most adv(C~) + n^(-Omega(1)); with RZ (iii)-(iv) this gives S >= n^(0.44 k - o(k)) at k = ln n.
+
+Bearing on P vs NP. Partial: the Razborov part of the error budget, with the repaired TWO-OFF capacity and the Erdős-Rado plucking bound, is computed explicitly and is superpolynomially small; the remaining claim C1348 is a path statement saying that a missed forced-overlap switch cannot be paid entirely by background errors and small switches along its own certificate.
+
+Self-critique:
+1. RZ (ii) bounds adv(C) through P[D_g(Y)], which includes X-side errors; a two-sided version (COVER, R443 as repaired) would subtract them, and that bookkeeping was not redone here.
+2. The table uses kappa_large with the repaired TWO-OFF count for fan-in 2 only; unbounded fan-in needs the L^(r(X)) form of the repair.
+3. C1348 is a restatement of the core difficulty on a path; no argument for it is given yet.

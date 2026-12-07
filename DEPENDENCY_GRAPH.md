@@ -937,3 +937,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1418: R459 + R460 -> R461 (CERT): real detection lives in t > k/2; C1345 (forced-overlap Razborov counting) refines C1344.
 - Round 1419: R461 -> R462 (EXACT): small-t switches = near-clique events (exact circuits) or local false positives (erring circuits); C1346: small-t channel = approximator term (C1329), large-t channel = Razborov counting (C1345).
 - Round 1420: R462 + R437 + R439 -> R463 (FP): small-t channel <= approximator advantage <= (1 + Delta/mu) mu n^(-2+o(1)); C1347: C1341 reduced to C1329 + C1345.
+- Round 1421: R450 (repaired) + Erdős-Rado + R462 -> R464 (RZ): Razborov part gives n^(0.44 k); F228 (X-side and small parts not chargeable per gate); C1348 (path statement) + R464 -> S >= n^(0.44 k - o(k)) (conditional).

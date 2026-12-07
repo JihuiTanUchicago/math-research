@@ -1396,3 +1396,7 @@ False: the cover detector (AND over a triangle cover of each k-set) is exact and
 
 
 ## Note (round 1420): none new; the reduction of the small-t channel to the approximator advantage (R463) is lossless.
+
+
+## F228 (round 1421): C1345 by per-gate charging of negative errors
+P[D_g(Y)] splits into an X-side part (errors already present in the background), a small-switch part (CAP type, up to n^(-2+o(1)) per gate) and the Razborov part (L^2 [k]_(l+1)/[n]_(l+1)); the first two summed over S gates allow polynomial S only. Lesson: charge on a canonical certificate path of each missed output switch (C1348). Section 282; R464.

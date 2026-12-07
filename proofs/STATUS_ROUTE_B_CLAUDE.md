@@ -3416,3 +3416,6 @@ Topic check: some exact detectors do switch through a single input piece, but on
 
 ## Round 1420 (item 84, round 6/10)
 Topic check: the cheap background channel is bounded, with no loss, by the approximator's own advantage, which is about n^(-2) per expected term unless the terms overlap heavily (R463). So the whole background question of items 82-84 collapses into the overlap condition C1329, and the remaining lower-bound content is Razborov's counting in the forced-overlap regime (C1345).
+
+## Round 1421 (item 84, round 7/10)
+Topic check: the Razborov part of the error budget, computed with the repaired capacity and the sunflower bound, alone would force circuits of size about n^(0.44 k), superpolynomial for k = ln n (R464). But errors already present in the random background and cheap switches cannot be excluded gate by gate (F228), so the remaining claim is that along the certificate of each missed detection at least one error is of Razborov size (C1348).
