@@ -885,3 +885,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1366: R406 + C1319 -> R408 (DC1): degree-corrected planting lowers the floor by about 10x; residual second-order (dispersion, triangles); C1319 continues (moment-matching depth).
 - Round 1367: R408 -> R409 (MOM, calibration); F208 (codegree-tilted triangle correction compresses degree profiles); C1319 refined to C1319' (star-law matching); Thread B pauses, Thread A next.
 - Round 1368: R400 + R402/R403 + ALWZ robust sunflowers -> R410 (QSF-ACC, OBST); F209: edge-coordinate robust sunflowers with union bounds fail at threshold density; C1317 now routed through vertex-level (clique-)sunflowers.
+- Round 1369: R410 + disjoint families -> R411 (OBST-V, HARRIS-AND); F210; C1317 reduced to C1320 (vertex-spread robust clique-sunflower with exponent constant c < 1/2, l above sqrt(k)) plus the gate-level Harris question.

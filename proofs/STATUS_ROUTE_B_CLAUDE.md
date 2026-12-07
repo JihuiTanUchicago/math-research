@@ -3260,3 +3260,6 @@ Topic check: after calibrating the estimator, the degree-corrected planted law's
 
 ## Round 1368 (item 79, round 4/10)
 Topic check: the robust-sunflower approximation method, written out with explicit errors at threshold density, fails in edge coordinates for every k because the spread factor (1/p)^(c C(l,2)), squared at AND gates, beats the gain from discarding larger cliques (R410, F209). C1317 therefore has to go through vertex-level clique-sunflowers (Cavalar-Kumar-Rossman) or avoid the AND-gate union bound.
+
+## Round 1369 (item 79, round 5/10)
+Topic check: pairwise disjoint families force every robust-sunflower plucking threshold above ln(1/beta)/p^C(l,2), so per-gate union-bound accounting at threshold density fails for terms of size up to about sqrt(k) whatever sunflower lemma is used (R411, F210). C1317 now hinges on one explicit constant, a vertex-spread clique-sunflower bound with exponent constant below 1/2 for l above sqrt(k) (C1320), plus Harris charging at AND gates.

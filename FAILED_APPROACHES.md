@@ -1230,3 +1230,7 @@ Idea: in the degree-corrected planted law Yc, remove the triangle excess by addi
 
 ## F209 (round 1368): robust-sunflower approximation in edge coordinates with per-gate union bounds at threshold density (C1317)
 Idea: Razborov-style approximators (ORs of clique indicators of size <= l), plucking (p, beta)-robust sunflowers of the edge sets (ALWZ bound), per-gate union bounds. Failure: the bound's factor (1/p)^(c C(l,2)), squared over the L^2 unions at an AND gate, exceeds the 1/q_Y gain (1/p)^(C(l+1,2)) from discarding larger cliques whenever c >= 1 and l >= 3, so no superconstant circuit size is covered (computed ln S_max <= 2.2 for k = ln n/ln ln n, ln n, (ln n)^2 at n = 2^64..2^1024). Lesson: use vertex-level (clique-)sunflowers or avoid squaring L at AND gates. Section 229; R410.
+
+
+## F210 (round 1369): vertex-level clique-sunflower plucking with Erdos-Rado bounds and per-gate union bounds at threshold density (C1317)
+Idea: pluck classical r-sunflowers of vertex sets (r = ln(1/beta)/p^C(l,2) petals, robust under G(n,p) given the kernel). Failure: ln S_max <= -35 for k = ln n, (ln n)^2, n^(1/4) at n = 2^64..2^1024 (needed (ln n)^2); for l <= about sqrt(k) every sunflower bound fails (OBST-V, disjoint families), above it the Erdos-Rado exponent is cubic in l against a quadratic allowance. Lesson: only a vertex-spread bound with exponent constant below 1/2 (C1320) or gate-level Harris charging can work. Section 230; R411.

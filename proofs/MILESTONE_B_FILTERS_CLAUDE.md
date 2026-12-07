@@ -9281,3 +9281,41 @@ Self-critique:
 1. The ALWZ bound is used in the form of the search abstract, with the O(w) constant written as c w; if the true dependence on 1/alpha is weaker than (1/alpha)^(c w) (for instance only through log(1/beta)/alpha inside a base raised to w with a small constant), OBST's exponent comparison changes; the c = 1 rows are the optimistic case and still fail.
 2. The AND-gate union bound over L^2 pairs is the crude step that F204 already flagged; a Harris-type or conditioning argument at AND gates (as HARRIS did for the approximator advantage) might avoid squaring L, and OBST does not rule that out.
 3. q_Y(l) uses fixed vertex sets; discarded unions are not arbitrary sets but unions of two approximator terms, whose overlap structure could be exploited (the overlapping cases have fewer new edges and larger probabilities, so this cuts the wrong way for the obstruction, but it was not computed).
+
+
+## Section 230 (round 1369, item 79 round 5/10, Thread A): vertex-level accounting, the disjoint-family obstruction (R411, F210), Harris at AND gates, and the constant-1/2 target C1320
+
+Setting as in Section 229 (X = G(n,p), Y = X + K_k, p = n^(-2/(k-1)), approximators ORs of clique indicators [K_A], |A| <= l, budget S [2 L beta + L^2 q_Y(l)] <= target/2, target (log n)^(-1/2), S = n^(ln n)). Write Lam = ln(1/p) = 2 ln n/(k-1) and q = p^C(l,2).
+
+(1) Vertex-level spread condition. A clique-sunflower {A_i} with kernel B and pairwise disjoint petals A_i \ B is beta-robust under X if P[K_B present, no K_(A_i) present] <= beta. Given K_B, the events K_(A_i) are independent (their new edge sets are disjoint) with probability p^(C(l,2) - C(|B|,2)) >= q, so r >= ln(1/beta)/q petals suffice. Erdos-Rado then gives the plucking threshold L_ER = l! (r - 1)^l, ln L_ER about ln l! + l (ln ln(1/beta) + C(l,2) Lam).
+
+(2) Required size. From the budget, ln L <= (-ln q_Y(l) - ln S + ln target)/2, with -ln q_Y(l) <= C(l+1,2) Lam (the null part of P_Y[K_(l+1)]). So any scheme needs ln L <= C(l+1,2) Lam/2 - (ln n)^2/2, which is positive only for l(l+1) > (k-1) ln n, i.e. l > about sqrt(k ln n).
+
+Proposition OBST-V (R411, proved). Every plucking threshold for beta-robust sunflowers of l-sets satisfies L >= min(floor(n/l), ln(1/beta)/(-ln(1 - q))) - 1: a family of that many pairwise disjoint l-sets contains only sunflowers with empty kernel, each of which has P[no member present] >= (1 - q)^m > beta. Hence, whenever ln(1/beta)/q <= n/l (that is, l(l-1) Lam <= ln n - ln(l ln(1/beta)), about l <= sqrt(k)), the AND-gate budget term is at least
+  S L^2 q_Y(l) >= S ln(1/beta)^2 p^(-2C(l,2) + C(l+1,2)) = S ln(1/beta)^2 p^(-l(l-3)/2) >= S ln(1/beta)^2 (l >= 3),
+and S ln(1/beta)^2 p for l = 2; both exceed the target for every S >= 2 (k >= 3). So no plucking scheme (vertex or edge form, any sunflower bound) works with per-gate union bounds when l <= about sqrt(k). This generalises OBST (R410) from the ALWZ bound to every bound.
+
+Computation (experiments/s41/r1369_vertex_accounting.py; Erdos-Rado vertex plucking, beta = target/(8 S L) solved jointly with L; l scanned over 2..128 and up to 2 ln n; q_Y from the dominant hypergeometric terms):
+
+| k | n = 2^64: ln S_max (best l) | n = 2^256 | n = 2^1024 | needed ln S = (ln n)^2 |
+|---|---|---|---|---|
+| ln n | -37.1 (l = 2) | -48.8 (2) | -60.6 (2) | 1968 / 31487 / 503790 |
+| (ln n)^2 | -35.1 (2) | -46.8 (2) | -58.6 (2) | same |
+| n^(1/4) | -35.0 (2) | -46.8 (2) | -58.6 (2) | same |
+
+Beyond sqrt(k ln n) Erdos-Rado fails by a factor of about 2l in the exponent: ln L_ER is about l C(l,2) Lam while the allowance is about C(l+1,2) Lam/2 (cubic versus quadratic in l).
+
+F210 (recorded in FAILED_APPROACHES.md). Vertex-level clique-sunflower plucking with Erdos-Rado bounds and per-gate union bounds at threshold density (Thread A, second attempt): fails for every k tested (ln S_max <= -35 against needed 1968 and more); for l <= about sqrt(k) every sunflower bound fails (OBST-V); above it the Erdos-Rado exponent is cubic in l.
+
+(3) Harris at AND gates. Lemma HARRIS-AND (R411, proved). Conditionally on K the law Y is a product measure. At an AND gate the false-negative event is A ∩ D with A = {some discarded union clique present} (increasing) and D = {no kept term present} (decreasing), so by Harris
+  P_Y[A ∩ D] <= E_K[ P(A | K) P(D | K) ] <= min(1, L^2 q_Y(l)) * sup_K P_Y[A~_gate = 0 | K].
+So the AND-gate charge is multiplied by the probability that the gate's approximator is 0. This does not improve the union bound in general (gates computing rare events have P[A~ = 0] near 1), but it removes the charge at every gate whose approximator is almost surely 1 under Y, which at threshold density with p near 1 (k >= (ln n)^2) is the typical small-clique gate (q_Y(l) near 1 for l << sqrt(k ln n)). Whether all but a bounded number of gates are of this kind for an optimal circuit is open; it is the gate-level analogue of HARRIS (R402).
+
+Target C1320 (new). A vertex-spread robust sunflower lemma for clique indicators: every family of more than L l-sets contains a beta-robust clique-sunflower, with ln L <= c l^2 Lam/2 + O(l ln(l ln(1/beta))) and c < 1/2 (per-vertex spread p^((l-1)/2)); together with l about sqrt((k - 1) ln n)/sqrt(1 - 2c) it would satisfy the AND budget at S = n^(ln n) (the quadratic terms then compare as 2c versus 1). An ALWZ-type argument in vertex coordinates plausibly gives such a bound with some constant c; whether c < 1/2 is achievable is the question. OBST-V shows the lower bound ln L >= C(l,2) Lam for l <= sqrt(k), which corresponds to c = 1 in that range: so C1320 can only hold above sqrt(k), where the disjoint-family example no longer fits in n vertices.
+
+Bearing on P vs NP. Structural: C1317 (beating Amano-Maruoka for general circuits) through the approximation method at threshold density now reduces to a single explicit combinatorial constant (C1320) plus the gate-level Harris question; all union-bound variants below sqrt(k) are ruled out by OBST-V.
+
+Self-critique:
+1. The l-scan stopped at max(128, 2 ln n), far below sqrt(k ln n) for k = (ln n)^2 and n^(1/4); the table therefore tests only the region OBST-V already excludes, and the claim about the region above sqrt(k ln n) rests on the cubic-versus-quadratic estimate, not on computation.
+2. OBST-V uses the null part p^(C(l+1,2)) as a lower bound on q_Y; the accounting could in principle discard unions more cleverly (keeping (l+1)-cliques when cheap), which changes q_Y and is not covered.
+3. The adv(A~) column of the script underflowed (reported as -1e9) for n >= 2^256 and was not used; the approximator-advantage side of the accounting is therefore unchecked at large n.

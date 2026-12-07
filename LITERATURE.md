@@ -625,3 +625,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Cavalar, B. P., Kumar, M., Rossman, B., Monotone circuit lower bounds from robust sunflowers, LATIN 2020 (LNCS 12118, 311-322) and Algorithmica 84 (2022) 3655-3685: exp(n^(1/2 - o(1))) monotone lower bound for an explicit function; robust clique-sunflowers give n^(Omega(k)) for CLIQUE for all k <= n^(1/3 - o(1)). Cited in round 1368 as the vertex-level direction.
 - Li, X., Lovett, S., Zhang, J., Sunflowers and quasi-sunflowers from randomness extractors, APPROX-RANDOM 2018, LIPIcs 116, 51:1-13. Cited in round 1368 (quasi-sunflower background).
 - Rossman, B., The monotone complexity of k-clique on random graphs, SIAM J. Comput. 43 (2014) 256-279 (quasi-sunflowers; threshold density). Cited in round 1368.
+
+- Round 1369: Erdos-Rado sunflower lemma (classical, l! (r-1)^l) and Harris (1960) used; no new reference.
