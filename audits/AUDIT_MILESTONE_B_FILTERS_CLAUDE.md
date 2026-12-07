@@ -2476,3 +2476,122 @@ Tests. python3 audits/scripts/audit_r1366_degcorr_edgecount.py 150000 (about 70 
 
 Verdict. R408: law and separation: second AI audit: no gap found. Reading of the residual floor: ERROR for the edge count
 and for the sizes at n = 400, 800 (replaced by the exact and model values above); codegree and triangle rows unverified.
+
+
+## Pass of run 97 (2026-12-07): Sections 228 to 231 (rounds 1367 to 1370)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 228 to 231 as of commit 9321bbf (rounds 1367 to 1370: R409 to
+R412, F208 to F211, C1319', C1320, C1320'). Read completely, with the author scripts r1367_moments.py, r1367_null_control.py,
+r1367_yc2.py, r1368_qsf_accounting.py, r1369_vertex_accounting.py, r1370_clique_family.py, r1370_small_mc.py (read, not run:
+mpmath is absent; r1367_moments.py is imported by the audit script).
+
+Findings by statement.
+
+- Section 228 (1), null control: OK as a calibration (Y is exactly G(n,p)); agrees with the run 96 finding that the
+  threshold-max estimator has a noise level of several quoted standard errors. Table not re-run.
+- Lemma MOM (R409). Yc-side formulas (triangles, sum deg^2, sum codeg^2) checked by reading: OK.
+  ERROR 1: the null value of sum codeg^2 is computed with probability p instead of p^2 for common neighbours inside K
+  (V2a: exhaustive 11.25, 26.25 on 5, 6 vertices; script 12.75, 28.125). Corrected shifts -3337, -9055, -20898 (V2b), that is
+  -0.0024 and -0.0008 sd, not -0.0146 and -0.0057.
+  ERROR 2: null variance of the triangle count lacks the factor 2 on the covariance term (V1, exhaustive). Triangle shifts
+  +0.0068, +0.0027, +0.0008 sd. 'The R408 residual +0.0044 is exactly this mean shift' is not supported (0.4 x 0.0068 = 2.7e-3,
+  noise level 1.5e-3 to 4e-3).
+  ERROR 3 (reading): 'sum deg^2 matched to 0.0013 sd, extremes not explained by a global shift'. The edge-orthogonal part
+  D = sum deg^2 - 4E^2/n is shifted by -0.037 sd (n = 200) and -0.017 sd (n = 400) (V3): reduced degree dispersion of the
+  clique vertices, the mechanism of the run 96 annotation.
+- Yc2 and F208: not re-run. sigma formula checked; order-of-magnitude estimate of the tilt effect on the minimum degree
+  (1e-2) agrees with the table. Attribution to the tilt remains unisolated.
+- Lemma QSF-ACC (R410): OPEN GAP. The AND-gate step is false: [K_A][K_A'] is not [K_(A u A')], and a discarded pair loses
+  {K_A and K_A'}. Exact example V4 (adv(m) = 0.100 against stated right side 0.036 with L = 1; true charge 0.303). At
+  threshold density one AND gate of two disjoint edges has closure charge 1.6e-2, 0.15, 4.0e-3, 1.1e-2 (V4). The literal
+  inequality with the lemma's own L is not contradicted by the example (its right side exceeds 1 there); what fails is the
+  proof, and the bound read with the actual term count. What would be needed: the advantage of the closure loss
+  (Y minus X), or approximators without closure error. Also MINOR: L^2 beta pluck charge after AND gates; non-uniform set sizes.
+  The union bound adv(A~) <= L max (P_Y - P_X)[K_x] and the pluck charge beta per pluck: OK.
+- Corollary OBST: exponent misprint (V5a); l = 2 case unproved as stated (S up to about target/p allowed by the bound).
+- Section 230 (1), (2): OK (r >= ln(1/beta)/q petals; Erdos-Rado; l(l+1) > (k-1) ln n).
+- OBST-V (R411): lower bound on L OK. Consequence: wrong direction in -ln(1-q) versus q and the -1 (V5c); repaired with
+  constants for l >= 3 (annotation); false for l = 2 and small S (V5b). Fitting condition misprint (factor 1/2).
+- HARRIS-AND (R411): Harris step OK; the event must be {some pair present} n {no kept union clique present}.
+- C1320: arithmetic OK; lacks the closure term and the approximator side.
+- CLQF (R412): OK. Rows recomputed (V6a), Computation 2 repeated (V7). F211 summary: boundary (ln n)^3/(ln l)^2 is
+  (ln n)^2.15, 2.23, 2.30 at n = 2^64, 2^256, 2^1024 (boundary script); window of l covered by neither OBST-V nor CLQF (V6b),
+  closed for S = n^(ln n) by S q_Y > 1.
+- Section 230 table: one row reproduced (V8). Sections 229 tables: not recomputed.
+
+Tests. python3 audits/scripts/audit_r1367_r1370_moments_accounting.py (about 5 minutes). Output:
+
+    V1  n | exact Var(#triangles), p = 1/2 | author C(n,3)(p^3-p^6)+C(n,2)C(n-2,2)(p^5-p^6) | with factor 2 on the second term
+        5 | 2.031250 | 1.562500 | 2.031250
+        6 | 5.000000 | 3.593750 | 5.000000
+    V2a n | exhaustive E sum codeg^2 under G(n,1/2) | closed form | author's null moments(n,k=3,p,p,inside=p)['cod2']
+        5 | 11.2500 | 11.2500 | 12.7500
+        6 | 26.2500 | 26.2500 | 28.1250
+    V2b n k | author's cod2 shift | corrected shift (Yc - true null) | author's implied null sd | corrected shift in sd | triangle shift, author's sd, corrected sd
+        200 12 | -20126 | -3337 | 1.38e+06 | -0.0024 | +23.9, +0.0096, +0.0068
+        400 14 | -64269 | -9055 | 1.13e+07 | -0.0008 | +38.5, +0.0039, +0.0027
+        800 15 | -158251 | -20898 | - | - | +46.6, +0.0012, +0.0008
+    V3  n k | shift of sum deg^2 | exact shift of D | Monte Carlo null sd of sum deg^2 and of D | shift of D in its null sd
+        200 12 | -37.0 | -36.6 | 28034, 982 | -0.0373  (against sum deg^2: -0.0013)
+        400 14 | -48.6 | -48.4 | 114382, 2812 | -0.0172  (against sum deg^2: -0.0004)
+    V4  n = 6, k = 3, p = 1/2, m = [K_12] AND [K_34], l = 4, A~ = [K_1234], no pluck (S = 1, L = 1, beta = 0):
+        adv(m) = 0.100000; adv(A~) = 0.031250; q_Y(4) = 0.004883; stated bound adv(A~) + q_Y = 0.036133
+        true false-negative charge of the gate under Y: P_Y[K_12, K_34, not K_1234] = 0.303125
+        closure charge of two disjoint edges at threshold density, p^2 (1 - p^4) (null part), and S allowed by target (ln n)^(-1/2):
+          k = ln n, n = 2^64: p = 0.12703, charge = 1.613e-02, S <= 9.3
+          k = (ln n)^2, n = 2^64: p = 0.95587, charge = 1.509e-01, S <= 1.0
+          k = (ln n)^3, n = 2^64: p = 0.99898, charge = 4.049e-03, S <= 37.1
+          k = (ln n)^2, n = 2^1024: p = 0.99719, charge = 1.114e-02, S <= 3.4
+    V5a exponent 2c C(l,2) - C(l+1,2) | l((2c-1) l - (2c+1))/2 | author's l((2c-1/2) l - (2c+1/2))/2
+        c=1 l=3: 0 | 0.0 | 3.0
+        c=1 l=5: 5 | 5.0 | 12.5
+        c=2 l=3: 6 | 6.0 | 9.0
+        c=2 l=5: 25 | 25.0 | 32.5
+    V5b OBST-V at l = 2, S = 2: S ln(1/beta)^2 p against target (beta = target/(8 S L), L = ln(1/beta)/p)
+        n=1e+06 k=3: p=1e-06, S ln(1/beta)^2 p = 0.000877, target = 0.269
+        n=1e+09 k=3: p=1e-09, S ln(1/beta)^2 p = 1.61e-06, target = 0.22
+        n=1.84e+19 k=5: p=2.33e-10, S ln(1/beta)^2 p = 4.26e-07, target = 0.15
+    V5c OBST-V constant when q is near 1: ln(1/beta)/(-ln(1-q)) - 1 against ln(1/beta)/q, ln(1/beta) = 2000
+        q=0.01: 198997.3 against 200000.0
+        q=0.5: 2884.4 against 4000.0
+        q=0.9: 867.6 against 2222.2
+        q=0.9986: 303.4 against 2002.8
+    V6a k n l | u | max_b ln M_b | c      (author: 466, -0.70, 0.978 / 8.4e4, -0.69, 0.9997 / 68, +2.44 / 305, +12.1)
+        44 2^64 6 | 466 | -0.70 | 0.9775
+        1967 2^64 295 | 8.354e+04 | -0.69 | 0.9996
+        1967 2^64 44 | 68 | +2.44 | 0.9804
+        87300 2^64 295 | 305 | +12.05 | 0.9518
+    V6b window of term sizes covered by neither OBST-V (disjoint family fits) nor CLQF (max_b ln M_b < 0); sqrt(k ln n) for comparison
+        k = ln n: uncovered l = none; sqrt(k) = 7, sqrt(k ln n) = 44 (scan l < 44)
+        k = (ln n)^1.5: uncovered l = none; sqrt(k) = 17, sqrt(k ln n) = 114 (scan l < 295)
+        k = (ln n)^2: uncovered l = 39 to 188 (150 values); sqrt(k) = 44, sqrt(k ln n) = 295 (scan l < 1500)
+        k = (ln n)^2.5: uncovered l = 98 to 1499 (1402 values); sqrt(k) = 114, sqrt(k ln n) = 762 (scan l < 1500)
+        k = (ln n)^2, n = 2^256: uncovered l = 171 to 1059 (889 values); sqrt(k) = 177, sqrt(k ln n) = 2364 (scan l < 1500)
+    V7  u = 11, l = 5, p = 1/2, M = 200000: b | P[some A > B with K_A | K_B] | Markov | author 0.212, 0.111, 0.105, 0.156, 0.361
+        0 | 0.2074 | 0.451
+        1 | 0.1113 | 0.205
+        2 | 0.1039 | 0.164
+        3 | 0.1584 | 0.219
+        4 | 0.3646 | 0.438
+        exact b = 4: 0.3635
+    V8  Section 230 table, k = ln n, n = 2^64, l = 2: ln S_max = -37.1 (author -37.1)
+
+python3 audits/scripts/audit_r1370_clqf_boundary.py (about 11 s). Output:
+
+    n | largest k with a valid counterexample at l = floor(sqrt(k ln n)) | as a power of ln n | (ln n)^2 | (ln n)^3 | (ln n)^3/(ln l)^2
+    2^64 | 3501 | (ln n)^2.15 | 1968 | 8.73e+04 | 2444
+    2^256 | 1.029e+05 | (ln n)^2.23 | 3.149e+04 | 5.587e+06 | 7.994e+04
+    2^1024 | 3.662e+06 | (ln n)^2.30 | 5.038e+05 | 3.576e+08 | 3.044e+06
+    k = (ln n)^2.5, n = 2^64 (k = 13100): l | valid counterexample | max_b ln M_b | u
+       762 | False | +18.21 | 4093
+       1000 | False | +10.24 | 11383
+       1500 | False | +1.92 | 89392
+       1900 | False | +0.12 | 435870
+       2100 | True | -0.46 | 947194
+       3000 | True | -0.69 | 28468892
+       6000 | True | -0.69 | 1470537761818
+
+Verdict. R409: Yc moments second AI audit: no gap found; two null reference values ERROR (corrected). R410 QSF-ACC:
+second AI audit: OPEN GAP (closure error at AND gates under the dominated law); OBST no gap found for l >= 3. R411 OBST-V:
+second AI audit: gap repaired; HARRIS-AND Harris step no gap found. R412 CLQF: second AI audit: no gap found; F211 boundary
+and coverage corrected. The obstruction results are unaffected by the gap; the positive targets C1320 and C1320' are.
