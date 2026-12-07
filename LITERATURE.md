@@ -558,3 +558,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Hatami, H., A structure theorem for Boolean functions with small total influences, Ann. of Math. 176 (2012) 509-533; Kahn, J., Kalai, G. and Linial, N., The influence of variables on Boolean functions, FOCS 1988. Cited in round 1335 (F197).
 
 - Friedgut, E., Boolean functions with low average sensitivity depend on few coordinates, Combinatorica 18 (1998) 27-35. Cited in round 1336 (F198).
+
+- Barbour, A. D., Holst, L. and Janson, S., Poisson Approximation (Oxford 1992), Ch. 2. Cited in round 1337 for the independence model of R380.

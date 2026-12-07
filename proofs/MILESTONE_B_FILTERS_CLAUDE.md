@@ -7782,3 +7782,44 @@ Self-critique:
 1. VJUNTA's bound is crude (2^s); with s = polylog it is n^(o(1)) and harmless, but for s = n^(epsilon) it fails, and juntas on n^(epsilon) vertices are polynomial-size circuits.
 2. The rare-event computation is for one family. An OR of rare events, each with steep profile, whose union has constant probability (e.g. many tail statistics on different vertex subsets) would combine constant a(0) with steep pieces. This is the intermediate regime again, and it is not covered.
 3. Observation 196.1 is a heuristic classification, not a theorem; whether non-symmetric constant-probability low-influence slices actually arise from circuits for CLIQUE-like f is unknown.
+
+## 197. Round 1337 (item 76, round 3/10): ORs of many rare steep events with constant total probability (computation, R380): no violation; steepness and hitting probability trade off
+
+Topic check: the danger case of Section 196 (an OR of polynomially many rare events, each with a steep clique-size profile, at constant total probability) does not violate C1309. The ratio N|err|/(1+I) stays at most 5.2 for v_0 = 5 and decays for v_0 = 7 over n = 200..5000, t from 2 log2 n to n/2, M = n, n^2. Mechanism: a planted vertex hits a given S_j with probability t/n, and the steepness per hit is exp(lambda) with lambda of order sqrt(log(Mt)/t). Their product bounds the effective growth rate of the profile in i by about sqrt(t log n)/n <= sqrt(log n / n), so the profile scale is at least sqrt(n / log n), as for max degree.
+
+Construction. m = OR_(j <= M) E_j, E_j = [some vertex of S_j has >= d neighbours inside S_j], S_j uniform t-subsets, d the integer making Lambda(0) closest to ln 2. Poisson/independence model across j: a(i) = 1 - exp(-Lambda(i)), Lambda(i) = M E_r[(t - r) q_(t-1)(d) + r q_(t-r)(d - r + 1)], r ~ Hypergeom(n, t, i). The averaged profile is approximated by the exponential of the averaged intensity, which is justified by the law of large numbers over j. This is a polynomial-size monotone circuit (sorting-network degree thresholds inside each S_j, then an OR).
+
+Computation (experiments/s41/r1337_or_rare.py; mpmath, 60 digits; exact hypergeometric and binomial tails; k = round(2 ln n)). N|err|/(1+I), v_0 = 5 / v_0 = 7 (cases with a(0) about 1, where the integer d overshoots, omitted):
+
+| n | t | M = n | M = n^2 | I (M = n^2) |
+|---|---|---|---|---|
+| 200 | 14 to 16 | 0.027 to 0.20 / 1e-3 to 2e-3 | (a(0) about 1) | |
+| 200 | 50 | 0.021 / 0.066 | 1.63 / 0.118 | 17.8 |
+| 200 | 100 | 1.74 / 0.353 | 2.91 / 1.31 | 33.0 |
+| 1000 | 20 to 32 | 1e-3 to 0.012 / 2e-5 to 5e-5 | 0.034 / 1e-4 | 17.2 |
+| 1000 | 250 | 0.709 / 4.9e-3 | 1.31 / 0.034 | 68.1 |
+| 1000 | 500 | 2.16 / 0.041 | 5.22 / 0.071 | 94.2 |
+| 5000 | 25 to 71 | 3e-4 to 1.5e-3 / 1e-7 to 1e-6 | 5.2e-3 / 1.8e-6 | 35.2 |
+| 5000 | 1250 | 0.326 / 3.9e-4 | 0.745 / 3.1e-3 | 166 |
+| 5000 | 2500 | 1.10 / 5.7e-3 | 2.37 / 0.024 | 236 |
+
+Reading the table:
+- The largest values come from large subsets (t = n/2) with many events (M = n^2). They stay bounded (2.9, 5.2, 2.4 at v_0 = 5) and decay quickly at v_0 = 7 (1.31, 0.071, 0.024).
+- Small subsets (t of order log n) are steep per hit (lambda = O(1)), but the profile is a polynomial in i with coefficients (t e^lambda / n)^j, as in VJUNTA (R379). The degree->= v_0 part is negligible.
+- The influence grows with t (I of order t / sqrt(log) in the large-t regime). This raises the allowance and compensates the larger advantage.
+
+**Observation R380 (PENDING AUDIT).** For ORs of rare degree-type events on t-subsets, at constant probability, the effective profile growth rate per planted vertex is at most (t/n)(e^lambda - 1), with lambda the log-slope of the per-event tail at probability 1/(Mt):
+- lambda = O(sqrt(log(Mt)/t)) for t >> log(Mt);
+- lambda = O(1) for t of order log(Mt).
+Hence the rate is O(sqrt(t log n)/n + log n / n) = O(sqrt(log n / n)), and the profile scale is at least sqrt(n / log n) in all regimes. Computation as above. A heuristic statement for this family, consistent with C1310.
+
+Mechanism, general form (conjectural, part of C1310). Steepness in i requires a planted vertex to meet a structure on which the circuit is sensitive to a large local change. At constant density a structure of size t is met by a planted vertex with probability t/n, and is sensitive to a local change of size r only through a tail slope that decreases like t^(-1/2) once t >> log n. Both effects keep the scale >= sqrt(n / polylog). This is the clique-size analogue of the fact that local events cannot create sharp thresholds in p at constant density.
+
+Literature: hypergeometric local limits and Poisson approximation for unions of rare dependent events (Barbour-Holst-Janson, Poisson Approximation, Oxford 1992, Ch. 2) justify the independence model up to the dependency-graph error; that error is not computed here.
+
+Bearing on P vs NP. Consistency: the most promising construction against C1309 in the low-influence/constant-probability regime fails for a quantitative reason (hitting probability t/n against steepness), which suggests the shape of a proof of C1310 for OR-type circuits.
+
+Self-critique:
+1. The independence model across j ignores the correlation through shared vertices and edges. For M = n^2 subsets of size n/2 every pair overlaps heavily, and the true union probability is not 1 - exp(-Lambda). The error enters a(i) at order Lambda^2 times the correlations, which are not computed.
+2. Only degree-type events. Events with steeper local response (for example 'S_j contains a K_r' for r about log t, where planting r vertices of S_j completes the clique at once) have lambda growing with r. This is the subgraph-detection mechanism of R374 restricted to subsets, and needs a separate check (next round).
+3. The averaged-profile approximation E[1 - exp(-Lambda_V)] of about 1 - exp(-E Lambda_V) uses concentration over j. With M = n and steep events, Lambda_V may be dominated by a few j with large r, and then Jensen's gap matters.

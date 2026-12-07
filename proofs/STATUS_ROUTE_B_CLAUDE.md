@@ -3164,3 +3164,6 @@ Topic check: Lemma STAR (R378) writes the clique-size profile through the star-e
 
 ## Round 1336 (item 76, round 2/10)
 Topic check: exact vertex-juntas have polynomial profiles (R379), and rare-event thresholds are harmless by absolute size. Junta approximation cannot reach precision 1/N (F198). The open low-influence case is constant-probability non-local functions, which the non-symmetric slices of R337 may realise.
+
+## Round 1337 (item 76, round 3/10)
+Topic check: ORs of many rare steep events at constant probability keep the Newton ratio bounded (R380), because the hitting probability t/n and the tail steepness of order t^(-1/2) trade off. The remaining OR-type danger is clique events inside subsets, whose steepness grows with the clique size.

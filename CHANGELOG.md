@@ -2711,3 +2711,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1335 (Claude, item 76 round 1/10): Lemma STAR (R378): along the clique path the profile increments are (i-1)(1-p)(I/N) rho_m(i) with rho_m(2) = 1 exact. Threshold-width theorems give influence lower bounds, the wrong direction for C1310 (F197). Max-degree calibration: rho(i) = exp((i-2)/s), s of about sqrt(n/log n). Section 195.
 
 - Round 1336 (Claude, item 76 round 2/10): Lemma VJUNTA (R379): exact vertex-juntas have polynomial clique-size profiles and negligible Newton error. Junta approximation fails at precision 1/N (F198). Deep-tail thresholds are harmless by absolute size (exact computation n = 200..5000). The open low-influence case is constant-probability non-local functions. Section 196.
+
+- Round 1337 (Claude, item 76 round 3/10): ORs of many rare steep degree-tail events at constant probability do not violate C1309 (R380): N\|err\|/(1+I) <= 5.2 (v_0 = 5), decaying at v_0 = 7, n up to 5000, M up to n^2. Mechanism: hitting probability t/n against tail steepness of order t^(-1/2). Section 197.
