@@ -1350,3 +1350,7 @@ By TWO-OFF (R450) a large switch needs two inputs off, which has constant probab
 
 ## Note (round 1408): extending the Harris step of Lemma D2 beyond depth 2
 The bound sum_j P(AND_j(X)) <= ln(1/beta) uses that the counted gates are inputs of the output OR. For internal gates of deeper circuits, P(inputs on in X) is not controlled by beta; a direct extension fails and needs output pivotality (C1337). Section 269; R451.
+
+
+## Note (round 1409): independence step of Lemmas D2/D3 under sharing
+The per-level bound uses that a gate's input and its sibling depend on disjoint edges; with shared gates the same small switch is counted along every root-to-leaf path through it, so the bound grows with path multiplicity, which can be exponential in depth for circuits. Section 270; R452.

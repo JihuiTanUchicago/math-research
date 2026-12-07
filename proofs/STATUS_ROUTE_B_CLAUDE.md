@@ -3380,3 +3380,6 @@ Topic check: an exact lemma now separates cheap error switches (one small piece,
 
 ## Round 1408 (item 83, round 4/10)
 Topic check: for depth-2 circuits the cheap small switches can pay at most a vanishing amount of the advantage, however many gates the circuit has, so detection must be paid by Razborov-type switches there (R451). Beyond depth 2 the same step fails because internal gates are not tied to the output being off; C1337 is the statement that would carry it to all depths and give S >= n^(Omega(log n)).
+
+## Round 1409 (item 83, round 5/10)
+Topic check: for formulas without sharing, the cheap background switches can pay only a vanishing part of the advantage up to depth about 4 log_2 n, so detection must be paid by Razborov-type switches there (R452). What remains for genuine circuits is fan-out: a shared gate's cheap switch is counted along many paths, and controlling that multiplicity is now the exact open step.

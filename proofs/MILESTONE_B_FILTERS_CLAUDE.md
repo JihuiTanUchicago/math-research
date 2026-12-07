@@ -10703,3 +10703,38 @@ Self-critique:
 1. Depth 2 with edge-disjoint inputs is a weak class; monotone depth-2 lower bounds for clique are already known by other means, so the lemma is a consistency check of the method, not new hardness.
 2. The large part was not shown to be paid at capacity (k/n)^(l+1) per gate in the data (adv here is only about 0.1 and S is tiny).
 3. C1337 bundles the depth problem with output pivotality; its polylog factor is a guess.
+
+
+## Section 270 (round 1409, item 83 round 5/10): Lemma D3: for read-once formulas the small-only output switch costs a factor 2 per AND level; C1337 holds for read-once formulas of depth below about 4 log_2 n (R452)
+
+Setting. C = OR_j AND(h_j1, h_j2), h = OR_t AND(f_t, f'_t), f = OR of l-clique indicators (depth 3 in AND/OR alternation). Switch types (two-sided, 0 -> 1): a leaf switch is small; an AND switch with one input on in X inherits the type of the switching input; an AND switch with both inputs off in X is large; an OR switch is small if some switching child is small. 'Small-only' output switch: type small. Notation: P_h = P[h(X)], lambda_h = sum_t P[AND_t(X)], m = max over AND gates of P[gate on in X], rho* as in R451.
+
+Lemma D3 (R452, proved for read-once formulas, i.e. pairwise edge-disjoint supports of the leaves).
+(i) Inner level: sum_t P[AND_t small-switches and h(X) = 0] <= 2 rho* (1 - P_h) lambda_h, by the independence step of R451 applied inside h; by Harris lambda_h <= ln(1/(1 - P_h))/(1 - m), and (1 - P) ln(1/(1 - P)) <= P, so the right side is <= 2 rho* P_h/(1 - m).
+(ii) Outer level: a small-only output switch through AND_j needs the sibling h on in X (otherwise the outer switch is large), and the switching h must be off in X; by independence its probability is at most P[h_j2(X)] 2 rho* P[h_j1(X)]/(1 - m) + (symmetric).
+(iii) Summing and using Harris at the output (R451 (ii)): small-only <= 4 rho* ln(1/beta)/(1 - m)^2. The exact amplification over depth 2 is the factor 2 from the two siblings at the new AND level and one factor 1/(1 - m).
+(iv) Induction over read-once alternating formulas with AND fan-in 2 and A AND levels: small-only <= 2^A rho* ln(1/beta)/(1 - m)^A; with fan-in d_i at level i the factor is prod_i d_i. Since rho* = n^(-2+o(1)) p^(-1) at threshold density, small-only = o(1) whenever 2^A <= n^(2 - epsilon) p, i.e. for depth up to about 4 log_2 n; so C1336 holds for such formulas.
+
+Computation (experiments/s41/r1409_depth3.py; leaf sets random m-sets with C(m,l) p^(C(l,2)) about 0.35, so supports overlap occasionally and the circuit is only approximately read-once; 1000 to 2000 samples):
+
+| n | k | J | T | p | P(h on) | P(AND_j on) | beta | adv | small-only | large | rho* | bound 4 rho* ln(1/beta)/(1-m) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 5 | 6 | 3 | 0.432 | 0.191 | 0.043 | 0.790 | 0.2450 | 0.1610 | 0.0840 | 0.347 | 0.3406 |
+| 24 | 5 | 8 | 3 | 0.344 | 0.059 | 0.004 | 0.967 | 0.0360 | 0.0240 | 0.0120 | 0.250 | 0.0341 |
+| 32 | 5 | 10 | 4 | 0.295 | 0.153 | 0.028 | 0.767 | 0.0900 | 0.0790 | 0.0110 | 0.159 | 0.1741 |
+| 16 | 6 | 6 | 3 | 0.549 | 0.083 | 0.008 | 0.954 | 0.1015 | 0.0585 | 0.0430 | 0.404 | 0.0777 |
+| 24 | 6 | 8 | 3 | 0.455 | 0.025 | 0.001 | 0.993 | 0.0073 | 0.0047 | 0.0027 | 0.268 | 0.0079 |
+| 32 | 6 | 10 | 4 | 0.401 | 0.166 | 0.029 | 0.753 | 0.1110 | 0.1020 | 0.0090 | 0.141 | 0.1647 |
+
+The bound holds in every row, including the rows where supports overlap (correlation factor at most 1 here).
+
+Where a non-constant factor first enters. (a) The sibling count: a factor d_i per AND level (2^A for fan-in 2), harmless up to depth about 4 log_2 n and fatal beyond 2 log_(d) (n^2 p). (b) Sharing: gates used by several parents break the independence step; each reuse can multiply the bound by the number of parents, so the factor becomes the number of root-to-leaf paths through a gate, which for general circuits can be exponential in depth. This (b) is the precise obstruction for circuits as opposed to formulas.
+
+C1337 (status update). Proved for read-once formulas with prod_i d_i <= n^(2-epsilon) p (R452). Open for circuits with sharing: needed is a bound of the small-only mass by rho* ln(1/beta) times n^(o(1)) despite path multiplicity, for instance by charging each switch to one path only (a canonical path, as in COVER's two-sided form).
+
+Bearing on P vs NP. Partial: within the planted-clique/approximation route, the background-robust Razborov share (C1336) is now proved for depth-2 circuits and for read-once formulas of depth up to about 4 log_2 n; the remaining gap is exactly fan-out (sharing), which is also where formula and circuit lower bounds separate in general.
+
+Self-critique:
+1. The type labels use the exact subformulas, while TWO-OFF (R450) is stated for approximators; 'large' here (both inputs off) need not mean minimal switching size > l.
+2. Read-once formulas computing k-clique detection with constant advantage are known to need large size by other means, so (iv) is not new hardness; its value is the explicit per-level factor.
+3. The data have small adv (0.007 to 0.25) and overlap only by accident; the sharing obstruction (b) was not tested.
