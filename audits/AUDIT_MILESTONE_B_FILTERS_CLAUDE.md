@@ -2282,3 +2282,59 @@ displayed inequality itself. R390 and the consequence registered under R392: sec
 in the model and for r = 1. A later pass should look at: the asymptotic status of the displayed CIDW inequality at
 fixed p; whether the author rewrites CROSS with E_L and v_0 = v_c + 1; tables of 207, 210, 212 with Decimal; the
 factor Pr[D(W) = 0] in CIDU-P (b) outside the model.
+
+## Pass of run 95 (2026-12-07): Sections 213 to 219 (rounds 1352 to 1358)
+
+Audited text: Sections 213 to 219 as of commit 06b7a7a (blob before the auditor revision of run 95). Section 220 (round 1359,
+commit 239cf08) arrived during the run: not audited.
+Scope: every line of the seven sections read. CIDU-S rederived step by step; the plucking error of R396, PREC, PREC1 and
+the Alon-Boppana accounting of Section 219 rederived by hand. Not done: the literature statements (Amano-Maruoka, Rossman
+2014 / 2015, Jukna, Cavalar-Kumar-Rossman, Guo et al.) were not checked against sources; the unions-of-sunflowers
+'Extension' of Section 213 is a sketch and was only read; Section 215's consistency claims about OPEN_PROBLEMS and
+DEPENDENCY_GRAPH were not checked file by file.
+
+Findings by lemma.
+- CIDU-S (R395): GAP, repaired; statement unchanged.
+  Step 2: Pr[K cap Y = Q] <= [k]_q/[n]_q <= (k/n)^q, exact inequality. Step 3: OK (pairs of Y outside E(Q) present).
+  Step 4: independence given W on E(Y): OK (disjoint pair sets); jointly Pr[Q u R subset K] <= (k/n)^(q + m), so no
+  approximation is involved (conditioning on Q alone would give (k - q)/(n - c) > k/n for q = 0; the joint form avoids it).
+  Step 5: GAP. psi_q(r) is summed over r >= 1, but a family of step 1 may contain terms with r = 0 (all C(P,2) + cP pairs
+  outside E(Y) present; then V_t = C_Y inside Q). There are Bin(L, p^(C(P,2) + cP)) such terms and each doubles the
+  number of families. Explicit excess (exact rationals, lower bound for the family count from the branch 'core pair
+  absent, Y inside K'), c = 2, P = 1: L = 12, n = 1e6, k = 20, v_c = 2, p = 4/5: ratio 1.17; L = 20, p = 1/2, v_c = 3:
+  5.68; L = 40: 328. Repair: all V_t contain C_Y. Case A, some term has V_t = C_Y: f_W(U) = [C_Y subset U] for U in K,
+  mu_W = point mass at C_Y, window sum = [C_Y subset K][|C_Y| > v_c] <= [C_Y subset Q][q > v_c]; for q > v_c the stated
+  tail runs over all m >= 0 and its z^0 coefficient is 1. Case B, no such term: CIDU-P (a) with families of terms with
+  r >= 1, as written. Alternative repair: multiply the q-th summand by exp(psi_q(0)); numerically invisible in the table.
+  Exact test: E_(W,K) |window| <= right side in 155 cases (c <= 3, P <= 2, L <= 5, n <= 9, p in {1/2, 3/4, 9/10}).
+  Table: reproduced to the printed digit with Decimal arithmetic. MINOR: independent-model column printed for c = 1.
+  Over-claim: 'D-part essentially settled for polynomial-size approximators' (one sunflower, disjoint petals, L <= n).
+- R396: ERROR in the count of petals. From p^(C(c,2)) (1 - 2^(-e))^r <= 1/N: r >= (ln N - C(c,2) ln 2)/(-ln(1 - 2^(-e))).
+  The text and r1353_pluck_error.py have + C(c,2) ln 2. Corrected values in the annotation; for (l, c) = (16, 8) and
+  (20, 10) at n = 1e4 the answer is 0 petals (2^(-28), 2^(-45) <= 1/N = 2e-8). The Observation's necessity claim holds
+  only for cores with C(c,2) < log2 N. Formula of the error itself: OK (disjoint petals, disjoint pair sets).
+- Synthesis (214) and closing summary (215): the statuses 'R390 kept (sketch)', 'R391 kept', 'one composition layer is
+  harmless' contradict audit run 94 (OPEN GAP). Annotated; no registry change beyond the note already appended in run 94.
+- PREC (R397): OK. Interface checked: R337 gives T = 2^(t+1) - 1 nested monotone slices of size (2t + 1) s + O(t^2);
+  f = sum (-1)^(i+1) m_i; E_Y f - E_X f >= 1 - 2 eta. MINOR: size bound is (S - a t^2)/(2t + 1). Table: all twelve
+  entries reproduced.
+- R398: literature placement, not checked.
+- R399: arithmetic OK (eps = 2 delta at S = delta/eps_gate). The hypothesis is one-sided: needs PREC1 and Y = N + K_k.
+- Section 219 accounting: OK. Positive side: [X] and [Y] against [X u Y] has no error on lone cliques; dropping costs
+  <= (k/n)^(l+1) per term. Negative side: plucking error <= (C(l,2)/(k-1))^p (exhaustive on five small cases); number of
+  plucks <= m^2 per AND gate. Final approximator: OK. MINOR: eps < 1 only from n near 1e31 for the stated l, p, k.
+- F203, PREC1 (R400): OK.
+
+Tests. python3 audits/scripts/audit_r1352_r1358_sunflower_prec.py (7 s):
+  T1  155 cases, statement holds; largest (E #all-term families)/(right side) among them 0.282.
+  T1b ratios 0.98, 1.17, 5.68, 327.81 (family count of the proof against the stated right side).
+  T2  -58.0 -57.9 -57.8 / -151.5 -151.4 -151.2 / -385.2 -385.1 -384.9 / -729.8 -729.7 -729.5; with exp(psi_q(0)): same.
+  T3  author 5.9e2 1.8e3 9.2e7 2.5e8 6.3e16 1.5e17 1.8e29 3.7e29 2.2e45 3.8e45; exact 5.4e2 1.7e3 5.7e7 2.1e8 1.7e16
+      9.9e16 0 1.7e29 0 1.0e45.
+  T4  t = 21 17 7 10 2 1 (n = 1e6), 57 37 17 13 3 1 (n = 1e12).
+  T5  plucking bound holds in five cases (equality for an empty core); ln(m^2 (k/n)^(l+1)) = 128, 240, 257, 12, -540 at
+      n = 1e6, 1e12, 1e20, 1e30, 1e40.
+
+Verdict. R395: second AI audit: gap repaired. R396: ERROR in the count and table (conclusion for classical plucking
+unaffected). R397, R400, F203: second AI audit: no gap found. R399: no gap found in the arithmetic, valid through PREC1 only.
+R398: not audited (literature).
