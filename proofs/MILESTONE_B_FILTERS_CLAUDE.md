@@ -6815,7 +6815,7 @@ Proof. The factors depend on disjoint coordinates, so the Moebius transform of f
 transforms mu_i(V_i) = (-1)^(|V_i| - r_i) C(|V_i| - 1, r_i - 1); averaging each over r_i gives (Delta^(|V_i|-1) w^(i))_1 (the per-set form of
 Lemma DIFF: sum_r w_r (-1)^(m - r) C(m - 1, r - 1) = (Delta^(m-1) w)_1 for m >= 1). A set V_i of size 1 contributes (Delta^0 w^(i))_1 = w^(i)_1 <= C / sigma
 (the 'activity probability' of threshold i); a set of size m_i contributes sigma^(-(m_i - 1)) times C / sigma. The total power is
-sum_i (|V_i| - 1) + k = sum_i |V_i| >= v_0 - 1. The number of tuples is at most (k + 1)^(v_0) times binomial factors in |K| = O(log n). []
+sum_i (|V_i| - 1) + k = sum_i |V_i| >= v_0 - 1. The number of tuples is at most (k + 1)^(v_0) times binomial factors in |K| = O(log n). [] [Auditor, run 89: identity verified exactly (k = 2, 3); no gap found. MINOR: (i) the identity as displayed needs every r_i >= 1; if threshold i is already met with probability W0_i (r_i <= 0), terms with V_i empty and weight W0_i appear (script, mode bal); they have the same total power and the bound is unchanged. (ii) All V_i must be nonempty, so for k > v_0 - 1 the leading order is sigma^(-k), smaller than stated. (iii) 'polylog' is (C log n)^(O(v_0)) and uses BIN-DIFF on its window (|z| <= sigma/4, j <= sigma^2/4), with the factor (1 + |z| + sqrt(j))^j. See item 1 of the run 89 revision.]
 So each additional active threshold costs one order of the finite differences and pays exactly one factor 1/sigma of activity
 probability: the balance of Section 172 is exact for degree-type ANDs, and an AND of k such thresholds loses only a factor (C k)^(C v_0),
 polylogarithmic for k = O(log n) and constant for k = O(1).
@@ -6839,12 +6839,12 @@ conditioning on pairs touching K), sigma^2 = Var T (of order m^4). There is c = 
 Proof. T is a sum of N = C(m, 3) indicators (plus O(m^2) bounded linear terms) with a dependency graph of maximal degree D = O(m) (triples
 sharing a pair; pairs sharing a vertex for the linear part). By the Feray-Meliot-Nikeghbali bound, |kappa_r(T)| <= 2^(r-1) r^(r-2) N D^(r-1) A^r
 with A = O(log n) for the perturbed version. So for r >= 3, |kappa_r| |theta|^r / r! <= C (C' m |theta| log n)^(r-2) m^4 theta^2 e^r / r^2, while
-sigma^2 >= c'' m^4; summing over r >= 3 gives at most sigma^2 theta^2 / 4 once |theta| <= c / (m log n) (c / m without perturbation). []
+sigma^2 >= c'' m^4; summing over r >= 3 gives at most sigma^2 theta^2 / 4 once |theta| <= c / (m log n) (c / m without perturbation). [] [Auditor, run 89: GAP in the perturbed case, repaired and strengthened. With a uniform bound A = O(log n), A^r = A^2 A^(r-2): the display drops the factor (log n)^2, and the argument as written needs |theta| <= c / (m (log n)^3). Repair: put Y_tau = 1_tau + sum_{e in tau} a_e X_e / (m - 2); then T + L = sum_tau Y_tau, |Y_tau| <= 1 + 3 max|a_e| / (m - 2) <= 2, same dependency graph, so the lemma holds for |theta| <= c / m in the perturbed case as well (needs a_e >= 0 or |a_e| <= (m - 2) p'^2 / 2 for sigma^2 >= c m^4). See item 2 of the run 89 revision.]
 Consequence for C1297 (a). With DEC1'' (|phi|^2 <= e^(-c n) + exp(-c min(n, n^2 theta^2)), audit run 88) and CUM, |phi(theta)| <= n^(-C) holds for
 |theta| <= c / (n log n) only where sigma^2 theta^2 >= C log n (i.e. |theta| >= sqrt(C log n) / n^2, so the Gaussian region near theta_1 is fine),
 and for |theta| >= C sqrt(log n) / n by DEC1''. The remaining window is
     c / (n log n) <= |theta| <= C sqrt(log n) / n,
-a window of logarithmic width around 1/n, where neither the cumulant series (it diverges for n |theta| log n of order 1) nor single-star
+a window of logarithmic width around 1/n, where neither the cumulant series (it diverges for n |theta| log n of order 1) nor single-star [Auditor, run 89: with the repaired CUM the remaining window is c / n <= |theta| <= C sqrt(log n) / n; C1300 is still open.]
 decoupling (its exponent n^2 theta^2 is O(log n)) gives the needed n^(-2-epsilon). This is C1300; it is exactly the range Gilmer and
 Kopparty treat with an additional argument (decoupling over many vertices, exponent of order n^4 theta^2 / polylog), so C1300 is expected to
 hold by their method.
@@ -6901,7 +6901,7 @@ max w <= C sigma_S^(-|S|); and (A) the number of active G_j has an exponential m
 whenever sigma_S >= n^(epsilon) typically and v_0 >= t (2 / epsilon + 1).
 Proof. LOCPAT (R351) splits off the local parts and their remainder (R352). On a fixed local pattern, H restricted to the global leaves is a
 Boolean function of the active ones (ACT, R347); expand it multilinearly: each monomial is a product of thresholds, handled by MDIFF with
-(J); inactive leaves are constant. Sum over monomials (at most 2^|S| of them) and over S with (A). []
+(J); inactive leaves are constant. Sum over monomials (at most 2^|S| of them) and over S with (A). [] [Auditor, run 89: sketch, checked for consistency only. MINOR, three points of statement: (i) (J) must hold conditionally on the local pattern l and on the values of the inactive leaves (the proof applies MDIFF inside each such pattern; the unconditional (J) does not imply it); (ii) the multilinear coefficients of H on S are integers of absolute value up to C(|S|, |S|/2), so the sum is at most 4^|S| terms and the constant C of (A) must exceed 4 times the constant of (J); (iii) the constant in |Delta^j w| <= C ... cannot be uniform in j (for binomial laws it grows like sqrt(j!)): assume it for j <= max Phi_i = polylog with C^j sqrt(j!), which suffices when sigma_S >= n^epsilon. Only (A) is used about activity, not R347 (c) (false in general, run 86). See item 3 of the run 89 revision.]
 Bearing. Direct: the general-gate question is reduced to two explicit, checkable properties of the circuit's count-threshold gates
 (joint smoothness (J), bounded activity (A)), with polylog losses absorbed at the milestone-B' scale. What CTC does not cover: gates that are
 not count thresholds at all (C1293 proper).
@@ -6916,7 +6916,7 @@ r(W) and Phi_W arise. Candidates (p' = 1/2, |K| = Theta(log n)):
     E(U) (cliques with some vertices in K and the rest common neighbours outside K). Minimal repairs can have up to k vertices inside K and
     the DNF has n^(Theta(log n)) terms: neither local (ENC' needs polynomially many terms) nor a count threshold with a random threshold.
     It is the planted-clique detector itself and has no polynomial-size monotone circuit (Razborov; Alon-Boppana).
-(3) Global polynomial-time monotone properties (perfect matching, Hamiltonicity, connectivity, k-connectivity for constant k): at constant
+(3) Global polynomial-time monotone properties (perfect matching, Hamiltonicity, connectivity, k-connectivity for constant k): at constant [Auditor, run 89: MINOR, Hamiltonicity is NP-complete, not known to be polynomial-time; the probability statement is correct for it (and for perfect matching when n is even).]
     p' they hold with probability 1 - exp(-Omega(n)), so F is constant at typical (W, K) (contribution negligible). Perfect matching also
     needs superpolynomial monotone circuits (Razborov 1985), so it is outside the class in any case.
 (4) Thresholds of k-clique counts for constant k: count thresholds (Lemma GEO-Phi / MDIFF), covered by Theorem CTC under (J), (A).
@@ -6959,7 +6959,7 @@ Auditor Corollary ENC' (Section 135 revision) handles L <= N^c terms of support 
 Robust-sunflower approximators have L = (C w log n)^w terms; for w = O(log n) this is n^(O(log log n)) (quasi-polynomial), so the
 truncation exponent must be j_0 = Theta(log log n), and ENC' then gives L (e s a)^(j_0) + n^(o(1)) a^(v_0) with a^(v_0) = n^(-v_0 + o(1)) for constant
 v_0, and L (e s a)^(j_0) = n^(O(log log n)) n^(-j_0 (1 - o(1))): small once j_0 >= C log log n. The encoding count N(k, q) of ENC with
-k = v_0 C(j_0 - 1, 2) = Theta((log log n)^2) and q = C(s, 2) is n^(o(1)) only if (q + 1)^k = exp(O((log log n)^2 log s)) is n^(o(1)), true for
+k = v_0 C(j_0 - 1, 2) = Theta((log log n)^2) and q = C(s, 2) is n^(o(1)) only if (q + 1)^k = exp(O((log log n)^2 log s)) is n^(o(1)), true for [Auditor, run 89: MINOR, the count of ENC' is (2^(k+1) (q + 1)^k)^k, of logarithm k^2 log q = O((log log n)^4 log s); Section 178 uses the correct exponent.]
 s = n^(o(1)). So the approximator side is plausibly within reach for term sizes w = O(log n) and supports s = polylog, i.e. for the regime
 where the planted clique has k = Theta(log n) vertices.
 The real gap. Approximation methods prove lower bounds by showing that the approximator ERRS on one test law (it cannot detect the planted
@@ -6993,7 +6993,7 @@ In particular every DNF with L <= n^(C log log n) terms of support s <= (log n)^
 O((log log n)^5) = o(log n)).
 Proof. e s a = n^(-1 + o(1)), so L (e s a)^(j_0) <= exp(log L - j_0 (1 - o(1)) log n) <= n^(-4 (1 - o(1))) <= n^(-3) by the choice of j_0. In the second
 term, log[(2^(k+1)(q + 1)^k)^k max(1, rho)^k] = O(k^2 log q) = O(v_0^2 j_0^4 log s), which is o(log n) under the stated condition, giving the
-factor n^(o(1)). For (**), E[C(|K|, v_0) | B'] = polylog since |K| <= L' = O(log n) outside an event of probability n^(-5) (Section 164). []
+factor n^(o(1)). For (**), E[C(|K|, v_0) | B'] = polylog since |K| <= L' = O(log n) outside an event of probability n^(-5) (Section 164). [] [Auditor, run 89: arithmetic checked, no gap found given ENC'. MINOR: (i) for v_0 = 3 the quantity (**) is n^(-3 + o(1)), not O(polylog / n^3): the factor exp(O(v_0^2 j_0^4 log s)) is exp(Theta((log log n)^5)) in the main example, not polylogarithmic; the comparison with the allowance n^(-2) / polylog is unaffected; for v_0 >= 4 the claim holds. (ii) The statement is asymptotic only: with j_0 >= 5 the encoding count is at least n^(17) at n = 10^1000 for s = 8 and exceeds n^(v_0) for every n <= 10^1000 in the cases tried (script, mode qenc). See item 4 of the run 89 revision.]
 Where the CLIQUE DNF breaks. For CLIQUE_k with k = Theta(log n) (the planted size), L = C(n, k) = n^(Theta(log n)) and s = k: the choice of j_0
 forces j_0 = Theta(log n), and then (i) the encoding count is exp(Theta(v_0^2 (log n)^4 log log n)) = n^(omega(1)), so the second term is useless,
 and (ii) j_0 exceeds what the truncation can use: terms have only s = k = Theta(log n) support vertices, so the event 'some term has j_0
@@ -7035,3 +7035,66 @@ polyloglog below the clique DNF.
 
 Bearing. Calibration: the encoding side cannot easily be pushed closer to the clique scale; the margin (log n)^(3/4) must be enough, which
 puts the burden on C1304: fine-precision approximators of polynomial-size circuits must have log L <= (log n)^(5/4 - epsilon).
+
+## Auditor revision (2026-12-07, second AI audit, run 89: Sections 172 to 178, rounds 1312 to 1318)
+
+Scope: Sections 172 to 178 as of commit f748fb0 (R362 BAL, R363 CUM, R364 TAU, R365 MDIFF, R366 CTC, R367 QENC; C1299 refined, C1300,
+C1302, C1303, C1304). Original text kept; seven bracketed annotations '[Auditor, run 89: ...]' were inserted. Section 179 (round 1319)
+arrived during the run and is not audited. Full pass: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (pass of run 89); script:
+audits/scripts/audit_r1312_r1318_bal_cum_mdiff_qenc.py. This is an AI audit of the same model family as the author, not an independent
+human review.
+
+1. Section 173, Lemma BAL (R362): second AI audit: no gap found. The identity was verified exactly for class sizes (3, 3), (2, 4),
+   (2, 2, 2), (1, 2, 3), all v_0, random integer weights. Three points of wording. (a) The display assumes r_i >= 1 for every i. If
+   threshold i is already met with probability W0_i = Pr[r_i <= 0], the Moebius transform of the factor [|U cap Abar_i| >= r_i] is 1 at
+   the empty set, and the identity reads: sum over (V_1, ..., V_k), V_i inside Abar_i possibly empty, 1 + sum |V_i| >= v_0, of
+   prod_i c_i(V_i), c_i(empty) = W0_i, c_i(V) = (Delta^(|V| - 1) w^(i))_1 otherwise (verified, mode bal). The power of 1/sigma is still
+   sum_i |V_i| >= v_0 - 1, so the bound is unchanged. (b) With all r_i >= 1 every V_i is nonempty, so the leading order is
+   sigma^(-max(k, v_0 - 1)): for k >= v_0 the weighted tail is smaller than stated, never larger. (c) The estimate uses BIN-DIFF
+   (R356) in its window: integer x = M p' + z sigma with |z| <= sigma / 4 and j <= sigma^2 / 4, bound C^j ((1 + |z| + sqrt(j)) / sigma)^j
+   max Pr; with |z| <= C sqrt(log n) (outside probability n^(-5)), j <= |K| = O(log n) and m_i <= |K|, the sum over all tuples is at
+   most (C log n)^(C v_0) sigma^(-(v_0 - 1)) for k <= v_0 - 1: this is the meaning of 'polylog'.
+
+2. Section 174, Lemma CUM (R363): second AI audit: gap repaired (perturbed case); the unperturbed case has no gap.
+   The gap. With variables bounded by A the cited bound is |kappa_r| <= 2^(r-1) r^(r-2) N (D + 1)^(r-1) A^r, and
+   N D^(r-1) A^r = m^4 A^2 (C m A)^(r-2). The display in the proof keeps (C' m |theta| log n)^(r-2) but drops A^2 = (log n)^2; with it,
+   the sum over r >= 3 is <= sigma^2 theta^2 / 4 only for |theta| <= c / (m (log n)^3), not c / (m log n).
+   Repair (stronger than the statement). Let L = sum_e a_e X_e over the pairs e of the m vertices, a* = max |a_e|. Every pair lies in
+   m - 2 triples, so T + L = sum_tau Y_tau with Y_tau = 1_tau + (1 / (m - 2)) sum_{e in tau} a_e X_e, |Y_tau| <= A := 1 + 3 a* / (m - 2).
+   Y_tau depends only on the three pairs of tau, so the dependency graph is the one of the unperturbed count (N = C(m, 3),
+   D = 3 (m - 3)), and |kappa_r(T + L)| <= 2^(r-1) r^(r-2) N (D + 1)^(r-1) A^r with A <= 2 as soon as a* <= (m - 2) / 3, in particular for
+   a* = O(log n). Variance: for independent X_e, Var f >= sum_e Var E[f | X_e], and E[T + L | X_e] = const + ((m - 2) p'^2 + a_e)(X_e - p'),
+   so sigma^2 >= p' q' sum_e ((m - 2) p'^2 + a_e)^2 >= c m^4 if a_e >= 0 (the case of the application: a_e counts common neighbours in K)
+   or |a_e| <= (m - 2) p'^2 / 2. Convergence: the cumulant series converges absolutely on |theta| < c' / m and equals log phi there
+   (phi is entire and equals exp of the series near 0, hence on the disc). Therefore:
+   Lemma CUM' (auditor). For T + L as above with a_e >= 0, a* <= (m - 2) / 3, there is c = c(p') > 0 with
+       |log E e^(i theta (T + L)) - i theta E(T + L) + sigma^2 theta^2 / 2| <= sigma^2 theta^2 / 4 for |theta| <= c / m.
+   Checks (mode cum, exact rationals, p' = 1/2, m = 4, 5, 6, a_e in {0..3} random): the cumulant bound with A = 1 + 3 a* / (m - 2) holds
+   for r = 2..8, the variance bound holds, and the displayed inequality holds for m theta up to 3.
+   Consequence. The window left for C1297 (a) is c / n <= |theta| <= C sqrt(log n) / n (not c / (n log n) <= ...); C1300 keeps its
+   meaning and is still open; the sentence 'the cumulant series diverges for n |theta| log n of order 1' should read 'for n |theta| of
+   order 1'. The cited theorem (Feray, Meliot, Nikeghbali) was used from memory in the standard form above and not opened.
+
+3. Section 175. Lemma TAU (R364): no gap found in the slice count (t <= log2 N - log2 tau - O(1) from R295 with T = O(2^t)); the
+   clause 'and nothing else' was not rechecked against every use of tau = (log N)^(o(1)) inside CT68 (scope limit).
+   Lemma MDIFF (R365): second AI audit: no gap found; identity verified by an independent implementation for k = 2 (monomials of
+   size <= 3, coefficients 1 or 2), k = 3, and the vanishing of the low-order tails on 6 instances; the author's script reproduces
+   (12 instances). The sum over j is finite (terms with j_i >= Phi_i vanish), so w need not be extended.
+   Theorem CTC (R366, conditional): the proof is a sketch; second AI audit: no gap found in the reduction, with three points of
+   statement that a use of the theorem must respect: (a) hypothesis (J) is needed conditionally on the local pattern l of LOCPAT and
+   on the values of the inactive leaves (conditioning on a pattern changes the joint law of the threshold distances; MDIFF is applied
+   inside one pattern); (b) the multilinear expansion of H on the active set S has integer coefficients of absolute value up to
+   C(|S|, floor(|S|/2)), so 'at most 2^|S| monomials' costs up to 4^|S| in total and the constant in (A) must be taken accordingly;
+   (c) the constant of (J) cannot be uniform in j; C^j sqrt(j!) for j <= polylog is what binomial-type laws give and is enough.
+   The 'Reading' paragraph of MDIFF is heuristic (it also needs the sizes of Tail(prod C(Phi_i, j_i + 1)), which are polylog).
+
+4. Sections 176 to 178. Section 176 and 177 are classification, conjectures (C1302, C1303) and literature; not audited as statements.
+   Two MINOR corrections annotated (Hamiltonicity is not known to be polynomial-time; exponent k^2 log q of the encoding count).
+   The bibliographic data (Rossman 2014; Cavalar, Kumar, Rossman 2022; Alweiss, Lovett, Wu, Zhang 2020) agree with the auditor's
+   memory; no paper was opened. Lemma QENC (R367): second AI audit: no gap found, conditional on auditor Corollary ENC' (run 83,
+   itself an AI argument; its bound is explicit in k and j_0, so j_0 growing with n is allowed). Arithmetic rechecked: first term
+   n^(-4 (1 - delta)) with delta = log(e s kappa) / log n, <= n^(-3) once delta <= 1/4; second term exponent k (k + 1) log 2 +
+   k^2 log(q + 1) + k log max(1, rho) = O(v_0^2 j_0^4 log s). Two MINOR: (a) for v_0 = 3, (**) is n^(-3 + o(1)) and not O(polylog / n^3);
+   (b) the result is asymptotic in a strong sense: (log log n)^5 / log n is 9.0 at n = 10^6 and 12 at n = 10^1000, and the encoding
+   count exceeds n^(v_0) for all n <= 10^1000 in the cases computed. Nothing numerical at feasible n should be inferred from R367.
+

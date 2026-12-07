@@ -1794,3 +1794,85 @@ lemma proper has no gap). R360: second AI audit: gap repaired (ERROR in the stat
 A later pass should look at: DEC1' / DEC1'' by an independent route (a different pass, without reading the auditor proof);
 whether rounds after 1311 use the factor 2 theta or the 'window near pi'; Sections 170, 171 (C1298, C1299) if they become lemmas;
 C1296 (i) and C1297 (a) are open conjectures, not audited as statements.
+
+## Pass of run 89 (2026-12-07): Sections 172 to 178 (rounds 1312 to 1318; R362 to R367)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 172 to 178 as of commit f748fb0 (read completely, line by line).
+Not audited: Section 179 (round 1319, F192), pushed during the run. Not rerun: experiments/s41/r1312_g4.py (Monte Carlo, G4);
+the table of Section 172 is taken as reported. Rerun: experiments/s41/r1315_mdiff.py ('MDIFF identity on 12 random instances:
+True ; low-order tails nonzero: 0', 0.2 s). No paper was opened (citations checked against memory only).
+
+Findings by item.
+- Section 172 (computation G4, C1299 refined): heuristic and conjecture; nothing to check beyond consistency with BAL. OK as a
+  record; not a statement.
+- Section 173, Lemma BAL (R362): OK. Moebius transform of [|V| >= r] on an m-set is (-1)^(m - r) C(m - 1, r - 1) (r >= 1); product
+  over disjoint coordinates; per-set DIFF. MINOR: needs r_i >= 1 (else terms with V_i empty, weight Pr[r_i <= 0]; bound unchanged);
+  leading order sigma^(-max(k, v_0 - 1)); 'polylog' = (C log n)^(C v_0) through BIN-DIFF on its window.
+- Section 174, Lemma CUM (R363): unperturbed case OK (N = C(m, 3), D = 3 (m - 3), sigma^2 >= c m^4, r^(r-2) / r! <= e^r / r^2,
+  absolute convergence gives the identity for log phi on the disc). Perturbed case: GAP, repaired: the factor A^2 = (log n)^2 is
+  dropped, so the written argument gives only |theta| <= c / (m (log n)^3). Repair by redistribution (auditor Lemma CUM'): valid
+  for |theta| <= c / m, which is stronger than the statement; variance lower bound by the first-order projection. Consequence: the
+  open window (C1300) shrinks to c / n <= |theta| <= C sqrt(log n) / n.
+- Section 175, Lemma TAU (R364): OK for the slice count; 'nothing else' not rechecked inside CT68 (scope). Lemma MDIFF (R365): OK
+  (Newton in each coordinate, hockey stick, degree count). Theorem CTC (R366): sketch; OK as a reduction; MINOR on hypotheses:
+  (J) conditional on the pattern; 4^|S| in (A); constants of (J) not uniform in j.
+- Section 176 (classification, C1302): discussion. MINOR: Hamiltonicity is NP-complete.
+- Section 177 (C1303): discussion. MINOR: logarithm of the encoding count is k^2 log q, not k log q.
+- Section 178, Lemma QENC (R367): OK given auditor Corollary ENC' (explicit in k, so growing j_0 is allowed). MINOR: (**) is
+  n^(-3 + o(1)) at v_0 = 3; the statement is vacuous numerically for n <= 10^1000 in the cases computed.
+
+Tests: python3 audits/scripts/audit_r1312_r1318_bal_cum_mdiff_qenc.py all   (about 1.5 s; output, the qenc rows for n = 1e12,
+1e30, 1e100 omitted, long lines cut):
+    bal: Lemma BAL (R362), exact identity
+       classes (3, 3): identity for all v0, 3 random integer weight families: True
+       classes (2, 4): identity for all v0, 3 random integer weight families: True
+       classes (2, 2, 2): identity for all v0, 3 random integer weight families: True
+       classes (1, 2, 3): identity for all v0, 3 random integer weight families: True
+       with mass W0_i on r_i <= 0: stated formula (V_i nonempty only) holds: False; with the terms V_i = empty, weight W0_i: True
+    mdiff: Lemma MDIFF (R365), exact identity, independent implementation
+       k = 2, monomials of size <= 3 with coefficients 1 or 2, |K| = 6, 6 instances: identity True; low-order tails tested 0, nonzero 0
+       k = 3, monomials of size <= 2 with coefficients 1 or 2, |K| = 6, 4 instances: identity True; low-order tails tested 0, nonzero 0
+       k = 2, monomials of size <= 2 with coefficients 1 or 2, |K| = 7, 6 instances: identity True; low-order tails tested 6, nonzero 0
+    cum: Lemma CUM (R363)
+       m = 4, a_max = 0: |kappa_r| / bound 2^(r-1) r^(r-2) N (D+1)^(r-1) A^r with A = 1: 2: 0.625 / 32; 3: 0.938 / 768; 4: 1.7 / 3.28e+04; 5: 3.05 / 2.05e+06; 6: 1.39 / 1.7e+08; 7: 32.2 / 1.76e+10; 8: 241 / 2.2e+12; all hold: True
+          Var = 0.6250 >= first-order projection p'q' sum_e ((m-2) p'^2 + a_e)^2 = 0.3750: True
+          displayed inequality holds for m * theta up to 3.000 (whole grid, m theta <= 3)
+       m = 4, a_max = 3: |kappa_r| / bound 2^(r-1) r^(r-2) N (D+1)^(r-1) A^r with A = 11/2: 2: 10.1 / 968; 3: 10.7 / 1.28e+05; 4: 28.9 / 3e+07; 5: 237 / 1.03e+10; 6: 614 / 4.7e+12; 7: 5.51e+03 / 2.68e+15; 8: 1.01e+05 / 1.84e+18; all hold: True
+          Var = 10.1250 >= first-order projection p'q' sum_e ((m-2) p'^2 + a_e)^2 = 9.8750: True
+          displayed inequality holds for m * theta up to 3.000 (whole grid, m theta <= 3)
+       m = 5, a_max = 0: |kappa_r| / bound 2^(r-1) r^(r-2) N (D+1)^(r-1) A^r with A = 1: 2: 2.03 / 140; 3: 4.57 / 5.88e+03; 4: 13.7 / 4.39e+05; 5: 46.5 / 4.8e+07; 6: 142 / 6.97e+09; 7: 66.1 / 1.27e+12; 8: 5.52e+03 / 2.76e+14; all hold: True
+          Var = 2.0312 >= first-order projection p'q' sum_e ((m-2) p'^2 + a_e)^2 = 1.4062: True
+          displayed inequality holds for m * theta up to 3.000 (whole grid, m theta <= 3)
+       m = 5, a_max = 3: |kappa_r| / bound 2^(r-1) r^(r-2) N (D+1)^(r-1) A^r with A = 4: 2: 13.5 / 2.24e+03; 3: 23.9 / 3.76e+05; 4: 20.4 / 1.12e+08; 5: 178 / 4.92e+10; 6: 2.24e+03 / 2.85e+13; 7: 1.94e+04 / 2.07e+16; 8: 7.09e+04 / 1.81e+19; all hold: True
+          Var = 13.5312 >= first-order projection p'q' sum_e ((m-2) p'^2 + a_e)^2 = 12.9062: True
+          displayed inequality holds for m * theta up to 3.000 (whole grid, m theta <= 3)
+       m = 6, a_max = 0: |kappa_r| / bound 2^(r-1) r^(r-2) N (D+1)^(r-1) A^r with A = 1: 2: 5 / 400; 3: 15 / 2.4e+04; 4: 62 / 2.56e+06; 5: 306 / 4e+08; 6: 1.56e+03 / 8.29e+10; 7: 6.11e+03 / 2.15e+13; 8: 2.06e+04 / 6.71e+15; all hold: True
+          Var = 5.0000 >= first-order projection p'q' sum_e ((m-2) p'^2 + a_e)^2 = 3.7500: True
+          displayed inequality holds for m * theta up to 3.000 (whole grid, m theta <= 3)
+       m = 6, a_max = 3: |kappa_r| / bound 2^(r-1) r^(r-2) N (D+1)^(r-1) A^r with A = 13/4: 2: 31 / 4.22e+03; 3: 77.6 / 8.24e+05; 4: 190 / 2.86e+08; 5: 416 / 1.45e+11; 6: 1.83e+04 / 9.77e+13; 7: 2.46e+05 / 8.24e+16; 8: 1.7e+06 / 8.35e+19; all hold: True
+          Var = 31.0000 >= first-order projection p'q' sum_e ((m-2) p'^2 + a_e)^2 = 29.7500: True
+          displayed inequality holds for m * theta up to 3.000 (whole grid, m theta <= 3)
+    qenc: Lemma QENC (R367), arithmetic of the two terms of ENC' (natural logarithms / log n = exponents of n)
+       n = 1e6, s = (log n)^2, L = n^(log log n), v0 = 3: delta = 0.719, j0 = 14, first term n^(-1.30), encoding count n^(4.16e+04), second term n^(4.16e+04)
+       n = 1e6, s = (log n)^2, L = n^(log log n), v0 = 5: delta = 0.719, j0 = 14, first term n^(-1.30), encoding count n^(1.16e+05), second term n^(1.16e+05)
+       n = 1e6, s = 8, L = n^5, v0 = 3: delta = 0.490, j0 = 14, first term n^(-2.14), encoding count n^(1.61e+04), second term n^(1.61e+04)
+       n = 1e6, s = 8, L = n^5, v0 = 5: delta = 0.490, j0 = 14, first term n^(-2.14), encoding count n^(4.47e+04), second term n^(4.47e+04)
+       n = 1e1000, s = (log n)^2, L = n^(log log n), v0 = 3: delta = 0.011, j0 = 12, first term n^(-4.13), encoding count n^(366), second term n^(363)
+       n = 1e1000, s = (log n)^2, L = n^(log log n), v0 = 5: delta = 0.011, j0 = 12, first term n^(-4.13), encoding count n^(1.02e+03), second term n^(1.01e+03)
+       n = 1e1000, s = 8, L = n^5, v0 = 3: delta = 0.005, j0 = 10, first term n^(-4.95), encoding count n^(20.6), second term n^(17.6)
+       n = 1e1000, s = 8, L = n^5, v0 = 5: delta = 0.005, j0 = 10, first term n^(-4.95), encoding count n^(57.2), second term n^(52.2)
+       n = 1e100000, s = (log n)^2, L = n^(log log n), v0 = 3: delta = 0.000, j0 = 17, first term n^(-4.65), encoding count n^(27.8), second term n^(24.8)
+       n = 1e100000, s = (log n)^2, L = n^(log log n), v0 = 5: delta = 0.000, j0 = 17, first term n^(-4.65), encoding count n^(77.2), second term n^(72.2)
+       n = 1e100000, s = 8, L = n^5, v0 = 3: delta = 0.000, j0 = 10, first term n^(-5.00), encoding count n^(0.206), second term n^(-2.79)
+       n = 1e100000, s = 8, L = n^5, v0 = 5: delta = 0.000, j0 = 10, first term n^(-5.00), encoding count n^(0.572), second term n^(-4.43)
+       the factor exp(O(v0^2 j0^4 log s)) is n^(o(1)) only asymptotically; (log log n)^5 / log n at n = 1e6, 1e30, 1e1000: 9.04, 19.7, 12.1
+Limits of the tests: the cumulant checks cover m <= 6 at p' = 1/2 only and say nothing about the constant c(p'); the QENC rows
+only evaluate the formula of ENC', they do not test ENC' itself. Lemma CUM' was derived by the auditor alone.
+
+Verdict: R362, R364 (slice count), R365, R367 (conditional on ENC'): second AI audit: no gap found. R363: second AI audit: gap
+repaired (perturbed case; auditor Lemma CUM'). R366: second AI audit: no gap found in the reduction (sketch; hypotheses to be read
+as in item 3 of the run 89 revision).
+A later pass should look at: Section 179 (F192) and later rounds; Lemma CUM' and the cited cumulant bound against the source
+(Feray, Meliot, Nikeghbali, Theorem 9.8: exact constant and the D + 1); auditor Corollary ENC' itself (run 83), on which R367 and
+C1303 now rest, by an independent route (small exhaustive check of Pr[B'] against the bound is impossible at the vacuous range:
+check the proof instead); whether later rounds use CTC with the unconditional (J).
