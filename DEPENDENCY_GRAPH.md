@@ -899,3 +899,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1380: F216 (independent-gate framework invalid under duplication) -> R422 (GROUP, quotient game); C1323 replaced by C1323' (distinct gate functions, true joint law).
 - Round 1381: R422 + graph Monte Carlo -> R423 (CORR: no cancellation under positive correlation); R420 identity at the point g + monotone coupling -> R424 (COUP); C1323' now needs P[planted clique flips an error event] or a weighted COUP.
 - Round 1382: R424 -> R425 (WCOUP: total plus substitution loss); single-gate flip probability = adv(g) about rho(l); C1323' reduced to substitution loss among many distinct gates.
+- Round 1383: R425 -> R426 (SUBS): WCOUP loss grows with the number of gates while true charges do not cancel; item 80 synthesis (Section 244).

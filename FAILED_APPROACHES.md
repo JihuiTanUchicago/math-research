@@ -1272,3 +1272,5 @@ Feeding J copies of one gate into a majority makes the independent-gate q-weight
 - Round 1381: no new failed approach (independent-gate predictions shown quantitatively unreliable under correlation, R423, already covered by F216's lesson).
 
 - Round 1382: no new failed approach.
+
+- Round 1383: no new failed approach.

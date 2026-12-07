@@ -3302,3 +3302,6 @@ Topic check: on a graph circuit whose distinct gates share edges, every order-in
 
 ## Round 1382 (item 80, round 8/10)
 Topic check: under the planted coupling the absolute order-independent charges equal the total plus twice the share lost by already-active gates when others switch on, which vanishes for complement-type remainders (R425). A single approximated gate is flipped by the planted clique with probability equal to its advantage, polynomially small at threshold density; the remaining obstruction is substitution among very many distinct gates.
+
+## Round 1383 (item 80, round 9/10)
+Topic check: item 80 turned the approximation errors into an exact, order-independent and correlation-free decomposition and pinned the remaining gap to a substitution loss among many distinct gates. On graph circuits the charges never cancelled, and the loss term overestimates by up to 11 times as the OR saturates (R426), so the gap is a bookkeeping one that reduces back to bounding the total, the original problem.

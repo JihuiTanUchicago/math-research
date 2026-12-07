@@ -9810,3 +9810,46 @@ Self-critique:
 1. Only the low-overlap instance was measured under the coupling; the high-overlap instance and deeper remainders were not.
 2. The first-order formula for adv(f_1 AND f_2) ignores the correlation of f_1 and f_2 through the clique; the agreement at n = 60, 120 is within about 15%, not exact.
 3. The substitution loss is bounded only by P[flip] in general; no bound polynomial in rho(l) independent of the number of distinct gates was found.
+
+
+## Section 244 (round 1383, item 80 round 9/10): synthesis of item 80 and the scaling of the substitution loss (R426)
+
+### 244.1 Synthesis of item 80 (rounds 1375-1383)
+
+Item 80 pursued C1321' in Shapley form: bound the order-independent (Shapley) charges of the approximation errors of a monotone circuit at threshold density, the only route to C1317 left open by item 79.
+
+Chain of results.
+- R416 (SHAP, round 1374): Shapley charges are efficient and order-independent.
+- R417 (SHF): closed forms on OR/AND remainders, phi_i = (E_Y - E_X)[g_i/(1 + N_(-i))] and dual, valid for every joint law.
+- F213: charges can be negative (credit stealing); absolute sums can exceed the total by unbounded factors.
+- R418 (OWEN): phi_i = (E_Y - E_X)[g_i T_i(g_(-i))] for every monotone remainder; with independent gates an exact product formula and a first-order weight W (path influence plus interaction). F214: the weight without interaction fails for complement remainders.
+- R419 (RO): read-once alternating trees to depth 10 show no depth loss. F215: influence at the null point is the wrong weight (flat OR, ratio 8191 at J = 16).
+- R420 (PIS): sum_j q_j Ibar_j = R~(q) - R~(0); substitute remainders give sum |phi| <= 2 max a/q, complement remainders give no cancellation.
+- R421 (RA): a single x-clique gate has relative advantage rho(x) about C(x,2)(k/n)^2/p at threshold density (1e-34 at n = 2^64) for x <= 3k/4.
+- F216 and R422 (GROUP): duplicated gates break the independent-gate framework; the quotient game over distinct gate functions is the right object (copy-independent, zero on dummies).
+- R423 (CORR): on a correlated graph circuit all quotient charges were nonnegative; independent-gate predictions were off by factors up to 52.
+- R424 (COUP) and R425 (WCOUP): for every joint law, under the planted coupling, sum |phi'| <= total + 2 x (substitution loss) <= 2 P[some gate flips]; a single increasing gate flips with probability equal to its advantage, about rho(l).
+
+Proved: SHAP efficiency, SHF closed forms, OWEN representation and product formula, PIS identity and the first-order dichotomy, GROUP, COUP, WCOUP, the flip identity, the formula for rho(x). Numerical: RO, the C1322' search (worst ratio 1.294), CORR, the WCOUP measurements, the first-order estimate of a single gate's advantage, R426 below.
+
+Assessment. Item 80 replaced the failed one-sided accounting by an exact, order-independent, correlation-free decomposition and located the remaining obstruction precisely: the substitution loss among very many distinct approximated gates, each flipped by the planted clique with polynomially small probability rho(l), but numerous enough (up to n^(ln n)) that a union bound fails. Nothing proved bounds that loss independently of the number of gates. The measured charges were never cancelling on graph circuits (all nonnegative), which suggests that the true sum is the total itself and that the WCOUP loss term is a bookkeeping overestimate; but 'the total is small' is exactly the statement adv(m) - adv(A~) small, so on graph circuits the decomposition has not yet made the problem easier. C1317 (precision (log n)^(-C), C > 1/6, against superpolynomial monotone circuits) remains open, and the distance to a proof is the same global statement in a sharper language.
+
+### 244.2 Computation: substitution loss versus the number of gates (R426)
+
+OR remainder over D distinct spread triangle-OR gates (P_X = 0.2 each, families of 30 triangles from a common pool of 3 D x 30), n = 60, k = 6, threshold density, M = 30000 coupled samples (experiments/s41/r1383_subst_scaling.py). With u_i = g_i/N (R417), loss = E[1{N_X >= 1}(1 - N_X/N_Y)].
+
+| D | P_X[OR] | total | sum |phi| (negative) | substitution loss | WCOUP bound | union sum adv | P[some gate flips] |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.335 | 0.0489 | 0.0489 (0) | 0.0056 | 0.0602 | 0.0642 | 0.0602 |
+| 4 | 0.549 | 0.0607 | 0.0607 (0) | 0.0233 | 0.1074 | 0.1252 | 0.1106 |
+| 8 | 0.787 | 0.0517 | 0.0517 (0) | 0.0623 | 0.1762 | 0.2457 | 0.2022 |
+| 16 | 0.945 | 0.0226 | 0.0226 (0) | 0.1112 | 0.2449 | 0.4940 | 0.3548 |
+
+Lemma SUBS (R426, numerical). As D grows the substitution loss grows roughly in proportion to the union sum D x adv (ratio 0.09, 0.19, 0.25, 0.23), while the true absolute Shapley sum equals the total (no negative charges) and decreases once the OR saturates (0.0226 at D = 16, against a WCOUP bound of 0.2449, a factor 11). So WCOUP is tight only for complement remainders; for saturated OR remainders its loss term is a large overestimate, because the absolute value is taken inside the expectation over the coupling.
+
+Bearing on P vs NP. Clarifying: the remaining gap of item 80 is a bookkeeping gap on graph circuits (charges do not cancel, but the bound lets them), not a demonstrated obstruction; closing it requires bounding the total for structured families, which is the original problem.
+
+Self-critique:
+1. One family shape (spread triangle ORs, all similar) and an OR remainder; similar gates make nonnegative charges likely, and heterogeneous gates (F213-type) were not mixed in.
+2. Constant k = 6 and n = 60 only; how the loss scales with D at threshold density for growing k is not measured.
+3. The synthesis rates the decomposition as 'not yet easier' on graph circuits; this is a judgement, not a theorem, and may undersell the dichotomy results for special remainder classes.
