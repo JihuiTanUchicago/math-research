@@ -7026,7 +7026,7 @@ compare ranges.)
 Comparison. With j_0 = log L / log n + O(1):
     pair-based (R367): needs v_0^2 j_0^4 log s = o(log n);   vertex-based: needs v_0 j_0 s + v_0^2 j_0^2 = o(log n).
 The vertex-based count is better only when s << j_0^3 log s, i.e. for small supports; for supports s = Theta(log n) (the relevant scale for
-approximators of polynomial-size circuits that try to imitate clique detection) it needs j_0 s = o(log n), i.e. L = n^(o(1)), which is
+approximators of polynomial-size circuits that try to imitate clique detection) it needs j_0 s = o(log n), i.e. L = n^(o(1)), which is [Auditor, run 89: MINOR, since j_0 >= 5 always, j_0 s = o(log n) is impossible for s = Theta(log n) whatever L is: the vertex-based count gives nothing at that support, not even for L = n^(o(1)); F192 holds a fortiori. The count N_V is a sketch and was not audited.]
 WORSE than R367 (which allows L = n^(C log log n) for s = Theta(log n)). For the CLIQUE_k DNF (s = Theta(log n), log L = Theta(log^2 n)) both
 counts fail by large margins (pair-based: j_0^4 log s = Theta(log^4 n log log n); vertex-based: j_0 s = Theta(log^2 n)).
 F192 (recorded in FAILED_APPROACHES.md): improving QENC's range by counting vertex sets instead of pair sets does not help in the critical
@@ -7097,4 +7097,14 @@ human review.
    k^2 log(q + 1) + k log max(1, rho) = O(v_0^2 j_0^4 log s). Two MINOR: (a) for v_0 = 3, (**) is n^(-3 + o(1)) and not O(polylog / n^3);
    (b) the result is asymptotic in a strong sense: (log log n)^5 / log n is 9.0 at n = 10^6 and 12 at n = 10^1000, and the encoding
    count exceeds n^(v_0) for all n <= 10^1000 in the cases computed. Nothing numerical at feasible n should be inferred from R367.
+
+5. Addendum of run 89 (second part). Section 179 (round 1319, F192): comparison of ranges only; one MINOR annotated (at support
+   s = Theta(log n) the vertex-based condition fails for every L); the vertex-based count itself is a sketch and is not audited.
+   Auditor Lemma ENC, Theorem ENC and Corollary ENC' (run 83 revision, Section 135, item 1), on which R367 rests, were reread step
+   by step by this run and the decoding procedure of the proof was implemented and run with the true G as oracle on every pair
+   (W, G) for 12 monotone DNFs on the pairs of 5 vertices (audits/scripts/audit_enc_decoder.py): no assertion of the proof fails, the
+   procedure stops with G_0 = G after at most |G| steps, and for fixed W' distinct (W, G) give distinct transcripts. second AI
+   audit (second pass, same model family): no gap found. Observation, not a result: the count N(k, q) is extremely loose on these
+   instances (at most 452 preimages of one W' against N = 1.15e18 for the 4-clique DNF), so the range of R367 is a property of the
+   counting argument, not evidence about the true threshold.
 

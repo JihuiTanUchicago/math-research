@@ -1876,3 +1876,41 @@ A later pass should look at: Section 179 (F192) and later rounds; Lemma CUM' and
 (Feray, Meliot, Nikeghbali, Theorem 9.8: exact constant and the D + 1); auditor Corollary ENC' itself (run 83), on which R367 and
 C1303 now rest, by an independent route (small exhaustive check of Pr[B'] against the bound is impossible at the vacuous range:
 check the proof instead); whether later rounds use CTC with the unconditional (J).
+
+## Pass of run 89, second part (2026-12-07): Section 179 (round 1319) and a second pass on auditor Lemma ENC / ENC' (run 83)
+
+Audited text: Section 179 as of commit 838e05d; the run 83 revision, Section 135, item 1 (Definitions, Fact 1, Lemma ENC, Theorem ENC,
+Corollary ENC' (c)), reread line by line. Angle: different from run 83 (which derived the lemma): here the proof's decoder is executed.
+Findings.
+- Section 179 (F192): a comparison of two asymptotic conditions; the vertex-based count is declared a sketch by the author and is
+  not audited. MINOR: 'it needs j_0 s = o(log n), i.e. L = n^(o(1))' is not right: with j_0 >= 5 the condition fails for every L when
+  s = Theta(log n). The conclusion (no gain at that support) is unaffected.
+- Lemma ENC: OK. Checked: F_t(W) = t cap G for t inside W' and not inside G otherwise; (1) G meets every term of E; (2) G is a union
+  of traces minimal among traces; invariant G_0 = G cap X; Phase A guess nonempty and disjoint from X; Phase B: B = t* cap G_0 is
+  nonempty, the family {t in E : t cap G_0 inside B} is determined by (E, G_0, B), contains t*, and each member meets G - G_0 by
+  minimality of F; at most k steps with at most 2^k min(2^q, (q + 1)^k) + 1 choices; Pr[W] = rho^|G| Pr[W'].
+- Theorem ENC: OK (Fact 1; at most v_0 minimal repairs with union >= v_0 vertices; Pr[V(G) inside K] <= a^(v_0) by independence
+  of K and W, which is the definition of K used throughout: independent vertex marks of probability a).
+- Corollary ENC': OK. Off the event that some term has >= j_0 support vertices in K (probability <= L C(s, j_0) a^(j_0) <=
+  L (e s a)^(j_0)), a minimal repair inside K is V(F_t) inside V(t) cap K, so it has < j_0 vertices and F_t has <= C(j_0 - 1, 2)
+  pairs; G has <= k = v_0 b pairs and Lemma ENC applies with this k (the bound is explicit in k and q, no constant depends on j_0).
+Tests: python3 audits/scripts/audit_enc_decoder.py   (0.2 s)
+    enc: decoder of auditor Lemma ENC run with the true G as oracle, 5 vertices (10 pairs), all W with D(W) = 0
+       random DNF 0: 4 terms, q = 2, k = 4: pairs (W, G) = 1600, assertion violations = 0, transcript collisions = 0, max steps = 4 (<= k), max preimages of one W' = 3, N(k, q) = 2.68e+08, E[|Val_k| ; D = 0] = 1.5625
+       random DNF 1: 5 terms, q = 3, k = 2: pairs (W, G) = 1424, assertion violations = 0, transcript collisions = 0, max steps = 2 (<= k), max preimages of one W' = 6, N(k, q) = 4.1e+03, E[|Val_k| ; D = 0] = 1.3906
+       random DNF 2: 2 terms, q = 1, k = 3: pairs (W, G) = 768, assertion violations = 0, transcript collisions = 0, max steps = 2 (<= k), max preimages of one W' = 1, N(k, q) = 3.28e+04, E[|Val_k| ; D = 0] = 0.7500
+       random DNF 3: 12 terms, q = 4, k = 3: pairs (W, G) = 1888, assertion violations = 0, transcript collisions = 0, max steps = 3 (<= k), max preimages of one W' = 8, N(k, q) = 1.68e+07, E[|Val_k| ; D = 0] = 1.8438
+       random DNF 4: 3 terms, q = 4, k = 2: pairs (W, G) = 1584, assertion violations = 0, transcript collisions = 0, max steps = 2 (<= k), max preimages of one W' = 10, N(k, q) = 1.64e+04, E[|Val_k| ; D = 0] = 1.5469
+       random DNF 5: 4 terms, q = 2, k = 3: pairs (W, G) = 1280, assertion violations = 0, transcript collisions = 0, max steps = 3 (<= k), max preimages of one W' = 3, N(k, q) = 2.62e+05, E[|Val_k| ; D = 0] = 1.2500
+       random DNF 6: 3 terms, q = 2, k = 4: pairs (W, G) = 1152, assertion violations = 0, transcript collisions = 0, max steps = 2 (<= k), max preimages of one W' = 3, N(k, q) = 2.68e+08, E[|Val_k| ; D = 0] = 1.1250
+       random DNF 7: 9 terms, q = 2, k = 4: pairs (W, G) = 1968, assertion violations = 0, transcript collisions = 0, max steps = 4 (<= k), max preimages of one W' = 9, N(k, q) = 2.68e+08, E[|Val_k| ; D = 0] = 1.9219
+       random DNF 8: 4 terms, q = 3, k = 3: pairs (W, G) = 2144, assertion violations = 0, transcript collisions = 0, max steps = 3 (<= k), max preimages of one W' = 11, N(k, q) = 2.1e+06, E[|Val_k| ; D = 0] = 2.0938
+       random DNF 9: 9 terms, q = 4, k = 5: pairs (W, G) = 2120, assertion violations = 0, transcript collisions = 0, max steps = 4 (<= k), max preimages of one W' = 15, N(k, q) = 1.13e+15, E[|Val_k| ; D = 0] = 2.0703
+       all triangles: 10 terms, q = 3, k = 4: pairs (W, G) = 10180, assertion violations = 0, transcript collisions = 0, max steps = 4 (<= k), max preimages of one W' = 42, N(k, q) = 4.29e+09, E[|Val_k| ; D = 0] = 9.9414
+       all 4-cliques: 5 terms, q = 6, k = 5: pairs (W, G) = 6572, assertion violations = 0, transcript collisions = 0, max steps = 3 (<= k), max preimages of one W' = 452, N(k, q) = 1.15e+18, E[|Val_k| ; D = 0] = 6.4180
+       all checks passed: True
+Limits: 5 vertices only; the test confirms the logic of the decoder (completeness and injectivity), not the size of the bound,
+which is far from attained. ENC and ENC' remain AI arguments audited twice by the same model family.
+Verdict: Section 179: nothing to verify beyond arithmetic (one MINOR). Lemma ENC, Theorem ENC, Corollary ENC': second AI audit
+(second pass): no gap found.
+A later pass should look at: nothing specific for ENC; a human reader should check Phase B of the decoder.
