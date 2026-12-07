@@ -7832,6 +7832,7 @@ Self-critique:
 1. The independence model across j ignores the correlation through shared vertices and edges. For M = n^2 subsets of size n/2 every pair overlaps heavily, and the true union probability is not 1 - exp(-Lambda). The error enters a(i) at order Lambda^2 times the correlations, which are not computed.
 2. Only degree-type events. Events with steeper local response (for example 'S_j contains a K_r' for r about log t, where planting r vertices of S_j completes the clique at once) have lambda growing with r. This is the subgraph-detection mechanism of R374 restricted to subsets, and needs a separate check (next round).
 3. The averaged-profile approximation E[1 - exp(-Lambda_V)] of about 1 - exp(-E Lambda_V) uses concentration over j. With M = n and steep events, Lambda_V may be dominated by a few j with large r, and then Jensen's gap matters.
+
 ## Auditor revision (2026-12-07, second AI audit, run 92: Sections 190 to 196, rounds 1330 to 1336)
 
 Scope: Sections 190 (Lemma NEWTON, R373, corollary, C1309), 191 (Observation 191.1, R374), 192 (Lemma INC, R375, F196, C1310), 193 (R376, synthesis), 194 (Lemma NEWTON', R377), 195 (Lemma STAR, R378, F197) and 196 (Lemma VJUNTA, R379, F198, Observation 196.1) as of commit 7e1d637. Original text kept; nine bracketed annotations '[Auditor, run 92: ...]' were inserted. Full pass: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (pass of run 92); script: audits/scripts/audit_r1330_r1336_newton_inc_star_vjunta.py.
