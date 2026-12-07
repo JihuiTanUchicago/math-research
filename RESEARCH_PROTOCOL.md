@@ -634,9 +634,16 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    amplification) so that the repair-event condition (H2') becomes usable; (iii) a signed tail for DNFs that does not go through the repair
    event (consistency check with ENC'); (iv) monotone circuits as sums of 'degree-type' and 'local' parts. Next pequalnp recheck in round 1294.
 
-72. ACTIVE from round 1295 (budget 10 rounds, 1295-1304): general monotone gates and the signed tail, jointly with the ChatGPT line
+72. CLOSED in round 1304 (budget 10 rounds, 1295-1304; summary: Section 164 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R350-R357, F190). Was: ACTIVE from round 1295 (budget 10 rounds, 1295-1304): general monotone gates and the signed tail, jointly with the ChatGPT line
    (ChatGPT results taken as correct). (i) C1285: define a count statistic for a general monotone gate restricted to subsets of K (e.g.
    via the number of minimal repairs or pivotal pairs of the gate inside K) and test whether R342-R349 apply to it; (ii) C1290:
    finite-difference smoothness of the threshold law for degree and subgraph-count gates (local limit theorems with derivative bounds);
    (iii) the non-geometric and many-critical-vertex terms (C1284) via Lemma DIFF; (iv) a check that the (H1) layers and the signed tail
    fit together in Theorem CT68's structure without double counting. Next pequalnp recheck in round 1304.
+
+73. ACTIVE from round 1305 (budget 10 rounds, 1305-1314): beyond binomial threshold laws, jointly with the ChatGPT line (ChatGPT results
+   taken as correct). (i) Subgraph-count thresholds (triangles, K4): derivative local limit bounds for the count law (Gilmer-Kopparty 2016,
+   Berkowitz 2018 give values; finite differences are needed) and the extension of Proposition DEG-EDGE via Lemma DIFF-Phi with t = 3, 4;
+   (ii) the structure of general gates (C1285 / C1291 / C1293): what count statistic a general monotone gate restricted to subsets of K
+   thresholds, with the sorting-network case (R357) as the model; (iii) consistency of CT68' with the signed-tail results (no double
+   counting of the layers handled by (H1)). Next pequalnp recheck in round 1314.

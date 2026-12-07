@@ -782,3 +782,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R354 (Lemma DIFF-Phi, Lemma SUB) <- Newton differences + binomial local limit; C1290 for subset-count gates <- R354.
 - R355 (Proposition EDGE) <- R354 + C1294 (LLT') + Russo; C1282 for edge-count thresholds <- R355. R347 aligned with audit 86 (ACT').
 - R356 (Lemma BIN-DIFF) <- mean value theorem for finite differences + polygamma bounds; R355 (EDGE) <- R354 + R356 (C1294 discharged); (SPR) for edge-count thresholds <- CT68' (R341) + (H1) + R355.
+- R357 (Proposition DEG-EDGE) <- R349 + R354 + R355 + R356 + large-|K| reduction; item 72 closed. C1282 for count-threshold outputs with binomial laws <- R357; general circuits <- C1293 + C1290 for non-binomial laws.

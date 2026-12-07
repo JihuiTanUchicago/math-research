@@ -6382,3 +6382,44 @@ Bearing. Direct: C1282 holds for the edge-count threshold family (the F187 famil
 CT68' (R341) and (H1), this gives the two-sided marginal (SPR) for every edge-count threshold circuit at the milestone-B scale. This is a
 small family (it does not distinguish a planted clique), but it is the first family where the absolute repair-event route provably fails
 and the signed route provably succeeds.
+
+## 164. Round 1304 (item 72, last round): degree thresholds and subset counts in one statement (Proposition DEG-EDGE, R357); pequalnp recheck; closing summary of item 72
+
+Large-|K| tail. For every monotone g, |Tail_{v_0}(W, K)| <= 2^(v_0) C(|K|, v_0) (truncated Moebius bound). With L = max(e^2 kappa, 5 log n),
+Pr[|K| >= L] <= (e kappa / L)^L <= e^(-L) <= n^(-5), and E[2^(v_0) C(|K|, v_0) 1{|K| >= L}] <= n^(-5 + o(1)), below every allowance
+tau / N = n^(-2 - o(1)). So in all signed-tail estimates one may assume |K| <= L = O(log n), and all combinatorial factors in |K| are
+polylogarithmic.
+
+Proposition DEG-EDGE (R357). Fix p' in (0, 1), kappa <= C log n, tau, 1/Delta polylogarithmic, v_0 >= 3.
+(a) (Edge count, R355 + R356.) For g = [|X| >= theta], theta = N p' + z sigma: |E Tail| <= polylog (1 + |z|)^(C v_0) sigma^(-ceil(v_0/2)) e^(-z^2/2)
+and the allowance is >= c tau Delta e^(-z^2/2) / sigma; ratio polylog sigma^(1 - ceil(v_0/2)) -> 0 (sigma = Theta(n)).
+(b) (Degree.) For g = [deg x >= d], d = (n - 1) p' + z sigma_x, sigma_x^2 = (n - 1) p'(1 - p'): g is active at (W, K) only if x in K (probability
+kappa / n); then f(U) = [x in U][c_x(U) >= r] with r = d - deg_{W - E(K)}(x) - (present K-neighbours), whose law is binomial with
+sigma_x^2 = (n - |K|) p'(1 - p'), and by Lemma DIFF (R349) the conditional tail is sum_{j >= v_0 - 2} (Delta^j w)_1 C(m, j + 1),
+m = number of absent pairs from x into K. With BIN-DIFF (R356): |E Tail| <= (kappa / n) polylog (1 + |z|)^(C v_0) sigma_x^(-(v_0 - 2))
+e^(-z^2/2) / sigma_x. The allowance: I(g) = sum over the n - 1 pairs at x of Pr[pivotal] >= c (n - 1) e^(-z^2/2) / sigma_x, so
+tau (1 + Delta I(g)) / (2N) >= c tau Delta e^(-z^2/2) / (n sigma_x). Ratio: polylog sigma_x^(-(v_0 - 2)) = polylog n^(-(v_0 - 2)/2) -> 0 for v_0 >= 3.
+(c) (Subset count.) For g = [|X cap S| >= k] with sigma_S^2 = |S| p'(1 - p') and mu_q(S) = E[number of q-sets of pairs of S inside E(K)]:
+|E Tail| <= polylog sum_{j >= ceil(v_0/2) - 1} mu_(j+1)(S) ((1 + |z| + sqrt(j)) / sigma_S)^j e^(-z^2/2) / sigma_S, and the allowance is
+>= c tau Delta |S| e^(-z^2/2) / (N sigma_S). Since mu_q(S) <= |S| a^2 times (number of ways to extend a pair of S inside K to q pairs of S
+inside K) <= |S| a^2 polylog, the ratio is polylog N sigma_S^(-ceil(v_0/2)+1) a^2 / ... = polylog sigma_S^(1 - ceil(v_0/2)) kappa^2 (N / n^2):
+it tends to 0 whenever sigma_S >= (log n)^(C(v_0)), i.e. |S| >= polylog; for |S| polylogarithmic the gate is local (activity
+probability |S| a^2 = polylog / n^2) and the encoding / repair-mass bounds apply.
+Proof. (a) is R355 with R356 and the large-|K| reduction. (b) and (c): same template: condition on K and on the pairs of E(K); the
+threshold distance is binomial (independent of the K-part); apply R349 (single star) or R354 (general count, t = 2) and R356; average over
+K with |K| <= L; the allowance by Russo. []
+Literature: as in Sections 161-163 (Newton differences, polygamma bounds, Petrov Ch. VII for comparison).
+
+Bearing. Direct: the signed-tail requirement C1282 holds for all degree thresholds and all subset-count thresholds with |S| >= polylog,
+at fixed p' and at the milestone-B scale (kappa = Theta(log n)), the latter including every gate of a sorting network for a symmetric
+threshold. These are exactly the families that defeated the repair-event conditions (F187, F188).
+
+pequalnp recheck (round 1304): FETCH_HEAD 4db4bf9, unchanged since round 1254; no new material.
+
+Closing summary of item 72 (rounds 1295-1304). Results: R350 (SPLIT), R351 (LOCPAT), R352 (REM), R353 (DISJ), R354 (DIFF-Phi, SUB),
+R355 (EDGE), R356 (BIN-DIFF), R357 (DEG-EDGE). Refuted / corrected: C1292 (F190: influence cut fails for global gates built from local
+inputs); R347 (c) corrected by audit run 86 (auditor Lemma ACT'). Computations r1295-r1303. Open: the structure of general gates (C1285,
+C1291, C1293: what count statistic a general gate restricted to subsets of K is a threshold of, if any); C1290 for subgraph counts
+(triangles, K4) where the threshold law is not binomial. Status of the route: milestone B <= (H1) + C1282 + R295 + R337; C1282 proved for
+count-threshold outputs with binomial threshold laws (edge counts, degrees, subset counts) by R354-R357; open for general circuits.
+Item 73 opened.
