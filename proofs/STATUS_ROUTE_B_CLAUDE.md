@@ -3170,3 +3170,6 @@ Topic check: ORs of many rare steep events at constant probability keep the Newt
 
 ## Round 1338 (item 76, round 4/10)
 Topic check: ORs of subset clique events are suppressed by the multi-hit probability (R381). All families tested in item 76 follow one dichotomy (locality or spread), stated as C1311, a non-circular mechanism for C1310. Next test: mixed local-global circuits.
+
+## Round 1339 (item 76, round 5/10)
+Topic check: global counts of local events cannot be steep in the clique size, because the edge-density projection forces Var(C) >= p(1-p)(mu')^2/N (Lemma PROJ, R382). This gives the spread side of C1311 for thresholds of counts, modulo local limit laws. The independent-fluctuation scenario (ratio up to 41) is not attainable.

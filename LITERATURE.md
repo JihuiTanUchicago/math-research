@@ -562,3 +562,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Barbour, A. D., Holst, L. and Janson, S., Poisson Approximation (Oxford 1992), Ch. 2. Cited in round 1337 for the independence model of R380.
 
 - Round 1338: Bollobas, B. and Erdos, P. (1976) and Barbour-Holst-Janson (1992) for clique counts near the clique number; no new reference.
+
+- Efron, B. and Stein, C., The jackknife estimate of variance, Ann. Statist. 9 (1981) 586-596. Cited in round 1339 (Lemma PROJ).

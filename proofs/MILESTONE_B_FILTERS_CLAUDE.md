@@ -7892,3 +7892,53 @@ Self-critique:
 1. The Poisson model for K_r counts near the clique number of G(t, 1/2) is poor (counts are far from Poisson there, and different S_j share vertices). The computed ratios are model values, not exact.
 2. The table shows the ratio increasing with r at fixed n. For r = C sqrt(log n) with a large constant C, 2^(C(v_0,2)) is fixed but the influence and k^(v_0) factors may combine badly at moderate n; the asymptotic decay n^(2 - v_0) may set in late.
 3. C1311 is a description of the examples, not a theorem. Circuits mixing local and global statistics (AND of a rare local event with a global threshold) are the natural next test.
+
+## 199. Round 1339 (item 76, round 5/10): global counts of local events fall on the spread side: the first Hoeffding projection forces sigma >= sqrt(p(1-p)/N) dmu/dp (Lemma PROJ, R382)
+
+Topic check: thresholds of global counts of local events [#{j : S_j contains K_r} >= T] could be steep only if their fluctuation were as small as for independent events, which would give a ratio up to 19 to 41 at n = 200, as a stress test. But any count of monotone events has a linear (edge-density) component of variance that cannot be removed: Var(C) >= p(1 - p)(d mu/dp)^2 / N. With it the profile is G(x(i)), x(i) of order i^2 rho-bar / n, and the Newton ratio stays <= 0.68 (v_0 = 5) and decays. Such counts are on the spread side of C1311. No F-entry.
+
+**Lemma PROJ (R382, PENDING AUDIT).** Let C be any function of the edges with mu(p) = E_p C. Then under G(n, p)
+    Var(C) >= p(1 - p) sum_e (d_e mu)^2 >= p(1 - p) (d mu / dp)^2 / N,
+where d_e mu = E[C | x_e = 1] - E[C | x_e = 0].
+Consequence. If moreover C satisfies a local limit law at scale sigma = sd(C), then m = [C >= median] has
+    a-bar(i) = G((mu-bar(i) - mu-bar(0)) / sigma),   |mu-bar(i) - mu-bar(0)| / sigma <= sqrt((1 - p)/p) N^(-1/2) sum_(l <= i) (l - 1) rho_mu(l),
+where mu-bar(i) = E C(W + E(V_i)) and rho_mu is the star ratio of Lemma STAR applied to the mean of C (a linear object, computable exactly).
+So the profile is steep only if planted stars raise the mean of C by a factor of about n / k^2 more than random edges.
+Proof.
+1. The first Hoeffding (Efron-Stein) projection of C is sum_e (d_e mu)(x_e - p). Its variance is p(1 - p) sum_e (d_e mu)^2, and the projection is orthogonal to the remainder.
+2. Cauchy-Schwarz over the N pairs gives the second inequality, since d mu / dp = sum_e d_e mu (Russo).
+3. The consequence substitutes STAR (R378) for the mean: mu-bar(i) - mu-bar(0) = sum_(l <= i) (l - 1)(1 - p)(mu'/N) rho_mu(l). Dividing by sigma >= sqrt(p(1-p)/N) mu' gives the bound. []
+
+Computation (experiments/s41/r1339_count_local.py; mpmath 50 digits; Gaussian threshold law; Poisson within each set; t = 2 ln n and 4 ln n, r with C(t, r) 2^(-C(r,2)) closest to ln 2, M = n and n^2). Two variance models:
+- IND: independent events, sigma^2 = M pi(1 - pi). Not attainable; a stress test.
+- PROJ: adds the projection lower bound, p(1-p) mu'^2 / N.
+
+N\|err\|/(1+I), v_0 = 5 / 7:
+
+| n | t, r | M | IND | PROJ |
+|---|---|---|---|---|
+| 200 | 11, 5 | n^2 | 6.92 / 14.7 | 0.679 / 0.015 |
+| 200 | 21, 6 | n^2 | 19.0 / 41.0 | 0.594 / 0.017 |
+| 1000 | 14, 5 | n^2 | 7.19 / 2.0 | 0.074 / 4.7e-4 |
+| 1000 | 28, 7 | n^2 | 17.5 / 19.7 | 0.131 / 6.8e-3 |
+| 5000 | 17, 6 | n^2 | 1.97 / 0.035 | 0.015 / 1.9e-4 |
+| 5000 | 34, 7 | n^2 | 5.71 / 0.558 | 0.014 / 8.5e-5 |
+| all | | M = n | <= 0.81 / 0.03 | <= 0.40 / 7e-3 |
+
+Reading the table:
+- In the unattainable IND model, M = n^2 events make the count fluctuate only like sqrt(M). The planted clique, which completes K_r in every S_j containing >= r planted vertices, then gives a(k) - a(0) of 0.4 to 0.5 (saturation) and Newton ratios up to 41.
+- With the projection variance the advantage drops to 0.015 to 0.16 and the ratio to <= 0.68, decaying in n. The density component, sigma >= M pi' / (2 sqrt(N)), grows linearly in M exactly as the planted mean shift does, so increasing M cannot sharpen the profile.
+
+Interpretation for C1311. Global counts of local events are 'spread' statistics: Lemma PROJ makes their scale at least the edge scale divided by the mean star ratio, sqrt(n / rho-bar_mu). rho_mu is a linear (mean) quantity of VJUNTA/hypergeometric type, bounded by 1 + O(polylog (kt/n) 2^(C(r,2))) for these events. This is the first part of C1311 made rigorous modulo the local limit law: for any statistic C, rigidity of the linear projection prevents the 'independent fluctuation' scenario that would make counts of local events steep.
+
+Literature:
+- Efron, B. and Stein, C., The jackknife estimate of variance, Ann. Statist. 9 (1981) 586-596 (Efron-Stein / Hoeffding decomposition).
+- Janson-Luczak-Rucinski Ch. 6 (subgraph-count variance dominated by edge overlap: the same phenomenon for subgraph counts).
+- Russo's formula for d mu/dp = sum_e d_e mu.
+
+Bearing on P vs NP. Direct, partial: removes the most dangerous family for C1311 by a rigorous variance lower bound. Thresholds of any edge-function C are smooth in the clique size unless the mean of C responds superlinearly to planted stars (rho_mu of order n/k^2). That is a statement about linear quantities, checkable for any explicit statistic. What remains for C1310: (a) the local limit law at scale sigma (only the variance is controlled); (b) non-threshold compositions, where the outer function is not a threshold of a single C.
+
+Self-critique:
+1. Lemma PROJ bounds the variance, not the local shape. A count with a lattice or multimodal distribution (for example dominated by rare large jumps) could have Newton error beyond the Gaussian model even with a large variance.
+2. The PROJ model adds the projection variance to the independent part. The true variance may be larger (smoother profile), and the Gaussian approximation of the count near the clique number of G(t, 1/2) is questionable for t of order log n.
+3. For general monotone circuits m (not thresholds of one count), Lemma PROJ applied to m itself gives only Var(m) >= p(1-p) I^2 / N, which is trivial. The lemma helps when the circuit factors through a count statistic, as in C1306's mean-field picture.

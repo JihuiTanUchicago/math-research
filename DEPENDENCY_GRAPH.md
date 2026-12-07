@@ -831,3 +831,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1337: R379 + Poisson model -> R380 (consistency of C1310 for OR-type circuits).
 
 - Round 1338: R379 + Poisson model -> R381; C1311 (dichotomy) -> C1310 (proposed mechanism).
+
+- Round 1339: Efron-Stein + R378 -> R382 (PROJ); R382 + local limit law -> spread side of C1311 for thresholds of counts.
