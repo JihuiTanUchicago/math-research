@@ -707,3 +707,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1408: no new reference (Harris inequality and the second-moment bound as already cited).
 
 - Round 1409: no new reference.
+
+- Round 1410: no new reference.

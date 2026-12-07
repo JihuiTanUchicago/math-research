@@ -10738,3 +10738,44 @@ Self-critique:
 1. The type labels use the exact subformulas, while TWO-OFF (R450) is stated for approximators; 'large' here (both inputs off) need not mean minimal switching size > l.
 2. Read-once formulas computing k-clique detection with constant advantage are known to need large size by other means, so (iv) is not new hardness; its value is the explicit per-level factor.
 3. The data have small adv (0.007 to 0.25) and overlap only by accident; the sharing obstruction (b) was not tested.
+
+
+## Section 271 (round 1410, item 83 round 6/10): Lemma SHARE: sharing of gates above the leaves replaces path multiplicity by a conditional witness count nu; data show no growth with fan-out up to 8 (R453, C1338)
+
+Setting. Depth 3 with sharing: a pool of inner ANDs t = AND(f_t, f'_t) (leaves f, f' are l-clique ORs), a pool of h-gates (each the OR of T inner ANDs from the pool; inner fan-out phi_in = H T/I), J outer ANDs AND(h_a(j), h_b(j)) (outer fan-out phi_out = 2J/H), output = OR of outer ANDs. Types as in Section 270. Leaf read-once hypothesis (L): every leaf is used by exactly one inner AND and leaves have pairwise disjoint edge supports; gates above the leaves may be shared arbitrarily.
+
+Lemma SHARE (R453, proved under (L)).
+(i) Canonical charging: charge a small-only output switch to one switching outer gate j and, inside the switching h, to one switching inner gate t with one input on in X; the event is contained in {f_t(X), f'_t switches, h_b(j)(X)} (or with the roles of f, f' and of a, b exchanged).
+(ii) Under (L), the switch of f'_t is independent of (f_t(X), h_b(X)) (it depends on the edges of the support of f'_t and on K only), and P[f'_t switches] <= rho* P[f'_t(X)]; f'_t(X) is independent of (f_t(X), h_b(X)) as well, so P[f_t(X), f'_t switches, h_b(X)] <= rho* P[AND_t(X), h_b(X)].
+(iii) Summing over t in h_a: sum_t P[AND_t(X), h_b(X)] = E[N_a 1{h_b(X)}] <= E[N_a | h_a(X), h_b(X)] P[AND_j(X)], with N_a the number of inner gates of h_a on in X (N_a >= 1 is forced by the event). Hence small-only <= 2 rho* nu sum_j P[AND_j(X)] <= 2 rho* nu ln(1/beta)/(1 - m), where nu = max_j max(E[N_a(j) | AND_j(X)], E[N_b(j) | AND_j(X)]) is the conditional witness count. The outer fan-out does not enter at all; inner sharing enters only through nu.
+(iv) Read-once case: nu <= 1/(1 - m) by Harris, recovering R452 (iii) up to the constant. In general nu is a Janson-type quantity: nu <= 1 + E[pairs of on inner gates]/P[gate on] <= 1 + Delta/mu for the family of inner gates of h.
+
+Computation (experiments/s41/r1410_sharing.py; l = 3, H = 16, T = 3, 800 samples per row; ratio = small-only / (4 rho* ln(1/beta)/(1-m)^2)):
+
+| n | k | phi_in | phi_out | beta | small-only | large | rho* | ratio |
+|---|---|---|---|---|---|---|---|---|
+| 24 | 5 | 1 | 1 | 0.953 | 0.0175 | 0.0112 | 0.247 | 0.35 |
+| 24 | 5 | 1 | 2 | 0.934 | 0.0338 | 0.0150 | 0.245 | 0.48 |
+| 24 | 5 | 1 | 4 | 0.926 | 0.0462 | 0.0213 | 0.257 | 0.56 |
+| 24 | 5 | 1 | 8 | 0.856 | 0.0462 | 0.0312 | 0.253 | 0.28 |
+| 24 | 5 | 2 | 2 | 0.896 | 0.0175 | 0.0375 | 0.257 | 0.14 |
+| 24 | 5 | 4 | 2 | 0.841 | 0.0037 | 0.0712 | 0.259 | 0.02 |
+| 32 | 5 | 1 | 1 | 0.849 | 0.0362 | 0.0138 | 0.156 | 0.31 |
+| 32 | 5 | 1 | 8 | 0.579 | 0.0650 | 0.0338 | 0.157 | 0.14 |
+| 32 | 5 | 4 | 2 | 0.754 | 0.0112 | 0.0775 | 0.157 | 0.05 |
+| 32 | 6 | 1 | 1 | 0.841 | 0.0400 | 0.0213 | 0.142 | 0.36 |
+| 32 | 6 | 1 | 8 | 0.659 | 0.0625 | 0.0375 | 0.145 | 0.22 |
+| 32 | 6 | 4 | 2 | 0.738 | 0.0088 | 0.0650 | 0.141 | 0.04 |
+
+(The full 18-row output is in the script log.) The ratio stays at or below 0.56 for outer fan-out 1 to 8 and falls with inner sharing (to 0.02 to 0.05 at phi_in = 4), where the shared inner gates make both h's of an outer gate switch together and the switch becomes large.
+
+Answer to task (1). With canonical charging the path multiplicity disappears at depth 3; the independence step survives sharing above the leaves, and the only factor is the conditional witness count nu (iii). The step that breaks is the leaf hypothesis (L): if a switching leaf also feeds the sibling h_b, the switch of f'_t and h_b(X) are dependent and (ii) fails.
+
+C1338 (refines C1337). For approximated circuits of depth d at threshold density, with leaves read-once and canonical charging, the small-only output switch probability is at most 2 rho* ln(1/beta) prod_(AND levels) nu_i, with nu_i the conditional witness counts; and nu_i <= 1 + Delta_i/mu_i <= n^(o(1)) for circuits of size n^(O(log n)). Together with R450 and R443 this would give C1336 and S >= n^(Omega(log n)) for k = ln n, for circuits whose leaves are read-once.
+
+Bearing on P vs NP. Partial: fan-out above the leaves, the obstruction recorded in Section 270, is removed at depth 3 by canonical charging; what remains is (a) leaf sharing and (b) controlling the conditional witness counts across log n levels.
+
+Self-critique:
+1. Hypothesis (L) is strong: real circuits reuse their input edges everywhere, so leaf sharing is the generic case, not a corner case.
+2. nu was not measured directly; the ratio below 1 is consistent with nu of order 1 but does not measure it.
+3. The fall of the ratio under inner sharing comes from switches becoming large by the labeling rule, which (self-critique 1 of Section 270) need not mean minimal size > l.

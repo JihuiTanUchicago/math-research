@@ -3383,3 +3383,6 @@ Topic check: for depth-2 circuits the cheap small switches can pay at most a van
 
 ## Round 1409 (item 83, round 5/10)
 Topic check: for formulas without sharing, the cheap background switches can pay only a vanishing part of the advantage up to depth about 4 log_2 n, so detection must be paid by Razborov-type switches there (R452). What remains for genuine circuits is fan-out: a shared gate's cheap switch is counted along many paths, and controlling that multiplicity is now the exact open step.
+
+## Round 1410 (item 83, round 6/10)
+Topic check: charging each output switch to one canonical path removes the fan-out problem of last round, as long as the input-level pieces are not shared; the price is only the expected number of simultaneously-on witnesses below a gate (R453), and simulations with fan-out up to 8 show no growth. What remains is sharing at the leaves themselves and keeping these witness counts small over many levels (C1338).

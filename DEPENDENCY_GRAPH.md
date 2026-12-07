@@ -926,3 +926,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1407: R443 (two-sided) + R448 + R449 -> R450 (TWO-OFF); C1336 (background-robust Razborov share) + R450 + R443 -> S >= n^(Omega(log n)) for k = ln n (conditional).
 - Round 1408: R438 + R439 + R450 + Harris -> R451 (D2): C1336 for depth 2 with edge-disjoint inputs; C1337 (internal gates) + R450 + R443 -> C1336 -> S >= n^(Omega(log n)) (conditional).
 - Round 1409: R451 + Harris (two levels) -> R452 (D3): C1336 for read-once formulas with prod d_i <= n^(2-eps) p; remaining: sharing (C1337 for circuits).
+- Round 1410: R452 + canonical charging -> R453 (SHARE): fan-out above the leaves costs only nu; C1338 (product of witness counts, leaves read-once) + R450 + R443 -> C1336 for leaf-read-once circuits (conditional).

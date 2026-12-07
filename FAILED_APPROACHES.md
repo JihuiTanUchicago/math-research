@@ -1354,3 +1354,7 @@ The bound sum_j P(AND_j(X)) <= ln(1/beta) uses that the counted gates are inputs
 
 ## Note (round 1409): independence step of Lemmas D2/D3 under sharing
 The per-level bound uses that a gate's input and its sibling depend on disjoint edges; with shared gates the same small switch is counted along every root-to-leaf path through it, so the bound grows with path multiplicity, which can be exponential in depth for circuits. Section 270; R452.
+
+
+## Note (round 1410): independence step under leaf sharing
+Lemma SHARE (R453) needs each switching leaf to be used by one inner gate only; if the leaf also feeds the sibling input, its switch and the sibling's X-value are dependent and step (ii) fails. Gate sharing above the leaves is harmless (outer fan-out does not enter). Section 271.
