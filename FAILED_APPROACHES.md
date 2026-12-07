@@ -1318,3 +1318,7 @@ For small kernels at l about sqrt(k ln n) the recursion cap ln(1/beta)^(l-1-b) i
 - Round 1399: no new failed approach (TV reorganises the accounting; its limits are recorded as self-criticism and in C1331).
 
 - Round 1400: no new failed approach.
+
+
+## F222 (round 1401): superpolynomial lower bounds from per-gate covering capacities (COVER, R443)
+An approximated AND gate of two l-clique ORs with constant input probabilities has an error whose switching pairs carry weight at least about [k]_2/[n]_2 (1-p)/p = n^(-2+o(1)) at threshold density (overlapping discarded unions missing one edge), so S >= 1/kappa gives at most S of order n^2. This is OBST (R410/R411) in covering language. Lesson: only a global statement (cross-gate overlap of switching sets, C1331) can give more. Section 262; R444.

@@ -10422,3 +10422,34 @@ Self-critique:
 1. The test circuit is the trivial one (one chain per k-set); a smarter circuit whose gate errors have large covering capacity would test C1331 properly, and none was built.
 2. The 3-set part of PIVG was omitted, so the table does not verify the full PIVG inequality, only that the pair and 4-set parts already account for most of adv(m).
 3. COVER is a per-gate (union) bound; it recovers the classical structure rather than improving it, and C1331's hope of large overlaps between different gates' switching sets remains unexamined on nontrivial circuits.
+
+
+## Section 262 (round 1401, item 82 round 7/10): the covering capacity of an approximated AND gate is polynomial; the covering form inherits OBST (R444, F222)
+
+Setting. g = f_1 AND f_2 with f_i ORs of at most L l-cliques; approximator: the OR of the unions of size <= l; error D = g AND NOT A~_g. A minimal switching set of D completes a discarded union U (|U| = x in (l, 2l]) while no kept union appears.
+
+Lemma CAP (R444, proved lower estimate). (i) The pair part of the capacity satisfies
+  kappa_2(D) = ([k]_2/[n]_2) E_X[N_2(D)] >= ([k]_2/[n]_2) (1 - p) p^(-1) E_X[number of discarded unions present in N + uv for a single absent uv, with no kept union and g's other requirements met],
+and for gates whose inputs are on with constant probability the expectation is at least a constant c_g: discarded unions of the overlapping type (x = l + 1, the two terms sharing l - 1 vertices) number about L l ln(1/beta) p^(-(l-1)) for a non-robust family (top kernels, R432) and each misses exactly one pair with probability about C(l+1,2) p^(C(l+1,2)-1), giving about l ln(1/beta) C(l+1,2) mu, mu = L p^(C(l,2)) of order 1 at constant input probability. (ii) Hence kappa >= w_2 = ([k]_2/[n]_2)(1 - p)/p up to the factor c_g >= 1, and COVER (R443) gives only S >= 1/kappa <= 1/w_2.
+
+Computation (experiments/s41/r1401_capacity.py; threshold density):
+
+| n | k | p | w_2 = [k]_2/[n]_2 (1-p)/p | as a power of n | requirement for S = n^(ln n) | trivial-circuit capacity 1/C(n,k) |
+|---|---|---|---|---|---|---|
+| 2^64 | 44 (ln n) | 0.127 | 3.8e-35 | n^-1.79 | n^-44.4 | n^-41.2 |
+| 2^64 | 1967 ((ln n)^2) | 0.956 | 5.3e-34 | n^-1.73 | n^-44.4 | n^-1675 |
+| 2^256 | 177 | 0.133 | 1.5e-149 | n^-1.93 | n^-177 | n^-173 |
+| 2^256 | 31486 | 0.989 | 8.4e-148 | n^-1.91 | n^-177 | n^-29830 |
+| 2^1024 | 709 | 0.135 | 1.0e-610 | n^-1.98 | n^-710 | n^-703 |
+| 2^1024 | 503791 | 0.997 | 2.2e-608 | n^-1.97 | n^-710 | n^-495200 |
+
+The per-gate capacity of an approximated small-clique gate is at least about n^(-2), so COVER can give at most S of order n^2 per gate type; a superpolynomial bound needs gate errors of capacity n^(-omega(1)), which only errors involving cliques of size close to k have (the trivial circuit's chains, capacity 1/C(n,k)).
+
+F222 (recorded in FAILED_APPROACHES.md). Superpolynomial lower bounds from the covering form (COVER, R443) with per-gate capacities of approximated AND gates: every gate whose inputs are on with constant probability has an error with switching pairs of total weight at least about w_2 = n^(-2+o(1)) at threshold density (overlapping discarded unions missing one edge), so the per-gate covering bound gives S >= n^(2 - o(1)) at most. This is OBST (R410/R411) in covering language: the clique-discard gain is paid back through pivotal pairs. Lesson: a superpolynomial bound needs cross-gate overlap of switching sets (C1331), i.e. a global argument, not per-gate capacities.
+
+Bearing on P vs NP. Structural: closes the per-gate covering version of the approximation method at threshold density; the only door left in this framework is C1331 (different gates' switching sets must overlap heavily in small circuits), which is a genuinely global statement about circuits.
+
+Self-critique:
+1. CAP is a lower estimate assuming gates with constant input probabilities; gates whose inputs are almost never on have small capacity, and a circuit could route the computation through such gates; the argument does not exclude that.
+2. The count of overlapping discarded unions uses the top-kernel bound of a non-robust family (R432); plucked families may have fewer such unions, lowering c_g but not below the w_2 scale when c_g >= 1.
+3. The comparison with the trivial circuit shows where the capacity must come from (near-k cliques) but not whether a small circuit can have such gates in sufficient numbers.

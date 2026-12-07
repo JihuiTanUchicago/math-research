@@ -3356,3 +3356,6 @@ Topic check: coupling the planted and null graphs turns the whole gate-by-gate t
 
 ## Round 1400 (item 82, round 6/10)
 Topic check: under the planted coupling the approximation method becomes a covering argument, in which the gate errors must cover a constant fraction of the planted k-sets through their switching sets and each gate's capacity is measured by pivotal counting (R443). On the clique-detecting OR of chains the advantage equals exactly the covered fraction of 4-sets; superpolynomial bounds need gate errors whose switching sets are all large, which is where the classical obstruction sits.
+
+## Round 1401 (item 82, round 7/10)
+Topic check: an approximated AND gate whose inputs are on with constant probability has an error that the planted clique switches with probability at least about n^(-2), so covering gate by gate can only prove circuits of quadratic size (R444, F222). This is the classical obstruction in covering form; the only remaining door in this framework is that the switching sets of different gates must overlap heavily in small circuits (C1331).
