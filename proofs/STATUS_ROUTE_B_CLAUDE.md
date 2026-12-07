@@ -3320,3 +3320,6 @@ Topic check: a sunflower that plucking leaves in place is not robust, so its con
 
 ## Round 1388 (item 81, round 4/10)
 Topic check: non-robustness of a kernel bounds its conditional mean by Janson's inequality, but recursing this over kernel sizes loses a factor exponential in the term size (R431, F218). The extremal non-robust families have polylogarithmic local overlap, so the approximator advantage after plucking now rests on one combinatorial conjecture, C1325.
+
+## Round 1389 (item 81, round 5/10)
+Topic check: for triangle approximators every plucked family has local overlap below 3 ln(1/beta), because edge kernels are sunflowers whose non-robustness bounds their mass exactly (R432); combined with the second-moment bound this settles the approximator advantage for triangles. For larger cliques only kernels of intermediate size remain open, and greedy plucking at n = 60 was too small to probe them.

@@ -10038,3 +10038,33 @@ Self-critique:
 1. The greedy-plucking experiment at n = 60 planned for this round was not run; the evidence for C1325 comes from the two extremal constructions (clique and random families), not from families produced by an actual plucking process.
 2. The kernel bound uses Janson in the conditional product measure given K_B; this is valid, but the reduction D(T) <= sum_B mu_B counts partners once per kernel and may double count partners meeting T in different kernels only through the maximum, which was not made precise.
 3. The (ln n)^3.1 case at n = 2^64 is not far from the threshold of usefulness when multiplied by g(l); a family with somewhat larger D would already threaten polylog claims, so C1325 is less safe than the table suggests.
+
+
+## Section 250 (round 1389, item 81 round 5/10): greedy plucking at small n, and C1325 for triangles (R432)
+
+(1) Greedy plucking (experiments/s41/r1389_greedy_pluck.py; n = 60, k = 6, p = 0.194; a kernel B is plucked, largest kernels first, when Janson certifies robustness, P[no member of F_B | K_B] <= min(e^(-mu_B + Delta_B/2), e^(-mu_B^2/(2 Delta_B))) <= beta, and F_B is replaced by K_B; a kernel of size <= 1 makes the OR constant 1; M = 20000 per law):
+
+| l, window v, initial terms (mu0) | beta | plucks | final family | Delta/mu | P_X | true adv | SM | JH |
+|---|---|---|---|---|---|---|---|---|
+| 3, 60, 680 (5) | 1e-3 | 0 | 680 triangles | 0.126 | 0.991 | 0.005 | 0.237 | 0.010 |
+| 3, 60, 2722 (20) | 1e-3 | 1 | constant 1 | | | 0 | | |
+| 3, 20, 680 (5) | 1e-3 | 0 | 680 triangles | 1.146 | 0.972 | 0.008 | 0.451 | 0.119 |
+| 3, 12, 220 (3) | 1e-3 | 0 | 220 triangles | 1.021 | 0.691 | 0.052 | 0.425 | 0.154 |
+| 4, 12, 495 (0.5) | 1e-3 | 0 | 495 4-sets | 0.282 | 0.023 | 0.020 | 1.473 | 0.030 |
+| 4, 16, 1820 (2) | 1e-3 | 0 | 1820 4-sets | 0.463 | 0.077 | 0.058 | 1.681 | 0.105 |
+| 3, 60 / 20, 680-2722 | 0.2 | 1 | constant 1 | | | 0 | | |
+
+At n = 60 the plucking dynamics are degenerate: a kernel B of size 2 has at most 58 members with conditional probability p^(l-... ) small (p^2 = 0.038 for triangles), so its conditional mean stays below ln(1/beta) and it is never robust; either nothing is plucked or the empty kernel is (the whole OR is almost surely 1). The families that remain have Delta/mu <= 1.15 and true advantages below both bounds. Intermediate plucking with mixed term sizes needs larger n.
+
+(2) Lemma TRI (R432, proved). For a family of triangles (l = 3) with no beta-robust clique-sunflower, Delta/mu < 3 ln(1/beta). Proof: two triangles share an edge exactly when they meet in two vertices; the members containing an edge B are triangles B + w with distinct w, a sunflower with single-vertex petals, so given K_B their events are independent with probability p^2 each, and non-robustness of B gives (1 - p^2)^(d_B) > beta, hence (d_B - 1) p^2 < d_B (-ln(1 - p^2)) < ln(1/beta). A present triangle T has three edges, and its partners are the other members through these edges, each contributing p^2 to D(T); so D(T) < 3 ln(1/beta) for every T, and Delta/mu, a weighted average of D(T), is below 3 ln(1/beta). The same argument gives, for any l, that the contribution of kernels of size l - 1 to D(T) is below l ln(1/beta) (those kernels are always sunflowers); the open part of C1325 is the contribution of kernels of size 2 to l - 2.
+
+Structure of the extremal case. For the clique family of a u-set at the CLQF threshold, the kernel masses M_s = C(u-s, l-s) p^(C(l,2) - C(s,2)) are U-shaped in s (ratio M_(s+1)/M_s about (l-s) e/l p^((l-1)/2 - s)), smallest near s = (l-1)/2 where the binomial weights C(l,s) peak; this is why D = sum_s C(l,s) M_s stayed polylogarithmic in R431 instead of reaching 2^l.
+
+C1325 (status). Proved for l = 3 (TRI) and, for every l, for the top kernel level; open for middle kernel sizes, where a family would need many simultaneously heavy kernels of size about l/2 to break it.
+
+Bearing on P vs NP. Direct but partial: for triangle approximators the full chain JH/SM plus TRI gives adv <= g(3)(1 + 3 ln(1/beta)) for every plucked family; for larger cliques the middle kernel sizes remain the single combinatorial gap.
+
+Self-critique:
+1. The greedy experiment was uninformative at n = 60 (no intermediate plucks); it neither supports nor threatens C1325 for genuinely plucked families with mixed sizes.
+2. Plucking was certified by Janson (sufficient for robustness), so the procedure plucks less than an exact robustness test would; families left behind could contain robust kernels that the certificate missed, which is harmless for C1325 (more plucking only reduces overlap) but makes the experiment conservative.
+3. TRI uses only edge kernels; the reduction from Delta/mu to the maximum of D(T) is crude when D(T) varies a lot, though for an upper bound it is valid.

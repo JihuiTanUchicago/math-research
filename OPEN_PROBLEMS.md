@@ -957,6 +957,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1324 (status, round 1386): holds for polylog local overlap degree (SM, R429) or polylog Delta (JH); heavy-overlap clique families show true adv <= g(l)/e (CF); remaining: a sharp lower-tail estimate of mu P[A(N)=0] for heavy-overlap families, and sunflower unions. Section 247.
 - C1324 (status, round 1387): also holds for unions of non-robust sunflowers with bounded multiplicity s_max and polylog cross overlap (MSF, R430); open when terms lie in very many sunflowers or cross overlap is large. Section 248.
 - C1325 (round 1388, item 81): every family of l-sets with no beta-robust clique-sunflower at threshold density has local overlap degree Delta/mu <= (ln(1/beta))^(O(1)) polylog(n); with SM (R429) it gives C1324 for all plucked families. Evidence: CLQF and RANDF families (R431). Section 249.
+- C1325 (status, round 1389): proved for l = 3 and for the top kernel level for every l (TRI, R432); open for kernels of size 2..l-2. Section 250.
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
 - C1313 (status, round 1364): check required whether the min-degree statistic violates the top-window bound with normalisation (1 + Delta I)/N of Section 202 under the planted-clique law (F207, Section 225 self-critique 3).
