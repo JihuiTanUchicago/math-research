@@ -7349,6 +7349,7 @@ Literature: the closed formula is the standard partial alternating binomial sum 
 Bearing on P vs NP. Direct: identifies where the inductive step of C1306 loses: not at one gate, but in the loss of decay at every level with non-count outputs; at constant depth the planted-clique route still reaches milestone B' scale, unbounded depth is the open point (C1307).
 
 Self-critique: (1) The polylog bound uses k = |K| = O(log n); the large-|K| tail (R357) must be redone for psi since psi(K) grows like k^2. (2) Only two-input min/max; general Boolean combinations of several active thresholds give psi as lattice polynomials in counts, whose Moebius degree is full; TAILF handles any f, so the bound is k^(v_0) max over small V of |f(V)| plus |f(K)|, but the constant in front grows with the number of inputs. (3) Depth accumulation (C1307) is a guess: the ratio at level l+1 involves the level-l output law, which is no longer a smooth binomial; the smoothness hypothesis |Delta^j w| <= C sigma^(-(j+1)) at deeper levels is unproved.
+
 ## Auditor revision (2026-12-07, second AI audit, run 90, second part: Sections 185, 186, rounds 1325, 1326)
 
 Scope: Sections 185 (Observation 185.1, R368) and 186 (Lemma AND2, R369) as of commit 6f2b144. Original text kept; two bracketed
