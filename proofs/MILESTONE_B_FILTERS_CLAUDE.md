@@ -7576,3 +7576,72 @@ Self-critique:
 1. C1310 asks for s_m >= k N^(1/v_0), which for v_0 = 5 is n^(0.4) log n. Edge-count profiles have s of about n^(1/2), but statistics with larger per-vertex effect (degree counts at a top vertex) have smaller s. Section 182's intermediate regime may sit exactly there.
 2. The analogy with threshold width is loose. Friedgut-Kalai bound the width in p for symmetric properties, whereas the clique-size variable moves a structured set of edges.
 3. Ingredient (i) is assumed (H1)-type but was not checked here for general circuits.
+
+## 193. Round 1333 (item 75, round 9/10): profile scale of per-vertex and two-level statistics (computation, R376); synthesis of item 75 (rounds 1325-1333)
+
+Topic check: the statistics expected to have the smallest clique-size profile scale do not have small scales:
+- max degree has an exact Newton error far below the allowance for v_0 >= 5 at n = 1e3..1e6;
+- the majority-of-subset-majorities circuits of Section 182 have edge-type profiles (curvature proportional to 1/n, scale of order sqrt(n)), not the n^(1/4) a naive independence heuristic suggests.
+No polynomial-size circuit with polylog profile scale was found, so there is no F-entry against C1310.
+
+Part A (exact, mpmath 60 digits). Max-degree threshold at the median of the maximum degree, Poisson model a(i) = 1 - exp(-Lambda(i)), where each planted vertex has degree Bin(n - i, 1/2) + (i - 1). The influence I is computed by Russo as d a(0)/dp. k = round(2 ln n).
+
+| n | k | d | a(k) - a(0) | I | N\|err\|/(1+I), v_0 = 3 | v_0 = 5 | v_0 = 7 |
+|---|---|---|---|---|---|---|---|
+| 1e3 | 14 | 551 | 0.0124 | 73.7 | 38.0 | 1.58 | 0.046 |
+| 1e4 | 18 | 5191 | 5.8e-4 | 277 | 27.9 | 0.49 | 9.0e-4 |
+| 1e5 | 23 | 50688 | 2.9e-5 | 992 | 19.9 | 0.095 | 1.0e-4 |
+| 1e6 | 28 | 502414 | 1.4e-6 | 3474 | 12.3 | 0.012 | 3.2e-6 |
+
+v_0 = 3 gives a ratio that is polylog but not decaying, whereas v_0 >= 5 decays. The profile scale is of order sqrt(n / log n) (a planted vertex gains about i/2 neighbours against a degree tail of slope sqrt(2 log n)/(sqrt(n)/2)), above k N^(1/v_0) for v_0 >= 5 at large n.
+
+Part B (Monte Carlo, nested planting, 20000 samples, k = 10, smooth outer threshold window; experiments/s41/r1333_profile_scale.py B). Circuit: majority of m subset-edge-count majorities.
+
+| n | m | a(k) - a(0) | Delta^2 a(0) | Delta^3 | Delta^4 | Delta^5 |
+|---|---|---|---|---|---|---|
+| 40 | 40 | 0.431 | 1.25e-2 (se 3e-4) | 1.7e-4 (se 7e-4) | 1.5e-3 (se 1.7e-3) | -7.5e-3 (se 3.6e-3) |
+| 40 | 400 | 0.425 | 1.35e-2 (se 2e-4) | 6.8e-4 (se 5e-4) | -1.3e-3 (se 1.1e-3) | -5.7e-4 (se 2.3e-3) |
+| 80 | 80 | 0.272 | 6.54e-3 (se 2e-4) | 4.0e-5 (se 4e-4) | 4.3e-4 (se 9e-4) | -1.9e-3 (se 1.9e-3) |
+| 80 | 800 | 0.286 | 6.94e-3 (se 1e-4) | -1.5e-4 (se 2e-4) | 1.2e-4 (se 5e-4) | -5.1e-5 (se 1.1e-3) |
+
+Reading the table:
+- The curvature Delta^2 a(0) halves when n doubles (1.25e-2 to 6.5e-3), for both m = n and m = 10n. This is the edge-count scaling c ~ (1 - p)/(2 sigma_edges) ~ 1/n, so the profile is G(c i^2) with i-scale 1/sqrt(c), of order sqrt(n).
+- The third to fifth differences are within 2 standard errors of 0. The scale estimate sqrt(|Delta^2|/|Delta^4|) is noise-limited (2.9 to 7.6) and is only a lower bound.
+- The m = n circuits (the non-cancelling intermediate regime of Section 182 at v_0 = 5) show no visible small scale either.
+- Why not n^(1/4): the inner gates are positively correlated through the global edge count, so the outer count fluctuates on the scale m, not sqrt(m), and the planted shift is measured against that.
+
+**Observation R376 (PENDING AUDIT).** Max-degree thresholds have exact Newton error N|err|/(1+I) of 0.012 (v_0 = 5) and 3.2e-6 (v_0 = 7) at n = 1e6, decaying in n. Majority-of-subset-majorities circuits (m = n, 10n; n = 40, 80) have profile curvature proportional to 1/n and no resolved higher-order structure. No candidate for a polylog profile scale.
+
+### Synthesis of item 75 (rounds 1325-1333)
+
+Results (all PENDING AUDIT):
+- R368: closed-walk tests stay at polylog/N.
+- R369 (AND2): one gate, explicit errors.
+- R370 (TAILF): closed form of the tail.
+- R371 (FLIP): absolute, depth-free tail bound by the flip probability.
+- R372 (FLIP-SPR): FLIP is equivalent to (SPR), so it is circular (F195).
+- R373 (NEWTON): the averaged signed tail equals the Newton extrapolation error of the clique-size profile.
+- R374: K_s circuits are fine at constant density; jumps need sparse density.
+- R375 (INC): the increment form; monotonicity is circular (F196).
+- R376: per-vertex and two-level profiles have scale of order sqrt(n).
+
+The conditional chain now reads:
+    milestone B' <= (H1) + C1282 + R295 + R337 + R364,
+    C1282 (fixed |K|) <=> C1309 (profile smoothness)   [R373, exact],
+    C1309 <= C1310 (profile scale s_m >= k N^(1/v_0) polylog) + constant-clique bound ((H1)-type)   [R375],
+with C1306/C1307 (structural, circuit-level) as one possible mechanism for C1310.
+
+What changed in item 75:
+- The tail condition lost all reference to circuit structure and depth. It is now a statement about one function of one integer variable per circuit.
+- Two tempting shortcuts were closed as circular: FLIP (F195) and monotonicity (F196).
+- The remaining hypothesis C1310 is a quantitative scale condition. It is non-circular because it allows a large advantage delta_m and asks only that the advantage grow smoothly in the clique size. It is in the spirit of threshold-width results.
+- Every natural polynomial-size statistic tested has scale of order sqrt(n) or more, enough for v_0 >= 5.
+
+Honest assessment: C1310 is still average-case monotone planted-clique hardness in disguise. A circuit with a sharp profile at sizes v_0..C log n would distinguish planted cliques by size, which polynomial-size monotone circuits are believed (Rossman) not to do. The gain is a clean, one-dimensional target that can be tested and attacked by threshold-width methods.
+
+Bearing on P vs NP. Direct: item 75 reduces the main open condition of the milestone-B' route to a one-dimensional smoothness statement (C1310), with all structural detours either proved (TAILF, NEWTON, INC) or shown circular (F195, F196).
+
+Self-critique:
+1. The majority-of-majorities estimates resolve only Delta^2. Higher differences are noise-dominated, so C1310 is untested beyond curvature at these sizes.
+2. The max-degree model is Poisson. Dependence between vertex degrees is ignored, which is accurate in the tail but not at the precision 1/N without proof.
+3. The synthesis rests on many PENDING AUDIT items (R368 to R376). In particular R373's exchangeability assumption needs K independent of W and exchangeable inside K, which holds for the planted model of Section 143 but should be checked against the actual slice construction of R337.

@@ -550,3 +550,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Janson, S., Luczak, T. and Rucinski, A., Random Graphs (Wiley 2000), Ch. 3 and 6; Matula, D. W., The largest clique size in a random graph (1976); Bollobas, B. and Erdos, P., Cliques in random graphs, Math. Proc. Cambridge Philos. Soc. 80 (1976) 419-427. Cited in round 1331.
 
 - Friedgut, E. and Kalai, G., Every monotone graph property has a sharp threshold, Proc. AMS 124 (1996) 2993-3002; Friedgut, E., Sharp thresholds of graph properties, and the k-sat problem, JAMS 12 (1999) 1017-1054 (with an appendix by J. Bourgain). Cited in round 1332 as the analogue of the profile-scale condition C1310.
+
+- Round 1333: no new reference. Extreme-value asymptotics of the maximum degree of G(n, 1/2) (Bollobas, Random Graphs, 2nd ed., Ch. 3) are used for the Poisson model of R376.

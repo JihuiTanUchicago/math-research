@@ -3152,3 +3152,6 @@ Topic check: K_s-count circuits have smooth clique-size profiles at constant den
 
 ## Round 1332 (item 75, round 8/10)
 Topic check: Lemma INC (R375) shows that monotonicity bounds the Newton error only by the planted advantage itself, which is circular (F196). The non-circular remainder is a scale condition on the clique-size profile (C1310), analogous to threshold-width bounds.
+
+## Round 1333 (item 75, round 9/10)
+Topic check: per-vertex and two-level circuits have profile scales of order sqrt(n), so C1310 survives (R376). Item 75 synthesis: the milestone-B' route now rests on one quantitative hypothesis, the clique-size profile scale C1310, with structural and monotonicity shortcuts proved or shown circular.

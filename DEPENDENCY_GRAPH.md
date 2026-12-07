@@ -819,3 +819,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1331: R373 + Janson -> R374 (consistency of C1309 for subgraph circuits).
 
 - Round 1332: R373 -> R375 (INC); C1310 + (H1)-type constant-clique bound -> C1309; monotonicity route F196 (circular via R372).
+
+- Round 1333 (item 75 synthesis): milestone B' <= (H1) + C1282 + R295 + R337 + R364; C1282 (fixed |K|) <=> C1309 [R373]; C1309 <= C1310 + constant-clique bound [R375]; C1306/C1307 -> C1310 (one mechanism); circular routes F195, F196; evidence R368, R374, R376.
