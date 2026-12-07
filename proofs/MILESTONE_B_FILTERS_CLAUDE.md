@@ -6105,3 +6105,33 @@ per-(W, K) splitting needed here, and does not address functions of large influe
 
 Bearing. Direct: C1291 reduces to (i) the existence of the splitting F = F_loc OR F_glob for each gate (now the only structural gap) and
 (ii) two estimates already of known type (ENC-type repair mass for R, Lemma DIFF under conditioning for the global term).
+
+## 157. Round 1297: local patterns for any Boolean combination (Lemma LOCPAT, R351); the K4-count threshold (computation)
+
+Lemma LOCPAT (R351; generalizes R350 to AND and to any combination). Fix (W, K). Let F = H(L_1, ..., L_a, G_1, ..., G_b) with H any Boolean
+function, L_i ('local parts') and G_j ('global parts') monotone set functions on subsets of K. Let Const = {every L_i is constant on
+subsets of K} and, on Const, l = (L_i(empty))_i its value vector ('local pattern'). Then
+    Tail_{v_0}(F) = sum_{l in {0,1}^a} [Const, L(empty) = l] Tail_{v_0}(H_l(G_1, ..., G_b)) + R,   H_l = H(l, .),
+with R = 0 on Const and |R| <= 2^(v_0) C(|K|, v_0) always; and Const fails only if some L_i has L_i(empty) = 0 and a repair inside K
+(monotone set functions are constant iff F(empty) = F(K)).
+Proof. On Const, F = H_l(G) identically on subsets of K. Off Const, bound both sides by the truncated Moebius bound (and put R = Tail(F)
+there, the sum being 0 off Const). []
+Special cases. (i) OR (R350): H_1 = 1 (tail 0), H_0 = G. (ii) AND: H_0 = 0 (tail 0), H_1 = G, so Tail(L AND G) = [L = 1 on K] Tail(G) + R.
+(iii) Induction on a monotone formula with local and global leaves is not needed: the lemma applies to the whole formula at once, and the
+global combination H_l(G) is handled by R345 / R347 / R348 / R349. Consequence:
+    |E[Tail(F)] - sum_l E[[Const, L(empty) = l] Tail(H_l(G))]| <= 2^(v_0) E[C(|K|, v_0) 1{some local part has a repair inside K and is 0 at W}].
+The remainder is a union over local parts; with a local parts the union bound costs a factor a, which is the remaining issue for
+polynomially many local gates (each local gate's repair-inside-K probability must be summed).
+
+Computation (experiments/s41/r1297_k4_threshold.py; global count of local structures): g = [#K4(W) >= theta], n = 40, p' = 1/2,
+kappa = 4, theta one above the median K4 count (1405), 2500 samples; f(U) = [Phi(U) >= theta - #K4(W)] with Phi the number of 4-sets
+completed by E(U) (monomials of size <= 4):
+    v_0 = 5: Pr[tail != 0] = 0.086, N E[tail] = 147.9 (se 135), N E|tail| = 361.3;
+    v_0 = 6: Pr[tail != 0] = 0.0572, N E[tail] = -264.6 (se 250), N E|tail| = 480.5.
+Both signed tails are within 1.1 standard errors of 0, but the absolute tails are only about 2.7 and 1.9 standard errors from 0, so this
+test is weak: it does not refute C1290 for the K4 count and does not confirm it either (R344 predicts order ceil(v_0/4) - 1 = 1 at
+fixed scale, and the local ratio of the K4-count law is 1 + O(1/sigma) with sigma of order n^3).
+
+Bearing. Direct: every Boolean combination of local and global parts reduces to conditioned global tails over local patterns plus a
+remainder controlled by local repairs inside K. The open parts of C1291 are now: (1) existence of a local/global decomposition of each
+gate; (2) the union over polynomially many local parts in the remainder; (3) C1290 for global counts of local structures.
