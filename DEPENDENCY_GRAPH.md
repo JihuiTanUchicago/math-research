@@ -931,3 +931,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1412: R454 + Harris -> R455 (GAMMA): (L') removed; ceiling small <= 2 rho* ln(1/beta) prod (nu + nu_sh) gamma/(1-m)^A; C1340 (per-level factors n^(o(1))) -> C1336 -> S >= n^(Omega(log n)) (conditional).
 - Round 1413: R437 (PIV, leaf level) + R455 -> R456 (NU, INF): depth-free small-switch ceiling rho* gamma w (1 - beta); F226 (product ceiling geometric); C1341 (leaf-level pivotal expansion) replaces C1340.
 - Round 1414: audit run 102 + Janson -> R457 (CON83): output step of R451-R455 corrected (ln(1/beta) + Delta_W/2); R456 unaffected; item 83 CLOSED; item 84 targets C1341.
+- Round 1415: R437 + R456 + negative association -> R458 (EXP): exact leaf-level expansion; C1342 (growth ratio of N_t <= n^(2-eps) p for t <= l/2) + R450 (repaired) -> C1341.

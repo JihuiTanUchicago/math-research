@@ -3398,3 +3398,6 @@ Topic check: multiplying correction factors level by level makes the cheap-switc
 
 ## Round 1414 (item 83 closed)
 Topic check: item 83 separated the cheap background switches from Razborov-type ones and ended with a depth-free ceiling for the cheap part (R456); the audit found that the per-level route used Harris in the wrong direction, now corrected with Janson (R457). The open statement is the leaf-level expansion over how many input pieces must switch together (C1341), which item 84 attacks.
+
+## Round 1415 (item 84, round 1/10)
+Topic check: the advantage of a monotone circuit now has an exact expansion by the number of input pieces that must switch together, and in test circuits each extra piece costs a factor of about 10 (R458). The open part is a counting statement: the number of minimal jointly pivotal piece sets must not grow faster than about n^2 per extra piece in small circuits (C1342).

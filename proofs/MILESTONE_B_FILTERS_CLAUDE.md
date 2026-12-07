@@ -10943,3 +10943,37 @@ Self-critique:
 1. The Janson correction adds Delta_W/2, which for circuits with heavily overlapping witnesses can be large; no bound on Delta_W for small circuits is given.
 2. The record accepts audit run 102 as stated and does not re-derive its counterexamples.
 3. Section 270 onward (R452 to R456) has not yet been audited; the list in (ii) is my own reading of where the wrong Harris direction was used.
+
+
+## Section 276 (round 1415, item 84 round 1/10): Lemma EXP: exact leaf-level pivotal expansion with negative association; terms decay geometrically in t in layered circuits (R458, C1342)
+
+Setting. Monotone circuit C whose leaves ell are l-clique ORs over vertex sets U_ell; X ~ G(n,p) at threshold density, K uniform k-set, Y = X plus the clique on K. A set A of leaves off in X is jointly pivotal if C(X with the leaves of A set to 1) = 1; minimal if no proper subset is jointly pivotal. N_t = number of minimal jointly pivotal t-sets. r_ell = P[ell switches | ell off in X].
+
+Lemma EXP (R458, proved). (i) Exact cover: if C(X) = 0 and C(Y) = 1, the set A* of switching leaves satisfies C(X with A* set to 1) = C(Y) = 1 (monotone circuit; leaves on in X stay on), so A* contains a minimal jointly pivotal set A all of whose leaves switch. Hence adv(C) <= sum_t sum_(|A| = t) P[A minimal jointly pivotal in X, every leaf of A switches]. (ii) Under pairwise vertex-disjoint supports U_ell: the event 'A minimal jointly pivotal' depends only on the X-edges of leaves outside A and on 'leaves of A off', and given 'leaves of A off', the switches of the leaves of A depend only on their own edges and on K. Given K, they are independent; as functions of the vertex indicators of K, each switch probability is increasing in the indicators of its own vertex set, and the indicators of a uniform k-subset are negatively associated (Joag-Dev and Proschan, Ann. Statist. 1983), so E_K[prod] <= prod E_K. Therefore
+adv(C) <= sum_t E[ sum over minimal jointly pivotal t-sets A of prod_(ell in A) r_ell ],
+with r_ell = rho_ell q_ell/(1 - q_ell) <= rho* q_ell/(1 - q_ell). The t = 1 term is Lemma INF (R456) in exact form. (iii) With overlapping supports a correlation factor per set enters, as in R455.
+
+Computation (experiments/s41/r1415_expansion.py; layered circuits as in r1413 with 30 leaves, width 20, fan-in AND 2 / OR 3, depth 2P + 1, l = 3; 150 samples; S = number of gates):
+
+| n | k | P | S | P[C(X)=0] | E[N_1] | E[N_2] | E[N_3] | term_1 | term_2 | term_3 | measured t=1 | t=2 | t=3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 24 | 5 | 1 | 70 | 0.29 | 1.55 | 2.10 | 0.00 | 0.1251 | 0.0155 | 0 | 0.0800 | 0 | 0 |
+| 24 | 5 | 2 | 110 | 0.62 | 1.99 | 3.18 | 2.25 | 0.1646 | 0.0197 | 0.0010 | 0.1667 | 0.0067 | 0 |
+| 24 | 5 | 3 | 150 | 0.59 | 1.77 | 3.23 | 3.19 | 0.1563 | 0.0254 | 0.0023 | 0.1333 | 0.0133 | 0 |
+| 32 | 5 | 1 | 70 | 0.50 | 2.17 | 4.92 | 0.00 | 0.0860 | 0.0082 | 0 | 0.1067 | 0.0267 | 0 |
+| 32 | 5 | 2 | 110 | 0.77 | 2.01 | 4.49 | 1.70 | 0.0736 | 0.0064 | 0.0001 | 0.0533 | 0.0067 | 0 |
+| 32 | 5 | 3 | 150 | 0.76 | 1.36 | 3.77 | 4.01 | 0.0478 | 0.0053 | 0.0003 | 0.0467 | 0.0067 | 0 |
+| 32 | 6 | 1 | 70 | 0.46 | 2.19 | 4.35 | 0.00 | 0.0844 | 0.0066 | 0 | 0.0733 | 0.0133 | 0 |
+| 32 | 6 | 2 | 110 | 0.77 | 1.56 | 4.73 | 6.55 | 0.0532 | 0.0049 | 0.0003 | 0.0333 | 0 | 0 |
+| 32 | 6 | 3 | 150 | 0.88 | 0.96 | 3.89 | 8.25 | 0.0383 | 0.0060 | 0.0005 | 0.0667 | 0.0067 | 0 |
+
+(Measured columns: probability that the output switches with a minimal switching-leaf set of size t; about 150 samples, so 0.0067 is one event.) The expansion terms fall by a factor of about 8 to 15 per step in t; E[N_t] grows only mildly with t (growth ratios N_2/N_1 = 1.4 to 4.1, N_3/N_2 up to 2.1) and with depth, while r_ell is about 0.04 to 0.08 here, so the r-factor dominates. The measured switch probabilities by t agree with the terms in order of magnitude (sampling allows no finer comparison).
+
+C1342 (refines C1341). For approximated circuits of size S <= n^(O(log n)) at threshold density, the growth ratio E[N_(t+1)]/E[N_t] of minimal jointly pivotal leaf sets is at most n^(2-epsilon) p for t <= l/2, so that the expansion of Lemma EXP is dominated by its first terms, which are controlled by INF; for t > l/2 the minimal jointly pivotal sets complete a union of more than l/2 terms and are bounded by the Razborov-type capacity of R450 (repaired).
+
+Bearing on P vs NP. Partial: the advantage of any monotone circuit with l-clique-OR leaves now has an exact upper expansion in the number t of jointly switching leaves, proved under vertex-disjoint supports with negative association handling the common K; the open part is a counting statement on minimal jointly pivotal sets (C1342).
+
+Self-critique:
+1. Vertex-disjoint supports are far stronger than real circuits allow; with shared vertices the negative-association step fails and a factor per set is needed.
+2. N_t is counted among leaves, and the leaves of an approximated circuit (approximators of lower gates) are not given in advance; the expansion must be applied to a fixed leaf layer, which was not specified for general circuits.
+3. The circuits are tiny (S <= 150, n <= 32) and the measured t = 3 probability is zero at this sample size, so the geometric decay is seen only in the computed terms.

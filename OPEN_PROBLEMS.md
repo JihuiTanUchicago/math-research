@@ -986,6 +986,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1340 (new, round 1412, refines C1339): per-level factors nu_i, nu_sh,i, gamma_i of the small-switch ceiling are 1 + n^(-Omega(1)) except on levels with gates on in X with probability n^(-o(1)) (there polylog); product n^(o(log n)); implies C1336. Section 273.
 - C1341 (new, round 1413, replaces C1340 after F226): leaf-level pivotal expansion adv <= sum_t (rho* gamma)^t E[N_t]; t = 1 is Lemma INF (R456); needed: terms t <= l/2 are n^(-Omega(t)) and terms t > l/2 obey the Razborov-type capacity (R450) for circuits of size n^(O(log n)). Section 274.
 - Item 83 closed (round 1414): C1336 open (depth-2 case OPEN GAP per audit run 102, provable with the Janson correction for edge-disjoint gates); C1341 is the target of item 84; R451-R455 bounds read with ln(1/beta) + Delta_W/2 (R457). Section 275.
+- C1342 (new, round 1415, refines C1341): for approximated circuits of size n^(O(log n)) at threshold density, E[N_(t+1)]/E[N_t] <= n^(2-eps) p for t <= l/2 (minimal jointly pivotal leaf sets); t > l/2 via R450. Section 276.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

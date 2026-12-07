@@ -1374,3 +1374,6 @@ By Lemma NU each level with gates on with constant probability costs a factor 1 
 
 ## Note (round 1414): Harris at the output (R451-R455)
 The step sum_j P[AND_j(X)] <= ln(1/beta) used Harris in the wrong direction (audit run 102; counterexample: S copies of one gate). Correct form: Janson on the witness expansion, sum_j P[AND_j(X)] <= ln(1/beta) + Delta_W/2, or the exact product for edge-disjoint gates. Section 275; R457.
+
+
+## Note (round 1415): none new; Lemma EXP (R458) needs vertex-disjoint supports for the negative-association step.

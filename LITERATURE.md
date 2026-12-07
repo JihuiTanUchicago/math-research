@@ -717,3 +717,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1413: no new reference (Cauchy-Schwarz second-moment bound; pivotality/influence as in Russo's formula, standard).
 
 - Round 1414: Janson's inequality (Alon-Spencer, The Probabilistic Method, Theorem 8.1.1, already cited) used for the corrected output step; pequalnp FETCH_HEAD 4db4bf9 unchanged.
+
+- Round 1415: K. Joag-Dev and F. Proschan, Negative association of random variables with applications, Annals of Statistics 11 (1983) 286-295 (sampling without replacement is negatively associated); used in Lemma EXP (R458).
