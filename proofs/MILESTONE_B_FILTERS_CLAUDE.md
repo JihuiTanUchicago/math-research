@@ -6630,3 +6630,29 @@ over finite fields' (1969) for the number of alternating matrices of given rank.
 Bearing. Direct: the only arithmetic (mod 2) obstruction for the triangle-count characteristic function is excluded with an exponential
 rate, uniformly in the conditioning on pairs touching K; the remaining Fourier gaps for triangle thresholds are two windows of width
 n^(-1+delta), around 0 and around pi.
+
+## 170. Round 1310: two-level gates; the first non-cancelling signed tail at n = 60 (computation)
+
+Gates (experiments/s41/r1310_two_level.py). G2 = [some vertex x has deg x >= d AND tri(x) >= t] (an OR over vertices of an AND of two
+count thresholds of different statistics at the same vertex); G3 = [at least 3 vertices x have deg x >= d AND tri(x) >= t]. Both are
+polynomial-size monotone circuits and neither is a plain count threshold. Parameters: n = 60, p' = 1/2, kappa = 6, v_0 = 5, 8000 samples,
+d = 35 (median of the 5th largest degree), t = 355 for G2 and 313 for G3 (one above the medians of the relevant order statistics of tri(x)
+over vertices with deg >= d). Only (W, K) with f non-constant on subsets of K were expanded.
+Output:
+    G2: Pr[non-constant] = 0.1406, Pr[tail != 0] = 0.09425, N E[tail] = -232.5 (se 46.5), N E|tail| = 631.7;
+    G3: Pr[non-constant] = 0.1541, Pr[tail != 0] = 0.1115,  N E[tail] = -73.23 (se 76.3), N E|tail| = 857.3.
+Reading. G3's signed tail is within 1 standard error of 0 (|E| / E|.| = 0.085). G2's signed tail is 5.0 standard errors from 0 and 37
+percent of its absolute tail: the first function in items 70-73 whose signed tail does NOT cancel at the tested size. Two explanations
+compete. (a) Lemma COMP (R345): at the critical vertex x in K both thresholds (degree, monomials {x, a}; triangles at x, monomials of size
+2 and 3 containing x) are active simultaneously, so the order is ceil(v_0/t) - 2 or less, i.e. at most 1 at v_0 = 5 instead of 2 or 3; a
+genuine but polynomially decaying signed tail is predicted, and it should shrink relative to the allowance as n grows (sigma's grow).
+(b) The joint law of (deg x, tri(x)) is strongly correlated (tri(x) is about deg(x)^2 / 4), so the AND of the two thresholds is close to a
+threshold of a single statistic along the correlation direction, and the effective threshold law may be less smooth at n = 60.
+No conclusion about C1282 or C1293 can be drawn from one size; the test that decides between 'slow cancellation' and 'obstruction' is the
+scaling of N E[tail] relative to the allowance with n (C1298).
+Literature: no prior computation of this kind was found; the composition loss is Lemma COMP (Section 148), with the audit-86 correction
+to activity bounds (auditor Lemma ACT').
+
+Bearing. Direct (warning): a two-level gate built from an AND of two correlated count thresholds at one vertex shows a signed tail at 37
+percent of the absolute tail at n = 60. If this does not decay relative to the allowance, it is a counterexample candidate for C1282 among
+polynomial-size monotone circuits (with the CT68' structure), and the signed route would need the higher layers handled differently.
