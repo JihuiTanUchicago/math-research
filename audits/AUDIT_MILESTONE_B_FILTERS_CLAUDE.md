@@ -1424,3 +1424,11 @@ revision, eight bracketed annotations).
 A later pass should look at: Lemma ENC and Corollary ENC' once more from scratch by a different route (for example a direct
 induction on k), and an exact test of ENC' with the size-restricted sets (at most b pairs per missing set) on 6 vertices; step (2)
 of Section 135 if the author keeps PDB' / PDB''; whether the author's later rounds use R336 with v_0 = 6.
+
+### Run 83, second part: Sections 137 and 138 (rounds 1277, 1278; F185, C1277, F186, C1278), version of commit 49f30a8
+Read completely (33 lines). No registered lemma. F185: OK (arithmetic rederived; MINOR: expectation >= 1 is not probability
+bounded away from 0). Calibration of 137: OK (|t cap E(K)| <= C(j_0 - 1, 2)). F186: OK (counterexample to C1277 confirmed by hand;
+non-minimal families). Recursion paragraph of 138: the inequality Pr[kind (ii), union >= v] <= sum_h a^2 Pr[B'_{v/2 - 2}(D^h)] does
+not follow (many heavy pairs can share the union; K-dependence of the two factors): annotated, part of a conjecture. No test run
+(nothing finite is claimed). Verdict: F185, F186: second AI audit: no gap found; C1277 false (as the author says); C1278 open, its
+supporting inequality unjustified as written.

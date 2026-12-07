@@ -5265,7 +5265,7 @@ D'_h(W) = 1 the endpoints alone are the unique minimal repair. C1277 counted all
 F186. Any formulation of the type-(B) bound must count MINIMAL repairs; by R332 a type-(B) minimal repair of size >= 3 forces every absent heavy
 pair inside it to have a failing full residual (kind (ii)).
 Recursion (C1278). On {h absent inside K, R_h(W) = 0} the minimal repairs through h are h's endpoints plus minimal repairs of the forced DNF
-D^h (Lemma KER1), so Pr[kind (ii), union >= v] <= sum over heavy h of a^2 Pr[B'_{v/2 - 2}(D^h)]. The prefactor M a^2 (M <= N^c n^(-1/2 + eps) heavy
+D^h (Lemma KER1), so Pr[kind (ii), union >= v] <= sum over heavy h of a^2 Pr[B'_{v/2 - 2}(D^h)]. [Auditor, run 83, second part: this inequality is NOT justified as written (it is part of a conjecture, nothing registered depends on it). (i) The kind (ii) repairs may pass through many different absent heavy pairs; if their union has >= v vertices, no single h need carry v/2 - 2 of them (v/3 pairs h with one three-vertex repair each), so the right-hand side must sum over sets of up to v heavy pairs, or the union must be replaced by the repairs through one h. (ii) {endpoints of h in K} and B'(D^h) both depend on K: the factor is a^2 Pr[B'(D^h) | endpoints of h in K], with a factor (1 - p') for h absent. For support n^(o(1)) the recursion is not needed if auditor Corollary ENC' (run 83 revision, item 1) is correct.] The prefactor M a^2 (M <= N^c n^(-1/2 + eps) heavy
 pairs) is n^(2c - 5/2 + o(1)), so the sub-problem must be solved at a correspondingly smaller scale; each recursion level forces a further
 absent heavy pair inside K (at least one new vertex, a factor a) and halves v. Conjecture C1278: the recursion closes with v_0 depending
 only on c (not on kappa), i.e. the number of levels at which the a-factors do not pay for the prefactors is bounded by a constant.
@@ -5341,3 +5341,10 @@ proof covers light residuals only). R332: (a) no gap found; (b) gap repaired (fi
 R333: no gap found with BK. R334: no gap found. R335: no gap found in the checked parts (sketch), two constants corrected. R336:
 gap repaired (v_0 >= 8, tail n^(eps/3)). Not PROVEN: this is an AI audit of the same family as the author; Lemma ENC in particular
 needs an independent reader.
+Addendum (run 83, same day): Sections 137 and 138 (rounds 1277, 1278; F185, C1277, F186, C1278), which arrived during the run. They
+contain no registered lemma. F185: arithmetic OK (M^2 a^4 = n^(4c - 5 + 2 eps + o(1)) >= 1 already for c >= 5/4; 'occur with
+probability bounded away from 0' is shown only in expectation, MINOR); the activity weight bound p'^(-C(j_0, 2)) p'^|t| is correct.
+F186 (C1277 false): confirmed; E_P[exp(-c X) Y] >= (1 - p') a^2 kappa^r (1 + o(1)) because Y counts non-minimal families; this is the
+same phenomenon as item 1 of the run 82 revision, and it is consistent with Lemma ENC, which uses minimality (in the form: G is a
+union of inclusion-minimal missing sets). The displayed inequality of the recursion paragraph (C1278) is not justified as written
+(one annotation in Section 138: several heavy pairs; dependence on K).
