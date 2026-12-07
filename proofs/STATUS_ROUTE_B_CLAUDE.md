@@ -3266,3 +3266,6 @@ Topic check: pairwise disjoint families force every robust-sunflower plucking th
 
 ## Round 1370 (item 79, round 6/10)
 Topic check: the family of all l-subsets of a set just below the clique threshold contains no robust clique-sunflower, so plucking thresholds are at least p^(-C(l,2)) and C1320 fails for k below about (ln n)^3 (R412, F211). Union-bound approximation accounting at threshold density is therefore closed in that range for every term size; C1317 needs Harris-type gate charging or the near-complete regime k >= (ln n)^3 (C1320').
+
+## Round 1371 (item 79, round 7/10)
+Topic check: random spread families have no robust clique-sunflower, so every plucking threshold at threshold density is at least p^(-C(l,2)) in all regimes (R413), refuting C1320' too (F212). One-sided per-gate approximation accounting, with union bounds or Harris charging, is therefore closed at threshold density; the only remaining route charges each gate's error by its advantage (C1321), which meets the matched-law obstacle of items 75-77.

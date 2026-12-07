@@ -933,6 +933,9 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1320 (status, round 1370): false for k < about (ln n)^3/(ln l)^2 (CLQF, R412, F211).
 - C1320' (round 1370): C1320 restricted to the near-complete regime k >= (ln n)^3 (p = 1 - Theta(ln n/k)), where the clique family is robust through large kernels. Section 231.
 - C1317 (status, round 1370): for k < (ln n)^3 only gate-level Harris charging (HARRIS-AND, R411) remains; for k >= (ln n)^3 C1320' is open. Section 231.
+- C1320' (status, round 1371): false (RANDF, R413, F212).
+- C1321 (round 1371, item 79): differential accounting: bound adv(m) - adv(A~) by charging each gate's (propagated) error event by its advantage E_Y - E_X rather than its probability, with a per-gate bound of HARRIS order (max g/e); the first route to C1317 at threshold density not excluded by R411-R413. Section 232.
+- C1317 (status, round 1371): one-sided per-gate approximation accounting closed at threshold density (R411-R413); only C1321 remains on this route. Section 232.
 - C1313 (status, round 1364): check required whether the min-degree statistic violates the top-window bound with normalisation (1 + Delta I)/N of Section 202 under the planted-clique law (F207, Section 225 self-critique 3).
 - C1313 (status, round 1365): safe against the min-degree statistic (R407, independent-degree model): top window times N below 1 from n = 400; the F207 floor is a low-layer effect. Section 226.
 - Map (round 1364, R406, F207): the two COMP regimes merge; every planted-clique law has floor at least about k^2 sqrt(log n)/n^(3/2), ceiling about 1.5 log2 n. Supersedes the round 1362 map line.

@@ -9358,3 +9358,38 @@ Self-critique:
 1. CLQF lower-bounds the plucking threshold of any scheme that plucks only robust kernels; schemes that pluck non-robust kernels and pay the error on the planted side (two-sided plucking) are not covered.
 2. The (ln n)^3 boundary is from the b = l - 1 kernel only and the table's l grid; a finer scan of l near sqrt(k ln n) for k between (ln n)^2 and (ln n)^3 was not done.
 3. Computation 1 caps l at 3000, so for k = (ln n)^3 and n^(1/4) only l up to about sqrt(k ln n) at n = 2^64 was tested; the robust verdict there is for those l, not a proof that C1320' holds.
+
+
+## Section 232 (round 1371, item 79 round 7/10, Thread A): random spread families refute C1320' as well; per-gate one-sided accounting at threshold density is closed (R413, F212); differential accounting C1321
+
+(2) Near-complete regime first, since it decides (1).
+
+Proposition RANDF (R413). Let F be a uniformly random family of m l-subsets of [n], m = (1/2) ln(1/beta) p^(-C(l,2)). For a kernel B (|B| = b) let d_B = |F_B| be the number of members containing B. By Harris (the events 'K_A absent' are decreasing, hence positively correlated given K_B),
+  P[no K_A, A in F_B | K_B present] >= (1 - p^(C(l,2) - C(b,2)))^(d_B),
+so B is not beta-robust whenever d_B (-ln(1 - p^(C(l,2) - C(b,2)))) < ln(1/beta). For b = 0 this reads m p^(C(l,2)) (1 + o(1)) < ln(1/beta), true by the choice of m. For b >= 1, kernels outside all members have d_B = 0, and for B inside a member d_B = 1 + Bin(m - 1, pi_b), pi_b = C(n-b, l-b)/C(n,l); a Chernoff bound with a union over the at most m 2^l pairs (member, subset) gives d_B <= 1 + s_b with probability 1 - 1/n. With these counts the criterion holds for all b in every tested case (below), so with positive probability F has no beta-robust clique-sunflower, and every plucking threshold satisfies
+  ln L >= ln m = C(l,2) ln(1/p) + ln ln(1/beta) - ln 2: exponent constant c >= 1.
+Unlike CLQF (R412), RANDF has no large-kernel robustness: a kernel with l - 1 vertices lies in one member only, and a single petal is not beta-robust because 1 - p^(l-1) is about delta (l - 1) >> beta.
+
+Computation (experiments/s41/r1371_random_family.py; beta from the accounting, ln(1/beta) = ln S + ln m + ln 8 - ln target, S = n^(ln n); 'worst' = max over scanned b of ln(d_B w_b/ln(1/beta)), negative means no robust kernel; b scanned over 0..59, l/4, l/2, 3l/4, 0.9 l and l-40..l-1):
+
+| k | n | l | ln|F| | c | worst (at b) |
+|---|---|---|---|---|---|
+| (ln n)^2 = 1967 | 2^64 | 295 / 590 | 1964.6 / 7849.8 | 1.0039 / 1.0011 | -0.693 (b = 0) |
+| (ln n)^3 = 87300 | 2^64 | 1967 / 3935 | 1972.7 / 7874.9 | 1.0039 / 1.0011 | -0.693 (b = 0) |
+| n^(1/4) = 65536 | 2^64 | 1705 / 3410 | 1974.2 / 7877.4 | 1.0039 / 1.0011 | -0.693 (b = 0) |
+| (ln n)^2 = 31486 | 2^256 | 2363 / 4727 | 31466 / 125916 | 1.0003 / 1.0001 | -0.693 (b = 0) |
+
+(Before a precision fix, -ln(1 - q) for q about e^(-1964) evaluated to 0 at 60 digits; the table uses log1p.) The large-kernel terms are far below the b = 0 term (for example -9.5 at b = l - 1 for k = (ln n)^3 in the pre-fix run, which did not affect b >= 1).
+
+F212 (recorded in FAILED_APPROACHES.md). C1320' (exponent constant c < 1/2 in the near-complete regime k >= (ln n)^3) is false, by RANDF. With OBST-V (R411) and CLQF (R412): at threshold density, for every k tested from ln n to n^(1/4) and every term size l, every plucking threshold has c >= 1, so the per-gate union-bound AND charge S L^2 q_Y(l) >= S (ln(1/beta)/2)^2 p^(-l(l-3)/2) is at least S. Harris charging (HARRIS-AND, R411) does not escape: its factor min(1, L^2 q_Y) is the same union bound and equals 1. Moreover the failure is in the approximation, not only in the bookkeeping: for two spread families F_1, F_2 of l-sets with P[f_i] bounded away from 0 and 1, the gate f_1 AND f_2 is an OR of 2l-cliques on (mostly) disjoint unions, has probability bounded away from 0 under both laws, and its approximator (no union of size <= l survives) is 0, so the one-sided false-negative error under Y is a constant. Lesson: one-sided per-gate error accounting cannot work at threshold density; errors must be charged by their advantage (difference between the laws), not by their probability.
+
+(1) Harris accounting, formalised. For a gate g with approximator A~_g, the AND false-negative event is E_g = A_g ∩ D_g (A_g increasing: some discarded union present; D_g decreasing: no kept term present), and the Harris charge is P_Y(A_g) P_Y(D_g) <= min(1, L^2 q_Y) P_Y[A~_g = 0]. By F212, min(1, L^2 q_Y) = 1, so the Harris charge equals P_Y[A~_g = 0] and is small only at gates whose approximator is almost surely 1. A structural lemma 'all but o(1/eps) gates are almost surely 1 or almost surely 0' is not plausible: the example above has a gate whose true value has probability bounded away from 0 and 1. No test circuits were run; the analytic example settles the question for this accounting.
+
+New target C1321 (differential accounting). Replace one-sided charges P_Y[E_g] by advantages: adv(m) - adv(A~) = sum_g [E_Y - E_X](propagated error at g). Since an error event like E_g = A_g ∩ D_g has probability of order 1 under both laws but possibly small advantage, the question is whether the advantage of each gate's error event (propagated through the remainder of the circuit, which is monotone) can be bounded by a HARRIS-type estimate of order max g(x)/e per gate. This is the 'two-sided per-gate' version of the slice approach, and the first route at threshold density not excluded by OBST-V, CLQF or RANDF.
+
+Bearing on P vs NP. Structural: closes the classical (one-sided, per-gate) approximation method at threshold density for growing k by three explicit extremal constructions; the remaining route (C1321) charges errors by their advantage, which is what the matched-law work of items 75-77 needed as well, so the two lines meet at the same obstacle.
+
+Self-critique:
+1. RANDF's b >= 1 verification is a scan, not a proof for every b; the Chernoff step uses a crude multiplicative search, and kernels with b between 60 and l/4 were sampled only at a few points.
+2. The AND example (two spread families) is argued by independence heuristics (Janson-type); a computed instance with exact probabilities at small n would make F212's 'failure in the approximation' clause quantitative.
+3. C1321 may be no easier than the matched-law obstacle C1313/C1314: error events are not monotone, so HARRIS does not apply to them directly; the gain over the union bound is unproven.

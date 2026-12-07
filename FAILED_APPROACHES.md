@@ -1238,3 +1238,7 @@ Idea: pluck classical r-sunflowers of vertex sets (r = ln(1/beta)/p^C(l,2) petal
 
 ## F211 (round 1370): vertex-spread robust clique-sunflower bound with exponent constant c < 1/2 (C1320), k below (ln n)^3
 Refuted by the clique family (CLQF, R412): all l-subsets of a set of size just below the l-clique threshold of G(u,p) have no robust kernel (Markov certificate, checked by Monte Carlo at small sizes) and plucking exponent constant c = 1 - o(1); valid for l ~ sqrt(k ln n) when k < (ln n)^3/(ln l)^2 (computed for k = ln n, (ln n)^1.5, (ln n)^2 at n = 2^64..2^1024). Lesson: in this range no sunflower lemma rescues per-gate union bounds; only correlation (Harris) charging or the near-complete regime remain. Section 231.
+
+
+## F212 (round 1371): near-complete regime C1320' and one-sided per-gate accounting at threshold density
+Random spread families (RANDF, R413) of (1/2) ln(1/beta) p^(-C(l,2)) l-sets have no robust clique-sunflower in every tested regime, including k = (ln n)^3 and n^(1/4), so the plucking exponent constant is >= 1 everywhere and the AND charge S L^2 q_Y is >= S. Harris charging inherits the same factor. The AND of two spread ORs has a constant one-sided error (its approximator is 0), so the failure is in the approximation itself. Lesson: charge errors by advantage (C1321). Section 232.

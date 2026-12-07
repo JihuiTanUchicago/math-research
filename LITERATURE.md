@@ -629,3 +629,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1369: Erdos-Rado sunflower lemma (classical, l! (r-1)^l) and Harris (1960) used; no new reference.
 
 - Round 1370: no new reference (Markov's inequality; the clique-family construction is ours).
+
+- Round 1371: Harris (1960) and Chernoff bounds used; no new reference.
