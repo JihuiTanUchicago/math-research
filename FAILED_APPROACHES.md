@@ -1080,3 +1080,9 @@ set a t-clique with constant probability (kappa >= t(n, p) = Theta(log n)), g = 
 is at most C sqrt(N); computation r1251 shows N Pr[Bin(n, kappa/n) >= t] <= 1 only for kappa <= 0.23 t (p = 1/2) or 0.11 t (p = 1/4).
 The trivial Mobius bound covers v >= 2 e^2 kappa, Lemma RV covers v <= c log n / log log n; the defect of CLIQUE_t lives in between.
 Any proof of the high layers must use the circuit-size restriction of (SPR) (an average-case monotone clique lower bound).
+
+## F179 (round 1252): width-l approximators have no high U-layers (item 67)
+Idea: approximate a monotone circuit by an OR of clique indicators of support <= l (Razborov / Alon-Boppana / Rossman) and use that a
+single monomial has no layers above its support (R313 (a)). Fails: for an OR of terms the union monomials T_J contribute to all
+layers up to |X_J| (R313 (b)); CLIQUE_t is an OR of C(n, t) small-width terms with large high layers. Moreover approximation errors at
+scale 1/N need l >= C log n, the regime of t-clique indicators themselves. Any high-layer bound must use the number of terms.

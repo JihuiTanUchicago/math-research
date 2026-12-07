@@ -2600,3 +2600,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1249 (item 67): R311 (Theorem MV3: vertex-moment expansion; order a^3 = cherries + triangles with 1/sqrt(n) gain for all monotone g); C1249; computation r1249; MILESTONE_B_FILTERS Section 109; notes on ChatGPT round 55 and audit run 79.
 - Round 1250 (item 67): R312 (Lemma RV: fixed-v remainder bound); C1249 revised to the tail; computation r1250; MILESTONE_B_FILTERS Section 110; note on ChatGPT round 56.
 - Round 1251 (item 67): F178 (tail of C1249 false for arbitrary monotone g; high layers need circuit size); computation r1251; OPEN_PROBLEMS C1249 status; MILESTONE_B_FILTERS Section 111.
+- Round 1252 (item 67): R313 (Lemma MONL); F179; C1252; MILESTONE_B_FILTERS Section 112.

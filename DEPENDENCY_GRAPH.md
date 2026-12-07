@@ -729,3 +729,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R311 <- R308 + R309 + LV1 + LV2 (vertex-moment expansion; order a^3 = cherries + triangles). (SPR) for all monotone g <- R311 + C1249; bypasses MC' (R304).
 - R312 <- R311 + LVk; (SPR) for all monotone g <- R311 + R312 + tail of C1249 (v > c log n / log log n).
 - F178: (SPR) = low layers (R311, R312, all monotone g) + high layers (circuit-size dependent; open, average-case monotone clique lower bound at k = Theta(log n)).
+- R313 <- Mobius / inclusion-exclusion; F179; (SPR) <=> R311 + R312 + C1252.

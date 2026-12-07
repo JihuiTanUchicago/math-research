@@ -4419,3 +4419,35 @@ size n^(k/4 + O(1)) on G(n, p) versus G(n, 2p)); the needed version (k ~ log n, 
 matched density) is open and is close to the classical hardness of planted clique for monotone circuits.
 Bearing: direct (negative): identifies that (SPR) splits into a proved low-layer part (R311, R312) and a high-layer part that is an
 average-case monotone clique lower bound; no Fourier route can close it.
+
+## 112. Round 1252 (item 67): approximators and high layers: monomials have none (Lemma MONL, R313), DNFs do (F179); precise high-layer conjecture C1252
+Notation of Section 111: psi_g(K) = mu(g | pairs inside K forced present, others at p'), Dpsi_g its Mobius transform over vertex sets,
+L_v(g) = a^v sum_{|U| = v} Dpsi_g(U), so Pr_planted[g] = sum_v L_v(g) (v = 0 gives psi(emptyset) = phi(p')).
+Lemma MONL (registered as R313). (a) For a monomial T (AND of the pairs E_T, vertex support X_T): psi_T(K) = p'^(|E_T| - |E_T cap E(K)|)
+depends only on K cap X_T, hence Dpsi_T(U) = 0 unless U subset of X_T, and L_v(T) = 0 for v > |X_T|; moreover
+L_v(T) = a^v p'^|E_T| sum_{U subset X_T, |U| = v} sum_{U' subset U} (-1)^(|U| - |U'|) p'^(-e_T(U')).
+(b) For a monotone DNF A = OR_{j in [L]} T_j: Dpsi_A(U) = sum_{nonempty J subset [L]} (-1)^(|J|+1) Dpsi_{T_J}(U), T_J = AND_{j in J} T_j,
+so Dpsi_A(U) = 0 unless U subset of X_J for some J; the layers of A above max_j |X_j| come only from unions of supports.
+(c) For a clique indicator [X] (all pairs of a vertex set X present), sum_{v >= 2} L_v([X]) = E_K p'^(C(|X|,2) - C(|X cap K|, 2)) - p'^C(|X|,2),
+and the part with v >= 3 is at most Pr[|X cap K| >= 3] p'^(C(|X|,2) - C(|X|,2)) <= C(|X|, 3) a^3.
+Proof. (a) The forced pairs that matter are E_T cap E(K) = E_T cap E(K cap X_T); Mobius transform of a function of K cap X_T vanishes
+off subsets of X_T. (b) 1 - prod_j (1 - T_j) = sum_J (-1)^(|J|+1) T_J pointwise, then take conditional expectations and Mobius
+transforms (linear). (c) Direct from (a) with the binomial law of |X cap K|. []
+F179 (approximation method does not kill high layers by width alone). Razborov / Alon-Boppana / Rossman approximators of a monotone
+circuit of size s are ORs of at most L clique indicators (or monomials) of support <= l. By MONL (b) their layers above l do not
+vanish: the union terms T_J reach any support size. Example: CLIQUE_t itself is an OR of C(n, t) clique indicators of support t,
+and its layers up to t are all nonzero; so 'small width implies no high layers' is false, and the high-layer bound must come from
+the NUMBER of terms L (union bounds over J), i.e. from the same counting that makes the approximation method work, not from width.
+What the approximation method must deliver at our scale. For milestone B one needs, for each monotone m of size N^(O(1)) and the slice
+advantage tau / N: an approximator A_m (OR of <= L clique indicators of size <= l) with
+    (i) |Pr_P[m] - Pr_P[A_m]| + |Pr_R[m] - Pr_R[A_m]| <= tau / (2N)   (errors under planted and random at matched density), and
+    (ii) high layers of A_m: N |sum_{v > v_0} L_v(A_m)| <= tau (1 + Delta I(m)) / 2,
+while the low layers of m are handled by R311 / R312 (all monotone g). Standard approximation errors are of order s * (per-gate error)
+with per-gate errors exp(-Omega(l)) only for l of order log n at constant p, so (i) at scale 1/N forces l >= C log n, the regime where
+CLIQUE_t (t = Theta(log n)) is itself a small-width object: the approximator's terms then include t-clique indicators and (ii) is a
+genuine counting statement (how many t-clique indicators a size-N^(O(1)) circuit can 'afford').
+Conjecture C1252 (high layers for polynomial-size monotone circuits). For every monotone circuit m of size N^(O(1)) on the N pairs, p'
+fixed, kappa <= C log n: N |sum_{v > c log n / log log n} L_v(m)| <= tau (1 + Delta I(m)) with tau = (log N)^(o(1)). By R311, R312 and
+Section 111, C1252 is equivalent (up to the low-layer bounds) to (SPR) at milestone-B scale.
+Bearing: direct. The remaining step of (SPR) is isolated as a counting statement about polynomial-size monotone circuits on planted
+cliques of logarithmic size; width-based approximation alone cannot give it (F179).
