@@ -2619,3 +2619,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1266 (item 69): R327 (Lemma LIN); C1266; MILESTONE_B_FILTERS Section 126.
 - Round 1267 (item 69): R328 (Theorem LINB: (H2) for linear bounded-support DNFs, any size); C1266 proved for bounded support; C1267; MILESTONE_B_FILTERS Section 127.
 - Round 1268 (item 69): R329 (Theorem PDB: (H2) for bounded-support bounded-pair-degree DNFs); C1268; MILESTONE_B_FILTERS Section 128.
+- Round 1269 (item 69): F183 (heavy/light split insufficient); C1269 (kernel iteration); MILESTONE_B_FILTERS Section 129.

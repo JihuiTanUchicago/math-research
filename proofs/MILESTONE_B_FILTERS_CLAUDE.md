@@ -4960,3 +4960,23 @@ Calibration. F182's DNF (x_{e0} AND triangle) has pair-degree about n^3 at e0, o
 from one heavy pair. Polynomial-size DNFs may have heavy pairs; the remaining step is to force the heavy pairs (kernels) and apply
 Theorem PDB to the light remainder.
 Bearing: direct. (H2) is now proved for all bounded-support DNFs of bounded pair-degree (any size); open: heavy pairs / kernels.
+
+## 129. Round 1269 (item 69): a heavy/light split with a polynomial threshold does not work (F183); kernel iteration (C1269)
+Attempt. Split the pairs of a polynomial-size bounded-support DNF (L <= N^c terms, term size <= q = C(s, 2)) into heavy pairs (in > d terms;
+at most L q / d of them) and light pairs, apply Theorem PDB (R329) to the families avoiding heavy pairs, and handle a family through a heavy
+pair e by forcing e (R326): with e present and D(W) = 0, the residual DNF D'_e = OR{t - e : e in t} must fail.
+Why it fails (F183). (i) R329's exponent is v_1 = ceil(v_0 / (s(1 + q d))): to keep v_1 >= 4 with v_0 = O(1) one needs d = O(1), but then
+heavy pairs number up to L q / d = N^(c + o(1)). (ii) A heavy pair inside K costs only a^2, and a union bound over the heavy pairs gives
+a^2 L q / d = kappa^2 n^(2c - 2 + o(1)) / d, which is not small unless d >= n^(2c - 2 + Omega(1)), contradicting (i). (iii) Heavy pairs
+inside K are genuinely different: if e is missing in omega, every term through e has e in F_t and is active as soon as its outside part
+is present, so the active family through e can be large; its union, however, is controlled by the in-K parts t_in - omega, which for
+terms with only e inside K is just the two endpoints of e. So the danger is not the number of active terms through e but the number of
+distinct in-K structures they carry, which a pair-degree threshold does not measure.
+Kernel iteration (C1269). For a DNF with term size <= q, call a set S of pairs a kernel of the family T_S = {t : S subset of t}; for the
+union event only the in-K parts matter, so classify active terms by (S_in, S_out) = (t_in, kernel part of t_out). Conjecture C1269: for
+polynomial-size bounded-support DNFs, after forcing the kernel parts of a minimal active family, the residual DNF fails with probability
+at most n^(-C) times the inverse of the number of such families with the same in-K pattern (a 'rich residual or few families' dichotomy,
+iterated at most q times along kernels of increasing size), which gives (H2) for all polynomial-size bounded-support DNFs. This is the
+structure of the hypergraph container / Janson-with-kernels arguments and is a natural joint task.
+Bearing: direct (negative): rules out the cheap extension of R329 and identifies the quantity (distinct in-K patterns per kernel) that
+a proof must control.

@@ -1104,3 +1104,8 @@ weight of minimal repairs).
 R323 bounds Pr[B'] by E_{K,omega}[Pr(D_omega = 0) Pr(union of active >= v_0)]. Too lossy: D = x_{e0} AND (triangle exists) (polynomial size,
 support 5) gives Theta(1) on the right (failure through e0 absent, activity through e0 present), while Pr[B'] <= Pr[G(n,p') triangle-free]
 = exp(-Omega(n^2)). The failure factor must be computed after forcing the outside parts of the active terms (R326, C1265).
+
+## F183 (round 1269): heavy/light split of pairs with a polynomial threshold for (H2) of bounded-support DNFs (item 69)
+R329 needs pair-degree d = O(1) (its exponent is v_0 / (s(1 + C(s,2) d))), but polynomial-size DNFs can have N^(c+o(1)) pairs of degree
+> d; heavy pairs inside K cost a^2 each and cannot be union-bounded (a^2 L C(s,2)/d not small for d = O(1)). The controlling quantity is
+the number of distinct in-K patterns per kernel, not the pair-degree; see C1269.
