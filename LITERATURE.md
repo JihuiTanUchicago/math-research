@@ -602,3 +602,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Rossman, B., CSC2429 lecture notes, Lectures 8-9 (2019), University of Toronto (approximator bound Pr[f(Y)=1] + Pr[f(N)=0] <= 1 + o(1); threshold-density Theorem 15); Cavalar, B. P., Kumar, M. and Rossman, B., Monotone circuit lower bounds from robust sunflowers, Algorithmica 84 (2022) (n^(Omega(k)) for CLIQUE_(k,n), k <= n^(1/3-o(1)), random negatives below the clique threshold). Cited in round 1357 (R399).
 
 - Alon, N. and Boppana, R. B., The monotone circuit complexity of Boolean functions, Combinatorica 7 (1987) 1-22 (standard accounting with colourings as negatives); Blais, E., Canonne, C., Oliveira, I. C., Servedio, R. A. and Tan, L.-Y., Learning circuits with few negations (2015) (Markov-type decomposition, T = O(2^t)). Cited in round 1358 (F203, R400).
+
+- Round 1359: no new reference (Rossman's 'trim(cl(f))' approximators from CSC2429 Lecture 9, as quoted in round 1357).

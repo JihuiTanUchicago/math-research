@@ -871,3 +871,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1357: R397 + (approximation-method bound with delta(k) <= (log n)^(-C), eps_gate = n^(-omega(1))) -> C1317 (R399).
 
 - Round 1358: R295 + R337 + domination -> R400 (PREC1); C1317 <= R400 + one-sided approximation bound with delta(k) <= (log n)^(-C) for Y = G(n,p) + K_k; F203.
+
+- Round 1359: R401 (computation) and F204; C1317 <= R400 + (trimming-based bound on approximator advantage at threshold density, growing k).

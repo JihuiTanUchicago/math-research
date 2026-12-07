@@ -3230,3 +3230,6 @@ Topic check: C1317 reduces to one quantitative question, how the o(1) error term
 
 ## Round 1358 (item 78, round 4/10)
 Topic check: the classical approximation bound is one-sided, and its negatives are denser than its positives, so it cannot be combined with the slice lemma (F203). That is why it does not give many negations. With a dominated planted law (Y = X + K_k) one-sided bounds do suffice (Lemma PREC1, R400), so C1317 must be set in Rossman's dominated threshold-density setting.
+
+## Round 1359 (item 78, round 5/10)
+Topic check: in the dominated threshold-density setting, single terms have tiny advantages. But the classical union bound over approximator terms explodes exactly when per-gate errors become superpolynomially small (F204). C1317 therefore needs Rossman's trimming machinery, quantified for growing k.

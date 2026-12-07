@@ -8807,3 +8807,36 @@ Self-critique:
 1. In the dominated setting Y = N + K_k at Rossman's sparse threshold density, the approximation method's positive side changes (positives are no longer lone cliques). Its delta(k) is the quantity of R399 and is still undetermined.
 2. PREC1 needs f to separate N from N + K_k with constant advantage. At the k-clique threshold density, Pr[N contains a k-clique] <= (e/k)^k (Rossman's union bound), so eta -> 0 as k grows. Fine.
 3. This round's main output is a corrected false lead (F203). That is useful, but item 78 has now spent four rounds re-targeting without a new positive result.
+
+## 220. Round 1359 (item 78, round 5/10): the approximation method in the dominated setting: per-term advantages are tiny, but the union bound over sunflower-sized approximators explodes exactly when the dropped-term error becomes small (F204)
+
+Topic check: in Rossman's dominated threshold-density setting (N ~ G(n, p), p = n^(-2/(k-1)), Y = N + K_k), a single clique-indicator term has advantage a(x) of only 1e-10 to 1e-16. The edge count, the natural benchmark, has advantage of about k^2/n (1e-4 to 1e-7). But the classical accounting needs term size l large enough that dropped terms are rarely present (C(l,2) log(1/p) >> log n, i.e. l >> sqrt(k)). At such l the union bound m * max a(x) over the m = (r l)^l l! sunflower-sized terms is 1e6 to 1e110, i.e. vacuous. Small l keeps the union bound small (1e-4 to 1e-10) but leaves per-gate errors polynomial, not n^(-omega(1)). So the classical accounting cannot give delta(k) <= (log n)^(-C) with superpolynomially small eps_gate for growing k. A structural tool (Rossman's trimming and quasi-sunflowers) is needed, and its error term remains the open quantity of R399.
+
+Computation (experiments/s41/r1359_dominated.py; mpmath; a(x) = sum_(j >= 2) Pr[|X cap K| = j] p^(C(x,2) - C(j,2)) (1 - p^(C(j,2))); sunflower term count m = (r l)^l l! with r = ln n petals):
+
+| n | k | p | edge-count advantage | max_x a(x) | m * max a, l = 3 | l = k/2 | l = k |
+|---|---|---|---|---|---|---|---|
+| 1e6 | 8 | 0.019 | 1.1e-4 | 5.5e-11 | 2.4e-5 | 1.2e-2 | 4.9e10 |
+| 1e6 | 16 | 0.158 | 1.6e-4 | 2.0e-10 | 8.6e-5 | 1.8e11 | 1.4e41 |
+| 1e6 | 32 | 0.41 | 3.4e-4 | 5.9e-10 | 2.5e-4 | 4.0e41 | 7.0e110 |
+| 1e9 | 8 | 0.0027 | 3.1e-7 | 5.6e-17 | 8.1e-11 | 6.3e-8 | 1.3e6 |
+| 1e9 | 16 | 0.063 | 2.6e-7 | 2.3e-16 | 3.2e-10 | 5.2e6 | 1.0e38 |
+| 1e9 | 32 | 0.263 | 4.7e-7 | 7.3e-16 | 1.1e-9 | 3.3e38 | 3.8e110 |
+
+Reading the table:
+- Per-term advantages a(x) are 5 to 9 orders of magnitude below the edge-count advantage. A single clique-indicator term is a poor distinguisher.
+- The dropped-term (AND-gate, positive-side) error at term size l is about the probability that a size-(l+1) clique indicator is present in Y. At threshold density a set of size x is a clique in N with probability p^(C(x,2)) = n^(-x(x-1)/(k-1)). This is superpolynomially small only for x >> sqrt(k), e.g. x = 4 at k = 8 gives n^(-12/7), merely polynomial.
+- At l >= k/2 (the l needed for superpolynomial per-gate error when k grows), the union bound is 1e6 to 1e41 at l = k/2 and up to 1e110 at l = k.
+
+F204 (recorded in FAILED_APPROACHES.md). The classical approximation accounting (union bound over approximator terms for delta, sunflower term counts, dropping terms of size > l) in the dominated threshold-density setting with growing k. Superpolynomially small per-gate error needs l >> sqrt(k). At such l the union bound for delta exceeds 1 by many orders of magnitude, even though each term's advantage is tiny. Conversely, l = O(1) keeps delta small but leaves polynomial per-gate errors, so only polynomial lower bounds follow. Neither regime gives R399's requirement (delta(k) <= (log n)^(-C) with eps_gate = n^(-omega(1))). A non-union treatment of the approximator's advantage is needed: Rossman's trimming and quasi-sunflower machinery, or an analysis exploiting that terms present in Y are mostly also present in N.
+
+What a successful analysis must show (refined C1317). For approximators A = OR of clique indicators of size <= l with l >> sqrt(k), we need P[A(Y) = 1] - P[A(N) = 1] <= (log n)^(-C), uniformly over A in the approximator class. The heuristic is that the advantage of any monotone function of polynomial size is of the order of the edge-count advantage k^2/n. The obstacle is that ORs of many near-present terms can amplify tiny per-term advantages. Trimming (Rossman) removes terms that are too likely to be present, so that the OR is controlled by few 'critical' terms.
+
+Literature: Rossman 2014 (quasi-sunflowers, trimming; constant k), Rossman CSC2429 Lectures 8-9 (approximators of the form trim(cl(f))), Cavalar-Kumar-Rossman 2022 (robust clique-sunflowers, k <= n^(1/3 - o(1))). The approximator definition 'trim(cl(f))' is quoted from the lecture notes. I have not seen how trimming bounds the final advantage.
+
+Bearing on P vs NP. Clarifying: item 78's re-targeted problem C1317 is now located precisely. It needs Rossman-type trimming to control the advantage of approximators at threshold density with growing k, at precision (log n)^(-C). This is a concrete, modest research question in monotone complexity, well below P vs NP.
+
+Self-critique:
+1. The term count m = (r l)^l l! is the classical sunflower bound. Robust-sunflower bounds (ALWZ, Rao) reduce it to about (C log(l) r)^l, which is still exponential in l and does not change the conclusion at l of order k.
+2. The per-term advantage a(x) was maximised over x <= l with K uniform. Terms overlapping each other heavily (as in real approximators) have correlated advantages, which the union bound ignores in the pessimistic direction, so the true advantage may be much smaller. That is exactly what trimming exploits.
+3. Item 78 has now produced a precise target but no positive result in five rounds. The remaining rounds should either attempt a trimming analysis at small parameters by computation, or close the item with an honest assessment.

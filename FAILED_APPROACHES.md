@@ -1202,3 +1202,6 @@ The vertex-Moebius coefficient of a clique-indicator DNF is a signed count of fa
 
 ## F203 (round 1358): one-sided distributional monotone bounds (Alon-Boppana accounting) as input to the slice lemma
 The classical accounting gives P[C(Y)=1] - P[C(N)=1] <= C(l,2)/(k-1) + size eps for a lone k-clique Y and a complete (k-1)-partite N. Naively combined with R295/R337 it would give superpolynomial lower bounds for CLIQUE with up to (1-eps) log2 n negations, contradicting the literature status. The flaw: the bound is one-sided, and N is denser than Y, so even slices can have advantage near -1 (an edge-count threshold). The slice lemma needs two-sided bounds unless Y dominates X (Lemma PREC1, R400). Section 219.
+
+## F204 (round 1359): classical approximation accounting in the dominated threshold-density setting with growing k
+For N ~ G(n, n^(-2/(k-1))) and Y = N + K_k, single clique-indicator terms have advantage 1e-10 to 1e-16 and the edge count about k^2/n. But superpolynomially small per-gate (dropped-term) error needs term size l >> sqrt(k), and at such l the union bound over the (r l)^l l! sunflower-sized terms is 1e6 to 1e110. Small l keeps delta small but leaves polynomial per-gate errors. Neither regime meets R399's requirement; a trimming-type (non-union) analysis is needed. Section 220.
