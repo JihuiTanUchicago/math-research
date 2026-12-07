@@ -7852,3 +7852,43 @@ If V_u contains a vertex x outside S, the terms U and U + x cancel in pairs, so 
 Remarks. (1) No monotonicity is used. (2) The first bound is attained on the test grid (ratio of the exact maximum over 0 <= g <= 1 to the bound: 1). (3) There is no factor 2^s and no factor (1 + B): vertex-juntas on s <= n^epsilon vertices have Newton error at most polylog n^(-(1 - epsilon) v_0), which answers Self-critique 1 of Section 196.
 
 Tests: python3 audits/scripts/audit_r1330_r1336_newton_inc_star_vjunta.py (about 15 s; parts A to F). Reproduced: gamma values and the five examples of Section 192; max-degree tables of Sections 193 (n = 1e3, 1e4, 1e5), 195 (rho) and 196 (n = 200, 1000); K_s table of Section 191 at v_0 = 5. Not rerun: r1330 and r1333 part B (Monte Carlo, numpy absent in this run), n = 1e6 and n = 5000 rows, v_0 = 7 column of Section 191.
+
+## 198. Round 1338 (item 76, round 4/10): ORs of subset clique events (computation, R381): the per-hit steepness 2^(C(j,2)) is paid by the multi-hit probability (rt/n)^j
+
+Topic check: ORs of rare clique events [S_j contains K_r], at constant probability and polynomial size, keep the Newton ratio small: at most 4.0 at v_0 = 5 (n = 200) and below 0.33 for n >= 1000, decaying in n. Planting j vertices of S_j at once multiplies the chance of a K_r by 2^(C(j,2)), but j planted vertices land in the same t-set with probability about (kt/n)^j. The degree->= v_0 part of the profile is therefore of relative size (r/n)^(v_0) 2^(C(v_0,2)), a constant times n^(-v_0): the VJUNTA mechanism. No F-entry.
+
+Construction. m = OR_(j <= M) [S_j contains K_r], S_j uniform t-subsets, M = ln 2 / (C(t, r) 2^(-C(r,2))) (Pr[m] about 1/2 in the Poisson model). r is the largest value with M <= n^2. The circuit size is about M C(t, r) = ln 2 * 2^(C(r,2)), polynomial iff r = O(sqrt(log n)). Poisson model:
+    Lambda(i) = M E_rr[ sum_j C(rr, j) C(t - rr, r - j) p^(C(r,2) - C(j,2)) ],   rr = |V_i cap S_j| ~ Hypergeom(n, t, i).
+
+Computation (experiments/s41/r1338_subset_cliques.py; mpmath 60 digits; k = round(2 ln n)):
+
+| n | t | r | size | a(k) - a(0) | I | N\|err\|/(1+I), v_0 = 5 | v_0 = 7 |
+|---|---|---|---|---|---|---|---|
+| 200 | 5 | 5 | 7.1e2 | 0.0116 | 6.9 | 0.053 | 1.5e-3 |
+| 200 | 11, 14 | 7 | 1.5e6 | 0.0293 | 14.6 | 1.45 | 0.055 |
+| 200 | 21 | 8 | 1.9e8 | 0.0447 | 19.4 | 4.01 | 0.694 |
+| 1000 | 7 | 6 | 2.3e4 | 1.0e-3 | 10.4 | 0.014 | 2.4e-5 |
+| 1000 | 32 | 10 | 2.4e13 | 3.3e-3 | 31.2 | 0.323 | 0.031 |
+| 5000 | 9 | 8 | 1.9e8 | 1.1e-4 | 19.4 | 2.0e-3 | 3.8e-6 |
+| 5000 | 71 | 12 | 5.1e19 | 2.6e-4 | 45.7 | 0.014 | 2.1e-4 |
+
+At fixed n the ratio grows with r (through 2^(C(v_0,2))-type constants and the influence), but at fixed r it falls by about n^(-1) per factor of 5 in n. The worst case (n = 200, r = 8) has circuit size 1.9e8 > n^3, near the polynomial boundary for this n.
+
+**Observation R381 (PENDING AUDIT).** For ORs of subset clique events at constant probability, the clique-size profile is, in the Poisson model, a sum over j of hypergeometric terms with weights 2^(C(j,2)). Its part of degree >= v_0 in i has relative size O((rk/n)^(v_0) 2^(C(v_0,2))). Hence N|err|/(1+I) = O(r^(v_0) 2^(C(v_0,2)) k^(v_0) n^(2 - v_0) / I) up to the Poisson error. This is polylog n^(2 - v_0) for r = O(sqrt(log n)) (polynomial size) and v_0 constant, and it decays for v_0 >= 3.
+
+Combined picture of item 76 so far (rounds 1335-1338). Every polynomial-size monotone family examined has a clique-size profile whose degree->= v_0 part is suppressed by (k t/n)^(v_0) or by (k/s)^(v_0) with s >= sqrt(n/polylog):
+- vertex-juntas (R379);
+- deep-tail thresholds (R379 computation);
+- ORs of rare degree events (R380);
+- ORs of subset clique events (R381);
+- per-vertex and two-level statistics (R376).
+The two suppression mechanisms are locality (few planted vertices hit any bounded structure) and tail slope (global statistics respond on the scale sqrt(n)). Conjecture C1311 (locality-or-spread dichotomy, a mechanism for C1310): for every polynomial-size monotone m at constant density, each contribution to a-bar(i) of degree >= v_0 in i either comes from structures of size t hit by v_0 planted vertices (weight (kt/n)^(v_0) times polylog steepness) or from statistics of spread >= sqrt(n / polylog) (weight (k^2/s)^(v_0/2)).
+
+Literature: Poisson approximation for clique counts near the clique number (Bollobas-Erdos 1976; Barbour-Holst-Janson Ch. 2); the polynomial-size constraint r = O(sqrt(log n)) is elementary.
+
+Bearing on P vs NP. Consistency plus a candidate mechanism: the steepest local events available to polynomial-size circuits at constant density (clique events inside small subsets) are suppressed by the multi-hit probability. C1311 states the dichotomy that would prove C1310, and it is non-circular (it bounds high-order differences, not the advantage).
+
+Self-critique:
+1. The Poisson model for K_r counts near the clique number of G(t, 1/2) is poor (counts are far from Poisson there, and different S_j share vertices). The computed ratios are model values, not exact.
+2. The table shows the ratio increasing with r at fixed n. For r = C sqrt(log n) with a large constant C, 2^(C(v_0,2)) is fixed but the influence and k^(v_0) factors may combine badly at moderate n; the asymptotic decay n^(2 - v_0) may set in late.
+3. C1311 is a description of the examples, not a theorem. Circuits mixing local and global statistics (AND of a rare local event with a global threshold) are the natural next test.

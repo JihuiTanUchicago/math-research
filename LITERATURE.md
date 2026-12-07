@@ -560,3 +560,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Friedgut, E., Boolean functions with low average sensitivity depend on few coordinates, Combinatorica 18 (1998) 27-35. Cited in round 1336 (F198).
 
 - Barbour, A. D., Holst, L. and Janson, S., Poisson Approximation (Oxford 1992), Ch. 2. Cited in round 1337 for the independence model of R380.
+
+- Round 1338: Bollobas, B. and Erdos, P. (1976) and Barbour-Holst-Janson (1992) for clique counts near the clique number; no new reference.

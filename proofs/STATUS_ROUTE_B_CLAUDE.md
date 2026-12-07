@@ -3167,3 +3167,6 @@ Topic check: exact vertex-juntas have polynomial profiles (R379), and rare-event
 
 ## Round 1337 (item 76, round 3/10)
 Topic check: ORs of many rare steep events at constant probability keep the Newton ratio bounded (R380), because the hitting probability t/n and the tail steepness of order t^(-1/2) trade off. The remaining OR-type danger is clique events inside subsets, whose steepness grows with the clique size.
+
+## Round 1338 (item 76, round 4/10)
+Topic check: ORs of subset clique events are suppressed by the multi-hit probability (R381). All families tested in item 76 follow one dichotomy (locality or spread), stated as C1311, a non-circular mechanism for C1310. Next test: mixed local-global circuits.
