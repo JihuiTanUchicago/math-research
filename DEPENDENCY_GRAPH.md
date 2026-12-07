@@ -929,3 +929,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1410: R452 + canonical charging -> R453 (SHARE): fan-out above the leaves costs only nu; C1338 (product of witness counts, leaves read-once) + R450 + R443 -> C1336 for leaf-read-once circuits (conditional).
 - Round 1411: R453 + R450 -> R454 (LEAF): leaf sharing costs nu_sh; labeling of R452/R453 corrected (double switches through one leaf are small); C1339 (correlation factor gamma of overlapping supports) remains.
 - Round 1412: R454 + Harris -> R455 (GAMMA): (L') removed; ceiling small <= 2 rho* ln(1/beta) prod (nu + nu_sh) gamma/(1-m)^A; C1340 (per-level factors n^(o(1))) -> C1336 -> S >= n^(Omega(log n)) (conditional).
+- Round 1413: R437 (PIV, leaf level) + R455 -> R456 (NU, INF): depth-free small-switch ceiling rho* gamma w (1 - beta); F226 (product ceiling geometric); C1341 (leaf-level pivotal expansion) replaces C1340.

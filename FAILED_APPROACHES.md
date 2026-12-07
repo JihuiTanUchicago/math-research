@@ -1366,3 +1366,7 @@ A switch with both inputs off in X can be caused by one leaf feeding both inputs
 
 ## Note (round 1412): expecting overlapping supports to inflate the correlation factor
 Measured gamma = P[f, g sw]/(P[f] P[g sw]) decreases with overlap (0.70 to 0.88 at o = 3 versus about 1 at o = 0): an overlapping leaf on in X tends to turn g on in X, which forbids the switch. The Janson-type bound of R455 is an over-estimate here. Section 273.
+
+
+## F226 (round 1413): multiplicative per-level ceiling for the small-switch part (R451-R455 chained over depth)
+By Lemma NU each level with gates on with constant probability costs a factor 1 + Omega(mu); over the depth of a general circuit the product is not n^(o(log n)). Data (depth 3 to 9): the product ceiling grows geometrically (small/B falls to 0.03-0.07) while the small part stays flat. Lesson: charge at the leaf (Lemma INF, depth-free). Section 274; R456.

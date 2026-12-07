@@ -10872,3 +10872,37 @@ Self-critique:
 1. In (iv) the event 'partner and sibling on' is an increasing function of many leaves; its near part may be much larger than a single-leaf Delta, and this was not measured.
 2. The product over levels in the displayed ceiling assumes the per-level factors multiply; correlations between levels were not analysed.
 3. C1340 needs the factors to be close to 1 over Theta(log n) levels; a constant factor 1.4 per level would give n^(Theta(1)), harmless, but a polylog factor per level gives (log n)^(log n) = n^(log log n), still fine, while anything n^(Omega(1)) per level would be fatal.
+
+
+## Section 274 (round 1413, item 83 round 9/10): the product-of-levels ceiling grows geometrically with depth (F226); a depth-free replacement: Lemma INF, small <= rho* gamma E[number of on output-pivotal leaves] (R456, C1341)
+
+Part (1): per-level witness count (Lemma NU, part of R456, proved). For an OR of gates with indicators I_1..I_r, N = sum I_i, mu = E N, Delta' = sum over ordered pairs i != j of P[I_i I_j]: by Cauchy-Schwarz P[N >= 1] >= mu^2/(mu + Delta'), hence nu = E[N | N >= 1] <= 1 + Delta'/mu. Splitting Delta' into independent pairs (at most mu^2) and dependent pairs (Delta, pairs sharing an edge): nu <= 1 + mu + Delta/mu. So nu = 1 + n^(-Omega(1)) needs both mu = n^(-Omega(1)) (the OR is rarely on) and Delta/mu = n^(-Omega(1)) (each gate's dependent neighbours are on with conditional probability n^(-Omega(1)) in total). Gates on with constant probability have nu >= 1 + Omega(mu), a constant factor.
+
+Part (2): computation (experiments/s41/r1413_deep.py; layered shared circuits, leaf pool 40 (l = 3), P pairs of levels AND(fan-in 2)/OR(fan-in 3), width 30, depth 2P + 1; 400 samples per row). B = 2^P rho* ln(1/beta) prod nu_i (product ceiling); INF = sum over leaves of P[leaf switches] P[leaf pivotal in X]; E#on-piv = E[number of leaves on in X and output-pivotal].
+
+| n | k | P | beta | adv | small | rho* | nu per OR level | prod nu | B | small/B | INF | small/INF | E#on-piv |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 24 | 5 | 1 | 0.160 | 0.087 | 0.077 | 0.206 | 1.13 | 1.13 | 0.850 | 0.09 | 0.109 | 0.71 | 0.52 |
+| 24 | 5 | 2 | 0.415 | 0.145 | 0.133 | 0.186 | 1.13, 1.24 | 1.41 | 0.925 | 0.14 | 0.151 | 0.88 | 0.82 |
+| 24 | 5 | 3 | 0.590 | 0.185 | 0.150 | 0.214 | 1.14, 1.29, 1.56 | 2.31 | 2.090 | 0.07 | 0.176 | 0.85 | 0.94 |
+| 24 | 5 | 4 | 0.787 | 0.150 | 0.120 | 0.209 | 1.12, 1.25, 1.56, 1.93 | 4.23 | 3.381 | 0.04 | 0.130 | 0.92 | 0.64 |
+| 32 | 5 | 1 | 0.398 | 0.095 | 0.092 | 0.154 | 1.05 | 1.05 | 0.299 | 0.31 | 0.104 | 0.89 | 0.62 |
+| 32 | 5 | 4 | 0.885 | 0.080 | 0.058 | 0.161 | 1.06, 1.15, 1.26, 1.66 | 2.57 | 0.810 | 0.07 | 0.056 | 1.03 | 0.32 |
+| 32 | 6 | 1 | 0.318 | 0.090 | 0.090 | 0.133 | 1.07 | 1.07 | 0.326 | 0.28 | 0.086 | 1.05 | 0.70 |
+| 32 | 6 | 3 | 0.885 | 0.098 | 0.080 | 0.146 | 1.06, 1.10, 1.31 | 1.52 | 0.217 | 0.37 | 0.061 | 1.31 | 0.38 |
+| 32 | 6 | 4 | 0.895 | 0.052 | 0.040 | 0.148 | 1.08, 1.15, 1.44, 1.86 | 3.35 | 0.879 | 0.05 | 0.048 | 0.83 | 0.32 |
+
+(12 rows in the script output.) nu grows with the level (1.05 to 1.98: upper OR gates are on more often, as Lemma NU predicts), the product of the nu_i and the factor 2^P grow geometrically, and the ratio small/B falls to 0.03 to 0.07 at P = 4: the product ceiling becomes geometrically loose, while the actual small part does not grow with depth.
+
+F226 (recorded in FAILED_APPROACHES.md). The multiplicative per-level ceiling of R451-R455 (prod over AND levels of (nu_i + nu_sh,i) gamma_i times fan-in factors) as a route to C1336 for deep circuits: the factors are at least 1 + Omega(mu_i) on every level where gates are on with constant probability (Lemma NU), so over the depth of a general circuit (which can be far larger than log n) the product is not n^(o(log n)); the data show geometric growth of the ceiling but a flat small part. Lesson: charge at the leaf, not along the path.
+
+Lemma INF (R456, proved under disjoint leaf supports; with overlap up to a factor gamma_INF). Call a leaf ell pivotal in X if C(X with ell set to 1) = 1 and C(X with ell set to 0) = 0. (i) A small output switch (some single switching leaf, flipped alone, turns the output on) implies that some switching leaf is pivotal in X, so small <= sum_ell P[ell switches, ell pivotal in X] (exact union bound). (ii) Pivotality of ell does not depend on ell, so under disjoint leaf supports the two events are independent and small <= sum_ell P[ell switches] P[ell pivotal] <= rho* sum_ell q_ell P[ell pivotal] = rho* E[number of leaves on in X and pivotal]. (iii) Leaves that are on and pivotal lie in every leaf-certificate of C(X) = 1, so E[# on pivotal leaves] <= w (1 - beta), w = maximum over X with C(X) = 1 of the size of a smallest leaf-certificate. (iv) Hence small <= rho* gamma_INF w (1 - beta), with no dependence on depth, fan-out or witness counts; measured gamma_INF = small/INF lies in 0.71 to 1.31 and E[# on pivotal leaves] in 0.32 to 0.94, flat in depth.
+
+C1341 (replaces C1340). Leaf-level pivotal expansion: for approximated circuits at threshold density, adv <= sum_(t >= 1) (rho* gamma)^t E[N_t], N_t = number of t-sets of leaves that are jointly but not singly pivotal in X; the t = 1 term is Lemma INF; and for circuits of size S <= n^(O(log n)) the terms with t <= l/2 are at most n^(-Omega(t)) while the terms with t > l/2 are bounded by the Razborov-type capacity of R450.
+
+Bearing on P vs NP. Partial, and a simplification: the small-switch ceiling no longer needs any per-level analysis; it is rho* times the expected number of on pivotal leaves, which is at most the certificate size. The open part is now a single expansion over the number of jointly switching leaves (C1341), the leaf-level form of PIV (R437).
+
+Self-critique:
+1. Lemma INF is a bound in terms of the certificate size w; for approximated circuits with many leaves, w can be large, and w was not bounded.
+2. gamma_INF exceeded 1 in four rows (up to 1.31); with overlapping supports the independence in (ii) fails and only the measured factor is available.
+3. C1341 is essentially the leaf-level pivotal expansion; whether its higher terms are controlled by circuit size is the original difficulty in another form.
