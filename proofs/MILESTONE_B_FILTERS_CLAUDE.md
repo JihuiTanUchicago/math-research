@@ -5715,3 +5715,37 @@ Bearing. Direct: for degree-threshold functions the signed tail C1282 reduces to
 weights (order kappa^2 / n), and (ii) configurations with more than v_0 / 2 critical vertices in K. Both are quantitatively small in the
 milestone-B regime; making (i) and (ii) rigorous gives C1284. The mechanism is algebraic (binomial theorem in the threshold), which
 suggests looking for the same structure in general circuits: the dependence of a gate's value on a vertex through a count statistic.
+
+## 147. Round 1287: thresholds of polynomial count statistics (Lemma GEO-Phi, R344); the triangle-count threshold
+
+Lemma GEO-Phi (R344). Let Phi(U) = sum_T c_T [T inside U] be a polynomial count statistic on subsets U of K, with nonnegative integer
+c_T and monomial vertex sets T of size <= t, and f_r(U) = [Phi(U) >= r]. For every lambda != 1,
+    sum_{r >= 1} lambda^(r - 1) f_r(U) = (lambda^(Phi(U)) - 1)/(lambda - 1),
+and every Moebius coefficient of the right side on a set S with |S| >= v_0 is O(|lambda - 1|^(ceil(v_0 / t) - 1)) (constants depending on
+the c_T, the number of monomials and v_0). Hence for geometric threshold weights the weighted U-expansion tail is
+O(|lambda - 1|^(ceil(v_0 / t) - 1)); at lambda = 1 (unweighted sum over r up to max Phi) it is exactly 0 once v_0 > t.
+Proof. lambda^(Phi(U)) = prod_T (1 + (lambda^(c_T) - 1)[T inside U]); expanding, the coefficient of [S inside U] is
+sum over families F of monomials with union S of prod_{T in F} (lambda^(c_T) - 1), and each factor is O(|lambda - 1|). A family with union S
+has at least ceil(|S| / t) members. Subtracting 1 removes the empty family and dividing by lambda - 1 lowers the order by one. The
+Moebius transform of [S inside U] is delta_S. At lambda = 1 the right side is Phi(U), a combination of monomials of size <= t. []
+Lemma GEO (R343) (a) is the case Phi(U) = [x in U] c_x(U), where the monomials {x, a} share x and the exponent improves to v_0 - 2.
+Computation (B) (experiments/s41/r1287_triangle_tail.py): random Phi on |K| = 8 with 12 monomials of size <= t, fitted exponent of
+|Tail| between lambda - 1 = 1e-3 and 1e-4: t = 2: 1.004, 2.004, 2.009, 3.005 for v_0 = 4, 5, 6, 7 (predicted 1, 2, 2, 3); t = 3: 1.004,
+1.007, 1.019, 2.006 (predicted 1, 1, 1, 2). The exponent ceil(v_0 / t) - 1 is attained.
+
+Triangle-count threshold. For g = [#triangles >= theta], given (W, K) with g(W) = 0, f(U) = g(W + E(U)) = [Phi(U) >= r] with
+r = theta - #tri(W) and Phi(U) = number of triangles whose missing pairs M all lie in E(K), counted when V(M) inside U (monomial size
+t <= 3). The threshold r is distributed like theta minus the triangle count, whose law is locally smooth on the scale of its standard
+deviation (order n^2 for G(n, 1/2)), so consecutive weights have ratio 1 + O(1/n^2) near theta, and by R344 the signed tail is
+O(n^(-2 (ceil(v_0/3) - 1))) relative to the absolute tail, up to the non-geometric correction. Computation (A) (same script, n = 40,
+kappa = 4, 3000 samples each, theta one above the median):
+    v_0 = 4: N E[tail] = -10.92 (se 18.3), N E|tail| = 147.2;   v_0 = 5: 21.06 (se 44.8), 289.9;   v_0 = 6: -5.98 (se 36.1), 211.9.
+In all three the signed tail is consistent with 0 while the absolute tail is 5 to 15 standard errors away from 0.
+
+Bearing. Direct: the cancellation mechanism of items 70/71 is not special to degrees: any monotone function that is a threshold of a
+polynomial count statistic with a locally smooth law (degree, subgraph counts) has a signed tail of order (local ratio - 1)^(ceil(v_0/t) - 1).
+This is the class of 'sharp threshold of a smooth count' functions, which is exactly where F187 and F188 broke the repair-event bounds.
+What remains for general circuits is a structural statement: express g(W + E(U)) on subsets of K as a threshold of a count statistic whose
+threshold law (over W) is smooth, or reduce to such functions. Literature: (lambda^Phi - 1)/(lambda - 1) as a generating function of
+thresholds is elementary; smoothness of subgraph-count laws is classical (local limit theorems for subgraph counts: Gilmer and Kopparty,
+'A local central limit theorem for triangles in a random graph', 2016; Berkowitz 2018 for general subgraph counts).

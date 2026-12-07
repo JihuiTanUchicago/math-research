@@ -522,3 +522,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1276 (R336, C1276): FKG/Harris for exponential moments of increasing functions (E exp(-X) <= ... via positive association) is the candidate tool for C1276.
 - Round 1277 (F185, C1277): no new literature.
 - Round 1278 (F186, C1278): no new literature.
+- Gilmer, J. and Kopparty, S., A local central limit theorem for triangles in a random graph (Random Structures & Algorithms, 2016); Berkowitz, R., local limit theorems for subgraph counts (2018). Used in round 1287 (Section 147) for the smoothness of the threshold law of subgraph-count thresholds.

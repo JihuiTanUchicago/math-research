@@ -765,3 +765,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Item 70 closed (round 1284). C1282 for degree-threshold functions <- C1283 (Moebius support of degree-type functions); evidence r1284.
 - R342 (Lemma CSV) <- Moebius product structure + threshold Moebius transform; C1282 for max degree <- R342 + C1284 (several critical vertices).
 - R343 (Lemma GEO) <- binomial theorem + R342; C1282 for degree thresholds <- R343 + C1284 (refined).
+- R344 (Lemma GEO-Phi) <- binomial expansion of lambda^Phi; C1282 for subgraph-count thresholds <- R344 + local CLT (Gilmer-Kopparty, Berkowitz); C1282 in general <- R344 + C1285 (structural reduction).
