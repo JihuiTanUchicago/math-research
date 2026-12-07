@@ -3401,3 +3401,6 @@ Topic check: item 83 separated the cheap background switches from Razborov-type 
 
 ## Round 1415 (item 84, round 1/10)
 Topic check: the advantage of a monotone circuit now has an exact expansion by the number of input pieces that must switch together, and in test circuits each extra piece costs a factor of about 10 (R458). The open part is a counting statement: the number of minimal jointly pivotal piece sets must not grow faster than about n^2 per extra piece in small circuits (C1342).
+
+## Round 1416 (item 84, round 2/10)
+Topic check: weighting the expansion correctly turns it into a count of minimal ways to switch the output off among present input pieces, at most W^t for certificate size W (R459). It also exposes that the disjoint-support hypothesis used in the last rounds only covers circuits that cannot detect anything (F227), so the whole difficulty is the correlation of overlapping pieces (C1343).

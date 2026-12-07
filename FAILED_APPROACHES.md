@@ -1377,3 +1377,7 @@ The step sum_j P[AND_j(X)] <= ln(1/beta) used Harris in the wrong direction (aud
 
 
 ## Note (round 1415): none new; Lemma EXP (R458) needs vertex-disjoint supports for the negative-association step.
+
+
+## F227 (round 1416): vertex-disjoint leaf supports as a working hypothesis (R458, R459)
+With pairwise vertex-disjoint supports of size m there are at most n/m leaves, so the union bound already gives adv <= n^(-1+o(1)) p^(-1) -> 0; every detecting circuit has leaves sharing vertices. Results proved under this hypothesis concern circuits with vanishing advantage. Lesson: do the expansion with overlapping supports (C1343). Also refuted: E[N_t] <= (S d)^t (threshold circuits have N_t = C(NL, t) at size O(t NL)). Section 277; R459.

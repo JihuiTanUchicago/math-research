@@ -10977,3 +10977,36 @@ Self-critique:
 1. Vertex-disjoint supports are far stronger than real circuits allow; with shared vertices the negative-association step fails and a factor per set is needed.
 2. N_t is counted among leaves, and the leaves of an approximated circuit (approximators of lower gates) are not given in advance; the expansion must be applied to a fixed leaf layer, which was not specified for general circuits.
 3. The circuits are tiny (S <= 150, n <= 32) and the measured t = 3 probability is zero at this sample size, so the geometric decay is seen only in the computed terms.
+
+
+## Section 277 (round 1416, item 84 round 2/10): Lemma KILL: the expansion terms are rho*^t times minimal kill sets of on leaves, at most W^t (1 - beta); the vertex-disjoint hypothesis of EXP is vacuous (R459, F227, C1343)
+
+Answer to task (1): the form E[N_t] <= (S d)^t is the wrong normalization. Counterexample: a monotone threshold-t circuit of NL leaves has size O(t NL) but N_t = C(off leaves, t), so N_(t+1)/N_t is of order NL/t, linear in S, and A is recovered from its certificate path only at cost S^(t d). The correct normalization weights each set by the leaf probabilities, as follows.
+
+Lemma KILL (R459, proved under vertex-disjoint supports as in R458). (i) Re-weighting: with leaves independent (disjoint supports), P[A off in X] prod_(ell in A) q_ell/(1 - q_ell) = P[A on in X], so sum_A P[A minimal jointly pivotal in X] prod_(ell in A) q_ell/(1 - q_ell) = E[M_t(X)], where M_t(X) is the number of t-sets A of leaves on in X such that C(X with A switched off) = 0 and no proper subset of A suffices (minimal kill sets). Hence the t-th term of EXP equals at most rho*^t E[M_t(X)], and M_t(X) = 0 unless C(X) = 1. (ii) Minimal kill sets are minimal transversals of the family of leaf-certificates of C(X) = 1; by the standard branching argument (pick a certificate not yet hit, branch on its leaves), the number of minimal transversals of size t is at most W^t, W = maximum over leaf configurations Z with C(Z) = 1 of the minimum size of a leaf-certificate. (iii) Therefore adv(C) <= sum_t (rho* W)^t P[C(X) = 1] <= (1 - beta) rho* W/(1 - rho* W), independent of size and depth.
+
+F227 (recorded in FAILED_APPROACHES.md). The vertex-disjoint hypothesis of Lemma EXP (R458) and KILL (R459) is vacuous for detection: with pairwise vertex-disjoint supports of size m there are at most n/m leaves, so already the union bound gives adv <= (n/m) max_ell P[ell switches] = n^(-1+o(1)) p^(-1) -> 0 at threshold density; in particular every circuit that detects the planted clique with constant advantage must have leaves sharing vertices. Edge-disjoint supports (R451-R455) allow up to about n^2/m^2 leaves and are not vacuous in this crude sense. Lesson: the expansion must be carried out with overlapping supports; the negative-association step is the one to replace, and KILL (ii) is the structure to keep.
+
+Computation (2) (experiments/s41/r1416_growth.py; circuits of r1415 with 30 leaves, depth 5, widths 10 to 80; 120 samples):
+
+| n | k | width | S | P[C(X)=0] | E[N_1] | E[N_2] | E[N_3] | N_2/N_1 | N_3/N_2 | term_1 | term_2 | term_3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 24 | 5 | 10 | 70 | 0.77 | 1.21 | 2.14 | 1.54 | 1.77 | 0.72 | 0.117 | 0.020 | 0.0015 |
+| 24 | 5 | 20 | 110 | 0.63 | 2.12 | 3.18 | 2.26 | 1.50 | 0.71 | 0.184 | 0.020 | 0.0010 |
+| 24 | 5 | 40 | 190 | 0.47 | 2.36 | 4.18 | 4.22 | 1.77 | 1.01 | 0.226 | 0.037 | 0.0035 |
+| 24 | 5 | 80 | 350 | 0.17 | 1.02 | 2.83 | 4.10 | 2.76 | 1.45 | 0.077 | 0.015 | 0.0016 |
+| 32 | 5 | 10 | 70 | 0.85 | 1.38 | 3.00 | 2.07 | 2.17 | 0.69 | 0.055 | 0.005 | 0.0001 |
+| 32 | 5 | 20 | 110 | 0.77 | 1.92 | 4.64 | 1.66 | 2.42 | 0.36 | 0.082 | 0.008 | 0.0001 |
+| 32 | 5 | 40 | 190 | 0.58 | 1.90 | 6.38 | 8.80 | 3.36 | 1.38 | 0.106 | 0.016 | 0.0009 |
+| 32 | 5 | 80 | 350 | 0.60 | 3.07 | 12.07 | 19.73 | 3.93 | 1.63 | 0.137 | 0.025 | 0.0017 |
+
+The growth ratio N_2/N_1 increases with S: at n = 32 from 2.2 to 3.9 for a fivefold increase of S (about S^0.37), N_3/N_2 from 0.7 to 1.6; at n = 24 the trend is weaker and confounded by beta falling to 0.17. Sublinear growth in S, consistent with KILL (the relevant bound is W, not S).
+
+C1343 (replaces C1342). Overlapping-support KILL: for monotone circuits with l-clique-OR leaves at threshold density, adv <= (1 - beta) sum_t (rho* gamma_t W)^t, with gamma_t the correlation factor of t switching leaves that share vertices with K (replacing negative association); consequently a circuit detecting with constant advantage needs W >= n^(2-o(1)) p/gamma leaves in some minimal certificate, and the open question becomes whether approximated circuits of size n^(O(log n)) can have such certificates while keeping gamma_t = n^(o(t)).
+
+Bearing on P vs NP. Structural: it shows that all disjoint-support results of items 83-84 concern circuits with vanishing advantage (F227), so the real difficulty sits entirely in the correlation of overlapping leaves; at the same time KILL turns the expansion into a certificate-size statement, which is the form in which the overlapping case should be attacked.
+
+Self-critique:
+1. KILL is proved only in the vacuous vertex-disjoint setting; its overlapping version C1343 is where all the content is.
+2. W is a maximum over all leaf configurations, including false positives of an approximated circuit, so it may be large for reasons unrelated to cliques.
+3. The growth-ratio data mix changes of S with changes of beta; a controlled experiment at fixed beta was not done.
