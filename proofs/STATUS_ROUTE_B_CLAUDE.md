@@ -3299,3 +3299,6 @@ Topic check: duplicating a gate inflates any influence measured over gate inputs
 
 ## Round 1381 (item 80, round 7/10)
 Topic check: on a graph circuit whose distinct gates share edges, every order-independent charge was nonnegative and their sum equalled the total, although the independent-gate predictions were off by up to a factor 52 (R423). A coupling argument valid for every joint law bounds the absolute charges by twice the probability that planting the clique changes some error indicator (R424), which is the quantity C1323' must now control.
+
+## Round 1382 (item 80, round 8/10)
+Topic check: under the planted coupling the absolute order-independent charges equal the total plus twice the share lost by already-active gates when others switch on, which vanishes for complement-type remainders (R425). A single approximated gate is flipped by the planted clique with probability equal to its advantage, polynomially small at threshold density; the remaining obstruction is substitution among very many distinct gates.

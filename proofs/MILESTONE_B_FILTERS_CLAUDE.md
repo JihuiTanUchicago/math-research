@@ -9782,3 +9782,31 @@ Self-critique:
 1. One circuit family (six ANDs over four triangle ORs, constant k = 6, n = 60); the nonnegativity of all charges may come from the symmetric construction rather than from correlation in general.
 2. COUP's bound 2 P[flip] is attained only when flips change R(g) - R(0) by a lot; for the instance above the true sum (0.05 to 0.09) was not compared with P[flip], which was not measured.
 3. For approximation errors the relevant g_i are error indicators (true gate value minus approximator), which are not increasing functions of the graph in general; COUP applies verbatim only when the approximators are 0 or 1, as in all instances so far.
+
+
+## Section 243 (round 1382, item 80 round 8/10): the weighted coupling bound and single-gate flip probabilities (R425)
+
+Lemma WCOUP (R425, proved). Under the monotone coupling of the dominated law (Y = X plus the planted clique; increasing gates, so g(Y) >= g(X)), let u_i(g) = g_i T_i(g_(-i)) >= 0, so that sum_i u_i(g) = R(g) - R(0) pointwise (R424). Since phi'_i = E[u_i(g(Y)) - u_i(g(X))] and |z| = z + 2 z^- ,
+  sum_i |phi'_i| <= E[ sum_i |u_i(Y) - u_i(X)| ] = (adv(m) - adv(A~)) + 2 E[ sum_i (u_i(X) - u_i(Y))^+ ].
+The extra term counts only losses of share by gates that were already on, caused by other gates switching on; it is 0 for complement remainders (each u_i is increasing in the other gates), so there sum |phi'| equals the total for every joint law. It is at most E[(R(g(X)) - R(0)) 1{g(X) != g(Y)}] <= P[g(X) != g(Y)], so WCOUP implies COUP.
+
+Computation (experiments/s41/r1382_wcoup.py; the R423 instance at low overlap, n = 60, k = 6, threshold density, M = 40000 coupled samples X -> Y; u tables exact over the 64 gate patterns):
+
+| R | total | sum |phi'| | WCOUP bound (extra term) | COUP bound 2 P[flip] |
+|---|---|---|---|---|
+| OR | 0.0822 | 0.0822 | 0.2158 (0.0668) | 0.3769 |
+| AND | 0.0333 | 0.0333 | 0.0333 (0) | 0.3769 |
+| MAJ (3 of 6) | 0.0876 | 0.0876 | 0.1161 (0.0143) | 0.3769 |
+
+P[g(X) != g(Y)] = 0.188, per-gate flip probabilities 0.058 to 0.061 (sum 0.357). WCOUP is exact for the AND remainder and loses a factor 2.6 (OR) and 1.3 (MAJ); COUP loses 4.3 to 11.
+
+Single-gate flip probability (proved identity, plus estimate). For an increasing gate g under the monotone coupling, P[g(X) != g(Y)] = E[g(Y) - g(X)] = adv(g). For g = f_1 AND f_2 with f_i spread ORs of l-cliques (P_X[f_i] = q_f), first order gives adv(g) about 2 q_f (1 - q_f) ln(1/(1 - q_f)) rho(l), with rho(l) the relative advantage of one l-clique (R421). Check: n = 60, l = 3: predicted 0.35 x 0.177 = 0.061, measured 0.058 to 0.061; n = 120: predicted 0.35 x 0.057 = 0.020, measured 0.017 (R414). Asymptotically at threshold density rho(l) is about C(l,2)(k/n)^2/p, e.g. 1e-34 at n = 2^64, k = ln n, l <= 3k/4: single approximated gates are flipped by the planted clique with polynomially small probability.
+
+Consequence for C1323'. Through COUP and a union bound, sum |phi'| <= 2 sum_d adv(h_d) over distinct gates, which is small only if the number of distinct approximated gates is below about 1/rho(l), polynomial in n; for circuits with n^(ln n) distinct gates the union bound fails and the weighted extra term of WCOUP (share lost by active gates when others switch on, i.e. substitution) is what must be controlled. Complement-type structure costs nothing beyond the total.
+
+Bearing on P vs NP. Structural: the order-independent budget equals the total plus twice an explicit substitution loss under the planted coupling; the only obstruction to C1323' left is substitution among very many distinct gates each flipped with polynomially small probability.
+
+Self-critique:
+1. Only the low-overlap instance was measured under the coupling; the high-overlap instance and deeper remainders were not.
+2. The first-order formula for adv(f_1 AND f_2) ignores the correlation of f_1 and f_2 through the clique; the agreement at n = 60, 120 is within about 15%, not exact.
+3. The substitution loss is bounded only by P[flip] in general; no bound polynomial in rho(l) independent of the number of distinct gates was found.
