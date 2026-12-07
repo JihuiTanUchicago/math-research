@@ -2609,3 +2609,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1258 (item 68): F181 (C1257 false); C1258; computation r1258; MILESTONE_B_FILTERS Section 118.
 - Round 1259 (item 68): R319 (Lemma ANC); C1259 replaces C1258; MILESTONE_B_FILTERS Section 119.
 - Round 1260 (item 68): R320 (Lemma SQR); correction to R319 (iii); MILESTONE_B_FILTERS Section 120; note on ChatGPT round 60.
+- Round 1261 (item 68): R321 (Lemma ULR); C1261; MILESTONE_B_FILTERS Section 121.

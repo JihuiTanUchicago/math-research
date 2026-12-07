@@ -504,3 +504,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1258 (F181, C1258): counting minimal hitting sets / minimal transversals of random hypergraphs (e.g. enumeration bounds for minimal transversals, Fredman-Khachiyan) is the closest classical topic; no probabilistic bound of the C1258 form found.
 - Round 1259 (R319): the bound x(1-y)^x <= 1/(e y) is the standard 'coupon' estimate; no literature statement of the anchored-completion form found.
 - Round 1260 (R320): the second-moment / Cauchy-Schwarz comparison of a count with the probability of its support is standard (Paley-Zygmund type); used here with the a-priori bound 2^|K| on minimal repairs.
+- Round 1261 (R321): Mobius functions of up-set indicators (inclusion-exclusion over generators; Rota) give the support statement; no planted-clique use found.
