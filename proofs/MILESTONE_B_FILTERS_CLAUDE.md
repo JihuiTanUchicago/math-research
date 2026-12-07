@@ -6941,3 +6941,40 @@ Razborov (1985) for perfect matching; Friedgut-Kalai / Bourgain for sharp thresh
 Bearing. Direct and clarifying: the general-gate question C1293 is equivalent, at its core, to a fine-precision average-case monotone lower
 bound for planted-clique-like detectors; the existing quasi-sunflower technique is the natural tool, and the precision gap (constant
 advantage in Rossman versus polylog / N needed here) is the real difficulty of the route, now isolated.
+
+## 177. Round 1317: precision of the approximation method; what C1302 needs from robust sunflowers (C1303)
+
+Literature check. Razborov's approximation method, in the robust-sunflower form of Rossman (SIAM J. Comput. 2014) and Cavalar-Kumar-
+Rossman (Algorithmica 84 (2022) 3655-3685, using the Alweiss-Lovett-Wu-Zhang bounds), replaces every gate of a monotone circuit by an
+approximator (a DNF of terms of size <= w) and charges each gate an error eps measured under the test distributions; a circuit of size s
+then agrees with its approximator outside probability s eps under each test law. The robust-sunflower lemma lets eps be chosen freely,
+at the price of approximators with up to (C w log(1/eps))^w terms (the ALWZ-type bound on set systems without an eps-robust sunflower).
+Precision needed for C1302. C1302 asks for agreement outside probability polylog / N under G(n, p') (density mixture) and under the planted
+law, for every circuit of size s = N^c. With per-gate error eps this needs s eps <= polylog / N, i.e. eps = N^(-c-1) polylog: an
+inverse-polynomial per-gate error of arbitrary fixed degree. The method allows this: take log(1/eps) = O(log n); the approximators then
+have at most (C w log n)^w terms.
+What the approximators must satisfy. For C1302 the approximator must be 'local' in the sense of the encoding bound at the milestone-B'
+scale: the signed (or absolute) U-expansion tail of a DNF with L terms whose minimal repairs inside K are large must be O(polylog / N).
+Auditor Corollary ENC' (Section 135 revision) handles L <= N^c terms of support n^(o(1)) via the truncation L (e s a)^(j_0) with j_0 = 2c + 5.
+Robust-sunflower approximators have L = (C w log n)^w terms; for w = O(log n) this is n^(O(log log n)) (quasi-polynomial), so the
+truncation exponent must be j_0 = Theta(log log n), and ENC' then gives L (e s a)^(j_0) + n^(o(1)) a^(v_0) with a^(v_0) = n^(-v_0 + o(1)) for constant
+v_0, and L (e s a)^(j_0) = n^(O(log log n)) n^(-j_0 (1 - o(1))): small once j_0 >= C log log n. The encoding count N(k, q) of ENC with
+k = v_0 C(j_0 - 1, 2) = Theta((log log n)^2) and q = C(s, 2) is n^(o(1)) only if (q + 1)^k = exp(O((log log n)^2 log s)) is n^(o(1)), true for
+s = n^(o(1)). So the approximator side is plausibly within reach for term sizes w = O(log n) and supports s = polylog, i.e. for the regime
+where the planted clique has k = Theta(log n) vertices.
+The real gap. Approximation methods prove lower bounds by showing that the approximator ERRS on one test law (it cannot detect the planted
+clique); here we need more: that the approximator's distinguishing advantage between the density-matched null and the planted law is at
+most polylog / N. For local DNFs with polynomially many terms this is the content of items 68-70 (encoding, (H2') for DNFs) and of the
+first-moment condition (R339); for quasi-polynomial DNFs it is C1303 below. If C1303 holds, C1302 follows for circuits of size N^(O(1)) whose
+approximators are local, and the remaining global parts are count thresholds (R366).
+Conjecture C1303 (quasi-polynomial ENC'). For monotone DNFs with L <= n^(C log log n) terms, each of support at most C log n vertices, the
+signed U-expansion tail at kappa = Theta(log n) is O(polylog / N) at the milestone-B' scale, uniformly.
+Literature: Cavalar-Kumar-Rossman 2022 (robust sunflowers in monotone lower bounds; abstract read via search); Alweiss, Lovett, Wu, Zhang,
+'Improved bounds for the sunflower lemma' (STOC 2020); Rossman 2014. The exact per-gate error formula of these papers was not read
+(web fetch not approved); the estimate above uses the standard form 'eps-robust sunflower free systems of w-sets have at most
+(C w log(1/eps))^w members'.
+
+Bearing. Direct: the precision gap between known average-case monotone bounds (constant advantage) and C1302 (polylog / N) is not a gap in
+the approximation step (inverse-polynomial per-gate error is affordable) but in the analysis of the approximators, which here must be shown
+nearly indistinguishable at precision polylog / N; for quasi-polynomial local DNFs this is the encoding-type statement C1303, within the
+tools of items 68-70.

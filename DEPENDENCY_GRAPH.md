@@ -795,3 +795,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R363 (Lemma CUM) <- Feray-Meliot-Nikeghbali cumulant bound; C1296 (ii) for triangles <- R363 + auditor DEC1'' + C1300; item 73 closed.
 - R364 (TAU) <- R295 + R337 + R341; R365 (MDIFF) <- Newton in each coordinate; R366 (CTC) <- R347 + R351 + R352 + R365 + R364 + C1301 ((J), (A)). Milestone B' via planted cliques <- (H1) + C1282 + R295 + R337 (+ R364).
 - Round 1316: C1293 core <- C1302 (fine-precision quasi-sunflower approximation; Rossman 2014 at constant precision). C1282 at B' scale <- R366 + C1301 + C1302.
+- Round 1317: C1302 <- robust-sunflower approximation (per-gate error N^(-c-1), affordable) + C1303 (quasi-polynomial ENC') + R366 for global parts.
