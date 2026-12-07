@@ -4818,3 +4818,23 @@ probability >= p'^f; the sets F(S), S in Q, are disjoint; an s-set meets at most
 (C kappa n^(-1/2))^v holds for s = 1 only; the usable statement is n^(-1) per growth step. As in Section 119, the lemma is for a
 FIXED X, while in the growth process X depends on (W, K); the author lists this under (iii). The 'Needed' paragraph is a plan,
 not audited as a proof.
+
+## 123. Round 1263 (item 68): K-first decoupling of the union event (Lemma KFD, R323); how it removes the pendant-edge problem for DNFs
+Setting: D a monotone DNF; B'_{v_0} = {D(W) = 0, the union of V(F_t(W)) over terms t with F_t(W) inside E(K) has >= v_0 vertices} (Section 121).
+Condition on K and on omega = W restricted to E(K); write W' for W outside E(K) (independent of (K, omega), product measure p').
+For a term t put t_in = t cap E(K), t_out = t - E(K). Given (K, omega): D(W) = 0 iff D_omega(W') = 0, where D_omega = OR{ t_out : t_in subset of
+omega }; and t has F_t(W) inside E(K) iff t_in is not inside omega and t_out is inside W' ('t active'); then F_t(W) = t_in - omega is fixed.
+Lemma KFD (registered as R323).
+    Pr[B'_{v_0}] <= E_{K, omega}[ Pr_{W'}( D_omega(W') = 0 ) * Pr_{W'}( union over active t of V(t_in - omega) has >= v_0 vertices ) ].
+Proof. Given (K, omega), {D_omega(W') = 0} is decreasing in W' and the union event is increasing in W' (more pairs present activate more
+terms, and each active term contributes the fixed set V(t_in - omega)); Harris for the product measure on W'. []
+Why this disposes of pendant edges. In Section 122 the obstacle was that 'pendant' vertices of a term (attached by present pairs, outside
+the repair) make candidacy random and correlated with failure. Here every pendant pair of an active term lies in t_out, i.e. in W', and the
+union event depends on W' only monotonically; the failure factor is separated by Harris and kept (it is not discarded). The cancellation
+that ANC/ANCs exploited is now carried by the explicit factor Pr[D_omega(W') = 0] (Janson: <= exp(-mu_omega + Delta_omega) with
+mu_omega = sum_{t_in subset omega} p'^|t_out|), while the union factor only sees the terms ACTIVE given (K, omega).
+Remaining statement (C1263, for DNFs). For polynomial-size monotone DNFs, E_{K, omega}[ Pr(D_omega = 0) * Pr(union of active >= v_0) ] <=
+poly(n) (C kappa n^(-1/2))^(v_0). Calibrations: OR of all pairs (Pr(D_omega = 0) = (1 - p')^(N - C(k,2))); F181's example (union large only if
+U0 inside K, probability a^|U0|); ORs of polynomially many clique indicators (active terms need |X cap K| >= 2 and t_out present; the
+expected number of active terms is L sum_j C(t, j) a^j p'^(C(t,2) - C(j,2)), and failure forces L p'^C(t,2) small), all consistent.
+Bearing: direct. C1261 for DNFs is reduced to C1263, a product of a failure probability and a monotone union probability given (K, omega).
