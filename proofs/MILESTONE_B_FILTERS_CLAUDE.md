@@ -5116,3 +5116,12 @@ Bearing: direct. Together with R329 / R330 this covers all bounded-support DNFs 
 bounded-support DNF after the heavy/light split with a CONSTANT threshold d (F183's obstruction disappears because heavy pairs are now
 handled through their residual failure, not by a union bound). Remaining for bounded-support polynomial-size DNFs: writing the BK step;
 unbounded support; CNF and depth-3 union forms.
+
+Correction to Section 131 (round 1271, after reading audit run 82). (1) Event. Lemma HVY must be read for the MINIMAL-repair event of
+Section 121, not for the union over all V(F_t(W)) inside E(K) (the Section 123 event): for F182's DNF with both endpoints of e0 in K and e0
+absent (probability (1 - p') a^2), every triangle inside K gives an all-heavy set V(F_t(W)), so the Section 123 version of 'Pr[D(W) = 0,
+|U_heavy| >= v] <= C a^v' is FALSE. (2) Gap. Step (2) of the proof treats only terms whose all-heavy missing set is a SINGLE heavy pair
+(then the light residual must be satisfied); terms whose missing set consists of several heavy pairs inside K were not handled. For the
+minimal-repair event these terms matter only when no smaller repair exists (in F182's example, only when W is triangle-free), but this
+has not been proved in general. Status: R331 is restricted to the single-heavy-pair case (minimal-repair event); the multi-heavy case
+is open (C1271).

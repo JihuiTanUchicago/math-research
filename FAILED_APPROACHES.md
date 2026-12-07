@@ -1109,3 +1109,6 @@ support 5) gives Theta(1) on the right (failure through e0 absent, activity thro
 R329 needs pair-degree d = O(1) (its exponent is v_0 / (s(1 + C(s,2) d))), but polynomial-size DNFs can have N^(c+o(1)) pairs of degree
 > d; heavy pairs inside K cost a^2 each and cannot be union-bounded (a^2 L C(s,2)/d not small for d = O(1)). The controlling quantity is
 the number of distinct in-K patterns per kernel, not the pair-degree; see C1269.
+
+## F184 (round 1271): bounding the Section 123 union (all sets V(F_t(W)) inside E(K)) for DNFs with heavy pairs (item 69)
+For DNFs with a heavy pair inside K the Section 123 event (union over all candidate repair sets, not only minimal ones) can have probability (1 - p') a^2 (F182's DNF, audit run 82); arguments for heavy pairs must use the minimal-repair event of Section 121. R331 restricted accordingly.
