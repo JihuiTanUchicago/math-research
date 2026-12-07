@@ -3134,3 +3134,6 @@ Topic check: spectral-type monotone tests tr(A^L) >= theta stay at polylog/N and
 
 ## Round 1326 (item 75, round 2/10)
 Topic check: the one-gate step of C1306 for AND/OR of two edge-count thresholds holds with explicit error min(s^(-J), s_C^(-1) s^(-(J-1))) (R369). Near-locked thresholds stop the decay but keep the ratio bounded. Gap: outputs of AND2 are min-of-counts, not count statistics, so the next level is the real inductive step.
+
+## Round 1327 (item 75, round 3/10)
+Topic check: min-of-counts outputs of AND2 have nonzero low-order tails, so decay in sigma is lost at every non-count level; Lemma TAILF (R370) keeps the loss polylog. The route survives at constant depth; depth accumulation (C1307) is the new gap.

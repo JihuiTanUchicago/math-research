@@ -7326,3 +7326,26 @@ independent human review.
 3. Section 181: F194 reproduced independently and strengthened: (A) fails already at m = n.
 4. Sections 180, 184: MINOR points of wording (see the annotations).
 
+
+## 187. Round 1327 (item 75, round 3/10): min-of-counts inputs; a closed formula for the tail (Lemma TAILF, R370); the decay is lost but the ratio stays polylog
+
+Topic check: the outputs of AND2 (Section 186) are psi = min(Phi_1, Phi_2 - c), not count statistics; their low-order tails do NOT vanish (exact computation), so the two-level gate loses all decay in sigma, but a closed formula for Tail_{v_0} bounds the loss by k^(O(v_0)) = polylog, which is still inside the milestone-B' scale. Not an F-entry; the cost moves to the accumulation over depth (C1307).
+
+Identity (trivial extension of DIFF/MDIFF). For any integer psi >= 0 on subsets of K and weights w on [1, R], R > max psi: sum_r w(r) Tail_{v_0}([psi >= r]) = sum_(j >= 0) (Delta^j w)(1) Tail_{v_0}(C(psi, j+1)) (Newton's formula; no structure of psi is used). For count statistics the right side starts at 2(j+1) >= v_0 (R354); for min/max of counts it starts at j = 0.
+
+**Lemma TAILF (R370, PENDING AUDIT; closed form of the tail).** For any f on subsets of K, |K| = k > v_0 >= 1,
+    Tail_{v_0}(f) = f(K) + sum_(|V| < v_0) (-1)^(v_0 - |V|) C(k - |V| - 1, v_0 - |V| - 1) f(V).
+Proof. Tail_{v_0}(f) = sum_V f(V) sum_(U >= V, |U| >= v_0) (-1)^(|U - V|); with a = k - |V|, the inner sum is sum_(i >= max(0, v_0 - |V|)) (-1)^i C(a, i), which is 0 for |V| >= v_0, V != K (full alternating sum), 1 for V = K, and (-1)^(v_0-|V|) C(a - 1, v_0 - |V| - 1) for |V| < v_0 (partial alternating sum). []
+Corollary (two-level gate). For psi = min or max of two edge counts (t = 2) with offset c, and a threshold with smooth weights |Delta^j w| <= C_j sigma^(-(j+1)):
+    |sum_r w(r) Tail_{v_0}([psi >= r])| <= sum_j C_j sigma^(-(j+1)) ( C(psi(K), j+1) + C(k, v_0) 2^(v_0) C(C(v_0, 2), j+1) ),
+so sigma x signed tail <= C_0 (psi(K) + k^(v_0) C_(v_0)) + O(k^4 / sigma) = polylog (k = O(log n), psi(K) <= C(k, 2)), with no decay in sigma for any v_0. For a count statistic the j = 0 and low terms vanish and the ratio decays like sigma^(1 - ceil(v_0/2)) (R357). Reading of AND2 (Section 186): the locked case [Phi_1 >= r][Phi_2 >= r + c] = [min(Phi_1, Phi_2 - c) >= r] decays only for c = 0 (where Tail(psi) = 0 in the computed cases), and gives the bounded, non-decaying ratio for c != 0.
+
+Computation (experiments/s41/r1327_min_counts.py; exact integers). |K| = 8, P_1, P_2 in {overlapping 7-sets, overlapping 6-sets, disjoint halves, P_1 = P_2 = K}, c in {0, 2, 5}, v_0 in {5, 7}: Tail_{v_0}(C(psi, j+1)) for j = 0..5. Count statistics would vanish for j < 2 (v_0 = 5) and j < 3 (v_0 = 7); for min(Phi_1, Phi_2 - c) the j = 0 tail is nonzero in 15 of 24 cases (e.g. P_1 = P_2 = K, c = 5: 93 at v_0 = 7; disjoint halves, c = 0: -66), and max with c > 0 vanishes at low order when P_1 = P_2 (max(Phi, Phi - c) = Phi). Growth with |K| (v_0 = 7, c = 5, overlapping): |Tail| = 16, 325, 2030, 7938, 23760 at |K| = 8, 10, 12, 14, 16, ratio of consecutive values 20, 6.2, 3.9, 3.0, i.e. polynomial growth of degree about v_0, matching the k^(v_0) term of the corollary. Closed formula TAILF checked on 20 random f at |K| = 10.
+
+Conjecture C1307 (depth accumulation). Each composition level that feeds a non-count statistic (min/max of counts, outputs of AND2) to a threshold costs a factor polylog in the ratio without decay; for C1282 along a circuit of depth d the losses must not multiply, i.e. the ratio should be polylog uniformly in d. If they multiply, the route needs depth O(log n / log log n) or a re-expansion of each level's output into count statistics (min(a, b) = (a + b - |a - b|)/2 does not help: |a - b| is not a count statistic either).
+
+Literature: the closed formula is the standard partial alternating binomial sum sum_(i <= m) (-1)^i C(a, i) = (-1)^m C(a - 1, m) (e.g. Graham-Knuth-Patashnik, Concrete Mathematics, (5.16)).
+
+Bearing on P vs NP. Direct: identifies where the inductive step of C1306 loses: not at one gate, but in the loss of decay at every level with non-count outputs; at constant depth the planted-clique route still reaches milestone B' scale, unbounded depth is the open point (C1307).
+
+Self-critique: (1) The polylog bound uses k = |K| = O(log n); the large-|K| tail (R357) must be redone for psi since psi(K) grows like k^2. (2) Only two-input min/max; general Boolean combinations of several active thresholds give psi as lattice polynomials in counts, whose Moebius degree is full; TAILF handles any f, so the bound is k^(v_0) max over small V of |f(V)| plus |f(K)|, but the constant in front grows with the number of inputs. (3) Depth accumulation (C1307) is a guess: the ratio at level l+1 involves the level-l output law, which is no longer a smooth binomial; the smoothness hypothesis |Delta^j w| <= C sigma^(-(j+1)) at deeper levels is unproved.

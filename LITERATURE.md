@@ -538,3 +538,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Spectral detection of planted clique needs k = Omega(sqrt n) (Alon-Krivelevich-Sudakov 1998, Finding a large hidden clique in a random graph); cited in round 1325 for why tr(A^L) tests cannot see k = Theta(log n).
 
 - Round 1326: no new external reference; AND2 uses only BIN-DIFF (local limit differences of binomials, standard, e.g. Petrov, Sums of Independent Random Variables, Ch. VII) and MDIFF.
+
+- Graham, R. L., Knuth, D. E. and Patashnik, O., Concrete Mathematics, 2nd ed. (1994), identity (5.16) (partial alternating binomial sums); used in round 1327 for Lemma TAILF.
