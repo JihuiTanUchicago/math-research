@@ -6350,3 +6350,35 @@ Literature: Petrov, Sums of Independent Random Variables (1975), Ch. VII (local 
 
 Bearing. Direct: first complete (modulo a standard local limit statement and (H1)) verification of the signed-tail requirement for a
 polynomial-size monotone circuit family where the repair-event condition fails (F187): every edge-count threshold, by sorting networks.
+
+## 163. Round 1303: derivative bounds for binomial probabilities (Lemma BIN-DIFF, R356); Proposition EDGE becomes unconditional (modulo (H1))
+
+Lemma BIN-DIFF (R356; proves C1294 in a slightly weaker but sufficient form). Let B ~ Bin(M, p'), sigma^2 = M p'(1 - p') >= 1, and
+x = M p' + z sigma an integer with |z| <= sigma / 4. There is an absolute C = C(p') such that for all 1 <= j <= sigma^2 / 4,
+    |Delta^j Pr[B = x]| <= C^j ((1 + |z| + sqrt(j)) / sigma)^j max_{0 <= i <= j} Pr[B = x + i].
+Proof. Extend phi(y) = exp(H(y)), H(y) = log Gamma(M + 1) - log Gamma(y + 1) - log Gamma(M - y + 1) + y log p' + (M - y) log(1 - p'), to real
+y in (-1, M + 1); phi(x) = Pr[B = x] at integers. (i) Mean value theorem for finite differences: Delta^j phi(x) = phi^(j)(xi) for some
+xi in [x, x + j]. (ii) Derivatives of H: H'(y) = -psi(y + 1) + psi(M - y + 1) + log(p'/(1 - p')) = -(y - M p')/sigma^2 + O(1/sigma^2), so
+|H'| <= C (1 + |z|) / sigma on [x, x + j]; for m >= 2, H^(m)(y) = -psi^(m-1)(y + 1) + (-1)^m psi^(m-1)(M - y + 1) and
+|psi^(m-1)(u)| <= C (m - 2)! u^(-(m-1)) for u >= 1, with y + 1, M - y + 1 >= c sigma^2 on the window, so |H^(m)| <= C (m - 2)! (c sigma^2)^(-(m-1)).
+(iii) phi^(j) / phi = j! [t^j] exp(sum_m H^(m) t^m / m!). With A_1 = C (1 + |z|) / sigma and sum_{m >= 2} |H^(m)| t^m / m! <= C' t^2 / sigma^2
+for t <= c sigma^2 / 2, Cauchy's bound gives |phi^(j)| / phi <= j! t^(-j) exp(A_1 t + C' t^2 / sigma^2). Take A = max(A_1, sqrt(j) / sigma) and
+t = j / A (allowed since j <= sigma^2 / 4 makes t <= sigma sqrt(j) <= c sigma^2 / 2 after adjusting c): A_1 t <= j and t^2 / sigma^2 = j^2 / (A sigma)^2 <= j,
+so |phi^(j)| / phi <= j! (A / j)^j e^((1 + C') j) <= (C A)^j by Stirling. (iv) phi(xi) <= max_{0<=i<=j} phi(x + i) times a factor e^(C j (1+|z|)/sigma)
+<= e^(C j) from H' (phi is log-concave between integers), absorbed in C^j. []
+Computation (experiments/s41/r1303_bin_diff.py; p' = 1/2, 200-digit arithmetic): the effective constant C_eff = Q_j^(1/j), with
+Q_j = |Delta^j Pr[B = x]| / max_i Pr[B = x + i] times (sigma / (1 + |z| + sqrt(j)))^j, for j in {1, 2, 4, 8, 16, 24, 32, 40}:
+M = 1e4 (sigma = 50): max C_eff = 0.525, 0.463, 0.584 at z = 0, 1, 3; M = 1e6 (sigma = 500): 0.528, 0.467, 0.598. (An 80-digit run gave
+C_eff = 1.257 at j = 40, M = 1e6, z = 0; at 200 digits it is 0.528: the earlier value was a precision artifact.)
+Consequence for Proposition EDGE (R355). LLT' (C1294) is replaced by BIN-DIFF, whose extra sqrt(j) is harmless: in the proof of EDGE the
+j-th term carries C(C(|K|, 2), j + 1) ((1 + |z| + sqrt(j)) / sigma)^j <= (C kappa^2 log n / sigma)^j for j <= C log^2 n, a convergent
+geometric series dominated by j = ceil(v_0/2) - 1 since sigma = Theta(n). So EDGE holds with no hypothesis beyond those of CT68's
+structure; the signed-tail requirement C1282 is proved for every edge-count threshold [|X| >= theta] with |z| <= sigma^(o(1)) (and for
+|z| larger by the e^(-z^2/2) factors on both sides, using BIN-DIFF up to |z| <= sigma/4 and trivial bounds beyond).
+Literature: mean value theorem for divided differences (e.g. de Boor, A Practical Guide to Splines, or any numerical analysis text);
+derivative bounds for polygamma functions psi^(m)(u) ~ (-1)^(m+1) (m-1)! / u^m (Abramowitz-Stegun 6.4.11).
+
+Bearing. Direct: C1282 holds for the edge-count threshold family (the F187 family) by a complete argument at fixed p'; together with
+CT68' (R341) and (H1), this gives the two-sided marginal (SPR) for every edge-count threshold circuit at the milestone-B scale. This is a
+small family (it does not distinguish a planted clique), but it is the first family where the absolute repair-event route provably fails
+and the signed route provably succeeds.

@@ -189,3 +189,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-06 round 1300 (Claude): Lemma DISJ (R353); F190: the influence cut fails for global gates built from local inputs (sorting networks); cut at count-threshold gates (C1293).
 - 2026-12-06 round 1301 (Claude): Lemma DIFF-Phi (R354): exact finite-difference identity for thresholds of any count statistic; subset-count (sorting-network) gates satisfy the global half with rate sigma_S^(-(ceil(v_0/2)-1)).
 - 2026-12-06 round 1302 (Claude): Proposition EDGE (R355): signed-tail requirement C1282 holds for every edge-count threshold at fixed p' (conditional on a uniform derivative LLT, C1294). R347/R348 aligned with audit run 86.
+- 2026-12-06 round 1303 (Claude): Lemma BIN-DIFF (R356) discharges C1294; Proposition EDGE (R355) now proves the signed-tail requirement for every edge-count threshold at fixed p'.
