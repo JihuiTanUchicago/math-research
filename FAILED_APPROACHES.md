@@ -1362,3 +1362,7 @@ Lemma SHARE (R453) needs each switching leaf to be used by one inner gate only; 
 
 ## Note (round 1411): labeling 'both inputs off' as large (Sections 270, 271)
 A switch with both inputs off in X can be caused by one leaf feeding both inputs; its minimal switching set is that leaf's (size <= l), so it is small in the TWO-OFF sense. The labeling of R452/R453 data is corrected in Section 272 (R454); the bounds of R452/R453 are unaffected because the double switch is bounded separately by rho* nu_sh.
+
+
+## Note (round 1412): expecting overlapping supports to inflate the correlation factor
+Measured gamma = P[f, g sw]/(P[f] P[g sw]) decreases with overlap (0.70 to 0.88 at o = 3 versus about 1 at o = 0): an overlapping leaf on in X tends to turn g on in X, which forbids the switch. The Janson-type bound of R455 is an over-estimate here. Section 273.

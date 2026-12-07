@@ -3389,3 +3389,6 @@ Topic check: charging each output switch to one canonical path removes the fan-o
 
 ## Round 1411 (item 83, round 7/10)
 Topic check: sharing the bottom pieces of a circuit is also harmless for the cheap-switch ceiling, at the price of counting witnesses shared by both inputs of a gate (R454), and the earlier labeling of double switches is corrected. The one remaining ingredient is correlation between different bottom pieces that overlap in edges (gamma in C1339), which is where the random background really enters.
+
+## Round 1412 (item 83, round 8/10)
+Topic check: overlapping bottom pieces are now handled with an explicit Janson-type factor, and in simulations the overlap actually weakens the correlation (R455). The cheap-switch ceiling is thus a product of per-level witness counts, and what remains for the n^(Omega(log n)) bound is to show these stay n^(o(1)) per level (C1340).

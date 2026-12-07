@@ -10833,3 +10833,42 @@ Self-critique:
 1. (L') is still unrealistic: distinct approximator terms of a real circuit overlap in edges, so gamma is the whole remaining difficulty, not a technical factor.
 2. nu and nu_sh were averaged over outer gates rather than maximized, and the bound uses the averages.
 3. At these sizes the circuits have small advantage, so the data test the small-switch ceiling, not the claim that large switches carry the advantage of strong circuits.
+
+
+## Section 273 (round 1412, item 83 round 8/10): Lemma GAMMA: overlapping leaf supports cost gamma <= nu_g + Delta_fg/(P[f] P[g sw]); measured gamma is 0.7 to 1.2, overlap even decorrelates (R455)
+
+Setting. Two leaves f, g (l-clique ORs over vertex sets U_f, U_g overlapping in o vertices). 'g switches' = g off in X and on in Y = X plus the clique on K. Terms of g that switch: T with T a clique in Y and g off in X.
+
+Lemma GAMMA (R455, proved). (i) P[f(X), g switches] <= nu_g P[f(X)] P[g switches] + Delta_fg, where nu_g = E[number of switching terms of g | g switches] (>= 1) and Delta_fg = sum over pairs (S term of f, T term of g) sharing an edge of P[S clique in X, T switches]. (ii) Proof: by the union bound over the switching term T, P[f(X), g sw] <= sum_T P[f(X), E_T], E_T = {T clique in Y, g off in X}. Write f = f_far OR f_near(T), f_near(T) the OR of the terms of f sharing an edge with T. Conditional on the edges of T and on K, f_far(X) is increasing and {g off in X} is decreasing in the remaining edges, so by Harris P[f_far(X), E_T] <= P[f_far(X)] P[E_T] <= P[f(X)] P[E_T]; the near part is at most the corresponding summand of Delta_fg. Finally sum_T P[E_T] = nu_g P[g sw]. (iii) Hence gamma_fg := P[f(X), g sw]/(P[f] P[g sw]) <= nu_g + Delta_fg/(P[f] P[g sw]); for disjoint edge supports Delta_fg = 0 and gamma <= nu_g (in fact gamma = 1 by independence).
+(iv) Plugging into LEAF (R454): with gamma = max over (sibling or partner, switching leaf) pairs of the bound in (iii) (with f replaced by the increasing event 'partner and sibling on in X', whose near part is again a Delta-sum),
+small <= 2 rho* (nu + nu_sh) gamma ln(1/beta)/(1 - m).
+This removes hypothesis (L') of R454: the correlation of overlapping supports is paid by gamma explicitly.
+
+Computation (experiments/s41/r1412_gamma.py; l = 3, m-sets with C(m,l) p^(C(l,2)) about 0.4; 12000 to 20000 samples):
+
+| n | k | overlap o | m | P[f] | P[g sw] | P[f, g sw] | gamma (measured) | nu_g | Delta_fg | bound (iii) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 24 | 5 | 0 | 4 | 0.139 | 0.0338 | 0.0047 | 1.00 | 1.18 | 0 | 1.18 |
+| 24 | 5 | 2 | 4 | 0.139 | 0.0352 | 0.0042 | 0.86 | 1.16 | 0.0022 | 1.60 |
+| 24 | 5 | 3 | 4 | 0.139 | 0.0354 | 0.0043 | 0.88 | 1.14 | 0.0034 | 1.84 |
+| 32 | 5 | 0 | 5 | 0.203 | 0.0329 | 0.0076 | 1.14 | 1.23 | 0 | 1.23 |
+| 32 | 5 | 3 | 5 | 0.203 | 0.0318 | 0.0072 | 1.11 | 1.20 | 0.0037 | 1.77 |
+| 24 | 6 | 0 | 4 | 0.287 | 0.0554 | 0.0165 | 1.04 | 1.24 | 0 | 1.24 |
+| 24 | 6 | 3 | 4 | 0.287 | 0.0546 | 0.0109 | 0.70 | 1.26 | 0.0089 | 1.83 |
+| 32 | 6 | 0 | 4 | 0.212 | 0.0278 | 0.0049 | 0.83 | 1.13 | 0 | 1.13 |
+| 32 | 6 | 3 | 4 | 0.212 | 0.0293 | 0.0049 | 0.79 | 1.17 | 0.0042 | 1.84 |
+
+(16 rows in the script output; o = 1 rows behave like o = 0.) The bound (iii) holds in every row; the measured gamma lies in 0.70 to 1.21 (the o = 0 deviations from 1 are sampling noise at about 60 to 200 joint events), and it decreases with overlap: an overlapping f that is on in X makes g more likely to be on already, which forbids the switch. In the r1411 circuit the leaves were already random overlapping m-sets, and its ratio stayed <= 0.58 (Section 272).
+
+Status of the small-switch ceiling. For circuits whose leaves are l-clique ORs, the chain R451 -> R452 -> R453 -> R454 -> R455 gives, with canonical charging,
+small <= 2 rho* ln(1/beta) prod_(AND levels) (nu_i + nu_sh,i) gamma_i / (1 - m)^A,
+with every factor a conditional witness count or a Janson-type ratio. C1339 is reduced to bounding these factors by n^(o(1)) per level over O(log n) levels (C1340).
+
+C1340 (refines C1339). For approximated circuits of size n^(O(log n)) at threshold density, the per-level factors nu_i, nu_sh,i, gamma_i are at most 1 + n^(-Omega(1)) except on levels whose gates are on in X with probability n^(-o(1)), where they are at most polylog(n); hence the product over all levels is n^(o(log n)), and C1336 follows.
+
+Bearing on P vs NP. Partial: the last named correlation obstruction is now paid by an explicit Janson-type factor, so the background-robust share C1336 is reduced to bounding conditional witness counts level by level; this is a concrete probabilistic statement about approximated circuits, and the measured factors are all between 0.6 and 1.4.
+
+Self-critique:
+1. In (iv) the event 'partner and sibling on' is an increasing function of many leaves; its near part may be much larger than a single-leaf Delta, and this was not measured.
+2. The product over levels in the displayed ceiling assumes the per-level factors multiply; correlations between levels were not analysed.
+3. C1340 needs the factors to be close to 1 over Theta(log n) levels; a constant factor 1.4 per level would give n^(Theta(1)), harmless, but a polylog factor per level gives (log n)^(log n) = n^(log log n), still fine, while anything n^(Omega(1)) per level would be fatal.
