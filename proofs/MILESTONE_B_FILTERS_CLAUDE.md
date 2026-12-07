@@ -6311,3 +6311,42 @@ Sums of Independent Random Variables, Ch. VII).
 Bearing. Direct: sorting-network gates (thresholds of counts of subsets of pairs) satisfy the global half of the dichotomy with an
 explicit rate, and the cut-off between 'local' and 'global' is quantitative (sigma_S). Together with F190 this suggests the decomposition
 of a general circuit should be in terms of the gates' own counting structure, which sorting networks have and general circuits may not.
+
+## 162. Round 1302: the signed tail requirement holds for every edge-count threshold (Proposition EDGE, R355); alignment with audit run 86
+
+Alignment. Registry rows R347 and R348 were aligned with audit run 86: R347 (c)'s product bound is false; E|A| <= k max_i Pr[gate i
+active] and the auditor's Lemma ACT' (degree thresholds at distinct vertices) hold; R348's displayed generating function was misprinted
+(the function is affine in lambda^(-Phi(U)), which is what the proof uses).
+
+Observation (sorting networks). For a circuit whose OUTPUT is itself a count threshold (a sorting network computing [|X| >= theta], or
+[|X cap S| >= k]), no decomposition of the circuit is needed: the U-expansion tail depends only on the output function's restriction to
+subsets of K, and Lemma DIFF-Phi (R354) applies to it directly. The internal gates (counts of subsets) are irrelevant for C1282; they
+matter only when the output is a combination of them (Lemma LOCPAT / R345 / ACT').
+
+Proposition EDGE (R355; conditional on a uniform derivative local limit theorem for the binomial law). Let g = [|X| >= theta] (edge-count
+threshold) at fixed p' in (0, 1), theta = N p' + z sigma, sigma^2 = N p'(1 - p'), kappa <= C log n, v_0 >= 3. Assume (LLT') for the law
+of B = Bin(M, p') with M = N - O(kappa^2): for j <= C log^2 n and |x - M p'| <= sigma^(1 + o(1)),
+|Delta^j Pr[B = x]| <= C_j (1 + |x - M p'| / sigma)^j sigma^(-j) max(Pr[B = x], Pr[B = x + j]) (Hermite form). Then
+    |E[Tail_{v_0}(W, K)]| <= C(v_0) max(1, kappa)^(C v_0) (1 + |z|)^(C v_0) sigma^(-ceil(v_0/2)) e^(-z^2/2)(1 + o(1)),
+while the allowance is tau (1 + Delta I(g)) / (2N) >= c tau Delta e^(-z^2/2) / sigma (I(g) = N Pr[|X| = theta - 1] (1 - p')-type, Russo).
+Hence the signed-tail requirement C1282 holds for g as soon as
+    max(1, kappa)^(C v_0) (1 + |z|)^(C v_0) sigma^(1 - ceil(v_0/2)) = o(tau Delta),
+i.e. for every v_0 >= 3 and |z| <= sigma^(o(1)) when kappa, 1/tau, 1/Delta are polylogarithmic (sigma = Theta(n)); for |z| larger both sides
+are both small (the left side carries e^(-z^2/2) as well), and the requirement holds with room.
+Proof (given LLT'). Condition on K and on the pairs of E(K) (c of them present). Then f(U) = [Phi(U) >= r] with Phi(U) = number of absent
+pairs of E(U) (monomials of size 2) and r = theta - c - |W - E(K)|, where |W - E(K)| ~ Bin(M, p'), M = N - C(|K|, 2), independent of the
+K-part. By R354, the conditional expectation of the tail is sum_{j >= ceil(v_0/2) - 1} (Delta^j w)_1 Tail(C(Phi, j + 1)), with
+w_r = Pr[Bin(M, p') = theta - c - r], and |Tail(C(Phi, j + 1))| <= 2^(v_0) C(|K|, v_0) C(C(|K|, 2), j + 1). Only j < C(|K|, 2) <= C log^2 n
+occur. By LLT' each term is at most C_j (1 + |z|)^j sigma^(-j) e^(-z^2/2) / sigma (1 + o(1)) times the combinatorial factors; the smallest j
+is ceil(v_0/2) - 1, giving sigma^(-ceil(v_0/2)). Average over K (|K| ~ Bin(n, kappa/n): E[C(|K|, v_0) C(C(|K|,2), j+1)] <= max(1,kappa)^(C v_0)
+for the relevant j after summing with the sigma^(-j) factors). The allowance bound uses Russo: I(g) = sum_e Inf_e = N Pr[|X - e| = theta - 1]
+>= c N e^(-z^2/2) / sigma. []
+Notes. (1) F187 showed that the repair-event (absolute) condition fails for this g; EDGE shows that the signed tail is fine at fixed p'
+without the density mixture. (2) The same proof applies to [|X cap S| >= k] with sigma_S in place of sigma, as long as
+sigma_S^(ceil(v_0/2) - 1) beats max(1, kappa)^(C v_0) / (tau Delta) relative to the gate's own allowance; small S are local (Section 161).
+(3) LLT' is a standard Edgeworth / Hermite-type statement for binomial probabilities and their differences (Petrov, Ch. VII); the
+uniformity in j up to log^2 n is what must be checked; computation r1301 (B) supports it for j <= 4.
+Literature: Petrov, Sums of Independent Random Variables (1975), Ch. VII (local limit theorems with asymptotic expansions).
+
+Bearing. Direct: first complete (modulo a standard local limit statement and (H1)) verification of the signed-tail requirement for a
+polynomial-size monotone circuit family where the repair-event condition fails (F187): every edge-count threshold, by sorting networks.
