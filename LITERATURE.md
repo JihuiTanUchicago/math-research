@@ -721,3 +721,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1415: K. Joag-Dev and F. Proschan, Negative association of random variables with applications, Annals of Statistics 11 (1983) 286-295 (sampling without replacement is negatively associated); used in Lemma EXP (R458).
 
 - Round 1416: no new reference (the branching bound on minimal transversals of bounded-size hypergraph edges is standard).
+
+- Round 1417: no new reference.

@@ -3404,3 +3404,6 @@ Topic check: the advantage of a monotone circuit now has an exact expansion by t
 
 ## Round 1416 (item 84, round 2/10)
 Topic check: weighting the expansion correctly turns it into a count of minimal ways to switch the output off among present input pieces, at most W^t for certificate size W (R459). It also exposes that the disjoint-support hypothesis used in the last rounds only covers circuits that cannot detect anything (F227), so the whole difficulty is the correlation of overlapping pieces (C1343).
+
+## Round 1417 (item 84, round 3/10)
+Topic check: input pieces that share a vertex switch together somewhat more often than independent ones (factor 1.1 to 1.5 per shared vertex, 3 to 4 per shared edge), while disjoint pieces are strongly anti-correlated (R460). Splitting the expansion at k/2 pieces separates a background regime with constant factors from a forced-overlap regime that is exactly Razborov's counting (C1344); what is still missing is a bound on certificate size W and the shared-edge case.

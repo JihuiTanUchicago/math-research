@@ -11010,3 +11010,42 @@ Self-critique:
 1. KILL is proved only in the vacuous vertex-disjoint setting; its overlapping version C1343 is where all the content is.
 2. W is a maximum over all leaf configurations, including false positives of an approximated circuit, so it may be large for reasons unrelated to cliques.
 3. The growth-ratio data mix changes of S with changes of beta; a controlled experiment at fixed beta was not done.
+
+
+## Section 278 (round 1417, item 84 round 3/10): Lemma OVL: overlapping-support KILL with gamma_A <= prod nu_ell max R(a; v), R = ([k]_v/[n]_v)/prod [k]_(a_i)/[n]_(a_i); measured gamma about 0.2-0.4 (disjoint), 1.1-1.5 (one shared vertex), 3-4 (shared edge) (R460, C1344)
+
+Setting. Leaves are l-clique ORs over vertex sets U_ell; now supports may share vertices but are pairwise edge-disjoint (share at most one vertex pairwise), so the leaves are independent in X while their switches are correlated through K. For a leaf ell off in X, its candidate switching sets are M_ell(T) = endpoints of the missing edges of a term T of ell (R445); ell switches iff K contains some M_ell(T).
+
+Lemma OVL (R460, proved for pairwise edge-disjoint supports).
+(i) Given X, P[all leaves of A switch | X] <= sum over tuples (M_ell)_(ell in A) of candidate sets of [k]_v/[n]_v, v = |union of the M_ell|.
+(ii) Comparing with the single-leaf sums sigma_ell(X) = sum over candidates of [k]_(a)/[n]_(a) (a = |M_ell|), which satisfy P[ell sw | X] <= sigma_ell(X) <= nu_ell P[ell sw | X] with nu_ell the conditional number of completed candidates (as in R455): P[all of A switch | X] <= max R prod_ell sigma_ell(X), R(a_1..a_t; v) = ([k]_v/[n]_v)/prod_i ([k]_(a_i)/[n]_(a_i)). Hence gamma_A <= prod_ell nu_ell max R, and R <= (n/(k - |A| l))^(o) with o = sum a_i - v the number of repeated vertices among the switching sets.
+(iii) Overlapping KILL: with edge-disjoint supports the re-weighting step of R459 (i) still holds (independence in X), so adv <= sum_t rho*^t E[ sum over minimal kill sets A of size t of gamma_A ] <= (1 - beta) sum_t (rho* W)^t max_(|A|=t) gamma_A.
+(iv) Forced overlap: if all leaves of A switch, all their switching sets lie in K, so v <= k and o >= sum a_i - k >= 2t - k. For t <= k/2 no overlap is forced; for t > k/2 the weight of a tuple is at most [k]_v/[n]_v with v <= k, i.e. the expansion term at large t is bounded by the number of tuples times n^(-v)-type weights, the Razborov-type regime of R450.
+
+Computation (experiments/s41/r1417_gammaA.py; l = 3; t leaves over m-sets with a common core of s shared vertices; 60000 samples for t = 2, 80000 for t = 3; joint-event counts in brackets):
+
+| n | k | t | shared s | m | r_ell | joint | gamma_A | n/k |
+|---|---|---|---|---|---|---|---|---|
+| 24 | 5 | 2 | 0 | 4 | 0.040, 0.041 | 0.00032 | 0.19 (14) | 4.8 |
+| 24 | 5 | 2 | 1 | 4 | 0.040, 0.042 | 0.00194 | 1.15 (86) | 4.8 |
+| 24 | 5 | 2 | 2 | 4 | 0.040, 0.041 | 0.00552 | 3.31 (246) | 4.8 |
+| 24 | 5 | 3 | 1 | 4 | 0.041, 0.041, 0.040 | 0.00006 | 0.87 (3) | 4.8 |
+| 32 | 5 | 2 | 0 | 5 | 0.041, 0.039 | 0.00065 | 0.40 (25) | 6.4 |
+| 32 | 5 | 2 | 1 | 5 | 0.041, 0.040 | 0.00174 | 1.06 (67) | 6.4 |
+| 32 | 5 | 2 | 2 | 5 | 0.041, 0.041 | 0.00520 | 3.09 (202) | 6.4 |
+| 32 | 5 | 3 | 1 | 5 | 0.040, 0.040, 0.038 | 0.00007 | 1.18 (3) | 6.4 |
+| 32 | 6 | 2 | 0 | 4 | 0.039, 0.037 | 0.00061 | 0.42 (23) | 5.3 |
+| 32 | 6 | 2 | 1 | 4 | 0.039, 0.037 | 0.00218 | 1.48 (82) | 5.3 |
+| 32 | 6 | 2 | 2 | 4 | 0.039, 0.039 | 0.00605 | 3.97 (232) | 5.3 |
+| 32 | 6 | 3 | 1 | 4 | 0.039, 0.038, 0.038 | 0.00015 | 2.72 (6) | 5.3 |
+
+(t = 3 with disjoint supports: no joint event in 80000 samples.) Disjoint supports are strongly negatively correlated (gamma 0.19 to 0.42: K has only k vertices and each switch needs at least two of them); one shared vertex gives gamma 1.1 to 1.5, well below the factor n/k = 4.8 to 6.4 allowed by (ii) (only a fraction of the switches use the shared vertex); two shared vertices (a shared edge, outside the lemma) give 3.1 to 4.0.
+
+C1344 (refines C1343). Split of the kill-set expansion at t = k/2: (a) for t <= k/2, gamma_A <= C^(t) with an absolute C (data: C about 1.5 per shared vertex), so these terms are at most (1 - beta)(C rho* W)^t; (b) for t > k/2, forced overlap puts every tuple in the Razborov-type regime of R450 (weights [k]_v/[n]_v with v <= k), and the sum of these terms is at most E[M_t] n^(-Omega(k)) times the number of candidate tuples per kill set. Together with a bound W <= n^(o(1)) on minimal leaf-certificates of the approximator layer this would bound adv by n^(-2+o(1)) p^(-1) + S^(O(1)) n^(-Omega(k)).
+
+Bearing on P vs NP. Partial: the correlation of overlapping leaves through the common K is now quantified, and its natural split at t = k/2 reproduces the two regimes of the whole route (background-driven small switches versus Razborov-type completions); the open parts are a uniform constant in (a), shared edges, and the certificate size W.
+
+Self-critique:
+1. Edge-disjoint supports (at most one shared vertex pairwise) still exclude the shared-edge case, where gamma is 3 to 4 here and correlations in X also appear.
+2. The bound (ii) is loose by a factor of about 4 against the data at one shared vertex; the constant C in C1344 (a) is taken from data, not proved.
+3. The certificate size W of the approximator layer, needed in C1344, may be large for approximated circuits with many false positives; no bound is proposed.
