@@ -10250,3 +10250,30 @@ Scope: Sections 247 (SM, CF, R429), 248 (MSF, R430), 249 (LOD, R431, F218, C1325
 - Monte Carlo columns of Sections 247, 248, 250 rerun with fresh samples (M = 8000, 5000, 5000): consistent within two standard errors. In Section 250 the bracketed mu0 of rows 4 to 6 is a target, not the realised mean (1.62, 0.027, 0.098).
 - No statement was deleted and no status was changed.
 - Second part of run 100 (Sections 254, 255, rounds 1393, 1394, as of commit 363794a; three more annotations; script audits/scripts/audit_r1393_r1394_pivotal.py). R437 (PIV): second AI audit: gap repaired (statement): with N_a = all pivotal a-sets the bound is the expected number of pivotal subsets of K (about 10 times the tabulated values at k = 6, a factor 2^(k-2) in general); the proof and the table are for pivotal sets inside a term (PIV'), and minimal pivotal sets give a sharper form (PIV''). R436 (MK): the multi-kernel inequality is a theorem (subadditivity of the advantage under the monotone coupling plus GATE); the script's conditional term is not exactly the GATE term. Section 255.3 still lists C1325 as threatened and C1326 as open.
+
+
+## Section 256 (round 1395, item 82 round 1/10): pivotal pairs are bounded for every family of cliques (R438)
+
+Lemma PAIR (R438, proved). Let A be the OR of any family of l-clique indicators and N = G(n,p). (i) A pair uv is pivotal (A(N) = 0, A(N + uv) = 1) iff uv is absent and uv is a pivotal edge of A, so by independence of the pair uv and by Russo's formula
+  E_X[N_2] = (1 - p) sum_uv P[uv pivotal for A] = (1 - p) dP_p[A]/dp.
+(ii) An edge e is pivotal and present only if every present term contains e; when A = 1 the edges common to all present terms lie in one term, so there are at most C(l,2) of them. Hence p dP_p[A]/dp = sum_e P[e pivotal and present] <= C(l,2) P[A = 1], and
+  E_X[N_2] <= C(l,2) (1 - p) P_X[A]/p.
+(iii) The pair part of PIV is therefore at most ([k]_2/[n]_2) C(l,2) (1 - p)/p, i.e. the a = 2 term of g(l) up to the factor (1 - p) P_X[A]: uniformly in the number of terms, the number of kernels and the overlap. So C1328 holds for its pair part with no polylog loss.
+
+Computation (experiments/s41/r1395_pivotal_pairs.py):
+(a) unions of R disjoint STARS blocks (l = 4, beta = 1e-3), counting the kernel-edge pivotal pairs (1 - p) R q (1 - p q)^(R-1), q = P[petal OR | K_B]:
+
+| p | R = 1 | 3 | 10 | 30 | 100 | 1000 | saturation (1-p)/(e p) | bound 6(1-p)P[A]/p (R = 1000) |
+|---|---|---|---|---|---|---|---|---|
+| 0.3 | 0.70 | 1.03 | 0.28 | 0.001 | 0 | 0 | 0.86 | 14.0 |
+| 0.1 | 0.90 | 2.19 | 3.49 | 1.28 | 0.003 | 0 | 3.31 | 54.0 |
+
+The pivotal count does not grow with the number of kernels: it rises to about (1 - p)/(e p) and then falls as the OR saturates.
+(b) triangle clique families (n = 60, round 1394 measurements): E N_2 = 2.81, 3.80, 3.85, 2.37 against the bound 3(1 - p)P_X[A]/p = 3.63, 6.22, 8.71, 11.20.
+
+Bearing on P vs NP. Direct (C1317 through C1324/C1328): the dominant (a = 2) part of the approximator advantage is now bounded by g(l)'s own a = 2 term for every family of cliques, plucked or not; what remains of C1328 are pivotal sets of size a >= 3, whose weights [k]_a/[n]_a are smaller by factors k/n each but whose counts can be larger.
+
+Self-critique:
+1. The STARS row counts only kernel-edge pivotal pairs; pairs of the petals can also be pivotal (when xy is present and a petal misses one pair), which the formula omits, though the lemma's bound covers them.
+2. Part (ii) uses that a present term has C(l,2) edges; for families with terms of different sizes the bound becomes max_t C(l_t, 2), which is fine but was not written for mixed families.
+3. For a >= 3 there is no Russo formula; the analogue (pivotal a-sets bounded by C(l,a) p^(-C(a,2)) P[A]-type quantities) was not attempted in this round.

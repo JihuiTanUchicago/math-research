@@ -911,3 +911,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1392: R434 + conditioning on the kernel -> R435 (GATE): advantage charged per kernel level; local overlap is the wrong quantity; C1324 now routed through C1327 (kernel-chain lifts), C1326 threatens only C1325.
 - Round 1393: R435 -> R436 (MK: few kernels consistent with GATE sums); item 81 synthesis (Section 254).
 - Round 1394: R402 + R435 -> R437 (PIV: advantage <= weighted expected pivotal counts); item 81 CLOSED (Section 255), item 82 ACTIVE 1395-1404 (pivotal counting for C1324/C1327 and for AND-gate charges).
+- Round 1395: R437 + Russo -> R438 (PAIR): pair part of C1328 proved for every clique family; remaining: pivotal sets of size >= 3.

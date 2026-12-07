@@ -3338,3 +3338,6 @@ Topic check: item 81 bounded the approximator advantage for families with small 
 
 ## Round 1394 (item 81 closing round)
 Topic check: the advantage of any monotone family under the planted clique is at most the weighted expected number of vertex sets whose completion switches the family on (R437), which contains the Harris and gating bounds and was within a factor 2 of the truth where tested. Item 81 closes with C1324 settled for structured and small-clique plucked families; item 82 uses pivotal counting for both the approximator term and the AND-gate charges of C1317.
+
+## Round 1395 (item 82, round 1/10)
+Topic check: the expected number of pivotal pairs of any OR of cliques equals (1-p) times the derivative of its probability, and edges that are pivotal and present all lie in one term, so it is at most C(l,2)(1-p)/p (R438). The dominant pair part of the approximator advantage is therefore bounded for every family, however many kernels it has; pivotal sets of three or more vertices remain.
