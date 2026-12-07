@@ -787,3 +787,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1306: computation only (triangle-count characteristic function); C1295 unchanged.
 - R359 (Lemma MESO) <- truncated Moebius bound + Taylor + window kernel; C1282 for subgraph-count thresholds <- R359 + C1296 (replaces R354 + R358 + C1295 route).
 - R360 (Lemma DEC1) <- Cauchy-Schwarz decoupling; C1296 (ii) for triangles <- R360 (middle range) + C1297 (near 0, near pi).
+- R361 (Lemma PAR) <- GF(2) Gauss sums + alternating rank counts; C1296 (ii) for triangles <- R360 + R361 + C1297 (two windows of width n^(-1+delta)).

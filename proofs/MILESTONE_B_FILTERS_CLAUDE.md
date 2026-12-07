@@ -6603,3 +6603,30 @@ of run 87.
    least v_0 vertices. Test (mode deg): the conditional tail of a degree gate divided by Pr[B = d] sigma^(-(v_0 - 2)) is bounded.
 Verdicts: R353, R354, R355, R357: second AI audit: no gap found. R356: second AI audit: gap repaired (proof steps (ii) to (iv);
 statement unchanged).
+
+## 169. Round 1309: the parity of the triangle count is exponentially unbiased (Lemma PAR, R361)
+
+Lemma PAR (R361). Let T be the triangle count of X ~ G(n, 1/2) and L any integer statistic of the pairs not touching a vertex v (e.g. the
+linear perturbation from conditioning on pairs touching K, v outside K). Let X' be the graph on the m vertices that the free part of the star
+of v can reach (m = n - 1 without conditioning, m = n - 1 - |K| when the pairs from v to K are fixed). Then
+    |E (-1)^(T + L)| <= E_{X'} 2^(-rank_GF(2)(A(X')) / 2) <= C 2^(-m/2),
+with A(X') the adjacency matrix of X' over GF(2) and an absolute constant C.
+Proof. Condition on all pairs not in the free star y of v. Then T + L = (terms not involving y) + Q(y) + l(y), where Q(y) = sum_{u<w} y_u y_w X'_uw
+(triangles through v) and l is linear (triangles through v and a fixed pair from v to K). Over GF(2), Q + l is a quadratic form whose
+polar bilinear form is A(X'), an alternating matrix; the Gauss sum gives |E_y (-1)^(Q(y) + l(y))| = 2^(-rank/2) or 0 (y uniform on {0, 1}^m).
+For the second inequality: the number of alternating m x m matrices over GF(2) of rank m - 2k (or m - 1 - 2k) is at most
+2^(C(m,2)) 2^(-k(2k - 1) + O(k)) (MacWilliams' count of alternating matrices by rank), so sum_k Pr[corank >= 2k] 2^(k) converges. []
+Computation (experiments/s41/r1309_parity_bias.py). (A) Exact E(-1)^T for n = 3..8 (one-vertex reduction, all graphs): 0.75, 0.5,
+0.21875, 0.0898438, 0.0247803, 0.00805664, against 2^(-(n-1)/2) = 0.5, 0.354, 0.25, 0.177, 0.125, 0.0884 (the true bias decays faster than the
+bound). (B) Monte Carlo (400 samples) of E 2^(-rank/2) for m = 9, 19, 39, 79 (and m = 5, 15, 35, 75, i.e. 5 vertices removed): ratio to
+2^(-m/2) between 1.598 and 1.697 in all eight cases, i.e. C is about 1.7.
+Consequence for C1297 (b). At theta = pi exactly, |phi(pi)| <= 1.7 2^(-(n - |K| - 1)/2): the parity obstruction feared in Section 168 does not
+exist. For theta = pi + eta with |eta| >= n^(-1+delta), DEC1 (R360) applies with 2 theta = 2 pi + 2 eta and gives the same decay as at small
+theta = eta. What remains near pi is |eta| < n^(-1+delta), where neither argument applies directly; heuristically
+E e^(i(pi + eta) T) is close to E(-1)^T times a Gaussian factor plus terms of size 2^(-c n). C1297 (b) is narrowed to this window.
+Literature: Gauss sums of quadratic forms over GF(2) (e.g. Lidl-Niederreiter, Finite Fields, Ch. 6); MacWilliams, 'Orthogonal matrices
+over finite fields' (1969) for the number of alternating matrices of given rank.
+
+Bearing. Direct: the only arithmetic (mod 2) obstruction for the triangle-count characteristic function is excluded with an exponential
+rate, uniformly in the conditioning on pairs touching K; the remaining Fourier gaps for triangle thresholds are two windows of width
+n^(-1+delta), around 0 and around pi.

@@ -195,3 +195,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-06 round 1306 (Claude): triangle-count characteristic function (Monte Carlo, n <= 40): no lattice peaks above the 2e-3 floor; C1295 needs a proof (decoupling).
 - 2026-12-06 round 1307 (Claude): Lemma MESO (R359): mesoscopic reduction; subgraph-count thresholds need only polynomial Fourier bounds (C1296), not unit-scale differences.
 - 2026-12-06 round 1308 (Claude): Lemma DEC1 (R360): single-vertex decoupling for triangle counts; superpolynomial decay away from 0 and pi; gaps near 0 and pi (C1297).
+- 2026-12-06 round 1309 (Claude): Lemma PAR (R361): triangle-count parity bias <= ~1.7 2^(-m/2) (GF(2) Gauss sum); no mod-2 obstruction; Fourier gaps for triangle thresholds reduced to two windows of width n^(-1+delta).
