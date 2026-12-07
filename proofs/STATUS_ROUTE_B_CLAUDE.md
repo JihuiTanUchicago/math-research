@@ -3311,3 +3311,6 @@ Topic check: the coupling bound holds for every coupling, but under the matched 
 
 ## Round 1385 (item 81, round 1/10)
 Topic check: the Harris bound for the advantage of an OR of clique indicators needs no independence; overlap enters only through the probability that the OR is off, which Janson's inequality controls (R428). The approximator advantage is therefore bounded uniformly in the number of terms whenever the Janson overlap is polylogarithmic, and the open case is heavily overlapping families.
+
+## Round 1386 (item 81, round 2/10)
+Topic check: a second-moment bound makes the approximator advantage at most g(l) times one plus the local overlap degree, independently of the number of terms (R429). For heavily overlapping clique families the true advantage never exceeded the independent scale g(l)/e, while the Janson-based bound grew, so the missing piece is a sharp lower-tail estimate for clique counts.

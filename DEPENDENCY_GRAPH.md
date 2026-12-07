@@ -902,3 +902,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1383: R425 -> R426 (SUBS): WCOUP loss grows with the number of gates while true charges do not cancel; item 80 synthesis (Section 244).
 - Round 1384: R424 -> R427 (GCOUP); matched-law cancellation invisible to couplings; item 80 CLOSED (Section 245), item 81 ACTIVE 1385-1394 (bounded-overlap HARRIS extensions for approximator totals).
 - Round 1385: R402 + Janson -> R428 (JH): C1324 holds for families with polylog Janson overlap; open for heavy overlap (Delta >> 1).
+- Round 1386: R428 + Chebyshev -> R429 (SM size-independent bound; CF heavy-overlap data): C1324 holds for polylog local overlap degree; heavy overlap shows no growth beyond g/e.

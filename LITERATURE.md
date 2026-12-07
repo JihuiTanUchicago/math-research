@@ -659,3 +659,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1384: no new reference; pequalnp FETCH_HEAD 4db4bf9 unchanged.
 
 - Alon, N., Spencer, J. H., The Probabilistic Method (Wiley), chapter on Janson's inequality: P[no B_i] <= exp(-mu + Delta/2) and, for Delta >= mu, <= exp(-mu^2/(2 Delta)). Used in round 1385 (R428); constants quoted from memory, to be checked.
+
+- Round 1386: Janson's inequality and its extended form confirmed by web search (statements as in Alon-Spencer, The Probabilistic Method, Theorems 8.1.1 and 8.1.2: Delta over ordered intersecting pairs; e^(-mu + Delta/2); e^(-mu^2/(2 Delta)) for Delta >= mu).

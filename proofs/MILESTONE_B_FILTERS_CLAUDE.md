@@ -9924,3 +9924,36 @@ Self-critique:
 1. The Janson form used (Delta over ordered pairs, bound e^(-mu + Delta/2) and e^(-mu^2/(2 Delta))) is quoted from memory of Alon-Spencer; the constants should be checked against the book before any audit relies on them.
 2. Families with terms of different sizes were not treated; JH needs mu and Delta with term-dependent exponents, a routine extension that was not written out.
 3. The heavy-overlap case (clique families, sunflower unions) is exactly where approximators live after plucking, so the case JH leaves open is the important one.
+
+
+## Section 247 (round 1386, item 81 round 2/10): Janson constants confirmed, a size-independent second-moment bound, and the clique family under heavy overlap (R429)
+
+(1) Constants. The form used in R428 is the standard one: with Delta summed over ordered pairs i != j whose sets intersect, P[no B_i] <= e^(-mu + Delta/2), and if Delta > mu also <= e^(-mu^2/(2 Delta)) (Janson; Alon-Spencer, The Probabilistic Method, Theorems 8.1.1 and 8.1.2). R428 stands as stated; in edge coordinates 'sets intersect' means the two cliques share an edge, i.e. at least two vertices, which is the convention of R428.
+
+(2) Lemma SM (R429, proved). For any family of l-clique indicators with mu and Delta as in R428, Chebyshev gives P[A(N) = 0] <= Var(X)/mu^2 <= (mu + Delta)/mu^2, X the number of present terms, hence with R402
+  adv(A) <= g(l) mu P[A(N) = 0] <= g(l) (1 + Delta/mu).
+Delta/mu is the expected number of overlapping partners of a present term (the local overlap degree); for homogeneous families it does not grow with the number of terms. Together with JH: adv <= g(l) min{ JH factor, 1 + Delta/mu }. So C1324 holds for every family whose local overlap degree is polylogarithmic, irrespective of its size; for the clique family of a u-set, Delta/mu = sum_(s=2)^(l-1) C(l,s) C(u-l,l-s) p^(C(l,2)-C(s,2)), which is small exactly in the regime of the CLQF certificates (R412) up to the factors C(l,s).
+
+(3) Computation (experiments/s41/r1386_clique_family_adv.py; n = 60, k = 6, p = 0.194; F = all l-subsets of a u-set U, A = 'G[U] contains K_l'; Monte Carlo with M = 20000 per law, standard error 0.005; K uniform in [n], its part in U planted):
+
+| l | u | mu | Delta | Delta/mu | P_X[A] | true adv | JH bound | g(l) sqrt(Delta/e) | g(l)/e |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 6 | 0.15 | 0.05 | 0.34 | 0.125 | 0.017 | 0.027 | 0.029 | 0.077 |
+| 3 | 10 | 0.88 | 0.70 | 0.79 | 0.505 | 0.041 | 0.109 | 0.107 | 0.077 |
+| 3 | 15 | 3.34 | 4.55 | 1.36 | 0.899 | 0.026 | 0.206 | 0.272 | 0.077 |
+| 3 | 20 | 8.38 | 16.2 | 1.93 | 0.994 | 0.003 | 0.201 | 0.513 | 0.077 |
+| 3 | 30 | 29.8 | 91.4 | 3.06 | 1.000 | 0.000 | 0.048 | 1.219 | 0.077 |
+| 4 | 8 | 0.004 | 0.000 | 0.05 | 0.003 | 0.003 | 0.004 | 0.015 | 0.423 |
+| 4 | 12 | 0.027 | 0.008 | 0.30 | 0.024 | 0.018 | 0.030 | 0.061 | 0.423 |
+| 4 | 16 | 0.098 | 0.045 | 0.46 | 0.077 | 0.059 | 0.105 | 0.149 | 0.423 |
+
+Lemma CF (R429, numerical). For the heavily overlapping clique family the true advantage never exceeds the independent scale g(l)/e (maximum 0.041 for l = 3 against 0.077) and falls to 0 once the OR saturates, while the JH bound rises to 2.7 times g/e and g sqrt(Delta) grows without bound. The loss in JH is entirely in the estimate of P[A(N) = 0] (Janson's e^(-mu^2/(2 Delta)) is weak when Delta > mu); Harris with the measured P[A(N) = 0] is within a factor 3 to 4 of the truth (u = 15: 0.071 against 0.026; u = 20: 0.011 against 0.003).
+
+C1324 (status). Holds for families with polylogarithmic local overlap degree Delta/mu (SM) or polylogarithmic Delta (JH); the clique family shows no growth of the true advantage beyond g(l)/e even when both Delta and Delta/mu grow. The remaining task is a sharper estimate of P[A(N) = 0] mu for heavy-overlap families (a lower-tail inequality for clique counts with the correct exponent), which would give adv = O(g(l)) uniformly.
+
+Bearing on P vs NP. Direct (C1317 through C1324): the approximator-advantage term is now bounded by g(l) times a local overlap degree independent of the number of terms, and the measured heavy-overlap behaviour is better than every bound available.
+
+Self-critique:
+1. Constant k = 6 and n = 60; g(l) is not small here, and whether the true advantage stays O(g(l)) for heavy overlap at threshold density with growing k is untested.
+2. Only clique families of a single u-set were tested; unions of many sunflowers with different cores, the other heavy-overlap shape named in the plan, were not.
+3. SM's bound 1 + Delta/mu is weaker than JH in every tested row; its value is only its independence from the family size, which the table does not exercise (families here are small).
