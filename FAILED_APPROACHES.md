@@ -1338,3 +1338,7 @@ F222 rests on R444 (CAP), which audit run 101 marks as OPEN GAP; F222 is therefo
 
 ## Note (round 1405): random-subfamily circuits as test objects for C1333
 With K uniform, an OR over a random family F of k-sets has advantage about |F|/C(n,k), and its per-gate error switches (0.01 to 0.49 per sample) are mostly not output relevant; such circuits must be tested with K drawn from F (Section 266, R448).
+
+
+## F225 (round 1406): C1334 (decay of small switching sets) for all approximated gates
+In the CAP setting (inputs ORs of many l-cliques, on with probability about 1/2), the error AND gate is switched by completing one input only; P[a <= l | switch] stays at 0.48 to 0.71 and P[a = 2] at 0.15 to 0.35 for n = 16..40, with no decay. The DROP3 decay (R448) needs rarely-on inputs. Lesson: split by input probability (C1335). Section 267; R449.

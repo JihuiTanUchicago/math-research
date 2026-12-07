@@ -3371,3 +3371,6 @@ Topic check: item 82 ends with the approximator side of the planted-clique bound
 
 ## Round 1405 (item 83, round 1/10)
 Topic check: in a concrete shared circuit, the approximation error that pays for a detected clique almost always sits exactly at the discard threshold, and the cheap small-set channel dies off polynomially in n at the predicted rate (R448). This is the first circuit where the small switching sets provably vanish; the open question is circuits whose gates carry many overlapping small terms (the CAP gap, R444).
+
+## Round 1406 (item 83, round 2/10)
+Topic check: when a gate's inputs are already on half the time, the planted clique can flip its error by completing just one small piece, and this does not get rarer as n grows (R449, F225). So the decay found last round holds only for gates whose inputs are rarely on, and the question becomes whether small circuits must route most cliques through such rarely-on gates (C1335).

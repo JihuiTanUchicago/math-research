@@ -10606,3 +10606,38 @@ Self-critique:
 1. In the drop-three circuit every approximator is a single clique term, so the CAP mechanism (constant-probability inputs, many overlapping terms) is absent by construction; the decay may be an artefact of that.
 2. The circuit is useless for uniform K (advantage about |F|/C(n,k)), so it says nothing about circuits that actually compute CLIQUE with constant advantage.
 3. Exponent fits use three values of n (16, 24, 32) and 80 to 200 samples; the agreement with (iv) is suggestive, not a measurement.
+
+
+## Section 267 (round 1406, item 83 round 2/10): in the CAP setting the small switching sets do not decay; C1334 fails for gates with constant-probability inputs (R449, F225, C1335)
+
+Setting (the CAP setting of R444). g = AND(f_1, f_2), f_i = OR of the l-clique indicators over all l-subsets of U_i, |U_i| = m chosen so that C(m,l) p^(C(l,2)) is about ln 2 (P[f_i on] about 1/2 at threshold density); |U_1 cap U_2| = t < l, so the approximator of g (unions of size <= l) is empty and the error is D_g = f_1 AND f_2. K is a k-set containing an l-subset T_i of each U_i with |T_1 cap T_2| = t, as when g lies on the path of K. Measured: the minimal switching size a of D_g given a switch 0 -> 1.
+
+Lemma CAPS (R449). (i) (proved) If f_1 is on in X, every minimal switching set of D_g lies inside one l-subset of U_2 cap K, so a <= l = l + 1 - 1; the j = 1 channel of C1334 therefore has mass at least P[f_1 or f_2 on in X | D_g switches]. (ii) (proved) The pair channel a = 2 has, for uniform K, weight about the number of l-subsets of U_i missing exactly one edge times [k]_2/[n]_2, i.e. about C(l,2)(1-p)p^(-1) ln 2 [k]_2/[n]_2 = n^(-2+o(1)) per gate, in line with the CAP heuristic (R444) for this gate class. (iii) (computation, experiments/s41/r1406_cap_setting.py, 200 to 300 switches per row):
+
+| n | k | l | t | p | m | P[an input already on given switch] | P[a = 2] | P[a <= l] | P[a = l + 1] |
+|---|---|---|---|---|---|---|---|---|---|
+| 16 | 5 | 3 | 1 | 0.432 | 4 | 0.437 | 0.223 | 0.496 | 0.310 |
+| 24 | 5 | 3 | 1 | 0.344 | 5 | 0.450 | 0.200 | 0.513 | 0.267 |
+| 32 | 5 | 3 | 1 | 0.295 | 6 | 0.550 | 0.267 | 0.614 | 0.203 |
+| 40 | 5 | 3 | 1 | 0.262 | 7 | 0.587 | 0.260 | 0.643 | 0.183 |
+| 16 | 6 | 3 | 0 | 0.549 | 4 | 0.650 | 0.420 | 0.650 | 0.177 |
+| 24 | 6 | 3 | 0 | 0.455 | 4 | 0.480 | 0.283 | 0.480 | 0.173 |
+| 32 | 6 | 3 | 0 | 0.401 | 5 | 0.597 | 0.353 | 0.596 | 0.120 |
+| 40 | 6 | 3 | 0 | 0.364 | 5 | 0.493 | 0.240 | 0.493 | 0.140 |
+| 16 | 6 | 4 | 2 | 0.549 | 6 | 0.375 | 0.135 | 0.655 | 0.250 |
+| 24 | 6 | 4 | 2 | 0.455 | 8 | 0.465 | 0.160 | 0.710 | 0.165 |
+| 32 | 6 | 4 | 2 | 0.401 | 9 | 0.455 | 0.160 | 0.650 | 0.205 |
+| 40 | 6 | 4 | 2 | 0.364 | 10 | 0.465 | 0.145 | 0.595 | 0.225 |
+
+(iv) The small-set mass P[a <= l] stays at 0.48 to 0.71 for n = 16..40 with no trend, and even P[a = 2] stays at 0.15 to 0.35; DROP3's decay p^(j l - C(j,2)) (R448) does not occur.
+
+F225 (recorded in FAILED_APPROACHES.md). C1334 for all approximated circuits: for gates whose inputs are ORs of many l-cliques and are on with constant probability, the error is switched by completing one input only, with switching sets of size <= l of constant conditional mass (0.48 to 0.71 at n <= 40), not O(p^l). Obstruction stated precisely: the decay in DROP3 comes from the inputs of the erring gate being single, rarely-on terms; once an input is on with constant probability, the j = 1 channel costs nothing. Lesson: C1334 must be split by input probability.
+
+C1335 (replaces C1334). Dichotomy for approximated AND gates at threshold density: (a) gates whose inputs are on with probability at most n^(-epsilon) have error mass at size l + 1 - j at most S^(O(1)) p^(j l - C(j,2)) times that at size l + 1 (DROP3 type); (b) gates with an input on with probability at least n^(-epsilon) have per-gate pair capacity n^(-2+o(1)) (CAP type), and any small circuit must contain at least n^(omega(1)) type-(a) gates on the paths of most planted cliques.
+
+Bearing on P vs NP. Structural: it confirms, in a rigorous special form, the mechanism behind the CAP heuristic (one input already on makes the error cheap to switch) and turns item 83 into a dichotomy: rarely-on gates are where small sets die; constant-probability gates are where the covering bound leaks, and the remaining claim (b) is that small circuits cannot avoid rarely-on gates.
+
+Self-critique:
+1. K was forced to contain an l-term of each input; for uniform K and a real circuit the conditioning on 'g lies on the path of K' is different.
+2. m is tied to P[f_i on] about 1/2 only approximately (m integer), so the input probability varies from row to row (0.38 to 0.65).
+3. C1335 (b) is close to a restatement of the lower-bound problem; no mechanism forcing rarely-on gates is proposed yet.

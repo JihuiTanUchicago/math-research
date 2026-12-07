@@ -922,3 +922,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1403: R443 (two-sided, audit run 101) + R445 -> R446 (PROP); F224; C1332 refined to C1333 (decay must come from the approximation step).
 - Round 1404: R438-R446 + audit run 101 -> R447 (CON82); F222 depends on R444 (OPEN GAP) only; item 82 CLOSED; item 83 targets C1333.
 - Round 1405: R443 (two-sided) + R445 -> R448 (DROP3); C1333 refined to C1334 (decay in j = l+1-a).
+- Round 1406: R448 + CAP setting -> R449 (CAPS); F225 (C1334 fails for constant-probability inputs); C1335 (dichotomy by input probability) replaces C1334; R449 gives a rigorous special case of the R444 mechanism.

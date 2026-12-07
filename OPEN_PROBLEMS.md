@@ -977,6 +977,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1332 (status, round 1403): refined to C1333: for S <= n^(ln n), after the approximation step the output-pivotal switching mass at size a <= l is at most S^2 n^(-c a); propagation alone gives only a constant factor (R446, F224). Section 264.
 - Item 82 closed (round 1404): C1329 open (strong support), C1330 open, C1331 naive form refuted, C1333 is the target of item 83; F222 now heuristic (R447). Section 265.
 - C1334 (new, round 1405, refines C1333): error mass at switching-set size l+1-j is at most S^(O(1)) p^(j l - C(j,2)) times the mass at size l+1; proved for the drop-three circuit (R448); open where inputs carry many overlapping terms (CAP setting, R444). Section 266.
+- C1335 (new, round 1406, replaces C1334 after F225): (a) rarely-on gates (input probability <= n^(-epsilon)) obey the DROP3 decay; (b) constant-probability gates have pair capacity n^(-2+o(1)) and small circuits must contain n^(omega(1)) rarely-on gates on most planted paths. Section 267.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
