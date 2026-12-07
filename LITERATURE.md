@@ -580,3 +580,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Harnik, D. and Raz, R., Higher lower bounds on monotone size, STOC 2000. Cited in round 1346 (hybrid approximators); no reference located for threshold-plus-DNF approximators at precision 1/N.
 
 - Round 1347: no new reference.
+
+- Round 1348: no new reference.

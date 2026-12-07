@@ -8370,3 +8370,37 @@ Self-critique:
 1. The tilted measure is a mixture of edge-count slices, not a product measure. CIDW (R388) was derived for G(n, p'), and on slices the missing-set probabilities change by factors (1 + O(k^2/N)), presumably harmless but unchecked.
 2. The trivial bound on the cross term, O(k^(v_0 + 2)/sqrt(N)), is about polylog/n against the needed polylog/N. The heuristic for C1315 relies on CIDW being small, which holds only for D with at most n^(0.9 t) terms.
 3. Only one composition (AND or OR of one D and one G). Circuits compose many such parts, and C1314's H may iterate the cross term, which is the depth question of Section 187 in a new form.
+
+## 209. Round 1348 (item 77, round 4/10): the cross term for count thresholds factorises (Lemma CROSS, R390): local density of G's statistic times a shifted window of D
+
+Topic check: for G = [|X| >= theta], conditioning on the pattern L of W inside K and on the edge count j' outside E(K) makes dG an indicator of a window of j' of length Delta_L(U) = |E(U) - L|. Summing over j' with the smooth slice law turns the cross term into rho * Delta_L(U) * h_L(U) plus higher Taylor terms, where rho = O(1/sqrt N) is the local density of the edge count. Multiplying by the quadratic count Delta_L(U) only shifts the Moebius tail by two levels (a planted pair e inside U). So the cross term is O(k^2/sqrt N) times a shifted window of D. For polynomial-size clique-indicator DNFs that window is tiny by CIDW, so C1315 holds for edge-count thresholds, modulo a local limit law on slices and smoothness of D's acceptance in the density. The same argument covers degree-type and subset-count thresholds with rho replaced by their local densities.
+
+Setting. K fixed with |K| = k; L = W restricted to E(K); W_out = W off E(K), with edge count j'; theta' = theta - |L|. Given (L, j'), W_out is uniform among j'-subsets of the pairs off E(K) (slice exchangeability). For U subset of K, Delta_L(U) = number of pairs of E(U) absent from L, and
+    dG(W, U) = 1{theta' - Delta_L(U) <= j' < theta'},   h_(L,j')(U) = E[D(W_out + L + E(U)) | j'].
+
+**Lemma CROSS (R390, PENDING AUDIT; proof sketch with two explicit hypotheses).** Assume:
+- (LL) the law q(j') of the outside edge count satisfies |Delta^r q| <= C_r rho^(r+1) with rho = O(N^(-1/2)) (binomial local limit, R356);
+- (SM) j' -> h_(L,j')(U) is smooth at scale N/polylog: |Delta_(j')^r h| <= C_r (polylog/N)^r uniformly in U.
+Then, for v_0 >= 3,
+    |Tail_(v_0)(D . dG)| <= sum_(r >= 0) C_r (C(k,2) rho)^(r+1) max_L max_(|F| <= 2(r+1)) |Tail_(v_0 - |V(F)|)^(F)(h_L)| + O(N^(-1) polylog) x (same),
+where Tail^(F)_(w) denotes the tail of order w of the restriction of the profile to U containing the vertex set V(F) of a set F of planted pairs (the 'link' at F).
+Proof sketch.
+1. Sum over j': E[D . dG](U) = sum_L Pr(L) sum_(j' = theta' - Delta_L(U))^(theta' - 1) q(j') h_(L,j')(U).
+2. Expand q h around j' = theta' by the discrete Taylor (Newton) formula in j'. The zeroth-order term is Delta_L(U) q(theta') h_(L,theta')(U). The r-th term is a polynomial of degree r + 1 in Delta_L(U) times differences of q h, bounded by (LL) and (SM) as (C(k,2) rho)^(r+1).
+3. Delta_L(U)^(r+1) = sum over (r+1)-tuples of absent pairs e_i of prod 1{e_i subset U}. A product of indicators 1{V(F) subset U} times a profile has Moebius coefficients supported on U containing V(F), equal to the Moebius coefficients of the link profile. Its tail of order v_0 is the link tail of order v_0 - |V(F)|.
+4. Sum over L with Pr(L) <= 1 and over F: at most C(k,2)^(r+1) choices, absorbed in (C(k,2) rho)^(r+1). []
+Consequence for C1315. The link tails of h_L are window-type quantities of D at a nearby density with a few planted pairs fixed. For D an OR of at most n^(0.8 t) clique indicators they are bounded by CIDW (R388), applied to the link and shifted by at most 2(r+1) <= O(1) levels, plus Corollary CS for the middle levels. Hence
+    |window(D . dG)| <= O(k^2/sqrt N) * [CIDW(D, shifted) + k (ln n)^8/N],
+which is polylog/N times O(k^2/sqrt N) = o(polylog/N). With PROD (R389), C1315 and the D AND G step of C1314 follow for edge-count G, modulo (LL), (SM) and the slice version of CIDW (Section 208, self-critique 1).
+
+Extension to other count thresholds. For G = [Phi >= theta] with Phi a bounded-span count (degree of a vertex, subset edge counts, triangle counts), the same conditioning works with:
+- Delta_L(U) = the shift of Phi caused by planting U, a polynomial of bounded degree in the indicators of vertices of U;
+- rho = the local density of Phi at theta (sd^(-1): n^(-1/2) for degrees, |S|^(-1) for subset counts).
+The factor becomes (shift * rho)^(r+1), e.g. O(k / sqrt n) for a degree threshold. That is larger than k^2/sqrt N but still o(1), multiplied by the tiny window of D. For statistics of span t the link shift is t levels per factor instead of 2.
+
+Bearing on P vs NP. Direct, partial progress on the hybrid route: the first composition obstacle (C1315) reduces to two standard smoothness hypotheses ((LL), (SM)) and the slice version of CIDW. The mechanism is that low-span counting interacts with high-span clique structure only through local shifts, which cost a small density factor and a bounded level shift.
+
+Self-critique:
+1. (SM) asks that D's acceptance probability vary slowly with the outside edge count at fixed local pattern. For ORs of clique indicators this is a derivative of order I(D)/N per unit of j'. I(D) can be as large as sqrt(N) polylog, so (SM) holds at scale sqrt(N), not N; then the Taylor terms are bounded by (C(k,2) rho)^(r+1) (sqrt N)^(-r), still summable but with weaker constants. To be checked.
+2. The link tails of D at fixed planted pairs are not literally covered by CIDW (R388), which was stated for an unconditioned planted set. The extension (fixing O(1) pairs) is plausible by the same missing-set count but not written out.
+3. No computation this round: the 1/N scale is out of reach of exhaustive small-n checks, and Monte Carlo cannot resolve 1e-50-size windows. The lemma is a proof sketch, to be audited.

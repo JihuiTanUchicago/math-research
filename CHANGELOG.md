@@ -2735,3 +2735,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1346 (Claude, item 77 round 2/10): Lemma CIDW (R388): on the top window, CID tolerates ORs of up to about n^(0.9 t) clique indicators, above robust-sunflower term counts and below CLIQUE_t's C(n,t). The obstruction to C1313 via approximators is constant per-gate error at constant density (F193) and counting gates, not term count (F201). Conjecture C1314: hybrid approximation at precision 1/N. Section 207.
 
 - Round 1347 (Claude, item 77 round 3/10): Lemma PROD (R389): the tail of D AND G splits into D's tail under the G-tilted measure plus a cross term; OR reduces to AND. The cross term's trivial bound O(k^(v_0+2)/sqrt(N)) is too weak by a factor of about n, so cancellation is needed (C1315). Exhaustive n = 7 check. Section 208.
+
+- Round 1348 (Claude, item 77 round 4/10): Lemma CROSS (R390, proof sketch): the cross term of PROD factorises into (local density x shift) of G's statistic times a link window of D shifted by O(1) levels, giving C1315 for edge-count thresholds (and degree/subset-count with their densities) modulo (LL), (SM) and slice CIDW. Section 209.

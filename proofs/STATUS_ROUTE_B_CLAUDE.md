@@ -3197,3 +3197,6 @@ Topic check: on the top window CID tolerates quasi-polynomially many clique-indi
 
 ## Round 1347 (item 77, round 3/10)
 Topic check: composing a clique-indicator DNF with a count threshold splits the tail exactly into a tilted CIDW part and a cross term (Lemma PROD, R389). The cross term's trivial bound is too weak by a factor of about n, so its cancellation (C1315) is the first concrete composition obstacle for hybrid approximators.
+
+## Round 1348 (item 77, round 4/10)
+Topic check: the cross term of D AND G factorises into a small density factor of G's statistic times a slightly shifted window of D (Lemma CROSS, R390, sketch). So C1315 holds for count thresholds modulo two smoothness hypotheses and a link version of CIDW. The low-span/high-span interaction costs only local shifts.
