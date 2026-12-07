@@ -1199,3 +1199,6 @@ Window CID (R388) tolerates up to about n^(0.9 t) clique-indicator terms, more t
 
 ## F202 (round 1350): CIDW (R388) in its single-missing-set form; the Section 113 regrouping
 The vertex-Moebius coefficient of a clique-indicator DNF is a signed count of families of missing vertex sets with union U (Lemma MU, R393). Exhaustive n = 7 computations give window mass up to 4.4 when no single missing set spans more than v_c vertices (CID's quantity H1 = 0). So CID's single-set bound does not control the window, and R388, R392 and the DNF part of C1315 become conditional on the union version C1316 (CIDU). Section 211.
+
+## F203 (round 1358): one-sided distributional monotone bounds (Alon-Boppana accounting) as input to the slice lemma
+The classical accounting gives P[C(Y)=1] - P[C(N)=1] <= C(l,2)/(k-1) + size eps for a lone k-clique Y and a complete (k-1)-partite N. Naively combined with R295/R337 it would give superpolynomial lower bounds for CLIQUE with up to (1-eps) log2 n negations, contradicting the literature status. The flaw: the bound is one-sided, and N is denser than Y, so even slices can have advantage near -1 (an edge-count threshold). The slice lemma needs two-sided bounds unless Y dominates X (Lemma PREC1, R400). Section 219.

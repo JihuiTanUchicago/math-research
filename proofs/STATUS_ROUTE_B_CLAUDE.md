@@ -3227,3 +3227,6 @@ Topic check: the precision/negation mechanism is Rossman's negation lemma (CCC 2
 
 ## Round 1357 (item 78, round 3/10)
 Topic check: C1317 reduces to one quantitative question, how the o(1) error term of approximation-method bounds decays as k grows (R399). The available sources give the bound's shape but not this k-dependence. That Amano-Maruoka's 1/6 has stood since 2005 suggests the decay is slow, so next round reconstructs the error terms by computation.
+
+## Round 1358 (item 78, round 4/10)
+Topic check: the classical approximation bound is one-sided, and its negatives are denser than its positives, so it cannot be combined with the slice lemma (F203). That is why it does not give many negations. With a dominated planted law (Y = X + K_k) one-sided bounds do suffice (Lemma PREC1, R400), so C1317 must be set in Rossman's dominated threshold-density setting.
