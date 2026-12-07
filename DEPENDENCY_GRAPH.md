@@ -757,3 +757,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R336 <- R335 with split at n^(1/2); (H2) for DNFs <- R334 + R336 + C1276.
 - F185: heavy configurations inside K not rare; (H2) for DNFs <- R334 + R336 + R331/R333 + C1277.
 - F186: C1277 false (minimality); (H2) for DNFs <- R334 + R336 + R331/R333 + R330 recursion (C1278).
+- R337 (Lemma SLS) <- topological order of negations + lexicographic case analysis; hypothesis (S) of R295 <- R337; milestone B <- (SPR) <- C1229 (R300) <- R295 + R337.

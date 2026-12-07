@@ -5348,3 +5348,50 @@ F186 (C1277 false): confirmed; E_P[exp(-c X) Y] >= (1 - p') a^2 kappa^r (1 + o(1
 same phenomenon as item 1 of the run 82 revision, and it is consistent with Lemma ENC, which uses minimality (in the form: G is a
 union of inclusion-minimal missing sets). The displayed inequality of the recursion paragraph (C1278) is not justified as written
 (one annotation in Section 138: several heavy pairs; dependence on K).
+
+## 139. Round 1279: hypothesis (S) holds with polynomial slice sizes (Lemma SLS, R337)
+
+Hypothesis (S) of Section 84 (R295) asked that the Markov slices m_1 >= ... >= m_T of a function f computed with t negations be
+computed by monotone circuits of size poly(s) 2^(O(t)). Literature check (round 1279): Blais-Canonne-Oliveira-Servedio-Tan
+(RANDOM 2015, Corollary 1.2) give f = h(m_1, ..., m_T) with T = O(2^t) monotone m_i but no size bound for the m_i; Amano-Maruoka
+(SICOMP 2005) prove their clique bound by restriction plus approximation and announce 'a general relationship between
+negation-limited circuit size and monotone circuit size' (proceedings version, full text not read). So (S) had no citable source.
+The following lemma proves it, with a polynomial factor in place of 2^(O(t)).
+
+Setup. C is a circuit of size s over AND, OR, NOT with negation gates N_1, ..., N_t listed in a topological order. For
+b in {0,1}^t let g_j^b(x) be the value at the input of N_j when the outputs of N_1, ..., N_(j-1) are replaced by the constants
+b_1, ..., b_(j-1); it depends only on b_(<j) and is computed by a monotone circuit of size <= s (constants absorbed). Let C_b(x) be
+the output with all negation outputs replaced by b (monotone, size <= s). Let a*(x) in {0,1}^t be the true negation outputs:
+a*_j(x) = 1 - g_j^(a*(x))(x). Order {0,1}^t lexicographically with coordinate 1 most significant and 1 > 0; let b^(0) > b^(1) >
+... > b^(2^t - 1) be the vectors in decreasing order and R(x) = r iff a*(x) = b^(r).
+
+Lemma SLS (slice sizes). Put K(x) = 2 R(x) + f(x) and m_j = [K >= j] for 1 <= j <= T = 2^(t+1) - 1. Then m_1 >= ... >= m_T,
+f = J mod 2 with J = max{j : m_j = 1} (J = 0 if none), and each m_j is computed by a monotone circuit of size
+<= (2t + 1) s + O(t^2). In particular (S) holds with s_i <= (2t + 1) s + O(t^2).
+
+Proof. f(x) = C_(a*(x))(x), so K mod 2 = f, and J = K because the m_j are threshold indicators of the same K. It remains to give
+monotone circuits. Step 1: for b in {0,1}^t,
+   [a*(x) <=_lex b] = E_b(x) OR OR_(i : b_i = 1) T_i^b(x),
+   E_b = AND_(j : b_j = 0) g_j^b,   T_i^b = g_i^b AND AND_(j < i : b_j = 0) g_j^b.
+Case a* = b: for b_j = 0 the true g_j equals g_j^b and is 1 (a*_j = 0), so E_b = 1. Case a* <_lex b, first difference at i
+(a*_i = 0, b_i = 1): the prefixes agree, so g_i^b = true g_i = 1 and for j < i with b_j = 0, g_j^b = true g_j = 1; T_i^b = 1.
+Case a* >_lex b, first difference at k (a*_k = 1, b_k = 0): g_k^b = true g_k = 0. E_b contains g_k^b, so E_b = 0; T_i^b for i > k
+contains g_k^b, so it is 0; for i < k with b_i = 1 we have a*_i = 1, so g_i^b = true g_i = 0 and T_i^b = 0. All gates are AND/OR of
+the t monotone circuits g_j^b: size <= t s + O(t^2).
+Step 2: [K >= 2r] = [R >= r] = [a* <=_lex b^(r)]. [K >= 2r + 1] = [R >= r + 1] OR ([R >= r] AND C_(b^(r))), because on R = r the
+true circuit value is C_(b^(r)) (for r = 2^t - 1 the first disjunct is absent). Size <= 2(t s + O(t^2)) + s + 2. []
+
+Remark. Monotonicity of K (hence of R) is a consequence, not an input: along any chain the vector a* is lexicographically
+non-increasing (while a*_(<j) is constant, g_j is monotone in x), which is Markov's alternation bound 2^(t+1) - 1 in this form.
+
+Computation (experiments/s41/r1279_slice_sizes.py): 300 random circuits with n <= 6 inputs, t <= 3 negations, size <= 14; all
+8736 inputs: the formulas of Steps 1 and 2 equal [K >= j], and every slice is monotone on every cube edge. Output: 'circuits 300
+inputs 8736 violations 0'.
+
+Bearing on the route. Direct: R295 (Lemma SLC) now needs no hypothesis on slice sizes; the chain reads milestone B <= (SPR) <=
+C1229 (R300) <= R295 + R337. Every slice of a circuit of size s with t <= log2 n negations is a monotone circuit of size
+O(s log n), so the planted-clique slice target (C1225, with the audit run 76 correction to the scale N = C(n, 2)) is a statement
+about polynomial-size monotone circuits, which is the class for which (H2) is being proved. It also gives the converse picture:
+by Fischer's theorem every polynomial-size circuit has an equivalent one with about log n negations, so every f in P/poly is
+J mod 2 of a nested chain of poly(n) polynomial-size monotone functions. This is likely folklore (the Amano-Maruoka general
+relationship may contain it); it is registered PENDING AUDIT with that caveat.
