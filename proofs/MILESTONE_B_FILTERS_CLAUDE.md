@@ -7392,3 +7392,41 @@ Literature: Russo's formula (Russo 1981; Margulis 1974) for the random-edge comp
 Bearing on P vs NP. Direct and simplifying: the conditional chain for milestone B' loses all hypotheses about circuit structure (count thresholds, mean-field, depth) and keeps one: the flip bound C1308. This is honest about where the difficulty lies (fine-precision planted-clique hardness for monotone circuits), and it is the same difficulty the earlier items reached through C1306.
 
 Self-critique: (1) FLIP may be too strong: for m = [some vertex of K-like structure], e.g. thresholds of the number of vertices of degree >= d, does Pr[flip] stay at polylog I / N? Planting raises kappa degrees by about kappa/2 each, which random edges also do in sum; to check numerically (next round). (2) The reduction is lossy by (log n)^(v_0): harmless for B' but it means nothing finer than B' can ever come from it. (3) Is FLIP perhaps equivalent to (SPR) itself, making the vertex-moment expansion vacuous? (SPR) is density-matched and mixture-averaged, FLIP is unmatched; FLIP + Russo comparison imply (SPR) up to polylog, but the converse is unclear; if they are equivalent the whole item 70-75 detour adds nothing beyond R371.
+
+## 189. Round 1329 (item 75, round 5/10): stress test of the flip bound (computation); FLIP is equivalent to (SPR) up to polylog, so R371 is circular (F195)
+
+Topic check: Monte Carlo shows planted-clique edges are at most about twice as effective as the same number of random edges for degree-count, codegree, triangle and two-level top-degree thresholds at n = 100..800, consistent with C1308. But the flip bound is equivalent to (SPR) itself up to polylog, so Lemma FLIP (R371) is a correct but circular reduction: it does not advance milestone B', and the signed-cancellation route (C1306) is again the only non-circular route to C1282.
+
+Computation (experiments/s41/r1329_flip_stress.py). p' = 1/2, kappa = ln n, K ~ Bin(n, kappa/n). Circuits m = [S >= theta], theta averaged over a window of one null standard deviation around the median. F = flip mass of E(K); F_rand = flip mass of the same number M of uniformly random absent pairs; R = F / F_rand. By Russo, F_rand is about M I / N, so N F / (1 + I) is about M R, with M = 5 to 11 here. Statistics:
+- (a) number of vertices of degree >= the 0.95-quantile;
+- (b) max codegree;
+- (c) max number of triangles through a vertex;
+- (d) max number of neighbours among the top n^(1/2) degree vertices (two-level);
+- (e) edge count (control: R = 1 exactly).
+
+| n | samples | M | (a) R | (b) R | (c) R | (d) R |
+|---|---|---|---|---|---|---|
+| 100 | 4000 | 5.2 | 1.33 | 1.41 | 1.43 | 1.27 |
+| 200 | 4000 | 6.9 | 1.28 | 1.32 | 1.39 | 1.26 |
+| 400 | 2000 | 8.7 | 1.20 | 0.96 | 1.01 | 1.18 |
+| 800 | 800 | 11.2 | 2.08 | 2.04 | 1.41 | 1.43 |
+
+The n = 800 row rests on few flip events (F_rand of about 0.004 to 0.007 at 800 samples), so its values of about 2 are within noise of the smaller-n values. No growth faster than polylog is visible, and N F / (1 + I) is about M R = O(kappa^2). No F-entry against C1308.
+
+**Proposition (FLIP vs SPR; settles self-critique (3) of Section 188; PENDING AUDIT).** Pointwise in p and up to polylog factors and the regularity of q -> I_q(m) on [p, p + delta], FLIP at p' is equivalent to the density-matched planted advantage bound (SPR at p).
+Proof sketch. Write
+    Pr[flip] = E_(p') m(W + E(K)) - E_(p') m(W) = [E_planted(p') m - E_p m] + [E_p m - E_(p') m].
+The second bracket is (p - p') I + O((p - p')^2 sup |d^2/dq^2|) = C(kappa, 2)(1 - p) I / N (1 + o(1)) by Russo, which is polylog I / N. So |Pr[flip] - matched advantage| <= polylog (1 + I) / N, in both directions. The mixture average in (SPR) costs only the regularity of I_q, as in Lemma RCH. []
+Consequence: F195. The chain milestone B' <= (H1) + C1308 + R295 + R337 + R364 + R371 of Section 188 is circular, because C1308 is (SPR) up to polylog. R371 stays a valid statement: an absolute tail bound for every monotone circuit. But as a route it only says that C1282 is no harder than the target, which was already known. Statuses are corrected as follows:
+- C1306 (signed cancellation, mean-field): again the non-circular route to C1282 at the B' scale.
+- C1307 (depth accumulation): reopened as part of C1306.
+- C1308: kept as a restatement of (SPR) with numerical support.
+
+Literature: Russo 1981 / Margulis 1974 (as in Section 188). No reference compares planted-clique edges with random edges for monotone statistics at this precision. Rossman 2014 gives the qualitative statement only.
+
+Bearing on P vs NP. Corrective. The one-hypothesis chain of round 1328 is circular, and the real content remains the signed cancellation of the vertex-moment tail (C1306/C1307) for general monotone circuits. The numerics give honest support that the target (SPR) itself is true for natural cooperative statistics (ratio R of about 1 to 2, no growth), which is evidence for the route's premise, not a step of proof.
+
+Self-critique:
+1. The ratio R is a property of natural statistics. A circuit built to exploit clique structure (thresholds of K_s counts for s of about 2 log n) is not polynomial-size, but quasi-polynomial-size ones are not covered, and the precision of the test cannot see factors of (log n)^2.
+2. The n = 800 data have about 4 to 8 random-flip events per statistic, so they are too few to estimate R to better than a factor of about 2.
+3. The equivalence uses the regularity of I_q, which fails for sharp-threshold circuits where I is not smooth in q. There the two sides can differ by more than polylog, which is exactly where earlier items located the difficulty.

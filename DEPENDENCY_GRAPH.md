@@ -811,3 +811,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1327: R369 + R370 -> two-level step of C1306; C1306 <= C1307 (no multiplicative loss over depth).
 
 - Round 1328: R370 + R357 + R364 -> R371 (FLIP); milestone B' <= (H1) + C1308 + R295 + R337 + R364 + R371 (replaces C1282 <= ... + C1306 at the B' scale).
+
+- Round 1329: R372 shows C1308 <=> (SPR) up to polylog; the edge C1308 -> milestone B' is circular (F195). Main chain reverts to milestone B' <= (H1) + C1282 + R295 + R337 + R364, with C1282 <= ... + C1306 (+ C1307).

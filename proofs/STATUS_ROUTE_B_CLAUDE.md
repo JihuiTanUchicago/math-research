@@ -3140,3 +3140,6 @@ Topic check: min-of-counts outputs of AND2 have nonzero low-order tails, so deca
 
 ## Round 1328 (item 75, round 4/10)
 Topic check: Lemma FLIP (R371) bounds the signed tail of any monotone circuit by (2|K|)^(v_0) times the flip probability, with no depth or structure hypothesis. At the milestone-B' scale the chain becomes milestone B' <= (H1) + C1308 + R295 + R337 + R364 + R371. C1308 (fine-precision unmatched planted advantage) is the single remaining difficulty.
+
+## Round 1329 (item 75, round 5/10)
+Topic check: the flip bound holds numerically, with planted edges at most about twice as effective as random edges up to n = 800. But FLIP is equivalent to (SPR) up to polylog, so the round-1328 chain was circular (F195). The non-circular route is again the signed cancellation C1306/C1307.

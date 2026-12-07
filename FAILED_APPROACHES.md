@@ -1175,3 +1175,6 @@ For a threshold of m inner gates [|E(S_i) cap X| >= theta_i] (S_i random halves)
 random (W, K) is proportional to m (2.0 and 23.8 at n = 60 for m = 60, 600; 30.6 at n = 120, m = 1200), unbounded for m = n^(1+delta). The
 bounded-combination form of C1305 fails. Replacement: mean-field form C1306 (many gates on few statistics through concentrating empirical
 distribution functions). Section 181.
+
+## F195 (round 1329): the flip bound as a route to milestone B' (Lemma FLIP, R371) is circular
+Lemma FLIP bounds the signed tail of every monotone circuit by (2|K|)^(v_0) Pr[flip]. But Pr[flip] differs from the density-matched planted advantage by C(kappa, 2)(1 - p) I / N (Russo), so (FLIP) is equivalent to (SPR) up to polylog factors, given regularity of I_q. The chain milestone B' <= (H1) + C1308 + ... therefore assumes its own target. R371 remains valid as an absolute bound. C1306 is again the non-circular route. Section 189.
