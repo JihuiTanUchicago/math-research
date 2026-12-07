@@ -777,3 +777,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R350 (Lemma SPLIT) <- monotonicity + ULR (b) bound; C1291 <- R350 + splitting existence + ENC-type bound for R + R349 under conditioning.
 - R351 (Lemma LOCPAT) <- monotonicity + truncated Moebius bound; generalizes R350; C1291 <- R351 + decomposition existence + local repair union + C1290.
 - R352 (Lemma REM) <- R340 + R351; C1291 <- C1292 (influence cut) + R351 + R352 + C1290.
+- Round 1299: computation only (influence cut on random circuits, n = 9); C1292 unchanged.

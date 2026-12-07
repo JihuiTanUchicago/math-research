@@ -6168,3 +6168,31 @@ Literature: Lemma RMI (R340) and the pivotal-shift argument; Hatami, Annals 176 
 
 Bearing. Direct: the remainder over local parts is controlled by their total influence relative to the allowance, so the local/global
 cut should be made by influence. The general-circuit question is now C1292 (structure) + C1290 (smoothness).
+
+## 159. Round 1299: the influence cut on small random monotone circuits (computation)
+
+Setup (experiments/s41/r1299_influence_cut.py). n = 9 (N = 36 pair variables), p' = 1/2. Primitives: degree thresholds [deg v >= 5],
+the edge threshold [E >= 19], 'v lies in a triangle', and 12 random pair variables; then 40 gates, each an AND or OR of two random
+earlier nodes; output = last gate. Influences by sampling (600 graphs, all 36 pairs). Cut: a node is local if its influence is at most
+I_0 = median influence of the non-input nodes. Expansion from the output: a local node becomes a local leaf, a global primitive a global
+leaf, a global AND/OR is expanded. Then at random (W, K) with |K| = 5 (1500 samples), v_0 = 4: (b) number of local leaves non-constant
+on subsets of K, (c) the LOCPAT remainder R = Tail(F) 1{some local leaf non-constant}.
+Output (six random circuits):
+    circuit 0: I(out) = 1.503, I_0 = 1.787, local leaves 1, global leaves 0, (a) 0.463, (b) 0.166 (Pr[>= 2] = 0), (c) E[tail] = -0.0173, E|tail| = 0.0440, E[R] = -0.0173, E|R| = 0.0440;
+    circuit 1: I(out) = 2.117, I_0 = 1.479, local 1, global 2, (a) 0.388, (b) 0.147 (0), (c) E[tail] = -0.0440, E|tail| = 0.2480, E[R] = 0.0000, E|R| = 0.0333;
+    circuit 2: I(out) = 0.962, I_0 = 1.235, local 1, global 0, (a) 0.338, (b) 0.167 (0), (c) 0.0127, 0.0127, 0.0127, 0.0127;
+    circuit 3: I(out) = 0.847, I_0 = 1.234, local 1, global 0, (a) 0.525, (b) 0.073 (0), (c) -0.0273, 0.0780, -0.0273, 0.0780;
+    circuit 4: I(out) = 0.088, I_0 = 1.514, local 1, global 0, (a) 0.388, (b) 0.004 (0), (c) -0.0007, 0.0073, -0.0007, 0.0073;
+    circuit 5: I(out) = 1.178, I_0 = 1.422, local 1, global 0, (a) 0.475, (b) 0.082 (0), (c) -0.0527, 0.1180, -0.0527, 0.1180.
+Reading. (a) Influence decreases along 34 to 53 percent of the wires: global-ness is not inherited upward, so the cut must be made by
+expansion from the output (as done), not by a level of the circuit. (b) At most one local leaf was ever active (Pr[>= 2 active] = 0 in all
+six). (c) In five of the six circuits the output itself falls below the cut (random AND/OR compositions of thresholds drift to small
+influence), so the decomposition is trivial (one local leaf, R = Tail); only circuit 1 has global leaves, and there the remainder carries
+E|R| = 0.0333 of E|tail| = 0.2480 (13 percent) with E[R] = 0.0000 against E[tail] = -0.0440. At n = 9 the test is therefore mostly
+uninformative: random circuits are local, and the interesting circuits (sharp global outputs) are rare among random ones. No systematic
+failure of the cut was seen; not an F-entry.
+
+Bearing. Calibration: the influence cut must be applied by top-down expansion; random monotone circuits rarely have global outputs, which
+is consistent with the milestone-B picture (circuits that distinguish planted from random must be either local, handled by encoding, or
+sharp, handled by the signed-tail cancellation). A meaningful test needs circuits built to have a global output (e.g. thresholds of sums
+of local gates), at larger n.
