@@ -3218,3 +3218,6 @@ Topic check: sunflower plucking at constant density has an error that cannot be 
 
 ## Round 1354 (item 77 closed)
 Topic check: item 77 cleared the clique-indicator parts of hybrid approximators on the top window, but the precision-1/N approximation step at constant density is the unchanged core obstacle. Item 78 asks whether a different planted distribution can relax constant density or precision 1/N while keeping constant-advantage NP separation.
+
+## Round 1355 (item 78, round 1/10)
+Topic check: the precision/negation trade-off (Lemma PREC, R397) shows the B' target of precision 1/N is the hardest point on the curve. Precision (log n)^(-C) at superpolynomial size would already beat the known (1/6) log log n negations for CLIQUE. Item 78 re-targets to quantifying Rossman's threshold-density theorem with k growing (C1317).

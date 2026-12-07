@@ -8682,3 +8682,39 @@ Self-critique:
 1. Several item-77 lemmas hold in the Poisson or independent-terms models only (R391, R394). Their unconditional versions need correlation inequalities, which were not proved.
 2. The registry note is a patch, not a rewrite of R388's row. A reader of the row alone could still misread R388 as valid in its original form.
 3. Item 78's premise, that a different distribution might avoid precision 1/N, may be false for structural reasons: the slice count T in R295 is about 2^t with t close to log2 N negations, so per-slice precision 1/N seems inherent to milestone B'. This should be the first thing item 78 checks.
+
+## 216. Round 1355 (item 78, round 1/10): the precision/negation trade-off of the slice-lemma route (Lemma PREC, R397); Rossman's theorem gives only precision o(1); a weaker target that would still beat Amano-Maruoka (C1317)
+
+Topic check: per-slice precision eps supports t = log2((1 - 2 eta)/eps) - 1 negations. The route's B' scale (eps = polylog/N) is the most demanding point of a whole trade-off curve. A per-slice precision of only (log n)^(-C) against superpolynomial-size monotone circuits would already give a superpolynomial lower bound for CLIQUE with about C log2 log2 n negations, beyond Amano-Maruoka's (1/6) log log n for every C > 1/6. Rossman's average-case theorem provides precision o(1) at constant k and sparse density, which supports only t = omega(1) slowly growing and only polynomial size. The useful intermediate target is quantitative: precision (log n)^(-C) at superpolynomial size.
+
+**Lemma PREC (R397, PENDING AUDIT; bookkeeping of R295 + R337).** Let f separate mu_X from mu_Y with error eta < 1/2 (Pr_X[f = 1] + Pr_Y[f = 0] <= 2 eta). Suppose every monotone circuit of size <= S has advantage |E_Y m - E_X m| <= eps. Then every circuit with t negation gates computing f has size > S / ((2t + 1) + O(t^2)/S), provided
+    2^(t+1) eps < 1 - 2 eta,   i.e.   t <= log2((1 - 2 eta)/eps) - 1.
+Proof. R337: a size-s circuit with t negations yields T = 2^(t+1) - 1 nested monotone slices of size <= (2t + 1)s + O(t^2) with f = J mod 2. R295: sum_i |E_Y m_i - E_X m_i| >= 1 - 2 eta, so some slice has advantage >= (1 - 2 eta)/T > eps. Hence that slice exceeds size S. []
+Trade-off table (eta = 1/4; computation inline):
+
+| per-slice precision eps | t at n = 1e6 | t at n = 1e12 | general form |
+|---|---|---|---|
+| (ln n)^4 / N (B' scale) | 21 | 57 | log2 N - O(log log n) |
+| 1/n | 17 | 37 | log2 n - 1 |
+| n^(-1/2) | 7 | 17 | (1/2) log2 n - 1 |
+| (log2 n)^(-3) | 10 | 13 | 3 log2 log2 n - 1 |
+| (log2 n)^(-1) | 2 | 3 | log2 log2 n - 1 |
+| 0.1 | 1 | 1 | O(1) |
+
+For comparison (1/6) log2 log2 n = 0.72 (n = 1e6) and 0.89 (n = 1e12). log2 N = 38.9 and 78.7.
+
+Literature calibration (references I am sure of).
+- Amano, K. and Maruoka, A., A superpolynomial lower bound for a circuit computing the clique function with at most (1/6) log log n negation gates, SIAM J. Comput. 35 (2005) 201-216: worst-case, superpolynomial, t = (1/6) log log n.
+- Rossman, B., The monotone complexity of k-clique on random graphs, SIAM J. Comput. 43 (2014) 256-279 (FOCS 2010). For constant k and threshold density p of order n^(-2/(k-1)), every monotone C satisfies Pr[C(Y) = 1] + Pr[C(N) = 0] <= 1 + o(1) + size(C)/Omega(n^(k/4)), as stated in his lecture notes (Lecture 9, CSC2429, 2019, Theorem 15). The advantage bound is o(1) + size/n^(k/4): precision o(1) for size below n^(k/4). By PREC this supports t = log2(1/o(1)) negations with a size bound of n^(k/4)/poly(t), which is only polynomial for constant k.
+So the known average-case monotone result sits at the 'eps = o(1), polynomial size' corner, the worst-case negation result at t = (1/6) log log n, and the route's B' target at eps of about 1/N, t of about log2 N. The table shows a large unexplored middle.
+
+**Conjecture C1317 (intermediate precision target).** For some C > 1/6 there are a planted distribution (mu_X, mu_Y) separated with constant advantage by k-CLIQUE (k = k(n) -> infinity) and a superpolynomial S(n) such that every monotone circuit of size <= S has advantage <= (log2 n)^(-C). By PREC this gives a superpolynomial lower bound for k-CLIQUE with C log2 log2 n - O(1) negations, improving Amano-Maruoka's exponent 1/6. Natural candidate: Rossman's threshold-density planted clique with k growing slowly (k = omega(1), size bound n^(k/4) superpolynomial), with the o(1) term made quantitative as (log n)^(-C). This needs a quantitative version of Rossman's error term, which his theorem as quoted does not state.
+
+Assessment for item 78. The B' target (precision 1/N) is not necessary for a new result. The precision/negation trade-off makes much weaker average-case statements meaningful. The most promising one quantifies the error term of Rossman's planted-clique theorem as k grows slowly. This changes the program from 'precision 1/N at constant density' (blocked since round 1252) to 'precision polylog^(-1) at threshold density with k growing', which is in the regime where sunflower-type methods work.
+
+Bearing on P vs NP. Direct, re-targeting: a result in this intermediate regime would be a genuine (if modest) improvement on negation-limited lower bounds for CLIQUE. It is still far from P vs NP, as milestone B' was. The re-targeting is honest about scale: P vs NP would need the full log2 N negations with superpolynomial size for an NP function, i.e. general circuits.
+
+Self-critique:
+1. The claim that C log log n negations with C > 1/6 would be new relies on my reading of the literature. Later negation-limited lower bounds for CLIQUE (beyond Amano-Maruoka) may exist; a literature check is needed before claiming novelty (next round, web search allowed).
+2. Rossman's o(1) term comes from the probability that negative instances contain k-cliques and from other approximation errors. Its quantitative form as k grows is unknown to me. It may be inherently k-dependent (e.g. (e/k)^k from the union bound in his Lemma 1), which would help.
+3. PREC is bookkeeping, already implicit in R295/R364. Its value is the explicit table, which shows that the program's choice of the B' scale was the hardest possible point on the curve.

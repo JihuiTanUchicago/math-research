@@ -594,3 +594,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1353: no new reference (Razborov 1985 and Alon-Boppana 1987 for plucking, already listed).
 
 - Round 1354: pequalnp-proofs recheck (git fetch --depth=1): FETCH_HEAD 4db4bf9, unchanged; no bearing. Next recheck in round 1364.
+
+- Amano, K. and Maruoka, A., A superpolynomial lower bound for a circuit computing the clique function with at most (1/6) log log n negation gates, SIAM J. Comput. 35 (2005) 201-216; Rossman, B., The monotone complexity of k-clique on random graphs, SIAM J. Comput. 43 (2014) 256-279, and Rossman's lecture notes CSC2429 (2019), Lecture 9, Theorem 15 (advantage <= o(1) + size/Omega(n^(k/4)) at threshold density). Cited in round 1355 (Lemma PREC, C1317). A literature check for negation-limited lower bounds after 2005 is pending.
