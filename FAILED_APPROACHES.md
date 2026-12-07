@@ -1342,3 +1342,7 @@ With K uniform, an OR over a random family F of k-sets has advantage about |F|/C
 
 ## F225 (round 1406): C1334 (decay of small switching sets) for all approximated gates
 In the CAP setting (inputs ORs of many l-cliques, on with probability about 1/2), the error AND gate is switched by completing one input only; P[a <= l | switch] stays at 0.48 to 0.71 and P[a = 2] at 0.15 to 0.35 for n = 16..40, with no decay. The DROP3 decay (R448) needs rarely-on inputs. Lesson: split by input probability (C1335). Section 267; R449.
+
+
+## Note (round 1407): splitting gates by input probability (C1335 (b))
+By TWO-OFF (R450) a large switch needs two inputs off, which has constant probability for constant-probability gates; measured large-size shares are 0.29 to 0.52 for CAP gates. The split that matters is by switching size, not by gate type; C1335 (b) is superseded by C1336. Section 268.

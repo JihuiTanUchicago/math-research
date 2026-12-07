@@ -923,3 +923,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1404: R438-R446 + audit run 101 -> R447 (CON82); F222 depends on R444 (OPEN GAP) only; item 82 CLOSED; item 83 targets C1333.
 - Round 1405: R443 (two-sided) + R445 -> R448 (DROP3); C1333 refined to C1334 (decay in j = l+1-a).
 - Round 1406: R448 + CAP setting -> R449 (CAPS); F225 (C1334 fails for constant-probability inputs); C1335 (dichotomy by input probability) replaces C1334; R449 gives a rigorous special case of the R444 mechanism.
+- Round 1407: R443 (two-sided) + R448 + R449 -> R450 (TWO-OFF); C1336 (background-robust Razborov share) + R450 + R443 -> S >= n^(Omega(log n)) for k = ln n (conditional).

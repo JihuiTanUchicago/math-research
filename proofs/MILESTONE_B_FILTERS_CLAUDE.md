@@ -10641,3 +10641,32 @@ Self-critique:
 1. K was forced to contain an l-term of each input; for uniform K and a real circuit the conditioning on 'g lies on the path of K' is different.
 2. m is tied to P[f_i on] about 1/2 only approximately (m integer), so the input probability varies from row to row (0.38 to 0.65).
 3. C1335 (b) is close to a restatement of the lower-bound problem; no mechanism forcing rarely-on gates is proposed yet.
+
+
+## Section 268 (round 1407, item 83 round 3/10): Lemma TWO-OFF: a large switching set needs two inputs off; the large-size capacity of a gate is (k/n)^(l+1)-small (R450, C1336)
+
+Setting. Approximated AND gate g with fan-in d, inputs f_1..f_d with approximators A_i = OR of at most L clique terms of size <= l each; approximator of g = OR of the unions of size <= l; error D_g = AND_i A_i AND NOT A_g. Planting a clique on K, two-sided switching as in the audited R443.
+
+Lemma TWO-OFF (R450, proved). (i) If every A_i is on in X, D_g cannot be switched on: D_g(X) = NOT A_g(X) and A_g is monotone. (ii) Every minimal on-switching set of a single A_i lies in one term T of A_i (the endpoints of the missing edges of T), so it has size <= l. (iii) Hence an on-switch of D_g whose minimal switching set has size a requires at least ceil(a/l) inputs off in X, and a minimal switching set of size a > l lies in a union T_i cup T_j cup ... of terms of the off inputs; for a in (l, 2l] it lies in T_i cup T_j for two off inputs i < j. (iv) Large-size capacity: kappa_(>l)(g) := P_K[D_g switches with minimal size in (l, 2l]] <= C(d,2) L^2 4^l [k]_(l+1)/[n]_(l+1), since there are at most C(d,2) L^2 unions T_i cup T_j, each of size <= 2l, each containing at most 4^l candidate sets, each of weight at most [k]_(l+1)/[n]_(l+1). (v) Consequently the on-switch probability of D_g splits as small part (a <= l, needs one input off, CAP-type, up to n^(-2+o(1)) per gate, R449) plus large part (a > l, needs two inputs off, at most C(d,2) L^2 4^l (k/n)^(l+1)).
+
+Answer to task (1). The inequality is not in terms of the input probability q alone: by (iii) a large switch needs two inputs off, which for q bounded away from 1 has constant probability; so constant-probability gates do pay large-size switches (measured share P[a > l | switch] = 0.29 to 0.52 in Section 267), while rarely-on gates pay mostly large-size switches (0.78 to 0.96 at a = l + 1 in Section 266). The useful split is by switching size, not by gate type.
+
+Numbers (from the data of R448 and R449, no new run): large-size share of switches
+
+| circuit | n = 16 | n = 24 | n = 32 | n = 40 |
+|---|---|---|---|---|
+| DROP3, k = 5, l = 4 (R448) | 0.825 | 0.925 | 0.960 | |
+| DROP3, k = 6, l = 4 (R448) | 0.413 | 0.692 | 0.812 | |
+| CAP gate, k = 5, l = 3 (R449) | 0.504 | 0.487 | 0.386 | 0.357 |
+| CAP gate, k = 6, l = 4 (R449) | 0.345 | 0.290 | 0.350 | 0.405 |
+
+Size of the large-size capacity at threshold density with L = S, d = 2, l = (ln n)/2, k = ln n: kappa_(>l) <= S^2 4^l (k/n)^(l+1) = S^2 n^(-(ln n)/2 (1 - o(1))), superpolynomially small; COVER restricted to large switches would give S^3 >= share n^((ln n)/2 (1 - o(1))), i.e. S >= n^(Omega(log n)) whenever the large-size share is at least n^(-o(log n)).
+
+C1336 (new). Background-robust Razborov share: for every approximated circuit of size S detecting the planted clique with advantage adv at threshold density, P_K[some error on the path of K switches with minimal size > l] >= adv n^(-o(log n)). With TWO-OFF (iv) and COVER (R443, two-sided) this would give S >= n^(Omega(log n)) for k = ln n.
+
+Bearing on P vs NP. Structural, and the most concrete reduction in this line: the background-dependent small switches (CAP type) are separated from the Razborov-type large switches by an exact lemma, and the large ones have superpolynomially small capacity; what remains (C1336) is that small switches alone cannot pay for detection. On an empty background (p = 0) small switches do not exist and C1336 is Razborov's counting; the open part is purely the effect of the random background.
+
+Self-critique:
+1. The term count L of approximators is taken as at most S; Razborov-type plucking is needed to bound L in general, and plucking creates its own errors (OR-gate errors) that TWO-OFF does not cover.
+2. C1336 could fail if a circuit arranges that, at threshold density, almost every input of its AND gates is already on in X (q close to 1); TWO-OFF (i) then makes the gate useless for detection, but the trade-off has not been quantified.
+3. The share table reuses conditioned data (K drawn from the circuit's family or forced to contain input terms), not uniform K in a circuit with constant advantage.

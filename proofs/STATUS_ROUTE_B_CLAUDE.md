@@ -3374,3 +3374,6 @@ Topic check: in a concrete shared circuit, the approximation error that pays for
 
 ## Round 1406 (item 83, round 2/10)
 Topic check: when a gate's inputs are already on half the time, the planted clique can flip its error by completing just one small piece, and this does not get rarer as n grows (R449, F225). So the decay found last round holds only for gates whose inputs are rarely on, and the question becomes whether small circuits must route most cliques through such rarely-on gates (C1335).
+
+## Round 1407 (item 83, round 3/10)
+Topic check: an exact lemma now separates cheap error switches (one small piece, possible only because of the random background) from Razborov-type switches (two inputs completed at once), and the latter can each be triggered by at most a superpolynomially small fraction of planted cliques (R450). If small circuits cannot pay for detection with cheap switches alone (C1336), the bound S >= n^(Omega(log n)) follows; that is now the single open statement on this route.
