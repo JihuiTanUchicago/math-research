@@ -1,0 +1,12 @@
+p'=0.5 n=1e6 |U0|=30: Pr[D fails]=0.999069, E[1_fail * weight]/Pr[fail]=41.445 (kappa=41.45); true cost of the repair U0+{w}: n a^(m+1)=1.39e-130
+p'=0.5 n=1e6 |U0|=40: Pr[D fails]=0.999999, E[1_fail * weight]/Pr[fail]=41.445 (kappa=41.45); true cost of the repair U0+{w}: n a^(m+1)=2.07e-174
+p'=0.5 n=1e9 |U0|=45: Pr[D fails]=0.999972, E[1_fail * weight]/Pr[fail]=62.17 (kappa=62.17); true cost of the repair U0+{w}: n a^(m+1)=3.2e-323
+p'=0.5 n=1e9 |U0|=60: Pr[D fails]=1.0, E[1_fail * weight]/Pr[fail]=62.17 (kappa=62.17); true cost of the repair U0+{w}: n a^(m+1)=2.56e-431
+p'=0.5 n=1e12 |U0|=60: Pr[D fails]=0.999999, E[1_fail * weight]/Pr[fail]=82.893 (kappa=82.89); true cost of the repair U0+{w}: n a^(m+1)=1.07e-603
+p'=0.5 n=1e12 |U0|=80: Pr[D fails]=1.0, E[1_fail * weight]/Pr[fail]=82.893 (kappa=82.89); true cost of the repair U0+{w}: n a^(m+1)=2.51e-805
+p'=0.25 n=1e6 |U0|=15: Pr[D fails]=0.999069, E[1_fail * weight]/Pr[fail]=41.446 (kappa=41.45); true cost of the repair U0+{w}: n a^(m+1)=7.58e-65
+p'=0.25 n=1e6 |U0|=20: Pr[D fails]=0.999999, E[1_fail * weight]/Pr[fail]=41.446 (kappa=41.45); true cost of the repair U0+{w}: n a^(m+1)=9.27e-87
+p'=0.25 n=1e9 |U0|=23: Pr[D fails]=0.999986, E[1_fail * weight]/Pr[fail]=62.17 (kappa=62.17); true cost of the repair U0+{w}: n a^(m+1)=1.11e-164
+p'=0.25 n=1e9 |U0|=30: Pr[D fails]=1.0, E[1_fail * weight]/Pr[fail]=62.17 (kappa=62.17); true cost of the repair U0+{w}: n a^(m+1)=3.99e-215
+p'=0.25 n=1e12 |U0|=30: Pr[D fails]=0.999999, E[1_fail * weight]/Pr[fail]=82.893 (kappa=82.89); true cost of the repair U0+{w}: n a^(m+1)=2.98e-301
+p'=0.25 n=1e12 |U0|=40: Pr[D fails]=1.0, E[1_fail * weight]/Pr[fail]=82.893 (kappa=82.89); true cost of the repair U0+{w}: n a^(m+1)=4.56e-402

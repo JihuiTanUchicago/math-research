@@ -4633,3 +4633,21 @@ uniformly in U (and with the conditioning on the earlier steps of the branching 
 branching gives H_{>= v_0}(D) <= sum_r (n^(-delta))^r + poly n^(-C') for all polynomial-size AND-of-DNFs, i.e. C1252 at depth 3.
 Bearing: direct. Depth 3 is now covered for OR-of-CNFs (R317) and for AND-of-DNFs with sublinear term counts per DNF (R318); the general
 AND-of-DNF case is reduced to the single-DNF weighted inequality C1257.
+
+## 118. Round 1258 (item 68): C1257 is false as stated (F181, computation r1258); the correct object is the expected number of minimal repairs (C1258)
+Counterexample. Let U0 be a fixed vertex set, |U0| = m = ceil(c log n / log(1/p')) with c > 1, and D = OR_{w not in U0} AND_{u in U0} x_{uw}
+('some vertex is adjacent to all of U0'), a monotone DNF of size (n - m) m. Then Pr[D(W) = 0] = (1 - p'^m)^(n - m) -> 1, and on
+{D(W) = 0}, with U = U0, every w has a term T_w whose missing set lies in E(U0 + w) and touches w: new(T_w) = {w}. So
+E_W[1[D fails] sum_T a^(new(T))] = a (n - m) Pr[D fails] ~ kappa Pr[D fails], violating C1257 (which asked for n^(-delta) Pr[D fails]).
+Computation (experiments/s41/r1258_c1257_counterexample.py, r1258_out.txt; kappa = 3 ln n): p' = 0.5: Pr[D fails] = 0.999069 (n = 1e6,
+m = 30), 0.999972 (1e9, m = 45), 0.999999 (1e12, m = 60), ratio = kappa = 41.45, 62.17, 82.89; p' = 0.25: 0.999069 (m = 15), 0.999986
+(m = 23), 0.999999 (m = 30), same ratios. Yet the true repair cost of this DNF is tiny: the minimal repairs are U0 + {w}, total
+n a^(m + 1) = 1.39e-130 (p' = 0.5, n = 1e6, m = 30) and smaller in all other rows.
+Diagnosis. The branching of Section 117 charges a per-step weight given the CURRENT U, uniformly in U; but a U that makes many
+single-vertex completions available (here U contains all of U0) is itself expensive (a^m). The per-step weight must be amortised
+against the cost of the vertices already in U, i.e. the right object is the expected total weight of minimal repairs:
+Conjecture C1258 (replaces C1257). For every polynomial-size AND of monotone DNFs D and v >= v_0:
+    E_W[ sum over minimal repairs U of D with |U| = v of a^v ] <= poly(n) (C kappa n^(-1/2))^v,
+or any bound summable at scale 1/N beyond a constant v_0. Single DNFs satisfy it with (C_p kappa/n)^v L (R316); CNFs with 2 (w* kappa/n)^v
+(R317); the counterexample above has E = n a^(m + 1), consistent with C1258. C1258 for all polynomial-size AND-of-DNFs gives C1252 at depth 3.
+Bearing: direct (corrects the depth-3 reduction; the depth-3 core is now a counting statement about minimal repairs).

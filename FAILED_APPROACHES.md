@@ -1093,3 +1093,9 @@ G(n, p') + E(K) (missing A-B cross pairs). (b) Monomial approximators: closed un
 but truncation at l edges costs L^2 p^(l+1) per gate while robust sunflowers force L >= l! (2 log(1/eps)/p)^l; computation r1254:
 min_l ln(L^2 p^(l+1)) >= 10.2 for p in {1/2, 1/4}, n from 1e6 to 1e48 (also with the (log l)^l improvement). No width works at
 constant p; the average-case method needs sparse thresholds.
+
+## F181 (round 1258): uniform per-step weights for AND-of-DNF repairs (C1257) (item 68)
+C1257 bounded the cheap-term weight of a failing DNF uniformly in the current repair set U. False: D = 'some vertex adjacent to all of
+U0', |U0| = c log_{1/p'} n (c > 1), fails with probability -> 1 and has weight a (n - |U0|) ~ kappa given U = U0 (r1258), although its
+true repair cost n a^(|U0| + 1) is negligible. Per-step weights must be amortised against the cost of U; replaced by C1258 (expected
+weight of minimal repairs).

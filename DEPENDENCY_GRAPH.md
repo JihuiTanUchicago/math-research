@@ -735,3 +735,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R316 <- R314 method extended to arbitrary monomials; C1252 holds for depth-2 DNFs (high part, missing-set grouping).
 - R317 <- branching count of minimal repairs; with R316: C1252 high part for depth-2 circuits and OR-of-CNF depth-3 circuits.
 - R318 <- branching with term weights; C1252 at depth 3 (AND-of-DNFs) <- R318 + C1257.
+- F181: C1257 false; C1252 at depth 3 (AND-of-DNFs) <- C1258 (expected weight of minimal repairs).
