@@ -570,3 +570,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Hopkins, S. B., Statistical inference and the sum of squares method, PhD thesis, Cornell (2018); Kunisky, D., Wein, A. S. and Bandeira, A. S., Notes on computational hardness of hypothesis testing: predictions using the low-degree likelihood ratio (2019). Cited in round 1341 as the analogue (low degree versus low vertex span) of C1312.
 
 - Round 1342: no new reference; alignment with Section 111 (round 1251) and F178 of this repository.
+
+- Round 1343: no new reference; comparison with Sections 112-113 (MONL, CID) of this repository.

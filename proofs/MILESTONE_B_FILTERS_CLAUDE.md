@@ -8087,3 +8087,65 @@ Self-critique:
 1. The polylog threshold (ln n)^8 in v_c is a choice. Allowing a larger polylog widens the covered range only by O(1) layers; allowing only (ln n)^0 removes v = 5 at small n. The window width O(log log n) is robust, the constant is not.
 2. Corollary CS uses W_v <= 1/4 for each v separately and sums the bounds, losing a factor of up to k. This is harmless at polylog scale.
 3. C1313's window is where Section 111 already placed the difficulty: CLIQUE_t lives there. The reformulation does not make the remaining problem easier, only smaller and better delimited. Whether C1313 is closer to known monotone lower-bound technology than C1252 (Section 112) is unclear.
+
+## 203. Round 1343 (item 76, round 9/10): C1313 versus C1252; DNFs of clique indicators in the top window (computation, R386)
+
+Topic check: given Lemma LAYERS, C1313 (top window only, at the B' scale, fixed planted size) is equivalent to C1252 (all layers above c log n / log log n) restricted to the B' scale and fixed size. It is weaker as a statement but has the same content, because LAYERS proves the middle layers for every function. Lemma CID (R314, round 1253) already gives the top-window bound for polynomial-size DNFs of clique indicators. Numerically their top-window mass is 1e-50 to 1e-160, while CLIQUE_s has mass 0.63 to 1.0 for s >= t - 1. As in round 1252 (F179), the open case is circuits not equal to polynomial-size DNFs.
+
+Comparison:
+- C1252 (Section 112): N |sum_(v > c log n / log log n) L_v(m)| <= tau (1 + Delta I(m)), tau = (log N)^(o(1)) (milestone-B scale), Bin(n, kappa/n) planting.
+- C1313 (Section 202): the same with the sum restricted to v_c < v <= k, v_c = k - O(log log n), tau = polylog (B' scale), fixed planted size k in [t, (1 + epsilon) t].
+- Relations:
+  - C1252 at the B' scale implies C1313, since the window lies inside the high layers.
+  - C1313 + LAYERS (R385) implies C1252 at the B' scale for fixed k, since the layers between c log n / log log n and v_c are bounded for every function by Corollary CS.
+  - So C1313 <=> C1252 (B' scale, fixed k), modulo R385.
+- The gain of item 76 is therefore a proof (pending audit) that the middle layers are not where the difficulty lies, not a weaker target.
+- MONL (R313) transfers directly: a monomial with vertex support X has no layers above |X|, so monomials of support < v_c contribute nothing to the window.
+- F179 transfers too: a DNF's window mass comes only from unions of supports reaching v_c, and CLIQUE_t (an OR of C(n, t) indicators) has window mass of order 1.
+- CID (R314) bounds the window for L <= N^c clique-indicator terms by N L sum_(v > v_c) B_v (k/n)^v, superpolynomially small.
+
+Computation (experiments/s41/r1343_dnf_window.py; mpmath, 400 digits; Poisson model a-bar(i) = 1 - exp(-L E_r p^(C(s,2) - C(r,2))), r hypergeometric; window mass = a-bar(k) - P_(v_c)[a-bar](k); p = 1/2, k = t):
+
+| n | k = t | v_c | s | L = n^2 | L = n^4 | CLIQUE_s (L = C(n, s)) |
+|---|---|---|---|---|---|---|
+| 1e4 | 23 | 18 | 23 | 2.8e-62 | 2.8e-54 | 0.652 |
+| 1e4 | 23 | 18 | 22 | 2.8e-58 | 2.8e-50 | 0.997 |
+| 1e4 | 23 | 18 | 21 | 1.4e-54 | 1.4e-46 | 8.3e-6 (a(0) about 1) |
+| 1e6 | 35 | 30 | 35 | 1.0e-158 | 1.0e-146 | 0.633 |
+| 1e6 | 35 | 30 | 34 | 1.0e-152 | 1.0e-140 | 1.000 |
+| 1e6 | 35 | 30 | 33 | 5.2e-147 | 5.2e-135 | 1.3e-57 (a(0) about 1) |
+
+For s <= t - 2, CLIQUE_s is already 1 on the null graph (a(0) of about 1), so it has no window mass. Only s in {t - 1, t} gives the order-1 window mass that detection requires.
+
+**Observation R386 (PENDING AUDIT).**
+- Polynomial-size DNFs of clique indicators (any term sizes, L <= N^c) have top-window mass superpolynomially small, consistent with CID (R314).
+- CLIQUE_s has window mass 0.63 to 1.0 exactly for s in {t - 1, t}.
+- C1313 <=> C1252 at the B' scale and fixed planted size, modulo LAYERS.
+
+## 204. Synthesis of item 76 (rounds 1335-1343)
+
+Results (all PENDING AUDIT):
+- R378 (STAR): profile increments via star-to-random ratios.
+- F197: sharp-threshold theorems point the wrong way.
+- R379 (VJUNTA) and F198: exact vertex-juntas are fine; junta approximation is too coarse.
+- R380, R381: ORs of rare degree and subset-clique events.
+- R382 (PROJ): counts of local events are on the spread side.
+- R383 (VSPEC + Corollary CS) and F199: the exact vertex-span form, unconditional below the clique number and vacuous there. The identity is the averaged U-expansion of Section 111.
+- R384: the route needs k above the clique number, restating F178; numerical separation of CLIQUE from count circuits.
+- R385 (LAYERS): every layer 5..k - O(log log n) is controlled for every function at a fixed planted size near t.
+- R386: DNFs versus CLIQUE in the top window; C1313 <=> C1252 (B' scale) given LAYERS.
+
+Conditional chain at the end of item 76:
+    milestone B' <= (H1) + C1313 + R295 + R337 + R364 + R385,
+    C1313: for polynomial-size monotone m, p in the mixture range, t(n,p) <= k <= (1 + epsilon) t(n,p):
+           | sum_(v = k - C log log n)^(k) c_v(m) [k]_v/[n]_v | <= polylog (1 + Delta I(m))/N.
+Known special cases of C1313: polynomial-size DNFs of clique indicators (CID, R314); count circuits (R374, R384 numerics). Known non-example: CLIQUE_s for s in {t - 1, t} (superpolynomial size).
+
+Honest assessment: item 76 sharpened the location of the difficulty, from 'all high layers' (Section 111) to the top O(log log n) layers, by an unconditional per-layer Fourier bound. It also corrected the record: the vertex-span expansion and the clique-number constraint were already in Section 111, and items 75-76 rediscovered them in other forms. The remaining statement, C1313, is equivalent to the planted-clique route's original high-layer conjecture C1252 at the B' scale. In substance it is average-case monotone hardness of detecting a planted clique at the clique-number scale with precision polylog/N, and nothing in items 75-76 reduces that core.
+
+Bearing on P vs NP. Direct, with a sobering conclusion: the route's open hypothesis is unchanged in substance since round 1252, now localized and with all peripheral conditions proved or standard. Further progress needs a genuinely new monotone lower-bound technique at precision 1/N: approximation-method counting beyond DNFs, in the spirit of CID, for general circuits.
+
+Self-critique:
+1. The equivalence C1313 <=> C1252 is at the B' scale and for fixed planted size. C1252 was stated at the milestone-B scale with Bin(n, kappa/n) planting, so the comparison is between closely related, not identical, statements.
+2. The DNF computation uses a Poisson model with independent random terms, so structured DNFs (overlapping terms) are not covered beyond CID's one-sided bound.
+3. The synthesis repeats the round-1252 bottom line. A referee would ask what item 76 contributes beyond LAYERS; the honest answer is that it closes the middle layers unconditionally and nothing more.

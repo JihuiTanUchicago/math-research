@@ -3182,3 +3182,6 @@ Topic check: the route needs planted cliques above the clique number (R295), whe
 
 ## Round 1342 (item 76, round 8/10)
 Topic check: VSPEC is the averaged U-expansion of round 1251, an honest rediscovery. The new Lemma LAYERS (R385) controls every layer 5..k - O(log log n) for every Boolean function at a fixed planted size near the clique threshold. The open problem shrinks to the top O(log log n) layers (C1313), exactly where CLIQUE_t lives.
+
+## Round 1343 (item 76, round 9/10)
+Topic check: given LAYERS, C1313 is the high-layer conjecture C1252 of round 1252 at the B' scale, localized to the top O(log log n) layers. DNFs of clique indicators satisfy it (CID) and CLIQUE violates it. Item 76 closes the middle layers unconditionally but leaves the core unchanged.
