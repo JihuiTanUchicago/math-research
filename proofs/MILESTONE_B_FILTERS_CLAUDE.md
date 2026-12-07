@@ -8325,7 +8325,7 @@ So the approximator family must be hybrid: clique-indicator parts, whose window 
 - the window mass of A is bounded by CIDW for the D-parts plus Corollary CS for the G-parts, which requires H to preserve these bounds (open: composition, as in Section 187).
 With WERR (R387), C1314 implies C1313.
 
-Literature: as in Section 206; for hybrid (threshold plus DNF) approximators, cf. the monotone threshold-circuit lower bounds via approximation (Harnik-Raz 2000; Cavalar-Oliveira 2023, monotone circuit lower bounds with threshold gates). No reference achieves precision 1/N at constant density.
+Literature: as in Section 206; for hybrid (threshold plus DNF) approximators, cf. the monotone threshold-circuit lower bounds via approximation (Harnik-Raz 2000). No reference achieves precision 1/N at constant density.
 
 Bearing on P vs NP. Direct and clarifying: the approximation-method route to C1313 is not blocked by term counts (quasi-polynomial is allowed on the window). It is blocked by the constant-density error of sunflower plucking and by counting gates. Both point to hybrid approximators (C1314), the same structure as C1305, now with explicit window criteria.
 

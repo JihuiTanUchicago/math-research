@@ -577,4 +577,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 
 - Alweiss, R., Lovett, S., Wu, K. and Zhang, J., Improved bounds for the sunflower lemma, Ann. of Math. 194 (2021) 795-815; Rao, A., Coding for sunflowers, Discrete Analysis 2020:2. Cited in round 1345 (term counts of approximators at l of order log n).
 
-- Harnik, D. and Raz, R., Higher lower bounds on monotone size, STOC 2000; Cavalar, B. P. and Oliveira, I. C., Constant-depth circuits vs. monotone circuits, CCC 2023 (threshold gates and approximation). Cited in round 1346 (hybrid approximators).
+- Harnik, D. and Raz, R., Higher lower bounds on monotone size, STOC 2000. Cited in round 1346 (hybrid approximators); no reference located for threshold-plus-DNF approximators at precision 1/N.
