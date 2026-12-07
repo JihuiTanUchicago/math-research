@@ -3314,3 +3314,6 @@ Topic check: the Harris bound for the advantage of an OR of clique indicators ne
 
 ## Round 1386 (item 81, round 2/10)
 Topic check: a second-moment bound makes the approximator advantage at most g(l) times one plus the local overlap degree, independently of the number of terms (R429). For heavily overlapping clique families the true advantage never exceeded the independent scale g(l)/e, while the Janson-based bound grew, so the missing piece is a sharp lower-tail estimate for clique counts.
+
+## Round 1387 (item 81, round 3/10)
+Topic check: a sunflower that plucking leaves in place is not robust, so its conditional petal mean is below ln(1/beta), and a union of such sunflowers has local overlap degree at most its multiplicity times ln(1/beta) plus cross overlap (R430). The approximator advantage is then g(l) times a polylogarithmic factor, uniformly in the number of terms, provided terms lie in boundedly many sunflowers.

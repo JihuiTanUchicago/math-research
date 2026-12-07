@@ -1282,3 +1282,5 @@ Under the matched law (thinning coupling Y = thin(X) u K), a single clique gate'
 - Round 1385: no new failed approach.
 
 - Round 1386: no new failed approach (JH is loose under heavy overlap, recorded in R429, not a failure of the target).
+
+- Round 1387: no new failed approach (summing HARRIS-S over sunflowers is linear in their number, recorded in R430 as superseded).

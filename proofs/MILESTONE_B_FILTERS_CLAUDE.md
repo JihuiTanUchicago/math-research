@@ -9970,3 +9970,38 @@ Scope: Sections 240 (RA, R421, C1323), 241 (F216, GROUP, R422, C1323'), 242 (COR
 - R428 (JH): the min form is correct; the displayed envelope is exponentially weak for large Delta and does not support the two sentences that follow it; refined envelope proved in the annotation (second AI audit: gap repaired). HARRIS and both Janson bounds hold on 300 exact instances at n = 6.
 - R423, R426 and the Monte Carlo columns of Sections 242, 243, 244, 246: not rerun (arithmetic consistency of the tables checked: WCOUP = total + 2 x loss in every row; for D = 2 the WCOUP bound equals P[flip], an identity).
 - No statement was deleted and no status was changed.
+
+
+## Section 248 (round 1387, item 81 round 3/10): unions of sunflowers; local overlap stays bounded, and non-robustness bounds it (R430)
+
+(1) Computation (experiments/s41/r1387_sunflowers.py; n = 60, k = 6, p = 0.194; r sunflowers with distinct random cores of size c and disjoint petals of size l - c; M = 20000 per law, standard error 0.005; summed HARRIS-S = r (max g/e + G_core(c)), G_core(c) = sum_(a=2)^c C(c,a) [k]_a/[n]_a p^(C(c,2)-C(a,2))):
+
+| l, c, petals | r | terms | mu | Delta/mu | P_X | true adv | JH | SM = g(1 + Delta/mu) | summed HARRIS-S |
+|---|---|---|---|---|---|---|---|---|---|
+| 3, 2, 26 | 1 | 26 | 0.19 | 0.94 | 0.12 | 0.008 | 0.036 | 0.41 | 0.09 |
+| 3, 2, 26 | 4 | 104 | 0.76 | 0.96 | 0.41 | 0.029 | 0.108 | 0.41 | 0.34 |
+| 3, 2, 26 | 16 | 416 | 3.06 | 0.99 | 0.88 | 0.024 | 0.137 | 0.42 | 1.37 |
+| 3, 2, 26 | 64 | 1614 | 11.9 | 1.19 | 1.00 | 0.000 | 0.017 | 0.46 | 5.49 |
+| 3, 1, 29 | 4 | 116 | 0.85 | 0.01 | 0.58 | 0.052 | 0.077 | 0.21 | 0.31 |
+| 3, 1, 29 | 16 | 461 | 3.39 | 0.09 | 0.96 | 0.018 | 0.028 | 0.23 | 1.24 |
+| 4, 3, 57 | 16 | 912 | 0.05 | 0.42 | 0.04 | 0.024 | 0.054 | 1.63 | 6.79 |
+| 4, 3, 57 | 64 | 3583 | 0.19 | 0.44 | 0.15 | 0.073 | 0.191 | 1.65 | 27.2 |
+
+The true advantage stays below the JH bound in every row and below g(l)/e (0.077 for l = 3, 0.42 for l = 4); the local overlap degree Delta/mu stays near the conditional petal mean of one sunflower (about 1 for c = 2, 0.4 for l = 4, c = 3) however many sunflowers are united, so SM is uniform in r. Summing HARRIS-S over sunflowers grows linearly in r and is useless (up to 140 times the truth).
+
+(2) Lemma MSF (R430, proved). (i) In one sunflower with kernel B (|B| = c) and m pairwise disjoint petals, every two terms share exactly B, so the within-sunflower part of Delta/mu equals (m - 1) q_B, q_B = p^(C(l,2) - C(c,2)) the conditional probability of a petal given K_B. Given K_B the petal events are independent, so P[no petal | K_B] = (1 - q_B)^m exactly; if the sunflower is not beta-robust, (1 - q_B)^m > beta, i.e. m (-ln(1 - q_B)) < ln(1/beta), hence (m - 1) q_B < ln(1/beta). (ii) Consequently, for a family that is a union of sunflowers none of which is beta-robust (as plucking leaves behind), the local overlap degree satisfies
+  Delta/mu <= s_max ln(1/beta) + D_cross,
+s_max the maximal number of sunflowers of the decomposition containing a given term and D_cross the overlap degree between terms of different sunflowers; with SM (R429),
+  adv(A) <= g(l) (1 + s_max ln(1/beta) + D_cross),
+uniformly in the number of sunflowers and of terms.
+
+Evaluation at threshold density. With beta = target/(8 S L) and S = n^(ln n), ln(1/beta) is about (ln n)^2 + ln L, polylogarithmic if ln L is; g(l) is about C(l,2)(k/n)^2/p (R421). So for plucked families whose sunflower decomposition has bounded multiplicity s_max and polylog cross overlap, adv(A) <= polylog(n) C(l,2)(k/n)^2/p, e.g. about 1e-30 at n = 2^64, k = ln n: C1324 holds for them.
+
+C1324 (status). Holds for (a) families with polylog Delta or Delta/mu (JH, SM), (b) unions of non-robust sunflowers with bounded multiplicity and polylog cross overlap (MSF). Open: families whose terms lie in very many sunflowers or whose cross overlap is large; the clique family (R429) is such a case numerically harmless.
+
+Bearing on P vs NP. Direct (C1317 through C1324): the approximator families produced by plucking (no robust sunflower) have advantage at most g(l) times a polylogarithmic local overlap degree, under a bounded-multiplicity condition; the remaining case is a combinatorial condition on the plucked family, not a probabilistic one.
+
+Self-critique:
+1. MSF (ii) bounds Delta/mu by the sunflower decomposition; a plucked family can have terms in exponentially many (in l) sunflowers, so s_max may not be bounded, and then the bound degrades by that factor.
+2. ln L enters ln(1/beta); by R411-R413 ln L is at least C(l,2) ln(1/p), which at l about sqrt(k ln n) is about (ln n)^2: still polylogarithmic, but this was not written into the bound explicitly.
+3. The Monte Carlo has constant k = 6 and cores chosen at random (cross overlap small); adversarial core placements that maximise D_cross were not tested.
