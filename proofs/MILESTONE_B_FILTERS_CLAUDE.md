@@ -7366,3 +7366,29 @@ human review.
    polylog / max(s_A, s_C) directly; the MDIFF expansion has polylogarithmic constants only for s >= C (log n)^2. Missing case
    s_A = 0 < s_B supplied (Leibniz rule). The table's 'locked: decays' is an artefact of the offset 0 (Moebius degree 3 of
    min(Phi_1, Phi_2)); with offsets 1, 3 the locked case is flat at order s_C^(-1).
+
+## 188. Round 1328 (item 75, round 4/10): the depth question dissolves at the milestone-B' scale (Lemma FLIP, R371); the core becomes a flip bound (C1308)
+
+Topic check: by TAILF (R370) the tail of ANY Boolean g restricted to subsets of K vanishes unless K flips g, and is then at most B(|K|, v_0) = (|K|)^(O(v_0)) = polylog in absolute value, independently of depth; so at the milestone-B' scale (tau polylog, R364) C1307 is not needed and C1282 reduces to an absolute flip bound. The flip bound is a clean restatement of fine-precision monotone planted-clique hardness: progress in clarity, not a proof.
+
+**Lemma FLIP (R371, PENDING AUDIT).** Let g be any monotone Boolean function of the edges, W the base graph and K the planted vertex set, f_W(U) = g(W + E(U)) for U subset of K, k = |K| > v_0. Then
+    Tail_{v_0}(f_W) = 0 if g(W) = g(W + E(K)), and |Tail_{v_0}(f_W)| <= B(k, v_0) := 1 + sum_(i < v_0) C(k, i) C(k - i - 1, v_0 - i - 1) <= (2k)^(v_0) otherwise.
+Hence, for every monotone circuit m (any size, any depth),
+    |sum_(v >= v_0) L_v(m)| <= E[ B(|K|, v_0) 1{m(W) = 0, m(W + E(K)) = 1} ] <= (2 C log n)^(v_0) Pr[flip] + n^(-5)
+(the last step uses the large-|K| bound of R357: Pr[|K| >= max(e^2 kappa, 5 log n)] <= n^(-5); for |K| <= v_0 the tail is empty).
+Proof. If f_W is constant on subsets of K it is c times the constant function, whose Moebius coefficients vanish off the empty set, so Tail_{v_0} = 0 for v_0 >= 1. Otherwise apply TAILF with |f_W| <= 1. Monotonicity gives non-constant <=> f_W(empty) = 0, f_W(K) = 1. []
+Corollary (C1282 at the milestone-B' scale). C1282 with tau polylog (Lemma TAU) follows from
+    (FLIP) Pr[m(W) = 0, m(W + E(K)) = 1] <= polylog (1 + Delta I(m)) / N  for every monotone circuit m of size N^(O(1)), at kappa = Theta(log n), p' in the mixture range.
+Consistency with F187/F188: those refute the absolute (repair-event) form only at tau = (log N)^(o(1)); their ratios are kappa^(v_0 + 1) / (tau Delta), polylog, so at tau polylog they are compatible with FLIP (edge threshold: Pr[flip] ~ C(kappa, 2) I / N; max degree: ~ kappa I / N by Section 143).
+Reading. Pr[flip] = E m(W + E(K)) - E m(W) is the unmatched planted advantage; adding C(kappa, 2) uniformly random edges changes E m by about C(kappa, 2) I(m) / N (Russo). FLIP says that the C(kappa, 2) edges of a planted clique are no more effective than random edges, up to polylog: exactly fine-precision monotone hardness of planted clique at clique size Theta(log n). Depth plays no role; the cancellation machinery (R342-R370) was needed only for the milestone-B scale tau = (log N)^(o(1)), which Lemma TAU already showed out of reach of the planted-clique route.
+
+Computation (experiments/s41/r1328_flip_bound.py). B(k, v_0) for k = 8, 16, 32, 64: v_0 = 3: 98, 450, 1922, 7938; v_0 = 5: 770, 25090, 537602, 9840642; v_0 = 7: 770, 397826, 5.2e7, 4.6e9 (order (2k)^(v_0 - 1) / (v_0 - 1)!, polylog for k = O(log n)). At k = 8 the largest |Tail| found over threshold-of-size functions and 300 random monotone g: 155 (v_0 = 5), 125 (v_0 = 7), below B = 770.
+
+Status changes. C1307 (depth accumulation): not needed at the milestone-B' scale (Lemma FLIP); kept only as a milestone-B question, which F172 already places out of reach of this distribution. C1306: superseded at the milestone-B' scale by C1308.
+Conjecture C1308 (flip bound). (FLIP) above. It is implied by an average-case monotone lower bound for planted clique at precision polylog (1 + I) / N (Rossman 2014 gives the qualitative version, advantage o(1), for k-clique at k = Theta(log n) by quasi-sunflowers; the needed precision is far finer). It is the single remaining hypothesis of the chain milestone B' <= (H1) + C1308 + R295 + R337 + R364 + R371.
+
+Literature: Russo's formula (Russo 1981; Margulis 1974) for the random-edge comparison; Rossman, SIAM J. Comput. 43 (2014) for the qualitative average-case bound.
+
+Bearing on P vs NP. Direct and simplifying: the conditional chain for milestone B' loses all hypotheses about circuit structure (count thresholds, mean-field, depth) and keeps one: the flip bound C1308. This is honest about where the difficulty lies (fine-precision planted-clique hardness for monotone circuits), and it is the same difficulty the earlier items reached through C1306.
+
+Self-critique: (1) FLIP may be too strong: for m = [some vertex of K-like structure], e.g. thresholds of the number of vertices of degree >= d, does Pr[flip] stay at polylog I / N? Planting raises kappa degrees by about kappa/2 each, which random edges also do in sum; to check numerically (next round). (2) The reduction is lossy by (log n)^(v_0): harmless for B' but it means nothing finer than B' can ever come from it. (3) Is FLIP perhaps equivalent to (SPR) itself, making the vertex-moment expansion vacuous? (SPR) is density-matched and mixture-averaged, FLIP is unmatched; FLIP + Russo comparison imply (SPR) up to polylog, but the converse is unclear; if they are equivalent the whole item 70-75 detour adds nothing beyond R371.

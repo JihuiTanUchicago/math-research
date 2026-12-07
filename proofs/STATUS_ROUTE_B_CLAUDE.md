@@ -3137,3 +3137,6 @@ Topic check: the one-gate step of C1306 for AND/OR of two edge-count thresholds 
 
 ## Round 1327 (item 75, round 3/10)
 Topic check: min-of-counts outputs of AND2 have nonzero low-order tails, so decay in sigma is lost at every non-count level; Lemma TAILF (R370) keeps the loss polylog. The route survives at constant depth; depth accumulation (C1307) is the new gap.
+
+## Round 1328 (item 75, round 4/10)
+Topic check: Lemma FLIP (R371) bounds the signed tail of any monotone circuit by (2|K|)^(v_0) times the flip probability, with no depth or structure hypothesis. At the milestone-B' scale the chain becomes milestone B' <= (H1) + C1308 + R295 + R337 + R364 + R371. C1308 (fine-precision unmatched planted advantage) is the single remaining difficulty.

@@ -809,3 +809,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1326: R365 + R356 -> R369 (AND2) -> base case of C1306.
 
 - Round 1327: R369 + R370 -> two-level step of C1306; C1306 <= C1307 (no multiplicative loss over depth).
+
+- Round 1328: R370 + R357 + R364 -> R371 (FLIP); milestone B' <= (H1) + C1308 + R295 + R337 + R364 + R371 (replaces C1282 <= ... + C1306 at the B' scale).

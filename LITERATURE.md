@@ -540,3 +540,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1326: no new external reference; AND2 uses only BIN-DIFF (local limit differences of binomials, standard, e.g. Petrov, Sums of Independent Random Variables, Ch. VII) and MDIFF.
 
 - Graham, R. L., Knuth, D. E. and Patashnik, O., Concrete Mathematics, 2nd ed. (1994), identity (5.16) (partial alternating binomial sums); used in round 1327 for Lemma TAILF.
+
+- Russo, L., On the critical percolation probabilities, Z. Wahrsch. Verw. Gebiete 56 (1981) 229-237; Margulis, G. A., Probabilistic characteristics of graphs with large connectivity, Problemy Peredachi Informatsii 10 (1974) 101-108. Cited in round 1328 (random-edge comparison for the flip bound C1308).
