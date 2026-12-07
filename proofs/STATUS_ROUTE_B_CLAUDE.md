@@ -3281,3 +3281,6 @@ Topic check: averaging the differential charges over all replacement orders (Sha
 
 ## Round 1375 (item 80, round 1/10)
 Topic check: on OR and AND remainders the Shapley charge of a gate is the planted-minus-null expectation of its share of the active gates (R417), so low-advantage gates that are often on receive negative charges and the absolute sum can far exceed the total (F213). The global budget C1321' must therefore bound context-weighted input advantages, which control the absolute Shapley sum to first order.
+
+## Round 1376 (item 80, round 2/10)
+Topic check: for any monotone remainder, the Shapley charge of a gate is an Owen path integral of its influence, and to first order the absolute charges are bounded by input advantages times a weight that adds an interaction term to the path influence (R418). Without the interaction term the bound fails for AND-like remainders (F214); with it the bound holds on the depth-3 instance, with weights below 0.81.

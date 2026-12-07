@@ -9566,3 +9566,37 @@ Self-critique:
 1. The sign criterion and the bound sum |phi| <= 2 sum a_i I_i are first order and for independent gates; the planted law correlates gates (they share the clique), so second-order terms are not controlled.
 2. The null-ish gates (ORs of a few edges) are artificial; whether natural approximator gates at threshold density can steal credit at a significant scale was not tested.
 3. Only depth-2 shapes were treated; for deeper circuits the remainder is neither an OR nor an AND of the gate, and no closed form was given.
+
+
+## Section 237 (round 1376, item 80 round 2/10): Owen's multilinear form for general remainders, the complementarity correction (R418, F214)
+
+Lemma OWEN (R418, proved). Let gates g_1..g_J (approximators 0) feed a monotone remainder R, R~ its multilinear extension, and v(S) = adv(R(g restricted to S, 0 elsewhere)). Averaging the telescoping charges over orders is averaging over a random set of 'still unreplaced' gates in which each other gate is kept independently with probability t, t uniform (Owen's multilinear formula for the Shapley value). Hence
+  phi_i = (E_Y - E_X)[ g_i T_i(g_(-i)) ],  T_i(g_(-i)) = Int_0^1 (dR~/dx_i)(t g_(-i)) dt in [0, 1],
+which contains R417 as the cases R = OR (T_i = 1/(1 + N_(-i))) and R = AND (dual). If the gates are independent under X (means q_j) and under Y (means q_j + a_j), multilinearity gives the exact formula
+  phi_i = Int_0^1 [ (q_i + a_i) (dR~/dx_i)(t (q + a)_(-i)) - q_i (dR~/dx_i)(t q_(-i)) ] dt,
+and to first order
+  phi_i = a_i Ibar_i + q_i sum_(j != i) a_j Int_0^1 t (d^2 R~/dx_i dx_j)(t q) dt,  Ibar_i = Int_0^1 (dR~/dx_i)(t q) dt,
+so sum_i |phi_i| <= sum_j a_j W_j with W_j = Ibar_j + sum_(i != j) q_i Int_0^1 t |d^2 R~/dx_i dx_j (t q)| dt (path influence plus interaction weight).
+
+The interaction term has the sign of the second derivative: negative for substitutes (OR-like remainders, the credit stealing of F213), positive for complements (AND-like remainders). The R417 bound 2 sum a_i I_i used only the substitute sign.
+
+Computation (experiments/s41/r1376_owen.py; n = 60, k = 6, threshold density; six AND-of-spread-triangle-OR gates with family scales 0.5, 1, 1, 1.5, 2, 2, grouped in three blocks B_b = g_(2b-1) OR g_(2b); R = MAJ (2-of-3), OR and AND of the blocks; exact T_i from the 64-pattern table, M = 60000 per law, standard error of a difference 0.0029):
+
+| R | total = sum phi | sum |phi| | naive bound 2 sum a_i I_i | corrected bound sum a_j W_j | W_j |
+|---|---|---|---|---|---|
+| MAJ | +0.1210 | 0.1210 | 0.2323 | 0.2207 | 0.47 to 0.66 |
+| OR | +0.0355 | 0.0355 | 0.3496 | 0.3054 | 0.71 to 0.80 |
+| AND | +0.0784 | 0.0784 | 0.0604 (violated) | 0.0902 | 0.13 to 0.44 |
+
+(I_i = E_X[T_i]; input advantages a_i = 0.028 to 0.085.) All Shapley charges are nonnegative here, so sum |phi| equals the total in all three remainders.
+
+F214 (recorded in FAILED_APPROACHES.md). The first-order bound sum |phi| <= 2 sum a_i I_i with I_i the path influence alone (proposed in round 1375 from the OR case) fails for complementary remainders: R = AND of three blocks gives sum |phi| = 0.0784 > 0.0604 (6 standard errors). Lesson: the weight must include the interaction term sum_i q_i Int t |d^2 R~_ij|; with it the bound holds in all three remainders tested.
+
+C1321' (status): the budget is sum_g a_g W_g with W_g the Owen path influence plus interaction weight of g in its remainder; on this instance W_g <= 0.81 < 1. The open question is whether W_g stays bounded (or whether sum_g a_g W_g stays small) for circuits of size n^(ln n), where remainders are deep and the gates are correlated through the planted clique.
+
+Bearing on P vs NP. Clarifying: gives the general order-independent charge formula for any monotone remainder and the correct first-order weight, completing plan step (b) at depth 3.
+
+Self-critique:
+1. The corrected bound is first order and assumes independent gates; the planted clique correlates gates (all gates see the same K), and the agreement on this instance may reflect weak correlation at n = 60, k = 6.
+2. The q and a entering W are estimated marginals; W itself carries Monte Carlo error that was not propagated.
+3. W_j < 1 here because remainders have only six inputs; for remainders with many inputs, the interaction sum over i can grow with J, and no bound on it was attempted.

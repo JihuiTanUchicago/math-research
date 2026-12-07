@@ -1252,3 +1252,7 @@ Random spread families (RANDF, R413) of (1/2) ln(1/beta) p^(-C(l,2)) l-sets have
 
 ## F213 (round 1375): Shapley charges are nonnegative, so their absolute sum equals the total (R416 observation)
 False in general: in an OR remainder a gate with small advantage and high probability gets a negative charge (closed form phi_i = (E_Y - E_X)[g_i/(1 + N_(-i))], first-order criterion R417). Instance n = 60, two signal gates plus eight null-ish edge-OR gates: sum |phi| = 0.0325 while the total is about 0. Lesson: bound context-weighted input advantages (2 sum a_i I_i), not the total. Section 236.
+
+
+## F214 (round 1376): first-order Shapley bound sum |phi| <= 2 sum a_i I_i with path influence only
+Fails for complementary (AND-like) remainders: three blocks of AND-of-spread-OR gates under an AND remainder at n = 60 give sum |phi| = 0.0784 against 0.0604. The correct first-order weight adds the interaction term sum_i q_i Int t |d2R~_ij(tq)| dt (Lemma OWEN, R418), with which the bound holds (0.0902). Section 237.
