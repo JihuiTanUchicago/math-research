@@ -9853,3 +9853,40 @@ Self-critique:
 1. One family shape (spread triangle ORs, all similar) and an OR remainder; similar gates make nonnegative charges likely, and heterogeneous gates (F213-type) were not mixed in.
 2. Constant k = 6 and n = 60 only; how the loss scales with D at threshold density for growing k is not measured.
 3. The synthesis rates the decomposition as 'not yet easier' on graph circuits; this is a judgement, not a theorem, and may undersell the dichotomy results for special remainder classes.
+
+
+## Section 245 (round 1384, item 80 closing round): consistency, couplings under the matched law (R427), closing summary of item 80, and item 81
+
+### 245.1 pequalnp and consistency
+
+pequalnp: git fetch --depth=1 gives FETCH_HEAD 4db4bf9, unchanged since round 1334. Consistency: R416-R426 each have one THEOREM_REGISTRY row and DEPENDENCY_GRAPH and CHANGELOG lines; F213-F216 each have one FAILED_APPROACHES section; C1321', C1322 (false), C1322', C1323 (ill-posed), C1323' have their entries and status lines in OPEN_PROBLEMS. No inconsistency found.
+
+### 245.2 Couplings beyond domination (R427)
+
+Lemma GCOUP (R427, proved). COUP (R424) does not need monotonicity: for every coupling (X, Y) of the two laws and every monotone remainder, phi'_i = E[u_i(g(Y)) - u_i(g(X))] and the pointwise identity sum_i u_i = R(g) - R(0) <= 1 give sum_i |phi'_i| <= 2 P[g(X) != g(Y)]. For the matched law, the natural coupling is Y = thin(X) u K_k (X = G(n,p), keep each edge with probability (p - d)/p, d = d* = C(k,2)(1-p)/N), under which gates can flip in both directions.
+
+Computation (experiments/s41/r1384_matched_flip.py; exact, single x-clique indicator at threshold density p = n^(-2/(k-1)); P[flip] = 2 P[X has K_x, Y not] + adv):
+
+| n | k | x | dominated: adv = P[flip] | matched: adv | matched: P[flip] | matched: P[flip]/|adv| |
+|---|---|---|---|---|---|---|
+| 60 | 6 | 3 | 1.3e-3 | 5.1e-4 | 2.0e-3 | 3.9 |
+| 120 | 6 | 3 | 1.8e-4 | 6.6e-5 | 3.0e-4 | 4.5 |
+| 1e6 | 12 | 3 | 2.4e-12 | 1.3e-15 | 4.8e-12 | 3.7e3 |
+| 1e6 | 12 | 4 | 2.6e-15 | 2.8e-18 | 5.1e-15 | 1.8e3 |
+| 2^64 | 44 | 3 | 2.4e-37 | 1.2e-53 | 4.7e-37 | 3.9e16 |
+| 2^64 | 44 | 4 | 9.6e-40 | 9.9e-56 | 1.9e-39 | 1.9e16 |
+
+Under the dominated law P[flip] = adv exactly (flip identity, R425). Under the matched law the advantage of a single clique gate cancels to second order (the density loss d* compensates the clique's first-order gain), while the flip probability stays first order; the ratio grows to 4e16 at n = 2^64. So every coupling bound of items 79-80 (COUP, WCOUP, the flip identity) loses the whole cancellation that defines the matched-law problem: these tools do not transfer to C1313/C1314.
+
+### 245.3 Closing summary of item 80 (rounds 1375-1384)
+
+Results: R417-R427 (SHF, OWEN, RO, PIS, RA, GROUP, CORR, COUP, WCOUP, SUBS, GCOUP), F213-F216, C1322 (false), C1322' (open), C1323 (ill-posed), C1323' (open). Synthesis: Section 244. One line: the approximation errors of a monotone circuit admit an exact, order-independent, correlation-free decomposition whose absolute size is the total plus a substitution loss; on graph circuits the charges did not cancel, so the gap reduces to bounding totals for structured gate families; coupling bounds are first order and cannot see the second-order cancellation of matched laws (R427).
+
+### 245.4 Item 81 (proposed, ACTIVE rounds 1385-1394)
+
+Choice: direct bounds on the advantage (total) of structured approximator families under the dominated law at threshold density, extending HARRIS (R402, independent terms) and HARRIS-S (R403, one sunflower) to bounded-overlap and multi-sunflower clique families, with explicit dependence on n, k, the term size l and the overlap parameter. Reason: items 79-80 reduced C1317 to bounding such totals (approximator advantage plus the totals of R426), this is a concrete correlation-inequality problem with a provable base case, and R427 shows the alternative (coupling tools for the matched law) cannot work; C1319' only affects negation counts beyond 1.5 log2 n.
+
+Self-critique:
+1. GCOUP's matched-law loss is shown for single clique gates; for circuits whose gates already cancel internally (matched-law-balanced gates) the flip probability could be closer to the advantage.
+2. The thinning coupling is one choice; an optimal coupling of the two laws for a given gate has P[flip] = TV distance of the gate, which can be as small as |adv| for a single indicator; the loss is then in using one coupling for all gates simultaneously, which the table does not separate.
+3. The item-81 choice prioritises the dominated (one-sided) route, which by R406 caps the slice route near 1.5 log2 n negations; it cannot by itself reach unrestricted circuits.

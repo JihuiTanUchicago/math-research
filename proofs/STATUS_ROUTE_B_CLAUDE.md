@@ -3305,3 +3305,6 @@ Topic check: under the planted coupling the absolute order-independent charges e
 
 ## Round 1383 (item 80, round 9/10)
 Topic check: item 80 turned the approximation errors into an exact, order-independent and correlation-free decomposition and pinned the remaining gap to a substitution loss among many distinct gates. On graph circuits the charges never cancelled, and the loss term overestimates by up to 11 times as the OR saturates (R426), so the gap is a bookkeeping one that reduces back to bounding the total, the original problem.
+
+## Round 1384 (item 80 closing round)
+Topic check: the coupling bound holds for every coupling, but under the matched law a clique gate's advantage cancels to second order while its flip probability does not, so coupling tools lose up to 16 orders of magnitude and cannot reach C1313/C1314 (R427, F217). Item 80 closes with C1317 reduced to bounding totals of structured approximator families, which item 81 attacks through bounded-overlap extensions of the Harris bounds.
