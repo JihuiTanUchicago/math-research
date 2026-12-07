@@ -9495,3 +9495,41 @@ Self-critique:
 1. One circuit shape (OR of ANDs) with constant k; in deeper circuits the remainder is not a simple OR and the opposite-sign term need not dominate.
 2. The order of replacement changes the individual Delta_i (early gates carry nothing); any budget statement must be order-independent or fix a canonical order, which was not addressed.
 3. The synthesis rates C1321' as the analogue of the matched-law obstacle without a formal reduction in either direction.
+
+
+## Section 235 (round 1374, item 79 closing round): consistency check, Shapley charges (R416), closing summary of item 79, and item 80
+
+### 235.1 pequalnp and consistency
+
+pequalnp: git fetch --depth=1 gives FETCH_HEAD 4db4bf9, unchanged since round 1334; nothing to import. Consistency: R407-R415 each have one THEOREM_REGISTRY row and at least one DEPENDENCY_GRAPH and CHANGELOG line; F208-F212 each have one FAILED_APPROACHES section; C1319', C1320, C1320', C1321, C1321' have their entry and status lines in OPEN_PROBLEMS, with C1320 and C1320' marked false (F211, F212). No inconsistency found.
+
+### 235.2 Order dependence and Shapley charges (R416)
+
+The per-gate differential charges of R414/R415 depend on the replacement order. An order-independent version is the Shapley charge
+  phi_i = sum over S subset of the other gates of |S|! (J - 1 - |S|)!/J! (E_Y - E_X)[g_i AND NOT OR_(j in S) g_j]
+(S = gates replaced after g_i), the average of Delta_i over all orders; it is efficient: sum_i phi_i = adv(m) - adv(A~) exactly, for every circuit (average of the telescoping identity over orders).
+
+Computation (experiments/s41/r1374_shapley.py; R415 instance at n = 60, M = 60000 per law, four AND-of-spread-OR gates with unequal family scales 0.5, 1, 1.5, 2 times the P_X[f] = 1/2 size; total adv(m) - adv(A~) = +0.0707, standard error of a difference 0.0029):
+
+| gate (scale) | forward order | reverse order | Shapley | context-free |
+|---|---|---|---|---|
+| 1 (0.5) | -0.0032 | +0.0259 | +0.0069 | +0.0259 |
+| 2 (1.0) | -0.0072 | +0.0470 | +0.0180 | +0.0621 |
+| 3 (1.5) | -0.0026 | +0.0265 | +0.0284 | +0.0900 |
+| 4 (2.0) | +0.0837 | -0.0287 | +0.0174 | +0.0837 |
+| sum of absolute values | 0.0967 | 0.1280 | 0.0707 | 0.2617 |
+
+Lemma SHAP (R416; efficiency proved, sizes numerical). Shapley charges are order-independent and sum exactly to adv(m) - adv(A~). On this instance they are all nonnegative, so their absolute sum equals the total, while fixed orders produce negative charges (absolute sums 1.37 and 1.81 times the total) and context-free charges overcount 3.7 times. So the natural order-independent form of C1321' is: sum over gates of |phi_g| <= eps, with phi_g the Shapley charge of g's approximation error.
+
+### 235.3 Closing summary of item 79 (rounds 1365-1374)
+
+Results: R407 (MDW), R408 (DC1), R409 (MOM), R410 (QSF-ACC, OBST), R411 (OBST-V, HARRIS-AND), R412 (CLQF), R413 (RANDF), R414 (DIFF), R415 (TL), R416 (SHAP). Failed approaches: F208-F212. Conjectures: C1319' (open), C1320 and C1320' (false), C1321 refined to C1321' (open, Shapley form). Synthesis and map: Section 234. One-line summary: the classical one-sided approximation method cannot give C1317 at threshold density for growing k (three extremal families), the milestone-B' chain is unaffected by the planted-clique floor, and the surviving route is differential, order-independent (Shapley) accounting of approximation errors.
+
+### 235.4 Item 80 (proposed, ACTIVE rounds 1375-1384)
+
+Choice: C1321' in Shapley form. Reason: it is the only route to C1317 at threshold density not closed by item 79, it is testable on structured circuit classes now (depth 2-3, read-once layers, OR-of-AND and AND-of-OR shapes), and it is the threshold-density analogue of the matched-law obstacle C1313/C1314, so progress or a counterexample transfers to the main chain. C1319' is a construction problem whose NP separation is not yet guaranteed, and C1313/C1314 resisted items 75-77 directly.
+
+Self-critique:
+1. The Shapley charges were nonnegative on one instance with OR-type remainder; for AND-type remainders the opposite-sign remainder advantage could make individual Shapley charges negative, and then the absolute sum exceeds the total.
+2. Shapley charges cost 2^(J-1) events per gate; for circuits of size n^(ln n) they are a definition, not a computable certificate, and any bound must come from structure.
+3. The consistency check counted registry entries; it did not re-read their content against the proof sections.

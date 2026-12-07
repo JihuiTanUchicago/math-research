@@ -3275,3 +3275,6 @@ Topic check: charging each gate's approximation error by its advantage instead o
 
 ## Round 1373 (item 79, round 9/10)
 Topic check: item 79 closed the classical one-sided approximation method at threshold density for growing k by three extremal families, left the milestone-B' chain untouched (R407), and showed that degree-corrected planting lowers the floor only about tenfold. The surviving route is differential accounting, where along an OR remainder the per-gate charges include the remainder's advantage with opposite sign and sum tightly to the total (R415), pointing to a global budget (C1321').
+
+## Round 1374 (item 79 closing round)
+Topic check: averaging the differential charges over all replacement orders (Shapley charges) gives an order-independent decomposition that sums exactly to the total, and on the tested OR-of-ANDs instance every charge is nonnegative, so nothing is lost to cancellation (R416). Item 79 is closed with the one-sided approximation method excluded at threshold density; item 80 pursues the Shapley-form global budget C1321'.

@@ -890,3 +890,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1371: R412 + Harris + random families -> R413 (RANDF); F212: C1320' false; one-sided per-gate accounting (union bound and Harris charging) closed at threshold density; C1317 -> C1321 (differential, advantage-charged accounting).
 - Round 1372: R413 + telescoping -> R414 (DIFF): differential charges track input advantages, not error probabilities; per-gate summation still fails at superpolynomial size; C1321 -> C1321' (influence-weighted global budget).
 - Round 1373: R414 -> R415 (TL): along an OR remainder the differential charges are context-weighted and tight; item 79 synthesis (Section 234): one-sided approximation at threshold density closed, C1321' and C1319' open.
+- Round 1374: R415 + order averaging -> R416 (SHAP); C1321' restated in Shapley form; item 79 CLOSED (Section 235), item 80 ACTIVE 1375-1384 on C1321'.

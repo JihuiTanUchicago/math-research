@@ -1246,3 +1246,5 @@ Random spread families (RANDF, R413) of (1/2) ln(1/beta) p^(-C(l,2)) l-sets have
 - Round 1372: no new failed approach; R414 quantifies F212 (one-sided error constant 0.27-0.50 at n = 24-120) and shows per-gate differential sums fail at superpolynomial size, recorded as a refinement (C1321') rather than an F-entry.
 
 - Round 1373: no new failed approach (item 79 synthesis lists F207-F212).
+
+- Round 1374: no new failed approach.
