@@ -5843,3 +5843,30 @@ polynomial count statistics; a counterexample would need a statistic without a l
 
 Bearing. Direct: the lattice route to a counterexample of C1282 is closed for exact lattices and reduced to local limit theorems; the
 signed-tail program now rests on (1) local smoothness of last-crossing laws (C1287), and (2) the many-gate question (C1286).
+
+## 151. Round 1291: an explicit approximate lattice cancels (computation); choice of direction for the rest of item 71
+
+Approximate lattice (experiments/s41/r1291_approx_lattice.py). g = [2 E(W) + X(W) >= theta] with E the edge count, X = [maxdeg >= d']
+(d' one above the 0.9-quantile of the maximum degree, so Pr[X] is about 0.1) and theta = 2 floor(N/2) + 1 odd (a monotone threshold
+of a monotone integer combination; polynomial size). The law of 2E + X is concentrated near the even integers, with odd values coming
+only from X = 1, so the threshold law in the unit of 2E + X is far from smooth. Monte Carlo (n = 100, kappa = 6, v_0 = 5, 12000 samples):
+    2E + X: Pr[tail != 0] = 0.0865, N E[tail] = 250 (se 516), N E|tail| = 4877;
+    E only ([2(E + e) >= theta + 1]): 0.0865, -118 (se 506), 4853;
+    X only: 0.01033, 28.88 (se 33.1), 156.8.
+All signed tails are within 0.9 standard errors of 0. Explanation by R345: with theta = 2t + 1,
+[2(E + e) + X >= theta] = [E + e >= t + 1] OR ([E + e >= t] AND X(U)), a Boolean combination of the edge threshold (smooth in the unit of E,
+consecutive ratio 1 + O(1/n)) and the degree threshold behind X (smooth, R343). The approximate lattice in the unit of 2E + X is
+invisible once g is written through its two smooth constituents. (The edge part has a large absolute tail at n = 100 because the edge
+count near its median is crossed with probability about 1/sigma_E per pair; its relative standard error here is about 10%, so the
+test is weak.)
+
+Choice of direction (self-critique 3 of round 1290). kappa = O(1) planting: K ~ Bin(n, kappa/n) with kappa = O(1) plants a clique of
+size Poisson(kappa) = O(1), which at constant p' is everywhere in G(n, p'); superposing many independent such plantings gives many small
+disjoint cliques, not one clique of size Theta(log n), and no amplification from the former to the latter is known (planted-clique
+hardness is not known to be preserved under such superpositions). So (H2') at kappa = O(1) (F188 (b)) does not serve milestone B, and the
+remaining rounds 1292-1293 of item 71 go to C1286 (many gates) through the last-crossing principle: a monotone circuit has, for each
+input (W, K), a set of gates whose value changes as U grows inside K; the cancellation of R342-R345 should be organized gate by gate
+along the first gate that flips (the 'first crossing'), not by independent weights.
+
+Bearing. Direct: approximate lattices built from smooth constituents cancel; the kappa = O(1) route is set aside with a reason; the
+last two research rounds of item 71 target C1286.

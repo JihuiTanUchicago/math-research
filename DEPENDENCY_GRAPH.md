@@ -769,3 +769,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R345 (Lemma COMP) <- R344 + multilinear expansion; C1282 for bounded combinations of smooth thresholds <- R345 + joint local CLT; C1282 for poly-size circuits <- C1286.
 - Round 1289: no counterexample to C1282 (count of high degrees cancels); C1287 (last-crossing principle) <- R342-R345; possible counterexamples need arithmetic last crossings.
 - R346 (Lemma LAT) <- roots-of-unity filter on R343 (a); C1287 <- C1288 (local smoothness of last crossings) + R342-R346.
+- F189: kappa = O(1) planting set aside. Round 1291: approximate lattice cancels via R345.

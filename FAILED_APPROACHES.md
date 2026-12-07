@@ -1138,3 +1138,9 @@ Lemma RMI and C1281 is false. A top vertex in K with its absent K-neighbours giv
 E[2^(v_0) C(|K|, v_0) 1_{B'}] exceeds the (H2') allowance tau(1 + Delta I)/(2N) by kappa^(v_0+1)/(tau Delta) -> infinity at
 kappa = Theta(log n), while (SPR) holds for this g (Section 100). The layers L_v cancel; any bound through the repair event drops the
 signs. Replacement: the signed tail target C1282.
+
+## F189 (round 1291): planting with kappa = O(1) to make the repair-event condition (H2') usable (item 71)
+F188 (b) leaves (H2') open at kappa = O(1). But K ~ Bin(n, kappa/n) with kappa = O(1) plants a clique of size O(1), present everywhere in
+G(n, p'); superposing independent small plantings gives many disjoint small cliques, not one clique of size Theta(log n), and no
+amplification between the two planted problems is known. So kappa = O(1) does not serve milestone B. Set aside; item 71 continues on
+the signed tail (C1286). Section 151.
