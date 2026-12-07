@@ -5216,3 +5216,22 @@ p'^(-C(j_0, 2))). Each vertex of the union beyond the first two therefore costs 
 mu_far >= mu - d C(|Z|, 2) >= mu/2 unless |K| >= n^(1/16). []
 Bearing: direct. (H2) is now proved for all polynomial-size DNFs of pair-degree n^(o(1)) (any support, after R334); the remaining DNF case is
 pairs of degree >= n^(Omega(1)), where R332 requires rich residuals and log-size terms may have residual failure probability n^(-O(1)) (C1272).
+
+## 136. Round 1276 (item 70): R335 up to pair-degree n^(1/2 - eps) (Theorem PDB'', R336); decomposition by the completed term; C1276
+Theorem PDB'' (registered as R336). The conclusion of R335 holds for polynomial-size DNFs with support s <= n^(o(1)) and pair-degree
+d <= n^(1/2 - eps) (any fixed eps > 0): Pr[B'_{v_0}] <= L(e s a)^(2c+5) + C[a (A + q d v_0 a)^(v_0 - 1) + exp(-n^(1/2)/(4(1 + 2 q d)))] +
+Pr[|K| >= n^(1/8)], with the small/large-mu split moved from n^(1/8) to mu* = n^(1/2).
+Proof. Only two places used d <= n^(o(1)). (i) Extra cluster members cost a q d v_0 = kappa q v_0 d / n <= n^(-1/2 - eps + o(1)) per private vertex.
+(ii) Small regime: A = a q mu <= kappa q n^(-1/2) for mu <= n^(1/2). Large regime: Janson for the far terms gives exp(-mu_far/(2(1 + 2qd))) with
+mu_far >= mu - d C(|Z|, 2) >= mu/2 when |K| <= n^(1/8) (d |Z|^2 <= n^(1/2 - eps + 1/4 + o(1)) <= mu/2), and mu/(1 + 2qd) >= n^(eps - o(1)):
+superpolynomially small. []
+Decomposition by the completed term (replaces the kinds of R332 for the heavy threshold d = n^(1/2 - eps)). Given the heavy pattern P, a
+minimal repair U inside K completes some term t (U = V(F_t(W))). (A) t contains no absent heavy pair: U is a minimal repair of D^P (light,
+pair-degree <= d): bounded by R336 conditionally on P. (B) t contains absent heavy pairs, all inside E(K): U = V(F_t(W)) contains their
+endpoints. Heavy pairs number at most L q / d = N^c n^(-1/2 + eps + o(1)).
+Conjecture C1276 (type (B)). For polynomial-size DNFs, Pr[D(W) = 0, the type-(B) minimal repairs inside K have union >= v] <= n^(-4 - Omega(1))
+for a constant v. Evidence: the single-heavy-pair case is R331 + R333 (light residual satisfied, Janson on D^P pays through
+exp(-c sum_{h present} nu_h)); for terms with several heavy pairs the Janson weight of t in D^P appears only when ALL its heavy pairs are
+present (probability p'^(#heavy(t)) under P), so E_P exp(-X) with X = sum_t 1[heavy(t) inside P] p'^|light(t)| is not a product over heavy
+pairs; a Harris / FKG argument for E_P exp(-X) (X increasing in P) or a further cluster expansion over shared heavy pairs is needed.
+Bearing: direct. (H2) for DNFs is now reduced to type (B) repairs through heavy pairs of degree > n^(1/2 - eps).

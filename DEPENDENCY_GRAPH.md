@@ -754,3 +754,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R333 <- witness clusters; completes R331; (H2) for bounded-support DNFs with rich heavy residuals <- R329 + R331 + R332 + R333.
 - R334 <- minimal-repair comparison; (H2) for poly-size DNFs <- R329-R333 at support O(log n) (C1274); item 69 closed, item 70 opened.
 - R335 <- R328/R329/R333 techniques + j_0 union bound + Janson; (H2) for poly-size DNFs of pair-degree n^(o(1)) <- R334 + R335.
+- R336 <- R335 with split at n^(1/2); (H2) for DNFs <- R334 + R336 + C1276.
