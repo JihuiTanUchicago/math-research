@@ -1122,3 +1122,11 @@ controlled through the failure of D (C1277), not through rarity.
 C1277 counted all type-(B) active families. For D = x_h AND D'_h with a rich residual, on {h absent} the active families through h have
 weight about a^2 kappa^r, giving E_P[exp(-cX) Y] >= n^(-2+o(1)), while (H2) holds for D by R330 (the endpoints of h are the unique minimal
 repair when D'_h is satisfied). Minimality (R332 kind (ii): failing residuals) must enter; see C1278.
+
+## F187 (round 1281): condition (*') of CT68 for all polynomial-size monotone circuits (item 70)
+The edge-count threshold g = [|W| >= theta] (sorting-network size) has Pr[B'_{v_0}(g)] >= c Pr[|W| = theta - 1] Pr[|K| >= v_0 + 2],
+of order 1/(Delta N) under the density mixture (1/n at fixed p'), while the (*') allowance is O(kappa^(-2 v_0) tau^2 Delta^2 / n^2)
+(I(g) <= C sqrt(N)). Computation r1281_threshold_Bprime.py: ratio 1.2e28 to 1.9e32 at n = 1e3 to 1e5 (kappa = log n, v_0 = 8). So
+(H2) of CT68 is false as stated, and so is C1279 (large-repair event). Cause: the Cauchy-Schwarz step of auditor Lemma ULR'. Repair:
+the first-moment condition (**) (R339), which holds for this g asymptotically. Also: no q-independent bound on E|Val_k| exists
+(E|Val_1| is the total influence up to (1-p')/p', up to sqrt(N)), so R338 cannot be made independent of the minterm size.

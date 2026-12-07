@@ -870,3 +870,5 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Hypothesis (S) of R295 (slice sizes): proved by R337 (round 1279, Lemma SLS) with sizes (2t+1)s + O(t^2); no longer an open hypothesis of the main chain.
 - C1278: superseded (round 1280) by auditor Corollary ENC' (audit run 83) with R334; the halving recursion loses (6 kappa)^(v+4) and closes alone only for c < 5/4 - eps/2.
 - C1279 (round 1280, item 70): large-repair event: for every monotone circuit m of size N^c there is j = j(c) with Pr[m(W) = 0, some minimal repair inside K has >= j vertices] <= n^(-5). With R338 this gives (*') for monotone functions with minterms of n^(o(1)) pairs. Section 140.
+- C1279: false (F187, round 1281; edge-count threshold).
+- C1280 (round 1281, item 70): first-moment large-repair target: for monotone circuits g of size N^c there is j = j(c) with E[C(|K|, v_0) 1_{L_j(g)}] <= tau (1 + Delta I(g)) / (C N), L_j(g) = {g(W) = 0, some minimal repair inside K has >= j vertices}. With R338 and R339 this gives (H2') for functions with minterms of n^(o(1)) pairs. Section 141.

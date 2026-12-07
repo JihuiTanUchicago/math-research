@@ -759,3 +759,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - F186: C1277 false (minimality); (H2) for DNFs <- R334 + R336 + R331/R333 + R330 recursion (C1278).
 - R337 (Lemma SLS) <- topological order of negations + lexicographic case analysis; hypothesis (S) of R295 <- R337; milestone B <- (SPR) <- C1229 (R300) <- R295 + R337.
 - R338 (Lemma ENC-m) <- auditor Lemma ENC / Fact 1 (audit run 83) applied to the minterm DNF; (H2) for functions with minterms of n^(o(1)) pairs <- R338 + C1279 (large-repair event). C1278 superseded by auditor Corollary ENC' + R334.
+- F187: (H2) of CT68 false (edge-count threshold); C1279 false. R339 (Lemma FM) <- auditor ULR' first inequality; (SPR) <- (H1) + (H2') [(**) for all poly-size monotone circuits]; (H2') for DNFs <- ENC/ENC' + R334; (H2') for short-minterm functions <- R338 + C1280.

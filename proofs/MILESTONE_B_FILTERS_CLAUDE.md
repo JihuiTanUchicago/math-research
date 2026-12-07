@@ -5432,3 +5432,45 @@ Bearing. Direct: (H2) now reduces, for monotone functions with short minterms, t
 only remaining source of loss is the number of minimal missing sets with many vertices, which is where circuit size must enter.
 Minterm size is not bounded for general poly-size monotone circuits (connectivity-type functions have minterms of n - 1 pairs), so
 R338 does not yet give (H2) in general: the factor (q + 1)^k is n^(O(k)) there.
+
+## 141. Round 1281: condition (*') is false for the edge-count threshold (F187); C1279 is false; the first-moment form (**) (R339)
+
+Question of round 1281: can the trace guesses of Lemma ENC-m (R338) be made independent of the minterm size q? Answer: no, and the
+reason is not technical. The quantity E[|Val_1(W)|; m(W) = 0] (expected number of pivotal absent pairs on {m = 0}) is the total
+influence up to the factor (1 - p')/p' (Russo), and the total influence of a monotone function on N pairs can be of order sqrt(N)
+(majority, O'Donnell, Ch. 2). So no bound on E|Val_k| independent of q exists, and long minterms are a real obstruction. Following it
+to the end gives a counterexample to (*') itself.
+
+F187 (edge-count threshold). Let g = [|W| >= theta] with theta at the centre of the density window (a monotone circuit of size
+O(N log N) via a sorting network). On {|W| = theta - 1} every absent pair inside K is a minimal repair, so B'_{v_0}(g) holds as soon
+as the absent pairs inside K cover >= v_0 vertices, which for p' bounded away from 1 and |K| >= v_0 + 2 happens with probability
+bounded below. K is independent of W. Hence
+    Pr[B'_{v_0}(g)] >= c Pr[|W| = theta - 1] Pr[|K| >= v_0 + 2],
+which is Theta(1/n) for fixed p' and Theta(1/(Delta N)) under the density mixture of width Delta. The allowance of (*') is
+(6 max(1, kappa))^(-2 v_0) (tau (1 + Delta I(g)) / (2N))^2 <= (6 kappa)^(-2 v_0) tau^2 (1 + C Delta sqrt(N))^2 / (4 N^2) =
+O(kappa^(-2 v_0) tau^2 Delta^2 / n^2), using I(g) <= C_p sqrt(N) (Section 100). Computation (experiments/s41/r1281_threshold_Bprime.py,
+kappa = log n, v_0 = 8, Delta = 0.1, tau = 1): the mixture lower bound exceeds the allowance by factors 1.2e28, 3.3e30, 1.9e32 at
+n = 1e3, 1e4, 1e5. So (H2) as stated in CT68 ('(*') for every monotone circuit of size N^(O(1))') is false, and C1279 is false
+(on {|W| = theta - r}, r ~ j^2/4, minimal repairs have about j vertices; Pr[L_j] >= Theta(1/(Delta N)) >> n^(-5)).
+Diagnosis. The loss is the Cauchy-Schwarz step of auditor Lemma ULR' (run 81): |sum_{v >= v_0} L_v(g)| <= E[2^(v_0) C(|K|, v_0) 1_{B'}]
+<= 2^(v_0) (E C(|K|, v_0)^2)^(1/2) Pr[B']^(1/2). The square root turns a probability of order I(g)/N into one of order (I(g)/N)^(1/2).
+
+Lemma FM (first-moment form; R339, conditional on the structure of CT68). In the proof of CT68 (Section 124), condition (*') is used
+only to bound the tail |sum_{v >= v_0} L_v(g)| by tau (1 + Delta I(g)) / (2N). Therefore (SPR) also follows from (H1) and
+    (**)  E[ 2^(v_0) C(|K|, v_0) 1_{B'_{v_0}(g)} ] <= tau (1 + Delta I(g)) / (2N)
+for every monotone circuit g of size N^(O(1)), because the first inequality of ULR' (before Cauchy-Schwarz) bounds the tail by the
+left side of (**). []
+(a) Threshold. For g as in F187, B' requires |W| in theta - [C(|K|, 2)] and K, W independent, so under the mixture the left side
+of (**) is <= 2^(v_0) E[C(|K|, 2) C(|K|, v_0)] / (Delta (N + 1)) = O(kappa^(v_0 + 2) / (Delta n^2)), against a right side of order
+tau Delta / n; the ratio is O(kappa^(v_0 + 2) / (tau Delta^2 n)) -> 0. Computation (same script, v_0 = 3, kappa = log n): ratio 5.8e3,
+2.1e3, 6.0e2, 1.4e2 at n = 1e3 to 1e6, decreasing like (log n)^5 / n; it drops below 1 only near n = 1e9 to 1e10 (a real
+constant-factor cost, recorded). (b) Bounded-support and polynomial-size DNFs. Conditioning on V(G) inside K, E[C(|K|, v_0) | V(G)
+inside K] <= C(v_0) (1 + kappa)^(v_0), so the encoding bounds (auditor Theorem ENC, Corollary ENC', R338) give the left side of
+(**) <= n^(-v_0 + o(1)) (plus the term-truncation tail), and the right side is >= tau / (2N) = n^(-2 - o(1)): (**) holds for
+v_0 >= 3 instead of v_0 >= 5 or 8. (c) (**) is linear in the allowance, so sharp functions with large I(g) are absorbed: the
+relative allowance of Lemma RCH (Section 100) now acts at first order, as it does in the low layers.
+
+Bearing. Direct and corrective: CT68 must be read with (H2) replaced by (**) (call it (H2')); with (*') the hypothesis is false for a
+polynomial-size monotone circuit. C1279 is replaced by the corresponding first-moment target C1280:
+E[C(|K|, v_0) 1_{L_j(g)}] <= tau (1 + Delta I(g)) / (C N) for monotone circuits of size N^c and some j = j(c). The bound must use
+the influence: it is the large-repair mass relative to I(g) / N, not its absolute size, that has to be small.
