@@ -772,3 +772,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - F189: kappa = O(1) planting set aside. Round 1291: approximate lattice cancels via R345.
 - R347 (Lemma ACT) <- R345 + constancy of inactive gates; C1282 for circuits with O(1) expected active gates <- R347 + C1288; general case <- C1286 (restricted).
 - R348 (Lemma ONE) <- R344; C1289 <- R348 (d = 1) + computation; C1282 for poly-size circuits <- R347 + C1289 + C1288 + bound on the rank of active statistics.
+- R349 (Lemma DIFF) <- Newton forward differences + R343 (a); item 71 closed. C1282 for count-threshold circuits <- R347 + R348 + R349 + C1290; general gates <- C1285.

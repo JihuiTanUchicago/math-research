@@ -626,10 +626,17 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    thresholds; (iii) CNFs and depth-3 circuits in the minimal-repair form (R317 branching, R321 / ULR'); (iv) a first look at hypothesis (S)
    (slice sizes in R295), untouched for many items. Next pequalnp recheck in round 1284.
 
-71. ACTIVE from round 1285 (budget 10 rounds, 1285-1294): the signed tail C1282 of the vertex-moment expansion, jointly with the ChatGPT
+71. CLOSED in round 1294 (budget 10 rounds, 1285-1294; summary: Section 154 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R342-R349, F189). Was: ACTIVE from round 1285 (budget 10 rounds, 1285-1294): the signed tail C1282 of the vertex-moment expansion, jointly with the ChatGPT
    line (ChatGPT results taken as correct). Repair-event (absolute-value) tail conditions are false in general at kappa = Theta(log n)
    (F187, F188). (i) The cancellation mechanism for degree-type functions (computation r1284: max degree, v_0 = 5, signed tail
    consistent with 0 while the absolute tail is about 800 / N at n = 100): state and prove it for functions of the form
    OR_x [deg_U-type statistic at x >= r_x]; (ii) whether kappa can be taken O(1) in the planting (small planted structure plus
    amplification) so that the repair-event condition (H2') becomes usable; (iii) a signed tail for DNFs that does not go through the repair
    event (consistency check with ENC'); (iv) monotone circuits as sums of 'degree-type' and 'local' parts. Next pequalnp recheck in round 1294.
+
+72. ACTIVE from round 1295 (budget 10 rounds, 1295-1304): general monotone gates and the signed tail, jointly with the ChatGPT line
+   (ChatGPT results taken as correct). (i) C1285: define a count statistic for a general monotone gate restricted to subsets of K (e.g.
+   via the number of minimal repairs or pivotal pairs of the gate inside K) and test whether R342-R349 apply to it; (ii) C1290:
+   finite-difference smoothness of the threshold law for degree and subgraph-count gates (local limit theorems with derivative bounds);
+   (iii) the non-geometric and many-critical-vertex terms (C1284) via Lemma DIFF; (iv) a check that the (H1) layers and the signed tail
+   fit together in Theorem CT68's structure without double counting. Next pequalnp recheck in round 1304.

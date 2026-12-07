@@ -6000,3 +6000,49 @@ Bearing. Direct: the many-gate obstruction of R345 is an artifact of counting ga
 active statistics. For a polynomial-size circuit the question becomes how many independent count statistics can be simultaneously
 active at a random (W, K); in the milestone-B regime the active statistics are those with a threshold within reach of the pairs inside
 K, whose number is controlled by Lemma ACT's activity bound.
+
+## 154. Round 1294 (item 71, last round): the exact finite-difference identity (Lemma DIFF, R349); the d + 1 loss is a window artifact; pequalnp recheck; closing summary of item 71
+
+Lemma DIFF (R349). For all m >= 1, s >= 2 and every weight sequence w_1, ..., w_m,
+    sum_{r=1}^{m} w_r A(m, r, s) = sum_{j = s-1}^{m-1} (Delta^j w)_1 C(m, j + 1),
+where (Delta w)_r = w_(r+1) - w_r. In particular |sum_r w_r A(m, r, s)| <= sum_{j >= s-1} C(m, j+1) max |Delta^j w|.
+Proof. Newton's forward formula w_r = sum_j C(r - 1, j) (Delta^j w)_1. By Lemma GEO (a), sum_r lambda^(r-1) A(m, r, s) =
+sum_{i >= s} C(m, i) (lambda - 1)^(i-1); taking (1/j!) d^j/d lambda^j at lambda = 1 gives sum_r C(r - 1, j) A(m, r, s) = C(m, j + 1) if
+j + 1 >= s and 0 otherwise. []
+Consequences. (a) Lemma GEO (a) is the case w_r = lambda^(r-1) ((Delta^j w)_1 = (lambda - 1)^j). (b) For polynomial-times-geometric weights
+w_r = r^D lambda^(r-1) the leading difference is of order (lambda - 1)^(s-1-D): D orders are lost (computation (A): fitted exponents 3.000,
+2.001, 1.002 for D = 0, 1, 2 at m = 10, s = 4, and 5.000, 4.001, 3.002 at m = 12, s = 6). (c) But the loss is only apparent for weights
+that are smooth on a scale sigma: if |Delta^j w| <= C_j sigma^(-j) max w for j <= m - 1 (as for a locally Gaussian or binomial law of
+standard deviation sigma, where the polynomial prefactor's slope is itself O(1/sigma)), then the weighted single-critical tail is
+O(sigma^(-(s-1))) max w, with no loss.
+The corner term (C1289, d = 2). One gate on d = 2 base statistics, [Psi_1 + Psi_2 + psi_1 + psi_2 >= theta], is a threshold of the single
+statistic Phi = Psi_1 + Psi_2 whose weight is the pushforward W(z) = sum_{psi_1 + psi_2 = z} lambda^(psi_1) mu^(psi_2) of the box weights.
+On a box [-B, B]^2 the line psi_1 + psi_2 = z has 2B + 1 - |z| points, so W is (linear) x (geometric): by (b) one order is lost at
+fixed B (computation (B), exact rationals, B = 20: fitted exponents 1.008 and 2.004 at v_0 = 5, 7 with theta in the middle, against
+ceil(v_0/2) - 1 = 2, 3), and near the window edge (theta = -2B + 3) two further orders are lost (exponents -0.023, -0.024): the window's
+hard cut-off acts as a non-smooth weight. In both cases the relative slope of the prefactor is of order 1/B, which in a real joint law
+is comparable to lambda - 1 (both are 1/sigma), so by (c) the lost orders are paid back. Hence the 'd or d + 1' losses of Section 153
+are window artifacts of fixed-B boxes with lambda -> 1, and the correct smoothness hypothesis is finite-difference smoothness of the
+pushforward weight of each active gate statistic.
+Conjecture C1290 (replaces C1289). For every active gate of a polynomial-size monotone circuit at a random (W, K) in the milestone-B
+regime, the law over W of the distance to its threshold, in the gate statistic's natural unit, satisfies |Delta^j w| <= C_j sigma^(-j) max w
+for j < v_0 with sigma -> infinity; with R347-R349 this gives C1282 for circuits whose gates are thresholds of polynomial count
+statistics. Computation (C): Lemma DIFF checked in exact integer arithmetic on 200 random instances (m <= 12, 2 <= s <= 8).
+Literature: Newton's forward-difference formula and its use for alternating binomial sums are classical (e.g. Graham-Knuth-Patashnik,
+Concrete Mathematics, Section 5.3). Its use as a smoothness criterion for planted vertex-moment tails is new as far as searched.
+
+pequalnp recheck (round 1294): FETCH_HEAD 4db4bf9, unchanged since round 1254; no new material.
+
+Closing summary of item 71 (rounds 1285-1294). Results: R342 (Lemma CSV: single critical vertex, alternating tail summing to 0), R343
+(Lemma GEO: geometric weights, k critical vertices), R344 (Lemma GEO-Phi: thresholds of polynomial count statistics), R345 (Lemma COMP:
+Boolean combinations, one order per threshold under independent weights), R346 (Lemma LAT: coset weights do not cancel; exact lattices
+removable), R347 (Lemma ACT: only active gates cost), R348 (Lemma ONE: one statistic, no loss in k), R349 (Lemma DIFF: exact
+finite-difference identity; losses from polynomial prefactors are paid back by smoothness). Computations r1285-r1294 (max degree,
+triangles, compositions, count of high degrees, approximate lattice, many gates, rank loss, corner term). Corrected or set aside: C1283
+(support claim false), F189 (kappa = O(1) planting), C1286 and C1289 (replaced by C1290). Open: C1284 (non-geometric correction and many
+critical vertices for degrees; now covered in form by R349 (c)), C1285 (structural reduction of general gates to count statistics),
+C1287 / C1288 (last-crossing smoothness), C1290. Status of the route: milestone B <= (H1) + C1282 + R295 + R337, and C1282 <= R347-R349 +
+C1290 for circuits of count-threshold gates; general monotone gates need C1285. Item 72 opened.
+Bearing: direct. Item 71 found the cancellation mechanism behind the signed tail (finite differences of the threshold law) and reduced
+the general-circuit question to (i) expressing general monotone gates through count statistics (C1285) and (ii) finite-difference
+smoothness of their threshold laws (C1290).
