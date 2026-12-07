@@ -536,3 +536,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Jukna, S., Boolean Function Complexity (Springer 2012), Ch. 9 (Razborov / Alon-Boppana approximators, (m, l)-approximators and test graphs); Blasiok, J. and Meierhofer, L., Hardness of clique approximation for monotone circuits (CCC 2025). Round 1320 (Section 180).
 
 - Spectral detection of planted clique needs k = Omega(sqrt n) (Alon-Krivelevich-Sudakov 1998, Finding a large hidden clique in a random graph); cited in round 1325 for why tr(A^L) tests cannot see k = Theta(log n).
+
+- Round 1326: no new external reference; AND2 uses only BIN-DIFF (local limit differences of binomials, standard, e.g. Petrov, Sums of Independent Random Variables, Ch. VII) and MDIFF.

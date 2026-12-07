@@ -805,3 +805,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1324: consistency check (simple monotone tests at polylog/N); item 74 closed.
 
 - Round 1325: R368 (consistency check of C1306, spectral-type tests); no new edge into the main chain.
+
+- Round 1326: R365 + R356 -> R369 (AND2) -> base case of C1306.

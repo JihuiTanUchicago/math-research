@@ -7275,3 +7275,34 @@ Topic check: thresholds of tr(A^L), L = 3, ..., log n, are monotone and are the 
 **Observation 185.1 (heuristic scaling, PENDING AUDIT).** After density matching the first-order (edge-count) part of the shift of tr(A^L) cancels; the residual is dominated by closed walks with all L vertices in K, of order k^L (1-p^L), while the mixture spread is of order Delta L n^(L-1) p^(L-1). Hence N adv(tr(A^L)) = O(k^L n^(3-L) / Delta), which is O(k^3/Delta) = polylog at L = 3 and decreases geometrically in L for k << n; at L = log n it is n^(-Omega(log n)). The table confirms the decrease (the L = 3, 4 values fall below the edge-count scale and decrease with n). Bearing on P vs NP: no spectral-type monotone test refutes C1306; consistent with k = Theta(log n) being far below the sqrt(n) spectral threshold. Not a proof of C1306 (thresholds of combinations of tr(A^L) are not covered).
 
 Self-critique: (1) Means-only proxy; tails of tr(A^L) are not Gaussian at L ~ log n (top eigenvalue dominates), but the top-eigenvalue shift k p/... is O(k) against spread O(sqrt n) fluctuation scale times Delta n, so no change. (2) Combinations of walk counts with different L could cancel the density direction exactly (a polynomial in p eliminated); the residual of such a combination is still O(k^L n^(3-L)) per term, not checked numerically. (3) The real gap remains the one-gate inductive step of C1306 (item 75 (i)).
+
+## 186. Round 1326 (item 75, round 2/10): the one-gate step of C1306 for an AND/OR of two edge-count thresholds (Lemma AND2, R369)
+
+Topic check: the inductive step of C1306 for one gate is the first concrete piece of the main difficulty; for an AND or OR of two edge-count thresholds it reduces to MDIFF (R365) with explicit bivariate difference bounds, and the only degenerate case (threshold distances locked up to a small random shift) still keeps the ratio bounded. No refutation; the error has an explicit form.
+
+Setting. Gates G_i = [|E_i cap X| >= theta_i], i = 1, 2, E_i edge sets (for vertex subsets S_i, E_i = E(S_i)). Given K and W, Phi_i(U) = number of pairs of E_i inside K present under U (a count statistic, monomials of size t = 2), and the threshold distance is r_i = theta_i - D_i with D_i = |E_i cap W| over pairs not inside K. Conditionally on the pairs touching K (as in CTC), D_1 = A + C, D_2 = B + C with A, B, C independent binomials over E_1 \ E_2, E_2 \ E_1, E_1 cap E_2 (pairs not touching K), standard deviations s_A, s_B, s_C. OR = G_1 + G_2 - AND, so it suffices to treat AND.
+
+**Lemma AND2 (R369, PENDING AUDIT).** With w(x, y) = Pr[r_1 = x, r_2 = y] and J = j_1 + j_2 + 2,
+    |(Delta_1^(j_1) Delta_2^(j_2) w)(x, y)| <= C_(j) min( s_A^(-(j_1+1)) s_B^(-(j_2+1)), ||b_C||_inf ||Delta^(j_1) b_A||_2 ||Delta^(j_2) b_B||_2 ) <= C_(j) min( s_A^(-(j_1+1)) s_B^(-(j_2+1)), s_C^(-1) s_A^(-(j_1+1/2)) s_B^(-(j_2+1/2)) ),
+and hence, by MDIFF (only terms with 2J >= v_0 survive),
+    |sum_r w(r) Tail_(v_0)(G_1 AND G_2)| <= C_(k, v_0) sum_(2J >= v_0) min( s^(-J), s_C^(-1) s^(-(J-1)) ) * max_(j) |Tail_(v_0)(C(Phi_1, j_1+1) C(Phi_2, j_2+1))|,  s = min(s_A, s_B),
+with j_i <= max Phi_i = O(kappa^2) (constants C_(j) as in auditor point (iii) of run 89: C^j sqrt(j!)). In the locked case A = B = 0 the AND is the single threshold [min(Phi_1, Phi_2 - c) >= r_1] with a one-dimensional law of scale s_C.
+Proof. w(x, y) = sum_c b_C(c) b_A(theta_1 - x - c) b_B(theta_2 - y - c); the differences fall on b_A and b_B. First bound: sup of each factor and sum_c b_C = 1. Second: sup b_C and Cauchy-Schwarz in c. Binomial difference bounds ||Delta^j b||_inf <= C_j s^(-(j+1)), ||Delta^j b||_2 <= C_j s^(-(j+1/2)) are BIN-DIFF (R356). Insert into MDIFF (R365). []
+Reading (normalization of R357: ratio = s_C x signed tail). Generic overlap (s_A, s_B, s_C all of order n): ratio O(s^(1 - ceil(v_0/2))), as for a single threshold. Near-locked (E_1, E_2 differ in few pairs outside K, s = O(1)): ratio O(s^(-(ceil(v_0/2) - 1))) = O(1), bounded but not decaying in n. So C1282 holds for AND/OR of two edge-count thresholds with tau polylog in all overlap regimes; decay needs s >= n^epsilon and v_0 >= 2 (1/epsilon + 1). For vertex-subset gates E(S_i) the near-locked regime does not occur (s_A = 0 or s_A of order sqrt(n |S|)); it occurs for general edge-set gates.
+
+Computation (experiments/s41/r1326_and2.py; exact rational arithmetic; |K| = 8, P_1 = {0..6}, P_2 = {1..7}; NA, NB, NC = sizes of the three pair classes, p = 1/2, thresholds centred on the active window):
+
+| case | v_0 | NC = 1024 | NC = 4096 | prediction |
+|---|---|---|---|---|
+| generic NA = NB = NC, signed x s^2 | 5 | -6.6, -5.8, -2.1 at NC = 64, 256, 1024 | | decays (order s^(-3)) |
+| locked NA = NB = 0, signed x s_C | 5 | -0.77 | -0.21 | decays |
+| near-locked NA = NB = 4, signed x s_C | 5 | 2.58 | 3.71 | bounded, no decay |
+| locked, signed x s_C | 7 | -0.149 | -0.036 | decays |
+| near-locked NA = NB = 4 | 7 | -0.43 | -0.30 | bounded |
+| near-locked NA = NB = 16 | 7 | -0.922 | -0.913 | flat: s_C^(-1) s^(-(J-1)) with s = 2 |
+
+The data match the two regimes of AND2: generic overlap decays; near-locked thresholds give signed tail of exact order s_C^(-1) (flat at NA = 16 for v_0 = 7, growing slightly at NA = 4, v_0 = 5 before saturating); the ratio stays O(1).
+
+Bearing on P vs NP. Direct but partial: the base case of the induction in C1306 (one gate, two count thresholds) holds at the milestone-B' scale with explicit errors, and the overlap structure of the gates (s = min principal standard deviation, as in CTC (J)) is the only parameter. The mean-field part of C1306 (m_P^(-1/2) fluctuations of empirical distribution functions) is not touched by a single gate.
+
+Self-critique: (1) The normalization 'ratio = s_C x signed tail' is taken from R357; if the allowance in C1282 is per gate rather than per circuit, near-locked pairs repeated m times could add up (m s_C^(-1)), which is exactly the intermediate regime of Section 182. (2) The bound uses independence of A, B, C given the pairs touching K; for subgraph-count statistics (t = 3) the classes are dependent and MESO (R359) is needed. (3) Only depth one: the induction needs the output law of AND2 (a non-count statistic, min of counts) to feed the next level, which MDIFF does not cover; this is the real inductive step.

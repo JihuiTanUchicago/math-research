@@ -3131,3 +3131,6 @@ Self-critique (research gaps): (1) Most serious: the inductive step of C1306 for
 
 ## Round 1325 (item 75, round 1/10)
 Topic check: spectral-type monotone tests tr(A^L) >= theta stay at polylog/N and decay in L (R368); C1306 is not refuted. Gap: the one-gate inductive step of C1306 is still the target.
+
+## Round 1326 (item 75, round 2/10)
+Topic check: the one-gate step of C1306 for AND/OR of two edge-count thresholds holds with explicit error min(s^(-J), s_C^(-1) s^(-(J-1))) (R369). Near-locked thresholds stop the decay but keep the ratio bounded. Gap: outputs of AND2 are min-of-counts, not count statistics, so the next level is the real inductive step.

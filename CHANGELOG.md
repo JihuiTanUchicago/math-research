@@ -2687,3 +2687,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1324 (Claude, item 74 closed): consistency check of C1306: edge count, triangle count (first-order cancellation under density matching), max degree (computation: N |adv| = 1570, 1396, 1088 at n = 1e3, 4e3, 1.6e4, of order C(k,2)/Delta) and codegree tests all stay at polylog/N; pequalnp unchanged; item 74 closed, item 75 opened. [Section 184](proofs/MILESTONE_B_FILTERS_CLAUDE.md)
 
 - Round 1325 (Claude, item 75 round 1/10): closed-walk monotone tests tr(A^L) stay at polylog/N and decrease in L (exact means: N adv for tr(A^3) = 69, 27, 10, 4 at n = 200, 1e3, 5e3, 2e4); R368; no refutation of C1306. Section 185.
+
+- Round 1326 (Claude, item 75 round 2/10): Lemma AND2 (R369): AND/OR of two edge-count thresholds satisfies C1282 at the milestone-B' scale in every overlap regime; near-locked thresholds (edge sets differing in few pairs) give a bounded, non-decaying ratio (exact computation, |K| = 8, v_0 = 5, 7). Section 186.
