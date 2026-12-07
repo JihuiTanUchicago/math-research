@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Auditor script (run 81): MILESTONE_B_FILTERS Sections 115 to 121 (rounds 1255 to 1261).
-Standard library only.  Modes: dnfh, cnfh, adh, f181, anc, ulr (default: all).
+Standard library only.  Modes: dnfh, cnfh, adh, f181, anc, ulr, ancs (default: all).  Mode ancs: Section 122 (round 1262).
 Independent of experiments/s41/r1255..r1258."""
 import sys, math, random, itertools
 from math import comb, log, exp, sqrt, pi
@@ -248,6 +248,37 @@ def ulr():
             assert comb(x, v0) ** 2 == sum(comb(u, v0) * comb(v0, u - v0) * comb(x, u) for u in range(v0, 2 * v0 + 1))
     # SQR: number of minimal repairs inside K <= 2^|K| is trivial; nothing to compute.
 
-MODES = {"dnfh": dnfh, "cnfh": cnfh, "adh": adh, "f181": f181, "anc": anc, "ulr": ulr}
+# ---------------------------------------------------------------- Section 122
+def ancs():
+    print("== ANCs (Section 122) ==")
+    rng = random.Random(7); n = 5; X = [0]; rest = [1, 2, 3, 4]; P = pairs_of(n); idx = {e: i for i, e in enumerate(P)}
+    worst = 0; tests = 0
+    for trial in range(120):
+        s = rng.choice([1, 2, 2, 3]); pp = Fr(rng.randint(1, 4), 5); f = s * len(X) + comb(s, 2)
+        cand = [frozenset(c) for c in itertools.combinations(rest, s)]
+        A = rng.sample(cand, rng.randint(1, len(cand)))
+        terms = []
+        for S in A:
+            free = [e for e in P if (e[0] in S or e[1] in S) and e[0] in set(S) | set(X) and e[1] in set(S) | set(X)]
+            assert len(free) == f
+            for _ in range(rng.randint(1, 2)):
+                while True:
+                    t = rng.sample(free, rng.randint(1, f))
+                    if set(x for e in t for x in e) >= S: break        # the term meets every vertex of S
+                terms.append(sum(1 << idx[e] for e in t))
+        fail = Fr(0)
+        for mask in range(1 << len(P)):
+            if any(mask & t == t for t in terms): continue
+            k = bin(mask).count("1"); fail += pp ** k * (1 - pp) ** (len(P) - k)
+        Q = []
+        for S in A:
+            if all(not (S & T) for T in Q): Q.append(S)
+        lhs = fail * len(A)
+        assert len(A) <= len(Q) * s * n ** (s - 1) and fail <= (1 - pp ** f) ** len(Q)
+        rhs = s * n ** (s - 1) / (math.e * float(pp) ** f)
+        assert float(lhs) <= rhs; tests += 1; worst = max(worst, float(lhs) / rhs)
+    print(f"{tests} exact tests on 5 vertices (|X| = 1, s <= 3): E[1[D^X fails] #A_s] <= s n^(s-1) / (e p'^f); max ratio {worst:.4f}")
+
+MODES = {"dnfh": dnfh, "cnfh": cnfh, "adh": adh, "f181": f181, "anc": anc, "ulr": ulr, "ancs": ancs}
 if __name__ == "__main__":
     for mname in (sys.argv[1:] or list(MODES)): MODES[mname]()

@@ -1283,3 +1283,11 @@ Verdict: R316 to R320: second AI audit: no gap found. R321: second AI audit: gap
 quoted repair cost. Revision written into the proof file (run 81 revision, four bracketed annotations).
 A later pass should look at: Lemma ULR' reread by a different route (generating function of T_v); whether B' (union of minimal
 repairs) can be bounded for DNFs / CNFs by R316 / R317 as the author suggests (unions of several small repairs); rows of r1256.
+
+### Run 81, second part: Section 122 (round 1262, Lemma ANCs, R322), version of commit 3a69585
+Read completely (22 lines). Lemma ANCs: OK (rederived; maximal disjoint subfamily Q, |A_s| <= |Q| s n^(s-1), independence over
+the disjoint free sets F(S), each anchored term complete with probability >= p'^f). Test: python3
+audits/scripts/audit_r1255_r1261_repairs.py ancs -> '120 exact tests on 5 vertices (|X| = 1, s <= 3): E[1[D^X fails] #A_s] <=
+s n^(s-1) / (e p'^f); max ratio 0.8907'. MINOR: 'beaten by n^(-1/2) per step' is true for s = 1 only (annotated). The paragraphs
+'Use for C1261' and 'Needed' are heuristics (fixed X versus random X), not audited as proofs.
+Verdict: R322: second AI audit: no gap found.

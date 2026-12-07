@@ -4731,7 +4731,7 @@ Proof. Let Q be a maximal vertex-disjoint subfamily of A_s (chosen once, structu
 disjoint sets F(S) and each has probability <= 1 - p'^f; so Pr[D^X = 0] <= (1 - p'^f)^|Q| and |Q|(1 - p'^f)^|Q| <= 1/(e p'^f). []
 Use for C1261. While the union X of repairs inside K has fewer than v_0 vertices (v_0 constant), p'^(-f) is a constant, so each growth step
 by an anchored set of size s costs at most C(s, v_0) kappa^s / n in expectation: the rate (C kappa n^(-1/2))^(v) of C1261 is beaten by n^(-1/2)
-per step. For DNFs whose terms all have support <= s_1 (constant), every term is anchored at V(t) - X relative to every X.
+per step. [Auditor, run 81: true for s = 1 only. A step of size s costs n^(-1), against n^(-s/2) for s vertices at that rate: equal for s = 2, worse for s >= 3. What the lemma gives is n^(-1) per STEP, hence n^(-v_0/s_1) for a union of v_0 vertices built from steps of size <= s_1, enough for 'negligible beyond a constant v_0'. C(s, v_0) here is the constant s / (e p'^(s v_0 + C(s,2))), not a binomial coefficient. See the addendum of the run 81 revision.] For DNFs whose terms all have support <= s_1 (constant), every term is anchored at V(t) - X relative to every X.
 What blocks the full DNF case (honest gap). (i) A repair adds only V(F_t(W)) - X, which may be a proper subset S' of V(t) - X: the other
 vertices of t (edges present in W) are not in K, and t is then NOT anchored at S'; such 'pendant' vertices make candidacy random and
 correlated across different S'. (ii) The natural decoupling (Harris) goes the wrong way: candidacy is increasing in the pendant edges and
@@ -4741,6 +4741,7 @@ Needed: a conditional version of ANCs in which the pendant edges are revealed fi
 increasing events gives a measure dominating it, under which 'all free sets incomplete' still has probability <= prod (1 - p'^f)): this
 works for each step separately; combining steps needs the free sets of a step to be disjoint from the pendant edges revealed earlier.
 Bearing: direct. C1261 for DNFs with bounded term support is reduced to the bookkeeping of (i)-(iii); for anchored structure it holds.
+
 ## Auditor revision (2026-12-07, second AI audit, run 81: Sections 115 to 121, rounds 1255 to 1261)
 Scope: Sections 115 to 121 (R316 DNFH, R317 CNFH, R318 ADH, C1257, F181, C1258, R319 ANC, C1259, R320 SQR, R321 ULR). Original
 text unchanged except for four bracketed annotations (Sections 118, 120, 121 (two)). One GAP (proof of ULR (b), repaired below),
@@ -4810,3 +4811,10 @@ audits/scripts/audit_r1255_r1261_repairs.py (0.7 s). Details: audits/AUDIT_MILES
 Verdict: R316, R317, R318, R319, R320: second AI audit: no gap found. R321: second AI audit: gap repaired (constant
 min((6 max(1, kappa))^(v_0), e^(4 kappa)) instead of e^(3 kappa/2); condition (*') instead of (*)). F181: counterexample confirmed,
 ERROR in the stated repair cost. Not PROVEN: this is an AI audit of the same family as the author.
+Addendum (run 81, same day): Section 122 (round 1262, Lemma ANCs, R322), which arrived during the run. Lemma ANCs: second AI
+audit: no gap found. Checked: t - E(X) is nonempty and inside F(S) (|F(S)| = f), so each anchored term is complete with
+probability >= p'^f; the sets F(S), S in Q, are disjoint; an s-set meets at most s C(n, s-1) <= s n^(s-1) others; x (1 - y)^x <= 1/(e y).
+120 exact instances on 5 vertices (script mode ancs). MINOR (annotated in place): the comparison with the rate
+(C kappa n^(-1/2))^v holds for s = 1 only; the usable statement is n^(-1) per growth step. As in Section 119, the lemma is for a
+FIXED X, while in the growth process X depends on (W, K); the author lists this under (iii). The 'Needed' paragraph is a plan,
+not audited as a proof.
