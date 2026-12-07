@@ -599,7 +599,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (iii) state the two-star (multi-vertex) analogue of Lemma STAR. JOINT with the ChatGPT line. Next pequalnp recheck in
    round 1254.
 
-68. ACTIVE from round 1255 (budget 10 rounds, 1255-1264): Conjecture C1252 (high U-layers of polynomial-size monotone circuits
+68. CLOSED in round 1264 (budget 10 rounds, 1255-1264; summary: Section 124 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R316-R325, conditional Theorem CT68, F181, audits 80-81). Was: ACTIVE from round 1255 (budget 10 rounds, 1255-1264): Conjecture C1252 (high U-layers of polynomial-size monotone circuits
    on the density-matched planted clique, kappa <= C log n, constant p'), the only open analytic core of (SPR) at milestone-B
    scale after item 67 (low layers R311 / R312 for all monotone g; clique-indicator DNFs R314). JOINT with the ChatGPT line
    (ChatGPT results taken as correct). F180: the standard approximation method fails at constant density (clique-indicator
@@ -611,3 +611,11 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    missing-set grouping (relative); (iv) test whether milestone B can be routed through a slice statement that allows
    quasi-polynomial L (monomial approximators with L = n^(O(log log n)) satisfy the high-part bound of R314 with v_0 = O(log log n)).
    Next pequalnp recheck in round 1264.
+
+69. ACTIVE from round 1265 (budget 10 rounds, 1265-1274): hypothesis (H2) of Theorem CT68 (R325): the repair-union bound (*') for
+   polynomial-size monotone circuits. JOINT with the ChatGPT line (ChatGPT results taken as correct). First rounds: (i) C1263 for DNFs
+   (K-first decoupling R323: Janson for Pr(D_omega = 0) against the active-term union, bounded term support first); (ii) the union form
+   for CNFs (R317 branching applied to unions) and OR-of-CNFs / AND-of-DNFs (depth 3); (iii) a semi-localized extension of R324 (circuits
+   whose relevant vertex set is large but whose repairs concentrate on n^(1 - eps) vertices with high probability); (iv) whether (H2) for
+   general depth can be reduced to depth 3 by a restriction / switching argument that preserves the planted law. Next pequalnp recheck in
+   round 1274.

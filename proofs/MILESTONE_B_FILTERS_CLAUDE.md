@@ -4838,3 +4838,31 @@ poly(n) (C kappa n^(-1/2))^(v_0). Calibrations: OR of all pairs (Pr(D_omega = 0)
 U0 inside K, probability a^|U0|); ORs of polynomially many clique indicators (active terms need |X cap K| >= 2 and t_out present; the
 expected number of active terms is L sum_j C(t, j) a^j p'^(C(t,2) - C(j,2)), and failure forces L p'^C(t,2) small), all consistent.
 Bearing: direct. C1261 for DNFs is reduced to C1263, a product of a failure probability and a monotone union probability given (K, omega).
+
+## 124. Round 1264 (item 68, last round): localized circuits of any depth (Lemma LOC, R324); the conditional theorem of item 68 (Theorem CT68, R325); pequalnp recheck; closing summary
+Lemma LOC (registered as R324). Let g be a monotone function of the pairs inside a vertex set V_g (any circuit, any depth). Every minimal
+repair of W lies inside V_g (g(W + E(U)) depends on U only through U cap V_g), so B'_{v_0}(g) implies |K cap V_g| >= v_0 and
+    Pr[B'_{v_0}(g)] <= Pr[Bin(|V_g|, a) >= v_0] <= (e kappa |V_g| / (n v_0))^(v_0).
+Hence condition (*') holds for every g with |V_g| <= n^(1 - eps), for every v_0 > (2 + o(1)) / eps + O(1) (the (*') threshold is
+n^(-2 - o(1)) for kappa = O(log n) and constant v_0). []
+Bearing: calibration with direct consequence: C1261 holds for all localized monotone circuits (support on n^(1 - eps) vertices) of any size
+and depth; the open cases are circuits that look at a positive fraction of the vertices.
+Theorem CT68 (conditional theorem of item 68; registered as R325). Fix p' in (0, 1), kappa <= C log n, tau = (log N)^(o(1)), Delta as in
+R300. Assume (H1) the p-biased level-k inequalities W_k(h) <= K_k mu^2 log^k(e/mu) for k <= k_0(v_0) (used in R311, R312), and (H2) condition
+(*') of R321 / auditor Lemma ULR' for every monotone circuit m of size N^(O(1)): Pr[B'_{v_0}(m)] <= (6 max(1, kappa))^(-2 v_0)
+(tau (1 + Delta I(m)) / (2N))^2 for a constant v_0. Then the two-sided marginal (SPR) holds at milestone-B scale:
+|Pr[m(G(n, p') + E(K)) = 1] - Pr[m(G(n, p)) = 1]| <= tau (1 + Delta I(m)) / N for every such m, hence C1229 (R300) and, with hypothesis (S)
+and R295, milestone B.
+Proof. Exact U-expansion (Section 111): defect = [v = 2 bracket] + sum_{3 <= v < v_0} L_v + sum_{v >= v_0} L_v. The bracket is O(a^4 sup |phi''|)
+(PL1 at M = N; auditor's WR at M = N, run 80); the layers 3 <= v < v_0 are bounded relative to the allowance by R311 / R312 under (H1); the
+tail is bounded by ULR' and (H2). []
+Unconditional parts toward (H2): single-repair high parts of polynomial-size DNFs (R316) and CNFs (R317); OR-of-CNFs (R317 (c));
+AND-of-DNFs with sublinear term counts (R318); anchored growth of the union of repairs (R319, R322); K-first decoupling for DNFs (R323,
+reducing (H2) for DNFs to C1263); localized circuits of any depth (R324). Open: C1263 (DNFs), the union forms for CNFs and depth 3, general
+depth (where F178 and F180 exclude Fourier methods and the standard approximation method), (H1) constants, hypothesis (S).
+pequalnp recheck: FETCH_HEAD 4db4bf9 unchanged since round 1254 ('Land 59 proofs (record-first archive)'); no new material.
+Closing summary of item 68 (rounds 1255-1264). Results: R316 (DNFH), R317 (CNFH), R318 (ADH), R319 (ANC), R320 (SQR), R321 (ULR, repaired by
+audit run 81), R322 (ANCs), R323 (KFD), R324 (LOC), R325 (CT68, conditional). Failed / corrected: F181 (C1257 false; repair cost corrected
+by audit 81); C1258 / C1259 merged by R320. Computations r1255, r1256, r1258. Item 69 opened on C1263 and the CNF / depth-3 union forms.
+Bearing: direct (milestone B via (SPR) is now conditional on two explicit statements, (H1) standard and (H2) a repair-union bound for
+polynomial-size monotone circuits, proved here for depth <= 2 single repairs, localized circuits and anchored growth).
