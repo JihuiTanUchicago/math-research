@@ -4889,3 +4889,22 @@ Pr(D_omega^{S_T} = 0) ] <= poly(n) (C kappa n^(-1/2))^(v_0). Minimal families ha
 least v_0 / s_1 members.
 Bearing: direct (corrects the DNF reduction of round 1263; the failure factor must be evaluated after forcing the outside parts of the
 active terms).
+
+## 126. Round 1266 (item 69): linear DNFs: exact factorisation of the union event (Lemma LIN, R327)
+A monotone DNF is LINEAR if its terms are pairwise edge-disjoint (as pair sets). Notation as in Sections 123 and 125; s = max support,
+c_s = p'^(-C(s,2)), mu = sum_t p'^|t|, and for a vertex set K: t touches K if some pair of t lies inside K (t_in nonempty),
+mu_t(K) = sum over touching t of p'^|t|, and m_t(K) = sum over touching t of p'^|t_out| <= c_s mu_t(K).
+Lemma LIN (registered as R327). For a linear DNF D and r = ceil(v_0 / s):
+    Pr[B'_{v_0}(D)] <= E_K[ exp(-(mu - mu_t(K))) * m_t(K)^r / r! ] <= E_K[ exp(-(mu - mu_t(K))) (c_s mu_t(K))^r / r! ].
+Proof. Given (K, omega): the terms are edge-disjoint, so the events {t_out inside W'} for distinct terms are independent, and D_omega's
+terms (t_in inside omega) and the active candidates (t_in not inside omega) are disjoint sets of terms with disjoint pair sets; hence
+Pr[B' | K, omega] = Pr(D_omega(W') = 0) * Pr(union of active >= v_0) EXACTLY (no Harris loss; the F182 mechanism needs two terms sharing a
+pair). Pr(D_omega = 0) <= prod over non-touching terms (1 - p'^|t|) <= exp(-(mu - mu_t(K))) (non-touching terms belong to D_omega for every
+omega). The union needs at least r active terms; the actives are independent with probabilities <= p'^|t_out|, so Pr(>= r active) <=
+e_r(p'^|t_out| : t touching) <= m_t(K)^r / r!. Average over K. []
+Consequences. (i) F182-type losses cannot occur for linear DNFs. (ii) (H2) for linear DNFs reduces to a large-deviation statement for the
+weighted pair count mu_t(K) = sum over pairs e inside K of w_e (w_e = p'^|t_e| for the unique term containing e, 0 if none): since
+E_K mu_t <= a^2 C(s,2) mu, the bound is small whenever mu is not too large and mu_t(K) rarely exceeds a constant; when mu is large, the factor
+exp(-(mu - mu_t)) dominates unless K captures almost all of mu, which costs a^(|K-relevant vertices|). (iii) Example: the OR of all pairs is
+linear, mu = N p', and the bound is <= exp(-N p' + k^2 p') k^(2r): negligible, as it should be.
+Bearing: direct. (H2) is reduced, for linear DNFs, to a concrete large-deviation estimate for a weighted edge count inside the random set K.

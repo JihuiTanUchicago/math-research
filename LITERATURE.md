@@ -509,3 +509,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1263 (R323): Harris-FKG inequality (Grimmett, Percolation, Ch. 2); Janson's inequality for the failure factor (Janson-Luczak-Rucinski, Random Graphs, Ch. 2).
 - Round 1264 (R324, R325): no new literature; the conditional theorem combines R300, R311, R312, R321 (auditor Lemma ULR').
 - Round 1265 (F182, R326): no new literature; the counterexample is elementary (triangle-freeness probability of G(n,p'), Janson).
+- Round 1266 (R327): large deviations of weighted subgraph (edge) counts inside random vertex subsets: Janson-Rucinski 'The infamous upper tail' (Random Structures Algorithms 2002) and the deletion method are the relevant tools for C1266.
