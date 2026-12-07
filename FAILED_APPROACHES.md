@@ -1296,3 +1296,7 @@ Each kernel level contributes a factor 2 ln(1/beta) and the binomial multiplicit
 
 ## F219 (round 1391): linear bound C1325' on the local overlap of non-robust families
 False for l = 4: a petal graph made of r = L1/p^2 disjoint stars with d = L1/p^3 leaves each gives a non-robust edge kernel (exact product formula) with mass (1 - o(1)) L1^2, L1 = ln(1/beta), and every term passes through it. The quadratic exponent of L4 (R433) is tight; dense petal graphs (searched in round 1390) are not extremal. Section 252; R434.
+
+
+## F220 (round 1392): bounding the approximator advantage through the local overlap degree (SM route to C1324)
+The STARS family (R434) has local overlap about ln(1/beta)^2 but advantage only about p(1-p)/6 x g(4); the SM bound g(1 + Delta/mu) overestimates by 1.3e3 to 6.0e5 at threshold density. Overlap enters the advantage only through P[A(N) = 0], not through the number of partners. Lesson: charge the advantage along kernel chains (GATE, R435; C1327). Section 253.

@@ -10128,3 +10128,33 @@ Self-critique:
 1. STARS checks the edge kernel and the size-3 kernels; the kernels of size <= 1 (vertices, empty set) were not checked for robustness, and the empty kernel of a family with mu_B about L1^2 terms through one edge has unconditional mean mu = p mu_B small, so it is non-robust, but the vertex kernels x and y were not written out.
 2. C1326 is a conjecture about nested stars; only one level (l = 4) is verified, and the vertex budget estimate is heuristic.
 3. Delta/mu about L1^2 does not mean the advantage is large: for STARS the advantage is still at most g(4) times the true mu P[A(N) = 0], which may be far below g(4) L1^2; the true advantage of STARS was not computed.
+
+
+## Section 253 (round 1392, item 81 round 8/10): the STARS family has advantage O(g(4)): local overlap is the wrong quantity (R435, C1327)
+
+Lemma GATE (R435, proved). Let every term of A contain a fixed kernel B (|B| = b >= 2), so A = K_B AND R with R the OR of the petal events (functions of pairs outside E(B)). Under the dominated law, conditioning on K's intersection with the vertex set of B,
+  adv(A) <= adv(K_B) + P_X[K_B] sup adv(R | K_B),
+where adv(K_B) = (P_Y - P_X)[K_B] = rho(b) p^(C(b,2)) (R421) and adv(R | K_B) is the advantage of the petal family in the conditional (product) measure given K_B. Proof: P_Y[A] = P_Y[K_B] P_Y[R | K_B]; write P_Y[K_B] = P_X[K_B] + adv(K_B) and P_Y[R | K_B] <= 1, P_Y[R | K_B] - P_X[R | K_B] <= sup adv(R | K_B) (K given its intersection with B is uniform on the rest, and R does not use E(B)); P_X[R | K_B] = P_X[R] by independence. The advantage is thus charged through the kernel chain, one lift per kernel level, not through the overlap Delta/mu.
+
+Computation (experiments/s41/r1392_stars_adv.py; STARS families of R434 at threshold density with n = 10 x (vertices used), k = 1 + 2 ln n/ln(1/p); first term of GATE exact up to the factor (1 - P0), second-order terms bounded by r P[x and a centre in K] P0):
+
+| beta | p | n | k | true adv (first term) | g(4) | adv/g(4) | SM bound g(4)(1 + Delta/mu) / true adv |
+|---|---|---|---|---|---|---|---|
+| 1e-3 | 0.3 | 1.9e5 | 21 | 8.6e-9 | 2.5e-7 | 0.035 | 1.3e3 |
+| 1e-3 | 0.05 | 1.5e9 | 15 | 8.6e-17 | 1.1e-14 | 0.008 | 6.2e3 |
+| 1e-10 | 0.2 | 1.6e7 | 22 | 1.4e-12 | 5.3e-11 | 0.027 | 1.9e4 |
+| 1e-30 | 0.3 | 1.9e7 | 29 | 1.7e-12 | 4.8e-11 | 0.035 | 1.3e5 |
+| 1e-30 | 0.05 | 1.5e11 | 18 | 1.3e-20 | 1.6e-18 | 0.008 | 6.0e5 |
+
+(In the row beta = 1e-3, p = 0.05 the second-order bound 2.5e-16 exceeds the first term; the true advantage is then at most 3.4e-16, still 0.03 g(4).) The true advantage of STARS is about p(1 - p)/6 times g(4) in every row, while Delta/mu is about ln(1/beta)^2 and the SM bound overestimates by 1.3e3 to 6.0e5. So a family can have maximal local overlap (F219, C1326) and still a negligible advantage: the overlap enters the advantage only through P[A(N) = 0], which for STARS is about 1 - p, not through the number of partners.
+
+C1327 (new, replaces the local-overlap route to C1324). For every family with no beta-robust clique-sunflower, adv(A) <= polylog(n) max_(b <= l) rho(b) p^(C(b,2)) x (number of kernel levels), i.e. the advantage is controlled by the single-kernel lifts along kernel chains (GATE), independently of the local overlap. GATE proves it for families with a common kernel at every level (STARS, nested stars).
+
+Part (2) of the plan (depth-2 nested stars for l = 5) was not computed: by GATE its advantage is at most adv(K_B) + P_X[K_B] adv(R | K_B) with R a STARS family one level down, so the advantage stays O(g) per level even if Delta/mu reaches ln(1/beta)^3; C1326 therefore no longer threatens C1324, only C1325.
+
+Bearing on P vs NP. Corrective and direct: the local-overlap route (SM, C1325) is the wrong tool for C1324; kernel-chain gating is the right one, and it already bounds the advantage of the extremal overlap families by O(g(l)).
+
+Self-critique:
+1. GATE needs a common kernel; a general plucked family has many kernels, and combining them needs a union over kernel chains whose number may be large (this is where C1327 could fail).
+2. The true advantage of STARS is computed from the dominant term plus a bound on second-order terms, not by an exact enumeration; at beta = 1e-3, p = 0.05 the bound on the second-order terms is larger than the first term.
+3. Choosing n = 10 x vertices is arbitrary; the ratio adv/g(4) is independent of n to first order, but the threshold-density k depends on it.

@@ -3329,3 +3329,6 @@ Topic check: for 4-clique approximators the degree caps coming from non-robust s
 
 ## Round 1391 (item 81, round 7/10)
 Topic check: a petal graph made of many disjoint stars gives a non-robust edge kernel whose mass is ln(1/beta)^2 exactly, so the quadratic bound for 4-cliques is tight and no bound linear in ln(1/beta) exists (R434, F219). Nested stars may push the local overlap to ln(1/beta)^(sqrt k) (C1326), in which case the approximator advantage must be bounded directly rather than through the overlap.
+
+## Round 1392 (item 81, round 8/10)
+Topic check: the family with maximal local overlap (disjoint stars through one edge) has an advantage of only about one percent of g(4), because conditioning on the common kernel charges just the kernel's own planted lift (R435). Local overlap is therefore the wrong quantity (F220), and the approximator advantage should be bounded along kernel chains (C1327).

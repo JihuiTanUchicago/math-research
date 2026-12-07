@@ -908,3 +908,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1389: R431 + sunflower structure of top kernels -> R432 (TRI: C1325 for triangles; top kernel level for all l); open: middle kernel sizes.
 - Round 1390: R432 + degree caps -> R433 (L4: C1325 for l = 4, fixed-l bound L1^(l-2)); C1325' (linear exponent) suggested by kernel-mass search.
 - Round 1391: R433 -> R434 (STARS: quadratic tight); F219 refutes C1325'; C1326 (nested stars, local overlap ln(1/beta)^(Theta(sqrt k))) threatens C1325 for growing k.
+- Round 1392: R434 + conditioning on the kernel -> R435 (GATE): advantage charged per kernel level; local overlap is the wrong quantity; C1324 now routed through C1327 (kernel-chain lifts), C1326 threatens only C1325.

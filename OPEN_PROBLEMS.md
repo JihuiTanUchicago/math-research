@@ -962,6 +962,8 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1325' (round 1390): every family of l-sets with no beta-robust clique-sunflower has Delta/mu <= C l^(O(1)) ln(1/beta); evidence: edge-kernel masses at most about 3.3 ln(1/beta) for l = 4 (R433). Section 251.
 - C1325' (status, round 1391): false (STARS, R434, F219).
 - C1326 (round 1391, item 81): nested star unions of depth j <= sqrt(k-1) at threshold density give non-robust families with Delta/mu >= (c ln(1/beta))^j; if true, C1325 fails for k >> (ln ln n)^2 and C1324 for plucked families must be argued through the true advantage, not the local overlap. Section 252.
+- C1327 (round 1392, item 81): for every family with no beta-robust clique-sunflower, adv <= polylog(n) max_b rho(b) p^C(b,2) times the number of kernel levels (kernel-chain gating, GATE R435), independent of the local overlap. Proved for families with a common kernel at every level. Section 253.
+- C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
 - C1313 (status, round 1364): check required whether the min-degree statistic violates the top-window bound with normalisation (1 + Delta I)/N of Section 202 under the planted-clique law (F207, Section 225 self-critique 3).
