@@ -192,3 +192,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-06 round 1303 (Claude): Lemma BIN-DIFF (R356) discharges C1294; Proposition EDGE (R355) now proves the signed-tail requirement for every edge-count threshold at fixed p'.
 - 2026-12-06 round 1304 (Claude): item 72 closed. Proposition DEG-EDGE (R357): signed-tail requirement for all edge-count, degree and large subset-count thresholds at the milestone-B scale. Item 73: subgraph-count thresholds and general gates. pequalnp unchanged.
 - 2026-12-06 round 1305 (Claude): F191 (matching conditioning fails for triangle counts); Lemma CHF (R358): finite differences from characteristic-function bounds; C1290 for subgraph counts reduced to characteristic-function decay (C1295).
+- 2026-12-06 round 1306 (Claude): triangle-count characteristic function (Monte Carlo, n <= 40): no lattice peaks above the 2e-3 floor; C1295 needs a proof (decoupling).

@@ -6461,3 +6461,26 @@ behind C1295.
 Bearing. Direct: the extension of the signed-tail result from binomial laws (R357) to subgraph-count thresholds is reduced to a
 characteristic-function decay statement (C1295) of the kind proved in the subgraph-count LLT literature; the naive conditioning (F191) is
 excluded with a reason.
+
+## 166. Round 1306: Monte Carlo characteristic function of the triangle count (computation); what it can and cannot say about C1295
+
+Computation (experiments/s41/r1306_triangle_charfn.py; G(n, 1/2), S = 200000 samples per row, 721 values of theta in [0, pi], Monte Carlo
+floor about 1/sqrt(S) = 2.2e-3; 'cond K' = pairs touching K = {0, 1, 2, 3} fixed at one random realization, the rest random):
+    n = 20 free:   sigma = 32.2,  max |phi| on [3/sigma, pi] = 1.75e-2 at theta = 0.096; |phi| at pi, pi/2, pi/3 = 3.9e-3, 1.9e-3, 1.8e-3;
+    n = 20 cond K: sigma = 28.5,  1.77e-2 at 0.109; 7.9e-4, 2.0e-3, 1.6e-3;
+    n = 30 free:   sigma = 74.8,  7.89e-3 at 0.044; 2.3e-3, 2.5e-3, 2.3e-3;
+    n = 30 cond K: sigma = 65.8,  1.17e-2 at 0.048; 2.4e-3, 1.1e-3, 5.0e-4;
+    n = 40 free:   sigma = 134.6, 5.56e-3 at 1.811; 9.6e-4, 8.1e-4, 1.0e-3;
+    n = 40 cond K: sigma = 118.7, 1.14e-2 at 0.026; 2.3e-4, 2.1e-3, 4.5e-4.
+Reading. (i) The maxima on [3/sigma, pi] sit at the left end (theta about 3/sigma), where the Gaussian value e^(-9/2) = 1.1e-2 is expected,
+except n = 40 free, whose maximum 5.56e-3 at theta = 1.811 is about 2.5 times the floor, the size expected for the largest of 721 noise
+values (floor times sqrt(ln 721) is about 2.6 floor). (ii) No value at theta = pi/q, q = 1, 2, 3, rises above the floor: no visible lattice
+peaks, with or without the conditioning on pairs touching K. (iii) Away from 0 the estimates are at the Monte Carlo floor 2e-3, so the
+data are consistent with C1295 but cannot test its quantitative content (decay to n^(-omega(1))): resolving 1e-6 would need about 1e12
+samples. Exact computation of phi is out of reach beyond n of about 10 (2^45 graphs). The limitation is recorded; C1295 must be
+attacked by proof (decoupling as in Gilmer-Kopparty: |phi(theta)|^(2^k) is bounded by an average of products over a k-dimensional
+'cube' of pair flips, which yields exp(-c n^2 ...) decay away from 0 for theta outside small neighbourhoods of rationals with small
+denominators -- the standard route).
+
+Bearing. Calibration: no lattice obstruction is visible for triangle counts at n <= 40 at the 2e-3 level, with or without conditioning on
+pairs touching K; C1295 stays a proof question.
