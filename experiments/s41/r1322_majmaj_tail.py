@@ -1,7 +1,7 @@
 # C1306 test: g = [#{i : |E(S_i) cap X| >= theta_i} >= T], m random half-subsets S_i; signed vs absolute U-expansion tail.
 # usage: python3 r1322_majmaj_tail.py n m S seed
 import numpy as np, itertools, math, sys
-n=int(sys.argv[1]); m=int(sys.argv[2]); S=int(sys.argv[3]); seed=int(sys.argv[4]); v0=5; kappa=6.0
+n=int(sys.argv[1]); m=int(sys.argv[2]); S=int(sys.argv[3]); seed=int(sys.argv[4]); v0=int(sys.argv[5]) if len(sys.argv)>5 else 5; kappa=6.0
 rng=np.random.default_rng(seed)
 Sm=(rng.random((m,n))<0.5)
 iu=np.triu_indices(n,1); inS=(Sm[:,iu[0]]&Sm[:,iu[1]]).astype(np.int32)   # (m, N) pair membership
@@ -29,4 +29,4 @@ for s in range(S):
         if j<v0 and val: tail-=(-1)**(v0-1-j)*math.comb(k-j-1,v0-1-j)
     res.append(float(tail))
 r=np.array(res); E=r.mean(); se=r.std()/np.sqrt(S); A=np.abs(r).mean()
-print(f"majmaj n={n} m={m} T={T} S={S}: Pr[nonconst]={nonc/S:.4g} N*E[tail]={N*E:.4g} (se {N*se:.3g}, {abs(E)/max(se,1e-12):.1f} se) N*E|tail|={N*A:.4g} ratio={abs(E)/max(A,1e-12):.3f}",flush=True)
+print(f"majmaj n={n} m={m} v0={v0} T={T} S={S}: Pr[nonconst]={nonc/S:.4g} N*E[tail]={N*E:.4g} (se {N*se:.3g}, {abs(E)/max(se,1e-12):.1f} se) N*E|tail|={N*A:.4g} ratio={abs(E)/max(A,1e-12):.3f}",flush=True)

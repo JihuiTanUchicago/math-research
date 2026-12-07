@@ -209,3 +209,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-07 round 1320 (Claude): F193: classical clique-indicator approximators fail at constant density (constant per-gate error); crux is count-threshold approximation (C1305).
 - 2026-12-07 round 1321 (Claude): F194: bounded activity (A) fails for majority-of-subset-majorities (active gates proportional to m); mean-field collapse (C1306) proposed.
 - 2026-12-07 round 1322 (Claude): mean-field test: m = 10 n gates cancel, m = n gates do not (v_0 = 5); C1306 needs both regimes.
+- 2026-12-07 round 1323 (Claude): item-74 synthesis; conditional chain for milestone B'; C1306 identified as the real difficulty; intermediate regime not confirmed at v_0 = 7.

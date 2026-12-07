@@ -801,3 +801,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - F193: classical approximators fail at constant density; C1302 <- C1305 (count-threshold approximation) + R366 + R367.
 - F194: (A) of R366 fails for majority-of-subset-majorities; C1302 <- C1306 (mean-field form) + R365 + R359 + R367.
 - Round 1322: computation supports C1306 (many gates); intermediate regime open.
+- Round 1323 synthesis: milestone B' <= (H1) + C1282 + R295 + R337 (+ R364); C1282 <= R366 + R367 + R357 + R359-R363 (+ C1300, C1301) + C1306 (main difficulty).

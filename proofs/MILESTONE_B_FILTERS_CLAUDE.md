@@ -7197,3 +7197,37 @@ Literature: as in Section 181.
 
 Bearing. Direct: first numerical support for the mean-field mechanism (cancellation improves when the number of gates grows from n to 10 n);
 the intermediate regime is identified as the hardest case for C1306.
+
+## 183. Round 1323: synthesis of item 74 (rounds 1315-1323) and the conditional chain for milestone B'
+
+Proved in item 74 (PENDING AUDIT): R364 (Lemma TAU: polylog tau gives milestone B', the planted-clique route's limit); R365 (Lemma MDIFF:
+multivariate finite-difference identity, exact); R366 (Theorem CTC: count-threshold circuits satisfy the signed-tail requirement under (J)
+joint smoothness and (A) bounded activity); R367 (Lemma QENC: the auditor's ENC' extends to DNFs with log L = o(log n (log n / log s)^(1/4))).
+Refuted or corrected: F192 (vertex-based encoding does not widen QENC), F193 (classical clique-indicator approximators have constant per-gate
+error at density 1/2), F194 ((A) fails for majorities of many subset majorities); C1304 replaced by C1305, C1305's bounded form replaced by
+C1306. Computations: r1315 (MDIFF), r1321 (active gates), r1322 (mean-field test: m = 10 n cancels, m = n does not at v_0 = 5).
+Classification (Section 176): natural gates restricted to subsets of K are local, constant, count thresholds, or clique-like detectors; the
+last class is the core.
+
+The conditional chain for milestone B' (log2 N - O(log log N) negations for CLIQUE at k = Theta(log n)):
+    milestone B'  <=  (H1) p-biased level inequalities  +  C1282 signed tail (at tau = polylog, R364)  +  R295 (slice lemma)  +  R337 (slice sizes),
+    C1282  <=  R366 (CTC) + R367 (QENC) + R357 / R359-R363 (count thresholds: binomial laws, triangles up to C1300)  +  C1306 (mean-field
+              count-threshold approximation of every polynomial-size monotone circuit at per-gate error N^(-c-1) under both laws).
+Honest assessment. Every link except C1306 is either proved (pending audit) or a technical statement of known type ((H1) constants; C1300, a
+Fourier window of logarithmic width for triangle counts; C1301, smoothness and activity for specific gate families). C1306 is the real
+difficulty: it is a fine-precision (polylog / N) average-case monotone approximation statement at constant density, of a kind not provided
+by the classical approximation method (F193: its approximators fail at density 1/2) nor by Rossman's average-case bounds (constant precision,
+sparse density). It contains, at its core (Section 176), the statement that polynomial-size monotone circuits cannot detect planted cliques of
+size Theta(log n) at constant density with advantage above polylog / N. So the route has converted milestone B' into a precise average-case
+monotone approximation conjecture; it has not made that conjecture easier than the known open problems around planted clique, and it should
+not be presented as close to milestone B'.
+What would move it. (i) A count-threshold approximation lemma for one gate (AND / OR of two count-threshold combinations approximated by a
+count-threshold combination at error N^(-c-1)), i.e. the inductive step of C1306; (ii) the intermediate regime of Section 182 (few gates per
+pattern) quantified by MDIFF; (iii) independent checks: does C1306 imply known lower bounds (it should imply average-case monotone lower bounds
+for planted clique at constant density; if it implied something known to be false, the route would be refuted).
+Computation (round 1323; experiments/s41/r1322_majmaj_tail.py with v_0 = 7): m = n = 40, 12000 samples: Pr[non-constant] = 0.1368,
+N E[tail] = 403.2 (se 229, 1.8 se), N E|tail| = 1960, |E| / E|.| = 0.206. Compared with v_0 = 5 (-108.6, 3.0 se, ratio 0.163) the deviation
+from 0 is smaller in standard errors but the ratio to the absolute tail is not smaller, and the sign changed. So, unlike G2, raising v_0 to 7
+does not clearly restore cancellation for the intermediate regime at this size; the composition-loss explanation of Section 182 is NOT
+confirmed. The intermediate regime (moderate number of gates per pattern, several active thresholds) remains the weakest point of C1306,
+and its behaviour at larger n is unknown.
