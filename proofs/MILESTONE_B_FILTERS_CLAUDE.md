@@ -4651,3 +4651,25 @@ Conjecture C1258 (replaces C1257). For every polynomial-size AND of monotone DNF
 or any bound summable at scale 1/N beyond a constant v_0. Single DNFs satisfy it with (C_p kappa/n)^v L (R316); CNFs with 2 (w* kappa/n)^v
 (R317); the counterexample above has E = n a^(m + 1), consistent with C1258. C1258 for all polynomial-size AND-of-DNFs gives C1252 at depth 3.
 Bearing: direct (corrects the depth-3 reduction; the depth-3 core is now a counting statement about minimal repairs).
+
+## 119. Round 1259 (item 68): amortised weight of single-vertex completions for anchored terms (Lemma ANC, R319); why C1258 needs a union bound weaker than the sum over minimal repairs
+Setting: D a monotone DNF, U a vertex set, D^U = D with the pairs inside U forced present (D is 'unrepaired by U' iff D^U(W) = 0). A term t
+is U-ANCHORED at w (w not in U) if its support lies in U + {w}; then t - E(U) is a subset of E(w, U), and these sets are disjoint for
+distinct w. A vertex w is a cheap choice (one new vertex) via an anchored term if t - E(U) is not inside W.
+Lemma ANC (registered as R319). Let c be the number of w carrying at least one anchored term and sigma = max |t cap E(w, U)| <= |U| over
+anchored terms. Then
+    E_W[ 1[D^U(W) = 0] * #{w : w cheap via an anchored term} ] <= c (1 - p'^sigma)^c <= min(c, 1/(e p'^sigma)).
+Proof. On {D^U fails} no anchored term is complete, and then every w carrying an anchored term is cheap. The events {no anchored term at w
+is complete} depend on disjoint pair sets E(w, U), hence are independent across w, each of probability <= 1 - p'^sigma; so the left side
+is at most c (1 - p'^sigma)^c; maximise over c (x(1 - y)^x <= 1/(e ln(1/(1 - y))) <= 1/(e y)). []
+Consequences and calibration. (i) Per branching step the expected weight of anchored single-vertex completions is a min(n, p'^(-|U|)/e):
+at most kappa n^(-1/2) while |U| <= (1/2) log_{1/p'} n, the rate C1258 asks for. (ii) F181's example ('some vertex adjacent to all of U0')
+is anchored with sigma = |U0| and attains the bound up to constants (weight about kappa when p'^(-|U0|) >= n). (iii) Beyond |U| = (1/2)
+log_{1/p'} n the per-step bound is n a = kappa, and summing over branches (i.e. over minimal repairs) can overcount badly: with
+U0 inside K, many DNFs repaired by different single vertices give up to n^r minimal repairs of size |U0| + r although Pr[K contains
+some repair] <= Pr[U0 inside K] = a^|U0|. So the right depth-3 statement is a union bound over CORES (the part of a repair forced by
+the cheapest structure), not the sum over all minimal repairs.
+Refined target (C1259, replaces C1258). For every polynomial-size AND of monotone DNFs D: Pr[D(W) = 0, D(W + E(K)) = 1, and every repair
+inside K has >= v_0 vertices] <= poly(n) (C kappa n^(-1/2))^(v_0) + n^(-omega(1)). (This is the high part itself; C1258 was a union-bound
+proxy that may fail for the reason in (iii).)
+Bearing: direct (quantifies the amortisation that F181 demanded and shows its rate is exactly n^(-1/2) per vertex up to |U| ~ (1/2) log n).

@@ -2607,3 +2607,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1256 (item 68): R317 (Lemma CNFH: CNFs and OR-of-CNFs); computation r1256; MILESTONE_B_FILTERS Section 116; note on audit run 80.
 - Round 1257 (item 68): R318 (Lemma ADH: AND-of-DNFs, sparse terms); C1257; MILESTONE_B_FILTERS Section 117.
 - Round 1258 (item 68): F181 (C1257 false); C1258; computation r1258; MILESTONE_B_FILTERS Section 118.
+- Round 1259 (item 68): R319 (Lemma ANC); C1259 replaces C1258; MILESTONE_B_FILTERS Section 119.
