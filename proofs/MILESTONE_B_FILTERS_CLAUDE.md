@@ -5474,3 +5474,41 @@ Bearing. Direct and corrective: CT68 must be read with (H2) replaced by (**) (ca
 polynomial-size monotone circuit. C1279 is replaced by the corresponding first-moment target C1280:
 E[C(|K|, v_0) 1_{L_j(g)}] <= tau (1 + Delta I(g)) / (C N) for monotone circuits of size N^c and some j = j(c). The bound must use
 the influence: it is the large-repair mass relative to I(g) / N, not its absolute size, that has to be small.
+
+## 142. Round 1282: Theorem CT68' with the first-moment condition (R341); repair mass is linear in the influence (Lemma RMI, R340)
+
+Re-derivation of CT68 (Section 124) with (**). The proof of CT68 splits the exact U-expansion of the defect into three parts:
+(i) the v = 2 bracket, bounded by PL1 / WR at M = N (a statement about phi'' of the single-star profile; no repair event enters);
+(ii) the layers 3 <= v < v_0, bounded by R311 / R312 under (H1) (level-k inequalities; no repair event enters);
+(iii) the tail sum_{v >= v_0} L_v, bounded by auditor Lemma ULR'. ULR' consists of two inequalities: the tail is at most
+E[2^(v_0) C(|K|, v_0) 1_{B'_{v_0}}] (repaired ULR (b)), and this is at most min((6 max(1, kappa))^(v_0), e^(4 kappa)) Pr[B']^(1/2)
+(Cauchy-Schwarz). Only (iii) involves B', and only the second inequality takes a square root. Hence:
+Theorem CT68' (R341; replaces the use of (H2) in R325 after F187). Under the hypotheses of CT68 on p', kappa, tau, Delta, assume (H1) and
+(H2') for every monotone circuit m of size N^(O(1)): E[2^(v_0) C(|K|, v_0) 1_{B'_{v_0}(m)}] <= tau (1 + Delta I(m)) / (2N) for a constant
+v_0. Then (SPR) holds at milestone-B scale, hence C1229 (R300) and, with R295 and R337 (hypothesis (S) proved), milestone B. []
+(H2) implies (H2') by Cauchy-Schwarz, so CT68' is at least as strong; (H2) is false (F187), (H2') is not known to be.
+
+Lemma RMI (repair mass vs influence; R340). Let g be monotone on the N pairs, W ~ G(n, p'), I(g) = sum_e Inf_e^(p')(g). Call U a repair
+of W if g(W + E(U)) = 1. For u >= 2,
+    E[ #{repairs U : |U| = u} ; g(W) = 0 ] <= (1 - p') (1 + 1/p')^(C(u,2) - 1) C(n - 2, u - 2) I(g),
+with equality for u = 2. Consequently, K independent of W,
+    E[ #{repairs U inside K : |U| = u} ; g(W) = 0 ] <= (1 - p') (1 + 1/p')^(C(u,2) - 1) kappa^u I(g) / (n^2 (u - 2)!).
+Proof. If g(W) = 0 and U is a repair, add the pairs of E(U) - W one at a time in a fixed order; some pair e flips g, so e is absent and
+pivotal at X = W + S for some S inside E(U) - e. For fixed X containing S, Pr[W + S = X] = Pr[W - S = X - S] = p'^(-|S|) Pr[W = X], and
+pivotality of e does not depend on the state of e, so Pr[e absent, e pivotal at W + S] <= p'^(-|S|) (1 - p') Inf_e(g). Sum over S
+inside E(U) - e (sum_S p'^(-|S|) = (1 + 1/p')^(C(u,2)-1)), over U containing e (C(n - 2, u - 2) sets) and over e. For u = 2, S is empty and
+the map is a bijection onto absent pivotal pairs. The second display multiplies by Pr[U inside K] = a^u and uses
+C(n - 2, u - 2) a^u <= kappa^u / (n^2 (u - 2)!). []
+Computation (experiments/s41/r1282_repair_influence.py; n = 6, all 2^15 graphs, p' in {0.3, 0.5}; threshold |W| >= 8, triangle,
+max degree >= 4, two vertices of degree >= 3): u = 2 equality in all eight cases; u = 3, 4 the bound holds with room (for example
+triangle at p' = 0.5: u = 3 all repairs 3.533, minimal 0.8521, bound 29.91). Minimal repairs are a small part of all repairs at u = 4.
+Reading for (H2'). Under the density mixture p ~ U[p0, p0 + Delta] with p' = p'(p) and dp'/dp bounded below, the averaged influence is
+(1/Delta) int I_{p'(p)}(g) dp <= C / Delta because int I_q dq = F_g(q2) - F_g(q1) <= 1 (Russo). So the mass of single repairs of size u
+inside K is <= C(u, p') kappa^u / (Delta N) for EVERY monotone g, against the allowance tau / (2N) of (H2'): a gap of
+C(u, p') kappa^u / (tau Delta), polylogarithmic for kappa = O(log n). Thus (H2') is a polylog-factor statement for every monotone g; the
+edge-count threshold (F187) sits at this boundary and is saved only by min_q I_q being of order sqrt(N) at its centre.
+Bearing. Direct: CT68' is the corrected conditional theorem; Lemma RMI shows that the influence enters (H2') linearly and that the
+trivial bound misses the allowance only by kappa^(u + v_0)-type factors, so the remaining question is whether the extra factor
+kappa^u (choice of the other u - 2 vertices in K) can be paid by Delta I(m) or must be cancelled. Literature: the pivotal-shift step
+is the standard Russo-Margulis / 'insertion tolerance' argument (Grimmett, Percolation, Section 2.4); no statement of RMI in this form
+was found in a search.
