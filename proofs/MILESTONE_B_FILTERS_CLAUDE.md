@@ -7231,3 +7231,30 @@ from 0 is smaller in standard errors but the ratio to the absolute tail is not s
 does not clearly restore cancellation for the intermediate regime at this size; the composition-loss explanation of Section 182 is NOT
 confirmed. The intermediate regime (moderate number of gates per pattern, several active thresholds) remains the weakest point of C1306,
 and its behaviour at larger n is unknown.
+
+## 184. Round 1324 (item 74, last round): consistency check of C1306 against simple monotone tests; pequalnp recheck; closing of item 74
+
+Simple monotone distinguishers (density mixture p ~ U[p0, p0 + Delta] versus G(n, p') + planted K_k with p' density-matched).
+(i) Edge count: matched in mean; the residual advantage is the auditor's Lemma EW scale C(k, 2)(1 - p)/(Delta N) (Section 84), i.e. polylog / N.
+(ii) Triangle count: the planted edges create about p'^2 (1 - p) C(k, 2) n triangles through outside vertices, and the density matching removes
+3 p^2 delta C(n, 3) = p^2 (1 - p) C(k, 2) n (1 + o(1)) of them: the first-order effects cancel; the residual is C(k, 3)(1 - p^3) = O(log^3 n) against a
+spread of order n^2 (more under the mixture): advantage polylog / N.
+(iii) Max degree (computation, experiments/s41/r1324_maxdeg_test.py; independent-degree approximation, p0 = 1/2, Delta = 0.1, k = 2 log2 n + 2,
+maximum over thresholds d):
+    n = 1000 (k = 21):  max_d N |adv| = 1570  (log n)^3 = 329.6, ratio 4.76;
+    n = 4000 (k = 25):  1396, (log n)^3 = 570.6, ratio 2.45;
+    n = 16000 (k = 29): 1088, (log n)^3 = 907.1, ratio 1.2.
+N |adv| stays of order C(k, 2) / Delta (it decreases slowly), i.e. polylog / N, the same scale as the edge-count threshold: under the density
+mixture the max degree is spread over Delta n, so a planted boost of about k / 2 at k vertices moves it by O(k^2 / (Delta n)) / n per pair.
+(iv) Max codegree and counts of high-degree vertices: by the same mechanism (spread Delta n or Delta n^2 under the mixture, planted shift
+polylog), advantage polylog / N.
+Conclusion. No simple count-based monotone test beats polylog / N; the density mixture is what keeps every monotone statistic's advantage at the
+edge-count scale (this is R300's approximate domination). C1306 is consistent with all tests tried; the true constraint is that the planted
+clique sits slightly above the clique number of the null, where only clique-detection-type tests could do better, and those are believed to
+need superpolynomial monotone size (Razborov; Rossman for the average case at sparse density).
+
+pequalnp recheck (round 1324): FETCH_HEAD 4db4bf9, unchanged since round 1254.
+
+Closing summary of item 74 (rounds 1315-1324): R364-R367; F192-F194; computations r1315, r1321, r1322, r1324; conditional chain of
+Section 183; consistency check above. Open: C1306 (main difficulty; intermediate regime not confirmed at v_0 = 7), C1301, C1300, (H1) constants.
+Item 75 opened.

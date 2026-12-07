@@ -648,9 +648,15 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    thresholds, with the sorting-network case (R357) as the model; (iii) consistency of CT68' with the signed-tail results (no double
    counting of the layers handled by (H1)). Next pequalnp recheck in round 1314.
 
-74. ACTIVE from round 1315 (budget 10 rounds, 1315-1324): the structure of general gates (main target), jointly with the ChatGPT line
+74. CLOSED in round 1324 (budget 10 rounds, 1315-1324; summary: Sections 183-184 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R364-R367, F192-F194). Was: ACTIVE from round 1315 (budget 10 rounds, 1315-1324): the structure of general gates (main target), jointly with the ChatGPT line
    (ChatGPT results taken as correct). (i) C1293: for a polynomial-size monotone circuit at a typical (W, K), describe U -> g(W + E(U)) on
    subsets of K: is it a bounded Boolean combination of thresholds of count statistics with smooth laws plus rarely-active local parts?
    Start from explicit families (sorting networks done; monotone formulas of depth 2-3 over degree / subgraph thresholds; the Razborov-type
    clique approximators) and look for a gate type that escapes; (ii) BAL for correlated statistics (G2, G4); (iii) the window C1300 if a
    short argument is found. Next pequalnp recheck in round 1324.
+
+75. ACTIVE from round 1325 (budget 10 rounds, 1325-1334): the inductive step of C1306 (mean-field count-threshold approximation), jointly with
+   the ChatGPT line (ChatGPT results taken as correct). (i) One gate: AND / OR of two count-threshold combinations approximated by a
+   count-threshold combination at per-gate error N^(-c-1) under both laws; (ii) the intermediate regime (few gates per pattern, several
+   active thresholds) by MDIFF, with computations at larger n; (iii) consistency checks against further monotone tests (spectral-type
+   monotone statistics, e.g. thresholds of the number of closed walks). Next pequalnp recheck in round 1334.
