@@ -2627,3 +2627,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1272 (item 69): R332 (Lemma MH); C1272; MILESTONE_B_FILTERS Section 132.
 - Round 1273 (item 69): R333 (Lemma CLU; completes R331); MILESTONE_B_FILTERS Section 133.
 - Round 1274 (item 69 closed): R334 (Lemma TRUNC); pequalnp unchanged; item 70 opened; MILESTONE_B_FILTERS Section 134.
+- Round 1275 (item 70): R335 (Theorem PDB'); C1274 resolved for pair-degree n^(o(1)); MILESTONE_B_FILTERS Section 135.

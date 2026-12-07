@@ -5194,3 +5194,25 @@ repairs with heavy pairs), R334 (TRUNC). Failed: F182 (Harris product of R323), 
 bounded pair-degree or rich heavy residuals (R329-R333); open: moderate-degree heavy pairs (C1272), support between O(1) and O(log n) (constants),
 CNF / depth-3 union forms in the minimal-repair form, general depth; hypothesis (S) untouched. Item 70 opened.
 Bearing: direct.
+
+## 135. Round 1275 (item 70): polynomial dependence on the support (Theorem PDB', R335); (H2) for polynomial-size DNFs of pair-degree n^(o(1))
+Where R329 lost the support. (a) The greedy edge-disjoint extraction divided v_0 by s(1 + C(s,2) d). (b) The conversion p'^|t_out| <=
+c_s p'^|t| with c_s = p'^(-C(s,2)), superpolynomial for s of order log n. Both losses are avoidable.
+Theorem PDB' (registered as R335). Let D be a monotone DNF with L <= N^c terms, support s <= n^(o(1)) and pair-degree d <= n^(o(1)); put
+j_0 = 2c + 5 and q = C(s, 2). Then for every constant v_0 >= 6 and kappa <= C log n,
+    Pr[B'_{v_0}(D)] <= L (e s a)^(j_0) + C(c, v_0, p') [ a (A + q d v_0 a)^(v_0 - 1) + exp(-n^(1/8) / (4 (1 + 2 q d))) ] + Pr[|K| >= n^(1/16)],
+with A = a q mu' (mu' = sum_t p'^(|t|) restricted to the regime mu <= n^(1/8); for larger mu the Janson term applies). Every term is
+n^(-4 - Omega(1)) for v_0 >= 6, so (*') holds, and with R334 (truncation to support O(log n)) (H2) holds for every polynomial-size monotone
+DNF whose pair-degree is at most n^(o(1)).
+Proof (structure; each step as in R329 / R333). (1) Terms with at least j_0 vertices inside K: union bound over the L terms and their
+j_0-subsets of support vertices: <= L C(s, j_0) a^(j_0) <= L (e s a)^(j_0) = n^(2c - j_0 + o(1)) <= n^(-5 + o(1)). Off this event every active
+term has fewer than j_0 vertices in K, hence |t_in| <= C(j_0, 2) and p'^|t_out| <= p'^(-C(j_0, 2)) p'^|t| with a CONSTANT factor (repairs loss (b)).
+(2) No extraction: take a minimal active family T with union >= v_0 (each member has a private vertex inside K, |T| <= v_0). Cluster the
+members by shared outside pairs (as in R333): the first member of a cluster carries its weight p'^|t_out|; every further member shares a pair
+with an earlier one (at most q v_0 pairs, at most d terms each: <= q d v_0 choices) and contributes its private vertex at cost a, with no sum
+over n. The first members are counted through representative pairs and spanning trees as in R328 (Lambda, Lambda_max <= q mu, constant
+p'^(-C(j_0, 2))). Each vertex of the union beyond the first two therefore costs at most A + q d v_0 a (repairs loss (a): no division of v_0).
+(3) Large mu (> n^(1/8)): the failure factor of the far terms by Janson with Delta <= q d mu_far gives exp(-mu_far / (2(1 + 2 q d))), and
+mu_far >= mu - d C(|Z|, 2) >= mu/2 unless |K| >= n^(1/16). []
+Bearing: direct. (H2) is now proved for all polynomial-size DNFs of pair-degree n^(o(1)) (any support, after R334); the remaining DNF case is
+pairs of degree >= n^(Omega(1)), where R332 requires rich residuals and log-size terms may have residual failure probability n^(-O(1)) (C1272).
