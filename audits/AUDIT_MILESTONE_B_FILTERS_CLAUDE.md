@@ -2436,3 +2436,43 @@ Verdict. R402, R403: second AI audit: no gap found. R404: (ii) ERROR (already co
 asymptotically. R405: no gap found in (i); (ii) numerical, pre-asymptotic. R406: TWODIR ERROR in the slice count
 (conclusions unaffected); FLOOR ERROR in the scaling law (counter-evidence in the author's model up to n = 1e6).
 R407: (i) reproduced; (ii) ERROR of attribution; the absorption claim is second AI audit: OPEN GAP.
+
+### Run 96, second part: Section 227 (round 1366, Lemma DC1, R408)
+
+Audited text: Section 227 as of commit 9dab437, read completely; experiments/s41/r1366_degcorr.py read (not run: its
+statistics need 60000 matrix products; the auditor's script is independent).
+
+Findings.
+- Law Yc: OK. r and s make the clique degree mean, the non-clique degree mean and the edge mean equal to the null ones
+  (exact, U1). E #K_k reproduced (U2). Script implements the stated law (forced K, cross deletions with r, additions with s).
+- Table, edge count: ERROR of reading. Exact advantage (U3) 4.5e-4, 1.5e-4, 4.1e-5 against table entries -0.0024, +0.0031,
+  -0.0074. The estimator 'max over theta of |.|' has a selection bias of about 2.5 standard errors (U4: 'full' against 'split').
+- Min, max degree at n = 200: confirmed by a split-sample estimate (U4, M = 150000).
+- Mechanism and scaling: the independent-degree model reproduces both (U5) and gives 0.29 k^2 ln n/n^2 for n = 200 to 12800.
+  Self-critique 2 ('too small by itself') is wrong; 'same size at n = 400, 800' is not supported.
+- Not checked: max and min codegree, local and global triangle counts (no independent measurement).
+
+Tests. python3 audits/scripts/audit_r1366_degcorr_edgecount.py 150000 (about 70 s). Output:
+
+    U1/U2 n k | clique deg mean - (n-1)p | non-clique deg mean - (n-1)p | edge mean - Np | E #K_k
+        100 10 | 0 | 0 | 0 | 0.492
+        200 12 | 0 | 0 | 0 | 0.0828
+        400 14 | 0 | 0 | 0 | 0.00988
+        800 15 | 0 | 0 | 0 | 0.581
+    U3  n k | exact max |adv| of the edge count under Yc (sign) | Monte Carlo entry of the table
+        200 12 | 4.51e-04 (+, theta - mean = -1.0 sd) | -0.0024 +- 0.0008
+        400 14 | 1.48e-04 (+, theta - mean = -1.0 sd) | +0.0031 +- 0.0011
+        800 15 | 4.12e-05 (-, theta - mean = +1.0 sd) | -0.0074 +- 0.0019
+    U4  n = 200, k = 12, M = 150000, coupled
+        mindeg  full +0.0065 +- 0.0008 | split +0.0063 +- 0.0011
+        maxdeg  full -0.0043 +- 0.0008 | split -0.0040 +- 0.0011
+        edges   full +0.0014 +- 0.0006 | split +0.0009 +- 0.0008
+    U5  n k | model min-degree adv | model max-degree adv | k^2 ln n / n^2
+        200 12 | +5.49e-03 | -4.51e-03 | 1.91e-02
+        400 14 | +2.07e-03 | -1.77e-03 | 7.34e-03
+        800 15 | +6.57e-04 | -5.80e-04 | 2.35e-03
+        3200 19 | +8.10e-05 | -7.53e-05 | 2.85e-04
+        12800 22 | +8.10e-06 | -7.77e-06 | 2.79e-05
+
+Verdict. R408: law and separation: second AI audit: no gap found. Reading of the residual floor: ERROR for the edge count
+and for the sizes at n = 400, 800 (replaced by the exact and model values above); codegree and triangle rows unverified.
