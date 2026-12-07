@@ -5512,3 +5512,45 @@ trivial bound misses the allowance only by kappa^(u + v_0)-type factors, so the 
 kappa^u (choice of the other u - 2 vertices in K) can be paid by Delta I(m) or must be cancelled. Literature: the pivotal-shift step
 is the standard Russo-Margulis / 'insertion tolerance' argument (Grimmett, Percolation, Section 2.4); no statement of RMI in this form
 was found in a search.
+
+## 143. Round 1283: minimality does not remove the factor n^(u-2); (H2') fails for the max-degree threshold at kappa = Theta(log n) (F188)
+
+Question (round 1282, self-critique 1): does minimality cut the count n^(u-2) of extra vertices in Lemma RMI? Answer: no, already for
+u = 3, and the same example shows that every absolute-value form of the tail condition fails at the planted-clique scale.
+
+Example. g = [max degree >= d], d one above the median of the maximum degree of G(n, p'), p' = 1/2 (a monotone circuit of polynomial
+size: degree thresholds by sorting networks, then an OR). On {maxdeg(W) = d - 2} no pair is a repair (no vertex has degree d - 1), so every
+U = {x, y, z} with deg x = d - 2 and xy, xz absent is a minimal repair; their number is about #{x : deg x = d - 2} n^2 (1 - p')^2 / 2.
+On {maxdeg(W) = d - 1} the pivotal absent pairs are the absent pairs at the vertices of degree d - 1, about #{top} n (1 - p').
+The maximum degree of G(n, 1/2) spreads over many consecutive values, so Pr[maxdeg = d - 2] and Pr[maxdeg = d - 1] are comparable and
+    E[#minimal 3-repairs ; g = 0] = Theta(n) (1 - p') I(g),
+i.e. the factor n^(u-2) of RMI is attained by minimal repairs. Computation (experiments/s41/r1283_maxdeg_minimal.py, Monte Carlo,
+p' = 1/2, lower bound for minimal 3-repairs divided by the pivotal mass): ratio 14, 22.4, 49.9, 55.8 at n = 100, 200, 400, 800, i.e.
+ratio / n = 0.14, 0.112, 0.125, 0.0698 (600, 600, 600, 200 samples; the last value has large sampling error since
+Pr[maxdeg = d - 2] = 0.040 there). So C1281 is false: minimal 3-repairs inside K have mass Theta(kappa^3 I(g) / N), against
+C(3) tau (1 + Delta I(g)) / N.
+
+F188 ((H2') at the planted-clique scale). For the same g, on {maxdeg(W) = d - 1}, if a top vertex x lies in K then every absent pair xy,
+y in K, is a minimal repair, and their union is x plus its absent K-neighbours, which has >= v_0 vertices once |K| >= C v_0 / (1 - p').
+For kappa = Theta(log n) (the milestone-B regime: |K| ~ Bin(n, kappa / n) plays the planted clique of size Theta(log n)) this has
+probability 1 - o(1) given x in K. K is independent of W, so
+    Pr[B'_{v_0}(g)] >= c E[#{top} ; maxdeg = d - 1] kappa / n >= c' kappa I(g) / n^2,
+and E[2^(v_0) C(|K|, v_0) 1_{B'}] >= c'' (2 kappa)^(v_0) kappa I(g) / (v_0! N). The (H2') allowance is tau (1 + Delta I(g)) / (2N) with
+I(g) = Theta(sqrt(n log n)) >> 1 (Section 100). The ratio is of order kappa^(v_0 + 1) / (tau Delta) -> infinity for kappa = Theta(log n)
+and tau = (log N)^(o(1)). So (H2') of CT68' (R341) is false for a polynomial-size monotone circuit, while (SPR) itself holds for this g
+(Section 100: the relative cherry condition is met once n >> (log n)^7). The loss is the absolute value in the first inequality of ULR':
+the layers L_v of the vertex-moment expansion cancel for max degree, and any bound through E[... 1_{B'}] discards the signs.
+Consequences. (a) F187 (threshold) and F188 (max degree) together: no condition of the form 'mass of the repair event <= allowance'
+can serve as (H2) at kappa = Theta(log n); the threshold escaped (**) only because its repair mass is O(1/(Delta N)), independent of I.
+(b) For kappa = O(1) the example gives ratio O(1 / (tau Delta)) and does not refute (H2'); the obstruction is the size of K.
+(c) Lemma RMI is tight up to constants for minimal repairs at u = 3 (this example) and at u = 2 (equality).
+
+Allowance (self-critique 2 of round 1282). The allowance in (SPR), CT68 and CT68' is tau (1 + Delta min_{q in [p, p + delta]} I_q(m))
+(Lemma RCH, Section 100) at the matched density, pointwise in p, not the mixture average; Section 142's averaged-influence reading
+(C / Delta) is an upper bound for the left side only and does not lower the allowance. F188 uses the pointwise form.
+
+Bearing. Direct and corrective: the tail of the vertex-moment expansion must be bounded with signs. The open statement is now C1282:
+|sum_{v >= v_0} L_v(m)| <= tau (1 + Delta I(m)) / (2N) for every monotone circuit m of size N^(O(1)), at kappa = Theta(log n), which is
+the original tail requirement of CT68 with no repair-event relaxation. The repair-event results (R324, R326-R336, R338-R340, auditor
+ENC/ENC') remain valid as sufficient conditions for the classes they cover (localized circuits, DNFs), where the repair mass is
+genuinely small (n^(-v_0 + o(1))).

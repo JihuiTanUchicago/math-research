@@ -1130,3 +1130,11 @@ of order 1/(Delta N) under the density mixture (1/n at fixed p'), while the (*')
 (H2) of CT68 is false as stated, and so is C1279 (large-repair event). Cause: the Cauchy-Schwarz step of auditor Lemma ULR'. Repair:
 the first-moment condition (**) (R339), which holds for this g asymptotically. Also: no q-independent bound on E|Val_k| exists
 (E|Val_1| is the total influence up to (1-p')/p', up to sqrt(N)), so R338 cannot be made independent of the minterm size.
+
+## F188 (round 1283): absolute-value tail conditions ((H2'), minimal-repair RMI, C1281) at kappa = Theta(log n) (item 70)
+For g = [max degree >= d] (polynomial-size monotone circuit) minimal 3-repairs have mass Theta(n)(1-p') I(g) (computation
+r1283_maxdeg_minimal.py: ratio/n = 0.14, 0.112, 0.125, 0.0698 at n = 100 to 800), so minimality does not cut the factor n^(u-2) of
+Lemma RMI and C1281 is false. A top vertex in K with its absent K-neighbours gives Pr[B'_{v_0}] >= c kappa I(g)/n^2, so
+E[2^(v_0) C(|K|, v_0) 1_{B'}] exceeds the (H2') allowance tau(1 + Delta I)/(2N) by kappa^(v_0+1)/(tau Delta) -> infinity at
+kappa = Theta(log n), while (SPR) holds for this g (Section 100). The layers L_v cancel; any bound through the repair event drops the
+signs. Replacement: the signed tail target C1282.
