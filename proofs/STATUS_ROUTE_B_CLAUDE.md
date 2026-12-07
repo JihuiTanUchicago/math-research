@@ -3335,3 +3335,6 @@ Topic check: the family with maximal local overlap (disjoint stars through one e
 
 ## Round 1393 (item 81, round 9/10)
 Topic check: item 81 bounded the approximator advantage for families with small overlap, for unions of non-robust sunflowers, and for plucked triangle and 4-clique families, then found that local overlap is the wrong quantity and replaced it by kernel gating (R435). With a few distinct kernels the advantage stays within the additive gating sum (R436); families with very many kernels, and the AND-gate accounting of C1317, remain open.
+
+## Round 1394 (item 81 closing round)
+Topic check: the advantage of any monotone family under the planted clique is at most the weighted expected number of vertex sets whose completion switches the family on (R437), which contains the Harris and gating bounds and was within a factor 2 of the truth where tested. Item 81 closes with C1324 settled for structured and small-clique plucked families; item 82 uses pivotal counting for both the approximator term and the AND-gate charges of C1317.

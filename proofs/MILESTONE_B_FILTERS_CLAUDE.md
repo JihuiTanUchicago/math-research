@@ -10200,3 +10200,40 @@ Self-critique:
 1. The true advantages are at the level of the Monte Carlo error; the table supports 'adv <= GATE sum' only as 'not contradicted', not as a measurement.
 2. The GATE sum grows additively in the number of kernels; a plucked family can have kernels numbering up to the number of terms, and additive growth would then be as bad as a union bound, which is exactly the question C1327 must answer.
 3. The synthesis rates C1317 as 'not close'; the AND-gate part (C1321'/C1323') was not revisited in item 81.
+
+
+## Section 255 (round 1394, item 81 closing round): consistency, the pivotal-set bound (R437), closing summary of item 81, and item 82
+
+### 255.1 pequalnp and consistency
+
+pequalnp: git fetch --depth=1 gives FETCH_HEAD 4db4bf9, unchanged since round 1334. Consistency: R428-R436 each have one THEOREM_REGISTRY row and DEPENDENCY_GRAPH and CHANGELOG lines; F218-F220 each have one FAILED_APPROACHES section; C1324-C1327 have entries and status lines in OPEN_PROBLEMS (C1325' marked false). No inconsistency found.
+
+### 255.2 Lemma PIV (R437, proved): the advantage as an expected number of pivotal vertex sets
+
+For a monotone A and the dominated law Y = N + E(K) (K uniform k-set independent of N), call a vertex set V' (|V'| = a >= 2) pivotal for N if A(N) = 0 and A(N + E(V')) = 1. If A(Y) = 1 and A(N) = 0, some term T has all its missing pairs inside E(K), so V' = T cap K is pivotal and V' subset K. Hence, by a union bound over V' and independence of K and N,
+  adv(A) <= sum_(a >= 2) ([k]_a/[n]_a) E_X[N_a(A)],   N_a(A) = number of pivotal a-sets.
+This contains R402 (Harris bounds E_X[N_a] by P[A(N) = 0] times the number of (term, sub-a-set) pairs), GATE (R435: for STARS the only relevant pivotal 2-set is the kernel edge B, E[N_2] about (1 - p)(1 - P0)) and makes the overlap issue explicit: overlapping terms share pivotal sets instead of adding them.
+
+Check (experiments/s41/r1394_pivotal.py; clique family of all triangles in a u-window, n = 60, k = 6, threshold density, M = 6000 per law):
+
+| u | P_X[A] | true adv (s.e. 0.009) | E N_2 | E N_3 | PIV bound | JH bound (R429) |
+|---|---|---|---|---|---|---|
+| 8 | 0.292 | 0.039 | 2.81 | 39.6 | 0.047 | |
+| 10 | 0.500 | 0.039 | 3.80 | 59.9 | 0.067 | 0.109 |
+| 12 | 0.701 | 0.042 | 3.85 | 65.7 | 0.071 | |
+| 15 | 0.901 | 0.025 | 2.37 | 44.9 | 0.046 | 0.206 |
+
+PIV is within a factor 2 of the true advantage and 1.6 to 4.5 times tighter than JH on the same families.
+
+### 255.3 Closing summary of item 81 (rounds 1385-1394)
+
+Results: R428 (JH), R429 (SM, CF), R430 (MSF), R431 (LOD), R432 (TRI), R433 (L4), R434 (STARS), R435 (GATE), R436 (MK), R437 (PIV); F218-F220; C1324 (open in general; proved for small overlap, sunflower unions, plucked triangle and 4-clique families), C1325 (proved for l = 3, 4 and fixed l; threatened for growing l by C1326), C1325' (false), C1326 (open), C1327 (open; proved for common kernels). Synthesis: Section 254. One line: the approximator advantage is governed not by overlap but by pivotal vertex sets; the cleanest form is PIV, and C1324 reduces to bounding the expected number of pivotal small sets of plucked families.
+
+### 255.4 Item 82 (proposed, ACTIVE rounds 1395-1404)
+
+Choice: pivotal-set counting (PIV) as the common tool for both halves of C1317: (a) C1327/C1324 for plucked families with many kernels, by bounding E_X[N_a] through non-robustness (a non-robust kernel limits how many of its completions can be pivotal simultaneously); (b) the AND-gate side (C1321'/C1323'): rewrite the per-gate differential charges of items 79-80 as pivotal counts of the error events, where the substitution loss of WCOUP becomes a count of sets pivotal for one gate but not for the output. Reason: PIV is exact up to a union bound, tight within a factor 2 where tested, contains HARRIS and GATE, and is the first tool that applies to both the approximator term and the gate errors; the main chain C1313/C1314 stays parked (coupling and first-order tools do not see its second-order cancellation, R427).
+
+Self-critique:
+1. PIV's union bound over V' double counts when several pivotal sets lie inside K; the factor 2 seen at n = 60 may grow for denser families.
+2. The check uses only clique families of triangles at constant k; pivotal counts for growing k at threshold density were not estimated.
+3. The item-82 plan (b) is a reformulation proposal; whether gate errors have small pivotal counts is untested.
