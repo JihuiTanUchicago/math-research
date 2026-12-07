@@ -566,3 +566,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Efron, B. and Stein, C., The jackknife estimate of variance, Ann. Statist. 9 (1981) 586-596. Cited in round 1339 (Lemma PROJ).
 
 - O'Donnell, R., Analysis of Boolean Functions (Cambridge 2014), Ch. 8 (p-biased Fourier); Razborov, A. A., Lower bounds on the monotone complexity of some Boolean functions (1985); Alon, N. and Boppana, R. B., The monotone circuit complexity of Boolean functions, Combinatorica 7 (1987) 1-22. Cited in round 1340 (R383, C1312).
+
+- Hopkins, S. B., Statistical inference and the sum of squares method, PhD thesis, Cornell (2018); Kunisky, D., Wein, A. S. and Bandeira, A. S., Notes on computational hardness of hypothesis testing: predictions using the low-degree likelihood ratio (2019). Cited in round 1341 as the analogue (low degree versus low vertex span) of C1312.

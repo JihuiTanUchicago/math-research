@@ -7994,3 +7994,50 @@ Self-critique:
 1. Corollary CS discards all signs (W_v <= 1/4). For k slightly above omega it may be far from tight; C1312 might hold for all functions in a window above omega, where the planted clique is detectable only by quasi-polynomial-size circuits. The exact threshold where C1312 needs circuit size is not determined.
 2. VSPEC is pointwise in p and uses a product measure. With the mixture and density matching, p' depends on k, which is harmless conditionally on k, but the formula must be averaged with Pr[|K| = k]. The large-|K| part, needed above omega, is not covered by Corollary CS.
 3. The identification of the route's regime (f must separate the laws with constant advantage, hence planted size above omega with non-negligible probability) rests on R295's statement, which I read as requiring advantage (1 - 2 eta)/T per slice from a constant-advantage f. If R295 only needs a smaller f-advantage, a regime below omega with weak detection could matter.
+
+## 201. Round 1341 (item 76, round 7/10): the route needs planted size above the clique number (R295); separation of CLIQUE from polynomial-size count circuits above omega (computation, R384); final form of C1312
+
+Topic check: R295 needs a function f that separates the null law from the planted law with error eta < 1/2, i.e. constant advantage. For a planted K_k this is possible only if k >= omega(n, p) + 1 (statistical detectability), so the route lives entirely above the clique number. There Corollary CS (R383) gives nothing, and F199 is confirmed. Above omega, K_3/K_4-count thresholds keep the Newton ratio small and decaying (0.0029 to 0.0105 at n = 1e5, k = 2.0 to 2.5 log2 n), while CLIQUE_s (s just above omega, superpolynomial size) has Newton error 0.97 to 0.999, about 10^5 to 10^9 times the allowance. This is the separation C1312 asserts.
+
+(1) Regime of the route. R295 (Lemma SLC): if f = J mod 2 separates mu_X, mu_Y with error eta, then sum_i |E_Y m_i - E_X m_i| >= 1 - 2 eta, so some slice has advantage >= (1 - 2 eta)/T. The slices of a circuit for f each need advantage <= tau/N for the contradiction, and f itself must have constant advantage 1 - 2 eta. In C1228/C1229 the planted law is G(n, p') + planted K_k with fixed k = Theta(log n). A test of constant advantage exists iff k >= omega(n, p) + 1 up to o(1) terms: below omega, G(n, p) already contains cliques of size k w.h.p. and the planted law is contiguous to the null. The vertex-moment expansion's K ~ Bin(n, kappa/n) is a device inside the analysis of the slices; to represent the route's planted K_k it must put its mass at sizes >= omega. Precise kappa ranges, at p = 1/2:
+- (a) Corollary CS proves C1282 for all functions iff Pr[|K| >= omega - C] <= polylog/N. For |K| ~ Poisson(kappa) this means kappa <= 0.6 ln n (Section 200). There the route is vacuous: f cannot separate.
+- (b) The route needs the planted size at k >= omega + 1, i.e. kappa >= (2 + o(1)) log2 n if Bin(n, kappa/n) is used, or the fixed-size planted K_k of C1229. There C1282 reduces exactly to C1312.
+- No intermediate regime is useful: weak detection (advantage o(1)) gives slice advantages o(1)/T, which is no contradiction with tau/N, because T is of order N/tau.
+
+(2) Computation, part A (experiments/s41/r1341_highspan.py; n = 10..16, 20000 samples, nested planting; a-bar = CDF of the first planted size tau where m = 1; D_v = C(n, v) Delta^v a-bar(0)). At these n the clique number is 4 to 5 and planted cliques of size of order sqrt(n) are detected even by triangle counts. Both CLIQUE_s and the triangle threshold have alternating D_v up to 10^4 that cancel to O(1) sums, so small n cannot show the separation (uninformative; recorded for completeness).
+
+Part B (experiments/s41/r1341_above_omega.py; mpmath, Gaussian local law for counts as in r1331; k = ceil(c log2 n) above omega; s = the smallest size with expected number of K_s < 1/20). N|err|/(1+I), v_0 = 5 / v_0 = 7:
+
+| n | k (c) | K_3-count | K_4-count | CLIQUE_s: s, Newton error |
+|---|---|---|---|---|
+| 1e3 | 20 (2.0) | 1.12 / 0.021 | 1.21 / 0.062 | 16: 0.968 |
+| 1e3 | 25 (2.5) | 4.53 / 0.077 | 5.01 / 0.333 | 16: 0.968 |
+| 1e4 | 27 (2.0) | 0.069 / 3.5e-4 | 0.070 / 7.4e-4 | 22: 0.997 |
+| 1e4 | 34 (2.5) | 0.289 / 2.0e-3 | 0.293 / 4.4e-3 | 22: 0.997 |
+| 1e5 | 34 (2.0) | 2.9e-3 / 2.2e-6 | 2.9e-3 / 4.5e-6 | 28: 0.999 |
+| 1e5 | 42 (2.5) | 0.0104 / 1.1e-5 | 0.0105 / 2.3e-5 | 28: 0.999 |
+
+For CLIQUE_s the Newton error (not divided by the allowance) is 1 - q, against an allowance of polylog/N = polylog x (2e-6, 2e-8, 2e-10).
+
+**Observation R384 (PENDING AUDIT).** Above the clique number:
+- polynomial-size count circuits (K_s-count thresholds, s = 3, 4) satisfy the C1312 bound with decaying ratio;
+- the superpolynomial CLIQUE_s (s just above omega) violates it by a factor of about N/polylog: its profile jumps from q to 1 at i = s, and its signed high-span spectrum sum_(v >= omega) c_v [k]_v/[n]_v equals 1 - q + o(1).
+So C1312 is exactly the statement that separates polynomial-size monotone circuits from the clique detector at planted sizes above omega.
+
+**C1312, final form.** Let p be in the mixture range, omega = omega(n, p) the clique number, and k in [omega + 1, C log n]. For every monotone circuit m of size N^(O(1)),
+    | sum_(v = omega - C_0)^(k) c_v(m) [k]_v / [n]_v | <= polylog(n) (1 + Delta I(m)) / N,
+with c_v(m) = sum_(S : |V(S)| = v) m-hat_p(S) ((1 - p)/p)^(|S|/2). Equivalently, by VSPEC and Corollary CS: the profile a-bar_m(i) = E m(W + E(V_i)) satisfies
+    | a-bar_m(k) - P_(omega - C_0 - 1)[a-bar_m](k) | <= polylog (1 + Delta I)/N,
+i.e. the response of m to a planted clique of size k is predicted, to precision polylog/N, by polynomial extrapolation from planted sizes below the clique number. Together with (H1), R295, R337 and R364, C1312 gives milestone B'. It is false for CLIQUE_s (R384), as it must be.
+
+Literature:
+- detection threshold for planted cliques at 2 log_(1/p) n (classical, e.g. the information-theoretic lower bounds in the planted-clique literature);
+- Rossman 2008 (AC0 complexity of k-clique) and Rossman 2014 (monotone average case);
+- the extrapolation form is reminiscent of 'low-degree' heuristics for planted problems (Hopkins 2018, Kunisky-Wein-Bandeira 2019), where low-degree polynomials fail to detect a planted structure. Here the analogue is low vertex-span, with polynomial size replacing low degree.
+
+Bearing on P vs NP. Direct: the route's open hypothesis is now a single, precisely stated Fourier/extrapolation inequality at the clique-number scale, separating polynomial-size monotone circuits from the clique detector, with numerical evidence on both sides. It resembles the low-degree conjecture for planted clique but with monotone circuit size in place of polynomial degree and an unusually fine precision (polylog/N).
+
+Self-critique:
+1. The K_s-count side uses a Gaussian local law far into the tails, as in R374, so it is a model computation. The CLIQUE side uses a first-moment step profile, accurate for s above omega.
+2. The connection to the low-degree framework is an analogy: low-degree hardness of planted clique holds only up to k of order sqrt(n), and our k = Theta(log n) is far below. The relevant hardness here is circuit-size-based, not degree-based.
+3. The regime analysis assumes the vertex-moment device K ~ Bin(n, kappa/n) can represent a fixed planted K_k above omega with appropriate weights. If the CT68 machinery fixes kappa = Theta(log n) with a small constant, its planted sizes may mostly lie below omega, and the machinery would then have to be re-derived for the fixed-size planted law.

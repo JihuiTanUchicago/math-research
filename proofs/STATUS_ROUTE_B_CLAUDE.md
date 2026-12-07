@@ -3176,3 +3176,6 @@ Topic check: global counts of local events cannot be steep in the clique size, b
 
 ## Round 1340 (item 76, round 6/10)
 Topic check: Lemma VSPEC (R383) writes the signed tail exactly through the vertex-span Fourier spectrum, and Cauchy-Schwarz makes it negligible for every Boolean function below the clique number, where the route is vacuous (F199). The entire content of C1282 is now C1312: polynomial-size monotone circuits have negligible signed Fourier mass on clique-sized vertex spans, at precision polylog/N.
+
+## Round 1341 (item 76, round 7/10)
+Topic check: the route needs planted cliques above the clique number (R295), where the whole tail condition is C1312. Count circuits satisfy C1312 numerically and CLIQUE_s violates it by about N/polylog (R384). The milestone-B' chain is now (H1) + C1312 + R295 + R337 + R364 + R383.
