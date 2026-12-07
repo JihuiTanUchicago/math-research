@@ -971,6 +971,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1329 (status, round 1397): supported by exact depth-1 and depth-2 nested stars (overlap <= V^0.46, R440); separate caps fail (F221); a proof must couple non-robustness with vertex consumption. Section 258.
 - C1330 (round 1398, item 82): for the error events of approximated AND gates (monotone or not), the a >= 3 part of PIVG is at most polylog(n) times its pair part at threshold density; with PAIR for ORs of monomials this bounds every gate error by g-type weights. Section 259.
 - C1331 (round 1399, item 82): for monotone circuits of size S at threshold density, the distinct minimal switching sets of all gate errors satisfy sum_a [k]_a/[n]_a E|Pi_a| <= S^(o(1)) max_g (switching weight of one gate error); with TV (R442) this bounds the global budget by one probability. Section 260.
+- C1331 (status, round 1400): on the trivial clique circuit distinct switching pairs are half the per-gate sum (OR remainder) and switching k-sets are disjoint across gates (R443); nontrivial circuits untested. Section 261.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

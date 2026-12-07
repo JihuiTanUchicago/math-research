@@ -3353,3 +3353,6 @@ Topic check: gate errors, even non-monotone ones, are charged by the minimal ver
 
 ## Round 1399 (item 82, round 5/10)
 Topic check: coupling the planted and null graphs turns the whole gate-by-gate telescoping into the switch count of one 0/1 sequence, which has at most two switches when all approximators err in the same direction (R442). The global budget becomes the probability that the planted clique meets a switching set of some gate error, so the lower-bound content is how widely a small circuit can spread those switching sets (C1331).
+
+## Round 1400 (item 82, round 6/10)
+Topic check: under the planted coupling the approximation method becomes a covering argument, in which the gate errors must cover a constant fraction of the planted k-sets through their switching sets and each gate's capacity is measured by pivotal counting (R443). On the clique-detecting OR of chains the advantage equals exactly the covered fraction of 4-sets; superpolynomial bounds need gate errors whose switching sets are all large, which is where the classical obstruction sits.

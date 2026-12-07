@@ -10397,3 +10397,28 @@ Self-critique:
 1. The bound in (iii) by the union of distinct switching sets is a union bound over sets, which can be as bad as the sum over gates when the sets are disjoint; nothing here shows they overlap.
 2. The OR remainder makes switches at most 2 even with alternating directions; deeper remainders with alternating approximators were not tested, and r could be large in a real plucking scheme.
 3. C1331's last sentence reintroduces the R410/F209 obstruction for superpolynomial S; the lemma reorganises the accounting but does not remove that obstruction.
+
+
+## Section 261 (round 1400, item 82 round 6/10): a clique-detecting circuit under the coupling; the covering form of the lower bound (R443)
+
+Computation (experiments/s41/r1400_cover.py). m = OR over Q sampled 4-sets S of K_4(S) (each an AND chain of its 6 edges), n = 16, k = 4, threshold density p = 0.157, M = 3000 coupled samples. With approximators that are ORs of cliques of size <= l = 3 and discard at AND gates, each chain is exact after its first AND gate (K_3 AND the remaining edges is K_4) and becomes 0 at its second, so the only erring step of chain j turns K_4(S_j) into 0, and A~ = 0. Along the telescoping D_j(G) = [j = jmax(G)], jmax the largest index of a complete sampled 4-set.
+
+| Q | adv(m) = E[c_0] | switches (0 / 1 / 2) | E|Pi_2| (sum over gates) | PIVG pair part | E|Pi_4| | 4-set part | Q/C(16,4) |
+|---|---|---|---|---|---|---|---|
+| 20 | 0.011 | 0.989 / 0.011 / 0 | 0.009 (0.017) | 0.0004 | 20.0 | 0.011 | 0.011 |
+| 100 | 0.064 | 0.936 / 0.064 / 0 | 0.046 (0.092) | 0.0023 | 99.9 | 0.055 | 0.055 |
+| 400 | 0.263 | 0.736 / 0.263 / 0.001 | 0.191 (0.381) | 0.0095 | 399 | 0.219 | 0.220 |
+| 1820 (all) | 0.974 | 0.012 / 0.974 / 0.014 | 0.778 (1.556) | 0.039 | 1799 | 0.988 | 1.000 |
+
+(The 3-set part was not computed; adv(m) exceeds pair part plus 4-set part by 0.03 at Q = 400, which is the K-meets-S-in-3-vertices contribution.) The identity adv(m) - adv(A~) = E[c_0 - c_S] holds with c_S = 0, and the switch count is at most 2. The distinct switching pairs are exactly half the per-gate sum (an OR remainder: each switching pair moves jmax from one chain to another, counted at both), and the switching 4-sets are the sampled sets themselves: the circuit's advantage is the fraction of k-sets it covers by switching sets of its gate errors.
+
+Lemma COVER (R443, proved). From TV (R442) and PIVG (R441): if m separates the laws with error eta and adv(A~) <= eps', then
+  1 - 2 eta - eps' <= adv(m) - adv(A~) <= sum_i |Delta_i| <= sum_i P[K switches D_i] <= sum_i sum_a ([k]_a/[n]_a) E_X[N_a(D_i)],
+so S >= (1 - 2 eta - eps')/kappa with kappa = max_i sum_a ([k]_a/[n]_a) E_X[N_a(D_i)], the covering capacity of one gate error. For the trivial circuit kappa is about 1/C(n,k) and the bound is S >= C(n,k)(1 - o(1)), tight; in general kappa is at least the pair part of PIVG for the error, of order (k/n)^2/p times its pivotal-pair count, unless the error has no small switching sets, which by R410/OBST requires discarding only cliques whose completions are too rare to be charged at union-bound cost.
+
+Bearing on P vs NP. Clarifying: under the planted coupling the approximation method becomes a covering argument (the gate errors must cover a constant fraction of the planted k-sets through their switching sets), with each gate's capacity measured by PIVG; superpolynomial lower bounds need gate errors whose switching sets are all large, which is where the classical obstruction sits.
+
+Self-critique:
+1. The test circuit is the trivial one (one chain per k-set); a smarter circuit whose gate errors have large covering capacity would test C1331 properly, and none was built.
+2. The 3-set part of PIVG was omitted, so the table does not verify the full PIVG inequality, only that the pair and 4-set parts already account for most of adv(m).
+3. COVER is a per-gate (union) bound; it recovers the classical structure rather than improving it, and C1331's hope of large overlaps between different gates' switching sets remains unexamined on nontrivial circuits.
