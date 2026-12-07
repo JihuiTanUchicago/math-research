@@ -3233,3 +3233,6 @@ Topic check: the classical approximation bound is one-sided, and its negatives a
 
 ## Round 1359 (item 78, round 5/10)
 Topic check: in the dominated threshold-density setting, single terms have tiny advantages. But the classical union bound over approximator terms explodes exactly when per-gate errors become superpolynomially small (F204). C1317 therefore needs Rossman's trimming machinery, quantified for growing k.
+
+## Round 1360 (item 78, round 6/10)
+Topic check: Harris's inequality removes the term count from the advantage of clique-indicator approximators (Lemma HARRIS, R402), so independent terms are harmless at any count. A sanity check shows that if correlations were also harmless the argument would prove far too much. So the sunflower correlation structure of approximators is the true obstruction, to be examined next round.

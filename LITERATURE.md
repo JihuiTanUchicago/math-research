@@ -604,3 +604,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Alon, N. and Boppana, R. B., The monotone circuit complexity of Boolean functions, Combinatorica 7 (1987) 1-22 (standard accounting with colourings as negatives); Blais, E., Canonne, C., Oliveira, I. C., Servedio, R. A. and Tan, L.-Y., Learning circuits with few negations (2015) (Markov-type decomposition, T = O(2^t)). Cited in round 1358 (F203, R400).
 
 - Round 1359: no new reference (Rossman's 'trim(cl(f))' approximators from CSC2429 Lecture 9, as quoted in round 1357).
+
+- Round 1360: Harris (1960) for the correlation inequality (already listed); no new reference.

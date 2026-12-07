@@ -8864,3 +8864,43 @@ Findings.
 - R398 and the literature statements of Sections 216 to 218: not checked (no source access in this run).
 
 Tests: python3 audits/scripts/audit_r1352_r1358_sunflower_prec.py (7 s, standard library). Not rerun: r1352_sunflower.py (mpmath absent; recomputed independently), r1353_pluck_error.py (formula recomputed; the exhaustive n = 7 value 0.469238 equals 2^(-1) (31/32)^2).
+
+## 221. Round 1360 (item 78, round 6/10): a Harris-type bound removes the term count from the approximator advantage (Lemma HARRIS, R402): independent terms have advantage at most max g / e for any number of terms
+
+Topic check: conditioning on A(N) = 0 is the 'trimming' that the union bound lacked. By Harris's inequality the advantage of an OR of clique indicators is at most P[A(N) = 0] times the expected number of present-or-nearly-present terms weighted by g(x), the chance that a term's missing set falls inside K. For independent (Poisson) terms this gives adv <= max g / e regardless of m: 1e-7 to 1e-15 at n = 1e6, 1e9, k = 8..32, l <= k/2, against the union bound's 1e6 to 1e41 (F204). Correlated (sunflower) approximators can still make P[A(N) = 0] * mu large in one moderate-n case (882 at n = 1e6, k = 32, l = 8), so the general case needs core conditioning as in R395.
+
+**Lemma HARRIS (R402, PENDING AUDIT).** Let N ~ G(n, p), K a uniform k-set independent of N, Y = N + E(K), A = OR_t [X_t] with |X_t| = x_t. Then
+    P[A(Y) = 1] - P[A(N) = 1] <= P[A(N) = 0] * sum_t p^(C(x_t,2)) g(x_t),   g(x) = sum_(a=2)^(x) C(x, a) p^(-C(a,2)) [k]_a/[n]_a.
+In particular, if the presence events of the terms are independent (or in the Poisson model), P[A(N) = 0] = exp(-mu) with mu = sum_t p^(C(x_t,2)), and
+    adv(A) <= mu exp(-mu) max_x g(x) <= max_(x <= l) g(x) / e   for every number of terms m.
+Proof.
+1. A(Y) = 1 and A(N) = 0 require some term X_t and some vertex set V' subset X_t, |V'| = a >= 2, such that V' subset K and all pairs of X_t outside E(V') are present in N.
+2. The event E_(t,V') = {pairs of X_t outside E(V') present} is increasing in N; {A(N) = 0} is decreasing. By Harris's inequality, P[E_(t,V') and A(N) = 0] <= P[E_(t,V')] P[A(N) = 0].
+3. K is independent of N, and Pr[V' subset K] = [k]_a/[n]_a.
+4. Sum over t and V': P[E_(t,V')] = p^(C(x_t,2) - C(a,2)), and there are C(x_t, a) choices of V'. []
+Asymptotics: at p = n^(-2/(k-1)) the a-th term of g is C(x,a) k^a n^(-a(k-a)/(k-1)) (1 + o(1)). Its exponent a(k-a)/(k-1) increases for a <= k/2, so for x <= k/2 the sum is dominated by a = 2: g(x) of about C(x,2) k^2 n^(-2(k-2)/(k-1)). For x near k the a = x term approaches k^k/n, which is why terms must be trimmed to size <= k/2, as in Rossman's n^(k/4) regime.
+
+Computation (experiments/s41/r1360_harris.py; mpmath):
+
+| n | k | p | l | max g | Poisson bound g/e | sunflower mu * g (core l/2, m = (r l)^l l!) |
+|---|---|---|---|---|---|---|
+| 1e6 | 8 | 0.019 | 4 | 1.8e-8 | 6.5e-9 | 2.0e-10 |
+| 1e6 | 16 | 0.158 | 8 | 4.2e-8 | 1.6e-8 | 1.5e-9 |
+| 1e6 | 32 | 0.41 | 8 | 6.8e-8 | 2.5e-8 | 882 |
+| 1e6 | 32 | 0.41 | 16 | 2.9e-7 | 1.1e-7 | 7.0e-3 |
+| 1e9 | 8 | 0.0027 | 4 | 1.3e-13 | 4.6e-14 | 5.3e-20 |
+| 1e9 | 16 | 0.063 | 8 | 1.1e-13 | 3.9e-14 | 6.2e-25 |
+| 1e9 | 32 | 0.263 | 16 | 4.5e-13 | 1.7e-13 | 4.3e-29 |
+
+Reading the table:
+- The Poisson bound is far below any (log n)^(-C) and does not depend on the number of terms. This is what F204's union bound missed.
+- The sunflower column bounds P[A(N) = 0] by 1, which is crude because the core may be absent. It is small except at n = 1e6, k = 32, l = 8, where heavily correlated terms make the bound useless. Since at large n the factor n^(-k(k-...)) dominates, the problem is one of moderate n.
+
+Consequence for C1317. If the approximators produced by the approximation method (ORs of clique indicators of size <= l, l between about sqrt(k) and k/2) have presence events whose correlation is controlled, e.g. P[A(N) = 0] <= exp(-c mu) + small (a Janson-type upper tail with Delta <= (1 - c) mu), then adv(A) <= polylog n^(-2 + 2/(k-1)) l^2 k^2. Together with superpolynomially small per-gate errors (l >> sqrt(k)), R399's requirement holds with precision far beyond (log n)^(-C), up to about n^(-2 + o(1)). By PREC1 (R400) that would give superpolynomial lower bounds for k-CLIQUE, k -> infinity slowly, with t of about 2 log2 n negations. That is too strong: it would match Fischer's log2 N with N = C(n,2) and contradict known upper bounds. So the correlation condition must fail for real approximators, or the per-gate errors cannot be made superpolynomially small at threshold density with growing k. Re-reading R399: the per-gate error at term size l needs p^(C(l+1,2)) << n^(-omega(1)), i.e. l^2/k >> 1 up to log factors, compatible with l <= k/2. So the binding constraint must be the correlation, i.e. the sunflower structure of approximators. The table's 882 is a symptom.
+
+Bearing on P vs NP. Direct, with a built-in sanity check: the Harris bound shows that the term count is irrelevant for independent terms. The only remaining obstruction to strong negation-limited bounds via approximators is the correlation structure of approximator terms. That obstruction must be real, since otherwise the argument would prove far too much (close to log2 N negations).
+
+Self-critique:
+1. The 'too strong' sanity check is the most important finding: any completion of this argument that does not use the correlation of approximator terms in an essential way must be wrong. It also shows why the literature is stuck: approximators are maximally correlated (sunflowers) by construction.
+2. Harris's inequality is applied correctly (increasing versus decreasing events in the product measure N), but the bound P[A(N)=0] * mu * g can be weak when P[A(N)=0] is not small, which happens precisely for sunflowers with absent cores.
+3. The Fischer/Markov comparison needs care: log2(N + 1) negations suffice for polynomial size in N = C(n,2) inputs, about 2 log2 n. A lower bound at 2 log2 n - O(log log n) negations for a polynomial-time computable function is impossible. So for k -> infinity slowly (k-CLIQUE is computable in time n^k, superpolynomial), only lower bounds below n^k matter, and the contradiction is less immediate than stated. This must be re-examined next round before drawing conclusions.
