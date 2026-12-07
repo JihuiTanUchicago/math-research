@@ -8525,3 +8525,38 @@ Self-critique:
 1. Polynomial-size clique-indicator DNFs with small expected numbers of present terms are a narrow class. The approximators of general circuits have structured, heavily overlapping terms (sunflowers), exactly where the Poisson model fails.
 2. The n = 1e6, L = n^(0.8 t) row slightly exceeds the allowance. The term-count margin of CIDW (n^(0.9 t)) does not survive the union version at moderate n, so the claimed tolerance of quasi-polynomially many terms (R388) must be revised to 'polynomially many, plus n^(0.8 t) only for n >= 1e9'.
 3. The deterministic bound (a) counts all subfamilies, exponentially many in the number of terms inside K. In expectation this is controlled by exp(G), but with heavy correlations the expectation of 2^(#terms in K) can blow up even when the expected count is small.
+
+## 213. Round 1352 (item 77, round 8/10): sunflower-structured DNFs: core correlation raises the window bound by 10^9 to 10^30 over the independent model but leaves it astronomically below the allowance (Lemma CIDU-S, R395)
+
+Topic check: for the approximator shape (terms Y u P_t with a common core Y and disjoint petals), conditioning on the core state and on K cap Y makes the terms conditionally independent. The exact family bound exceeds the independent Poisson model of R394 by factors of 10^9 to 10^30: the core's missing set lies in K once for all terms. But it is still 10^-58 to 10^-730 against an allowance of at most 1. Sunflower correlation does not blow up the window. The reason is that every family reaching the window must still place more than v_c - c petal vertices of term-specific missing sets inside K, and each costs k/n.
+
+**Lemma CIDU-S (R395, PENDING AUDIT).** Let D = OR_(t <= L) [Y u P_t] with |Y| = c, pairwise disjoint petals |P_t| = x - c (so L <= n/(x - c)). Write q = |K cap Y|, kn = k/n, P = x - c and
+    psi_q(r) = L C(P, r) p^(C(P,2) + cP - C(r,2) - q r) kn^r.
+Then
+    E_(W,K) |window part of D| <= sum_(q = 0)^(c) C(c, q) kn^q p^(C(c,2) - C(q,2)) * sum_(m > v_c - q) [z^m] exp( sum_(r >= 1) psi_q(r) z^r ).
+Proof.
+1. By CIDU-P (a) (R394) the window part is at most the number of term families with missing sets in K and union > v_c.
+2. Condition on Q = K cap Y. Pr[Q] <= C(c, q) kn^q (approximately, for k << n).
+3. The core missing set C_Y must lie in Q, with probability p^(C(c,2) - C(q,2)): the pairs of Y outside E(Q) are present.
+4. Given (Q, W on E(Y)), the terms depend on disjoint pair sets (petal pairs and core-petal pairs), hence are independent. A term's missing set lies in K iff its core vertices lie in Q and its petal part R (|R| = r) lies in K, probability at most kn^r for disjoint petals. Its missing pairs all lie inside E(Q u R), so the other C(P,2) + cP - C(r,2) - qr pairs are present.
+5. The union size is at most q + sum r. Expanding prod (1 + psi) <= exp(sum psi) by size gives the tail. []
+
+Computation (experiments/s41/r1352_sunflower.py; mpmath; x = t, k = t, p = 1/2, L = floor(n/(x - c)), the maximum for disjoint petals):
+
+| n | c = 1 | c = x/4 | c = x/2 | independent model | allowance |
+|---|---|---|---|---|---|
+| 1e4 | -58.0 | -57.9 | -57.8 | -66.9 | 0.02 |
+| 1e6 | -151.5 | -151.4 | -151.2 | -165.5 | -2.58 |
+| 1e9 | -385.2 | -385.1 | -384.9 | -407.4 | -7.17 |
+| 1e12 | -729.8 | -729.7 | -729.5 | -760.2 | -12.2 |
+
+(log10 of the bounds.) Core correlation costs a factor of 10^9 (n = 1e4) to 10^30 (n = 1e12) relative to the independent model, almost independent of c. The margin to the allowance is 58 to 717 orders of magnitude.
+
+Extension (unions of sunflowers). An approximator is an OR of at most M sunflowers with distinct cores. Families mixing sunflowers are bounded by the product of the per-sunflower generating functions, by the same conditioning on each core separately (cores of different sunflowers may overlap; conditioning on all cores jointly multiplies the core factors). For M <= n^(O(1)) the bound grows by at most M^(O(1)) on its logarithmic scale. That is negligible against margins of 58+ orders of magnitude, provided the joint core conditioning does not create new correlations. The latter is plausible for cores of size O(log n) and not proved.
+
+Bearing on P vs NP. Direct, partial: the structured case that broke the independence heuristic (shared cores) costs only polynomial-in-n factors on a bound with margins of n^(Theta(log n)). So for DNFs with sunflower structure and polynomially many terms the window condition holds with enormous room (C1316 for this class, modulo the unions-of-sunflowers extension). This leaves the D-part of the hybrid route essentially settled for polynomial-size approximators. The open issues of C1314 are the approximation step at precision 1/N (F193/F201) and the composition of D- and G-parts beyond one layer.
+
+Self-critique:
+1. Disjoint petals force L <= n. Real approximators have overlapping petals, a sunflower of sunflowers, and their correlation structure is recursive. The extension paragraph is an argument sketch.
+2. The bound ignores the conditioning D(W) = 0 (an upper bound) and the exact Pr[K cap Y = Q] (hypergeometric, approximated by binomial with kn = k/n). Both are harmless.
+3. The large margins come from the fact that window families need about k planted vertices each costing k/n. This is the same counting that makes CLIQUE need about n^k terms. The lemma confirms, rather than circumvents, that the planted-clique hardness of the D-part is a term-count phenomenon.

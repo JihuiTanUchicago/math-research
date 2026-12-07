@@ -588,3 +588,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1350: no new reference (inclusion-exclusion over unions; Janson-type second-moment quantities are the natural tool for C1316).
 
 - Harris, T. E., A lower bound for the critical probability in a certain percolation process, Proc. Cambridge Philos. Soc. 56 (1960) 13-20; Fortuin, C. M., Kasteleyn, P. W. and Ginibre, J., Correlation inequalities on some partially ordered sets, Comm. Math. Phys. 22 (1971) 89-103. Cited in round 1351 (correlation of small missing sets).
+
+- Round 1352: no new reference.

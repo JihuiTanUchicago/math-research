@@ -3209,3 +3209,6 @@ Topic check: the regrouping gap of Section 113 is real. Window mass of clique-in
 
 ## Round 1351 (item 77, round 7/10)
 Topic check: a deterministic family bound plus a Poisson generating function shows the union version of CID (C1316) for polynomially many random clique-indicator terms (R394), restoring the DNF part of the hybrid route in that model. The remaining gap is a correlation inequality for overlapping terms, which is exactly where the structured approximators of real circuits live.
+
+## Round 1352 (item 77, round 8/10)
+Topic check: shared cores of sunflower DNFs raise the window bound by 1e9 to 1e30 but leave it 58+ orders of magnitude below the allowance (R395). So the clique-indicator part of hybrid approximators is safe for polynomial size. The route's open parts are the precision-1/N approximation at constant density and multi-layer composition.

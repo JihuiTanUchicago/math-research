@@ -857,3 +857,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1350: R383 -> R393 (MU); F202 refutes the single-set form of R388; R388, R392 and C1315 (DNF part) now depend on C1316 (CIDU).
 
 - Round 1351: R393 -> R394 (CIDU-P); C1316 <= R394 + correlation inequality for overlapping terms; R388 and R392 restored in the Poisson model for polynomially many terms.
+
+- Round 1352: R393 + R394 -> R395 (CIDU-S); C1316 for sunflower DNFs (unions of sunflowers: sketch).
