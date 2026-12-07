@@ -8747,3 +8747,35 @@ Self-critique:
 1. The search may have missed results after 2016 on general negation-limited circuits. The 2016 'Testing k-monotonicity' paper still names Amano-Maruoka and Rossman 2015 as the two notable results, which is mild evidence that no general-circuit improvement existed by then.
 2. Rossman's lemma requires a balanced function and a product distribution. Our planted laws are not product, so R295's TV form (no coupling) is the relevant tool. The match of the amplification factors is exact, so nothing is gained or lost in the trade-off itself.
 3. C1317's candidate, Rossman's threshold-density theorem with growing k, concerns unbounded-depth monotone circuits but with precision o(1). Rossman's mNC^1 correlation bound gets precision n^(-1/2+eps) only by restricting depth. Whether unbounded depth admits any polynomially small precision for a CLIQUE-separated law is the open question, and it is close to the round-1252 obstacle in spirit (fine precision against unbounded depth).
+
+## 218. Round 1357 (item 78, round 3/10): what Rossman's o(1) must be for C1317; the approximation-method shape 'advantage <= delta(k) + size * eps_gate(k)' and the extraction it would need (R399)
+
+Topic check: the sources available by search (Rossman's lecture notes, the 2014 paper's abstract, Cavalar-Kumar-Rossman) give the shape of the bound but not the k-dependence of its o(1) term. The quoted (e/k)^k bound concerns CLIQUE's own error on negative instances, not the circuit's advantage. I could not fetch the full texts (web fetch is not approved in this session), so the k-dependence is not determined here. The reduction is precise, however: C1317 follows from any approximation-method theorem of the form 'advantage <= delta(k) + size * eps_gate(k)' with delta(k) <= (log n)^(-C) at some k = k(n) -> infinity and eps_gate(k) = n^(-omega(1)). Cavalar-Kumar-Rossman's n^(Omega(k)) bound for k <= n^(1/3 - o(1)), with random negative instances below the clique threshold, is of exactly this distributional type.
+
+What the sources show (round-1357 searches):
+- Rossman, CSC2429 Lecture 9 (2019): with negative instances N ~ G(n, p), p = n^(-2/(k-1)), P[N contains a k-clique] <= C(n,k) p^(C(k,2)) <= (e/k)^k < 3/4 (union bound). Hence P[k-CLIQUE(Y) = 1] + P[k-CLIQUE(N) = 0] > 5/4. Theorem 15: every monotone C has P[C(Y) = 1] + P[C(N) = 0] <= 1 + o(1) + size(C)/Omega(n^(k/4)).
+- Rossman, CSC2429 Lecture 8 (2019, constant k): approximators f satisfy Pr[f(Y) = 1] + Pr[f(N) = 0] <= 1 + o(1), so k-CLIQUE has correlation at most 1/2 + o(1) with any approximator.
+- Rossman, SIAM J. Comput. 43 (2014): average-case monotone complexity of k-CLIQUE is n^(k/4 + O(1)); the analysis uses quasi-sunflowers.
+- Cavalar, Kumar and Rossman, Algorithmica 84 (2022): via robust clique-sunflowers, an n^(Omega(k)) lower bound on the monotone circuit size of CLIQUE_(k,n) for all k <= n^(1/3 - o(1)), using negative instances G(n, p) below the k-clique threshold.
+
+**Observation R399 (PENDING AUDIT; reduction, no new theorem).** Suppose an approximation-method theorem gives, for a planted law Y (a uniformly planted k-clique, possibly on top of G(n, p)) and N ~ G(n, p) below the k-clique threshold, for every monotone circuit C:
+    P[C(Y) = 1] - P[C(N) = 1] <= delta(n, k) + size(C) * eps_gate(n, k).
+Then by PREC (R397), with f = k-CLIQUE (which separates Y from N with error eta <= (e/k)^k / 2) and S = 1/(2 eps_gate), every circuit computing k-CLIQUE with
+    t <= log2((1 - 2 eta) / (delta + 1/2)) ... more precisely t <= log2((1 - 2 eta)/(2 delta)) - 1   (taking size <= delta/eps_gate)
+negations has size > delta/((2t + 1) eps_gate). C1317 (t = C log log n, superpolynomial size) follows if, for some k = k(n) -> infinity:
+- (i) delta(n, k) <= (log n)^(-C) / 4, with C > 1/6;
+- (ii) delta(n, k)/eps_gate(n, k) = n^(omega(1)).
+For Cavalar-Kumar-Rossman-type bounds, (ii) holds with eps_gate = n^(-Omega(k)) for any k -> infinity. So everything hinges on (i): the k-dependence of the 'o(1)' (delta). The approximator's own error is plausibly small for large k, e.g. via the probability that N contains an approximator term (a clique of size about l) or via the closure/trimming losses. If delta(k) = 2^(-Omega(k)) or k^(-Omega(k)), then k = C' log log n gives (i) with C proportional to C'. That would make C1317, and a superpolynomial lower bound for CLIQUE with C log log n negations for any constant C, an extraction from existing proofs.
+
+Caution (why this is not claimed as a result).
+- (1) Amano-Maruoka's (1/6) log log n is itself an approximation-method bound with a planted/random flavour. If delta(k) decayed like 2^(-Omega(k)) with eps_gate = n^(-Omega(k)) for all k up to n^(1/3), the constant 1/6 would presumably not be the record for twenty years. Some term in delta must decay only slowly in k, or eps_gate must lose a factor like 2^(-k^2) or k^(-k) that kills superpolynomiality when k grows.
+- (2) In Rossman's threshold-density setting the size bound n^(k/4)/Omega(...) may hide constants depending on k (such as k^(-O(k)) from the quasi-sunflower lemma), which are harmless for constant k but matter when k grows.
+- (3) In Razborov's original analysis the positive-side error comes from the probability that a planted clique fails a plucked term, and the negative-side error from random colourings. The trade-off between l (term size), the plucking parameter and k produces exactly the log log n scale of Amano-Maruoka. Our delta(k) is likely of that type.
+So the honest status: C1317 reduces to an explicit question about the error terms of the approximation method with growing k. Answering it needs the full proofs (Rossman 2014, Cavalar-Kumar-Rossman 2022, Amano-Maruoka 2005), not available in this session beyond abstracts and lecture notes.
+
+Bearing on P vs NP. Re-targeting, made concrete: the first improvement beyond (1/6) log log n negations for general circuits would follow from a quantitative error analysis of known approximation-method proofs with growing k. This is a well-defined, modest, checkable target, far below P vs NP.
+
+Self-critique:
+1. This round produced a reduction, not a computation or lemma with new content. The rule 'every round produces a lemma, computation or F-entry' is met only formally (Observation R399).
+2. I may be underestimating the literature: improving Amano-Maruoka's constant via better sunflower bounds may already have been done, for example as a remark in Cavalar-Kumar-Rossman or later work. The round-1356 searches did not show it, but they were not exhaustive.
+3. The next round should reconstruct the approximation-method error terms at small parameters by computation (an exact Razborov-type bookkeeping for given k, l, plucking threshold), to estimate delta(k) and eps_gate(k) directly instead of relying on unavailable full texts.

@@ -3224,3 +3224,6 @@ Topic check: the precision/negation trade-off (Lemma PREC, R397) shows the B' ta
 
 ## Round 1356 (item 78, round 2/10)
 Topic check: the precision/negation mechanism is Rossman's negation lemma (CCC 2015), which gives (1/2 - eps) log n negations for NC^1. For general circuits the record found is still Amano-Maruoka's (1/6) log log n. C1317 is the unbounded-depth analogue of Rossman's result and would be new.
+
+## Round 1357 (item 78, round 3/10)
+Topic check: C1317 reduces to one quantitative question, how the o(1) error term of approximation-method bounds decays as k grows (R399). The available sources give the bound's shape but not this k-dependence. That Amano-Maruoka's 1/6 has stood since 2005 suggests the decay is slow, so next round reconstructs the error terms by computation.

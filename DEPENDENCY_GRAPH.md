@@ -867,3 +867,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1355: R295 + R337 -> R397 (PREC); C1317 + R397 -> superpolynomial lower bound for k-CLIQUE with C log log n negations (C > 1/6), a re-targeted milestone below B'.
 
 - Round 1356: R397 = Rossman's negation lemma in TV/slice form (R398); C1317 sits between Amano-Maruoka and Rossman 2015 on the trade-off.
+
+- Round 1357: R397 + (approximation-method bound with delta(k) <= (log n)^(-C), eps_gate = n^(-omega(1))) -> C1317 (R399).
