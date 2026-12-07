@@ -8718,3 +8718,32 @@ Self-critique:
 1. The claim that C log log n negations with C > 1/6 would be new relies on my reading of the literature. Later negation-limited lower bounds for CLIQUE (beyond Amano-Maruoka) may exist; a literature check is needed before claiming novelty (next round, web search allowed).
 2. Rossman's o(1) term comes from the probability that negative instances contain k-cliques and from other approximation errors. Its quantitative form as k grows is unknown to me. It may be inherently k-dependent (e.g. (e/k)^k from the union bound in his Lemma 1), which would help.
 3. PREC is bookkeeping, already implicit in R295/R364. Its value is the explicit table, which shows that the program's choice of the B' scale was the hardest possible point on the curve.
+
+## 217. Round 1356 (item 78, round 2/10): literature check of negation-limited lower bounds; PREC is a known mechanism (Rossman's negation lemma), C1317 remains new for general circuits (R398)
+
+Topic check: the precision/negation mechanism of PREC is known. Rossman (CCC 2015) proves the same amplification (1/2 + delta hard for monotone circuits implies 1/2 + (2^(t+1) - 1) delta hard with t negations) under product distributions via Holley's coupling, and uses it to get NC^1 lower bounds with (1/2 - epsilon) log n negations. For general (unbounded-depth) circuits computing a single-output monotone function such as CLIQUE, the record found is still Amano-Maruoka's (1/6) log log n. Multi-output functions are covered by Jukna's log n - 16 log log n. So C1317 would be new for general circuits and single-output CLIQUE, and PREC is recorded as a rediscovery of Rossman's lemma in the TV/slice form.
+
+Literature found (web search, round 1356; statements as shown in the sources):
+- Amano, K. and Maruoka, A., SIAM J. Comput. 35 (2005) 201-216: if a circuit with at most floor((1/6) log log m) negation gates detects cliques of size (log m)^(3 (log m)^(1/2)) in m-vertex graphs, it has at least 2^((1/5)(log m)^((log m)^(1/2))) gates (abstract). Worst case, general circuits, single output.
+- Rossman, B., Correlation bounds against monotone NC^1, CCC 2015 (LIPIcs 33, 392-411): under any product distribution, if a balanced monotone f is 1/2 + delta hard for monotone circuits of given size and depth, then f is 1/2 + (2^(t+1) - 1) delta hard for circuits with t negations (Holley's monotone coupling). Correlation bounds against mNC^1 then give lower bounds for NC^1 circuits with (1/2 - epsilon) log n negations, improving the (1/6) log log n record. Restricted to depth O(log n).
+- Jukna (as cited in the 2014 paper 'Depth lower bounds against circuits with sparse orientation', arXiv 1404.7443): superpolynomial lower bound against circuits with log n - 16 log log n negations for multi-output functions.
+- Guo, S. and Komargodski, I., Negation-limited formulas (ECCC TR15-026): average-case lower bounds for polynomial-size formulas with n^(1/2 - o(1)) negations, using Rossman's monotone formula bound. Formulas only.
+- Guo, S., Malkin, T., Oliveira, I. C. and Rosen, A., The power of negations in cryptography (TCC 2015; ECCC TR15-008): negation complexity of cryptographic primitives (e.g. pseudorandom functions need log n - O(1) negations); not a circuit-size lower bound for CLIQUE.
+
+Placement on the PREC table (Section 216):
+- Amano-Maruoka: t = (1/6) log log n, general circuits, worst case.
+- Rossman 2015: t = (1/2 - epsilon) log n, but only NC^1 (depth restriction), uniform/product distributions; precision n^(-1/2 + epsilon) against mNC^1. This is the 'eps = n^(-1/2)' row of the table, realised for depth-restricted circuits.
+- Jukna: t = log n - 16 log log n, multi-output functions.
+- The route's B' target: t = log2 N - O(log log n) with N = C(n,2), general circuits, single output, an average-case planted law.
+
+**Observation R398 (PENDING AUDIT; literature placement).**
+- (a) PREC (R397) is the TV/slice form of Rossman's negation lemma (CCC 2015). The amplification factor 2^(t+1) - 1 is the same; R295/R337 need no coupling and no product distribution, which is useful for the non-product planted law.
+- (b) For general circuits computing single-output CLIQUE, no bound beyond Amano-Maruoka's (1/6) log log n was found. C1317 (precision (log n)^(-C), C > 1/6, against superpolynomial-size monotone circuits on a CLIQUE-separated law) would therefore improve the state of the art for general circuits. Rossman's NC^1 result shows that (1/2) log n is achievable once a matching monotone correlation bound exists in a restricted class.
+- (c) The natural general-circuit analogue of Rossman's approach is exactly C1317 with precision n^(-1/2 + epsilon): an average-case monotone lower bound against all polynomial-size (not just log-depth) monotone circuits under a distribution separated by an NP function.
+
+Bearing on P vs NP. Calibration and re-targeting: the program's slice mechanism is standard (Rossman 2015). Its new ingredient would be an average-case monotone bound against unbounded-depth circuits. The realistic next target (C1317) sits strictly between Amano-Maruoka (general circuits, (1/6) log log n) and Rossman 2015 (NC^1, (1/2) log n).
+
+Self-critique:
+1. The search may have missed results after 2016 on general negation-limited circuits. The 2016 'Testing k-monotonicity' paper still names Amano-Maruoka and Rossman 2015 as the two notable results, which is mild evidence that no general-circuit improvement existed by then.
+2. Rossman's lemma requires a balanced function and a product distribution. Our planted laws are not product, so R295's TV form (no coupling) is the relevant tool. The match of the amplification factors is exact, so nothing is gained or lost in the trade-off itself.
+3. C1317's candidate, Rossman's threshold-density theorem with growing k, concerns unbounded-depth monotone circuits but with precision o(1). Rossman's mNC^1 correlation bound gets precision n^(-1/2+eps) only by restricting depth. Whether unbounded depth admits any polynomially small precision for a CLIQUE-separated law is the open question, and it is close to the round-1252 obstacle in spirit (fine precision against unbounded depth).

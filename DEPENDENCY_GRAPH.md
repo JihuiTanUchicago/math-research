@@ -865,3 +865,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1354: item 77 closed; chain milestone B' <= (H1) + C1313 + R295 + R337 + R364 + R385, C1313 <= C1314 + R387 + window bounds; item 78 reconsiders the planted distribution (R295 requirements).
 
 - Round 1355: R295 + R337 -> R397 (PREC); C1317 + R397 -> superpolynomial lower bound for k-CLIQUE with C log log n negations (C > 1/6), a re-targeted milestone below B'.
+
+- Round 1356: R397 = Rossman's negation lemma in TV/slice form (R398); C1317 sits between Amano-Maruoka and Rossman 2015 on the trade-off.

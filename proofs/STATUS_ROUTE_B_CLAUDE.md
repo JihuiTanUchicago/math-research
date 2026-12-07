@@ -3221,3 +3221,6 @@ Topic check: item 77 cleared the clique-indicator parts of hybrid approximators 
 
 ## Round 1355 (item 78, round 1/10)
 Topic check: the precision/negation trade-off (Lemma PREC, R397) shows the B' target of precision 1/N is the hardest point on the curve. Precision (log n)^(-C) at superpolynomial size would already beat the known (1/6) log log n negations for CLIQUE. Item 78 re-targets to quantifying Rossman's threshold-density theorem with k growing (C1317).
+
+## Round 1356 (item 78, round 2/10)
+Topic check: the precision/negation mechanism is Rossman's negation lemma (CCC 2015), which gives (1/2 - eps) log n negations for NC^1. For general circuits the record found is still Amano-Maruoka's (1/6) log log n. C1317 is the unbounded-depth analogue of Rossman's result and would be new.
