@@ -3194,3 +3194,6 @@ Topic check: the window mass of m - A is controlled by approximation errors at p
 
 ## Round 1346 (item 77, round 2/10)
 Topic check: on the top window CID tolerates quasi-polynomially many clique-indicator terms (R388), so term count is not what blocks the approximation route. The blocks are constant per-gate error at constant density (F193) and counting gates, which have no DNF approximation (F201). The route needs hybrid approximators (C1314), the C1305 structure with explicit window criteria.
+
+## Round 1347 (item 77, round 3/10)
+Topic check: composing a clique-indicator DNF with a count threshold splits the tail exactly into a tilted CIDW part and a cross term (Lemma PROD, R389). The cross term's trivial bound is too weak by a factor of about n, so its cancellation (C1315) is the first concrete composition obstacle for hybrid approximators.

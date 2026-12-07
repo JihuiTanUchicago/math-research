@@ -847,3 +847,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1345: R370 + R377 + R383 + R385 -> R387 (WERR); C1313 <= (approximator A with errors polylog/N under both laws) + (window bound for A, e.g. CID R314); F200.
 
 - Round 1346: R314 + R385 -> R388 (CIDW, conditional on the Section 113 regrouping); C1314 + R387 + R388 + R383 -> C1313; F201.
+
+- Round 1347: R370 + R377 -> R389 (PROD); C1314 <= ... + C1315 (cross term) + CIDW on edge-count slices.

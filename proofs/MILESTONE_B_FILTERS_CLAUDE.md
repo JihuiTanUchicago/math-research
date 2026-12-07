@@ -8333,3 +8333,40 @@ Self-critique:
 1. CIDW transfers a one-sided missing-set bound to the signed window. The bracketed caveat (regrouping between missing sets and U-layers) is exactly the gap Section 113 left open, so CIDW is conditional on it.
 2. The sunflower term count (l log l)^l is a heuristic scale for one approximator level. Composite approximators through s gates may need larger l, and term counts compound.
 3. C1314 is close to C1305, which item 74 already found hard (F194: unbounded activity). The window criterion does not obviously help with the composition of count-threshold parts through H.
+
+## 208. Round 1347 (item 77, round 3/10): composition of a clique-indicator DNF with a count threshold (Lemma PROD, R389): a tilted part and a cross term; the cross term needs cancellation (C1315)
+
+Topic check: for A = D AND G (and D OR G = D + G - D G) the tail splits exactly into two parts. The first is D's tail under the measure tilted by G at the base graph; this tilted measure is a mixture of edge-count slices, so CIDW-type bounds apply slice by slice. The second is a cross term Tail(D (G(W + E(U)) - G(W))). The trivial TAILF bound on the cross term is k^(v_0) k^2/sigma_G, of order polylog/n, too weak by a factor of about n for precision 1/N, so cancellation is needed there (C1315). Exhaustive n = 7 data show no creation of tail mass beyond |Tail D| + |Tail G|, but n = 7 cannot test the 1/N scale.
+
+**Lemma PROD (R389, PENDING AUDIT; exact identities).** For Boolean D, G on the edges and Tail = Tail_(v_0) of U -> E_W f(W + E(U)) over subsets U of a fixed K:
+    Tail(D G) = Tail^(G)(D) + Tail(D . dG),   Tail(D v G) = Tail(D) + Tail(G) - Tail(D G),
+where:
+- Tail^(G)(D) is the tail of U -> E_W[D(W + E(U)) G(W)], i.e. D's tail under the unnormalised measure G(W) dP(W);
+- dG(W, U) = G(W + E(U)) - G(W).
+If G = [|X| >= theta] (edge count), the tilted measure is a mixture over edge-count slices |W| = j >= theta. On each slice W is uniform among graphs with j edges, an exchangeable law to which NEWTON' (R377) applies. VSPEC's product-measure formula holds only approximately there (slices versus G(n, j/N)). Moreover:
+    |Tail(D . dG)| <= B(k, v_0) max_(U subset K) Pr_W[dG(W, U) != 0] <= B(k, v_0) C(k, 2)(1 - p) max_j Pr[|W| = j] = O(k^(v_0 + 2) / sqrt(N)),
+from TAILF (R370) and the local limit law of the edge count.
+Proof. Pointwise D(W + E(U)) G(W + E(U)) = D(W + E(U)) G(W) + D(W + E(U)) dG(W, U), and Tail is linear in the profile. The OR identity is pointwise. For the bound, dG != 0 requires the edge count to lie in a window of length at most |E(U) - W| <= C(k, 2) below theta. []
+
+Computation (experiments/s41/r1347_product.py; exhaustive, n = 7, all 2^21 graphs, p = 1/2, K = all vertices; D an OR of 3, 6 or 10 K_4 indicators on random 4-sets; G = [edge count >= theta], theta near the median):
+
+| D terms | theta | v_0 | Tail D | Tail G | Tail DG | T1 (tilted) | T2 (cross) | Tail D v G |
+|---|---|---|---|---|---|---|---|---|
+| 6 | 12 | 4 | -0.647 | -1.737 | -0.497 | -0.396 | -0.101 | -1.887 |
+| 6 | 12 | 5 | -2.924 | -0.132 | -2.749 | -0.442 | -2.307 | -0.308 |
+| 10 | 12 | 5 | -3.740 | -0.132 | -3.507 | -0.420 | -3.087 | -0.365 |
+| 3 | 10 | 4 | +0.026 | -0.391 | +0.039 | -0.149 | +0.187 | -0.404 |
+| 3 | 10 | 5 | -1.567 | +1.594 | -1.560 | -0.946 | -0.614 | +1.587 |
+
+The OR identity checks exactly. In all cases |Tail(DG)| <= |Tail D| + |Tail G|, so no new tail mass is created. At v_0 = 5 the cross term T2 carries most of Tail(DG): at this n, planting affects D and G jointly through the same few pairs. n = 7 is far too small to separate the 1/N scale, so this is an algebraic check, not evidence for the asymptotic bound.
+
+**Conjecture C1315 (cross-term cancellation).** For D an OR of at most n^(0.8 t) clique indicators and G a threshold of a bounded-span count statistic with a local limit law at scale sigma_G, at planted size k in [t, (1 + epsilon) t]:
+    |window(D . dG)| <= polylog (1 + Delta I(D G))/N.
+Heuristic support: dG(W, U) depends on U only through the count shift, a low-span smooth function (PROJ, R382). Its product with D's high-span part should inherit D's window bound times the local density of G's statistic, i.e. CIDW times O(k^2/sigma_G). That would be smaller than CIDW alone. Proving it needs the product structure of the Fourier convolution at the window, which is not done here.
+
+Bearing on P vs NP. Direct, partial: one composition step of C1314 (D with G) reduces exactly to a tilted CIDW bound plus a cross term. The cross term is where low-span counting meets high-span clique structure, and its required cancellation (C1315) is the first concrete composition obstacle of the hybrid approximation route.
+
+Self-critique:
+1. The tilted measure is a mixture of edge-count slices, not a product measure. CIDW (R388) was derived for G(n, p'), and on slices the missing-set probabilities change by factors (1 + O(k^2/N)), presumably harmless but unchecked.
+2. The trivial bound on the cross term, O(k^(v_0 + 2)/sqrt(N)), is about polylog/n against the needed polylog/N. The heuristic for C1315 relies on CIDW being small, which holds only for D with at most n^(0.9 t) terms.
+3. Only one composition (AND or OR of one D and one G). Circuits compose many such parts, and C1314's H may iterate the cross term, which is the depth question of Section 187 in a new form.
