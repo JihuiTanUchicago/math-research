@@ -884,3 +884,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1365: R377 + R385 + R406 -> R407 (MDW): min-degree floor is low-layer; C1313 safe for it; F207 affects only PREC (negation counts), not the B' chain. Thread C of item 79 closed.
 - Round 1366: R406 + C1319 -> R408 (DC1): degree-corrected planting lowers the floor by about 10x; residual second-order (dispersion, triangles); C1319 continues (moment-matching depth).
 - Round 1367: R408 -> R409 (MOM, calibration); F208 (codegree-tilted triangle correction compresses degree profiles); C1319 refined to C1319' (star-law matching); Thread B pauses, Thread A next.
+- Round 1368: R400 + R402/R403 + ALWZ robust sunflowers -> R410 (QSF-ACC, OBST); F209: edge-coordinate robust sunflowers with union bounds fail at threshold density; C1317 now routed through vertex-level (clique-)sunflowers.

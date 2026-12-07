@@ -9234,3 +9234,50 @@ Self-critique:
 1. The null control uses resampling of uniformly random pairs; Yc changes pairs concentrated at K, so the noise of local statistics (max over vertices) may differ; a control with resampling concentrated on a random k-set would be a tighter calibration.
 2. Sum of squared codegrees is shifted by 0.0146 sd at n = 200 under Yc, the largest global shift, and was not targeted by Yc2; part of the max-codegree residual may be this global effect rather than a tail effect.
 3. Yc2 combined two corrections at once; their separate effects were not isolated (the variance restore alone might lower the extremes), so F208 is attributed to the tilt by the sign argument, not by a separate run.
+
+
+## Section 229 (round 1368, item 79 round 4/10, Thread A starts): explicit robust-sunflower accounting at threshold density (R410) and the edge-coordinate obstruction (F209)
+
+Setting (C1317, one-sided). X = G(n, p), Y = X + K_k (dominated, R400), p = n^(-2/(k-1)) (Rossman's threshold density), growing k. Approximators: ORs of at most L clique indicators [K_A], |A| <= l; as monomials in edge variables they are sets of w = C(l,2) edges.
+
+Spread lemma used (stated, not reproved). Robust sunflower lemma of Alweiss, Lovett, Wu and Zhang (STOC 2020): every w-set system of size at least (log w)^w (log log w log(1/beta)/alpha)^(O(w)) contains an (alpha, beta)-robust sunflower. We write the O(w) exponent as c w with an unspecified constant c >= 1 (the computation uses c = 1 and c = 2), and take alpha = p (the edge measure of X). Robustness means: for the kernel K0 and petals F_i, P_(R ~ alpha-biased)[some F_i \ K0 is contained in R] > 1 - beta.
+
+Lemma QSF-ACC (R410). Let m be a monotone circuit of size S and A~ its approximator built gate by gate (OR gates: union, then pluck robust sunflowers to their kernels until at most L terms remain, L = L(w, alpha = p, beta); AND gates: pairwise unions, discard unions with more than l vertices). Then
+  adv(m) <= adv(A~) + S [ 2 L beta + L^2 q_Y(l) ],
+  q_Y(l) = max_(l < x <= 2l) P_Y[K_x on a fixed x-set] = max_x sum_j hyp(j; x, k, n) p^(C(x,2) - C(j,2)),
+  adv(A~) <= L max_(x <= l) (P_Y[K_x on a fixed x-set] - p^C(x,2)) (union bound; HARRIS R402/R403 improves this for independent and single-sunflower terms).
+Proof. Standard approximation-method bookkeeping, one-sided: adv(m) = E_Y m - E_X m; E_X m >= E_X A~ - (false positives of A~ under X) and E_Y m <= E_Y A~ + (false negatives under Y). A pluck creates a false positive only when the kernel is present and no petal is, probability at most beta under X (independence of the kernel's edges from the petals' remaining edges); at most 2L plucks per OR gate. A discarded union creates a false negative under Y only if its x-clique (l < x <= 2l) is present, at most L^2 unions per AND gate. Under the dominated law the remaining errors (false negatives under X, false positives under Y) only help the inequality.
+
+Computation (experiments/s41/r1368_qsf_accounting.py; beta solved from beta = target/(4 S L) with L depending on log(1/beta); target (log n)^(-1/2), i.e. C = 1/2 > 1/6):
+
+(a) S = n^(ln n), best l:
+
+| k | n | p | c | best l | eps_AND = S L^2 q_Y | eps_adv |
+|---|---|---|---|---|---|---|
+| ln n = 44 | 2^64 | 0.127 | 1 | 2 | 2.3e860 | 7.6e-32 |
+| (ln n)^2 = 1967 | 2^64 | 0.956 | 1 | 2 | 1.7e861 | 1.0e-30 |
+| n^(1/4) = 65536 | 2^64 | 0.9986 | 1 | 2 | 1.8e861 | 3.4e-29 |
+(c = 2 is worse by about 1e7 in each row.)
+
+(b) the largest gate count for which the AND-gate union bound stays below the target, ln S_max (best l):
+
+| k | n = 2^64 | n = 2^256 | n = 2^1024 |
+|---|---|---|---|
+| ln n/ln ln n | +1.4 (c=1), -24 (c=2) | +2.2, -27 | -55, -90 |
+| ln n | -3.8, -14 | -4.8, -15 | -38, -48 |
+| (ln n)^2 | -5.0, -9.9 | -6.1, -11 | -60, -65 |
+
+Negative ln S_max means the bound fails already for a single gate. The best l is always 2.
+
+Corollary OBST (edge-coordinate obstruction, proved). In edge coordinates L >= (1/p)^(c C(l,2)) while 1/q_Y(l) <= (1/p)^(C(l+1,2)) (the x = l+1 clique with j = 0), so S L^2 q_Y(l) >= S (1/p)^(2c C(l,2) - C(l+1,2)) = with exponent 2c C(l,2) - C(l+1,2) = l((2c - 1/2) l - (2c + 1/2))/2 is >= 0 for c >= 1 and l >= 3, and for l = 2 the term count bound is O(1) so the approximators are too weak to stay below the planted clique's own indicators. Hence the union-bound version of the robust-sunflower method in edge coordinates cannot give any superconstant S at threshold density, whatever k.
+
+F209 (recorded in FAILED_APPROACHES.md). Robust-sunflower approximation in edge coordinates with per-gate union bounds at threshold density (Thread A, first attempt). The factor (1/alpha)^(c w) of the robust sunflower bound, with alpha = p and w = C(l,2), squared by the AND-gate union bound, always exceeds the 1/q_Y gain from discarding cliques of size l + 1 to 2l. This sharpens F204/F205: the failure is not the petal count of classical plucking but the edge-coordinate spread parameter.
+
+Way forward for Thread A. Work in vertex coordinates: families of vertex sets A (|A| <= l) with the event 'K_A present', where the relevant spread is p^(C(|A|,2)) per vertex set. Cavalar, Kumar and Rossman (Algorithmica 2022) introduce robust clique-sunflowers and obtain an n^(Omega(k)) monotone lower bound for CLIQUE for all k <= n^(1/3 - o(1)); a clique-sunflower bound whose size grows like (stuff)^l rather than (1/p)^(c C(l,2)) is what the accounting needs. Next round: state the vertex-level spread condition we need, derive what term-count bound L_v(l, p, beta) makes S L_v^2 q_Y(l) <= target for S = n^(ln n), and compare with what is plausible for clique-sunflowers (without claiming their exact bound, which we have not read).
+
+Bearing on P vs NP. Structural: identifies why the robust-sunflower method in its plain (edge) form cannot reach threshold-density, growing-k precision bounds, and points Thread A at clique-sunflowers in vertex coordinates.
+
+Self-critique:
+1. The ALWZ bound is used in the form of the search abstract, with the O(w) constant written as c w; if the true dependence on 1/alpha is weaker than (1/alpha)^(c w) (for instance only through log(1/beta)/alpha inside a base raised to w with a small constant), OBST's exponent comparison changes; the c = 1 rows are the optimistic case and still fail.
+2. The AND-gate union bound over L^2 pairs is the crude step that F204 already flagged; a Harris-type or conditioning argument at AND gates (as HARRIS did for the approximator advantage) might avoid squaring L, and OBST does not rule that out.
+3. q_Y(l) uses fixed vertex sets; discarded unions are not arbitrary sets but unions of two approximator terms, whose overlap structure could be exploited (the overlapping cases have fewer new edges and larger probabilities, so this cuts the wrong way for the obstruction, but it was not computed).

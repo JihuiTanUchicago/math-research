@@ -3257,3 +3257,6 @@ Topic check: a degree-corrected planted clique keeps the CLIQUE_k separation and
 
 ## Round 1367 (item 79, round 3/10)
 Topic check: after calibrating the estimator, the degree-corrected planted law's only real residuals are extremes of local profiles (about 6e-3 at n = 200); global counts are matched to 0.015 sd (R409). Correcting the triangle mean by tilting edge additions makes the extremes worse (F208), so the right target is matching per-vertex star laws (C1319'). Thread B pauses; Thread A (C1317) starts next.
+
+## Round 1368 (item 79, round 4/10)
+Topic check: the robust-sunflower approximation method, written out with explicit errors at threshold density, fails in edge coordinates for every k because the spread factor (1/p)^(c C(l,2)), squared at AND gates, beats the gain from discarding larger cliques (R410, F209). C1317 therefore has to go through vertex-level clique-sunflowers (Cavalar-Kumar-Rossman) or avoid the AND-gate union bound.

@@ -620,3 +620,8 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1366: no new reference.
 
 - Round 1367: no new reference.
+
+- Alweiss, R., Lovett, S., Wu, K., Zhang, J., Improved bounds for the sunflower lemma, STOC 2020 (doi 10.1145/3357713.3384234): robust sunflower lemma, a w-set system of size >= (log w)^w (log log w log(1/beta)/alpha)^(O(w)) contains an (alpha, beta)-robust sunflower. Used in round 1368 (R410).
+- Cavalar, B. P., Kumar, M., Rossman, B., Monotone circuit lower bounds from robust sunflowers, LATIN 2020 (LNCS 12118, 311-322) and Algorithmica 84 (2022) 3655-3685: exp(n^(1/2 - o(1))) monotone lower bound for an explicit function; robust clique-sunflowers give n^(Omega(k)) for CLIQUE for all k <= n^(1/3 - o(1)). Cited in round 1368 as the vertex-level direction.
+- Li, X., Lovett, S., Zhang, J., Sunflowers and quasi-sunflowers from randomness extractors, APPROX-RANDOM 2018, LIPIcs 116, 51:1-13. Cited in round 1368 (quasi-sunflower background).
+- Rossman, B., The monotone complexity of k-clique on random graphs, SIAM J. Comput. 43 (2014) 256-279 (quasi-sunflowers; threshold density). Cited in round 1368.

@@ -1226,3 +1226,7 @@ Claim refuted: the density-matched law G(n, p - d*) + K_k has no monotone precis
 
 ## F208 (round 1367): triangle-mean correction by codegree-tilted edge additions (C1319)
 Idea: in the degree-corrected planted law Yc, remove the triangle excess by adding the outside edges preferentially to low-codegree pairs (plus per-vertex randomised deletion rates). Result: the triangle shift falls from 0.0096 to 0.0021 null sd, but min degree, max degree, max codegree, min codegree and max local triangles advantages nearly double at n = 200 (0.0063 to 0.0112 for min degree; noise 1.5e-3 to 4e-3). Mechanism: low-codegree pairs join low-degree vertices, compressing the degree profile. Lesson: match per-vertex star laws (tails), not global moments. Section 228; experiments/s41/r1367_yc2.py.
+
+
+## F209 (round 1368): robust-sunflower approximation in edge coordinates with per-gate union bounds at threshold density (C1317)
+Idea: Razborov-style approximators (ORs of clique indicators of size <= l), plucking (p, beta)-robust sunflowers of the edge sets (ALWZ bound), per-gate union bounds. Failure: the bound's factor (1/p)^(c C(l,2)), squared over the L^2 unions at an AND gate, exceeds the 1/q_Y gain (1/p)^(C(l+1,2)) from discarding larger cliques whenever c >= 1 and l >= 3, so no superconstant circuit size is covered (computed ln S_max <= 2.2 for k = ln n/ln ln n, ln n, (ln n)^2 at n = 2^64..2^1024). Lesson: use vertex-level (clique-)sunflowers or avoid squaring L at AND gates. Section 229; R410.
