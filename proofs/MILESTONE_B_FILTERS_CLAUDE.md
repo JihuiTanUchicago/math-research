@@ -5125,3 +5125,26 @@ absent (probability (1 - p') a^2), every triangle inside K gives an all-heavy se
 minimal-repair event these terms matter only when no smaller repair exists (in F182's example, only when W is triangle-free), but this
 has not been proved in general. Status: R331 is restricted to the single-heavy-pair case (minimal-repair event); the multi-heavy case
 is open (C1271).
+
+## 132. Round 1272 (item 69): classification of minimal repairs with heavy pairs (Lemma MH, R332)
+Setting: D a monotone DNF with term support <= s, heavy pairs H (degree > d), light pairs (degree <= d); minimal-repair event of Section 121.
+For a heavy pair h let R_h = OR{ t - h : h in t } (full residual, any pairs) and eta_h = Pr_W[R_h(W - h) = 0]. Let P be the heavy pattern.
+Lemma MH (registered as R332). (a) Every minimal repair U inside K of W (with D(W) = 0) is of exactly one of three kinds:
+  (i) U = {endpoints of h} for an absent heavy pair h inside E(K) with R_h(W) = 1;
+  (ii) |U| >= 3 and E(U) contains an absent heavy pair h; then every absent heavy pair h inside E(U) has R_h(W) = 0;
+  (iii) E(U) contains no absent heavy pair; then U is a minimal repair of the light DNF D^P (pair-degree <= d).
+(b) Consequently Pr[B'_{3v}(D)] <= Pr[kind (i) union >= v] + a^2 (1 - p') sum_{h in H} eta_h + E_P Pr[B'_v(D^P) | P],
+where the first term is the single-heavy case (R331, minimal-repair event) and the last is bounded by Theorem PDB (R329) for every P.
+Proof. (a) If U contains the endpoints of an absent heavy pair h with R_h(W) = 1, then some term t through h has t - h inside W, so
+{endpoints of h} is a repair inside U; minimality forces U = {endpoints of h}: kind (i). Otherwise either some absent heavy pair lies
+inside E(U) (then all of them have R_h(W) = 0: kind (ii)), or none does: then adding E(U) switches on no heavy pair, D(W + E(U')) =
+D^P(W + E(U')) for all U' inside U, and U is a minimal repair of D^P: kind (iii). (b) The union of minimal repairs splits by kind; if it
+has >= 3v vertices one of the three unions has >= v. Kind (ii) requires an absent heavy pair inside E(K) with failing full residual:
+probability <= sum_h a^2 (1 - p') eta_h (h inside K and absent are independent of the residual pairs; the residual excludes h). []
+Calibration. F182's DNF: e0 is heavy with R_{e0} = 'triangle exists', eta_{e0} = exp(-Omega(n^2)); triangle pairs are heavy with residuals
+containing e0 AND (two pairs), failing with probability about 1 - p'^3 (n - 2)... = (1 - p'^3)^(n-2) up to the e0 factor: all eta_h are
+exponentially small, so kind (ii) is negligible, as the true answer requires. Limitation: a heavy pair of moderate degree (d < deg(h) <=
+C log n) can have eta_h of order n^(-O(1)) or larger, and the sum over up to N^c such pairs may not be small; raising d to C log n makes
+eta_h small for spread residuals but then R329's exponent v_0 / (s(1 + C(s,2) d)) degrades to O(1 / log n). So Lemma MH settles (H2) for
+bounded-support DNFs whose heavy pairs have rich residuals (sum_h eta_h <= n^(-epsilon) kappa^(-2)), up to the BK step of R331.
+Bearing: direct. The multi-heavy case (C1271) is reduced to residual richness; the moderate-degree regime remains (C1272).

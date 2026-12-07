@@ -750,3 +750,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R330 <- case split on a kernel pair + R329; (H2) for bounded-support DNFs <- R329 + R330 + C1270.
 - R331 <- conditioning on the heavy pattern + Janson + Harris + BK-type step + spanning trees; (H2) for bounded-support DNFs <- R329 + R331 (constant threshold d).
 - Audit run 82: R328/R329 deduction repaired (split at n^(1/8)); C1265 false; R331 restricted (single heavy pair, minimal-repair event); F184.
+- R332 <- minimality case analysis + R329 + R331; (H2) for bounded-support DNFs with rich heavy residuals; open C1272 (moderate-degree heavy pairs).
