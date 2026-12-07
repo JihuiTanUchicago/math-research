@@ -2691,3 +2691,61 @@ time).
 
 Verdict. R413: second AI audit: no gap found (two exceptions noted). R414, R416, R417, R418, R420: second AI audit: no
 gap found. R415 (ii): overstated (MINOR). C1322': false, counterexample given. Added: W_j <= 3.
+
+
+## Pass of run 99 (2026-12-07): Sections 240 to 246 (rounds 1379 to 1385)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md lines 9692 to 9926 at commit 0928abb (R421 to R428, F216, C1323, C1323',
+C1324). Read completely. Method: every proved statement rederived by hand; exact tables recomputed with an independent
+script (Decimal, no mpmath); identities and bounds tested by brute force.
+
+Findings by lemma.
+- Section 240 (1) (C1322' search). ERROR in the numerical conclusion. The instance R = x_5 OR (x_0 AND x_1), q = 0.98 is
+  confirmed (charges -0.3137, -0.3137, +0.6663 times max a/q, ratio 1.2937). But 'C1322' holds with C = 2 on everything
+  tested' fails inside the tested class: two disjoint ANDs of width 3, q = 0.99, signal on one AND: ratio 2.911; width 4,
+  q = 0.995: 3.921; width 2, q = 0.99: 1.960. This is the tribes mechanism of run 98 (ratio w m/(2 (m - 1))). The later
+  sections keep C1322' as 'open' (244.1, 245.3, OPEN_PROBLEMS lines 946, 947). No proved statement depends on it.
+- Lemma RA (R421). OK. rho(x) = E_j[p^(-C(j,2))] - 1 with j hypergeometric: P_Y[K_S] = E[p^(C(x,2) - C(j,2))]. All 30
+  table entries reproduced. (i) j = 2 domination: confirmed at k about ln n (ratio to C(x,2)(k/n)^2 (1/p - 1) within 4% up
+  to x = 3k/4); it fails at n = 60, 120 (x = 4: 1.05 against 0.25), which the text does not claim. (ii) rests on R420 (i)
+  (flat OR only, run 98) and on the mediant step. MINOR, repaired: the mediant bound a/q(OR) <= max_t rho_t is now proved
+  for pairwise edge-disjoint terms (annotation); open for overlapping terms (no violation in 300 exact instances, n = 6).
+- Section 241, F216, Lemma GROUP (R422). OK. sum q Inf for MAJ_J at 1/2 = J C(J-1,(J-1)/2)/2^J (0.5, 0.75, 0.9375,
+  1.2305). Table reproduced by rerunning r1380_duplicates.py; the value 0.00201 for (J, m) = (2, 1) rederived by hand
+  ((1/3)(P_Y[g]P_Y[h] - 1/4) with q_h = 1/2). Quotient-game property of the Owen value: standard. MINOR: the dummy
+  property needs formal independence of R' from y_d (annotation).
+- Lemma CORR (R423). Numerical, not rerun. MINOR: 'factors from 0.12 to 52' mixes two directions (true/independent is
+  0.41 to 52).
+- Lemma COUP (R424). OK. u_i(g) = g_i T_i(g_(-i)), T_i = Int_0^1 d_i R~(t g_(-i)) dt >= 0; sum_i u_i(g) = Int_0^1 (d/dt)
+  R~(t g) dt = R(g) - R(0); phi'_i = E[u_i(g(Y)) - u_i(g(X))] for every coupling; sum_i |u_i(Y) - u_i(X)| <= 2 on the flip
+  event. OR: phi_i^- <= E[g_i(X)(1/N_X - 1/N_Y)], sum = E[1{N_X >= 1}(1 - N_X/N_Y)] <= P[N_Y > N_X >= 1]. OK.
+- Lemma WCOUP (R425). OK, including 'extra = 0 for supermodular remainders', 'extra <= E[(R(g(X)) - R(0)) 1 flip]' and
+  'WCOUP implies COUP' (total + 2 extra <= E[1 flip (R(gY) + R(gX) - 2 R(0))]). Flip identity OK. First-order estimate
+  2 q_f (1 - q_f) ln(1/(1 - q_f)) rho(l) = 0.3466 rho at q_f = 1/2: OK as a heuristic. MINOR: '1e-34 ... l <= 3k/4'.
+- Section 244. Table arithmetic OK (WCOUP = total + 2 loss in all four rows; ratios 0.09, 0.19, 0.25, 0.23). For D = 2,
+  total + 2 loss = P[flip] exactly (matches 0.0602). Monte Carlo not rerun.
+- Lemma GCOUP (R427). OK (the proof of COUP never used monotonicity). Table reproduced to all digits. The thinning density
+  d* = C(k,2)(1 - p)/N matches the edge density only to first order (exact: pi (1 - p)/(1 - pi)); effect: 5.10e-4 against
+  5.04e-4 at n = 60, invisible from n = 10^6 on. P[flip] = 2 P[X = 1, Y = 0] + adv: OK.
+- Lemma JH (R428). Min form OK: HARRIS (R402, audited in an earlier pass of this file) times Janson. Janson's constants are as in
+  Alon-Spencer (ordered-pair Delta). GAP (repaired): the envelope max{e^(Delta/2 - 1), sqrt(Delta/e)} is correct but its
+  first member dominates for every Delta > 1 (1.8e8 against 3.8 at Delta = 40), so neither 'grows like g(l) sqrt(Delta)' nor 'C1324 holds for
+  Delta = O(polylog n)' follows from it (e^(Delta/2) is superpolynomial there). Repair: adv <= g(l) e^(Delta/2 - 1) for
+  Delta <= 1 and adv <= g(l) sqrt(Delta/e) for Delta >= 1 (three-case proof in the annotation; checked on 200000 random
+  (mu, Delta): sup of the ratio 1.0000). (3) bounded overlap: OK. Table: JH column reproduced from (mu, Delta) to 2e-4;
+  g(3) = 0.2103, g(4) = 1.1492. Monte Carlo column not rerun (script needs arguments n M l ...; not recorded per row).
+
+Tests. python3 audits/scripts/audit_r1379_r1385_coupling_jh.py (3.5 min). Output, abridged:
+  V1 n=2^64 k=44: x=3 1.15E-34, x=33 2.02E-32, x=43 1.44E+35, x=44 2.66E+54; k=1967: x=1966 2.73E+5607, x=1967 5.03E+5626
+  V2 n=2^64 k=44 x=3: dominated adv=2.35E-37; matched adv=1.21E-53 P[flip]=4.70E-37 ratio=3.88E+16
+  V3 phi/max(a/q) = [-0.3137 -0.3137 0.6663], ratio 1.2937; tribes m=2 w=3 q=0.99: 2.911; m=2 w=4 q=0.995: 3.921
+  V4 identities to 3e-16; max (sum|phi'| - 2 P[flip]) = -0.56; max (sum|phi'| - total - 2 extra) = 3e-16; supermodular
+     remainders met 158, max extra 0; OR negative parts: max excess -0.19
+  V5 HARRIS violated 0 of 300 (max adv/bound 0.985); Janson violated 0, 0; mediant on edge-disjoint families: excess 2e-14
+     (rounding); overlapping: -2.8e-3
+Author scripts: r1380_duplicates.py rerun (table reproduced). r1379_relative_adv.py, r1384_matched_flip.py need mpmath
+(absent; replaced by V1, V2). r1381 to r1383, r1385 (Monte Carlo): not rerun.
+
+Verdict. R421, R422, R424, R425, R427: second AI audit: no gap found (minor annotations). R428: second AI audit: gap
+repaired (envelope). R423, R426: numerical, not rerun. C1322': false and violated at C = 2 inside the author's search
+class; Sections 240, 244, 245 and OPEN_PROBLEMS should stop listing it as open.
