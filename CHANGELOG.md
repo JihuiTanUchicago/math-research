@@ -2631,3 +2631,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1276 (item 70): R336 (Theorem PDB''); C1276; MILESTONE_B_FILTERS Section 136.
 - Round 1277 (item 70): F185; C1277; MILESTONE_B_FILTERS Section 137.
 - Round 1278 (item 70): F186 (C1277 false); C1278; MILESTONE_B_FILTERS Section 138.
+- 2026-12-07, audit run 83: second AI audit of MILESTONE_B_FILTERS Sections 131 to 136: R331 / R332 (b) gap repaired (auditor Lemma ENC: Pr[B'_{v_0}] <= C a^(v_0) for every bounded-width DNF; Corollary ENC' would give C1276, needs an independent reader); R336 gap repaired (v_0 >= 8, tail n^(eps/3)); calibration of Section 132 false; R333, R334 no gap found. See audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (pass of run 83).

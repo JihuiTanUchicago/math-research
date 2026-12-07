@@ -5106,7 +5106,7 @@ D^P(W_light) = 0, where D^P (present heavy pairs forced, terms through absent he
 (2) |U_heavy| >= v requires a set S of at most v heavy pairs inside E(K), absent in W, spanning >= v vertices, each with its light residual
 satisfied (the term through h with F_t = {h's heavy pairs} has its light part present). Given P (with S absent), the residuals at the
 pairs of S are satisfied with probability <= C prod_{h in S} nu_h [BK-type step: the witnesses of different residuals may share light pairs;
-with light pair-degree <= d the overlap is bounded and costs a constant factor C(s, d, v); this is the step to be written out in full]. By
+with light pair-degree <= d the overlap is bounded and costs a constant factor C(s, d, v); this is the step to be written out in full]. [Auditor, run 83: GAP here, repaired. 'Each with its light residual satisfied' is false: the term t through h with F_t(W) = {h} may contain other heavy pairs that are PRESENT in W, and then D'_h need not be satisfied. Example: D = (h1 or h2) and (g1 or g2) written as four 2-pair terms, d = 1: all four pairs are heavy, all light residuals are empty (R = 0, prod nu_h = 0), yet {g1, g2 absent, h1 present, endpoints of g1, g2 in K} has positive probability and gives two kind (i) repairs. The displayed conclusion Pr[D(W) = 0, |U_heavy| >= v] <= C a^v is nevertheless true for single-pair repairs with the FULL residual, by a different argument that uses neither P, Janson nor clusters: auditor Lemma ENC, item 1 of the run 83 revision at the end of the file.] By
 Harris on the light pairs (residual satisfaction increasing, D^P = 0 decreasing) the joint probability with {D^P = 0} is at most the product.
 (3) Average over P: heavy pairs are independent with probability p', so E_P[exp(-c_2 sum_{h in P, h not in S} nu_h)] <= exp(-p' c_3 (R - sum_{h in S}
 nu_h)). (4) Sum over S by spanning trees on the vertex set (|V(S)| = v', all in K, probability a^(v')): sum_S prod nu_h <= C (R a^2)(R a)^(v' - 2)/a^(v')
@@ -5124,7 +5124,7 @@ absent (probability (1 - p') a^2), every triangle inside K gives an all-heavy se
 (then the light residual must be satisfied); terms whose missing set consists of several heavy pairs inside K were not handled. For the
 minimal-repair event these terms matter only when no smaller repair exists (in F182's example, only when W is triangle-free), but this
 has not been proved in general. Status: R331 is restricted to the single-heavy-pair case (minimal-repair event); the multi-heavy case
-is open (C1271).
+is open (C1271). [Auditor, run 83: for bounded support the multi-heavy case follows from auditor Lemma ENC (run 83 revision, item 1): Pr[B'_{v_0}(D)] <= C(s, v_0, p') a^(v_0) for every monotone DNF of support <= s, with no condition on pair-degrees.]
 
 ## 132. Round 1272 (item 69): classification of minimal repairs with heavy pairs (Lemma MH, R332)
 Setting: D a monotone DNF with term support <= s, heavy pairs H (degree > d), light pairs (degree <= d); minimal-repair event of Section 121.
@@ -5134,7 +5134,7 @@ Lemma MH (registered as R332). (a) Every minimal repair U inside K of W (with D(
   (ii) |U| >= 3 and E(U) contains an absent heavy pair h; then every absent heavy pair h inside E(U) has R_h(W) = 0;
   (iii) E(U) contains no absent heavy pair; then U is a minimal repair of the light DNF D^P (pair-degree <= d).
 (b) Consequently Pr[B'_{3v}(D)] <= Pr[kind (i) union >= v] + a^2 (1 - p') sum_{h in H} eta_h + E_P Pr[B'_v(D^P) | P],
-where the first term is the single-heavy case (R331, minimal-repair event) and the last is bounded by Theorem PDB (R329) for every P.
+where the first term is the single-heavy case (R331, minimal-repair event) and the last is bounded by Theorem PDB (R329) for every P. [Auditor, run 83: interface GAP, repaired. Kind (i) uses the FULL residual R_h (witness terms may contain present heavy pairs); R331 + R333 treat only the LIGHT residual D'_h (all other pairs of the witness light). So the first term is not bounded by R331 + R333 as written. It is bounded by C(q, v, p') a^v by auditor Lemma ENC (run 83 revision, item 1). Part (a) and the three-way split of (b): no gap found.]
 Proof. (a) If U contains the endpoints of an absent heavy pair h with R_h(W) = 1, then some term t through h has t - h inside W, so
 {endpoints of h} is a repair inside U; minimality forces U = {endpoints of h}: kind (i). Otherwise either some absent heavy pair lies
 inside E(U) (then all of them have R_h(W) = 0: kind (ii)), or none does: then adding E(U) switches on no heavy pair, D(W + E(U')) =
@@ -5143,7 +5143,7 @@ has >= 3v vertices one of the three unions has >= v. Kind (ii) requires an absen
 probability <= sum_h a^2 (1 - p') eta_h (h inside K and absent are independent of the residual pairs; the residual excludes h). []
 Calibration. F182's DNF: e0 is heavy with R_{e0} = 'triangle exists', eta_{e0} = exp(-Omega(n^2)); triangle pairs are heavy with residuals
 containing e0 AND (two pairs), failing with probability about 1 - p'^3 (n - 2)... = (1 - p'^3)^(n-2) up to the e0 factor: all eta_h are
-exponentially small, so kind (ii) is negligible, as the true answer requires. Limitation: a heavy pair of moderate degree (d < deg(h) <=
+exponentially small, so kind (ii) is negligible, as the true answer requires. [Auditor, run 83: ERROR in this calibration. For a triangle pair h = {x, y} every term through h contains e0, so R_h fails whenever e0 is absent: eta_h = (1 - p') + p' (1 - p'^2)^(n-2) >= 1 - p' (exact value 91/128 on 5 vertices at p' = 1/2), not exponentially small. Hence a^2 (1 - p') sum_h eta_h is about (1 - p')^2 kappa^2 / 2 for F182's DNF and R332 (b) says nothing there; F182's DNF is covered by R330 (and by Lemma ENC). Run 83 revision, item 2.] Limitation: a heavy pair of moderate degree (d < deg(h) <=
 C log n) can have eta_h of order n^(-O(1)) or larger, and the sum over up to N^c such pairs may not be small; raising d to C log n makes
 eta_h small for spread residuals but then R329's exponent v_0 / (s(1 + C(s,2) d)) degrades to O(1 / log n). So Lemma MH settles (H2) for
 bounded-support DNFs whose heavy pairs have rich residuals (sum_h eta_h <= n^(-epsilon) kappa^(-2)), up to the BK step of R331.
@@ -5163,7 +5163,7 @@ t_h' - h' share a light pair; its components are the clusters. For a cluster, or
 p'^(|t| - 1) summed over its terms (<= mu'_h, and <= 1 as a probability, hence <= nu_h up to the trivial bound); each later witness shares a
 light pair with an earlier one: at most q |S| earlier light pairs, at most d terms through each, so at most q d |S| choices, each with
 probability factor <= 1, and its heavy pair lies in the support (<= s vertices) of the chosen term. Distinct clusters use disjoint light
-pairs, so by independence (union bound over witness systems) the probability factorises over clusters. []
+pairs, so by independence (union bound over witness systems) the probability factorises over clusters. [] [Auditor, run 83: MINOR. A union bound over witness systems gives prod_j mu'_h (q d |S|)^(|C_j| - 1), with mu'_h and not nu_h = min(1, mu'_h). To cap each cluster factor at 1 one needs the van den Berg-Kesten inequality (the clusters are increasing events occurring on disjoint sets of light pairs): Pr[Sat(S)] <= sum over partitions of prod_j Pr[cluster j has a connected witness system], and each factor is <= min(1, mu'_h (q d |S|)^(|C_j| - 1)) <= nu_h (q d |S|)^(|C_j| - 1). With BK the lemma is correct. It concerns light residuals only, see the annotation in Section 131.]
 Status after R333: (H2) holds, with explicit constants, for bounded-support DNFs whose heavy pairs have rich full residuals
 (sum_h eta_h <= n^(-eps) kappa^(-2), R332), by R329 (light repairs), R331 + R333 (single-heavy repairs) and R332 (multi-heavy repairs). Open:
 moderate-degree heavy pairs (C1272), unbounded support, CNF / depth-3 union forms, general depth.
@@ -5213,7 +5213,7 @@ with an earlier one (at most q v_0 pairs, at most d terms each: <= q d v_0 choic
 over n. The first members are counted through representative pairs and spanning trees as in R328 (Lambda, Lambda_max <= q mu, constant
 p'^(-C(j_0, 2))). Each vertex of the union beyond the first two therefore costs at most A + q d v_0 a (repairs loss (a): no division of v_0).
 (3) Large mu (> n^(1/8)): the failure factor of the far terms by Janson with Delta <= q d mu_far gives exp(-mu_far / (2(1 + 2 q d))), and
-mu_far >= mu - d C(|Z|, 2) >= mu/2 unless |K| >= n^(1/16). []
+mu_far >= mu - d C(|Z|, 2) >= mu/2 unless |K| >= n^(1/16). [] [Auditor, run 83: MINOR, two constants. (i) With |K| < n^(1/16) one has d C(|Z|, 2) of order d n^(1/8), which is not <= mu/2 at mu just above n^(1/8) for any d >= 1; take the tail event |K| >= n^(1/32) instead (then d |Z|^2 = n^(1/16 + o(1))). (ii) C(c, v_0, p') is n^(o(1)), not a constant: a non-tree representative pair carries up to d terms and the choices of later cluster members number q d v_0. The conclusion (every term n^(-4 - Omega(1)) for v_0 >= 6) is unaffected. Step (2) is a sketch; it was checked for consistency only, not written out. For support n^(o(1)) the statement follows, without any pair-degree hypothesis, from auditor Corollary ENC' (run 83 revision, item 1).]
 Bearing: direct. (H2) is now proved for all polynomial-size DNFs of pair-degree n^(o(1)) (any support, after R334); the remaining DNF case is
 pairs of degree >= n^(Omega(1)), where R332 requires rich residuals and log-size terms may have residual failure probability n^(-O(1)) (C1272).
 
@@ -5224,7 +5224,7 @@ Pr[|K| >= n^(1/8)], with the small/large-mu split moved from n^(1/8) to mu* = n^
 Proof. Only two places used d <= n^(o(1)). (i) Extra cluster members cost a q d v_0 = kappa q v_0 d / n <= n^(-1/2 - eps + o(1)) per private vertex.
 (ii) Small regime: A = a q mu <= kappa q n^(-1/2) for mu <= n^(1/2). Large regime: Janson for the far terms gives exp(-mu_far/(2(1 + 2qd))) with
 mu_far >= mu - d C(|Z|, 2) >= mu/2 when |K| <= n^(1/8) (d |Z|^2 <= n^(1/2 - eps + 1/4 + o(1)) <= mu/2), and mu/(1 + 2qd) >= n^(eps - o(1)):
-superpolynomially small. []
+superpolynomially small. [] [Auditor, run 83: GAP in two places, repaired. (i) 'd |Z|^2 <= n^(1/2 - eps + 1/4 + o(1)) <= mu/2' is false for eps < 1/4 (exponent 3/4 - eps > 1/2). Repair: use the tail event |K| >= n^(eps/3); then d |Z|^2 <= n^(1/2 - eps/3 + o(1)) <= mu/2 for mu >= n^(1/2), and Pr[|K| >= n^(eps/3)] is superpolynomially small. (ii) With the split at mu* = n^(1/2) the first-regime bound is a A^(v_0 - 1) = n^(-1 - (v_0 - 1)/2 + o(1)), which is n^(-3.5) for v_0 = 6 and n^(-4) for v_0 = 7: not below the (*') threshold. 'The conclusion of R335 holds' therefore needs v_0 >= 8 (run 82 revision, item 2: a split n^delta needs v_0 > 1 + 3/(1 - delta)). With these two changes: no gap found beyond the sketch status of step (2) of Section 135. Superseded for support n^(o(1)) by auditor Corollary ENC' (run 83 revision, item 1), which needs no pair-degree hypothesis.]
 Decomposition by the completed term (replaces the kinds of R332 for the heavy threshold d = n^(1/2 - eps)). Given the heavy pattern P, a
 minimal repair U inside K completes some term t (U = V(F_t(W))). (A) t contains no absent heavy pair: U is a minimal repair of D^P (light,
 pair-degree <= d): bounded by R336 conditionally on P. (B) t contains absent heavy pairs, all inside E(K): U = V(F_t(W)) contains their
@@ -5233,7 +5233,7 @@ Conjecture C1276 (type (B)). For polynomial-size DNFs, Pr[D(W) = 0, the type-(B)
 for a constant v. Evidence: the single-heavy-pair case is R331 + R333 (light residual satisfied, Janson on D^P pays through
 exp(-c sum_{h present} nu_h)); for terms with several heavy pairs the Janson weight of t in D^P appears only when ALL its heavy pairs are
 present (probability p'^(#heavy(t)) under P), so E_P exp(-X) with X = sum_t 1[heavy(t) inside P] p'^|light(t)| is not a product over heavy
-pairs; a Harris / FKG argument for E_P exp(-X) (X increasing in P) or a further cluster expansion over shared heavy pairs is needed.
+pairs; a Harris / FKG argument for E_P exp(-X) (X increasing in P) or a further cluster expansion over shared heavy pairs is needed. [Auditor, run 83: C1276 follows from auditor Corollary ENC' for polynomial-size DNFs of support n^(o(1)), hence with R334 for all polynomial-size monotone DNFs (run 83 revision, item 1, remark (c)); this is an AI argument and needs independent verification.]
 Bearing: direct. (H2) for DNFs is now reduced to type (B) repairs through heavy pairs of degree > n^(1/2 - eps).
 
 ## 137. Round 1277 (item 70): heavy configurations inside K are not rare (F185); reduction of C1276 to an exponential-moment inequality over the heavy pattern (C1277)
@@ -5270,3 +5270,74 @@ pairs) is n^(2c - 5/2 + o(1)), so the sub-problem must be solved at a correspond
 absent heavy pair inside K (at least one new vertex, a factor a) and halves v. Conjecture C1278: the recursion closes with v_0 depending
 only on c (not on kappa), i.e. the number of levels at which the a-factors do not pay for the prefactors is bounded by a constant.
 Bearing: direct (negative for C1277; identifies the recursive structure of the last DNF configuration).
+## Auditor revision (2026-12-07, second AI audit, run 83: Sections 131 to 136, rounds 1271 to 1276)
+Scope: Sections 131 to 136 (R331 HVY with its correction, R332 MH, R333 CLU, R334 TRUNC, R335 PDB', R336 PDB'', C1276), read completely.
+Original text unchanged except for eight bracketed annotations (Sections 131 (two), 132 (two), 133, 135, 136 (two)). Findings: one GAP
+at the interface R331 / R332 (repaired by a new, self-contained lemma), one GAP in R336 (two exponents, repaired), one ERROR in the
+calibration of Section 132, two MINOR points. Script: audits/scripts/audit_r1271_r1276_heavy_pairs.py (3 s). Details:
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 83.
+1. R331 / R332 / R333: the single-pair repairs. GAP, repaired by auditor Lemma ENC.
+   The gap. R332 kind (i) is 'U = endpoints of an absent heavy pair h with R_h(W) = 1', R_h the FULL residual. R331 step (2) and
+   R333 bound the probability that the LIGHT residuals D'_h (witness terms whose other pairs are all light) are satisfied. A witness
+   term may contain further heavy pairs that are present, so 'each with its light residual satisfied' is false and the first term
+   of R332 (b) is not covered. Example: D = (h1 or h2) and (g1 or g2) as four 2-pair terms, d = 1: every pair is heavy, every light
+   residual is empty, the proof of R331 bounds the event by C prod nu_h = 0, and the event has probability 3/160000 for a = 1/10,
+   p' = 1/2 on 5 vertices (script, mode hvy). The statement of Lemma HVY (bound C a^v) is not contradicted, only its proof.
+   Definitions. For W with D(W) = 0 the MISSING SET of a term t is F_t(W) = t - W; a minimal missing set is one that is
+   inclusion-minimal among all F_t(W). Fact 1: every minimal repair U (Section 121) equals V(F) for a minimal missing set F
+   (U completes some term t, F_t inside E(U); take a minimal missing set F' inside F_t; V(F') is a repair inside U, so V(F') = U).
+   Lemma ENC (auditor; encoding). Let D be a monotone DNF whose terms have at most q pairs (any number of terms, any pair-degrees),
+   rho = (1 - p')/p', and for k >= 1 let Val_k(W) be the family of pair sets G with |G| <= k that are unions of minimal missing sets
+   of W. Then
+       E_W[ |Val_k(W)| ; D(W) = 0 ] <= N(k, q) max(1, rho)^k,   N(k, q) = (2^(k+1) min(2^q, (q + 1)^k))^k.
+   Proof. Map (W, G) to W' = W + G (G is disjoint from W); Pr[W] = rho^|G| Pr[W']. It suffices to show that for a fixed W' at most
+   N(k, q) pairs (W, G) have image W'. Let E be the set of terms contained in W' (ordered in a fixed way). For t in E,
+   F_t(W) = t cap G; for t not in E, F_t(W) is not inside G. So G satisfies: (1) G meets every t in E (D(W) = 0); (2) G is a union
+   of TRACES t cap G, t in E, that are inclusion-minimal among the traces. Reconstruct G by a branching procedure that keeps a
+   set X of pairs and G_0 = G cap X, starting from X = G_0 = empty. Phase A: while some t in E is disjoint from G_0, take the first
+   such t; then t cap G is nonempty and disjoint from X; guess it (at most min(2^q, (q+1)^k) choices), put X := X + t,
+   G_0 := G_0 + (t cap G). Phase B: now G_0 meets every t in E. Either G = G_0 (guess 'stop'), or some pair h of G - G_0 lies in a
+   minimal trace F = t* cap G; put B = F cap G_0 = t* cap G_0, nonempty, and guess B (at most 2^k choices). Every t in E with
+   t cap G_0 inside B must meet G - G_0: otherwise its trace t cap G = t cap G_0 is nonempty and properly contained in F (h is in
+   F - B), against minimality of F. The family of such t is nonempty (it contains t*); take the first one, guess t cap (G - G_0)
+   (nonempty, disjoint from X), update X and G_0 as before, and return to Phase A. Every step adds a pair to G_0, so there are at
+   most k steps, each with at most 2^k min(2^q, (q+1)^k) + 1 choices; the final G_0 is G. []
+   Theorem ENC (auditor). For every monotone DNF D with terms of at most q pairs and every v_0 >= 1, with k = v_0 q:
+       Pr[B'_{v_0}(D)] <= N(k, q) max(1, rho)^k a^(v_0)        (B' the minimal-repair event of Section 121).
+   Proof. On B' choose at most v_0 minimal repairs inside K whose union has >= v_0 vertices (add repairs one at a time, each adding
+   a vertex, and stop at v_0), write them as V(F_i) by Fact 1, G = union of the F_i: G is in Val_k(W), V(G) lies in K and has
+   >= v_0 vertices. K is independent of W, so Pr[B'] <= sum_G a^|V(G)| Pr[D(W) = 0, G in Val_k(W)] <= a^(v_0) E[|Val_k| ; D = 0]. []
+   Consequences. (a) R331 and the first term of R332 (b): the union of two-vertex minimal repairs (missing set one pair, heavy or
+   not, full residual) of size >= v has probability <= C(q, v, p') a^v, with C independent of d. For k = 1 the count is at most q
+   (the pairs of the first term inside W'), which is the classical bound E[#pivotal absent variables] <= q (1 - p')/p' for a width-q DNF. (b) For bounded support s (q = C(s, 2)): (*') holds for
+   every monotone DNF of support <= s, of any size and any pair-degrees, for every constant v_0 >= 5 and kappa = n^(o(1)), since
+   a^(v_0) = n^(-v_0 + o(1)). This contains the (H2) conclusions of R328, R329, R330, R331 + R333, R332 and closes C1271 and C1272
+   for bounded support. (c) Corollary ENC' (support n^(o(1))). Let D have L <= N^c terms and support <= s, j_0 = 2c + 5,
+   b = C(j_0 - 1, 2), k = v_0 b. Off the event {some term has >= j_0 support vertices in K} (probability <= L (e s a)^(j_0), step (1)
+   of Section 135) every minimal repair inside K has fewer than j_0 vertices and comes from a minimal missing set of at most b pairs;
+   the proof of Lemma ENC with sets G that are unions of at most v_0 minimal missing sets of at most b pairs each gives
+       Pr[B'_{v_0}(D)] <= L (e s a)^(j_0) + (2^(k+1) (q + 1)^k)^k max(1, rho)^k a^(v_0),   q = C(s, 2),
+   which is n^(-5 + o(1)) for s, kappa = n^(o(1)) and constant v_0 >= 5. With R334 (terms of more than C log n pairs) this gives (*')
+   for every polynomial-size monotone DNF, i.e. C1276 and the DNF part of (H2), with no heavy / light split. Remark (c) goes
+   beyond a repair; it is recorded so that the author and a human referee can check it. All of item 1 is an AI argument.
+   Tests (script). dec: on 400 random hypergraphs the branching procedure lists every valid G (745 sets, none missed). enc: on 5
+   vertices, 120 exact tests: Fact 1 never fails, Pr[B'] <= sum_G a^|V(G)| Pr[valid] always (ratio up to 1.000). unif: for random
+   width-3 DNFs on 12 variables with 1 to 128 terms, E[#valid G of size 1, 2, 3 ; D = 0] stays below 0.9, 1.4, 1.5.
+2. Section 132, calibration: ERROR. For F182's DNF and a triangle pair h, every term through h contains e0, so eta_h >=
+   Pr[e0 absent] = 1 - p'; exactly eta_h = (1 - p') + p' (1 - p'^2)^(n-2) when h is disjoint from e0 (91/128 on 5 vertices, p' = 1/2,
+   script mode eta). 'All eta_h are exponentially small' is false and R332 (b) gives nothing for F182's DNF (its middle term is of
+   order kappa^2). No registered statement depends on this sentence. Lemma MH (a) and the split in (b): no gap found.
+3. Section 136 (R336): GAP, repaired. (i) The inequality d |Z|^2 <= mu/2 with |K| <= n^(1/8) fails for eps < 1/4; use |K| <=
+   n^(eps/3). (ii) With mu* = n^(1/2) the first-regime bound a (A + q d v_0 a)^(v_0 - 1) is n^(-1 - (v_0 - 1)/2 + o(1)): v_0 = 6 gives
+   n^(-3.5), v_0 = 7 gives n^(-4 + o(1)); the (*') threshold n^(-4 - o(1)) needs v_0 >= 8. Corrected statement: R336 holds for every
+   constant v_0 >= 8 with the tail term Pr[|K| >= n^(eps/3)] (script mode exp).
+4. MINOR. (i) Section 133: the factor nu_h = min(1, mu'_h) needs the BK inequality, not a union bound. (ii) Section 135: tail
+   threshold n^(1/32) instead of n^(1/16); the factor C(c, v_0, p') is n^(o(1)). (iii) Section 135 step (2) and its use in 136 are
+   sketches ('as in R328 / R333'); checked for consistency of the per-vertex cost max(A, q d v_0 a) only.
+5. No gap found: R334 (TRUNC): containment and the three-case bound rederived (|t - E(K)| >= |t| - C(|U|, 2) and >= (m - |U|)/2;
+   exponents C ln(1/p')/2 - 2c in the first case). R332 (a). The arithmetic of 'why bounded support does not follow' (Section 134).
+Verdict: R331: second AI audit: gap repaired (statement true for single-pair repairs with full residual by Lemma ENC; the original
+proof covers light residuals only). R332: (a) no gap found; (b) gap repaired (first term via Lemma ENC); calibration sentence false.
+R333: no gap found with BK. R334: no gap found. R335: no gap found in the checked parts (sketch), two constants corrected. R336:
+gap repaired (v_0 >= 8, tail n^(eps/3)). Not PROVEN: this is an AI audit of the same family as the author; Lemma ENC in particular
+needs an independent reader.

@@ -1362,3 +1362,65 @@ floor(v_0/2) - 1). Test: python3 audits/scripts/audit_r1263_r1268_dnf_union.py k
 covered by KER1 directly, not via PDB (annotated). Section 129 and 'Many kernels': failed attempt and plan, arithmetic checked,
 nothing to audit as a proof.
 Verdict: R330: second AI audit: no gap found.
+
+## Pass of run 83 (2026-12-07): Sections 131 to 136 (rounds 1271 to 1276; R331 to R336, C1276)
+Audited version: blob 9e96ad54df before the auditor revision (HEAD 0c70fd9; last author commit on the file 43d60b7). Scope: Sections
+131 (with its correction paragraph), 132, 133, 134, 135, 136, read completely; Sections 121, 123, 125 to 130 and the run 82 revision
+re-read for the definitions (B' of Section 121, heavy / light, D^P, (*') threshold n^(-4 - o(1))). Not read in this pass:
+STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md entries of these rounds.
+
+Findings by statement.
+- R331 Lemma HVY (Section 131, restricted form). Steps (1), (3), (4): OK (Janson for D^P with mu(D^P) >= sum_{h in P} mu'_h;
+  average over P; spanning trees with Lambda_max <= R). Step (2): GAP. The witness of a single-pair repair at an absent heavy
+  pair h is a term t with t - h inside W; t may contain other heavy pairs (present), so the LIGHT residual D'_h need not be
+  satisfied. Example D = (h1 or h2) and (g1 or g2), d = 1: all pairs heavy, all light residuals empty, bound of the proof = 0,
+  true probability 3/160000 (a = 1/10, p' = 1/2, 5 vertices). The statement survives: repaired by auditor Lemma ENC (encoding
+  W -> W + G, G a union of minimal missing sets; at most N(k, q) preimages by a branching reconstruction), which gives
+  Pr[B'_{v_0}(D)] <= C(q, v_0, p') a^(v_0) for every monotone DNF with terms of at most q pairs, any size, any pair-degree.
+- R332 Lemma MH (Section 132). (a): OK (rederived; a 2-set containing an absent heavy pair with failing residual is not a repair,
+  so |U| >= 3 in kind (ii)). (b): split OK; first term: GAP at the interface (full residual R_h against the light residual of
+  R331 / R333), repaired by Lemma ENC. Calibration: ERROR, eta_h >= 1 - p' for triangle pairs of F182's DNF (every term through
+  h contains e0); exact 91/128 on 5 vertices. No registered statement uses it.
+- R333 Lemma CLU (Section 133): OK with the BK inequality (MINOR: a union bound gives mu'_h, the cap at 1 needs BK). Distinct
+  heavy pairs have distinct witnesses (a witness has one heavy pair); later members: at most q |S| earlier light pairs, d terms each.
+- R334 Lemma TRUNC (Section 134): OK. Containment rederived (off LONG a minimal repair of D inside K completes a short term and
+  is a minimal repair of D_short); bound: three cases rederived.
+- R335 Theorem PDB' (Section 135): proof is a sketch. Step (1) OK. Step (2) checked for consistency (cost per vertex max(A,
+  q d v_0 a); components a^c A^(v' - c) <= a max(a, A)^(v' - 1)). Step (3): MINOR, tail threshold must be n^(1/32); C is n^(o(1)).
+- R336 Theorem PDB'' (Section 136): GAP, repaired: 'd |Z|^2 <= mu/2' false for eps < 1/4 with |K| <= n^(1/8) (use n^(eps/3));
+  first-regime bound with mu* = n^(1/2) is n^(-1 - (v_0 - 1)/2): needs v_0 >= 8, not 6.
+- C1276: follows from auditor Corollary ENC' (support n^(o(1)), polynomial size) plus R334; flagged as an AI argument that goes
+  beyond a repair and needs an independent reader.
+
+Tests. Command: python3 audits/scripts/audit_r1271_r1276_heavy_pairs.py (standard library, about 3 s). Output:
+```
+dec: 400 random hypergraphs (5..9 points, rank <= 3, |G| <= k <= 5): 745 valid sets in total, missed by the branching procedure: 0; largest number of valid sets for one hypergraph: 21
+hvy: D = (h1 or h2) and (g1 or g2), d = 1 (all four pairs heavy, all light residuals empty, R = 0): Pr[D(W) = 0, union of kind (i) repairs >= 4] = 3/160000 = 1.875e-05 > 0 (a = 1/10; a^4 = 1e-4); step (2) of Section 131 bounds it by C prod nu_h = 0
+eta: F182's DNF on 5 vertices, e0 = {0,1}, triangle pair h = {2,3}: eta_h = 91/128 (formula (1 - p') + p'(1 - p'^2)^(n-2) = 91/128); eta_h >= 1 - p' = 1/2 for every n: NOT exponentially small
+exp: exponents of n (o(1) terms dropped), a = n^-1, split mu* = n^delta, A = n^(delta - 1): first-regime bound a A^(v0-1) = n^(-1 - (1 - delta)(v0 - 1)); threshold of (*'): n^-4
+     R335, mu* = n^(1/8): v0 = 5: -9/2, v0 = 6: -43/8, v0 = 7: -25/4, v0 = 8: -57/8; smallest v0 with exponent < -4: 5
+     R336, mu* = n^(1/2): v0 = 5: -3, v0 = 6: -7/2, v0 = 7: -4, v0 = 8: -9/2; smallest v0 with exponent < -4: 8
+     R336 far terms: d |Z|^2 = n^(1/2 - eps + 2 kexp) with |K| <= n^kexp must be <= mu/2 for mu >= n^(1/2): needs kexp < eps/2; the text takes kexp = 1/8:
+       eps = 1/10: exponent of d |Z|^2 = 13/20 (> 1/2)
+       eps = 1/5: exponent of d |Z|^2 = 11/20 (> 1/2)
+       eps = 1/4: exponent of d |Z|^2 = 1/2 (<= 1/2)
+       eps = 1/3: exponent of d |Z|^2 = 5/12 (<= 1/2)
+     R335 far terms: d (|K| + s v0)^2 with |K| < n^(1/16) is d n^(1/8)(1 + o(1)) > n^(1/8)/2 for every d >= 1: the tail threshold must be lowered (n^(1/32) works for d, s = n^(o(1)))
+enc: 120 exact tests (random DNFs on 5 vertices, v0 = 2, 3, 4): minimal repair not of the form V(minimal missing set): 0; union bound violated: 0 (largest Pr[B'] / bound = 1.000); decoding count above 2^(k(k+q+1)): 0
+unif: random width-3 DNFs on 12 variables, p = 1/2; max over 6 DNFs of S_k = E[#valid G with |G| = k; D = 0]  (k = 1: bound w (1-p)/p = 3)
+       1 terms: S_1 = 0.500, S_2 = 0.375, S_3 = 0.125
+       2 terms: S_1 = 0.750, S_2 = 0.688, S_3 = 0.375
+       4 terms: S_1 = 0.867, S_2 = 1.125, S_3 = 0.992
+       8 terms: S_1 = 0.891, S_2 = 1.355, S_3 = 1.426
+      16 terms: S_1 = 0.256, S_2 = 0.610, S_3 = 0.922
+      32 terms: S_1 = 0.172, S_2 = 0.422, S_3 = 0.623
+      64 terms: S_1 = 0.014, S_2 = 0.062, S_3 = 0.163
+     128 terms: S_1 = 0.008, S_2 = 0.038, S_3 = 0.112
+```
+Verdict: R331: second AI audit: gap repaired. R332: (a) no gap found; (b) gap repaired; calibration sentence false. R333: second
+AI audit: no gap found (with BK). R334: second AI audit: no gap found. R335: no gap found in the checked parts (sketch); two
+constants corrected. R336: second AI audit: gap repaired (v_0 >= 8; tail n^(eps/3)). Revision written into the proof file (run 83
+revision, eight bracketed annotations).
+A later pass should look at: Lemma ENC and Corollary ENC' once more from scratch by a different route (for example a direct
+induction on k), and an exact test of ENC' with the size-restricted sets (at most b pairs per missing set) on 6 vertices; step (2)
+of Section 135 if the author keeps PDB' / PDB''; whether the author's later rounds use R336 with v_0 = 6.
