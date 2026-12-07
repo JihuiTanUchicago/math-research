@@ -6905,3 +6905,39 @@ Boolean function of the active ones (ACT, R347); expand it multilinearly: each m
 Bearing. Direct: the general-gate question is reduced to two explicit, checkable properties of the circuit's count-threshold gates
 (joint smoothness (J), bounded activity (A)), with polylog losses absorbed at the milestone-B' scale. What CTC does not cover: gates that are
 not count thresholds at all (C1293 proper).
+
+## 176. Round 1316: classification of natural gates restricted to subsets of K; the 'neither' class is the clique-detection core (C1302)
+
+For fixed (W, K), F(U) = g(W + E(U)) on subsets of K always has the form [Phi_W(U) >= r(W)] (Section 155). The relevant distinction is how
+r(W) and Phi_W arise. Candidates (p' = 1/2, |K| = Theta(log n)):
+(1) Razborov-type clique approximators (ORs of clique indicators on vertex sets of bounded size, after sunflower plucking): DNFs with
+    bounded-support terms and polynomially many terms; LOCAL, covered by auditor ENC / ENC' (repair mass n^(-v_0 + o(1))).
+(2) [W contains a k-clique] with k near the clique number 2 log2 n: deterministic threshold r = 1, Phi_W(U) = number of k-cliques completed by
+    E(U) (cliques with some vertices in K and the rest common neighbours outside K). Minimal repairs can have up to k vertices inside K and
+    the DNF has n^(Theta(log n)) terms: neither local (ENC' needs polynomially many terms) nor a count threshold with a random threshold.
+    It is the planted-clique detector itself and has no polynomial-size monotone circuit (Razborov; Alon-Boppana).
+(3) Global polynomial-time monotone properties (perfect matching, Hamiltonicity, connectivity, k-connectivity for constant k): at constant
+    p' they hold with probability 1 - exp(-Omega(n)), so F is constant at typical (W, K) (contribution negligible). Perfect matching also
+    needs superpolynomial monotone circuits (Razborov 1985), so it is outside the class in any case.
+(4) Thresholds of k-clique counts for constant k: count thresholds (Lemma GEO-Phi / MDIFF), covered by Theorem CTC under (J), (A).
+(5) Extreme-statistic thresholds (max degree, max triangle count at a vertex, their ANDs and ORs): count thresholds at the critical vertex
+    (Sections 143-172), covered.
+Observation (the 'neither' class). A gate escapes both mechanisms exactly when its restriction at typical (W, K) is a deterministic-
+threshold DNF (r = 1, no averaging) whose minimal repairs inside K have >= v_0 vertices and whose number of potential minimal repairs is
+superpolynomial: a clique-like detector. For such gates the signed tail is the probability that a large repair is completed inside K, i.e.
+the gate's own advantage at detecting the planted structure. So C1293 for polynomial-size circuits contains, as its core, the statement
+that polynomial-size monotone circuits cannot contain clique-like detectors with non-negligible planted advantage, at precision tau / N.
+This is circular with the target only in appearance: it is a statement about individual gates (sub-circuits), each of which is itself
+a polynomial-size monotone circuit, but at the same time it is the average-case monotone hardness of planted clique at very fine
+precision. The known results are much weaker in precision: Rossman (SIAM J. Comput. 43 (2014)) shows that the average-case monotone
+complexity of k-clique on G(n, p) at the threshold density is n^(k/4 + O(1)), via quasi-sunflowers, i.e. constant advantage is impossible for
+small circuits; the milestone-B' route needs advantage at most polylog / N.
+Conjecture C1302 (quasi-sunflower approximation at fine precision). Every monotone circuit of size N^(O(1)) agrees, outside an event of
+probability polylog / N under both G(n, p') and the planted law, with a function whose restrictions to subsets of K at typical (W, K) are
+local (encoding bound) or count-threshold combinations satisfying (J), (A). With R366 this gives C1282 at the milestone-B' scale.
+Literature: Rossman, The monotone complexity of k-clique on random graphs (SIAM J. Comput. 43 (2014) 256-279) and his thesis (MIT 2010);
+Razborov (1985) for perfect matching; Friedgut-Kalai / Bourgain for sharp thresholds (Section 149).
+
+Bearing. Direct and clarifying: the general-gate question C1293 is equivalent, at its core, to a fine-precision average-case monotone lower
+bound for planted-clique-like detectors; the existing quasi-sunflower technique is the natural tool, and the precision gap (constant
+advantage in Rossman versus polylog / N needed here) is the real difficulty of the route, now isolated.
