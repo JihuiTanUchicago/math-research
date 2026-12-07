@@ -3368,3 +3368,6 @@ Topic check: asking that a gate's switch actually reach the output removes only 
 
 ## Round 1404 (item 82 closed)
 Topic check: item 82 ends with the approximator side of the planted-clique bound reduced to one overlap condition (C1329) and three covering forms of the gate side ruled out, one of them only heuristically (F222). The remaining question is whether the approximation step of a small circuit must discard the small switching sets (C1333), which item 83 attacks.
+
+## Round 1405 (item 83, round 1/10)
+Topic check: in a concrete shared circuit, the approximation error that pays for a detected clique almost always sits exactly at the discard threshold, and the cheap small-set channel dies off polynomially in n at the predicted rate (R448). This is the first circuit where the small switching sets provably vanish; the open question is circuits whose gates carry many overlapping small terms (the CAP gap, R444).

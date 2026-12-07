@@ -10574,3 +10574,35 @@ Self-critique:
 1. The consistency record takes audit run 101 at face value and does not redo its counterexample (m = e OR f) against R446.
 2. C1333 may be as hard as the original question; item 83 has no proof plan for depth above 3.
 3. The table compresses each result to one line and hides the sampling sizes behind R445 and R446.
+
+
+## Section 266 (round 1405, item 83 round 1/10): in the shared drop-three circuit the responsible error switches at size l+1, and the small-set channel decays like p^(j l - C(j,2)) with j = l+1-a (R448, C1334)
+
+Circuit. Top OR over a random family F of S_top k-sets; gate(W) for |W| >= 3 is the AND of gate(W - w_0), gate(W - w_1), gate(W - w_2) (w_0 < w_1 < w_2 the three smallest vertices of W); pair gates are edges; all gates shared. Approximation: AND keeps unions of size <= l, OR takes the union of terms. Error of AND gate W: D_W = AND of the children's approximators AND NOT approx(W). Two-sided switching by a planted clique as in the audited form of R443.
+
+Lemma DROP3 (R448). (i) For every W in the circuit, the approximator of gate(W) is the single term {W} if |W| <= l and is empty if |W| > l; in particular the approximated output is identically 0 when k > l. (Induction: the three children of W cover W, so every union of child terms equals W.) (ii) D_W is 0 unless |W| = l + 1, and for |W| = l + 1, D_W is the clique indicator of W: the three children are cliques iff W is, since an edge uv of W avoided by every child would need w_0, w_1, w_2 in {u, v}. (iii) Hence the error switched by planting K is the clique indicator of an (l+1)-gate W subset K, its minimal switching set is M(W) (endpoints of the missing edges of W in X, as in R445), and the responsible size a = min over the (l+1)-gates W subset K of |M(W)|. (iv) |M(W)| <= l + 1 - j requires j vertices of W joined in X to all of W, which has probability at most C(l+1, j) p^(j l - C(j,2)); so P[responsible size <= l + 1 - j] <= G_(l+1)(K) C(l+1,j) p^(j l - C(j,2)), with G_(l+1)(K) the number of (l+1)-gates inside K. At threshold density p = n^(-2/(k-1) + o(1)), the small-set channel (j >= 1) decays like n^(-2 l/(k-1) + o(1)).
+
+Computation (experiments/s41/r1405_small_circuit.py, r1405b_conditioned.py). Part A, K uniform: the circuit is useless (P[output 0 -> 1] = 0.000 to 0.017, about |F|/C(n,k)) and per-gate error switches (0.01 to 0.49 per sample) mostly are not output relevant. Part B, K drawn from F and X with no F-clique (the output switches 0 -> 1, the approximator stays 0):
+
+| n | k | l | gates S | p | P[a = 2] | P[a = 3] | P[a = 4] | P[a = 5] | P[a <= l] | predicted exponent 2l/(k-1) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 5 | 3 | 235 | 0.432 | 0.095 | 0.430 | 0.475 | 0 | 0.525 | |
+| 24 | 5 | 3 | 406 | 0.344 | 0.055 | 0.240 | 0.705 | 0 | 0.295 | |
+| 32 | 5 | 3 | 538 | 0.295 | 0.020 | 0.200 | 0.780 | 0 | 0.220 | 1.5 (fit 16 to 32: 1.25) |
+| 16 | 5 | 4 | 235 | 0.432 | 0.005 | 0.025 | 0.145 | 0.825 | 0.175 | |
+| 24 | 5 | 4 | 406 | 0.344 | 0 | 0 | 0.075 | 0.925 | 0.075 | |
+| 32 | 5 | 4 | 538 | 0.295 | 0 | 0.007 | 0.033 | 0.960 | 0.040 | 2.0 (fit: 2.13) |
+| 16 | 6 | 4 | 393 | 0.549 | 0.093 | 0.160 | 0.333 | 0.413 | 0.587 | |
+| 24 | 6 | 4 | 676 | 0.455 | 0.008 | 0.025 | 0.275 | 0.692 | 0.308 | |
+| 32 | 6 | 4 | 940 | 0.401 | 0 | 0.025 | 0.163 | 0.812 | 0.188 | 1.6 (fit: 1.64) |
+
+Reading. In this non-trivial (but useless for uniform K) circuit, the error that pays for a detected clique concentrates at the discard threshold a = l + 1, and the small-set channel decays at the rate predicted by (iv): the fitted exponents 1.25, 2.13, 1.64 against predicted 1.5, 2.0, 1.6. The decay is in j = l + 1 - a (smaller switching sets are rarer), not in a as C1333 was worded.
+
+C1334 (refines C1333). For approximated circuits of size S at threshold density, the output-pivotal switching mass carried by errors with switching sets of size a = l + 1 - j, j >= 1, is at most S^(O(1)) p^(j l - C(j,2)) times the mass at a = l + 1.
+
+Bearing on P vs NP. Partial: for the first time in this line, a small-set channel is shown to decay polynomially in n inside a circuit, and the reason is explicit (the inputs of an erring gate must be nearly complete in X). Whether this survives circuits that reuse small terms across many gates, as in CAP's setting, is exactly the open gap R444.
+
+Self-critique:
+1. In the drop-three circuit every approximator is a single clique term, so the CAP mechanism (constant-probability inputs, many overlapping terms) is absent by construction; the decay may be an artefact of that.
+2. The circuit is useless for uniform K (advantage about |F|/C(n,k)), so it says nothing about circuits that actually compute CLIQUE with constant advantage.
+3. Exponent fits use three values of n (16, 24, 32) and 80 to 200 samples; the agreement with (iv) is suggestive, not a measurement.

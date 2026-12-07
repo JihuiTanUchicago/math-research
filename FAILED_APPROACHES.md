@@ -1334,3 +1334,7 @@ In the exact shared-subclique circuit, the two-sided output-pivotal fraction of 
 
 ## Note on F222 (round 1404)
 F222 rests on R444 (CAP), which audit run 101 marks as OPEN GAP; F222 is therefore a heuristic obstruction, not a proved one (R447, Section 265).
+
+
+## Note (round 1405): random-subfamily circuits as test objects for C1333
+With K uniform, an OR over a random family F of k-sets has advantage about |F|/C(n,k), and its per-gate error switches (0.01 to 0.49 per sample) are mostly not output relevant; such circuits must be tested with K drawn from F (Section 266, R448).
