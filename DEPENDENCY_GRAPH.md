@@ -815,3 +815,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1329: R372 shows C1308 <=> (SPR) up to polylog; the edge C1308 -> milestone B' is circular (F195). Main chain reverts to milestone B' <= (H1) + C1282 + R295 + R337 + R364, with C1282 <= ... + C1306 (+ C1307).
 
 - Round 1330: R370 -> R373 (NEWTON); C1282 (fixed |K|) <=> C1309; C1306 -> C1309; C1307 subsumed by C1309.
+
+- Round 1331: R373 + Janson -> R374 (consistency of C1309 for subgraph circuits).

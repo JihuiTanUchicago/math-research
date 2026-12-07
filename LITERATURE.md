@@ -546,3 +546,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1329: no new reference. A literature check (Rossman 2014; Cavalar-Kumar-Rossman 2022) finds no quantitative comparison of planted-clique edges with random edges for monotone statistics at precision polylog/N.
 
 - Davis, P. J., Interpolation and Approximation (Blaisdell 1963; Dover 1975), Ch. III (Newton interpolation and extrapolation error). Cited in round 1330 for Lemma NEWTON.
+
+- Janson, S., Luczak, T. and Rucinski, A., Random Graphs (Wiley 2000), Ch. 3 and 6; Matula, D. W., The largest clique size in a random graph (1976); Bollobas, B. and Erdos, P., Cliques in random graphs, Math. Proc. Cambridge Philos. Soc. 80 (1976) 419-427. Cited in round 1331.

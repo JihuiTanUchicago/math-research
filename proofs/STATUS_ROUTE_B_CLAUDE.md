@@ -3146,3 +3146,6 @@ Topic check: the flip bound holds numerically, with planted edges at most about 
 
 ## Round 1330 (item 75, round 6/10)
 Topic check: Lemma NEWTON (R373) makes the W-averaged signed tail exactly the Newton extrapolation error of the clique-size profile a(i) from sizes below v_0 to |K|. So C1282 is equivalent to profile smoothness C1309, with no structure or depth and no circularity. Numerics are consistent at n = 100..400. The next risk is circuits with a sharp jump in clique size, such as K_s detectors with v_0 <= s <= log n.
+
+## Round 1331 (item 75, round 7/10)
+Topic check: K_s-count circuits have smooth clique-size profiles at constant density, and K_s detection is constant there, so C1309 survives the natural jump candidates (R374). Jumps need sparse density, where the planted clique is easy, so the constant-density mixture is essential.

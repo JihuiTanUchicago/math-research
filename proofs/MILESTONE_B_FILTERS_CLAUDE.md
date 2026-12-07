@@ -7488,3 +7488,44 @@ Self-critique:
 1. The equivalence is exact, so C1309 is no easier than C1282. The gain is in form: one function of one integer variable per circuit. A proof still needs a mechanism that makes the profile smooth, for example a representation a(i) = E G(phi(i)) with smooth G, which is C1285 in disguise.
 2. A sharp threshold in the clique size (a(i) jumping at some i_0 <= log n) would break C1309. A planted-clique detector with threshold near i_0 = 2 log2 n is quasi-polynomial (Rossman), but polynomial-size circuits that detect cliques of size i_0 at much smaller i_0 (say 5) would make a jump at i_0 < v_0 harmless and at v_0 <= i_0 <= k harmful. Such circuits (K_5 detection, size n^5) are polynomial, so C1309 must be checked for subgraph-detection circuits [contains K_s] with v_0 <= s <= log n (next round).
 3. The computation fixes k = 12 rather than k ~ Bin(n, kappa/n), and its noise floor is far above polylog/N.
+
+## 191. Round 1331 (item 75, round 7/10): subgraph-detection circuits against profile smoothness (C1309): no jump at constant density; the sparse regime is excluded by the mixture
+
+Topic check: the natural candidates for a jump in the clique-size profile are K_s-detection circuits. At constant density p' in [1/2, 0.6] the count form [#K_s >= theta] has a profile that is a smooth function of a degree-s polynomial in i at scale n^(s-1), with Newton extrapolation error far below the allowance. The detection form [contains K_s] is constant up to exp(-Theta(n^2)) for fixed s. A genuine jump needs sparse p' or s near the clique number, and both lie outside the milestone-B' setting (constant-density mixture, polynomial size). No F-entry.
+
+Analysis, count form m = [#K_s >= theta] (size O(n^s), monotone). Planting V with |V| = i adds in expectation
+    mu_extra(i) = sum_(j = 2)^(min(i, s)) C(i, j) C(n - i, s - j) p^(C(s,2) - C(j,2)) (1 - p^(C(j,2)))
+copies, a polynomial of degree s in i. The count fluctuates at scale sigma_s, of order sqrt(N) n^(s-2) (edge-fluctuation part, Janson-Luczak-Rucinski Ch. 6). In units of sigma_s the j-th term is of order k^j n^(1-j), so a(i) = G(x(i)) with x(i) = sum_j C(i, j) n^(1-j) (1 + o(1)) and G smooth at scale 1 (local limit law of subgraph counts, as used in MESO, R359). The v_0-th order part of the profile is at most max((k^2/n)^(ceil(v_0/2)), k^(v_0) n^(1 - v_0)), polylog n^(-ceil(v_0/2)). Against the allowance (1 + Delta I)/N with I of order sqrt(N), this gives N |err| / (1 + I) of order polylog n^(2 - ceil(v_0/2)), which is <= polylog for v_0 >= 3 and decays for v_0 >= 5. The planted copies inside V (j = s) contribute C(i, s)/sigma_s = O(k^s n^(1-s)), so there is no jump at i = s.
+
+Computation (experiments/s41/r1331_ks_profile.py; mpmath, 80 digits; Gaussian local law with the edge-fluctuation variance; threshold at the null median; k = round(2 ln n)):
+
+| s | n | k | a(k) - a(0) | I | N\|err\|/(1+I), v_0 = 5 | v_0 = 7 |
+|---|---|---|---|---|---|---|
+| 4 | 1e3 | 14 | 0.0529 | 564 | 0.117 | 3.0e-3 |
+| 4 | 1e4 | 18 | 0.0087 | 5.6e3 | 5.4e-3 | 2.7e-5 |
+| 4 | 1e5 | 23 | 0.0014 | 5.6e4 | 2.5e-4 | 2.1e-7 |
+| 5 | 1e3 | 14 | 0.0538 | 564 | 0.119 | 5.2e-3 |
+| 5 | 1e5 | 23 | 0.0014 | 5.6e4 | 2.5e-4 | 3.1e-7 |
+| 6 | 1e3 | 14 | 0.0548 | 564 | 0.112 | 7.9e-3 |
+| 6 | 1e5 | 23 | 0.0014 | 5.6e4 | 2.5e-4 | 4.1e-7 |
+
+(The s = 5 and 6 rows at n = 1e4 match s = 4 to three digits; see the script output.) The extrapolation error is far below the allowance and decays in n. The advantage a(k) - a(0) itself is of order k^2/n, the edge-count scale, which the density matching of (SPR) removes and the Newton extrapolation absorbs (j = 2 term, degree 2 < v_0).
+
+Detection form m = [contains K_s]:
+- At constant density, Pr[G(n, p') has no K_s] = exp(-Theta(n^2)) for fixed s (Janson's inequality), so a(i) = 1 - exp(-Theta(n^2)) for every i and the extrapolation error is exp(-Theta(n^2)) times polylog.
+- A jump a(i) = q + (1 - q)[i >= s] with q bounded away from 1 needs p' of order n^(-2/(s-1)) (the K_s threshold). There the Newton error at v_0 <= s <= k is of order (1 - q) C(k, s)-type polylog, which is Theta(1) and far above polylog/N, so C1282 and C1309 would fail.
+- That regime is excluded twice. First, the milestone-B' construction uses the constant-density mixture p ~ U[p, p + Delta] (Lemma RCH, Section 100). Second, at p' = n^(-2/(s-1)) a planted clique of size k >= s is trivially detected in polynomial time, so no hardness is claimed there.
+- Near the clique number (s of about 2 log2 n at p' = 1/2), [contains K_s] has Pr about 1/2, but its circuit size is n^(Theta(log n)), excluded. Moreover k = |K| is about ln n < 2 log2 n, so the planted clique never forces K_s.
+
+Observation 191.1 (PENDING AUDIT, registered as R374). Sharp jumps of the clique-size profile at sizes v_0 <= i <= C log n occur exactly for circuits that detect cliques of size i at a density where the null rarely contains them. At constant density this requires i >= (2 - o(1)) log2 n, beyond the planted size and beyond polynomial size. So C1309 can fail only through non-smooth but jump-free profiles, not through detection jumps.
+
+Literature:
+- Janson, S., Luczak, T. and Rucinski, A., Random Graphs (Wiley 2000), Ch. 3 (Janson's inequality) and Ch. 6 (asymptotic distribution of subgraph counts).
+- Matula 1976 and Bollobas-Erdos 1976 (clique number of G(n, 1/2) concentrated at 2 log2 n).
+
+Bearing on P vs NP. Direct, consistency: the most natural obstruction to profile smoothness (subgraph detection) is harmless in the milestone-B' regime. It explains why the constant-density mixture is essential: at sparse density the same circuits detect the planted clique, and C1282 is false there, as it must be.
+
+Self-critique:
+1. The Gaussian local law for #K_s is used at precision far below 1/N in the tails of the window. A local limit theorem for subgraph counts at that precision is not proved (only the characteristic-function bounds of R358 to R361 for triangles).
+2. Only single-count thresholds. Circuits combining K_s counts with different s, or counts restricted to vertex subsets, could build profiles with steeper high-order differences. The degree-s polynomial structure still holds for each count, so MDIFF applies, but the joint law is needed.
+3. Observation 191.1 is an argument, not a theorem. Non-smooth jump-free profiles (oscillating a(i)) are not excluded, and no polynomial-size example has been tried.
