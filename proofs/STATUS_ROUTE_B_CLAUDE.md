@@ -3158,3 +3158,6 @@ Topic check: per-vertex and two-level circuits have profile scales of order sqrt
 
 ## Round 1334 (item 75 closed)
 Topic check: NEWTON needed vertex-symmetric m. The corrected NEWTON' (R377) averages the profile over uniform i-sets and holds for the non-symmetric slices of R337 in the planted mixture model. Item 75 closes with the chain milestone B' <= (H1) + C1282 + R295 + R337 + R364, C1282 <=> C1309 <= C1310 + constant-clique bound. Item 76 attacks C1310.
+
+## Round 1335 (item 76, round 1/10)
+Topic check: Lemma STAR (R378) writes the clique-size profile through the star-effectiveness ratio rho_m(l), with rho_m(2) = 1 exact; C1310 is smoothness of rho_m. Sharp-threshold theorems bound influence from below and do not help (F197). The remaining tool candidate is low-influence structure theory.

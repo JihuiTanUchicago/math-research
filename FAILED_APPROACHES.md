@@ -1181,3 +1181,6 @@ Lemma FLIP bounds the signed tail of every monotone circuit by (2|K|)^(v_0) Pr[f
 
 ## F196 (round 1332): monotonicity of the clique-size profile as a route to C1309
 For monotone m the Newton error is sum_(l >= v_0) d_l + sum_(l < v_0) gamma_l d_l (Lemma INC, R375), with increments d_l >= 0 and |gamma_l| = O(k^(v_0 - 1)). Monotonicity alone gives |err| <= [a(k) - a(v_0 - 1)] + polylog [a(v_0 - 1) - a(0)]. The first term is the unmatched planted advantage (FLIP), equivalent to (SPR) up to polylog (R372), so the reduction is circular. Step profiles attain the bound. Cancellation must come from the scale of the profile in i (C1310), not from monotonicity. Section 192.
+
+## F197 (round 1335): threshold-width (sharp-threshold) theorems as a route to the profile scale C1310
+Friedgut-Kalai, Bourgain/Friedgut and Hatami give lower bounds on total influence (sharpness) or structure at low influence. C1310 needs upper bounds on the high-order differences of the clique-size profile, equivalently smoothness of the star-effectiveness ratio rho_m(l) of Lemma STAR (R378). Upper bounds on influence (I = O(sqrt N) for monotone m) control only first differences, and bounding rho step-wise is equivalent to FLIP, which is circular (R372). The direction is wrong; the low-influence structure theorems remain a possible tool for the case I <= polylog. Section 195.

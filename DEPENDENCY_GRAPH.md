@@ -823,3 +823,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1333 (item 75 synthesis): milestone B' <= (H1) + C1282 + R295 + R337 + R364; C1282 (fixed |K|) <=> C1309 [R373]; C1309 <= C1310 + constant-clique bound [R375]; C1306/C1307 -> C1310 (one mechanism); circular routes F195, F196; evidence R368, R374, R376.
 
 - Round 1334: R370 -> R377 (NEWTON', replaces the symmetric clause of R373); C1282 <=> C1309 (averaged profile) via R377; item 75 closed, item 76 targets C1310.
+
+- Round 1335: R375 + R377 -> R378 (STAR); C1310 <=> smoothness of rho_m along the clique path; width-theorem route F197.

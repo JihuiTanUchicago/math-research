@@ -7693,3 +7693,45 @@ Self-critique:
 1. NEWTON' averages over K. C1282 as stated in Section 143 is an expectation over (W, K), so the averaged form is what is needed, but any later use of per-K tails (for example in variance or Cauchy-Schwarz steps of ULR') would need the unaveraged form, which is not a function of |V| alone.
 2. The density matching shifts p' by C(kappa, 2)(1 - p)/N depending on |K|, so in the mixture W and |K| are not exactly independent. Conditioning on |K| first and then drawing W at the matched density keeps NEWTON' valid conditionally, but a-bar then depends on k through p'(k). That adds a smooth k-dependence of order k^2/N, which the extrapolation absorbs only up to its own v_0-th difference, of order k^(2 v_0)/N^(v_0), negligible.
 3. Item 75 produced reformulations and consistency checks, not a proof. The hard core, average-case monotone hardness of planted clique at polylog/N precision, is unchanged in substance; only its form is cleaner.
+
+## 195. Round 1335 (item 76, round 1/10): the clique-size path in the edge lattice; star-to-random ratio (Lemma STAR, R378); threshold-width theorems point the wrong way (F197)
+
+Topic check: along the nested path X_i = W + E(V_i), step i adds a star from a uniform new vertex to V_(i-1). The first difference of the averaged profile is exactly (i - 1)(1 - p)(I/N) rho_m(i), where rho_m(i) is the star-to-random effectiveness ratio and rho_m(2) = 1 exactly. Threshold-width theorems (Friedgut-Kalai, Bourgain, Hatami) bound the width from above, i.e. influence from below. C1310 needs upper bounds on high-order differences of the profile, which is the opposite direction, so the transfer fails (F197). The right object is the smoothness of rho_m in i; for max degree rho(i) = exp((i + O(1))/s) with s of order sqrt(n / log n).
+
+Setting. Fix a uniform random order x_1, x_2, ... of [n] independent of W ~ G(n, p') (or the mixture), V_i = {x_1, ..., x_i}, X_i = W + E(V_i). Then a-bar(i) = E m(X_i) (V_i is a uniform i-set), X_0 = X_1 = W, and X_i - X_(i-1) = the absent pairs of the star {x_i y : y in V_(i-1)}, about (i - 1)(1 - p) of them.
+
+**Lemma STAR (R378, PENDING AUDIT).** For every monotone m, with I(m) = sum_e Pr_W[e pivotal for m],
+    a-bar(i) - a-bar(i - 1) = (i - 1)(1 - p) (I(m)/N) rho_m(i),   rho_m(i) >= 0,   rho_m(2) = 1,
+where rho_m(i) is defined by this identity. Further:
+- rho_m(i) = 1 for all i if m depends on W only through the edge count, to first order in 1/sigma.
+- The Newton error of the profile is err = (1 - p)(I/N) [sum_(l >= v_0) (l - 1) rho(l) + sum_(l < v_0) gamma_l (l - 1) rho(l)] (Lemma INC).
+- So C1309 at the milestone-B' allowance tau (1 + Delta I)/N holds iff the Newton-type error E_rho of the sequence (l - 1) rho_m(l) is at most tau Delta (1 + o(1)) up to the 1/I part.
+Proof.
+1. X_2 - X_1 is the single pair x_1 x_2, a uniform pair independent of W. So a-bar(2) - a-bar(1) = Pr[x_1 x_2 absent in W and pivotal] = (1 - p) (1/N) sum_e Pr[e pivotal] by independence of e's status from its pivotality. This gives rho(2) = 1.
+2. Monotonicity gives a-bar(i) - a-bar(i - 1) >= 0.
+3. The Newton form follows by substituting the increments into INC (R375). []
+Consequences.
+(a) If rho_m(l) <= polylog for all l <= k, then |E_rho| <= polylog sum_l |gamma_l| l = polylog. So C1309 holds at the B' scale with no smoothness. But sum_l (l - 1) rho(l) (1 - p) I/N = a-bar(k) - a-bar(0) is the unmatched advantage, so per-step boundedness of rho (rho >= 0) is equivalent to FLIP, hence circular (R372). This is the step-wise form of F195/F196.
+(b) The non-circular content of C1310 in this language: rho_m may be large, but l -> (l - 1) rho_m(l) must have small v_0-th differences relative to its size (smoothness of the star-effectiveness ratio along the clique path).
+
+Calibration (experiments/s41/r1335_star_vs_random.py; Poisson model of R376, exact in mpmath). Max-degree threshold at the median, rho(i) for i = 2..k:
+- n = 1e3 (k = 14): 1.00, 1.08, 1.16, ..., 2.24, 2.41;
+- n = 1e4 (k = 18): 1.00, 1.03, ..., 1.54, 1.58;
+- n = 1e5 (k = 23): 1.00, 1.01, ..., 1.23, 1.24.
+rho(2) = 1 exactly as the lemma says, and rho(i) is about exp((i - 2)/s) with s = 14, 37, 99. The predicted sqrt(n / log n) is 12, 33, 93. The star edges become more effective because they pile up at one vertex, but only on the degree-tail scale sqrt(n / log n), which is far above k. So the profile is smooth at that scale, consistent with R376.
+
+F197 (recorded in FAILED_APPROACHES.md). Threshold-width (sharp-threshold) theorems as a route to C1310.
+- Friedgut-Kalai (symmetric monotone properties have threshold width O(log(1/epsilon)/log n) in p), Bourgain/Friedgut (non-sharp thresholds are approximated by local properties) and Hatami's structure theorem all give lower bounds on total influence (sharpness) or structure when influence is small.
+- C1310 needs upper bounds on the high-order differences of a-bar(i), equivalently smoothness of rho_m(l); a lower bound on I says nothing about them.
+- The only general upper bound for monotone m, I(m) = O(sqrt(N)) (from the edge-isoperimetric/majority bound), controls first differences of the p-profile and, via STAR, only first differences of a-bar if rho is bounded, which is circular by (a).
+- So no transfer of width bounds gives s_m >= k N^(1/v_0), or even s_m >= polylog. Item 76 (i) should instead look for a smoothness mechanism for rho_m (for example concentration of the planted-law influences I^(pl)_l along the path).
+What survives: Hatami's theorem in the low-influence regime (I = O(1)) gives m close to a junta-like local function; for those, profiles are polynomial in i of bounded degree up to small error, i.e. smooth. This could cover the case I(m) <= polylog, where the allowance is about 1/N and smoothness matters most. To be examined in round 1336.
+
+Literature: Friedgut, E. and Kalai, G., Proc. AMS 124 (1996); Friedgut, E., JAMS 12 (1999) with Bourgain's appendix; Hatami, H., A structure theorem for Boolean functions with small total influences, Ann. of Math. 176 (2012) 509-533; Kahn, J., Kalai, G. and Linial, N., The influence of variables on Boolean functions, FOCS 1988 (influence bounds for monotone functions). No reference treats influence along a planted-clique path.
+
+Bearing on P vs NP. Direct and corrective for item 76: the natural tool family (sharp thresholds) points the wrong way. The precise object is now the star-effectiveness ratio rho_m(l) along the clique path, with rho_m(2) = 1 exact. Its boundedness is equivalent to the target, which is circular; its smoothness is the non-circular C1310.
+
+Self-critique:
+1. The claim that width theorems give only lower bounds on influence is correct for the cited theorems. But Bourgain's and Hatami's theorems also give structure (approximation by juntas) in the low-influence case, which could imply smoothness there; this is not yet used.
+2. The calibration uses one symmetric statistic. Circuits with rho_m growing fast but smoothly (for example exp(l^2/s)) would satisfy C1310 with s replaced by sqrt(s), so the real requirement is on the exponent's scale, not on rho itself.
+3. Lemma STAR uses the uniform-order coupling. For non-symmetric slices m_j the identity holds in the averaged form (R377), but rho_m(l) then mixes the effects of different stars and may hide cancellations.
