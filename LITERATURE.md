@@ -544,3 +544,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Russo, L., On the critical percolation probabilities, Z. Wahrsch. Verw. Gebiete 56 (1981) 229-237; Margulis, G. A., Probabilistic characteristics of graphs with large connectivity, Problemy Peredachi Informatsii 10 (1974) 101-108. Cited in round 1328 (random-edge comparison for the flip bound C1308).
 
 - Round 1329: no new reference. A literature check (Rossman 2014; Cavalar-Kumar-Rossman 2022) finds no quantitative comparison of planted-clique edges with random edges for monotone statistics at precision polylog/N.
+
+- Davis, P. J., Interpolation and Approximation (Blaisdell 1963; Dover 1975), Ch. III (Newton interpolation and extrapolation error). Cited in round 1330 for Lemma NEWTON.

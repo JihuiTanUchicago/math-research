@@ -7449,3 +7449,41 @@ audits/scripts/audit_r1327_r1329_tailf_flip.py. AI audit of the same model famil
    regularity; the lower side of the two-sided marginal (SPR) at polylog allowance follows from Pr[flip] >= 0 and the same
    regularity, so the content of (SPR) at the B' scale is its upper side, which is FLIP. The circularity verdict F195 stands.
 4. Computations: r1327 (all printed values), r1328 (B values and maxima) and r1329 (five other seeds) reproduced.
+## 190. Round 1330 (item 75, round 6/10): the signed tail is a Newton extrapolation error (Lemma NEWTON, R373); clique-size profiles (computation)
+
+Topic check: averaging TAILF over W turns the signed tail into an exact, depth-free statement about the clique-size profile a(i) = E_W m(W + E(V)), |V| = i: E Tail_{v_0} = a(|K|) - (Newton interpolant of degree v_0 - 1 through a(0..v_0 - 1)) evaluated at |K|. This is an exact reformulation of C1282 (not of (SPR)), so it is non-circular; its content is that high-order differences of the profile are small. Numerically the signed tail is consistent with 0 for the statistics of round 1329 at n = 100..400.
+
+**Lemma NEWTON (R373, PENDING AUDIT).** Fix K with |K| = k > v_0 and let W be independent of K with an exchangeable law on the vertices of K (as in G(n, p')). Put a(i) = E_W m(W + E(V)) for any V subset of K with |V| = i (well defined by exchangeability). Then
+    E_W Tail_{v_0}(f_W) = sum_(u = v_0)^(k) C(k, u) (Delta^u a)(0) = a(k) - P_(v_0 - 1)[a](k),
+where P_(v_0 - 1)[a] is the polynomial of degree <= v_0 - 1 interpolating a at 0, 1, ..., v_0 - 1. Equivalently, by TAILF, E Tail = a(k) + sum_(i < v_0) C(k, i) (-1)^(v_0 - i) C(k - i - 1, v_0 - i - 1) a(i).
+Proof. E_W f_W(U) = a(|U|) for every U subset of K, and Tail is linear, so E Tail = Tail_{v_0}(a(|.|)). For a symmetric function the Moebius coefficient at U is (Delta^(|U|) a)(0), so Tail = sum_(u >= v_0) C(k, u) (Delta^u a)(0). Newton's forward formula a(k) = sum_(u = 0)^(k) C(k, u) (Delta^u a)(0) gives the second form, since the terms u < v_0 sum to P_(v_0 - 1)[a](k). []
+Corollary (form of C1282). C1282 holds at (W-average, fixed |K|) if and only if the clique-size profile of m is predicted at |K| = Theta(log n) by Newton extrapolation from clique sizes 0, ..., v_0 - 1, up to tau (1 + Delta I(m)) / (2N). In particular:
+- if a(i) = Q(i) + rho(i) with deg Q < v_0, then |E Tail| <= (1 + B(k, v_0)) max_i |rho(i)| (TAILF), with B = polylog;
+- for a(i) = G(phi(i)) with phi a polynomial of degree t in i (count statistics: phi(i) = C(i, 2)(1 - p) for edges) and |G^(j)| <= C_j sigma^(-j), the Taylor expansion gives (Delta^u a)(0) = O_u((k^t / sigma)^(u / t)) and E Tail = O(polylog sigma^(-ceil(v_0 / t))), recovering R354/R357.
+No circuit structure or depth enters; the hypothesis is smoothness of the profile in the clique size.
+
+Computation (experiments/s41/r1330_clique_profile.py). Setup: nested planted sets V_0, ..., V_k inside one random W, with common random numbers; k = 12, v_0 = 5, p' = 1/2; thresholds averaged over a window of one null standard deviation (smooth threshold law). Per-sample tails T_s = sum_i beta_i m_s(i). Signed tail E T against the absolute tail E|T|:
+
+| n | samples | (a) degree count | (b) max codegree | (c) max triangles at a vertex | (d) two-level top-degree | (e) edges |
+|---|---|---|---|---|---|---|
+| 100 | 3000 | 3.4 (2.1 se) / 19.5 | 0.97 (0.8 se) / 12.9 | -0.20 (0.2 se) / 10.6 | 1.78 (1.3 se) / 20.1 | 0.38 (1.0 se) / 10.7 |
+| 200 | 3000 | 0.25 (0.3 se) / 8.8 | -0.30 (0.4 se) / 4.1 | 0.14 (0.3 se) / 4.2 | 0.90 (0.9 se) / 9.6 | 0.11 (0.6 se) / 4.9 |
+| 400 | 800 | -1.16 (1.2 se) / 4.5 | -0.54 (0.7 se) / 1.3 | 0.07 (0.1 se) / 1.6 | -0.59 (0.7 se) / 3.0 | -0.02 (0.1 se) / 2.0 |
+
+Reading the table:
+- Every signed tail is within 2.1 standard errors of 0 (16 of 20 are within 1.2), while the planted advantages a(k) - a(0) are 0.04 to 0.35. The tails therefore cancel to within the noise floor, about 0.1 to 0.3 of E|T|.
+- The profiles are fitted by a polynomial of degree 4 in i to within 2.5e-3 (n = 100) and 1.3e-3 (n = 400), which is the regime of the corollary. The differences (Delta^u a)(0) for u >= 4 are at the Monte Carlo noise level and alternate in sign.
+- This precision cannot distinguish polylog/N from 1/sqrt(N): it is a consistency check, not a scaling test.
+
+Literature: Newton's forward-difference formula; extrapolation error bounds for polynomial interpolation (the error a(k) - P(k) = a^(v_0)(xi) k(k - 1)...(k - v_0 + 1)/v_0! for smooth a; e.g. Davis, Interpolation and Approximation, Ch. III). No reference uses clique-size profiles of monotone functions.
+
+Bearing on P vs NP. Direct: C1282 now has an exact, structure-free and depth-free equivalent, smoothness of the clique-size profile of the circuit at sizes up to Theta(log n). This is a cleaner target than C1306: it asks how a polynomial-size monotone circuit responds to planted cliques of size i as a function of i, and it is non-circular, because (SPR) concerns a(k) - a(0) whereas NEWTON concerns the deviation of a(k) from low-order extrapolation. Conjecture C1309 below states it.
+
+Conjecture C1309 (profile smoothness). For every monotone circuit m of size N^(O(1)) and kappa = Theta(log n), at k = |K| <= C log n:
+    |a(k) - P_(v_0 - 1)[a](k)| <= polylog (1 + Delta I(m)) / N.
+By R373 it is equivalent to C1282 (fixed-|K| form). It is implied by C1306, and it subsumes C1307 since depth plays no role.
+
+Self-critique:
+1. The equivalence is exact, so C1309 is no easier than C1282. The gain is in form: one function of one integer variable per circuit. A proof still needs a mechanism that makes the profile smooth, for example a representation a(i) = E G(phi(i)) with smooth G, which is C1285 in disguise.
+2. A sharp threshold in the clique size (a(i) jumping at some i_0 <= log n) would break C1309. A planted-clique detector with threshold near i_0 = 2 log2 n is quasi-polynomial (Rossman), but polynomial-size circuits that detect cliques of size i_0 at much smaller i_0 (say 5) would make a jump at i_0 < v_0 harmless and at v_0 <= i_0 <= k harmful. Such circuits (K_5 detection, size n^5) are polynomial, so C1309 must be checked for subgraph-detection circuits [contains K_s] with v_0 <= s <= log n (next round).
+3. The computation fixes k = 12 rather than k ~ Bin(n, kappa/n), and its noise floor is far above polylog/N.

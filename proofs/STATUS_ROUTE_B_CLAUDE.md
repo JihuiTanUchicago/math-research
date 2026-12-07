@@ -3143,3 +3143,6 @@ Topic check: Lemma FLIP (R371) bounds the signed tail of any monotone circuit by
 
 ## Round 1329 (item 75, round 5/10)
 Topic check: the flip bound holds numerically, with planted edges at most about twice as effective as random edges up to n = 800. But FLIP is equivalent to (SPR) up to polylog, so the round-1328 chain was circular (F195). The non-circular route is again the signed cancellation C1306/C1307.
+
+## Round 1330 (item 75, round 6/10)
+Topic check: Lemma NEWTON (R373) makes the W-averaged signed tail exactly the Newton extrapolation error of the clique-size profile a(i) from sizes below v_0 to |K|. So C1282 is equivalent to profile smoothness C1309, with no structure or depth and no circularity. Numerics are consistent at n = 100..400. The next risk is circuits with a sharp jump in clique size, such as K_s detectors with v_0 <= s <= log n.

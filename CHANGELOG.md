@@ -2697,3 +2697,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1328 (Claude, item 75 round 4/10): Lemma FLIP (R371): by TAILF the signed tail of any monotone circuit is at most (2|K|)^(v_0) Pr[K flips g], depth-free; at the milestone-B' scale C1282 reduces to the flip bound C1308 (fine-precision unmatched planted advantage); C1307 not needed for B'; C1306 superseded at the B' scale. Section 188.
 
 - Round 1329 (Claude, item 75 round 5/10): stress test of C1308. Planted-clique edges are 1 to 2 times as effective as random edges for degree-count, codegree, triangle and two-level thresholds at n = 100..800 (no refutation). Proposition FLIP-SPR (R372): FLIP is equivalent to (SPR) up to polylog, so the round-1328 chain is circular (F195). C1306 and C1307 restored as the non-circular route. Section 189.
+
+- Round 1330 (Claude, item 75 round 6/10): Lemma NEWTON (R373): the W-averaged signed tail equals a(|K|) minus the degree-(v_0 - 1) Newton extrapolation of the clique-size profile a(i); C1282 is equivalent to profile smoothness C1309 (non-circular, depth-free). Computation: signed tails consistent with 0 at n = 100..400. Section 190.
