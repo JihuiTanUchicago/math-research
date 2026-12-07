@@ -6359,7 +6359,8 @@ x = M p' + z sigma an integer with |z| <= sigma / 4. There is an absolute C = C(
 Proof. Extend phi(y) = exp(H(y)), H(y) = log Gamma(M + 1) - log Gamma(y + 1) - log Gamma(M - y + 1) + y log p' + (M - y) log(1 - p'), to real
 y in (-1, M + 1); phi(x) = Pr[B = x] at integers. (i) Mean value theorem for finite differences: Delta^j phi(x) = phi^(j)(xi) for some
 xi in [x, x + j]. (ii) Derivatives of H: H'(y) = -psi(y + 1) + psi(M - y + 1) + log(p'/(1 - p')) = -(y - M p')/sigma^2 + O(1/sigma^2), so
-|H'| <= C (1 + |z|) / sigma on [x, x + j]; for m >= 2, H^(m)(y) = -psi^(m-1)(y + 1) + (-1)^m psi^(m-1)(M - y + 1) and
+|H'| <= C (1 + |z|) / sigma on [x, x + j] [Auditor, run 87: false for j > sigma (1 + |z|); the correct bound is
+C (1 + |z| + sqrt(j)) / sigma, which gives the same conclusion; see item 3 of the run 87 revision at the end of the file]; for m >= 2, H^(m)(y) = -psi^(m-1)(y + 1) + (-1)^m psi^(m-1)(M - y + 1) and
 |psi^(m-1)(u)| <= C (m - 2)! u^(-(m-1)) for u >= 1, with y + 1, M - y + 1 >= c sigma^2 on the window, so |H^(m)| <= C (m - 2)! (c sigma^2)^(-(m-1)).
 (iii) phi^(j) / phi = j! [t^j] exp(sum_m H^(m) t^m / m!). With A_1 = C (1 + |z|) / sigma and sum_{m >= 2} |H^(m)| t^m / m! <= C' t^2 / sigma^2
 for t <= c sigma^2 / 2, Cauchy's bound gives |phi^(j)| / phi <= j! t^(-j) exp(A_1 t + C' t^2 / sigma^2). Take A = max(A_1, sqrt(j) / sigma) and
@@ -6554,3 +6555,51 @@ GF(2) polynomials is the subject of Gowers-norm estimates (e.g. Viola-Wigderson)
 
 Bearing. Direct: C1296 (ii) holds for the triangle count on most of [theta_1, pi] with superpolynomial decay, uniformly in the linear
 perturbation that the conditioning on pairs touching K introduces; the remaining ranges are explicit (C1297).
+## Auditor revision (2026-12-07, second AI audit, run 87: Sections 160 to 164, rounds 1300 to 1304)
+Scope: Sections 160 to 164 (R353 DISJ, F190, C1293, R354 DIFF-Phi and Lemma SUB, R355 EDGE, R356 BIN-DIFF, R357 DEG-EDGE, the
+large-|K| reduction, the closing summary of item 72), read completely. Sections 165 onward are NOT covered. Original text unchanged
+except for one bracketed annotation (Section 163, step (ii)). Script: audits/scripts/audit_r1300_r1304_count_thresholds.py (about
+3.5 minutes; modes disj, diffphi, mob, bindiff, hprime, edge, deg, bigk). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass
+of run 87.
+1. Section 160, Lemma DISJ (R353): no gap found (identity confirmed exactly on 300 random instances). F190: the argument is correct
+   (the pair variables are local parts of influence 1, the active ones are the absent pairs of E(K)).
+2. Section 161, Lemma DIFF-Phi (R354): no gap found. The hypothesis R > max Phi is used (control in the script). The constant of
+   the Corollary, |Tail_{v_0}(F)| <= 2^(v_0) C(|K|, v_0) max |F| for an arbitrary real F on subsets of K, is correct: the tail equals
+   F(K) [|K| >= v_0] + sum_{|U| < v_0} F(U) (-1)^(v_0 - |U|) C(|K| - |U| - 1, v_0 - |U| - 1), and
+   C(k, u) C(k - u - 1, v_0 - u - 1) <= C(k, v_0) C(v_0, u).
+3. Section 163, Lemma BIN-DIFF (R356): the statement stands; four steps of the proof need a correction (small gap, repaired here).
+   (a) Step (ii): on the window [x, x + j], y - M p' ranges up to |z| sigma + j, so |H'(y)| <= C (|z| sigma + j) / sigma^2 + O(1 / sigma^2)
+   <= C (1 + |z| + sqrt(j)) / sigma (use j / sigma^2 <= sqrt(j) / sigma for j <= sigma^2). The bound C (1 + |z|) / sigma of the text is
+   false for j > sigma (1 + |z|): at z = 0, j = sigma^2 / 4, p' = 1/2, |H'(x + j)| = 0.25 while (1 + |z|) / sigma = 1 / sigma (script,
+   mode hprime). Put A_1 = C (1 + |z| + sqrt(j)) / sigma in step (iii); the rest is unchanged and the final bound is the stated one.
+   (b) Step (ii): |psi^(m-1)(u)| <= C (m - 2)! u^(-(m-1)) is not uniform in m: exactly
+   |psi^(k)(u)| = k! sum_{i >= 0} (u + i)^(-(k+1)) <= (k - 1)! u^(-k) (1 + k / u), and the factor 1 + k / u is unbounded for k > u.
+   The extra term contributes sum_{m >= 2} (m - 1)! t^m / (m! u^m) <= (t / u)^2 for t <= u / 2 to the exponent in (iii), which is
+   <= C t^2 / sigma^4: harmless.
+   (c) Step (iii): with y + 1, M - y + 1 >= sigma^2 / 2 on the window (c = 1/2), the Cauchy radius must satisfy t <= sigma^2 / 4, while
+   t = j / A with A >= sqrt(j) / sigma only gives t <= sigma^2 / 2. Take A = max(A_1, 2 sqrt(j) / sigma): then t <= sigma sqrt(j) / 2 <=
+   sigma^2 / 4. This changes C only.
+   (d) Step (iv): log-concavity of phi gives a lower bound for phi(xi) between integers, not an upper bound. The claim holds for a
+   different reason: xi is within distance 1 of an integer point x + i of the window, so phi(xi) <= phi(x + i) e^(max |H'|) and
+   max |H'| <= C (1 + |z| + sqrt(j)) / sigma <= C' because |z| <= sigma / 4 and j <= sigma^2 / 4.
+   Test (mode bindiff, exact integer arithmetic, every j <= sigma^2 / 4 and |z| <= sigma / 4, p' = 1/2, 1/3, 1/10, 9/10, M up to
+   1600): the effective constant stays below 0.64; without the sqrt(j) term it grows with j (5.6 at M = 1600), so the sqrt(j) of
+   the statement cannot be dropped in a bound of the form C^j (it is the hypothesis LLT' of Section 162 with C_j = C^j that would
+   be false, not BIN-DIFF).
+4. Section 162 and 163, Proposition EDGE (R355): no gap found, with three reading notes. (a) (Delta^j w)_1 is, up to sign, the
+   j-th difference of the binomial probabilities at x = theta - c - 1 - j, so BIN-DIFF is applied on the window [x, x + j] ending
+   at theta - c - 1. (b) 'e^(-z^2/2) / sigma' stands for the binomial point probability at theta; it is the Gaussian value up to a
+   constant only for |z| = o(sigma^(1/3)). The comparison of the two sides does not need this: both contain a binomial point
+   probability, of Bin(M, p') on one side and Bin(N - 1, p') on the other, at points differing by O(|K|^2), and their ratio is
+   exp(O((1 + |z|) |K|^2 / sigma)). (c) For |z| above sigma / polylog the requirement follows from the trivial bound
+   |E Tail| <= 2^(v_0) E[C(|K|, v_0)] Pr[f non-constant] against the allowance tau / (2N), as the text indicates.
+   Test (mode edge): the exact conditional expectation of the tail divided by Pr[B = theta] sigma^(-(ceil(v_0/2) - 1)) stays
+   bounded for M = 400 to 25600, v_0 = 3 to 6, z = 0, 1, 3 (and does not tend to 0 for v_0 = 5: the order is attained).
+5. Section 164: large-|K| reduction: no gap found. Proposition DEG-EDGE (R357): no gap found, two notes on (c). The displayed
+   ratio omits the factor (1 + |z|)^(C v_0) present in (a), (b); and BIN-DIFF needs j <= sigma_S^2 / 4 for all j < |S cap E(K)| <=
+   C(L, 2), i.e. sigma_S^2 >= 2 L^2 = O(log^2 n) (covered by '|S| >= polylog', but it is this condition that fixes the polylog
+   together with the convergence of the series in j). In (c) no factor 2^(v_0) C(|K|, v_0) is needed: C(Phi_S, j + 1) is the number
+   of (j + 1)-sets of absent pairs of S inside E(U), a sum of monomials, and its tail is the number of those sets spanning at
+   least v_0 vertices. Test (mode deg): the conditional tail of a degree gate divided by Pr[B = d] sigma^(-(v_0 - 2)) is bounded.
+Verdicts: R353, R354, R355, R357: second AI audit: no gap found. R356: second AI audit: gap repaired (proof steps (ii) to (iv);
+statement unchanged).
