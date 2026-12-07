@@ -9319,3 +9319,42 @@ Self-critique:
 1. The l-scan stopped at max(128, 2 ln n), far below sqrt(k ln n) for k = (ln n)^2 and n^(1/4); the table therefore tests only the region OBST-V already excludes, and the claim about the region above sqrt(k ln n) rests on the cubic-versus-quadratic estimate, not on computation.
 2. OBST-V uses the null part p^(C(l+1,2)) as a lower bound on q_Y; the accounting could in principle discard unions more cleverly (keeping (l+1)-cliques when cheap), which changes q_Y and is not covered.
 3. The adv(A~) column of the script underflowed (reported as -1e9) for n >= 2^256 and was not used; the approximator-advantage side of the accounting is therefore unchecked at large n.
+
+
+## Section 231 (round 1370, item 79 round 6/10, Thread A): the clique-family counterexample to C1320 below (ln n)^3 (R412, F211)
+
+Definition used (the weakest form any plucking needs). A beta-robust clique-sunflower in a family F of l-sets is a kernel B (|B| = b < l) with P[some A in F, A contains B, has K_A present | K_B present] >= 1 - beta under G(n,p). (Sunflowers with pairwise disjoint petals, as in Section 230, are subfamilies, so a family with no robust kernel in this sense has no robust sunflower in any sense.)
+
+Proposition CLQF (R412, proved). Let U be a vertex set of size u and F = all l-subsets of U. For every b < l, by Markov,
+  P[some A in F, A contains B, K_A present | K_B present] <= M_b := C(u-b, l-b) p^(C(l,2) - C(b,2)).
+If max_b M_b < 1 - beta then F contains no beta-robust clique-sunflower, so every plucking threshold satisfies L >= C(u,l). Choosing u maximal with C(u,l) p^C(l,2) <= (1-beta)/2 gives ln L >= C(l,2) ln(1/p) - ln 2 - O(1): exponent constant c = 1 in ln L <= c l^2 ln(1/p)/2. Asymptotically u is about (l/e) p^(-(l-1)/2), and the binding kernel is b = l - 1 with M_(l-1) about (l/e) p^((l-1)/2), so the condition holds iff (l - 1) ln(1/p)/2 > ln(l/e) + O(1), i.e. at threshold density l (ln n)/(k - 1) > ln l roughly. In the region C1320 needs (l of order sqrt(k ln n)) this is sqrt(k ln n) ln n/k > ln l, i.e. k < (ln n)^3/(ln l)^2 up to constants.
+
+Computation 1 (experiments/s41/r1370_clique_family.py, 420-digit arithmetic, beta = 1e-6; c = ln|F|/(C(l,2) ln(1/p)); the family is a valid counterexample when max_b ln M_b < 0):
+
+| k | n | l | u | max_b ln M_b | c |
+|---|---|---|---|---|---|
+| ln n = 44 | 2^64 | 6 / 42 | 466 / n | -0.70 / -31.1 | 0.978 / 0.982 |
+| (ln n)^1.5 = 295 | 2^64 | 114 / 228 | 1.1e9 / 6.4e16 | -0.69 / -0.69 | 0.9996 / 0.9999 |
+| (ln n)^2 = 1967 | 2^64 | 295 = sqrt(k ln n) / 590 | 8.4e4 / 1.3e8 | -0.69 / -0.69 | 0.9997 / 0.9999 |
+| (ln n)^2 = 1967 | 2^64 | 44 = sqrt(k) | 68 | +2.44 (robust) | |
+| ln n = 177 | 2^256 | 13 / 175 | 9.7e5 / n | -0.69 / -173 | 0.996 / 0.988 |
+| (ln n)^1.5 = 2363 | 2^256 | 647 / 1295 | 2.9e23 / 7.9e44 | -0.69 / -0.69 | 0.99998 / 0.99999 |
+| (ln n)^2 = 31486 | 2^256 | 2363 = sqrt(k ln n) | 5.3e8 | -0.69 | 0.99998 |
+| ln n = 709 | 2^1024 | 26 / 707 | 7.9e11 / n | -0.69 / -706 | 0.999 / 0.995 |
+| (ln n)^1.5 = 18909 | 2^1024 | 137 | 8542 | -0.71 | 0.999 |
+| (ln n)^3 = 87300 | 2^64 | 295 / 1967 | 305 / 3035 | +12.1 / +170 (robust) | |
+| n^(1/4) = 65536 | 2^64 | 256 / 1705 | 266 / 2905 | +10.8 / +138 (robust) | |
+| (ln n)^2 = 503791 | 2^1024 | 709 | 1094 | +59.8 (robust) | |
+
+Computation 2 (experiments/s41/r1370_small_mc.py; exact families, Monte Carlo of G(u,p) with the kernel forced): u = 11, l = 5, p = 1/2 (|F| = 462): P[some petal clique | K_B] = 0.212, 0.111, 0.105, 0.156, 0.361 for b = 0..4 (Markov 0.451, 0.205, 0.164, 0.219, 0.438); u = 16, l = 6 (|F| = 8008): at most 0.288 (b = 5); u = 9, l = 4, p = 0.3: at most 0.152. None is robust even at beta = 0.6; the Markov bounds are within a factor 1.2 to 2.1.
+
+F211 (recorded in FAILED_APPROACHES.md). C1320 (a vertex-spread robust clique-sunflower bound with exponent constant c < 1/2 for l above sqrt(k)) is false whenever k < about (ln n)^3/(ln l)^2: the family of all l-subsets of a set just below the l-clique threshold has c = 1 - o(1) and no robust kernel. Consequence: for such k, union-bound accounting at threshold density fails for every term size l from 3 up to k (OBST-V below sqrt(k), CLQF above), whatever sunflower lemma is used: S L^2 q_Y(l) >= S p^(-2C(l,2) + C(l+1,2))/4 = S p^(-l(l-3)/2)/4.
+
+What survives. (a) Regime k >= (ln n)^3 (p = 1 - Theta(ln n/k), very close to 1): the clique family is robust through large kernels (single-vertex petals over l - 1 forced vertices), so C1320 is not refuted there; call this C1320'. (b) Gate-level Harris charging (HARRIS-AND, R411) is untouched by CLQF: it avoids the union bound instead of improving the sunflower bound, and is now the only route for k below (ln n)^3.
+
+Bearing on P vs NP. Structural: closes the union-bound version of the approximation method at threshold density for k up to about (ln n)^3 by an explicit extremal family, for every possible sunflower lemma. C1317 now needs either the near-complete regime k >= (ln n)^3 (C1320') or a gate-level correlation argument (Harris charging) that the classical method does not have.
+
+Self-critique:
+1. CLQF lower-bounds the plucking threshold of any scheme that plucks only robust kernels; schemes that pluck non-robust kernels and pay the error on the planted side (two-sided plucking) are not covered.
+2. The (ln n)^3 boundary is from the b = l - 1 kernel only and the table's l grid; a finer scan of l near sqrt(k ln n) for k between (ln n)^2 and (ln n)^3 was not done.
+3. Computation 1 caps l at 3000, so for k = (ln n)^3 and n^(1/4) only l up to about sqrt(k ln n) at n = 2^64 was tested; the robust verdict there is for those l, not a proof that C1320' holds.

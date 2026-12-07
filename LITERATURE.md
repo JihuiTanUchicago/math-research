@@ -627,3 +627,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Rossman, B., The monotone complexity of k-clique on random graphs, SIAM J. Comput. 43 (2014) 256-279 (quasi-sunflowers; threshold density). Cited in round 1368.
 
 - Round 1369: Erdos-Rado sunflower lemma (classical, l! (r-1)^l) and Harris (1960) used; no new reference.
+
+- Round 1370: no new reference (Markov's inequality; the clique-family construction is ours).

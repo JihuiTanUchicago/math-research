@@ -3263,3 +3263,6 @@ Topic check: the robust-sunflower approximation method, written out with explici
 
 ## Round 1369 (item 79, round 5/10)
 Topic check: pairwise disjoint families force every robust-sunflower plucking threshold above ln(1/beta)/p^C(l,2), so per-gate union-bound accounting at threshold density fails for terms of size up to about sqrt(k) whatever sunflower lemma is used (R411, F210). C1317 now hinges on one explicit constant, a vertex-spread clique-sunflower bound with exponent constant below 1/2 for l above sqrt(k) (C1320), plus Harris charging at AND gates.
+
+## Round 1370 (item 79, round 6/10)
+Topic check: the family of all l-subsets of a set just below the clique threshold contains no robust clique-sunflower, so plucking thresholds are at least p^(-C(l,2)) and C1320 fails for k below about (ln n)^3 (R412, F211). Union-bound approximation accounting at threshold density is therefore closed in that range for every term size; C1317 needs Harris-type gate charging or the near-complete regime k >= (ln n)^3 (C1320').

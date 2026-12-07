@@ -1234,3 +1234,7 @@ Idea: Razborov-style approximators (ORs of clique indicators of size <= l), pluc
 
 ## F210 (round 1369): vertex-level clique-sunflower plucking with Erdos-Rado bounds and per-gate union bounds at threshold density (C1317)
 Idea: pluck classical r-sunflowers of vertex sets (r = ln(1/beta)/p^C(l,2) petals, robust under G(n,p) given the kernel). Failure: ln S_max <= -35 for k = ln n, (ln n)^2, n^(1/4) at n = 2^64..2^1024 (needed (ln n)^2); for l <= about sqrt(k) every sunflower bound fails (OBST-V, disjoint families), above it the Erdos-Rado exponent is cubic in l against a quadratic allowance. Lesson: only a vertex-spread bound with exponent constant below 1/2 (C1320) or gate-level Harris charging can work. Section 230; R411.
+
+
+## F211 (round 1370): vertex-spread robust clique-sunflower bound with exponent constant c < 1/2 (C1320), k below (ln n)^3
+Refuted by the clique family (CLQF, R412): all l-subsets of a set of size just below the l-clique threshold of G(u,p) have no robust kernel (Markov certificate, checked by Monte Carlo at small sizes) and plucking exponent constant c = 1 - o(1); valid for l ~ sqrt(k ln n) when k < (ln n)^3/(ln l)^2 (computed for k = ln n, (ln n)^1.5, (ln n)^2 at n = 2^64..2^1024). Lesson: in this range no sunflower lemma rescues per-gate union bounds; only correlation (Harris) charging or the near-complete regime remain. Section 231.
