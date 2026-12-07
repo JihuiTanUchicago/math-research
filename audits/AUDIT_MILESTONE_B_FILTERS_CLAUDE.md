@@ -1619,3 +1619,69 @@ A later pass should look at: Section 160 onward (R353 DISJ, F190, C1293); whethe
 for gates that are not degree thresholds at distinct vertices; a joint anti-concentration statement for several count statistics
 (what a general ACT' needs); r1296 with a longer time limit.
 
+## Pass of run 87 (2026-12-07): Sections 160 to 164 (rounds 1300 to 1304; R353 to R357)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 160 to 164 at HEAD 41af475 (author commits af6a442 to 6db57ef, rounds
+1300 to 1304; the last author commit touching the file, 10dcada, concerns Section 167). Sections 165 to 167 (rounds 1305 to 1307,
+R358, R359, F191, C1295, C1296): not audited.
+Scope: every statement and proof read line by line and rederived by hand before running anything; exact tests written
+independently of experiments/s41/r1300..r1304 (none of the author scripts was rerun). Literature pointers (Petrov, de Boor,
+Abramowitz-Stegun 6.4.11) not opened; the polygamma series psi^(k)(u) = (-1)^(k+1) k! sum_i (u + i)^(-(k+1)) was used directly.
+
+Findings by lemma.
+- R353 Lemma DISJ: OK. Pivotality for an OR over disjoint supports factorises; third display is REM's first bound summed
+  (kappa^u <= max(1, kappa)^(j_0)). F190: OK as a refutation of C1292 (i). C1293: a conjecture, read only.
+- R354 Lemma DIFF-Phi: OK (Newton forward formula, hockey stick, degree count). R > max Phi is necessary. Corollary constant: OK
+  (exact formula for the tail of an arbitrary F in item 2 of the run 87 revision; maximum 1 + sum_u C(k,u) C(k-u-1, v_0-u-1)).
+  Lemma SUB: OK; the 'Hence ... O((1 + |z|)^C sigma_S^(-(ceil(v_0/2) - 1)))' sentence rests on computation (B) (j <= 4) at that
+  point of the file and becomes a proof only with R356.
+- R355 Proposition EDGE: OK given LLT', and OK unconditionally with R356 (Section 163). Three reading notes (item 4 of the
+  revision): position of the window; meaning of e^(-z^2/2) / sigma; large |z|. The averaging over K: E[C(|K|, v_0) C(|K|, 2)^(j+1)]
+  is a moment of a binomial variable of mean kappa, <= C(v_0, j) max(1, kappa)^(v_0 + 2j + 2); for the series in j the reduction to
+  |K| <= L of Section 164 is what makes it rigorous (Section 162 alone is loose here: MINOR, closed by Section 164).
+- R356 Lemma BIN-DIFF: statement OK; proof: GAP (small), repaired. Step (ii) bound of |H'| false for j > sigma (1 + |z|);
+  polygamma bound not uniform in m; Cauchy radius off by a factor 2; step (iv) justified by the wrong property. All four corrected
+  in item 3 of the revision; the final inequality is the stated one. LLT' of Section 162 with C_j = C^j would be false (the
+  sqrt(j) is necessary): with general C_j it is not contradicted.
+- R357 Proposition DEG-EDGE: large-|K| reduction OK (Chernoff (e kappa / L)^L; natural logarithm). (a): OK. (b): OK (f(U) = [x in U]
+  [m(U) >= r] with r >= 1 when the gate is not already 1; R349 gives j >= v_0 - 2; allowance by Russo). (c): OK, two notes (missing
+  (1 + |z|)^C in the ratio; the polylog threshold is fixed by sigma_S^2 >= 2 L^2 and the series in j).
+- Closing summary of item 72: consistent with the sections.
+
+Tests run. Command: python3 audits/scripts/audit_r1300_r1304_count_thresholds.py (about 205 s, almost all in bindiff). Output
+(edge and deg tables abridged to M = 400 and M = 25600; bigk abridged):
+    disj: 300 random OR's of 2..4 monotone functions on disjoint supports, exact: violations 0; max of sum I(L_i) prod q / I(L) = 0.9205 (<= 1)
+    diffphi: 243 (instance, v_0) pairs with t in {1,2,3}, integer c_T in [1,3]: identity and the vanishing of Tail(C(Phi,j+1)) for j < ceil(v_0/t) - 1 (368 cases): violations 0
+    diffphi: control with R = 3 <= max Phi = 6: lhs -5, rhs 5 (differ: hypothesis R > max Phi is used)
+    mob: |Tail_v0(f)| / (2^v0 C(k,v0) max|f|) over 4000 random f, k <= 6: max 0.8750 (<= 1); extremal sign pattern at k = 6, v0 = 3: Tail = 50, bound 160, exact maximum 1 + sum_u C(k,u) C(k-u-1, v0-u-1) = 50
+    bindiff: M = 64, p' = 1/2, sigma = 4.00, j <= 4: C_eff = 0.389 at (z, j) = (0.0, 2); without sqrt(j): 1.073 at (0.0, 4)
+    bindiff: M = 400, p' = 1/2, sigma = 10.00, j <= 25: C_eff = 0.501 at (z, j) = (2.5, 1); without sqrt(j): 2.911 at (0.0, 24)
+    bindiff: M = 1600, p' = 1/2, sigma = 20.00, j <= 100: C_eff = 0.637 at (z, j) = (5.0, 1); without sqrt(j): 5.600 at (-0.05, 99)
+    bindiff: M = 300, p' = 1/3, sigma = 8.16, j <= 16: C_eff = 0.470 at (z, j) = (0.0, 14); without sqrt(j): 2.265 at (0.0, 15)
+    bindiff: M = 900, p' = 1/3, sigma = 14.14, j <= 50: C_eff = 0.582 at (z, j) = (-3.54, 1); without sqrt(j): 4.096 at (0.0, 50)
+    bindiff: M = 1000, p' = 1/10, sigma = 9.49, j <= 22: C_eff = 0.503 at (z, j) = (-2.32, 1); without sqrt(j): 2.721 at (0.0, 22)
+    bindiff: M = 1000, p' = 9/10, sigma = 9.49, j <= 22: C_eff = 0.526 at (z, j) = (2.32, 1); without sqrt(j): 2.832 at (0.0, 22)
+    hprime: M = 400, z = 0, j = sigma^2/4 = 25: |H'(x+j)| ~ 0.2557, (1+|z|)/sigma = 0.1000, ratio 2.56
+    hprime: M = 25600, z = 0, j = sigma^2/4 = 1600: |H'(x+j)| ~ 0.2514, (1+|z|)/sigma = 0.0125, ratio 20.11
+    edge: exact E[Tail_v0 | K, E(K) absent] / ( Pr[B = theta] sigma^-(ceil(v0/2)-1) ), |K| = 6, p' = 1/2
+      M =    400 z = 0: v0=3:    -44.023  v0=4:    -33.283  v0=5:    -59.382  v0=6:    +27.126
+      M =    400 z = 3: v0=3:  +1431.254  v0=4:  +1139.096  v0=5:  +5809.401  v0=6:  +1170.680
+      M =  25600 z = 0: v0=3:     -7.613  v0=4:     -6.238  v0=5:   -192.116  v0=6:    -13.867
+      M =  25600 z = 1: v0=3:   +104.222  v0=4:    +44.258  v0=5:    -39.963  v0=6:     -9.639
+      M =  25600 z = 3: v0=3:   +383.470  v0=4:   +192.140  v0=5:  +1933.961  v0=6:   +212.722
+    deg: exact E[Tail_v0 | x in K, 5 absent K-neighbours] / ( Pr[B = d] sigma^-(v0-2) ), p' = 1/2
+      M =    400 z = 0: v0=3:     -2.377  v0=4:     -8.992  v0=5:     +3.748  v0=6:     +2.330
+      M =  25600 z = 0: v0=3:     -0.312  v0=4:     -9.984  v0=5:     +0.506  v0=6:     +2.989
+      M =  25600 z = 3: v0=3:    +32.608  v0=4:    +85.799  v0=5:    +95.129  v0=6:    +30.606
+    bigk: n = 10000, kappa = 9.21, L = 69: Pr[|K|>=L] = 1.93e-36 (n^-5 = 1.0e-20); E[2^6 C(|K|,6) 1] = 1.50e-26; tau/N scale n^-2 = 1e-08
+    bigk: n = 1000000, kappa = 41.45, L = 307: Pr[|K|>=L] = 5.63e-154 (n^-5 = 1.0e-30); E[2^6 C(|K|,6) 1] = 4.00e-140
+Limits of the tests: bindiff covers M <= 1600 only (constant C(p') observed, not proved to stay below 0.64); the edge and deg
+tables use one fixed K-pattern (|K| = 6, all pairs of E(K) absent) and p' = 1/2; the average over K and the comparison with the
+allowance were checked by hand only. Proposition DEG-EDGE (c) has no numerical test.
+
+Verdict: R353, R354, R355, R357: second AI audit: no gap found. R356: second AI audit: gap repaired (proof steps; statement
+unchanged).
+A later pass should look at: Sections 165 to 167 (R358 CHF, R359 MESO, F191, C1295, C1296; Section 167 was corrected twice by the
+author after posting: read the final text); a numerical test of DEG-EDGE (c) with |S| of intermediate size; BIN-DIFF for p'
+depending on n is not claimed and would need C(p') explicit.
+
