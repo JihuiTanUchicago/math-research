@@ -9444,3 +9444,54 @@ Self-critique:
 1. The instance has constant k = 6 and n <= 120; the decay of Delta with n (about n^(-1.6) between 24 and 120) is in the constant-k regime and says nothing direct about growing k.
 2. Only the AND-of-two-ORs gate and one remainder were tested; deeper circuits, where approximated inputs themselves carry propagated errors, may behave differently.
 3. C1321' is stated informally (sensitivity of R_i with respect to a non-Boolean difference); a precise version needs a choice of the influence notion under the planted and null laws, which was not made.
+
+
+## Section 234 (round 1373, item 79 round 9/10): synthesis of item 79 and a two-level differential computation (R415)
+
+### 234.1 Synthesis of item 79 (rounds 1365-1373)
+
+Item 79 asked for the quasi-sunflower error analysis behind C1317 (one-sided, threshold density, growing k), with two side threads opened by item 78's closing: whether the planted-clique floor (F207) harms the milestone-B' chain (Thread C), and whether a corrected planted law can lower the floor (Thread B, C1319).
+
+Thread C (round 1365). R407 (MDW): the min-degree statistic that caps the negation count is a low-layer effect; its top-window U-tail is below polylog/N from n = 400 on. C1313 is not violated by it, and F207 constrains only the PREC use of planted laws (negation counts), not the B' chain. Closed.
+
+Thread B (rounds 1366-1367). R408 (DC1): a degree-corrected planted law keeps the CLIQUE_k separation and lowers monotone advantages by a factor 7 to 11 relative to the planted-clique floor. R409 (MOM): exact means; after a null control (threshold-max noise 1.5e-3 to 4e-3) the only real residuals are extremes of local profiles (about 6e-3 at n = 200). F208: correcting the triangle mean by codegree-tilted additions compresses the degree profile and doubles the extreme residuals. Refined target C1319': match per-vertex star laws (and pair-star laws) to total variation N^(-1+o(1)). Paused, open.
+
+Thread A (rounds 1368-1373). R410 (QSF-ACC, OBST): explicit one-sided accounting; in edge coordinates the robust-sunflower factor (1/p)^(c C(l,2)), squared at AND gates, beats the clique-discard gain (F209). R411 (OBST-V, HARRIS-AND): disjoint families force every plucking threshold above ln(1/beta)/p^(C(l,2)) for l up to about sqrt(k) (F210 for Erdos-Rado vertex plucking). R412 (CLQF): all l-subsets of a set just below the clique threshold refute C1320 for k below about (ln n)^3 (F211). R413 (RANDF): random spread families refute C1320' in the near-complete regime too (F212); with them every plucking threshold has exponent constant c >= 1 in every regime, so one-sided per-gate accounting (union bounds or Harris charging) is closed at threshold density, and the AND of two spread ORs has a constant one-sided error. R414 (DIFF): exact differential telescoping; per-gate differential charges track input advantages instead of error probabilities. R415 (below): along an OR of AND gates the differential charges are context-weighted and their absolute sum matches the total, with no cancellation needed.
+
+Map after item 79.
+
+| route | status |
+|---|---|
+| milestone-B' chain (C1313 at the B' scale) | unaffected by the planted-clique floor (R407) |
+| slice route with planted-clique laws, negation counts | capped near 1.5 log2 n by the floor (R406); beyond needs C1319' |
+| C1317 by the one-sided approximation method at threshold density | closed for every k and l (R410-R413, F209-F212) |
+| C1317 by differential (advantage-charged) accounting | open: C1321' (global influence-weighted budget), supported by R414-R415 |
+| matched-law obstacle C1313/C1314 | unchanged; C1321' is its threshold-density analogue |
+
+Honest assessment. Item 79 produced mostly negative structure: three extremal constructions (disjoint, clique, random spread families) close the classical approximation method at threshold density for growing k, independently of any sunflower lemma. The positive content is the differential telescoping, which turns constant one-sided errors into charges of input-advantage size and, along a remainder, into context-weighted charges whose absolute sum equals the total on the tested circuits. This is a reformulation, not a bound: C1321' asks for a global budget that no current technique provides, and it is the same kind of statement as the matched-law obstacle. Realistic next direction: C1321' on structured circuit classes (depth 2-3, read-once layers) where the remainder's advantage can be computed, to see whether the budget is provable there; or C1319' if a planted law with matched star laws can be built.
+
+### 234.2 Computation: differential charges along an OR of AND gates (R415)
+
+Circuit m = OR_(j=1..4) (f_(2j-1) AND f_(2j)) on the R414 instance (k = 6, threshold density, l = 3, eight disjoint spread triangle families with P_X[f] about 1/2); every AND gate has approximator 0, so A~ = 0. Replacing g_1, ..., g_4 in order: Delta_i = (E_Y - E_X)[g_i AND NOT m_i], m_i = OR_(j > i) g_j (experiments/s41/r1373_two_level.py).
+
+| n | gate | Delta_i | context-free adv(g_i) | P_X / P_Y[remainder sensitive] |
+|---|---|---|---|---|
+| 60 | 1 | -0.0018 | +0.0606 | 0.425 / 0.330 |
+| 60 | 2 | +0.0047 | +0.0613 | 0.565 / 0.474 |
+| 60 | 3 | +0.0291 | +0.0619 | 0.748 / 0.686 |
+| 60 | 4 | +0.0618 | +0.0618 | 1 / 1 |
+| 120 | 1 | -0.0002 | +0.0164 | 0.420 / 0.388 |
+| 120 | 2 | +0.0026 | +0.0201 | 0.562 / 0.534 |
+| 120 | 3 | +0.0084 | +0.0222 | 0.751 / 0.731 |
+| 120 | 4 | +0.0203 | +0.0203 | 1 / 1 |
+
+Totals: n = 60: adv(m) - adv(A~) = +0.0938, sum |Delta_i| = 0.0974, sum |adv(g_i)| = 0.2456; n = 120: +0.0311, 0.0315, 0.0791 (standard errors of a difference 0.0029 and 0.0041).
+
+Lemma TL (R415; identity proved, sizes numerical). (i) Delta_i = P_Y[g_i] P_Y[NOT m_i | g_i] - P_X[g_i] P_X[NOT m_i | g_i] contains, besides adv(g_i) times the sensitivity, the remainder's own advantage with the opposite sign (the planted law makes the remainder more likely to absorb the gate: sensitivity 0.425 under X versus 0.330 under Y for gate 1 at n = 60). (ii) On the tested circuits the absolute sum of the differential charges equals the total difference to within 4% (no cancellation between gates is needed), while the context-free charges overcount by a factor 2.5 to 2.6; early gates in the order carry essentially zero charge. So the right per-gate quantity is not adv(inputs) times sensitivity but the advantage of 'gate on and remainder off', and an influence-weighted budget is tight in this example.
+
+Bearing on P vs NP. Clarifying: the differential charges along a remainder include the remainder's advantage with a negative sign, which is the mechanism by which a global budget could hold even though every context-free per-gate bound is too large.
+
+Self-critique:
+1. One circuit shape (OR of ANDs) with constant k; in deeper circuits the remainder is not a simple OR and the opposite-sign term need not dominate.
+2. The order of replacement changes the individual Delta_i (early gates carry nothing); any budget statement must be order-independent or fix a canonical order, which was not addressed.
+3. The synthesis rates C1321' as the analogue of the matched-law obstacle without a formal reduction in either direction.

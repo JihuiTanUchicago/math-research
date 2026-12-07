@@ -1244,3 +1244,5 @@ Refuted by the clique family (CLQF, R412): all l-subsets of a set of size just b
 Random spread families (RANDF, R413) of (1/2) ln(1/beta) p^(-C(l,2)) l-sets have no robust clique-sunflower in every tested regime, including k = (ln n)^3 and n^(1/4), so the plucking exponent constant is >= 1 everywhere and the AND charge S L^2 q_Y is >= S. Harris charging inherits the same factor. The AND of two spread ORs has a constant one-sided error (its approximator is 0), so the failure is in the approximation itself. Lesson: charge errors by advantage (C1321). Section 232.
 
 - Round 1372: no new failed approach; R414 quantifies F212 (one-sided error constant 0.27-0.50 at n = 24-120) and shows per-gate differential sums fail at superpolynomial size, recorded as a refinement (C1321') rather than an F-entry.
+
+- Round 1373: no new failed approach (item 79 synthesis lists F207-F212).
