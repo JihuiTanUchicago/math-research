@@ -5554,3 +5554,38 @@ Bearing. Direct and corrective: the tail of the vertex-moment expansion must be 
 the original tail requirement of CT68 with no repair-event relaxation. The repair-event results (R324, R326-R336, R338-R340, auditor
 ENC/ENC') remain valid as sufficient conditions for the classes they cover (localized circuits, DNFs), where the repair mass is
 genuinely small (n^(-v_0 + o(1))).
+
+## 144. Round 1284 (item 70, last round): the signed tail cancels for max degree (computation); pequalnp recheck; closing summary of item 70
+
+Computation (experiments/s41/r1284_maxdeg_tail.py). For g = [max degree >= d] (d one above the median), W ~ G(n, 1/2), K ~ Bin(n, kappa/n)
+with kappa = 6, the tail of the U-expansion given (W, K) is the truncated Moebius sum
+    tail(W, K) = f(K) - sum_{|U'| < v_0} f(U') (-1)^(v_0 - 1 - |U'|) C(|K| - |U'| - 1, v_0 - 1 - |U'|),   f(U) = g(W + E(U)),
+which equals sum_{U inside K, |U| >= v_0} mu_f(U). Monte Carlo output:
+    n = 100, v_0 = 3, 30000 samples: Pr[tail != 0] = 0.0637, N E[tail] = 142.9 (se 9.85), N E|tail| = 376.2, ratio 0.38;
+    n = 100, v_0 = 5, 30000 samples: Pr[tail != 0] = 0.03757, N E[tail] = -56.27 (se 56.2), N E|tail| = 797.8, ratio 0.0705;
+    n = 200, v_0 = 3, 20000 samples: Pr[tail != 0] = 0.0181, N E[tail] = 236.8 (se 23.2), N E|tail| = 404, ratio 0.586.
+Reading. At v_0 = 3 the tail contains the order-3 layer, which is not small for this g (it is handled by (H1) / R311-R312 in CT68, and
+its size here reflects n = 100, 200 << (log n)^7, Section 100). At v_0 = 5 the signed tail is statistically indistinguishable from 0 at
+precision 56 / N while the absolute tail is 798 / N: a cancellation by a factor >= 7 within the sampling error, of the kind F188 says
+any repair-event bound must miss. The absolute tail E|tail| is itself an upper bound of the repair-event type (|tail| <= 2^(v_0)
+C(|K|, v_0) 1_{B'}), so the gap between the two columns is exactly what C1282 has to capture. Not a proof; small n.
+Heuristic mechanism (to be proved in item 71). For max degree, f(U) = OR_{x in U} [c_x(U) >= r_x(W)], where c_x(U) is the number of
+absent pairs from x to U - x and r_x = d - deg_W(x). When one vertex x is critical (r_x = 1 is the typical case near the top), f(U) =
+[x in U and U - x meets the non-neighbourhood of x], whose Moebius transform is supported on sets of size <= 2 containing x (a
+'star of order 2'); higher Moebius coefficients come only from interactions of several critical vertices or from r_x >= 2, both of which
+need more coincidences. So the high layers of degree-type functions are governed by the number of simultaneously critical vertices,
+not by the repair mass. Lemma to aim for (item 71): for f = OR of single-vertex threshold events with thresholds r_x, mu_f(U) = 0
+whenever |U| > 1 + sum over critical x in U of r_x, plus inclusion-exclusion over sets of critical vertices.
+
+pequalnp recheck (round 1284): FETCH_HEAD 4db4bf9 ('Land 59 proofs (record-first archive)'), unchanged since round 1254; no new material.
+
+Closing summary of item 70 (rounds 1275-1284). Results: R335 / R336 ((H2) for DNFs of pair-degree n^(1/2 - eps); exponents repaired by
+audit 83); R337 (Lemma SLS: hypothesis (S) holds with monotone slice size (2t + 1) s + O(t^2)); R338 (Lemma ENC-m: the auditor's
+encoding for any monotone function with short minterms); R339 / R341 (first-moment form (**) and Theorem CT68'); R340 (Lemma RMI:
+repair mass <= C(u) n^(u-2) I(g), equality at u = 2). With audit 83's Corollary ENC' and R334, the repair-event condition holds for all
+polynomial-size monotone DNFs. Refuted: F185, F186 (C1277), F187 ((*') false for the edge-count threshold; C1279 false), F188 ((H2')
+false for the max-degree threshold at kappa = Theta(log n); C1281 false). Superseded: C1278. Status of the route: milestone B <=
+(H1) + C1282 (signed tail) + R295 + R337; the repair-event route covers DNFs and localized circuits only. Item 71 opened on C1282
+and on planting with kappa = O(1).
+Bearing: direct. Item 70 removed one hypothesis ((S)) and showed that the remaining general-circuit hypothesis cannot be a
+repair-event bound: it must be a cancellation statement for the vertex-moment layers.

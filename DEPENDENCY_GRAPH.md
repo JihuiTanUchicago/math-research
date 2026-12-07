@@ -762,3 +762,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - F187: (H2) of CT68 false (edge-count threshold); C1279 false. R339 (Lemma FM) <- auditor ULR' first inequality; (SPR) <- (H1) + (H2') [(**) for all poly-size monotone circuits]; (H2') for DNFs <- ENC/ENC' + R334; (H2') for short-minterm functions <- R338 + C1280.
 - R341 (CT68') <- Section 124 + auditor ULR' first inequality; milestone B <- (H1) + (H2') + R295 + R337. R340 (RMI) <- pivotal shift + Russo; (H2') single repairs within polylog of the allowance <- R340 + mixture.
 - F188: (H2') false at kappa = Theta(log n) (max-degree threshold); C1281 false. Milestone B <- (H1) + C1282 (signed tail) + R295 + R337; (H2') remains sufficient for DNFs and localized circuits.
+- Item 70 closed (round 1284). C1282 for degree-threshold functions <- C1283 (Moebius support of degree-type functions); evidence r1284.

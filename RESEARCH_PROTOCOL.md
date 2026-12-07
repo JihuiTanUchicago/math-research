@@ -620,8 +620,16 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    general depth can be reduced to depth 3 by a restriction / switching argument that preserves the planted law. Next pequalnp recheck in
    round 1274.
 
-70. ACTIVE from round 1275 (budget 10 rounds, 1275-1284): (H2) beyond bounded-support DNFs, jointly with the ChatGPT line (ChatGPT
+70. CLOSED in round 1284 (budget 10 rounds, 1275-1284; summary: Section 144 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R335-R341, F185-F188, audit 83). Was: ACTIVE from round 1275 (budget 10 rounds, 1275-1284): (H2) beyond bounded-support DNFs, jointly with the ChatGPT line (ChatGPT
    results taken as correct). (i) The s-dependence: make the constants of R329 / R332 polynomial (not exponential) in the support s, or
    find a counterexample DNF of support O(log n) and polynomial size violating (*'); (ii) moderate-degree heavy pairs (C1272) via multi-scale
    thresholds; (iii) CNFs and depth-3 circuits in the minimal-repair form (R317 branching, R321 / ULR'); (iv) a first look at hypothesis (S)
    (slice sizes in R295), untouched for many items. Next pequalnp recheck in round 1284.
+
+71. ACTIVE from round 1285 (budget 10 rounds, 1285-1294): the signed tail C1282 of the vertex-moment expansion, jointly with the ChatGPT
+   line (ChatGPT results taken as correct). Repair-event (absolute-value) tail conditions are false in general at kappa = Theta(log n)
+   (F187, F188). (i) The cancellation mechanism for degree-type functions (computation r1284: max degree, v_0 = 5, signed tail
+   consistent with 0 while the absolute tail is about 800 / N at n = 100): state and prove it for functions of the form
+   OR_x [deg_U-type statistic at x >= r_x]; (ii) whether kappa can be taken O(1) in the planting (small planted structure plus
+   amplification) so that the repair-event condition (H2') becomes usable; (iii) a signed tail for DNFs that does not go through the repair
+   event (consistency check with ENC'); (iv) monotone circuits as sums of 'degree-type' and 'local' parts. Next pequalnp recheck in round 1294.
