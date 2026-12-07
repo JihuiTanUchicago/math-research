@@ -3269,3 +3269,6 @@ Topic check: the family of all l-subsets of a set just below the clique threshol
 
 ## Round 1371 (item 79, round 7/10)
 Topic check: random spread families have no robust clique-sunflower, so every plucking threshold at threshold density is at least p^(-C(l,2)) in all regimes (R413), refuting C1320' too (F212). One-sided per-gate approximation accounting, with union bounds or Harris charging, is therefore closed at threshold density; the only remaining route charges each gate's error by its advantage (C1321), which meets the matched-law obstacle of items 75-77.
+
+## Round 1372 (item 79, round 8/10)
+Topic check: charging each gate's approximation error by its advantage instead of its probability turns F212's constant error into a charge of the size of the gate's input advantages, which shrinks further when the rest of the circuit absorbs the gate (R414). Summed gate by gate this is still too large for superpolynomial circuits, so the remaining target is a global, influence-weighted budget (C1321').

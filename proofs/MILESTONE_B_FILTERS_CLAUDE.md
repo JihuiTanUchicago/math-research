@@ -9393,3 +9393,31 @@ Self-critique:
 1. RANDF's b >= 1 verification is a scan, not a proof for every b; the Chernoff step uses a crude multiplicative search, and kernels with b between 60 and l/4 were sampled only at a few points.
 2. The AND example (two spread families) is argued by independence heuristics (Janson-type); a computed instance with exact probabilities at small n would make F212's 'failure in the approximation' clause quantitative.
 3. C1321 may be no easier than the matched-law obstacle C1313/C1314: error events are not monotone, so HARRIS does not apply to them directly; the gain over the union bound is unproven.
+
+
+## Section 233 (round 1372, item 79 round 8/10, Thread A): differential accounting on an explicit AND gate (R414)
+
+(2) Telescoping, precisely. Let m be a monotone circuit with gates g_1, ..., g_S in topological order, and m_i the circuit in which g_1..g_i are replaced by their approximators (each approximator computed from the already approximated inputs), so m_0 = m and m_S = A~. Then exactly
+  adv(m) - adv(A~) = sum_(i=1)^S Delta_i,  Delta_i = (E_Y - E_X)[ R_i(h_i) - R_i(A~_i) ],
+where h_i is the gate operation applied to the approximated inputs of g_i, A~_i its approximator, and R_i the (monotone) remainder of m_(i-1) above g_i, viewed as a function of the value at g_i and of the input graph. The one-sided method bounds |Delta_i| by P_Y[h_i != A~_i] (F212 shows this is a constant at threshold density); the differential method must bound Delta_i itself, an advantage of a non-monotone difference.
+
+(1) Instance (experiments/s41/r1372_differential.py). k = 6, p = n^(-2/(k-1)) (threshold density), l = 3; F_1, F_2, F_3 disjoint random families of 3-sets with m p^3 about ln 2 (P_X[f_i] about 1/2); gate g = f_1 AND f_2, whose unions all have 6 > l vertices, so A~_g = 0. Monte Carlo with the planted K_6 for Y:
+
+| n | p | m | adv(f_i) | one-sided error P_Y[g] | Delta for R = identity (= adv g) | P_Y[g AND NOT f_3] | Delta for R(x) = x OR f_3 |
+|---|---|---|---|---|---|---|---|
+| 24 | 0.2805 | 31 | 0.209 to 0.218 | 0.499 | +0.250 | 0.140 | +0.023 |
+| 60 | 0.1944 | 94 | 0.056 to 0.059 | 0.310 | +0.059 | 0.136 | +0.013 |
+| 120 | 0.1473 | 217 | 0.013 to 0.020 | 0.269 | +0.017 | 0.128 | +0.003 |
+
+(standard errors of the differences 0.0016, 0.0022, 0.0029.)
+
+Lemma DIFF (R414; identity proved, sizes numerical). (i) The telescoping identity above holds for every monotone circuit and every approximation scheme. (ii) On the AND-of-spread-ORs gate at threshold density, the one-sided charge stays at a constant (P_X[g] = 0.25, P_Y[g] from 0.50 down to 0.27), while the differential charge Delta tracks the advantage of the gate's inputs (0.250, 0.059, 0.017 against adv(f_i) of 0.21, 0.057, 0.017) and falls further, by a factor 5 to 11, when the gate's output is absorbed by an OR in the remainder (Delta = 0.023, 0.013, 0.003). So differential accounting removes the constant error of F212 for this gate type: the charge is of the order of the input advantages, which HARRIS (R402) bounds for independent terms.
+
+Consequence and refined target. A context-free per-gate bound cannot be below the input advantage, which for spread approximator families at threshold density is polynomially small (about m p^(C(l,2)) (l k/n)^2/p, i.e. (l k/n)^2/p), not n^(-ln n). Summing |Delta_i| over S = n^(ln n) gates therefore fails; the total sum_i Delta_i is at most 2 in absolute value, so the per-gate terms must be weighted by context. The measured reduction through R = x OR f_3 is the sensitivity of the remainder: |Delta_i| is roughly adv(inputs) times P[R_i is sensitive to g_i]. C1321' (refinement of C1321): sum_i adv(inputs of g_i) P[R_i sensitive to g_i] <= eps for monotone circuits of size n^(ln n) with approximated inputs; equivalently a bound on the total influence-weighted input advantage along the circuit. This is a genuinely global statement, not a per-gate one.
+
+Bearing on P vs NP. Structural: differential accounting is the correct replacement for the one-sided method at threshold density (it turns a constant error into an input-advantage-sized one), but it exposes that any approach through per-gate bounds must use the sensitivity of the rest of the circuit, i.e. a global influence budget.
+
+Self-critique:
+1. The instance has constant k = 6 and n <= 120; the decay of Delta with n (about n^(-1.6) between 24 and 120) is in the constant-k regime and says nothing direct about growing k.
+2. Only the AND-of-two-ORs gate and one remainder were tested; deeper circuits, where approximated inputs themselves carry propagated errors, may behave differently.
+3. C1321' is stated informally (sensitivity of R_i with respect to a non-Boolean difference); a precise version needs a choice of the influence notion under the planted and null laws, which was not made.

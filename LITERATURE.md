@@ -631,3 +631,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1370: no new reference (Markov's inequality; the clique-family construction is ours).
 
 - Round 1371: Harris (1960) and Chernoff bounds used; no new reference.
+
+- Round 1372: no new reference.
