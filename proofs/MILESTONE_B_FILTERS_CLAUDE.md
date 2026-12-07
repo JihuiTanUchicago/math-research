@@ -6484,3 +6484,39 @@ denominators -- the standard route).
 
 Bearing. Calibration: no lattice obstruction is visible for triangle counts at n <= 40 at the 2e-3 level, with or without conditioning on
 pairs touching K; C1295 stays a proof question.
+
+## 167. Round 1307: unit-scale differences are the wrong currency for subgraph counts; the mesoscopic reduction (Lemma MESO, R359)
+
+Bookkeeping for triangle-count thresholds (self-critique 2 of round 1306). Conditionally on the pairs touching K, the added-pair statistic is
+Phi(U) = sum_T c_T [T inside U], where T runs over the missing-pair vertex sets inside K (|T| <= 3) and c_T counts completed triangles; for a
+missing pair inside K the third vertex may lie outside K, so c_T is of order n p'^2 and Phi_max is of order kappa^2 n. In R354 + R358 the
+term j carries |Tail(C(Phi, j + 1))| up to (kappa^2 n)^(j+1) / (j+1)! and the eps-part of R358 contributes 2^j eps, so the sum over j is of
+order eps exp(2 kappa^2 n): unit-scale bookkeeping would require eps = exp(-C kappa^2 n), far beyond any LLT. This is F191 again in another
+form: the statistic moves in steps of order n, so unit-scale smoothness of the threshold law is neither available cheaply nor needed.
+
+Lemma MESO (R359; mesoscopic reduction). Let Z be an integer random variable (the threshold statistic, independent of the added pairs given
+the conditioning), F(x) = Pr[Z <= x], Phi(U) in [0, X] integer-valued on subsets of K, and f(U) = Pr_Z[Z <= Phi(U) - c] for a fixed c (the
+weighted threshold function, = F(Phi(U) - c)). For every C^infinity function G,
+    |Tail_{v_0}(F(Phi - c)) - Tail_{v_0}(G(Phi - c))| <= 2^(v_0) C(|K|, v_0) sup_{a, 0 <= l <= X} |Pr[a < Z <= a + l] - (G(a + l) - G(a))|,
+and |Tail_{v_0}(G(Phi - c))| <= 2^(v_0) C(|K|, v_0) sum_{m >= ceil(v_0 / t)} sup |G^(m)| X^m / m! (Moebius degree of Phi^m is <= m t).
+Proof. The tail of a constant is 0, so subtract F(-c) and G(-c); the first bound is the truncated Moebius bound applied to the difference
+(F - G)(Phi(U) - c) - (F - G)(-c). For the second, Taylor-expand G at -c; the polynomial part of degree m has Moebius support on sets of
+size <= m t, and the remainder is bounded as stated. []
+Fourier form of the window error. With phi the characteristic function of Z and g-hat the Fourier transform of G', and the window kernel
+|sum_{a < y <= a + l} e^(i theta y)| <= min(l, pi / |theta|):
+    sup_{a, l <= X} |Pr[a < Z <= a + l] - (G(a + l) - G(a))| <= (1/2 pi) [ X int_{|theta| <= theta_1} |phi - g-hat| d theta + pi int_{theta_1 <= |theta| <= pi} (|phi| + |g-hat|) / |theta| d theta ].
+Consequence for triangle-count thresholds. Take G the Gaussian (or one-term Edgeworth) approximation, sigma_T of order n^2, X of order
+kappa^2 n. The smooth part: sup |G^(m)| <= C_m sigma_T^(-m) e^(-z^2/2) / sigma_T... precisely the m-th derivative of a CDF of scale sigma_T,
+so the second bound is O((kappa^2 n / sigma_T)^(ceil(v_0/3)) / sigma_T) polylog = O(n^(-ceil(v_0/3)) / sigma_T) polylog. The allowance is
+tau (1 + Delta I(g)) / (2N) with I(g) of order N / sigma_T (Russo), i.e. of order tau Delta / sigma_T: the smooth part is admissible for
+v_0 >= 1. The window error must be o(1 / (sigma_T polylog)), which by the Fourier form needs
+    (i) X int_{|theta| <= theta_1} |phi - g-hat| = o(1 / (sigma_T polylog)) (Edgeworth accuracy near 0 at the mesoscopic scale), and
+    (ii) int_{theta_1 <= |theta| <= pi} |phi(theta)| / |theta| d theta = o(1 / (sigma_T polylog)),
+both POLYNOMIAL requirements (no n^(-omega(1)) and no unit-scale differences). C1295 is replaced by C1296 = (i) + (ii).
+Literature: the LLT proofs of Gilmer-Kopparty (2016) and Sah-Sawhney (2022) bound int_{theta_0}^{pi} |phi(theta)| d theta = o(1 / sigma);
+(ii) asks for the 1/|theta|-weighted integral, which differs only near theta_1 where the Gaussian decay dominates; Berkowitz's quantitative
+triangle LLT gives explicit rates (arXiv 1610.01281).
+
+Bearing. Direct: extending the signed-tail result to subgraph-count thresholds needs only mesoscopic, polynomial-accuracy Fourier bounds
+(C1296), of the type proved in the LLT literature, not unit-scale derivative bounds; the earlier route (R354 + R358 at unit scale) is
+recorded as inefficient (it would require exp(-kappa^2 n) decay).

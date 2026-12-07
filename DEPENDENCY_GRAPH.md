@@ -785,3 +785,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R357 (Proposition DEG-EDGE) <- R349 + R354 + R355 + R356 + large-|K| reduction; item 72 closed. C1282 for count-threshold outputs with binomial laws <- R357; general circuits <- C1293 + C1290 for non-binomial laws.
 - R358 (Lemma CHF) <- Fourier inversion; F191; C1282 for subgraph-count thresholds <- R354 + R358 + C1295 + conditioning on pairs touching K.
 - Round 1306: computation only (triangle-count characteristic function); C1295 unchanged.
+- R359 (Lemma MESO) <- truncated Moebius bound + Taylor + window kernel; C1282 for subgraph-count thresholds <- R359 + C1296 (replaces R354 + R358 + C1295 route).
