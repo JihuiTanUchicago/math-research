@@ -11061,3 +11061,35 @@ Scope: Sections 270 (D3, R452), 271 (SHARE, R453), 272 (LEAF, R454), 273 (GAMMA,
 - R456 (NU, INF), R458 (EXP), R457 (CON83) (i): no gap found; NU's lower-bound sentence needs gates of small individual probability; CON83 (i) needs witnesses counted per gate.
 - F227: correct for l bounded away from k; a direct form of the bound is given.
 - No statement was deleted and no status was changed.
+
+
+## Section 279 (round 1418, item 84 round 4/10): Lemma CERT: the trivial detector has W = C(k,l) and no switch with fewer than C(k-2,l-2) leaves; its whole advantage lies in the forced-overlap regime t > k/2 (R461, C1345)
+
+Setting. Leaves are l-clique indicators (single terms). Trivial detector: C = OR over k-sets V of AND over the l-subsets L of V of [L clique]. X at threshold density, K uniform, Y = X plus the clique on K. For an output switch 0 -> 1, t = minimal number of switching leaves that turn the output on.
+
+Lemma CERT (R461, proved).
+(i) For the trivial detector W = C(k,l): every leaf-certificate of C(Z) = 1 contains all C(k,l) leaves of some k-set V, and one such V is a certificate.
+(ii) Every output switch of the trivial detector needs t >= C(k-2,l-2): if V is a clique in Y but not in X, some edge uv of V is missing in X, and every l-subset of V containing u and v (there are C(k-2,l-2) of them) is a leaf off in X that must switch. For l = 3 this is t >= k - 2, which exceeds k/2 for every k >= 5; so the small-t part (t <= k/2) of the KILL expansion of the trivial detector is exactly 0, and its advantage (about 1 - e^(-1)) lies entirely in the forced-overlap regime of R460 (iv).
+(iii) Dichotomy (from R460 (iii) and the form of C1344 (a)): for a circuit with l-clique leaves, adv <= (1 - beta) sum_(t <= k/2) (C rho_l W)^t + T_large, with rho_l the relative switch probability of one leaf; constant advantage forces W >= c/(C rho_l) or T_large >= adv/2. The trivial detector takes the second branch with W = C(k,l), far below 1/rho_l.
+(iv) False positives do not inflate W for approximators: an approximator output is an OR of cliques on at most l vertices, so every Z with approximator value 1 has a certificate of at most one l-clique leaf (for terms of size l). Small W is the normal state of approximated circuits; large W is not how detectors work either (by (ii)); the content is all in T_large.
+
+Computation (experiments/s41/r1418_cert.py; trivial detector, l = 3; X with no k-clique, 400 samples):
+
+| n | k | p | W = C(k,3) | k/2 | P[t <= k/2] | P[t = k-2] | distribution of t (selected) |
+|---|---|---|---|---|---|---|---|
+| 16 | 5 | 0.432 | 10 | 2.5 | 0 | 0.323 | 5: 0.18, 7: 0.11, 8: 0.11, 9: 0.11, 10: 0.15 |
+| 20 | 5 | 0.381 | 10 | 2.5 | 0 | 0.280 | 5: 0.13, 7: 0.17, 8: 0.12, 9: 0.11, 10: 0.18 |
+| 24 | 5 | 0.344 | 10 | 2.5 | 0 | 0.252 | 5: 0.09, 7: 0.12, 9: 0.15, 10: 0.28 |
+| 20 | 6 | 0.494 | 20 | 3 | 0 | 0.261 | 7: 0.18, 10: 0.09, 12: 0.08, 16: 0.06 |
+| 24 | 6 | 0.455 | 20 | 3 | 0 | 0.227 | 7: 0.14, 10: 0.09, 12: 0.10, 19: 0.07 |
+
+The minimum t = k - 2 (one missing edge of K) occurs with probability 0.23 to 0.32 and the rest spreads up to t = W; no switch ever has t <= k/2.
+
+C1345 (refines C1344). The small-t part of the expansion is irrelevant for real detectors (CERT (ii)); the lower-bound content is: for monotone circuits of size S, the forced-overlap part T_large of the true circuit minus that of its approximation is at most S^(O(1)) times the Razborov-type per-gate capacity L^2 [k]_(l+1)/[n]_(l+1) (R450, repaired), i.e. every completion of more than k/2 leaves that the approximation loses must be paid by an AND-gate error of size > l. This is the background-robust form of Razborov's counting restricted to the forced-overlap regime.
+
+Bearing on P vs NP. Structural: it shows that genuine clique detection never uses the background-driven small-t channel at all (each switch needs at least C(k-2,l-2) leaves), so the background effects studied in items 82-84 can only matter through approximators, and the lower-bound question returns to Razborov's error counting in the forced-overlap regime (C1345).
+
+Self-critique:
+1. CERT (ii) is specific to the trivial detector; a cleverer circuit could reach the output through a few leaves shared by many k-sets, and the bound t >= C(k-2,l-2) was not shown for general circuits.
+2. The certificate sizes of the r1415 layered circuits (task (2), part B) were not computed this round.
+3. C1345 is close to the original approximation-method statement; the gain is the exact identification of where background effects can enter, not a new mechanism.

@@ -1385,3 +1385,7 @@ With pairwise vertex-disjoint supports of size m there are at most n/m leaves, s
 
 ## Note (round 1417): the factor (n/k) per shared vertex in Lemma OVL
 The worst-case bound R <= (n/(k - t l))^(o) is loose by a factor of about 4 against the data at one shared vertex (gamma 1.1-1.5 versus n/k 4.8-6.4), because only a fraction of the switches use the shared vertex. Section 278.
+
+
+## Note (round 1418): expecting detection to need large certificate size W
+The trivial detector has W = C(k,l), far below 1/rho, and detects anyway, because every switch needs at least C(k-2,l-2) > k/2 leaves (R461): detection lives entirely in the forced-overlap regime, so a lower bound on W is not the route. Section 279.

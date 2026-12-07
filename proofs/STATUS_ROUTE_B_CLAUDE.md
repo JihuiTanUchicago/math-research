@@ -3407,3 +3407,6 @@ Topic check: weighting the expansion correctly turns it into a count of minimal 
 
 ## Round 1417 (item 84, round 3/10)
 Topic check: input pieces that share a vertex switch together somewhat more often than independent ones (factor 1.1 to 1.5 per shared vertex, 3 to 4 per shared edge), while disjoint pieces are strongly anti-correlated (R460). Splitting the expansion at k/2 pieces separates a background regime with constant factors from a forced-overlap regime that is exactly Razborov's counting (C1344); what is still missing is a bound on certificate size W and the shared-edge case.
+
+## Round 1418 (item 84, round 4/10)
+Topic check: the canonical clique detector never switches through a few input pieces: each switch needs at least k - 2 triangle pieces, so all of its power lies in the forced-overlap regime (R461). The background-driven cheap channel studied over the last items therefore only affects approximators, and the open statement is Razborov's error counting in that regime (C1345).
