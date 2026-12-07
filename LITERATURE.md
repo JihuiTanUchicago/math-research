@@ -503,3 +503,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1257 (R318, C1257): bounded search trees for hitting-set-like problems with weighted branching (measure-and-conquer, Fomin-Grandoni-Kratsch) are the algorithmic analogue; no probabilistic statement of the C1257 form found.
 - Round 1258 (F181, C1258): counting minimal hitting sets / minimal transversals of random hypergraphs (e.g. enumeration bounds for minimal transversals, Fredman-Khachiyan) is the closest classical topic; no probabilistic bound of the C1258 form found.
 - Round 1259 (R319): the bound x(1-y)^x <= 1/(e y) is the standard 'coupon' estimate; no literature statement of the anchored-completion form found.
+- Round 1260 (R320): the second-moment / Cauchy-Schwarz comparison of a count with the probability of its support is standard (Paley-Zygmund type); used here with the a-priori bound 2^|K| on minimal repairs.

@@ -4673,3 +4673,17 @@ Refined target (C1259, replaces C1258). For every polynomial-size AND of monoton
 inside K has >= v_0 vertices] <= poly(n) (C kappa n^(-1/2))^(v_0) + n^(-omega(1)). (This is the high part itself; C1258 was a union-bound
 proxy that may fail for the reason in (iii).)
 Bearing: direct (quantifies the amortisation that F181 demanded and shows its rate is exactly n^(-1/2) per vertex up to |U| ~ (1/2) log n).
+
+## 120. Round 1260 (item 68): the sum over minimal repairs and the repair probability agree up to polynomial factors (Lemma SQR, R320); correction to Section 119 (iii)
+Notation: for a monotone circuit or formula g whose planted-minus-W event is described by repairs (DNF, CNF, AND-of-DNFs), let
+S_v = E[#{minimal repairs U inside K with |U| >= v}] (expectation over W and K) and B_v = {some minimal repair inside K has >= v vertices};
+the high part of the defect is Pr[H_v], H_v = {repaired, and every repair inside K has >= v vertices}, and H_v is a subset of B_v.
+Lemma SQR (registered as R320). Pr[H_v] <= Pr[B_v] <= S_v <= (1 + 3a)^(n/2) Pr[B_v]^(1/2) <= e^(3 kappa/2) Pr[B_v]^(1/2).
+Proof. The first two inequalities are inclusion and Markov (S_v >= Pr[at least one]). For the third, the number of minimal repairs inside K
+is at most 2^|K|, so S_v <= E[2^|K| 1_{B_v}] <= E[4^|K|]^(1/2) Pr[B_v]^(1/2) (Cauchy-Schwarz) and E 4^|K| = (1 + 3a)^n for binomial K. []
+Consequences. (i) For kappa = O(log n), e^(3 kappa/2) = n^(O(1)): the minimal-repair sum (C1258) and the repair probability (C1259, in
+its B_v form) are equivalent up to a polynomial factor and a square root, i.e. up to doubling v_0. (ii) CORRECTION to Section 119 (iii):
+the claimed bad overcount of the minimal-repair sum is at most the factor e^(3 kappa/2) Pr^(-1/2) (in the example there it is
+a^|U0| kappa^r <= a^|U0| e^kappa, polynomially above Pr[U0 inside K] = a^|U0|), not unbounded; C1258 and C1259 are interchangeable for
+the purposes of C1252. (iii) So the depth-3 core is a single statement: S_v <= poly(n) (C kappa n^(-1/2))^v for polynomial-size AND-of-DNFs.
+Bearing: direct (removes a spurious distinction introduced in round 1259; the target for depth 3 is now unambiguous).

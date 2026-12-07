@@ -737,3 +737,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R318 <- branching with term weights; C1252 at depth 3 (AND-of-DNFs) <- R318 + C1257.
 - F181: C1257 false; C1252 at depth 3 (AND-of-DNFs) <- C1258 (expected weight of minimal repairs).
 - R319 <- independence over disjoint E(w, U); C1252 at depth 3 (AND-of-DNFs) <- C1259.
+- R320 <- Markov + Cauchy-Schwarz; C1258 <=> C1259 up to poly factors; corrects R319 (iii).
