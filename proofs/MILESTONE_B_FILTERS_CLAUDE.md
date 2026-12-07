@@ -5966,3 +5966,37 @@ Literature: no statement of an 'active gate' reduction for vertex-moment expansi
 
 Bearing. Direct: the many-gate obstruction of R345 is reduced to the number of simultaneously active gates; for circuits with O(n)
 vertex-local gates it disappears in expectation. The remaining case is many simultaneously active global gates (C1286, restricted).
+
+## 153. Round 1293: the loss is per independent statistic, not per gate (Lemma ONE, R348; computation for d = 2)
+
+Lemma ONE (R348; thresholds of one statistic). Let Phi be a polynomial count statistic on subsets of K (monomials of size <= t), and let
+k gates be thresholds of the same statistic at levels shifted by a common W-dependent amount: f_i(U) = [Phi(U) + psi >= theta_i]. For any
+Boolean h, h(f_1, ..., f_k) = F(Phi(U) + psi) with F(x) = h([x >= theta_1], ..., [x >= theta_k]) = sum_j beta_j [x >= c_j] (a finite
+combination of at most k + 1 thresholds, sum_j |beta_j| <= 2k). For geometric weights lambda^psi on a window of shifts that contains
+all c_j - Phi(U) with margin, the weighted function is sum_j beta_j lambda^(c_j) (lambda^(-Phi(U)) - lambda^(-M))/(1 - lambda^(-1)) up to the
+fixed window end M, so its U-expansion tail is O(sum_j |beta_j| |lambda - 1|^(ceil(v_0/t) - 1)): no loss in k.
+Proof. F is piecewise constant with jumps at the c_j; write it as the stated combination. Each term is a single threshold of Phi with a
+shifted level; summing lambda^psi over the window gives the single-threshold generating function of Lemma GEO-Phi (R344), with the
+window end contributing a U-independent constant; the Moebius coefficients of lambda^(-Phi(U)) on sets of size >= v_0 are
+O(|lambda - 1|^(ceil(v_0/t))) and the division by 1 - lambda^(-1) costs one order. []
+
+Computation (experiments/s41/r1293_rank_loss.py; |K| = 7, base statistics with 5 random monomials of size 2 each (t = 2), gates
+[a_i . (Psi(U) + psi) >= theta_i] with a_i in {1, 2}^d, h = [at least ceil(k/2) of k gates], weights prod lambda^(psi_l) on [-B, B]^d,
+exact rational arithmetic, fitted exponent of |Tail_{v_0}| between lambda - 1 = 1/1000 and 1/10000; 'nan' means the tail is exactly 0):
+    d = 1 (B = 12): k = 2: 1.998 (v_0 = 5), nan (v_0 = 7); k = 4: 1.999, 2.999; k = 6: 1.999, nan. Predicted ceil(v_0/2) - 1 = 2, 3.
+    d = 2 (B = 8):  k = 2: 0.045, 1.995; k = 4: -0.002, nan; k = 6: 1.000, nan.
+    d = 2 (B = 20, new random instances): k = 2: 0.011, nan; k = 4: 1.005, 1.003; k = 6: 1.005, nan.
+Reading. For d = 1 the exponent is ceil(v_0/2) - 1 for every k up to 6, as Lemma ONE says. For d = 2 the exponent is ceil(v_0/2) - 2 or
+ceil(v_0/2) - 3 (loss d or d + 1), and it does not decrease with k (k = 6 never worse than k = 2), whereas Lemma COMP's bound
+ceil(v_0/2) - k would be -3 at k = 6. The extra order for d = 2 appears with and without enlarging the window, so it is not only a
+window artifact; a plausible source is the corners where both base statistics sit at their window ends.
+
+Conjecture C1289 (replaces C1286 restricted). For gates that are thresholds of integer combinations of d base count statistics
+(monomials of size <= t), with locally geometric joint weights, the weighted tail of any Boolean combination of the gates is
+O(eps^(ceil(v_0/t) - d - 1)), independent of the number of gates. With Lemma ACT (R347) the relevant d is the rank of the base statistics
+that are active at (W, K).
+
+Bearing. Direct: the many-gate obstruction of R345 is an artifact of counting gates; the loss is governed by the number of independent
+active statistics. For a polynomial-size circuit the question becomes how many independent count statistics can be simultaneously
+active at a random (W, K); in the milestone-B regime the active statistics are those with a threshold within reach of the pairs inside
+K, whose number is controlled by Lemma ACT's activity bound.
