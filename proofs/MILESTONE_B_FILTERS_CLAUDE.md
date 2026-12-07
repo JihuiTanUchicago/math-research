@@ -4820,7 +4820,7 @@ FIXED X, while in the growth process X depends on (W, K); the author lists this 
 not audited as a proof.
 
 ## 123. Round 1263 (item 68): K-first decoupling of the union event (Lemma KFD, R323); how it removes the pendant-edge problem for DNFs
-Setting: D a monotone DNF; B'_{v_0} = {D(W) = 0, the union of V(F_t(W)) over terms t with F_t(W) inside E(K) has >= v_0 vertices} (Section 121).
+Setting: D a monotone DNF; B'_{v_0} = {D(W) = 0, the union of V(F_t(W)) over terms t with F_t(W) inside E(K) has >= v_0 vertices} (Section 121). [Auditor, run 82: this is NOT the event of Section 121. Section 121 takes the union of the MINIMAL repairs inside K; here the union runs over all sets V(F_t(W)) inside E(K), minimal or not. The event defined here contains the one of Section 121 (every minimal repair is some V(F_t(W))), so every upper bound below is valid for Section 121's event, but the two differ by more than any polynomial factor for DNFs with a common pair: see item 1 of the run 82 revision.]
 Condition on K and on omega = W restricted to E(K); write W' for W outside E(K) (independent of (K, omega), product measure p').
 For a term t put t_in = t cap E(K), t_out = t - E(K). Given (K, omega): D(W) = 0 iff D_omega(W') = 0, where D_omega = OR{ t_out : t_in subset of
 omega }; and t has F_t(W) inside E(K) iff t_in is not inside omega and t_out is inside W' ('t active'); then F_t(W) = t_in - omega is fixed.
@@ -4844,7 +4844,7 @@ Lemma LOC (registered as R324). Let g be a monotone function of the pairs inside
 repair of W lies inside V_g (g(W + E(U)) depends on U only through U cap V_g), so B'_{v_0}(g) implies |K cap V_g| >= v_0 and
     Pr[B'_{v_0}(g)] <= Pr[Bin(|V_g|, a) >= v_0] <= (e kappa |V_g| / (n v_0))^(v_0).
 Hence condition (*') holds for every g with |V_g| <= n^(1 - eps), for every v_0 > (2 + o(1)) / eps + O(1) (the (*') threshold is
-n^(-2 - o(1)) for kappa = O(log n) and constant v_0). []
+n^(-2 - o(1)) for kappa = O(log n) and constant v_0). [] [Auditor, run 82: MINOR, wrong constant. N = C(n, 2), so (tau / (2N))^2 = n^(-4 - o(1)): the (*') threshold is n^(-4 - o(1)), and the bound (e kappa |V_g| / (n v_0))^(v_0) = n^(-eps v_0 + o(1)) gives (*') for v_0 > (4 + o(1)) / eps, not (2 + o(1)) / eps. The probability bound itself is correct.]
 Bearing: calibration with direct consequence: C1261 holds for all localized monotone circuits (support on n^(1 - eps) vertices) of any size
 and depth; the open cases are circuits that look at a positive fraction of the vertices.
 Theorem CT68 (conditional theorem of item 68; registered as R325). Fix p' in (0, 1), kappa <= C log n, tau = (log N)^(o(1)), Delta as in
@@ -4875,7 +4875,7 @@ missing in omega is active (its outside part is just e0), so the union of active
 of K with a missing pair, and Pr(union >= v_0 | K, omega) >= p' (1 - o(1)) once |K| >= v_0 + 3 and omega is not complete. Hence
 E_{K,omega}[Pr(D_omega = 0) Pr(union >= v_0)] >= (1 - p') p' Pr[|K| >= v_0 + 3] (1 - o(1)) = Theta(1), while the true Pr[B'_{v_0}(D)] <=
 Pr[G(n, p') is triangle-free] = exp(-Omega(n^2)): on {e0 absent} no repair inside K exists, and on {e0 present} D(W) = 0 forces W
-triangle-free. Harris separates the failure event from the union event although both depend on the same outside pair e0.
+triangle-free. [Auditor, run 82: correct for the event of Section 121 (minimal repairs) and v_0 >= 3. For the event as defined in Section 123 it is false: if both endpoints of e0 lie in K and e0 is absent, every triangle inside K gives a set V(F_t(W)) inside K, and Pr[B'] >= (1 - p') a^2 (1 - o(1)). Also 'Pr(union >= v_0 | K, omega) >= p' (1 - o(1)) once omega is not complete' should read: equals p' or more exactly when at least v_0 vertices of K lie on a pair of E(K) missing from omega. The conclusion (C1263 false) is unaffected. Item 1 of the run 82 revision.] Harris separates the failure event from the union event although both depend on the same outside pair e0.
 Lemma KFD' (registered as R326). For a monotone DNF D, given (K, omega), with active candidates t (t_in not inside omega, F_t = t_in - omega):
     Pr[B'_{v_0} | K, omega] <= sum over families T of candidates whose sets V(F_t) have union >= v_0 and that are minimal with this property
                                of p'^|S_T| Pr_{W'}( D_omega^{S_T}(W') = 0 ),   S_T = union over t in T of t_out,
@@ -4886,7 +4886,7 @@ In the counterexample every family contains e0 in S_T, and D_omega^{S_T} contain
 keeps the correlation that Harris discarded.
 Conjecture C1265 (replaces C1263). For polynomial-size monotone DNFs, E_{K, omega}[ sum over minimal families T as above of p'^|S_T|
 Pr(D_omega^{S_T} = 0) ] <= poly(n) (C kappa n^(-1/2))^(v_0). Minimal families have at most v_0 members; for bounded support s_1 they have at
-least v_0 / s_1 members.
+least v_0 / s_1 members. [Auditor, run 82: C1265 is false as stated for the same D = x_{e0} AND TRI, for every v_0 > 4 + 2 deg(poly): when K contains both endpoints of e0 and e0 is not in omega (probability (1 - p') a^2), D_omega has no terms and the triangles inside K are candidates with empty outside part, so the summand of a family of such triangles is 1. The expectation is at least (1 - p') a^2 (1 - o(1)) for every v_0. The union must be restricted to minimal repairs. Item 1 of the run 82 revision.]
 Bearing: direct (corrects the DNF reduction of round 1263; the failure factor must be evaluated after forcing the outside parts of the
 active terms).
 
@@ -4920,7 +4920,7 @@ with C(s, v_0) depending only on s, v_0, p'. In particular, for kappa <= C log n
 Pr[B'] <= C (kappa/n)(C' kappa^3/n)^(v_0 - 1); if mu > mu_0 then Pr[B'] <= exp(-Omega(kappa^2)) + exp(-Omega(sqrt(mu) log(sqrt(mu)/kappa))).
 Hence condition (*') holds for all such D once v_0 >= 4 + o(1) in the first regime; in the second regime the bound is
 exp(-Omega(log^2 n)) for kappa = Theta(log n), superpolynomially small. So (H2) holds for every linear monotone DNF with bounded
-term support, without any size restriction.
+term support, without any size restriction. [Auditor, run 82: GAP in this paragraph, repaired; the two displayed bounds are correct (the first needs A <= 1, i.e. kappa^3 <= n / (8 C_s), not only kappa = o(n)). The second-regime bound is NOT exp(-Omega(log^2 n)): at mu just above 8 kappa^2 the term Pr[|K| >= sqrt(mu/2)] = Pr[|K| >= 2 kappa] is exp(-(2 ln 2 - 1 + o(1)) kappa) = n^(-0.386 C) for kappa = C ln n, which is above the (*') threshold n^(-4 - o(1)) for C < 10.3. Repair: the proof of the first bound uses only A <= 1, so split at mu* = n^(1/8) instead of 8 kappa^2; then (*') holds for v_0 >= 5 and every kappa = n^(o(1)). Item 2 of the run 82 revision.]
 Proof. Start from R327: Pr[B'] <= E_K[exp(-(mu - mu_t(K))) * E#] where E# is the expected number of families of r = ceil(v_0/s) active terms
 whose in-parts span >= v_0 vertices, and mu_t(K) <= #{pairs inside K carrying a term} <= C(|K|, 2) (linearity: one term per pair).
 (i) Small mu. Drop the exponential factor (<= 1). A family of r touching terms is specified by one representative pair e_i of each
@@ -4943,7 +4943,7 @@ Lambda_max = max_u sum_{e containing u} w_e <= C_s mu, A = a C_s mu, and v_1 = c
 Theorem PDB (registered as R329). For every such D (any size) and kappa = o(n):
     Pr[B'_{v_0}(D)] <= C(s, d, v_0) a A^(v_1 - 1)                                                   if mu <= 8 d kappa^2,
     Pr[B'_{v_0}(D)] <= C(s, d, v_0) mu^(v_1) exp(-mu / (4 (1 + 2 C_s d))) + Pr[|K| >= sqrt(mu/(2d))] - type tail   otherwise.
-So for constant s, d and kappa <= C log n, condition (*') holds once v_1 >= 4 + o(1), i.e. v_0 >= 4 s (1 + C_s d) + O(1).
+So for constant s, d and kappa <= C log n, condition (*') holds once v_1 >= 4 + o(1), i.e. v_0 >= 4 s (1 + C_s d) + O(1). [Auditor, run 82: same GAP and same repair as in Section 127: the binomial tail at mu just above 8 d kappa^2 is only exp(-Theta(kappa)); split at mu* = n^(1/8). Conclusion unchanged for v_1 >= 5. Item 2 of the run 82 revision.]
 Proof. (1) Extraction. If B' holds there is a minimal active family T with union >= v_0; each member has a private vertex, so v_0 / s <= |T|.
 Greedily choose members pairwise EDGE-DISJOINT: each chosen member excludes at most C_s d others (pair-degree), so the chosen T' has
 |T'| >= |T| / (1 + C_s d) >= v_1 members, still with private vertices; their outside parts are pairwise disjoint.
@@ -5003,3 +5003,75 @@ surely anyway) h_0 is of order kappa^2 and this splitting is too costly. Open (C
 using that each switched-on heavy pair adds only its two endpoints (already in K) and that D^(P') for all P' between P and P + (H cap E(K))
 are light DNFs of pair-degree <= d sharing the same far part.
 Bearing: direct. A single heavy kernel of any degree is harmless (R330); F182's DNF is covered; many heavy pairs inside K remain.
+## Auditor revision (2026-12-07, second AI audit, run 82: Sections 123 to 128, rounds 1263 to 1268)
+Scope: Sections 123 to 128 (R323 KFD, R324 LOC, R325 CT68, F182, R326 KFD', C1265, R327 LIN, R328 LINB, R329 PDB), read completely.
+Section 129 (round 1269) arrived during the run and is NOT audited. Original text unchanged except for six bracketed annotations
+(Sections 123, 124, 125 (two), 127, 128). One GAP (the '(H2) holds' paragraphs of LINB and PDB, repaired below), one ERROR
+(conjecture C1265 and one sentence of F182, both caused by a change of definition of B'), two MINOR points. Script:
+audits/scripts/audit_r1263_r1268_dnf_union.py (about 50 s). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 82.
+1. Definition of B' (Section 123) and its consequences for F182 and C1265: ERROR in C1265 and in one sentence of F182.
+   Section 121 defines B'_{v_0} with the union of the MINIMAL repairs of W inside K. Section 123 writes '(Section 121)' but takes
+   the union of V(F_t(W)) over ALL terms t with F_t(W) inside E(K). Call the events B'(121) and B'(123). B'(121) is contained in
+   B'(123) (a minimal repair U inside K is V(F_t(W)) for some t), so R323, R326, R327, R328, R329, which bound B'(123), also bound
+   B'(121): nothing proved is lost. But B'(123) can be far larger. Take D = x_{e0} AND g with every term containing the pair
+   e0 = {u, v} (F182's D, g = TRI; or g = OR of all other pairs). On {u, v in K, e0 absent} (probability (1 - p') a^2): D(W) = 0,
+   and every term whose other missing pairs lie inside K has F_t(W) inside E(K); for F182's D these are all triangles inside K,
+   and the union of their sets V(F_t(W)) is {u, v} plus every vertex of K on a pair of E(K) missing from W. So
+       Pr[B'(123)_{v_0}] >= (1 - p') a^2 (1 - o(1))  for every fixed v_0 (kappa -> infinity; a positive constant times a^2 otherwise),
+   while B'(121) on this event is empty for v_0 >= 3 as soon as W has a triangle (the only minimal repair is {u, v}).
+   Consequences. (a) Section 125, 'the true Pr[B'] <= Pr[G(n, p') is triangle-free]': true for B'(121) and v_0 >= 3, false for
+   B'(123). F182 itself (C1263 false) stands: its expectation is Theta(1). (b) 'In the counterexample every family contains e0 in
+   S_T': false when u, v lie in K (then e0 is an inside pair). (c) C1265 is false as stated: on the event above D_omega has no
+   term, triangles inside K are candidates with empty outside part, so some minimal family T has S_T empty and summand 1; the
+   expectation is >= (1 - p') a^2 (1 - o(1)) = n^(-2 + o(1)) for every v_0, against poly(n) (C kappa n^(-1/2))^(v_0); more to the
+   point it is above the (*') threshold n^(-4 - o(1)) for every v_0, so no bound on B'(123) can give (H2) for this D, although
+   B'(121) has probability exp(-Omega(n^2)). (d) What a correct replacement of C1265 must contain: families T of candidates whose
+   sets V(t_in - omega) are MINIMAL among the sets of active candidates, i.e. the summand must keep, besides {D_omega^{S_T} = 0},
+   the event that no candidate t' with V(t'_in - omega) a proper subset of V(t_in - omega), t in T, is active. That event is
+   decreasing in W', like the failure event, so it can be kept in the same factor. For linear and bounded pair-degree DNFs
+   (R327 to R329) the larger event is already small, so nothing changes there; for DNFs with heavy pairs or kernels (Section 128,
+   'remaining step', and item 69) minimality is essential: a kernel inside K makes every completion inside K a non-minimal repair.
+   Exact check on 5 vertices (a = 1/10, p' = 1/2, D = x_{e0} AND OR(other pairs)): Pr[B'(121)_3] = 1.10e-5, Pr[B'(123)_3] = 1.06e-3.
+2. Sections 127 and 128, the paragraphs deducing (H2): GAP, repaired. The displayed bounds of Theorem LINB and Theorem PDB are
+   correct (rederived; the first one needs A <= 1 and D nonempty, see MINOR (ii)). The deduction is not: at mu slightly above
+   mu_0 = 8 kappa^2 the second bound contains Pr[|K| >= sqrt(mu/2)] = Pr[Bin(n, kappa/n) >= 2 kappa] = exp(-(2 ln 2 - 1 + o(1)) kappa),
+   which for kappa = C ln n is n^(-0.386 C), a fixed negative power of n and not exp(-Omega(log^2 n)). Exact values: n = 1e6:
+   n^(-0.55) (C = 1), n^(-1.34) (C = 3), n^(-4.12) (C = 10); n = 1e12: n^(-0.49), n^(-1.27), n^(-3.99). The (*') threshold is
+   n^(-4 - o(1)), so for C < 10.3 the written argument does not give (*') on the range 8 kappa^2 < mu < kappa^2 times a large
+   constant depending on C (and for bounded kappa the second bound is of order 1 there). The author's own formula
+   exp(-Omega(sqrt(mu) log(sqrt(mu)/kappa))) shows it: at mu = 8 kappa^2 the exponent is Theta(kappa).
+   Repair (complete). (i) The proof of the first bound, part (i) of Section 127, never uses mu <= 8 kappa^2 except to get A <= 1:
+   for every nonempty linear D with support <= s and A = a C_s mu <= 1, Pr[B'_{v_0}] <= C(s, v_0, p') a A^(v_0 - 1). (Rederivation:
+   sum over minimal active families, m <= v_0 members; for each member the set J_t = V(t) cap K (at most 2^s choices) and a
+   representative pair inside K; p'^|t_out| <= c_s p'^|t|; the graph H of representative pairs has components with v_i vertices,
+   each contributing at most a^(v_i) Lambda Lambda_max^(v_i - 2) <= a A^(v_i - 1) up to a constant counting non-tree pairs; the
+   vertices of the J_t outside V(H) are determined and cost a factor a each; a <= (c_s / C_s) A because mu >= p'^(C_s) for
+   nonempty D; the total number of K-vertices is v' >= v_0 and A <= 1.) (ii) The second bound holds for every mu. (iii) Split at
+   mu* = n^(1/8). If mu <= mu*: A <= C_s kappa n^(-7/8) <= 1 and Pr[B'] <= C (kappa / n) (C_s kappa n^(-7/8))^(v_0 - 1) =
+   n^(-1 - (7/8)(v_0 - 1) + o(1)) <= n^(-4.5 + o(1)) for v_0 >= 5. If mu > mu*: mu^r e^(-mu/2) <= exp(-n^(1/8)/3), and
+   Pr[|K| >= sqrt(mu/2)] <= Pr[|K| >= x] <= (e kappa / x)^x with x = n^(1/16)/2, which is exp(-Omega(n^(1/16))) for kappa = n^(o(1)).
+   Hence (*') holds for every linear monotone DNF of support <= s, every constant v_0 >= 5 and every kappa <= C log n (indeed
+   kappa = n^(o(1))), n large: the author's conclusion, with the same v_0. For Theorem PDB the same split works: first bound
+   C(s, d, v_0) a A^(v_1 - 1) whenever A <= 1 (non-tree pairs now have weight <= d); for mu > mu*, mu^(v_1) exp(-mu / (4 (1 + 2 C_s d)))
+   is exp(-Omega(n^(1/8))) and d C(|K| + s v_1, 2) > mu/2 forces |K| > sqrt(mu/d) - s v_1 >= n^(1/16) / (2 sqrt(d)); so (*') holds
+   for v_1 >= 5, i.e. v_0 >= 5 s (1 + C_s d). (Any split n^(delta), 0 < delta < 1/4, works for v_0 = 5; larger delta needs
+   v_0 > 1 + 3 / (1 - delta).) These are asymptotic statements: at n = 1e12 the split n^(1/2) with v_0 = 8 is already effective
+   (script, mode tail), the split n^(1/8) is not.
+3. MINOR. (i) Section 124, Lemma LOC: the (*') threshold is n^(-4 - o(1)) (N = C(n, 2)), not n^(-2 - o(1)); the lemma gives (*')
+   for v_0 > (4 + o(1)) / eps. (ii) Theorem LINB / PDB, hypothesis 'kappa = o(n)': the first bound needs A <= 1, which for
+   mu <= 8 kappa^2 means kappa^3 <= n / (8 C_s) (the proof says so); and D nonempty, C(s, v_0) depending on p' through c_s / C_s.
+   (iii) Section 127, proof: 'families of r = ceil(v_0/s) active terms whose in-parts span >= v_0 vertices' should be minimal
+   families of m members, r <= m <= v_0 (a constant factor). (iv) Section 128 (2): Janson's Delta over unordered pairs is
+   <= C_s d mu_far / 2; the stated bound is correct. (v) Section 128 (3): the tail event is |K| > sqrt(mu/d) - s v_1, which is not
+   'roughly sqrt(mu/(2d))' when kappa is bounded.
+4. No gap found, recorded for the reader. R323 (KFD): the two events are monotone in W' in opposite directions given (K, omega);
+   98188 conditional tests on 5 vertices, no violation, largest loss factor 4. R326 (KFD'): the identity Pr[S_T inside W',
+   D_omega = 0] = p'^|S_T| Pr[D_omega^{S_T} = 0] and the union bound are correct; a minimal family has at most v_0 members (the
+   first m - 1 members have distinct private vertices and union < v_0); same tests, no violation. R327 (LIN): the factorisation
+   is exact (360 exact tests, equality in all) and the displayed bound holds (max ratio 0.996). R324 (LOC): bound correct.
+   R325 (CT68): the assembly is as stated; it inherits the conditions of R311 / R312 (LVk, Lemma WR at M = N, run 80 revision)
+   and of auditor Lemma ULR'; the comparison 'low layers <= half of the allowance' was not recomputed in this run.
+Verdict: R323, R324, R326, R327: second AI audit: no gap found (R324 with the corrected threshold). R325: conditional theorem,
+assembly checked, no gap found in the assembly. R328, R329: displayed bounds: no gap found; deduction of (H2): second AI audit:
+gap repaired (split at n^(1/8) instead of 8 kappa^2). C1265: false as stated (counterexample in item 1); F182: confirmed, one
+sentence corrected. Not PROVEN: this is an AI audit of the same family as the author.

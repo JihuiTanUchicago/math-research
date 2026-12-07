@@ -1291,3 +1291,66 @@ audits/scripts/audit_r1255_r1261_repairs.py ancs -> '120 exact tests on 5 vertic
 s n^(s-1) / (e p'^f); max ratio 0.8907'. MINOR: 'beaten by n^(-1/2) per step' is true for s = 1 only (annotated). The paragraphs
 'Use for C1261' and 'Needed' are heuristics (fixed X versus random X), not audited as proofs.
 Verdict: R322: second AI audit: no gap found.
+
+## Pass of run 82 (2026-12-07): Sections 123 to 128 (rounds 1263 to 1268), version of commit 76646b5
+Scope: Sections 123 to 128 read completely (142 lines): R323 (KFD), R324 (LOC), R325 (CT68), F182, R326 (KFD'), C1265, R327 (LIN),
+R328 (LINB), R329 (PDB). Not audited: Section 129 (round 1269, F183, C1269), pushed during the run. Not recomputed: the
+quantitative comparison of the low layers with the allowance inside CT68 (taken from the run 80 pass).
+Findings by statement.
+- Section 123, definition of B': MINOR turning into an ERROR downstream. The text says '(Section 121)' but the union is over all
+  V(F_t(W)) inside E(K), not over minimal repairs. B'(121) inside B'(123) (checked on 60 random DNFs, strict in 49 of 180 cases).
+- R323 (KFD): OK. Given (K, omega): failure decreasing, union increasing in W'; Harris.
+- R324 (LOC): OK for the probability bound; MINOR: threshold of (*') is n^(-4 - o(1)), so v_0 > (4 + o(1)) / eps.
+- R325 (CT68): OK as an assembly of R311 / R312 (under (H1)), PL1 / WR at M = N, auditor Lemma ULR' and (H2).
+- F182: the counterexample to C1263 is correct (expectation Theta(1)). ERROR in the sentence 'the true Pr[B'] <= Pr[triangle-free]'
+  for B'(123): on {both endpoints of e0 in K, e0 absent} B'(123) holds with probability 1 - o(1), so Pr[B'(123)] >= (1 - p') a^2
+  (1 - o(1)); the sentence is true for B'(121), v_0 >= 3. MINOR: the condition for the union factor is 'at least v_0 vertices of K
+  on a pair of E(K) missing from omega', not 'omega not complete'.
+- R326 (KFD'): OK. C1265: ERROR (false as stated): same D, same event, a family of triangles inside K has S_T empty and
+  D_omega has no terms; expectation >= (1 - p') a^2 (1 - o(1)) for every v_0. A correct replacement must keep minimality of the
+  repairs (a decreasing event in W').
+- R327 (LIN): OK (exact factorisation; e_r <= m^r / r!; p'^|t_out| <= c_s p'^|t|).
+- R328 (LINB): displayed bounds OK (first one under A <= 1, D nonempty; rederived with the sets J_t = V(t) cap K). GAP in the
+  deduction of (H2): Pr[|K| >= sqrt(mu/2)] at mu near 8 kappa^2 is exp(-0.386 kappa), not exp(-Omega(log^2 n)). Repaired by
+  splitting at mu* = n^(1/8): (*') for v_0 >= 5, kappa = n^(o(1)).
+- R329 (PDB): extraction (|T'| >= |T| / (1 + C_s d)), forcing, far terms, Janson (Delta <= C_s d mu_far / 2), counting: OK.
+  Same GAP in the deduction, same repair: (*') for v_1 >= 5.
+Tests: python3 audits/scripts/audit_r1263_r1268_dnf_union.py (modes defs, kfd, lin, tail; about 50 s). Output:
+```
+== definitions of B' (Sections 121 and 123) ==
+60 random DNFs x v0 in (2,3,4): B'(121) inside B'(123) violated 0 times; strictly smaller in 49 cases
+kernel example D = x_e0 AND OR(other pairs), n = 5, a = 1/10, p' = 1/2, v0 = 3: Pr[B'(121)] = 1.101e-05, Pr[B'(123)] = 1.055e-03
+kernel example D = x_e0 AND OR(other pairs), n = 5, a = 1/10, p' = 1/2, v0 = 4: Pr[B'(121)] = 7.227e-07, Pr[B'(123)] = 1.108e-04
+  n = 1e+04, kappa = ln n: a^2 (1 - p') = 4.242e-07  against n^(-4) = 1.0e-16
+  n = 1e+06, kappa = ln n: a^2 (1 - p') = 9.543e-11  against n^(-4) = 1.0e-24
+== second regime of LINB at mu = 8 kappa^2: Pr[|K| >= sqrt(mu/2)] = Pr[|K| >= 2 kappa] ==
+n = 1e+06, kappa = 1 ln n =    13.8: ln Pr[|K| >= 2 kappa] =      -7.6 =  -0.55 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 5.3)
+n = 1e+06, kappa = 3 ln n =    41.4: ln Pr[|K| >= 2 kappa] =     -18.5 =  -1.34 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 16.0)
+n = 1e+06, kappa = 10 ln n =   138.2: ln Pr[|K| >= 2 kappa] =     -56.9 =  -4.12 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 53.4)
+n = 1e+06, kappa = 12 ln n =   165.8: ln Pr[|K| >= 2 kappa] =     -67.5 =  -4.88 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 64.0)
+n = 1e+09, kappa = 1 ln n =    20.7: ln Pr[|K| >= 2 kappa] =     -10.5 =  -0.51 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 8.0)
+n = 1e+09, kappa = 3 ln n =    62.2: ln Pr[|K| >= 2 kappa] =     -27.1 =  -1.31 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 24.0)
+n = 1e+09, kappa = 10 ln n =   207.2: ln Pr[|K| >= 2 kappa] =     -83.7 =  -4.04 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 80.1)
+n = 1e+09, kappa = 12 ln n =   248.7: ln Pr[|K| >= 2 kappa] =     -99.8 =  -4.82 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 96.1)
+n = 1e+12, kappa = 1 ln n =    27.6: ln Pr[|K| >= 2 kappa] =     -13.5 =  -0.49 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 10.7)
+n = 1e+12, kappa = 3 ln n =    82.9: ln Pr[|K| >= 2 kappa] =     -35.0 =  -1.27 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 32.0)
+n = 1e+12, kappa = 10 ln n =   276.3: ln Pr[|K| >= 2 kappa] =    -110.4 =  -3.99 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 106.7)
+n = 1e+12, kappa = 12 ln n =   331.6: ln Pr[|K| >= 2 kappa] =    -132.2 =  -4.78 ln n   (needed: < -4 ln n; Chernoff rate (2 ln 2 - 1) kappa = 128.1)
+repaired split at mu* = n^(1/2), v0 = 8, s = 4: first regime a (a C_s mu*)^(v0-1); second regime: tail Pr[|K| >= sqrt(mu*/2)] and mu*^r e^(-mu*/2)
+n = 1e+06, kappa = 3 ln n = 41.4: ln(first) =  -1.44 ln n; sqrt(mu*/2) = 22.4; ln(tail) = -0.00 ln n; ln(mu*^2 e^(-mu*/2)) = -35.2 ln n
+n = 1e+09, kappa = 3 ln n = 62.2: ln(first) =  -2.30 ln n; sqrt(mu*/2) = 125.7; ln(tail) = -1.34 ln n; ln(mu*^2 e^(-mu*/2)) = -762.0 ln n
+n = 1e+12, kappa = 3 ln n = 82.9: ln(first) =  -2.77 ln n; sqrt(mu*/2) = 707.1; ln(tail) = -32.48 ln n; ln(mu*^2 e^(-mu*/2)) = -18094.6 ln n
+n = 1e+24, kappa = 3 ln n = 165.8: ln(first) =  -3.53 ln n; sqrt(mu*/2) = 707106.8; ln(tail) = -641715.91 ln n; ln(mu*^2 e^(-mu*/2)) = -9047801705.3 ln n
+== Lemma KFD (Section 123) and Lemma KFD' (Section 125) ==
+98188 conditional tests (K, omega): KFD violated 0; KFD' (union bound over minimal families) violated 0; largest Harris loss factor 4.00
+== Lemma LIN (Section 126) ==
+360 tests (random linear DNFs, 5 vertices): exact factorisation fails 0 times; displayed bound violated 0 times; max Pr[B'] / bound = 0.9962
+```
+Note on the last block: the repaired split is an asymptotic statement; the table shows where it starts to bite for the more
+generous split n^(1/2), v_0 = 8 (tail below n^(-4) from n = 1e12, first-regime bound tends to n^(-4.5) only slowly because of
+the factor (C_s kappa)^7).
+Verdict: R323, R324, R326, R327: second AI audit: no gap found. R325: conditional; assembly: no gap found. R328, R329: second AI
+audit: gap repaired (deduction of (H2); displayed bounds unchanged). C1265: false as stated. F182: confirmed, one sentence wrong.
+Revision written into the proof file (run 82 revision, six bracketed annotations).
+A later pass should look at: Section 129; a full write-up of the spanning-tree count of LINB with explicit constants; whether
+the corrected C1265 (minimal repairs) is what the author's kernel iteration (C1269) uses; CT68 low layers versus half allowance.
