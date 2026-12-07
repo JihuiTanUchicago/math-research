@@ -2841,3 +2841,91 @@ Tests. python3 audits/scripts/audit_r1393_r1394_pivotal.py (5 s). Output:
 Verdict. R437: second AI audit: gap repaired (statement restricted to pivotal sets inside a term). R436: inequality
 proved (was numerical); table not rerun.
 
+
+
+## Pass of run 101 (2026-12-07): Sections 256 to 262 (rounds 1395 to 1401)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 256 to 262 at commit 0f94cf4 (R438 PAIR, R439 MIX, R440 NS2,
+R441 PIVG, R442 TV, R443 COVER, R444 CAP; F221, F222; C1329, C1331). Read completely, with the author scripts
+r1396_mix.py, r1399_switches.py, r1400_cover.py, r1401_capacity.py (read, not run: mpmath is absent; Monte Carlo tables of
+Sections 259, 260, 261 were not rerun, only their arithmetic was checked).
+
+Findings.
+- Lemma PAIR (R438). OK. (i) pivotal pair = absent pivotal edge, Russo; (ii) a present pivotal edge lies in every present
+  term; (iii) immediate. Table (a): entries equal (1 - p) R q (1 - p q)^(R-1) with q = 1 - beta; MINOR: the maximum over R
+  is 1.03 at p = 0.3 (R = 3), above the quoted saturation 0.86 = (1 - p)/(e p), which is the large-R approximation.
+- Lemma MIX (R439). OK (proof). Chebyshev step: mu P[A = 0] <= 1 + Delta/mu with Delta over ordered pairs (the convention
+  of Section 248). ERROR in 'exact fact (ii)' (not used): E N_a = p^(-C(a,2)) E M_a is false; true:
+  E N_a <= (1 - p^C(a,2)) p^(-C(a,2)) E M_a, equality for a = 2. MINOR (table): rows with l = k - 1 are truncation
+  artefacts; true W = 10^66.6, 10^390, 10^2011.
+- C1329 (conjecture, not audited as a proof). Note: for k >= ln n, n^(-c/k) >= e^(-c), so the content is in the polylog.
+- NS2 (R440). OK (three displayed products exact; table reproduced, six rows). MINOR: remaining kernels need
+  beta < 1 - p (kernel {x}: P[no term] = 1 - p(1 - prod) = 0.70, 0.80, 0.90), not p^3 < 1 - beta; 'depth j' off by one.
+- Lemma PIVG (R441). OK. (i) minimal subset of K is globally minimal; union bound. (ii) PAIR for monomials with m edges.
+  Table arithmetic checked (6.17 = 6 (1 - p)/p 0.248; pair parts).
+- Lemma TV (R442). (i), (ii), identity Delta_i = E[c_(i-1) - c_i]: OK. (iii): ERROR as worded, repaired. PIVG's switching
+  sets are on-switches; D_i is not monotone and can be switched off without any on-switch. Counterexample: n = 4, k = 2,
+  m = e OR f, approximator e: P[c not constant] = (1 - p)/6 > (1 - p)^2/6. Repair: two-sided minimal switching sets.
+- Section 260, consequence: 'any circuit computing CLIQUE has E|Pi_2| >= about n^2/k^2' does not follow (the weight can
+  sit on larger sets) and is contradicted by Section 261 (E|Pi_2| = 0.78, n^2/k^2 = 16, adv 0.974).
+- Section 261 table: column 'sum over gates' is 2 x E|Pi_2| by construction in the script; 'exactly half' is wrong when N
+  contains no sampled K_4. Pi_4 in the script counts all later sets (not minimal ones).
+- Lemma COVER (R443). Same defect as TV (iii); repaired form: on-switching sets for downward substeps, off-switching sets
+  for upward substeps (from Delta_i <= P[on-switch] resp. P[off-switch]); as written it is correct for discard-only
+  circuits. The 'trivial circuit' estimate kappa about 1/C(n,k): checked (the a = k - 1 term is k/n times the a = k term).
+- Lemma CAP (R444) and F222: OPEN GAP. Not a proof: (a) inequality between pairs and unions in the wrong direction;
+  (b) Harris in the wrong direction for increasing-and-decreasing events; (c) the count of overlapping unions is an upper
+  bound for one family, used as a count across two families; (d) counterexample to the unconditional claim: f_1 = f_2.
+  Proved replacement (Efron-Stein): E[#absent pairs whose addition changes D] = (1 - p) sum_e I_e(D) >= Var_X(D)/p for
+  every event D, so two-sided kappa_2(D) >= ([k]_2/[n]_2) Var_X(D)/p; on-switching when D is monotone.
+  Missing: a lower bound on Var_X(D) (or directly on on-switching pairs) for the discard error of a general AND gate;
+  errors that are rare under X are not covered, so F222 does not close the per-gate covering route as claimed.
+  Table of Section 262: reproduced.
+
+Tests. python3 audits/scripts/audit_r1395_r1401_pivotal_cover.py (3 s). Output:
+  T1 PAIR (R438): E N_2 = (1-p) dP/dp and E N_2 <= C(l,2)(1-p)P[A]/p, exact, 60 random triangle families x 3 densities
+     violations 0; max E N_2 / bound = 1.000
+  T2 MIX (R439), exact at n = 5, k = 3, l = 3 (Delta = ordered pairs of distinct terms sharing an edge)
+     MIX violations (incl. corrected (ii) as inequality) 0; max adv/MIX = 0.229
+     fact (ii) as an equality fails in 360 of 360 cases; e.g. |F|=8 p=0.2 a=3: E N_3=7.7778, p^-3 E M_3=8.1740, (1-p^3)p^-3 E M_3=8.1086
+  T3 MIX table (b): W with the full a-sum (log space) against the sum truncated at a = 40
+     n=2^64 k=44 l=43 (=k-1): log10 W truncated     16.9   full     66.6
+     n=2^64 k=295 l=114: log10 W truncated    -14.4   full    -14.4
+     n=2^64 k=1967 l=295: log10 W truncated    -12.6   full    -12.6
+     n=2^256 k=177 l=176 (=k-1): log10 W truncated    -71.2   full    390.1
+     n=2^256 k=2363 l=647: log10 W truncated    -70.4   full    -70.4
+     n=2^256 k=31486 l=2363: log10 W truncated    -67.7   full    -67.7
+     n=2^1024 k=709 l=708 (=k-1): log10 W truncated   -301.2   full   2011.4
+     n=2^1024 k=18909 l=3663: log10 W truncated   -299.7   full   -299.7
+     n=2^1024 k=503791 l=18909: log10 W truncated   -296.2   full   -296.2
+  T4 NS2 (R440) table and the remaining kernels
+     beta=0.001 p=0.3: L=849 D=252 R=73 V=1.56e+07 mu_B=307 ratio=0.933 exp=0.346; kernel {x}: P[no term]=0.7003 (1-p^3=0.973)
+     beta=0.001 p=0.2: L=4313 D=860 R=169 V=6.27e+08 mu_B=321 ratio=0.974 exp=0.285; kernel {x}: P[no term]=0.8002 (1-p^3=0.992)
+     beta=0.001 p=0.1: L=69074 D=6911 R=688 V=3.28e+11 mu_B=328 ratio=0.996 exp=0.219; kernel {x}: P[no term]=0.9001 (1-p^3=0.999)
+     beta=1e-10 p=0.3: L=2831 D=841 R=244 V=5.81e+08 mu_B=11434 ratio=0.937 exp=0.463; kernel {x}: P[no term]=0.7000 (1-p^3=0.973)
+     beta=1e-10 p=0.2: L=14379 D=2866 R=564 V=2.32e+10 mu_B=11900 ratio=0.975 exp=0.393; kernel {x}: P[no term]=0.8000 (1-p^3=0.992)
+     beta=1e-10 p=0.1: L=230246 D=23014 R=2291 V=1.21e+13 mu_B=12140 ratio=0.994 exp=0.312; kernel {x}: P[no term]=0.9000 (1-p^3=0.999)
+  T5 PIVG (R441)(i): P[E(Y)=1,E(N)=0] <= sum_a w_a E[#minimal on-switching a-sets], 40 random non-monotone events
+     violations 0; max lhs/rhs = 0.981
+  T6 TV (R442)(iii): counterexample with on-switching sets only (n = 4, k = 2, m = e OR f, approximator e)
+     p=1/5: P[c not constant]=2/15  bound with on-switching pairs=8/75  with two-sided switching pairs=2/15
+     p=1/2: P[c not constant]=1/12  bound with on-switching pairs=1/24  with two-sided switching pairs=1/12
+  T7 TV / COVER, repaired forms, random telescopings m_0..m_S (each step up or down), exact:
+     (a) P[c not constant] <= sum_a w_a E|Pi_a| with two-sided minimal switching sets of the D_i (distinct sets)
+     (b) adv(m_0) - adv(m_S) <= sum_down P[D_i switched on] + sum_up P[D_i switched off]
+     (c) number of switches <= 2 (alternations + 1)
+     violations (a) 0, (b) 0, (c) 0; max lhs/rhs in (a) 0.960; the on-only form of (a) fails in 28 of 40 instances
+  T8 Poincare form of CAP: E[#two-sided switching pairs of D] = (1-p) sum_e I_e(D) >= Var(D)/p, any event D; 60 events
+     violations 0; min ratio E N_2(two-sided) / (Var/p) = 1.885
+     g = f AND f (inputs on with probability 0.42 at p = 1/2): error D = g AND NOT A~ has 0 points, capacity 0
+  T9 Section 262 table: w_2 as a power of n
+     n=2^64 k=44: p=0.127 w2=10^-34.42=n^-1.79; 1/C(n,k)=n^-41.2
+     n=2^64 k=1967: p=0.956 w2=10^-33.28=n^-1.73; 1/C(n,k)=n^-1674.9
+     n=2^256 k=177: p=0.133 w2=10^-148.82=n^-1.93; 1/C(n,k)=n^-172.8
+     n=2^256 k=31486: p=0.989 w2=10^-147.08=n^-1.91; 1/C(n,k)=n^-29825.6
+     n=2^1024 k=709: p=0.135 w2=10^-610.00=n^-1.98; 1/C(n,k)=n^-703.4
+     n=2^1024 k=503791: p=0.997 w2=10^-607.65=n^-1.97; 1/C(n,k)=n^-495181.4
+
+Verdict. R438, R439, R441, R442 (i)(ii): second AI audit: no gap found. R440: no gap found (two wording corrections).
+R442 (iii), R443: second AI audit: gap repaired (two-sided / direction-matched switching sets). R444, F222: second AI
+audit: OPEN GAP (heuristic recorded as proved; proved replacement needs Var_X(D) of constant order).
