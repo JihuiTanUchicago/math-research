@@ -1190,3 +1190,6 @@ Junta theorems approximate m with I(m) <= C to error epsilon by juntas of size e
 
 ## F199 (round 1340): the vertex-span spectrum with Cauchy-Schwarz as a proof of C1282 for the milestone route
 Lemma VSPEC (R383) with Cauchy-Schwarz gives |E Tail| <= sum_v sqrt(W_v) p^(-C(v,2)/2) [k]_v / sqrt(v! [n]_v) = O(k^(v_0) n^(-v_0/2)) for every Boolean function when |K| <= omega(n, p) - C, the clique number. In that range the planted clique is statistically undetectable, so no f separates the laws and the route is vacuous. Above omega the terms T_v explode (10^17 to 10^55 at n = 1e6..1e9) and signed cancellation in the high-span spectrum is needed (C1312). Section 200.
+
+## F200 (round 1345): the top-window form of C1313 as a relaxation of the approximation requirement
+By Lemma WERR (R387) the window mass of m - A is controlled by Pr[m != A] under the planted law at size k and under the null (times O(k^4)), at the same precision polylog/N as Section 112's requirement (i). Naive interpolation over the window amplifies errors by N to 10^4 N. The approximation method therefore still needs l >= C log n, where approximator terms are clique-sized (F179). Section 206.

@@ -3188,3 +3188,6 @@ Topic check: given LAYERS, C1313 is the high-layer conjecture C1252 of round 125
 
 ## Round 1344 (item 76 closed)
 Topic check: items 75-76 reduce the route to C1313, the high-layer conjecture of round 1252 at the B' scale localized to the top O(log log n) layers, with LAYERS (R385) as the main new proof. Two registered identities were rediscoveries of Section 111 and are recorded as such. Item 77 attacks C1313 by approximation-method counting.
+
+## Round 1345 (item 77, round 1/10)
+Topic check: the window mass of m - A is controlled by approximation errors at precision polylog/N under both laws (Lemma WERR, R387), so localizing to the top window does not relax the approximation requirement (F200). The open question becomes whether CID's window bound survives the quasi-polynomially many terms that sunflower-based approximators have at l of order log n.

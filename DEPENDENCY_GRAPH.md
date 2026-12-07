@@ -843,3 +843,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1343: R313 + R314 + R385 -> R386; C1313 <=> C1252 (B' scale, fixed k) given R385. Item 76 synthesis: milestone B' <= (H1) + C1313 + R295 + R337 + R364 + R385.
 
 - Round 1344: item 76 closed; chain milestone B' <= (H1) + C1313 + R295 + R337 + R364 + R385; item 77 targets C1313 via CID (R314) extended to approximators.
+
+- Round 1345: R370 + R377 + R383 + R385 -> R387 (WERR); C1313 <= (approximator A with errors polylog/N under both laws) + (window bound for A, e.g. CID R314); F200.

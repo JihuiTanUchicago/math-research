@@ -8246,3 +8246,48 @@ since J >= A + 6. This is below (ln n)^16 / N^2 for large n. []
 Remarks. (1) The constant is not optimized: for p = 1/2, epsilon = 0 the lemma gives C_1 = 11, the computation gives t - v_c = 5 to 6 for n = 1e4 to 1e96; for epsilon = 0.5 it gives t - v_c = 11 to 12 (p = 1/2), 13 to 14 (p = 0.6). (2) Any fixed power of ln n in the threshold gives the same statement. (3) By (a) the Cauchy-Schwarz bound of Corollary CS is sum_v sqrt(W_v) C(k, v) / sqrt(E_v); using sum_v W_v <= 1/4 instead of W_v <= 1/4 for each v removes the factor k from the middle bracket of LAYERS: it is at most (1/2) (sum_(5 <= v <= v_c) T_v^2)^(1/2).
 
 Tests: python3 audits/scripts/audit_r1337_r1343_proj_vspec_layers.py (about 7 s; parts vspec, proj, tv, layers, window).
+
+## 206. Round 1345 (item 77, round 1/10): what approximation error the top window needs (Lemma WERR, R387); the window form does not relax Section 112's requirement (F200)
+
+Topic check: starting from Section 112's requirement (i) (approximation error at precision tau/N under both laws), I asked whether the top-window form of C1313 tolerates coarser approximators. It does not. Naive interpolation through the window amplifies errors by B(k, v_c + 1), of order N to 10^4 N. Splitting the window as Tail_5 minus the middle layers removes the amplification, but the result still needs Pr[m != A] <= polylog/N under the planted law at size k and polylog/(N k^4) under the null. That is Section 112's requirement unchanged, so the window form neither helps nor hurts the approximation step.
+
+**Lemma WERR (R387, PENDING AUDIT).** Let m, A be Boolean functions of the edges, g = m - A, k = |K| >= 5, X_i = W + E(V_i) the nested planted laws, eps_0 = Pr_W[m != A] and eps_k = Pr_(X_k)[m != A]. Then
+    |window(m) - window(A)| <= eps_k + p^(-6) B(k, 5) eps_0 + sqrt(eps_0) sum_(v = 5)^(v_c) T_v,
+with window(g) = sum_(v_c < v <= k) c_v(g) [k]_v/[n]_v, B(k, 5) = 1 + sum_(i < 5) C(k, i) C(k - i - 1, 4 - i) = O(k^4), and T_v the Corollary CS weights of R383 (sum <= k (ln n)^8/N in the LAYERS range).
+Proof.
+1. window(g) = Tail_5(g) - sum_(5 <= v <= v_c) c_v(g) [k]_v/[n]_v (VSPEC, R383).
+2. By TAILF (R370) averaged (R377), Tail_5(g) = a-bar_g(k) + sum_(i < 5) beta_i a-bar_g(i) with sum_(i<5) |beta_i| <= B(k, 5).
+3. |a-bar_g(k)| <= eps_k. For i <= 4 the law of X_i has density at most p^(-C(4,2)) = p^(-6) with respect to W, so |a-bar_g(i)| <= p^(-6) eps_0.
+4. The middle layers are bounded by Corollary CS with W_v(g) <= E_W g^2 = eps_0. []
+
+Computation (experiments/s41/r1345_window_error.py; p = 1/2, k = t(n, p), v_c from R385):
+
+| n | k | v_c | naive B(k, v_c + 1) | N | split B(k, 5) |
+|---|---|---|---|---|---|
+| 1e4 | 23 | 18 | 3.2e9 | 5.0e7 | 1.3e5 |
+| 1e6 | 35 | 30 | 8.9e13 | 5.0e11 | 7.9e5 |
+| 1e9 | 54 | 48 | 1.5e21 | 5.0e17 | 4.9e6 |
+| 1e12 | 73 | 67 | 3.9e27 | 5.0e23 | 1.7e7 |
+
+Naive interpolation over the window amplifies by 64 to 7700 times N. The split costs only O(k^4).
+
+Consequence (error requirement for C1313 via approximators). If A satisfies the window bound of C1313 (for example a polynomial-size DNF of clique indicators, by CID, R314), then m satisfies it provided
+    eps_k <= polylog (1 + Delta I)/(3N)   and   eps_0 <= polylog (1 + Delta I)/(3 N B(k, 5) p^(-6)),
+and the middle-layer term is harmless for any eps_0 <= 1. These are exactly the two halves of requirement (i) of Section 112 (errors under the planted and the random law at precision 1/N), with an extra polylog k^4 on the null side.
+
+F200 (recorded in FAILED_APPROACHES.md). The hope that the top-window form tolerates coarser approximators. The window mass of m - A depends on the planted law at size k and the null law at sizes <= 4, at the same precision polylog/N as the full high-layer statement. The naive window interpolation is worse (amplification N to 10^4 N). So the approximation method still needs per-gate error exp(-Omega(l)) with s exp(-Omega(l)) <= 1/N, i.e. l >= C log n. Then the approximator's terms are clique indicators of size Theta(log n), the regime where CLIQUE_t itself is a small-width object (Section 112, F179). The window localisation does not move the obstruction.
+
+What remains for item 77. The approximation route needs an approximator family with error polylog/N under both laws that still has small window mass. By CID this holds for ORs of at most N^c clique indicators, so the question is purely whether polynomial-size monotone circuits admit such approximators at error 1/N. Standard sunflower-plucking (Razborov; Alon-Boppana; robust sunflowers of Alweiss-Lovett-Wu-Zhang and Rao) gives errors exp(-Omega(l)) per gate at l = Theta(log n), with the number of terms L = (l log l)^(O(l)) = n^(O(log log n)) at l of order log n. That is quasi-polynomial, exceeding N^c, so CID's bound N L sum B_v (k/n)^v must be checked with L quasi-polynomial (next round).
+
+Literature:
+- Razborov 1985; Alon-Boppana 1987; Rossman 2014 (approximators and errors);
+- Alweiss, R., Lovett, S., Wu, K. and Zhang, J., Improved bounds for the sunflower lemma, Ann. of Math. 194 (2021) 795-815;
+- Rao, A., Coding for sunflowers, Discrete Analysis 2020:2;
+- Cavalar-Kumar-Rossman 2022 (robust sunflowers and monotone circuit lower bounds).
+
+Bearing on P vs NP. Corrective, preventing a false hope: localizing C1313 to the top window does not weaken the approximation requirement. The next question is whether CID survives quasi-polynomially many terms at the window, since that is what the best sunflower bounds give at l of order log n.
+
+Self-critique:
+1. The density bound p^(-C(4,2)) for X_i, i <= 4, is crude but harmless (a constant). A finer statement would use the actual likelihood ratio.
+2. eps_k is the error under the planted law at the single size k. The C1313 statement ranges over k in [t, (1+eps) t], so the requirement is uniform over that range.
+3. F200 assumes the approximator must satisfy C1313 through CID. An approximator with signed cancellations in its own window (not a DNF) could avoid CID's union bound, but no such family is known.

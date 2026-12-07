@@ -574,3 +574,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1343: no new reference; comparison with Sections 112-113 (MONL, CID) of this repository.
 
 - Round 1344: pequalnp-proofs recheck (git fetch --depth=1): FETCH_HEAD 4db4bf9, unchanged; no bearing. Next recheck in round 1354.
+
+- Alweiss, R., Lovett, S., Wu, K. and Zhang, J., Improved bounds for the sunflower lemma, Ann. of Math. 194 (2021) 795-815; Rao, A., Coding for sunflowers, Discrete Analysis 2020:2. Cited in round 1345 (term counts of approximators at l of order log n).
