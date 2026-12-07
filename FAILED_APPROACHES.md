@@ -1205,3 +1205,6 @@ The classical accounting gives P[C(Y)=1] - P[C(N)=1] <= C(l,2)/(k-1) + size eps 
 
 ## F204 (round 1359): classical approximation accounting in the dominated threshold-density setting with growing k
 For N ~ G(n, n^(-2/(k-1))) and Y = N + K_k, single clique-indicator terms have advantage 1e-10 to 1e-16 and the edge count about k^2/n. But superpolynomially small per-gate (dropped-term) error needs term size l >> sqrt(k), and at such l the union bound over the (r l)^l l! sunflower-sized terms is 1e6 to 1e110. Small l keeps delta small but leaves polynomial per-gate errors. Neither regime meets R399's requirement; a trimming-type (non-union) analysis is needed. Section 220.
+
+## F205 (round 1361): classical sunflower plucking at the k-clique threshold density with growing k
+Plucking errs on N ~ G(n, n^(-2/(k-1))) with probability p^(C(c,2))(1 - p^e)^r, e = C(l,2) - C(c,2). Error n^(-2) needs about p^(-e) 2 ln n petals (1e10 to 1e55 for n = 1e6..1e9, k = 16..32, l = 8..16), far more than the n/(l-c) disjoint petals available. Per-gate errors are therefore not superpolynomially small. This is the threshold-density twin of R396; consistent with the edge-count floor k^2/n (Section 222 (a)). Quasi-sunflowers are needed. Section 222.

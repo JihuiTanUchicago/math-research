@@ -3236,3 +3236,6 @@ Topic check: in the dominated threshold-density setting, single terms have tiny 
 
 ## Round 1360 (item 78, round 6/10)
 Topic check: Harris's inequality removes the term count from the advantage of clique-indicator approximators (Lemma HARRIS, R402), so independent terms are harmless at any count. A sanity check shows that if correlations were also harmless the argument would prove far too much. So the sunflower correlation structure of approximators is the true obstruction, to be examined next round.
+
+## Round 1361 (item 78, round 7/10)
+Topic check: dominated planted laws have an edge-count precision floor of about k^2/n, so they can give at most about half of Fischer's negation count, which matches the 'half' of Rossman's NC^1 result. Core conditioning fixes the sunflower case of HARRIS (R403). The approximation step fails with classical plucking at threshold density (F205), so C1317 needs quasi-sunflowers with explicit k-dependence.

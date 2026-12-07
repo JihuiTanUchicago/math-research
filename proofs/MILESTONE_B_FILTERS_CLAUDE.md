@@ -8904,3 +8904,41 @@ Self-critique:
 1. The 'too strong' sanity check is the most important finding: any completion of this argument that does not use the correlation of approximator terms in an essential way must be wrong. It also shows why the literature is stuck: approximators are maximally correlated (sunflowers) by construction.
 2. Harris's inequality is applied correctly (increasing versus decreasing events in the product measure N), but the bound P[A(N)=0] * mu * g can be weak when P[A(N)=0] is not small, which happens precisely for sunflowers with absent cores.
 3. The Fischer/Markov comparison needs care: log2(N + 1) negations suffice for polynomial size in N = C(n,2) inputs, about 2 log2 n. A lower bound at 2 log2 n - O(log log n) negations for a polynomial-time computable function is impossible. So for k -> infinity slowly (k-CLIQUE is computable in time n^k, superpolynomial), only lower bounds below n^k matter, and the contradiction is less immediate than stated. This must be re-examined next round before drawing conclusions.
+
+## 222. Round 1361 (item 78, round 7/10): the sanity check corrected (edge count sets a precision floor of k^2/n, so dominated laws give at most about log2 n negations); core-conditioned HARRIS for sunflowers (R403); plucking at threshold density has the same obstruction as at constant density (F205)
+
+Topic check: (a) Section 221's 'too strong' claim was wrong in form. A lower bound n^(omega(1)) for k-CLIQUE with k -> infinity does not contradict Fischer's construction, which gives n^(O(k)) circuits with log2(N + 1) negations. The real limit is that in dominated laws the edge-count threshold, a polynomial-size monotone circuit, has advantage of about k^2/n. So no approximation analysis can reach precision below k^2/n, and dominated laws support at most about log2 n - 2 log2 k negations, half of Fischer's log2 N, matching the 'half' of Rossman's NC^1 result. (b) Conditioning on the core repairs HARRIS for a single sunflower: the 882 case becomes 2.5e-8. (c) The real obstruction moves to the approximation step: plucking a sunflower at threshold density errs with probability close to p^(C(c,2)) unless the sunflower has about p^(-e) ln n petals, 1e10 to 1e55, far more than disjoint petals allow. This is the threshold-density twin of R396 (F205).
+
+(a) Corrected sanity check.
+- Fischer's theorem (as used throughout this repository, Section 84): every function with circuits of size s has circuits with log2(N + 1) negations of size polynomial in s and N. For k-CLIQUE with k -> infinity slowly, s = n^(O(k)), so circuits with log2(N + 1) negations of size n^(O(k)) exist. A lower bound n^(omega(1)) at t close to log2 N negations would not contradict this. It would however come close to NP not in P/poly at t = log2(N + 1).
+- The decisive constraint is elsewhere. In a dominated law Y = N + K_k the edge-count threshold has advantage of about C(k,2)(1 - p)/sd(|N|), roughly k^2/n (R401: 1e-4 at n = 1e6, 3e-7 at n = 1e9). It is a polynomial-size monotone circuit, so every valid approximation bound must allow advantage >= k^2/n at polynomial size. By PREC1 the best possible negation count from any dominated law is t <= log2(n/k^2) + O(1), i.e. about (1/2) log2 N.
+- Hence HARRIS's tiny delta (about n^(-2)) cannot be combined with superpolynomially small per-gate errors for all polynomial-size circuits: counting circuits must incur approximation error >= k^2/(n s). The approximation method's per-gate error at threshold density cannot be uniformly n^(-omega(1)). Section 221's sanity check is replaced by this statement.
+- The target that remains consistent is C1317 at precision (log n)^(-C), far above the k^2/n floor, giving C log log n negations (beyond Amano-Maruoka), and at best about log2 n - O(log k) negations (the 'half' regime).
+
+**Lemma HARRIS-S (R403, PENDING AUDIT; one sunflower).** Let A = OR_(t <= m) [Y u P_t] with core |Y| = c and disjoint petals, |Y u P_t| = l. In the dominated threshold-density setting,
+    adv(A) <= max_(x <= l) g(x)/e + G_core(c),   G_core(c) = sum_(c' >= 2) C(c, c') p^(C(c,2) - C(c',2)) [k]_c'/[n]_c'.
+Proof. Condition on the pairs inside Y.
+- If Y is a clique in N, the terms depend on disjoint pair sets (petal pairs and core-petal pairs), hence are independent. HARRIS (R402) in the Poisson form gives <= max g / e.
+- Otherwise A(N) = 0 and A(Y) = 1 requires the core's missing vertex set C' (|C'| = c' >= 2) to lie in K, with probability [k]_c'/[n]_c'. Bound the rest by 1, and P[core missing set = C'] by p^(C(c,2) - C(c',2)). []
+Computation (experiments/s41/r1361_core_harris.py):
+
+| n | k | l | c | adv bound | g/e | G_core |
+|---|---|---|---|---|---|---|
+| 1e6 | 32 | 8 | 4 | 2.5e-8 | 2.5e-8 | 6.9e-11 |
+| 1e6 | 32 | 16 | 8 | 1.1e-7 | 1.1e-7 | 9.8e-19 |
+| 1e6 | 16 | 8 | 4 | 1.6e-8 | 1.6e-8 | 1.4e-13 |
+| 1e9 | 32 | 16 | 8 | 1.7e-13 | 1.7e-13 | 5.8e-30 |
+| 1e9 | 16 | 8 | 4 | 3.9e-14 | 3.9e-14 | 1.4e-21 |
+
+The 882 of Section 221 (n = 1e6, k = 32, l = 8) becomes 2.5e-8.
+
+F205 (recorded in FAILED_APPROACHES.md). Classical sunflower plucking at the k-clique threshold density with growing k. Replacing OR_i [Y u P_i] by [Y] errs on N with probability p^(C(c,2)) (1 - p^e)^r, e = C(l,2) - C(c,2). Since p^e is tiny at threshold density for l >> sqrt(k), error n^(-2) needs r of about p^(-e) 2 ln n petals: 1e10 (n = 1e6, k = 32, l = 8) to 1e55 (n = 1e9, k = 32, l = 16), against at most n/(l - c) disjoint petals. So per-gate negative-side errors are of order p^(C(c,2)), not superpolynomially small. This is the threshold-density analogue of R396 and is consistent with (a): approximation errors cannot all be tiny, otherwise counting circuits would contradict HARRIS. Rossman's quasi-sunflowers, whose petals overlap slightly on average, are designed for exactly this; the quantitative k-dependence of their error remains the open part of C1317.
+
+Literature: Fischer, M. J., The complexity of negation-limited networks, a brief survey, LNCS 33 (1975) 71-82 (as cited by Amano-Maruoka and in arXiv 1404.7443: polynomial-size circuits can be converted to polynomial size with log n negations); Rossman 2014 (quasi-sunflowers: 'petals may overlap slightly on average', as stated in the FOCS 2010 abstract).
+
+Bearing on P vs NP. Clarifying: (i) dominated planted laws can never give more than about half of Fischer's negation count, which matches the known 'half' barrier of Rossman's NC^1 result and explains it as an edge-count phenomenon. (ii) Within that range, the classical sunflower approximation method fails at threshold density for the same reason as at constant density. C1317 needs quasi-sunflower technology with explicit k-dependence.
+
+Self-critique:
+1. The 'half barrier' argument uses domination. Non-dominated laws with density matching (the original route) avoid the k^2/n floor but need two-sided bounds, i.e. the round-1252 obstacle. So the two families of laws have complementary obstructions: domination costs precision, density matching costs one-sidedness.
+2. HARRIS-S handles one sunflower with disjoint petals. Real approximators are unions of many overlapping sunflowers, with recursive core structure.
+3. Item 78 has three rounds left. A trimming/quasi-sunflower analysis with explicit k-dependence is a substantial undertaking, beyond what the remaining rounds can complete. The closing rounds should consolidate and propose the next item honestly.

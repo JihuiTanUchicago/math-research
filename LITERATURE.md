@@ -606,3 +606,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1359: no new reference (Rossman's 'trim(cl(f))' approximators from CSC2429 Lecture 9, as quoted in round 1357).
 
 - Round 1360: Harris (1960) for the correlation inequality (already listed); no new reference.
+
+- Fischer, M. J., The complexity of negation-limited networks, a brief survey, LNCS 33 (1975) 71-82 (as cited in Amano-Maruoka 2005 and arXiv 1404.7443). Cited in round 1361 (sanity check).
