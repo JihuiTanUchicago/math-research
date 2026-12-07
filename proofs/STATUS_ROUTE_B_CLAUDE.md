@@ -3242,3 +3242,6 @@ Topic check: dominated planted laws have an edge-count precision floor of about 
 
 ## Round 1362 (item 78, round 8/10)
 Topic check: the planted-clique slice route has exactly two regimes. Dominated laws need only one-sided bounds but are capped near log2 n negations by the edge count; matched laws reach log2 N but need two-sided bounds, the old obstacle. Hybrids pay for every extra negation with two-sided precision (F206).
+
+## Round 1363 (item 78, round 9/10)
+Topic check: item 78 is synthesized: the slice route has a one-sided regime (C1317, about log2 n negations) and a two-sided regime (the round-1252 obstacle). Under hybrid laws every monotone advantage is nonnegative to first order and the negative side is suppressed by about sqrt(n) (R405). Whether this opens a middle regime (C1318) depends on an unproved one-direction form of the slice lemma.

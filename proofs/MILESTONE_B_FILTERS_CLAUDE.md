@@ -8980,3 +8980,69 @@ Self-critique:
 1. The negative-advantage statistics in (ii) are argued, not computed. A computation of the most negative monotone statistic for Y_d at moderate n (degree counts outside K) would make the claim quantitative.
 2. The edge-count floor a_0 assumes constant p. At Rossman's threshold density p = n^(-2/(k-1)) the floor is k^2/(n sqrt(p)) (larger), which lowers the one-sided ceiling slightly. The table uses p = 1/2.
 3. COMP is a classification of planted-clique laws only. Other planted structures (planted dense subgraphs, colourings with domination) might have different floors; item 79 could examine them, but each must still be separated by an NP function with constant advantage.
+
+
+## Section 224 (round 1363, item 78 round 9/10): synthesis of item 78 and the sign structure of hybrid laws (R405)
+
+### 224.1 Synthesis of item 78 (rounds 1355 to 1363)
+
+Question of item 78: which planted distribution makes the slice lemma (R295 + PREC) give the most negations, and what monotone bound does each choice need?
+
+Map of the slice route (all statuses PENDING AUDIT):
+
+| regime | law | bound needed | negation ceiling | open target |
+|---|---|---|---|---|
+| one-sided | dominated, Y = G(n,p) + K_k | one-sided (R400) | log2(1/a_0) - 1, a_0 ~ k^2/n, about log2 n - 2 log2 k | C1317 |
+| two-sided | matched, Y = G(n, p - d*) + K_k | two-sided | log2 N - O(log log N) | C1313 / C1314 (round-1252 obstacle) |
+| hybrid | Y_d, 0 < d < d* | negative side only at the new precision (R405) | conditional, see C1318 | C1318 |
+
+Results of item 78: PREC (R397), Rossman placement (R398), reduction of C1317 to approximation error terms (R399), PREC1 (R400), union-bound failure (R401, F204), HARRIS (R402), HARRIS-S and the edge-count floor (R403), COMP (R404, F206), SIGN (R405, below). Failed approaches: F203 (non-dominated Alon-Boppana), F204, F205 (classical plucking needs 1e10 to 1e55 petals), F206 (as stated; refined by R405).
+
+Literature placement (references as already listed in LITERATURE.md):
+- Amano-Maruoka: CLIQUE needs superpolynomial size with at most (1/6) log log n negations, general circuits. This is the bar C1317 must beat.
+- Rossman 2015 (CCC): (1/2 - eps) log n negations for NC^1 (polynomial-size formulas / log depth); the 'half' matches the one-sided ceiling of R403/R404.
+- Jukna: log n - 16 log log n negations, multi-output functions.
+- Guo-Komargodski: negation-limited formulas.
+- Fischer 1975: log2(N + 1) negations suffice for everything, the absolute ceiling.
+
+Honest assessment. The realistic target is C1317 in the one-sided regime: precision (log n)^(-C) with C > 1/6 against superpolynomial monotone circuits at threshold density with growing k. It would improve Amano-Maruoka for general circuits, but it is a negation-limited result, not a P vs NP separation: even the full one-sided ceiling (about log2 n negations) is below Fischer's log2 N by a factor 2. The two-sided regime is the only route in this framework to unrestricted circuits, and it is exactly the round-1252 obstacle. Its blocker is a quasi-sunflower error analysis of Rossman's threshold-density theorem with explicit k-dependence; we cannot read the full texts here, so item 79 must rebuild that analysis from statements.
+
+### 224.2 Computation: signs of monotone advantages under Y_d (R405)
+
+Script experiments/s41/r1363_hybrid_signs.py (exact binomial/hypergeometric sums; for (C) degrees are treated as independent). Setting p = 1/2, k = floor(2 log2 n) + 2, d* = C(k,2)(1 - p)/N, X = G(n,p), Y_d = G(n, p - d) + K_k, adv(f) = E f(Y_d) - E f(X).
+
+(A) Edge count inside a fixed vertex set H, threshold at the null mean:
+
+| n | k | d/d* | h = n/4 | h = n/2 | h = n |
+|---|---|---|---|---|---|
+| 200 | 17 | 0.5 | +0.047 | +0.093 | +0.187 |
+| 200 | 17 | 1.0 | +9e-5 | +9e-4 | +2.6e-3 |
+| 200 | 17 | 1.5 | -0.046 | -0.091 | -0.182 |
+| 800 | 21 | 0.5 | +0.018 | +0.037 | +0.074 |
+| 800 | 21 | 1.0 | -2e-6 | +3e-5 | +1e-4 |
+| 1e4 | 28 | 0.5 | +2.7e-3 | +5.3e-3 | +0.011 |
+
+(C) Most negative nonlinear vertex statistics at d = d*/2:
+
+| n | k | degree shift (n-1)d | min over theta of adv(P[min degree >= theta]) | min adv(fraction of degrees >= theta) |
+|---|---|---|---|---|
+| 200 | 17 | 0.340 | -1.95e-2 | -6.8e-4 |
+| 400 | 19 | 0.214 | -7.35e-3 | -1.2e-4 |
+| 800 | 21 | 0.131 | -2.26e-3 | -1.3e-5 |
+
+Lemma SIGN (R405). Let 0 < d < d*.
+(i) First order: for every monotone f, adv(f) = (d* - d) * (d/dp) E_p f + (second order), because every pair lies in E(K_k) with probability C(k,2)/N, so the marginal density of Y_d is p + (d* - d) + O(d C(k,2)/N). All first-order advantages are nonnegative, and the edge counts reach +Theta((d* - d) sqrt N) (table (A): the sign of every edge-count advantage follows sign(d* - d) exactly).
+(ii) Negative advantages come only from second-order (concentration) effects: the clique raises k degrees by about k(1 - p) while lowering all n - k others by (n - 1)d; an AND over vertices (min degree) ignores the raised ones. Measured: the min-degree statistic gives about -(n - 1) d sqrt(2 ln n)/sd scaled by a constant, decaying like n^(-1.55) between n = 200 and 800 (about k^2 sqrt(log n)/n^(3/2)); the counting version is a further factor of about 30 to 170 smaller.
+
+Proof sketch of (i): E f(Y_d) = E_K E_{G(n,p-d)} f(G u K); expanding in the p-biased Fourier basis, the degree-1 part sees only the marginal density, and the degree >= 2 parts carry factors (C(k,2)/N) per extra pair, which are the second-order terms. (ii) is numerical.
+
+Correction of Section 223, self-critique 1: at d = d*/2 the edge counts and degree counts of Section 223 have positive, not negative, advantage. The negative side is much weaker than the positive side: about k^2 sqrt(log n)/n^(3/2) for the tested statistics versus the dominated floor a_0 ~ k^2/n. F206 stands as stated (hybrids need a bound on negative advantages), but the precision the negative side requires is not obviously out of reach.
+
+Conjecture C1318 (hybrid negative side). For d = d*/2, every monotone circuit of size n^(O(log n)) has adv <= -k^2 polylog(n)/n^(3/2) at worst (no more negative). With PREC (applied to the negative direction, where the positive direction is harmless for the slice argument only if the slice lemma can be run with a one-sided requirement on the negative side; to be checked in item 79) this would give a ceiling of about 1.5 log2 n - 2 log2 k negations, three quarters of Fischer's log2 N, between the two regimes of COMP.
+
+Bearing on P vs NP. Structural: the hybrid laws separate the two directions of the two-sided requirement. The negative direction is a second-order effect, suppressed by roughly sqrt(n) relative to the dominated edge-count floor, so the hybrid family may sit strictly between the two COMP regimes. Whether C1318 is any easier than C1313 is the real question; it still asks for a bound against all monotone circuits.
+
+Self-critique:
+1. (C) treats degrees as independent. They are weakly dependent (each edge touches two degrees), which changes the min-degree statistic by a relative O(1/sqrt n); the sign and order should survive but the constants are approximate.
+2. Only vertex-degree statistics were scanned for the negative side. Statistics that combine many vertex-disjoint AND-type tests (for example, min over vertex pairs of codegree) could be more negative; C1318 is a guess at the scale, not a fitted law.
+3. The PREC argument was set up with a dominated (one-sided) or matched (two-sided) law. Whether the slice lemma only needs the negative direction bounded in the hybrid case is asserted in C1318, not proved; if the positive direction also enters, R405 adds nothing and F206 holds in full.

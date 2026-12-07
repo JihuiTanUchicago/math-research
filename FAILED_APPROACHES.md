@@ -1211,3 +1211,6 @@ Plucking errs on N ~ G(n, n^(-2/(k-1))) with probability p^(C(c,2))(1 - p^e)^r, 
 
 ## F206 (round 1362): hybrid (nearly dominated) planted laws Y_d = G(n, p-d) + K_k
 For 0 < d < d* (d* = exact density matching) the edge-count ceiling rises only by log2(1/(1 - d/d*)), but domination is lost: statistics spread over many vertices acquire negative advantages, so two-sided bounds at the new precision are needed. No regime combines one-sided bounds with a ceiling above about log2 n - 2 log2 k. Section 223.
+
+
+- F206 note (round 1363, R405): F206 stands as stated (hybrid laws need a bound on negative advantages), but R405 shows the negative side is second order, about k^2 sqrt(log n)/n^(3/2) for degree statistics, so the 'paid for exactly' clause of F206 is too pessimistic for the tested statistics; see C1318.

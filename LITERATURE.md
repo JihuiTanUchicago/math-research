@@ -610,3 +610,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Fischer, M. J., The complexity of negation-limited networks, a brief survey, LNCS 33 (1975) 71-82 (as cited in Amano-Maruoka 2005 and arXiv 1404.7443). Cited in round 1361 (sanity check).
 
 - Round 1362: no new reference.
+
+- Round 1363: no new reference (item 78 synthesis uses Amano-Maruoka, Rossman 2015, Jukna, Guo-Komargodski, Fischer 1975, all already listed).

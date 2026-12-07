@@ -879,3 +879,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1361: R402 + core conditioning -> R403 (HARRIS-S); dominated laws: precision floor k^2/n (edge count) -> negations <= log2 n - 2 log2 k; F205 (plucking at threshold density); C1317 needs quasi-sunflower error analysis with explicit k-dependence.
 
 - Round 1362: R400 + edge-count floor -> R404 (COMP); slice route = {one-sided regime: C1317, ceiling ~ log2 n} or {two-sided regime: C1313/C1314, ceiling ~ log2 N}; F206.
+- Round 1363: R404 + first-order p-biased expansion -> R405 (SIGN); R405 refines F206 and motivates C1318 (hybrid negative side, ceiling ~ 1.5 log2 n, conditional); item 78 synthesis in Section 224.
