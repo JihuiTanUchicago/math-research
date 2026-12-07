@@ -5870,3 +5870,40 @@ along the first gate that flips (the 'first crossing'), not by independent weigh
 
 Bearing. Direct: approximate lattices built from smooth constituents cancel; the kappa = O(1) route is set aside with a reason; the
 last two research rounds of item 71 target C1286.
+
+## 152. Round 1292: only active gates cost an order (Lemma ACT, R347); many degree gates (computation)
+
+Definitions. Fix (W, K) and a monotone circuit whose gates compute f_1, ..., f_k as functions of the input graph. Gate i is ACTIVE at
+(W, K) if U -> f_i(W + E(U)) is not constant on subsets U of K; the active set is A(W, K). The first-crossing order lists the active
+gates by the minimal size of a U inside K at which they flip (ties broken by a fixed order).
+
+Lemma ACT (R347). (a) For g = h(f_1, ..., f_k) (h Boolean), U -> g(W + E(U)) on subsets of K equals h_A((f_i)_{i in A}) with h_A obtained
+from h by fixing the inactive f_i at their (constant) values; in particular the U-expansion tail depends only on the active gates.
+(b) If the active gates are count thresholds f_i = [Phi_i >= r_i] with monomials of size <= t and the threshold weights given the
+inactive values are geometric with ratios lambda_i, the weighted tail on {A(W, K) = A} is O(max_{i in A} |lambda_i - 1|^(ceil(v_0/t) - |A|))
+(Lemma COMP applied to h_A). So the order is lost per ACTIVE gate, not per gate. (c) Consequently
+    |E[tail]| <= sum_j Pr[|A(W, K)| = j] O(eps^(ceil(v_0/t) - j)) + (non-geometric corrections),
+and for gates each of which is active only if one of its own vertices lies in K and its threshold is within reach (vertex-local gates,
+e.g. degree thresholds), Pr[|A| >= j] <= C(k, j) (rho kappa / n)^j, rho = max_i Pr[gate i within reach].
+Proof. (a) Inactive gates are constant on the lattice of subsets of K. (b) R345 for h_A with |A| thresholds. (c) Sum over A; for (c)'s
+bound, activity of j distinct vertex-local gates needs j vertices of K among their own vertices. []
+Computation (experiments/s41/r1292_many_gates.py; n = 100, kappa = 6, v_0 = 5, 20000 samples each; g = [#{i <= k : deg(i) >= d} >= ceil(k/2)]
+with d the median degree, vertices 1..k fixed):
+    k = 5:  Pr[|A| >= 1] = 0.06505, Pr[|A| >= 2] = 0.0025; N E[tail] = 4.702 (se 63.6), N E|tail| = 463.1;
+    k = 10: 0.1226, 0.01105; 131.7 (se 65.2), 570.2;
+    k = 20: 0.2366, 0.0382; -47.52 (se 90.9), 881.6;
+    k = 40: 0.379, 0.1172; -78.46 (se 98.2), 1225.
+The absolute tail grows with k (more active gates), the signed tail stays within 2.1 standard errors of 0 in all four cases (k = 10 is the
+largest deviation, 2.0 se). The number of active gates, not k, is what matters, as (a)-(c) say.
+
+Obstruction that remains. (c) controls E[tail] when the expected number of active gates is O(1), i.e. k rho kappa / n = O(1) for vertex-
+local gates. A polynomial-size circuit can have k >> n gates that each depend on many vertices (e.g. thresholds of counts of large
+subgraphs); then many gates can be active at once, and R345's loss of one order per active gate is fatal. What is needed is the joint
+smoothness of C1286 restricted to the active gates: the thresholds of simultaneously active gates are correlated (they are crossed by the
+same pairs inside K), and the conjecture is that the order lost is per independent statistic, not per gate. A test: OR of many thresholds
+of the SAME statistic at different levels is a single threshold (no loss), so the loss must be measured by the rank of the statistics
+involved; formalizing this is the task for round 1293.
+Literature: no statement of an 'active gate' reduction for vertex-moment expansions was found in a search; it is elementary.
+
+Bearing. Direct: the many-gate obstruction of R345 is reduced to the number of simultaneously active gates; for circuits with O(n)
+vertex-local gates it disappears in expectation. The remaining case is many simultaneously active global gates (C1286, restricted).

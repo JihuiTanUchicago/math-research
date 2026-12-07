@@ -178,3 +178,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-06 round 1289 (Claude): counterexample search for C1282: count-of-high-degree threshold (non-smooth outer law) still cancels; last-crossing principle; next test: arithmetic (lattice) last crossings (C1287).
 - 2026-12-06 round 1290 (Claude): Lemma LAT (R346): coset-supported threshold weights do not cancel, but exact lattices are removable; counterexamples to C1282 need statistics without a local limit theorem. New C1288 (local smoothness of last crossings).
 - 2026-12-06 round 1291 (Claude): approximate lattice [2E + X >= theta] cancels via R345; F189: kappa = O(1) planting set aside; rounds 1292-1293 on C1286 (first crossings).
+- 2026-12-06 round 1292 (Claude): Lemma ACT (R347): only active gates cost an order; threshold-of-k degree gates (k <= 40) cancel. C1286 restricted to simultaneously active global gates.
