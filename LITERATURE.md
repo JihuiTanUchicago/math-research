@@ -524,3 +524,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1278 (F186, C1278): no new literature.
 - Gilmer, J. and Kopparty, S., A local central limit theorem for triangles in a random graph (Random Structures & Algorithms, 2016); Berkowitz, R., local limit theorems for subgraph counts (2018). Used in round 1287 (Section 147) for the smoothness of the threshold law of subgraph-count thresholds.
 - Friedgut, E. and Kalai, G., Every monotone graph property has a sharp threshold, Proc. Amer. Math. Soc. 124 (1996) 2993-3002; Bourgain-Kalai improvement of the width to O(1/log^(2-gamma) n). Cited in round 1289 (Section 149).
+- Friedgut, E., Sharp thresholds of graph properties, and the k-sat problem, J. Amer. Math. Soc. 12 (1999) 1017-1054 (coarse threshold implies approximation by a local property). Context for C1291, round 1295 (Section 155).

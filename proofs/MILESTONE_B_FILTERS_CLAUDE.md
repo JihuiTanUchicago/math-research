@@ -6046,3 +6046,34 @@ C1290 for circuits of count-threshold gates; general monotone gates need C1285. 
 Bearing: direct. Item 71 found the cancellation mechanism behind the signed tail (finite differences of the threshold law) and reduced
 the general-circuit question to (i) expressing general monotone gates through count statistics (C1285) and (ii) finite-difference
 smoothness of their threshold laws (C1290).
+
+## 155. Round 1295: count statistics for general gates; the threshold law decides the cancellation (computation); the local/global dichotomy (C1291)
+
+Definition (count representation of a gate at (W, K)). For fixed (W, K) the monotone set function F(U) = g(W + E(U)) on subsets of K can
+always be written as F(U) = [Phi_{W}(U) >= r(W)] with Phi_W(U) = sum_T c_T(W) [T inside U], c_T(W) >= 0 integers. Two extreme
+representations exist: (D) the DNF form, Phi_W(U) = number of minimal sets of F inside U and r(W) = 1 (the threshold is deterministic);
+(C) the count form for count-threshold gates, Phi a W-independent statistic of the added pairs and r(W) = theta - Phi(W) random with a law
+inherited from W. Lemmas CSV-DIFF (R342-R349) give cancellation exactly when the threshold r(W) is random with a smooth law; in form (D)
+there is nothing to average, and the U-expansion tail is small only if the repair mass is small (auditor ENC, R338). The distance
+d_g(W) = min number of pairs to add to W to make g true is representation-free and equals r(W) in form (C).
+
+Computation (experiments/s41/r1295_local_dnf.py; n = 12, p' = 1/2, K a uniform 6-subset, 20000 samples):
+    local DNF (44 random 4-clique terms): law of d_g at 1, 2, 3 = 0.52, 0.0544, 0.0004 (non-smooth, ratio about 0.1 per step);
+        v_0 = 4: E[tail] = -0.189 (se 0.005), E|tail| = 0.3548, |E tail| / E|tail| = 0.532; v_0 = 5: -0.2545 (se 0.0048), 0.3286, 0.774;
+    edge-count threshold: law of d_g at 1..5 = 0.0958, 0.0942, 0.087, 0.0748, 0.0604 (smooth, ratio about 0.9 to 0.98 per step);
+        v_0 = 4: -0.2384 (se 0.028), 1.887, 0.126; v_0 = 5: -0.09705 (se 0.029), 2.027, 0.0479.
+The function with the smooth distance law cancels by a factor 8 to 20; the one with the non-smooth law cancels only by a factor 1.3
+to 1.9, and its signed tail is 38 to 53 standard errors from 0. (Here K covers half the vertices, so the DNF is not small relative to
+K; in the milestone-B regime a DNF of bounded support has repair mass n^(-v_0 + o(1)) by ENC, which is why it needs no cancellation.)
+
+Conjecture C1291 (local/global dichotomy; refines C1285). For every polynomial-size monotone circuit g and a random (W, K) in the
+milestone-B regime, F(U) = g(W + E(U)) splits as F = F_loc OR F_glob (up to an event within the allowance), where F_loc has small repair
+mass (an encoding bound as in ENC applies) and F_glob = [Phi(U) >= r(W)] has a threshold law with finite differences
+|Delta^j w| <= C_j sigma^(-j) max w (C1290). Literature context: Friedgut's sharp-threshold theorem ('Sharp thresholds of graph properties,
+and the k-sat problem', JAMS 1999) shows that a monotone graph property with a coarse threshold is approximated by a local property
+(containing a small subgraph); C1291 asks for a quantitative, per-(W, K) version at constant density, where the 'local' alternative is
+measured by repair mass inside K and the 'global' alternative by smoothness of the distance law. Neither direction is implied by Friedgut's
+theorem as stated (it concerns thresholds in p, not the vertex-moment layers).
+
+Bearing. Direct: the general-circuit part of milestone B is reformulated as a dichotomy whose two halves are already handled by existing
+tools (ENC / R338 for the local half, R342-R349 for the global half); what is missing is the splitting itself.
