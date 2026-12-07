@@ -5395,3 +5395,40 @@ about polynomial-size monotone circuits, which is the class for which (H2) is be
 by Fischer's theorem every polynomial-size circuit has an equivalent one with about log n negations, so every f in P/poly is
 J mod 2 of a nested chain of poly(n) polynomial-size monotone functions. This is likely folklore (the Amano-Maruoka general
 relationship may contain it); it is registered PENDING AUDIT with that caveat.
+
+## 140. Round 1280: C1278 superseded; Lemma ENC for monotone functions with short minterms (R338); the large-repair event
+
+Status of C1278. Audit run 83 (item 1, Corollary ENC', remark (c)) bounds Pr[B'_{v_0}(D)] for every monotone DNF with
+L <= N^c terms and support n^(o(1)) by L (e s a)^(2c+5) + n^(o(1)) a^(v_0), with no heavy / light split. With R334 this is the
+DNF part of (H2). The recursion through forced heavy pairs (C1278) is therefore not needed; it is recorded as superseded. A
+quantitative remark that explains why it could not have closed by itself: in C1278 the halving v -> v/2 - 2 costs a factor
+(6 kappa)^(v + 4) against the target of (*'), and refining the prefactor M a^2 (M <= n^(2c - 1/2 + eps) heavy pairs, so
+M a^2 <= n^(2c - 5/2 + eps)) to (heavy degree at a vertex) x a gains nothing, because a vertex lies in up to n - 1 heavy pairs and
+(n - 1) a ~ kappa. So one level closes only for c < 5/4 - eps/2 (the threshold of F185), and the union bound over h is the loss.
+Lemma ENC avoids it because it never sums over terms: it counts preimages of W' = W + G.
+
+Lemma ENC-m (R338). Let m be a monotone function of the pairs whose minterms have at most q pairs each (the number of minterms is
+arbitrary), rho = (1 - p')/p', j >= 2 and k = v_0 C(j - 1, 2). Let B'_{v_0, < j}(m) be the event: m(W) = 0 and the minimal repairs
+inside K that have fewer than j vertices have union >= v_0 vertices. Then
+    Pr[B'_{v_0, < j}(m)] <= (2^(k+1) (q + 1)^k)^k max(1, rho)^k a^(v_0).
+Proof. Apply the auditor's proof of Lemma ENC and Theorem ENC to the DNF whose terms are the minterms of m. That proof (i) uses Fact 1,
+which holds for any monotone DNF; (ii) for a fixed W' lists the terms contained in W' in a fixed order and branches at most k times,
+each time guessing a nonempty trace t cap (G - G_0) of size <= k inside a term of <= q pairs ((q + 1)^k choices) or a subset of G_0
+(2^k choices); no sum over the terms of D occurs, so the number of terms does not enter. On B'_{v_0, < j}, choose at most v_0
+minimal repairs with fewer than j vertices whose union has >= v_0 vertices; each is V(F) for a minimal missing set F with at most
+C(j - 1, 2) pairs, so G = union of the F's has |G| <= k, V(G) inside K, |V(G)| >= v_0. Sum a^|V(G)| over G as in Theorem ENC. []
+
+Consequence. For m with minterms of at most q = n^(o(1)) pairs (for example every monotone function whose minterms are cliques or
+bounded unions of cliques on (log n)^(O(1)) vertices) and constants j, v_0: Pr[B'_{v_0, < j}(m)] <= n^(o(1)) a^(v_0) = n^(-v_0 + o(1)).
+So (*') for such m, at v_0 >= 5 and kappa = n^(o(1)), reduces to the large-repair event
+    L_j(m) = {m(W) = 0 and some minimal repair inside K has >= j vertices}.
+For DNFs, L_j is bounded by the union over terms, L (e s a)^j; for a general circuit the number of minterms is exponential and that
+union bound is unavailable. Conjecture C1279: for every monotone circuit of size N^c there is j = j(c) with
+Pr[L_j(m)] <= n^(-5). Note that the bound must use the circuit, not only short minterms: Pr[L_j] counts single repairs of >= j
+vertices inside K, i.e. events of probability about a^j times the expected number of minimal missing sets on j vertices, and that
+expectation can be exponential in j for functions with many minterms.
+
+Bearing. Direct: (H2) now reduces, for monotone functions with short minterms, to one event (large minimal repairs inside K); the
+only remaining source of loss is the number of minimal missing sets with many vertices, which is where circuit size must enter.
+Minterm size is not bounded for general poly-size monotone circuits (connectivity-type functions have minterms of n - 1 pairs), so
+R338 does not yet give (H2) in general: the factor (q + 1)^k is n^(O(k)) there.
