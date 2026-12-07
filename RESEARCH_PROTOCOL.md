@@ -612,10 +612,16 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    quasi-polynomial L (monomial approximators with L = n^(O(log log n)) satisfy the high-part bound of R314 with v_0 = O(log log n)).
    Next pequalnp recheck in round 1264.
 
-69. ACTIVE from round 1265 (budget 10 rounds, 1265-1274): hypothesis (H2) of Theorem CT68 (R325): the repair-union bound (*') for
+69. CLOSED in round 1274 (budget 10 rounds, 1265-1274; summary: Section 134 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R326-R334, F182-F184, audits 82). Was: ACTIVE from round 1265 (budget 10 rounds, 1265-1274): hypothesis (H2) of Theorem CT68 (R325): the repair-union bound (*') for
    polynomial-size monotone circuits. JOINT with the ChatGPT line (ChatGPT results taken as correct). First rounds: (i) C1263 for DNFs
    (K-first decoupling R323: Janson for Pr(D_omega = 0) against the active-term union, bounded term support first); (ii) the union form
    for CNFs (R317 branching applied to unions) and OR-of-CNFs / AND-of-DNFs (depth 3); (iii) a semi-localized extension of R324 (circuits
    whose relevant vertex set is large but whose repairs concentrate on n^(1 - eps) vertices with high probability); (iv) whether (H2) for
    general depth can be reduced to depth 3 by a restriction / switching argument that preserves the planted law. Next pequalnp recheck in
    round 1274.
+
+70. ACTIVE from round 1275 (budget 10 rounds, 1275-1284): (H2) beyond bounded-support DNFs, jointly with the ChatGPT line (ChatGPT
+   results taken as correct). (i) The s-dependence: make the constants of R329 / R332 polynomial (not exponential) in the support s, or
+   find a counterexample DNF of support O(log n) and polynomial size violating (*'); (ii) moderate-degree heavy pairs (C1272) via multi-scale
+   thresholds; (iii) CNFs and depth-3 circuits in the minimal-repair form (R317 branching, R321 / ULR'); (iv) a first look at hypothesis (S)
+   (slice sizes in R295), untouched for many items. Next pequalnp recheck in round 1284.

@@ -517,3 +517,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1271 (R331): van den Berg-Kesten (BK) inequality for disjoint occurrence (van den Berg-Kesten 1985; Reimer 2000) for the residual-witness step; Janson's inequality as before.
 - Round 1272 (R332): no new literature (case analysis of minimal repairs).
 - Round 1273 (R333): cluster expansions of witness systems (as in the proof of Janson's inequality and in Spencer's / Riordan's counting of overlapping copies) replace the BK inequality here.
+- Round 1274 (R334): no new literature.

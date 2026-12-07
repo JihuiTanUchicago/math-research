@@ -5168,3 +5168,29 @@ Status after R333: (H2) holds, with explicit constants, for bounded-support DNFs
 (sum_h eta_h <= n^(-eps) kappa^(-2), R332), by R329 (light repairs), R331 + R333 (single-heavy repairs) and R332 (multi-heavy repairs). Open:
 moderate-degree heavy pairs (C1272), unbounded support, CNF / depth-3 union forms, general depth.
 Bearing: direct.
+
+## 134. Round 1274 (item 69, last round): truncation of long terms (Lemma TRUNC, R334); why bounded support does not follow; pequalnp recheck; closing summary of item 69
+Lemma TRUNC (registered as R334). Let D be a monotone DNF with L <= N^c terms, l = C log n, D_short the terms with at most l pairs and
+LONG = {some term with more than l pairs is complete in W + E(K)}. Then (minimal-repair event of Section 121)
+    B'_{v_0}(D) is contained in B'_{v_0}(D_short) union LONG,   Pr[LONG] <= L max_{|t| > l} E_K p'^(|t - E(K)|) <= n^(-C')
+with C' -> infinity as C -> infinity (C' >= C log(1/p') / 4 - 2c - o(1)).
+Proof. Off LONG, a minimal repair of D inside K completes a short term, so it repairs D_short; a smaller repair of D_short would repair D;
+conversely every minimal repair of D_short inside K is a repair of D, and a strictly smaller repair of D would complete a short term
+(LONG excluded), i.e. repair D_short. So the minimal repairs inside K coincide, and D(W) = 0 implies D_short(W) = 0. For the bound: for a
+term t with m support vertices and U = K cap V(t), |t - E(K)| >= max(|t| - C(|U|, 2), (m - |U|)/2); split according to |U| < sqrt(l)
+(factor p'^(l/2)), |U| >= sqrt(l) with m <= n^(1/2) (factor (e kappa m/(n sqrt(l)))^(sqrt(l)), superpolynomially small) and m > n^(1/2)
+(factor p'^(m/4) unless |U| >= m/2, which costs (2e kappa/n)^(m/2)). []
+Why this does not reduce to bounded support (calibration). After truncation the support is O(log n), not O(1). The bounded-support
+theorems lose in the exponent: R329 gives about n^(-v_1) with v_1 = v_0 / (s (1 + C(s,2) d)), while (*') asks for n^(-4 - 2 v_0 log(6 kappa) / log n).
+Matching requires s C(s,2) d <= (log n) / (2 log(6 kappa)), i.e. s up to about (log n / log log n)^(1/3) for d = O(1); support C log n is out of
+reach of the present constants. So the DNF part of (H2) is proved for bounded support (R328-R333, with rich heavy residuals) and reduced,
+by R334, to support O(log n); the gap is the s-dependence of the constants.
+pequalnp recheck: FETCH_HEAD 4db4bf9 unchanged (last change 'Land 59 proofs (record-first archive)'); nothing new.
+Closing summary of item 69 (rounds 1265-1274). Results: R326 (KFD', correlation-preserving union bound), R327 (LIN, exact factorisation for
+linear DNFs), R328 (LINB) and R329 (PDB): (H2) for linear / bounded pair-degree bounded-support DNFs of any size (deductions repaired by audit
+run 82), R330 (KER1, one heavy kernel), R331 (HVY, restricted after audit 82) + R333 (CLU, completes it), R332 (MH, classification of minimal
+repairs with heavy pairs), R334 (TRUNC). Failed: F182 (Harris product of R323), F183 (heavy/light split with polynomial threshold), F184 (Section
+123 union with heavy pairs); C1265 false as stated (audit 82). Status of (H2): localized circuits of any depth (R324); bounded-support DNFs with
+bounded pair-degree or rich heavy residuals (R329-R333); open: moderate-degree heavy pairs (C1272), support between O(1) and O(log n) (constants),
+CNF / depth-3 union forms in the minimal-repair form, general depth; hypothesis (S) untouched. Item 70 opened.
+Bearing: direct.

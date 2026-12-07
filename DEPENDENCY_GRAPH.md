@@ -752,3 +752,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Audit run 82: R328/R329 deduction repaired (split at n^(1/8)); C1265 false; R331 restricted (single heavy pair, minimal-repair event); F184.
 - R332 <- minimality case analysis + R329 + R331; (H2) for bounded-support DNFs with rich heavy residuals; open C1272 (moderate-degree heavy pairs).
 - R333 <- witness clusters; completes R331; (H2) for bounded-support DNFs with rich heavy residuals <- R329 + R331 + R332 + R333.
+- R334 <- minimal-repair comparison; (H2) for poly-size DNFs <- R329-R333 at support O(log n) (C1274); item 69 closed, item 70 opened.
