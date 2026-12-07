@@ -1346,3 +1346,7 @@ In the CAP setting (inputs ORs of many l-cliques, on with probability about 1/2)
 
 ## Note (round 1407): splitting gates by input probability (C1335 (b))
 By TWO-OFF (R450) a large switch needs two inputs off, which has constant probability for constant-probability gates; measured large-size shares are 0.29 to 0.52 for CAP gates. The split that matters is by switching size, not by gate type; C1335 (b) is superseded by C1336. Section 268.
+
+
+## Note (round 1408): extending the Harris step of Lemma D2 beyond depth 2
+The bound sum_j P(AND_j(X)) <= ln(1/beta) uses that the counted gates are inputs of the output OR. For internal gates of deeper circuits, P(inputs on in X) is not controlled by beta; a direct extension fails and needs output pivotality (C1337). Section 269; R451.

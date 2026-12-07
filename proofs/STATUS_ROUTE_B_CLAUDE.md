@@ -3377,3 +3377,6 @@ Topic check: when a gate's inputs are already on half the time, the planted cliq
 
 ## Round 1407 (item 83, round 3/10)
 Topic check: an exact lemma now separates cheap error switches (one small piece, possible only because of the random background) from Razborov-type switches (two inputs completed at once), and the latter can each be triggered by at most a superpolynomially small fraction of planted cliques (R450). If small circuits cannot pay for detection with cheap switches alone (C1336), the bound S >= n^(Omega(log n)) follows; that is now the single open statement on this route.
+
+## Round 1408 (item 83, round 4/10)
+Topic check: for depth-2 circuits the cheap small switches can pay at most a vanishing amount of the advantage, however many gates the circuit has, so detection must be paid by Razborov-type switches there (R451). Beyond depth 2 the same step fails because internal gates are not tied to the output being off; C1337 is the statement that would carry it to all depths and give S >= n^(Omega(log n)).

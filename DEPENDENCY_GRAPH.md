@@ -924,3 +924,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1405: R443 (two-sided) + R445 -> R448 (DROP3); C1333 refined to C1334 (decay in j = l+1-a).
 - Round 1406: R448 + CAP setting -> R449 (CAPS); F225 (C1334 fails for constant-probability inputs); C1335 (dichotomy by input probability) replaces C1334; R449 gives a rigorous special case of the R444 mechanism.
 - Round 1407: R443 (two-sided) + R448 + R449 -> R450 (TWO-OFF); C1336 (background-robust Razborov share) + R450 + R443 -> S >= n^(Omega(log n)) for k = ln n (conditional).
+- Round 1408: R438 + R439 + R450 + Harris -> R451 (D2): C1336 for depth 2 with edge-disjoint inputs; C1337 (internal gates) + R450 + R443 -> C1336 -> S >= n^(Omega(log n)) (conditional).

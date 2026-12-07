@@ -703,3 +703,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1406: no new reference.
 
 - Round 1407: no new reference (Razborov's approximation method is the p = 0 case of C1336, as already cited in LITERATURE.md).
+
+- Round 1408: no new reference (Harris inequality and the second-moment bound as already cited).

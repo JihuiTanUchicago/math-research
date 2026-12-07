@@ -10670,3 +10670,36 @@ Self-critique:
 1. The term count L of approximators is taken as at most S; Razborov-type plucking is needed to bound L in general, and plucking creates its own errors (OR-gate errors) that TWO-OFF does not cover.
 2. C1336 could fail if a circuit arranges that, at threshold density, almost every input of its AND gates is already on in X (q close to 1); TWO-OFF (i) then makes the gate useless for detection, but the trade-off has not been quantified.
 3. The share table reuses conditioned data (K drawn from the circuit's family or forced to contain input terms), not uniform K in a circuit with constant advantage.
+
+
+## Section 269 (round 1408, item 83 round 4/10): C1336 holds for depth-2 circuits with edge-disjoint inputs: small switches pay at most 2 rho* ln(1/beta) (R451, C1337)
+
+Setting. C = OR_j AND(f_j1, f_j2), j = 1..S, each f_ji an OR of l-clique indicators whose edge sets for i = 1, 2 are disjoint (supports sharing at most one vertex). X ~ G(n,p) at threshold density, K uniform, Y = X plus the clique on K. beta = P[C(X) = 0]. rho* = max over inputs of (P[f(Y)] - P[f(X)])/P[f(X)], the relative switch probability of one input. An output switch is 'small' if some AND_j that switches 0 -> 1 had an input already on in X, 'large' otherwise (then both inputs switch, minimal size > l by TWO-OFF, R450).
+
+Lemma D2 (R451, proved). (i) small part of adv(C) <= sum_j [P(f_j1(X)) P(f_j2 switches) + P(f_j2(X)) P(f_j1 switches)] <= 2 rho* sum_j P(AND_j(X)), using that f_j1(X) depends only on the X-edges of U_j1, while the switch of f_j2 depends only on the X-edges of U_j2 and on K. (ii) By Harris (the events NOT AND_j(X) are decreasing), beta >= prod_j (1 - P(AND_j(X))), so sum_j P(AND_j(X)) <= ln(1/beta)/(1 - max_j P(AND_j(X))). (iii) Hence small part <= 2 rho* ln(1/beta)/(1 - max_j P(AND_j(X))), independent of S; and large part >= adv(C) - that. (iv) rho* <= (1 + Delta/mu)^2 [C(l,2) [k]_2/[n]_2 (1-p)/p + sum_(a>=3) C(l,a) [k]_a/[n]_a p^(-C(a,2))] by PAIR/MIX (R438, R439) and the second-moment lower bound P[f(X)] >= mu^2/(mu + Delta); at threshold density with l fixed, rho* = n^(-2+o(1)) p^(-1) -> 0, so for every fixed beta > 0 the small part tends to 0 and C1336 holds for this class: large part >= adv - o(1).
+
+Trade-off of Section 268, self-critique 2, quantified at depth 2: (ii) forces sum_j q_j1 q_j2 <= ln(1/beta)/(1 - max): gates whose inputs are both nearly always on cannot sit under an output that is off with constant probability.
+
+Computation (experiments/s41/r1408_depth2.py; inputs over random m-sets with C(m,l) p^(C(l,2)) about 0.3; 1500 to 3000 samples):
+
+| n | k | l | S | p | q (input on) | beta | adv | small part | large part | rho* | 2 rho* ln(1/beta) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 5 | 3 | 10 | 0.432 | 0.082 | 0.939 | 0.0693 | 0.0520 | 0.0173 | 0.452 | 0.0566 |
+| 24 | 5 | 3 | 20 | 0.344 | 0.139 | 0.690 | 0.1385 | 0.1260 | 0.0125 | 0.248 | 0.1844 |
+| 32 | 5 | 3 | 30 | 0.295 | 0.200 | 0.311 | 0.1007 | 0.0927 | 0.0080 | 0.160 | 0.3727 |
+| 16 | 6 | 3 | 10 | 0.549 | 0.166 | 0.770 | 0.1827 | 0.1550 | 0.0277 | 0.387 | 0.2020 |
+| 24 | 6 | 3 | 20 | 0.455 | 0.095 | 0.832 | 0.0840 | 0.0690 | 0.0150 | 0.239 | 0.0882 |
+| 32 | 6 | 3 | 30 | 0.401 | 0.206 | 0.289 | 0.1053 | 0.0987 | 0.0067 | 0.147 | 0.3645 |
+
+The bound (iii) holds in every row (without the factor 1/(1 - max), which is about 1 here); rho* falls with n (0.45 -> 0.16 and 0.39 -> 0.15), in line with C(l,2)(k/n)^2/p (0.25 at n = 32, k = 5). At these small n the advantage is paid mostly by small switches (large share 0.07 to 0.25), but the ceiling on the small part is set by rho* ln(1/beta), not by S.
+
+Where the argument fails beyond depth 2. Step (ii) uses that the output is the OR of the gates whose small switches are counted, so their X-probabilities are tied to beta. For an internal AND gate of a deeper circuit, P(both input approximators on in X) is not controlled by beta, and its small switches may be output pivotal only through further gates. Step (i) also needs edge-disjoint inputs; shared edges give a correlation factor gamma.
+
+C1337 (new). For any approximated circuit at threshold density with P[C(X) = 0] >= beta, the sum over AND gates g of P[an input of g on in X and the small switch of g is output pivotal] is at most polylog(n) ln(1/beta) times the largest relative input switch probability, up to a correlation factor gamma. With R450 and R443 this implies C1336 and hence S >= n^(Omega(log n)) for k = ln n.
+
+Bearing on P vs NP. Partial: C1336 is now proved for a nontrivial class (depth 2, edge-disjoint inputs) with a bound independent of the circuit size, and the remaining obstruction is located precisely: the X-probability of internal gates is not tied to the output's off probability.
+
+Self-critique:
+1. Depth 2 with edge-disjoint inputs is a weak class; monotone depth-2 lower bounds for clique are already known by other means, so the lemma is a consistency check of the method, not new hardness.
+2. The large part was not shown to be paid at capacity (k/n)^(l+1) per gate in the data (adv here is only about 0.1 and S is tiny).
+3. C1337 bundles the depth problem with output pivotality; its polylog factor is a guess.
