@@ -3293,3 +3293,6 @@ Topic check: path-integrated influences sum to R~(q) - R~(0), so in substitute-t
 
 ## Round 1379 (item 80, round 5/10)
 Topic check: a clique gate of size up to 3k/4 has relative advantage only about C(x,2)(k/n)^2/p at threshold density (1e-34 at n = 2^64), so substitute-type remainders keep the absolute Shapley charges at that level, and the C1322' constant 2 survived a search over mixed remainders (R421). The first-order budget now hinges on a polynomial bound for the q-weighted influence of complement-type remainders (C1323).
+
+## Round 1380 (item 80, round 6/10)
+Topic check: duplicating a gate inflates any influence measured over gate inputs as if they were independent (like the square root of the number of copies), although the circuit still computes the single gate (F216). Grouping identical gates into one player of a quotient game fixes this (R422), and the budget is restated over distinct gate functions under their true joint law (C1323'); the remaining difficulty is the correlation between distinct gates.

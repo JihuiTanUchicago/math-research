@@ -896,3 +896,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1377: R418 -> R419 (RO): read-once trees show no depth blow-up of Shapley charges; C1322 (absolute Shapley sum <= C sum a_j Inf_j for read-once remainders); next obstacle: fan-out.
 - Round 1378: R418 + d/dt R~(tq) -> R420 (PIS, dichotomy); F215 refutes C1322 (influence at q is the wrong weight); C1322' (relative advantages times q-weighted influence); fan-out does not inflate charges.
 - Round 1379: R420 + exact clique lifts -> R421 (RA); C1322' supported with C = 2 on mixed DNFs; C1321' (first order) reduced to C1323 (polynomial q-weighted influence of remainders).
+- Round 1380: F216 (independent-gate framework invalid under duplication) -> R422 (GROUP, quotient game); C1323 replaced by C1323' (distinct gate functions, true joint law).

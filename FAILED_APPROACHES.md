@@ -1264,3 +1264,7 @@ Fails for complementary (AND-like) remainders: three blocks of AND-of-spread-OR 
 False: a flat OR of J leaves with one signal leaf gives sum |phi|/sum a Inf(q) = 6.5, 62.7, 681.5, 8190.9 at J = 4, 8, 12, 16 (exact), since the influence at q decays like (1-q)^(J-1) while the path-integrated influence is about 1/(J q). The correct bound uses path-integrated influence: sum |phi| <= 2 max a/q for substitute remainders (R420). Section 239.
 
 - Round 1379: no new failed approach.
+
+
+## F216 (round 1380): independent-gate first-order framework (R418-R421) and C1323 for circuits with fan-out
+Feeding J copies of one gate into a majority makes the independent-gate q-weighted influence grow like sqrt(J) (1.23 at J = 9) and the independent-gate total like 0.0246 against the true 0.01, while the circuit computes g. With J = n^(ln n) the gate-input influence is superpolynomial. Lesson: use the quotient game over distinct gate functions under their true joint law (R422). Section 241.

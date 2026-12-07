@@ -9716,3 +9716,34 @@ Self-critique:
 1. Everything about charges is first order with independent gates; the gates of a real circuit share edges and the planted clique, so neither the dichotomy nor C1322' is established there.
 2. The mediant step from single cliques to ORs of many cliques (a/q of the OR at most the maximum over its terms) holds for disjoint or independent terms and was not proved for spread but overlapping families.
 3. C1323 may be false for circuits that duplicate gates massively (influence with respect to gate inputs can grow with fan-out), in which case the budget must be measured in edge variables rather than gate inputs.
+
+
+## Section 241 (round 1380, item 80 round 6/10): duplicated gates break the independent-gate framework (F216); grouping by distinct gate functions (R422, C1323')
+
+(1) Duplication. A monotone circuit may feed many copies of the same approximated gate into a remainder (fan-out of one gate). If the copies are treated as independent inputs, the q-weighted influence of the remainder grows without bound: for R = MAJ of J copies, sum_j q_j Inf_j(R; q) is about sqrt(2J/pi)/2 (0.5, 0.75, 0.94, 1.23 at J = 1, 3, 5, 9), so with J = n^(ln n) copies it is superpolynomial while the circuit depends on only N edges, and C1323 as stated (influence with respect to gate inputs under the independent-gate product law) would be false; but the quantity is meaningless there, because the copies are equal as functions of the graph.
+
+Computation (experiments/s41/r1380_duplicates.py; exact; J copies of g (q = 1/2, advantage a = 0.01) and m copies of an independent gate h (advantage b = 0.002), R = MAJ of all J + m inputs, approximators 0, replaced inputs set to 0 within a fixed-arity majority):
+
+| J, m | true total | true sum |phi| | individual Shapley: g-copies / h-copies | quotient game phi_G / phi_H | independent-gate formula: total = sum |phi| | sum q Inf (independent) |
+|---|---|---|---|---|---|---|
+| 1, 0 | 0.01000 | 0.01000 | 0.01000 / 0 | 0.01000 / 0 | 0.01000 | 0.500 |
+| 3, 0 | 0.01000 | 0.01000 | 0.01000 / 0 | 0.01000 / 0 | 0.01500 | 0.750 |
+| 9, 0 | 0.01000 | 0.01000 | 0.01000 / 0 | 0.01000 / 0 | 0.02460 | 1.230 |
+| 2, 1 | 0.01000 | 0.01000 | 0.00799 / 0.00201 | 0.01000 / 0 | 0.01100 | 0.750 |
+| 6, 3 | 0.01000 | 0.01000 | 0.00799 / 0.00201 | 0.01000 / 0 | 0.01804 | 1.230 |
+| 8, 1 | 0.01000 | 0.01000 | 0.00933 / 0.00067 | 0.01000 / 0 | 0.02241 | 1.230 |
+
+When J > m the function R(g, ..., g, h, ..., h) equals g, so the true total is adv(g) = 0.01 in every row. The independent-gate formula overstates it by a factor growing like sqrt(J) (2.46 at J = 9). The individual Shapley charges of the true game are correct in sum but credit the h-copies (0.00201 at J = 2, m = 1) although R does not depend on h at all; the quotient game (one player per distinct gate function) gives h exactly 0.
+
+F216 (recorded in FAILED_APPROACHES.md). The independent-gate first-order framework of R418-R421 (Owen formula with product laws over gate inputs) and C1323 as stated: invalid for circuits with fan-out of the same gate, where the gate-input influence can be superpolynomial (sqrt of the number of copies) while the true charges stay at adv(g). Lesson: charges and influences must be computed on distinct gate functions under their true joint law.
+
+Lemma GROUP (R422; proved). Partition the approximated gates into classes of identical functions (as functions of the graph). The Owen coalitional value with these classes as unions assigns to each class the Shapley value of the quotient game whose players are the distinct gate functions h_1..h_D, v'(T) = adv(R(h restricted to T, 0 elsewhere)); it is efficient (sum over classes = adv(m) - adv(A~)), independent of the number of copies, and gives 0 to every class on which the composed function does not depend (dummy property of the quotient game). The individual Shapley value of the copies has neither property (table: 0.00201 charged to a dummy class).
+
+C1323' (replaces C1323). For every monotone circuit of size n^(ln n) at threshold density, with distinct approximated gate functions h_1..h_D (D <= n^(ln n)) under their true joint law, the quotient-game Shapley charges satisfy sum_d |phi'_d| <= (log n)^(-C). The independent-gate analysis (R420, R421) is valid only when the distinct gates are independent, which approximated gates of a graph circuit are not (they share edges and the planted clique).
+
+Bearing on P vs NP. Corrective: removes an artefact (duplication) that would have made the influence budget meaningless and fixes the correct object, the quotient game over distinct gate functions; it also makes explicit that the remaining difficulty is the correlation between distinct gates, i.e. the graph structure.
+
+Self-critique:
+1. The replacement convention (a replaced input becomes 0 inside a fixed-arity majority) is one choice; with re-normalised majorities the individual and quotient values differ differently, though the quotient value's dummy property holds in either convention.
+2. Grouping identical functions handles exact duplicates only; near-duplicates (gates agreeing except on rare graphs) still inflate influence in any independent-gate model and are not covered.
+3. C1323' has not been tested on any graph circuit with correlated distinct gates; the evidence for small budgets so far is entirely from independent-input models.
