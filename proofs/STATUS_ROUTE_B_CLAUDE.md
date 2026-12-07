@@ -3284,3 +3284,6 @@ Topic check: on OR and AND remainders the Shapley charge of a gate is the plante
 
 ## Round 1376 (item 80, round 2/10)
 Topic check: for any monotone remainder, the Shapley charge of a gate is an Owen path integral of its influence, and to first order the absolute charges are bounded by input advantages times a weight that adds an interaction term to the path influence (R418). Without the interaction term the bound fails for AND-like remainders (F214); with it the bound holds on the depth-3 instance, with weights below 0.81.
+
+## Round 1377 (item 80, round 3/10)
+Topic check: on balanced read-once AND/OR trees up to depth 10 the absolute Shapley charges stay within a factor 1.62 of the influence-weighted input advantages, with no loss in depth (R419). So the global budget C1321' reduces, for read-once remainders, to input advantages times total influence (C1322); the open difficulty is fan-out, where gates are shared among many paths.

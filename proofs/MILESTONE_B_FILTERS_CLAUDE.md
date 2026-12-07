@@ -9600,3 +9600,31 @@ Self-critique:
 1. The corrected bound is first order and assumes independent gates; the planted clique correlates gates (all gates see the same K), and the agreement on this instance may reflect weak correlation at n = 60, k = 6.
 2. The q and a entering W are estimated marginals; W itself carries Monte Carlo error that was not propagated.
 3. W_j < 1 here because remainders have only six inputs; for remainders with many inputs, the interaction sum over i can grow with J, and no bound on it was attempted.
+
+
+## Section 238 (round 1377, item 80 round 3/10): read-once remainders, exact computation on alternating AND/OR trees (R419, C1322)
+
+Setting. R = balanced alternating AND/OR tree of depth d (bottom level AND, J = 2^d leaves), leaves = approximated gates, independent with P_X = q* = (sqrt 5 - 1)/2 (the fixed point of x -> 1 - (1 - x^2)^2, the critical point of the tree) and P_Y = q* + a_j, a_j = 0.01 on a random fraction of the leaves and 0 elsewhere. Everything is exact for product laws (multilinear extension; read-once derivatives are products of sibling factors along the path; second derivatives factor through the lowest common ancestor with sign + at AND and - at OR). Quantities: total = R~(q + a) - R~(q), phi_i from R418's exact product formula (48-point Gauss-Legendre in t), W_j from R418, sens_j = dR~/dx_j(q) (influence of leaf j at the null point). Script experiments/s41/r1377_tree.py.
+
+| d (J) | fraction of signal leaves | total | sum |phi|/total | sum a_j W_j/total | sum a_j sens_j/total | max W_j |
+|---|---|---|---|---|---|---|
+| 2 (4) | 1 / 0.5 / 0.25 | 1.53e-2 / 7.7e-3 / 3.8e-3 | 1.00 / 1.62 / 1.62 | 1.62 / 1.61 / 1.62 | 1.00 / 0.99 / 1.00 | 0.618 |
+| 4 (16) | 1 / 0.5 / 0.25 | 2.32e-2 / 1.16e-2 / 5.8e-3 | 1.00 / 1.00 / 1.35 | 2.21 / 2.21 / 2.21 | 1.01 / 1.00 / 1.00 | 0.321 |
+| 6 (64) | 1 / 0.5 / 0.25 | 3.53e-2 / 1.78e-2 / 8.9e-3 | 1.00 / 1.01 / 1.10 | 2.74 / 2.73 / 2.72 | 1.01 / 1.00 / 1.00 | 0.151 |
+| 8 (256) | 1 / 0.5 / 0.25 | 5.34e-2 / 2.70e-2 / 1.35e-2 | 1.00 / 1.00 / 1.01 | 3.18 / 3.15 / 3.14 | 1.02 / 1.01 / 1.01 | 0.066 |
+| 10 (1024) | 1 / 0.5 / 0.25 | 8.04e-2 / 4.10e-2 / 2.07e-2 | 1.00 / 1.00 / 1.00 | 3.56 / 3.49 / 3.46 | 1.04 / 1.02 / 1.01 | 0.028 |
+(odd depths lie between: sum a W/total = 1.42, 1.79, 2.07, 2.28 at d = 3, 5, 7, 9; sum |phi|/total = 1.00 to 1.02.)
+
+Lemma RO (R419, numerical, exact arithmetic for product laws). On balanced alternating AND/OR trees of depth 2 to 10 with independent leaves at the critical point:
+(i) sum_i |phi_i| <= 1.62 sum_j a_j sens_j in every case (the maximum 1.62 at d = 2 with a single signal leaf in a block; at d >= 7 the ratio is at most 1.01), where sum_j a_j sens_j agrees with the total to within 4% (first-order Taylor);
+(ii) the R418 weight bound sum_j a_j W_j overestimates by a factor growing roughly linearly in the depth (1.62 at d = 2 to 3.56 at d = 10, about 1.2 + 0.24 d at even d), while each W_j decreases like 2^(-d/2) (the influence of a single leaf);
+(iii) hence for these read-once remainders the absolute Shapley sum is controlled by the influence-weighted input advantage sum_j a_j Inf_j(R at q), within a constant factor and with no depth loss.
+
+C1322 (new, item 80). For every read-once monotone remainder R with independent inputs (means q_j under X, q_j + a_j under Y, a_j >= 0), sum_i |phi_i| <= C sum_j a_j Inf_j(R; q) + O(a^2), with an absolute constant C (numerically C = 1.62 suffices on alternating trees). Consequence: for read-once remainders the budget of C1321' is at most C max_j a_j I(R; q), I the total influence at the null point (8.3 for the depth-10 tree, 1024 leaves).
+
+Bearing on P vs NP. Clarifying: on the cleanest deep class (read-once trees) the order-independent charges show no depth blow-up; the budget reduces to input advantages times total influence. What fails for general circuits is read-onceness (fan-out shares gates among many paths), so the next step is fan-out.
+
+Self-critique:
+1. Only alternating balanced trees at their critical point, with a single advantage value a = 0.01; skewed trees or leaves away from the critical point could change the constant.
+2. 'No depth loss' compares sum |phi| with sum a sens, which equals the total to first order; the statement is therefore mainly that cancellations between charges are bounded, not that the total is small.
+3. Independence of leaves is exactly what read-once trees with independent gate inputs give, but approximated gates in a graph circuit share edges and the planted clique; the product-law exactness does not transfer.

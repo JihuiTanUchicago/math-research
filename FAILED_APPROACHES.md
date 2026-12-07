@@ -1256,3 +1256,5 @@ False in general: in an OR remainder a gate with small advantage and high probab
 
 ## F214 (round 1376): first-order Shapley bound sum |phi| <= 2 sum a_i I_i with path influence only
 Fails for complementary (AND-like) remainders: three blocks of AND-of-spread-OR gates under an AND remainder at n = 60 give sum |phi| = 0.0784 against 0.0604. The correct first-order weight adds the interaction term sum_i q_i Int t |d2R~_ij(tq)| dt (Lemma OWEN, R418), with which the bound holds (0.0902). Section 237.
+
+- Round 1377: no new failed approach (R419: the R418 weight bound is loose by a depth factor but not wrong).

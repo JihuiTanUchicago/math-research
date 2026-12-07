@@ -641,3 +641,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1375: no new reference (Shapley value as in round 1374).
 
 - Round 1376: Owen's multilinear extension formula for the Shapley value (standard in cooperative game theory) used; no new bibliographic reference recorded.
+
+- Round 1377: no new reference.
