@@ -534,3 +534,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Rossman, B., The monotone complexity of k-clique on random graphs, SIAM J. Comput. 43 (2014) 256-279 (FOCS 2010): average-case monotone complexity n^(k/4+O(1)) via quasi-sunflowers. Cited in round 1316 (Section 176) as the closest known average-case monotone bound; precision gap to C1302.
 - Cavalar, B. P., Kumar, M. and Rossman, B., Monotone circuit lower bounds from robust sunflowers, Algorithmica 84 (2022) 3655-3685; Alweiss, R., Lovett, S., Wu, K. and Zhang, J., Improved bounds for the sunflower lemma (STOC 2020). Round 1317 (Section 177): approximation method precision.
 - Jukna, S., Boolean Function Complexity (Springer 2012), Ch. 9 (Razborov / Alon-Boppana approximators, (m, l)-approximators and test graphs); Blasiok, J. and Meierhofer, L., Hardness of clique approximation for monotone circuits (CCC 2025). Round 1320 (Section 180).
+
+- Spectral detection of planted clique needs k = Omega(sqrt n) (Alon-Krivelevich-Sudakov 1998, Finding a large hidden clique in a random graph); cited in round 1325 for why tr(A^L) tests cannot see k = Theta(log n).

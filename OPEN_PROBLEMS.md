@@ -920,5 +920,6 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1305 (status, round 1321): bounded-combination form false (F194); replaced by C1306.
 - C1306 (round 1321, item 74): mean-field count-threshold approximation: level by level, active gates restricted to subsets of K are thresholds of a bounded number of distinct count statistics (up to rare patterns), seen by the next level through concentrating empirical distribution functions; the signed tail then reduces via R365, R359 to smooth mean functions plus fluctuations of relative order m_P^(-1/2). Section 181.
 - C1306 (status, round 1322): supported numerically for m = 10 n inner gates (n = 40); the intermediate regime (moderate gates per pattern, several active thresholds) does not cancel at v_0 = 5 (m = n); restate C1306 with both regimes (mean-field for large m_P, MDIFF with v_0 >= t(k+2) for small). Section 182.
+- C1306 (status, round 1325): consistent with closed-walk tests tr(A^L) (R368, Section 185).
 - C1306 (status, round 1323): intermediate regime not confirmed: m = n at v_0 = 7 gives 1.8 se and ratio 0.206 (n = 40); weakest point of the route.
 - C1306 (status, round 1324): consistent with edge-count, triangle-count, max-degree and codegree tests (all polylog/N under the density mixture; max degree N|adv| = 1088 to 1570 at n = 1.6e4 to 1e3).

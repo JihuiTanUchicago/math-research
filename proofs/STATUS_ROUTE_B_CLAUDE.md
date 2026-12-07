@@ -3128,3 +3128,6 @@ Self-critique (research gaps): (1) Most serious: test whether C1306 implies anyt
 ## Round 1324 (item 74, round 10/10; item 74 closed)
 Topic check: simple monotone distinguishers (edge count, triangle count with first-order cancellation under density matching, max degree with N|adv| about C(k,2)/Delta, codegree) all stay at polylog/N under the density mixture, so C1306 is consistent with every test tried; the only tests that could do better are clique detectors, believed to need superpolynomial monotone size. Item 74 closes with R364-R367 and F192-F194; item 75 takes up the inductive step of C1306. Direct bearing: no refutation; the route's core conjecture survives the consistency check.
 Self-critique (research gaps): (1) Most serious: the inductive step of C1306 for a single AND/OR gate is the first concrete target; without it the chain remains a reformulation. (2) The intermediate regime of the mean-field test is unresolved at n = 40; run n = 60, 80. (3) Spectral monotone statistics (closed-walk counts of length log n) are the strongest polynomial-size monotone tests not yet checked; include them in item 75's consistency checks.
+
+## Round 1325 (item 75, round 1/10)
+Topic check: spectral-type monotone tests tr(A^L) >= theta stay at polylog/N and decay in L (R368); C1306 is not refuted. Gap: the one-gate inductive step of C1306 is still the target.

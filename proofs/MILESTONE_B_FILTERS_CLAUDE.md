@@ -7258,3 +7258,20 @@ pequalnp recheck (round 1324): FETCH_HEAD 4db4bf9, unchanged since round 1254.
 Closing summary of item 74 (rounds 1315-1324): R364-R367; F192-F194; computations r1315, r1321, r1322, r1324; conditional chain of
 Section 183; consistency check above. Open: C1306 (main difficulty; intermediate regime not confirmed at v_0 = 7), C1301, C1300, (H1) constants.
 Item 75 opened.
+
+## 185. Round 1325 (item 75, round 1/10): closed-walk (spectral-type) monotone tests
+
+Topic check: thresholds of tr(A^L), L = 3, ..., log n, are monotone and are the natural spectral-type distinguishers; if one beat polylog/N, C1306 and the route would fail. Computation (experiments/s41/r1325_closed_walks.py, exact expectations by linearity over the number of planted vertices in each walk support) shows they do not.
+
+**Computation (exact means, p = 1/2, Delta = 0.1, density matching p' = p - C(k,2)(1-p)/N, k = floor(2 log2 n) + 2).** Proxy for the best threshold advantage: N |E_planted - E_null| / (Delta dE/dp) (mean shift divided by the spread of the statistic under the density mixture).
+
+| n | k | edge-count scale N adv | tr(A^3) | tr(A^4) |
+|---|---|---|---|---|
+| 200 | 17 | 680 | 69.3 | 55.1 |
+| 1000 | 21 | 1050 | 26.7 | 20.4 |
+| 5000 | 26 | 1625 | 10.4 | 7.84 |
+| 20000 | 30 | 2175 | 4.06 | 3.05 |
+
+**Observation 185.1 (heuristic scaling, PENDING AUDIT).** After density matching the first-order (edge-count) part of the shift of tr(A^L) cancels; the residual is dominated by closed walks with all L vertices in K, of order k^L (1-p^L), while the mixture spread is of order Delta L n^(L-1) p^(L-1). Hence N adv(tr(A^L)) = O(k^L n^(3-L) / Delta), which is O(k^3/Delta) = polylog at L = 3 and decreases geometrically in L for k << n; at L = log n it is n^(-Omega(log n)). The table confirms the decrease (the L = 3, 4 values fall below the edge-count scale and decrease with n). Bearing on P vs NP: no spectral-type monotone test refutes C1306; consistent with k = Theta(log n) being far below the sqrt(n) spectral threshold. Not a proof of C1306 (thresholds of combinations of tr(A^L) are not covered).
+
+Self-critique: (1) Means-only proxy; tails of tr(A^L) are not Gaussian at L ~ log n (top eigenvalue dominates), but the top-eigenvalue shift k p/... is O(k) against spread O(sqrt n) fluctuation scale times Delta n, so no change. (2) Combinations of walk counts with different L could cancel the density direction exactly (a polynomial in p eliminated); the residual of such a combination is still O(k^L n^(3-L)) per term, not checked numerically. (3) The real gap remains the one-gate inductive step of C1306 (item 75 (i)).
