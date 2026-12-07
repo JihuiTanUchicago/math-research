@@ -9687,3 +9687,32 @@ Scope: Sections 232 (RANDF, R413, F212, C1321), 233 (DIFF, R414), 234 (synthesis
 - R419 (RO): rows d = 2, 4 (all leaves signal) recomputed by enumeration (1.62, 2.21; 1.00, 1.01; 0.618, 0.321); author script rerun, table reproduced. C1322 was already withdrawn by the author (F215, numbers confirmed).
 - Not audited: Monte Carlo tables of Sections 234, 235, 236, 237 (arithmetic consistency of the tables checked; scripts not rerun, r1373 needs unrecorded arguments), rows n = 60, 120 of Section 233 (row n = 24 reproduced), the fan-out table beyond a rerun of the author's script (reproduced).
 - No statement was deleted and no status was changed.
+
+
+## Section 240 (round 1379, item 80 round 5/10): C1322' on random mixed remainders, and relative advantages of clique gates at threshold density (R421, C1323)
+
+(1) Mixed remainders (experiments/s41/r1379_mixed_search.py). Exact over 2^J states, first order (a of order 1e-4): random monotone DNFs on J = 3..8 inputs (1 to 6 terms of size 1 to 3), q uniform in (0.05, 0.95), a >= 0 random on about 60% of the inputs; ratio = sum |phi| / (max_j (a_j/q_j) max(1, sum_j q_j Inf_j(R; q))). Random search over 4000 instances: worst ratio 0.973. Hill-climbing on (DNF, q, a) from the worst instance: worst ratio 1.294, attained by R = x_5 OR (x_0 AND x_1) with q_0 = q_1 = q_5 = 0.98, the signal on x_5 and nothing on x_0, x_1 (x_0, x_1 receive charges -0.31 max(a/q) each, x_5 +0.67 max(a/q)). C1322' therefore holds with C = 2 on everything tested, mixed remainders included; the extremal configuration is a substitute pair (credit stealing) with probabilities near 1.
+
+(2) Relative advantages (experiments/s41/r1379_relative_adv.py). For a single x-clique indicator at threshold density p = n^(-2/(k-1)) under Y = G(n,p) + K_k,
+  rho(x) = a/q = sum_(j >= 2) hyp(j; x, k, n) (p^(-C(j,2)) - 1)   (exact).
+
+| n | k | x = 3 | x = 4 | x about k/4 | x about k/2 | x about 3k/4 | x = k - 1 | x = k |
+|---|---|---|---|---|---|---|---|---|
+| 60 | 6 | 0.177 | 1.05 | | | | 18.0 | 1.0e3 |
+| 120 | 6 | 0.057 | 0.333 | | | | 7.7 | 859 |
+| 2^64 | 44 | 1.2e-34 | 2.3e-34 | 2.1e-33 (11) | 8.8e-33 (22) | 2.0e-32 (33) | 1.4e35 | 2.7e54 |
+| 2^64 | 1967 | 1.6e-33 | 3.2e-33 | 6.3e-29 (491) | 2.5e-28 (983) | 5.7e-28 (1475) | 2.7e5607 | 5.0e5626 |
+| 2^256 | 177 | 4.5e-149 | 9.1e-149 | 1.4e-146 (44) | 5.8e-146 (88) | 1.3e-145 (132) | 3.0e245 | 3.5e322 |
+
+Lemma RA (R421; formula proved, table exact). (i) rho(x) is of order C(x,2)(k/n)^2 (p^(-1) - 1) for x up to a constant fraction of k (the j = 2 term dominates), i.e. polynomially small in n, and it explodes only for x close to k (the j near x terms, of order (k/n)^x p^(-C(x,2)), take over). (ii) Hence in every substitute-type remainder (R420 (i)) whose inputs are approximated gates with relative advantage at most rho(l), l <= 3k/4, the absolute Shapley sum is at most 2 rho(l), e.g. about 4e-32 at n = 2^64, k = ln n, far below any (log n)^(-C). (iii) The R414 Monte Carlo gates fit this picture at small n (spread ORs: a/q = 0.11 and 0.034 at n = 60, 120; ANDs of two: 0.24 and 0.07), with the caveat that a/q of an OR of many cliques equals the weighted average (mediant) of its terms' a/q only up to the correlation between terms.
+
+What remains. By C1322' the budget is at most 2 rho(l) max(1, sum_g q_g Inf_g(R_g; q)): the only possible loss is a complement-type remainder with large q-weighted influence. Since rho(l) is polynomially small, a polynomial bound on that influence suffices.
+
+C1323 (new). For every monotone circuit of size n^(ln n) at threshold density and every gate g with remainder R_g (as a function of the approximated gates feeding it), sum_g q_g Inf_g(R_g; q) <= n^(O(1)) (or at most 1/(rho(l) (log n)^C)). Together with C1322' and RA this would give C1321' for first-order, independent-gate charges.
+
+Bearing on P vs NP. Structural: the approximation errors of small-clique gates carry polynomially small relative advantage at threshold density, so the order-independent budget is small unless complement-type remainders amplify it through large influence; the open question is reduced to an influence bound (C1323) plus the first-order and independence assumptions.
+
+Self-critique:
+1. Everything about charges is first order with independent gates; the gates of a real circuit share edges and the planted clique, so neither the dichotomy nor C1322' is established there.
+2. The mediant step from single cliques to ORs of many cliques (a/q of the OR at most the maximum over its terms) holds for disjoint or independent terms and was not proved for spread but overlapping families.
+3. C1323 may be false for circuits that duplicate gates massively (influence with respect to gate inputs can grow with fan-out), in which case the budget must be measured in edge variables rather than gate inputs.

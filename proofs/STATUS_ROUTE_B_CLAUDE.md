@@ -3290,3 +3290,6 @@ Topic check: on balanced read-once AND/OR trees up to depth 10 the absolute Shap
 
 ## Round 1378 (item 80, round 4/10)
 Topic check: path-integrated influences sum to R~(q) - R~(0), so in substitute-type remainders the absolute Shapley charges are bounded by twice the largest relative advantage a/q of an approximated gate, independently of circuit size, while complement-type remainders produce no cancellation at all (R420). Influence at the null point is the wrong weight (F215), and fan-out through shared gates did not inflate the charges.
+
+## Round 1379 (item 80, round 5/10)
+Topic check: a clique gate of size up to 3k/4 has relative advantage only about C(x,2)(k/n)^2/p at threshold density (1e-34 at n = 2^64), so substitute-type remainders keep the absolute Shapley charges at that level, and the C1322' constant 2 survived a search over mixed remainders (R421). The first-order budget now hinges on a polynomial bound for the q-weighted influence of complement-type remainders (C1323).

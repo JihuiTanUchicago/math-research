@@ -1262,3 +1262,5 @@ Fails for complementary (AND-like) remainders: three blocks of AND-of-spread-OR 
 
 ## F215 (round 1378): C1322, absolute Shapley sums bounded by influence at the null point for read-once remainders
 False: a flat OR of J leaves with one signal leaf gives sum |phi|/sum a Inf(q) = 6.5, 62.7, 681.5, 8190.9 at J = 4, 8, 12, 16 (exact), since the influence at q decays like (1-q)^(J-1) while the path-integrated influence is about 1/(J q). The correct bound uses path-integrated influence: sum |phi| <= 2 max a/q for substitute remainders (R420). Section 239.
+
+- Round 1379: no new failed approach.

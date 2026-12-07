@@ -944,6 +944,8 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1322 (round 1377, item 80): for read-once monotone remainders with independent inputs (means q_j, q_j + a_j), sum_i |phi_i| <= C sum_j a_j Inf_j(R; q) + O(a^2) with an absolute constant C (1.62 suffices on alternating trees of depth <= 10, R419). Section 238.
 - C1322 (status, round 1378): false (F215).
 - C1322' (round 1378): for every monotone remainder with independent inputs, first order, sum |phi| <= C max_j (a_j/q_j) max(1, sum_j q_j Inf_j(R; q)); proved for substitute and complement remainders (R420), supported on trees, flat ORs and fan-out graphs. Section 239.
+- C1322' (status, round 1379): worst ratio 1.294 over 4000 random monotone DNFs (J <= 8) plus hill climbing (R421); extremal case a substitute pair with probabilities near 1.
+- C1323 (round 1379, item 80): for monotone circuits of size n^(ln n) at threshold density, sum_g q_g Inf_g(R_g; q) <= n^(O(1)) (remainders as functions of the approximated gates). With C1322' and RA (R421) it gives C1321' for first-order, independent-gate charges. Section 240.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
 - C1313 (status, round 1364): check required whether the min-degree statistic violates the top-window bound with normalisation (1 + Delta I)/N of Section 202 under the planted-clique law (F207, Section 225 self-critique 3).
 - C1313 (status, round 1365): safe against the min-degree statistic (R407, independent-degree model): top window times N below 1 from n = 400; the F207 floor is a low-layer effect. Section 226.
