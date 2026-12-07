@@ -6135,3 +6135,36 @@ fixed scale, and the local ratio of the K4-count law is 1 + O(1/sigma) with sigm
 Bearing. Direct: every Boolean combination of local and global parts reduces to conditioned global tails over local patterns plus a
 remainder controlled by local repairs inside K. The open parts of C1291 are now: (1) existence of a local/global decomposition of each
 gate; (2) the union over polynomially many local parts in the remainder; (3) C1290 for global counts of local structures.
+
+## 158. Round 1298: the remainder over many local parts (Lemma REM, R352); influence as the local/global criterion (C1292)
+
+Setting. In Lemma LOCPAT (R351) the remainder R is nonzero only if some local part L_i is non-constant on subsets of K, i.e.
+L_i(W) = 0 and L_i(W + E(K)) = 1. Bounding the union over i one gate at a time costs a factor a (number of local parts); the encoding
+argument removes this when the local parts are combined into one function.
+
+Lemma REM (R352). Let NC = {some L_i is non-constant on subsets of K}. Assume every minimal repair of
+every L_i (as a function of the added vertex set) has fewer than j_0 vertices (bounded-support local parts). Then
+    Pr[NC] <= sum_i sum_{u=2}^{j_0 - 1} (1 - p') (1 + 1/p')^(C(u,2) - 1) kappa^u I(L_i) / (n^2 (u - 2)!),
+and E|R| <= 2^(v_0) E[C(|K|, v_0) 1_NC] <= C(v_0, j_0, p') max(1, kappa)^(v_0 + j_0) (sum_i I(L_i)) / n^2.
+Proof. If L_i is non-constant there is a minimal repair U inside K of L_i at W; by assumption |U| < j_0. Lemma RMI (R340) bounds the
+expected number of repairs of size u inside K by (1 - p')(1 + 1/p')^(C(u,2)-1) kappa^u I(L_i) / (n^2 (u - 2)!). Sum over u < j_0 and i.
+For the second bound, conditionally on U inside K, E[C(|K|, v_0) | U inside K] <= C(v_0) (1 + kappa)^(v_0) (|K| - |U| is Bin(n - |U|, a)). []
+Comparison with the allowance. R is admissible (|E R| <= tau (1 + Delta I(g)) / (C N)) as soon as
+    sum_i I(L_i) <= c(v_0, j_0, p') tau (1 + Delta I(g)) / max(1, kappa)^(v_0 + j_0).
+So the local parts must carry at most a polylogarithmically small fraction of the influence that the allowance grants: when g has a
+genuinely global part, I(g) is of order sqrt(N) / polylog or more (sharp count thresholds), and local parts of bounded total influence
+are harmless; when g is purely local, LOCPAT is the wrong tool and the encoding bound (auditor ENC, R338) applies directly to g with
+union >= v_0, which gains a^(v_0) instead of a^2.
+This suggests the criterion for the decomposition: influence, not support. A gate is 'local' if its influence is small (Hatami 2012:
+small total influence means approximation by a pseudo-junta, so its repairs concentrate on a bounded number of variables per input) and
+'global' if its influence is large (Friedgut-Kalai / Bourgain: sharp thresholds).
+
+Conjecture C1292 (influence cut; makes C1291 precise). For a polynomial-size monotone circuit g and a parameter I_0 = (log n)^(C), call a
+gate local if its total influence at p' is at most I_0 and global otherwise. Then (i) the local gates feeding into the topmost global gates
+and into the output can be grouped so that the hypotheses of REM hold with sum of influences <= poly(I_0) times the number of distinct
+local functions that are active at (W, K) (in expectation O(1)); (ii) the global gates' threshold laws satisfy C1290. (i) is a statement
+about the circuit's structure; (ii) about the input distribution.
+Literature: Lemma RMI (R340) and the pivotal-shift argument; Hatami, Annals 176 (2012); Friedgut, JAMS 12 (1999).
+
+Bearing. Direct: the remainder over local parts is controlled by their total influence relative to the allowance, so the local/global
+cut should be made by influence. The general-circuit question is now C1292 (structure) + C1290 (smoothness).
