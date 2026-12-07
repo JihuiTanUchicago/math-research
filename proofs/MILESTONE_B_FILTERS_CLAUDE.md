@@ -5749,3 +5749,37 @@ What remains for general circuits is a structural statement: express g(W + E(U))
 threshold law (over W) is smooth, or reduce to such functions. Literature: (lambda^Phi - 1)/(lambda - 1) as a generating function of
 thresholds is elementary; smoothness of subgraph-count laws is classical (local limit theorems for subgraph counts: Gilmer and Kopparty,
 'A local central limit theorem for triangles in a random graph', 2016; Berkowitz 2018 for general subgraph counts).
+
+## 148. Round 1288: compositions of smooth thresholds (Lemma COMP, R345); the order drops by one per threshold
+
+Lemma COMP (R345). Let f_i(U) = [Phi_i(U) >= r_i], i = 1, ..., k, be thresholds of polynomial count statistics on subsets of K with
+monomials of size <= t, and let h be any Boolean function of k variables (monotone or not), written as its multilinear polynomial
+h(y) = sum_{J inside [k]} hhat_J prod_{i in J} y_i. For independent geometric weights w(r) = prod_i lambda_i^(r_i - 1) over threshold
+ranges r_i in [1, R_i], with R_i >= max_U Phi_i(U) + 1,
+    sum_r w(r) h(f_1, ..., f_k)(U) = sum_J hhat_J prod_{i not in J} G_i prod_{i in J} (lambda_i^(Phi_i(U)) - 1)/(lambda_i - 1),
+G_i = sum_{r=1}^{R_i} lambda_i^(r - 1), and the Moebius coefficients of the J-term on sets of size >= v_0 are
+O(max_i |lambda_i - 1|^(ceil(v_0 / t) - |J|)). Hence the weighted tail of h(f_1, ..., f_k) is O(max |lambda_i - 1|^(ceil(v_0 / t) - k)) times
+the weight scale prod G_i, and it is exactly 0 at lambda = 1 when v_0 > k t.
+Proof. Sum each threshold variable separately: sum_{r_i} lambda_i^(r_i - 1) f_i = (lambda_i^(Phi_i) - 1)/(lambda_i - 1) and
+sum_{r_i} lambda_i^(r_i - 1) = G_i for i not in J. By Section 147, each factor (lambda_i^(Phi_i) - 1)/(lambda_i - 1) is a sum over nonempty
+families F_i of monomials with coefficient O(|lambda_i - 1|^(|F_i| - 1)); the product over i in J is a sum over tuples (F_i) with union
+of monomials S and coefficient O(eps^(sum |F_i| - |J|)), and sum |F_i| >= ceil(|S| / t). The Moebius transform of [S inside U] is
+delta_S. At lambda = 1 the J-term is prod_{i in J} Phi_i(U), of Moebius degree <= |J| t <= k t. []
+Computation (B) (experiments/s41/r1288_composition_tail.py): AND of two random count statistics with 10 monomials of size 2 each on
+|K| = 8: fitted exponents 0.007, 1.003, 1.009, 2.004 for v_0 = 4, 5, 6, 7 (predicted ceil(v_0 / 2) - 2 = 0, 1, 1, 2). The loss of one order
+per extra threshold is real.
+Computation (A) (same script; n = 40, kappa = 4, 2500 samples each; d, theta one above the medians of max degree and triangle count):
+    [maxdeg >= d] AND [#tri >= theta]: v_0 = 4: N E[tail] = -7.488 (se 12.9), N E|tail| = 97.97; v_0 = 5: -19.34 (se 18.4), 101.7.
+    [maxdeg >= d] OR  [#tri >= theta]: v_0 = 4: -9.672 (se 12.9), 103.9;                    v_0 = 5: -19.66 (se 23.3), 155.7.
+The signed tails are consistent with 0 (within 1.1 standard errors) while the absolute tails are about 100 to 156 / N.
+
+Obstruction for general circuits (recorded, not an F-entry yet). The order ceil(v_0 / t) - k is useful only for k < v_0 / t: a circuit that
+combines k smooth thresholds keeps the cancellation only when v_0 grows linearly in k. Polynomial-size circuits have polynomially many
+gates, and a gate that thresholds a count of other gates is not a count statistic of the input. Two ways forward: (i) depth: thresholds
+of thresholds are again thresholds of a (non-polynomial) statistic whose law may still be smooth; (ii) correlation: the threshold laws of
+different gates are strongly dependent (all functions of W), and independence of the weights is what costs one order per gate; a joint
+local limit theorem may recover the order. Conjecture C1286 records (ii).
+
+Bearing. Direct: the cancellation survives bounded Boolean combinations of smooth count thresholds, with one order lost per threshold;
+it does not by itself survive polynomial-size composition. The open part of milestone B for general circuits is now the dependence of
+the cancellation order on circuit size (C1286), a quantitative question rather than an unknown mechanism.

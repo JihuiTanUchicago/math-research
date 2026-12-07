@@ -766,3 +766,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R342 (Lemma CSV) <- Moebius product structure + threshold Moebius transform; C1282 for max degree <- R342 + C1284 (several critical vertices).
 - R343 (Lemma GEO) <- binomial theorem + R342; C1282 for degree thresholds <- R343 + C1284 (refined).
 - R344 (Lemma GEO-Phi) <- binomial expansion of lambda^Phi; C1282 for subgraph-count thresholds <- R344 + local CLT (Gilmer-Kopparty, Berkowitz); C1282 in general <- R344 + C1285 (structural reduction).
+- R345 (Lemma COMP) <- R344 + multilinear expansion; C1282 for bounded combinations of smooth thresholds <- R345 + joint local CLT; C1282 for poly-size circuits <- C1286.
