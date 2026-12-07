@@ -6280,3 +6280,34 @@ unchanged except for four bracketed annotations (Sections 152, 153, 154, 155). S
 Verdict: R347 (a), (b), R348, R349, R350, R351, R352: second AI audit: no gap found. R347 (c): second AI audit: gap repaired for
 degree-threshold gates at distinct vertices (auditor Lemma ACT'); OPEN GAP for general vertex-local gates. Not PROVEN: this is an
 AI audit of the same family as the author.
+## 161. Round 1301: the finite-difference identity for any count statistic (Lemma DIFF-Phi, R354); subset-count gates (Lemma SUB)
+
+Lemma DIFF-Phi (R354; generalizes R344 and R349). Let Phi(U) = sum_T c_T [T inside U] be a polynomial count statistic on subsets of K
+(c_T >= 0 integers, |T| <= t), and w_1, ..., w_R weights with R > max Phi. Then
+    sum_{r=1}^{R} w_r Tail_{v_0}([Phi >= r]) = sum_{j >= ceil(v_0 / t) - 1} (Delta^j w)_1 Tail_{v_0}( C(Phi, j + 1) ),
+where C(Phi, j + 1) is the binomial coefficient of the integer Phi(U).
+Proof. Newton: w_r = sum_j C(r - 1, j) (Delta^j w)_1. For each U, sum_{r=1}^{R} C(r - 1, j) [Phi(U) >= r] = sum_{r=1}^{Phi(U)} C(r - 1, j) =
+C(Phi(U), j + 1). The tail is linear. C(Phi, j + 1) is a polynomial of degree j + 1 in the monomials [T inside U], hence a combination
+of monomials [S inside U] with |S| <= t (j + 1); its Moebius transform vanishes on sets of size > t(j + 1), so its tail is 0 unless
+t (j + 1) >= v_0. []
+Corollary. If |Delta^j w| <= C_j sigma^(-j) max w for j < R, the weighted tail is O(sigma^(-(ceil(v_0/t) - 1))) max w, with constants
+depending on t, v_0, |K| and the c_T (|Tail(C(Phi, j+1))| <= 2^(v_0) C(|K|, v_0) max C(Phi, j+1)).
+Computation (A) (experiments/s41/r1301_subset_count.py): identity exact on 25 random instances (t in {2, 3}, 3 to 8 monomials,
+v_0 in [3, 6], random integer weights), and Tail(C(Phi, j + 1)) = 0 for every j < ceil(v_0/t) - 1 in all instances.
+
+Lemma SUB (subset-count gates; sorting-network gates). For a gate [|X cap S| >= k] with S a set of pairs, at (W, K):
+f(U) = [Phi_S(U) >= r(W)] with Phi_S(U) = number of pairs of S cap E(U) absent from W (monomials of size t = 2) and
+r(W) = k - |W cap S|; conditionally on the pairs of E(K), |W cap (S - E(K))| ~ Bin(|S - E(K)|, p'), independent of the K-part, so the
+threshold law is binomial with sigma_S^2 = |S - E(K)| p'(1 - p'). Computation (B): for |S| = 1e2, 1e3, 1e4, 1e5 (p' = 1/2) and
+windows of 12 consecutive thresholds at the centre (z = 0) and at z = 2 standard deviations, max |Delta^j w| / max w times sigma^j
+for j = 1..4 stays between 0.073 and 5.616 (it grows with z like a Hermite polynomial, not with |S|). Hence, by DIFF-Phi, the weighted
+tail of a subset-count gate is O((1 + |z|)^(C) sigma_S^(-(ceil(v_0/2) - 1))). If sigma_S = O(1) (|S| = O(1)), there is no gain, but then the
+gate is a junta on O(1) pairs and is active at (W, K) only if one of them lies in E(K) (probability O(|S| kappa^2 / n^2)): it is local and
+the encoding / repair-mass bounds apply. Intermediate |S| (between 1 and kappa^2 log n, say) gives gain sigma_S^(-(ceil(v_0/2)-1)) and
+activity probability O(|S| kappa^2 / n^2): both mechanisms are partial and their product is what matters.
+Literature: Newton's forward differences; local limit theorem with derivatives for the binomial law (Hermite corrections; e.g. Petrov,
+Sums of Independent Random Variables, Ch. VII).
+
+Bearing. Direct: sorting-network gates (thresholds of counts of subsets of pairs) satisfy the global half of the dichotomy with an
+explicit rate, and the cut-off between 'local' and 'global' is quantitative (sigma_S). Together with F190 this suggests the decomposition
+of a general circuit should be in terms of the gates' own counting structure, which sorting networks have and general circuits may not.
