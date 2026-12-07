@@ -3248,3 +3248,6 @@ Topic check: item 78 is synthesized: the slice route has a one-sided regime (C13
 
 ## Round 1364 (item 78 closing round)
 Topic check: the negation-precision argument needs both advantage directions, and every planted-clique law has a monotone floor of about k^2 sqrt(log n)/n^(3/2) (edge count or min degree), so this family caps the slice route near 1.5 log2 n negations (R406, F207). The way beyond is a degree-corrected planted law (C1319), and C1313 must be rechecked against the min-degree statistic. Item 78 is closed; item 79 starts.
+
+## Round 1365 (item 79, round 1/10)
+Topic check: the min-degree statistic that caps the negation count (F207) is a low-layer effect; its top-window U-tail is below polylog/N from n = 400, so C1313 and the milestone-B' chain are not affected (R407). The floor constrains only the PREC application to negation counts, which is where degree-corrected planting (C1319) is needed.

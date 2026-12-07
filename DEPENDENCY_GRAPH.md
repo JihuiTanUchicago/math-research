@@ -881,3 +881,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1362: R400 + edge-count floor -> R404 (COMP); slice route = {one-sided regime: C1317, ceiling ~ log2 n} or {two-sided regime: C1313/C1314, ceiling ~ log2 N}; F206.
 - Round 1363: R404 + first-order p-biased expansion -> R405 (SIGN); R405 refines F206 and motivates C1318 (hybrid negative side, ceiling ~ 1.5 log2 n, conditional); item 78 synthesis in Section 224.
 - Round 1364: R397 + R295 -> R406 TWODIR (both directions); R403 + R405 + min-degree -> R406 FLOOR; F207 refutes R404 matched clause; C1318 premise false; new C1319 (degree-corrected planting); item 78 CLOSED (Section 225), item 79 opened.
+- Round 1365: R377 + R385 + R406 -> R407 (MDW): min-degree floor is low-layer; C1313 safe for it; F207 affects only PREC (negation counts), not the B' chain. Thread C of item 79 closed.

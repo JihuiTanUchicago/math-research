@@ -9101,3 +9101,33 @@ Self-critique:
 1. FLOOR's neg(d) is measured with independent degrees and a scan over a single family of statistics; a rigorous lower bound on |adv| needs a second-moment computation for the min degree with the actual dependence, though the effect size (a shift of 0.13 standard deviations per vertex over 800 vertices) leaves little room for the sign to change.
 2. FLOOR is a lower bound on the floor only; the true floor of each law may be much higher (statistics not tested), so the 1.5 log2 n ceiling is an upper estimate of what the route can give.
 3. The bearing on C1313 is left open: Section 202's normalisation (1 + Delta I)/N was not recomputed for the min-degree statistic in this round; if it is violated, R385's chain to milestone B' needs a different planted law, which would make C1319 central rather than optional.
+
+
+## Section 226 (round 1365, item 79 round 1/10, Thread C): the min-degree floor lives in the low layers; C1313 is safe for it (R407)
+
+Question (Section 225, self-critique 3): does the min-degree statistic m = [min degree >= theta], whose negative advantage gives the planted-clique floor of F207/R406, violate the top-window conjecture C1313 (Section 202) at the B' scale?
+
+Method (experiments/s41/r1365_mindeg_window.py). By NEWTON' (R377) the top-window sum equals a Newton extrapolation error:
+sum_(v > v_c) c_v [k]_v/[n]_v = a(k) - P_(v_c)[a](k), a(i) = E m(W + E(V)), |V| = i uniform, W = G(n, p - d*).
+Degrees are treated as independent (as in R405/R406): a(i) = Q_0^(n-i) Q_i^i with Q_0 = P[Bin(n-1, p') >= theta], Q_i = P[(i-1) + Bin(n-i, p') >= theta], computed exactly at 80 digits (Newton extrapolation amplifies rounding by about 2^k). k = clique-number threshold t(n, 1/2) (first k with C(n,k+1) 2^(-C(k+1,2)) < 1), theta chosen to make the advantage most negative.
+
+| n | k | theta | adv (planted - null) | layer >= 5 tail | top window v_c = k-6, times N | v_c = k-4, times N |
+|---|---|---|---|---|---|---|
+| 100 | 9 | 38 | -3.88e-2 | -4.78e-3 | +97.2 | +3.69 |
+| 200 | 11 | 81 | -2.23e-2 | -3.51e-3 | +12.6 | +0.456 |
+| 400 | 13 | 171 | -1.15e-2 | -1.72e-3 | +0.891 | +1.83e-2 |
+| 800 | 14 | 357 | -4.48e-3 | -4.42e-4 | -8.83e-2 | -6.96e-4 |
+
+Lemma MDW (R407, numerical). For the min-degree statistic at the B' scale:
+(i) the top-window tail times N falls from 97 to 0.09 (window of 6 layers) and from 3.7 to 7e-4 (window of 4 layers) between n = 100 and 800, so it is below polylog/N from n = 400 on: C1313 is not violated by this statistic;
+(ii) the negative advantage sits in the low layers: at n = 800 about 90% of it (-4.48e-3 of which only -4.4e-4 in layers >= 5) is in layers <= 4, the layers covered by PL1/WR and (H1)/RV in R385 against the allowance tau (1 + Delta I(m))/N, where Delta I of a min-degree threshold is of order n times the per-vertex influence, not small.
+Reason: a(i) is a smooth function of i (a product of n binomial tails, each shifted by at most i - 1), so its high-order differences are tiny; the planted law changes the degree profile, a low-order (vertex-star) effect.
+
+Consequence. F207 is a statement about PREC precision (absolute advantage), not about the B' chain: the min-degree floor is a low-layer effect absorbed by the RCH allowance (1 + Delta I) of milestone B', and the top window stays clean. The chain milestone B' <= (H1) + C1313 + R295 + R337 + R364 + R385 is not affected by F207. What F207 does constrain is the use of B' through PREC for negation counts: there the absolute floor k^2 sqrt(log n)/n^(3/2) caps t at about 1.5 log2 n (R406). Thread C of item 79 is closed; priority moves to Thread B (C1319) and Thread A (C1317).
+
+Bearing on P vs NP. Clarifying: the two ways the route uses the planted law separate cleanly. The relative B' statement survives the min-degree statistic, while the absolute precision needed for many negations does not, so degree-corrected planting (C1319) is needed only for the negation-count application.
+
+Self-critique:
+1. Independent degrees: the true a(i) has degree correlations of relative order 1/n, which could add non-smooth terms in i of that size; at the 1/N scale this is not negligible a priori, so (i) holds for the model, not yet for G(n,p).
+2. Only the most negative threshold theta was tested; the top window could be larger at other theta (for example in the regime where Q_0^n is near 1/2 rather than at the advantage extremum).
+3. The allowance Delta I(m) for the low layers was not computed; the claim that the low-layer negative advantage is absorbed relies on R385's layer bounds as stated, not on a direct check of (1 + Delta I)/N against -4.0e-3 at n = 800.
