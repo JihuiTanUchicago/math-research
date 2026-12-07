@@ -2622,3 +2622,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1269 (item 69): F183 (heavy/light split insufficient); C1269 (kernel iteration); MILESTONE_B_FILTERS Section 129.
 - Round 1270 (item 69): R330 (Lemma KER1); C1270; MILESTONE_B_FILTERS Section 130.
 - 2026-12-07, audit run 82: second AI audit of MILESTONE_B_FILTERS Sections 123 to 128: R328 / R329 deduction of (H2) gap repaired (split at n^(1/8)); C1265 false as stated (Section 123 event is not the minimal-repair event); R323, R324, R326, R327 no gap found. See audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (pass of run 82).
+- Round 1271 (item 69): R331 (Lemma HVY); C1270 resolved up to a BK step; MILESTONE_B_FILTERS Section 131.

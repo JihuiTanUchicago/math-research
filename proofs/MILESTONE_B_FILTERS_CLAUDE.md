@@ -5088,3 +5088,31 @@ the paragraph 'Many kernels' are explanations of a failed attempt and a plan (C1
 L q / d heavy pairs; a^2 L q / d = kappa^2 n^(2c - 2) / d) is correct; they contain no proof to audit. Remark: Section 130 works with
 minimal repairs, which is what item 1 above requires; (iii) of Section 129 describes the non-minimal sets V(F_t(W)) through a
 heavy pair inside K, i.e. exactly the difference between the events of Sections 121 and 123.
+
+## 131. Round 1271 (item 69): many heavy pairs inside K (Lemma HVY, R331): the heavy part of the union is paid for by the failure of the heavy residuals
+Setting: D a monotone DNF with term support <= s (q = C(s, 2) pairs per term), heavy pairs H (degree > d) and light pairs (degree <= d).
+For h in H let D'_h = OR{ t - h : h in t, all other pairs of t light } (the light residual at h), mu'_h = sum_{t ni h} p'^(|t| - 1) over those
+terms, nu_h = min(1, mu'_h), and R = sum_{h in H} nu_h. Repairs are the vertex sets V(F_t(W)) of terms with missing set F_t inside E(K);
+split the union of minimal repairs inside K into U_light (from terms whose missing set contains a light pair inside K) and U_heavy (from
+terms whose missing set consists of heavy pairs only).
+Lemma HVY (registered as R331). For v >= 4 and constants C = C(s, d, v, p'):
+    Pr[D(W) = 0, |U_heavy| >= v] <= C a^v,
+while {D(W) = 0, |U_light| >= v} is bounded by the argument of Theorem PDB (R329) applied with representative LIGHT pairs (pair-degree <= d).
+Hence Pr[B'_{2v}(D)] <= C a^v + (R329-type bound with v), and (H2) holds for every bounded-support DNF with light pairs of bounded degree,
+whatever the number and degrees of its heavy pairs (C1270 resolved up to the BK step below).
+Proof (sketch with the one step that needs care marked). (1) Condition on the heavy pattern P = W restricted to H. Given P, D(W) = 0 forces
+D^P(W_light) = 0, where D^P (present heavy pairs forced, terms through absent heavy pairs deleted) has pair-degree <= d; Janson's inequality
+(exp(-mu^2/(2(mu + 2 Delta))), Delta <= q d mu) gives Pr[D^P = 0 | P] <= exp(-c_1 sum_{h in P} mu'_h) <= exp(-c_2 sum_{h in P} nu_h).
+(2) |U_heavy| >= v requires a set S of at most v heavy pairs inside E(K), absent in W, spanning >= v vertices, each with its light residual
+satisfied (the term through h with F_t = {h's heavy pairs} has its light part present). Given P (with S absent), the residuals at the
+pairs of S are satisfied with probability <= C prod_{h in S} nu_h [BK-type step: the witnesses of different residuals may share light pairs;
+with light pair-degree <= d the overlap is bounded and costs a constant factor C(s, d, v); this is the step to be written out in full]. By
+Harris on the light pairs (residual satisfaction increasing, D^P = 0 decreasing) the joint probability with {D^P = 0} is at most the product.
+(3) Average over P: heavy pairs are independent with probability p', so E_P[exp(-c_2 sum_{h in P, h not in S} nu_h)] <= exp(-p' c_3 (R - sum_{h in S}
+nu_h)). (4) Sum over S by spanning trees on the vertex set (|V(S)| = v', all in K, probability a^(v')): sum_S prod nu_h <= C (R a^2)(R a)^(v' - 2)/a^(v')
+times a^(v'), i.e. the total is <= C a^(v') R^(v' - 1) e^(-c_3 p' R) <= C' a^(v') since R^(v'-1) e^(-c R) is bounded by a constant depending
+on v'. With v' >= v this is <= C a^v. []
+Bearing: direct. Together with R329 / R330 this covers all bounded-support DNFs whose light pairs have bounded degree, which is every
+bounded-support DNF after the heavy/light split with a CONSTANT threshold d (F183's obstruction disappears because heavy pairs are now
+handled through their residual failure, not by a union bound). Remaining for bounded-support polynomial-size DNFs: writing the BK step;
+unbounded support; CNF and depth-3 union forms.

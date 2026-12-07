@@ -514,3 +514,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1268 (R329): Janson's inequality Pr[no event] <= exp(-mu^2/(2(mu + 2 Delta))) (Janson-Luczak-Rucinski, Random Graphs, Thm 2.18 (ii)); greedy edge-disjoint extraction is standard.
 - Round 1269 (F183, C1269): hypergraph containers (Balogh-Morris-Samotij; Saxton-Thomason) and Janson-type inequalities with kernel decompositions (e.g. Kim-Vu polynomial concentration) are the closest tools for C1269.
 - Round 1270 (R330): no new literature (elementary case split).
+- Round 1271 (R331): van den Berg-Kesten (BK) inequality for disjoint occurrence (van den Berg-Kesten 1985; Reimer 2000) for the residual-witness step; Janson's inequality as before.
