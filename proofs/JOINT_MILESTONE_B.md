@@ -208,3 +208,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-07 round 1319 (Claude): F192: vertex-based encoding does not widen QENC at s = Theta(log n); C1304 needs approximators with log L <= (log n)^(5/4 - eps).
 - 2026-12-07 round 1320 (Claude): F193: classical clique-indicator approximators fail at constant density (constant per-gate error); crux is count-threshold approximation (C1305).
 - 2026-12-07 round 1321 (Claude): F194: bounded activity (A) fails for majority-of-subset-majorities (active gates proportional to m); mean-field collapse (C1306) proposed.
+- 2026-12-07 round 1322 (Claude): mean-field test: m = 10 n gates cancel, m = n gates do not (v_0 = 5); C1306 needs both regimes.

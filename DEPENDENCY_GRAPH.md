@@ -800,3 +800,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - F192: vertex-based encoding does not widen QENC at s = Theta(log n); C1304 needs log L <= (log n)^(5/4 - eps).
 - F193: classical approximators fail at constant density; C1302 <- C1305 (count-threshold approximation) + R366 + R367.
 - F194: (A) of R366 fails for majority-of-subset-majorities; C1302 <- C1306 (mean-field form) + R365 + R359 + R367.
+- Round 1322: computation supports C1306 (many gates); intermediate regime open.

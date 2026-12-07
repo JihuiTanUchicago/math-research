@@ -7176,3 +7176,24 @@ reference for its use in vertex-moment expansions.
 
 Bearing. Direct: the bounded-activity hypothesis (A) is false for natural circuits, but the failure comes with a mechanism (many gates on few
 statistics) that keeps the structure count-like; C1306 replaces (A) by a mean-field condition.
+
+## 182. Round 1322: test of the mean-field form (computation): many gates cancel, few gates do not
+
+Computation (experiments/s41/r1322_majmaj_tail.py). g = [#{i : |E(S_i) cap X| >= theta_i} >= T] with m uniformly random half-subsets S_i,
+theta_i one above the median of |E(S_i) cap X|, T one above the median number of satisfied inner gates; n = 40, p' = 1/2, kappa = 6, v_0 = 5,
+12000 samples each; only (W, K) with f non-constant on subsets of K expanded:
+    m = 40  (T = 20):  Pr[non-constant] = 0.1938, N E[tail] = -108.6 (se 35.7, 3.0 se), N E|tail| = 666.3, |E| / E|.| = 0.163;
+    m = 400 (T = 184): Pr[non-constant] = 0.1945, N E[tail] = -42.18 (se 96.4, 0.4 se), N E|tail| = 1477,  |E| / E|.| = 0.029.
+Reading. With m = 10 n inner gates the signed tail is consistent with 0 and only 3 percent of the absolute tail (which doubles), as the
+mean-field picture of C1306 predicts: many inner gates on the same few pattern statistics make the outer gate a smooth function of those
+statistics. With m = n the signed tail is 3.0 standard errors from 0 and 16 percent of the absolute tail: with few gates per pattern the
+empirical distribution functions F_P do not concentrate, the outer gate is a genuine Boolean combination of several active thresholds, and
+the composition loss of Lemma COMP (as in G2 at v_0 = 5) appears. So the two regimes of C1306 are visible: concentration (many gates) gives
+cancellation, few gates fall back to the bounded-combination regime, where a larger v_0 is needed (G2: v_0 = 7 sufficed).
+Consequence for C1306: the conjecture should be stated with both regimes: patterns with m_P large go through the mean-field reduction; patterns
+with m_P small contribute bounded combinations of active thresholds, handled by MDIFF (R365) with v_0 >= t (k + 2) for the number k of
+such active thresholds; the intermediate regime (m_P moderate, k large) is the hardest case and is exactly where m = n sits here.
+Literature: as in Section 181.
+
+Bearing. Direct: first numerical support for the mean-field mechanism (cancellation improves when the number of gates grows from n to 10 n);
+the intermediate regime is identified as the hardest case for C1306.
