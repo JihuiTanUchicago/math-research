@@ -186,3 +186,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-06 round 1297 (Claude): Lemma LOCPAT (R351): any combination of local and global parts reduces to conditioned global tails over local patterns plus a local-repair remainder. K4-count threshold test inconclusive (n = 40).
 - 2026-12-06 round 1298 (Claude): Lemma REM (R352): remainder over local parts bounded by their total influence; local/global cut by influence (C1292).
 - 2026-12-06 round 1299 (Claude): influence cut on random circuits (n = 9): cut by top-down expansion (influence decreases along a third to a half of wires); random circuits mostly local; test mostly uninformative.
+- 2026-12-06 round 1300 (Claude): Lemma DISJ (R353); F190: the influence cut fails for global gates built from local inputs (sorting networks); cut at count-threshold gates (C1293).

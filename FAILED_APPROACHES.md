@@ -1144,3 +1144,10 @@ F188 (b) leaves (H2') open at kappa = O(1). But K ~ Bin(n, kappa/n) with kappa =
 G(n, p'); superposing independent small plantings gives many disjoint small cliques, not one clique of size Theta(log n), and no
 amplification between the two planted problems is known. So kappa = O(1) does not serve milestone B. Set aside; item 71 continues on
 the signed tail (C1286). Section 151.
+
+## F190 (round 1300): local/global decomposition by an influence cut with top-down expansion (C1292) (item 72)
+Global gates built from local inputs (the edge-count threshold computed by a sorting network from the N pair variables) expand down to
+the input variables, which are local (influence 1); at a random (W, K) about (1 - p') C(|K|, 2) = Theta(kappa^2) of them are active, so the
+LOCPAT remainder is the whole tail and Lemma REM's bound is N. Lemma DISJ (R353) shows the reverse union bound needs the local parts to
+be simultaneously 0 with probability bounded below, which fails here ((1 - p')^N). The cut must stop at count-threshold gates (sorting-
+network gates are thresholds of counts of subsets of pairs), not at an influence level. Replacement: C1293. Section 160.

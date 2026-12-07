@@ -6196,3 +6196,32 @@ Bearing. Calibration: the influence cut must be applied by top-down expansion; r
 is consistent with the milestone-B picture (circuits that distinguish planted from random must be either local, handled by encoding, or
 sharp, handled by the signed-tail cancellation). A meaningful test needs circuits built to have a global output (e.g. thresholds of sums
 of local gates), at larger n.
+
+## 160. Round 1300: active local parts vs the influence of their OR (Lemma DISJ, R353); the top-down influence cut fails for global gates built from local inputs (F190)
+
+Lemma DISJ (R353; reverse union bound for disjoint supports). Let L_1, ..., L_a be monotone functions of the pairs with pairwise disjoint
+supports, q_i = Pr[L_i(W) = 0], and L = OR_i L_i. Then, at p',
+    I(L) = sum_i I(L_i) prod_{j != i} q_j,
+so sum_i I(L_i) <= I(L) / prod_j q_j, and E[#{i : L_i(W) = 0, L_i non-constant on subsets of K}] <= C(j_0, p') max(1, kappa)^(j_0) I(L) / (n^2 prod_j q_j)
+under the bounded-repair assumption of Lemma REM.
+Proof. A pair e in the support of L_i is pivotal for L iff it is pivotal for L_i and every L_j (j != i) is 0; the events are independent
+by disjointness. Then Lemma REM's bound with sum_i I(L_i). []
+So a reverse union bound holds exactly when the local parts are simultaneously 0 with probability bounded below; if many local parts
+are each 0 with probability bounded away from 1, prod_j q_j is exponentially small and the active count is not controlled by I(L).
+
+F190 (top-down influence cut). In Section 158 / C1292 the decomposition expands global AND/OR gates down to local leaves. For a global
+gate built from local inputs, e.g. the edge-count threshold computed by a sorting network from the N pair variables (each a local
+function of influence 1, q = 1 - p'), the expansion reaches the input variables themselves: the local leaves are the N pair variables,
+and at a random (W, K) the active ones are the absent pairs inside K, about (1 - p') C(|K|, 2) = Theta(kappa^2) of them, not O(1).
+LOCPAT's remainder is then the whole tail and REM's bound is sum_i I(L_i) = N, far above the allowance. Here prod_j q_j = (1 - p')^N, so
+Lemma DISJ gives nothing either. Hence C1292 (i) is false as stated: the cut cannot stop at influence; it must stop at gates that are
+count thresholds of their own (the internal gates of a sorting network compute 'at least k of a subset of pairs', which ARE count
+thresholds of subsets, Lemma GEO-Phi type). Back to C1285: the decomposition needs a notion of the count statistic of a gate, and
+influence alone does not provide it.
+Recorded as F190 in FAILED_APPROACHES.md.
+
+Bearing. Corrective: the influence cut is the wrong criterion for where to stop expanding; the leaves of the decomposition must be gates
+whose restriction to subsets of K is a threshold of a count statistic with a smooth threshold law (sorting-network gates qualify).
+C1292 is replaced by C1293: every gate of a polynomial-size monotone circuit, restricted to subsets of K at a typical (W, K), is either
+constant, a local function with a repair inside K (rare), or a threshold of a count statistic of the added pairs with a threshold law
+satisfying C1290; equivalently, the circuit can be cut at count-threshold gates.
