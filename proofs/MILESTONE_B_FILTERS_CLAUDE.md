@@ -7141,3 +7141,38 @@ of clique approximation for monotone circuits (CCC 2025); Cavalar-Kumar-Rossman 
 Bearing. Direct (negative for the classical tools, positive for the direction): the term-count side of C1304 is fine, but the classical
 approximators fail at constant density; the approximation step must use count-threshold approximators, which is a new kind of
 approximation method (C1305) and the crux of the route at the milestone-B' scale.
+
+## 181. Round 1321: condition (A) fails for a majority of subset majorities (F194, computation); mean-field collapse of many active gates (C1306)
+
+Computation (experiments/s41/r1321_active_gates.py). Inner gates [|E(S_i) cap X| >= theta_i], S_i a uniformly random half of the vertices,
+theta_i one above the median; outer gate a threshold over the inner gates (a polynomial-size monotone circuit of depth 2 in threshold gates,
+polynomial size as monotone circuits by sorting networks). Inner gate i is active at (W, K) iff 0 < theta_i - |E(S_i) cap W| <= number of absent
+pairs of E(K cap S_i). With kappa = ln n, 300 samples:
+    n = 60,  m = 60 gates:   mean active 2.017, Pr[>= 1] = 0.620, Pr[>= 2] = 0.437, max 11;
+    n = 60,  m = 600:        23.783, 0.813, 0.800, max 146;
+    n = 120, m = 120:        3.293, 0.740, 0.550, max 20;
+    n = 120, m = 1200:       30.550, 0.890, 0.880, max 213;
+    n = 240, m = 240:        4.193, 0.813, 0.683, max 32.
+The mean number of active inner gates is proportional to m (each inner gate is active with probability about reach / sigma, reach of order
+kappa^2 and sigma of order n), so for m = n^(1+delta) gates it is n^(delta) polylog, unbounded.
+F194 (recorded in FAILED_APPROACHES.md): condition (A) of Theorem CTC (R366) (exponential moment of the number of active count-threshold
+gates) fails for natural polynomial-size circuits (majorities of polynomially many subset-edge-count majorities); the bounded-combination
+form of C1305 is false as stated.
+Why this is not fatal: mean-field collapse. All inner gates are thresholds of restrictions of ONE kind of statistic: given K, gate i depends
+on U only through Phi_{P_i}(U) = number of absent pairs of E(U cap P_i), P_i = S_i cap K, and there are at most 2^|K| = n^(O(1)) patterns P.
+Within a pattern P the number of satisfied gates is F_P(Phi_P(U)) with F_P(x) = #{i : P_i = P, r_i <= x} an empirical distribution function of
+the (independent, smooth) thresholds r_i; summing over P, the outer gate sees Psi(U) = sum_P F_P(Phi_P(U)), and its own threshold is
+[Psi(U) >= T - (number of inner gates satisfied at W)]. When many gates share a pattern, F_P(x) concentrates around its mean m_P G_P(x)
+with G_P a smooth distribution function (Lemma BIN-DIFF scale), so Psi(U) = sum_P m_P G_P(Phi_P(U)) + fluctuations, a smooth function of a
+bounded number of count statistics (the Phi_P with large m_P) plus a noise term, and the outer threshold law is that of a sum of m weakly
+dependent indicators (smooth, sigma of order sqrt(m)).
+Conjecture C1306 (mean-field form of C1305). The approximation in C1305 may use unboundedly many active gates provided that, level by level,
+the gates' restrictions to subsets of K are thresholds of a bounded number of distinct count statistics (up to patterns P that are rare),
+and the next level sees them through empirical distribution functions that concentrate; the signed tail then reduces, via MDIFF (R365) and
+MESO (R359), to finite differences of the smooth mean functions plus fluctuation terms of relative order m_P^(-1/2).
+Literature: concentration of empirical distribution functions (Dvoretzky-Kiefer-Wolfowitz inequality) is standard; the collapse of large
+threshold circuits on random inputs to few effective statistics is in the spirit of mean-field analyses of threshold networks; no direct
+reference for its use in vertex-moment expansions.
+
+Bearing. Direct: the bounded-activity hypothesis (A) is false for natural circuits, but the failure comes with a mechanism (many gates on few
+statistics) that keeps the structure count-like; C1306 replaces (A) by a mean-field condition.

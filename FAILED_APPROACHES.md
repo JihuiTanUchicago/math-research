@@ -1169,3 +1169,9 @@ fine. But at p' = 1/2 small cliques are everywhere: discarding a term of size l 
 with probability bounded below, so the per-gate error is constant; with l = Theta(log n) the term count leaves QENC's range. The classical
 method needs sparse negatives (colourings, G(n, p) below the l-clique threshold). Replacement: count-threshold approximators (C1305).
 Section 180.
+
+## F194 (round 1321): bounded activity (A) of Theorem CTC for general polynomial-size circuits (item 74)
+For a threshold of m inner gates [|E(S_i) cap X| >= theta_i] (S_i random halves), the mean number of simultaneously active inner gates at a
+random (W, K) is proportional to m (2.0 and 23.8 at n = 60 for m = 60, 600; 30.6 at n = 120, m = 1200), unbounded for m = n^(1+delta). The
+bounded-combination form of C1305 fails. Replacement: mean-field form C1306 (many gates on few statistics through concentrating empirical
+distribution functions). Section 181.
