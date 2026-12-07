@@ -8442,3 +8442,45 @@ Self-critique:
 1. SMD uses the Poisson/independent-terms model for the DNF. Overlapping clique terms are correlated, and the inclusion-exclusion remark controls this only when the expected number of present terms is polylog.
 2. CIDW' (b) absorbs the window shift into CIDW's margin n^(0.9 t)/L. For L close to n^(0.9 t) the margin disappears; the lemma is stated for L <= n^(0.8 t).
 3. The consequence assumes CIDW itself (R388), which is conditional on the missing-set/U-layer regrouping left open in Section 113. That condition is still the weakest link of the D-part bounds.
+
+## 211. Round 1350 (item 77, round 6/10): the regrouping gap is real: window mass comes from unions of small missing sets (F202); exact Moebius formula and the union version of CID (Lemma MU, R393; Conjecture CIDU, C1316)
+
+Topic check: for a DNF of clique indicators the vertex-Moebius coefficient is exactly a signed count of families of missing vertex sets whose union is U (Lemma MU). Exhaustive n = 7 computations show window mass up to 4.4 in cases where no single missing set spans more than v_c vertices, i.e. where CID's single-missing-set quantity H1 is 0. So CIDW (R388) as stated is false: the window must be bounded through unions of missing sets (C1316), and the consequences built on R388 (R392 and C1315's DNF part) are downgraded to conditional on C1316. In all six cases |window| <= H1 + U2 (single sets plus pairwise unions).
+
+**Lemma MU (R393, PENDING AUDIT; exact).** Let D = OR_t [X_t], W with D(W) = 0, F_t(W) = E(X_t) - W the missing pairs and V_t = V(F_t(W)) their vertex sets. For U subset of K, D(W + E(U)) = 1 iff V_t subset U for some t, so f_W(U) = OR_t [V_t subset U] and
+    mu_W(U) = sum_(J nonempty, union_(t in J) V_t = U) (-1)^(|J| + 1)   (only minimal V_t matter),
+and mu_W = 0 off the empty set when D(W) = 1. The averaged window is
+    window(D) = E_(W, K) sum_(U subset K, |U| > v_c) mu_W(U).
+Proof. A pair set F_t lies inside E(U) iff its spanned vertices lie in U. Moebius inversion of the OR of principal up-sets gives inclusion-exclusion over families with union exactly U. The window identity is VSPEC (R383), read in vertex-Moebius form (Section 111's Dpsi). []
+
+Computation (experiments/s41/r1350_regroup.py; exhaustive, n = 7, all 2^21 graphs grouped by missing-set pattern, K = all vertices, p = 1/2):
+- window = signed sum over |U| > v_c;
+- A = E sum |mu|;
+- H1 = CID's single-missing-set quantity, sum_t Pr[|V_t| > v_c];
+- M = minimal sets of size > v_c;
+- U2 = pairs of minimal sets, each of size <= v_c, whose union has size > v_c.
+
+| terms | v_c | window | A | H1 | M | U2 |
+|---|---|---|---|---|---|---|
+| 12 x K_4 | 4 | -4.408 | 14.76 | 0 | 0 | 24.30 |
+| 6 x K_4 | 3 | -0.445 | 8.61 | 3.70 | 2.56 | 0.909 |
+| 3 x K_4 | 3 | +0.044 | 3.41 | 1.89 | 1.70 | 0.322 |
+| 6 x K_3 | 3 | -1.495 | 4.05 | 0 | 0 | 3.65 |
+| 3 x K_4 | 4 | -1.293 | 1.45 | 0 | 0 | 1.89 |
+| 6 x K_4 | 4 | -3.286 | 8.60 | 0 | 0 | 9.93 |
+
+Four of six cases have H1 = 0 but a window of -1.29 to -4.41, so the window is produced entirely by unions of small missing sets. In every case |window| <= H1 + U2.
+
+F202 (recorded in FAILED_APPROACHES.md). CIDW (R388) in its single-missing-set form. CID's quantity sum_t sum_(v > v_c) Pr[v(F_t(W)) = v] (Section 113) does not bound the window. Unions of two or more small missing sets inside K span window-sized vertex sets and carry signed Moebius mass (Lemma MU), as the n = 7 table shows. Section 113's 'regrouping' question is answered negatively for the single-set form. R392 and the DNF part of C1315 (Section 210) are therefore conditional on the union version C1316.
+
+**Conjecture C1316 (CIDU, union version of CID).** For D an OR of L clique indicators at constant density and planted size k in [t, (1 + epsilon) t],
+    |window(D)| <= sum_(j >= 1) E_W #{ j-families of minimal missing vertex sets inside K whose union spans > v_c vertices }.
+For polynomial-size (or L <= n^(0.8 t)) D this is <= polylog/N.
+Heuristic. Let lambda_a = E #{terms whose missing vertex set has size a}, for instance lambda_2 of order I(D) for single missing pairs. A family of j missing sets of sizes a_i lies in K with probability about prod (k/n)^(a_i). If the missing sets were independent, the j-th term would be at most (sum_a lambda_a (k/n)^a)^j / j!, restricted to sum a_i > v_c. With lambda_a <= polylog n^(a/2) (pivotal-type counts) each factor is at most polylog (k^2/n)^(a/2), and j >= v_c / max a, so the bound is superpolynomially small. The open issues are correlations between missing sets of overlapping terms (FKG-type positive correlation goes the wrong way) and the size of lambda_a for a > 2. The first inequality is supported by the table (|window| <= H1 + U2 in all cases).
+
+Bearing on P vs NP. Corrective: the D-part bound of the hybrid route rested on a regrouping that fails (F202). The correct statement (C1316) involves unions of missing sets, a Janson-type second-moment quantity, natural but not yet proved. The first composition layer of C1314 is now conditional on C1316.
+
+Self-critique:
+1. n = 7 with K = all vertices is far from the asymptotic regime: v_c = 3 or 4 and unions of two K_4 missing sets easily cover 5 vertices. The table proves the failure of the single-set form (an exact counterexample to the regrouping), not the size of the union terms at large n.
+2. The inequality |window| <= H1 + U2 held in all six cases, but there is no proof that unions of three or more sets are not needed in general. The formula in Lemma MU has all j.
+3. R392's consequence was registered one round ago as holding 'modulo (LL)'. It was over-claimed, and this entry corrects it. The correction must be propagated to OPEN_PROBLEMS (C1315 status) and the dependency graph in this commit.

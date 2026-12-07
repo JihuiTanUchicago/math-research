@@ -1196,3 +1196,6 @@ By Lemma WERR (R387) the window mass of m - A is controlled by Pr[m != A] under 
 
 ## F201 (round 1346): CID on the top window plus robust-sunflower approximators as a proof of C1313
 Window CID (R388) tolerates up to about n^(0.9 t) clique-indicator terms, more than sunflower approximators need at l = 2 log_(1/p) n, so term count is not the obstruction (CLIQUE_t, with C(n,t) terms, fails there). The obstructions are (a) constant per-gate error of plucking at p' = 1/2 (F193) and (b) count-type gates (edge majority), which have no clique-indicator or small-support DNF approximation at precision 1/N. Hybrid approximators (C1314) are needed. Section 207.
+
+## F202 (round 1350): CIDW (R388) in its single-missing-set form; the Section 113 regrouping
+The vertex-Moebius coefficient of a clique-indicator DNF is a signed count of families of missing vertex sets with union U (Lemma MU, R393). Exhaustive n = 7 computations give window mass up to 4.4 when no single missing set spans more than v_c vertices (CID's quantity H1 = 0). So CID's single-set bound does not control the window, and R388, R392 and the DNF part of C1315 become conditional on the union version C1316 (CIDU). Section 211.
