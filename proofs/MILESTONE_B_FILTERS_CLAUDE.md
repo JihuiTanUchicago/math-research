@@ -5671,3 +5671,47 @@ not in the literature found.
 Bearing. Direct: first exact cancellation identity for the signed tail C1282 (degree-type functions, single critical vertex). It turns
 F188 around: the repair mass is large, but its signed weight is a discrete derivative of the threshold law, which is small for smooth
 degree statistics.
+
+## 146. Round 1286: geometric threshold weights give cancellation of order (lambda - 1)^(v_0 - 2k) (Lemma GEO, R343); k critical vertices
+
+Computation (A) (experiments/s41/r1286_cancellation_scaling.py). Exact cancellation factor rho = |E A| / E|A| for the single-critical
+tail of the max-degree threshold in G(n, 1/2), with r = d - deg(x), deg(x) ~ Bin(n - 1, 1/2), d defined by n P[deg >= d] ~ 1,
+m ~ Bin(|K| - 1, 1/2), |K| ~ Poisson(kappa), kappa = ln n:
+    n = 1e3: rho = 1.401e-3 (v_0 = 5), 1.287e-7 (v_0 = 7);    n = 1e4: 1.184e-4, 5.347e-8;
+    n = 1e5: 7.165e-6, 6.357e-10;                           n = 1e6: 3.74e-7, 8.266e-11.
+Section 145 predicted kappa sqrt(log n / n) (0.574, 0.280, 0.124, 0.051): the true cancellation is far stronger (about n^(-1.2) at
+v_0 = 5 over these three decades) and improves with v_0. The reason is the following identity.
+
+Lemma GEO (R343). (a) For every m, s >= 2 and lambda,
+    sum_{r=1}^{m} lambda^(r - 1) A(m, r, s) = sum_{j >= s} C(m, j) (lambda - 1)^(j - 1).
+So for geometric threshold weights w_r = w_1 lambda^(r - 1) the single-critical tail is O_m(|lambda - 1|^(v_0 - 2)) times the weight scale,
+instead of O_m(1).
+(b) (k critical vertices.) Let C be a set of k vertices of K, Abar_x inside K for x in C (overlaps and y in Abar_x allowed), and for a
+threshold vector r in prod_x [1, m_x] let f_r(U) = OR_{x in C} [x in U][|U cap Abar_x| >= r_x]. For weights w(r) = prod_x lambda_x^(r_x - 1),
+    sum_r w(r) Tail_{v_0}(f_r) = sum_{S nonempty, S inside C} (-1)^(|S| + 1) prod_{x not in S} G_x Tail_{v_0}( prod_{x in S} [x in U] (lambda_x^(c_x(U)) - 1)/(lambda_x - 1) ),
+G_x = sum_{r=1}^{m_x} lambda_x^(r - 1), c_x(U) = |U cap Abar_x|, and every Moebius coefficient of the last product on a set T has a factor
+prod_{x in S} (lambda_x - 1)^(|V_x| - 1) with sum_x (|V_x| - 1) >= |T| - 2|S|. Hence the weighted tail is
+O(max_x |lambda_x - 1|^(v_0 - 2k)) (constants depending on k, v_0 and the m_x). (c) At lambda_x = 1 for all x and v_0 > 2k the weighted
+tail is exactly 0: the unweighted sum over all thresholds vanishes.
+Proof. (a) A = sum_{j >= s} C(m, j) sum_{r <= j} (-1)^(j - r) C(j - 1, r - 1) lambda^(r - 1) = sum_j C(m, j) (lambda - 1)^(j - 1) (binomial theorem).
+(b) f_r = sum_{S} (-1)^(|S|+1) prod_{x in S} h_x with h_x = [x in U][c_x >= r_x]. Summing over r_x for x not in S gives G_x; for x in S,
+sum_{r=1}^{m_x} lambda^(r-1) [c_x >= r] = (lambda^(c_x) - 1)/(lambda - 1) (c_x <= m_x). Since lambda^(c_x) = prod_{a in Abar_x} (1 + (lambda - 1)[a in U]),
+(lambda^(c_x) - 1)/(lambda - 1) = sum_{V nonempty, V inside Abar_x} (lambda - 1)^(|V| - 1) [V inside U]. The product over x in S, times prod [x in U],
+is a combination of monomials [T inside U] with T = S + union V_x and coefficient prod (lambda_x - 1)^(|V_x| - 1); the Moebius transform of
+[T inside U] is delta_T, and |T| <= |S| + sum |V_x|. The tail keeps |T| >= v_0, so sum (|V_x| - 1) >= v_0 - 2|S| >= v_0 - 2k. (c) Put lambda = 1. []
+Computation (B) (same script): random instances with |K| in [4, 7], k in {1, 2}, overlapping Abar sets: 128 instances with v_0 > 2k, the
+unweighted sum of tails over all threshold vectors is 0 in every instance. Computation (C): identity (a) checked in exact rationals for
+m < 16, 2 <= s < 10 and lambda in {3/2, 7/5, -2/3, 5}.
+
+Application (max degree; partly heuristic). Near the top of Bin(n - 1, 1/2) consecutive degree probabilities have ratio
+lambda = P[deg = d - r - 1] / P[deg = d - r] = 1 + Theta(sqrt(log n / n)), and lambda varies with r only at relative order 1/n, so the weights
+are geometric up to a correction of order m^2 / n. By (a) the single-critical signed tail is O((log n / n)^((v_0 - 2)/2)) relative to its
+absolute value, plus the non-geometric correction O(kappa^2 / n); the computed rho (n^(-1.2) at v_0 = 5) is consistent with the
+correction term dominating at these n. With k critical vertices in K (probability O((kappa I / n)^(k-1)) relative, heuristically) the
+cancellation is O(|lambda - 1|^(v_0 - 2k)) by (b). Literature: (a) is a binomial-theorem identity; its use for planted vertex moments is
+not in the literature found.
+
+Bearing. Direct: for degree-threshold functions the signed tail C1282 reduces to (i) the deviation of the degree law from geometric
+weights (order kappa^2 / n), and (ii) configurations with more than v_0 / 2 critical vertices in K. Both are quantitatively small in the
+milestone-B regime; making (i) and (ii) rigorous gives C1284. The mechanism is algebraic (binomial theorem in the threshold), which
+suggests looking for the same structure in general circuits: the dependence of a gate's value on a vertex through a count statistic.

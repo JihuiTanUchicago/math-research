@@ -764,3 +764,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - F188: (H2') false at kappa = Theta(log n) (max-degree threshold); C1281 false. Milestone B <- (H1) + C1282 (signed tail) + R295 + R337; (H2') remains sufficient for DNFs and localized circuits.
 - Item 70 closed (round 1284). C1282 for degree-threshold functions <- C1283 (Moebius support of degree-type functions); evidence r1284.
 - R342 (Lemma CSV) <- Moebius product structure + threshold Moebius transform; C1282 for max degree <- R342 + C1284 (several critical vertices).
+- R343 (Lemma GEO) <- binomial theorem + R342; C1282 for degree thresholds <- R343 + C1284 (refined).
