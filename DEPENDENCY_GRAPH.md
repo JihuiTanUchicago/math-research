@@ -789,3 +789,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R360 (Lemma DEC1) <- Cauchy-Schwarz decoupling; C1296 (ii) for triangles <- R360 (middle range) + C1297 (near 0, near pi).
 - R361 (Lemma PAR) <- GF(2) Gauss sums + alternating rank counts; C1296 (ii) for triangles <- R360 + R361 + C1297 (two windows of width n^(-1+delta)).
 - Round 1310: G2 non-cancelling at n = 60 (computation); C1282 for general circuits <- C1298 outcome + C1293.
+- Round 1311: C1298 resolved as composition loss (v_0 = 7 cancels); C1282 for general circuits <- C1299 (bounded number of simultaneously active independent statistics) + C1293.

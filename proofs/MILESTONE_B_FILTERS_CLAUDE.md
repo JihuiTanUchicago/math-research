@@ -6656,3 +6656,30 @@ to activity bounds (auditor Lemma ACT').
 Bearing. Direct (warning): a two-level gate built from an AND of two correlated count thresholds at one vertex shows a signed tail at 37
 percent of the absolute tail at n = 60. If this does not decay relative to the allowance, it is a counterexample candidate for C1282 among
 polynomial-size monotone circuits (with the CT68' structure), and the signed route would need the higher layers handled differently.
+
+## 171. Round 1311: scaling test for G2 (computation); the order loss of composite gates and the role of v_0 (C1299)
+
+Computation (experiments/s41/r1311_g2_scaling.py; G2 = [exists x: deg x >= d and tri(x) >= t], thresholds at matched quantiles as in
+Section 170, kappa = 6, influence I(G2) estimated from 3000 random pairs; allowance in units 1/N is tau (1 + Delta I) with tau = 1,
+Delta = 0.1):
+    n = 40, v_0 = 5 (d = 23, t = 159, 12000 samples): I = 17.94, N E[tail] = -55.57 (se 26.3), N E|tail| = 456.4, allowance 2.79;
+    n = 60, v_0 = 5 (Section 170, 8000 samples):       N E[tail] = -232.5 (se 46.5), N E|tail| = 631.7;
+    n = 80, v_0 = 5 (d = 46, t = 612, 5000 samples):   I = 25.28, N E[tail] = -124.5 (se 93.7), N E|tail| = 814.6, allowance 3.53;
+    n = 60, v_0 = 7 (d = 35, t = 353, 8000 samples):   I = 23.01, N E[tail] = 90.27 (se 186), N E|tail| = 1395, allowance 3.3.
+Reading. (i) At v_0 = 5 the signed tail is negative at all three sizes (2.1, 5.0 and 1.3 standard errors), with |E| / E|.| = 0.12, 0.37, 0.15:
+no decay with n is visible over 40 to 80, and the combined evidence (three negative values, one at 5 se) indicates a genuine non-cancelling
+part at v_0 = 5. (ii) At v_0 = 7 (n = 60) the signed tail is consistent with 0 (0.5 se) while the absolute tail doubles. (iii) At these n
+neither the signed nor the absolute tails are within the allowance (ratios 20 to 35 in absolute value, with large errors), as for every
+function tested in items 70-73 at small n; the allowance comparison is not informative below n of order 10^3.
+Interpretation. This matches Lemma COMP (R345): at the critical vertex the gate is an AND of two simultaneously active thresholds (degree:
+monomials {x, a}; triangles at x: monomials of size 2 and 3 containing x), so the cancellation order drops by one per active threshold;
+v_0 = 5 leaves order at most 1 (not enough), v_0 = 7 restores it. G2 is therefore not a counterexample to C1282 (which allows a constant
+v_0 chosen for the circuit), but it shows that the required v_0 grows with the number of simultaneously active thresholds at one vertex.
+Conjecture C1299 (v_0 versus composition). For a monotone circuit in which at most k count thresholds (of independent statistics in the
+sense of Lemma ONE / Section 153) are simultaneously active at a typical (W, K), the signed-tail requirement holds with v_0 >= t (k + 2).
+For C1282 at polynomial size this needs k = O(1) at typical (W, K); circuits whose critical vertices see unboundedly many independent
+statistics (deep compositions of distinct counts at the same vertex) would need v_0 growing with depth, which CT68' does not allow
+(constant v_0). Whether polynomial-size circuits can force k to grow is now the sharp form of the general-gate question.
+
+Bearing. Direct: the first non-cancelling signal (G2 at v_0 = 5) is explained by the composition order loss and disappears at v_0 = 7; the
+general-circuit question becomes how many independent count statistics can be simultaneously active at one vertex of K (C1299).

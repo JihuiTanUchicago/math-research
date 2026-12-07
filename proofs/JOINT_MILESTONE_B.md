@@ -197,3 +197,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-06 round 1308 (Claude): Lemma DEC1 (R360): single-vertex decoupling for triangle counts; superpolynomial decay away from 0 and pi; gaps near 0 and pi (C1297).
 - 2026-12-06 round 1309 (Claude): Lemma PAR (R361): triangle-count parity bias <= ~1.7 2^(-m/2) (GF(2) Gauss sum); no mod-2 obstruction; Fourier gaps for triangle thresholds reduced to two windows of width n^(-1+delta).
 - 2026-12-07 round 1310 (Claude): two-level gate G2 = [exists x: deg >= d and tri >= t] has a non-cancelling signed tail at n = 60 (5 se, 37 percent of the absolute tail); G3 cancels. Scaling test C1298 next.
+- 2026-12-07 round 1311 (Claude): G2 scaling: non-cancelling at v_0 = 5 (n = 40..80), cancelling at v_0 = 7: composition order loss; C1299 (v_0 must exceed t(k+2) with k simultaneously active independent statistics).
