@@ -1206,3 +1206,80 @@ A later pass should look at: LVk with explicit K_k in the literature (p-biased);
 K4 ratio (D_2 + D_3)/defect really tends to 1 (0.745 at a = 0.02, n = 5: slow); Rossman / CCC 2025 statements as quoted; the
 missing-set against U-layer comparison left open in Section 113 (item 68).
 
+
+## Pass of run 81 (2026-12-07): Sections 115 to 121 (rounds 1255 to 1261: R316 DNFH, R317 CNFH, R318 ADH, C1257, F181, C1258, R319 ANC, C1259, R320 SQR, R321 ULR)
+Audited version: Sections 115 to 121 as of commit e13e6b4 (last commit touching the proof file at audit time). Read completely,
+line by line (lines 4565 to 4718 of that version), together with Sections 109 to 114 for the notation. Not audited: the registry
+bearing statements, the literature remarks, rows of r1256 other than the first, C1258 / C1259 / C1261 (conjectures).
+
+Findings by lemma.
+- Lemma DNFH (R316), Section 115: OK. Rederived: missing set spans exactly V' forces all pairs of T outside E(V') into W; at
+  least (m - v)/2 of them; Stirling at m = 2v/ln(1/p'). B'_v <= C_p^v needs C_p >= 1, true (C_p >= e). All ten quoted B'_v agree.
+- Lemma CNFH (R317), Section 116: OK. (a) branching: every minimal repair is a leaf (the set built along pairs of E(U) is a
+  repair inside U); count verified by brute force on 6 vertices (300 CNFs, 2100 (CNF, v) tests, 0 violations; the count never
+  exceeded w^v). (b), (c) follow. v_0 = 13 for the first row reproduced.
+- Lemma ADH (R318), Section 117: OK; MINOR: the factor 2 is unnecessary.
+- F181 / C1257, Section 118: counterexample OK (weight a (n - m) given U = U0). ERROR in the side claim 'the minimal repairs
+  are U0 + {w}, total n a^(m + 1) = 1.39e-130': the minimal repairs are the minimal sets {w} + Nbar(w); brute force on n = 7,
+  |U0| = 3 (163 failing W, the repair notion checked against D(W + E(U)) for all U); true expected weight 4.80e-11 in that row.
+  The qualitative conclusion (small, consistent with C1258) stands.
+- Lemma ANC (R319), Section 119: OK (150 exact instances, bound attained). Statement is for fixed U.
+- Lemma SQR (R320), Section 120: OK. MINOR: kappa^r should be kappa^r / r!; 'equivalent' loses the rate; H_v versus B_v.
+- Lemma ULR (R321), Section 121: (a) OK. (b) GAP: the middle inequality is false (n = 3 example, ratio 2) and the pointwise
+  bound 2^|K| is false from |K| = 28 (f = 1[|U| >= 2]); the final display fails at n = 40, a = 1, v_0 = 20, p' = 1e-4.
+  Repaired by auditor Lemma ULR' (exact truncation identity, |T_v| <= 2^v C(k, v)), giving the constant
+  min((6 max(1, kappa))^(v_0), e^(4 kappa)); the author's display is then true for (6 max(1, kappa))^(v_0) <= e^(3 kappa/2).
+  The consequence (conditional two-sided marginal (SPR) from the level-k inequalities and a bound on Pr[B']) stands with (*').
+
+Tests. Command: python3 audits/scripts/audit_r1255_r1261_repairs.py (standard library, 0.7 s). Output:
+```
+== DNFH (Section 115) ==
+p'=0.5 v=3: B'_v=10.6066 quoted=10.6066 Stirling=15.6498 C_p=4.0806 OK
+p'=0.5 v=5: B'_v=96.6875 quoted=96.6875 Stirling=201.847 C_p=4.0806 OK
+p'=0.5 v=10: B'_v=32013.7 quoted=32013.7 Stirling=161475 C_p=4.0806 OK
+p'=0.5 v=20: B'_v=4.89446e+09 quoted=4.89446e+09 Stirling=1.46146e+11 C_p=4.0806 OK
+p'=0.5 v=40: B'_v=1.60662e+20 quoted=1.60662e+20 Stirling=1.69302e+23 C_p=4.0806 OK
+p'=0.25 v=3: B'_v=2.5 quoted=2.5 Stirling=5.53303 C_p=2.8854 OK
+p'=0.25 v=5: B'_v=7.875 quoted=7.875 Stirling=35.6819 C_p=2.8854 OK
+p'=0.25 v=10: B'_v=180.426 quoted=180.426 Stirling=5046.09 C_p=2.8854 OK
+p'=0.25 v=20: B'_v=131461 quoted=131461 Stirling=1.4272e+08 C_p=2.8854 OK
+p'=0.25 v=40: B'_v=9.77772e+10 quoted=9.77772e+10 Stirling=1.61459e+17 C_p=2.8854 OK
+exact check on 2408 (term, V') pairs: Pr <= p'^|T - E(V')| and |T - E(V')| >= (m - v)/2 hold; max ratio 1.0000
+== CNFH (Section 116) ==
+2100 (CNF, v) tests on 6 vertices: violations of #minimal repairs(|U| <= v) <= 2 w^v: 0; largest count / w^v above 1: 0; every minimal repair is a leaf of the branching tree
+least v_0 (p' = 0.5, n = 1e6, eps = 1/2, kappa = 105): 13 (quoted 13)
+== ADH (Section 117) ==
+2000 tests: sum over minimal repairs with |U| >= v_0 of a^|U| <= sum_(r >= v_0/s) (L_* a)^r (factor 2 not needed); max ratio 0.1094
+== F181 (Section 118): minimal repairs of D = OR_w AND_(u in U0) x_uw ==
+163 failing W: minimal repairs = minimal sets among {w} + nonneighbours(w); they differ from {U0 + w} in 163 cases
+  p'    n     m   quoted n a^(m+1)   E[sum_w a^(1+X_w); D fails]   size-2 part   N * size-2 part
+  0.5   1e6   30  1.39e-130 (log10 = -129.9)      4.798e-11      4.795e-11      23.97
+  0.5   1e9   45  0 (log10 = -322.5)      4.943e-18      4.943e-18      2.472
+  0.5   1e12  60  0 (log10 = -603.0)      3.576e-25      3.576e-25      0.1788
+  0.25  1e6   15  7.58e-65 (log10 = -64.1)      7.199e-11      7.192e-11      35.96
+  0.25  1e9   23  1.11e-164 (log10 = -164.0)      3.79e-18      3.79e-18      1.895
+  0.25  1e12  30  2.98e-301 (log10 = -300.5)      5.364e-25      5.364e-25      0.2682
+== ANC (Section 119) ==
+150 exact tests: E[1[D^U fails] #cheap] <= c (1 - p'^sigma)^c <= min(c, 1/(e p'^sigma)); max ratio 1.0000
+== ULR (Section 121) and SQR (Section 120) ==
+monotone functions on 4 points: 168; ULR (a) and the truncation identity hold for all
+  |sum_(|U| >= v) Df(U)| > #unions of size >= v (middle term of ULR (b), pointwise): 26 cases, e.g. minimal repairs [[0, 1, 2], [0, 1, 3], [0, 2, 3]], v_0 = 4: sum = -2, #unions = 1
+  violations of 2^|K| on 4 points: 0; of the auditor bound 2^v C(k, v): 0
+  random monotone f on 7 points: |T| <= 2^v C(k, v) holds, max ratio 0.0714
+  f = 1[|U| >= 2]: least |K| with |T| > 2^|K|: k = 28 at v_0 = 15: |T| = 271158500 > 2^k = 268435456
+  n = 3, g = 'has an edge', v_0 = 3, a = 1/10, p' = 1/2: |L_3| = 1/4000 > middle term = 1/8000 (ratio 2)
+  n = 40, a = 1, v_0 = 20, p' = 1e-4, g = 'has an edge': |sum L_v| = 1.179e+12 > (1+3a)^(n/2) Pr[B']^(1/2) = 1.057e+12: True
+  n = 1e+06, kappa = 105.0: v_0 = 5: ln(2^v0 sqrt(E C(|K|, v0)^2)) = 22.1  against 3 kappa / 2 = 157.5
+  n = 1e+06, kappa = 105.0: v_0 = 10: ln(2^v0 sqrt(E C(|K|, v0)^2)) = 38.8  against 3 kappa / 2 = 157.5
+  n = 1e+06, kappa = 105.0: v_0 = 20: ln(2^v0 sqrt(E C(|K|, v0)^2)) = 66.2  against 3 kappa / 2 = 157.5
+  n = 1e+12, kappa = 219.0: v_0 = 5: ln(2^v0 sqrt(E C(|K|, v0)^2)) = 25.7  against 3 kappa / 2 = 328.5
+  n = 1e+12, kappa = 219.0: v_0 = 10: ln(2^v0 sqrt(E C(|K|, v0)^2)) = 45.9  against 3 kappa / 2 = 328.5
+  n = 1e+12, kappa = 219.0: v_0 = 20: ln(2^v0 sqrt(E C(|K|, v0)^2)) = 80.2  against 3 kappa / 2 = 328.5
+  n = 1e+06, kappa = 41.45: v_0 = 5: ln(2^v0 sqrt(E C(|K|, v0)^2)) = 17.6  against 3 kappa / 2 = 62.2
+  n = 1e+06, kappa = 41.45: v_0 = 10: ln(2^v0 sqrt(E C(|K|, v0)^2)) = 30.1  against 3 kappa / 2 = 62.2
+  n = 1e+06, kappa = 41.45: v_0 = 20: ln(2^v0 sqrt(E C(|K|, v0)^2)) = 49.5  against 3 kappa / 2 = 62.2
+```
+Verdict: R316 to R320: second AI audit: no gap found. R321: second AI audit: gap repaired. F181: confirmed, with an ERROR in the
+quoted repair cost. Revision written into the proof file (run 81 revision, four bracketed annotations).
+A later pass should look at: Lemma ULR' reread by a different route (generating function of T_v); whether B' (union of minimal
+repairs) can be bounded for DNFs / CNFs by R316 / R317 as the author suggests (unions of several small repairs); rows of r1256.
