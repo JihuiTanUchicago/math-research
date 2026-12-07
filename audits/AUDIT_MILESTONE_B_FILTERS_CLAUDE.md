@@ -2092,3 +2092,50 @@ A later pass should look at: R357 as quoted for the large-|K| event; whether the
 circuits in a way that separates FLIP from (SPR) (sharp thresholds); an adversarial statistic for C1308 (clique-like counts of
 size about log n, quasi-polynomial) at small n; registry rows R370 to R372.
 
+
+
+## Pass of run 92 (2026-12-07): Sections 190 to 196 (rounds 1330 to 1336)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md lines 7453 to 7784 as of commit 7e1d637 (last commit touching the file).
+Scope: read completely, line by line: Lemma NEWTON (R373) and corollary, C1309; Section 191 (R374); Lemma INC (R375), F196,
+C1310; Section 193 (R376) and synthesis; Lemma NEWTON' (R377); Lemma STAR (R378), F197; Lemma VJUNTA (R379), F198,
+Observation 196.1. Not audited: the cited literature (quoted from memory of the standard statements only), C1282 / C1306 /
+C1307 as quoted, the Monte Carlo of Sections 190 and 193 part B (not rerun: numpy absent).
+
+Findings by item.
+- R373 NEWTON: OK for vertex-symmetric m (the author's own correction R377 covers the rest). Moebius coefficient of a symmetric
+  function is Delta^u a(0); Newton's formula; the TAILF form agrees (checked exactly in part A).
+  Corollary, second bullet: MINOR (constants O_u for u up to log n; Taylor route through the first bullet gives the claim).
+- R374 Observation 191.1: argument, no gap found in the count-form analysis (mu_extra formula, sigma_s, order of the terms
+  rederived). MINOR: the final exponent is n^(1 - ceil(v_0/2)), not n^(2 - ceil(v_0/2)) (conservative misprint; table slope
+  agrees with the corrected exponent). Detection form: no gap found (lower bound exp(-O(n^2)) by (s-1)-partite graphs).
+- R375 INC: OK (coefficients rederived; gamma_1 = (-1)^(v_0 - 1) C(k - 1, v_0 - 1); exact on 200 random sequences; all printed
+  values reproduced). ERROR in the literature paragraph: threshold width 'at least about 1 / log n' for polynomial-size
+  monotone properties is false (edge majority: width Theta(1/n)); Friedgut-Kalai is an upper bound. No downstream use.
+  C1310 arithmetic (s_m >= k N^(1/v_0); v_0 >= 4 for scale sqrt(n)): OK.
+- R376: Part A reproduced with decimal arithmetic at n = 1e3, 1e4, 1e5 (38 / 1.58 / 0.0461; 27.9 / 0.49 / 8.98e-4;
+  19.9 / 0.0952 / 1.01e-4). MINOR: 'v_0 = 3 not decaying' against its own column; 'scale above k N^(1/v_0) at large n' holds
+  only beyond about n = 1e30 (ratio 0.062, 0.053, 0.047 at 1e3..1e5).
+- R377 NEWTON': OK. Brute force (part A). MINOR on Self-critique 2 (density matching is by rate in Sections 95, 96).
+- R378 STAR: OK for fixed p'. MINOR: rho(2) = 1 fails under a mixture with mean normalisation (0.724 in part C); needs I > 0.
+  Calibration reproduced (rho(k) = 2.405, 1.583, 1.244; fitted s 13.7, 34.9, 96.3 from rho(k) alone, text: 14, 37, 99).
+- R379 VJUNTA: identity OK (brute force, part D). GAP in steps 2, 3 (coefficient bound not justified), repaired by auditor
+  Lemma VJUNTA' (complete proof in the proof file): |err| <= sum_{u=v_0}^{min(s,k)} C(k,u) 2^(u-1) C(s,u) / C(n,u), sharp on the
+  grid, no factor 2^s. The author's stated bound is true on the grid (ratio <= 3.3e-5).
+- F198: MINOR wording. Observation 196.1: GAP in the Friedgut-Kalai inference (valid for I = o(log n) only).
+- Section 196 table reproduced at n = 200 and 1000 (0.778, 0.0174, 1.2e-10, 4.37e-50; 1.58, 1.21e-17, 3.25e-62, 1.01e-287).
+
+Tests run.
+    python3 audits/scripts/audit_r1330_r1336_newton_inc_star_vjunta.py        (about 15 s)
+    A: NEWTON' exact for a random non-symmetric m, n = 5, p' = 1/2 and 1/3, k = 3..5, all 1 <= v0 < k
+    B: gamma (v0 = 5, k = 16) = [1365, -4459, 4901, -1819]; increment form exact on 200 sequences; examples 0, 1, 4901, -0.7147, -0.4698
+    C: rho(2) = 1 in G(4, p) for p = 1/2, 1/3, 7/10; mixture {3/10, 7/10}: 0.7241
+    D: identity exact; stated bound ratio <= 3.3e-05; VJUNTA' ratio = 1
+    E: tables of Sections 193, 195, 196 as above
+    F: Section 191, v0 = 5: 0.117, 0.00543, 0.000253 (s = 4); 0.119, 0.00545, 0.000253 (s = 5); 0.112, 0.00543, 0.000253 (s = 6)
+Verdict: R373, R375, R377, R378: second AI audit: no gap found. R379: second AI audit: gap repaired (Lemma VJUNTA').
+R374, R376: observations, computations reproduced in part, no gap found beyond the MINOR items. One ERROR (literature
+sentence, Section 192), one GAP in a heuristic (Observation 196.1), seven MINOR; nine annotations.
+A later pass should look at: whether later rounds quote the false width sentence or Observation 196.1 with 'polylog';
+whether the author adopts VJUNTA'; rerun r1330 and r1333 B on other seeds when numpy is available; local limit law for
+subgraph counts at precision below 1/N (Self-critique 1 of Section 191) is unproved and used by R374.
