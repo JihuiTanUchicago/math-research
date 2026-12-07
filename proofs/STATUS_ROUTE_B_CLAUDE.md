@@ -3254,3 +3254,6 @@ Topic check: the min-degree statistic that caps the negation count (F207) is a l
 
 ## Round 1366 (item 79, round 2/10)
 Topic check: a degree-corrected planted clique keeps the CLIQUE_k separation and lowers the monotone precision floor by about a factor 10 (R408), so moment correction is a working lever against the negation-count cap of F207. The residual about 5e-3 at n = 200 comes from unmatched second-order structure (dispersion, triangles), still two orders above the 1/N target of C1319.
+
+## Round 1367 (item 79, round 3/10)
+Topic check: after calibrating the estimator, the degree-corrected planted law's only real residuals are extremes of local profiles (about 6e-3 at n = 200); global counts are matched to 0.015 sd (R409). Correcting the triangle mean by tilting edge additions makes the extremes worse (F208), so the right target is matching per-vertex star laws (C1319'). Thread B pauses; Thread A (C1317) starts next.

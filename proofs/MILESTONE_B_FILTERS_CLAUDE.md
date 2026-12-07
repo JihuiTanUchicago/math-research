@@ -9184,3 +9184,53 @@ Scope: Sections 220 (F204), 221 (Lemma HARRIS, R402), 222 (corrected sanity chec
 - Not audited: literature statements (Rossman, Fischer, Amano-Maruoka, Jukna, Cavalar-Kumar-Rossman), the pequalnp recheck, table (C) of Section 224 beyond the min-degree column at d = d*/2.
 - Second part of run 96, Section 227 (round 1366, Lemma DC1, R408; arrived during the run): one annotation. The law Yc and the separation: no gap found. The edge-count entries of the table are selection noise (exact values 4.5e-4, 1.5e-4, 4.1e-5); the min and max degree residuals at n = 200 are real and equal the independent-degree model, which decays like 0.29 k^2 ln n/n^2; 'same size at n = 400, 800' is not supported. Script: audits/scripts/audit_r1366_degcorr_edgecount.py.
 - No statement was deleted and no status was changed.
+
+
+## Section 228 (round 1367, item 79 round 3/10, Thread B): null control, exact moments, and the failure of codegree-tilted triangle correction (R409, F208)
+
+(1) Null control (experiments/s41/r1367_null_control.py). Y is W with P random pairs resampled from Bernoulli(p) (exactly G(n,p)), P = 2 x (expected number of pairs changed by Yc), so the coupling noise matches r1366. Same threshold-max estimator:
+
+| statistic | null control n=200 (M=60000) | Yc n=200 (R408) | null control n=400 (M=20000) | Yc n=400 (R408) |
+|---|---|---|---|---|
+| edge count | -0.0037 | -0.0024 | -0.0026 | +0.0031 |
+| min degree | -0.0015 | +0.0063 | -0.0037 | +0.0034 |
+| max degree | -0.0037 | -0.0046 | -0.0020 | -0.0031 |
+| max codegree | +0.0032 | -0.0062 | -0.0023 | -0.0040 |
+| min codegree | -0.0025 | +0.0037 | +0.0030 | +0.0046 |
+| max local triangles | -0.0031 | -0.0054 | +0.0037 | -0.0041 |
+| triangle count | -0.0040 | +0.0044 | -0.0029 | -0.0095 (n=400: +0.0043 in R408) |
+
+The estimator's pure-noise level is 1.5e-3 to 4e-3 at these M (up to 4 quoted standard errors: the max over thresholds is strongly biased). Calibrated reading of R408: at n = 200 only min degree (+0.0063 vs 0.0015), max codegree (-0.0062 vs 0.0032) and max local triangles (-0.0054 vs 0.0031) exceed the noise; at n = 400 all Yc residuals are at the noise level, so the Yc floor there is at most about 4e-3 and not resolved.
+
+(2) Exact first moments under Yc versus the null (experiments/s41/r1367_moments.py; given K all pairs are independent with probabilities 1 inside K, a = p(1-r) across, b = p + (1-p)s outside). Null standard deviations: triangles exact, C(n,3)(p^3 - p^6) + C(n,2)C(n-2,2)(p^5 - p^6); sum of squared degrees and of squared codegrees by Monte Carlo of the null.
+
+| n | k | edge shift | triangle shift (null sd) | sum deg^2 shift (null sd) | sum codeg^2 shift (null sd) |
+|---|---|---|---|---|---|
+| 200 | 12 | 0 | +23.9 (+0.0096) | -37.0 (-0.0013) | -20126 (-0.0146) |
+| 400 | 14 | 0 | +38.5 (+0.0039) | -48.6 (-0.0004) | -64269 (-0.0057) |
+| 800 | 15 | 0 | +46.6 (+0.0012) | -54.4 | -158251 |
+
+Lemma MOM (R409, exact for the means). Under Yc the edge mean is exact, the global second-order counts are shifted by at most 0.015 null standard deviations at n = 200 and by at most 0.006 at n = 400, decreasing in n; a threshold on such a count has advantage about 0.4 times the shift, i.e. at most about 6e-3 (codegree squares) and 4e-3 (triangles) at n = 200. The triangle-count residual of R408 (+0.0044) is exactly this mean shift. The extreme-value residuals (min degree, max codegree, max local triangles) are not explained by any global mean shift (sum deg^2 is matched to 0.0013 sd).
+
+(3) Yc2 (experiments/s41/r1367_yc2.py): Yc plus (i) per-clique-vertex deletion rates r_u = r(1 + sigma Z_u) restoring the clique-vertex degree variance, (ii) outside additions tilted towards low-codegree pairs, probability proportional to exp(-lam (c_xy - mean)), lam = (exact triangle excess)/(#additions x Var codeg).
+
+| statistic | Yc n=200 | Yc2 n=200 (M=60000) | Yc2 n=400 (M=16000) |
+|---|---|---|---|
+| triangle count (mean shift, sd) | +0.0096 | +0.0021 | +0.0021 |
+| triangle count (max adv) | +0.0044 | +0.0027 | +0.0041 |
+| min degree | +0.0063 | +0.0112 | +0.0063 |
+| max degree | -0.0046 | -0.0094 | -0.0061 |
+| max codegree | -0.0062 | -0.0097 | -0.0062 |
+| min codegree | +0.0037 | +0.0081 | +0.0048 |
+| max local triangles | -0.0054 | -0.0093 | -0.0068 |
+
+F208 (recorded in FAILED_APPROACHES.md). Correcting the triangle mean by tilting the outside additions towards low-codegree pairs. It removes the triangle shift (0.0096 to 0.0021 sd) but nearly doubles every extreme-value advantage at n = 200 (min degree 0.0063 to 0.0112, max codegree 0.0062 to 0.0097, all well above the 1.5e-3 to 4e-3 noise). Mechanism: low-codegree pairs are pairs of low-degree vertices, so the tilt sends the added edges to low-degree vertices and compresses the degree profile (max down, min up, the observed signs). Lesson: global moment matching is the wrong target; the binding statistics are extremes of local profiles, which depend on the tails of the per-vertex (and per-pair) laws.
+
+Consequence for C1319. Refined target (C1319'): a planted law whose star law at every vertex (the distribution of the vertex's neighbourhood, and jointly of pairs of stars) coincides with the null's up to total variation N^(-1+o(1)) per vertex, so that extremes over n vertices or N pairs move by at most n N^(-1+o(1)) or N^(-1+o(1)) relative. The degree correction of Yc matches the star law only in mean; Yc2's dispersion correction is undone by the tilt. A planted law with exactly null star marginals at every vertex would be a planted clique hidden in a degree-preserving rewiring; whether such a law keeps an NP separation and has small floors is open. Per the item plan, Thread B pauses here (the floor stopped dropping) and Thread A starts next round.
+
+Bearing on P vs NP. Clarifying: the precision floor of planted laws is set by extremes of local profiles, not by global counts. This sharpens C1319 to a star-law matching problem and explains why naive moment matching (the obvious approach) cannot reach the 1/N precision needed for unrestricted negation counts.
+
+Self-critique:
+1. The null control uses resampling of uniformly random pairs; Yc changes pairs concentrated at K, so the noise of local statistics (max over vertices) may differ; a control with resampling concentrated on a random k-set would be a tighter calibration.
+2. Sum of squared codegrees is shifted by 0.0146 sd at n = 200 under Yc, the largest global shift, and was not targeted by Yc2; part of the max-codegree residual may be this global effect rather than a tail effect.
+3. Yc2 combined two corrections at once; their separate effects were not isolated (the variance restore alone might lower the extremes), so F208 is attributed to the tilt by the sign argument, not by a separate run.

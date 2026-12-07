@@ -1222,3 +1222,7 @@ Claim refuted: the density-matched law G(n, p - d*) + K_k has no monotone precis
 - F207 note (round 1365, R407): F207 refutes COMP's matched-law ceiling for PREC (absolute precision) only; the min-degree statistic does not violate C1313's top window (Section 226), so the milestone-B' chain is unaffected.
 
 - Round 1366: no new failed approach (R408: degree-corrected planting lowers the floor but not yet by a power of n; C1319 stays open).
+
+
+## F208 (round 1367): triangle-mean correction by codegree-tilted edge additions (C1319)
+Idea: in the degree-corrected planted law Yc, remove the triangle excess by adding the outside edges preferentially to low-codegree pairs (plus per-vertex randomised deletion rates). Result: the triangle shift falls from 0.0096 to 0.0021 null sd, but min degree, max degree, max codegree, min codegree and max local triangles advantages nearly double at n = 200 (0.0063 to 0.0112 for min degree; noise 1.5e-3 to 4e-3). Mechanism: low-codegree pairs join low-degree vertices, compressing the degree profile. Lesson: match per-vertex star laws (tails), not global moments. Section 228; experiments/s41/r1367_yc2.py.
