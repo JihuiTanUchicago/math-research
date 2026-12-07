@@ -1389,3 +1389,7 @@ The worst-case bound R <= (n/(k - t l))^(o) is loose by a factor of about 4 agai
 
 ## Note (round 1418): expecting detection to need large certificate size W
 The trivial detector has W = C(k,l), far below 1/rho, and detects anyway, because every switch needs at least C(k-2,l-2) > k/2 leaves (R461): detection lives entirely in the forced-overlap regime, so a lower bound on W is not the route. Section 279.
+
+
+## Note (round 1419): CERT (ii) (t >= C(k-2,l-2)) for all exact circuits
+False: the cover detector (AND over a triangle cover of each k-set) is exact and switches with t = 1. What is true for all exact circuits is that small-t switches need a near-clique of X inside K (R462). Section 280.

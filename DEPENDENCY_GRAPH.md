@@ -935,3 +935,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1416: R458 -> R459 (KILL): expansion = rho*^t E[M_t] <= (rho* W)^t (1 - beta); F227 (vertex-disjoint hypothesis vacuous); C1343 (overlapping supports, certificate size W) replaces C1342.
 - Round 1417: R455 + R459 -> R460 (OVL): K-correlation of overlapping leaves quantified; C1344 (split at t = k/2; small-t constant, large-t Razborov regime via R450) refines C1343.
 - Round 1418: R459 + R460 -> R461 (CERT): real detection lives in t > k/2; C1345 (forced-overlap Razborov counting) refines C1344.
+- Round 1419: R461 -> R462 (EXACT): small-t switches = near-clique events (exact circuits) or local false positives (erring circuits); C1346: small-t channel = approximator term (C1329), large-t channel = Razborov counting (C1345).

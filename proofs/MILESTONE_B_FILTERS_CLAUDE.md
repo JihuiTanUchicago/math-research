@@ -11093,3 +11093,37 @@ Self-critique:
 1. CERT (ii) is specific to the trivial detector; a cleverer circuit could reach the output through a few leaves shared by many k-sets, and the bound t >= C(k-2,l-2) was not shown for general circuits.
 2. The certificate sizes of the r1415 layered circuits (task (2), part B) were not computed this round.
 3. C1345 is close to the original approximation-method statement; the gain is the exact identification of where background effects can enter, not a new mechanism.
+
+
+## Section 280 (round 1419, item 84 round 5/10): Lemma EXACT: CERT (ii) does not extend to all exact circuits (cover detector, t = 1), but small-t switches of exact circuits need a near-clique of X inside K and are superpolynomially rare; for erring circuits they are false positives (R462, C1346)
+
+Answer to task (1), part one (construction). Cover detector: C = OR over k-sets V of AND over a triangle cover of the edges of V (greedy: 4 triangles for k = 5, 7 for k = 6). It is exact on graphs (V is a clique iff every cover triangle is), it has W = cover size, and a planted K whose X-missing edges all lie in one cover triangle switches with t = 1. So the bound t >= C(k-2,l-2) of R461 (ii) is a property of the trivial detector, not of exact circuits.
+
+Lemma EXACT (R462, proved).
+(i) Let C be a monotone circuit with l-clique leaves, exact on graphs. If C(X) = 0, C(Y) = 1 and a set A of t switching leaves satisfies C(X with A on) = 1, then by monotonicity C(X + E(A)) = 1, where E(A) is the edge set of the l-sets of A; X + E(A) is a graph contained in Y, so by exactness it has a k-clique V. The X-missing edges of V lie in E(A), which lies inside E(K) (switching leaves are l-sets that are cliques in Y only), and there are at most t C(l,2) of them.
+(ii) Hence P[switch with t <= t0] <= sum over k-sets V with |V cap K| >= 2 of P[all edges of V outside E(K) present in X, at most t0 C(l,2) edges of V missing in X]. The V = K term is P[Bin(C(k,2), 1-p) <= t0 C(l,2)]; the terms with |V cap K| = j < k are the overlap terms of the second-moment method, at most C(k,j) C(n,k-j) p^(C(k,2) - C(j,2)) P[Bin(C(j,2), 1-p) <= t0 C(l,2)].
+(iii) At threshold density with k = ln n and t0 <= k/2, l = 3: the V = K term is at most C(C(k,2), 3k/2) p^(C(k,2) - 3k/2) = n^(-k + O(log log n)) (p^(C(k,2)) is about 1/C(n,k) and p^(-3k/2) = n^(3 + o(1))), and the overlap terms are smaller; so small-t switches of exact circuits are superpolynomially rare, whatever the circuit structure.
+(iv) Erring circuits: in (i), exactness was used only to turn C(X + E(A)) = 1 into a k-clique. Without it, a small-t switch either comes from the near-clique event of (ii) or from a false positive: C(X + E(A)) = 1 for a graph X + E(A) with no k-clique, obtained from X by adding the edges of at most t0 l-sets inside K. So small-t switches of an approximated circuit are paid by its local false positives.
+
+Computation (experiments/s41/r1419_exact.py; triangle leaves; X conditioned on output 0; 300 samples):
+
+| circuit | n | k | p | W | adv | P[t <= k/2 given switch] | distribution of t | Bin tail (V = K term) |
+|---|---|---|---|---|---|---|---|---|
+| cover | 16 | 5 | 0.432 | 4 | 1.000 | 0.470 | 1: 0.30, 2: 0.17, 3: 0.28, 4: 0.25 | 0.696 |
+| cover | 20 | 5 | 0.381 | 4 | 1.000 | 0.413 | 1: 0.29, 2: 0.12, 3: 0.26, 4: 0.33 | 0.569 |
+| cover | 24 | 5 | 0.344 | 4 | 1.000 | 0.404 | 1: 0.30, 2: 0.11, 3: 0.22, 4: 0.38 | 0.471 |
+| cover | 20 | 6 | 0.494 | 7 | 1.000 | 0.534 | 1: 0.24, 2: 0.17, 3: 0.13, 4: 0.19, ... | 0.839 |
+| half | 16 | 5 | 0.432 | 10 | 0.783 | 0 | 3: 0.26, 5: 0.20, ..., 10: 0.15 | 0.696 |
+| half | 24 | 5 | 0.344 | 10 | 0.753 | 0 | 3: 0.23, 5: 0.12, ..., 10: 0.27 | 0.471 |
+| half | 20 | 6 | 0.494 | 20 | 0.850 | 0 | 4: 0.25, 7: 0.15, ..., 20: 0.04 | 0.839 |
+
+(The conditional fraction P[t <= k/2 | switch] is below the unconditional Bin tail, as (ii) requires.) The cover detector uses small t in 40 to 53 percent of its switches at these n because p is still 0.34 to 0.49; the half detector, being trivial-style, never does. At these sizes the Bin tail is large; its superpolynomial decay (iii) is asymptotic.
+
+C1346 (refines C1345). Two-channel decomposition for approximated circuits at threshold density, k = ln n: (a) small-t switches (t <= k/2) are paid by local false positives of the approximated circuit, i.e. by its own advantage on graphs X + E(A), which is the approximator term of C1317 and is bounded by PIV/MIX (R437, R439, C1329); (b) large-t switches are the forced-overlap regime and must be paid by Razborov-type AND-gate errors of size > l (C1345, R450 repaired).
+
+Bearing on P vs NP. Structural: it unifies the two halves of C1317 with the two regimes of the expansion: the background-driven small-switch channel exists only through false positives of the approximator, which is exactly the approximator-side term already reduced to the overlap condition C1329; the Razborov counting is needed only in the forced-overlap regime.
+
+Self-critique:
+1. (iv) bounds small-t switches by false positives on perturbed graphs X + E(A); relating these to the unperturbed approximator advantage (C1329) needs a union over the possible A, which was not done.
+2. The asymptotic claim (iii) is a first-moment estimate; the overlap terms were bounded only in order of magnitude.
+3. At the simulated sizes the Bin tail is 0.47 to 0.84, so the data do not show the superpolynomial decay, only the inequality.

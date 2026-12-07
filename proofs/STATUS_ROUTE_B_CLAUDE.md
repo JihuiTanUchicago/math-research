@@ -3410,3 +3410,6 @@ Topic check: input pieces that share a vertex switch together somewhat more ofte
 
 ## Round 1418 (item 84, round 4/10)
 Topic check: the canonical clique detector never switches through a few input pieces: each switch needs at least k - 2 triangle pieces, so all of its power lies in the forced-overlap regime (R461). The background-driven cheap channel studied over the last items therefore only affects approximators, and the open statement is Razborov's error counting in that regime (C1345).
+
+## Round 1419 (item 84, round 5/10)
+Topic check: some exact detectors do switch through a single input piece, but only when X already contains an almost complete copy of K, which is superpolynomially rare for k = ln n; for circuits that err, cheap switches are exactly their local false positives (R462). This ties the cheap channel to the approximator term and the expensive channel to Razborov counting, the two halves of the main open statement (C1346).
