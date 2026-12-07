@@ -2625,3 +2625,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1271 (item 69): R331 (Lemma HVY); C1270 resolved up to a BK step; MILESTONE_B_FILTERS Section 131.
 - Round 1271 (continued): correction to R331 after audit run 82 (minimal-repair event; multi-heavy gap C1271); F184; registry R328/R329 aligned with audit run 82 (split at n^(1/8)).
 - Round 1272 (item 69): R332 (Lemma MH); C1272; MILESTONE_B_FILTERS Section 132.
+- Round 1273 (item 69): R333 (Lemma CLU; completes R331); MILESTONE_B_FILTERS Section 133.

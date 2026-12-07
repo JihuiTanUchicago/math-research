@@ -5148,3 +5148,23 @@ C log n) can have eta_h of order n^(-O(1)) or larger, and the sum over up to N^c
 eta_h small for spread residuals but then R329's exponent v_0 / (s(1 + C(s,2) d)) degrades to O(1 / log n). So Lemma MH settles (H2) for
 bounded-support DNFs whose heavy pairs have rich residuals (sum_h eta_h <= n^(-epsilon) kappa^(-2)), up to the BK step of R331.
 Bearing: direct. The multi-heavy case (C1271) is reduced to residual richness; the moderate-degree regime remains (C1272).
+
+## 133. Round 1273 (item 69): the residual-witness step of R331 by a cluster expansion (Lemma CLU, R333)
+Setting of Section 131 (restricted form): heavy pattern P fixed; S a set of absent heavy pairs inside E(K); for h in S the light residual
+D'_h = OR{t - h : h in t, all other pairs of t light}, mu'_h = sum p'^(|t| - 1), nu_h = min(1, mu'_h); light pair-degree <= d; q = C(s, 2).
+Lemma CLU (registered as R333). Let Sat(S) = {every D'_h, h in S, is satisfied by W}. Then
+    Pr[Sat(S)] <= sum over partitions of S into 'clusters' C_1, ..., C_m of prod_j ( max_{h in C_j} nu_h ) (q d |S|)^(|C_j| - 1),
+and in each cluster C_j every pair h of C_j other than the first lies inside a vertex set of size <= 2s determined (up to (q d |S|)
+choices) by the witnesses already chosen. Consequently, in the sum over S of Section 131 step (4), a clustered heavy pair costs a factor
+a per new vertex and a bounded number of choices, with no sum over n, and the final bound C a^(v') R^(m - 1) e^(-c R) <= C' a^(v') holds
+with C' depending on s, d, v', p'. This completes the proof of R331 in its restricted form (minimal-repair event, single heavy pair).
+Proof. Sat(S) means there are witnesses t_h (h in t_h, t_h - h inside W, other pairs light). Build a graph on S joining h, h' when t_h - h and
+t_h' - h' share a light pair; its components are the clusters. For a cluster, order it along a spanning tree: the first witness contributes
+p'^(|t| - 1) summed over its terms (<= mu'_h, and <= 1 as a probability, hence <= nu_h up to the trivial bound); each later witness shares a
+light pair with an earlier one: at most q |S| earlier light pairs, at most d terms through each, so at most q d |S| choices, each with
+probability factor <= 1, and its heavy pair lies in the support (<= s vertices) of the chosen term. Distinct clusters use disjoint light
+pairs, so by independence (union bound over witness systems) the probability factorises over clusters. []
+Status after R333: (H2) holds, with explicit constants, for bounded-support DNFs whose heavy pairs have rich full residuals
+(sum_h eta_h <= n^(-eps) kappa^(-2), R332), by R329 (light repairs), R331 + R333 (single-heavy repairs) and R332 (multi-heavy repairs). Open:
+moderate-degree heavy pairs (C1272), unbounded support, CNF / depth-3 union forms, general depth.
+Bearing: direct.
