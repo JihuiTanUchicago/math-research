@@ -6506,8 +6506,9 @@ Fourier form of the window error. With phi the characteristic function of Z and 
 |sum_{a < y <= a + l} e^(i theta y)| <= min(l, pi / |theta|):
     sup_{a, l <= X} |Pr[a < Z <= a + l] - (G(a + l) - G(a))| <= (1/2 pi) [ X int_{|theta| <= theta_1} |phi - g-hat| d theta + pi int_{theta_1 <= |theta| <= pi} (|phi| + |g-hat|) / |theta| d theta ].
 Consequence for triangle-count thresholds. Take G the Gaussian (or one-term Edgeworth) approximation, sigma_T of order n^2, X of order
-kappa^2 n. The smooth part: sup |G^(m)| <= C_m sigma_T^(-m) e^(-z^2/2) / sigma_T... precisely the m-th derivative of a CDF of scale sigma_T,
-so the second bound is O((kappa^2 n / sigma_T)^(ceil(v_0/3)) / sigma_T) polylog = O(n^(-ceil(v_0/3)) / sigma_T) polylog. The allowance is
+kappa^2 n. The smooth part: G is a CDF of scale sigma_T, so sup |G^(m)| <= C_m sigma_T^(-m) for m >= 1, and the second bound is
+O((kappa^2 n / sigma_T)^(ceil(v_0/3))) polylog = O(n^(-ceil(v_0/3))) polylog, admissible against tau Delta / sigma_T = n^(-2) polylog^(-1)
+once ceil(v_0/3) >= 3, i.e. v_0 >= 7. The allowance is
 tau (1 + Delta I(g)) / (2N) with I(g) of order N / sigma_T (Russo), i.e. of order tau Delta / sigma_T: the smooth part is admissible for
 v_0 >= 1. The window error must be o(1 / (sigma_T polylog)), which by the Fourier form needs
     (i) X int_{|theta| <= theta_1} |phi - g-hat| = o(1 / (sigma_T polylog)) (Edgeworth accuracy near 0 at the mesoscopic scale), and
