@@ -5783,3 +5783,38 @@ local limit theorem may recover the order. Conjecture C1286 records (ii).
 Bearing. Direct: the cancellation survives bounded Boolean combinations of smooth count thresholds, with one order lost per threshold;
 it does not by itself survive polynomial-size composition. The open part of milestone B for general circuits is now the dependence of
 the cancellation order on circuit size (C1286), a quantitative question rather than an unknown mechanism.
+
+## 149. Round 1289: search for a counterexample to C1282; non-smooth outer thresholds still cancel (computation); the last-crossing principle
+
+Goal: a polynomial-size monotone circuit with a large signed tail at kappa = Theta(log n). By R342-R345 the cancellation comes from
+averaging the threshold r over W, so a counterexample needs a threshold law that is NOT locally smooth in the coordinate that K moves.
+
+Candidate 1 (clique indicator at the critical density). Out of scope: at constant p' the k-clique indicator is nontrivial only for
+k ~ 2 log_(1/p') n, where it has no polynomial-size monotone circuit (Razborov, Alon-Boppana); for constant k it is identically 1 with
+high probability. Moreover for |K| >= k planting K already creates the clique, so this function is the planted-clique detector itself.
+
+Candidate 2 (count of high-degree vertices). g = [#{v : deg v >= d} >= s] (sorting networks; polynomial size). The outer threshold
+r = s - Z(W), Z(W) = number of vertices of degree >= d, has a Poisson-like law (consecutive ratio Theta(1), not 1 + o(1)), so the outer
+threshold is non-smooth. Computation (experiments/s41/r1289_count_of_high_degrees.py; n = 100, kappa = 6, v_0 = 5, 30000 samples, d one
+above the median of the s-th largest degree):
+    s = 2 (d = 61): Pr[tail != 0] = 0.04263, N E[tail] = -60.22 (se 48.3), N E|tail| = 777;
+    s = 4 (d = 59): Pr[tail != 0] = 0.05067, N E[tail] = 35.97 (se 60.5), N E|tail| = 1025.
+Both signed tails are within 1.3 standard errors of 0; the absolute tails are 16 to 17 standard errors from 0. No counterexample.
+Explanation (last-crossing principle). On {Z(W) = s - 1}, f(U) = OR_{x in U} [deg x + c_x(U) >= d], exactly the max-degree structure of
+R342 / R343, with the smooth inner threshold d - deg(x); on {Z(W) = s - j} f is a threshold-j combination of inner degree thresholds
+(R345, order lost per inner threshold, still smooth). The outer law only reweights these events; what averages out is the law of the
+threshold that the vertices of K actually cross. So non-smoothness must sit in the last crossing.
+
+Where a non-smooth last crossing could come from. (a) Symmetric (graph-property) g: every nontrivial monotone graph property has a
+sharp threshold of width O(log(1/eps)/log n) (Friedgut-Kalai 1996), improved to O(1/log^(2-gamma) n) (Bourgain-Kalai); sharpness says
+little about the local smoothness of the last crossing, so this is not a proof, but the natural candidates (degrees, subgraph counts,
+their thresholds) have smooth last crossings by local limit theorems. (b) Non-symmetric g supported on few vertices: covered by R324
+(repair mass small, no cancellation needed). (c) Arithmetic statistics (e.g. the number of edges modulo a structure made monotone by a
+threshold) are where to look next; a lattice-supported last crossing (all increments of the statistic divisible by q >= 2) would make
+the weights w_r vanish on every q-th r, and Lemma GEO with weights supported on a coset of qZ gives sum_r w_r A(m, r, s) at order
+(lambda_q - 1)^0 only if the sum over a coset of A(m, ., s) is nonzero: computing it is the next test (C1287).
+Literature: Friedgut and Kalai, Every monotone graph property has a sharp threshold, Proc. AMS 124 (1996) 2993-3002; Bourgain-Kalai
+improvement to O(1/log^(2-gamma) n) (as cited in Goel-Rai-Krishnamachari, random geometric graphs).
+
+Bearing. Direct: no counterexample to C1282 among the natural non-smooth candidates; the cancellation is governed by the last crossing
+(C1287 states it). A counterexample, if it exists, needs a last crossing with lattice or other arithmetic structure.
