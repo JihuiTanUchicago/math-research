@@ -817,3 +817,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1330: R370 -> R373 (NEWTON); C1282 (fixed |K|) <=> C1309; C1306 -> C1309; C1307 subsumed by C1309.
 
 - Round 1331: R373 + Janson -> R374 (consistency of C1309 for subgraph circuits).
+
+- Round 1332: R373 -> R375 (INC); C1310 + (H1)-type constant-clique bound -> C1309; monotonicity route F196 (circular via R372).

@@ -1178,3 +1178,6 @@ distribution functions). Section 181.
 
 ## F195 (round 1329): the flip bound as a route to milestone B' (Lemma FLIP, R371) is circular
 Lemma FLIP bounds the signed tail of every monotone circuit by (2|K|)^(v_0) Pr[flip]. But Pr[flip] differs from the density-matched planted advantage by C(kappa, 2)(1 - p) I / N (Russo), so (FLIP) is equivalent to (SPR) up to polylog factors, given regularity of I_q. The chain milestone B' <= (H1) + C1308 + ... therefore assumes its own target. R371 remains valid as an absolute bound. C1306 is again the non-circular route. Section 189.
+
+## F196 (round 1332): monotonicity of the clique-size profile as a route to C1309
+For monotone m the Newton error is sum_(l >= v_0) d_l + sum_(l < v_0) gamma_l d_l (Lemma INC, R375), with increments d_l >= 0 and |gamma_l| = O(k^(v_0 - 1)). Monotonicity alone gives |err| <= [a(k) - a(v_0 - 1)] + polylog [a(v_0 - 1) - a(0)]. The first term is the unmatched planted advantage (FLIP), equivalent to (SPR) up to polylog (R372), so the reduction is circular. Step profiles attain the bound. Cancellation must come from the scale of the profile in i (C1310), not from monotonicity. Section 192.

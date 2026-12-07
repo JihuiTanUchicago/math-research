@@ -7529,3 +7529,50 @@ Self-critique:
 1. The Gaussian local law for #K_s is used at precision far below 1/N in the tails of the window. A local limit theorem for subgraph counts at that precision is not proved (only the characteristic-function bounds of R358 to R361 for triangles).
 2. Only single-count thresholds. Circuits combining K_s counts with different s, or counts restricted to vertex subsets, could build profiles with steeper high-order differences. The degree-s polynomial structure still holds for each count, so MDIFF applies, but the joint law is needed.
 3. Observation 191.1 is an argument, not a theorem. Non-smooth jump-free profiles (oscillating a(i)) are not excluded, and no polynomial-size example has been tried.
+
+## 192. Round 1332 (item 75, round 8/10): monotone profiles: the increment form of the Newton error (Lemma INC, R375); monotonicity alone reduces C1309 only to FLIP (F196)
+
+Topic check: for monotone m the profile a(i) is nondecreasing, and the Newton error is a linear form in the increments with coefficient 1 on every increment at sizes >= v_0 and large alternating coefficients (polylog) below v_0. So monotonicity bounds the error by the planted advantage itself, which is FLIP and is circular by R372. Monotonicity gives no non-circular progress; the cancellation must come from smoothness of the profile at the scale of k, as in the count-statistic case.
+
+**Lemma INC (R375, PENDING AUDIT).** Let d_l = a(l) - a(l - 1), l = 1..k. Then
+    a(k) - P_(v_0 - 1)[a](k) = sum_(l >= v_0) d_l + sum_(1 <= l < v_0) gamma_l d_l,   gamma_l = 1 + sum_(i = l)^(v_0 - 1) beta_i,
+with beta_i = C(k, i)(-1)^(v_0 - i) C(k - i - 1, v_0 - i - 1) (the TAILF/NEWTON weights). Hence, for nondecreasing a,
+    |err| <= [a(k) - a(v_0 - 1)] + Gamma(k, v_0) [a(v_0 - 1) - a(0)],   Gamma = max_(l < v_0) |gamma_l| = O(k^(v_0 - 1)).
+Over nondecreasing a with a(k) - a(0) = delta, the maximum of |err| is delta max_l |gamma_l|, attained by a single step (linear programming over a cone: the extreme rays are steps).
+Proof. a(i) = a(0) + sum_(l <= i) d_l. The error is linear and vanishes on constants. Increment d_l enters a(k) with coefficient 1 and a(i), i < v_0, with coefficient [l <= i], so its coefficient is 1 + sum_(i >= l, i < v_0) beta_i. The extreme rays of the cone of nondecreasing sequences with fixed total increase are single steps. []
+
+Computation (experiments/s41/r1332_monotone_profiles.py).
+gamma_1..gamma_(v_0 - 1):
+- v_0 = 5, k = 16: 1365, -4459, 4901, -1819 (max 4901; 1266, 29855, 102921 at k = 12, 24, 32).
+- v_0 = 7, k = 16: 5005, -27027, 58773, -64427, 35673, -8007 (max 64427).
+Growth is of order k^(v_0 - 1)/(v_0 - 1)!, which is polylog.
+
+Examples at k = 16, v_0 = 5:
+
+| profile | delta | err |
+|---|---|---|
+| C(i, 2) | 120 | 0 |
+| step at 6 | 1 | 1 |
+| step at 3 | 1 | 4901 |
+| logistic (scale 3) | 0.87 | -0.71 |
+| Phi(C(i, 2)/40) | 0.50 | -0.47 |
+
+Smooth profiles cancel only when their scale in i is large compared with k. For count statistics this scale is (sigma / (1 - p))^(1/2), about n^(1/2) for edge counts, far above k = O(log n), which is why R357 and R374 work. A profile that is smooth only at scale O(k) gives err of the order of delta.
+
+F196 (recorded in FAILED_APPROACHES.md). Monotonicity of the profile as a route to C1309. By Lemma INC the only bound monotonicity gives is
+    |err| <= [a(k) - a(v_0 - 1)] + polylog [a(v_0 - 1) - a(0)].
+The first bracket is at most the unmatched planted advantage, which is FLIP, equivalent to (SPR) by R372. The second bracket is the advantage of planting a clique of constant size v_0 - 1. So the reduction is circular. The extremal (step) profiles show the bound is tight for monotone sequences in general. Excluding steps needs information about the circuit (no constant-size or Theta(log n)-size clique detection at constant density, R374), not monotonicity.
+
+What survives. Lemma INC isolates the two non-circular ingredients:
+- (i) a(v_0 - 1) - a(0) <= polylog (1 + I) / N. Planting a constant-size clique costs at most a constant number of edge pivotalities; this is a constant-size statement, (H1)-type.
+- (ii) cancellation between sum_(l >= v_0) d_l and the low-order extrapolation. This holds when the profile is smooth at a scale in i much larger than k.
+Conjecture C1310 (scale of the profile). For every polynomial-size monotone m at constant density, a(i) = G_m(i) + r(i) on 0 <= i <= C log n, where G_m extends to a function with |G_m^(j)| <= C_j (delta_m / s_m^j) for a scale s_m >= k (log n)^(C), delta_m = a(k) - a(0), and |r| <= polylog (1 + Delta I)/N. With C1310, the error is O(delta_m (k / s_m)^(v_0)) + polylog |r|. This is within the allowance once delta_m <= polylog (no bound on delta_m needed beyond 1) and s_m >= k N^(1/v_0) polylog. That form is weaker than (SPR) and non-circular, but it asks for a profile scale of N^(1/v_0), which needs v_0 >= 2 log N / log n of order 4 for edge-type scales n^(1/2). Consistent with the count-statistic results.
+
+Literature: extreme rays of monotone cones (standard convex geometry). For the scale condition, cf. the role of the 'width' of the threshold window in sharp-threshold theory (Friedgut-Kalai 1996; Bourgain's appendix to Friedgut 1999): a polynomial-size monotone property has threshold width at least about 1/log n in p, here translated into the clique-size variable. No direct reference.
+
+Bearing on P vs NP. Direct and clarifying: profile smoothness cannot come from monotonicity; it needs a scale statement about how fast a polynomial-size monotone circuit's acceptance probability can change as the planted clique grows. C1310 states that scale requirement. It is close in spirit to sharp-threshold width bounds, which is a known and non-circular kind of statement.
+
+Self-critique:
+1. C1310 asks for s_m >= k N^(1/v_0), which for v_0 = 5 is n^(0.4) log n. Edge-count profiles have s of about n^(1/2), but statistics with larger per-vertex effect (degree counts at a top vertex) have smaller s. Section 182's intermediate regime may sit exactly there.
+2. The analogy with threshold width is loose. Friedgut-Kalai bound the width in p for symmetric properties, whereas the clique-size variable moves a structured set of edges.
+3. Ingredient (i) is assumed (H1)-type but was not checked here for general circuits.

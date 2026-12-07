@@ -2701,3 +2701,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1330 (Claude, item 75 round 6/10): Lemma NEWTON (R373): the W-averaged signed tail equals a(|K|) minus the degree-(v_0 - 1) Newton extrapolation of the clique-size profile a(i); C1282 is equivalent to profile smoothness C1309 (non-circular, depth-free). Computation: signed tails consistent with 0 at n = 100..400. Section 190.
 
 - Round 1331 (Claude, item 75 round 7/10): K_s-count and K_s-detection circuits (s = 4, 5, 6) against profile smoothness C1309. Smooth profiles with Newton error far below the allowance at constant density (R374). Detection jumps occur only at sparse density or near the clique number, both excluded, so the constant-density mixture is essential. No F-entry. Section 191.
+
+- Round 1332 (Claude, item 75 round 8/10): Lemma INC (R375): the Newton error is linear in the profile increments with coefficient 1 above v_0 and polylog alternating coefficients below. Monotonicity reduces C1309 only to FLIP, so it is circular (F196). The non-circular remainder is the scale condition C1310 on the clique-size profile. Section 192.

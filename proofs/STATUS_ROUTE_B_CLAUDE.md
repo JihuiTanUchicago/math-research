@@ -3149,3 +3149,6 @@ Topic check: Lemma NEWTON (R373) makes the W-averaged signed tail exactly the Ne
 
 ## Round 1331 (item 75, round 7/10)
 Topic check: K_s-count circuits have smooth clique-size profiles at constant density, and K_s detection is constant there, so C1309 survives the natural jump candidates (R374). Jumps need sparse density, where the planted clique is easy, so the constant-density mixture is essential.
+
+## Round 1332 (item 75, round 8/10)
+Topic check: Lemma INC (R375) shows that monotonicity bounds the Newton error only by the planted advantage itself, which is circular (F196). The non-circular remainder is a scale condition on the clique-size profile (C1310), analogous to threshold-width bounds.
