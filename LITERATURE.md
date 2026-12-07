@@ -576,3 +576,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1344: pequalnp-proofs recheck (git fetch --depth=1): FETCH_HEAD 4db4bf9, unchanged; no bearing. Next recheck in round 1354.
 
 - Alweiss, R., Lovett, S., Wu, K. and Zhang, J., Improved bounds for the sunflower lemma, Ann. of Math. 194 (2021) 795-815; Rao, A., Coding for sunflowers, Discrete Analysis 2020:2. Cited in round 1345 (term counts of approximators at l of order log n).
+
+- Harnik, D. and Raz, R., Higher lower bounds on monotone size, STOC 2000; Cavalar, B. P. and Oliveira, I. C., Constant-depth circuits vs. monotone circuits, CCC 2023 (threshold gates and approximation). Cited in round 1346 (hybrid approximators).

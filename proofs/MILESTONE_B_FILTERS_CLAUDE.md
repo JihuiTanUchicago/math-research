@@ -8291,3 +8291,45 @@ Self-critique:
 1. The density bound p^(-C(4,2)) for X_i, i <= 4, is crude but harmless (a constant). A finer statement would use the actual likelihood ratio.
 2. eps_k is the error under the planted law at the single size k. The C1313 statement ranges over k in [t, (1+eps) t], so the requirement is uniform over that range.
 3. F200 assumes the approximator must satisfy C1313 through CID. An approximator with signed cancellations in its own window (not a DNF) could avoid CID's union bound, but no such family is known.
+
+## 207. Round 1346 (item 77, round 2/10): CID on the top window tolerates quasi-polynomially many terms (Lemma CIDW, R388); the bottleneck is approximation error at constant density, not term count (F201)
+
+Topic check: with fixed-size weights, CID's window bound tolerates ORs of up to L_max = 10^55 to 10^700 clique indicators at n = 1e4..1e12. That is far more than the n^(O(log log n)) terms of sunflower approximators at l = 2 log_(1/p) n (10^52 to 10^203), and less than C(n, t) for CLIQUE_t (10^70 to 10^770), which is where CLIQUE fails. So term count is not the obstruction. What blocks 'CID + robust sunflowers implies C1313' is the approximation error at constant density, already identified in F193: plucking or discarding changes gates on G(n, 1/2) with constant probability. A second block is that count-type circuits (edge majority) admit no clique-indicator or small-support DNF approximation at precision 1/N at all.
+
+**Lemma CIDW (R388, PENDING AUDIT).** Let D be an OR of L clique indicators [X_j] (arbitrary sizes), planted size k, v_c as in R385. Then
+    |window(D)| <= L sum_(v > v_c) B_v [k]_v/[n]_v,   B_v = max_(x >= v) C(x, v) p^(C(x,2) - C(v,2)),
+(Section 113's missing-set argument with the weights Pr[V' subset K] = [|V'|]... replaced by the fixed-size weights [k]_v/[n]_v, restricted to missing sets spanning more than v_c vertices). [Note: CID is a one-sided bound on missing sets and the window is a signed Fourier quantity; the transfer uses that, for an OR of clique indicators, the planted acceptance increment from missing sets spanning v vertices dominates |c_v [k]_v/[n]_v| summed over v > v_c. That holds up to the low/high regrouping issue left open in Section 113 ('the two groupings agree up to negligible terms').]
+
+Computation (experiments/s41/r1346_cid_window.py; p = 1/2, k = t, x up to 6t, polylog = (ln n)^8):
+
+| n | t | v_c | log10 L_max (window CID) | log10 L, sunflower at l = 2 log_2 n | log10 C(n, t) (CLIQUE_t) |
+|---|---|---|---|---|---|
+| 1e4 | 23 | 18 | 55.0 | 51.6 | 69.6 |
+| 1e6 | 35 | 30 | 144.8 | 86.4 | 170.0 |
+| 1e9 | 54 | 48 | 364.5 | 142.8 | 414.6 |
+| 1e12 | 73 | 67 | 700.3 | 202.7 | 770.4 |
+
+Reading the table:
+- L_max is about n^(0.9 t), a quasi-polynomial n^(Theta(log n)) with a large constant. Sunflower approximators at l = 2 log_(1/p) n fit under it with room growing with n.
+- CLIQUE_t exceeds it by 10^15 to 10^70. As CID's remark in Section 113 says, the obstruction for CLIQUE is the number of terms.
+
+F201 (recorded in FAILED_APPROACHES.md). 'CID on the window + robust-sunflower approximators' as a proof of C1313. Term counts are fine (CIDW), but two independent obstructions remain at constant density:
+- (a) Per-gate approximation error is constant at p' = 1/2 (F193): plucking a sunflower or discarding a term of size l + 1 changes a gate on the null law with probability bounded below. Lemma WERR needs total error polylog/N.
+- (b) Count-type gates are not approximable by ORs of clique indicators, or of small-support monomials, at precision 1/N under G(n, 1/2): the edge-count majority accepts sets of about N/2 arbitrary pairs. Their window mass is small for a different reason, cancellation of low-span Fourier mass (PROJ, R382; VSPEC, R383).
+So the approximator family must be hybrid: clique-indicator parts, whose window is controlled by CIDW, plus count-threshold parts, whose window is controlled by low span. This is the structure of C1305 (Section 180), now with a precise window criterion.
+
+**Conjecture C1314 (hybrid approximation at precision 1/N).** Every monotone circuit m of size N^(O(1)) agrees, except with probability polylog/N under both G(n, p') and the planted law at size k in [t, (1 + epsilon) t], with a function A = H(D_1, ..., D_a, G_1, ..., G_b), where:
+- H is a monotone combination;
+- the D_i are ORs of at most n^(0.8 t) clique indicators;
+- the G_j are thresholds of count statistics with monomials of bounded vertex span;
+- the window mass of A is bounded by CIDW for the D-parts plus Corollary CS for the G-parts, which requires H to preserve these bounds (open: composition, as in Section 187).
+With WERR (R387), C1314 implies C1313.
+
+Literature: as in Section 206; for hybrid (threshold plus DNF) approximators, cf. the monotone threshold-circuit lower bounds via approximation (Harnik-Raz 2000; Cavalar-Oliveira 2023, monotone circuit lower bounds with threshold gates). No reference achieves precision 1/N at constant density.
+
+Bearing on P vs NP. Direct and clarifying: the approximation-method route to C1313 is not blocked by term counts (quasi-polynomial is allowed on the window). It is blocked by the constant-density error of sunflower plucking and by counting gates. Both point to hybrid approximators (C1314), the same structure as C1305, now with explicit window criteria.
+
+Self-critique:
+1. CIDW transfers a one-sided missing-set bound to the signed window. The bracketed caveat (regrouping between missing sets and U-layers) is exactly the gap Section 113 left open, so CIDW is conditional on it.
+2. The sunflower term count (l log l)^l is a heuristic scale for one approximator level. Composite approximators through s gates may need larger l, and term counts compound.
+3. C1314 is close to C1305, which item 74 already found hard (F194: unbounded activity). The window criterion does not obviously help with the composition of count-threshold parts through H.

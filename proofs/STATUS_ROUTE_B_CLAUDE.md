@@ -3191,3 +3191,6 @@ Topic check: items 75-76 reduce the route to C1313, the high-layer conjecture of
 
 ## Round 1345 (item 77, round 1/10)
 Topic check: the window mass of m - A is controlled by approximation errors at precision polylog/N under both laws (Lemma WERR, R387), so localizing to the top window does not relax the approximation requirement (F200). The open question becomes whether CID's window bound survives the quasi-polynomially many terms that sunflower-based approximators have at l of order log n.
+
+## Round 1346 (item 77, round 2/10)
+Topic check: on the top window CID tolerates quasi-polynomially many clique-indicator terms (R388), so term count is not what blocks the approximation route. The blocks are constant per-gate error at constant density (F193) and counting gates, which have no DNF approximation (F201). The route needs hybrid approximators (C1314), the C1305 structure with explicit window criteria.

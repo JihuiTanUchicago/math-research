@@ -1193,3 +1193,6 @@ Lemma VSPEC (R383) with Cauchy-Schwarz gives |E Tail| <= sum_v sqrt(W_v) p^(-C(v
 
 ## F200 (round 1345): the top-window form of C1313 as a relaxation of the approximation requirement
 By Lemma WERR (R387) the window mass of m - A is controlled by Pr[m != A] under the planted law at size k and under the null (times O(k^4)), at the same precision polylog/N as Section 112's requirement (i). Naive interpolation over the window amplifies errors by N to 10^4 N. The approximation method therefore still needs l >= C log n, where approximator terms are clique-sized (F179). Section 206.
+
+## F201 (round 1346): CID on the top window plus robust-sunflower approximators as a proof of C1313
+Window CID (R388) tolerates up to about n^(0.9 t) clique-indicator terms, more than sunflower approximators need at l = 2 log_(1/p) n, so term count is not the obstruction (CLIQUE_t, with C(n,t) terms, fails there). The obstructions are (a) constant per-gate error of plucking at p' = 1/2 (F193) and (b) count-type gates (edge majority), which have no clique-indicator or small-support DNF approximation at precision 1/N. Hybrid approximators (C1314) are needed. Section 207.
