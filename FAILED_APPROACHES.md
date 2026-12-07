@@ -1248,3 +1248,7 @@ Random spread families (RANDF, R413) of (1/2) ln(1/beta) p^(-C(l,2)) l-sets have
 - Round 1373: no new failed approach (item 79 synthesis lists F207-F212).
 
 - Round 1374: no new failed approach.
+
+
+## F213 (round 1375): Shapley charges are nonnegative, so their absolute sum equals the total (R416 observation)
+False in general: in an OR remainder a gate with small advantage and high probability gets a negative charge (closed form phi_i = (E_Y - E_X)[g_i/(1 + N_(-i))], first-order criterion R417). Instance n = 60, two signal gates plus eight null-ish edge-OR gates: sum |phi| = 0.0325 while the total is about 0. Lesson: bound context-weighted input advantages (2 sum a_i I_i), not the total. Section 236.

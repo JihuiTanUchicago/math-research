@@ -3278,3 +3278,6 @@ Topic check: item 79 closed the classical one-sided approximation method at thre
 
 ## Round 1374 (item 79 closing round)
 Topic check: averaging the differential charges over all replacement orders (Shapley charges) gives an order-independent decomposition that sums exactly to the total, and on the tested OR-of-ANDs instance every charge is nonnegative, so nothing is lost to cancellation (R416). Item 79 is closed with the one-sided approximation method excluded at threshold density; item 80 pursues the Shapley-form global budget C1321'.
+
+## Round 1375 (item 80, round 1/10)
+Topic check: on OR and AND remainders the Shapley charge of a gate is the planted-minus-null expectation of its share of the active gates (R417), so low-advantage gates that are often on receive negative charges and the absolute sum can far exceed the total (F213). The global budget C1321' must therefore bound context-weighted input advantages, which control the absolute Shapley sum to first order.

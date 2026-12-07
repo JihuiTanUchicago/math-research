@@ -637,3 +637,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1373: no new reference.
 
 - Round 1374: Shapley value (cooperative game theory, standard) used for order-averaged charges; pequalnp FETCH_HEAD 4db4bf9 unchanged; no new reference.
+
+- Round 1375: no new reference (Shapley value as in round 1374).

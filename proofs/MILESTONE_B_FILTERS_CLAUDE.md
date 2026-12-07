@@ -9533,3 +9533,36 @@ Self-critique:
 1. The Shapley charges were nonnegative on one instance with OR-type remainder; for AND-type remainders the opposite-sign remainder advantage could make individual Shapley charges negative, and then the absolute sum exceeds the total.
 2. Shapley charges cost 2^(J-1) events per gate; for circuits of size n^(ln n) they are a definition, not a computable certificate, and any bound must come from structure.
 3. The consistency check counted registry entries; it did not re-read their content against the proof sections.
+
+
+## Section 236 (round 1375, item 80 round 1/10): closed forms of Shapley charges, a first-order sign criterion, and credit stealing (R417, F213)
+
+Lemma SHF (R417, proved). (i) OR shape: m = OR_j g_j with every approximator 0. Replacing gate i when the set S of gates still unreplaced after it is given contributes (E_Y - E_X)[g_i AND NOT OR_S g_j]; averaging over orders is averaging over S with each other gate included independently with probability t, t uniform on [0,1]. Hence
+  phi_i = (E_Y - E_X)[ g_i Int_0^1 prod_(j != i)(1 - t g_j) dt ] = (E_Y - E_X)[ g_i/(1 + N_(-i)) ] = (E_Y - E_X)[ g_i/N ; N >= 1 ],
+with N = sum_j g_j: each gate gets the fraction of the OR's value it shares with the other active gates. (ii) AND shape: m = AND_j g_j with every approximator 1:
+  phi_i = -(E_Y - E_X)[ (1 - g_i)/(1 + Z_(-i)) ],  Z = sum_j (1 - g_j).
+(iii) Sign criterion, first order, for independent gates: if under X the g_j are independent with means q_j and under Y independent with means q_j + a_j (a_j small), then in the OR shape
+  phi_i = a_i I_i - q_i sum_(j != i) a_j K_ij + O(a^2),  I_i = Int_0^1 prod_(j != i)(1 - t q_j) dt,  K_ij = Int_0^1 t prod_(l != i, j)(1 - t q_l) dt,
+so phi_i >= 0 iff a_i I_i >= q_i sum_j a_j K_ij: a gate is charged negatively when its own advantage is small compared with q_i times the others' advantages (it 'steals credit' from them by often being on as well). For equal gates the two terms combine by parts to phi_i = a (1 - q)^(J-1) >= 0. In general sum_i |phi_i| = 2 sum_i phi_i^+ - (adv(m) - adv(A~)) <= 2 sum_i a_i I_i - (adv(m) - adv(A~)) to first order, i.e. never more than twice the context-weighted input advantages.
+
+Computation (experiments/s41/r1375_shapley_formula.py; R415 instance n = 60, k = 6, threshold density; 2 signal gates (AND of spread triangle ORs) and J_null null-ish gates (ORs of a few random edges, tiny advantage, P_X about q); M = 40000 per law, standard error of a difference 0.0035):
+
+| setting | shape | phi (signal; null) | sum phi = total | sum |phi| |
+|---|---|---|---|---|
+| J_null = 2, q = 0.5 | OR | +0.0238, +0.0238; -0.0106, -0.0137 | 0.0233 | 0.0719 |
+| J_null = 2, q = 0.5 | AND | +0.0111, +0.0121; -0.0026, -0.0064 | 0.0142 | 0.0322 |
+| J_null = 8, q = 0.7 | OR | +0.0080, +0.0083; eight in [-0.0033, -0.0010] | 0.0000 | 0.0325 |
+| J_null = 8, q = 0.7 | AND | +0.0059, +0.0071; mostly negative | 0.0044 | 0.0225 |
+
+The closed form agrees exactly with the subset-sum definition of R416 (OR shape, J = 4: identical to four decimals, same samples).
+
+F213 (recorded in FAILED_APPROACHES.md). The observation of R416 that Shapley charges are nonnegative, so that sum |phi| equals the total, is not general: gates with small advantage and high probability receive negative charges (credit stealing), and sum |phi| can exceed the total by an unbounded factor (0.0325 against a total indistinguishable from 0 when the OR is almost surely 1). Lesson: an order-independent decomposition does not by itself avoid cancellation; the bound must be of the form sum |phi| <= 2 sum_i a_i I_i (context-weighted input advantages), which is what C1321' should target.
+
+Refined C1321' (statement unchanged, target clarified): bound sum_g a_g I_g, where a_g is the advantage of the inputs at g (after approximation) and I_g = E[1/(1 + N_(-g))] (or its AND analogue) is the context factor of g in its remainder, by (log n)^(-C) for circuits of size n^(ln n); R417 shows this controls sum |phi_g| to first order in the independent case.
+
+Bearing on P vs NP. Clarifying: gives the exact form of the order-independent charges on the two basic remainder shapes and the quantity (context-weighted input advantage) that a global budget must control; rules out the hope that Shapley charges are automatically nonnegative.
+
+Self-critique:
+1. The sign criterion and the bound sum |phi| <= 2 sum a_i I_i are first order and for independent gates; the planted law correlates gates (they share the clique), so second-order terms are not controlled.
+2. The null-ish gates (ORs of a few edges) are artificial; whether natural approximator gates at threshold density can steal credit at a significant scale was not tested.
+3. Only depth-2 shapes were treated; for deeper circuits the remainder is neither an OR nor an AND of the gate, and no closed form was given.
