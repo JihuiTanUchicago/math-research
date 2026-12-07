@@ -2139,3 +2139,74 @@ sentence, Section 192), one GAP in a heuristic (Observation 196.1), seven MINOR;
 A later pass should look at: whether later rounds quote the false width sentence or Observation 196.1 with 'polylog';
 whether the author adopts VJUNTA'; rerun r1330 and r1333 B on other seeds when numpy is available; local limit law for
 subgraph counts at precision below 1/N (Self-critique 1 of Section 191) is unproved and used by R374.
+
+## Pass of run 93 (2026-12-07): Sections 197 to 204 (rounds 1337 to 1343), Section 205 read
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 18c08b8 (Sections 197 to 204); Section 205 (commit 5776043,
+status table, no new mathematics) arrived during the run and was read. Scripts of the author read: r1340_vspec.py,
+r1342_layers.py, r1343_dnf_window.py. mpmath is not installed in this run; numpy is.
+
+Scope actually checked.
+- Line by line: Lemma PROJ (199), Lemma VSPEC and Corollary CS (200), F199, C1312 (200, 201), Lemma LAYERS and C1313 (202),
+  the relations of Section 203, the chain of Section 204.
+- Read for consistency only, tables NOT recomputed: Sections 197 (R380), 198 (R381), computation of 199, parts A and B of 201,
+  DNF columns of 203. These are model computations (Poisson / Gaussian), stated as observations.
+- Not checked: the claim of Section 201 (1) that no weak-detection regime is useful (it rests on T of order N / tau from R295,
+  not reopened); items (i), (ii) of Section 202 (transfer of PL1/WR and RV to fixed-size weights), stated as a sketch.
+
+Findings by statement.
+- Lemma PROJ (R382): OK. m-hat({e}) = sqrt(p q) d_e mu, so the level-one weight is p q sum (d_e mu)^2; Russo's formula holds
+  for every function; Cauchy-Schwarz over N pairs. The consequence divides the STAR formula by sigma: the constant
+  sqrt((1 - p)/p) N^(-1/2) is right. No monotonicity is needed for the variance bound.
+- Lemma VSPEC (R383): OK. chi_e = r on a planted pair; Pr[V(S) inside V_i] = [i]_v / [n]_v; interpolation of [i]_v.
+  Spans v = 1 do not occur. Verified exactly for arbitrary real and arbitrary Boolean functions on 5 vertices.
+- Corollary CS: Cauchy-Schwarz step OK (sum over S spanning v vertices of r^(2|S|) <= C(n, v) p^(-C(v,2))).
+  MINOR: 'log T_v is convex' is false in the last two or three layers; exact identity T_v = C(k, v) / sqrt(E #K_v), so
+  T_k^2 = 1 / E #K_k; interior maximum exceeds the end points by at most e^1.6 on the grid tested. The asymptotics of
+  T_(v_0) and T_k and the table are right (k = int(c log_(1/p) n)).
+- C1312 (200, 201): GAP in the constant: the lower limit omega - C of the sum must depend on C' (on k / t), because T_v contains
+  C(k, v). Repaired by Lemma LAYERS'.
+- Section 201 (a): MINOR, 'iff' should be 'if'.
+- Lemma LAYERS (R385): ERROR in the statement for fixed epsilon > 0. v_c <= t - 1 for every k >= t (T_t >= sqrt(n)), so the
+  window has at least k - t + 1 layers, of order epsilon log n at k = (1 + epsilon) t; the lemma claims O(log log n).
+  Counterexample from the author's own table: p = 1/2, n = 1e12, t = 73, k = 81: window 66..81, 16 layers; and at
+  n = 1e96, k = 688 = 1.1 t: 71 layers, log log n = 5.4. Step 2 of the sketch: the expansion of log T_v is off by a term of
+  order v ln k (MINOR; conclusion for k = t + O(1) right, and even O(1)). Repair: auditor Lemma LAYERS' (complete proof in the
+  Auditor revision of run 93 in the proof file): t - C_1(p, epsilon) <= v_c <= t - 1, C_1 = ceil(2 (1 + epsilon) ln 4 / ln(1/p)) + 7.
+  Proof ingredients: T_v^2 = C(k, v)^2 / E_v; log-concavity of E_v; b^(t-1) >= n^2 / t^2 from E_t <= 1/n; E_(t-1) > 1/n.
+- C1313, Section 203 (C1313 + LAYERS implies C1252 at the B' scale), Section 204 chain, Section 205 summary: valid as written
+  only for k <= t + O(log log n); for k up to (1 + epsilon) t the window must be v > t - C_1. Since k = t suffices for the
+  route (Section 201 (b)), nothing downstream breaks.
+- R386: MINOR, 0.652 / 0.633 are artefacts of the Poisson model at s = k (true value 1).
+- R381: MINOR, three notations for the small parameter; (rk/n)^j is the one that follows from Lambda(i).
+- R380, R384: no finding in the hand statements.
+
+Tests (python3 audits/scripts/audit_r1337_r1343_proj_vspec_layers.py, about 7 s):
+
+```
+vspec: 270 cases (6 functions x 3 values of p x all v0 <= k <= 5), max |direct - formula| = 0 (exact arithmetic)
+vspec: Cauchy-Schwarz c_v^2 <= C(n,v) W_v p^(-C(v,2)) for all v: True
+proj: Var >= p q sum (d_e mu)^2 >= p q mu'^2 / N holds exactly in 24 cases (n = 5); Russo checked; min Var / last = 1.119
+window: n=1e+04 k=23 v_c=18 s=23: Lambda(0)=2.606e-07 Lambda(k)=1.0562; Poisson a(k)=0.6522, window mass (Poisson model)=0.6522; with a(i) = 1 for i >= s: 1.0000
+window: n=1e+04 k=23 v_c=18 s=22: Lambda(0)=2.519e-03 Lambda(k)=24.2475; Poisson a(k)=1.0000, window mass (Poisson model)=0.9974; with a(i) = 1 for i >= s: 0.9974
+window: n=1e+06 k=35 v_c=30 s=35: Lambda(0)=7.459e-10 Lambda(k)=1.0020; Poisson a(k)=0.6329, window mass (Poisson model)=0.6329; with a(i) = 1 for i >= s: 1.0000
+window: n=1e+06 k=35 v_c=30 s=34: Lambda(0)=4.485e-04 Lambda(k)=35.0698; Poisson a(k)=1.0000, window mass (Poisson model)=0.9996; with a(i) = 1 for i >= s: 0.9996
+tv: identity T_v = C(k,v) / sqrt(E #K_v): mismatches = 0
+tv: second differences of log T_v (negative = not convex), last layers:
+   n=1e+06 p=0.5 k=39: second difference negative at v = [36, 37]
+   n=1e+06 p=0.5 k=29: second difference negative at v = [26, 27]
+   n=1e+09 p=0.6 k=60: second difference negative at v = [56, 57, 58]
+tv: max over a grid of log(max_v T_v / max(T_v0, T_k)) = 1.5849 at (p, n, k, v0, argmax) = (0.8, 1000, 39, 4, 36)
+```
+
+Part 'layers' reproduces the seven rows of the table of Section 202 exactly (t, 'decreasing up to', v_c) and prints t - v_c
+and k - v_c for p = 0.5, 0.6, n = 1e6 .. 1e96, epsilon = 0 .. 0.5: t - v_c is between 5 and 14 in all 50 rows, k - v_c is
+k - t plus that (for example p = 0.5, n = 1e96: t = 625; epsilon = 0: v_c = 619; epsilon = 0.1: k = 688, v_c = 617;
+epsilon = 0.5: k = 938, v_c = 613). Part 'tv' reproduces the seven rows of the table of Section 200.
+Pitfall met: lgamma(n + 1) - lgamma(n - v + 1) loses all precision for n >= 1e12; use sum of log(n - j).
+
+Verdict. R382, R383: second AI audit: no gap found. R385: second AI audit: gap repaired (statement false for fixed
+epsilon > 0; Lemma LAYERS'). R380, R381, R384, R386: observations, hand statements no gap found, model tables not recomputed.
+One ERROR, one GAP (constant in C1312), five MINOR. A later pass should look at: items (i), (ii) of Section 202 (do PL1/WR and
+RV really transfer to fixed-size weights with density matching: this is the unchecked part of R385); the weak-detection claim
+of Section 201; the tables of 197, 198, 199, 201 with a decimal reimplementation.

@@ -7856,6 +7856,7 @@ Tests: python3 audits/scripts/audit_r1330_r1336_newton_inc_star_vjunta.py (about
 ## 198. Round 1338 (item 76, round 4/10): ORs of subset clique events (computation, R381): the per-hit steepness 2^(C(j,2)) is paid by the multi-hit probability (rt/n)^j
 
 Topic check: ORs of rare clique events [S_j contains K_r], at constant probability and polynomial size, keep the Newton ratio small: at most 4.0 at v_0 = 5 (n = 200) and below 0.33 for n >= 1000, decaying in n. Planting j vertices of S_j at once multiplies the chance of a K_r by 2^(C(j,2)), but j planted vertices land in the same t-set with probability about (kt/n)^j. The degree->= v_0 part of the profile is therefore of relative size (r/n)^(v_0) 2^(C(v_0,2)), a constant times n^(-v_0): the VJUNTA mechanism. No F-entry.
+    [Auditor, run 93: MINOR. Three different small parameters are written for the same quantity: (rt/n)^j in the section title, (kt/n)^j and (r/n)^(v_0) in this paragraph, (rk/n)^(v_0) in R381. From the formula for Lambda(i) the degree-j part is C(t, j) [i]_j / [n]_j times C(t - j, r - j) / C(t, r), of order (r i / n)^j / j!, so (rk/n)^j of R381 is the right one. Sections 197 and 198 were read for consistency only; their tables (mpmath, Poisson model) were not recomputed in run 93.]
 
 Construction. m = OR_(j <= M) [S_j contains K_r], S_j uniform t-subsets, M = ln 2 / (C(t, r) 2^(-C(r,2))) (Pr[m] about 1/2 in the Poisson model). r is the largest value with M <= n^2. The circuit size is about M C(t, r) = ln 2 * 2^(C(r,2)), polynomial iff r = O(sqrt(log n)). Poisson model:
     Lambda(i) = M E_rr[ sum_j C(rr, j) C(t - rr, r - j) p^(C(r,2) - C(j,2)) ],   rr = |V_i cap S_j| ~ Hypergeom(n, t, i).
@@ -7960,6 +7961,7 @@ Computation (experiments/s41/r1340_vspec.py; exhaustive, n = 7, all 2^21 graphs,
 **Corollary CS (R383 continued).** With W_v = sum_(|V(S)| = v) m-hat(S)^2 <= Var(m) <= 1/4 and Cauchy-Schwarz over the at most C(n, v) 2^(C(v,2)) sets S spanning v vertices (sum of r^(2|S|) over S subset E(U) equals p^(-C(v,2))):
     |E[Tail_(v_0) | |K| = k]| <= sum_(v = v_0)^(k) sqrt(W_v) T_v,   T_v = p^(-C(v,2)/2) [k]_v / sqrt(v! [n]_v).
 log T_v is convex in v, so the sum is controlled by its endpoints:
+    [Auditor, run 93: MINOR. log T_v is not convex on the whole range: T_v = C(k, v) / sqrt(E #K_v) exactly (E #K_v = C(n, v) p^(C(v,2))), a log-concave factor times a log-convex one, and the second difference of log T_v is negative in the last two or three layers below k (v = 36, 37 for n = 1e6, k = 39, p = 1/2). The conclusion survives with a constant: on a grid of (p, n, k) the interior maximum exceeds max(T_(v_0), T_k) by a factor at most e^1.6. Note also T_k^2 = 1 / E #K_k, so 'T_k < 1 iff k is below the clique number' is exact, and the bound is the chi-square bound for the planted law.]
 - T_(v_0) = O_(v_0, p)(k^(v_0) n^(-v_0/2)), which is polylog/N for v_0 = 4 and o(1/N) for v_0 >= 5;
 - log T_k = k [ (k/4) ln(1/p) + (1/2) ln k - 1/2 - (1/2) ln n ] (1 + o(1)), which is negative iff k < 2 log_(1/p) n - 2 log_(1/p) k + O(1), i.e. k below the clique number omega(n, p) of G(n, p) (Matula; Bollobas-Erdos).
 Hence for k <= omega(n, p) - C, with C a large constant, the averaged signed tail is O(k^(v_0) n^(-v_0/2)) for every Boolean function m, with no size, depth or monotonicity assumption. Numerics (same script; v_0 = 4):
@@ -7981,6 +7983,7 @@ F199 (recorded in FAILED_APPROACHES.md). VSPEC with Cauchy-Schwarz as a proof of
 **Conjecture C1312 (high-span spectrum of polynomial-size monotone circuits).** For every monotone circuit m of size N^(O(1)), every p in the mixture range and every k with omega(n, p) - C <= k <= C' log n,
     | sum_(v = omega(n,p) - C)^(k) c_v(m) [k]_v / [n]_v | <= polylog (1 + Delta I(m)) / N.
 With VSPEC and Corollary CS (for v < omega - C), C1312 is equivalent to C1282 (averaged form), hence to C1309. It supersedes C1306, C1307, C1310 and C1311 as the precise remaining statement: all statistics tested in items 75-76 (counts, degrees, subset events, compositions) live on spans far below omega and are covered unconditionally by Corollary CS. Interpretation: c_v at v of about 2 log n is the signed Fourier mass of m on edge sets spanning a clique-sized vertex set. A circuit detecting cliques of size omega has this mass of order 1, as the CLIQUE function does; polynomial-size monotone circuits should not (Razborov 1985; Alon-Boppana 1987; Rossman 2014 in the average case). C1312 is a Fourier-analytic form of average-case monotone clique hardness, now localized at spans of order 2 log n, at precision polylog/N.
+    [Auditor, run 93: GAP in the constant, repaired by auditor Lemma LAYERS' (Auditor revision of run 93). T_v depends on k through C(k, v): for k up to C' log n the layers v < omega - C are below polylog / N only if C is taken large in terms of C' (C = C_1(p, epsilon) with (1 + epsilon) t(n, p) >= C' log n). With the same C for all C' the middle layers are not covered.]
 
 Literature:
 - O'Donnell, R., Analysis of Boolean Functions (Cambridge 2014), Ch. 8 (p-biased Fourier analysis);
@@ -8001,6 +8004,7 @@ Topic check: R295 needs a function f that separates the null law from the plante
 
 (1) Regime of the route. R295 (Lemma SLC): if f = J mod 2 separates mu_X, mu_Y with error eta, then sum_i |E_Y m_i - E_X m_i| >= 1 - 2 eta, so some slice has advantage >= (1 - 2 eta)/T. The slices of a circuit for f each need advantage <= tau/N for the contradiction, and f itself must have constant advantage 1 - 2 eta. In C1228/C1229 the planted law is G(n, p') + planted K_k with fixed k = Theta(log n). A test of constant advantage exists iff k >= omega(n, p) + 1 up to o(1) terms: below omega, G(n, p) already contains cliques of size k w.h.p. and the planted law is contiguous to the null. The vertex-moment expansion's K ~ Bin(n, kappa/n) is a device inside the analysis of the slices; to represent the route's planted K_k it must put its mass at sizes >= omega. Precise kappa ranges, at p = 1/2:
 - (a) Corollary CS proves C1282 for all functions iff Pr[|K| >= omega - C] <= polylog/N. For |K| ~ Poisson(kappa) this means kappa <= 0.6 ln n (Section 200). There the route is vacuous: f cannot separate.
+    [Auditor, run 93: MINOR. Only 'if' is proved; Corollary CS is an upper bound and says nothing when it is large.]
 - (b) The route needs the planted size at k >= omega + 1, i.e. kappa >= (2 + o(1)) log2 n if Bin(n, kappa/n) is used, or the fixed-size planted K_k of C1229. There C1282 reduces exactly to C1312.
 - No intermediate regime is useful: weak detection (advantage o(1)) gives slice advantages o(1)/T, which is no contradiction with tau/N, because T is of order N/tau.
 
@@ -8070,13 +8074,16 @@ For comparison, Lemma RV's range c log n / log log n is 4.1 to 8.3 here.
 **Lemma LAYERS (R385, PENDING AUDIT).** Let the planted law be G(n, p') + K_k, K a uniform k-set with t(n, p) <= k <= (1 + epsilon) t(n, p), density matched, and v_0 = 5. For every Boolean m the averaged planted defect splits as
     [layers v <= 2: PL1/WR] + [v = 3, 4: (H1)/RV, polylog/N] + [5 <= v <= v_c: Corollary CS, <= k (ln n)^8 / N] + [v_c < v <= k: top window],
 with v_c >= k - C(p, epsilon) log log n. The last bracket is sum_(v = v_c + 1)^(k) c_v(m) [k]_v/[n]_v. Its size for CLIQUE_k is about 1 (R384).
+    [Auditor, run 93: ERROR in this bound for fixed epsilon > 0 (second AI audit). For v <= t, T_v increases with k, and T_t >= (E #K_t)^(-1/2) >= sqrt(n), so v_c <= t - 1 for every k >= t: the window has at least k - t + 1 layers, which is of order epsilon log n when k = (1 + epsilon) t, not O(log log n). The author's own table shows it (k = 81, t = 73: 16 layers; k = 107, t = 97: 19 layers); at n = 1e96, p = 1/2, k = 1.1 t the window has 71 layers against log log n = 5.4. Correct statement, proved in the Auditor revision of run 93 (Lemma LAYERS'): t - C_1(p, epsilon) <= v_c <= t - 1, so the window width is between k - t + 1 and k - t + C_1; it is O(1) (better than O(log log n)) for k = t + O(1). The splitting into four brackets is not affected, only the location of v_c.]
 Proof sketch.
 1. The first three brackets are R311/R312, PL1/WR and Corollary CS, with the fixed-size weights of (i) and (ii).
 2. For v_c: on the increasing branch, log T_v = v[(v - 1)/4 ln(1/p) + (1/2) ln k - (1/2)(ln v - 1) - (1/2) ln n] + o(v). Setting it equal to ln((ln n)^8/N) = -2 ln n + 8 ln ln n gives v_c = k - O(log_(1/p) log n) when k = t(n, p) + O(1), using t(n, p) = 2 log_(1/p) n - 2 log_(1/p) log_(1/p) n + O(1).
+    [Auditor, run 93: MINOR. The displayed expansion of log T_v is off by a term of order v ln k (ln [k]_v is v ln k for v << k and k ln k - k at v = k, not (v/2) ln k), so it is not correct to o(v); the conclusion for k = t + O(1) is right and in fact v_c = k - O(1). A complete proof that does not use the expansion is Lemma LAYERS' in the Auditor revision of run 93.]
 3. The table confirms that the window width is 5 to 6 at k = t and grows linearly in k - t. []
 
 **Conjecture C1313 (top-window form of C1312).** For every polynomial-size monotone circuit m, p in the mixture range and t(n, p) <= k <= (1 + epsilon) t(n, p),
     | sum_(v = v_c + 1)^(k) c_v(m) [k]_v / [n]_v | <= polylog (1 + Delta I(m)) / N,   v_c = k - C log log n.
+    [Auditor, run 93: With v_c = k - C log log n and k up to (1 + epsilon) t, the layers t - C_1 < v <= k - C log log n are covered neither by LAYERS nor by this conjecture, so 'with LAYERS ... it gives milestone B'' holds only for k <= t + O(log log n). Either restrict C1313 to that range (k = t suffices for the route by Section 201 (b)), or put the lower limit of the sum at v = t - C_1(p, epsilon) + 1; the window then has k - t + O(1) layers.]
 With LAYERS, (H1), R295, R337 and R364 it gives milestone B'. It concerns only the signed Fourier mass of m on edge sets spanning between k - C log log n and k vertices, i.e. on near-complete spans of the planted clique.
 
 Literature: as in Sections 111 and 200. For the window form, cf. the 'top layers' of the sunflower/approximation analyses (Razborov; Rossman 2014 works with near-clique-sized structures). No reference bounds the signed spectrum on near-clique spans.
@@ -8098,6 +8105,7 @@ Comparison:
 - Relations:
   - C1252 at the B' scale implies C1313, since the window lies inside the high layers.
   - C1313 + LAYERS (R385) implies C1252 at the B' scale for fixed k, since the layers between c log n / log log n and v_c are bounded for every function by Corollary CS.
+    [Auditor, run 93: Valid for k <= t + O(log log n), or for all k <= (1 + epsilon) t with the corrected window v > t - C_1(p, epsilon); see the note on Lemma LAYERS.]
   - So C1313 <=> C1252 (B' scale, fixed k), modulo R385.
 - The gain of item 76 is therefore a proof (pending audit) that the middle layers are not where the difficulty lies, not a weaker target.
 - MONL (R313) transfers directly: a monomial with vertex support X has no layers above |X|, so monomials of support < v_c contribute nothing to the window.
@@ -8116,6 +8124,7 @@ Computation (experiments/s41/r1343_dnf_window.py; mpmath, 400 digits; Poisson mo
 | 1e6 | 35 | 30 | 33 | 5.2e-147 | 5.2e-135 | 1.3e-57 (a(0) about 1) |
 
 For s <= t - 2, CLIQUE_s is already 1 on the null graph (a(0) of about 1), so it has no window mass. Only s in {t - 1, t} gives the order-1 window mass that detection requires.
+    [Auditor, run 93: MINOR. The values 0.652 and 0.633 for s = t = k are artefacts of the Poisson model, which gives a-bar(k) = 1 - exp(-Lambda(k)) with Lambda(k) = 1.06 and 1.00, although CLIQUE_s is identically 1 once s planted vertices are present. With a-bar(i) = 1 for i >= s the window mass is 1.0000 in both rows (audits/scripts/audit_r1337_r1343_proj_vspec_layers.py window). The s = t - 1 rows (0.997, 1.000) are unaffected. The conclusion (mass of order 1) is unchanged.]
 
 **Observation R386 (PENDING AUDIT).**
 - Polynomial-size DNFs of clique indicators (any term sizes, L <= N^c) have top-window mass superpolynomially small, consistent with CID (R314).
@@ -8137,6 +8146,7 @@ Results (all PENDING AUDIT):
 
 Conditional chain at the end of item 76:
     milestone B' <= (H1) + C1313 + R295 + R337 + R364 + R385,
+    [Auditor, run 93: R385 with the correction of run 93 (Lemma LAYERS'); as written the chain is valid for t <= k <= t + O(log log n).]
     C1313: for polynomial-size monotone m, p in the mixture range, t(n,p) <= k <= (1 + epsilon) t(n,p):
            | sum_(v = k - C log log n)^(k) c_v(m) [k]_v/[n]_v | <= polylog (1 + Delta I(m))/N.
 Known special cases of C1313: polynomial-size DNFs of clique indicators (CID, R314); count circuits (R374, R384 numerics). Known non-example: CLIQUE_s for s in {t - 1, t} (superpolynomial size).
@@ -8192,6 +8202,7 @@ Closing summary of item 76. Item 76 set out to prove the profile scale condition
 - It checked every family of polynomial-size circuits it could think of: juntas, rare-event ORs, subset clique ORs, counts of local events.
 - It then reached the exact vertex-span form of the tail (VSPEC). That form turned out to be the averaged U-expansion of round 1251, and the regime statement turned out to be F178.
 - The new and lasting contribution is Lemma LAYERS (R385). At a fixed planted size near the clique number, every layer from 5 to k - O(log log n) is bounded for every Boolean function by a per-layer Cauchy-Schwarz bound. This shrinks round 1251's gap from [c log n / log log n, 2 e^2 kappa + 3 ln n] to a top window of 5 to 19 layers at n up to 1e12.
+    [Auditor, run 93: the 16- and 19-layer windows are the k = 1.1 t rows; the window has k - t + O(1) layers (Lemma LAYERS', Auditor revision of run 93 at the end of this file), so 'k - O(log log n)' holds only for k <= t + O(log log n). Section 205 (status table, no new mathematics) was read in run 93; nothing else to report.]
 - The remaining hypothesis C1313 is C1252 at the B' scale, localized to that window. It is known for polynomial-size DNFs of clique indicators (CID, R314) and fails for CLIQUE itself.
 
 Chain at the close of item 76:
@@ -8205,3 +8216,33 @@ Self-critique:
 1. Two of the results registered as new (R383 identity, R384 regime) were rediscoveries, which shows that the earlier record (Sections 111-113) was not consulted early enough in item 75. Item 77 must start from Sections 112-113 and C1252 explicitly.
 2. LAYERS relies on Corollary CS with W_v <= 1/4. The table of R385 uses a polylog threshold (ln n)^8 chosen by hand, so the window width is robust only up to O(1) layers.
 3. Item 77's plan (approximators on the top window) inherits the obstacle noted in Section 112: approximation errors exp(-Omega(l)) at precision 1/N force l >= C log n, where approximator terms are clique-sized. Whether the window form relaxes this is the first question to settle, and it may simply reproduce the old obstruction.
+
+## Auditor revision (2026-12-07, second AI audit, run 93: Sections 197 to 204, rounds 1337 to 1343)
+
+Scope: Sections 197 (R380), 198 (R381, C1311), 199 (Lemma PROJ, R382), 200 (Lemma VSPEC, Corollary CS, R383, F199, C1312), 201 (R384), 202 (Lemma LAYERS, R385, C1313), 203 (R386) and 204 (synthesis) as of commit 18c08b8. Original text kept; eleven bracketed annotations '[Auditor, run 93: ...]' were inserted (ten in Sections 198 to 204, one in Section 205, which arrived during the run). Full pass: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (pass of run 93); script: audits/scripts/audit_r1337_r1343_proj_vspec_layers.py.
+
+Findings.
+- R382 (Lemma PROJ) and R383 (Lemma VSPEC; Cauchy-Schwarz step of Corollary CS): second AI audit: no gap found. Both verified in exact rational arithmetic on 5 vertices for arbitrary real-valued and arbitrary Boolean (non-monotone) functions, p = 1/2, 1/3, 3/5 (VSPEC: all v_0 <= k <= 5) and p = 1/2, 1/4, 2/3 (PROJ).
+- R385 (Lemma LAYERS): ERROR in the statement for fixed epsilon > 0: v_c >= k - C log log n is false; the window has at least k - t + 1 layers. Second AI audit: gap repaired by Lemma LAYERS' below (t - C_1 <= v_c <= t - 1). Consequences: C1313, the equivalence of Section 203 and the chain of Section 204 hold as written only for k <= t + O(log log n); for larger k the window must start at t - C_1. The same dependence of the constant on k / t is missing in C1312 (Section 200).
+- R380, R381, R384, R386: observations on model computations. Hand statements read; no gap found in the reductions. Tables of Sections 200 and 202 reproduced exactly; CLIQUE_s rows of Section 203 reproduced (0.6522, 0.9974, 0.6329, 0.9996), with the remark that 0.63 is a Poisson-model artefact (true value 1). NOT recomputed: tables of Sections 197, 198, 199, 201 and the DNF columns of Section 203 (mpmath absent; model computations).
+- MINOR: five (see the annotations): log T_v is not convex in the last layers; 'iff' in Section 201 (a); the expansion in step 2 of LAYERS; the 0.63 artefact; three notations for one small parameter in Section 198.
+
+**Lemma LAYERS' (auditor, run 93; replaces the bound on v_c in Lemma LAYERS and its proof step 2).** Fix p in (0, 1) and epsilon >= 0, write b = 1/p, E_v = C(n, v) p^(C(v,2)) (the expected number of K_v in G(n, p)), t = t(n, p) the least t with E_t <= 1/n, and T_v = p^(-C(v,2)/2) [k]_v / sqrt(v! [n]_v). Let J = ceil(2 (1 + epsilon) ln 4 / ln b) + 6 and C_1 = J + 1. Then for all n >= n_0(p, epsilon) and all t <= k <= (1 + epsilon) t:
+    (a) T_v = C(k, v) / sqrt(E_v) for every v;
+    (b) T_v <= (ln n)^8 / N for every 5 <= v <= t - C_1;
+    (c) T_t >= sqrt(n).
+Hence t - C_1 <= v_c <= t - 1, and the uncovered top window v_c < v <= k has between k - t + 1 and k - t + C_1 layers: O(1) layers for k = t + O(1), of order epsilon log n layers for k = (1 + epsilon) t.
+Proof.
+(a) [k]_v = C(k, v) v! and [n]_v = C(n, v) v!, so T_v^2 = C(k, v)^2 v!^2 / (p^(C(v,2)) v! v! C(n, v)) = C(k, v)^2 / E_v.
+(c) By (a), T_t >= E_t^(-1/2) >= sqrt(n) since C(k, t) >= 1 and E_t <= 1/n.
+(b) Size of t. From E_t <= 1/n and C(n, t) >= (n/t)^t: b^(t(t-1)/2) >= n (n/t)^t, so b^(t-1) >= n^2 / t^2 (1). From E_(t-1) > 1/n (minimality of t) and C(n, t-1) <= (e n / (t-1))^(t-1): b^((t-1)(t-2)/2) < n (e n / (t-1))^(t-1), so b^(t-2) < n^(2 + 2/(t-1)) e^2 / (t-1)^2 (2). By (1) t >= log_b n for large n, and then by (2) t <= 2 log_b n + c(p). So t is of order log n and 4^k <= 4^((1 + epsilon) t) <= c' n^A with A = 2 (1 + epsilon) ln 4 / ln b.
+Log-concavity. rho_v = E_v / E_(v+1) = (v + 1) b^v / (n - v) is increasing in v, so v -> E_v is log-concave and its minimum on an interval is attained at an end point.
+Lower end, 5 <= v <= v_1 = floor(log_b n). Here C(k, v) <= k^v, E_v >= (n/v)^v b^(-v(v-1)/2) and b^((v-1)/2) <= sqrt(n), so T_v^2 <= (k^2 v / sqrt(n))^v <= (k^3 / sqrt(n))^5 = k^15 n^(-5/2) for large n, which is below (ln n)^16 / N^2 (of order (ln n)^16 n^(-4)).
+Upper end, v_1 <= v <= t - 1 - J. For v <= u <= t - 2, rho_u >= b^u / n. With u >= t - 1 - J and (1), b^u >= n^2 / (t^2 b^J), so rho_u >= n / (t^2 b^J) and
+    E_(t-1-J) = E_(t-1) prod_(u = t-1-J)^(t-2) rho_u > (1/n) (n / (t^2 b^J))^J.
+At v_1, E_(v_1) >= (sqrt(n) / v_1)^(v_1), which is larger than any fixed power of n. By log-concavity E_v >= n^(J-1) (t^2 b^J)^(-J) on the whole interval, and with C(k, v) <= 2^k,
+    T_v^2 <= 4^k / E_v <= c' n^(A + 1 - J) (t^2 b^J)^J <= n^(-5 + o(1)),
+since J >= A + 6. This is below (ln n)^16 / N^2 for large n. []
+Remarks. (1) The constant is not optimized: for p = 1/2, epsilon = 0 the lemma gives C_1 = 11, the computation gives t - v_c = 5 to 6 for n = 1e4 to 1e96; for epsilon = 0.5 it gives t - v_c = 11 to 12 (p = 1/2), 13 to 14 (p = 0.6). (2) Any fixed power of ln n in the threshold gives the same statement. (3) By (a) the Cauchy-Schwarz bound of Corollary CS is sum_v sqrt(W_v) C(k, v) / sqrt(E_v); using sum_v W_v <= 1/4 instead of W_v <= 1/4 for each v removes the factor k from the middle bracket of LAYERS: it is at most (1/2) (sum_(5 <= v <= v_c) T_v^2)^(1/2).
+
+Tests: python3 audits/scripts/audit_r1337_r1343_proj_vspec_layers.py (about 7 s; parts vspec, proj, tv, layers, window).
