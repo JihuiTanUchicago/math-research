@@ -910,3 +910,4 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1299 (status, round 1313): proved for ANDs of independent degree-type thresholds at one vertex (R362); open for non-binomial or dependent statistics.
 - C1297 (status, round 1314): (a) narrowed by R363 to C1300.
 - C1300 (round 1314, item 74): for the (conditioned) triangle count, |phi(theta)| <= n^(-2-epsilon) on c/(n log n) <= |theta| <= C sqrt(log n)/n (decoupling over many vertices as in Gilmer-Kopparty). Section 174.
+- C1301 (round 1315, item 74): conditions (J) (joint local smoothness and nondegeneracy of active count-threshold distances at scale n^eps) and (A) (exponential moment of the number of active count-threshold gates) hold for every polynomial-size monotone circuit whose gates are count thresholds; with R366 this gives C1282 for count-threshold circuits at the milestone-B' scale. Section 175.

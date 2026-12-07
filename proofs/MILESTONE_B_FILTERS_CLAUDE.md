@@ -6863,3 +6863,45 @@ R295 + R337; C1282 proved for count thresholds with binomial laws and their degr
 general circuits open (C1293). Item 74 opened.
 Bearing: direct; the probability side of the signed-tail route is nearly complete for count thresholds; the structural side (which
 circuits reduce to count thresholds) is now the main open problem.
+
+## 175. Round 1315: the tau question (Lemma TAU, R364); the multivariate finite-difference identity (Lemma MDIFF, R365); count-threshold circuits (Theorem CTC, conditional)
+
+The tau question. Section 84 (audit run 76) and OPEN_PROBLEMS C1228 already fix the scale: with planted cliques of size k = Theta(log n),
+the edge-count threshold alone has advantage C(k, 2)(1 - p)/(Delta N) (auditor Lemma EW), so the planted-clique route can only serve the
+per-slice target tau / N with tau = (log N)^(O(1)), which through Lemma SLC (R295) and Lemma SLS (R337) gives superpolynomial size with
+log2 N - O(log log N) negations (milestone B', not milestone B; F172).
+Lemma TAU (R364; bookkeeping). In CT68' (R341), replacing tau = (log N)^(o(1)) by tau = (log N)^(C) for a constant C changes the conclusion
+from milestone B to milestone B' and nothing else: (SPR) with allowance tau (1 + Delta I(m)) / N gives per-slice advantage O(tau / N) for every
+slice; R295 needs (1 - 2 eta)/T > tau / N with T = 2^(t+1), i.e. t <= log2 N - log2 tau - O(1) = log2 N - O(log log N); R337 keeps the slices
+polynomial-size monotone circuits. [] Consequently every polylogarithmic loss in items 70-73 (BAL's (Ck)^(C v_0), the Hermite factors
+(1 + |z|)^(C v_0), the kappa^(O(v_0)) factors) is harmless for milestone B', which is the strongest statement the planted-clique route can
+give anyway (F172); for milestone B itself a different planted distribution is needed regardless of these losses.
+
+Lemma MDIFF (R365; multivariate form of R354). Let Phi_1, ..., Phi_k be count statistics on subsets of K (monomials of size <= t) and w(r) any
+weights on r in prod_i [1, R_i] (R_i > max Phi_i). Then
+    sum_r w(r) Tail_{v_0}( prod_i [Phi_i >= r_i] ) = sum_{j in N^k} (Delta_1^(j_1) ... Delta_k^(j_k) w)(1, ..., 1) Tail_{v_0}( prod_i C(Phi_i, j_i + 1) ),
+and the tail on the right vanishes unless t sum_i (j_i + 1) >= v_0.
+Proof. Newton's formula in each coordinate: w(r) = sum_j prod_i C(r_i - 1, j_i) (Delta^j w)(1); sum_{r_i <= Phi_i} C(r_i - 1, j_i) = C(Phi_i, j_i + 1);
+the product of the C(Phi_i, j_i + 1) has Moebius degree <= t sum (j_i + 1). []
+Computation (experiments/s41/r1315_mdiff.py): identity exact on 12 random instances (k = 2, t = 2, |K| = 7, random integer weights), and
+the low-order tails (t (j_1 + j_2 + 2) < v_0) vanish in all of them.
+Reading. If the joint threshold law is smooth in the multivariate sense, |Delta^j w| <= C_j prod_i sigma_i^(-j_i) max w with max w of order
+prod_i sigma_i^(-1) (a nondegenerate k-dimensional local law), then each term is of order prod_i sigma_i^(-(j_i + 1)), and with sigma_i >= sigma
+the weighted tail is O(sigma^(-ceil(v_0 / t))): the same order for every k. This is BAL (R362) without independence: what is needed is a
+joint local limit law of the k leaf statistics at the scale of their standard deviations, nondegenerate. For strongly correlated statistics
+(degree and triangles at x, G2) the relevant sigma's are the principal standard deviations of the joint law; the smaller one (the
+conditional spread of tri(x) given deg(x), of order n) governs, which explains why G2 needed v_0 = 7.
+
+Theorem CTC (R366; count-threshold circuits, conditional). Let g = H(L_1, ..., L_a, G_1, ..., G_b) where H is a monotone formula, the L_i are
+local parts (repair mass as in Lemma REM) and the G_j are thresholds of count statistics with monomials of size <= t. Assume (J) for every
+subset S of the G_j active at a typical (W, K), the joint law of their threshold distances (conditionally on the pairs touching K) is
+locally smooth and nondegenerate at scale sigma_S = min principal standard deviation, with |Delta^j w| <= C prod sigma_S^(-j_i) max w and
+max w <= C sigma_S^(-|S|); and (A) the number of active G_j has an exponential moment: E C^|S| = O(1). Then the signed tail of g satisfies
+|E Tail| <= polylog (sum over l of local remainders (R352)) + polylog E[sigma_S^(-ceil(v_0 / t))] , so C1282 holds (with tau polylog, Lemma TAU)
+whenever sigma_S >= n^(epsilon) typically and v_0 >= t (2 / epsilon + 1).
+Proof. LOCPAT (R351) splits off the local parts and their remainder (R352). On a fixed local pattern, H restricted to the global leaves is a
+Boolean function of the active ones (ACT, R347); expand it multilinearly: each monomial is a product of thresholds, handled by MDIFF with
+(J); inactive leaves are constant. Sum over monomials (at most 2^|S| of them) and over S with (A). []
+Bearing. Direct: the general-gate question is reduced to two explicit, checkable properties of the circuit's count-threshold gates
+(joint smoothness (J), bounded activity (A)), with polylog losses absorbed at the milestone-B' scale. What CTC does not cover: gates that are
+not count thresholds at all (C1293 proper).

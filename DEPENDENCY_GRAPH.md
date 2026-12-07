@@ -793,3 +793,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1312: G4 computation; C1299 refined (probability-weighted accounting); C1282 for general circuits <- C1299 (refined) + C1293 + single-threshold results (R357, R359-R361).
 - R362 (Lemma BAL) <- Moebius product structure + R349 + R356; C1299 for degree-type ANDs <- R362. R360 corrected by auditor DEC1'/DEC1'' (audit 88); C1297 (b) closed.
 - R363 (Lemma CUM) <- Feray-Meliot-Nikeghbali cumulant bound; C1296 (ii) for triangles <- R363 + auditor DEC1'' + C1300; item 73 closed.
+- R364 (TAU) <- R295 + R337 + R341; R365 (MDIFF) <- Newton in each coordinate; R366 (CTC) <- R347 + R351 + R352 + R365 + R364 + C1301 ((J), (A)). Milestone B' via planted cliques <- (H1) + C1282 + R295 + R337 (+ R364).
