@@ -6077,3 +6077,31 @@ theorem as stated (it concerns thresholds in p, not the vertex-moment layers).
 
 Bearing. Direct: the general-circuit part of milestone B is reformulated as a dichotomy whose two halves are already handled by existing
 tools (ENC / R338 for the local half, R342-R349 for the global half); what is missing is the splitting itself.
+
+## 156. Round 1296: splitting a local OR a global part (Lemma SPLIT, R350); computation in the regime |K| << n
+
+Lemma SPLIT (R350). Fix (W, K) and monotone set functions F_loc, F_glob on subsets of K, F = F_loc OR F_glob. Then
+    Tail_{v_0}(F) = [F_loc(empty) = 0] Tail_{v_0}(F_glob) + R,
+where R = 0 unless F_loc is non-constant on subsets of K (i.e. g_loc(W) = 0 and some repair of g_loc lies inside K), and always
+|R| <= 2^(v_0 + 1) C(|K|, v_0).
+Proof. If F_loc(empty) = 1 then F_loc = 1 (monotone), F = 1 and Tail(F) = 0. If F_loc is identically 0 then F = F_glob. Otherwise F_loc is
+non-constant; R = Tail(F) - Tail(F_glob) and |Tail(h)| <= 2^(v_0) C(|K|, v_0) for every Boolean h on subsets of K (truncated Moebius
+formula, auditor ULR (b)). []
+Consequence. E[Tail(F)] = E[[g_loc(W) = 0] Tail(F_glob)] + E[R], where |E[R]| <= 2^(v_0 + 1) E[C(|K|, v_0) 1{g_loc(W) = 0, a repair of g_loc
+inside K}], a local repair-mass quantity (ENC / R338 type), and the first term is the signed tail of the global part under the law of W
+conditioned on the local event {g_loc = 0}; its cancellation needs the threshold law of the global statistic to stay smooth under this
+conditioning (for a local event of probability bounded below, conditioning changes a global count's local law only at relative order
+O(1/sigma) per unit, which Lemma DIFF absorbs).
+Computation (experiments/s41/r1296_split.py; n = 100, kappa = 6, v_0 = 5, 20000 samples; F_loc a DNF of 40 four-clique terms on random
+4-sets of [n] (Pr[g_loc] about 1/2), F_glob = [edge count >= N/2 + 1]; tails in units 1/N):
+    OR: N E[tail] = -120.3 (se 251), N E|tail| = 1881;   glob: 190.1 (se 436), 4518;   loc: -0.2475 (se 0.247), 0.2475;
+    AND: 310.1 (se 353), 2639;   [g_loc = 0] x glob: -119.8 (se 256), 1901;   remainder R: -0.495 (se 8.57), N E|R| = 20.79.
+Pr[g_loc(W) = 0 and a repair of g_loc inside K] = 0.00865; R was nonzero only when the local part was non-constant (no violation in
+20000 samples). The naive inclusion-exclusion (OR = loc + glob - AND) is useless here because AND = glob on {g_loc = 1}; Lemma SPLIT
+removes that event first, and the remainder is 90 times smaller than the global part in absolute value.
+Literature: Hatami (Annals 2012) shows that Boolean functions with small total influence are approximated by pseudo-juntas, improving
+Bourgain's appendix to Friedgut 1999; this is the structural fact behind 'local' parts. It concerns approximation in L1, not the
+per-(W, K) splitting needed here, and does not address functions of large influence (the global parts).
+
+Bearing. Direct: C1291 reduces to (i) the existence of the splitting F = F_loc OR F_glob for each gate (now the only structural gap) and
+(ii) two estimates already of known type (ENC-type repair mass for R, Lemma DIFF under conditioning for the global term).
