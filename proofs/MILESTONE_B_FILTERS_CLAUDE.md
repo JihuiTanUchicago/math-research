@@ -10158,3 +10158,45 @@ Self-critique:
 1. GATE needs a common kernel; a general plucked family has many kernels, and combining them needs a union over kernel chains whose number may be large (this is where C1327 could fail).
 2. The true advantage of STARS is computed from the dominant term plus a bound on second-order terms, not by an exact enumeration; at beta = 1e-3, p = 0.05 the bound on the second-order terms is larger than the first term.
 3. Choosing n = 10 x vertices is arbitrary; the ratio adv/g(4) is independent of n to first order, but the threshold-density k depends on it.
+
+
+## Section 254 (round 1393, item 81 round 9/10): synthesis of item 81 and a multi-kernel check of gating (R436)
+
+### 254.1 Synthesis of item 81 (rounds 1385-1393)
+
+Target C1324: the OR of any family of clique indicators of size <= l <= 3k/4 has advantage O(polylog(n) rho(l)) under the dominated law at threshold density, uniformly in the number of terms (the approximator-advantage term of C1317's accounting).
+
+Route and results.
+- R428 (JH): R402's Harris bound needs no independence; with Janson's inequality, adv <= g(l) mu min{e^(-mu + Delta/2), e^(-mu^2/(2 Delta))}: C1324 for polylog Janson overlap.
+- R429 (SM, CF): Chebyshev gives adv <= g(l)(1 + Delta/mu), size-independent; on heavily overlapping clique families the true advantage never exceeded g(l)/e.
+- R430 (MSF): non-robust sunflowers have conditional petal mean below ln(1/beta); unions of them have local overlap at most s_max ln(1/beta) plus cross terms.
+- R431 (LOD) and F218: per-kernel Janson bounds; recursion over kernel sizes loses exp(l); extremal non-robust families had polylog overlap; C1325 (polylog local overlap) proposed.
+- R432 (TRI): C1325 for triangles (Delta/mu < 3 ln(1/beta)); top kernel level for every l.
+- R433 (L4): C1325 for 4-cliques with exponent 2; fixed l gives ln(1/beta)^(l-2).
+- R434 (STARS) and F219: disjoint-star petal graphs give non-robust edge kernels of mass ln(1/beta)^2 exactly; the linear bound C1325' is false; nested stars may give ln(1/beta)^(sqrt k) (C1326).
+- R435 (GATE) and F220: with a common kernel, adv <= adv(K_B) + P_X[K_B] adv(R | K_B); STARS has advantage about 0.01-0.035 g(4) although its local overlap is maximal; local overlap is the wrong quantity; new route C1327 (kernel-chain gating).
+- R436 (below): with two or three distinct kernels the true advantage stays within the GATE sum.
+
+Assessment. Item 81 established C1324 for families with polylogarithmic Janson overlap or local overlap, for unions of non-robust sunflowers with bounded multiplicity, and for triangle and 4-clique families after plucking; it then found that local overlap is not the controlling quantity (STARS) and replaced it by kernel-chain gating, proved only for families with a common kernel at each level. C1324 in full (and hence the approximator term of C1317) still needs C1327 for general plucked families, where many kernels coexist and the number of kernel chains may be large. Separately, the AND-gate accounting of C1317 (items 79-80) remains the larger obstacle: even with C1324, the total over n^(ln n) gates is controlled only through C1323' / C1321'. So C1317 is not close to a proof; item 81 removed one of its two pieces for structured families.
+
+### 254.2 Computation: several kernels (R436)
+
+Families made of STARS blocks (r stars of d leaves through each of 1, 2, 3 distinct edge kernels), true advantage by Monte Carlo, GATE sum = sum over kernels of [adv(K_B) + P_X[K_B] adv(R_B | K_B)] with the conditional advantages by Monte Carlo (B forced in both laws); experiments/s41/r1393_multikernel.py, k = 6, threshold density:
+
+| n | kernels | terms | true adv (s.e.) | GATE sum | g(4)/e |
+|---|---|---|---|---|---|
+| 60 | 1 | 24 | 0.0014 (0.0041) | 0.0073 | 0.423 |
+| 60 | 2 | 48 | 0.0017 (0.0041) | 0.0149 | 0.423 |
+| 60 | 3 | 72 | 0.0041 (0.0041) | 0.0219 | 0.423 |
+| 120 | 1 | 48 | 0.0002 (0.0050) | 0.0020 | 0.130 |
+| 120 | 2 | 96 | 0.0008 (0.0050) | 0.0038 | 0.130 |
+| 120 | 3 | 144 | 0.0010 (0.0050) | 0.0057 | 0.130 |
+
+Lemma MK (R436, numerical). With up to three distinct kernels the true advantage is within the GATE sum (all differences inside the Monte Carlo error), and the GATE sum is 20 to 60 times smaller than g(4)/e; it grows additively in the number of kernels.
+
+Bearing on P vs NP. Direct but partial: supports C1327 for a few kernels; the open case is families with very many kernels per term.
+
+Self-critique:
+1. The true advantages are at the level of the Monte Carlo error; the table supports 'adv <= GATE sum' only as 'not contradicted', not as a measurement.
+2. The GATE sum grows additively in the number of kernels; a plucked family can have kernels numbering up to the number of terms, and additive growth would then be as bad as a union bound, which is exactly the question C1327 must answer.
+3. The synthesis rates C1317 as 'not close'; the AND-gate part (C1321'/C1323') was not revisited in item 81.

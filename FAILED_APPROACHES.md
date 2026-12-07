@@ -1300,3 +1300,5 @@ False for l = 4: a petal graph made of r = L1/p^2 disjoint stars with d = L1/p^3
 
 ## F220 (round 1392): bounding the approximator advantage through the local overlap degree (SM route to C1324)
 The STARS family (R434) has local overlap about ln(1/beta)^2 but advantage only about p(1-p)/6 x g(4); the SM bound g(1 + Delta/mu) overestimates by 1.3e3 to 6.0e5 at threshold density. Overlap enters the advantage only through P[A(N) = 0], not through the number of partners. Lesson: charge the advantage along kernel chains (GATE, R435; C1327). Section 253.
+
+- Round 1393: no new failed approach.

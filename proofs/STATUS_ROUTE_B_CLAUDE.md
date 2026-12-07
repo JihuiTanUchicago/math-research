@@ -3332,3 +3332,6 @@ Topic check: a petal graph made of many disjoint stars gives a non-robust edge k
 
 ## Round 1392 (item 81, round 8/10)
 Topic check: the family with maximal local overlap (disjoint stars through one edge) has an advantage of only about one percent of g(4), because conditioning on the common kernel charges just the kernel's own planted lift (R435). Local overlap is therefore the wrong quantity (F220), and the approximator advantage should be bounded along kernel chains (C1327).
+
+## Round 1393 (item 81, round 9/10)
+Topic check: item 81 bounded the approximator advantage for families with small overlap, for unions of non-robust sunflowers, and for plucked triangle and 4-clique families, then found that local overlap is the wrong quantity and replaced it by kernel gating (R435). With a few distinct kernels the advantage stays within the additive gating sum (R436); families with very many kernels, and the AND-gate accounting of C1317, remain open.
