@@ -3359,3 +3359,6 @@ Topic check: under the planted coupling the approximation method becomes a cover
 
 ## Round 1401 (item 82, round 7/10)
 Topic check: an approximated AND gate whose inputs are on with constant probability has an error that the planted clique switches with probability at least about n^(-2), so covering gate by gate can only prove circuits of quadratic size (R444, F222). This is the classical obstruction in covering form; the only remaining door in this framework is that the switching sets of different gates must overlap heavily in small circuits (C1331).
+
+## Round 1402 (item 82, round 8/10)
+Topic check: different gates do share switching sets, but only by a bounded factor, and polynomially many small clique detectors already have total distinct switching mass far above 1 (R445). So counting switching sets globally also fails unless each switch is weighted by whether it reaches the output (F223, new C1332). This is the original difficulty restated.

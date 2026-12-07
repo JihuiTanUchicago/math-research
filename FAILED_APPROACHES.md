@@ -1322,3 +1322,7 @@ For small kernels at l about sqrt(k ln n) the recursion cap ln(1/beta)^(l-1-b) i
 
 ## F222 (round 1401): superpolynomial lower bounds from per-gate covering capacities (COVER, R443)
 An approximated AND gate of two l-clique ORs with constant input probabilities has an error whose switching pairs carry weight at least about [k]_2/[n]_2 (1-p)/p = n^(-2+o(1)) at threshold density (overlapping discarded unions missing one edge), so S >= 1/kappa gives at most S of order n^2. This is OBST (R410/R411) in covering language. Lesson: only a global statement (cross-gate overlap of switching sets, C1331) can give more. Section 262; R444.
+
+
+## F223 (round 1402): naive cross-gate covering (C1331, union of distinct switching sets of gate errors)
+For any circuit the distinct mass of size-a switching sets is C(k,a) frac_a, and the C(n,3) triangle gates alone give frac_2 -> 1-p, so a cubic-size circuit has distinct pair mass about C(k,2)(1-p) >> 1. Overlap between gates is real but bounded (multiplicity 2.5 to 5.3 for pairs at n <= 24). Switching an internal gate is not switching the output. Lesson: weight switching sets by propagation to the output (C1332). Section 263; R445.

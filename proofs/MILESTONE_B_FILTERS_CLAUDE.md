@@ -10471,3 +10471,39 @@ Scope: Sections 256 (PAIR, R438), 257 (MIX, R439, C1329), 258 (F221, NS2, R440),
 - Section 261 table: the column 'sum over gates' is hard-coded as twice E|Pi_2| in the script; the explanation 'exactly half' is wrong when N has no sampled K_4.
 - R444 (CAP) and F222: second AI audit: OPEN GAP. The 'proved lower estimate' is a heuristic (inequality in the wrong direction, Harris in the wrong direction, an upper bound used as a count) and the unconditional claim is false (f_1 = f_2). Proved replacement: two-sided pair capacity >= ([k]_2/[n]_2) Var_X(D)/p for every event D. Missing for F222 as worded: a lower bound on Var_X(D), or on the on-switching pair count, for the discard error of a general AND gate.
 - No statement was deleted and no status was changed.
+## Section 263 (round 1402, item 82 round 8/10): cross-gate overlap of switching sets is real but bounded, and distinct switching sets of small gates already carry mass about C(k,2)(1-p); naive C1331 fails (R445, F223)
+
+Setting. Circuit with shared subclique gates: all triangle gates, all K4 gates and all k-set gates (AND of the C(s,2) edges of an s-set V). In a graph X with gate V off, a planted clique on K switches V iff M(V), the set of endpoints of the missing edges of V, lies in K; the switching set has size a = |M(V)| and weight [k]_a/[n]_a. Per-gate sum: sum over off gates of [k]_a/[n]_a. Distinct mass: |Pi_a| [k]_a/[n]_a, with Pi_a the set of distinct M(V) of size a.
+
+Lemma DIST (R445, proved). (i) For every circuit and every a, the distinct mass of size-a switching sets equals C(k,a) frac_a, frac_a = |Pi_a|/C(n,a) <= 1, so it is at most C(k,a) independently of the circuit size S. (ii) For the C(n,3) triangle gates, frac_2 = (1-p)(1-(1-p^2)^(n-2)) -> 1-p, so the distinct pair mass of a cubic-size circuit is about C(k,2)(1-p), far above 1. (iii) Consequently no covering bound that charges distinct switching sets of size a <= a_0 (any fixed a_0) can exceed polynomial size: polynomially many small gates already cover the planted clique in the union-bound sense. (iv) The multiplicity of a pair switching set at level s is about C(n-2,s-2) p^(C(s,2)-1) conditional on being at least 1, a bounded overlap factor at threshold density.
+
+Computation (experiments/s41/r1402_shared_switch.py; threshold density p = C(n,k)^(-1/C(k,2)); averages over 2 to 10 samples):
+
+| n | k | p | level s | a | per-gate # | distinct # | multiplicity | per-gate mass | distinct mass | frac_a |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 5 | 0.432 | 3 | 2 | 171 | 64.5 | 2.65 | 14.3 | 5.38 | 0.54 |
+| 20 | 5 | 0.381 | 3 | 2 | 285 | 104.5 | 2.73 | 15.0 | 5.50 | 0.55 |
+| 24 | 5 | 0.344 | 3 | 2 | 456 | 165.7 | 2.75 | 16.5 | 6.00 | 0.60 |
+| 24 | 5 | 0.344 | 4 | 2 | 220 | 87.7 | 2.51 | 7.96 | 3.18 | 0.32 |
+| 24 | 5 | 0.344 | 4 | 3 | 1251 | 813 | 1.54 | 6.18 | 4.02 | 0.40 |
+| 24 | 5 | 0.344 | 5 | 4 | 2616 | 2191 | 1.19 | 1.23 | 1.03 | 0.21 |
+| 24 | 5 | 0.344 | 5 | 5 | 39603 | 39603 | 1.00 | 0.93 | 0.93 | 0.93 |
+| 16 | 6 | 0.549 | 4 | 2 | 244 | 48.8 | 5.00 | 30.5 | 6.10 | 0.41 |
+| 20 | 6 | 0.494 | 4 | 2 | 427 | 80.8 | 5.28 | 33.7 | 6.38 | 0.43 |
+| 24 | 6 | 0.455 | 3 | 2 | 687 | 150.5 | 4.56 | 37.3 | 8.18 | 0.55 |
+| 24 | 6 | 0.455 | 4 | 3 | 2278 | 999 | 2.28 | 22.5 | 9.87 | 0.49 |
+| 24 | 6 | 0.455 | 6 | 5 | 13184 | 11097 | 1.19 | 1.86 | 1.57 | 0.26 |
+| 24 | 6 | 0.455 | 6 | 6 | 119922 | 119922 | 1.00 | 0.89 | 0.89 | 0.89 |
+
+Reading. Overlap exists (multiplicity 2.5 to 5.3 for pairs, 1.4 to 2.3 for triples, about 1.2 near a = k) and grows with the level s, but it is bounded, and the distinct mass at small a is already 5 to 10, far above 1 - 2 eta, for a circuit of cubic size. The trivial top level alone has mass about 0.9 at a = k, which is where the real work happens.
+
+F223 (recorded in FAILED_APPROACHES.md). C1331 in its naive form (charge the union of distinct switching sets of all gate errors): Lemma DIST shows the distinct small-set mass of a polynomial-size circuit is about C(k,2)(1-p) >> 1, so the global union is not small for small circuits. Switching an internal gate does not mean switching the output. Lesson: the covering argument must charge only switching events that propagate to the output, that is the pivotal sets of the output's approximator chain (C1332).
+
+C1332 (new conjecture). For a circuit of size S at threshold density, the planted-clique switching mass of gate errors weighted by the probability that the switch propagates to the output, summed over distinct switching sets, is at most S^{O(1)} n^(-Omega(a)) for switching sets of size a <= k/2; equivalently, propagation kills the small-set channel.
+
+Bearing on P vs NP. Structural: it shows that counting switching sets, whether gate by gate or globally, must be weighted by propagation to the output; small sub-clique detectors are cheap and switch often, and the only question is whether their switches can reach the output, which is again the whole difficulty.
+
+Self-critique:
+1. The circuit is a monotone shared-subclique family, not a minimal or adversarial circuit; overlap in real small circuits could differ.
+2. n <= 24 and k <= 6 are tiny; the multiplicity asymptotics in (iv) are from the formula, not from the data.
+3. C1332 as stated may be equivalent to the original lower-bound problem, so its value as a reduction is unclear.

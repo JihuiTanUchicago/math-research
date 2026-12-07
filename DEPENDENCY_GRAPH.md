@@ -918,3 +918,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1399: R441 + monotone coupling -> R442 (TV): the global budget collapses to P[planted clique switches some step]; C1331 (distinct switching sets of all gate errors); the R410 discard obstruction returns for superpolynomial size.
 - Round 1400: R441 + R442 -> R443 (COVER): lower bounds = covering of planted k-sets by switching sets of gate errors; per-gate capacity measured by PIVG.
 - Round 1401: R443 + R432 -> R444 (CAP): per-gate capacity >= n^(-2+o(1)); F222: per-gate covering cannot give superpolynomial bounds; only C1331 (cross-gate overlap) remains in this framework.
+- Round 1402: R443 + R444 -> R445 (DIST); F223 (naive C1331); C1332 (propagation-weighted covering) replaces C1331.
