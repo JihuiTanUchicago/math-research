@@ -1151,3 +1151,9 @@ the input variables, which are local (influence 1); at a random (W, K) about (1 
 LOCPAT remainder is the whole tail and Lemma REM's bound is N. Lemma DISJ (R353) shows the reverse union bound needs the local parts to
 be simultaneously 0 with probability bounded below, which fails here ((1 - p')^N). The cut must stop at count-threshold gates (sorting-
 network gates are thresholds of counts of subsets of pairs), not at an influence level. Replacement: C1293. Section 160.
+
+## F191 (round 1305): making subgraph counts locally binomial by conditioning on all pairs except a matching (item 73)
+Conditionally on all other pairs, the triangle count is T_0 + sum_{e in M_0} x_e Y_e with weights Y_e of order n; its law is a sparse comb at
+unit scale (subset sums of numbers of order n), so its finite differences are not small and Lemma DIFF-Phi gains nothing. Unit-scale
+smoothness of subgraph counts comes from the arithmetic variety of the Y_e (Fourier methods of Gilmer-Kopparty, Sah-Sawhney).
+Replacement: condition on pairs touching K and use characteristic-function decay (Lemma CHF, R358; C1295). Section 165.

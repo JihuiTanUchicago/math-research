@@ -6423,3 +6423,41 @@ C1291, C1293: what count statistic a general gate restricted to subsets of K is 
 (triangles, K4) where the threshold law is not binomial. Status of the route: milestone B <= (H1) + C1282 + R295 + R337; C1282 proved for
 count-threshold outputs with binomial threshold laws (edge counts, degrees, subset counts) by R354-R357; open for general circuits.
 Item 73 opened.
+
+## 165. Round 1305: subgraph counts: matching conditioning fails (F191); finite differences from characteristic-function bounds (Lemma CHF, R358); the conditioning on pairs touching K
+
+F191 (conditioning on a matching). Conditioning the triangle count on all pairs except a matching M_0 of disjoint pairs gives
+T = T_0 + sum_{e in M_0} x_e Y_e with Y_e the number of common neighbours of the endpoints of e (about n p'^2). Its conditional law is
+supported on T_0 plus subset sums of the Y_e, numbers of order n spread over an interval of width O(sqrt(n)): at unit scale it is a
+sparse comb, not locally smooth (its j-th differences are of the order of its values). Lemma DIFF-Phi needs unit-scale smoothness, so this
+conditioning destroys exactly what is needed; unit-scale smoothness of subgraph counts comes from the arithmetic variety of the Y_e,
+which is what local limit theorems for subgraph counts prove by Fourier methods (Gilmer-Kopparty 2016 for triangles; Sah-Sawhney 2022
+for all connected subgraph counts at constant p). Recorded in FAILED_APPROACHES.md.
+
+Lemma CHF (R358; finite differences from characteristic-function bounds). Let X be integer-valued with phi(theta) = E e^(i theta X), and suppose
+|phi(theta)| <= exp(-c sigma^2 theta^2) for |theta| <= theta_0 and |phi(theta)| <= eps for theta_0 <= |theta| <= pi. Then for all integers x and j >= 0,
+    |Delta^j Pr[X = x]| <= C_j (c sigma^2)^(-(j+1)/2) + 2^j eps,
+where C_j (c sigma^2)^(-(j+1)/2) = (1/2 pi) int |theta|^j e^(-c sigma^2 theta^2) d theta = Gamma((j+1)/2) / (2 pi (c sigma^2)^((j+1)/2)).
+Proof. Pr[X = x] = (1/2 pi) int_{-pi}^{pi} phi(theta) e^(-i theta x) d theta, so Delta^j Pr[X = x] = (1/2 pi) int phi(theta) e^(-i theta x) (e^(-i theta) - 1)^j d theta,
+and |e^(-i theta) - 1| <= min(|theta|, 2). Split the integral at theta_0. []
+So a derivative local limit bound of the BIN-DIFF type (|Delta^j w| <= C_j sigma^(-j) max w, max w of order 1/sigma) follows from the
+two characteristic-function bounds with eps <= sigma^(-(j+1)) 2^(-j); for j <= C log^2 n this needs eps = n^(-omega(1)) -- more than the
+existing LLTs state, but of the type their proofs give (they bound |phi| on [theta_0, pi] by decoupling / hypercontractivity).
+
+Reduction for subgraph-count thresholds (why conditioning on pairs touching K is the right one). For g = [#H(X) >= theta] the statistic of
+added pairs Phi_W(U) (copies of H completed by E(U)) depends on W through the pairs touching K (a copy with some vertices outside K is
+completed only if its outside pairs are present). Condition on all pairs touching K (at most |K| n of them). Then Phi = Phi(U) is fixed,
+and the threshold r = theta - #H(W) splits as a fixed part plus #H(W_out) + (linear and lower terms in the pairs outside K with
+coefficients determined by the conditioning), where W_out is G(n - |K|, p'). Lemma DIFF-Phi (R354) then applies with weights w_r equal to
+the conditional law of this statistic, and Lemma CHF reduces C1290 for H-count thresholds to:
+Conjecture C1295. For connected H, the subgraph count #H(G(m, p')) plus a polynomially bounded linear statistic of its pairs (the
+linear part coming from the conditioning) has |phi(theta)| <= exp(-c sigma^2 theta^2) for |theta| <= theta_0 and <= n^(-omega(1)) for
+theta_0 <= |theta| <= pi, uniformly over the conditioning outside an event of probability n^(-5).
+Literature: Gilmer-Kopparty (RSA 48 (2016) 732-750) prove the triangle LLT via such characteristic-function bounds; Sah-Sawhney (J. London
+Math. Soc. 105 (2022)) prove an LLT for all connected subgraph counts at constant p by a framework combining Fourier analysis, decoupling and
+hypercontractivity; Sah-Sawhney-Zhu (2024) extend to joint counts. Whether their bounds on [theta_0, pi] reach n^(-omega(1)) is the question
+behind C1295.
+
+Bearing. Direct: the extension of the signed-tail result from binomial laws (R357) to subgraph-count thresholds is reduced to a
+characteristic-function decay statement (C1295) of the kind proved in the subgraph-count LLT literature; the naive conditioning (F191) is
+excluded with a reason.
