@@ -3009,3 +3009,62 @@ D. D2 exact enumeration, n=6, k=3
 Verdict. R445 (i)-(iii), R446 (i) for triangle gates, R448, R449 (i), R450 (i)(ii): second AI audit: no gap found.
 R450 (iii)(iv): second AI audit: gap repaired (valid for d = 2; general d with L^(r(X))). R451 (ii) to (iv): second AI
 audit: OPEN GAP (wrong direction of Harris; proved under pairwise edge-disjoint gates or with the Janson term).
+
+
+## Pass of run 103 (2026-12-07): Sections 270 to 277 (rounds 1409 to 1416)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 270 to 277 as of commit 93dc228 (last author commit touching them). Section 278 (round 1417, R460 OVL) arrived during the run: not audited.
+
+Scope actually checked: every step of Lemmas D3 (R452), SHARE (R453), LEAF (R454), GAMMA (R455), NU and INF (R456), CON83 (i) (R457), EXP (R458), KILL (R459) and the argument of F227, read line by line and rederived by hand; exact enumeration tests below. NOT checked: the Monte Carlo tables (author scripts not re-run; only the 'bound' columns of the tables of Sections 270 and 272 were recomputed by hand for two or three rows), the conjectures C1337 to C1343, F226 beyond its use of Lemma NU, the asymptotic claim rho* = n^(-2+o(1))/p beyond what run 102 checked (pair term).
+
+### Findings by lemma
+
+- D3 (R452). OK for the statements (i) to (iv). MINOR (proof): 'by Harris lambda_h <= ln(1/(1 - P_h))/(1 - m)' is the wrong direction; under read-once the exact product gives it. Sharpening proved: P[f_t on, f'_t switches, all other gates of h off] = rho_(f'_t) P[AND_t on, others off], so the sum over t and the two leaves is <= 2 rho* P[exactly one gate of h on] <= 2 rho* P_h; at the outer level the same with independence, and at the output sum_j P_j <= ln(1/beta) by the exact product. Result: small-only <= 2^A rho* ln(1/beta), no (1 - m) factors. MINOR: (iv) as stated needs (1 - m)^(-A) = n^(o(1)) as well; with the sharpening it does not.
+- SHARE (R453). (i), (ii) OK (case t in h_b checked). ERROR (constant) in (iii): 4 rho* nu, not 2 rho* nu; exact counterexample Test 1. GAP in (iii): output step with ln(1/beta) alone is not proved under sharing of h-gates (Janson term Delta_W, which grows with the outer fan-out); no counterexample to the constant-4 statement in Test 4. ERROR in (iv): nu <= 1/(1 - m) false (Test 3); correct nu <= 1 + mu + Delta/mu.
+- LEAF (R454). (i), (ii) OK; case split exhaustive given output off in X; identity sum_ell P[ell on] P[partners on both sides] = E[number of shared leaves; AND_j on] OK. Constant: rho* (4 nu + nu_sh). Output step as in SHARE.
+- GAMMA (R455). (i) to (iii) OK (conditional Harris verified by hand: f_far independent of the edges of T and of K; sum_T P[E_T] = nu_g P[g sw]). (iv) OK as an argument with witnesses; inherits constant and output step.
+- NU (R456). OK. MINOR: 'gates on with constant probability have nu >= 1 + Omega(mu)' false for a single gate; true form given (nu >= 1 - m + mu/2 for gates of probability <= m, from x/(1 - e^(-x)) >= 1 + x/2).
+- INF (R456). OK, all four steps.
+- CON83 (R457). (i) OK with witnesses listed per gate (multiplicity). (ii) to (vi) are records.
+- EXP (R458). OK. Negative association step verified by hand and in Test 7.
+- KILL (R459). ERROR in (i): the re-weighted sum is E[C(Piv(X), t)] (t-sets of on singly-pivotal leaves), not E[number of minimal kill sets]; the inequality 'term_t <= rho*^t E[M_t]' fails for AND(a, b), t = 2 (Test 5). (ii) true but not the needed statement. Repair: Piv(X) <= size of every certificate <= W, so term_t <= rho*^t C(W, t)(1 - beta) and adv <= (1 - beta)((1 + rho*)^W - 1). The stated (iii) follows (C(W,t) <= W^t). Test 6.
+- F227. Conclusion OK for l <= c k, c < 1. MINOR: the direct bound in the annotation (adv <= sum_ell min(P[ell off], m_ell^2 k^2/n^2)) is a sketch for the leaves of large support, not a complete proof; for l = k - 1, k = ln n the bound does not tend to 0.
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1409_r1416_small_exp_kill.py (about 20 s). Output:
+
+```
+Test 1: C = AND(AND(e1,e2),AND(e3,e4)), disjoint edges, n = 8 (graph model, exact)
+  k=3 p=0.3 small-only=0.008100  SHARE(iii) 2 rho nu ln(1/beta)/(1-m)=0.004469 (ratio 1.81)  4 rho ln(1/beta)=0.008133 (ratio 0.996)
+  k=4 p=0.2 small-only=0.005486  SHARE(iii) 2 rho nu ln(1/beta)/(1-m)=0.002859 (ratio 1.92)  4 rho ln(1/beta)=0.005490 (ratio 0.999)
+  k=5 p=0.5 small-only=0.089286  SHARE(iii) 2 rho nu ln(1/beta)/(1-m)=0.061465 (ratio 1.45)  4 rho ln(1/beta)=0.092198 (ratio 0.968)
+Test 2: read-once depth 3, random q, r: small-only against 4 rho* ln(1/beta) and the stated bound
+  max over 60 formulas of small-only / (4 rho* ln(1/beta)) = 0.4061 (must be <= 1)
+Test 3: read-once h = OR of T independent gates of probability m: nu = T m/(1-(1-m)^T) against 1/(1-m)
+  T=3 m=0.50 nu=1.714  1/(1-m)=2.000  1+mu=2.500
+  T=10 m=0.30 nu=3.087  1/(1-m)=1.429  1+mu=4.000
+  T=30 m=0.10 nu=3.133  1/(1-m)=1.111  1+mu=4.000
+  T=100 m=0.05 nu=5.030  1/(1-m)=1.053  1+mu=6.000
+Test 4: shared depth 3 (4 inner gates on 8 leaves, 3 h-gates of 2 inner gates, 3 outer gates): statement with constant 4
+  max over 150 circuits of small-only / (4 rho* nu ln(1/beta)/(1-m)) = 0.2186
+Test 5: KILL (i). lhs_t = sum_A P[A minimal jointly pivotal] prod q/(1-q);  piv_t = E[C(#on pivotal leaves, t)];  kill_t = E[# minimal kill sets of size t]
+  AND(a,b), q=(0.3,0.6): lhs_2=0.1800 piv_2=0.1800 kill_2=0.0000   (lhs_1=0.3600 piv_1=0.3600 kill_1=0.3600)
+  OR(a,b),  q=(0.3,0.6): lhs_2=0.0000 piv_2=0.0000 kill_2=0.1800
+  200 random read-once formulas (3 to 7 leaves): lhs != piv in 0; lhs != kill in 200; lhs_t > kill_t (the inequality used in KILL (i)) in 110; #pivotal > smallest certificate in 0
+Test 6: adv <= sum_t (EXP terms) <= (1-beta)((1+rho*)^W - 1), abstract model, random formulas
+  violations: 0 of 100; max adv/bound = 0.534
+Test 7: two leaves = OR of the 3 edges of vertex-disjoint triangles sets {0,1,2}, {3,4,5}, n = 8: P[both off, both switch] against P[both off] r_1 r_2
+  k=3 p=0.3  P[both off, both switch]=0.00000  P[both off] r1 r2=0.00960  ok=True
+  k=4 p=0.3  P[both off, both switch]=0.01513  P[both off] r1 r2=0.02941  ok=True
+  k=5 p=0.5  P[both off, both switch]=0.00670  P[both off] r1 r2=0.00797  ok=True
+  k=6 p=0.2  P[both off, both switch]=0.20597  P[both off] r1 r2=0.20898  ok=True
+```
+
+Models: Test 1 and Test 7 are exact in the graph model (G(n,p) on the listed edges, uniform k-set K). Tests 2, 4, 5, 6 use the abstract leaf model (independent leaves, independent switches), which is what the proofs use for disjoint supports apart from the common K; a violation there would be a counterexample to the proof, not necessarily to a graph statement.
+
+### Verdict
+
+second AI audit: gap repaired for R459 (KILL) (i); second AI audit: OPEN GAP for the output step of R453 (iii), R454 (iii), R455 (iv) under sharing (ln(1/beta) must read ln(1/beta) + Delta_W/2, and the constants must read 4 nu, 4 nu + nu_sh); second AI audit: no gap found for R452 (statements), R455 (i)-(iii), R456, R457 (i), R458.
+
+A later pass should look at: Section 278 (R460 OVL: which correlation factor replaces negative association, and whether KILL is quoted with kill sets or with pivotal leaves); a graph-model exact test of SHARE with real shared h-gates; whether later rounds bound W for approximator layers.
