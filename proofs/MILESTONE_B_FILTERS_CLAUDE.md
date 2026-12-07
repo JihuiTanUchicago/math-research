@@ -4935,3 +4935,28 @@ number of component shapes is bounded in terms of r and s.
 p'^|t| and the actives are independent by linearity). Otherwise |K| >= sqrt(mu/2) (roughly), a binomial tail. []
 Bearing: direct. First class of DNFs, closed under arbitrary size, for which (H2) is proved outright; the general DNF case now needs a
 decomposition into linear pieces plus overlap cores (F182 is an overlap core).
+
+## 128. Round 1268 (item 69): (H2) for bounded-support DNFs of bounded pair-degree (Theorem PDB, R329)
+Setting: D a monotone DNF with term support <= s; its PAIR-DEGREE d is the maximum over pairs e of the number of terms containing e
+(linear = pair-degree 1). C_s = C(s, 2), c_s = p'^(-C_s), mu = sum_t p'^|t|, w_e = sum_{t containing e} p'^|t|, Lambda = sum_e w_e <= C_s mu,
+Lambda_max = max_u sum_{e containing u} w_e <= C_s mu, A = a C_s mu, and v_1 = ceil(v_0 / (s (1 + C_s d))).
+Theorem PDB (registered as R329). For every such D (any size) and kappa = o(n):
+    Pr[B'_{v_0}(D)] <= C(s, d, v_0) a A^(v_1 - 1)                                                   if mu <= 8 d kappa^2,
+    Pr[B'_{v_0}(D)] <= C(s, d, v_0) mu^(v_1) exp(-mu / (4 (1 + 2 C_s d))) + Pr[|K| >= sqrt(mu/(2d))] - type tail   otherwise.
+So for constant s, d and kappa <= C log n, condition (*') holds once v_1 >= 4 + o(1), i.e. v_0 >= 4 s (1 + C_s d) + O(1).
+Proof. (1) Extraction. If B' holds there is a minimal active family T with union >= v_0; each member has a private vertex, so v_0 / s <= |T|.
+Greedily choose members pairwise EDGE-DISJOINT: each chosen member excludes at most C_s d others (pair-degree), so the chosen T' has
+|T'| >= |T| / (1 + C_s d) >= v_1 members, still with private vertices; their outside parts are pairwise disjoint.
+(2) Forcing and far terms. As in R326, Pr[B' | K, omega] <= sum over edge-disjoint families T' of v_1 active candidates of
+prod_{t in T'} p'^|t_out| * Pr(D_omega^{S_T'} = 0). Let Z = K + V(T') and D_far the terms with no pair inside Z; their pairs avoid E(K) and
+S_T', so Pr(D_omega^{S_T'} = 0) <= Pr(D_far = 0), and D_far has pair-degree <= d, hence Janson's Delta <= C_s d mu_far and
+Pr(D_far = 0) <= exp(-mu_far / (2 (1 + 2 C_s d))) (Janson's inequality in the form exp(-mu^2 / (2(mu + 2 Delta)))). Moreover
+mu_far >= mu - d C(|Z|, 2).
+(3) Counting. Choose for each member a representative pair inside K; summing over terms through a pair gives the weight w_e (times c_s).
+Components and spanning trees as in R328 give, for mu <= 8 d kappa^2 (so A <= 1 for kappa^3 = o(n)), at most C a A^(v_1 - 1) after
+dropping the failure factor. For larger mu, on {d C(|Z|, 2) <= mu/2} the failure factor is <= exp(-mu / (4 (1 + 2 C_s d))) and the family count
+is <= (c_s mu)^(v_1) / v_1!; the complement forces |K| >= roughly sqrt(mu / (2d)), a binomial tail. []
+Calibration. F182's DNF (x_{e0} AND triangle) has pair-degree about n^3 at e0, outside the theorem, as it must be: its loss came exactly
+from one heavy pair. Polynomial-size DNFs may have heavy pairs; the remaining step is to force the heavy pairs (kernels) and apply
+Theorem PDB to the light remainder.
+Bearing: direct. (H2) is now proved for all bounded-support DNFs of bounded pair-degree (any size); open: heavy pairs / kernels.

@@ -511,3 +511,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1265 (F182, R326): no new literature; the counterexample is elementary (triangle-freeness probability of G(n,p'), Janson).
 - Round 1266 (R327): large deviations of weighted subgraph (edge) counts inside random vertex subsets: Janson-Rucinski 'The infamous upper tail' (Random Structures Algorithms 2002) and the deletion method are the relevant tools for C1266.
 - Round 1267 (R328): the spanning-tree embedding count (sum over embeddings of a connected graph bounded by total weight times max degree weight to the power v - 2) is the standard tool in subgraph-count moment bounds (Janson-Luczak-Rucinski, Random Graphs, Ch. 3).
+- Round 1268 (R329): Janson's inequality Pr[no event] <= exp(-mu^2/(2(mu + 2 Delta))) (Janson-Luczak-Rucinski, Random Graphs, Thm 2.18 (ii)); greedy edge-disjoint extraction is standard.

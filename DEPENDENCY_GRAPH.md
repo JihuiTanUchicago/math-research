@@ -745,3 +745,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - F182: R323 too lossy; R326 (exact forcing of outside parts) ; (H2) for DNFs <- R326 + C1265.
 - R327 <- edge-disjointness; (H2) for linear DNFs <- R327 + C1266.
 - R328 <- R327 + spanning-tree counting; (H2) for linear bounded-support DNFs (any size).
+- R329 <- R326 + R328 + Janson; (H2) for bounded-support bounded-pair-degree DNFs; general bounded-support DNFs <- R329 + C1268.
