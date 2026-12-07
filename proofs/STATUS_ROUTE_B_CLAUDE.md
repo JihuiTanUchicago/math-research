@@ -3212,3 +3212,6 @@ Topic check: a deterministic family bound plus a Poisson generating function sho
 
 ## Round 1352 (item 77, round 8/10)
 Topic check: shared cores of sunflower DNFs raise the window bound by 1e9 to 1e30 but leave it 58+ orders of magnitude below the allowance (R395). So the clique-indicator part of hybrid approximators is safe for polynomial size. The route's open parts are the precision-1/N approximation at constant density and multi-layer composition.
+
+## Round 1353 (item 77, round 9/10)
+Topic check: sunflower plucking at constant density has an error that cannot be driven to 1/N (R396), which quantifies F193. Item 77 cleared the clique-indicator parts of hybrid approximators on the top window, but the precision-1/N approximation step, the obstacle of round 1252, is unchanged.

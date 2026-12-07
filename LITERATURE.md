@@ -590,3 +590,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Harris, T. E., A lower bound for the critical probability in a certain percolation process, Proc. Cambridge Philos. Soc. 56 (1960) 13-20; Fortuin, C. M., Kasteleyn, P. W. and Ginibre, J., Correlation inequalities on some partially ordered sets, Comm. Math. Phys. 22 (1971) 89-103. Cited in round 1351 (correlation of small missing sets).
 
 - Round 1352: no new reference.
+
+- Round 1353: no new reference (Razborov 1985 and Alon-Boppana 1987 for plucking, already listed).

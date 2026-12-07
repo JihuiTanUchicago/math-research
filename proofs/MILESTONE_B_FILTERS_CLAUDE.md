@@ -8591,3 +8591,64 @@ Corrected form of the reduction of Sections 208 to 210 (what a proof of the D AN
 None of (i), (ii) is proved in the repository. The registry consequence of R392 ('window(D AND G), window(D OR G) <= polylog (1 + Delta I)/N') is therefore conditional on (i), (ii), (iii), not only on C1316.
 
 Tests: python3 audits/scripts/audit_r1345_r1350_werr_cross_mu.py (32 s, standard library). Author's scripts r1347_product.py and r1350_regroup.py rerun (all printed values reproduced). Not rerun: r1346, r1349, r1351 (mpmath absent; the first two relative differences of r1349 at n = 1e3 and the first row of the table of Section 212 were recomputed independently).
+
+## 214. Round 1353 (item 77, round 9/10): quantifying F193's constant (computation, R396); synthesis of item 77 (rounds 1345-1353)
+
+Topic check: plucking a sunflower of clique indicators at p = 1/2 errs with probability p^(C(c,2)) (1 - p^e)^r, which is 0.469 for the smallest case (exact at n = 7). Driving it to 1/N needs r of about 2^e ln N petals, where e = C(l,2) - C(c,2), which is 10^20 to 10^56 petals already at l = 12..20. So the per-gate error of sunflower plucking at constant density is constant for every feasible sunflower: F193 quantified. Item 77 showed that the clique-indicator part of hybrid approximators is safe on the top window. The approximation step at precision 1/N is the old obstacle, unchanged.
+
+Computation (experiments/s41/r1353_pluck_error.py). The error of replacing OR_i [Y u P_i] (core |Y| = c, r disjoint petals) by [Y] under G(n, p) is Pr[[Y] = 1, no term] = p^(C(c,2)) (1 - p^e)^r.
+- Exhaustive at n = 7 (x = 4, c = 2, r = 2): 0.469238, equal to the formula.
+- Petals needed for error <= 1/N, r = 2^e (ln N + C(c,2) ln 2):
+
+| l | c | e | n = 1e4 | n = 1e12 |
+|---|---|---|---|---|
+| 4 | 2 | 5 | 5.9e2 | 1.8e3 |
+| 8 | 4 | 22 | 9.2e7 | 2.5e8 |
+| 12 | 6 | 51 | 6.3e16 | 1.5e17 |
+| 16 | 8 | 92 | 1.8e29 | 3.7e29 |
+| 20 | 10 | 145 | 2.2e45 | 3.8e45 |
+
+Disjoint petals allow r <= n/(l - c). So error 1/N by plucking requires 2^(C(l,2)) <= n/polylog, i.e. l <= sqrt(2 log2 n). But Section 112 showed that the approximation errors at precision 1/N need l >= C log n. The two requirements are incompatible at constant density for every n.
+
+**Observation R396 (PENDING AUDIT).** At p = 1/2, sunflower plucking of clique-indicator terms of size l has error p^(C(c,2)) (1 - 2^(-e))^r with e = C(l,2) - C(c,2). Error 1/N needs r >= 2^e ln N, impossible with disjoint petals unless l = O(sqrt(log n)). Combined with Section 112 (l >= C log n), the classical approximation method cannot reach precision 1/N at constant density. This is the quantitative form of F193.
+
+### Synthesis of item 77
+
+Chain:
+    milestone B' <= (H1) + C1313 + R295 + R337 + R364 + R385,
+    C1313 <= C1314 (hybrid approximation at precision polylog/N) + R387 (WERR) + window bounds of the approximator:
+        D-parts (clique-indicator DNFs): R393 (MU), R394 (CIDU-P, random), R395 (CIDU-S, sunflower);
+        G-parts (count thresholds): Corollary CS (R383), PROJ (R382);
+        one composition layer D with G: PROD (R389), CROSS (R390), SMD (R391), CIDW' (R392, now via C1316).
+
+Results of item 77:
+
+| result | content | status |
+|---|---|---|
+| R387 WERR | window error transfer m to A | kept |
+| F200 | window form does not relax the approximation requirement | kept |
+| R388 CIDW | single-set window CID | corrected: single-set form false (F202); holds via unions (R394, R395) |
+| F201 | term count not the bottleneck | kept |
+| R389 PROD | tilted part + cross term | kept |
+| R390 CROSS | cross term factorises | kept (sketch) |
+| R391 SMD | (SM) at relative scale N/polylog | kept (Poisson model) |
+| R392 CIDW' | slice/link CIDW | conditional on C1316 for general DNFs; holds for random and sunflower DNFs in the models |
+| R393 MU | exact Moebius of clique DNFs via unions | kept |
+| F202 | single-set CID fails | kept |
+| R394 CIDU-P | family bound + Poisson generating function | kept (model) |
+| R395 CIDU-S | sunflower DNFs safe | kept (disjoint petals) |
+| R396 | plucking error constant at constant density | kept (computation) |
+
+What remains:
+- (a) C1314 proper: approximating polynomial-size monotone circuits at precision polylog/N under the null and the planted law at constant density by hybrid functions. R396 shows that clique-indicator plucking cannot do it. Count-threshold parts must absorb what plucking cannot. This is where item 74 found unbounded activity (F194), and Section 180 proposed C1305.
+- (b) Multi-layer composition of D- and G-parts (iterating PROD/CROSS), the depth question.
+- (c) Recursive sunflower correlations (overlapping petals) for C1316 beyond the models.
+
+Honest assessment. Item 77 settled, in the models, that the clique-indicator part of any hybrid approximator with polynomially many terms has negligible top-window mass, with margins of dozens to hundreds of orders of magnitude. It also showed that one layer of composition with a count threshold is harmless. It did not touch the core: the approximation step at precision 1/N at constant density. That step was already identified as the obstacle in Section 112 (round 1252) and F193 (round 1320), and R396 quantifies it. In substance, the planted-clique route's open problem is the same as in round 1252: an average-case monotone lower bound at precision 1/N at constant density. Items 75-77 cleared everything around it.
+
+Literature: Razborov 1985 and Alon-Boppana 1987 for plucking; Section 112 and F193 of this repository.
+
+Self-critique:
+1. R396 treats disjoint petals only. Overlapping petals (larger r for the same n) could reduce the error, but each petal still needs e = C(l,2) - C(c,2) specific pairs, and overlapping petals are positively correlated, so the reduction is limited.
+2. The incompatibility 'l <= sqrt(2 log2 n) versus l >= C log n' is stated for the classical plucking scheme. Robust-sunflower variants change the per-petal requirement only by constants in the exponent, but this was not re-derived.
+3. The synthesis is close to the conclusion of round 1252. Items 75-77 took thirty rounds to arrive back at it with peripheral parts proved. A referee would ask whether a different planted distribution or a non-approximation technique should be tried instead (item 78 should consider this).

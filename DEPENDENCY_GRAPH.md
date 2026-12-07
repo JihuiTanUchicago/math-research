@@ -859,3 +859,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1351: R393 -> R394 (CIDU-P); C1316 <= R394 + correlation inequality for overlapping terms; R388 and R392 restored in the Poisson model for polynomially many terms.
 
 - Round 1352: R393 + R394 -> R395 (CIDU-S); C1316 for sunflower DNFs (unions of sunflowers: sketch).
+
+- Round 1353 (item 77 synthesis): C1313 <= C1314 + R387 + {R393-R395 (D-parts), R382/R383 (G-parts), R389-R392 (one layer)}; R396 obstructs C1314 via classical plucking.
