@@ -1184,3 +1184,6 @@ For monotone m the Newton error is sum_(l >= v_0) d_l + sum_(l < v_0) gamma_l d_
 
 ## F197 (round 1335): threshold-width (sharp-threshold) theorems as a route to the profile scale C1310
 Friedgut-Kalai, Bourgain/Friedgut and Hatami give lower bounds on total influence (sharpness) or structure at low influence. C1310 needs upper bounds on the high-order differences of the clique-size profile, equivalently smoothness of the star-effectiveness ratio rho_m(l) of Lemma STAR (R378). Upper bounds on influence (I = O(sqrt N) for monotone m) control only first differences, and bounding rho step-wise is equivalent to FLIP, which is circular (R372). The direction is wrong; the low-influence structure theorems remain a possible tool for the case I <= polylog. Section 195.
+
+## F198 (round 1336): junta approximation (Friedgut, Hatami) for the low-influence case of C1310
+Junta theorems approximate m with I(m) <= C to error epsilon by juntas of size exp(O(C/epsilon)). C1309 needs the profile error at polylog/N under the planted laws X_i. That forces epsilon of about 1/N, hence junta size exp(N), and transferring closeness from W to X_i is circular (F195). Exact vertex-juntas are fine (R379) and rare events are harmless by absolute size, but constant-probability low-influence non-local functions are not reached. Section 196.

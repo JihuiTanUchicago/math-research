@@ -556,3 +556,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1334: pequalnp-proofs recheck (git fetch --depth=1): FETCH_HEAD 4db4bf9, unchanged; no bearing. Next recheck in round 1344.
 
 - Hatami, H., A structure theorem for Boolean functions with small total influences, Ann. of Math. 176 (2012) 509-533; Kahn, J., Kalai, G. and Linial, N., The influence of variables on Boolean functions, FOCS 1988. Cited in round 1335 (F197).
+
+- Friedgut, E., Boolean functions with low average sensitivity depend on few coordinates, Combinatorica 18 (1998) 27-35. Cited in round 1336 (F198).

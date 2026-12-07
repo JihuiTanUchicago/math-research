@@ -2709,3 +2709,5 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1334 (Claude, item 75 closed): Lemma NEWTON' (R377) corrects R373: the profile must be averaged over uniform i-sets, since the R337 slices are not vertex-symmetric; with that change NEWTON holds for every m and every |K|. Random-|K| form stated. pequalnp unchanged (4db4bf9). Closing summary of item 75; item 76 (C1310 by threshold-width methods) opened. Section 194.
 
 - Round 1335 (Claude, item 76 round 1/10): Lemma STAR (R378): along the clique path the profile increments are (i-1)(1-p)(I/N) rho_m(i) with rho_m(2) = 1 exact. Threshold-width theorems give influence lower bounds, the wrong direction for C1310 (F197). Max-degree calibration: rho(i) = exp((i-2)/s), s of about sqrt(n/log n). Section 195.
+
+- Round 1336 (Claude, item 76 round 2/10): Lemma VJUNTA (R379): exact vertex-juntas have polynomial clique-size profiles and negligible Newton error. Junta approximation fails at precision 1/N (F198). Deep-tail thresholds are harmless by absolute size (exact computation n = 200..5000). The open low-influence case is constant-probability non-local functions. Section 196.

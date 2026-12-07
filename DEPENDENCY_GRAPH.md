@@ -825,3 +825,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1334: R370 -> R377 (NEWTON', replaces the symmetric clause of R373); C1282 <=> C1309 (averaged profile) via R377; item 75 closed, item 76 targets C1310.
 
 - Round 1335: R375 + R377 -> R378 (STAR); C1310 <=> smoothness of rho_m along the clique path; width-theorem route F197.
+
+- Round 1336: R370 + R377 -> R379 (VJUNTA, low-influence local case of C1310); junta-approximation route F198.

@@ -3161,3 +3161,6 @@ Topic check: NEWTON needed vertex-symmetric m. The corrected NEWTON' (R377) aver
 
 ## Round 1335 (item 76, round 1/10)
 Topic check: Lemma STAR (R378) writes the clique-size profile through the star-effectiveness ratio rho_m(l), with rho_m(2) = 1 exact; C1310 is smoothness of rho_m. Sharp-threshold theorems bound influence from below and do not help (F197). The remaining tool candidate is low-influence structure theory.
+
+## Round 1336 (item 76, round 2/10)
+Topic check: exact vertex-juntas have polynomial profiles (R379), and rare-event thresholds are harmless by absolute size. Junta approximation cannot reach precision 1/N (F198). The open low-influence case is constant-probability non-local functions, which the non-symmetric slices of R337 may realise.

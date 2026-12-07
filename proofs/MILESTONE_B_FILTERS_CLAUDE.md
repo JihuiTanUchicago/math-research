@@ -7735,3 +7735,50 @@ Self-critique:
 1. The claim that width theorems give only lower bounds on influence is correct for the cited theorems. But Bourgain's and Hatami's theorems also give structure (approximation by juntas) in the low-influence case, which could imply smoothness there; this is not yet used.
 2. The calibration uses one symmetric statistic. Circuits with rho_m growing fast but smoothly (for example exp(l^2/s)) would satisfy C1310 with s replaced by sqrt(s), so the real requirement is on the exponent's scale, not on rho itself.
 3. Lemma STAR uses the uniform-order coupling. For non-symmetric slices m_j the identity holds in the averaged form (R377), but rho_m(l) then mixes the effects of different stars and may hide cancellations.
+
+## 196. Round 1336 (item 76, round 2/10): low-influence monotone functions: exact vertex-juntas have polynomial profiles (Lemma VJUNTA, R379); the junta-approximation route fails at precision 1/N (F198); deep-tail max-degree thresholds (computation)
+
+Topic check: a monotone function that depends only on pairs inside a vertex set S has a clique-size profile that is a polynomial of degree |S| in i, with its degree->= v_0 part of size (2|S| k/n)^(v_0). So exact vertex-juntas satisfy C1309 with room to spare. But Friedgut/Hatami give junta approximations only to error epsilon with junta size exp(O(I/epsilon)), useless at epsilon = polylog/N, so the low-influence case is not closed by structure theorems (F198). Deep-tail thresholds (rare events) are harmless, because their absolute profile is tiny.
+
+**Lemma VJUNTA (R379, PENDING AUDIT).** Let m depend only on the pairs inside S, |S| = s, and let a-bar be its averaged profile. Then
+    a-bar(i) = sum_(T subset of S) g_T h_(|T|)(i),   g_T = E_W m(W + E(T)),   h_t(i) = [i]_t [n - i]_(s - t) / [n]_s
+([x]_j the falling factorial), a polynomial of degree <= s in i. For k <= C log n and s <= polylog,
+    |a-bar(k) - P_(v_0 - 1)[a-bar](k)| <= (1 + B(k, v_0)) 2^s (2 s k / n)^(v_0),
+which is polylog n^(-v_0) and far below 1/N for v_0 >= 3.
+Proof.
+1. V_i is a uniform i-set independent of W, and m(W + E(V_i)) depends on V_i only through T = V_i cap S. Pr[V_i cap S = T] = h_(|T|)(i).
+2. Expanding h_t(i) in powers of i/n: [n - i]_(s-t)/[n]_s = n^(-t) prod_j (1 - (i + j)/n)/(1 - j/n) up to the factors from [n]_s. The coefficients of i^j for j >= v_0 are at most C(s, j) n^(-j) in absolute value times n^(-t) [i]_t, which is bounded by 1.
+3. Take Q = the truncation of a-bar to degree < v_0 in this expansion; it is a polynomial of degree < v_0 in i. Then max_(i <= k) |a-bar(i) - Q(i)| <= 2^s sum_(j >= v_0) C(s, j)(k/n)^j <= 2^s (2sk/n)^(v_0).
+4. By TAILF (R370) the Newton error is at most (1 + B) times this maximum. []
+Remark. Vertex-juntas include edge-juntas on few edges (the dictator x_e: a-bar(i) = p + (1 - p) C(i, 2)/N, degree 2, Newton error 0) and all functions of the subgraph induced by a fixed small vertex set.
+
+F198 (recorded in FAILED_APPROACHES.md). The junta-approximation route to C1310 in the low-influence case. Friedgut's junta theorem gives, for I(m) <= C, a junta J on exp(O(C/epsilon)) coordinates with Pr_W[m != J] <= epsilon. Hatami's theorem gives a similar statement for p-biased measures with 'pseudo-juntas'. Three reasons this fails:
+- Precision. The Newton error of m - J is at most (1 + B) max_i |a-bar_m(i) - a-bar_J(i)|, and the profiles are expectations under the planted laws X_i, not under W. Contiguity of X_i to W costs at least the planted advantage, which is circular (F195). Even ignoring this, epsilon must be polylog/N, which forces a junta size of exp(N), not polylog.
+- No exact substitute. LOCPAT (R351) splits off local parts exactly, but a low-influence monotone function is typically an OR of many rare local events (e.g. [some vertex has degree >= d] for d deep in the tail), which is not a vertex-junta. Inclusion-exclusion over the local events has as many terms as events, with no control on its profile beyond the trivial one.
+- What does work for such ORs is absolute smallness, below.
+So structure theorems do not give C1310 at the needed precision; the low-influence case must be handled by absolute size, by exact locality, or by a different mechanism.
+
+Computation (experiments/s41/r1336_tail_maxdeg.py; exact mpmath, 80 digits, Poisson model). m_d = [max degree >= d], d moved from the median d_med of the maximum degree to n - 2 (fractions 0 to 1); k = round(2 ln n). The profile scale shrinks from sqrt(n) to O(1): a(k)/a(0) grows up to 54 at n = 200 and 113 at n = 1000. But N|err|/(1 + I) is:
+
+| n | frac 0 (median) | 0.25 | 0.5 | 1.0 |
+|---|---|---|---|---|
+| 200 (v_0 = 5) | 0.78 | 1.7e-2 | 1.2e-10 | 4.4e-50 |
+| 1000 (v_0 = 5) | 1.58 | 1.2e-17 | 3.3e-62 | 1.0e-287 |
+| 5000 (v_0 = 5) | 0.84 | 2.8e-84 | 4.0e-307 | 9.7e-1489 |
+
+The ratio is largest at the median (polylog, decaying for v_0 = 7: 0.33, 0.046, 4.2e-4). Steep profiles occur only where the absolute probability is exponentially small, so N a(k) is tiny. This is the general picture for rare-event ORs: the steepness of the profile is paid for by the smallness of a(k). For monotone m with a(0) <= epsilon_0, |err| <= (1 + B) a(k), and a(k) <= a(0) exp(O(k s^(-1))) on the scale s of the tail.
+
+Observation 196.1 (heuristic, recorded with R379). The low-influence danger zone for C1310 is not 'rare events' (absolute smallness) and not 'juntas' (VJUNTA), but functions with I(m) <= polylog, Pr[m] in [epsilon_0, 1 - epsilon_0], that are not close to vertex-juntas. By Friedgut-Kalai such functions are far from symmetric; for slices m_j of R337 this is possible, since they need not be graph properties.
+
+Literature: Friedgut, E., Boolean functions with low average sensitivity depend on few coordinates, Combinatorica 18 (1998) 27-35; Hatami 2012 (as in round 1335). No reference gives junta approximations at precision polynomially small in the number of variables. Known lower bounds on junta size (tribes-type functions) show that error 1/N with polylog juntas is impossible in general.
+
+Bearing on P vs NP. Direct and partial: the low-influence case splits into three parts:
+- exact vertex-juntas: proved (R379);
+- rare events: harmless by absolute size (computation);
+- constant-probability low-influence non-local functions: open, and structure theorems cannot reach it (F198).
+The last part matters because the R337 slices are non-symmetric.
+
+Self-critique:
+1. VJUNTA's bound is crude (2^s); with s = polylog it is n^(o(1)) and harmless, but for s = n^(epsilon) it fails, and juntas on n^(epsilon) vertices are polynomial-size circuits.
+2. The rare-event computation is for one family. An OR of rare events, each with steep profile, whose union has constant probability (e.g. many tail statistics on different vertex subsets) would combine constant a(0) with steep pieces. This is the intermediate regime again, and it is not covered.
+3. Observation 196.1 is a heuristic classification, not a theorem; whether non-symmetric constant-probability low-influence slices actually arise from circuits for CLIQUE-like f is unknown.
