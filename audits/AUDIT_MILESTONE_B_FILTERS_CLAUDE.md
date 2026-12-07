@@ -2210,3 +2210,75 @@ epsilon > 0; Lemma LAYERS'). R380, R381, R384, R386: observations, hand statemen
 One ERROR, one GAP (constant in C1312), five MINOR. A later pass should look at: items (i), (ii) of Section 202 (do PL1/WR and
 RV really transfer to fixed-size weights with density matching: this is the unchecked part of R385); the weak-detection claim
 of Section 201; the tables of 197, 198, 199, 201 with a decimal reimplementation.
+
+## Pass of run 94 (2026-12-07): Sections 206 to 211 (rounds 1345 to 1350), Section 212 read
+
+Audited text: Sections 206 to 211 as of commit 6655b93; Section 212 as of commit e785353 (arrived during the run, one reading).
+Scope: every lemma statement and proof line of R387 to R394 read; WERR, MU, the identities of PROD and steps 1, 3 of CROSS
+rederived; CROSS step 2, 4 and the consequences of Sections 209, 210 checked for what they actually bound. Not done: tables
+of Sections 207, 210, 212 (mpmath), the literature paragraphs, conjectures C1314 to C1316 themselves.
+
+Findings by lemma.
+- WERR (R387): OK. MINOR: constant B(k,5) - 1; eps_0 under the matched null. F200: MINOR, upper bound only.
+- CIDW (R388): ERROR (withdrawn by the author in Section 211). The n = 7 table does not violate the displayed inequality
+  (B_v >= 1, right side >= L (k - v_c) = 36 > 4.41); an explicit family does at finite parameters: D = OR of all pairs in Y,
+  c_v(D) = (1 - p)^C(y,2) (-1)^v (v - 1) C(y, v) exactly; p = 0.02, n = 1e10, k = 13, v_c = 8, y = 30: 1.75e4 against 435
+  in units of [k]_9/[n]_9. No violation by this family for fixed p, n to infinity. Substitute on a small vertex set: VJUNTA'.
+- PROD (R389): OK. MINOR: factor (1 - p) by conditioning on L; exponent v_0 + 1 rather than v_0 + 2.
+- CROSS (R390): GAP, open. G1 max_L (counterexample to usefulness: D = [X], L = E(K) minus a perfect matching of X);
+  G2 (SM) is pointwise, tails need the l1 norm; j' ranges over [theta' - r, theta']; G3 constants of (LL); G4 low-order link
+  tails at v_0 = 5 for r >= 1 (conclusion polylog/N, not o(polylog/N)); G5 Corollary CS unavailable under conditioning.
+  Corrected form of the reduction written in the Auditor revision (use v_0 = v_c + 1; needs (i), (ii), (iii) there).
+- SMD (R391): model computation OK. Outside the model: r = 1 proved in the annotation (pivotal pairs, first moment);
+  r >= 2 open.
+- CIDW' (R392): probability bounds OK; window conclusions fall with CIDW. MINOR: link weights.
+- MU (R393): OK (exact tests). ERROR in the reading of the table: |window| <= H1 + U2 is false (three disjoint pairs on
+  6 vertices: 0 against 1/8). First display of C1316 is a theorem (= CIDU-P (a)).
+- CIDU-P (R394): OK as a model statement; first table row checked by hand.
+
+Tests (python3 audits/scripts/audit_r1345_r1350_werr_cross_mu.py, 32 s):
+
+```
+T1  Section 206 table
+   n=1e+04 k=23 (file 23) v_c=18 (file 18) B(k,v_c+1)=3.23e+09 N=5.00e+07 B(k,5)=1.28e+05  sum_(5..v_c) T_v * N/(ln n)^8 = 0.355
+   n=1e+06 k=35 (file 35) v_c=30 (file 30) B(k,v_c+1)=8.89e+13 N=5.00e+11 B(k,5)=7.88e+05  sum_(5..v_c) T_v * N/(ln n)^8 = 0.618
+   n=1e+09 k=54 (file 54) v_c=48 (file 48) B(k,v_c+1)=1.47e+21 N=5.00e+17 B(k,5)=4.87e+06  sum_(5..v_c) T_v * N/(ln n)^8 = 0.081
+   n=1e+12 k=73 (file 73) v_c=67 (file 67) B(k,v_c+1)=3.86e+27 N=5.00e+23 B(k,5)=1.69e+07  sum_(5..v_c) T_v * N/(ln n)^8 = 0.0294
+T2  Lemma WERR, 6 vertices, k = 6, p = 1/2, v_c = 5 (window = layer 6, middle = layer 5)
+   q=0.2: eps_0=0.2025 eps_k=0.0000 window=+0.0386 layer5=-0.0579 bound=1706.726  TAILF step exact: True  density step: True
+   q=0.002: eps_0=0.0019 eps_k=0.0000 window=+0.0117 layer5=-0.0183 bound=19.031  TAILF step exact: True  density step: True
+   q=0.002: eps_0=0.0020 eps_k=0.0000 window=-0.0052 layer5=+0.0066 bound=19.589  TAILF step exact: True  density step: True
+   q=0.2: eps_0=0.2014 eps_k=0.0000 window=-0.0483 layer5=+0.0186 bound=1697.560  TAILF step exact: True  density step: True
+   q=0.02: eps_0=0.0197 eps_k=0.0000 window=+0.0335 layer5=-0.0029 bound=173.507  TAILF step exact: True  density step: True
+   q=0.02: eps_0=0.0208 eps_k=0.0000 window=+0.0359 layer5=-0.0417 bound=183.400  TAILF step exact: True  density step: True
+   failures: 0
+T3  Lemma MU (asserted inside), window via MU = window via profile, |window| <= FAM, and |window| <= H1 + U2 ?
+   3 disjoint edges       L=3 v_c=5: window=+0.12500 (profile +0.12500, equal: True) A=0.1250 H1=0.0000 U2=0.0000 FAM=0.1250  |win|<=FAM: True  |win|<=H1+U2: False
+   3 triangles in a ring  L=3 v_c=5: window=+0.38672 (profile +0.38672, equal: True) A=0.3867 H1=0.0000 U2=0.0000 FAM=0.3867  |win|<=FAM: True  |win|<=H1+U2: False
+   3 disjoint edges       L=3 v_c=4: window=+0.12500 (profile +0.12500, equal: True) A=0.1250 H1=0.0000 U2=0.0000 FAM=0.1250  |win|<=FAM: True  |win|<=H1+U2: False
+   random 3-cliques       L=3 v_c=5: window=+0.32812 (profile +0.32812, equal: True) A=0.3281 H1=0.0000 U2=0.0000 FAM=0.3281  |win|<=FAM: True  |win|<=H1+U2: False
+   random 3-cliques       L=3 v_c=5: window=+0.38672 (profile +0.38672, equal: True) A=0.3867 H1=0.0000 U2=0.0000 FAM=0.3867  |win|<=FAM: True  |win|<=H1+U2: False
+   random 2-cliques       L=8 v_c=4: window=+0.00781 (profile +0.00781, equal: True) A=0.0391 H1=0.0000 U2=0.0000 FAM=0.5547  |win|<=FAM: True  |win|<=H1+U2: False
+   random 2-cliques       L=3 v_c=5: window=+0.00000 (profile +0.00000, equal: True) A=0.0000 H1=0.0000 U2=0.0000 FAM=0.0000  |win|<=FAM: True  |win|<=H1+U2: True
+   random 4-cliques       L=8 v_c=5: window=-0.32056 (profile -0.32056, equal: True) A=0.4802 H1=0.0000 U2=1.4467 FAM=3.4648  |win|<=FAM: True  |win|<=H1+U2: True
+T4  Lemma CIDW (stated inequality) for D = OR of all pairs inside Y
+   c_v brute force = closed form (v = 2..5): True ['352947/500000', '-117649/125000', '352947/1000000', '0']
+   p=0.02 n=1e+10 k=t=13 v_c=8 y=30 L=435: |window| / ([k]_(v_c+1)/[n]_(v_c+1)) = 1.746e+04; CIDW bound / (same) = 435; violated: True
+   p=0.02 n=1e+08 k=t=11 v_c=7 y=30 L=435: |window| / ([k]_(v_c+1)/[n]_(v_c+1)) = 6249; CIDW bound / (same) = 435; violated: True
+   p=0.05 n=1e+10 k=t=17 v_c=12 y=22 L=231: |window| / ([k]_(v_c+1)/[n]_(v_c+1)) = 42.66; CIDW bound / (same) = 231; violated: False
+   p=0.5 n=1e+06 k=t=35 v_c=30 y=40 L=780: |window| / ([k]_(v_c+1)/[n]_(v_c+1)) = 1.29e-225; CIDW bound / (same) = 780; violated: False
+   Section 211 table, row 12 x K_4, v_c = 4, k = n = 7: stated bound >= L (k - v_c) = 36 > 4.408 (B_v >= 1): not violated
+T5  Lemma CROSS: link identity and dG
+   failures: 0
+T6  Lemma SMD, model h = 1 - exp(-L [j]_e/[M]_e), n = 1e3, e = 28, j = M/2, h(j) = 1/2
+   relative differences r = 1, 2: 7.77e-05, 2.36e-09 (file: 7.8e-5, 2.4e-9); e/j = 1.12e-04
+```
+
+Author's scripts rerun: experiments/s41/r1347_product.py (six rows; the five rows of the file reproduced to the printed
+digits) and experiments/s41/r1350_regroup.py (six rows reproduced: -4.4082, -0.4448, +0.0439, -1.4954, -1.2930, -3.2862).
+
+Verdict. R387, R389, R393, R394: second AI audit: no gap found. R388: ERROR confirmed, with a counterexample to the
+displayed inequality itself. R390 and the consequence registered under R392: second AI audit: OPEN GAP. R391: proved
+in the model and for r = 1. A later pass should look at: the asymptotic status of the displayed CIDW inequality at
+fixed p; whether the author rewrites CROSS with E_L and v_0 = v_c + 1; tables of 207, 210, 212 with Decimal; the
+factor Pr[D(W) = 0] in CIDU-P (b) outside the model.
