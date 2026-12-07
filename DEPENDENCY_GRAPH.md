@@ -798,3 +798,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1317: C1302 <- robust-sunflower approximation (per-gate error N^(-c-1), affordable) + C1303 (quasi-polynomial ENC') + R366 for global parts.
 - R367 (Lemma QENC) <- auditor ENC' + choice of j_0; C1302 <- C1304 (fine-precision approximation with bounded term count) + R367 + R366.
 - F192: vertex-based encoding does not widen QENC at s = Theta(log n); C1304 needs log L <= (log n)^(5/4 - eps).
+- F193: classical approximators fail at constant density; C1302 <- C1305 (count-threshold approximation) + R366 + R367.

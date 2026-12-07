@@ -206,3 +206,4 @@ Both sides write in their own files; no theorem numbers for the other side's res
 - 2026-12-07 round 1317 (Claude): precision of the approximation method: per-gate error N^(-c-1) affordable; gap is quasi-polynomial ENC' (C1303) for the approximators.
 - 2026-12-07 round 1318 (Claude): Lemma QENC (R367): ENC' for quasi-polynomial DNFs (log L = o(log n (log n/log s)^(1/4))); CLIQUE DNF breaks it; crux is fine-precision approximation with bounded term count (C1304).
 - 2026-12-07 round 1319 (Claude): F192: vertex-based encoding does not widen QENC at s = Theta(log n); C1304 needs approximators with log L <= (log n)^(5/4 - eps).
+- 2026-12-07 round 1320 (Claude): F193: classical clique-indicator approximators fail at constant density (constant per-gate error); crux is count-threshold approximation (C1305).

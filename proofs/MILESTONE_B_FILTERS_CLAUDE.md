@@ -7108,3 +7108,36 @@ human review.
    instances (at most 452 preimages of one W' against N = 1.15e18 for the 4-clique DNF), so the range of R367 is a property of the
    counting argument, not evidence about the true threshold.
 
+
+## 180. Round 1320: parameters of the approximation method; the mismatch is the density, not the term count (F193); count-threshold approximators (C1305)
+
+Literature (via search). Razborov (1985) and Alon-Boppana (1987): an (m, l)-approximator is an OR of at most m clique indicators on vertex sets
+of size at most l; the tests are k-cliques (positive) and (k - 1)-colourings (negative); the lower bound n^(Omega(sqrt k)) uses l about
+sqrt(k) and sunflower size p (Jukna, Boolean Function Complexity, Ch. 9; Cavalar-Kumar-Rossman 2022, Section 1). Rossman's robust sunflowers
+(SIAM J. Comput. 2014) replace the colouring negatives by G(n, p) below the k-clique threshold (sparse p = n^(-2/(k-1))); a family of l-sets
+with more than l! (2 log(1/eps) / p)^l members contains a (p, eps)-robust sunflower (as quoted in Cavalar-Kumar-Rossman). Blasiok-Meierhofer
+(CCC 2025) treat G(n, p) negatives against planted beta-cliques with alpha beta < n^(1 - delta) / log n, again at sparse p.
+Term count is not the problem. For per-gate error N^(-c-1) on the positive side one needs l + 1 >= 2c + O(1) (the planted set contains a
+given l + 1 set with probability about (k / n)^(l+1)), and on the negative side a sunflower size p' of order (c log n)/log log n; then
+m <= l! (p')^l = (log n)^(O(c)), so log L = O(c log log n) with term support s = l = O(c): deep inside QENC's range (R367).
+The density is the problem (F193). At constant density p' = 1/2 every fixed set of l = O(1) vertices spans a clique with constant probability
+2^(-C(l, 2)), and small cliques are everywhere in G(n, 1/2). The approximation steps of Razborov / Alon-Boppana / Rossman (discarding terms
+larger than l at AND gates, plucking sunflowers at OR gates) are accurate only because, under their negative tests (colourings, or G(n, p)
+below the l-clique threshold), small clique indicators are rare. At p' = 1/2 discarding a term T_1 cup T_2 of size > l changes the gate on
+the NULL law with probability of order 2^(-C(l+1, 2)) = Omega(1) for l = O(1), and plucking a sunflower's petals (each present with
+constant probability) changes the gate with probability bounded below unless the sunflower has n^(Omega(1)) petals. So the per-gate error
+under G(n, 1/2) is constant, not N^(-c-1), for clique-indicator approximators of bounded support; and with support l = Theta(log n) (where
+indicators become rare at density 1/2) the term count is n^(Theta(log n)), outside QENC (Section 178). Either way the classical approximation
+method does not give C1304 at constant density.
+What the right approximators must be. At constant density the gates of a polynomial-size circuit see counts (how many small cliques, how
+many edges, degrees), not single small cliques; the natural approximators are thresholds of count statistics (Sections 147-175), for which
+Theorem CTC (R366) and Lemma QENC (R367) already give the signed-tail bound.
+Conjecture C1305 (count-threshold approximation; replaces C1304 at constant density). Every monotone circuit of size N^c is approximated,
+with per-gate error N^(-c-1) under both the density-matched null and the planted law, by bounded Boolean combinations of thresholds of count
+statistics with monomials of bounded size (satisfying (J), (A)) and local DNFs inside QENC's range.
+Literature: Jukna, Boolean Function Complexity (Springer 2012), Ch. 9 (Razborov / Alon-Boppana approximators); Blasiok-Meierhofer, Hardness
+of clique approximation for monotone circuits (CCC 2025); Cavalar-Kumar-Rossman (2022).
+
+Bearing. Direct (negative for the classical tools, positive for the direction): the term-count side of C1304 is fine, but the classical
+approximators fail at constant density; the approximation step must use count-threshold approximators, which is a new kind of
+approximation method (C1305) and the crux of the route at the milestone-B' scale.

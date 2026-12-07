@@ -1162,3 +1162,10 @@ Replacement: condition on pairs touching K and use characteristic-function decay
 Encoding W -> W + E(U) and summing the absent set with weights rho^|A| gives (sketch) N_V <= exp(O(v_0 j_0 s + v_0^2 j_0^2)), better than
 R367's exp(O(v_0^2 j_0^4 log s)) only for supports s << j_0^3 log s; at s = Theta(log n) it needs L = n^(o(1)), worse than R367. Both fail for
 the CLIQUE_k DNF. QENC's range log L = o(log n (log n/log s)^(1/4)) stands. Section 179.
+
+## F193 (round 1320): classical approximation method (clique-indicator approximators) at constant density for C1304 (item 74)
+For per-gate error N^(-c-1) the classical parameters give l = O(c), sunflower size O(log n / log log n), log L = O(c log log n): term count
+fine. But at p' = 1/2 small cliques are everywhere: discarding a term of size l + 1 or plucking a sunflower changes a gate on the null law
+with probability bounded below, so the per-gate error is constant; with l = Theta(log n) the term count leaves QENC's range. The classical
+method needs sparse negatives (colourings, G(n, p) below the l-clique threshold). Replacement: count-threshold approximators (C1305).
+Section 180.
