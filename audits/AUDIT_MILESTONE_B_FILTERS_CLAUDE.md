@@ -2808,3 +2808,36 @@ mpmath; replaced by T4), r1390 (Monte Carlo; replaced by exact T6).
 Verdict. R429 to R435: second AI audit: no gap found in the proved statements (minor annotations and numerical
 corrections). C1325: false for growing k (construction of C1326 completed). Section 253 Part (2): not proved as written.
 
+
+## Pass of run 100, second part (2026-12-07): Sections 254, 255 (rounds 1393, 1394)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 254 and 255 at commit 363794a (R436, R437, item 82 plan).
+Read completely.
+
+Findings.
+- Section 254.1 (synthesis). Consistent with Sections 246 to 253 as written; uses the min form of JH. It predates the
+  run-100 finding on C1326 / C1325 (annotation placed in 255.3).
+- Lemma MK (R436, recorded as numerical). The inequality is a theorem: adv(A) = P[A(Y) = 1, A(N) = 0] under Y >= N, hence
+  subadditive over ORs; with GATE per kernel. MINOR: the script's conditional advantage forces the kernel edge with K
+  uniform; this is neither the conditional law given K_B nor the supremum over W, so the tabulated 'GATE sum' is a
+  slight underestimate of the proved bound. Table arithmetic: g(4)/e = 0.423, 0.130 reproduced; adv(K_B) = 0.0068 per
+  kernel at n = 60 (so GATE sum 0.0073 is plausible). Monte Carlo not rerun (advantages at noise level, as the author says).
+- Lemma PIV (R437). GAP in the statement, repaired. Proof steps are right (V' = T cap K has at least two vertices, is
+  pivotal, lies in K; union bound; [k]_a/[n]_a = C(k,a)/C(n,a)). But N_a is defined as the number of all pivotal a-sets;
+  supersets of pivotal sets are pivotal, so the sum is E[number of pivotal subsets of K] >= 2^(k-2) x (a = 2 term).
+  For the tabulated families it is 0.50, 0.62, 0.37 (u = 8, 10, 15), larger than JH. The claims 'contains R402',
+  'within a factor 2', and the table hold for PIV' (pivotal sets inside a term, a <= l), which is what the proof yields
+  and the script computes (for the full triangle family of a window every triple is pivotal when A(N) = 0:
+  E N_3 = C(u,3) P[A(N) = 0] = 39.6, 60, 44.9 as tabulated). PIV'' (minimal pivotal sets) is valid and sharper.
+- Item 82 plan: no mathematical claim to check; it should start from PIV' or PIV''.
+
+Tests. python3 audits/scripts/audit_r1393_r1394_pivotal.py (5 s). Output:
+  P1 120 families: order violations 0; restricted > HARRIS in 0; max bound/adv: minimal 1.12, restricted 1.58, all 1.95
+  P2 u=8: adv=0.0350 minimal=0.0384 restricted=0.0470 all pivotal sets=0.496
+     u=10: adv=0.0425 minimal=0.0524 restricted=0.0674 all pivotal sets=0.617
+     u=15: adv=0.0232 minimal=0.0326 restricted=0.0470 all pivotal sets=0.369
+  P3 60 families: violations 0, max adv/GATE sum 0.519
+
+Verdict. R437: second AI audit: gap repaired (statement restricted to pivotal sets inside a term). R436: inequality
+proved (was numerical); table not rerun.
+
