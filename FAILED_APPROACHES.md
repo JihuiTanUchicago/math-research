@@ -1157,3 +1157,8 @@ Conditionally on all other pairs, the triangle count is T_0 + sum_{e in M_0} x_e
 unit scale (subset sums of numbers of order n), so its finite differences are not small and Lemma DIFF-Phi gains nothing. Unit-scale
 smoothness of subgraph counts comes from the arithmetic variety of the Y_e (Fourier methods of Gilmer-Kopparty, Sah-Sawhney).
 Replacement: condition on pairs touching K and use characteristic-function decay (Lemma CHF, R358; C1295). Section 165.
+
+## F192 (round 1319): widening QENC by a vertex-based encoding count (item 74)
+Encoding W -> W + E(U) and summing the absent set with weights rho^|A| gives (sketch) N_V <= exp(O(v_0 j_0 s + v_0^2 j_0^2)), better than
+R367's exp(O(v_0^2 j_0^4 log s)) only for supports s << j_0^3 log s; at s = Theta(log n) it needs L = n^(o(1)), worse than R367. Both fail for
+the CLIQUE_k DNF. QENC's range log L = o(log n (log n/log s)^(1/4)) stands. Section 179.

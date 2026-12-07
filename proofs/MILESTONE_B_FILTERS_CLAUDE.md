@@ -7012,3 +7012,26 @@ this is checked in C1304.
 
 Bearing. Direct: the encoding side of C1302 is settled for quasi-polynomial local DNFs (R367), with an explicit margin to the clique DNF; the
 remaining crux is the term count of fine-precision approximators (C1304).
+
+## 179. Round 1319: a vertex-based encoding count (sketch) and why it does not widen QENC toward the clique scale (F192)
+
+Vertex-based count (sketch). In Lemma ENC the encoding is W -> W' = W + G with G a set of at most k = v_0 C(j_0 - 1, 2) pairs, and the
+decoding guesses pair sets (traces t cap G), giving N <= exp(O(k^2 log q)) = exp(O(v_0^2 j_0^4 log s)). Alternative: encode W -> W' = W + E(U)
+with U the union of at most v_0 minimal repairs (|U| <= m = v_0 j_0 vertices) and sum over the absent set A inside E(U) with weights rho^|A|
+instead of guessing it. Decoding U by the same Phase A / Phase B branching but over VERTEX traces V(t) cap U (at most 2^s choices per step,
+at most m steps, one new vertex per step) gives a count
+    N_V <= 2^(O(m s)) (1 + rho)^(C(m, 2)) = exp(O(v_0 j_0 s + v_0^2 j_0^2)).
+(This is a sketch: the branching must be re-checked with W unknown during decoding, as in the auditor's proof; it is recorded only to
+compare ranges.)
+Comparison. With j_0 = log L / log n + O(1):
+    pair-based (R367): needs v_0^2 j_0^4 log s = o(log n);   vertex-based: needs v_0 j_0 s + v_0^2 j_0^2 = o(log n).
+The vertex-based count is better only when s << j_0^3 log s, i.e. for small supports; for supports s = Theta(log n) (the relevant scale for
+approximators of polynomial-size circuits that try to imitate clique detection) it needs j_0 s = o(log n), i.e. L = n^(o(1)), which is
+WORSE than R367 (which allows L = n^(C log log n) for s = Theta(log n)). For the CLIQUE_k DNF (s = Theta(log n), log L = Theta(log^2 n)) both
+counts fail by large margins (pair-based: j_0^4 log s = Theta(log^4 n log log n); vertex-based: j_0 s = Theta(log^2 n)).
+F192 (recorded in FAILED_APPROACHES.md): improving QENC's range by counting vertex sets instead of pair sets does not help in the critical
+regime s = Theta(log n); QENC's condition log L = o(log n (log n / log s)^(1/4)) stands as the working range, with margin (log n)^(3/4) /
+polyloglog below the clique DNF.
+
+Bearing. Calibration: the encoding side cannot easily be pushed closer to the clique scale; the margin (log n)^(3/4) must be enough, which
+puts the burden on C1304: fine-precision approximators of polynomial-size circuits must have log L <= (log n)^(5/4 - epsilon).
