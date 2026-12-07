@@ -733,3 +733,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R314 <- R301 (SDNF setting) + union bound over exact missing sets; first positive case of C1252 (clique-indicator DNFs of polynomial size).
 - R315 <- robust sunflowers; F180 (approximation method fails at constant density, scale 1/N); item 67 closed, item 68 (C1252) opened.
 - R316 <- R314 method extended to arbitrary monomials; C1252 holds for depth-2 DNFs (high part, missing-set grouping).
+- R317 <- branching count of minimal repairs; with R316: C1252 high part for depth-2 circuits and OR-of-CNF depth-3 circuits.

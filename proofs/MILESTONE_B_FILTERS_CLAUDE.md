@@ -4585,3 +4585,28 @@ is a hitting set of the failing clauses inside E(K), whose minimal hitting sets 
 expanding to DNF is exponential (this is exactly where F180 shows approximation must replace expansion); (iii) the low part and the
 reverse direction as in Section 113.
 Bearing: direct. The open core of milestone B via (SPR) is now confined to circuits of depth >= 3 and to CNF-type structure.
+
+## 116. Round 1256 (item 68): CNFs and OR-of-CNFs (depth 3): minimal repair sets (Lemma CNFH, R317); computation r1256
+Setting: C = AND_j Q_j a monotone CNF, Q_j = OR of the pairs in S_j (width w_j = |S_j|). In W ~ G(n, p') let J(W) be the failing
+clauses (S_j disjoint from W). Then C(W + E(K)) = 1 and C(W) = 0 iff E(K) meets S_j for every j in J(W). A REPAIR is a vertex set U
+with E(U) meeting every S_j, j in J(W); given W, Pr[some repair inside K] <= sum over minimal repairs U of a^|U| (binomial K).
+Lemma CNFH (registered as R317). (a) (Branching count.) If every failing clause has width <= w, the number of minimal repairs with
+|U| <= v is at most 2 w^v. (b) Consequently, with the high part H_{>= v_0}(C) = Pr[C(W) = 0, C(W + E(K)) = 1 via a minimal repair of
+size >= v_0] and any width cut w*: N H_{>= v_0}(C) <= 2 n^2 sum_{v >= v_0} (w* kappa / n)^v + N L e^(-p' w*), L = number of clauses.
+With w* = n^(1 - eps) and L <= exp(n^(1 - 2 eps)), the high part is negligible for every fixed v_0 > 2/eps + 1, INDEPENDENTLY of the
+CNF size otherwise. (c) (Depth 3, OR of CNFs.) For C' = OR_{i <= L'} C_i: Pr[C'(Y), not C'(W)] <= sum_i Pr[C_i(Y), not C_i(W)], so
+N H_{>= v_0}(C') <= L' [2 n^2 sum_{v >= v_0} (w* kappa/n)^v] + N L e^(-p' w*): negligible for L' = N^(O(1)) and a constant v_0.
+Proof. (a) Fix an order of the clauses. Start from U = empty; while some failing clause is not met by E(U), take the first one, choose
+one of its <= w pairs and add its endpoints (at least one new vertex, otherwise the clause was already met). Every minimal repair U is
+a leaf of this tree (follow pairs of E(U)), reached after at most |U| steps; the tree has at most sum_{s <= v} w^s <= 2 w^v leaves of
+depth <= v. (b) Wide clauses (width > w*) fail with probability <= (1 - p')^(w*) <= e^(-p' w*) each; on the complement every failing
+clause is narrow, apply (a) and sum a^v = (kappa/n)^v; multiply by N = n^2/2. (c) Union bound. []
+Computation (experiments/s41/r1256_cnf_bound.py, r1256_out.txt; kappa = 3 t(n, p'), L = N^2): least v_0 with
+2 n^2 sum_{v >= v_0} (w* kappa/n)^v <= 1: for eps = 1/2: p' = 0.5: 13 (n = 1e6), 8 (1e9), 7 (1e12), 6 (1e18), 6 (1e24); p' = 0.25: 10, 8, 7,
+6, 6; for eps = 1/3: p' = 0.5: ratio >= 1 at n = 1e6, then 24, 15, 11, 10; p' = 0.25: 52, 18, 13, 10, 9. The wide-clause term is at most
+8.91e-183 (p' = 0.5, n = 1e6, eps = 1/2) and far smaller elsewhere.
+Status of C1252 in the missing-set / repair grouping: high part negligible for polynomial-size DNFs (R316), all CNFs with
+sub-exponentially many clauses (R317), and OR-of-CNFs of polynomial fan-in (depth 3, R317 (c)). Open: AND of DNFs (depth 3,
+the dual shape: a failing DNF is repaired by completing one of its up to N^(O(1)) terms, so the branching factor is the number of
+terms, too large for (a)); general depth; the low part (relative) and the reverse direction.
+Bearing: direct.

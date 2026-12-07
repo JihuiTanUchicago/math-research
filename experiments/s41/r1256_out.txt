@@ -1,0 +1,10 @@
+p'=0.5 n=1e6 kappa=105: eps=0.5: v0=13, wide-clause term=8.91e-183; eps=0.33: ratio>=1
+p'=0.5 n=1e9 kappa=162: eps=0.5: v0=8, wide-clause term=1.99e-6814; eps=0.33: v0=24, wide-clause term=7.18e-217095
+p'=0.5 n=1e12 kappa=219: eps=0.5: v0=7, wide-clause term=7.18e-217077; eps=0.33: v0=15, wide-clause term=1.0e-21714653
+p'=0.5 n=1e18 kappa=333: eps=0.5: v0=6, wide-clause term=1.4e-217147134; eps=0.33: v0=11, wide-clause term=2.96e-217147240845
+p'=0.5 n=1e24 kappa=450: eps=0.5: v0=6, wide-clause term=2.96e-217147240809; eps=0.33: v0=10, wide-clause term=9.09e-2171472409516117
+p'=0.25 n=1e6 kappa=57: eps=0.5: v0=10, wide-clause term=3.34e-74; eps=0.33: v0=52, wide-clause term=2.29e-1051
+p'=0.25 n=1e9 kappa=87: eps=0.5: v0=8, wide-clause term=4.98e-3381; eps=0.33: v0=18, wide-clause term=3.0e-108521
+p'=0.25 n=1e12 kappa=117: eps=0.5: v0=7, wide-clause term=3.0e-108503; eps=0.33: v0=13, wide-clause term=1.12e-10857291
+p'=0.25 n=1e18 kappa=174: eps=0.5: v0=6, wide-clause term=4.18e-108573514; eps=0.33: v0=10, wide-clause term=1.92e-108573620369
+p'=0.25 n=1e24 kappa=231: eps=0.5: v0=6, wide-clause term=1.92e-108573620333; eps=0.33: v0=9, wide-clause term=3.37e-1085736204757987
