@@ -6506,11 +6506,13 @@ size <= m t, and the remainder is bounded as stated. []
 Fourier form of the window error. With phi the characteristic function of Z and g-hat the Fourier transform of G', and the window kernel
 |sum_{a < y <= a + l} e^(i theta y)| <= min(l, pi / |theta|):
     sup_{a, l <= X} |Pr[a < Z <= a + l] - (G(a + l) - G(a))| <= (1/2 pi) [ X int_{|theta| <= theta_1} |phi - g-hat| d theta + pi int_{theta_1 <= |theta| <= pi} (|phi| + |g-hat|) / |theta| d theta ].
+[Auditor, run 88: this display is FALSE as stated (the sum over integers and the integral have different kernels, and g-hat lives on the whole line): for Z = Bin(400, 1/2), G its Gaussian approximation, X = 5, theta_1 = pi the left side is 5.97e-3 and the right side 1.25e-4. Corrected form: add (X/2) int_{|theta| <= theta_1} |theta| |g-hat| d theta + 2 int_{|theta| > pi} |g-hat| / |theta| d theta inside the bracket; for a Gaussian of scale sigma the additional terms are at most X / (2 pi sigma^2) + e^(-sigma^2 pi^2 / 2), negligible in the application below. See 'Auditor revision (run 88)'.]
 Consequence for triangle-count thresholds. Take G the Gaussian (or one-term Edgeworth) approximation, sigma_T of order n^2, X of order
 kappa^2 n. The smooth part: G is a CDF of scale sigma_T, so sup |G^(m)| <= C_m sigma_T^(-m) for m >= 1, and the second bound is
 O((kappa^2 n / sigma_T)^(ceil(v_0/3))) polylog = O(n^(-ceil(v_0/3))) polylog, admissible against tau Delta / sigma_T = n^(-2) polylog^(-1)
 once ceil(v_0/3) >= 3, i.e. v_0 >= 7. The allowance is
 tau (1 + Delta I(g)) / (2N) with I(g) of order N / sigma_T (Russo), i.e. of order tau Delta / sigma_T (this is the comparison used for the smooth part above). The window error must be o(1 / (sigma_T polylog)), which by the Fourier form needs
+[Auditor, run 88: MINOR. For a triangle-count threshold a pair changes T by about n p'^2, so I(g) is of order N n p'^2 / sigma_T (of order n), not N / sigma_T; the comparison above uses an allowance smaller by a factor n than the true one, which is conservative.]
     (i) X int_{|theta| <= theta_1} |phi - g-hat| = o(1 / (sigma_T polylog)) (Edgeworth accuracy near 0 at the mesoscopic scale), and
     (ii) int_{theta_1 <= |theta| <= pi} |phi(theta)| / |theta| d theta = o(1 / (sigma_T polylog)),
 both POLYNOMIAL requirements (no n^(-omega(1)) and no unit-scale differences). C1295 is replaced by C1296 = (i) + (ii).
@@ -6529,17 +6531,20 @@ v (in particular the linear perturbation from conditioning on pairs touching K, 
 y_1 the pairs from v to A and y_2 the pairs from v to B (A, B a partition of the other vertices, |A| = m, |B| = n - 1 - m), and let Z be the
 A-B pairs. Then
     |E e^(i theta (T + L))|^2 <= D(theta) := E_{Z, y_1, y_1'} prod_{u in B} |q + p' e^(2 i theta a_u)|,   a_u = sum_{w in A} Z_{uw} (y_1,w - y_1',w),
+[Auditor, run 88: ERROR. The factor 2 is wrong: Q(y) = sum_{u<w} y_u y_w X_uw contains each pair {u, w} once, so the cross term of Q(y_1, y_2) - Q(y_1', y_2) is sum_{u in B} y_2,u a_u and the bound is D'(theta) = E prod_{u in B} |q + p' e^(i theta a_u)| (= D(theta / 2)). Counterexample to the display as stated: n = 3, p' = 1/2, theta = pi/2: |phi|^2 = 50/64 = 0.78125 > D = 0.75. With D' the bound is NOT vacuous at theta = pi (at p' = 1/2, D'(pi) = Pr[all a_u even] = 2^(-|A|) + (1 - 2^(-|A|)) 2^(-|B|)), so readings (b), (c), the Consequence and C1297 (b) below change: see 'Auditor revision (run 88)', Lemmas DEC1' and DEC1''. Also the hypothesis on L does not cover the perturbation from conditioning on pairs touching K (it has terms linear in the star of v); DEC1' allows them.]
 q = 1 - p', y_1' an independent copy of y_1.
 Proof. Condition on all pairs other than y. T + L = Q(y) + (terms not involving y), with Q(y) = sum_{u<w} y_u y_w X_uw (triangles through v);
 the linear statistic L does not involve y (v not in its pairs). Cauchy-Schwarz over y_2: |E_y e^(i theta Q)|^2 <= E_{y_2} |E_{y_1} e^(i theta Q)|^2 =
 E_{y_1, y_1', y_2} e^(i theta (Q(y_1, y_2) - Q(y_1', y_2))); in the difference the terms depending on y_2 only cancel and the cross terms give
 theta sum_{u in B} y_2,u a_u (the A-B part) plus terms in y_1, y_1' only; averaging over the independent y_2,u gives, after writing the cross terms as 2 theta sum_u y_2,u a_u (each A-B triangle through v counted from both
+[Auditor, run 88: the rewriting 'as 2 theta sum_u y_2,u a_u' in the line above is the error: there is no symmetric double count, the sum over u < w lists each triangle through v once.]
 sides of the symmetric form), prod_u |q + p' e^(2 i theta a_u)|. Take absolute values and average over the
 conditioning. []
 Computation (experiments/s41/r1308_decoupling.py; p' = 1/2, |A| = (n - 1)/2, 4000 samples; -log D / n):
     n = 30:  theta = 0.03: 0.001; 0.1: 0.008; 0.3: 0.057; 1: 0.202; pi/3: 0.201; pi/2: 1.456; 2: 0.207; pi: -0.000 (D = 1.00);
     n = 60:  0.002, 0.015, 0.092, 0.206, 0.204, 3.803, 0.215, -0.000;
     n = 120: 0.003, 0.025, 0.149, 0.209, 0.203, 4.917, 0.218, -0.000.
+[Auditor, run 88: by D(theta) = D'(2 theta) the columns are values of the correct bound D' at 2 theta (0.06, 0.2, 0.6, 2, 2 pi/3, pi, 4, 2 pi). The column 'pi/2' (1.456, 3.803, 4.917) is a Monte Carlo artefact: exactly, D(pi/2) = D'(pi) = 2^(-|A|) + (1 - 2^(-|A|)) 2^(-|B|), i.e. -log D / n = 0.310, 0.328, 0.337; the event y_1 = y_1' (probability 2^(-|A|)) is not seen by 4000 samples.]
 Reading. (a) For theta bounded away from 0 and pi, D(theta) <= exp(-0.2 n) (rate about 0.20 to 0.22, stable in n): superpolynomial decay,
 uniformly in the linear perturbation. (b) For small theta, -log D grows like theta^2 n^2 (at theta = 0.03, n = 120: 0.37 total, with
 theta^2 n^2 = 13), so decay sets in only for theta >= n^(-1 + delta): the single-vertex star has fluctuations of order n, not sigma_T of
@@ -6621,6 +6626,7 @@ Computation (experiments/s41/r1309_parity_bias.py). (A) Exact E(-1)^T for n = 3.
 bound). (B) Monte Carlo (400 samples) of E 2^(-rank/2) for m = 9, 19, 39, 79 (and m = 5, 15, 35, 75, i.e. 5 vertices removed): ratio to
 2^(-m/2) between 1.598 and 1.697 in all eight cases, i.e. C is about 1.7.
 Consequence for C1297 (b). At theta = pi exactly, |phi(pi)| <= 1.7 2^(-(n - |K| - 1)/2): the parity obstruction feared in Section 168 does not
+[Auditor, run 88: with the corrected DEC1 (factor theta, not 2 theta) there is no gap near pi at all: Lemma DEC1'' of 'Auditor revision (run 88)' gives |phi(theta)|^2 <= 2 exp(-c n^(2 delta)) on the whole range n^(-1+delta) <= |theta| <= pi. The sentence 'DEC1 applies with 2 theta = 2 pi + 2 eta' rests on the wrong factor. Lemma PAR itself is correct (exact constant: sup_m 2^(m/2) E 2^(-rank/2) = 1.6460) and sharper at theta = pi; C1297 (b) is void, only C1297 (a) remains.]
 exist. For theta = pi + eta with |eta| >= n^(-1+delta), DEC1 (R360) applies with 2 theta = 2 pi + 2 eta and gives the same decay as at small
 theta = eta. What remains near pi is |eta| < n^(-1+delta), where neither argument applies directly; heuristically
 E e^(i(pi + eta) T) is close to E(-1)^T times a Gaussian factor plus terms of size 2^(-c n). C1297 (b) is narrowed to this window.
@@ -6683,3 +6689,80 @@ statistics (deep compositions of distinct counts at the same vertex) would need 
 
 Bearing. Direct: the first non-cancelling signal (G2 at v_0 = 5) is explained by the composition order loss and disappears at v_0 = 7; the
 general-circuit question becomes how many independent count statistics can be simultaneously active at one vertex of K (C1299).
+
+## Auditor revision (2026-12-07, second AI audit, run 88: Sections 165 to 169, rounds 1305 to 1309)
+Scope: Sections 165 to 169 (F191, R358 CHF, C1295, the computation of 166 read but not rerun, R359 MESO and its Fourier form, C1296,
+R360 DEC1, C1297, R361 PAR), read completely. Sections 170, 171 (computations, C1298, C1299) are NOT covered. Original text unchanged
+except for six bracketed annotations (Sections 167, 168, 169). Script: audits/scripts/audit_r1305_r1309_fourier_triangle.py (about
+45 s; modes chf, tmb, win, dec, rate, par). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 88.
+
+Findings. R358 (CHF), R361 (PAR), Lemma MESO proper (the two displayed bounds of R359): second AI audit: no gap found. The Fourier
+form of the window error (Section 167, part of R359): false as displayed, repaired below (two more terms; consequence unchanged).
+R360 (DEC1): ERROR in the statement (factor 2 theta; counterexample n = 3), repaired below (DEC1'); the numerical readings (a), (b)
+are replaced by a proved rate (DEC1''), and the gap near theta = pi (C1297 (b)) disappears.
+
+Corrected Fourier form of the window error (replaces the display of Section 167). Let Z be integer-valued with characteristic function
+phi, G' integrable with integrable g-hat(theta) = int G'(y) e^(i theta y) dy, 0 < theta_1 <= pi. Then
+    sup_{a, 0 <= l <= X} |Pr[a < Z <= a + l] - (G(a + l) - G(a))|
+      <= (1/2 pi) [ X int_{|theta| <= theta_1} |phi - g-hat| + (X/2) int_{|theta| <= theta_1} |theta| |g-hat|
+                    + pi int_{theta_1 <= |theta| <= pi} (|phi| + |g-hat|) / |theta| + 2 int_{|theta| > pi} |g-hat| / |theta| ].
+Proof. Pr[a < Z <= a + l] = (1/2 pi) int_{-pi}^{pi} phi(theta) D(theta) d theta with D(theta) = sum_{a < y <= a + l} e^(-i theta y), and
+G(a + l) - G(a) = (1/2 pi) int_R g-hat(theta) C(theta) d theta with C(theta) = int_a^(a + l) e^(-i theta y) dy. On [-pi, pi]:
+|D| <= min(l, pi / |theta|), |C| <= min(l, 2 / |theta|), and |D - C| <= l |theta| / 2 (each term e^(-i theta y) differs from
+int_(y-1)^y e^(-i theta s) ds by at most |theta| / 2). Write phi D - g-hat C = (phi - g-hat) D + g-hat (D - C) on |theta| <= theta_1,
+bound |phi D| + |g-hat C| on theta_1 <= |theta| <= pi, and |g-hat C| <= 2 |g-hat| / |theta| for |theta| > pi. []
+The term (X/2) int |theta| |g-hat| is the difference between a sum over integers and an integral (of size l sup |G''| / 2); it is not an
+artefact: for Z = Bin(M, 1/2), G its Gaussian approximation, theta_1 = pi, X = 5, 10, 20 and M = 400, 1600, 6400 the left side is
+5.97e-3, 2.97e-3, 1.48e-3, the right side as originally displayed 1.25e-4, 3.1e-5, 7.8e-6, the corrected right side 8.08e-3, 4.01e-3,
+2.00e-3 (script, mode win; a second counterexample with right side exactly 0 is the lattice law with the Fejer density).
+Consequence for Section 167: for G Gaussian (or Edgeworth) of scale sigma_T the additional terms are at most X / (2 pi sigma_T^2) (1 + o(1)),
+i.e. kappa^2 n / n^4, far below the required 1 / (sigma_T polylog) = n^(-2) / polylog. The requirements (i), (ii) of C1296 are unchanged.
+(Replacing G(x) by G(x + 1/2) removes the term to first order, if a sharper form is ever needed.)
+
+Lemma DEC1' (auditor; corrected and extended form of R360). Let v be a vertex and A, B disjoint sets of other vertices, |A| = m. Let
+y = (y_1, y_2) be the pairs from v to A and to B and Z the A-B pairs; assume the coordinates of (y, Z) are independent Bernoulli(p') and
+that y is independent of all the other pairs (which may have any law, e.g. be fixed). Let
+    S = Q(y) + sum_{u in A u B} lambda_u y_u + M,   Q(y) = sum_{u < w in A u B} y_u y_w X_uw,
+where the lambda_u and M are arbitrary real functions of the pairs other than y. Then for all real theta
+    |E e^(i theta S)|^2 <= D'(theta) := E_{Z, y_1, y_1'} prod_{u in B} |q + p' e^(i theta a_u)|,   a_u = sum_{w in A} Z_uw (y_1,w - y_1',w).
+This covers the triangle count of G(n, p') conditioned on all pairs touching K, v outside K, A u B = V \ (K u {v}): triangles {v, u, k}
+with k in K give lambda_u = sum_k y_k X_uk (fixed star pairs y_k), all triangles not through v and any statistic of pairs not touching
+v go into M.
+Proof. Condition on all pairs other than y. Q(y) = Q_A(y_1) + Q_B(y_2) + sum_{u in B} y_2,u sum_{w in A} Z_uw y_1,w (each pair {u, w}
+with u in B, w in A occurs once). The factor e^(i theta (Q_B(y_2) + sum_{u in B} lambda_u y_2,u + M)) does not depend on y_1 and has
+modulus 1, so by Cauchy-Schwarz over y_2
+    |E_y e^(i theta S)|^2 <= E_{y_2} |E_{y_1} e^(i theta (Q_A(y_1) + sum_{w in A} lambda_w y_1,w + sum_{u in B} y_2,u sum_w Z_uw y_1,w))|^2
+      = E_{y_1, y_1'} [ e^(i theta (terms in y_1, y_1' only)) E_{y_2} e^(i theta sum_{u in B} y_2,u a_u) ]
+      <= E_{y_1, y_1'} prod_{u in B} |q + p' e^(i theta a_u)|.
+Average over the conditioning (|E W|^2 <= E |W|^2); the right side depends on the other pairs only through Z. []
+Exact check (script, mode dec): n = 3 to 6, p' = 1/2, 1/3, 2/3, with and without random integer perturbations on the pairs off v and
+on the star of v, 48 values of theta: no violation of DEC1'; the original display is violated at n = 3 (25 of 48 grid points).
+
+Lemma DEC1'' (auditor; proved rate for D'). In the setting of DEC1', for |theta| <= pi,
+    D'(theta) <= exp(-p' q m / 4) + exp( -p' q |B| (1 - exp(-2 (p' q)^2 m theta^2 / pi^2)) ).
+Proof. Given (y_1, y_1') let s be the number of w in A with y_1,w != y_1',w; s is Bin(m, 2 p' q). Given (y_1, y_1') the a_u, u in B, are
+independent and identically distributed, each a sum of s independent terms +- Z_uw, so |E e^(i theta a_u)| = |q + p' e^(i theta)|^s =
+(1 - 2 p' q (1 - cos theta))^(s/2) =: rho <= exp(-p' q s (1 - cos theta)) <= exp(-2 p' q s theta^2 / pi^2) (1 - cos theta >= 2 theta^2 / pi^2
+on [-pi, pi]). Since |q + p' e^(i x)|^2 = 1 - 2 p' q (1 - cos x), Cauchy-Schwarz gives E |q + p' e^(i theta a_u)| <=
+(1 - 2 p' q (1 - Re E e^(i theta a_u)))^(1/2) <= (1 - 2 p' q (1 - rho))^(1/2) <= exp(-p' q (1 - rho)). Hence
+E[prod_u | y_1, y_1'] <= exp(-p' q |B| (1 - rho)); on {s >= p' q m} this is the second term, and Pr[s < p' q m] <= exp(-p' q m / 4)
+(Chernoff, mean 2 p' q m). []
+Checks (script, mode rate): exact D' for n = 5, 6 (p' = 1/2, 1/3, 2/3): max D' / bound = 0.546; Monte Carlo for n = 30, 60, 120: bound
+holds. The bound is far from sharp in the constant (rate about 0.03 n against observed 0.2 n) but is a proof.
+Consequence (replaces readings (a) to (c) and the Consequence of Section 168, and the Consequence of Section 169). For constant p' and
+|A|, |B| >= n/3: |phi(theta)|^2 <= e^(-c n) + exp(-c min(n, n^2 theta^2)) for ALL |theta| <= pi, uniformly in the conditioning on
+pairs touching K and in the perturbation. So int_{n^(-1+delta) <= |theta| <= pi} |phi(theta)| / |theta| d theta <= exp(-c n^(2 delta)) log n:
+C1296 (ii) holds on the whole of [n^(-1+delta), pi] (proved, not only computed), there is no exceptional neighbourhood of pi, and
+C1297 (b) is void. What remains of C1296 (ii) is C1297 (a) only: the range [theta_1, n^(-1+delta)]; and C1296 (i) is untouched.
+
+Remarks (MINOR). (1) Section 165: after conditioning on the pairs touching K the extra terms are linear in the outside pairs only for
+H with at most 3 vertices (triangle, path); for larger H (K4 with one vertex in K: X_ku X_kw X_kz x_uw x_uz x_wz) they are polynomials
+of degree up to e(H) - delta(H), so C1295 as worded ('linear statistic') describes the triangle case only. (2) Section 165: the
+sentence after Lemma CHF needs max w >= c / sigma, true when sigma^2 is the variance. (3) Section 167, Lemma MESO: the Taylor argument
+gives the single term m = ceil(v_0 / t) (remainder form), which is smaller than the displayed sum; the truncated Moebius bound is used
+for real-valued functions, where it reads |Tail(h)| <= 2^(v_0) C(|K|, v_0) sup |h| (checked for |K| <= 40). (4) Section 167: I(g) is
+of order N n p'^2 / sigma_T, see the annotation. (5) Section 169: the exact constant is sup_m 2^(m/2) E 2^(-rank/2) = 1.6460 (odd m
+tend to 1.6460, even m to 1.6234; MacWilliams' formula checked against all alternating matrices for m <= 6); 'the true bias decays
+faster than the bound' compares with 2^(-(n-1)/2) without the constant, which the exact values exceed at n = 3, 4 (0.75 > 0.5,
+0.5 > 0.354); against E 2^(-rank/2) (0.75, 0.5625, 0.398, 0.289, 0.202 for n = 3..7) the statement holds. (6) Section 168 table: the
+column theta = pi/2 is a Monte Carlo artefact, see the annotation.
