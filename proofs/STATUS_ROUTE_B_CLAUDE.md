@@ -3365,3 +3365,6 @@ Topic check: different gates do share switching sets, but only by a bounded fact
 
 ## Round 1403 (item 82, round 9/10)
 Topic check: asking that a gate's switch actually reach the output removes only a constant fraction (about 60 to 75 percent) of the small switching sets, whatever their size (R446). So reaching the output is not what separates small circuits from large ones; that must come from the approximation step (F224, C1333).
+
+## Round 1404 (item 82 closed)
+Topic check: item 82 ends with the approximator side of the planted-clique bound reduced to one overlap condition (C1329) and three covering forms of the gate side ruled out, one of them only heuristically (F222). The remaining question is whether the approximation step of a small circuit must discard the small switching sets (C1333), which item 83 attacks.

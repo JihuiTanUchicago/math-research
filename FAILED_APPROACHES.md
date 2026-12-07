@@ -1330,3 +1330,7 @@ For any circuit the distinct mass of size-a switching sets is C(k,a) frac_a, and
 
 ## F224 (round 1403): output-pivotal weighting as the source of decay in small switching sets
 In the exact shared-subclique circuit, the two-sided output-pivotal fraction of switched subclique gates is 0.24 to 0.41 at n = 16..24, k = 5, 6, flat in the set size a and in n; non-pivotality comes only from the extra k-cliques of Y that share most of K. Lesson: decay in a must come from the size of the circuit through the approximation step (C1333), not from propagation. Section 264; R446.
+
+
+## Note on F222 (round 1404)
+F222 rests on R444 (CAP), which audit run 101 marks as OPEN GAP; F222 is therefore a heuristic obstruction, not a proved one (R447, Section 265).

@@ -10540,3 +10540,37 @@ Self-critique:
 1. Only the exact circuit was tested; a genuinely small approximated circuit, the object of C1333, was not built.
 2. Conditioning on output 0 at threshold density selects atypical X; the pivotal ratio may change under the matched law.
 3. Pivotality was defined gate by gate; joint forcing of several gates (needed for the two-sided repair of R443 in full) was not tested.
+
+
+## Section 265 (round 1404, item 82 closing round): summary of item 82, consistency check against audit run 101 (R447), item 83
+
+pequalnp recheck: FETCH_HEAD 4db4bf9, unchanged since round 1364; nothing new to record. Next recheck in round 1414.
+
+Lemma CON82 (R447, consistency and dependency record of item 82).
+(i) Proved or audited without gap: PAIR (R438), MIX (R439), PIVG (R441), TV (R442) parts (i) and (ii); DIST (R445) and PROP (R446) part (i) are elementary and use neither R442 (iii) nor R444.
+(ii) Repaired by audit run 101: R442 (iii) and COVER (R443) hold in the two-sided, direction-matched form; every later use (R444, R446) is to be read in that form; R446 already uses it.
+(iii) Resting on the open gap R444 (CAP): F222 and the statement 'per-gate covering gives at most S of order n^2'. F222 is downgraded from a proved obstruction to a heuristic obstruction. Nothing else in item 82 depends on R444: F223 rests on R445, F224 on R446, C1333 on R445, R446 and the repaired R443.
+(iv) Corrections from audit run 101 that touch conclusions of item 82: the Section 260 consequence 'E|Pi_2| of order at least n^2/k^2 for any circuit computing CLIQUE' is withdrawn as a consequence (it does not follow); R439 exact fact (ii) is an inequality E N_a <= (1 - p^C(a,2)) p^(-C(a,2)) E M_a, not an equality, and was not used in MIX.
+(v) Conjecture chain at the end of item 82: C1329 (overlap condition for the approximator term, strong support) and C1330 open; C1331 refuted in naive form (F223) and replaced by C1332, refined to C1333.
+
+Summary of item 82 (rounds 1395 to 1404).
+
+| round | result | content |
+|---|---|---|
+| 1395 | R438 PAIR | E N_2 = (1-p) dP/dp <= C(l,2)(1-p)P/p |
+| 1396 | R439 MIX, C1329 | local overlap up to n^(1-O(1/k)) harmless for the approximator term |
+| 1397 | R440 NS2, F221 | nested stars reach L1^3 but only V^(0.22..0.46) |
+| 1398 | R441 PIVG, C1330 | minimal switching sets of arbitrary events |
+| 1399 | R442 TV, C1331 | total variation at most expected switches (part (iii) repaired by audit) |
+| 1400 | R443 COVER | S >= (1 - 2 eta - adv)/kappa (two-sided form after audit) |
+| 1401 | R444 CAP, F222 | per-gate capacity about n^(-2) (OPEN GAP, heuristic) |
+| 1402 | R445 DIST, F223, C1332 | distinct small switching sets of cubic circuits carry mass about C(k,2)(1-p) |
+| 1403 | R446 PROP, F224, C1333 | output-pivotality keeps 24 to 41 percent of the mass, flat in a |
+| 1404 | R447 CON82 | this record |
+
+Net outcome. Pivotal-set counting settles the approximator side of C1317 up to C1329, but on the gate/global side three successive covering forms fail to give superpolynomial bounds: per-gate (F222, heuristic), global distinct (F223), output-weighted (F224). Circuit size can enter only through the approximation step; C1333 isolates that statement and is the target of item 83.
+
+Self-critique:
+1. The consistency record takes audit run 101 at face value and does not redo its counterexample (m = e OR f) against R446.
+2. C1333 may be as hard as the original question; item 83 has no proof plan for depth above 3.
+3. The table compresses each result to one line and hides the sampling sizes behind R445 and R446.
