@@ -6509,8 +6509,7 @@ Consequence for triangle-count thresholds. Take G the Gaussian (or one-term Edge
 kappa^2 n. The smooth part: G is a CDF of scale sigma_T, so sup |G^(m)| <= C_m sigma_T^(-m) for m >= 1, and the second bound is
 O((kappa^2 n / sigma_T)^(ceil(v_0/3))) polylog = O(n^(-ceil(v_0/3))) polylog, admissible against tau Delta / sigma_T = n^(-2) polylog^(-1)
 once ceil(v_0/3) >= 3, i.e. v_0 >= 7. The allowance is
-tau (1 + Delta I(g)) / (2N) with I(g) of order N / sigma_T (Russo), i.e. of order tau Delta / sigma_T: the smooth part is admissible for
-v_0 >= 1. The window error must be o(1 / (sigma_T polylog)), which by the Fourier form needs
+tau (1 + Delta I(g)) / (2N) with I(g) of order N / sigma_T (Russo), i.e. of order tau Delta / sigma_T (this is the comparison used for the smooth part above). The window error must be o(1 / (sigma_T polylog)), which by the Fourier form needs
     (i) X int_{|theta| <= theta_1} |phi - g-hat| = o(1 / (sigma_T polylog)) (Edgeworth accuracy near 0 at the mesoscopic scale), and
     (ii) int_{theta_1 <= |theta| <= pi} |phi(theta)| / |theta| d theta = o(1 / (sigma_T polylog)),
 both POLYNOMIAL requirements (no n^(-omega(1)) and no unit-scale differences). C1295 is replaced by C1296 = (i) + (ii).
