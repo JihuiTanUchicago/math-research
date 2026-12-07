@@ -7128,7 +7128,7 @@ the NULL law with probability of order 2^(-C(l+1, 2)) = Omega(1) for l = O(1), a
 constant probability) changes the gate with probability bounded below unless the sunflower has n^(Omega(1)) petals. So the per-gate error
 under G(n, 1/2) is constant, not N^(-c-1), for clique-indicator approximators of bounded support; and with support l = Theta(log n) (where
 indicators become rare at density 1/2) the term count is n^(Theta(log n)), outside QENC (Section 178). Either way the classical approximation
-method does not give C1304 at constant density.
+method does not give C1304 at constant density. [Auditor, run 90: MINOR, two points. (i) What is shown is that the classical ERROR ANALYSIS gives no bound below a constant at density 1/2 (the discarded term T_1 cup T_2 is true with probability between 2^(-C(2l, 2)) and 2^(-C(l+1, 2)), an upper bound on the change); a lower bound on the error of every clique-indicator approximator is not proved, so F193 reads 'the classical analysis fails', not 'the per-gate error is constant'. (ii) p' denotes the sunflower size in the term-count paragraph and the density afterwards. The quoted robust-sunflower bound was not checked against the source.]
 What the right approximators must be. At constant density the gates of a polynomial-size circuit see counts (how many small cliques, how
 many edges, degrees), not single small cliques; the natural approximators are thresholds of count statistics (Sections 147-175), for which
 Theorem CTC (R366) and Lemma QENC (R367) already give the signed-tail bound.
@@ -7157,7 +7157,7 @@ The mean number of active inner gates is proportional to m (each inner gate is a
 kappa^2 and sigma of order n), so for m = n^(1+delta) gates it is n^(delta) polylog, unbounded.
 F194 (recorded in FAILED_APPROACHES.md): condition (A) of Theorem CTC (R366) (exponential moment of the number of active count-threshold
 gates) fails for natural polynomial-size circuits (majorities of polynomially many subset-edge-count majorities); the bounded-combination
-form of C1305 is false as stated.
+form of C1305 is false as stated. [Auditor, run 90: OK, reproduced by an independent implementation (audits/scripts/audit_r1320_r1324_pool_active.py active: mean 1.99 at n = m = 60, 2.99 at n = m = 120, i.e. about 0.12 to 0.13 (ln n)^2). Remark: (A) fails already for m = n gates, not only for m = n^(1+delta): the mean grows like (ln n)^2 and the empirical exponential moments are E 2^|S| = 71.5, E 4^|S| = 1.9e5 at n = 60 and 595, 2.4e7 at n = 120.]
 Why this is not fatal: mean-field collapse. All inner gates are thresholds of restrictions of ONE kind of statistic: given K, gate i depends
 on U only through Phi_{P_i}(U) = number of absent pairs of E(U cap P_i), P_i = S_i cap K, and there are at most 2^|K| = n^(O(1)) patterns P.
 Within a pattern P the number of satisfied gates is F_P(Phi_P(U)) with F_P(x) = #{i : P_i = P, r_i <= x} an empirical distribution function of
@@ -7189,7 +7189,7 @@ mean-field picture of C1306 predicts: many inner gates on the same few pattern s
 statistics. With m = n the signed tail is 3.0 standard errors from 0 and 16 percent of the absolute tail: with few gates per pattern the
 empirical distribution functions F_P do not concentrate, the outer gate is a genuine Boolean combination of several active thresholds, and
 the composition loss of Lemma COMP (as in G2 at v_0 = 5) appears. So the two regimes of C1306 are visible: concentration (many gates) gives
-cancellation, few gates fall back to the bounded-combination regime, where a larger v_0 is needed (G2: v_0 = 7 sufficed).
+cancellation, few gates fall back to the bounded-combination regime, where a larger v_0 is needed (G2: v_0 = 7 sufficed). [Auditor, run 90: ERROR in the reading (the two printed lines are reproduced exactly, with seed 1 for m = 40 and seed 2 for m = 400, each seed being a different random circuit). The contrast between m = 40 and m = 400 is not statistically supported. (a) Ten seeds each (12000 samples per seed): m = 40 gives z values -3.0, 0.2, 0.6, 1.5, 0.0, -1.6, -0.9, -0.2, -0.6, 0.3 (the quoted run is the only one beyond 1.6 se), pooled N E[tail] = -12.2 (se 13.8), pooled ratio 0.018 (noise 0.020); m = 400 gives pooled -25.0 (se 29.4), ratio 0.019 (noise 0.022); the mean of the per-seed ratios is 0.052 in both cases. (b) The same two circuits with fresh samples: seed-1 circuit, m = 40, 14 runs (168000 samples): N E[tail] = -28.7 (se 11.4, 2.5 se), ratio 0.041 (noise 0.016); seed-2 circuit, m = 400, 32 runs (384000 samples): -31.2 (se 16.4, 1.9 se), ratio 0.023 (noise 0.012). So the signed tails of the two circuits are equal within errors (about -30 in units of 1 / N); the ratio is smaller for m = 400 only because the absolute tail doubles, and the difference of the ratios, 0.018 (se 0.020), is not significant. The quoted 0.163 against 0.029 is a fluctuation of single runs. Also, the mean-field regime is not reached in this test: the number of patterns is 2^|K| >= 32 for |K| >= v_0 = 5, so m = 400 gives at most 12.5 gates per pattern (about 6 at |K| = 6) and F_P has relative fluctuations of order 0.3 to 0.4. Consequence: 'the two regimes of C1306 are visible' and 'first numerical support for the mean-field mechanism' (Bearing below) are withdrawn by this audit; what the data show is a signed tail of about 2 to 4 percent of the absolute tail for both sizes at n = 40, of borderline significance. Scripts: audits/scripts/audit_r1320_r1324_pool_active.py pool, audits/scripts/audit_r1322_same_circuit_fresh_samples.py.]
 Consequence for C1306: the conjecture should be stated with both regimes: patterns with m_P large go through the mean-field reduction; patterns
 with m_P small contribute bounded combinations of active thresholds, handled by MDIFF (R365) with v_0 >= t (k + 2) for the number k of
 such active thresholds; the intermediate regime (m_P moderate, k large) is the hardest case and is exactly where m = n sits here.
@@ -7230,7 +7230,7 @@ N E[tail] = 403.2 (se 229, 1.8 se), N E|tail| = 1960, |E| / E|.| = 0.206. Compar
 from 0 is smaller in standard errors but the ratio to the absolute tail is not smaller, and the sign changed. So, unlike G2, raising v_0 to 7
 does not clearly restore cancellation for the intermediate regime at this size; the composition-loss explanation of Section 182 is NOT
 confirmed. The intermediate regime (moderate number of gates per pattern, several active thresholds) remains the weakest point of C1306,
-and its behaviour at larger n is unknown.
+and its behaviour at larger n is unknown. [Auditor, run 90: the line is reproduced (seed 3). Over ten seeds at v_0 = 7, m = n = 40: pooled N E[tail] = 79.6 (se 64.9, 1.2 se), pooled ratio 0.046 (noise 0.038), no seed beyond 1.8 se. Together with the note in Section 182 there is no numerical evidence at n = 40 that the m = n case behaves differently from m = 10 n, at v_0 = 5 or 7; 'the intermediate regime is the weakest point' is a theoretical expectation, not an observation. The entry 'm = 10 n cancels, m = n does not at v_0 = 5' in the synthesis above should be read accordingly.]
 
 ## 184. Round 1324 (item 74, last round): consistency check of C1306 against simple monotone tests; pequalnp recheck; closing of item 74
 
@@ -7245,7 +7245,7 @@ maximum over thresholds d):
     n = 4000 (k = 25):  1396, (log n)^3 = 570.6, ratio 2.45;
     n = 16000 (k = 29): 1088, (log n)^3 = 907.1, ratio 1.2.
 N |adv| stays of order C(k, 2) / Delta (it decreases slowly), i.e. polylog / N, the same scale as the edge-count threshold: under the density
-mixture the max degree is spread over Delta n, so a planted boost of about k / 2 at k vertices moves it by O(k^2 / (Delta n)) / n per pair.
+mixture the max degree is spread over Delta n, so a planted boost of about k / 2 at k vertices moves it by O(k^2 / (Delta n)) / n per pair. [Auditor, run 90: the three lines are reproduced exactly (29 s). MINOR: against C(k, 2) / Delta = 2100, 3000, 4060 the values are 0.75, 0.47, 0.27 of it, so 'stays of order C(k, 2) / Delta' is an upper bound with a decreasing ratio, not a two-sided scale; the conclusion (advantage at most polylog / N) is unaffected. The independent-degree approximation is not justified in the text, and the threshold grid has step 5 at n = 16000. The triangle arithmetic of (ii) was checked by hand: 3 p^2 delta C(n, 3) = p^2 (1 - p) C(k, 2) (n - 2) with delta = C(k, 2)(1 - p) / C(n, 2).]
 (iv) Max codegree and counts of high-degree vertices: by the same mechanism (spread Delta n or Delta n^2 under the mixture, planted shift
 polylog), advantage polylog / N.
 Conclusion. No simple count-based monotone test beats polylog / N; the density mixture is what keeps every monotone statistic's advantage at the
@@ -7306,3 +7306,23 @@ The data match the two regimes of AND2: generic overlap decays; near-locked thre
 Bearing on P vs NP. Direct but partial: the base case of the induction in C1306 (one gate, two count thresholds) holds at the milestone-B' scale with explicit errors, and the overlap structure of the gates (s = min principal standard deviation, as in CTC (J)) is the only parameter. The mean-field part of C1306 (m_P^(-1/2) fluctuations of empirical distribution functions) is not touched by a single gate.
 
 Self-critique: (1) The normalization 'ratio = s_C x signed tail' is taken from R357; if the allowance in C1282 is per gate rather than per circuit, near-locked pairs repeated m times could add up (m s_C^(-1)), which is exactly the intermediate regime of Section 182. (2) The bound uses independence of A, B, C given the pairs touching K; for subgraph-count statistics (t = 3) the classes are dependent and MESO (R359) is needed. (3) Only depth one: the induction needs the output law of AND2 (a non-count statistic, min of counts) to feed the next level, which MDIFF does not cover; this is the real inductive step.
+
+## Auditor revision (2026-12-07, second AI audit, run 90: Sections 180 to 184, rounds 1320 to 1324)
+
+Scope: Sections 180 to 184 as of commit 5774803 (F193, F194, C1305, C1306, the computations r1321, r1322, r1324, the synthesis of item 74;
+no new R-numbered result). Original text kept; five bracketed annotations '[Auditor, run 90: ...]' were inserted. Full pass:
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (pass of run 90). This is an AI audit of the same model family as the author, not an
+independent human review.
+
+1. Section 182 (and its echoes in Section 183, OPEN_PROBLEMS.md 'C1306 (status, round 1322)', CHANGELOG.md, JOINT_MILESTONE_B.md,
+   STATUS_ROUTE_B_CLAUDE.md round 1322): ERROR in the reading of a computation. The claim that m = 10 n inner gates cancel while m = n
+   do not rests on one run per size, each on a different random circuit. With ten seeds per size, and with the two original circuits
+   rerun on fresh samples (168000 and 384000 samples), the signed tails are equal within errors (N E[tail] = -28.7 (se 11.4) and
+   -31.2 (se 16.4)); the ratio to the absolute tail is 0.041 (noise 0.016) against 0.023 (noise 0.012). The mean-field mechanism is
+   neither supported nor contradicted by this test, which also does not reach the mean-field regime (at most 12.5 gates per pattern).
+2. Section 183: the statement that the intermediate regime is the weakest point has no numerical basis at n = 40 (ten seeds at
+   v_0 = 7: 1.2 se pooled). The conditional chain and the 'honest assessment' are unaffected: C1306 remains a conjecture without
+   numerical support in either direction.
+3. Section 181: F194 reproduced independently and strengthened: (A) fails already at m = n.
+4. Sections 180, 184: MINOR points of wording (see the annotations).
+

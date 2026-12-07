@@ -1914,3 +1914,63 @@ which is far from attained. ENC and ENC' remain AI arguments audited twice by th
 Verdict: Section 179: nothing to verify beyond arithmetic (one MINOR). Lemma ENC, Theorem ENC, Corollary ENC': second AI audit
 (second pass): no gap found.
 A later pass should look at: nothing specific for ENC; a human reader should check Phase B of the decoder.
+
+## Pass of run 90 (2026-12-07): Sections 180 to 184 (rounds 1320 to 1324; F193, F194, C1305, C1306; item 74 closed)
+
+Audited text: Sections 180 to 184 as of commit 5774803 (last author commit touching them). No new R-numbered result: two
+heuristic negative findings (F193, F194), two conjectures (C1305, C1306), three computations, one synthesis. Read line by line; the
+three scripts read and rerun; two auditor scripts written. Sections 185, 186 (rounds 1325, 1326) arrived during the run: see the
+second part if present, otherwise not audited.
+
+Findings.
+- Section 180 (F193, C1305): MINOR. (i) The argument shows that the classical error analysis gives no bound below a constant at
+  density 1/2 (the discarded term is true with probability between 2^(-C(2l, 2)) and 2^(-C(l+1, 2))); this bounds the change from
+  above, it is not a lower bound on the error of every clique-indicator approximator. F193 is correct as 'the classical analysis
+  fails'. (ii) p' is used for the sunflower size and for the density. Parameter count checked: (k / n)^(l+1) <= N^(-c-1) needs
+  l + 1 >= 2c + 2 up to polylog; m <= l! (p')^l = (log n)^(O(c)). The quoted robust-sunflower bound was NOT checked against the
+  source (no literature access used in this run).
+- Section 181 (F194, C1306): OK, reproduced independently (own implementation with explicit pair lists): mean active 1.990 at
+  n = m = 60 (author 2.017), 2.990 at n = m = 120 (author 3.293). Sanity estimate: Pr[gate active] is about E[reach] / (sigma sqrt(2 pi))
+  with E[reach] about (kappa / 2)^2 / 4 and sigma about n / (4 sqrt 2), which gives 2.4 at n = 60. Remark: (A) (E C^|S| = O(1))
+  fails already at m = n: E 2^|S| = 71.5, E 4^|S| = 1.9e5 (n = 60); 595, 2.4e7 (n = 120). The identity 'gate i satisfied iff
+  Phi_{P_i}(U) >= r_i' and the count 2^|K| of patterns are correct. C1306 is a conjecture; not audited as a statement.
+- Section 182: ERROR in the reading of the computation (data reproduced exactly: the m = 40 line is seed 1, the m = 400 line is
+  seed 2, the v_0 = 7 line of Section 183 is seed 3; the seed fixes the random circuit and the samples together).
+  (a) Ten seeds (1 to 8, 1322, 1323), 12000 samples each:
+        m = 40,  v_0 = 5: pooled N E[tail] = -12.2 (se 13.8), mean N E|tail| = 683,  pooled ratio 0.018 (noise 0.020), chi^2 of z = 15.9 / 10, max |z| = 3.0
+        m = 400, v_0 = 5: pooled -25.0 (se 29.4), 1347, ratio 0.019 (noise 0.022), chi^2 = 8.6 / 10, max |z| = 1.6
+        m = 40,  v_0 = 7: pooled 79.6 (se 64.9), 1713, ratio 0.046 (noise 0.038), chi^2 = 7.7 / 10, max |z| = 1.8
+      mean of the per-seed ratios |E| / E|.|: 0.052, 0.052, 0.079 (this statistic is biased upward by noise, of the order of the noise level).
+  (b) The two original circuits with fresh samples (circuit, thresholds and T as in the author's run; sample generator reseeded):
+        seed-1 circuit, m = 40:  14 runs of 12000: N E[tail] = -28.7 (se 11.4, 2.5 se), ratio 0.041 (noise 0.016), 13 of 14 negative
+        seed-2 circuit, m = 400: 32 runs of 12000: N E[tail] = -31.2 (se 16.4, 1.9 se), ratio 0.023 (noise 0.012), 21 of 32 negative
+  So the signed tails of the two circuits agree within errors; the difference of the ratios is 0.018 (se 0.020). The quoted contrast
+  (0.163 against 0.029) is a fluctuation: the first value is 3 times the fresh-sample estimate for the same circuit. Moreover with
+  |K| >= 5 there are >= 32 patterns, so m = 400 has at most 12.5 gates per pattern: the test is not in the mean-field regime.
+  What survives: a signed tail of about -30 / N for both circuits, 2 to 4 percent of the absolute tail, of borderline significance
+  (2.5 se and 1.9 se). Whether this is polylog / N cannot be read at one value of n ((ln 40)^3 = 50).
+  The identity used for the tail in the script was rederived: sum_{i=j}^{v_0-1} (-1)^(i-j) C(k-j, i-j) = (-1)^(v_0-1-j) C(k-j-1, v_0-1-j). OK.
+- Section 183: the chain is stated conditionally (CTC under (J), (A); QENC; C1306) and is consistent with the audited statements of
+  R364 to R367 and with the run 89 window for C1300. The sentences on the intermediate regime inherit the error above (annotated).
+  CTC is not used with the unconditional (J) anywhere in Sections 180 to 184.
+- Section 184: r1324 reproduced exactly (1570, 1396, 1088). MINOR: 'of order C(k, 2) / Delta' is an upper bound with decreasing
+  ratio (0.75, 0.47, 0.27); independent-degree approximation not justified; threshold grid step 5 at n = 16000. (ii) checked by hand:
+  3 p^2 delta C(n, 3) = p^2 (1 - p) C(k, 2)(n - 2) for delta = C(k, 2)(1 - p) / C(n, 2); residual C(k, 3)(1 - p^3); spread of the triangle
+  count of order n^2. (i), (iv) are quoted or heuristic; not verified.
+
+Tests (commands and outputs).
+    cd experiments/s41; python3 r1324_maxdeg_test.py      (29 s; identical to the text)
+    for s in 1 2 3 4 5 6 7 8 1322 1323: python3 r1322_majmaj_tail.py 40 40 12000 s 5 > DIR/a_s.txt; ... 40 400 12000 s 5 > DIR/b_s.txt; ... 40 40 12000 s 7 > DIR/c_s.txt
+    python3 audits/scripts/audit_r1320_r1324_pool_active.py pool DIR      (the three pooled lines of (a))
+    python3 audits/scripts/audit_r1322_same_circuit_fresh_samples.py 40 40 12000 1 5 q   (q = 101..106, 201..208)   -> (b), first line
+    python3 audits/scripts/audit_r1322_same_circuit_fresh_samples.py 40 400 12000 2 5 q  (q = 201..208, 301..306, 311..316, 321..326, 331..336)   -> (b), second line
+    python3 audits/scripts/audit_r1320_r1324_pool_active.py active   (1.4 s)
+        n=60 m=60: mean active=1.990, mean/(ln n)^2=0.119, Pr[>=1]=0.637, max=12, E 2^|S|=71.5, E 4^|S|=1.92e+05
+        n=120 m=120: mean active=2.990, mean/(ln n)^2=0.130, Pr[>=1]=0.725, max=16, E 2^|S|=595, E 4^|S|=2.43e+07
+Limits: the standard errors are those printed by the author's script (the tail is heavy-tailed: binomial weights up to C(k-1, v_0-1));
+pooled errors assume independent runs. r1321 itself was not rerun (independent implementation instead).
+Verdict: Sections 180, 181, 184: second AI audit: no gap found (heuristics and computations; MINOR wording). Section 182 and its use
+in Section 183: second AI audit: ERROR in the interpretation of the data (annotated in the proof file; no theorem affected).
+A later pass should look at: whether the author withdraws the 'two regimes' reading in OPEN_PROBLEMS.md; a test of C1306 that
+actually reaches the mean-field regime (m >> 2^|K|) and several n; the robust-sunflower bound against the source.
+
