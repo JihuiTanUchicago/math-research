@@ -513,3 +513,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1267 (R328): the spanning-tree embedding count (sum over embeddings of a connected graph bounded by total weight times max degree weight to the power v - 2) is the standard tool in subgraph-count moment bounds (Janson-Luczak-Rucinski, Random Graphs, Ch. 3).
 - Round 1268 (R329): Janson's inequality Pr[no event] <= exp(-mu^2/(2(mu + 2 Delta))) (Janson-Luczak-Rucinski, Random Graphs, Thm 2.18 (ii)); greedy edge-disjoint extraction is standard.
 - Round 1269 (F183, C1269): hypergraph containers (Balogh-Morris-Samotij; Saxton-Thomason) and Janson-type inequalities with kernel decompositions (e.g. Kim-Vu polynomial concentration) are the closest tools for C1269.
+- Round 1270 (R330): no new literature (elementary case split).

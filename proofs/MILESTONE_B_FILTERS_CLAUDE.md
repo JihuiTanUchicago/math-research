@@ -4980,3 +4980,26 @@ iterated at most q times along kernels of increasing size), which gives (H2) for
 structure of the hypergraph container / Janson-with-kernels arguments and is a natural joint task.
 Bearing: direct (negative): rules out the cheap extension of R329 and identifies the quantity (distinct in-K patterns per kernel) that
 a proof must control.
+
+## 130. Round 1270 (item 69): one heavy kernel (Lemma KER1, R330); conditioning on the heavy-pair pattern
+Setting: D = D_L OR (x_e AND D'_e), a monotone DNF in which the pair e lies in no term of D_L, and D^e := D_L OR D'_e (e forced present).
+Lemma KER1 (registered as R330). For every v_0 >= 6:
+    Pr[B'_{v_0}(D)] <= Pr[B'_{v_0}(D^e)] + Pr[B'_{floor(v_0/2) - 2}(D_L)] + Pr[B'_{floor(v_0/2) - 2}(D^e)].
+In particular, if D_L and D'_e have support <= s and D^e has pair-degree <= d, Theorem PDB (R329) bounds all three terms, so (H2) holds
+for D with v_0 replaced by about 2 v_0 + 4, however large the degree of e is (e.g. F182's DNF: D_L empty, D'_e = triangle-exists).
+Proof. On {e in W}: D(W + E(U)) = D^e(W + E(U)) for every U, so B'(D) and B'(D^e) coincide there. On {e not in W}: D(W) = D_L(W) (terms
+through e are incomplete), and for U inside K, D(W + E(U)) = D_L(W + E(U)) if U does not contain both endpoints of e, and = D^e(W + E(U))
+if it does. Hence every minimal repair of D inside K is either a minimal repair of D_L, or contains e's endpoints and is e's endpoints
+plus a subset of a minimal repair of D^e (if D^e(W) = 1, e's endpoints alone form the minimal repair). So the union of minimal repairs
+of D inside K is contained in (union for D_L) + {endpoints of e} + (union for D^e when D^e(W) = 0); if it has >= v_0 vertices then one of
+the two unions has >= floor(v_0/2) - 2 vertices (the event for D^e requires D^e(W) = 0, i.e. it is B' for D^e). []
+Many kernels: conditioning on the heavy-pair pattern. Let H be the set of heavy pairs (degree > d) and condition on the pattern
+P = W restricted to H. Given P, D(W) equals the DNF D^P obtained by forcing the present heavy pairs and deleting the terms through absent
+ones; every pair of D^P is light, so D^P has pair-degree <= d (forcing never increases the number of terms through a light pair). The
+remaining difficulty is the repairs: a repair U inside K may switch on absent heavy pairs inside E(K), changing D^P into D^(P + H cap E(U)).
+If at most h_0 heavy pairs lie inside K, KER1-type splitting h_0 times costs a factor 2^(h_0) in v_0 and gives (H2) whenever
+E[2^(h_0) ...] is controlled; but for dense heavy structure (e.g. every pair heavy, as for 'triangle exists', where D(W) = 1 almost
+surely anyway) h_0 is of order kappa^2 and this splitting is too costly. Open (C1270): handle many absent heavy pairs inside K at once,
+using that each switched-on heavy pair adds only its two endpoints (already in K) and that D^(P') for all P' between P and P + (H cap E(K))
+are light DNFs of pair-degree <= d sharing the same far part.
+Bearing: direct. A single heavy kernel of any degree is harmless (R330); F182's DNF is covered; many heavy pairs inside K remain.
