@@ -1685,3 +1685,112 @@ A later pass should look at: Sections 165 to 167 (R358 CHF, R359 MESO, F191, C12
 author after posting: read the final text); a numerical test of DEG-EDGE (c) with |S| of intermediate size; BIN-DIFF for p'
 depending on n is not claimed and would need C(p') explicit.
 
+
+## Pass of run 88 (2026-12-07): Sections 165 to 169 (rounds 1305 to 1309; R358 to R361)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 165 to 169 at HEAD 6b71b3a (author commits for rounds 1305 to 1309, last
+one 164f3f3; Section 167 in its final form after the author's corrections d18ac9b, 10dcada). Sections 170, 171 (rounds 1310, 1311:
+computations, C1298, C1299): read once, NOT audited, scripts not rerun.
+Scope: every statement and proof of Sections 165, 167, 168, 169 read line by line and rederived by hand before running anything.
+Section 166 (Monte Carlo of the characteristic function) read, not rerun (numpy). Author scripts r1308, r1309 read, not rerun
+(numpy); their content was recomputed independently in the standard library (exactly where possible). Literature (Gilmer-Kopparty,
+Sah-Sawhney, Berkowitz, MacWilliams, Lidl-Niederreiter) not opened; the alternating-matrix rank formula was checked by brute force
+for m <= 6.
+
+Findings by statement.
+- F191 (matching conditioning gives a comb): OK (qualitative; not tested).
+- R358, Lemma CHF: OK. Fourier inversion on the lattice, Delta^j <-> (e^(-i theta) - 1)^j, |e^(-i theta) - 1| = 2 |sin(theta/2)| <=
+  min(|theta|, 2); the Gaussian part is extended to the whole line; the Gamma integral is correct; outer part <= 2^j eps.
+  Test (mode chf): Bin(M, 1/2) with c sigma^2 = M/8, theta_0 = pi: ratio to the bound 0.995 (M = 50), 0.9994 (M = 400), j <= 8:
+  the bound is essentially sharp. MINOR: the sentence after the lemma needs max w >= c / sigma.
+- Reduction and C1295 (Section 165): MINOR. 'linear' is right for triangles (one vertex in K: coefficient X_ku X_kw on the pair uw),
+  wrong for H with >= 4 vertices (K4: cubic terms). C1295 is a conjecture, superseded by C1296.
+- R359, Lemma MESO, two displayed bounds: OK. First: (F - G)(Phi - c) - (F - G)(-c) = Pr[-c < Z <= Phi - c] - (G(Phi - c) - G(-c)),
+  a window of length Phi(U) in [0, X]; truncated Moebius bound for real h: |Tail(h)| <= (1 + sum_(j < v_0) C(k, j) C(k-j-1, v_0-1-j))
+  sup |h| <= 2^(v_0) C(k, v_0) sup |h| (mode tmb: closed formula checked against Moebius inversion, inequality for k <= 40).
+  Second: Taylor with remainder at order ceil(v_0/t); gives one term, the displayed sum is larger. OK.
+- R359, 'Fourier form of the window error': GAP, repaired. The display is false: the discrete kernel sum_(a < y <= a+l) e^(-i theta y)
+  and the continuous kernel int_a^(a+l) e^(-i theta y) dy differ by up to l |theta| / 2, and g-hat is not supported in [-pi, pi].
+  Counterexamples (mode win): Fejer lattice law (right side exactly 0, left side 4.3e-3); Bin(M, 1/2) against its Gaussian
+  (left side 48 to 190 times the displayed right side). Corrected inequality with two more terms proved in the Auditor revision;
+  in the application the extra terms are X / (2 pi sigma_T^2), negligible. C1296 (i), (ii) unchanged.
+- Section 167, allowance: MINOR. I(g) is of order N n p'^2 / sigma_T, not N / sigma_T (conservative).
+- R360, Lemma DEC1: ERROR in the statement, repaired. The cross term of Q(y_1, y_2) - Q(y_1', y_2) is sum_u y_2,u a_u, not twice it
+  (Q sums over u < w). Counterexample to the display: n = 3, p' = 1/2, theta = pi/2, |phi|^2 = 0.78125 > D = 0.75 (exact). For
+  n = 4, 5, 6 the displayed bound was not violated on the grid tested, but it has no proof. Correct bound D'(theta) =
+  E prod |q + p' e^(i theta a_u)| (auditor Lemma DEC1'), which also allows terms linear in the star of v (needed for the conditioned
+  count: the original hypothesis 'L linear in pairs not touching v' does not cover the claimed application). Consequences:
+  reading (c) (vacuous at pi, largest rate at pi/2) is an artefact of the wrong factor; the table column pi/2 is in addition a
+  Monte Carlo artefact (exact -log D / n = 0.310, 0.328, 0.337, not 1.456, 3.803, 4.917: the event y_1 = y_1' has probability
+  2^(-|A|)); readings (a), (b) were numerical at 8 values of theta and are replaced by the proved rate of auditor Lemma DEC1'':
+  D'(theta) <= exp(-p'q m/4) + exp(-p'q |B| (1 - exp(-2 (p'q)^2 m theta^2 / pi^2))) for |theta| <= pi. Hence C1296 (ii) holds on all
+  of [n^(-1+delta), pi]; C1297 (b) is void; C1297 (a) (the range [theta_1, n^(-1+delta)]) and C1296 (i) remain open.
+- R361, Lemma PAR: OK. Gauss sum: |E_y (-1)^(Q + l)|^2 = E_h [h in rad] (-1)^(Q(h) + l(h)) 2^(-rank) and Q + l is additive on the
+  radical; rank distribution by MacWilliams' formula. Tests (mode par): formula = brute force for m <= 6; exact constant
+  sup_m 2^(m/2) E 2^(-rank/2) = 1.6460 (m <= 300); E(-1)^T for n = 3..7 by direct enumeration of all graphs (no reduction):
+  0.75, 0.5, 0.21875, 0.0898438, 0.0247803, equal to the author's values (n = 8 not recomputed). MINOR: wording of the comparison
+  with 2^(-(n-1)/2). The 'Consequence for C1297 (b)' paragraph is superseded (no window near pi is needed).
+
+Tests run. Command: python3 audits/scripts/audit_r1305_r1309_fourier_triangle.py all (about 45 s, of which par 40 s). Output:
+    chf: Lemma CHF for X = Bin(M, 1/2): |phi(theta)| = |cos(theta/2)|^M <= exp(-M theta^2 / 8) on [-pi, pi]
+         (c sigma^2 = M/8, theta_0 = pi, eps = 0): bound Gamma((j+1)/2) / (2 pi (M/8)^((j+1)/2))
+         M = 50: max over j <= 8 of (max_x |Delta^j w|) / bound = 0.9950  (must be <= 1)
+         M = 400: max over j <= 8 of (max_x |Delta^j w|) / bound = 0.9994  (must be <= 1)
+         int |t|^0 exp(-a t^2) dt: numeric 0.92145488, Gamma((j+1)/2) a^(-(j+1)/2) = 0.92145488
+         int |t|^1 exp(-a t^2) dt: numeric 0.27027027, Gamma((j+1)/2) a^(-(j+1)/2) = 0.27027027
+         int |t|^2 exp(-a t^2) dt: numeric 0.12452093, Gamma((j+1)/2) a^(-(j+1)/2) = 0.12452093
+         int |t|^5 exp(-a t^2) dt: numeric 0.03948433, Gamma((j+1)/2) a^(-(j+1)/2) = 0.03948433
+    tmb: tail(h) = sum_{|U| >= v0} mu_h(U) for REAL h on subsets of K: sup over |h| <= 1 equals
+         1 + sum_{j < v0} C(k, j) C(k - j - 1, v0 - 1 - j); compare with 2^v0 C(k, v0)
+         violations for 1 <= v0 <= k <= 40: 0
+         k = 6, v0 = 2: Moebius tail -2.6034784746, closed formula -2.6034784746
+         k = 6, v0 = 4: Moebius tail -3.7762312734, closed formula -3.7762312734
+    win: Fourier form of the window error (Section 167), as stated:
+         sup |Pr[a < Z <= a+l] - (G(a+l) - G(a))| <= (1/2pi)[X int_{|th|<=th1} |phi - ghat| + pi int_{th1<=|th|<=pi} (|phi| + |ghat|)/|th|]
+         (1) Fejer law: sum_y G'(y) = 0.999997, phi(0.5) = 0.500000 (ghat = 0.5), phi(1) = 0.000002 (ghat = 0)
+             a = -1, l = 1, theta_1 = pi: left side = |G'(0) - int_-1^0 G'| = 0.004334; stated right side = 0
+         (2) Bin(400, 1/2) vs Gaussian, X = 5, theta_1 = pi: left side 5.970e-03; stated right side 1.246e-04; corrected right side (two more terms) 8.082e-03; X / (2 pi sigma^2) = 7.958e-03
+         (2) Bin(1600, 1/2) vs Gaussian, X = 10, theta_1 = pi: left side 2.972e-03; stated right side 3.116e-05; corrected right side (two more terms) 4.010e-03; X / (2 pi sigma^2) = 3.979e-03
+         (2) Bin(6400, 1/2) vs Gaussian, X = 20, theta_1 = pi: left side 1.484e-03; stated right side 7.792e-06; corrected right side (two more terms) 1.997e-03; X / (2 pi sigma^2) = 1.989e-03
+    dec: Lemma DEC1 (R360), exact enumeration. stated: |phi|^2 <= E prod |q + p e^(2 i theta a_u)|;
+         auditor: |phi|^2 <= E prod |q + p e^(i theta a_u)| (each triangle through v is counted once in Q)
+         n = 3, |A| = 1, p' = 1/2, perturbation none: stated bound violated at 25/48 grid points (worst theta = 1.5708: |phi|^2 = 0.781250 > D_stated = 0.750000); corrected bound violated at 0/48
+         n = 4, |A| = 1, p' = 1/2, perturbation none: stated bound violated at 0/48 grid points; corrected bound violated at 0/48
+         n = 4, |A| = 2, p' = 1/2, perturbation none: stated bound violated at 0/48 grid points; corrected bound violated at 0/48
+         n = 5, |A| = 2, p' = 1/2, perturbation none: stated bound violated at 0/48 grid points; corrected bound violated at 0/48
+         n = 5, |A| = 2, p' = 1/3, perturbation none: stated bound violated at 0/48 grid points; corrected bound violated at 0/48
+         n = 6, |A| = 2, p' = 1/2, perturbation none: stated bound violated at 0/48 grid points; corrected bound violated at 0/48
+         n = 6, |A| = 3, p' = 1/2, perturbation none: stated bound violated at 0/48 grid points; corrected bound violated at 0/48
+         n = 5, |A| = 2, p' = 1/2, perturbation random (pairs off v and star of v): stated bound violated at 0/48 grid points; corrected bound violated at 0/48
+         n = 6, |A| = 3, p' = 1/2, perturbation random (pairs off v and star of v): stated bound violated at 0/48 grid points; corrected bound violated at 0/48
+         n = 6, |A| = 2, p' = 2/3, perturbation random (pairs off v and star of v): stated bound violated at 0/48 grid points; corrected bound violated at 0/48
+         n = 3, theta = 1.5708: |phi|^2 = 0.781250, D_stated = 0.750000, D_corrected = 0.926777
+         n = 3, theta = 3.1416: |phi|^2 = 0.562500, D_stated = 1.000000, D_corrected = 0.750000
+    rate: corrected D(theta) = E prod_{u in B} |q + p e^(i theta a_u)| at p' = 1/2 (Monte Carlo, 2000 samples) against the
+          auditor bound exp(-pq m/4) + exp(-pq |B| (1 - exp(-2 (pq)^2 m theta^2 / pi^2))); columns: theta, -log D / n, -log bound / n
+          n = 30: 0.03: 0.000 / -0.0116; 0.1: 0.002 / -0.0115; 0.3: 0.017 / -0.0102; 1: 0.126 / 0.0013; 1.05: 0.135 / 0.0023; 1.57: 0.217 / 0.0128; 2: 0.201 / 0.0190; 3: 0.317 / 0.0254; 3.14: 2.652 / 0.0257   bound holds: True
+          n = 60: 0.03: 0.000 / -0.0025; 0.1: 0.004 / -0.0021; 0.3: 0.030 / 0.0009; 1: 0.176 / 0.0223; 1.05: 0.187 / 0.0233; 1.57: 0.820 / 0.0291; 2: 0.209 / 0.0299; 3: 0.287 / 0.0301; 3.14: 3.833 / 0.0301   bound holds: True
+          n = 120: 0.03: 0.001 / -0.0001; 0.1: 0.008 / 0.0007; 0.3: 0.049 / 0.0076; 1: 0.245 / 0.0306; 1.05: 0.844 / 0.0307; 1.57: 2.007 / 0.0307; 2: 0.214 / 0.0307; 3: 0.240 / 0.0307; 3.14: 5.173 / 0.0307   bound holds: True
+          exact small cases (n = 5, 6; p' = 1/2, 1/3, 2/3): max D_corrected / bound = 0.5463 (must be <= 1)
+    par: Lemma PAR (R361)
+         m = 2: brute-force rank counts {0: 1, 2: 1}; formula agrees: True
+         m = 3: brute-force rank counts {0: 1, 2: 7}; formula agrees: True
+         m = 4: brute-force rank counts {0: 1, 2: 35, 4: 28}; formula agrees: True
+         m = 5: brute-force rank counts {0: 1, 2: 155, 4: 868}; formula agrees: True
+         m = 6: brute-force rank counts {0: 1, 2: 651, 4: 18228, 6: 13888}; formula agrees: True
+         C(m) = 2^(m/2) E 2^(-rank/2), exact from the formula: m=1: 1.4142, m=2: 1.5000, m=3: 1.5910, m=4: 1.5938, m=5: 1.6324, m=9: 1.6452, m=10: 1.6230, m=19: 1.6460, m=20: 1.6234, m=79: 1.6460, m=80: 1.6234, m=299: 1.6460, m=300: 1.6234
+         sup over m <= 300: 1.6460 at m = 53
+         n = 3: E(-1)^T = 0.7500000 (direct, all 2^3 graphs); E 2^(-rank/2) for m = 2: 0.7500000; 2^(-(n-1)/2) = 0.5000
+         n = 4: E(-1)^T = 0.5000000 (direct, all 2^6 graphs); E 2^(-rank/2) for m = 3: 0.5625000; 2^(-(n-1)/2) = 0.3536
+         n = 5: E(-1)^T = 0.2187500 (direct, all 2^10 graphs); E 2^(-rank/2) for m = 4: 0.3984375; 2^(-(n-1)/2) = 0.2500
+         n = 6: E(-1)^T = 0.0898438 (direct, all 2^15 graphs); E 2^(-rank/2) for m = 5: 0.2885742; 2^(-(n-1)/2) = 0.1768
+         n = 7: E(-1)^T = 0.0247803 (direct, all 2^21 graphs); E 2^(-rank/2) for m = 6: 0.2020111; 2^(-(n-1)/2) = 0.1250
+Limits of the tests: the Monte Carlo rows of mode rate (2000 samples) underestimate D' when it is dominated by rare events
+(y_1 close to y_1'), like the author's script; the proof of DEC1'' does not depend on them, and the exact check covers n <= 6 only.
+DEC1'' was derived and checked by the auditor alone (same model family as the author): it should be reread by a later pass.
+
+Verdict: R358, R361: second AI audit: no gap found. R359: second AI audit: gap repaired (Fourier form of the window error; the
+lemma proper has no gap). R360: second AI audit: gap repaired (ERROR in the stated bound, corrected by DEC1'; rate proved by DEC1'').
+A later pass should look at: DEC1' / DEC1'' by an independent route (a different pass, without reading the auditor proof);
+whether rounds after 1311 use the factor 2 theta or the 'window near pi'; Sections 170, 171 (C1298, C1299) if they become lemmas;
+C1296 (i) and C1297 (a) are open conjectures, not audited as statements.
