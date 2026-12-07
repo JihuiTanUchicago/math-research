@@ -4610,3 +4610,26 @@ sub-exponentially many clauses (R317), and OR-of-CNFs of polynomial fan-in (dept
 the dual shape: a failing DNF is repaired by completing one of its up to N^(O(1)) terms, so the branching factor is the number of
 terms, too large for (a)); general depth; the low part (relative) and the reverse direction.
 Bearing: direct.
+
+## 117. Round 1257 (item 68): AND of DNFs: repair branching with term weights (Lemma ADH, R318) in the sparse-term regime; the weighted branching conjecture C1257
+Setting: D = AND_i D_i, each D_i a monotone DNF (terms T, exact missing sets F_T(W) = T - W). D(W + E(K)) = 1 > D(W) iff for every
+failing D_i (all terms incomplete in W) some term has F_T(W) inside E(K). A repair is a vertex set U such that for every failing D_i
+some term has V(F_T(W)) inside U; Pr[repair inside K | W] <= sum over minimal repairs of a^|U|.
+Branching. Fix an order; while some failing D_i is unrepaired by the current U, take the first one and choose a term T, adding the new
+vertices V(F_T(W)) - U (at least one). Weight of a branch = product of a^(new_s). Every minimal repair is a leaf.
+Lemma ADH (registered as R318). If every DNF D_i has at most L_* terms and every term has vertex support at most s, then
+    H_{>= v_0}(D) <= sum_{r >= v_0 / s} 2 (L_* a)^r,
+since a branch of depth r has weight <= a^r (each step adds >= 1 vertex) and there are <= L_*^r branches of depth r, and a leaf with
+|U| >= v_0 has depth >= v_0/s. Hence for L_* <= n^(1 - eps), N H_{>= v_0}(D) <= 2 n^2 sum_{r >= v_0/s} (kappa n^(-eps))^r, negligible
+for constant s and v_0 > s (2/eps + 1), independently of the fan-in of the top AND gate. (Wide terms are not an issue here: a term of
+large support only costs more vertices.) []
+Where the argument stops (honest gap). For L_* >= n/kappa the bound L_* a per step exceeds 1. A finer per-step weight is
+sum_T a^(new(T)) over the terms of the chosen failing D_i, which can be as large as sum_s C(n, s) a^s ~ e^kappa = n^(Theta(1)) if many
+terms need only one new vertex. But a DNF with many cheap terms rarely FAILS in W (each cheap term has few missing pairs). The
+needed statement couples failure in W with the term weights:
+Conjecture C1257 (weighted branching). For every monotone DNF D_i of size N^(O(1)), every vertex set U with |U| <= C log n, and W ~
+G(n, p'): E_W[ 1[D_i(W) = 0] sum_{T in D_i, F_T(W) not inside E(U)} a^(|V(F_T(W)) - U|) ] <= n^(-delta) Pr_W[D_i(W) = 0] + n^(-C'),
+uniformly in U (and with the conditioning on the earlier steps of the branching handled by monotonicity / Harris). With C1257, the
+branching gives H_{>= v_0}(D) <= sum_r (n^(-delta))^r + poly n^(-C') for all polynomial-size AND-of-DNFs, i.e. C1252 at depth 3.
+Bearing: direct. Depth 3 is now covered for OR-of-CNFs (R317) and for AND-of-DNFs with sublinear term counts per DNF (R318); the general
+AND-of-DNF case is reduced to the single-DNF weighted inequality C1257.

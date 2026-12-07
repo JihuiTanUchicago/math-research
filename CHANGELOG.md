@@ -2605,3 +2605,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1254 (item 67 closed): R315 (Lemma PLK); F180; computation r1254; pequalnp recheck (4db4bf9, no bearing); item 68 opened (C1252); MILESTONE_B_FILTERS Section 114.
 - Round 1255 (item 68): R316 (Lemma DNFH: high missing sets of all polynomial-size monotone DNFs); computation r1255; MILESTONE_B_FILTERS Section 115.
 - Round 1256 (item 68): R317 (Lemma CNFH: CNFs and OR-of-CNFs); computation r1256; MILESTONE_B_FILTERS Section 116; note on audit run 80.
+- Round 1257 (item 68): R318 (Lemma ADH: AND-of-DNFs, sparse terms); C1257; MILESTONE_B_FILTERS Section 117.
