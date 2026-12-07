@@ -4986,7 +4986,7 @@ Setting: D = D_L OR (x_e AND D'_e), a monotone DNF in which the pair e lies in n
 Lemma KER1 (registered as R330). For every v_0 >= 6:
     Pr[B'_{v_0}(D)] <= Pr[B'_{v_0}(D^e)] + Pr[B'_{floor(v_0/2) - 2}(D_L)] + Pr[B'_{floor(v_0/2) - 2}(D^e)].
 In particular, if D_L and D'_e have support <= s and D^e has pair-degree <= d, Theorem PDB (R329) bounds all three terms, so (H2) holds
-for D with v_0 replaced by about 2 v_0 + 4, however large the degree of e is (e.g. F182's DNF: D_L empty, D'_e = triangle-exists).
+for D with v_0 replaced by about 2 v_0 + 4, however large the degree of e is (e.g. F182's DNF: D_L empty, D'_e = triangle-exists). [Auditor, run 82: for F182's DNF the three terms are bounded directly (B'(D_L) is empty, B'(D^e) is inside {W triangle-free}), not by Theorem PDB: 'triangle-exists' has pair-degree n - 2. Lemma KER1 itself: no gap found; here B' is the minimal-repair event of Section 121, and R329 applies because it bounds the larger event of Section 123. See the addendum of the run 82 revision.]
 Proof. On {e in W}: D(W + E(U)) = D^e(W + E(U)) for every U, so B'(D) and B'(D^e) coincide there. On {e not in W}: D(W) = D_L(W) (terms
 through e are incomplete), and for U inside K, D(W + E(U)) = D_L(W + E(U)) if U does not contain both endpoints of e, and = D^e(W + E(U))
 if it does. Hence every minimal repair of D inside K is either a minimal repair of D_L, or contains e's endpoints and is e's endpoints
@@ -5075,3 +5075,16 @@ Verdict: R323, R324, R326, R327: second AI audit: no gap found (R324 with the co
 assembly checked, no gap found in the assembly. R328, R329: displayed bounds: no gap found; deduction of (H2): second AI audit:
 gap repaired (split at n^(1/8) instead of 8 kappa^2). C1265: false as stated (counterexample in item 1); F182: confirmed, one
 sentence corrected. Not PROVEN: this is an AI audit of the same family as the author.
+Addendum (run 82, same day): Sections 129 and 130 (rounds 1269 and 1270; F183, C1269, R330), which arrived during the run.
+Lemma KER1 (R330): second AI audit: no gap found. Rederived: on {e absent}, a minimal repair U of D inside K either misses an
+endpoint of e, and is then a minimal repair of D_L (a smaller repair of D_L would repair D), or contains both; in that case
+U = {endpoints} if D^e(W) = 1, and otherwise U = {endpoints} + U* for a minimal repair U* of D^e inside U (U* + endpoints repairs
+D and lies in U). So the union for D lies in (union for D_L) + {endpoints} + (union for D^e), and one of the two unions has at
+least (v_0 - 2)/2 >= floor(v_0/2) - 1 vertices: the lemma holds with floor(v_0/2) - 1 in place of floor(v_0/2) - 2 (slightly
+stronger; v_0 >= 4 suffices). Checked pointwise on 2166464 failing triples (D, W, K) on 5 vertices (script mode ker1). The
+'In particular' uses R329 for D_L, D^e (support <= s, pair-degree <= d; D_L inherits the pair-degree bound) with the deduction
+of (H2) as repaired in item 2. MINOR (annotated): F182's DNF is covered by KER1 directly, not through PDB. Section 129 (F183) and
+the paragraph 'Many kernels' are explanations of a failed attempt and a plan (C1269, C1270 open); their arithmetic (at most
+L q / d heavy pairs; a^2 L q / d = kappa^2 n^(2c - 2) / d) is correct; they contain no proof to audit. Remark: Section 130 works with
+minimal repairs, which is what item 1 above requires; (iii) of Section 129 describes the non-minimal sets V(F_t(W)) through a
+heavy pair inside K, i.e. exactly the difference between the events of Sections 121 and 123.

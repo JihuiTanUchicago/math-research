@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Auditor script (run 82): MILESTONE_B_FILTERS Sections 123 to 128 (rounds 1263 to 1268; R323 to R329, F182).
-Standard library only.  Modes: defs, kfd, lin, tail (default: all).  Exact arithmetic (Fractions) on 5 vertices.
+Standard library only.  Modes: defs, kfd, lin, tail (default), ker1 (Section 130, added in the second part of run 82).  Exact arithmetic (Fractions) on 5 vertices.
   defs: B' of Section 121 (minimal repairs) versus B' of Section 123 (all sets V(F_t(W)) inside K); kernel example.
   kfd : Lemma KFD (Harris product) and Lemma KFD' (forced families) on random DNFs, conditionally on every (K, omega).
   lin : Lemma LIN on random linear DNFs (exact factorisation and the displayed bound).
@@ -213,6 +213,32 @@ def tail():
         x = sqrt(mus / 2)
         second = logbintail(nn, a, x)
         print(f"n = {nn:.0e}, kappa = 3 ln n = {kap:.1f}: ln(first) = {first / log(nn):6.2f} ln n; sqrt(mu*/2) = {x:.1f}; ln(tail) = {second / log(nn):.2f} ln n; ln(mu*^2 e^(-mu*/2)) = {(log(mus) * 2 - mus / 2) / log(nn):.1f} ln n")
+
+def ker1():
+    print("== Lemma KER1 (Section 130): pointwise structure of minimal repairs, 5 vertices ==")
+    rng = random.Random(8); bad = bad2 = cnt = 0; e = 1 << PI[(0, 1)]; uv = 0b11
+    for trial in range(150):
+        DL = [t for t in random_dnf(rng, maxterms=3) if not t & e]
+        De = [t & ~e for t in random_dnf(rng, maxterms=3)]
+        De = [t for t in De if t]
+        if not De: continue
+        D = DL + [t | e for t in De]; Dfe = DL + De
+        for K in range(1 << n):
+            for W in range(1 << len(P)):
+                f, _, um = events(D, W, K)
+                if not f: continue
+                cnt += 1
+                if W & e:
+                    f2, _, um2 = events(Dfe, W, K)
+                    if not f2 or um2 != um: bad += 1
+                else:
+                    fL, _, uL = events(DL, W, K) if DL else (True, 0, 0)
+                    fe, _, ue = events(Dfe, W, K)
+                    if not fL: bad += 1
+                    cover = uL | uv | (ue if fe else 0)
+                    if um & ~cover: bad += 1
+                    if pc(um) > pc(uL) + 2 + (pc(ue) if fe else 0): bad2 += 1
+    print(f"{cnt} failing (D, W, K): violations of 'B'(D) = B'(D^e) on e present' or of the containment on e absent: {bad}; of the cardinality bound: {bad2}")
 
 if __name__ == "__main__":
     modes = sys.argv[1:] or ["defs", "kfd", "lin", "tail"]

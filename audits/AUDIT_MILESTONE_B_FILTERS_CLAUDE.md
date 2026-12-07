@@ -1354,3 +1354,11 @@ audit: gap repaired (deduction of (H2); displayed bounds unchanged). C1265: fals
 Revision written into the proof file (run 82 revision, six bracketed annotations).
 A later pass should look at: Section 129; a full write-up of the spanning-tree count of LINB with explicit constants; whether
 the corrected C1265 (minimal repairs) is what the author's kernel iteration (C1269) uses; CT68 low layers versus half allowance.
+
+### Run 82, second part: Sections 129 and 130 (rounds 1269, 1270; F183, C1269, R330 Lemma KER1), version of commit caba9ae
+Read completely (42 lines). Lemma KER1: OK (rederived; structure of minimal repairs on {e absent}; the threshold can be
+floor(v_0/2) - 1). Test: python3 audits/scripts/audit_r1263_r1268_dnf_union.py ker1 -> '2166464 failing (D, W, K): violations of
+'B'(D) = B'(D^e) on e present' or of the containment on e absent: 0; of the cardinality bound: 0' (19 s). MINOR: F182's DNF is
+covered by KER1 directly, not via PDB (annotated). Section 129 and 'Many kernels': failed attempt and plan, arithmetic checked,
+nothing to audit as a proof.
+Verdict: R330: second AI audit: no gap found.
