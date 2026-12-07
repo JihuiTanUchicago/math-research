@@ -4484,3 +4484,38 @@ for v < v_0 = O(1). The other direction of (SPR) (random over planted) and the p
 (approximation errors at scale 1/N) are also open.
 Bearing: direct. First positive case of the high-layer statement C1252: for polynomial-size DNFs of clique indicators the high part is
 negligible (beyond a constant number of vertices), with the exact obstruction being the number of terms.
+
+## 114. Round 1254 (item 67, last round): plucking errors transfer to the planted law (Lemma PLK, R315); the approximation method fails at constant density at scale 1/N (F180, computation r1254); pequalnp recheck; closing summary of item 67
+Literature (web search): Razborov's approximation method; Alon-Boppana; Rossman (quasi-sunflowers; average case n^(k/4) at
+sparse threshold densities, constant k); robust sunflowers (Rossman; Alweiss-Lovett-Wu-Zhang): an l-uniform family with more than
+l! (2 log(1/eps)/p)^l members contains a (p, eps)-robust sunflower; Cavalar-Kumar-Rossman and 'Hardness of clique approximation for
+monotone circuits' (CCC 2025): random beta-clique versus G(n, p) with p = n^(-2/(alpha - 1)) (sparse). In the clique-indicator version the
+AND step K_A and K_B -> K_{A cup B} errs only on the positive side, and the positive distribution is a pure clique.
+Lemma PLK (registered as R315). Let F be a family of edge sets (monomials) forming a (p', eps)-robust sunflower with core Y_0 (for
+W ~ G(n, p'): Pr_W[exists S in F: S - Y_0 subset of W] >= 1 - eps). Replacing OR_{S in F} S by the core monomial Y_0 creates error
+Pr[Y_0 subset of G, no S in F subset of G] <= eps under the random law G(n, p) (p >= p') AND under the planted law W + E(K), for
+every distribution of K independent of W.
+Proof. In both laws G contains an independent copy of W ~ G(n, p') (random: G(n, p) = W + Z; planted: W + E(K)); on {Y_0 subset of G},
+some S - Y_0 subset of W implies S subset of G; Pr[no S - Y_0 subset of W] <= eps by robustness and independence. []
+F180 (approximation method at constant density and scale 1/N). Two variants, both fail. (a) Clique-indicator approximators: the AND
+step K_A and K_B -> K_{A cup B} has error Pr[K_A, K_B, some A-B cross pair absent] on the planted law G(n, p') + E(K), which is a
+constant for small A, B at constant p' (the positive distribution is dense, not a pure clique). (b) Monomial (edge-set) approximators
+are closed under AND, plucking costs eps per pluck in both laws (R315), but truncating monomials of more than l edges costs up to
+L^2 p^(l+1) per gate in the random law, while robust sunflowers force L >= l! (2 log(1/eps)/p)^l. Computation (experiments/s41/
+r1254_apx_balance.py, r1254_out.txt; eps = 1/N^3, p in {0.5, 0.25}, n = 1e6 to 1e48, l up to 4000, with l! and with the improved
+(log l)^l factor): min over l of ln(L^2 p^(l+1)) is 10.2 (n = 1e6), 11.6 (1e12), 13.0 (1e24), 14.4 (1e48), attained at l = 1, for both
+p and both size bounds, i.e. the truncation error bound is never below 1. So no width balances the two error sources at constant p;
+the average-case approximation method is confined to sparse thresholds, as in the literature.
+pequalnp recheck (FETCH_HEAD 4db4bf9, 'Land 59 proofs (record-first archive)', against d9b4df6): 437 files added, all under
+lean/PEqualNP/Outside/ (finite-instance Lean records and helper lemmas: completionFalse, bit_eq_testBit, adj_loopless, mask_bit,
+sourceModel on bounded row sets); nothing on monotone circuits, planted cliques or negation-limited complexity. No bearing.
+Closing summary of item 67 (rounds 1245-1254). Results: R308 (FD2, Fourier form of phi''), R309 (PL1: |phi''| q(1-q) <= C sqrt(M) phi'
+sqrt(log(eM/phi')) given LV1), R310 (SST + WR: single-star (SPR) given LV1), R311 (MV3: exact vertex-moment expansion, order a^3 =
+cherries + triangles with the 1/sqrt(n) gain for all monotone g), R312 (RV: each fixed layer v, summable to v ~ log n / log log n),
+R313 (MONL: layers of monomials and DNFs), R314 (CID: polynomial-size clique-indicator DNFs have negligible high missing sets beyond a
+constant v_0, even at kappa >= t), R315 (PLK). Failed: F176 (C1243' for thresholds), F177 (Talagrand + Cauchy-Schwarz), F178 (tail
+false for arbitrary monotone g: CLIQUE_t), F179 (width-based approximation), F180 (approximation method at constant density).
+Computations r1245-r1254. Status of (SPR) at milestone-B scale: low layers proved for all monotone g (given level-k inequalities);
+high layers = C1252, open, provably beyond Fourier methods (F178) and beyond the standard approximation method (F180); hypothesis (S)
+and precise LVk constants still open. Item 68 opened on C1252.
+Bearing: direct (the obstruction to milestone B via (SPR) is now located in one conjecture, with two standard techniques excluded).

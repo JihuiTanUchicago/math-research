@@ -1086,3 +1086,10 @@ Idea: approximate a monotone circuit by an OR of clique indicators of support <=
 single monomial has no layers above its support (R313 (a)). Fails: for an OR of terms the union monomials T_J contribute to all
 layers up to |X_J| (R313 (b)); CLIQUE_t is an OR of C(n, t) small-width terms with large high layers. Moreover approximation errors at
 scale 1/N need l >= C log n, the regime of t-clique indicators themselves. Any high-layer bound must use the number of terms.
+
+## F180 (round 1254): the approximation method at constant density and error scale 1/N (item 67)
+(a) Clique-indicator approximators: the AND step K_A and K_B -> K_{A cup B} errs with constant probability on the dense planted law
+G(n, p') + E(K) (missing A-B cross pairs). (b) Monomial approximators: closed under AND and plucking costs eps in both laws (R315),
+but truncation at l edges costs L^2 p^(l+1) per gate while robust sunflowers force L >= l! (2 log(1/eps)/p)^l; computation r1254:
+min_l ln(L^2 p^(l+1)) >= 10.2 for p in {1/2, 1/4}, n from 1e6 to 1e48 (also with the (log l)^l improvement). No width works at
+constant p; the average-case method needs sparse thresholds.

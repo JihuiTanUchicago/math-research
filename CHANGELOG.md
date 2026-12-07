@@ -2602,3 +2602,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1251 (item 67): F178 (tail of C1249 false for arbitrary monotone g; high layers need circuit size); computation r1251; OPEN_PROBLEMS C1249 status; MILESTONE_B_FILTERS Section 111.
 - Round 1252 (item 67): R313 (Lemma MONL); F179; C1252; MILESTONE_B_FILTERS Section 112.
 - Round 1253 (item 67): R314 (Lemma CID: high missing sets of polynomial-size clique-indicator DNFs negligible); computation r1253; MILESTONE_B_FILTERS Section 113; note on ChatGPT round 57.
+- Round 1254 (item 67 closed): R315 (Lemma PLK); F180; computation r1254; pequalnp recheck (4db4bf9, no bearing); item 68 opened (C1252); MILESTONE_B_FILTERS Section 114.

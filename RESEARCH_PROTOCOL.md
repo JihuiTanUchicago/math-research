@@ -590,7 +590,7 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    which the planted clique beats random sprinkling at second order (degree-type) and bound it; (iii) relate (SPR) to the
    ChatGPT round-25 scalar sprinkling approximation lemma (premise). Next pequalnp recheck in round 1244.
 
-67. ACTIVE from round 1245 (budget 10 rounds, 1245-1254): Conjecture C1243' (second-derivative sharp-threshold inequality for
+67. CLOSED in round 1254 (budget 10 rounds, 1245-1254; summary: Section 114 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R308-R315, F176-F180, open C1252). Was: ACTIVE from round 1245 (budget 10 rounds, 1245-1254): Conjecture C1243' (second-derivative sharp-threshold inequality for
    monotone functions: |phi''(q)| q(1-q) <= C phi'(q) sqrt(M (1 + log^+(1/phi'(q))))), as a self-contained analytic problem with
    direct bearing (it gives single-star (SPR), R307), together with the multi-vertex extension (measure change MC' of R304).
    First rounds: (i) prove C1243' or find a counterexample beyond M = 6 (random and structured monotone functions for M up to
@@ -598,3 +598,16 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    E[D_i D_j g], the 0/1 functions D_i g and level-2 inequalities (Talagrand-type L1-L2 bounds, hypercontractivity);
    (iii) state the two-star (multi-vertex) analogue of Lemma STAR. JOINT with the ChatGPT line. Next pequalnp recheck in
    round 1254.
+
+68. ACTIVE from round 1255 (budget 10 rounds, 1255-1264): Conjecture C1252 (high U-layers of polynomial-size monotone circuits
+   on the density-matched planted clique, kappa <= C log n, constant p'), the only open analytic core of (SPR) at milestone-B
+   scale after item 67 (low layers R311 / R312 for all monotone g; clique-indicator DNFs R314). JOINT with the ChatGPT line
+   (ChatGPT results taken as correct). F180: the standard approximation method fails at constant density (clique-indicator
+   AND step errs on dense planted graphs; monomial approximators cannot balance robust-sunflower size against truncation).
+   First rounds: (i) an approximator class closed under AND on dense planted laws (e.g. clique indicators with a random cross
+   pattern, or 'cores plus sprinkled edges'), with errors measured relative to the allowance tau (1 + Delta I) rather than
+   absolutely; (ii) a direct high-layer bound for monotone formulas / read-once structures and for depth-2 / depth-3 monotone
+   circuits of polynomial size (via R314 and its CNF dual); (iii) the reverse direction of (SPR) and the low part of the
+   missing-set grouping (relative); (iv) test whether milestone B can be routed through a slice statement that allows
+   quasi-polynomial L (monomial approximators with L = n^(O(log log n)) satisfy the high-part bound of R314 with v_0 = O(log log n)).
+   Next pequalnp recheck in round 1264.
