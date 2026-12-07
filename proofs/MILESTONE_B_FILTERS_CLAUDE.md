@@ -5630,3 +5630,44 @@ audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 84.
    scripts r1283, r1284 (v_0 = 5) rerun, same output. The truncated Moebius formula of Section 144 is Lemma ULR' with v = v_0.
 Verdict: R337, R338, R340: second AI audit: no gap found. R339: implication no gap found; remark (a) false as stated. R341: no gap
 found (conditional, hypothesis false at kappa = Theta(log n)). Not PROVEN: this is an AI audit of the same family as the author.
+
+## 145. Round 1285: single critical vertex; the signed tail alternates in the threshold and sums to zero (Lemma CSV, R342)
+
+Correction to the heuristic of Section 144 (C1283 as stated is false). For one critical vertex x with threshold r = 1,
+f(U) = [x in U][U meets Abar(x)] (Abar(x) = absent K-neighbours of x), and the Moebius transform of an OR of m variables is nonzero on
+every nonempty subset, so mu_f is supported on {x} + V for ALL nonempty V inside Abar(x) cap K, not only on sets of size <= 2. The
+support of mu_f is bounded by the vertices involved (U inside {x} + Abar(x)), not by their number. What cancels is the sign pattern in
+the threshold r, as follows.
+
+Setting. Fix W and K with g(W) = 0, a vertex x in K, Abar = Abar(x) cap K with m = |Abar|, and r >= 1. Let f(U) = [x in U][|U cap Abar| >= r]
+for U inside K (a single critical vertex: r = d - deg_W(x)).
+Lemma CSV (R342). (a) For v_0 >= 2 the tail of the U-expansion is
+    sum_{U inside K, |U| >= v_0} mu_f(U) = A(m, r, v_0 - 1),   A(m, r, s) = sum_{j >= max(s, r)} (-1)^(j - r) C(m, j) C(j - 1, r - 1).
+(b) sum_{r = 1}^{m} A(m, r, s) = 0 for every m and every s >= 2 (and A(m, r, s) = 0 for r > m).
+(c) Consequently, if the threshold r is random with weights w_1, ..., w_m (and w_{m+1} = 0), then by Abel summation
+    sum_r w_r A(m, r, s) = sum_{r = 1}^{m - 1} (w_r - w_{r+1}) B_r,   B_r = sum_{r' <= r} A(m, r', s)   (B_m = 0),
+so |E A| <= max_r |B_r| sum_r |w_r - w_{r+1}|: the signed contribution is controlled by the variation of the threshold law, not by its mass.
+Proof. (a) f(U) = [x in U] phi(U cap Abar) with phi(V) = [|V| >= r]; the factors depend on disjoint coordinates, so mu_f = mu_[x in .] x mu_phi,
+mu_[x in .] = delta_{{x}}, and mu_phi(V) = (-1)^(|V| - r) C(|V| - 1, r - 1) for |V| >= r, 0 otherwise (Moebius transform of a threshold
+function; standard, e.g. by sum_{V' inside V} mu_phi(V') = [|V| >= r] and Pascal). Coefficients on sets meeting K - ({x} + Abar) vanish.
+Summing over V inside Abar with |V| + 1 >= v_0 gives (a). (b) Exchange sums: sum_r A = sum_{j >= s} C(m, j) sum_{r=1}^{j} (-1)^(j - r) C(j - 1, r - 1)
+= sum_{j >= s} C(m, j) (1 - 1)^(j - 1) = 0 since j >= s >= 2. (c) Abel summation with B_m = sum_r A = 0 by (b). []
+Computation (experiments/s41/r1285_single_critical.py): (a) checked by brute-force Moebius inversion for |K| <= 8, all m < |K|, all r, all v_0:
+1295 cases, 0 mismatches; (b) checked for m < 30, 2 <= s < 12. Example A(8, r, 4), r = 1..8: -35, 85, -55, 1, 1, 1, 1, 1 (sum 0);
+A(8, r, 6): -21, 99, -181, 155, -55, 1, 1, 1 (sum 0).
+
+Application to the max-degree threshold (heuristic part, to be made rigorous in item 71). On the event that exactly one vertex x of K can
+reach degree d using pairs inside K, the tail given (W, K) is A(m, d - deg_W(x), v_0 - 1). Averaging over W, the weights are
+w_r proportional to Pr[deg x = d - r, x the only critical vertex], and for the binomial degree law near the top
+w_(r+1) / w_r = 1 + O(z / sqrt(n p (1 - p))) with z = Theta(sqrt(log n)) the standardized position of d. With m = O(kappa) (|K| ~ kappa) the
+variation sum_r |w_r - w_(r+1)| is O(m sqrt(log n / n)) times max w, so by (c) the single-critical part of the signed tail is smaller than
+its absolute value by a factor O(kappa sqrt(log n / n)) (times max |B_r| / max |A_r|, a function of m and v_0 only). At n = 100, kappa = 6
+this factor is not small, consistent with r1284 (signed tail -56 +- 56 against absolute 798, in units 1/N). The remaining parts are
+events with two or more critical vertices in K, of probability smaller by a further factor O(kappa I / n) heuristically.
+Literature: Moebius transform of threshold functions and the alternating identity are standard (inclusion-exclusion; e.g. Stanley,
+EC1, Ch. 3; Grabisch, Set Functions, Games and Capacities, Ch. 2). The use as a cancellation mechanism for planted vertex-moment layers is
+not in the literature found.
+
+Bearing. Direct: first exact cancellation identity for the signed tail C1282 (degree-type functions, single critical vertex). It turns
+F188 around: the repair mass is large, but its signed weight is a discrete derivative of the threshold law, which is small for smooth
+degree statistics.
