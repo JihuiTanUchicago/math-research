@@ -837,3 +837,5 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1340: R377 + p-biased Fourier -> R383 (VSPEC, Corollary CS); C1282 (averaged) <=> C1312 (high-span spectrum at spans >= omega(n,p)); C1306, C1307, C1309-C1311 subsumed (low spans unconditional by Corollary CS); F199.
 
 - Round 1341: R295 + R383 -> R384 (route regime above omega); milestone B' <= (H1) + C1312 + R295 + R337 + R364 + R383.
+
+- Round 1342: R311 + R312 + R383 -> R385 (LAYERS); milestone B' <= (H1) + C1313 + R295 + R337 + R364 + R385; C1313 <=> C1312 at k in [t, (1+eps) t].

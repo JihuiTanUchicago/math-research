@@ -3179,3 +3179,6 @@ Topic check: Lemma VSPEC (R383) writes the signed tail exactly through the verte
 
 ## Round 1341 (item 76, round 7/10)
 Topic check: the route needs planted cliques above the clique number (R295), where the whole tail condition is C1312. Count circuits satisfy C1312 numerically and CLIQUE_s violates it by about N/polylog (R384). The milestone-B' chain is now (H1) + C1312 + R295 + R337 + R364 + R383.
+
+## Round 1342 (item 76, round 8/10)
+Topic check: VSPEC is the averaged U-expansion of round 1251, an honest rediscovery. The new Lemma LAYERS (R385) controls every layer 5..k - O(log log n) for every Boolean function at a fixed planted size near the clique threshold. The open problem shrinks to the top O(log log n) layers (C1313), exactly where CLIQUE_t lives.

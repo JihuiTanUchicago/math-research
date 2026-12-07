@@ -8041,3 +8041,49 @@ Self-critique:
 1. The K_s-count side uses a Gaussian local law far into the tails, as in R374, so it is a model computation. The CLIQUE side uses a first-moment step profile, accurate for s above omega.
 2. The connection to the low-degree framework is an analogy: low-degree hardness of planted clique holds only up to k of order sqrt(n), and our k = Theta(log n) is far below. The relevant hardness here is circuit-size-based, not degree-based.
 3. The regime analysis assumes the vertex-moment device K ~ Bin(n, kappa/n) can represent a fixed planted K_k above omega with appropriate weights. If the CT68 machinery fixes kappa = Theta(log n) with a small constant, its planted sizes may mostly lie below omega, and the machinery would then have to be re-derived for the fixed-size planted law.
+
+## 202. Round 1342 (item 76, round 8/10): alignment with Section 111 (VSPEC is the averaged U-expansion of round 1251); Lemma LAYERS (R385): for a fixed planted size k at the clique threshold, every layer except a top window of width O(log log n) is controlled for every Boolean function
+
+Topic check: VSPEC (R383) is the K-averaged form of the U-expansion of Section 111 (round 1251: Dpsi(U) = sum over S spanning exactly U of g-hat(S) ((1 - p')/sigma')^|S|), and the conclusion of R384 that the route needs planted size >= t(n, p) restates F178 and the kappa_max computation of round 1251. What is new is Corollary CS applied layer by layer at a fixed planted size. It controls every layer 5 <= v <= v_c for every Boolean function, where v_c = k - O(log log n), so the gap [c log n / log log n, 2 e^2 kappa + 3 ln n] left by Lemma RV in round 1251 shrinks to a top window of about 5 to 16 layers at n = 1e4..1e12. C1312 becomes a statement about that window only (C1313).
+
+Alignment (corrections to Sections 200-201):
+- (a) Lemma VSPEC's identity is not new: it is the U-expansion of Section 111, averaged over a uniform K of size k (Pr[U subset K] = [k]_v/[n]_v replaces the Bin(n, kappa/n) weight a^v). R383 is kept for the averaged/fixed-size form and for Corollary CS.
+- (b) F199 and the regime statement of R384 restate F178 and the round-1251 constraint (N Pr[Bin(n, kappa/n) >= t] <= tau forces kappa <= about 0.6 ln n at p = 1/2, kappa_max/t of about 0.23). Same conclusion, same numbers (Section 200's 0.6 ln n matches kappa_max/ln n = 0.58 to 0.61).
+- (c) Section 111 already concluded that 'no Fourier route can close' the high layers. Corollary CS is a Fourier bound, but it closes only layers where T_v is small for every function, consistent with that conclusion.
+
+(i) Fixed-size planted K. The U-expansion is exact for any law of K independent of W: for a fixed k-set K, E Pr_planted[g] = sum_(U subset K) Dpsi-bar(U), and averaging over a uniform k-set gives sum_v [k]_v/[n]_v c_v (VSPEC). The Bin(n, kappa/n) law enters only through the weights a^v = Pr[U subset K] = (kappa/n)^v. So the machinery runs verbatim for the fixed-size planted K_k of C1229, with a^v replaced by [k]_v/[n]_v, which is at most (k/n)^v.
+(ii) Low layers. Lemma RV (R312) and PL1/WR (Section 111) use the weights only through |a^v| and C(n, v)-type counts. With [k]_v/[n]_v and k <= C log n, the factors change by C(k, v)-type polylogs for v <= 4, so layers v <= 2 (PL1/WR, density matching) and v = 3, 4 ((H1)/RV) are unchanged up to polylog.
+(iii) Middle layers by Corollary CS (computation, experiments/s41/r1342_layers.py). T_v = p^(-C(v,2)/2) [k]_v / sqrt(v! [n]_v) is the CS bound on the layer-v contribution of any Boolean function (times sqrt(W_v) <= 1/2). log T_v is convex in v: it decreases up to about 0.85 log_(1/p) n and then increases up to v = k. With t(n, p) the least t with E #K_t <= 1/n, and v_c the largest v with T_(v') <= (ln n)^8 / N for all 5 <= v' <= v:
+
+| p | n | t | k | T_v decreasing up to | v_c | uncovered top window |
+|---|---|---|---|---|---|---|
+| 0.5 | 1e4 | 23 | 23 | 9 | 18 | 19..23 (5 layers) |
+| 0.5 | 1e6 | 35 | 35 | 16 | 30 | 31..35 (5) |
+| 0.5 | 1e9 | 54 | 54 | 25 | 48 | 49..54 (6) |
+| 0.5 | 1e12 | 73 | 73 | 35 | 67 | 68..73 (6) |
+| 0.5 | 1e12 | 73 | 81 | 34 | 65 | 66..81 (16) |
+| 0.6 | 1e9 | 71 | 71 | 34 | 65 | 66..71 (6) |
+| 0.6 | 1e12 | 97 | 107 | 46 | 88 | 89..107 (19) |
+
+For comparison, Lemma RV's range c log n / log log n is 4.1 to 8.3 here.
+
+**Lemma LAYERS (R385, PENDING AUDIT).** Let the planted law be G(n, p') + K_k, K a uniform k-set with t(n, p) <= k <= (1 + epsilon) t(n, p), density matched, and v_0 = 5. For every Boolean m the averaged planted defect splits as
+    [layers v <= 2: PL1/WR] + [v = 3, 4: (H1)/RV, polylog/N] + [5 <= v <= v_c: Corollary CS, <= k (ln n)^8 / N] + [v_c < v <= k: top window],
+with v_c >= k - C(p, epsilon) log log n. The last bracket is sum_(v = v_c + 1)^(k) c_v(m) [k]_v/[n]_v. Its size for CLIQUE_k is about 1 (R384).
+Proof sketch.
+1. The first three brackets are R311/R312, PL1/WR and Corollary CS, with the fixed-size weights of (i) and (ii).
+2. For v_c: on the increasing branch, log T_v = v[(v - 1)/4 ln(1/p) + (1/2) ln k - (1/2)(ln v - 1) - (1/2) ln n] + o(v). Setting it equal to ln((ln n)^8/N) = -2 ln n + 8 ln ln n gives v_c = k - O(log_(1/p) log n) when k = t(n, p) + O(1), using t(n, p) = 2 log_(1/p) n - 2 log_(1/p) log_(1/p) n + O(1).
+3. The table confirms that the window width is 5 to 6 at k = t and grows linearly in k - t. []
+
+**Conjecture C1313 (top-window form of C1312).** For every polynomial-size monotone circuit m, p in the mixture range and t(n, p) <= k <= (1 + epsilon) t(n, p),
+    | sum_(v = v_c + 1)^(k) c_v(m) [k]_v / [n]_v | <= polylog (1 + Delta I(m)) / N,   v_c = k - C log log n.
+With LAYERS, (H1), R295, R337 and R364 it gives milestone B'. It concerns only the signed Fourier mass of m on edge sets spanning between k - C log log n and k vertices, i.e. on near-complete spans of the planted clique.
+
+Literature: as in Sections 111 and 200. For the window form, cf. the 'top layers' of the sunflower/approximation analyses (Razborov; Rossman 2014 works with near-clique-sized structures). No reference bounds the signed spectrum on near-clique spans.
+
+Bearing on P vs NP. Direct and clarifying: the open part of the planted-clique route is now localized to O(log log n) layers of the U-expansion at the clique scale, everything else being unconditional (CS) or standard ((H1), PL1/WR). Item 76 also identifies that R383/R384 rediscovered Section 111's framework (an honest correction), with the genuinely new piece being the layer-by-layer Corollary CS that shrinks round 1251's gap.
+
+Self-critique:
+1. The polylog threshold (ln n)^8 in v_c is a choice. Allowing a larger polylog widens the covered range only by O(1) layers; allowing only (ln n)^0 removes v = 5 at small n. The window width O(log log n) is robust, the constant is not.
+2. Corollary CS uses W_v <= 1/4 for each v separately and sums the bounds, losing a factor of up to k. This is harmless at polylog scale.
+3. C1313's window is where Section 111 already placed the difficulty: CLIQUE_t lives there. The reformulation does not make the remaining problem easier, only smaller and better delimited. Whether C1313 is closer to known monotone lower-bound technology than C1252 (Section 112) is unclear.
