@@ -1099,3 +1099,8 @@ C1257 bounded the cheap-term weight of a failing DNF uniformly in the current re
 U0', |U0| = c log_{1/p'} n (c > 1), fails with probability -> 1 and has weight a (n - |U0|) ~ kappa given U = U0 (r1258), although its
 true repair cost n a^(|U0| + 1) is negligible. Per-step weights must be amortised against the cost of U; replaced by C1258 (expected
 weight of minimal repairs).
+
+## F182 (round 1265): the Harris product bound of R323 for the union-of-repairs event (item 69)
+R323 bounds Pr[B'] by E_{K,omega}[Pr(D_omega = 0) Pr(union of active >= v_0)]. Too lossy: D = x_{e0} AND (triangle exists) (polynomial size,
+support 5) gives Theta(1) on the right (failure through e0 absent, activity through e0 present), while Pr[B'] <= Pr[G(n,p') triangle-free]
+= exp(-Omega(n^2)). The failure factor must be computed after forcing the outside parts of the active terms (R326, C1265).

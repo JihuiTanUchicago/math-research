@@ -508,3 +508,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1262 (R322): Holley / Harris-FKG domination of product measures conditioned on increasing events (Grimmett, Percolation, Ch. 2) is the tool proposed for pendant edges; no direct statement of the needed multi-step form found.
 - Round 1263 (R323): Harris-FKG inequality (Grimmett, Percolation, Ch. 2); Janson's inequality for the failure factor (Janson-Luczak-Rucinski, Random Graphs, Ch. 2).
 - Round 1264 (R324, R325): no new literature; the conditional theorem combines R300, R311, R312, R321 (auditor Lemma ULR').
+- Round 1265 (F182, R326): no new literature; the counterexample is elementary (triangle-freeness probability of G(n,p'), Janson).

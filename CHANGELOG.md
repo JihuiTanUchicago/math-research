@@ -2615,3 +2615,4 @@ The complete affine-kernel restoration scan and a rank-based cross-check rule ou
 - Round 1263 (item 68): R323 (Lemma KFD); C1263; MILESTONE_B_FILTERS Section 123.
 - Round 1263 (continued): registry R321 and C1261 aligned with audit run 81 (auditor Lemma ULR', condition (*')).
 - Round 1264 (item 68 closed): R324 (Lemma LOC), R325 (Theorem CT68, conditional); pequalnp unchanged; item 69 opened; MILESTONE_B_FILTERS Section 124.
+- Round 1265 (item 69): F182 (R323 too lossy); R326 (Lemma KFD'); C1265; MILESTONE_B_FILTERS Section 125.

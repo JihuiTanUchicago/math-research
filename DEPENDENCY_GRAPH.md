@@ -742,3 +742,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - R322 <- R319 extended to multi-vertex anchored sets; C1261 for DNFs <- R322 + pendant-completion bookkeeping.
 - R323 <- Harris on W' given (K, omega); C1261 (DNFs) <- R323 + C1263.
 - R324 <- binomial tail; R325 (CT68) <- U-expansion + PL1/WR + R311 + R312 + R321/ULR' + (H1) + (H2); milestone B <- R325 + (S) + R295.
+- F182: R323 too lossy; R326 (exact forcing of outside parts) ; (H2) for DNFs <- R326 + C1265.

@@ -4866,3 +4866,26 @@ audit run 81), R322 (ANCs), R323 (KFD), R324 (LOC), R325 (CT68, conditional). Fa
 by audit 81); C1258 / C1259 merged by R320. Computations r1255, r1256, r1258. Item 69 opened on C1263 and the CNF / depth-3 union forms.
 Bearing: direct (milestone B via (SPR) is now conditional on two explicit statements, (H1) standard and (H2) a repair-union bound for
 polynomial-size monotone circuits, proved here for depth <= 2 single repairs, localized circuits and anchored growth).
+
+## 125. Round 1265 (item 69): the Harris product of R323 is too lossy (F182); a correlation-preserving refinement (Lemma KFD', R326) and C1265
+Counterexample to C1263 (bounded support, polynomial size). Fix a pair e0 and let D = x_{e0} AND TRI, TRI = OR over triples {x, y, z} of the
+triangle on them; as a DNF, D has the C(n, 3) terms {e0} + triangle(x, y, z) (support <= 5). For K avoiding the endpoints of e0 (probability
+1 - O(kappa/n)) and |K| >= v_0: (i) Pr_{W'}(D_omega = 0) >= Pr(e0 absent) = 1 - p'; (ii) given e0 present, every triangle of K with a pair
+missing in omega is active (its outside part is just e0), so the union of active repairs is all of K up to vertices lying in no triangle
+of K with a missing pair, and Pr(union >= v_0 | K, omega) >= p' (1 - o(1)) once |K| >= v_0 + 3 and omega is not complete. Hence
+E_{K,omega}[Pr(D_omega = 0) Pr(union >= v_0)] >= (1 - p') p' Pr[|K| >= v_0 + 3] (1 - o(1)) = Theta(1), while the true Pr[B'_{v_0}(D)] <=
+Pr[G(n, p') is triangle-free] = exp(-Omega(n^2)): on {e0 absent} no repair inside K exists, and on {e0 present} D(W) = 0 forces W
+triangle-free. Harris separates the failure event from the union event although both depend on the same outside pair e0.
+Lemma KFD' (registered as R326). For a monotone DNF D, given (K, omega), with active candidates t (t_in not inside omega, F_t = t_in - omega):
+    Pr[B'_{v_0} | K, omega] <= sum over families T of candidates whose sets V(F_t) have union >= v_0 and that are minimal with this property
+                               of p'^|S_T| Pr_{W'}( D_omega^{S_T}(W') = 0 ),   S_T = union over t in T of t_out,
+where D_omega^{S} is D_omega with the pairs of S forced present. Proof: B' given (K, omega) implies that some minimal such family is
+active, i.e. S_T inside W', and D_omega(W') = 0; Pr[S_T inside W', D_omega(W') = 0] = p'^|S_T| Pr[D_omega^{S_T}(W'') = 0] exactly (W' restricted
+to the complement of S_T is a product measure). Union bound over T. []
+In the counterexample every family contains e0 in S_T, and D_omega^{S_T} contains TRI, so each summand is exp(-Omega(n^2)): the refinement
+keeps the correlation that Harris discarded.
+Conjecture C1265 (replaces C1263). For polynomial-size monotone DNFs, E_{K, omega}[ sum over minimal families T as above of p'^|S_T|
+Pr(D_omega^{S_T} = 0) ] <= poly(n) (C kappa n^(-1/2))^(v_0). Minimal families have at most v_0 members; for bounded support s_1 they have at
+least v_0 / s_1 members.
+Bearing: direct (corrects the DNF reduction of round 1263; the failure factor must be evaluated after forcing the outside parts of the
+active terms).
