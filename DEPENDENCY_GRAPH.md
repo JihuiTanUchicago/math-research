@@ -915,3 +915,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1396: R437 + R438 + R429 -> R439 (MIX): overlap only multiplies the a >= 3 part; C1324 needs Delta/mu <= n^(1 - O(1/k)) (C1329) instead of polylog (C1325).
 - Round 1397: R434 one level deeper -> R440 (NS2: ln(1/beta)^3 reached, but overlap only V^0.46); F221 (separate caps cannot prove C1329).
 - Round 1398: R437 + R438 -> R441 (PIVG): gate errors charged by minimal switching sets; pair part bounded via Russo for ORs of monomials; a >= 3 part of errors open.
+- Round 1399: R441 + monotone coupling -> R442 (TV): the global budget collapses to P[planted clique switches some step]; C1331 (distinct switching sets of all gate errors); the R410 discard obstruction returns for superpolynomial size.

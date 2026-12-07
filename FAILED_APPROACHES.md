@@ -1314,3 +1314,5 @@ The STARS family (R434) has local overlap about ln(1/beta)^2 but advantage only 
 For small kernels at l about sqrt(k ln n) the recursion cap ln(1/beta)^(l-1-b) is (ln n)^(2 sqrt(k ln n)) and the extension count C(n,l-b) p^(C(l,2)-C(b,2)) is n^(Theta(l)); both exceed n, so their minimum gives nothing. Lesson: couple non-robustness with vertex consumption (nested stars use V >> overlap). Section 258.
 
 - Round 1398: no new failed approach.
+
+- Round 1399: no new failed approach (TV reorganises the accounting; its limits are recorded as self-criticism and in C1331).

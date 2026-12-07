@@ -10366,3 +10366,34 @@ Self-critique:
 1. Pivotal triples of g and E were not counted; the PIVG bound was not evaluated in full, only its pair part.
 2. Minimal switching sets of a non-monotone E need not lie inside one monomial; the reduction to terms used in MIX (R439) does not transfer directly, so the a >= 3 part of PIVG for errors has no overlap-type bound yet.
 3. One gate and one remainder at n = 60; how switching counts of errors add over n^(ln n) gates (the global budget question of items 79-80) is not addressed by a per-event bound.
+
+
+## Section 260 (round 1399, item 82 round 5/10): the telescoping under the planted coupling; switches and the union of switching sets (R442, C1331)
+
+Lemma TV (R442, proved). Let m_0 = m, m_1, ..., m_S = A~ be the telescoping of items 79-80 (gate i replaced by its approximator; all m_i are monotone circuits), and couple Y = N + E(K) with N. Put c_i = m_i(Y) - m_i(N), which lies in {0, 1} because Y contains N. Then Delta_i = (E_Y - E_X)[m_(i-1) - m_i] = E[c_(i-1) - c_i], hence
+  sum_i |Delta_i| <= E[number of indices i with c_(i-1) != c_i]   (the switches of c).
+(i) If every replacement moves in one direction (all approximators below the gates they replace, or all above), then i -> m_i(N) and i -> m_i(Y) are monotone 0/1 sequences with m_i(Y) >= m_i(N), so c has at most 2 switches and sum_i |Delta_i| <= 2 P[c is not constant]. (ii) In general, splitting each gate into one-directional substeps (discarding is downward, plucking upward), c has at most 2(r + 1) switches, r the number of direction alternations along the telescoping. (iii) c switches at step i only if K switches the step-i difference event D_i (D_i(Y) != D_i(N)), so P[c not constant] <= P[union over i of {K switches D_i}] <= sum_a ([k]_a/[n]_a) E_X[|Pi_a|], Pi_a the set of DISTINCT a-sets that are minimal switching sets of some D_i (PIVG, R441, applied to the union).
+
+Computation (experiments/s41/r1399_switches.py; J AND gates of spread triangle ORs under an OR remainder, n = 60, k = 6; approximators 0 (down), 1 (up) or alternating):
+
+| J | replacements | switch distribution (0 / 1 / 2) | E[switches] | sum |Delta_i| | total |
+|---|---|---|---|---|---|
+| 4 | all down | 0.849 / 0.088 / 0.063 | 0.213 | 0.098 | 0.088 |
+| 4 | alternating | 0.888 / 0.088 / 0.024 | 0.136 | 0.099 | 0.088 |
+| 4 | all up | 0.911 / 0.089 / 0 | 0.089 | 0.089 | 0.089 |
+| 8 | all down | 0.812 / 0.051 / 0.137 | 0.326 | 0.135 | 0.051 |
+| 8 | alternating | 0.932 / 0.053 / 0.015 | 0.082 | 0.073 | 0.053 |
+| 8 | all up | 0.949 / 0.052 / 0 | 0.052 | 0.052 | 0.052 |
+
+No sample had more than 2 switches (even for alternating directions, because the OR remainder is fixed to 1 after an upward replacement), and E[switches] bounds sum |Delta_i| within a factor 2.4.
+
+Consequence. The global budget of C1321'/C1323' is controlled by one probability, P[the planted clique switches some step], instead of a sum over gates; by (iii) it suffices that the distinct minimal switching sets of all gate errors cover a small part of the weight: sum_a ([k]_a/[n]_a) E|Pi_a| <= eps. Since sum |Delta_i| >= adv(m) - adv(A~), any circuit computing CLIQUE has E|Pi_2| of order at least n^2/k^2: the planted clique must meet the switching pairs of some gate error with constant probability. A lower bound argument must therefore show that small circuits cannot spread switching sets that widely.
+
+C1331 (new, item 82). For monotone circuits of size S at threshold density with plucking approximators (alternation number r), sum_a ([k]_a/[n]_a) E_X|Pi_a| <= S^(o(1)) max_g (switching weight of one gate error); equivalently, distinct switching sets of different gates overlap heavily. A per-gate switching weight n^(-Omega(1)) would then force S >= n^(Omega(1))... and superpolynomial S needs the per-gate weight below every polynomial, which brings back the clique-discard factor of R410.
+
+Bearing on P vs NP. Clarifying: under the planted coupling the whole telescoping collapses to the switch count of one 0/1 sequence; the lower-bound content is then precisely how widely the switching sets of the gate errors can be spread by a circuit of a given size.
+
+Self-critique:
+1. The bound in (iii) by the union of distinct switching sets is a union bound over sets, which can be as bad as the sum over gates when the sets are disjoint; nothing here shows they overlap.
+2. The OR remainder makes switches at most 2 even with alternating directions; deeper remainders with alternating approximators were not tested, and r could be large in a real plucking scheme.
+3. C1331's last sentence reintroduces the R410/F209 obstruction for superpolynomial S; the lemma reorganises the accounting but does not remove that obstruction.

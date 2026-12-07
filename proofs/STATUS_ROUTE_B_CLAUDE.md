@@ -3350,3 +3350,6 @@ Topic check: nested stars two levels deep reach the full ln(1/beta)^3 overlap al
 
 ## Round 1398 (item 82, round 4/10)
 Topic check: gate errors, even non-monotone ones, are charged by the minimal vertex sets whose completion switches them on, with the same weights as the approximator term, and the pair part is bounded by Russo's formula for any OR of monomials (R441). On the tested gate an absorbing remainder halves the switching pairs, matching the drop of its differential charge; switching sets of three or more vertices for errors remain open (C1330).
+
+## Round 1399 (item 82, round 5/10)
+Topic check: coupling the planted and null graphs turns the whole gate-by-gate telescoping into the switch count of one 0/1 sequence, which has at most two switches when all approximators err in the same direction (R442). The global budget becomes the probability that the planted clique meets a switching set of some gate error, so the lower-bound content is how widely a small circuit can spread those switching sets (C1331).
