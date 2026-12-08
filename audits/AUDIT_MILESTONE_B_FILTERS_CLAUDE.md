@@ -5075,3 +5075,63 @@ A later pass should look at: a tight test of RAINBOW-BOX (trilinear P); whether 
 C1436' and the corrected corollary; C1437 (no test yet); the literature claim behind the C1434 remark;
 Section 419 onward.
 
+
+## Audit pass 2026-12-08, run 123: Sections 419 to 424 (rounds 1554 to 1559: R597 summary, R598 SPARSE-CUBIC / LOCAL-QUAD, R599 PRIVATE-RANK / PRIVATE-PIVOT, R600 INDUCED-MATCHING / THREE-EDGE, R601 RANDOM-DENSE, R602 TENSOR-POWER / CONV-CUBIC)
+
+Audited commit of the proof file: 54099fa (round 1559; the file was at fe4df98 after the rebase, Section 425 of
+round 1560 not audited). Scope: lines of Sections 419 to 424 read completely; every proved statement rederived by
+hand; Section 419 is a summary (read only); 423.2 (randomized greedy table) not rerun; the cited results
+GENERAL-PIVOT, MIXED-PIVOT, WEIGHT-AVERAGE, SPARSE-VDC, RANDOM-RANK, DECOMP, QUAD-THM were taken in the forms
+audited in runs 118 to 122 (statements reread, not rederived).
+
+Findings by statement.
+- 420.1 amendment of PIVOT-BIAS: OK. Rederived: V = ker B (B = alternating matrix of the pivot-pivot quadratic
+  part, rank 2s), bound 2^(-s) E_(c in ker B) 2^(-rank M_c/2); with rank M_c >= 2|c|, WEIGHT-AVERAGE and
+  (1 - q^2/4)^2 >= 9/16 >= 1/2 give (1 - q^2/4)^m.
+- 420.2 SPARSE-CUBIC: OK (ball size 1 + Delta^2; N(a_i) pivot-free and pairwise disjoint; Bin(t, q) average).
+  Planted: OK; MINOR improvement: only pivots with ({a} cup N(a)) meeting E(K) need to be discarded, at most one
+  per coordinate of E(K), so the loss is C(k,2) pivots rather than C(k,2)(1 + Delta^2).
+- 420.3 LOCAL-QUAD: statement OK; MINOR in the proof (conditioning on E(K) cap W = empty changes the law of K, so
+  eps_2(n) does not apply to the conditioned model); corrected argument with the same constant written in the
+  auditor note.
+- 420.4: OK (exponents checked). Title says coordinate degree, hypothesis is primal degree (factor 2).
+- 421.1 PRIVATE-RANK, 421.2 PRIVATE-PIVOT: OK, including the planted loss C(k,2) (witness triples pairwise
+  disjoint). MINOR: explicit constant t >= w/(8.96 Delta) for all Delta >= 2. 421.3: OK.
+- 422.1 INDUCED-MATCHING: OK (null and planted). 422.2 identities (a) to (d): OK. 422.3 THREE-EDGE: OK.
+- 423.1 RANDOM-DENSE: statement OK; MINOR in the proof: the middle term is not exp(-Omega(rho p^2 N^2)) (it is
+  >= (1 - p)^N and the summand exceeds 1 for |Z| < 2.46/rho); corrected to exp(-pN/8) + exp(-9 rho p^2 N^2/512)
+  for pN >= 9.86/rho; the theorem then holds for rho >= 10/(pN).
+- 424.1 TENSOR-POWER and the explicit set: OK. 424.2 CONV-CUBIC: OK given R600. 424.3: index shift m = r + 2 in
+  the comparison with the STS table.
+- 424.4 conjecture C1439: not well posed as stated (false without the parenthesis: P0 + e3 has induced matching
+  number 1 and unbounded r3; with the parenthesis a quantifier is missing). Round 1560 reports its refutation.
+
+Tests: python3 audits/scripts/audit_r1555_r1559_matching.py (7 s, standard library). Output:
+W1   ok   31 cubics with pivot-pivot quadratic terms, largest |bias|/bound = 0.0833
+W2   ok   360 cases, largest |bias_p|/(1 - q^3/4)^t = 0.5499
+W3   ok   139 rank checks, 123 null and 369 planted bias checks, max |G0| = 3, largest ratio 0.4476
+W4   ok   180 null and 360 planted checks, largest ratio 0.5456
+W5   ok   1774 graphs (all 1024 on 5 vertices, 750 random on 6 to 8): (a), (b), (c), (d) and the integer form of (c)
+W6   ok   25 polynomials (n = 5, k = 3, p = 0.3): adv(P) <= P(bad) + E adv(P(x_W, .)), largest ratio 0.2488
+W7   ok   size 6 in F2^4: True; tensor square (36 in F2^8): True; induced matching of C_4: True; exact maxima r = 1, 2, 3: [1, 2, 2]
+     N=200 p=0.135 rho=0.50: E[2^(Z/2)(1-rho)^(9Z^2/64)] = 6.851e-07, with min(1, .) = 6.848e-07, (1-p)^N = 2.531e-13, exp(-pN/8) + exp(-9 rho p^2 N^2/512) = 3.587e-02 (applicable: True)
+     N=400 p=0.135 rho=0.50: E[2^(Z/2)(1-rho)^(9Z^2/64)] = 1.287e-16, with min(1, .) = 1.287e-16, (1-p)^N = 6.404e-26, exp(-pN/8) + exp(-9 rho p^2 N^2/512) = 1.171e-03 (applicable: True)
+     N=400 p=0.135 rho=0.05: E[2^(Z/2)(1-rho)^(9Z^2/64)] = 9.714e-01, with min(1, .) = 3.246e-01, (1-p)^N = 6.404e-26, exp(-pN/8) + exp(-9 rho p^2 N^2/512) = 7.825e-02 (applicable: False)
+     N=2000 p=0.135 rho=0.01: E[2^(Z/2)(1-rho)^(9Z^2/64)] = 7.960e+00, with min(1, .) = 7.774e-02, (1-p)^N = 1.077e-126, exp(-pN/8) + exp(-9 rho p^2 N^2/512) = 2.721e-06 (applicable: False)
+     N=2000 p=0.135 rho=0.05: E[2^(Z/2)(1-rho)^(9Z^2/64)] = 2.144e-51, with min(1, .) = 2.144e-51, (1-p)^N = 1.077e-126, exp(-pN/8) + exp(-9 rho p^2 N^2/512) = 2.201e-15 (applicable: True)
+     N=20000 p=0.135 rho=0.01: E[2^(Z/2)(1-rho)^(9Z^2/64)] = 0.000e+00, with min(1, .) = 0.000e+00, (1-p)^N = 0.000e+00, exp(-pN/8) + exp(-9 rho p^2 N^2/512) = 2.664e-147 (applicable: True)
+W8   ok   the second term is >= P(Z = 0) = (1 - p)^N (not exp(-Omega(rho p^2 N^2))) and can exceed 1; corrected bound holds whenever p N/2 >= 64 ln 2/(9 rho)
+W9   ok   P0 = 3 disjoint monomials: induced matching number 3; P0 + e3 (r3 differs by <= 1): 1
+failures: 0
+Author scripts rerun: experiments/s41/r1555_sparsecheck.py (15 cases, 0 violations), r1557_patterns.py (1200
+graphs, 0 violations), r1559_product.py (set of size 6 and tensor square valid). Not rerun: r1556_private.py,
+r1558_stsmatch.py, r1559_conv.py.
+Weakness of the tests: all bias tests are on 11 to 13 coordinates with at most 4 pivots, where the bounds are far
+from tight (largest ratio 0.55); they would detect a wrong structural claim, not a wrong constant. RANDOM-DENSE
+was checked by hand and by evaluating the binomial sums only; no Monte Carlo over random cubics.
+
+Verdict: R598, R599, R600, R601, R602: second AI audit: no gap found (three MINOR proof corrections annotated in
+the proof file; R601 and R602 rest on SPARSE-VDC, RANDOM-RANK and R600 as audited earlier).
+A later pass should look at: Section 425 onward (R603 INDUCED-DELETION / CODEGREE-INDUCED, the refutation of
+C1439, C1440); a Monte Carlo check of RANDOM-DENSE at N around 40 with sparse-set sampling; whether the
+tricoloured sum-free upper bound quoted in the note to 424.1 is correctly remembered.
