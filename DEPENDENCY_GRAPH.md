@@ -1046,3 +1046,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1527: R511 + R534 + R544 + R503 + R501 + R506 + R564 + R559 + R566 -> R570 WRITEUP-LOWDEG (documentation; triangle corollary 4.7 from R564 + R566 only)
 - Round 1528: R564 + R566 -> R571 STS-SIGMA; F277 (multi-star witness incomplete); C1416
 - Round 1529: R564 + R571 + SUBSPACE -> R572 STS-BIAS (COSET-BLOCK, Reed-Muller duality); F278
+- Round 1530: R564 + R566 + R572 -> BLOCK-BIAS; R503 -> COUPLING-D; R545 -> LOW-R3; COUPLING-D + LOW-R3 + Kaufman-Lovett + C1417 -> cubic case of C1373 (R573)

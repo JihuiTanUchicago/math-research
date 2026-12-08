@@ -3703,3 +3703,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1528 (topic check): cubic case of C1373. The multi-star witness of C1415 provably misses Steiner-triple-system cubics, whose support rank is nevertheless maximal (R571, F277). The structure statement should therefore be phrased with support rank or translate rank, not with stars (C1416 and the proposal of Section 393.5).
 
 - Round 1529 (topic check): cubic case of C1373. Steiner-triple-system cubics, which have no multi-star (F277), now have an unconditional superpolynomial bias and planted bound exp(-N^(0.77)) through a coset-block witness (R572). This supports reformulating C1415 with invertible translate blocks as witnesses (C1415').
+
+- Round 1530 (topic check): cubic case of C1373. Bounded-r3 cubics are now fully handled by QUAD-THM (LOW-R3), and high-r3 cubics are handled by the Kaufman-Lovett theorem once random restrictions preserve high r3 (C1417). The open core is the restriction statement C1417, in particular its planted middle regime.

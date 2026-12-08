@@ -1756,3 +1756,5 @@ The projective Steiner triple system cubic P_m (all lines {a, b, a+b} of F2^m - 
 
 ## F278 (round 1529): first-moment count for the even case of STS-SIGMA (C1416)
 Dependencies among the rows of supp h of M_h for the STS cubic are t supported in S with t h in {0, 1}. Counting pairs (T, S) with T inside S: given T, the constraint on the rest of S has rank at most dim(tA) - |T| <= 2^(m-1) - |T| for even t (t^2 = 0 forces tA inside Ann(t)), so the expected number of dependencies is at least exp(N [max_x (x ln s + H(x)) + (1/2 - x) ln(1 - s)]) = exp(N (0.2103 - 0.0826)) = exp(0.128 N) at x = s/(1 + s). The expectation is dominated by rare structured S (unions of cosets), so the first moment cannot show that the kernel is O(1). Replaced by the coset-block argument of R572, which gives only sigma_h >= |S|/2^r - 1.
+
+- Round 1530: no new failed approach. Note: the deletion bound r3(P_K) >= r3(P) - 2 C(k,2) is useless in the middle regime r3(P) <= 2 C(k,2), so the planted half of C1417 cannot follow from the null half by deletion alone.

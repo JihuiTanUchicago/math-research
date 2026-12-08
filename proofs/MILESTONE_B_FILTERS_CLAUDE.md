@@ -14243,3 +14243,61 @@ COSET-BLOCK is a translate-rank witness in the sense of Section 393.5: an invert
 2. The planted corollary uses the lossy sigma form of PLANT-BIAS; applying COSET-BLOCK to (P_m)_K directly fails because deleting E(K) breaks the group-algebra structure.
 3. STS cubics are one family; the result shows that support rank, not stars, is the right currency, but it does not advance C1415' for general cubics.
 
+
+
+## Section 395 (round 1530, item 95 round 6/10): block witnesses, the any-degree coupling bound and a bias-rank reduction: bounded-r3 cubics are covered by QUAD-THM, and the cubic case of C1373 follows from a random-restriction statement C1417 via the Kaufman-Lovett theorem (R573)
+
+Status: PENDING AUDIT.
+
+### 395.1 Lemma BLOCK-BIAS (proved; uses CUBIC-BIAS, R564)
+Let P be cubic. Suppose that outside an event B of probability <= rho over h (iid Bernoulli(s)) there are sets I inside supp h and J with |I| = |J| >= t(h) and M_h[I, J] invertible. Then
+  |bias P|^2 <= rho + E[(1 - pi_0)^(t(h)/2); B^c].
+Proof. sigma_h = rank M_h[supp h, all] >= rank M_h[I, J] = |I|; apply CUBIC-BIAS and bound the integrand by 1 on B. QED.
+Instances: MULTI-STAR (R566: J = star partners, identity block, rho = (1 - s)^m), COSET-BLOCK (R572: translates by a unit of F2[H0], rho = Reed-Muller event). This formalizes the witness notion of C1415' (Section 393.5).
+
+### 395.2 Lemma COUPLING-D (proved; any degree)
+For p <= 1/2 and every polynomial P (any degree), with S a q-random subset of the coordinates, q = 2p:
+  |E_p[(-1)^P]| <= E_S |E_(y uniform on F2^S)[(-1)^(P_S(y))]|,
+where P_S is P with the coordinates outside S set to 0. Proof: x = y AND z with y uniform and z ~ Bernoulli(q) iid has Bernoulli(p) coordinates, and P(y AND z) = P_S(y_S) for supp z = S; take absolute values inside E_z. QED. Planted version: the planted sample is (y AND z) OR 1_(E(K)), so E_K |bias P_K| <= E_(K,S) |bias_unif(P_(K,S))| with P_(K,S) = P with E(K) set to 1 and the coordinates outside S cup E(K) set to 0. This is R503 (i) for every degree.
+
+### 395.3 Lemma LOW-R3 (proved; uses QUAD-THM, R545)
+Let r3(P) be the least c such that P = Phi(G_1, ..., G_c) for some Phi : F2^c -> F2 and polynomials G_i of degree <= 2. If r3(P) <= c then
+  adv(P) <= 2^(c/2) max over a in F2^c of adv(a.G).
+Proof. (-1)^(Phi(g)) = sum_a Phi^(a) (-1)^(a.g) with sum_a |Phi^(a)| <= 2^(c/2) (Cauchy-Schwarz and Parseval), and adv is linear in (-1)^P. Each a.G has degree <= 2, so by QUAD-THM adv(a.G) <= eps once n >= n_0(delta, eps). QED.
+Since Q_0 + sum_(i <= R) L_i Q_i is a function of the 2R + 1 polynomials Q_0, L_i, Q_i, r3 <= 2R + 1 on the DECOMP class; LOW-R3 replaces 2^R by 2^(R + 1/2) and needs no cubic remainder. Bounded r3 therefore settles the low-rank side of C1413/C1415 completely.
+
+### 395.4 Theorem R3-REDUCTION (proved, conditional on C1417; uses Kaufman-Lovett)
+Kaufman and Lovett (FOCS 2008) prove: for every delta > 0 there is c(delta) such that every cubic F over F2 with |bias_unif(F)| >= delta has r3(F) <= c(delta).
+C1417: for every c and eta > 0 there is R(c, eta) such that, for every cubic P in the edge variables with r3(P) > R and k = n^delta (delta < 1/2), n large, P_S(r3(P_S) <= c) <= eta and E_K P_S(r3(P_(K,S)) <= c) <= eta.
+Theorem. C1417 implies the cubic case of C1373: for every eps there is n_0 such that adv(P) <= eps for all cubic P.
+Proof. Fix eps; put delta' = eps/2, c = c(delta'), eta = eps/2 and R = R(c, eta). If r3(P) <= R, LOW-R3 gives adv(P) <= 2^(R/2) eps_2(n) <= eps for n large (eps_2 from QUAD-THM at target eps 2^(-R/2)). If r3(P) > R, PLANT-BIAS and COUPLING-D give adv(P) <= (E_S |bias_unif P_S| + E_(K,S) |bias_unif P_(K,S)|)/2, and each expectation is at most eta + delta' by C1417 and Kaufman-Lovett, so adv(P) <= eps. QED.
+Remark (middle regime). Setting one variable to 1 changes r3 by at most 2 (P = (x_w + 1) A + P_(w=1) with A = dP/dx_w), so r3(P_K) >= r3(P) - 2 C(k,2); for r3(P) > R + 2 C(k,2) the planted half of C1417 follows from a null-type statement, and the genuinely planted content of C1417 is the range R < r3(P) <= 2 C(k,2) + c.
+
+### 395.5 Computations (experiments/s41/r1530_coupling3.py; p = e^(-2), q = 2p)
+Table A: exact p-bias against the coupling bound (2000 samples of S) and the CUBIC-BIAS bound (2000 samples of h).
+| polynomial | N | monomials | |bias_p| exact | E_S |bias_unif(P_S)| (se) | sqrt(E_h (1 - pi_0)^(sigma_h/2)) |
+|---|---|---|---|---|---|
+| triangle parity K_6 | 15 | 20 | 0.9159 | 0.9140 (0.0032) | 0.9739 |
+| triangle parity K_7 | 21 | 35 | 0.8621 | 0.8619 (0.0039) | 0.9597 |
+| STS m = 4 | 15 | 35 | 0.8697 | 0.8694 (0.0038) | 0.9713 |
+| random cubic N = 20, density 1 | 20 | 20 | 0.9228 | 0.9203 (0.0031) | 0.9754 |
+| random cubic N = 20, density 3 | 20 | 60 | 0.8202 | 0.8188 (0.0046) | 0.9603 |
+The coupling bound agrees with the exact bias within sampling error: bias_unif(P_S) is almost never negative at these sizes, so COUPLING-D loses essentially nothing, while CUBIC-BIAS (two Cauchy-Schwarz steps) is much weaker at small N.
+Table B: E_S |bias_unif(P_S)| as N grows (300 samples; S conditioned on |S| <= 23, which affects only the largest cases).
+| family | parameter | N | E|S| | E_S |bias_unif(P_S)| | se |
+|---|---|---|---|---|---|
+| triangle parity | n = 8 | 28 | 7.6 | 0.8077 | 0.0116 |
+| triangle parity | n = 10 | 45 | 12.2 | 0.6232 | 0.0140 |
+| triangle parity | n = 12 | 66 | 17.9 | 0.4653 | 0.0124 |
+| STS | m = 5 | 31 | 8.4 | 0.6039 | 0.0146 |
+| STS | m = 6 | 63 | 17.1 | 0.2339 | 0.0110 |
+| random cubic, density 3 | N = 40 | 40 | 10.8 | 0.6570 | 0.0143 |
+| random cubic, density 3 | N = 60 | 60 | 16.2 | 0.5347 | 0.0136 |
+| random cubic, density 3 | N = 70 | 70 | 18.9 | 0.5084 | 0.0133 |
+All three families decay, consistent with C1417 (restrictions of high-r3 cubics have small uniform bias); STS decays fastest, matching R571/R572.
+
+### 395.6 Referee self-criticism
+1. The Kaufman-Lovett constant c(delta) is very large (their argument is not quantitatively efficient), so R3-REDUCTION gives n_0(eps) with no useful explicit value; it is a qualitative reduction.
+2. C1417 is a new conjecture and its planted middle regime (r3 up to 2 C(k,2)) is exactly where planted structure could hide; no argument for it is given.
+3. Table B uses small restricted sizes (|S| <= 23) and only tracks the uniform bias of P_S, not r3 itself, which is not computable at these sizes.
+
