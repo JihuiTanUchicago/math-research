@@ -1712,3 +1712,6 @@ Requiring E[2^(-X) | D] <= (1/2)(1 - s^3/2)^(nu - 1) on the event that the pivot
 
 ## Note (round 1514)
 No new failed approach this round; the item 93 failures are F264 to F272 (summary in Section 378).
+
+## Note (round 1515)
+Plain Cauchy-Schwarz after SELF-VDC (bounding |E[(-1)^(D_h P) G G_h]| by E|G G_h|) only returns adv <= P[flip] (R514); the gain must come from the bias of D_h P, which R558 extracts by the junta decomposition.

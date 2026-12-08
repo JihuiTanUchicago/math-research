@@ -13756,3 +13756,32 @@ Proof: R512 (ii) bounds the left side by E_T[2^(-X_T)] with T s-random; the fibr
 | 1514 | R557 NU2-CERT (exact for all s in [0, 1/2]) |
 
 Main outcomes: (i) the domination route for cubics (C1402, C1403, C1404, C1405, C1408) is false (F265, F266, F271); (ii) the correct target is the bias inequality C1409, which suffices for the cubic null bias through R512 (ii); (iii) proved tools: Deletion Lemma, ONE-MONOMIAL, fibre reduction; (iv) C1409 holds for nu <= 2 exactly (R557). Open: C1409 for general nu (a charging argument using off-D surplus, the common obstacle of F266, F270, F272) and the planted side for cubics. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.
+
+## Section 379 (round 1515, item 94 round 1/10): planted side for cubics: a junta form of the self van der Corput bound reduces the planted advantage of a cubic P to the rank of its derivatives D_h P outside the coordinates touched by the clique; with a heterogeneous-bias version of R544 this gives adv(P)^2 <= E_h (1 - 2 p_*^2)^((rank(D_h P)/2 - 2 J_*)_+) (R558, JUNTA-VDC)
+
+Status: PENDING AUDIT.
+
+### 379.1 Setting (R513, R514, R526)
+Product planted model: x is p-biased on the N edge variables; the planted response is G(x) = E_K[g_K(x)] - 1 with g_K(x) = (-1)^(Delta_K P(x)), Delta_K P(x) = P(x OR E(K)) - P(x), and adv(P) = |E_x[(-1)^P G]|/2 (R514). Since E_x[(-1)^P] is the null bias (controlled for nu <= 2 by R557), write G = E_K[g_K] - 1 and treat the main term E_x[(-1)^P E_K g_K]. By R526 (biased van der Corput), for any F,
+  (E_x[(-1)^P F])^2 = E_h E_(mu_h)[(-1)^(D_h P(x)) F(x) F(x + h)],
+where h has iid Bernoulli(2p(1 - p)) coordinates and, given h, mu_h is the product measure that is uniform on supp h and Bernoulli(p_*) elsewhere, p_* = p^2/(p^2 + (1 - p)^2).
+
+### 379.2 Lemma JUNTA-VDC (proved)
+Let J_K be the set of coordinates on which g_K depends (the edges of E(K) and of the monomials of P that meet E(K)), and J_* = max_K |J_K|. For F = E_K g_K - c (any constant c) and each h, F(x) F(x + h) = E_(K, K') [(g_K(x) - c)(g_(K')(x + h) - c)], and each term depends only on x restricted to J_K cup J_(K') (h is fixed). For a function phi of x_J and a quadratic form Q, independence of coordinates under mu_h gives
+  |E_(mu_h)[(-1)^Q phi]| <= E_(mu_h)|phi| * max over x_J of |E_(mu_h)[(-1)^Q | x_J]|.
+Fixing x_J turns Q into a quadratic form (plus linear part) on the remaining coordinates whose alternating matrix is a principal submatrix of that of Q with |J| rows and columns deleted, so its rank is at least rank(Q) - 2|J|. Hence
+  (E_x[(-1)^P F])^2 <= E_h [ E_(K,K') E_(mu_h)|phi_(K,K',h)| * beta_h ],   beta_h = max over |J| <= 2 J_* and x_J of |E_(mu_h)[(-1)^(D_h P) | x_J]|.
+
+### 379.3 Heterogeneous R544 and the rank bound (proved)
+R544 holds with coordinate-dependent sampling probabilities q_v: in the mixed pivot recursion the event D = {u, v in S} has probability q_u q_v >= q_min^2, and since the conditional bounds on D dominate those off D (1 + Bin versus Bin), raising P(D) only helps; so rank(A_S)/2 >=_st Bin(r, q_min^2). With the coupling R503 per coordinate (q_v = 2 p_v, p_v <= 1/2; on supp h, p_v = 1/2 and q_v = 1), every quadratic form with linear part satisfies |E[(-1)^Q]| <= (1 - q_min^2/2)^(rank/2) = (1 - 2 p_*^2)^(rank/2) under mu_h (here q_min = 2 p_*, p_* <= 1/2). Therefore
+  beta_h <= (1 - 2 p_*^2)^((rank(D_h P)/2 - 2 J_*)_+),
+and, since |phi| <= 4 (|g_K - c| <= 2 for c in [-1, 1]),
+  (E_x[(-1)^P (E_K g_K - c)])^2 <= 16 E_h (1 - 2 p_*^2)^((rank(D_h P)/2 - 2 J_*)_+).
+
+### 379.4 Consequence for C1373 (cubic case)
+For a cubic P in the edge variables, J_* <= C(k, 2) + 3 #{monomials of P meeting E(K)}, and the bound is small as soon as rank(D_h P) >> J_* for most h. So the planted advantage of a cubic is controlled by the null bias (R557, C1409) plus the high-rank-derivative condition. The remaining cubics are those whose derivatives D_h P have rank O(J_*) for a constant fraction of h; for them a structure theorem (low-rank derivatives imply that P is close to a function of few quadratic forms) would be needed, which is not proved here.
+
+### 379.5 Referee self-criticism
+1. The factor 16 and the worst-case J_* are crude; for clique-type cubics J_* can be as large as k^2 n, so the bound needs rank(D_h P) >> k^2 n.
+2. No numerical test this round: on the small instances K_6, K_7 of R514 the sets J_K cover almost all coordinates, so the lemma is vacuous there; meaningful tests need n of order 30 or more.
+3. The heterogeneous extension of R544 (379.3) is a one-line argument that should be audited together with R544.

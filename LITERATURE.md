@@ -917,3 +917,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1513: no new external references.
 
 - Round 1514: exact real-root isolation with sympy (Poly.intervals); no new mathematical references. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.
+
+- Round 1515: no new external references; the van der Corput / Cauchy-Schwarz structure is standard (Gowers norm arguments), used here in the biased form R511, R526.
