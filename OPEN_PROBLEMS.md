@@ -999,6 +999,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1349 (status, round 1425): proved for the chain detector with c -> 0.98 at k = ln n (R468); F230 shares (0.28-0.77) were a small-n artefact of extra k-cliques. Open for general circuits (first discarded union depends on X). Section 286.
 - C1349 (status, round 1426): holds for chain, balanced, drop3 detectors with K canonical (c >= 0.61 at p <= 0.43; >= 0.957 at p = 0.14) by exact enumeration (R469); open for non-exact small circuits. C1343, C1344 withdrawn (audit run 104). Section 287.
 - C1350 (new, round 1427, replaces C1349 after F231): for circuits with P[C(X) = 1] <= 1 - beta and local false positives <= adv/4, a Razborov-size error on the canonical tree with probability >= c times the missed forced-overlap switches; mechanism: many candidate pairs inside K force inputs on in X. Section 288.
+- C1351 (new, round 1428, refines C1350): per-k-set detectors with P[C(X) = 1] <= 1 - beta require all but O(log(1/beta)) edges of each counted V, and then the Razborov share is >= c(beta); open for circuits not of per-k-set form and for the second moment in R471. Section 289.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

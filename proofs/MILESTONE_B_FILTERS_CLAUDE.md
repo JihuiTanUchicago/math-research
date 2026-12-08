@@ -11429,3 +11429,32 @@ Self-critique:
 1. The OR-chain is one construction; an adversary could restrict candidate pairs to those unlikely in X but likely in K, and the trade-off in C1350 is not quantified.
 2. (ii) assumes edge-disjoint first discarded unions; on real trees they share edges.
 3. The asymptotic share of the OR-chain uses a Poisson approximation for the candidate pairs, not an exact computation.
+
+
+## Section 289 (round 1428, item 85 round 4/10): Lemma DENSE: a per-k-set detector whose certificates miss d edges of V is present about p^(-d) times in a null graph; every OR-chain relaxation fires on every sampled null graph (R471, C1351)
+
+Part (2), computation (experiments/s41/r1428_tradeoff.py). r-window OR-chain: per k-set V = (v_0 < ... < v_(k-1)), a base triangle {v_0, v_1, v_2} and, for each j >= 3, an OR over pairs (a, b) among the last r prefix vertices of the triangle {a, b, v_j}; C = OR over V. Exact Razborov share on the tree of K (L2 = k - 1) and Monte Carlo of P[C(X) = 1], P[C(Y) = 1] (60 samples):
+
+| k | r | share p = 0.43 | 0.34 | 0.24 | 0.14 | P[C(X)=1], n = 24 | n = 32 | adv |
+|---|---|---|---|---|---|---|---|---|
+| 5 | 2 | 0.670 | 0.805 | 0.913 | 0.974 | 1.00 | 1.00 | 0 |
+| 5 | 3 | 0.454 | 0.633 | 0.811 | 0.937 | 1.00 | 1.00 | 0 |
+| 5 | 4 | 0.319 | 0.503 | 0.716 | 0.894 | 1.00 | 1.00 | 0 |
+| 6 | 2 | 0.724 | 0.845 | 0.932 | 0.979 | 1.00 | 1.00 | 0 |
+| 6 | 3 | 0.515 | 0.686 | 0.841 | 0.945 | 1.00 | 1.00 | 0 |
+| 6 | 5 | 0.245 | 0.420 | 0.643 | 0.852 | 1.00 | 1.00 | 0 |
+
+The share falls as the candidate window r grows (the lever of R470 (iii)), but every member of the family, even r = 2 (one triangle per step), fires on every sampled null graph and has advantage 0.
+
+Lemma DENSE (R471, first moment proved; second moment stated). Let C = OR over k-sets V of f_V, where every minimal 1-certificate of f_V (as an edge set) lies inside V and has at most C(k,2) - d edges. Then E[number of V with f_V(X) = 1] >= C(n,k) p^(C(k,2) - d) = p^(-d) at threshold density (C(n,k) p^(C(k,2)) = 1). For the r-window OR-chain the certificates have 3 + 2(k - 3) = 2k - 3 edges, so d = (k - 2)(k - 3)/2 and the expected count is p^(-(k-2)(k-3)/2), about 10^3 at k = 5 and 10^5 at k = 6 for the simulated p. When the dependent-pair sum Delta of these certificate events satisfies Delta <= o(mu^2) (second moment), P[C(X) = 1] -> 1; this is the regime observed in the table.
+
+Part (1), the trade-off stated precisely. For per-k-set detectors, the lever of R470 (iii) (many candidate pairs at a step, making the first discarded union small) is available only if f_V accepts certificates that omit edges of V; by DENSE, omitting d edges multiplies the null-side count by p^(-d) (about e^(2d) at k = ln n), so with Delta controlled a detector with P[C(X) = 1] <= 1 - beta can omit only d = O(log(1/beta)) edges per k-set. Then all but O(1) edges at every step are required, and the tree is exact up to O(1) edges, where R468-R469 give the Razborov share.
+
+C1351 (refines C1350). For per-k-set detectors C = OR over V of f_V with P[C(X) = 1] <= 1 - beta: every f_V whose certificates are counted in the advantage requires all but O(log(1/beta)) edges of V, and for such near-exact f_V the Razborov share on the tree of K is at least c(beta) > 0 (with c -> 0.98 as for the chain when the omitted edges are O(1)). General circuits that are not of per-k-set form remain open.
+
+Bearing on P vs NP. Partial: within detectors that are ORs over k-sets of arbitrary monotone per-set functions (a class containing all circuits above), the escape from Razborov counting through many overlapping candidates is shown to cost null-side firing exponentially in the number of omitted edges. Real small circuits need not decompose as ORs over k-sets, and that is the remaining gap.
+
+Self-critique:
+1. The second-moment step in DENSE is stated, not proved; for certificate families with heavy overlap Delta can dominate.
+2. The table's advantage is 0 for every r, so the trade-off is shown only at the extreme; a family with intermediate firing probability was not found.
+3. Per-k-set form is a strong structural assumption; general circuits share gates across k-sets, as in the approximation setting.

@@ -1424,3 +1424,7 @@ C1344 (a) (absolute constant per leaf in the small-t regime) is false: stars thr
 
 ## F231 (round 1427): C1349 as a statement about certificate trees alone
 The adversarial OR-chain (each step an OR over all triangles through the new vertex and an earlier pair) has a Razborov share tending to 0 (about exp(-C(L2,2) p^3) small-error escape), but it fires on almost every null graph (n^k p^(2k-3) triangle trees), so its advantage tends to 0. Lesson: the share statement must use the null side (C1350). Section 288; R470.
+
+
+## Note (round 1428): looking for an adversarial per-k-set detector with intermediate null firing
+Every r-window OR-chain (r = 2..k-1) fired on all sampled null graphs at n = 24, 32 (DENSE: certificates omit (k-2)(k-3)/2 edges). No family with intermediate firing probability and small Razborov share was found. Section 289.

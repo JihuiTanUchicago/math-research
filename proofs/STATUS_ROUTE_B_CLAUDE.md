@@ -3437,3 +3437,6 @@ Topic check: exact enumeration over all background patterns inside the planted c
 
 ## Round 1427 (item 85, round 3/10)
 Topic check: a circuit can make its approximation errors on the planted clique cheap by offering many overlapping candidate triangles, but the same feature makes it fire on almost every random graph without a clique (R470, F231). The remaining statement is this trade-off: a circuit that stays off on null graphs and has no local false positives must pay Razborov-size errors in a constant share (C1350).
+
+## Round 1428 (item 85, round 4/10)
+Topic check: a detector built as an OR over k-sets can only dodge the expensive approximation errors by accepting k-sets with missing edges, and each missing edge multiplies its false alarms on random graphs by about 1/p (R471); all such relaxations tried fire on every null graph. So within this class detection forces near-exact structure, where the expensive errors dominate (C1351); circuits not of this form remain open.
