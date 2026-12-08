@@ -4456,3 +4456,75 @@ Section 363 (R544): second AI audit: no gap found. C1382 (hence C1377, C1376 thr
 short proof; this is the first unconditional general statement of the quadratic chain and deserves a human reader.
 A later pass should look at: Section 364 (QUAD-THM assembles R503, R506, R544: check the constants of the repaired
 R506 against the assembled statement), 365 (F262, K_6 triangle parity), 366 CUBIC-REDUCE (proved lemma), 368 SHIFT.
+
+## Audit pass 2026-12-08, run 116: Sections 364 to 368 (rounds 1502 to 1505: R545 to R548)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit f50cef9 (rebased on e854ed2 before the edit).
+Scope: lines 13339 to 13479 read completely. Sections 369 to 374 read only for their statements (not audited).
+R501, R503, R506 (Sections 319 to 324) re-read for the interface with 364.1.
+
+### Findings
+
+| item | class | finding |
+|---|---|---|
+| 364.1 QUAD-THM, constant | MINOR | 0.0373 = -ln(1 - 2p^2) is a natural logarithm, not base 2 (base 2: 0.0538); 'log(4/eps)' is ln |
+| 364.1 table, row R501 | MINOR | bound for rank 2r is 2^(r - 1) max abs Delta (l1-norm 2^r), not 2^(r/2 - 1); stated range of r is right |
+| 364.1 explicit threshold | GAP, repaired | the ingredients give (2 - 4 delta) log2 n >= ln(2/eps)/lambda + log2(1/eps) + o(1); the displayed formula lacks log2(1/eps) and the o(1), so it is justified only for eps >= about 10^(-6); eps = 0.1 is fine (about 2^103 suffices for delta = 0.3) |
+| 364.2 single monomial, disjoint monomials | OK | X_T ~ Bin(t, s^3) checked by hand |
+| 364.4 C1402, 365.2 revised C1402, 365.3 C1403 | ERROR | false: counterexample C_m below (j = 2 from m = 2, j = 1 from m = 16 at s = 1/2) |
+| 364.4 consequence (cubic null bias <= (1 - s^3/2)^nu) | ERROR | false for C_m, m >= 9 at p = 1/2, m >= 90 at p = e^(-2) |
+| 365.1 K_5, K_6 | OK | all numbers reproduced |
+| 365.5 (2) 'K_6 is the only structured case' | MINOR | e3 on 4 variables already violates the original C1402 at s = 1 (M_V = 0) |
+| 365.4 single monomial remark | OK | a nonzero 3 x 3 alternating matrix has rank 2 |
+| 366.1 CUBIC-REDUCE | OK as an implication | (a) verified entrywise; hypothesis (C1403 on fewer variables) false in general |
+| 368.1 reduction to C1405 | OK as an implication | same caveat; example of 368.3 reproduced |
+| 371 C1406, 373 C1407 (statements only) | ERROR | refuted by C_m for nu = m >= 16 at s = 1/2 (pure fibre: U = all vertices, R empty, q = 0, H complete tripartite) |
+
+Counterexample. C_m = L_1 L_2 L_3 with L_1 = x_1 + ... + x_m, L_2 = y_1 + ... + y_m, L_3 = z_1 + ... + z_m (m^3
+monomials x_a y_b z_c). nu(C_m) = m: the monomials x_i y_i z_i are pairwise disjoint and there are only 3m variables.
+D_h C = h_1 L_2 L_3 + h_2 L_1 L_3 + h_3 L_1 L_2 + (degree <= 1), h_i = L_i(h), so M_T is a combination of the three
+alternating matrices L_i ^ L_j and has rank <= 2: X_T <= 1 for all T. If T meets all blocks, the restrictions of the
+three L_i to T are linearly independent and M_T restricted to T is zero iff h_1 = h_2 = h_3 = 0; if T misses block i,
+then h_i = 0 and L_i restricted to T is zero, so the matrix is zero. Hence
+P(X_T = 0) = 1 - (1 - a)^3 + (e - a)^3, a = (1 - s)^m, e = (1 + (1 - 2s)^m)/2, which is >= 1/8 for s <= 1/2, while
+(1 - s^3)^m -> 0. Bias: P(L_i = 1) = pi = (1 - (1 - 2p)^m)/2, E_p[(-1)^C] = 1 - 2 pi^3 -> 3/4.
+
+### Tests
+
+audits/scripts/audit_r1503_product_counterexample.py (python3, 3 s):
+    m = 1: n = 3, nu = 1, max_T X_T = 1, violations of the zero rule: 0 of 8 sets
+    m = 2: n = 6, nu = 2, max_T X_T = 1, violations of the zero rule: 0 of 64 sets
+    m = 3: n = 9, nu = 3, max_T X_T = 1, violations of the zero rule: 0 of 512 sets
+    m = 4: n = 12, nu = 4, max_T X_T = 1, violations of the zero rule: 0 of 4096 sets
+    s = 1/2: m = 16 (48 variables): P(X = 0) = 0.125034 > 0.118067
+    s = 2/5: m = 32; s = 3/10: m = 76; s = 1/4: m = 133; s = 1/10: m = 2079
+    p = 0.5: m = 9: 0.562500 > 0.559425;  p = 0.25: m = 22;  p = e^(-2): m = 90: 0.562500 > 0.560611
+
+audits/scripts/audit_r1502_r1505_cubic.c (gcc -O2 -o /tmp/cub audit_r1502_r1505_cubic.c -lm; grid s = k/40):
+    ./cub exh 4   960 pairs (C,Q): C1403 failures for s <= 1/2: 0; 16 pairs fail somewhere on (1/2, 1]
+    ./cub exh 5   1047552 pairs (C,Q): 0 failures for s <= 1/2 (nu <= 1 there); CUBIC-REDUCE (a) mismatches 0   (15 s)
+    ./cub exh 6   (Q = 0, all 1048575 cubics) nu = 2: 989527; failing at j = 1: 0; failing at j = 2: 3135, all with
+                  no T of X_T >= 2; weak form E_T[2^(-X_T)] <= (1 - s^3/2)^2: 0 failures
+    ./cub tri 5   K_5: 10 variables, 10 monomials, nu=2, X_V=2, max X_T=3; ratios >= 1 for all s
+    ./cub tri 6   K_6: 15 variables, 20 monomials, nu=4, X_V=2, max X_T=5; min ratio s<=1/2: 6.59, 3.51, 2.49, 1.99;
+                  s<=1: 1.00, 1.00, 0.00, 0.00
+    ./cub mono "012 013 023 123"            e3: every pivot fails C1404 (min ratio 0.5 = 1 - s at s = 1/2)
+    ./cub mono "356 234 014 125 467 256"    nu=2; C1405 fails for pivots 356, 125, 256 (125 at j = 3), holds for 234, 014, 467
+    ./cub mono "024 025 034 035 124 125 134 135"   nu=2; C1402 min ratio 0.0000
+    ./cub rnd 7 20000 1502 / rnd 8 20000 1503 / rnd 9 6000 1504 / rnd 10 3000 1505 / rnd 12 400 1506:
+                  C1403 failures for s <= 1/2: 0 in 49400 random pairs (min ratio 1.000000); CUBIC-REDUCE (a)
+                  mismatches 0; C1404 fails for 51368 of 499332 pivots; C1405 fails for 96400, and 517 pairs have no
+                  C1405 pivot; pointwise (A) fails for about 5 percent of (T, pivot)
+The random generator of the rnd mode is denser than the author's (1/16 to 6/16 of all triples, Q up to half of all
+pairs), so the counts are not comparable with 366.2 and 368.2 line by line.
+
+### Verdict
+
+Sections 364 to 368: second AI audit: ERROR found in the conjectures (C1402 revised, C1403, and consequently C1406,
+C1407 and the nu-based cubic bias bound are false); the proved implications (CUBIC-REDUCE, 368.1) have no gap; gap in
+the explicit constant of QUAD-THM repaired. The quadratic theorem itself is not affected.
+A later pass should look at: Sections 369 to 374 (R549 to R554): 370 E3-COUNTER and 371 Deletion Lemma are short hand
+proofs; 372 ONE-MONOMIAL (read once in this run, looks correct, not audited); 373.1 fibre reduction ("entries at pairs
+meeting R can only make Z smaller"); 374 NU2-EXHAUST (r1511_nu2.c: reproduce the maximum 1 with own code); and whether
+the research session has replaced nu by a linearly invariant parameter.
+
