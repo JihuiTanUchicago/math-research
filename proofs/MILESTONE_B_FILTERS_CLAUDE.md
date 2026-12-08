@@ -15212,3 +15212,29 @@ C1436 is of the same type as the null half of C1417 (high r3 inherited by random
 2. The rainbow selection keeps only 2/9 of the monomials and a q-fraction of those, so even C1436 with good constants loses a factor of order q * 2/9 in the rank.
 3. The exact check covers only tiny instances; it validates the identity, not the asymptotic statements.
 
+
+
+## Section 418 (round 1553, item 97 round 9/10): U^3 norms of cubic restrictions do not depend on the fixed values; biased and uniform direction functionals are equivalent up to powers (INVERSE-COMPARE); the inheritance core becomes a clean partial-versus-full U^3 statement (R596; C1437)
+
+Status: PENDING AUDIT.
+
+### 418.1 Lemma U3-FIX-INVARIANCE (proved)
+Let P be a cubic on N coordinates, S a set of coordinates and z in F2^(S^c). The restriction f_(S,z)(y) = (-1)^(P(y, z)) on F2^S satisfies ||f_(S,z)||_(U^3)^8 = E_(h1,h2,h3 in F2^S) (-1)^(T_P(h1, h2, h3)) = E_(h in F2^S) 2^(-rank M_h[S, S]), independent of z, because the third derivative of a cubic in directions h1, h2, h3 is the constant T_P(h1, h2, h3) and directions supported in S see only the coordinates of S. So the p-biased coupling (others fixed to 0) and a random affine subcube (others random) have the same restricted U^3 norms; the question raised for this round has a clean answer.
+
+### 418.2 Lemma INVERSE-COMPARE (proved)
+In the notation of BIAS-COMPARE (R588), Lambda_rho = E_(x,y in F2^T) lambda^(|w(x,y)|), lambda = 1 - 2 rho, and Lambda_(1/2) = P(w = 0). For fixed x, y -> w(x, y) is linear with image W_x of dimension d_x and w(x, y) is uniform on W_x; by WEIGHT-AVERAGE (R592) E_y lambda^(|w|) <= ((1 + lambda)/2)^(d_x) = (1 - rho)^(d_x) = (2^(-d_x))^kappa, kappa = log2(1/(1 - rho)). Since P_y(w = 0) = 2^(-d_x) and u -> u^kappa is concave (kappa <= 1), Jensen gives
+  Lambda_rho <= E_x (2^(-d_x))^kappa <= (E_x 2^(-d_x))^kappa = Lambda_(1/2)^kappa.
+Together with BIAS-COMPARE, Lambda_rho and Lambda_(1/2) are equivalent up to powers (and constants depending on the parameter in BIAS-COMPARE).
+Exact check (experiments/s41/r1553_invcompare.py): 4 random families of slices (D <= 10 directions, |T| <= 10), rho in {0.05, 0.135, 0.3}: Lambda_rho - Lambda_(1/2)^kappa <= -0.0076 in all 12 cases.
+
+### 418.3 The bias chain (proved) and C1437
+By SPLIT-PIVOT (R586), with directions h uniform in S1 (that is, h uniform on F2^(S1)) and T = complement of S1,
+  |bias_p P|^2 <= E_(S1) E_h (1 - q'^2/2)^(rank M_h[T,T]/2) <= E_(S1) (E_(h in F2^(S1)) 2^(-rank M_h[T,T]))^(kappa1) = E_(S1) Lambda_(1/2)(S1, T)^(kappa1),
+with kappa1 = log2(1/(1 - q'^2/2))/2 = 0.00889 for q' = p/(1 - p) (Jensen for the concave map u -> u^(kappa1)). INVERSE-COMPARE is not needed here because the directions are already uniform on S1; it is needed when the directions are sparse on all coordinates (as in PIVOT-BIAS), where it converts a biased-direction functional into a uniform one.
+C1437: E_(S1) Lambda_(1/2)(S1, S1^c) <= f(||(-1)^P||_(U^3)^8) with f(x) -> 0 as x -> 0, for S1 q1-random. Lambda_(1/2)(S1, S1^c) = E_(u in F2^(S1)) 2^(-rank M_u[S1^c, S1^c]) is the partial U^3 norm along (S1, S1^c, S1^c), which only sees the monomials with exactly one coordinate in S1. C1437 cannot hold for individual S1 (if all monomials avoid S1 the partial norm is 1) and is the pivot form of the inheritance core (C1417, C1436). With C1437 the bias chain gives the null side of the cubic case directly (high U^3 norm decay of P implies small bias), and C1429-FULL (R588) relates the full U^3 norm to r3.
+
+### 418.4 Referee self-criticism
+1. A first draft of 418.3 tried to bound the restricted U^3 norm E_S ||(-1)^(P_S)||^8 itself, which would need a monotonicity in the direction set that fails; the chain is therefore stated for the bias only, where PARTIAL-VDC justifies restricting the directions to S1.
+2. INVERSE-COMPARE and BIAS-COMPARE are clean, but they only move between equivalent formulations; no inheritance is proved.
+3. C1437 is the fourth equivalent form of the inheritance core; the next item should either prove one form for a substantial class (as R590 did for pivot sums) or look for a counterexample.
+

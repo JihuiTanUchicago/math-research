@@ -993,3 +993,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1551: no new external references (Kaufman-Lovett 2008 as before).
 
 - Round 1552: no new external references.
+
+- Round 1553: no new external references.
