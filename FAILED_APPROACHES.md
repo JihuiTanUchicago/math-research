@@ -1646,3 +1646,6 @@ Star with centre 0, leaves t_1..t_k, path 0 - 1 - 2: the image ({1, 2}, 1, 0) is
 
 ## F252 (round 1493): local-only injection at moderate densities
 Local Hall (images inside U) fails at N = 8 for p = 0.3 (3 cases), 0.5 (16) and 0.7 (7) in 60000 samples each, never at p = 0.2. Confirms F250 across densities; one outside vertex t is necessary in general.
+
+## F253 (round 1494): star bound N_bad <= S at j = 1
+Star images (W - x + u, u, x) alone do not pay for the 4-drop configurations: first failure N = 6, m = 2, edges 01 02 03 05 12 13 14 23 (N_bad = 13, S = 12, P1 = 36); 180607 failures among all 7-vertex graphs. The failing mass lies in the classes with |N_W(u)| = 1.

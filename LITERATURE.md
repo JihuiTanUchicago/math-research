@@ -875,3 +875,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1492: no new external references; Hall theorem and bipartite augmenting paths as before.
 
 - Round 1493: rank-2 alternating matrices over F2 have the form x y^T + y x^T (standard linear algebra); no new external references.
+
+- Round 1494: no new external references. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.

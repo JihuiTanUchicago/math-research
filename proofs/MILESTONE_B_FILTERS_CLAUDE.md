@@ -12978,3 +12978,46 @@ Given (W, uv) with a, b nonempty and different, pick x in a and y in b with x no
 1. The extended family is large (up to about 600 images per configuration), so Hall holding may say little beyond the count C1394 itself.
 2. Evidence is still random sampling at N = 8; no exhaustive N = 8 run (2^28 graphs) was attempted.
 3. 354.5 is only a sketch; the case |a| = 1 is unresolved.
+
+## Section 355 (round 1494, item 91 round 10/10): j = 1 census of C1394; the star images (W - x + u, u, x) give an explicit sub-family of P1 but do not suffice (star bound fails from N = 6); the obstruction sits in the classes |N_W(u)| = 1 (R537, J1-CENSUS; F253)
+
+Status: PENDING AUDIT.
+
+### 355.1 Star images (proved)
+At j = 1 let W be independent, |W| = m, u outside W, a = N_W(u) with |a| >= 2, and x in a. Then (Z, z, w) = (W - x + u, u, x) lies in P1(1, m): G[Z] is a star with centre u and |a| - 1 >= 1 leaves plus isolated vertices, so r(Z) = 2 by J1-FORM (a); Z + x = W + u is again a star, so r(Z + x) = 2; and ux is an edge. Distinct triples (W, u, x) give distinct images, since W = Z - u + x. Hence
+P1(1, m) >= S(m) := sum over (W, u) with |N_W(u)| >= 2 of |N_W(u)|.
+
+### 355.2 Census (experiments/s41/r1494_j1.c)
+| sample | (graph, m) cases with N_bad > 0 | N_bad > P1 | N_bad > S (star bound) |
+|---|---|---|---|
+| N = 5, all graphs | 1127 | 0 | 0 |
+| N = 6, all graphs | 58206 | 0 | 390 |
+| N = 7, all graphs | 4592807 | 0 | 180607 |
+| N = 8, 5000 graphs, p = 0.3 | 16092 | 0 | 250 |
+
+Configurations by class (|a|, |b|, |a cap b|), ordered so that |a| <= |b|, at N = 7: (1,1,0) 16424100, (1,2,1) 32848200, (1,2,0) 2743020, (1,3,1) 2743020, (2,2,1) 2743020, all other classes smaller. Inside the cases where the star bound fails, the configurations are almost all in (1,1,0) (1256640) and (1,2,1) (3780840), plus 1260 in (2,2,1). First failure: N = 6, m = 2, edges 01 02 03 05 12 13 14 23, N_bad = 13, S = 12, P1 = 36.
+
+### 355.3 Reading
+The configurations with |a| = 1 (u has a single neighbour in W, the P4 pattern of F249) are the bulk of N_bad and have no star image of their own. They must be paid for by P1 triples where G[Z] is complete bipartite K_(s,t) with s, t >= 1, or tripartite, which the star family ignores. A j = 1 proof needs a second explicit family for the classes (1,1,0) and (1,2,1).
+
+### 355.4 Referee self-criticism
+1. The star family is a fraction of P1 only (in the first failure S = 12 against P1 = 36), so its failure was predictable.
+2. The census counts configurations but not how P1 splits into star, bipartite and tripartite images; that split is the missing data.
+3. No part of C1394 at j = 1 was proved beyond the lower bound P1 >= S.
+
+## Section 356 (round 1494): summary of item 91 (rounds 1485 to 1494)
+
+| round | result |
+|---|---|
+| 1485 | R528 DOUBLE-COUNT; F247 (per-U and per-size versions fail) |
+| 1486 | R529 T-CERT: coefficients c_(j,m) of the averaged recursion; C1393 (all c >= 0) |
+| 1487 | R530: C1393 on all 7-vertex graphs, so C1376 holds for order <= 7 |
+| 1488 | R531 CLOSED-FORM c = P1 + P2 - N_bad (proved); C1394 (N_bad <= P1) |
+| 1489 | R532 LOCAL-HALL for N <= 6; F248; C1395 |
+| 1490 | R533 PER-U-FRAC fractional certificate for N <= 6 |
+| 1491 | R534 DROP-OMEGA (proved): uv is 4-drop iff u, v outside supp(ker A_U) and omega_U(u, v) = 0; C1395 at N = 7; F249 |
+| 1492 | R535 N8-SPLIT: C1394 holds on 20000 graphs at N = 8, C1395 fails (F250), uniform load unbounded (F251) |
+| 1493 | R536 EXT-HALL (one outside vertex fixes all sampled failures) and J1-FORM (proved); F252; C1397 |
+| 1494 | R537 J1-CENSUS; star images in P1 (proved); F253 |
+
+Conjecture chain at closing: C1397 -> C1394 -> C1393 -> C1392 -> C1382 -> C1377 -> C1376. Proved for graphs of order <= 7 (R530). Supported by about 340000 sampled 8-vertex graphs over densities 0.2 to 0.7. Proved lemmas: R531, R534, J1-FORM, star images. Item 92 is proposed in RESEARCH_PROTOCOL.md.
