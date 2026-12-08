@@ -13506,3 +13506,34 @@ The induction of R547 should be run with C1404 itself: on D compare X directly w
 1. The failing cubic is a single instance; nu = 2 makes C1404 almost trivial there (only j = 1, 2 matter).
 2. 'P(X >= 1 | D) = 1' was not checked separately when Q contains the pivot triangle.
 3. No progress on the planted side yet.
+
+## Section 370 (round 1507, item 93 round 3/10): C1404 is false: for e3 on four variables (all four triples) every pivot gives P(X >= 1 | D) = 1 - s < 1, while C1403 holds (P(X >= 1) = 4 s^3 (1 - s) >= s^3); the pivot induction must borrow from the off-D surplus; the j = 1 case of C1403 is reformulated as a deletion-injection statement; assessment of the planted side (R550, E3-COUNTER; F266; C1406)
+
+Status: PENDING AUDIT.
+
+### 370.1 Counterexample to C1404 (experiments/s41/r1507_e3.py)
+C = x0 x1 x2 + x0 x1 x3 + x0 x2 x3 + x1 x2 x3 (nu = 1, any two triples meet), Q = 0. For the pivot {0, 1, 2} (all pivots are equivalent by symmetry), D = {0, 1, 2 in T}. If T = {0, 1, 2}, M_T is the triangle, rank 2. If T = {0, 1, 2, 3}, every pair of the four vertices lies in exactly two monomials, so M_T = 0. Hence P(X >= 1 | D) = 1 - s, whereas C1404 demands 1 + Bin(0, s^3) >= 1, i.e. probability 1.
+| s | P(X >= 1 given D) | needed by C1404 | P(X >= 1) | needed by C1403 (s^3) |
+|---|---|---|---|---|
+| 0.10 | 0.90 | 1 | 0.0036 | 0.0010 |
+| 0.25 | 0.75 | 1 | 0.0469 | 0.0156 |
+| 0.50 | 0.50 | 1 | 0.2500 | 0.1250 |
+So C1404 fails, C1403 holds with ratio 4 (1 - s) >= 2. The loss is that the induction of R547 credits the off-D branch only with Bin(nu - 1, s^3), which is 0 here, although off D the other three triples give rank 2 with total probability 3 s^3 (1 - s).
+
+### 370.2 Pointwise checks on random (C, Q) (n = 8, 200 cubics)
+| claim | holds |
+|---|---|
+| X >= 1 whenever a monomial of a maximum disjoint family lies in T | 14688 / 14688 |
+| X >= 2 whenever two monomials of the family lie in T | 1195 / 1196 |
+The random tests miss the e3 configuration, which needs four monomials on four vertices.
+
+### 370.3 Reformulation of the j = 1 case (C1406)
+The j = 1 case of C1403 reads P(M_T restricted to T is nonzero) >= 1 - (1 - s^3)^nu. With a disjoint family m_1, ..., m_nu the events A_l = {m_l inside T} are independent with probability s^3, so it suffices that the bad sets B = {T in union A_l, M_T = 0 on T} inject into G = {T not in union A_l, M_T != 0 on T} by a map of non-decreasing weight. For s <= 1/2, deleting one vertex multiplies the weight by (1 - s)/s >= 1. C1406: such a deletion injection exists (for e3: {0, 1, 2, 3} -> {1, 2, 3}, a triple outside the family {012}).
+
+### 370.4 What the planted side needs beyond C1402
+By R514, the planted advantage of a cubic P is |E_X[(-1)^P G]|/2 with the planted response G(x) = E_K[(-1)^(Delta_K P(x))] - 1, and by R526 (SELF-VDC) 4 adv^2 <= E_h |E_(mu_h)[(-1)^(D_h P) G(x) G(x + h)]|. C1402 controls only the null bias |E[(-1)^P]|, which corresponds to G constant. For the planted side one needs a correlation bound between the quadratic form D_h P and the clique-driven function G G_h, which is supported on configurations activated by K (R513: P[flip] <= Act <= |Mon(P)| 2^d (k/n)^2). So the cubic case of C1373 needs, in addition to C1402, a quadratic-form-versus-sparse-function correlation bound; the quadratic analogue is R506 (planted rank loss at most 2 |W cap E(K)|).
+
+### 370.5 Referee self-criticism
+1. The R547/R548 induction was set up on a pivot reduction that is now known to be lossy; it may need to be replaced by a deletion-injection argument as in 370.3.
+2. C1406 is only formulated for j = 1.
+3. The planted-side paragraph is an assessment, not a result.

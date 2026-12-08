@@ -1688,3 +1688,6 @@ The shifted domination fails for 32 of 416 pivots (n = 8), e.g. monomials 356, 2
 
 ## F265 (round 1506): shifted domination C1405 as a universal reduction
 Cubic 034, 127, 145, 256, 067, 027, 046, 134 (n = 8, Q = 0, nu = 2): every pivot of every maximum disjoint family violates C1405, although C1404 holds for all of them. Pivot rules based on intersections or on the increment-0 mass succeed only in 293 to 318 of 320 random cases.
+
+## F266 (round 1507): C1404 (on-D domination by 1 + Bin(nu - 1, s^3))
+e3 on four variables (x0x1x2 + x0x1x3 + x0x2x3 + x1x2x3): for any pivot, T = {0, 1, 2, 3} gives M_T = 0, so P(X >= 1 | D) = 1 - s < 1. C1403 still holds (ratio 4(1 - s)). The pivot induction of R547 discards the off-D surplus and cannot prove C1403 as stated.

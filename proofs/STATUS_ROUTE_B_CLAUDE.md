@@ -3657,3 +3657,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1505 (topic check): on the cubic null-bias part of the bias chain behind C1373 (k = n^delta). C1404 reduces to the shifted domination C1405 at a good pivot (R548), which holds for some pivot in every test; the planted side is next after a pivot rule is found.
 
 - Round 1506 (topic check): on the cubic null-bias part of the bias chain behind C1373. The shifted domination C1405 is too strong (F265); the induction will use C1404 directly, which held in every test.
+
+- Round 1507 (topic check): on the cubic null-bias part of the bias chain behind C1373. C1404 is false (F266, e3 on 4 variables), so the pivot induction must use the off-D surplus; the j = 1 case is reformulated as a deletion injection (C1406), and the planted side is shown to need a separate correlation bound.
