@@ -15474,3 +15474,39 @@ C1439: there is a polynomial f with f(R) -> infinity such that every cubic with 
 2. The search is far from exhaustive; 'no exceptional cubic found' is weak evidence.
 3. C1439 relates an algebraic quantity (r3) to a combinatorial one (induced matchings); the relation is plausible for 'generic' structures but may fail for cubics built by algebraic duplication.
 
+
+
+## Section 425 (round 1560, item 98 round 6/10): induced matchings from matchings via random deletion (R603); C1439 is false for random cubics (F300); the three-way split C1440
+
+Status: PENDING AUDIT.
+
+### 425.1 Lemma INDUCED-DELETION (proved)
+Let P be a cubic over F2 with monomial hypergraph H (3-sets), and M a matching of H of size m with vertex set V(M). For j = 2, 3 let X_j be the number of g in H, g not in M, g contained in V(M), meeting exactly j edges of M (a g inside V(M) meeting one edge e equals e, so X_1 = 0). Then for every rho in [0, 1],
+  nu_ind(P) >= rho m - rho^2 X_2 - rho^3 X_3.
+Proof. Keep each edge of M independently with probability rho; call g a surviving conflict if all edges of M that g meets are kept. Delete one kept edge from each surviving conflict. The expected number of remaining edges is at least rho m - rho^2 X_2 - rho^3 X_3. The remaining family S is a matching, and any g in H inside V(S), g not in S, lies in V(M), is not in M (edges of M outside S are disjoint from V(S)), meets at least two edges of S, and so was a surviving conflict, one of whose edges was deleted: contradiction. Hence S is induced. QED.
+
+### 425.2 Corollaries CODEGREE-INDUCED and LINEAR-INDUCED (proved)
+Let D_2 be the maximum codegree (number of monomials containing a given pair). A conflict meeting e in two vertices contains one of the 3m pairs inside edges of M and differs from that edge, so X_2 <= 3 m (D_2 - 1). A conflict meeting three edges contains three cross pairs and each cross pair lies in at most D_2 monomials, so X_3 <= 9 C(m,2) D_2 / 3 <= (3/2) m^2 D_2. With rho = 1/(3 sqrt(m D_2)):
+  nu_ind(P) >= (5/18) sqrt(m / D_2) - 1/3.
+For linear cubics (D_2 = 1) X_2 = 0, and rho = sqrt(m / (3 X_3)) with X_3 <= (3/2) m^2 gives nu_ind >= (2/3) sqrt(m / 4.5) >= 0.31 sqrt(m).
+Exact check (experiments/s41/r1560_deletion.py): 1170 pairs (random cubic of density 0.05-0.6 on N = 6..10, random maximal matching); exact nu_ind was never below either bound.
+Consequence for C1373: by INDUCED-MATCHING (R600), cubics with a matching of size m >= D_2 k^(4+eps) satisfy |bias_p P| <= exp(-k^(2+eps/2)) up to the planted loss C(k,2); since m <= N/3 this needs D_2 <= n^(1-4 delta-eps). This is mostly a codegree restatement of R599 (primal degree <= N D_2), but it does not need the degree bound at every vertex.
+
+### 425.3 Adversarial test of C1439 and refutation (F300)
+| family | N | arank | nu_ind |
+|---|---|---|---|
+| e3 (all triples) | 7, 9, 11 | 2.85, 2.96, 2.99 | 1 |
+| K_(n,n,n), n = 3, 4 | 9, 12 | 1.54, 1.54 | 1 |
+| random, density 1/2 (5 samples) | 9 | 6.06-6.33 | 1 |
+| random, density 1/2 (5 samples) | 11 | 8.16-8.27 | 1 |
+| hill climb, max arank with nu_ind <= 1 | 8, 9, 10, 11 | 5.59, 6.57, 7.42, 8.34 | 1 |
+Here arank = -log2 E_h 2^(-rank B_h) is the exact analytic rank of the trilinear form (B_h the slice at h), computed over all h by a Gray code. Duplication constructions (stars L(x) Q(y), blow-ups C(L_1(x), ..., L_t(x))) have bounded r3 by construction and are not candidates. The real counterexample is the random cubic: first moment gives nu_ind <= sqrt((2/3) log2 N) + 1 whp, and the random alternating principal submatrix of each slice gives arank >= N/2 whp (F300). So C1439 is false in the polynomial form, and even in the form f(R) -> infinity the growth can be at most sqrt(log R).
+
+### 425.4 C1440 (three-way split, replaces C1439)
+C1440: for delta < 1/2 and every cubic P on N = n^(1+o(1)) coordinates, after removing a part of r3 <= n^(o(1)) (handled by LOW-R3 and DECOMP), either (I) nu_ind(P) >= k^(2+eps), handled by INDUCED-MATCHING (R600), or (II) the SPARSE-VDC quantity E_S 2^(-rank M[S,S]/2) is at most exp(-k^(1+eps)), handled by R574 and R601. Random cubics are in (II), sparse and algebraic families (STS, convolution, bounded codegree with large matchings, R603) in (I). C1440 implies the cubic case of C1373. The natural attack: if (I) fails, R603 forces every large matching to have codegree D_2 >= m / k^(4+eps), i.e. many dense links, and dense links are exactly what feeds the rank of M[S,S].
+
+### 425.5 Referee self-criticism
+1. R603 is a routine alteration argument and, through primal degree <= N D_2, adds little beyond R599; its value is the clean codegree form and the linear case.
+2. The arank >= N/2 argument for random cubics uses only the crude estimate E 2^(-rank) = O(2^(-order)) for random alternating matrices; the constant is not tracked, and the small-N data (arank about N - 2.8) is better than the proof.
+3. C1440 is stated with unoptimized exponents and with branch (II) phrased through the SPARSE-VDC quantity rather than an intrinsic invariant of P; a referee would ask for an intrinsic characterization of branch (II).
+

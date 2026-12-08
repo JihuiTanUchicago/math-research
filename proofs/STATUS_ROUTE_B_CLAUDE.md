@@ -3763,3 +3763,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1558 (topic check): cubic case of C1373. Almost every cubic of any density above N^(-1+eps) has vanishing planted advantage (R601), and moderately dense or induced-matching-rich cubics are settled (R599, R600). The remaining deterministic gap (C1438) consists of exceptional dense cubics without induced matchings or identities, for which no explicit example is known.
 
 - Round 1559 (topic check): cubic case of C1373. The convolution cubic, a dense high-slice-rank algebraic example, is settled through tricoloured sum-free sets (R602), and the search for exceptional cubics found none. The working conjecture is now C1439: high r3 forces polynomially large induced matchings.
+
+- Round 1560 (topic check): cubic case of C1373. C1439 is refuted by random cubics (high rank, induced matchings of size O(sqrt(log N))), so the high-rank case needs two mechanisms: INDUCED-MATCHING for sparse-like cubics (now with the codegree bound R603) and SPARSE-VDC rank bounds for random-like cubics. The open target is the three-way split C1440.
