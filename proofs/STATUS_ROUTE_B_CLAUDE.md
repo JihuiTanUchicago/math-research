@@ -3488,3 +3488,6 @@ Topic check: the monotone planted-clique line is covered by known theorems also 
 
 ## Round 1444 (item 86 closed)
 Topic check: item 86 is closed with the monotone line identified as known (R485, R486). R487 shows that on the fixed-edge slice the cut argument survives its monotone step but fails at the certificate-shape step, because threshold literals have dense certificates of constant null probability. Item 87 tests whether pricing mixed certificates (clique pieces plus non-edges) repairs it.
+
+## Round 1445 (item 87, round 1/10)
+Topic check: R488 shows that non-edge conditions on fewer than about n^2/k^2 edges change the planted/null ratio of a gate by at most a constant factor, so the slice threshold literals are not where the cut argument loses. The remaining slice question (C1365) is whether gates testing global non-edge conditions are needed, and the overlap term D for gates with non-edge literals is still to be done.

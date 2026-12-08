@@ -11944,3 +11944,23 @@ Self-critique:
 1. The slice construction is used in its standard form (negated literal replaced by a threshold of the other variables); its polynomial size bound is quoted, not reproved.
 2. The overlap estimate in (iii) is heuristic: D is defined in R480 for clique-shaped families, and its extension to threshold literals is stated only to the order of magnitude.
 3. SLICE-BREAK locates a barrier but proves no lower bound; the item 87 target may collapse to known natural-proofs or relativization-type obstructions.
+
+
+## Section 306 (round 1445, item 87 round 1/10): mixed certificates with few non-edges cost only a factor exp(nu C(k,2)/(M - f - C(k,2))); the slice gain needs about n^2/k^2 non-edges (R488, MIXED-RATIO; C1364 partly answered; C1365)
+
+Setting as in R487: M = C(n,2), null X uniform with m edges, planted Y uniform with m edges containing E(K), K a uniform k-set, K2 = C(k,2). A mixed-certificate gate g_{F,N} is the conjunction 'all edges of F present and all edges of N absent' (|F| = f, |N| = nu, F and N disjoint). On the slice the threshold literal L_e of R487 equals the mixed certificate with F empty and N = {e}.
+
+Lemma MIXED-RATIO (R488). Let R(F,N) = P[g_{F,N}(Y) = 1] / P[g_{F,N}(X) = 1].
+(i) Exact formulas: P[g(X)] = [m]_f [M-m]_nu / [M]_(f+nu); P[g(Y)] = E_K[ 1{N disjoint from E(K)} [m-K2]_(f') [M-m]_nu / [M-K2]_(f'+nu) ], f' = |F minus E(K)|.
+(ii) For every F and N: R(F,N) <= R(F, empty) exp(nu K2 / (M - f - K2)).
+Proof. For fixed K with N disjoint from E(K), the nu-dependence of the planted term divided by its nu = 0 value is [M-m]_nu/[M-K2-f']_nu, and for the null term it is [M-m]_nu/[M-f]_nu; their quotient is [M-f]_nu/[M-K2-f']_nu <= ((M-f)/(M-f-K2))^nu since f - f' <= K2, which is at most exp(nu K2/(M-f-K2)); the indicator only removes mass. Summing over K gives (ii).
+(iii) Exact computation (experiments/s41/r1445_mixed.py, F a triangle, p = 0.3): at n = 12, k = 4, m = 20 the quotient R/R0 is 1.04, 1.08, 1.23, 1.56, 2.71, 6.04 for nu = 1, 2, 5, 10, 20, 40, below the bound 1.11, 1.23, 1.69, 2.87, 8.21, 67.4; at n = 14, k = 5, m = 27 it is 1.05, 1.32, 3.62, 28.8 for nu = 1, 5, 20, 50 (bound 1.14, 1.90, 13.0, 608).
+(iv) Consequence for C1364. In the cut inequality of R480 the per-gate cost is the planted/null ratio (N*_u for a clique piece). Replacing it by N*_u exp(nu K2/(M - f - K2)) loses at most a factor e as long as nu <= (M - f - K2)/K2, about n^2/k^2 (at k = ln n: n^2/(ln n)^2 non-edges). So the threshold literals of R487 are harmless when read as one-non-edge mixed certificates: the R487 failure comes from reading L_e through its positive m-edge certificates, not from the information L_e carries. The proposed cost N*_u (1-p)^(-nu) of item 87 is not the right one; the correct factor is the one in (ii). The count of admissible N does not enter the ratio, only the union bound on the null side, which is handled by Janson as before.
+(v) The gain is concentrated in global certificates: for N = all non-edges of a fixed m-edge graph G (nu = M - m), R = cl_k(G)/E[cl_k(X)] exactly, where cl_k counts k-cliques; this can be as large as about C(sqrt(2m), k)/(C(n,k) p^K2), i.e. n^(Theta(k)) at k = ln n.
+
+C1365 (new). On the slice, a general circuit can beat the cut bound only through gates all of whose mixed certificates (prime implicants as conjunctions of edges and non-edges) have Omega(n^2/k^2) non-edges, i.e. gates that test global non-edge (density-profile) conditions.
+
+Self-critique:
+1. The cut inequality R480 was proved for monotone gates with clique-shaped certificates; using mixed certificates as its 'shape' requires redoing the overlap term D for gates with non-edge literals, which was not done.
+2. The computation uses p = 0.3 and small n, far from k = ln n, p = e^(-2); it only checks the bound (ii), which is proved anyway.
+3. C1365 restates the natural obstruction (global counting gates) and may coincide with known limits of restriction-type and approximation methods; no new lower-bound mechanism is proposed yet.
