@@ -3725,3 +3725,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1539 (topic check): C1373 restricted to subgraph-count parities. Every pattern with two dominating vertices now has exp(-c_H n) planted advantage with depth |H| - 3 (R582). Symmetrization does not transfer such results to general polynomials (F286), so the general degree-d case still needs a different idea.
 
 - Round 1540 (topic check): cubic case of C1373. Any cubic containing a clean matrix-multiplication configuration of size w has bias exp(-Omega(w^2)) in both models (R583), but random cubics contain none (F287), so a characterization of small bias needs mixed certificates (C1426). The structure statement C1418 remains the gap.
+
+- Round 1541 (topic check): planted half of the cubic case of C1373. Deleting the planted edges costs at most a factor E_K 2^(L_K/2) in the sparse functional (R584), enough for triangle parity when k << n^(1/2) and for polynomials on few coordinates (LOCAL), but far too lossy in general (F288). Numerically the true loss is a factor below 2, which is C1427.

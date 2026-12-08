@@ -969,3 +969,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1539: no new external references.
 
 - Round 1540: the restriction of triangle parity to a tripartite edge set is the matrix multiplication tensor <w, w, w> over F2; no new references needed.
+
+- Round 1541: no new external references.

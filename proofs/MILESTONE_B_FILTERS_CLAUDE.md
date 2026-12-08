@@ -14767,3 +14767,40 @@ Tests: audits/scripts/audit_r1535_k4star.py (Z1 to Z4, 2 min). Details: audits/A
 
 Scope: Section 401 read completely (R579 K4-PLANE: construction, Lemmas 401.2, 401.3, independence and bound 401.4, table 401.5). Original text kept; 5 bracketed annotations inserted. Findings: no GAP and no ERROR. The block diagonal structure was confirmed by brute force on PG(2, q), q = 2, 3, 5; the union bound threshold q >= 1510 and the table were recomputed. One implicit step made explicit (monotonicity of the K4-STAR bound in the part sizes). Not tested: C1422.
 Tests: audits/scripts/audit_r1536_k4plane.py (P1 to P3, 4 s). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 120). Second AI audit of Section 401: no gap found.
+
+
+## Section 406 (round 1541, item 96 round 7/10): the planted half: a rank-deletion bound (planted functional <= E_K 2^(L_K/2) times the null one), a locality bound, and numerics showing the true deletion loss is a factor below 2 (R584, RANK-DELETION and LOCAL; F288; C1427)
+
+Status: PENDING AUDIT.
+
+### 406.1 Lemma RANK-DELETION (proved)
+Let P be cubic, (S, h) as in SPARSE-VDC (S q-random, h uniform subset of S) and, for a fixed K, S' = S - E(K), h' = h - E(K); then h' is a uniform subset of S', so (S', h') has the law used in the planted SPARSE-VDC bound. M_(h') = M_h - sum over g in h cap E(K) of C_g (C_g the slice of g, an alternating matrix of rank <= 2 d_g, d_g = number of monomials containing g), and M_(h')[S', S'] is obtained from M_h[S, S] by deleting |S cap E(K)| rows and columns (rank loss <= 2 |S cap E(K)|) and subtracting these slices. Hence rank M_(h')[S', S'] >= rank M_h[S, S] - L_K with L_K = sum over g in E(K) of (2 + 2 d_g), and since (S, h) is independent of K,
+  E_K E 2^(-rank M_(h')[S',S']/2) <= E_K 2^(L_K/2) * E 2^(-rank M_h[S,S]/2).
+For triangle parity d_g = n - 2 and L_K <= k^2 n; the null functional is exp(-Theta(n^2)) (R575 gives exp(-0.000499 w^2) rigorously), so the planted functional is small whenever k^2 n << w^2, i.e. k << n^(1/2) up to constants; this is weaker than R575, which handles all k directly, and shows the limits of worst-case deletion.
+
+### 406.2 Lemma LOCAL (proved)
+If P depends only on the coordinates in W, then adv(P) <= P_K(E(K) cap W nonempty) <= |W| C(k,2)/N.
+Proof. The planted sample is x OR 1_(E(K)); on the event E(K) cap W = empty its restriction to W equals x restricted to W, which has the null law, and K is independent of x. Union bound over the C(k,2) edges of K, each in W with probability |W|/N. QED.
+So cubics concentrated on o(N/k^2) coordinates are harmless, whatever their structure.
+
+### 406.3 Computation (experiments/s41/r1541_delete.py; 120 samples for the null functional, 8 cliques x 30 samples for the planted one)
+| cubic | n | k | null functional | planted functional | ratio | log2 of the worst-case factor E_K 2^(L_K/2) |
+|---|---|---|---|---|---|---|
+| triangle parity | 16 | 3 | 0.0427 | 0.0556 | 1.30 | 45.0 |
+| random cubic, density 3 | 16 | 3 | 0.126 | 0.120 | 0.95 | 38.1 |
+| triangle parity | 20 | 4 | 0.00221 | 0.00419 | 1.90 | 114.0 |
+| random cubic, density 3 | 20 | 4 | 0.0320 | 0.0523 | 1.63 | 67.0 |
+| triangle parity | 24 | 4 | 0.000120 | 0.000117 | 0.98 | 138.0 |
+| random cubic, density 3 | 24 | 4 | 0.00591 | 0.0112 | 1.89 | 66.1 |
+The planted functional exceeds the null one by at most a factor 1.9, while the worst-case factor is between 2^38 and 2^138 (F288).
+
+### 406.4 C1427
+For cubics P in the edge variables and k = n^delta with delta < 1/2:
+  E_K E 2^(-rank M_(h')[S',S']/2) <= C (E 2^(-rank M_h[S,S]/2))^c + o(1)
+for absolute constants C, c > 0. With SPARSE-VDC and PLANT-BIAS, C1427 reduces the cubic case of C1373 to the null-side statement that every cubic either has bounded r3 or small null sparse functional (C1418, null half). LOCAL covers the concentrated part of the middle regime; what remains are cubics spread over many coordinates whose sparse rank is of order k^2 d_max.
+
+### 406.5 Referee self-criticism
+1. RANK-DELETION is weak by design; it is recorded mainly to quantify how much an averaged argument must gain (F288).
+2. The computation is small (n <= 24, k <= 4) and k^2 is not small compared with n there; the regime k = n^delta with delta < 1/2 is not really tested.
+3. C1427 is stated with unspecified constants; a proof would need an averaging argument over the random slices C_g, g in h cap E(K), whose ranks add up only in the worst case.
+
