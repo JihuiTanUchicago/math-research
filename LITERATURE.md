@@ -809,3 +809,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1459: classical fact used: over the uniform measure a GF(2) quadratic form of rank 2r has bias exactly 0 or +-2^(-r) (Dickson); C1376 is a p-biased extension conjectured here, not taken from the literature.
 
 - Round 1460: no new references (symplectic Schur complement and ranks of alternating matrices over GF(2) are standard linear algebra).
+
+- Round 1461: no new references.

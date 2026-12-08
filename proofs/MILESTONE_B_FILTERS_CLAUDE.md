@@ -12280,3 +12280,18 @@ Self-critique:
 1. The pivot-existence claim rests on 112 random forms with at most 9 variables; adversarial matrices were not searched.
 2. The reduction (i) loses for dense forms (K8: coupling 0.62 against exact 0.44), so C1377 is stronger than needed.
 3. Even with C1376 the middle-rank gap of Section 320 remains, and C1374 is only the quadratic case of C1373; degree >= 3 has no analogue of Dickson's theorem.
+
+
+## Section 322 (round 1461, item 88 round 7/10): C1377 verified exhaustively on all graphs with at most 6 vertices; proved for every pivot without fill-in, hence for all matrices with a complete no-fill pivot sequence (forests, complete graphs, inner products, their disjoint unions) (R504, NO-FILL; C1378)
+
+Lemma NO-FILL (R504).
+(i) Let A be alternating over GF(2), A_uv = 1, and suppose the pivot on (u,v) creates no fill, i.e. A_iu A_vj + A_iv A_uj = 0 for all i, j outside {u,v}, so the symplectic complement A2 equals the principal submatrix A_rest. Then f(A) <= (1 - q^2/2) f(A_rest) and rank(A_rest) = rank(A) - 2. Proof: for S0 inside the rest, rank(A_(S0+u+v)) = 2 + rank(A2_(S0)) = 2 + rank(A_(S0)) (R503 (ii) with A2 = A_rest); adding one vertex never lowers the rank of an alternating matrix (deleting a row and column lowers it by 0 or 2), so rank(A_(S0+u)), rank(A_(S0+v)) >= rank(A_(S0)). Averaging 2^(-rank/2) over z_u, z_v: f-contribution <= 2^(-rank(A_(S0))/2) [(1-q)^2 + 2q(1-q) + q^2/2] = (1 - q^2/2) 2^(-rank(A_(S0))/2); average over S0.
+(ii) Consequently C1377, and therefore C1376 (|E_p[(-1)^P]| <= (1-2p^2)^(rank/2) for every linear part), holds for every A that admits a complete no-fill pivot sequence (class NF). NF contains: forests (pivot on a leaf edge: no fill), complete graphs (A_iu A_vj + A_iv A_uj = 1 + 1 = 0), inner products (perfect matchings), and disjoint unions of NF graphs.
+(iii) Computation (experiments/s41/r1461_pivot.py, r1461_nf.py). All 33861 labelled graphs with nonzero rank on 2-6 vertices satisfy C1377 at q in {2e^(-2), 0.2, 0.5, 0.8} (largest ratio f/target exactly 1, attained by matchings); every one has a good pivot at q = 2e^(-2); the rules 'minimal joint degree', 'no fill' (when available) and 'leaf' never failed. The NF class covers 1, 7/7, 60/63, 851/1023, 21768/32767 labelled graphs on 2, 3, 4, 5, 6 vertices (the three exceptions on 4 vertices are 4-cycles), so NF is a large but not universal class.
+
+C1378 (new, remaining case of C1377): matrices without a complete no-fill pivot sequence (starting with C4, C5). A sufficient condition for one pivot step is rank(A_(S0)) >= rank(A2_(S0)) for all S0; for C4 every pivot creates fill, but C1377 still holds exactly. Possible routes: a weighted pivot inequality allowing rank(A_(S0)) = rank(A2_(S0)) - 2 on a set of small q-measure, or pivoting on several pairs at once.
+
+Self-critique:
+1. The exhaustive check is over labelled graphs on at most 6 vertices; behaviour at large N with structured non-NF graphs (expanders, long cycles) was not tested.
+2. (ii) covers the quadratic forms whose interaction graphs are NF; the quadratic forms arising from AC0[parity] approximations have no reason to be NF.
+3. C1376 still leaves the middle-rank gap of Section 320 and only the quadratic case of C1373.

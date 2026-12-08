@@ -1542,3 +1542,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 
 ## Note (round 1460): no F-entry; the induction for C1377 with an arbitrary pivot pair fails (path w-u-v-x; 3 of 411 random pivots), so a pivot rule is needed. Section 321.
+
+
+## Note (round 1461): no F-entry; the exhaustive search over all graphs with at most 6 vertices found no counterexample to C1377 and no graph without a good pivot. Section 322.
