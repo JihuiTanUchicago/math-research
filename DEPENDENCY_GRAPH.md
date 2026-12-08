@@ -1021,3 +1021,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1502: R501 + R503 + R506 + R544 -> R545 QUAD-THM (quadratic case of C1373); C1402 -> cubic null bias via R512 (ii)
 - Round 1503: R546 (CUBIC-TESTS); F262 restricts C1402 to s <= 1/2; C1403 -> C1402 -> cubic null bias via R512 (ii)
 - Round 1504: R547 (CUBIC-REDUCE): C1404 + induction -> C1403 -> C1402 -> cubic null bias via R512 (ii); F263; item 92 closed, item 93 opened
+- Round 1505: R548 (SHIFT): C1405 -> C1404 -> (R547) C1403 -> C1402; F264

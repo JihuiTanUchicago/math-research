@@ -13439,3 +13439,31 @@ On D the 3 x 3 block of M_T on piv is alternating, hence singular, so a Schur el
 | 1504 | R547 CUBIC-REDUCE; F263; C1404 |
 
 Main result: R544 (proved, pending audit) closes the quadratic rank-bias line: rank(A_S)/2 >=_st Bin(r, q^2) for every alternating A over F2, hence |E_p[(-1)^P]| <= (1 - 2p^2)^(rank/2) for every quadratic form, and with R501, R503, R506 the quadratic case of C1373 (R545). Open: C1404 (cubic on-D branch), which by R547 gives C1403 and C1402 (cubic null bias), and the planted side for cubics. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.
+
+## Section 368 (round 1505, item 93 round 1/10): the on-D branch reduces further to a shifted domination X >=_st 1 + X' between the rank on T and on T' = T - piv, coupled on the same T'; it holds for some pivot in 120 of 120 random cubics, fails for 32 of 416 individual pivots, and the minimum-degree pivot rule is not enough (R548, SHIFT; F264; C1405)
+
+Status: PENDING AUDIT.
+
+### 368.1 Reduction (proved)
+On D = {piv inside T}, T' = T - piv is s-random on V - piv. Put X = rank(M_T)/2 and X' = rank(M_T restricted to T')/2. By R547 (a), X' is the C1403 quantity of the pair (Q_piv, C') with Q_piv = Q + C_i + C_j + C_k and nu(C') >= nu - 1, so by induction X' >=_st Bin(nu - 1, s^3). Hence C1404 follows from
+  C1405 (SHIFT): for some pivot monomial piv of a maximum disjoint family, P(X >= j | D) >= P(X' >= j - 1 | D) for all j and all s in [0, 1/2].
+Indeed P(X >= j | D) >= P(X' >= j - 1) >= P(Bin(nu - 1, s^3) >= j - 1) = P(1 + Bin(nu - 1, s^3) >= j). Together with R547 the induction for C1403 then closes: C1405 for all (Q, C) implies C1403, C1402 and the cubic null bias |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu, s = 2p(1 - p).
+
+### 368.2 Computation (experiments/s41/r1505_shift.py)
+120 random pairs (C, Q), n = 8, 2 to 8 monomials, Q with 0 to 10 edges; all pivots from maximum disjoint families (416 cases); s = 0.05, ..., 0.5.
+| quantity | value |
+|---|---|
+| increment X - X' over all (pivot, T') | 0: 298, 1: 8091, 2: 4787, 3: 136 |
+| pivots for which C1405 fails | 32 of 416 (F264) |
+| cubics with some pivot satisfying C1405 | 120 / 120 |
+| cubics where every minimum-degree pivot satisfies C1405 | 111 / 120 |
+The increment is 0 (the three pivot rows add no rank) in 2.2 percent of the pairs and at least 2 in 36 percent, so C1405 is a statement that surplus outweighs deficit, as in R511 INJECT for the quadratic recursion.
+
+### 368.3 Remarks
+- As in R527, a mixture over pivots also suffices; the data show a single pivot always works.
+- The failing pivots in the first example (monomials 356, 234, 014, 125, 467, 256, Q = 0, pivot 125, s = 0.05, j = 3) meet three other monomials, while a pivot meeting fewer works; but the minimum-degree rule fails in 9 cubics, so the right choice must depend on more than degree.
+
+### 368.4 Referee self-criticism
+1. Only n = 8 and a grid in s; the 'some pivot' form needs a selection rule before a proof is realistic.
+2. The reduction chain R547 -> R548 is sound, but all its content now sits in C1405.
+3. The planted side for cubics (item 93 (b)) has not been started.

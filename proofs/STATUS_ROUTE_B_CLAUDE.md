@@ -3653,3 +3653,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1503 (topic check): on the cubic side of the bias chain behind C1373 (k = n^delta). C1402 is restricted to s <= 1/2 (F262), and its perturbation-robust form C1403 holds in all tests and fits the monomial-pivot induction of R544.
 
 - Round 1504 (topic check): item 92 closed with the quadratic rank-bias line proved (R544, R545, pending audit). On the cubic side C1403 reduces to the on-D statement C1404 (R547), which holds in all tests. Item 93 targets C1404 and the planted side for cubics.
+
+- Round 1505 (topic check): on the cubic null-bias part of the bias chain behind C1373 (k = n^delta). C1404 reduces to the shifted domination C1405 at a good pivot (R548), which holds for some pivot in every test; the planted side is next after a pivot rule is found.

@@ -1682,3 +1682,6 @@ Triangle parity on K_6: nu = 4 edge-disjoint triangles but rank(M_V)/2 = 2 on th
 
 ## F263 (round 1504): pointwise on-D bound for cubic pivots
 rank(M_T) >= 2 + rank(M_T restricted to T - {i, j, k}) for T containing the pivot monomial fails in 122 of 7584 (T, pivot) pairs (n = 8). The 3 x 3 pivot block is alternating, hence singular, and a 2 x 2 Schur elimination produces entries quadratic in the indicator of T, leaving the class of C1403. The on-D branch must be distributional (C1404).
+
+## F264 (round 1505): arbitrary and minimum-degree pivots for C1405
+The shifted domination fails for 32 of 416 pivots (n = 8), e.g. monomials 356, 234, 014, 125, 467, 256 with pivot 125 at s = 0.05, j = 3; choosing a pivot that meets the fewest other monomials fails in 9 of 120 cubics.
