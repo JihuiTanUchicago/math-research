@@ -15073,3 +15073,26 @@ Scope: Sections 406 (R584 RANK-DELETION, LOCAL), 407 (R585 AVG-DELETION), 408 (R
 2. No gap found in RANK-DELETION, LOCAL, AVG-DELETION, SPLIT-PIVOT, BIAS-COMPARE, DIRECT-NULL; C1429-FULL and DIRECT-NULL are conditional on quoted theorems (U^3 inverse over F2, Kaufman-Lovett, Bogolyubov) that the auditor did not read.
 3. MINOR: 'equivalent' in the title of Section 411 should be 'implied by' (one direction is proved); attribution of the F2 U^3 inverse theorem to be checked (Samorodnitsky 2007 for F2); AVG-DELETION holds with E 2^(-rank) in place of Phi(D_K).
 Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 121, second unit), audits/scripts/audit_r1541_r1546_deletion.py.
+
+
+## Section 413 (round 1548, item 97 round 4/10): pivot bounds for general cubics: multi-pivot remainders are removed by conditioning, pure-Y cubic terms are harmless, and the bound depends on a subspace-averaged rank of slice combinations (R591, GENERAL-PIVOT; F292; C1432)
+
+Status: PENDING AUDIT.
+
+### 413.1 Lemma GENERAL-PIVOT (proved)
+Let F be a cubic on coordinates A cup Y (A the pivots). Let B be the set of pivots that lie in some monomial with at least two coordinates in A, A2 = A - B, m = |A2|, and for a in A2 let C_a be the slice of a restricted to Y x Y (the alternating matrix of the quadratic link of a inside Y). For c in F2^(A2) put M_c = sum_a c_a C_a. Then for every polynomial q1 of degree <= 2,
+  |bias_unif(F + q1)| <= max over 0 <= s <= m/2 and subspaces V of F2^(A2) with dim V = m - 2s of 2^(-s) E_(c in V) 2^(-rank M_c/2).
+Proof. By CONDITION, |bias(F + q1)| <= E_(x_B) |bias(F + q1 given x_B)|. Fix x_B. A monomial containing a pivot a in A2 has exactly one coordinate in A (otherwise a would be in B), so after fixing x_B the polynomial is G(x, y) = q_A(x) + sum_(a in A2) x_a lambda_a(y) + phi(y), where q_A collects the x-quadratic terms (only from q1), lambda_a(y) = (link of a in Y) + (linear terms from q1 and from monomials with one coordinate in B), and phi(y) collects everything without x_(A2), including the pure-Y cubic part. For fixed y, |E_x (-1)^G| = |E_x (-1)^(q_A(x) + lambda(y).x)|, which is 2^(-s) on an affine subspace W of F2^(A2) of codimension m - 2s and 0 elsewhere (Dickson; 2s = rank q_A). Hence |bias| <= 2^(-s) P_y(lambda(y) in W). Write W = {lambda : B1 lambda = beta} with B1 of full row rank m - 2s and V its row space; then P_y(lambda in W) = E_(c in V) (-1)^(...) E_y (-1)^(c.lambda(y)) <= E_(c in V) |E_y (-1)^(c.lambda(y))| <= E_(c in V) 2^(-rank M_c/2), because c.lambda(y) is a quadratic in y with alternating part M_c. QED.
+For a random pivot set A of density alpha, a coordinate a lies in B with probability at most alpha (it must be in A) times 2 alpha d_a (another coordinate of one of its d_a monomials in A), so E|B| <= 2 alpha^2 sum_a d_a = 6 alpha^2 M (M monomials).
+
+### 413.2 Why averaging is necessary (F292)
+For disjoint monomials sum x_i y_i z_i the worst combination has rank 2, while for a coordinate subspace V of dimension t, E_(c in V) 2^(-rank M_c/2) = E 2^(-|c|) = (3/4)^t. GENERAL-PIVOT with this averaging gives, when the relevant V are coordinate subspaces, bias <= max_s 2^(-s) (3/4)^(m - 2s) = (3/4)^m (each unit of s multiplies by (1/2)(4/3)^2 = 8/9 < 1); for general subspaces V the average of 2^(-|c|) is at most the coordinate-subspace value (3/4)^t if the weight enumerator of the dual is maximized by coordinate subspaces (MacWilliams; not proved here), which would give r3 >= Omega(m) for disjoint monomials as it should.
+
+### 413.3 C1432 (subspace-averaged rank; replaces C1431)
+If r3(P) > R, then for a pivot set A of density alpha and a q-random S, with probability bounded below, at least gamma alpha q R pivots survive in A2(S) and every subspace V of F2^(A2(S)) of dimension t satisfies E_(c in V) 2^(-rank M_c[Y cap S, Y cap S]/2) <= 2^(-gamma t) + 2^(-gamma R). With GENERAL-PIVOT (applied to P_S) and R3-CORR, C1432 gives r3(P_S) >= c gamma min(alpha q R, R), the null half of C1417, and with R589, R585 and LOW-R3 the cubic case of C1373.
+
+### 413.4 Referee self-criticism
+1. The maximum over subspaces V is the weak point: GENERAL-PIVOT is only as good as the worst subspace of combinations, and C1432 must control all of them simultaneously.
+2. The MacWilliams remark in 413.2 is unproved; the disjoint-monomial case should be checked directly.
+3. Conditioning on x_B discards the pivots touched by multi-pivot monomials; for dense cubics (M of order N^3) every pivot is in B unless alpha is tiny, so alpha must be about M^(-1/2), and m = alpha |S| may then be small compared with R.
+
