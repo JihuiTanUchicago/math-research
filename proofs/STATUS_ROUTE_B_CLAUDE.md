@@ -3769,3 +3769,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1561 (topic check): cubic case of C1373, branch II of C1440. R604 gives two intrinsic sufficient conditions in terms of the links Q_g = d_g P (private pairs, which contain INDUCED-MATCHING, and rank-metric spans), and C1441 restates the remaining gap as a statement about rank-metric spans of links on random subsets.
 
 - Round 1562 (topic check): item (c), the 4-clique parity at exponent n^2 (C1420/C1422). R605 turns the quartic 4-cycle terms into the main term and reduces C1420 for s = 4 to the random flattening-rank statement C1442, while F302 shows why pivot and privacy arguments stop at exponent 1 or 3/2.
+
+- Round 1563 (topic check): item (c) and item (d). R606 proves the probability tail of C1442 at linear rank, F303 shows that block stacking cannot reach rank m^2, and the write-up now summarizes R598-R605 (Section 11).

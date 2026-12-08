@@ -226,3 +226,24 @@ R3-CORR: r3(F) <= c gives a quadratic q1 with |bias(F + q1)| >= 2^(-c/2). PIVOT-
 ### 10.4 The inheritance core
 All routes end in one statement, in equivalent forms: high r3 (or small U^3 norm) of P is inherited by (i) random restrictions P_S (null half of C1417), (ii) random rainbow sub-cubics (C1436), (iii) partial U^3 norms along random splits (C1437), the last entering through |bias_p P|^2 <= E_(S1) Lambda_(1/2)(S1, S1^c)^(0.00889) (R596). Each form, with LOW-R3, PIVOT-BIAS (planted) and LOCAL, gives the cubic case of C1373. Proved cases: pivot sums with rank-independent quadratics (R590), rank-weight cubics (R592), and the explicit families of items 94-96 (triangle parity, STS, clique and join patterns).
 
+
+
+## 11. Larger cubic classes, induced matchings, the three-way split and the 4-clique parity (rounds 1555-1563; R598-R606) [PA]
+
+All statements in this section are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 420-428. Setting: product planted model, k = n^delta, p = e^-2, q = 2p; P a cubic over F2 on N = n^(1+o(1)) coordinates; nu_ind(P) the induced matching number of the monomial hypergraph.
+
+11.1 Larger classes (R598-R602). Cubics with primal degree <= n^(2 - 4 delta - eps) (R599), random dense cubics with high probability (R601, through SPARSE-VDC and RANDOM-RANK), the convolution cubic over F2^r (R602, via tricoloured sum-free sets closed under tensor powers, nu_ind >= (2^r)^0.646) and all three-edge subgraph parities (R600) satisfy the low-degree bound of C1373 in the cubic case.
+
+11.2 INDUCED-MATCHING and extensions (R600, R603, R604).
+- R600: |bias_p P| <= (1 - q^3/4)^t whenever nu_ind(P) >= t, with planted loss C(k,2).
+- R603 INDUCED-DELETION: for any matching of size m, nu_ind >= rho m - rho^2 X_2 - rho^3 X_3; with maximum codegree D_2, nu_ind >= (5/18) sqrt(m / D_2) - 1/3.
+- R604 PRIVATE-PAIR-RANK: s private pairs inside S give E_h 2^(-rank M_h[S,S]/2) <= (3/4)^s; this contains R600 exactly and also covers cubics with dense parts inside U. RANK-SPAN: link spans of dimension w and minimum nonzero rank r give 2^(-w) + 2^(-r/4).
+
+11.3 C1439 is false (F300, F301). Random cubics have analytic rank >= N/2 but nu_ind and the private-pair number are O(sqrt(log N)); combinatorial matchings cannot carry the high-rank case alone.
+
+11.4 The three-way split (C1440, C1441). After LOW-R3 and DECOMP, every cubic should satisfy either (I) nu_ind >= k^(2+eps) (or many private pairs) or (II) a rank-metric condition on its links over a q-random set (RANK-SPAN), the random-cubic mechanism. C1441 is the intrinsic form; it implies the cubic case of C1373.
+
+11.5 The 4-clique parity at exponent n^2 (R605, R606, F302, F303). With all cross edges of a split L x R free, degree-4 SPARSE-VDC reduces C1420 (s = 4) to C1442, a rank statement for the flattening F of a sum of two random 4-cycle tensors. R606 proves P(rank F < c m) <= exp(-c m^2) (linear rank, correct tail); private pairs (F302) and block stacking (F303) cannot reach rank m^2. Data at p = q = 1/2 suggest rank F = (live rows) - O(m).
+
+11.6 Open after this section: C1440/C1441, C1442, C1438 (no exceptional cubic found), and the degree barrier F275/F285.
+

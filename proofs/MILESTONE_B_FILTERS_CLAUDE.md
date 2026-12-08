@@ -15630,3 +15630,29 @@ Privacy-based pivoting caps at O(n) pairs for this parity (F302), so C1442 has t
 2. The computation is only at p = q = 1/2, far from the planted parameters, and the deficiency fit (linear in m) uses five points.
 3. Only the null model is treated; the planted version needs the usual loss for rectangles meeting the planted clique, which is not written out here.
 
+
+
+## Section 428 (round 1563, item 98 round 9/10): linear flattening rank with the correct tail (R606, FLAT-LINEAR); block stacking stops at O(m log m) (F303); write-up Section 11
+
+Status: PENDING AUDIT.
+
+### 428.1 Lemma FLAT-LINEAR (proved)
+Let F be the CYCLE-FLAT matrix of R605. There is c = c(p, q) > 0 with P(rank F < c m) <= exp(-c m^2).
+Proof. For (c, d) in C x D put X_c = {a : ac in S}, Y_d = {a : U[a,d] = 1, V[a,d] = 0}, X1_d = {b : bd in S}, Y1_c = {b : bc in S, V[b,c] = 1, U[b,c] = 0}, A_(c,d) = X_c cap Y_d and B_(c,d) = X1_d cap Y1_c. On rows (a, c), a in A_(c,d), and columns (b, d), b in B_(c,d), the entry is G_L[a,b] G_R[c,d] (1 * 1 + 0 * 0) = G_R[c,d] G_L[a,b].
+(i) Sizes. Each a lies in Y_d with probability q/4, independently over (a, d), and in X_c with probability q, independently over (a, c); similarly for b with probabilities q and q^2/4. Call c good if |X_c| >= q m/2 and |Y1_c| >= q^2 m/8, and d good analogously; by Chernoff each column is bad with probability exp(-c m), independently across columns, so more than m/2 bad columns occur with probability at most 2^m exp(-c m^2/2). For good c, the sets Y_d (d in D) are independent of X_c, and |X_c cap Y_d| < q^2 m/16 has probability exp(-c m) independently over d; the same for B. Hence, except with probability exp(-c m^2), at least m^2/4 pairs (c, d) have |A_(c,d)|, |B_(c,d)| >= c1 m.
+(ii) G_R. G_R is independent of S, U, V, so G_R vanishes on all these pairs with probability (1 - p)^(m^2/4).
+(iii) G_L. By RANDOM-RANK and a union bound over at most 4^m pairs of row and column sets, every submatrix of G_L with at least c1 m rows and columns has rank >= c1 m/2, except with probability 4^m 2^(c1 m) (1 - p)^((c1 m/2)^2) = exp(-c m^2).
+Outside these events, F contains a submatrix of rank >= c1 m/2. QED.
+Exact check (experiments/s41/r1563_flatlinear.py): m = 4, 6, 8 at p = q = 1/2, 90 instances; every entry of every block (A_(c,d), B_(c,d)) with G_R[c,d] = 1 equals G_L[a,b], and rank F is at least the best block rank in every instance (mean block bound 0.03, 0.10, 0.30 against mean rank F 0.9, 3.6, 10.9; the blocks are small at these m).
+
+### 428.2 Consequence and the gap
+E 2^(-rank F/2) <= 2^(-c m/2) + exp(-c m^2), so the CYCLE-FLAT route reproves |bias_p| <= exp(-c n) for the 4-clique parity (R578 has the same order by other means). The tail matches C1442; the rank level is m instead of m^2. F303 shows that stacking diagonal blocks reaches at most O(m log m).
+
+### 428.3 Write-up
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 11, summarizes R598-R606, F300-F303 and C1439-C1442 with pointers, without new claims.
+
+### 428.4 Referee self-criticism
+1. FLAT-LINEAR gives nothing new for the bias (exp(-c n) was known); its value is that the probability tail exp(-c m^2) is already of the right order, so only the rank level is missing.
+2. The constants are not tracked, and the exact check at m <= 8 mostly tests the block identity, since the blocks are tiny there.
+3. F303 is a heuristic limitation of one method (diagonal blocks), not a proof that C1442 is hard.
+

@@ -1013,3 +1013,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1561: RANK-SPAN uses the rank-metric code viewpoint (spaces of matrices with a minimum-rank condition, as in the theory of rank-metric codes); only the elementary fact that two elements of rank < r/2 differ by an element of rank < r is used.
 
 - Round 1562: flattening ranks of tensor networks (here a 4-cycle of matrices) are studied over the reals in algebraic statistics and quantum information; we use no result from that literature, and the F2 random-matrix statement C1442 is new to this repository.
+
+- Round 1563: no new external references; R606 uses only Chernoff bounds and the repository RANDOM-RANK lemma (R575).
