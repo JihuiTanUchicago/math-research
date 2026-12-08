@@ -4970,3 +4970,51 @@ Verdict: second AI audit: no gap found (Sections 402 to 405). Twelve annotations
 in the proof file; nothing appended to the shared files (MINOR only).
 A later pass should look at: KS-GROW with explicit constants (n_0(eps)); JOIN-PATTERN for a pattern on 6 vertices by
 Monte Carlo of the rank; Section 406 onward.
+
+
+## Audit pass 2026-12-08, run 121, second unit: Sections 406 to 411 (rounds 1541 to 1546: R584 RANK-DELETION / LOCAL, R585 AVG-DELETION, R586 SPLIT-PIVOT / XOR-AMPLIFY, R587 summary, R588 BIAS-COMPARE / C1429-FULL, R589 DIRECT-NULL)
+
+Audited version: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit edb4902 (the auditor commit of unit 1; research HEAD
+5632e25). Read completely. Interfaces reread: Section 395 (definition of r3, COUPLING-D), Section 363 statement of
+MIXED-PIVOT and Corollary 3.3 of the write-up (audited in run 116), Section 400.2 PARTIAL-VDC (run 120).
+
+Findings by statement:
+- 406.1 RANK-DELETION: OK. 406.2 LOCAL: OK. 406.3: experiment not rerun; last column checked for triangle parity.
+- 407.1 AVG-DELETION: OK; the proof gives the stronger form with E 2^(-rank) under the square root. 407.2: OK.
+  407.3: experiment not rerun; loss factors 2.44, 5.95 confirmed.
+- 408.1 SPLIT-PIVOT: OK (law of S2 given (S1, h); MIXED-PIVOT on the fixed block; constants). Planted sketch made
+  explicit: factor (1 - q'^2/2)^(-C(k,2)).
+- 408.2 XOR-AMPLIFY: the lemma for a fixed T and iid Bernoulli(rho) directions is OK. GAP in the 'In particular'
+  clause and in the reduction of 408.3: the law of (h, T) inside Psi is 'h uniform on S1, T = complement of S1', so
+  (a) XOR of copies independent given S1 is uniform on S1 again, (b) XOR of independent copies of (S1, h) needs the
+  intersection of the row sets (density (1 - q_1)^m) and the row set is never independent of the directions.
+  C1429 (independent T of density >= 1 - p, iid Bernoulli(rho) directions) is therefore not applicable.
+  Repaired by a direct argument (Markov twice): Psi >= eta implies E_(u uniform in F2^(S1)) 2^(-rank M_u[T,T]) >=
+  (eta/4) 2^(-r), r = ceil(2 ln(4/eta)/ln(1/(1 - q'^2/2))), for S1 in a set of probability >= eta/2. This is the
+  partitioned quantity of 410.3; the chain ends in C1430. Low impact: 410.3 / F289 already work with the partitioned
+  form and 411 supersedes the chain for the null side; the registry row R586 and the summary 409 still state the
+  reduction to C1429.
+- 408.3: citation remark (U^3 inverse over F2: Samorodnitsky; Green-Tao is for odd order), sources not read.
+- 408.4: experiment not rerun; the column ln(Psi)/N is consistent with the mean ranks.
+- 410.1 BIAS-COMPARE: OK (Bogolyubov quoted). 410.2 C1429-FULL: OK given the cited theorems. 410.3: MINOR
+  (BIAS-COMPARE not needed: rho = 1/2 on S1 already).
+- 411.1 DIRECT-NULL: OK given Kaufman-Lovett; MINOR: one direction only, 'equivalent' in the title and in the
+  registry row should be 'implied by'. 411.2: experiment not rerun; roots 0.86 to 0.88.
+
+Tests: python3 audits/scripts/audit_r1541_r1546_deletion.py (6 s; exact enumeration, n = 5, N = 10). Output (abridged):
+  B5 constants: (1+3q)^(3/2) = 2.44, (1+3q)^3 = 5.95; L_K/2 = 45, 114, 138; 411.2 roots 0.863, 0.859, 0.858, 0.865, 0.880
+  B3 LOCAL: 12 cases, max adv / P(E(K) meets W) = 0.865
+  B4 BIAS-COMPARE: identity Lambda_rho = E lambda^|w| holds (max error 4.1e-15, 8 cases); dim <= 2 max weight on 3000
+     random subspaces (violations 0)
+  B2 SPLIT-PIVOT: |bias_p P|^2 <= Psi for 4 cubics (max ratio 0.927); Corollary 3.3 on 24 fixed matrices: max ratio
+     1.000; q' = 0.1565, base = 0.98775, p/2 = 0.0677
+  B1 RANK-DELETION / AVG-DELETION: 4 cubics x k = 2, 3, 4: planted / RANK-DELETION bound 6.4e-2 to 2.0e-24;
+     planted / AVG-DELETION bound 0.169 to 0.735; |bias|^2 <= functional in all cases
+
+Not checked: experiments r1541 to r1546; the cited theorems; Sections 8 and 9 of
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md (row 26c-43), which repeat the reduction to C1429 and need the same note.
+
+Verdict: R586 reduction (408.2 / 408.3): second AI audit: gap repaired. R584, R585, R586 (SPLIT-PIVOT), R588, R589:
+second AI audit: no gap found (R588 C1429-FULL and R589 conditional on quoted theorems).
+A later pass should look at: write-up Sections 8, 9 against this note; the quoted theorems in the literature;
+Section 412 onward.

@@ -14802,10 +14802,14 @@ Let P be cubic, (S, h) as in SPARSE-VDC (S q-random, h uniform subset of S) and,
   E_K E 2^(-rank M_(h')[S',S']/2) <= E_K 2^(L_K/2) * E 2^(-rank M_h[S,S]/2).
 For triangle parity d_g = n - 2 and L_K <= k^2 n; the null functional is exp(-Theta(n^2)) (R575 gives exp(-0.000499 w^2) rigorously), so the planted functional is small whenever k^2 n << w^2, i.e. k << n^(1/2) up to constants; this is weaker than R575, which handles all k directly, and shows the limits of worst-case deletion.
 
+[Auditor note, run 121: OK. Checked: the cubic part of P_K on S' consists of the monomials of P avoiding E(K) (a monomial meeting E(K) loses degree when those coordinates are set to 1), so the planted matrix is sum over g in h' of C_g restricted to S' x S'; C_g is the adjacency matrix of the link graph of g (d_g edges), of rank <= 2 d_g; deleting a row and a column loses rank <= 2. For triangle parity L_K = C(k,2)(2 + 2(n - 2)) = k(k - 1)(n - 1) <= k^2 n. Exact enumeration for n = 5 (N = 10), four cubics, k = 2, 3, 4 (B1 of audits/scripts/audit_r1541_r1546_deletion.py): planted functional <= 2^(L_K/2) times the null one in all 12 cases (ratios 6e-2 to 2e-24), and |bias_p P|^2 <= null functional, |bias P_K|^2 <= planted functional.]
+
 ### 406.2 Lemma LOCAL (proved)
 If P depends only on the coordinates in W, then adv(P) <= P_K(E(K) cap W nonempty) <= |W| C(k,2)/N.
 Proof. The planted sample is x OR 1_(E(K)); on the event E(K) cap W = empty its restriction to W equals x restricted to W, which has the null law, and K is independent of x. Union bound over the C(k,2) edges of K, each in W with probability |W|/N. QED.
 So cubics concentrated on o(N/k^2) coordinates are harmless, whatever their structure.
+
+[Auditor note, run 121: OK. adv <= total variation between the restrictions to W, and each of the C(k,2) edges of a uniformly random K is a uniformly random coordinate. Exact check, n = 5, k = 2, 3, 12 polynomials (B3): adv <= P(E(K) meets W) always, largest ratio 0.865.]
 
 ### 406.3 Computation (experiments/s41/r1541_delete.py; 120 samples for the null functional, 8 cliques x 30 samples for the planted one)
 | cubic | n | k | null functional | planted functional | ratio | log2 of the worst-case factor E_K 2^(L_K/2) |
@@ -14817,6 +14821,8 @@ So cubics concentrated on o(N/k^2) coordinates are harmless, whatever their stru
 | triangle parity | 24 | 4 | 0.000120 | 0.000117 | 0.98 | 138.0 |
 | random cubic, density 3 | 24 | 4 | 0.00591 | 0.0112 | 1.89 | 66.1 |
 The planted functional exceeds the null one by at most a factor 1.9, while the worst-case factor is between 2^38 and 2^138 (F288).
+
+[Auditor note, run 121: the experiment r1541_delete.py was not rerun. The last column is right for triangle parity (L_K/2 = C(k,2)(n - 1) = 45, 114, 138).]
 
 ### 406.4 C1427
 For cubics P in the edge variables and k = n^delta with delta < 1/2:
@@ -14842,10 +14848,14 @@ where the left side is the planted sparse functional (S' = S - E(K), h' uniform 
 Proof. Couple the planted pair with the null pair used in Phi(D_K): take the same S and the same h (a uniform subset of S cap D_K = S'). The matrices agree, and the planted one is the null one with the rows and columns of S cap E(K) deleted, so rank M_h[S', S'] >= rank M_h[S, S] - 2 |S cap E(K)|. Hence the planted functional is at most E[2^(|S cap E(K)|) 2^(-rank M_h[S,S]/2)] <= (E 4^(|S cap E(K)|))^(1/2) (E 2^(-rank M_h[S,S]))^(1/2) <= (1 + 3q)^(C(k,2)/2) Phi(D_K)^(1/2), using |S cap E(K)| ~ Bin(C(k,2), q) and 2^(-rank) <= 2^(-rank/2). The bound on adv follows from PLANT-BIAS, SPARSE-VDC (d = 3) and Jensen. QED.
 Compared with RANK-DELETION (R584), no slice C_g of a deleted direction is ever subtracted: the planted problem is compared with a null problem whose directions avoid E(K) from the start, which is legitimate because PARTIAL-VDC allows any direction set.
 
+[Auditor note, run 121: OK. Checked: h uniform in S cap D_K = S' is exactly the planted direction law; the planted matrix is M_h[S', S'] with the same M_h (no slice of E(K) enters because h avoids E(K), and monomials meeting E(K) only matter through rows and columns of E(K), which are deleted); rank loss <= 2 |S cap E(K)|; E 4^(Bin(m, q)) = (1 + 3q)^m; Cauchy-Schwarz. The step 2^(-rank) <= 2^(-rank/2) is not needed: the proof gives the slightly stronger (1 + 3q)^(C(k,2)/2) (E 2^(-rank M_h[S,S]))^(1/2). adv: |bias P_K|^2 <= planted functional, fourth root and Jensen over K. Exact enumeration for n = 5, four cubics, k = 2, 3, 4 (B1): planted functional / bound between 0.17 and 0.74, and |bias P_K| <= (1 + 3q)^(C(k,2)/4) Phi(D_K)^(1/4) in all 12 cases. No gap found.]
+
 ### 407.2 Consequences
 (i) Triangle parity: the TRI-QUAD argument uses only directions inside V - K, so Phi(D_K) <= exp(-Omega(n^2)) and the loss (1 + 3q)^(C(k,2)/4) is harmless for every k = o(n): consistent with R575.
 (ii) Every cubic with E_K Phi(D_K) <= exp(-omega(k^2)) has vanishing planted advantage. For k = n^delta this asks for a null sparse rank of order larger than n^(2 delta) after removing a random set of C(k,2) directions.
 (iii) Remaining regime C1428: cubics of high r3 whose directional null functional is only exp(-O(k^2)). LOCAL (R584) removes those concentrated on o(N/k^2) coordinates.
+
+[Auditor note, run 121: (i) OK: in TRI-QUAD the entries of the row x column block are single direction bits h_(xz) with x, z outside K, and the blocks lie in V - K, so Phi(D_K) <= exp(-Omega((n - k)^2)); the loss 2^(O(k^2)) is harmless for k = o(n). (ii), (iii) are restatements; C1428 is a conjecture.]
 
 ### 407.3 Computation (experiments/s41/r1542_avgdel.py)
 | cubic | n | k | Phi(all) | E_K Phi(D_K) | ratio | (1 + 3q)^(C(k,2)/2) |
@@ -14857,6 +14867,8 @@ Compared with RANK-DELETION (R584), no slice C_g of a deleted direction is ever 
 | triangle parity | 24 | 4 | 4.26e-5 | 3.73e-5 | 0.87 | 5.9 |
 | random cubic, density 3 | 24 | 4 | 0.00872 | 0.00446 | 0.51 | 5.9 |
 Removing the directions in E(K) changes the null functional by a factor between 0.5 and 2 in all cases, and the proved loss factor is at most 5.9 here (against 2^38 to 2^138 for R584).
+
+[Auditor note, run 121: r1542_avgdel.py not rerun. Last column: (1 + 3q)^(3/2) = 2.44 and (1 + 3q)^3 = 5.95 at q = 2 e^(-2) (B5): agree.]
 
 ### 407.4 Write-up
 proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md Section 8 summarizes R578-R585 with constants.
@@ -14879,14 +14891,22 @@ Proof. COUPLING-D and Jensen: |bias_p P|^2 <= E_S |bias_unif P_S|^2. PARTIAL-VDC
 With q_1 = q_2 = p: q' = p/(1 - p) = 0.1565, base 1 - q'^2/2 = 0.98775, directions of density p/2 = 0.0677, rows and columns of density 1 - p = 0.865.
 Planted version: as in AVG-DELETION, take the directions in S1 - E(K) and the rows in S2 - E(K); the matrix is the null one with directions avoiding E(K), restricted to T - E(K), so Psi_K <= (planted loss) * Psi(D_K)-type functional with rank loss <= 2 |E(K)| = k(k - 1).
 
+[Auditor note, run 121: OK. Checked: S1 and S2 disjoint with the stated probabilities make S q-random; PARTIAL-VDC with directions in S1 (h uniform in F2^(S1)) on the free coordinates S; the rank of M_h[S, S] is at least that of the principal block on S2; given (S1, h), S2 is a q'-random subset of T = complement of S1 with q' = q_2/(1 - q_1), independent of (S1, h), and A = M_h[T, T] is an alternating matrix determined by (S1, h); Corollary 3.3 (MIXED-PIVOT, audited in run 116) gives the display. Numbers: q' = 0.1565, base 0.98775, p/2 = 0.0677 (B2). Exact enumeration, N = 10 (B2): |bias_p P|^2 <= Psi(P) for four cubics (largest ratio 0.93), and Corollary 3.3 on 24 fixed matrices. The planted sketch is right and can be made explicit: with directions uniform in S1 - E(K) and rows S2 - E(K) (a q'-random subset of T - E(K)), Psi_K <= (1 - q'^2/2)^(-C(k,2)) E (1 - q'^2/2)^(rank M_h[T, T]/2), h uniform in S1 - E(K). No gap found.]
+
 ### 408.2 Lemma XOR-AMPLIFY (proved)
 If h_1, ..., h_m are independent with iid Bernoulli(rho) coordinates and u = h_1 + ... + h_m, then u has iid Bernoulli(rho_m) coordinates, rho_m = (1 - (1 - 2 rho)^m)/2, and M_u = sum_i M_(h_i), so rank M_u[T,T] <= sum_i rank M_(h_i)[T,T] and P(rank M_u[T,T] <= m r) >= P(rank M_h[T,T] <= r)^m. In particular, if Psi(P) >= eta then (with r chosen so that (1 - q'^2/2)^(r/2) = eta/2) P(rank M_h[T,T] <= r) >= eta/2 and
   E_u 2^(-rank M_u[T,T]) >= (eta/2)^m 2^(-m r),
 a lower bound on a U^3-type quantity with directions of bias rho_m, which tends to 1/2 as m grows.
 
+[Auditor note, run 121: The lemma itself (first sentence, for a fixed T and independent h_i with iid Bernoulli(rho) coordinates) is OK. GAP in the 'In particular' clause and in the reduction of 408.3: in Psi(P) the pair (h, T) does not have that law. T is the complement of S1 and h is a uniform subset of S1; given T, the direction bits are Bernoulli(1/2) on the complement of T and 0 on T. (a) XOR of m copies that are independent given S1 is again uniform on S1: nothing is amplified and the result is not a vector of iid Bernoulli(rho_m) coordinates. (b) XOR of m independent copies of (S1, h) does have iid Bernoulli(rho_m) coordinates, but the common row set must be the intersection of the T_i, of density (1 - q_1)^m instead of 1 - p, and it is still disjoint from the union of the supports, so it is not 'chosen independently' as C1429 requires. So C1429 as stated cannot be applied to the output of SPLIT-PIVOT. Repair (auditor, complete): no amplification is needed. Write psi(S1) = E_h (1 - q'^2/2)^(rank M_h[T,T]/2), so Psi = E psi(S1). If Psi(P) >= eta then P_(S1)(psi(S1) >= eta/2) >= eta/2; for such S1, with r = ceil(2 ln(4/eta)/ln(1/(1 - q'^2/2))) (about 162.3 ln(4/eta) at q_1 = q_2 = p), psi(S1) <= P_h(rank M_h[T,T] <= r) + eta/4, hence P_h(rank <= r) >= eta/4 and
+  E_(u uniform in F2^(S1)) 2^(-rank M_u[T, T]) >= (eta/4) 2^(-r).
+The left side is the partial U^3 quantity E_(u in F2^(S1), x, y in F2^T) (-1)^(T_P(u, x, y)) of Section 410.3, so the correct target of the chain is C1430 (directions uniform on S1, rows on the complement), which the author reaches in round 1545 (F289). Verdict for the reduction of 408.3 as printed: second AI audit: gap repaired (by replacing C1429 with the partitioned statement); see also Section 411, which makes the chain unnecessary for the null side.]
+
 ### 408.3 C1429 (biased-direction U^3 inverse) and the reduction
 C1429: for every eta > 0 and rho in (0, 1/2] there is c(eta, rho) such that every cubic P with E_(u ~ Bernoulli(rho)^N) 2^(-rank M_u[T,T]) >= eta, for a set T of density >= 1 - p chosen independently, has r3(P) <= c(eta, rho). For rho = 1/2 and T = all coordinates the left side is ||(-1)^P||_(U^3)^8 and C1429 is the F2 U^3 inverse theorem (Green-Tao 2008, Samorodnitsky 2007) combined with the standard step from a correlated quadratic phase to bounded r3 for cubics.
 Reduction: SPLIT-PIVOT and XOR-AMPLIFY turn a large null bias into a large biased-direction U^3 quantity; C1429 then gives bounded r3, where LOW-R3 and QUAD-THM apply. A quantitative form of C1429 robust to removing the C(k,2) directions of E(K) (R585) would give the cubic case of C1373.
+
+[Auditor note, run 121: see the note after 408.2: the hypothesis of C1429 ('T of density >= 1 - p chosen independently', iid Bernoulli(rho) directions on all coordinates) is not the situation produced by SPLIT-PIVOT, so 'C1429 then gives bounded r3' does not follow. The identity 'for rho = 1/2 and T = all coordinates the left side is ||(-1)^P||_(U^3)^8' is right for a cubic. Citation: as far as the auditor knows, the inverse theorem for U^3 over F2^n is due to Samorodnitsky (2007); Green and Tao (2008) treat groups of odd order. Neither source was read in this run. C1429 is a conjecture, not tested.]
 
 ### 408.4 Computation (experiments/s41/r1543_split.py, 60 samples)
 | cubic | n | N | mean rank M_h[T,T] | rank/N | Psi | sparse functional (R574) | ln(Psi)/N |
@@ -14900,6 +14920,8 @@ Reduction: SPLIT-PIVOT and XOR-AMPLIFY turn a large null bias into a large biase
 | triangle parity | 24 | 276 | 199.4 | 0.722 | 0.294 | 2.0e-5 | -0.00443 |
 | random cubic, density 3 | 24 | 276 | 132.0 | 0.478 | 0.447 | 0.00695 | -0.00292 |
 The dense-block rank is a constant fraction of N (0.47-0.72), so Psi decays like exp(-c N) with c of about 0.003-0.0045; the bound is much weaker than the sparse functional at these sizes but has the structural form of a dense U^3-type quantity.
+
+[Auditor note, run 121: r1543_split.py not rerun. Consistency: ln(Psi)/N of the table is at least (rank/N)(1/2) ln(0.98775) = -0.00616 rank/N, i.e. -0.0033, -0.0030, -0.0038, -0.0029, -0.0042, -0.0030, -0.0044, -0.0029 for the eight rows at the mean rank (Jensen), in agreement with the last column.]
 
 ### 408.5 Referee self-criticism
 1. MIXED-PIVOT keeps only a q'^2 = 0.0245 fraction of the rank, so SPLIT-PIVOT is numerically poor; it is a structural reduction.
@@ -14931,6 +14953,8 @@ Status: PENDING AUDIT (documentation result).
 2. Join patterns K_2 join G_1: exp(-c_H n) with depth |H| - 3 (R582).
 3. General cubics: planted half reduced to a null statement at loss 2^(O(k^2)) (R585); null half reduced to a dense-block, sparse-direction functional (R586) and then to C1429.
 
+[Auditor note, run 121: item 3 inherits the note after 408.2: the null half is reduced to the partitioned statement C1430 (not to C1429), and by Section 411 to the null half of C1417. In 409.1, row 1540: 'random cubics have no MM witness' means none beyond size (3 log2 N)^(1/4) for dense ones (note after 405.3).]
+
 ### 409.3 What remains
 C1429 (biased-direction U^3 inverse; the uniform case is known), C1420/C1422 (exponent 2 for the 4-clique parity), C1425 (all fixed patterns), and for C1373 at degree n^(c delta) the barrier F275/F285: no depth-reducing structure exists for general polynomials.
 
@@ -14955,14 +14979,20 @@ and Lambda_(1/2) = P_(x,y)(w(x, y) = 0). If Lambda_rho >= eta then
   Lambda_(1/2) >= (eta/2) 2^(-8 L - 16/eta^2),   L = ceil(ln(4/eta)/ln(1/lambda)).
 Proof. 2^(-rank A) = E_(x,y) (-1)^(x^T A y) for an alternating (indeed any) matrix A, and x^T M_u y = sum_g u_g T_P(g, x, y); averaging over u with independent Bernoulli(rho) coordinates gives prod_g (1 - 2 rho w_g) = lambda^(|w|). For fixed x the map y -> w(x, y) is linear with image W_x, and w(x, y) is uniform on W_x. Let phi(x) = E_y lambda^(|w(x,y)|); by Markov P_x(phi(x) >= eta/2) >= eta/2. For such x, P_y(|w(x,y)| <= L) >= eta/2 - lambda^(L+1) >= eta/4, so A_x = {w in W_x : |w| <= L} has density >= eta/4 in W_x. By Bogolyubov, A_x + A_x + A_x + A_x contains a subspace V of W_x of codimension <= 16/eta^2 in W_x; every vector of V has weight <= 4L, and a subspace all of whose vectors have weight <= 4L has support of size <= 8L (the average weight over V is |supp V|/2), hence dimension <= 8L. So dim W_x <= 8L + 16/eta^2 and P_y(w(x,y) = 0) = 2^(-dim W_x). Averaging over x gives the claim. QED.
 
+[Auditor note, run 121: OK. Checked: 2^(-rank A) = E_(x,y) (-1)^(x^T A y) for any matrix; x^T M_u y = sum_g u_g T_P(g, x, y) with T_P the symmetric coefficient tensor; the average over u is lambda^(|w(x,y)|); Markov on phi (phi <= 1); lambda^(L+1) <= eta/4 by the choice of L; Bogolyubov inside W_x (density alpha = eta/4, codimension <= alpha^(-2) = 16/eta^2; quoted, standard); a subspace V with all weights <= 4L has |supp V|/2 = average weight <= 4L, so dim V <= |supp V| <= 8L. Exact check of the identity for 8 random (P, D, T, rho) with N = 10 and of the weight argument on 3000 random subspaces (B4). The final bound is far too small to test numerically. The lemma requires rho < 1/2 only for lambda > 0; at rho = 1/2 it is an identity. No gap found.]
+
 ### 410.2 Theorem C1429-FULL (proved from cited theorems)
 If D = T = all coordinates and E_(u ~ Bernoulli(rho)) 2^(-rank M_u) >= eta, then r3(P) <= c(eta, rho).
 Proof. By BIAS-COMPARE, ||(-1)^P||_(U^3)^8 = E_(u uniform) 2^(-rank M_u) = Lambda_(1/2) >= eta1(eta, rho) > 0 (for a cubic, D_(h1) D_(h2) D_(h3) P = T_P(h1, h2, h3) is constant). The U^3 inverse theorem over F2 (Green-Tao 2008; Samorodnitsky 2007) gives a quadratic q with |E (-1)^(P + q)| >= eps(eta1) > 0. Kaufman-Lovett gives P + q = Phi(G_1, ..., G_c) with deg G_i <= 2 and c = c(eps), so r3(P) <= c + 1 (add q). QED.
+
+[Auditor note, run 121: OK as a deduction from the two cited theorems (U^3 inverse over F2, Kaufman-Lovett), which were not read by the auditor. For a cubic, E_(u uniform) 2^(-rank M_u) = E_(u,x,y) (-1)^(T_P(u,x,y)) = ||(-1)^P||_(U^3)^8, and r3 (Section 395: least c with P = Phi(G_1, ..., G_c), deg G_i <= 2) is at most c + 1 by definition. Citation remark as in the note after 408.3.]
 
 ### 410.3 The partitioned case and C1430
 SPLIT-PIVOT produces D = S1 and T = complement of S1 (S1 of density p). BIAS-COMPARE (with D = S1, rows T) turns Psi(P) >= eta (for a set of S1 of probability >= eta/2) into a lower bound on
   Lambda_(1/2)(S1) = E_(u in F2^(S1), x, y in F2^T) (-1)^(T_P(u, x, y)) = bias of the polarized cubic Q_(S1,T)(u, x, y),
 the partial U^3 norm ||(-1)^P||_(U(S1, T, T))^8. Kaufman-Lovett gives r3(Q_(S1,T)) <= c. C1430: if bias(Q_(S1,T)) >= eta for a set of S1 (random of density p) of probability >= eta, then r3(P) <= c(eta). Together with LOW-R3, SPLIT-PIVOT, BIAS-COMPARE and AVG-DELETION, C1430 gives the cubic case of C1373. F289 records why the full-coordinate theorem does not apply directly.
+
+[Auditor note, run 121: MINOR: BIAS-COMPARE is not needed here. Given S1, the direction h of SPLIT-PIVOT is already uniform on F2^(S1) (rho = 1/2 on D = S1), so Psi(P) >= eta gives Lambda_(1/2)(S1) >= (eta/4) 2^(-r) directly for a set of S1 of probability >= eta/2 (auditor repair after 408.2). 'S1 of density p' is the choice q_1 = p. The polarized cubic Q_(S1,T)(u, x, y) = T_P(u, x, y) is trilinear, Kaufman-Lovett applies to it; C1430 is a conjecture (superseded in Section 411).]
 
 ### 410.4 Referee self-criticism
 1. The constants in BIAS-COMPARE (2^(-16/eta^2)) and in the cited inverse theorems are poor; the reduction is qualitative.
@@ -14979,6 +15009,8 @@ Status: PENDING AUDIT.
 Let P be cubic and |bias_p P| >= eps. By COUPLING-D, E_S |bias_unif(P_S)| >= eps, so P_S(|bias_unif(P_S)| >= eps/2) >= eps/2. Kaufman-Lovett (FOCS 2008) applied to the cubic P_S on F2^S gives r3(P_S) <= c_KL(eps/2) for these S. Conversely, if r3(P_S) <= c for many S nothing forces |bias_unif(P_S)| to be large, so the lemma is one-directional; for the reduction only this direction is needed: if every cubic with r3(P) > R(c, eta) satisfies P_S(r3(P_S) <= c) < eta (null half of C1417), then every such P has |bias_p P| < max(2 eta, 2 eps) with c = c_KL(eps/2), and LOW-R3 handles r3(P) <= R. QED.
 So SPLIT-PIVOT (R586) and BIAS-COMPARE / C1429-FULL (R588) remain valid but are not needed for the null side; C1430 is superseded by the null half of C1417.
 
+[Auditor note, run 121: OK. If |bias_p P| >= e' := max(2 eta, 2 eps), Markov gives P_S(|bias_unif P_S| >= e'/2) >= e'/2 >= eta, and e'/2 >= eps/2, so r3(P_S) <= c_KL(eps/2) on that event (Kaufman-Lovett, constants independent of the number of variables; quoted, not read), contradicting P_S(r3(P_S) <= c) < eta. MINOR: the proof gives one direction only (null half of C1417 implies the null side of the cubic case), as the text says; the word 'equivalent' in the title of this section and in the registry row R589 should read 'implied by'.]
+
 ### 411.2 Computation (experiments/s41/r1546_restrict.py; N = 60, 150 restrictions each, |S| <= 22)
 | cubic | r3 upper bound | E_S |bias_unif(P_S)| |
 |---|---|---|
@@ -14989,6 +15021,8 @@ So SPLIT-PIVOT (R586) and BIAS-COMPARE / C1429-FULL (R588) remain valid but are 
 | sum_(i<16) x_i Q_i | 32 | 0.1294 |
 | random cubic, density 3 (Section 395.5, N = 60) | high | 0.5347 |
 The restricted bias decays like 0.88^R for these low-rank sums (each term survives with probability q and then contributes a factor of about 1/2 when its restricted quadratic has positive rank). The sparse random cubic has larger restricted bias at N = 60 only because about q^3 * 3N = 3.6 of its monomials survive a restriction; asymptotically its restriction has linear r3. The runs for a dense random cubic exceeded the time limit and are not reported.
+
+[Auditor note, run 121: r1546_restrict.py not rerun. The R-th roots of the table are 0.863, 0.859, 0.858, 0.865, 0.880 (B5), consistent with 'about 0.88^R'. r3 upper bounds 2R are right for sum of R products x_i Q_i.]
 
 ### 411.3 Referee self-criticism
 1. The reduction is clean but moves all difficulty into the null half of C1417, for which no argument exists; F290 shows the obvious union approach fails.
@@ -15030,3 +15064,12 @@ For a general cubic choose a random set A of pivot coordinates of density alpha.
 2. The union bound over 2^R combinations forces r >= C R/q^2; a sharper argument (e.g. rank of a random restriction of a rank-independent family as a whole) would remove this.
 3. The remainder terms with two or three pivot coordinates are the real obstacle in C1431; the proof of PIVOT-SUM uses the absence of x_A-cubic terms in an essential way (the inner expectation over x must be of a quadratic).
 
+
+
+## Auditor revision (2026-12-08, second AI audit, run 121, second unit: Sections 406 to 411, rounds 1541 to 1546)
+
+Scope: Sections 406 (R584 RANK-DELETION, LOCAL), 407 (R585 AVG-DELETION), 408 (R586 SPLIT-PIVOT, XOR-AMPLIFY, C1429), 409 (R587 summary), 410 (R588 BIAS-COMPARE, C1429-FULL), 411 (R589 DIRECT-NULL). Sixteen annotations '[Auditor note, run 121: ...]' inserted after the subsections; no original text was changed or deleted.
+1. GAP, repaired (408.2 'In particular' and the reduction of 408.3): SPLIT-PIVOT produces directions h uniform on S1 and rows T = complement of S1, not iid Bernoulli(rho) directions with an independent row set; XOR-AMPLIFY does not change this (copies independent given S1 stay uniform on S1; fully independent copies need the intersection of the row sets, of density (1 - q_1)^m). C1429 as stated does not apply to the output of SPLIT-PIVOT. Repair: Psi(P) >= eta implies, for a set of S1 of probability >= eta/2, E_(u uniform in F2^(S1)) 2^(-rank M_u[T,T]) >= (eta/4) 2^(-r) with r = ceil(2 ln(4/eta)/ln(1/(1 - q'^2/2))); this is the partitioned quantity of 410.3, so the chain ends in C1430, not C1429, and needs neither XOR-AMPLIFY nor BIAS-COMPARE. The author's later sections (410.3, F289, 411) are consistent with this.
+2. No gap found in RANK-DELETION, LOCAL, AVG-DELETION, SPLIT-PIVOT, BIAS-COMPARE, DIRECT-NULL; C1429-FULL and DIRECT-NULL are conditional on quoted theorems (U^3 inverse over F2, Kaufman-Lovett, Bogolyubov) that the auditor did not read.
+3. MINOR: 'equivalent' in the title of Section 411 should be 'implied by' (one direction is proved); attribution of the F2 U^3 inverse theorem to be checked (Samorodnitsky 2007 for F2); AVG-DELETION holds with E 2^(-rank) in place of Phi(D_K).
+Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 121, second unit), audits/scripts/audit_r1541_r1546_deletion.py.
