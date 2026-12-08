@@ -14584,3 +14584,36 @@ Exponent 2 (C1420) needs free graphs with 4-cycles, whose conditioned polynomial
 2. Exponent 3/2 is the ceiling of the method (F283); the observed decay is exp(-Theta(n^2)).
 3. The balanced partition is shown to exist by a union bound only for q >= 1510; smaller q need a direct check, which is irrelevant here since the bound is vacuous there anyway.
 
+
+
+## Section 402 (round 1537, item 96 round 3/10): s-clique parity for every fixed s: conditioning on all but one star reduces the van der Corput depth from C(s,2) - 2 to s - 3, giving adv <= exp(-c_s (n - k)); for the clique family the reachable degree becomes Theta((log n)^2) given a disjoint-clique lemma (R580, KS-STAR and BIASED-SZ; F284; C1423, C1424)
+
+Status: PENDING AUDIT.
+
+### 402.1 Lemma BIASED-SZ (proved)
+Let f be a nonzero multilinear polynomial over F2 of degree D in independent bits u_1, ..., u_m with P(u_i = 1) in [p, 1 - p]. Then P(f(u) = 1) >= p^D.
+Proof by induction on m. Write f = u_m g + g0 with g, g0 not depending on u_m. If g = 0 apply induction to g0 (degree <= D). Otherwise g is nonzero of degree <= D - 1; for each value of the other bits, f takes the values g0 and g0 + g as u_m is 0 or 1, so f = 1 for at least one value of u_m whenever g = 1; hence P(f = 1) >= min(p, 1 - p) P(g = 1) >= p p^(D-1). QED.
+
+### 402.2 Theorem KS-STAR (proved for fixed s >= 4)
+Let Q_s be the s-clique parity. Choose x outside K and a partition of V - K - x into A, B, C of size w = floor((n - k - 1)/3).
+Step 1 (COUPLING-D, PLANT-BIAS) as in Section 400.4.
+Step 2 (CONDITION): free variables z_a = y_(xa) (a in A cup B cup C, xa in S'). An s-clique containing x has s - 1 free edges if all its other vertices are free leaves, fewer otherwise; so the conditioned polynomial F has degree s - 1 with top part sum over (s - 1)-sets L of free leaves of prod_(a in L) z_a times prod over pairs in L of Gamma, where Gamma_ab = y_ab (ab in S') is iid Bernoulli(p): the induced K_(s-1) parity of Gamma.
+Step 3 (PARTIAL-VDC iterated s - 3 times, directions h_1, ..., h_(s-3) uniform on the free variables in C): |bias_unif F|^(2^(s-3)) <= E_h 2^(-rank M_h/2), and by DET-ENTRY (R576) for a in A, b in B:
+  M_h(a, b) = Gamma_ab kappa(a, b),   kappa(a, b) = sum over (s-3)-subsets U of C_x forming a Gamma-clique inside N_Gamma(a) cap N_Gamma(b) of det_F2 [h_j(u)]_(u in U, j <= s-3).
+Step 4: kappa depends on the A-C, B-C, C-C variables and h; the mask (Gamma_ab) on A x B is independent of it; given kappa the rows a are independent with iid Bernoulli(p) entries on K_a = {b : kappa(a, b) = 1}; RANDOM-RANK-MASKED (Section 400.3) applies.
+Step 5 (row supports): fix a. As a function of the bits [u in N(b)] (u in C, independent over b and of everything on the a side), kappa(a, b) is a polynomial f_a of degree s - 3 whose coefficients are det[h(U)] over the (s-3)-cliques U of Gamma inside N(a) cap C_x. If f_a is nonzero, BIASED-SZ gives P(kappa(a, b) = 1) >= p^(s-3) independently over b, so |K_a| >= Bin(|B_x|, p^(s-3)) stochastically. f_a is nonzero as soon as some (s-3)-clique U of Gamma[C] lies in N(a) cap C_x and has det[h(U)] = 1. By the Janson inequality (fixed s), Gamma[C] contains m >= w/(2(s-3)) vertex-disjoint (s-3)-cliques Q_1, ..., Q_m outside an event of probability exp(-Omega_s(w^2)) (greedy extraction while w/2 vertices remain; union bound over the 2^w remaining sets). For each i, independently, Q_i lies in N(a) cap C_x and has det = 1 with probability >= (2p^2)^(s-3) prod_(i >= 1)(1 - 2^(-i)) >= 0.288 (2p^2)^(s-3). So P(f_a = 0) <= (1 - 0.288 (2p^2)^(s-3))^m = exp(-Omega_s(w)).
+Bound. With r rows, c_0 columns and c_1 = p^(s-3) c_0/2, t = min(r, c_1)/2, all of the size, Chernoff, Janson, f_a and RANDOM-RANK-MASKED failure terms are exp(-Omega_s(w)) or smaller, and the main term is 2^(-t/2) with t of order p^(s-2) w. Hence
+  |bias|^(2^(s-3)) <= exp(-Omega_s(w)),   adv(Q_s) <= exp(-c_s (n - k)),   c_s of order (ln 2) p^(s-2) / (3 * 2^(s-1)) = Theta((p/2)^(s-2)).
+For s = 4 this is K4-STAR (R578). QED.
+
+### 402.3 Degree growth and F275
+SPARSE-VDC applied directly needs 2^(C(s,2) - 2) <= rank <= N, so the s-clique parity (degree d = C(s,2)) is reachable only for d of order log N (F275). After star conditioning the depth is s - 3 = about (2d)^(1/2), and the bound stays nontrivial while (2/p)^s = (2 e^2)^s is small compared with w, i.e. s <= ln n / ln(2 e^2) = ln n / 2.69, provided the disjoint-clique step holds for growing clique size:
+C1423: for j <= (1 - eps) log_(1/p) w, G(w, p) contains at least w/(2j) vertex-disjoint copies of K_j outside an event of probability exp(-w^(1 - o(1))).
+Given C1423, the s-clique parity with s up to (1 - o(1)) ln n / 2.69 has adv <= exp(-n^(1 - o(1)) (p/2)^s) = o(1), i.e. the clique family is handled up to degree d = C(s,2) = Theta((log n)^2), beyond the Theta(log n) of F275. C1373 asks for degree n^(c delta) and for all polynomials, so this is a family-specific improvement only.
+C1424 (general depth reduction): for every polynomial P of degree d, a conditioning (fixing all but a structured set of variables) after which P has degree O(d^(1/2)) in the free variables while the derivative matrix keeps rank Omega(n^(1 - o(1))). The clique family satisfies it with free variables a star.
+
+### 402.4 Referee self-criticism
+1. Constants for s >= 5 were not evaluated numerically; c_s = Theta((p/2)^(s-2)) is very small (about 4e-4 for s = 5 before the factor 1/3), so the thresholds are astronomically large.
+2. The growing-s statement depends on C1423, which needs a Janson-type estimate uniform in j; this is standard in spirit but not written out.
+3. The improvement is specific to clique parities, whose monomials restricted to a star are again cliques; C1424 for general polynomials is not supported by any argument yet.
+

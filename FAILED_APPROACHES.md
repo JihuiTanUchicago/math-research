@@ -1775,3 +1775,6 @@ K4-STAR (R578) frees only the n - 1 star variables at one vertex, so rank <= n a
 
 ## F283 (round 1536): C4-free free graphs cap the 4-clique exponent at 3/2
 In K4-PLANE (R579) the conditioned polynomial is cubic only because the free graph spans at most 3 edges on any 4 vertices; for a bipartite free graph this means C4-free, so it has O(n^(3/2)) edges (Kovari-Sos-Turan), and the number of free variables bounds the rank. Hence the conditioning route gives at most exp(-c n^(3/2)) for the 4-clique parity; exponent 2 (C1420) requires a free set with quartic terms in the conditioned polynomial.
+
+## F284 (round 1537): cubic conditioning for s-clique parity with s >= 5
+Making the conditioned polynomial cubic requires a free graph in which every s vertices span at most 3 free edges. For s >= 8 this forbids a free matching of size 4, so the free graph has O(1) edges outside a bounded vertex cover, and the rank (hence the rate) is O(n). Cubic conditioning therefore does not generalize; R580 instead accepts degree s - 1 in the free variables (a star) and pays 2^(s-3) in the exponent.

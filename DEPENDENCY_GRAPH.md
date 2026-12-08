@@ -1053,3 +1053,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1534: R568-R576 -> R577 (item 95 summary, write-up Section 7)
 - Round 1535: R573 (COUPLING-D) + CONDITION + PARTIAL-VDC + RANDOM-RANK-MASKED (from R575) -> R578 K4-STAR; F282
 - Round 1536: R578 (K4-STAR blocks) + projective plane incidence (C4-free) -> R579 K4-PLANE; F283
+- Round 1537: R578 + iterated PARTIAL-VDC + BIASED-SZ + Janson -> R580 KS-STAR; C1423 -> degree Theta((log n)^2) for the clique family

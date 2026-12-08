@@ -961,3 +961,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1535: no new external references (girth-5 graphs with order n^(3/2) edges, e.g. from incidence structures of projective planes, are classical extremal graph theory; not used in a proof yet).
 
 - Round 1536: used the projective plane PG(2, q) (q prime; q^2 + q + 1 points and lines, q + 1 points per line, two lines meeting in exactly one point), whose incidence graph is C4-free, and the Kovari-Sos-Turan bound O(n^(3/2)) for C4-free bipartite graphs (T. Kovari, V. T. Sos, P. Turan, On a problem of K. Zarankiewicz, Colloquium Mathematicum 3 (1954)).
+
+- Round 1537: Janson inequality (S. Janson, T. Luczak, A. Rucinski, Random Graphs, Wiley 2000, Theorem 2.14 and Chapter 2): for fixed j and constant p, P(G(m, p) has no K_j) <= exp(-Omega(m^2)); used in R580 for fixed s. The biased Schwartz-Zippel bound (a nonzero F2 polynomial of degree D is nonzero with probability >= min(p, 1 - p)^D under independent bits) is proved inline by induction.
