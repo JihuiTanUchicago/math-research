@@ -5,6 +5,7 @@ A2: BLOCK-ARANK 2^(-arank) = 1/8 + (7/8) 4^(-rho), exact, random blocks (indepen
 A3: auditor lemma DROP: arank - 3|D| <= arank_S <= arank for S = complement of D (random cubics).
 A4: the one-variable inequality of 449.2: analytic part (Bernoulli) for q <= 0.62 and a monotone-cell
     verification on [0.62, 0.70]; where the inequality first fails (F324).
+A5 (Section 451, R628): BIASED-ARANK identity and its upper bound, exact rationals; monomial value 1 - 3 q^3/8.
 Reusable: Qmats(mons, N), arank2(mons, N, S) = 2^(-arank_S) as a Fraction."""
 import itertools, random, math
 from fractions import Fraction as F
@@ -110,4 +111,36 @@ def A4():
     q = 0.70
     while all(g(rho, q) >= kap(q)*A(rho) for rho in range(2, 200)) and g(400, q) >= 3*kap(q)*0.999999: q += 0.0001
     print("A4 the matching bound first fails near q = %.4f (rho = %d)" % (q, min(r for r in range(2, 200) if g(r, q) < kap(q)*A(r))))
-A1(); A2(); A3(); A4()
+def A5():
+    n = 0; strict = 0
+    for trial in range(30):
+        N = rnd.randint(3, 5); q = F(rnd.choice((3, 7)), 10)
+        mons = [t for t in itertools.combinations(range(N), 3) if rnd.random() < 0.5] if trial else [(0, 1, 2)]
+        if trial == 0: N = 3
+        Q = Qmats(mons, N)
+        lhs = F(0)
+        for sm in range(1 << N):
+            S = [g for g in range(N) if sm >> g & 1]
+            lhs += q**len(S) * (1 - q)**(N - len(S)) * direct(mons, N, S)
+        th = (q/4)/(1 - 3*q/4); mid = F(0); ub = F(0)
+        for x in range(1 << N):
+            for y in range(1 << N):
+                supp = x | y; k = bin(supp).count("1")
+                wgt = (q/4)**k * (1 - 3*q/4)**(N - k)
+                w = [0]*N
+                for g in range(N):
+                    t = 0
+                    for u in range(N):
+                        if x >> u & 1: t ^= bin(Q[g][u] & y).count("1") & 1
+                    w[g] = t
+                if any(w[v] for v in range(N) if supp >> v & 1): continue
+                ub += wgt
+                f = F(1)
+                for v in range(N):
+                    if not supp >> v & 1 and w[v]: f *= 1 - th
+                mid += wgt * f
+        assert lhs == mid <= ub
+        if trial == 0: assert ub == 1 - F(3, 8)*q**3 and lhs == 1 - F(21, 32)*q**3
+        n += 1; strict += mid < ub
+    print("A5 BIASED-ARANK: %d cases (N = 3..5), E_S 2^(-arank_S) = weighted product formula exactly, <= support bound (strict in %d); monomial: bound 1 - 3q^3/8, exact 1 - 21q^3/32" % (n, strict))
+A1(); A2(); A3(); A4(); A5()

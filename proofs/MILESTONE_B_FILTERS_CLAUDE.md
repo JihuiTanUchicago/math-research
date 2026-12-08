@@ -16478,6 +16478,8 @@ External to the document: R574 (SPARSE-VDC in degree 4, p-biased, with the plant
 ### 450.3 F325
 Three loosely stated points of the registry (ranges in R619, the order of Markov and the power m in R618, the condition c < tau/2 in R620) are written out; none changes the argument.
 
+[Auditor note, run 127: proofs/S4_CHAIN_CLAUDE.md audited completely in this run (see its Auditor revision and audits/AUDIT_S4_CHAIN_CLAUDE.md): second AI audit: no gap found, conditional on R574 (degree-4 SPARSE-VDC with its planted form) and R575 as registered; four MINOR precisions. 450.2 is accurate: every other step is proved in the document.]
+
 ### 450.4 Referee self-criticism
 1. A consolidation written by the author of the chain is not an independent check; it lowers the cost of an audit but does not replace it.
 2. The constants are given only by their order of choice, not numerically; c(p) at p = e^-2 is extremely small.
@@ -16497,6 +16499,8 @@ Exact check (experiments/s41/r1586_biased.py): 46 cases (N = 3..6, random cubics
 
 ### 451.2 C1460 and the relation to C1458
 C1460: there is c(q) > 0 with P_(x1, y1)(T(x1, y1, e_v) = 0 for all v in supp(x1) u supp(y1)) <= 2^(-c(q) arank(T)) for every cubic. By 451.1, C1460 implies C1458 and hence (with LOW-R3) the cubic case of C1373. For the diagonal cubic both sides are explicit; for a single monomial on {1,2,3} the left side equals 1 - (probability that the supports cover two coordinates of the monomial and the pair product is 1), consistent with R624.
+
+[Auditor note, run 127: 451.1 OK. Given (x1, y1), the coordinates with a nonzero pair are in S and the others are in S independently with probability theta = (q/4)/(1 - 3q/4); w_g is a function of (x1, y1), so the conditional probability of the event is the displayed product (the remark that w_g does not involve x1_g, y1_g is true and not needed). Test A5: 30 cases, exact rationals, equality with the product formula and the upper bound (strict in 19). For a single monomial the support bound is 1 - 3 q^3/8 (all three pairs nonzero and not all equal: 24 of 64 configurations) against the exact 1 - 21 q^3/32; the sentence of 451.2 about the monomial should read so. 451.2: 'C1460 implies C1458' OK; 'and hence (with LOW-R3) the cubic case of C1373' has the OPEN GAP of 447.3 (note of this run after 447.4).]
 
 ### 451.3 F326
 The pivot argument proves the bilinear analogue but not C1460, because low-rank slices form a determinantal variety (F326).

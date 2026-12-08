@@ -64,6 +64,7 @@ and E phi^m <= P_(Lambda,K)(Y > 2^(-t)) + (3 * 2^(-t))^m + exp(-c1 m^2). It rema
 Let T be the set of triples (u, R, C1) with eps1 m <= |u| <= (1 + eps) p m and |R|, |C1| >= (1 - eps) q m, where 0 < eps1 < p/2 and eps < 1/4. By Chernoff bounds for the binomial sizes |u| ~ Bin(m, p), |R|, |C1| ~ Bin(m, q), P((u, R, C1) not in T) <= 3 exp(-c m) <= 2^(-t)/2 once gamma is small enough. Hence Y <= 2^(-t)/2 + 1[some triple in T is bad], and
   P_(Lambda,K)(Y > 2^(-t)) <= sum over triples in T of P_(Lambda,K)(triple bad) <= 2^(3m) max over T of P_(Lambda,K)(triple bad).
 Fix a triple in T. Row a in R of Q_u[R, C1] equals X_a K[u, C1] with X_a = (Lambda_ad [ad in S])_(d in u). The entries Lambda_ad [ad in S] are iid Bernoulli(q/2) (Lambda uniform on S_AD, S Bernoulli(q)), independent across rows a, and independent of K[u, C1], whose entries y_(d,b) [bd in S] are iid Bernoulli(q/2) = Bernoulli(p). The triple is bad if more than |R| - c0 m rows are light (weight < c0 m). Choosing any t1 = min(|R| - c0 m, |u|) of the light rows (at most 2^m choices), it suffices to bound the probability that t1 given rows of X K[u, C1] are all light.
+[Auditor note, run 127: Step 6 OK. The upper bound |u| <= (1 + eps) p m in the definition of T is not used later. t1 >= min((1 - eps) q - c0, eps1) m is of order m once c0 < (1 - eps) q, and t1 <= |u| = j as the Lemma requires; a bad triple has more than |R| - c0 m >= t1 light rows, so some t1-subset of R (at most 2^m subsets) consists of light rows.]
 
 ## Step 7. BILINEAR-LIGHT (R620)
 
@@ -72,6 +73,7 @@ Lemma. Let X be t1 x j (t1 <= j) with iid Bernoulli(alpha) entries and Y be j x 
 which is exp(-c m^2) once H(tau) < (1 - eps2) log2(1/(1 - beta))/2, i.e. tau small depending on beta = p, and then c0 small depending on tau (the light threshold c0 m = c s with s = |C1| of order m).
 (Exact checks: r1577_bilinear.py.)
 Apply with X = the t1 chosen rows (t1 x |u|), Y = K[u, C1] (|u| x |C1|), alpha = q/2, beta = p, s = |C1|: P(triple bad) <= 2^m exp(-c m^2) = exp(-c m^2) on T.
+[Auditor note, run 127: Step 7 OK with three precisions. (1) The ball bound |Ball_(t1)(tau t1)| <= 2^(H(tau) t1) needs tau <= 1/2. (2) RANDOM-RANK as registered (write-up 7.4) is P(rank < t) <= 2^r (1 - p)^((c - t)(r - t)); here it gives 2^(t1) (1 - alpha)^(eps2 t1 (j - (1 - eps2) t1)) <= 2^(t1) (1 - alpha)^(eps2^2 t1^2), and the prefactor 2^(t1) is absorbed (alpha = q/2 = p <= 1/2 as RANDOM-RANK requires). (3) 'at least s/2 columns' is in fact 'more than s - c s/tau > s/2 columns'; the union over the set of such columns costs 2^s, as written. The condition actually needed is H(tau) < (1 - eps2) log2(1/(1 - beta)); the text asks for half of it, which is stronger and harmless.]
 
 ## Step 8. Assembling the constants
 
@@ -80,6 +82,7 @@ Order of choices: p fixed; tau from Step 7 (depending on p); c0 from Step 7 (dep
 ## Step 9. Planted version (R615)
 
 With K planted (|K| = k <= n/8, independent of the partition), the edges inside K are forced present and the cross edges inside K are not free. Delete from F the rows (a,c) with a in K or c in K and the columns (b,d) with b in K or d in K. Every remaining entry involves only G_L[a,b], G_R[c,d], S-bits of ac, bd, ad, bc and the bits of h1, h2 on these pairs, all on pairs avoiding K; so the remaining submatrix F1 has exactly the law of the null matrix F on parts A - K, B - K, C - K, D - K of size >= m - k >= m/2, and rank F >= rank F1. Planted SPARSE-VDC (R574, S1 = S - E(K)) gives |bias_planted|^4 <= E 2^(-rank F1/2), and Steps 3-8 apply verbatim with m replaced by m - k. (Exact check: r1572_planted.py part 2.)
+[Auditor note, run 127: Step 9 OK with the precision of run 125 (note in 437): the parts A - K, ..., D - K have unequal sizes m - |K cap part| >= m - k, and Steps 3 to 8 are written for four parts of equal size, so choose (as a function of K) sub-parts of size exactly m - k inside them and take F1 on these; F1 is still a submatrix of M[S1, S1]. The degree-4 monomials of the planted polynomial containing z_ac z_bd with a, b, c, d outside K are the null ones, since the only 4-set containing both pairs is {a, b, c, d}.]
 
 ## Appendix: exact checks
 
@@ -100,3 +103,12 @@ With K planted (|K| = k <= n/8, independent of the partition), the edges inside 
 
 - R574 (SPARSE-VDC, coupling to a q-random S and uniform van der Corput, degree 4, p-biased, planted form) and R575 (RANDOM-RANK) are used as registered.
 - Chernoff bounds and the binary entropy bound for Hamming balls are standard.
+
+
+## Auditor revision (2026-12-08, second AI audit, run 127)
+
+Scope: the whole file (102 lines) read line by line and every step rederived by hand; compared with the auditor notes of runs 124 to 126 on the source sections (425 to 442 of MILESTONE_B_FILTERS_CLAUDE.md). Original text kept; three bracketed annotations inserted (after Steps 6, 7, 9). No step fails.
+Findings. No GAP, no ERROR inside the document. MINOR: tau <= 1/2 and the prefactor 2^(t1) of RANDOM-RANK in Step 7; an unused bound in Step 6; equal-size sub-parts in Step 9; in Step 5, MASKED-RANDOM-RANK needs t <= r + 1 (true: t = gamma m < c0 m <= r) and p <= 1/2 (assumed in the Theorem). All earlier auditor corrections that concern this chain (Bernoulli(q/2) entries, t <= r + 1, the false echelon step of 441.4, which the document avoids by using BILINEAR-LIGHT) are respected.
+New tests (audits/scripts/audit_s4_chain_step3.py, m = 2, exact rationals): the displayed inequality of Step 3 for 150 random outer configurations (no violation, equality occurs), and the column formula of Step 4 for 150 configurations (exact equality).
+What the document rests on, unchanged: R574 (degree-4 SPARSE-VDC, p-biased with q = 2p, and its planted form), used as registered and never checked by a human; it is the single statement of this chain that most needs an independent expert.
+Verdict: second AI audit: no gap found (conditional on R574 and R575 as registered). No status changed. Details: audits/AUDIT_S4_CHAIN_CLAUDE.md.

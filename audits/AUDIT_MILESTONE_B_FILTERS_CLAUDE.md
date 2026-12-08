@@ -5427,13 +5427,32 @@ all 1048575 nonzero cubics on 6 coordinates; minimum arank 1.5406 (a1 = 1.5406)
 0.1000  0.000615  0.000615         0        30  1
 0.2000  0.004929  0.004929         0        30  1
 0.2707  0.012267  0.012267         0        30  1
-0.3000  0.016742  0.016742         0        30  1 or 2
+0.3000  0.016742  0.016742         0        30  2
+0.4000  0.040182  0.040182         0        30  2
 0.5000  0.080154  0.080154         0        30  1
+0.6000  0.143149  0.143149         0        30  1
 0.7000  0.238812  0.238812         0        30  1
+0.8000  0.383459  0.383459         0        30  1
+0.9000  0.609516  0.609516         0        30  1
+0.9500  0.774485  0.774485         0        30  1
 0.9900  0.948351  0.948351         0        30  1
-(rows for q = 0.4, 0.6, 0.8, 0.9, 0.95 identical in form: 0 violations, 30 equalities)
 
 Verdict: R624 (DIAGONAL-EXACT), R626 (BLOCK-ARANK): second AI audit: no gap found. R626 (C1459 block-disjoint,
 q <= 0.7): second AI audit: gap repaired. 'C1458 implies cubic C1373' (447.3): second AI audit: OPEN GAP.
 A later pass should: look for a sharper DROP constant; test C1459 at N = 7 by a real search (C, with symmetry);
 check whether item 101 uses 'C1458 implies C1373'.
+
+
+## Audit pass 2026-12-08 (run 127, second unit): Sections 450, 451 (rounds 1585, 1586, R627, R628)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 548fb3c. Scope: Sections 450 and 451 read completely;
+the document of Section 450 (proofs/S4_CHAIN_CLAUDE.md) audited in audits/AUDIT_S4_CHAIN_CLAUDE.md.
+- 450: pointer section; accurate. S4_CHAIN: no gap found (conditional on R574, R575).
+- 451.1 BIASED-ARANK: OK (A5, exact). 451.2: C1460 => C1458 OK; '=> cubic C1373' has the open gap of 447.3;
+  monomial value of the support bound is 1 - 3 q^3/8. 451.3 (F326): not audited (heuristic).
+Tests.
+$ python3 audits/scripts/audit_r1582_r1584_arank.py | tail -1
+A5 BIASED-ARANK: 30 cases (N = 3..5), E_S 2^(-arank_S) = weighted product formula exactly, <= support bound (strict in 19); monomial: bound 1 - 3q^3/8, exact 1 - 21q^3/32
+
+Verdict: R628: second AI audit: no gap found (identity); its stated consequence for C1373: OPEN GAP (447.3).
+A later pass should: audit Sections 452 to 454 (R629 to R631, the 5-clique parity; 'modulo S-masks').

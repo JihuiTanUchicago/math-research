@@ -218,7 +218,9 @@ that is not an auditor commit.
 | 26c-42-r126 | MILESTONE_B_FILTERS_CLAUDE.md Sections 440 to 444 (rounds 1575 to 1579: R618 to R622) | done | 2026-12-08 | ef978a4 | gap repaired: echelon step in LIGHT-SUBSPACE (441.4) false, replaced by a pivot-column argument, same bound; R618, R620, R621, R622: no gap found (MINOR: t <= r + 1 in 440.1; prefactor 2^t in 442.1 (iii); K is Bernoulli(q/2), = p via q = 2p); chain to the n^2 exponent of the 4-clique parity: no gap found, AI audits only | explicit constants c(p) through the chain for one p; numerical check of E 2^(-rank F) <= E_Lambda P(Lambda) at m = 3, q = 2p; a human check of SPARSE-VDC d = 4 |
 | 26c-42-r126b | MILESTONE_B_FILTERS_CLAUDE.md Sections 445, 446 (rounds 1580, 1581: design computation, R623) | done | 2026-12-08 | 50bc130 | no gap found in R623 (RESTRICTED-ARANK, PRODUCT-CUBIC); 445.1 row 3: wrong label and wrong example type (counts correct) | C1458 as made precise in Section 447 (R624) |
 | 26c-42-r127 | MILESTONE_B_FILTERS_CLAUDE.md Sections 447 to 449 (rounds 1582 to 1584: R624, R625, R626) | done | 2026-12-08 | 548fb3c | R624 DIAGONAL-EXACT, R626 BLOCK-ARANK: no gap found; R626 C1459 for block-disjoint cubics: gap repaired (grid replaced by Bernoulli + monotone cells); 'C1458 settles cubic C1373' (447.3, 449.4 (3), write-up 13.3): OPEN GAP as stated (planted half needs arank >= 3 C(k,2); LOW-R3 only to r3 = O(log n); uncited structure theorem); 448.1 N = 7 row is a search artifact; C1459 verified exhaustively at N = 6 | sharper DROP constant; real search for C1459 at N = 7; rows 2 to 4 of 447.2 not recomputed |
-| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 449 (rounds from 1585: Section 450 and later; Sections 440 to 449 done in rows 26c-42-r126, 26c-42-r126b, 26c-42-r127; rows 26c-42r to 26c-42zzzzzzzzzzzzzzzzzzzzzzz and 26c-42zzzzzzzzzzzzzzzzzzzzzzzz cover 123 to 439, with 281 (ii) not rederived; Section 399 (R577 summary) to be read with row 26c-43) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-42-r127b | MILESTONE_B_FILTERS_CLAUDE.md Sections 450, 451 (rounds 1585, 1586: R627 pointer, R628) | done | 2026-12-08 | 548fb3c | R628 BIASED-ARANK: no gap found; 'C1460 implies cubic C1373': open gap of 447.3; monomial value corrected (1 - 3 q^3/8) | F326 not audited |
+| 26c-44 | S4_CHAIN_CLAUDE.md (R627, 102 lines: the consolidated s = 4 chain) | done | 2026-12-08 | 331ce72 | no gap found, conditional on R574 (degree-4 SPARSE-VDC, planted form) and R575 as registered; MINOR: tau <= 1/2, prefactor 2^(t1), unused bound on u, equal-size sub-parts in Step 9 | R574 in degree 4 from scratch, or a human expert on it; numerical c(1/2); author scripts not rerun |
+| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 451 (rounds from 1587: Section 452 and later, R629 to R631, 5-clique parity; Sections 440 to 451 done in rows 26c-42-r126, 26c-42-r126b, 26c-42-r127, 26c-42-r127b; rows 26c-42r to 26c-42zzzzzzzzzzzzzzzzzzzzzzz and 26c-42zzzzzzzzzzzzzzzzzzzzzzzz cover 123 to 439, with 281 (ii) not rederived; Section 399 (R577 summary) to be read with row 26c-43) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
 | 26c-43a | WRITEUP_LOWDEG_PLANTED_CLAUDE.md Sections 1 to 6 | done | 2026-12-08 | efdde45 | Sections 2, 3.1 to 3.4, 4: no gap found (VDC2 hypothesis interval corrected); 3.5 QUAD-THM threshold: gap repaired by restating (run 116 correction was not applied in the write-up; exponent 127.4 not 126; corrected about 103); Section 5 'C1415 implies cubic C1373': OPEN GAP as stated (R(t) must be O(log t) / <= t/250) | test the heuristic example sum x_i Q_i(y) for C1415; R501, R506 only cited |
 | 26c-43 | WRITEUP_LOWDEG_PLANTED_CLAUDE.md Sections 7 to 12 (Sections 1 to 6 done in row 26c-43a) (R570, 138 lines; self-contained write-up of the degree-2 and degree-3 planted chain; only its corollary 4.7 was checked, in run 119; the file has grown: Sections 7 to 9 added in rounds 1532 to 1544; Section 9 repeats the reduction to C1429 and needs the note of run 121 on 408.2 / 408.3) | no | | | | |
 | 26c-34a | MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md (ChatGPT round 24, 93 lines; R267, R269 rest on it) | done | 2026-12-06 | 993399d | no gap found (Sections 1 to 4 rederived); MINOR wording of the column-independence hypothesis | hypotheses of Section 1 for the round-22 / 23 candidates; tightness of (1) |
@@ -2239,3 +2241,23 @@ that is not an auditor commit.
   Next (supersedes the 'Next' above): row 26c-42 from Section 447 (rounds from 1582: R624 DIAGONAL-EXACT), then row
   26c-43 Section 7 and Sections 8 to 12, row 26c-34 (ChatGPT notes), SLICE_STRENGTH_FQ_CLAUDE from line 233, the
   rest of row 26c-5, items 27 to 29.
+- 2026-12-08, run 127: row 26c-42-r127 (Sections 447 to 449, R624 to R626). GAP, open as stated: 'C1458 settles the
+  cubic case of C1373' (447.3; again in 449.4 (3), 451.2, write-up 13.3): planted half needs arank(T) >=
+  3 C(k,2) + C (new auditor lemma DROP: arank - 3|D| <= arank_S <= arank), LOW-R3 reaches only r3 = O(log n) and
+  needs an uncited structure theorem; the range log n << arank << k^2 is uncovered. GAP, repaired: one-variable
+  inequality of 449.2 (grid replaced by Bernoulli for q <= 0.62 plus monotone cells on [0.62, 0.70]). MINOR: N = 7
+  row of 448.1 is a search artifact. New: C1459 verified for all 2^20 - 1 cubics on 6 coordinates, 13 values of q
+  (equality exactly for monomials and disjoint pairs). Second unit: row 26c-42-r127b (450, 451; no gap in R628) and
+  row 26c-44 (S4_CHAIN_CLAUDE.md, whole file: no gap found, conditional on R574, R575).
+  Scripts: audits/scripts/audit_r1582_r1584_arank.py (A1 to A5; reusable: Qmats(mons, N), arank2(mons, N, S) exact
+  2^(-arank_S), direct()), audits/scripts/audit_c1459_exhaustive_n6.c (4 s; rank table of alternating 6 x 6
+  matrices by 15-bit code and subset), audits/scripts/audit_s4_chain_step3.py (C1, C2).
+  Setup note: the clone is shallow and local 'main' was a stale unrelated commit; 'git checkout -B main origin/main'
+  fixed it (no local work lost). add_repo was not available; push access as before.
+  Lesson (34): a hill-climbing 'minimum found' must be compared with the trivial candidates (a single monomial);
+  and every 'X settles C1373' needs both the planted half (cost 3 per coordinate of E(K) in analytic rank) and the
+  LOW-R3 range (r3 = O(log n)) checked.
+  Next: row 26c-42 from Section 452 (rounds from 1587: R629 APEX-ROW, R630, R631 ROW-SPAN 'modulo S-masks'), then
+  row 26c-43 Section 7 and Sections 8 to 12 (and 13 against the notes of runs 126, 127), row 26c-34 (ChatGPT
+  notes), SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row 26c-5, items 27 to 29.
+
