@@ -1871,3 +1871,6 @@ In the dual count of R612, Lambda = e_a mu^T (one nonzero row) makes every condi
 
 ## F310 (round 1570): the crude per-column bound phi <= (1 + pi)/2 only gives 2^(-c m) per Lambda
 Bounding r_c below by 1[some v_bc != 0] gives phi_Lambda(y) <= (1 + pi)/2 with pi = P(all v_bc = 0), hence P(Lambda) <= 2^(-c m): the F309 rate, enough for sparse Lambda (which are few) but not for the 2^(|S_AD|) dense ones. The data of R613 show that for dense Lambda r_c is typically linear in m, so the proof of C1449 must use the growth of r_c (many b with independent y_(., b) and different masks G_L[., b]), not only its positivity.
+
+## F311 (round 1571): the one-column span is not a rank-metric code
+The natural strengthening of C1450, that every nonzero w gives rank((sum w_d E_d)[R, C1]) >= 2 gamma m, is false: a single d whose row kappa_d of K vanishes on C1 (probability (1 - q/2)^(|C1|), not exponentially small in m^2), or whose column lambda_d vanishes on R, gives rank 0. Monte Carlo (m = 6..10) finds min-rank 0 or 1 in almost every instance. Only the density version (few low-rank w) can hold, and HYPERCUBE is exactly the tool that uses density instead of minimum distance.

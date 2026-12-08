@@ -1029,3 +1029,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1569: the identity E_(x,y) (-1)^(x^T M y) = 2^(-rank M) over F2 is standard (Fourier analysis of bilinear forms); no specific reference is needed.
 
 - Round 1570: no new external references.
+
+- Round 1571: no new external references; HYPERCUBE is the elementary observation that a set with all pairwise sums in L lies in a translate of L.

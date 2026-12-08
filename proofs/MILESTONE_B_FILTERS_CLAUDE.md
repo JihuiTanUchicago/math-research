@@ -15932,3 +15932,39 @@ For dense Lambda the rate grows with m, consistent with phi = 2^(-Theta(m)) and 
 2. The Monte Carlo estimates phi with 400 samples, so values of phi below about 1/400 are not resolved; the larger rates at p = 0.7 are partly lower bounds.
 3. The exceptional family in C1449 must contain all Lambda with few nonzero rows or columns and possibly low-rank Lambda; its size bound 2^((1 - c)|S_AD|) has not been checked against the actual rank profile.
 
+
+
+## Section 436 (round 1571, item 99 round 7/10): one-column analysis; HYPERCUBE and DIAG-PIVOT (R614); density target C1450; F311
+
+Status: PENDING AUDIT.
+
+### 436.1 The one-column matrix
+In R613, r_c = dim span{v_bc} with v_bc[a] = s_ac G_L[a,b] sum_d Lambda_ad y_(d,b) s_bd G_R[c,d]. Put K[d,b] = y_(d,b) s_bd, u = G_R[c, .] (p-random), R = {a : s_ac = 1} and C1 = {b : s_bc = 1} (q-random). Then r_c = rank N_u[R, C1] with
+  N_u = G_L o (Lambda D_u K) = sum over d of u_d E_d,  E_d = G_L o (lambda_d kappa_d^T),
+lambda_d the d-th column of Lambda and kappa_d the d-th row of K.
+
+### 436.2 Lemma HYPERCUBE (proved)
+For any matrices X, E_1, ..., E_m and t, let B = {u in F2^m : rank(X + sum u_d E_d) < t} and L = {w : rank(sum w_d E_d) < 2t}. For u, u1 in B, rank(sum (u + u1)_d E_d) <= rank(X + sum u_d E_d) + rank(X + sum u1_d E_d) < 2t, so B + B is contained in L and B is contained in u0 + L for any u0 in B. For u with independent Bernoulli(p) coordinates, P(u in B) <= |L| max(p, 1 - p)^m. QED.
+Exact check (experiments/s41/r1571_hypercube.py): 60 random instances, all 9287 pairs (u, u1) in B; no failure.
+
+### 436.3 Lemma DIAG-PIVOT (proved)
+If Q has ones at positions (i, pi(i)), i < t (a matching), and G has independent Bernoulli(p) entries, then rank(G o Q) >=_st Bin(t, min(p, 1 - p)). Proof: eliminate along the matching; at step i the current (i, pi(i)) entry equals G[i, pi(i)] plus a function of entries not including G[i, pi(i)] (Schur updates use only rows and columns of earlier pivots), so it is 1 with conditional probability >= min(p, 1 - p); pivot when it is 1. QED.
+Exact check: enumeration for t = 2, 3, random Q with a full matching, p = 0.2, 0.5, 0.8 (90 cases): E 2^(-rank(G o Q)) <= E 2^(-Bin(t, min(p, 1-p))) in all.
+DIAG-PIVOT gives a rank lower bound with failure exp(-c t) for a single Q; it is the per-combination tool for C1450.
+
+### 436.4 Reduction (proved) and C1450
+By HYPERCUBE with t = gamma m, phi_Lambda(y) <= E_(R, C1)[ |L_(R,C1)| max(p, 1-p)^m ] + 2^(-gamma m), where L_(R,C1) = {w : rank((sum w_d E_d)[R, C1]) < 2 gamma m}. C1450 (density): for Lambda outside a family of size 2^((1-c)|S_AD|) and typical y, G_L, with probability >= 1 - 2^(-gamma m) over (R, C1), |L_(R,C1)| <= 2^(-gamma m) max(p, 1-p)^(-m). Then phi_Lambda(y) <= 3 * 2^(-gamma m), which is C1449; hence C1448, C1442 and C1420 for s = 4.
+
+### 436.5 Computation (experiments/s41/r1571_density.py)
+Fraction of nonzero w with rank((sum w_d E_d)[R, C1]) < 2, four instances each (exact over all w for m <= 10, 1500 samples at m = 12):
+| p, q | m = 6 | m = 8 | m = 10 | m = 12 |
+|---|---|---|---|---|
+| 0.7, 0.8 | 0.06-0.24 | 0.008-0.06 | 0.001-0.003 | 0-0.0007 |
+| 0.5, 0.5 | 0.49-1.00 | 0.31-1.00 | 0.02-0.20 | 0.009-0.74 |
+At p = 0.7, q = 0.8 the density decays roughly like 2^(-m); at p = q = 1/2 and m <= 12 the random sets R, C1 are often of size 2-4 and the matrices are too small. The minimum over all w is 0 or 1 in almost every instance (F311).
+
+### 436.6 Referee self-criticism
+1. C1450 is again a probabilistic rank statement; the chain of reductions R612-R614 is exact, but the core difficulty has been moved, not removed.
+2. HYPERCUBE pays max(p, 1-p)^m, which for small p (the planted value p = e^-2) is close to 1, so C1450 then needs |L| to be at most 2^(-gamma m) (1 - p)^(-m), a much stronger density bound; the parameters near the planted values remain untested.
+3. The Monte Carlo uses fixed thresholds (rank < 2, < 3) rather than thresholds growing with m.
+
