@@ -3509,3 +3509,6 @@ Topic check: R493 shows that any increasing approximator errs by at least min(p,
 
 ## Round 1451 (item 87, round 7/10)
 Topic check: R494 tests the two natural non-monotone approximator classes and finds they fail C1370 for opposite reasons (PTFs contain the triangle threshold, width-bounded DNFs fail at NOT gates), and any constructive class makes the argument natural (F239). The slice line has thus reached the known barriers (Razborov 1989, Razborov-Rudich), which is the expected endpoint of item 87.
+
+## Round 1452 (item 87, round 8/10)
+Topic check: R495 shows that the planted slice sampler has stretch exactly -log2 E_X[cl_k], positive at route B's threshold, so the strong form of route B's target is itself a pseudorandomness statement and natural proofs of it are self-defeating. This explains F237-F239 and points item 88 to hardness magnification (C1371).

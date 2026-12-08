@@ -968,3 +968,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1449: R480 + R487-R491 -> R492 (PER-GATE-CAP: additive per-gate counting on the slice capped at n^(3/2+o(1))); F237; C1368 closed as vacuous; item 87 turns to non-additive mechanisms (C1369).
 - Round 1450: R487 + R491 + R492 -> R493 (SLICE-LITERAL-ERROR: approximation method fails at a threshold literal); F238; C1369 -> C1370 (non-monotone approximator class).
 - Round 1451: R488 + R492 + R493 -> R494 (CLASS-TEST: PTFs contain the threshold, width-bounded DNFs fail at NOT, constructive classes are natural); F239; C1370 reduced to a non-natural requirement.
+- Round 1452: R492-R494 + Razborov-Rudich + HILL/GGM -> R495 (STRETCH-IDENTITY: stretch = -log2 E_X[cl_k]; natural proofs of the target are self-defeating); literature map; item 88 input (magnification).

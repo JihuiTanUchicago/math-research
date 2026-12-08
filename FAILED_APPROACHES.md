@@ -1511,3 +1511,6 @@ Every increasing approximator of NOT x_e errs with probability at least min(p,1-
 
 ## F239 (round 1451): natural non-monotone approximator classes on the slice
 Polynomial threshold functions and low-degree polynomials contain the triangle threshold exactly from degree 3 (R492 cap) and compose only at constant depth (Razborov-Smolensky); width-bounded mixed-literal DNFs exclude the threshold (test error 0.460 vs 0.467 at n = 40) but fail at NOT gates (Razborov 1989). Any class whose distance is efficiently computable yields a natural property, blocked by Razborov-Rudich under exponentially hard pseudorandom functions. Section 312; R494.
+
+
+## Note (round 1452): no new F-entry; R495 gives the common reason behind F237-F239: at k = Theta(log n) the planted slice sampler is a candidate PRG (stretch -log2 E_X[cl_k] > 0), so any natural method for the target is self-defeating. Section 313.
