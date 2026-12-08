@@ -1630,3 +1630,7 @@ In the exact subset form of R528, D_j(U) >= 0 fails in 6275 of 6554 tested 6-ver
 
 
 ## Note (round 1488): no F-entry; compensation by P2 alone (rank-stable edge deletions) does not suffice (fails in 53766 cases at N = 6), so C1394 uses P1. Section 349.
+
+
+## F248 (round 1489): injection for C1394 keeping the extension edge uv
+Mapping a 4-drop configuration (U, uv) to (W - x + u, u, v) or (W - x + v, v, u) leaves 60 (N = 5) and 12690 (N = 6) configurations without image and fails Hall in 60 and 10380 cases. Lesson: let the extension edge change (images Z = U - x - y with an edge from x or y), which satisfies Hall on all tested graphs. Section 350; R532.

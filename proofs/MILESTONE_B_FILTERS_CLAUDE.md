@@ -12819,3 +12819,21 @@ Self-critique:
 1. (i)-(ii) are proved; (iii) checks only N <= 6, and the stronger reduction N_bad <= P1 is an observation.
 2. The program computes P1 by testing r(Z) = 2j and r(Z + w) = 2j directly; the identity check guards against coding errors in the counts.
 3. A candidate injection for C1394 was only sketched.
+
+
+## Section 350 (round 1489, item 91 round 5/10): record of audit run 112; the injection N_bad -> P1 exists locally: mapping each 4-drop configuration (U, uv) to P1 triples (Z, z, w) with Z inside U satisfies Hall on all graphs with <= 6 vertices, while the narrower family (Z = W - x + u, w = v) fails (R532, LOCAL-HALL; F248; C1395)
+
+Audit run 112 (audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, Sections 329-341, R511-R523). Findings taken over: R511 (i), (ii), R512, R513, R514, R518, R519 checked without gap (R514 recomputed exactly on K_7); R515 C1387 false (as in F245); R520 (i): gap in the second half of the proof, repaired by the auditor, statement true (592192 cases); R521 (i): the partial proof completed by a new lemma, which proves C1388 (b) for all pivots; R522 reproduced independently; R523 (ii): ERROR, the script counted one-sided fill (created entries) while the lemma defines two-sided fill; the table is valid only for the one-sided count. Hence the 'minimum fill' rule tested in R523 and R524 is the one-sided rule; F246 is unaffected (that rule also fails Hall).
+
+Computation LOCAL-HALL (R532; experiments/s41/r1489_map.c, r1489_map2.c; exact bipartite matching per (graph, j, m)).
+(i) Narrow family: images (Z, z, w) = (W - x + u, u, v) or (W - x + v, v, u), x in W = U - u - v. At N = 5 and N = 6, 60 and 12690 configurations have no valid image and Hall fails in 60 and 10380 cases.
+(ii) Local family: images (Z, z, w) with Z = U - x - y for two vertices x, y of U, w in {x, y}, z in Z adjacent to w, r(Z) = r(Z + w) = 2j. Every 4-drop configuration has at least one image, and Hall holds in all 1127 (N = 5) and 72018 (N = 6) cases; a canonical single choice (first valid image) is not injective in most cases, so a matching (not a rule) is needed.
+
+F248 (recorded in FAILED_APPROACHES.md). Mapping a 4-drop configuration (U, uv) to P1 triples that keep the edge uv as the extension edge: thousands of configurations have no valid image. Lesson: the extension edge must be allowed to change; images inside U with any edge from a removed vertex work.
+
+C1395 (new, implies C1394 -> C1393 -> ... -> C1376): for every alternating GF(2) matrix, j and m, the bipartite graph from 4-drop configurations (U, uv) to rank-stable extensions (Z, z, w) with Z = U - x - y inside U, w in {x, y}, z in Z adjacent to w, has a matching saturating the 4-drop side. Each 4-drop configuration has at least one image (observed); a proof needs a Hall argument or an explicit matching.
+
+Self-critique:
+1. Only N <= 6 was tested; N = 7 needs a background run.
+2. Distinct 4-drop configurations with the same U compete for the same images; a proof must control this multiplicity, which the computation does not explain.
+3. The audit correction on R523 means that the fill-based statements of R523-R524 should be reread with the one-sided count; this was not redone here.

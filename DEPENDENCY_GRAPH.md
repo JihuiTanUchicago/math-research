@@ -1005,3 +1005,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1486: R528 -> R529 (T-CERT: q = t/(1+t) gives integer coefficients; C1393 implies C1392 -> C1382 -> C1377 -> C1376).
 - Round 1487: R529 -> R530 (C1393 verified on all 7-vertex graphs; C1376 proved for order <= 7).
 - Round 1488: R529 -> R531 (CLOSED-FORM: c = P1 + P2 - N_bad); C1393 reduced to C1394 (N_bad <= P1).
+- Round 1489: R531 -> R532 (LOCAL-HALL: local matching N_bad -> P1 inside U); F248; C1394 -> C1395; audit run 112 recorded.

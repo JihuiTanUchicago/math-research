@@ -3620,3 +3620,6 @@ Topic check: R530 verifies the q-free certificate C1393 on every labelled graph 
 
 ## Round 1488 (item 91, round 4/10)
 Topic check: R531 proves a closed form of the certificate as P1 + P2 - N_bad with three explicit counts of rank events, and finds that the 4-drop configurations N_bad are always dominated by the rank-stable extensions P1 alone. The quadratic chain now rests on the injection statement C1394.
+
+## Round 1489 (item 91, round 5/10)
+Topic check: R532 finds a local matching from the 4-drop configurations to rank-stable extensions inside the same vertex set, satisfying Hall on every graph with at most 6 vertices, so C1394 reduces to the local Hall statement C1395. Audit run 112 proved C1388 (b) and corrected the fill count of R523.
