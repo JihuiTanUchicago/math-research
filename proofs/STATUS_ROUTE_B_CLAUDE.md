@@ -3575,3 +3575,6 @@ Topic check: R515 shows that the pivot injection of C1384 can be chosen by a loc
 
 ## Round 1473 (item 89, round 9/10)
 Topic check: R516 confirms by exact matching that the Hall condition C1387 holds for the min-degree pivot on thousands of 7- and 8-vertex graphs, while arbitrary pivots fail it in 11-20% of cases. Item 89 closes next round with the quadratic case reduced to C1387 and the general case to C1386.
+
+## Round 1474 (item 89 closed)
+Topic check: item 89 closes with the quadratic case of C1373 reduced by proved steps to the Hall condition C1387 (verified on all tested graphs) and the general case to the self-correlation bound C1386. Audit run 110 corrections are recorded (R517), and item 90 aims to prove C1387 and the cubic case of C1386.

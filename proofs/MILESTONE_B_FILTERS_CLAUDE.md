@@ -12545,3 +12545,26 @@ Self-critique:
 1. The induction of R510 needs Hall-good pivots for every Schur complement along the elimination, which was not checked for the 7- and 8-vertex samples beyond the first pivot.
 2. Random samples of 2500 and 250 graphs cannot rule out rare structured counterexamples; no adversarial search was done.
 3. Even a full proof of C1387 settles only the quadratic case; C1373 at degree n^(c delta), the statement that would give AC0[parity] lower bounds, needs C1386 for all degrees.
+
+
+## Section 335 (round 1474, item 89 closing round): summary of item 89; record of audit run 110 and the restatement of R497 (ii) (R517, AUDIT-110 RECORD); item 90 opened
+
+Pequalnp recheck: FETCH_HEAD 4db4bf9, unchanged since round 1404. Consistency check: R507-R516 present in THEOREM_REGISTRY, DEPENDENCY_GRAPH and CHANGELOG; C1380-C1387 in OPEN_PROBLEMS.
+
+Audit run 110 (audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, passes on Sections 311-315 and 316-318). Findings taken over:
+- R493 (i), slice sentence: the claim that every increasing approximator errs by about min(p,1-p) on the slice was wrong (the slice is an antichain; the threshold literal is increasing and equals NOT x_e there). The audited statement is: an increasing f whose minterms have at most s edges has slice error at least min(p,1-p) - (1-p) s/m, p = m/M. R493 (ii) and F238 stand for approximators built from clique terms on o(n) vertices.
+- R496 (v) and R497 (i): the padding embedding did not produce the N-slice law; repaired by resampling the inner edge count, at advantage loss O(k^2/n) and size cost O(N^2 + n^2 log n).
+- R497 (ii): open gap (the shrinking reduction does not guarantee clique size exactly k in the sub-instance); no consequence for F241.
+- R496 (iv): the XOR lemma gives hardness of the t-sample XOR problem, not of one sample. R499 (i): the star-bias scaling is (k/n)^3. R498 (iii): the 'no super-polynomial bound' statement needs depth at least 2.
+- R494 (a), R495 (i)-(ii), R496 (i)-(iii), R498 (i)-(ii), R499 (i), R500 (i)-(ii): no gap found.
+
+Record AUDIT-110 (R517). R497 (ii) is restated as conditional: if the distinguisher family for clique sizes in the window [k n/N (1 - o(1)), k n/N (1 + o(1))] is uniform in the size (one circuit for all sizes in the window), the shrinking bound S_(N,K) <= O(N/n) S_(n,k) polylog + O(N^2) holds; without this hypothesis R497 (ii) is open. Since F241 records that magnification through self-reductions fails, and the failure is only stronger without (ii), the conclusion of Section 315 is unchanged. The corrected form of R493 (i) is the one used from now on; no later section (319-334) relies on the slice sentence or on R497 (ii).
+
+Summary of item 89 (rounds 1465-1474; R508-R517, C1381-C1387). Quadratic case of C1373: the bias bound C1376 reduces via the coupling x = y AND z to the random principal-submatrix inequality C1377 (R503), which is implied by the stochastic domination rank(A_S)/2 >=_st Bin(r, q^2) (C1382, R509), which follows from a distributional pivot recursion (R510), which follows from an exact-weight injection from bad sets to surplus sets (R511), i.e. a Hall condition for the min-degree pivot (C1387, R515). Proved: every reduction step, the NF and good-matching cases, the structure of bad sets. Verified: all orders <= 6 exhaustively; the Hall condition for the min-degree pivot on 2500 random 7-vertex and 250 random 8-vertex graphs and structured graphs (R516). Higher degree: the biased van der Corput identity (R511), the unconditional cubic bias bound (R512), the activation bound for sparse polynomials (R513) and the response identity adv(P) = |E_X[(-1)^P G_P]|/2 (R514), with F244 showing that bounds through Delta_K P alone cannot beat the flip probability; the general case is C1386.
+
+Item 90 (rounds 1475-1484). (a) Prove C1387: characterize bad sets symplectically (a, b, a + b outside col(A_(S0)) and the 2-dimensional form they span nondegenerate modulo col(A_(S0))), and prove Hall's condition for the min-degree pivot by a counting or exchange argument; check the induction along all Schur complements; (b) C1386 for cubic polynomials: apply the biased van der Corput identity to (-1)^P G_P and reduce the self-correlation to derivative ranks.
+
+Self-critique:
+1. The restatement of R497 (ii) adds a uniformity hypothesis rather than closing the gap.
+2. The summary lists many reductions; the two open statements C1387 and C1386 carry all remaining difficulty, and neither has a proof idea beyond the plan above.
+3. Even complete success on item 90 would give AC0[parity] lower bounds for planted clique at k = n^delta (via Razborov-Smolensky), not general circuit lower bounds.

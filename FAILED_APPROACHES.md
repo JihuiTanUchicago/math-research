@@ -1582,3 +1582,6 @@ Any bound on adv(P) that uses only the change Delta_K P = P(X OR E(K)) - P(X), a
 
 
 ## Note (round 1473): no F-entry; no Hall violation was found for the min-degree pivot. Arbitrary pivots fail the Hall condition in 11-20% of sampled cases, so the pivot rule cannot be dropped. Section 334.
+
+
+## Note (round 1474): no F-entry; audit run 110 corrected the slice sentence of R493 (i) (F238 stands for clique-term approximators on o(n) vertices) and left R497 (ii) open, which does not affect F241. Section 335.
