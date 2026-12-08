@@ -12643,3 +12643,24 @@ Self-critique:
 1. The counterexamples were found by random search; their structure (why the min-degree pivot fails) was not analysed.
 2. C1383/C1384 survive only on the tested graphs; nothing so far gives a pivot rule that is proved to work.
 3. Item 90 has five rounds left; the quadratic chain has become longer rather than closer to a proof, and C1386 (part (b)) has not been started.
+
+
+## Section 341 (round 1480, item 90 round 6/10): every bad set contains a fill edge of the pivot; the minimum-fill pivot rule selects a Hall-good pivot on all tested graphs, including the two F245 counterexamples to the min-degree rule (R523, MIN-FILL; C1389)
+
+Lemma MIN-FILL (R523).
+(i) Bad sets contain fill. For a pivot (u,v) with Schur complement A2 and fill set F = {{i,j} : A2_ij != A_ij} (pairs outside {u,v}), a bad set S0 (rank(A_(S0)) = rank(A2_(S0)) - 2) satisfies A2_(S0) != A_(S0), hence contains both endpoints of some fill pair. In particular a no-fill pivot has no bad sets (consistent with R504), and the bad sets of a pivot with f fill pairs lie in the union of at most f 'fill-containing' up-sets.
+(ii) Computation (experiments/s41/r1480_rules.py; rules choose the pivot minimizing an invariant, ties by smallest index; success = the chosen pivot satisfies Hall by exact b-matching):
+| family | graphs | min fill | min number of bad sets | min bad weight (q = 2e^(-2)) | min fill, then bad weight |
+| 6 vertices (every third labelled graph) | 10923 | 0 failures | 0 | 0 | 0 |
+| 7 vertices, random | 600 | 0 | 0 | 0 | 0 |
+| 8 vertices, random | 300 | 0 | 0 | 0 | 0 |
+| the two F245 graphs (9 vertices) | 2 | 0 | 0 | 0 | 0 |
+| 9 vertices, random | 120 | 0 | 1 | 0 | 0 |
+The minimum-fill and minimum-bad-weight rules never failed; counting bad sets without weights failed once.
+
+C1389 (new, replaces C1387 as the target of item 90 (a)): for every nonzero alternating GF(2) matrix, the pivot minimizing the number of fill pairs admits an exact-weight injection from bad sets to surplus slots (Hall's condition). With (i), the bad sets of this pivot are confined near few fill pairs, which is the structure a proof should use.
+
+Self-critique:
+1. The fill-minimizing pivot often has fill 0 (then there is nothing to prove); the informative cases are graphs without no-fill pivots, whose number in the samples was not reported separately.
+2. 120 random 9-vertex graphs and 2 counterexamples are a thin test for a rule that replaces one that failed at 9 vertices.
+3. The recursion also needs the rule along all Schur complements; only the first pivot was tested.

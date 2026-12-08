@@ -3593,3 +3593,6 @@ Topic check: R521 shows that the rare non-surplus deletions are bad-to-bad steps
 
 ## Round 1479 (item 90, round 5/10)
 Topic check: R522 finds counterexamples: the min-degree pivot rule fails the Hall condition on 9-vertex graphs and slot in-degrees reach 4 (F245). The quadratic chain survives because other pivots still satisfy Hall and the recursion (REC), so the open statement reverts to C1384/C1383 with a structure-based pivot choice.
+
+## Round 1480 (item 90, round 6/10)
+Topic check: R523 proves that every bad set must contain a fill pair of the pivot and finds that the minimum-fill pivot rule selects a Hall-good pivot on every tested graph, including the counterexamples to the min-degree rule. The quadratic target becomes C1389, whose proof should exploit that bad sets are confined near few fill pairs.

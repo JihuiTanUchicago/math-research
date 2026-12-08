@@ -847,3 +847,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1478: no new references.
 
 - Round 1479: no new references.
+
+- Round 1480: no new references (fill-in is the standard notion from sparse elimination, here for symplectic pivots).

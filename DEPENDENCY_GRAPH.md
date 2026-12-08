@@ -996,3 +996,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1477: R518 + R519 -> R520 (LEVEL-CHAR: level drop iff w outside the kernel support; Hall graph nearly complete).
 - Round 1478: R518-R520 -> R521 (INDEG: exceptions are bad-to-bad; in-degree <= 2); C1387 -> C1388 (structural).
 - Round 1479: R516 + R521 -> R522 (PIVOT-CE: min-degree Hall fails at 9 vertices; in-degree up to 4); F245; C1384/C1383 survive with other pivots.
+- Round 1480: R504 + R522 -> R523 (MIN-FILL: bad sets contain fill; minimum-fill rule Hall-good on all tests); C1389 replaces C1387.
