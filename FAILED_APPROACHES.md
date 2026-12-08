@@ -1468,3 +1468,7 @@ Cut gates whose accepted families are sunflowers with cores of constant size c g
 
 
 ## Note (round 1439): none new; the spread-to-Delta translation (R482) is proved, and the remaining quantity is the number of pieces of the core decomposition (C1361).
+
+
+## F233 (round 1440): single-level cut arguments (R480-R483) for superpolynomial bounds
+A cut gate anchored at a constant-size core (all accepted sets contain a fixed pair, spread petals) is on in X with probability about p and covers a k-set with probability about (k/n)^2; C(n,2) such gates cover all k-sets at any level, so a single-level cut gives at most S >= n^(c_min (1-o(1))). Lesson: follow anchors across levels (C1362). Section 301; R483.

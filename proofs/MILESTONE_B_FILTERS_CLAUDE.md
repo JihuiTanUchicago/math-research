@@ -11815,3 +11815,29 @@ Self-critique:
 1. (i) uses the spread condition for all sets C, including those of size 1, which constrains vertex degrees; families arising from circuits may be spread only for larger C, and the bound would then need the j = 1 terms (which do not appear in Delta but affect the covering).
 2. The relative spread of a restriction F_C refers to sets disjoint from C; the translation to Delta for the restricted clique events was used without writing out the conditional version.
 3. No estimate of m is given; C1361 restates the open quantitative question rather than answering it.
+
+
+## Section 301 (round 1440, item 86 round 6/10): Lemma PIECES: the number of pieces never needs counting, a gate built from N sunflowers with cores of size c contributes at most N*_c/(e q); but anchored cut gates (constant core size) then limit every single-level cut argument to S >= n^(c(1-o(1))) (R483, F233, C1362)
+
+Lemma PIECES (R483, proved under weakly overlapping core events and R*-spread petals).
+(i) Weighted averaging. In R480 (iv), beta P[detected] <= sum_g P_K[g in Q_s(K)] P[g off in X], and P_K[g in Q_s(K)] <= sum_i kappa_(g,i), kappa_(g,i) = P_K[K contains a member of piece i]; no count of pieces enters as a factor.
+(ii) One gate with N pieces of core size c. If the pieces have cores C_1..C_N of size c whose clique events are weakly overlapping (Janson ratio at most D_core), and each petal family is R*-spread with mu_pet >= 2 so that it completes with probability q >= 1/2 given its core (R482), then sum_i kappa_(g,i) <= N [k]_c/[n]_c and P[g off in X] <= (1 + D_core) exp(-N p^(C(c,2)) q). Maximising N x exp(-N y) over N gives at most 1/(e y), so the gate contributes at most (1 + D_core) N*_c/(e q) with N*_c = [k]_c/([n]_c p^(C(c,2))), independently of N.
+(iii) Hence S >= beta P[detected] e q / ((1 + D_core) max_g N*_(c_g)), where c_g is the core size of gate g's pieces; the core events themselves form a family to which the same decomposition can be applied recursively (cores of cores), at most u levels deep.
+(iv) Computation (experiments/s41/r1440_anchor.py, exact log scale): the exponent x in S >= n^x given by 1/N*_c:
+
+| n | k | c = 1 | c = 2 | c = 3 | c = 4 | c = sqrt k |
+|---|---|---|---|---|---|---|
+| 2^64 | 44 | 0.91 | 1.79 | 2.62 | 3.40 | 5.50 (c = 7) |
+| 2^256 | 177 | 0.97 | 1.93 | 2.88 | 3.82 | 11.76 (c = 13) |
+| 2^1024 | 710 | 0.99 | 1.98 | 2.96 | 3.95 | 25.77 (c = 27) |
+
+F233 (recorded in FAILED_APPROACHES.md). Single-level cut arguments (R480-R483) cannot exceed S >= n^(c_min (1 - o(1))), where c_min is the smallest core size among the cut gates: a cut gate 'anchored' at a pair {a, b} (accepting the cliques on sets of size in [s, 2s] that contain a and b, with spread petals) is on in X with probability about p, covers a k-set with probability about (k/n)^2, and C(n,2) such gates cover all k-sets at every level s. Whether a small circuit can actually use anchored cut gates at every level and still detect is not decided by the cut argument; lower bounds beyond n^(O(1)) need an argument across levels (how anchored gates at level s can be combined into level 2s).
+
+C1362 (refines C1361). Multi-level version: for a monotone detector with P[C(X) = 1] <= 1 - beta, let c_s be the minimal effective core size of the cut gates at level s (after the recursive core decomposition); then either c_s grows (c_s >= Omega(s) for some s = Theta(k)), giving S >= n^(Omega(k)) by R483, or the circuit combines anchored gates across levels, and each combination step from level s to 2s with anchors of size O(1) costs a factor n^(Omega(1)) in size, giving S >= n^(Omega(log k)) at least.
+
+Bearing on P vs NP. Structural: the counting of pieces is removed (a gate's contribution does not grow with its number of sunflowers), which pins down the exact limit of single-level arguments: anchored gates with constant-size cores give only polynomial bounds. Going beyond requires following anchors across levels of the certificate, which is the step where the classical monotone lower-bound proofs use the full approximation method.
+
+Self-critique:
+1. (ii) assumes weakly overlapping core events and spread petals; when the cores themselves form sunflowers, the recursion (iii) is only described, not carried out.
+2. F233 exhibits anchored gates as a limit of the argument, not a small circuit that uses them; whether such circuits are small is exactly the open question.
+3. The cost per level asserted in C1362 has no supporting computation yet.

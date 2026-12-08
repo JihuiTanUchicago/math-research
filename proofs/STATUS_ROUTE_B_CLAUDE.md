@@ -3473,3 +3473,6 @@ Topic check: each gate on the certificate cut costs either its core-coverage or 
 
 ## Round 1439 (item 86, round 5/10)
 Topic check: a family of clique sets that is spread to degree about n^(u/k) behaves like a random family for the null-side estimate, and that degree is far below what random families achieve (R482). So the monotone planted-clique bound on this route now rests only on how many pieces a core-plus-spread decomposition of the accepted families needs, which is the quantitative sunflower question (C1361).
+
+## Round 1440 (item 86, round 6/10)
+Topic check: the number of sunflower pieces in a gate's accepted family turns out not to matter (R483), but this exposes the real limit of looking at one layer of the certificate: gates anchored at two fixed vertices are cheap at any single layer, so one-layer arguments give only polynomial bounds (F233). Superpolynomial bounds on this route need to follow such anchors from layer to layer (C1362), which is where the classical approximation method does its work.

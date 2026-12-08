@@ -767,3 +767,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1438: R. Alweiss, S. Lovett, K. Wu, J. Zhang, Improved bounds for the sunflower lemma, Annals of Mathematics 194 (2021) 795-815 (spread lemma; used as the decomposition tool proposed in C1360).
 
 - Round 1439: no new reference (spread notion as in Alweiss-Lovett-Wu-Zhang, already cited).
+
+- Round 1440: no new reference.
