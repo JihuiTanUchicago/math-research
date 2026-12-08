@@ -14842,3 +14842,43 @@ proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md Section 8 summarizes R578-R585 with cons
 2. The reduction moves the difficulty to the null statement C1428, which is a structure theorem of the same type as C1418 and is not proved.
 3. The computation is at n <= 24 where C(k,2) is comparable to the sparse rank; it supports but does not test the asymptotic regime k = n^delta.
 
+
+
+## Section 408 (round 1543, item 96 round 9/10): splitting the coupling set and applying MIXED-PIVOT turns the sparse functional into a dense-block functional with sparse directions; the null side of the cubic case reduces to a biased-direction U^3 inverse statement (R586, SPLIT-PIVOT and XOR-AMPLIFY; C1429)
+
+Status: PENDING AUDIT.
+
+### 408.1 Theorem SPLIT-PIVOT (proved)
+Let P be a cubic, 0 < q_1, q_2 with q_1 + q_2 = q = 2p. Put every coordinate independently into S1 with probability q_1, into S2 with probability q_2, and nowhere otherwise; S = S1 cup S2 is q-random. Let h be a uniform subset of S1 and T the complement of S1. Then, with q' = q_2/(1 - q_1),
+  |bias_p P|^2 <= Psi(P) := E_(S1, h) (1 - q'^2/2)^(rank M_h[T, T]/2),   M_h = sum over g in h of C_g.
+Proof. COUPLING-D and Jensen: |bias_p P|^2 <= E_S |bias_unif P_S|^2. PARTIAL-VDC on F2^S with directions in S1: |bias_unif P_S|^2 <= E_h 2^(-rank M_h[S, S]/2) (the quadratic D_h P_S has alternating matrix M_h on all free coordinates S). rank M_h[S, S] >= rank M_h[S2, S2]. Given S1 and h, the matrix A = M_h[T, T] is fixed and S2 is a q'-random subset of T independent of (S1, h); MIXED-PIVOT (R544) gives rank(A_(S2))/2 >=_st Bin(rank(A)/2, q'^2), so E 2^(-rank(A_(S2))/2) <= (1 - q'^2/2)^(rank(A)/2) (Corollary 3.3 of the write-up). QED.
+With q_1 = q_2 = p: q' = p/(1 - p) = 0.1565, base 1 - q'^2/2 = 0.98775, directions of density p/2 = 0.0677, rows and columns of density 1 - p = 0.865.
+Planted version: as in AVG-DELETION, take the directions in S1 - E(K) and the rows in S2 - E(K); the matrix is the null one with directions avoiding E(K), restricted to T - E(K), so Psi_K <= (planted loss) * Psi(D_K)-type functional with rank loss <= 2 |E(K)| = k(k - 1).
+
+### 408.2 Lemma XOR-AMPLIFY (proved)
+If h_1, ..., h_m are independent with iid Bernoulli(rho) coordinates and u = h_1 + ... + h_m, then u has iid Bernoulli(rho_m) coordinates, rho_m = (1 - (1 - 2 rho)^m)/2, and M_u = sum_i M_(h_i), so rank M_u[T,T] <= sum_i rank M_(h_i)[T,T] and P(rank M_u[T,T] <= m r) >= P(rank M_h[T,T] <= r)^m. In particular, if Psi(P) >= eta then (with r chosen so that (1 - q'^2/2)^(r/2) = eta/2) P(rank M_h[T,T] <= r) >= eta/2 and
+  E_u 2^(-rank M_u[T,T]) >= (eta/2)^m 2^(-m r),
+a lower bound on a U^3-type quantity with directions of bias rho_m, which tends to 1/2 as m grows.
+
+### 408.3 C1429 (biased-direction U^3 inverse) and the reduction
+C1429: for every eta > 0 and rho in (0, 1/2] there is c(eta, rho) such that every cubic P with E_(u ~ Bernoulli(rho)^N) 2^(-rank M_u[T,T]) >= eta, for a set T of density >= 1 - p chosen independently, has r3(P) <= c(eta, rho). For rho = 1/2 and T = all coordinates the left side is ||(-1)^P||_(U^3)^8 and C1429 is the F2 U^3 inverse theorem (Green-Tao 2008, Samorodnitsky 2007) combined with the standard step from a correlated quadratic phase to bounded r3 for cubics.
+Reduction: SPLIT-PIVOT and XOR-AMPLIFY turn a large null bias into a large biased-direction U^3 quantity; C1429 then gives bounded r3, where LOW-R3 and QUAD-THM apply. A quantitative form of C1429 robust to removing the C(k,2) directions of E(K) (R585) would give the cubic case of C1373.
+
+### 408.4 Computation (experiments/s41/r1543_split.py, 60 samples)
+| cubic | n | N | mean rank M_h[T,T] | rank/N | Psi | sparse functional (R574) | ln(Psi)/N |
+|---|---|---|---|---|---|---|---|
+| triangle parity | 12 | 66 | 35.2 | 0.533 | 0.807 | 0.256 | -0.00326 |
+| random cubic, density 3 | 12 | 66 | 32.2 | 0.488 | 0.821 | 0.312 | -0.00299 |
+| triangle parity | 16 | 120 | 74.1 | 0.617 | 0.635 | 0.0531 | -0.00379 |
+| random cubic, density 3 | 16 | 120 | 55.8 | 0.465 | 0.711 | 0.137 | -0.00284 |
+| triangle parity | 20 | 190 | 130.4 | 0.686 | 0.450 | 0.00160 | -0.00421 |
+| random cubic, density 3 | 20 | 190 | 92.2 | 0.485 | 0.569 | 0.0193 | -0.00296 |
+| triangle parity | 24 | 276 | 199.4 | 0.722 | 0.294 | 2.0e-5 | -0.00443 |
+| random cubic, density 3 | 24 | 276 | 132.0 | 0.478 | 0.447 | 0.00695 | -0.00292 |
+The dense-block rank is a constant fraction of N (0.47-0.72), so Psi decays like exp(-c N) with c of about 0.003-0.0045; the bound is much weaker than the sparse functional at these sizes but has the structural form of a dense U^3-type quantity.
+
+### 408.5 Referee self-criticism
+1. MIXED-PIVOT keeps only a q'^2 = 0.0245 fraction of the rank, so SPLIT-PIVOT is numerically poor; it is a structural reduction.
+2. C1429 for biased directions and a restricted row set is not known; the uniform U^3 inverse theorem does not transfer automatically, because XOR-AMPLIFY only reaches bias rho_m < 1/2 and loses a factor (eta/2)^m 2^(-mr).
+3. The planted version is only sketched (rank loss k(k - 1) after restricting to T - E(K)); it should be written out as in R585.
+

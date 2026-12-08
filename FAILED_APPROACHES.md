@@ -1792,3 +1792,5 @@ A clean MM witness of size w uses 3w^2 coordinates and needs all w^3 triples {(x
 Deleting the coordinates of E(K) from (S, h) changes M_h by removing C(k,2) rows and columns and subtracting the slices C_g of the deleted directions g in h cap E(K); each slice has rank up to 2 d_g. The resulting factor E_K 2^(L_K/2), L_K = sum over E(K) of (2 + 2 d_g), is 2^38 to 2^138 in the tested cases (n <= 24, k <= 4) although the true planted/null ratio is at most 1.9. Any proof of the planted half through a worst-case rank-loss bound therefore needs the null functional below 2^(-Theta(k^2 d_max)), which fails in the middle regime (cubics whose null rank is of order k^2 d_max); the loss must be averaged over K and h (C1427).
 
 - Round 1542: no new failed approach.
+
+- Round 1543: no new failed approach. Note: SPLIT-PIVOT loses a large constant at small n (Psi = 0.29-0.82 against sparse functional 2e-5 to 0.31 for n <= 24) because MIXED-PIVOT keeps only a q1^2 = 0.025 fraction of the rank; its advantage is structural (dense rows and columns), not numerical.
