@@ -815,3 +815,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1462: standard linear algebra: for symmetric or skew-symmetric matrices the rank equals the largest order of a nonsingular principal submatrix; nullity theorem (nullity of a principal submatrix of a nonsingular matrix equals that of the complementary principal submatrix of the inverse), mentioned for C1379.
 
 - Round 1463: no new references.
+
+- Round 1464: standard fact used in R507: the rank of an alternating matrix is twice the largest order of a nonzero principal Pfaffian, which requires a perfect matching of the induced graph.

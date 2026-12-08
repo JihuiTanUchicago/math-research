@@ -1551,3 +1551,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 
 ## Note (round 1463): no F-entry; the middle-rank gap closes only asymptotically (n_0 about 2^126 for delta = 0.3, eps = 0.1) with the current crude character bound of R501. Section 324.
+
+
+## Note (round 1464): no F-entry; item 88 closed with the quadratic case of C1373 conditional on C1377 and degree >= 3 open. Section 325.

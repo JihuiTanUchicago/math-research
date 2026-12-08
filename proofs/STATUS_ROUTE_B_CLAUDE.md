@@ -3545,3 +3545,6 @@ Topic check: R505 shows f is monotone under principal submatrices, reducing the 
 
 ## Round 1463 (item 88, round 9/10)
 Topic check: R506 shows that, assuming the rank inequality C1377, the low-rank bound R501 and the rank-bias bound C1376 together cover all quadratic forms for constant advantage once n is (astronomically) large, so the quadratic case of C1373 reduces to C1377. C1377 itself is now verified for all orders up to 6 and proved for NF-certified matrices.
+
+## Round 1464 (item 88 closed)
+Topic check: item 88 is closed: at k = Theta(log n) degree methods are impossible (F242), and at k = n^delta the quadratic case of C1373 is reduced to the random principal-submatrix rank inequality C1377, now proved for NF-certified matrices, for orders <= 6 and to second order in q (R507). Item 89 aims to prove C1377 in general and to take the first cubic step (C1380).

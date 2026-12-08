@@ -980,3 +980,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1461: R503 -> R504 (NO-FILL: C1377 proved for the NF class; exhaustive for N <= 6); C1377 reduced to C1378 (non-NF matrices).
 - Round 1462: R504 -> R505 (CERTIFY: monotonicity of f, reduction to nonsingular matrices, NF certificates); C1378 reduced to C1379.
 - Round 1463: R501-R505 -> R506 (QUAD-CLOSE: middle-rank gap closed asymptotically for constant advantage, conditional on C1377; C1377 holds for orders <= 6).
+- Round 1464: R503-R506 -> R507 (SMALL-Q: C1377 to second order in q); item 88 closed; item 89 (C1377 general, cubic GF(2) forms) opened.
