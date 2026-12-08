@@ -1624,3 +1624,6 @@ In the exact subset form of R528, D_j(U) >= 0 fails in 6275 of 6554 tested 6-ver
 
 
 ## Note (round 1486): no F-entry; the generating-function certificate succeeded on all tested graphs. Section 347.
+
+
+## Note (round 1487): no F-entry. Section 348.

@@ -12780,3 +12780,14 @@ Self-critique:
 1. Nonnegative t-coefficients are sufficient but not necessary; C1393 could fail on larger graphs while C1392 still holds.
 2. The tests are exhaustive only up to 6 vertices; for 7-9 vertices they are random samples.
 3. C1393 has no proof yet; its form (sums of rank indicators over subsets of consecutive sizes) suggests a matroid or symplectic-space counting argument, not yet attempted.
+
+
+## Section 348 (round 1487, item 91 round 3/10): C1393 holds on all 2097151 labelled graphs with 7 vertices (compiled exhaustive check; minimum coefficient 0) (R530, C1393-EXH)
+
+Computation C1393-EXH (R530; experiments/s41/r1487_c1393.c, compiled with gcc -O2). For every labelled graph on N vertices with nonzero rank, all subset ranks r(U) are computed by Gaussian elimination over GF(2) and the coefficients c_(j,m) = sum over |U| = m+1 of A_j(U) + sum over |U| = m+2 of B_j(U) (R529) are evaluated for all j = 1..rank/2 and m = 0..N. Results: N = 6: 32767 graphs, no negative coefficient, minimum 0; N = 7: 2097151 graphs, no negative coefficient, minimum 0 (60 s). Together with R529 this proves, for all alternating GF(2) matrices of order at most 7, the averaged recursion C1392 for every q in [0,1], and hence (by the induction of R527 and R510, whose Schur complements have smaller order) the domination C1382, the rank inequality C1377 and the p-biased rank-bias bound C1376 for all quadratic forms whose interaction matrix has order at most 7.
+Small cases by hand: c_(j,0) = 0 (sets of size 1 contain no edge; for |U| = 2, B_j = [r(empty) >= 2j] - [r(U) >= 2j+2] = 0 for j >= 1).
+
+Self-critique:
+1. The computation is a finite verification; it says nothing about orders >= 8 beyond the random samples of R529.
+2. The C program was not independently reviewed in this round; it reproduces the Python values of R529 at N = 6 (no negative coefficient), which is a consistency check, not a proof of correctness.
+3. A conceptual proof of C1393 (local decomposition over edge-rooted configurations) is still missing.

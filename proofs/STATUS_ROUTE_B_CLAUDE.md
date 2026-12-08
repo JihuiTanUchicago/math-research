@@ -3614,3 +3614,6 @@ Topic check: R528 rewrites the averaged recursion C1392 exactly as a weighted su
 
 ## Round 1486 (item 91, round 2/10)
 Topic check: R529 turns the averaged recursion into a polynomial in t = q/(1-q) whose coefficients are integer counts of rank events over subsets of consecutive sizes, all nonnegative on every tested graph. The whole quadratic chain down to C1376 now rests on the q-free combinatorial inequality C1393.
+
+## Round 1487 (item 91, round 3/10)
+Topic check: R530 verifies the q-free certificate C1393 on every labelled graph with 7 vertices by a compiled exhaustive search, which proves the p-biased rank-bias bound C1376 for all quadratic forms of interaction order at most 7. A conceptual proof of C1393 for all orders is the remaining quadratic step.

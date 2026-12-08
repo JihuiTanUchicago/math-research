@@ -1003,3 +1003,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1484: R510 + R525 -> R527 (AVG-REC: uniform pivot average suffices and holds on all tests); C1392; item 90 closed; item 91 opened.
 - Round 1485: R503 + R527 -> R528 (DOUBLE-COUNT: exact subset form of C1392; local versions fail, F247).
 - Round 1486: R528 -> R529 (T-CERT: q = t/(1+t) gives integer coefficients; C1393 implies C1392 -> C1382 -> C1377 -> C1376).
+- Round 1487: R529 -> R530 (C1393 verified on all 7-vertex graphs; C1376 proved for order <= 7).
