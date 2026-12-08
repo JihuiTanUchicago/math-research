@@ -13326,3 +13326,41 @@ F260 (fixed-k pure Schur recursions): by EXPAND, the best k-step q^2 coefficient
 1. The proof is short; the auditor should check the commutation of Schur complement with principal submatrices over F2 and the independence of S' from D.
 2. Lemma GOOD-EDGE uses R534 (i), (iii), which are PENDING AUDIT; a self-contained proof of (i), (iii) for this use is in Section 352.
 3. Six rounds (1495 to 1500) went into the pure Schur route; the induced-subgraph branch was available from R510 onward.
+
+## Section 364 (round 1502, item 92 round 8/10): the quadratic case of C1373 assembled as one theorem; for cubic forms the R512 quantity X_T dominates Bin(nu, s^3) with nu the number of disjoint monomials on 40 of 40 random cubics, but the mixed-pivot step does not transfer directly (R545, QUAD-THM plus CUBIC-NU; C1402)
+
+Status: PENDING AUDIT.
+
+### 364.1 Theorem QUAD-THM (assembled)
+Setting of C1373: product planted model with clique size k = n^delta, 0 < delta < 1/2, edge probability p = e^(-2). For every GF(2) polynomial P of degree at most 2 in the edge variables and every eps in (0, 1), the distinguishing advantage of P is at most eps once
+  n >= 2^((log(4/eps)/0.0373 + 3)/(2 - 4 delta))   (about 2^126 for delta = 0.3, eps = 0.1).
+Ingredients and status:
+| step | content | status |
+|---|---|---|
+| R501 LOW-RANK | low-rank forms (rank 2r, r < (2 - 4 delta - o(1)) log2 n): advantage <= 2^(r/2 - 1) max |Delta| = n^(-(2 - 4 delta) + o(1)) 2^(r/2) | PENDING AUDIT |
+| R502 WITNESS, R503 COUPLING | |E_p[(-1)^P]| <= f(A) = E_S[2^(-rank(A_S)/2)], S a q-random set, q = 2p | PENDING AUDIT |
+| R544 MIXED-PIVOT | f(A) <= (1 - q^2/2)^(rank A/2) for every alternating A (C1377), so high-rank forms have tiny bias under both models | PENDING AUDIT |
+| R506 QUAD-CLOSE (audit run 111 repairs) | planted rank loss <= 2 |W cap E(K)|; combining the two regimes gives the bound above | PENDING AUDIT |
+The constant 0.0373 is the exponent from R506 (log of 1/(1 - q^2/2) at q = 2 e^(-2), base 2). Degree-1 polynomials are covered as rank-0 forms plus a linear part (R503 holds for every linear part).
+
+### 364.2 Cubic forms: the quantity of R512 (ii)
+For a cubic C = sum c_ijk x_i x_j x_k and h = indicator of a set T, R512 (ii) gives |E_p[(-1)^C]|^2 <= E_T[2^(-X_T)] with X_T = rank(M_T restricted to T)/2, M_T = sum over i in T of the slice matrices C_i, T an s-random set, s = 2p(1 - p). For a single monomial X_T = 1 exactly when its three variables lie in T, so X_T ~ Bin(1, s^3); for t disjoint monomials X_T ~ Bin(t, s^3).
+
+### 364.3 Computation CUBIC-NU (experiments/s41/r1502_cubic.py)
+40 random cubics (n = 6 to 9 variables, 2 to 12 monomials), exact enumeration over all T. tau = largest t with X_T >=_st Bin(t, s^3) for s = 0.05, ..., 1; nu = maximum number of pairwise disjoint monomials; rho = X_V (full set); maxX = max_T X_T.
+| comparison | holds |
+|---|---|
+| tau >= nu | 40 / 40 |
+| tau >= rho | 21 / 40 |
+| tau >= maxX | 21 / 40 |
+
+### 364.4 Conjecture C1402
+For every cubic form C with nu disjoint monomials and every s in [0, 1], X_T >=_st Bin(nu, s^3). Consequence with R512 (ii): |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu with s = 2p(1 - p), the cubic analogue of C1377 with nu in place of the rank.
+
+### 364.5 Obstacle to a direct mixed-pivot proof
+Pivot on a monomial {i, j, k} of a maximum disjoint family, D = {i, j, k inside T} (probability s^3). Off D, the natural comparison object is the cubic with i, j, k deleted, whose nu is at least nu - 1. But the restriction of M_T to T - {i, j, k} still contains the slices C_l for those of i, j, k that lie in T, so it is not the matrix of the deleted cubic and principal-submatrix monotonicity does not apply. On D one needs rank(M_T) >= 2 + rank of a complement, which requires a Schur-type identity for the sum of slices. Both points are the work of the next round.
+
+### 364.6 Referee self-criticism
+1. The assembled QUAD-THM rests on four pending lemmas; its constants are taken from R506 without recomputation.
+2. CUBIC-NU covers 40 small cubics only; nu is not invariant under linear changes of variables, which is acceptable for the planted model but makes C1402 a coordinate statement.
+3. The cubic route through R512 (ii) bounds only the bias of C under the null, not the planted advantage; R513, R514 show that activation by the clique dominates for cubics, so C1402 alone does not settle the cubic case of C1373.

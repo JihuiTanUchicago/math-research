@@ -1673,3 +1673,6 @@ By Lemma EXPAND (R543) the failure is structural: for girth >= 5 every pivot has
 
 ## F260 (round 1501): fixed-k pure Schur recursions
 By Lemma EXPAND the best k-step q^2 coefficient |E| - k - |E(C)| over pivot sequences is negative for k = 1, 2, 3 on greedy girth-5 graphs with 40 vertices and maximum degree 5 or 6 (values down to -7), and gets worse with k. Pure Schur recursions with any fixed number of steps cannot prove C1382; the mixed recursion of R544 does.
+
+## F261 (round 1502): direct transfer of the mixed pivot to cubic forms
+Deleting the three variables of a pivot monomial does not give a principal submatrix of M_T, because M_T still contains the slices of the deleted variables that lie in T; the monotonicity step of R544 fails as stated. A modified comparison object is needed (Section 364.5).
