@@ -41,71 +41,76 @@ def trace(v, r):
 def span_dim(vecs):
     return rank_big(list(vecs))
 
-rng = random.Random(1566)
-bad = 0; cnt = 0
-for r in (4, 5, 6):
-    L = 3 * r
+def _main():
+    rng = random.Random(1566)
+    bad = 0; cnt = 0
+    for r in (4, 5, 6):
+        L = 3 * r
+        pw = powers(r, L)
+        s = [trace(v, r) for v in pw]
+        # (2)
+        for g in range(1, 1 << r):
+            seq = [trace(mul(g, pw[j], r), r) for j in range(L + r)]
+            for t in range(L):
+                cnt += 1
+                if not any(seq[t:t + r]):
+                    bad += 1
+        # (1)
+        for _ in range(40):
+            I = [i for i in range(L) if rng.random() < 0.5]
+            J = [j for j in range(L) if rng.random() < 0.5]
+            if span_dim(pw[i] for i in I) < r or span_dim(pw[j] for j in J) < r:
+                continue
+            for a in range(1, 1 << r):
+                rows = []
+                for i in I:
+                    x = 0
+                    for jj, j in enumerate(J):
+                        if trace(mul(a, pw[i + j], r), r):
+                            x |= 1 << jj
+                    rows.append(x)
+                cnt += 1
+                if rank_big(rows) != r:
+                    bad += 1
+    print('checks (1)+(2):', cnt, 'failures', bad)
+
+    # (3) full M_h on S for r = 4, L = 6 (N = 18), S q-random
+    r, L = 4, 6
     pw = powers(r, L)
     s = [trace(v, r) for v in pw]
-    # (2)
-    for g in range(1, 1 << r):
-        seq = [trace(mul(g, pw[j], r), r) for j in range(L + r)]
-        for t in range(L):
-            cnt += 1
-            if not any(seq[t:t + r]):
-                bad += 1
-    # (1)
-    for _ in range(40):
-        I = [i for i in range(L) if rng.random() < 0.5]
-        J = [j for j in range(L) if rng.random() < 0.5]
-        if span_dim(pw[i] for i in I) < r or span_dim(pw[j] for j in J) < r:
+    N = 3 * L
+    def var(part, i):
+        return part * L + i
+    mons = [(var(0, i), var(1, j), var(2, k)) for i in range(L) for j in range(L) for k in range(L) if s[i + j + k]]
+    bad3 = 0; tested = 0
+    for _ in range(200):
+        S = [v for v in range(N) if rng.random() < 0.6]
+        XS = [v for v in S if v < L]; YS = [v - L for v in S if L <= v < 2 * L]; ZS = [v - 2 * L for v in S if v >= 2 * L]
+        if span_dim(pw[j] for j in YS) < r or span_dim(pw[k] for k in ZS) < r:
             continue
-        for a in range(1, 1 << r):
-            rows = []
-            for i in I:
-                x = 0
-                for jj, j in enumerate(J):
-                    if trace(mul(a, pw[i + j], r), r):
-                        x |= 1 << jj
-                rows.append(x)
-            cnt += 1
-            if rank_big(rows) != r:
-                bad += 1
-print('checks (1)+(2):', cnt, 'failures', bad)
+        w = span_dim(pw[i] for i in XS)
+        idx = {v: t for t, v in enumerate(S)}
+        Sset = set(S)
+        # slice matrices restricted to S
+        sl = {g: [0] * len(S) for g in S}
+        for (a, b, c) in mons:
+            for g, u, v in ((a, b, c), (b, a, c), (c, a, b)):
+                if g in Sset and u in Sset and v in Sset:
+                    sl[g][idx[u]] ^= 1 << idx[v]
+                    sl[g][idx[v]] ^= 1 << idx[u]
+        tot = 0.0
+        for mask in range(1 << len(S)):
+            M = [0] * len(S)
+            for t, g in enumerate(S):
+                if mask >> t & 1:
+                    M = [x ^ y for x, y in zip(M, sl[g])]
+            tot += 2.0 ** (-rank_big(M) / 2)
+        E = tot / 2 ** len(S)
+        tested += 1
+        if E > 2.0 ** (-w) + 2.0 ** (-r / 2) + 1e-12:
+            bad3 += 1; print('FAIL', len(S), w, E)
+    print('check (3): tested', tested, 'failures', bad3)
 
-# (3) full M_h on S for r = 4, L = 6 (N = 18), S q-random
-r, L = 4, 6
-pw = powers(r, L)
-s = [trace(v, r) for v in pw]
-N = 3 * L
-def var(part, i):
-    return part * L + i
-mons = [(var(0, i), var(1, j), var(2, k)) for i in range(L) for j in range(L) for k in range(L) if s[i + j + k]]
-bad3 = 0; tested = 0
-for _ in range(200):
-    S = [v for v in range(N) if rng.random() < 0.6]
-    XS = [v for v in S if v < L]; YS = [v - L for v in S if L <= v < 2 * L]; ZS = [v - 2 * L for v in S if v >= 2 * L]
-    if span_dim(pw[j] for j in YS) < r or span_dim(pw[k] for k in ZS) < r:
-        continue
-    w = span_dim(pw[i] for i in XS)
-    idx = {v: t for t, v in enumerate(S)}
-    Sset = set(S)
-    # slice matrices restricted to S
-    sl = {g: [0] * len(S) for g in S}
-    for (a, b, c) in mons:
-        for g, u, v in ((a, b, c), (b, a, c), (c, a, b)):
-            if g in Sset and u in Sset and v in Sset:
-                sl[g][idx[u]] ^= 1 << idx[v]
-                sl[g][idx[v]] ^= 1 << idx[u]
-    tot = 0.0
-    for mask in range(1 << len(S)):
-        M = [0] * len(S)
-        for t, g in enumerate(S):
-            if mask >> t & 1:
-                M = [x ^ y for x, y in zip(M, sl[g])]
-        tot += 2.0 ** (-rank_big(M) / 2)
-    E = tot / 2 ** len(S)
-    tested += 1
-    if E > 2.0 ** (-w) + 2.0 ** (-r / 2) + 1e-12:
-        bad3 += 1; print('FAIL', len(S), w, E)
-print('check (3): tested', tested, 'failures', bad3)
+
+if __name__ == '__main__':
+    _main()

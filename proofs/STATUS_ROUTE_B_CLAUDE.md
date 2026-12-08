@@ -3777,3 +3777,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1565 (topic check): item 99 (a), the 4-clique parity at exponent n^2. C1443 was false as stated because a fixed matching hits dead blocks with constant probability; R608 repairs the matching (live pairs) and handles the first block, and C1444 isolates the remaining issue: per-block non-degeneracy driven by the fresh masks.
 
 - Round 1566 (topic check): item 99 (b). R609 exhibits an explicit deterministic dense cubic (the overcomplete trace cubic) in the rank-metric branch of the three-way split, with bias exp(-c (qN)^(1/2)), enough for delta < 1/2; C1445 asks for the linear-size version through good codes.
+
+- Round 1567 (topic check): item 99 (b) and (c). C1445 is proved: code cubics are deterministic dense cubics in the rank-metric branch with bias exp(-c N), and the planted version holds for delta < 1/2. F307 explains why branch II must be formulated after removing a combinatorial part.

@@ -15764,3 +15764,38 @@ The window lemma is the only general information about powers of alpha, and it f
 2. TRACE-CUBIC is a single explicit family; it shows branch II is populated by deterministic cubics, not that C1441 holds for a broad class.
 3. The rate exp(-c N^(1/2)) is far from the expected exp(-c N), and C1445 relies on code-theoretic input (good codes in the dual sense) that is standard but not stated here with a reference.
 
+
+
+## Section 432 (round 1567, item 99 round 3/10): code cubics have bias exp(-c N), null and planted (R610, CODE-CUBIC; C1445 proved; F307; C1446)
+
+Status: PENDING AUDIT.
+
+### 432.1 Setup
+Let G be an r x L generator matrix of a binary linear [L, r, d] code and a_i in F_(2^r) its i-th column (in a fixed F2-basis of F_(2^r)). Put A(x) = sum_(i<L) x_i a_i and P(x, y, z) = Tr(A(x) A(y) A(z)) on N = 3L coordinates (three copies of the coordinate set). The trilinear coefficient of x_i y_j z_k is Tr(a_i a_j a_k).
+
+### 432.2 Spanning lemma (proved)
+For gamma != 0 the vector (Tr(gamma a_i))_(i<L) is a nonzero codeword (the map gamma -> Tr(gamma .) is a bijection onto the dual space, and a functional evaluated on the columns of G is a codeword), so it is nonzero on >= d coordinates. If J is q-random among L - D coordinates (any D deleted), {a_j : j in J} fails to span only if some gamma != 0 vanishes on all of J, which has probability <= (1 - q)^(d - D) for each gamma; so P(fail) <= (2^r - 1)(1 - q)^(d - D).
+
+### 432.3 Theorem CODE-CUBIC (proved)
+By the link lemma of R609 (it only uses that the coordinate images span), for a q-random S with spanning images in all three parts, and h uniform in S, the Y_S x Z_S block of M_h has rank r unless a(h) = sum over h cap X_S of a_i vanishes, which has probability 2^(-r). Hence, by SPARSE-VDC (R574, d = 3),
+  |bias_p P|^2 <= 2^(-r) + 2^(-r/2) + 3 (2^r - 1)(1 - q)^d.
+Planted version: SPARSE-VDC holds with S1 = S - E(K) and no conditioning loss (R574); the fixed coordinates contribute only terms of degree <= 2 in the free coordinates, which do not enter M_h. The spanning lemma with D = |E(K)| <= C(k,2) gives
+  |bias_planted P|^2 <= 2^(-r) + 2^(-r/2) + 3 (2^r - 1)(1 - q)^(d - C(k,2)).
+Rates: by Gilbert-Varshamov there are [L, r, d] codes with d >= c L and r >= R L for every R < 1 - H(c). Taking R <= min(1 - H(c), c log2(1/(1 - q))/2) - o(1) makes 2^r (1 - q)^(c L/2) <= 2^(-r) up to constants, so |bias_p P| <= exp(-c1 N), and the planted bound is the same whenever C(k,2) <= c L/2, i.e. for k^2 = O(N), in particular for delta < 1/2.
+
+### 432.4 Exact checks (experiments/s41/r1567_code.py)
+| check | parameters | cases | failures |
+|---|---|---|---|
+| minimum distance via traces equals code distance | r = 4, 5, 6; L = 2r, 3r (L <= 14) | 6 | 0 |
+| exact P(J fails to span) <= (2^r - 1)(1 - q)^(d - D) | q = 0.3, 0.6; D = 0, 1, 2 deleted coordinates | 12 | 0 |
+| planted SPARSE-VDC quantity <= 2^(-r) + 2^(-r/2) | r = 4, L = 6, N = 18; 2 coordinates deleted; S with spanning images | 25 | 0 |
+(experiments/s41/r1566_trace.py was wrapped in a main function so that its helpers can be imported; its output is unchanged.)
+
+### 432.5 F307 and C1446
+F307: high analytic rank alone does not give robust rank-metric links (adding a diagonal part sum x_i y_i z_i creates rank-2 elements in the link span), so branch II must be stated after removing a combinatorial part, as in C1440/C1441. C1446: characterize cubics whose link spans are robust rank-metric codes beyond field multiplication.
+
+### 432.6 Referee self-criticism
+1. CODE-CUBIC is a family built to fit RANK-SPAN; it confirms that branch II contains explicit dense cubics with optimal rate, not that general cubics fall into it.
+2. Gilbert-Varshamov gives existence only; the family is deterministic once a code is fixed, but an explicit good code would make the example fully constructive.
+3. The planted reduction treats E(K) as an arbitrary set of at most C(k,2) deleted coordinates, which is pessimistic; the actual planted coordinates of a specific encoding could interact with the code structure, which is not analyzed.
+
