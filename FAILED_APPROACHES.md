@@ -1490,3 +1490,6 @@ All circuit steps use monotonicity (X + E(A) inside Y, certificates as edge sets
 
 
 ## Note (round 1445): the cost factor (1-p)^(-|N|) proposed for mixed certificates in item 87 is wrong; the correct planted/null factor is at most exp(|N| C(k,2)/(M - |F| - C(k,2))) (R488). Not a failed route, a corrected definition. Section 306.
+
+
+## Note (round 1446): no F-entry; the feared blow-up of the overlap D for gates sharing non-edges does not occur on the planted side (R489); the cost moves to the null Janson term (C1366). Section 307.

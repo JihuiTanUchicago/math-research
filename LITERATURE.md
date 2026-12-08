@@ -779,3 +779,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1444: slice functions and the replacement of negated literals by threshold functions (Berkowitz, 1982) used in R487; quoted, not reproved.
 
 - Round 1445: no new references (R488 uses only exact counting on G(n,m)).
+
+- Round 1446: no new references (R489 uses exact counting on G(n,m) and Janson's inequality as in audit run 102).

@@ -3491,3 +3491,6 @@ Topic check: item 86 is closed with the monotone line identified as known (R485,
 
 ## Round 1445 (item 87, round 1/10)
 Topic check: R488 shows that non-edge conditions on fewer than about n^2/k^2 edges change the planted/null ratio of a gate by at most a constant factor, so the slice threshold literals are not where the cut argument loses. The remaining slice question (C1365) is whether gates testing global non-edge conditions are needed, and the overlap term D for gates with non-edge literals is still to be done.
+
+## Round 1446 (item 87, round 2/10)
+Topic check: R489 shows that gates sharing non-edges do not increase the planted excess overlap D, so the mixed cut inequality holds with the clique-part D for certificates with o(n^2/k^2) non-edges. The new cost sits in the null Janson term, multiplied by (1-p)^(-s) for s shared non-edges (C1366).

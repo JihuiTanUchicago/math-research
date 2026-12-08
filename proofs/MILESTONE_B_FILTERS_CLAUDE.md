@@ -11964,3 +11964,21 @@ Self-critique:
 1. The cut inequality R480 was proved for monotone gates with clique-shaped certificates; using mixed certificates as its 'shape' requires redoing the overlap term D for gates with non-edge literals, which was not done.
 2. The computation uses p = 0.3 and small n, far from k = ln n, p = e^(-2); it only checks the bound (ii), which is proved anyway.
 3. C1365 restates the natural obstruction (global counting gates) and may coincide with known limits of restriction-type and approximation methods; no new lower-bound mechanism is proposed yet.
+
+
+## Section 307 (round 1446, item 87 round 2/10): shared non-edges do not increase the planted excess overlap D; they enter only the null-side Janson term, with factor (1-p)^(-s) (R489, MIXED-OVERLAP; mixed cut inequality; C1366)
+
+Setting of R487-R488. Two mixed-certificate gates g_i = g_{F_i,N_i} (i = 1, 2) are compatible if F_1 meets no edge of N_2 and F_2 meets no edge of N_1; then g_1 AND g_2 = g_{F_1 cup F_2, N_1 cup N_2}. Let a = |F_1 cap F_2|, s = |N_1 cap N_2|, and define the null and planted correlations C_X = P_X[g_1 g_2]/(P_X[g_1] P_X[g_2]) and C_Y likewise.
+
+Lemma MIXED-OVERLAP (R489).
+(i) Null side, exact: C_X = [m]_(f_1+f_2-a) [M-m]_(nu_1+nu_2-s) [M]_(f_1+nu_1) [M]_(f_2+nu_2) / ([M]_(f_1+f_2-a+nu_1+nu_2-s) [m]_(f_1) [M-m]_(nu_1) [m]_(f_2) [M-m]_(nu_2)), which is p^(-a) (1-p)^(-s) up to slice corrections of relative size O((f+nu)^2/M).
+(ii) Planted excess: C_Y/C_X = R(g_1 g_2)/(R(g_1) R(g_2)). By R488, R(g_1 g_2) <= R(F_1 cup F_2, empty) exp((nu_1+nu_2-s) K2/(M - f_1 - f_2 - K2)). Conversely, for each K with N_i disjoint from E(K) the non-edge factor of the planted/null quotient is at least 1 (Section 306), so R(g_i) >= R(F_i, empty)(1 - nu_i theta_(F_i)), where theta_F is the largest probability that a fixed edge outside F lies in E(K) when K is drawn with weight proportional to its planted contribution to F. Hence C_Y/C_X <= [R(F_1 cup F_2, empty)/(R(F_1,empty) R(F_2,empty))] exp((nu_1+nu_2) K2/(M - f_1 - f_2 - K2)) / ((1 - nu_1 theta_(F_1))(1 - nu_2 theta_(F_2))): the clique part of R480's overlap times a factor 1 + o(1) whenever nu_i = o(n^2/k^2) and nu_i theta = o(1). Shared non-edges (s) do not appear in this bound.
+(iii) Exact computation (experiments/s41/r1446_overlap.py; n = 12, k = 4, m = 20, F_i triangles, nu = 8): with disjoint F's, C_X = 1.01, 2.09, 4.21, 15.4 for s = 0, 2, 4, 8 (slice value of (1-p)^(-s): 1.00, 2.06, 4.24, 18.0), while C_Y/C_X = 0.75, 0.68, 0.60, 0.47; with F's sharing one edge, C_X = 3.11, 6.56, 13.8, 54.6 (about p^(-1)(1-p)^(-s)) and C_Y/C_X = 1.19, 1.08, 0.98, 0.81. The planted excess decreases with s.
+(iv) Mixed cut inequality. For a slice circuit whose cut gates are read through mixed certificates with at most nu non-edges, nu = o(n^2/k^2): S >= beta P[detected] / ((1 + D_mix) max_g R(g)), with max_g R(g) <= max_u N*_u exp(nu K2/(M - 2f - K2)) (R488) and D_mix <= D_clique (1 + o(1)) (ii). The only new cost is on the null side: wherever the null firing of a union of gates is controlled by Janson (audit run 102), the term Delta = sum over dependent pairs P_X[g_1 g_2] carries the factor (1-p)^(-s) p^(-a); at p = e^(-2) this is e^(0.145 s), so gates sharing s >> log(mu/Delta_clique)/0.145 non-edges make Janson's inequality vacuous.
+
+C1366 (new). Bound the null Janson term Delta for families of mixed-certificate gates of a slice circuit of size S: is sum over pairs of P_X[g_1 g_2] <= poly(S) (sum q_g)^2 max (1-p)^(-s), and can a circuit force many pairs with s = Theta(n^2/k^2) shared non-edges at total null mass at most beta?
+
+Self-critique:
+1. theta_F was not computed; the lower bound on R(g_i) is only qualitative, and for non-edges touching V(F) theta_F can be much larger than K2/M.
+2. The computation is one configuration at n = 12 (p = 0.3), with non-edges placed away from F; it illustrates (i)-(ii) but does not test adversarial placements.
+3. The mixed cut inequality (iv) assumes each cut gate is read through one mixed certificate; a general gate is a union of many mixed implicants, and the union bound over them is where C1365's global certificates re-enter.
