@@ -1101,3 +1101,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1582: additivity of analytic rank -> R624 DIAGONAL-EXACT; C1458 (precise: arank^(q) >= c arank) + R623 (i) + LOW-R3 -> cubic case of C1373 (single statement replacing the three-way split C1440/C1441); F322 (tail form of inheritance false, expectation form needed)
 - Round 1583: R625 (adversarial search: diagonal cubics minimize arank^(q)/arank at N <= 7) -> C1459 (sharp form of C1458); WRITEUP Section 13
 - Round 1584: bordered-rank computation + additivity + matching lower bound -> R626 BLOCK-ARANK and C1459 for block-disjoint cubics (q <= 0.7); F324; item 100 closed (Section 449), item 101 opened
+- Round 1585: R574, R575, R605, R607, R612, R613, R615, R618, R619, R620, R622 (i) -> R627 (consolidated proof document proofs/S4_CHAIN_CLAUDE.md for C1420, s = 4)

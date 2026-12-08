@@ -3813,3 +3813,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1583 (topic check): item 100 (c) and (d). The write-up now covers the closed s = 4 chain, the s = 5 obstacles and the reduction of the cubic case to C1458; an exact adversarial search finds disjoint monomials as the minimizers of arank^(q)/arank, suggesting the sharp form C1459.
 
 - Round 1584 (topic check): item 100 closed. The 4-clique parity at exponent n^2 holds for every fixed p (pending audit of the chain), the 5-clique parity is blocked by intrinsic apex leakage, and the cubic case of C1373 is reduced to the inheritance statement C1458, whose sharp form C1459 is now proved for block-disjoint cubics at q <= 0.7.
+
+- Round 1585 (topic check): item 101 (c). The 4-clique parity bound exp(-c n^2) is now available as a single self-contained proof (proofs/S4_CHAIN_CLAUDE.md) with explicit conditioning and constants, depending only on the registered SPARSE-VDC and RANDOM-RANK lemmas.

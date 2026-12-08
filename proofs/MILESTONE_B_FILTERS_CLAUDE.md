@@ -16435,3 +16435,23 @@ Open: C1458/C1459 in general, C1456/C1457, the audit of the s = 4 chain, the deg
 2. Block-disjoint cubics are close to the diagonal case; the real difficulty of C1458 (overlapping slices) is untouched.
 3. Item 100 leaves the main conditional theorem (s = 4) unaudited; the audit-support document planned for item 101 is necessary before relying on it.
 
+
+
+## Section 450 (round 1585, item 101 round 1/10): the s = 4 chain as one proof document (R627); F325
+
+Status: PENDING AUDIT.
+
+### 450.1 The document
+proofs/S4_CHAIN_CLAUDE.md proves: for every fixed p in (0, 1/2], |bias_p(4-clique parity)| <= exp(-c(p) n^2), and the planted version for |K| = k <= n/8 with K independent of the vertex partition. Structure: Step 1 degree-4 SPARSE-VDC with conditioning on G_L, G_R and Jensen; Step 2 the CYCLE-FLAT submatrix and Cauchy-Schwarz, reducing to E 2^(-rank F) <= exp(-c m^2); Step 3 exponential moment over the block bits U on S_AD and average over V on S_BC, reducing to a probability over a uniform random Lambda; Step 4 column factorization with outer variables O = (Lambda, S_AD, y, S_BD, G_L) and iid column variables W_c; Step 5 averaging out G_L by MASKED-RANDOM-RANK and Markov; Step 6 the reduction to single triples (u, R, C1) with explicit ranges and Chernoff bounds; Step 7 BILINEAR-LIGHT with the conditions on tau and c; Step 8 the order of constants; Step 9 the planted deletion. An appendix lists the ten exact-check scripts.
+
+### 450.2 Dependencies and audit points
+External to the document: R574 (SPARSE-VDC in degree 4, p-biased, with the planted form S1 = S - E(K)) and R575 (RANDOM-RANK). Every other step is proved in the document.
+
+### 450.3 F325
+Three loosely stated points of the registry (ranges in R619, the order of Markov and the power m in R618, the condition c < tau/2 in R620) are written out; none changes the argument.
+
+### 450.4 Referee self-criticism
+1. A consolidation written by the author of the chain is not an independent check; it lowers the cost of an audit but does not replace it.
+2. The constants are given only by their order of choice, not numerically; c(p) at p = e^-2 is extremely small.
+3. The document relies on R574 as registered; if R574 needs extra hypotheses in degree 4 (for example on the coupling for q = 2p), the theorem inherits them.
+
