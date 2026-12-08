@@ -3500,3 +3500,6 @@ Topic check: R490 shows the null Janson blow-up from shared non-edges is removab
 
 ## Round 1448 (item 87, round 4/10)
 Topic check: R491 proves Janson's inequality for mixed conjunctions (with Delta/(1-mu)) and shows the null side of the slice cut argument costs at most polynomial factors, so C1367 is not an obstruction. Every super-polynomial loss is now located in one quantity, the planted/null ratio of gates with global mixed implicants (C1368).
+
+## Round 1449 (item 87, round 5/10)
+Topic check: R492 shows that the slice cut argument, even after all mixed repairs, is additive over gates and is capped at n^(3/2+o(1)) by the triangle-count threshold gate (F237). Item 87 now turns to non-additive mechanisms (C1369): which part of the monotone approximation or quasi-sunflower merging can be stated on the slice, and where threshold gates break it.

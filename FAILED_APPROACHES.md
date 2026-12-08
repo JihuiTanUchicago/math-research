@@ -1499,3 +1499,7 @@ All circuit steps use monotonicity (X + E(A) inside Y, certificates as edge sets
 
 
 ## Note (round 1448): no F-entry; the suspected null-side obstruction C1367 does not exist beyond polynomial factors (R491). The Harris step in Janson's proof is invalid for mixed conjunctions but is replaced by conditioning at cost 1/(1-mu). Section 309.
+
+
+## F237 (round 1449): additive per-gate counting (cut argument) on the slice
+The cut inequality, repaired for mixed certificates (R488-R491), divides the circuit's advantage by the largest per-gate excess. The triangle-count threshold gate, of size O(n^3) polylog, has excess n^(-3/2+o(1)) under planted versus null G(n,m) at p = e^(-2), k = ln n, so every such bound is at most n^(3/2+o(1)) up to polynomial factors. In the monotone case the restriction to clique-shaped certificates with bounded overlap excluded threshold gates; on the slice it cannot be imposed. Lesson: super-polynomial slice bounds need a non-additive argument. Section 310; R492.
