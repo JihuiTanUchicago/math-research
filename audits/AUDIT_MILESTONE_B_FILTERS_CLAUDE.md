@@ -5250,3 +5250,57 @@ repaired; R607: second AI audit: gap repaired (two false intermediate statements
 'C1441 implies cubic C1373': second AI audit: OPEN GAP as stated; C1444 false as stated (C1444', C1444'' proposed).
 A later pass should look at: whether rounds after 1567 use C1444 in the uncorrected form or the Bernoulli(1/2) of
 R607; the planted version of CYCLE-FLAT (427.6 item 3) if it is written; write-up Section 11 (row 26c-43).
+
+## Audit pass 2026-12-08 (run 125): Sections 433 to 439 (rounds 1568 to 1574, R611 to R617)
+
+Audited commit of the proof file: 732a694 (Round 1574). Scope: Sections 433 to 439 read line by line; 427.1, 427.2,
+430.1, 426.1 and 396.1 reread for the definitions (F, live, private configuration, planted SPARSE-VDC). Not in
+scope: the author's scripts experiments/s41/r1568 to r1574 (not run) and the tables 433.4, 435.3, 436.5, 438.1,
+439.1; F308 to F314 in FAILED_APPROACHES.md; WRITEUP Section 12 (row 26c-43).
+
+Findings by statement.
+- 433.1 block formula and locality: OK (T1).
+- 433.2 ROW-BLOCK (i): MINOR, missing hypothesis. g must count only d with ad in S (otherwise the block is 0):
+  17 exact violations of P <= 2^(-g) in 134 cases under the unrestricted reading, none under the restricted one
+  (T2). The constant 1/2 is right because S is conditioned in 433.1 (the q/2 of R607 does not apply). This answers
+  the point noted at the end of run 124.
+- 433.2 (ii): ERROR in an intermediate statement, corrected, (iii) unchanged. 'At least m/2 columns d with ...
+  ad in S' cannot hold for q < 1/2 (Bin(m, q) columns; T3 at q = 2e^-2). Corrected to qm/4 columns with a complete
+  proof of the exp(-c m^2) tail (three Chernoff-plus-independent-columns steps; see the note in the proof file).
+- 433.2 (iii): OK with g >= qm/4.
+- 433.3: reduction C1447 => C1442 OK. The 'sequential form' with arbitrary fixed Pi is false for c >= 2pq
+  (Pi = sum_d rowspace X_(a,d) + rowspace W_ad contains every rowspace R_a); not used later.
+- 434.2 EXP-MOMENT: OK; 'live' must mean ad in S; then equality, exact in 22 instances (T4).
+- 434.3 dual count: OK (T5). 434.4: OK (Jensen; Markov for C1442).
+- 435.1 COLUMN-FACTORIZATION: OK (T6 for the one-column identity; independence across c checked by hand: only
+  G_R[c, .] on D, s_ac, s_bc, x_(., c) depend on c). 435.2: OK; quantifiers made explicit (annealed P(Lambda);
+  exceptional set of (y, G_L, S_BD) of probability 2^(-gamma m^2); gamma <= min(log2 1/(1-p), log2 1/(1-q))).
+- 436.1: OK (T6). 436.2 HYPERCUBE: OK (T7). 436.3 DIAG-PIVOT: OK; the pivot set and the Schur correction at step
+  i use only entries in rows <= i and matched columns of earlier steps, never G[i, pi(i)]; checked as full
+  stochastic dominance (T8). 436.4: OK; necessary condition on zero columns of Lambda recorded.
+- 437.1 planted PRIVATE-PAIR-RANK: OK for cubic P. It is void unless s > C(k,2), so it does not close the planted
+  half of C1440 / C1441 (open gap of runs 123, 124).
+- 437.2 planted CYCLE-FLAT: OK, verified by polynomial expansion of the planted 4-clique parity (T9); F312
+  confirmed.
+- 438.2 C1451 => C1449: holds with explicit quantifiers (note in the proof file); undetermined as worded.
+  log2(2(1 - e^-2)) = 0.7902.
+- 439: computation and summary; the summary's 'chain of exact reductions' is accurate as a chain of implications;
+  C1451 and the exceptional-Lambda count remain open (439.4 item 3 says so).
+
+Tests: python3 audits/scripts/audit_r1568_r1574_dual_chain.py (3 s). Output:
+```
+T1 block formula / locality: 4530 row checks (toggle = W_ad placed in block (a,d)), no failure
+T2 ROW-BLOCK (i): 134 cases; violations with g counted over d with ad in S: 0 (max P*2^g = 1.000); violations if g counts all d with rank W_ad >= r: 17
+T3 q = 2e^-2 = 0.271, m = 400: max over 20000 rows of #{d : ad in S} = 144 < m/2 = 200 (mean q m = 108)
+T4 EXP-MOMENT: equality E_u 2^(-rank F) = E_(x,y)(-1)^(x F0 y) 1[all ad in S] exact in 22 instances (m = 2: 12, m = 3: 8, m = 4: 2); examples (m, |S_AD|, lhs, P-bound): (3,5,0.1562,0.625), (3,6,0.1016,0.4062), (4,14,0.01217,0.03087), (4,14,0.01001,0.1309)
+T5 dual count: P_V(all forms vanish) = 2^(-|S_AD|) #Lambda for 40 random (instance, x, y), m = 3, exact
+T6 one column: P_x(conditions of column c) = 2^(-rank N_u[R,C1]) in 200 instances (m = 4..6)
+T7 HYPERCUBE: 142 pairs (u, u1) in B with u + u1 in L; P_p(B) <= |L| max(p,1-p)^m for p = 0.135, 0.5, 0.8 (max ratio 1.000)
+T8 DIAG-PIVOT: P(rank(G o Q) >= k) >= P(Bin(t, min(p,1-p)) >= k) for all k in 180 cases (t = 2..4, p = 0.2, 0.5, 0.8; min slack 0.00e+00)
+T9 planted CYCLE-FLAT by polynomial expansion (m = 3, 12 instances): 392 entries with a,b,c,d outside K equal the null formula; entries with a fixed cross edge in the rectangle vanish; 52 of 458 other entries touching K have a forced G_L or G_R bit (F312)
+```
+
+Verdict: second AI audit: no gap found in R611 to R615 after the corrections (one false intermediate statement
+in R611 (ii) corrected; missing hypothesis in R611 (i) added). R616, R617 are computations, not rerun.
+A later pass should look at: the author's tables (rerun r1573, r1574 with other seeds); whether item 100 (rounds
+from 1575) states C1451 with the quantifiers above; the exceptional-Lambda count (F309) if it is written out.

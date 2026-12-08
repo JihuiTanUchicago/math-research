@@ -15845,8 +15845,12 @@ so R_a depends only on the bits U[a, d], d in D, and the row blocks are independ
 (ii) W_ad is the submatrix of V_BC^T on rows {c : ac in S, G_R[c,d] = 1} and columns {b : bd in S, G_L[a,b] = 1}. As in R606 (i) (Chernoff over independent columns), except with probability exp(-c m^2) at least m/2 rows a have at least m/2 columns d with both masks of size >= c1 m and ad in S; by RANDOM-RANK and a union bound over at most 4^m mask pairs, all submatrices of V_BC^T of size >= c1 m x c1 m have rank >= c1 m/2 except with probability exp(-c m^2).
 (iii) Hence, except with probability exp(-c m^2), at least m/2 rows a satisfy (i) with g >= c m, and by independence over a, P(fewer than m/4 row blocks of rank >= c m/2) <= 2^m 2^(-c m * m/4) = exp(-c m^2). QED.
 
+[Auditor note, run 125: 433.1 OK (T1: toggling U[a,d] adds exactly W_ad in block (a,d), 4530 row checks). 433.2 (i): MINOR, missing hypothesis: g must count only blocks d with ad in S. For ad outside S both U[a,d] and V[a,d] vanish and the block is 0 whatever rank W_ad is; counting all d with rank W_ad >= r gives 17 violations of P <= 2^(-g) in 134 exact cases, counting only ad in S gives none (T2). With that hypothesis the constant 1/2 is right, because 433.1 conditions on S and U[a,d] is then a uniform bit; the q/2 of R607 (run 124) applies only when S is not conditioned. This settles the question left open at the end of run 124. 433.2 (ii): ERROR in an intermediate statement, conclusion unchanged: 'at least m/2 columns d with ... ad in S' is impossible for q < 1/2 (the number of d with ad in S is Bin(m, q); at the planted q = 2e^-2 = 0.271 no row reaches m/2, T3). Corrected statement and complete proof (the reference 'as in R606 (i)' points to a step that itself needed a repair in run 124): put c1 = pq/2. (a) Rows of S on A x C are independent, so except with probability exp(-c m^2) at least 7m/8 rows a have |T_a| >= qm/2, T_a = {c : ac in S}; fix S_AC. For one column d and one such a, |T_a cap N_GR(d)| is Bin(|T_a|, p), so column d has some good-T row a with row mask < c1 m with probability <= m exp(-c m); the columns G_R[., d] are independent, hence at most m q/8 columns d are spoiled except with probability exp(-c m^2). (b) The same with the roles exchanged: all but qm/16 columns d have |{b : bd in S}| >= qm/2, and for these the independent rows G_L[a, .] on A x B give a column mask < c1 m for some such d in at most m/8 rows a. (c) Rows of S on A x D are independent, so at most m/8 rows have fewer than qm/2 entries in S, except with probability exp(-c m^2). Hence, except with probability exp(-c m^2), at least 5m/8 >= m/2 rows a have at least qm/2 - qm/8 - qm/16 >= qm/4 columns d with ad in S and both masks of size >= c1 m. (iii) then holds with g >= qm/4 (the text already uses only g >= c m). The union bound over 4^m mask pairs for V_BC^T is fine (entries of V_BC are independent Bernoulli(q/2), independent of the masks).]
+
 ### 433.3 C1447 and the reduction
 C1447 (dispersion): for the independent row blocks of 433.1, rank F >= c sum_a rank R_a except with probability exp(-c m^2). With R611 (iii), C1447 gives rank F >= c m^2 except with probability exp(-c m^2), which is C1442, hence C1420 for s = 4. A sequential form: for every fixed subspace Pi of dimension <= c m^2, P(dim(rowspace R_a cap Pi) > (1 - c) rank R_a) <= 2^(-c m), using the m bits U[a, .] and the disjoint column blocks.
+
+[Auditor note, run 125: the reduction C1447 => C1442 is OK. The 'sequential form' is false for c >= 2pq (1 + o(1)): Pi_a = sum over d of (rowspace X_(a,d) + rowspace W_ad), placed in column block d, has dimension <= 2 sum_d rank W-mask <= 2pq m^2 (1 + o(1)) and contains rowspace R_a for every value of U[a, .], so the event has probability 1. It can only be meant for c < 2pq, and then for the actual Pi (span of the other row blocks), as item 1 of 433.5 says; it is not used later.]
 
 ### 433.4 Computation (p = 0.7, q = 0.8; fixed conditioning, distribution over the A x D bits of U)
 | m | bits | samples | max rank F | mean rank F | mean dispersion loss | lowest observed ranks (frequency) |
@@ -15883,6 +15887,8 @@ and averaging over the independent bits u_ad,
 The fixed blocks Y_ad (the part carrying V[a,d] and the B x C bits of U) drop out completely. QED.
 Exact check (experiments/s41/r1569_expmoment.py): m = 2, 3, 14 instances, enumeration of all u and all (x, y); the equality and the inequality hold in every instance.
 
+[Auditor note, run 125: 434.2 OK, with one precision: 'live (a,d)' must mean 'ad in S' here, not the R608 sense (ad in S and (U,V)[a,d] != (0,0)), which depends on the bit u_ad being averaged. With all ad in S the first relation is an equality (T4: exact in 22 instances, m = 2, 3, 4, |S_AD| up to 14); restricting the indicator to a subset would keep only the final inequality.]
+
 ### 434.3 Dual-count form (proved)
 W_ad = D1_(a,d) V_BC^T D2_(a,d), so x_a^T W_ad y_d = sum over bc in S of alpha^ad_c V[b,c] beta^ad_b with alpha^ad_c = x_(a,c) [ac in S] G_R[c,d] and beta^ad_b = G_L[a,b] [bd in S] y_(d,b). For fixed x, y these are |S_AD| linear forms in the |S_BC| uniform bits V[b,c] (bc in S), so P_V(all vanish) = 2^(-dim span) = 2^(-|S_AD|) #{Lambda in F2^(S_AD) : sum_ad Lambda_ad beta^ad alpha^ad^T = 0 on S_BC}. Entry (b,c) of that sum is p_bc^T Lambda q_bc with p_bc[a] = G_L[a,b] x_(a,c) [ac in S] and q_bc[d] = y_(d,b) [bd in S] G_R[c,d]. Therefore
   E_(U,V) 2^(-rank F) <= E_(x,y) 2^(-|S_AD|) #{Lambda in F2^(S_AD) : p_bc^T Lambda q_bc = 0 for all bc in S_BC}.
@@ -15912,6 +15918,8 @@ Exact check (experiments/s41/r1570_colfactor.py): m = 2, 6 instances; both sides
 
 ### 435.2 C1449 and the reduction
 C1449: there are gamma, c > 0 such that for all Lambda outside a family of size 2^((1 - c)|S_AD|) (and typical G_L, S), phi_Lambda(y) <= 2^(-gamma m) except for y in a set of probability 2^(-gamma m^2). Then sum over Lambda of P(Lambda) <= 2^((1-c)|S_AD|) + 2^(|S_AD|) 2^(1 - gamma m^2) <= 2^((1 - c1)|S_AD|) since |S_AD| is about q m^2, which is C1448; with R612 this gives C1442 and C1420 for s = 4.
+
+[Auditor note, run 125: 434.3, 434.4, 435.1, 435.2 OK (T5: dual count exact for 40 random (instance, x, y) at m = 3; T6: P_x(conditions of column c) = 2^(-rank N_u[R, C1]) in 200 instances). MINOR, quantifiers: (1) P(Lambda) in 435.1 is annealed: it averages over x, y, G_L on A x B, G_R on C x D and the S-bits on A x C, B x C, B x D, with S_AD fixed; C1448 is worded for fixed typical (G_L, G_R, S). The annealed bound sum_Lambda P(Lambda) <= 2^((1 - c)|S_AD|) gives the quenched one with c/2 outside probability 2^(-c|S_AD|/2) by Markov, and C1442 needs only the annealed bound, so nothing is lost. (2) In C1449, 'typical G_L, S' must be part of the exceptional event: phi_Lambda depends on (y, G_L, S_BD) and the exceptional set of triples must have probability <= 2^(-gamma m^2), with gamma m^2 >= c1 |S_AD|. (3) Necessary constraints: phi_Lambda >= (1 - p)^m (u = 0) and >= (1 - q)^m (R empty), so gamma <= min(log2(1/(1 - p)), log2(1/(1 - q))).]
 
 ### 435.3 Computation
 -log2(phi_Lambda(y))/m, Monte Carlo (8 instances of (Lambda, y, G_L, S_BD), 400 samples of column masks each):
@@ -15955,6 +15963,8 @@ DIAG-PIVOT gives a rank lower bound with failure exp(-c t) for a single Q; it is
 ### 436.4 Reduction (proved) and C1450
 By HYPERCUBE with t = gamma m, phi_Lambda(y) <= E_(R, C1)[ |L_(R,C1)| max(p, 1-p)^m ] + 2^(-gamma m), where L_(R,C1) = {w : rank((sum w_d E_d)[R, C1]) < 2 gamma m}. C1450 (density): for Lambda outside a family of size 2^((1-c)|S_AD|) and typical y, G_L, with probability >= 1 - 2^(-gamma m) over (R, C1), |L_(R,C1)| <= 2^(-gamma m) max(p, 1-p)^(-m). Then phi_Lambda(y) <= 3 * 2^(-gamma m), which is C1449; hence C1448, C1442 and C1420 for s = 4.
 
+[Auditor note, run 125: 436.1 to 436.4 OK (T6 for the identification r_c = rank N_u[R, C1]; T7: HYPERCUBE on 80 instances; T8: DIAG-PIVOT as full stochastic dominance, all tails, 180 exact cases, not only E 2^(-rank)). In 436.4 the bound is read as: on the event of C1450, P_u(rank < gamma m) <= |L| max(p, 1-p)^m <= 2^(-gamma m); off it, the trivial bound 1 with probability 2^(-gamma m). Necessary for C1450: since L contains every w supported on {d : lambda_d = 0 or kappa_d = 0 on C1}, the exceptional family must contain all Lambda with more than (log2(1/max(p, 1-p)) - gamma) m zero columns (0.21 m at p = e^-2); these are at most 2^((1 - c)|S_AD|), consistent.]
+
 ### 436.5 Computation (experiments/s41/r1571_density.py)
 Fraction of nonzero w with rank((sum w_d E_d)[R, C1]) < 2, four instances each (exact over all w for m <= 10, 1500 samples at m = 12):
 | p, q | m = 6 | m = 8 | m = 10 | m = 12 |
@@ -15984,6 +15994,8 @@ In the planted model the clique K fixes all its edges: G_L[a,b] = 1 for a, b in 
 Consequently R606, R607 and R611-R614 hold in the planted model with m replaced by m - k, and the planted C1420 (s = 4) follows from C1442 whenever k <= m/2.
 Exact check (part 2): 20 random planted instances (m = 3..5, 1-3 planted vertices per side); the 3142 surviving entries coincide with those of the null matrix built from the same random bits.
 
+[Auditor note, run 125: 437.1 OK for cubic P (the cubic part of P_K is the set of cubic monomials of P avoiding E(K); for P of degree > 3 new cubic monomials would appear and privacy could fail). The bound (3/4)^(s - C(k,2)) is void unless s > C(k,2): it does not supply the planted half of 'C1440 / C1441 implies cubic C1373' at s = k^(1 + eps) (open gap of runs 123, 124, unchanged). 437.2 OK: checked by honest expansion of the planted 4-clique polynomial (all 495 four-sets, m = 3, edges of K set to 1, D_h1 D_h2 computed as polynomials): the 392 entries with a, b, c, d outside K equal the null formula, entries whose rectangle uses a fixed cross edge vanish, and 52 of 458 other entries have a forced G_L or G_R bit, which is F312 (T9). Precision: the parts A - K, ..., D - K have unequal sizes m - |K cap part| >= m - k; take sub-parts of equal size.]
+
 ### 437.3 F312
 Deleting only the entries that touch fixed edges does not leave a null-distributed submatrix (F312); whole rows and columns must go.
 
@@ -16010,6 +16022,8 @@ Both quantities decay with m, but at m <= 40 the matrices N_u[R, C1] are about 1
 
 ### 438.2 F313 and C1451
 F313: HYPERCUBE replaces a p-biased probability by a uniform count and loses (2 max(p, 1-p))^m = 2^(0.791 m) at p = e^-2. C1451: P_u(rank N_u[R, C1] < gamma m) <= 2^(-gamma m) for p-biased u, typical Lambda, K, G_L, and (R, C1) outside probability 2^(-gamma m). C1451 is C1449 for one column without the detour through uniform densities; with R612-R613 it implies C1442 and C1420 (s = 4), null and planted (R615).
+
+[Auditor note, run 125: 438.2: 'C1451 implies C1449' holds with the quantifiers of the note after 435.2: for all Lambda outside a family of size 2^((1 - c)|S_AD|), all (y, G_L, S_BD) outside probability 2^(-gamma m^2), and (R, C1) outside probability 2^(-gamma m); then phi_Lambda <= 3 * 2^(-gamma m). As worded ('typical Lambda, K, G_L') the implication is not determined. Arithmetic: log2(2 (1 - e^-2)) = 0.7902 (text 0.791; table values agree to two digits). Tables 438.1 and 439.1 were not rerun.]
 
 ### 438.3 Write-up
 proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 12, summarizes R607-R616, F304-F313, C1443-C1451, with the parts A, B, C, D fixed independently of the planted clique.
@@ -16059,3 +16073,20 @@ Open: C1451 and the exceptional Lambda count (to finish C1442 and C1420 for s = 
 2. Item 99 produced exact reductions and examples but no unconditional improvement of the 4-clique exponent beyond exp(-c n).
 3. The chain C1451 -> C1442 includes an exceptional-Lambda count that has only been sketched (F309); the summary should not be read as a near-proof.
 
+
+## Auditor revision (2026-12-08, second AI audit, run 125: Sections 433 to 439, rounds 1568 to 1574)
+
+Scope: Sections 433 to 439 (R611 ROW-BLOCK, R612 EXP-MOMENT and dual count, R613 COLUMN-FACTORIZATION, R614 HYPERCUBE / DIAG-PIVOT, R615 planted versions, R616 and R617 computations; conjectures C1447 to C1451). Seven annotations '[Auditor note, run 125: ...]' inserted; no original text was changed or deleted.
+
+Findings.
+1. ROW-BLOCK (i): missing hypothesis 'ad in S' in the count g (MINOR; 17 exact counterexamples to the unrestricted reading). The probability 1/2 is correct once S is conditioned.
+2. ROW-BLOCK (ii): the intermediate statement 'at least m/2 columns d ... with ad in S' is false for q < 1/2, in particular at the planted q = 2e^-2; corrected to qm/4 columns, with a complete proof of the exp(-c m^2) tail. Lemma (iii) unchanged.
+3. 433.3: the 'sequential form' with an arbitrary fixed Pi is false for c >= 2pq (explicit Pi); not used later.
+4. EXP-MOMENT: 'live' must mean 'ad in S'; then the identity is exact.
+5. C1448 / C1449 / C1451: quantifiers made explicit (annealed against quenched; exceptional set in (y, G_L, S_BD) of probability 2^(-gamma m^2)); necessary bounds on gamma recorded.
+6. R615: no gap found; the loss C(k,2) for private pairs does not close the planted half of C1440 / C1441.
+No GAP and no ERROR in the final statements of R611 to R615. The chain C1451 => C1449 => C1448 => C1442 => C1420 (s = 4), null and planted, is correct as a chain of implications with the stated quantifiers; C1451 and the exceptional-Lambda count are open, so nothing unconditional about the exponent n^2 is proved.
+
+Tests: audits/scripts/audit_r1568_r1574_dual_chain.py (T1 to T9, 3 s). Not checked: the author's scripts r1568 to r1574 and the tables 433.4, 435.3, 436.5, 438.1, 439.1; F308 to F314 in FAILED_APPROACHES.md; write-up Section 12.
+
+Verdict: second AI audit: no gap found in R611 to R615 after the corrections above (one false intermediate statement corrected in R611 (ii)).
