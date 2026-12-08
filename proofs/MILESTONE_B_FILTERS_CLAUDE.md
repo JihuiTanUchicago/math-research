@@ -16186,3 +16186,37 @@ F317 explains why the bilinear count succeeds where the echelon count failed. C1
 2. The constants c(p) are not computed and are tiny at p = e^-2 (log2(1/(1-p)) = 0.209 forces tau with H(tau) < 0.1).
 3. The planted bound requires the four parts to be fixed independently of the planted clique and k <= n/8; both hold for k = n^delta, but this should be checked against the exact planted model of the programme (planted edges forced present, product measure elsewhere).
 
+
+
+## Section 443 (round 1578, item 100 round 4/10): end-to-end Monte Carlo of the CYCLE-FLAT exponent; FIVE-FLAT for the 5-clique parity (R621); F318; C1455
+
+Status: PENDING AUDIT.
+
+### 443.1 Computation (experiments/s41/r1578_mc.py)
+E 2^(-rank F/2) for the 4-clique CYCLE-FLAT matrix (R605), Monte Carlo (12 samples for m <= 16, 4 for m = 20, 24):
+| p, q | m | mean rank | min rank | mean rank / m^2 | -log2 E 2^(-rank/2) / m^2 |
+|---|---|---|---|---|---|
+| 0.5, 0.5 | 8 | 11.0 | 6 | 0.17 | 0.075 |
+| 0.5, 0.5 | 12 | 40.0 | 34 | 0.28 | 0.130 |
+| 0.5, 0.5 | 16 | 92.7 | 78 | 0.36 | 0.161 |
+| 0.5, 0.5 | 20 | 174.8 | 170 | 0.44 | 0.214 |
+| 0.5, 0.5 | 24 | 269.8 | 264 | 0.47 | 0.232 |
+| 0.3, 0.6 | 8 | 10.8 | 6 | 0.17 | 0.066 |
+| 0.3, 0.6 | 12 | 35.6 | 26 | 0.25 | 0.105 |
+| 0.3, 0.6 | 16 | 89.1 | 65 | 0.35 | 0.141 |
+| 0.3, 0.6 | 20 | 164.2 | 148 | 0.41 | 0.190 |
+| 0.3, 0.6 | 24 | 278.8 | 260 | 0.48 | 0.228 |
+The normalized exponent increases with m and the rank concentrates (min close to mean at m = 20, 24), consistent with the exp(-c m^2) bound of R620.
+
+### 443.2 Lemma FIVE-FLAT (proved)
+Free variables: cross edges L x R; fixed: G_L, G_R. A 5-set with i vertices in L has i(5 - i) cross edges, maximal (6) for i = 2, 3, so the free-variable degree of the 5-clique parity is 6 with top part T6 = sum over 5-sets of type (2,3) or (3,2) of (fixed edges) times (six cross edges). For a multilinear monomial z1...z6, D_h1 D_h2 D_h3 D_h4 has quadratic part sum over pairs {z_e, z_f} of z_e z_f Perm, where Perm is the sum over bijections of the other four variables onto h1..h4 of prod h_sigma(i)(z_i) (each derivative must take exactly one of the four variables); lower-degree parts contribute only linear and constant terms. For e = ac, f = bd (a, b in L; c, d in R), the 5-sets containing both are {a,b,c,d,g} with g in R (other cross edges ad, ag, bc, bg; fixed G_L[a,b], G_R[c,d], G_R[c,g], G_R[d,g]) and {a,b,x,c,d} with x in L (other cross edges ad, bc, xc, xd; fixed G_L[a,b], G_L[a,x], G_L[b,x], G_R[c,d]). Hence the stated formula. QED.
+Exact check (experiments/s41/r1578_five.py): 25 random instances (|L| = 4, |R| = 4 or 5), 4 random pairs each; the coefficient computed by finite differences Q(e+f) + Q(e) + Q(f) + Q(0) of Q = D_h1..D_h4 P (full 5-clique parity) equals the formula in all 100 cases.
+
+### 443.3 C1455 and F318
+C1455: with parts A, B in L and C, D in R (rows (a,c), columns (b,d)), the matrix F5 restricted to S has rank >= c m^2 except with probability exp(-c m^2); by degree-6 SPARSE-VDC this gives |bias_p(5-clique parity)| <= exp(-c n^2). F318: the chain must be adapted because the direction bits enter through degree-4 symmetric products; conditioning on h2, h3, h4 makes F5 affine in h1, which is the natural starting point.
+
+### 443.4 Referee self-criticism
+1. The Monte Carlo uses few samples at m = 20, 24 and cannot resolve the lower tail; it supports the scaling, not the tail constant.
+2. FIVE-FLAT only identifies the object; the rank statement C1455 is open.
+3. For s >= 6 the top degree and the apex structure grow (several apices), and a general s needs a uniform treatment not yet attempted.
+

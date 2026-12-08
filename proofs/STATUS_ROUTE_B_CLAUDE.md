@@ -3799,3 +3799,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1576 (topic check): item 100 (a). The CYCLE-FLAT chain is now closed for edge densities p in (0.293, 1/2]: the 4-clique parity has bias exp(-c n^2), null and planted (R619, pending audit of R605-R619); at the planted value p = e^-2 the final counting step fails (F316) and C1453 is the remaining target.
 
 - Round 1577 (topic check): item 100 (a) is complete modulo audit: R620 proves C1453 and closes the chain, so the 4-clique parity has bias exp(-c n^2) for every fixed edge density, including the planted value p = e^-2, null and planted. Next targets: the s-clique parity for s >= 5 (C1454) and the general cubic split C1440/C1441.
+
+- Round 1578 (topic check): item 100 (b). The end-to-end Monte Carlo shows the m^2 scaling of the 4-clique CYCLE-FLAT exponent, and FIVE-FLAT identifies the 5-clique flattening as a 4-cycle with an apex; the chain R612-R620 must be adapted by conditioning on three of the four directions (F318, C1455).

@@ -1043,3 +1043,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1576: the light-subspace count is a standard random-code argument (row-echelon revealing of a random matrix with independent entries and a volume bound for Hamming balls via the binary entropy function); no specific external result is cited.
 
 - Round 1577: no new external references; BILINEAR-LIGHT uses only Hamming-ball volume bounds via the binary entropy function and the repository RANDOM-RANK lemma.
+
+- Round 1578: no new external references.
