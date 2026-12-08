@@ -247,3 +247,27 @@ All statements in this section are PENDING AUDIT; proofs are in proofs/MILESTONE
 
 11.6 Open after this section: C1440/C1441, C1442, C1438 (no exceptional cubic found), and the degree barrier F275/F285.
 
+
+
+## 12. The 4-clique parity at exponent n^2, rank-metric cubics and planted robustness (rounds 1564-1573; R607-R616) [PA]
+
+All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 429-438.
+
+12.1 Setup. The vertices are split into four fixed parts A, B (forming L) and C, D (forming R) of size m = n/4, chosen independently of the planted clique. All cross edges L x R are free; G_L, G_R are the conditioned graphs inside L and R. Degree-4 SPARSE-VDC gives |bias_p(4-clique parity)|^4 <= E 2^(-rank F/2) with F[(a,c),(b,d)] = [ac, bd in S] G_L[a,b] G_R[c,d] (U[a,d] V[b,c] + V[a,d] U[b,c]) (CYCLE-FLAT, R605).
+
+12.2 Two halves (R606, R607). P(rank F < c m) <= exp(-c m^2) and P(rank F < c m^2) <= exp(-c m). C1442 asks for both at once: P(rank F < c m^2) <= exp(-c m^2); it implies C1420 for s = 4, |bias_p| <= exp(-c n^2).
+
+12.3 Structure of F (R608, R611). Block (a,d) equals D1 (U[a,d] V_BC^T + V[a,d] U_BC^T) D2; given everything except the A x D bits of U, row blocks and column blocks are independent and each row block has rank >= c m except with probability 2^(-c m). A fixed matching hits dead blocks with constant probability (F305), and one fresh bit per block limits pivoting to exp(-c m) (F304).
+
+12.4 The reduction chain (R612-R614).
+- EXP-MOMENT (R612): E_u 2^(-rank F) = E_(x,y) (-1)^(x^T F_0 y) 1[x_a^T W_ad y_d = 0 for all live (a,d)]; the fixed blocks drop out. Dual count: E 2^(-rank F) <= E_(x,y) 2^(-|S_AD|) #{Lambda : p_bc^T Lambda q_bc = 0 for all bc in S}; C1448 bounds this count.
+- COLUMN-FACTORIZATION (R613): P(Lambda) = E phi_Lambda(y)^m with phi a one-column quantity; C1449 asks phi <= 2^(-gamma m).
+- HYPERCUBE (R614): low-rank sets of u lie in translates of low-rank difference sets; C1450 is a density statement; F311 shows the code (minimum-rank) version is false; F313 shows the density route is lossy at small p, so the natural final target is the p-biased one-column statement C1451.
+Chain: C1451 (or C1450) -> C1449 -> C1448 -> C1442 -> C1420 (s = 4).
+
+12.5 Deterministic cubics in the rank-metric branch (R609, R610). The overcomplete trace cubic Tr(XYZ) has bias exp(-c (qN)^(1/2)); code cubics Tr(A(x) A(y) A(z)) with A from a binary [L, r, d] code with d >= c L and r >= R L (Gilbert-Varshamov) have bias exp(-c N), null and planted (loss d -> d - C(k,2)). High analytic rank alone does not give robust rank-metric links (F307).
+
+12.6 Planted robustness (R615). Private-pair bounds lose at most C(k,2) pairs; deleting the rows and columns of F that meet the planted clique leaves an exactly null CYCLE-FLAT matrix of size m - k, so every statement of 12.2-12.4 transfers with m -> m - k (deleting only the fixed entries is not enough, F312).
+
+12.7 Open: C1451/C1450 (the one-column statement at the planted parameters), C1446 (robust rank-metric links beyond field multiplication), C1440/C1441 (three-way split for general cubics), C1438, the degree barrier F275/F285.
+

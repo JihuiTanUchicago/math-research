@@ -15992,3 +15992,30 @@ Deleting only the entries that touch fixed edges does not leave a null-distribut
 2. The planted clique of the actual model is a vertex set of the original graph, while the parts A, B, C, D are chosen by us; the reduction implicitly assumes the parts are chosen independently of K (true for a fixed split), which should be stated in the write-up.
 3. Part 1 of the check uses s <= 3 only, because exact enumeration over h is exponential in |S1|.
 
+
+
+## Section 438 (round 1573, item 99 round 9/10): C1450 at the planted parameters (R616, computation; F313; C1451) and write-up Section 12
+
+Status: PENDING AUDIT.
+
+### 438.1 Computation (experiments/s41/r1573_planted_params.py)
+Parameters p = e^-2, q = 2p; Lambda of density 1/2, K of density q/2, G_L of density p, R and C1 q-random; 4 instances per m, 3000 samples of w (uniform) and of u (p-biased).
+| m | (|R|, |C1|) | density of uniform w with rank < 2 | HYPERCUBE requirement 2^(-0.791 m) | P(rank N_u < 2), u p-biased |
+|---|---|---|---|---|
+| 10 | (2-5, 3-6) | 1.0 | 4.2e-3 | 1.0 |
+| 20 | (4-8, 2-5) | 0.29-1.0 | 1.7e-5 | 0.81-1.0 |
+| 30 | (6-12, 6-11) | 0.004-0.63 | 7.2e-8 | 0.29-0.95 |
+| 40 | (10-14, 6-14) | 0-0.08 | 3.0e-10 | 0.04-0.31 |
+Both quantities decay with m, but at m <= 40 the matrices N_u[R, C1] are about 10 x 10 and very sparse (entry density about p q / 4), so the asymptotic regime is far away; the HYPERCUBE requirement is many orders of magnitude below the observed densities.
+
+### 438.2 F313 and C1451
+F313: HYPERCUBE replaces a p-biased probability by a uniform count and loses (2 max(p, 1-p))^m = 2^(0.791 m) at p = e^-2. C1451: P_u(rank N_u[R, C1] < gamma m) <= 2^(-gamma m) for p-biased u, typical Lambda, K, G_L, and (R, C1) outside probability 2^(-gamma m). C1451 is C1449 for one column without the detour through uniform densities; with R612-R613 it implies C1442 and C1420 (s = 4), null and planted (R615).
+
+### 438.3 Write-up
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 12, summarizes R607-R616, F304-F313, C1443-C1451, with the parts A, B, C, D fixed independently of the planted clique.
+
+### 438.4 Referee self-criticism
+1. R616 is a computation at small m; it neither refutes nor supports C1450/C1451 at the asymptotic scale, it only shows that the HYPERCUBE route is quantitatively hopeless at the planted p.
+2. The rank threshold in the computation is fixed (rank < 2), not growing with m.
+3. C1451 is stated for dense Lambda; the exceptional family of C1449 (sparse or low-rank Lambda) must still be handled by counting, as in F309.
+

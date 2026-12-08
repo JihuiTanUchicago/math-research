@@ -1033,3 +1033,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1571: no new external references; HYPERCUBE is the elementary observation that a set with all pairwise sums in L lies in a translate of L.
 
 - Round 1572: no new external references.
+
+- Round 1573: no new external references.
