@@ -16366,3 +16366,31 @@ The tail form of inheritance is false (diagonal cubics); only the expectation fo
 2. The rates in 447.2 are from N = 12 only, where analytic ranks are a few units; they illustrate, they do not test asymptotics.
 3. The replacement of the three-way split by C1458 is a reformulation; whether C1458 is easier than C1440/C1441 is not yet clear.
 
+
+
+## Section 448 (round 1583, item 100 round 9/10): adversarial search for C1458 (R625); sharp form C1459; F323; write-up Section 13
+
+Status: PENDING AUDIT.
+
+### 448.1 Computation (experiments/s41/r1583_minratio.py)
+For a cubic P on N coordinates, arank(T) = -log2 E_h 2^(-rank M_h) and arank^(q)(T) = -log2 sum over S of q^|S| (1-q)^(N-|S|) 2^(-arank_S(T)) were computed exactly (R623 (i): 2^(-arank_S) = E_h 2^(-rank M_h[S,S])). Hill climbing (toggling single monomials, three random starts) minimized arank^(q)/arank at q = 1/2 among cubics with arank >= 1:
+| N | minimum ratio found | minimizer | diagonal value log2(1/(1 - 21 q^3/32))/a1 |
+|---|---|---|---|
+| 6 | 0.0802 | two disjoint monomials | 0.0802 |
+| 7 | 0.1011 | 4 monomials | 0.0802 |
+The minimum found coincides with the diagonal value at N = 6 and stays above it at N = 7.
+
+### 448.2 C1459 (sharp form of C1458)
+For every cubic trilinear form T over F2 and q in (0, 1]: arank^(q)(T) >= (log2(1/(1 - (21/32) q^3)) / log2(32/11)) arank(T), with equality for disjoint monomials. C1459 implies C1458 with c(q) of order q^3.
+
+### 448.3 F323
+Monotonicity of analytic rank under restriction points the wrong way, and coordinate revealing needs exactly the control that C1458 asserts (F323).
+
+### 448.4 Write-up
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 13, summarizes R617-R625, F314-F323, C1451-C1459.
+
+### 448.5 Referee self-criticism
+1. The search covers N <= 7 with few restarts; it is evidence, not a test of asymptotic behaviour.
+2. C1459 is a natural extremal conjecture but has no proof strategy beyond a hoped-for tensorization.
+3. Section 13 restates conditional results; the s = 4 theorem is only as good as the audit of its chain.
+

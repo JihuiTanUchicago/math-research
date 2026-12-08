@@ -291,3 +291,28 @@ Findings.
 4. Sections 2, 3.1 to 3.4, 4.2 to 4.8: second AI audit: no gap found.
 
 Tests: audits/scripts/audit_writeup_lowdeg_s1_s6.py (A1 to A6, 1 s). Not checked: R501 and R506 (cited by statement in 3.5; audited in runs 111, 116), R559, R567.
+
+
+## 13. Closing the 4-clique chain, the 5-clique flattening, and the cubic case via restricted analytic rank (rounds 1574-1583; R617-R625) [PA]
+
+All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 439-448.
+
+13.1 The 4-clique parity at exponent n^2 (C1420, s = 4).
+- R618 (MASKED-RANDOM-RANK, G_L-Markov): the shared graph G_L is averaged out column by column; the one-column statement reduces to a 0/1-pattern statement C1452.
+- R619: the dual count is an average over uniform Lambda (no exceptional count needed) and reduces to single triples (u, R, C1); an echelon count proves C1452 for p > 0.293 (F316 for smaller p).
+- R620 (BILINEAR-LIGHT): if all rows of XY are light for independent iid matrices X (t x j, t <= j) and Y, then many columns of Y fall into the preimage of a Hamming ball under X, probability <= 2^(H(tau) t) (1 - beta)^(rank X) each; this proves C1452 (C1453) for every p in (0, 1/2].
+- Conclusion (chain R574, R605, R612-R615, R618-R620): |bias_p(4-clique parity)| <= exp(-c(p) n^2) for every fixed p in (0, 1/2], null and planted (k <= n/8), with the four parts fixed independently of the planted clique.
+- R621: Monte Carlo of E 2^(-rank F/2) shows the m^2 scaling (normalized exponent 0.23 at m = 24).
+
+13.2 The 5-clique parity (s = 5).
+- FIVE-FLAT (R621): the degree-6 flattening is a 4-cycle with an apex vertex on either side.
+- AFFINE-EXP-MOMENT and CROSS-SUPPORT (R622): with three directions fixed the flattening is affine in the fourth, but the coefficient matrices leak into whole row and column blocks; no choice of free edge classes removes the apex sums (F319, F320). Open: C1456/C1457.
+
+13.3 The cubic case (C1373, degree 3).
+- RESTRICTED-ARANK (R623 (i)): |bias_p P|^4 <= E_S 2^(-arank_S(T)) for every cubic, S q-random (planted: S - E(K)).
+- PRODUCT-CUBIC (R623 (ii)): random product cubics sum M1[a,b] M2[b,c] x_a y_b z_c have bias exp(-c N).
+- DIAGONAL-EXACT (R624): for disjoint monomials E_S 2^(-arank_S) = (1 - (21/32) q^3)^m exactly.
+- C1458: arank^(q)(T) >= c(q) arank(T) for every cubic (expectation form; the tail form is false, F322); with LOW-R3 it settles the cubic case of C1373, replacing the three-way split. R625: in an exact adversarial search at N <= 7 the minimum ratio is attained by disjoint monomials, suggesting the sharp form C1459.
+
+13.4 Open: C1458/C1459, C1456/C1457 (s = 5 and beyond), the audit of the s = 4 chain, the degree barrier F275/F285.
+
