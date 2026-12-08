@@ -16612,3 +16612,25 @@ All masks are q-thinnings handled by Chernoff bounds except the mask on B x D1, 
 2. The constants are minuscule at the planted parameters (the light threshold must satisfy H(c_h) < c eps log2(1/(1 - q/2))/2).
 3. The planted version assumes that only edges with both endpoints in K are forced; this matches the product planted model used in the programme, but other planted models would need rechecking.
 
+
+
+## Section 456 (round 1591, item 101 round 7/10): DET-FORM and the s = 6 flattening (R633); two-apex leakage (F331); C1463
+
+Status: PENDING AUDIT.
+
+### 456.1 Lemma DET-FORM (proved)
+Let z_1 ... z_D be a multilinear monomial. D_h1 ... D_h(D-2) of it has quadratic part sum over pairs {z_e, z_f} of z_e z_f times the sum over bijections sigma between the other D - 2 variables and the directions of prod h_sigma(i)(z_i) (each direction must take exactly one variable for the result to be quadratic). This sum is the permanent of the 0/1 matrix [h_j(e_i)], and over F2 the permanent equals the determinant. So every flattening coefficient of the s-clique parity is a sum, over the completions of {a, b, c, d} to a top-degree s-set, of fixed-edge indicators times det over F2 of [h_j(e_i)] for the D - 2 remaining cross edges. For s = 4 (D = 4) this recovers U[a,d] V[b,c] + V[a,d] U[b,c]; for s = 5 (D = 6) the Perm of R621.
+
+### 456.2 The s = 6 flattening (proved)
+s = 6, D = 9 (types (3,3)); degree-9 SPARSE-VDC uses h1, ..., h7 and |bias|^128 <= E 2^(-rank/2). For e = ac, f = bd the completions are {x, g} with x in L - {a,b}, g in R - {c,d}, and
+  F6[(ac),(bd)] = G_L[a,b] G_R[c,d] sum_(x,g) G_L[a,x] G_L[b,x] G_R[c,g] G_R[d,g] det[h_j(e_i)],  e = (ad, ag, bc, bg, xc, xd, xg).
+Exact check (experiments/s41/r1591_six.py): 6 random instances with |L| = |R| = 4, 3 pairs each, 18 coefficients computed by finite differences of D_h1 ... D_h7 applied to the full 6-clique parity; all agree.
+
+### 456.3 F331 and C1463
+The off-block bits of R629 leak through the second apex (F331). C1463 asks for a row-local or block-triangular family of independent bits; a candidate is a dual factorization over the apex x taken from a separate part A2, using bits on A2 x D2.
+
+### 456.4 Referee self-criticism
+1. DET-FORM is an observation; its value is notational (it makes the general-s flattening uniform) and computational (determinants replace sums over (D-2)! bijections).
+2. The s = 6 check uses |L| = |R| = 4 only, where each completion set is small.
+3. No progress beyond identifying the leakage for s = 6; general s remains open.
+
