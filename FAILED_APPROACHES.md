@@ -1709,3 +1709,6 @@ C = 012 + 015 + 024 + 045 + 123 + 125 + 135 + 234 + 245 + 345 on 6 variables has
 
 ## F272 (round 1513): on-D expectation step for C1409
 Requiring E[2^(-X) | D] <= (1/2)(1 - s^3/2)^(nu - 1) on the event that the pivot triple is sampled fails for e3 on four variables: E[2^(-X) | D] = (1 + s)/2. The induction for C1409 must use the off-D surplus.
+
+## Note (round 1514)
+No new failed approach this round; the item 93 failures are F264 to F272 (summary in Section 378).

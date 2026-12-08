@@ -3671,3 +3671,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1512 (topic check): on the cubic null-bias part of the bias chain behind C1373. Domination by Bin(nu, s^3) fails at j = 2 (F271), so the target becomes the bias inequality C1409, which survives adversarial search at nu = 2, 3; its j = 1 part is proved for nu <= 2.
 
 - Round 1513 (topic check): on the cubic null-bias part of the bias chain behind C1373. The bias form C1409 holds exhaustively at nu = 2 (R556), giving the cubic null bias for cubics with at most two disjoint monomials; the general case needs a charging argument using off-D surplus.
+
+- Round 1514 (topic check): item 93 closed on the cubic null-bias part of the bias chain behind C1373: the domination route is refuted, the bias inequality C1409 is the target and is proved exactly for nu <= 2 (R557). Item 94 targets general nu and the planted side for cubics.

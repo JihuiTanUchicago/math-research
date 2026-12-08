@@ -915,3 +915,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1512: no new external references.
 
 - Round 1513: no new external references.
+
+- Round 1514: exact real-root isolation with sympy (Poly.intervals); no new mathematical references. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.

@@ -13723,3 +13723,36 @@ By R547 (a) every pattern P on a pivot triple m gives E[2^(-X) | P] <= (1 - s^3/
 1. Exhaustive on a grid of five s values; a profile-by-(size, rank) certificate as in R554 would make the nu = 2 claim hold for all s in [0, 1/2].
 2. nu <= 2 is far from the regime needed for C1373 (nu grows with the number of monomials).
 3. No general proof yet; F266, F270, F272 all point to the same missing charging argument.
+
+## Section 377 (round 1514, item 93 round 10/10): exact certificate: C1409 holds at nu = 2 for every s in [0, 1/2]; hence |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu, s = 2p(1 - p), for every cubic form whose disjoint monomials number at most two (R557, NU2-CERT)
+
+Status: PENDING AUDIT.
+
+### 377.1 Certificate (experiments/s41/r1514_profiles.c, r1514_cert.py, r1514_profiles.txt.gz)
+For each of the 136.7 million pure fibres (H, q) at nu = 2, the profile prof[k][x] = number of patterns S of size k with rank(M_S)/2 = x determines E_S[2^(-X_S)] = sum prof[k][x] 2^(-x) s^k (1 - s)^(6 - k). There are 73312 distinct profiles and 33780 distinct polynomials g(s) = (1 - s^3/2)^2 - E_S[2^(-X_S)]. For each g, sympy isolated all real roots in [0, 1/2] by exact rational intervals, and g was evaluated exactly at 0, 1/2, the interval endpoints and the midpoints between consecutive points; a polynomial negative somewhere on [0, 1/2] would be negative at one of these points. Result: g >= 0 on [0, 1/2] for all 33780 polynomials, and g is identically 0 for exactly one (the product case H = {012, 345}, q = 0).
+
+### 377.2 Theorem (nu <= 2)
+For every GF(2) cubic form C whose maximum family of pairwise disjoint monomials has size nu <= 2, and every p in [0, 1/2] with s = 2p(1 - p): |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu.
+Proof: R512 (ii) bounds the left side by E_T[2^(-X_T)] with T s-random; the fibre reduction (Section 376.1) bounds this by the maximum over pure fibres; R552 handles nu = 1 and 377.1 handles nu = 2. Status: rests on R512 (pending audit) and the computations.
+
+### 377.3 Referee self-criticism
+1. nu <= 2 is a small case; its value is as a base case and as data for the general charging argument.
+2. The certificate depends on the C enumeration of hypergraph classes (72 symmetries) being complete; the class count 4172 was not cross-checked independently.
+3. The planted side for cubics was not reached in item 93.
+
+## Section 378 (round 1514): summary of item 93 (rounds 1505 to 1514)
+
+| round | result |
+|---|---|
+| 1505 | R548 SHIFT (reduction C1405 -> C1404); F264 |
+| 1506 | R549 PIVOT-RULES; F265 (C1405 fails for every pivot of one cubic) |
+| 1507 | R550 E3-COUNTER; F266 (C1404 false: e3 on 4 variables) |
+| 1508 | R551 DELETION Lemma (proved); F267 |
+| 1509 | R552 ONE-MONOMIAL (proved: P(M_T = 0) <= 1 - s^3); F268 |
+| 1510 | R553 FIBRE reduction (proved); F269 |
+| 1511 | R554 NU2-EXHAUST (C1407 at nu = 2); F270 |
+| 1512 | R555 BIAS-FORM; F271 (domination false at j = 2) ; C1409 |
+| 1513 | R556 NU2-BIAS (C1409 at nu = 2 on a grid); F272 |
+| 1514 | R557 NU2-CERT (exact for all s in [0, 1/2]) |
+
+Main outcomes: (i) the domination route for cubics (C1402, C1403, C1404, C1405, C1408) is false (F265, F266, F271); (ii) the correct target is the bias inequality C1409, which suffices for the cubic null bias through R512 (ii); (iii) proved tools: Deletion Lemma, ONE-MONOMIAL, fibre reduction; (iv) C1409 holds for nu <= 2 exactly (R557). Open: C1409 for general nu (a charging argument using off-D surplus, the common obstacle of F266, F270, F272) and the planted side for cubics. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.
