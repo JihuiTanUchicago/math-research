@@ -3138,3 +3138,5 @@ R462 (iii): ERROR, second AI audit: gap repaired in the polynomial form n^(-2+o(
 
 A later pass should look at: Sections 281 to 285 (R463 FP: is the bound (1 + Delta/mu) mu rho(l) used with the right exponent; R464 RZ: the three-part split and the use of repaired R450; R465 PATH; R466 (a), which quotes the false n^(-k) exponent, and whether the hypothesis 'local false positives at most adv/4' survives a small-t channel of size n^(-2+o(1)); R467 (ii), which lists R461 as free of support hypotheses); a lower-bound proof (second moment) of the n^(-2+o(1)) rate for the cover detector, here only Monte Carlo.
 
+Addendum to the pass of run 104: Section 281 (FP, R463), lighter scope. (i) OK (one-line monotonicity; holds for switching l-sets not inside K as well). (ii) NOT rederived: it quotes PIV (R437) and MIX (R439), audited in earlier passes; one table row recomputed by hand (64 bits, k = 44, l = 11: pair term C(11,2) [44]_2/[2^64]_2 / p, log10 = -32.68, as stated). (iv) MINOR: second-moment bound must read mu/(1 + mu + Delta/mu). C1347 not audited. Verdict for R463: second AI audit: no gap found in (i); (ii) to (iv) not fully audited.
+
