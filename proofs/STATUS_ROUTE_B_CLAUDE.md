@@ -3765,3 +3765,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1559 (topic check): cubic case of C1373. The convolution cubic, a dense high-slice-rank algebraic example, is settled through tricoloured sum-free sets (R602), and the search for exceptional cubics found none. The working conjecture is now C1439: high r3 forces polynomially large induced matchings.
 
 - Round 1560 (topic check): cubic case of C1373. C1439 is refuted by random cubics (high rank, induced matchings of size O(sqrt(log N))), so the high-rank case needs two mechanisms: INDUCED-MATCHING for sparse-like cubics (now with the codegree bound R603) and SPARSE-VDC rank bounds for random-like cubics. The open target is the three-way split C1440.
+
+- Round 1561 (topic check): cubic case of C1373, branch II of C1440. R604 gives two intrinsic sufficient conditions in terms of the links Q_g = d_g P (private pairs, which contain INDUCED-MATCHING, and rank-metric spans), and C1441 restates the remaining gap as a statement about rank-metric spans of links on random subsets.

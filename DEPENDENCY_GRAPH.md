@@ -1077,3 +1077,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1558: SPARSE-VDC + RANDOM-RANK over the random coefficients -> R601 RANDOM-DENSE; C1438
 - Round 1559: tricoloured sum-free sets + TENSOR-POWER + R600 -> R602 CONV-CUBIC; F299 (join candidates)
 - Round 1560: random deletion on the conflict graph/hypergraph of a matching -> R603 INDUCED-DELETION -> CODEGREE-INDUCED, LINEAR-INDUCED; first moment + random alternating rank -> F300 (C1439 false); C1440 replaces C1439 (three-way split LOW-R3 / INDUCED-MATCHING / SPARSE-VDC)
+- Round 1561: SPARSE-VDC + sequential alternating pivots -> R604 PRIVATE-PAIR-RANK (contains R600); SPARSE-VDC + rank-metric coset count -> R604 RANK-SPAN; C1441 (rank-metric form of branch II of C1440); F301

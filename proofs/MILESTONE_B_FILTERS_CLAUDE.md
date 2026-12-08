@@ -15540,3 +15540,37 @@ C1440: for delta < 1/2 and every cubic P on N = n^(1+o(1)) coordinates, after re
 2. The arank >= N/2 argument for random cubics uses only the crude estimate E 2^(-rank) = O(2^(-order)) for random alternating matrices; the constant is not tracked, and the small-N data (arank about N - 2.8) is better than the proof.
 3. C1440 is stated with unoptimized exponents and with branch (II) phrased through the SPARSE-VDC quantity rather than an intrinsic invariant of P; a referee would ask for an intrinsic characterization of branch (II).
 
+
+
+## Section 426 (round 1561, item 98 round 7/10): private pairs and rank-metric spans of links bound the SPARSE-VDC quantity (R604); intrinsic form C1441 of the three-way split
+
+Status: PENDING AUDIT.
+
+Notation: for a cubic P and a coordinate g, the link Q_g = d_g P is the quadratic sum over monomials g x y of x y, with alternating matrix Q_g[x][y]. For h a subset of S, M_h = sum over g in h of Q_g, and SPARSE-VDC (R574, d = 3) reads |bias_p P|^2 <= E_(S,h) 2^(-rank M_h[S,S]/2), with S q-random and h uniform in S.
+
+### 426.1 Lemma PRIVATE-PAIR-RANK (proved)
+Suppose S contains pairwise disjoint pairs {u_i, v_i} (i <= s), with union U, and witnesses g_i in S - U such that g_i u_i v_i is a monomial of P and g_i x y is not a monomial for every other pair {x, y} in U. Then E_h 2^(-rank M_h[S,S]/2) <= (3/4)^s.
+Proof. The g_i are distinct (a witness private for one pair cannot serve two). Condition on h outside {g_1, ..., g_s}. Then M_h[U,U] = A + sum_i b_i E_i, with A fixed alternating, b_i = [g_i in h] independent uniform bits and E_i the alternating unit matrix at (u_i, v_i). Process the pairs in order on the current principal submatrix: the (u_i, v_i) entry is a_i + b_i, uniform given the past; if it is 1, the 2 x 2 block [[0, 1], [1, 0]] is invertible, pivoting adds 2 to the rank, and the Schur complement on the remaining pairs is (new A) + sum_(j > i) b_j E_j with the same structure (the pivot rows do not contain b_j, j > i); if it is 0, drop the pair. So rank M_h[U,U] >=_st 2 Bin(s, 1/2), and rank M_h[S,S] >= rank M_h[U,U] gives E 2^(-rank/2) <= E 2^(-Bin(s,1/2)) = (3/4)^s. QED.
+Relation to INDUCED-MATCHING. An induced matching e_1, ..., e_t inside S gives private pairs (any vertex of e_i as witness, since g_i x y inside the union is excluded). With S q-random and an induced matching of P of size t, the number inside S is Bin(t, q^3), and E (3/4)^(Bin(t, q^3)) = (1 - q^3/4)^t: exactly the R600 bound. The lemma is strictly more general: P = T(U) + sum_i g_i u_i v_i, with T any cubic on U, has s private pairs, while nu_ind can be 1 when T is dense.
+
+### 426.2 Lemma RANK-SPAN (proved)
+Let W and U be disjoint subsets of S and L = span{Q_g[U,U] : g in W}, of dimension w, with every nonzero element of rank >= r. Then E_h 2^(-rank M_h[S,S]/2) <= 2^(-w) + 2^(-r/4).
+Proof. Condition on h outside W: M_h[U,U] = A + phi(h cap W) with phi linear onto L, so M_h[U,U] is uniform on the coset A + L. Two elements of A + L of rank < r/2 differ by a nonzero element of L of rank < r, impossible; so at most one element of the coset has rank < r/2, with probability 2^(-w), and otherwise 2^(-rank/2) <= 2^(-r/4). QED.
+
+### 426.3 Exact checks
+| check | instances | result |
+|---|---|---|
+| pendant family T(U) + sum g_i u_i v_i, s = 3 (N = 9) | 3 | nu_ind = 1, 2, 1; V = 0.124-0.132 <= 0.422; bias^2 <= V |
+| pendant family, s = 4 (N = 12) | 3 | nu_ind = 1; V = 0.051-0.055 <= 0.316; bias^2 <= V |
+| PRIVATE-PAIR-RANK on random cubics (greedy s, S = all), N = 7..9 | 60 | no failure |
+| RANK-SPAN on random cubics, N = 8..10, |U| = 5..7 | 96 | no failure |
+Joint distribution (N = 9, q = 1/2, exact over S and h): density 0.05: nu_ind 2, 1, 1 and E_S V 0.70, 0.84, 0.90; density 0.15: nu_ind 1 and E_S V 0.70-0.74; density 0.3: nu_ind 1 and 0.55-0.61; density 0.5: nu_ind 1 and 0.53-0.55.
+
+### 426.4 C1441 (intrinsic form of C1440)
+C1441: for delta < 1/2 and every cubic P on N = n^(1+o(1)) coordinates with r3(P) > n^(o(1)) (after LOW-R3/DECOMP), a q-random S contains, with probability 1 - exp(-k^(1+eps)), either s >= k^(1+eps) private pairs or disjoint U, W whose link span has dimension >= k^(1+eps) and minimum nonzero rank >= 4 k^(1+eps). By R604 and SPARSE-VDC, C1441 implies |bias_p P| <= exp(-k^(1+eps)/4) and so the cubic case of C1373. For random cubics the second alternative is the expected one: the links on U are independent random alternating matrices, and a span of w such matrices of order |U| has minimum rank close to |U| when w is small compared with |U| (this needs a union bound over the 2^w elements and is the content of R601 in another form). F301 records why private pairs alone cannot suffice.
+
+### 426.5 Referee self-criticism
+1. PRIVATE-PAIR-RANK is a modest generalization of INDUCED-MATCHING; its new content is that monomials inside U and among witnesses are harmless.
+2. RANK-SPAN loses a square root (2^(-r/4) rather than 2^(-r/2)) and needs a minimum-rank condition on the whole span, which is the hard part to verify for deterministic cubics; C1441 moves the difficulty rather than removing it.
+3. The N = 9 joint distribution is too small to test the dichotomy; the values only show monotone dependence on density.
+
