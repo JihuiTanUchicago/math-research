@@ -210,3 +210,19 @@ For independent Bernoulli(rho) direction vectors h_1, ..., h_m, M_(h_1 + ... + h
 null bias -> (SPLIT-PIVOT) dense-block, sparse-direction functional Psi -> (XOR-AMPLIFY) biased-direction U^3-type quantity -> (C1429, open) bounded r3 -> (LOW-R3 + QUAD-THM) vanishing advantage; planted bias -> (AVG-DELETION, Section 8.3) null functional with directions avoiding E(K), loss 2^(O(k^2)).
 C1429: a cubic with E_(u ~ Bernoulli(rho)) 2^(-rank M_u[T,T]) >= eta has r3 <= c(eta, rho). For rho = 1/2, T = all coordinates this is the F2 U^3 inverse theorem (Green-Tao 2008; Samorodnitsky 2007) plus the passage from a correlated quadratic phase to bounded r3.
 
+
+
+## 10. Comparison lemmas, pivot bounds and the inheritance core (rounds 1545-1554; R588-R596) [PA]
+
+### 10.1 Comparison of direction functionals
+Lambda_rho = E_(u ~ Bernoulli(rho)) 2^(-rank M_u[T,T]) = E_(x,y) (1 - 2 rho)^(|w(x,y)|). BIAS-COMPARE (R588, Bogolyubov): Lambda_rho >= eta implies Lambda_(1/2) >= (eta/2) 2^(-8L - 16/eta^2). INVERSE-COMPARE (R596, WEIGHT-AVERAGE + Jensen): Lambda_rho <= Lambda_(1/2)^kappa, kappa = log2(1/(1 - rho)). C1429-FULL (R588): over full coordinates a large biased-direction functional gives bounded r3 (U^3 inverse theorem + Kaufman-Lovett). U^3 norms of cubic restrictions do not depend on the fixed values (R596).
+
+### 10.2 Null side via Kaufman-Lovett
+DIRECT-NULL (R589): |bias_p P| >= eps implies r3(P_S) <= c_KL(eps/2) for a set of q-random S of probability >= eps/2.
+
+### 10.3 Pivot bounds
+R3-CORR: r3(F) <= c gives a quadratic q1 with |bias(F + q1)| >= 2^(-c/2). PIVOT-SUM (R590): for sum x_(a_i) Q_i with rank-independent Q_i, r3(P_S) >= min(qR/2, q^2 r/2) - 2 w.h.p. GENERAL-PIVOT (R591): multi-pivot monomials are removed by conditioning, pure-Y terms are harmless, bias(F + q1) <= max_(s,V) 2^(-s) E_(c in V) 2^(-rank M_c/2). WEIGHT-AVERAGE (R592): E_(c in V) lambda^(|c|) <= ((1 + lambda)/2)^(dim V). PIVOT-BIAS (R592): |bias_p P| <= E E_(c uniform) (1 - q^2/2)^(rank M_c[Y,Y]/2), no squaring, planted loss (1 - q^2/2)^(-C(k,2)); rank-weight cubics are settled. PIVOT-KL-TRI (R594): the tripartite part P_(A2,Y1,Y2) has uniform bias exactly E_c 2^(-rank B_c), so a biased cubic has bounded-r3 tripartite parts for every split. RAINBOW (R595): these are random rainbow sub-cubics.
+
+### 10.4 The inheritance core
+All routes end in one statement, in equivalent forms: high r3 (or small U^3 norm) of P is inherited by (i) random restrictions P_S (null half of C1417), (ii) random rainbow sub-cubics (C1436), (iii) partial U^3 norms along random splits (C1437), the last entering through |bias_p P|^2 <= E_(S1) Lambda_(1/2)(S1, S1^c)^(0.00889) (R596). Each form, with LOW-R3, PIVOT-BIAS (planted) and LOCAL, gives the cubic case of C1373. Proved cases: pivot sums with rank-independent quadratics (R590), rank-weight cubics (R592), and the explicit families of items 94-96 (triangle parity, STS, clique and join patterns).
+

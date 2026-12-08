@@ -3751,3 +3751,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1552 (topic check): structure side of the cubic case of C1373. Biased cubics have bounded-r3 random rainbow sub-cubics (R595), but exact gluing back to P fails (F294); the remaining statement is that high r3 is inherited by random sub-cubics (C1436), the same type as the null half of C1417. The chain of items 96-97 thus ends in one inheritance statement for random sub-structures.
 
 - Round 1553 (topic check): inheritance core of the cubic case of C1373. The fixing-to-0 issue is harmless for U^3 norms (R596) and biased and uniform functionals are equivalent up to powers, so the core is now the clean statement C1437: partial U^3 norms along random splits are controlled by the full U^3 norm.
+
+- Round 1554 (topic check): item 97 closed. Every route to the cubic case of C1373 now ends in the same inheritance core (C1417 null half, C1436, C1437), proved for pivot sums and rank-weight cubics; degree n^(c delta) stays blocked by F275/F285.

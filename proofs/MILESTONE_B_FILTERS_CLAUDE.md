@@ -15238,3 +15238,40 @@ C1437: E_(S1) Lambda_(1/2)(S1, S1^c) <= f(||(-1)^P||_(U^3)^8) with f(x) -> 0 as 
 2. INVERSE-COMPARE and BIAS-COMPARE are clean, but they only move between equivalent formulations; no inheritance is proved.
 3. C1437 is the fourth equivalent form of the inheritance core; the next item should either prove one form for a substantial class (as R590 did for pivot sums) or look for a counterexample.
 
+
+
+## Section 419 (round 1554, item 97 round 10/10): summary of item 97: comparison lemmas for direction functionals, a direct Kaufman-Lovett null reduction, pivot bounds without squaring, and the reduction of the cubic case to a single inheritance core (R597)
+
+Status: PENDING AUDIT (documentation result).
+
+### 419.1 Results of item 97 (rounds 1545-1554)
+| round | entry | content |
+|---|---|---|
+| 1545 | R588, F289, C1430 | BIAS-COMPARE (Bogolyubov), C1429-FULL via the U^3 inverse theorem |
+| 1546 | R589, F290 | DIRECT-NULL: null side equivalent to the null half of C1417 |
+| 1547 | R590, F291, C1431 | R3-CORR, PIVOT-SUM: inheritance for pivot sums |
+| 1548 | R591, F292, C1432 | GENERAL-PIVOT: remainders by conditioning, subspace averages |
+| 1549 | R592, C1433 | WEIGHT-AVERAGE, PIVOT-BIAS: rank-weight cubics settled |
+| 1550 | R593, C1434, C1435 | PIVOT-BOGOLYUBOV, COMPRESSION-DECOMP |
+| 1551 | R594, F293 | PIVOT-KL-TRI: tripartite parts of biased cubics have bounded r3 (C1434 bypassed; a doubling trick shown false) |
+| 1552 | R595, F294, C1436 | RAINBOW; exact gluing fails; exact check of the R594 identity |
+| 1553 | R596, C1437 | U3-FIX-INVARIANCE, INVERSE-COMPARE, bias chain to partial U^3 norms |
+| 1554 | R597 | this summary; write-up Section 10; pequalnp unchanged |
+
+### 419.2 Main results
+1. Biased-direction and uniform-direction rank functionals are equivalent up to powers (BIAS-COMPARE, INVERSE-COMPARE).
+2. The null side of the cubic case reduces directly, through coupling and Kaufman-Lovett, to rank inheritance under random restriction (DIRECT-NULL).
+3. PIVOT-BIAS bounds the null and planted bias by a pivot rank functional without squaring; pivot sums and rank-weight cubics are settled.
+4. Biased cubics have bounded-r3 tripartite (rainbow) parts for every split (PIVOT-KL-TRI, RAINBOW).
+
+### 419.3 What remains
+The inheritance core (null half of C1417, C1436, C1437); C1420/C1422 for the 4-clique parity; the degree barrier F275/F285 for C1373 at degree n^(c delta).
+
+### 419.4 Item 98 (rounds 1555-1564)
+(a) The inheritance core for cubics with bounded pairwise overlap of pivot slices; (b) a systematic counterexample search for C1437; (c) C1420/C1422; (d) write-up. Next pequalnp recheck in round 1564.
+
+### 419.5 Referee self-criticism
+1. Item 97 produced many clean lemmas but no new unconditional statement about C1373 beyond the special classes; the inheritance core resisted every reformulation.
+2. Two errors (the doubling trick and a U^3 monotonicity) were caught within the round; they show that exact small-case checks should accompany every new identity.
+3. The constants (c_KL, exponents 31.9 and 0.00889) are far from useful values; the results are qualitative.
+

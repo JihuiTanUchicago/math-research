@@ -1070,3 +1070,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1551: R592 PIVOT-BIAS (bipartite form) + MIXED-PIVOT + Jensen + Kaufman-Lovett -> R594 PIVOT-KL-TRI (C1434 not needed); remaining C1435
 - Round 1552: R594 -> R595 RAINBOW (random sub-cubics of a biased cubic have bounded r3); F294; C1436 (sub-cubic rank inheritance) -> C1435
 - Round 1553: WEIGHT-AVERAGE + Jensen -> INVERSE-COMPARE; trilinear invariance -> U3-FIX-INVARIANCE; SPLIT-PIVOT + Jensen -> R596 bias chain |bias|^2 <= E Lambda(S1, S1^c)^0.00889; C1437
+- Round 1554: R588-R596 -> R597 (item 97 summary, write-up Section 10)
