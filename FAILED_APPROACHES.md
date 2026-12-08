@@ -1597,3 +1597,7 @@ Any bound on adv(P) that uses only the change Delta_K P = P(X OR E(K)) - P(X), a
 
 
 ## Note (round 1478): no F-entry. Section 339.
+
+
+## F245 (round 1479): min-degree pivot rule for the Hall/injection step (C1387) and in-degree <= 2 (C1388 (a))
+Slot in-degrees reach 3 on 8 vertices and 4 on 9 vertices; the min-degree pivot violates Hall on 2 of 200 random 9-vertex graphs (masks [396, 368, 409, 245, 46, 410, 394, 109, 103] and [108, 196, 499, 385, 100, 213, 183, 366, 140]). Other pivots satisfy Hall and (REC) there and C1382 holds. Lesson: choose the pivot from the bad/slot structure or prove (REC) directly. Section 340; R522.

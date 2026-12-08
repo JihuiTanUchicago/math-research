@@ -845,3 +845,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1477: standard linear algebra (rank change under deleting a row and column of a symmetric or alternating matrix).
 
 - Round 1478: no new references.
+
+- Round 1479: no new references.

@@ -3590,3 +3590,6 @@ Topic check: R520 characterizes the level condition by the kernel support of A_(
 
 ## Round 1478 (item 90, round 4/10)
 Topic check: R521 shows that the rare non-surplus deletions are bad-to-bad steps and that every slot receives at most two bad sets, so a Hall violation would need a closed configuration of single-option bad sets sharing capacity-1 slots, which never occurs on the tested graphs. C1388 states these three structural facts, which together imply C1387.
+
+## Round 1479 (item 90, round 5/10)
+Topic check: R522 finds counterexamples: the min-degree pivot rule fails the Hall condition on 9-vertex graphs and slot in-degrees reach 4 (F245). The quadratic chain survives because other pivots still satisfy Hall and the recursion (REC), so the open statement reverts to C1384/C1383 with a structure-based pivot choice.

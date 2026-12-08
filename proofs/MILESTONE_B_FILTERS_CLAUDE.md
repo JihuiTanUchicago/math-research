@@ -12628,3 +12628,18 @@ Self-critique:
 1. (ii) and (c) are observations; the in-degree bound 2 has no proof yet (it should follow from a linear condition on w for fixed T).
 2. The partial proof in (i) reduces the exceptions to two algebraic types but does not explain why the second type is absent.
 3. The bad-to-bad steps suggest a chain structure (S0 -> S0 - w -> ...) that a proof by descending levels might exploit; this was not developed.
+
+
+## Section 340 (round 1479, item 90 round 5/10): counterexamples: slot in-degree reaches 3-4 on 8-9 vertices, and the min-degree pivot rule violates Hall on 2 of 200 random 9-vertex graphs; other pivots still satisfy Hall and (REC), and domination C1382 holds there (R522, PIVOT-CE; F245)
+
+Computation R522 (experiments/s41/r1479_search.py, r1479_hall9.py, r1479_ce.py; min-degree pivots unless stated).
+(i) In-degree. On 400 random 8-vertex graphs the slot in-degree histogram is {1: 3974, 2: 760, 3: 78}; on 120 random 9-vertex graphs {1: 2845, 2: 658, 3: 90, 4: 5}. Explicit 8-vertex example: adjacency masks [20, 108, 187, 230, 69, 78, 186, 76], pivot (0,4), slot {2,3,6} with in-degree 3. So C1388 (a) is false.
+(ii) C1388 (b) survives: 240 (8 vertices) and 446 (9 vertices) exceptional deletions, all of bad-to-bad type, none of type omega = 0.
+(iii) Hall for the min-degree rule fails on 2 of 200 random 9-vertex graphs (adjacency masks [396, 368, 409, 245, 46, 410, 394, 109, 103] and [108, 196, 499, 385, 100, 213, 183, 366, 140], both of rank 8). On these graphs 13/21 and 10/20 pivots satisfy Hall, 21/21 and 19/20 satisfy (REC) (R510), and the domination C1382 holds (tail gaps -7e-16 and -6e-16, rounding).
+
+F245 (recorded in FAILED_APPROACHES.md). C1387 with the min-degree pivot rule and its structural form C1388 (a): both fail at 9 and 8 vertices respectively. The chain survives with a different pivot choice: C1384 (some pivot with an exact-weight injection) and C1383 (some pivot satisfying (REC)) hold on all tested graphs including the counterexamples; (REC) is satisfied by many more pivots than the injection condition. Lesson: the pivot must be chosen by a criterion tied to the bad/slot structure (R518-R520), not by degrees, or the proof should target (REC) directly rather than the injection.
+
+Self-critique:
+1. The counterexamples were found by random search; their structure (why the min-degree pivot fails) was not analysed.
+2. C1383/C1384 survive only on the tested graphs; nothing so far gives a pivot rule that is proved to work.
+3. Item 90 has five rounds left; the quadratic chain has become longer rather than closer to a proof, and C1386 (part (b)) has not been started.
