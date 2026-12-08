@@ -1514,3 +1514,7 @@ Polynomial threshold functions and low-degree polynomials contain the triangle t
 
 
 ## Note (round 1452): no new F-entry; R495 gives the common reason behind F237-F239: at k = Theta(log n) the planted slice sampler is a candidate PRG (stretch -log2 E_X[cl_k] > 0), so any natural method for the target is self-defeating. Section 313.
+
+
+## F240 (round 1453): self-referential natural-proofs barrier SELF-NATURAL (R495 (iii))
+The planted slice generator's seed has Theta(n^2) bits (about 0.572 M), not Theta((log n)^2), and exhaustive search breaks it in time 2^(0.2 (log2 s)^2); Razborov-Rudich needs 2^(s^eps) security, so the barrier does not apply at P/poly scale. The stretch identity of R495 (i)-(ii) stands. Lesson: track seed length before invoking cryptographic barriers. Section 314; R496.

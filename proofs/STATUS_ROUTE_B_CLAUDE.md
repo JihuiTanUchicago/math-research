@@ -3512,3 +3512,6 @@ Topic check: R494 tests the two natural non-monotone approximator classes and fi
 
 ## Round 1452 (item 87, round 8/10)
 Topic check: R495 shows that the planted slice sampler has stretch exactly -log2 E_X[cl_k], positive at route B's threshold, so the strong form of route B's target is itself a pseudorandomness statement and natural proofs of it are self-defeating. This explains F237-F239 and points item 88 to hardness magnification (C1371).
+
+## Round 1453 (item 87, round 9/10)
+Topic check: R496 corrects R495: the planted slice generator has seed Theta(n^2) and only quasi-polynomial security, so the self-referential natural-proofs barrier is void (F240), and only the standard Razborov-Rudich barrier applies. Self-reductions move instances off the threshold, so magnification (C1371) must compare different threshold constants.
