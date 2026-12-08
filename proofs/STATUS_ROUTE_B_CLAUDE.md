@@ -3470,3 +3470,6 @@ Topic check: a short direct argument shows that every detected clique's certific
 
 ## Round 1438 (item 86, round 4/10)
 Topic check: each gate on the certificate cut costs either its core-coverage or its spread bound, so constant-size sunflower cores give only polynomial lower bounds, cores of size sqrt(k) give n^(Omega(sqrt log n)), and spread families give n^(Omega(log n)) (R481). The remaining step is a spread/sunflower decomposition of the accepted clique families in the style of Alweiss-Lovett-Wu-Zhang (C1360); all of this stays within monotone circuits.
+
+## Round 1439 (item 86, round 5/10)
+Topic check: a family of clique sets that is spread to degree about n^(u/k) behaves like a random family for the null-side estimate, and that degree is far below what random families achieve (R482). So the monotone planted-clique bound on this route now rests only on how many pieces a core-plus-spread decomposition of the accepted families needs, which is the quantitative sunflower question (C1361).

@@ -11785,3 +11785,33 @@ Self-critique:
 1. The translation from ALWZ-spreadness (a combinatorial density condition) to the Janson ratio Delta/mu for clique events at threshold density is asserted in C1360, not proved.
 2. The bound kappa_g <= m [k]_c/[n]_c needs a cover by m cores; the number m of pieces in an ALWZ-type decomposition can be large, and its size was not estimated.
 3. The whole route concerns monotone circuits; even a complete proof would give a monotone lower bound, not a statement about P vs NP.
+
+
+## Section 300 (round 1439, item 86 round 5/10): Lemma SPREAD: an R-spread clique family has P[off in X] <= 1/mu + sum_j C(u,j) R^(-j) p^(-C(j,2)); the needed spread is R* = n^(0.20..0.49), far below the maximal n/u, so near-random families qualify; the open part is the number of pieces of the core decomposition (R482, C1361)
+
+Lemma SPREAD (R482).
+(i) (proved) Let F be a family of u-vertex sets that is R-spread (at most R^(-|C|) |F| members contain any given set C). For the clique events {U clique in X}, mu = |F| p^(C(u,2)), and the number of members sharing exactly a given j-set with a fixed U is at most R^(-j) |F|, so
+Delta/mu <= mu sum_(j=2..u-1) C(u,j) R^(-j) p^(-C(j,2)), hence P[no member clique in X] <= (1 + Delta/mu)/mu <= 1/mu + Sigma(R), Sigma(R) = sum_(j=2..u-1) C(u,j) R^(-j) p^(-C(j,2)).
+(ii) (computation, experiments/s41/r1439_spread.py) The least R with Sigma(R) <= 1/2 at threshold density, k = ln n:
+
+| n | k | u | log_n R*(u) | log_n (n/u) (maximal spread) |
+|---|---|---|---|---|
+| 2^64 | 44 | 11 | 0.203 | 0.946 |
+| 2^64 | 44 | 22 | 0.439 | 0.930 |
+| 2^256 | 177 | 44 | 0.234 | 0.979 |
+| 2^256 | 177 | 88 | 0.477 | 0.975 |
+| 2^1024 | 710 | 177 | 0.245 | 0.993 |
+| 2^1024 | 710 | 355 | 0.494 | 0.992 |
+
+R*(u) is about n^(u/k) (the dominant term is j = u - 1, where p^(-(u-2)/2) is about n^((u-2)/(k-1))), well below the maximal possible spread n/u: a near-random family of u-sets is R*-spread, and for it the second-moment step of R480 holds with D = O(1).
+(iii) (proved) Combining with R481: a cut gate whose accepted family splits into m pieces, each a core C_i (|C_i| = c_i) with an R*-spread restriction of size u - c_i, contributes at most sum over pieces of min([k]_(c_i)/[n]_(c_i), N*-type spread bound), so S >= beta P[detected] / (m max_i min(n^(-c_i (1 - o(1))), n^(-0.18 k))).
+(iv) What remains. The core decomposition always exists (repeatedly take a set C maximising the density gain |F_C| R*^|C|/|F|; the restriction F_C is then R*-spread relative to its own size), but the number m of pieces can be as large as |F|; the bound in (iii) is useful only if m = n^(o(c_min)) for the cores that actually occur.
+
+C1361 (refines C1360). For monotone detectors of size n^(O(log n)) with P[C(X) = 1] <= 1 - beta, the accepted families at the cut of R480 admit R*-spread core decompositions with m pieces and minimal core size c_min such that m = n^(o(min(c_min, k))); then S >= n^(Omega(min(c_min, k))). With the ALWZ-type bound on the number of pieces this would give n^(Omega(sqrt k)) at least.
+
+Bearing on P vs NP. Structural: the spread needed for the cut argument is computed exactly and is modest (about n^(u/k)), so the whole weight of the planted-clique monotone lower bound on this route lies on the number of pieces in the core decomposition of the cut families, i.e. on the quantitative sunflower question; the route remains a monotone one.
+
+Self-critique:
+1. (i) uses the spread condition for all sets C, including those of size 1, which constrains vertex degrees; families arising from circuits may be spread only for larger C, and the bound would then need the j = 1 terms (which do not appear in Delta but affect the covering).
+2. The relative spread of a restriction F_C refers to sets disjoint from C; the translation to Delta for the restricted clique events was used without writing out the conditional version.
+3. No estimate of m is given; C1361 restates the open quantitative question rather than answering it.

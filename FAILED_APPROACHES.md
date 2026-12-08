@@ -1465,3 +1465,6 @@ A gate accepting all cliques containing a fixed small core has large mu but P[on
 
 ## Note (round 1438): constant-size cores at the cut
 Cut gates whose accepted families are sunflowers with cores of constant size c give only S >= n^(c(1-o(1))) (R481), polynomial; this is the classical sunflower obstruction and cannot be removed by the cut argument alone. Section 299.
+
+
+## Note (round 1439): none new; the spread-to-Delta translation (R482) is proved, and the remaining quantity is the number of pieces of the core decomposition (C1361).
