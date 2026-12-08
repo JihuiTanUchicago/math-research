@@ -939,3 +939,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1420: R462 + R437 + R439 -> R463 (FP): small-t channel <= approximator advantage <= (1 + Delta/mu) mu n^(-2+o(1)); C1347: C1341 reduced to C1329 + C1345.
 - Round 1421: R450 (repaired) + Erdős-Rado + R462 -> R464 (RZ): Razborov part gives n^(0.44 k); F228 (X-side and small parts not chargeable per gate); C1348 (path statement) + R464 -> S >= n^(0.44 k - o(k)) (conditional).
 - Round 1422: R463 + R464 -> R465 (PATH): small negative errors are not false positives; path restriction needs unconditioned trees; F229 (test circuits are small-t, outside C1348); small-t switches of the true circuit need a separate bound (C1343-C1344 applied to C).
+- Round 1423: R462 + R465 -> R466 (SMALLC; share data); F230 (C1348 false as stated); C1349 (constant share) + R464 -> S >= n^(0.44 k - o(k)) (conditional).

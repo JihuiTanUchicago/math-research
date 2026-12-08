@@ -733,3 +733,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1421: P. Erdős and R. Rado, Intersection theorems for systems of sets, J. London Math. Soc. 35 (1960) 85-90 (sunflower lemma: more than (p-1)^l l! sets of size l contain a sunflower with p petals); used in Lemma RZ (R464). Razborov's approximation method (already cited).
 
 - Round 1422: no new reference.
+
+- Round 1423: no new reference.

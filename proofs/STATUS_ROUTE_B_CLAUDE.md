@@ -3422,3 +3422,6 @@ Topic check: the Razborov part of the error budget, computed with the repaired c
 
 ## Round 1422 (item 84, round 8/10)
 Topic check: a cheap approximation loss is not a false positive of the approximation, so the planned reduction to the approximator advantage fails, and choosing one certificate path does not remove the sum over all gates because the path depends on the background (R465). In test circuits every missed detection is paid by such cheap losses, but those circuits detect only through their own local false positives, which is a separate quantity to bound on the true circuit (F229).
+
+## Round 1423 (item 84, round 9/10)
+Topic check: in genuine clique detectors only about a third to three quarters of the missed detections carry an expensive Razborov-size error on their certificate, so the clean path statement is false (F230), but a constant share would already give circuits of size n^(0.44 k) (C1349). The true circuit's cheap switches reduce to its own local false positives (R466).

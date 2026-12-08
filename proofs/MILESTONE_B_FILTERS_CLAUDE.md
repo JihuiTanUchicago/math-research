@@ -11231,3 +11231,41 @@ Self-critique:
 1. The test circuits are not detectors, so the data say nothing about C1348 in its proper domain; the planned near-exact test was not run.
 2. (iii) shows that a naive conditioning argument fails, not that no path argument works.
 3. The new remark that small-t switches of the true circuit need a separate bound reopens a part believed handled by R463 (which covers the approximation only).
+
+
+## Section 284 (round 1423, item 84 round 9/10): in near-exact detectors only 28-77 percent of missed forced-overlap switches carry a Razborov-size error on the canonical tree (F230); the constant-share form C1349; Lemma SMALLC for the true circuit (R466)
+
+Part (1), computation (experiments/s41/r1423_nearexact.py). Detectors with triangle leaves: OR over all k-sets V of an AND structure over triangles of V: chain (left-deep over all C(k,3) triangles), balanced (balanced binary tree), cover (chain over a greedy triangle cover), drop3 (gate(W) = AND of gate(W - w_i), i = 0, 1, 2). Approximation keeps unions of size <= L2; for k > L2 every V-gate approximator is empty, so every switch is missed. Canonical tree: the lexicographically first k-clique V of Y. Only switches with t > k/2 (forced overlap) are kept; 60 per row.
+
+| detector | n | k | L2 | missed (t > k/2) | with a large error on the tree | share | X-side | small | large |
+|---|---|---|---|---|---|---|---|---|---|
+| chain | 16 | 5 | 3 | 60 | 20 | 0.33 | 13 | 27 | 20 |
+| chain | 24 | 5 | 4 | 60 | 23 | 0.38 | 1 | 36 | 23 |
+| chain | 20 | 6 | 4 | 60 | 18 | 0.30 | 8 | 34 | 18 |
+| balanced | 16 | 5 | 3 | 60 | 41 | 0.68 | 31 | 147 | 122 |
+| balanced | 24 | 5 | 3 | 60 | 42 | 0.70 | 18 | 158 | 124 |
+| balanced | 24 | 5 | 4 | 60 | 24 | 0.40 | 2 | 80 | 38 |
+| balanced | 20 | 6 | 4 | 60 | 36 | 0.60 | 19 | 131 | 90 |
+| cover | 16 | 5 | 3 | 60 | 46 | 0.77 | 0 | 14 | 46 |
+| cover | 24 | 5 | 4 | 60 | 23 | 0.38 | 0 | 37 | 23 |
+| cover | 20 | 6 | 4 | 60 | 18 | 0.30 | 2 | 40 | 18 |
+| drop3 | 16 | 5 | 3 | 60 | 45 | 0.75 | 7 | 91 | 82 |
+| drop3 | 24 | 5 | 3 | 60 | 37 | 0.62 | 9 | 91 | 80 |
+| drop3 | 20 | 6 | 4 | 60 | 36 | 0.60 | 10 | 91 | 79 |
+
+(24 rows in the script output.) The share of missed forced-overlap switches with at least one large error on the canonical tree lies between 0.28 and 0.77; it does not tend to 1, and it falls with L2 (more discarded unions are small).
+
+F230 (recorded in FAILED_APPROACHES.md). C1348 in its stated form (a large error on the canonical tree except with probability adv(C~) + n^(-Omega(1))): here adv(C~) = 0, yet 23 to 72 percent of missed forced-overlap switches are paid only by small and X-side errors on the canonical tree. The mechanism is that of R465 (ii): along a chain of AND gates, the first union exceeding L2 often has both inputs' terms present in X except for edges inside a small set, so the first error on the tree is small, and later gates have empty input approximators (no further errors).
+
+C1349 (replaces C1348). Constant-share form: for missed switches with t > k/2, P[some error on the canonical tree is of Razborov size] >= c P[missed switch with t > k/2] for an absolute c > 0 (data: c >= 0.28 at n <= 24). With R464 (iii)-(iv) this would still give S >= c adv/(2 kappa_large) = n^(0.44 k - o(k)) at k = ln n: a constant share suffices.
+
+Part (2). Lemma SMALLC (R466, proved; R462 applied to the true circuit). For any monotone circuit C with l-clique leaves and t0 <= k/2,
+P[C(X) = 0, C(Y) = 1 with a switching set of at most t0 leaves] <= P[some k-set V with all X-missing edges inside E(K), at most t0 C(l,2) of them] + P[C(X) = 0 and C(X + E(A)) = 1 for some A of at most t0 l-sets inside K with X + E(A) clique-free].
+The first term is n^(-k + O(log log n)) at threshold density for k = ln n (R462 (iii)); the second is C's local false-positive rate. Requirement on C: its advantage must not come from local false positives, i.e. the second term must be at most adv/4; otherwise C is distinguishing by detecting near-cliques that are not k-cliques, which is a separate task, not covered by any Razborov-type count.
+
+Bearing on P vs NP. Partial: the forced-overlap regime of genuine detectors does carry Razborov-size errors, but only for a constant fraction (0.28 to 0.77) of the missed switches, so the clean path statement C1348 is false and the lower bound has to come from a constant-share statement (C1349). The true circuit's small-t advantage is reduced to its local false positives (R466), a property of the distinguisher rather than of the approximation.
+
+Self-critique:
+1. Only four detector families at n <= 24 were tested, all of them exact on graphs; small circuits that err may behave differently.
+2. The share falls with L2 and with n in some families (cover, L2 = 4: 0.50 -> 0.38 from n = 16 to 24), so a constant c in C1349 is not established.
+3. The requirement in R466 that local false positives be small is an assumption on the distinguisher; a planted-clique distinguisher could legitimately exploit near-cliques, and this case is not handled.

@@ -1404,3 +1404,7 @@ P[D_g(Y)] splits into an X-side part (errors already present in the background),
 
 ## F229 (round 1422): testing C1348 on generic layered circuits; charging small negative errors to adv(C~)
 Small negative errors make the approximation off, so they are not false positives of C~ (R465 (i)). Generic layered circuits switch with few leaves (their own local false positives), outside the premise t > k/2 of C1348; all their missed switches are paid by small or X-side errors. Lesson: test C1348 on near-exact detectors, and bound small-t switches of the true circuit separately. Section 283.
+
+
+## F230 (round 1423): C1348 (a Razborov-size error on the canonical tree except with probability adv(C~) + n^(-Omega(1)))
+Near-exact detectors (chain, balanced, cover, drop3) with adv(C~) = 0: 23 to 72 percent of missed forced-overlap switches carry only small and X-side errors on the canonical tree (first discarded union nearly present in X). Lesson: only a constant share can be hoped for (C1349). Section 284; R466.
