@@ -3485,3 +3485,6 @@ Topic check: the exponent k/4 that the anchor recursion would give is exactly Ro
 
 ## Round 1443 (item 86, round 9/10)
 Topic check: the monotone planted-clique line is covered by known theorems also for growing k (Cavalar-Kumar-Rossman), and every circuit step of items 82-86 depends on monotonicity, so only the random-graph estimates are reusable (R486). The one setting where monotone methods would reach general circuits is the fixed-edge-number slice, and item 87 proposes to locate exactly where the cut argument fails there.
+
+## Round 1444 (item 86 closed)
+Topic check: item 86 is closed with the monotone line identified as known (R485, R486). R487 shows that on the fixed-edge slice the cut argument survives its monotone step but fails at the certificate-shape step, because threshold literals have dense certificates of constant null probability. Item 87 tests whether pricing mixed certificates (clique pieces plus non-edges) repairs it.

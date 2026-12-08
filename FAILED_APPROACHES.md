@@ -1484,3 +1484,6 @@ For constant k they follow from B. Rossman, The monotone complexity of k-clique 
 
 ## F236 (round 1443): expecting items 82-86 to give new bounds or to reach non-monotone circuits
 All circuit steps use monotonicity (X + E(A) inside Y, certificates as edge sets, approximation of monotone gates, cut step of R480); the monotone conclusions are covered by Rossman (average case, n^(k/4+O(1))) and Cavalar-Kumar-Rossman (n^(Omega(k)), k <= n^(1/3-o(1))). Only the random-graph estimates are reusable. Section 304; R486.
+
+
+## Note (round 1444): no new F-entry; R487 records that the cut argument R480-R484 cannot be applied verbatim to slice circuits (threshold literals have dense certificates of constant null probability). Section 305.

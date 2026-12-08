@@ -775,3 +775,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1442: B. Rossman, The monotone complexity of k-clique on random graphs, FOCS 2010, 193-201; SIAM J. Comput. 43(1) (2014) 256-279 (average-case monotone complexity of k-Clique at threshold is n^(k/4 + O(1)), quasi-sunflowers). B. Rossman, On the constant-depth complexity of k-clique, STOC 2008, 721-730 (omega(n^(k/4)) for AC0).
 
 - Round 1443: B. P. Cavalar, M. Kumar, B. Rossman, Monotone circuit lower bounds from robust sunflowers, Algorithmica 84 (2022) 3655-3685 (n^(Omega(k)) monotone lower bound for CLIQUE for k <= n^(1/3-o(1)) via robust clique-sunflowers). B. Rossman, CSC2429 lecture notes (2019), lecture 8: n^(Omega(k)) monotone size of k-CLIQUE under G(n,m) would imply P != NP.
+
+- Round 1444: slice functions and the replacement of negated literals by threshold functions (Berkowitz, 1982) used in R487; quoted, not reproved.

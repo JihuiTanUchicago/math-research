@@ -960,3 +960,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1441: R483 -> R484 (ANCHOR): F234 (anchors can stay fixed); C1363 (sharing across anchors only via mixing gates) -> S >= n^(k/4 - o(k)) (conditional).
 - Round 1442: R484 + literature -> R485 (CAL): route-B monotone line reaches Rossman's tight n^(k/4 + O(1)); F235; open only: uniformity in k.
 - Round 1443: R485 + literature -> R486: route-B monotone line fully covered (also in k); F236; item 87 proposal: slice barrier analysis.
+- Round 1444: R472 + R480-R484 + R486 -> R487 (SLICE-BREAK: the cut argument fails on the slice at the certificate-shape step); item 86 closed; item 87 (mixed certificates: clique pieces plus non-edges) opened.

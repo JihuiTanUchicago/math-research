@@ -11924,3 +11924,23 @@ Self-critique:
 1. The ranges of k and the exact distributions in the cited monotone theorems are taken from abstracts and search snippets, not from the full papers.
 2. The slice statement (i) is quoted from lecture notes; its proof was not reproduced here.
 3. Item 87 as proposed is a barrier analysis, not a route to a lower bound; it may only confirm a known obstruction.
+
+
+## Section 305 (round 1444, item 86 closing round): summary of item 86; the slice construction breaks the cut argument at the certificate-shape step, not at the monotonicity step (R487, SLICE-BREAK); item 87 opened
+
+Pequalnp recheck: FETCH_HEAD 4db4bf9, unchanged since round 1404. Consistency check: R462-R486 are present in THEOREM_REGISTRY, DEPENDENCY_GRAPH and CHANGELOG; F233-F236 are present in FAILED_APPROACHES.
+
+Summary of item 86 (rounds 1435-1444; R478-R487, F233-F236). R478 LOCAL and R479 MIX0 settle the local and mixing parts of C1356. R480 CUT gives an approximation-free counting bound S >= beta P[detected]/((1+D) max_u N*_u); R481-R483 price cores, spread and sunflower pieces; F233-F234 show the limits of single-level cuts and core doubling; R484 ANCHOR gives about n^(k/4) when sharing across anchors happens only through mixing gates. R485 identifies this with Rossman's tight n^(k/4+O(1)); F235 and R486 record that the monotone conclusions, also for growing k (Cavalar-Kumar-Rossman), are known, and that every circuit step uses monotonicity. The reusable output is the set of random-graph estimates (shapes, N*, R*, Delta/mu).
+
+Lemma SLICE-BREAK (R487). Let M = C(n,2), m = floor(p M), null X uniform on graphs with exactly m edges, planted Y uniform on graphs with exactly m edges containing E(K) for a uniform k-set K. Replace every negated literal NOT x_e of a general circuit by the threshold literal L_e = T_m(x_{-e}) (at least m of the other edge variables are 1), as in the slice construction (Berkowitz); on the slice L_e = NOT x_e, and the resulting circuit C' is monotone with size poly(n) times the original.
+(i) P[L_e(X) = 1] = 1 - m/M = 1 - p exactly; L_e(Y) = 0 for e in E(K); for e outside E(K), P[x_e(Y) = 1] = (m - C(k,2))/(M - C(k,2)), relative shift about -C(k,2)(1-p)/m (computation r1444_slice.py: -1.9e-4 at n = 10^3, -1.0e-9 at n = 10^6, -4.5e-21 at n = 10^12), so edge counts and single-edge marginals carry no usable signal on the slice.
+(ii) The minimal 1-certificates of L_e are all m-subsets of E minus e: there are C(M-1, m) of them (log_n of this count: 2.9e4, 1.4e10, 7.2e21 at the three values of n), each spans almost all n vertices, and none lies inside E(K) since m >> C(k,2).
+(iii) Consequently, in R480 CUT step (i) ('all cut gates on in X implies C'(X) = 1') still holds, because C' is monotone; the step that fails is step (ii), the bound of P[gate on X] by certificates inside E(K) with cost N*_u (R472 SHAPE, R481 CORECUT). A gate g AND L_e is on in X with probability about (1-p) P[g on X], which is not of the form sum over clique-shaped certificates; the overlap D of R480 between gates sharing threshold literals is of order 1/(1-p)^(number of shared literals), unbounded in the circuit size; and the anchor recursion R484 has no anchors inside K for such gates.
+(iv) Therefore the precise barrier on the slice is: the cut argument needs every 1-certificate of a cut gate to be clique-shaped (inside E(K)) on the planted side; the slice construction introduces gates whose certificates are dense m-edge sets of constant null probability. Any slice extension must price conjunctions of clique pieces with 'non-edge' conditions, which is exactly the information a general circuit uses.
+
+Item 87 (rounds 1445-1454) opened in RESEARCH_PROTOCOL.md: price mixed certificates (a clique piece F inside E(K) together with a set N of required non-edges) under G(n,m): the null probability is about p^|F| (1-p)^|N|, the planted probability is 0 if N meets E(K) and about the same otherwise; determine whether a modified cut inequality with costs N*_u (1-p)^(-|N|) restricted to N disjoint from E(K) survives, or whether the count of admissible N kills it (expected F-entry).
+
+Self-critique:
+1. The slice construction is used in its standard form (negated literal replaced by a threshold of the other variables); its polynomial size bound is quoted, not reproved.
+2. The overlap estimate in (iii) is heuristic: D is defined in R480 for clique-shaped families, and its extension to threshold literals is stated only to the order of magnitude.
+3. SLICE-BREAK locates a barrier but proves no lower bound; the item 87 target may collapse to known natural-proofs or relativization-type obstructions.
