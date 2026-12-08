@@ -959,3 +959,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1534: pequalnp-proofs recheck: git fetch --depth=1 gives FETCH_HEAD = 4db4bf951404b36631eab8311508cfb712268273, identical to the recorded 4db4bf9; nothing new. Next recheck in round 1544.
 
 - Round 1535: no new external references (girth-5 graphs with order n^(3/2) edges, e.g. from incidence structures of projective planes, are classical extremal graph theory; not used in a proof yet).
+
+- Round 1536: used the projective plane PG(2, q) (q prime; q^2 + q + 1 points and lines, q + 1 points per line, two lines meeting in exactly one point), whose incidence graph is C4-free, and the Kovari-Sos-Turan bound O(n^(3/2)) for C4-free bipartite graphs (T. Kovari, V. T. Sos, P. Turan, On a problem of K. Zarankiewicz, Colloquium Mathematicum 3 (1954)).

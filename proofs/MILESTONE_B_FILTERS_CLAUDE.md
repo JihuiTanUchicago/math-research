@@ -14544,3 +14544,43 @@ Let Y be the edge set of a graph on V - K with girth >= 5 and about c n^(3/2) ed
 2. The union bounds over rows (E2, E3) dominate; a sharper treatment of the kappa structure would improve constants but not the linear rate.
 3. C1421 requires a random-matrix rank statement for a cubic whose monomials follow a girth-5 graph; this has not been attempted.
 
+
+
+## Section 401 (round 1536, item 96 round 2/10): the 4-clique parity has planted advantage exp(-Omega((n - k)^(3/2))): independent K4-STAR blocks glued along the incidence graph of a projective plane (R579, K4-PLANE; F283; C1422)
+
+Status: PENDING AUDIT.
+
+### 401.1 Construction
+Let q be a prime with 2(q^2 + q + 1) <= n - k (by Bertrand's postulate one can take q >= ((n - k)/2)^(1/2)/2 - 1). Inside V - K (chosen as a function of K) take disjoint sets X (lines) and W (points) of size q^2 + q + 1, identified with the lines and points of PG(2, q); L_x is the set of q + 1 points on line x. Fix a partition W = A cup B cup C such that every line meets each part in at least (q + 1)/4 points; it exists for q >= 1510 by a union bound (3 (q^2 + q + 1) exp(-(q + 1)/96) < 1, Chernoff with mean (q + 1)/3 and deviation 1/4).
+Free variables: y_(xa) for x in X, a in L_x, xa in S'. All other variables of S' are fixed (CONDITION, Section 400.1).
+
+### 401.2 Lemma (the conditioned polynomial is cubic, proved)
+The free graph is bipartite (X to W) and C4-free (two lines share at most one point), so any 4 vertices span at most 3 free edges (4 edges on 4 vertices in a bipartite graph form a 4-cycle). The monomials of degree 3 in the free variables come from 4-sets spanning exactly 3 free edges: stars {x, a, b, c} at a line (a, b, c on x; coefficient Gamma_ab Gamma_ac Gamma_bc), stars at a point (three lines through it; coefficient from the X-X edges) and paths x - a - x1 - b (coefficient Gamma_(x x1) Gamma_(x b) Gamma_(a b)).
+
+### 401.3 Lemma (block diagonal partial van der Corput matrix, proved)
+Directions: free edges xc with c in C. Rows: free edges xa with a in A; columns: free edges x1 b with b in B. The entry at (xa, x1 b) is the sum over free direction edges g with h_g = 1 of the coefficient of the monomial {xa, x1 b, g}. If x != x1, the 4-set of such a monomial is {x, a, x1, b}, whose possible third free edge is x1 a (a in A) or x b (b in B), never a direction, so the entry is 0. If x = x1, the third edge must be xc with c in C cap L_x (a point star at a or b would need a common point), giving Gamma_ab Gamma_ac Gamma_bc. Hence the submatrix is block diagonal over lines x, and the block of x is exactly the K4-STAR matrix (Section 400.4) on the leaf parts A cap L_x, B cap L_x, C cap L_x with directions h_(xc).
+
+### 401.4 Independence and the bound (proved)
+The block of line x uses the free-edge memberships xa in S', the directions h_(xc) and the W-W variables Gamma_ab with a, b in L_x. Two lines share at most one point, so the pairs {a, b} inside L_x and L_(x1) are distinct and the blocks are independent. With g(w) the K4-STAR bound for parts of size w (Section 400.4, rows r, columns c_0, etc. as fractions of 2pw):
+  |bias Q_K|^2 <= E 2^(-rank/2) <= prod over lines of g(|A cap L_x|, ...) <= g(floor((q + 1)/4))^(q^2 + q + 1),
+the same for |bias Q|, and adv(Q) <= g(floor((q + 1)/4))^((q^2 + q + 1)/2). Since g(w) <= exp(-gamma w) for w >= w_0, adv(Q) <= exp(-c q^3) = exp(-c' (n - k)^(3/2)).
+
+### 401.5 Numbers (experiments/s41/r1536_k4plane.py)
+| q (prime) | n - k >= 2(q^2 + q + 1) | w = floor((q + 1)/4) | g(w) | ln adv bound |
+|---|---|---|---|---|
+| 1601 | 5129606 | 400 | 1 (vacuous) | 0 |
+| 2503 | 12535026 | 626 | 0.1474 | -6.0e6 |
+| 3511 | 24661266 | 878 | 0.02962 | -2.17e7 |
+| 5003 | 50070026 | 1251 | 0.008019 | -6.04e7 |
+| 8009 | 128304182 | 2002 | 1.32e-4 | -2.87e8 |
+| 12007 | 288360114 | 3002 | 2.07e-6 | -9.44e8 |
+For comparison K4-STAR (single star) has asymptotic rate about ln adv = -0.0008 (n - k) (from the n - k = 8000 and 16000 rows of Section 400.5), i.e. about -1e4 at n - k = 1.25e7.
+
+### 401.6 C1422
+Exponent 2 (C1420) needs free graphs with 4-cycles, whose conditioned polynomial has quartic terms z_(xa) z_(xb) z_(x1 a) z_(x1 b) Gamma_(x x1) Gamma_(ab). C1422: a two-level argument (condition on a C4-free part first, or apply SPARSE-VDC at degree 4 with two directions and a block structure) yields exp(-c n^2).
+
+### 401.7 Referee self-criticism
+1. The result is asymptotic in a strong sense: it is vacuous below n - k of about 1.2e7, because each block must be large for g < 1.
+2. Exponent 3/2 is the ceiling of the method (F283); the observed decay is exp(-Theta(n^2)).
+3. The balanced partition is shown to exist by a union bound only for q >= 1510; smaller q need a direct check, which is irrelevant here since the bound is vacuous there anyway.
+
