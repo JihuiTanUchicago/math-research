@@ -3687,3 +3687,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1520 (topic check): cubic case of C1373 (k = n^delta). R563 bounds the planted advantage of every cubic by its support rank; generic cubics have large support rank, the exceptions are the L_i Q_i class of R559, and a structure statement C1413 plus a decomposition step would finish the cubic case.
 
 - Round 1521 (topic check): cubic case of C1373 (k = n^delta). R564 bounds the advantage of every cubic by its support rank with only a C(k,2) loss, and handles low-rank parts by DECOMP; the single remaining gap is the structure statement C1413.
+
+- Round 1522 (topic check): cubic case of C1373 (k = n^delta). R565 gives an explicit combinatorial witness (induced families) for large support rank, so the remaining gap becomes the structure statement C1414; dense cubics need more general witnesses such as the stars of R562.

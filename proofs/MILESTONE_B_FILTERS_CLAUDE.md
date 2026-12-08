@@ -13988,3 +13988,27 @@ For every cubic P: if P admits a decomposition P = (low-rank part with R terms) 
 1. The factor (1 - s)^(-C(k,2)) = exp(0.27 k^2) must be beaten by the decay exp(-0.024 sigma_h); this needs sigma_h >> 11 k^2, fine for k = n^delta with delta < 1 and generic cubics, but it shows that the method loses for cubics supported near a few vertices.
 2. C1413 remains the gap; for structured families (triangle parity, R562) sigma_h is explicit.
 3. The check of CUBIC-BIAS is exact but small (N <= 12); the ratio 0.9992 shows the bound can be nearly tight.
+
+## Section 386 (round 1522, item 94 round 8/10): an explicit witness for large support rank: an induced family of t disjoint monomials forces sigma_h >= #{members with two vertices in supp h}, giving |bias|^2 <= (1 - q_2 (1 - (1 - pi_0)^(1/2)))^t; this turns C1413 into a combinatorial statement C1414 about induced families; coordinate-peeling numerics at N = 60 are uninformative (R565, INDUCED-FAMILY; F274; C1414)
+
+Status: PENDING AUDIT.
+
+### 386.1 Lemma INDUCED-FAMILY (proved)
+Call F = {m_1, ..., m_t} an induced family of the cubic P if the m_l are pairwise disjoint monomials of P, (a) each pair of vertices inside m_l lies in no monomial of P other than m_l, and (b) no monomial of P contains vertices of two different members. Then for every h,
+  sigma_h(P) >= #{l : |m_l cap supp h| >= 2}.
+Proof. For each such l choose distinct i_l, j_l in m_l cap supp h and let k_l be the third vertex. (M_h)_(j_l, k_l) = sum_i h_i c_(i j_l k_l) = h_(i_l) = 1 by (a), and (M_h)_(j_l, k_l') = 0 for l != l' by (b). So the rows j_l (all in supp h) restricted to the columns k_l form an identity matrix. QED.
+Since the members are disjoint, the events |m_l cap supp h| >= 2 are independent with probability q_2 = 3 s^2 (1 - s) + s^3, so with CUBIC-BIAS (R564)
+  |E_p[(-1)^P]|^2 <= E (1 - pi_0)^(Bin(t, q_2)/2) = (1 - q_2 (1 - (1 - pi_0)^(1/2)))^t.
+At p = e^(-2): q_2 = 0.1391, base 0.99672, i.e. |bias|^2 <= exp(-0.00329 t). In the planted setting (PLANT-BIAS) setting the variables of E(K) to 1 destroys at most C(k,2) members (they are disjoint), so the same bound holds for P_K with t - C(k,2) (conditions (a), (b) persist, since monomials only disappear or lose a variable that is set to 1, which turns them into quadratic terms not affecting M_h).
+Check (experiments/s41/r1522_struct.py): 300 random cubics on 40 coordinates with random h, 0 violations of the rank bound.
+
+### 386.2 Conjecture C1414 (induced-family structure)
+For every t there is R(t) such that every cubic P can be written as Q_0 + sum_(i <= R) L_i Q_i + P1 where P1 has an induced family of size at least t, unless P itself is a sum of at most R terms L_i Q_i plus a polynomial of degree at most 2. Given C1414 with R(t) = O(t) (or any bound with 2^R exp(-0.0016 t) -> 0), INDUCED-FAMILY, PLANT-BIAS and DECOMP give the cubic case of C1373 for k = n^delta whenever C(k,2) = o(t).
+
+### 386.3 Coordinate peeling at N = 60 (F274)
+Peeling the coordinate of largest degree (removing the term x_e Q_e) until F(P1) = E_h (1 - pi_0)^(sigma_h/2) < 0.1 was meant to estimate R. At N = 60 even generic cubics have F about 0.73-0.84 (sigma_h is at most |supp h| ~ 14), so the criterion is met only when P1 becomes empty; the counts (18, 39, 1, 20 coordinates for the four test families) measure emptiness, not structure. The greedy induced-family search also returned 0 for these dense families, because random monomials share pairs too often at this size. Meaningful tests need N in the thousands.
+
+### 386.4 Referee self-criticism
+1. Induced families are a strong requirement (no shared pairs); dense cubics such as triangle parity have none, although they have large support rank (R562 used a star instead). C1414 should allow more general witnesses (stars, Kronecker blocks).
+2. The numerical part of this round failed to give structural information (F274).
+3. C1414 is plausible for sparse cubics but its form for dense ones is unclear.
