@@ -4105,3 +4105,87 @@ the one-sided fill count; C1387, C1388 (a), C1389 false (the author's own F245, 
 329 to 341: second AI audit: no gap found. Not PROVEN: no independent human review.
 A later pass should look at: which fill count r1481_minfill.py uses (Section 342 (i)); the heuristic F244; whether
 the new lemma gives an in-degree or Hall statement for a structured pivot; the K_7 numbers are now exact.
+
+
+## Audit pass 2026-12-08 (run 113): Sections 342 to 348 (rounds 1481 to 1487: R524 to R530, F246, F247, C1390 to C1393)
+
+Audited commit of the proof file: 61a0677 (last commit touching it at audit time).
+Scope read line by line: Sections 342 to 348. In Section 343 the record of audit run 111 was compared with the audit log
+only. C1390, C1391, C1392, C1393 are conjectures and were not audited as theorems (C1393: exhaustive computation for
+order at most 7 checked). All eight author scripts (r1481_minfill, r1482_recadv, r1483_cubicvdc, r1483_seeded, r1484_avg,
+r1485_perU, r1486_tcoef, r1487_c1393.c) were re-run and reproduce the printed numbers (each under 230 s; the C program
+needs the argument N).
+
+### Findings by lemma
+
+- R524 (i): numbers reproduced, also by an independent replay of the same sample (295, 261, 152 graphs; 0, 1, 5 failures).
+  MINOR (same root as R523 (ii), run 112): the script's fill is one-sided (created edges) and the Hall check is skipped
+  when it is 0. With the fill pairs of R523 (i): 691, 477, 222 graphs without a no-fill pivot, recursive failures 2, 3, 12;
+  so '0 failures among 295 such 7-vertex graphs' is true only for the one-sided count. C1389 as stated fails at 7
+  vertices: masks [50, 77, 82, 50, 13, 73, 38], unique minimum-fill pivot (2,6) (3 fill pairs), 7 bad sets, deficiency 1
+  (cross-checked with the author's deficiency routine). Eight of the 1500 sampled 7-vertex graphs have a tied
+  minimum-fill pivot that fails Hall. The shortcut is not justified by R523 (i): 2 first-step pivots creating no edge have
+  positive deficiency in the 9-vertex sample; over all 300 graphs the one-sided rule fails 7 times (5 among the 152).
+  Conclusion 'C1389 false' stands.
+- R524 (ii): reproduced (11/20 Hall-good, (REC) 20/20 and 22/23 exactly on q = i/20). MINOR: the first example depends on
+  the tie rule (pivots (1,3) and (5,7) tie at one-sided fill 2; (5,7) satisfies Hall and is the unique two-sided minimizer).
+- R524 (iii): weight identity OK (w(T) = w(S0) ((1-q)/q)^|W|); 0.7293/0.2707 = 2.69 OK.
+- C1390: ERROR in a side clause: 'This is (REC) itself' is false; C1390's inequality is sufficient, not equivalent.
+  Exact form: P(X_A >= j) - RHS = -(1-q)^2 BAD_j + q(1-q) SUR_j + (1-q)^2 UP_j (0 mismatches in 39240 exact cases).
+  Counterexample to the equivalence: masks [122, 93, 66, 3, 67, 1, 23], pivot (0,6), j = 1, q = 0.2707 (bad mass 0.11524,
+  surplus mass inside bad sets 0.11144, (REC) slack +0.04888); 34 such cases of 39170. Nothing later uses the clause.
+- R525: table reproduced. MINOR: nonzero entries are -q^8 (1-q); the objective is dominated by the top level j = rank/2,
+  so the search is nearly flat (also the seeded search of Section 344: start -2 q^8 (1-q) for all four seeds).
+- R526 (i): OK (P(x) + P(x + h) = D_h P(x); E[.]^2 = E_h[inner] <= E_h|inner|; E_X[(-1)^P G] = +-2 adv by R514).
+  (ii): script re-run, numbers equal; adv 0.8166 and 0.1233 agree with the independent K_6 values of run 112 and
+  (E)^2 = 4 adv^2 (2.6673, 0.0608, 0.8772). The bound column was not recomputed independently. (iii), C1391: heuristics.
+- R527 (i): OK. Each term is at least q^2 P(Bin(r-1) >= j-1) + (1 - q^2) P(Bin(r-1) >= j) = P(Bin(r, q^2) >= j) by
+  R510 (i) (the half-rank of A/uv is r - 1 for every edge uv), and a convex combination keeps the bound; the induction
+  needs the averaged recursion for A and for all iterated Schur complements, which are again alternating of smaller order.
+  (ii): reproduced; superseded by the exact polynomial check below.
+- R528 (i): OK, rederived (four cases of S cap {u,v}; the q^2 terms cancel). (ii) reproduced; MINOR misprint in the
+  example (edges are exactly 01, 04, 12); value -0.81 checked by hand.
+- R529 (i): OK (exponents: A-term q^(|U|-1)(1-q)^(N-|U|+1), B-term q^(|U|-2)(1-q)^(N-|U|+2), both of total degree N).
+  (ii) reproduced.
+- R530: confirmed by an independent program that also computes the coefficients directly from Schur complements: equal
+  tables and no negative coefficient on all labelled graphs with 2 to 7 vertices. c_(j,0) = c_(j,1) = 0 by hand.
+  New samples: 29994 graphs on 8 vertices, 4000 on 9, 300 on 10, no negative coefficient. The local search mode of the
+  program is uninformative (the ratio negative/positive part equals 1 at the many vanishing coefficients) and is not
+  counted as evidence.
+
+### Tests run
+
+    gcc -O2 -o c1393 audits/scripts/audit_r1481_r1487_c1393.c
+    ./c1393 exh 6
+    exh N=6: graphs 32767; entries with direct table != formula table: 0; graphs with a negative coefficient: 0; minimum coefficient 0; zero coefficients with 1 <= m <= N-1, j <= rank/2: 262916 of 393855
+    ./c1393 exh 7      (57 s)
+    exh N=7: graphs 2097151; entries with direct table != formula table: 0; graphs with a negative coefficient: 0; minimum coefficient 0; zero coefficients with 1 <= m <= N-1, j <= rank/2: 23405922 of 35732466
+    ./c1393 rand 8 30000 1 ; ./c1393 rand 9 4000 2 ; ./c1393 rand 10 300 5
+    rand N=8: graphs 29994; table mismatches 0; graphs with a negative coefficient: 0; minimum coefficient 0
+    rand N=9: graphs 4000; graphs with a negative coefficient: 0; minimum coefficient 0
+    rand N=10: graphs 300; graphs with a negative coefficient: 0; minimum coefficient 0
+    (exh 2 to 5: 1, 7, 63, 1023 graphs, 0 mismatches, 0 negative)
+
+    python3 audits/scripts/audit_r1481_r1484_rec.py      (13 s)
+    A. replay of the sample of r1481_minfill.py (seed 1481)
+       N=7: 1500 graphs; without a pivot creating no edge (script count): 295; recursive failures as in the script: 0; same without the fill-0 shortcut: 0; over ALL graphs of the sample, no shortcut: 0
+            two-sided fill (R523 (i)): without a no-fill pivot: 691; recursive failures among them: 2; over all graphs: 2; first-step pivots creating no edge but with positive Hall deficiency: 0
+       N=8: 800 graphs; without a pivot creating no edge (script count): 261; recursive failures as in the script: 1; same without the fill-0 shortcut: 1; over ALL graphs of the sample, no shortcut: 1
+            two-sided fill (R523 (i)): without a no-fill pivot: 477; recursive failures among them: 3; over all graphs: 3; first-step pivots creating no edge but with positive Hall deficiency: 0
+       N=9: 300 graphs; without a pivot creating no edge (script count): 152; recursive failures as in the script: 5; same without the fill-0 shortcut: 5; over ALL graphs of the sample, no shortcut: 7
+            two-sided fill (R523 (i)): without a no-fill pivot: 222; recursive failures among them: 12; over all graphs: 12; first-step pivots creating no edge but with positive Hall deficiency: 2
+    B. explicit graphs of R524 (ii) and of the seeded search
+       masks [498, 281, 408, 326, 327, 449, 57, 37, 63]: symmetric True, rank 8, edges 20; one-sided min fill 2 at [(1, 3), (5, 7)], deficiencies [1, 0]; two-sided min fill 5 at [(5, 7)], deficiencies [0]; Hall-good pivots 11/20; (REC) exact on q = i/20: 20/20
+       masks [498, 337, 464, 448, 455, 385, 159, 381, 191]: symmetric True, rank 8, edges 23; one-sided min fill 1 at [(1, 4), (2, 4), (3, 6), (3, 7)], deficiencies [3, 0, 0, 0]; two-sided min fill 6 at [(0, 1), (0, 5), (1, 4), (2, 4)], deficiencies [1, 0, 3, 0]; Hall-good pivots 14/23; (REC) exact on q = i/20: 22/23
+    C. (REC) at level j as a mass inequality, and the form of C1390
+       (pivot, j, q) cases 39240; decomposition mismatches 0; cases where (REC) holds 39170; of these, cases where the bad mass exceeds the surplus mass inside bad sets (aggregate form of C1390 fails): 34
+       first example (N, masks, pivot, j, q, bad mass, inside surplus mass, (REC) slack): (7, [122, 93, 66, 3, 67, 1, 23], (0, 6), 1, '2707/10000', 0.11524023126198293, 0.11144086354821661, 0.04888410462922219)
+
+### Verdict
+
+R526 (i), R527 (i), R528 (i), R529 (i), R530: second AI audit: no gap found. C1390: one false side clause annotated
+(sufficient, not equivalent). R524 (i), (ii): counts valid for the one-sided fill and the tie rule of the script only;
+conclusion (C1389 false) unchanged and now witnessed at 7 vertices. Not PROVEN: no independent human review.
+A later pass should look at: Sections 349 onward (R531 closed form c = P1 + P2 - N_bad: the exhaustive tables of
+audit_r1481_r1487_c1393.c can be reused to test it; R534 symplectic characterization of 4-drop edges has a proof);
+the bound column of R526 (ii).
