@@ -13841,3 +13841,29 @@ Numerically (1 - 2 p_*^2) = 0.998856, so the first term is at most eps/2 once n^
 1. TRI-PLANT is conditional on C1411; the deficiency of a Kronecker sum of two independent random symmetric F2-matrices is a random-matrix question over F2 that is not settled here.
 2. The bound only uses one quarter of the edges (the bipartite ones); the true rank N - O(n) (R559) would halve the threshold.
 3. Triangle parity is a single cubic; general cubics still need the dichotomy of R559 and C1410.
+
+## Section 382 (round 1518, item 94 round 4/10): elementary rank bounds for D_h t reach only n log n (block lemma), while TRI-PLANT needs Omega(n^(1+delta)); numerical support for C1411 (Kronecker deficiency at most 14 for n <= 100, coranks of random symmetric F2 matrices O(1)) (R561, BLOCK plus KERNELS; F273; C1412)
+
+Status: PENDING AUDIT.
+
+### 382.1 Lemma BLOCK (proved)
+(a) If A is independent in the graph G_h = {h = 1} (H_A = 0), then K_h = I_A (x) H_B and rank(K_h) = |A| rank(H_B).
+(b) If G_h restricted to A is a perfect matching (H_A = J_2 (+) ... (+) J_2, an induced matching), then K_h is block diagonal with blocks J_2 (x) I_B + I_2 (x) H_B, each of rank 2|B| - dim ker((H_B + I)^2) (from H_B x_1 = x_2, H_B x_2 = x_1 in characteristic 2).
+(c) For vertex-disjoint pairs (A_i, B_i), the bipartite edge sets A_i x B_i are pairwise without common vertices, so the principal submatrix on their union is the direct sum of the K_h(A_i, B_i).
+In G_h with constant density s, independent sets and induced matchings have size Theta(log n) with high probability, so (a)-(c) give rank(D_h t) >= c n log n at best (given that random symmetric matrices have rank |B| - O(1)).
+
+### 382.2 Why this is not enough (F273)
+TRI-PLANT needs rank(D_h t)/2 > 2 J_* ~ 2 k n = 2 n^(1 + delta). Bounds of order n log n fall short for every delta > 0. An Omega(n^2) (or at least n^(1 + delta + eps)) bound needs a genuinely random-matrix statement such as C1411 (bounded deficiency of the full Kronecker sum).
+
+### 382.3 Numerical support (experiments/s41/r1518_kernels.py)
+| quantity | sizes | observed |
+|---|---|---|
+| corank(H), H random symmetric zero-diagonal, density s = 0.234 | m = 20, 50, 100, 200 (40 samples each) | mean 1.35, 1.05, 1.15, 1.10; max 4 |
+| corank(H + I) | same | mean 0.88, 0.85, 0.95, 0.68; max 3 |
+| def(h) of H_A (x) I + I (x) H_B, halves | n = 40, 60, 80, 100 | max 12, 8, 14, 4 |
+C1412: the corank of a random symmetric zero-diagonal F2 matrix of constant density s, and of its shift by I, is O_P(1). C1412 is the single-matrix analogue of C1411; together with Sylvester-equation theory (Section 381.1) C1411 would follow if the characteristic polynomials of independent H_A, H_B share only O_P(1) roots with bounded Jordan data.
+
+### 382.4 Referee self-criticism
+1. No new rigorous rank bound beyond the block lemma; the gap to TRI-PLANT is a random-matrix statement.
+2. Deficiency samples are few (5-10 per n) and show occasional values 12-14; the distribution tail is not characterized.
+3. The step from C1412 to C1411 (common roots of characteristic polynomials) is only sketched.

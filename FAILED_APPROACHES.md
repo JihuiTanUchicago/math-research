@@ -1721,3 +1721,6 @@ The estimate J_* ~ k^2 n in Section 379.4 was too pessimistic for triangle parit
 
 ## Note (round 1517)
 Witness-pair (induced matching) constructions for rank(D_h t) give only rank >= c n (vertex-disjoint triples, or the edges at one vertex), far below the needed Omega(n^2); the Kronecker-sum principal submatrix (R560) was used instead.
+
+## F273 (round 1518): elementary rank bounds for the triangle-parity derivative
+Independent sets and induced matchings in G_h (density s constant) have size Theta(log n), so block constructions (R561) give rank(D_h t) of order n log n, below the 2 k n = 2 n^(1 + delta) needed in TRI-PLANT. A random-matrix input (C1411) is required.

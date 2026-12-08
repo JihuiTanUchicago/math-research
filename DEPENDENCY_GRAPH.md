@@ -1034,3 +1034,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1515: R526 + R544 (heterogeneous) -> R558 (JUNTA-VDC): planted advantage of cubics <= null bias + high-rank-derivative term
 - Round 1516: R559 (TRIRANK, LOW-RANK-CUBIC); cubic case of C1373 <- R558 (high-rank derivatives) + C1409 (null bias) + C1410 (structure) + LOW-RANK-CUBIC + R545
 - Round 1517: R558 + KRON + C1411 -> R560 TRI-PLANT (planted advantage of triangle parity small for n >~ 300 at delta = 0.3, eps = 0.1)
+- Round 1518: R561 (BLOCK, KERNELS); F273; C1412 -> (sketch) C1411 -> R560 TRI-PLANT

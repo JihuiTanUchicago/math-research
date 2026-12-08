@@ -923,3 +923,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1516: bias-implies-low-rank theorems over the uniform measure: B. Green and T. Tao, The distribution of polynomials over finite fields, with applications to the Gowers norms, Contrib. Discrete Math. 4 (2009); T. Kaufman and S. Lovett, Worst case to average case reductions for polynomials, FOCS 2008. Cited only as uniform-measure analogues of C1410.
 
 - Round 1517: dimension of the solution space of the Sylvester equation BX = XA in terms of common eigenvalues and Jordan blocks (classical; e.g. F. R. Gantmacher, The Theory of Matrices, Vol. 1, Chapter VIII).
+
+- Round 1518: no new external references (random symmetric matrices over F2 are only tested numerically here).
