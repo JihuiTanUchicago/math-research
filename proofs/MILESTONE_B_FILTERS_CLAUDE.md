@@ -12759,3 +12759,24 @@ Self-critique:
 1. Only every fifth 6-vertex graph was tested; the conclusion that local versions fail is robust (thousands of violations), but no structure of the violations was analysed.
 2. The negative contributions come with factor (1-q)^2 from the X0 term and positive ones with q(1-q); the obvious pairing U <-> U + w was not tested this round.
 3. A q-generating-function approach (treating the weighted sum as a polynomial in q and checking coefficient signs after a substitution such as q = t/(1+t)) was suggested but not tried.
+
+
+## Section 347 (round 1486, item 91 round 2/10): a q-free certificate: under q = t/(1+t) the averaged recursion becomes a polynomial in t whose coefficients are integer subset counts, and all of them are nonnegative on every tested graph (all graphs with <= 6 vertices); C1392 reduces to the purely combinatorial C1393 (R529, T-CERT)
+
+Lemma T-CERT (R529).
+(i) Reduction. Write D_j(U) = q(1-q) A_j(U) + (1-q)^2 B_j(U) with integers
+   A_j(U) = sum over edges uv inside U of ([r(U-v) >= 2j] + [r(U-u) >= 2j] - 2 [r(U) >= 2j+2]),
+   B_j(U) = sum over edges uv inside U of ([r(U-u-v) >= 2j] - [r(U) >= 2j+2]).
+Then F_j(q) = sum over U of q^(|U|-2)(1-q)^(N-|U|) D_j(U) = sum over U of [A_j(U) q^(|U|-1)(1-q)^(N-|U|+1) + B_j(U) q^(|U|-2)(1-q)^(N-|U|+2)]. With q = t/(1+t), q^a (1-q)^b = t^a/(1+t)^(a+b) and a + b = N in both terms, so
+   (1+t)^N F_j = sum over m of c_(j,m) t^m,   c_(j,m) = sum over |U| = m+1 of A_j(U) + sum over |U| = m+2 of B_j(U).
+If every c_(j,m) >= 0 then F_j(q) >= 0 for all q in [0,1) (and at q = 1 by continuity), i.e. C1392 holds for all q, hence C1382, C1377 and C1376 by R527 and R510.
+(ii) Computation (experiments/s41/r1486_tcoef.py; exact integers). No negative coefficient on all labelled graphs with 2-6 vertices (1, 7, 63, 1023, 32767 graphs), on 1500 random 7-vertex and 400 random 8-vertex graphs, and on the three F245/F246 graphs with 9 vertices.
+
+C1393 (new, q-free, implies C1392 -> C1382 -> C1377 -> C1376): for every alternating GF(2) matrix A on N vertices, every j >= 1 and every m >= 0,
+   sum over |U| = m+1, edges uv inside U, of ([r(U-v) >= 2j] + [r(U-u) >= 2j] - 2[r(U) >= 2j+2]) + sum over |U| = m+2, edges uv inside U, of ([r(U-u-v) >= 2j] - [r(U) >= 2j+2]) >= 0.
+This compares, for each size, edge-rooted rank events at sizes m, m+1, m+2: the exact cross-size compensation that F247 showed to be necessary.
+
+Self-critique:
+1. Nonnegative t-coefficients are sufficient but not necessary; C1393 could fail on larger graphs while C1392 still holds.
+2. The tests are exhaustive only up to 6 vertices; for 7-9 vertices they are random samples.
+3. C1393 has no proof yet; its form (sums of rank indicators over subsets of consecutive sizes) suggests a matroid or symplectic-space counting argument, not yet attempted.

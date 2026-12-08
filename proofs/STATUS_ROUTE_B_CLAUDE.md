@@ -3611,3 +3611,6 @@ Topic check: item 90 closes with the bipartite structure of the pivot recursion 
 
 ## Round 1485 (item 91, round 1/10)
 Topic check: R528 rewrites the averaged recursion C1392 exactly as a weighted sum over vertex subsets, and finds that neither subset-by-subset nor size-by-size nonnegativity holds (F247), although the total never fails. A proof must therefore move mass between subset sizes.
+
+## Round 1486 (item 91, round 2/10)
+Topic check: R529 turns the averaged recursion into a polynomial in t = q/(1-q) whose coefficients are integer counts of rank events over subsets of consecutive sizes, all nonnegative on every tested graph. The whole quadratic chain down to C1376 now rests on the q-free combinatorial inequality C1393.
