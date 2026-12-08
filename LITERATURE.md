@@ -1003,3 +1003,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1556: no new external references (the random choice with (1 - alpha)^(3 Delta) is the standard independent-set style first-moment argument).
 
 - Round 1557: the parity identity e3 = e1 e2 for elementary symmetric polynomials over F2 (Lucas theorem: C(w,3) is odd iff the two lowest bits of w are 1) is classical; no new references.
+
+- Round 1558: no new external references.

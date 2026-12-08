@@ -1074,3 +1074,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1555: R591 + R592 (amended) + WEIGHT-AVERAGE + 3-separated pivots -> R598 SPARSE-CUBIC; R545 + LOCAL -> LOCAL-QUAD; cubic C1373 for coordinate degree <= n^(1/2 - delta - eps)
 - Round 1556: R598 + PRIVATE-RANK + random pivots -> R599 PRIVATE-PIVOT; cubic C1373 for primal degree <= n^(2 - 4 delta - eps)
 - Round 1557: conditioning + R598 SPARSE-CUBIC -> R600 INDUCED-MATCHING; F2 identities (e3 = e1 e2) + DECOMP -> THREE-EDGE (all 3-edge subgraph parities)
+- Round 1558: SPARSE-VDC + RANDOM-RANK over the random coefficients -> R601 RANDOM-DENSE; C1438

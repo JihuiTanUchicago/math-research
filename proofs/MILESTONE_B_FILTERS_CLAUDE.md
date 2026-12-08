@@ -15407,3 +15407,36 @@ The planted bound uses adv <= (|bias P| + E_K |bias P_K|)/2 and the same constru
 2. INDUCED-MATCHING strengthens INDUCED-FAMILY (R565) by including all lower-degree terms and the planted side, but it is still a local witness and fails for random dense cubics (F297).
 3. The identity method is specific to subgraph counts and needs a new identity for each pattern; for 4-edge and larger patterns the analogous reductions have not been worked out.
 
+
+
+## Section 423 (round 1558, item 98 round 4/10): random cubics of every density above N^(-1 + eps) have planted advantage exp(-Omega(N)) with probability 1 - exp(-Omega(N)); the remaining deterministic cubic gap (R601, RANDOM-DENSE; F298; C1438)
+
+Status: PENDING AUDIT.
+
+### 423.1 Theorem RANDOM-DENSE (proved)
+Let P be a random polynomial whose cubic part contains each triple {g, u, v} of coordinates independently with probability rho in (0, 1/2], and whose lower-degree part is arbitrary (fixed, or random independently of the cubic part). Then for N large
+  E_P |bias_p P|^2 <= exp(-c(rho) p N) + (1 - p)^N,   E_P E_K |bias P_K|^2 <= exp(-c(rho) p (N - C(k,2))) + (1 - p)^(N - C(k,2)),
+with c(rho) > 0, and hence, by Markov, adv(P) <= exp(-Omega(N)) with probability 1 - exp(-Omega(N)) over P.
+Proof. SPARSE-VDC (R574, d = 3): |bias_p P|^2 <= E_(S,h) 2^(-rank M_h[S,S]/2), with S q-random and h a uniform subset of S. Fix (S, h) with h nonempty (h is empty with probability (1 - p)^N) and put Z = S - h, split into halves U1, U2 of sizes m1, m2 (m1 + m2 = |Z|). For u in U1, v in U2, M_h(u, v) = sum over g in h of c_(guv), and the triples {g, u, v} with g in h, u, v outside h are distinct for distinct pairs (u, v) (the pair is recovered as the triple minus h). So the entries of M_h[U1, U2] are independent, each the parity of |h| independent Bernoulli(rho) bits, equal to 1 with probability (1 - (1 - 2 rho)^|h|)/2 in [rho, 1/2]. RANDOM-RANK (Section 397.3, valid for entry probabilities in [rho, 1 - rho]) gives P_P(rank M_h[U1, U2] < t) <= 2^(m1) (1 - rho)^((m2 - t)(m1 - t)). Since rank M_h[S,S] >= rank M_h[U1, U2], with t = |Z|/8,
+  E_P 2^(-rank M_h[S,S]/2) <= 2^(-|Z|/16) + 2^(|Z|/2) (1 - rho)^(9 |Z|^2/64).
+|Z| ~ Bin(N, p) (each coordinate in S - h with probability p), so the expectation over (S, h) is at most (1 - p + p 2^(-1/16))^N + exp(-Omega(rho p^2 N^2)) + (1 - p)^N. Planted: the cubic part of P_K consists of the triples avoiding E(K), still independent with probability rho, and SPARSE-VDC applies on S' = S - E(K) with N - C(k,2) coordinates. For rho = rho(N) >= N^(-1 + eps) the second term is still exp(-Omega(N^(1 + eps))). QED.
+
+### 423.2 Computation: induced matchings of the projective STS (experiments/s41/r1558_stsmatch.py)
+| m | N = 2^m - 1 | lines | best randomized greedy induced matching | m/2 |
+|---|---|---|---|---|
+| 3 | 7 | 7 | 1 | 1 |
+| 4 | 15 | 35 | 2 | 2 |
+| 5 | 31 | 155 | 2 | 2 |
+| 6 | 63 | 651 | 6 | 3 |
+| 7 | 127 | 2667 | 7 | 3 |
+| 8 | 255 | 10795 | 12 | 4 |
+Lines spanning independent subspaces give m/2 (logarithmic); the greedy search finds about 0.75 N^(1/2). If the induced matching number of STS-type cubics grows like N^(1/2), INDUCED-MATCHING covers them for k^2 << N^(1/2), i.e. delta < 1/2 in the edge-variable setting (N^(1/2) of order n).
+
+### 423.3 C1438 (the deterministic cubic gap)
+Call a cubic P in the edge variables exceptional if its primal degree exceeds n^(2 - 4 delta), its induced matching number is O(k^2), r3(P) is unbounded, and no F2 identity with DECOMP reduces it to settled cubics. C1438: every exceptional cubic has adv(P) -> 0. By R601 exceptional cubics are exponentially rare among dense cubics; no explicit exceptional cubic is known. Settled so far (pending audit): primal degree <= n^(2 - 4 delta - eps) (R599), induced matching >> k^2 (R600), bounded r3 (LOW-R3), the explicit families (triangle, all 3-edge patterns, STS bias, clique and join patterns), and almost all dense cubics (R601).
+
+### 423.4 Referee self-criticism
+1. RANDOM-DENSE is a statement about typical cubics, not about any specific one (F298); C1373 is a worst-case statement.
+2. The STS induced matching numbers come from a randomized greedy search and are only lower bounds; the N^(1/2) growth is a guess from six data points.
+3. C1438 may be empty or may contain algebraic examples (for instance cubics from symmetric designs or from F2-quadric constructions); a targeted search is the natural next step.
+
