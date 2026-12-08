@@ -1045,3 +1045,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1526: R564 + R568 -> R569 DEG-D-PLANT; F276
 - Round 1527: R511 + R534 + R544 + R503 + R501 + R506 + R564 + R559 + R566 -> R570 WRITEUP-LOWDEG (documentation; triangle corollary 4.7 from R564 + R566 only)
 - Round 1528: R564 + R566 -> R571 STS-SIGMA; F277 (multi-star witness incomplete); C1416
+- Round 1529: R564 + R571 + SUBSPACE -> R572 STS-BIAS (COSET-BLOCK, Reed-Muller duality); F278

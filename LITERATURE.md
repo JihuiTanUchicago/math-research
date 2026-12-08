@@ -945,3 +945,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1527: no new external references.
 
 - Round 1528: no new external references (the identity h^2 = aug(h) in the group algebra of an elementary abelian 2-group is standard).
+
+- Round 1529: used the standard facts that Reed-Muller codes RM(r, m) are spanned by indicators of affine subspaces of codimension <= r and that the dual of RM(r, m) is RM(m - r - 1, m) (MacWilliams and Sloane, The Theory of Error-Correcting Codes, 1977, Chapter 13).

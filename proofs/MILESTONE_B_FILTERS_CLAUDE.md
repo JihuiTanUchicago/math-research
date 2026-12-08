@@ -14202,3 +14202,44 @@ Proposed replacement for C1415 (translate-rank witness): a cubic P has a (rho, t
 2. F277 shows multi-stars are not the right witness but does not refute C1415 as stated (it quantifies R(t), m(t) loosely, and peeling by general linear forms L_i is not analysed).
 3. C1415' is close to a restatement of C1413; its value is to separate the certificate (an invertible block in the rows of supp h) from the decomposition, not to make the gap smaller.
 
+
+
+## Section 394 (round 1529, item 95 round 5/10): coset blocks give sigma_h >= |supp h|/2^r - 1 for STS cubics outside a Reed-Muller event of probability (1 - s)^(D_r - 1); hence |bias P_m|^2 <= exp(-N^(0.773 - o(1))) unconditionally, and the planted advantage is as small for C(k,2) <= N^0.76 (R572, COSET-BLOCK and STS-BIAS; F278)
+
+Status: PENDING AUDIT.
+
+### 394.1 Lemma COSET-BLOCK (proved)
+Setting of Section 393: G = F2^m, A = F2[G], h = sum_(g in S) g with S = supp h, 0 not in S, row j of M_h is the coefficient vector of j h with coordinate 0 dropped. Let H0 be a subgroup and suppose some coset c1 + H0 has |S cap (c1 + H0)| odd. Then for every coset c0 + H0,
+  sigma_h >= |S cap (c0 + H0)| - [c0 + c1 in H0].
+Proof. Write h = sum_c c h_c over coset representatives c, with h_c in F2[H0] (h_c = c times the part of h on c + H0); h_(c1) has odd weight, so h_(c1)^2 = 1 in F2[H0] and h_(c1) is a unit. For j = c0 j' in S cap (c0 + H0) (j' in H0), the part of j h on the coset c0 c1 H0 is c0 c1 j' h_(c1). So the rows j in S cap (c0 + H0), restricted to the columns in c0 + c1 + H0, are (up to the fixed relabelling by c0 c1) the translates j' h_(c1), which are linearly independent because h_(c1) is a unit. Dropping column 0, which lies in this coset only if c0 + c1 is in H0, lowers the rank by at most 1. The diagonal entries agree (M_h(j, j) = 0 = h(0)). QED.
+
+### 394.2 Lemma RM-EVENT (proved)
+All affine subspaces of codimension <= r meet S in an even number of points iff 1_S is orthogonal to RM(r, m) (spanned by indicators of such affine subspaces), iff 1_S lies in RM(m - r - 1, m). This is an affine condition of codimension D_r = sum_(i <= r) C(m, i) on F2^G, hence of codimension >= D_r - 1 on the N free coordinates (coordinate 0 is fixed to 0). The coordinates of h are Bernoulli(s), s <= 1/2, so by SUBSPACE (R562) its probability is at most (1 - s)^(D_r - 1).
+
+### 394.3 Theorem STS-BIAS (proved; uses CUBIC-BIAS, R564)
+For every r >= 1:
+  |bias P_m|^2 <= (1 - s)^(D_r - 1) + (1 - pi_0)^(-1/2) (1 - s + s (1 - pi_0)^(2^(-r-1)))^N.
+Proof. Outside the event of 394.2 there is a coset of some H0 of codimension r' <= r with odd intersection; its cosets partition S into 2^(r') parts, the largest of size >= |S|/2^r, so sigma_h >= |S|/2^r - 1 by 394.1. In CUBIC-BIAS bound (1 - pi_0)^(sigma_h/2) by 1 on the event and by (1 - pi_0)^((|S|/2^r - 1)/2) elsewhere, and use |S| ~ Bin(N, s). QED.
+Asymptotics: with r = rho m, D_r = 2^(m H(rho) - o(m)) and the second term is exp(-Theta(N 2^(-r))) = exp(-N^(1 - rho)); the two balance at H(rho) = 1 - rho, rho = 0.227, so |bias P_m|^2 <= exp(-N^(0.773 - o(1))).
+Planted corollary (PLANT-BIAS in its sigma form, loss C(k,2) in rank and factor (1 - s)^(-C(k,2)) for conditioning): E_K |bias (P_m)_K|^2 <= (1 - s)^(-C(k,2)) [ (1 - s)^(D_r - 1) + (1 - pi_0)^(-(1 + C(k,2))/2) (1 - s + s (1 - pi_0)^(2^(-r-1)))^N ], which is exp(-N^(0.773 - o(1))) whenever C(k,2) <= N^(0.76); for the edge-variable setting (N = C(n, 2), k = n^delta) this covers every delta < 0.76.
+
+### 394.4 Computations (experiments/s41/r1529_stsbias.py)
+| m | N | best r | log2 term 1 | log2 term 2 | ln of bound on |bias|^2 | (ln bound)/N^0.77 |
+|---|---|---|---|---|---|---|
+| 10 | 1023 | 1 | -3.8 | -4.1 | -1.97 | -0.0095 |
+| 12 | 4095 | 2 | -30.0 | -8.2 | -5.00 | -0.0083 |
+| 16 | 65535 | 3 | -267.7 | -66.0 | -45.1 | -0.0088 |
+| 20 | 1048575 | 4 | -2383 | -528.6 | -365.7 | -0.0085 |
+| 24 | 16777215 | 4 | -4981 | -8458 | -3452 | -0.0094 |
+| 30 | 1073741823 | 6 | -295498 | -135383 | -93840 | -0.0104 |
+| 40 | 1.1e12 | 8 | -3.85e7 | -3.47e7 | -2.40e7 | -0.0129 |
+COSET-BLOCK checked against the exact sigma_h for even |S| at m = 5, 6, 7, using all subgroups of codimension 1 and 2 with an odd coset: 194 cases, 0 violations.
+
+### 394.5 Meaning for C1415'
+COSET-BLOCK is a translate-rank witness in the sense of Section 393.5: an invertible block (translates by a unit of F2[H0]) inside the rows of supp h. Together with MULTI-STAR (identity blocks) this gives two certificate types; C1415' asks that every cubic without such a certificate be close to a bounded low-rank form.
+
+### 394.6 Referee self-criticism
+1. The rate exp(-N^0.773) is far from the observed exp(-0.0055 N); C1416 (sigma_h = |S| - O(1) for even |S|) remains open, and F278 shows the naive count cannot give it.
+2. The planted corollary uses the lossy sigma form of PLANT-BIAS; applying COSET-BLOCK to (P_m)_K directly fails because deleting E(K) breaks the group-algebra structure.
+3. STS cubics are one family; the result shows that support rank, not stars, is the right currency, but it does not advance C1415' for general cubics.
+

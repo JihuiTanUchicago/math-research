@@ -3701,3 +3701,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1527 (topic check): the degree-2 and degree-3 parts of C1373 are now written up in one self-contained file (R570). The cubic case still rests on C1415, and the degree barrier F275 is untouched. The write-up adds a triangle-parity bound that needs only R511 (ii).
 
 - Round 1528 (topic check): cubic case of C1373. The multi-star witness of C1415 provably misses Steiner-triple-system cubics, whose support rank is nevertheless maximal (R571, F277). The structure statement should therefore be phrased with support rank or translate rank, not with stars (C1416 and the proposal of Section 393.5).
+
+- Round 1529 (topic check): cubic case of C1373. Steiner-triple-system cubics, which have no multi-star (F277), now have an unconditional superpolynomial bias and planted bound exp(-N^(0.77)) through a coset-block witness (R572). This supports reformulating C1415 with invertible translate blocks as witnesses (C1415').

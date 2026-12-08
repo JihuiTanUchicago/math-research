@@ -1100,6 +1100,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1526: R569: degree-d planted bound proved; open: a rows-in-U version of DEG-D-BIAS (R564-style) to avoid the 0.3^d loss, and the degree-d structure statement.
 - Round 1527: R570: write-up of the degree-2/3 chain; open items unchanged (C1415; C1373 at degree n^(c delta); F275 limits iterated vdC to degree about log n).
 - Round 1528: R571/F277: projective STS cubics have no clean star of size 2 but sigma_h = |supp h| - 1 (odd case proved), so C1415 must allow witnesses other than multi-stars. New C1416 (even case of STS-SIGMA: sigma_h >= |supp h| - O(1) with probability 1 - o(1)); proposed replacement of C1415 by a translate-rank witness (Section 393.5).
+- Round 1529: R572: STS cubics have |bias|^2 <= exp(-N^(0.773 - o(1))) unconditionally (planted too for C(k,2) <= N^0.76); C1416 (exponential rate exp(-0.0055 N)) open, and the first-moment route fails (F278). COSET-BLOCK suggests C1415 witnesses of group-algebra type: an invertible translate block on some coset.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
