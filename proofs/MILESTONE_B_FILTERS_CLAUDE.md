@@ -12723,3 +12723,23 @@ Self-critique:
 1. (i) is a direct Cauchy-Schwarz identity; it reformulates the cubic problem rather than solving it.
 2. (ii) at N = 15 cannot show whether the bound becomes useful at large n, where G_P is close to a constant.
 3. C1391 assumes a Fourier-concentration property of G_P that was neither proved nor measured.
+
+
+## Section 345 (round 1484, item 90 closing round): summary of item 90; the recursion averaged uniformly over all pivots holds on every tested graph, and averaging suffices for the induction (R527, AVG-REC; C1392); item 91 opened
+
+Pequalnp recheck: FETCH_HEAD 4db4bf9, unchanged since round 1404. Consistency check: R518-R526 present in THEOREM_REGISTRY, DEPENDENCY_GRAPH and CHANGELOG; F245-F246 in FAILED_APPROACHES; C1388-C1391 in OPEN_PROBLEMS.
+
+Lemma AVG-REC (R527).
+(i) Averaging suffices. Let pi be any probability distribution on the pivot pairs (edges) of A. If for every j: sum over (u,v) of pi(u,v) [q^2 P(X_(A/uv) >= j-1) + (1 - q^2) P(X_(A/uv) >= j)] <= P(X_A >= j), where A/uv is the Schur complement (rank 2r - 2), and every A/uv satisfies the domination X >=_st Bin(r-1, q^2), then the left side is at least P(Bin(r, q^2) >= j) (each term is, by R510 (i), and a convex combination preserves the bound), so X_A >=_st Bin(r, q^2). Hence C1382 follows by induction from the averaged recursion for any fixed choice rule pi, in particular the uniform distribution over edges; no single good pivot is needed.
+(ii) Computation (experiments/s41/r1484_avg.py; q in {0.1, 0.2707, 0.5, 0.8}, all j): the uniformly averaged recursion holds on all 32767 graphs with 6 vertices (largest deficit 1e-16, rounding), on 800 random 7-vertex, 250 random 8-vertex and 60 random 9-vertex graphs, and on the F245/F246 graphs (largest deficit -1e-8).
+
+C1392 (new, symmetric form of C1383, implies C1382 -> C1377 -> C1376): for every nonzero alternating GF(2) matrix A, every q in [0,1] (or q <= 1/2 for the application) and every j, the average over the edges uv of A of q^2 P(X_(A/uv) >= j-1) + (1 - q^2) P(X_(A/uv) >= j) is at most P(X_A >= j). Being linear in the edge sum, it invites a double-counting proof over pairs (edge, subset S).
+
+Summary of item 90 (rounds 1475-1484; R518-R527, F245-F246, C1388-C1392). The bipartite structure behind the pivot recursion is described exactly by linear algebra: bad sets (span(a,b) cap col(A_S0) = 0, R518), surplus slots (via col(A_T) and the pairing omega, R519), levels (kernel support, R520). The exact-weight injection route to (REC) fails for the minimum-degree and minimum-fill pivot rules (F245, F246) because it ignores the extra weight of deeper deletions for q < 1/2 (R524), while (REC) itself holds for nearly all pivots and no graph on 8-10 vertices was found where every pivot fails it (R525, R526). Audit run 111 verified C1377 on all 2097151 labelled 7-vertex graphs. The averaged recursion (R527) is the cleanest remaining quadratic target (C1392). For degree 3, the self-correlation van der Corput identity (R526) reduces the advantage to correlations of D_h P with G G_h (C1391).
+
+Item 91 (rounds 1485-1494). (a) Prove C1392 by double counting: write both sides as sums over (S, uv) and compare the contributions of each subset S of the vertex set using the local rank facts (R503 (ii), R518-R520); (b) if (a) succeeds, assemble the full proof of C1376 and of the quadratic case of C1373 (with R501, R506 as repaired by audit run 111); (c) otherwise continue C1391.
+
+Self-critique:
+1. (ii) uses four q values; C1392 is stated for all q and was not checked between grid points.
+2. The averaged recursion is weaker than single-pivot (REC) but is still a conjecture; it may be as hard to prove.
+3. Item 90 did not prove any of its two targets; it replaced C1387 by C1392 and added C1391.

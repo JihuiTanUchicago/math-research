@@ -1614,3 +1614,6 @@ Hall fails for the minimum-degree rule (F245) and the minimum-fill rule (deficie
 
 
 ## Note (round 1483): no F-entry. Section 344.
+
+
+## Note (round 1484): no F-entry; item 90 closed with the single-pivot routes replaced by the averaged recursion C1392. Section 345.

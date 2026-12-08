@@ -3605,3 +3605,6 @@ Topic check: audit run 111 verified C1377 on all 7-vertex graphs and repaired R5
 
 ## Round 1483 (item 90, round 9/10)
 Topic check: R526 applies the biased van der Corput identity to the self-correlation, reducing the cubic advantage to correlations of the quadratic derivatives D_h P with the product G G_h (exact and nearly tight on K_6). The seeded search found no graph where every pivot fails (REC), so item 90 closes with C1383 and C1391 as the two open statements.
+
+## Round 1484 (item 90 closed)
+Topic check: item 90 closes with the bipartite structure of the pivot recursion fully described, single-pivot injection rules refuted (F245, F246), and a cleaner symmetric target: the recursion averaged uniformly over all pivots holds on every tested graph and suffices for the induction (R527, C1392). Item 91 aims to prove C1392 by double counting and then assemble the quadratic case of C1373.
