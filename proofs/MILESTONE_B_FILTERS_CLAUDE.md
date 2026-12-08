@@ -16506,3 +16506,28 @@ The in-block bits are the wrong bits (F327); off-block bits make the leakage the
 2. Using only the bits on A1 x D2 discards the randomness of the in-block bits; this costs nothing in the reduction but may make C1461 harder than necessary.
 3. The Monte Carlo is small (6 samples per point) and ignores the S-masks of SPARSE-VDC.
 
+
+
+## Section 453 (round 1588, item 101 round 4/10): row-linearity and the triangle mask (R630); pattern statement C1462; F328
+
+Status: PENDING AUDIT.
+
+### 453.1 Lemma ROW-LINEAR TRIANGLE (proved)
+In the one-row matrix V_a of R629 (rows c in C, columns d in D2, entry (W_ad y)[c]), Pi3(a d2, b c, b d) = sum over bijections of the three edges onto h2, h3, h4; the terms with h2 on a d2 are h2(a d2) (h3(bc) h4(bd) + h4(bc) h3(bd)), and the other terms do not contain h2(a, .). Hence, with h3, h4 and all variables outside the bits w_(d2) = h2(a, d2) fixed, V_a = X + sum over d2 in D1 of w_(d2) E_(d2) with
+  E_(d2)[c,d] = G_R[c,d] G_R[c,d2] G_R[d2,d] s_(d2)[c,d],  s_(d2)[c,d] = sum_b G_L[a,b] y[b,d2] (h3(bc) h4(bd) + h4(bc) h3(bd)).
+The three G_R factors live on the edge-disjoint sets C x D2, C x D1 and D1 x D2.
+Exact check (experiments/s41/r1588_rowlinear.py): m = 3, 4, 8 instances; the coefficient of each w_(d2) and the affine decomposition for random w agree with direct evaluation of V_a; no failure.
+
+### 453.2 Reduction (proved)
+The bits w are uniform and independent, so HYPERCUBE (R614) gives P_w(rank V_a < t) <= |L_t| 2^(-|D1|) without the max(p, 1-p) loss, where L_t = {w : rank(G_R[C,D2] o Q_w) < 2t} and Q_w = sum over d2 in w of (gamma_(d2) delta_(d2)^T) o s_(d2) is independent of G_R[C, D2]. MASKED-RANDOM-RANK (R618) and a union over at most 2^(4m) choices of w and of the row variables (G_L[a, .], h3(a, .), h4(a, .)) show that, except for G_R[C, D2] in a set of probability exp(-c m^2), every w with a good pattern (>= c m rows of weight >= c m) is outside L_t. Thus phi1 <= 2^(-t) + P_(w, row)(Q_w bad) and C1461 follows from
+C1462: for every fixed w with |w| >= eps m and typical row variables, P(Q_w has fewer than c m rows of weight >= c m) <= exp(-c m^2), the probability over the outer variables (G_R on C x D1 and D1 x D2, the h-bits on B x C and B x D2, y), together with the Chernoff bound P(|w| < eps m) <= 2^(-gamma m).
+Structure of C1462: given w, the row variables, delta and the h-bits on B x D2, the rows c of Q_w are independent (row c uses G_R[c, D1] and the h-bits on B x {c}); row c equals sum_b (h3(bc) h4(b, .) + h4(bc) h3(b, .)) o mu_b with mu_b(d) = sum over d2 in w with G_R[c,d2] = 1 of delta_(d2)(d) G_L[a,b] y[b,d2], i.e. a uniform element of the span of the 2|B| masked vectors h_j(b, D2) o mu_b.
+
+### 453.3 F328
+Independent rows give exp(-c m^2) only if each row is light with probability 2^(-c m), i.e. if the random code spanned by the masked vectors has few light words except with probability exp(-c m^2) (F328).
+
+### 453.4 Referee self-criticism
+1. C1462 is the s = 5 analogue of C1452 and still needs a full BILINEAR-LIGHT-type proof; the masks mu_b depend on c through G_R[c, D1], which complicates the independence used in R620.
+2. The union over 2^(4m) row configurations uses that MASKED-RANDOM-RANK gives exp(-c m^2); the constants degrade but stay positive.
+3. Only the h2 bits of the row are used; h3(a, .) and h4(a, .) are conditioned.
+

@@ -3819,3 +3819,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1586 (topic check): item 101 (a). R628 turns the inheritance statement C1458 into an exact biased analytic-rank question C1460; the obstacle is transferring uniform-measure control of determinantal varieties of slices to biased measures (F326).
 
 - Round 1587 (topic check): item 101 (b). R629 removes the main obstacle of the s = 5 case: with off-block bits the 5-clique flattening becomes row-local, the exponential-moment bound factorizes over rows, and the 5-clique parity reduces to a one-row rank statement C1461 analogous to the s = 4 chain.
+
+- Round 1588 (topic check): item 101 (b). R630 reduces the one-row statement of the 5-clique parity to a pattern statement C1462 by exploiting the uniform bits h2(a, .) and the edge-disjoint triangle mask; the remaining step is a bilinear light count for a random code, as in the s = 4 chain.

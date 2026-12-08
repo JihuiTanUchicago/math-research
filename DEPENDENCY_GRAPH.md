@@ -1104,3 +1104,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1585: R574, R575, R605, R607, R612, R613, R615, R618, R619, R620, R622 (i) -> R627 (consolidated proof document proofs/S4_CHAIN_CLAUDE.md for C1420, s = 4)
 - Round 1586: R623 (i) + per-coordinate posterior computation -> R628 BIASED-ARANK; C1460 (biased analytic-rank inequality) -> C1458; F326 (pivot argument fails for trilinear forms: low-rank sets are varieties, not subspaces)
 - Round 1587: off-block bits h1 on A1 x D2 + apex structure -> R629 APEX-ROW (row-local affine family, row factorization) -> C1461 (one-row statement) -> 5-clique parity exp(-c n^2) (C1420, s = 5) via degree-6 SPARSE-VDC; F327
+- Round 1588: row-linearity in h2(a, .) + triangle mask (edge-disjoint) + HYPERCUBE (uniform bits) + MASKED-RANDOM-RANK union -> R630 -> C1462 (pattern statement) -> C1461 -> 5-clique parity; F328 (rows of Q_w independent only for fixed w; need exp(-c m^2) per w)
