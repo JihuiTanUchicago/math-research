@@ -3530,3 +3530,6 @@ Topic check: R500 shows that spectral (character) bounds cannot control GF(2) po
 
 ## Round 1458 (item 88, round 4/10)
 Topic check: R501 gives a uniform bound n^(-(2-4delta)+o(1)) on all planted/null character biases at k = n^delta and hence settles C1374 for quadratic forms of rank below about (2-4delta) log2 n and for all functions of O(log n) linear forms. The remaining case is high-rank quadratics (C1375), where both distributions should make (-1)^P nearly balanced.
+
+## Round 1459 (item 88, round 5/10)
+Topic check: R502 proves the witness-pair bound (1-2p^2)^t for p-biased quadratic forms and gives exact evidence for the rank bound C1376, which is tight for the inner product and reduces to the classical 2^(-r) at p = 1/2. With C1376 the high-rank case of C1374 follows except for a middle range of ranks where the constants of R501 and the rank bound must be matched.

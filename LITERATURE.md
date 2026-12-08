@@ -805,3 +805,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1457: standard facts used: the inner-product (bent) function has all Fourier coefficients of absolute value 2^(-N/2); Razborov-Smolensky: MAJORITY and MOD3 need GF(2) degree Omega(sqrt(N)) for constant-error approximation.
 
 - Round 1458: Dickson's theorem (canonical form of quadratic forms over GF(2)), standard; used in R501 (iv).
+
+- Round 1459: classical fact used: over the uniform measure a GF(2) quadratic form of rank 2r has bias exactly 0 or +-2^(-r) (Dickson); C1376 is a p-biased extension conjectured here, not taken from the literature.
