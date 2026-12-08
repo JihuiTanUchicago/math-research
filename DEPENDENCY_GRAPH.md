@@ -1049,3 +1049,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1530: R564 + R566 + R572 -> BLOCK-BIAS; R503 -> COUPLING-D; R545 -> LOW-R3; COUPLING-D + LOW-R3 + Kaufman-Lovett + C1417 -> cubic case of C1373 (R573)
 - Round 1531: R573 (COUPLING-D) + uniform van der Corput -> R574 SPARSE-VDC; PLANT-BIAS + SPARSE-VDC + block grouping -> TRI-GROUP (supersedes R562 constants)
 - Round 1532: R574 SPARSE-VDC + SUBSPACE + random-matrix rank count -> R575 TRI-QUAD
+- Round 1533: R574 SPARSE-VDC -> R576 K4-SPARSE (computation, DET-ENTRY); F281; C1420

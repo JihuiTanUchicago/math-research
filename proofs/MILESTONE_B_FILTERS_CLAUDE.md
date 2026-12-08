@@ -14399,3 +14399,36 @@ The proof of 397.4 uses only: disjoint coordinate sets X (rows), Y (columns), Z 
 2. The argument is specific to the bipartite triangle pattern; for STS and random cubics no comparable rigorous quadratic bound is proved, only Monte Carlo.
 3. C1419 is vaguely stated: the notion of a product configuration of size Omega(N) needs a precise definition before it can be attacked.
 
+
+
+## Section 398 (round 1533, item 95 round 9/10): the s-clique parity under SPARSE-VDC: entries are sums of F2 determinants of the direction bits; for the 4-clique parity the principal block on S has rank close to |S| (rank/|S| = 0.91 at n = 110), unlike F276; rigorous block arguments fail for s >= 4 (R576, K4-SPARSE and DET-ENTRY; F281; C1420)
+
+Status: PENDING AUDIT.
+
+### 398.1 Lemma DET-ENTRY (proved)
+Let P = sum over monomials prod_(g in C) x_g (multilinear, all monomials of degree d) and h_1, ..., h_(d-2) directions. The quadratic part of D_(h_1) ... D_(h_(d-2)) P is sum over pairs {e, f} of x_e x_f times
+  M(e, f) = sum over monomials C containing e and f of sum over bijections sigma : C - {e, f} -> {1, ..., d - 2} of prod_g h_(sigma(g))(g) = sum_C det_F2 [h_j(g)]_(g in C - {e,f}, j <= d - 2),
+since the permanent equals the determinant over F2. Proof: D_h of a product of distinct variables is the sum over nonempty subsets of the variables of the product of h over the subset times the product of x over the rest; the x_e x_f coefficient after d - 2 derivatives picks, for each derivative, exactly one of the d - 2 other variables, each once (a variable hit twice gives h_j(g) h_l(g) times a monomial of lower x-degree, not contributing to x_e x_f). QED.
+For s-clique parity, d = C(s, 2) and the monomials are the s-cliques; under SPARSE-VDC only cliques inside S contribute and the h_j are iid uniform subsets of S.
+
+### 398.2 Computation K4-SPARSE (experiments/s41/r1533_k4.py; p = e^(-2), S of density 2p, four uniform directions in S)
+| n | samples | mean |S| | mean number of 4-cliques in S | mean rank M[S, S] | rank/|S| | ln E 2^(-rank/2) | implied bound on |bias|: E^(1/16) |
+|---|---|---|---|---|---|---|---|
+| 30 | 20 | 113 | 9 | 11.8 | 0.104 | -2.63 | 0.848 |
+| 50 | 20 | 335 | 94 | 108.0 | 0.322 | -22.87 | 0.239 |
+| 70 | 12 | 637 | 293 | 301.7 | 0.474 | -81.44 | 0.00616 |
+| 90 | 8 | 1083 | 973 | 812.5 | 0.750 | -216.26 | 1.3e-6 |
+| 110 | 5 | 1642 | 2429 | 1488.8 | 0.907 | -490.28 | 4.9e-14 |
+Once the number of 4-cliques inside S (about (2p)^6 n^4/24 = 1.6e-5 n^4) exceeds |S| (about p n^2), the rank of the principal block approaches |S| and the functional decays like exp(-Theta(n^2)). This is the opposite of F276, where the block was taken on the union of the supports of the directions and had rank 0-4 for n <= 18: the difference is that S here is an independent q-random set containing the directions, so the columns of a clique need only lie in S, not in the supports. At small n the clique parity is genuinely strongly biased (few cliques in G(n, p)), so the small-n values are not a defect of the method.
+
+### 398.3 C1420
+For every fixed s >= 3 there is c_s > 0 with E 2^(-rank M[S, S]/2) <= exp(-c_s n^2) for the s-clique parity, null and planted (S' = S - E(K)). With SPARSE-VDC and PLANT-BIAS this gives adv(K_s parity) <= exp(-c_s n^2 / 2^(C(s,2) - 1)). Proved for s = 3 (R575); s = 4 is supported by 398.2; F281 explains why the s = 3 proof does not transfer.
+
+### 398.4 Dependence on s
+The exponent 2^(2 - d) with d = C(s, 2) means the bound is useful only while 2^(C(s,2)) is small compared with c_s n^2 <= N, i.e. s <= (2 log2 n)^(1/2) (1 + o(1)), far below s = n^(c delta). SPARSE-VDC therefore does not touch the degree barrier F275 and C1373 at degree n^(c delta) remains open on this line.
+
+### 398.5 Referee self-criticism
+1. R576 is numerical (5 to 20 samples per n, n <= 110); the exp(-Theta(n^2)) reading is extrapolation from five points.
+2. The bias bound E^(1/16) is weak for moderate n; the true 4-clique bias at n = 50 is likely far smaller than 0.24.
+3. No rigorous statement for s >= 4 was obtained; the round mainly shows that SPARSE-VDC removes the F276 obstruction and that a proof needs a non-block (genuinely random-matrix) rank argument.
+

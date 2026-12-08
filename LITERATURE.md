@@ -953,3 +953,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1531: the uniform van der Corput step |E(-1)^F|^2 = E_h E(-1)^(D_h F) and the identity ||(-1)^Q||_(U^2)^4 = 2^(-rank) for quadratic Q are standard (Gowers norms); no new references.
 
 - Round 1532: no new external references (the rank bound P(rank <= t) <= C(r, t) max P(row in a t-dimensional subspace)^(r - t) is elementary).
+
+- Round 1533: no new external references.
