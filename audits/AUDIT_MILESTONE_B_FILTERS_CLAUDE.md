@@ -4020,3 +4020,88 @@ A later pass should look at: Sections 329 to 333 (R511 to R515: exact-weight inj
 identity, cubic bias bound, activation bound, response function); prove or refute 'good matching implies NF
 certificate'; R508 (ii) on 7 vertices.
 
+
+## Audit pass 2026-12-08 (run 112): Sections 329 to 341 (rounds 1468 to 1480: R511 to R523, C1384 to C1389)
+
+Audited commit of the proof file: 89ab333 (HEAD at audit time). Two units in one pass (329 to 333, 334 to 341).
+Scope read line by line: Sections 329 to 341. Section 335 (summary and record of audit run 110) was compared with the
+run log in audits/STATUS.md only. Conjectures C1384 to C1389, F244 and C1385/C1386 are evidence or heuristics and were
+not audited as theorems. All fifteen author scripts of these sections were re-run (each under 125 s) and reproduce
+the printed numbers; the random samples depend on the seeds in the scripts.
+
+### Findings by lemma
+
+- R511 (i) INJECT: OK. Rederived: X_(S0+u+v) = y + 1, the ranges of Xu, Xv, X0, the per-S0 difference
+  q(1-q)([Xu >= j] + [Xv >= j] - 2[y >= j]) + (1-q)^2([X0 >= j] - [y >= j]) (uses 1 - q^2 = 2q(1-q) + (1-q)^2), and
+  w(S0 - w) q(1-q) = w(S0)(1-q)^2. Exact rational test of the three-term decomposition: 3498 (pivot, q) cases.
+  MINOR: sufficient, not equivalent (11430 pivots without injection against 2430 failing (REC) on 6 vertices).
+  The 6-vertex claim holds for every tied rule pivot (53745 pivots, 0 Hall failures, max 2 bad sets).
+- R511 (ii) BIASED-VDC: OK. Law of h, conditional law (uniform on supp h, p~ = p^2/(p^2+(1-p)^2) elsewhere), identity
+  exact to 1.3e-15 on 60 random forms of degree <= 3 (N = 5 to 7, four values of p). 2p(1-p) = 0.234, p~ = 0.0239.
+- R512 (i), (ii): OK. (M_h)_jk = sum_i c_ijk h_i rederived; conditioning argument correct (D_h C has degree <= 2).
+  0 violations of (ii) on the 60 forms (smallest slack 1e-4); (i): 300 heterogeneous quadratic forms, 0 violations;
+  883 good matchings, 0 violations of the product bound.
+- R513 ACTIVATION: OK. Act values rederived by hand for the triangle parity (1 - p^3 + 9(p^2 - p^3) = 1.1400;
+  4(1 - p^3) + 12(p^2 - p^3) = 4.180) and the whole K_6 table recomputed exactly. Asymptotic bound checked.
+- R514 RESPONSE: OK. Identity, P[flip] = -E[G]/2, adv <= ||G||_2/2 verified exactly; K_7 computed exactly instead of
+  by sampling: adv 0.7459, 0.1592, 0.1669; P[flip] 0.8481, 0.2040, 0.2201; ||G||_2/2 0.8610, 0.2740, 0.2930 (the
+  Monte Carlo values of the table are within 0.001). F244 is a heuristic, recorded as such by the author.
+- R515 CANON: (i) OK (rederived). (ii) reproduced. C1387: FALSE (author's F245, Section 340; reproduced).
+- R516 HALL-CHECK: computation reproduced by re-running the author's script; my own matching code agrees on the
+  6-vertex exhaustive part and on the explicit examples. MINOR: the Schur complements of 7- and 8-vertex graphs
+  have order <= 6, so the induction is fully covered for these samples.
+- R518 BAD-CHAR (i): OK, proof checked line by line; criterion tested with direct elimination (no use of the rank
+  rule) on ALL pivots: 388880 (graph, pivot, S0) cases, 0 mismatches. 18540 bad sets reproduced.
+- R519 SLOT-CHAR: OK, proof checked (omega well defined and symmetric); 0 mismatches on the same cases.
+- R520 LEVEL-CHAR (i): GAP in the proof (second half), repaired; statement true (592192 cases). (ii) OK.
+- R521 INDEG (i): partial proof completed by a new lemma (see the annotation): proves C1388 (b) for all pivots.
+  (ii) reproduced; (iii) and 'C1388 (a)-(c) imply Hall' are not precise statements ((c) undefined). C1388 (a) is false
+  (author, Section 340; the 8-vertex example with in-degree 3 confirmed).
+- R522 PIVOT-CE: reproduced independently: both 9-vertex graphs have rank 8; all tied rule pivots fail Hall; Hall-good
+  pivots 13/21 and 10/20; (REC) with exact rationals on q = i/20: 21/21 and 19/20; domination holds exactly (smallest
+  exact tail gaps 57/256000000000 and 19/128000000000, so the float gaps -7e-16 are rounding).
+- R523 MIN-FILL: (i) OK. (ii) ERROR: the script's fill is one-sided (created edges), the lemma's is two-sided; with the
+  lemma's definition the F245 row is false (second graph, unique minimum-fill pivot (3,8), Hall fails). C1389 false
+  under both counts on fresh samples (already refuted by the author in Section 342).
+
+### Tests run
+
+    python3 audits/scripts/audit_r1468_r1472_inject_canon.py      (9 s)
+    {'graphs': 32767, 'rule_piv': 53745, 'rule_piv_bad': 14940, 'graph_some_rule_ok': 32767, 'graph_all_rule_ok': 32767,
+     'all_piv': 245760, 'all_piv_hall_fail': 11430, 'maxbad': 2, 'graph_no_hall_pivot': 0, 'struct_viol': 0,
+     'bad_iff_viol': 0, 'nec_viol': 0, 'schur_viol': 0, 'rec_fail_despite_hall': 0, 'rec_checked': 3498}
+    graphs where no rule pivot works, per canonical map: {'u': 0, 'v': 0, 'uv': 0, 'uelse': 0, 'greedy': 0}
+
+    python3 audits/scripts/audit_r1468_r1471_cubic_planted.py     (17 s, needs numpy for part C)
+    A. 60 random forms: max |E^2 - vdC identity| = 1.33e-15; violations of R512 (ii): 0; smallest slack 0.0001
+    B. 300 random heterogeneous quadratic forms: violations 0; good matchings tested 883, violations 0
+    C. K_6, k=3: E_X=+0.9159 E_Y=-0.7173 adv=0.8166 P[flip]=0.8804 ||G||_2/2=0.8927 Act=1.1401
+    C. K_6, k=4: E_Y=+0.6692 adv=0.1233 P[flip]=0.1500 ||G||_2/2=0.2316 Act=4.1801
+    C. K_7, k=3: E_X=+0.8621 E_Y=-0.6298 adv=0.7459 P[flip]=0.8481 ||G||_2/2=0.8610 Act=1.1876
+    C. K_7, k=4: E_Y=+0.5437 adv=0.1592 P[flip]=0.2040 ||G||_2/2=0.2740 Act=4.2751
+    C. K_7, k=5: E_Y=+0.5283 adv=0.1669 P[flip]=0.2201 ||G||_2/2=0.2930 Act=10.2920
+
+    python3 audits/scripts/audit_r1473_r1480_hall_structure.py    (15 s)
+    A. graphs per order {6: 2521, 7: 150, 8: 40}; S_cases 388880, level_cases 592192, bad 41176, exc 5655;
+       mismatch counts badchar, slotchar, levelgen, aud_lemma, exc_type_omega0, exc_not_badtype, fill, case2_slot_hit: all 0
+    B. 6 vertices, all graphs, rule pivots: bad sets 18540; in-degree histogram {1: 49680, 2: 360}; Hall failures 0
+    C. masks [396, ...]: rank 8, edges 21; rule pivots [(1,4),(1,6)] Hall [False, False]; Hall 13/21; (REC) 21/21;
+       min-fill (3) pivots [(0,2)] Hall [True]
+    C. masks [108, ...]: rank 8, edges 20; rule pivots [(3,8)] Hall [False]; Hall 10/20; (REC) 19/20;
+       min-fill (3) pivots [(3,8)] Hall [False]
+    C. 8-vertex example, pivot (0,4): rule pivot, slot {2,3,6} in-degree 3, capacity 1
+    D. min-fill pivot fails Hall, two-sided / one-sided: 6 vertices (all) 0 / 0; 7 vertices (600) 0 / 0;
+       8 vertices (300) 3 / 1; 9 vertices (120) 1 / 2; the two F245 graphs 1 / 0;
+       pivots with one-sided fill 0 but with bad sets: 5400 on 6 vertices
+
+    Author scripts re-run: experiments/s41/r1468_inject.py, r1468_cubic.py, r1469_cubicbound.py, r1470_planted_cubic.py,
+    r1471_response.py, r1472_canon.py, r1473_hall.py, r1475_symp.py, r1476_slot.py, r1477_level.py, r1478_indeg.py,
+    r1479_search.py, r1479_hall9.py, r1479_ce.py, r1480_rules.py: all outputs equal to the numbers in the text.
+
+### Verdict
+
+Second AI audit: gap repaired (R520 (i) proof; R521 (i) completed by a new lemma). R523 (ii): table valid only for
+the one-sided fill count; C1387, C1388 (a), C1389 false (the author's own F245, F246). Everything else in Sections
+329 to 341: second AI audit: no gap found. Not PROVEN: no independent human review.
+A later pass should look at: which fill count r1481_minfill.py uses (Section 342 (i)); the heuristic F244; whether
+the new lemma gives an in-degree or Hall statement for a structured pivot; the K_7 numbers are now exact.
