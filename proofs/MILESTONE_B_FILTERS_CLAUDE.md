@@ -11315,3 +11315,47 @@ Scope: Sections 278 (OVL, R460, C1344), 279 (CERT, R461), 280 (EXACT, R462) as o
 - C1344 (a): false with an absolute constant; t leaves through one common vertex have gamma_A about (n/k)^(t-1) (2/m)^t (exact: 6.6e17 for t = 6, n = 10^5, k = 12). The per-leaf factor is of order n/(k m).
 - R460 (OVL) (i), (ii), (iv), and (iii) in the form of R467 (i): no gap found; the bound on R is sharpened to ((n - l + 1)/(k - l + 1))^o, valid also when |A| l >= k.
 - No statement was deleted and no status was changed.
+
+## Section 286 (round 1425, item 85 round 1/10): Lemma CHAIN1: in the chain detector the only error on the tree of K is at the first discarded union, and it is of Razborov size with probability 1 - p^2 + O(p^3) -> about 0.98 at k = ln n; F230 came from extra k-cliques of Y at small n (R468)
+
+Setting. Chain detector (triangles of V in lexicographic order, left-deep AND chain), approximation keeping unions of size <= L2 < k. Canonical tree at Y with V = K.
+
+Lemma CHAIN1 (R468, proved).
+(i) Approximators on the chain: the prefix gate j has approximator {U_j} (U_j = union of the first j triangles) if |U_j| <= L2 and is empty otherwise. Let j* be the first gate with |U_(j*-1) cup T_(j*)| > L2. Then D_(j*) = [U_(j*-1) clique] AND [T_(j*) clique], and every later gate has an empty prefix approximator, so D = 0 there: the chain carries exactly one error, at the fixed gate j*, and D_(j*)(Y) = 1 because K is a clique.
+(ii) With H = E(U) cup E(T) on W = U cup T (|W| = L2 + 1), the error is X-side iff H is present in X (probability p^|H|); otherwise its minimal switching set is the set of vertices covered by the X-missing edges of H, so it is large iff these cover all of W:
+P[large] = sum over S subset W of (-1)^|S| p^(e_H(S)), e_H(S) = number of edges of H meeting S.
+(iii) W contains one vertex w outside U with degree 2 in H (its two edges in T) and all other vertices have degree >= 3 once L2 >= 4; hence P[small] = p^2 + O(L2 p^3) and P[large] = 1 - p^2 + O(L2 p^3). At threshold density with k = ln n, p tends to about e^(-2) (0.135 to 0.145 for n = 2^64..2^1024), so P[large] -> 0.980 (exact evaluation: 0.9802 to 0.9804 for k = 12..44, L2 = k/2).
+(iv) The low shares of Section 284 (chain: 0.28 to 0.38) come from the canonical V being a different k-clique of Y than K: at n <= 24, Y has 3 to 5 k-cliques on average (Section 264). The expected number of k-cliques of Y other than K that share j vertices with K is C(k,j) C(n,k-j) p^(C(k,2) - C(j,2)); at threshold density its j = k - 1 term is about k n p^(k-1) = k n^(-1+o(1)), and the other terms are the usual second-moment overlaps, so V = K with probability tending to 1.
+
+Computation (experiments/s41/r1425_chain_first.py). Exact values (V = K):
+
+| k | L2 | p | X-side | large | small |
+|---|---|---|---|---|---|
+| 5 | 3 | 0.43 | 0.0147 | 0.613 | 0.373 |
+| 5 | 3 | 0.20 | 0.0003 | 0.911 | 0.088 |
+| 5 | 4 | 0.34 | 0.0002 | 0.805 | 0.195 |
+| 6 | 5 | 0.34 | 0 | 0.845 | 0.155 |
+| 6 | 5 | 0.135 | 0 | 0.981 | 0.019 |
+| 44 | 22 | 0.14 | 1e-199 | 0.980 | 0.020 |
+
+Monte Carlo with Y having K as its only k-clique (200 samples per row):
+
+| n | k | L2 | p | X-side | small | large | exact large |
+|---|---|---|---|---|---|---|---|
+| 24 | 5 | 3 | 0.344 | 0.005 | 0.29 | 0.705 | 0.742 |
+| 32 | 5 | 4 | 0.295 | 0 | 0.13 | 0.87 | 0.859 |
+| 48 | 5 | 3 | 0.238 | 0 | 0.165 | 0.835 | 0.874 |
+| 48 | 5 | 4 | 0.238 | 0 | 0.10 | 0.90 | 0.914 |
+| 32 | 6 | 3 | 0.401 | 0.005 | 0.365 | 0.63 | 0.658 |
+| 48 | 6 | 4 | 0.337 | 0 | 0.145 | 0.855 | 0.809 |
+
+The simulated large share agrees with the exact formula within sampling error and rises with n (as p falls); for k = ln n it tends to about 0.98.
+
+Consequence for C1349. For the chain detector, C1349 holds with c -> 0.98 asymptotically: the missed forced-overlap switches carry a Razborov-size error on the canonical tree except on the events 'another k-clique of Y is canonical' (probability tending to 0) and 'the new vertex of the first discarded union is not covered' (about p^2). F230 is an artefact of small n.
+
+Bearing on P vs NP. Partial: for one natural detector family the constant-share statement is proved asymptotically with an explicit constant, and the mechanism is transparent (a discarded union of L2 + 1 vertices is completed by the planted clique only if all its vertices carry a missing edge, which fails with probability about p^2). The general statement C1349 needs the same for arbitrary circuits, where the first discarded union is not at a fixed gate.
+
+Self-critique:
+1. The chain's error position j* is fixed by the gate order; in general circuits the first discarded union depends on X and on the circuit, and the degree-2 vertex argument may fail when discarded unions overlap the prefix in fewer vertices.
+2. (iv) bounds the extra-clique probability only through its largest term; the full second-moment sum was not evaluated.
+3. The asymptotic constant uses the limit p -> e^(-2) at k = ln n; for k = (ln n)^2 the threshold p tends to 1 and the share 1 - p^2 tends to 0, so the result is specific to the k = ln n regime.

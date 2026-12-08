@@ -941,3 +941,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1422: R463 + R464 -> R465 (PATH): small negative errors are not false positives; path restriction needs unconditioned trees; F229 (test circuits are small-t, outside C1348); small-t switches of the true circuit need a separate bound (C1343-C1344 applied to C).
 - Round 1423: R462 + R465 -> R466 (SMALLC; share data); F230 (C1348 false as stated); C1349 (constant share) + R464 -> S >= n^(0.44 k - o(k)) (conditional).
 - Round 1424: audit run 103 + R458-R466 -> R467 (CON84): KILL repair propagated to R460, R461; item 84 CLOSED; item 85 targets C1349.
+- Round 1425: R465 + R466 -> R468 (CHAIN1): C1349 for the chain detector (c -> 0.98 at k = ln n); F230 reclassified as small-n artefact (extra k-cliques of Y).

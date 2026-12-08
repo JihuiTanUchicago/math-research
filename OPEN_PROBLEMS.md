@@ -996,6 +996,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1348 (status, round 1422): premise explicit (missed switches with t > k/2 only); small-t switches of the true circuit are its own local false positives and need a separate KILL-type bound (C1343-C1344 applied to C). Section 283.
 - C1349 (new, round 1423, replaces C1348 after F230): P[some error on the canonical tree is of Razborov size] >= c P[missed switch with t > k/2] (data c >= 0.28 at n <= 24); with R464 gives S >= n^(0.44 k - o(k)). Also needed: local false positives of C at most adv/4 (R466). Section 284.
 - Item 84 closed (round 1424): open: C1349 (constant share of Razborov-size errors on canonical trees), C1329 (overlap condition), hypothesis of R466 (local false positives of the true circuit at most adv/4); C1343/C1344 (a) read with C(W,t) in place of W^t (audit run 103). Section 285.
+- C1349 (status, round 1425): proved for the chain detector with c -> 0.98 at k = ln n (R468); F230 shares (0.28-0.77) were a small-n artefact of extra k-cliques. Open for general circuits (first discarded union depends on X). Section 286.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

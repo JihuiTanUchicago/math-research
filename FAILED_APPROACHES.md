@@ -1412,3 +1412,7 @@ Near-exact detectors (chain, balanced, cover, drop3) with adv(C~) = 0: 23 to 72 
 
 ## Note (round 1424): minimal-kill-set re-weighting in KILL (R459 (i))
 Audit run 103: the re-weighted terms count t-sets of on singly-pivotal leaves, not minimal kill sets (counterexample AND(a, b)); repaired bound adv <= (1 - beta)((1 + rho*)^W - 1). Propagated to R460 (iii), R461 (iii) in Section 285 (R467).
+
+
+## Note (round 1425): F230 reconsidered
+The low shares of Section 284 came from the canonical k-clique of Y being different from K at small n (Y has 3-5 k-cliques there); with K the only k-clique the chain detector's share matches 1 - p^2 + O(p^3) and tends to 0.98 at k = ln n (R468). F230 stands as a statement about the stated form of C1348 at small n only.

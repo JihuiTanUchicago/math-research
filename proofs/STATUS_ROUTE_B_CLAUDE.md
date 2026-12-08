@@ -3428,3 +3428,6 @@ Topic check: in genuine clique detectors only about a third to three quarters of
 
 ## Round 1424 (item 84 closed)
 Topic check: item 84 split the planted-clique advantage into cheap switches (near-cliques or local false positives) and forced-overlap switches, where the Razborov part alone would force size n^(0.44 k); the audit's repair of KILL changes constants but not conclusions (R467). The open link is that a constant share of missed forced-overlap detections carries a Razborov-size error on its certificate (C1349), measured at 0.28 to 0.77 for small n, which item 85 attacks.
+
+## Round 1425 (item 85, round 1/10)
+Topic check: for the chain detector the single approximation error on the planted clique's certificate is of Razborov size except with probability about p^2, which tends to about 2 percent for k = ln n (R468); the low shares seen last item came from extra cliques at small n. The task now is the same statement for general circuits, where the first discarded union is not at a fixed place.
