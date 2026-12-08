@@ -11556,3 +11556,32 @@ Scope: Sections 282 (RZ, R464, F228, C1348), 283 (PATH, R465, F229), 284 (R466 S
 - R467 (CON84): a record; two entries annotated.
 - No statement was deleted and no status was changed.
 
+
+
+## Section 293 (round 1432, item 85 round 8/10): Lemma CAND: a leaf has expected E[N(K)] = mu N* terms inside K with N* = 10^(-50)..10^(-3322); candidate-rich leaves are on in X except with probability (1 + Delta/mu)/mu, and N(K) is independent of X, so the share loss of C1354 is at most sum over tree leaves of E[C(N(K),2)] (1 + Delta/mu)/mu (R475, C1355)
+
+Setting. A leaf ell of the circuit is an OR of l-cliques with N_total terms; mu = N_total p^(C(l,2)) (expected number present in X), Delta its dependent-pair sum; N(K) = number of its terms inside K.
+
+Lemma CAND (R475, proved).
+(i) E_K[N(K)] = N_total [k]_l/[n]_l = mu N*, N* = [k]_l/([n]_l p^(C(l,2))). E_K[C(N(K), 2)] = sum over unordered pairs of distinct terms T, T' of [k]_v/[n]_v, v = |T cup T'|.
+(ii) Second moment: P[ell on in X] >= mu^2/(mu + Delta), so P[ell off in X] <= (1 + Delta/mu)/(mu + Delta/mu... ) <= (1 + Delta/mu)/mu for mu >= 1 (via 1 - mu^2/(mu + Delta) = (mu + Delta - mu^2)/(mu + Delta) <= (1 + Delta/mu)/mu when mu >= 1).
+(iii) Independence: N(K) is a function of K and of the circuit only, while 'ell off in X' is an X-event; K and X are independent, so P[N(K) >= 2, ell off in X] = P[N(K) >= 2] P[ell off in X] <= E[C(N(K),2)] (1 + Delta/mu)/mu.
+(iv) A leaf that is on in X carries an X-present term; the parent's approximator then contains unions with that term, and a first discarded union through this leaf can be small or X-side only through X-present terms, which is the X-side part of R464 (iii) already accounted for. Hence the share loss of C1354 (several candidate terms of one leaf inside K, leaf off in X) is at most
+sum over leaves ell on the canonical tree of E[C(N_ell(K),2)] (1 + Delta_ell/mu_ell)/mu_ell.
+(v) Computation (experiments/s41/r1432_cand.py, exact log scale): log10 N*:
+
+| n | k | l = 3 | l = 4 | l = k/2 |
+|---|---|---|---|---|
+| 2^64 | 44 | -50.38 | -65.52 | -196.77 |
+| 2^256 | 177 | -221.89 | -294.15 | -3322.28 |
+
+So a leaf with even one expected term inside a random k-set has mu >= 10^50 (l = 3, n = 2^64): it is on in X except with probability about 10^(-50) (1 + Delta/mu), and the bound (iv) is negligible unless Delta/mu is astronomically large or E[C(N(K),2)] exceeds mu by a comparable factor.
+
+C1355 (refines C1354). For monotone circuits at threshold density with k = ln n, the share loss from candidate-rich leaves is at most sum over leaves of E[C(N(K),2)]/mu times (1 + Delta/mu), which is n^(-Omega(1)) whenever every leaf satisfies E[C(N(K),2)] <= mu^(1 - epsilon) and Delta/mu <= mu^(epsilon/2); together with R474 this gives Razborov share >= 1 - 3p^2 - n^(-Omega(1)) on the canonical tree.
+
+Bearing on P vs NP. Partial: candidate-rich leaves (the lever of the adversarial OR-chain) are shown to be already on in the null graph with overwhelming probability, so they cannot produce the small switches that would let a circuit avoid Razborov-size errors, up to an explicit pair-moment condition on each leaf (C1355).
+
+Self-critique:
+1. (iv) moves the on-in-X leaves into the X-side part of the error budget, which F228 showed cannot be charged per gate; whether X-side errors along the canonical tree are controlled was not shown.
+2. The condition E[C(N(K),2)] <= mu^(1-epsilon) can fail for leaves whose terms cluster (many terms sharing l - 1 vertices), and such clusters are exactly sunflower-like families that plucking produces.
+3. (ii) needs mu >= 1; leaves with mu < 1 have E[N(K)] < N* << 1 and contribute through (i) directly, which was not combined into one inequality.

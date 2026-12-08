@@ -3449,3 +3449,6 @@ Topic check: grouping certificates by their almost-complete k-clique core remove
 
 ## Round 1431 (item 85, round 7/10)
 Topic check: every certificate of the planted clique contains at least one place where the approximation must throw away a large union, and when each input piece contributes one candidate term this place is of Razborov size with probability at least 1 - 3p^2, about 94 percent for k = ln n, whatever the shape of the circuit (R474). The remaining case is input pieces offering many candidate terms inside the clique, whose null-side cost still has to be quantified (C1354).
+
+## Round 1432 (item 85, round 8/10)
+Topic check: an input piece that offers even one candidate term inside a random planted clique must have so many terms that it is already on in the null graph except with probability about 10^(-50) or less (R475). So candidate-rich pieces cannot create the cheap switches that would avoid Razborov-size errors, up to a pair-moment condition (C1355); the X-side errors along the certificate remain the open point.
