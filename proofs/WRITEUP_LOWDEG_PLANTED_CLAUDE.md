@@ -194,3 +194,19 @@ CONDITION: |E(-1)^F| <= E_(y_Z) |E_(y_Y)(-1)^(F(y_Y, y_Z))|. PARTIAL-VDC: |E_z(-
 ### 8.4 Updated open problems
 C1418/C1428 (null structure: bounded r3 or small directional sparse functional), C1420 (exponent 2 for the 4-clique parity; C4-free conditioning caps at 3/2, F283), C1425 (all fixed patterns), C1424 (general depth reduction; F285: impossible without hereditary structure), and the degree barrier for C1373 at degree n^(c delta) (F275, F285).
 
+
+
+## 9. Split coupling and the reduction to a biased U^3 inverse statement (rounds 1543-1544; R586) [PA]
+
+### 9.1 Theorem SPLIT-PIVOT (R586)
+Put each coordinate independently in S1 (probability q_1), in S2 (probability q_2) or nowhere, q_1 + q_2 = 2p; let h be uniform in S1, T the complement of S1 and q' = q_2/(1 - q_1). For every cubic P:
+  |bias_p P|^2 <= Psi(P) = E (1 - q'^2/2)^(rank M_h[T, T]/2).
+Proof: COUPLING-D, PARTIAL-VDC with directions in S1, restriction to S2, and MIXED-PIVOT (Section 3.2) for the fixed matrix M_h[T, T] and the q'-random set S2. With q_1 = q_2 = p the base is 0.98775 and the directions have density p/2.
+
+### 9.2 Lemma XOR-AMPLIFY (R586)
+For independent Bernoulli(rho) direction vectors h_1, ..., h_m, M_(h_1 + ... + h_m) = sum M_(h_i), so a large Psi forces E_u 2^(-rank M_u[T,T]) >= (eta/2)^m 2^(-m r) for directions u of bias rho_m = (1 - (1 - 2 rho)^m)/2.
+
+### 9.3 The reduction chain for cubics
+null bias -> (SPLIT-PIVOT) dense-block, sparse-direction functional Psi -> (XOR-AMPLIFY) biased-direction U^3-type quantity -> (C1429, open) bounded r3 -> (LOW-R3 + QUAD-THM) vanishing advantage; planted bias -> (AVG-DELETION, Section 8.3) null functional with directions avoiding E(K), loss 2^(O(k^2)).
+C1429: a cubic with E_(u ~ Bernoulli(rho)) 2^(-rank M_u[T,T]) >= eta has r3 <= c(eta, rho). For rho = 1/2, T = all coordinates this is the F2 U^3 inverse theorem (Green-Tao 2008; Samorodnitsky 2007) plus the passage from a correlated quadratic phase to bounded r3.
+

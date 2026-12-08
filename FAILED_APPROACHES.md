@@ -1794,3 +1794,5 @@ Deleting the coordinates of E(K) from (S, h) changes M_h by removing C(k,2) rows
 - Round 1542: no new failed approach.
 
 - Round 1543: no new failed approach. Note: SPLIT-PIVOT loses a large constant at small n (Psi = 0.29-0.82 against sparse functional 2e-5 to 0.31 for n <= 24) because MIXED-PIVOT keeps only a q1^2 = 0.025 fraction of the rank; its advantage is structural (dense rows and columns), not numerical.
+
+- Round 1544: no new failed approach (summary round).

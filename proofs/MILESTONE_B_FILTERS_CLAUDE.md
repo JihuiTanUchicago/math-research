@@ -14882,3 +14882,39 @@ The dense-block rank is a constant fraction of N (0.47-0.72), so Psi decays like
 2. C1429 for biased directions and a restricted row set is not known; the uniform U^3 inverse theorem does not transfer automatically, because XOR-AMPLIFY only reaches bias rho_m < 1/2 and loses a factor (eta/2)^m 2^(-mr).
 3. The planted version is only sketched (rank loss k(k - 1) after restricting to T - E(K)); it should be written out as in R585.
 
+
+
+## Section 409 (round 1544, item 96 round 10/10): summary of item 96: pattern parities up to degree Theta((log n)^2), witnesses, a 2^(O(k^2)) planted loss, and the reduction of the cubic case to a biased-direction U^3 inverse statement (R587)
+
+Status: PENDING AUDIT (documentation result).
+
+### 409.1 Results of item 96 (rounds 1535-1544)
+| round | entry | content |
+|---|---|---|
+| 1535 | R578, F282, C1421 | K4-STAR: first rigorous bound for the 4-clique parity, exp(-Omega(n)) |
+| 1536 | R579, F283, C1422 | K4-PLANE: exp(-Omega(n^(3/2))) via PG(2, q) blocks; C4-free cap at 3/2 |
+| 1537 | R580, F284, C1423, C1424 | KS-STAR: s-clique parity with depth s - 3; BIASED-SZ |
+| 1538 | R581, F285, C1425 | CLIQUE-PACK (Janson), KS-GROW: clique family to degree Theta((log n)^2); ROW-ESCAPE |
+| 1539 | R582, F286 | JOIN-PATTERN (H = K_2 join G_1), LEADING-VARIABLE; symmetrization gives no reduction |
+| 1540 | R583, F287, C1426 | MM-WITNESS; random cubics have no MM witness |
+| 1541 | R584, F288, C1427 | RANK-DELETION, LOCAL; worst-case deletion too lossy |
+| 1542 | R585, C1428 | AVG-DELETION: planted loss 2^(O(k^2)); write-up Section 8 |
+| 1543 | R586, C1429 | SPLIT-PIVOT, XOR-AMPLIFY: reduction to a biased-direction U^3 inverse statement |
+| 1544 | R587 | this summary; write-up Section 9; pequalnp unchanged |
+
+### 409.2 Main results
+1. Clique parities: exp(-Omega(n^(3/2))) for s = 4 (R579) and vanishing advantage up to s = (1 - eps) ln n / 2.693, i.e. degree Theta((log n)^2) (R581), beyond the Theta(log n) of F275 for this family.
+2. Join patterns K_2 join G_1: exp(-c_H n) with depth |H| - 3 (R582).
+3. General cubics: planted half reduced to a null statement at loss 2^(O(k^2)) (R585); null half reduced to a dense-block, sparse-direction functional (R586) and then to C1429.
+
+### 409.3 What remains
+C1429 (biased-direction U^3 inverse; the uniform case is known), C1420/C1422 (exponent 2 for the 4-clique parity), C1425 (all fixed patterns), and for C1373 at degree n^(c delta) the barrier F275/F285: no depth-reducing structure exists for general polynomials.
+
+### 409.4 Item 97 (rounds 1545-1554)
+(a) C1429 for T = all coordinates and fixed bias rho; (b) planted SPLIT-PIVOT; (c) C1422; (d) write-up. Next pequalnp recheck in round 1554.
+
+### 409.5 Referee self-criticism
+1. Most rigorous rates of item 96 have tiny constants and huge thresholds (K4-PLANE nontrivial only from n - k of about 1.25e7).
+2. The family results (cliques, join patterns) do not transfer to general polynomials (F285, F286), so they do not advance C1373 at growing degree beyond these families.
+3. The cubic reduction ends in a statement (C1429) whose uniform special case is a deep theorem; the biased case may be comparably hard.
+

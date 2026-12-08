@@ -3731,3 +3731,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1542 (topic check): planted half of the cubic case of C1373. Restricting the van der Corput directions to the complement of E(K) removes the slice subtraction, so the planted loss is only 2^(O(k^2)) and the planted half becomes a null statement (R585). What remains is the high-r3, low-sparse-rank regime C1428, together with the null structure statement C1418.
 
 - Round 1543 (topic check): null side of the cubic case of C1373. A split of the coupling set plus MIXED-PIVOT replaces the sparse principal block by a dense one with sparse directions (R586), so the remaining structure statement is a biased-direction U^3 inverse theorem (C1429), the natural analogue of the known F2 U^3 inverse theorem.
+
+- Round 1544 (topic check): item 96 closed. Clique and join-pattern parities are handled up to degree Theta((log n)^2), and the general cubic case is reduced to a biased-direction U^3 inverse statement (C1429). Degree n^(c delta) for general polynomials remains blocked (F275, F285).
