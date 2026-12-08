@@ -877,3 +877,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1493: rank-2 alternating matrices over F2 have the form x y^T + y x^T (standard linear algebra); no new external references.
 
 - Round 1494: no new external references. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.
+
+- Round 1495: the networkx graph atlas (all graphs on up to 7 vertices, 1044 on 7 vertices, following Read and Wilson, An Atlas of Graphs, 1998) used to enumerate 8-vertex graphs up to isomorphism.

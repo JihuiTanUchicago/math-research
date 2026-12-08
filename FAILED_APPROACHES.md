@@ -1649,3 +1649,6 @@ Local Hall (images inside U) fails at N = 8 for p = 0.3 (3 cases), 0.5 (16) and 
 
 ## F253 (round 1494): star bound N_bad <= S at j = 1
 Star images (W - x + u, u, x) alone do not pay for the 4-drop configurations: first failure N = 6, m = 2, edges 01 02 03 05 12 13 14 23 (N_bad = 13, S = 12, P1 = 36); 180607 failures among all 7-vertex graphs. The failing mass lies in the classes with |N_W(u)| = 1.
+
+## F254 (round 1495): leaf bound at j = 1
+Leaf images (G[Z] a star centred at z, N_Z(w) = {z}), a superset of the star images, still fail to dominate N_bad: 390 cases at N = 6, 180607 at N = 7, 46035 among the 8-vertex atlas extensions, exactly the cases where the star bound fails. Example: K4 plus two pendant vertices, m = 2; triangle images are needed.

@@ -1066,6 +1066,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1492: R535: C1395 and C1396 are false at N = 8; open target is C1394 with non-local images Z = U - x - y + t; also open: proof of I(U) >= 3 b(U).
 - Round 1493: R536: C1397 (extended Hall with one outside vertex) for all graphs; first target j = 1, a statement about independent sets W, edges uv and complete multipartite graphs (J1-FORM); exhaustive N = 8 still open.
 - Round 1494: R537: C1394 at j = 1 needs an injection for configurations with |N_W(u)| = 1 (classes (1,1,0), (1,2,1)) into bipartite or tripartite P1 images; item 92.
+- Round 1495: R538: C1376 now proved for order <= 8. Open: C1398 (N_bad(1, m) <= P1_star(1, m)), an injection using leaf, second-centre and triangle images; C1394 for j >= 2.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

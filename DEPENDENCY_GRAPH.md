@@ -1011,3 +1011,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1492: R535 (N8-SPLIT); F250 kills C1395, F251 kills C1396 (c) and R533 beyond N = 7; live chain C1394 -> C1393 -> C1376
 - Round 1493: R536 (EXT-HALL, J1-FORM); C1397 -> C1394 -> C1393 -> C1376; R534 -> J1-FORM
 - Round 1494: J1-FORM -> R537 (J1-CENSUS, star images); F253; item 91 closed, item 92 opened (target C1394 at j = 1)
+- Round 1495: R538 (N8-EXHAUST): C1394 at N = 8 -> C1393 -> C1376 for order <= 8; C1398 -> C1394 at j = 1; F254

@@ -13031,3 +13031,38 @@ Conjecture chain at closing: C1397 -> C1394 -> C1393 -> C1392 -> C1382 -> C1377 
 ## Auditor revision (2026-12-08, second AI audit, run 113: Sections 342 to 348, rounds 1481 to 1487)
 
 Scope: Sections 342 (R524, F246, C1390), 343 (R525; the record of audit run 111 was compared with the audit log only), 344 (R526, C1391), 345 (R527, C1392), 346 (R528, F247), 347 (R529, C1393), 348 (R530). Original text kept; six bracketed annotations inserted (R524 (i), R524 (ii), C1390, R525, R528 (ii), R530). Findings: (1) C1390, last sentence: ERROR in a side clause ('This is (REC) itself'): the inequality of C1390 is sufficient for (REC), not equivalent (explicit 7-vertex pivot where (REC) holds and the aggregate form of C1390 fails); nothing later depends on it. (2) R524 (i), (ii): the counts are valid for the one-sided fill of the script (created edges) with ties by smallest index, not for the fill pairs of R523 (i); with the stated definition the minimum-fill rule already fails Hall at 7 vertices (explicit graph with a unique minimizer), and a pivot creating no edge can have positive Hall deficiency, so the script's shortcut is not justified by R523 (i). The conclusion that C1389 is false stands. (3) R525 and the seeded search of R526: the objective is dominated by the top level j = rank/2 (values -k q^8 (1-q)); weak adversarial evidence. (4) R526 (i), R527 (i), R528 (i), R529 (i), R530: rederived, no gap found; R528 (i) + R529 (i) + R530 confirmed by an independent program that compares the closed formula with coefficients computed directly from Schur complements on all graphs with at most 7 vertices. (5) MINOR misprint in the example of R528 (ii). All eight author scripts of these sections were re-run and reproduce the printed numbers. Not checked: the bound E_h|.| of R526 (ii) was not recomputed independently (the adv values agree with the independent K_6 values of run 112, and (E)^2 = 4 adv^2); C1390, C1391, C1392, C1393 are conjectures (C1393 proved for order at most 7 by exhaustive computation only); literature. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 113); scripts audits/scripts/audit_r1481_r1484_rec.py, audit_r1481_r1487_c1393.c. Second AI audit: no gap found in R526 to R530; one false side clause (C1390) and the scope of the R524 counts annotated.
+
+## Section 357 (round 1495, item 92 round 1/10): C1394, hence C1393, holds on all graphs with 8 vertices (exhaustive up to isomorphism), so C1376 holds for order <= 8; at j = 1 the star-shaped part of P1 alone already dominates N_bad for N <= 8 (R538, N8-EXHAUST plus J1-STARSHAPE; F254; C1398)
+
+Status: PENDING AUDIT.
+
+### 357.1 Exhaustive N = 8 (experiments/s41/r1495_n8codes.py, r1495_closed_file.c)
+Every graph on 8 vertices, with vertex 7 removed, is isomorphic to one of the 1044 graphs on 7 vertices of the networkx graph atlas. Hence the 1044 x 128 = 133632 extensions (atlas graph plus vertex 7 with each neighbourhood) meet every isomorphism class. All quantities in C1393 and C1394 are isomorphism invariant. Result:
+| quantity | value |
+|---|---|
+| graphs with positive rank | 133631 |
+| (j, m) cases | 3952107 |
+| identity c = P1 + P2 - N_bad, mismatches | 0 |
+| cases with N_bad > 0 | 654058 |
+| N_bad > P1 | 0 |
+| N_bad > P2 | 401461 |
+Since P2 >= 0, c >= 0 in every case, so C1393 holds for N = 8. By the argument of R530 (C1393 for all graphs of order <= n gives C1392 and then C1376 along the averaged pivot recursion), C1376 holds for all graphs of order <= 8. Runtime: 108 s.
+
+### 357.2 Split of P1 at j = 1 (experiments/s41/r1495_leaf.c, r1495_leaf_file.c)
+By J1-FORM, G[Z] for a P1 image (Z, z, w) is a star (two classes, one of size 1, including K2), a complete bipartite graph with both sides >= 2, or a complete tripartite graph (plus isolated vertices). Leaf images are those with G[Z] a star centred at z and N_Z(w) = {z}; they contain the star images of R537.
+| N | P1 from star-shaped Z | bipartite Z | tripartite Z | leaf images | N_bad > leaf images | N_bad > P1_star |
+|---|---|---|---|---|---|---|
+| 6 (all) | 2027520 | 23040 | 253440 | 794880 | 390 | 0 |
+| 7 (all) | 276407040 | 5752320 | 44486400 | 102560640 | 180607 | 0 |
+| 8 (iso classes, 133632 graphs) | 35848676 | 1412890 | 7472082 | 12179360 | 46035 | 0 |
+
+### 357.3 Conjecture C1398
+For every graph and every m: N_bad(1, m) <= P1_star(1, m), where P1_star counts the P1 images (Z, z, w) with G[Z] a star plus isolated vertices. C1398 is the j = 1 case of C1394 with the right-hand side reduced to stars, which have an explicit description: Z = (independent set) + centre c with leaves L, and w either a new leaf (N_Z(w) = {c}), a second centre (N_Z(w) = L), or a third class (N_Z(w) = L + c, creating triangles).
+
+### 357.4 Example (first failure of the leaf bound)
+G = K4 on {0, 1, 2, 3} with pendant vertices 4 at 1 and 5 at 0, m = 2: N_bad = 13, leaf images 12, P1 = P1_star = 36 (every Z is an edge, a K2). Typical bad configuration: W = {0, 4}, uv = 12, a = {0, 4}, b = {0}. Its natural image is the triangle image (Z, z, w) = ({0, 1}, z, 2), z in {0, 1}, obtained as Z = W - x + u with x = 4, the unique element of a minus b, and w = v. In general, w = v is valid for Z = W - x + u iff the symmetric difference of a and b is {x}, or b = {x}.
+
+### 357.5 Referee self-criticism
+1. The N = 8 result is computational and covers isomorphism classes via the atlas; the reduction relies on the atlas being complete for 7 vertices.
+2. C1398 is again a counting statement without an injection; the K4 example shows the injection must use triangle images.
+3. Order <= 8 is still tiny; the chain needs a proof of C1394 for all orders to reach the k = n^delta regime.
