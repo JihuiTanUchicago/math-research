@@ -1432,3 +1432,6 @@ Every r-window OR-chain (r = 2..k-1) fired on all sampled null graphs at n = 24,
 
 ## Note (round 1429): certificate union bound without an overlap condition
 adv <= (ln(1/beta) + Delta_F/2) max_F R_F is vacuous for heavily overlapping certificate families: 'K_k plus a pendant vertex' has mu about 10^20 with Delta_F/mu of the same order and still computes essentially CLIQUE. Section 290; R472.
+
+
+## Note (round 1430): none new; the pendant-type overlap of Section 290 disappears after grouping certificates by core (R473).

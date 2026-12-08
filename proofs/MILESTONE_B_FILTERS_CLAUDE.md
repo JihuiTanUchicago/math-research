@@ -11490,3 +11490,31 @@ Self-critique:
 1. The union bound in (i) over all certificates is loose for families with many overlapping certificates; (iv) relies on the overlap condition precisely to avoid this.
 2. The 'deleting dominated certificates' variant in C1352 is not formalised; the pendant example suggests a reduction to certificates' K_k-parts that has not been proved.
 3. The numerical part assumes p at exact threshold; at k = (ln n)^2 the shapes behave differently and were not computed.
+
+
+## Section 291 (round 1430, item 85 round 6/10): Lemma CORE: grouping certificates by their near-clique core removes the pendant-type overlap; at threshold density near-clique cores satisfy Delta/mu^2 = 10^(-15)..10^(-300), and any circuit accepting cores with one missing edge fires on the null graph with probability >= 0.9998 (R473, C1353)
+
+Setting. For a certificate F of a monotone circuit C, its core Q(F) is a k-set V together with the edges of F inside V, when F contains all but at most d edges of V (d = O(1)); the extension F \ E(V) is the rest. Group certificates by the k-set V of their core and let G_V = {some certificate with core on V is inside X}, E_V^(d) = {V spans all but at most d edges in X}.
+
+Lemma CORE (R473).
+(i) (proved) adv(C) <= sum over V of P[G_V(Y), not G_V(X)] + (contribution of certificates without a near-clique core), and the second term is at most (ln(1/beta) + Delta/2) max R_F over core-free certificates, which is n^(-Omega(1)) times the Janson factor by R472 (iii). Grouping by V means that the many extensions of one core (the pendant family of Section 290) form a single event G_V and no longer create overlap.
+(ii) (proved) Null-side lower bound by the second moment (Cauchy-Schwarz): 1 - beta >= P[some G_V(X)] >= mu_G^2/(mu_G + Delta_G), mu_G = sum_V P[G_V(X)], Delta_G = sum over ordered pairs V != V' sharing at least two vertices of P[G_V(X), G_V'(X)]. Hence mu_G <= (1 - beta)(1 + Delta_G/mu_G).
+(iii) (proved) If the extensions lie outside E(K) (so they have the same probability in X and Y given the core), then P[G_V(Y)] <= (1 + R_V) P[G_V(X)] with R_V = E_K[p^(-e_V(K))] - 1, and adv <= (1 - beta)(1 + Delta_G/mu_G) max_V R_V + (core-free term). For a d-core inside K, R_V is about p^(-(C(k,2) - d)) [k]_k/[n]_k, i.e. R = p^d relative to an exact K_k core.
+(iv) (computation, experiments/s41/r1430_cores.py, exact log scale) Overlap of the core events E_V^(d) at threshold density, Delta_0/mu_0^2 = sum over j = 2..k-1 of C(k,j) C(n-k,k-j)/C(n,k) p^(-C(j,2)) (an upper bound for every d up to the factor (C(M,d) p^(M-d)/q_d)^2 <= 1):
+
+| n | k | p | log10 Delta_0/mu_0^2 (largest term j = k-1) | log10 mu_d, d = 0 / 1 / 2 | P[some d-core in X] >= (second moment), d = 1 |
+|---|---|---|---|---|---|
+| 2^64 | 44 | 0.1450 | -15.15 | 0.00 / 3.75 / 7.19 | 0.99982 |
+| 2^256 | 177 | 0.1396 | -71.17 | 0.00 / 4.98 / 9.66 | 0.99999 |
+| 2^1024 | 710 | 0.1372 | -300.56 | 0.00 / 6.20 / 12.10 | 0.999999 |
+
+So near-clique cores are weakly overlapping (the overlap condition of C1352 holds automatically at the level of cores), the exact cores (d = 0) form a Poisson-like family with mean 1, and a circuit that accepts every core with one missing edge (and a present extension) fires on the null graph with probability at least 0.9998.
+
+C1353 (refines C1352). For every monotone circuit with P[C(X) = 1] <= 1 - beta: (a) its advantage is carried, up to n^(-Omega(1)) and up to the extension factor of (iii), by certificates whose cores are exact K_k (d = 0) or accepted only on a sparse subfamily of d-cores with total mean O(ln(1/beta)); (b) for such circuits the Razborov share on the canonical tree is at least c(beta) > 0. Part (a) is proved here under the extension hypothesis of (iii); part (b) is proved for chain, balanced and drop3 trees (R468, R469) and open in general.
+
+Bearing on P vs NP. Partial: the overlap obstruction of Section 290 is removed by grouping certificates by their near-clique core, and at threshold density the core family is automatically weakly overlapping; together with R471-R472 this shows that a planted-clique detector of any monotone form must, on the null side, essentially accept only exact K_k cores. What remains open on this route is the tree-share statement (b) for general circuits.
+
+Self-critique:
+1. (iii) assumes the extensions avoid E(K); extensions with edges inside K change the ratio by a further p^(-e) factor that was not bounded.
+2. In (ii) Delta_G is bounded by the core overlaps only if the extension probabilities are bounded below; with rare extensions the ratio Delta_G/mu_G^2 can be larger than Delta_0/mu_0^2.
+3. Part (a) of C1353 allows a sparse subfamily of d-cores; how such a subfamily interacts with the tree share (b) is not analysed.

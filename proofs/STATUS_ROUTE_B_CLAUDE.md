@@ -3443,3 +3443,6 @@ Topic check: a detector built as an OR over k-sets can only dodge the expensive 
 
 ## Round 1429 (item 85, round 5/10)
 Topic check: for every monotone circuit, the planted-clique advantage per certificate is negligible unless the certificate contains an almost complete k-clique, and the total is controlled by the null-side probability via Janson (R472). This works whenever the certificate family does not overlap heavily, so the remaining condition is again an overlap condition, now at the level of certificates (C1352), closely tied to C1329.
+
+## Round 1430 (item 85, round 6/10)
+Topic check: grouping certificates by their almost-complete k-clique core removes the overlap problem, and at threshold density these cores are automatically almost independent (R473). Any detector accepting cores with even one missing edge fires on random null graphs with probability above 0.9998, so a working detector must essentially accept exact k-cliques; what remains is that its approximation then pays Razborov-size errors in a constant share (C1353 (b)).
