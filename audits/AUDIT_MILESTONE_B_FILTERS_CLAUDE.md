@@ -3806,3 +3806,80 @@ R488 (ii): second AI audit: gap repaired. R488 (iv), R489 (iv): second AI audit:
 
 A later pass should look at: Sections 311 to 315 (R493 to R497: approximators of a threshold literal, PTFs, the
 planted slice sampler as a PRG, Razborov-Rudich numbers); R490 (i), (iii) and R491 (iv) if anything later uses them.
+
+## Audit pass 2026-12-08 (run 110): Sections 311 to 315 (rounds 1450 to 1454)
+
+Audited commit of the proof file: 2c51e09 (last author commit touching it; HEAD at audit time 2c51e09).
+Scope: Sections 311 (R493, F238), 312 (R494, F239), 313 (R495), 314 (R496, F240), 315 (R497, F241), read line by
+line. These sections are barrier notes: most statements are heuristic or rest on citations. Not opened: Razborov
+1989, Razborov-Rudich, HILL, GGM, Yao, Razborov-Smolensky, the magnification papers. Not proved by the auditor:
+R494 (b), (c); the Razborov-Rudich sketch of R496 (iii) beyond its arithmetic.
+
+### Findings
+
+- R493 (i), product space: OK (two-point argument per x_(-e); equality for the constant 1 when p <= 1/2).
+- R493 (i), slice sentence: ERROR. The slice is an antichain; f = T_m(x_(-e)) is increasing and equals NOT x_e on
+  the slice, error 0 (this is the threshold literal of (ii) of the same lemma). The transfer of R491 (iii) is an
+  upper-bound tool. Corrected: increasing f with minterms of at most s edges has slice error at least
+  min(p,1-p) - (1-p) s/m, p = m/M. Proof by the coupling (law given x_e = 1) = (law given x_e = 0) minus a uniform
+  edge: a0 - a1 <= s/m. Gap repaired. (ii) and F238 stand for clique terms on l = o(n) vertices.
+- R493 (iii): numbers reproduced with the author's script (0.344; 0.451; P_X[g] = 0.549, P_Y[g] = 0.983).
+- R494 (a): OK (containment; degree-3 PTF equals g; depth remark). Numbers 0.308/0.335, 0.399/0.460 reproduced.
+  (b) NOT-gate failure: by example only. (c): 'largeness' and 'constructivity' asserted, not proved. Both are
+  labelled as such in the author's self-critique. The sentence on Razborov 1989 is context from memory.
+- R495 (i): OK, exact identity C(M-K2, m-K2)/C(M,m) = [m]_K2/[M]_K2 (checked with integers). (ii): reproduced.
+  (iii), (iv): withdrawn by Section 314; pointer annotation added (MINOR: the original had no in-place mark).
+- R496 (i), (ii): reproduced. (iii): arithmetic OK (2^(O(N)) <= 2^(c (log s)^2) iff s >= 2^(Omega(sqrt N))).
+  (iv): MINOR, the XOR lemma gives hardness of the t-sample XOR problem, not of one sample.
+  (v): MINOR, error term O(k log k) not O(k). GAP: the padding embedding does not give the N-slice law
+  (inner edge count fixed to m_n instead of hypergeometric). Repaired by resampling the inner count:
+  S_(n,k) at advantage a - O(k^2/n) is at most S_(N,k) + O(N^2 + n^2 log n). Null side exact, planted side within
+  O(k^2/n) in total variation (deleted clique edge; shift of the count law by about C(k,2)(1-p)).
+- R497 (i): same repair. (ii): OPEN GAP (exact clique size k of the sub-instance is not guaranteed; a
+  distinguisher for size exactly k need not work for other sizes). (iii): arithmetic from (ii) OK:
+  N^(1+eps) n with N = n^(1/(1-delta)) is n^((2+eps-delta)/(1-delta)). 'never' covers two patterns only.
+  F241 does not depend on (ii) being true.
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1450_r1454_slice_barriers.py (about 10 s). Output:
+
+```
+A. R493 (i) on the slice
+  M=10 m=4: increasing f = T_m(x_(-e)): slice error = 0  (claimed lower bound min(p,1-p) = 2/5)
+    1200 random monotone DNFs of width <= s (s = 1, 2, 3): violations of a0 - a1 <= s/m: 0; of err >= min(p,1-p) - (1-p)s/m: 0; least slack 0.1262 (s=1, err=0.3762, bound=0.2500)
+  M=15 m=5: increasing f = T_m(x_(-e)): slice error = 0  (claimed lower bound min(p,1-p) = 1/3)
+    1200 random monotone DNFs of width <= s (s = 1, 2, 3): violations of a0 - a1 <= s/m: 0; of err >= min(p,1-p) - (1-p)s/m: 0; least slack 0.1287 (s=1, err=0.3287, bound=0.2000)
+  M=15 m=7: increasing f = T_m(x_(-e)): slice error = 0  (claimed lower bound min(p,1-p) = 7/15)
+    1200 random monotone DNFs of width <= s (s = 1, 2, 3): violations of a0 - a1 <= s/m: 0; of err >= min(p,1-p) - (1-p)s/m: 0; least slack 0.0557 (s=1, err=0.4462, bound=0.3905)
+B. R495 (i),(ii) stretch; R496 (i),(ii) seed length and attack cost  (k = round(ln n), m = round(e^-2 M))
+  n=8 k=3 m=9: #outputs/#seeds = 39/56 ; 1/E_X[cl_k] = 39/56 ; equal: True
+  n=10 k=4 m=20: #outputs/#seeds = 19393/19380 ; 1/E_X[cl_k] = 19393/19380 ; equal: True
+  n=12 k=4 m=20: #outputs/#seeds = 344162/72675 ; 1/E_X[cl_k] = 344162/72675 ; equal: True
+  n=1e3 k=7: stretch     3.2 bits = 0.32 log2 n ; seed s = 2.856e+05 = 0.572 M ; log2 n^k = 70 = 0.21 (log2 s)^2
+  n=1e6 k=14: stretch    19.9 bits = 1.00 log2 n ; seed s = 2.859e+11 = 0.572 M ; log2 n^k = 279 = 0.19 (log2 s)^2
+  n=1e12 k=28: stretch    72.5 bits = 1.82 log2 n ; seed s = 2.859e+23 = 0.572 M ; log2 n^k = 1116 = 0.18 (log2 s)^2
+  n=1e24 k=55: stretch   142.7 bits = 1.79 log2 n ; seed s = 2.859e+47 = 0.572 M ; log2 n^k = 4385 = 0.18 (log2 s)^2
+C. R496 (v) / R497 (i): embedding an n-slice instance into N vertices
+  N=5 n=3 m_N=4 m_n=1: TV(naive embedding, N-slice) = 2/21 = 0.0952 ; TV(repaired embedding, N-slice) = 0
+  N=5 n=4 m_N=4 m_n=2: TV(naive embedding, N-slice) = 41/210 = 0.1952 ; TV(repaired embedding, N-slice) = 0
+  N=6 n=4 m_N=5 m_n=2: TV(naive embedding, N-slice) = 157/1155 = 0.1359 ; TV(repaired embedding, N-slice) = 0
+  N=6 n=4 m_N=7 m_n=3: TV(naive embedding, N-slice) = 3743/30030 = 0.1246 ; TV(repaired embedding, N-slice) = 0
+  TV between the inner edge-count laws (null / planted, K inside A), N = n^2, and P[a clique edge is deleted]:
+   n=1000 k=7: sd of the inner count = 241.8, shift about K2(1-p) = 18.2, TV = 3.00e-02, P[clique edge deleted] <= 3.00e-02; k^2/n = 4.9e-02
+   n=10000 k=9: sd of the inner count = 2418.8, shift about K2(1-p) = 31.1, TV = 5.13e-03, P[clique edge deleted] <= 5.13e-03; k^2/n = 8.1e-03
+   n=100000 k=12: sd of the inner count = 24188.7, shift about K2(1-p) = 57.1, TV = 9.41e-04, P[clique edge deleted] <= 9.41e-04; k^2/n = 1.4e-03
+```
+
+Author scripts: python3 experiments/s41/r1450_approx.py and r1451_dnf.py re-run (2 s each), outputs as quoted in
+Sections 311, 312. r1452_stretch.py and r1453_params.py import mpmath (not installed); recomputed in part B.
+
+### Verdict
+
+R493 (i) slice: second AI audit: gap repaired (ERROR in the statement, corrected). R496 (v), R497 (i): second AI
+audit: gap repaired. R497 (ii): second AI audit: OPEN GAP (no consequence for F241). R493 (product), R494 (a),
+R495 (i)-(ii), R496 (i)-(iii): second AI audit: no gap found. R494 (b), (c): heuristic, not audited as proofs.
+
+A later pass should look at: Sections 316 to 320 (R498 to R502: exact GF(2) character biases on the planted
+slice, the l1-norm claim, the product-model character bound n^(-(2 - 4 delta)), the witness-pair bound
+(1 - 2p^2)^t); whether any later section quotes R493 (i) on the slice or R497 (ii).
