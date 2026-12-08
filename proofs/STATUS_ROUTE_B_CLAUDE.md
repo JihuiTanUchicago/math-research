@@ -3464,3 +3464,6 @@ Topic check: for detectors whose gates each look at one fixed vertex set, the nu
 
 ## Round 1436 (item 86, round 2/10)
 Topic check: gates that mix different vertex sets do no harm to the Razborov count once they are above the size where the approximation discards, and one branch of the certificate staying inside a single vertex set up to that size already guarantees an expensive error with probability about 0.94 (R479). A small circuit escaping this would have to mix at every level below that size (C1358).
+
+## Round 1437 (item 86, round 3/10)
+Topic check: a short direct argument shows that every detected clique's certificate passes through a layer of gates that must already be on in the null graph unless the circuit has very many of them, giving size at least about n^(0.18 k), superpolynomial for k = ln n, provided the clique families accepted by these gates do not overlap like sunflowers (R480). This removes the approximation machinery and leaves exactly the sunflower obstruction (C1359).

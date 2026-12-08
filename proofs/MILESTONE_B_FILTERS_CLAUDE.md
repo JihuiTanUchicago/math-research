@@ -11724,3 +11724,37 @@ Self-critique:
 1. The hub detector has size about C(n,k-1) n, so it is again a large circuit; no small mixing circuit was tested.
 2. C1358's alternative (mixing at every level below L2) is argued only qualitatively; mixing gates at intermediate term sizes 3..L2 that are not leaf-like ORs are not covered by R475.
 3. The product bound in (ii) needs edge-disjoint branches; overlapping branches were not analysed.
+
+
+## Section 298 (round 1437, item 86 round 3/10): Lemma CUT: an approximation-free counting bound. If every detected K has a certificate cut of gates accepting cliques of size in [s, 2s], then S >= beta P[detected] / ((1 + D) max_(u in [s,2s]) N*_u), which is n^(0.18 k) at s = k/4 when the accepted families have bounded overlap D (R480, C1359)
+
+Setting. Monotone circuit C with AND fan-in 2. For a k-set K with C(E(K)) = 1 (K 'detected'; exact core, hypothesis H4), T(K) is the certificate chosen on E(K) (R476 (ii)); each node v of T(K) has a union U_v inside K (vertices of its leaves) and its gate accepts the clique on U_v. A cut of T(K) is an antichain meeting every root-to-leaf path. For a gate g let A_g be the family of vertex sets U with s <= |U| <= 2s such that g accepts the clique on U, mu_g = sum over U in A_g of p^(C(|U|,2)), Delta_g the dependent-pair sum of these clique events, D = max_g Delta_g/mu_g, and N*_u = [k]_u/([n]_u p^(C(u,2))).
+
+Lemma CUT (R480).
+(i) (proved) For every detected K and every cut Q of T(K): P_X[C(X) = 1] >= 1 - sum over g in Q of P[g off in X] (if every cut gate is on in X, the AND/selected-OR structure of T(K) above the cut is on, by monotonicity). Hence beta = P[C(X) = 0] <= sum over g in Q of P[g off in X].
+(ii) (proved) With leaves of at most s vertices and fan-in 2, the nodes of T(K) whose union first reaches size >= s form a cut Q_s(K) with unions of size in [s, 2s]; every g in Q_s(K) has its node's union in A_g, so P_K[g in Q_s(K)] <= sum over U in A_g of [k]_|U|/[n]_|U| <= mu_g max_(u in [s,2s]) N*_u.
+(iii) (proved) Second moment: P[g off in X] <= min(1, (1 + Delta_g/mu_g)/mu_g) <= min(1, (1 + D)/mu_g).
+(iv) (proved) Averaging (i) over detected K and using (ii)-(iii): beta P[detected] <= sum_g P_K[g in Q_s(K)] min(1, (1 + D)/mu_g) <= sum_g mu_g N* min(1, (1 + D)/mu_g) <= S (1 + D) N*, with N* = max_(u in [s,2s]) N*_u. Therefore
+S >= beta P[detected] / ((1 + D) N*).
+No approximation, no plucking and no error accounting enter.
+(v) (computation, experiments/s41/r1437_cut.py, exact log scale) at threshold density, k = ln n, s = k/4:
+
+| n | k | s | log10 max N*_u (u in [s, 2s]) | S >= (beta P[detected]/(1 + D)) times | as a power of n |
+|---|---|---|---|---|---|
+| 2^64 | 44 | 11 | -148.32 | 10^148.3 | n^7.7 |
+| 2^256 | 177 | 44 | -2485.58 | 10^2485.6 | n^32.3 |
+| 2^1024 | 710 | 177 | -40629.08 | 10^40629 | n^131.8 |
+
+The exponent is about 0.18 k, i.e. S >= n^(Omega(log n)) at k = ln n, provided D = n^(o(k)).
+(vi) The overlap hypothesis is essential: a gate accepting a sunflower family (all U containing a fixed core C of c vertices) has mu_g large but P[g on in X] <= p^(C(c,2)), so (iii) fails; such gates must be handled through their cores, where the relevant ratio is N*_c, which for c = 2 is only n^(-2+o(1)) p^(-1). This is the same sunflower issue that limits the plucking-based bound to n^(c sqrt k) (audit run 105).
+
+Mixed drop3 numbers (part (1) of the task, same script): an OR over F_s random s-sets has mu = F_s p^(C(s,2)) and coverage F_s C(k,s)/C(n,s) = mu N*_s; at n = 24, k = 5, s = 3: F = n gives mu = 0.98, coverage 0.12; F = n^2 gives mu = 23.5, P[off in X] about 6e-11, coverage 2.85. Gates useful for many K are on in the null graph, as (iv) quantifies.
+
+C1359 (new; consolidates C1329 at the cut level). For monotone detectors of size n^(O(log n)) with P[C(X) = 1] <= 1 - beta, the cut gates can be chosen (after replacing sunflower-like accepted families by their cores) so that D = n^(o(k)); with CUT this gives S >= n^(Omega(k)) = n^(Omega(log n)) at k = ln n, without approximation or error counting.
+
+Bearing on P vs NP. Significant within this route: the planted-clique lower bound for monotone circuits is reduced, by a short direct counting argument, to a single overlap condition on the clique families accepted by the gates at one level of the certificate (C1359); the approximation machinery of items 82-86 is not needed for this reduction. The overlap condition is the sunflower obstruction in its cleanest form.
+
+Self-critique:
+1. (ii) assumes the certificate tree's leaves have at most s vertices and fan-in 2; unbounded fan-in or large leaves change the cut sizes and were not treated.
+2. 'Detected' uses exact cores (C accepts the bare clique on K, H4); circuits that detect K only together with outside structure are not covered.
+3. The reduction moves all difficulty into D; for gates whose accepted families are sunflowers with small cores, D is huge and the bound drops to polynomial, exactly as in the known monotone lower-bound theory, so C1359 is not easier than the robust-sunflower question.

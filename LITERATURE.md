@@ -761,3 +761,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1435: no new reference.
 
 - Round 1436: no new reference.
+
+- Round 1437: no new reference (the sunflower obstruction is the one addressed by Razborov's approximation method and its robust-sunflower refinements, as already cited).

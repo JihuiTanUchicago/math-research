@@ -1457,3 +1457,7 @@ For vertex-local detectors C1356 holds trivially (R478) and the circuits are lar
 
 ## Note (round 1436): searching for a mixing counterexample to C1357
 In the hub detector and the OR-chains, mixing gates are either above the discard level (empty approximators) or leaf-like ORs on in X; no mixing circuit with constant advantage and mixing contribution above 1/4 was found. Section 297; R479.
+
+
+## Note (round 1437): the second-moment step of Lemma CUT for sunflower-like gates
+A gate accepting all cliques containing a fixed small core has large mu but P[on in X] <= p^(C(c,2)); the bound (1 + D)/mu then fails, and handling the core gives only N*_c, polynomial for c = 2. Section 298; R480.

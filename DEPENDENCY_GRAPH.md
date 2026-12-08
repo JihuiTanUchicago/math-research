@@ -953,3 +953,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1434: R464-R476 + audit run 105 -> R477 (CHAIN85): conditional S >= n^(c sqrt k) under H1-H6; n^(0.44 k) needs a robust-sunflower bound; item 85 CLOSED; item 86 targets C1356 and positive-error pricing.
 - Round 1435: R474 + R476 -> R478 (LOCAL): H6 automatic for vertex-local gates; C1357 (mixing gates) carries the content of C1356.
 - Round 1436: R474-R478 -> R479 (MIX0): mixing above the discard level harmless; C1358 (vertex-local branch above L2 on most certificates) refines C1357.
+- Round 1437: R473 + R476 (tree on E(K)) + second moment -> R480 (CUT): S >= beta P[detected]/((1 + D) N*) directly; C1359 (bounded overlap D at the cut, sunflower cores) -> S >= n^(Omega(log n)) at k = ln n (conditional).
