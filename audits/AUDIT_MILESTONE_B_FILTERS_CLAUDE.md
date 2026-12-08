@@ -3883,3 +3883,49 @@ R495 (i)-(ii), R496 (i)-(iii): second AI audit: no gap found. R494 (b), (c): heu
 A later pass should look at: Sections 316 to 320 (R498 to R502: exact GF(2) character biases on the planted
 slice, the l1-norm claim, the product-model character bound n^(-(2 - 4 delta)), the witness-pair bound
 (1 - 2p^2)^t); whether any later section quotes R493 (i) on the slice or R497 (ii).
+
+## Audit pass 2026-12-08 (run 110, second unit): Sections 316 to 318 (rounds 1455 to 1457)
+
+Audited commit of the proof file: 2c51e09 (last author commit touching it). Scope: R498, R499, R500 with F242, F243,
+read line by line. Not checked: Monte Carlo of R499 (ii); local-search values of R500 (ii); literature of 317 (a).
+
+### Findings
+
+- R498 (i): OK. Conditioning on W = K cap V(S): the edges of S inside K are those of S[W], the others are drawn
+  without replacement from the M - K2 pairs outside E(K). Delta(edge) = 0 by hand: -K2/M + (M-K2)/M - 2(m-K2)/M
+  = 1 - 2m/M. Brute force and quoted values reproduced.
+- R498 (ii): OK (parity of the count is 1 when the planted clique is the only one). (iii): heuristic; reading note:
+  with degree (log S)^h the bound is exp(k^(2/h)), polynomial or less for h >= 2; for h = 1 it would be
+  quasi-polynomial, so 'no super-polynomial bound' needs 'for depth at least 2'.
+- R499 (i): OK; reduced formula equals the general one; values reproduced. MINOR: scaling is (k/n)^3, annotated.
+  (ii): Lucas step OK; Q_0 constant OK; Monte Carlo not re-run.
+- R500 (i): OK (pointwise identity; flat spectrum of inner product). (ii): TV, best character, triangle parity
+  reproduced exhaustively; TV is attained by [T >= 1] because the likelihood ratio is 1.9 T. (iii): heuristic.
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1455_r1457_gf2_bias.py (1 s). Output:
+
+```
+A. R498 (i)
+  brute force n=6 k=3 m=5, 7 shapes: mismatches 0
+  n=100 k=5: edge +0.0e+00, 2-path +1.7e-04, 2-matching -7.2e-06, triangle +6.2e-05, 3-star +3.8e-04, 4-cycle +3.6e-04, K4 +8.9e-05
+  n=1000 k=7: edge +0.0e+00, 2-path +6.2e-07, 2-matching -2.5e-09, triangle +2.8e-07, 3-star +1.4e-06, 4-cycle +1.3e-06, K4 +4.3e-07
+B. R498 (ii): E_X[cl_k] = C(n,k)[m]_K2/[M]_K2
+  n=40 k=4: 5.08e-01
+  n=1000 k=7: 1.11e-01
+  n=1000000 k=14: 1.04e-06
+C. R499 (i): stars
+  reduced formula = general formula for t = 1..5 at n=12, k=4, m=20: True
+  n=10000 k=16: t=2: 1.0e-08, t=4: 3.2e-08, t=8: 4.2e-08, t=16: 1.4e-08, t=32: 3.7e-10
+  n=10000 k=63: t=2: 7.1e-07, t=4: 2.2e-06, t=8: 2.9e-06, t=16: 9.6e-07, t=32: 2.4e-08
+  n=1000000 k=63: t=2: 7.1e-13, t=4: 2.3e-12, t=8: 3.0e-12, t=16: 1.0e-12, t=32: 2.7e-14
+D. R500 (ii): n = 7, k = 3, m = 6, exhaustive
+  slice size 54264; TV(X,Y) = 0.541; P_X[T = 0] = 0.541; triangle-count parity advantage = 0.354
+  best single character: advantage max_S |Delta(S)|/2 = 0.045, attained at |S| = 4
+```
+
+### Verdict
+
+R498, R499 (i), R500 (i), (ii): second AI audit: no gap found. Heuristic items as listed.
+A later pass should look at: Sections 319 to 323 (R501 to R505).
