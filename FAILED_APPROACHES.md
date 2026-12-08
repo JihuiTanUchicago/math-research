@@ -1667,3 +1667,6 @@ Girth-5 graphs of maximum degree 4: c(1, 2) = -1 (n = 12), -9 (n = 14), -19 (n =
 
 ## F259 (round 1499): one-step pivot recursion with any pivot distribution
 On two girth-5 graphs (19 vertices, 34 edges; 20 vertices, 38 edges; experiments/s41/r1499_girth5_big.txt lines 4 and 9) the best convex combination of single-pivot recursion margins is negative (about -9e-4 at q about 0.06), computed by LP over the edge simplex. The domination induction of R510/R527 cannot prove C1382 there, although C1382 and C1377 hold.
+
+## F259 addendum (round 1500)
+By Lemma EXPAND (R543) the failure is structural: for girth >= 5 every pivot has q^2 margin 1 - (d_u - 2)(d_v - 2) at j = 1, negative whenever (d_u - 2)(d_v - 2) >= 2, so no pivot distribution works as q -> 0 on such graphs.

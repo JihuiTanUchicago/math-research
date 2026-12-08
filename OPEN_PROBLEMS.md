@@ -1071,6 +1071,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1497: R540: C1400 (one-swap Hall for all j) is the single remaining combinatorial statement behind C1376; open: a Hall proof, starting from j = 1 with J1-FORM and the two-candidate lemma.
 - Round 1498: R541: C1394, C1400, C1393 and the uniform C1392 are false (girth-5 graphs). Open: C1377 via a non-uniform pivot distribution (R527), e.g. edge weights decreasing in (d_u - 1)(d_v - 1); test on girth-5 graphs first.
 - Round 1499: R542: the one-step pivot recursion fails for every pivot distribution on girth-5 graphs with 19 and 20 vertices. Open: a two-step recursion or a direct comparison with Bin(r, q^2) to prove C1382.
+- Round 1500: R543: C1401 (two-step pivot recursion) would prove C1382; open: whether two steps suffice for dense girth-5 graphs (EXPAND coefficient |E| - 2 - |E(C)|), exact-arithmetic confirmation, and N <= 7 exhaustive test.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

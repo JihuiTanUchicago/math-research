@@ -3643,3 +3643,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1498 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. The counting route behind it (C1400, C1394, C1393, uniform C1392) is refuted by girth-5 graphs (R541, F257, F258), while C1377 itself survives there; the proof for order <= 9 stands. The next step is a non-uniform pivot distribution.
 
 - Round 1499 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. Degree-aware pivots fix the recursion up to 16 vertices, but on girth-5 graphs with 19 and 20 vertices no pivot distribution works (F259), while C1382 and C1377 still hold. A two-step or direct binomial induction is needed.
+
+- Round 1500 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. Lemma EXPAND explains the one-step failure exactly (fill edges of the Schur complement), and two pivots at once repair both F259 graphs (C1401).

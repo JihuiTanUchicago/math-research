@@ -13246,3 +13246,34 @@ The quadratic chain needs a new inductive step. Two options: (a) a two-step recu
 ## Auditor revision (2026-12-08, second AI audit, run 114: Sections 353 to 356, rounds 1492 to 1494)
 
 Scope: Sections 353 (R535, F250, F251), 354 (R536: EXT-HALL, J1-FORM, C1397), 355 (R537, F253), 356 (summary, compared with the sections only). Original text kept; ten bracketed annotations inserted (353.1, 353.2, 353.3, 353.4, 353.5, 354.1, 354.2, 354.3, 355.1, 355.2). Findings: (1) 353.1: ERROR in a descriptive sentence: the tight images at N = 7 are not all of the pendant-star shape; 90720 of the 305760 have |Z| = 3 with three 5-vertex sets (b = 2, I = 6), explicit example in the annotation; F251 and everything later are unaffected. (2) J1-FORM (a), (b), (c) and the star images of 355.1: rederived by hand, no gap found; verified exhaustively against ranks for all labelled graphs with at most 7 vertices; MINOR wording in (c) (labels must be nonzero). (3) F250 (local Hall fails at N = 8), the counts of 353.4 and the first row of 354.1 confirmed with an independent implementation; the independent local Hall check also covers all graphs with at most 7 vertices (R532 (ii), 352.3 first row). (4) All other tables reproduced with the author's programs; seeds 1492 (r1492_load), 1493 (both r1493 programs), 1494 (r1494_j1) are not recorded in the text. (5) MINOR: 353.5 second item restates F248; 355.2 omits the class (2,3,2). Extended column of 354.1 at the densities p = 0.2 to 0.7 (author's program, mode 1, seed 1493): re-run, 273961, 333062, 298607 and 250598 cases, 0 extended Hall failures in each; not reimplemented at these densities. Not checked: the claim '600 images per configuration' of 354.6; C1394 and C1397 are conjectures (evidence only); 354.5 is a sketch, not audited as a proof. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 114); script audits/scripts/audit_r1492_r1494_j1_hall.c. Second AI audit: no gap found in J1-FORM and the star-image lemma; one false descriptive sentence (353.1) annotated.
+
+## Section 362 (round 1500, item 92 round 6/10): exact small-q expansion of the pivot recursion: the one-step margin at j = 1 is q^2 (|E| - 1 - |E(B_e)|) + O(q^3), equal to q^2 (1 - (d_u - 2)(d_v - 2)) for girth >= 5, which proves F259 for every pivot distribution at small q; a two-step recursion with a single pivot pair holds on both F259 graphs at every tested q (R543, EXPAND plus TWO-STEP; C1401)
+
+Status: PENDING AUDIT.
+
+### 362.1 Lemma EXPAND (proved)
+Let A be the adjacency matrix of G (over F2), e = uv an edge, B_e the Schur complement of A at the pivot pair (u, v), viewed as a graph on V - u - v. For a q-random set S, P(X_A >= 1) = P(G[S] has an edge) = q^2 |E(G)| + O(q^3), and likewise for B_e. The one-step recursion at j = 1 reads P(X_A >= 1) >= q^2 + (1 - q^2) P(X_B >= 1), so its margin is
+  m_e(q) = q^2 (|E(G)| - 1 - |E(B_e)|) + O(q^3).
+More generally, after k successive pivots with k-fold complement C the j = 1 recursion P(X_A >= 1) >= P(Bin(k, q^2) >= 1) + (1 - q^2)^k P(X_C >= 1) has q^2 coefficient |E(G)| - k - |E(C)|.
+If G has girth >= 5, then B_e is G - u - v plus the complete bipartite fill between N(u) - v and N(v) - u (these sets are disjoint, independent, and have no edges between them, since a common neighbour gives a triangle and an edge gives a 4-cycle). Hence |E(B_e)| = |E| - d_u - d_v + 1 + (d_u - 1)(d_v - 1) and
+  m_e(q) = q^2 (1 - (d_u - 2)(d_v - 2)) + O(q^3).
+Corollary (F259 made rigorous). If G has girth >= 5 and every edge satisfies (d_u - 2)(d_v - 2) >= 2 (for example every 4-regular graph of girth 5, or minimum degree 3 with every edge meeting a vertex of degree >= 4), then for all sufficiently small q every convex combination of one-step recursions fails at j = 1. The coefficient dump of both F259 graphs confirms c^e(1, 0) = c^e(1, 1) = 0 and c^e(1, 2) = |E| - 1 - |E(B_e)| for all 34 and 38 pivots (values -3 and -1; experiments/s41/r1500_expand.py).
+
+### 362.2 Two-step recursion (experiments/s41/r1500_twostep.py, r1500_hist2.c, r1500_lp2.py)
+Best q^2 coefficients at j = 1: one-step -1 and -1, two-step +1 and 0 (lines 4 and 9 of r1499_girth5_big.txt). Full test of the two-step recursion P(X_A >= j) >= sum_k Bin(2, q^2)(k) P(X_C >= j - k) for all j, over all pivot pairs (1176 and 1496 pairs), q in {0.01, ..., 0.9} (16 values):
+| graph | pairs | min over q of the best single-pair margin | sign |
+|---|---|---|---|
+| line 4 (19 vertices, 34 edges) | 1176 | +3.96e-36 (q = 0.01) | positive at every q |
+| line 9 (20 vertices, 38 edges) | 1496 | +4.71e-35 (q = 0.01) | positive at every q |
+The binding index is the top j, where both sides are tiny; at j = 1 the margin is of order q^2. So the domination induction survives on the F259 graphs if two pivots are taken at once.
+
+### 362.3 Conjecture C1401 (TWO-STEP)
+For every graph of positive rank and every q in (0, 1] there is a pivot pair (one pivot when the rank is 2) such that the two-step recursion holds for all j. With the induction of R510/R527 applied to the twofold Schur complement, C1401 implies C1382, hence C1377 and C1376.
+
+### 362.4 Warning
+EXPAND gives the q^2 coefficient |E| - k - |E(C)| for k steps. For dense girth-5 graphs fill grows quadratically in the degrees, so for large degree d even two-step coefficients may be negative; the k needed may grow with d. This is the next test.
+
+### 362.5 Referee self-criticism
+1. The two-step test uses a q grid and only two graphs.
+2. C1401 is stated for a single pair; data show margins at the top index of order 1e-35, so numerical precision should be checked with exact rational arithmetic.
+3. EXPAND is first order only; the sign at moderate q needs the full computation.
