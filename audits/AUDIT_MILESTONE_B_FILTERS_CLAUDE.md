@@ -5177,3 +5177,76 @@ Verdict: R603 (INDUCED-DELETION, CODEGREE-INDUCED, LINEAR-INDUCED): second AI au
 OPEN GAP as stated (holds with (II') or (II'')).
 A later pass should look at: Section 426 onward (R604 PRIVATE-PAIR-RANK, RANK-SPAN, C1441: check whether C1441
 has the planted half); whether the research session adopts (II'); r1560_adversarial.py table.
+
+
+## Audit pass 2026-12-08, run 124: Sections 426 to 432 (rounds 1561 to 1567: R604 PRIVATE-PAIR-RANK / RANK-SPAN, R605 CYCLE-FLAT, R606 FLAT-LINEAR, R607 FLAT-LEVEL, R608 LIVE-PIVOT, R609 TRACE-CUBIC, R610 CODE-CUBIC)
+
+Audited commit of the proof file: ae8a57f (round 1567). Scope: Sections 426 to 432 read completely (240 lines),
+together with SPARSE-VDC (396.1), RANDOM-RANK (397.3), F302 to F307 in FAILED_APPROACHES.md, the entries of
+rounds 1561 to 1567 in OPEN_PROBLEMS.md and the registry rows R604 to R610. Every proved statement rederived by
+hand. Not done: the author's scripts experiments/s41/r1561_*.py to r1567_code.py were not run or read (own code
+instead); the joint-distribution data of 426.3, the rows m = 12 and p = e^-2 of 427.4, the table of 430.4 and
+write-up Section 11 (428.3; belongs to row 26c-43) were not reproduced or read.
+
+Findings by statement.
+- 426.1 PRIVATE-PAIR-RANK: OK. 426.2 RANK-SPAN: OK. Relation to INDUCED-MATCHING and the pendant family: OK.
+- 426.4 C1441: MINOR constant (|bias| <= 2 exp(-0.1438 k^(1+eps)), not exp(-k^(1+eps)/4)). GAP, OPEN as stated, in
+  'C1441 implies the cubic case of C1373': only the null functional is controlled; the planted half needs the
+  alternative inside S - E(K). Corrected form C1441' (alternative for S - E0, every |E0| <= C(k,2)). Discrepancy
+  between this file (minimum rank 4 k^(1+eps)) and OPEN_PROBLEMS.md (k^(1+eps)).
+- 427.2 CYCLE-FLAT: OK (formula verified against the full expansion, T3). 427.3: ERROR in a remark, no
+  consequence: with U = V = all-ones, F = 0 (not G_L x G_R); F vanishes on every entry where (U,V)[a,d] and
+  (U,V)[b,c] are linearly dependent, so a given entry is 'active' with probability 3 q^2/8 before the masks.
+  427.4: table rows m = 4 to 10 reproduced within sampling error (T5).
+- 428.1 FLAT-LINEAR: statement OK. Misprint (Y1_c has density q/4, not q^2/4). GAP (small), repaired: the passage
+  from 'independent over d for fixed good c' to 'at least m^2/4 good pairs except with probability exp(-c m^2)'
+  ignores the dependence between different c; repaired by conditioning on the C side and applying Markov to the
+  independent counts B_d (number of good c failing with d): more than m/8 values of d with B_d >= m/8 has
+  probability 2^m (16 exp(-c m))^(m/8). Steps (ii), (iii): OK.
+- 429.1 FLAT-LEVEL: Claim OK; the Schur pivot scheme OK. ERROR in two intermediate statements, corrected:
+  (1) success probability >= q/2 (not 1/2): U[a,d] is 0 unless ad is in S; T6 measures 0.34 (q = 1/2), 0.12 to
+  0.16 (q = 1/4) for the first block, below 1/2. (2) 'rank W_j >= c m for all j except with probability
+  exp(-c m^2)' is false (empty mask has probability (1 - pq)^m); true with m exp(-c m). Final bound:
+  P(rank F < c q m^2/8) <= exp(-q m/16) + m exp(-c m). Registry row R607 carries the same two misstatements.
+- 429.2 C1443: refuted by the author (F305); nothing to add. 429.3: summary, no new claim.
+- 430.2 LIVE-PIVOT (i), (ii): OK. (iii): descriptive. Closing sentence: the matching must depend on the liveness
+  indicators only; then the toggle exists only when V[a_j,d_j] = 1 (probability 2/3 given live).
+- 430.3 C1444: ERROR in the statement of the conjecture: it fails at j = 1 with probability >= 1/3 given live
+  ((U,V) = (1,0): actual block W_1, toggled block 0); T7 measures 0.43 at m = 16. Corrected forms C1444'
+  (rank of the actual Schur block S_j >= c m) and C1444'' (matching among pairs with ad in S, V[a,d] = 1).
+- 431.2 link lemma, 431.3 window lemma, 431.4 TRACE-CUBIC: OK (T8a, T8b). Remarks: the Y u Z principal block has
+  rank 2r, so 2^(-r/2) can be 2^(-r); planted form holds with floor(L/r) - C(k,2), useful only for
+  k^2 << N^(1/2).
+- 432.2 spanning lemma, 432.3 CODE-CUBIC null and planted: OK (T9a, T9b). MINOR: the rate condition for the
+  planted bound is R <= c log2(1/(1 - q))/4, not /2 (T9c); 'C1445 proved' is under this rate restriction and for
+  A = B = C (same proof for three maps).
+- 432.5 F307: OK as an example (diagonal part on fresh coordinates).
+
+Tests: python3 audits/scripts/audit_r1561_r1567_flat_code.py (8 s). Output:
+```
+T1 PRIVATE-PAIR-RANK: 40 cubics (s = 2, 3; N <= 11; dense T on U, arbitrary monomials elsewhere), max E_h / (3/4)^s = 0.562
+T2 RANK-SPAN: 60 random cubics (N = 10, |W| = 3, |U| = 5..7), max E_h / bound = 0.157
+T3 CYCLE-FLAT block formula against the expansion of all 4-sets (m = 2: 12 instances, m = 3: 4): 516 entries, no mismatch
+T5 mean rank F at p = q = 1/2 (author's table: 1.1, 4.4, 11.8, 22.5):
+   m =  4: mean rank 1.06, E 2^(-rank/2) = 0.732 (400 samples)
+   m =  6: mean rank 4.19, E 2^(-rank/2) = 0.287 (300 samples)
+   m =  8: mean rank 11.28, E 2^(-rank/2) = 0.0371 (200 samples)
+   m = 10: mean rank 23.40, E 2^(-rank/2) = 0.000974 (80 samples)
+T6 FLAT-LEVEL first block, m = 12, p = 1/2, q = 0.50: P(r_1 >= rank(W_1)/2 | W_1 != 0) = 0.337 (text: >= 1/2; true guarantee q/2 = 0.250; 3q/4 = 0.375)
+T6 FLAT-LEVEL first block, m = 12, p = 1/2, q = 0.25: P(r_1 >= rank(W_1)/2 | W_1 != 0) = 0.115 (text: >= 1/2; true guarantee q/2 = 0.125; 3q/4 = 0.188)
+T6 FLAT-LEVEL first block, m = 16, p = 1/2, q = 0.25: P(r_1 >= rank(W_1)/2 | W_1 != 0) = 0.156 (text: >= 1/2; true guarantee q/2 = 0.125; 3q/4 = 0.188)
+T7 C1444 at j = 1, live pair, m = 16, p = q = 1/2: P(min(rank S_1, rank(S_1 + W_1)) = 0 | live) = 0.429 (>= 1/3 forced by (U,V) = (1,0)); given V[a,d] = 1: 0.118, mean min-rank 1.85
+T8a window lemma: all gamma != 0 for r = 3..8 (498 sequences of length 9r), no r consecutive zeros; link rank exactly r: 3480 (I, J, a) with r = 3..6, no failure
+T8b trace cubic r = 3, L = 3, N = 9, p = 1/4, q = 1/2 (exact): bias_p^2 = 0.61786 <= E_(S,h) 2^(-rank/2) = 0.65940; on the 1 spanning S: max E_h = 0.1267 <= 2^-r + 2^(-r/2) = 0.4786 (2^-r + 2^-r (1 - 2^-r) = 0.2344)
+T9a spanning lemma, exact, simplex [7,3,4] and extended Hamming [8,4,4], all deletions of D = 0, 1, 2 coordinates, q = 0.3, 0.6: max P(fail) / bound = 0.753
+T9b code cubic on the simplex code (r = 3, N = 21), 3 deleted coordinates, 12 spanning S with |S| <= 12: max E_h = 0.1267 <= 0.4786
+T9c rate, q = 0.27, c = 0.1: with R = c log2(1/(1-q))/2 = 0.0227, log2[2^r (1-q)^(cL/2)]/L = 0.0000 (needs <= -R = -0.0227); with R/2: -0.0114 <= -0.0114
+T9c rate, q = 0.50, c = 0.1: with R = c log2(1/(1-q))/2 = 0.0500, log2[2^r (1-q)^(cL/2)]/L = 0.0000 (needs <= -R = -0.0500); with R/2: -0.0250 <= -0.0250
+done
+```
+
+Verdict: second AI audit: no gap found in R604, R605, R608 (i), (ii), R609, R610; R606: second AI audit: gap
+repaired; R607: second AI audit: gap repaired (two false intermediate statements corrected, Claim unchanged);
+'C1441 implies cubic C1373': second AI audit: OPEN GAP as stated; C1444 false as stated (C1444', C1444'' proposed).
+A later pass should look at: whether rounds after 1567 use C1444 in the uncorrected form or the Bernoulli(1/2) of
+R607; the planted version of CYCLE-FLAT (427.6 item 3) if it is written; write-up Section 11 (row 26c-43).
