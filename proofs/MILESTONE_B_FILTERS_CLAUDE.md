@@ -16019,3 +16019,43 @@ proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 12, summarizes R607-R616, F304-
 2. The rank threshold in the computation is fixed (rank < 2), not growing with m.
 3. C1451 is stated for dense Lambda; the exceptional family of C1449 (sparse or low-rank Lambda) must still be handled by counting, as in F309.
 
+
+
+## Section 439 (round 1574, item 99 round 10/10): rank growth at the planted parameters (R617; F314) and summary of item 99
+
+Status: PENDING AUDIT.
+
+### 439.1 Computation R617 (experiments/s41/r1574_growth.py)
+p = e^-2, q = 2p; one instance per m of Lambda (density 1/2), K (density q/2), G_L (density p), R, C1 (q-random). Mean rank of N_J = sum_(d in J) E_d over 200 random J of each size, and the distribution for p-biased J (1000 samples):
+| m | (|R|, |C1|) | median rank E_d | mean rank for |J| = 1, 2, 4, 8, 16, 32 | p-biased J: mean, P(rank < 2), 5% quantile |
+|---|---|---|---|---|
+| 60 | (15, 12) | 1 | 0.9, 2.1, 3.6, 5.4, 6.9, 7.7 | 5.3, 0.012, 2 |
+| 100 | (24, 36) | 4 | 4.3, 7.4, 12.8, 18.0, 20.8, 21.7 | 20.2, 0.000, 17 |
+| 150 | (36, 40) | 5 | 5.1, 9.5, 16.1, 25.2, 31.9, 34.0 | 32.7, 0.000, 29 |
+The rank grows nearly additively until saturation and concentrates, as C1451 predicts; F314 records why the p-biased sequential pivot cannot prove it.
+
+### 439.2 pequalnp recheck
+FETCH_HEAD = 4db4bf9, unchanged; next recheck in round 1584.
+
+### 439.3 Summary of item 99 (rounds 1565-1574)
+| round | result | content |
+|---|---|---|
+| 1565 | R608 | LIVE-PIVOT; C1443 refuted (F305) |
+| 1566 | R609 | TRACE-CUBIC: explicit dense cubic in branch II, bias exp(-c (qN)^(1/2)) |
+| 1567 | R610 | CODE-CUBIC: bias exp(-c N), null and planted (C1445) |
+| 1568 | R611 | ROW-BLOCK: independent row blocks of rank c m |
+| 1569 | R612 | EXP-MOMENT: fixed blocks drop out; dual count C1448 |
+| 1570 | R613 | COLUMN-FACTORIZATION: one-column statement C1449 |
+| 1571 | R614 | HYPERCUBE, DIAG-PIVOT; density statement C1450 |
+| 1572 | R615 | planted robustness of private pairs and of the CYCLE-FLAT chain |
+| 1573 | R616 | C1450 at planted parameters; write-up Section 12 |
+| 1574 | R617 | rank growth supporting C1451 |
+Failures F305-F314: C1443 as stated (dead blocks), B x C freshness, high analytic rank without robust links (F307), union bound over row spaces (F308), sparse Lambda (F309), crude per-column bound (F310), code version of the one-column span (F311), partial deletion in the planted matrix (F312), HYPERCUBE at small p (F313), p-biased pivoting (F314).
+What changed. (1) The 4-clique parity at exponent n^2 went from a vague rank statement (C1442) to a chain of exact reductions (EXP-MOMENT, COLUMN-FACTORIZATION) ending in a one-column anti-concentration statement C1451 with strong numerical support; the planted model costs nothing extra (R615). (2) Branch II of the three-way split now contains explicit dense cubics with the optimal rate (CODE-CUBIC), so the split is not vacuous on either side. (3) A recurring theme: every step lands on a rank-metric density or anti-concentration statement (RANK-SPAN, CODE-CUBIC, HYPERCUBE, C1451).
+Open: C1451 and the exceptional Lambda count (to finish C1442 and C1420 for s = 4), C1440/C1441, C1446, C1438, degree barrier F275/F285. Item 100 (rounds 1575-1584) targets these.
+
+### 439.4 Referee self-criticism
+1. R617 uses one instance per m; the concentration claim rests on 1000 samples of u for a fixed (Lambda, K, G_L, R, C1).
+2. Item 99 produced exact reductions and examples but no unconditional improvement of the 4-clique exponent beyond exp(-c n).
+3. The chain C1451 -> C1442 includes an exceptional-Lambda count that has only been sketched (F309); the summary should not be read as a near-proof.
+

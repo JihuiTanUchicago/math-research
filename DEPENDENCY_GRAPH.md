@@ -1090,3 +1090,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1571: one-column matrix N_u = sum_d u_d E_d + HYPERCUBE (B + B in low-rank set) -> R614 -> C1450 (density of low-rank combinations) -> C1449 -> C1448 -> C1442; DIAG-PIVOT (Bin(t, min(p,1-p)) rank from a matching of ones); F311 (code version false)
 - Round 1572: planted SPARSE-VDC + monotonicity of privacy -> R615 (i); deletion of rows/columns meeting K + exact null distribution of the remaining submatrix -> R615 (ii), planted CYCLE-FLAT chain with m -> m - k
 - Round 1573: R616 (computation at planted parameters) -> F313 (HYPERCUBE lossy for small p; C1450 should be replaced by a p-biased anti-concentration statement C1451 for the one-column rank); WRITEUP Section 12
+- Round 1574: R617 (computation supporting C1451 at m >= 100); F314 (p-biased sequential pivot fails: u_d enters a whole block); item 99 closed (Section 439), item 100 opened
