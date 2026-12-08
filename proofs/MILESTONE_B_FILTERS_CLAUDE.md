@@ -15305,3 +15305,42 @@ Scope: Sections 412 (R590 R3-CORR, PIVOT-SUM), 413 (R591 GENERAL-PIVOT), 414 (R5
 3. ERROR in the statements of two conjectures: C1433 (false for m disjoint monomials padded with free coordinates) and C1436 (false for dense cubics: the pivot set A2 is empty with probability close to 1). For C1436 the repair is the lemma RAINBOW-BOX (|bias_unif P|^8 <= bias_unif(P_rainbow(chi)) for every 3-colouring, hence |bias_p P| >= eps implies r3((P_rainbow(chi))_S) <= c_KL((eps/2)^8) with probability >= eps/2 over S, no pivots discarded) and the corrected conjecture C1436' stated in the note after 417.3.
 4. MINOR: the table of 414.3 averages only the trials with A2 nonempty (5, 6, 2, 13 of 20); a vacuous parenthesis in the proof of GENERAL-PIVOT; COMPRESSION-DECOMP gives 2s + 2e + 1; the two-sided comparison of 418.2 is Lambda_(1/2) <= Lambda_rho <= Lambda_(1/2)^kappa, which supersedes BIAS-COMPARE; C1434 appears to follow from analytic rank versus partition rank for 3-tensors (not verified).
 Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 122), audits/scripts/audit_r1547_r1553_pivot.py.
+
+
+## Section 420 (round 1555, item 98 round 1/10): 3-separated pivots settle the cubic case of C1373 for all cubics of coordinate degree <= n^(1/2 - delta - eps); a local-quadratic fibre lemma; amendment of PIVOT-BIAS (R598, SPARSE-CUBIC and LOCAL-QUAD; F295)
+
+Status: PENDING AUDIT.
+
+### 420.1 Amendment of R592 (PIVOT-BIAS)
+In the proof of PIVOT-BIAS the step "q1 = 0, hence q_A = 0, s = 0, V = F2^(A2)" is valid only if P has no quadratic terms x_a x_b between surviving pivots. In general GENERAL-PIVOT gives, with 2s = rank of the pivot quadratic part q_A of P_S and V the subspace dual to the affine set W determined by q_A (both depend only on S cap A, not on S cap Y), |bias_unif(P_S)| <= 2^(-s) E_(c in V) 2^(-rank M_c[Y cap S, Y cap S]/2), and MIXED-PIVOT can still be applied inside the average. The rank-weight corollary survives: if rank M_c >= 2|c| for all c, WEIGHT-AVERAGE gives 2^(-s) (1 - q^2/4)^(m - 2s) <= (1 - q^2/4)^m because (1/2)(1 - q^2/4)^(-2) <= 1.
+
+### 420.2 Theorem SPARSE-CUBIC (proved)
+Let P be a polynomial of degree <= 3 on N coordinates, G its primal graph (coordinates adjacent if they lie in a common cubic monomial), Delta the maximum degree of G and w the number of non-isolated vertices. Choose greedily pivots a_1, ..., a_t, each non-isolated, pairwise at distance >= 3 in G (remove the ball of radius 2, of size <= 1 + Delta^2, after each choice), so t >= w/(1 + Delta^2). Let A = {a_i}, Y the complement. Then:
+(i) No cubic monomial contains two pivots (distance >= 3), so no pivot is discarded.
+(ii) The slice C_(a_i) restricted to Y is supported on the neighbourhood N(a_i), and these neighbourhoods are pairwise disjoint (distance >= 3), so M_c = sum c_i C_(a_i) is block diagonal and rank M_c = sum_(i in c) rank C_(a_i) >= 2|c| (a nonzero alternating matrix has rank >= 2).
+(iii) By the amended PIVOT-BIAS, for each S the bound is <= (1 - q^2/4)^(|A cap S|), and E_S (1 - q^2/4)^(Bin(t, q)) = (1 - q^3/4)^t. Hence
+  |bias_p P| <= (1 - q^3/4)^t,   t >= w/(1 + Delta^2).
+Planted. Discard the pivots whose ball of radius 2 meets E(K) (at most C(k,2)(1 + Delta^2) of them); for the others the slices on Y - E(K) are unchanged, and the coordinates of E(K) are fixed to 1 (lower-degree terms only). So E_K |bias P_K| <= (1 - q^3/4)^(t - C(k,2)(1 + Delta^2)).
+
+### 420.3 Lemma LOCAL-QUAD (proved)
+If the cubic part of P depends only on the coordinates in W, then adv(P) <= |W| C(k,2)/N + eps_2(n), where eps_2(n) = sup over polynomials Q of degree <= 2 of adv(Q) -> 0 (QUAD-THM, R545).
+Proof. On the event E(K) cap W = empty (probability >= 1 - |W| C(k,2)/N) the coordinates in W are p-biased and independent of the others in both models. For each value x_W, P(x_W, .) has degree <= 2, so its advantage is <= eps_2(n); average over x_W. QED.
+
+### 420.4 Corollary (cubic case of C1373 for moderate degree)
+Let k = n^delta, 0 < delta < 1/2, eps > 0, and let P have degree <= 3 with cubic part of maximum primal degree Delta <= n^(1/2 - delta - eps). If w <= N/k^(2 + eps), LOCAL-QUAD gives adv(P) <= k^(-eps) + eps_2(n). Otherwise t >= w/(1 + Delta^2) >= N/(2 k^(2 + eps) Delta^2) and t - C(k,2)(1 + Delta^2) >= N/(4 k^(2 + eps) Delta^2) for n large (since Delta^4 k^(4 + eps) << N), so adv(P) <= (1/2)[(1 - q^3/4)^t + (1 - q^3/4)^(t - C(k,2)(1 + Delta^2))] -> 0. Hence adv(P) -> 0 uniformly over this class.
+
+### 420.5 Exact check (experiments/s41/r1555_sparsecheck.py)
+| N | monomials | t | p | exact |bias_p| | (1 - q^3/4)^t |
+|---|---|---|---|---|---|
+| 14 | 5 | 2 | 0.135 | 0.97998 | 0.99011 |
+| 18 | 6 | 2 | 0.450 | 0.47429 | 0.66872 |
+| 20 | 7 | 2 | 0.250 | 0.83600 | 0.93848 |
+| 20 | 10 | 4 | 0.135 | 0.95683 | 0.98032 |
+| 20 | 10 | 4 | 0.450 | 0.26891 | 0.44718 |
+15 cases (5 cubics x 3 values of p), 0 violations.
+
+### 420.6 Referee self-criticism
+1. The rate (1 - q^3/4)^t with q^3/4 = 0.0049 is weak, and t >= w/(1 + Delta^2) is wasteful; the class is nevertheless large (all cubics with coordinate degree <= n^(1/2 - delta - eps)).
+2. The amendment of R592 shows that the earlier statement was incomplete; the rank-weight corollary is unaffected, but general uses of PIVOT-BIAS must carry the 2^(-s) factor.
+3. Dense cubics (coordinate degree above n^(1/2 - delta)) remain open except for the explicit families; this is where the inheritance core is still needed.
+

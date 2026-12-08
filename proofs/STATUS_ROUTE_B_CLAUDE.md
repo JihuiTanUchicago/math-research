@@ -3753,3 +3753,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1553 (topic check): inheritance core of the cubic case of C1373. The fixing-to-0 issue is harmless for U^3 norms (R596) and biased and uniform functionals are equivalent up to powers, so the core is now the clean statement C1437: partial U^3 norms along random splits are controlled by the full U^3 norm.
 
 - Round 1554 (topic check): item 97 closed. Every route to the cubic case of C1373 now ends in the same inheritance core (C1417 null half, C1436, C1437), proved for pivot sums and rank-weight cubics; degree n^(c delta) stays blocked by F275/F285.
+
+- Round 1555 (topic check): cubic case of C1373. All polynomials of degree <= 3 whose cubic part has coordinate degree <= n^(1/2 - delta - eps) now have vanishing planted advantage (R598), by 3-separated pivots plus a local-quadratic fibre argument. The open cubic case is restricted to dense cubics, where the inheritance core is still needed.

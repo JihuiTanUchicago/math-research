@@ -1823,3 +1823,6 @@ R594/R595 give bounded r3 for rainbow sub-cubics P_(chi, S) only for (chi, S) in
 - Round 1553: no new failed approach. Note: the hoped-for standard averaging identity relating E_S ||f_S||_(U^3) to ||f||_(U^3) does not exist in the needed direction: restriction removes monomials, so restricted norms can be much larger than the full norm for individual S (e.g. all monomials avoiding S); only an averaged statement (C1437) can hold.
 
 - Round 1554: no new failed approach (summary round).
+
+## F295 (round 1555): the pair-overlap parameter D is not needed, and dense cubics are out of reach of 3-separated pivots
+The planned proof used both a coordinate degree bound d and a pair overlap bound D; the final argument (R598) needs only the primal maximum degree Delta, because pivots at distance >= 3 have slices with disjoint vertex supports, which makes the combination matrices block diagonal. For dense cubics Delta is of order n (triangle parity) or N (random dense cubics), the 3-separated family has size O(N/Delta^2), which is O(1) both for triangle parity (Delta = 2(n - 2), N/Delta^2 about 1/8) and for random dense cubics, so the method gives nothing there; also the planted loss C(k,2)(1 + Delta^2) exceeds t once Delta >= n^(1/2 - delta). Dense cubics need block structure inside a single neighbourhood (as in TRI-QUAD) rather than separation.
