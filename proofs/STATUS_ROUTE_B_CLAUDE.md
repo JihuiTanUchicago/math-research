@@ -3515,3 +3515,6 @@ Topic check: R495 shows that the planted slice sampler has stretch exactly -log2
 
 ## Round 1453 (item 87, round 9/10)
 Topic check: R496 corrects R495: the planted slice generator has seed Theta(n^2) and only quasi-polynomial security, so the self-referential natural-proofs barrier is void (F240), and only the standard Razborov-Rudich barrier applies. Self-reductions move instances off the threshold, so magnification (C1371) must compare different threshold constants.
+
+## Round 1454 (item 87 closed)
+Topic check: item 87 is closed: on the slice, the rebuilt cut argument costs only polynomial factors on the null side but fails at the additive cap, at negated literals and at the natural-proofs barrier, and self-reduction magnification only gives polynomial relations (R497, F241). Item 88 turns to a natural, unblocked frontier: low-degree GF(2) correlation with the planted slice, aiming at AC0[parity] lower bounds for planted clique.

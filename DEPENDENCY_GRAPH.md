@@ -970,3 +970,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1451: R488 + R492 + R493 -> R494 (CLASS-TEST: PTFs contain the threshold, width-bounded DNFs fail at NOT, constructive classes are natural); F239; C1370 reduced to a non-natural requirement.
 - Round 1452: R492-R494 + Razborov-Rudich + HILL/GGM -> R495 (STRETCH-IDENTITY: stretch = -log2 E_X[cl_k]; natural proofs of the target are self-defeating); literature map; item 88 input (magnification).
 - Round 1453: R495 + parameter check -> R496 (seed Theta(n^2), quasi-polynomial security: SELF-NATURAL void, F240); self-reductions leave the threshold (C1371 refined).
+- Round 1454: R496 -> R497 (SHRINK-POLY: self-reductions relate sizes only polynomially); F241; item 87 closed; item 88 (GF(2) low-degree correlation, AC0[parity]) opened from R494 (a).

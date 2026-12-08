@@ -1518,3 +1518,7 @@ Polynomial threshold functions and low-degree polynomials contain the triangle t
 
 ## F240 (round 1453): self-referential natural-proofs barrier SELF-NATURAL (R495 (iii))
 The planted slice generator's seed has Theta(n^2) bits (about 0.572 M), not Theta((log n)^2), and exhaustive search breaks it in time 2^(0.2 (log2 s)^2); Razborov-Rudich needs 2^(s^eps) security, so the barrier does not apply at P/poly scale. The stretch identity of R495 (i)-(ii) stands. Lesson: track seed length before invoking cryptographic barriers. Section 314; R496.
+
+
+## F241 (round 1454): hardness magnification through self-reductions of the planted slice problem (C1371)
+Shrinking to random induced subgraphs needs subinstances of size n >= (cN/K) ln n, so at K = N^delta a lower bound N^(2+eps) transfers only to n^((2+eps-delta)/(1-delta)-o(1)) and at K = Theta(log N) no shrinking exists; embedding goes the other way and leaves the threshold. Magnification would need a different (meta-problem) reduction. Section 315; R497.
