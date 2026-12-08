@@ -12743,3 +12743,19 @@ Self-critique:
 1. (ii) uses four q values; C1392 is stated for all q and was not checked between grid points.
 2. The averaged recursion is weaker than single-pivot (REC) but is still a conjecture; it may be as hard to prove.
 3. Item 90 did not prove any of its two targets; it replaced C1387 by C1392 and added C1391.
+
+
+## Section 346 (round 1485, item 91 round 1/10): exact double-counting form of C1392; the per-subset and per-size versions fail massively while the full weighted sum never does, so any proof must compensate across subset sizes (R528, DOUBLE-COUNT; F247)
+
+Lemma DOUBLE-COUNT (R528).
+(i) Exact form. Write r(U) = rank(A_U). For an edge uv and a set U containing u and v (S0 = U - {u,v}), the local facts of R503 (ii) give y(S0) = r(U)/2 - 1, X0 = r(U - u - v)/2, Xu = r(U - v)/2, Xv = r(U - u)/2. Summing the four cases of S cap {u,v}, P(X_A >= j) - [q^2 P(X_(A/uv) >= j-1) + (1 - q^2) P(X_(A/uv) >= j)] = sum over U containing u, v of q^(|U|-2) (1-q)^(N-|U|) delta(uv, U), with
+   delta(uv, U) = q(1-q) ([r(U-v) >= 2j] + [r(U-u) >= 2j] - 2 [r(U) - 2 >= 2j]) + (1-q)^2 ([r(U-u-v) >= 2j] - [r(U) - 2 >= 2j]).
+So C1392 is equivalent to: for all j and q, sum over U of q^(|U|-2) (1-q)^(N-|U|) D_j(U) >= 0, with D_j(U) = sum over edges uv inside U of delta(uv, U).
+(ii) Computation (experiments/s41/r1485_perU.py; every fifth labelled 6-vertex graph, 6554 graphs; q in {0.1, 0.271, 0.5, 0.8}; all j). The full weighted sum (C1392) is never negative. The per-subset statement D_j(U) >= 0 fails in 6275 of 6554 graphs (211312 violating triples (U, j, q); first example: edges 01, 04, 12, 40, ..., U = {0,1,2,4}, j = 1, q = 0.1, value -0.81), and even the per-size aggregate (sum over |U| = s) fails 28162 times. Hence the nonnegativity comes from compensation between different subset sizes.
+
+F247 (recorded in FAILED_APPROACHES.md). Proving C1392 subset by subset or size by size: both local versions fail on almost every graph. Lesson: the proof must pair subsets of different sizes (e.g. U with U + w, as in the multi-vertex deletions of R524 whose weight gain ((1-q)/q)^(|W|-1) transfers mass between sizes), or use a generating-function identity in q.
+
+Self-critique:
+1. Only every fifth 6-vertex graph was tested; the conclusion that local versions fail is robust (thousands of violations), but no structure of the violations was analysed.
+2. The negative contributions come with factor (1-q)^2 from the X0 term and positive ones with q(1-q); the obvious pairing U <-> U + w was not tested this round.
+3. A q-generating-function approach (treating the weighted sum as a polynomial in q and checking coefficient signs after a substitution such as q = t/(1+t)) was suggested but not tried.

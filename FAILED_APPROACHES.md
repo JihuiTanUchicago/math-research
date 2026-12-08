@@ -1617,3 +1617,7 @@ Hall fails for the minimum-degree rule (F245) and the minimum-fill rule (deficie
 
 
 ## Note (round 1484): no F-entry; item 90 closed with the single-pivot routes replaced by the averaged recursion C1392. Section 345.
+
+
+## F247 (round 1485): local (per-subset or per-size) proof of the averaged recursion C1392
+In the exact subset form of R528, D_j(U) >= 0 fails in 6275 of 6554 tested 6-vertex graphs and the per-size aggregate fails 28162 times, while the full weighted sum is never negative. Lesson: pair subsets of different sizes or use a generating function in q. Section 346; R528.

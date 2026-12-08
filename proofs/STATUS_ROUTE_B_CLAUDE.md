@@ -3608,3 +3608,6 @@ Topic check: R526 applies the biased van der Corput identity to the self-correla
 
 ## Round 1484 (item 90 closed)
 Topic check: item 90 closes with the bipartite structure of the pivot recursion fully described, single-pivot injection rules refuted (F245, F246), and a cleaner symmetric target: the recursion averaged uniformly over all pivots holds on every tested graph and suffices for the induction (R527, C1392). Item 91 aims to prove C1392 by double counting and then assemble the quadratic case of C1373.
+
+## Round 1485 (item 91, round 1/10)
+Topic check: R528 rewrites the averaged recursion C1392 exactly as a weighted sum over vertex subsets, and finds that neither subset-by-subset nor size-by-size nonnegativity holds (F247), although the total never fails. A proof must therefore move mass between subset sizes.

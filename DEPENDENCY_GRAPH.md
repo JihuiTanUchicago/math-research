@@ -1001,3 +1001,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1482: audit run 111 + R524 -> R525 (REC-ADV: no all-pivot (REC) failure found on 8-10 vertices).
 - Round 1483: R511 + R514 -> R526 (SELF-VDC: cubic self-correlation via D_h P against G G_h); C1391; seeded (REC) search negative.
 - Round 1484: R510 + R525 -> R527 (AVG-REC: uniform pivot average suffices and holds on all tests); C1392; item 90 closed; item 91 opened.
+- Round 1485: R503 + R527 -> R528 (DOUBLE-COUNT: exact subset form of C1392; local versions fail, F247).
