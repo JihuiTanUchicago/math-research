@@ -1767,3 +1767,5 @@ For edge-disjoint copies of K_5 sharing vertices, the principal block of M_h[S, 
 
 ## F281 (round 1533): TRI-QUAD and TRI-GROUP do not extend to s-clique parity for s >= 4
 Both rigorous triangle arguments use that two vertex-disjoint edges never lie in a common monomial: for triangles the entry M(e, f) vanishes unless e and f share a vertex, which makes the A-B1 x B1-B2 submatrix block diagonal over a in B1 (R575) and makes vertex-disjoint groups block diagonal (R574). For s >= 4 an s-clique contains vertex-disjoint edges, so M(va, a1 c) for a != a1 receives the terms det [h_j(g)] of the cliques {v, a, a1, c, ...}, and vertex-disjoint groups interact through cliques with two vertices in each group. Block-triangular orderings fail for the same reason (M is symmetric and the cross entries appear in both directions). Restricting B1 to an independent set of the graph S restores block diagonality but only with |B1| = O(log n). Growing s: SPARSE-VDC bounds |bias|^(2^(d - 2)), d = C(s, 2), and E 2^(-rank/2) >= 2^(-N/2), so the method gives nothing once 2^(C(s,2) - 2) >= N (consistent with F275).
+
+- Round 1534: no new failed approach (summary round).

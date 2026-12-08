@@ -14465,3 +14465,39 @@ Proof: P_K depends only on the coordinates off E(K); DEG-D-BIAS for P_K uses dir
 (4) MINOR: 388.1 (rate 0.0053, seed not recorded); 394.2 (the codimension is D_r, not only D_r - 1); 394.3 (embedding of the 2^m - 1 points into the edge variables); 394.4 (the column 'ln of bound' is ln(2 max), up to ln 2 above the bound); 396.3 (Monte Carlo at n >= 20 fixes only the order of magnitude); 396.4 (rho_d undefined).
 (5) Conjectures C1416, C1417, C1418 and the computations behind 'exp(-Theta(n^2))' were not tested beyond what is listed in the annotations.
 Tests: audits/scripts/audit_r1524_r1526_degd.py (V1 to V5), audit_r1527_r1529_sts.py (W1 to W7), audit_r1530_r1531_sparse.py (X1 to X5). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 119). Second AI audit of Sections 388 to 396: gap repaired in 391.1 (corrected statement above); OPEN GAP in the conditional sketch 391.2 (superseded by 396.4); no gap found elsewhere.
+
+
+## Section 399 (round 1534, item 95 round 10/10): summary of item 95: a self-contained write-up, Steiner-system and coset-block witnesses, a reduction of the cubic case to a restriction or sparse inverse statement, the sparse van der Corput bound for every degree, and exp(-Omega(n^2)) for triangle parity (R577)
+
+Status: PENDING AUDIT (documentation result).
+
+### 399.1 Results of item 95 (rounds 1525-1534)
+| round | entry | content |
+|---|---|---|
+| 1525 | R568, F275 | DEG-D-BIAS (iterated biased vdC); reachable degree about log2 N |
+| 1526 | R569, F276 | DEG-D-PLANT; principal block on direction supports collapses at high degree |
+| 1527 | R570 | self-contained write-up of the degree-2/3 chain; triangle bound via R511 (ii) only |
+| 1528 | R571, F277, C1416 | STS cubics: no clean star of size 2, sigma_h = |S| - 1 for odd |S|; multi-stars incomplete |
+| 1529 | R572, F278 | COSET-BLOCK and STS-BIAS: |bias|^2 <= exp(-N^0.773) |
+| 1530 | R573, C1417 | BLOCK-BIAS, COUPLING-D, LOW-R3, R3-REDUCTION (Kaufman-Lovett) |
+| 1531 | R574, F279, C1418 | SPARSE-VDC (any degree, planted without loss), TRI-GROUP (n - k >= 295) |
+| 1532 | R575, F280, C1419 | TRI-QUAD: triangle parity adv exp(-Omega((n - k)^2)) |
+| 1533 | R576, F281, C1420 | 4-clique parity: SPARSE-VDC rank near |S|, F276 overcome numerically |
+| 1534 | R577 | this summary; write-up Section 7; pequalnp unchanged |
+
+### 399.2 Main results
+1. R573: every cubic of bounded r3 has vanishing planted advantage (LOW-R3 with QUAD-THM), and DECOMP is a special case.
+2. R574 SPARSE-VDC: |bias_p P|^(2^(d-2)) <= E 2^(-rank M[S,S]/2) for every degree, with the same form in the planted model and no conditioning loss.
+3. R575 TRI-QUAD: the first rigorous quadratic-in-n rate on this line.
+
+### 399.3 What remains
+C1418 (sparse inverse statement for cubics) or C1419 (product-configuration witness) for the cubic case of C1373; C1420 for s-clique parity with s >= 4; C1416 (exponential rate for STS); and the degree barrier F275, which no method of items 91-95 crosses: every bound obtained loses a factor exponential in the degree in the exponent.
+
+### 399.4 Item 96 (rounds 1535-1544)
+(a) C1420 for s = 4 by a random-matrix argument on the DET-ENTRY matrix; (b) C1418 starting from product configurations and STS; (c) a precise C1419; (d) write-up maintenance. Next pequalnp recheck in round 1544.
+
+### 399.5 Referee self-criticism
+1. Item 95 produced strong statements for specific families (triangle, STS, 4-clique numerically) but no proof for general cubics.
+2. The degree barrier F275 has not been addressed by any new idea; all degree-d bounds remain of the form (functional)^(2^(2-d)).
+3. Several key constants (phi(5), TRI-QUAD) are computed in floating point and should be rechecked in exact arithmetic by the auditor.
+

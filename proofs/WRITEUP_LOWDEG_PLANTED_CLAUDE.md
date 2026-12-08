@@ -136,3 +136,34 @@ No statement here concerns circuit lower bounds directly; the conditional AC0[pa
 R511 (ii) -> CUBIC-BIAS -> PLANT-BIAS, DECOMP (with R559) -> MULTI-STAR -> 4.7.
 R534 (invertible case) -> GOOD-EDGE -> MIXED-PIVOT -> Corollary 3.3 -> (with R503) Q-BIAS -> (with R501, R506) QUAD-THM.
 VDC2 and SUBSPACE are proved here in full and depend only on Lemma 2.1.
+
+
+## 7. Sparse coupling (rounds 1530-1532; R573, R574, R575) [PA]
+
+### 7.1 Lemma COUPLING-D (R573)
+For p <= 1/2, q = 2p and every polynomial P: bias_p(P) = E_S bias_unif(P_S), where S is a q-random set of coordinates and P_S is P with the coordinates outside S set to 0 (write x = y AND z, y uniform, z ~ Bernoulli(q)). Planted: bias(P_K) = E_S bias_unif(P_(K,S)), P_(K,S) = P with E(K) set to 1 and the coordinates outside S cup E(K) set to 0; its top-degree part consists of the monomials of P inside S' = S - E(K).
+
+### 7.2 Theorem SPARSE-VDC (R574)
+For P of degree d >= 2, h_1, ..., h_(d-2) iid uniform subsets of S, M the alternating matrix of the quadratic part of D_(h_1)...D_(h_(d-2)) P:
+  |bias_p P|^(2^(d-2)) <= E 2^(-rank M[S, S]/2),   E_K |bias P_K|^(2^(d-2)) <= E 2^(-rank M[S', S']/2).
+Proof: Jensen, then iterated uniform van der Corput on F2^S and the Dickson bound 2^(-rank/2) for a quadratic under the uniform measure. Base 2^(-1/2) per unit of rank and no planted conditioning loss (compare 4.4). For degree d the entries are M(e, f) = sum over monomials C containing e, f of det_F2 [h_j(g)] (g in C - {e, f}) (DET-ENTRY, R576).
+
+### 7.3 Corollary TRI-GROUP (R574)
+Partition V - K into floor((n - k)/5) groups of 5 vertices; the principal block is block diagonal over groups (a triangle cannot contain edges inside two different groups), the blocks are independent, and the exact K_5 value is phi(5) = 0.923893 (enumeration of 3^10 states; phi(3) = 0.991324, phi(4) = 0.967395). Hence
+  adv(t) <= 0.923893^(floor((n - k)/5)/2),   adv(t) <= 0.1 for n - k >= 295,   <= 0.01 for n - k >= 585.
+
+### 7.4 Lemma RANDOM-RANK and Theorem TRI-QUAD (R575)
+RANDOM-RANK: an r x c matrix with iid Bernoulli(p) entries has P(rank < t) <= 2^r (1 - p)^((c - t)(r - t)).
+TRI-QUAD: split V - K into A, B1, B2 of size w = floor((n - k)/3); rows va (v in A, a in B1, va in h), columns ac (a in B1, c in B2, ac in S'); the submatrix is block diagonal over a with blocks H[R_a, L_a] of the iid Bernoulli(p) matrix H = (h_vc). Conditioning on H, a Markov step, Chernoff and RANDOM-RANK give, with r = ceil(pw/2), c = ceil(pw), t = floor(r/2), gamma > 0:
+  E 2^(-rank/2) <= exp(gamma w + r ln 2 - (c - t)(r - t) ln(1/(1 - p))) + (e^(-pw/8) + e^(-pw/4) + e^(-gamma w) + 2^(-t/2))^w,
+so adv(t) <= exp(-(2.77e-5 - o(1)) (n - k)^2); this is better than TRI-GROUP from n - k = 560.
+
+### 7.5 Updated status
+| item | status |
+|---|---|
+| triangle parity | adv <= 0.1 for n - k >= 295 (TRI-GROUP); exp(-Omega((n - k)^2)) (TRI-QUAD) |
+| bounded-r3 cubics | covered by LOW-R3 + QUAD-THM (R573) |
+| general cubics | reduced to the sparse inverse statement C1418 (or the product-configuration witness C1419) |
+| s-clique parity, fixed s >= 4 | numerically exp(-Theta(n^2)) (R576), C1420 open; block arguments fail (F281) |
+| degree n^(c delta) | F275: the exponent 2^(2-d) limits these methods to d = O(log N) |
+
