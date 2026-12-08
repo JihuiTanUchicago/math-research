@@ -3626,3 +3626,107 @@ for s-balanced certificates).
 A later pass should look at: Sections 301 to 305 (R483 PIECES: does it use the cut Q_s(K) and the min of R482 (iii);
 R484 ANCHOR: 'anchor recursion would give n^(k/4)'; R485, R486: the literature claims about Rossman and
 Cavalar-Kumar-Rossman need a human check against the papers).
+
+
+## Audit pass 2026-12-08 (run 109): Sections 301 to 305 (rounds 1440 to 1444)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 7314a83 (the five sections were added in rounds
+1440 to 1444). Scope: Section 301 (R483 PIECES, F233, C1362), 302 (R484 ANCHOR, F234, C1363), 303 (R485 CAL, F235),
+304 (R486 SLICE-RECORD, F236), 305 (R487 SLICE-BREAK). Read completely; Section 298 (R480, with the run 108 notes)
+re-read for the interface. Not checked: the conjectures C1362, C1363 beyond their statements; the Berkowitz slice
+theorem quoted in R486 (i); the heuristic overlap estimate in R487 (iii); the second half of Rossman's paper and
+the proofs of the cited papers (statements only, through one fetch).
+
+### Findings
+
+R483 PIECES
+- (i) weighted averaging: OK (it is R480 (iv) with the union bound over pieces; inherits the cut hypothesis).
+- (ii) ERROR. The bound P[g off in X] <= (1 + D_core) exp(-N p^(C(c,2)) q) mixes a second-moment factor with a
+  Poisson exponent and is not a theorem. Counterexample with D_core the true Janson ratio: all 20 triangles on 6
+  vertices (c = 3, q = 1): exact P[no triangle] exceeds the display at p = 0.7, 0.8, 0.9 (part C of the script).
+  Asymptotically P[g off] >= (1-p)^(C(n,2)) while the display is exp(-Theta(n^3 p^3)): violated for n >= 157 /
+  168 / 175 at the three densities of the section. Also: dependence through petals is not in D_core; q >= 1/2 does
+  not follow from mu_pet >= 2 and Sigma <= 1/2.
+  Repair (complete proof). Partition A_g into pieces with cores C_i, c_i >= 1; m_i = sum_(U in piece i)
+  p^(C(|U|,2) - C(c_i,2)) >= m0; D = Delta/mu for the whole family. (1) g in Q(K) implies the node union U is in
+  A_g and inside K, so K contains some C_i: P_K <= sum_i [k]_(c_i)/[n]_(c_i) = sum_i N*_(c_i) y_i,
+  y_i = p^(C(c_i,2)). (2) mu = sum_i y_i m_i >= m0 Y, Y = sum y_i. (3) g off in X implies no member is a clique in
+  X; Janson: P <= exp(-mu^2/(2(mu + Delta))) = exp(-mu/(2(1 + D))). (4) cost <= max_i N*_(c_i) * Y exp(-m0 Y/(2(1+D)))
+  <= 2(1 + D) max_i N*_(c_i)/(e m0), since t exp(-a t) <= 1/(e a). Tested exactly (part D: 1600 cases on 6 vertices,
+  c in {1,2}, u in {3,4}, k in {4,5}, four densities; largest cost/bound 0.302).
+- (iii), (iv): constant e q/(1 + D_core) becomes e m0/(2(1 + D)); table reproduced (part A). N*_c is decreasing
+  only for c below about k/2.
+- F233: consistent with 1/N*_2 = n^1.79 .. 1.98; it is a statement about the reach of the argument. OK.
+
+R484 ANCHOR
+- (i) GAP, repaired by hypothesis: counterexample in part E. (ii) inherits R483; max over core sizes.
+- (iii) F234: OK. (iv) arithmetic reproduced (part B); heuristic, not a proof (stated by the author).
+
+R485 CAL, R486 SLICE-RECORD (literature; pages read on 2026-12-08)
+- Rossman, monokclq.pdf: Theorem 1.2 'Monotone circuits of size O(n^(k/4)) cannot solve k-Clique w.h.p. on both
+  G(n, p) and G(n, p+)', p+ = p + p^(1 + 1/k^2); 'Let k be a fixed but arbitrary integer >= 3'; Theorem 1.3 upper
+  bound n^(k/4 + O(1)), depth 3k, for all q; single-threshold value conjectured. So: constant k, computing
+  k-Clique on G(n,p) (not planted detection), two thresholds. MINOR (scope of R485 (i)).
+- Cavalar-Kumar-Rossman (arXiv 2012.03883): worst-case size of CLIQUE, n^(Omega(k)), k <= n^(1/3 - o(1)). Does not
+  cover average-case detectors. MINOR (attribution in Section 304 (1)).
+- Blasiok-Meierhofer (arXiv 2501.09545): Theorem 1.3: G(n, n^(-2/(alpha-1))) versus a random isolated beta-clique,
+  error 1/3, size >= n^(Omega(delta^2 alpha)) for alpha beta < n^(1 - delta)/log n. This is the reference that
+  covers the planted setting at k = ln n. Venue CCC 2025 taken from the DROPS identifier LIPIcs.CCC.2025.4, not
+  from the text of the paper.
+- R486 (2) (use of monotonicity): consistent with the sections audited in runs 104 to 108. OK.
+
+R487 SLICE-BREAK
+- (i) OK (L_e = NOT x_e on the slice; shift formula rederived: -C(k,2)(M - m)/(m(M - C(k,2)))); (ii) OK, counts
+  reproduced; two MINOR wordings. (iii) MINOR: P[detected] = 0 for slice circuits, so the argument stops at the
+  Setting of R480, before the step named in the section. (iv) OK as a description.
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1440_r1444_pieces_anchor_slice.py (about 2 s). Output:
+
+```
+A. Table R483 (iv): exponent x = log_n(1/N*_c), N*_c = [k]_c/([n]_c p^C(c,2)), p from C(n,k)p^C(k,2)=1
+ bits 64 k 44 p 0.145 c [1, 2, 3, 4, 7] x [0.91, 1.79, 2.62, 3.4, 5.5] | N*_c decreasing for c < 23 (k/2 = 22.0)
+ bits 256 k 177 p 0.140 c [1, 2, 3, 4, 13] x [0.97, 1.93, 2.88, 3.82, 11.76] | N*_c decreasing for c < 89 (k/2 = 88.5)
+ bits 1024 k 710 p 0.137 c [1, 2, 3, 4, 27] x [0.99, 1.98, 2.96, 3.95, 25.77] | N*_c decreasing for c < 356 (k/2 = 355.0)
+B. Table R484 (iv): anchor recursion
+ bits 64 k 44 steps 11 x 10.69 k/4 = 11.00 first step exponent 1.83
+ bits 256 k 177 steps 44 x 43.60 k/4 = 44.25 first step exponent 1.94
+ bits 1024 k 710 steps 178 x 176.51 k/4 = 177.50 first step exponent 1.98
+C. PIECES (ii): is P[no member clique] <= (1 + D_core) exp(-N p^C(c,2) q) ?  cores = all triangles (c = 3, empty petals, q = 1)
+ triangle-free labelled graphs on 6 vertices: 5789 (known value 5789)
+  p=0.30 exact P[off]=6.4608e-01  claimed (1+D)exp(-mu)=1.0548e+00 ok | safe Janson exp(-mu/(2(1+D)))=8.6142e-01 ok
+  p=0.50 exact P[off]=1.7667e-01  claimed (1+D)exp(-mu)=2.6678e-01 ok | safe Janson exp(-mu/(2(1+D)))=6.8071e-01 ok
+  p=0.70 exact P[off]=1.1123e-02  claimed (1+D)exp(-mu)=5.6746e-03 VIOLATED | safe Janson exp(-mu/(2(1+D)))=5.3046e-01 ok
+  p=0.80 exact P[off]=9.4500e-04  claimed (1+D)exp(-mu)=2.4142e-04 VIOLATED | safe Janson exp(-mu/(2(1+D)))=4.6889e-01 ok
+  p=0.90 exact P[off]=1.2492e-05  claimed (1+D)exp(-mu)=3.8596e-06 VIOLATED | safe Janson exp(-mu/(2(1+D)))=4.1504e-01 ok
+  p=0.95 exact P[off]=1.7328e-07  claimed (1+D)exp(-mu)=3.2587e-07 ok | safe Janson exp(-mu/(2(1+D)))=3.9069e-01 ok
+ asymptotic form at the section's densities: P[off] >= (1-p)^C(n,2) (empty graph); least n with (1+D)exp(-C(n,3)p^3) < (1-p)^C(n,2):
+  p=0.145 n=157
+  p=0.140 n=168
+  p=0.137 n=175
+D. Repaired PIECES: cost = P_K[K contains a member] * P[no member clique] <= 2(1+D)/(e m0) * max_i N*_(c_i), exact test, 6 vertices
+ 1600 exact tests, no violation; largest cost/bound = 0.302
+E. ANCHOR (i): window-anchored families do not give an anchored AND (s = 2, window [2,4] for g1; h window [4,8])
+ every set of size 2..4 accepted by g1 contains {1,2}: True ( 16 sets )
+ h accepts the clique on {3,4,5,6,7} (size 5 in [4,8]): True ; it contains {1,2,3,4}: False
+F. SLICE-BREAK (i),(ii): shift and certificate counts; C'(E(K)) for a slice circuit
+  n=1000 k=6 1-m/M=0.864667 rel.shift=-1.92e-04 log_n C(M-1,m)=2.866e+04 ; an m-edge set can live on 369 vertices = 0.369 n
+  n=1e+06 k=13 1-m/M=0.864665 rel.shift=-9.97e-10 log_n C(M-1,m)=1.435e+10 ; an m-edge set can live on 367880 vertices = 0.368 n
+  n=1e+12 k=27 1-m/M=0.864665 rel.shift=-4.49e-21 log_n C(M-1,m)=7.173e+21 ; an m-edge set can live on 367879441172 vertices = 0.368 n
+  below the slice every threshold literal T_m(x_-e) is 0: on the input E(K) (C(k,2) < m edges) C' equals the circuit with all negated literals set to 0
+```
+
+Author scripts r1440_anchor.py, r1441_anchor_rec.py, r1444_slice.py need mpmath (not installed); their tables were
+recomputed independently in parts A, B, F.
+
+### Verdict
+
+R483 (ii): ERROR in the displayed bound; second AI audit: gap repaired (new constant, D of the whole family), still
+conditional on the cut hypothesis of R480 (OPEN GAP of run 108). R484 (i): second AI audit: gap repaired (hypothesis
+added). R485, R486: literature scope corrected, conclusions F235, F236 unchanged. R487: second AI audit: no gap
+found (three MINOR).
+
+A later pass should look at: Sections 306 to 310 (R488 onward: mixed certificates under G(n,m), theta_F, Janson on
+the slice, 'C1368 vacuous'); whether later sections quote the constant 1/(e q) of R483 or Rossman's theorem for
+k = ln n.
