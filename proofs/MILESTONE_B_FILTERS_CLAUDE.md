@@ -16244,3 +16244,27 @@ F319: row-block independence (R611) and the column factorization (R613) fail for
 2. The leakage count is from one random instance at m = 4.
 3. Conditioning on h2, h3, h4 discards their randomness, which may be needed (the coefficients W_ad are themselves random through h2, h3, h4 and can vanish).
 
+
+
+## Section 445 (round 1580, item 100 round 6/10): free-set designs for the 5-clique flattening; apex leakage is intrinsic (F320); C1457
+
+Status: PENDING AUDIT.
+
+### 445.1 Computation (experiments/s41/r1580_design.py)
+For a free set given by cross-edge classes between left parts A, B and right parts C, D, E (all other edges fixed), the number of free edges of a 5-set of part-type (alpha, beta, gamma, delta, eps) is the sum over free classes XY of |T cap X| |T cap Y|.
+| design (free classes) | maximal degree | number of part-types attaining it | example types |
+|---|---|---|---|
+| all cross: AC, AD, AE, BC, BD, BE | 6 | 54 | (1,1,1,1,1), (2,0,0,0,3), (0,3,2,0,0) |
+| ad and bc fixed: AC, BD, AE, BE | 6 | 17 | (1,1,0,0,3), (2,0,1,0,2), (3,0,2,0,0) |
+| ad, bc, ae fixed: AC, BD, BE, AD, BC | 6 | 33 | (1,1,1,1,0), (0,2,0,0,3) |
+| no E edges: AC, AD, BC, BD | 6 | 24 | (1,1,1,2,0), (2,0,3,0,0) |
+In every design the degree-6 part is the sum over all K_(2,3) and K_(3,2) configurations of the free bipartite graph (weighted by the fixed edges), so the flattening always contains sums over apex vertices on the larger side.
+
+### 445.2 F320 and C1457
+F320: the cross support of the h1-coefficients (R622) cannot be removed by choosing free edge classes. C1457: a triangular column factorization: order the pairs (a,d) (e.g. lexicographically in (a, d)) and reveal h1-bits in this order; the leakage of h1(ad) lies in row block a and column block d; if the dual count conditions are processed block by block in the same order, each new block (a,d) sees its own bit as fresh while the leakage only modifies blocks whose conditions are processed later, which is compatible with a sequential (martingale) product bound. C1457 implies C1456 and, with AFFINE-EXP-MOMENT and degree-6 SPARSE-VDC, the 5-clique parity bound exp(-c n^2).
+
+### 445.3 Referee self-criticism
+1. The design table is a finite enumeration over part-types; it shows that no class-level design isolates the 4-cycle-plus-apex type, but finer designs (free sets depending on individual vertices, e.g. via the fixed graphs) are not excluded.
+2. C1457 is a heuristic plan; the leakage of a bit into blocks processed later changes their conditions, and it is not yet clear that the product bound survives.
+3. No new bound was proved this round; the round contributes a negative design result (F320) and a plan.
+

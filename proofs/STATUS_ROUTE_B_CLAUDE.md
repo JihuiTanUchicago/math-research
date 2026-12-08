@@ -3803,3 +3803,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1578 (topic check): item 100 (b). The end-to-end Monte Carlo shows the m^2 scaling of the 4-clique CYCLE-FLAT exponent, and FIVE-FLAT identifies the 5-clique flattening as a 4-cycle with an apex; the chain R612-R620 must be adapted by conditioning on three of the four directions (F318, C1455).
 
 - Round 1579 (topic check): item 100 (b). For the 5-clique parity the exponential-moment identity survives in a general affine form (R622 (i)), but the coefficient matrices of the free bits are cross-supported (R622 (ii)), which breaks the row-block independence used for s = 4 (F319); the target is the cross-supported dual count C1456.
+
+- Round 1580 (topic check): item 100 (b). The design computation shows that apex leakage in the 5-clique flattening is intrinsic (F320), so the s = 5 case requires a triangular or otherwise leakage-tolerant version of the column factorization (C1457); the next rounds switch to the general cubic split (item (c)) before the write-up.

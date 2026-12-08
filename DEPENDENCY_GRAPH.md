@@ -1096,3 +1096,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1577: row independence of Lambda + column independence of K + rank of X -> R620 BILINEAR-LIGHT -> C1453 (C1452 for all p in (0, 1/2]) -> C1451 -> C1449 -> C1448 -> C1442 -> C1420 (s = 4) for all fixed p, incl. p = e^-2, null and planted
 - Round 1578: R621 (end-to-end Monte Carlo consistent with exp(-c m^2) for CYCLE-FLAT; FIVE-FLAT top-degree identification for the 5-clique parity: 4-cycle plus apex network) -> C1454 restated as C1455 (rank of the apex flattening)
 - Round 1579: R622 AFFINE-EXP-MOMENT (general form of R612) + CROSS-SUPPORT of the h1-coefficients of F5 -> C1456 (cross-supported dual count); F319 (row-block independence lost for s = 5)
+- Round 1580: design computation for the 5-clique free set -> F320 (apex sums intrinsic for every bipartite free set); C1456 stays the target, with C1457 (cross-supported dual count with a triangular order of the bits)
