@@ -1442,3 +1442,6 @@ False: the chain detector's tree has a single first discarded union, so P[all sm
 
 
 ## Note (round 1432): none new; candidate-rich leaves handled by Lemma CAND (R475) up to the pair-moment condition C1355.
+
+
+## Note (round 1433): none new; the X-side term is isolated as C1356 (R476).

@@ -11585,3 +11585,30 @@ Self-critique:
 1. (iv) moves the on-in-X leaves into the X-side part of the error budget, which F228 showed cannot be charged per gate; whether X-side errors along the canonical tree are controlled was not shown.
 2. The condition E[C(N(K),2)] <= mu^(1-epsilon) can fail for leaves whose terms cluster (many terms sharing l - 1 vertices), and such clusters are exactly sunflower-like families that plucking produces.
 3. (ii) needs mu >= 1; leaves with mu < 1 have E[N(K)] < N* << 1 and contribute through (i) directly, which was not combined into one inequality.
+
+
+## Section 294 (round 1433, item 85 round 9/10): Lemma XS: an inside-K first discarded union is X-side with probability at most p^(C(L2-2,2)+3) (10^(-162)..10^(-53619)); choosing the canonical tree from E(K) alone makes it independent of X, and the remaining X-side term is E[sum over tree gates of q_g] (R476, C1356)
+
+Lemma XS (R476, proved).
+(i) Inside-K X-side errors. Let (T_1, T_2) be a first discarded union inside K on the canonical tree (single candidates, exact core). Its pair is present in X only if H = E(T_1) cup E(T_2) is inside X, probability p^|E(H)|. With |T_1 cup T_2| = L2 + 1 and terms of size >= 3, |E(H)| >= C(L2 - 2, 2) + 3 (minimum at a clique of size L2 - 2 plus a disjoint triangle). Exact values at threshold density, k = ln n, L2 = k/2 (experiments/s41/r1433_xside.py):
+
+| n | k | L2 | min |E(H)| | log10 p^|E(H)| |
+|---|---|---|---|---|
+| 2^64 | 44 | 22 | 193 | -161.9 |
+| 2^256 | 177 | 88 | 3658 | -3127.6 |
+| 2^1024 | 710 | 355 | 62131 | -53619.1 |
+
+(ii) Independence of the tree. If the circuit accepts the bare clique on K (exact core), choose the canonical tree T(K) by evaluating C on the graph E(K) alone (at OR gates take the first child true on E(K)). T(K) is a certificate of C at Y (E(K) is inside Y) and it depends only on K, hence it is independent of X.
+(iii) X-side errors through terms outside K. A tree gate g may have D_g(X) = 1 because of X-present terms of its inputs that are not inside K; then its error is X-side and its inside-K union is not counted as Razborov size. By (ii), P[some gate of T(K) has D_g(X) = 1] <= E_K[sum over g in T(K) of q_g], q_g = P[D_g(X) = 1] (the null-side negative-error rate of g), because K and X are independent.
+(iv) Combined bound. Under C1353 (a) (exact cores) and C1355 (pair-moment condition on leaves), the Razborov share on T(K) is at least
+1 - 3p^2 - n^(-Omega(1)) - p^(C(L2-2,2)+3) - E_K[sum over g in T(K) of q_g].
+Only gates of T(K) whose inputs carry X-present terms contribute to the last term; gates above the first discarded unions have empty inside-K approximators, so they contribute only through terms outside K.
+
+C1356 (refines C1355). For approximated circuits of size S <= n^(O(log n)) detecting with advantage adv at threshold density, E_K[sum over g in T(K) of q_g] <= 1/2: the null-side negative-error rates of the gates on the certificate of a random planted clique sum to less than 1/2. Together with (iv), R474, R475 and R464 this would give S >= n^(0.44 k - o(k)) at k = ln n.
+
+Bearing on P vs NP. Partial: the inside-K X-side errors are astronomically rare, and choosing the certificate from the planted clique alone makes the remaining X-side term an average of null-side error rates over a random certificate; the whole planted-clique lower bound on this route is now conditional on C1356 together with the hypotheses of R466 and R473.
+
+Self-critique:
+1. q_g can be of constant order for gates whose inputs carry many X-present terms (CAP-type gates); C1356 then needs the certificate T(K) to avoid such gates for most K, which is not argued.
+2. The choice of T(K) on E(K) alone may pick OR children that are true on E(K) but whose subcircuits behave differently from the canonical tree used in Sections 282-292; the earlier data were taken with the Y-based tree.
+3. The combined bound (iv) adds error terms from different lemmas proved under different hypotheses (exact cores, extensions outside K, single or few candidates); their joint validity was not checked case by case.

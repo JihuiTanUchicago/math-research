@@ -949,3 +949,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1430: R472 + second moment -> R473 (CORE): certificate overlap removed by core grouping; core family weakly overlapping at threshold density; C1353 (a) proved under the extension hypothesis, (b) = tree share (R468, R469 for natural trees).
 - Round 1431: R468-R470 -> R474 (ONE): C1353 (b) proved for single-candidate trees with constant 1 - 3p^2; F232; C1354 (multiple candidates) remains.
 - Round 1432: R474 + second moment + independence of N(K) and X -> R475 (CAND): candidate-rich leaves are on in X; C1355 (pair-moment condition per leaf) + R474 -> share >= 1 - 3p^2 - n^(-Omega(1)).
+- Round 1433: R474 + R475 + independence of T(K) and X -> R476 (XS): inside-K X-side negligible; remaining term E_K[sum q_g] (C1356) + R464 -> S >= n^(0.44 k - o(k)) (conditional).

@@ -3452,3 +3452,6 @@ Topic check: every certificate of the planted clique contains at least one place
 
 ## Round 1432 (item 85, round 8/10)
 Topic check: an input piece that offers even one candidate term inside a random planted clique must have so many terms that it is already on in the null graph except with probability about 10^(-50) or less (R475). So candidate-rich pieces cannot create the cheap switches that would avoid Razborov-size errors, up to a pair-moment condition (C1355); the X-side errors along the certificate remain the open point.
+
+## Round 1433 (item 85, round 9/10)
+Topic check: approximation errors inside the planted clique that are already present in the null graph are astronomically rare (below 10^(-162) at n = 2^64), and choosing the certificate from the planted clique alone makes it independent of the background (R476). The route's lower bound is now conditional on one null-side statement: the negative-error rates of the gates on a random clique's certificate sum to less than 1/2 (C1356).
