@@ -1049,3 +1049,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1579: no new external references.
 
 - Round 1580: no new external references.
+
+- Round 1581: the analytic rank of a trilinear form (the quantity -log2 P(T(x, y, .) = 0)) is the notion introduced by Gowers and Wolf in their work on higher-order Fourier analysis over finite fields; we use only its definition.

@@ -3805,3 +3805,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1579 (topic check): item 100 (b). For the 5-clique parity the exponential-moment identity survives in a general affine form (R622 (i)), but the coefficient matrices of the free bits are cross-supported (R622 (ii)), which breaks the row-block independence used for s = 4 (F319); the target is the cross-supported dual count C1456.
 
 - Round 1580 (topic check): item 100 (b). The design computation shows that apex leakage in the 5-clique flattening is intrinsic (F320), so the s = 5 case requires a triangular or otherwise leakage-tolerant version of the column factorization (C1457); the next rounds switch to the general cubic split (item (c)) before the write-up.
+
+- Round 1581 (topic check): item 100 (c). R623 recasts branch II of the cubic split as inheritance of analytic rank under random coordinate restriction (C1458), linking it to the inheritance core, and adds random product cubics to branch II; F321 records why the inheritance must exclude sparse parts.

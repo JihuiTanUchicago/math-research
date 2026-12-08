@@ -16268,3 +16268,28 @@ F320: the cross support of the h1-coefficients (R622) cannot be removed by choos
 2. C1457 is a heuristic plan; the leakage of a bit into blocks processed later changes their conditions, and it is not yet clear that the product bound survives.
 3. No new bound was proved this round; the round contributes a negative design result (F320) and a plan.
 
+
+
+## Section 446 (round 1581, item 100 round 7/10): restricted analytic rank (R623 (i)); random product cubics in branch II (R623 (ii)); C1458; F321
+
+Status: PENDING AUDIT.
+
+### 446.1 Lemma RESTRICTED-ARANK (proved)
+Let P be a cubic with symmetric trilinear form T (T(x, y, e_g) = x^T Q_g y, Q_g the link matrix of g). For S a set of coordinates and h uniform in F2^S, M_h[S,S] = sum over g in S of h_g Q_g[S,S] is affine in the independent bits h_g, and AFFINE-EXP-MOMENT (R622) gives
+  E_h 2^(-rank M_h[S,S]) = P_(x, y in F2^S)(x^T Q_g y = 0 for all g in S) = 2^(-arank_S(T)),
+the analytic rank of T with all three arguments restricted to S. SPARSE-VDC (R574) and Cauchy-Schwarz then give
+  |bias_p P|^4 <= (E_(S,h) 2^(-rank M_h[S,S]/2))^2 <= E_S 2^(-arank_S(T)),
+with S q-random (planted: S - E(K)).
+Exact check (experiments/s41/r1581_cubic.py, part 1): 30 random cubics (N = 4..7, density 0.4), S random; both sides by enumeration over h and over (x, y); equal in all.
+
+### 446.2 Theorem PRODUCT-CUBIC (proved)
+P = sum over (a, b, c) of M1[a,b] M2[b,c] x_a y_b z_c plus any lower-degree part, on parts X, Y, Z of size m (N = 3m), with M1, M2 iid Bernoulli(rho) matrices. Block formula: for h in F2^S, the X_S x Y_S block of M_h is (M1[a,b] w_b) with w = M2[Y_S, Z_S] h_Z (exact check: 171 entries, part 2). Typical (M1, M2): all submatrices of M1 and of M2 with at least eps m rows and columns have rank >= c eps m (RANDOM-RANK with a union over at most 4^m row/column sets; failure exp(-c m^2)); this holds simultaneously for every S. For S with |X_S|, |Y_S|, |Z_S| >= q m/2 (failure exp(-c m)), M2[Y_S, Z_S] has rank r >= c q m, w is uniform on its column space, and P(|supp w| < eps m) <= |Ball(eps m)| 2^(-r) <= 2^(-c m) for small eps; otherwise rank M_h[S,S] >= rank M1[X_S, supp w] >= c eps m. Hence E_(S,h) 2^(-rank/2) <= exp(-c m) and |bias_p P| <= exp(-c N) for all (M1, M2) outside probability exp(-c m^2), null and planted (the planted deletion of C(k,2) = o(m) coordinates does not affect the sizes). P has partition rank <= m = N/3 (P = sum_b y_b L_b(x) L1_b(z)) and correlated monomials, so it is not covered by R601.
+
+### 446.3 C1458 and F321
+C1458: analytic rank inherited under q-random coordinate restriction for cubics after removal of the combinatorial part; this is branch II of C1440/C1441 and the analytic-rank form of the inheritance core C1436/C1437. F321: without removing sparse parts the inheritance fails (diagonal terms survive at rate q^3 with single-exponential tails).
+
+### 446.4 Referee self-criticism
+1. RESTRICTED-ARANK is a reformulation; its value is conceptual (it names the quantity in branch II).
+2. PRODUCT-CUBIC is again a random-design family; its structured monomials make it different from R601, but it does not address deterministic cubics beyond R609-R610.
+3. C1458 is stated loosely (the exact rate and the removal of the combinatorial part need to be made precise); F321 shows that the loose form is false without that removal.
+
