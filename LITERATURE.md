@@ -799,3 +799,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1454: B. Rossman, On the constant-depth complexity of k-clique (STOC 2008; n^(k/4) for AC0), context for item 88; Razborov-Smolensky approximation of AC0[p] by low-degree polynomials (Razborov 1987, Smolensky 1987).
 
 - Round 1455: no new references (R498 uses exact hypergeometric character sums); the real low-degree heuristic for planted clique is recorded as context only.
+
+- Round 1456 (web search): B. Rossman, On the constant-depth complexity of k-clique (STOC 2008) and Amano's matching AC0 upper bound; Y. Chen, J. Flum, Some lower bounds in parameterized AC0 (MFCS 2016; AC0 cannot distinguish a random graph from one with a planted clique of any size); On optimal distinguishers for Planted Clique (arXiv 2505.01990; low-degree advantage about k^2/(sqrt(2) n)); J. Mardia, K. A. Verchand, A. S. Wein, Low-degree phase transitions for detecting a planted clique in sublinear time (arXiv 2402.05451); Hirahara-Shimizu random self-reductions for planted clique (cited there).

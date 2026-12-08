@@ -3521,3 +3521,6 @@ Topic check: item 87 is closed: on the slice, the rebuilt cut argument costs onl
 
 ## Round 1455 (item 88, round 1/10)
 Topic check: R498 computes the exact GF(2) character biases of the planted slice (polynomially small, zero for single edges) and shows that the clique-count parity is a GF(2) polynomial of degree C(k,2) with advantage about 1, so the degree route fails at k = Theta(log n) (F242). Item 88 is redirected to k = n^delta, where a degree bound below C(k,2) would give exponential-type AC0[parity] bounds (C1373).
+
+## Round 1456 (item 88, round 2/10)
+Topic check: R499 finds no low-degree GF(2) distinguisher at k = n^delta among stars and degree-bit parities, while the effective tests have GF(2) degree of order sqrt(n) or C(k,2). AC0 lower bounds for planted clique of any size are known (Rossman; Chen-Flum), and no AC0[parity] result was found, so C1373 remains the target.

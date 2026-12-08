@@ -1526,3 +1526,6 @@ Shrinking to random induced subgraphs needs subinstances of size n >= (cN/K) ln 
 
 ## F242 (round 1455): GF(2) low-degree correlation for planted clique at k = Theta(log n) (C1372)
 The parity of the number of k-cliques is a GF(2) polynomial of degree C(k,2) = Theta((log n)^2) with advantage about 1 on the planted slice, so a Razborov-Smolensky argument can give at most exp((log n)^(2/O(h))) for depth h. Lesson: at logarithmic clique size the exact algorithm has low degree; degree methods need k = n^(Omega(1)). Section 316; R498.
+
+
+## Note (round 1456): no F-entry; degree-bit parities (GF(2) degree 2^j) were tested as low-degree distinguishers at k = n^delta and showed no advantage (R499). Section 317.
