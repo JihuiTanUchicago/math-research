@@ -4845,3 +4845,39 @@ Sections 397 and 398: second AI audit: no gap found in R575 (TRI-QUAD, RANDOM-RA
 of conjecture C1420 was false in the planted case for small n - k and is corrected by annotation. A later pass
 should look at: Section 399 (summary R577) together with Section 7 of proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md,
 Section 400 K4-STAR (R578: Lemma CONDITION, PARTIAL-VDC, RANDOM-RANK-MASKED), Section 401 K4-PLANE.
+
+## Audit pass 2026-12-08, run 120, second unit: Section 400 (round 1535: R578 K4-STAR, C1421)
+
+Audited version: Section 400 as of commit 2e9dffd (HEAD of the research session at audit time), read completely.
+
+### Findings by statement
+
+- 400.1 CONDITION. OK. 400.2 PARTIAL-VDC. OK (Cauchy-Schwarz on the average over z_U). Test Z2.
+- 400.3 RANDOM-RANK-MASKED. OK. Test Z3 (exact).
+- 400.4 K4-STAR. OK. Steps 1 to 5 and the seven-term bound checked one by one (list in the annotation): degree 3 in
+  the star variables, coefficients Gamma iid Bernoulli(p) on edges disjoint from the star, block entry
+  Gamma_ab kappa(a, b), independence of mask and kappa, law of kappa(a, .) given X_a, stochastic domination in the
+  size events, choice of rows and columns independent of the mask, Jensen. Test Z1 (brute force).
+  Remark recorded: a bound obtained with parts of size w' is valid for all larger n - k.
+- 400.5 table. Reproduced without scipy. MINOR: first n - k with bound <= 0.1 on the author's grid is 3688, not 3718.
+- 400.6 C1421. Conjecture, not tested.
+
+### Tests
+
+python3 audits/scripts/audit_r1535_k4star.py   (2 min)
+    Z1 conditioned 4-clique parity: violations 0 in 150 samples (nonzero block entries seen: 27 )
+    Z2 PARTIAL-VDC: |bias|^2 <= E_hC |bias D_h F| <= E_hC 2^(-rank/2) in all 60 cases; max ratio 0.2000
+    Z3 RANDOM-RANK-MASKED exact: holds in all 156 cases, max ratio 0.1231
+    Z4 n-k= 2000 w= 666 pi1=0.234 terms 1e-17 0.007 0.00053 0.043 0.003 3.1e-20 0.062 sum 0.116 adv 0.34
+    Z4 n-k= 4000 w=1333 pi1=0.397 terms 2.1e-33 1.4e-12 1.9e-06 0.003 3e-10 7.8e-193 0.00024 sum 0.0032 adv 0.0566
+    Z4 n-k= 8000 w=2666 pi1=0.484 terms 1.3e-64 4.7e-23 4.8e-11 5.5e-06 3.4e-27 0 6.6e-10 sum 5.51e-06 adv 0.00235
+    Z4 n-k=16000 w=5333 pi1=0.500 terms 1.5e-126 4.3e-44 2.9e-20 1.1e-11 3.6e-57 0 1.1e-19 sum 1.1e-11 adv 3.32e-06
+       author's grid, own tails: adv bound at 3717: 0.0940, at 3718: 0.0940; first n-k <= 0.1 in [3600, 4000]: 3688; later failures: 0
+    separate scan of w = 1150 to 1239: first w with bound <= 0.1 is 1229 (0.0989; 0.1015 at 1228), none above it fails
+Author script re-run: experiments/s41/r1535_k4star.py (2 s): output as in the text.
+
+### Verdict
+
+Section 400: second AI audit: no gap found. A later pass should look at: Section 401 K4-PLANE (R579: independence
+of the blocks glued along a projective plane, and that the conditioned polynomial is cubic), 402 KS-STAR /
+BIASED-SZ, 403 CLIQUE-PACK (Janson) / KS-GROW, 404 JOIN-PATTERN; Section 399 with WRITEUP_LOWDEG_PLANTED Section 7.

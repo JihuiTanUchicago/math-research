@@ -14530,11 +14530,17 @@ Status: PENDING AUDIT.
 ### 400.1 Lemma CONDITION (proved)
 For F on F2^(Y cup Z) under the uniform measure, |E[(-1)^F]| <= E_(y_Z) |E_(y_Y)[(-1)^(F(y_Y, y_Z))]|. (Triangle inequality.) Fixing y_Z keeps the top-degree part in y_Y equal to the monomials of F whose y_Y-degree is maximal, with coefficients that are products of fixed values.
 
+[Auditor note, run 120: OK (triangle inequality; the second sentence is used only for the star variables in 400.4, where it is checked directly).]
+
 ### 400.2 Lemma PARTIAL-VDC (proved)
 Write the free variables as z = (z_U, z_C). Then |E_z[(-1)^F]|^2 <= E_(h_C) |E_z[(-1)^(D_(h_C) F)]| with h_C uniform on F2^C (directions supported in C). Proof: E(-1)^F = E_(z_U) phi(z_U) with phi = E_(z_C)(-1)^F; |E phi|^2 <= E |phi|^2 = E_(z_U) E_(z_C, h_C) (-1)^(D_(h_C) F) = E_(h_C) E_z (-1)^(D_(h_C) F). QED.
 
+[Auditor note, run 120: OK. |E phi|^2 <= E |phi|^2 is Cauchy-Schwarz and |phi(z_U)|^2 = E_(z_C, h_C) (-1)^(F(z_U, z_C) + F(z_U, z_C + h_C)). Exact check on 60 random polynomials of degree <= 3 in 4 to 8 variables (Z2): |bias F|^2 <= E_(h_C) |bias D_(h_C) F| <= E_(h_C) 2^(-rank M_h/2) in every case, where M_h is the alternating matrix of the quadratic part of D_(h_C) F.]
+
 ### 400.3 Lemma RANDOM-RANK-MASKED (proved)
 Let M be an r x c matrix whose rows are independent, row a being supported on a set K_a with iid Bernoulli(p) entries there (p <= 1/2), and let c_1 = min_a |K_a|. Then P(rank M < t) <= 2^r (1 - p)^((c_1 - t)(r - t)). Proof: as RANDOM-RANK (Section 397.3); a row a lies in a subspace W of dimension <= t with probability at most (1 - p)^(|K_a| - t) by SUBSPACE applied inside F2^(K_a) (W cap F2^(K_a) has codimension >= |K_a| - t there). QED.
+
+[Auditor note, run 120: OK. A row supported on K_a lies in W iff it lies in W cap F2^(K_a), of dimension <= dim W <= t - 1; the rows outside the chosen set T are independent of those in T. The right side is >= 1 when c_1 < t. Exact enumeration for 18 random masks with (r, c) = (3,4), (3,5), (4,4), p in {1/2, e^(-2)}, all t (Z3): holds in all 156 cases, largest ratio 0.123.]
 
 ### 400.4 Theorem K4-STAR (proved)
 Let Q be the 4-clique parity. Fix (as a function of K) a vertex x outside K and a partition of V - K - x into A, B, C of size w = floor((n - k - 1)/3).
@@ -14547,6 +14553,8 @@ Bound. For integers r, c_0, m_0, m_1, c_1, t with pi_1 = (1 - (1 - 2p)^(m_1))/2,
   E 2^(-rank/2) <= P(Bin(w, 2p) < r) + P(Bin(w, 2p) < c_0) + P(Bin(w, 2p) < m_0) + r P(Bin(m_0, p/2) < m_1) + r P(Bin(c_0, pi_1) < c_1) + 2^r (1 - p)^((c_1 - t)(r - t)) + 2^(-t/2),
 and by Jensen adv(Q) <= (this)^(1/2) (the same bound holds for |bias Q|, K empty). Each term is exp(-Omega(w)) for fixed fractions, so adv(Q) <= exp(-Omega(n - k)). QED.
 
+[Auditor note, run 120: OK. Checked: Step 2: x is outside K, so no star edge at x lies in E(K); a 4-set contains at most three star edges, and exactly three iff it is {x, a, b, c}; the other three edges ab, ac, bc lie in V - K - x, outside E(K), so their fixed values are Gamma = (membership in S') times (uniform bit), iid Bernoulli(p), on edges disjoint from the star. Star edges to K or to the at most two left-over vertices are fixed and only change terms of degree <= 2 in z. Step 3: the quadratic part of D_h F comes from the cubic part only, entry (a, b) = Gamma_ab sum over c with h_c = 1 of Gamma_ac Gamma_bc; the rank of the full alternating matrix is at least the rank of the A_x x B_x block. Step 4: kappa on A_x x B_x involves A-C and B-C edges and h, the mask involves A-B edges: independent. Step 5: for fixed a the kappa(a, b), b in B_x, are sums of |X_a| independent Bernoulli(p) bits on distinct edges bc; rows are dependent across a, which is harmless because only a union bound over the r rows is used; pi(m) = (1 - (1 - 2p)^m)/2 is increasing in m, and Bin(M, .) with M >= m_0 (resp. c_0) dominates Bin(m_0, .) (resp. Bin(c_0, .)). The r rows and c_0 columns are the first elements of L_A, L_B (independent of the mask). Jensen: E sqrt <= sqrt E through CONDITION, the average over S and over K. Brute-force check of Steps 2 and 3 (Z1): the conditioned polynomial of the planted 4-clique parity built monomial by monomial for n = 8 to 11, k = 0 to 3: degree <= 3 in z, cubic part = induced-triangle parity of Gamma, and the A_x x B_x block of the quadratic part of D_h F equals Gamma_ab kappa(a, b): 0 violations in 150 samples. Remark: a bound proved with parts of size w' holds for every larger n - k (use parts of size w' <= floor((n - k - 1)/3)), so the displayed bound may be replaced by its minimum over w' <= w; the same remark applies to TRI-QUAD (397.5). No gap found.]
+
 ### 400.5 Numbers (experiments/s41/r1535_k4star.py; exact binomial tails, parameters optimized on a grid)
 | n - k | w | bound on E 2^(-rank/2) | bound on adv | (r, c_0, m_0, m_1, pi_1, c_1, t) |
 |---|---|---|---|---|
@@ -14556,8 +14564,12 @@ and by Jensen adv(Q) <= (this)^(1/2) (the same bound holds for |bias Q|, K empty
 | 16000 | 5333 | 1.1e-11 | 3.3e-6 | (721, 1010, 1154, 23, 0.5, 252, 126) |
 adv(4-clique parity) <= 0.1 once n - k >= 3718 (bisection; bound 0.094 there).
 
+[Auditor note, run 120: table recomputed with own binomial tails (log-gamma sums, no scipy; Z4): 0.116 / 0.34, 0.0032 / 0.0566, 5.51e-6 / 0.00235, 1.1e-11 / 3.32e-6 for the listed parameters: all confirmed. The dominant terms are 2^(-t/2) and r P(Bin(m_0, p/2) < m_1). MINOR: 3718 is not the first n - k with bound <= 0.1 on the author's grid: the bound is 0.0989 from w = 1229, n - k = 3688 (0.1015 at w = 1228), and 0.0940 at both 3717 and 3718; the bisection ran on a step function. The sentence 'adv <= 0.1 once n - k >= 3718' is true (by the remark above it holds for every n - k >= 3688).]
+
 ### 400.6 C1421 (route to C1420)
 Let Y be the edge set of a graph on V - K with girth >= 5 and about c n^(3/2) edges. Every 4 vertices span at most 3 edges of Y, so after CONDITION the 4-clique parity is cubic in y_Y, with monomials the 4-sets spanning a path P_4 or a star K_(1,3) of Y and random coefficients (products of three fixed Bernoulli(p) edges). C1421: the rank of the partial van der Corput matrix of this cubic is Omega(|Y|) outside an event of probability exp(-Omega(|Y|)), giving adv <= exp(-c n^(3/2)).
+
+[Auditor note, run 120: C1421 is a conjecture; not tested. The premise is right: a graph of girth >= 5 has at most 3 edges on any 4 vertices (4 edges on 4 vertices contain a triangle or a 4-cycle).]
 
 ### 400.7 Referee self-criticism
 1. The rate is only exp(-Omega(n)) and the threshold n - k >= 3718 is large; the numerical decay (Section 398.2) is exp(-Theta(n^2)).
@@ -14735,3 +14747,8 @@ Scope: Sections 397 and 398 read completely (R575 TRI-QUAD with the block struct
 (3) MINOR: 'TRI-QUAD beats TRI-GROUP from n - k = 560' (397.5) is not accurate: the bound is not monotone; TRI-QUAD is better for every n - k >= 621 and for some but not all values from 534 to 620. 398.4: s <= 2 (log2 n)^(1/2). 398.2: the columns ln E and E^(1/16) are small-sample estimates of a heavy-tailed mean.
 (4) Not re-run: Monte Carlo table 397.6; rows n >= 50 of 398.2. Not tested: C1419.
 Tests: audits/scripts/audit_r1532_r1533_triquad.py (Y1 to Y6, 1 s). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 120). Second AI audit of Sections 397 and 398: no gap found in R575 and in DET-ENTRY; statement of C1420 corrected.
+
+## Auditor revision (2026-12-08, second AI audit, run 120, second unit: Section 400, round 1535)
+
+Scope: Section 400 read completely (R578: Lemmas CONDITION, PARTIAL-VDC, RANDOM-RANK-MASKED, Theorem K4-STAR, table 400.5). Original text kept; 6 bracketed annotations inserted. Findings: no GAP and no ERROR; every step of K4-STAR rechecked by hand and Steps 2, 3 by brute-force polynomial algebra; table 400.5 reproduced with own binomial tails. MINOR: the threshold 3718 is valid but not the first one on the author's grid (3688). Not tested: C1421.
+Tests: audits/scripts/audit_r1535_k4star.py (Z1 to Z4, 2 min). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 120). Second AI audit of Section 400: no gap found.
