@@ -1027,3 +1027,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1568: no new external references; R611 uses only the elementary inequality rank Y + rank(Y + W) >= rank W and the repository RANDOM-RANK lemma.
 
 - Round 1569: the identity E_(x,y) (-1)^(x^T M y) = 2^(-rank M) over F2 is standard (Fourier analysis of bilinear forms); no specific reference is needed.
+
+- Round 1570: no new external references.

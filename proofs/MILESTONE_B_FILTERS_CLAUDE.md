@@ -15896,3 +15896,39 @@ C1448: for typical G_L, G_R, S (all but probability exp(-c m^2)), E_(x,y) #{Lamb
 2. The heuristic in 434.4 assumes near-independence of the q m^2 conditions for a typical Lambda; conditions sharing the bits x_(., c) or y_(., b) are correlated, and controlling these correlations uniformly over Lambda is the real content of C1448.
 3. The dual check could only be run at m = 2 because of the cost of enumeration.
 
+
+
+## Section 435 (round 1570, item 99 round 6/10): column factorization of the dual count (R613, COLUMN-FACTORIZATION); one-column target C1449; F310
+
+Status: PENDING AUDIT.
+
+### 435.1 Lemma COLUMN-FACTORIZATION (proved)
+In the dual count of R612, for fixed Lambda in F2^(S_AD) the event is: p_bc^T Lambda q_bc = 0 for all bc in S, i.e.
+  sum over a of x_(a,c) v_bc[a] = 0,  v_bc[a] = s_ac G_L[a,b] sum_d Lambda_ad y_(d,b) s_bd G_R[c,d].
+Condition on y, G_L, and the S-bits on B x D (and S_AD, which carries Lambda). For a column c, the vectors v_bc depend on the remaining randomness only through the c-masks: G_R[c,.], the S-bits s_ac (a in A) and s_bc (b in B); these are independent across c and identically distributed, and x_(.,c) is uniform and independent across c. Given the c-masks, x_(.,c) satisfies the conditions of column c with probability 2^(-r_c), r_c = dim span{v_bc : bc in S}. Hence
+  P(Lambda) = E_(y, G_L, S_BD) phi_Lambda(y)^m,  phi_Lambda(y) = E_(c-masks) 2^(-r_c).
+In particular, if phi_Lambda(y) <= 2^(-gamma m) except for y in a set of probability <= 2^(-gamma m^2), then P(Lambda) <= 2^(1 - gamma m^2). QED.
+Exact check (experiments/s41/r1570_colfactor.py): m = 2, 6 instances; both sides computed by full enumeration of x, y and all column masks with their weights; equal in every instance.
+
+### 435.2 C1449 and the reduction
+C1449: there are gamma, c > 0 such that for all Lambda outside a family of size 2^((1 - c)|S_AD|) (and typical G_L, S), phi_Lambda(y) <= 2^(-gamma m) except for y in a set of probability 2^(-gamma m^2). Then sum over Lambda of P(Lambda) <= 2^((1-c)|S_AD|) + 2^(|S_AD|) 2^(1 - gamma m^2) <= 2^((1 - c1)|S_AD|) since |S_AD| is about q m^2, which is C1448; with R612 this gives C1442 and C1420 for s = 4.
+
+### 435.3 Computation
+-log2(phi_Lambda(y))/m, Monte Carlo (8 instances of (Lambda, y, G_L, S_BD), 400 samples of column masks each):
+| p, q | m | dense Lambda (min / mean) | one-row Lambda (min / mean) |
+|---|---|---|---|
+| 0.5, 0.5 | 4 | 0.000 / 0.040 | 0.000 / 0.006 |
+| 0.5, 0.5 | 6 | 0.070 / 0.108 | 0.012 / 0.024 |
+| 0.5, 0.5 | 8 | 0.138 / 0.157 | 0.013 / 0.028 |
+| 0.5, 0.5 | 10 | 0.153 / 0.188 | 0.009 / 0.025 |
+| 0.7, 0.8 | 4 | 0.195 / 0.296 | 0.000 / 0.097 |
+| 0.7, 0.8 | 6 | 0.374 / 0.447 | 0.000 / 0.058 |
+| 0.7, 0.8 | 8 | 0.441 / 0.522 | 0.073 / 0.081 |
+| 0.7, 0.8 | 10 | 0.556 / 0.589 | 0.061 / 0.070 |
+For dense Lambda the rate grows with m, consistent with phi = 2^(-Theta(m)) and hence P(Lambda) = 2^(-Theta(m^2)); for one-row Lambda it stays bounded, the 2^(-O(m)) regime of F309, harmless because there are few such Lambda.
+
+### 435.4 Referee self-criticism
+1. COLUMN-FACTORIZATION is exact but elementary; C1449 still needs a lower-tail bound for the rank of qm structured vectors, which is where the difficulty now sits.
+2. The Monte Carlo estimates phi with 400 samples, so values of phi below about 1/400 are not resolved; the larger rates at p = 0.7 are partly lower bounds.
+3. The exceptional family in C1449 must contain all Lambda with few nonzero rows or columns and possibly low-rank Lambda; its size bound 2^((1 - c)|S_AD|) has not been checked against the actual rank profile.
+

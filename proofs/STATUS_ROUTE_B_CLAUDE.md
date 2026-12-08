@@ -3783,3 +3783,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1568 (topic check): item 99 (a), the 4-clique parity at exponent n^2. R611 proves exact independence of the row blocks of the CYCLE-FLAT matrix and per-block rank c m with exponentially small failure, so C1442 is now reduced to the dispersion statement C1447, which small-case data support strongly.
 
 - Round 1569 (topic check): item 99 (a). R612 removes the fixed blocks entirely: the exponential moment of the CYCLE-FLAT rank is bounded by a probability involving only the random blocks W_ad, and after averaging over V by a first-moment count over Lambda in F2^(A x D); C1442 is now reduced to the counting statement C1448.
+
+- Round 1570 (topic check): item 99 (a). R613 factorizes the dual count over columns, so the 4-clique parity at exponent n^2 now rests on the one-column statement C1449 about the rank of qm masked vectors, which Monte Carlo supports with a rate growing in m for dense Lambda.
