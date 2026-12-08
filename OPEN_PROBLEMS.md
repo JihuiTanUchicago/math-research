@@ -1002,6 +1002,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1351 (new, round 1428, refines C1350): per-k-set detectors with P[C(X) = 1] <= 1 - beta require all but O(log(1/beta)) edges of each counted V, and then the Razborov share is >= c(beta); open for circuits not of per-k-set form and for the second moment in R471. Section 289.
 - C1352 (new, round 1429, refines C1351): for monotone circuits with P[C(X) = 1] <= 1 - beta and weakly overlapping certificate family (Delta_F = O(mu), possibly after removing dominated certificates), Razborov share >= c(beta); the overlap condition is the certificate-level form of C1329. Section 290.
 - C1353 (new, round 1430, refines C1352): (a) advantage carried by exact K_k cores or a sparse subfamily of d-cores (proved under the extension hypothesis, R473); (b) Razborov share on the canonical tree >= c(beta) (proved for chain, balanced, drop3; open in general). Section 291.
+- C1353 (b) (status, round 1431): proved for single-candidate trees with share >= 1 - 3p^2 - o(1) (R474). C1354 (new): with N candidate terms inside K, P[small] <= N^2 (3p^2 + o(1)); needed: null-side cost of N > 1 as in R471. Section 292.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

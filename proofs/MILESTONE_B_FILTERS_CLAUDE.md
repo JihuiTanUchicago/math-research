@@ -11518,3 +11518,28 @@ Self-critique:
 1. (iii) assumes the extensions avoid E(K); extensions with edges inside K change the ratio by a further p^(-e) factor that was not bounded.
 2. In (ii) Delta_G is bounded by the core overlaps only if the extension probabilities are bounded below; with rare extensions the ratio Delta_G/mu_G^2 can be larger than Delta_0/mu_0^2.
 3. Part (a) of C1353 allows a sparse subfamily of d-cores; how such a subfamily interacts with the tree share (b) is not analysed.
+
+
+## Section 292 (round 1431, item 85 round 7/10): Lemma ONE: every certificate tree of K has a first discarded union, and with single-candidate leaves of size >= 3 it is of Razborov size with probability >= 1 - 3p^2 - o(1) (about 0.94 at k = ln n); the exponential bound asked for is false (chain) (R474, F232)
+
+Setting. A canonical certificate tree of C at Y whose leaves are clique terms on vertex sets inside K (single-candidate leaves: each leaf contributes one term inside K), with union of leaf vertex sets equal to K, |K| = k > L2. Approximation keeps AND unions of size <= L2.
+
+Lemma ONE (R474, proved).
+(i) Existence and determinacy. Evaluated bottom-up on Y, every node of the tree carries at most one term inside K (the union of its leaves) while that union has size <= L2, and none above. The minimal nodes whose union exceeds L2 are AND nodes with both children carrying terms T_1, T_2 and |T_1 cup T_2| > L2; these first discarded unions depend only on the tree, not on X, and there is at least one (the root's union is K).
+(ii) Single first discarded union. With W = T_1 cup T_2, H = E(T_1) cup E(T_2): if |W| = L2 + 1 the error is small iff some vertex of W is left uncovered by the X-missing edges of H, so
+P[small] <= sum_v p^(deg_H(v)) = |T_1 \ T_2| p^(|T_1| - 1) + |T_2 \ T_1| p^(|T_2| - 1) + |T_1 cap T_2| p^(|W| - 1);
+if |W| > L2 + 1, at least |W| - L2 vertices must be uncovered and the probability is smaller.
+(iii) Worst case (experiments/s41/r1431_one.py, exhaustive over |T_1|, |T_2| >= 3 and their overlap): for L2 >= 8 the maximum is attained by a triangle disjoint from a clique of size L2 - 2 and equals 3p^2 + O(L2 p^(L2-3)); at p = 0.14 it is 0.0591 (L2 = 8), 0.0588 (L2 = 12, 22, 88, 355). Hence P[the tree carries a Razborov-size error] >= 1 - 3p^2 - o(1), about 0.94 at k = ln n, uniformly in the tree shape. (For small L2 = 3, 4, 5 and p >= 0.3 the bound exceeds 0.5, consistent with the small-n data of Sections 284-287.)
+
+F232 (recorded in FAILED_APPROACHES.md). The bound P[all first discarded unions small] <= (L2 p^2)^(floor((k - L2)/2)) requested for general trees is false: the chain detector's tree has exactly one first discarded union (R468 (i)), so P[all small] = p^2 + O(L2 p^3), a constant. Trees with many edge-disjoint first discarded unions (balanced, drop3) do obey product bounds (R469), but the number of such unions is not forced by covering E(K).
+
+Consequence for C1353 (b). For every circuit whose canonical tree at Y has single-candidate leaves of size >= 3 inside K (the situation forced, up to a sparse subfamily, by C1353 (a) and DENSE), the Razborov share is at least 1 - 3p^2 - o(1) >= 0.94 at k = ln n. What remains are leaves contributing several candidate terms inside K (the lever of R470 (iii)), which DENSE/CORE make costly on the null side but do not yet exclude.
+
+C1354 (refines C1353 (b)). If the leaves of the canonical tree contribute at most N candidate terms inside K, then P[small] <= N^2 (3p^2 + o(1)); with N = n^(o(1)) and C1353 (a), the Razborov share is at least 1 - n^(o(1)) p^2, i.e. bounded below at k = ln n only if N = O(1); the cost of N candidate terms on the null side is to be quantified as in R471.
+
+Bearing on P vs NP. Partial: the tree-share statement is now proved for all tree shapes with single-candidate leaves, with the explicit constant 1 - 3p^2 (about 0.94 at k = ln n); combined with R464 (Razborov part n^(0.44 k)) and R473 (cores), the remaining gap of this route is the multiple-candidate case of C1354 and the hypotheses of R466, R473 (local false positives, extensions).
+
+Self-critique:
+1. 'Single-candidate leaves' is a hypothesis on the circuit; a real approximator's leaves (ORs of l-cliques) carry many terms inside K, and C1354 shows the bound degrades with N^2.
+2. The tree is the canonical one; choosing it requires the circuit to be evaluated on Y, and its leaves' terms inside K must cover K, which holds for certificates with exact K_k cores but was not shown for sparse d-core subfamilies.
+3. The bound 1 - 3p^2 is a union bound over vertices; at p = 0.14 it is close to the exact chain value (1 - p^2 = 0.98 there) but its tightness for other trees was not checked.

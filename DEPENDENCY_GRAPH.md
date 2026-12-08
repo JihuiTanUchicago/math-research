@@ -947,3 +947,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1428: R470 + first moment -> R471 (DENSE): omitting d edges per k-set costs p^(-d) null-side firing; C1351 (per-k-set detectors are near-exact, so R468-R469 apply) refines C1350.
 - Round 1429: R471 + Janson -> R472 (SHAPE): per-k-set assumption replaced by the certificate overlap condition; C1352 (certificate-level C1329) refines C1351.
 - Round 1430: R472 + second moment -> R473 (CORE): certificate overlap removed by core grouping; core family weakly overlapping at threshold density; C1353 (a) proved under the extension hypothesis, (b) = tree share (R468, R469 for natural trees).
+- Round 1431: R468-R470 -> R474 (ONE): C1353 (b) proved for single-candidate trees with constant 1 - 3p^2; F232; C1354 (multiple candidates) remains.

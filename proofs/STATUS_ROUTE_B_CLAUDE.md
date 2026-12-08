@@ -3446,3 +3446,6 @@ Topic check: for every monotone circuit, the planted-clique advantage per certif
 
 ## Round 1430 (item 85, round 6/10)
 Topic check: grouping certificates by their almost-complete k-clique core removes the overlap problem, and at threshold density these cores are automatically almost independent (R473). Any detector accepting cores with even one missing edge fires on random null graphs with probability above 0.9998, so a working detector must essentially accept exact k-cliques; what remains is that its approximation then pays Razborov-size errors in a constant share (C1353 (b)).
+
+## Round 1431 (item 85, round 7/10)
+Topic check: every certificate of the planted clique contains at least one place where the approximation must throw away a large union, and when each input piece contributes one candidate term this place is of Razborov size with probability at least 1 - 3p^2, about 94 percent for k = ln n, whatever the shape of the circuit (R474). The remaining case is input pieces offering many candidate terms inside the clique, whose null-side cost still has to be quantified (C1354).

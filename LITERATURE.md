@@ -749,3 +749,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1429: Janson's inequality (Alon-Spencer, Theorem 8.1.1, already cited), applied to principal certificate events.
 
 - Round 1430: no new reference (second-moment method via Cauchy-Schwarz, standard).
+
+- Round 1431: no new reference.

@@ -1435,3 +1435,7 @@ adv <= (ln(1/beta) + Delta_F/2) max_F R_F is vacuous for heavily overlapping cer
 
 
 ## Note (round 1430): none new; the pendant-type overlap of Section 290 disappears after grouping certificates by core (R473).
+
+
+## F232 (round 1431): exponential product bound (L2 p^2)^(floor((k-L2)/2)) on P[all first discarded unions small] for all trees covering E(K)
+False: the chain detector's tree has a single first discarded union, so P[all small] = p^2 + O(L2 p^3). Only trees with many edge-disjoint first discarded unions (balanced, drop3) obey product bounds. Lesson: use the single-union bound (R474), which already gives a constant share. Section 292.
