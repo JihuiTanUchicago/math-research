@@ -12581,3 +12581,20 @@ Self-critique:
 1. (i) is a clean statement but only gives the vertex side of the bipartite graph; the slot side (when is S0 - w a surplus set at the next level) has no closed characterization yet.
 2. The failure of the degree-ratio test means double counting with uniform degree bounds cannot work; a structured matching is needed.
 3. Part (b) of item 90 (cubic C1386) has not been started in this item.
+
+
+## Section 337 (round 1476, item 90 round 2/10): exact characterization of the slot side: u is surplus at T iff either a is outside col(B) and b or a + b is inside, or a, b are inside col(B) with symplectic pairing omega(a,b) = 1 (R519, SLOT-CHAR)
+
+Lemma SLOT-CHAR (R519). For a pivot (u,v) and a set T of other vertices, let B = A_T, a = A_(T,u), b = A_(T,v), and, when a = B x0, let omega(a,b) = x0 . b (well defined: changing x0 by z in ker(B) changes x0 . b by z . b, which is 0 when b is in col(B) = ker(B)^perp). Then u is surplus at T, i.e. rank(A_(T+u)) = rank(A_(T+u+v)) (equivalently Xu(T) = y(T) + 1), if and only if
+   (1) a is outside col(B) and (b in col(B) or a + b in col(B)), or
+   (2) a and b are in col(B) and omega(a,b) = 1.
+The v-surplus condition is the same with a, b exchanged (omega is symmetric since B is alternating).
+Proof. u surplus at T means the column (b, 1) of v in A_(T+u) lies in col(A_(T+u)), i.e. there are x, t with B x + t a = b and a . x = 1. If a is outside col(B) = ker(B)^perp, pick z in ker(B) with a . z = 1; any solution of B x = b + t a can be corrected by z to get a . x = 1, so the condition is b in col(B) (t = 0) or a + b in col(B) (t = 1). If a = B x0 is in col(B), then b + t a is in col(B) iff b is, and for B x = b + t a we get a . x = x0^T B x = x0 . b + t x0 . a = omega(a,b) + t x0^T B x0 = omega(a,b), since x0^T B x0 = 0 for alternating B; so the condition is b in col(B) and omega(a,b) = 1.
+Computation (experiments/s41/r1476_slot.py): the criterion agrees with the rank definition in all 139056 (graph, min-degree pivot, T) cases (every 7th labelled 6-vertex graph and 300 random 7-vertex graphs).
+
+Consequence for C1387. Together with R518 the bipartite graph of the Hall problem is now described purely by the position of a, b relative to col(A_S) and the pairing omega: bad sets have span(a,b) cap col(B) = 0; slots are sets T where at least one of a, b, a + b falls into col(A_T) (case (1)) or both fall in with omega = 1 (case (2)), at one level lower. A deletion S0 -> S0 - w moves a, b into the column space exactly when e_w is in a suitable position relative to the symplectic complement of col(B); this is the structure to exploit for a canonical matching.
+
+Self-critique:
+1. R519 characterizes surplus but not the level condition y(S0 - w) = y(S0) - 1, which also enters the slot definition.
+2. The computation covers every 7th 6-vertex graph rather than all of them, plus random 7-vertex graphs.
+3. No matching was constructed this round; the structured injection remains to be found.

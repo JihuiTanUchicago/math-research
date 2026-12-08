@@ -1047,6 +1047,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1473: R516: no Hall violation for the min-degree pivot on 2500 random 7-vertex graphs, 250 random 8-vertex graphs and structured graphs (arbitrary pivots fail in 11-20%). C1387 remains the open quadratic statement; C1386 the open general one. Section 334.
 - Round 1474: after audit run 110, R497 (ii) is open unless distinguishers are uniform over the clique-size window (R517); F241 unaffected. Item 90 targets C1387 (Hall condition for the min-degree pivot) and C1386 for cubic polynomials. Section 335.
 - Round 1475: R518 proves that bad sets are exactly those with span(a,b) meeting col(A_S0) only in 0; the degree-ratio form of Hall fails for some 7-vertex pivots, so C1387 needs a structured matching (slot-side characterization still missing). Section 336.
+- Round 1476: R519 characterizes surplus (u surplus at T iff a outside col and b or a+b inside, or a, b inside with omega(a,b) = 1). Remaining for C1387: the level condition y(S0 - w) = y(S0) - 1 in the same language and a canonical injection. Section 337.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

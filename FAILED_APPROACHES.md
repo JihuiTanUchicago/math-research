@@ -1588,3 +1588,6 @@ Any bound on adv(P) that uses only the change Delta_K P = P(X OR E(K)) - P(X), a
 
 
 ## Note (round 1475): no F-entry; the uniform degree-ratio (double counting) proof of C1387 fails for 22 min-degree pivots on 7 vertices, although Hall holds there. Section 336.
+
+
+## Note (round 1476): no F-entry. Section 337.

@@ -3581,3 +3581,6 @@ Topic check: item 89 closes with the quadratic case of C1373 reduced by proved s
 
 ## Round 1475 (item 90, round 1/10)
 Topic check: R518 proves an exact linear-algebra characterization of the bad sets in the pivot recursion, the vertex side of the Hall problem C1387. A naive double-counting proof fails at 7 vertices, so the remaining step is a structured matching built from this characterization.
+
+## Round 1476 (item 90, round 2/10)
+Topic check: R519 gives an exact symplectic characterization of the surplus slots, so both sides of the Hall problem C1387 are now described by the position of the pivot columns relative to col(A_S) and their pairing omega. What remains is the level condition and a canonical injection built from this description.
