@@ -1019,3 +1019,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1564: pequalnp-proofs recheck: FETCH_HEAD = 4db4bf951404b36631eab8311508cfb712268273, equal to 4db4bf9, nothing new; next recheck in round 1574.
 
 - Round 1565: Koenig theorem (maximum matching = minimum vertex cover in bipartite graphs) is used in R608 (i); no new external references.
+
+- Round 1566: used only standard finite-field facts (the trace form Tr(a y z) is nondegenerate for a != 0; r consecutive values of a nonzero linear recurrence sequence Tr(gamma alpha^j) are not all zero). Rank-metric codes from multiplication in F_(2^r) are classical; no specific external result is cited.

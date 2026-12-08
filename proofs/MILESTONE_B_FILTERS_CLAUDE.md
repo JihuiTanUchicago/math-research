@@ -15729,3 +15729,38 @@ At p = q = 1/2 the masks keep about m/4 rows and columns per block, so blocks ar
 2. The matching pivot discards most of the rank of F at small m; a pivot over all live blocks (not a matching) may be the better object, but its independence structure is worse.
 3. The constant (pq)^(-2) in (iii) is a worst-case count of overlaps that ignores the conditioning structure; it shows what the naive argument gives, not what is true.
 
+
+
+## Section 431 (round 1566, item 99 round 2/10): the overcomplete trace cubic is in the rank-metric branch (R609, TRACE-CUBIC; F306; C1445)
+
+Status: PENDING AUDIT.
+
+### 431.1 The cubic
+Fix r and alpha with F2(alpha) = F_(2^r), and L >= r. For x, y, z in F2^L put X = sum_(i<L) x_i alpha^i, Y = sum_j y_j alpha^j, Z = sum_k z_k alpha^k and P(x, y, z) = Tr(X Y Z). Then P = sum over (i, j, k) of s_(i+j+k) x_i y_j z_k with s_t = Tr(alpha^t): a dense tripartite cubic on N = 3L coordinates whose monomial pattern is a linear recurrence sequence evaluated at i + j + k (an integer-sum analogue of the convolution cubic of R602).
+
+### 431.2 Lemma (links)
+For a coordinate x_i the link is Q_(x_i)(y, z) = Tr(alpha^i Y Z), and for h in X-coordinates the Y x Z block of M_h is the matrix of Tr(a Y Z) with a = sum over i in h of alpha^i. If alpha^I = {alpha^i : i in I} and alpha^J span F_(2^r) and a != 0, then the matrix [Tr(a alpha^(i+j))]_(i in I, j in J) has rank exactly r. Proof: its rank equals the dimension of the image of span(alpha^I) under y -> (Tr(a y alpha^j))_(j in J); span(alpha^I) = F_(2^r), y -> a y is invertible, and y -> (Tr(y alpha^j))_j is injective because the functionals Tr(. alpha^j), j in J, span the dual (alpha^J spans and the trace form is nondegenerate). The rank cannot exceed r. QED.
+
+### 431.3 Lemma (windows)
+For gamma != 0 the sequence t_j = Tr(gamma alpha^j) has no r consecutive zeros: alpha^u, ..., alpha^(u+r-1) is a basis (alpha^u times the power basis), and the trace form is nondegenerate. Hence among j < L at least floor(L/r) have t_j = 1, and for a q-random J, P(alpha^J does not span) = P(some gamma != 0 vanishes on alpha^J) <= (2^r - 1)(1 - q)^(floor(L/r)).
+
+### 431.4 Theorem TRACE-CUBIC (proved)
+In SPARSE-VDC (R574, d = 3) take U = Y_S u Z_S and W = X_S. If alpha^(X_S), alpha^(Y_S), alpha^(Z_S) all span, then a = sum over h cap X_S of alpha^i is uniform on F_(2^r), and rank M_h[S,S] >= rank of the Y_S x Z_S block = r unless a = 0. So E_h 2^(-rank M_h[S,S]/2) <= 2^(-r) + 2^(-r/2) (a direct instance of RANK-SPAN with w = r and minimum rank 2r on the symmetric Y u Z block). With 3.3 for the three spanning events:
+  |bias_p P|^2 <= 2^(-r) + 2^(-r/2) + 3 (2^r - 1)(1 - q)^(floor(L/r)).
+Choosing L = r ceil(r/q) makes the last term <= 3 (2/e)^r, so |bias_p P| <= exp(-c r) with r of order (q N/3)^(1/2). For N = n^(1+o(1)) and k = n^delta this is exp(-n^(1/2 - o(1))), smaller than exp(-k^(1+eps)) whenever delta < 1/2, the threshold already present in R599.
+
+### 431.5 Exact checks (experiments/s41/r1566_trace.py)
+| check | parameters | instances | failures |
+|---|---|---|---|
+| rank exactly r for all a != 0 (spanning I, J) | r = 4, 5, 6; L = 3r | 4656 together with the window check | 0 |
+| no r consecutive zeros in Tr(gamma alpha^j) | all gamma != 0, r = 4, 5, 6 | (included above) | 0 |
+| E_h 2^(-rank M_h[S,S]/2) <= 2^(-dim span alpha^(X_S)) + 2^(-r/2) | r = 4, L = 6, N = 18, S random with spanning Y_S, Z_S | 25 | 0 |
+
+### 431.6 F306 and C1445
+The window lemma is the only general information about powers of alpha, and it forces L of order r^2 (F306). C1445: for linear maps A, B, C: F2^L -> F_(2^r) whose coordinate images form, for every nonzero functional, a set on which the functional is nonzero at >= c L places (columns of a generator matrix of an asymptotically good code), the cubic Tr(A(x) B(y) C(z)) satisfies |bias_p| <= exp(-c N) for L = O(r). The proof above goes through verbatim once the spanning probability is 2^r (1 - q)^(c L).
+
+### 431.7 Referee self-criticism
+1. The planted version is not written; the planted clique fixes C(k,2) coordinates, which here would have to be absorbed by the spanning lemma with a margin.
+2. TRACE-CUBIC is a single explicit family; it shows branch II is populated by deterministic cubics, not that C1441 holds for a broad class.
+3. The rate exp(-c N^(1/2)) is far from the expected exp(-c N), and C1445 relies on code-theoretic input (good codes in the dual sense) that is standard but not stated here with a reference.
+
