@@ -867,3 +867,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1488: no new references.
 
 - Round 1489: no new references (audit run 112 recorded).
+
+- Round 1490: integrality of the bipartite matching polytope (fractional perfect matching implies integral matching), standard (Schrijver, Combinatorial Optimization, 2003). Used in R533.

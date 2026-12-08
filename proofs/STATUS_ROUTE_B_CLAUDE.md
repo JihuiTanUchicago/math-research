@@ -3623,3 +3623,5 @@ Topic check: R531 proves a closed form of the certificate as P1 + P2 - N_bad wit
 
 ## Round 1489 (item 91, round 5/10)
 Topic check: R532 finds a local matching from the 4-drop configurations to rank-stable extensions inside the same vertex set, satisfying Hall on every graph with at most 6 vertices, so C1394 reduces to the local Hall statement C1395. Audit run 112 proved C1388 (b) and corrected the fill count of R523.
+
+- Round 1490 (topic check): still on the quadratic rank-bias chain toward C1376, which bounds bias of quadratic forms under p-biased inputs as needed for the k = n^delta route. R533 replaces the global matching by a per-U fractional certificate valid for N <= 6. The cubic side (C1391) is untouched this round.

@@ -12837,3 +12837,34 @@ Self-critique:
 1. Only N <= 6 was tested; N = 7 needs a background run.
 2. Distinct 4-drop configurations with the same U compete for the same images; a proof must control this multiplicity, which the computation does not explain.
 3. The audit correction on R523 means that the fill-based statements of R523-R524 should be reread with the one-sided count; this was not redone here.
+
+## Section 351 (round 1490, item 91 round 6/10): per-U structure of C1395; on all graphs with <= 6 vertices every set U carries at most two 4-drop edges and at least four local rank-stable images, and the uniform fractional assignment has load at most 3/4 on every image, so the local Hall condition holds by a fractional-matching certificate (R533, PER-U-FRAC; C1396)
+
+Status: PENDING AUDIT.
+
+### 351.1 Setting
+Fix a graph G on N vertices and a set U with r(U) = 2j+2, j >= 1. Let b(U) be the number of edges uv inside U with r(U - u - v) = 2j - 2 (4-drop edges). Let Im(U) be the set of triples (Z, z, w) with Z = U - x - y for a pair x, y in U, w in {x, y}, z in Z adjacent to w, and r(Z) = r(Z + w) = 2j. Write I(U) = |Im(U)|. C1395 asks for an injection from all pairs (U, uv) into the union of the Im(U) with (U, uv) sent into Im(U).
+
+### 351.2 Computation (experiments/s41/r1490_perU.c)
+| N | sets U with r(U) >= 4 | U with b(U) >= 1 | b(U) > I(U) | max b(U) | min I(U) given b(U) >= 1 | max fractional load |
+|---|---|---|---|---|---|---|
+| 5 | 3108 | 2250 | 0 | 2 | 4 | 0.5000 |
+| 6 | 413812 | 264222 | 0 | 2 | 4 | 0.7500 |
+Joint counts for N = 6: b = 1 with I = 4, 5, 6 occurs 116010, 12240, 360 times; b = 2 occurs only with I = 6 (5940 times). For N = 5: b = 1 with I = 4, 5 (1080, 60); b = 2 with I = 6 (30).
+
+### 351.3 Fractional certificate (R533)
+Let every U spread weight b(U)/I(U) uniformly on Im(U). The load on an image (Z, z, w) is the sum over the sets U = Z + w + y (y outside Z + w) that contain it. On all graphs with N <= 6 the maximal load is 3/4 < 1. A fractional matching of the bipartite graph {(U, uv)} -> images that saturates the left side exists, hence by integrality of the bipartite matching polytope an integral saturating matching exists. This recovers R532 with a certificate that is local in U and needs no augmenting paths.
+
+### 351.4 Conjecture C1396 (per-U form)
+For every graph and every U with r(U) = 2j+2: (a) b(U) <= 2; (b) b(U) >= 1 implies I(U) >= 2 b(U) + 2; (c) every image lies in Im(U) for at most N - |Z| - 1 sets U of which at most two have b(U) >= 1 sharing that image with b/I sum <= 1. (a) and (b) are per-U symplectic statements about the restricted form on U; (c) is the gluing condition. C1396 implies C1395 by 351.3.
+
+### 351.5 Heuristic for (a)
+A 4-drop edge uv means removing u and v kills two hyperbolic planes of the alternating form on F2^U. Two disjoint 4-drop edges already account for all the rank in a minimal configuration; a third would force r(U) >= 2j + 4 or a kernel vector meeting three edges, which the data exclude. A proof should use the Pfaffian expansion along uv.
+
+### 351.6 Background run
+The N = 7 check of C1395 (/tmp/map2 7, round 1489 binary recompiled) was started in the background in this round; no output yet at commit time. Result to be recorded in round 1491.
+
+### 351.7 Referee self-criticism
+1. Only N <= 6 is covered; |U| <= 6 limits j to at most 2, so b(U) <= 2 may be a small-size artifact.
+2. The load bound 3/4 grows from N = 5 to N = 6 (1/2 to 3/4); it may exceed 1 at N = 7, which would kill the fractional route but not C1395.
+3. C1396 (c) is stated loosely; the precise gluing condition still has to be isolated from the data.
