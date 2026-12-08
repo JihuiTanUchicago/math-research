@@ -3713,3 +3713,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1533 (topic check): degree-d part of C1373. SPARSE-VDC numerically overcomes the F276 collapse for the 4-clique parity (rank of the principal block on S near |S| from n = 90), but the rigorous block arguments of R574/R575 break for s >= 4 (F281). The degree barrier F275 is untouched: the exponent 2^(2-d) limits the method to fixed degree.
 
 - Round 1534 (topic check): item 95 closed. The quadratic case of C1373 is proved (pending audit), bounded-r3 cubics are covered, triangle parity has advantage exp(-Omega(n^2)), and the remaining cubic gap is a sparse inverse statement (C1418/C1419). Degree n^(c delta) is still blocked by F275.
+
+- Round 1535 (topic check): degree-6 case of C1373 for the clique family. The 4-clique parity now has a rigorous exp(-Omega(n)) planted bound (R578), the first beyond triangles. The quadratic rate C1420 needs a girth-5 free graph (C1421).

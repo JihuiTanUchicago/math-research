@@ -1051,3 +1051,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1532: R574 SPARSE-VDC + SUBSPACE + random-matrix rank count -> R575 TRI-QUAD
 - Round 1533: R574 SPARSE-VDC -> R576 K4-SPARSE (computation, DET-ENTRY); F281; C1420
 - Round 1534: R568-R576 -> R577 (item 95 summary, write-up Section 7)
+- Round 1535: R573 (COUPLING-D) + CONDITION + PARTIAL-VDC + RANDOM-RANK-MASKED (from R575) -> R578 K4-STAR; F282

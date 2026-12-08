@@ -14501,3 +14501,46 @@ C1418 (sparse inverse statement for cubics) or C1419 (product-configuration witn
 2. The degree barrier F275 has not been addressed by any new idea; all degree-d bounds remain of the form (functional)^(2^(2-d)).
 3. Several key constants (phi(5), TRI-QUAD) are computed in floating point and should be rechecked in exact arithmetic by the auditor.
 
+
+
+## Section 400 (round 1535, item 96 round 1/10): a rigorous exp(-Omega(n)) bound for the 4-clique parity: condition on everything except one star, use a partial van der Corput step with directions in a third part, and a masked random-rank lemma (R578, K4-STAR; F282; C1421)
+
+Status: PENDING AUDIT.
+
+### 400.1 Lemma CONDITION (proved)
+For F on F2^(Y cup Z) under the uniform measure, |E[(-1)^F]| <= E_(y_Z) |E_(y_Y)[(-1)^(F(y_Y, y_Z))]|. (Triangle inequality.) Fixing y_Z keeps the top-degree part in y_Y equal to the monomials of F whose y_Y-degree is maximal, with coefficients that are products of fixed values.
+
+### 400.2 Lemma PARTIAL-VDC (proved)
+Write the free variables as z = (z_U, z_C). Then |E_z[(-1)^F]|^2 <= E_(h_C) |E_z[(-1)^(D_(h_C) F)]| with h_C uniform on F2^C (directions supported in C). Proof: E(-1)^F = E_(z_U) phi(z_U) with phi = E_(z_C)(-1)^F; |E phi|^2 <= E |phi|^2 = E_(z_U) E_(z_C, h_C) (-1)^(D_(h_C) F) = E_(h_C) E_z (-1)^(D_(h_C) F). QED.
+
+### 400.3 Lemma RANDOM-RANK-MASKED (proved)
+Let M be an r x c matrix whose rows are independent, row a being supported on a set K_a with iid Bernoulli(p) entries there (p <= 1/2), and let c_1 = min_a |K_a|. Then P(rank M < t) <= 2^r (1 - p)^((c_1 - t)(r - t)). Proof: as RANDOM-RANK (Section 397.3); a row a lies in a subspace W of dimension <= t with probability at most (1 - p)^(|K_a| - t) by SUBSPACE applied inside F2^(K_a) (W cap F2^(K_a) has codimension >= |K_a| - t there). QED.
+
+### 400.4 Theorem K4-STAR (proved)
+Let Q be the 4-clique parity. Fix (as a function of K) a vertex x outside K and a partition of V - K - x into A, B, C of size w = floor((n - k - 1)/3).
+Step 1 (COUPLING-D, PLANT-BIAS): adv(Q) <= (|bias Q| + E_K |bias Q_K|)/2, bias Q_K = E_S bias_unif(Q_(K,S)), a polynomial in y in F2^(S') with S' = S - E(K) (edges of E(K) set to 1).
+Step 2 (CONDITION): free variables Y = {xa : a in A cup B cup C, xa in S'} (z_a = y_(xa)), all other variables of S' fixed at their uniform values. Monomials of Q_(K,S) containing three free variables are the 4-cliques {x, a, b, c} with a, b, c in A cup B cup C; their coefficient is Gamma_ab Gamma_ac Gamma_bc where Gamma_ab = y_ab if ab is in S' and 0 otherwise. No 4-set contains four edges of the star, so the conditioned polynomial F has degree 3 in z with cubic part sum z_a z_b z_c Gamma_ab Gamma_ac Gamma_bc (the induced-triangle parity of Gamma). The Gamma_ab (a, b in V - K - x) are iid Bernoulli(p) (ab in S' with probability 2p, y_ab uniform) and independent of the leaf sets L_P = {a in P : xa in S'} (P = A, B, C).
+Step 3 (PARTIAL-VDC with directions in C_x = L_C, then Dickson): |bias_unif F|^2 <= E_h 2^(-rank M_h/2), M_h(a, b) = Gamma_ab kappa(a, b), kappa(a, b) = sum over c in C_x of h_c Gamma_ac Gamma_bc. Restrict to rows A_x = L_A and columns B_x = L_B.
+Step 4: kappa on A_x x B_x depends only on the A-C and B-C edges and h; the mask (Gamma_ab) on A x B is independent of it. Given kappa, the rows a are independent, supported on K_a = {b : kappa(a, b) = 1} with iid Bernoulli(p) entries: RANDOM-RANK-MASKED applies.
+Step 5 (sizes): with X_a = {c in C_x : h_c = 1, Gamma_ac = 1}, |X_a| ~ Bin(|C_x|, p/2) and, given X_a, the kappa(a, b) (b in B_x) are iid Bernoulli((1 - (1 - 2p)^(|X_a|))/2).
+Bound. For integers r, c_0, m_0, m_1, c_1, t with pi_1 = (1 - (1 - 2p)^(m_1))/2, using r rows and c_0 columns:
+  E 2^(-rank/2) <= P(Bin(w, 2p) < r) + P(Bin(w, 2p) < c_0) + P(Bin(w, 2p) < m_0) + r P(Bin(m_0, p/2) < m_1) + r P(Bin(c_0, pi_1) < c_1) + 2^r (1 - p)^((c_1 - t)(r - t)) + 2^(-t/2),
+and by Jensen adv(Q) <= (this)^(1/2) (the same bound holds for |bias Q|, K empty). Each term is exp(-Omega(w)) for fixed fractions, so adv(Q) <= exp(-Omega(n - k)). QED.
+
+### 400.5 Numbers (experiments/s41/r1535_k4star.py; exact binomial tails, parameters optimized on a grid)
+| n - k | w | bound on E 2^(-rank/2) | bound on adv | (r, c_0, m_0, m_1, pi_1, c_1, t) |
+|---|---|---|---|---|
+| 2000 | 666 | 0.116 | 0.34 | (90, 153, 144, 2, 0.234, 17, 8) |
+| 4000 | 1333 | 0.0032 | 0.0566 | (180, 252, 288, 5, 0.397, 49, 24) |
+| 8000 | 2666 | 5.5e-6 | 0.00235 | (360, 505, 577, 11, 0.484, 122, 61) |
+| 16000 | 5333 | 1.1e-11 | 3.3e-6 | (721, 1010, 1154, 23, 0.5, 252, 126) |
+adv(4-clique parity) <= 0.1 once n - k >= 3718 (bisection; bound 0.094 there).
+
+### 400.6 C1421 (route to C1420)
+Let Y be the edge set of a graph on V - K with girth >= 5 and about c n^(3/2) edges. Every 4 vertices span at most 3 edges of Y, so after CONDITION the 4-clique parity is cubic in y_Y, with monomials the 4-sets spanning a path P_4 or a star K_(1,3) of Y and random coefficients (products of three fixed Bernoulli(p) edges). C1421: the rank of the partial van der Corput matrix of this cubic is Omega(|Y|) outside an event of probability exp(-Omega(|Y|)), giving adv <= exp(-c n^(3/2)).
+
+### 400.7 Referee self-criticism
+1. The rate is only exp(-Omega(n)) and the threshold n - k >= 3718 is large; the numerical decay (Section 398.2) is exp(-Theta(n^2)).
+2. The union bounds over rows (E2, E3) dominate; a sharper treatment of the kappa structure would improve constants but not the linear rate.
+3. C1421 requires a random-matrix rank statement for a cubic whose monomials follow a girth-5 graph; this has not been attempted.
+

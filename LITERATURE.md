@@ -957,3 +957,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1533: no new external references.
 
 - Round 1534: pequalnp-proofs recheck: git fetch --depth=1 gives FETCH_HEAD = 4db4bf951404b36631eab8311508cfb712268273, identical to the recorded 4db4bf9; nothing new. Next recheck in round 1544.
+
+- Round 1535: no new external references (girth-5 graphs with order n^(3/2) edges, e.g. from incidence structures of projective planes, are classical extremal graph theory; not used in a proof yet).
