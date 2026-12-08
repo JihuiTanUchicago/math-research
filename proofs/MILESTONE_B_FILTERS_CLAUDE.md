@@ -16531,3 +16531,32 @@ Independent rows give exp(-c m^2) only if each row is light with probability 2^(
 2. The union over 2^(4m) row configurations uses that MASKED-RANDOM-RANK gives exp(-c m^2); the constants degrade but stay positive.
 3. Only the h2 bits of the row are used; h3(a, .) and h4(a, .) are conditioned.
 
+
+
+## Section 454 (round 1589, item 101 round 5/10): the one-row statement for s = 5 (R631, ROW-SPAN); the 5-clique parity at exponent n^2 (null model, modulo F329)
+
+Status: PENDING AUDIT.
+
+### 454.1 Setting
+From R629: E_(h1 on A1 x D2) 2^(-rank) <= E_(O1) phi1^(|A1|) with phi1 = E_(row variables of a) 2^(-r_a) and r_a = rank V_a, V_a[c,d] = (W_ad y)[c]. Here the route of R630 through HYPERCUBE is replaced by a direct argument: fix the full row configuration rho_a = (G_L[a, .], h2(a, .), h3(a, .), h4(a, .) on a x D1), which has O(m) bits; call it typical if each of these vectors has weight >= c m (atypical configurations have probability <= 2^(-gamma m) by Chernoff). It suffices to show that for every fixed typical rho_a, P_(O1)(r_a < gamma m) <= exp(-c m^2): then, by a union over the 2^(O(m)) configurations, with probability 1 - exp(-c m^2) over O1 every typical configuration has r_a >= gamma m, so phi1 <= 2^(-gamma m) + 2^(-gamma m), and E 2^(-rank) <= exp(-c m^2).
+
+### 454.2 Row-span identity (proved)
+With rho_a fixed, V_a = G_R[C, D2] o Q, and row c of Q equals sum over b in B and j in {2,3,4} of h_j(bc) eta_(b,j)^(c), where eta_(b,j)^(c) = sum over k != j of h_k(b, .) o nu_(b,jk)^(c) and nu_(b,jk)^(c)(d) = G_L[a,b] sum over d2 of G_R[c,d2] G_R[d2,d] y[b,d2] h_l(a,d2), {j,k,l} = {2,3,4} (expand Pi3 and collect the bc-factor). Exact check (experiments/s41/r1589_rowspan.py): 125 entries for m = 3, 4 against the direct formula; no failure.
+
+### 454.3 Theorem ROW-SPAN (proved modulo F329)
+For fixed typical rho_a, the following hold, each except with probability exp(-c m^2) over the indicated variables:
+(1) delta = G_R[D1, D2] (p-random) has rank >= c|U| on every row set U of size >= eps m (RANDOM-RANK, union over 2^m sets). Given this, for every such U, the vectors sum over d2 in U of y[b,d2] delta_(d2) (b in B, y uniform, independent over b) are heavy (weight >= c m) with probability >= 1 - |Ball| 2^(-c|U|) each, so at least c m of them are heavy except with probability 2^m 2^(-c m * m/2); union over U.
+(2) U_c = {d2 : G_R[c,d2] = 1, h4(a,d2) = 1} has |U_c| >= eps m for all but m/4 rows c (independent Bernoulli sizes over c; rho_a typical).
+(3) For such c, the masks nu_(b,23)^(c) are heavy for >= c m rows b by (1) (restricted to G_L[a,b] = 1, a typical set), and eta_(b,2)^(c) = h3(b, .) o nu_(b,23)^(c) + h4(b, .) o nu_(b,24)^(c) are independent across b with uniform entries on the union of the two masks; MASKED-RANDOM-RANK (p = 1/2) gives dim span{eta_(b,2)^(c)} >= c1 m for all such c (union over at most m rows c).
+(4) Row c of Q is uniform on span{eta_(b,j)^(c)} (the coefficients h_j(bc) are iid uniform and independent across c), so it is light (weight < c0 m) with probability <= |Ball(c0 m)| 2^(-c1 m) <= 2^(-c2 m) for c0 small; rows are independent given the shared variables, so Q has >= c0 m heavy rows except with probability 2^m (2^(-c2 m))^(m/2) = exp(-c m^2).
+(5) G_R[C, D2] is independent of Q; MASKED-RANDOM-RANK gives rank(G_R[C, D2] o Q) >= gamma m except exp(-c m^2).
+Hence C1461 and, with R629, R622 (i), R621 and degree-6 SPARSE-VDC (|bias|^16 <= E 2^(-rank/2)), |bias_p(5-clique parity)| <= exp(-c(p) n^2) for every fixed p in (0, 1/2], null model.
+
+### 454.4 F329
+The S-masks of SPARSE-VDC and the planted version are not written (F329).
+
+### 454.5 Referee self-criticism
+1. The proof is a sequence of conditionings on five independent variable families; the order matters (delta before y, G_R[C, D1] before h on B x D2, h on B x C last before the final mask) and should be written as carefully as in S4_CHAIN_CLAUDE.md before it is relied on.
+2. Step (3) uses only the vectors eta_(b,2); the masks nu_(b,23) and nu_(b,24) are correlated through G_R[c, D1] and y, and the independence across b holds because each eta_(b,2) uses its own h3(b, .), h4(b, .); this deserves an explicit check in the write-up.
+3. The S-mask bookkeeping and the planted version are missing (F329), so the s = 5 claim is weaker than the s = 4 one.
+
