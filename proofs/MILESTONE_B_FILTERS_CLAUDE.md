@@ -15694,3 +15694,38 @@ pequalnp recheck (round 1564): FETCH_HEAD = 4db4bf9, unchanged; next in round 15
 2. The Schur-complement independence claim (Y_j does not contain U[a_j, d_j]) relies on the block-toggle identity, which was checked exactly only for m <= 4.
 3. The item 98 summary records many reductions and few unconditional new bounds for natural problems; the unconditional gains are the classes R599-R602 and the counterexample F300.
 
+
+
+## Section 430 (round 1565, item 99 round 1/10): live pivots for the CYCLE-FLAT matrix (R608, LIVE-PIVOT); C1443 is false as stated (F305); C1444
+
+Status: PENDING AUDIT.
+
+### 430.1 Block formula
+Write U_BC, V_BC for the restrictions of U, V to the B x C edges, viewed as C x B matrices through [c, b]. By the definition of F (R605), block (a,d) (rows (a,c), columns (b,d)) is
+  F_(a,d) = D1_(a,d) (U[a,d] V_BC^T + V[a,d] U_BC^T) D2_(a,d),  D1 = diag_c([ac in S] G_R[c,d]),  D2 = diag_b([bd in S] G_L[a,b]).
+So every block is a masked copy of 0, V_BC^T, U_BC^T or (U + V)_BC^T, according to (U, V)[a,d]. Call (a,d) live if ad is in S and (U, V)[a,d] != (0, 0); this has probability 3q/4, independently over (a,d).
+
+### 430.2 Lemma LIVE-PIVOT (proved)
+(i) The live graph on A x D has a matching of size >= m/2 except with probability <= 4^m (1 - 3q/4)^(m^2/4). Proof: by Koenig, a smaller maximum matching gives a vertex cover with fewer than m/2 vertices, hence sets X in A, Y in D with |X|, |Y| >= m/2 and no live pair between them; union bound over at most 4^m pairs (X, Y).
+(ii) For a live pair (a,d), conditionally on (U, V)[a,d], rank F_(a,d) >= c m except with probability exp(-c m). Proof: the matrix inside the masks has independent uniform entries on the S-entries of C x B (U_BC, V_BC and U_BC + V_BC are each uniform on S given S); the masks keep Bin(m, pq)-many rows and Bin(m, q p)-many columns, with sizes >= pq m/2 except with probability exp(-c m) (Chernoff); on S, a further thinning by q; RANDOM-RANK then gives rank >= c m except with probability exp(-c m^2).
+(iii) Freshness. Along the pivot sequence, block j inherits the same three shared matrices; the entries of C x B outside all previous mask rectangles (sizes about pq m x pq m) form, in expectation, a fraction (1 - (pq)^2)^(j-1). Hence (ii) extends to the first O((pq)^(-2)) live pivots only.
+The pivot order is chosen from the A x D bits alone, so the block-toggle and Schur arguments of R607 still apply along the live matching.
+
+### 430.3 F305 and C1444
+F305 records that C1443 fails already at j = 1 (constant probability of a dead block) and that the B x C bits run out after O((pq)^(-2)) pivots. C1444: along a live matching of size >= m/2, conditionally on the past, min(rank S_j, rank(S_j + W_j)) >= c m except with probability exp(-c m), with the randomness taken from the masks of block j, which use the S-bits on a_j x C and B x d_j and the rows G_R[., d_j], G_L[a_j, .], all fresh along a matching. C1444 implies C1442 by the counting of R607 (failed blocks then have an exp(-c m^2) tail) and hence C1420 for s = 4.
+
+### 430.4 Computation (experiments/s41/r1565_pivot.py)
+Toggle check (m = 3, 4, 53 toggles): flipping U[a_j, d_j] leaves the earlier pivot blocks unchanged and changes S_j only by W_j; no failure.
+| m | matching | P(min-rank = 0) by position j | P(r_j = 0) by position j | mean r_j |
+|---|---|---|---|---|
+| 6 | identity | 0.90-0.98 | 0.82-0.90 | 0.1-0.2 |
+| 6 | live | 0.75-0.98 | 0.62-0.97 | 0.0-0.5 |
+| 8 | identity | 0.73-0.97 | 0.67-0.87 | 0.1-0.4 |
+| 8 | live | 0.60-1.00 | 0.40-0.97 | 0.0-1.0 |
+At p = q = 1/2 the masks keep about m/4 rows and columns per block, so blocks are tiny for m <= 8 and the pivot sum (2-5 at m = 8) is far below rank F (about 12); the data only confirm the dead-block effect behind F305 and the gain from live matchings.
+
+### 430.5 Referee self-criticism
+1. R608 (ii)-(iii) prove non-degeneracy only for a bounded number of pivots; the substance of C1442 is still open.
+2. The matching pivot discards most of the rank of F at small m; a pivot over all live blocks (not a matching) may be the better object, but its independence structure is worse.
+3. The constant (pq)^(-2) in (iii) is a worst-case count of overlaps that ignores the conditioning structure; it shows what the naive argument gives, not what is true.
+

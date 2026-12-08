@@ -1017,3 +1017,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1563: no new external references; R606 uses only Chernoff bounds and the repository RANDOM-RANK lemma (R575).
 
 - Round 1564: pequalnp-proofs recheck: FETCH_HEAD = 4db4bf951404b36631eab8311508cfb712268273, equal to 4db4bf9, nothing new; next recheck in round 1574.
+
+- Round 1565: Koenig theorem (maximum matching = minimum vertex cover in bipartite graphs) is used in R608 (i); no new external references.
