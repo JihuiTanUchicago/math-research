@@ -11458,3 +11458,35 @@ Self-critique:
 1. The second-moment step in DENSE is stated, not proved; for certificate families with heavy overlap Delta can dominate.
 2. The table's advantage is 0 for every r, so the trade-off is shown only at the extreme; a family with intermediate firing probability was not found.
 3. Per-k-set form is a strong structural assumption; general circuits share gates across k-sets, as in the approximation setting.
+
+
+## Section 290 (round 1429, item 85 round 5/10): Lemma SHAPE: adv <= (ln(1/beta) + Delta_F/2) max_F R_F for any monotone circuit, and R_F >= n^(-o(1)) only for certificates containing K_k minus O(1) edges; the per-k-set assumption is replaced by the overlap condition on the certificate family (R472, C1352)
+
+Setting. C any monotone circuit (on edge variables), F_C its family of minimal 1-certificates (edge sets F with C(F) = 1 minimally). For F in F_C put mu_F = p^|F| and R_F = E_K[p^(-e_F(K))] - 1, e_F(K) = number of edges of F with both endpoints in K.
+
+Lemma SHAPE (R472).
+(i) (proved) adv(C) = P[C(Y)] - P[C(X)] <= sum over F in F_C of P[F inside Y, F not inside X] <= sum_F p^|F| R_F, since P[F inside Y] = E_K[p^(|F| - e_F(K))]. Moreover R_F = sum over S inside V(F) of P[K cap V(F) = S] (p^(-e_F(S)) - 1) <= sum_S [k]_|S|/[n]_|S| (p^(-e_F(S)) - 1).
+(ii) (proved) Janson's inequality on the principal events {F inside X}: beta = P[C(X) = 0] <= exp(-mu + Delta_F/2), mu = sum_F p^|F|, Delta_F = sum over ordered pairs of distinct certificates sharing an edge of P[both inside X]; hence mu <= ln(1/beta) + Delta_F/2 and adv(C) <= (ln(1/beta) + Delta_F/2) max_F R_F.
+(iii) (computation) Size of R_F by shape at threshold density (experiments/s41/r1429_shapes.py, exact log-scale):
+
+| shape of F | n = 2^64, k = 44: log10 mu | log10 R | n = 2^256, k = 177: log10 mu | log10 R |
+|---|---|---|---|---|
+| K_k | 0.00 | 0.00 | 0.00 | 0.00 |
+| K_k minus 1 edge | 2.47 | -0.84 | 3.10 | -0.86 |
+| K_k minus 3 edges (at one vertex) | 6.61 | -2.52 | 8.52 | -2.57 |
+| K_(k-1) | 18.44 | -16.79 | 75.67 | -73.42 |
+| K_(k/2) | 209.09 | -196.77 | 3374.33 | -3322.28 |
+| triangle path on k vertices | 722.00 | -50.38 | 13017.62 | -221.89 |
+| K_k plus a pendant vertex of degree 2 | 20.56 | 0.00 | 79.55 | 0.00 |
+
+R_F is n^(-Omega(1)) unless F contains K_k minus O(1) edges: R = p^d for K_k minus d edges, while K_(k-1), K_(k/2) and sparse shapes have R between 10^(-17) and 10^(-3322).
+(iv) Consequence. If Delta_F = O(mu) (certificate events weakly overlapping), then mu = O(ln(1/beta)) and the advantage is carried only by certificates containing K_k minus O(1) edges; for those, the trees are near-exact and R468-R470 apply. This removes the per-k-set assumption of C1351 at the cost of the overlap condition. Without it the bound is vacuous: the family 'K_k plus a pendant vertex' has mu about 10^20 and Delta_F/mu of the same order (all pendants of one K_k overlap), yet computes essentially CLIQUE.
+
+C1352 (refines C1351). For monotone circuits with P[C(X) = 1] <= 1 - beta whose minimal-certificate family is weakly overlapping (Delta_F = O(mu), possibly after deleting certificates that contain another certificate's K_k-part), the Razborov share on the canonical tree is at least c(beta) > 0. The overlap condition here is the certificate-level form of C1329.
+
+Bearing on P vs NP. Partial: for every monotone circuit, the planted-clique advantage is carried by certificates containing an almost complete K_k, provided its certificate family does not overlap heavily; the remaining obstruction is again an overlap condition (now on certificates rather than approximator terms), which connects item 85 back to C1329.
+
+Self-critique:
+1. The union bound in (i) over all certificates is loose for families with many overlapping certificates; (iv) relies on the overlap condition precisely to avoid this.
+2. The 'deleting dominated certificates' variant in C1352 is not formalised; the pendant example suggests a reduction to certificates' K_k-parts that has not been proved.
+3. The numerical part assumes p at exact threshold; at k = (ln n)^2 the shapes behave differently and were not computed.

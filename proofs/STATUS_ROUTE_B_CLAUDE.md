@@ -3440,3 +3440,6 @@ Topic check: a circuit can make its approximation errors on the planted clique c
 
 ## Round 1428 (item 85, round 4/10)
 Topic check: a detector built as an OR over k-sets can only dodge the expensive approximation errors by accepting k-sets with missing edges, and each missing edge multiplies its false alarms on random graphs by about 1/p (R471); all such relaxations tried fire on every null graph. So within this class detection forces near-exact structure, where the expensive errors dominate (C1351); circuits not of this form remain open.
+
+## Round 1429 (item 85, round 5/10)
+Topic check: for every monotone circuit, the planted-clique advantage per certificate is negligible unless the certificate contains an almost complete k-clique, and the total is controlled by the null-side probability via Janson (R472). This works whenever the certificate family does not overlap heavily, so the remaining condition is again an overlap condition, now at the level of certificates (C1352), closely tied to C1329.
