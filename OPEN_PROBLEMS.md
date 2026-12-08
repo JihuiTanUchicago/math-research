@@ -1074,6 +1074,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1500: R543: C1401 (two-step pivot recursion) would prove C1382; open: whether two steps suffice for dense girth-5 graphs (EXPAND coefficient |E| - 2 - |E(C)|), exact-arithmetic confirmation, and N <= 7 exhaustive test.
 - Round 1501: R544: C1382, C1377, C1376 proved for all alternating matrices (pending audit). C1387 and C1392 to C1401 are superseded. Open on this line: the cubic case (C1391, C1386) and the assembly of the quadratic case of C1373 with R501 and R506.
 - Round 1502: R545: quadratic case of C1373 assembled (pending audit of R501, R503, R506, R544). Open: C1402 (cubic domination by Bin(nu, s^3)) and the planted side for cubics (R513, R514 activation).
+- Round 1503: R546: C1403 (cubic plus arbitrary quadratic, domination by Bin(nu, s^3) for s <= 1/2) would carry a monomial-pivot induction; the on-D branch is open.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

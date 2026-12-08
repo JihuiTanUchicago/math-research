@@ -13364,3 +13364,31 @@ Pivot on a monomial {i, j, k} of a maximum disjoint family, D = {i, j, k inside 
 1. The assembled QUAD-THM rests on four pending lemmas; its constants are taken from R506 without recomputation.
 2. CUBIC-NU covers 40 small cubics only; nu is not invariant under linear changes of variables, which is acceptable for the planted model but makes C1402 a coordinate statement.
 3. The cubic route through R512 (ii) bounds only the bias of C under the null, not the planted advantage; R513, R514 show that activation by the clique dominates for cubics, so C1402 alone does not settle the cubic case of C1373.
+
+## Section 365 (round 1503, item 92 round 9/10): C1402 fails at s = 1 for triangle parity on K_6 (full-set rank 4 < 2 nu = 8) but holds for s <= 1/2, the only range used (s = 2p(1 - p)); a quadratic perturbation never breaks the domination in 150 tests, giving a perturbation-robust statement C1403 suitable for induction (R546, CUBIC-TESTS; F262; C1402 revised)
+
+Status: PENDING AUDIT.
+
+### 365.1 Tests of C1402 (experiments/s41/r1503_cubic2.py, r1503_k6.py)
+| family | nu | result |
+|---|---|---|
+| triangle parity on K_5 (10 variables, 10 monomials) | 2 | X_T >=_st Bin(2, s^3) for all s |
+| triangle parity on K_6 (15 variables, 20 monomials) | 4 | fails at s = 1: X_V = 2 while Bin(4, 1) = 4; max_T X_T = 5 |
+| 60 random cubics, n = 10 | varies | holds in 60/60 (s up to 1) |
+For K_6 the minimum ratio P(X_T >= j)/P(Bin(t, s^3) >= j) over s <= 1/2 and j <= t is 6.59, 3.51, 2.49, 1.99 for t = 1, 2, 3, 4 (always at s = 1/2, j = 1); over s <= 1 it is 1, 1, 0, 0.
+
+### 365.2 F262 and revised C1402
+C1402 as stated (all s in [0, 1]) is false: for s = 1 it would require rank(M_V)/2 >= nu, and for triangle parity on K_6 rank(M_V) = 4 < 8. Revised C1402: for every cubic C and every s in [0, 1/2], X_T >=_st Bin(nu(C), s^3). This is the range needed, since s = 2p(1 - p) <= 1/2 for every p.
+
+### 365.3 Perturbation-robust form C1403 (experiments/s41/r1503_pert.py)
+For a cubic C and an arbitrary alternating matrix Q put X_T(Q, C) = rank((Q + sum_(i in T) C_i) restricted to T)/2. In 150 random tests (n = 7, 8; 2 to 8 monomials; Q with 1 edge up to half of all pairs), X_T(Q, C) >=_st Bin(nu(C), s^3) held in all cases, for s <= 1/2 (minimum ratio 1.70) and even for s <= 1 (minimum ratio 1.00).
+C1403: for every cubic C, every alternating Q and every s in [0, 1/2], X_T(Q, C) >=_st Bin(nu(C), s^3).
+Why this form: in a monomial pivot {i, j, k} (Section 364.5), off the event D the slices of the sampled pivot variables restrict to T' = T - {i, j, k} as a quadratic perturbation Q_P depending only on the pattern P = T cap {i, j, k}. C1403 for the deleted cubic (nu >= nu(C) - 1) with Q = Q_P then handles the off-D branch exactly as in R544 (principal submatrix monotonicity now applies to Q_P + sum_(l in T') C_l on T'). The on-D branch still needs rank >= 2 + (rank of a complement of the same type), which is the remaining step.
+
+### 365.4 Remark on single monomials
+A quadratic term cannot cancel a monomial on its own: for C = x_1 x_2 x_3 and T containing 1, 2, 3, the slices give the edges 23, 13, 12, so any Q changes M_T by a rank-preserving amount only in degenerate cases; the rank on {1, 2, 3} is always 2 (a 3 x 3 alternating matrix with at least two of its three entries... ) since the slice contribution is the triangle, and adding any Q on three vertices gives either the triangle (rank 2) or a path (rank 2) or a single edge (rank 2) or zero only if Q equals the triangle; Q equal to the triangle is the only cancellation. So single-monomial cancellation needs Q to contain the whole triangle, which shows why nu (disjoint monomials) rather than a rank is the right parameter.
+
+### 365.5 Referee self-criticism
+1. 365.4 shows cancellation is possible (Q equal to the triangle of the monomial), so C1403 can only hold because other configurations compensate in distribution; the tests are small (n <= 8).
+2. K_6 is the only structured case where the original C1402 fails; larger cliques were not tested.
+3. The on-D branch of the induction is not yet formulated.

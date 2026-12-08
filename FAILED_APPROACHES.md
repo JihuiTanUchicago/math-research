@@ -1676,3 +1676,6 @@ By Lemma EXPAND the best k-step q^2 coefficient |E| - k - |E(C)| over pivot sequ
 
 ## F261 (round 1502): direct transfer of the mixed pivot to cubic forms
 Deleting the three variables of a pivot monomial does not give a principal submatrix of M_T, because M_T still contains the slices of the deleted variables that lie in T; the monotonicity step of R544 fails as stated. A modified comparison object is needed (Section 364.5).
+
+## F262 (round 1503): C1402 for all s in [0, 1]
+Triangle parity on K_6: nu = 4 edge-disjoint triangles but rank(M_V)/2 = 2 on the full set, so X_T >=_st Bin(4, s^3) fails at s = 1 (and Bin(3, s^3) as well). The statement is kept only for s <= 1/2, where the ratio is at least 1.99.
