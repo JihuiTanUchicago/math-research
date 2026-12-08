@@ -3518,3 +3518,111 @@ OPEN GAP. R477: no gap found in the combination under corrected hypotheses; cond
 
 A later pass should look at: Sections 296 to 300 (R478 LOCAL: 'no positive plucking errors'; R479 MIX0; R480 CUT: the
 factor (1 + D) and whether it uses the second moment in the false form mu^2/(mu + Delta); R481 CORECUT; R482 SPREAD).
+
+
+## Audit pass 2026-12-08 (run 108): Sections 296 to 300 (rounds 1435 to 1439: R478 LOCAL, R479 MIX0, R480 CUT, R481 CORECUT, R482 SPREAD, C1357 to C1361)
+
+Audited text: Sections 296 to 300 as of commit 409ef66 (HEAD at audit time; the sections date from rounds 1435 to 1439).
+Scope: every statement of the five sections read line by line. Author scripts r1435_qsum.py, r1436_hub.py re-run
+(tables of Sections 296, 297 reproduced); r1437_cut.py (second half), r1438_corecut.py, r1439_spread.py import mpmath,
+which is not available: their tables were recomputed independently in log space (all agree). Not checked: the
+inclusion-exclusion of the 'star branch' in r1436_hub.py beyond re-running it; the independence behind the product bound
+of R479 (ii) (taken from R474, audited in run 107).
+
+### Findings
+
+R478 LOCAL (Section 296).
+- (i) MINOR. Two hypotheses are used and not stated. (a) 'W_g inside K' needs the top OR to select gate(K); a gate local
+  to W not inside K can accept E(K cap W) unless gate(W) requires all of E(W) (exact core, H4). (b) 'at most one term
+  inside K' is R474 (i), valid for AND-trees of single-candidate leaves; a vertex-local gate with an inner OR has many
+  terms inside K and plucking can fire. The definition of vertex-local alone ('function of the edges inside W_g') does
+  not exclude this. With (a), (b): OK.
+- (ii) OK (gates above a first discarded union have an empty approximator on that branch, so D_g = 0 there).
+- (iii) OK, table reproduced (24 rows; maximum 0.130).
+- (iv) OK under exact cores (a gate local to W detects only k-sets inside W).
+
+R479 MIX0 (Section 297).
+- (i) OK (tautological). (ii), (iii): consistent with R474; the product bound needs the two events to depend on disjoint
+  edge sets of X, which holds if 'small' depends only on X restricted to E(H) (as in R474 (ii)). Table reproduced; the
+  arithmetic 3p^2 and 1 - min checked by hand. C1358 is a conjecture.
+
+R480 CUT (Section 298).
+- (i) OK for any set Q of nodes meeting every root-to-leaf path (Q depends on K only).
+- (ii) ERROR (existence). The nodes 'whose union first reaches size >= s' do not form a cut with unions in [s, 2s].
+  Counterexample: caterpillar certificate node_i = AND(node_(i-1), e_i). k = 44, s = 11: the minimal nodes with union
+  >= s are one node, covering 10 of 946 leaves; taking instead the lowest node of union >= s on each path, 925 of 946
+  paths give a node of union > 2s (up to 44). With the non-cut in (i): n = 6, k = 4, s = 3, p = 0.4, exact enumeration:
+  beta = 0.9503 > 0.84. Characterisation: a cut with unions in [s, 2s - 2] exists iff no node of T(K) has a child of
+  union < s and a child of union >= s (s-balanced). In general the cut of maximal nodes with union <= 2s has unions in
+  [2, 2s], and (iv) gives only 1/N*_2 = n^(1.79), n^(1.93), n^(1.98).
+  The inequality P_K[g in Q] <= mu_g N* is OK for cuts with unions in [s, 2s].
+- (iii) OK with Delta over ordered pairs (Chebyshev). Wording: 'P[g on in X] <= p^(C(c,2))' in (vi) is about the family
+  event, not the gate.
+- (iv) OK given the cut; D must be the maximum over gates occurring in cuts (over all gates it is unbounded: x_e).
+- (v) table OK (recomputed). (vi) OK qualitatively.
+- Consequence: R480 as registered ('the first cut with unions in [s, 2s] gives ...') and C1359 hold only under the
+  hypothesis of the section title. OPEN GAP for arbitrary monotone circuits: a certificate containing AND(g, x_e) with a
+  large union at g has no such cut, and the counting argument then stops at about n^2.
+- Remark (new, proved in the annotation): for every family of u-sets D >= mu C(u,2)/(C(n,2) p) - 1.
+
+R481 CORECUT (Section 299). (i), (ii), (iii) OK; (iv) table recomputed, agrees. Inherits the cut hypothesis.
+
+R482 SPREAD (Section 300).
+- (i) OK (number of members meeting U in exactly a given j-set <= R^(-j)|F|; tested exactly on 6 vertices).
+- (ii) table OK. GAP: Sigma(R) <= 1/2 gives P[off] <= 1/mu + 1/2 only; R480 (iv) needs P[off] <= (1 + D)/mu. And
+  'D = O(1) for a near-random family' is false for mu above about n^2 (universal lower bound on D). Repaired with
+  Janson's inequality, P[off] <= exp(-1/(2(1/mu + Sigma))), and the threshold Sigma <= 1/(4 ln(1/N*)): cost of a
+  core-free spread piece <= 1.48 N*. R** differs from R* by at most 0.015 in log_n.
+- (iii) ERROR in the display (min instead of max; counterexample x_e: core of size 2 with a perfectly spread
+  restriction costs about k^2 (1 - p)/n^2). Corrected: S >= beta P[detected]/(m max(n^(-c_min(1 - o(1))), 1.48 N*)).
+  C1361 already has the correct form.
+- (iv) OK (maximal C with |F_C| >= R^(-|C|)|F| has an R-spread link).
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1435_r1439_cut_spread.py (1 s). Output:
+
+```
+== A. tables ==
+n=2^64 k=44 s=11 p=0.1450: log10 max N*_u = -148.32 at u=11; power of n: 7.70; N*_2 = n^-1.786
+   core exponents c -> c=1: 0.91, c=2: 1.83, c=3: 2.75, c=7: 6.41, c=11: 10.09
+   u=11: log_n R* (Sigma<=1/2) = 0.203 (dominant j=10); log_n(n/u) = 0.946; repaired log_n R** (Sigma <= 1/(4 ln(1/N*)) = 7.32e-04) = 0.218
+        D <= 1 forces mu <= 2 C(n,2) p / C(u,2) = n^1.882; mu of the complete family of u-sets = n^8.21
+   u=22: log_n R* (Sigma<=1/2) = 0.439 (dominant j=21); log_n(n/u) = 0.930; repaired log_n R** (Sigma <= 1/(4 ln(1/N*)) = 7.32e-04) = 0.446
+        D <= 1 forces mu <= 2 C(n,2) p / C(u,2) = n^1.849; mu of the complete family of u-sets = n^10.85
+n=2^256 k=177 s=44 p=0.1396: log10 max N*_u = -2485.58 at u=44; power of n: 32.25; N*_2 = n^-1.931
+   core exponents c -> c=1: 0.97, c=2: 1.94, c=3: 2.91, c=14: 13.59, c=44: 42.75
+   u=44: log_n R* (Sigma<=1/2) = 0.234 (dominant j=43); log_n(n/u) = 0.979; repaired log_n R** (Sigma <= 1/(4 ln(1/N*)) = 4.37e-05) = 0.235
+        D <= 1 forces mu <= 2 C(n,2) p / C(u,2) = n^1.954; mu of the complete family of u-sets = n^32.80
+   u=88: log_n R* (Sigma<=1/2) = 0.477 (dominant j=87); log_n(n/u) = 0.975; repaired log_n R** (Sigma <= 1/(4 ln(1/N*)) = 4.37e-05) = 0.478
+        D <= 1 forces mu <= 2 C(n,2) p / C(u,2) = n^1.946; mu of the complete family of u-sets = n^43.79
+n=2^1024 k=710 s=177 p=0.1372: log10 max N*_u = -40629.08 at u=177; power of n: 131.80; N*_2 = n^-1.979
+   core exponents c -> c=1: 0.99, c=2: 1.98, c=3: 2.97, c=27: 26.75, c=177: 175.40
+   u=177: log_n R* (Sigma<=1/2) = 0.245 (dominant j=176); log_n(n/u) = 0.993; repaired log_n R** (Sigma <= 1/(4 ln(1/N*)) = 2.67e-06) = 0.245
+        D <= 1 forces mu <= 2 C(n,2) p / C(u,2) = n^1.985; mu of the complete family of u-sets = n^132.36
+   u=354: log_n R* (Sigma<=1/2) = 0.493 (dominant j=353); log_n(n/u) = 0.992; repaired log_n R** (Sigma <= 1/(4 ln(1/N*)) = 2.67e-06) = 0.493
+        D <= 1 forces mu <= 2 C(n,2) p / C(u,2) = n^1.983; mu of the complete family of u-sets = n^176.70
+== B. CUT (ii): caterpillar certificate ==
+k=44, s=11: 946 leaves; minimal nodes with union >= s: 1 (union sizes [11]), leaves below them: 10 of 946; 'lowest on path' nodes: union sizes from 11 to 44 (925 paths with union > 2s)
+k=12, s=3: 66 leaves; minimal nodes with union >= s: 1 (union sizes [3]), leaves below them: 2 of 66; 'lowest on path' nodes: union sizes from 3 to 12 (61 paths with union > 2s)
+n=6, k=4, s=3, chain detector, p=0.3: beta = P[no K4] = 0.9900; the single 'first reaches s' node AND(01,02) has P[off] = 0.9100; (i) with this set would need beta <= 0.9100: False; with the leaves 03,12,13,23 added (a true cut): bound 3.7100
+n=6, k=4, s=3, chain detector, p=0.4: beta = P[no K4] = 0.9503; the single 'first reaches s' node AND(01,02) has P[off] = 0.8400; (i) with this set would need beta <= 0.8400: False; with the leaves 03,12,13,23 added (a true cut): bound 3.2400
+n=6, k=4, s=3, chain detector, p=0.5: beta = P[no K4] = 0.8431; the single 'first reaches s' node AND(01,02) has P[off] = 0.7500; (i) with this set would need beta <= 0.7500: False; with the leaves 03,12,13,23 added (a true cut): bound 2.7500
+== C. triangle families on 6 vertices: exact P[off] against the bounds ==
+180 (family, p) cases: violations of [P[off] <= (1+Delta/mu)/mu, P[off] <= exp(-mu^2/(2(mu+Delta))), Delta/mu <= mu Sigma(R), Delta/mu >= mu C(u,2)/(C(n,2) p) - p^(C(u,2)-1)]: 0; max P[off]/min(1, second moment) = 0.984; max P[off]/Janson = 0.992
+second moment at Sigma(R) = 1/2: bound 1/mu + 1/2 >= 1/2 for every mu; Janson form at Sigma = eps, mu >= 1/eps: <= exp(-1/(4 eps))
+```
+
+Author scripts: python3 experiments/s41/r1435_qsum.py (1.4 s), python3 experiments/s41/r1436_hub.py (0.1 s): outputs
+equal the tables of Sections 296, 297.
+
+### Verdict
+
+R478, R479 (i), R481, R482 (i), (iv): second AI audit: no gap found. R482 (ii), (iii): second AI audit: gap repaired.
+R480 (ii), hence the unconditional reading of R480 (iv), (v), C1359 and everything downstream that uses the cut
+Q_s(K): ERROR in the existence of the cut, second AI audit: OPEN GAP (the lemma is valid as a conditional statement
+for s-balanced certificates).
+
+A later pass should look at: Sections 301 to 305 (R483 PIECES: does it use the cut Q_s(K) and the min of R482 (iii);
+R484 ANCHOR: 'anchor recursion would give n^(k/4)'; R485, R486: the literature claims about Rossman and
+Cavalar-Kumar-Rossman need a human check against the papers).
