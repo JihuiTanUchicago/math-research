@@ -3599,3 +3599,6 @@ Topic check: R523 proves that every bad set must contain a fill pair of the pivo
 
 ## Round 1481 (item 90, round 7/10)
 Topic check: R524 shows the minimum-fill rule also fails the exact-weight Hall condition (F246), while the recursion (REC) itself holds for almost all pivots, because for q < 1/2 deeper deletions carry extra weight. The quadratic target becomes C1390, (REC) at fixed q <= 1/2 via a fractional transport.
+
+## Round 1482 (item 90, round 8/10)
+Topic check: audit run 111 verified C1377 on all 7-vertex graphs and repaired R506, and the adversarial search R525 found no graph on 8-10 vertices where every pivot fails the recursion (REC). The quadratic case therefore rests on one well-tested statement, C1383.

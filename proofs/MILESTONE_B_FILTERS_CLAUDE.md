@@ -12689,3 +12689,20 @@ Self-critique:
 1. The adversarial search maximized the Hall deficiency of the minimum-fill pivot only; it did not search for (REC) failures, which would be the decisive test.
 2. The one minimum-fill pivot that fails (REC) shows that rules matter for (REC) too; no rule has been identified that always satisfies it.
 3. Restricting to q <= 1/2 suffices for the application (p = e^(-2)) but weakens C1377 from all q to q <= 1/2.
+
+
+## Section 343 (round 1482, item 90 round 8/10): record of audit run 111 (C1377 verified on all 2097151 labelled graphs with 7 vertices; R506 repaired; R510 (ii) clause corrected); adversarial search finds no graph on 8-10 vertices where every pivot fails (REC) (R525, REC-ADV)
+
+Audit run 111 (audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, Sections 319-328, R501-R510). Findings taken over: R501 (i) minor (maximum over the two ranges of s, not a sum); R504: no fill iff the two outside neighbourhoods are linearly dependent (leaf or adjacent twins); R505: principal rank theorem holds for symmetric matrices over any field; R506 (i) ERROR in the probability bound for the rank loss (triangle counterexample: P[t >= 3] can exceed (2r (k/n)^2)^3; the corrected bound is of order C(2r,3) (k/n)^3) and (ii) a gap for r of order (n/k)^2 and above, both REPAIRED by the auditor; R509: an NF certificate implies a good matching (converse open); R510 (ii): one false clause corrected by annotation. Independent verification: C1377 holds on all 2097151 labelled graphs with 7 vertices on a 41-point q-grid (compiled C check), and C1376 holds directly (all forms and linear parts) for N <= 5. C1376, C1377, C1381, C1382, C1383 remain conjectures with evidence.
+
+Computation REC-ADV (R525; experiments/s41/r1482_recadv.py). For a graph A define best(q) = min over pivots of max over j of [q^2 P(X_A2 >= j-1) + (1 - q^2) P(X_A2 >= j) - P(X_A >= j)]; best(q) > 0 would mean that every pivot fails (REC). Local search (edge flips, two restarts) maximizing best(q):
+| N | q = 0.271 | q = 0.5 |
+| 8 | 0 | 0 |
+| 9 | -2.1e-5 | -2.0e-3 |
+| 10 | 0 | 0 |
+The maximum is 0 (equality, attained e.g. by matching-like components where (REC) is tight), never positive: no graph was found on which every pivot fails (REC). Together with R516, R522, R524 this is the strongest evidence so far for C1383 (some pivot satisfies (REC)), which with R510 gives C1382 -> C1377 -> C1376.
+
+Self-critique:
+1. The local search is short (at most 400 steps per size) and was not seeded with the known hard graphs (F245, F246); the value 0 shows the search finds tight cases but does not prove absence of failures.
+2. The fractional-transport form of C1390 (task (2)) was not implemented this round; only the aggregated (REC) was tested.
+3. With two rounds left in item 90, the cubic part (b) has not been attempted.
