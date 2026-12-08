@@ -951,3 +951,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1432: R474 + second moment + independence of N(K) and X -> R475 (CAND): candidate-rich leaves are on in X; C1355 (pair-moment condition per leaf) + R474 -> share >= 1 - 3p^2 - n^(-Omega(1)).
 - Round 1433: R474 + R475 + independence of T(K) and X -> R476 (XS): inside-K X-side negligible; remaining term E_K[sum q_g] (C1356) + R464 -> S >= n^(0.44 k - o(k)) (conditional).
 - Round 1434: R464-R476 + audit run 105 -> R477 (CHAIN85): conditional S >= n^(c sqrt k) under H1-H6; n^(0.44 k) needs a robust-sunflower bound; item 85 CLOSED; item 86 targets C1356 and positive-error pricing.
+- Round 1435: R474 + R476 -> R478 (LOCAL): H6 automatic for vertex-local gates; C1357 (mixing gates) carries the content of C1356.

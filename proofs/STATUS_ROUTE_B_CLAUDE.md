@@ -3458,3 +3458,6 @@ Topic check: approximation errors inside the planted clique that are already pre
 
 ## Round 1434 (item 85 closed)
 Topic check: item 85 assembled a conditional planted-clique lower bound for monotone circuits; after the audit priced the positive plucking errors, it gives S >= n^(c sqrt(log n)) at k = ln n, superpolynomial, under four unproved hypotheses (R477). The open inputs are the null-side error sum on a random certificate (C1356) and a robust-sunflower bound that would restore n^(Omega(log n)).
+
+## Round 1435 (item 86, round 1/10)
+Topic check: for detectors whose gates each look at one fixed vertex set, the null-side error hypothesis holds with a wide margin and plucking never occurs (R478), but such detectors are huge by simple counting. The hypothesis has content only for gates that mix different vertex sets, which is exactly how small circuits would share work (C1357).

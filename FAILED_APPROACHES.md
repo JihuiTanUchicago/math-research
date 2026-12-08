@@ -1449,3 +1449,7 @@ False: the chain detector's tree has a single first discarded union, so P[all sm
 
 ## Note (round 1434): the n^(0.44 k) figure of Sections 282-292
 Audit run 105: it ignored the positive errors of plucking; with Erdős-Rado plucking priced, the chain gives only S >= n^(c sqrt k). The figure is withdrawn as a consequence; n^(Omega(k)) would need a robust-sunflower term bound. Section 295; R477.
+
+
+## Note (round 1435): testing C1356 on vertex-local detectors
+For vertex-local detectors C1356 holds trivially (R478) and the circuits are large by counting, so these tests carry no information about small circuits; the content of C1356 is in gates mixing vertex sets (C1357). Section 296.

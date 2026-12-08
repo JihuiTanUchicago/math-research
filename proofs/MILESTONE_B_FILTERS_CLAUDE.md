@@ -11660,3 +11660,36 @@ Self-critique:
 1. The chain combines lemmas proved under different hypotheses; (H3)-(H6) are four separate unproved conditions, so the conditional bound is far from a theorem.
 2. The downgrade from n^(0.44 k) to n^(c sqrt k) follows the audit's pricing of plucking; the constant c was taken from the audit's figures and not recomputed here.
 3. R468-R476 are unaudited; any error in R474 (the uniform share 1 - 3p^2) would remove the central step.
+
+
+## Section 296 (round 1435, item 86 round 1/10): Lemma LOCAL: for vertex-local detectors C1356 holds with E_K[sum q_g] = sum p^(|E(H)|) <= 0.13 (k = 5..10, p <= 0.43) and no positive plucking errors; the content of C1356 lies entirely in gates that mix vertex sets (R478, C1357)
+
+Definition. A gate g is vertex-local if it is a function of the edges inside a fixed vertex set W_g (for example gate(W) in the drop3 or chain structures, or any AND/OR of gates local to subsets of W_g); a circuit is vertex-local if all its gates below the top OR over k-sets are vertex-local. A mixing gate is one whose inputs are local to different vertex sets and that is not itself local to a set of size at most k (e.g. an OR over triangles of different k-sets).
+
+Lemma LOCAL (R478, proved).
+(i) In a vertex-local detector, every gate g of T(K) below the top has W_g inside K, so all its approximator terms (unions of leaf triangles) lie inside K; each such gate carries at most one term inside K (R474 (i)), so the plucking of audit run 105 never fires and there are no positive plucking errors on T(K).
+(ii) Negative errors at Y occur only at first discarded unions (D_g(Y) = 1 needs both inputs' terms present in Y and the union discarded); the null-side error rate of such a gate is q_g = P[E(T_1) cup E(T_2) inside X] = p^|E(H)| because the terms lie inside W_g. Hence E_K[sum over g in T(K) of q_g] = sum over first discarded unions of p^|E(H)|, exactly.
+(iii) Computation (experiments/s41/r1435_qsum.py):
+
+| detector | k | L2 | first discarded unions | min |E(H)| | p = 0.43 | p = 0.34 | p = 0.24 | p = 0.14 |
+|---|---|---|---|---|---|---|---|---|
+| chain | 5 | 3 | 1 | 5 | 1.5e-2 | 4.5e-3 | 8.0e-4 | 5.4e-5 |
+| chain | 10 | 8 | 1 | 30 | 1.0e-11 | 8.8e-15 | 2.6e-19 | 2.4e-26 |
+| balanced | 6 | 3 | 10 | 5 | 1.3e-1 | 3.9e-2 | 6.8e-3 | 4.5e-4 |
+| balanced | 10 | 5 | 23 | 6 | 7.6e-3 | 1.6e-3 | 1.9e-4 | 7.5e-6 |
+| balanced | 10 | 8 | 4 | 25 | 7.3e-10 | 2.0e-12 | 3.2e-16 | 4.5e-22 |
+| drop3 | 6 | 3 | 9 | 6 | 5.7e-2 | 1.4e-2 | 1.7e-3 | 6.8e-5 |
+| drop3 | 8 | 4 | 27 | 10 | 5.8e-3 | 5.6e-4 | 1.7e-5 | 7.8e-8 |
+| drop3 | 8 | 6 | 3 | 21 | 6.0e-8 | 4.4e-10 | 2.9e-13 | 3.5e-18 |
+
+(24 rows in the script output.) The sum is at most 0.13 (balanced, k = 6, L2 = 3, p = 0.43) and falls very fast with L2 and with p; C1356 (<= 1/2) holds for all of them with a large margin.
+(iv) Size. A vertex-local detector accepting a fraction a of the k-sets needs top-level gates local to sets W with |W| >= k covering them, hence at least a C(n,k)/max_W C(|W|,k) such gates; for |W| = O(k) this is n^(Omega(k)) by counting alone, so vertex-local detectors are not where a lower-bound argument is needed.
+
+C1357 (refines C1356). The null-side error sum E_K[sum over g in T(K) of q_g] is at most 1/2 + (contribution of mixing gates on T(K)), and the mixing-gate contribution is bounded by the expected number of X-present terms outside K carried by mixing gates of T(K) times the probability that they make D_g(X) = 1; for detectors of size n^(O(log n)) with P[C(X) = 1] <= 1 - beta this contribution is at most 1/4.
+
+Bearing on P vs NP. Structural: the remaining null-side hypothesis (H6) of the chain R477 is now located precisely: it is automatic for vertex-local gates (whose circuits are large anyway) and has content only for gates that mix vertex sets, the same feature that lets small circuits share work across k-sets.
+
+Self-critique:
+1. The positive-error part (b) of item 86 is trivial here only because vertex-local trees never pluck; for mixing gates plucking is essential and was not priced.
+2. (iv) shows vertex-local detectors are large by counting, so (iii) verifies C1356 only on circuits that need no lower-bound argument.
+3. C1357's 'mixing-gate contribution <= 1/4' is a placeholder conjecture without a mechanism yet.
