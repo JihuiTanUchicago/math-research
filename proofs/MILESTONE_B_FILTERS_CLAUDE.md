@@ -13537,3 +13537,30 @@ By R514, the planted advantage of a cubic P is |E_X[(-1)^P G]|/2 with the plante
 1. The R547/R548 induction was set up on a pivot reduction that is now known to be lossy; it may need to be replaced by a deletion-injection argument as in 370.3.
 2. C1406 is only formulated for j = 1.
 3. The planted-side paragraph is an assessment, not a result.
+
+## Section 371 (round 1508, item 93 round 4/10): Deletion Lemma (a zero configuration loses its zero status when one vertex of a contained monomial is deleted) and the deletion injection C1406 verified: single-vertex deletions already match all bad sets in every test (e3, triangle parity on K_5, K_6, 151 sparse and 40 dense random cubics with quadratic part) (R551, DELETION; C1406 supported)
+
+Status: PENDING AUDIT.
+
+### 371.1 Deletion Lemma (proved)
+Let M_T = Q + sum_(l in T) C_l and suppose M_T restricted to T is zero. If m = {a, b, c} is a monomial of C with m inside T, then the (b, c) entry of M_(T - a) is 1; in particular M_(T - a) restricted to T - a is nonzero.
+Proof. The (b, c) entry of M_S is Q_bc + #{l in S : {l, b, c} is a monomial} mod 2. Passing from S = T to S = T - a removes exactly the term l = a, which is present because {a, b, c} is a monomial. The entry was 0 on T, so it is 1 on T - a, and b, c lie in T - a. QED.
+Check (experiments/s41/r1508_delinj.py): 384 of 384 (T, monomial, vertex) instances in zero configurations.
+
+### 371.2 Deletion injection C1406 (experiments/s41/r1508_delinj.py, r1508_dense.py)
+For a maximum disjoint family F: B = {T containing some m in F, M_T = 0 on T}, G = {T containing no m in F, M_T != 0 on T}; edges T -> T - x with T - x in G (weight ratio (1 - s)/s >= 1 for s <= 1/2).
+| test set | cases | total size of B | Hall failures with single deletions |
+|---|---|---|---|
+| e3 on 4 variables | 1 | 1 | 0 |
+| triangle parity K_5 (nu = 2), K_6 (nu = 4) | 2 | 0, 0 | 0 |
+| sparse random (C, Q), n = 8, 9 | 150 | 2 | 0 |
+| dense random (C, Q), n = 8, 16-40 monomials | 40 | 33 | 0 |
+So the j = 1 case of C1403 holds in all these cases through an explicit weight-non-decreasing injection; bad sets are rare.
+
+### 371.3 Towards a proof of C1406
+By the Deletion Lemma every T in B has neighbours T - x (x in a family monomial inside T) with M nonzero. Such a neighbour can fail to lie in G only if it still contains a family monomial, i.e. if T contains at least two family monomials. If T contains exactly one family monomial m, all three deletions x in m land in G, so the only obstruction to a greedy injection is collisions: T - x = T* - y for two bad sets T, T*. A proof needs either a canonical choice of x (for example the smallest vertex of the unique family monomial) together with an injectivity argument, or a counting argument per image.
+
+### 371.4 Referee self-criticism
+1. Bad sets are rare in all tests (36 in total), so the Hall evidence is thin; structured zero configurations (unions of e3 blocks) should be constructed deliberately.
+2. C1406 covers only j = 1; the general j needs a rank analogue of the Deletion Lemma.
+3. The general-j recursion keeping the off-D surplus (task (3)) was not attempted this round.

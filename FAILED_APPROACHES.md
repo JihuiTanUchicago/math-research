@@ -1691,3 +1691,6 @@ Cubic 034, 127, 145, 256, 067, 027, 046, 134 (n = 8, Q = 0, nu = 2): every pivot
 
 ## F266 (round 1507): C1404 (on-D domination by 1 + Bin(nu - 1, s^3))
 e3 on four variables (x0x1x2 + x0x1x3 + x0x2x3 + x1x2x3): for any pivot, T = {0, 1, 2, 3} gives M_T = 0, so P(X >= 1 | D) = 1 - s < 1. C1403 still holds (ratio 4(1 - s)). The pivot induction of R547 discards the off-D surplus and cannot prove C1403 as stated.
+
+## F267 (round 1508): slow exact search for maximum disjoint families
+Enumerating all subsets of up to 40 monomials to find maximum disjoint families made the dense tests time out (two 9-minute runs lost); limiting the search to families of size at most 3 (nu <= 2 for n = 8) fixed it. Recorded as a tooling note.

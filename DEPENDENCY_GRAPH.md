@@ -1024,3 +1024,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1505: R548 (SHIFT): C1405 -> C1404 -> (R547) C1403 -> C1402; F264
 - Round 1506: R549 (PIVOT-RULES); F265 kills C1405 as a universal route; chain is C1404 -> (R547) C1403 -> C1402
 - Round 1507: R550 (E3-COUNTER); F266 refutes C1404, so the R547 induction as stated cannot prove C1403; C1406 -> C1403 at j = 1
+- Round 1508: R551 (DELETION) -> C1406 -> C1403 at j = 1

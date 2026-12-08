@@ -903,3 +903,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1506: no new external references.
 
 - Round 1507: no new external references.
+
+- Round 1508: no new external references.
