@@ -3651,3 +3651,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1502 (topic check): the quadratic case of C1373 (AC0[parity]-style lower bound route for planted clique at k = n^delta) is assembled as QUAD-THM pending audit. For cubics the null-side domination by Bin(nu, s^3) holds in all tests (C1402), but the planted activation issue (R513, R514) remains.
 
 - Round 1503 (topic check): on the cubic side of the bias chain behind C1373 (k = n^delta). C1402 is restricted to s <= 1/2 (F262), and its perturbation-robust form C1403 holds in all tests and fits the monomial-pivot induction of R544.
+
+- Round 1504 (topic check): item 92 closed with the quadratic rank-bias line proved (R544, R545, pending audit). On the cubic side C1403 reduces to the on-D statement C1404 (R547), which holds in all tests. Item 93 targets C1404 and the planted side for cubics.

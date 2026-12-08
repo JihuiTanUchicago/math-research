@@ -895,3 +895,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1502: no new external references.
 
 - Round 1503: no new external references.
+
+- Round 1504: no new external references. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.

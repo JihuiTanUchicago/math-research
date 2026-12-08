@@ -13392,3 +13392,50 @@ A quadratic term cannot cancel a monomial on its own: for C = x_1 x_2 x_3 and T 
 1. 365.4 shows cancellation is possible (Q equal to the triangle of the monomial), so C1403 can only hold because other configurations compensate in distribution; the tests are small (n <= 8).
 2. K_6 is the only structured case where the original C1402 fails; larger cliques were not tested.
 3. The on-D branch of the induction is not yet formulated.
+
+## Section 366 (round 1504, item 92 round 10/10): C1403 reduces to a single conditional statement on the event that the pivot monomial is sampled; the off-D branch is proved by induction, the on-D branch (C1404) holds for every pivot in 80 random tests while its pointwise version fails (R547, CUBIC-REDUCE; F263; C1404)
+
+Status: PENDING AUDIT.
+
+### 366.1 Lemma CUBIC-REDUCE (proved)
+Let C be a cubic form on V, Q an alternating matrix on V, nu = nu(C), and {i, j, k} a monomial in a maximum family of disjoint monomials; put piv = {i, j, k}, D = {piv inside T}, P = T cap piv, T' = T - piv (s-random on V - piv, independent of P). Let C' be the cubic formed by the monomials of C disjoint from piv; nu(C') >= nu - 1.
+(a) Off D (and also on D): the restriction of M_T = Q + sum_(l in T) C_l to T' equals (Q + sum_(l in P) C_l) restricted to T' plus sum_(l in T') C'_l restricted to T'. Indeed an entry (a, b) with a, b in T' receives c_lab from every l in T; l lies in P or in T', and for l in T' the monomial {l, a, b} avoids piv, so it belongs to C'. Hence M_T restricted to T' is an instance of C1403 for the pair (Q_P, C') on V - piv with Q_P = Q + sum_(l in P) C_l.
+(b) Since rank(M_T) >= rank(M_T restricted to T'), the induction hypothesis (C1403 on fewer variables) gives, for every pattern P, X_T given P >=_st Bin(nu - 1, s^3).
+(c) Therefore C1403 for (Q, C) follows from C1403 on fewer variables together with
+  C1404 (on-D branch): for some pivot monomial of a maximum disjoint family, X_T given D >=_st 1 + Bin(nu - 1, s^3) for s in [0, 1/2],
+because P(X_T >= j) >= s^3 P(Bin(nu - 1, s^3) >= j - 1) + (1 - s^3) P(Bin(nu - 1, s^3) >= j) = P(Bin(nu, s^3) >= j).
+This is the cubic analogue of R544; part (a) is the repair of F261.
+
+### 366.2 Computation (experiments/s41/r1504_onD.py)
+80 random pairs (C, Q), n = 8, 2 to 6 monomials, Q with 0 to 6 edges; every monomial of every maximum disjoint family used as a pivot (237 cases); s = 0.05, ..., 0.5.
+| statement | result |
+|---|---|
+| (A) pointwise rank(M_T) >= 2 + rank(M_T on T - piv) for T containing piv | 7462 of 7584 (T, pivot) pairs, fails in 122 (F263) |
+| C1404: X_T given D >=_st 1 + Bin(nu - 1, s^3) | holds for all 237 pivots |
+| off-D: X_T given P >=_st Bin(nu - 1, s^3), each P | holds for all 237 pivots (as implied by (b)) |
+| cubics with a pivot satisfying both | 80 / 80 |
+
+### 366.3 Why the pointwise bound fails and what remains
+On D the 3 x 3 block of M_T on piv is alternating, hence singular, so a Schur elimination of all three pivot rows is impossible; eliminating a nonsingular 2 x 2 sub-block produces entries quadratic in the indicator of T, which leaves the class of C1403 (F263). C1404 must therefore be proved in distribution, for example by pairing T with T + {x} for a vertex x that restores the rank.
+
+### 366.4 Referee self-criticism
+1. CUBIC-REDUCE is the honest analogue of R544 but moves the whole difficulty into C1404.
+2. Tests are small (n = 8); the pivot may need to be chosen carefully for larger cubics.
+3. The cubic null bias is only one half of the cubic case of C1373; the planted activation (R513, R514) is untouched.
+
+## Section 367 (round 1504): summary of item 92 (rounds 1495 to 1504)
+
+| round | result |
+|---|---|
+| 1495 | R538 N8-EXHAUST: C1394, C1393 on all 8-vertex graphs; C1376 for order <= 8; F254 |
+| 1496 | R539 N9-EXHAUST: C1376 for order <= 9; ONE-SWAP at j = 1; F255 |
+| 1497 | R540 ONE-SWAP-ALL for N <= 9; F256 |
+| 1498 | R541 GIRTH5 (proved formula); F257 (C1400, C1394 false at N = 10), F258 (C1393, uniform C1392 false) |
+| 1499 | R542 PIVOT-LP; F259 (no one-step pivot distribution works at 19, 20 vertices) |
+| 1500 | R543 EXPAND (exact q^2 term) and TWO-STEP; C1401 |
+| 1501 | R544 MIXED-PIVOT: C1382, hence C1377 and C1376, for all quadratic forms (with Lemma GOOD-EDGE); F260 |
+| 1502 | R545 QUAD-THM: quadratic case of C1373 assembled; CUBIC-NU; C1402; F261 |
+| 1503 | R546 CUBIC-TESTS; F262; C1403 |
+| 1504 | R547 CUBIC-REDUCE; F263; C1404 |
+
+Main result: R544 (proved, pending audit) closes the quadratic rank-bias line: rank(A_S)/2 >=_st Bin(r, q^2) for every alternating A over F2, hence |E_p[(-1)^P]| <= (1 - 2p^2)^(rank/2) for every quadratic form, and with R501, R503, R506 the quadratic case of C1373 (R545). Open: C1404 (cubic on-D branch), which by R547 gives C1403 and C1402 (cubic null bias), and the planted side for cubics. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.

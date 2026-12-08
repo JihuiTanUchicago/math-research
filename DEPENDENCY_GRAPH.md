@@ -1020,3 +1020,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1501: R534 -> GOOD-EDGE -> R544 (MIXED-PIVOT) = C1382 -> C1377 -> C1376 (with R503) -> quadratic case of C1373 (with R506); C1387, C1392-C1401 superseded; F260
 - Round 1502: R501 + R503 + R506 + R544 -> R545 QUAD-THM (quadratic case of C1373); C1402 -> cubic null bias via R512 (ii)
 - Round 1503: R546 (CUBIC-TESTS); F262 restricts C1402 to s <= 1/2; C1403 -> C1402 -> cubic null bias via R512 (ii)
+- Round 1504: R547 (CUBIC-REDUCE): C1404 + induction -> C1403 -> C1402 -> cubic null bias via R512 (ii); F263; item 92 closed, item 93 opened

@@ -1679,3 +1679,6 @@ Deleting the three variables of a pivot monomial does not give a principal subma
 
 ## F262 (round 1503): C1402 for all s in [0, 1]
 Triangle parity on K_6: nu = 4 edge-disjoint triangles but rank(M_V)/2 = 2 on the full set, so X_T >=_st Bin(4, s^3) fails at s = 1 (and Bin(3, s^3) as well). The statement is kept only for s <= 1/2, where the ratio is at least 1.99.
+
+## F263 (round 1504): pointwise on-D bound for cubic pivots
+rank(M_T) >= 2 + rank(M_T restricted to T - {i, j, k}) for T containing the pivot monomial fails in 122 of 7584 (T, pivot) pairs (n = 8). The 3 x 3 pivot block is alternating, hence singular, and a 2 x 2 Schur elimination produces entries quadratic in the indicator of T, leaving the class of C1403. The on-D branch must be distributional (C1404).
