@@ -11879,3 +11879,24 @@ Self-critique:
 1. (iv) is a recursion under an explicit no-sharing hypothesis, not a proof; the factor C(n_j,2)/C(k_j,2) per step assumes each anchored copy is detected by its own sub-circuit.
 2. 'Shared gates are mixing gates' (C1363) is exactly where small circuits could gain: a gate shared by two anchors need not be an OR over anchors; it may compute a common subfunction (e.g. a clique test on a set disjoint from both anchors).
 3. No numerical test on an actual anchored circuit was run; the table is the recursion only.
+
+
+## Section 303 (round 1442, item 86 round 8/10): literature calibration: the conditional exponent k/4 of R484 is Rossman's tight average-case monotone bound n^(k/4 + O(1)); C1356-C1363 restate parts of a known theorem for constant k (R485, F235)
+
+Literature check (web search, round 1442). B. Rossman, The monotone complexity of k-clique on random graphs, FOCS 2010 and SIAM J. Comput. 43(1) (2014) 256-279: the average-case complexity of k-Clique on monotone circuits at the threshold density of G(n,p) is n^(k/4 + O(1)) (lower bound via quasi-sunflowers, matching upper bound). Course notes by Rossman (CSC2429, 2019) state the form: every monotone C satisfies P[C(Y) = 1] + P[C(N) = 0] <= 1 + o(1) + size(C)/Omega(n^(k/4)), with Y the planted and N the null distribution at p = n^(-2/(k-1)). For constant-depth circuits, Rossman (STOC 2008) proved omega(n^(k/4)), with a matching construction by Amano.
+
+Lemma CAL (R485, record).
+(i) The conditional bound of R484 (iv) (anchor recursion, S >= n^(k/4 - o(k))) has exactly the exponent of Rossman's theorem, and his upper bound n^(k/4 + O(1)) shows that no argument on this route can give more than k/4 in the exponent for monotone circuits at threshold density.
+(ii) Hence C1356-C1363 (null-side error sums, spread/core decompositions, anchors and sharing) are, for constant k, consequences of a known theorem proved with quasi-sunflowers; the items 82-86 reconstructed parts of that proof in the language of certificate cuts and anchors.
+(iii) What could be new on this route is only uniformity in k (k up to ln n or beyond); whether Rossman's argument is stated for growing k was not checked beyond the abstracts and notes quoted above, and is recorded as an open point, not as a claim.
+
+F235 (recorded in FAILED_APPROACHES.md). Treating C1356-C1363 as open research targets toward new lower bounds: for constant k they follow from Rossman's theorem, and the exponent k/4 is tight for monotone circuits; the route yields no information beyond monotone circuits, so it cannot bear on P vs NP by itself. Lesson: route B's monotone planted-clique line has reached a known, tight theorem; further effort should either (a) check and possibly extend uniformity in k, or (b) move to a non-monotone model.
+
+Part (2) of the task (tiny shared example) was not run: the literature check shows that any sharing scheme is bounded below by Rossman's n^(k/4) for constant k, so a small-n example cannot decide anything new.
+
+Bearing on P vs NP. Calibration: the monotone planted-clique work of items 82-86 converges to a known tight theorem; its value is a reconstruction in certificate/anchor language, not a new bound, and no part of it reaches non-monotone circuits.
+
+Self-critique:
+1. The calibration rests on the abstract and course notes found by search; the precise range of k in Rossman's theorem was not read from the paper.
+2. Earlier rounds should have checked this literature before building the conditional chain; the overlap was noticed only now.
+3. The 'reconstruction' value claimed in (ii) is unmeasured; parts of the chain (for example the null-side Janson corrections) may simply be weaker versions of steps in the published proof.

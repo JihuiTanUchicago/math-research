@@ -1476,3 +1476,7 @@ A cut gate anchored at a constant-size core (all accepted sets contain a fixed p
 
 ## F234 (round 1441): strict core doubling across levels (c_(2s) >= 2 c_s - overlap)
 False when the two merged gates share their anchor: a circuit can keep one anchor pair {a, b} through all levels (sub-circuits detecting (k-2)-cliques in common neighbourhoods). The cost then appears only through the number of anchors and the sharing between anchored sub-circuits (C1363). Section 302; R484.
+
+
+## F235 (round 1442): treating C1356-C1363 as open targets toward new lower bounds
+For constant k they follow from B. Rossman, The monotone complexity of k-clique on random graphs (FOCS 2010; SIAM J. Comput. 43 (2014) 256-279), whose n^(k/4 + O(1)) is tight; the route stays monotone and cannot bear on P vs NP by itself. Lesson: check uniformity in k or move to a non-monotone model. Section 303; R485.

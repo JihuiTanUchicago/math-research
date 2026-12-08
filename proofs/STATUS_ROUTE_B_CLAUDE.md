@@ -3479,3 +3479,6 @@ Topic check: the number of sunflower pieces in a gate's accepted family turns ou
 
 ## Round 1441 (item 86, round 7/10)
 Topic check: across layers a gate either grows its core, keeps a fixed anchor (as in the usual recursive 'clique through a fixed pair' detector), or mixes anchors and pays the null-side price (R484). If anchored sub-circuits could share work only through mixing gates, the recursion would force size about n^(k/4); whether real circuits can share common subfunctions across anchors more cheaply is the circuit-versus-formula question that remains (C1363).
+
+## Round 1442 (item 86, round 8/10)
+Topic check: the exponent k/4 that the anchor recursion would give is exactly Rossman's known, tight average-case lower bound for monotone circuits detecting k-cliques at threshold density (R485). So the monotone planted-clique line of items 82-86 has converged to a published theorem; its only possible novelty is uniformity in k, and it cannot reach non-monotone circuits (F235).

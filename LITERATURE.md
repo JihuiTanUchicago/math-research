@@ -771,3 +771,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1440: no new reference.
 
 - Round 1441: no new reference.
+
+- Round 1442: B. Rossman, The monotone complexity of k-clique on random graphs, FOCS 2010, 193-201; SIAM J. Comput. 43(1) (2014) 256-279 (average-case monotone complexity of k-Clique at threshold is n^(k/4 + O(1)), quasi-sunflowers). B. Rossman, On the constant-depth complexity of k-clique, STOC 2008, 721-730 (omega(n^(k/4)) for AC0).

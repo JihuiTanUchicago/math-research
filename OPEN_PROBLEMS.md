@@ -1013,6 +1013,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1361 (new, round 1439, refines C1360): cut families admit R*-spread core decompositions (R* about n^(u/k)) with m = n^(o(min(c_min, k))) pieces; then S >= n^(Omega(min(c_min, k))). The spread-to-Delta translation is proved (R482); the piece count is the open quantitative sunflower question. Section 300.
 - C1362 (new, round 1440, replaces C1361 after F233): multi-level anchors: either effective core sizes c_s at the cut grow to Omega(k) (S >= n^(Omega(k))) or combining anchored gates across levels costs n^(Omega(1)) per doubling (S >= n^(Omega(log k))). Section 301.
 - C1363 (new, round 1441, replaces C1362 after F234): gates shared between sub-circuits of different anchors are mixing gates priced by R483; then the anchor recursion gives S >= n^(k/4 - o(k)). Open: shared subfunctions not of mixing type. Section 302.
+- Status of C1356-C1363 (round 1442): for constant k these follow from Rossman's theorem (average-case monotone complexity of k-Clique is n^(k/4 + O(1))); open on this route only: uniformity in k (k up to ln n). Section 303; R485.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
