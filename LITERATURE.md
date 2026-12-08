@@ -965,3 +965,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1537: Janson inequality (S. Janson, T. Luczak, A. Rucinski, Random Graphs, Wiley 2000, Theorem 2.14 and Chapter 2): for fixed j and constant p, P(G(m, p) has no K_j) <= exp(-Omega(m^2)); used in R580 for fixed s. The biased Schwartz-Zippel bound (a nonzero F2 polynomial of degree D is nonzero with probability >= min(p, 1 - p)^D under independent bits) is proved inline by induction.
 
 - Round 1538: Janson inequality in the form P(X = 0) <= exp(-min(mu/2, mu^2/(2 Delta))) with Delta the sum over ordered pairs of distinct overlapping copies (S. Janson, T. Luczak, A. Rucinski, Random Graphs, Wiley 2000, Theorem 2.18); hypergeometric overlap bound P(|J cap J1| = i) <= C(j, i)(j/m)^i elementary.
+
+- Round 1539: no new external references.

@@ -14648,3 +14648,34 @@ For a fixed graph H with a vertex v of degree Delta = Delta(H), let P_H be the p
 2. The o(1) terms in CLIQUE-PACK and KS-GROW are not made explicit; n_0(eps) is astronomically large (the crossover with F275 is at n of order 1e18).
 3. ROW-ESCAPE gives only rank of order r p^D, so it cannot by itself produce the exp(-Theta(n^2)) rates seen numerically.
 
+
+
+## Section 404 (round 1539, item 96 round 5/10): subgraph-count parities of patterns with two dominating vertices have advantage exp(-c_H n) with depth |H| - 3; symmetrization gives no reduction of general polynomials to such parities (R582, JOIN-PATTERN and LEADING-VARIABLE; F286)
+
+Status: PENDING AUDIT.
+
+### 404.1 Lemma LEADING-VARIABLE (proved)
+Let f_b = g_b * w_b + g1_b (b in T) be polynomials over F2, where the w_b are distinct variables and no g_(b1), g1_(b1) (b1 in T) contains any w_b. If g_b is not the zero polynomial for every b in T, the f_b are linearly independent. Proof: in a nonzero sum over T1, the monomials w_b * m (m a monomial of g_b, b in T1) occur only in f_b and cannot cancel. QED.
+
+### 404.2 Setting
+H = K_2 join G_1: vertices v, u1 adjacent to each other and to all of G_1, |H| = Delta + 1 with Delta = |H| - 1, G_0 = H - v (u1 dominates G_0), F = H - {v, u1, u2} for a fixed neighbour u2 of u1 in G_0 other than v (any vertex of G_1), f = |F| = Delta - 2. P_H is the parity of the number of copies of H in the graph (degree e(H)).
+
+### 404.3 Theorem JOIN-PATTERN (proved)
+adv(P_H) <= exp(-c_H (n - k)) for n - k >= n_H.
+Proof. Steps 1 and 2 as in R578/R580 (x outside K, parts A, B, C of size w, free variables z_a = y_(xa)). A copy of H on {x} cup L with all star edges free uses x as a dominating vertex, and K_1 join G1 isomorphic to H means G1 isomorphic to G_0 (removing a dominating vertex of H gives G_0 up to isomorphism), so the top part of the conditioned polynomial is sum over Delta-sets L of free leaves of z_L times (number of copies of G_0 in Gamma[L] mod 2), of degree Delta.
+Step 3 (directions). Given the fixed variables, partition C_x into blocks of f vertices; each block induces a copy of F in Gamma with probability >= c_F = p^(e(F)) (1 - p)^(C(f,2) - e(F)), independently, so m >= c_F |C_x|/(2f) blocks U_1, ..., U_m induce F outside probability exp(-Omega(w)). PARTIAL-VDC with Delta - 2 directions supported on C* = union of these blocks: by DET-ENTRY, for a in A_x, b in B_x,
+  M(a, b) = sum over (Delta - 2)-subsets U of C* of det[h(U)] * (number of copies of G_0 on {a, b} cup U mod 2) = Gamma_ab kappa1(a, b) + kappa0(a, b),
+with kappa1 collecting the copies that use the edge ab.
+Step 4 (rows). Private randomness of row a: the edges from a to B cup C. Condition on all edges not meeting A and on the A-A edges; the rows are then independent polynomial maps of degree <= Delta - 1 in their private bits, and ROW-ESCAPE (R581) applies once dim V_a >= t.
+Step 5 (span condition). Since the blocks are disjoint, the det[h(U_i)] are independent, each equal to 1 with probability >= 0.288, so some block U* has det[h(U*)] = 1 outside probability 0.712^m. Consider in kappa1(a, b) the coefficient of the a-monomial prod_(u in U*) Gamma_(a u). A copy of G_0 on {a, b} cup U using ab in which a is adjacent to all of U* must have vertex set {a, b} cup U*, so only U = U* contributes; there a is adjacent to everything (a dominating role) and the copy uses e(G_0) - (Delta - 1) - (deg(b) - 1) edges inside U*, which equals e(F) = e(Gamma[U*]) when b plays u2, so all edges of Gamma[U*] are used; hence a copy whose b-edge set equals W0 = the image of N(u2) - {v, u1} is unique (its edge set is determined), and the coefficient of the b-monomial of W0 is 1. Hence this coefficient is det[h(U*)] times a nonzero polynomial g(b) in the edges from b to U* (it contains the monomial of a copy with a -> u1, b -> u2), of degree <= Delta - 2. By BIASED-SZ, g(b) = 1 with probability >= p^(Delta - 2), independently over b (the b-edges are independent of the a side and of U*). For every b with g(b) = 1, kappa1(a, b) is a nonzero polynomial in the private bits of a, for every a simultaneously; by LEADING-VARIABLE (leading variables Gamma_ab) dim V_a >= T := #{b : g(b) = 1}, and T >= Bin(|B_x|, p^(Delta - 2)) stochastically.
+Bound. With r rows, t = min(r p^(Delta - 1), T)/2: E 2^(-rank/2) <= P(sizes small) + exp(-Omega(w)) [packing, U*] + P(Bin(r, p^(Delta - 1)) < t) + P(T < t) + 2^(-t/2) = exp(-Omega_H(w)), so |bias|^(2^(Delta - 2)) <= exp(-Omega_H(w)) and adv(P_H) <= exp(-c_H (n - k)). QED.
+The depth is Delta - 2 = |H| - 3, against e(H) - 2 for SPARSE-VDC alone. For H = K_s this recovers R580 for fixed s (without Janson, since the packing here uses induced copies in disjoint blocks).
+
+### 404.4 What remains for C1425 and C1373
+For H without two dominating vertices the a-monomial of a copy does not determine the direction set U, and coefficients of different U can cancel; a different choice of leading variables or of direction supports is needed. For general polynomials F286 shows that permutation symmetry gives no reduction to pattern parities, and F285 shows that conditioning gives no depth reduction without a hereditary structure.
+
+### 404.5 Referee self-criticism
+1. The class K_2 join G_1 is narrow (every such H has diameter <= 2 and two universal vertices); cycles, paths and wheels are not covered.
+2. ROW-ESCAPE only gives rank of order r p^(Delta - 1), hence exp(-c_H n) with c_H exponentially small in |H|; no growing-size statement was attempted for this class.
+3. The span argument uses the coefficient of a single a-monomial and discards everything else, which is wasteful but keeps the proof free of cancellation issues.
+
