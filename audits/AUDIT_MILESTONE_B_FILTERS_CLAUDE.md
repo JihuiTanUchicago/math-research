@@ -4189,3 +4189,61 @@ conclusion (C1389 false) unchanged and now witnessed at 7 vertices. Not PROVEN: 
 A later pass should look at: Sections 349 onward (R531 closed form c = P1 + P2 - N_bad: the exhaustive tables of
 audit_r1481_r1487_c1393.c can be reused to test it; R534 symplectic characterization of 4-drop edges has a proof);
 the bound column of R526 (ii).
+
+
+## Audit pass 2026-12-08 (run 113, second unit): Sections 349 to 352 (rounds 1488 to 1491: R531 to R534, F248, F249, C1394 to C1396)
+
+Audited commit of the proof file: bc26378 (the first unit of this run; the research sections are unchanged since 0a7329e).
+Scope read line by line: Sections 349 to 352. In Section 350 the record of audit run 112 was compared with the audit log
+only. C1394, C1395, C1396 are conjectures, not audited as theorems.
+
+### Findings by lemma
+
+- R531 (i): OK. One-endpoint pairs give sum f(Z) cut(Z), no-endpoint pairs sum f(Z) e(complement); cut + e(complement)
+  = |E| - e(Z). (ii): OK. The map (U, uv) -> (U - u, uv), (U - v, uv) is injective (U = Z + outside endpoint), and
+  f = 1 on the images; unmatched pairs have r(Z) = r(Z + w) = 2j; the cases -1 / +1 of f(U - e) - g(U) are as stated
+  because r(U - e) >= r(U) - 4. (iii): reproduced with own code and extended to N = 7 (C1394 holds there).
+- R532 (i), (ii): author's programs re-run for N = 5, 6, 7; numbers equal (60 / 60, 12690 / 10380; 0 failures in 1127,
+  72018, 7481069 cases). Not reimplemented. F248 is a record of (i).
+- R533, 351.2: ERROR in the table and in the section title. Max b(U) at N = 6 is 8, not 2 (the author's program prints 8).
+  b = 3, 4, 5, 6, 8 occur 3840, 4710, 2592, 420, 90 times at N = 6. Hand example with b = 3: edges 01, 02, 03, 05, 14, 23.
+  Joint counts are a truncated window (b <= 4, I <= 6); 'b = 2 occurs only with I = 6' is false ((2,10): 1020 at N = 5,
+  104040 at N = 6). Other columns confirmed. C1396 (a) false already at N = 6; 351.5 'which the data exclude' unfounded.
+  C1396 (b) I >= 2b + 2 holds for order at most 7 (smallest I per b at N = 7: 4, 6, 11, 12, 16, 26, -, 44).
+  351.3: OK (each left vertex spreads 1/I(U) on Im(U); load <= 1 is a fractional saturating matching; integrality).
+- R534 (i), (ii), (iii): OK, checked line by line; exhaustive verification for order at most 7 (criterion for every pair
+  u != v, (i), y_u(u) = 0, symmetry). Pfaffian remark: A^(-1)_uv = Pf(A_(U-u-v))/Pf(A), and Pf mod 2 counts perfect
+  matchings: OK. 352.2: P4 checked by hand (b = 1, I = 4); k copies reproduced by the author's script (k <= 4).
+  352.3: all rows but the Hall row reproduced with own code; the Hall row by re-running the author's program.
+  MINOR: joint rows are a window (23733990 of 50273307 sets); b(U) = 8 occurs already at N = 6.
+
+### Tests run
+
+    gcc -O2 -o closed audits/scripts/audit_r1488_r1491_closed.c
+    ./closed 5
+    A. cases (graph,j,m) 11346; c != P1+P2-N_bad: 0; c != form (i): 0; c < 0: 0; N_bad > 0: 1127; N_bad > P1: 0; N_bad > P2: 827
+    B. sets U with r(U) >= 4: 3108; with b(U) >= 1: 2250; b > I: 0; max b: 2; min I given b >= 1: 4; min I/b: 3.0000; max uniform load: 0.5000
+       joint counts (b, I, number): (1,4,1080) (1,5,60) (1,15,60) (2,6,30) (2,10,1020)
+    C. R534: pairs (U, u, v) 81840; mismatches: 0 / 0 / 0; 4-drop pairs 6600, of which edges 3300
+    ./closed 6      (1 s)
+    A. cases (graph,j,m) 551397; c != P1+P2-N_bad: 0; c != form (i): 0; c < 0: 0; N_bad > 0: 72018; N_bad > P1: 0; N_bad > P2: 53766
+    B. sets U with r(U) >= 4: 413812; with b(U) >= 1: 264222; b > I: 0; max b: 8; min I given b >= 1: 4; min I/b: 3.0000; max uniform load: 0.7500
+    C. R534: pairs (U, u, v) 7864080; mismatches: 0 / 0 / 0; 4-drop pairs 821340, of which edges 410670
+    ./closed 7      (3 min 53 s; joint counts are printed only for I < 64)
+    N=7 graphs 2097151
+    A. cases (graph,j,m) 47643288; c != P1+P2-N_bad: 0; c != form (i): 0; c < 0: 0; N_bad > 0: 7481069; N_bad > P1: 0; N_bad > P2: 5175455
+    B. sets U with r(U) >= 4: 85926036; with b(U) >= 1: 50273307; b > I: 0; max b: 8; min I given b >= 1: 4; min I/b: 3.0000; max uniform load: 1.0000
+       joint counts (b, I, number): (1,4,19289970) (1,5,2907240) (1,6,165270) (1,7,56280) (1,8,840) (1,9,1470) (1,12,12600) (1,13,5040) (1,15,2743020) (1,16,13860) (1,18,10920) (1,20,15540) (1,21,54600) (1,22,15120) (1,23,3780) (1,24,12600) (1,25,15120) (1,27,1050) (1,28,7980) (1,29,17640) (1,31,2520) (1,32,13860) (1,33,12600) (1,34,7560) (1,35,33180) (1,36,3780) (1,37,2520) (1,38,6300) (1,39,25200) (1,40,67200) (1,41,27720) (1,42,7560) (1,44,3780) (1,45,5880) (1,46,20160) (1,47,25200) (1,48,13860) (1,49,6300) (1,50,12600) (1,51,5040) (1,52,83160) (1,53,5040) (1,54,11340) (1,55,13860) (1,56,5040) (1,57,15120) (1,58,7560) (1,59,5040) (1,61,3780) (1,62,5040) (1,63,3780) (2,6,1371510) (2,8,191100) (2,10,16507995) (2,12,173880) (2,13,7560) (2,14,10080) (2,16,7560) (2,18,1260) (2,24,83160) (2,25,7560) (2,26,20160) (2,27,10080) (2,28,420) (2,30,16380) (2,31,5040) (2,34,5460) (2,35,2520) (2,36,16380) (2,37,5040) (2,38,630) (2,39,2520) (2,40,5040) (2,41,2520) (2,42,99540) (2,43,2520) (2,44,7560) (2,45,6300) (2,46,3780) (2,48,5040) (2,49,5040) (2,50,2520) (2,52,12600) (2,53,5040) (2,54,171360) (2,56,7560) (2,58,5040) (2,59,7560) (2,60,12600) (2,61,10080) (2,62,31080) (2,63,1260) (3,11,1260) (3,12,221760) (3,14,172620) (3,15,10080) (3,16,3780) (3,18,327600) (3,19,1260) (3,20,2520) (3,21,1260) (3,22,163800) (3,24,163800) (3,27,12600) (3,28,10080) (3,31,5040) (3,32,2520) (3,33,5040) (3,36,840) (3,37,2520) (3,38,327600) (3,40,54600) (3,41,5460) (3,42,163800) (3,43,7560) (3,44,6300) (3,47,1260) (3,48,2100) (3,49,7560) (3,51,1680) (3,54,163800) (3,59,2520) (3,61,1260) (3,62,2520) (4,12,315) (4,15,5040) (4,16,3780) (4,17,2520) (4,18,327600) (4,20,40950) (4,21,2520) (4,22,330120) (4,23,2520) (4,24,81900) (4,28,327600) (4,29,6300) (4,30,163800) (4,33,5040) (4,38,327600) (4,41,2520) (4,44,204855) (4,47,5040) (4,48,1260) (4,49,2520) (4,52,163800) (4,54,163800) (4,60,13650) (5,16,1260) (5,18,1260) (5,22,163800) (5,23,1260) (5,24,166320) (5,25,1260) (5,28,409500) (5,31,1260) (5,42,163800) (5,52,245700) (5,54,1260) (5,60,32760) (6,26,1260) (6,30,163800) (6,56,630) (6,60,210) (6,62,27300) (8,44,40950)
+    C. R534: pairs (U, u, v) 1409285472; mismatches of the 4-drop criterion or of the symmetry of omega: 0; mismatches of (i) / solvability: 0; y_u with nonzero u-coordinate: 0; 4-drop pairs 171096660, of which edges 85548330
+
+    Author programs re-run: experiments/s41/r1488_closed.c (5, 6), r1489_map.c (5, 6), r1489_map2.c (5, 6, 7: 112 s),
+    r1490_perU.c (5, 6, 7: 66 s; prints max b(U): 8 for N = 6), r1491_drop.py: outputs equal to the text except the
+    N = 6 entry 'max b(U) = 2' of 351.2.
+
+### Verdict
+
+R531, R534: second AI audit: no gap found. 351.2: table and title corrected by annotation (max b(U) = 8 at N = 6);
+no later statement depends on the false entry. R532 and the Hall row of 352.3: reproduced with the author's programs
+only. C1394 (order <= 7, own code) and C1395 (order <= 7, author's code) remain conjectures in general.
+A later pass should look at: Sections 353 to 356 (R535 to R537: N = 8 samples, EXT-HALL, J1-FORM, J1-CENSUS);
+an independent implementation of the local Hall check of R532.
