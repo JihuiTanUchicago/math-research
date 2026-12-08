@@ -1739,3 +1739,6 @@ Estimating the structural parameter R by peeling high-degree coordinates until E
 
 ## Note (round 1523)
 A single centre gives only a factor 1 - s (the centre itself may be outside supp h); many centres are needed, which is why MULTI-STAR uses the first sampled centre.
+
+## Note (round 1524)
+No new failed approach; item 94 failures are F273 and F274.

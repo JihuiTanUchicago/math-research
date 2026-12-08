@@ -14035,3 +14035,39 @@ Either (i) P has a multi-star with m, t large (then R564 + MULTI-STAR bound the 
 1. Conditions (a), (b) (cleanness) are restrictive; random dense cubics share pairs, and the right notion may be a matching in a quotient after removing shared pairs.
 2. C1415 is the heart of the cubic case and is not proved; the evidence so far is structural (examples), not computational at scale.
 3. The bound (1 - s)^m requires many centres; cubics concentrated on few coordinates fall under DECOMP instead.
+
+## Section 388 (round 1524, item 94 round 10/10): support rank of random cubics scales linearly: sigma_h/|supp h| is about 0.55-0.6 at density 1 monomial per coordinate and above 0.95 at density 3, stable from N = 250 to N = 2000; so R564 gives |bias P|^2 <= exp(-c N) for typical cubics (R567, SIGMA-SCALING)
+
+Status: PENDING AUDIT.
+
+### 388.1 Computation (experiments/s41/r1524_sigma.c)
+Random cubics with m = c N monomials (uniform random triples) on N coordinates; h iid Bernoulli(s), s = 0.2340; rank over F2 of the rows of M_h in supp h (bit-packed Gaussian elimination), five samples each.
+| N | c = 1: mean (min) sigma_h/|supp h| | c = 3 | c = 10 |
+|---|---|---|---|
+| 250 | 0.562 (0.475) | 0.953 (0.925) | 0.983 (0.982) |
+| 500 | 0.518 (0.390) | 0.972 (0.959) | 0.991 (0.990) |
+| 1000 | 0.581 (0.511) | 0.965 (0.944) | 0.996 (0.995) |
+| 2000 | 0.592 (0.562) | 0.968 (0.960) | 0.998 (0.998) |
+With |supp h| about s N and CUBIC-BIAS, a typical cubic with c >= 3 has |E_p[(-1)^P]|^2 <= E (1 - pi_0)^(0.95 s N/2) = exp(-0.0054 N) roughly, and in the planted model the loss is only C(k,2) rows and columns (PLANT-BIAS). At c = 1 about 40 percent of the rows are dependent (many coordinates lie in a single monomial), still a linear fraction.
+
+### 388.2 Referee self-criticism
+1. Random cubics are not adversarial; the structure statement C1415 is about worst-case cubics.
+2. Only five samples per cell, but the variation is small for c >= 3.
+3. The numbers support, but do not prove, that 'generic' cubics fall in the high-support-rank class.
+
+## Section 389 (round 1524): summary of item 94 (rounds 1515 to 1524)
+
+| round | result |
+|---|---|
+| 1515 | R558 JUNTA-VDC (planted cubic advantage via a junta form of SELF-VDC); heterogeneous R544 |
+| 1516 | R559 TRIRANK and LOW-RANK-CUBIC (cubics Q_0 + sum L_i Q_i reduce to quadratics) |
+| 1517 | R560 KRON (Kronecker-sum submatrix) and TRI-PLANT (conditional) |
+| 1518 | R561 BLOCK; F273 |
+| 1519 | R562 TRI-UNCOND: unconditional planted bound for triangle parity, adv <= 1.012 exp(-0.00277 (n - 2k - 1)) |
+| 1520 | R563 SUPPORT-RANK |
+| 1521 | R564 CUBIC-BIAS, PLANT-BIAS, DECOMP: every cubic, loss only C(k,2), using R511 (ii) only |
+| 1522 | R565 INDUCED-FAMILY; F274 |
+| 1523 | R566 MULTI-STAR |
+| 1524 | R567 SIGMA-SCALING |
+
+Main results: the cubic case of C1373 is reduced (R564) to a structure statement (C1413/C1414/C1415): every cubic is a bounded number of L_i Q_i terms plus a part with large support rank, for which explicit witnesses exist (R565, R566); triangle parity is done unconditionally (R562). Open: C1415 and the extension to higher degree. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.

@@ -935,3 +935,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1522: partition rank of tensors and its relation to analytic rank (bias of trilinear forms) are the uniform-measure analogues of C1413/C1414; known polynomial bounds are due to several authors (e.g. Janzer; Milicevic, 2019), cited here only as motivation, not used.
 
 - Round 1523: no new external references.
+
+- Round 1524: no new external references. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.

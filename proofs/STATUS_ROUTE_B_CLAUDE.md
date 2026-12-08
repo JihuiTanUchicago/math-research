@@ -3691,3 +3691,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1522 (topic check): cubic case of C1373 (k = n^delta). R565 gives an explicit combinatorial witness (induced families) for large support rank, so the remaining gap becomes the structure statement C1414; dense cubics need more general witnesses such as the stars of R562.
 
 - Round 1523 (topic check): cubic case of C1373 (k = n^delta). MULTI-STAR (R566) unifies the witnesses for large support rank and covers dense cubics like triangle parity; the remaining gap is the link-graph dichotomy C1415.
+
+- Round 1524 (topic check): item 94 closed: the cubic case of C1373 (k = n^delta) is reduced to the structure statement C1415, triangle parity is proved unconditionally, and random cubics have linear support rank. Item 95 targets C1415 and higher degree.

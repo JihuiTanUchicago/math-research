@@ -1040,3 +1040,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1521: R511 + VDC2 + SUBSPACE -> R564 (CUBIC-BIAS, PLANT-BIAS, DECOMP); cubic case of C1373 <- R564 + C1413; R514/R526/R558 route superseded for cubics
 - Round 1522: R564 + INDUCED-FAMILY -> R565; C1414 -> C1413 (via R565) -> cubic case of C1373; F274
 - Round 1523: R564 + MULTI-STAR -> R566; C1415 -> cubic case of C1373 (with DECOMP)
+- Round 1524: R567 (SIGMA-SCALING) supports the high-support-rank class; item 94 closed, item 95 opened
