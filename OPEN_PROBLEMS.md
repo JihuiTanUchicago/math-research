@@ -1069,6 +1069,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1495: R538: C1376 now proved for order <= 8. Open: C1398 (N_bad(1, m) <= P1_star(1, m)), an injection using leaf, second-centre and triangle images; C1394 for j >= 2.
 - Round 1496: R539: C1376 proved for order <= 9. Open: C1399 (one-swap Hall at j = 1) in general, its analogue for j >= 2, and a structural proof.
 - Round 1497: R540: C1400 (one-swap Hall for all j) is the single remaining combinatorial statement behind C1376; open: a Hall proof, starting from j = 1 with J1-FORM and the two-candidate lemma.
+- Round 1498: R541: C1394, C1400, C1393 and the uniform C1392 are false (girth-5 graphs). Open: C1377 via a non-uniform pivot distribution (R527), e.g. edge weights decreasing in (d_u - 1)(d_v - 1); test on girth-5 graphs first.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

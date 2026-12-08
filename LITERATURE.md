@@ -883,3 +883,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1496: the number of graphs on 8 vertices up to isomorphism is 12346 (OEIS A000088), used as a check of the canonical reduction.
 
 - Round 1497: no new external references (Hall theorem, augmenting paths, as before).
+
+- Round 1498: no new external references. Girth-5 graphs with large degree (e.g. the Robertson graph, the smallest 4-regular graph of girth 5, 19 vertices) are the natural extremal family for R541.

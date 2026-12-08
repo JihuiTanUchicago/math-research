@@ -1658,3 +1658,9 @@ Star, triangle and leaf images (R1 to R3) fail Hall on 6720 labelled 7-vertex ca
 
 ## F256 (round 1497): degree criterion for the one-swap graph
 Minimum left degree >= maximum right degree fails in 3540 of 72018 cases at N = 6 and in 219744 of 654058 cases at N = 8 (at j = 1: left degree can be 2 while an image is hit 30 times). Hall for C1400 is not a consequence of degree regularity.
+
+## F257 (round 1498): C1400 and C1394 at N = 10
+Random graph with edges 01 03 05 07 14 15 16 19 25 26 27 28 34 37 38 46 48 58 67 69: at (j, m) = (1, 2), N_bad = 132 > P1 = 126 (P2 = 40, c = 34). The one-swap Hall condition fails (deficiency 6). Found by sampling 100000 G(10, 0.35) graphs.
+
+## F258 (round 1498): C1393 and the uniformly averaged recursion C1392
+Girth-5 graphs of maximum degree 4: c(1, 2) = -1 (n = 12), -9 (n = 14), -19 (n = 16), by the exact formula of R541; the t-polynomial of F_1 is negative near t = 0 (min -0.111 at n = 16). The coefficient certificate and the uniform average over edges cannot prove C1377 in general; d-regular girth-5 graphs with d >= 4 give c(1, 2) = n d (d - 1)(3 - d)/2 < 0.

@@ -3639,3 +3639,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1496 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route, now proved for order <= 9 (R539). At j = 1 the injection is located: one swap of a W-vertex for an edge endpoint suffices for N <= 8 (C1399).
 
 - Round 1497 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. R540 shows the one-swap injection works for every j on all graphs up to 9 vertices, so C1400 is now the single combinatorial statement behind C1376. Next: a proof at j = 1.
+
+- Round 1498 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. The counting route behind it (C1400, C1394, C1393, uniform C1392) is refuted by girth-5 graphs (R541, F257, F258), while C1377 itself survives there; the proof for order <= 9 stands. The next step is a non-uniform pivot distribution.

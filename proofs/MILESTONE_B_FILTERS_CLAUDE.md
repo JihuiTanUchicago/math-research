@@ -13144,3 +13144,45 @@ The trivial sufficient condition (minimum number of candidates per configuration
 1. The evidence is strong but finite (N <= 9); the k = n^delta regime needs all orders.
 2. The candidate family allows any w, so the injection is still not explicit; a canonical choice of w is missing.
 3. The minimum-degree reduction for N = 9 and the degree-ordered canonical form are standard but were not independently validated beyond class counts.
+
+## Section 360 (round 1498, item 92 round 4/10): the counting route breaks on girth-5 graphs: C1400 and C1394 fail at N = 10, C1393 fails at N = 12, and the uniformly averaged recursion C1392 fails at N = 14 and 16, while C1377 (hence C1376) still holds on all these graphs; exact formula c(1, 2) = sum_v d_v (d_v - 1) - sum_(uv in E) (d_u - 1)(d_v - 1) for girth >= 5 (R541, GIRTH5; F257, F258)
+
+Status: PENDING AUDIT.
+
+### 360.1 Random N = 10 test of C1400 (experiments/s41/r1498_swap10.c)
+| p | graphs | (graph, j, m) cases | configurations | Hall failures |
+|---|---|---|---|---|
+| 0.20 | 99992 | 1008785 | 29807184 | 0 |
+| 0.35 | 100000 | 957340 | 67009855 | 1 (j = 1, m = 2) |
+| 0.50 | 100000 | 835711 | 85673952 | 0 |
+The failing graph has edges 01 03 05 07 14 15 16 19 25 26 27 28 34 37 38 46 48 58 67 69 (degrees 4, 5, 4, 4, 4, 4, 5, 4, 4, 2). At (j, m) = (1, 2): N_bad = 132 > P1 = 126, with P2 = 40 and c = 34 (experiments/s41/r1498_n10cx.py). So C1394 and C1400 are false at N = 10 (F257); C1393 survives on this graph.
+
+### 360.2 Lemma GIRTH5 (R541, proved)
+Let G have girth >= 5 and degrees d_v. Then at (j, m) = (1, 2):
+(i) P2(1, 2) = 0: a 4-set containing two disjoint edges induces 2K2 or P4 (all other 4-vertex graphs with a perfect matching contain a cycle of length <= 4), and both have rank 4.
+(ii) N_bad(1, 2) = sum over edges uv of (d_u - 1)(d_v - 1): for W = {p, q} independent and a = N_W(u), b = N_W(v) nonempty and different, no vertex of W is adjacent to both u and v (triangle), so after naming p in a and q in b, p is a neighbour of u other than v, q a neighbour of v other than u, p != q (triangle) and p, q nonadjacent (4-cycle).
+(iii) P1(1, 2) = sum_v d_v (d_v - 1): Z must be an edge xy (rank 2 on two vertices), and every w with a neighbour in Z keeps rank 2 (P3 or triangle), giving d_x - 1 + d_y - 1 images per edge.
+Hence c(1, 2) = P1 + P2 - N_bad = sum_v d_v (d_v - 1) - sum_(uv) (d_u - 1)(d_v - 1). For a d-regular graph of girth >= 5 on n vertices, c(1, 2) = n d (d - 1)(3 - d)/2, which is negative for every d >= 4 (and 0 for cubic graphs such as the Petersen graph).
+
+### 360.3 Counterexamples to C1393 and C1392 (F258; experiments/s41/r1498_girth5.py, r1498_tpoly.py)
+Random girth-5 graphs with maximum degree 4 (greedy edge insertion keeping distance >= 4):
+| n | edges | rank | c(1, 2) | other negative c(j, m) | min over t in (0, 20] of sum_m c(1, m) t^m |
+|---|---|---|---|---|---|
+| 12 | 18 | 10 | -1 | none | about -1e-5 (negative near t = 0) |
+| 14 | 22 | 14 | -9 | none | -0.0156 |
+| 15 | 23 | 14 | -6 | none | not computed |
+| 16 | 26 | 14 | -19 | none | -0.1111 |
+c(1, 0) = c(1, 1) = 0 here, so the polynomial behaves like c(1, 2) t^2 < 0 for small t. Hence (1 + t)^N F_1 < 0 for small q = t/(1 + t), and the uniformly averaged recursion C1392 fails at small q on these graphs. C1393 is false (smallest found order 12; it holds for N <= 9 by R539).
+
+### 360.4 C1377 survives (experiments/s41/r1498_c1377_girth5.py)
+For the five graphs of 360.3 (n = 12, 14, 14, 15, 16), f(A) = E_S[2^(-rank(A_S)/2)] with S a q-random set was compared with (1 - q^2/2)^(rank/2) on the grid q = 0.001, ..., 1: f never exceeds the bound (maximum ratio 1 up to rounding, attained only as q -> 0; at n = 12 the maximum of f - bound is -6.5e-6). So the failure is in the proof route (uniform averaging over edges and its coefficientwise certificate), not in C1377 or C1376.
+
+### 360.5 Consequences
+- R530, R538 and R539 stand: C1393 holds for all graphs of order <= 9, so C1376 is proved for order <= 9.
+- The route C1400 -> C1394 -> C1393 -> C1392 (uniform average) cannot prove C1377 in general.
+- R527 allows any distribution over pivots. GIRTH5 shows where the uniform average loses: edges uv with large (d_u - 1)(d_v - 1). A degree-weighted pivot distribution (weight decreasing in (d_u - 1)(d_v - 1)) is the natural next candidate.
+
+### 360.6 Referee self-criticism
+1. Four rounds were spent on finite checks (N <= 9) of statements that fail at N = 10 to 12; girth-5 graphs, a standard source of extremal behaviour, should have been tried at once.
+2. The C1392 failure is shown through the polynomial in t near t = 0; the direct recursion was not evaluated numerically at a specific q on these graphs.
+3. C1377 on the girth-5 graphs is checked on a grid of q only.
