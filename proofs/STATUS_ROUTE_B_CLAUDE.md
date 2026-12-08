@@ -3560,3 +3560,6 @@ Topic check: R510 replaces the pointwise pivot inequality by a distributional re
 
 ## Round 1468 (item 89, round 4/10)
 Topic check: R511 turns the pivot recursion into an exact-weight injection problem (C1384), solved on every 6-vertex graph by the min-degree rule, and starts the cubic case with a biased van der Corput identity that reduces cubic biases to quadratic biases under a mixed product measure.
+
+## Round 1469 (item 89, round 5/10)
+Topic check: R512 gives the first unconditional bias bound for cubic GF(2) forms under the p-biased measure, in terms of the ranks of the derivative quadratic forms on the random support of h, and extends the good-matching quadratic bound to heterogeneous biases. The next step for C1373 is to compare these bounds under the null and planted measures for cubic forms on edge variables.

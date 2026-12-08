@@ -12440,3 +12440,18 @@ Self-critique:
 1. The injection (i) was verified only on 6-vertex graphs for one pivot rule; C1384 is the combinatorial statement still to be proved.
 2. R511 (ii) is the standard van der Corput step adapted to biased measures; the heterogeneous-bias quadratic bound it calls for was not yet stated or proved.
 3. The planted side of the cubic case (fixing E(K)) was not treated.
+
+
+## Section 330 (round 1469, item 89 round 5/10): an unconditional bias bound for cubic GF(2) forms under the p-biased measure, |E_p[(-1)^C]|^2 <= E_h[2^(-rank(M_h on supp h)/2)]; heterogeneous good-matching bound for quadratic forms (R512, CUBIC-BOUND)
+
+Lemma CUBIC-BOUND (R512).
+(i) Heterogeneous quadratic bound. For a product measure with biases p_i <= 1/2, the coupling x_i = y_i AND z_i (y_i uniform, z_i ~ Bernoulli(2 p_i)) gives |E[(-1)^P]| <= E_S[2^(-rank(A_S)/2)] with S containing i independently with probability q_i = 2 p_i. If A has a good matching (u_1,v_1), ..., (u_r,v_r) (R509), the pointwise coupling of R509 gives |E[(-1)^P]| <= product over i of (1 - q_(u_i) q_(v_i)/2) = product over i of (1 - 2 p_(u_i) p_(v_i)). Coordinates with p_i = 1/2 contribute q_i = 1.
+(ii) Cubic bound (unconditional). Let C(x) = sum over c_ijk x_i x_j x_k + (quadratic) + (linear) and, for h in GF(2)^N, let M_h be the alternating matrix of the quadratic part of D_h C(x) = C(x) + C(x+h), (M_h)_jk = sum over i of c_ijk h_i. By R511 (ii), E_p[(-1)^C]^2 = E_h E_(mu_h)[(-1)^(D_h C)] with h iid Bernoulli(2p(1-p)) and mu_h uniform on supp h. Conditioning on the coordinates outside supp h turns D_h C into a quadratic form on the uniform coordinates in supp h with matrix M_h restricted to supp h (outside coordinates only contribute linear and constant terms), whose bias is at most 2^(-rank/2). Hence
+   |E_p[(-1)^C]|^2 <= E_h[ 2^(-rank(M_h restricted to supp h)/2) ],
+an unconditional U^3-type bound: the cubic bias is small unless, for most random h (density 2p(1-p) = 0.234 at p = e^(-2)), the derivative quadratic form has small rank on supp h.
+(iii) Exact check (experiments/s41/r1469_cubicbound.py, p = e^(-2), random cubic forms with 8-35 cubic monomials plus quadratic and linear parts, N = 10 and 12): the bound holds in all 8 cases (e.g. 0.241 <= 0.934, 0.011 <= 0.909); it is weak at these sizes because supp h has only about 0.23 N coordinates, and it becomes useful when the cubic part is dense enough that M_h on a random 0.23 N-subset has rank growing with N.
+
+Self-critique:
+1. (ii) is a standard Cauchy-Schwarz step plus the uniform rank-bias identity; its novelty is only the exact biased conditional measure of R511 (ii).
+2. The bound in (ii) is far from tight at small N and was not evaluated for the structured cubic forms that matter (triangle-type forms on edge variables of K_n).
+3. The planted side (fixing E(K)) and the comparison of the cubic bound for X and Y were not done; the advantage, not the bias, is what C1373 needs.
