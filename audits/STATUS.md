@@ -2176,3 +2176,6 @@ that is not an auditor commit.
   Next: row 26c-42 from Section 433 (if any), then row 26c-43 (WRITEUP_LOWDEG_PLANTED_CLAUDE.md: Sections 1 to 6
   first, then 7 against the audited 396, 397, then 8 to 11 against the notes of runs 120 to 124), row 26c-34
   (ChatGPT notes), SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row 26c-5, items 27 to 29.
+  Seen while pushing run 124 (not audited): Section 433 (round 1568, R611 ROW-BLOCK) step (i) again says 'each d
+  gives rank >= c m/2 with probability >= 1/2'; by the R607 correction this should be q/2 per column (the bit
+  U[a,d] vanishes off S), so 2^(-g) should become (1 - q/2)^g. Start the next run there.
