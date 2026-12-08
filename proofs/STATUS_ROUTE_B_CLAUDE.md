@@ -3727,3 +3727,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1540 (topic check): cubic case of C1373. Any cubic containing a clean matrix-multiplication configuration of size w has bias exp(-Omega(w^2)) in both models (R583), but random cubics contain none (F287), so a characterization of small bias needs mixed certificates (C1426). The structure statement C1418 remains the gap.
 
 - Round 1541 (topic check): planted half of the cubic case of C1373. Deleting the planted edges costs at most a factor E_K 2^(L_K/2) in the sparse functional (R584), enough for triangle parity when k << n^(1/2) and for polynomials on few coordinates (LOCAL), but far too lossy in general (F288). Numerically the true loss is a factor below 2, which is C1427.
+
+- Round 1542 (topic check): planted half of the cubic case of C1373. Restricting the van der Corput directions to the complement of E(K) removes the slice subtraction, so the planted loss is only 2^(O(k^2)) and the planted half becomes a null statement (R585). What remains is the high-r3, low-sparse-rank regime C1428, together with the null structure statement C1418.

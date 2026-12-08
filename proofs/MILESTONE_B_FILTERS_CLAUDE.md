@@ -14804,3 +14804,41 @@ for absolute constants C, c > 0. With SPARSE-VDC and PLANT-BIAS, C1427 reduces t
 2. The computation is small (n <= 24, k <= 4) and k^2 is not small compared with n there; the regime k = n^delta with delta < 1/2 is not really tested.
 3. C1427 is stated with unspecified constants; a proof would need an averaging argument over the random slices C_g, g in h cap E(K), whose ranks add up only in the worst case.
 
+
+
+## Section 407 (round 1542, item 96 round 8/10): restricting directions to the complement of E(K) removes the slice subtraction: the planted loss is 2^(O(k^2)) and the planted half of the cubic case becomes a null statement (R585, AVG-DELETION; C1428); write-up Section 8
+
+Status: PENDING AUDIT.
+
+### 407.1 Theorem AVG-DELETION (proved)
+For a cubic P and a set D of coordinates let Phi(D) = E_S E_(h) 2^(-rank(M_h)[S, S]/2), where S is q-random (q = 2p), h is a uniform subset of S cap D, and M_h = sum over g in h of C_g. Let D_K be the complement of E(K). Then for every K
+  E 2^(-rank M_(h')[S', S']/2) <= (1 + 3q)^(C(k,2)/2) Phi(D_K)^(1/2),
+where the left side is the planted sparse functional (S' = S - E(K), h' uniform in S'), and consequently
+  adv(P) <= (1/2) [ Phi(all)^(1/2) + (1 + 3q)^(C(k,2)/4) (E_K Phi(D_K))^(1/4) ].
+Proof. Couple the planted pair with the null pair used in Phi(D_K): take the same S and the same h (a uniform subset of S cap D_K = S'). The matrices agree, and the planted one is the null one with the rows and columns of S cap E(K) deleted, so rank M_h[S', S'] >= rank M_h[S, S] - 2 |S cap E(K)|. Hence the planted functional is at most E[2^(|S cap E(K)|) 2^(-rank M_h[S,S]/2)] <= (E 4^(|S cap E(K)|))^(1/2) (E 2^(-rank M_h[S,S]))^(1/2) <= (1 + 3q)^(C(k,2)/2) Phi(D_K)^(1/2), using |S cap E(K)| ~ Bin(C(k,2), q) and 2^(-rank) <= 2^(-rank/2). The bound on adv follows from PLANT-BIAS, SPARSE-VDC (d = 3) and Jensen. QED.
+Compared with RANK-DELETION (R584), no slice C_g of a deleted direction is ever subtracted: the planted problem is compared with a null problem whose directions avoid E(K) from the start, which is legitimate because PARTIAL-VDC allows any direction set.
+
+### 407.2 Consequences
+(i) Triangle parity: the TRI-QUAD argument uses only directions inside V - K, so Phi(D_K) <= exp(-Omega(n^2)) and the loss (1 + 3q)^(C(k,2)/4) is harmless for every k = o(n): consistent with R575.
+(ii) Every cubic with E_K Phi(D_K) <= exp(-omega(k^2)) has vanishing planted advantage. For k = n^delta this asks for a null sparse rank of order larger than n^(2 delta) after removing a random set of C(k,2) directions.
+(iii) Remaining regime C1428: cubics of high r3 whose directional null functional is only exp(-O(k^2)). LOCAL (R584) removes those concentrated on o(N/k^2) coordinates.
+
+### 407.3 Computation (experiments/s41/r1542_avgdel.py)
+| cubic | n | k | Phi(all) | E_K Phi(D_K) | ratio | (1 + 3q)^(C(k,2)/2) |
+|---|---|---|---|---|---|---|
+| triangle parity | 16 | 3 | 0.0428 | 0.0530 | 1.24 | 2.4 |
+| random cubic, density 3 | 16 | 3 | 0.125 | 0.121 | 0.97 | 2.4 |
+| triangle parity | 20 | 4 | 0.00211 | 0.00428 | 2.03 | 5.9 |
+| random cubic, density 3 | 20 | 4 | 0.0268 | 0.0293 | 1.09 | 5.9 |
+| triangle parity | 24 | 4 | 4.26e-5 | 3.73e-5 | 0.87 | 5.9 |
+| random cubic, density 3 | 24 | 4 | 0.00872 | 0.00446 | 0.51 | 5.9 |
+Removing the directions in E(K) changes the null functional by a factor between 0.5 and 2 in all cases, and the proved loss factor is at most 5.9 here (against 2^38 to 2^138 for R584).
+
+### 407.4 Write-up
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md Section 8 summarizes R578-R585 with constants.
+
+### 407.5 Referee self-criticism
+1. The Cauchy-Schwarz step squares the functional (Phi^(1/2)), which halves every rate; a direct averaging would avoid it.
+2. The reduction moves the difficulty to the null statement C1428, which is a structure theorem of the same type as C1418 and is not proved.
+3. The computation is at n <= 24 where C(k,2) is comparable to the sparse rank; it supports but does not test the asymptotic regime k = n^delta.
+

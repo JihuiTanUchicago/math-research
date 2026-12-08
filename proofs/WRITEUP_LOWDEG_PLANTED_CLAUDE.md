@@ -167,3 +167,30 @@ so adv(t) <= exp(-(2.77e-5 - o(1)) (n - k)^2); this is better than TRI-GROUP fro
 | s-clique parity, fixed s >= 4 | numerically exp(-Theta(n^2)) (R576), C1420 open; block arguments fail (F281) |
 | degree n^(c delta) | F275: the exponent 2^(2-d) limits these methods to d = O(log N) |
 
+
+
+## 8. Pattern parities, witnesses and the planted loss (rounds 1535-1542; R578-R585) [PA]
+
+### 8.1 Conditioning tools
+CONDITION: |E(-1)^F| <= E_(y_Z) |E_(y_Y)(-1)^(F(y_Y, y_Z))|. PARTIAL-VDC: |E_z(-1)^F|^2 <= E_(h_C) |E_z(-1)^(D_(h_C) F)| for directions supported in C (the support may depend on the conditioned values). RANDOM-RANK-MASKED: rows independent, row a iid Bernoulli(p) on K_a: P(rank < t) <= 2^r (1 - p)^((c_1 - t)(r - t)), c_1 = min |K_a|. BIASED-SZ: a nonzero F2 polynomial of degree D in independent bits of bias in [p, 1 - p] equals 1 with probability >= p^D. ROW-ESCAPE: independent polynomial rows of degree <= D with polynomial span >= t: P(rank < t) <= P(Bin(r, p^D) < t). LEADING-VARIABLE: g_b w_b + g1_b with distinct private w_b and g_b nonzero are linearly independent.
+
+### 8.2 Clique and pattern parities
+| result | statement | constants |
+|---|---|---|
+| K4-STAR (R578) | adv(4-clique parity) <= exp(-Omega(n - k)) | adv <= 0.1 for n - k >= 3718 |
+| K4-PLANE (R579) | adv(4-clique parity) <= exp(-c (n - k)^(3/2)) | blocks along PG(2, q); nontrivial from n - k of about 1.25e7 |
+| KS-STAR (R580) | adv(K_s parity) <= exp(-c_s (n - k)), depth s - 3 | c_s = Theta((p/2)^(s-2)) |
+| KS-GROW (R581) | adv(K_s parity) <= exp(-n^(eps - o(1))) for s <= (1 - eps) ln n / 2.693 | degree Theta((log n)^2); CLIQUE-PACK via Janson |
+| JOIN-PATTERN (R582) | adv(P_H) <= exp(-c_H (n - k)) for H = K_2 join G_1, depth |H| - 3 | ROW-ESCAPE + LEADING-VARIABLE |
+
+### 8.3 Witnesses and the planted loss
+| result | statement |
+|---|---|
+| MM-WITNESS (R583) | a clean matrix-multiplication witness of size w gives |bias|^2 <= exp(-(0.000499 - o(1)) w^2), planted with w - C(k,2); random cubics have none (F287) |
+| RANK-DELETION (R584) | planted functional <= E_K 2^(L_K/2) times null, L_K = sum over E(K) of (2 + 2 d_g) (too lossy, F288) |
+| LOCAL (R584) | a polynomial on a coordinate set W has adv <= |W| C(k,2)/N |
+| AVG-DELETION (R585) | planted functional for K <= (1 + 3q)^(C(k,2)/2) Phi(D_K)^(1/2), Phi(D) the null functional with directions in D, D_K = complement of E(K) |
+
+### 8.4 Updated open problems
+C1418/C1428 (null structure: bounded r3 or small directional sparse functional), C1420 (exponent 2 for the 4-clique parity; C4-free conditioning caps at 3/2, F283), C1425 (all fixed patterns), C1424 (general depth reduction; F285: impossible without hereditary structure), and the degree barrier for C1373 at degree n^(c delta) (F275, F285).
+
