@@ -3685,3 +3685,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1519 (topic check): cubic case of C1373 (k = n^delta). R562 gives the first unconditional planted bound for a cubic statistic (triangle parity), adv <= 1.012 exp(-0.00277 (n - 2k - 1)), pending audit of the van der Corput lemmas. The method should extend to all cubics with a structure statement for the rows of the derivative matrix in supp h.
 
 - Round 1520 (topic check): cubic case of C1373 (k = n^delta). R563 bounds the planted advantage of every cubic by its support rank; generic cubics have large support rank, the exceptions are the L_i Q_i class of R559, and a structure statement C1413 plus a decomposition step would finish the cubic case.
+
+- Round 1521 (topic check): cubic case of C1373 (k = n^delta). R564 bounds the advantage of every cubic by its support rank with only a C(k,2) loss, and handles low-rank parts by DECOMP; the single remaining gap is the structure statement C1413.

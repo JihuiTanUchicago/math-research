@@ -1037,3 +1037,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1518: R561 (BLOCK, KERNELS); F273; C1412 -> (sketch) C1411 -> R560 TRI-PLANT
 - Round 1519: R511 + R514 + R526 + R558 + VDC2 + SUBSPACE + STAR -> R562 TRI-UNCOND (first unconditional cubic planted bound); C1411 no longer needed
 - Round 1520: R562 generalizes to R563 SUPPORT-RANK (all cubics); cubic case of C1373 <- R563 + LOW-RANK-CUBIC (R559) + C1413 (structure) + a decomposition step
+- Round 1521: R511 + VDC2 + SUBSPACE -> R564 (CUBIC-BIAS, PLANT-BIAS, DECOMP); cubic case of C1373 <- R564 + C1413; R514/R526/R558 route superseded for cubics

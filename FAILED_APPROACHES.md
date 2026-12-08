@@ -1730,3 +1730,6 @@ The rank-of-full-derivative route (C1411, R560) is superseded: a second van der 
 
 ## Note (round 1520)
 No failed approach this round. The null-bias route (C1409) is not needed for the planted side, because the c = 1 form of R558 avoids the null-bias term; C1409 remains of independent interest.
+
+## Note (round 1521)
+The J_* cost of R558/R563 was an artefact of bounding the planted response by a junta; writing the planted sample as x OR E(K) and bounding the bias of P_K directly (R564) replaces J_* by C(k,2).

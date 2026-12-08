@@ -929,3 +929,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1519: no new external references (the subspace bound is the standard pivot argument for product measures).
 
 - Round 1520: no new external references.
+
+- Round 1521: no new external references.

@@ -13957,3 +13957,34 @@ For every eta > 0 there is R(eta) such that: if E_h (1 - pi_0)^(sigma_h(P)/2) >=
 1. The decomposition in C1413 is additive, but advantages do not add; turning C1413 into a bound for P needs an argument for P = (low-rank part) + (high-support-rank part), e.g. conditioning on the L_i as in LOW-RANK-CUBIC and applying SUPPORT-RANK to each conditioned cubic.
 2. The term 4 J_* is worst case; for monomial-dense cubics J_* can be comparable to N, and then SUPPORT-RANK is vacuous unless sigma_h is close to |supp h|.
 3. Sample sizes are small (six h per family, N = 300).
+
+## Section 385 (round 1521, item 94 round 7/10): a cleaner route without J_*: the planted measure is x OR E(K), so adv(P) <= (|bias P| + E_K |bias P_K|)/2 with P_K = P restricted to x_(E(K)) = 1; two biased van der Corput steps give |bias Q|^2 <= E_h (1 - pi_0)^(sigma_h(Q)/2) for every cubic Q; with the low-rank decomposition the cubic case of C1373 reduces exactly to the structure statement C1413 (R564, CUBIC-BIAS plus DECOMP)
+
+Status: PENDING AUDIT.
+
+### 385.1 Lemma CUBIC-BIAS (proved; uses R511 (ii) only)
+For every GF(2) polynomial Q of degree <= 3 and the p-biased product measure (p <= 1/2):
+  |E[(-1)^Q]|^2 <= E_h (1 - pi_0)^(sigma_h(Q)/2),
+h iid Bernoulli(s), s = 2p(1 - p), M_h = sum_i h_i C_i (the alternating matrix of D_h Q, determined by the cubic part), sigma_h(Q) = rank of the rows of M_h indexed by supp h, pi_0 = 2 p_* (1 - p_*), p_* = p^2/(p^2 + (1 - p)^2).
+Proof. First biased van der Corput step (R511 (ii)): |E[(-1)^Q]|^2 = E_h E_(mu_h)[(-1)^(D_h Q)] <= E_h |E_(mu_h)[(-1)^(D_h Q)]|. D_h Q is quadratic with matrix M_h plus a linear part. Second step, under mu_h (bias 1/2 on supp h, p_* elsewhere): |E_(mu_h)[(-1)^(D_h Q)]|^2 <= P_(h')((M_h h')_(supp h) = 0) (VDC2, Section 383.2), and by SUBSPACE (383.3) this is at most (1 - pi_0)^(sigma_h). QED.
+Exact check (experiments/s41/r1521_cubicbias.py): 60 random polynomials of degree <= 3 on N = 8, 10, 12 coordinates with p in {e^(-2), 0.05, 0.25, 0.5}: max ratio |bias|^2 / E_h (1 - pi_0)^(sigma_h/2) = 0.9992 <= 1.
+
+### 385.2 Theorem PLANT-BIAS (proved)
+In the product planted model the planted sample is x OR E(K) with x p-biased and K uniform, so
+  adv(P) = |E_K E_x[(-1)^(P(x OR E(K)))] - E_x[(-1)^(P(x))]|/2 <= (E_K |E[(-1)^(P_K)]| + |E[(-1)^P]|)/2,
+where P_K is P with the variables of E(K) set to 1, a polynomial of degree <= 3 in the other variables. Its cubic part consists of the monomials of P avoiding E(K), so M_h(P_K) is M_h(P) restricted to the coordinates outside E(K) with h zero on E(K). Hence, with CUBIC-BIAS,
+  adv(P) <= (1/2) [ (E_h (1 - pi_0)^(sigma_h(P)/2))^(1/2) + E_K ( E_h[(1 - pi_0)^((sigma_h(P) - 2 C(k,2))_+ /2) | h_(E(K)) = 0] )^(1/2) ],
+since deleting the C(k,2) rows and columns of E(K) lowers the rank by at most 2 C(k,2). Conditioning on h_(E(K)) = 0 costs at most a factor (1 - s)^(-C(k,2)) inside the square root. Compared with R563 the clique-touched set J_* (which can be of order N for dense cubics) is replaced by |E(K)| = C(k,2), and R514, R526, R558 are no longer needed.
+
+### 385.3 Theorem DECOMP (proved)
+If P = Q_0 + sum_(i <= R) L_i Q_i + P' (L_i linear, Q_i of degree <= 2, P' cubic), then
+  adv(P) <= 2^R max over (a, b) in F2^R x F2^R of adv(P' + Q_0 + sum_i a_i Q_i + b.L),
+by the expansion of LOW-RANK-CUBIC (R559), and every polynomial in the maximum has the same cubic part as P', hence the same sigma_h. So adv(P) <= 2^R B(P'), where B(P') is the right side of 385.2 computed with sigma_h(P').
+
+### 385.4 Consequence for C1373 (cubic case)
+For every cubic P: if P admits a decomposition P = (low-rank part with R terms) + P' with E_h (1 - pi_0)^((sigma_h(P') - 2 C(k,2))_+/2) small compared with 4^(-R) (1 - s)^(C(k,2)) eps^2, then adv(P) <= eps. C1413 (Section 384.3) asserts that such a decomposition always exists with R bounded in terms of the target; together with 385.2-385.3 it would give the cubic case of C1373 for k = n^delta as soon as C(k,2) is small compared with typical support ranks (of order s N for generic cubics).
+
+### 385.5 Referee self-criticism
+1. The factor (1 - s)^(-C(k,2)) = exp(0.27 k^2) must be beaten by the decay exp(-0.024 sigma_h); this needs sigma_h >> 11 k^2, fine for k = n^delta with delta < 1 and generic cubics, but it shows that the method loses for cubics supported near a few vertices.
+2. C1413 remains the gap; for structured families (triangle parity, R562) sigma_h is explicit.
+3. The check of CUBIC-BIAS is exact but small (N <= 12); the ratio 0.9992 shows the bound can be nearly tight.
