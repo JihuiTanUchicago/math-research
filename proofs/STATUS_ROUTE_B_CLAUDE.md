@@ -3795,3 +3795,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1574 (topic check): item 99 closed. The 4-clique parity at exponent n^2 now rests on the one-column statement C1451 (supported by additive rank growth at m >= 100) plus the count of exceptional Lambda, the cubic case on C1440/C1441, and the rank-metric examples R609-R610 show that branch II is populated by explicit dense cubics.
 
 - Round 1575 (topic check): item 100 (a). R618 uses the full randomness of G_L to reduce the one-column statement C1451 to the 0/1-pattern statement C1452; the open part is concentration in the outer variables Lambda and y (F315).
+
+- Round 1576 (topic check): item 100 (a). The CYCLE-FLAT chain is now closed for edge densities p in (0.293, 1/2]: the 4-clique parity has bias exp(-c n^2), null and planted (R619, pending audit of R605-R619); at the planted value p = e^-2 the final counting step fails (F316) and C1453 is the remaining target.

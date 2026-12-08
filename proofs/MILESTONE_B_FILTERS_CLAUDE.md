@@ -16120,3 +16120,40 @@ Per-u bounds over the outer variables only give exp(-c m) exceptional sets by Ma
 2. C1452 needs uniformity over u for the outer variables, and the failure probability 2^(-gamma m) includes u = 0 (probability (1-p)^m = 2^(-0.21 m) at p = e^-2), so gamma <= 0.21 at the planted parameters.
 3. The constants c1 < c log2(1/max(p,1-p)) are small at p = e^-2 (log2(1/0.865) = 0.209), so the effective rank threshold is a small multiple of m.
 
+
+
+## Section 441 (round 1576, item 100 round 2/10): the pattern statement for dense p (R619, PATTERN-DENSE); the 4-clique parity at exponent n^2 for p in (0.293, 1/2]; F316; C1453
+
+Status: PENDING AUDIT (the conclusion depends on R605, R612-R615, R618 and this section).
+
+### 441.1 Lambda is random
+C1448 bounds sum over nonzero Lambda of P(Lambda) = 2^(|S_AD|) E_Lambda P(Lambda) - 2^(|S_AD|) 2^(-|S_AD|) P(0) with Lambda uniform on F2^(S_AD). So it suffices to prove E_Lambda P(Lambda) <= 2^(-c m^2): Lambda can be treated as a random matrix with independent uniform entries on S_AD, and no separate count of exceptional Lambda is needed (this dissolves the issue of F309). By R613 and R618, with all outer variables random,
+  E_Lambda P(Lambda) = E phi^m <= E (P_(u,R,C1)(pattern bad | Lambda, K) + 2 * 2^(-gamma m))^m + exp(-c m^2),
+so it suffices that P_(Lambda, K)(P_(u,R,C1)(pattern bad) > 2^(-gamma m)) <= exp(-c m^2).
+
+### 441.2 Reduction to single triples
+Let T be the set of triples (u, R, C1) with eps1 m <= |u| <= (1 + eps) p m and |R|, |C1| >= (1 - eps) q m. By Chernoff, P_(u,R,C1)(not in T) <= 2^(-gamma m) for small gamma (u = G_R[c, .] is p-biased; the lower bound eps1 m with eps1 < p costs exp(-c m)). Then P_(u,R,C1)(bad) <= 2^(-gamma m) + 1[some triple in T is bad], and P_(Lambda,K)(some triple in T is bad) <= 2^(3m) max over T of P_(Lambda,K)(triple bad). It remains to show P_(Lambda,K)(triple bad) <= exp(-c m^2) for each triple in T.
+
+### 441.3 One triple
+Row a of Q_u[R, C1] equals Lambda_(a, u_a) K_(u_a)[., C1] with u_a = u cap S_a (S_a the S_AD-row of a). By Chernoff over the S-bits, |u_a| >= q |u|/2 for all but c m/2 rows except with probability exp(-c m^2) (rows independent). Given K, the rows a in R are independent, and row a is light (weight < c4 |C1|) with probability <= pi_a + 2^(-|u_a|), where pi_a is the fraction of v in F2^(u_a) with v K_(u_a)[., C1] light. If every pi_a <= 2^(-c1 m), then P(fewer than c m heavy rows) <= 2^(|R|) (2^(-c1 m) + 2^(-q eps1 m/2))^(|R| - 3c m/2) = exp(-c2 m^2).
+
+### 441.4 Lemma LIGHT-SUBSPACE (proved, for p > 1 - 2^(-1/2))
+For u1 contained in u with |u1| >= q eps1 m/2, if the light fraction exceeds 2^(-c1 m) then the light set L in F2^(u1) has |L| > 2^(|u1| - c1 m), so L contains D >= |u1| - c1 m linearly independent vectors; order them in row-echelon form with distinct pivot coordinates d_i (v_i[d_i] = 1 and v_j[d_i] = 0 for j > i). Reveal the rows kappa_d of K for non-pivot d first, then kappa_(d_1), kappa_(d_2), ...; then v_i K = kappa_(d_i) + (already revealed vector), and for any fixed f, P(weight((kappa + f)|C1) < c4 |C1|) <= |Ball(c4 |C1|)| (1 - p)^(|C1|) <= 2^(-delta |C1|), delta = log2(1/(1-p)) - H(c4) (exact check below). Hence P(all v_i K light) <= 2^(-delta |C1| D), and a union over at most 2^(|u1| D) ordered tuples and 2^m sets u1 gives
+  P_K(some pi > 2^(-c1 m)) <= 2^m 2^(-(delta |C1| - |u1|) D).
+With |C1| >= (1 - eps) 2 p m and |u1| <= (1 + eps) p m this is exp(-c m^2) whenever 2 (1 - eps) delta > 1 + eps, i.e. for p > 1 - 2^(-1/2) = 0.2929 with c4, eps, c1 small enough. QED.
+
+### 441.5 Theorem (proved, pending audit of the chain)
+For every fixed p in (1 - 2^(-1/2), 1/2], C1452 holds; hence C1451, C1449, C1448 and C1442, and the 4-clique parity on K_n with p-random edges satisfies |bias_p| <= exp(-c(p) n^2). By R615 the same holds in the planted model with m replaced by m - k, for k <= m/2.
+
+### 441.6 Exact checks and data (experiments/s41/r1576_light.py)
+Ball bound: for n <= 12, p in {0.135, 0.3, 0.4, 0.5}, all weights of f and all thresholds, P(weight(kappa + f) < w0) <= |Ball(w0 - 1)| (1-p)^n (2904 cases, no failure).
+Light-row fraction of Q_u[R, C1] (threshold 0.03 m, 4 instances): p = 0.4: 0 at m = 60 and 120; p = e^-2: 0.33-0.67 at m = 60, 0-0.16 at m = 120.
+
+### 441.7 F316 and C1453
+The count needs 2 log2(1/(1-p)) > 1 (F316); at p = e^-2 it fails although the data suggest C1452 still holds for large m. C1453: C1452 for every fixed p in (0, 1/2].
+
+### 441.8 Referee self-criticism
+1. The theorem rests on a chain of ten pending lemmas (R605, R612-R615, R618, R619); a single error anywhere breaks it, and the chain has not been audited.
+2. The constants (c4, eps, c1, gamma) are not computed; near p = 0.293 they degenerate.
+3. The planted parameter p = e^-2 of the main programme is not covered, so the result does not yet bear on the planted problem the project targets.
+
