@@ -3440,3 +3440,81 @@ OPEN GAP (weighted bound over core-free certificates missing).
 A later pass should look at: Sections 293 to 295 (R475 CAND: independence of N(K) from X, second moment with the
 factor checked against the corrected form above; R476 XS: is the tree really a function of E(K) alone and still a
 certificate tree of C at Y; R477: each hypothesis against what is proved); the exact share columns of Section 289.
+
+## Audit pass 2026-12-08 (run 107, second unit): Sections 293 to 295 (rounds 1432 to 1434: R475 CAND, R476 XS, R477 CHAIN85, C1355, C1356)
+
+Audited text: Sections 293 to 295 as of commit e9a92f0 (round 1434); HEAD at audit time 34738dd. Read completely. Not
+re-run: experiments/s41/r1432_cand.py, r1433_xside.py. Not rederived: the final inequality of R477 (R464, R450, the
+Erdős-Rado pricing of run 105). C1356 read as a statement only.
+
+### Findings
+
+Section 293, Lemma CAND (R475).
+- (i) OK. (iii) OK for a fixed leaf (K and X independent). (v) N* table reproduced (-50.38, -65.52, -196.77; -221.89,
+  -294.15, -3322.28).
+- (ii) GAP repaired: 'P[on] >= mu^2/(mu + Delta)' is false (triangles in G(6, 0.7): 1.268 > 0.9889); the conclusion
+  P[off] <= (1 + Delta/mu)/mu is Chebyshev, valid for every mu > 0.
+- (iv) ERROR as displayed, and OPEN GAP for C1355 / (H5). The set of leaves 'on the canonical tree' depends on K, and
+  those leaves are exactly the ones with many terms inside K; the unconditional E_K[C(N_ell(K),2)] is not the right
+  factor. Counterexample: leaf_V = OR of the C(14,3) = 364 triangles on the first 14 vertices of V, one leaf per k-set,
+  used by the sub-detector of V. n = 2^64, k = 44, p = 0.145: mu = 1.110, Delta = 0.771, (1 + Delta/mu)/mu = 1.526,
+  E_K[C(N(K),2)] <= 10^(-66.3): displayed bound over the tree <= 10^(-64.5). On the tree of K the leaf has N(K) = 364
+  and P[off in X] >= (1 - p^3)^364 = 0.329 (Harris, decreasing events). Correct statement: sum over all leaves of the
+  circuit (then >= 0.329 here: C(n,k) leaves, each contributing P[K = V] * 1 * P[off]).
+  C1355: per-leaf bound 2 mu^(-eps/2) is n^(-Omega(1)) only for mu >= n^(Omega(1)); the example satisfies both
+  conditions of C1355 with eps = 1/2. Replacement hypothesis (H5') written in the annotation.
+  The step 'leaf on in X => X-side, already accounted for' is an assertion (author's self-critique 1).
+- Bearing paragraph: 'candidate-rich leaves are already on in the null graph with overwhelming probability' holds for
+  leaves with E_K[N(K)] >= 1 (mu >= 1/N*), not for leaves that are candidate-rich only on their own k-set.
+
+Section 294, Lemma XS (R476).
+- (i) ERROR in the minimum of |E(H)|: brute force over sizes in [3, L2], overlaps, |W| = L2 + 1 gives two disjoint
+  balanced cliques: 121 / 1936 / 31506 (stated 193 / 3658 / 62131). Corrected log10 p^|E(H)|: -101.5, -1655.3,
+  -27180.9. For |W| > L2 + 1 the minimum is larger (checked for L2 = 6, 8, 10 over all first discarded unions: the
+  minimum is at |W| = L2 + 1). Gap repaired; 'astronomically rare' stands.
+- (ii), (iii) OK. (iv) is a sum of the previous bounds; inherits the corrections (X-side exponent; (H5')).
+
+Section 295, R477.
+- Audit-run-105 record: consistent with audits/ (run 105).
+- Chain: see the annotation ((a) to (e)). 1 - 3p^2 - 1/2 = 0.4369 / 0.4415 / 0.4435.
+- Tables: consistent with Sections 286 to 294 as written (they inherit the errors noted in runs 106, 107).
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1432_r1434_cand_xs.py (1 s). Output:
+
+```
+== A. N* table (R475 (v)) and XS table (R476 (i)) ==
+n=2^64 k=44: log10 N* (l=3,4,k/2) = -50.38, -65.52, -196.77
+   L2=22: stated min |E(H)| = 193 (log10 p^ = -161.8); true min over sizes in [3,L2], |W| = L2+1: 121 at (|T1|,|T2|,overlap) = (11, 12, 0) (log10 p^ = -101.5)
+n=2^256 k=177: log10 N* (l=3,4,k/2) = -221.89, -294.15, -3322.28
+   L2=88: stated min |E(H)| = 3658 (log10 p^ = -3127.6); true min over sizes in [3,L2], |W| = L2+1: 1936 at (|T1|,|T2|,overlap) = (44, 45, 0) (log10 p^ = -1655.3)
+n=2^1024 k=710: log10 N* (l=3,4,k/2) = -913.62, -1216.44, -54256.21
+   L2=355: stated min |E(H)| = 62131 (log10 p^ = -53601.8); true min over sizes in [3,L2], |W| = L2+1: 31506 at (|T1|,|T2|,overlap) = (178, 178, 0) (log10 p^ = -27180.9)
+   L2=6: min |E(H)| over all first discarded unions: (9, 3, 4, 0); C(L2-2,2)+3 = 9
+   L2=8: min |E(H)| over all first discarded unions: (16, 4, 5, 0); C(L2-2,2)+3 = 18
+   L2=10: min |E(H)| over all first discarded unions: (25, 5, 6, 0); C(L2-2,2)+3 = 31
+== B. CAND (ii): exact P[no triangle in G(6,p)] against the displays ==
+p=0.3: exact P[on]=0.3539  mu=0.540 Delta=0.437  display mu^2/(mu+Delta)=0.2983  Chebyshev 1-(mu+Delta)/mu^2=-2.3519  exact P[off]=0.6461 <= (1+Delta/mu)/mu=3.3519
+p=0.5: exact P[on]=0.8233  mu=2.500 Delta=5.625  display mu^2/(mu+Delta)=0.7692  Chebyshev 1-(mu+Delta)/mu^2=-0.3000  exact P[off]=0.1767 <= (1+Delta/mu)/mu=1.3000
+p=0.7: exact P[on]=0.9889  mu=6.860 Delta=30.253  display mu^2/(mu+Delta)=1.2680  Chebyshev 1-(mu+Delta)/mu^2=0.2114  exact P[off]=0.0111 <= (1+Delta/mu)/mu=0.7886
+== C. CAND (iv): leaf selected by K (size bias). leaf_V = OR of the triangles on the first m vertices of V ==
+n=2^64, k=44, p=0.1450, m=14: N_total=364, mu=1.110 (>= 1), Delta=0.771, (1+Delta/mu)/mu=1.526
+   unconditional E_K[C(N(K),2)] <= 10^-66.3; displayed bound for the <= k leaves of the tree <= 10^-64.5
+   but for K = V: N(K) = 364 >= 2 with certainty and P[leaf off in X] >= (1-p^3)^N (Harris) = 0.329
+   H5 of R477 for this leaf: E[C(N,2)] <= mu^(1-eps): yes; Delta/mu = 0.694 <= mu^(eps/2) = 1.026 (eps=1/2): True
+   C1355 rate: 2 mu^(-eps/2) at mu = 2, eps = 1/2: 1.682 (not n^(-Omega(1)) unless mu >= n^(Omega(1)))
+== D. R477 constant ==
+n=2^64: 1 - 3p^2 - 1/2 = 0.4369
+n=2^256: 1 - 3p^2 - 1/2 = 0.4415
+n=2^1024: 1 - 3p^2 - 1/2 = 0.4435
+```
+
+### Verdict
+
+R475 (i), (iii), (v), R476 (ii), (iii): second AI audit: no gap found. R475 (ii), R476 (i): second AI audit: gap
+repaired (conclusions unchanged). R475 (iv) / C1355 / (H5) of R477: ERROR in the displayed bound, second AI audit:
+OPEN GAP. R477: no gap found in the combination under corrected hypotheses; conditional on four unproved hypotheses.
+
+A later pass should look at: Sections 296 to 300 (R478 LOCAL: 'no positive plucking errors'; R479 MIX0; R480 CUT: the
+factor (1 + D) and whether it uses the second moment in the false form mu^2/(mu + Delta); R481 CORECUT; R482 SPREAD).
