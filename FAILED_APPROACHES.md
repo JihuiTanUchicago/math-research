@@ -1445,3 +1445,7 @@ False: the chain detector's tree has a single first discarded union, so P[all sm
 
 
 ## Note (round 1433): none new; the X-side term is isolated as C1356 (R476).
+
+
+## Note (round 1434): the n^(0.44 k) figure of Sections 282-292
+Audit run 105: it ignored the positive errors of plucking; with Erdős-Rado plucking priced, the chain gives only S >= n^(c sqrt k). The figure is withdrawn as a consequence; n^(Omega(k)) would need a robust-sunflower term bound. Section 295; R477.

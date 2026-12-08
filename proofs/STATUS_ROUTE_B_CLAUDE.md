@@ -3455,3 +3455,6 @@ Topic check: an input piece that offers even one candidate term inside a random 
 
 ## Round 1433 (item 85, round 9/10)
 Topic check: approximation errors inside the planted clique that are already present in the null graph are astronomically rare (below 10^(-162) at n = 2^64), and choosing the certificate from the planted clique alone makes it independent of the background (R476). The route's lower bound is now conditional on one null-side statement: the negative-error rates of the gates on a random clique's certificate sum to less than 1/2 (C1356).
+
+## Round 1434 (item 85 closed)
+Topic check: item 85 assembled a conditional planted-clique lower bound for monotone circuits; after the audit priced the positive plucking errors, it gives S >= n^(c sqrt(log n)) at k = ln n, superpolynomial, under four unproved hypotheses (R477). The open inputs are the null-side error sum on a random certificate (C1356) and a robust-sunflower bound that would restore n^(Omega(log n)).

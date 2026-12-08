@@ -11612,3 +11612,51 @@ Self-critique:
 1. q_g can be of constant order for gates whose inputs carry many X-present terms (CAP-type gates); C1356 then needs the certificate T(K) to avoid such gates for most K, which is not argued.
 2. The choice of T(K) on E(K) alone may pick OR children that are true on E(K) but whose subcircuits behave differently from the canonical tree used in Sections 282-292; the earlier data were taken with the Y-based tree.
 3. The combined bound (iv) adds error terms from different lemmas proved under different hypotheses (exact cores, extensions outside K, single or few candidates); their joint validity was not checked case by case.
+
+
+## Section 295 (round 1434, item 85 closing round): audit run 105 recorded; the conditional chain stated with every dependency (R477); summary of item 85; item 86
+
+pequalnp recheck: FETCH_HEAD 4db4bf9, unchanged since round 1364; nothing new. Next recheck in round 1444.
+
+Audit run 105 (Sections 282-285, commit 5672816; recorded, audits/ not edited). R464 (i), (ii): no gap. R464 (iii): gap repaired (pluck after every AND gate too, so inputs have at most L terms; AND gates then also make positive errors). OPEN GAP on 'the Razborov part alone gives n^(0.44 k)': the table ignored the positive plucking errors sum_g P[delta^+_g(X)]; pricing them with the Erdős-Rado bound (petals P >= p^(-C(l,2))) leaves only S >= n^(Theta(sqrt k)) (n^2.8, n^4.7, n^8.5, n^15.8 at 64, 256, 1024, 4096 bits); n^(Omega(k)) needs in addition a robust-sunflower term bound (C1329 type). R465 (i): one false sentence, conclusion unaffected. R466: inequality no gap. R467: annotated. Audits of Sections 286 onward (R468-R476) have not yet appeared.
+
+Lemma CHAIN85 (R477, conditional chain, every dependency explicit).
+Hypotheses: (H1) threshold density C(n,k) p^(C(k,2)) = 1 with k = ln n (so p -> about e^(-2)); (H2) the circuit C is monotone of size S, its approximation keeps AND unions of size <= L2 = k/2 and plucks sunflowers with P petals after every gate (audit run 105); (H3) R466 hypothesis: local false positives of C at most adv/4; (H4) R473 hypotheses: certificates carrying the advantage have exact K_k cores and extensions outside E(K); (H5) C1355: every leaf satisfies E[C(N(K),2)] <= mu^(1-eps) and Delta/mu <= mu^(eps/2); (H6) C1356: E_K[sum over g in T(K) of P[D_g(X) = 1]] <= 1/2.
+Chain: R473 (cores; second moment) + R471/R472 (DENSE, SHAPE) reduce the advantage to certificates with exact cores; R474 (ONE) + R475 (CAND) + R476 (XS) give, on the E(K)-certificate T(K), a negative AND-gate error of minimal switching size > L2 with probability >= 1 - 3p^2 - n^(-Omega(1)) - (H6 term) >= 0.44 for missed switches; R464 (i)-(ii) (errors at AND gates and positive plucking errors) with R450 repaired (kappa_large <= L^2 [k]_(L2+1)/[n]_(L2+1)) then give
+c adv <= S (L^2 [k]_(L2+1)/[n]_(L2+1) + max_g P[delta^+_g(X)]),
+and with Erdős-Rado plucking priced as in audit run 105 this yields S >= n^(c sqrt(k)) at k = ln n, i.e. S >= n^(Omega(sqrt(log n))), superpolynomial. The stronger S >= n^(0.44 k - o(k)) of Sections 282-292 is withdrawn as unconditional consequence; it would follow only with a robust-sunflower bound on L making the positive errors negligible at P = O(1) petals (C1329 type).
+Status of the hypotheses: (H1), (H2) are choices; (H3), (H4), (H5), (H6) are unproved; the lemmas in the chain are PENDING AUDIT (R468-R476 not yet audited).
+
+Hypotheses used by each result of item 85.
+
+| result | hypotheses |
+|---|---|
+| R468 CHAIN1 | chain detector; K the only k-clique of Y (probability -> 1); threshold p |
+| R469 TREE | chain, balanced, drop3; K canonical; exact enumeration k = 5, 6 |
+| R470 UNC | single first discarded union; edge-disjoint unions for products |
+| R471 DENSE | per-k-set detectors; first moment (second moment stated) |
+| R472 SHAPE | any monotone circuit; Janson on certificate events |
+| R473 CORE | exact cores; extensions outside E(K); second moment |
+| R474 ONE | single-candidate leaves of size >= 3; any tree shape |
+| R475 CAND | leaves = ORs of l-cliques; independence of N(K) and X; mu >= 1 |
+| R476 XS | exact cores; tree chosen on E(K) |
+
+Summary of item 85 (rounds 1425 to 1434).
+
+| round | result | content |
+|---|---|---|
+| 1425 | R468 CHAIN1 | chain: Razborov-size error w.p. 1 - p^2 + O(p^3) -> 0.98 |
+| 1426 | R469 TREE | exact enumeration: 0.61-1.00 for chain, balanced, drop3; audit 104 propagated |
+| 1427 | R470 UNC, F231 | adversarial OR-chain escapes on trees but fires on null graphs |
+| 1428 | R471 DENSE | omitting d edges per k-set costs p^(-d) null firing |
+| 1429 | R472 SHAPE | adv <= (ln(1/beta) + Delta/2) max R_F; only near-K_k certificates matter |
+| 1430 | R473 CORE | core grouping; Delta/mu^2 = 10^(-15)..10^(-300) |
+| 1431 | R474 ONE, F232 | any tree: share >= 1 - 3p^2 (single candidates) |
+| 1432 | R475 CAND | candidate-rich leaves are on in X; pair-moment condition |
+| 1433 | R476 XS | inside-K X-side negligible; remaining E_K[sum q_g] |
+| 1434 | R477 CHAIN85 | this record; conditional bound S >= n^(c sqrt k) |
+
+Self-critique:
+1. The chain combines lemmas proved under different hypotheses; (H3)-(H6) are four separate unproved conditions, so the conditional bound is far from a theorem.
+2. The downgrade from n^(0.44 k) to n^(c sqrt k) follows the audit's pricing of plucking; the constant c was taken from the audit's figures and not recomputed here.
+3. R468-R476 are unaudited; any error in R474 (the uniform share 1 - 3p^2) would remove the central step.
