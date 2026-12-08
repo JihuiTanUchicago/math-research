@@ -1023,3 +1023,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1566: used only standard finite-field facts (the trace form Tr(a y z) is nondegenerate for a != 0; r consecutive values of a nonzero linear recurrence sequence Tr(gamma alpha^j) are not all zero). Rank-metric codes from multiplication in F_(2^r) are classical; no specific external result is cited.
 
 - Round 1567: the Gilbert-Varshamov bound (binary linear codes of rate R < 1 - H(delta) and relative distance delta exist) is used in R610; this is a standard result found in coding theory textbooks such as MacWilliams and Sloane, The Theory of Error-Correcting Codes.
+
+- Round 1568: no new external references; R611 uses only the elementary inequality rank Y + rank(Y + W) >= rank W and the repository RANDOM-RANK lemma.

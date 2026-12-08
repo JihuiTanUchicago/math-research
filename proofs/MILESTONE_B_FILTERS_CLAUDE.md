@@ -15799,3 +15799,41 @@ F307: high analytic rank alone does not give robust rank-metric links (adding a 
 2. Gilbert-Varshamov gives existence only; the family is deterministic once a code is fixed, but an explicit good code would make the example fully constructive.
 3. The planted reduction treats E(K) as an arbitrary set of at most C(k,2) deleted coordinates, which is pessimistic; the actual planted coordinates of a specific encoding could interact with the code structure, which is not analyzed.
 
+
+
+## Section 433 (round 1568, item 99 round 4/10): independent row blocks of the CYCLE-FLAT matrix (R611, ROW-BLOCK); reduction of C1442 to dispersion (C1447); F308
+
+Status: PENDING AUDIT.
+
+### 433.1 Row-block structure
+Condition on G_L, G_R, S, V and on the bits of U on B x C. By the block formula of R608, row block a of F (rows (a,c), c in C) is
+  R_a = [X_(a,d) + U[a,d] W_ad]_(d in D),  W_ad = D1_(a,d) V_BC^T D2_(a,d),  X_(a,d) = V[a,d] D1_(a,d) U_BC^T D2_(a,d),
+so R_a depends only on the bits U[a, d], d in D, and the row blocks are independent. Exact check (experiments/s41/r1568_rowblocks.py): toggling any U[a,d] changes only rows of block a and only columns of block d (3370 row checks, m = 3, 4; no failure).
+
+### 433.2 Lemma ROW-BLOCK (proved)
+(i) For a fixed row a, if g column blocks d have rank W_ad >= c m, then P(rank R_a < c m/2) <= 2^(-g). Proof: rank R_a >= rank(X_(a,d) + U[a,d] W_ad) for each d; since rank X + rank(X + W) >= rank W, each d gives rank >= c m/2 with probability >= 1/2, independently over d.
+(ii) W_ad is the submatrix of V_BC^T on rows {c : ac in S, G_R[c,d] = 1} and columns {b : bd in S, G_L[a,b] = 1}. As in R606 (i) (Chernoff over independent columns), except with probability exp(-c m^2) at least m/2 rows a have at least m/2 columns d with both masks of size >= c1 m and ad in S; by RANDOM-RANK and a union bound over at most 4^m mask pairs, all submatrices of V_BC^T of size >= c1 m x c1 m have rank >= c1 m/2 except with probability exp(-c m^2).
+(iii) Hence, except with probability exp(-c m^2), at least m/2 rows a satisfy (i) with g >= c m, and by independence over a, P(fewer than m/4 row blocks of rank >= c m/2) <= 2^m 2^(-c m * m/4) = exp(-c m^2). QED.
+
+### 433.3 C1447 and the reduction
+C1447 (dispersion): for the independent row blocks of 433.1, rank F >= c sum_a rank R_a except with probability exp(-c m^2). With R611 (iii), C1447 gives rank F >= c m^2 except with probability exp(-c m^2), which is C1442, hence C1420 for s = 4. A sequential form: for every fixed subspace Pi of dimension <= c m^2, P(dim(rowspace R_a cap Pi) > (1 - c) rank R_a) <= 2^(-c m), using the m bits U[a, .] and the disjoint column blocks.
+
+### 433.4 Computation (p = 0.7, q = 0.8; fixed conditioning, distribution over the A x D bits of U)
+| m | bits | samples | max rank F | mean rank F | mean dispersion loss | lowest observed ranks (frequency) |
+|---|---|---|---|---|---|---|
+| 4 | 12 | all 4096 | 8 | 7.1 | 1.1 | 5 (0.016), 6 (0.20) |
+| 4 | 14 | all 16384 | 5 | 4.2 | 1.8 | 3 (0.12), 4 (0.50) |
+| 4 | 13 | all 8192 | 7 | 5.2 | 0.2 | 2 (0.0039), 3 (0.049) |
+| 5 | 18 | 3000 | 14 | 12.6 | 1.7 | 9 (0.002), 10 (0.014) |
+| 5 | 21 | 3000 | 18 | 15.5 | 1.9 | 12 (0.005), 13 (0.036) |
+| 5 | 19 | 3000 | 14 | 11.9 | 0.6 | 8 (0.0017), 9 (0.024) |
+| 6 | 29 | 1500 | 27 | 24.5 | 0.8 | 18 (0.00067), 20 (0.0047) |
+| 6 | 28 | 1500 | 19 | 14.8 | 3.1 | 9 (0.0013), 10 (0.0067) |
+| 6 | 25 | 1500 | 26 | 22.6 | 1.6 | 18 (0.0047), 19 (0.015) |
+The dispersion loss sum_a rank R_a - rank F is small throughout, in line with C1447.
+
+### 433.5 Referee self-criticism
+1. R611 proves the per-block statement; C1447 carries the whole difficulty of combining blocks, and the conditional statement with an arbitrary Pi of dimension c m^2 may be false for adversarial Pi even if C1447 holds for the actual Pi.
+2. The data use p = 0.7, q = 0.8, far from the planted parameters, to make blocks nontrivial at m <= 6.
+3. F308 is a heuristic counting remark; it rules out the naive union bound, not every counting argument.
+
