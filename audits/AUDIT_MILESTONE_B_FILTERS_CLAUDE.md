@@ -3140,3 +3140,66 @@ A later pass should look at: Sections 281 to 285 (R463 FP: is the bound (1 + Del
 
 Addendum to the pass of run 104: Section 281 (FP, R463), lighter scope. (i) OK (one-line monotonicity; holds for switching l-sets not inside K as well). (ii) NOT rederived: it quotes PIV (R437) and MIX (R439), audited in earlier passes; one table row recomputed by hand (64 bits, k = 44, l = 11: pair term C(11,2) [44]_2/[2^64]_2 / p, log10 = -32.68, as stated). (iv) MINOR: second-moment bound must read mu/(1 + mu + Delta/mu). C1347 not audited. Verdict for R463: second AI audit: no gap found in (i); (ii) to (iv) not fully audited.
 
+
+## Pass of run 105 (2026-12-08): Sections 282 to 285 (rounds 1421 to 1424)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 0293f65 (last commit touching the file at audit time), Sections 282 (RZ, R464, F228, C1348), 283 (PATH, R465, F229), 284 (F230, C1349, SMALLC R466), 285 (CON84, R467), read completely. Also read for the interface: Section 268 (TWO-OFF, R450, with the repair of run 102), Section 281 (FP), Section 286 and the first part of 287 (only to see how the results are quoted; not audited). Not done: the Monte Carlo tables of Sections 283 and 284 were not re-run (author scripts r1422_path.py, r1423_nearexact.py not read); R463 (ii) was again not rederived.
+
+### Findings by lemma
+
+- RZ (i) (negative errors only at AND gates, positive only at OR gates): OK for the Setting as written (AND = unions of size <= l without plucking, OR = union then plucking). Remark: D_g includes kept unions.
+- RZ (ii) (adv(C) <= adv(C~) + sum_AND P[D_g(Y)] + sum_g P[delta^+_g(X)]): OK. Rederived: C(X) = 0, C(Y) = 1 splits into C~(Y) = 0 (then a negative error at Y by induction), C~(Y) = 1 and C~(X) = 0 (adv(C~)), C~(X) = 1 and C(X) = 0 (a positive error at X). Brute force: 0 violations.
+- RZ (iii): GAP, repaired. The capacity bound kappa_large <= L^2 [k]_(l+1)/[n]_(l+1) (repaired R450, fan-in 2) needs both input approximators to have at most L terms. The Setting plucks only at OR gates; an AND output has up to L^2 terms, and chains of AND gates give L^(2^j). Brute force shows AND outputs above L. Repair: pluck after every AND gate (or insert a one-input OR gate after it). AND gates then also make positive errors.
+- RZ (iv): MINOR. Erdős-Rado applied to sets of size exactly l; terms have size <= l. L <= 2 (P-1)^l l!.
+- Table of Section 282: all six rows reproduced (log2 L, log2 kappa_large, exponent of n).
+- 'The Razborov part alone gives n^(0.44 k)' and its use in C1348, C1349, R467 and later 'Bearing' paragraphs: OPEN GAP. The table drops sum_g P[delta^+_g(X)]. Exact positive error of one plucking step with core Z and petals T_i under G(n,p): p^C(|Z|,2) prod_i (1 - p^(C(|T_i|,2) - C(|Z|,2))) (the petal completions are independent given the core clique because their new edges are disjoint; verified by enumeration). Erdős-Rado does not control |Z|. For |Z| <= 1, petals of size l = k/2, P <= k: error >= 1 - P p^C(l,2) = 1 - 10^(-192) at 64 bits. Requiring that step to err with probability at most 1/e forces P >= p^(-C(l,2)); with L = P^l l! the negative part L^2 [k]_(l+1)/[n]_(l+1) is below 1 only for l = O(sqrt(k)); best exponents n^2.78 (64 bits, l = 3), n^4.72 (256, l = 6), n^8.45 (1024, l = 11), n^15.76 (4096, l = 22), i.e. 0.30 to 0.42 times sqrt(k); at l = k/2 the bound is vacuous (n^-423 at 64 bits). What is missing for n^(Omega(k)): a plucking rule whose positive error under G(n,p) is small together with a term bound L with L^2 << (n/k)^(l+1) at l of order k, i.e. a robust-sunflower lemma for the planted law (C1329 type). This is the known difficulty of the average-case clique bound; it is not addressed in Sections 282 to 292. Caveat of the auditor's computation: it prices one worst-case step (core of at most one vertex) and uses the classical Erdős-Rado bound; a cleverer choice of which sunflower to pluck is not excluded, but is not in the file.
+- F228: consistent with (iii); no claim to check beyond it.
+- PATH (i): MINOR. 'so C~ is off on X + clique(M)' is false in general (the approximator of g is off, not that of the output); the conclusion used (no implication to C~ = 1, FP not applicable) stands. Brute force: graphs with D_g = 1 and C~ = 1 exist in about two thirds of random circuits.
+- PATH (ii): descriptive ('of order' not derived); nothing depends on it. PATH (iii): OK (first moment); the statement on conditioning is a remark.
+- F229, F230, C1349: computational records and a conjecture; tables not re-run. C1349's consequence 'n^(0.44 k - o(k))' inherits the OPEN GAP above.
+- SMALLC (R466): inequality OK (case split on whether X + E(A) contains a k-clique; in the first case the X-missing edges of that k-set lie in E(A) minus E(X), inside E(K), at most t0 C(l,2) of them). MINOR: 'A inside K' should be 'leaves whose X-missing edges lie in E(K)'; first-term exponent already corrected by Section 287.
+- CON84 (R467): record; (iii) annotated.
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1421_r1424_rz_path_smallc.py (about 20 s). Output:
+
+```
+A. all graphs on 5 vertices; random circuits, 6 leaves, 12 gates
+   l=3 L=3 P=2: violations of RZ (i)/(ii): 0; {'gates': 3600, 'plucks': 61, 'plucks_core_le1': 42, 'and_terms_max': 5, 'and_over_L': 3, 'no_sunflower': 0, 'neg_error_with_Capprox_on': 189, 'approx_constant_one': 9}
+   l=3 L=4 P=3: violations of RZ (i)/(ii): 0; {'gates': 3600, 'plucks': 2, 'plucks_core_le1': 0, 'and_terms_max': 6, 'and_over_L': 2, 'no_sunflower': 4, 'neg_error_with_Capprox_on': 200, 'approx_constant_one': 0}
+   l=3 L=6 P=3: violations of RZ (i)/(ii): 0; {'gates': 3600, 'plucks': 0, 'plucks_core_le1': 0, 'and_terms_max': 4, 'and_over_L': 0, 'no_sunflower': 0, 'neg_error_with_Capprox_on': 186, 'approx_constant_one': 0}
+   l=4 L=5 P=3: violations of RZ (i)/(ii): 0; {'gates': 3600, 'plucks': 3, 'plucks_core_le1': 2, 'and_terms_max': 5, 'and_over_L': 0, 'no_sunflower': 1, 'neg_error_with_Capprox_on': 222, 'approx_constant_one': 0}
+B. exact positive error of one plucking step (enumeration of the edges involved) against
+   p^C(z,2) * prod_i (1 - p^(e_i)), e_i = C(|T_i|,2) - C(z,2)
+   petals [{0, 1, 2}, {0, 3, 4}, {0, 5, 6}] core {0} p=0.14: enumeration 0.991791 formula 0.991791
+   petals [{0, 1, 2}, {0, 3, 4}, {0, 5, 6}] core {0} p=0.40: enumeration 0.820026 formula 0.820026
+   petals [{0, 1, 2}, {0, 1, 3}, {0, 1, 4}] core {0, 1} p=0.14: enumeration 0.131928 formula 0.131928
+   petals [{0, 1, 2}, {0, 1, 3}, {0, 1, 4}] core {0, 1} p=0.40: enumeration 0.237082 formula 0.237082
+   petals [{0, 1, 2}, {3, 4, 5}] core {} p=0.14: enumeration 0.994520 formula 0.994520
+   petals [{0, 1, 2}, {3, 4, 5}] core {} p=0.40: enumeration 0.876096 formula 0.876096
+   petals [{0, 1, 2, 3}, {0, 1, 2, 4}, {0, 1, 2, 5}] core {0, 1, 2} p=0.14: enumeration 0.002721 formula 0.002721
+   petals [{0, 1, 2, 3}, {0, 1, 2, 4}, {0, 1, 2, 5}] core {0, 1, 2} p=0.40: enumeration 0.052482 formula 0.052482
+C. Section 282 table (log2 L, log2 kappa_large, exponent of n) and the positive error of ONE
+   plucking step with a core of at most one vertex and P petals of size l: (1 - p^C(l,2))^P
+   bits 64 k 44 l 22 P 2: log2 L 69.9 log2 kappa -1216.8 S >= n^19.0 ; p=0.1450 ; 1 - (positive error of one such pluck) <= P p^C(l,2) = 10^-193
+   bits 64 k 44 l 22 P 44: log2 L 189.3 log2 kappa -978.1 S >= n^15.3 ; p=0.1450 ; 1 - (positive error of one such pluck) <= P p^C(l,2) = 10^-192
+   bits 256 k 177 l 88 P 2: log2 L 446.0 log2 kappa -21266.5 S >= n^83.1 ; p=0.1396 ; 1 - (positive error of one such pluck) <= P p^C(l,2) = 10^-3273
+   bits 256 k 177 l 88 P 177: log2 L 1102.5 log2 kappa -19953.6 S >= n^77.9 ; p=0.1396 ; 1 - (positive error of one such pluck) <= P p^C(l,2) = 10^-3271
+   bits 1024 k 710 l 355 P 2: log2 L 2500.8 log2 kappa -356328.0 S >= n^348.0 ; p=0.1372 ; 1 - (positive error of one such pluck) <= P p^C(l,2) = 10^-54209
+   bits 1024 k 710 l 355 P 710: log2 L 5862.6 log2 kappa -349604.6 S >= n^341.4 ; p=0.1372 ; 1 - (positive error of one such pluck) <= P p^C(l,2) = 10^-54206
+   Same bound with P = p^(-C(l,2)) (one such pluck then has positive error about 1/e; a smaller
+   error needs a larger P), L = P^l l!, S >= 1/(2 L^2 [k]_(l+1)/[n]_(l+1)), best l:
+   bits 64 k 44: best l = 3 gives S >= n^2.78 (sqrt(k) = 6.6); l = 2,3,4,5,6: 2.52 2.78 2.33 0.91 -1.73; l = k/2 = 22 gives n^-423 (vacuous)
+   bits 256 k 177: best l = 6 gives S >= n^4.72 (sqrt(k) = 13.3); l = 2,3,4,5,6: 2.86 3.66 4.28 4.66 4.72; l = k/2 = 88 gives n^-7392 (vacuous)
+   bits 1024 k 710: best l = 11 gives S >= n^8.45 (sqrt(k) = 26.6); l = 2,3,4,5,6: 2.96 3.91 4.81 5.65 6.41; l = k/2 = 355 gives n^-124511 (vacuous)
+   bits 4096 k 2839: best l = 22 gives S >= n^15.76 (sqrt(k) = 53.3); l = 2,3,4,5,6: 2.99 3.97 4.95 5.91 6.85; l = k/2 = 1419 gives n^-2005804 (vacuous)
+```
+
+Models: A exact (truth tables over all 1024 graphs on 5 vertices); B exact enumeration; C log-space floats with ln [n]_a = a ln n.
+
+### Verdict
+
+R464 (i), (ii), R465 (iii), R466 inequality: second AI audit: no gap found. R464 (iii): second AI audit: gap repaired (pluck after AND gates). The figure n^(0.44 k) for the Razborov part: second AI audit: OPEN GAP (positive plucking errors unpriced; n^(Theta(sqrt(k))) with the classical plucking).
+
+A later pass should look at: Sections 286 to 292 (R468 CHAIN1: rederive (ii)-(iii), in particular 'small iff some vertex of W is uncovered' and the X-side case; R469 to R474; whether any of them uses kappa_large with l of order k), and whether the research session replaces the Erdős-Rado plucking by a robust-sunflower statement.
