@@ -11197,3 +11197,37 @@ Self-critique:
 1. RZ (ii) bounds adv(C) through P[D_g(Y)], which includes X-side errors; a two-sided version (COVER, R443 as repaired) would subtract them, and that bookkeeping was not redone here.
 2. The table uses kappa_large with the repaired TWO-OFF count for fan-in 2 only; unbounded fan-in needs the L^(r(X)) form of the repair.
 3. C1348 is a restatement of the core difficulty on a path; no argument for it is given yet.
+
+
+## Section 283 (round 1422, item 84 round 8/10): Lemma PATH: small negative errors do not create false positives of the approximation; the path restriction gains depth for size only without conditioning; in test circuits every missed switch is paid by small or X-side errors (R465, F229)
+
+Answer to task (1). The proposed reduction fails at its first step. If the lowest erring AND gate g on the canonical tree has a small error, D_g(X + clique(M)) = 1 for some M inside K with |M| <= l; but D_g = 1 means the approximator of g is OFF while its inputs' approximators are on, so C~ is off on X + clique(M): a small negative error is a loss of the approximation, not a false positive, and Lemma FP (R463) does not apply to it.
+
+Lemma PATH (R465, proved).
+(i) As above: small negative errors are not local false positives of C~; they are charged neither to adv(C~) nor to R463.
+(ii) What a small negative error is: D_g(X + clique(M)) = 1 forces two input terms T_1, T_2 (l-cliques of the inputs' approximators, |T_1 cup T_2| > l, all such unions discarded) that are cliques in X + clique(M), i.e. present in X up to edges inside M. Per gate its probability is at most sum over term pairs of P[T_1, T_2 present in X up to edges inside M, M inside K], which is of order mu_1 mu_2 rho-type quantities (CAP type, R449), not Razborov type.
+(iii) Path restriction: P[missed switch with no large error on the canonical tree] <= E[number of gates g on the tree with D_g(Y) small or X-side]. This is at most (tree size) times max_g P[D_g small or X-side | g on the tree], and the conditioning cannot be removed in general: the tree is chosen from Y, and a gate lies on it exactly when the missed switch passes through it. Without conditioning one only gets the sum over all S gates (F228). So the path restriction trades S for the tree size only for paths chosen independently of X, which canonical trees are not.
+
+Computation (experiments/s41/r1422_path.py; layered circuits with 30 three-clique-OR leaves, width 16, AND fan-in 2, OR fan-in 3, depth 2P + 1; approximation keeps unions of size <= L2; 250 samples):
+
+| n | k | L2 | P | output switches | missed by C~ | missed with no large error on the tree | X-side errors | small errors | large errors |
+|---|---|---|---|---|---|---|---|---|---|
+| 24 | 5 | 4 | 1 | 32 | 23 | 23 | 0 | 23 | 0 |
+| 24 | 5 | 4 | 2 | 44 | 39 | 39 | 11 | 39 | 0 |
+| 24 | 5 | 5 | 2 | 44 | 38 | 38 | 9 | 37 | 0 |
+| 32 | 5 | 4 | 2 | 10 | 10 | 10 | 4 | 12 | 0 |
+| 32 | 6 | 4 | 1 | 22 | 20 | 20 | 0 | 20 | 0 |
+| 32 | 6 | 5 | 2 | 19 | 18 | 18 | 6 | 22 | 0 |
+
+(12 rows in the script output, all with zero large errors.) Every missed switch is paid by small or X-side errors on its tree.
+
+F229 (recorded in FAILED_APPROACHES.md). Testing C1348 on generic layered circuits: these circuits are not clique detectors; their output switches are small-t (a few leaves), i.e. their own local false positives in the sense of R462 (iv), which lie outside the premise t > k/2 of C1348. The data confirm that such switches are paid entirely by small and X-side errors, so C1348 can only hold for switches of forced-overlap type, and test circuits for it must be near-exact detectors (trivial, half, or cover detectors of R461-R462).
+
+C1348 (status). Unchanged as a conjecture, with its premise made explicit: it concerns missed switches with t > k/2 switching leaves only; small-t switches of the true circuit are its local false positives, whose total must be bounded separately (by KILL-type arguments under overlap, C1343-C1344, which now apply to the true circuit, not to the approximation).
+
+Bearing on P vs NP. Structural: the path step is exposed as the exact place where the classical Razborov argument meets the random background. A planted-clique detector may gain advantage either by forced-overlap completions (where the Razborov part is n^(0.44 k)) or by local false positives of its own (small t), and the latter are not controlled by the approximation at all; they need a separate bound on the true circuit.
+
+Self-critique:
+1. The test circuits are not detectors, so the data say nothing about C1348 in its proper domain; the planned near-exact test was not run.
+2. (iii) shows that a naive conditioning argument fails, not that no path argument works.
+3. The new remark that small-t switches of the true circuit need a separate bound reopens a part believed handled by R463 (which covers the approximation only).

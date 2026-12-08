@@ -1400,3 +1400,7 @@ False: the cover detector (AND over a triangle cover of each k-set) is exact and
 
 ## F228 (round 1421): C1345 by per-gate charging of negative errors
 P[D_g(Y)] splits into an X-side part (errors already present in the background), a small-switch part (CAP type, up to n^(-2+o(1)) per gate) and the Razborov part (L^2 [k]_(l+1)/[n]_(l+1)); the first two summed over S gates allow polynomial S only. Lesson: charge on a canonical certificate path of each missed output switch (C1348). Section 282; R464.
+
+
+## F229 (round 1422): testing C1348 on generic layered circuits; charging small negative errors to adv(C~)
+Small negative errors make the approximation off, so they are not false positives of C~ (R465 (i)). Generic layered circuits switch with few leaves (their own local false positives), outside the premise t > k/2 of C1348; all their missed switches are paid by small or X-side errors. Lesson: test C1348 on near-exact detectors, and bound small-t switches of the true circuit separately. Section 283.

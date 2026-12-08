@@ -3419,3 +3419,6 @@ Topic check: the cheap background channel is bounded, with no loss, by the appro
 
 ## Round 1421 (item 84, round 7/10)
 Topic check: the Razborov part of the error budget, computed with the repaired capacity and the sunflower bound, alone would force circuits of size about n^(0.44 k), superpolynomial for k = ln n (R464). But errors already present in the random background and cheap switches cannot be excluded gate by gate (F228), so the remaining claim is that along the certificate of each missed detection at least one error is of Razborov size (C1348).
+
+## Round 1422 (item 84, round 8/10)
+Topic check: a cheap approximation loss is not a false positive of the approximation, so the planned reduction to the approximator advantage fails, and choosing one certificate path does not remove the sum over all gates because the path depends on the background (R465). In test circuits every missed detection is paid by such cheap losses, but those circuits detect only through their own local false positives, which is a separate quantity to bound on the true circuit (F229).
