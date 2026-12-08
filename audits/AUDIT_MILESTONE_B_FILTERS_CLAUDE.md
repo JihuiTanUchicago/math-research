@@ -3280,3 +3280,163 @@ R468 (i) to (iii), R469 table, R470 (i), (ii): second AI audit: no gap found. R4
 
 A later pass should look at: Sections 289 to 292 (R471 DENSE: the count p^(-d); R472 SHAPE: Janson direction and 'R_F >= n^(-o(1)) only for K_k minus O(1) edges'; R473 CORE numbers; R474 ONE: 'every certificate tree has a first discarded union' and the constant 1 - 3p^2 for leaves of size >= 3, compare with the chain value 1 - p^2 where the low-degree vertex has degree 2); whether R474 or R477 quote the OR-chain rate exp(-C(L2,2) p^3).
 
+
+## Audit pass 2026-12-08 (run 107): Sections 289 to 292 (rounds 1428 to 1431: R471 DENSE, R472 SHAPE, R473 CORE, R474 ONE, F232, C1351 to C1354)
+
+Audited text: Sections 289 to 292 as of commit 0293f65 (round 1431); HEAD at audit time 82e4d7c. Read completely, line by
+line. Not re-run: the author scripts experiments/s41/r1428 to r1431 (only read: r1429 for the copy counts, r1428 for the
+simulated density); the exact share columns of the table of Section 289 are NOT reproduced. Conjectures C1351 to C1354
+were read as statements only.
+
+### Findings
+
+Section 289, Lemma DENSE (R471).
+- First moment: OK. P[f_V(X) = 1] >= p^|F| for one certificate F inside V with |F| <= C(k,2) - d; summing over V gives
+  C(n,k) p^(C(k,2) - d) = p^(-d) at threshold. d = (k-2)(k-3)/2 for the smallest certificate 2k - 3 (a 2-tree: each
+  v_j, j >= 3, needs two edges to earlier vertices). For r >= 3 a pair (a, b) need not be an edge already used, so some
+  minimal certificates have up to 3k - 6 edges; 'every minimal certificate has at most C(k,2) - d edges' then fails
+  with this d, but the bound needs one certificate only. MINOR.
+- MINOR (numbers): 'about 10^3 at k = 5 and 10^5 at k = 6 for the simulated p' is false for the simulated p (threshold
+  p at n = 24, 32: 0.344, 0.295, 0.455, 0.401): p^(-d) = 24.5, 39.0, 112.6, 241.5. The quoted values are those of
+  p = 0.14 (364, 1.3e5). Independent Monte Carlo, r = 2, n = 24, k = 5, 60 samples: P[C(X) = 1] = 1.00, mean count
+  24.8 (first moment 24.5).
+- Second moment: stated, not proved (the author says so). Part (1): with the corrected second moment (below) or Janson,
+  'd = O(log(1/beta))' is a valid, weak consequence for detectors that omit d edges on EVERY k-set; a sparse subfamily
+  of k-sets with omitted edges is outside the lemma. C1351 is a conjecture.
+
+Section 290, Lemma SHAPE (R472).
+- (i) OK: X inside Y, so C(Y) = 1, C(X) = 0 gives a minimal certificate in Y not in X; P[F in Y] - P[F in X] =
+  p^|F| R_F exactly; formula over S and the bound [k]_|S|/[n]_|S| correct.
+- (ii) OK: Janson for principal up-sets, exp(-mu + Delta/2) with Delta over ordered dependent pairs.
+  Brute force (n = 5, k = 3, 300 random monotone DNFs, p in {0.2, 0.35, 0.5}): (i) and (ii) hold in every case.
+- (iii) table: R column reproduced for K_k minus 1, minus 3, K_(k-1), K_(k/2), pendant (mu). MINOR: the mu entries
+  2.47 / 6.61 (3.10 / 8.52) count C(k-1, d) copies (missing edges at one fixed vertex, see r1429_shapes.py line 17);
+  all copies: 3.81 / 8.25 (5.05 / 10.76). The triangle-path row was not recomputed.
+- ERROR: 'R_F is n^(-Omega(1)) unless F contains K_k minus O(1) edges' (also in the title and in the registry row) is
+  not a theorem. Counterexample: F = K_(5 x k/2), complete (k/2)-partite with parts of size 5. A k-set with a_i
+  vertices in part i misses sum C(a_i, 2) >= k/2 edges (convexity), so F contains no K_k minus fewer than k/2 edges.
+  The C(5,2)^(k/2) sets S with two vertices per part each equal K with probability 1/C(n,k) and have
+  e_F(S) = C(k,2) - k/2, so R_F >= 10^(k/2) p^(k/2) - 1: log10 = 3.55 (n = 2^64), 12.76 (n = 2^256). Parts of size 4:
+  R = 10^(-1.33) = n^(-0.07). Also R = p^d = n^(-o(1)) for K_k minus d edges with any d = o(log n).
+  These certificates have astronomically small mu (10^(-2790) for all copies), so they do not give a detector; the
+  point is that 'max R_F over core-free certificates' is not small in general, and (iv), C1352 and the core-free term
+  of R473 (i) need instead a bound on sum over core-free F of (P[F in Y] - P[F in X]). GAP, not repaired here:
+  second AI audit: OPEN GAP.
+
+Section 291, Lemma CORE (R473).
+- Definition: the core k-set V of a certificate need not be unique; a choice rule is needed (MINOR).
+- (i) union bound OK (if G_V(X) held, C(X) = 1). The bound of the core-free term rests on the failed general claim of
+  Section 290: OPEN GAP as above.
+- (ii) ERROR in the display 1 - beta >= mu_G^2/(mu_G + Delta_G) with Delta_G over dependent pairs only: E[N^2] also
+  contains the independent pairs (up to mu_G^2). Counterexample (events E_V^(1), n = 6, k = 3): p = 0.3: exact
+  P = 0.9199 < 0.9627; p = 0.5: display = 1.509. At the section's own parameters: 5577. Repaired:
+  P >= 1/(1 + 1/mu_G + Delta_G/mu_G^2), so mu_G <= ((1 - beta)/beta)(1 + Delta_G/mu_G). With extensions the
+  dependent pairs are those whose certificates share an edge (not 'share two vertices').
+- (iii) correct conditionally on K with E(K) disjoint from the extensions; as a hypothesis over all K this means empty
+  extensions. Prefactor to be corrected by 1/beta.
+- (iv) table reproduced with independent code: p = 0.1450, 0.1396, 0.1372; log10 Delta_0/mu_0^2 = -15.15, -71.17,
+  -300.56 (largest term j = k - 1); log10 mu_d = 0 / 3.75 / 7.19, 0 / 4.98 / 9.66, 0 / 6.20 / 12.10 (mu_d = exactly d
+  missing edges); second moment 0.999821, 0.999990, 0.999999 (the correct form was used). The remark that Delta_0/mu_0^2
+  bounds the ratio for every d is right: P[E_V | shared pattern]/P[E_V] <= p^(-C(j,2)).
+
+Section 292, Lemma ONE (R474).
+- (i) OK for a fixed tree with leaves of size <= L2. (ii) OK (degrees |T_1| - 1, |T_2| - 1, |W| - 1; for
+  |W| > L2 + 1 the event is contained in 'some vertex uncovered'). (iii) OK: maximum over all sizes in [3, L2] and
+  overlaps equals 3p^2 + (L2 - 2) p^(L2-3): 0.0591 (L2 = 8), 0.0588 (12, 22, 88, 355). Exact enumeration of the
+  extremal configuration at L2 = 8, p = 0.14: 0.05362. Small L2, p >= 0.3: bound 0.54 and above, as stated.
+- GAP (closed by the author later): the canonical tree is taken 'at Y' and may depend on X; (ii) needs H fixed.
+  Section 294 (R476) chooses the tree from E(K) alone. Not audited in this pass.
+- F232: OK (chain has one first discarded union; R468 (i), audited in run 106).
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1428_r1431_dense_shape_core_one.py (7 s). Output:
+
+```
+== A. threshold density and SHAPE table (R472 (iii)) ==
+n=2^64 k=44 p=0.1450 p^-1 (log10)=0.839  2 = ln-ratio check: ln(1/p)=1.931
+  K_k-1 edge: log10 mu true 3.81 (author's count C(k-1,1): 2.47); R = p: -0.84
+  K_k-3 edges at a vertex: true 8.25 (author's C(k-1,3): 6.61); R = p^3: -2.52
+  K_(k-1): mu 18.44  R main term -16.79
+  K_(k/2): mu 209.09  R main term -196.77
+  pendant deg 2: mu 20.56
+  K_(4 x 22) [min non-edges on any k-set = 22]: log10 R_F >= -1.33; log10 mu(all copies) = -1455.3
+  K_(5 x 22) [min non-edges on any k-set = 22]: log10 R_F >= 3.55; log10 mu(all copies) = -2790.2
+  K_(6 x 22) [min non-edges on any k-set = 22]: log10 R_F >= 7.43; log10 mu(all copies) = -4514.3
+  K_(8 x 22) [min non-edges on any k-set = 22]: log10 R_F >= 13.39; log10 mu(all copies) = -9128.8
+  CORE: log10 Delta0/mu0^2 = -15.15 (largest term j = 43: -15.15)
+  log10 mu_d (exactly d missing): 0.00 / 3.75 / 7.19
+  d=1: correct second moment 1/(1 + 1/mu + Delta/mu^2) = 0.999821; formula of (ii) mu^2/(mu + Delta) = 5577.0  (> 1: not a probability bound)
+n=2^256 k=177 p=0.1396 p^-1 (log10)=0.855  2 = ln-ratio check: ln(1/p)=1.969
+  K_k-1 edge: log10 mu true 5.05 (author's count C(k-1,1): 3.10); R = p: -0.86
+  K_k-3 edges at a vertex: true 10.76 (author's C(k-1,3): 8.52); R = p^3: -2.57
+  K_(k-1): mu 75.67  R main term -73.42
+  K_(k/2): mu 3374.33  R main term -3322.28
+  pendant deg 2: mu 79.55
+  K_(4 x 88) [min non-edges on any k-set = 88]: log10 R_F >= -6.76; log10 mu(all copies) = -25497.3
+  K_(5 x 88) [min non-edges on any k-set = 88]: log10 R_F >= 12.76; log10 mu(all copies) = -48234.2
+  K_(6 x 88) [min non-edges on any k-set = 88]: log10 R_F >= 28.25; log10 mu(all copies) = -77524.1
+  K_(8 x 88) [min non-edges on any k-set = 88]: log10 R_F >= 52.11; log10 mu(all copies) = -155758.8
+  CORE: log10 Delta0/mu0^2 = -71.17 (largest term j = 176: -71.17)
+  log10 mu_d (exactly d missing): 0.00 / 4.98 / 9.66
+  d=1: correct second moment 1/(1 + 1/mu + Delta/mu^2) = 0.999990; formula of (ii) mu^2/(mu + Delta) = 95974.6  (> 1: not a probability bound)
+n=2^1024 k=710 p=0.1372 p^-1 (log10)=0.863  2 = ln-ratio check: ln(1/p)=1.986
+  K_k-1 edge: log10 mu true 6.26 (author's count C(k-1,1): 3.71); R = p: -0.86
+  K_k-3 edges at a vertex: true 13.21 (author's C(k-1,3): 10.36); R = p^3: -2.59
+  K_(k-1): mu 306.27  R main term -303.42
+  K_(k/2): mu 54468.42  R main term -54256.21
+  pendant deg 2: mu 311.93
+  CORE: log10 Delta0/mu0^2 = -300.56 (largest term j = 709: -300.56)
+  log10 mu_d (exactly d missing): 0.00 / 6.20 / 12.10
+  d=1: correct second moment 1/(1 + 1/mu + Delta/mu^2) = 0.999999; formula of (ii) mu^2/(mu + Delta) = 1583141.0  (> 1: not a probability bound)
+== B. brute force of SHAPE (i), (ii) on 5 vertices, k = 3 ==
+300 random monotone DNFs: max(adv - sum_F p^|F| R_F) = 5.11e-15 (<= 0 expected); max(beta - exp(-mu + Delta/2)) = 0.00e+00 (<= 0 expected)
+== C. CORE (ii): second moment on 6 vertices, k = 3, events E_V^(1) ==
+p=0.1: exact P[some]=0.3323  mu=0.560  Delta(dep. pairs)=0.666  stated mu^2/(mu+Delta)=0.2558  correct mu^2/(mu+all pairs)=0.2268
+p=0.3: exact P[some]=0.9199  mu=4.320  Delta(dep. pairs)=15.066  stated mu^2/(mu+Delta)=0.9627  correct mu^2/(mu+all pairs)=0.6499
+p=0.5: exact P[some]=0.9977  mu=10.000  Delta(dep. pairs)=56.250  stated mu^2/(mu+Delta)=1.5094  correct mu^2/(mu+all pairs)=0.8602
+== D. ONE (ii), (iii): exact P[small] against sum_v p^deg_H(v) ==
+|T1|=3 |T2|=3 overlap=0 |W|=6 L2=5 p=0.14: exact P[small]=0.10378  union bound=0.11760
+|T1|=3 |T2|=3 overlap=0 |W|=6 L2=5 p=0.43: exact P[small]=0.63480  union bound=1.10940
+|T1|=3 |T2|=4 overlap=0 |W|=7 L2=6 p=0.14: exact P[small]=0.06342  union bound=0.06978
+|T1|=3 |T2|=4 overlap=0 |W|=7 L2=6 p=0.43: exact P[small]=0.54603  union bound=0.87273
+|T1|=3 |T2|=5 overlap=1 |W|=7 L2=6 p=0.14: exact P[small]=0.03794  union bound=0.04074
+|T1|=3 |T2|=5 overlap=1 |W|=7 L2=6 p=0.43: exact P[small]=0.37975  union bound=0.51287
+|T1|=3 |T2|=6 overlap=0 |W|=9 L2=8 p=0.14: exact P[small]=0.05362  union bound=0.05912
+|T1|=3 |T2|=6 overlap=0 |W|=9 L2=8 p=0.43: exact P[small]=0.44486  union bound=0.64291
+|T1|=4 |T2|=5 overlap=0 |W|=9 L2=8 p=0.14: exact P[small]=0.01257  union bound=0.01290
+|T1|=4 |T2|=5 overlap=0 |W|=9 L2=8 p=0.43: exact P[small]=0.35991  union bound=0.48897
+|T1|=3 |T2|=6 overlap=0 |W|=9 L2=7 p=0.14: exact P[small]=0.00276  union bound=0.05912
+|T1|=3 |T2|=6 overlap=0 |W|=9 L2=7 p=0.43: exact P[small]=0.10899  union bound=0.64291
+|T1|=4 |T2|=4 overlap=1 |W|=7 L2=5 p=0.14: exact P[small]=0.00036  union bound=0.01647
+|T1|=4 |T2|=4 overlap=1 |W|=7 L2=5 p=0.43: exact P[small]=0.09300  union bound=0.48336
+max over all (|T1|,|T2|,overlap) with sizes in [3, L2], |W| > L2 of sum_v p^deg (upper bound for every |W|):
+  L2=8: max 0.0591 at (3, 6, 0);  3p^2 + (L2-2) p^(L2-3) = 0.0591
+  L2=12: max 0.0588 at (3, 10, 0);  3p^2 + (L2-2) p^(L2-3) = 0.0588
+  L2=22: max 0.0588 at (3, 20, 0);  3p^2 + (L2-2) p^(L2-3) = 0.0588
+  L2=88: max 0.0588 at (3, 86, 0);  3p^2 + (L2-2) p^(L2-3) = 0.0588
+  L2=355: max 0.0588 at (3, 353, 0);  3p^2 + (L2-2) p^(L2-3) = 0.0588
+  L2=3 p=0.3: max union bound 0.540 at (3, 3, 0)
+  L2=3 p=0.43: max union bound 1.109 at (3, 3, 0)
+  L2=4 p=0.3: max union bound 0.540 at (3, 3, 0)
+  L2=4 p=0.43: max union bound 1.109 at (3, 3, 0)
+  L2=5 p=0.3: max union bound 0.540 at (3, 3, 0)
+  L2=5 p=0.43: max union bound 1.109 at (3, 3, 0)
+== E. DENSE: p^(-d) at the simulated densities; Monte Carlo of the r = 2 chain ==
+k=5 n=24: p=0.344 d=3 p^-d=24.5   (at p = 0.14: 364)
+k=5 n=32: p=0.295 d=3 p^-d=39.0   (at p = 0.14: 364)
+k=6 n=24: p=0.455 d=6 p^-d=112.6   (at p = 0.14: 132810)
+k=6 n=32: p=0.401 d=6 p^-d=241.5   (at p = 0.14: 132810)
+r=2 chain, n=24, k=5, 60 samples: P[C(X)=1] = 1.00, mean count 24.8 (first moment C(n,k) p^(2k-3) = 24.5)
+```
+
+### Verdict
+
+R471 first moment, R472 (i), (ii), R473 (iv) numbers, R474 (for an X-independent tree): second AI audit: no gap found.
+R473 (ii): ERROR in the displayed inequality, second AI audit: gap repaired (correct second moment, factor 1/beta).
+R472 general shape claim, consequence (iv), C1352, core-free term of R473 (i): ERROR in the claim, second AI audit:
+OPEN GAP (weighted bound over core-free certificates missing).
+
+A later pass should look at: Sections 293 to 295 (R475 CAND: independence of N(K) from X, second moment with the
+factor checked against the corrected form above; R476 XS: is the tree really a function of E(K) alone and still a
+certificate tree of C at Y; R477: each hypothesis against what is proved); the exact share columns of Section 289.
