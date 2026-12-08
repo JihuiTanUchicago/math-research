@@ -15182,3 +15182,33 @@ Remarks. (a) Every monomial of P is tripartite for a random split with probabili
 2. PIVOT-KL-TRI controls only the tripartite parts; the gluing C1435 is a genuine missing step, and the design remark (b) suggests it may be easier than it looks but is not carried out.
 3. A first version of this round used a doubling trick that is wrong (F293); the tripartite version needs only exact identities, but the same kind of slip shows that every bias identity over F2 should be checked on small examples.
 
+
+
+## Section 417 (round 1552, item 97 round 8/10): rainbow parts of biased cubics have bounded r3; exact gluing fails; the remaining statement is rank inheritance by random sub-cubics (R595, RAINBOW; F294; C1436)
+
+Status: PENDING AUDIT.
+
+### 417.1 Lemma RAINBOW (proved)
+Let chi be a 3-colouring of the coordinates with classes V_1, V_2, V_3, and P_rainbow(chi) the sum of the monomials of P with one coordinate in each class. For the split (A, Y1, Y2) = (V_i, V_j, V_k) the tripartite part with A2 = A equals P_rainbow(chi) for each of the three choices of i: a monomial is tripartite for the split iff it has one coordinate in each class, independently of the labels. If pivots of colour i are discarded (the set B of pivots meeting a monomial with two coordinates of colour i) or restricted to a q-random subset S of V_i, the tripartite part becomes the sum of the rainbow monomials whose colour-i coordinate lies in A2(S) = (V_i cap S) - B.
+Combining with R594: if |bias_p P| >= eps, then for every chi and every i, r3 of this restricted rainbow sub-cubic is <= c_KL((eps/2)^31.9) for S in a set of probability >= eps/2.
+
+### 417.2 Exact check of the R594 identity (experiments/s41/r1552_tri_check.py)
+| sizes (|A2|, |Y1|, |Y2|) | density | exact bias of the tripartite part | E_c 2^(-rank B_c) |
+|---|---|---|---|
+| (3, 4, 4) | 0.3 | 0.226562 | 0.226562 |
+| (4, 4, 4) | 0.2 | 0.316406 | 0.316406 |
+| (3, 5, 4) | 0.5 | 0.210938 | 0.210938 |
+| (4, 3, 5) | 0.1 | 0.242188 | 0.242188 |
+| (2, 5, 5) | 0.4 | 0.289062 | 0.289062 |
+Maximal difference over 15 random instances: 0 (exact enumeration). This guards against the kind of error recorded in F293.
+
+### 417.3 Why exact gluing fails, and C1436
+See F294: the good restrictions form an unknown set of probability about eps/2, and no family of them covers every monomial an odd number of times in a controlled way, so summing the bounded-r3 pieces gives a bounded-r3 cubic that agrees with P only on a random part of its monomials.
+C1436 (rank inheritance by random sub-cubics): for every c and eta > 0 there is R such that every cubic P with r3(P) > R satisfies P_(chi, S)(r3(P_rainbow restricted to colour-i pivots in S) <= c) < eta for a uniformly random 3-colouring chi, any fixed i, and q-random S. With R595 (contrapositive: biased implies the event has probability >= eps/2 for every chi), C1436 gives: biased cubics have r3(P) <= R(eps), and with LOW-R3, PIVOT-BIAS (planted form) and LOCAL the cubic case of C1373.
+C1436 is of the same type as the null half of C1417 (high r3 inherited by random restrictions), and PIVOT-SUM (R590) proves the analogue for pivot sums with rank-independent quadratics.
+
+### 417.4 Referee self-criticism
+1. Items 96-97 reduced the cubic case to a single inheritance statement, but every reformulation (C1417, C1430, C1433, C1435, C1436) has the same core, which suggests the difficulty is intrinsic rather than an artefact of the method.
+2. The rainbow selection keeps only 2/9 of the monomials and a q-fraction of those, so even C1436 with good constants loses a factor of order q * 2/9 in the rank.
+3. The exact check covers only tiny instances; it validates the identity, not the asymptotic statements.
+

@@ -991,3 +991,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1550: spaces of matrices of bounded rank (Flanders-type dimension bounds, compression versus primitive spaces) are classical; we do not cite a specific theorem because we have not verified a version for alternating matrices over F2, and C1434 is stated as an open assumption.
 
 - Round 1551: no new external references (Kaufman-Lovett 2008 as before).
+
+- Round 1552: no new external references.
