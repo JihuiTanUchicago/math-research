@@ -3629,3 +3629,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1491 (topic check): still on the quadratic rank-bias chain toward C1376 (bias of p-biased quadratic forms for the k = n^delta route). R534 gives an exact symplectic description of the bad 4-drop configurations and extends C1395 to order 7. The open core is now a weighting statement (revised C1396) for N >= 8.
 
 - Round 1492 (topic check): still on the quadratic rank-bias chain toward C1376 for the k = n^delta route. The local matching route failed at N = 8 (F250, F251), but the global inequality C1394 holds on all 20000 sampled 8-vertex graphs (R535). Next: a non-local injection.
+
+- Round 1493 (topic check): still on the quadratic rank-bias chain toward C1376 for the k = n^delta route. R536 shows one vertex outside U suffices for the injection in all samples and makes the j = 1 case explicit. Next round closes item 91.

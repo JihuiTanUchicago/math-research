@@ -12938,3 +12938,43 @@ The route C1396 -> C1395 -> C1394 is closed. The live target is C1394 itself: an
 1. The N = 8 evidence is a random sample of G(8, 1/2) (20000 graphs); sparse graphs, where the star obstruction lives, are underrepresented.
 2. No proof of I(U) >= 3 b(U) was obtained; DROP-OMEGA alone did not give distinct images for distinct edges.
 3. Three rounds were spent on the local route before it failed; the N = 8 sampler should have been run in round 1490.
+
+## Section 354 (round 1493, item 91 round 9/10): one outside vertex repairs the matching: with images Z = U - x - y - s + t (t outside U) added, Hall holds in every sampled 8-vertex case at densities 0.2 to 0.7, including all local failures; C1394 holds on 80000 sparse samples; at j = 1 both sides of C1394 become explicit graph counts (R536, EXT-HALL plus J1-FORM; C1397)
+
+Status: PENDING AUDIT.
+
+### 354.1 Extended family (experiments/s41/r1493_hall_ext.c)
+For a 4-drop configuration (U, uv), |U| = m + 2, r(U) = 2j + 2, the extended candidate set adds to the local images (Z = U - x - y, w in {x, y}) the images (Z, z, w) with Z = U - x - y - s + t, t outside U, w in {x, y, s}, z in Z adjacent to w, r(Z) = r(Z + w) = 2j. All images are P1 triples, so a saturating matching proves N_bad <= P1 for that (j, m).
+
+| sample (N = 8) | cases with 4-drop configurations | local Hall failures | extended Hall failures |
+|---|---|---|---|
+| round 1492 sampler, 20000 graphs | 99634 | 9 | 0 |
+| p = 0.2, 60000 graphs | 273961 | 0 | 0 |
+| p = 0.3, 60000 graphs | 333062 | 3 | 0 |
+| p = 0.5, 60000 graphs | 298607 | 16 | 0 |
+| p = 0.7, 60000 graphs | not printed | 7 | 0 |
+
+### 354.2 C1394 on sparse graphs (experiments/s41/r1493_closed_p.c)
+| p | graphs with rank > 0 | (j, m) cases | N_bad > 0 | N_bad > P1 | N_bad > P2 | identity mismatches |
+|---|---|---|---|---|---|---|
+| 0.20 | 19970 | 482175 | 91994 | 0 | 86924 | 0 |
+| 0.25 | 19993 | 529083 | 105735 | 0 | 97752 | 0 |
+| 0.30 | 19999 | 562851 | 111290 | 0 | 99916 | 0 |
+| 0.35 | 19999 | 584397 | 110840 | 0 | 95057 | 0 |
+
+### 354.3 Lemma J1-FORM (proved)
+(a) Rank-2 graphs. A graph H has F2-rank r(H) = 2 iff H is a complete multipartite graph with two or three nonempty parts plus isolated vertices. Proof: a rank-2 alternating matrix is A = x y^T + y x^T, so vertex i carries a label (x_i, y_i) in F2^2 and i ~ k iff det(label_i, label_k) = 1; two nonzero labels have det 1 iff they are distinct. Conversely such a graph has this form. 
+(b) 4-drop configurations at j = 1. Here r(W) = 0, so W = U - u - v is independent. Let a = N(u) cap W and b = N(v) cap W as vectors in F2^W. With uv an edge, A_U has rows (0, 1, a), (1, 0, b) and (a_w, b_w, 0) for w in W. If a, b are linearly independent, the W-rows span F2^2 in the (u, v) coordinates and the u, v rows have independent W-parts, so r(U) = 4. If a = 0, b = 0 or a = b, all W-rows lie in a line and r(U) <= 2. Hence
+N_bad(1, m) = #{(W, uv): |W| = m, W independent, uv an edge with u, v outside W, N_W(u) and N_W(v) nonempty and different}.
+(c) P1 at j = 1. P1(1, m) = #{(Z, z, w): |Z| = m, G[Z] and G[Z + w] are both of the form (a), z in Z adjacent to w}. By the label picture, G[Z + w] keeps rank 2 iff N_Z(w) is the set of vertices of Z whose label differs from some nonzero label l, i.e. w joins one of the three label classes of Z.
+
+### 354.4 Conjecture C1397 (extended Hall)
+For every graph and every (j, m), the bipartite graph from 4-drop configurations to the extended images of 354.1 has a saturating matching. C1397 implies C1394, hence C1393, C1392, C1382, C1377 and C1376. At j = 1 it is a purely combinatorial statement about independent sets and complete multipartite graphs (354.3).
+
+### 354.5 Proof idea for j = 1
+Given (W, uv) with a, b nonempty and different, pick x in a and y in b with x not in b (or y not in a). Then Z = W - x + u has rank 2 if u keeps a neighbour in W - x, and w = x joins the class of v-free neighbours. When a has one element this fails, and a vertex t outside U is needed, which is exactly what the extended family supplies. A full case split over |a|, |b|, |a cap b| is the next step.
+
+### 354.6 Referee self-criticism
+1. The extended family is large (up to about 600 images per configuration), so Hall holding may say little beyond the count C1394 itself.
+2. Evidence is still random sampling at N = 8; no exhaustive N = 8 run (2^28 graphs) was attempted.
+3. 354.5 is only a sketch; the case |a| = 1 is unresolved.

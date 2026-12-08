@@ -1643,3 +1643,6 @@ On 20000 random G(8, 1/2) graphs the local bipartite graph has 9 Hall failures (
 
 ## F251 (round 1492): uniform fractional spreading (R533) beyond N = 7
 Star with centre 0, leaves t_1..t_k, path 0 - 1 - 2: the image ({1, 2}, 1, 0) is shared by k sets U = {t_i, 0, 1, 2} with b = 1, I = 4, load k/4. Random N = 8 sample gives 4/3; degree-balanced weights give 4/3 as well.
+
+## F252 (round 1493): local-only injection at moderate densities
+Local Hall (images inside U) fails at N = 8 for p = 0.3 (3 cases), 0.5 (16) and 0.7 (7) in 60000 samples each, never at p = 0.2. Confirms F250 across densities; one outside vertex t is necessary in general.

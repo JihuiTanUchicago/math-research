@@ -873,3 +873,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1491: for an invertible alternating matrix A, (A^(-1))_(uv) = Pf(A with rows and columns u, v deleted)/Pf(A) up to sign (Pfaffian cofactor expansion, standard). Over F2 with A the adjacency matrix of a graph, Pf counts perfect matchings mod 2. Used in R534.
 
 - Round 1492: no new external references; Hall theorem and bipartite augmenting paths as before.
+
+- Round 1493: rank-2 alternating matrices over F2 have the form x y^T + y x^T (standard linear algebra); no new external references.

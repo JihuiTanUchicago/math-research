@@ -1009,3 +1009,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1490: R532 -> R533 (PER-U-FRAC: fractional certificate for local Hall); C1396 -> C1395 -> C1394 -> C1393
 - Round 1491: R534 (DROP-OMEGA) -> C1396 revised (I >= 3b, load <= 1) -> R533 -> C1395; F249 kills C1396 (a)
 - Round 1492: R535 (N8-SPLIT); F250 kills C1395, F251 kills C1396 (c) and R533 beyond N = 7; live chain C1394 -> C1393 -> C1376
+- Round 1493: R536 (EXT-HALL, J1-FORM); C1397 -> C1394 -> C1393 -> C1376; R534 -> J1-FORM

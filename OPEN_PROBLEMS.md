@@ -1064,6 +1064,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1490: R533: C1396 (per-U bounds b(U) <= 2, I(U) >= 2b(U)+2, gluing load <= 1) would prove C1395 and hence C1376 for all orders. Open: N = 7 load, symplectic proof of b(U) <= 2.
 - Round 1491: R534: C1395 now holds for all orders <= 7. Open: revised C1396 (I(U) >= 3 b(U), load <= 1) for N >= 8; a non-uniform weighting guided by DROP-OMEGA, since the uniform load is exactly 1 at N = 7.
 - Round 1492: R535: C1395 and C1396 are false at N = 8; open target is C1394 with non-local images Z = U - x - y + t; also open: proof of I(U) >= 3 b(U).
+- Round 1493: R536: C1397 (extended Hall with one outside vertex) for all graphs; first target j = 1, a statement about independent sets W, edges uv and complete multipartite graphs (J1-FORM); exhaustive N = 8 still open.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
