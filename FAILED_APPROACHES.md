@@ -1557,3 +1557,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 
 ## Note (round 1465): no F-entry; the interpolation route gives a cleaner target (C1381) and no counterexample was found. Section 326.
+
+
+## Note (round 1466): no F-entry; the pointwise good-matching coupling does not exist for every matrix (3x4 grid), although stochastic domination still holds there. Section 327.

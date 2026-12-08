@@ -3551,3 +3551,6 @@ Topic check: item 88 is closed: at k = Theta(log n) degree methods are impossibl
 
 ## Round 1465 (item 89, round 1/10)
 Topic check: R508 finds that the normalized exponent g(q) decreases monotonically from e/r to exactly 1 at q = 1 on every tested graph, so C1377 would follow from the monotonicity statement C1381. Two simple pivot rules never failed on 6 vertices, giving a second candidate proof route.
+
+## Round 1466 (item 89, round 2/10)
+Topic check: R509 proves C1377 whenever the matrix has a good perfect matching, via the pointwise coupling of rank(A_S)/2 with Bin(r, q^2), the matching case. The general statement is now the stochastic domination C1382, which holds on every tested graph including those without a good matching.

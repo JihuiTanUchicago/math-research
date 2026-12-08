@@ -12395,3 +12395,17 @@ Scope: Sections 306 (R488 MIXED-RATIO, C1365), 307 (R489 MIXED-OVERLAP, C1366), 
 3. R489 (i) to (iii), R490 (ii): no gap found; numbers reproduced.
 4. R491 (i): no gap found (bookkeeping of incompatible pairs repaired; exact test). R491 (iv): sketch, not checked; factor 2 in (v).
 5. R492 (i): MINOR, the mean shift carries the constant (1-p)^2 (1 + 2p) = 0.950 instead of 1 - p^3; exponent and F237 unaffected.
+
+
+## Section 327 (round 1466, item 89 round 2/10): a good matching gives the pointwise coupling rank(A_S)/2 >= Bin(r, q^2), proving C1377 for such A; stochastic domination holds exactly on all graphs with 6 vertices and on all larger examples, including those without a good matching (R509, DOMINATE; C1382)
+
+Lemma DOMINATE (R509).
+(i) Good matching. Call a perfect matching mu = {(u_1,v_1), ..., (u_r,v_r)} of a vertex set W good for A if for every subset J of [r] the principal submatrix of A on the union of the pairs in J is nonsingular (rank 2|J|). If A (rank 2r) has a good matching, then for a q-random S, rank(A_S) >= rank(A_U) = 2 #{i : u_i, v_i in S}, where U is the union of the pairs inside S (adding vertices never lowers the rank), and #{i : u_i, v_i in S} ~ Bin(r, q^2). Hence rank(A_S)/2 dominates Bin(r, q^2) pointwise under this coupling, and f(A,q) <= E[2^(-Bin(r,q^2))] = (1 - q^2/2)^r: C1377 holds, with equality for matchings.
+(ii) Computation (experiments/s41/r1466_dom.py; exact; q-grid 0.05-0.95). Stochastic domination P[rank(A_S) >= 2j] >= P[Bin(r,q^2) >= j] for all j held for all 32767 graphs on 6 vertices (smallest tail gap -6e-16, rounding), for cycles C5, C6, C9, C12, the 3x4 grid and two G(10, 0.4) graphs. Good matchings exist for 29275 of the 6-vertex graphs (the same number as the NF-certified graphs of R505), for all cycles tested and one of the two random graphs, but not for the 3x4 grid or the other random graph; domination holds for these too.
+
+C1382 (new, implies C1377 and C1376). For every alternating GF(2) matrix of rank 2r and every q, rank(A_S)/2 stochastically dominates Bin(r, q^2). Remaining case: matrices without a good matching (3x4 grid); a proof could use a fractional or random choice of matchings (averaging over several near-good matchings) or an exchange argument on the Pfaffian expansion.
+
+Self-critique:
+1. The coincidence of the counts 29275 (good matching) and 29275 (NF certificate) was observed, not proved; the two notions may be equivalent on small graphs.
+2. Domination is stronger than C1377 and was only checked on a grid of q values; it is the natural statement but needs proof for non-good-matching graphs.
+3. The cubic step C1380 of item 89 has not been started.
