@@ -1703,3 +1703,6 @@ Maximizing the fibre weight subject only to the Deletion Lemma constraints excee
 
 ## F270 (round 1511): naive induction on nu for C1407
 Charging a zero pattern S' + m to the slack of pattern m - x at the same S' needs the slice of x to vanish on the pairs of S'; with H containing {a,0,1}, {b,0,1}, {c,0,1} and S' = {0,1} no x works. The induction must move S' or average over x.
+
+## F271 (round 1512): domination by Bin(nu, s^3) for cubic forms (C1402, C1403, C1408)
+C = 012 + 015 + 024 + 045 + 123 + 125 + 135 + 234 + 245 + 345 on 6 variables has nu = 2 but max_T rank(M_T on T) = 2, so P(X >= 2) = 0 < s^6. The domination statements fail at j = 2; only the expectation form C1409 can hold. Earlier random tests (R546, 150 cases) missed this structured example.

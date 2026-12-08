@@ -911,3 +911,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1510: integer programming via scipy.optimize.milp (HiGHS); no new mathematical references.
 
 - Round 1511: no new external references.
+
+- Round 1512: no new external references.

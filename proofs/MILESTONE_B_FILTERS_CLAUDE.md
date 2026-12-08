@@ -13663,3 +13663,37 @@ Scope: Sections 364 to 368 read completely (R545 QUAD-THM, CUBIC-NU, R546, R547 
 (4) Confirmed with independent code: K_5 and K_6 numbers of 365.1, the example of 368.3, 366.1 (a) entrywise. Not reproduced: the exact counts of 364.3, 365.3, 366.2, 368.2 (random samples without recorded seeds; my own samples of 49400 random pairs agree qualitatively).
 Section 374 (R554, C1407 at nu = 2, added while this audit was running, not audited) is consistent with this: the family violates the j = 1 bound only from nu = 16 on at s = 1/2; the smallest nu at which C1407 fails is not known (3 <= nu <= 16 at s = 1/2).
 Advice to the research session: stop the work on C1406 / C1407 for general nu (Sections 371 to 374) and restate the cubic target with a linearly invariant parameter before going on. Details and commands: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 116); scripts audits/scripts/audit_r1503_product_counterexample.py, audits/scripts/audit_r1502_r1505_cubic.c. Second AI audit: ERROR found (conjectures C1402, C1403, C1406, C1407 refuted); gap in 364.1 repaired.
+
+## Section 375 (round 1512, item 93 round 8/10): the domination conjectures C1402/C1403 are false at j = 2 (a 10-monomial cubic on 6 variables with nu = 2 has rank(M_T on T) <= 2 for every T), but the bias form E_T[2^(-X_T)] <= (1 - s^3/2)^nu, which is all that R512 (ii) needs, survives adversarial search at nu = 2, 3; the j = 1 statement C1407 survives hill-climbing at nu = 3 (R555, BIAS-FORM; F271; C1409)
+
+Status: PENDING AUDIT.
+
+### 375.1 Counterexample to domination at j = 2 (F271; experiments/s41/r1512_rankj.c, r1512_design.py)
+C = sum of the triples 012, 015, 024, 045, 123, 125, 135, 234, 245, 345 on 6 variables, Q = 0. The triples 012 and 345 are disjoint, so nu = 2, yet max_T rank(M_T on T)/2 = 1 (every pair lies in two or three triples). Hence P(X_T >= 2) = 0 < s^6 = P(Bin(2, s^3) >= 2), and C1402 (and C1403, C1408) fail for j = 2. Found by adversarial hill-climbing over (H, q) at nu = 2; the witness has q = 0, so it is a pure cubic.
+| s | P(X >= 1) | P(Bin(2, s^3) >= 1) | P(X >= 2) | s^6 | E[2^(-X)] | (1 - s^3/2)^2 |
+|---|---|---|---|---|---|---|
+| 0.10 | 0.00838 | 0.00200 | 0 | 1.0e-6 | 0.995810 | 0.999000 |
+| 0.25 | 0.09766 | 0.03101 | 0 | 2.4e-4 | 0.951172 | 0.984436 |
+| 0.50 | 0.43750 | 0.23438 | 0 | 1.6e-2 | 0.781250 | 0.878906 |
+The j = 1 tail is much larger than required and compensates the missing j = 2 tail in the bias.
+
+### 375.2 The bias form C1409
+C1409: for every cubic C with nu disjoint monomials, every quadratic part Q and every s in [0, 1/2], E_T[2^(-X_T)] <= (1 - s^3/2)^nu, with X_T = rank((Q + sum_(l in T) C_l) on T)/2. With Q = 0 and R512 (ii) this gives |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu, s = 2p(1 - p), which is the consequence that was wanted from C1402. Since rank on T is at least rank on the family part, C1409 holds fibrewise if it holds for pure fibres (Section 373.1 with rank in place of zero-ness).
+Adversarial hill-climbing over pure fibres (experiments/s41/r1512_bias.c), maximizing E[2^(-X)]/(1 - s^3/2)^nu:
+| nu | s | maximum found |
+|---|---|---|
+| 2 | 0.1, 0.3, 0.5 | 1.000000000000 (product case) |
+| 3 | 0.2, 0.5 | 1.000000000000 |
+
+### 375.3 j = 1 at nu = 3 (experiments/s41/r1512_nu3.c)
+Hill-climbing over (H, q) on 9 vertices (200 restarts x 2000 steps at s = 0.1, 0.3, 0.5) never exceeded (1 - s^3)^3; the maximum 1 is the product case. So C1407 (j = 1) is supported at nu = 3 as well.
+
+### 375.4 Consequences
+- The chain C1402 -> C1403 -> C1404/C1405 (domination by a binomial) is dead beyond j = 1; R547, R548 remain valid as reductions but their targets are false.
+- The live target for the cubic null bias is C1409 (an expectation inequality), whose j = 1 part is C1407 (proved for nu <= 2).
+- For quadratic forms the domination R544 is true, so the difference is genuinely cubic: a cubic can concentrate its rank in one level.
+
+### 375.5 Referee self-criticism
+1. Several rounds (1502 to 1508) built on the domination form, which a 6-variable example refutes; adversarial search should have been run when C1402 was proposed.
+2. C1409 is supported only by hill-climbing; the nu = 2 exhaustive check (4172 classes x 2^15 constants) should be repeated for the bias form.
+3. The planted side for cubics is still untouched.
