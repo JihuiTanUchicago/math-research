@@ -14679,3 +14679,31 @@ For H without two dominating vertices the a-monomial of a copy does not determin
 2. ROW-ESCAPE only gives rank of order r p^(Delta - 1), hence exp(-c_H n) with c_H exponentially small in |H|; no growing-size statement was attempted for this class.
 3. The span argument uses the coefficient of a single a-monomial and discards everything else, which is wasteful but keeps the proof free of cancellation issues.
 
+
+
+## Section 405 (round 1540, item 96 round 6/10): clean matrix-multiplication witnesses give bias exp(-Omega(w^2)) for any cubic; explicit witnesses for triangle parity and STS; random cubics have none, so C1419 is replaced by a mixed-certificate statement (R583, MM-WITNESS; F287; C1426)
+
+Status: PENDING AUDIT.
+
+### 405.1 Definition
+Let P be a cubic on N coordinates. A clean MM witness of size w consists of sets X, Y, Z with |X|, |Y|, |Z| >= w and injective maps rho_1 : X x Y -> [N], rho_2 : Y x Z -> [N], rho_3 : X x Z -> [N] with pairwise disjoint images (rows, columns, directions), such that the set of monomials of P having one coordinate in each image is exactly {rho_1(x,y), rho_2(y,z), rho_3(x,z)} over all (x, y, z).
+
+### 405.2 Theorem MM-WITNESS (proved)
+If P has a clean MM witness of size w then
+  |bias_p P|^2 <= B(w),   B(w) = exp(gamma w + r ln 2 - (c - t)(r - t) ln(1/(1 - p))) + (e^(-pw/8) + e^(-pw/4) + e^(-gamma w) + 2^(-t/2))^w
+with the parameters of Section 397.4 (so B(w) = exp(-(0.000499 - o(1)) w^2)). In the planted model, for every K let X', Y', Z' be the elements whose rows, blocks or columns contain no coordinate of E(K); then |bias P_K|^2 <= B(w - C(k,2)) and adv(P) <= B(w - C(k,2))^(1/2) when C(k,2) < w.
+Proof. COUPLING-D: S q-random, uniform measure on S' (S' = S, or S - E(K)). CONDITION: fix every coordinate of S' outside the three images. The cubic part of the conditioned polynomial consists of the monomials of P inside the images. PARTIAL-VDC with directions on the direction image: for a row e = rho_1(x, y) and a column f = rho_2(y1, z) in S', M(e, f) = sum over directions g in S' of h_g [e, f, g is a monomial], which by cleanness equals h_(rho_3(x,z)) [rho_3(x,z) in S'] if y1 = y and 0 otherwise. So the submatrix is block diagonal over y with blocks H[R_y, L_y], H(x, z) = h_(rho_3(x,z)) [rho_3(x,z) in S'] iid Bernoulli(p), R_y = {x : rho_1(x,y) in S'}, L_y = {z : rho_2(y,z) in S'} (iid membership with probability 2p >= p), all independent; the proof of TRI-QUAD (Section 397.4) applies verbatim. In the planted case discard the x, y, z whose coordinates meet E(K) (at most C(k,2) of each kind), which leaves a clean witness of size >= w - C(k,2) inside S - E(K). QED.
+
+### 405.3 Examples
+(i) Triangle parity: X, Y, Z = three disjoint vertex sets of size n/3, rho maps a pair to the edge; cleanness holds because a triangle with edges xy, y1 z, x1 z1 between the parts forces x = x1, y = y1, z = z1. w = n/3, w^2 = Theta(N): R575 is the special case.
+(ii) Projective STS cubic (points F2^m - 0, lines {a, b, a + b}): take a direct sum F2^m = U_1 + U_2 + U_3 with dim U_i = m/3, X = U_1 - 0, Y = U_2 - 0, Z = U_3 - 0, rho(x, y) = x + y etc. Then rho_1(x,y) + rho_2(y,z) = x + z = rho_3(x,z), so every MM triple is a line; injectivity and disjointness follow from the direct sum; cleanness: x + y + y1 + z + x1 + z1 = 0 forces x = x1, y = y1, z = z1. So w = 2^(m/3) - 1 = Theta(N^(1/3)) and |bias|^2 <= exp(-Omega(N^(2/3))), weaker than R572 (exp(-N^(0.773))).
+(iii) Random cubics: no witness beyond constant size (F287), although their bias is exponentially small.
+
+### 405.4 C1426 (mixed certificates; replaces C1419)
+For every eps > 0 there are R and n_0 such that for n >= n_0 every cubic P in the edge variables satisfies one of: r3(P) <= R (then LOW-R3 applies); P has a block witness in the sense of BLOCK-BIAS (R573: an invertible block of M_h inside the rows of supp h, allowed to depend on h) of size giving bias <= eps in both models; P has a clean MM witness of size w with B(w - C(k,2)) <= eps^2. C1426 implies the cubic case of C1373. F287 shows that MM witnesses alone do not suffice; random cubics are covered by the block alternative, which is essentially the support-rank statement, so C1426 is close to C1413/C1418 and its content is the planted half (block witnesses surviving the deletion of E(K)).
+
+### 405.5 Referee self-criticism
+1. MM-WITNESS is a clean generalization of TRI-QUAD but adds no new mechanism; its reach is limited to triangle-like cubics.
+2. The STS example shows that the best witness can be far from optimal (N^(2/3) versus the true rate N), so witnesses lose information.
+3. Because block witnesses may depend on h, C1426 is not a local-configuration statement; the round shows that purely local (h-independent) certificates such as MM witnesses cannot work, and the structure question stays with C1418.
+

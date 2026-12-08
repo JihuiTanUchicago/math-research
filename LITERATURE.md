@@ -967,3 +967,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1538: Janson inequality in the form P(X = 0) <= exp(-min(mu/2, mu^2/(2 Delta))) with Delta the sum over ordered pairs of distinct overlapping copies (S. Janson, T. Luczak, A. Rucinski, Random Graphs, Wiley 2000, Theorem 2.18); hypergeometric overlap bound P(|J cap J1| = i) <= C(j, i)(j/m)^i elementary.
 
 - Round 1539: no new external references.
+
+- Round 1540: the restriction of triangle parity to a tripartite edge set is the matrix multiplication tensor <w, w, w> over F2; no new references needed.

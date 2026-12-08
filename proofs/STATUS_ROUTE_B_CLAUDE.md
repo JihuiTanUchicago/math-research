@@ -3723,3 +3723,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1538 (topic check): degree growth in C1373. The clique family is now handled unconditionally up to degree Theta((log n)^2) (R581), beyond the Theta(log n) barrier of F275, and a general row-escape lemma removes the need for iid masks. For general polynomials of degree n^(c delta) conditioning gives no depth reduction without a hereditary link structure (F285).
 
 - Round 1539 (topic check): C1373 restricted to subgraph-count parities. Every pattern with two dominating vertices now has exp(-c_H n) planted advantage with depth |H| - 3 (R582). Symmetrization does not transfer such results to general polynomials (F286), so the general degree-d case still needs a different idea.
+
+- Round 1540 (topic check): cubic case of C1373. Any cubic containing a clean matrix-multiplication configuration of size w has bias exp(-Omega(w^2)) in both models (R583), but random cubics contain none (F287), so a characterization of small bias needs mixed certificates (C1426). The structure statement C1418 remains the gap.
