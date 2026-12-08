@@ -1937,3 +1937,5 @@ For s = 6 the entry (a2 c, b d2) sums over apex pairs (x, g) with x in L and g i
 
 ## F332 (round 1592): apex-pair bits give global dual conditions for s = 6
 In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, which allowed the column factorization; in R629 (s = 5) the off-block bit h1(ad) involved only x_a. For s = 6 the clean bits are on the apex part A2 x E (R634), and the condition for h1(x0 g0) is sum over all (a,c), (b,d) of x_(ac) y_(bd) times masks depending on x0 and g0 times a cofactor depending on the h-bits of six edges; it couples all rows and columns. The masks G_L[a,x0] G_R[c,g0] and G_L[b,x0] G_R[d,g0] are independent random sets for different apex pairs, which heuristically makes the m^2 conditions behave like independent linear constraints, but a proof needs a new factorization (C1464).
+
+- Round 1593: no new failed approach (the round produced a computation and the write-up).

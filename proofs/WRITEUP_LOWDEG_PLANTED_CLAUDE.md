@@ -318,3 +318,28 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 
 13.4 Open: C1458/C1459, C1456/C1457 (s = 5 and beyond), the audit of the s = 4 chain, the degree barrier F275/F285.
 
+
+
+## 14. Clique parities for s = 5 and s = 6, the s = 4 proof document, and biased analytic rank (rounds 1584-1593; R626-R635) [PA]
+
+All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 449-458, and in the two proof documents below.
+
+14.1 Cubic case.
+- BLOCK-ARANK (R626): 2^(-arank(z x^T A y)) = 1/8 + (7/8) 4^(-rank A); C1459 (sharp inheritance) holds for block-disjoint cubics at q <= 0.7 (F324 near q = 1).
+- BIASED-ARANK (R628): E_S 2^(-arank_S(T)) equals an explicit expectation over biased pairs (x1, y1); C1458 follows from the biased inequality C1460; F326 explains why the bilinear pivot argument does not extend.
+
+14.2 The 4-clique parity (s = 4). proofs/S4_CHAIN_CLAUDE.md (R627) is a self-contained proof of |bias_p| <= exp(-c(p) n^2) for every fixed p in (0, 1/2], null and planted, with every conditioning and constant explicit; its only external dependencies are R574 (SPARSE-VDC) and R575 (RANDOM-RANK). F325 lists the three loosely stated registry points that the document makes precise.
+
+14.3 The 5-clique parity (s = 5).
+- APEX-ROW (R629): bits h1(ad) with a in A1, d in D2 have no block in the (A1 x C) x (B x D1) submatrix and enter only through the apex g = d in row block a; the exponential moment factorizes over rows.
+- ROW-LINEAR TRIANGLE (R630) and ROW-SPAN (R631): with the row configuration fixed, each row of the one-row matrix is uniform on a span of masked random vectors; five independent variable families, used in a fixed order, give rank >= gamma m except exp(-c m^2).
+- proofs/S5_CHAIN_CLAUDE.md (R632) writes the whole argument with all S-masks (F330: the mask on B x D1 makes some coefficients biased, handled by the pivot bound) and the planted version: |bias_p(5-clique parity)| <= exp(-c(p) n^2) for every fixed p, null and planted (|K| <= n/20).
+- R635: an end-to-end simulation shows rank/m^2 about 0.19 at m = 10.
+
+14.4 The 6-clique parity (s = 6).
+- DET-FORM (R633): every flattening coefficient is a sum over apex completions of a determinant over F2 of the direction bits on the remaining edges; for s = 6 there are two apices (x in L, g in R).
+- F331: the s = 5 off-block bits leak through the second apex.
+- APEX-PAIR (R634): bits on the apex part A2 x E enter through a single apex pair with a 6 x 6 cofactor, but the dual conditions are global (F332). Open: C1464.
+
+14.5 Open: C1458/C1460 (cubic case), C1464 and general s (C1463), the audits of the s = 4 and s = 5 proof documents, the degree barrier F275/F285.
+

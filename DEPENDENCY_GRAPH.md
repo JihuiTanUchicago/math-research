@@ -1109,3 +1109,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1590: R574, R575, R618, R621, R622 (i), R629, R631 + S-mask bookkeeping -> R632 (proofs/S5_CHAIN_CLAUDE.md): C1420 for s = 5, null and planted; F329 resolved; F330 (where the masks change the argument)
 - Round 1591: multilinear derivative coefficient = permanent = det over F2 -> R633 DET-FORM; s = 6 flattening (two apices); F331 (off-block bits leak through the second apex); C1463 restated
 - Round 1592: part types + DET-FORM cofactor -> R634 APEX-PAIR (bits on A2 x E enter through one apex pair); AFFINE-EXP-MOMENT -> global dual conditions; F332 (no factorization); C1464 (apex-pair dual count)
+- Round 1593: R635 (end-to-end Monte Carlo for s = 5, consistent with R632); WRITEUP Section 14

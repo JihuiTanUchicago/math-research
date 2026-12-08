@@ -16656,3 +16656,27 @@ C1464: P(x^T W_(x0 g0) y = 0 for all (x0, g0) in A2 x E) <= exp(-c m^2) (probabi
 2. The check uses the smallest configuration (|A2| = |E| = 2) and a single row/column pair.
 3. The other apex classes (x in A1 or B, g in C or D) contribute to F0 and are ignored by this choice of bits; a smarter choice may give factorizable conditions.
 
+
+
+## Section 458 (round 1593, item 101 round 9/10): end-to-end Monte Carlo for the 5-clique flattening (R635); write-up Section 14
+
+Status: PENDING AUDIT.
+
+### 458.1 Computation (experiments/s41/r1593_mc5.py)
+Submatrix of R629 (rows (a,c) in A1 x C with ac in S, columns (b,d2) in B x D1 with b d2 in S), p = q = 1/2, h1..h4 uniform on S, full FIVE-FLAT entries (apex sums over g in C u D1 u D2 and x in A1 u B, Perm computed as det over F2):
+| m | samples | mean rank | live rows / columns | rank / m^2 | -log2 E 2^(-rank/2) / m^2 |
+|---|---|---|---|---|---|
+| 4 | 8 | 0.1 | 8 / 9 | 0.008 | 0.003 |
+| 6 | 8 | 2.5 | 18 / 19 | 0.069 | 0.030 |
+| 8 | 8 | 10.9 | 35 / 33 | 0.170 | 0.077 |
+| 10 | 4 | 19.2 | 51 / 49 | 0.193 | 0.078 |
+The rank becomes a positive fraction of m^2 from m = 8 on, consistent with R632; the normalized exponent is still small and noisy at these sizes.
+
+### 458.2 Write-up
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 14, summarizes R626-R635, F324-F332 and C1459-C1464.
+
+### 458.3 Referee self-criticism
+1. The Monte Carlo has few samples and small m; it illustrates the scaling, it does not test the tail.
+2. The simulated object is the null flattening with S-masks; the planted version is not simulated.
+3. Section 14 restates conditional results; the s = 4 and s = 5 theorems stand or fall with the audits of the two proof documents and of R574.
+
