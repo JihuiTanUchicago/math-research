@@ -33,25 +33,26 @@ def nu(mons):
 def binom_tail(t,s3,j):
     from math import comb
     return sum(comb(t,i)*s3**i*(1-s3)**(t-i) for i in range(j,t+1))
-random.seed(1502); rows=[]
-for trial in range(40):
-    n=random.choice([6,7,8,9]); m=random.choice([2,3,4,6,8,12])
-    triples=list(itertools.combinations(range(n),3)); mons=random.sample(triples,min(m,len(triples)))
-    H={}
-    for T in range(1<<n):
-        key=(bin(T).count('1'),XT(mons,n,T)); H[key]=H.get(key,0)+1
-    full=XT(mons,n,(1<<n)-1); maxX=max(x for (_,x) in H)
-    tau=0
-    for t in range(1,maxX+3):
-        ok=True
-        for s in [0.05*i for i in range(1,21)]:
-            P=[0.0]*(n+2)
-            for (sz,x),c in H.items(): P[x]+=c*s**sz*(1-s)**(n-sz)
-            tails=[sum(P[j:]) for j in range(n+2)]
-            if any(tails[j] < binom_tail(t,s**3,j)-1e-12 for j in range(1,t+1)): ok=False; break
-        if ok: tau=t
-        else: break
-    rows.append((n,len(mons),nu(mons),full,maxX,tau))
-print("n monomials nu rho_full maxX tau  (tau = largest t with X_T >=_st Bin(t, s^3) on the s grid)")
-for r in rows: print("%d %d %d %d %d %d"%r)
-print("tau >= nu in %d/%d; tau >= rho_full in %d/%d; tau >= maxX in %d/%d"%(sum(r[5]>=r[2] for r in rows),len(rows),sum(r[5]>=r[3] for r in rows),len(rows),sum(r[5]>=r[4] for r in rows),len(rows)))
+if __name__ == "__main__":
+    random.seed(1502); rows=[]
+    for trial in range(40):
+        n=random.choice([6,7,8,9]); m=random.choice([2,3,4,6,8,12])
+        triples=list(itertools.combinations(range(n),3)); mons=random.sample(triples,min(m,len(triples)))
+        H={}
+        for T in range(1<<n):
+            key=(bin(T).count('1'),XT(mons,n,T)); H[key]=H.get(key,0)+1
+        full=XT(mons,n,(1<<n)-1); maxX=max(x for (_,x) in H)
+        tau=0
+        for t in range(1,maxX+3):
+            ok=True
+            for s in [0.05*i for i in range(1,21)]:
+                P=[0.0]*(n+2)
+                for (sz,x),c in H.items(): P[x]+=c*s**sz*(1-s)**(n-sz)
+                tails=[sum(P[j:]) for j in range(n+2)]
+                if any(tails[j] < binom_tail(t,s**3,j)-1e-12 for j in range(1,t+1)): ok=False; break
+            if ok: tau=t
+            else: break
+        rows.append((n,len(mons),nu(mons),full,maxX,tau))
+    print("n monomials nu rho_full maxX tau  (tau = largest t with X_T >=_st Bin(t, s^3) on the s grid)")
+    for r in rows: print("%d %d %d %d %d %d"%r)
+    print("tau >= nu in %d/%d; tau >= rho_full in %d/%d; tau >= maxX in %d/%d"%(sum(r[5]>=r[2] for r in rows),len(rows),sum(r[5]>=r[3] for r in rows),len(rows),sum(r[5]>=r[4] for r in rows),len(rows)))

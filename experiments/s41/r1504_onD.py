@@ -35,55 +35,56 @@ def max_families(mons):
     return 0, []
 
 
-random.seed(1504)
-n = 8
-statA = [0, 0]
-cases = 0
-failB = 0
-failC = 0
-okpivot = 0
-for trial in range(80):
-    mons = random.sample(list(itertools.combinations(range(n), 3)), random.choice([2, 3, 4, 6]))
-    allp = list(itertools.combinations(range(n), 2))
-    Q = random.sample(allp, random.choice([0, 1, 3, 6]))
-    nu, fams = max_families(mons)
-    pivots = sorted({m for f in fams for m in f})
-    data = {}
-    for T in range(1 << n):
-        M = mat(mons, Q, n, T)
-        data[T] = (bin(T).count('1'), rk(M, T, n) // 2, M)
-    best_ok = False
-    for (i, j, k) in pivots:
-        piv = (1 << i) | (1 << j) | (1 << k)
-        okB = okC = True
+if __name__ == "__main__":
+    random.seed(1504)
+    n = 8
+    statA = [0, 0]
+    cases = 0
+    failB = 0
+    failC = 0
+    okpivot = 0
+    for trial in range(80):
+        mons = random.sample(list(itertools.combinations(range(n), 3)), random.choice([2, 3, 4, 6]))
+        allp = list(itertools.combinations(range(n), 2))
+        Q = random.sample(allp, random.choice([0, 1, 3, 6]))
+        nu, fams = max_families(mons)
+        pivots = sorted({m for f in fams for m in f})
+        data = {}
         for T in range(1 << n):
-            if T & piv == piv:
-                statA[1] += 1
-                M = data[T][2]
-                statA[0] += 2 * data[T][1] >= 2 + rk(M, T & ~piv, n)
-        for s in [0.05 * t for t in range(1, 11)]:
-            cond = {}
+            M = mat(mons, Q, n, T)
+            data[T] = (bin(T).count('1'), rk(M, T, n) // 2, M)
+        best_ok = False
+        for (i, j, k) in pivots:
+            piv = (1 << i) | (1 << j) | (1 << k)
+            okB = okC = True
             for T in range(1 << n):
-                P = T & piv
-                sz, x, _ = data[T]
-                w = s ** (sz - bin(P).count('1')) * (1 - s) ** (n - 3 - (sz - bin(P).count('1')))
-                cond.setdefault(P, [0.0] * (n + 2))[x] += w
-            for P, dist in cond.items():
-                tails = [sum(dist[j2:]) for j2 in range(n + 2)]
-                for j2 in range(1, nu + 1):
-                    if P == piv:
-                        target = binom_tail(nu - 1, s ** 3, j2 - 1) if j2 >= 1 else 1.0
-                        if tails[j2] < target - 1e-12:
-                            okB = False
-                    else:
-                        if tails[j2] < binom_tail(nu - 1, s ** 3, j2) - 1e-12:
-                            okC = False
-        if okB and okC:
-            best_ok = True
-        failB += not okB
-        failC += not okC
-        cases += 1
-    okpivot += best_ok
-print("pointwise (A) rank(M_T) >= 2 + rank(M_T on T - pivot): holds in %d of %d (T, pivot) pairs" % tuple(statA))
-print("(pivot, cubic) cases %d: conditional domination on D fails %d, off-D pattern domination fails %d" % (cases, failB, failC))
-print("cubics with a pivot satisfying both conditional dominations: %d / 80" % okpivot)
+                if T & piv == piv:
+                    statA[1] += 1
+                    M = data[T][2]
+                    statA[0] += 2 * data[T][1] >= 2 + rk(M, T & ~piv, n)
+            for s in [0.05 * t for t in range(1, 11)]:
+                cond = {}
+                for T in range(1 << n):
+                    P = T & piv
+                    sz, x, _ = data[T]
+                    w = s ** (sz - bin(P).count('1')) * (1 - s) ** (n - 3 - (sz - bin(P).count('1')))
+                    cond.setdefault(P, [0.0] * (n + 2))[x] += w
+                for P, dist in cond.items():
+                    tails = [sum(dist[j2:]) for j2 in range(n + 2)]
+                    for j2 in range(1, nu + 1):
+                        if P == piv:
+                            target = binom_tail(nu - 1, s ** 3, j2 - 1) if j2 >= 1 else 1.0
+                            if tails[j2] < target - 1e-12:
+                                okB = False
+                        else:
+                            if tails[j2] < binom_tail(nu - 1, s ** 3, j2) - 1e-12:
+                                okC = False
+            if okB and okC:
+                best_ok = True
+            failB += not okB
+            failC += not okC
+            cases += 1
+        okpivot += best_ok
+    print("pointwise (A) rank(M_T) >= 2 + rank(M_T on T - pivot): holds in %d of %d (T, pivot) pairs" % tuple(statA))
+    print("(pivot, cubic) cases %d: conditional domination on D fails %d, off-D pattern domination fails %d" % (cases, failB, failC))
+    print("cubics with a pivot satisfying both conditional dominations: %d / 80" % okpivot)

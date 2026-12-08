@@ -23,20 +23,21 @@ def dominates(mons,Q,n,t):
         tails=[sum(P[j:]) for j in range(n+2)]
         if any(tails[j] < binom_tail(t,s**3,j)-1e-12 for j in range(1,t+1)): return False,s
     return True,None
-for m in (5,6):
-    E=list(itertools.combinations(range(m),2)); idx={e:i for i,e in enumerate(E)}
-    mons=[tuple(sorted((idx[(a,b)],idx[(a,c)],idx[(b,c)]))) for a,b,c in itertools.combinations(range(m),3)]
-    v=nu(mons); ok,s=dominates(mons,[],len(E),v)
-    print("triangle parity on K_%d: %d variables, %d monomials, nu = %d, domination by Bin(nu, s^3): %s"%(m,len(E),len(mons),v,ok),flush=True)
-random.seed(1503); good=0; tot=0
-for trial in range(60):
-    n=10; m=random.choice([3,5,8,12,20]); mons=random.sample(list(itertools.combinations(range(n),3)),m)
-    ok,_=dominates(mons,[],n,nu(mons)); good+=ok; tot+=1
-print("random cubics n = 10: C1402 holds in %d/%d"%(good,tot),flush=True)
-random.seed(15031); good=0; tot=0; ex=None
-for trial in range(60):
-    n=8; m=random.choice([2,3,4,6]); mons=random.sample(list(itertools.combinations(range(n),3)),m)
-    Q=random.sample(list(itertools.combinations(range(n),2)),random.choice([1,2,4]))
-    ok,s=dominates(mons,Q,n,nu(mons)); good+=ok; tot+=1
-    if not ok and ex is None: ex=(mons,Q,s)
-print("cubic plus quadratic part, n = 8: domination by Bin(nu(C), s^3) holds in %d/%d; first failure %s"%(good,tot,ex))
+if __name__ == "__main__":
+    for m in (5,6):
+        E=list(itertools.combinations(range(m),2)); idx={e:i for i,e in enumerate(E)}
+        mons=[tuple(sorted((idx[(a,b)],idx[(a,c)],idx[(b,c)]))) for a,b,c in itertools.combinations(range(m),3)]
+        v=nu(mons); ok,s=dominates(mons,[],len(E),v)
+        print("triangle parity on K_%d: %d variables, %d monomials, nu = %d, domination by Bin(nu, s^3): %s"%(m,len(E),len(mons),v,ok),flush=True)
+    random.seed(1503); good=0; tot=0
+    for trial in range(60):
+        n=10; m=random.choice([3,5,8,12,20]); mons=random.sample(list(itertools.combinations(range(n),3)),m)
+        ok,_=dominates(mons,[],n,nu(mons)); good+=ok; tot+=1
+    print("random cubics n = 10: C1402 holds in %d/%d"%(good,tot),flush=True)
+    random.seed(15031); good=0; tot=0; ex=None
+    for trial in range(60):
+        n=8; m=random.choice([2,3,4,6]); mons=random.sample(list(itertools.combinations(range(n),3)),m)
+        Q=random.sample(list(itertools.combinations(range(n),2)),random.choice([1,2,4]))
+        ok,s=dominates(mons,Q,n,nu(mons)); good+=ok; tot+=1
+        if not ok and ex is None: ex=(mons,Q,s)
+    print("cubic plus quadratic part, n = 8: domination by Bin(nu(C), s^3) holds in %d/%d; first failure %s"%(good,tot,ex))

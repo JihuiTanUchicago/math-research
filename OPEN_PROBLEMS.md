@@ -1077,6 +1077,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1503: R546: C1403 (cubic plus arbitrary quadratic, domination by Bin(nu, s^3) for s <= 1/2) would carry a monomial-pivot induction; the on-D branch is open.
 - Round 1504: R547: C1403 reduces to C1404 (on-D branch, distributional); item 93 targets C1404 and then the planted side for cubics.
 - Round 1505: R548: the cubic null-bias chain now rests on C1405 (shifted domination at a good pivot); a pivot selection rule is open.
+- Round 1506: R549: C1405 is too strong (F265); open: C1404 itself, in particular for j >= 2.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

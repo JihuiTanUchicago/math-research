@@ -1685,3 +1685,6 @@ rank(M_T) >= 2 + rank(M_T restricted to T - {i, j, k}) for T containing the pivo
 
 ## F264 (round 1505): arbitrary and minimum-degree pivots for C1405
 The shifted domination fails for 32 of 416 pivots (n = 8), e.g. monomials 356, 234, 014, 125, 467, 256 with pivot 125 at s = 0.05, j = 3; choosing a pivot that meets the fewest other monomials fails in 9 of 120 cubics.
+
+## F265 (round 1506): shifted domination C1405 as a universal reduction
+Cubic 034, 127, 145, 256, 067, 027, 046, 134 (n = 8, Q = 0, nu = 2): every pivot of every maximum disjoint family violates C1405, although C1404 holds for all of them. Pivot rules based on intersections or on the increment-0 mass succeed only in 293 to 318 of 320 random cases.

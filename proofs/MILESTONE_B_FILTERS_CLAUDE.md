@@ -13480,3 +13480,29 @@ The increment is 0 (the three pivot rows add no rank) in 2.2 percent of the pair
 ## Auditor revision (2026-12-08, second AI audit, run 115: Sections 358 to 363, rounds 1496 to 1501)
 
 Scope: Sections 358 to 362.1 (R539 to R543: hand lemmas 359.3, GIRTH5, EXPAND, the N = 10 counterexample, F255) and Section 363 (R544: GOOD-EDGE, MIXED-PIVOT, corollaries). Original text kept; nine bracketed annotations inserted (358.1, 358.2, 359.3, 360.1, 360.2, 360.3, 362.1, 363.2, 363.3). Findings: no GAP, no ERROR. (1) R544: the proof of C1382 was checked line by line and GOOD-EDGE was rederived without R534 (kernel support; Jacobi's complementary minor identity); the statement, the Schur identity and GOOD-EDGE were verified exhaustively for at most 7 vertices in exact arithmetic, and the domination also on the two 19 and 20 vertex graphs of F259. (2) GIRTH5, EXPAND and Lemma 359.3 rederived and tested with independent code; the N = 10 counterexample to C1394 / C1400 is confirmed (N_bad = 132 > P1 = 126). (3) MINOR: seeds of the graphs of 360.3 and the arguments of r1500_expand.py are not recorded. Not re-run: the exhaustive N = 9 runs (358.1, 359.1), the rule tables of 358.2, the LP of 361 and the two-step data of 362.2, all on a route that Section 363 supersedes. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 115). Second AI audit: no gap found.
+
+## Section 369 (round 1506, item 93 round 2/10): no pivot rule for the shifted domination C1405 can exist in general: one random cubic (n = 8, nu = 2, 8 monomials) has no pivot satisfying C1405, while C1404 holds there for every pivot and C1403 with ratio 2.12; the induction must use C1404 directly (R549, PIVOT-RULES; F265)
+
+Status: PENDING AUDIT.
+
+### 369.1 Pivot rules (experiments/s41/r1506_rule.py)
+320 random pairs (C, Q) (220 with n = 8, 100 with n = 9). Features per pivot: m2 (other monomials meeting piv in two vertices), m1 (in one vertex), q3 (Q-edges inside piv), z (probability at s = 1/4 that the pivot rows add no rank on D), surplus (probability that they add at least 4 to the rank).
+| rule (all tied minimizers must satisfy C1405) | success |
+|---|---|
+| min m2, then m1 | 305 / 320 |
+| min m1, then m2 | 297 / 320 |
+| min m1 + m2 | 293 / 320 |
+| min z | 318 / 320 |
+| min z - surplus | 317 / 320 |
+| some pivot exists | 319 / 320 |
+
+### 369.2 F265: C1405 can fail for every pivot (experiments/s41/r1506_bad.py)
+Cubic with monomials 034, 127, 145, 256, 067, 027, 046, 134 on 8 variables, Q = 0, nu = 2: all 8 pivots of maximum disjoint families violate C1405. For the same cubic, C1404 (P(X >= j | D) >= P(1 + Bin(nu - 1, s^3) >= j)) holds for every pivot, with minimum ratio exactly 1 (attained at j = 1, where both sides equal 1), and C1403 holds with minimum ratio 2.12. So C1405 is strictly stronger than what the induction needs.
+
+### 369.3 Consequence
+The induction of R547 should be run with C1404 itself: on D compare X directly with 1 + Bin(nu - 1, s^3), not with 1 + X'. The data suggest P(X >= 1 | D) = 1 always (the pivot triangle cannot be cancelled on its own, cf. Section 365.4 when Q does not contain the triangle) and that the content of C1404 lies in j >= 2.
+
+### 369.4 Referee self-criticism
+1. The failing cubic is a single instance; nu = 2 makes C1404 almost trivial there (only j = 1, 2 matter).
+2. 'P(X >= 1 | D) = 1' was not checked separately when Q contains the pivot triangle.
+3. No progress on the planted side yet.
