@@ -3431,3 +3431,6 @@ Topic check: item 84 split the planted-clique advantage into cheap switches (nea
 
 ## Round 1425 (item 85, round 1/10)
 Topic check: for the chain detector the single approximation error on the planted clique's certificate is of Razborov size except with probability about p^2, which tends to about 2 percent for k = ln n (R468); the low shares seen last item came from extra cliques at small n. The task now is the same statement for general circuits, where the first discarded union is not at a fixed place.
+
+## Round 1426 (item 85, round 2/10)
+Topic check: exact enumeration over all background patterns inside the planted clique shows that natural exact detectors almost always carry an expensive Razborov-size approximation error on the clique's certificate (61 to 100 percent, and more for branching trees), R469. The audit's correction makes cheap switches polynomially rather than superpolynomially rare, which still leaves them negligible; the open target is small circuits that err.

@@ -1416,3 +1416,7 @@ Audit run 103: the re-weighted terms count t-sets of on singly-pivotal leaves, n
 
 ## Note (round 1425): F230 reconsidered
 The low shares of Section 284 came from the canonical k-clique of Y being different from K at small n (Y has 3-5 k-cliques there); with K the only k-clique the chain detector's share matches 1 - p^2 + O(p^3) and tends to 0.98 at k = ln n (R468). F230 stands as a statement about the stated form of C1348 at small n only.
+
+
+## Note (round 1426): C1343, C1344 withdrawn after audit run 104
+C1344 (a) (absolute constant per leaf in the small-t regime) is false: stars through one vertex give gamma about (n/k)^(t-1) (2/m)^t. R462 (iii) is polynomial, not superpolynomial. The small-t channel is handled only by R463 (approximation) and R466 (true circuit). Section 287.

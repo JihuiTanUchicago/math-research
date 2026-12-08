@@ -942,3 +942,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1423: R462 + R465 -> R466 (SMALLC; share data); F230 (C1348 false as stated); C1349 (constant share) + R464 -> S >= n^(0.44 k - o(k)) (conditional).
 - Round 1424: audit run 103 + R458-R466 -> R467 (CON84): KILL repair propagated to R460, R461; item 84 CLOSED; item 85 targets C1349.
 - Round 1425: R465 + R466 -> R468 (CHAIN1): C1349 for the chain detector (c -> 0.98 at k = ln n); F230 reclassified as small-n artefact (extra k-cliques of Y).
+- Round 1426: R468 + exact enumeration -> R469 (TREE): C1349 for chain, balanced, drop3 with c >= 0.61 (p <= 0.43), >= 0.957 (p = 0.14); audit run 104 propagated (R466 (a), R468 (iv) polynomial terms; C1343, C1344 withdrawn).

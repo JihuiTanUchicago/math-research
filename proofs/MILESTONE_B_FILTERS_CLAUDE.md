@@ -11359,3 +11359,41 @@ Self-critique:
 1. The chain's error position j* is fixed by the gate order; in general circuits the first discarded union depends on X and on the circuit, and the degree-2 vertex argument may fail when discarded unions overlap the prefix in fewer vertices.
 2. (iv) bounds the extra-clique probability only through its largest term; the full second-moment sum was not evaluated.
 3. The asymptotic constant uses the limit p -> e^(-2) at k = ln n; for k = (ln n)^2 the threshold p tends to 1 and the share 1 - p^2 tends to 0, so the result is specific to the k = ln n regime.
+
+
+## Section 287 (round 1426, item 85 round 2/10): audit run 104 propagated; exact enumeration over all X-patterns inside K: balanced and drop3 trees carry a Razborov-size error with probability 0.82-1.00, above the chain (R469)
+
+Part (0): audit run 104 (Sections 278-280; recorded, audits/ not edited) and its propagation.
+- R462 (iii) ERROR: small-t switches of exact circuits are n^(-2+o(1)) p^(-1), not superpolynomially rare; the j = 2 overlap term (a k-clique of X minus one edge, the missing edge inside K) is about k^4/(2 n^2 p). Consequences: R466 (a) reads 'near-clique term n^(-2+o(1)) p^(-1)' instead of n^(-k+O(log log n)); C1346 (a) and C1347 keep their form with this polynomial term, which is still o(1) at threshold density; the R462 statement 'superpolynomially rare' is withdrawn.
+- R468 (iv): the extra k-cliques of Y also have this j = 2 term (V sharing two vertices with K, X containing V minus one edge inside K): about k^4/(2 n^2 p) = n^(-2+o(1)) p^(-1); together with the j = k - 1 term k n^(-1+o(1)) the probability that the canonical V differs from K still tends to 0. Conclusion of R468 unchanged.
+- R461 (iii): OPEN GAP (re-weighting needs edge-disjoint supports; uses the false C1344 (a)). C1344 (a): false with an absolute C (stars through one vertex: gamma about (n/k)^(t-1) (2/m)^t). C1343 and C1344 are withdrawn as stated; the small-t channel is handled only through R463 and R466.
+- R460: no gap; R sharpened to ((n - l + 1)/(k - l + 1))^o.
+
+Part (1): Lemma TREE (R469, computation by exact enumeration). For the chain, balanced and drop3 detectors with triangle leaves and approximation parameter L2, conditioned on K not being a clique in X and K being the canonical k-clique of Y: every error on the tree of K is determined by the X-edges inside K, so the probability that at least one error on the tree is of Razborov size (minimal switching set inside K of more than L2 vertices, found exhaustively over subsets of K) is an exact polynomial in p, computed by enumerating all 2^C(k,2) patterns (experiments/s41/r1426_trees.py):
+
+| detector | k | L2 | p = 0.43 | p = 0.34 | p = 0.24 | p = 0.14 |
+|---|---|---|---|---|---|---|
+| chain | 5 | 3 | 0.613 | 0.748 | 0.872 | 0.957 |
+| chain | 5 | 4 | 0.670 | 0.805 | 0.913 | 0.974 |
+| chain | 6 | 5 | 0.724 | 0.845 | 0.932 | 0.979 |
+| balanced | 5 | 3 | 0.946 | 0.983 | 0.997 | 1.000 |
+| balanced | 5 | 4 | 0.815 | 0.917 | 0.977 | 0.997 |
+| balanced | 6 | 3 | 0.991 | 0.998 | 1.000 | 1.000 |
+| balanced | 6 | 4 | 0.985 | 0.998 | 1.000 | 1.000 |
+| balanced | 6 | 5 | 0.840 | 0.937 | 0.986 | 0.999 |
+| drop3 | 5 | 3 | 0.928 | 0.972 | 0.993 | 0.999 |
+| drop3 | 5 | 4 | 0.852 | 0.938 | 0.984 | 0.998 |
+| drop3 | 6 | 3 | 0.971 | 0.991 | 0.998 | 1.000 |
+| drop3 | 6 | 4 | 0.955 | 0.986 | 0.998 | 1.000 |
+| drop3 | 6 | 5 | 0.919 | 0.974 | 0.995 | 1.000 |
+
+(The chain rows agree with the closed form of R468 to four digits.) Trees with several branches have several first discarded unions, and the event that all of them are small requires every one of them to have an uncovered vertex, which multiplies small probabilities: the balanced and drop3 shares exceed the chain share at every p, and all tend to 1 as p decreases to the k = ln n value (about 0.14).
+
+Consequence for C1349. For these three exact detector families, with K the canonical clique, the constant-share statement holds with c >= 0.61 at p <= 0.43 and c >= 0.957 at p = 0.14; the chain is the worst case among them.
+
+Bearing on P vs NP. Partial: the Razborov-size error on the canonical certificate is the rule, not the exception, for natural exact detectors, and branching makes it more likely; the remaining question is whether some small (non-exact) circuit can arrange its first discarded unions so that each has an uncovered vertex with constant probability.
+
+Self-critique:
+1. The enumeration is exact only for k = 5, 6; the trend in k (balanced and drop3 improve with k at fixed L2) is not proved.
+2. The conditioning 'K canonical' is imposed, not derived; at the simulated n it fails often (Section 284), and asymptotically it holds by the R468 (iv) estimate as corrected here.
+3. Only exact detectors were examined; small circuits that err are the real target of C1349.
