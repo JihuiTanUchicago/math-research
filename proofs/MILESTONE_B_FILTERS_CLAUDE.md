@@ -12197,3 +12197,20 @@ Self-critique:
 1. The Monte Carlo in (ii) at n = 300 cannot detect advantages below about 0.02 and k = 13 is close to sqrt(n); it is evidence only.
 2. The scaling claim in (i) was read off three parameter points, not derived.
 3. The literature search may have missed AC0[parity] results for clique; the absence of a hit is not evidence that the problem is open.
+
+
+## Section 318 (round 1457, item 88 round 3/10): character norms cannot bound GF(2) polynomials (degree 2 already has Fourier l1-norm 2^(N/2)); exact small case shows the advantage growing with GF(2) degree up to C(k,2); the reverse Razborov-Smolensky route needs k >= sqrt(n) (R500, GF2-OBSTRUCTION; F243; C1374)
+
+Lemma GF2-OBSTRUCTION (R500).
+(i) Character expansion. For f = (-1)^P, adv(P) = |sum over S of hat f(S) Delta(S)|/2 with Delta(S) = E_Y[chi_S] - E_X[chi_S] (R498). A GF(2)-analogue of the low-degree norm, sum over |S| <= D of Delta(S)^2 / Var_X(chi_S), bounds only real polynomials of degree D; a GF(2) polynomial of degree 2 can have hat f supported on all 2^N sets with |hat f(S)| = 2^(-N/2) (inner product IP(x) = sum over i of x_(2i-1) x_(2i) on N edge variables), so sum |hat f(S)| = 2^(N/2) and the bound adv(P) <= (sum |hat f|) max |Delta| is void since max |Delta(S)| is only polynomially small (R498, R499). Any proof of C1373 must use the algebraic structure of P (e.g. derivatives, rank of the quadratic part, Razborov-Smolensky style hardness), not Fourier mass.
+(ii) Exact small case (experiments/s41/r1457_deg.py; n = 7, k = 3, m = 6 so p about 0.29; all 54264 slice graphs): TV(X, Y) = 0.541 (attained by [triangle count >= 1]); best degree-1 GF(2) polynomial (exact, fast Walsh transform over all 2^21 characters) 0.045; degree <= 2 (randomized local search) 0.122; degree <= 3 (local search) 0.170; the triangle-count parity, of degree C(k,2) = 3, 0.354 (local search misses it). So the advantage grows with GF(2) degree and the large jump occurs at the clique-count parity degree, the small-n picture of R498 (ii).
+(iii) Reverse Razborov-Smolensky. The standard AC0[parity] lower bounds show that MAJORITY or MOD3 on N bits is not approximable by degree o(sqrt(N)) GF(2) polynomials. Embedding a majority into the planted/null distinction: the degree sum over a vertex set (or the max degree) detects the planted clique only when the degree shift k(1-p) exceeds the degree noise sqrt(n p (1-p)) up to log factors, i.e. k >= sqrt(n) polylog(n). For k = n^delta, delta < 1/2, no known hard function is embedded in the natural statistics, so this route does not give C1373 below sqrt(n); at k >= sqrt(n) polylog the problem is easy (polynomial time) anyway.
+
+F243 (recorded in FAILED_APPROACHES.md). Proving C1373 through the Fourier (character) expansion of the planted/null difference: degree-2 GF(2) polynomials already have Fourier l1-norm up to 2^(N/2) (inner product), while character biases are only polynomially small, so no Fourier-norm argument bounds GF(2) polynomials. Lesson: GF(2) degree bounds need algebraic tools (derivatives, quadratic-form rank, Razborov-Smolensky hardness), not spectral mass.
+
+C1374 (new, base case of C1373): degree-2 GF(2) polynomials on the planted slice at k = n^delta: is the advantage of every quadratic form P(x) = x^T A x + b.x (over the edge variables) at most n^(-Omega(1))? Tools: for p-biased (or slice) measures E[(-1)^P] is controlled by the rank of A over GF(2) and the bias 1 - 2p; the planted clique fixes E(K) to 1, which changes the linear part b on edges adjacent to E(K) in A.
+
+Self-critique:
+1. The degree-2 and degree-3 values in (ii) are local-search lower bounds, demonstrably weak (the degree-3 search missed the triangle parity); only the degree-1 value and TV are exact.
+2. n = 7, k = 3 at p = 0.29 is far from the k = n^delta regime of C1373; (ii) illustrates the mechanism only.
+3. (iii) states the sqrt(n) threshold of degree-based detection from standard heuristics, not from a proof that no hard function embeds below it.

@@ -3524,3 +3524,6 @@ Topic check: R498 computes the exact GF(2) character biases of the planted slice
 
 ## Round 1456 (item 88, round 2/10)
 Topic check: R499 finds no low-degree GF(2) distinguisher at k = n^delta among stars and degree-bit parities, while the effective tests have GF(2) degree of order sqrt(n) or C(k,2). AC0 lower bounds for planted clique of any size are known (Rossman; Chen-Flum), and no AC0[parity] result was found, so C1373 remains the target.
+
+## Round 1457 (item 88, round 3/10)
+Topic check: R500 shows that spectral (character) bounds cannot control GF(2) polynomials, so C1373 needs algebraic tools, and that embedding majority only works above sqrt(n). The base case C1374 (quadratic forms) is next, where the GF(2) rank of the quadratic part should control the bias.
