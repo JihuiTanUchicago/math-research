@@ -1408,3 +1408,7 @@ Small negative errors make the approximation off, so they are not false positive
 
 ## F230 (round 1423): C1348 (a Razborov-size error on the canonical tree except with probability adv(C~) + n^(-Omega(1)))
 Near-exact detectors (chain, balanced, cover, drop3) with adv(C~) = 0: 23 to 72 percent of missed forced-overlap switches carry only small and X-side errors on the canonical tree (first discarded union nearly present in X). Lesson: only a constant share can be hoped for (C1349). Section 284; R466.
+
+
+## Note (round 1424): minimal-kill-set re-weighting in KILL (R459 (i))
+Audit run 103: the re-weighted terms count t-sets of on singly-pivotal leaves, not minimal kill sets (counterexample AND(a, b)); repaired bound adv <= (1 - beta)((1 + rho*)^W - 1). Propagated to R460 (iii), R461 (iii) in Section 285 (R467).

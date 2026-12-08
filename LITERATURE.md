@@ -735,3 +735,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1422: no new reference.
 
 - Round 1423: no new reference.
+
+- Round 1424: no new reference; pequalnp FETCH_HEAD 4db4bf9 unchanged.

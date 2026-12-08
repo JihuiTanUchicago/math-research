@@ -3425,3 +3425,6 @@ Topic check: a cheap approximation loss is not a false positive of the approxima
 
 ## Round 1423 (item 84, round 9/10)
 Topic check: in genuine clique detectors only about a third to three quarters of the missed detections carry an expensive Razborov-size error on their certificate, so the clean path statement is false (F230), but a constant share would already give circuits of size n^(0.44 k) (C1349). The true circuit's cheap switches reduce to its own local false positives (R466).
+
+## Round 1424 (item 84 closed)
+Topic check: item 84 split the planted-clique advantage into cheap switches (near-cliques or local false positives) and forced-overlap switches, where the Razborov part alone would force size n^(0.44 k); the audit's repair of KILL changes constants but not conclusions (R467). The open link is that a constant share of missed forced-overlap detections carries a Razborov-size error on its certificate (C1349), measured at 0.28 to 0.77 for small n, which item 85 attacks.

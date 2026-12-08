@@ -11269,3 +11269,39 @@ Self-critique:
 1. Only four detector families at n <= 24 were tested, all of them exact on graphs; small circuits that err may behave differently.
 2. The share falls with L2 and with n in some families (cover, L2 = 4: 0.50 -> 0.38 from n = 16 to 24), so a constant c in C1349 is not established.
 3. The requirement in R466 that local false positives be small is an assumption on the distinguisher; a planted-clique distinguisher could legitimately exploit near-cliques, and this case is not handled.
+
+
+## Section 285 (round 1424, item 84 closing round): consistency record against audit run 103, corrections to R460-R461, summary of item 84, item 85 (R467)
+
+pequalnp recheck: FETCH_HEAD 4db4bf9, unchanged since round 1364; nothing new. Next recheck in round 1434.
+
+Audit run 103 (Sections 270 to 277, commit 8c1326c; recorded here, audits/ not edited). R459 (KILL) (i): ERROR, the re-weighted terms count t-sets of on singly-pivotal leaves, E[C(Piv(X), t)], not minimal kill sets (counterexample AND(a, b), t = 2); repaired by the auditor: |Piv(X)| <= W, hence adv <= (1 - beta)((1 + rho*)^W - 1), which implies the stated (iii). R453 (SHARE) (iii): constant 4 rho* nu, not 2 rho* nu; (iv) 'nu <= 1/(1 - m)' false, correct is Lemma NU; OPEN GAP for (iii) with ln(1/beta) alone when outer gates share inputs. R454, R455 (iv): rho* (4 nu + nu_sh) in place of 2 rho* (nu + nu_sh). R452: no gap in statements, proof repaired (exact product), sharpened to 2^A rho* ln(1/beta). R455 (i)-(iii), R456, R457 (i), R458: no gap found. F227 correct for l bounded away from k.
+
+Lemma CON84 (R467, consistency and correction record of item 84).
+(i) Corrections propagated from audit run 103. R460 (iii) (overlapping KILL) used the minimal-kill-set re-weighting of R459 (i); in the repaired form it reads adv <= (1 - beta) sum_t C(W, t) rho*^t max_(|A| = t) gamma_A <= (1 - beta)((1 + rho* gamma)^W - 1) with gamma = max gamma_A^(1/|A|). R461 (iii) (dichotomy) reads: constant advantage forces (1 + C rho_l)^W - 1 >= c (so W >= c'/(C rho_l) when C rho_l W is small) or T_large >= adv/2; its conclusion is unchanged. C1343 and C1344 (a) are to be read with C(W, t) in place of W^t.
+(ii) Results assuming vertex-disjoint supports (vacuous for detection by F227): R458 (ii), R459. Edge-disjoint supports: R460. No support hypothesis: R461 (i)-(ii), R462 (i)-(iv), R463, R464, R465, R466 (a).
+(iii) Results using the repaired R450 (TWO-OFF, audit run 102): R464 (iii), the Razborov part of C1348-C1349.
+(iv) Unaudited so far: R460 to R466 (Sections 278 to 284).
+(v) Conjecture chain at the end of item 84: C1341 -> C1342 (refuted form, F227) -> C1343 -> C1344 -> C1345 -> C1346 -> C1347 (C1329 + C1345) -> C1348 (false as stated, F230) -> C1349 (constant share, open), plus the hypothesis of R466 that the true circuit's local false positives are at most adv/4.
+
+Summary of item 84 (rounds 1415 to 1424).
+
+| round | result | content |
+|---|---|---|
+| 1415 | R458 EXP | exact leaf-level pivotal expansion; product form under vertex-disjoint supports |
+| 1416 | R459 KILL, F227 | KILL bound (repaired by audit: (1 + rho*)^W - 1); vertex-disjoint hypothesis vacuous |
+| 1417 | R460 OVL | K-correlation of overlapping leaves; split at t = k/2 |
+| 1418 | R461 CERT | trivial detector: every switch needs C(k-2, l-2) leaves; detection is forced-overlap |
+| 1419 | R462 EXACT | small-t switches = near-cliques (exact circuits) or local false positives |
+| 1420 | R463 FP | small-t channel of C~ <= adv(C~) <= (1 + Delta/mu) mu n^(-2+o(1)); reduces to C1329 |
+| 1421 | R464 RZ, F228 | Razborov part alone gives S >= n^(0.44 k); X-side and small parts not chargeable per gate |
+| 1422 | R465 PATH, F229 | small negative errors are losses, not false positives; path restriction fails under conditioning |
+| 1423 | R466 SMALLC, F230 | near-exact detectors: Razborov-size error on the tree in 28-77 percent of missed switches |
+| 1424 | R467 CON84 | this record |
+
+Net outcome. Item 84 separated the planted-clique advantage of a monotone circuit into (a) small-t switches, which are near-clique events or local false positives (of the true circuit, R466, or of its approximation, R463, the latter reducing to C1329), and (b) forced-overlap switches, where the Razborov part with the repaired TWO-OFF capacity and Erdős-Rado plucking alone would give S >= n^(0.44 k) at k = ln n (R464). The missing link is that a constant share of the missed forced-overlap switches carries a Razborov-size error on its certificate (C1349); in near-exact detectors at n <= 24 this share is 0.28 to 0.77.
+
+Self-critique:
+1. The corrected forms in (i) are my own propagation of the audit's repair of R459; R460 and R461 themselves were not audited yet.
+2. The summary states S >= n^(0.44 k) as the value of the Razborov part; it is conditional on C1349 and on the local false-positive hypothesis of R466.
+3. The share data behind C1349 come from n <= 24 with exact detectors only; whether the share stays bounded below as n grows is the first thing item 85 must test.
