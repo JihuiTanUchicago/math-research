@@ -14945,3 +14945,29 @@ the partial U^3 norm ||(-1)^P||_(U(S1, T, T))^8. Kaufman-Lovett gives r3(Q_(S1,T
 2. C1429-FULL relies on two deep cited theorems whose F2 versions we take as stated; their precise quantitative forms were not checked here.
 3. C1430 is genuinely new: inverse theorems for Gowers-type norms along different coordinate subgroups with a random partition are not standard, and the characteristic-2 loss of information in the polarization may make it false as stated; a counterexample search is the natural next step.
 
+
+
+## Section 411 (round 1546, item 97 round 2/10): the null side of the cubic case is equivalent to the null half of C1417 (random restrictions keep high r3); the U^3 detour is unnecessary; union arguments fail (R589, DIRECT-NULL; F290)
+
+Status: PENDING AUDIT.
+
+### 411.1 Lemma DIRECT-NULL (proved)
+Let P be cubic and |bias_p P| >= eps. By COUPLING-D, E_S |bias_unif(P_S)| >= eps, so P_S(|bias_unif(P_S)| >= eps/2) >= eps/2. Kaufman-Lovett (FOCS 2008) applied to the cubic P_S on F2^S gives r3(P_S) <= c_KL(eps/2) for these S. Conversely, if r3(P_S) <= c for many S nothing forces |bias_unif(P_S)| to be large, so the lemma is one-directional; for the reduction only this direction is needed: if every cubic with r3(P) > R(c, eta) satisfies P_S(r3(P_S) <= c) < eta (null half of C1417), then every such P has |bias_p P| < max(2 eta, 2 eps) with c = c_KL(eps/2), and LOW-R3 handles r3(P) <= R. QED.
+So SPLIT-PIVOT (R586) and BIAS-COMPARE / C1429-FULL (R588) remain valid but are not needed for the null side; C1430 is superseded by the null half of C1417.
+
+### 411.2 Computation (experiments/s41/r1546_restrict.py; N = 60, 150 restrictions each, |S| <= 22)
+| cubic | r3 upper bound | E_S |bias_unif(P_S)| |
+|---|---|---|
+| x_0 Q_0 (Q_0 random quadratic) | 2 | 0.8634 |
+| sum_(i<2) x_i Q_i | 4 | 0.7384 |
+| sum_(i<4) x_i Q_i | 8 | 0.5414 |
+| sum_(i<8) x_i Q_i | 16 | 0.3129 |
+| sum_(i<16) x_i Q_i | 32 | 0.1294 |
+| random cubic, density 3 (Section 395.5, N = 60) | high | 0.5347 |
+The restricted bias decays like 0.88^R for these low-rank sums (each term survives with probability q and then contributes a factor of about 1/2 when its restricted quadratic has positive rank). The sparse random cubic has larger restricted bias at N = 60 only because about q^3 * 3N = 3.6 of its monomials survive a restriction; asymptotically its restriction has linear r3. The runs for a dense random cubic exceeded the time limit and are not reported.
+
+### 411.3 Referee self-criticism
+1. The reduction is clean but moves all difficulty into the null half of C1417, for which no argument exists; F290 shows the obvious union approach fails.
+2. The computation uses the restricted bias as a proxy for r3(P_S), which is not computable; it supports a quantitative form (restricted bias about exp(-c r3)) only for one family.
+3. Rounds 1543-1545 (SPLIT-PIVOT, BIAS-COMPARE) turn out to be a detour for the null side; they may still be useful for the planted side or for quantitative bounds.
+
