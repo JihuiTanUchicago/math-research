@@ -1548,3 +1548,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 
 ## Note (round 1462): no F-entry; the weaker-constant route (c) was not needed for the tested families, since every non-NF family computed lies far below the target (ratios 0.76-0.92). Section 323.
+
+
+## Note (round 1463): no F-entry; the middle-rank gap closes only asymptotically (n_0 about 2^126 for delta = 0.3, eps = 0.1) with the current crude character bound of R501. Section 324.

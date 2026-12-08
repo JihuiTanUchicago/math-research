@@ -3542,3 +3542,6 @@ Topic check: R504 proves the p-biased rank-bias bound C1376 for all quadratic fo
 
 ## Round 1462 (item 88, round 8/10)
 Topic check: R505 shows f is monotone under principal submatrices, reducing the rank inequality to nonsingular matrices and certifying it whenever a full-rank NF principal submatrix exists (all cycles, small graphs, Petersen). Only nonsingular matrices without such a certificate remain (C1379), and all computed ones lie well below the bound.
+
+## Round 1463 (item 88, round 9/10)
+Topic check: R506 shows that, assuming the rank inequality C1377, the low-rank bound R501 and the rank-bias bound C1376 together cover all quadratic forms for constant advantage once n is (astronomically) large, so the quadratic case of C1373 reduces to C1377. C1377 itself is now verified for all orders up to 6 and proved for NF-certified matrices.

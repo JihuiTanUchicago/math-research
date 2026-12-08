@@ -12311,3 +12311,16 @@ Self-critique:
 1. The non-certified cases are exactly those where the proof is still missing, and the numerical margin (ratio about 0.8) is evidence, not proof.
 2. 'Rank equals the largest nonsingular principal order' was used for alternating matrices over GF(2) as a standard fact without a proof in this file.
 3. The middle-rank gap of Section 320 and degree >= 3 are untouched by this round.
+
+
+## Section 324 (round 1463, item 88 round 9/10): the middle-rank gap closes asymptotically for constant advantage: assuming C1377, every GF(2) quadratic form has advantage <= eps on the planted model for n >= 2^((log2(4/eps)/lambda + 3)/(2 - 4 delta)), lambda = -ln(1 - 2p^2) = 0.0373; good pivots exist for all 3492 uncertified nonsingular graphs on 6 vertices (R506, QUAD-CLOSE)
+
+Lemma QUAD-CLOSE (R506).
+(i) Planted rank loss. Let P have alternating matrix A of rank 2r and choose W with |W| = 2r and A_W nonsingular (R505 (ii)). Under Y = X OR 1_(E(K)), for fixed K the form restricted to the unfixed variables has bias at most f(A_(W minus E(K))) <= (1 - q^2/2)^(r - t) with t = |W cap E(K)| (monotonicity R505 (i) plus C1377 and the rank drop of at most 2 per deleted variable... at most 2t in total). Since E[t] = 2r (k/n)^2 (1 + o(1)), P[t >= 3] <= (2r (k/n)^2)^3, which is negligible.
+(ii) Union of the two regimes for a constant target eps. By R501 (iii)-(iv) the advantage is at most 2^(r + 1/2) M_n with M_n = 2 s_0 (k/n)^2 = n^(-(2 - 4 delta) + o(1)), which is <= eps for r <= log2(eps/(sqrt(2) M_n)). Assuming C1377, |E_X[(-1)^P]| + |E_Y[(-1)^P]| <= 2 (1 - 2p^2)^(r - 2) + O((r (k/n)^2)^3) <= eps for r >= log(4/eps)/lambda + 2. The two ranges cover all r as soon as (2 - 4 delta) log2 n - O(log log n) >= log(4/eps)/lambda + 3, i.e. for n >= n_0(delta, eps) = 2^((log(4/eps)/lambda + 3)/(2 - 4 delta) + o(1)). Computation (experiments/s41/r1463_gap.py): for eps = 0.1 the C1376 side needs r >= 101 while R501 covers r <= 11, 20, 28 at n = 10^6, 10^9, 10^12 (delta = 0.3) and r <= 16 at n = 10^30 (delta = 0.45); so n_0 is about 2^126 for delta = 0.3 and eps = 0.1. Asymptotically the quadratic case of C1373 is therefore reduced exactly to C1377 (i.e. to C1379); quantitatively the constants are very poor.
+(iii) Good pivots (computation). All 3492 nonsingular graphs on 6 vertices without an NF certificate have a pivot pair with f(A) <= (1 - q^2/2) f(A2) (worst best-pivot ratio 0.927 at q = 2e^(-2)); the 3x4 grid has one with ratio 0.945. Combined with R504-R505 and the exhaustive check of Section 322, C1377 holds for every alternating matrix of order at most 6 by pivot induction.
+
+Self-critique:
+1. (ii) is conditional on C1377 for all orders; it is proved only for NF-certified matrices and orders <= 6.
+2. The R501 side uses the crude bound M_n = 2 s_0 (k/n)^2 with s_0 of order k^2; a sharper uniform character bound on the slice (single-edge biases vanish there) would shrink n_0 substantially, but was not derived.
+3. All of item 88 so far handles degree <= 2; degree-3 GF(2) polynomials (where the triangle parity lives) have no Dickson normal form, and C1373 needs degree n^(c delta).
