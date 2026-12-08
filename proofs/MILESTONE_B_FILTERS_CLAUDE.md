@@ -16157,3 +16157,32 @@ The count needs 2 log2(1/(1-p)) > 1 (F316); at p = e^-2 it fails although the da
 2. The constants (c4, eps, c1, gamma) are not computed; near p = 0.293 they degenerate.
 3. The planted parameter p = e^-2 of the main programme is not covered, so the result does not yet bear on the planted problem the project targets.
 
+
+
+## Section 442 (round 1577, item 100 round 3/10): BILINEAR-LIGHT (R620) proves C1453; the 4-clique parity at exponent n^2 for every fixed p (C1420 for s = 4); F317; C1454
+
+Status: PENDING AUDIT (the conclusion depends on R605, R612-R615, R618, R619 (sections 441.1-441.3) and this section).
+
+### 442.1 Lemma BILINEAR-LIGHT (proved)
+Let X be t x j with iid Bernoulli(alpha) entries, Y be j x s with iid Bernoulli(beta) entries (beta <= 1/2), independent, t <= j. Fix c, tau in (0, 1) with c < tau/2.
+(i) Counting: if every row of XY has weight < c s, the total number of ones is < c t s, so fewer than c s/tau columns have weight >= tau t; hence at least (1 - c/tau) s columns k_b of Y have weight(X k_b) < tau t.
+(ii) One column: for fixed X of rank r, choose r pivot coordinates where the columns of X are independent; given the other coordinates of k, the value X k determines k on the pivots, so P(X k = w) <= max(beta, 1-beta)^r = (1 - beta)^r for every w, and P(weight(X k) < tau t) <= |Ball_t(tau t)| (1 - beta)^r <= 2^(H(tau) t) (1 - beta)^r.
+(iii) Rank: by RANDOM-RANK (R575), P(rank X < (1 - eps) t) <= exp(-c1 eps t (j - (1 - eps) t)).
+(iv) Columns are independent given X, so
+  P(all rows of XY light) <= exp(-c1 eps^2 t^2) + 2^s (2^(H(tau) t) (1 - beta)^((1 - eps) t))^((1 - c/tau) s),
+and choosing tau, eps with H(tau) < (1 - eps) log2(1/(1 - beta)) / 2 and c < tau/2 gives exp(-c2 t min(t, s)). QED.
+Exact checks (experiments/s41/r1577_bilinear.py): (ii) for all X up to 3 x 4, beta in {0.135, 0.3, 0.5} and all thresholds (44250 cases); (i) on 3000 random matrices; the combined bound by full enumeration for (t, j, s) in {(2,2,2), (2,3,2), (2,2,3), (3,3,2)} and three densities (12 cases). No failure.
+
+### 442.2 Theorem C1453 (proved)
+In 441.3, for a triple (u, R, C1) in T, a row a in R of Q_u[R, C1] is x_a K[u, C1] with x_a = (Lambda_ad [ad in S])_(d in u), whose entries are iid Bernoulli(q/2), independent across a and independent of K[u, C1], whose entries are iid Bernoulli(p). The pattern is bad only if more than |R| - c m rows are light; choose any t = min(|R| - c m, |u|) of them (at most 2^(|R|) choices) and apply 442.1 with X the corresponding rows (t x |u|) and Y = K[u, C1] (|u| x |C1|), alpha = q/2, beta = p, s = |C1|. Since t, |u|, |C1| are all of order m on T, P(triple bad) <= 2^m exp(-c2 m^2) = exp(-c3 m^2) for every fixed p in (0, 1/2]. Sections 441.1-441.2 and R618 then give C1452 for all such p; with R613, R612, R605 this is C1442 and
+  |bias_p(4-clique parity)| <= exp(-c(p) n^2) for every fixed p in (0, 1/2],
+and by R615 the same bound with m - k in place of m holds in the planted model whenever k <= m/2 = n/8 (in particular for k = n^delta, delta < 1, at p = e^-2). LIGHT-SUBSPACE (441.4) and its threshold (F316) are no longer needed.
+
+### 442.3 F317 and C1454
+F317 explains why the bilinear count succeeds where the echelon count failed. C1454: for s >= 5, the s-clique parity with free cross edges of a split into parts has terms of degree up to s(s-1)/2 - C(s1,2) - C(s2,2) in the free variables; the analogue of CYCLE-FLAT needs a degree-D SPARSE-VDC and a flattening of a higher tensor network, and the reductions R612-R620 should generalize (fixed blocks drop out, column factorization, masked random rank, bilinear light count).
+
+### 442.4 Referee self-criticism
+1. The final statement rests on eleven pending items (R605, R612-R615, R618-R620 and the coupling R574); it is a conditional theorem until audited, and an independent check of the full chain (ideally a numerical verification of E 2^(-rank F/2) decay at moderate m) would be valuable.
+2. The constants c(p) are not computed and are tiny at p = e^-2 (log2(1/(1-p)) = 0.209 forces tau with H(tau) < 0.1).
+3. The planted bound requires the four parts to be fixed independently of the planted clique and k <= n/8; both hold for k = n^delta, but this should be checked against the exact planted model of the programme (planted edges forced present, product measure elsewhere).
+

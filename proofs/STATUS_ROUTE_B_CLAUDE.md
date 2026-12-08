@@ -3797,3 +3797,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1575 (topic check): item 100 (a). R618 uses the full randomness of G_L to reduce the one-column statement C1451 to the 0/1-pattern statement C1452; the open part is concentration in the outer variables Lambda and y (F315).
 
 - Round 1576 (topic check): item 100 (a). The CYCLE-FLAT chain is now closed for edge densities p in (0.293, 1/2]: the 4-clique parity has bias exp(-c n^2), null and planted (R619, pending audit of R605-R619); at the planted value p = e^-2 the final counting step fails (F316) and C1453 is the remaining target.
+
+- Round 1577 (topic check): item 100 (a) is complete modulo audit: R620 proves C1453 and closes the chain, so the 4-clique parity has bias exp(-c n^2) for every fixed edge density, including the planted value p = e^-2, null and planted. Next targets: the s-clique parity for s >= 5 (C1454) and the general cubic split C1440/C1441.
