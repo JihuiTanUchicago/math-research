@@ -4323,3 +4323,50 @@ consequence). Seeds missing from the text are recorded in the annotations.
 A later pass should look at: Sections 357 onward (R538 to R541: exhaustive N = 8, 9 up to isomorphism, so the graph
 generator and the isomorphism reduction are the interface to check; ONE-SWAP families C1399, C1400); an independent
 implementation of the extended Hall family at densities other than 1/2.
+
+
+## Audit pass 2026-12-08 (run 114, second unit): Section 357 (round 1495: R538, F254, C1398)
+
+Audited commit of the proof file: f6b2921 (research text of Section 357 unchanged since b19d599).
+Scope read line by line: Section 357 (357.1 to 357.5). C1398 is a conjecture, not audited as a theorem.
+
+### Findings
+
+- 357.1: OK. Reduction: an 8-vertex graph minus vertex 7 is isomorphic to an atlas graph; relabelling gives one of the
+  1044 x 128 codes. Completeness of the atlas for 7 vertices checked independently (1044 distinct canonical codes, sum
+  of 7!/|Aut| = 2097152 = 2^21). Table reproduced with own code and with the author's program. C1393 for N = 8 follows
+  (c = P1 + P2 - N_bad >= 0); C1376 for order <= 8 uses R530 (run 113: no gap found).
+  Extra: 185 local Hall failures among the 133632 representatives (j = 1, m = 3), extended family saturates in all.
+- 357.2: tables OK (own code for N = 6, 7 and the representatives; author's program for N = 8). MINOR: leaf images =
+  star images of R537 (bijection: W = Z - z + w), so the leaf column equals the S column of 355.2; the N = 8 totals
+  are sums with repetitions.
+- 357.3: the description of star-shaped P1 images (new leaf, second centre, third class) agrees with J1-FORM (c).
+- 357.4: OK; same graph as the first failure of 355.2; criterion rederived and verified (N = 5, 6).
+
+### Tests run
+
+    python3 experiments/s41/r1495_n8codes.py n8codes.txt                       -> 133632
+    python3 audits/scripts/audit_r1495_atlas_complete.py                       (about 1 min)
+    atlas graphs on 7 vertices: 1044 distinct canonical codes: 1044 sum of orbit sizes: 2097152 2^21 = 2097152
+    ./j1hall file 8 n8codes.txt                                                (about 2 min)
+    N=8: graphs with rank > 0: 133631; (j,m) cases 3952107; c(i) != P1+P2-N_bad: 0; N_bad > 0: 654058; N_bad > P1: 0; N_bad > P2: 401461; N_bad > P1+P2: 0
+    local Hall: configurations without candidate 0; Hall failures 185; extended Hall tested on 185 cases, failures 0
+    ./j1hall exhfile 8 n8codes.txt
+    census: (graph, m) cases with N_bad > 0: 333419; N_bad > P1: 0; N_bad > S: 46035
+    split of P1(1,m) summed over graphs and m: star-shaped Z 35848676, bipartite Z 1412890, tripartite Z 7472082; leaf images 12179360; (graph, m) with leaf != S: 0; N_bad > leaf: 46035; N_bad > P1_star: 0
+    ./j1hall exh 7
+    split ...: star-shaped Z 276407040, bipartite Z 5752320, tripartite Z 44486400; leaf images 102560640; (graph, m) with leaf != S: 0; N_bad > leaf: 180607; N_bad > P1_star: 0
+    ./j1hall exh 6
+    split ...: star-shaped Z 2027520, bipartite Z 23040, tripartite Z 253440; leaf images 794880; (graph, m) with leaf != S: 0; N_bad > leaf: 390; N_bad > P1_star: 0
+    python3 audits/scripts/audit_r1495_swap_criterion.py 5 ; ... 6
+    N=5: (W, oriented uv, x) tested 14040, valid images 8400, mismatches with the criterion 0
+    N=6: (W, oriented uv, x) tested 1614960, valid images 878880, mismatches with the criterion 0
+    Author programs: r1495_closed_file 8 n8codes.txt (109 s) and r1495_leaf_file 8 n8codes.txt: numbers equal to the text.
+    Not re-run: r1495_leaf.c (the N = 6, 7 rows were recomputed with own code only).
+
+### Verdict
+
+Section 357: second AI audit: no gap found. C1393 and C1394 hold for all graphs with 8 vertices (independent code).
+A later pass should look at: Sections 358 onward (R539 N = 9 exhaustive: how r1497_n9codes.c / r1496_n9.c generate the
+9-vertex classes; ONE-SWAP C1399, C1400; Section 360 girth-5 counterexamples, which decide the fate of C1394, C1398,
+C1400; Section 361 PIVOT-LP).

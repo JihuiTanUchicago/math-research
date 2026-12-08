@@ -11,6 +11,8 @@
      code N c         one graph given by its edge code c: prints every (j, m) with local / extended deficiency.
      hallexh N        all labelled graphs on N <= 7 vertices: same checks as samp (independent version of the local Hall
                       check of R532 / 352.3; extended matching only where local Hall fails).
+     exhfile N F      the checks of exh on the graphs whose edge codes are listed in the file F (one per line).
+     file N F         the checks of hallexh on the graphs listed in F (Section 357.1: 8-vertex class representatives).
      tight N          all labelled graphs on N <= 7 vertices: uniform load of 351.3 / 353.1 (every U with b(U) >= 1 puts
                       b(U)/I(U) on each of its local images); histogram of the tight images (load 1) by signature
                       (|Z|, list of (|U|, b, I, 'P' if G[U] is a path on 4 vertices) of the contributing sets).
@@ -68,12 +70,14 @@ static int multipartite(int Z, int part[3]) {
 /* ---------- mode exh ---------- */
 static long ex_graphs, ex_a_mism, ex_b_mism, ex_c_mism, ex_star_bad, ex_cases, ex_fP1, ex_fS, ex_S_gt_P1;
 static long cls_tot[9][9][9], cls_fail[9][9][9];
+/* Section 357.2 (run 114, second unit): split of P1(1,m) by the shape of G[Z], leaf images, star-shaped bound */
+static long sp_star, sp_bip, sp_trip, sp_leaf, sp_leaf_ne_S, sp_fleaf, sp_fstar;
 static void exh_graph(long code) {
     set_graph(code); ex_graphs++;
     int part[3];
     for (int Z = 0; Z < (1 << N); Z++) if ((multipartite(Z, part) != 0) != (rk[Z] == 2)) ex_a_mism++;
     for (int m = 0; m + 2 <= N; m++) {
-        long nb_dir = 0, nb_for = 0, p1_dir = 0, p1_for = 0, S = 0; long loc[9][9][9]; memset(loc, 0, sizeof loc);
+        long nb_dir = 0, nb_for = 0, p1_dir = 0, p1_for = 0, S = 0, p1_star = 0, leaf = 0; long loc[9][9][9]; memset(loc, 0, sizeof loc);
         for (int U = 0; U < (1 << N); U++) if (pc[U] == m + 2 && rk[U] == 4)
             for (int u = 0; u < N; u++) if (U >> u & 1) for (int v = u + 1; v < N; v++)
                 if ((U >> v & 1) && (adj[u] >> v & 1) && rk[U & ~(1 << u) & ~(1 << v)] == 0) nb_dir++;
@@ -97,7 +101,13 @@ static void exh_graph(long code) {
             int np = multipartite(Z, part);
             for (int w = 0; w < N; w++) if (!(Z >> w & 1)) {
                 int nz = adj[w] & Z; if (!nz) continue;
-                if (rk[Z] == 2 && rk[Z | (1 << w)] == 2) p1_dir += pc[nz];
+                if (rk[Z] == 2 && rk[Z | (1 << w)] == 2) { p1_dir += pc[nz];
+                    /* shape of G[Z] (np is 2 or 3 here by (a)); star = two parts, one of size 1 (K2 included) */
+                    if (np == 3) sp_trip += pc[nz];
+                    else if (pc[part[0]] == 1 || pc[part[1]] == 1) { sp_star += pc[nz]; p1_star += pc[nz];
+                        /* leaf image: z is a centre of the star and N_Z(w) = {z} */
+                        if (pc[nz] == 1 && (nz == part[0] || nz == part[1])) leaf++; }
+                    else sp_bip += pc[nz]; }
                 if (np) { /* (c): w joins a label class: N_Z(w) = all non-isolated vertices minus one class
                              (an existing class, or the empty third class when Z has two classes) */
                     int all = part[0] | part[1] | (np == 3 ? part[2] : 0), ok = 0;
@@ -110,6 +120,9 @@ static void exh_graph(long code) {
         if (nb_dir != nb_for) ex_b_mism++;
         if (p1_dir != p1_for) ex_c_mism++;
         if (S > p1_dir) ex_S_gt_P1++;
+        sp_leaf += leaf; if (leaf != S) sp_leaf_ne_S++;
+        if (nb_dir > leaf) sp_fleaf++;
+        if (nb_dir > p1_star) sp_fstar++;
         if (!nb_dir) continue;
         ex_cases++; if (nb_dir > p1_dir) ex_fP1++;
         int fail = nb_dir > S;
@@ -220,26 +233,31 @@ int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "usage: exh N | samp N S seed [1] | hallexh N | code N c | tight N | star k\n"); return 1; }
     N = atoi(argv[2]); int P = N * (N - 1) / 2;
     for (int U = 0; U < (1 << MAXN); U++) pc[U] = __builtin_popcount(U);
-    if (!strcmp(argv[1], "exh")) {
-        for (long code = 0; code < (1L << P); code++) exh_graph(code);
+    if (!strcmp(argv[1], "exh") || !strcmp(argv[1], "exhfile")) {
+        if (argv[1][3]) { FILE *f = fopen(argv[3], "r"); long code; if (!f) return 1; while (fscanf(f, "%ld", &code) == 1) exh_graph(code); fclose(f); }
+        else for (long code = 0; code < (1L << P); code++) exh_graph(code);
         printf("N=%d graphs %ld (including the empty graph)\n", N, ex_graphs);
         printf("J1-FORM (a) mismatches (rank 2 vs complete 2/3-partite + isolated), over all vertex subsets: %ld\n", ex_a_mism);
         printf("J1-FORM (b) mismatches N_bad(1,m) direct vs formula, over (graph, m): %ld\n", ex_b_mism);
         printf("J1-FORM (c) mismatches P1(1,m) direct vs label-class formula, over (graph, m): %ld\n", ex_c_mism);
         printf("star images that are not P1 triples: %ld; (graph, m) with S > P1: %ld\n", ex_star_bad, ex_S_gt_P1);
         printf("census: (graph, m) cases with N_bad > 0: %ld; N_bad > P1: %ld; N_bad > S: %ld\n", ex_cases, ex_fP1, ex_fS);
+        printf("split of P1(1,m) summed over graphs and m: star-shaped Z %ld, bipartite Z %ld, tripartite Z %ld; leaf images %ld; (graph, m) with leaf != S: %ld; N_bad > leaf: %ld; N_bad > P1_star: %ld\n",
+               sp_star, sp_bip, sp_trip, sp_leaf, sp_leaf_ne_S, sp_fleaf, sp_fstar);
         printf("classes (|a|,|b|,|a cap b|): total / inside star-bound failures\n");
         for (int x = 1; x < 9; x++) for (int y = x; y < 9; y++) for (int c = 0; c <= x; c++)
             if (cls_tot[x][y][c]) printf("  (%d,%d,%d): %ld / %ld\n", x, y, c, cls_tot[x][y][c], cls_fail[x][y][c]);
         return 0;
     }
-    int samp = !strcmp(argv[1], "samp"), hexh = !strcmp(argv[1], "hallexh");
-    long S = samp ? atol(argv[3]) : hexh ? (1L << P) - 1 : 1; int allext = samp && argc > 5;
+    int samp = !strcmp(argv[1], "samp"), hexh = !strcmp(argv[1], "hallexh"), filem = !strcmp(argv[1], "file");
+    FILE *cf = filem ? fopen(argv[3], "r") : NULL; if (filem && !cf) return 1;
+    if (filem) hexh = 1; /* same loop and output as hallexh, codes read from the file */
+    long S = samp ? atol(argv[3]) : filem ? (1L << 60) : hexh ? (1L << P) - 1 : 1; int allext = samp && argc > 5;
     if (samp) srand(atoi(argv[4]));
     long graphs = 0, jm = 0, mism = 0, nbpos = 0, f1 = 0, f2 = 0, f12 = 0, nocand = 0, lfail = 0, efail = 0, etested = 0;
     for (long it = 0; it < S; it++) {
         long code = 0;
-        if (samp) { for (int t = 0; t < P; t++) if (rand() & 1) code |= 1L << t; } else if (hexh) code = it + 1; else code = atol(argv[3]);
+        if (samp) { for (int t = 0; t < P; t++) if (rand() & 1) code |= 1L << t; } else if (filem) { if (fscanf(cf, "%ld", &code) != 1) break; } else if (hexh) code = it + 1; else code = atol(argv[3]);
         set_graph(code);
         int full = (1 << N) - 1, R = rk[full] / 2, E = 0; if (!R) continue; graphs++;
         int eU[1 << MAXN];
