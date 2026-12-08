@@ -853,3 +853,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1481: no new references (fractional matching / transportation duality is standard).
 
 - Round 1482: no new references.
+
+- Round 1483: no new references.

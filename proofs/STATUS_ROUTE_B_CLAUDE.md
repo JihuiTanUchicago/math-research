@@ -3602,3 +3602,6 @@ Topic check: R524 shows the minimum-fill rule also fails the exact-weight Hall c
 
 ## Round 1482 (item 90, round 8/10)
 Topic check: audit run 111 verified C1377 on all 7-vertex graphs and repaired R506, and the adversarial search R525 found no graph on 8-10 vertices where every pivot fails the recursion (REC). The quadratic case therefore rests on one well-tested statement, C1383.
+
+## Round 1483 (item 90, round 9/10)
+Topic check: R526 applies the biased van der Corput identity to the self-correlation, reducing the cubic advantage to correlations of the quadratic derivatives D_h P with the product G G_h (exact and nearly tight on K_6). The seeded search found no graph where every pivot fails (REC), so item 90 closes with C1383 and C1391 as the two open statements.

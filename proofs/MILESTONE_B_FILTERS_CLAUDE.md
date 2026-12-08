@@ -12706,3 +12706,20 @@ Self-critique:
 1. The local search is short (at most 400 steps per size) and was not seeded with the known hard graphs (F245, F246); the value 0 shows the search finds tight cases but does not prove absence of failures.
 2. The fractional-transport form of C1390 (task (2)) was not implemented this round; only the aggregated (REC) was tested.
 3. With two rounds left in item 90, the cubic part (b) has not been attempted.
+
+
+## Section 344 (round 1483, item 90 round 9/10): van der Corput for the self-correlation, (E_X[(-1)^P G])^2 = E_h E_(mu_h)[(-1)^(D_h P) G(x) G(x+h)], exact and nearly tight on K_6; the cubic advantage reduces to correlations of quadratic forms with the product G G_h, not to plain biases; seeded (REC) search finds no failure (R526, SELF-VDC; C1391)
+
+Lemma SELF-VDC (R526).
+(i) Identity. For any GF(2) polynomial P and any real function G on GF(2)^N (here the planted response G_P of R514), with independent p-biased x, x2 and h = x + x2 (R511 (ii)): (E_X[(-1)^P G])^2 = E_(x,x2)[(-1)^(P(x)+P(x2)) G(x) G(x2)] = E_h E_(x ~ mu_h)[(-1)^(D_h P(x)) G(x) G(x+h)]. Hence 4 adv(P)^2 <= E_h |E_(mu_h)[(-1)^(D_h P) G G_h]| with G_h(x) = G(x+h).
+(ii) Exact check (experiments/s41/r1483_cubicvdc.py; K_6, N = 15, p = e^(-2); sums over all 2^15 h and 2^15 x): triangle parity at k = 3: adv = 0.8166, (E[(-1)^P G])^2 = 2.667288 = identity 2.667288, bound 2.667291; at k = 4: adv = 0.1233, 0.060830 = 0.060830, bound 0.060836; a random cubic form with 20 edge-triples at k = 4: adv = 0.4683, 0.877033 = 0.877033, bound 0.877264. The absolute-value step loses almost nothing at this size.
+(iii) Structure. For cubic P, D_h P is quadratic in x, but the inner expectation is a correlation of (-1)^(D_h P) with G G_h, not a plain bias; R512 and C1376 bound plain biases only. If G G_h were (close to) a function of few linear forms, R501-type expansions would reduce the inner term to biases of D_h P plus low-rank corrections.
+
+C1391 (new, cubic form of C1386): at k = n^delta, for cubic P, E_h |E_(mu_h)[(-1)^(D_h P) G_P G_P(. + h)]| <= eps, using that G_P - E[G_P] has small Fourier weight on high levels (it is an average over K of local changes) and that D_h P has high rank on supp h for dense P (R512).
+
+Seeded (REC) search (experiments/s41/r1483_seeded.py): starting from the four F245/F246 graphs on 9 vertices, 200 edge-flip steps each at q = 0.271: the minimum-over-pivots (REC) deficit starts at -4.2e-5 and ends at -2.1e-5 or 0; no positive value (no graph with every pivot failing (REC)).
+
+Self-critique:
+1. (i) is a direct Cauchy-Schwarz identity; it reformulates the cubic problem rather than solving it.
+2. (ii) at N = 15 cannot show whether the bound becomes useful at large n, where G_P is close to a constant.
+3. C1391 assumes a Fourier-concentration property of G_P that was neither proved nor measured.

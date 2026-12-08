@@ -1611,3 +1611,6 @@ Hall fails for the minimum-degree rule (F245) and the minimum-fill rule (deficie
 
 
 ## Note (round 1482): no F-entry; audit run 111 corrected R506 (rank-loss probability bound) and R510 (ii) (one clause); both repaired, no route abandoned. Section 343.
+
+
+## Note (round 1483): no F-entry. Section 344.

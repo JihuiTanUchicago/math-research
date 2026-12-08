@@ -999,3 +999,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1480: R504 + R522 -> R523 (MIN-FILL: bad sets contain fill; minimum-fill rule Hall-good on all tests); C1389 replaces C1387.
 - Round 1481: R510 + R511 + R523 -> R524 (REC-SLACK: injection too strong, (REC) has q-dependent slack); F246; C1389 false; C1390 opened.
 - Round 1482: audit run 111 + R524 -> R525 (REC-ADV: no all-pivot (REC) failure found on 8-10 vertices).
+- Round 1483: R511 + R514 -> R526 (SELF-VDC: cubic self-correlation via D_h P against G G_h); C1391; seeded (REC) search negative.
