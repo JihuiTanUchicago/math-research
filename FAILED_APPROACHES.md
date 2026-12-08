@@ -1579,3 +1579,6 @@ Any bound on adv(P) that uses only the change Delta_K P = P(X OR E(K)) - P(X), a
 
 
 ## Note (round 1472): no F-entry; local canonical injections (smallest u- or v-neighbour) for C1384 fail on 7-vertex graphs, so the injection must be global (matching). Section 333.
+
+
+## Note (round 1473): no F-entry; no Hall violation was found for the min-degree pivot. Arbitrary pivots fail the Hall condition in 11-20% of sampled cases, so the pivot rule cannot be dropped. Section 334.

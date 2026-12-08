@@ -3572,3 +3572,6 @@ Topic check: R514 writes the advantage exactly as the correlation of (-1)^P with
 
 ## Round 1472 (item 89, round 8/10)
 Topic check: R515 shows that the pivot injection of C1384 can be chosen by a local canonical rule on all 6-vertex graphs, but at 7 vertices only a global matching works, so the remaining quadratic step is a Hall-type condition (C1387).
+
+## Round 1473 (item 89, round 9/10)
+Topic check: R516 confirms by exact matching that the Hall condition C1387 holds for the min-degree pivot on thousands of 7- and 8-vertex graphs, while arbitrary pivots fail it in 11-20% of cases. Item 89 closes next round with the quadratic case reduced to C1387 and the general case to C1386.

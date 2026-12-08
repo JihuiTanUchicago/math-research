@@ -12526,3 +12526,22 @@ Scope: Sections 311 (R493 SLICE-LITERAL-ERROR, F238), 312 (R494 CLASS-TEST, F239
 ## Auditor revision (2026-12-08, second AI audit, run 110, second unit: Sections 316 to 318, rounds 1455 to 1457)
 
 Scope: Sections 316 (R498 GF2-BIAS, F242, C1373), 317 (R499 STAR-BIAS), 318 (R500 GF2-OBSTRUCTION, F243, C1374). Original text kept; one bracketed annotation inserted (scaling of the star bias). No GAP or ERROR. Checked: the formula of R498 (i) against brute force (n = 6, k = 3, m = 5, seven shapes, exact rationals) and all quoted values at n = 100 and 1000; Delta(edge) = 0 by hand; E_X[cl_k] = 0.51, 0.11, 1.0e-6; the reduced star formula against the general one and the fifteen quoted values of R499 (i); Lucas step of R499 (ii); R500 (i) (the expansion is a pointwise identity, so it holds for any pair of measures; inner product has flat spectrum); R500 (ii) exhaustively: TV = P_X[T = 0] = 0.541, best single character 0.045, triangle parity 0.354. Not checked: the Monte Carlo of R499 (ii); the local-search values 0.122, 0.170 of R500 (ii) (lower bounds only, as the author says); the literature paragraph of Section 317 (a); R498 (iii) and R500 (iii) are heuristic uses of Razborov-Smolensky, read only. Reading note on R498 (iii): the last sentence holds for depth h >= 2 with degree (log S)^h; a depth-independent 'no super-polynomial bound' is not what the computation shows. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 110, second unit); script audits/scripts/audit_r1455_r1457_gf2_bias.py (1 s). Second AI audit: no gap found.
+
+## Section 334 (round 1473, item 89 round 9/10): exact maximum matchings confirm the Hall condition C1387 for the min-degree pivot on 2500 random 7-vertex graphs, 250 random 8-vertex graphs and structured graphs; about 10-20% of arbitrary pivots fail it (R516, HALL-CHECK); inputs for the item 89 closing
+
+Lemma HALL-CHECK (R516, computation; experiments/s41/r1473_hall.py). For each graph, each pivot (u,v), exact maximum b-matching (augmenting paths over capacity slots) between bad sets S0 and surplus slots S0 - w at the next lower level:
+| family | graphs | min-degree rule fails Hall | graphs with no Hall-good pivot | failing pivots | max bad sets per pivot |
+| 7 vertices, random | 2500 | 0 | 0 | 2804 / 24921 | 10 |
+| C7, C8, wheels W7, W8, K8 minus a perfect matching | 5 | 0 | 0 | 0 / 65 | 7 |
+| 8 vertices, random | 250 | 0 | 0 | 548 / 2754 | 14 |
+No Hall violation was found for the min-degree pivot rule; arbitrary pivots fail in about 11% (7 vertices) and 20% (8 vertices) of cases, so the pivot choice matters and the rule is essential. With R511 (i), R510 and the induction of R510 (i), this extends the verified range of the chain C1387 -> C1376 to the tested graphs on 7 and 8 vertices (and their Schur complements, which are smaller and covered by the 6-vertex exhaustive check only when of order <= 6).
+
+Closing inputs for item 89 (to be summarized in round 1474).
+Proved: coupling reduction (R503); NF and certificate cases (R504, R505); good-matching domination (R509); distributional recursion (R510); injection reduction (R511 (i)); biased van der Corput identity (R511 (ii)); unconditional cubic bias bound (R512); activation bound (R513); response identity (R514); bad-set structure (R515 (i)).
+Verified but unproved: C1377/C1382 for all orders <= 6 and tested larger graphs; C1387 for the min-degree pivot on the samples above.
+Open statements carrying the remaining weight: C1387 (Hall condition for the min-degree pivot; completes the quadratic case of C1373 asymptotically via R506) and C1386 (self-correlation bound for degree >= 3, the general case of C1373).
+
+Self-critique:
+1. The induction of R510 needs Hall-good pivots for every Schur complement along the elimination, which was not checked for the 7- and 8-vertex samples beyond the first pivot.
+2. Random samples of 2500 and 250 graphs cannot rule out rare structured counterexamples; no adversarial search was done.
+3. Even a full proof of C1387 settles only the quadratic case; C1373 at degree n^(c delta), the statement that would give AC0[parity] lower bounds, needs C1386 for all degrees.
