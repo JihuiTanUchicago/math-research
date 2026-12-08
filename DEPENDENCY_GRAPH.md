@@ -1036,3 +1036,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1517: R558 + KRON + C1411 -> R560 TRI-PLANT (planted advantage of triangle parity small for n >~ 300 at delta = 0.3, eps = 0.1)
 - Round 1518: R561 (BLOCK, KERNELS); F273; C1412 -> (sketch) C1411 -> R560 TRI-PLANT
 - Round 1519: R511 + R514 + R526 + R558 + VDC2 + SUBSPACE + STAR -> R562 TRI-UNCOND (first unconditional cubic planted bound); C1411 no longer needed
+- Round 1520: R562 generalizes to R563 SUPPORT-RANK (all cubics); cubic case of C1373 <- R563 + LOW-RANK-CUBIC (R559) + C1413 (structure) + a decomposition step

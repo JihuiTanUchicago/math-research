@@ -1727,3 +1727,6 @@ Independent sets and induced matchings in G_h (density s constant) have size The
 
 ## Note (round 1519)
 The rank-of-full-derivative route (C1411, R560) is superseded: a second van der Corput step only needs the rank of the rows of M_h in supp h, for which an explicit star gives a linear bound.
+
+## Note (round 1520)
+No failed approach this round. The null-bias route (C1409) is not needed for the planted side, because the c = 1 form of R558 avoids the null-bias term; C1409 remains of independent interest.

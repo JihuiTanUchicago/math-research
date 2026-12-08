@@ -13926,3 +13926,34 @@ The star bound d - 1 is far from the true rank (|R| - 1 in all samples), so the 
 1. The theorem rests on R511, R514, R526 and R558, all pending audit; the new steps (VDC2, SUBSPACE, STAR) are short and should be audited together.
 2. The rate exp(-0.00277 n) is weak because only a star is used; rank M[R, F] = |R| - 1 in all samples would give rate exp(-c n^2).
 3. Triangle parity is one cubic; the same method applies to any cubic whose derivative matrices restricted to supp h have a large explicit nonsingular structure, which is the natural next target.
+
+## Section 384 (round 1520, item 94 round 6/10): general reduction for every cubic: adv(P)^2 <= E_h (1 - pi_0)^((sigma_h(P) - 4 J_*)_+/2) with the support rank sigma_h(P) = rank of the rows of M_h in supp h; generic cubics have sigma_h about |supp h|, while x_e Q and L1 L2 L3 have sigma_h = O(1) and are exactly the low-rank cubics of R559 (R563, SUPPORT-RANK; C1413)
+
+Status: PENDING AUDIT.
+
+### 384.1 Theorem SUPPORT-RANK (proved, pending audit of R511, R514, R526, R558)
+Let P be any GF(2) cubic in the edge variables, M_h = sum_i h_i C_i the alternating matrix of D_h P, J_K the coordinates lying in monomials of P that meet E(K) (g_K depends only on these), J_* = max_K |J_K|, and sigma_h(P) = rank of the rows of M_h indexed by supp h. Then
+  adv(P)^2 <= E_h E_(K,K') (1 - pi_0)^(rank M_h[R_F, F]/2) <= E_h (1 - pi_0)^((sigma_h(P) - 4 J_*)_+/2),
+where F is the complement of J = J_K cup J_(K'), R_F = supp h cap F, pi_0 = 2 p_* (1 - p_*) = 0.04668.
+Proof. adv(P) = |E[(-1)^P G]|/2 with G = E_K g_K - 1 (R514). R558 with c = 1 gives (E[(-1)^P G])^2 <= 4 E_h E_(K,K') beta, beta = max over x_J of |E_(mu_h)[(-1)^(D_h P) | x_J]|. With x_J fixed, D_h P is a quadratic form on F with matrix M_h[F, F] plus a linear part, so VDC2 and SUBSPACE (Section 383) give beta^2 <= (1 - pi_0)^(rank M_h[R_F, F]). Removing the |J| <= 2 J_* coordinates of J from rows and columns lowers the rank of the row block by at most 2|J|. QED.
+No null-bias term appears, so C1409 is not needed for the planted side.
+
+### 384.2 Support ranks of cubic families (experiments/s41/r1520_support.py)
+h iid Bernoulli(s), s = 0.2340, six samples each; factor = E_h (1 - pi_0)^(sigma_h/2) (the bound for J empty).
+| family | coordinates | monomials | sigma_h samples | factor |
+|---|---|---|---|---|
+| triangle parity of K_25 | 300 | 2300 | 63, 68, 49, 73, 71, 63 | 0.218 |
+| triangles of a fixed G(25, 1/2) | 300 | 328 | 41, 35, 35, 32, 28, 25 | 0.462 |
+| random cubic, 300 monomials | 300 | 300 | 52, 45, 42, 46, 54, 39 | 0.333 |
+| random cubic, 3000 monomials | 300 | 3000 | 64, 74, 58, 83, 80, 65 | 0.189 |
+| x_0 times a dense quadratic | 300 | 3418 | 1, 1, 56, 1, 1, 1 | 0.857 |
+| L1 L2 L3 (disjoint supports of size 30) | 300 | 27000 | 2, 2, 2, 0, 2, 2 | 0.961 |
+For generic cubics sigma_h is close to |supp h| (about s N = 70 here), growing linearly in the number of coordinates; the factor then decays like exp(-0.024 s N). For x_e Q the rows vanish unless h_e = 1, and for L1 L2 L3 the matrix has rank at most 4: these are exactly the low-rank cubics Q_0 + sum_(i <= R) L_i Q_i handled by LOW-RANK-CUBIC (R559).
+
+### 384.3 Conjecture C1413 (biased structure, support-rank form)
+For every eta > 0 there is R(eta) such that: if E_h (1 - pi_0)^(sigma_h(P)/2) >= eta, then P = Q_0 + sum_(i <= R) L_i Q_i + (a cubic P' with E_h (1 - pi_0)^(sigma_h(P')/2) < eta/2). Given C1413, SUPPORT-RANK and LOW-RANK-CUBIC combine to the cubic case of C1373 (after accounting for J_*), up to the decomposition step, which needs the advantage of a sum to be controlled; this is the remaining gap.
+
+### 384.4 Referee self-criticism
+1. The decomposition in C1413 is additive, but advantages do not add; turning C1413 into a bound for P needs an argument for P = (low-rank part) + (high-support-rank part), e.g. conditioning on the L_i as in LOW-RANK-CUBIC and applying SUPPORT-RANK to each conditioned cubic.
+2. The term 4 J_* is worst case; for monomial-dense cubics J_* can be comparable to N, and then SUPPORT-RANK is vacuous unless sigma_h is close to |supp h|.
+3. Sample sizes are small (six h per family, N = 300).

@@ -1091,6 +1091,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1517: R560: C1411 (bounded deficiency of the Kronecker sum of two independent random symmetric F2-matrices with zero diagonal, edge density s) would make TRI-PLANT unconditional.
 - Round 1518: R561: elementary bounds give only n log n; TRI-PLANT needs C1411 (or rank(D_h t) >= n^(1 + delta + eps)); C1412 is the single-matrix input.
 - Round 1519: R562: triangle parity done unconditionally (pending audit). Open: extend VDC2 + SUBSPACE to all cubics (need rank of M_h[supp h, free] large, i.e. a structure statement replacing C1410), and sharpen the star bound.
+- Round 1520: R563: the planted side for all cubics reduces to the support rank sigma_h(P); open: C1413 (low support rank implies sum of L_i Q_i) and the decomposition step for P = low-rank part + high-support-rank part.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
