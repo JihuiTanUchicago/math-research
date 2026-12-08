@@ -4247,3 +4247,79 @@ no later statement depends on the false entry. R532 and the Hall row of 352.3: r
 only. C1394 (order <= 7, own code) and C1395 (order <= 7, author's code) remain conjectures in general.
 A later pass should look at: Sections 353 to 356 (R535 to R537: N = 8 samples, EXT-HALL, J1-FORM, J1-CENSUS);
 an independent implementation of the local Hall check of R532.
+
+
+## Audit pass 2026-12-08 (run 114): Sections 353 to 356 (rounds 1492 to 1494: R535 to R537, F250 to F253, C1397)
+
+Audited commit of the proof file: e58c092 (research text of these sections unchanged since 61a0677).
+Scope read line by line: Sections 353, 354, 355; Section 356 (summary table) compared with the sections. C1394, C1397
+are conjectures and 354.5 is a sketch: not audited as theorems.
+
+### Findings by item
+
+- 353.1: ERROR (descriptive sentence, no consequence). 'All tight images found at N = 7 have the same shape' is false.
+  The author's program prints the first four tight images only. All 305760 tight images classified: 215040 with |Z| = 2
+  and four contributing induced P4 (b = 1, I = 4); 90720 with |Z| = 3 and three contributing 5-sets with b = 2, I = 6.
+  Example of the second type (checked by hand and by a separate Python computation): 0 adjacent to 1..6, 1 adjacent to
+  2, 3, 4, image ({0,5,6}, 0, 1). Within the first type the pendant-star shape is not unique: edges 01, 12, 03, 04, 25,
+  26 give load 1 on ({1,2}, 1, 0). The P4 computation (b = 1, I = 4, two images independent of t) is correct by hand.
+- 353.2 (F251): OK. Star family, load k/4 for k = 1..5 with own code. Sample value 4/3: author's program, seed 1492.
+- 353.3 (F250): OK. 99634 cases, 9 local Hall failures (j = 1, m = 3; deficiency 1 eight times, 4 once), with the
+  author's program and with own implementation on the same sample. C1395 is false.
+- 353.4 (R535): OK. 611568 cases, identity holds, N_bad <= P1 always, N_bad > P2 in 65161 (author's and own code).
+- 353.5: reproduced with the author's program only. Remark: the oriented-edge images are the narrow family of R532 (i).
+- 354.1 (R536 EXT-HALL): local columns of all five rows reproduced with the author's program (seed 1493 for the
+  density rows, found by trial; p = 0.7 has 250598 cases). Extended column: row 1 confirmed with own implementation
+  (0 failures in 99634 cases); density rows re-run with the author's program (0 failures in each).
+  MINOR: candidate lists truncated at 2048 in the author's code (harmless direction).
+- 354.2: four rows reproduced with the author's program (seed 1493, 20000 graphs per density).
+- 354.3 J1-FORM: (a), (b), (c) rederived, no gap. (b) via the Schur complement M^T J M = a^T b + b^T a. MINOR wording
+  in (c): the label must be nonzero and different from l. Exhaustive check against ranks, N <= 7: 0 mismatches.
+- 355.1 star images: OK (proof checked; every star image is a P1 triple and S <= P1 for N <= 7).
+- 355.2: table rows N = 5, 6, 7 and class counts reproduced with own code (N_bad and P1 from ranks); N = 8 row with
+  the author's program (seed 1494). MINOR: class (2,3,2) also has 2743020 configurations at N = 7.
+- 356: consistent with the sections (260000 + 80000 sampled graphs; proved items R531, R534, J1-FORM, star images).
+
+### Tests run
+
+    gcc -O2 -o j1hall audits/scripts/audit_r1492_r1494_j1_hall.c
+    ./j1hall exh 7        (82 s)
+    N=7 graphs 2097152 (including the empty graph)
+    J1-FORM (a) mismatches (rank 2 vs complete 2/3-partite + isolated), over all vertex subsets: 0
+    J1-FORM (b) mismatches N_bad(1,m) direct vs formula, over (graph, m): 0
+    J1-FORM (c) mismatches P1(1,m) direct vs label-class formula, over (graph, m): 0
+    star images that are not P1 triples: 0; (graph, m) with S > P1: 0
+    census: (graph, m) cases with N_bad > 0: 4592807; N_bad > P1: 0; N_bad > S: 180607
+    first star-bound failure: code 2519 m=2 N_bad=13 S=12 P1=36 edges: 01 02 03 05 12 13 14 23
+    classes: (1,1,0) 16424100 / 1256640; (1,2,1) 32848200 / 3780840; (2,2,1) 2743020 / 1260; (2,3,2) 2743020 / 0; ...
+    (exh 5: 1127 / 0 / 0; exh 6: 58206 / 0 / 390; all mismatch counters 0)
+    ./j1hall samp 8 20000 1492 1      (25 s)
+    N=8: graphs with rank > 0: 20000; (j,m) cases 611568; c(i) != P1+P2-N_bad: 0; N_bad > 0: 99634; N_bad > P1: 0; N_bad > P2: 65161; N_bad > P1+P2: 0
+    local Hall: configurations without candidate 0; Hall failures 9; extended Hall tested on 99634 cases, failures 0
+    (failing codes 264723080, 224580299, 69493503, 182259048, 250602512, 154656998, 226432576, 104775044 with
+     deficiency 1, 96813853 with deficiency 4; extended matching saturates in each)
+    ./j1hall hallexh 5 ; ./j1hall hallexh 6
+    1127 and 72018 cases with N_bad > 0, 0 local Hall failures, 0 identity mismatches
+    ./j1hall hallexh 7    (2 min 52 s)
+    N=7: graphs with rank > 0: 2097151; (j,m) cases 47643288; c(i) != P1+P2-N_bad: 0; N_bad > 0: 7481069; N_bad > P1: 0; N_bad > P2: 5175455; N_bad > P1+P2: 0
+    local Hall: configurations without candidate 0; Hall failures 0
+    ./j1hall tight 7      (2 min)
+    N=7: max uniform load 1.0000; tight images 305760
+      215040 x |Z|=2: (4,1,4,P) (4,1,4,P) (4,1,4,P) (4,1,4,P)      first example code 125, image Z=0x6 z=1 w=0
+      90720 x |Z|=3: (5,2,6) (5,2,6) (5,2,6)                        first example code 511, image Z=0x61 z=0 w=1
+    ./j1hall star k, k = 1..5: max uniform load 0.25, 0.5, 0.75, 1, 1.25
+
+    Author programs re-run (experiments/s41): r1492_hall8 8 20000 1492; r1492_closed8 8 20000 1492; r1492_load 6, 7,
+    and 8 3000 1492; r1493_hall_ext 8 20000 1492 -1 1; r1493_hall_ext 8 60000 1493 p 0 and ... p 1 for p = 0.2, 0.3,
+    0.5, 0.7; r1493_closed_p 8 20000 1493 p for p = 0.20, 0.25, 0.30, 0.35; r1494_j1 5, 6, 7 and 8 5000 1494 0.3.
+    Every printed number of Sections 353 to 355 is reproduced, except that r1492_load 7 shows only four tight images
+    (which is where the sentence of 353.1 comes from).
+
+### Verdict
+
+J1-FORM and the star-image lemma: second AI audit: no gap found. R535, R536, R537 computations: reproduced; F250,
+R535 counts and row 1 of 354.1 also with independent code. 353.1: one false descriptive sentence annotated (no
+consequence). Seeds missing from the text are recorded in the annotations.
+A later pass should look at: Sections 357 onward (R538 to R541: exhaustive N = 8, 9 up to isomorphism, so the graph
+generator and the isomorphism reduction are the interface to check; ONE-SWAP families C1399, C1400); an independent
+implementation of the extended Hall family at densities other than 1/2.
