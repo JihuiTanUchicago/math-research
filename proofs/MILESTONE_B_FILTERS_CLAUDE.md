@@ -14012,3 +14012,26 @@ Peeling the coordinate of largest degree (removing the term x_e Q_e) until F(P1)
 1. Induced families are a strong requirement (no shared pairs); dense cubics such as triangle parity have none, although they have large support rank (R562 used a star instead). C1414 should allow more general witnesses (stars, Kronecker blocks).
 2. The numerical part of this round failed to give structural information (F274).
 3. C1414 is plausible for sparse cubics but its form for dense ones is unclear.
+
+## Section 387 (round 1523, item 94 round 9/10): a common generalization of the STAR (R562) and INDUCED-FAMILY (R565) witnesses: m centre coordinates, each with a clean matching of size t in its link graph, give |bias P|^2 <= (1 - s)^m + (1 - s + s (1 - pi_0)^(1/2))^t; this covers dense cubics such as triangle parity, and C1414 becomes a dichotomy statement about link graphs (C1415) (R566, MULTI-STAR)
+
+Status: PENDING AUDIT.
+
+### 387.1 Definitions
+For a cubic P and a coordinate v, the link graph L_v has an edge {a, b} for every monomial {v, a, b} (its adjacency matrix is the slice C_v). A clean star at v of size t is a matching {a_l b_l}_(l <= t) in L_v such that (a) the pair {a_l, b_l} lies in no monomial of P other than {v, a_l, b_l}, and (b) for l != l' no monomial of P contains both a_l and b_(l').
+A multi-star is a family of centres v_1, ..., v_m with clean stars S_1, ..., S_m of size at least t such that the star vertices a^i_l avoid the centre set {v_1, ..., v_m}.
+
+### 387.2 Lemma MULTI-STAR (proved)
+Let i be the first index with h_(v_i) = 1. Then sigma_h(P) >= #{l : h_(a^i_l) = 1}. Proof: rows a^i_l with h_(a^i_l) = 1 lie in supp h; (M_h)_(a^i_l, b^i_l) = sum_j h_j c_(j a b) = h_(v_i) = 1 by (a), and (M_h)_(a^i_l, b^i_(l')) = 0 by (b); so these rows restricted to the columns b^i_l form an identity matrix. QED.
+Since the event {first index = i} depends only on h_(v_1), ..., h_(v_i) and the a^i_l avoid the centres, given that event the h_(a^i_l) are iid Bernoulli(s). With CUBIC-BIAS (R564):
+  |E_p[(-1)^P]|^2 <= (1 - s)^m + (1 - s + s (1 - pi_0)^(1/2))^t.
+Special cases: m = 1 with stars at many disjoint centres gives INDUCED-FAMILY-type bounds; triangle parity with centres v_i = x_i y_i (a matching inside a half A) and stars {x_i z, y_i z}, z in the other half B, has m = n/4, t = n/2, giving |bias|^2 <= (1 - s)^(n/4) + 0.99447^(n/2), the same order as R562. Under the planted substitution x_(E(K)) = 1 at most C(k,2) centres and star edges are affected, so the bound holds for P_K with m - C(k,2), t - C(k,2).
+Check (experiments/s41/r1523_multistar.py): triangle parity on K_12, K_16, K_20, 90 random h, 0 violations of the rank bound.
+
+### 387.3 Dichotomy statement C1415
+Either (i) P has a multi-star with m, t large (then R564 + MULTI-STAR bound the planted advantage), or (ii) for all but few coordinates v the link graph L_v has a small clean matching number, which should force P to be close to Q_0 + sum_(i <= R) L_i Q_i (each slice C_v is then a low-rank quadratic up to pairs shared with other slices). C1415: for every t there are m(t), R(t) such that every cubic with no multi-star (m(t), t) can be written as Q_0 + sum_(i <= R(t)) L_i Q_i + P1 where P1 has a multi-star (m(t), t) or P1 = 0. C1415 implies C1414-type conclusions and, with DECOMP, the cubic case of C1373.
+
+### 387.4 Referee self-criticism
+1. Conditions (a), (b) (cleanness) are restrictive; random dense cubics share pairs, and the right notion may be a matching in a quotient after removing shared pairs.
+2. C1415 is the heart of the cubic case and is not proved; the evidence so far is structural (examples), not computational at scale.
+3. The bound (1 - s)^m requires many centres; cubics concentrated on few coordinates fall under DECOMP instead.

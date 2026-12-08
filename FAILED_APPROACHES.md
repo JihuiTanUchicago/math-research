@@ -1736,3 +1736,6 @@ The J_* cost of R558/R563 was an artefact of bounding the planted response by a 
 
 ## F274 (round 1522): coordinate-peeling numerics at N = 60
 Estimating the structural parameter R by peeling high-degree coordinates until E_h (1 - pi_0)^(sigma_h/2) < 0.1 is uninformative at N = 60: sigma_h is bounded by |supp h| ~ 14, so the threshold is reached only when the cubic is empty. Greedy induced families are also empty for dense random cubics at this size.
+
+## Note (round 1523)
+A single centre gives only a factor 1 - s (the centre itself may be outside supp h); many centres are needed, which is why MULTI-STAR uses the first sampled centre.

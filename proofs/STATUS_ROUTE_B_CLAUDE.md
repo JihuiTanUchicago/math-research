@@ -3689,3 +3689,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1521 (topic check): cubic case of C1373 (k = n^delta). R564 bounds the advantage of every cubic by its support rank with only a C(k,2) loss, and handles low-rank parts by DECOMP; the single remaining gap is the structure statement C1413.
 
 - Round 1522 (topic check): cubic case of C1373 (k = n^delta). R565 gives an explicit combinatorial witness (induced families) for large support rank, so the remaining gap becomes the structure statement C1414; dense cubics need more general witnesses such as the stars of R562.
+
+- Round 1523 (topic check): cubic case of C1373 (k = n^delta). MULTI-STAR (R566) unifies the witnesses for large support rank and covers dense cubics like triangle parity; the remaining gap is the link-graph dichotomy C1415.

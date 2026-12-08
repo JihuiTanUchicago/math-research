@@ -1094,6 +1094,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1520: R563: the planted side for all cubics reduces to the support rank sigma_h(P); open: C1413 (low support rank implies sum of L_i Q_i) and the decomposition step for P = low-rank part + high-support-rank part.
 - Round 1521: R564: cubic case of C1373 <- C1413 (decomposition into a bounded low-rank part plus a part of large support rank). C1409 (nu-form) is superseded by CUBIC-BIAS (sigma-form) for the purposes of C1373.
 - Round 1522: R565: open C1414 (every cubic = bounded low-rank part + part with a large induced family), and a version with more general witnesses (stars, Kronecker blocks) for dense cubics.
+- Round 1523: R566: open C1415 (no large multi-star implies bounded low-rank part plus a part with a multi-star), with a cleanness notion adapted to dense cubics.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
