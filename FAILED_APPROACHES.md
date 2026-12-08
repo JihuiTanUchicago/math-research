@@ -1576,3 +1576,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 ## F244 (round 1471): sharpening the activation bound through Delta_K P alone
 Any bound on adv(P) that uses only the change Delta_K P = P(X OR E(K)) - P(X), and not its correlation with (-1)^P, is at least P[flip]; at small n adv/P[flip] = 0.76-0.93 (triangle parity, K_6, K_7) and at large n P[flip] can be near 1/2 while adv is tiny. Lesson: the cancellation lives in E_X[(-1)^P G_P]. Section 332; R514.
+
+
+## Note (round 1472): no F-entry; local canonical injections (smallest u- or v-neighbour) for C1384 fail on 7-vertex graphs, so the injection must be global (matching). Section 333.

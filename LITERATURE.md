@@ -831,3 +831,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1470: no new references.
 
 - Round 1471: no new references.
+
+- Round 1472: Hall marriage theorem (standard), proposed for C1387.

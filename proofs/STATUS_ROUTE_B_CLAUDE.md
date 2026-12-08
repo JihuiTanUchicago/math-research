@@ -3569,3 +3569,6 @@ Topic check: R513 shows that sparse polynomials, nearly constant under the null,
 
 ## Round 1471 (item 89, round 7/10)
 Topic check: R514 writes the advantage exactly as the correlation of (-1)^P with its planted response G_P and shows (F244) that bounds through the change Delta_K P alone cannot beat the flip probability. The cubic and general cases of C1373 now hinge on the self-correlation bound C1386.
+
+## Round 1472 (item 89, round 8/10)
+Topic check: R515 shows that the pivot injection of C1384 can be chosen by a local canonical rule on all 6-vertex graphs, but at 7 vertices only a global matching works, so the remaining quadratic step is a Hall-type condition (C1387).

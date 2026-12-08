@@ -12497,3 +12497,18 @@ Self-critique:
 1. The K_7 values are Monte Carlo (standard error about 0.002 for adv), and all sizes are far from the k = n^delta regime.
 2. F244 records a limitation of a proof strategy, supported by small-n numbers and a heuristic for large n, not by a theorem.
 3. C1386 is a restatement of the advantage bound in correlation form; its value is that it isolates the self-correlation as the quantity to bound.
+
+
+## Section 333 (round 1472, item 89 round 8/10): local canonical maps (remove the smallest u- or v-neighbour) prove (REC) on all 6-vertex graphs but fail on 7 vertices; a greedy matching always succeeds, so C1384 needs a Hall-type argument (R515, CANON; C1387)
+
+Lemma CANON (R515).
+(i) Structure of bad sets. For a pivot (u,v), S0 inside the rest, B = A_(S0) and a = A_(S0,u), b = A_(S0,v): adding one vertex to an alternating matrix raises the rank by 2 exactly when its column is outside the column space, so S0 is bad (rank(A_(S0)) = rank(A2_(S0)) - 2, equivalently rank(A_(S0+u+v)) = rank(B) + 4) only if a, b, a + b are all outside col(B); in particular a and b are nonzero and S0 contains a u-neighbour and a v-neighbour.
+(ii) Canonical maps (experiments/s41/r1472_canon.py; min-degree pivot rule; maps bad S0 -> S0 - w with w the smallest u-neighbour, smallest v-neighbour, smallest (u or v)-neighbour, or 'u-neighbour else v', with capacity check). On all 32767 graphs with 6 vertices (14940 rule pivots with bad sets) every canonical map gives a valid injection for some rule pivot. On 1500 random graphs with 7 vertices (1229 rule pivots with bad sets) the canonical maps fail for 38-44 graphs, while the greedy injection (first valid w in sorted order, respecting capacities) succeeds for all 1500.
+(iii) Consequence. (REC), and hence domination, holds for all graphs on 6 vertices by a canonical local rule, but the general injection must be chosen globally: C1384 is a bipartite matching problem between bad sets at level y and surplus sets at level y - 1 (edges S0 -> S0 - w), and needs Hall's condition.
+
+C1387 (new, equivalent to C1384 for a given pivot): for the min-degree pivot and every family F of bad sets at a level y, the number of surplus slots (counted with capacity) among the sets S0 - w, S0 in F, w in S0, with y(S0 - w) = y - 1, is at least |F|.
+
+Self-critique:
+1. (i) gives only necessary conditions for badness; a characterization in terms of the symplectic geometry of a, b and col(B) would be needed for a Hall argument.
+2. The 7-vertex data are 1500 random graphs, not exhaustive; the greedy success there is evidence that a matching exists, not that greedy always works.
+3. Item 89 is two rounds from closing with C1384 (quadratic) and C1386 (general degree) both open; the closing summary should state that the chain is complete except for these two combinatorial or analytic statements.
