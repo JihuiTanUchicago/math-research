@@ -4701,3 +4701,97 @@ corrections annotated in the proof file. TRI-PLANT remains conditional on C1411;
 A later pass should look at: Section 388 (r1524_sigma.c), 390 DEG-D-BIAS (iterated biased van der Corput: which
 coordinates keep bias 1/2 after each step; the degree limit), and whether later sections quote the thresholds
 828 / 1659 or the rate 0.00329.
+
+
+## Audit pass 2026-12-08, run 119: Sections 388 to 391 (rounds 1524 to 1526: R567 to R569), 392.2 to 394 (rounds 1527 to 1529: R570 corollary, R571, R572) and 395 to 396 (rounds 1530 to 1531: R573, R574)
+
+Audited commit of the proof file: 726a635 (round 1531; file head at audit time 5118708, Sections 397 and 398 not read).
+Scope: Sections 388 to 396 read completely; every proved lemma rechecked by hand and by independent code.
+Not audited: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md (R570; only the corollary quoted in 392.2), the conjectures
+C1416, C1417, C1418 (consistency remarks only), the Kaufman-Lovett theorem (quoted; existence of the paper and the
+content of its abstract confirmed by a web search, paper not read), Sections 397 onward.
+
+### Findings, first unit (388 to 391)
+
+- 388.1 SIGMA-SCALING (numerical): OK. Own implementation reproduces the table within sampling variation. MINOR:
+  seed not recorded (seed 1524 does not give the printed digits); rate 0.00531, text 'roughly 0.0054'.
+- 390.1 DEG-D-BIAS: OK. Steps checked: coordinatewise law of the directions; bias 1/2 is absorbing; tower of
+  exponents by (E|b|)^2 <= E|b|^2; matrix of the (d-2)-fold derivative = sum over bijections; last step uses only
+  that the coordinates of U are uniform under nu_(h') for every h'. Holds for deg Q <= d.
+- 390.2 F275: OK (statement about the bound).
+- 391.1 DEG-D-PLANT: ERROR (constant). '(1 + o(1))' is false for d >= 4 at fixed p: the conditioning probability is
+  c_d^(C(k,2)) with c_d = prod_(j <= d-2) (1 - s_j); s_2 = 0.0467, s_3 = 0.0012 at p = e^(-2). The rank loss
+  2 C(k,2) is unnecessary (it is 0). Corrected: |bias P_K|^(2^(d-2)) <= c_d^(-C(k,2)) E 2^(-rank M[U,U]/2).
+  Counterexample to the display as printed (with o(1) = 0): d = 4, |E(K)| = 1, P = (x_e + 1) C, C dense random
+  cubic on 60 other coordinates: left side 1, right side 0.9655 +- 0.001 (limit 1 - s_2 = 0.9533).
+  Repaired in the proof file (annotation and Auditor revision of run 119).
+- 391.2 conditional corollary: GAP, not repaired (hypothesis undefined, dichotomy of the wrong form, constant
+  insufficient for d >= 4). Superseded by 396.4. No later section uses 391.2 (grep R569, DEG-D-PLANT, 391.).
+- 391.3 F276: OK; author script re-run, identical output; density of U is 0.271.
+
+### Findings, second unit (392.2 to 394)
+
+- 392.2: thresholds 1661 / 3323 and rate 0.001386 confirmed; cleanness of the multi-star in t_K checked.
+- 393.2 clean stars: OK. 393.3 STS-SIGMA (i), (ii): OK; exhaustive at m = 4, sampled m = 5 to 9.
+  Closed bound of 393.3: OK. 393.4 even-case reduction: rederived, OK; dimension formula verified at m = 4.
+  Extra data: at m = 4 the minimum of sigma - |S| over even nonempty S is -9.
+- 394.1 COSET-BLOCK: OK; exhaustive at m = 4 (8,954,880 cases), sampled m = 5, 6.
+- 394.2 RM-EVENT: OK; MINOR: codimension on the free coordinates is exactly D_r for r <= m - 1.
+- 394.3 STS-BIAS: OK; balance rho = 0.2271. Planted corollary OK; MINOR: embedding into the edge variables
+  (2^m - 1 is triangular only for m = 1, 2, 4, 12).
+- 394.4: table recomputed; MINOR: 'ln of bound' is ln(2 max(terms)).
+
+### Findings, third unit (395 to 396)
+
+- 395.1 BLOCK-BIAS, 395.2 COUPLING-D, 395.3 LOW-R3: OK. 395.4 R3-REDUCTION: OK as a conditional statement
+  (C1417 plus the quoted theorem). Remark on r3 under substitution: OK.
+- 396.1 SPARSE-VDC: OK, null and planted; no conditioning, so no factor of the 391.1 type.
+- 396.2 TRI-GROUP: OK; phi(3), phi(4), phi(5) recomputed from integer counts with 40-digit decimals; thresholds
+  295 / 585 confirmed (margin 3 percent); single-star constants 1.0861, 1.0422, 0.005394, 436, 863 rederived.
+- 396.3: own Monte Carlo agrees in order of magnitude (n = 20: 0.0018 +- 0.0003 against 0.0032; heavy tail).
+- 396.4: OK as conditional statements; MINOR: rho_d undefined.
+
+### Tests run
+
+python3 audits/scripts/audit_r1524_r1526_degd.py
+    V1 matrix of D_h1 D_h2 Q (brute force vs bijection formula), 320 cases: mismatches = 0
+    V2 DEG-D-BIAS d = 4, N = 7, 16 polynomials: max |bias|^4 / E 2^(-rank/2) = 0.9999
+       first 4: max |bias|^4 / E|E_nu2 (-1)^Q2| = 0.9998; max pointwise |E_nu2| - 2^(-rank/2) = 2.0e-15
+    V3 DEG-D-PLANT (corrected form), 14 cases: max ratio 0.8964; identity error 3.2e-14;
+       DEG-D-BIAS for P_K itself: max ratio 0.9958
+    V4 P = (x_0 + 1) C: E[2^(-(rank - 2)_+/2) | a direction hits 0] = 0.03448 +- 0.00226 (min rank 4, 600 samples);
+       right side of 391.1 with (1 + o(1)) = 1: 0.9655 < 1; s = 0.2340, s_2 = 0.0467, s_3 = 0.001199; product 1.0502
+    V5 N = 250: 0.542 (0.400) | 0.965 (0.946) | 0.984 (0.981);  N = 500: 0.616 (0.520) | 0.958 (0.945) | 0.991 (0.990)
+       N = 1000: 0.618 (0.591) | 0.979 (0.971) | 0.996 (0.996); N = 2000: 0.607 (0.524) | 0.965 (0.959) | 0.998 (0.998)
+python3 audits/scripts/audit_r1527_r1529_sts.py
+    W1 row description vs definition: 0 mismatches; m = 4 exhaustive: 0 violations of (i), (ii); min even -9
+       p = e^-2: 0.7564 <= 0.9434 <= 0.9712; p = 0.1: 0.8847 <= 0.9794 <= 0.9898; p = 0.25: 0.2776 <= 0.6548 <= 0.8215
+    W2 m = 5 .. 9: odd |S|: sigma = |S| - 1 always; even histograms {-3: 2, -2: 13, -1: 198}, {-2: 2, -1: 203},
+       {-1: 149}, {-1: 99}, {-1: 26}
+    W3 COSET-BLOCK m = 4: 8954880 cases, 0 violations, equality in 128725; m = 5: 29578, 0; m = 6: 36396, 0
+    W4 m = 4: r = 1: 1024 sets, codimension 5, probability 0.0399 <= 0.344; r = 2: 16 sets, codimension 11,
+       0.0184 <= 0.0695; m = 5: codimensions 6, 16
+    W5 table of 394.4: r = 1, 2, 3, 4, 4, 6, 8; ln bound -2.049, -5.69, -45.75, -366.4, -3453, -93840, -2.403e7;
+       m = 4: 0.9434 <= 1.3265, 1.0725, 1.0374; H(0.2271) = 0.7729
+    W6 c_3 = 0.994472; 1661 (0.10022 at 1660, 0.09994 at 1661); 3323 (0.01002, 0.00999); rate 0.001386
+    W7 even-case reduction: dim{t1} = |S| - sigma_h in 701 of 701; histogram {1: 289, 2: 235, 3: 131, 5: 45, 7: 1}
+python3 audits/scripts/audit_r1530_r1531_sparse.py
+    X1 COUPLING-D identity errors 3.9e-15 (null), 5.8e-15 (planted)
+    X2 LOW-R3: max sum|Phi^|/2^(c/2) = 1.0000; 0 violations in 40; identity P = (x_w + 1) dP/dx_w + P_(w=1): 0 mismatches
+    X3 SPARSE-VDC: d = 2: 1.0000 / 1.0000; d = 3: 0.7874 / 0.6383; d = 4: 0.6556 / 0.7938 (null / planted)
+    X4 phi(3) = 0.991324367382, phi(4) = 0.967394746406, phi(5) = 0.923893438640; m >= 59 and m >= 117;
+       K_5: |bias_p t|^2 = 0.912757; K_6: |bias_p| = 0.9159; star: beta = 0.989271, 1.0861, 1.0422, 0.005394, 436, 863
+    X5 n = 12: 0.26509 +- 0.01630; n = 16: 0.04844 +- 0.00593; n = 20: 0.00175 +- 0.00032
+Author scripts re-run: r1524_sigma (seeds unknown, consistent), r1526_k4.py, r1528_sts_exact.py, r1529_stsbias.py,
+r1530_coupling3.py (165 s): outputs as in the text. Not re-run: r1525_degd.py, r1528_sts.py, r1531_exactgroup.py,
+r1531_sparsevdc.py (replaced by own code).
+
+### Verdict
+
+Sections 388 to 396: second AI audit: gap repaired in 391.1 (R569: corrected factor c_d^(-C(k,2)), no rank loss);
+OPEN GAP in the conditional sketch 391.2 (superseded by 396.4, nothing depends on it); no gap found in
+DEG-D-BIAS, STS-SIGMA, COSET-BLOCK, RM-EVENT, STS-BIAS, BLOCK-BIAS, COUPLING-D, LOW-R3, R3-REDUCTION (conditional),
+SPARSE-VDC, TRI-GROUP. A later pass should look at: Section 397 TRI-QUAD (R575, claims adv exp(-Omega((n - k)^2))
+for triangle parity: the conditioning on shared edges and the three-part block structure), Section 398 (R576),
+and proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md (138 lines) against the audited sections, in particular that it does
+not quote 391.1.
