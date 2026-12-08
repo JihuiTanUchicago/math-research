@@ -14141,3 +14141,22 @@ Scope: Sections 380 to 383 read completely (R559 TRIRANK / LOW-RANK-CUBIC, R560 
 Tests: audits/scripts/audit_r1516_r1519_triparity.py (T1 to T10, 9 s). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 118). Second AI audit of Sections 380 to 383: no gap found.
 
 Second unit of run 118: Sections 384 to 387 (rounds 1520 to 1523: R563 SUPPORT-RANK, R564 CUBIC-BIAS / PLANT-BIAS / DECOMP, R565 INDUCED-FAMILY, R566 MULTI-STAR) read completely; six annotations (384.1, 384.2, 385.2, 385.3, 386.1, 387.2). No GAP and no ERROR in the proved statements. MINOR: 384.2 (for x_e Q the support rank is at most 1, not 0); 385.2 (the loss is C(k,2), not 2 C(k,2)); 386.1 (rate 0.00328, not 0.00329). C1413, C1414, C1415 are conjectures and were not tested. Tests: audits/scripts/audit_r1520_r1523_support_rank.py (U1 to U6, 1 s); author scripts r1520 to r1523 re-run, outputs as in the text. Second AI audit of Sections 384 to 387: no gap found (CUBIC-BIAS and PLANT-BIAS use only R511 (ii) and R514, both re-derived here in the form used).
+
+
+## Section 392 (round 1527, item 95 round 3/10): self-contained write-up of the degree-2 and degree-3 planted chain (R570, WRITEUP-LOWDEG)
+
+Status: PENDING AUDIT (documentation result).
+
+### 392.1 Content
+New file proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md: setting and constants (s = 0.234039, p_* = 0.0239120, pi_0 = 0.0466804, c_3 = 0.994472, 1 - 2p^2 = 0.963369); biased van der Corput identity with proof (R511 (ii)); GOOD-EDGE with the invertible case of DROP-OMEGA proved inline via Jacobi; MIXED-PIVOT; COUPLING and the quadratic bias bound (1 - 2p^2)^(rank/2); QUAD-THM assembly citing R501 and R506 by statement; VDC2, SUBSPACE, CUBIC-BIAS, PLANT-BIAS, DECOMP, MULTI-STAR with proofs; the triangle-parity corollary; a section 'What is not proved' (C1415, C1373 at degree n^(c delta), F275). Audit notes of runs 111, 115 and 118 are applied (PLANT-BIAS loss C(k,2); TRI-UNCOND thresholds 837 and 1667).
+
+### 392.2 New explicit corollary (write-up 4.7)
+Applying CUBIC-BIAS directly to t_K (no conditioning on h) and MULTI-STAR on V - K with halves A, B, centres a matching in A and stars through B:
+  adv(t) <= ((1 - s)^m + c_3^(n1 - a))^(1/2), n1 = n - k, a = floor(n1/2), m = floor(a/2),
+so adv(t) <= 0.1 for n - k >= 1661 and <= 0.01 for n - k >= 3323. The rate exp(-0.001386 (n - k)) is half that of R562, but the bound depends only on R511 (ii), not on R514, R526, R558, and its dependence on k is n - k instead of n - 2k.
+
+### 392.3 Referee self-criticism
+1. The write-up cites R501 and R506 by statement; the quadratic theorem is therefore only as self-contained as those two entries, and its threshold 2^126 is far from any computable range.
+2. The triangle corollary is the only fully explicit cubic statement; for general cubics the write-up proves a conditional statement whose hypothesis (a multi-star in P1 and every P1_K) is exactly what C1415 is meant to supply.
+3. The constants in 4.7 were computed by direct evaluation of the closed form, not by an independent experiment; an auditor should recompute them.
+

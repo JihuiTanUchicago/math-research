@@ -1748,3 +1748,5 @@ Each van der Corput step squares the bias, so |bias Q| <= eps needs rank >= 2^(d
 
 ## F276 (round 1526): principal-block DEG-D-BIAS at high degree
 For the 4-clique parity (degree 6) rank M[U, U] is 0-4 for n <= 18: a monomial contributes to the principal block only if all its d coordinates lie in U, a loss of about 0.3^d. The rows-in-U, all-columns variant is needed for high degree.
+
+- Round 1527: no new failed approach (documentation round).

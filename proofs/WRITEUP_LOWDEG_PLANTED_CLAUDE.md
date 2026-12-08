@@ -1,0 +1,138 @@
+# Low-degree GF(2) polynomials on the product planted clique model: a self-contained write-up (Claude line, R570)
+
+Status: PENDING AUDIT (documentation result; every lemma below carries the status of the registry entry it restates).
+Sources: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 319, 321, 324, 329, 352, 363, 364, 383, 385, 387, 390, 391; registry entries R501, R503, R506, R511, R534, R544, R545, R562, R564, R566.
+
+This file collects, with complete proofs and explicit constants, the parts of the Claude line that bound the distinguishing advantage of GF(2) polynomials of degree 2 and 3 between the null and the planted product model. Where a result depends on an entry that is still PENDING AUDIT, the dependency is marked [PA: Rnnn]. Auditor notes that changed a statement or a constant are already applied (marked [applied audit note, run nnn]).
+
+## 1. Setting
+
+Vertex set [n], N = C(n, 2) edge coordinates x_e in F2.
+- Null measure: x is p-biased, i.e. the x_e are iid Bernoulli(p). Throughout p = e^(-2) unless stated otherwise.
+- Product planted measure: K is a uniformly random k-subset of [n], E(K) its C(k, 2) edges, and the sample is x OR 1_(E(K)) with x p-biased and independent of K. The regime of interest is k = n^delta with 0 < delta < 1/2.
+- For a polynomial P over F2 in the x_e, bias_mu(P) = E_mu[(-1)^P] and the advantage is adv(P) = |P_planted(P = 1) - P_null(P = 1)| = |E_planted[(-1)^P] - E_null[(-1)^P]| / 2.
+
+Constants (p = e^(-2)):
+| symbol | definition | value |
+|---|---|---|
+| s | 2p(1 - p) | 0.234039 |
+| p_* | p^2 / (p^2 + (1 - p)^2) | 0.0239120 |
+| pi_0 | 2 p_* (1 - p_*) | 0.0466804 |
+| c_3 | 1 - s + s (1 - pi_0)^(1/2) | 0.994472 |
+| 1 - 2p^2 | quadratic decay base | 0.963369 (= e^(-0.0373)) |
+
+Derivatives. For h in F2^N, D_h P(x) = P(x + h) + P(x). If P has degree d then D_h P has degree <= d - 1. For a cubic P = sum c_(ijk) x_i x_j x_k + (degree <= 2), let C_i be the slice matrix (C_i)_(jk) = c_(ijk) (symmetric, zero diagonal, set c = 0 on repeated indices). Then D_h P is a quadratic polynomial whose alternating part is M_h = sum_i h_i C_i, plus a linear part and a constant.
+
+For a quadratic form Q(y) = sum_(i<j) a_ij y_i y_j + linear, its alternating matrix A has A_ij = A_ji = a_ij and zero diagonal. Under the uniform measure on y in F2^m, |E[(-1)^Q]| is 0 or 2^(-rank(A)/2) (Dickson normal form).
+
+## 2. The biased van der Corput identity (R511 (ii)) [PA: R511]
+
+Lemma 2.1. Let x, x2 be independent p-biased vectors in F2^N and h = x + x2. Then
+(a) the coordinates of h are iid Bernoulli(s), s = 2p(1 - p);
+(b) given h, the coordinates of x are independent, uniform on supp h and Bernoulli(p_*) off supp h, p_* = p^2/(p^2 + (1 - p)^2). Call this conditional law mu_h;
+(c) for every polynomial P: bias(P)^2 = E_h E_(x ~ mu_h)[(-1)^(D_h P(x))].
+
+Proof. All coordinates are independent, so it suffices to look at one coordinate. P(h_i = 1) = P(x_i != x2_i) = 2p(1 - p). Given h_i = 1 the pair (x_i, x2_i) is (1, 0) or (0, 1), each with probability p(1 - p), so x_i is uniform. Given h_i = 0 the pair is (1, 1) or (0, 0) with probabilities p^2 and (1 - p)^2, so P(x_i = 1 | h_i = 0) = p_*. This gives (a) and (b). For (c): bias(P)^2 = E[(-1)^(P(x))] E[(-1)^(P(x2))] = E[(-1)^(P(x) + P(x + h))] by independence, and P(x) + P(x + h) = D_h P(x). QED.
+
+The identity is valid for any product measure: if coordinate i has bias pi_i, the same computation gives h_i ~ Bernoulli(2 pi_i (1 - pi_i)) and, given h, x_i uniform on supp h and Bernoulli(pi_i^2 / (pi_i^2 + (1 - pi_i)^2)) off it. In particular a coordinate with pi_i = 1/2 stays uniform whatever h_i is.
+
+## 3. Degree 2
+
+### 3.1 Lemma GOOD-EDGE (R544, using the needed part of R534 DROP-OMEGA, proved inline)
+Let A be an alternating matrix over F2 (the adjacency matrix of a graph G on V) with rank(A) >= 2. Then there is an edge uv (A_uv = 1) with rank(A_(V - u - v)) >= rank(A) - 2.
+
+Proof. Deleting one row and the same column of an alternating matrix changes the rank by 0 or 2 (the rank of an alternating matrix is even and deleting a row and a column changes it by at most 2). Let K = ker A.
+Case 1: some vertex u in supp(K) has a neighbour v. Take x in K with x_u = 1. Column u of A is the sum of the columns w != u with x_w = 1, and by symmetry row u is the sum of the corresponding rows; so deleting row and column u does not change the rank: rank(A_(V - u)) = rank(A). Deleting v as well costs at most 2.
+Case 2: every vertex of supp(K) is isolated. Let V' = V - supp(K). Then A_(V') is invertible: if A_(V') y = 0, extending y by zeros gives a vector of K supported in V', hence y = 0. Isolated vertices do not affect ranks, so it suffices to work in V'. Let M = A_(V')^(-1); M is alternating (symmetric with zero diagonal, as the inverse of an invertible alternating matrix over F2). Since rank >= 2, V' is nonempty; pick u in V'. Then 1 = (A_(V') M)_(uu) = sum_v A_(uv) M_(vu), so some neighbour v of u has M_(uv) = 1. By Jacobi's identity for complementary minors, det(A_(V' - u - v)) = det(A_(V')) det(M_({u, v})) = M_uv^2 = 1, so A_(V' - u - v) is invertible and rank(A_(V' - u - v)) = rank(A_(V')) - 2. QED.
+
+(This is the invertible case of R534 DROP-OMEGA: an edge uv of an invertible alternating A is a 4-drop edge iff (A^(-1))_uv = 0. Only this case is needed.)
+
+### 3.2 Theorem MIXED-PIVOT (R544) [PA: R544]
+Let A be alternating of rank 2r on V, q in [0, 1], S a q-random subset of V (each vertex independently with probability q), X_A = rank(A_S)/2. Then X_A >=_st Bin(r, q^2), i.e. P(X_A >= j) >= beta^r_j := P(Bin(r, q^2) >= j) for all j.
+
+Proof. Induction on |V|; r = 0 is trivial. Take a good edge uv (3.1), let D = {u in S, v in S} (probability q^2) and S' = S - {u, v}, which is a q-random subset of V - u - v independent of D.
+(a) On D, the block of A_S on {u, v} is [[0, 1], [1, 0]], so rank(A_S) = 2 + rank(B_(S')) where B is the Schur complement of A at {u, v}: B_xy = A_xy + A_xu A_vy + A_xv A_uy. B depends only on x, y, u, v (so Schur complementation commutes with passing to principal submatrices containing {u, v}), B is alternating (B_xx = 2 A_xu A_xv = 0) and rank(B) = 2r - 2.
+(b) Off D, A_(S') is a principal submatrix of A_S, so rank(A_S) >= rank(C_(S')) with C = A_(V - u - v), alternating of rank 2r' >= 2r - 2 by 3.1.
+Hence P(X_A >= j) >= q^2 P(X_B >= j - 1) + (1 - q^2) P(X_C >= j) >= q^2 beta^(r-1)_(j-1) + (1 - q^2) beta^(r-1)_j = beta^r_j, using the induction hypothesis for B and C (both on |V| - 2 vertices), monotonicity of binomial tails in the number of trials (r' >= r - 1), and the recursion of binomial tails obtained by conditioning on the first trial. QED.
+
+Corollary 3.3. E_S[2^(-rank(A_S)/2)] <= E[2^(-Bin(r, q^2))] = (1 - q^2/2)^r (C1377), since t -> 2^(-t) is decreasing.
+
+### 3.4 Lemma COUPLING (R503) and the quadratic bias bound [PA: R503, R544]
+For p <= 1/2 write each p-biased coordinate as x_i = y_i z_i with y uniform and z ~ Bernoulli(q), q = 2p, all independent. Fix z with support S. Then P(x) = P(y * z) is a quadratic polynomial in the uniform variables y_S whose alternating part is A_S, where A is the alternating part of P. By Dickson, |E_y[(-1)^P]| <= 2^(-rank(A_S)/2). Averaging over z and using Corollary 3.3 with q^2/2 = 2p^2:
+
+  |E_p[(-1)^P]| <= E_S[2^(-rank(A_S)/2)] <= (1 - 2p^2)^(rank(A)/2)   for every quadratic P (any linear part).   (Q-BIAS)
+
+At p = e^(-2) the base is 0.963369 = e^(-0.0373).
+
+### 3.5 Theorem QUAD-THM (R545, assembled) [PA: R501, R503, R506, R544]
+For every 0 < delta < 1/2, eps > 0 and every GF(2) polynomial P of degree <= 2 in the N edge variables, adv(P) <= eps once
+  n >= 2^((log(4/eps)/0.0373 + 3)/(2 - 4 delta)),   k = n^delta.
+Assembly (statements cited, not reproved here):
+- R501 (LOW-RANK) [PA]: max over edge sets S of the character bias difference |Delta(S)| is at most 2 s_0 (k/n)^2 + n^(-C) = n^(-(2 - 4 delta) + o(1)), so any function of r linear forms has advantage <= 2^(r/2 - 1) max |Delta|. This handles quadratic forms of rank 2r with r < (2 - 4 delta - eps') log2 n (Dickson normal form).
+- R506 (QUAD-CLOSE, as repaired by audit run 111) [PA]: the planted substitution lowers the rank by at most 2 |W cap E(K)|, which is negligible; for large rank both the null and the planted biases are bounded by (Q-BIAS), giving advantage <= (1 - 2p^2)^(r - o(r)).
+- The two ranges overlap at r about (log(4/eps)/0.0373), which gives the threshold above (about 2^126 for delta = 0.3, eps = 0.1).
+
+## 4. Degree 3
+
+### 4.1 Lemma VDC2 (R562, proved)
+Let nu be a product measure on F2^F whose coordinates have bias 1/2 on a set R and bias pi_i in [pi_0, 1 - pi_0] elsewhere, and Q a quadratic polynomial with alternating part M. Then
+  |E_nu[(-1)^Q]|^2 <= P_(h')((M h')_R = 0),
+with h' a product vector, h'_i ~ Bernoulli(1/2) on R and Bernoulli(2 pi_i (1 - pi_i)) (>= pi_0 when pi_i in [p_*, 1 - p_*]) off R.
+Proof. Apply Lemma 2.1 (general product form) to nu: |E_nu[(-1)^Q]|^2 = E_(h') E_(nu_(h'))[(-1)^(D_(h') Q)], where D_(h') Q(x) = (M h') . x + const is affine. Under nu_(h') every coordinate in R is uniform (whatever h'_i is), so the inner expectation is 0 unless (M h')_i = 0 for every i in R; in that case its absolute value is at most 1. QED.
+
+### 4.2 Lemma SUBSPACE (R562, proved)
+If X has independent coordinates with P(X_i = 1) in [pi_0, 1 - pi_0] and W is an affine subspace of codimension d, then P(X in W) <= (1 - pi_0)^d.
+Proof. Write W = {x : x_I = T x_(I^c) + b} with |I| = d pivot coordinates. Conditioning on x_(I^c) fixes the required value of x_I, which has probability at most prod_(i in I) max(P(X_i = 1), P(X_i = 0)) <= (1 - pi_0)^d. QED.
+
+### 4.3 Lemma CUBIC-BIAS (R564) [PA: R511]
+For every GF(2) polynomial Q of degree <= 3 and the p-biased product measure (p <= 1/2):
+  |E[(-1)^Q]|^2 <= E_h (1 - pi_0)^(sigma_h(Q)/2),
+h iid Bernoulli(s), M_h = sum_i h_i C_i, sigma_h(Q) = rank of the rows of M_h indexed by supp h (that is, rank M_h[supp h, all]).
+Proof. By 2.1, |E[(-1)^Q]|^2 = E_h E_(mu_h)[(-1)^(D_h Q)] <= E_h |E_(mu_h)[(-1)^(D_h Q)]|. Under mu_h the bias is 1/2 on R = supp h and p_* elsewhere, and 2 p_* (1 - p_*) = pi_0. D_h Q is quadratic with alternating part M_h. By VDC2 and SUBSPACE (W = {h' : (M_h h')_R = 0} has codimension rank M_h[R, all] = sigma_h), |E_(mu_h)[(-1)^(D_h Q)]| <= (1 - pi_0)^(sigma_h/2). QED.
+
+### 4.4 Theorem PLANT-BIAS (R564) [PA: R511]
+For every polynomial P (any degree),
+  adv(P) <= (|bias P| + E_K |bias P_K|)/2,
+where P_K is P with the variables of E(K) set to 1, a polynomial in the N - C(k, 2) remaining variables, and bias P_K is taken under the p-biased measure on those variables.
+Proof. The planted sample is x OR 1_(E(K)), and P(x OR 1_(E(K))) = P_K(x restricted to the complement of E(K)), which is p-biased. So adv(P) = |E_K bias(P_K) - bias(P)|/2 and the triangle inequality gives the claim. QED.
+For cubic P the cubic part of P_K consists of the monomials of P avoiding E(K). Applying CUBIC-BIAS to P_K directly (on the remaining variables) needs no conditioning. Expressed through sigma_h(P) instead: E_K |bias P_K| <= E_K (E_h[(1 - pi_0)^((sigma_h(P) - C(k,2))_+/2) | h_(E(K)) = 0])^(1/2), and the conditioning costs at most a factor (1 - s)^(-C(k,2)) inside the square root [applied audit note, run 118: the rank loss is C(k,2), not 2 C(k,2), since only the C(k,2) columns of E(K) are deleted; the rows in supp h are already outside E(K)].
+
+### 4.5 Theorem DECOMP (R564, using R559 LOW-RANK-CUBIC) [PA: R559]
+If P = Q_0 + sum_(i <= R) L_i Q_i + P1 (L_i linear, Q_i and Q_0 of degree <= 2, P1 cubic), then
+  adv(P) <= 2^R max over (a, b) in F2^R x F2^R of adv(P1 + Q_0 + sum_i a_i Q_i + b . L),
+and every polynomial in the maximum has the same cubic part as P1, hence the same sigma_h. So adv(P) <= 2^R B(P1) where B(P1) is the bound of 4.4 computed from sigma_h(P1).
+Proof. (-1)^(L Q) = (1 + (-1)^L + (-1)^Q - (-1)^(L + Q))/2 for F2-valued L, Q; expanding the product over i <= R writes (-1)^P as a combination of 4^R terms (-1)^(P1 + Q_0 + sum a_i Q_i + b . L) with coefficients of absolute value 2^(-R), whose absolute values sum to 2^R. adv is linear in (-1)^P. QED.
+
+### 4.6 Lemma MULTI-STAR (R566, proved) [PA: R511 through CUBIC-BIAS]
+Definitions. For a cubic P and a coordinate v, the link graph L_v has an edge {a, b} for each monomial {v, a, b}. A clean star at v of size t is a matching {a_l b_l}_(l <= t) in L_v such that (a) the pair {a_l, b_l} lies in no monomial other than {v, a_l, b_l}, and (b) for l != l' no monomial contains both a_l and b_(l'). A multi-star (m, t) is a family of centres v_1, ..., v_m with clean stars of size >= t whose vertices avoid the centre set.
+Lemma. Let i be the first index with h_(v_i) = 1. Then sigma_h(P) >= #{l : h_(a^i_l) = 1}.
+Proof. The rows a^i_l with h_(a^i_l) = 1 lie in supp h. (M_h)_(a^i_l, b^i_l) = sum_j h_j c_(j a b) = h_(v_i) = 1 by (a) (the other centres v_j, j < i, have h = 0, and no other monomial contains the pair). (M_h)_(a^i_l, b^i_(l')) = 0 for l != l' by (b). So these rows restricted to the columns b^i_l form an identity matrix. QED.
+Since the event {first index = i} depends only on the centre coordinates and the star vertices avoid the centres, given that event the h_(a^i_l) are iid Bernoulli(s). With CUBIC-BIAS and the binomial generating function:
+  |bias P|^2 <= (1 - s)^m + (1 - s + s (1 - pi_0)^(1/2))^t = (1 - s)^m + c_3^t.
+
+### 4.7 Corollary: triangle parity (explicit constants) [PA: R511]
+Let t(x) = sum over triangles abc of x_ab x_ac x_bc. For every n, k with n - k >= 4:
+  adv(t) <= ( (1 - s)^(m) + c_3^(n1 - a) )^(1/2),   n1 = n - k, a = floor(n1/2), m = floor(a/2),
+so adv(t) <= (1 + o(1)) exp(-0.001386 (n - k)), adv(t) <= 0.1 once n - k >= 1661 and <= 0.01 once n - k >= 3323, for every clique size k.
+Proof. By PLANT-BIAS, adv(t) <= (|bias t| + E_K |bias t_K|)/2. The cubic part of t_K is the set of triangles with no edge in E(K), which contains all triangles inside V' = V - K, |V'| = n1. Split V' into halves A (size a) and B (size n1 - a), take a perfect or near-perfect matching x_i y_i (i <= m) in A, centres v_i = x_i y_i and stars {x_i z, y_i z}, z in B. Cleanness: the only triangle containing the two edges x_i z and y_i z is x_i y_i z (condition (a)), and x_i z, y_i z' (z != z') are disjoint edges, which no triangle contains together (condition (b)); star vertices are edges meeting B, so they avoid the centres. These two facts hold in t_K as well as in t (they only use that monomials are triangles), so MULTI-STAR applies to t_K with (m, n1 - a) and to t with parameters at least as large; the bound is decreasing in the parameters. The constants are computed in Section 1; the thresholds by direct evaluation. QED.
+Comparison: R562 TRI-UNCOND gives the better rate adv(t) <= (1 - pi_0)^(-1/4) c_3^((n - 2k - 1)/2) = 1.012 exp(-0.00277 (n - 2k - 1)), <= 0.1 for n - 2k >= 837 and <= 0.01 for n - 2k >= 1667 [applied audit note, run 118: thresholds corrected from 828 and 1659], but it uses R514, R526 and R558 [PA] in addition to R511. The route of 4.7 uses only R511 (ii).
+
+### 4.8 What the cubic chain gives in general
+For a cubic P: if P = (low-rank part with R terms) + P1 and P1 (and each P1_K) has a multi-star (m, t), then adv(P) <= 2^R ((1 - s)^(m - C(k,2)) + c_3^(t - C(k,2)))^(1/2) (substitution loses at most C(k,2) centres and C(k,2) star edges per centre, R566). For k = n^delta this is small as soon as m, t >> k^2 + R. Random cubics of density >= 3 have sigma_h / |supp h| >= 0.95 (R567), so CUBIC-BIAS alone gives exp(-c N) for typical cubics.
+
+## 5. What is not proved
+
+| item | status |
+|---|---|
+| C1415 (link-graph dichotomy: no multi-star (m(t), t) implies Q_0 + sum_(i <= R(t)) L_i Q_i + P1 with P1 having a multi-star or P1 = 0) | OPEN; the cubic case of C1373 follows from C1415 with DECOMP and MULTI-STAR |
+| C1373 at degree n^(c delta) (every GF(2) polynomial of degree <= n^(c delta) has advantage <= 1/10 for k = n^delta) | OPEN; only degrees 2 (QUAD-THM) and 3 conditional on C1415 are covered |
+| F275: iterated biased van der Corput (R568, R569) reaches degree d only while 2^(d-2) factors are affordable, i.e. degree about log2 N | obstruction recorded; the degree-d planted bound R569 is only useful up to degree O(log n), and the principal-block version is weak at high degree (F276) |
+| Audits | R501, R503, R506, R511, R534, R544, R545, R559, R562, R564, R566 are PENDING AUDIT in the registry, although several carry positive auditor notes (runs 111, 115, 118) |
+
+No statement here concerns circuit lower bounds directly; the conditional AC0[parity] corollary of R569 is limited to size 2^((log n)^(1/O(h))) and is not part of this write-up.
+
+## 6. Dependency summary
+
+R511 (ii) -> CUBIC-BIAS -> PLANT-BIAS, DECOMP (with R559) -> MULTI-STAR -> 4.7.
+R534 (invertible case) -> GOOD-EDGE -> MIXED-PIVOT -> Corollary 3.3 -> (with R503) Q-BIAS -> (with R501, R506) QUAD-THM.
+VDC2 and SUBSPACE are proved here in full and depend only on Lemma 2.1.

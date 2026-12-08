@@ -941,3 +941,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1525: A. A. Razborov (1987) and R. Smolensky (1987): AC0[parity] circuits of size s and depth h are approximated by GF(2) polynomials of degree (log s)^(O(h)); cited for the degree requirement in 390.2.
 
 - Round 1526: no new external references.
+
+- Round 1527: no new external references.
