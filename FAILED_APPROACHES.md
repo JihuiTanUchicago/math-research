@@ -1637,3 +1637,9 @@ Mapping a 4-drop configuration (U, uv) to (W - x + u, u, v) or (W - x + v, v, u)
 
 ## F249 (round 1491): per-U bound b(U) <= 2 (C1396 (a))
 For k disjoint copies of P4 with U the whole vertex set, every middle edge is a 4-drop edge (omega(b, c) = 0 by DROP-OMEGA), so b(U) = k; exhaustive N = 7 gives max b(U) = 8. Bounded b(U) is not available; only the ratio I(U) >= 3 b(U) survives.
+
+## F250 (round 1492): local Hall C1395 (images with Z inside U)
+On 20000 random G(8, 1/2) graphs the local bipartite graph has 9 Hall failures (j = 1, m = 3, e.g. code 264723080), while the global count N_bad <= P1 holds. The injection for C1394 must use images with Z leaving U.
+
+## F251 (round 1492): uniform fractional spreading (R533) beyond N = 7
+Star with centre 0, leaves t_1..t_k, path 0 - 1 - 2: the image ({1, 2}, 1, 0) is shared by k sets U = {t_i, 0, 1, 2} with b = 1, I = 4, load k/4. Random N = 8 sample gives 4/3; degree-balanced weights give 4/3 as well.

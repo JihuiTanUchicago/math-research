@@ -1008,3 +1008,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1489: R531 -> R532 (LOCAL-HALL: local matching N_bad -> P1 inside U); F248; C1394 -> C1395; audit run 112 recorded.
 - Round 1490: R532 -> R533 (PER-U-FRAC: fractional certificate for local Hall); C1396 -> C1395 -> C1394 -> C1393
 - Round 1491: R534 (DROP-OMEGA) -> C1396 revised (I >= 3b, load <= 1) -> R533 -> C1395; F249 kills C1396 (a)
+- Round 1492: R535 (N8-SPLIT); F250 kills C1395, F251 kills C1396 (c) and R533 beyond N = 7; live chain C1394 -> C1393 -> C1376

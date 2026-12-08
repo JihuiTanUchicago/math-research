@@ -12910,3 +12910,31 @@ For every U with b(U) >= 1: (b') I(U) >= 3 b(U); (c) the uniform load on each im
 1. DROP-OMEGA is a clean characterization, but it is per-U and does not yet control how images are shared across different U.
 2. The load at N = 7 equals 1, so the uniform rule probably fails at N = 8; the route depends on a smarter weighting that has not been found.
 3. The P4 counterexample has r(U) = |U|; graphs with a large kernel may behave differently and were only checked up to N = 7.
+
+## Section 353 (round 1492, item 91 round 8/10): the local route dies at N = 8: the local Hall condition C1395 fails on 9 of 20000 random 8-vertex graphs and the uniform load is unbounded (star family, load k/4), while the global count N_bad <= P1 (C1394) and C1393 hold on all 20000 samples; I(U) >= 3 b(U) survives (R535, N8-SPLIT; F250, F251; C1396 retired)
+
+Status: PENDING AUDIT.
+
+### 353.1 Extremal images at N = 7 (experiments/s41/r1492_load.c)
+All tight images (uniform load exactly 1) found at N = 7 have the same shape: a vertex w = 0 with pendant neighbours t and a path 0 - 1 - 2. Each U = {t, 0, 1, 2} induces P4 = t - 0 - 1 - 2 with the single 4-drop edge 01 (DROP-OMEGA: omega(0, 1) = pm(G[{t, 2}]) = 0) and I(U) = 4. Two of its four images, (Z, z, w) = ({1, 2}, 1, 0) and ({0, 1}, 1, 2), do not depend on t, so they are shared by all such U.
+
+### 353.2 F251: the uniform load is unbounded
+Take the star with centre 0 and leaves t_1, ..., t_k, plus the vertices 1, 2 with edges 01 and 12. The image ({1, 2}, 1, 0) lies in Im(U) for the k sets U = {t_i, 0, 1, 2}, each with b(U) = 1 and I(U) = 4, so its uniform load is k/4. With N = k + 3 this exceeds 1 from N = 8 on. Random N = 8 sample (3000 graphs): max uniform load 4/3. The degree-balanced weighting (weights proportional to 1/mult) also reaches 4/3. R533 stays valid for N <= 7 only.
+
+### 353.3 F250: local Hall fails at N = 8
+Random G(8, 1/2) sample of 20000 graphs (experiments/s41/r1492_hall8.c, seed 1492): 99634 (graph, j, m) cases with 4-drop configurations, no configuration without candidates, but 9 Hall failures, all at j = 1, m = 3, with deficiency 1 (eight cases) or 4 (one case). Example codes: 264723080, 224580299, 69493503 (edge t in the order 01, 02, ..., 67). So C1395 is false and the local family Z inside U is too small.
+
+### 353.4 Global count survives (R535)
+On the same 20000 graphs (experiments/s41/r1492_closed8.c, same sampler): the identity c = P1 + P2 - N_bad holds in all 611568 (j, m) cases, N_bad <= P1 in all of them, N_bad <= P1 + P2 in all of them, and N_bad <= P2 fails in 65161. Hence C1394 and C1393 (and with them C1376) remain consistent at N = 8 on this sample, and the failure is specific to locality.
+
+### 353.5 Ratio and oriented images
+- I(U) >= 3 b(U) holds on all graphs with N <= 6 and on 3000 random 8-vertex graphs (min ratio 3, attained).
+- Oriented-edge images (U - u - y, v, u), which would give an injection uv -> image encoding the oriented edge, are missing for both orientations of 12690 4-drop edges at N = 6. That shortcut is not available.
+
+### 353.6 Consequence
+The route C1396 -> C1395 -> C1394 is closed. The live target is C1394 itself: an injection from 4-drop configurations (U, uv) into rank-stable extensions (Z, z, w) where Z may leave U, for example Z = U - x - y + t with t outside U. The star family shows that the injection must use vertices outside U when w has high degree.
+
+### 353.7 Referee self-criticism
+1. The N = 8 evidence is a random sample of G(8, 1/2) (20000 graphs); sparse graphs, where the star obstruction lives, are underrepresented.
+2. No proof of I(U) >= 3 b(U) was obtained; DROP-OMEGA alone did not give distinct images for distinct edges.
+3. Three rounds were spent on the local route before it failed; the N = 8 sampler should have been run in round 1490.
