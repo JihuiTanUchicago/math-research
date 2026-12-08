@@ -3929,3 +3929,94 @@ D. R500 (ii): n = 7, k = 3, m = 6, exhaustive
 
 R498, R499 (i), R500 (i), (ii): second AI audit: no gap found. Heuristic items as listed.
 A later pass should look at: Sections 319 to 323 (R501 to R505).
+
+## Audit pass 2026-12-08 (run 111): Sections 319 to 328 (rounds 1458 to 1467: R501 to R510, C1375 to C1383)
+
+Audited commit of the proof file: 9b8b682 (last author commit touching it). Scope: R501, R502, R503, R504, R505, R506,
+R507, R508 (i), R509, R510, read line by line. Not checked: slice transfer of Section 319 (setting paragraph);
+author experiments r1458 to r1467 not re-run (numbers recomputed independently where listed); R508 (ii)-(iii);
+R509 (ii) beyond the count 29275; 3x4 grid, Petersen, random-graph values; literature.
+
+### Findings
+
+- R501 (i): OK. E_Y[chi_S] = E_K[(-1)^a q^(s-a)], terms with a = 0 cancel. MINOR: max over the two ranges of s, not a sum.
+  (ii): single-edge values 4.15e-6, 6.76e-9, 4.33e-7 = 2(1-p)k(k-1)/(n(n-1)) reproduced; other shapes not recomputed.
+  (iii): OK (Cauchy-Schwarz and Parseval; T empty contributes 0). (iv): OK (Dickson; squares are linear over GF(2); the
+  form on the radical is additive). Sharper: l1-norm exactly 2^r. MINOR: r is the half-rank; title and Section 320
+  quote the range loosely.
+- R502 (i): OK, three values by hand and by brute force. (ii): OK. (iii): OK; quantified in the annotation (at most
+  C(k,2) pairs lost; Markov 4(k/n)^2). (iv): inner-product value 0.7419 by hand; C1376 confirmed directly for all
+  forms on 3 to 5 variables with all linear parts.
+- R503 (i): OK (for fixed z the form in y has alternating matrix A_S; uniform bias 0 or 2^(-rank/2)). (ii): OK (Schur
+  complement commutes with principal restriction; even ranks). MINOR: the P4 example satisfies the one-step
+  inequality; first failures on 6 vertices (990 pairs). (iii): P4, P6, inner product, K8 values reproduced.
+- R504 (i), (ii): OK. No fill iff the two outside neighbourhoods are linearly dependent (leaf or adjacent twins).
+  (iii): counts 33861, NF 60 / 851 / 21768, good pivot for every graph: reproduced; C1377 extended to 7 vertices.
+- R505 (i), (ii), (iii): OK (principal rank theorem holds for symmetric matrices over any field; cycles: path on
+  rank(A) vertices is an induced forest with a perfect matching). (iv): certified counts 63, 1023, 29275 reproduced.
+- R506 (i): ERROR (probability bound; triangle counterexample). (ii): GAP for r of order (n/k)^2 and above. REPAIRED:
+  lemma SUB (nonsingular principal submatrices of every even order inside a nonsingular alternating matrix) and
+  W_0 of order 2 r_0; adv <= (1 - 2p^2)^(r_0) + r_0 (k/n)^2 for all r >= r_0, assuming C1377. MINOR: ln against
+  log2 in the title. (iii): reproduced at q = 2e^(-2); scope is the tested q.
+- R507: OK (size-2 sets give q^2 (1-q)^(N-2)/2 per edge; r <= nu <= e; e = r iff matching).
+- R508 (i): OK. (ii), (iii): not re-run.
+- R509 (i): OK. NF certificate implies good matching (proved in the annotation of R510 (ii)); converse open.
+- R510 (i): OK (mixture q^2 shift + (1 - q^2) identity is monotone in the tail function). (ii): ERROR in the clause
+  on good matchings (counterexample: edges 01, 04, 05, 12, 13, 23, pivot (0,1)); 360 of 150630 such pairs fail on 6
+  vertices; clause not used later. (iii): 2430 of 245760 and 'every graph has a (REC) pivot' reproduced.
+
+### Tests
+
+gcc -O2 -o /tmp/a111 audits/scripts/audit_r1458_r1462_rank_bias.c -lm && /tmp/a111 7 (62 s):
+
+```
+n=2 graphs=1 C1377 violations(grid 41 q)=0 max ratio=1.000000000000 NF=1 certified=1 no-good-pivot=0 bad pivots=0 of 1
+n=3 graphs=7 C1377 violations(grid 41 q)=0 max ratio=1.000000000000 NF=7 certified=7 no-good-pivot=0 bad pivots=0 of 12
+n=4 graphs=63 C1377 violations(grid 41 q)=0 max ratio=1.000000000000 NF=60 certified=63 no-good-pivot=0 bad pivots=0 of 192
+n=5 graphs=1023 C1377 violations(grid 41 q)=0 max ratio=1.000000000000 NF=851 certified=1023 no-good-pivot=0 bad pivots=0 of 5120
+n=6 graphs=32767 C1377 violations(grid 41 q)=0 max ratio=1.000000000000 NF=21768 certified=29275 no-good-pivot=0 bad pivots=990 of 245760
+n=7 graphs=2097151 C1377 violations(grid 41 q)=0 max ratio=1.000000000000
+```
+
+python3 audits/scripts/audit_r1458_r1462_checks.py (2 s):
+
+```
+R501(i): 900 random S, |Delta| <= 2 min(P[a>=1], q^(s-C(k,2))) holds; max ratio 0.865
+  single edge |Delta| = 2(1-p)k(k-1)/(n(n-1)) = 4.151e-06
+  single edge |Delta| = 2(1-p)k(k-1)/(n(n-1)) = 6.755e-09
+  single edge |Delta| = 2(1-p)k(k-1)/(n(n-1)) = 4.332e-07
+R501(iii)/(iv): Fourier l1 norm of (-1)^P equals 2^r on 200 random quadratic forms (N=6): True
+R502(i): pair values confirmed; (1-2p^2) at p=e^-2 = 0.96337, -ln = 0.03732, 1/that = 26.80
+C1376 direct: N=3, 320 (form, linear part, p) triples, no violation, max ratio 1.000000
+C1376 direct: N=4, 5120 (form, linear part, p) triples, no violation, max ratio 1.000000
+C1376 direct: N=5, 163840 (form, linear part, p) triples, no violation, max ratio 1.000000
+R503(iii) P4: exact |E_p| (max over linear parts if N<8) = 0.90859, coupling f(A) = 0.90859, target = 0.92808
+R503(iii) P6: exact |E_p| (max over linear parts if N<8) = 0.85583, coupling f(A) = 0.85583, target = 0.89408
+R503(iii) IP4: exact |E_p| (max over linear parts if N<8) = 0.86133, coupling f(A) = 0.86133, target = 0.86133
+R503(iii) K8: exact |E_p| (max over linear parts if N<8) = 0.43691, coupling f(A) = 0.62196, target = 0.86133
+```
+
+python3 audits/scripts/audit_r1463_r1467_rec.py (66 s):
+
+```
+R506(i): n=100,k=10,r=2: P[t>=3] >= P[triangle in K] = 7.421e-04 > claimed bound (2r(k/n)^2)^3 = 6.400e-05; corrected C(2r,3)(k/n)^3 = 4.000e-03
+  exact P[t>=3] = 7.421e-04
+  lambda = 0.03732; ln(40)/lambda = 98.8; log2(40)/lambda = 142.6
+6 vertices: graphs with a good matching: 29275; (REC) fails for 2430 of 245760 (graph,pivot) pairs; graphs without a (REC) pivot: 0
+R510(ii): pivots that are pairs of a good matching: 150630 tested, (REC) fails for 360; first example: (633, [(0, 1), (0, 4), (0, 5), (1, 2), (1, 3), (2, 3)], (0, 1))
+counterexample graph: rank 4; ranks on {0,1},{2,3},{0,1,2,3}: 2 2 4 (good matching (0,1),(2,3))
+  q=0.30 j=1: P[X_A>=j]=0.357561  RHS of (REC)=0.366822  FAILS
+  q=0.50 j=1: P[X_A>=j]=0.703125  RHS of (REC)=0.718750  FAILS
+  q=0.70 j=1: P[X_A>=j]=0.925561  RHS of (REC)=0.934822  FAILS
+  q=0.90 j=1: P[X_A>=j]=0.997029  RHS of (REC)=0.997758  FAILS
+  (j = 2 lines: ok at every q; omitted here)
+```
+
+### Verdict
+
+R506: second AI audit: gap repaired. R510 (ii): one false clause corrected by annotation. All other items in scope:
+second AI audit: no gap found. C1376, C1377, C1381, C1382, C1383 remain conjectures (evidence only).
+A later pass should look at: Sections 329 to 333 (R511 to R515: exact-weight injection, biased van der Corput
+identity, cubic bias bound, activation bound, response function); prove or refute 'good matching implies NF
+certificate'; R508 (ii) on 7 vertices.
+
