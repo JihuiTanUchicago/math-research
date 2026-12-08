@@ -5135,3 +5135,45 @@ the proof file; R601 and R602 rest on SPARSE-VDC, RANDOM-RANK and R600 as audite
 A later pass should look at: Section 425 onward (R603 INDUCED-DELETION / CODEGREE-INDUCED, the refutation of
 C1439, C1440); a Monte Carlo check of RANDOM-DENSE at N around 40 with sparse-set sampling; whether the
 tricoloured sum-free upper bound quoted in the note to 424.1 is correctly remembered.
+
+## Audit pass 2026-12-08, run 123, second unit: Section 425 (round 1560: R603 INDUCED-DELETION / CODEGREE-INDUCED / LINEAR-INDUCED, F300 refutation of C1439, C1440)
+
+Audited commit of the proof file: fe4df98 (round 1560). Scope: Section 425 read completely, F300 in
+FAILED_APPROACHES.md and the round-1560 entry of OPEN_PROBLEMS.md read; every proved statement rederived; the
+table of 425.3 (r1560_adversarial.py) not rerun.
+
+Findings by statement.
+- 425.1 INDUCED-DELETION: OK. 425.2 CODEGREE-INDUCED, LINEAR-INDUCED: OK; MINOR: the choice rho = sqrt(m/(3 X_3))
+  needs X_3 >= m/3 (otherwise rho = 1 gives more); constant missing in 'exp(-k^(2 + eps/2))'; normalisation
+  N = n^(1 + o(1)) against N = C(n,2) of Sections 420 to 423 (with N = C(n,2) the condition is
+  D_2 <= n^(2 - 4 delta - eps)); the remark that R603 is 'mostly a restatement of R599' is not accurate (STS:
+  D_2 = 1, primal degree N - 1; LINEAR-INDUCED gives nu_ind > 0.12 N^(1/2) for the projective STS).
+- 425.3 / F300 (refutation of C1439): GAP, repaired. The conclusion is correct, but the argument (a) bounds
+  arank, while C1439 is about r3, and (b) bounds nu_ind of the random cubic itself, while C1439 allows the removal
+  of a part of bounded r3. Repair: (a) arank <= 3 r3 (slices at h in the common kernel of the linear factors have
+  rank <= 2R); (b) restricted first moment: P(exists P1, r3(P1) <= B, nu_ind(P + P1) >= t)
+  <= N^(3t) 2^(B(3t + C(3t,2)) - C(3t,3)) -> 0 for t = B + 2 + ceil(sqrt((2/3) log2 N)). The naive union bound
+  over P1 on all N coordinates gives only O((B N^2)^(1/3)), which would not refute a polynomial f.
+- 425.4 C1440: GAP in the claim 'C1440 implies the cubic case of C1373', OPEN as stated: branch (II) is a null
+  bound exp(-k^(1 + eps)) and the planted half costs 2^(Theta(k^2)) with the quoted tools (AVG-DELETION). Precise
+  missing hypothesis: (II') the same bound for the planted functional E_(K,S',h) 2^(-rank M_h[S',S']/2), or
+  (II'') E_K Phi(D_K) <= exp(-k^(2 + eps)). With either, the implication is complete (DECOMP factor 2^R,
+  R = n^(o(1))). MINOR: OPEN_PROBLEMS.md says 'second branch' for the matching case; it is branch (I).
+
+Tests: python3 audits/scripts/audit_r1560_deletion.py (1 s, standard library). Output:
+V1  ok   499 (cubic, matching) pairs, 125 linear; max over rho of the deletion bound minus exact nu_ind: largest 0.000 (must be <= 0)
+V2  ok   2^n E 2^(-rank), uniform alternating of order n = 1..6: 2.000 2.500 2.750 2.875 2.938 2.969
+V3  ok   24 cubics of r3 <= R (R = 1, 2), N = 8: arank <= 3R, largest arank/(3R) = 0.950
+V4  ok   N=1000 B=0 t=5 log2(prob bound)=-320; N=1000 B=5 t=10 log2(prob bound)=-1474; N=1e+06 B=0 t=6 log2(prob bound)=-476; N=1e+06 B=20 t=26 log2(prob bound)=-13031; N=1e+09 B=100 t=107 log2(prob bound)=-284324
+failures: 0
+Author script rerun: experiments/s41/r1560_deletion.py (1170 matchings, 0 failures).
+Weakness of the tests: the repaired refutation is a probabilistic statement for large N; V4 only evaluates the
+bound, V2 and V3 check the two ingredients of r3 >= N/6 at small size. The arank >= N/2 step of F300 (uniform
+alternating principal submatrix of order N - 1 for every h != 0) was checked by hand: the coefficient of the
+triple {a, b, c}, a in supp(h) fixed, enters only the entry (b, c) of the submatrix on [N] - {a}.
+
+Verdict: R603 (INDUCED-DELETION, CODEGREE-INDUCED, LINEAR-INDUCED): second AI audit: no gap found. F300
+(refutation of C1439): second AI audit: gap repaired. 'C1440 implies the cubic case of C1373': second AI audit:
+OPEN GAP as stated (holds with (II') or (II'')).
+A later pass should look at: Section 426 onward (R604 PRIVATE-PAIR-RANK, RANK-SPAN, C1441: check whether C1441
+has the planted half); whether the research session adopts (II'); r1560_adversarial.py table.
