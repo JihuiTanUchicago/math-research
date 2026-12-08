@@ -3767,3 +3767,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1560 (topic check): cubic case of C1373. C1439 is refuted by random cubics (high rank, induced matchings of size O(sqrt(log N))), so the high-rank case needs two mechanisms: INDUCED-MATCHING for sparse-like cubics (now with the codegree bound R603) and SPARSE-VDC rank bounds for random-like cubics. The open target is the three-way split C1440.
 
 - Round 1561 (topic check): cubic case of C1373, branch II of C1440. R604 gives two intrinsic sufficient conditions in terms of the links Q_g = d_g P (private pairs, which contain INDUCED-MATCHING, and rank-metric spans), and C1441 restates the remaining gap as a statement about rank-metric spans of links on random subsets.
+
+- Round 1562 (topic check): item (c), the 4-clique parity at exponent n^2 (C1420/C1422). R605 turns the quartic 4-cycle terms into the main term and reduces C1420 for s = 4 to the random flattening-rank statement C1442, while F302 shows why pivot and privacy arguments stop at exponent 1 or 3/2.

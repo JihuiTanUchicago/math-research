@@ -15591,3 +15591,42 @@ C1441: for delta < 1/2 and every cubic P on N = n^(1+o(1)) coordinates with r3(P
 2. RANK-SPAN loses a square root (2^(-r/4) rather than 2^(-r/2)) and needs a minimum-rank condition on the whole span, which is the hard part to verify for deterministic cubics; C1441 moves the difficulty rather than removing it.
 3. The N = 9 joint distribution is too small to test the dichotomy; the values only show monotone dependence on density.
 
+
+
+## Section 427 (round 1562, item 98 round 8/10): the 4-clique parity at exponent n^2 reduces to the flattening rank of random 4-cycle tensors (R605, CYCLE-FLAT; C1442; F302)
+
+Status: PENDING AUDIT.
+
+### 427.1 Setup
+The 4-clique parity on K_n is P(x) = sum over 4-sets {a,b,c,d} of the product of the six edge variables, x p-random. Split the vertex set into L = A u B and R = C u D with |A| = |B| = |C| = |D| = m = n/4 (unused vertices conditioned as well). Free variables: all cross edges in L x R. Condition on all other edges; G_L, G_R denote the (p-random) graphs inside L and R. As a polynomial in the cross edges:
+- a 4-set with two vertices in L and two in R gives G_L[x1,x2] G_R[y1,y2] times the product of the four cross edges of the rectangle {x1,x2} x {y1,y2} (degree 4);
+- three in L and one in R gives a triangle indicator of G_L times three cross edges (degree 3), and symmetrically;
+- four on one side gives a constant.
+
+### 427.2 Lemma CYCLE-FLAT (proved)
+Let S be q-random among the cross edges and h1, h2 uniform subsets of S. Degree-4 SPARSE-VDC (R574 with d = 4) gives |bias_p P|^4 <= E 2^(-rank M_(h1,h2)[S,S]/2), where M_(h1,h2) is the alternating matrix of the quadratic part of D_h1 D_h2 P restricted to S. The cubic and lower parts contribute only linear and constant terms to D_h1 D_h2 P, so M comes from the quartic part alone: for a monomial z1 z2 z3 z4 the coefficient of z_k z_l is h1(z_i) h2(z_j) + h1(z_j) h2(z_i) for the complementary pair {i, j}. For e = ac (a in A, c in C) and f = bd (b in B, d in D) the only rectangle containing both is {a, b} x {c, d}, with complementary pair {ad, bc}. Hence the (A x C) x (B x D) block of M[S,S] is
+  F[(a,c),(b,d)] = [ac in S][bd in S] G_L[a,b] G_R[c,d] (U[a,d] V[b,c] + V[a,d] U[b,c]),
+with U = 1[. in h1], V = 1[. in h2], and rank M[S,S] >= rank F. QED.
+Exact check (experiments/s41/r1562_cycleflat.py, Part 1): for m = 2 and 20 random choices of G_L, G_R, h1, h2, the coefficient computed by expanding all 4-sets agrees with the formula in all 320 entries.
+
+### 427.3 C1442 and the consequence for C1420
+C1442: there is c = c(p, q) > 0 such that rank F >= c m^2 with probability >= 1 - exp(-c m^2). Then E 2^(-rank F/2) <= exp(-c m^2) + 2^(-c m^2/2) and |bias_p P| <= exp(-c' n^2): C1420 for s = 4, in the null model. F is a flattening of a sum of two 4-cycle tensors G_L[a,b] V[b,c] G_R[c,d] U[d,a] (and the same with U, V exchanged), each built from four independent random matrices, masked by S. If U and V are replaced by all-ones, F becomes the Kronecker product G_L x G_R, of rank rank(G_L) rank(G_R), about m^2; the symmetrization U V + V U is what removes the product structure.
+
+### 427.4 Computation
+| m | m^2 | mean rank F (p = q = 1/2) | mean live rows | mean deficiency | E 2^(-rank/2) |
+|---|---|---|---|---|---|
+| 4 | 16 | 1.1 | 8.0 | 6.9 | 0.73 |
+| 6 | 36 | 4.4 | 17.5 | 13.1 | 0.28 |
+| 8 | 64 | 11.8 | 31.7 | 19.8 | 0.031 |
+| 10 | 100 | 22.5 | 48.6 | 26.1 | 1.2e-3 |
+| 12 | 144 | 40.9 | 72.6 | 31.7 | 2.5e-6 |
+The deficiency grows roughly like 2.6 m, consistent with rank F = (live rows) - O(m) and hence with C1442. At p = e^-2, q = 2p the rank stays below 1 on average for m <= 12: each row has about m^2 p^2 q^3/2 nonzero entries, so the asymptotic regime needs m of order a few hundred, out of reach for exact rank here.
+
+### 427.5 F302
+Privacy-based pivoting caps at O(n) pairs for this parity (F302), so C1442 has to be proved as a rank statement. RANDOM-RANK does not apply verbatim because the entries are dependent (each bit U[a,d] is shared by the m entries with that a and d); a natural route is to condition on G_L, G_R, V and view F as linear in the m^2 independent bits of U, then bound the number of U giving low rank (a RANK-SPAN-type count over the span of the m^2 elementary contributions).
+
+### 427.6 Referee self-criticism
+1. R605 is a reduction, not a proof of C1420; the remaining statement C1442 is plausible but nontrivial because of the dependence structure.
+2. The computation is only at p = q = 1/2, far from the planted parameters, and the deficiency fit (linear in m) uses five points.
+3. Only the null model is treated; the planted version needs the usual loss for rectangles meeting the planted clique, which is not written out here.
+

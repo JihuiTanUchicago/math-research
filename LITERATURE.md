@@ -1011,3 +1011,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1560: the random-deletion argument of R603 is the standard alteration method for independent sets in graphs and 3-uniform hypergraphs (as in the probabilistic method texts of Alon and Spencer); the rank statement for random alternating matrices is used only in the crude form E 2^(-rank) = O(2^(-order)).
 
 - Round 1561: RANK-SPAN uses the rank-metric code viewpoint (spaces of matrices with a minimum-rank condition, as in the theory of rank-metric codes); only the elementary fact that two elements of rank < r/2 differ by an element of rank < r is used.
+
+- Round 1562: flattening ranks of tensor networks (here a 4-cycle of matrices) are studied over the reals in algebraic statistics and quantum information; we use no result from that literature, and the F2 random-matrix statement C1442 is new to this repository.
