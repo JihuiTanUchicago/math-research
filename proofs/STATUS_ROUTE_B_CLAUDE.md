@@ -3719,3 +3719,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1536 (topic check): degree-6 clique case of C1373. The 4-clique parity now has a rigorous exp(-Omega(n^(3/2))) planted bound by gluing independent K4-STAR blocks along a projective plane (R579). Exponent 2 needs a way through quartic terms (F283, C1422).
 
 - Round 1537 (topic check): degree growth in C1373. For the clique family, conditioning on all but one star cuts the van der Corput depth from C(s,2) - 2 to s - 3, so adv(K_s parity) <= exp(-c_s n) for fixed s and, given C1423, the reachable degree rises from Theta(log n) (F275) to Theta((log n)^2) (R580). Degree n^(c delta) remains out of reach; C1424 asks for a general depth-reducing conditioning.
+
+- Round 1538 (topic check): degree growth in C1373. The clique family is now handled unconditionally up to degree Theta((log n)^2) (R581), beyond the Theta(log n) barrier of F275, and a general row-escape lemma removes the need for iid masks. For general polynomials of degree n^(c delta) conditioning gives no depth reduction without a hereditary link structure (F285).

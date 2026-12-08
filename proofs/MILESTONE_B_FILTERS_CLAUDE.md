@@ -14617,3 +14617,34 @@ C1424 (general depth reduction): for every polynomial P of degree d, a condition
 2. The growing-s statement depends on C1423, which needs a Janson-type estimate uniform in j; this is standard in spirit but not written out.
 3. The improvement is specific to clique parities, whose monomials restricted to a star are again cliques; C1424 for general polynomials is not supported by any argument yet.
 
+
+
+## Section 403 (round 1538, item 96 round 4/10): disjoint cliques in G(w, p) for growing size (Janson), hence the clique family up to degree Theta((log n)^2) unconditionally; a row-escape lemma for polynomial rows; limits for general polynomials (R581, CLIQUE-PACK, KS-GROW, ROW-ESCAPE; F285; C1425)
+
+Status: PENDING AUDIT.
+
+### 403.1 Lemma CLIQUE-PACK (proved; proves C1423)
+Let 0 < eps < 1, m large and 3 <= j <= (1 - eps) log_(1/p) m. Then
+  P(G(m, p) has no K_j) <= exp(-(1 - o(1)) m^(1 + eps)/(4 j^4)).
+Proof. X = number of j-cliques, mu = C(m, j) p^(C(j,2)), Delta = sum over ordered pairs (J, J1) of distinct j-sets with |J cap J1| = i >= 2 of p^(2 C(j,2) - C(i,2)). Then Delta/mu^2 = sum_(i=2)^(j-1) P(|J cap J1| = i) p^(-C(i,2)) for a uniform j-set J1 and a fixed J, and P(|J cap J1| = i) <= C(j, i)(j/m)^i <= (j^2/m)^i/i! (each fixed i-subset of J lies in J1 with probability prod_(t < i) (j - t)/(m - t) <= (j/m)^i). Since p^(-(i-1)/2) <= p^(-(j-1)/2) <= m^((1 - eps)/2), the i-th term is at most (j^2 m^((1 - eps)/2)/m)^i = q0^i with q0 = j^2 m^(-(1 + eps)/2) = o(1); so Delta <= mu^2 q0^2 (1 + o(1)) = mu^2 j^4 m^(-(1 + eps)) (1 + o(1)). Also mu >= (m p^((j-1)/2)/j)^j >= (m^((1 + eps)/2)/j)^j, which is much larger than m^(1 + eps). Janson: P(X = 0) <= exp(-min(mu/2, mu^2/(2 Delta))) <= exp(-(1 - o(1)) m^(1 + eps)/(2 j^4)) (the factor 4 in the statement leaves room). QED.
+Greedy packing: remove disjoint j-cliques from G(w, p) while at least w/2 vertices remain unused. The process stops early only if some set of w/2 vertices spans no K_j; by the union bound over at most 2^w such sets this has probability <= 2^w exp(-(1 - o(1)) (w/2)^(1 + eps)/(4 j^4)) = exp(-w^(1 + eps - o(1))) for j = O(log w). Otherwise at least (w/2)/j disjoint K_j are found. This is C1423 (with failure probability superlinear in w, better than required).
+
+### 403.2 Theorem KS-GROW (proved, given R580 and CLIQUE-PACK)
+For every eps > 0 there is n_0 such that for n >= n_0, k <= n/2 and 4 <= s <= (1 - eps) ln n / ln(2 e^2):
+  adv(K_s parity) <= exp(-n^(eps - o(1))).
+Proof. Run R580 with w = floor((n - k - 1)/3) >= n/7, with one change in Step 5: pack the cliques inside Gamma[C_x] (C_x = free leaves in C, |C_x| >= p w outside a Chernoff event; Gamma[C_x] is G(|C_x|, p) and independent of C_x), so each packed clique automatically consists of free leaves. Here j = s - 3 <= (1 - eps) ln w / 2.693 + O(1) < (1 - eps) log_(1/p) |C_x| (log_(1/p) m = ln m / 2). Failure terms: clique packing exp(-w^(1 + eps - o(1))); a row a has f_a = 0 with probability <= (1 - 0.288 p^(s-3))^(m) with m >= p w/(2 j) packed cliques, and p^(s-3) >= w^(-0.743 (1 - eps)), so this is exp(-w^(0.257 + 0.743 eps - o(1))) per row (union over r <= w rows harmless); Chernoff terms exp(-Omega(w p^(s-3))) = exp(-w^(1 - 0.743 (1 - eps) - o(1))); RANDOM-RANK-MASKED term 2^r (1 - p)^((c_1 - t)(r - t)) with r of order p w, c_1 of order p^(s-2) w, t = min(r, c_1)/2: exponent of order w^2 p^(s-1), superlinear. Main term 2^(-t/2) with t of order p^(s-2) w. Hence |bias|^(2^(s-3)) <= exp(-Omega(p^(s-2) w)) and |bias| <= exp(-Omega(w (p/2)^(s-2))) = exp(-w^(1 - (1 - eps) - o(1))) = exp(-n^(eps - o(1))), because (p/2)^s = e^(-2.693 s) >= n^(-(1 - eps)). The same for the planted side. QED.
+Degree reached: d = C(s, 2) up to (1 - eps)^2 (ln n)^2/(2 * 2.693^2) = (1 - eps)^2 (ln n)^2/14.5, compared with SPARSE-VDC alone (F275): 2^(d - 2) <= N gives d <= 2 log2 n + 2 = 2.885 ln n + 2. The two cross at ln n = 42 (n = 1.7e18); asymptotically the clique family goes from Theta(log n) to Theta((log n)^2).
+
+### 403.3 Lemma ROW-ESCAPE (proved)
+Let X_1, ..., X_r be independent random vectors in F2^c with X_i = Phi_i(u^(i)), where u^(i) are independent vectors of independent bits with biases in [p, 1 - p] and Phi_i is a polynomial map of degree <= D. Let V_i be the linear span of {Phi_i(u)} over all u (equivalently of the coefficient vectors of Phi_i). If dim V_i >= t for every i, then P(rank(X_1, ..., X_r) < t) <= P(Bin(r, p^D) < t).
+Proof. Expose rows in order. If the span W of the previous rows has dimension < t <= dim V_i, some linear functional lambda vanishes on W but not on V_i, so lambda . Phi_i is a nonzero polynomial of degree <= D in u^(i), and by BIASED-SZ P(X_i not in W) >= P(lambda . X_i = 1) >= p^D, independently of the past. So the rank dominates a sum of Bernoulli(p^D) increments until it reaches t. QED.
+ROW-ESCAPE replaces the iid-mask structure of RANDOM-RANK-MASKED (which needed a factor Gamma_ab private to the pair) by a span condition; it gives only a linear rank (r p^D) but applies when the rows are arbitrary low-degree functions of private randomness.
+
+### 403.4 C1425 (pattern parities)
+For a fixed graph H with a vertex v of degree Delta = Delta(H), let P_H be the parity of the number of copies of H (degree e(H)). Conditioning on all but a star turns P_H into a polynomial of degree Delta in the star variables, so the van der Corput depth is Delta - 2 instead of e(H) - 2. If N_H(v) is a clique, the matrix factors as Gamma_ab kappa(a, b) as in R580 and adv(P_H) <= exp(-c_H n) follows by the same proof. C1425: adv(P_H) <= exp(-c_H n) for every fixed H, via ROW-ESCAPE applied with rows a in A, columns b in B, and the span condition on the rows (kappa(a, .) as a polynomial in the edges at a).
+
+### 403.5 Referee self-criticism
+1. KS-GROW is family-specific: it uses that links of cliques are cliques; F285 explains why nothing comparable is available for arbitrary polynomials of degree n^(c delta).
+2. The o(1) terms in CLIQUE-PACK and KS-GROW are not made explicit; n_0(eps) is astronomically large (the crossover with F275 is at n of order 1e18).
+3. ROW-ESCAPE gives only rank of order r p^D, so it cannot by itself produce the exp(-Theta(n^2)) rates seen numerically.
+
