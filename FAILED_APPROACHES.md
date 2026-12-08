@@ -1670,3 +1670,6 @@ On two girth-5 graphs (19 vertices, 34 edges; 20 vertices, 38 edges; experiments
 
 ## F259 addendum (round 1500)
 By Lemma EXPAND (R543) the failure is structural: for girth >= 5 every pivot has q^2 margin 1 - (d_u - 2)(d_v - 2) at j = 1, negative whenever (d_u - 2)(d_v - 2) >= 2, so no pivot distribution works as q -> 0 on such graphs.
+
+## F260 (round 1501): fixed-k pure Schur recursions
+By Lemma EXPAND the best k-step q^2 coefficient |E| - k - |E(C)| over pivot sequences is negative for k = 1, 2, 3 on greedy girth-5 graphs with 40 vertices and maximum degree 5 or 6 (values down to -7), and gets worse with k. Pure Schur recursions with any fixed number of steps cannot prove C1382; the mixed recursion of R544 does.

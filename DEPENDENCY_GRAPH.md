@@ -1017,3 +1017,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1498: R541 (GIRTH5); F257 refutes C1400, C1394; F258 refutes C1393 and uniform C1392; C1377 and C1376 remain open with proof for order <= 9; next: non-uniform pivot distributions via R527
 - Round 1499: R542 (PIVOT-LP); F259: the one-step pivot recursion (R510, R527, any pivot distribution) cannot prove C1382 in general; C1382, C1377, C1376 remain open (proved for order <= 9)
 - Round 1500: R543 (EXPAND, TWO-STEP); C1401 -> C1382 -> C1377 -> C1376; EXPAND makes F259 rigorous
+- Round 1501: R534 -> GOOD-EDGE -> R544 (MIXED-PIVOT) = C1382 -> C1377 -> C1376 (with R503) -> quadratic case of C1373 (with R506); C1387, C1392-C1401 superseded; F260

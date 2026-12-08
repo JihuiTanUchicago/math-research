@@ -13284,3 +13284,45 @@ EXPAND gives the q^2 coefficient |E| - k - |E(C)| for k steps. For dense girth-5
 ## Auditor revision (2026-12-08, second AI audit, run 114, second unit: Section 357, round 1495)
 
 Scope: Section 357 (R538 N8-EXHAUST plus J1-STARSHAPE, F254, C1398). Original text kept; three bracketed annotations inserted (357.1, 357.2, 357.4). Findings: no GAP, no ERROR. (1) 357.1: the atlas reduction is correct and the atlas is complete for 7 vertices (independent orbit count); the table is reproduced with independent code, so C1393 and C1394 hold for all graphs with 8 vertices and, with R530, C1376 for order at most 8. (2) 357.2: tables reproduced; MINOR: the leaf images coincide with the star images of R537 (bijection proved in the annotation), so the leaf column carries no new information; the N = 8 totals are sums over representatives with repetitions. (3) 357.4: criterion rederived and verified for N = 5, 6. C1398 is a conjecture (evidence for order at most 8 only; the author's Section 360 reports failures of the counting route on girth-5 graphs at N = 10, not audited yet). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 114, second unit). Second AI audit: no gap found.
+
+## Section 363 (round 1501, item 92 round 7/10): proof of C1382 for all alternating matrices by a mixed pivot recursion (Schur complement when both pivot vertices are sampled, plain deletion otherwise) at an edge whose deletion costs rank at most 2; consequently C1377 and C1376 hold for every quadratic form; fixed-k pure Schur recursions fail on dense girth-5 graphs (R544, MIXED-PIVOT; F260)
+
+Status: PENDING AUDIT.
+
+### 363.1 Setting
+A is an alternating matrix over F2 (symmetric, zero diagonal; the adjacency matrix of a graph G) on a vertex set V, rank(A) = 2r. For q in [0, 1], S is a q-random subset of V (each vertex independently with probability q), and X_A = rank(A_S)/2. C1382 states X_A >=_st Bin(r, q^2), i.e. P(X_A >= j) >= beta^r_j := P(Bin(r, q^2) >= j) for all j.
+
+### 363.2 Lemma GOOD-EDGE (proved)
+If rank(A) >= 2, there is an edge uv (A_uv = 1) with rank(A_(V - u - v)) >= rank(A) - 2.
+Proof. Let K = ker A. Deleting one vertex changes the rank of an alternating matrix by 0 or 2, so deleting two vertices lowers it by 0, 2 or 4.
+Case 1: some vertex u in supp(K) has a neighbour v. By R534 (i), rank(A_(V - u)) = rank(A), hence rank(A_(V - u - v)) >= rank(A) - 2.
+Case 2: every vertex of supp(K) is isolated. Put V' = V - supp(K). Then A_(V') is invertible: if A_(V') x = 0, extending x by 0 gives A x = 0 (the removed vertices are isolated), so x is in K with support in V', hence x = 0. Isolated vertices do not affect ranks, so it suffices to find the edge in G[V']. Let M = A_(V')^(-1), symmetric. Since rank >= 2, V' contains some vertex u, and 1 = (A_(V') M)_(uu) = sum_v A_(uv) M_(vu) over F2, so some neighbour v of u has M_(uv) = 1. By R534 (iii) (invertible case, omega = M), uv is not a 4-drop edge, so rank(A_(V' - u - v)) >= rank(A_(V')) - 2. QED.
+
+### 363.3 Theorem MIXED-PIVOT (R544, proved): C1382 holds
+For every alternating matrix A over F2 of rank 2r and every q in [0, 1]: rank(A_S)/2 >=_st Bin(r, q^2).
+Proof by induction on |V|. If r = 0 there is nothing to prove. Otherwise take a good edge uv (363.2), and let S' = S - {u, v}, a q-random subset of V - u - v independent of the event D = {u, v both in S}, which has probability q^2.
+(a) On D: the 2 x 2 block of A_S on {u, v} is [[0, 1], [1, 0]], invertible, so rank(A_S) = 2 + rank(B_(S')), where B is the Schur complement of A at {u, v} (Schur complementation commutes with passing to principal submatrices containing the pivot block). B is alternating on V - u - v with rank 2r - 2.
+(b) Off D: A_(S') is a principal submatrix of A_S, so rank(A_S) >= rank(C_(S')), where C = A_(V - u - v), alternating of rank 2r' >= 2r - 2 by the choice of uv.
+Hence P(X_A >= j) >= q^2 P(X_B >= j - 1) + (1 - q^2) P(X_C >= j). By induction (both B and C live on |V| - 2 vertices), P(X_B >= j - 1) >= beta^(r-1)_(j-1) and P(X_C >= j) >= beta^(r')_j >= beta^(r-1)_j (binomial tails increase with the number of trials). Therefore P(X_A >= j) >= q^2 beta^(r-1)_(j-1) + (1 - q^2) beta^(r-1)_j = beta^r_j, the last step being the standard recursion for binomial tails. QED.
+
+### 363.4 Corollaries
+(i) C1377: f(A) = E_S[2^(-rank(A_S)/2)] <= E[2^(-Bin(r, q^2))] = (1 - q^2/2)^r, since x -> 2^(-x) is decreasing.
+(ii) C1376: by the coupling R503 (x = y AND z, q = 2p, 0 <= p <= 1/2), |E_p[(-1)^P]| <= f(A) <= (1 - 2p^2)^r for every GF(2) quadratic form P with alternating part of rank 2r.
+(iii) With R506 (quadratic closing, as repaired by audit run 111), which assumed C1377, the quadratic case of C1373 now holds asymptotically.
+(iv) The intermediate conjectures C1387, C1392 to C1401 are no longer needed; F247 to F259 record why the pure Schur route failed.
+
+### 363.5 Why the earlier route failed and this one does not
+The recursion REC (R510) used the Schur complement B in both branches, which forces A to dominate a mixture of tails of B. B can have many more edges than A (fill; Lemma EXPAND, R543), so the inequality fails for dense girth-5 graphs (F259). In the off-D branch the natural object is the induced submatrix A_(V - u - v), which has fewer edges; the only price is its rank, and GOOD-EDGE keeps that loss at 2.
+
+### 363.6 Checks (experiments/s41/r1501_goodedge.c, r1501_mixrec.c, r1501_ksteps.py)
+| check | result |
+|---|---|
+| GOOD-EDGE, all labelled graphs N = 4..7 | 0 graphs without a good edge (2097151 at N = 7) |
+| GOOD-EDGE, 400000 random 12-vertex graphs (p = 0.3, 0.6) | 0 without a good edge |
+| mixed recursion and domination on the F259 graphs (19, 20 vertices), q = 0.005, ..., 1 | margins >= 0 up to rounding (-2e-16) |
+F260 (fixed-k pure Schur recursions): by EXPAND, the best k-step q^2 coefficient |E| - k - |E(C)| on greedy girth-5 graphs with 40 vertices and maximum degree 5 or 6 is -2, -5, -6 (D = 5) and -3, -6, -7 (D = 6) for k = 1, 2, 3, so no fixed number of pure Schur steps works.
+
+### 363.7 Referee self-criticism
+1. The proof is short; the auditor should check the commutation of Schur complement with principal submatrices over F2 and the independence of S' from D.
+2. Lemma GOOD-EDGE uses R534 (i), (iii), which are PENDING AUDIT; a self-contained proof of (i), (iii) for this use is in Section 352.
+3. Six rounds (1495 to 1500) went into the pure Schur route; the induced-subgraph branch was available from R510 onward.
