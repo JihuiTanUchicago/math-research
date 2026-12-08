@@ -3506,3 +3506,6 @@ Topic check: R492 shows that the slice cut argument, even after all mixed repair
 
 ## Round 1450 (item 87, round 6/10)
 Topic check: R493 shows that any increasing approximator errs by at least min(p,1-p) on a negated literal, so the approximation method breaks on slice circuits at the first threshold literal (F238), matching Razborov 1989. Both monotone mechanisms now fail at precise points on the slice (F237, F238), and the remaining question C1370 asks for a non-monotone approximator class that avoids both.
+
+## Round 1451 (item 87, round 7/10)
+Topic check: R494 tests the two natural non-monotone approximator classes and finds they fail C1370 for opposite reasons (PTFs contain the triangle threshold, width-bounded DNFs fail at NOT gates), and any constructive class makes the argument natural (F239). The slice line has thus reached the known barriers (Razborov 1989, Razborov-Rudich), which is the expected endpoint of item 87.

@@ -789,3 +789,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1449: low-degree heuristic for planted clique (constant-degree tests have polynomially small advantage when k is far below sqrt(n)) recorded as context only, without a specific citation.
 
 - Round 1450: A. A. Razborov, On the method of approximations, STOC 1989 (limits of the approximation method for general circuits), context for F238.
+
+- Round 1451: A. A. Razborov, S. Rudich, Natural proofs, J. Comput. System Sci. 55 (1997) 24-35; Razborov-Smolensky polynomial approximation of AC0[p] circuits (Razborov 1987, Smolensky 1987), context for R494.

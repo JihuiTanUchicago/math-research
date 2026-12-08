@@ -1507,3 +1507,7 @@ The cut inequality, repaired for mixed certificates (R488-R491), divides the cir
 
 ## F238 (round 1450): approximation method (clique-term unions, plucking) on slice circuits
 Every increasing approximator of NOT x_e errs with probability at least min(p,1-p) (R493), so each threshold literal L_e of the slice construction costs a constant error p = e^(-2), far above the per-gate budget adv/S. The composite triangle-threshold gate also has constant best error (0.344 at n = 40). Matches Razborov, On the method of approximations (STOC 1989). Lesson: on the slice the approximator class must contain non-increasing functions. Section 311; R493.
+
+
+## F239 (round 1451): natural non-monotone approximator classes on the slice
+Polynomial threshold functions and low-degree polynomials contain the triangle threshold exactly from degree 3 (R492 cap) and compose only at constant depth (Razborov-Smolensky); width-bounded mixed-literal DNFs exclude the threshold (test error 0.460 vs 0.467 at n = 40) but fail at NOT gates (Razborov 1989). Any class whose distance is efficiently computable yields a natural property, blocked by Razborov-Rudich under exponentially hard pseudorandom functions. Section 312; R494.
