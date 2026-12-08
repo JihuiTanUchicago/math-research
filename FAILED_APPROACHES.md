@@ -1634,3 +1634,6 @@ In the exact subset form of R528, D_j(U) >= 0 fails in 6275 of 6554 tested 6-ver
 
 ## F248 (round 1489): injection for C1394 keeping the extension edge uv
 Mapping a 4-drop configuration (U, uv) to (W - x + u, u, v) or (W - x + v, v, u) leaves 60 (N = 5) and 12690 (N = 6) configurations without image and fails Hall in 60 and 10380 cases. Lesson: let the extension edge change (images Z = U - x - y with an edge from x or y), which satisfies Hall on all tested graphs. Section 350; R532.
+
+## F249 (round 1491): per-U bound b(U) <= 2 (C1396 (a))
+For k disjoint copies of P4 with U the whole vertex set, every middle edge is a 4-drop edge (omega(b, c) = 0 by DROP-OMEGA), so b(U) = k; exhaustive N = 7 gives max b(U) = 8. Bounded b(U) is not available; only the ratio I(U) >= 3 b(U) survives.

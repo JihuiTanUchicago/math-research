@@ -12868,3 +12868,45 @@ The N = 7 check of C1395 (/tmp/map2 7, round 1489 binary recompiled) was started
 1. Only N <= 6 is covered; |U| <= 6 limits j to at most 2, so b(U) <= 2 may be a small-size artifact.
 2. The load bound 3/4 grows from N = 5 to N = 6 (1/2 to 3/4); it may exceed 1 at N = 7, which would kill the fractional route but not C1395.
 3. C1396 (c) is stated loosely; the precise gluing condition still has to be isolated from the data.
+
+## Section 352 (round 1491, item 91 round 7/10): symplectic characterization of 4-drop edges (proved); C1395 holds on all graphs with 7 vertices; the per-U bound b(U) <= 2 is false (b(U) = 8 occurs at N = 7, and k disjoint copies of P4 give b(U) = k), while I(U) >= 3 b(U) and fractional load <= 1 survive at N = 7 (R534, DROP-OMEGA; F249; C1396 revised)
+
+Status: PENDING AUDIT.
+
+### 352.1 Lemma DROP-OMEGA (R534)
+Let A = A_U be the adjacency matrix of G[U] over F2 (alternating: symmetric with zero diagonal), K = ker A, supp(K) the union of supports of kernel vectors. For u in U:
+(i) r(U - u) = r(U) - 2 if u is not in supp(K), and r(U - u) = r(U) otherwise.
+(ii) For u not in supp(K) pick y_u with A y_u = e_u (possible since e_u is orthogonal to K, and im A = K-perp for symmetric A). Then y_u has zero u-coordinate, and ker A_(U-u) = K + span(y_u restricted to U - u).
+(iii) Define omega_U(u, v) = (y_v)_u for u, v outside supp(K); it is well defined, symmetric, and is the form induced by A^(-1) on im A. An edge uv is a 4-drop edge, r(U - u - v) = r(U) - 4, iff u, v are both outside supp(K) and omega_U(u, v) = 0.
+
+Proof. (i) Deleting row and column u changes the rank by 0 or 2 for alternating matrices. The rank drops by 2 iff e_u lies in im A = K-perp, iff every kernel vector vanishes at u. (ii) A vector x on U - u is in ker A_(U-u) iff A x lies in span(e_u). Such x is either in K (and K has zero u-coordinates) or differs from y_u by an element of K. The u-coordinate of y_u is e_u . y_u = y_u^T A y_u = 0, since A is alternating. (iii) By (i), a drop of 4 needs a drop of 2 at each deletion. The first drop needs u outside supp(K). The second needs v outside supp(ker A_(U-u)) = supp(K) union supp(y_u). Since v is outside supp(K), this is (y_u)_v = 0. Symmetry: (y_u)_v = y_v^T A y_u = (y_v)_u. Well definedness: y_u is determined modulo K, and K vanishes at v. QED.
+
+Over F2 with A invertible, omega(u, v) is the parity of the number of perfect matchings of G[U - u - v] (Pfaffian cofactor), so 4-drop edges are the edges uv whose deletion leaves an even number of perfect matchings while G[U] has an odd number.
+
+Random test (experiments/s41/r1491_drop.py): 21679 edges in random graphs on 4 to 8 vertices, 0 mismatches between the 4-drop test and the criterion.
+
+### 352.2 Counterexample to C1396 (a) (F249)
+For G = k disjoint copies of P4 = a-b-c-d and U = V(G): A is invertible, omega = A^(-1). Within one P4, omega(b, c) = pm(G[{a, d}]) = 0, so every middle edge is a 4-drop edge, and edges in different copies are not edges at all. Hence b(U) = k with r(U) = 4k. Computed: b(U) = I(U)/4 = k for k = 1, 2, 3, 4. The N = 7 run below also gives max b(U) = 8. So b(U) is unbounded, and C1396 (a) is false.
+
+### 352.3 Computations at N = 7
+| check | result |
+|---|---|
+| C1395 local Hall (r1489_map2.c, N = 7) | 2097151 graphs, 7481069 (graph, j, m) cases, Hall failures 0 |
+| sets U with r(U) >= 4 | 85926036 |
+| sets with at least one 4-drop edge | 50273307 |
+| b(U) > I(U) | 0 |
+| max b(U) | 8 |
+| min I(U)/b(U) | 3.0000 |
+| max fractional load per image | 1.0000 |
+| b = 1 with I = 4, 5, 6 | 19289970, 2907240, 165270 |
+| b = 2 with I = 6 | 1371510 |
+
+So C1395 now holds for all orders <= 7. The fractional certificate of R533 still works at N = 7, but only just: the load reaches exactly 1.
+
+### 352.4 Revised conjecture C1396
+For every U with b(U) >= 1: (b') I(U) >= 3 b(U); (c) the uniform load on each image is at most 1. Both hold for N <= 7, and the P4 unions satisfy (b') with I = 4b. C1396 implies C1395 by R533. The tight load 1 at N = 7 suggests that uniform spreading must be replaced by a weighting that uses DROP-OMEGA: images (Z, z, w) with w adjacent to a 4-drop endpoint should receive more weight.
+
+### 352.5 Referee self-criticism
+1. DROP-OMEGA is a clean characterization, but it is per-U and does not yet control how images are shared across different U.
+2. The load at N = 7 equals 1, so the uniform rule probably fails at N = 8; the route depends on a smarter weighting that has not been found.
+3. The P4 counterexample has r(U) = |U|; graphs with a large kernel may behave differently and were only checked up to N = 7.

@@ -1062,6 +1062,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1488: R531 proves c_(j,m) = P1 + P2 - N_bad. C1394 (new): N_bad <= P1, i.e. 4-drop edge deletions (|U| = m+2, r(U) = 2j+2, r(U - e) = 2j-2) are at most the rank-stable one-vertex extensions across an edge (|Z| = m, r(Z) = r(Z + w) = 2j); true for all graphs with <= 6 vertices. Section 349.
 - Round 1489: R532: a local matching from 4-drop configurations to rank-stable extensions inside U exists on all graphs with <= 6 vertices (F248: keeping the edge uv fails). C1395 (new): Hall for this local bipartite graph in general (implies C1394 and the quadratic chain). Audit run 112: C1388 (b) proved by the auditor; R523 (ii) used one-sided fill. Section 350.
 - Round 1490: R533: C1396 (per-U bounds b(U) <= 2, I(U) >= 2b(U)+2, gluing load <= 1) would prove C1395 and hence C1376 for all orders. Open: N = 7 load, symplectic proof of b(U) <= 2.
+- Round 1491: R534: C1395 now holds for all orders <= 7. Open: revised C1396 (I(U) >= 3 b(U), load <= 1) for N >= 8; a non-uniform weighting guided by DROP-OMEGA, since the uniform load is exactly 1 at N = 7.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
