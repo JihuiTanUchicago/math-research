@@ -3635,3 +3635,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1494 (topic check): item 91 closed on the quadratic rank-bias chain toward C1376 (k = n^delta route); C1376 is proved for order <= 7 and the remaining gap is the counting inequality C1394. R537 isolates the j = 1 obstruction to configurations where u has a single neighbour in W. Item 92 targets exactly this case.
 
 - Round 1495 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route, now proved for order <= 8 by an exhaustive check of C1394 (R538). The j = 1 target sharpens to C1398, where only star-shaped images are needed.
+
+- Round 1496 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route, now proved for order <= 9 (R539). At j = 1 the injection is located: one swap of a W-vertex for an edge endpoint suffices for N <= 8 (C1399).

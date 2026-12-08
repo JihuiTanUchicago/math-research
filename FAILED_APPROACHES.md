@@ -1652,3 +1652,6 @@ Star images (W - x + u, u, x) alone do not pay for the 4-drop configurations: fi
 
 ## F254 (round 1495): leaf bound at j = 1
 Leaf images (G[Z] a star centred at z, N_Z(w) = {z}), a superset of the star images, still fail to dominate N_bad: 390 cases at N = 6, 180607 at N = 7, 46035 among the 8-vertex atlas extensions, exactly the cases where the star bound fails. Example: K4 plus two pendant vertices, m = 2; triangle images are needed.
+
+## F255 (round 1496): explicit rule families R1 to R4 at j = 1
+Star, triangle and leaf images (R1 to R3) fail Hall on 6720 labelled 7-vertex cases (double star with centres 0, 1: six configurations, five images); adding outside leaves (R4) leaves 420 failures at N = 7 and 390 among 8-vertex classes. Only the full one-swap family (R5) succeeds.

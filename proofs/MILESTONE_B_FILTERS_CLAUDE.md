@@ -13076,3 +13076,40 @@ G = K4 on {0, 1, 2, 3} with pendant vertices 4 at 1 and 5 at 0, m = 2: N_bad = 1
 ## Auditor revision (2026-12-08, second AI audit, run 113, second unit: Sections 349 to 352, rounds 1488 to 1491)
 
 Scope: Sections 349 (R531, C1394), 350 (R532; record of audit run 112 compared with the audit log only), 351 (R533, C1396), 352 (R534, F249). Original text kept; four bracketed annotations inserted (R531 (iii), 351.2, 352.1, 352.3). Findings: (1) 351.2: ERROR in the table and the section title: max b(U) at N = 6 is 8, not 2 (the author's own program prints 8); the joint counts are a truncated window; 'b = 2 occurs only with I = 6' is false; C1396 (a) was already false at N = 6 (hand example with b = 3). No later statement depends on it (C1396 (a) is refuted in Section 352, C1396 retired in Section 353). (2) R531 (i), (ii): rederived, no gap found; (iii) reproduced and extended to N = 7 (C1394 holds for order at most 7). (3) R534: proof checked, no gap found; criterion verified exhaustively for order at most 7. (4) R533 (351.3): the fractional-matching argument is correct; loads 0.5, 0.75, 1.0 reproduced. (5) R532 and the Hall row of 352.3: the author's programs were re-run for N = 5, 6, 7 (numbers equal); not reimplemented independently. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 113, second unit); script audits/scripts/audit_r1488_r1491_closed.c. Second AI audit: no gap found in R531 and R534; table of 351.2 corrected.
+
+## Section 358 (round 1496, item 92 round 2/10): C1394 holds on all 9-vertex graphs, so C1376 holds for order <= 9; at j = 1 the one-swap family (Z = W - x + u or W - x + v) carries a perfect injection for N <= 8 (R539, N9-EXHAUST plus ONE-SWAP; F255; C1399)
+
+Status: PENDING AUDIT.
+
+### 358.1 Exhaustive N = 9 (experiments/s41/r1496_n9.c)
+Step 1: the 133632 atlas extensions of round 1495 were reduced to canonical form (vertices ordered by degree, minimum edge code over the permutations respecting that order), giving 12346 classes, the known number of graphs on 8 vertices. Step 2: every 9-vertex graph has a vertex of minimum degree whose removal leaves an 8-vertex graph, so it suffices to add a vertex 8 with neighbourhood S to each class, keeping only S with |S| <= every degree in the new graph. Result (two chunks):
+| chunk | graphs with positive rank | (j, m) cases with N_bad > 0 | N_bad > P1 |
+|---|---|---|---|
+| 0/2 | 300429 | 1957335 | 0 |
+| 1/2 | 304677 | 1991134 | 0 |
+Hence C1394, and with P2 >= 0 also C1393, hold for N = 9, and C1376 holds for all graphs of order <= 9 (argument of R530 and R538).
+
+### 358.2 Rule-based injection at j = 1 (experiments/s41/r1496_rules.c)
+For a configuration (W, uv) (W independent, a = N_W(u), b = N_W(v) nonempty and different) and each orientation (u, v):
+- R1 star (W - x + u, u, x), x in a, |a| >= 2;
+- R2 triangle (W - x + u, z, v) when a - x is nonempty and b - x is empty or equal to a - x;
+- R3 leaf (W - p + v, v, u) when a = {p} and b - p is nonempty;
+- R4 outside leaf (W - x + u, u, t), t outside, N_Z(t) = {u};
+- R5 all P1 images (Z, z, w) with Z = W - x + u, x in W.
+| family | N = 6 (all) | N = 7 (all labelled graphs) | N = 8 (133632 atlas extensions) |
+|---|---|---|---|
+| R1 + R2 + R3 | 0 failures | 6720 Hall failures | 4889 |
+| R1 to R4 | 0 | 420 | 390 |
+| R1 to R5 (one-swap) | 0 | 0 | 0 |
+No configuration ever lacks candidates. N = 7: 60781770 configurations in 4592807 (graph, m) cases.
+
+### 358.3 Conjecture C1399 (ONE-SWAP)
+At j = 1, for every graph and every m, the bipartite graph joining each 4-drop configuration (W, uv) to the P1 images (Z, z, w) with Z = W - x + y, x in W, y in {u, v}, has a matching saturating all configurations. C1399 implies C1398 is not needed: it gives N_bad(1, m) <= P1(1, m) directly. Compared with C1397 the family is much smaller: Z differs from W by a single swap of a W-vertex for an endpoint of the edge, and w is arbitrary.
+
+### 358.4 Obstruction to R1 to R3 (F255)
+Double star: centre 0 with leaves 4, 5, 6, centre 1 with leaves 2, 3, edge 01, m = 2. The six configurations (W = {x, y}, uv = 01), x in {4, 5, 6}, y in {2, 3}, have only the images ({0, x}, 0, 1) and ({1, y}, 1, 0) under R1 to R3: five images for six configurations. With R4 the images ({0, x}, 0, x'), x' another leaf of 0, are added and Hall holds. The remaining R4 failures (e.g. edges 01 07 17 23 27 37 45 46 47 56 57 67, m = 3, deficiency 12) need second-centre images with outside w (R5).
+
+### 358.5 Referee self-criticism
+1. The one-swap family was found by enlarging rules until Hall held; there is no structural reason yet why it suffices.
+2. N = 9 for C1399 was not run (key size); the canonical reduction should be reused there.
+3. The degree-ordered canonical form was validated only by the class count 12346.
