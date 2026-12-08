@@ -4595,3 +4595,42 @@ climbing of 375.
 A later pass should look at: Sections 379 to 381 (R558 JUNTA-VDC: a hand proof, the important one; 'heterogeneous
 R544' of 379.3; R559 TRIRANK; R560 KRON and TRI-PLANT conditional on C1411; check that none of them uses C1409 beyond
 nu <= 2, and that 'c = 1, no null-bias term' in 381.3 is justified); R512 (ii) is quoted by 377.2.
+
+## Audit pass 2026-12-08, run 117, second unit: Section 379 (round 1515: R558 JUNTA-VDC, heterogeneous R544)
+
+Audited commit of the proof file: 22dc86bb. Scope: Section 379 read completely; Lemma 380.2 rechecked by hand; the rest of
+380 to 382 not audited.
+
+### Findings
+
+- 379.1: identity of R526 rederived (x, y independent p-biased, h = x + y; given h, x is uniform on supp h and
+  Bernoulli(p_*) elsewhere). p_* = 0.02391 and 1 - 2 p_*^2 = 0.998856 at p = e^(-2): correct. OK.
+- 379.2 JUNTA-VDC: OK. g_K depends only on the coordinates of the monomials meeting E(K); the product formula for
+  F(x) F(x + h) needs K, K' independent; conditioning on x_J under a product measure; rank drops by at most 2|J|.
+- 379.3 heterogeneous R544: MINOR (sketch). Complete argument by monotone coupling (rank of a principal submatrix is
+  monotone in the index set; thin S down to a q_min-random subset). Written into the proof file.
+- 379.3 constant: MINOR. |phi| <= 4, so the factor is 4, not 16 (the title has the sharper form, 381.3 the weaker).
+- 379.4 and 380.3 (A): with c = 1 the bound gives adv(P) directly (R514), the null-bias term is not needed, and
+  item 94 does not depend on the refuted C1409. Remark written into the proof file.
+- 380.2 LOW-RANK-CUBIC: hand check only, OK (indicator expansion; adv is linear in (-1)^P).
+
+### Tests run
+
+python3 audits/scripts/audit_r1515_junta_vdc.py      (seed 1515, 2 s)
+    T1 heterogeneous bias bound: 0 violations in 400 forms
+    T1b conditional bias bound: 0 violations in 300 cases (244 with positive exponent)
+    T2 heterogeneous domination: 0 violations in 657 tail comparisons
+    T3 N=7 p=0.3000 c=1.0: lhs=0.313025 identity rhs=0.313025 |diff|=1.1e-16; violations (b) 0 (c) 0; max|phi|=4.000; 4 E_
+    T3 N=7 p=0.1353 c=1.0: lhs=0.723103 identity rhs=0.723103 |diff|=2.2e-16; violations (b) 0 (c) 0; max|phi|=4.000; 4 E_
+    T3 N=8 p=0.4000 c=0.3: lhs=0.0130869 identity rhs=0.0130869 |diff|=1.0e-17; violations (b) 0 (c) 0; max|phi|=1.690; 4 
+    T3 N=8 p=0.2500 c=-1.0: lhs=0.587678 identity rhs=0.587678 |diff|=1.1e-16; violations (b) 0 (c) 0; max|phi|=4.000; 4 E
+The final bound of T3 is vacuous on toy instances (J covers most coordinates), as the author says in 379.5; the
+rank step is tested non-vacuously in T1b (244 cases with positive exponent).
+
+### Verdict
+
+Section 379: second AI audit: no gap found (conditional on R503, R514, R526, R544 as quoted; the heterogeneous step
+completed by a coupling argument).
+A later pass should look at: 380.1 (J_* for triangle parity; rank data), 381.1 KRON (entries of M_h on bipartite
+edges; Sylvester statement in characteristic 2), 381.3 (arithmetic of the threshold, 1747 log(4/eps); it is
+conditional on C1411), 382.1 BLOCK (b) (rank formula with ker (H_B + I)^2), and later sections.
