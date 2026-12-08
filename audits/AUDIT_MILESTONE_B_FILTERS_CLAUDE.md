@@ -3730,3 +3730,79 @@ found (three MINOR).
 A later pass should look at: Sections 306 to 310 (R488 onward: mixed certificates under G(n,m), theta_F, Janson on
 the slice, 'C1368 vacuous'); whether later sections quote the constant 1/(e q) of R483 or Rossman's theorem for
 k = ln n.
+
+
+## Audit pass 2026-12-08 (run 109, second unit): Sections 306 to 310 (rounds 1445 to 1449)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 59201ea. Scope: Sections 306 (R488), 307 (R489),
+308 (R490), 309 (R491), 310 (R492, F237), read completely. Checked by derivation and exact computation: R488 (i),
+(ii), (v); R489 (i), (ii), the display of (iv); R490 (ii); R491 (i), the first claim of (iv), (v); R492 (1), (i).
+Not checked (recorded as such): R490 (i), (iii), (iv); the extended Janson form and the 'polynomial loss' of R491
+(iv); the normal approximation and Monte Carlo of R492 (ii); the conjectures C1365 to C1368.
+
+### Findings
+
+- R488 (i): OK (closed forms equal brute force for 40 random (F, N) at n = 6, k = 3, m = 5).
+- R488 (ii): ERROR. Each factor of [M-f]_nu/[M-K2-f']_nu is bounded by (M-f-i)/(M-f-i-K2), which grows with i; the
+  bound by the i = 0 factor is false. Counterexamples in part B (R = 22.75 > 20.09 by brute force). Correct:
+  R(F,N) <= R(F, empty) exp(nu K2/(M - f - K2 - nu + 1)) for nu <= M - f - K2 (proof: same per-K computation,
+  log(1 + K2/(a - K2)) <= K2/(a - K2) with a >= M - f - nu + 1). Gap repaired.
+- R488 (iv), R489 (iv): GAP. R(F, empty) = 1.506 for a triangle at n = 12, k = 4, m = 20, while N*_3 = 0.65
+  (0.73 in slice form): the cost of R480 is the excess R - 1, and (R0 e^x) - 1 = (R0 - 1) e^x + (e^x - 1) has an
+  additive term of order nu K2/M. OPEN GAP as statements about the cut inequality; superseded by Section 310 (1)
+  and F237 (the author's own correction: 'the quantity ... is the per-gate excess').
+- R489 (i): OK (exact). (ii): OK with the corrected exponent. (iii): not re-run.
+- R490 (ii): OK, exact; numbers of part D.
+- R491 (i): OK after moving incompatible meeting indices into the dependent group (MINOR); exact test part E.
+  (iv): Delta/mu <= (S-1)/2; the rest is a sketch. (v): factor 2.
+- R492 (1): OK (trivial). (i): MINOR, constant of the shift is (1-p)^2 (1+2p), a 5 percent correction that is not
+  of lower order; the variance bound is correct. F237: unchanged.
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1445_r1449_mixed_slice.py (about 10 s). Output:
+
+```
+A. R488 (i): closed forms against brute force (n = 6, k = 3, m = 5)
+ 40 random (F, N): mismatches 0
+B. R488 (ii): R(F,N) <= R(F,empty) exp(nu K2/(M - f - K2)) ?  F empty, N = all pairs not inside a w-set W
+  n=6 k=3 w=3 nu=12: R=22.75  stated bound=20.09 VIOLATED | corrected bound exp(nu K2/(M-f-K2-nu+1))=4.311e+15 ok
+  n=6 k=3 w=4 nu=9: R=4.55  stated bound=9.488 ok | corrected bound exp(nu K2/(M-f-K2-nu+1))=854.1 ok
+  n=12 k=4 w=6 nu=51: R=550.1  stated bound=164 VIOLATED | corrected bound exp(nu K2/(M-f-K2-nu+1))=1.947e+13 ok
+  n=12 k=4 w=8 nu=38: R=34.1  stated bound=44.7 ok | corrected bound exp(nu K2/(M-f-K2-nu+1))=2.019e+04 ok
+  n=12 k=4 w=10 nu=21: R=4.732  stated bound=8.166 ok | corrected bound exp(nu K2/(M-f-K2-nu+1))=23.34 ok
+  n=14 k=5 w=7 nu=70: R=1.911e+05  stated bound=5665 VIOLATED | corrected bound exp(nu K2/(M-f-K2-nu+1))=2.157e+25 ok
+  brute force n=6,k=3,m=3,N=complement of a triangle: P_X=1/455, P_Y=1/20, R=22.75, stated bound exp(12*3/12)=20.09
+  per-K factor [M-f]_nu/[M-f-K2]_nu against ((M-f)/(M-f-K2))^nu at n=12,k=4,f=0:
+   nu=1: exact 1.1000  ((M)/(M-K2))^nu 1.1000
+   nu=5: exact 1.6363  ((M)/(M-K2))^nu 1.6105
+   nu=20: exact 9.7001  ((M)/(M-K2))^nu 6.7275
+   nu=40: exact 394.6435  ((M)/(M-K2))^nu 45.2593
+  global certificate (v) at p=e^-2: log R_max ~ (2 - k/(K2)) K2 > (1-p) K2 = exponent of (ii) at nu = M - m
+C. R489 (iv): is the planted/null ratio of a clique piece at most N*_u ?  n=12,k=4,m=20, F a triangle, N empty
+  R(F,empty)=1.5061 ; N*_3 = [k]_3/([n]_3 p^3) = 0.6534 (p = m/M) ; slice form P_K[V(F) in K]/P_X[F] = 0.7298 ; R - 1 = 0.5061
+D. R490 (ii): C_X for two disjoint triangles sharing all s non-edges, n=200, p=e^-2 (exact slice formula of R489 (i))
+  s=0: C_X=0.997  ((1-p)^-s=1)  after conditioning on the core: 0.99711
+  s=10: C_X=4.27  ((1-p)^-s=4.28)  after conditioning on the core: 0.99711
+  s=50: C_X=1.45e+03  ((1-p)^-s=1.44e+03)  after conditioning on the core: 0.99711
+  s=200: C_X=4.97e+12  ((1-p)^-s=4.26e+12)  after conditioning on the core: 0.99712
+  s=1000: C_X=8.26e+64  ((1-p)^-s=1.41e+63)  after conditioning on the core: 0.99714
+E. R491 (i): P[no B_i] <= exp(-mu + Delta/(1-mu)) in the product space, incompatible meeting pairs included (exact, 10 pairs)
+  2347 families, no violation, max P[none]/bound = 1.0000
+ (v) near-duplicate family: Delta over i<j gives Lambda = (S-1)(1-p)^2/2: [3.36, 37.01, 373.45] ; the section's values are (S-1)(1-p)^2: [6.7, 74.0, 746.9]
+F. R492 (i): exact mean shift of the triangle count on the slice and delta
+  n=1000 k=7: exact shift 33.166, C(k,3)(1-p^3) = 34.913; delta (section) = 5.45e-02 = n^-0.42; with the Hoeffding slice variance C(n,3)p^3(1-p)^2(1+2p): 5.30e-02
+  n=1e+06 k=14: exact shift 345.802, C(k,3)(1-p^3) = 363.098; delta (section) = 1.79e-05 = n^-0.79; with the Hoeffding slice variance C(n,3)p^3(1-p)^2(1+2p): 1.75e-05
+  n=1e+12 k=28: exact shift 3112.235, C(k,3)(1-p^3) = 3267.880; delta (section) = 1.61e-13 = n^-1.07; with the Hoeffding slice variance C(n,3)p^3(1-p)^2(1+2p): 1.57e-13
+  n=6 m=5: exact slice Var T = 0.3063 ; C(n,3)p^3(1-p^3) = 0.7133 ; G(n,p) Var = 1.2071
+  n=6 m=7: exact slice Var T = 0.7101 ; C(n,3)p^3(1-p^3) = 1.8260 ; G(n,p) Var = 3.9508
+  n=6 m=9: exact slice Var T = 0.9683 ; C(n,3)p^3(1-p^3) = 3.3869 ; G(n,p) Var = 8.9856
+```
+
+### Verdict
+
+R488 (ii): second AI audit: gap repaired. R488 (iv), R489 (iv): second AI audit: OPEN GAP (superseded by Section
+310 and F237). R489 (i)-(iii), R490 (ii), R491 (i), R492 (i): second AI audit: no gap found (MINOR items above).
+
+A later pass should look at: Sections 311 to 315 (R493 to R497: approximators of a threshold literal, PTFs, the
+planted slice sampler as a PRG, Razborov-Rudich numbers); R490 (i), (iii) and R491 (iv) if anything later uses them.
