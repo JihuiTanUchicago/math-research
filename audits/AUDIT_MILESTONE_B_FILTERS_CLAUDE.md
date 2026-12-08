@@ -3203,3 +3203,80 @@ Models: A exact (truth tables over all 1024 graphs on 5 vertices); B exact enume
 R464 (i), (ii), R465 (iii), R466 inequality: second AI audit: no gap found. R464 (iii): second AI audit: gap repaired (pluck after AND gates). The figure n^(0.44 k) for the Razborov part: second AI audit: OPEN GAP (positive plucking errors unpriced; n^(Theta(sqrt(k))) with the classical plucking).
 
 A later pass should look at: Sections 286 to 292 (R468 CHAIN1: rederive (ii)-(iii), in particular 'small iff some vertex of W is uncovered' and the X-side case; R469 to R474; whether any of them uses kappa_large with l of order k), and whether the research session replaces the Erdős-Rado plucking by a robust-sunflower statement.
+
+
+## Audit pass 2026-12-08 (run 106): Sections 286 to 288 (rounds 1425 to 1427: R468 CHAIN1, R469 TREE, R470 UNC, F231, C1350)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 286 to 288 as of commit f02e1f8 (last commit touching the file before this pass). Read completely, line by line. Not re-run: the Monte Carlo table of Section 286 (author's script), Part (0) of Section 287 (a record of audit run 104; checked only for consistency with that run). Scripts of experiments/s41 were read but not imported: all numbers below come from an independent implementation.
+
+### Findings
+
+Section 286, Lemma CHAIN1 (R468).
+- (i) OK. Lexicographic triangles 012, 013, ... grow the prefix union by one vertex, so |W| = L2 + 1 exactly (L2 >= 3); earlier gates keep U_j, a clique of Y, so D = 0 there; later gates have an empty input approximator. The tree evaluator finds exactly one erring gate at Y in all cases tried.
+- (ii) OK. D is monotone here (own approximator empty), the minimal switching set is unique (vertices covered by the X-missing edges of H), large iff it is all of W; the inclusion-exclusion over uncovered sets is correct. Confirmed by enumeration of all X-patterns inside K with an exhaustive search for the minimal planted set (k = 5, L2 = 3, 4; k = 6, L2 = 5; four digits).
+- (iii) OK. Degrees: w has degree 2, vertices 0 and 1 degree L2, the others L2 - 1. Union bound sum_v p^deg = 0.0196 at L2 = 22, p = 0.14; exact P[large] = 0.9802 to 0.9804 for k = 12..44. Threshold p (mu = 1): 0.1450, 0.1396, 0.1368 at 64, 256, 1024 bits, consistent with '0.135 to 0.145'.
+- (iv) MINOR (missing conditioning; false unconditionally), repaired by annotation. The j = 0 term of the sum is the expected number of k-cliques of X (about mu = 1), so unconditionally the canonical V differs from K with constant probability. Conditional on X having no k-clique (true on switches of exact detectors and in the Monte Carlo), other k-cliques of Y share >= 2 vertices with K and Harris gives the bound sum_(j >= 2) = 7.1e-16, 6.7e-72, 2.7e-301 (dominated by j = k - 1).
+- 'Consequence for C1349': follows for the chain once (iv) is read conditionally.
+
+Section 287, Lemma TREE (R469).
+- Table: OK, all 13 rows reproduced to three digits by an independent tree evaluator (own minimal-switching search by increasing size; balanced pairing convention taken from the text of Section 284 / the author's script, the only shared convention).
+- In these trees every approximator has at most one term, so D is monotone on erring gates and 'minimal switching set' is well defined. Checked in the evaluator (gates with D(Y) = 1 only).
+- MINOR, annotated: 'which multiplies small probabilities' is a heuristic; the events are increasing, hence positively correlated, P[all small] >= product.
+
+Section 288, Lemma UNC (R470), F231, C1350.
+- (i) OK (union bound; includes the X-side event, harmless). (ii) OK (events on disjoint edge sets). (iii) qualitative, OK.
+- Table: OK, six rows reproduced to three digits.
+- ERROR (estimate), repaired by annotation: 'P[no such pair] is about exp(-C(L2,2) p^3)'. The section's own table contradicts it (k = 6, L2 = 5, p = 0.43: table 0.245, formula 0.45). Exact: P[large] = [(1-p)^L2 + L2 p (1-p)^(L2-1)] * P[no vertex of G(L2, p) has full degree]; proof: for the pair (a, b), w is covered iff aw or bw is missing, so all pairs cover w iff w has at most one X-neighbour in U; a vertex c of U is covered for a pair avoiding c only by a missing edge inside U (such a pair exists for L2 >= 3, also when w has one neighbour). Matches the enumeration to four digits in all 12 cells. Values: 0.151 (k = 44), 2.9e-5 (k = 177), 1.1e-21 (k = 710) against the text's 0.49, 3.4e-5, 6.8e-71. Conclusion 'share tends to 0' unchanged.
+- F231, MINOR, annotated: 'expected number >> 1, so P[C(X) = 1] -> 1' needs more than a first moment; direct greedy argument supplied (an edge with k - 2 common neighbours of larger label).
+- C1350: conjecture, not audited.
+
+### Tests
+
+Command: `python3 audits/scripts/audit_r1425_r1427_chain_trees_unc.py` (18 s). Output:
+
+```
+A. CHAIN1 (ii)-(iii): closed form vs enumeration of the tree
+ chain k 5 L2 3 erring gates at Y: 1 enum large [0.6127, 0.7479, 0.8721, 0.9571] closed [0.6127, 0.7479, 0.8721, 0.9571]
+ chain k 5 L2 4 erring gates at Y: 1 enum large [0.6698, 0.8046, 0.9126, 0.9744] closed [0.6698, 0.8046, 0.9126, 0.9744]
+ chain k 6 L2 5 erring gates at Y: 1 enum large [0.7243, 0.8449, 0.932, 0.9792] closed [0.7243, 0.8449, 0.932, 0.9792]
+ table rows of 286: (5,3,.43) 0.613 (5,3,.20) 0.911 (5,4,.34) 0.805 (6,5,.34) 0.845 (6,5,.135) 0.981 (44,22,.14) 0.9804
+ k = 12..44, L2 = k/2, p = 0.14: [0.9802, 0.9804, 0.9804, 0.9804, 0.9804]
+ 1 - p^2 at p = 0.14: 0.9804  union bound sum_v p^deg (L2 = 22): 0.019600000000000027
+B. threshold p (mu = 1) and extra k-cliques of Y sharing j vertices with K, k = ln n
+ bits 64 k 44 p 0.145 1-p^2 0.979 | j=0 term 1.0 j=1 1.05e-16 | sum j>=2: 7.102e-16 (log_n -0.79) largest j>=2: [(43, '7.1e-16'), (42, '8.5e-31')]
+ bits 256 k 177 p 0.1396 1-p^2 0.9805 | j=0 term 1.0 j=1 2.71e-73 | sum j>=2: 6.743e-72 (log_n -0.92) largest j>=2: [(176, '6.7e-72'), (175, '8.1e-143')]
+ bits 1024 k 709 p 0.1368 1-p^2 0.9813 | j=0 term 1.0 j=1 2.80e-303 | sum j>=2: 2.715e-301 (log_n -0.98) largest j>=2: [(708, '2.7e-301'), (707, '0.0e+00')]
+C. TREE table (Section 287), independent enumeration
+  chain 5 3 [0.613, 0.748, 0.872, 0.957] erring gates at Y: 1
+  chain 5 4 [0.67, 0.805, 0.913, 0.974] erring gates at Y: 1
+  chain 6 5 [0.724, 0.845, 0.932, 0.979] erring gates at Y: 1
+  balanced 5 3 [0.946, 0.983, 0.997, 1.0] erring gates at Y: 5
+  balanced 5 4 [0.815, 0.917, 0.977, 0.997] erring gates at Y: 2
+  balanced 6 3 [0.991, 0.998, 1.0, 1.0] erring gates at Y: 10
+  balanced 6 4 [0.985, 0.998, 1.0, 1.0] erring gates at Y: 4
+  balanced 6 5 [0.84, 0.937, 0.986, 0.999] erring gates at Y: 2
+  drop3 5 3 [0.928, 0.972, 0.993, 0.999] erring gates at Y: 3
+  drop3 5 4 [0.852, 0.938, 0.984, 0.998] erring gates at Y: 1
+  drop3 6 3 [0.971, 0.991, 0.998, 1.0] erring gates at Y: 9
+  drop3 6 4 [0.955, 0.986, 0.998, 1.0] erring gates at Y: 3
+  drop3 6 5 [0.919, 0.974, 0.995, 1.0] erring gates at Y: 1
+D. UNC / OR-chain (Section 288)
+  OR-chain k 5 L2 3 enum (uncond.) [0.3652, 0.5355, 0.7308, 0.8962] cond. [0.365, 0.536, 0.731, 0.896]
+     auditor closed form P[Bin(L2,p)<=1]*P[no full vertex] [0.3652, 0.5355, 0.7308, 0.8962] | text exp(-C(L2,2)p^3) [0.7878, 0.8888, 0.9594, 0.9918]
+  OR-chain k 5 L2 4 enum (uncond.) [0.3186, 0.5026, 0.7165, 0.8936] cond. [0.319, 0.503, 0.716, 0.894]
+     auditor closed form P[Bin(L2,p)<=1]*P[no full vertex] [0.3186, 0.5026, 0.7165, 0.8936] | text exp(-C(L2,2)p^3) [0.6206, 0.7899, 0.9204, 0.9837]
+  OR-chain k 6 L2 5 enum (uncond.) [0.2447, 0.42, 0.6433, 0.8517] cond. [0.245, 0.42, 0.643, 0.852]
+     auditor closed form P[Bin(L2,p)<=1]*P[no full vertex] [0.2447, 0.42, 0.6433, 0.8517] | text exp(-C(L2,2)p^3) [0.4515, 0.675, 0.8709, 0.9729]
+  k 44 L2 22 p 0.145 closed form 1.507e-01 text 4.945e-01
+  k 177 L2 88 p 0.139 closed form 2.899e-05 text 3.429e-05
+  k 710 L2 355 p 0.137 closed form 1.103e-21 text 6.771e-71
+```
+
+Models: A, C, D exact (all X-patterns inside K, weights p^c (1-p)^(E-c)); B log-space floats with ln C(n, k) = k ln n - ln k!.
+
+### Verdict
+
+R468 (i) to (iii), R469 table, R470 (i), (ii): second AI audit: no gap found. R468 (iv): second AI audit: gap repaired (conditioning on X clique-free). R470 OR-chain asymptotics: ERROR in the estimate, second AI audit: gap repaired (exact formula); conclusions unchanged.
+
+A later pass should look at: Sections 289 to 292 (R471 DENSE: the count p^(-d); R472 SHAPE: Janson direction and 'R_F >= n^(-o(1)) only for K_k minus O(1) edges'; R473 CORE numbers; R474 ONE: 'every certificate tree has a first discarded union' and the constant 1 - 3p^2 for leaves of size >= 3, compare with the chain value 1 - p^2 where the low-degree vertex has degree 2); whether R474 or R477 quote the OR-chain rate exp(-C(L2,2) p^3).
+
