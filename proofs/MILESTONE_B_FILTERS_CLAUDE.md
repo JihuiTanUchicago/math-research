@@ -15440,3 +15440,37 @@ Call a cubic P in the edge variables exceptional if its primal degree exceeds n^
 2. The STS induced matching numbers come from a randomized greedy search and are only lower bounds; the N^(1/2) growth is a guess from six data points.
 3. C1438 may be empty or may contain algebraic examples (for instance cubics from symmetric designs or from F2-quadric constructions); a targeted search is the natural next step.
 
+
+
+## Section 424 (round 1559, item 98 round 5/10): the convolution cubic over F2^r has induced matchings of size (2^r)^0.646 (tensor powers of a tricoloured sum-free set) and is settled; the search for exceptional cubics finds none (R602, TENSOR-POWER and CONV-CUBIC; F299; C1439)
+
+Status: PENDING AUDIT.
+
+### 424.1 Induced matchings of the convolution cubic (proved)
+C_r = sum over (i, j) in F2^r x F2^r of x_i y_j z_(i + j), on N = 3 * 2^r coordinates. A family {(i_a, j_a)}_(a <= t) gives disjoint monomials iff the i_a, the j_a and the s_a = i_a + j_a are distinct; it is induced iff no monomial x_(i_a) y_(j_b) z_(s_c) exists with (a, b, c) not all equal, i.e. iff i_a + j_b + s_c = 0 only for a = b = c (a tricoloured sum-free set in F2^r).
+Lemma TENSOR-POWER. If T = {(i_a, j_a, s_a)} is tricoloured sum-free in F2^r, then T x T' = {((i_a, i'_b), (j_a, j'_b), (s_a, s'_b))} is tricoloured sum-free in F2^(r + r') for any such T'. Proof: (i_a, i'_b) + (j_c, j'_d) + (s_e, s'_f) = 0 means i_a + j_c + s_e = 0 and i'_b + j'_d + s'_f = 0, so a = c = e and b = d = f. QED.
+An explicit set of size 6 in F2^4 (exact check, experiments/s41/r1559_product.py): x = (13, 12, 5, 9, 14, 3), y = (4, 8, 6, 11, 2, 3), z = x + y = (9, 4, 3, 2, 12, 0); its tensor square (size 36 in F2^8) was also verified. Hence nu_ind(C_(4l)) >= 6^l = (2^r)^(log2(6)/4) = (2^r)^0.646.
+
+### 424.2 Corollary CONV-CUBIC (proved)
+By INDUCED-MATCHING (R600), |bias_p C_r| <= (1 - q^3/4)^(6^(r/4)) for r divisible by 4 (any lower-degree part), and the planted bias satisfies the same bound with 6^(r/4) - C(k,2). The convolution cubic is dense (each coordinate lies in 2^r monomials, primal degree of order N) and of high slice rank, so it is outside the scope of R598/R599, but it is not exceptional.
+
+### 424.3 Search results
+| r | 2^r | N | monomials | greedy induced matching of C_r |
+|---|---|---|---|---|
+| 1 | 2 | 6 | 4 | 1 |
+| 2 | 4 | 12 | 16 | 2 |
+| 3 | 8 | 24 | 64 | 2 |
+| 4 | 16 | 48 | 256 | 6 |
+| 5 | 32 | 96 | 1024 | 7 |
+| 6 | 64 | 192 | 4096 | 12 |
+| 7 | 128 | 384 | 16384 | 18 |
+The values coincide with the projective STS values (Section 423.2) for r <= 6. Join constructions are not exceptional (F299).
+
+### 424.4 C1439 (induced matchings from high rank)
+C1439: there is a polynomial f with f(R) -> infinity such that every cubic with r3(P) > R has an induced matching of size >= f(R) in its monomial hypergraph (after removing a part of bounded r3). Together with LOW-R3, DECOMP and INDUCED-MATCHING, C1439 with f(R) >> k^2 for R of order N^c would settle the cubic case of C1373. It is supported by every family examined (triangle, 3-edge patterns, STS, convolution, random cubics), but disjoint-union and duplication tricks could in principle produce high-r3 cubics whose induced matchings are small relative to r3, which is the next thing to test.
+
+### 424.5 Referee self-criticism
+1. The exponent 0.646 comes from one computer-found set; better sets in F2^r for larger r would raise it, but the qualitative conclusion only needs some positive exponent.
+2. The search is far from exhaustive; 'no exceptional cubic found' is weak evidence.
+3. C1439 relates an algebraic quantity (r3) to a combinatorial one (induced matchings); the relation is plausible for 'generic' structures but may fail for cubics built by algebraic duplication.
+

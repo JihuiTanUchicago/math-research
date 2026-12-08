@@ -1835,3 +1835,6 @@ For the 3-matching count every set F of free edges with many edges contains many
 
 ## F298 (round 1558): RANDOM-DENSE does not extend to fixed dense cubics
 The proof of R601 uses the randomness of the coefficients to make the entries of M_h independent; for a fixed dense cubic the entries are deterministic functions of h and no averaging over P is available. Replacing it by an average over h alone gives back the support-rank functional (C1418/C1437), i.e. the inheritance core. So RANDOM-DENSE settles almost every dense cubic but no specific one; the exceptional set is exponentially small but not described.
+
+## F299 (round 1559): candidate exceptional cubics that are not exceptional
+(i) Join constructions P = L(x) Q(y) (+ lower degree): r3 <= 2, handled by LOW-R3. Perturbations P = L Q + R with R sparse: DECOMP removes L Q at a factor 2 and R falls under PRIVATE-PIVOT or INDUCED-MATCHING. (ii) The convolution cubic sum x_i y_j z_(i+j) over F2^r: dense (primal degree of order N) and of high slice rank, but with induced matchings of size (2^r)^0.646 from tensor powers of a size-6 tricoloured sum-free set in F2^4 (R602). (iii) The projective STS: induced matchings found by greedy search grow like the convolution case (1, 2, 2, 6, 7, 12 for m = 3..8), and its bias is bounded by R572 in any case. None of these is exceptional in the sense of C1438.
