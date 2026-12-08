@@ -1522,3 +1522,7 @@ The planted slice generator's seed has Theta(n^2) bits (about 0.572 M), not Thet
 
 ## F241 (round 1454): hardness magnification through self-reductions of the planted slice problem (C1371)
 Shrinking to random induced subgraphs needs subinstances of size n >= (cN/K) ln n, so at K = N^delta a lower bound N^(2+eps) transfers only to n^((2+eps-delta)/(1-delta)-o(1)) and at K = Theta(log N) no shrinking exists; embedding goes the other way and leaves the threshold. Magnification would need a different (meta-problem) reduction. Section 315; R497.
+
+
+## F242 (round 1455): GF(2) low-degree correlation for planted clique at k = Theta(log n) (C1372)
+The parity of the number of k-cliques is a GF(2) polynomial of degree C(k,2) = Theta((log n)^2) with advantage about 1 on the planted slice, so a Razborov-Smolensky argument can give at most exp((log n)^(2/O(h))) for depth h. Lesson: at logarithmic clique size the exact algorithm has low degree; degree methods need k = n^(Omega(1)). Section 316; R498.

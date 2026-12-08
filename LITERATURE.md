@@ -797,3 +797,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1453: Yao's XOR lemma (A. C. Yao, FOCS 1982; see Goldreich-Nisan-Wigderson, On Yao's XOR lemma) used for amplification in R496 (iv).
 
 - Round 1454: B. Rossman, On the constant-depth complexity of k-clique (STOC 2008; n^(k/4) for AC0), context for item 88; Razborov-Smolensky approximation of AC0[p] by low-degree polynomials (Razborov 1987, Smolensky 1987).
+
+- Round 1455: no new references (R498 uses exact hypergeometric character sums); the real low-degree heuristic for planted clique is recorded as context only.

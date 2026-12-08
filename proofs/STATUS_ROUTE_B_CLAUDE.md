@@ -3518,3 +3518,6 @@ Topic check: R496 corrects R495: the planted slice generator has seed Theta(n^2)
 
 ## Round 1454 (item 87 closed)
 Topic check: item 87 is closed: on the slice, the rebuilt cut argument costs only polynomial factors on the null side but fails at the additive cap, at negated literals and at the natural-proofs barrier, and self-reduction magnification only gives polynomial relations (R497, F241). Item 88 turns to a natural, unblocked frontier: low-degree GF(2) correlation with the planted slice, aiming at AC0[parity] lower bounds for planted clique.
+
+## Round 1455 (item 88, round 1/10)
+Topic check: R498 computes the exact GF(2) character biases of the planted slice (polynomially small, zero for single edges) and shows that the clique-count parity is a GF(2) polynomial of degree C(k,2) with advantage about 1, so the degree route fails at k = Theta(log n) (F242). Item 88 is redirected to k = n^delta, where a degree bound below C(k,2) would give exponential-type AC0[parity] bounds (C1373).
