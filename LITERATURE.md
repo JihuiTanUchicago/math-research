@@ -803,3 +803,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1456 (web search): B. Rossman, On the constant-depth complexity of k-clique (STOC 2008) and Amano's matching AC0 upper bound; Y. Chen, J. Flum, Some lower bounds in parameterized AC0 (MFCS 2016; AC0 cannot distinguish a random graph from one with a planted clique of any size); On optimal distinguishers for Planted Clique (arXiv 2505.01990; low-degree advantage about k^2/(sqrt(2) n)); J. Mardia, K. A. Verchand, A. S. Wein, Low-degree phase transitions for detecting a planted clique in sublinear time (arXiv 2402.05451); Hirahara-Shimizu random self-reductions for planted clique (cited there).
 
 - Round 1457: standard facts used: the inner-product (bent) function has all Fourier coefficients of absolute value 2^(-N/2); Razborov-Smolensky: MAJORITY and MOD3 need GF(2) degree Omega(sqrt(N)) for constant-error approximation.
+
+- Round 1458: Dickson's theorem (canonical form of quadratic forms over GF(2)), standard; used in R501 (iv).

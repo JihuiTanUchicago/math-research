@@ -1533,3 +1533,6 @@ The parity of the number of k-cliques is a GF(2) polynomial of degree C(k,2) = T
 
 ## F243 (round 1457): Fourier-norm route to GF(2) low-degree hardness (C1373)
 Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edge variables, while planted/null character biases are only polynomially small, so bounding sum |hat f| max |Delta| gives nothing. Lesson: use algebraic structure (derivatives, quadratic-form rank, Razborov-Smolensky hardness). Section 318; R500.
+
+
+## Note (round 1458): no F-entry; R501 settles the low-rank part of C1374 and leaves the high-rank part C1375. Section 319.

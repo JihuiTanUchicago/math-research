@@ -3527,3 +3527,6 @@ Topic check: R499 finds no low-degree GF(2) distinguisher at k = n^delta among s
 
 ## Round 1457 (item 88, round 3/10)
 Topic check: R500 shows that spectral (character) bounds cannot control GF(2) polynomials, so C1373 needs algebraic tools, and that embedding majority only works above sqrt(n). The base case C1374 (quadratic forms) is next, where the GF(2) rank of the quadratic part should control the bias.
+
+## Round 1458 (item 88, round 4/10)
+Topic check: R501 gives a uniform bound n^(-(2-4delta)+o(1)) on all planted/null character biases at k = n^delta and hence settles C1374 for quadratic forms of rank below about (2-4delta) log2 n and for all functions of O(log n) linear forms. The remaining case is high-rank quadratics (C1375), where both distributions should make (-1)^P nearly balanced.

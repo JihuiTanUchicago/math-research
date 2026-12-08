@@ -974,3 +974,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1455: R498 (GF2-BIAS: small characters n^(-Theta(1)), clique-count parity degree C(k,2) with advantage about 1); F242; C1372 false; C1373 (k = n^delta) opened.
 - Round 1456: R498 -> R499 (STAR-BIAS: small GF(2) tests have no advantage at k = n^delta); literature: AC0 covered (Rossman, Chen-Flum), AC0[parity] not found.
 - Round 1457: R498 + R499 -> R500 (GF2-OBSTRUCTION: spectral bounds void for GF(2) polynomials; reverse Razborov-Smolensky needs k >= sqrt(n)); F243; C1374 (degree-2 base case).
+- Round 1458: R498-R500 + Dickson -> R501 (LOW-RANK: uniform character bound n^(-(2-4delta)); low-rank quadratics and linear-form juntas done); C1374 reduced to C1375 (high rank).
