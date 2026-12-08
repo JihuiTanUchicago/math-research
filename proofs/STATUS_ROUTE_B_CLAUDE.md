@@ -3596,3 +3596,6 @@ Topic check: R522 finds counterexamples: the min-degree pivot rule fails the Hal
 
 ## Round 1480 (item 90, round 6/10)
 Topic check: R523 proves that every bad set must contain a fill pair of the pivot and finds that the minimum-fill pivot rule selects a Hall-good pivot on every tested graph, including the counterexamples to the min-degree rule. The quadratic target becomes C1389, whose proof should exploit that bad sets are confined near few fill pairs.
+
+## Round 1481 (item 90, round 7/10)
+Topic check: R524 shows the minimum-fill rule also fails the exact-weight Hall condition (F246), while the recursion (REC) itself holds for almost all pivots, because for q < 1/2 deeper deletions carry extra weight. The quadratic target becomes C1390, (REC) at fixed q <= 1/2 via a fractional transport.

@@ -1604,3 +1604,7 @@ Slot in-degrees reach 3 on 8 vertices and 4 on 9 vertices; the min-degree pivot 
 
 
 ## Note (round 1480): no F-entry; the rule minimizing the unweighted number of bad sets failed once (9 vertices), while minimum fill and minimum weighted bad mass never failed. Section 341.
+
+
+## F246 (round 1481): exact-weight one-vertex injection as the route to (REC) (C1387, C1389)
+Hall fails for the minimum-degree rule (F245) and the minimum-fill rule (deficiencies up to 7 at 9-10 vertices), while (REC) holds for nearly all pivots on the same graphs and C1382 holds. The injection is q-uniform and ignores that for q < 1/2 deeper deletions carry more weight. Lesson: prove (REC) at fixed q <= 1/2 with a fractional transport over multi-vertex deletions. Section 342; R524.
