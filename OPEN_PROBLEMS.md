@@ -1049,6 +1049,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1475: R518 proves that bad sets are exactly those with span(a,b) meeting col(A_S0) only in 0; the degree-ratio form of Hall fails for some 7-vertex pivots, so C1387 needs a structured matching (slot-side characterization still missing). Section 336.
 - Round 1476: R519 characterizes surplus (u surplus at T iff a outside col and b or a+b inside, or a, b inside with omega(a,b) = 1). Remaining for C1387: the level condition y(S0 - w) = y(S0) - 1 in the same language and a canonical injection. Section 337.
 - Round 1477: R520: y(S0 - w) = y(S0) - 1 iff w is outside supp ker(A_(S0+u+v)); almost all such deletions are surplus slots (77 exceptions of 55653). Remaining for C1387: bound the in-degree of slots (bad sets T + w per slot T) by the same kernel description and handle the exceptions. Section 338.
+- Round 1478: R521: exceptional deletions are bad-to-bad; slot in-degree <= 2 on all tested cases. C1388 (new): (a) in-degree <= 2, (b) no omega = 0 slots from bad sets, (c) no closed configurations of out-degree-1 bad sets on capacity-1 slots; together they imply C1387. Section 339.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

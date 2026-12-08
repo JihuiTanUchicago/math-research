@@ -12613,3 +12613,18 @@ Self-critique:
 1. The proof of (i) is sketched at the level of standard linear algebra; the parity step (drop exactly 2) uses that alternating matrices have even rank.
 2. The 77 exceptions (level drop without surplus) were counted but not characterized; they are where a proof must be careful.
 3. Hall was not proved this round; the description is now complete but the matching argument is still missing.
+
+
+## Section 339 (round 1478, item 90 round 4/10): the exceptional deletions are exactly bad-to-bad steps (T = S0 - w again has span(a,b) outside col(A_T)); slot in-degrees are 1 or 2 (53892 and 842 slots), so Hall can only fail on configurations of out-degree-1 bad sets sharing capacity-1 slots (R521, INDEG; C1388)
+
+Lemma INDEG (R521, computation plus a partial proof; experiments/s41/r1478_indeg.py; min-degree pivots, all 6-vertex graphs and 800 random 7-vertex graphs).
+(i) Exceptions. All 77 level-dropping deletions of bad sets that are not surplus slots have T = S0 - w with span(a_T, b_T) meeting col(A_T) only in 0, i.e. T satisfies the badness criterion of R518 at its own level; none is of the other non-surplus type (a, b in col(A_T) with omega(a,b) = 0). Partial proof: by R519, u is not surplus at T iff neither (1) nor (2) holds, i.e. either a, b, a+b are all outside col(A_T), or a, b are inside with omega(a,b) = 0, or a is inside and b outside (and symmetrically for v); not surplus for both u and v leaves exactly the two types above; the computation shows the second type never arises after a level-dropping deletion from a bad set.
+(ii) In-degrees. Over all slots T that receive a valid deletion from some bad set, the in-degree (number of bad S0 = T + w with a valid deletion to T) is 1 for 53892 slots and 2 for 842; never more. The maximal ratio in-degree / capacity is 2 (capacity 1, in-degree 2).
+(iii) Consequence. Every bad set has out-degree >= 1 in all tested cases (R516), slots have in-degree <= 2, so a Hall violation needs a family of bad sets, each with all its valid deletions landing in capacity-1 slots of in-degree 2 shared with another bad set of the family, forming a closed configuration. Exact matching (R516) shows such closed configurations do not occur for the min-degree pivot on the tested graphs.
+
+C1388 (new, structural form of C1387): for the min-degree pivot, (a) every slot has in-degree at most 2, (b) a bad-to-bad level-dropping deletion never yields a slot of the type (a, b inside, omega = 0), and (c) there is no closed configuration of out-degree-1 bad sets on capacity-1 slots. (a)-(c) imply Hall for the bipartite graph of C1387.
+
+Self-critique:
+1. (ii) and (c) are observations; the in-degree bound 2 has no proof yet (it should follow from a linear condition on w for fixed T).
+2. The partial proof in (i) reduces the exceptions to two algebraic types but does not explain why the second type is absent.
+3. The bad-to-bad steps suggest a chain structure (S0 -> S0 - w -> ...) that a proof by descending levels might exploit; this was not developed.

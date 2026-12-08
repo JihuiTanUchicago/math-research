@@ -994,3 +994,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1475: R515 -> R518 (BAD-CHAR: exact characterization of bad sets; degree-ratio Hall test fails at 7 vertices).
 - Round 1476: R518 -> R519 (SLOT-CHAR: surplus slots characterized by col(A_T) and the pairing omega).
 - Round 1477: R518 + R519 -> R520 (LEVEL-CHAR: level drop iff w outside the kernel support; Hall graph nearly complete).
+- Round 1478: R518-R520 -> R521 (INDEG: exceptions are bad-to-bad; in-degree <= 2); C1387 -> C1388 (structural).

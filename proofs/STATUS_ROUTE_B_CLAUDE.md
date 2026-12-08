@@ -3587,3 +3587,6 @@ Topic check: R519 gives an exact symplectic characterization of the surplus slot
 
 ## Round 1477 (item 90, round 3/10)
 Topic check: R520 characterizes the level condition by the kernel support of A_(S0+u+v), so each bad set has almost all its vertices outside that support as valid deletions. The Hall problem C1387 is thus a dense bipartite graph, and what remains is a bound on how many bad sets map to the same slot.
+
+## Round 1478 (item 90, round 4/10)
+Topic check: R521 shows that the rare non-surplus deletions are bad-to-bad steps and that every slot receives at most two bad sets, so a Hall violation would need a closed configuration of single-option bad sets sharing capacity-1 slots, which never occurs on the tested graphs. C1388 states these three structural facts, which together imply C1387.
