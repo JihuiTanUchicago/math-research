@@ -3693,3 +3693,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1523 (topic check): cubic case of C1373 (k = n^delta). MULTI-STAR (R566) unifies the witnesses for large support rank and covers dense cubics like triangle parity; the remaining gap is the link-graph dichotomy C1415.
 
 - Round 1524 (topic check): item 94 closed: the cubic case of C1373 (k = n^delta) is reduced to the structure statement C1415, triangle parity is proved unconditionally, and random cubics have linear support rank. Item 95 targets C1415 and higher degree.
+
+- Round 1525 (topic check): C1373 needs degree n^(c delta). Iterated biased van der Corput (R568) gives degree-d bias bounds without parameter decay but only up to degree about log2 N (F275), so higher degree needs a new mechanism.

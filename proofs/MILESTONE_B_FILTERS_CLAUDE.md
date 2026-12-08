@@ -14071,3 +14071,23 @@ With |supp h| about s N and CUBIC-BIAS, a typical cubic with c >= 3 has |E_p[(-1
 | 1524 | R567 SIGMA-SCALING |
 
 Main results: the cubic case of C1373 is reduced (R564) to a structure statement (C1413/C1414/C1415): every cubic is a bounded number of L_i Q_i terms plus a part with large support rank, for which explicit witnesses exist (R565, R566); triangle parity is done unconditionally (R562). Open: C1415 and the extension to higher degree. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.
+
+## Section 390 (round 1525, item 95 round 1/10): degree-d bias bound by iterated biased van der Corput, using only the coordinates hit by some direction (bias 1/2), so there is no degradation of the coordinate parameters: |bias Q|^(2^(d-2)) <= E 2^(-rank M[U,U]/2); the method reaches degree about log2 N but not n^(c delta) (R568, DEG-D-BIAS; F275)
+
+Status: PENDING AUDIT.
+
+### 390.1 Lemma DEG-D-BIAS (proved; uses R511 (ii) iterated)
+Let Q be a GF(2) polynomial of degree d >= 3 and nu_0 the p-biased product measure. Define directions recursively: given the product measure nu_(j-1) with coordinate biases pi_i, draw h_j with independent coordinates Bernoulli(2 pi_i (1 - pi_i)), and let nu_j be uniform on supp h_j and Bernoulli(pi_i^2/(pi_i^2 + (1 - pi_i)^2)) elsewhere (R511 (ii)). Every coordinate in U = supp h_1 cup ... cup supp h_(d-2) has bias 1/2 under nu_(d-2) (bias 1/2 is preserved by further steps). Let M be the alternating matrix of the quadratic polynomial D_(h_1) ... D_(h_(d-2)) Q (from the degree-d monomials: entry (a, b) is the sum over monomials containing a, b of the sum over bijections of the remaining d - 2 variables to the directions of the product of the corresponding h-coordinates). Then
+  |E_p[(-1)^Q]|^(2^(d-2)) <= E_(h_1, ..., h_(d-2)) 2^(-rank M[U, U]/2).
+Proof. One step: |E_nu[(-1)^R]|^2 = E_h E_(nu_h)[(-1)^(D_h R)] <= E_h |E_(nu_h)[(-1)^(D_h R)]|; raising to powers 2^(j-1) and using Jensen gives |bias Q|^(2^(d-2)) <= E |E_(nu_(d-2))[(-1)^(Q_2)]| with Q_2 = D_(h_1..h_(d-2)) Q quadratic. For Q_2 with matrix M: |E_nu[(-1)^(Q_2)]|^2 = E_(h') E_(nu_(h'))[(-1)^((M h').x + c)], which vanishes unless (M h')_U = 0 (coordinates of U have bias 1/2 whether or not h' hits them). Conditioning on h' outside U, h'_U is uniform (bias 1/2 gives h' probability 1/2), and (M h')_U = M[U, U] h'_U + const, so the probability is at most 2^(-rank M[U, U]). QED.
+For d = 3 this reads |bias Q|^2 <= E_h 2^(-rank M_h[supp h, supp h]/2): a principal block, but with base 2^(-1/2) instead of (1 - pi_0)^(1/2) = 0.976 (R564); both bounds hold.
+Exact check (experiments/s41/r1525_degd.py): 25 random polynomials with degree-4 part (1-8 monomials) plus lower terms on N = 8 variables, p in {e^(-2), 0.25, 0.5}: max ratio |bias|^4 / E 2^(-rank M[U,U]/2) = 0.9998 <= 1.
+
+### 390.2 Reach of the method (F275)
+To conclude |bias Q| <= eps one needs E 2^(-rank/2) <= eps^(2^(d-2)), i.e. rank M[U, U] >= 2^(d-1) log2(1/eps) for most directions. Since rank <= N, this requires d <= log2 N + O(1). Hence iterated van der Corput handles degrees up to about log2 N = 2 log2 n (edge variables), but not the degree n^(c delta) in C1373 as stated.
+Remark. For polynomial-size AC0[parity] circuits of depth h, Razborov-Smolensky approximating polynomials have degree (log s)^(O(h)), i.e. polylogarithmic for s = poly(n); C1373 asked for degree n^(c delta) to get exponential lower bounds. Degree about log n covers only depth-1-type statements; an extension to polylogarithmic degree would need a different mechanism than plain iteration (each step squares the bias).
+
+### 390.3 Referee self-criticism
+1. DEG-D-BIAS is a standard iterated Cauchy-Schwarz in the biased setting; its value is the observation that only bias-1/2 coordinates are needed, which removes the doubly exponential decay of p, p_*, p_**, ...
+2. The degree limit log2 N is intrinsic to repeated squaring; C1373 at degree n^(c delta) is out of reach of this route.
+3. The planted version (PLANT-BIAS works for any degree) and the structure theorems for degree d are not addressed.
