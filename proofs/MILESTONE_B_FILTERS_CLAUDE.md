@@ -15157,3 +15157,28 @@ Given C1434, PIVOT-BOGOLYUBOV and COMPRESSION-DECOMP show: if the pivot function
 2. The constants are poor (codimension 4/eta^2, rank 8 log2(2/eta)); the r3 bound is of order eta^(-2).
 3. C1435 is not trivial: the pivot part for one pivot set ignores the monomials with zero or two or more pivot coordinates, and different pivot sets give different decompositions that must be made compatible.
 
+
+
+## Section 416 (round 1551, item 97 round 7/10): restricting the pivot matrices to a bipartite block makes the pivot functional exactly the bias of the tripartite part of P, so Kaufman-Lovett gives low-r3 tripartite parts for every split of a biased cubic; C1434 is bypassed and only gluing remains (R594, PIVOT-KL-TRI; F293; C1435)
+
+Status: PENDING AUDIT.
+
+### 416.1 Lemma PIVOT-KL-TRI (proved; uses Kaufman-Lovett)
+Split the coordinates into pivots A and two further parts Y1, Y2. For a set A2 of pivots, let B_a be the Y1 x Y2 block of the slice C_a (B_a(u, v) = coefficient of x_a y_u y_v, u in Y1, v in Y2), B_c = sum_a c_a B_a, and P_(A2,Y1,Y2)(x, y1, y2) = sum_(a in A2) x_a y1^T B_a y2, the sum of the monomials of P with exactly one coordinate in each of A2, Y1, Y2. Then
+  bias_unif(P_(A2,Y1,Y2)) = E_x E_(y1, y2) (-1)^(y1^T B_x y2) = E_(c uniform) 2^(-rank B_c),
+since E_(y1,y2) (-1)^(y1^T B y2) = P_(y1)(y1^T B = 0) = 2^(-rank B). By Kaufman-Lovett, r3(P_(A2,Y1,Y2)) <= c_KL(E_c 2^(-rank B_c)).
+
+### 416.2 From the bias to low-r3 tripartite parts (proved)
+Bipartite PIVOT-BIAS. In the proof of PIVOT-BIAS (R592) replace rank M_c[Y cap S, Y cap S] by its lower bound rank B_c[Y1 cap S, Y2 cap S] (a submatrix). For fixed c, the matrix Bip_c = [[0, B_c], [B_c^T, 0]] on Y1 cup Y2 is alternating of rank 2 rank B_c, and its principal submatrix on (Y1 cap S) cup (Y2 cap S) has rank 2 rank B_c[Y1 cap S, Y2 cap S]; S cap (Y1 cup Y2) is q-random and independent of S cap A, so MIXED-PIVOT gives rank B_c[Y1 cap S, Y2 cap S] >=_st Bin(rank B_c, q^2) and E 2^(-rank B_c[...]/2) <= lambda2^(rank B_c), lambda2 = 1 - q^2 + q^2 2^(-1/2) = 0.97854. Hence
+  |bias_p P| <= E_(S cap A) E_(c uniform in F2^(A2(S))) lambda2^(rank B_c).
+If |bias_p P| >= eps then, for S cap A in a set of probability >= eps/2, E_c lambda2^(rank B_c) >= eps/2 and by Jensen (t = ln 2/ln(1/lambda2) = 31.9) E_c 2^(-rank B_c) >= (eps/2)^31.9, so r3(P_(A2(S),Y1,Y2)) <= c_KL((eps/2)^31.9) by 416.1. This holds for every split (A, Y1, Y2) of the coordinates. No structure theorem for bounded-rank matrix spaces is needed (C1434 bypassed); F293 records two failed alternatives (maximal-rank iteration over F2, and a doubling trick based on the false claim that diagonal-free quadratics always have bias 2^(-rank/2)).
+
+### 416.3 C1435 (gluing, precise form)
+For a cubic P and a split (A, Y1, Y2) of the coordinates, let G = P_(A2,Y1,Y2) be the tripartite part. C1435: if for every split (with A of density alpha), with probability >= eta over a q-random subset of A, r3(P_(A2,Y1,Y2)) <= c, then P = P0 + P1 with r3(P0) <= C(c, eta, alpha, q) and P1 depending on at most o(N/k^2) coordinates. With R594, PIVOT-BIAS, LOCAL (R584) and LOW-R3, C1435 gives the cubic case of C1373.
+Remarks. (a) Every monomial of P is tripartite for a random split with probability bounded below (its three coordinates in A2, Y1, Y2 in some order), so the hypothesis constrains all of P. (b) The difficulty is that the decompositions of different tripartite parts need not be compatible, and over F2 one cannot average polynomials; a natural route is to use a bounded number of pivot sets forming a 'design' (every monomial covered an odd number of times) and add the corresponding r3 bounds, which requires the hypothesis for a fixed finite family rather than for random A.
+
+### 416.4 Referee self-criticism
+1. The constant c_KL((eps/2)^31.9) is astronomically large; the result is purely qualitative.
+2. PIVOT-KL-TRI controls only the tripartite parts; the gluing C1435 is a genuine missing step, and the design remark (b) suggests it may be easier than it looks but is not carried out.
+3. A first version of this round used a doubling trick that is wrong (F293); the tripartite version needs only exact identities, but the same kind of slip shows that every bias identity over F2 should be checked on small examples.
+
