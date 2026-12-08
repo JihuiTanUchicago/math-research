@@ -823,3 +823,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1466: no new references.
 
 - Round 1467: standard fact used: stochastic order is preserved under independent sums and mixtures (coupling characterization).
+
+- Round 1468: van der Corput / Cauchy-Schwarz differencing (standard in Gowers-norm arguments), adapted here to p-biased measures.

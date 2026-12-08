@@ -12424,3 +12424,19 @@ Self-critique:
 1. (REC) was checked on a 19-point q-grid; for the induction it must hold for all q, and the margins near q = 0 and q = 1 were not examined separately.
 2. The induction in (i) needs the pivot property for every Schur complement arising along the way, which is covered by C1383 for all orders but was only verified up to order 6 and on three larger graphs.
 3. The cubic step C1380 is still not started; item 89 has spent three rounds on the quadratic rank inequality.
+
+
+## Section 329 (round 1468, item 89 round 4/10): (REC) reduces to an exact-weight injection from bad sets to surplus sets, which exists for every graph on 6 vertices; p-biased van der Corput identity for cubic forms (uniform on the support of h, bias p^2/(p^2+(1-p)^2) elsewhere) (R511, INJECT / BIASED-VDC; C1384)
+
+Lemma INJECT (R511 (i)).
+For a pivot (u,v) and S0 inside the rest, let y = rank(A2_(S0))/2, X0 = rank(A_(S0))/2, Xu = rank(A_(S0+u))/2, Xv likewise. From R503 (ii): X_(S0+u+v) = y + 1, Xu, Xv in {y, y+1}, X0 in {y-1, y, y+1}, and if X0 = y - 1 (bad) then Xu = Xv = y. Summing P[X_A >= j] over the four choices of S cap {u,v} and subtracting the right side of (REC), the difference per S0 is q(1-q)([Xu >= j] + [Xv >= j] - 2[y >= j]) + (1-q)^2([X0 >= j] - [y >= j]); hence (REC) at level j holds if the sum over bad S0 with y = j of w(S0) (1-q)^2 is at most the sum over S0' with y = j-1 of w(S0') q(1-q) s(S0'), where s counts the surplus vertices among u, v (Xu or Xv = y+1) and w(S) = q^|S| (1-q)^(N-2-|S|). For S0' = S0 minus one vertex, w(S0') q(1-q) = w(S0) (1-q)^2 exactly. So (REC) holds for all q simultaneously whenever there is an injection from bad S0 to sets S0 - w (w in S0) with y(S0 - w) = y(S0) - 1, respecting capacities s(S0 - w).
+Computation (experiments/s41/r1468_inject.py): for all 32767 graphs on 6 vertices, the pivot rule 'edge at a minimum-degree vertex with the neighbour of smallest degree' always admits such an injection (at most 2 bad sets per pivot). This gives a q-uniform proof of (REC) for these pivots and isolates the combinatorial core of C1383.
+
+C1384 (new, implies C1383 and the chain C1382-C1376): every nonzero alternating GF(2) matrix has a pivot (u,v) and an injection from bad S0 (rank(A_(S0)) = rank(A2_(S0)) - 2) to S0 - w with rank(A2_(S0 - w)) = rank(A2_(S0)) - 2 and u or v surplus at S0 - w, respecting multiplicities.
+
+Lemma BIASED-VDC (R511 (ii)). For independent p-biased vectors x and x2, let h = x + x2: the h_i are iid Bernoulli(2p(1-p)), and given h the coordinates of x are independent, uniform where h_i = 1 and Bernoulli(p~) with p~ = p^2/(p^2 + (1-p)^2) where h_i = 0. Hence for every GF(2) polynomial C, E_p[(-1)^C]^2 = E_h E_(x ~ mu_h)[(-1)^(D_h C(x))] with D_h C(x) = C(x) + C(x + h), and |E_p[(-1)^C]|^2 <= E_h |E_(mu_h)[(-1)^(D_h C)]|. For cubic C, D_h C is quadratic, and its bias under the mixed product measure mu_h is a quadratic-form bias with heterogeneous biases, to which the coupling of R503 applies coordinate-wise. Exact check (experiments/s41/r1468_cubic.py, N = 10, p = e^(-2), five random cubic forms with 9-26 monomials): the identity holds to 1e-6 (e.g. 0.715486 = 0.715486), and the absolute-value bound is within 0.001-0.023 of the left side. At p = e^(-2): 2p(1-p) = 0.234 and p~ = 0.0238.
+
+Self-critique:
+1. The injection (i) was verified only on 6-vertex graphs for one pivot rule; C1384 is the combinatorial statement still to be proved.
+2. R511 (ii) is the standard van der Corput step adapted to biased measures; the heterogeneous-bias quadratic bound it calls for was not yet stated or proved.
+3. The planted side of the cubic case (fixing E(K)) was not treated.

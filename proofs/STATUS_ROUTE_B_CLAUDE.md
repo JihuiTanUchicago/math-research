@@ -3557,3 +3557,6 @@ Topic check: R509 proves C1377 whenever the matrix has a good perfect matching, 
 
 ## Round 1467 (item 89, round 3/10)
 Topic check: R510 replaces the pointwise pivot inequality by a distributional recursion that transfers Bin(r-1,q^2)-domination from the Schur complement, so the whole quadratic chain C1376-C1382 now rests on C1383, the existence of one recursion-good pivot. Every tested matrix has such a pivot, and almost all pivots qualify.
+
+## Round 1468 (item 89, round 4/10)
+Topic check: R511 turns the pivot recursion into an exact-weight injection problem (C1384), solved on every 6-vertex graph by the min-degree rule, and starts the cubic case with a biased van der Corput identity that reduces cubic biases to quadratic biases under a mixed product measure.

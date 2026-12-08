@@ -1563,3 +1563,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 
 ## Note (round 1467): no F-entry; the distributional recursion (REC) avoids the pointwise failure of R503 (ii) and holds for all pivots of the 3x4 grid. Section 328.
+
+
+## Note (round 1468): no F-entry; the naive van der Corput step with h independent of x fails for biased measures, and is replaced by the exact identity of R511 (ii) with the conditional measure mu_h. Section 329.
