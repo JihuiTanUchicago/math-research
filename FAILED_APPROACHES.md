@@ -1694,3 +1694,6 @@ e3 on four variables (x0x1x2 + x0x1x3 + x0x2x3 + x1x2x3): for any pivot, T = {0,
 
 ## F267 (round 1508): slow exact search for maximum disjoint families
 Enumerating all subsets of up to 40 monomials to find maximum disjoint families made the dense tests time out (two 9-minute runs lost); limiting the search to families of size at most 3 (nu <= 2 for n = 8) fixed it. Recorded as a tooling note.
+
+## F268 (round 1509): canonical multi-deletion for the j = 1 product bound
+Deleting the smallest vertex of every contained family monomial is injective and removes all family monomials in 3330 structured tests, but in 3 cases the image is again a zero configuration (the flips of several deletions cancel). The map needs a correction rule before it can prove C1406.

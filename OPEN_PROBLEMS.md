@@ -1080,6 +1080,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1506: R549: C1405 is too strong (F265); open: C1404 itself, in particular for j >= 2.
 - Round 1507: R550: C1404 is false; C1403 needs an argument that uses the off-D surplus, e.g. the deletion injection C1406 (j = 1) and its analogue for j >= 2; the planted side needs a quadratic-versus-sparse correlation bound.
 - Round 1508: R551: C1406 needs a collision-free choice of the deleted vertex; open also the rank (general j) analogue of the Deletion Lemma.
+- Round 1509: R552: j = 1, nu = 1 case proved; open: the product bound (1 - s^3)^nu at j = 1 (charging the pattern-m zero sets needs C_a to vanish on T - m, Section 372.3) and the general j.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

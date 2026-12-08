@@ -13564,3 +13564,30 @@ By the Deletion Lemma every T in B has neighbours T - x (x in a family monomial 
 1. Bad sets are rare in all tests (36 in total), so the Hall evidence is thin; structured zero configurations (unions of e3 blocks) should be constructed deliberately.
 2. C1406 covers only j = 1; the general j needs a rank analogue of the Deletion Lemma.
 3. The general-j recursion keeping the off-D surplus (task (3)) was not attempted this round.
+
+## Section 372 (round 1509, item 93 round 5/10): the j = 1 case of C1403 is proved for nu = 1 (P(M_T = 0 on T) <= 1 - s^3 for every cubic with a monomial and every quadratic part, s <= 1/2) by a fibrewise deletion injection; the canonical multi-deletion map for general nu has no collisions on 3330 structured zero sets but 3 zero images; the obstacle to the product bound is identified (R552, ONE-MONOMIAL; F268)
+
+Status: PENDING AUDIT.
+
+### 372.1 Lemma ONE-MONOMIAL (proved)
+Let C be a cubic with a monomial m = {a, b, c}, Q any alternating matrix, T an s-random set with s <= 1/2, and Z = {M_T = 0 on T}. Then P(Z) <= 1 - s^3.
+Proof. Condition on R = T - m. Within the fibre of R, the map R + m -> R + {b, c} sends Z cap {m inside T} into the complement of Z (Deletion Lemma R551: the (b, c) entry becomes 1) and into {m not inside T}; it is injective on the fibre, and the weight changes by the factor (1 - s)/s >= 1. Hence P(Z and m inside T | R) <= P(not Z and m not inside T | R), and P(Z | R) <= P(Z, m not inside T | R) + P(not Z, m not inside T | R) = P(m not inside T) = 1 - s^3. Averaging over R gives the claim. QED.
+This is the j = 1 case of C1403 for nu = 1, and for every nu it gives P(X_T >= 1) >= s^3.
+
+### 372.2 Canonical multi-deletion for general nu (experiments/s41/r1509_canon.py)
+For a disjoint family F and T in Z containing the family monomials m_l (l in L(T)), phi(T) = T minus the smallest vertex of each contained m_l (weight factor ((1 - s)/s)^|L(T)| >= 1). Structured tests: 300 cubics on n = 8, 9, 10 variables built from one or two e3 blocks (all four triples of a 4-set, combined by symmetric difference) plus 0 to 8 random monomials and 0 to 3 quadratic edges; F a greedy maximal disjoint family.
+| check | result |
+|---|---|
+| domain size (T in Z containing a family monomial) | 3330 |
+| phi(T) contains a family monomial | 0 |
+| collisions of phi | 0 |
+| phi(T) still in Z (zero matrix) | 3 (F268) |
+So the multi-deletion map is injective in all tests but can land in Z when several deletions cancel each other's effect on the flipped entries.
+
+### 372.3 Where the product bound needs more
+For nu >= 2 the natural induction conditions on the pattern of T on m = m_1. For a pattern P != m the matrix on T - m is a C1403 instance for (Q + sum_(l in P) C_l, C') with nu(C') >= nu - 1, which handles that part by induction. For P = m, the Deletion Lemma moves the zero set to the pattern m - a, but to charge it to the surplus of that pattern one also needs the matrix on R = T - m to be zero for pattern m - a, which holds iff the slice C_a restricted to R vanishes. This is false in general, so the induction needs either a choice of a with C_a vanishing on R, or a different charging scheme.
+
+### 372.4 Referee self-criticism
+1. ONE-MONOMIAL is the nu = 1 case only; the product structure (1 - s^3)^nu is the real content.
+2. The greedy family in 372.2 is maximal, not maximum; for the bound with nu one needs a maximum family, but any disjoint family gives a valid (weaker) bound.
+3. The rank (general j) analogue of the Deletion Lemma was not attempted.

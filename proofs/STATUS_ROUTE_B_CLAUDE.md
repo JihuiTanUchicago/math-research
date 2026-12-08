@@ -3661,3 +3661,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1507 (topic check): on the cubic null-bias part of the bias chain behind C1373. C1404 is false (F266, e3 on 4 variables), so the pivot induction must use the off-D surplus; the j = 1 case is reformulated as a deletion injection (C1406), and the planted side is shown to need a separate correlation bound.
 
 - Round 1508 (topic check): on the cubic null-bias part of the bias chain behind C1373. The Deletion Lemma (R551) gives the key local step for the j = 1 case, and the deletion injection C1406 held in every test; a collision-free choice remains.
+
+- Round 1509 (topic check): on the cubic null-bias part of the bias chain behind C1373. The j = 1, nu = 1 case is proved (R552); for the product bound the canonical deletion map nearly works (3 bad images in 3330) and the remaining obstacle is isolated.
