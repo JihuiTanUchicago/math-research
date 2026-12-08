@@ -5364,3 +5364,25 @@ T7 CROSS-SUPPORT (m = 2 plus one extra vertex per side, 30 instances): linearity
 Verdict: second AI audit: gap repaired (441.4, proof step); no gap found in R618, R620, R621, R622.
 A later pass should: recompute the constants c(p) explicitly for one p (say p = 1/2) through the whole chain;
 check E 2^(-rank F) <= E_Lambda P(Lambda) numerically at m = 3 with q = 2p; audit Sections 445, 446.
+
+
+## Audit pass 2026-12-08 (run 126, second unit): Sections 445, 446 (rounds 1580, 1581, R623)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 50bc130. Scope: Sections 445 and 446 read completely.
+- 445.1: counts and maximal degree correct (T8). MINOR: row 3 label ('ad, bc, ae fixed' against free classes
+  containing AD, BC) and example type (1,1,1,1,0), which has 4 free edges.
+- 445.2 (C1457): heuristic plan; not audited.
+- 446.1 RESTRICTED-ARANK: OK (T9, exact).
+- 446.2 PRODUCT-CUBIC: OK; explicit hypotheses rho <= 1/2 or max(rho, 1 - rho); eps <= q/2 and H(eps) < q/8;
+  planted needs k = o(N^(1/2)) and (M1, M2) independent of K (T10).
+- 446.3: C1458 loosely stated (the author says so); made precise in Section 447, not audited here.
+Tests.
+$ python3 audits/scripts/audit_r1580_r1581_design_arank.py
+T8 AC,AD,AE,BC,BD,BE max degree 6 types 54 examples: [((1, 1, 1, 1, 1), 6), ((2, 0, 0, 0, 3), 6), ((0, 3, 2, 0, 0), 6)]
+T8 AC,BD,AE,BE max degree 6 types 17 examples: [((1, 1, 0, 0, 3), 6), ((2, 0, 1, 0, 2), 6), ((3, 0, 2, 0, 0), 6)]
+T8 AC,BD,BE,AD,BC max degree 6 types 33 examples: [((1, 1, 1, 1, 0), 4), ((0, 2, 0, 0, 3), 6)]
+T8 AC,AD,BC,BD max degree 6 types 24 examples: [((1, 1, 1, 2, 0), 6), ((2, 0, 3, 0, 0), 6)]
+T9 RESTRICTED-ARANK: 38 instances, 0 mismatches (exact rationals)
+T10 PRODUCT-CUBIC: block formula 223 entries, 0 mismatches; rank M_h[S,S] < rank M1[X_S, supp w] in 0 instances
+
+Verdict: second AI audit: no gap found in R623.

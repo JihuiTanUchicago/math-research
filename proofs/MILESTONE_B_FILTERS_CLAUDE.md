@@ -16291,6 +16291,8 @@ For a free set given by cross-edge classes between left parts A, B and right par
 | no E edges: AC, AD, BC, BD | 6 | 24 | (1,1,1,2,0), (2,0,3,0,0) |
 In every design the degree-6 part is the sum over all K_(2,3) and K_(3,2) configurations of the free bipartite graph (weighted by the fixed edges), so the flattening always contains sums over apex vertices on the larger side.
 
+[Auditor note, run 126: table recomputed (T8): maximal degree 6 and the counts 54, 17, 33, 24 are correct. MINOR, two slips in row 3: the label 'ad, bc, ae fixed' contradicts the listed free classes AC, BD, BE, AD, BC (only AE is fixed), and the example type (1,1,1,1,0) has 4 free edges in that design, not 6 (it is not one of the 33 types; (0,2,0,0,3) is). The sentence after the table is correct: 6 free edges on 5 vertices in a bipartite free graph force K_(2,3). Consequence not drawn in the text: in the design 'ad and bc fixed' no 5-set containing a in A, b in B, c in C, d in D has degree 6 (type (1,1,1,1,1) has 4 free edges), so the (A x C) x (B x D) flattening of the top part vanishes there. 445.2 is a plan (C1457), nothing to audit.]
+
 ### 445.2 F320 and C1457
 F320: the cross support of the h1-coefficients (R622) cannot be removed by choosing free edge classes. C1457: a triangular column factorization: order the pairs (a,d) (e.g. lexicographically in (a, d)) and reveal h1-bits in this order; the leakage of h1(ad) lies in row block a and column block d; if the dual count conditions are processed block by block in the same order, each new block (a,d) sees its own bit as fresh while the leakage only modifies blocks whose conditions are processed later, which is compatible with a sequential (martingale) product bound. C1457 implies C1456 and, with AFFINE-EXP-MOMENT and degree-6 SPARSE-VDC, the 5-clique parity bound exp(-c n^2).
 
@@ -16316,6 +16318,8 @@ Exact check (experiments/s41/r1581_cubic.py, part 1): 30 random cubics (N = 4..7
 ### 446.2 Theorem PRODUCT-CUBIC (proved)
 P = sum over (a, b, c) of M1[a,b] M2[b,c] x_a y_b z_c plus any lower-degree part, on parts X, Y, Z of size m (N = 3m), with M1, M2 iid Bernoulli(rho) matrices. Block formula: for h in F2^S, the X_S x Y_S block of M_h is (M1[a,b] w_b) with w = M2[Y_S, Z_S] h_Z (exact check: 171 entries, part 2). Typical (M1, M2): all submatrices of M1 and of M2 with at least eps m rows and columns have rank >= c eps m (RANDOM-RANK with a union over at most 4^m row/column sets; failure exp(-c m^2)); this holds simultaneously for every S. For S with |X_S|, |Y_S|, |Z_S| >= q m/2 (failure exp(-c m)), M2[Y_S, Z_S] has rank r >= c q m, w is uniform on its column space, and P(|supp w| < eps m) <= |Ball(eps m)| 2^(-r) <= 2^(-c m) for small eps; otherwise rank M_h[S,S] >= rank M1[X_S, supp w] >= c eps m. Hence E_(S,h) 2^(-rank/2) <= exp(-c m) and |bias_p P| <= exp(-c N) for all (M1, M2) outside probability exp(-c m^2), null and planted (the planted deletion of C(k,2) = o(m) coordinates does not affect the sizes). P has partition rank <= m = N/3 (P = sum_b y_b L_b(x) L1_b(z)) and correlated monomials, so it is not covered by R601.
 
+[Auditor note, run 126: 446.1 OK (M_h[S,S] is linear in h with F0 = 0, so AFFINE-EXP-MOMENT is an equality; T9: exact rational equality in 38 random instances, N = 4..6). The display is SPARSE-VDC with d = 3, squared, then Cauchy-Schwarz. 446.2 OK, with two precisions. (1) RANDOM-RANK needs rho <= 1/2; for rho > 1/2 replace 1 - rho by max(rho, 1 - rho). Applied to eps m x eps m submatrices with t = eps m/2 it gives 2^(eps m) max(rho,1-rho)^(eps^2 m^2/4) per pair of sets, and the union over 4^m pairs leaves exp(-c eps^2 m^2). (2) eps must satisfy eps <= q/2 (so that X_S, Y_S, Z_S qualify, r >= q m/4) and |Ball_(|Y_S|)(eps m)| <= 2^(H(eps) m) < 2^(q m/8), i.e. H(eps) < q/8. Planted: 'C(k,2) = o(m)' is k = o(N^(1/2)) in coordinates (k = o(n) if the coordinates are edges), and (M1, M2) must be independent of K. Block formula and rank M_h[S,S] >= rank M1[X_S, supp w]: T10, 223 entries, 40 instances, no failure. The rate is exp(-c N), single exponential, as stated.]
+
 ### 446.3 C1458 and F321
 C1458: analytic rank inherited under q-random coordinate restriction for cubics after removal of the combinatorial part; this is branch II of C1440/C1441 and the analytic-rank form of the inheritance core C1436/C1437. F321: without removing sparse parts the inheritance fails (diagonal terms survive at rate q^3 with single-exponential tails).
 
@@ -16325,6 +16329,13 @@ C1458: analytic rank inherited under q-random coordinate restriction for cubics 
 3. C1458 is stated loosely (the exact rate and the removal of the combinatorial part need to be made precise); F321 shows that the loose form is false without that removal.
 
 
+
+## Auditor revision (2026-12-08, second AI audit, run 126, second unit: Sections 445, 446, rounds 1580, 1581)
+
+Scope: Sections 445 (design computation, F320, C1457) and 446 (R623: RESTRICTED-ARANK, PRODUCT-CUBIC; C1458, F321). Two annotations inserted; no original text changed.
+Findings: 445.1 row 3 has a wrong label and a wrong example type (MINOR; counts correct). 446.1 and 446.2: no gap found; hypotheses rho <= 1/2 (or max(rho, 1 - rho)) and H(eps) < q/8 made explicit. C1457 and C1458 are plans or loosely stated conjectures; not audited beyond their wording.
+Tests: audits/scripts/audit_r1580_r1581_design_arank.py (T8 to T10, under 1 s). Not checked: the author's scripts r1580, r1581; F320, F321.
+Verdict: second AI audit: no gap found in R623.
 
 ## Section 447 (round 1582, item 100 round 8/10): restricted analytic-rank rates (R624); the precise inheritance conjecture C1458; F322
 
