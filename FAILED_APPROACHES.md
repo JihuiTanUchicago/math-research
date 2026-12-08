@@ -1718,3 +1718,6 @@ Plain Cauchy-Schwarz after SELF-VDC (bounding |E[(-1)^(D_h P) G G_h]| by E|G G_h
 
 ## Note (round 1516)
 The estimate J_* ~ k^2 n in Section 379.4 was too pessimistic for triangle parity; the correct count is C(k,2) + k(n - k). No failed approach this round.
+
+## Note (round 1517)
+Witness-pair (induced matching) constructions for rank(D_h t) give only rank >= c n (vertex-disjoint triples, or the edges at one vertex), far below the needed Omega(n^2); the Kronecker-sum principal submatrix (R560) was used instead.

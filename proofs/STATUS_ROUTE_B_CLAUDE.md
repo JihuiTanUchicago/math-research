@@ -3677,3 +3677,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1515 (topic check): planted side of the cubic case of C1373 (k = n^delta route). R558 reduces the planted advantage of a cubic to the null bias plus a high-rank condition on its derivatives outside the clique-touched coordinates; the low-rank-derivative cubics remain.
 
 - Round 1516 (topic check): cubic case of C1373 (k = n^delta). Triangle parity has near-full-rank derivatives, so R558 handles it for large n; cubics built from few linear-times-quadratic terms reduce to the quadratic theorem (LOW-RANK-CUBIC). The missing link is a biased structure statement C1410.
+
+- Round 1517 (topic check): cubic case of C1373 (k = n^delta). For triangle parity the planted advantage is now bounded explicitly (R560) once n is a few hundred, conditional only on a random-matrix deficiency statement C1411.

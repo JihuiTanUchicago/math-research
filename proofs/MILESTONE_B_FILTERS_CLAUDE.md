@@ -13811,3 +13811,33 @@ For a cubic P, either (A) rank(D_h P) >= 4 J_* + 2 L for most h (h ~ Bernoulli(s
 1. The rank data are samples at n <= 80; the claim rank(D_h t) = N - O(n) needs a proof (likely via the structure of the cherry matrix).
 2. The decay base 0.998856 is close to 1 because p_* is small; the bounds become meaningful only for n of several hundred.
 3. C1410 is a substantial open statement; citing the uniform results does not transfer them to the biased measure.
+
+## Section 381 (round 1517, item 94 round 3/10): the derivative matrix of triangle parity contains the Kronecker sum H_A (x) I + I (x) H_B as a principal submatrix, which is almost nonsingular for random h; with R558 at c = 1 (no null-bias term) this gives an explicit planted bound for triangle parity, conditional only on a deficiency statement C1411 for the Kronecker sum (R560, KRON plus TRI-PLANT)
+
+Status: PENDING AUDIT.
+
+### 381.1 Lemma KRON (proved)
+Partition the vertices into A and B. For edges ab, a'b' with a, a' in A and b, b' in B, the derivative matrix (M_h)_(ab, ac) = h_bc of triangle parity has entries (M_h)_((a,b),(a,b')) = h_(bb') and (M_h)_((a,b),(a',b)) = h_(aa'), and 0 between edges with no common vertex. So the principal submatrix of M_h on the |A||B| bipartite edges is the Kronecker sum K_h = H_A (x) I_B + I_A (x) H_B, where H_A, H_B are the adjacency matrices of the graph {h = 1} inside A and inside B. Hence rank(D_h t) >= rank(K_h) = |A||B| - def(h), def(h) = dim ker K_h. Over a field, ker K_h is isomorphic to the solution space of H_B X + X H_A = 0 (X a |B| x |A| matrix), whose dimension is given by the common eigenvalues of H_A and H_B and their Jordan block sizes (classical Sylvester-equation theory); in particular def(h) = 0 when the characteristic polynomials of H_A and H_B are coprime.
+
+### 381.2 Computation (experiments/s41/r1517_kron.py)
+A, B the two halves, h ~ Bernoulli(s), s = 2p(1 - p), p = e^(-2):
+| n | rank(K_h) / (n/2)^2, three samples |
+|---|---|
+| 20 | 94/100, 92/100, 84/100 |
+| 40 | 390/400, 398/400, 400/400 |
+| 60 | 898/900, 900/900, 894/900 |
+| 80 | 1596/1600, 1600/1600, 1600/1600 |
+The deficiency is small and decreases with n (isolated vertices of {h = 1} in A and in B contribute their product to def(h)).
+C1411: for every eta > 0 there is D(eta) such that P(def(h) > D) <= eta for all n (A, B halves, h ~ Bernoulli(s)).
+
+### 381.3 Theorem TRI-PLANT (conditional on C1411)
+For triangle parity t in the product planted model (p = e^(-2), clique size k), take c = 1 in R558: the planted response G = E_K g_K - 1 is exactly the F of R558, so no null-bias term appears and
+  adv(t) = |E[(-1)^t G]|/2 <= 2 (E_h beta_h)^(1/2),   beta_h <= (1 - 2 p_*^2)^((rank(D_h t)/2 - 2 J_*)_+),
+with J_* = C(k, 2) + k(n - k) <= k n. Using rank(D_h t) >= n^2/4 - def(h) (381.1):
+  adv(t) <= 2 (1 - 2 p_*^2)^((n^2/8 - D/2 - 2 k n)/2) + 2 P(def(h) > D)^(1/2).
+Numerically (1 - 2 p_*^2) = 0.998856, so the first term is at most eps/2 once n^2/8 - 2 k n >= 1747 log(4/eps) + D/2. For eps = 0.1 and k = n^delta with delta = 0.3 this holds from about n = 300 (with D up to 3000), and the second term is at most eps/2 when P(def > D) <= eps^2/16.
+
+### 381.4 Referee self-criticism
+1. TRI-PLANT is conditional on C1411; the deficiency of a Kronecker sum of two independent random symmetric F2-matrices is a random-matrix question over F2 that is not settled here.
+2. The bound only uses one quarter of the edges (the bipartite ones); the true rank N - O(n) (R559) would halve the threshold.
+3. Triangle parity is a single cubic; general cubics still need the dichotomy of R559 and C1410.
