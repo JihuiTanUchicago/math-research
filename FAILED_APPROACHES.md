@@ -1874,3 +1874,6 @@ Bounding r_c below by 1[some v_bc != 0] gives phi_Lambda(y) <= (1 + pi)/2 with p
 
 ## F311 (round 1571): the one-column span is not a rank-metric code
 The natural strengthening of C1450, that every nonzero w gives rank((sum w_d E_d)[R, C1]) >= 2 gamma m, is false: a single d whose row kappa_d of K vanishes on C1 (probability (1 - q/2)^(|C1|), not exponentially small in m^2), or whose column lambda_d vanishes on R, gives rank 0. Monte Carlo (m = 6..10) finds min-rank 0 or 1 in almost every instance. Only the density version (few low-rank w) can hold, and HYPERCUBE is exactly the tool that uses density instead of minimum distance.
+
+## F312 (round 1572): deleting only the fixed entries in the planted CYCLE-FLAT matrix is not enough
+A tempting planted reduction keeps all rows and columns and deletes only the entries that involve a fixed edge. This does not give a submatrix: entries in rows (a,c) with a in K but c, b, d outside K involve G_L[a,b] and U[a,d], which are unaffected, while other entries of the same row involve G_L[a,b] with b in K (forced to 1), so the row is a mixture of planted and null entries and its distribution is not the null one. Deleting whole rows and columns meeting K (R615 (ii)) loses only O(k m) of the m^2 rows and columns and keeps an exactly null submatrix, which is the right move.

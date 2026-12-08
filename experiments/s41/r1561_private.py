@@ -74,40 +74,45 @@ def private_pairs(P, N, S, rng, tries=30):
         best = max(best, len(pairs))
     return best
 
-rng = random.Random(1561)
-full = lambda N: (1 << N) - 1
-print('Part 1: pendant family P = T(U) + sum g_i u_i v_i (T random dense on U)')
-for s in (3, 4):
-    N = 3 * s
-    U = list(range(2 * s))
-    for rep in range(3):
-        T = [(1 << a) | (1 << b) | (1 << c) for a, b, c in itertools.combinations(U, 3) if rng.random() < 0.5]
-        P = T + [(1 << (2 * s + i)) | (1 << (2 * i)) | (1 << (2 * i + 1)) for i in range(s)]
-        v = V(P, N, full(N)); b = ubias(P, N)
-        print(' s=%d nu_ind=%d V=%.4f (3/4)^s=%.4f bias^2=%.4f ok=%s' % (s, nu_ind(P, 9), v, 0.75 ** s, b * b, v <= 0.75 ** s + 1e-12 and b * b <= v + 1e-12))
-print('Part 2: random cubics, greedy private pairs s vs V (S = all)')
-bad = 0
-for N in (7, 8, 9):
-    T = triples(N)
-    for dens in (0.05, 0.1, 0.2, 0.4):
-        for _ in range(5):
+def _main():
+    rng = random.Random(1561)
+    full = lambda N: (1 << N) - 1
+    print('Part 1: pendant family P = T(U) + sum g_i u_i v_i (T random dense on U)')
+    for s in (3, 4):
+        N = 3 * s
+        U = list(range(2 * s))
+        for rep in range(3):
+            T = [(1 << a) | (1 << b) | (1 << c) for a, b, c in itertools.combinations(U, 3) if rng.random() < 0.5]
+            P = T + [(1 << (2 * s + i)) | (1 << (2 * i)) | (1 << (2 * i + 1)) for i in range(s)]
+            v = V(P, N, full(N)); b = ubias(P, N)
+            print(' s=%d nu_ind=%d V=%.4f (3/4)^s=%.4f bias^2=%.4f ok=%s' % (s, nu_ind(P, 9), v, 0.75 ** s, b * b, v <= 0.75 ** s + 1e-12 and b * b <= v + 1e-12))
+    print('Part 2: random cubics, greedy private pairs s vs V (S = all)')
+    bad = 0
+    for N in (7, 8, 9):
+        T = triples(N)
+        for dens in (0.05, 0.1, 0.2, 0.4):
+            for _ in range(5):
+                P = [m for m in T if rng.random() < dens]
+                if not P:
+                    continue
+                s = private_pairs(P, N, full(N), rng)
+                v = V(P, N, full(N))
+                if v > 0.75 ** s + 1e-12:
+                    bad += 1; print('FAIL', N, dens, s, v)
+    print(' PRIVATE-PAIR-RANK failures:', bad)
+    print('Part 3: joint distribution at N = 9, q = 1/2 (exact over S)')
+    N = 9; T = triples(N); q = 0.5
+    rows = []
+    for dens in (0.05, 0.15, 0.3, 0.5):
+        for _ in range(3):
             P = [m for m in T if rng.random() < dens]
-            if not P:
-                continue
-            s = private_pairs(P, N, full(N), rng)
-            v = V(P, N, full(N))
-            if v > 0.75 ** s + 1e-12:
-                bad += 1; print('FAIL', N, dens, s, v)
-print(' PRIVATE-PAIR-RANK failures:', bad)
-print('Part 3: joint distribution at N = 9, q = 1/2 (exact over S)')
-N = 9; T = triples(N); q = 0.5
-rows = []
-for dens in (0.05, 0.15, 0.3, 0.5):
-    for _ in range(3):
-        P = [m for m in T if rng.random() < dens]
-        EV = 0.0
-        for S in range(1 << N):
-            k = bin(S).count('1')
-            EV += q ** k * (1 - q) ** (N - k) * V(P, N, S)
-        rows.append((dens, nu_ind(P, 9), EV))
-        print(' dens=%.2f nu_ind=%d E_S V=%.4f' % rows[-1]); sys.stdout.flush()
+            EV = 0.0
+            for S in range(1 << N):
+                k = bin(S).count('1')
+                EV += q ** k * (1 - q) ** (N - k) * V(P, N, S)
+            rows.append((dens, nu_ind(P, 9), EV))
+            print(' dens=%.2f nu_ind=%d E_S V=%.4f' % rows[-1]); sys.stdout.flush()
+
+
+if __name__ == '__main__':
+    _main()

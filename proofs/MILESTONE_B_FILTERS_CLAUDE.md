@@ -15968,3 +15968,27 @@ At p = 0.7, q = 0.8 the density decays roughly like 2^(-m); at p = q = 1/2 and m
 2. HYPERCUBE pays max(p, 1-p)^m, which for small p (the planted value p = e^-2) is close to 1, so C1450 then needs |L| to be at most 2^(-gamma m) (1 - p)^(-m), a much stronger density bound; the parameters near the planted values remain untested.
 3. The Monte Carlo uses fixed thresholds (rank < 2, < 3) rather than thresholds growing with m.
 
+
+
+## Section 437 (round 1572, item 99 round 8/10): planted versions of the private-pair bounds and of the CYCLE-FLAT chain (R615; F312)
+
+Status: PENDING AUDIT.
+
+### 437.1 Planted PRIVATE-PAIR-RANK (proved)
+Planted SPARSE-VDC (R574) reads |bias_planted P|^2 <= E 2^(-rank M_h[S1,S1]/2) with S1 = S - E(K) and h uniform in S1. Let (u_i, v_i, g_i), i <= s, be a private configuration in S. Discard the indices i whose triple meets E(K); since the triples are disjoint, at most |E(K)| <= C(k,2) indices are discarded. The kept configuration lies in S1 and is still private: privacy of g_i forbids monomials g_i x y with {x, y} in U other than {u_i, v_i}, and shrinking U removes constraints. PRIVATE-PAIR-RANK then gives E_h 2^(-rank M_h[S1,S1]/2) <= (3/4)^(s - C(k,2)). INDUCED-DELETION and CODEGREE-INDUCED (R603) are statements about the monomial hypergraph of P and need no planted version; they feed planted INDUCED-MATCHING (R600, loss C(k,2)).
+Exact check (experiments/s41/r1572_planted.py, part 1): 40 random instances (s = 2, 3, a random dense part on U, 0-2 deleted coordinates): the kept configuration is private and E_h 2^(-rank M_h[S1,S1]/2) <= (3/4)^(s1) in all.
+
+### 437.2 Planted CYCLE-FLAT chain (proved)
+In the planted model the clique K fixes all its edges: G_L[a,b] = 1 for a, b in K, G_R[c,d] = 1 for c, d in K, and the cross edges inside K are not free (they leave S). Delete from F the rows (a,c) with a in K or c in K and the columns (b,d) with b in K or d in K (at most 2 k m rows and 2 k m columns). Every remaining entry F[(a,c),(b,d)] involves only G_L[a,b], G_R[c,d], the S-bits of ac, bd, ad, bc and the bits U[a,d], V[b,c], U[b,c], V[a,d], all on pairs avoiding K, so the remaining submatrix F' has exactly the law of the null CYCLE-FLAT matrix with parts A - K, B - K, C - K, D - K. All four cross edges of the rectangles indexing F' are free, so F' is a submatrix of the planted M_(h1,h2)[S1, S1], and
+  |bias_planted(4-clique parity)|^4 <= E 2^(-rank F'/2).
+Consequently R606, R607 and R611-R614 hold in the planted model with m replaced by m - k, and the planted C1420 (s = 4) follows from C1442 whenever k <= m/2.
+Exact check (part 2): 20 random planted instances (m = 3..5, 1-3 planted vertices per side); the 3142 surviving entries coincide with those of the null matrix built from the same random bits.
+
+### 437.3 F312
+Deleting only the entries that touch fixed edges does not leave a null-distributed submatrix (F312); whole rows and columns must go.
+
+### 437.4 Referee self-criticism
+1. The planted statements are conditional on the same open null conjectures (C1440/C1441, C1450); R615 only shows that planting costs nothing extra.
+2. The planted clique of the actual model is a vertex set of the original graph, while the parts A, B, C, D are chosen by us; the reduction implicitly assumes the parts are chosen independently of K (true for a fixed split), which should be stated in the write-up.
+3. Part 1 of the check uses s <= 3 only, because exact enumeration over h is exponential in |S1|.
+

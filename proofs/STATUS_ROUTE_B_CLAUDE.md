@@ -3787,3 +3787,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1570 (topic check): item 99 (a). R613 factorizes the dual count over columns, so the 4-clique parity at exponent n^2 now rests on the one-column statement C1449 about the rank of qm masked vectors, which Monte Carlo supports with a rate growing in m for dense Lambda.
 
 - Round 1571 (topic check): item 99 (a). R614 reduces the one-column statement C1449 to the density statement C1450 (few low-rank combinations of masked rank-one matrices), supported by exponentially decaying Monte Carlo densities; the min-rank version is false (F311).
+
+- Round 1572 (topic check): item 99 (c). R615 makes the private-pair bounds and the whole CYCLE-FLAT chain planted-robust (losses C(k,2) and m -> m - k respectively), so the planted cubic and 4-clique statements reduce to the same null conjectures C1440/C1441 and C1450.
