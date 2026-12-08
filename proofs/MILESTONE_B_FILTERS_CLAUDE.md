@@ -14586,16 +14586,24 @@ Status: PENDING AUDIT.
 Let q be a prime with 2(q^2 + q + 1) <= n - k (by Bertrand's postulate one can take q >= ((n - k)/2)^(1/2)/2 - 1). Inside V - K (chosen as a function of K) take disjoint sets X (lines) and W (points) of size q^2 + q + 1, identified with the lines and points of PG(2, q); L_x is the set of q + 1 points on line x. Fix a partition W = A cup B cup C such that every line meets each part in at least (q + 1)/4 points; it exists for q >= 1510 by a union bound (3 (q^2 + q + 1) exp(-(q + 1)/96) < 1, Chernoff with mean (q + 1)/3 and deviation 1/4).
 Free variables: y_(xa) for x in X, a in L_x, xa in S'. All other variables of S' are fixed (CONDITION, Section 400.1).
 
+[Auditor note, run 120: OK. Bertrand gives a prime q in (m/2, m] for the largest m with m^2 + m + 1 <= (n - k)/2. Union bound: 3 (q^2 + q + 1) exp(-(q + 1)/96) = 1.0085 at q = 1509 and 0.9994 at q = 1510 (P2), so 1510 is the exact threshold of this estimate; multiplicative Chernoff exp(-delta^2 mu/2) with mu = (q + 1)/3, delta = 1/4. X and W lie outside K, so no edge among them is in E(K).]
+
 ### 401.2 Lemma (the conditioned polynomial is cubic, proved)
 The free graph is bipartite (X to W) and C4-free (two lines share at most one point), so any 4 vertices span at most 3 free edges (4 edges on 4 vertices in a bipartite graph form a 4-cycle). The monomials of degree 3 in the free variables come from 4-sets spanning exactly 3 free edges: stars {x, a, b, c} at a line (a, b, c on x; coefficient Gamma_ab Gamma_ac Gamma_bc), stars at a point (three lines through it; coefficient from the X-X edges) and paths x - a - x1 - b (coefficient Gamma_(x x1) Gamma_(x b) Gamma_(a b)).
 
+[Auditor note, run 120: OK. In a path x - a - x1 - b the pair xb is not an incidence (a, b would both lie on x and x1), so it is a fixed variable; an incidence edge outside S' has value 0 and is not free, which cannot create a fourth incidence on a 4-set either (no 4-cycle in the incidence graph). Brute force on PG(2, 2), PG(2, 3), PG(2, 5) with k = 0 to 2 and up to 2 extra vertices (P1): no 4-set with more than 3 free edges; the three types of cubic monomials all occur.]
+
 ### 401.3 Lemma (block diagonal partial van der Corput matrix, proved)
 Directions: free edges xc with c in C. Rows: free edges xa with a in A; columns: free edges x1 b with b in B. The entry at (xa, x1 b) is the sum over free direction edges g with h_g = 1 of the coefficient of the monomial {xa, x1 b, g}. If x != x1, the 4-set of such a monomial is {x, a, x1, b}, whose possible third free edge is x1 a (a in A) or x b (b in B), never a direction, so the entry is 0. If x = x1, the third edge must be xc with c in C cap L_x (a point star at a or b would need a common point), giving Gamma_ab Gamma_ac Gamma_bc. Hence the submatrix is block diagonal over lines x, and the block of x is exactly the K4-STAR matrix (Section 400.4) on the leaf parts A cap L_x, B cap L_x, C cap L_x with directions h_(xc).
+
+[Auditor note, run 120: OK. Case x != x1: a != b because A and B are disjoint, so the 4-set is {x, a, x1, b} and its remaining pairs are x x1, ab (not incidences), x1 a (A side) and x b (B side): none is a direction. Case x = x1: a direction edge x'c inside {x, a, b, v} forces c = v and x' = x. Brute-force comparison of the (rows A, columns B) submatrix, computed from all cubic monomials of the conditioned polynomial, with the block diagonal description (P1): 0 violations (57 samples, q = 2, 3, 5).]
 
 ### 401.4 Independence and the bound (proved)
 The block of line x uses the free-edge memberships xa in S', the directions h_(xc) and the W-W variables Gamma_ab with a, b in L_x. Two lines share at most one point, so the pairs {a, b} inside L_x and L_(x1) are distinct and the blocks are independent. With g(w) the K4-STAR bound for parts of size w (Section 400.4, rows r, columns c_0, etc. as fractions of 2pw):
   |bias Q_K|^2 <= E 2^(-rank/2) <= prod over lines of g(|A cap L_x|, ...) <= g(floor((q + 1)/4))^(q^2 + q + 1),
 the same for |bias Q|, and adv(Q) <= g(floor((q + 1)/4))^((q^2 + q + 1)/2). Since g(w) <= exp(-gamma w) for w >= w_0, adv(Q) <= exp(-c q^3) = exp(-c' (n - k)^(3/2)).
+
+[Auditor note, run 120: OK. The data of different lines are on distinct edges (incidences of x; pairs inside L_x, and two lines share at most one point), so the blocks are independent, and the block of x has the law of the K4-STAR matrix with parts of sizes |A cap L_x|, |B cap L_x|, |C cap L_x| >= ceil((q + 1)/4). The step g(sizes) <= g(floor((q + 1)/4)) needs monotonicity in the part sizes: it holds because every size event of 400.4 is a lower tail of a binomial whose number of trials only grows (rows and columns are the first r and c_0 leaves; |C_x| >= m_0 by domination), or by restricting rows, columns and directions to sub-parts. The display '|bias Q_K|^2 <= E 2^(-rank/2)' is Jensen through CONDITION and the average over S, as in 400.4. No gap found.]
 
 ### 401.5 Numbers (experiments/s41/r1536_k4plane.py)
 | q (prime) | n - k >= 2(q^2 + q + 1) | w = floor((q + 1)/4) | g(w) | ln adv bound |
@@ -14607,6 +14615,8 @@ the same for |bias Q|, and adv(Q) <= g(floor((q + 1)/4))^((q^2 + q + 1)/2). Sinc
 | 8009 | 128304182 | 2002 | 1.32e-4 | -2.87e8 |
 | 12007 | 288360114 | 3002 | 2.07e-6 | -9.44e8 |
 For comparison K4-STAR (single star) has asymptotic rate about ln adv = -0.0008 (n - k) (from the n - k = 8000 and 16000 rows of Section 400.5), i.e. about -1e4 at n - k = 1.25e7.
+
+[Auditor note, run 120: table recomputed (P3): the six q are prime; n - k, w, g(w) (1, 0.1474, 0.02962, 0.008019, 1.32e-4, 2.07e-6, author's grid, own binomial tails) and ln adv (-6.0e6, -2.17e7, -6.04e7, -2.87e8, -9.44e8) all confirmed. The K4-STAR comparison rate 0.0008 is (ln 0.00235 - ln 3.32e-6)/8000 = 0.00082.]
 
 ### 401.6 C1422
 Exponent 2 (C1420) needs free graphs with 4-cycles, whose conditioned polynomial has quartic terms z_(xa) z_(xb) z_(x1 a) z_(x1 b) Gamma_(x x1) Gamma_(ab). C1422: a two-level argument (condition on a C4-free part first, or apply SPARSE-VDC at degree 4 with two directions and a block structure) yields exp(-c n^2).
@@ -14752,3 +14762,8 @@ Tests: audits/scripts/audit_r1532_r1533_triquad.py (Y1 to Y6, 1 s). Details: aud
 
 Scope: Section 400 read completely (R578: Lemmas CONDITION, PARTIAL-VDC, RANDOM-RANK-MASKED, Theorem K4-STAR, table 400.5). Original text kept; 6 bracketed annotations inserted. Findings: no GAP and no ERROR; every step of K4-STAR rechecked by hand and Steps 2, 3 by brute-force polynomial algebra; table 400.5 reproduced with own binomial tails. MINOR: the threshold 3718 is valid but not the first one on the author's grid (3688). Not tested: C1421.
 Tests: audits/scripts/audit_r1535_k4star.py (Z1 to Z4, 2 min). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 120). Second AI audit of Section 400: no gap found.
+
+## Auditor revision (2026-12-08, second AI audit, run 120, third unit: Section 401, round 1536)
+
+Scope: Section 401 read completely (R579 K4-PLANE: construction, Lemmas 401.2, 401.3, independence and bound 401.4, table 401.5). Original text kept; 5 bracketed annotations inserted. Findings: no GAP and no ERROR. The block diagonal structure was confirmed by brute force on PG(2, q), q = 2, 3, 5; the union bound threshold q >= 1510 and the table were recomputed. One implicit step made explicit (monotonicity of the K4-STAR bound in the part sizes). Not tested: C1422.
+Tests: audits/scripts/audit_r1536_k4plane.py (P1 to P3, 4 s). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 120). Second AI audit of Section 401: no gap found.

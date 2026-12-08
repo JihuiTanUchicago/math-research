@@ -208,7 +208,8 @@ that is not an auditor commit.
 | 26c-42zzzzzzzzzzzzzzz | MILESTONE_B_FILTERS_CLAUDE.md Section 379 (round 1515: R558 JUNTA-VDC, heterogeneous R544) | done | 2026-12-08 | 22dc86bb | no gap found; heterogeneous R544 completed by monotone coupling; constant 16 can be 4; c = 1 removes the null-bias term, so item 94 does not need C1409; chain verified exactly on toy instances | end-to-end non-vacuous test needs about 30 vertices; 380.2 only hand checked |
 | 26c-42zzzzzzzzzzzzzzzz | MILESTONE_B_FILTERS_CLAUDE.md Sections 380 to 387 (rounds 1516 to 1523: R559 TRIRANK / LOW-RANK-CUBIC, R560 KRON / TRI-PLANT, R561 BLOCK, R562 TRI-UNCOND, R563 SUPPORT-RANK, R564 CUBIC-BIAS / PLANT-BIAS / DECOMP, R565 INDUCED-FAMILY, R566 MULTI-STAR) | done | 2026-12-08 | b68190bb | no gap found; MINOR: thresholds of 383.5 are 837 / 1667 (not 828 / 1659), 380.2 quotes the unrepaired R545 threshold, loss in 385.2 can be C(k,2), rate 0.00328 in 386.1; every lemma verified by independent code | end-to-end test of 383.5 impossible at small n (tested link by link); conjectures C1410 to C1415 untested |
 | 26c-42zzzzzzzzzzzzzzzzz | MILESTONE_B_FILTERS_CLAUDE.md Sections 388 to 396 (rounds 1524 to 1531: R567 SIGMA-SCALING, R568 DEG-D-BIAS, R569 DEG-D-PLANT, R570 corollary 392.2 only, R571 STS-SIGMA, R572 COSET-BLOCK / STS-BIAS, R573 COUPLING-D / LOW-R3 / R3-REDUCTION, R574 SPARSE-VDC / TRI-GROUP) | done | 2026-12-08 | 726a635 | gap repaired in 391.1 (factor (1 + o(1)) false for d >= 4: correct factor c_d^(-C(k,2)), no rank loss); OPEN GAP in the conditional sketch 391.2 (superseded by 396.4); no gap found elsewhere; phi(5) = 0.923893438640 and all thresholds confirmed | Kaufman-Lovett quoted, not read; C1416 to C1418 untested; Monte Carlo of 396.3 only to order of magnitude |
-| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 396 (rounds from 1532: Section 397 TRI-QUAD R575, 398 K4-SPARSE / DET-ENTRY R576, and later; rows 26c-42r to 26c-42zzzzzzzzzzzzzzzzz cover 123 to 396, with 281 (ii) not rederived) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
+| 26c-42zzzzzzzzzzzzzzzzzz | MILESTONE_B_FILTERS_CLAUDE.md Sections 397, 398, 400, 401 (rounds 1532, 1533, 1535, 1536: R575 TRI-QUAD / RANDOM-RANK, R576 DET-ENTRY / K4-SPARSE, R578 K4-STAR, R579 K4-PLANE; Section 399 is a summary, not audited) | done | 2026-12-08 | 2e9dffd | no gap found in R575, DET-ENTRY, R578, R579; statement of conjecture C1420 corrected (planted case needs (n - k)^2; exponent 2^(C(s,2) - 2)); minor: crossover 560 (397.5), threshold 3718 (400.5) | 397.6 Monte Carlo and 398.2 rows n >= 50 not re-run; C1419, C1421, C1422 untested |
+| 26c-42 | MILESTONE_B_FILTERS_CLAUDE.md sections after 401 (rounds from 1537: Section 402 KS-STAR / BIASED-SZ R580, 403 CLIQUE-PACK / KS-GROW / ROW-ESCAPE R581, 404 JOIN-PATTERN R582, and later; Section 399 (R577 summary) to be read with row 26c-43; rows 26c-42r to 26c-42zzzzzzzzzzzzzzzzzz cover 123 to 401, with 281 (ii) not rederived) and later entries of STATUS_ROUTE_B_CLAUDE.md, JOINT_MILESTONE_B.md | no | | | | |
 | 26c-43 | WRITEUP_LOWDEG_PLANTED_CLAUDE.md (R570, 138 lines; self-contained write-up of the degree-2 and degree-3 planted chain; only its corollary 4.7 was checked, in run 119) | no | | | | |
 | 26c-34a | MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md (ChatGPT round 24, 93 lines; R267, R269 rest on it) | done | 2026-12-06 | 993399d | no gap found (Sections 1 to 4 rederived); MINOR wording of the column-independence hypothesis | hypotheses of Section 1 for the round-22 / 23 candidates; tightness of (1) |
 | 26c-34b | MONOTONE_MATROID_LARGE_CONTRACTION_ROBUSTNESS_CHATGPT.md (ChatGPT round 19, 58 lines; no registry number) | done | 2026-12-07 | 76630ad | no gap found in Sections 1, 2 and the reductions of Section 3 (exact rank law, 1650 brute-force instances of the pruning lemma); (2), (3) conditional on Theorem 4.3 of arXiv 2512.19515, not checked against the source (page not reachable in an unattended run); two MINOR | Theorem 4.3 / Definition 4.2 against the source; round-18 note |
@@ -2053,3 +2054,22 @@ that is not an auditor commit.
   the conditioning on shared edges and the block structure first, then own Monte Carlo against 396.3; Section 398
   R576), row 26c-43 (WRITEUP_LOWDEG_PLANTED_CLAUDE.md), then row 26c-34 (ChatGPT notes), SLICE_STRENGTH_FQ_CLAUDE
   from line 233, the rest of row 26c-5, items 27 to 29.
+- 2026-12-08, run 120: row 26c-42zzzzzzzzzzzzzzzzzz (Sections 397, 398, 400, 401; R575, R576, R578, R579), three units.
+  No GAP and no ERROR in the proved statements (TRI-QUAD with RANDOM-RANK, DET-ENTRY, K4-STAR with PARTIAL-VDC and
+  RANDOM-RANK-MASKED, K4-PLANE). ERROR in the statement of conjecture C1420 (planted functional equals 1 for
+  k >= n - 1; corrected to (n - k)^2; exponent 2^(C(s,2) - 2)). MINOR: 'TRI-QUAD beats TRI-GROUP from 560' (true for
+  all n - k >= 621; the formula is not monotone), threshold 3718 of 400.5 (first is 3688), s <= 2 (log2 n)^(1/2).
+  21 annotations and three Auditor revision sections in the proof file; short entries appended to AUDIT.md,
+  CHANGELOG.md, THEOREM_REGISTRY.md (for C1420 only).
+  Scripts: audits/scripts/audit_r1532_r1533_triquad.py (Y1 to Y6, 1 s; reusable: full M_h[S', S'] of planted triangle
+  parity, deriv() for multilinear polynomials as sets of frozensets, det2()), audit_r1535_k4star.py (Z1 to Z4, 2 min,
+  Z4 is the slow part; reusable: cdf() binomial tails without scipy, best(nk) = author's grid for g(w), conditioned
+  4-clique polynomial), audit_r1536_k4plane.py (P1 to P3, 4 s; reusable: plane(q) for prime q).
+  Setup: clone complete; 'git checkout main && git pull --rebase origin main'; add_repo not available.
+  Lesson (25): a bound proved with blocks of size w' holds for all larger sizes, so 'from n - k = ...' statements
+  should be checked as 'first size where the bound holds', not by bisection on a non-monotone formula; and a
+  conjecture stated 'null and planted' must be tested at k = n - 1 and k = n.
+  Next: row 26c-42 from Section 402 (BIASED-SZ hand proof and the exponent 2^(3-s) first; then 403.1 CLIQUE-PACK:
+  Janson with clique size growing, uniformity in s for KS-GROW; 404 JOIN-PATTERN), Section 399 with row 26c-43
+  (WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 7 against the audited 396, 397), then row 26c-34 (ChatGPT notes),
+  SLICE_STRENGTH_FQ_CLAUDE from line 233, the rest of row 26c-5, items 27 to 29.

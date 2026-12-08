@@ -4881,3 +4881,37 @@ Author script re-run: experiments/s41/r1535_k4star.py (2 s): output as in the te
 Section 400: second AI audit: no gap found. A later pass should look at: Section 401 K4-PLANE (R579: independence
 of the blocks glued along a projective plane, and that the conditioned polynomial is cubic), 402 KS-STAR /
 BIASED-SZ, 403 CLIQUE-PACK (Janson) / KS-GROW, 404 JOIN-PATTERN; Section 399 with WRITEUP_LOWDEG_PLANTED Section 7.
+
+## Audit pass 2026-12-08, run 120, third unit: Section 401 (round 1536: R579 K4-PLANE, C1422)
+
+Audited version: Section 401 as of commit 2e9dffd, read completely. Interface: Section 400 (audited in the same run).
+
+### Findings by statement
+
+- 401.1 construction. OK (Bertrand; union bound threshold 1510 exact for this estimate; P2).
+- 401.2 (cubic). OK: bipartite and C4-free, at most 3 free edges on 4 vertices; types line star, point star, path.
+- 401.3 (block diagonal). OK: both cases checked by hand and by brute force (P1).
+- 401.4 (independence, bound). OK; monotonicity of g in the part sizes is implicit and holds (annotation).
+  adv <= g(floor((q + 1)/4))^((q^2 + q + 1)/2) = exp(-Omega(q^3)) = exp(-Omega((n - k)^(3/2))).
+- 401.5 table. Reproduced (P3). 401.6 C1422: conjecture, not tested.
+
+### Tests
+
+python3 audits/scripts/audit_r1536_k4plane.py   (4 s)
+    P1 q=2: violations 0 in 40 samples; nonzero block entries 3; cubic monomial types {'line star': 28, 'point star': 31, 'path': 290}
+    P1 q=3: violations 0 in 15 samples; nonzero block entries 9; cubic monomial types {'line star': 59, 'point star': 55, 'path': 567}
+    P1 q=5: violations 0 in 2 samples; nonzero block entries 14; cubic monomial types {'line star': 126, 'point star': 102, 'path': 897}
+    P2 union bound: q=1509: 1.0085, q=1510: 0.9994, q=1601: 0.4354
+    P3 q= 1601 prime=True 2(q^2+q+1)=5129606 w=400 g(w)=1 ln adv=0
+    P3 q= 2503 prime=True 2(q^2+q+1)=12535026 w=626 g(w)=0.1474 ln adv=-6e+06
+    P3 q= 3511 prime=True 2(q^2+q+1)=24661266 w=878 g(w)=0.02962 ln adv=-2.17e+07
+    P3 q= 5003 prime=True 2(q^2+q+1)=50070026 w=1251 g(w)=0.008019 ln adv=-6.04e+07
+    P3 q= 8009 prime=True 2(q^2+q+1)=128304182 w=2002 g(w)=0.000132 ln adv=-2.87e+08
+    P3 q=12007 prime=True 2(q^2+q+1)=288360114 w=3002 g(w)=2.067e-06 ln adv=-9.44e+08
+
+### Verdict
+
+Section 401: second AI audit: no gap found. A later pass should look at: Section 402 (R580 KS-STAR for fixed s and
+Lemma BIASED-SZ: the depth s - 3 van der Corput with biased coefficients and the exponent 2^(3-s)), Section 403
+(CLIQUE-PACK by Janson with growing clique size, KS-GROW: uniformity of constants in s), Section 404 JOIN-PATTERN,
+Section 399 with Section 7 of proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md.
