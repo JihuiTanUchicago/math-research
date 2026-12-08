@@ -1554,3 +1554,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 
 ## Note (round 1464): no F-entry; item 88 closed with the quadratic case of C1373 conditional on C1377 and degree >= 3 open. Section 325.
+
+
+## Note (round 1465): no F-entry; the interpolation route gives a cleaner target (C1381) and no counterexample was found. Section 326.

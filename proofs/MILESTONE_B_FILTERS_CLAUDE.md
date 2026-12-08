@@ -12362,3 +12362,18 @@ Scope: Sections 301 (R483 PIECES, F233, C1362), 302 (R484 ANCHOR, F234, C1363), 
 4. R485, R486 (literature): three scope corrections for Rossman's theorem (constant k; computing k-Clique on G(n,p), not planted detection; two thresholds, single threshold conjectural) and one attribution (the result covering planted-versus-null at k = ln n is Blasiok-Meierhofer, CCC 2025, not Cavalar-Kumar-Rossman). F235, F236 unchanged in substance. The Berkowitz slice statement quoted in R486 (i) was not rederived.
 5. R487 (i), (ii): no gap found, numbers reproduced, two MINOR wordings. R487 (iii): the cut argument already breaks at the definition of 'detected' (C'(E(K)) is evaluated below the slice).
 6. C1362, C1363 are conjectures; not audited beyond their statements. C1363 has the same exponent as a known theorem only for constant k.
+
+
+## Section 326 (round 1465, item 89 round 1/10): the normalized exponent g(q) = log f(A,q) / (r log(1 - q^2/2)) decreases from e/r at q = 0 to exactly 1 at q = 1 for every tested graph; monotonicity of g (C1381) would imply C1377; two structural pivot rules never fail on 6 vertices (R508, INTERP)
+
+Lemma INTERP (R508, computation plus endpoint facts).
+(i) Endpoints. At q = 1, S is the full vertex set and f(A,1) = 2^(-r) = (1/2)^r, so g(1) = 1 exactly; as q -> 0, g(q) -> e/r >= 1 by R507 (e edges, rank 2r). C1377 is the statement g(q) >= 1 on (0,1].
+(ii) Computation (experiments/s41/r1465_interp.py; q-grid 0.05, 0.10, ..., 1.00; f computed exactly from the histogram of (|S|, rank(A_S)) over all subsets). For all 32767 labelled graphs with nonzero rank on 6 vertices, g is non-increasing on the grid (largest increase 5e-14, rounding) and min g = 1, attained only at q = 1. Examples: C5: 2.28, 2.04, 1.76, 1.43, 1.00 at q = 0.1, 0.27, 0.5, 0.8, 1; C8: 2.43 to 1.00; C11: 2.01 to 1.00; 3x4 grid: 2.38 to 1.00; three G(11, 0.35) graphs: 2.33, 3.76, 2.49 at q = 0.1 decreasing to 1.00; all decreasing on the grid.
+(iii) Pivot rules. At q = 2e^(-2), both structural rules 'edge (u,v) minimizing |N(u) xor N(v)| (outside u, v)' and 'edge at a vertex of minimum positive degree, with the neighbour of smallest degree' always contain a good pivot (f(A) <= (1 - q^2/2) f(A2)) on all 32767 graphs on 6 vertices.
+
+C1381 (new, implies C1377). For every alternating GF(2) matrix A of rank 2r > 0, q -> log f(A,q) / log(1 - q^2/2) is non-increasing on (0,1]. Since g(1) = 1, C1381 gives C1377 and hence C1376. A possible proof: write f(A,q) = sum over s of P(|S| = s) E[2^(-rank(A_S)/2) | |S| = s], use that the conditional expectation is non-increasing in s (adding a vertex never lowers the rank) and a log-concavity or stochastic-order comparison with the matching case, where g is identically 1.
+
+Self-critique:
+1. Monotonicity in (ii) is checked on a grid of 20 points and on graphs of order <= 6 plus seven larger examples; between grid points and for larger orders it is a conjecture.
+2. The pivot rules in (iii) were tested at a single q; R506's inductive proof for orders <= 6 already covers that range, so (iii) adds evidence for a rule, not new cases.
+3. The proposed proof route for C1381 is a sketch; the matching case is the extremal one, which suggests a comparison argument but none is given.

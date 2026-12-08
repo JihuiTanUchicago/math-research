@@ -3548,3 +3548,6 @@ Topic check: R506 shows that, assuming the rank inequality C1377, the low-rank b
 
 ## Round 1464 (item 88 closed)
 Topic check: item 88 is closed: at k = Theta(log n) degree methods are impossible (F242), and at k = n^delta the quadratic case of C1373 is reduced to the random principal-submatrix rank inequality C1377, now proved for NF-certified matrices, for orders <= 6 and to second order in q (R507). Item 89 aims to prove C1377 in general and to take the first cubic step (C1380).
+
+## Round 1465 (item 89, round 1/10)
+Topic check: R508 finds that the normalized exponent g(q) decreases monotonically from e/r to exactly 1 at q = 1 on every tested graph, so C1377 would follow from the monotonicity statement C1381. Two simple pivot rules never failed on 6 vertices, giving a second candidate proof route.
