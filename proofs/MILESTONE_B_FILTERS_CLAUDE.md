@@ -15002,3 +15002,31 @@ The restricted bias decays like 0.88^R for these low-rank sums (each term surviv
 Scope: Sections 402 (R580 BIASED-SZ, KS-STAR), 403 (R581 CLIQUE-PACK, KS-GROW, ROW-ESCAPE), 404 (R582 LEADING-VARIABLE, JOIN-PATTERN), 405 (R583 MM-WITNESS). Twelve annotations '[Auditor note, run 121: ...]' were inserted after the subsections; no original text was changed or deleted.
 Verdict: second AI audit: no gap found in the proved statements. MINOR points (annotated in place): constant quoted for s = 5 in 402.4 (1.07e-4, not about 4e-4); CLIQUE-PACK needs j >= 3, the cases s = 4, 5 of KS-GROW use trivial packings; rate exp(-Omega(p^(s-2) w/s)) instead of exp(-Omega(p^(s-2) w)) inside KS-GROW (final statement unaffected); the sentence of 403.4 about a clique neighbourhood covers only H = K_(Delta+1) among connected H and is wrong as stated for disconnected H; 'constant size' in 405.3 (iii) should be O((log N)^(1/4)).
 Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (audit pass of run 121), audits/scripts/audit_r1537_r1540_star.py.
+
+
+## Section 412 (round 1547, item 97 round 3/10): a correlation lower bound for r3 and the null half of C1417 for pivot sums with rank-independent quadratics (R590, R3-CORR and PIVOT-SUM; F291; C1431)
+
+Status: PENDING AUDIT.
+
+### 412.1 Lemma R3-CORR (proved)
+If F = Phi(G_1, ..., G_c) with deg G_i <= 2, then |E(-1)^(F + a.G)| >= 2^(-c/2) for some a in F2^c. Proof: (-1)^Phi(g) = sum_a Phi^(a) (-1)^(a.g) with sum_a |Phi^(a)| <= 2^(c/2) (Cauchy-Schwarz and Parseval), so 1 = E (-1)^(2F) = sum_a Phi^(a) E(-1)^(F + a.G) <= 2^(c/2) max_a |E(-1)^(F + a.G)|. QED.
+Consequence: if |bias(F + q1)| <= beta for every polynomial q1 of degree <= 2, then r3(F) >= 2 log2(1/beta).
+
+### 412.2 Theorem PIVOT-SUM (proved)
+Let P = sum_(i <= R) x_(a_i) Q_i(y) + (terms of degree <= 2), with distinct pivot coordinates a_i, quadratic forms Q_i in the coordinates of a set Y disjoint from the pivots, and suppose every nonzero combination sum c_i Q_i has rank >= r (alternating rank). For any set S of coordinates, write F = P_S, I = {i : a_i in S}, m = |I|, and r' = min rank of a nonzero combination of the restrictions Q_i restricted to Y cap S (i in I). Then
+  max over quadratics q1 of |bias_unif(F + q1)| <= 2^(-m/2) + 2^(-r'/2),
+so r3(P_S) >= min(m, r') - 2 (using 2 log2(1/(2^(-a/2) + 2^(-b/2))) >= min(a, b) - 2).
+Proof. Write the pivot variables x in F2^I and y in F2^(Y cap S) (other coordinates of S enter only through terms of degree <= 2 and are absorbed). Any quadratic q1 has the form q_A(x) + sum_i x_(a_i) l_i(y) + q_Y(y) + (terms with other coordinates, absorbed similarly). Then F + q1 = q_A(x) + sum_i x_(a_i) lambda_i(y) + q_Y(y), lambda_i = Q_i + l_i restricted. For fixed y, E_x (-1)^(q_A(x) + lambda(y).x) has modulus 2^(-s) (2s = rank of q_A) if lambda(y) lies in a fixed affine subspace W of F2^I of codimension m - 2s, and is 0 otherwise (Dickson). So |bias(F + q1)| <= 2^(-s) P_y(lambda(y) in W). W is cut out by m - 2s independent linear conditions; by Fourier over these conditions, P_y(lambda(y) in W) <= 2^(-(m - 2s)) + max over nonzero combinations of |E_y (-1)^(sum c_i lambda_i(y))| <= 2^(-(m - 2s)) + 2^(-r'/2), since sum c_i lambda_i = (sum c_i Q_i) restricted + linear has rank >= r'. Hence |bias| <= 2^(-(m - s)) + 2^(-s - r'/2) <= 2^(-m/2) + 2^(-r'/2) (s <= m/2). QED.
+With S = all coordinates: min(R, r) - 2 <= r3(P) <= 2R + 1.
+Random restriction. Let S be q-random. The pivots in S and the set Y cap S are independent. m ~ Bin(R, q), so P(m < qR/2) <= e^(-qR/8). For each nonzero c in F2^I, the restricted combination is a q-random principal submatrix of a fixed alternating matrix of rank >= r, so by MIXED-PIVOT (R544) its rank/2 dominates Bin(r/2, q^2), and P(rank < q^2 r/2) <= e^(-q^2 r/16) (Chernoff). A union bound over at most 2^R combinations gives r' >= q^2 r/2 outside probability 2^R e^(-q^2 r/16). Therefore
+  P_S( r3(P_S) >= min(qR/2, q^2 r/2) - 2 ) >= 1 - e^(-qR/8) - 2^R e^(-q^2 r/16).
+For r >= C R/q^2 this is 1 - o(1) and the restricted r3 is a constant fraction of min(R, q r) times q: the null half of C1417 holds for pivot sums.
+
+### 412.3 C1431 (pivot decomposition)
+For a general cubic choose a random set A of pivot coordinates of density alpha. The monomials with exactly one coordinate in A form a pivot sum sum_(a in A) x_a Q_a; those with two or three coordinates in A form a remainder of density O(alpha^2) relative to the monomials meeting A. C1431: if r3(P) > R then, with probability bounded below over A, the pivot family {Q_a} restricted away from A has m >= c alpha R members whose nonzero combinations have rank >= c R, and the remainder can be absorbed (it is quadratic in x_A times linear, or cubic in x_A). With PIVOT-SUM (extended to tolerate the remainder) this would give the null half of C1417, and with R589, R585 and LOW-R3 the cubic case of C1373.
+
+### 412.4 Referee self-criticism
+1. PIVOT-SUM needs the strong hypothesis that every combination of the Q_i has high rank; generic cubics satisfy a version of it, but extracting such a family is C1431.
+2. The union bound over 2^R combinations forces r >= C R/q^2; a sharper argument (e.g. rank of a random restriction of a rank-independent family as a whole) would remove this.
+3. The remainder terms with two or three pivot coordinates are the real obstacle in C1431; the proof of PIVOT-SUM uses the absence of x_A-cubic terms in an essential way (the inner expectation over x must be of a quadratic).
+

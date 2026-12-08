@@ -3737,3 +3737,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1545 (topic check): cubic case of C1373. Biased-direction rank functionals are controlled by uniform ones (R588), so C1429 holds over full coordinates by the known U^3 inverse theorem. The SPLIT-PIVOT chain needs the partitioned version, a partial U^3 inverse along random complementary coordinate sets (C1430), which is now the single open structure statement on the null side.
 
 - Round 1546 (topic check): null side of the cubic case of C1373. Coupling plus Kaufman-Lovett shows it is equivalent to the statement that random restrictions of high-r3 cubics keep high r3 (null half of C1417, R589); the U^3 detour is unnecessary. Union arguments do not prove it (F290).
+
+- Round 1547 (topic check): null half of C1417 (cubic case of C1373). It is now proved for pivot sums sum x_(a_i) Q_i with rank-independent quadratics (R590), with restricted r3 of order min(qR, q^2 r). The general case needs a pivot decomposition statement (C1431); regularity-lemma routes do not track random restrictions (F291).

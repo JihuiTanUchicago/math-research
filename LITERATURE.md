@@ -981,3 +981,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1545: Bogolyubov lemma in F2^n (if |A| >= alpha 2^n then A + A + A + A contains a subspace of codimension <= alpha^(-2)), see B. Green, Finite field models in additive combinatorics, Surveys in Combinatorics 2005; U^3 inverse theorem over F2^n: B. Green and T. Tao, An inverse theorem for the Gowers U^3(G) norm, Proc. Edinburgh Math. Soc. 51 (2008), and A. Samorodnitsky, Low-degree tests at large distances, STOC 2007; Kaufman-Lovett FOCS 2008 as before.
 
 - Round 1546: no new external references.
+
+- Round 1547: no new external references (R590 uses Dickson normal form, Fourier expansion of Phi and MIXED-PIVOT).

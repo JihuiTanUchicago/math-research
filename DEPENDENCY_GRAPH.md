@@ -1063,3 +1063,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1544: R578-R586 -> R587 (item 96 summary, write-up Section 9)
 - Round 1545: Bogolyubov -> BIAS-COMPARE; BIAS-COMPARE + U^3 inverse (Green-Tao, Samorodnitsky) + Kaufman-Lovett -> R588 C1429-FULL; R586 + BIAS-COMPARE -> partial U^3 norm -> C1430 (F289)
 - Round 1546: COUPLING-D + Kaufman-Lovett -> R589 DIRECT-NULL; null side of cubic C1373 <=> C1417 (null half); C1430 superseded; F290
+- Round 1547: Fourier (R3-CORR) + Dickson + MIXED-PIVOT (R544) -> R590 PIVOT-SUM (null half of C1417 for pivot sums); C1431; F291
