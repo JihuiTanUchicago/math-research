@@ -3566,3 +3566,6 @@ Topic check: R512 gives the first unconditional bias bound for cubic GF(2) forms
 
 ## Round 1470 (item 89, round 6/10)
 Topic check: R513 shows that sparse polynomials, nearly constant under the null, have advantage bounded by their activation sum, which needs about (n/k)^2 monomials for constant advantage, while dense polynomials fall under the derivative-rank bound R512. The remaining question for C1373 is the dense, low-derivative-rank case (C1385).
+
+## Round 1471 (item 89, round 7/10)
+Topic check: R514 writes the advantage exactly as the correlation of (-1)^P with its planted response G_P and shows (F244) that bounds through the change Delta_K P alone cannot beat the flip probability. The cubic and general cases of C1373 now hinge on the self-correlation bound C1386.

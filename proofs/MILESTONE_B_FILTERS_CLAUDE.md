@@ -12474,3 +12474,26 @@ Self-critique:
 1. n = 6 is tiny; k = 3, 4 is not of the form n^delta in any meaningful sense, so the table shows the mechanism (sparse null, activation by the clique) rather than asymptotics.
 2. The activation bound is a union bound and loses heavily for dense forms (triangle parity at k = 4: Act 4.18 against P[flip] 0.15); it is only useful for sparse forms.
 3. C1385 is a heuristic dichotomy; its second half (dense, low derivative rank implies small advantage) has no proof route yet.
+
+
+## Section 332 (round 1471, item 89 round 7/10): the planted response function G gives the exact identity adv(P) = |E_X[(-1)^P G]|/2; at small n the advantage is 76-93% of the flip probability, so no expansion of Delta_K P alone can beat P[flip]; the remaining cancellation is the correlation of (-1)^P with its own response G (R514, RESPONSE; F244; C1386)
+
+Lemma RESPONSE (R514).
+(i) Identity. In the coupled product planted model let Delta_K P(x) = P(x OR 1_(E(K))) - P(x) and G(x) = E_K[(-1)^(Delta_K P(x))] - 1, a function with values in [-2, 0]. Then E_Y[(-1)^P] - E_X[(-1)^P] = E_X[(-1)^P(x) G(x)], so adv(P) = |E_X[(-1)^P G]|/2, while P[flip] = P[P(Y) != P(X)] = -E_X[G]/2. Hence adv(P) <= P[flip] <= Act(P) (R513), and adv(P) <= ||G||_2/2.
+(ii) Computation (experiments/s41/r1471_response.py, triangle parity, p = e^(-2); K_6 exact, K_7 with 300000 samples):
+| graph, k | adv | P[flip] | ||G||_2/2 | Act | adv/P[flip] |
+| K_6, 3 | 0.817 | 0.880 | 0.893 | 1.14 | 0.93 |
+| K_6, 4 | 0.123 | 0.150 | 0.232 | 4.18 | 0.82 |
+| K_7, 3 | 0.746 | 0.848 | 0.861 | 1.19 | 0.88 |
+| K_7, 4 | 0.159 | 0.204 | 0.274 | 4.28 | 0.78 |
+| K_7, 5 | 0.167 | 0.219 | 0.293 | 10.29 | 0.76 |
+At these sizes P is nearly constant under X, so adv is close to P[flip]; Act overestimates by a factor up to 50 for dense forms.
+
+F244 (recorded in FAILED_APPROACHES.md). Sharpening ACTIVATION by expanding Delta_K P over subsets of E(K) and bounding its bias: any bound that uses only Delta_K P (not its correlation with (-1)^P) is at least P[flip], which at small n is within 7-24% of adv and at large n can be close to 1/2 even when adv is tiny (dense high-rank P make Delta_K P nearly balanced). Lesson: the cancellation that makes adv small for dense polynomials lives in the correlation E_X[(-1)^P G], not in Delta_K P.
+
+C1386 (new, refines C1385). At k = n^delta, for every GF(2) polynomial P of degree d: |E_X[(-1)^P G_P]| <= eps, where G_P is the planted response of P. For sparse P this follows from P[flip] <= Act (R513); for dense P it requires showing that (-1)^P is nearly orthogonal to its own response, e.g. via the van der Corput identity of R511 applied to (-1)^P G_P.
+
+Self-critique:
+1. The K_7 values are Monte Carlo (standard error about 0.002 for adv), and all sizes are far from the k = n^delta regime.
+2. F244 records a limitation of a proof strategy, supported by small-n numbers and a heuristic for large n, not by a theorem.
+3. C1386 is a restatement of the advantage bound in correlation form; its value is that it isolates the self-correlation as the quantity to bound.

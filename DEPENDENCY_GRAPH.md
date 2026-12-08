@@ -987,3 +987,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1468: R510 -> R511 (INJECT: (REC) from an exact-weight injection, C1384; BIASED-VDC: cubic reduced to heterogeneous quadratic via h = x + x2).
 - Round 1469: R509 + R511 -> R512 (CUBIC-BOUND: heterogeneous good-matching bound; unconditional U^3-type cubic bias bound).
 - Round 1470: R512 -> R513 (ACTIVATION: sparse forms bounded by activation, dense forms by derivative ranks); C1385 dichotomy.
+- Round 1471: R513 -> R514 (RESPONSE: adv = |E_X[(-1)^P G]|/2); F244; C1385 -> C1386 (self-correlation).
