@@ -15375,3 +15375,35 @@ If w <= N/k^(2 + eps), LOCAL-QUAD (R598) gives adv <= k^(-eps) + eps_2(n). Other
 2. Very dense cubics (Delta of order N) are untouched (F296); the remaining cubic case of C1373 is exactly this regime.
 3. The small checks validate the rank-weight structure and the bias bound but do not test the planted-loss argument, which relies on the disjointness of witness triples.
 
+
+
+## Section 422 (round 1557, item 98 round 3/10): induced matchings bound the bias of any cubic; all 3-edge subgraph-count parities have planted advantage exp(-Omega(n - k)), the dense ones through F2 symmetric-function identities (R600, INDUCED-MATCHING and THREE-EDGE; F297)
+
+Status: PENDING AUDIT.
+
+### 422.1 Theorem INDUCED-MATCHING (proved)
+Let P have degree <= 3 and let m_1, ..., m_t be cubic monomials of P that are pairwise disjoint and such that no other cubic monomial of P lies inside F = m_1 cup ... cup m_t (an induced matching of the monomial hypergraph). Then for every lower-degree part,
+  |bias_p P| <= (1 - q^3/4)^t.
+Proof. Condition on the coordinates outside F (product measure: |bias_p P| <= E_(x outside F) |bias_p P(., x)|). For each value, P(., x) is a polynomial in the 3t coordinates of F whose cubic part is exactly m_1 + ... + m_t (monomials meeting the complement have lower degree after fixing), with arbitrary lower-degree terms. Its primal graph is a disjoint union of t triangles; one pivot per monomial gives t pivots pairwise at distance >= 3, so SPARSE-CUBIC (R598, with the amended PIVOT-BIAS) gives (1 - q^3/4)^t. QED.
+Planted. For polynomials in the edge variables one can choose the matching inside V - K (as a function of K), getting E_K |bias P_K| <= (1 - q^3/4)^(t_K) with t_K the induced matching size inside V - K; in general, each coordinate of E(K) meets at most one m_i, so t_K >= t - C(k,2).
+
+### 422.2 F2 identities for 3-edge subgraph counts (proved and checked)
+Over F2 on {0,1}^N (edge indicators), with E1 = number of edges, E2 = C(E1, 2), #P3 = sum_v C(d_v, 2):
+(a) e3 = e1 e2: e1 e2 = sum_i z_i sum_(j<k) z_j z_k = 3 e3 + 2 (sum over ordered pairs) = e3 (z_i^2 = z_i); equivalently C(w, 3) is odd iff the two lowest bits of w are 1 (Lucas).
+(b) e3(E) = #Tri + #Star3 + #P4 + #(P3+K2) + #3K2 (the five isomorphism types of 3-edge graphs).
+(c) #P3 E1 = #(P3+K2) + #Star3 + #Tri (mod 2): a pair (cherry, edge) with the edge disjoint from the cherry is a P3 + K2; with the edge sharing the cherry centre it is a 3-star, counted 3 times; closing the cherry it is a triangle, counted 3 times; extending a leaf it is a P4, counted twice; and the cherry with one of its own edges contributes 2.
+(d) Hence #3K2 = E1 E2 + E1 #P3 + #P4 (mod 2).
+Exact check (experiments/s41/r1557_patterns.py): 1200 random graphs on 5 to 8 vertices, 0 violations of (a), (c), (d).
+
+### 422.3 Corollary THREE-EDGE (proved)
+Each of the five 3-edge subgraph-count parities has planted advantage <= exp(-Omega(n - k)):
+- triangle, 3-star, P4: induced matchings formed by floor((n - k)/v) vertex-disjoint copies of the pattern inside V - K (v = 3, 4, 4): within the union the only copies of the pattern are the chosen ones (another copy would need an edge between different copies), so INDUCED-MATCHING applies with t of order n - k;
+- P3 + K2 = (Tri + Star3) + E1 #P3: DECOMP (R564) with one term L Q (L = E1, Q = #P3) gives adv <= 2 max adv(Tri + Star3 + quadratic); vertex-disjoint triangles form an induced matching for Tri + Star3 (a triangle vertex has degree 2 inside the union, so no 3-star appears);
+- 3K2 = P4 + E1 (E2 + #P3): DECOMP with one term and the P4 bound.
+The planted bound uses adv <= (|bias P| + E_K |bias P_K|)/2 and the same constructions inside V - K.
+
+### 422.4 Referee self-criticism
+1. The rate exp(-Omega(n - k)) is linear in n for patterns whose natural rate is probably exp(-Omega(n^2)).
+2. INDUCED-MATCHING strengthens INDUCED-FAMILY (R565) by including all lower-degree terms and the planted side, but it is still a local witness and fails for random dense cubics (F297).
+3. The identity method is specific to subgraph counts and needs a new identity for each pattern; for 4-edge and larger patterns the analogous reductions have not been worked out.
+

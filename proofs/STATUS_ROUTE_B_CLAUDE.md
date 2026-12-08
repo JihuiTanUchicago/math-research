@@ -3757,3 +3757,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1555 (topic check): cubic case of C1373. All polynomials of degree <= 3 whose cubic part has coordinate degree <= n^(1/2 - delta - eps) now have vanishing planted advantage (R598), by 3-separated pivots plus a local-quadratic fibre argument. The open cubic case is restricted to dense cubics, where the inheritance core is still needed.
 
 - Round 1556 (topic check): cubic case of C1373. Private pivots raise the coordinate-degree threshold to n^(2 - 4 delta - eps) with planted loss only C(k,2) (R599), so all moderately dense cubics are now settled unconditionally (pending audit). Only very dense cubics, where a coordinate meets a constant fraction of all monomials, remain.
+
+- Round 1557 (topic check): cubic case of C1373. Induced matchings give a direct planted bound for any cubic (R600), and with F2 symmetric-function identities all five 3-edge subgraph parities, including the very dense P_4, P_3 + K_2 and 3K_2, are settled. Remaining: dense cubics without induced matchings or such identities, for example random dense cubics.
