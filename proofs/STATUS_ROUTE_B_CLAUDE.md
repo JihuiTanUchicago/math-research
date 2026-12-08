@@ -3815,3 +3815,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1584 (topic check): item 100 closed. The 4-clique parity at exponent n^2 holds for every fixed p (pending audit of the chain), the 5-clique parity is blocked by intrinsic apex leakage, and the cubic case of C1373 is reduced to the inheritance statement C1458, whose sharp form C1459 is now proved for block-disjoint cubics at q <= 0.7.
 
 - Round 1585 (topic check): item 101 (c). The 4-clique parity bound exp(-c n^2) is now available as a single self-contained proof (proofs/S4_CHAIN_CLAUDE.md) with explicit conditioning and constants, depending only on the registered SPARSE-VDC and RANDOM-RANK lemmas.
+
+- Round 1586 (topic check): item 101 (a). R628 turns the inheritance statement C1458 into an exact biased analytic-rank question C1460; the obstacle is transferring uniform-measure control of determinantal varieties of slices to biased measures (F326).

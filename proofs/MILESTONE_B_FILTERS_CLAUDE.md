@@ -16455,3 +16455,26 @@ Three loosely stated points of the registry (ranges in R619, the order of Markov
 2. The constants are given only by their order of choice, not numerically; c(p) at p = e^-2 is extremely small.
 3. The document relies on R574 as registered; if R574 needs extra hypotheses in degree 4 (for example on the coupling for q = 2p), the theorem inherits them.
 
+
+
+## Section 451 (round 1586, item 101 round 2/10): BIASED-ARANK (R628); C1460; F326
+
+Status: PENDING AUDIT.
+
+### 451.1 Identity BIASED-ARANK (proved)
+Let T be the symmetric trilinear form of a cubic on N coordinates and S q-random. Draw S, then x, y uniform on F2^S and extend them by 0 to x1, y1 in F2^N. Per coordinate v, independently: v not in S (probability 1 - q) gives (x1_v, y1_v) = (0, 0); v in S gives a uniform pair. Hence the pairs (x1_v, y1_v) are iid with P(0,0) = 1 - 3q/4 and P(pair) = q/4 for each nonzero pair, and P(v in S | (x1_v, y1_v) = (0,0)) = theta = (q/4)/(1 - 3q/4), while v is in S surely if the pair is nonzero. The constraint for g in S is w_g := T(x1, y1, e_g) = 0, and w_g does not involve x1_g, y1_g (monomials have distinct coordinates). Therefore
+  E_S 2^(-arank_S(T)) = E_(x1,y1) [ prod_(v : pair = (0,0)) (1 - theta 1[w_v != 0]) prod_(v : pair != (0,0)) 1[w_v = 0] ]
+  <= P_(x1, y1)(w_v = 0 for all v in supp(x1) u supp(y1)).
+Exact check (experiments/s41/r1586_biased.py): 46 cases (N = 3..6, random cubics of density 1/2, q = 0.3, 0.7), full enumeration of S and of (x1, y1); equal in all.
+
+### 451.2 C1460 and the relation to C1458
+C1460: there is c(q) > 0 with P_(x1, y1)(T(x1, y1, e_v) = 0 for all v in supp(x1) u supp(y1)) <= 2^(-c(q) arank(T)) for every cubic. By 451.1, C1460 implies C1458 and hence (with LOW-R3) the cubic case of C1373. For the diagonal cubic both sides are explicit; for a single monomial on {1,2,3} the left side equals 1 - (probability that the supports cover two coordinates of the monomial and the pair product is 1), consistent with R624.
+
+### 451.3 F326
+The pivot argument proves the bilinear analogue but not C1460, because low-rank slices form a determinantal variety (F326).
+
+### 451.4 Referee self-criticism
+1. R628 is an exact rewriting; the difficulty of C1458 is unchanged.
+2. The upper bound in 451.1 drops the factors (1 - theta 1[w_v != 0]) from unselected coordinates, losing information that may be essential for sparse cubics.
+3. No progress on the overlapping-slice class requested by the plan; the round produced a reformulation and an obstacle.
+

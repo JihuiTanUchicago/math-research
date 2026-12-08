@@ -1102,3 +1102,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1583: R625 (adversarial search: diagonal cubics minimize arank^(q)/arank at N <= 7) -> C1459 (sharp form of C1458); WRITEUP Section 13
 - Round 1584: bordered-rank computation + additivity + matching lower bound -> R626 BLOCK-ARANK and C1459 for block-disjoint cubics (q <= 0.7); F324; item 100 closed (Section 449), item 101 opened
 - Round 1585: R574, R575, R605, R607, R612, R613, R615, R618, R619, R620, R622 (i) -> R627 (consolidated proof document proofs/S4_CHAIN_CLAUDE.md for C1420, s = 4)
+- Round 1586: R623 (i) + per-coordinate posterior computation -> R628 BIASED-ARANK; C1460 (biased analytic-rank inequality) -> C1458; F326 (pivot argument fails for trilinear forms: low-rank sets are varieties, not subspaces)
