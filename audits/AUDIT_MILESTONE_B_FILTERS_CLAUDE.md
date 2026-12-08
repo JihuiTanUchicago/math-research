@@ -4370,3 +4370,89 @@ Section 357: second AI audit: no gap found. C1393 and C1394 hold for all graphs 
 A later pass should look at: Sections 358 onward (R539 N = 9 exhaustive: how r1497_n9codes.c / r1496_n9.c generate the
 9-vertex classes; ONE-SWAP C1399, C1400; Section 360 girth-5 counterexamples, which decide the fate of C1394, C1398,
 C1400; Section 361 PIVOT-LP).
+
+## Audit pass 2026-12-08 (run 115): Sections 358 to 362.1 (rounds 1496 to 1500: R539 to R543, F255 to F259, C1399 to C1401)
+
+Audited commit of the proof file: 243b23d (before the auditor annotations of this run).
+Scope: read completely: Sections 358 to 362. Checked as proofs: Lemma 359.3, Lemma GIRTH5 (360.2), Lemma EXPAND and its
+Corollary (362.1), F255 (358.4), the reduction argument of 358.1. Data: only what is listed under Tests. NOT audited:
+exhaustive N = 9 runs (358.1, 359.1), rule tables (358.2), degree criterion (359.4), random table of 360.1, 360.4,
+all of 361 (weighted deficits, certificate table, LP), 362.2 to 362.4. These belong to the pure Schur route, which
+Section 363 supersedes; the conjectures C1394, C1399, C1400 they support are false (360.1).
+
+### Findings
+
+- 358.1 reduction: OK. Minimum-degree vertex deletion covers every 9-vertex graph. Run not reproduced.
+- 358.4 F255: OK by hand (five images for six configurations under R1 to R3).
+- 359.3: OK. Configuration at j = 1 iff a, b linearly independent over F2 (Schur complement a^T b + b^T a). The two
+  candidates in the case a = {p}, b = {q} are valid P1 images with different Z.
+- 360.1: OK. Counterexample confirmed from the definitions: N_bad = 132, P1 = 126, P2 = 40, c = 34 at (1, 2).
+- 360.2 GIRTH5: OK, (i), (ii), (iii) rederived; regular case n d (d - 1)(3 - d) / 2.
+- 360.3: OK for the three rows re-run. MINOR: seeds (n = 12: 3; n = 14, 16: 0; maximum degree 4) not in the text.
+- 362.1 EXPAND: OK. Coefficient algebra checked; uniformity of O(q^3) over finitely many pivots gives the Corollary.
+  Both F259 graphs have girth 5 and coefficients in {-1, -3}. MINOR: arguments of r1500_expand.py not recorded.
+
+### Tests
+
+    python3 audits/scripts/audit_r1496_r1500_girth5.py      (2 s)
+    (a) N=10 graph: degrees [4, 5, 4, 4, 4, 4, 5, 4, 4, 2] N_bad 132 P1 126 P2 40 c 34 P1+P2-N_bad 34
+        all (1,m): [(0, 0), (1, 0), (2, 34), (3, 184), (4, 116), (5, 8), (6, 0)] closed form agrees: True
+    (b) Petersen: P1,P2,N_bad,c = 60 0 60 0
+    (b) GIRTH5 formulas hold on 31 graphs: True ; graphs with c(1,2) < 0: 5
+    (c) j=1 configurations tested: 13325 minimum number of one-swap candidates: 2
+    (d) |E(B_e)| formula and coefficient 1-(d_u-2)(d_v-2) on 522 pivots of girth-5 graphs: True
+    (d) exact j=1 margin: q^0, q^1 coefficients 0 and q^2 coefficient |E|-1-|E(B_e)| on 295 pivots: True
+Author programs: python3 experiments/s41/r1498_n10cx.py (Nbad 132, P1 126; (1, 2, 34, 126, 40, 132));
+python3 experiments/s41/r1498_tpoly.py (j = 1: (2, -1), (2, -9), (2, -19); minima -0.0000, -0.0156, -0.1111).
+F259 graphs (lines 4, 9 of r1499_girth5_big.txt): girth 5; degrees 3 (8 vertices) and 4 (11); 3 (4) and 4 (16);
+1 - (d_u - 2)(d_v - 2) between -3 and -1 on every edge (ad hoc script, not kept).
+
+### Verdict
+
+Sections 358 to 362.1, hand lemmas: second AI audit: no gap found. The data of the pure Schur route were not reproduced.
+
+## Audit pass 2026-12-08 (run 115, second unit): Section 363 (round 1501: R544 MIXED-PIVOT, GOOD-EDGE, F260)
+
+Audited commit of the proof file: 243b23d. Scope: 363.1 to 363.5 line by line; 363.6 and F260 not re-run; 363.4 (ii),
+(iii) not rechecked (they quote R503 and R506, audited in run 111).
+
+### Findings
+
+- 363.2 GOOD-EDGE: OK. Rederived without R534. Case 1: a kernel vector with x_u = 1 expresses column u, then row u of
+  the column-deleted matrix, through the others, so deleting u keeps the rank; deleting v costs at most 2. Case 2:
+  A_(V') invertible; (A M)_uu = 1 gives a neighbour v with M_uv = 1; Jacobi: det A_(V' - u - v) = det A_(V') det M_({u,v})
+  = M_uv^2 = 1. Isolated vertices do not change ranks.
+- 363.3 MIXED-PIVOT: OK. (a) Schur complement entries depend only on x, y, u, v, so it commutes with restriction to
+  S containing u, v; B alternating (B_xx = 2 A_xu A_xv = 0) of rank 2r - 2. (b) only monotonicity of the rank under
+  principal submatrices. S' is q-random conditionally on D and on its complement. Binomial tail recursion and
+  monotonicity in the number of trials are standard. Induction on |V| well founded.
+- 363.4 (i): OK (decreasing function of a stochastically larger variable). (iv) and 363.5: remarks.
+- No hypothesis is used that is not proved in the section; R534 is not needed.
+
+### Tests
+
+    gcc -O2 -o mp audits/scripts/audit_r1501_mixed_pivot.c
+    ./mp exh 4 100 ; ./mp exh 5 100 ; ./mp exh 6 100 ; ./mp exh 7 100      (N = 7: about 6 minutes)
+    N=4 D=100 graphs=64 positive_rank=63 no_good_edge=0 schur_fail=0 domination_fail=0 equality_cases=3663
+    N=5 D=100 graphs=1024 positive_rank=1023 no_good_edge=0 schur_fail=0 domination_fail=0 equality_cases=16335
+    N=6 D=100 graphs=32768 positive_rank=32767 no_good_edge=0 schur_fail=0 domination_fail=0 equality_cases=1425402
+    N=7 D=100 graphs=2097152 positive_rank=2097151 no_good_edge=0 schur_fail=0 domination_fail=0 equality_cases=9754668
+    ./mp rnd 12 20 3000 1 30 ; ./mp rnd 12 20 3000 2 12 ; ./mp rnd 14 10 500 3 20
+    N=12 D=20 graphs=3000 positive_rank=3000 no_good_edge=0 schur_fail=0 domination_fail=0 equality_cases=18183
+    N=12 D=20 graphs=3000 positive_rank=3000 no_good_edge=0 schur_fail=0 domination_fail=0 equality_cases=14155
+    N=14 D=10 graphs=500 positive_rank=500 no_good_edge=0 schur_fail=0 domination_fail=0 equality_cases=945
+    ./mp edges 19 D $(sed -n 4p experiments/s41/r1499_girth5_big.txt), ./mp edges 20 D $(sed -n 9p ...), D = 8 and 10:
+    N=19 D=8 graphs=1 positive_rank=1 no_good_edge=0 schur_fail=0 domination_fail=0 equality_cases=0   (same for D = 10)
+    N=20 D=8 graphs=1 positive_rank=1 no_good_edge=0 schur_fail=0 domination_fail=0 equality_cases=0   (same for D = 10)
+The program checks, per graph: existence of a good edge; for every edge, that B is symmetric with zero diagonal and
+rank 2r - 2 and (for N <= 9, or at the good edge) rank(A_S) = 2 + rank(B_(S - u - v)) for all S containing u, v; and
+P(X_A >= j) >= P(Bin(r, q^2) >= j) at q = k/D in exact 128-bit integer arithmetic. The first four runs were made
+with the first version of the program (tables for N <= 14); the edges mode was added afterwards and exh 5, rnd 12
+re-run with identical output.
+
+### Verdict
+
+Section 363 (R544): second AI audit: no gap found. C1382 (hence C1377, C1376 through R503) is supported by a complete
+short proof; this is the first unconditional general statement of the quadratic chain and deserves a human reader.
+A later pass should look at: Section 364 (QUAD-THM assembles R503, R506, R544: check the constants of the repaired
+R506 against the assembled statement), 365 (F262, K_6 triangle parity), 366 CUBIC-REDUCE (proved lemma), 368 SHIFT.
