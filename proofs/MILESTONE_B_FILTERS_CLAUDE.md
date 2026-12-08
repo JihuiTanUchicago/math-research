@@ -13999,7 +13999,7 @@ Call F = {m_1, ..., m_t} an induced family of the cubic P if the m_l are pairwis
 Proof. For each such l choose distinct i_l, j_l in m_l cap supp h and let k_l be the third vertex. (M_h)_(j_l, k_l) = sum_i h_i c_(i j_l k_l) = h_(i_l) = 1 by (a), and (M_h)_(j_l, k_l') = 0 for l != l' by (b). So the rows j_l (all in supp h) restricted to the columns k_l form an identity matrix. QED.
 Since the members are disjoint, the events |m_l cap supp h| >= 2 are independent with probability q_2 = 3 s^2 (1 - s) + s^3, so with CUBIC-BIAS (R564)
   |E_p[(-1)^P]|^2 <= E (1 - pi_0)^(Bin(t, q_2)/2) = (1 - q_2 (1 - (1 - pi_0)^(1/2)))^t.
-At p = e^(-2): q_2 = 0.1391, base 0.99672, i.e. |bias|^2 <= exp(-0.00329 t). In the planted setting (PLANT-BIAS) setting the variables of E(K) to 1 destroys at most C(k,2) members (they are disjoint), so the same bound holds for P_K with t - C(k,2) (conditions (a), (b) persist, since monomials only disappear or lose a variable that is set to 1, which turns them into quadratic terms not affecting M_h).
+At p = e^(-2): q_2 = 0.1387, base 0.99672, i.e. |bias|^2 <= exp(-0.00329 t). In the planted setting (PLANT-BIAS) setting the variables of E(K) to 1 destroys at most C(k,2) members (they are disjoint), so the same bound holds for P_K with t - C(k,2) (conditions (a), (b) persist, since monomials only disappear or lose a variable that is set to 1, which turns them into quadratic terms not affecting M_h).
 Check (experiments/s41/r1522_struct.py): 300 random cubics on 40 coordinates with random h, 0 violations of the rank bound.
 
 ### 386.2 Conjecture C1414 (induced-family structure)
