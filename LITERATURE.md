@@ -821,3 +821,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1465: no new references.
 
 - Round 1466: no new references.
+
+- Round 1467: standard fact used: stochastic order is preserved under independent sums and mixtures (coupling characterization).

@@ -3554,3 +3554,6 @@ Topic check: R508 finds that the normalized exponent g(q) decreases monotonicall
 
 ## Round 1466 (item 89, round 2/10)
 Topic check: R509 proves C1377 whenever the matrix has a good perfect matching, via the pointwise coupling of rank(A_S)/2 with Bin(r, q^2), the matching case. The general statement is now the stochastic domination C1382, which holds on every tested graph including those without a good matching.
+
+## Round 1467 (item 89, round 3/10)
+Topic check: R510 replaces the pointwise pivot inequality by a distributional recursion that transfers Bin(r-1,q^2)-domination from the Schur complement, so the whole quadratic chain C1376-C1382 now rests on C1383, the existence of one recursion-good pivot. Every tested matrix has such a pivot, and almost all pivots qualify.

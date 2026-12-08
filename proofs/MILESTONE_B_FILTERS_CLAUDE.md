@@ -12409,3 +12409,18 @@ Self-critique:
 1. The coincidence of the counts 29275 (good matching) and 29275 (NF certificate) was observed, not proved; the two notions may be equivalent on small graphs.
 2. Domination is stronger than C1377 and was only checked on a grid of q values; it is the natural statement but needs proof for non-good-matching graphs.
 3. The cubic step C1380 of item 89 has not been started.
+
+
+## Section 328 (round 1467, item 89 round 3/10): a distributional pivot recursion reduces C1382 to the existence of one good pivot per matrix; every graph on 6 vertices has one (99% of all pivots work), and all pivots of the 3x4 grid work although it has no good matching (R510, RECURSE; C1383)
+
+Lemma RECURSE (R510).
+(i) Recursion implies domination. Let X_A = rank(A_S)/2 for a q-random S. Suppose a pivot pair (u,v) of A, with symplectic complement A2 on the other vertices, satisfies (REC): P[X_A >= j] >= q^2 P[X_(A2) >= j-1] + (1 - q^2) P[X_(A2) >= j] for all j. If X_(A2) dominates Bin(r-1, q^2), then the right side is at least P[B + Bin(r-1,q^2) >= j] with B ~ Bernoulli(q^2) independent, i.e. P[Bin(r, q^2) >= j], because mixtures of the form q^2 shift + (1 - q^2) identity preserve stochastic order. By induction on r, if every nonzero alternating matrix has a pivot satisfying (REC), then C1382 holds, hence C1377 and C1376.
+(ii) (REC) holds pointwise for no-fill pivots (R504), where rank(A_(S0)) >= rank(A2_(S0)) for all S0, and for the pairs of a good matching (R509); it is a distributional weakening that tolerates the bad S0 of R503 (ii).
+(iii) Computation (experiments/s41/r1467_recur.py; exact, q-grid 0.05-0.95, all j). On all 32767 graphs with 6 vertices every graph has a pivot satisfying (REC); only 2430 of 245760 (graph, pivot) pairs fail. On the 3x4 grid (no good matching, no NF certificate) all 17 pivots satisfy (REC); on two G(10, 0.4) graphs 18/22 and 25/25 pivots do (the second has no good matching).
+
+C1383 (new, implies C1382, C1377, C1376). Every nonzero alternating GF(2) matrix has a pivot pair (u,v) satisfying (REC) for all q in [0,1]. Evidence suggests that most pivots work; a proof could identify a pivot (e.g. by the rules of R508 (iii)) for which the bad sets S0 (rank(A_(S0)) = rank(A2_(S0)) - 2) are always compensated by sets where adding u or v raises the rank by 2 more than needed.
+
+Self-critique:
+1. (REC) was checked on a 19-point q-grid; for the induction it must hold for all q, and the margins near q = 0 and q = 1 were not examined separately.
+2. The induction in (i) needs the pivot property for every Schur complement arising along the way, which is covered by C1383 for all orders but was only verified up to order 6 and on three larger graphs.
+3. The cubic step C1380 is still not started; item 89 has spent three rounds on the quadratic rank inequality.

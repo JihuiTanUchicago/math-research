@@ -983,3 +983,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1464: R503-R506 -> R507 (SMALL-Q: C1377 to second order in q); item 88 closed; item 89 (C1377 general, cubic GF(2) forms) opened.
 - Round 1465: R507 -> R508 (INTERP: g decreasing from e/r to 1); C1381 (monotonicity) implies C1377.
 - Round 1466: R505 + R508 -> R509 (DOMINATE: good matching gives Bin(r,q^2) domination and C1377); C1382 (domination in general) implies C1377.
+- Round 1467: R509 -> R510 (RECURSE: distributional pivot recursion; C1382 follows from C1383).
