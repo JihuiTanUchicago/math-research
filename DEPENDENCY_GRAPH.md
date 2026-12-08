@@ -978,3 +978,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1459: R501 -> R502 (WITNESS: (1-2p^2)^t bias bound; evidence for the rank bound C1376); C1375 reduced to C1376 plus a middle-rank gap.
 - Round 1460: R502 -> R503 (COUPLING: C1376 follows from C1377, a random principal-submatrix rank inequality; local pivot facts); C1377 opened.
 - Round 1461: R503 -> R504 (NO-FILL: C1377 proved for the NF class; exhaustive for N <= 6); C1377 reduced to C1378 (non-NF matrices).
+- Round 1462: R504 -> R505 (CERTIFY: monotonicity of f, reduction to nonsingular matrices, NF certificates); C1378 reduced to C1379.

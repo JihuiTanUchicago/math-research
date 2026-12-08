@@ -12295,3 +12295,19 @@ Self-critique:
 1. The exhaustive check is over labelled graphs on at most 6 vertices; behaviour at large N with structured non-NF graphs (expanders, long cycles) was not tested.
 2. (ii) covers the quadratic forms whose interaction graphs are NF; the quadratic forms arising from AC0[parity] approximations have no reason to be NF.
 3. C1376 still leaves the middle-rank gap of Section 320 and only the quadratic case of C1373.
+
+
+## Section 323 (round 1462, item 88 round 8/10): f is monotone under principal submatrices, so C1377 reduces to nonsingular matrices and is certified by any NF nonsingular principal submatrix of full rank; this covers all graphs on <= 5 vertices, 89% on 6, all cycles, the 3x3 grid and Petersen; non-NF families sit far below the target (R505, CERTIFY; C1379)
+
+Lemma CERTIFY (R505).
+(i) Monotonicity. For every vertex set W, f(A) <= f(A_W): rank(A_S) >= rank(A_(S cap W)) and S cap W is a q-random subset of W.
+(ii) Reduction. Alternating matrices have rank equal to the largest order of a nonsingular principal submatrix (standard for symmetric and skew matrices). Taking W with |W| = rank(A) and A_W nonsingular, f(A) <= f(A_W) and rank(A_W) = rank(A), so C1377 for nonsingular matrices implies C1377 in general.
+(iii) Certificate. If such a W can be chosen with A_W in the NF class (R504), then f(A) <= (1 - q^2/2)^(rank(A)/2), i.e. C1376 holds for every quadratic form with interaction matrix A. Examples: cycles C_n (W = a path on rank(A) vertices, a forest: rank n-1 for odd n, n-2 for even n), and any graph with an induced perfect matching on a set of rank(A) vertices.
+(iv) Computation (experiments/s41/r1462_reduce.py, q = 2e^(-2)). Certified graphs: 63/63 on 4 vertices (NF alone 60/63), 1023/1023 on 5 (NF 851), 29275/32767 on 6 (NF 21768). Exact f against (1 - q^2/2)^(rank/2) for non-NF families: cycles C4-C12 ratios 0.924 to 0.841 (all certified); 3x3 grid 0.822 (certified); Petersen 0.762 (certified); 3x4 grid (rank 12, nonsingular, not certified) 0.817; four random 3-regular graphs on 12 vertices 0.758-0.789 (one nonsingular, not certified). Non-NF structure only makes f smaller; the bound is tight only for matchings.
+
+C1379 (new, remaining case of C1377): nonsingular alternating matrices with no NF nonsingular principal submatrix of full rank (first examples among graphs on 6 vertices; the 3x4 grid; a random 3-regular graph on 12 vertices). Expected: these are dense enough that f is far below the target; a proof could use (ii) with a weighted pivot, or the nullity theorem nullity(A_S) = nullity((A^(-1))_(complement of S)) for nonsingular A.
+
+Self-critique:
+1. The non-certified cases are exactly those where the proof is still missing, and the numerical margin (ratio about 0.8) is evidence, not proof.
+2. 'Rank equals the largest nonsingular principal order' was used for alternating matrices over GF(2) as a standard fact without a proof in this file.
+3. The middle-rank gap of Section 320 and degree >= 3 are untouched by this round.

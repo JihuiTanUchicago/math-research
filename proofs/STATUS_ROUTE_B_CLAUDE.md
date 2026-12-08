@@ -3539,3 +3539,6 @@ Topic check: R503 reduces the p-biased rank-bias conjecture C1376 to a combinato
 
 ## Round 1461 (item 88, round 7/10)
 Topic check: R504 proves the p-biased rank-bias bound C1376 for all quadratic forms whose interaction graphs admit a no-fill pivot sequence (forests, complete graphs, inner products) and verifies it on every graph with at most 6 vertices. The remaining quadratic case is non-NF graphs (C1378), after which the middle-rank gap and degree >= 3 remain for C1373.
+
+## Round 1462 (item 88, round 8/10)
+Topic check: R505 shows f is monotone under principal submatrices, reducing the rank inequality to nonsingular matrices and certifying it whenever a full-rank NF principal submatrix exists (all cycles, small graphs, Petersen). Only nonsingular matrices without such a certificate remain (C1379), and all computed ones lie well below the bound.

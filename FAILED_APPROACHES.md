@@ -1545,3 +1545,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 
 ## Note (round 1461): no F-entry; the exhaustive search over all graphs with at most 6 vertices found no counterexample to C1377 and no graph without a good pivot. Section 322.
+
+
+## Note (round 1462): no F-entry; the weaker-constant route (c) was not needed for the tested families, since every non-NF family computed lies far below the target (ratios 0.76-0.92). Section 323.
