@@ -16680,3 +16680,46 @@ proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 14, summarizes R626-R635, F324-
 2. The simulated object is the null flattening with S-masks; the planted version is not simulated.
 3. Section 14 restates conditional results; the s = 4 and s = 5 theorems stand or fall with the audits of the two proof documents and of R574.
 
+
+
+## Section 459 (round 1594, item 101 round 10/10): item 101 summary; APEX-FACTOR (R636); C1465
+
+Status: PENDING AUDIT.
+
+### 459.1 Summary of item 101 (rounds 1585-1594)
+| Round | Result |
+|---|---|
+| 1584-1585 | R626 BLOCK-ARANK, C1459 for block-disjoint cubics; R627 proofs/S4_CHAIN_CLAUDE.md (s = 4, every p, null and planted) |
+| 1586 | R628 BIASED-ARANK; C1458 reduced to C1460; F326 |
+| 1587-1590 | R629 APEX-ROW, R630 ROW-LINEAR TRIANGLE, R631 ROW-SPAN, R632 proofs/S5_CHAIN_CLAUDE.md (s = 5, every p, null and planted); F327-F330 |
+| 1591-1592 | R633 DET-FORM, F331 two-apex leakage, R634 APEX-PAIR, F332 global dual conditions; C1463, C1464 |
+| 1593 | R635 end-to-end Monte Carlo for s = 5 (rank/m^2 about 0.19 at m = 10); write-up Section 14 |
+| 1594 | R636 APEX-FACTOR; C1464 reduced to C1465 |
+Open after item 101: C1458/C1460 (cubic), C1465 (s = 6), C1463 (general s), audits of the two proof documents.
+
+### 459.2 APEX-FACTOR (R636)
+Setting of R634: rows (a, c) in A1 x C, columns (b, d) in B x D, apex pairs (x0, g) in A2 x E, and W_(x0 g)[(a,c),(b,d)] = G_L[a,x0] G_R[c,g] G_L[b,x0] G_R[d,g] G_L[a,b] G_R[c,d] K_(x0 g)(a,b,c,d).
+Claim. Condition on all randomness except nA(x0) = G_L[A1, x0] and nB(x0) = G_L[B, x0] (x0 in A2), and assume K does not depend on these bits. Then at p = 1/2
+P(x^T W_(x0 g) y = 0 for all (x0, g) | rest) = prod over x0 of 2^(-arank(T^x0)),
+T^x0[a,b,g] = G_L[a,b] sum over (c,d) of x[a,c] y[b,d] G_R[c,g] G_R[d,g] G_R[c,d] K_(x0 g)(a,b,c,d).
+Proof. x^T W_(x0 g) y = sum over (a,b) of nA(x0)_a nB(x0)_b T^x0[a,b,g]. For fixed x0 the event that this vanishes for every g in E is the event T^x0(nA, nB, .) = 0 with nA, nB independent and uniform, whose probability is 2^(-arank(T^x0)) by the definition of analytic rank (2^(-arank T) = P_(u,v)(T(u,v,.) = 0)). The pairs (nA(x0), nB(x0)) are independent across x0 and the tensors T^x0 are fixed by the conditioning, so the events are independent and the probabilities multiply. For p different from 1/2 replace arank by the biased analytic rank of R628. QED.
+Consequence. Combined with AFFINE-EXP-MOMENT (R622) and APEX-PAIR (R634), C1464 follows from
+C1465: P_(x,y,G,h)(arank(T^x0) < c m for a positive fraction of x0) <= exp(-c m^2).
+When K does not depend on x0 all T^x0 coincide and C1465 is a single tail bound for arank(T).
+
+### 459.3 Checks (experiments/s41/r1594_apexfactor.py)
+Exact: |A1| = |B| = 3, |C| = |D| = |A2| = |E| = 2, random x, y, G, K; enumeration over all 2^12 values of G_L[A1 u B, A2] equals the product formula (5 seeds; values 0.5625, 1, 1, 1, 0.75).
+Computation (K = 1, x, y uniform, p = 1/2, exact arank by enumeration over u):
+| m | samples | mean arank | min arank | mean arank / m |
+|---|---|---|---|---|
+| 4 | 6 | 0.94 | 0 | 0.24 |
+| 6 | 6 | 3.15 | 2.52 | 0.53 |
+| 8 | 6 | 5.46 | 4.78 | 0.68 |
+| 10 | 3 | 7.41 | 7.15 | 0.74 |
+The analytic rank is linear in m with a stable minimum, consistent with C1465; the product over |A2| = m apices then gives exp(-0.5 m^2) at m = 10.
+
+### 459.4 Referee self-criticism
+1. The hypothesis that K does not depend on the apex bits G_L[A1 u B, A2] must be checked against the exact 6 x 6 cofactor of R634; if the cofactor contains these bits, the factorization holds only after a further conditioning that may cost the independence across x0.
+2. The numerics use K = 1 and uniform x, y; the real K is a determinant in h-bits and may lower the rank on structured (x, y).
+3. C1465 is a tail bound at scale exp(-c m^2) for an object of dimension m^2; the simulations only show typical behavior and say nothing about the tail.
+

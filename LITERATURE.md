@@ -1075,3 +1075,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1592: no new external references.
 
 - Round 1593: no new external references.
+
+- Round 1594: no new external references (analytic rank as in R623/R628; pequalnp clone unchanged at 4db4bf9).

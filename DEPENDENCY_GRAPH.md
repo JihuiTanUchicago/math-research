@@ -1110,3 +1110,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1591: multilinear derivative coefficient = permanent = det over F2 -> R633 DET-FORM; s = 6 flattening (two apices); F331 (off-block bits leak through the second apex); C1463 restated
 - Round 1592: part types + DET-FORM cofactor -> R634 APEX-PAIR (bits on A2 x E enter through one apex pair); AFFINE-EXP-MOMENT -> global dual conditions; F332 (no factorization); C1464 (apex-pair dual count)
 - Round 1593: R635 (end-to-end Monte Carlo for s = 5, consistent with R632); WRITEUP Section 14
+- Round 1594: R636 (APEX-FACTOR) <- R622, R628, R634; C1464 <- C1465 (analytic rank of the apex tensor T^x0)

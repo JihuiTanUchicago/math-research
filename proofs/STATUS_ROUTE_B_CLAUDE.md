@@ -3831,3 +3831,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1592 (topic check): item 101 (b2). For s = 6 the bits on the apex part give a clean affine family (R634) but global dual conditions (F332); C1464 is the remaining step for the 6-clique parity.
 
 - Round 1593 (topic check): item 101 (d). The write-up now covers the s = 5 chain and the s = 6 analysis (Section 14), and an end-to-end simulation of the 5-clique flattening shows the predicted m^2 rank scaling beginning at m = 8.
+
+- Round 1594 (topic check): item 101 closed with the s = 4 and s = 5 clique parities proved (pending audit) and s = 6 reduced, by APEX-FACTOR (R636), to an analytic-rank bound for a single 3-tensor (C1465). Item 102 targets C1465/C1464 and general s, the cubic C1458/C1460, and audit support; this stays the highest-value line because it is the only route in the archive giving exp(-c n^2) bias for growing clique degree.
