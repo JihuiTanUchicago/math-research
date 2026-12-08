@@ -1453,3 +1453,7 @@ Audit run 105: it ignored the positive errors of plucking; with Erdős-Rado pluc
 
 ## Note (round 1435): testing C1356 on vertex-local detectors
 For vertex-local detectors C1356 holds trivially (R478) and the circuits are large by counting, so these tests carry no information about small circuits; the content of C1356 is in gates mixing vertex sets (C1357). Section 296.
+
+
+## Note (round 1436): searching for a mixing counterexample to C1357
+In the hub detector and the OR-chains, mixing gates are either above the discard level (empty approximators) or leaf-like ORs on in X; no mixing circuit with constant advantage and mixing contribution above 1/4 was found. Section 297; R479.

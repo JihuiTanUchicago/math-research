@@ -1007,6 +1007,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - C1356 (new, round 1433, refines C1355): E_K[sum over gates g of the E(K)-certificate T(K) of P[D_g(X) = 1]] <= 1/2 for approximated circuits of size n^(O(log n)) detecting with constant advantage; with R464, R474-R476 gives S >= n^(0.44 k - o(k)) at k = ln n (conditional also on R466, R473 hypotheses). Section 294.
 - Item 85 closed (round 1434): conditional chain R477 gives S >= n^(c sqrt k) at k = ln n under H1-H6 (H3: local false positives; H4: exact cores, extensions; H5: C1355; H6: C1356); n^(0.44 k) needs a robust-sunflower bound (audit run 105). Section 295.
 - C1357 (new, round 1435, refines C1356): E_K[sum q_g over T(K)] <= 1/2 + mixing-gate contribution; conjecture: mixing contribution <= 1/4 for detectors of size n^(O(log n)) with P[C(X) = 1] <= 1 - beta. Vertex-local case proved (R478). Section 296.
+- C1358 (new, round 1436, refines C1357): for detectors of size n^(O(log n)) with P[C(X) = 1] <= 1 - beta, most certificates T(K) contain a vertex-local branch with union > L2, giving share >= 1 - 3p^2 - n^(-Omega(1)); violating circuits must mix at every level below L2. Section 297.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

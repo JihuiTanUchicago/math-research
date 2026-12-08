@@ -3461,3 +3461,6 @@ Topic check: item 85 assembled a conditional planted-clique lower bound for mono
 
 ## Round 1435 (item 86, round 1/10)
 Topic check: for detectors whose gates each look at one fixed vertex set, the null-side error hypothesis holds with a wide margin and plucking never occurs (R478), but such detectors are huge by simple counting. The hypothesis has content only for gates that mix different vertex sets, which is exactly how small circuits would share work (C1357).
+
+## Round 1436 (item 86, round 2/10)
+Topic check: gates that mix different vertex sets do no harm to the Razborov count once they are above the size where the approximation discards, and one branch of the certificate staying inside a single vertex set up to that size already guarantees an expensive error with probability about 0.94 (R479). A small circuit escaping this would have to mix at every level below that size (C1358).

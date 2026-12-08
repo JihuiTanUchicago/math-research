@@ -11693,3 +11693,34 @@ Self-critique:
 1. The positive-error part (b) of item 86 is trivial here only because vertex-local trees never pluck; for mixing gates plucking is essential and was not priced.
 2. (iv) shows vertex-local detectors are large by counting, so (iii) verifies C1356 only on circuits that need no lower-bound argument.
 3. C1357's 'mixing-gate contribution <= 1/4' is a placeholder conjecture without a mechanism yet.
+
+
+## Section 297 (round 1436, item 86 round 2/10): Lemma MIX0: mixing gates above the discard level carry no terms and no errors; the share is driven by any single branch whose union exceeds L2; the hub detector keeps share >= 0.94 at p = 0.14 (R479, C1358)
+
+Lemma MIX0 (R479, proved).
+(i) A mixing gate (OR over gates local to different vertex sets) whose inputs' approximators are empty has an empty approximator, D_g = 0 identically, no null-side error rate and no plucking. Hence mixing gates contribute to E_K[sum q_g] and to positive errors only at levels where their terms have at most L2 vertices, i.e. below the first discarded unions (leaf-like levels, handled by CAND, R475).
+(ii) Branch principle. If T(K) contains a subtree local to a vertex set inside K whose leaf union exceeds L2, that subtree contains a first discarded union inside K whose X-side probability is p^|E(H)| (R476 (i)) and whose small-error probability is the R474 quantity; errors elsewhere on the tree (X-side errors at mixing gates included) do not remove it. So P[no Razborov-size error on T(K)] <= min over such branches of P[small] + p^|E(H)|, and if the branches use edge-disjoint H's, the product of their small-error probabilities.
+(iii) Terms of size 2 (edge leaves): a new vertex of degree 1 in H is uncovered with probability p, so P[small] is about p (instead of 3p^2 for triangle leaves).
+
+Computation (experiments/s41/r1436_hub.py). Hub detector: C = OR over (k-1)-sets W of AND(triangle structure on W, OR over v not in W of AND over w in W of the edge vw); the OR over v is a mixing gate (shared across all k-sets containing W). On T(K) with K = W* + v*, the mixing OR and everything above the discard level have empty approximators; the two kinds of first discarded unions are the W-branch (triangle leaves, worst case 3p^2, R474) and the star branch (edge leaves, exact inclusion-exclusion):
+
+| L2 | p | star branch P[small] | triangle branch 3p^2 | share >= 1 - min |
+|---|---|---|---|---|
+| 3 | 0.43 | 0.561 | 0.555 | 0.445 |
+| 4 | 0.34 | 0.409 | 0.347 | 0.653 |
+| 6 | 0.24 | 0.243 | 0.173 | 0.827 |
+| 8 | 0.14 | 0.140 | 0.059 | 0.941 |
+| 10 | 0.14 | 0.140 | 0.059 | 0.941 |
+
+(20 rows in the script output.) The star branch alone tends to share 1 - p (about 0.86); the triangle branch gives 1 - 3p^2; since the two branches use edge-disjoint H's the true small probability is at most their product (about 0.008 at p = 0.14).
+
+Answer to task (1)/(2). In the mixing constructions tried (hub detector, and the OR-chains of Sections 288-289), mixing gates either sit above the discard level (no terms, no errors, R479 (i)) or are leaf-like ORs of many small terms (on in X with overwhelming probability, R475). No mixing circuit with constant advantage and mixing contribution above 1/4 was found; the hub detector has share >= 0.94 at p = 0.14 because its W-branch is vertex-local.
+
+C1358 (refines C1357). For detectors of size n^(O(log n)) with P[C(X) = 1] <= 1 - beta, for most K the E(K)-certificate T(K) contains a vertex-local branch (gates local to subsets of K) whose leaf union exceeds L2; then the Razborov share is at least 1 - 3p^2 - n^(-Omega(1)) regardless of the mixing gates. A circuit violating C1358 must mix vertex sets at every level between the leaves and size L2, so all its gates of term size <= L2 are leaf-like ORs over many sets, which R475 makes on in X.
+
+Bearing on P vs NP. Structural: mixing (the feature that lets small circuits share work across k-sets) is harmless for the Razborov count as long as some branch of the certificate stays inside one vertex set up to size L2; a small circuit would have to mix at every level below L2, and at those levels mixing gates are leaf-like and already on in the null graph.
+
+Self-critique:
+1. The hub detector has size about C(n,k-1) n, so it is again a large circuit; no small mixing circuit was tested.
+2. C1358's alternative (mixing at every level below L2) is argued only qualitatively; mixing gates at intermediate term sizes 3..L2 that are not leaf-like ORs are not covered by R475.
+3. The product bound in (ii) needs edge-disjoint branches; overlapping branches were not analysed.
