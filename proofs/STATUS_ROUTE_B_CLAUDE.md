@@ -3669,3 +3669,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1511 (topic check): on the cubic null-bias part of the bias chain behind C1373. The j = 1 product bound is now established for nu <= 2 (R554, exhaustive), and the obstacle for a general induction is explicit (F270).
 
 - Round 1512 (topic check): on the cubic null-bias part of the bias chain behind C1373. Domination by Bin(nu, s^3) fails at j = 2 (F271), so the target becomes the bias inequality C1409, which survives adversarial search at nu = 2, 3; its j = 1 part is proved for nu <= 2.
+
+- Round 1513 (topic check): on the cubic null-bias part of the bias chain behind C1373. The bias form C1409 holds exhaustively at nu = 2 (R556), giving the cubic null bias for cubics with at most two disjoint monomials; the general case needs a charging argument using off-D surplus.

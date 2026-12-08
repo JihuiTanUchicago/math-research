@@ -1084,6 +1084,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1510: R553: the j = 1 product bound is the pure fibre statement C1407; open: exhaustive nu = 2 check over the constants and a proof using the affine structure.
 - Round 1511: R554: C1407 proved computationally for nu <= 2; open: general nu (a charging that moves S, or tensorization), and the general-j case.
 - Round 1512: R555: C1402, C1403 are false at j = 2 (F271). Live target: C1409, E_T[2^(-X_T)] <= (1 - s^3/2)^nu for s <= 1/2; exhaustive nu = 2 check of C1409 and a proof are open.
+- Round 1513: R556: C1409 holds for nu <= 2; open: general nu via a charging argument that uses off-D surplus (common obstacle of F266, F270, F272).
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

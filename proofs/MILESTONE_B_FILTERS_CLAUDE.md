@@ -13697,3 +13697,29 @@ Hill-climbing over (H, q) on 9 vertices (200 restarts x 2000 steps at s = 0.1, 0
 1. Several rounds (1502 to 1508) built on the domination form, which a 6-variable example refutes; adversarial search should have been run when C1402 was proposed.
 2. C1409 is supported only by hill-climbing; the nu = 2 exhaustive check (4172 classes x 2^15 constants) should be repeated for the bias form.
 3. The planted side for cubics is still untouched.
+
+## Section 376 (round 1513, item 93 round 9/10): the bias form C1409 holds exhaustively on all pure fibres with nu = 2 (136.7 million (H, q)), tight only in the product case; by the fibre reduction this proves the cubic null-bias bound |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu for every cubic with nu <= 2 disjoint monomials (on the tested s grid); the pivot step in expectation still needs off-D surplus (R556, NU2-BIAS; F272)
+
+Status: PENDING AUDIT.
+
+### 376.1 Fibre reduction for the bias form (proved)
+With R = T - U fixed (U the 3 nu family vertices) and S = T cap U, the matrix M_T restricted to S is the pure fibre matrix with constants q absorbing Q and the monomials meeting R in one vertex (Section 373.1), and rank(M_T on T) >= rank(M_T on S). Hence 2^(-X_T) <= 2^(-X^pure_S) and E_T[2^(-X_T)] <= max over pure fibres of E_S[2^(-X^pure_S)]. So C1409 follows from its pure-fibre version.
+
+### 376.2 Exhaustive nu = 2 computation (experiments/s41/r1513_nu2bias.c)
+All 4172 hypergraph classes on 6 vertices containing {012, 345} (72 symmetries) times all 2^15 pair constants; ranks of all 2^15 pair patterns precomputed; 35 s.
+| s | max over (H, q) of E_S[2^(-X_S)] / (1 - s^3/2)^2 |
+|---|---|
+| 0.1 | 1.000000000000000 |
+| 0.2 | 1.000000000000000 |
+| 0.3 | 0.999999999999999 |
+| 0.4 | 0.999999999999999 |
+| 0.5 | 1.000000000000000 |
+The maximum is attained only by H = {012, 345}, q = 0 (independent triples). With 376.1 and R512 (ii) (Q = 0): for every cubic C whose maximum number of disjoint monomials is nu <= 2, |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu with s = 2p(1 - p), at the tested values of s. For nu = 1 the j = 1 lemma R552 gives it for all s <= 1/2 (E[2^(-X)] <= 1 - P(X >= 1)/2 <= 1 - s^3/2).
+
+### 376.3 The pivot step in expectation (F272)
+By R547 (a) every pattern P on a pivot triple m gives E[2^(-X) | P] <= (1 - s^3/2)^(nu - 1) by induction. To close the induction with the factor 1 - s^3/2 one would like E[2^(-X) | D] <= (1/2)(1 - s^3/2)^(nu - 1) on D = {m inside T}. This fails already for e3 on four variables (nu = 1): E[2^(-X) | D] = (1 - s)/2 + s = (1 + s)/2 > 1/2. The full bound holds there only because off-D patterns have surplus (three other triples give rank 2). As for j = 1 (F266, F270), a proof must charge the on-D loss to off-D surplus.
+
+### 376.4 Referee self-criticism
+1. Exhaustive on a grid of five s values; a profile-by-(size, rank) certificate as in R554 would make the nu = 2 claim hold for all s in [0, 1/2].
+2. nu <= 2 is far from the regime needed for C1373 (nu grows with the number of monomials).
+3. No general proof yet; F266, F270, F272 all point to the same missing charging argument.
