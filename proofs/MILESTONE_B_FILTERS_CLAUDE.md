@@ -15096,3 +15096,41 @@ If r3(P) > R, then for a pivot set A of density alpha and a q-random S, with pro
 2. The MacWilliams remark in 413.2 is unproved; the disjoint-monomial case should be checked directly.
 3. Conditioning on x_B discards the pivots touched by multi-pivot monomials; for dense cubics (M of order N^3) every pivot is in B unless alpha is tiny, so alpha must be about M^(-1/2), and m = alpha |S| may then be small compared with R.
 
+
+
+## Section 414 (round 1549, item 97 round 5/10): a weight-average lemma and a direct pivot-rank bound on the null and planted bias, without squaring and without union bounds; cubics with a linear rank-weight pivot set are settled (R592, WEIGHT-AVERAGE and PIVOT-BIAS; C1433)
+
+Status: PENDING AUDIT.
+
+### 414.1 Lemma WEIGHT-AVERAGE (proved)
+For every subspace V of F2^m of dimension t and every lambda in [0, 1], E_(c in V) lambda^(|c|) <= ((1 + lambda)/2)^t.
+Proof. Bring a basis of V to reduced row echelon form; its pivot columns form a set I of size t such that c -> c_I is a bijection from V to F2^I. Then |c| >= |c_I| and c_I is uniform on F2^I when c is uniform on V, so E lambda^(|c|) <= E_(u in F2^t) lambda^(|u|) = ((1 + lambda)/2)^t. QED.
+For disjoint monomials sum x_i y_i z_i (rank M_c = 2|c|) this gives E_(c in V) 2^(-rank M_c/2) <= (3/4)^t for every V, settling the claim of Section 413.2 and, with GENERAL-PIVOT and R3-CORR, r3 >= 2 m log2(4/3) - 2 for such sums.
+
+### 414.2 Theorem PIVOT-BIAS (proved)
+Let P be a cubic on N coordinates, A a fixed set of pivots, Y its complement, and for a q-random S let A2(S) be the pivots in S cap A that lie in no monomial having two or more coordinates in S cap A (only these monomials survive; one may also use the larger set B defined from all monomials). For c in F2^(A2(S)) let M_c = sum_a c_a C_a restricted to Y x Y. Then
+  |bias_p P| <= E_(S cap A) E_(c uniform in F2^(A2(S))) (1 - q^2/2)^(rank M_c/2).
+Proof. COUPLING-D: |bias_p P| <= E_S |bias_unif(P_S)|. Apply GENERAL-PIVOT to F = P_S with q1 = 0: then q_A = 0, s = 0, W = {0} and V = F2^(A2(S)), so |bias_unif(P_S)| <= E_(x_B) P_y(lambda(y) = 0) <= E_(c in F2^(A2(S))) 2^(-rank M_c[Y cap S, Y cap S]/2) (the linear and constant parts of c.lambda do not affect the rank). Now S cap Y is a q-random subset of Y independent of S cap A (and hence of A2(S) and c), and for each fixed c MIXED-PIVOT (R544, Corollary 3.3 of the write-up) gives E_(S cap Y) 2^(-rank M_c[Y cap S, Y cap S]/2) <= (1 - q^2/2)^(rank M_c/2). Exchanging the expectations over S cap Y and c (both finite averages) gives the claim. QED.
+No square root and no union bound over c appear: the average over c is taken inside.
+Planted version. The planted sample is (y AND z) OR 1_(E(K)). Treat the coordinates of E(K) as fixed (set to 1) exactly like the conditioned pivots: monomials meeting E(K) lose degree, pivots in E(K) or meeting two pivots are discarded, and the rows of Y cap E(K) are deleted, which lowers rank M_c by at most 2 |Y cap E(K)| <= 2 C(k,2). Hence E_K |bias P_K| <= (1 - q^2/2)^(-C(k,2)) times the null bound computed with A2 avoiding E(K).
+Corollary (rank-weight cubics). If rank M_c[Y, Y] >= 2 gamma |c| for every c supported on A, then
+  |bias_p P| <= E ((1 + (1 - q^2/2)^gamma)/2)^(|A2(S)|) = exp(-Omega(gamma q^2 E|A2(S)|)),
+and E|A2(S)| is of order q |A| when every pivot meets few monomials with another pivot.
+
+### 414.3 Computation (experiments/s41/r1549_rankweight.py; 20 random cubics each, all c in F2^(A2))
+| N | monomials per coordinate | alpha | mean |A| | mean |A2| | min over trials of min_c rank M_c / |c| | mean of min_c rank M_c / |c| |
+|---|---|---|---|---|---|---|
+| 40 | 3 | 0.25 | 6.6 | 1.6 | 4.00 | 7.07 |
+| 60 | 3 | 0.20 | 11.0 | 1.3 | 6.00 | 11.33 |
+| 60 | 6 | 0.15 | 9.0 | 2.0 | 10.00 | 11.00 |
+| 80 | 3 | 0.15 | 11.2 | 1.4 | 4.00 | 11.08 |
+The rank-weight ratio is large (>= 4) on every surviving pivot family, but most pivots are discarded into B at these pivot densities: with each coordinate in about 9 monomials, alpha must be of order 1/9 or smaller, giving |A2| of order N/(e * 9 * 2) in the limit, still linear in N.
+
+### 414.4 C1433 (rank-weight structure; supersedes C1432)
+For every R there are c, C such that every cubic P on N coordinates either has r3(P) <= C or admits a pivot set A with |A2| >= c N/(1 + d_max) and E_(c in F2^(A2)) (1 - q^2/2)^(rank M_c[Y,Y]/2) <= exp(-c |A2|). With PIVOT-BIAS (null and planted) and LOW-R3, C1433 gives the cubic case of C1373 for k = n^delta whenever |A2| >> k^2.
+
+### 414.5 Referee self-criticism
+1. PIVOT-BIAS is clean, but for structured cubics (triangle parity) it is weaker than TRI-QUAD and for high-degree coordinates (d_max large) the pivot set is small.
+2. C1433 is still a structure statement; the computations only show that rank-weight holds easily once pivots survive, not that high r3 forces it.
+3. The planted loss (1 - q^2/2)^(-C(k,2)) is mild but requires |A2| >> k^2, which fails for cubics concentrated on few coordinates (those are covered by LOCAL, R584).
+

@@ -1808,3 +1808,5 @@ The natural general witness for r3(P) > R is that P is non-constant in its cubic
 
 ## F292 (round 1548): the rank-independence hypothesis of PIVOT-SUM fails for sparse cubics
 For P = sum_(i <= m) x_i y_i z_i (disjoint monomials, r3 of order m) every slice C_(x_i) has rank 2 and a combination of w slices has rank 2w, so the minimum rank over nonzero combinations is 2 and PIVOT-SUM gives only r3 >= 0. The loss comes from bounding P_y(lambda(y) in W) by the worst combination; the correct quantity is the average E_(c in V) 2^(-rank M_c/2) over the subspace V of combinations dual to W, which for disjoint monomials and a coordinate subspace V of dimension t equals (3/4)^t. C1431 (worst-case rank independence) is therefore replaced by the averaged condition C1432.
+
+- Round 1549: no new failed approach. Note: for random cubics of degree d per coordinate, almost every pivot of a random A of density alpha is discarded into B unless alpha is of order 1/d (|A2| was 1.3-2.0 at alpha = 0.15-0.25, N = 40-80); the pivot density must be tuned to the degree.

@@ -3741,3 +3741,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1547 (topic check): null half of C1417 (cubic case of C1373). It is now proved for pivot sums sum x_(a_i) Q_i with rank-independent quadratics (R590), with restricted r3 of order min(qR, q^2 r). The general case needs a pivot decomposition statement (C1431); regularity-lemma routes do not track random restrictions (F291).
 
 - Round 1548 (topic check): null half of C1417. The remainder terms with several pivot coordinates are handled by conditioning (R591), and the correct hypothesis is a subspace-averaged rank of slice combinations (C1432), since worst-case rank independence fails even for disjoint monomials (F292).
+
+- Round 1549 (topic check): null side of the cubic case of C1373. Taking q1 = 0 in the pivot bound and averaging MIXED-PIVOT inside gives a direct pivot-rank bound on the bias with no union bound and a mild planted loss (R592), settling all cubics with a linear-size rank-weight pivot set. What remains is the structural statement that high-r3 cubics have such pivot sets (C1433).

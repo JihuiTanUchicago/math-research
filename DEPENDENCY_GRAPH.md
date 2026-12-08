@@ -1065,3 +1065,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1546: COUPLING-D + Kaufman-Lovett -> R589 DIRECT-NULL; null side of cubic C1373 <=> C1417 (null half); C1430 superseded; F290
 - Round 1547: Fourier (R3-CORR) + Dickson + MIXED-PIVOT (R544) -> R590 PIVOT-SUM (null half of C1417 for pivot sums); C1431; F291
 - Round 1548: R590 + CONDITION + Dickson + Fourier over subspaces -> R591 GENERAL-PIVOT; F292; C1432 (replaces C1431)
+- Round 1549: R591 (q1 = 0) + R544 MIXED-PIVOT (inside the average) + WEIGHT-AVERAGE -> R592 PIVOT-BIAS; C1433
