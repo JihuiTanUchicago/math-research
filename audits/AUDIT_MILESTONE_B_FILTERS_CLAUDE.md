@@ -5386,3 +5386,54 @@ T9 RESTRICTED-ARANK: 38 instances, 0 mismatches (exact rationals)
 T10 PRODUCT-CUBIC: block formula 223 entries, 0 mismatches; rank M_h[S,S] < rank M1[X_S, supp w] in 0 instances
 
 Verdict: second AI audit: no gap found in R623.
+
+
+## Audit pass 2026-12-08 (run 127): Sections 447 to 449 (rounds 1582 to 1584, R624, R625, R626)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 548fb3c. Scope: Sections 447, 448, 449 read completely.
+Author scripts r1582_rates.py, r1583_minratio.py, r1584_block.py read (r1583, r1584), not rerun; the Monte Carlo
+rows 2 to 4 of 447.2 were not recomputed.
+- 447.1 DIAGONAL-EXACT: OK (A1). 2^(-a1) = 11/32 rederived (cross product). '(1 - o(1))' not needed.
+- 447.2: MINOR. Exact diagonal row 0.0086, 0.0412, 0.1226, 0.5135 against Monte Carlo 0.015, 0.038, 0.125, 0.514.
+- 447.3: GAP, OPEN as stated: 'C1458 settles the cubic case of C1373'. Planted half: T_K is T restricted outside
+  E(K); auditor lemma DROP (arank - 3|D| <= arank_S <= arank, proof by positive-definiteness slot by slot, test A3)
+  is the only general control, so PLANT-BIAS needs arank(T) >= 3 C(k,2) + (4/c) log2(2/eps). Low side: LOW-R3 costs
+  2^(r3/2) against eps_2(n) = n^(-Theta(1)), useful only for r3 <= c' log2 n, and the passage arank -> r3 is an
+  uncited structure theorem. Range log n << arank << k^2 uncovered. Sufficient additions: LOW-R3 with polynomial
+  loss, or arank(T_K) >= arank(T) - o(arank(T)) for most K.
+- 448.1: MINOR. N = 7 row is a search artifact (a single monomial has ratio kappa(1/2) = 0.0802 at every N).
+  New exhaustive test: C1459 holds for all 1048575 nonzero cubics on 6 coordinates at 13 values of q; equality
+  exactly for 30 cubics (20 monomials, 10 disjoint pairs).
+- 448.2 to 448.4: conjecture and pointers; implication C1459 => C1458 OK; write-up Section 13.3 annotated.
+- 449.1 BLOCK-ARANK: OK (rederived; A2).
+- 449.2: factorization and matching bound OK; hypothesis made explicit. GAP, repaired: grid check replaced by a
+  proof (Bernoulli for q <= 0.62; monotone cells on [0.62, 0.70], computer-assisted, margin 0.0078). The bound
+  first fails at q = 0.7177, rho = 2 (F324 confirmed).
+- 449.4: summary; item (3) inherits the gap of 447.3.
+Tests.
+$ python3 audits/scripts/audit_r1582_r1584_arank.py
+A1 a1: 2^(-a1) = 11/32 (definition and rank formula); DIAGONAL-EXACT m = 2 exact at q = 3/10, 3/5; constant (21/32)/(ln 2 a1) = 0.6146
+A1 exact diagonal row of 447.2 (m = 4, N = 12): ['0.0086', '0.0412', '0.1226', '0.5135']
+A2 BLOCK-ARANK: 56 random blocks (rho = 1..3), exact equality in all
+A3 DROP lemma: 120 instances, 2^(-arank_S) <= 8^|D| 2^(-arank) always (max ratio 0.364); arank_S > arank in 0 instances
+A4 analytic range: rho = 2 needs u <= 2 - A(2)/a1 = 0.3925 (q <= 0.6265); rho >= 3 needs u^2 - 3u + 3 - 3/a1 >= 0, u <= 0.4058 (q <= 0.6370)
+A4 cells: min over 8000 cells of [0.62, 0.70] and rho >= 2 of g(rho, q1) - kappa(q2) A(rho) = 0.00780 (> 0 required)
+A4 ratio at q = 0.7, rho = 2: 1.0132
+A4 the matching bound first fails near q = 0.7177 (rho = 2)
+$ gcc -O2 -o c1459 audits/scripts/audit_c1459_exhaustive_n6.c -lm && ./c1459      (4 s)
+all 1048575 nonzero cubics on 6 coordinates; minimum arank 1.5406 (a1 = 1.5406)
+   q      kappa(q)   min ratio  violations  cubics with equality  monomials of one minimizer
+0.0500  0.000077  0.000077         0        30  2
+0.1000  0.000615  0.000615         0        30  1
+0.2000  0.004929  0.004929         0        30  1
+0.2707  0.012267  0.012267         0        30  1
+0.3000  0.016742  0.016742         0        30  1 or 2
+0.5000  0.080154  0.080154         0        30  1
+0.7000  0.238812  0.238812         0        30  1
+0.9900  0.948351  0.948351         0        30  1
+(rows for q = 0.4, 0.6, 0.8, 0.9, 0.95 identical in form: 0 violations, 30 equalities)
+
+Verdict: R624 (DIAGONAL-EXACT), R626 (BLOCK-ARANK): second AI audit: no gap found. R626 (C1459 block-disjoint,
+q <= 0.7): second AI audit: gap repaired. 'C1458 implies cubic C1373' (447.3): second AI audit: OPEN GAP.
+A later pass should: look for a sharper DROP constant; test C1459 at N = 7 by a real search (C, with symmetry);
+check whether item 101 uses 'C1458 implies C1373'.

@@ -314,5 +314,7 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 - DIAGONAL-EXACT (R624): for disjoint monomials E_S 2^(-arank_S) = (1 - (21/32) q^3)^m exactly.
 - C1458: arank^(q)(T) >= c(q) arank(T) for every cubic (expectation form; the tail form is false, F322); with LOW-R3 it settles the cubic case of C1373, replacing the three-way split. R625: in an exact adversarial search at N <= 7 the minimum ratio is attained by disjoint monomials, suggesting the sharp form C1459.
 
+[Auditor note, run 127 (second AI audit): 'with LOW-R3 it settles the cubic case of C1373' is an OPEN GAP as stated: C1458 with PLANT-BIAS covers arank(T) >= 3 C(k,2) + C(eps), LOW-R3 covers r3 <= c' log2 n (and needs a cited structure theorem to pass from analytic rank to r3); the range in between is not covered. See the auditor note after 447.4 in MILESTONE_B_FILTERS_CLAUDE.md. R625: the N = 7 minimum is a search artifact; C1459 was verified exhaustively at N = 6 by the auditor. R626 (Section 449): gap in the one-variable inequality repaired.]
+
 13.4 Open: C1458/C1459, C1456/C1457 (s = 5 and beyond), the audit of the s = 4 chain, the degree barrier F275/F285.
 
