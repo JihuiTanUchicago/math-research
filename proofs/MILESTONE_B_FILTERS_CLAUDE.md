@@ -12455,3 +12455,22 @@ Self-critique:
 1. (ii) is a standard Cauchy-Schwarz step plus the uniform rank-bias identity; its novelty is only the exact biased conditional measure of R511 (ii).
 2. The bound in (ii) is far from tight at small N and was not evaluated for the structured cubic forms that matter (triangle-type forms on edge variables of K_n).
 3. The planted side (fixing E(K)) and the comparison of the cubic bound for X and Y were not done; the advantage, not the bias, is what C1373 needs.
+
+
+## Section 331 (round 1470, item 89 round 6/10): at small n cubic forms are nearly constant under the null (E_X about 0.92-0.96), so bias bounds cannot see their advantage; the activation bound adv(P) <= Act(P) = sum over monomials m of (P[m inside X or E(K)] - p^|m|) handles sparse forms, R512 handles dense ones (R513, ACTIVATION; C1385)
+
+Computation (experiments/s41/r1470_planted_cubic.py; edge variables of K_6, N = 15, product measure p = e^(-2), exact over all 2^15 points and all k-sets).
+| form | E_X | E_Y (k = 3) | adv (k = 3) | E_Y (k = 4) | adv (k = 4) | R512 bound on E_X^2 | mean rank of M_h on supp h |
+| triangle parity (20 monomials) | 0.916 | -0.717 | 0.817 | 0.669 | 0.123 | 0.889 | 0.50 |
+| triangles at vertex 0 (10) | 0.955 | 0.031 | 0.462 | -0.290 | 0.623 | 0.941 | 0.25 |
+| random 20 edge-triples (3 forms) | 0.924-0.928 | 0.51-0.58 | 0.17-0.21 | 0.07-0.24 | 0.34-0.43 | 0.90 | 0.42-0.43 |
+All forms are nearly constant under X (sparse null, p = e^(-2)), and their advantage comes from monomials switched on by the planted clique; the R512 bound (about 0.9) is correct but cannot detect this.
+
+Lemma ACTIVATION (R513). In the product planted model Y = X OR 1_(E(K)) (coupled with X), for every GF(2) polynomial P with monomial set Mon(P): adv(P) = |E[(-1)^P(Y)] - E[(-1)^P(X)]|/2 <= P[P(Y) != P(X)] <= Act(P) := sum over m in Mon(P) of (P[m inside X cup E(K)] - p^|m|), since P(Y) != P(X) requires a monomial contained in Y but not in X. Exact values: triangle parity P[flip] = 0.880 <= Act = 1.140 (k = 3), 0.150 <= 4.180 (k = 4); random forms 0.20-0.24 <= 0.35-0.38 (k = 3). Asymptotically, a monomial on edge set m contributes at most sum over nonempty T inside m of P[T inside E(K)] p^(|m| - |T|) <= 2^|m| (k/n)^2 (each nonempty T contains an edge, P[e in E(K)] <= (k/n)^2), so Act(P) <= |Mon(P)| 2^d (k/n)^2 for degree d: a GF(2) polynomial of degree d with advantage eps must have at least eps 2^(-d) (n/k)^2 monomials.
+
+C1385 (new, dichotomy for C1380 and C1373). At k = n^delta, every GF(2) polynomial P of degree d with advantage >= eps has Act(P) >= eps (hence >= eps 2^(-d) (n/k)^2 monomials), and for such dense P both null and planted biases are controlled by derivative ranks (R512 and its planted analogue); the conjecture is that dense polynomials with low derivative rank on random supports (the only ones not killed by R512) have Act concentrated on few vertex sets and therefore small advantage. Stated so that degree-3 is the first test case.
+
+Self-critique:
+1. n = 6 is tiny; k = 3, 4 is not of the form n^delta in any meaningful sense, so the table shows the mechanism (sparse null, activation by the clique) rather than asymptotics.
+2. The activation bound is a union bound and loses heavily for dense forms (triangle parity at k = 4: Act 4.18 against P[flip] 0.15); it is only useful for sparse forms.
+3. C1385 is a heuristic dichotomy; its second half (dense, low derivative rank implies small advantage) has no proof route yet.

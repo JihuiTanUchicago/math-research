@@ -1569,3 +1569,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 
 ## Note (round 1469): no F-entry; the cubic bound of R512 is valid but weak at N <= 12 because supp h has density 2p(1-p) = 0.234. Section 330.
+
+
+## Note (round 1470): no F-entry; bias bounds alone (R512) cannot detect the advantage of sparse polynomials that are nearly constant under the null; this is why the activation bound R513 is needed. Section 331.

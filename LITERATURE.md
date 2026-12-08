@@ -827,3 +827,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1468: van der Corput / Cauchy-Schwarz differencing (standard in Gowers-norm arguments), adapted here to p-biased measures.
 
 - Round 1469: the bias of a GF(2) quadratic form under the uniform measure is at most 2^(-rank/2) (Dickson), used in R512 (ii).
+
+- Round 1470: no new references.

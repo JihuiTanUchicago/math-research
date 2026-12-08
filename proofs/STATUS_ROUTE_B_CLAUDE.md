@@ -3563,3 +3563,6 @@ Topic check: R511 turns the pivot recursion into an exact-weight injection probl
 
 ## Round 1469 (item 89, round 5/10)
 Topic check: R512 gives the first unconditional bias bound for cubic GF(2) forms under the p-biased measure, in terms of the ranks of the derivative quadratic forms on the random support of h, and extends the good-matching quadratic bound to heterogeneous biases. The next step for C1373 is to compare these bounds under the null and planted measures for cubic forms on edge variables.
+
+## Round 1470 (item 89, round 6/10)
+Topic check: R513 shows that sparse polynomials, nearly constant under the null, have advantage bounded by their activation sum, which needs about (n/k)^2 monomials for constant advantage, while dense polynomials fall under the derivative-rank bound R512. The remaining question for C1373 is the dense, low-derivative-rank case (C1385).
