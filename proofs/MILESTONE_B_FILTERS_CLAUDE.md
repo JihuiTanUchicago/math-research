@@ -15134,3 +15134,26 @@ For every R there are c, C such that every cubic P on N coordinates either has r
 2. C1433 is still a structure statement; the computations only show that rank-weight holds easily once pivots survive, not that high r3 forces it.
 3. The planted loss (1 - q^2/2)^(-C(k,2)) is mild but requires |A2| >> k^2, which fails for cubics concentrated on few coordinates (those are covered by LOCAL, R584).
 
+
+
+## Section 415 (round 1550, item 97 round 6/10): a large pivot functional forces a large linear space of bounded-rank slice combinations (Bogolyubov); compression spaces give bounded r3; C1433 reduces to a structure statement for bounded-rank alternating matrix spaces over F2 and a gluing step (R593, PIVOT-BOGOLYUBOV and COMPRESSION-DECOMP; C1434, C1435)
+
+Status: PENDING AUDIT.
+
+### 415.1 Lemma PIVOT-BOGOLYUBOV (proved)
+Let c -> M_c = sum_a c_a C_a (c in F2^(A2), C_a the slices on Y) and suppose E_(c uniform) 2^(-rank M_c/2) >= eta. Then there is a subspace V0 of F2^(A2) with codim V0 <= 4/eta^2 and rank M_c <= r0 := 8 log2(2/eta) for every c in V0.
+Proof. Since 2^(-rank/2) <= 1, the set L = {c : 2^(-rank M_c/2) >= eta/2} = {c : rank M_c <= 2 log2(2/eta)} has density >= eta/2. By Bogolyubov (as in R588), L + L + L + L contains a subspace V0 of codimension <= (2/eta)^2. Every c in V0 is a sum of four elements of L and c -> M_c is linear, so rank M_c <= 4 * 2 log2(2/eta). QED.
+
+### 415.2 Lemma COMPRESSION-DECOMP (proved)
+Let V0 be as above, of dimension d, and suppose there are linear forms w_1, ..., w_s on the Y-space such that, with U their common kernel, M_c[U, U] = 0 for every c in V0. Then the pivot part G(x, y) = sum_(a in A2) x_a Q_a(y) satisfies r3(G) <= 2s + 2 codim V0 + 2.
+Proof. Choose a basis c^1, ..., c^d of V0 and complete it by e_1, ..., e_e (e = codim V0) to a basis of F2^(A2); the dual coordinates u_j(x), v_i(x) are linear forms in x and G = sum_j u_j Q_(c^j) + sum_i v_i Q_(e_i), Q_c = sum_a c_a Q_a. Each Q_(c^j) vanishes on U x U in its alternating part, so (up to a diagonal, i.e. linear, part) Q_(c^j)(y) = sum_(i <= s) w_i(y) l_(ij)(y) for linear forms l_(ij), plus a linear form. Hence sum_j u_j Q_(c^j) = sum_(i <= s) w_i(y) (sum_j u_j(x) l_(ij)(y)) + (quadratic), a function of the 2s polynomials w_i (linear) and sum_j u_j l_(ij) (quadratic) and one quadratic; the second sum is a function of the e linear forms v_i and the e quadratics Q_(e_i). So G is a function of at most 2s + 2e + 2 polynomials of degree <= 2. QED.
+
+### 415.3 Reduction of C1433
+C1434 (bounded-rank alternating spaces over F2): for every r0 there are f(r0), g(r0) such that every linear space of alternating matrices over F2 whose members all have rank <= r0 contains a subspace of codimension <= f(r0) which is a compression space with s <= g(r0). (Examples: matrices supported on a common set of <= r0 rows and columns, s = r0; matrices y_1 * l(y) type, s = 1. Over large fields bounded-rank spaces of large dimension are known to be compression spaces up to bounded primitive parts; the F2 alternating version is assumed here, not cited.)
+Given C1434, PIVOT-BOGOLYUBOV and COMPRESSION-DECOMP show: if the pivot functional of a pivot set A is >= eta, the pivot part of P on A has r3 <= C(eta). C1435 (gluing): if this holds for a family of pivot sets whose union covers all but a small set of coordinates (with the multi-pivot and pure-Y parts handled by the other members of the family), then P is a bounded-r3 cubic plus a part supported on few coordinates (handled by LOCAL, R584). C1434 + C1435 give C1433 and hence, with PIVOT-BIAS and LOW-R3, the cubic case of C1373.
+
+### 415.4 Referee self-criticism
+1. C1434 is the crux and is only motivated by the large-field theory; over F2 and for alternating matrices it may fail with small primitive exceptions that must be quantified.
+2. The constants are poor (codimension 4/eta^2, rank 8 log2(2/eta)); the r3 bound is of order eta^(-2).
+3. C1435 is not trivial: the pivot part for one pivot set ignores the monomials with zero or two or more pivot coordinates, and different pivot sets give different decompositions that must be made compatible.
+

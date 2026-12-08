@@ -3743,3 +3743,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1548 (topic check): null half of C1417. The remainder terms with several pivot coordinates are handled by conditioning (R591), and the correct hypothesis is a subspace-averaged rank of slice combinations (C1432), since worst-case rank independence fails even for disjoint monomials (F292).
 
 - Round 1549 (topic check): null side of the cubic case of C1373. Taking q1 = 0 in the pivot bound and averaging MIXED-PIVOT inside gives a direct pivot-rank bound on the bias with no union bound and a mild planted loss (R592), settling all cubics with a linear-size rank-weight pivot set. What remains is the structural statement that high-r3 cubics have such pivot sets (C1433).
+
+- Round 1550 (topic check): structure side of the cubic case of C1373. A large pivot functional forces, by Bogolyubov, a large linear space of bounded-rank slice combinations (R593); if such spaces are compression spaces (C1434) the pivot part has bounded r3, and the remaining step is gluing over pivot sets (C1435).
