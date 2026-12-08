@@ -1715,3 +1715,6 @@ No new failed approach this round; the item 93 failures are F264 to F272 (summar
 
 ## Note (round 1515)
 Plain Cauchy-Schwarz after SELF-VDC (bounding |E[(-1)^(D_h P) G G_h]| by E|G G_h|) only returns adv <= P[flip] (R514); the gain must come from the bias of D_h P, which R558 extracts by the junta decomposition.
+
+## Note (round 1516)
+The estimate J_* ~ k^2 n in Section 379.4 was too pessimistic for triangle parity; the correct count is C(k,2) + k(n - k). No failed approach this round.

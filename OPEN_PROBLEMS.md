@@ -1087,6 +1087,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1513: R556: C1409 holds for nu <= 2; open: general nu via a charging argument that uses off-D surplus (common obstacle of F266, F270, F272).
 - Round 1514: R557: C1409 exact for nu <= 2. Item 94: general nu, planted side for cubics, cubic case of C1373 for bounded nu.
 - Round 1515: R558: planted cubic advantage reduced to rank(D_h P) >> J_* for most h; open: cubics with low-rank derivatives (structure theorem) and quantitative tests at n >= 30.
+- Round 1516: R559: open C1410 (biased structure: low-rank derivatives for many h imply P = sum L_i Q_i + quadratic) and a proof that rank(D_h t) = N - O(n) for triangle parity.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

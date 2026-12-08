@@ -3675,3 +3675,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1514 (topic check): item 93 closed on the cubic null-bias part of the bias chain behind C1373: the domination route is refuted, the bias inequality C1409 is the target and is proved exactly for nu <= 2 (R557). Item 94 targets general nu and the planted side for cubics.
 
 - Round 1515 (topic check): planted side of the cubic case of C1373 (k = n^delta route). R558 reduces the planted advantage of a cubic to the null bias plus a high-rank condition on its derivatives outside the clique-touched coordinates; the low-rank-derivative cubics remain.
+
+- Round 1516 (topic check): cubic case of C1373 (k = n^delta). Triangle parity has near-full-rank derivatives, so R558 handles it for large n; cubics built from few linear-times-quadratic terms reduce to the quadratic theorem (LOW-RANK-CUBIC). The missing link is a biased structure statement C1410.

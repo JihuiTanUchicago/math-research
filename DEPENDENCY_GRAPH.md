@@ -1032,3 +1032,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1513: R556 (NU2-BIAS): C1409 for nu <= 2 -> cubic null bias for nu <= 2 via R512 (ii); F272
 - Round 1514: R557 (NU2-CERT): C1409 exact for nu <= 2 -> cubic null bias for nu <= 2; item 93 closed, item 94 opened
 - Round 1515: R526 + R544 (heterogeneous) -> R558 (JUNTA-VDC): planted advantage of cubics <= null bias + high-rank-derivative term
+- Round 1516: R559 (TRIRANK, LOW-RANK-CUBIC); cubic case of C1373 <- R558 (high-rank derivatives) + C1409 (null bias) + C1410 (structure) + LOW-RANK-CUBIC + R545

@@ -13785,3 +13785,29 @@ For a cubic P in the edge variables, J_* <= C(k, 2) + 3 #{monomials of P meeting
 1. The factor 16 and the worst-case J_* are crude; for clique-type cubics J_* can be as large as k^2 n, so the bound needs rank(D_h P) >> k^2 n.
 2. No numerical test this round: on the small instances K_6, K_7 of R514 the sets J_K cover almost all coordinates, so the lemma is vacuous there; meaningful tests need n of order 30 or more.
 3. The heterogeneous extension of R544 (379.3) is a one-line argument that should be audited together with R544.
+
+## Section 380 (round 1516, item 94 round 2/10): for triangle parity the derivatives have almost full rank (rank(D_h t) = N - O(n)) while the clique touches only J_* = C(k,2) + k(n - k) coordinates, so R558 applies once n >~ 8k; cubics of the form Q_0 + sum_(i <= R) L_i Q_i have planted advantage at most 2^R times the quadratic bound (proved); this gives a dichotomy for the cubic case of C1373, conditional on a biased structure statement C1410 (R559, TRIRANK plus LOW-RANK-CUBIC)
+
+Status: PENDING AUDIT.
+
+### 380.1 Derivative ranks of triangle parity (experiments/s41/r1516_trirank.py)
+t(x) = sum over triangles abc of x_ab x_ac x_bc on the N = C(n, 2) edge variables; (M_h)_(ab, ac) = h_bc. With p = e^(-2): s = 2p(1 - p) = 0.2340, p_* = 0.02391, decay base 1 - 2 p_*^2 = 0.998856. For the triangle parity the response g_K depends exactly on the edges meeting the clique, J_* = C(k, 2) + k(n - k) (not k^2 n as estimated in 379.4).
+| n | N | rank(D_h t) (samples) | rank/N | rank/2 - 2 J_* for delta = 0.3, 0.4, 0.5 |
+|---|---|---|---|---|
+| 30 | 435 | 420, 416, 420 | 0.956 | 40, -12, -62 |
+| 50 | 1225 | 1200, 1200, 1200 | 0.980 | 312, 130, -44 |
+| 80 | 3160 | 3120, 3120 | 0.987 | 940, 642, 210 |
+The deficiency N - rank is about n/2. Since rank/2 ~ n^2/4 and 2 J_* ~ 2kn, the exponent in R558 is positive once n > 8k (all delta < 1 eventually) and the bound decays like 0.998856^(n^2/4), i.e. becomes small for n of a few hundred.
+
+### 380.2 Lemma LOW-RANK-CUBIC (proved)
+If P = Q_0 + sum_(i = 1)^R L_i Q_i with L_i linear and Q_0, Q_i quadratic (possibly with linear parts), then
+  (-1)^P = 2^(-R) sum over a, b in F2^R of (-1)^(a.b) (-1)^(Q_0 + sum_i a_i Q_i + b.L),
+because 1[L = a] = 2^(-R) sum_b (-1)^(b.(L + a)). Each term is a quadratic form with linear part, so adv(P) <= 2^(-R) * 4^R * max over quadratic Q of adv(Q) = 2^R max_Q adv(Q). With R545 (QUAD-THM) every such P has advantage at most 2^R eps once n >= 2^((log(4/eps)/0.0373 + 3)/(2 - 4 delta)).
+
+### 380.3 Dichotomy for the cubic case of C1373
+For a cubic P, either (A) rank(D_h P) >= 4 J_* + 2 L for most h (h ~ Bernoulli(s)), and then by R558 the planted advantage is at most |null bias| + 4 (1 - 2 p_*^2)^(L/2) + (exceptional h), with the null bias controlled by C1409 (proved for nu <= 2, R557); or (B) rank(D_h P) is small for many h. C1410 (biased structure statement): if rank(D_h P) <= R for a fraction at least eta of h ~ Bernoulli(s), then P agrees, up to a polynomial of degree <= 2, with sum_(i <= R') L_i Q_i with R' depending only on R, eta, s. Over the uniform measure, results of this type are known as 'bias implies low rank' (Green and Tao 2009; Kaufman and Lovett 2008); the biased version needed here is not established. Given C1410, case (B) is handled by LOW-RANK-CUBIC.
+
+### 380.4 Referee self-criticism
+1. The rank data are samples at n <= 80; the claim rank(D_h t) = N - O(n) needs a proof (likely via the structure of the cherry matrix).
+2. The decay base 0.998856 is close to 1 because p_* is small; the bounds become meaningful only for n of several hundred.
+3. C1410 is a substantial open statement; citing the uniform results does not transfer them to the biased measure.
