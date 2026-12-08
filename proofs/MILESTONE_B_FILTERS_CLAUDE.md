@@ -14129,6 +14129,7 @@ F276: the principal block M[U, U] sees a monomial only when all d coordinates li
 1. The corollary in 391.2 is conditional on an unproved degree-d structure statement and covers only very small circuits.
 2. The 4-clique computation shows that DEG-D-BIAS as stated is weak at accessible sizes; it was not combined with the R564-style column freedom.
 3. No comparison with the literature on AC0[parity] lower bounds for clique problems was made, to avoid uncertain citations.
+
 ## Auditor revision (2026-12-08, second AI audit, run 118: Sections 380 to 383, rounds 1516 to 1519)
 
 Scope: Sections 380 to 383 read completely (R559 TRIRANK / LOW-RANK-CUBIC, R560 KRON / TRI-PLANT, R561 BLOCK, R562 TRI-UNCOND; C1410, C1411, C1412; F273). Original text kept; seven bracketed annotations inserted (380.1, 380.2, 381.1, 381.3, 382.1, 383.4, 383.5). Findings.
