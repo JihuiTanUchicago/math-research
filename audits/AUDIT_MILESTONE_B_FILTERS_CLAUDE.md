@@ -4634,3 +4634,70 @@ completed by a coupling argument).
 A later pass should look at: 380.1 (J_* for triangle parity; rank data), 381.1 KRON (entries of M_h on bipartite
 edges; Sylvester statement in characteristic 2), 381.3 (arithmetic of the threshold, 1747 log(4/eps); it is
 conditional on C1411), 382.1 BLOCK (b) (rank formula with ker (H_B + I)^2), and later sections.
+
+## Audit pass 2026-12-08, run 118: Sections 380 to 383 (rounds 1516 to 1519: R559 to R562) and 384 to 387 (rounds 1520 to 1523: R563 to R566)
+
+Audited commit of the proof file: b68190bb. Scope: Sections 380 to 387 read completely, every proved lemma rechecked by
+hand and by independent code. Not audited: the conjectures C1410 to C1415 (only consistency remarks), Section 388
+onward. Rank tables of 380.1, 381.2, 382.3, 383.6, 384.2: author scripts re-run only (same outputs).
+
+### Findings, first unit (380 to 383)
+
+- 380.1: OK. Cherry matrix = polar form of D_h t; J_K = edges meeting K, |J_K| = C(k,2) + k(n - k); table arithmetic.
+- 380.2 LOW-RANK-CUBIC: OK. MINOR (inherited): quotes the unrepaired R545 threshold; needs the run 116 form
+  (extra log2(1/eps)) as soon as eps < 10^(-6), which is the case when 2^R eps must be small for R >= 20.
+- 380.3: OK as a conditional dichotomy; null-bias term unnecessary (run 117); C1410 open.
+- 381.1 KRON: OK. Sylvester statement in characteristic 2 confirmed exhaustively for sizes <= 4 ('iff').
+  Remarks: def >= dim ker H_A * dim ker H_B; def >= 1 when |A|, |B| are both odd.
+- 381.3 TRI-PLANT: arithmetic OK (ln; 1747.9); conditional on C1411; superseded by 383.
+- 382.1 BLOCK (a), (b), (c): OK.
+- 383.2 VDC2: OK. Coordinatewise van der Corput identity re-derived (x, y independent with biases pi_i, h' = x + y;
+  on bias-1/2 coordinates x_i stays uniform given h'_i), exact numerical confirmation.
+- 383.3 SUBSPACE: OK (pivot coordinates).
+- 383.4 STAR: OK. MINOR: the centre must be chosen independently of h; rows must lie in R cap F (they do).
+  Remark: rank M[R, F] <= |R| - 1 always (row sum is zero), which explains the table of 383.6.
+- 383.5 TRI-UNCOND: chain OK. MINOR (constants): thresholds n - 2k >= 828 / 1659 must be 837 / 1667.
+
+### Findings, second unit (384 to 387)
+
+- 384.1 SUPPORT-RANK: OK. 384.2: MINOR wording (x_e Q has support rank <= 1 for h_e = 0, not 0; L1 L2 L3 <= 2).
+- 385.1 CUBIC-BIAS: OK (only R511 (ii), VDC2, SUBSPACE). 385.2 PLANT-BIAS: OK; loss can be C(k,2) instead of
+  2 C(k,2). 385.3 DECOMP: OK. 385.4: arithmetic of the condition OK.
+- 386.1 INDUCED-FAMILY: OK; q_2 = 0.13868, base 0.996724; MINOR: rate 0.00328, not 0.00329. The author's check
+  (r1522_struct.py) does not report the sizes of the families it tests; my test uses constructed families.
+- 387.2 MULTI-STAR: OK, including the triangle parity example and the planted substitution.
+
+### Tests run
+
+python3 audits/scripts/audit_r1516_r1519_triparity.py       (seed 1516, 9 s)
+    T1 cherry matrix = polar form of D_h t: 0 mismatches in 4800 (h, x, y)
+    T2 J_K: (n, k) = (6, 2), (6, 3), (7, 3): |dep| = 9, 12, 15 = C(k,2) + k(n - k), equal to the edges meeting K
+    T3 LOW-RANK-CUBIC expansion: max deviation 0 over 30 random P
+    T4 KRON: 60/60; 'def = 0 iff coprime characteristic polynomials': 0 violations in 4820 pairs
+    T5 BLOCK: 0 violations in 120 (a), (b); 0 in 30 (c)
+    T6 VDC2: identity max |diff| 5.6e-16; 0 violations of both inequalities, 250 forms
+    T7 SUBSPACE: 0 violations in 400; max ratio 1.0000
+    T8 STAR on V': 0 violations, 24 instances; rank M[R,F] <= |R cap F| - 1 with equality in 24
+    T9 conditional bias of D_h t given x_J <= (1 - pi_0)^(rank/2): 0 violations in 660 cases
+    T10 s = 0.234039, p_* = 0.023912, pi_0 = 0.046680, 1 - 2 p_*^2 = 0.998856; 0.994472, 1.0120, 0.00277;
+        thresholds 837 and 1667 (text: 828, 1659)
+python3 audits/scripts/audit_r1520_r1523_support_rank.py    (seed 1520, 1 s)
+    U1 CUBIC-BIAS: 0 violations in 60 polynomials; max ratio 0.9808
+    U2 PLANT-BIAS: 0 violations in 60 (loss 2|S|), 0 with loss |S|
+    U3 max sigma_h: x_0 Q with h_0 = 0: 1; L1 L2 L3: 2
+    U4 INDUCED-FAMILY: 0 violations in 1000
+    U5 MULTI-STAR on triangle parity: 0 violations in 120
+    U6 q_2 = 0.13868, base 0.996724, -ln base = 0.003281
+Author scripts re-run: experiments/s41/r1516_trirank.py, r1517_kron.py, r1518_kernels.py, r1519_vdc2.py,
+r1520_support.py, r1521_cubicbias.py, r1522_struct.py, r1523_multistar.py: outputs as in the text.
+The end-to-end bound of 383.5 is vacuous at sizes that can be enumerated (it needs n - 2k of several hundred);
+it was tested link by link (T6 to T9), not as a whole.
+
+### Verdict
+
+Sections 380 to 387: second AI audit: no gap found (TRI-UNCOND, CUBIC-BIAS, PLANT-BIAS, DECOMP, INDUCED-FAMILY,
+MULTI-STAR; conditional on R514, and for TRI-UNCOND / SUPPORT-RANK on R526 and R558, as quoted). Four MINOR
+corrections annotated in the proof file. TRI-PLANT remains conditional on C1411; C1410 to C1415 are open.
+A later pass should look at: Section 388 (r1524_sigma.c), 390 DEG-D-BIAS (iterated biased van der Corput: which
+coordinates keep bias 1/2 after each step; the degree limit), and whether later sections quote the thresholds
+828 / 1659 or the rate 0.00329.

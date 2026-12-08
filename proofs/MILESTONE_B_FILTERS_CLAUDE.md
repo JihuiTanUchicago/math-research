@@ -13808,11 +13808,13 @@ t(x) = sum over triangles abc of x_ab x_ac x_bc on the N = C(n, 2) edge variable
 | 50 | 1225 | 1200, 1200, 1200 | 0.980 | 312, 130, -44 |
 | 80 | 3160 | 3120, 3120 | 0.987 | 940, 642, 210 |
 The deficiency N - rank is about n/2. Since rank/2 ~ n^2/4 and 2 J_* ~ 2kn, the exponent in R558 is positive once n > 8k (all delta < 1 eventually) and the bound decays like 0.998856^(n^2/4), i.e. becomes small for n of a few hundred.
+[Auditor note, run 118: OK. (M_h)_(ab,ac) = h_bc is the polar form of D_h t (checked against the polynomial itself, 4800 triples (h, x, y), n = 5, 6); g_K depends exactly on the C(k, 2) + k(n - k) edges meeting K (exact dependence sets for (n, k) = (6, 2), (6, 3), (7, 3)); r1516_trirank.py re-run, output identical to the table (k is rounded, the smallest sampled rank is used). The rank data are samples, not a proof, as 380.4 says; they are no longer needed after Section 383.]
 
 ### 380.2 Lemma LOW-RANK-CUBIC (proved)
 If P = Q_0 + sum_(i = 1)^R L_i Q_i with L_i linear and Q_0, Q_i quadratic (possibly with linear parts), then
   (-1)^P = 2^(-R) sum over a, b in F2^R of (-1)^(a.b) (-1)^(Q_0 + sum_i a_i Q_i + b.L),
 because 1[L = a] = 2^(-R) sum_b (-1)^(b.(L + a)). Each term is a quadratic form with linear part, so adv(P) <= 2^(-R) * 4^R * max over quadratic Q of adv(Q) = 2^R max_Q adv(Q). With R545 (QUAD-THM) every such P has advantage at most 2^R eps once n >= 2^((log(4/eps)/0.0373 + 3)/(2 - 4 delta)).
+[Auditor note, run 118: the expansion and the bound adv(P) <= 2^R max_Q adv(Q) are correct (adv is linear in (-1)^P by R514; identity verified pointwise on 30 random P, R = 1, 2, 3). MINOR (inherited): the quoted threshold is the unrepaired one of R545. To make 2^R eps small one needs eps < 2^(-R), and for eps below about 10^(-6) (R >= 20) the displayed formula is not sufficient; use the repaired condition of the run 116 note in 364.2, (2 - 4 delta) log2 n >= ln(2/eps)/0.0373 + log2(1/eps) + o(1), with log = ln. The qualitative statement (advantage o(1) for every fixed R) is unaffected.]
 
 ### 380.3 Dichotomy for the cubic case of C1373
 For a cubic P, either (A) rank(D_h P) >= 4 J_* + 2 L for most h (h ~ Bernoulli(s)), and then by R558 the planted advantage is at most |null bias| + 4 (1 - 2 p_*^2)^(L/2) + (exceptional h), with the null bias controlled by C1409 (proved for nu <= 2, R557); or (B) rank(D_h P) is small for many h. C1410 (biased structure statement): if rank(D_h P) <= R for a fraction at least eta of h ~ Bernoulli(s), then P agrees, up to a polynomial of degree <= 2, with sum_(i <= R') L_i Q_i with R' depending only on R, eta, s. Over the uniform measure, results of this type are known as 'bias implies low rank' (Green and Tao 2009; Kaufman and Lovett 2008); the biased version needed here is not established. Given C1410, case (B) is handled by LOW-RANK-CUBIC.
@@ -13828,6 +13830,7 @@ Status: PENDING AUDIT.
 
 ### 381.1 Lemma KRON (proved)
 Partition the vertices into A and B. For edges ab, a'b' with a, a' in A and b, b' in B, the derivative matrix (M_h)_(ab, ac) = h_bc of triangle parity has entries (M_h)_((a,b),(a,b')) = h_(bb') and (M_h)_((a,b),(a',b)) = h_(aa'), and 0 between edges with no common vertex. So the principal submatrix of M_h on the |A||B| bipartite edges is the Kronecker sum K_h = H_A (x) I_B + I_A (x) H_B, where H_A, H_B are the adjacency matrices of the graph {h = 1} inside A and inside B. Hence rank(D_h t) >= rank(K_h) = |A||B| - def(h), def(h) = dim ker K_h. Over a field, ker K_h is isomorphic to the solution space of H_B X + X H_A = 0 (X a |B| x |A| matrix), whose dimension is given by the common eigenvalues of H_A and H_B and their Jordan block sizes (classical Sylvester-equation theory); in particular def(h) = 0 when the characteristic polynomials of H_A and H_B are coprime.
+[Auditor note, run 118: OK. The principal submatrix on the bipartite edges equals H_A (x) I_B + I_A (x) H_B (60 random (n, h, A, B), n <= 12, arbitrary partitions). In characteristic 2 the kernel is {X : H_B X = X H_A}; 'def(h) = 0 iff the characteristic polynomials are coprime' confirmed exhaustively for all pairs of zero-diagonal symmetric matrices of sizes <= 4 (4820 pairs). Remarks for C1411: def(h) >= dim ker H_A * dim ker H_B, and a zero-diagonal symmetric F2 matrix of odd order is singular, so def(h) >= 1 whenever |A| and |B| are both odd; K_h is itself alternating, so its rank is even (as in the table of 381.2).]
 
 ### 381.2 Computation (experiments/s41/r1517_kron.py)
 A, B the two halves, h ~ Bernoulli(s), s = 2p(1 - p), p = e^(-2):
@@ -13846,6 +13849,7 @@ For triangle parity t in the product planted model (p = e^(-2), clique size k), 
 with J_* = C(k, 2) + k(n - k) <= k n. Using rank(D_h t) >= n^2/4 - def(h) (381.1):
   adv(t) <= 2 (1 - 2 p_*^2)^((n^2/8 - D/2 - 2 k n)/2) + 2 P(def(h) > D)^(1/2).
 Numerically (1 - 2 p_*^2) = 0.998856, so the first term is at most eps/2 once n^2/8 - 2 k n >= 1747 log(4/eps) + D/2. For eps = 0.1 and k = n^delta with delta = 0.3 this holds from about n = 300 (with D up to 3000), and the second term is at most eps/2 when P(def > D) <= eps^2/16.
+[Auditor note, run 118: arithmetic OK, log = ln (2/(-ln 0.998856) = 1747.9, so 1748 is the safe constant). adv = |E[(-1)^t G]|/2 <= (1/2)(16 E_h beta_h)^(1/2) uses the factor 16 of 379.3; with the factor 4 (note in 379.3) both terms halve. At n = 300, delta = 0.3, D = 3000: n^2/8 - 2kn = 7929 against 7944 needed (7965 with the exact J_*), so 'from about n = 300' is right. The theorem stays conditional on C1411 and is superseded by Section 383.]
 
 ### 381.4 Referee self-criticism
 1. TRI-PLANT is conditional on C1411; the deficiency of a Kronecker sum of two independent random symmetric F2-matrices is a random-matrix question over F2 that is not settled here.
@@ -13861,6 +13865,7 @@ Status: PENDING AUDIT.
 (b) If G_h restricted to A is a perfect matching (H_A = J_2 (+) ... (+) J_2, an induced matching), then K_h is block diagonal with blocks J_2 (x) I_B + I_2 (x) H_B, each of rank 2|B| - dim ker((H_B + I)^2) (from H_B x_1 = x_2, H_B x_2 = x_1 in characteristic 2).
 (c) For vertex-disjoint pairs (A_i, B_i), the bipartite edge sets A_i x B_i are pairwise without common vertices, so the principal submatrix on their union is the direct sum of the K_h(A_i, B_i).
 In G_h with constant density s, independent sets and induced matchings have size Theta(log n) with high probability, so (a)-(c) give rank(D_h t) >= c n log n at best (given that random symmetric matrices have rank |B| - O(1)).
+[Auditor note, run 118: (a), (b), (c) OK. (b): the kernel of J_2 (x) I + I_2 (x) H_B is {(x_1, H_B x_1) : (H_B + I)^2 x_1 = 0}; both rank formulas verified on 60 random H_B each, (c) on 30 random instances of the real cherry matrix.]
 
 ### 382.2 Why this is not enough (F273)
 TRI-PLANT needs rank(D_h t)/2 > 2 J_* ~ 2 k n = 2 n^(1 + delta). Bounds of order n log n fall short for every delta > 0. An Omega(n^2) (or at least n^(1 + delta + eps)) bound needs a genuinely random-matrix statement such as C1411 (bounded deficiency of the full Kronecker sum).
@@ -13907,10 +13912,12 @@ Applied to W = {h' : (M h')_R = 0} (codimension rank(M[R, F])): beta^2 <= (1 - p
 
 ### 383.4 Lemma STAR (proved)
 For v in V', the rows (va) with h_va = 1 belong to R, and their restriction to the columns {ac : c in N_h(v) cap V'} is the vertex-edge incidence matrix of the complete graph on N_h(v) cap V' (row va has a 1 at ac exactly when h_vc = 1), whose F2-rank is d - 1 with d = |N_h(v) cap V'|. So rank M[R, F] >= d - 1, d ~ Bin(n' - 1, s).
+[Auditor note, run 118: OK, with two clarifications. (1) The rows must lie in R cap F, i.e. a in V' (this is what d = |N_h(v) cap V'| expresses), and the centre v must be chosen as a function of (K, K') only (for example the smallest vertex of V'), not of h; then d ~ Bin(n' - 1, s) given (K, K'), because h is independent of (K, K'). (2) Remark: rank M[R cap F, F] <= |R cap F| - 1 always, since the sum of the rows in R has entry sum_b 2 h_ab h_bc = 0 at every column ac; the value |R| - 1 seen in 383.6 is therefore the maximum possible. Verified: star block rank = d - 1 and rank >= d - 1 for every centre, 24 instances with random V', n <= 28; the upper bound holds with equality in all 24.]
 
 ### 383.5 Theorem TRI-UNCOND (proved, pending audit of R511, R514, R526, R558)
   adv(t) <= (E beta)^(1/2) <= ( E (1 - pi_0)^((d - 1)/2) )^(1/2) = (1 - pi_0)^(-1/4) (1 - s + s (1 - pi_0)^(1/2))^((n' - 1)/2),
 using the binomial generating function. Numerically 1 - s + s (1 - pi_0)^(1/2) = 0.994472, so adv(t) <= 1.012 exp(-0.00277 (n - 2k - 1)). adv(t) <= 0.1 once n - 2k >= 828, and <= 0.01 once n - 2k >= 1659, for every clique size k (in particular every k = n^delta, delta < 1).
+[Auditor note, run 118: the chain is correct: (2 adv)^2 <= 4 E beta (|phi| <= 4 at c = 1), beta <= (1 - pi_0)^((d - 1)/2) (for d = 0 the right side exceeds 1, still a valid bound), E over d ~ Bin(n' - 1, s), n' >= n - 2k, and n > 2k is needed. VDC2 and SUBSPACE were verified exactly (250 random forms with mixed biases; 400 affine subspaces), and the conditional bias of D_h t itself against (1 - pi_0)^(rank/2) in 660 cases (n = 6, 7). MINOR (constants): 0.994472, 1.012 and the rate 0.00277 are right, but the two thresholds are slightly too small. From 1.0120 * 0.994472^((n' - 1)/2) <= eps one gets n - 2k >= 837 for eps = 0.1 and n - 2k >= 1667 for eps = 0.01 (not 828 and 1659; at n - 2k = 828 the bound is 0.1023).]
 This removes the dependence on C1411 (R560) and on any rank statement for the full derivative matrix.
 
 ### 383.6 Check (experiments/s41/r1519_vdc2.py)
@@ -13936,6 +13943,7 @@ Let P be any GF(2) cubic in the edge variables, M_h = sum_i h_i C_i the alternat
   adv(P)^2 <= E_h E_(K,K') (1 - pi_0)^(rank M_h[R_F, F]/2) <= E_h (1 - pi_0)^((sigma_h(P) - 4 J_*)_+/2),
 where F is the complement of J = J_K cup J_(K'), R_F = supp h cap F, pi_0 = 2 p_* (1 - p_*) = 0.04668.
 Proof. adv(P) = |E[(-1)^P G]|/2 with G = E_K g_K - 1 (R514). R558 with c = 1 gives (E[(-1)^P G])^2 <= 4 E_h E_(K,K') beta, beta = max over x_J of |E_(mu_h)[(-1)^(D_h P) | x_J]|. With x_J fixed, D_h P is a quadratic form on F with matrix M_h[F, F] plus a linear part, so VDC2 and SUBSPACE (Section 383) give beta^2 <= (1 - pi_0)^(rank M_h[R_F, F]). Removing the |J| <= 2 J_* coordinates of J from rows and columns lowers the rank of the row block by at most 2|J|. QED.
+[Auditor note, run 118: OK. adv^2 = (E[(-1)^P G])^2/4 <= E beta, beta <= (1 - pi_0)^(rank M_h[R_F, F]/2), and deleting the rows of J cap supp h and the columns of J lowers the rank of the row block by at most 2|J| <= 4 J_*.]
 No null-bias term appears, so C1409 is not needed for the planted side.
 
 ### 384.2 Support ranks of cubic families (experiments/s41/r1520_support.py)
@@ -13949,6 +13957,7 @@ h iid Bernoulli(s), s = 0.2340, six samples each; factor = E_h (1 - pi_0)^(sigma
 | x_0 times a dense quadratic | 300 | 3418 | 1, 1, 56, 1, 1, 1 | 0.857 |
 | L1 L2 L3 (disjoint supports of size 30) | 300 | 27000 | 2, 2, 2, 0, 2, 2 | 0.961 |
 For generic cubics sigma_h is close to |supp h| (about s N = 70 here), growing linearly in the number of coordinates; the factor then decays like exp(-0.024 s N). For x_e Q the rows vanish unless h_e = 1, and for L1 L2 L3 the matrix has rank at most 4: these are exactly the low-rank cubics Q_0 + sum_(i <= R) L_i Q_i handled by LOW-RANK-CUBIC (R559).
+[Auditor note, run 118: r1520_support.py re-run, same output. MINOR (wording): for x_e Q with h_e = 0 the rows in supp h do not vanish; row i is (l_h)_i e_e with l_h = D_h Q, so sigma_h <= 1 (the samples show 1, not 0). For L1 L2 L3 the form D_h P lives on three linear forms, so its matrix has rank <= 2 (the text's 4 is safe). Both confirmed on 40 instances.]
 
 ### 384.3 Conjecture C1413 (biased structure, support-rank form)
 For every eta > 0 there is R(eta) such that: if E_h (1 - pi_0)^(sigma_h(P)/2) >= eta, then P = Q_0 + sum_(i <= R) L_i Q_i + (a cubic P' with E_h (1 - pi_0)^(sigma_h(P')/2) < eta/2). Given C1413, SUPPORT-RANK and LOW-RANK-CUBIC combine to the cubic case of C1373 (after accounting for J_*), up to the decomposition step, which needs the advantage of a sum to be controlled; this is the remaining gap.
@@ -13975,11 +13984,13 @@ In the product planted model the planted sample is x OR E(K) with x p-biased and
 where P_K is P with the variables of E(K) set to 1, a polynomial of degree <= 3 in the other variables. Its cubic part consists of the monomials of P avoiding E(K), so M_h(P_K) is M_h(P) restricted to the coordinates outside E(K) with h zero on E(K). Hence, with CUBIC-BIAS,
   adv(P) <= (1/2) [ (E_h (1 - pi_0)^(sigma_h(P)/2))^(1/2) + E_K ( E_h[(1 - pi_0)^((sigma_h(P) - 2 C(k,2))_+ /2) | h_(E(K)) = 0] )^(1/2) ],
 since deleting the C(k,2) rows and columns of E(K) lowers the rank by at most 2 C(k,2). Conditioning on h_(E(K)) = 0 costs at most a factor (1 - s)^(-C(k,2)) inside the square root. Compared with R563 the clique-touched set J_* (which can be of order N for dense cubics) is replaced by |E(K)| = C(k,2), and R514, R526, R558 are no longer needed.
+[Auditor note, run 118: OK; the identity for adv is R514 rewritten ((-1)^P g_K = (-1)^(P(x OR E(K)))), and E[f | A] <= E[f]/P(A). Remark: the loss is only C(k,2), not 2 C(k,2): the rows in supp h are already outside E(K) (h is zero there), so only the C(k,2) columns are deleted. PLANT-BIAS was verified exactly for an abstract planted model x OR S_K on 60 random polynomials with 6 to 9 variables, with both losses (0 violations); CUBIC-BIAS on the same 60 (max ratio 0.98); r1521_cubicbias.py re-run (0.9992).]
 
 ### 385.3 Theorem DECOMP (proved)
 If P = Q_0 + sum_(i <= R) L_i Q_i + P' (L_i linear, Q_i of degree <= 2, P' cubic), then
   adv(P) <= 2^R max over (a, b) in F2^R x F2^R of adv(P' + Q_0 + sum_i a_i Q_i + b.L),
 by the expansion of LOW-RANK-CUBIC (R559), and every polynomial in the maximum has the same cubic part as P', hence the same sigma_h. So adv(P) <= 2^R B(P'), where B(P') is the right side of 385.2 computed with sigma_h(P').
+[Auditor note, run 118: OK (the expansion multiplies (-1)^(P') by the identity of 380.2; adv is linear in (-1)^P).]
 
 ### 385.4 Consequence for C1373 (cubic case)
 For every cubic P: if P admits a decomposition P = (low-rank part with R terms) + P' with E_h (1 - pi_0)^((sigma_h(P') - 2 C(k,2))_+/2) small compared with 4^(-R) (1 - s)^(C(k,2)) eps^2, then adv(P) <= eps. C1413 (Section 384.3) asserts that such a decomposition always exists with R bounded in terms of the target; together with 385.2-385.3 it would give the cubic case of C1373 for k = n^delta as soon as C(k,2) is small compared with typical support ranks (of order s N for generic cubics).
@@ -14000,6 +14011,7 @@ Proof. For each such l choose distinct i_l, j_l in m_l cap supp h and let k_l be
 Since the members are disjoint, the events |m_l cap supp h| >= 2 are independent with probability q_2 = 3 s^2 (1 - s) + s^3, so with CUBIC-BIAS (R564)
   |E_p[(-1)^P]|^2 <= E (1 - pi_0)^(Bin(t, q_2)/2) = (1 - q_2 (1 - (1 - pi_0)^(1/2)))^t.
 At p = e^(-2): q_2 = 0.1387, base 0.99672, i.e. |bias|^2 <= exp(-0.00329 t). In the planted setting (PLANT-BIAS) setting the variables of E(K) to 1 destroys at most C(k,2) members (they are disjoint), so the same bound holds for P_K with t - C(k,2) (conditions (a), (b) persist, since monomials only disappear or lose a variable that is set to 1, which turns them into quadratic terms not affecting M_h).
+[Auditor note, run 118: OK. Lemma rechecked; (a) gives the diagonal entry h_(i_l) = 1 and (b) the zeros. The planted remark is right: at most C(k,2) members meet E(K), and (a), (b) persist in P_K, so no conditioning factor is needed there. MINOR (rounding): -ln 0.996724 = 0.003281, so the rate is exp(-0.00328 t), not exp(-0.00329 t). Verified on 1000 (h, P) with constructed families (2 to 8 members plus admissible extra monomials) and their planted substitutions, 0 violations.]
 Check (experiments/s41/r1522_struct.py): 300 random cubics on 40 coordinates with random h, 0 violations of the rank bound.
 
 ### 386.2 Conjecture C1414 (induced-family structure)
@@ -14026,6 +14038,7 @@ Let i be the first index with h_(v_i) = 1. Then sigma_h(P) >= #{l : h_(a^i_l) = 
 Since the event {first index = i} depends only on h_(v_1), ..., h_(v_i) and the a^i_l avoid the centres, given that event the h_(a^i_l) are iid Bernoulli(s). With CUBIC-BIAS (R564):
   |E_p[(-1)^P]|^2 <= (1 - s)^m + (1 - s + s (1 - pi_0)^(1/2))^t.
 Special cases: m = 1 with stars at many disjoint centres gives INDUCED-FAMILY-type bounds; triangle parity with centres v_i = x_i y_i (a matching inside a half A) and stars {x_i z, y_i z}, z in the other half B, has m = n/4, t = n/2, giving |bias|^2 <= (1 - s)^(n/4) + 0.99447^(n/2), the same order as R562. Under the planted substitution x_(E(K)) = 1 at most C(k,2) centres and star edges are affected, so the bound holds for P_K with m - C(k,2), t - C(k,2).
+[Auditor note, run 118: OK. The lemma, the conditional independence (the event 'first index = i' depends on centre coordinates only, and star vertices avoid centres) and the triangle parity example (cleanness: {x_i z, y_i z} lies only in the triangle x_i y_i z; x_i z and y_i z' are disjoint edges, so no triangle contains both) were rechecked; under the substitution at most C(k,2) centres are lost and each surviving star loses at most C(k,2) edges. Verified on triangle parity for n = 8, 12, 16 with and without a planted substitution (120 cases, 0 violations).]
 Check (experiments/s41/r1523_multistar.py): triangle parity on K_12, K_16, K_20, 90 random h, 0 violations of the rank bound.
 
 ### 387.3 Dichotomy statement C1415
@@ -14116,3 +14129,14 @@ F276: the principal block M[U, U] sees a monomial only when all d coordinates li
 1. The corollary in 391.2 is conditional on an unproved degree-d structure statement and covers only very small circuits.
 2. The 4-clique computation shows that DEG-D-BIAS as stated is weak at accessible sizes; it was not combined with the R564-style column freedom.
 3. No comparison with the literature on AC0[parity] lower bounds for clique problems was made, to avoid uncertain citations.
+## Auditor revision (2026-12-08, second AI audit, run 118: Sections 380 to 383, rounds 1516 to 1519)
+
+Scope: Sections 380 to 383 read completely (R559 TRIRANK / LOW-RANK-CUBIC, R560 KRON / TRI-PLANT, R561 BLOCK, R562 TRI-UNCOND; C1410, C1411, C1412; F273). Original text kept; seven bracketed annotations inserted (380.1, 380.2, 381.1, 381.3, 382.1, 383.4, 383.5). Findings.
+(1) No GAP and no ERROR in the proved statements: LOW-RANK-CUBIC (380.2), KRON (381.1), BLOCK (382.1), VDC2 (383.2), SUBSPACE (383.3), STAR (383.4), and the assembly TRI-UNCOND (383.5), conditional on R511 (ii), R514, R526 and R558 as quoted (R558 audited in run 117; the coordinatewise form of R511 (ii) was re-derived and verified exactly here).
+(2) MINOR (constants, 383.5): the thresholds 'n - 2k >= 828' and '>= 1659' should read 837 and 1667.
+(3) MINOR (inherited, 380.2): the threshold quoted from R545 is the unrepaired one; see the note in 364.2.
+(4) MINOR (383.4): the star centre must not depend on h; rank M[R, F] <= |R| - 1 always.
+(5) TRI-PLANT (381.3) is conditional on C1411 and superseded by 383; C1410, C1411, C1412 are conjectures and were not tested beyond re-running the author scripts (r1516 to r1519: outputs identical to the text).
+Tests: audits/scripts/audit_r1516_r1519_triparity.py (T1 to T10, 9 s). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 118). Second AI audit of Sections 380 to 383: no gap found.
+
+Second unit of run 118: Sections 384 to 387 (rounds 1520 to 1523: R563 SUPPORT-RANK, R564 CUBIC-BIAS / PLANT-BIAS / DECOMP, R565 INDUCED-FAMILY, R566 MULTI-STAR) read completely; six annotations (384.1, 384.2, 385.2, 385.3, 386.1, 387.2). No GAP and no ERROR in the proved statements. MINOR: 384.2 (for x_e Q the support rank is at most 1, not 0); 385.2 (the loss is C(k,2), not 2 C(k,2)); 386.1 (rate 0.00328, not 0.00329). C1413, C1414, C1415 are conjectures and were not tested. Tests: audits/scripts/audit_r1520_r1523_support_rank.py (U1 to U6, 1 s); author scripts r1520 to r1523 re-run, outputs as in the text. Second AI audit of Sections 384 to 387: no gap found (CUBIC-BIAS and PLANT-BIAS use only R511 (ii) and R514, both re-derived here in the form used).
