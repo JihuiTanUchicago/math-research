@@ -16220,3 +16220,27 @@ C1455: with parts A, B in L and C, D in R (rows (a,c), columns (b,d)), the matri
 2. FIVE-FLAT only identifies the object; the rank statement C1455 is open.
 3. For s >= 6 the top degree and the apex structure grow (several apices), and a general s needs a uniform treatment not yet attempted.
 
+
+
+## Section 444 (round 1579, item 100 round 5/10): affine exponential moment and cross support for the 5-clique flattening (R622); F319; C1456
+
+Status: PENDING AUDIT.
+
+### 444.1 Lemma AFFINE-EXP-MOMENT (proved)
+Let F = F0 + sum over e of u_e W_e with fixed matrices F0, W_e and independent uniform bits u_e. Since E_(x,y) (-1)^(x^T M y) = 2^(-rank M) and E_u (-1)^(u t) = 1[t = 0],
+  E_u 2^(-rank F) = E_(x,y) (-1)^(x^T F0 y) prod_e 1[x^T W_e y = 0] <= P_(x,y)(x^T W_e y = 0 for all e).
+No block structure is needed; R612 is the special case of block-local W_e.
+Exact check (experiments/s41/r1579_affine.py, part 1): 40 random families (up to 4 x 4 matrices, up to 4 bits), both sides by enumeration; equal in all.
+
+### 444.2 Lemma CROSS-SUPPORT (proved)
+In F5 (R621) restricted to rows (a,c) in A x C and columns (b,d) in B x D, with h2, h3, h4 fixed, every term of every entry is Perm over four cross edges, which contains each h-index exactly once; hence each entry is affine (in fact linear plus a constant) in the bits h1(e). The coefficient of h1(ad), a in A, d in D, in entry (a2 c2, b2 d2) is nonzero only if ad is one of the four other edges: a2 d2 (so a2 = a, d2 = d), a2 g for an apex g = d (so a2 = a), b2 c2 or b2 g (impossible, b2 in B), x c2 (impossible, c2 in C) or x d2 with apex x = a (so d2 = d). Therefore W_ad is supported in (row block a) union (column block d). QED.
+Exact check (part 3): for all (a, d) at m = 4 (parts A, B, C, D, E of size 4, p = 1/2), no support entry lies outside row block a and column block d; 30 of the 54 support entries lie outside block (a, d) itself (part 2), so the leakage is substantial.
+
+### 444.3 F319 and C1456
+F319: row-block independence (R611) and the column factorization (R613) fail for F5. C1456: P(x^T W_ad y = 0 for all live ad) <= exp(-c m^2) for the cross-supported W_ad of F5 (with x, y uniform and the fixed graphs and h2, h3, h4 random); by AFFINE-EXP-MOMENT and degree-6 SPARSE-VDC it implies |bias_p(5-clique parity)| <= exp(-c n^2). The decomposition x^T W_ad y = (row-block part with apex g = d) + (block part) + (column-block part with apex x = a) suggests a two-step factorization.
+
+### 444.4 Referee self-criticism
+1. AFFINE-EXP-MOMENT is a restatement of a standard identity; its only new content is that block locality is not needed.
+2. The leakage count is from one random instance at m = 4.
+3. Conditioning on h2, h3, h4 discards their randomness, which may be needed (the coefficients W_ad are themselves random through h2, h3, h4 and can vanish).
+
