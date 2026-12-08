@@ -3699,3 +3699,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1526 (topic check): degree-d part of C1373 (k = n^delta). The planted degree-d bound is in place (R569), but the reachable degree is about log n (F275) and the principal-block version is weak at high degree (F276); the AC0[parity] consequence is conditional and covers only tiny circuits.
 
 - Round 1527 (topic check): the degree-2 and degree-3 parts of C1373 are now written up in one self-contained file (R570). The cubic case still rests on C1415, and the degree barrier F275 is untouched. The write-up adds a triangle-parity bound that needs only R511 (ii).
+
+- Round 1528 (topic check): cubic case of C1373. The multi-star witness of C1415 provably misses Steiner-triple-system cubics, whose support rank is nevertheless maximal (R571, F277). The structure statement should therefore be phrased with support rank or translate rank, not with stars (C1416 and the proposal of Section 393.5).

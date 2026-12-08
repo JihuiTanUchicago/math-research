@@ -14160,3 +14160,45 @@ so adv(t) <= 0.1 for n - k >= 1661 and <= 0.01 for n - k >= 3323. The rate exp(-
 2. The triangle corollary is the only fully explicit cubic statement; for general cubics the write-up proves a conditional statement whose hypothesis (a multi-star in P1 and every P1_K) is exactly what C1415 is meant to supply.
 3. The constants in 4.7 were computed by direct evaluation of the closed form, not by an independent experiment; an auditor should recompute them.
 
+
+
+## Section 393 (round 1528, item 95 round 4/10): Steiner triple system cubics have no clean star of size 2 yet maximal support rank: sigma_h = |supp h| - 1 for odd |supp h| (proved) and numerically always; multi-star witnesses are incomplete for C1415 (R571, STS-SIGMA; F277; C1416)
+
+Status: PENDING AUDIT.
+
+### 393.1 Setting
+G = F2^m, points G - 0, N = 2^m - 1. P_m(x) = sum over lines {a, b, a + b} (a != b nonzero) of x_a x_b x_(a+b), (2^m - 1)(2^m - 2)/6 monomials; every pair of points lies in exactly one monomial. The slice matrices are (C_i)_(jk) = 1 iff i + j + k = 0 (j != k, both != i), so M_h(j, k) = sum_i h_i (C_i)_(jk) = h(j + k) for j != k, with h(0) := 0, and M_h(j, j) = 0 = h(0). Identify h with the element sum_(g in S) g of the group algebra A = F2[G], S = supp h. Then row j of M_h is the indicator of (j + S) - {0} (column 0 does not exist), i.e. the coefficient vector of j h with the coordinate 0 dropped.
+
+### 393.2 Clean stars (proved)
+The link graph L_v is the perfect matching {a, a + v}. A clean star {a_l, a_l + v} of size 2 would need no monomial containing a_1 and a_2 + v; but these two distinct points lie on the line {a_1, a_2 + v, a_1 + a_2 + v}, which is a monomial (its three points are distinct and nonzero since a_1 != a_2, a_1 != a_2 + v). So the clean matching number of every link is <= 1, and P_m has no multi-star (m, t) with t >= 2. After peeling a set W of coordinates, a clean star with point set A at v needs v + (A ∔ A) inside W, which has at least t - 1 elements (F277).
+
+### 393.3 Lemma STS-SIGMA (proved)
+In A = F2[G], h^2 = aug(h) 1, where aug(h) = |S| mod 2: indeed (h^2)(k) = |S cap (S + k)| mod 2, and for k != 0 the involution j -> j + k of S cap (S + k) has no fixed point, so the count is even; (h^2)(0) = |S|.
+(i) sigma_h <= |S| - 1 for S nonempty: the sum of the rows j in S is the coefficient vector of h^2 = aug(h) 1 with coordinate 0 dropped, which is 0.
+(ii) If |S| is odd then sigma_h = |S| - 1: h^2 = 1, so h is a unit and the translates {j h : j in S} are linearly independent (the full matrix H(j, k) = h(j + k) on G x G is invertible); dropping the single column 0 lowers the rank of these |S| rows by at most 1.
+Consequence with CUBIC-BIAS (R564), c = (1 - pi_0)^(1/2), |S| ~ Bin(N, s):
+  |bias P_m|^2 <= P(|S| even) + E[c^(|S| - 1); |S| odd] = (1 + (1 - 2s)^N)/2 + ((1 - s + s c)^N - (1 - s - s c)^N)/(2c),
+so |bias P_m|^2 <= 1/2 + (1 - pi_0)^(-1/2) c_3^N / 2 + (1 - 2s)^N/2 -> 1/2 (rigorous, weak because of the even case).
+
+### 393.4 Computations (experiments/s41/r1528_sts.py, r1528_sts_exact.py)
+| m | N | trials | mean |S| | mean sigma | min sigma - |S| (odd) | min sigma - |S| (even) | mean sigma/|S| | (1/N) log E_h (1 - pi_0)^(sigma/2) |
+|---|---|---|---|---|---|---|---|---|
+| 5 | 31 | 200 | 7.3 | 6.2 | -1 | -5 | 0.8326 | -0.00475 |
+| 6 | 63 | 200 | 14.8 | 13.8 | -1 | -1 | 0.9290 | -0.00520 |
+| 7 | 127 | 200 | 29.3 | 28.3 | -1 | -1 | 0.9649 | -0.00527 |
+| 8 | 255 | 200 | 59.7 | 58.7 | -1 | -1 | 0.9830 | -0.00545 |
+| 9 | 511 | 200 | 119.7 | 118.7 | -1 | -1 | 0.9916 | -0.00549 |
+| 10 | 1023 | 60 | 238.9 | 237.9 | -1 | -1 | 0.9958 | -0.00551 |
+| 11 | 2047 | 60 | 478.3 | 477.3 | -1 | -1 | 0.9979 | -0.00552 |
+The rate approaches log c_3 = -0.005543, the value for sigma_h = |S| - 1 exactly. Exact enumeration at m = 4 (N = 15, 35 lines, all 2^15 vectors h): sigma_h <= |S| - 1 for every nonempty S and = |S| - 1 for every odd S (the single reported exception is S empty, where sigma = 0 > -1); |bias|^2 versus E_h (1 - pi_0)^(sigma_h/2): 0.7564 <= 0.9434 (p = e^(-2)), 0.8847 <= 0.9794 (p = 0.1), 0.2776 <= 0.6548 (p = 0.25).
+Even-case reduction (proved, not closed): choosing a hyperplane H0 with |S cap H0| odd and writing h = h0 + g h1 (h0, h1 in F2[H0]), h0 is a unit with h0^(-1) = h0, and the dependencies among the rows of S correspond exactly to t1 supported on (S - H0) + g with t1 h1 h0 supported in S cap H0; t1 = h1 is always one (giving the -1), and C1416 asks that there be O(1) others.
+
+### 393.5 C1416 and the reformulation of C1415
+C1416: for the projective STS cubics, with |S| even, sigma_h >= |S| - O(1) with probability 1 - o(1) as m -> infinity. With 393.3 this would give |bias P_m|^2 <= exp(-(0.0055 - o(1)) N) and, through PLANT-BIAS (loss C(k,2)), planted advantage exp(-Omega(N)) for k^2 = o(N).
+Proposed replacement for C1415 (translate-rank witness): a cubic P has a (rho, t)-witness if, with probability >= 1 - rho over h, the rows of M_h in supp h contain t rows whose restriction to some t columns is invertible. MULTI-STAR and STS-SIGMA are both instances (identity blocks, resp. group-algebra translates). C1415' : every cubic without a (rho, t)-witness is Q_0 + sum_(i <= R) L_i Q_i + P1 with R = R(rho, t) and P1 having a witness. This is the support-rank statement C1413 in a form that names the certificate.
+
+### 393.6 Referee self-criticism
+1. The proved part of STS-SIGMA covers only odd |S|; the rigorous bias bound 1/2 + o(1) is weak and everything stronger rests on C1416.
+2. F277 shows multi-stars are not the right witness but does not refute C1415 as stated (it quantifies R(t), m(t) loosely, and peeling by general linear forms L_i is not analysed).
+3. C1415' is close to a restatement of C1413; its value is to separate the certificate (an invertible block in the rows of supp h) from the decomposition, not to make the gap smaller.
+

@@ -943,3 +943,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1526: no new external references.
 
 - Round 1527: no new external references.
+
+- Round 1528: no new external references (the identity h^2 = aug(h) in the group algebra of an elementary abelian 2-group is standard).

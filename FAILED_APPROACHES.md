@@ -1750,3 +1750,6 @@ Each van der Corput step squares the bias, so |bias Q| <= eps needs rank >= 2^(d
 For the 4-clique parity (degree 6) rank M[U, U] is 0-4 for n <= 18: a monomial contributes to the principal block only if all its d coordinates lie in U, a loss of about 0.3^d. The rows-in-U, all-columns variant is needed for high degree.
 
 - Round 1527: no new failed approach (documentation round).
+
+## F277 (round 1528): multi-star witnesses are incomplete for C1415
+The projective Steiner triple system cubic P_m (all lines {a, b, a+b} of F2^m - 0) has clean matching number <= 1 in every link graph: the link of v is the perfect matching {a, a + v}, and any two points a_1, a_2 + v lie on a common line, violating cleanness (b). So MULTI-STAR (R566) gives nothing, although CUBIC-BIAS gives |bias|^2 <= exp(-0.0055 N) numerically (R571). Peeling coordinates W (subtracting x_w times the link of w) keeps only lines avoiding W, and a clean star of size t at v then needs v + (A ∔ A) inside W, where A ∔ A is the restricted sumset of the star points, of size >= t - 1; so each clean star costs at least t - 1 peeled coordinates, and the factor 2^R of DECOMP is paid for a gain that MULTI-STAR converts only into (1 - s)^m + c_3^t. The witness in C1415 must be the support rank itself (or a translate-rank structure), not stars.
