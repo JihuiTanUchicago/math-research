@@ -1591,3 +1591,6 @@ Any bound on adv(P) that uses only the change Delta_K P = P(X OR E(K)) - P(X), a
 
 
 ## Note (round 1476): no F-entry. Section 337.
+
+
+## Note (round 1477): no F-entry. Section 338.

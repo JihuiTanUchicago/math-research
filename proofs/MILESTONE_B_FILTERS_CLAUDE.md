@@ -12598,3 +12598,18 @@ Self-critique:
 1. R519 characterizes surplus but not the level condition y(S0 - w) = y(S0) - 1, which also enters the slot definition.
 2. The computation covers every 7th 6-vertex graph rather than all of them, plus random 7-vertex graphs.
 3. No matching was constructed this round; the structured injection remains to be found.
+
+
+## Section 338 (round 1477, item 90 round 3/10): the level condition is 'w outside the support of ker(A_(S0+u+v))'; for bad sets, almost every level-dropping deletion is already a surplus slot (55576 of 55653), so the Hall graph is nearly complete on S0 minus the kernel support (R520, LEVEL-CHAR)
+
+Lemma LEVEL-CHAR (R520).
+(i) For an alternating GF(2) matrix M on a vertex set V and w in V: rank(M restricted to V - w) = rank(M) - 2 iff every vector of ker(M) vanishes at w (w is outside the kernel support), and otherwise the rank is unchanged. Proof: if z in ker(M) has z_w = 1, the column of w is the sum of the columns of supp(z) - w, so deleting column w keeps the column rank, and by symmetry deleting row w as well keeps the rank (the deleted row is the same combination of other rows); if all kernel vectors vanish at w, then e_w is in ker(M)^perp = col(M), and deleting row and column w lowers the rank (it cannot stay, since then e_w would not be needed, contradicting that the restriction of every kernel vector of M_(V-w), extended by 0, lies in ker(M)); by parity the drop is 2.
+(ii) Level condition. For a bad S0 (R518) with M = A_(S0+u+v), y(S0 - w) = y(S0) - 1 iff w is outside the kernel support of M.
+(iii) Computation (experiments/s41/r1477_level.py; min-degree pivots, all 6-vertex graphs and 800 random 7-vertex graphs): 56379 (bad S0, w) pairs, criterion (ii) agrees in all; 55653 deletions drop the level, and only 77 of them fail to be surplus slots (R519). So for a bad S0 the valid deletions are, up to rare exceptions, all w in S0 outside supp ker(A_(S0+u+v)).
+
+Consequence for C1387. Each bad set has out-degree close to |S0 - supp ker(M)|, which is large when M is close to nonsingular; the Hall problem is then a dense bipartite graph between bad sets at level y and slots at level y - 1, and violations can only come from few bad sets whose S0 minus the kernel support is small and from the 77-type exceptions; the next step is to bound the number of bad sets per slot (in-degree) using the same kernel description.
+
+Self-critique:
+1. The proof of (i) is sketched at the level of standard linear algebra; the parity step (drop exactly 2) uses that alternating matrices have even rank.
+2. The 77 exceptions (level drop without surplus) were counted but not characterized; they are where a proof must be careful.
+3. Hall was not proved this round; the description is now complete but the matching argument is still missing.

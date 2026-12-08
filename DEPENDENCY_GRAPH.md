@@ -993,3 +993,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1474: audit run 110 -> R517 (record; R493 (i) slice form corrected, R497 (ii) conditional); item 89 closed; item 90 opened.
 - Round 1475: R515 -> R518 (BAD-CHAR: exact characterization of bad sets; degree-ratio Hall test fails at 7 vertices).
 - Round 1476: R518 -> R519 (SLOT-CHAR: surplus slots characterized by col(A_T) and the pairing omega).
+- Round 1477: R518 + R519 -> R520 (LEVEL-CHAR: level drop iff w outside the kernel support; Hall graph nearly complete).

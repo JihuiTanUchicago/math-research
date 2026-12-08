@@ -841,3 +841,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1475: standard linear algebra over GF(2): for an alternating matrix B, col(B) = ker(B)^perp.
 
 - Round 1476: no new references.
+
+- Round 1477: standard linear algebra (rank change under deleting a row and column of a symmetric or alternating matrix).

@@ -3584,3 +3584,6 @@ Topic check: R518 proves an exact linear-algebra characterization of the bad set
 
 ## Round 1476 (item 90, round 2/10)
 Topic check: R519 gives an exact symplectic characterization of the surplus slots, so both sides of the Hall problem C1387 are now described by the position of the pivot columns relative to col(A_S) and their pairing omega. What remains is the level condition and a canonical injection built from this description.
+
+## Round 1477 (item 90, round 3/10)
+Topic check: R520 characterizes the level condition by the kernel support of A_(S0+u+v), so each bad set has almost all its vertices outside that support as valid deletions. The Hall problem C1387 is thus a dense bipartite graph, and what remains is a bound on how many bad sets map to the same slot.
