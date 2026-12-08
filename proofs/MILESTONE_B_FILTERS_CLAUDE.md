@@ -11982,3 +11982,21 @@ Self-critique:
 1. theta_F was not computed; the lower bound on R(g_i) is only qualitative, and for non-edges touching V(F) theta_F can be much larger than K2/M.
 2. The computation is one configuration at n = 12 (p = 0.3), with non-edges placed away from F; it illustrates (i)-(ii) but does not test adversarial placements.
 3. The mixed cut inequality (iv) assumes each cut gate is read through one mixed certificate; a general gate is a union of many mixed implicants, and the union bound over them is where C1365's global certificates re-enter.
+
+
+## Section 308 (round 1447, item 87 round 3/10): theta_F computed; a common non-edge core factors out exactly, so the (1-p)^(-s) blow-up of the null Janson term is removable by core conditioning; the residual case is sunflower-free non-edge families (R490, CORE-COND; C1366 reduced to C1367)
+
+Setting of R487-R489.
+
+Lemma CORE-COND (R490).
+(i) theta_F. Let F be a c-clique and draw K with weight proportional to its planted contribution to F. For an edge e with exactly one endpoint in V(F): theta = w_c (k-c)/n + (1 - w_c) O(k^2/n^2), where w_c = P_w[V(F) inside K]; for an edge with no endpoint in V(F): theta = O(k^2/n^2). Proof: given V(F) inside K the other endpoint lies in K with probability (k-c)/(n-c); otherwise both endpoints must be in K, probability O(k^2/n^2). Exact values (experiments/s41/r1447_core.py, p = 0.3, c = 3): n = 12, k = 4: theta_touch = 0.114, theta_out = 0.032, w_c = 0.48; n = 14, k = 5: 0.169, 0.042, 0.63; n = 16, k = 5: 0.132, 0.041, 0.47. Hence the factor (1 - nu theta) of R489 (ii) is 1 - o(1) as soon as the number of non-edges touching V(F) is o(n/k) and the total is o(n^2/k^2).
+(ii) Core factorization. If gates g_i = A AND h_i share a common non-edge core N_0 (A = 'all of N_0 absent', h_i mixed gates on the other pairs), then P_X[union g_i] = P_X[A] P_X[union h_i | A], and X conditioned on A is uniform on m-edge graphs over the M - s remaining pairs: again a slice, of the same density up to s/M. So the Janson term for the h_i is computed in the conditioned slice without the (1-p)^(-s) factor. Exact (n = 200, p = e^(-2), two disjoint triangles sharing s non-edges): C_X = 1.00, 4.27, 1.4e3, 4.9e12, 7.8e64 for s = 0, 10, 50, 200, 1000 unconditioned, and 0.99711 to 0.99713 after conditioning. On the planted side, conditioning on A gives a planted k-clique avoiding N_0; by R488 the planted/null ratio of A is at most exp(s C(k,2)/(M - C(k,2))), so the conditioning costs that factor in max_g R(g) and nothing in D.
+(iii) Sunflower reduction. For a family of non-edge sets N_i of size at most nu, the Erdős-Rado sunflower lemma gives, in any subfamily of more than nu! (r-1)^nu sets, a sunflower with r petals; conditioning on its core and plucking the petals after each gate (as audit run 105 requires for clique terms) applies verbatim to non-edge sets. What remains is a family with pairwise non-edge intersections of size at most s_0 in each sunflower-free block, for which Delta <= (1-p)^(-s_0) p^(-a) sum over dependent pairs P_X[g_1] P_X[g_2].
+(iv) Cost. With nu = o(n^2/k^2) the sunflower bound nu! (r-1)^nu is astronomically larger than any polynomial circuit size, so for small nu the reduction is free; for global certificates (nu = Theta(n^2/k^2), C1365) every family of polynomial size may be sunflower-free with large pairwise intersections, and then the null Janson term is the obstruction.
+
+C1366 reduced to C1367 (new): for polynomial-size families of non-edge sets of size nu = Theta(n^2/k^2) at slice density p = e^(-2), with pairwise intersections s_ij, is sum over pairs P_X[g_i] P_X[g_j] (1-p)^(-s_ij) bounded by poly(S) beta^2 when the total null mass is at most beta? (Random non-edge sets of that size intersect in about nu^2/M = Theta(n^2/k^4) pairs, giving factor exp(0.145 n^2/k^4).)
+
+Self-critique:
+1. theta_F was computed only for c = 3 at p = 0.3; the asymptotic form in (i) is a one-line estimate, not a computation at k = ln n.
+2. The core factorization (ii) is exact, but its planted cost exp(s C(k,2)/M) was only bounded, and combining it with plucking of clique terms in the same gate was not written out.
+3. C1367's heuristic for random non-edge sets ignores that the circuit chooses the sets; an adversarial family could have much larger intersections, which is the real question.

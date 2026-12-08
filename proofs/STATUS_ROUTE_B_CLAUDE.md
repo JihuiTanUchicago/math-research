@@ -3494,3 +3494,6 @@ Topic check: R488 shows that non-edge conditions on fewer than about n^2/k^2 edg
 
 ## Round 1446 (item 87, round 2/10)
 Topic check: R489 shows that gates sharing non-edges do not increase the planted excess overlap D, so the mixed cut inequality holds with the clique-part D for certificates with o(n^2/k^2) non-edges. The new cost sits in the null Janson term, multiplied by (1-p)^(-s) for s shared non-edges (C1366).
+
+## Round 1447 (item 87, round 3/10)
+Topic check: R490 shows the null Janson blow-up from shared non-edges is removable when the shared part is a common core (exact conditioning gives a smaller slice), and sunflowers plus plucking reduce general families to sunflower-free blocks. The obstruction is now isolated in C1367: polynomial families of global (Theta(n^2/k^2)) non-edge sets with large pairwise intersections.

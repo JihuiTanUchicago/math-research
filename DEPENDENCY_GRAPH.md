@@ -963,3 +963,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1444: R472 + R480-R484 + R486 -> R487 (SLICE-BREAK: the cut argument fails on the slice at the certificate-shape step); item 86 closed; item 87 (mixed certificates: clique pieces plus non-edges) opened.
 - Round 1445: R480 + R487 -> R488 (MIXED-RATIO: few non-edges cost exp(nu K2/M)); C1364 partly answered; C1365 (global non-edge certificates).
 - Round 1446: R480 + R488 -> R489 (MIXED-OVERLAP: D unchanged, shared non-edges only in null Janson Delta); mixed cut inequality; C1366.
+- Round 1447: R488 + R489 + sunflower plucking -> R490 (CORE-COND: common non-edge cores condition out; residual = sunflower-free global families); C1366 -> C1367.

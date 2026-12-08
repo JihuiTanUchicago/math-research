@@ -781,3 +781,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1445: no new references (R488 uses only exact counting on G(n,m)).
 
 - Round 1446: no new references (R489 uses exact counting on G(n,m) and Janson's inequality as in audit run 102).
+
+- Round 1447: Erdős-Rado sunflower lemma (P. Erdős, R. Rado, Intersection theorems for systems of sets, J. London Math. Soc. 35 (1960) 85-90), applied to non-edge sets in R490 (iii).

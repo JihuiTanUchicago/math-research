@@ -1493,3 +1493,6 @@ All circuit steps use monotonicity (X + E(A) inside Y, certificates as edge sets
 
 
 ## Note (round 1446): no F-entry; the feared blow-up of the overlap D for gates sharing non-edges does not occur on the planted side (R489); the cost moves to the null Janson term (C1366). Section 307.
+
+
+## Note (round 1447): no F-entry; the null Janson blow-up from a common non-edge core (C_X up to 7.8e64 at n = 200, s = 1000) is an artefact removed exactly by conditioning on the core (R490). Section 308.
