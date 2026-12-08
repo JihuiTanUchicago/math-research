@@ -12000,3 +12000,24 @@ Self-critique:
 1. theta_F was computed only for c = 3 at p = 0.3; the asymptotic form in (i) is a one-line estimate, not a computation at k = ln n.
 2. The core factorization (ii) is exact, but its planted cost exp(s C(k,2)/M) was only bounded, and combining it with plucking of clique terms in the same gate was not written out.
 3. C1367's heuristic for random non-edge sets ignores that the circuit chooses the sets; an adversarial family could have much larger intersections, which is the real question.
+
+
+## Section 309 (round 1448, item 87 round 4/10): Janson's inequality holds for mixed conjunctions with Delta/(1 - mu), transfers to the slice at a polynomial cost, and Delta/mu <= S; the null side of the slice cut argument costs at most a polynomial factor, so C1367 is not an obstruction and everything reduces to C1365 (R491, MIXED-JANSON)
+
+Setting: events B_i = 'all edges of F_i present and all edges of N_i absent' (mixed conjunctions); i ~ j if their pair sets meet and they are compatible (incompatible pairs have P[B_i B_j] = 0 and contribute nothing); mu = sum P[B_i], Delta = sum over i < j, i ~ j of P[B_i B_j].
+
+Lemma MIXED-JANSON (R491).
+(i) Product space G(n,p), mu < 1: P[no B_i] <= exp(-mu + Delta/(1 - mu)). Proof: as in Boppana-Spencer, P[B_i | intersection over j < i of not B_j] >= P[B_i | C_i] - sum over j < i, j ~ i of P[B_i B_j | C_i], where C_i is the intersection of not B_j over j < i not dependent on i; P[B_i | C_i] = P[B_i] by independence (disjoint pair sets). The Harris step used for increasing events is unavailable for mixed conjunctions (B_i B_j and C_i can be positively correlated when they share pairs with opposite literals), and is replaced by P[B_i B_j | C_i] <= P[B_i B_j]/P[C_i] <= P[B_i B_j]/(1 - mu). Multiply over i.
+(ii) Exact check (experiments/s41/r1448_janson.py, random mixed families on 12-14 pairs, product space): max of P[none]/exp(-mu + Delta/(1-mu)) is 0.994 (p = e^(-2), S = 6), 0.333 (p = 0.3, S = 8), 0.986 (p = e^(-2), S = 10); the plain bound exp(-mu + Delta) was not violated in 750 trials either.
+(iii) Slice transfer. The slice G(n,m) is G(n,p) conditioned on |E| = m, and P[|E| = m] >= c/sqrt(p(1-p)M) at m = pM, so every null-side probability bound transfers at a factor O(n). This avoids the slice dependence between conditions on disjoint pair sets, which for global non-edge sets (nu = Theta(n^2/k^2)) is of order exp(Theta(nu^2/M)) and must not be handled pairwise.
+(iv) Delta/mu <= S - 1 always, since P[B_i B_j] <= P[B_i]. With the extended form of Janson's inequality (P[none] <= exp(-mu^2/(2 Delta')) when Delta' >= mu, proved by applying (i) to a random subfamily, here with Delta' = Delta/(1 - mu)), the effective mean is at least mu/(1 + 2 Lambda/(1 - beta)), Lambda = Delta/mu <= S. So in any cut-type bound S >= Q the null side costs at most S >= (Q/O(n))^(1/2): a polynomial loss.
+(v) The loss can be of order S: the near-duplicate family N_i = (N_0 minus e_i) plus e'_i (no 3-petal sunflower with core N_0 minus everything) has Lambda = (S-1)(1-p)^2, i.e. 6.7, 74, 747 at S = 10, 100, 1000 (p = e^(-2)).
+
+Consequence. C1367 is answered: the null Janson term of a slice circuit never costs more than a polynomial factor (square root and O(n)). Together with R488-R490 the whole null side and the overlap D of the cut argument survive on the slice up to polynomial factors. The only remaining place where the slice cut argument can lose super-polynomially is the planted/null ratio max_g R(g) of gates with global certificates (C1365; R488 (v): R = cl_k(G)/E cl_k up to n^(Theta(k)) for full-graph certificates).
+
+C1365 sharpened (C1368, new): for a slice circuit of size S, let R_max be the largest planted/null ratio over its gates read through mixed implicants with Theta(n^2/k^2) non-edges and null mass at least beta/S. Is R_max <= n^(o(k)) for S = poly(n)? A yes answer would give a super-polynomial slice lower bound by the mixed cut inequality (R489 (iv)); a no answer is a specific gate type that every lower-bound proof of this kind must handle.
+
+Self-critique:
+1. The extended Janson form in (iv) was quoted and its mixed version argued by subsampling, not written out in full.
+2. The slice transfer (iii) is clean for upper bounds on null probabilities, but the planted side was not transferred, and the cut inequality mixes both.
+3. C1368 is a reformulation; nothing in items 86-87 so far indicates how to bound R_max for polynomial-size circuits, and this is where all known barriers concentrate.

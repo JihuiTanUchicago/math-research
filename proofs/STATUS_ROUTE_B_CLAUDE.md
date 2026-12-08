@@ -3497,3 +3497,6 @@ Topic check: R489 shows that gates sharing non-edges do not increase the planted
 
 ## Round 1447 (item 87, round 3/10)
 Topic check: R490 shows the null Janson blow-up from shared non-edges is removable when the shared part is a common core (exact conditioning gives a smaller slice), and sunflowers plus plucking reduce general families to sunflower-free blocks. The obstruction is now isolated in C1367: polynomial families of global (Theta(n^2/k^2)) non-edge sets with large pairwise intersections.
+
+## Round 1448 (item 87, round 4/10)
+Topic check: R491 proves Janson's inequality for mixed conjunctions (with Delta/(1-mu)) and shows the null side of the slice cut argument costs at most polynomial factors, so C1367 is not an obstruction. Every super-polynomial loss is now located in one quantity, the planted/null ratio of gates with global mixed implicants (C1368).

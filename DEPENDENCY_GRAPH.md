@@ -964,3 +964,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1445: R480 + R487 -> R488 (MIXED-RATIO: few non-edges cost exp(nu K2/M)); C1364 partly answered; C1365 (global non-edge certificates).
 - Round 1446: R480 + R488 -> R489 (MIXED-OVERLAP: D unchanged, shared non-edges only in null Janson Delta); mixed cut inequality; C1366.
 - Round 1447: R488 + R489 + sunflower plucking -> R490 (CORE-COND: common non-edge cores condition out; residual = sunflower-free global families); C1366 -> C1367.
+- Round 1448: R488-R490 + Janson -> R491 (MIXED-JANSON: null side costs only polynomial factors); C1367 answered; C1365 -> C1368 (planted ratio of global gates).

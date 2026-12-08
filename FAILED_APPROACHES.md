@@ -1496,3 +1496,6 @@ All circuit steps use monotonicity (X + E(A) inside Y, certificates as edge sets
 
 
 ## Note (round 1447): no F-entry; the null Janson blow-up from a common non-edge core (C_X up to 7.8e64 at n = 200, s = 1000) is an artefact removed exactly by conditioning on the core (R490). Section 308.
+
+
+## Note (round 1448): no F-entry; the suspected null-side obstruction C1367 does not exist beyond polynomial factors (R491). The Harris step in Janson's proof is invalid for mixed conjunctions but is replaced by conditioning at cost 1/(1-mu). Section 309.
