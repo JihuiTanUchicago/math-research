@@ -3467,3 +3467,6 @@ Topic check: gates that mix different vertex sets do no harm to the Razborov cou
 
 ## Round 1437 (item 86, round 3/10)
 Topic check: a short direct argument shows that every detected clique's certificate passes through a layer of gates that must already be on in the null graph unless the circuit has very many of them, giving size at least about n^(0.18 k), superpolynomial for k = ln n, provided the clique families accepted by these gates do not overlap like sunflowers (R480). This removes the approximation machinery and leaves exactly the sunflower obstruction (C1359).
+
+## Round 1438 (item 86, round 4/10)
+Topic check: each gate on the certificate cut costs either its core-coverage or its spread bound, so constant-size sunflower cores give only polynomial lower bounds, cores of size sqrt(k) give n^(Omega(sqrt log n)), and spread families give n^(Omega(log n)) (R481). The remaining step is a spread/sunflower decomposition of the accepted clique families in the style of Alweiss-Lovett-Wu-Zhang (C1360); all of this stays within monotone circuits.

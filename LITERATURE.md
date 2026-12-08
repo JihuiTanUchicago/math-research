@@ -763,3 +763,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1436: no new reference.
 
 - Round 1437: no new reference (the sunflower obstruction is the one addressed by Razborov's approximation method and its robust-sunflower refinements, as already cited).
+
+- Round 1438: R. Alweiss, S. Lovett, K. Wu, J. Zhang, Improved bounds for the sunflower lemma, Annals of Mathematics 194 (2021) 795-815 (spread lemma; used as the decomposition tool proposed in C1360).

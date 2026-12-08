@@ -954,3 +954,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1435: R474 + R476 -> R478 (LOCAL): H6 automatic for vertex-local gates; C1357 (mixing gates) carries the content of C1356.
 - Round 1436: R474-R478 -> R479 (MIX0): mixing above the discard level harmless; C1358 (vertex-local branch above L2 on most certificates) refines C1357.
 - Round 1437: R473 + R476 (tree on E(K)) + second moment -> R480 (CUT): S >= beta P[detected]/((1 + D) N*) directly; C1359 (bounded overlap D at the cut, sunflower cores) -> S >= n^(Omega(log n)) at k = ln n (conditional).
+- Round 1438: R480 -> R481 (CORECUT): per-gate min(core bound, spread bound); C1360 (ALWZ-type decomposition of cut families + spread-to-Delta translation) -> S >= n^(Omega(k)) or n^(Omega(sqrt k)).

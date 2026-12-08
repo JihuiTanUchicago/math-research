@@ -11758,3 +11758,30 @@ Self-critique:
 1. (ii) assumes the certificate tree's leaves have at most s vertices and fan-in 2; unbounded fan-in or large leaves change the cut sizes and were not treated.
 2. 'Detected' uses exact cores (C accepts the bare clique on K, H4); circuits that detect K only together with outside structure are not covered.
 3. The reduction moves all difficulty into D; for gates whose accepted families are sunflowers with small cores, D is huge and the bound drops to polynomial, exactly as in the known monotone lower-bound theory, so C1359 is not easier than the robust-sunflower question.
+
+
+## Section 299 (round 1438, item 86 round 4/10): Lemma CORECUT: each cut gate costs at most min(m [k]_c/[n]_c, (1 + D) N*); cores of size c give S >= n^(c(1 - o(1)))/m, so n^(Omega(sqrt k)) needs cut cores of size Omega(sqrt k) and n^(Omega(k)) cores of size Omega(k) or spread families; the dichotomy is the spread/sunflower decomposition (R481, C1360)
+
+Lemma CORECUT (R481, proved; refines R480).
+(i) In R480 (iv) each cut gate g contributes P_K[g in Q_s(K)] min(1, P[g off in X]) to beta P[detected]. Besides the spread bound (1 + D_g) N* of R480, every gate satisfies the trivial bound P_K[g in Q_s(K)] <= kappa_g := P_K[K contains some U in A_g]. If A_g is covered by m sunflowers with cores C_1..C_m of size >= c (every U in A_g contains some C_i), then kappa_g <= m [k]_c/[n]_c.
+(ii) Hence beta P[detected] <= sum_g min(kappa_g, (1 + D_g) N*) and S >= beta P[detected] / max_g min(m_g [k]_(c_g)/[n]_(c_g), (1 + D_g) N*). A cut gate is cheap (contributes a lot per gate) only if its accepted family is both heavily overlapping (D_g large) and covered by few cores of small size.
+(iii) Second-moment failure of R480 is exactly the sunflower case: a family with core C has P[on in X] <= p^(C(c,2)); the core bound (i) replaces it.
+(iv) Computation (experiments/s41/r1438_corecut.py, exact log scale), exponent x in S >= n^x from cores of size c with m = 1, and from the spread part at s = k/4:
+
+| n | k | c = 1 | c = 2 | c = 3 | c = sqrt k | c = k/4 | spread part (R480) |
+|---|---|---|---|---|---|---|---|
+| 2^64 | 44 | 0.91 | 1.83 | 2.75 | 6.41 (c = 7) | 10.09 (c = 11) | 7.7 |
+| 2^256 | 177 | 0.97 | 1.94 | 2.91 | 12.62 (c = 13) | 42.75 (c = 44) | 32.25 |
+| 2^1024 | 710 | 0.99 | 1.98 | 2.97 | 26.75 (c = 27) | 175.40 (c = 177) | 131.8 |
+
+So cores of size c cost n^(c(1 - o(1))) per unit of m: constant cores give only polynomial bounds, cores of size sqrt k give n^(Omega(sqrt k)) (the n^(c sqrt k) of audit run 105 for the plucking route), cores of size Omega(k) or spread families give n^(Omega(k)).
+(v) Dichotomy needed. Every accepted family A_g should split into pieces that are either spread (D small relative to mu) or covered by few large cores. This is the form of the spread lemma of Alweiss, Lovett, Wu and Zhang (Improved bounds for the sunflower lemma, Annals of Mathematics 2021): a family that is not R-spread has a set C on which its restriction is denser than R^(-|C|) times the family, and iterating gives a decomposition into cores with spread restrictions.
+
+C1360 (refines C1359). For monotone detectors of size n^(O(log n)) with P[C(X) = 1] <= 1 - beta, each cut family A_g admits a decomposition into at most n^(o(k)) pieces, each either (a) with core of size >= c* = Omega(k) or (b) whose petal family (conditioned on its core) satisfies Delta/mu = n^(o(k)) at threshold density, where the spread-to-Janson translation holds for clique families; then R480-R481 give S >= n^(Omega(k)). With c* = Omega(sqrt k) only, the same argument gives n^(Omega(sqrt k)) and needs no new input beyond the ALWZ spread lemma and a spread-to-Delta estimate for clique families.
+
+Bearing on P vs NP. Structural, and a clear statement of where this route stands: the planted-clique lower bound for monotone circuits at k = ln n reduces, through the direct cut argument, to a spread/sunflower decomposition of the clique families accepted at one level of the certificate; constant-size cores give polynomial bounds, sqrt(k)-size cores give n^(Omega(sqrt log n)), and linear-size cores or spreadness give n^(Omega(log n)). This mirrors the known landscape of monotone clique lower bounds; nothing here goes beyond monotone circuits.
+
+Self-critique:
+1. The translation from ALWZ-spreadness (a combinatorial density condition) to the Janson ratio Delta/mu for clique events at threshold density is asserted in C1360, not proved.
+2. The bound kappa_g <= m [k]_c/[n]_c needs a cover by m cores; the number m of pieces in an ALWZ-type decomposition can be large, and its size was not estimated.
+3. The whole route concerns monotone circuits; even a complete proof would give a monotone lower bound, not a statement about P vs NP.
