@@ -1700,3 +1700,6 @@ Deleting the smallest vertex of every contained family monomial is injective and
 
 ## F269 (round 1510): Deletion-Lemma-only fibre relaxation
 Maximizing the fibre weight subject only to the Deletion Lemma constraints exceeds (1 - s^3)^nu for nu = 2, 3 at every s in [0.1, 0.5] (0.78125 versus 0.765625 at nu = 2, s = 1/2). The proof of the product bound must use the affine dependence of the entries on S.
+
+## F270 (round 1511): naive induction on nu for C1407
+Charging a zero pattern S' + m to the slack of pattern m - x at the same S' needs the slice of x to vanish on the pairs of S'; with H containing {a,0,1}, {b,0,1}, {c,0,1} and S' = {0,1} no x works. The induction must move S' or average over x.

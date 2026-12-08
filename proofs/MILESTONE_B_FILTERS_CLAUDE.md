@@ -13623,3 +13623,27 @@ So the affine structure of the entries (zero second differences across different
 1. Random sampling of (H, q) is not adversarial; for nu = 3 the sampled ratios are far from 1 and say little. An exhaustive search over q for each H at nu = 2 (2^15 constants) is feasible and should be done.
 2. C1407 is a statement for all nu; a proof needs a tensorization or an induction on nu that uses the affine structure.
 3. The general-j case is untouched.
+
+## Section 374 (round 1511, item 93 round 7/10): C1407 holds exhaustively at nu = 2 (all 4172 hypergraph classes times all 2^15 pair constants), tight only for H = the family itself with q = 0; hence the j = 1 product bound P(M_T = 0 on T) <= (1 - s^3)^nu holds for nu <= 2; the naive charging step of an induction on nu fails (R554, NU2-EXHAUST; F270)
+
+Status: PENDING AUDIT.
+
+### 374.1 Exhaustive computation (experiments/s41/r1511_nu2.c, r1511_poly.py)
+U = {0, ..., 5}, family triples {0,1,2}, {3,4,5}. All hypergraphs H containing them (2^18 choices of the other 18 triples) were reduced to 4172 classes under the 72 symmetries preserving the family; for each class all 2^15 constant vectors q were enumerated (136.7 million pairs (H, q)).
+| s | max over (H, q) of fibre weight / (1 - s^3)^2 |
+|---|---|
+| 0.1 | 1.000000000000000 |
+| 0.2 | 1.000000000000000 |
+| 0.3 | 0.999999999999999 |
+| 0.4 | 0.999999999999999 |
+| 0.5 | 1.000000000000000 |
+The maximum 1 is attained by H = {012, 345}, q = 0, where the two triples act independently. Each pair (H, q) produces a size profile (a_0, ..., a_6) (a_k = number of zero patterns of size k); there are 1705 distinct profiles, and for each the polynomial (1 - s^3)^2 - sum_k a_k s^k (1 - s)^(6 - k) was evaluated exactly (rational arithmetic) at 1001 points of [0, 1/2]: never negative; it vanishes identically for exactly one profile (the product case).
+Consequence: by R553 (fibre reduction), P(M_T = 0 on T) <= (1 - s^3)^nu for every cubic, every quadratic part and nu <= 2 disjoint monomials (nu = 1 is R552). This is the j = 1 case of C1403 for nu <= 2.
+
+### 374.2 Induction on nu: where the naive step fails (F270)
+Split U = U' + m with m = {a, b, c} the last triple, P = S cap m, S' = S cap U'. Then Z(S) <= Z'_P(S'), where Z'_P is a pure fibre problem on U' with constants q'_p = q_p + #{u in P : u + p in H}, so for P != m the induction hypothesis gives sum_(S') w Z'_P <= (1 - s^3)^(nu - 1). For P = m one would charge S' with Z(S' + m) = 1 to the slack of pattern m - x at the same S', which exists if Z'_(m - x)(S') = 1; given Z(S' + m) = 1 this holds iff the slice of x vanishes on the pairs inside S'. It fails when every vertex of m forms a monomial with some pair inside S' (e.g. H containing {a,0,1}, {b,0,1}, {c,0,1}, S' = {0, 1}, q_01 = 1). So the induction needs a charging that moves S' as well, or an averaged inequality over x.
+
+### 374.3 Referee self-criticism
+1. The nu = 2 result is a finite computation; the profile check uses a grid of rationals, not a certificate of nonnegativity of the degree-6 polynomials (a Sturm-sequence check would make it exact).
+2. nu = 3 (9 vertices, 2^81 hypergraphs before symmetry) is out of reach by enumeration; a proof for general nu is still missing.
+3. Only the j = 1 case of C1403 is covered.

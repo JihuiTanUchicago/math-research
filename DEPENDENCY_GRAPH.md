@@ -1027,3 +1027,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1508: R551 (DELETION) -> C1406 -> C1403 at j = 1
 - Round 1509: R551 -> R552 (ONE-MONOMIAL: C1403 for j = 1, nu = 1); F268; C1406 for nu >= 2 open
 - Round 1510: R553 (FIBRE): C1407 -> C1406 -> C1403 at j = 1; F269
+- Round 1511: R553 + R554 (NU2-EXHAUST) -> C1403 at j = 1 for nu <= 2; F270

@@ -1082,6 +1082,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1508: R551: C1406 needs a collision-free choice of the deleted vertex; open also the rank (general j) analogue of the Deletion Lemma.
 - Round 1509: R552: j = 1, nu = 1 case proved; open: the product bound (1 - s^3)^nu at j = 1 (charging the pattern-m zero sets needs C_a to vanish on T - m, Section 372.3) and the general j.
 - Round 1510: R553: the j = 1 product bound is the pure fibre statement C1407; open: exhaustive nu = 2 check over the constants and a proof using the affine structure.
+- Round 1511: R554: C1407 proved computationally for nu <= 2; open: general nu (a charging that moves S, or tensorization), and the general-j case.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

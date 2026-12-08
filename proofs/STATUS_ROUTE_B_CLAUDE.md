@@ -3665,3 +3665,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1509 (topic check): on the cubic null-bias part of the bias chain behind C1373. The j = 1, nu = 1 case is proved (R552); for the product bound the canonical deletion map nearly works (3 bad images in 3330) and the remaining obstacle is isolated.
 
 - Round 1510 (topic check): on the cubic null-bias part of the bias chain behind C1373. The j = 1 product bound reduces to a finite pure fibre statement (C1407), which holds in all samples; the Deletion Lemma alone does not suffice (F269).
+
+- Round 1511 (topic check): on the cubic null-bias part of the bias chain behind C1373. The j = 1 product bound is now established for nu <= 2 (R554, exhaustive), and the obstacle for a general induction is explicit (F270).
