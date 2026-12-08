@@ -977,3 +977,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1543: the U^3 inverse theorem over F2^n (B. Green and T. Tao, An inverse theorem for the Gowers U^3(G) norm, Proc. Edinburgh Math. Soc. 51 (2008); A. Samorodnitsky, Low-degree tests at large distances, STOC 2007) gives, for uniform directions, that a large U^3 norm forces correlation with a quadratic phase; R586 reduces the planted cubic problem to a biased-direction analogue (C1429), for which no reference is known to us.
 
 - Round 1544: pequalnp-proofs recheck: FETCH_HEAD = 4db4bf951404b36631eab8311508cfb712268273, identical to 4db4bf9; nothing new. Next recheck in round 1554.
+
+- Round 1545: Bogolyubov lemma in F2^n (if |A| >= alpha 2^n then A + A + A + A contains a subspace of codimension <= alpha^(-2)), see B. Green, Finite field models in additive combinatorics, Surveys in Combinatorics 2005; U^3 inverse theorem over F2^n: B. Green and T. Tao, An inverse theorem for the Gowers U^3(G) norm, Proc. Edinburgh Math. Soc. 51 (2008), and A. Samorodnitsky, Low-degree tests at large distances, STOC 2007; Kaufman-Lovett FOCS 2008 as before.

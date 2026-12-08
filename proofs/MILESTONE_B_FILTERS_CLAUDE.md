@@ -14918,3 +14918,30 @@ C1429 (biased-direction U^3 inverse; the uniform case is known), C1420/C1422 (ex
 2. The family results (cliques, join patterns) do not transfer to general polynomials (F285, F286), so they do not advance C1373 at growing degree beyond these families.
 3. The cubic reduction ends in a statement (C1429) whose uniform special case is a deep theorem; the biased case may be comparably hard.
 
+
+
+## Section 410 (round 1545, item 97 round 1/10): biased-direction rank functionals are controlled by uniform ones (Bogolyubov); C1429 holds over full coordinates by the F2 U^3 inverse theorem; the SPLIT-PIVOT chain needs a partial U^3 inverse along complementary random coordinate sets (R588, BIAS-COMPARE and C1429-FULL; F289; C1430)
+
+Status: PENDING AUDIT.
+
+### 410.1 Lemma BIAS-COMPARE (proved)
+Let T_P be the trilinear form of the cubic part of P ((T_P)(g, a, b) = c_(gab)), D a set of direction coordinates, T a set of row coordinates, and for x, y in F2^T let w(x, y) in F2^D be the vector w(x,y)_g = T_P(g, x, y). For rho in (0, 1/2) and lambda = 1 - 2 rho:
+  Lambda_rho := E_(u ~ Bernoulli(rho)^D) 2^(-rank M_u[T,T]) = E_(x,y in F2^T) lambda^(|w(x,y)|),
+and Lambda_(1/2) = P_(x,y)(w(x, y) = 0). If Lambda_rho >= eta then
+  Lambda_(1/2) >= (eta/2) 2^(-8 L - 16/eta^2),   L = ceil(ln(4/eta)/ln(1/lambda)).
+Proof. 2^(-rank A) = E_(x,y) (-1)^(x^T A y) for an alternating (indeed any) matrix A, and x^T M_u y = sum_g u_g T_P(g, x, y); averaging over u with independent Bernoulli(rho) coordinates gives prod_g (1 - 2 rho w_g) = lambda^(|w|). For fixed x the map y -> w(x, y) is linear with image W_x, and w(x, y) is uniform on W_x. Let phi(x) = E_y lambda^(|w(x,y)|); by Markov P_x(phi(x) >= eta/2) >= eta/2. For such x, P_y(|w(x,y)| <= L) >= eta/2 - lambda^(L+1) >= eta/4, so A_x = {w in W_x : |w| <= L} has density >= eta/4 in W_x. By Bogolyubov, A_x + A_x + A_x + A_x contains a subspace V of W_x of codimension <= 16/eta^2 in W_x; every vector of V has weight <= 4L, and a subspace all of whose vectors have weight <= 4L has support of size <= 8L (the average weight over V is |supp V|/2), hence dimension <= 8L. So dim W_x <= 8L + 16/eta^2 and P_y(w(x,y) = 0) = 2^(-dim W_x). Averaging over x gives the claim. QED.
+
+### 410.2 Theorem C1429-FULL (proved from cited theorems)
+If D = T = all coordinates and E_(u ~ Bernoulli(rho)) 2^(-rank M_u) >= eta, then r3(P) <= c(eta, rho).
+Proof. By BIAS-COMPARE, ||(-1)^P||_(U^3)^8 = E_(u uniform) 2^(-rank M_u) = Lambda_(1/2) >= eta1(eta, rho) > 0 (for a cubic, D_(h1) D_(h2) D_(h3) P = T_P(h1, h2, h3) is constant). The U^3 inverse theorem over F2 (Green-Tao 2008; Samorodnitsky 2007) gives a quadratic q with |E (-1)^(P + q)| >= eps(eta1) > 0. Kaufman-Lovett gives P + q = Phi(G_1, ..., G_c) with deg G_i <= 2 and c = c(eps), so r3(P) <= c + 1 (add q). QED.
+
+### 410.3 The partitioned case and C1430
+SPLIT-PIVOT produces D = S1 and T = complement of S1 (S1 of density p). BIAS-COMPARE (with D = S1, rows T) turns Psi(P) >= eta (for a set of S1 of probability >= eta/2) into a lower bound on
+  Lambda_(1/2)(S1) = E_(u in F2^(S1), x, y in F2^T) (-1)^(T_P(u, x, y)) = bias of the polarized cubic Q_(S1,T)(u, x, y),
+the partial U^3 norm ||(-1)^P||_(U(S1, T, T))^8. Kaufman-Lovett gives r3(Q_(S1,T)) <= c. C1430: if bias(Q_(S1,T)) >= eta for a set of S1 (random of density p) of probability >= eta, then r3(P) <= c(eta). Together with LOW-R3, SPLIT-PIVOT, BIAS-COMPARE and AVG-DELETION, C1430 gives the cubic case of C1373. F289 records why the full-coordinate theorem does not apply directly.
+
+### 410.4 Referee self-criticism
+1. The constants in BIAS-COMPARE (2^(-16/eta^2)) and in the cited inverse theorems are poor; the reduction is qualitative.
+2. C1429-FULL relies on two deep cited theorems whose F2 versions we take as stated; their precise quantitative forms were not checked here.
+3. C1430 is genuinely new: inverse theorems for Gowers-type norms along different coordinate subgroups with a random partition are not standard, and the characteristic-2 loss of information in the polarization may make it false as stated; a counterexample search is the natural next step.
+

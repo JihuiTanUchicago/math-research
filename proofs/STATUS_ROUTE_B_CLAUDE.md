@@ -3733,3 +3733,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1543 (topic check): null side of the cubic case of C1373. A split of the coupling set plus MIXED-PIVOT replaces the sparse principal block by a dense one with sparse directions (R586), so the remaining structure statement is a biased-direction U^3 inverse theorem (C1429), the natural analogue of the known F2 U^3 inverse theorem.
 
 - Round 1544 (topic check): item 96 closed. Clique and join-pattern parities are handled up to degree Theta((log n)^2), and the general cubic case is reduced to a biased-direction U^3 inverse statement (C1429). Degree n^(c delta) for general polynomials remains blocked (F275, F285).
+
+- Round 1545 (topic check): cubic case of C1373. Biased-direction rank functionals are controlled by uniform ones (R588), so C1429 holds over full coordinates by the known U^3 inverse theorem. The SPLIT-PIVOT chain needs the partitioned version, a partial U^3 inverse along random complementary coordinate sets (C1430), which is now the single open structure statement on the null side.

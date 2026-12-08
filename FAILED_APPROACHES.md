@@ -1796,3 +1796,6 @@ Deleting the coordinates of E(K) from (S, h) changes M_h by removing C(k,2) rows
 - Round 1543: no new failed approach. Note: SPLIT-PIVOT loses a large constant at small n (Psi = 0.29-0.82 against sparse functional 2e-5 to 0.31 for n <= 24) because MIXED-PIVOT keeps only a q1^2 = 0.025 fraction of the rank; its advantage is structural (dense rows and columns), not numerical.
 
 - Round 1544: no new failed approach (summary round).
+
+## F289 (round 1545): the full-coordinate U^3 inverse does not directly apply to the SPLIT-PIVOT functional
+SPLIT-PIVOT needs the directions (in S1) and the rows and columns (in T = complement of S1) to be disjoint, because MIXED-PIVOT is applied to a matrix that must be independent of the random row set. After BIAS-COMPARE the relevant uniform quantity is E_(u in F2^(S1), x, y in F2^T) (-1)^(T_P(u, x, y)), a partial U^3 norm along three different subgroups, not ||(-1)^P||_(U^3). The F2 U^3 inverse theorem is stated for the full group; Kaufman-Lovett applied to the polarized cubic Q_(S1,T) gives bounded r3 for Q_(S1,T) only, and Q_(S1,T) sees only the monomials with one coordinate in S1 and two in T (and only through the trilinear form, which in characteristic 2 does not determine P). The missing step is a transfer from the polarized random restriction back to P (C1430).
