@@ -14383,9 +14383,13 @@ SPARSE-VDC (R574): adv(t) <= (E 2^(-rank M_h[S', S']/2))^(1/2), where each edge 
 Split V - K (as a function of K) into disjoint sets A, B1, B2 of size w = floor((n - k)/3). Rows: edges va with v in A, a in B1, va in h. Columns: edges ac with a in B1, c in B2, ac in S'. Entry at (va, a'c): the edges va and a'c lie in a common triangle only if they share a vertex, i.e. a = a' (v is in A, a' in B1, c in B2); then the triangle is vac and the entry is h_vc. Hence the submatrix is block diagonal over a in B1, with block H[R_a, L_a], where H = (h_vc) (v in A, c in B2) is an A x B2 matrix with iid Bernoulli(p) entries, R_a = {v in A : va in h} (iid Bernoulli(p) membership) and L_a = {c in B2 : ac in S'} (iid Bernoulli(2p)). All these coordinates are distinct edges and no edge between distinct parts of V - K lies in E(K), so H, (R_a)_a and (L_a)_a are independent, and given H the pairs (R_a, L_a) are iid over a. Therefore
   rank M_h[S', S'] >= sum over a in B1 of rank H[R_a, L_a],   E[2^(-rank/2) | H] <= prod_a E[2^(-rank H[R_a, L_a]/2) | H].
 
+[Auditor note, run 120: OK. Checked: the rows va (in h, hence in S') and the columns ac (in S') are disjoint subsets of S', so the rank of the principal block is at least the rank of this rectangular submatrix; v in A, a, a' in B1, c in B2 with the three parts disjoint force a = a' for a common vertex; the third edge vc joins A and B2, and the entry is h_vc whether or not it is zero (h_vc = 1 implies vc in S'). The three families of edges A-B1, B1-B2, A-B2 are disjoint and avoid E(K), so H, (R_a), (L_a) are independent with the stated laws. For K empty take parts of size floor(n/3) >= w. Own construction of the full matrix M_h[S', S'] of the cubic part of t_K and entrywise comparison with the block description (Y1): 0 violations in 200 random samples (n = 9 to 15, k = 0 to 4); the submatrix rank equals the sum of the block ranks and never exceeds the full rank.]
+
 ### 397.3 Lemma RANDOM-RANK (proved)
 Let X be an r x c matrix with iid Bernoulli(p) entries, p <= 1/2, and t <= r. Then P(rank X < t) <= 2^r (1 - p)^((c - t)(r - t)).
 Proof. If rank X <= t - 1 there is a set T of t rows (a basis padded arbitrarily) whose span W (dimension <= t) contains every row. For fixed T, given the rows in T, each of the other r - t rows lies in W with probability at most (1 - p)^(c - t) by SUBSPACE (R562, coordinates with bias p in [p, 1 - p], codimension >= c - t), independently. Sum over at most 2^r sets T. QED.
+
+[Auditor note, run 120: OK. The span W has dimension <= t - 1, so the argument gives the slightly stronger C(r, t) (1 - p)^((c - t + 1)(r - t)) for t >= 1; the case c < t is trivial (right side >= 1). SUBSPACE is used in the form: a subspace of dimension m of F2^c has probability <= max(p, 1 - p)^(c - m) = (1 - p)^(c - m) under the product Bernoulli(p) measure, p <= 1/2 (pivot coordinates determine the others). Exact enumeration of all r x c matrices for (r, c) = (2,3), (3,4), (3,5), (4,4), p in {1/2, 0.3, e^(-2)}, all t <= r (Y2): the inequality holds in every case, largest ratio left/right 0.227.]
 
 ### 397.4 Theorem TRI-QUAD (proved)
 Let r = ceil(pw/2), c = ceil(pw), t = floor(r/2), gamma > 0, and call (R, L) sized if |R| >= r and |L| >= c. Define g(H) = P_(R,L)(sized and rank H[R, L] < t). By RANDOM-RANK applied to an r x c submatrix (rank is monotone), E_H g(H) <= 2^r (1 - p)^((c - t)(r - t)), so by Markov P_H(g(H) > e^(-gamma w)) <= exp(gamma w + r ln 2 - (c - t)(r - t) ln(1/(1 - p))). For H with g(H) <= e^(-gamma w), Chernoff for the sizes (P(|R| < pw/2) <= e^(-pw/8), P(|L| < pw) <= e^(-pw/4)) gives E[2^(-rank H[R_a, L_a]/2) | H] <= e^(-pw/8) + e^(-pw/4) + e^(-gamma w) + 2^(-t/2). Hence
@@ -14393,6 +14397,8 @@ Let r = ceil(pw/2), c = ceil(pw), t = floor(r/2), gamma > 0, and call (R, L) siz
 The first term is exp(-(3p^2/16) ln(1/(1 - p)) w^2 (1 + o(1))) = exp(-0.000499 w^2 (1 + o(1))), the second exp(-Omega(w^2)) as well. With w = floor((n - k)/3) and SPARSE-VDC:
   adv(t) <= exp(-(2.77e-5 - o(1)) (n - k)^2)
 for every clique size k. QED.
+
+[Auditor note, run 120: OK. Checked step by step: (i) for sized (R, L) take the first r elements of R and the first c of L (a choice independent of H); the submatrix is an r x c iid Bernoulli(p) matrix and rank H[R, L] is at least its rank, so E_H g(H) <= 2^r (1 - p)^((c - t)(r - t)); (ii) Markov; (iii) |R| is Bin(w, p), |L| is Bin(w, 2p), and for an integer m, m < ceil(x) iff m < x, so the two Chernoff bounds (lower tail at half the mean, exp(-mean/8)) are the stated ones; (iv) for good H, E[2^(-rank/2) | H] <= P(not sized) + g(H) + 2^(-t/2), and the product over a in B1 uses the conditional independence of 397.2; (v) (c - t)(r - t) = (3/16) p^2 w^2 (1 + o(1)), constant (3 p^2/16) ln(1/(1 - p)) = 0.000499 at p = e^(-2), and after the square root and w = (n - k)/3 the constant is 0.000499/18 = 2.774e-5 (Y3). The second term has rate min(gamma, p/8, (p/8) ln 2) w^2, larger than the first for fixed gamma > 0.0005. The o(1) is uniform in k as n - k tends to infinity. The null term |bias t| is covered by the same display with n in place of n - k. No gap found.]
 
 ### 397.5 Numbers (experiments/s41/r1532_quad.py, gamma = 0.01)
 | n - k | w | ln bound on E 2^(-rank/2) | ln adv bound (TRI-QUAD) | ln adv bound (TRI-GROUP, R574) |
@@ -14404,6 +14410,8 @@ for every clique size k. QED.
 | 5000 | 1666 | -1314.1 | -657.0 | -39.6 |
 TRI-QUAD beats TRI-GROUP from n - k = 560; below that TRI-GROUP (adv <= 0.1 for n - k >= 295) remains the better bound.
 
+[Auditor note, run 120: table recomputed with own code (Y3): all five rows agree (first term dominates: -9.7, -41.8, -188.9, -447.2, -1314.1; second term -270 to -27652). MINOR: the sentence 'TRI-QUAD beats TRI-GROUP from n - k = 560' is not accurate, because the bound is not monotone in n - k (ceilings and floors of r, c, t, w). With gamma = 0.01 TRI-QUAD is first better at n - k = 534, but TRI-GROUP is still better for 47 values between 535 and 620, among them 579 to 599 and 610 to 620; TRI-QUAD is better for every n - k >= 621 (checked up to 2000). The table row n - k = 600 (-4.8 against -4.7) is correct. A smaller gamma improves the bound slightly (n - k = 600: -11.3 at gamma = 0.002 instead of -9.7).]
+
 ### 397.6 SPARSE-VDC on other cubics (Monte Carlo, 200 samples)
 | cubic | N | E 2^(-rank M_h[S,S]/2) (SPARSE-VDC) | E (1 - pi_0)^(sigma_h/2) (CUBIC-BIAS) |
 |---|---|---|---|
@@ -14413,8 +14421,12 @@ TRI-QUAD beats TRI-GROUP from n - k = 560; below that TRI-GROUP (adv <= 0.1 for 
 | random cubic, density 3 | 120 | 0.134 | 0.537 |
 SPARSE-VDC is far stronger at these sizes for structured and random cubics alike. The 4-clique parity (degree 6, four uniform directions in S) was not computed this round; it is the test of the degree-d version against F276.
 
+[Auditor note, run 120: the Monte Carlo table of 397.6 was not re-run.]
+
 ### 397.7 C1419 (product-configuration witness)
 The proof of 397.4 uses only: disjoint coordinate sets X (rows), Y (columns), Z (the shared matrix) indexed so that the monomials meeting X x Y form a product configuration {x_(v a), y_(a c), z_(v c)} with the block-diagonal pattern. C1419: every cubic P without such a configuration of size Omega(N) (in the sense of a three-part product structure with Omega(N) monomials) is within bounded r3 of a cubic that has one, or has r3(P) bounded. With LOW-R3 and TRI-QUAD-type estimates this would give the cubic case of C1373 with exp(-Omega(N)) rates.
+
+[Auditor note, run 120: C1419 is a programme statement, not a precise conjecture (the author says so in 397.8 item 3); not tested.]
 
 ### 397.8 Referee self-criticism
 1. The constant 2.77e-5 is tiny (the Markov step and the crude 2^r count waste a lot); the observed decay (Section 396.3) is about 100 times faster.
@@ -14433,6 +14445,8 @@ Let P = sum over monomials prod_(g in C) x_g (multilinear, all monomials of degr
 since the permanent equals the determinant over F2. Proof: D_h of a product of distinct variables is the sum over nonempty subsets of the variables of the product of h over the subset times the product of x over the rest; the x_e x_f coefficient after d - 2 derivatives picks, for each derivative, exactly one of the d - 2 other variables, each once (a variable hit twice gives h_j(g) h_l(g) times a monomial of lower x-degree, not contributing to x_e x_f). QED.
 For s-clique parity, d = C(s, 2) and the monomials are the s-cliques; under SPARSE-VDC only cliques inside S contribute and the h_j are iid uniform subsets of S.
 
+[Auditor note, run 120: OK. Each derivative lowers the degree by at least one, so a quadratic term after d - 2 derivatives of a degree-d monomial C arises only when every derivative removes exactly one variable, all distinct, and the two remaining variables are e, f in C; monomials of degree < d contribute nothing to the quadratic part. Brute-force check (Y4): iterated derivatives of random polynomials of degree 3, 4, 5 on 6 to 8 variables (with random lower-order terms added) against the determinant formula: 0 mismatches in 300 samples.]
+
 ### 398.2 Computation K4-SPARSE (experiments/s41/r1533_k4.py; p = e^(-2), S of density 2p, four uniform directions in S)
 | n | samples | mean |S| | mean number of 4-cliques in S | mean rank M[S, S] | rank/|S| | ln E 2^(-rank/2) | implied bound on |bias|: E^(1/16) |
 |---|---|---|---|---|---|---|---|
@@ -14443,11 +14457,17 @@ For s-clique parity, d = C(s, 2) and the monomials are the s-cliques; under SPAR
 | 110 | 5 | 1642 | 2429 | 1488.8 | 0.907 | -490.28 | 4.9e-14 |
 Once the number of 4-cliques inside S (about (2p)^6 n^4/24 = 1.6e-5 n^4) exceeds |S| (about p n^2), the rank of the principal block approaches |S| and the functional decays like exp(-Theta(n^2)). This is the opposite of F276, where the block was taken on the union of the supports of the directions and had rank 0-4 for n <= 18: the difference is that S here is an independent q-random set containing the directions, so the columns of a clique need only lie in S, not in the supports. At small n the clique parity is genuinely strongly biased (few cliques in G(n, p)), so the small-n values are not a defect of the method.
 
+[Auditor note, run 120: reproduced only at n = 30 with own code (Y5, 20 samples): mean |S| 114, mean number of 4-cliques 8.5, mean rank 11.4, ln E 2^(-rank/2) = -3.16 (text: 113, 9, 11.8, -2.63; consistent within sampling error). Formula checks: (2p)^6/24 = 1.64e-5; the column E^(1/16) is exp(ln E/16) with 2^(d-2) = 16 for d = 6 (0.848, 0.239, 0.00616, 1.3e-6, 4.9e-14 confirmed from the column ln E). MINOR: E 2^(-rank/2) is dominated by the smallest ranks, and 5 to 20 samples cannot see events of probability below 5 percent, so the columns 'ln E' and 'implied bound' for n >= 50 are estimates biased downward, not bounds (the author's item 1 of 398.5 says the result is numerical). Rows n >= 50 not re-run.]
+
 ### 398.3 C1420
 For every fixed s >= 3 there is c_s > 0 with E 2^(-rank M[S, S]/2) <= exp(-c_s n^2) for the s-clique parity, null and planted (S' = S - E(K)). With SPARSE-VDC and PLANT-BIAS this gives adv(K_s parity) <= exp(-c_s n^2 / 2^(C(s,2) - 1)). Proved for s = 3 (R575); s = 4 is supported by 398.2; F281 explains why the s = 3 proof does not transfer.
 
+[Auditor note, run 120: ERROR in the statement of C1420 (planted part), repaired: 'exp(-c_s n^2) ... null and planted' is false when n - k is small. For k >= n - 1 and s = 3 no triangle has its three edges outside E(K) (Y6), so M = 0 and the planted functional equals 1; in general rank M[S', S'] <= |S'| <= C(n,2) - C(k,2) = O(n (n - k)). Corrected statement of C1420: the null functional is <= exp(-c_s n^2) and the planted functional is <= exp(-c_s (n - k)^2) for every k (this is what R575 proves for s = 3; 'Proved for s = 3 (R575)' is true only in this form). MINOR: SPARSE-VDC gives adv <= E^(2^(2-d)), so the consequence is adv <= exp(-c_s (n - k)^2 / 2^(C(s,2) - 2)); the printed exponent 2^(C(s,2) - 1) is weaker by a factor 2 (for s = 3 the printed form would be E^(1/4) instead of the E^(1/2) of R575). It is a conjecture; nothing proved depends on it.]
+
 ### 398.4 Dependence on s
 The exponent 2^(2 - d) with d = C(s, 2) means the bound is useful only while 2^(C(s,2)) is small compared with c_s n^2 <= N, i.e. s <= (2 log2 n)^(1/2) (1 + o(1)), far below s = n^(c delta). SPARSE-VDC therefore does not touch the degree barrier F275 and C1373 at degree n^(c delta) remains open on this line.
+
+[Auditor note, run 120: MINOR: 2^(C(s,2)) <= n^2 gives s <= 2 (log2 n)^(1/2) (1 + o(1)), not (2 log2 n)^(1/2); the conclusion (s far below n^(c delta)) is unaffected.]
 
 ### 398.5 Referee self-criticism
 1. R576 is numerical (5 to 20 samples per n, n <= 110); the exp(-Theta(n^2)) reading is extrapolation from five points.
@@ -14707,3 +14727,11 @@ For every eps > 0 there are R and n_0 such that for n >= n_0 every cubic P in th
 2. The STS example shows that the best witness can be far from optimal (N^(2/3) versus the true rate N), so witnesses lose information.
 3. Because block witnesses may depend on h, C1426 is not a local-configuration statement; the round shows that purely local (h-independent) certificates such as MM witnesses cannot work, and the structure question stays with C1418.
 
+## Auditor revision (2026-12-08, second AI audit, run 120: Sections 397 and 398, rounds 1532 and 1533)
+
+Scope: Sections 397 and 398 read completely (R575 TRI-QUAD with the block structure 397.2 and Lemma RANDOM-RANK; R576 DET-ENTRY, K4-SPARSE, C1420). Original text kept; 10 bracketed annotations inserted. Findings.
+(1) No GAP and no ERROR in the proved statements: block structure 397.2, RANDOM-RANK 397.3, Theorem TRI-QUAD 397.4 (every step rechecked: independence of H, (R_a), (L_a); the submatrix choice independent of H; Markov; Chernoff; product over a; constants 0.000499 and 2.77e-5), DET-ENTRY 398.1. Table 397.5 reproduced.
+(2) ERROR in the statement of conjecture C1420 (398.3), repaired by annotation: the planted functional cannot be <= exp(-c_s n^2) for all k (it equals 1 for k >= n - 1); the correct form has (n - k)^2 in the planted case, which is what R575 proves for s = 3. The exponent of the consequence is 2^(C(s,2) - 2), not 2^(C(s,2) - 1).
+(3) MINOR: 'TRI-QUAD beats TRI-GROUP from n - k = 560' (397.5) is not accurate: the bound is not monotone; TRI-QUAD is better for every n - k >= 621 and for some but not all values from 534 to 620. 398.4: s <= 2 (log2 n)^(1/2). 398.2: the columns ln E and E^(1/16) are small-sample estimates of a heavy-tailed mean.
+(4) Not re-run: Monte Carlo table 397.6; rows n >= 50 of 398.2. Not tested: C1419.
+Tests: audits/scripts/audit_r1532_r1533_triquad.py (Y1 to Y6, 1 s). Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 120). Second AI audit of Sections 397 and 398: no gap found in R575 and in DET-ENTRY; statement of C1420 corrected.

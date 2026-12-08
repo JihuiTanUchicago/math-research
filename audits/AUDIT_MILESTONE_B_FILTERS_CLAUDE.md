@@ -4795,3 +4795,53 @@ SPARSE-VDC, TRI-GROUP. A later pass should look at: Section 397 TRI-QUAD (R575, 
 for triangle parity: the conditioning on shared edges and the three-part block structure), Section 398 (R576),
 and proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md (138 lines) against the audited sections, in particular that it does
 not quote 391.1.
+
+## Audit pass 2026-12-08, run 120: Sections 397 and 398 (rounds 1532, 1533: R575 TRI-QUAD, R576 DET-ENTRY / K4-SPARSE, C1419, C1420)
+
+Audited version: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 2e9dffd (last research commit touching the file),
+Sections 397 and 398 (about 95 lines), read completely. Interface re-read: 396.1 SPARSE-VDC (audited in run 119).
+
+### Findings by statement
+
+- 397.1 (setting). OK. For d = 3 SPARSE-VDC gives |bias|^2 <= E 2^(-rank/2); the quadratic part of D_h of the
+  planted polynomial comes only from its cubic part (triangles with no edge in E(K)), restricted to S'.
+- 397.2 (block structure). OK. Rows and columns are disjoint subsets of S'; a = a' is forced; entry h_vc; the three
+  edge families A-B1, B1-B2, A-B2 are disjoint and avoid E(K), hence the independence. Test Y1.
+- 397.3 RANDOM-RANK. OK (the proof gives the sharper C(r,t) (1 - p)^((c - t + 1)(r - t))). Test Y2 (exact).
+- 397.4 TRI-QUAD. OK. Steps (i) to (v) listed in the annotation; constants 0.000499 and 2.774e-5 confirmed. The
+  result is consistent with the trivial lower bound E 2^(-rank/2) >= P(S empty) = (1 - 2p)^C(n,2).
+- 397.5 table. Reproduced. MINOR: crossover sentence (not monotone; all n - k >= 621, first 534).
+- 397.6. Not re-run. 397.7 C1419: programme statement, not tested.
+- 398.1 DET-ENTRY. OK. Test Y4.
+- 398.2 K4-SPARSE. Numerical; row n = 30 reproduced (Y5); derived columns confirmed arithmetically; MINOR on the
+  small-sample estimate of a heavy-tailed mean.
+- 398.3 C1420. ERROR in the statement (planted case with n - k small: functional = 1 for k >= n - 1, Y6);
+  corrected to (n - k)^2 in the planted case; exponent 2^(C(s,2) - 2).
+- 398.4. MINOR: s <= 2 (log2 n)^(1/2).
+
+### Tests
+
+python3 audits/scripts/audit_r1532_r1533_triquad.py   (1 s)
+    Y1 block structure: violations 0 of 200 samples; rank M[S',S'] > sum of block ranks in 200
+    Y2 RANDOM-RANK exact: all cases hold, max ratio lhs/rhs = 0.2266
+    Y3 constant (3p^2/16) ln(1/(1-p)) = 0.000499 ; /18 = 2.774e-05
+       n-k=  600 w= 200 ln E-bound=    -9.7 (term1 -9.7, term2 -270.3) ln adv=    -4.8  TRI-GROUP -4.7
+       n-k= 1000 w= 333 ln E-bound=   -41.8 (term1 -41.8, term2 -928.8) ln adv=   -20.9  TRI-GROUP -7.9
+       n-k= 2000 w= 666 ln E-bound=  -188.9 (term1 -188.9, term2 -4271.4) ln adv=   -94.4  TRI-GROUP -15.8
+       n-k= 3000 w=1000 ln E-bound=  -447.2 (term1 -447.2, term2 -9843.8) ln adv=  -223.6  TRI-GROUP -23.7
+       n-k= 5000 w=1666 ln E-bound= -1314.1 (term1 -1314.1, term2 -27652.1) ln adv=  -657.0  TRI-GROUP -39.6
+       first n-k where TRI-QUAD < TRI-GROUP: 534 ; last n-k where it is not: 620 ; number of failures in between: 47
+       failures >= 560: [579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620]
+       n-k=600 best gamma 0.002 ln E-bound -11.3
+       n-k=1000 best gamma 0.001 ln E-bound -44.8
+    Y4 DET-ENTRY: mismatches 0 of 300
+    Y5 K4-SPARSE n=30: mean |S| 114, mean cliques 8.5, mean rank 11.4, ranks [4, 6, 6, 8, 8, 10, 10, 10, 10, 12, 12, 12, 12, 14, 14, 14, 16, 16, 16, 18], ln E -3.16
+       expected number of cliques (2p)^6 C(n,4) = 10.8
+    Y6 triangles of K_8 with no edge inside a 7-clique K: 0 (so M = 0, functional = 1, for every n when k = n - 1)
+
+### Verdict
+
+Sections 397 and 398: second AI audit: no gap found in R575 (TRI-QUAD, RANDOM-RANK) and in DET-ENTRY; the statement
+of conjecture C1420 was false in the planted case for small n - k and is corrected by annotation. A later pass
+should look at: Section 399 (summary R577) together with Section 7 of proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md,
+Section 400 K4-STAR (R578: Lemma CONDITION, PARTIAL-VDC, RANDOM-RANK-MASKED), Section 401 K4-PLANE.
