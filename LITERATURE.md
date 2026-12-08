@@ -881,3 +881,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1495: the networkx graph atlas (all graphs on up to 7 vertices, 1044 on 7 vertices, following Read and Wilson, An Atlas of Graphs, 1998) used to enumerate 8-vertex graphs up to isomorphism.
 
 - Round 1496: the number of graphs on 8 vertices up to isomorphism is 12346 (OEIS A000088), used as a check of the canonical reduction.
+
+- Round 1497: no new external references (Hall theorem, augmenting paths, as before).

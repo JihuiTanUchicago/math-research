@@ -1013,3 +1013,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1494: J1-FORM -> R537 (J1-CENSUS, star images); F253; item 91 closed, item 92 opened (target C1394 at j = 1)
 - Round 1495: R538 (N8-EXHAUST): C1394 at N = 8 -> C1393 -> C1376 for order <= 8; C1398 -> C1394 at j = 1; F254
 - Round 1496: R539 (N9-EXHAUST): C1376 for order <= 9; C1399 (ONE-SWAP) -> C1394 at j = 1; F255
+- Round 1497: R540 (ONE-SWAP-ALL); C1400 -> C1394 (all j) -> C1393 -> C1376; C1400 supersedes C1395, C1397, C1399; F256

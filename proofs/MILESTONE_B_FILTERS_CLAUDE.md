@@ -13113,3 +13113,34 @@ Double star: centre 0 with leaves 4, 5, 6, centre 1 with leaves 2, 3, edge 01, m
 1. The one-swap family was found by enlarging rules until Hall held; there is no structural reason yet why it suffices.
 2. N = 9 for C1399 was not run (key size); the canonical reduction should be reused there.
 3. The degree-ordered canonical form was validated only by the class count 12346.
+
+## Section 359 (round 1497, item 92 round 3/10): the one-swap injection works for every j: for all graphs with N <= 9 (labelled for N <= 7, all isomorphism classes for N = 8, 9) the bipartite graph from 4-drop configurations (U, uv) to P1 images with Z = W - x + y (W = U - u - v, x in W, y in {u, v}) satisfies Hall (R540, ONE-SWAP-ALL; C1400; F256)
+
+Status: PENDING AUDIT.
+
+### 359.1 Statement tested (experiments/s41/r1497_swapall.c)
+For a 4-drop configuration (U, uv) with |U| = m + 2, r(U) = 2j + 2, W = U - u - v, r(W) = 2j - 2, the candidates are all P1 images (Z, z, w) with |Z| = m, r(Z) = r(Z + w) = 2j, zw an edge, w outside Z, and Z = W - x + y for some x in W and y in {u, v}. Hall is tested per (graph, j, m) by augmenting paths.
+
+| graphs | (graph, j, m) cases | configurations | without candidates | Hall failures |
+|---|---|---|---|---|
+| N = 5, all labelled | 1127 | 3300 | 0 | 0 |
+| N = 6, all labelled | 72018 | 410670 | 0 | 0 |
+| N = 7, all labelled (2097151) | 7481069 | 85548330 | 0 | 0 |
+| N = 8, 133632 atlas extensions (all classes) | 654058 | 14802428 | 0 | 0 |
+| N = 9, 605106 minimum-degree extensions of the 12346 classes (experiments/s41/r1497_n9codes.c) | 3948469 | 190331324 | 0 | 0 |
+
+The N = 9 codes are produced by r1497_n9codes.c (605106 graphs, matching the counts of R539).
+
+### 359.2 Conjecture C1400 (ONE-SWAP-ALL)
+For every graph, every j >= 1 and every m, the one-swap bipartite graph of 359.1 has a matching saturating all 4-drop configurations. C1400 implies C1394 for all (j, m), hence C1393, C1392, C1382, C1377 and C1376. It supersedes C1395, C1397 and C1399 (C1399 is the case j = 1).
+
+### 359.3 Lemma (proved): every configuration has at least two one-swap candidates at j = 1
+Let (W, uv) with W independent, a = N_W(u), b = N_W(v) nonempty and different. If |a| >= 2, the star images (W - x + u, u, x), x in a, are |a| >= 2 distinct candidates (R537); likewise if |b| >= 2. If a = {p} and b = {q} with p != q: Z = W - q + u is the star u - p plus isolated vertices (rank 2), N_Z(v) = {u} because q was removed, so Z + v is a star and (W - q + u, u, v) is a candidate; symmetrically (W - p + v, v, u). These two have different Z. The bound 2 is attained (computed minimum 2 for N <= 8).
+
+### 359.4 Degree criterion (F256)
+The trivial sufficient condition (minimum number of candidates per configuration >= maximum number of configurations per image) holds in 1127 of 1127 cases at N = 5, 68478 of 72018 at N = 6 and 434314 of 654058 at N = 8. At j = 1 and N = 8 an image can be hit by up to 30 configurations while some configuration has only 2 candidates. A proof of C1400 therefore needs a genuine Hall argument, not regularity.
+
+### 359.5 Referee self-criticism
+1. The evidence is strong but finite (N <= 9); the k = n^delta regime needs all orders.
+2. The candidate family allows any w, so the injection is still not explicit; a canonical choice of w is missing.
+3. The minimum-degree reduction for N = 9 and the degree-ordered canonical form are standard but were not independently validated beyond class counts.

@@ -1655,3 +1655,6 @@ Leaf images (G[Z] a star centred at z, N_Z(w) = {z}), a superset of the star ima
 
 ## F255 (round 1496): explicit rule families R1 to R4 at j = 1
 Star, triangle and leaf images (R1 to R3) fail Hall on 6720 labelled 7-vertex cases (double star with centres 0, 1: six configurations, five images); adding outside leaves (R4) leaves 420 failures at N = 7 and 390 among 8-vertex classes. Only the full one-swap family (R5) succeeds.
+
+## F256 (round 1497): degree criterion for the one-swap graph
+Minimum left degree >= maximum right degree fails in 3540 of 72018 cases at N = 6 and in 219744 of 654058 cases at N = 8 (at j = 1: left degree can be 2 while an image is hit 30 times). Hall for C1400 is not a consequence of degree regularity.
