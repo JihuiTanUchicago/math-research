@@ -1061,3 +1061,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1585: no new external references (Chernoff bounds and the entropy bound for Hamming balls are standard).
 
 - Round 1586: no new external references.
+
+- Round 1587: no new external references.

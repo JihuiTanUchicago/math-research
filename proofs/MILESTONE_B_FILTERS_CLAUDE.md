@@ -16478,3 +16478,31 @@ The pivot argument proves the bilinear analogue but not C1460, because low-rank 
 2. The upper bound in 451.1 drops the factors (1 - theta 1[w_v != 0]) from unselected coordinates, losing information that may be essential for sparse cubics.
 3. No progress on the overlapping-slice class requested by the plan; the round produced a reformulation and an obstacle.
 
+
+
+## Section 452 (round 1587, item 101 round 3/10): APEX-ROW reduction for the 5-clique parity (R629); C1461; F327
+
+Status: PENDING AUDIT.
+
+### 452.1 The submatrix and the bits
+Parts: A1 (and possibly A2) in L together with B; C, D1, D2 in R. Consider the submatrix of F5 (R621, degree-6 SPARSE-VDC with directions h1, ..., h4) with rows (a,c), a in A1, c in C, and columns (b,d2), b in B, d2 in D1; its rank is a lower bound for rank M. Fix h2, h3, h4 and all h1-bits except u_ad = h1(ad) for a in A1, d in D2 (these are independent and uniform, restricted to S).
+
+### 452.2 Lemma APEX-ROW (proved)
+An entry (a2 c, b d2) of the submatrix is a sum over apices of Perm over four edges: (a2 d2, a2 g, b c, b g) for apex g in R, or (a2 d2, b c, x c, x d2) for apex x in L. The edge ad (a in A1, d in D2) equals a2 d2 only if d2 = d, impossible (d2 in D1); equals a2 g iff a2 = a and g = d; cannot equal b c, b g, x c (wrong part types); equals x d2 only if d2 = d, impossible. Hence u_ad appears only in row block a, through the apex g = d, with coefficient (the term of Perm with ad assigned to h1)
+  W_ad[(a c), (b d2)] = G_L[a,b] G_R[c,d2] G_R[c,d] G_R[d2,d] Pi3(a d2, b c, b d),
+Pi3 the sum over bijections of the three remaining edges onto h2, h3, h4. Exact check (experiments/s41/r1587_apexrow.py, part 1): m = 2, 6 random instances, every bit u_ad and every entry (384 checks), by toggling u_ad in the full F5 formula (all apices g in R and x in L); no failure.
+
+### 452.3 Row factorization (proved)
+By AFFINE-EXP-MOMENT (R622 (i)), E_u 2^(-rank) <= P_(x,y)(x_a^T W_ad y = 0 for all a in A1, d in D2) = E_y prod over a in A1 of 2^(-r_a), r_a = dim span{W_ad y : d in D2} (x_a uniform on row block a, independent across a). Given O1 = (y, G_R, h-bits on B x C and on B x D2), the vectors W_ad y depend on row a only through G_L[a, .] and the h-bits on the edges a x D1, which are independent and identically distributed across a. Hence the bound equals E_(O1) phi1^(|A1|) with phi1 = E_(row variables) 2^(-r_a).
+
+### 452.4 C1461 and consequence
+C1461: phi1 <= 2^(-gamma m) for O1 outside a set of probability exp(-c m^2). Then E 2^(-rank) <= exp(-c m^2), and degree-6 SPARSE-VDC (|bias|^16 <= E 2^(-rank/2)) gives |bias_p(5-clique parity)| <= exp(-c n^2), i.e. C1420 for s = 5. Monte Carlo of r_a (part 2): p = 1/2: m = 6: 4, 1, 2, 1, 2, 5; m = 8: 2, 5, 7, 5, 4, 7; m = 10: 8, 9, 8, 8, 9, 9. p = 0.3: m = 10: 0, 2, 3, 6, 3, 2. The rank grows with m at p = 1/2; at p = 0.3 the asymptotic regime starts later.
+
+### 452.5 F327
+The in-block bits are the wrong bits (F327); off-block bits make the leakage the whole contribution and confine it to rows.
+
+### 452.6 Referee self-criticism
+1. C1461 is open; the vectors W_ad y involve degree-3 products of direction bits, which do not fit BILINEAR-LIGHT directly.
+2. Using only the bits on A1 x D2 discards the randomness of the in-block bits; this costs nothing in the reduction but may make C1461 harder than necessary.
+3. The Monte Carlo is small (6 samples per point) and ignores the S-masks of SPARSE-VDC.
+

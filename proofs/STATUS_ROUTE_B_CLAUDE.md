@@ -3817,3 +3817,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1585 (topic check): item 101 (c). The 4-clique parity bound exp(-c n^2) is now available as a single self-contained proof (proofs/S4_CHAIN_CLAUDE.md) with explicit conditioning and constants, depending only on the registered SPARSE-VDC and RANDOM-RANK lemmas.
 
 - Round 1586 (topic check): item 101 (a). R628 turns the inheritance statement C1458 into an exact biased analytic-rank question C1460; the obstacle is transferring uniform-measure control of determinantal varieties of slices to biased measures (F326).
+
+- Round 1587 (topic check): item 101 (b). R629 removes the main obstacle of the s = 5 case: with off-block bits the 5-clique flattening becomes row-local, the exponential-moment bound factorizes over rows, and the 5-clique parity reduces to a one-row rank statement C1461 analogous to the s = 4 chain.
