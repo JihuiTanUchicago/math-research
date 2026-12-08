@@ -3434,3 +3434,6 @@ Topic check: for the chain detector the single approximation error on the plante
 
 ## Round 1426 (item 85, round 2/10)
 Topic check: exact enumeration over all background patterns inside the planted clique shows that natural exact detectors almost always carry an expensive Razborov-size approximation error on the clique's certificate (61 to 100 percent, and more for branching trees), R469. The audit's correction makes cheap switches polynomially rather than superpolynomially rare, which still leaves them negligible; the open target is small circuits that err.
+
+## Round 1427 (item 85, round 3/10)
+Topic check: a circuit can make its approximation errors on the planted clique cheap by offering many overlapping candidate triangles, but the same feature makes it fire on almost every random graph without a clique (R470, F231). The remaining statement is this trade-off: a circuit that stays off on null graphs and has no local false positives must pay Razborov-size errors in a constant share (C1350).

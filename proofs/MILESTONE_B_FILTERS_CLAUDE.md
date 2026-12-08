@@ -11397,3 +11397,35 @@ Self-critique:
 1. The enumeration is exact only for k = 5, 6; the trend in k (balanced and drop3 improve with k at fixed L2) is not proved.
 2. The conditioning 'K canonical' is imposed, not derived; at the simulated n it fails often (Section 284), and asymptotically it holds by the R468 (iv) estimate as corrected here.
 3. Only exact detectors were examined; small circuits that err are the real target of C1349.
+
+
+## Section 288 (round 1427, item 85 round 3/10): Lemma UNC: the small-error probability of a first discarded union is at most sum_v p^(deg_H(v)); an adversarial OR-chain drives the Razborov share down (0.24-0.90, tending to 0 for large L2) but is positive on almost every null graph (R470, F231, C1350)
+
+Lemma UNC (R470, proved).
+(i) Single gate. Let g be an AND gate on the tree of K whose inputs' approximators have, among their terms inside K, exactly one pair (T_1, T_2) that is on in Y with |T_1 cup T_2| > L2 (and no kept union on in Y). Put W = T_1 cup T_2, H = E(T_1) cup E(T_2). If H is not present in X, the error of g is small iff the vertices covered by the X-missing edges of H number at most L2; when |W| = L2 + 1 this means some vertex of W is uncovered, so P[small] <= sum over v in W of p^(deg_H(v)) <= |W| p^(d_min). A vertex of T_2 outside T_1 has degree at least |T_2| - 1 in H, so with terms of size s the low-degree vertices have degree >= s - 1.
+(ii) Several gates. If the first discarded unions on the tree have pairwise edge-disjoint H's, the events 'small' are independent and P[all small] = prod of the single-gate probabilities.
+(iii) Several candidate pairs. If an input carries many terms inside K, the error is small as soon as one pair has an uncovered vertex, so P[small] grows with the number of candidate pairs; this is the lever of an adversarial circuit.
+
+Computation (experiments/s41/r1427_adversarial.py; exact enumeration over X-patterns inside K). OR-chain: gate_j = AND(gate_(j-1), OR over all pairs a < b < j of the triangle {a, b, j}), against the chain (one triangle per step):
+
+| circuit | k | L2 | p = 0.43 | p = 0.34 | p = 0.24 | p = 0.14 |
+|---|---|---|---|---|---|---|
+| chain | 5 | 3 | 0.613 | 0.748 | 0.872 | 0.957 |
+| OR-chain | 5 | 3 | 0.365 | 0.536 | 0.731 | 0.896 |
+| chain | 5 | 4 | 0.670 | 0.805 | 0.913 | 0.974 |
+| OR-chain | 5 | 4 | 0.319 | 0.503 | 0.717 | 0.894 |
+| chain | 6 | 5 | 0.724 | 0.845 | 0.932 | 0.979 |
+| OR-chain | 6 | 5 | 0.245 | 0.420 | 0.643 | 0.852 |
+
+The OR-chain's share falls with L2 (more candidate pairs). Asymptotically, at the first discarded union the new vertex w has C(L2, 2) candidate pairs in the prefix, and the error is small as soon as one of them forms an X-triangle with w; P[no such pair] is about exp(-C(L2,2) p^3), so for L2 = k/2 at k = ln n (p about 0.14) the share tends to 0 (C(L2,2) p^3 is about 0.6 at k = 44 and about 160 at k = 710).
+
+F231 (recorded in FAILED_APPROACHES.md). C1349 for all circuits: false as a statement about trees alone. The OR-chain has a vanishing Razborov share. But the OR-chain is not a detector: its output is 1 on X as soon as X contains a k-vertex 'triangle tree' (a triangle followed by vertices each closing a triangle with an earlier edge), of which there are about n^k p^(2k-3) >> 1 at threshold density, so P[C(X) = 1] -> 1 and its advantage tends to 0. The many candidate pairs that make its errors small are exactly what makes it fire on null graphs.
+
+C1350 (replaces C1349). For monotone circuits with P[C(X) = 1] <= 1 - beta (beta a constant) whose local false positives are at most adv/4 (hypothesis of R466), P[some error on the canonical tree is of Razborov size] >= c P[missed switch with t > k/2] with an absolute c > 0. Mechanism to prove: many candidate pairs inside K at a gate on the tree (which make the error small, R470 (iii)) force the gate's inputs to be on in X with high probability, which either makes C fire on X (against beta) or produces local false positives (against R466).
+
+Bearing on P vs NP. Structural: the adversarial construction shows exactly what a small circuit would need to escape the Razborov count (many overlapping candidate terms inside the planted clique) and why it pays for it on the null side; C1350 is the precise trade-off to prove.
+
+Self-critique:
+1. The OR-chain is one construction; an adversary could restrict candidate pairs to those unlikely in X but likely in K, and the trade-off in C1350 is not quantified.
+2. (ii) assumes edge-disjoint first discarded unions; on real trees they share edges.
+3. The asymptotic share of the OR-chain uses a Poisson approximation for the candidate pairs, not an exact computation.

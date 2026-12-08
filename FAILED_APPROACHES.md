@@ -1420,3 +1420,7 @@ The low shares of Section 284 came from the canonical k-clique of Y being differ
 
 ## Note (round 1426): C1343, C1344 withdrawn after audit run 104
 C1344 (a) (absolute constant per leaf in the small-t regime) is false: stars through one vertex give gamma about (n/k)^(t-1) (2/m)^t. R462 (iii) is polynomial, not superpolynomial. The small-t channel is handled only by R463 (approximation) and R466 (true circuit). Section 287.
+
+
+## F231 (round 1427): C1349 as a statement about certificate trees alone
+The adversarial OR-chain (each step an OR over all triangles through the new vertex and an earlier pair) has a Razborov share tending to 0 (about exp(-C(L2,2) p^3) small-error escape), but it fires on almost every null graph (n^k p^(2k-3) triangle trees), so its advantage tends to 0. Lesson: the share statement must use the null side (C1350). Section 288; R470.
