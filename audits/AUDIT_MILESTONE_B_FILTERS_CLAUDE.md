@@ -5018,3 +5018,60 @@ Verdict: R586 reduction (408.2 / 408.3): second AI audit: gap repaired. R584, R5
 second AI audit: no gap found (R588 C1429-FULL and R589 conditional on quoted theorems).
 A later pass should look at: write-up Sections 8, 9 against this note; the quoted theorems in the literature;
 Section 412 onward.
+
+
+## Audit pass 2026-12-08, run 122: Sections 412 to 418 (rounds 1547 to 1553: R590 R3-CORR / PIVOT-SUM, R591 GENERAL-PIVOT, R592 WEIGHT-AVERAGE / PIVOT-BIAS, R593 PIVOT-BOGOLYUBOV / COMPRESSION-DECOMP, R594 PIVOT-KL-TRI, R595 RAINBOW, R596 U3-FIX-INVARIANCE / INVERSE-COMPARE)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 0b59851 (Sections 412 to 418, read completely, with
+408.1, 410 and 411 for the interfaces). Not read: Kaufman-Lovett, Bogolyubov, the U^3 inverse theorem (quoted).
+Conventions checked at the interfaces: bias_p with p = q/2 and P_S = P with the coordinates outside S set to 0
+(COUPLING-D is an exact identity before the absolute value, X5); MIXED-PIVOT in the form
+E 2^(-rank M[S,S]/2) <= (1 - q^2/2)^(rank M/2); r3 = least c with P = Phi(G_1, ..., G_c), deg G_i <= 2.
+
+Findings by statement.
+- 412.1 R3-CORR: OK. 412.2 PIVOT-SUM (uniform bound and random restriction): OK.
+- 413.1 GENERAL-PIVOT: OK; MINOR (vacuous parenthesis about monomials with one coordinate in B). Valid for any
+  superset of B, which 414.2 and 417.1 use.
+- 414.1 WEIGHT-AVERAGE: OK. 414.2 PIVOT-BIAS null and planted: OK. A2(S) depends on S cap A only.
+- 414.2 Corollary: ERROR, repaired. 'E lambda^(|A2(S)|) = exp(-Omega(gamma q^2 E|A2(S)|))' fails for a hub pivot
+  (pivots a_1..a_m, hub h, monomials x_(a_i) x_h y_i): the left side is >= q. Repair: pivot subset A' with no two
+  pivots in a common monomial, |A'| >= |A|/(D + 1); then |A2(S)| = Bin(|A'|, q) and the bound is
+  (1 - q(1 - lambda))^(|A'|) <= exp(-q^3 min(gamma, 1)|A'|/4).
+- 414.3: table reproduced; MINOR: rows average 5, 6, 2, 13 of 20 trials (A2 empty discarded); unconditional mean
+  |A2| is 0.40, 0.40, 0.20, 0.90.
+- 414.4 C1433: ERROR in the statement of the conjecture (disjoint monomials padded with free coordinates).
+- 415.1, 415.2: OK (count 2s + 2e + 1). C1434: probably a consequence of analytic versus partition rank for
+  3-tensors; not verified.
+- 416.1, 416.2: OK (constants 0.97854, 31.95).
+- 417.1 RAINBOW: OK. 417.3 C1436: ERROR in the statement (dense cubics: A2 empty, restricted sub-cubic is 0).
+  Auditor lemma RAINBOW-BOX: |bias_unif P|^8 <= bias_unif(P_rainbow(chi)); p-biased consequence with (eps/2)^8;
+  corrected conjecture C1436'.
+- 418.1, 418.2, 418.3: OK. MINOR: Lambda_(1/2) <= Lambda_rho <= Lambda_(1/2)^kappa; BIAS-COMPARE superseded.
+- C1432, C1435, C1437: conjectures, not tested.
+
+Tests. Command: PYTHONDONTWRITEBYTECODE=1 python3 audits/scripts/audit_r1547_r1553_pivot.py (2 s). Output:
+X1 R3-CORR: 200 random (Phi, G), c = 3, n = 6: violations 0
+X2 PIVOT-SUM: 60 pivot sums x 40 quadratics: violations 0 max ratio bias/bound 0.285
+X3 GENERAL-PIVOT: 450 (F, q1) pairs: violations 0, max ratio 0.429
+X4 WEIGHT-AVERAGE: all subspaces of F2^5, 4 values of lambda: violations 0
+X5 PIVOT-BIAS: 25 cubics x 3 q: violations 0, max ratio 0.937; per-S violations 0; coupling identity error 4.4e-16
+X6 hub: |A| = 101, E|A2| = 19.7, E lam^|A2| = 0.7157 (>= q = 0.27), exp(-(1-lam) E|A2|) = 6.98e-01
+X6 hub: |A| = 1001, E|A2| = 197.1, E lam^|A2| = 0.2753, exp(-(1-lam) E|A2|) = 2.75e-02
+X6 hub: |A| = 10001, E|A2| = 1971.0, E lam^|A2| = 0.2700, exp(-(1-lam) E|A2|) = 2.51e-16
+X7 constants: p = 0.13534 q = 0.27067 lambda2 = 0.97854 t = 31.95 kappa1 = 0.00889
+X8 tripartite identity max error 0.0e+00; box inequality |bias P|^8 <= bias(P_rainbow): violations 0 (max ratio
+   7.95e-08); p-biased form violations 0; negative rainbow bias 0
+X9 INVERSE-COMPARE: max of Lambda_rho - Lambda_half^kappa over 48 cases: -1.88e-02 (must be <= 0)
+X10 dense random cubic N = 30 / 60 (density 0.5), N = 60 (density 0.05): A2 empty in 60 of 60 colourings
+X11 disjoint monomials m = 20 / 40: pivot functional >= 0.6922 / 0.4792 for every pivot set and every N
+Author scripts rerun: experiments/s41/r1549_rankweight.py, r1552_tri_check.py, r1553_invcompare.py (tables
+reproduced exactly). Weakness of the tests: X8 box inequality is far from tight on random cubics (ratio 8e-08),
+so it would not detect a wrong exponent; the proof is three Cauchy-Schwarz steps and was checked by hand.
+
+Verdict: R590, R591, R592 (lemma and theorem), R593, R594, R595, R596: second AI audit: no gap found (R594, R595
+conditional on quoted theorems). Corollary of 414.2: second AI audit: gap repaired (statement corrected).
+Conjectures C1433 and C1436: false as stated (counterexamples above); C1436' proposed.
+A later pass should look at: a tight test of RAINBOW-BOX (trilinear P); whether the research session took over
+C1436' and the corrected corollary; C1437 (no test yet); the literature claim behind the C1434 remark;
+Section 419 onward.
+
