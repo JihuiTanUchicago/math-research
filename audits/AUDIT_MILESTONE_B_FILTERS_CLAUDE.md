@@ -4528,3 +4528,70 @@ proofs; 372 ONE-MONOMIAL (read once in this run, looks correct, not audited); 37
 meeting R can only make Z smaller"); 374 NU2-EXHAUST (r1511_nu2.c: reproduce the maximum 1 with own code); and whether
 the research session has replaced nu by a linearly invariant parameter.
 
+
+## Audit pass 2026-12-08, run 117: Sections 369 to 378 (rounds 1506 to 1514: R549 to R557, F265 to F272, C1406, C1407, C1409)
+
+Audited commit of the proof file: d0466b1e (last research commit touching it; Sections 369 to 378 are unchanged since
+rounds 1506 to 1514). Scope: Sections 369 to 378 read completely, line by line. Sections 379 to 381 read for their
+statements only (not audited).
+
+### Findings by statement
+
+- 369 (R549 PIVOT-RULES, F265): data section. r1506_bad.py re-run: all 8 pivots violate C1405, C1404 min ratio 1,
+  C1403 min ratio 2.1167. OK. The rule table 369.1 was not reproduced. The guess of 369.3 (P(X >= 1 | D) = 1) is
+  withdrawn by the author in 370.
+- 370.1 (R550, F266): e3 on four variables. Rechecked by hand (every pair in two triples, M_T = 0 on the full set;
+  P(X >= 1) = 4 s^3 (1 - s)); table correct. OK.
+- 370.3 (C1406), 371.2, 371.3: C1406 for general nu was refuted in run 116 (it implies the j = 1 product bound).
+  The data of 371.2 are reproduced with the author scripts (B = 3 and 33, no Hall failure). OK as data.
+- 371.1 Deletion Lemma (R551): OK. MINOR: '384 of 384' is 36 (r1508_delinj.py) + 348 (r1508_dense.py).
+- 372.1 ONE-MONOMIAL (R552): OK, each step checked (single set in the fibre, weights s^3 against s^2 (1 - s)).
+- 372.2 (F268): r1509_canon.py re-run, same numbers. OK as data.
+- 373.1 fibre reduction (R553): OK. The pure-fibre matrix is the submatrix of M_T on S = T cap U; H = monomials
+  inside U; q_p = Q_p + number of r in R with r + p a monomial.
+  ERROR (conjecture): C1407 is false for general nu: complete tripartite H on three blocks of m vertices, q = 0
+  (the cubic C_m of run 116); first failure m = 16 at s = 1/2, 32 at 0.4, 76 at 0.3, 259 at 0.2, 2079 at 0.1.
+- 373.2 (F269): r1510_fibre.py re-run (scipy available), table agrees. OK as data. 373.3 not reproduced.
+- 374.1 (R554 NU2-EXHAUST): reproduced independently; the grid check is replaced by an exact certificate. OK.
+- 374.2 (F270): the example is consistent. OK.
+- 375.1 (F271): table confirmed by brute force (max X = 1). OK.
+- 375.2 (C1409): ERROR (conjecture false). C_m: X_T <= 1, P(X_T = 1) = (1 - (1 - s)^m)^3
+  - ((1 + (1 - 2s)^m)/2 - (1 - s)^m)^3; E[2^(-X)] = 1 - P(X = 1)/2 >= 9/16 - o(1). First failure of
+  E[2^(-X)] <= (1 - s^3/2)^m: m = 9 at s = 1/2, 18 at 0.4, 43 at 0.3, 144 at 0.2, 1151 at 0.1.
+  Derivation: M_T = t_1 [L_2 L_3] + t_2 [L_1 L_3] + t_3 [L_1 L_2] with t_i the parity of T in block i; on T the
+  form L_i is nonzero iff T meets block i; if T misses block 1 then t_1 = 0 and the other two terms vanish on T.
+  The hill climbing of 375.2, 375.3 (nu = 2, 3) was not reproduced and cannot detect this.
+- 376.1: OK (rank of a principal submatrix). 376.3 (F272): (1 - s)/2 + s = (1 + s)/2, OK.
+- 376.2, 377.1 (R556, R557): reproduced independently: 73312 profiles, 33780 polynomials, exact nonnegativity. OK.
+- 377.2 Theorem (nu <= 2): no gap found as a computation; conditional on R512 (ii) (as the text says). Remark: the
+  argument gives the exponent min(nu, 2) for every cubic.
+- 378 summary: outcome (ii) (C1409 as the correct target) and the open problem 'C1409 for general nu' are wrong.
+
+### Tests run
+
+gcc -O2 -o nu2 audits/scripts/audit_r1511_r1514_nu2.c ; ./nu2 > profiles.txt        (27 s)
+    Burnside class count: 4172
+    classes 4172  pairs (H,q) 136708096  distinct (size,rank) profiles 73312
+python3 audits/scripts/audit_r1511_r1514_cert.py profiles.txt                        (20 s)
+    distinct polynomials g: 33780  distinct size profiles: 1705  distinct f: 1705
+    g (C1409, nu=2) : identically zero 1  negative somewhere 0  undecided 0  max bisection depth 0
+    f (C1407, nu=2) : identically zero 1  negative somewhere 0  undecided 0  max bisection depth 0
+python3 audits/scripts/audit_r1512_c1409_counterexample.py                           (1 s)
+    (a) F271: s=1/10 P(X>=1)=0.00838 E=0.995810; s=1/4 0.09766, 0.951172; s=1/2 0.43750, 0.781250; max X = 1
+    (b) closed form = brute force for m = 1, 2, 3 at s = 1/10, 3/10, 1/2 (exact)
+    s=1/2: C1409 fails from nu = m = 9 (E=0.564694 > bound 0.559425); C1407 (j=1) fails from m = 16
+    s=2/5: 18 / 32;  s=3/10: 43 / 76;  s=1/5: 144 / 259;  s=1/10: 1151 / 2079
+Author scripts re-run (experiments/s41): r1506_bad.py, r1507_e3.py, r1508_delinj.py, r1508_dense.py, r1509_canon.py,
+r1510_fibre.py: outputs agree with the text.
+The independent enumeration uses its own canonical form (minimum image under the 72 permutations), a rank table of
+all 2^15 alternating 6 x 6 patterns, and a Bernstein-coefficient certificate in rational arithmetic (no sympy).
+
+### Verdict
+
+Sections 369 to 378: second AI audit: ERROR found in the conjectures (C1409 and C1407 are false for general nu;
+true for nu <= 2). Proved lemmas (R551, R552, R553, 376.1) and the nu <= 2 computations (R554, R556, R557): second AI
+audit: no gap found. Not checked: that the tight profile arises from the product case only; 369.1; 373.3; hill
+climbing of 375.
+A later pass should look at: Sections 379 to 381 (R558 JUNTA-VDC: a hand proof, the important one; 'heterogeneous
+R544' of 379.3; R559 TRIRANK; R560 KRON and TRI-PLANT conditional on C1411; check that none of them uses C1409 beyond
+nu <= 2, and that 'c = 1, no null-bias term' in 381.3 is justified); R512 (ii) is quoted by 377.2.

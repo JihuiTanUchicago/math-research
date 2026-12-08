@@ -13552,6 +13552,7 @@ Status: PENDING AUDIT.
 Let M_T = Q + sum_(l in T) C_l and suppose M_T restricted to T is zero. If m = {a, b, c} is a monomial of C with m inside T, then the (b, c) entry of M_(T - a) is 1; in particular M_(T - a) restricted to T - a is nonzero.
 Proof. The (b, c) entry of M_S is Q_bc + #{l in S : {l, b, c} is a monomial} mod 2. Passing from S = T to S = T - a removes exactly the term l = a, which is present because {a, b, c} is a monomial. The entry was 0 on T, so it is 1 on T - a, and b, c lie in T - a. QED.
 Check (experiments/s41/r1508_delinj.py): 384 of 384 (T, monomial, vertex) instances in zero configurations.
+[Auditor note, run 117: lemma rechecked (one line, correct). The count 384 is the sum of two scripts: 36 instances in r1508_delinj.py and 348 in r1508_dense.py (both re-run).]
 
 ### 371.2 Deletion injection C1406 (experiments/s41/r1508_delinj.py, r1508_dense.py)
 For a maximum disjoint family F: B = {T containing some m in F, M_T = 0 on T}, G = {T containing no m in F, M_T != 0 on T}; edges T -> T - x with T - x in G (weight ratio (1 - s)/s >= 1 for s <= 1/2).
@@ -13579,6 +13580,7 @@ Status: PENDING AUDIT.
 Let C be a cubic with a monomial m = {a, b, c}, Q any alternating matrix, T an s-random set with s <= 1/2, and Z = {M_T = 0 on T}. Then P(Z) <= 1 - s^3.
 Proof. Condition on R = T - m. Within the fibre of R, the map R + m -> R + {b, c} sends Z cap {m inside T} into the complement of Z (Deletion Lemma R551: the (b, c) entry becomes 1) and into {m not inside T}; it is injective on the fibre, and the weight changes by the factor (1 - s)/s >= 1. Hence P(Z and m inside T | R) <= P(not Z and m not inside T | R), and P(Z | R) <= P(Z, m not inside T | R) + P(not Z, m not inside T | R) = P(m not inside T) = 1 - s^3. Averaging over R gives the claim. QED.
 This is the j = 1 case of C1403 for nu = 1, and for every nu it gives P(X_T >= 1) >= s^3.
+[Auditor note, run 117: proof rechecked step by step, no gap: the fibre of R has the single set R + m in {m inside T}, of weight s^3, and its image R + {b, c} has weight s^2 (1 - s) >= s^3 for s <= 1/2. The lemma also follows from the exhaustive nu = 2 run (it is the statement for nu = 1 fibres).]
 
 ### 372.2 Canonical multi-deletion for general nu (experiments/s41/r1509_canon.py)
 For a disjoint family F and T in Z containing the family monomials m_l (l in L(T)), phi(T) = T minus the smallest vertex of each contained m_l (weight factor ((1 - s)/s)^|L(T)| >= 1). Structured tests: 300 cubics on n = 8, 9, 10 variables built from one or two e3 blocks (all four triples of a 4-set, combined by symmetric difference) plus 0 to 8 random monomials and 0 to 3 quadratic edges; F a greedy maximal disjoint family.
@@ -13607,6 +13609,7 @@ Let F = {m_1, ..., m_nu} be disjoint monomials, U their union (3 nu vertices), a
 Within a fibre, the entry of M_T at a pair p inside U is q_p + #{u in S : {u} + p is a monomial} mod 2, where q_p collects Q_p and the monomials {r} + p with r in R (constants on the fibre). Entries at pairs meeting R impose further conditions that can only make Z smaller. Hence the worst fibre is the pure fibre problem: a 3-uniform hypergraph H on U containing the family triples, constants q_p for the pairs of U, and
   Z(S) = [for all pairs p inside S: q_p + #{u in S : {u} + p in H} = 0].
 C1407 (pure fibre bound): for all nu, H, q and s <= 1/2, sum_S w(S) Z(S) <= (1 - s^3)^nu. C1407 implies the j = 1 case of C1403 (and C1406).
+[Auditor note, run 117: the reduction 373.1 is correct (the pure-fibre matrix is the submatrix of M_T on S = T cap U, with H the monomials inside U). ERROR in the conjecture: C1407 is FALSE for large nu. Pure fibre: U = three blocks of m vertices, H = all m^3 transversal triples (it contains m disjoint ones), q = 0, i.e. the cubic C_m = (x_1 + ... + x_m)(y_1 + ... + y_m)(z_1 + ... + z_m) of audit run 116. There Z(S) = 1 iff S misses a block or meets all three blocks evenly, so sum_S w(S) Z(S) >= 1/8 - o(1) while (1 - s^3)^m tends to 0: first failure m = 16 at s = 1/2, m = 32 at s = 0.4, m = 76 at s = 0.3. C1407 is true for nu <= 2 (Section 374, confirmed) and open for 3 <= nu <= 15. Script: audits/scripts/audit_r1512_c1409_counterexample.py.]
 
 ### 373.2 The Deletion Lemma alone is not enough (F269; experiments/s41/r1510_fibre.py)
 Using only the constraints Z(S) = 1, m_l inside S implies Z(S - x) = 0 (x in m_l), the maximal fibre weight (integer program, scipy milp) is
@@ -13645,6 +13648,7 @@ U = {0, ..., 5}, family triples {0,1,2}, {3,4,5}. All hypergraphs H containing t
 | 0.5 | 1.000000000000000 |
 The maximum 1 is attained by H = {012, 345}, q = 0, where the two triples act independently. Each pair (H, q) produces a size profile (a_0, ..., a_6) (a_k = number of zero patterns of size k); there are 1705 distinct profiles, and for each the polynomial (1 - s^3)^2 - sum_k a_k s^k (1 - s)^(6 - k) was evaluated exactly (rational arithmetic) at 1001 points of [0, 1/2]: never negative; it vanishes identically for exactly one profile (the product case).
 Consequence: by R553 (fibre reduction), P(M_T = 0 on T) <= (1 - s^3)^nu for every cubic, every quadratic part and nu <= 2 disjoint monomials (nu = 1 is R552). This is the j = 1 case of C1403 for nu <= 2.
+[Auditor note, run 117: reproduced with an independent program (own canonical form; class count 4172 also obtained by Burnside; 136,708,096 pairs; 1705 size profiles). The grid check of 1001 points is replaced by an exact certificate: for all 1705 polynomials the Bernstein coefficients on [0, 1/2] are nonnegative (no bisection needed), exactly one polynomial is identically zero. So the nu <= 2 statement holds for every s in [0, 1/2]. audits/scripts/audit_r1511_r1514_nu2.c, audit_r1511_r1514_cert.py.]
 
 ### 374.2 Induction on nu: where the naive step fails (F270)
 Split U = U' + m with m = {a, b, c} the last triple, P = S cap m, S' = S cap U'. Then Z(S) <= Z'_P(S'), where Z'_P is a pure fibre problem on U' with constants q'_p = q_p + #{u in P : u + p in H}, so for P != m the induction hypothesis gives sum_(S') w Z'_P <= (1 - s^3)^(nu - 1). For P = m one would charge S' with Z(S' + m) = 1 to the slack of pattern m - x at the same S', which exists if Z'_(m - x)(S') = 1; given Z(S' + m) = 1 this holds iff the slice of x vanishes on the pairs inside S'. It fails when every vertex of m forms a monomial with some pair inside S' (e.g. H containing {a,0,1}, {b,0,1}, {c,0,1}, S' = {0, 1}, q_01 = 1). So the induction needs a charging that moves S' as well, or an averaged inequality over x.
@@ -13679,6 +13683,7 @@ The j = 1 tail is much larger than required and compensates the missing j = 2 ta
 
 ### 375.2 The bias form C1409
 C1409: for every cubic C with nu disjoint monomials, every quadratic part Q and every s in [0, 1/2], E_T[2^(-X_T)] <= (1 - s^3/2)^nu, with X_T = rank((Q + sum_(l in T) C_l) on T)/2. With Q = 0 and R512 (ii) this gives |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu, s = 2p(1 - p), which is the consequence that was wanted from C1402. Since rank on T is at least rank on the family part, C1409 holds fibrewise if it holds for pure fibres (Section 373.1 with rank in place of zero-ness).
+[Auditor note, run 117: ERROR, C1409 is FALSE for general nu. The family C_m of audit run 116 (Auditor revision of run 116, finding (1), which already lists the bias bound among the refuted statements) has nu = m, X_T <= 1 and P(X_T = 1) = (1 - (1 - s)^m)^3 - ((1 + (1 - 2s)^m)/2 - (1 - s)^m)^3 (verified by brute force for m <= 3), hence E_T[2^(-X_T)] >= 9/16 - o(1) for every fixed s, while (1 - s^3/2)^m tends to 0. First failure: m = 9 at s = 1/2 (27 variables, 729 monomials: 0.564694 > 0.559425), m = 18 at s = 0.4, m = 43 at s = 0.3, m = 144 at s = 0.2, m = 1151 at s = 0.1. With Q = 0 this is also a pure fibre (R empty), and the left side |E_p[(-1)^(C_m)]|^2 = (1 - 2 pi^3)^2 itself violates the bound from m = 9 at p = 1/2. The hill-climbing at nu = 3 cannot see this: the smallest violating nu is at least 3 and at most 9 at s = 1/2. The table of 375.1 (F271) is confirmed by brute force. Script: audits/scripts/audit_r1512_c1409_counterexample.py.]
 Adversarial hill-climbing over pure fibres (experiments/s41/r1512_bias.c), maximizing E[2^(-X)]/(1 - s^3/2)^nu:
 | nu | s | maximum found |
 |---|---|---|
@@ -13691,6 +13696,7 @@ Hill-climbing over (H, q) on 9 vertices (200 restarts x 2000 steps at s = 0.1, 0
 ### 375.4 Consequences
 - The chain C1402 -> C1403 -> C1404/C1405 (domination by a binomial) is dead beyond j = 1; R547, R548 remain valid as reductions but their targets are false.
 - The live target for the cubic null bias is C1409 (an expectation inequality), whose j = 1 part is C1407 (proved for nu <= 2).
+[Auditor note, run 117: C1409 is not a live target for general nu (see the note in 375.2); only the cases nu <= 2 are true and proved by computation. A correct target must replace nu by a parameter that is small for C_m, i.e. invariant under linear changes of variables.]
 - For quadratic forms the domination R544 is true, so the difference is genuinely cubic: a cubic can concentrate its rank in one level.
 
 ### 375.5 Referee self-criticism
@@ -13730,6 +13736,7 @@ Status: PENDING AUDIT.
 
 ### 377.1 Certificate (experiments/s41/r1514_profiles.c, r1514_cert.py, r1514_profiles.txt.gz)
 For each of the 136.7 million pure fibres (H, q) at nu = 2, the profile prof[k][x] = number of patterns S of size k with rank(M_S)/2 = x determines E_S[2^(-X_S)] = sum prof[k][x] 2^(-x) s^k (1 - s)^(6 - k). There are 73312 distinct profiles and 33780 distinct polynomials g(s) = (1 - s^3/2)^2 - E_S[2^(-X_S)]. For each g, sympy isolated all real roots in [0, 1/2] by exact rational intervals, and g was evaluated exactly at 0, 1/2, the interval endpoints and the midpoints between consecutive points; a polynomial negative somewhere on [0, 1/2] would be negative at one of these points. Result: g >= 0 on [0, 1/2] for all 33780 polynomials, and g is identically 0 for exactly one (the product case H = {012, 345}, q = 0).
+[Auditor note, run 117: reproduced independently: 73312 profiles, 33780 polynomials, and nonnegativity on [0, 1/2] certified without sympy (Bernstein coefficients on [0, 1/2] nonnegative for all 33779 nonzero polynomials, exactly one identically zero). The sampling argument of the author (roots isolated, signs at endpoints and midpoints) is sound. Not checked: that the zero polynomial arises from the product case only.]
 
 ### 377.2 Theorem (nu <= 2)
 For every GF(2) cubic form C whose maximum family of pairwise disjoint monomials has size nu <= 2, and every p in [0, 1/2] with s = 2p(1 - p): |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu.
@@ -13756,6 +13763,7 @@ Proof: R512 (ii) bounds the left side by E_T[2^(-X_T)] with T s-random; the fibr
 | 1514 | R557 NU2-CERT (exact for all s in [0, 1/2]) |
 
 Main outcomes: (i) the domination route for cubics (C1402, C1403, C1404, C1405, C1408) is false (F265, F266, F271); (ii) the correct target is the bias inequality C1409, which suffices for the cubic null bias through R512 (ii); (iii) proved tools: Deletion Lemma, ONE-MONOMIAL, fibre reduction; (iv) C1409 holds for nu <= 2 exactly (R557). Open: C1409 for general nu (a charging argument using off-D surplus, the common obstacle of F266, F270, F272) and the planted side for cubics. pequalnp-proofs recheck: FETCH_HEAD = 4db4bf9, unchanged.
+[Auditor note, run 117: outcome (ii) and the open problem "C1409 for general nu" must be withdrawn: C1409 fails for nu >= 9 at s = 1/2 (note in 375.2). Outcomes (i), (iii), (iv) stand.]
 
 ## Section 379 (round 1515, item 94 round 1/10): planted side for cubics: a junta form of the self van der Corput bound reduces the planted advantage of a cubic P to the rank of its derivatives D_h P outside the coordinates touched by the clique; with a heterogeneous-bias version of R544 this gives adv(P)^2 <= E_h (1 - 2 p_*^2)^((rank(D_h P)/2 - 2 J_*)_+) (R558, JUNTA-VDC)
 
@@ -13867,3 +13875,12 @@ C1412: the corank of a random symmetric zero-diagonal F2 matrix of constant dens
 1. No new rigorous rank bound beyond the block lemma; the gap to TRI-PLANT is a random-matrix statement.
 2. Deficiency samples are few (5-10 per n) and show occasional values 12-14; the distribution tail is not characterized.
 3. The step from C1412 to C1411 (common roots of characteristic polynomials) is only sketched.
+
+## Auditor revision (2026-12-08, second AI audit, run 117: Sections 369 to 378, rounds 1506 to 1514)
+
+Scope: Sections 369 to 378 read completely (R549 to R557, F265 to F272, C1406, C1407, C1409). Sections 379 to 381 were only read for their statements. Original text kept; eight bracketed annotations inserted (371.1, 372.1, 373.1, 374.1, 375.2, 375.4, 377.1, 378). Findings.
+(1) ERROR (conjecture false): C1409, the bias form E_T[2^(-X_T)] <= (1 - s^3/2)^nu introduced in Section 375 as the live target after the domination form was abandoned, is refuted by the same family as in audit run 116, C_m = (x_1 + ... + x_m)(y_1 + ... + y_m)(z_1 + ... + z_m): nu = m, X_T <= 1, E_T[2^(-X_T)] >= 9/16 - o(1); first failure m = 9 at s = 1/2, m = 43 at s = 0.3, m = 1151 at s = 0.1. The pure fibre conjecture C1407 fails likewise from m = 16 at s = 1/2. Both are true for nu <= 2. The run 116 revision (finding (1)) already listed the bias bound and C1407 as refuted; Sections 375 to 378 and OPEN_PROBLEMS still carry them as open targets for general nu. Sections 379 and 380 quote "the null bias controlled by C1409": this is available only for nu <= 2, which is not the regime of C1373.
+(2) No gap found in the proved statements: Deletion Lemma (371.1), ONE-MONOMIAL (372.1), fibre reductions (373.1, 376.1), e3 computations (370.1, 376.3), F270 example (374.2).
+(3) Computations R554, R556, R557 (nu = 2) reproduced with an independent program: 4172 classes (also by Burnside), 136,708,096 pairs (H, q), 1705 size profiles, 73312 (size, rank) profiles, 33780 polynomials; nonnegativity on [0, 1/2] certified exactly by Bernstein coefficients for both the j = 1 form and the bias form, one identically zero polynomial each. Hence Theorem 377.2 (nu <= 2) has no gap as a computation, conditional on R512 (ii) as stated. Remark: the same proof gives |E_p[(-1)^C]|^2 <= (1 - s^3/2)^min(nu, 2) for every cubic.
+(4) MINOR: the count 384 of 371.1 comes from two scripts (36 + 348). Author scripts r1506_bad.py, r1507_e3.py, r1508_delinj.py, r1508_dense.py, r1509_canon.py, r1510_fibre.py re-run: outputs agree with the text. Not reproduced: 369.1 (rule table), 373.3 (random fibres), 375.2 and 375.3 (hill climbing).
+Advice to the research session: mark C1407 and C1409 as refuted for general nu (true for nu <= 2), and do not build item 94 on "null bias controlled by C1409"; for triangle parity the null bias should be bounded directly (R559 type rank statements), not through nu. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 117). Second AI audit: ERROR found (C1409, C1407 for general nu); proved lemmas and the nu <= 2 computations: no gap found.
