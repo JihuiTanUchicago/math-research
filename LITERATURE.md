@@ -787,3 +787,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1448: Janson's inequality and its Boppana-Spencer proof, and the extended form for Delta >= mu (standard; e.g. Alon-Spencer, The Probabilistic Method, chapter 8), adapted to mixed conjunctions in R491.
 
 - Round 1449: low-degree heuristic for planted clique (constant-degree tests have polynomially small advantage when k is far below sqrt(n)) recorded as context only, without a specific citation.
+
+- Round 1450: A. A. Razborov, On the method of approximations, STOC 1989 (limits of the approximation method for general circuits), context for F238.

@@ -1503,3 +1503,7 @@ All circuit steps use monotonicity (X + E(A) inside Y, certificates as edge sets
 
 ## F237 (round 1449): additive per-gate counting (cut argument) on the slice
 The cut inequality, repaired for mixed certificates (R488-R491), divides the circuit's advantage by the largest per-gate excess. The triangle-count threshold gate, of size O(n^3) polylog, has excess n^(-3/2+o(1)) under planted versus null G(n,m) at p = e^(-2), k = ln n, so every such bound is at most n^(3/2+o(1)) up to polynomial factors. In the monotone case the restriction to clique-shaped certificates with bounded overlap excluded threshold gates; on the slice it cannot be imposed. Lesson: super-polynomial slice bounds need a non-additive argument. Section 310; R492.
+
+
+## F238 (round 1450): approximation method (clique-term unions, plucking) on slice circuits
+Every increasing approximator of NOT x_e errs with probability at least min(p,1-p) (R493), so each threshold literal L_e of the slice construction costs a constant error p = e^(-2), far above the per-gate budget adv/S. The composite triangle-threshold gate also has constant best error (0.344 at n = 40). Matches Razborov, On the method of approximations (STOC 1989). Lesson: on the slice the approximator class must contain non-increasing functions. Section 311; R493.

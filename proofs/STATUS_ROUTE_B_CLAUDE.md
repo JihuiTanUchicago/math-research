@@ -3503,3 +3503,6 @@ Topic check: R491 proves Janson's inequality for mixed conjunctions (with Delta/
 
 ## Round 1449 (item 87, round 5/10)
 Topic check: R492 shows that the slice cut argument, even after all mixed repairs, is additive over gates and is capped at n^(3/2+o(1)) by the triangle-count threshold gate (F237). Item 87 now turns to non-additive mechanisms (C1369): which part of the monotone approximation or quasi-sunflower merging can be stated on the slice, and where threshold gates break it.
+
+## Round 1450 (item 87, round 6/10)
+Topic check: R493 shows that any increasing approximator errs by at least min(p,1-p) on a negated literal, so the approximation method breaks on slice circuits at the first threshold literal (F238), matching Razborov 1989. Both monotone mechanisms now fail at precise points on the slice (F237, F238), and the remaining question C1370 asks for a non-monotone approximator class that avoids both.
