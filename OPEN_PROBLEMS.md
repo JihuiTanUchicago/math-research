@@ -1097,6 +1097,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1523: R566: open C1415 (no large multi-star implies bounded low-rank part plus a part with a multi-star), with a cleanness notion adapted to dense cubics.
 - Round 1524: R567: generic cubics have linear support rank. Item 95: C1415, degree-d extension of R564, audit-ready write-ups.
 - Round 1525: R568: degree-d bias via rank of the (d-2)-fold derivative on U; open: planted version and structure for degree d <= log N; C1373 at degree n^(c delta) needs a mechanism beyond iterated squaring (F275).
+- Round 1526: R569: degree-d planted bound proved; open: a rows-in-U version of DEG-D-BIAS (R564-style) to avoid the 0.3^d loss, and the degree-d structure statement.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

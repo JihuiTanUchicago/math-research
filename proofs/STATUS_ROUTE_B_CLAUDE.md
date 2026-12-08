@@ -3695,3 +3695,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1524 (topic check): item 94 closed: the cubic case of C1373 (k = n^delta) is reduced to the structure statement C1415, triangle parity is proved unconditionally, and random cubics have linear support rank. Item 95 targets C1415 and higher degree.
 
 - Round 1525 (topic check): C1373 needs degree n^(c delta). Iterated biased van der Corput (R568) gives degree-d bias bounds without parameter decay but only up to degree about log2 N (F275), so higher degree needs a new mechanism.
+
+- Round 1526 (topic check): degree-d part of C1373 (k = n^delta). The planted degree-d bound is in place (R569), but the reachable degree is about log n (F275) and the principal-block version is weak at high degree (F276); the AC0[parity] consequence is conditional and covers only tiny circuits.

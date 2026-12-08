@@ -14091,3 +14091,28 @@ Remark. For polynomial-size AC0[parity] circuits of depth h, Razborov-Smolensky 
 1. DEG-D-BIAS is a standard iterated Cauchy-Schwarz in the biased setting; its value is the observation that only bias-1/2 coordinates are needed, which removes the doubly exponential decay of p, p_*, p_**, ...
 2. The degree limit log2 N is intrinsic to repeated squaring; C1373 at degree n^(c delta) is out of reach of this route.
 3. The planted version (PLANT-BIAS works for any degree) and the structure theorems for degree d are not addressed.
+
+## Section 391 (round 1526, item 95 round 2/10): planted version of DEG-D-BIAS (loss 2 C(k,2) rows and columns and a factor exp(O(k^2))); conditional corollary for AC0[parity] at the reachable degree; for the 4-clique parity (degree 6) the principal block M[U,U] has rank 0-4 for n <= 18, because a monomial contributes only when all its 6 coordinates lie in U (R569, DEG-D-PLANT; F276)
+
+Status: PENDING AUDIT.
+
+### 391.1 Theorem DEG-D-PLANT (proved)
+For a polynomial P of degree d >= 3 in the edge variables, PLANT-BIAS (R564) holds verbatim: adv(P) <= (|bias P| + E_K |bias P_K|)/2, P_K = P with x_(E(K)) = 1. The degree-d monomials of P_K are those of P avoiding E(K). Conditioning all directions h_1, ..., h_(d-2) to vanish on E(K) (probability at least (1 - s)^(C(k,2)) prod_(j >= 2) (1 - s_j)^(C(k,2)), where s_j = 2 pi_j (1 - pi_j) are the off-U hitting probabilities, which tend to 0 rapidly), the matrix of the (d-2)-fold derivative of P_K equals that of P restricted to the coordinates outside E(K). Hence by DEG-D-BIAS
+  |bias P_K|^(2^(d-2)) <= (1 - s)^(-C(k,2)) (1 + o(1)) E 2^(-(rank M[U,U] - 2 C(k,2))_+/2).
+
+### 391.2 Conditional corollary for AC0[parity]
+Suppose (structure statement for degree d, the analogue of C1415) every polynomial of degree d <= D in the edge variables either decomposes into at most R terms of lower complexity or has E 2^(-rank M[U,U]/2) <= eps^(2^(d-1)) 4^(-R) (1 - s)^(C(k,2)). Then every polynomial of degree <= D has planted advantage at most eps, and by the Razborov-Smolensky approximation (degree (log s)^(O(h)) for size s and depth h), depth-h AC0[parity] circuits of size s with (log s)^(O(h)) <= D cannot detect the planted clique with advantage much above eps plus the approximation error. Since F275 limits D to about log2 N = 2 log2 n, this covers only size 2^((log n)^(1/O(h))), i.e. quasi-polynomially small circuits. The established unconditional pieces cover degree 2 (QUAD-THM) and specific cubics (TRI-UNCOND).
+
+### 391.3 4-clique parity (experiments/s41/r1526_k4.py)
+P = sum over 4-sets of the product of their 6 edge variables (degree 6), directions h_1..h_4 iterated as in R568.
+| n | N | (|U|, rank M[U, U]) in three samples |
+|---|---|---|
+| 10 | 45 | (15, 0), (18, 0), (10, 0) |
+| 14 | 91 | (19, 0), (29, 0), (29, 0) |
+| 18 | 153 | (32, 2), (43, 0), (43, 4) |
+F276: the principal block M[U, U] sees a monomial only when all d coordinates lie in U (density of U about 0.3 here), so its rank scales like (number of monomials) * 0.3^d and is tiny for small n. For the 4-clique parity it grows like n^4 * 0.3^6, so the bound becomes useful only for n of order 50 or more; for larger d the loss 0.3^d makes the principal-block version weak, and a rows-in-U, all-columns version (as in R564, with the small off-U parameters) is needed.
+
+### 391.4 Referee self-criticism
+1. The corollary in 391.2 is conditional on an unproved degree-d structure statement and covers only very small circuits.
+2. The 4-clique computation shows that DEG-D-BIAS as stated is weak at accessible sizes; it was not combined with the R564-style column freedom.
+3. No comparison with the literature on AC0[parity] lower bounds for clique problems was made, to avoid uncertain citations.

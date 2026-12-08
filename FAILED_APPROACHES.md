@@ -1745,3 +1745,6 @@ No new failed approach; item 94 failures are F273 and F274.
 
 ## F275 (round 1525): iterated van der Corput for degree n^(c delta)
 Each van der Corput step squares the bias, so |bias Q| <= eps needs rank >= 2^(d-1) log2(1/eps); with rank <= N this limits the method to d <= log2 N + O(1). C1373 at degree n^(c delta) cannot be reached this way.
+
+## F276 (round 1526): principal-block DEG-D-BIAS at high degree
+For the 4-clique parity (degree 6) rank M[U, U] is 0-4 for n <= 18: a monomial contributes to the principal block only if all its d coordinates lie in U, a loss of about 0.3^d. The rows-in-U, all-columns variant is needed for high degree.
