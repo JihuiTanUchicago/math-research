@@ -3781,3 +3781,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1567 (topic check): item 99 (b) and (c). C1445 is proved: code cubics are deterministic dense cubics in the rank-metric branch with bias exp(-c N), and the planted version holds for delta < 1/2. F307 explains why branch II must be formulated after removing a combinatorial part.
 
 - Round 1568 (topic check): item 99 (a), the 4-clique parity at exponent n^2. R611 proves exact independence of the row blocks of the CYCLE-FLAT matrix and per-block rank c m with exponentially small failure, so C1442 is now reduced to the dispersion statement C1447, which small-case data support strongly.
+
+- Round 1569 (topic check): item 99 (a). R612 removes the fixed blocks entirely: the exponential moment of the CYCLE-FLAT rank is bounded by a probability involving only the random blocks W_ad, and after averaging over V by a first-moment count over Lambda in F2^(A x D); C1442 is now reduced to the counting statement C1448.

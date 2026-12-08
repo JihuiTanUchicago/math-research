@@ -1025,3 +1025,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1567: the Gilbert-Varshamov bound (binary linear codes of rate R < 1 - H(delta) and relative distance delta exist) is used in R610; this is a standard result found in coding theory textbooks such as MacWilliams and Sloane, The Theory of Error-Correcting Codes.
 
 - Round 1568: no new external references; R611 uses only the elementary inequality rank Y + rank(Y + W) >= rank W and the repository RANDOM-RANK lemma.
+
+- Round 1569: the identity E_(x,y) (-1)^(x^T M y) = 2^(-rank M) over F2 is standard (Fourier analysis of bilinear forms); no specific reference is needed.

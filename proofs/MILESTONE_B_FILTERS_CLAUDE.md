@@ -15866,3 +15866,33 @@ The dispersion loss sum_a rank R_a - rank F is small throughout, in line with C1
 1. R611 proves the per-block statement; C1447 carries the whole difficulty of combining blocks, and the conditional statement with an arbitrary Pi of dimension c m^2 may be false for adversarial Pi even if C1447 holds for the actual Pi.
 2. The data use p = 0.7, q = 0.8, far from the planted parameters, to make blocks nontrivial at m <= 6.
 3. F308 is a heuristic counting remark; it rules out the naive union bound, not every counting argument.
+
+
+## Section 434 (round 1569, item 99 round 5/10): exponential moment of the CYCLE-FLAT rank via a Fourier identity (R612, EXP-MOMENT); dual count C1448; F309
+
+Status: PENDING AUDIT.
+
+### 434.1 Two-sided block independence
+Fix G_L, G_R, S, V and the B x C bits of U. Block (a,d) of F is Y_ad + u_ad W_ad with u_ad = U[a,d] (R607, R608). Row block a depends only on (u_ad)_d (R611) and column block d only on (u_ad)_a; the bits u_ad, ad in S, are independent and uniform.
+
+### 434.2 Lemma EXP-MOMENT (proved)
+For any F2-matrix M, E_(x,y) (-1)^(x^T M y) = 2^(-rank M) (x, y uniform). Writing x = (x_a)_a and y = (y_d)_d by blocks,
+  x^T F y = x^T F_0 y + sum over live (a,d) of u_ad x_a^T W_ad y_d,  F_0 = F at u = 0,
+and averaging over the independent bits u_ad,
+  E_u 2^(-rank F) = E_(x,y) (-1)^(x^T F_0 y) 1[x_a^T W_ad y_d = 0 for all live (a,d)] <= P_(x,y)(x_a^T W_ad y_d = 0 for all live (a,d)).
+The fixed blocks Y_ad (the part carrying V[a,d] and the B x C bits of U) drop out completely. QED.
+Exact check (experiments/s41/r1569_expmoment.py): m = 2, 3, 14 instances, enumeration of all u and all (x, y); the equality and the inequality hold in every instance.
+
+### 434.3 Dual-count form (proved)
+W_ad = D1_(a,d) V_BC^T D2_(a,d), so x_a^T W_ad y_d = sum over bc in S of alpha^ad_c V[b,c] beta^ad_b with alpha^ad_c = x_(a,c) [ac in S] G_R[c,d] and beta^ad_b = G_L[a,b] [bd in S] y_(d,b). For fixed x, y these are |S_AD| linear forms in the |S_BC| uniform bits V[b,c] (bc in S), so P_V(all vanish) = 2^(-dim span) = 2^(-|S_AD|) #{Lambda in F2^(S_AD) : sum_ad Lambda_ad beta^ad alpha^ad^T = 0 on S_BC}. Entry (b,c) of that sum is p_bc^T Lambda q_bc with p_bc[a] = G_L[a,b] x_(a,c) [ac in S] and q_bc[d] = y_(d,b) [bd in S] G_R[c,d]. Therefore
+  E_(U,V) 2^(-rank F) <= E_(x,y) 2^(-|S_AD|) #{Lambda in F2^(S_AD) : p_bc^T Lambda q_bc = 0 for all bc in S_BC}.
+Exact check (experiments/s41/r1569_dual.py): both sides computed by enumeration for m = 2 (10 instances), equal in every instance.
+
+### 434.4 C1448 and the consequence
+C1448: for typical G_L, G_R, S (all but probability exp(-c m^2)), E_(x,y) #{Lambda != 0 : p_bc^T Lambda q_bc = 0 for all bc in S} <= 2^((1-c)|S_AD|). Then E 2^(-rank F) <= 2^(-|S_AD|) + 2^(-c |S_AD|) and, by Cauchy-Schwarz, E 2^(-rank F/2) <= exp(-c m^2): C1442, hence C1420 for s = 4 with |bias_p| <= exp(-c n^2). Heuristic support: for Lambda of rank of order m, each of the q m^2 conditions holds with probability about 1/2, so such Lambda contribute about 2^(|S_AD|) 2^(-q m^2) = O(1) in expectation (|S_AD| is about q m^2), far below the allowed 2^((1-c)|S_AD|) if the conditions are nearly independent; sparse Lambda have weaker bounds but are few (F309).
+
+### 434.5 Referee self-criticism
+1. R612 is an exact reformulation; it removes the dependence on the fixed blocks, which was the obstacle in C1443/C1444/C1447, but C1448 is still a genuine counting problem.
+2. The heuristic in 434.4 assumes near-independence of the q m^2 conditions for a typical Lambda; conditions sharing the bits x_(., c) or y_(., b) are correlated, and controlling these correlations uniformly over Lambda is the real content of C1448.
+3. The dual check could only be run at m = 2 because of the cost of enumeration.
+
