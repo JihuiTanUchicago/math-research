@@ -72,6 +72,8 @@ Assembly (statements cited, not reproved here):
 - R506 (QUAD-CLOSE, as repaired by audit run 111) [PA]: the planted substitution lowers the rank by at most 2 |W cap E(K)|, which is negligible; for large rank both the null and the planted biases are bounded by (Q-BIAS), giving advantage <= (1 - 2p^2)^(r - o(r)).
 - The two ranges overlap at r about (log(4/eps)/0.0373), which gives the threshold above (about 2^126 for delta = 0.3, eps = 0.1).
 
+[Auditor note, run 125: 3.1 to 3.4 OK (GOOD-EDGE verified on all 33861 labelled graphs of rank >= 2 with at most 6 vertices; MIXED-PIVOT as exact stochastic dominance on all 1094 graphs with at most 5 vertices; test A2 to A4). Since 3.2 proves C1377, (Q-BIAS) is no longer conditional on it. 3.5: GAP in the statement as displayed: the correction of run 116 (note after 364.1 in the milestone file) is not applied here, although the header says auditor notes are applied. What the cited ingredients give is: with r_0 = ceil(ln(2/eps)/lambda), lambda = -ln(1 - 2p^2) = 0.03732, forms of rank 2r >= 2 r_0 have adv <= (1 - 2p^2)^(r_0) + r_0 (k/n)^2 (R506 as repaired in run 111; not '(1 - 2p^2)^(r - o(r))') and forms with r < r_0 have adv <= 2^(r_0 - 2) max |Delta|, so adv <= eps as soon as (2 - 4 delta) log2 n >= ln(2/eps)/lambda + log2(1/eps) + o(1). The displayed threshold has no term log2(1/eps): it is sufficient only for eps >= about 10^(-6) and only up to the o(1) of R501 (at eps = 10^(-9), delta = 0.3: displayed exponent 744.7, needed about 755). 'For every eps > 0' must therefore be read with the condition above. Arithmetic: the displayed formula gives 2^127.4 at delta = 0.3, eps = 0.1, not 'about 2^126' (log = ln); the corrected condition gives about 2^103. The first bullet is right as worded (a function of r linear forms; a form of rank 2r is a function of 2r + 1 linear forms, giving 2^(r - 1/2) max |Delta|).]
+
 ## 4. Degree 3
 
 ### 4.1 Lemma VDC2 (R562, proved)
@@ -79,6 +81,8 @@ Let nu be a product measure on F2^F whose coordinates have bias 1/2 on a set R a
   |E_nu[(-1)^Q]|^2 <= P_(h')((M h')_R = 0),
 with h' a product vector, h'_i ~ Bernoulli(1/2) on R and Bernoulli(2 pi_i (1 - pi_i)) (>= pi_0 when pi_i in [p_*, 1 - p_*]) off R.
 Proof. Apply Lemma 2.1 (general product form) to nu: |E_nu[(-1)^Q]|^2 = E_(h') E_(nu_(h'))[(-1)^(D_(h') Q)], where D_(h') Q(x) = (M h') . x + const is affine. Under nu_(h') every coordinate in R is uniform (whatever h'_i is), so the inner expectation is 0 unless (M h')_i = 0 for every i in R; in that case its absolute value is at most 1. QED.
+
+[Auditor note, run 125: MINOR, hypothesis of 4.1 misstated. The interval for pi_i should be [p_*, 1 - p_*], not [pi_0, 1 - pi_0]: in the application 4.3 the bias off R is p_* = 0.0239 < pi_0 = 0.0467, outside the stated interval. The inequality itself needs no hypothesis on pi_i (test A5a, arbitrary pi_i); the interval only serves to guarantee that h'_i has rate in [pi_0, 1/2] for SUBSPACE, and 2 pi (1 - pi) >= pi_0 exactly when pi is in [p_*, 1 - p_*]. Proofs of 4.1 to 4.3 OK (A5b: CUBIC-BIAS exact on 25 random cubics).]
 
 ### 4.2 Lemma SUBSPACE (R562, proved)
 If X has independent coordinates with P(X_i = 1) in [pi_0, 1 - pi_0] and W is an affine subspace of codimension d, then P(X in W) <= (1 - pi_0)^d.
@@ -120,6 +124,8 @@ Comparison: R562 TRI-UNCOND gives the better rate adv(t) <= (1 - pi_0)^(-1/4) c_
 ### 4.8 What the cubic chain gives in general
 For a cubic P: if P = (low-rank part with R terms) + P1 and P1 (and each P1_K) has a multi-star (m, t), then adv(P) <= 2^R ((1 - s)^(m - C(k,2)) + c_3^(t - C(k,2)))^(1/2) (substitution loses at most C(k,2) centres and C(k,2) star edges per centre, R566). For k = n^delta this is small as soon as m, t >> k^2 + R. Random cubics of density >= 3 have sigma_h / |supp h| >= 0.95 (R567), so CUBIC-BIAS alone gives exp(-c N) for typical cubics.
 
+[Auditor note, run 125: 4.4 to 4.7 OK (4.7 thresholds 1661 and 3323 recomputed, rate 0.001386; MULTI-STAR checked on triangle parity with n = 6 for all 2^15 directions h, test A6). 4.8 OK with one reading: the hypothesis is a multi-star (m, t) of P1 alone; the words '(and each P1_K)' are not needed, because deleting the monomials that meet E(K) keeps conditions (a), (b), loses at most C(k,2) centres and, the pairs of a star being disjoint, at most C(k,2) pairs per star. 'Small as soon as m, t >> k^2 + R' means t - C(k,2) >= (2 R ln 2 + 2 ln(1/eps))/0.00554, about 250 R. The sentence on random cubics (R567) is an experimental statement and was not checked.]
+
 ## 5. What is not proved
 
 | item | status |
@@ -128,6 +134,8 @@ For a cubic P: if P = (low-rank part with R terms) + P1 and P1 (and each P1_K) h
 | C1373 at degree n^(c delta) (every GF(2) polynomial of degree <= n^(c delta) has advantage <= 1/10 for k = n^delta) | OPEN; only degrees 2 (QUAD-THM) and 3 conditional on C1415 are covered |
 | F275: iterated biased van der Corput (R568, R569) reaches degree d only while 2^(d-2) factors are affordable, i.e. degree about log2 N | obstruction recorded; the degree-d planted bound R569 is only useful up to degree O(log n), and the principal-block version is weak at high degree (F276) |
 | Audits | R501, R503, R506, R511, R534, R544, R545, R559, R562, R564, R566 are PENDING AUDIT in the registry, although several carry positive auditor notes (runs 111, 115, 118) |
+
+[Auditor note, run 125: GAP in the first row of the table as stated ('the cubic case of C1373 follows from C1415 with DECOMP and MULTI-STAR'; same sentence in 387.3 of the milestone file). C1415 is worded with arbitrary functions m(t), R(t). The planted loss forces t and m(t) above C(k,2) = n^(2 delta)/2, and DECOMP costs 2^(R(t)). In the branch with a multi-star this needs R(t) <= (t - C(k,2))/250; in the branch P1 = 0 the only available bound is 2^(R(t)) max over quadratics of adv, and the two regimes of QUAD-THM give max adv <= n^(-(2 - 4 delta) lambda/(ln 2 + lambda)) = n^(-0.051 (2 - 4 delta)) at best, so R(t) <= 0.051 (2 - 4 delta) log2 n is needed at t of order n^(2 delta): R(t) = O(log t) with a small constant. The implication holds for C1415 with these quantitative bounds and not otherwise. Heuristic remark, not checked: for P = sum_(i < t) x_i Q_i(y) with independent dense random quadratics Q_i, a centre y_j has no clean star of size t (its pairs {x_i, y_k} use distinct x_i) and a clean star at x_i would need t(t - 1) pairs absent from all Q_j, so such P seem to need R of order t with P1 = 0; this suggests that the quantitative form with R(t) = O(log t) is false and that C1415 cannot give the cubic case through DECOMP alone. The later notes (R571, C1416, SPARSE-VDC in Section 7) replace this route.]
 
 No statement here concerns circuit lower bounds directly; the conditional AC0[parity] corollary of R569 is limited to size 2^((log n)^(1/O(h))) and is not part of this write-up.
 
@@ -271,3 +279,15 @@ Chain: C1451 (or C1450) -> C1449 -> C1448 -> C1442 -> C1420 (s = 4).
 
 12.7 Open: C1451/C1450 (the one-column statement at the planted parameters), C1446 (robust rank-metric links beyond field multiplication), C1440/C1441 (three-way split for general cubics), C1438, the degree barrier F275/F285.
 
+
+## Auditor revision (2026-12-08, second AI audit, run 125: Sections 1 to 6)
+
+Scope: Sections 1 to 6 (lines 1 to 139 at commit efdde45), read completely; Sections 7 to 12 not audited in this pass. Four annotations '[Auditor note, run 125: ...]' inserted; no original text was changed or deleted.
+
+Findings.
+1. 3.5 QUAD-THM: GAP in the displayed threshold (missing term log2(1/eps); valid only up to o(1)); the run 116 correction was not carried into this file. Corrected condition: (2 - 4 delta) log2 n >= ln(2/eps)/lambda + log2(1/eps) + o(1). The value 'about 2^126' is 2^127.4 for the displayed formula and about 2^103 for the corrected one. The qualitative theorem (degree 2, every fixed eps, n large) is unaffected. Second AI audit: gap repaired (by restating).
+2. 4.1 VDC2: hypothesis interval misstated ([p_*, 1 - p_*] is meant); MINOR.
+3. Section 5, first row: 'C1415 implies the cubic case of C1373' is second AI audit: OPEN GAP as stated (needs R(t) = O(log t) with a small constant in the branch P1 = 0 and R(t) <= t/250 otherwise; a heuristic example suggests the first is false).
+4. Sections 2, 3.1 to 3.4, 4.2 to 4.8: second AI audit: no gap found.
+
+Tests: audits/scripts/audit_writeup_lowdeg_s1_s6.py (A1 to A6, 1 s). Not checked: R501 and R506 (cited by statement in 3.5; audited in runs 111, 116), R559, R567.
