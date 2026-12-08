@@ -3823,3 +3823,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1588 (topic check): item 101 (b). R630 reduces the one-row statement of the 5-clique parity to a pattern statement C1462 by exploiting the uniform bits h2(a, .) and the edge-disjoint triangle mask; the remaining step is a bilinear light count for a random code, as in the s = 4 chain.
 
 - Round 1589 (topic check): item 101 (b). R631 closes the 5-clique chain in the null model modulo the S-mask bookkeeping (F329): fixing the row configuration and using the randomness of five independent edge and bit families in turn gives the one-row rank statement, hence the bound exp(-c n^2) for the 5-clique parity.
+
+- Round 1590 (topic check): item 101 (b) is complete modulo audit: the 5-clique parity bound exp(-c n^2) now has a self-contained proof with all S-masks and the planted version (proofs/S5_CHAIN_CLAUDE.md, R632), with the same external dependencies as the s = 4 proof.

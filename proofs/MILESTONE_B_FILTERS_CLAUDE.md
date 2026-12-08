@@ -16560,3 +16560,23 @@ The S-masks of SPARSE-VDC and the planted version are not written (F329).
 2. Step (3) uses only the vectors eta_(b,2); the masks nu_(b,23) and nu_(b,24) are correlated through G_R[c, D1] and y, and the independence across b holds because each eta_(b,2) uses its own h3(b, .), h4(b, .); this deserves an explicit check in the write-up.
 3. The S-mask bookkeeping and the planted version are missing (F329), so the s = 5 claim is weaker than the s = 4 one.
 
+
+
+## Section 455 (round 1590, item 101 round 6/10): the s = 5 chain with S-masks as one proof (R632); F329 resolved; F330
+
+Status: PENDING AUDIT.
+
+### 455.1 The document
+proofs/S5_CHAIN_CLAUDE.md proves C1420 for s = 5: |bias_p(5-clique parity)| <= exp(-c(p) n^2) for every fixed p in (0, 1/2], and the planted version for |K| <= n/20 independent of the partition. Sections: setup with five parts; degree-6 SPARSE-VDC; FIVE-FLAT; off-block bits and row locality; exponential moment and row factorization; reduction to fixed typical row configurations; the row-span identity with S-masks; the seven-step rank argument with masks; constants; planted version; appendix of checks.
+
+### 455.2 New exact check
+experiments/s41/r1590_rowspan_masked.py: the row-span identity with all S-masks (on B x D1, a x D1, B x C, B x D2), 12 random instances, m = 3, 4, 171 entries; no failure.
+
+### 455.3 F329 resolved, F330
+All masks are q-thinnings handled by Chernoff bounds except the mask on B x D1, which makes the coefficients y1 biased; the pivot bound replaces uniformity there (F330). No step fails.
+
+### 455.4 Referee self-criticism
+1. As for s = 4, a consolidation by the author is not an independent check; Section 7 of the document (the seven ordered conditionings) is the part an auditor should examine first.
+2. The constants are minuscule at the planted parameters (the light threshold must satisfy H(c_h) < c eps log2(1/(1 - q/2))/2).
+3. The planted version assumes that only edges with both endpoints in K are forced; this matches the product planted model used in the programme, but other planted models would need rechecking.
+
