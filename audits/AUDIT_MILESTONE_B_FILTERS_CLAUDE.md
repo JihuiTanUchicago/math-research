@@ -5304,3 +5304,63 @@ Verdict: second AI audit: no gap found in R611 to R615 after the corrections (on
 in R611 (ii) corrected; missing hypothesis in R611 (i) added). R616, R617 are computations, not rerun.
 A later pass should look at: the author's tables (rerun r1573, r1574 with other seeds); whether item 100 (rounds
 from 1575) states C1451 with the quantifiers above; the exceptional-Lambda count (F309) if it is written out.
+
+
+## Audit pass 2026-12-08 (run 126): Sections 440 to 444 (rounds 1575 to 1579, R618 to R622)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit ef978a4 (last commit touching the file).
+Scope: Sections 440, 441, 442, 443, 444 read completely, with 427, 434 to 437, 396.1 and 397.3 reread as
+interfaces. Not read: Sections 445, 446; the author's scripts r1575 to r1579; FAILED_APPROACHES F315 to F319.
+
+Findings by lemma.
+- 440.1 MASKED-RANDOM-RANK: OK for t <= r + 1. MINOR: formula false for t > r + 1 (negative exponent);
+  example Q = (1), t = 4, p = 1/2. Application uses t < r.
+- 440.2 G_L-Markov: OK. Independence of (u, R, C1) from G_L[A, B] and of P(bad) from G_L checked.
+- 441.1, 441.2, 441.3: OK (annealed over S_AD; union over 2^(3m) triples).
+- 441.4 LIGHT-SUBSPACE: ERROR in a proof step, repaired. The echelon ordering of independent vectors of L
+  does not exist in general (L = {111, 110, 101}; L = weight >= 6 in F2^7: rank 7, longest ordered
+  subfamily 2). Repair: D pivot columns P of the D x |u1| matrix V, V_P invertible; conditional on the
+  other rows of K, each column of V K[., C1] is a bijective image of K[P, b], so any fixed D x |C1| matrix
+  has probability <= (1-p)^(D |C1|); at most Ball^D matrices have all rows light. Same bound
+  2^(-delta |C1| D). Statement and 441.5 unchanged. (441.4 is not used after 442.)
+- 442.1 BILINEAR-LIGHT: OK. MINOR: prefactor 2^t of RANDOM-RANK missing in (iii), (iv).
+- 442.2 Theorem C1453: OK. K has Bernoulli(q/2) entries; equals Bernoulli(p) via q = 2p (SPARSE-VDC).
+  Constants: eps, eps1, tau, c' then pattern c <= c'(1 - eps) q then gamma. Planted transfer via 437.2.
+- 443.1: reproduced (T6). MINOR: 'rank concentrates' not supported (4 samples).
+- 443.2 FIVE-FLAT: OK; formula missing from the text (MINOR), Perm rule rederived, T5.
+- 444.1 AFFINE-EXP-MOMENT, 444.2 CROSS-SUPPORT: OK (T7).
+
+Chain status. '|bias_p(4-clique parity)| <= exp(-c(p) n^2), fixed p in (0, 1/2]' uses R573, R574 (d = 4),
+R605, R612, R613, R618, 441.1-441.2, R620, RANDOM-RANK. Each link has one second AI audit (runs 119, 124,
+125, 126) with no gap left open. No human audit. The most exposed links for a human reader: SPARSE-VDC at
+d = 4 (two Jensen steps after the coupling) and the annealed reading of P(Lambda) in 434 / 435.
+
+Tests.
+$ python3 audits/scripts/audit_r1575_r1577_pattern_chain.py
+T1 MASKED-RANDOM-RANK: cases (t <= r+1) 4308, nontrivial 637, failures 0; failures of the formula for t > r+1: 377
+T2a: L = vectors of weight >= 6 in F2^7: |L| = 8, rank 7, largest echelon-ordered independent subfamily: 2 (claimed: >= ceil(log2|L|) = 3)
+T2a': L = {111,110,101}: independent True, echelon order exists: False
+T2b repaired LIGHT-SUBSPACE count: cases 1719, failures 0, largest lhs/rhs 1.000
+T3(ii) one column: cases 9006, failures 0
+T3 combined bound (exact): cases 141, failures 0, largest lhs/rhs 0.771; counting step (i) checked on 192216 (X,Y)
+T3(iii) RANDOM-RANK with prefactor 2^t: 30 cases OK; without the prefactor: 0 violations
+T4 G_L-Markov (440.2): phi <= 2^-t + P(bad) + Z1 in 25 exact instances (m = 3), largest ratio 0.800; row a of Q_u = x_a K[u,.] in all
+
+$ python3 audits/scripts/audit_r1578_fiveflat_mc.py
+T5 FIVE-FLAT: 275 coefficients, 0 mismatches; nonzero third differences of D^4 P: 0
+T6 CYCLE-FLAT Monte Carlo (200 samples for m <= 16, 12 for m = 20, 24): p, q, m, mean rank, min rank, mean/m^2, -log2 E 2^(-rank/2) / m^2
+  0.5 0.5  8    11.1    5  0.17  0.077
+  0.5 0.5 12    41.3   27  0.29  0.124
+  0.5 0.5 16    93.4   68  0.36  0.157
+  0.5 0.5 20   170.2  140  0.43  0.184
+  0.5 0.5 24   270.3  242  0.47  0.216
+  0.3 0.6  8     9.4    2  0.15  0.060
+  0.3 0.6 12    36.0   21  0.25  0.104
+  0.3 0.6 16    87.1   61  0.34  0.142
+  0.3 0.6 20   167.8  152  0.42  0.197
+  0.3 0.6 24   279.5  256  0.49  0.228
+T7 CROSS-SUPPORT (m = 2 plus one extra vertex per side, 30 instances): linearity failures 0; support entries 155, outside row block a and column block d: 0, outside block (a,d): 63
+
+Verdict: second AI audit: gap repaired (441.4, proof step); no gap found in R618, R620, R621, R622.
+A later pass should: recompute the constants c(p) explicitly for one p (say p = 1/2) through the whole chain;
+check E 2^(-rank F) <= E_Lambda P(Lambda) numerically at m = 3 with q = 2p; audit Sections 445, 446.
