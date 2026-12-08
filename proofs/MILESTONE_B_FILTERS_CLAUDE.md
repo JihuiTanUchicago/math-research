@@ -16293,3 +16293,34 @@ C1458: analytic rank inherited under q-random coordinate restriction for cubics 
 2. PRODUCT-CUBIC is again a random-design family; its structured monomials make it different from R601, but it does not address deterministic cubics beyond R609-R610.
 3. C1458 is stated loosely (the exact rate and the removal of the combinatorial part need to be made precise); F321 shows that the loose form is false without that removal.
 
+
+
+## Section 447 (round 1582, item 100 round 8/10): restricted analytic-rank rates (R624); the precise inheritance conjecture C1458; F322
+
+Status: PENDING AUDIT.
+
+### 447.1 DIAGONAL-EXACT (proved)
+For trilinear forms with disjoint supports, P_(x,y)(T1(x,y,.) + T2(x,y,.) = 0) factorizes, so analytic rank is additive and arank_S of a disjoint sum is the sum of the restricted ranks. A monomial x_1 x_2 x_3 restricted to S contributes a1 if all three coordinates lie in S and 0 otherwise (a monomial missing a coordinate is constant or lower degree on S and contributes no trilinear part). Hence for P = sum_(i<m) x_i y_i z_i,
+  E_S 2^(-arank_S) = (1 - q^3 + q^3 2^(-a1))^m,  2^(-a1) = 11/32 (a1 = 1.5406, computed exactly).
+So arank^(q) = m log2(1/(1 - (21/32) q^3)) >= (21/32) q^3 m / ln 2 * (1 - o(1)) >= 0.61 q^3 a1 m = 0.61 q^3 arank. Exact check (experiments/s41/r1582_rates.py, part 2): m = 2, 3; q = 0.3, 0.6; enumeration over all S; equal.
+
+### 447.2 Rates (Monte Carlo, N = 12, 60 samples of S)
+| cubic | q = 0.3 | q = 0.5 | q = 0.7 | q = 1 |
+|---|---|---|---|---|
+| diagonal (m = 4) | 0.015 | 0.038 | 0.125 | 0.514 |
+| random tripartite (4 x 4 x 4, density 1/2) | 0.042 | 0.117 | 0.250 | 0.712 |
+| product (random M1, M2) | 0.016 | 0.047 | 0.100 | 0.257 |
+| trace cubic over F_16 (L = 4) | 0.037 | 0.131 | 0.266 | 0.659 |
+(entries: arank^(q)/N). All families keep a positive fraction of their analytic rank; the diagonal one decays fastest at small q (rate about q^3).
+
+### 447.3 C1458 (precise) and its consequence
+C1458: there is c(q) > 0 such that arank^(q)(T) >= c(q) arank(T) for every cubic trilinear form T over F2. By R623 (i), |bias_p P| <= 2^(-arank^(q)(T)/4) <= 2^(-c(q) arank(T)/4); cubics with arank(T) <= k^(1+eps)/c(q) have bounded-by-k^(1+eps) analytic rank and fall under LOW-R3 and DECOMP. So C1458 settles the cubic case of C1373 and replaces the three-way split (C1440/C1441): the combinatorial branch also has a linear rate in expectation (447.1). It is consistent with R601 (random), R610 (code), R623 (ii) (product) and 447.2.
+
+### 447.4 F322
+The tail form of inheritance is false (diagonal cubics); only the expectation form is needed and claimed.
+
+### 447.5 Referee self-criticism
+1. C1458 is a clean statement but may be hard: it asks for a restriction inequality for analytic rank over F2 with constant loss, and the literature on analytic versus partition rank gives constant-factor comparisons that might transfer it, but this has not been worked out.
+2. The rates in 447.2 are from N = 12 only, where analytic ranks are a few units; they illustrate, they do not test asymptotics.
+3. The replacement of the three-way split by C1458 is a reformulation; whether C1458 is easier than C1440/C1441 is not yet clear.
+

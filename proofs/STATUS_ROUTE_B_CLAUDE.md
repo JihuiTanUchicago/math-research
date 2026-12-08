@@ -3807,3 +3807,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1580 (topic check): item 100 (b). The design computation shows that apex leakage in the 5-clique flattening is intrinsic (F320), so the s = 5 case requires a triangular or otherwise leakage-tolerant version of the column factorization (C1457); the next rounds switch to the general cubic split (item (c)) before the write-up.
 
 - Round 1581 (topic check): item 100 (c). R623 recasts branch II of the cubic split as inheritance of analytic rank under random coordinate restriction (C1458), linking it to the inheritance core, and adds random product cubics to branch II; F321 records why the inheritance must exclude sparse parts.
+
+- Round 1582 (topic check): item 100 (c). The cubic case of C1373 is now reduced to one statement about trilinear forms, C1458 (analytic rank of a q-random restriction is at least a constant fraction of the analytic rank, in the expectation form), which holds for all examined families including the diagonal one at rate 0.61 q^3.
