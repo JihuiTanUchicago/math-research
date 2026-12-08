@@ -3068,3 +3068,73 @@ Models: Test 1 and Test 7 are exact in the graph model (G(n,p) on the listed edg
 second AI audit: gap repaired for R459 (KILL) (i); second AI audit: OPEN GAP for the output step of R453 (iii), R454 (iii), R455 (iv) under sharing (ln(1/beta) must read ln(1/beta) + Delta_W/2, and the constants must read 4 nu, 4 nu + nu_sh); second AI audit: no gap found for R452 (statements), R455 (i)-(iii), R456, R457 (i), R458.
 
 A later pass should look at: Section 278 (R460 OVL: which correlation factor replaces negative association, and whether KILL is quoted with kill sets or with pivotal leaves); a graph-model exact test of SHARE with real shared h-gates; whether later rounds bound W for approximator layers.
+
+## Pass of run 104 (2026-12-08): Sections 278 to 280 (rounds 1417 to 1419)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 278 (OVL, R460, C1344), 279 (CERT, R461), 280 (EXACT, R462) as of commit b67d0f3, read together with the author's corrections in Section 285 (R467 (i)).
+
+Scope actually checked: every step of OVL (i) to (iv), CERT (i) to (iv), EXACT (i) to (iv), rederived by hand; conjecture C1344 (a) tested exactly. NOT checked: the author scripts r1417, r1418, r1419 (not re-run; five rows of the table of Section 278 recomputed exactly, P[no k-clique] re-sampled at three sizes of r1418); C1345, C1346; Sections 281 to 285 (R463 to R467).
+
+### Findings by lemma
+
+- OVL (R460) (i). OK: union bound over tuples of candidate sets; P[union inside K] = [k]_v/[n]_v. The description 'ell switches iff K contains some M_ell(T)' is correct (a missing edge is added iff both endpoints are in K).
+- OVL (ii). OK with a precision: sigma_ell(X) = E[number of candidates inside K | X], so sigma_ell(X) = nu_ell(X) P[ell sw | X]; the product over ell in A must be averaged over X, which is legitimate because the leaves are independent in X; nu_ell is then E[sigma_ell]/P[ell sw]. MINOR: 'R <= (n/(k - |A| l))^o' is void for |A| l >= k. Proved instead: R <= ((n - l + 1)/(k - l + 1))^o for 2 <= a_i <= l <= k. Proof: list the vertices leaf by leaf; the v first occurrences receive in the product of the single-leaf weights factors (k - j)/(n - j) with indices forming a union of initial segments, whose m-th smallest index is at most m - 1, so their product is at least [k]_v/[n]_v; the o repeated occurrences contribute factors (k - j)/(n - j) >= (k - l + 1)/(n - l + 1), j <= l - 1. Test A: 40000 random tuples, max ratio 0.99.
+- OVL (iii), in the corrected form of R467 (i). OK: P[A minimal jointly pivotal, all of A switch] = P[leaves outside A make A minimal jointly pivotal] P[A off] P[all switch | A off] = P[A m.j.p.] gamma_A prod r_ell, exact under edge-disjoint supports; re-weighting and |Piv(X)| <= W as in run 103.
+- OVL (iv). OK (a_i >= 2, v <= k).
+- C1344 (a). FALSE with an absolute constant (conjecture; counterexample is inside the hypotheses of OVL). Star of t leaves through one vertex w: gamma_A about (n/k)^(t-1) c^t. Test B (exact enumeration of the leaf, exact hypergeometric law of K): gamma_A^(1/t) = 7.4, 14.9, 19.4 (n = 1000, k = 7, t = 2, 3, 4), 58, 499, 933 (n = 10^5, k = 12, t = 2, 4, 6), 1.3e4, 5.9e4 (n = 10^7, k = 16, t = 4, 8). The author's Monte Carlo values at one shared vertex agree with the exact ones (1.15 / 1.13, 1.06 / 1.01, 1.48 / 1.44, 0.87 / 0.90, 2.72 / 1.95 with 6 events); disjoint rows: 0.19 / 0.25, 0.40 / 0.25 (25 events, about two standard errors), 0.42 / 0.38.
+- CERT (R461) (i), (ii). OK. MINOR: 'about 1 - e^(-1)' for the advantage: it is P[no k-clique in X], limit e^(-1) at mu = 1 in the Poisson regime, 0.58 to 0.66 at the simulated sizes (test C).
+- CERT (iii). GAP, not repaired: R460 (iii) is applied outside its hypothesis (leaves sharing edges) and with the conjectural C1344 (a), itself false with absolute C. Nothing beyond the trivial split by t is proved. I did not find a counterexample to the inequality with C allowed to be of order n/k; I did not try long.
+- CERT (iv). First sentence OK; last sentence ('large W is not how detectors work either') contradicted by the cover detector (exact, t = 1).
+- EXACT (R462) (i). OK in substance; false sentence 'E(A) lies inside E(K)' (only E(A) minus E(X) does), not needed.
+- EXACT (ii). OK (V is not a clique of X because C(X) = 0, so |V cap K| >= 2; counts and probabilities correct).
+- EXACT (iii). ERROR: 'the overlap terms are smaller' is false; j = 2 term about k^4/(2 n^2 p). Test D gives the exponents; test E the Monte Carlo confirmation on the cover detector (0.0275 against 2.3e-4). Correct conclusion: n^(-2+o(1)) p^(-1). The V = K estimate n^(-k + O(log log n)) itself is correct. Consequences not followed in this pass: R466 (a) quotes the false exponent; C1346 (a) and R463 treat the small-t channel of approximators (not affected by this error as far as read, since they bound it by the approximator's advantage), to be checked in the next pass.
+- EXACT (iv). OK.
+
+### Tests
+
+Command: `python3 audits/scripts/audit_r1417_r1419_ovl_cert_exact.py` (5 s). Output:
+
+```
+A: 40000 tuples; max R / ((n-l+1)/(k-l+1))^o = 0.9905 (must be <= 1); author bound (n/(k-tl))^o applicable in 15294, violated in 0
+B: exact gamma_A, t leaves sharing exactly one vertex (pairwise edge-disjoint), l = 3
+   n k m t  p      P[sw&off]  gamma_A   gamma^(1/t)  (2/m)(n/k)
+   24 5 4 2  0.3445 3.494e-02  1.132  1.064  2.4
+   32 5 5 2  0.2948 3.186e-02  1.008  1.004  2.56
+   32 6 4 2  0.4007 2.992e-02  1.44  1.2  2.667
+   24 5 4 3  0.3445 3.494e-02  0.8954  0.9638  2.4
+   32 6 4 3  0.4007 2.992e-02  1.954  1.25  2.667
+   1000 7 3 2  0.1502 2.617e-06  54.72  7.397  95.24
+   1000 7 3 3  0.1502 2.617e-06  3293  14.88  95.24
+   1000 7 3 4  0.1502 2.617e-06  1.42e+05  19.41  95.24
+   1000 7 4 3  0.1502 9.916e-06  1396  11.18  71.43
+   100000 12 3 2  0.1669 9.201e-10  3371  58.06  5556
+   100000 12 3 4  0.1669 9.201e-10  6.187e+10  498.7  5556
+   100000 12 3 6  0.1669 9.201e-10  6.613e+17  933.4  5556
+   100000 12 4 4  0.1669 3.450e-09  1.958e+10  374.1  4167
+   10000000 16 3 4  0.1505 1.386e-13  3.121e+16  1.329e+04  4.167e+05
+   10000000 16 3 8  0.1505 1.386e-13  1.471e+38  5.902e+04  4.167e+05
+   disjoint: n=24 k=5 m=4 t=2: P[sw&off]=0.0349 joint=0.00031 gamma=0.252
+   disjoint: n=32 k=5 m=5 t=2: P[sw&off]=0.0319 joint=0.00025 gamma=0.247
+   disjoint: n=32 k=6 m=4 t=2: P[sw&off]=0.0299 joint=0.00034 gamma=0.384
+C: n=16 k=5 p=0.432: P[no k-clique in X] = 0.624 (= adv of the trivial detector); e^-1 = 0.368, 1 - e^-1 = 0.632
+C: n=24 k=5 p=0.344: P[no k-clique in X] = 0.582 (= adv of the trivial detector); e^-1 = 0.368, 1 - e^-1 = 0.632
+C: n=24 k=6 p=0.455: P[no k-clique in X] = 0.664 (= adv of the trivial detector); e^-1 = 0.368, 1 - e^-1 = 0.632
+D: terms of EXACT (ii), l = 3, t0 = floor(k/2), threshold p; exponents log_n(term)
+   n=22026 k=10 p=0.1516: j=2: -0.98, j=3: -1.30, j=4: -1.48, j=5: -1.53, j=6: -1.44, j=7: -1.47, j=8: -1.83, j=9: -2.42, j=10: -3.24
+      V = K term exponent -3.24; largest overlap term j=2 exponent -0.98
+   n=1202604 k=14 p=0.1530: j=2: -1.17, j=3: -1.63, j=4: -1.98, j=5: -2.23, j=6: -2.38, j=7: -2.41, j=8: -2.49, j=9: -2.81, j=10: -3.29, j=11: -3.88, j=12: -4.57, j=13: -5.36, j=14: -6.28
+      V = K term exponent -6.28; largest overlap term j=2 exponent -1.17
+   n=485165195 k=20 p=0.1522: j=2: -1.35, j=3: -1.92, j=4: -2.43, j=5: -2.85, j=6: -3.20, j=7: -3.47, j=8: -3.66, j=9: -3.81, j=10: -4.11, j=11: -4.55, j=12: -5.08, j=13: -5.69, j=14: -6.34, j=15: -7.04, j=16: -7.79, j=17: -8.58, j=18: -9.42, j=19: -10.31, j=20: -11.29
+      V = K term exponent -11.29; largest overlap term j=2 exponent -1.35
+E: cover detector, n=100 k=5 p=0.1631, 6000 samples: P[C(X)=0] = 0.443; P[C(X)=0 and a t = 1 switch through a k-set V with one X-missing edge, lying in K] = 0.0275 (165 events)
+   V = K term of EXACT (ii) at t0 = 1: P[Bin(10, 1-p) <= 3] = 2.32e-04; first-moment j = 2 term: 0.1128
+```
+
+Models: A exact arithmetic on falling factorials; B exact (enumeration of all graphs on the support, exact law of K cap supports); C, E Monte Carlo (seed fixed); D exact evaluation of the terms of EXACT (ii) with C(n-k, k-j) in place of the author's C(n, k-j).
+
+### Verdict
+
+R462 (iii): ERROR, second AI audit: gap repaired in the polynomial form n^(-2+o(1)) p^(-1). R461 (iii): second AI audit: OPEN GAP. C1344 (a): false with absolute C. R460, R461 (i)-(ii), R462 (i), (ii), (iv): second AI audit: no gap found.
+
+A later pass should look at: Sections 281 to 285 (R463 FP: is the bound (1 + Delta/mu) mu rho(l) used with the right exponent; R464 RZ: the three-part split and the use of repaired R450; R465 PATH; R466 (a), which quotes the false n^(-k) exponent, and whether the hypothesis 'local false positives at most adv/4' survives a small-t channel of size n^(-2+o(1)); R467 (ii), which lists R461 as free of support hypotheses); a lower-bound proof (second moment) of the n^(-2+o(1)) rate for the cover detector, here only Monte Carlo.
+
