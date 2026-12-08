@@ -1472,3 +1472,7 @@ Cut gates whose accepted families are sunflowers with cores of constant size c g
 
 ## F233 (round 1440): single-level cut arguments (R480-R483) for superpolynomial bounds
 A cut gate anchored at a constant-size core (all accepted sets contain a fixed pair, spread petals) is on in X with probability about p and covers a k-set with probability about (k/n)^2; C(n,2) such gates cover all k-sets at any level, so a single-level cut gives at most S >= n^(c_min (1-o(1))). Lesson: follow anchors across levels (C1362). Section 301; R483.
+
+
+## F234 (round 1441): strict core doubling across levels (c_(2s) >= 2 c_s - overlap)
+False when the two merged gates share their anchor: a circuit can keep one anchor pair {a, b} through all levels (sub-circuits detecting (k-2)-cliques in common neighbourhoods). The cost then appears only through the number of anchors and the sharing between anchored sub-circuits (C1363). Section 302; R484.

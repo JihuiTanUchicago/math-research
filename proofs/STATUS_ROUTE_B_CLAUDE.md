@@ -3476,3 +3476,6 @@ Topic check: a family of clique sets that is spread to degree about n^(u/k) beha
 
 ## Round 1440 (item 86, round 6/10)
 Topic check: the number of sunflower pieces in a gate's accepted family turns out not to matter (R483), but this exposes the real limit of looking at one layer of the certificate: gates anchored at two fixed vertices are cheap at any single layer, so one-layer arguments give only polynomial bounds (F233). Superpolynomial bounds on this route need to follow such anchors from layer to layer (C1362), which is where the classical approximation method does its work.
+
+## Round 1441 (item 86, round 7/10)
+Topic check: across layers a gate either grows its core, keeps a fixed anchor (as in the usual recursive 'clique through a fixed pair' detector), or mixes anchors and pays the null-side price (R484). If anchored sub-circuits could share work only through mixing gates, the recursion would force size about n^(k/4); whether real circuits can share common subfunctions across anchors more cheaply is the circuit-versus-formula question that remains (C1363).

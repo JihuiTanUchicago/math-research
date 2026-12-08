@@ -957,3 +957,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1438: R480 -> R481 (CORECUT): per-gate min(core bound, spread bound); C1360 (ALWZ-type decomposition of cut families + spread-to-Delta translation) -> S >= n^(Omega(k)) or n^(Omega(sqrt k)).
 - Round 1439: R480 + R481 -> R482 (SPREAD): spread needed is about n^(u/k); C1361 (number of pieces m = n^(o(c_min)) in the core decomposition) -> S >= n^(Omega(min(c_min, k))).
 - Round 1440: R482 -> R483 (PIECES): piece count removed; F233: single-level cut arguments limited to n^(c_min) (anchored gates); C1362 (multi-level anchors) replaces C1361.
+- Round 1441: R483 -> R484 (ANCHOR): F234 (anchors can stay fixed); C1363 (sharing across anchors only via mixing gates) -> S >= n^(k/4 - o(k)) (conditional).

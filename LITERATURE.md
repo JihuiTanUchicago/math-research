@@ -769,3 +769,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1439: no new reference (spread notion as in Alweiss-Lovett-Wu-Zhang, already cited).
 
 - Round 1440: no new reference.
+
+- Round 1441: no new reference.

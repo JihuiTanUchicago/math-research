@@ -11853,3 +11853,29 @@ Scope: Sections 286 (R468 CHAIN1), 287 (R469 TREE, Part (1); Part (0) is a recor
 4. R470 (i), (ii): no gap found. R470 asymptotics of the OR-chain: ERROR in the estimate exp(-C(L2,2) p^3), contradicted by the section's own table; exact formula supplied: P[large] = P[Bin(L2, p) <= 1] * P[no vertex of G(L2, p) has full degree]. The qualitative conclusion (share tends to 0; F231) is unchanged, with rate about (1-p)^L2.
 5. F231 'P[C(X) = 1] -> 1': first moment alone is not enough; one-line direct argument added.
 6. C1350 is a conjecture; not audited beyond its statement. Its premise still quotes the Razborov-size share, whose use for a size bound is subject to the OPEN GAP of run 105 (positive plucking errors).
+
+
+## Section 302 (round 1441, item 86 round 7/10): Lemma ANCHOR: merging two gates anchored at A_1, A_2 gives core A_1 cup A_2 unless the merge mixes anchors (priced by PIECES); strict core doubling fails when the anchors coincide, so anchors can stay constant across levels; the anchor recursion would give n^(about k/4) if anchored sub-circuits share only through mixing gates (R484, F234, C1363)
+
+Lemma ANCHOR (R484).
+(i) (proved) Let h be a gate of Q_(2s)(K) whose tree children include gates g_1, g_2 of Q_s(K) with accepted families anchored at cores A_1, A_2 (every accepted set of g_i contains A_i). If h is an AND of g_1 and g_2 (no OR between them on the circuit level), every set accepted by h through this AND contains A_1 cup A_2, so h's family is anchored at A_1 cup A_2.
+(ii) (proved) If h is an OR over many such ANDs with different anchor pairs (a mixing gate), PIECES (R483) applies to h with core size c = min |A_1 cup A_2| over its pieces: h contributes at most (1 + D_core) N*_c/(e q) to the cut inequality, whatever the number of pieces.
+(iii) (proved; F234) Strict doubling c_(2s) >= 2 c_s - overlap fails when A_1 = A_2: two gates anchored at the same pair {a, b} merge into a gate anchored at {a, b}. A circuit can keep one anchor pair through all levels: for each pair {a, b} a sub-circuit detecting (k - 2)-cliques in the common neighbourhood of a and b. Such a circuit is not ruled out level by level; its cost appears only through the number of anchors and the sizes of the anchored sub-circuits.
+(iv) (computation, experiments/s41/r1441_anchor_rec.py) Anchor recursion. If each anchoring step needs C(n_j,2)/C(k_j,2) anchored copies (to cover the remaining k_j-sets of a neighbourhood of size n_j), with n_(j+1) = n_j p^2 and k_(j+1) = k_j - 2, stopping when n_j p^2 < k_j, and if the anchored sub-circuits of different anchors share no gates except mixing gates (priced by (ii)), then S >= n^x with
+
+| n | k | p | anchoring steps | x |
+|---|---|---|---|---|
+| 2^64 | 44 | 0.145 | 11 | 10.69 |
+| 2^256 | 177 | 0.140 | 44 | 43.60 |
+| 2^1024 | 710 | 0.137 | 178 | 176.51 |
+
+i.e. about n^(k/4): each step costs about n^(1 - o(1)) and the common neighbourhood shrinks by p^2 = n^(-4/(k-1)), so about k/4 steps fit.
+
+C1363 (replaces C1362 after F234). Anchor-sharing dichotomy: in a monotone detector with P[C(X) = 1] <= 1 - beta, gates shared between the sub-circuits of different anchors are mixing gates at their level, and their total contribution is bounded as in R483; under this dichotomy the anchor recursion of (iv) gives S >= n^(k/4 - o(k)) = n^(Omega(log n)) at k = ln n.
+
+Bearing on P vs NP. Structural: the multi-level picture is now explicit: gates either keep growing cores (expensive by R481-R483), or keep a fixed anchor and pay through the number of anchored sub-circuits, or share across anchors through mixing gates (priced by PIECES). The remaining claim is that sharing across anchors cannot be done more cheaply than by mixing gates, which is the circuit-versus-formula sharing question in this setting.
+
+Self-critique:
+1. (iv) is a recursion under an explicit no-sharing hypothesis, not a proof; the factor C(n_j,2)/C(k_j,2) per step assumes each anchored copy is detected by its own sub-circuit.
+2. 'Shared gates are mixing gates' (C1363) is exactly where small circuits could gain: a gate shared by two anchors need not be an OR over anchors; it may compute a common subfunction (e.g. a clique test on a set disjoint from both anchors).
+3. No numerical test on an actual anchored circuit was run; the table is the recursion only.
