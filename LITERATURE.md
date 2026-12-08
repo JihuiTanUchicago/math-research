@@ -949,3 +949,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1529: used the standard facts that Reed-Muller codes RM(r, m) are spanned by indicators of affine subspaces of codimension <= r and that the dual of RM(r, m) is RM(m - r - 1, m) (MacWilliams and Sloane, The Theory of Error-Correcting Codes, 1977, Chapter 13).
 
 - Round 1530: S. Kaufman and S. Lovett, Worst case to average case reductions for polynomials, FOCS 2008: a degree-d polynomial over a prime field with bias at least delta is a function of c(d, delta) polynomials of degree at most d - 1 (all d and p, including d >= p). Used in R573 for d = 3, p = 2.
+
+- Round 1531: the uniform van der Corput step |E(-1)^F|^2 = E_h E(-1)^(D_h F) and the identity ||(-1)^Q||_(U^2)^4 = 2^(-rank) for quadratic Q are standard (Gowers norms); no new references.

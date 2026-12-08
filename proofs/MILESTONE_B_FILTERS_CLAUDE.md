@@ -14301,3 +14301,50 @@ All three families decay, consistent with C1417 (restrictions of high-r3 cubics 
 2. C1417 is a new conjecture and its planted middle regime (r3 up to 2 C(k,2)) is exactly where planted structure could hide; no argument for it is given.
 3. Table B uses small restricted sizes (|S| <= 23) and only tracks the uniform bias of P_S, not r3 itself, which is not computable at these sizes.
 
+
+
+## Section 396 (round 1531, item 95 round 7/10): coupling to the uniform measure on a random sparse set, then uniform van der Corput, bounds the null and planted bias of every degree-d polynomial by a principal-block rank on that set with base 2^(-1/2) and no conditioning loss; for triangle parity, grouping into blocks of 5 gives adv <= 0.923893^(floor((n - k)/5)/2) (R574, SPARSE-VDC and TRI-GROUP; F279; C1418)
+
+Status: PENDING AUDIT.
+
+### 396.1 Theorem SPARSE-VDC (proved; any degree d >= 2)
+Let P have degree d, p <= 1/2, q = 2p, S a q-random set of coordinates and, given S, h_1, ..., h_(d-2) iid uniform subsets of S. Let M = M_(h_1, ..., h_(d-2)) be the alternating matrix of the quadratic part of D_(h_1) ... D_(h_(d-2)) P (it depends only on the degree-d part of P). Then
+  |bias_p P|^(2^(d-2)) <= E 2^(-rank M[S, S]/2).
+Planted version: for every K, with S' = S - E(K) and the h_i uniform subsets of S',
+  E_K |bias P_K|^(2^(d-2)) <= E_(K, S', h) 2^(-rank M[S', S']/2),
+and by PLANT-BIAS adv(P) <= (|bias P| + E_K |bias P_K|)/2 <= max of the 2^(2-d)-th powers of the two right sides.
+Proof. COUPLING-D (R573): bias_p P = E_S bias_unif(P_S), P_S = P with coordinates outside S set to 0. By Jensen, |bias_p P|^(2^(d-2)) <= E_S |bias_unif P_S|^(2^(d-2)). For a function F on F2^S under the uniform measure, |E(-1)^F|^2 = E_h E_y (-1)^(D_h F(y)) <= E_h |E_y (-1)^(D_h F)| (h uniform on F2^S), and iterating with Jensen, |E(-1)^F|^(2^j) <= E_(h_1..h_j) |E(-1)^(D_(h_1)..D_(h_j) F)|. For j = d - 2 the iterated derivative of P_S is quadratic in y_S with alternating matrix M[S, S] (contractions of the degree-d part with h_1, ..., h_(d-2) supported in S), so its uniform bias is at most 2^(-rank M[S,S]/2). Planted: the planted sample is (y AND z) OR 1_(E(K)), so bias P_K = E_S bias_unif(P_(K,S)) where P_(K,S) has E(K) set to 1 and the rest outside S set to 0; its degree-d part consists of the monomials of P inside S' = S - E(K), and the same argument applies on S'. QED.
+Comparison: CUBIC-BIAS (R564) has base (1 - pi_0)^(1/2) = 0.976 per unit of rank, rows in supp h and all columns, and the planted version pays (1 - s)^(-C(k,2)); SPARSE-VDC has base 2^(-1/2) = 0.707, a principal block on a set of density 2p = 0.271, and no planted loss. For d >= 4 it is the uniform-measure form of R568 on a set S that contains all the directions (compare F276).
+
+### 396.2 Corollary TRI-GROUP (proved; exact constant from a finite computation)
+For triangle parity t and every n, k:
+  adv(t) <= phi(5)^(floor((n - k)/5)/2), phi(5) = 0.923893,
+so adv(t) <= 0.1 once n - k >= 295 and adv(t) <= 0.01 once n - k >= 585.
+Proof. Partition V - K (as a function of K only) into groups G_1, ..., G_m of 5 vertices, m = floor((n - k)/5). Let T_j be the set of edges in S' inside G_j. The submatrix of M_h[S', S'] on rows and columns in the union of the T_j is block diagonal: a triangle containing an edge inside G_j and an edge inside G_l (j != l) would have 4 vertices. So rank M_h[S', S'] >= sum_j rank(M_h[T_j, T_j]), and the blocks are independent (disjoint coordinates). Each block is distributed as the triangle-parity principal block on K_5 with each edge independently in h (probability p), in S - h (probability p) or outside S (probability 1 - 2p); no edge inside G_j lies in E(K). Hence E 2^(-rank/2) <= phi(5)^m with phi(g) the K_g value. The same holds for t itself (K empty, n >= n - k). PLANT-BIAS and Jensen: adv(t) <= (|bias t| + E_K |bias t_K|)/2 <= phi(5)^(m/2). QED.
+Exact values (experiments/s41/r1531_exactgroup.py, enumeration of all 3^C(g,2) states): phi(3) = 0.991324, phi(4) = 0.967395, phi(5) = 0.923893; per-vertex rates ln(phi)/g = -0.00290, -0.00829, -0.01583. The single-star bound (rows va, columns ac inside N_h(v), rank >= degree of a fixed vertex in G(d, 2p)) gives the rigorous per-vertex rate -0.01079 and adv(t) <= 1.0422 exp(-0.005394 (n - k - 1)), <= 0.1 for n - k >= 436; grouping by 5 is better. Thresholds against earlier results:
+| result | condition for adv(t) <= 0.1 | for adv(t) <= 0.01 | depends on |
+|---|---|---|---|
+| R562 TRI-UNCOND | n - 2k >= 837 | n - 2k >= 1667 | R511, R514, R526, R558 |
+| R570 4.7 | n - k >= 1661 | n - k >= 3323 | R511 |
+| R574 star | n - k >= 436 | n - k >= 863 | R573 COUPLING-D |
+| R574 TRI-GROUP | n - k >= 295 | n - k >= 585 | R573 COUPLING-D, phi(5) |
+
+### 396.3 Monte Carlo of the full principal block (experiments/s41/r1531_sparsevdc.py, 300 samples each)
+| n | k | E 2^(-rank M_h[S,S]/2) | rigorous star bound | ln(MC)/(n - k) |
+|---|---|---|---|---|
+| 12 | 0 | 0.25359 | 0.96458 | -0.1143 |
+| 16 | 0 | 0.04749 | 0.92385 | -0.1905 |
+| 20 | 0 | 0.00323 | 0.88483 | -0.2868 |
+| 24 | 0 | 0.00005 | 0.84747 | -0.4135 |
+| 24 | 4 | 0.00007 | 0.88483 | -0.4766 |
+The per-vertex rate grows linearly in n, i.e. the true value of the functional is exp(-Theta(n^2)) = exp(-Theta(N)); the rigorous corollaries capture only a linear rate because they use bounded blocks.
+
+### 396.4 C1418 and the degree-d reduction
+C1418 (sparse inverse statement, degree 3): for every eta > 0 there is c(eta) such that, for every cubic P and every n large, if E 2^(-rank M_h[S,S]/2) >= eta or E_K E 2^(-rank M_h[S',S']/2) >= eta, then r3(P) <= c(eta). With SPARSE-VDC and LOW-R3 (R573), C1418 implies the cubic case of C1373 (if r3(P) <= c the advantage is <= 2^(c/2) eps_2(n), otherwise both bias terms are <= eta^(1/2)); it replaces C1417 and needs no Kaufman-Lovett constant.
+Degree d (R3-REDUCTION_d): let r_d(P) be the least c with P = Phi(G_1, ..., G_c), deg G_i <= d - 1. LOW-R_d: adv(P) <= 2^(c/2) max_a adv(a.G) with a.G of degree <= d - 1, so by induction on the degree bounded-r_d polynomials of every fixed degree have vanishing advantage, provided the degree-(d - 1) case holds. C1418_d: rho_d(P) >= eta (null or planted) implies r_d(P) <= c_d(eta). Then C1373 holds for every fixed degree d. It gives nothing for degree n^(c delta): the factor 2^(c/2) and the exponent 2^(2-d) compound over d levels (compare F275).
+
+### 396.5 Referee self-criticism
+1. phi(5) is a floating-point exact enumeration (59049 states); an auditor should recompute it in rational or interval arithmetic before the thresholds 295 and 585 are used.
+2. The gap between the rigorous linear rate and the observed exp(-Theta(n^2)) shows that bounded blocks waste almost everything; a random-matrix rank argument for the full block is the natural next step.
+3. C1418 is a sparse U^3-type inverse theorem; it is plausible but no argument is given, and the planted middle regime of C1417 reappears inside it.
+
