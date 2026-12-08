@@ -1539,3 +1539,6 @@ Degree-2 GF(2) polynomials (inner product) have Fourier l1-norm 2^(N/2) on N edg
 
 
 ## Note (round 1459): no F-entry; direct induction for C1376 on a pair (u,v) fails because the p-biased measure is not invariant under Dickson's change of variables and the character expansion of the pair factor g has l1-norm above 1 (recorded as a proof obstacle, not a failed route). Section 320.
+
+
+## Note (round 1460): no F-entry; the induction for C1377 with an arbitrary pivot pair fails (path w-u-v-x; 3 of 411 random pivots), so a pivot rule is needed. Section 321.

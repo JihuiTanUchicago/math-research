@@ -976,3 +976,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1457: R498 + R499 -> R500 (GF2-OBSTRUCTION: spectral bounds void for GF(2) polynomials; reverse Razborov-Smolensky needs k >= sqrt(n)); F243; C1374 (degree-2 base case).
 - Round 1458: R498-R500 + Dickson -> R501 (LOW-RANK: uniform character bound n^(-(2-4delta)); low-rank quadratics and linear-form juntas done); C1374 reduced to C1375 (high rank).
 - Round 1459: R501 -> R502 (WITNESS: (1-2p^2)^t bias bound; evidence for the rank bound C1376); C1375 reduced to C1376 plus a middle-rank gap.
+- Round 1460: R502 -> R503 (COUPLING: C1376 follows from C1377, a random principal-submatrix rank inequality; local pivot facts); C1377 opened.

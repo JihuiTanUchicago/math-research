@@ -3533,3 +3533,6 @@ Topic check: R501 gives a uniform bound n^(-(2-4delta)+o(1)) on all planted/null
 
 ## Round 1459 (item 88, round 5/10)
 Topic check: R502 proves the witness-pair bound (1-2p^2)^t for p-biased quadratic forms and gives exact evidence for the rank bound C1376, which is tight for the inner product and reduces to the classical 2^(-r) at p = 1/2. With C1376 the high-rank case of C1374 follows except for a middle range of ranks where the constants of R501 and the rank bound must be matched.
+
+## Round 1460 (item 88, round 6/10)
+Topic check: R503 reduces the p-biased rank-bias conjecture C1376 to a combinatorial rank inequality for random principal submatrices (C1377) via the coupling x = y AND z, and proves the local pivot facts. The induction works whenever a good pivot pair exists, which held in every tested form, so a pivot rule is the remaining step for the quadratic case.

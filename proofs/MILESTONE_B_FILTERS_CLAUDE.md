@@ -12265,3 +12265,18 @@ Self-critique:
 1. (iv) is evidence on 124 forms at N = 16 only; adversarial forms (structured, many linear terms) were not searched.
 2. The statement in (iii) that few witness pairs are lost assumes the pairs are fixed independently of K; for forms concentrated near small vertex sets the loss can be larger.
 3. The middle-rank gap is real: R501 covers r up to about log2 n, the witness or rank bound starts at about 27 C ln n, and constants matter here.
+
+
+## Section 321 (round 1460, item 88 round 6/10): the coupling x = y AND z reduces C1376 to a random principal-submatrix rank inequality, proved in its local form except for the choice of pivot pair (R503, COUPLING; C1377)
+
+Lemma COUPLING (R503).
+(i) Reduction. For p <= 1/2 write a p-biased bit as x = y AND z with y uniform and z ~ Bernoulli(q), q = 2p, independent. For fixed z with support S, P(y AND z) is a quadratic form in the uniform bits y_S with alternating matrix A_S (the principal submatrix of A + A^T on S) plus a linear part; over the uniform measure its bias is 0 or +-2^(-rank(A_S)/2). Hence |E_p[(-1)^P]| <= f(A) := E_S[2^(-rank(A_S)/2)], S a q-random subset, for every linear part b. So C1376 follows from C1377: f(A) <= (1 - q^2/2)^(rank(A)/2) (note 1 - q^2/2 = 1 - 2p^2).
+(ii) Local rank facts. Let A_uv = 1 and let A2 be the symplectic (Schur) complement on the other variables, A2_ij = A_ij + A_iu A_vj + A_iv A_uj, rank(A2) = rank(A) - 2. For S0 avoiding u, v: rank(A_(S0 + u + v)) = 2 + rank(A2_(S0)) (pivoting on the pair commutes with restriction); deleting one row and column of an alternating matrix lowers the rank by 0 or 2, so rank(A_(S0+u)), rank(A_(S0+v)) >= rank(A2_(S0)), and rank(A_(S0)) >= rank(A2_(S0)) - 2. Averaging over z_u, z_v gives f(A) <= (1 - q^2/2) f(A2) whenever rank(A_(S0)) >= rank(A2_(S0)) for all S0; in the worst case the local factor is 2 - 2q + q^2/2 > 1 - q^2/2, so the one-step inequality can fail for a bad pivot (the path w-u-v-x with pivot (u,v) realises rank(A_(S0)) = rank(A2_(S0)) - 2 at S0 = {w, x}).
+(iii) Computation (experiments/s41/r1460_coupling.py, r1460_step.py; p = e^(-2)). The coupling bound is exact for paths and the inner product (P4: 0.90859, P6: 0.85583, inner product with 4 pairs: 0.86133 = (1-2p^2)^4) and loose for K8 (exact 0.437, coupling 0.622, target 0.861); f(A) <= (1-2p^2)^(rank/2) held for all 60 random forms on 10 variables. The one-step inequality f(A) <= (1 - q^2/2) f(A2) failed for 3 of 411 (form, pivot) pairs (largest ratio 1.0155), but each of 112 random forms on 4-9 variables had at least one pivot pair satisfying it.
+
+C1377 (new, implies C1376). For every alternating GF(2) matrix A of rank 2r and 0 <= q <= 1, E_S[2^(-rank(A_S)/2)] <= (1 - q^2/2)^r for a q-random subset S; by induction with (ii) it suffices that every nonzero alternating A has a pivot pair (u, v) with f(A) <= (1 - q^2/2) f(A2). Candidate pivot rules: pairs of minimal joint degree, or pairs whose pivoting creates no new edges in A2.
+
+Self-critique:
+1. The pivot-existence claim rests on 112 random forms with at most 9 variables; adversarial matrices were not searched.
+2. The reduction (i) loses for dense forms (K8: coupling 0.62 against exact 0.44), so C1377 is stronger than needed.
+3. Even with C1376 the middle-rank gap of Section 320 remains, and C1374 is only the quadratic case of C1373; degree >= 3 has no analogue of Dickson's theorem.
