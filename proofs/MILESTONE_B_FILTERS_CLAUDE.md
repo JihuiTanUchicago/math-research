@@ -14348,3 +14348,54 @@ Degree d (R3-REDUCTION_d): let r_d(P) be the least c with P = Phi(G_1, ..., G_c)
 2. The gap between the rigorous linear rate and the observed exp(-Theta(n^2)) shows that bounded blocks waste almost everything; a random-matrix rank argument for the full block is the natural next step.
 3. C1418 is a sparse U^3-type inverse theorem; it is plausible but no argument is given, and the planted middle regime of C1417 reappears inside it.
 
+
+
+## Section 397 (round 1532, item 95 round 8/10): triangle parity has planted advantage exp(-Omega((n - k)^2)) via SPARSE-VDC, a three-part block-diagonal submatrix and conditioning on the shared random matrix (R575, TRI-QUAD; F280; C1419)
+
+Status: PENDING AUDIT.
+
+### 397.1 Setting
+SPARSE-VDC (R574): adv(t) <= (E 2^(-rank M_h[S', S']/2))^(1/2), where each edge outside E(K) is independently in h (probability p), in S' - h (probability p) or outside S' (probability 1 - 2p), and (M_h)(e, f) = h_g for the triangle {e, f, g} when all three edges lie in S' (0 otherwise). The K-empty case bounds |bias t| in the same way.
+
+### 397.2 The block structure (proved)
+Split V - K (as a function of K) into disjoint sets A, B1, B2 of size w = floor((n - k)/3). Rows: edges va with v in A, a in B1, va in h. Columns: edges ac with a in B1, c in B2, ac in S'. Entry at (va, a'c): the edges va and a'c lie in a common triangle only if they share a vertex, i.e. a = a' (v is in A, a' in B1, c in B2); then the triangle is vac and the entry is h_vc. Hence the submatrix is block diagonal over a in B1, with block H[R_a, L_a], where H = (h_vc) (v in A, c in B2) is an A x B2 matrix with iid Bernoulli(p) entries, R_a = {v in A : va in h} (iid Bernoulli(p) membership) and L_a = {c in B2 : ac in S'} (iid Bernoulli(2p)). All these coordinates are distinct edges and no edge between distinct parts of V - K lies in E(K), so H, (R_a)_a and (L_a)_a are independent, and given H the pairs (R_a, L_a) are iid over a. Therefore
+  rank M_h[S', S'] >= sum over a in B1 of rank H[R_a, L_a],   E[2^(-rank/2) | H] <= prod_a E[2^(-rank H[R_a, L_a]/2) | H].
+
+### 397.3 Lemma RANDOM-RANK (proved)
+Let X be an r x c matrix with iid Bernoulli(p) entries, p <= 1/2, and t <= r. Then P(rank X < t) <= 2^r (1 - p)^((c - t)(r - t)).
+Proof. If rank X <= t - 1 there is a set T of t rows (a basis padded arbitrarily) whose span W (dimension <= t) contains every row. For fixed T, given the rows in T, each of the other r - t rows lies in W with probability at most (1 - p)^(c - t) by SUBSPACE (R562, coordinates with bias p in [p, 1 - p], codimension >= c - t), independently. Sum over at most 2^r sets T. QED.
+
+### 397.4 Theorem TRI-QUAD (proved)
+Let r = ceil(pw/2), c = ceil(pw), t = floor(r/2), gamma > 0, and call (R, L) sized if |R| >= r and |L| >= c. Define g(H) = P_(R,L)(sized and rank H[R, L] < t). By RANDOM-RANK applied to an r x c submatrix (rank is monotone), E_H g(H) <= 2^r (1 - p)^((c - t)(r - t)), so by Markov P_H(g(H) > e^(-gamma w)) <= exp(gamma w + r ln 2 - (c - t)(r - t) ln(1/(1 - p))). For H with g(H) <= e^(-gamma w), Chernoff for the sizes (P(|R| < pw/2) <= e^(-pw/8), P(|L| < pw) <= e^(-pw/4)) gives E[2^(-rank H[R_a, L_a]/2) | H] <= e^(-pw/8) + e^(-pw/4) + e^(-gamma w) + 2^(-t/2). Hence
+  E 2^(-rank M_h[S', S']/2) <= exp(gamma w + r ln 2 - (c - t)(r - t) ln(1/(1 - p))) + (e^(-pw/8) + e^(-pw/4) + e^(-gamma w) + 2^(-t/2))^w.
+The first term is exp(-(3p^2/16) ln(1/(1 - p)) w^2 (1 + o(1))) = exp(-0.000499 w^2 (1 + o(1))), the second exp(-Omega(w^2)) as well. With w = floor((n - k)/3) and SPARSE-VDC:
+  adv(t) <= exp(-(2.77e-5 - o(1)) (n - k)^2)
+for every clique size k. QED.
+
+### 397.5 Numbers (experiments/s41/r1532_quad.py, gamma = 0.01)
+| n - k | w | ln bound on E 2^(-rank/2) | ln adv bound (TRI-QUAD) | ln adv bound (TRI-GROUP, R574) |
+|---|---|---|---|---|
+| 600 | 200 | -9.7 | -4.8 | -4.7 |
+| 1000 | 333 | -41.8 | -20.9 | -7.9 |
+| 2000 | 666 | -188.9 | -94.4 | -15.8 |
+| 3000 | 1000 | -447.2 | -223.6 | -23.7 |
+| 5000 | 1666 | -1314.1 | -657.0 | -39.6 |
+TRI-QUAD beats TRI-GROUP from n - k = 560; below that TRI-GROUP (adv <= 0.1 for n - k >= 295) remains the better bound.
+
+### 397.6 SPARSE-VDC on other cubics (Monte Carlo, 200 samples)
+| cubic | N | E 2^(-rank M_h[S,S]/2) (SPARSE-VDC) | E (1 - pi_0)^(sigma_h/2) (CUBIC-BIAS) |
+|---|---|---|---|
+| STS m = 6 | 63 | 0.0641 | 0.725 |
+| STS m = 7 | 127 | 0.000387 | 0.499 |
+| random cubic, density 3 | 60 | 0.345 | 0.747 |
+| random cubic, density 3 | 120 | 0.134 | 0.537 |
+SPARSE-VDC is far stronger at these sizes for structured and random cubics alike. The 4-clique parity (degree 6, four uniform directions in S) was not computed this round; it is the test of the degree-d version against F276.
+
+### 397.7 C1419 (product-configuration witness)
+The proof of 397.4 uses only: disjoint coordinate sets X (rows), Y (columns), Z (the shared matrix) indexed so that the monomials meeting X x Y form a product configuration {x_(v a), y_(a c), z_(v c)} with the block-diagonal pattern. C1419: every cubic P without such a configuration of size Omega(N) (in the sense of a three-part product structure with Omega(N) monomials) is within bounded r3 of a cubic that has one, or has r3(P) bounded. With LOW-R3 and TRI-QUAD-type estimates this would give the cubic case of C1373 with exp(-Omega(N)) rates.
+
+### 397.8 Referee self-criticism
+1. The constant 2.77e-5 is tiny (the Markov step and the crude 2^r count waste a lot); the observed decay (Section 396.3) is about 100 times faster.
+2. The argument is specific to the bipartite triangle pattern; for STS and random cubics no comparable rigorous quadratic bound is proved, only Monte Carlo.
+3. C1419 is vaguely stated: the notion of a product configuration of size Omega(N) needs a precise definition before it can be attacked.
+

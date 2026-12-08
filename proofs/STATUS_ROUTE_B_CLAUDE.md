@@ -3707,3 +3707,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1530 (topic check): cubic case of C1373. Bounded-r3 cubics are now fully handled by QUAD-THM (LOW-R3), and high-r3 cubics are handled by the Kaufman-Lovett theorem once random restrictions preserve high r3 (C1417). The open core is the restriction statement C1417, in particular its planted middle regime.
 
 - Round 1531 (topic check): cubic and degree-d parts of C1373. Coupling to a uniform measure on a random sparse set turns every bias bound into a principal-block rank on that set with base 2^(-1/2) and no planted conditioning loss (R574). Triangle parity now needs only n - k >= 295 for advantage 0.1, and the open structure statement becomes a sparse inverse theorem (C1418).
+
+- Round 1532 (topic check): cubic part of C1373. Triangle parity now has planted advantage exp(-Omega(n^2)) for every clique size (R575), matching the observed principal-block decay. The method (block-diagonal rows and columns plus conditioning on a shared random matrix) is the first rigorous quadratic-in-n bound on this line and suggests a general product-configuration witness (C1419).
