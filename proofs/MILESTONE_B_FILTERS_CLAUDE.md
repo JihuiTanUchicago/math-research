@@ -12568,3 +12568,16 @@ Self-critique:
 1. The restatement of R497 (ii) adds a uniformity hypothesis rather than closing the gap.
 2. The summary lists many reductions; the two open statements C1387 and C1386 carry all remaining difficulty, and neither has a proof idea beyond the plan above.
 3. Even complete success on item 90 would give AC0[parity] lower bounds for planted clique at k = n^delta (via Razborov-Smolensky), not general circuit lower bounds.
+
+
+## Section 336 (round 1475, item 90 round 1/10): bad sets are exactly the S0 with span(a, b) meeting col(A_S0) only in 0 (proof); the simple degree-ratio form of Hall holds on all 6-vertex graphs but fails for 22 pivots on 7 vertices, so C1387 needs a finer argument (R518, BAD-CHAR)
+
+Lemma BAD-CHAR (R518).
+(i) Characterization. Let (u,v) be a pivot, S0 a set of other vertices, B = A_(S0), a = A_(S0,u), b = A_(S0,v). Then S0 is bad (rank(A_(S0)) = rank(A2_(S0)) - 2, i.e. rank(A_(S0+u+v)) = rank(B) + 4) if and only if a, b and a + b all lie outside col(B).
+Proof. For an alternating matrix, adding a vertex raises the rank by 2 if its column is outside the column space and by 0 otherwise, and col(B) = ker(B)^perp. (If) a outside col(B) gives rank(A_(S0+u)) = rank(B) + 2. The column of v in A_(S0+u) is (b, 1); if it were B_u (x, t) = (Bx + t a, a.x) then b = Bx or b + a = Bx, both excluded; so adding v raises the rank by 2 more. (Only if) If a is in col(B), adding u adds 0 and the total is at most rank(B) + 2; likewise for b. If a + b = Bx with a, b outside col(B): since a is outside ker(B)^perp there is z in ker(B) with a.z = 1, so x can be chosen with a.x = 1, and then (b, 1) = B_u(x, 1) lies in col(B_u); adding v adds 0. Computation (experiments/s41/r1475_symp.py): the criterion agrees with badness on all 18540 bad sets of the min-degree pivots of all 6-vertex graphs and on 800 random 7-vertex graphs (20219 bad sets in total, no disagreement).
+(ii) Degree-ratio test. Let d_out(S0) be the number of valid deletions w of a bad S0 (y drops by 1 and u or v is surplus at S0 - w) and d_in(T) the number of bad S0 = T + w with a valid deletion to T, c(T) the capacity. If min d_out >= max d_in/c, Hall holds by double counting. This sufficient condition holds for every min-degree pivot of every 6-vertex graph but fails for 22 of about 1270 min-degree pivots of 800 random 7-vertex graphs, where Hall itself still holds (R516). So the proof of C1387 must use the structure of the bipartite graph (e.g. levels, or a matching built from (i)), not only degrees.
+
+Self-critique:
+1. (i) is a clean statement but only gives the vertex side of the bipartite graph; the slot side (when is S0 - w a surplus set at the next level) has no closed characterization yet.
+2. The failure of the degree-ratio test means double counting with uniform degree bounds cannot work; a structured matching is needed.
+3. Part (b) of item 90 (cubic C1386) has not been started in this item.

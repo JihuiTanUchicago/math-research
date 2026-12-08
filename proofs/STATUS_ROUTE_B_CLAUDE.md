@@ -3578,3 +3578,6 @@ Topic check: R516 confirms by exact matching that the Hall condition C1387 holds
 
 ## Round 1474 (item 89 closed)
 Topic check: item 89 closes with the quadratic case of C1373 reduced by proved steps to the Hall condition C1387 (verified on all tested graphs) and the general case to the self-correlation bound C1386. Audit run 110 corrections are recorded (R517), and item 90 aims to prove C1387 and the cubic case of C1386.
+
+## Round 1475 (item 90, round 1/10)
+Topic check: R518 proves an exact linear-algebra characterization of the bad sets in the pivot recursion, the vertex side of the Hall problem C1387. A naive double-counting proof fails at 7 vertices, so the remaining step is a structured matching built from this characterization.
