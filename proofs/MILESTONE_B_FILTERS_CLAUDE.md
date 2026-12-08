@@ -12065,6 +12065,8 @@ Self-critique:
 1. The variance of T on the slice was bounded above by the G(n,p) value without the edge-count term; the exact slice variance was not computed, so delta in (i) is a lower estimate of the shift-to-noise ratio, which is the safe direction for the cap.
 2. Monte Carlo at n <= 60 is far from k = ln n asymptotics and only checks the normal-approximation link between delta and advantage.
 3. The cap concerns the form of the argument, not circuit size; it does not exclude super-polynomial lower bounds by other means, and similar caps for additive methods are folklore in the natural-proofs and low-degree literature.
+
+
 ## Auditor revision (2026-12-08, second AI audit, run 107, second unit: Sections 293 to 295, rounds 1432 to 1434)
 
 Scope: Sections 293 (R475 CAND, C1355), 294 (R476 XS, C1356), 295 (R477 CHAIN85 and the summary of item 85). Original text kept; five bracketed annotations '[Auditor, run 107: ...]' inserted. The author scripts r1432, r1433 were not re-run; the final inequality of R477 was not rederived. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 107, second unit); script audits/scripts/audit_r1432_r1434_cand_xs.py (1 s).
