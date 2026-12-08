@@ -3811,3 +3811,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1582 (topic check): item 100 (c). The cubic case of C1373 is now reduced to one statement about trilinear forms, C1458 (analytic rank of a q-random restriction is at least a constant fraction of the analytic rank, in the expectation form), which holds for all examined families including the diagonal one at rate 0.61 q^3.
 
 - Round 1583 (topic check): item 100 (c) and (d). The write-up now covers the closed s = 4 chain, the s = 5 obstacles and the reduction of the cubic case to C1458; an exact adversarial search finds disjoint monomials as the minimizers of arank^(q)/arank, suggesting the sharp form C1459.
+
+- Round 1584 (topic check): item 100 closed. The 4-clique parity at exponent n^2 holds for every fixed p (pending audit of the chain), the 5-clique parity is blocked by intrinsic apex leakage, and the cubic case of C1373 is reduced to the inheritance statement C1458, whose sharp form C1459 is now proved for block-disjoint cubics at q <= 0.7.

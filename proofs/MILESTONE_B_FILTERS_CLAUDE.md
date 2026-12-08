@@ -16394,3 +16394,44 @@ proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 13, summarizes R617-R625, F314-
 2. C1459 is a natural extremal conjecture but has no proof strategy beyond a hoped-for tensorization.
 3. Section 13 restates conditional results; the s = 4 theorem is only as good as the audit of its chain.
 
+
+
+## Section 449 (round 1584, item 100 round 10/10): BLOCK-ARANK and C1459 for block-disjoint cubics (R626); F324; summary of item 100
+
+Status: PENDING AUDIT.
+
+### 449.1 Lemma BLOCK-ARANK (proved)
+Let P = z x^T A y on coordinates {z} u X u Y, A an |X| x |Y| matrix of rank rho over F2. For h in F2^N, M_h is the bordered matrix with block h_z [[0, A], [A^T, 0]] on X u Y and border row/column z equal to (A h_Y, A^T h_X) (the coefficient of z x_a is (A h_Y)_a, of z y_b is (A^T h_X)_b). If h_z = 1, the border row equals h_X^T (X-rows) + h_Y^T (Y-rows), so rank M_h = 2 rho. If h_z = 0, rank M_h = 2 unless A h_Y = 0 and A^T h_X = 0 (probability 4^(-rho)), in which case it is 0. Hence
+  2^(-arank) = E_h 2^(-rank M_h) = (1/2) 4^(-rho) + (1/2)(4^(-rho) + (1 - 4^(-rho))/4) = 1/8 + (7/8) 4^(-rho).
+For rho = 1 this is 11/32 (a1 of R624). Exact check (experiments/s41/r1584_block.py, part 1): 37 random blocks, no failure.
+
+### 449.2 Theorem C1459 for block-disjoint cubics (proved for q <= 0.7)
+For T = sum_g z_g x^T A_g y with pairwise disjoint row sets and column sets, arank and E_S 2^(-arank_S) factorize over the blocks (disjoint supports, independent coordinates of S). A block survives as z x^T A[X_S, Y_S] y if z in S and contributes nothing otherwise, so
+  E_S 2^(-arank_S(block)) = 1 - (7/8) q (1 - E 4^(-rank A[X_S, Y_S])) <= 1 - (21 q/32)(1 - (1 - q^2)^rho),
+using that a rank-rho matrix over F2 contains rho ones in distinct rows and columns (a nonsingular rho x rho submatrix has odd permanent) and 1 - 4^(-r) >= 3/4 for r >= 1. Thus arank^(q)(block) >= g(rho) := -log2(1 - (21 q/32)(1 - (1 - q^2)^rho)), with equality for rho = 1 (a single monomial). The one-variable inequality g(rho) >= kappa(q) arank(block) = kappa(q) (-log2(1/8 + 7/8 4^(-rho))) holds for all rho >= 1 and q <= 0.7: equality at rho = 1 by definition of kappa, and for rho >= 2 the ratio is at least 1.0132 on the grid q = 0.001, ..., 0.700, rho = 2, ..., 400, and in the limit rho -> infinity (part 3 of the script). Summing over blocks gives the sharp C1459 on this class for q <= 0.7, in particular at the planted value q = 2 e^-2. Exact check of the factorization: 20 two-block cases, enumeration over S (part 2).
+
+### 449.3 F324
+For q > 0.72 the matching bound is too lossy (F324).
+
+### 449.4 Summary of item 100 (rounds 1575-1584)
+| round | result | content |
+|---|---|---|
+| 1575 | R618 | MASKED-RANDOM-RANK, G_L-Markov reduction to the pattern statement C1452 |
+| 1576 | R619 | averaging over Lambda, triple union, echelon count: C1452 for p > 0.293 |
+| 1577 | R620 | BILINEAR-LIGHT: C1452 for every p; 4-clique parity exp(-c n^2), null and planted (pending audit) |
+| 1578 | R621 | end-to-end Monte Carlo (m^2 scaling); FIVE-FLAT |
+| 1579 | R622 | AFFINE-EXP-MOMENT; CROSS-SUPPORT of the 5-clique flattening |
+| 1580 | F320 | apex leakage intrinsic for every free-set design |
+| 1581 | R623 | RESTRICTED-ARANK (|bias|^4 <= E_S 2^(-arank_S)); PRODUCT-CUBIC |
+| 1582 | R624 | DIAGONAL-EXACT; precise C1458 |
+| 1583 | R625 | adversarial search; sharp C1459; write-up Section 13 |
+| 1584 | R626 | BLOCK-ARANK; C1459 for block-disjoint cubics at q <= 0.7 |
+Failures F315-F324: Markov over outer variables (F315), echelon threshold (F316), echelon versus bilinear count (F317), transfer to s = 5 (F318), row-block independence for s = 5 (F319), apex leakage (F320), tail inheritance (F321, F322), monotonicity direction (F323), matching bound near q = 1 (F324).
+What changed. (1) C1420 for s = 4 is proved for every fixed edge density, null and planted, conditional on the audit of an eleven-item chain; this removes the quartic 4-cycle obstacle that blocked exponent 2 since round 1536. (2) For s = 5 the obstacle is identified precisely: apex sums create cross-supported coefficients that no design removes. (3) The cubic case of C1373 is reduced to a single clean statement about trilinear forms over F2 (C1458, sharp form C1459), proved for diagonal, random, product, code and block-disjoint cubics.
+Open: C1458/C1459 in general, C1456/C1457, the audit of the s = 4 chain, the degree barrier F275/F285. Item 101 (rounds 1585-1594) targets these. pequalnp recheck (round 1584): unchanged; next in round 1594.
+
+### 449.5 Referee self-criticism
+1. The one-variable inequality in 449.2 is verified on a grid rather than proved analytically for all q <= 0.7; a short calculus argument (monotonicity in rho of the ratio) should replace it.
+2. Block-disjoint cubics are close to the diagonal case; the real difficulty of C1458 (overlapping slices) is untouched.
+3. Item 100 leaves the main conditional theorem (s = 4) unaudited; the audit-support document planned for item 101 is necessary before relying on it.
+

@@ -1055,3 +1055,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1582: the comparison between analytic rank and partition rank of trilinear forms (they agree up to constant factors over finite fields; results of this type are due to Lovett and to Cohen and Moshkovitz among others) is mentioned only as a possible route; it is not used.
 
 - Round 1583: no new external references.
+
+- Round 1584: pequalnp-proofs recheck: FETCH_HEAD = 4db4bf951404b36631eab8311508cfb712268273, equal to 4db4bf9, nothing new; next recheck in round 1594.
