@@ -16090,3 +16090,33 @@ No GAP and no ERROR in the final statements of R611 to R615. The chain C1451 => 
 Tests: audits/scripts/audit_r1568_r1574_dual_chain.py (T1 to T9, 3 s). Not checked: the author's scripts r1568 to r1574 and the tables 433.4, 435.3, 436.5, 438.1, 439.1; F308 to F314 in FAILED_APPROACHES.md; write-up Section 12.
 
 Verdict: second AI audit: no gap found in R611 to R615 after the corrections above (one false intermediate statement corrected in R611 (ii)).
+
+
+## Section 440 (round 1575, item 100 round 1/10): masked random rank and the G_L-Markov reduction (R618); pattern statement C1452; F315
+
+Status: PENDING AUDIT.
+
+### 440.1 Lemma MASKED-RANDOM-RANK (proved)
+Let G have iid Bernoulli(p) entries, Q a fixed 0/1 matrix, M = G o Q, and H a set of r rows of Q each of weight >= w. If rank M < t then rank M[H] < t, and some set T of at most t - 1 rows of H spans all rows of M[H]. For fixed T, the rows of M in H - T are independent of the rows in T, and each lies in the span of M[T] (at most 2^(t-1) vectors) with probability at most 2^(t-1) max(p, 1-p)^w (the most likely value of a row has probability at most max(p,1-p)^(weight)). Summing over at most 2^r choices of T,
+  P(rank(G o Q) < t) <= 2^r (2^(t-1) max(p, 1-p)^w)^(r - t + 1).
+For r, w >= c m and t <= c1 m with c1 < c log2(1/max(p,1-p)) this is exp(-c2 m^2). QED.
+Exact check (experiments/s41/r1575_maskedrank.py): 984 cases (Q up to 5 x 5 with density 0.7, p in {0.135, 0.3, 0.5, 0.7}, all w and t), exact enumeration of G on the support of Q; no failure; 235 cases have a nontrivial bound.
+
+### 440.2 The G_L-Markov reduction (proved)
+In R613, phi_Lambda(y) = E_(u, R, C1) 2^(-rank N_u[R, C1]) with N_u = G_L o Q_u, Q_u = Lambda D_u K, and G_L is shared by all m columns, so P(Lambda) = E phi^m needs phi small for G_L outside a set of probability exp(-c m^2). Since (u, R, C1) are independent of G_L,
+  phi <= 2^(-t) + Z,  Z = P_(u,R,C1)(rank N_u < t | G_L) <= P_(u,R,C1)(pattern bad) + Z1,
+where pattern good means Q_u[R, C1] has >= c m rows of weight >= c m, and Z1 = P(pattern good and rank < t | G_L). By 440.1, E_(G_L) Z1 <= exp(-c2 m^2), so P_(G_L)(Z1 > 2^(-gamma m)) <= exp(-c2 m^2 + gamma m). With t = gamma m,
+  E_(G_L) phi^m <= (P(pattern bad) + 2 * 2^(-gamma m))^m + exp(-c3 m^2).
+QED.
+
+### 440.3 C1452
+C1452 (pattern statement): there are c, gamma > 0 such that for all Lambda outside a family of size 2^((1-c)|S_AD|) and all y outside a set of probability 2^(-gamma m^2), P_(u, R, C1)(Q_u[R, C1] has fewer than c m rows of weight >= c m) <= 2^(-gamma m). By 440.2, C1452 implies C1449, hence C1448, C1442 and C1420 for s = 4 (null and, by R615, planted). R617 supports it (at m = 150 the typical rank 32.7 is far above the needed scale).
+
+### 440.4 F315
+Per-u bounds over the outer variables only give exp(-c m) exceptional sets by Markov (F315); C1452 needs a simultaneous statement over u, which should come from code-distance or rank properties of K restricted to C1 holding with probability 1 - exp(-c m^2).
+
+### 440.5 Referee self-criticism
+1. MASKED-RANDOM-RANK is routine; the content of R618 is the observation that G_L can be averaged out inside each column although it is shared across columns.
+2. C1452 needs uniformity over u for the outer variables, and the failure probability 2^(-gamma m) includes u = 0 (probability (1-p)^m = 2^(-0.21 m) at p = e^-2), so gamma <= 0.21 at the planted parameters.
+3. The constants c1 < c log2(1/max(p,1-p)) are small at p = e^-2 (log2(1/0.865) = 0.209), so the effective rank threshold is a small multiple of m.
+

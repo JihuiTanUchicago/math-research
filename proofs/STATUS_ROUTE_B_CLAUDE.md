@@ -3793,3 +3793,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1573 (topic check): item 99 (d) and (a). The write-up now has Section 12 on the CYCLE-FLAT chain, the code cubics and planted robustness; the computation at planted parameters shows that the HYPERCUBE step is lossy for small p (F313), so the chain should end in the direct p-biased statement C1451 instead of C1450.
 
 - Round 1574 (topic check): item 99 closed. The 4-clique parity at exponent n^2 now rests on the one-column statement C1451 (supported by additive rank growth at m >= 100) plus the count of exceptional Lambda, the cubic case on C1440/C1441, and the rank-metric examples R609-R610 show that branch II is populated by explicit dense cubics.
+
+- Round 1575 (topic check): item 100 (a). R618 uses the full randomness of G_L to reduce the one-column statement C1451 to the 0/1-pattern statement C1452; the open part is concentration in the outer variables Lambda and y (F315).
