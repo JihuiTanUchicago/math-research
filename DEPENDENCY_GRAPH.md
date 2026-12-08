@@ -1015,3 +1015,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1496: R539 (N9-EXHAUST): C1376 for order <= 9; C1399 (ONE-SWAP) -> C1394 at j = 1; F255
 - Round 1497: R540 (ONE-SWAP-ALL); C1400 -> C1394 (all j) -> C1393 -> C1376; C1400 supersedes C1395, C1397, C1399; F256
 - Round 1498: R541 (GIRTH5); F257 refutes C1400, C1394; F258 refutes C1393 and uniform C1392; C1377 and C1376 remain open with proof for order <= 9; next: non-uniform pivot distributions via R527
+- Round 1499: R542 (PIVOT-LP); F259: the one-step pivot recursion (R510, R527, any pivot distribution) cannot prove C1382 in general; C1382, C1377, C1376 remain open (proved for order <= 9)

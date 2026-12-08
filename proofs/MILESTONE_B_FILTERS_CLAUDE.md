@@ -13186,3 +13186,47 @@ For the five graphs of 360.3 (n = 12, 14, 14, 15, 16), f(A) = E_S[2^(-rank(A_S)/
 1. Four rounds were spent on finite checks (N <= 9) of statements that fail at N = 10 to 12; girth-5 graphs, a standard source of extremal behaviour, should have been tried at once.
 2. The C1392 failure is shown through the polynomial in t near t = 0; the direct recursion was not evaluated numerically at a specific q on these graphs.
 3. C1377 on the girth-5 graphs is checked on a grid of q only.
+
+## Section 361 (round 1499, item 92 round 5/10): pivot choice repairs the recursion up to 16 vertices (pivots on edges minimizing (d_u - 1)(d_v - 1)), but on two near 4-regular girth-5 graphs with 19 and 20 vertices no distribution over single pivots satisfies the one-step recursion at q about 0.06, while the stochastic domination C1382 and C1377 still hold there (R542, PIVOT-LP; F259)
+
+Status: PENDING AUDIT.
+
+### 361.1 Recursion deficits on girth-5 graphs (experiments/s41/r1499_weighted.py)
+Deficit = max_j of the averaged right side minus P(X_A >= j) (negative or zero is good).
+| graph | q | uniform | weights 1/((d_u-1)(d_v-1)+1) | minimal key | best single pivot |
+|---|---|---|---|---|---|
+| n = 12 | all grid q | < 0 | < 0 | < 0 | < 0 |
+| n = 14 | 0.02 | +1.1e-4 | +2.9e-5 | 0 | 0 |
+| n = 14 | 0.05 | +3.0e-4 | 0 | 0 | 0 |
+| n = 16 | 0.02 | +2.1e-4 | +1.1e-4 | -1.9e-23 | -2.5e-23 |
+| n = 16 | 0.10 | +7.9e-4 | -1.2e-13 | -9.9e-14 | -1.3e-13 |
+(Entries 0 are exact ties at the top index j = R.) The uniform average is the only rule that fails on these three graphs.
+
+### 361.2 Weighted certificate (experiments/s41/r1499_wcert.c)
+Per pivot e = uv, c^e(j, m) is the R529 coefficient restricted to sets U containing u and v, so c(j, m) = sum_e c^e(j, m). Tested: (UNIF) sum over all edges >= 0; (MIN) sum over edges of minimal key (d_u - 1)(d_v - 1) >= 0; (SINGLE) some edge has c^e(j, m) >= 0 for all j, m.
+| graphs | UNIF fails | MIN fails | no SINGLE |
+|---|---|---|---|
+| all labelled, N = 5, 6, 7 | 0 | 0 | 0 |
+| 42 girth-5 graphs, n = 10..16, max degree 4 | 24 | 0 | 0 |
+| N = 10 counterexample of F257 | 0 | 0 | 0 |
+| 15 girth-5 graphs, n = 18..20, max degree 4 or 5 | 15 | 2 | 2 |
+So for all graphs with N <= 7 there is a single pivot whose coefficients are all nonnegative, which is a stronger certificate than R530.
+
+### 361.3 The one-step recursion fails for every pivot distribution (R542, F259; experiments/s41/r1499_lp.py)
+For the two failing graphs (girth 5, rank 18; 34 edges on 19 vertices and 38 edges on 20 vertices, lines 4 and 9 of experiments/s41/r1499_girth5_big.txt), and for each t on a grid, a linear program maximized min_j sum_e w_e F_j^e(t) over all probability vectors w on the edges, where F_j^e(t) = sum_m c^e(j, m) t^m / (1 + t)^N is the one-step recursion margin of pivot e at q = t/(1 + t).
+| graph | best margin over all pivot distributions | at q |
+|---|---|---|
+| 19 vertices, 34 edges | -9.1e-4 | 0.062 |
+| 20 vertices, 38 edges | -9.6e-4 | 0.065 |
+Hence the domination induction of R510/R527 (one pivot step with the actual Schur tails) cannot prove C1382 for these graphs, whatever the pivot distribution.
+
+### 361.4 The targets survive
+On the same two graphs, exact subset enumeration (2^20 subsets) gives: P(rank(A_S)/2 >= j) >= P(Bin(9, q^2) >= j) for all j and q = 0.001, ..., 1 (minimum relative margin 0 up to rounding, attained as q -> 1), so C1382 holds; and f(A) / (1 - q^2/2)^9 <= 1 on the grid, so C1377 holds.
+
+### 361.5 Consequences
+The quadratic chain needs a new inductive step. Two options: (a) a two-step recursion (pivot on two disjoint edges at once, or on an edge and then the best edge of the Schur complement), which mixes the binomial comparison over two levels; (b) an induction that compares with Bin(r, q^2) directly instead of with the Schur tails, i.e. uses the induction hypothesis in its weakest form.
+
+### 361.6 Referee self-criticism
+1. The LP uses a grid of t; a finer grid could only lower the optimum, so the failure is robust, but the location q about 0.06 is approximate.
+2. Two failures among 15 large girth-5 graphs; the frequency for larger n is unknown.
+3. The single-pivot certificate for N <= 7 was found exhaustively, but it does not extend (361.3), so it is of limited value.

@@ -885,3 +885,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1497: no new external references (Hall theorem, augmenting paths, as before).
 
 - Round 1498: no new external references. Girth-5 graphs with large degree (e.g. the Robertson graph, the smallest 4-regular graph of girth 5, 19 vertices) are the natural extremal family for R541.
+
+- Round 1499: linear programming via scipy.optimize.linprog (HiGHS); no new mathematical references.

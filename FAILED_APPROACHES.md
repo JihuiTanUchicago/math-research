@@ -1664,3 +1664,6 @@ Random graph with edges 01 03 05 07 14 15 16 19 25 26 27 28 34 37 38 46 48 58 67
 
 ## F258 (round 1498): C1393 and the uniformly averaged recursion C1392
 Girth-5 graphs of maximum degree 4: c(1, 2) = -1 (n = 12), -9 (n = 14), -19 (n = 16), by the exact formula of R541; the t-polynomial of F_1 is negative near t = 0 (min -0.111 at n = 16). The coefficient certificate and the uniform average over edges cannot prove C1377 in general; d-regular girth-5 graphs with d >= 4 give c(1, 2) = n d (d - 1)(3 - d)/2 < 0.
+
+## F259 (round 1499): one-step pivot recursion with any pivot distribution
+On two girth-5 graphs (19 vertices, 34 edges; 20 vertices, 38 edges; experiments/s41/r1499_girth5_big.txt lines 4 and 9) the best convex combination of single-pivot recursion margins is negative (about -9e-4 at q about 0.06), computed by LP over the edge simplex. The domination induction of R510/R527 cannot prove C1382 there, although C1382 and C1377 hold.
