@@ -1480,3 +1480,7 @@ False when the two merged gates share their anchor: a circuit can keep one ancho
 
 ## F235 (round 1442): treating C1356-C1363 as open targets toward new lower bounds
 For constant k they follow from B. Rossman, The monotone complexity of k-clique on random graphs (FOCS 2010; SIAM J. Comput. 43 (2014) 256-279), whose n^(k/4 + O(1)) is tight; the route stays monotone and cannot bear on P vs NP by itself. Lesson: check uniformity in k or move to a non-monotone model. Section 303; R485.
+
+
+## F236 (round 1443): expecting items 82-86 to give new bounds or to reach non-monotone circuits
+All circuit steps use monotonicity (X + E(A) inside Y, certificates as edge sets, approximation of monotone gates, cut step of R480); the monotone conclusions are covered by Rossman (average case, n^(k/4+O(1))) and Cavalar-Kumar-Rossman (n^(Omega(k)), k <= n^(1/3-o(1))). Only the random-graph estimates are reusable. Section 304; R486.

@@ -11900,3 +11900,27 @@ Self-critique:
 1. The calibration rests on the abstract and course notes found by search; the precise range of k in Rossman's theorem was not read from the paper.
 2. Earlier rounds should have checked this literature before building the conditional chain; the overlap was noticed only now.
 3. The 'reconstruction' value claimed in (ii) is unmeasured; parts of the chain (for example the null-side Janson corrections) may simply be weaker versions of steps in the published proof.
+
+
+## Section 304 (round 1443, item 86 round 9/10): uniformity in k is also known (Cavalar-Kumar-Rossman, n^(Omega(k)) for k <= n^(1/3-o(1))); every step of items 82-86 uses monotonicity essentially; the slice (fixed edge number) version is the bridge to general circuits and the proposed item 87 target (R486, F236)
+
+(1) Uniformity in k (web search, round 1443). B. P. Cavalar, M. Kumar, B. Rossman, Monotone circuit lower bounds from robust sunflowers (LATIN 2020; Algorithmica 84 (2022) 3655-3685) introduce robust clique-sunflowers and prove an n^(Omega(k)) lower bound on the monotone circuit size of CLIQUE for all k <= n^(1/3-o(1)), strengthening Alon-Boppana (who had n^(Omega(sqrt k)) for k <= n^(2/3-o(1))). A CCC 2025 paper combines their ideas with the Alweiss-Lovett-Wu-Zhang sunflower bounds for the problem of distinguishing G(n,p) below the alpha-clique threshold from a planted beta-clique. Rossman's FOCS 2010 / SIAM 2014 average-case n^(k/4+O(1)) result is stated for monotone circuits solving k-Clique at two separated thresholds (e.g. n^(-2/(k-1)) and 2 n^(-2/(k-1))). So the regime k = ln n of items 82-86 is covered by known monotone theorems; uniformity in k is not a new target.
+
+(2) Use of monotonicity, result by result.
+- R462-R463 (two-channel split, local false positives): use X + E(A) inside Y implies C(X + E(A)) <= C(Y), i.e. monotonicity of C; without it, small-t switches are not tied to false positives. Essential.
+- R464 (RZ), R450 (TWO-OFF), R465 (PATH): built on the approximation method for monotone gates (unions of clique terms, plucking). Essential.
+- R472 (SHAPE), R473 (CORE): minimal 1-certificates as edge sets and the bound P[F inside Y, F not inside X]; for non-monotone functions certificates contain negative literals and the bound changes form. Essential.
+- R474-R479 (tree share, CAND, XS, LOCAL, MIX0): certificate trees of monotone circuits on E(K). Essential.
+- R480-R484 (CUT, CORECUT, SPREAD, PIECES, ANCHOR): step (i) of CUT ('all cut gates on in X implies C(X) = 1') is monotonicity; the second-moment and spread estimates (R482) are statements about clique families and do not use circuits at all. The probabilistic tools are monotonicity-free; the circuit step is not.
+- Computations of shapes, N*, R*, Delta/mu (R472 (iii), R473 (iv), R475, R482): pure random-graph facts, monotonicity-free, and reusable.
+
+F236 (recorded in FAILED_APPROACHES.md). Expecting items 82-86 to bear on non-monotone circuits or to give new monotone bounds: every circuit step uses monotonicity, and the monotone conclusions are covered by Rossman (n^(k/4+O(1)), average case) and Cavalar-Kumar-Rossman (n^(Omega(k)), k <= n^(1/3-o(1))). Lesson: only the random-graph estimates are reusable; the circuit side must change model.
+
+Lemma SLICE-RECORD (R486, record). (i) Rossman's lecture notes (CSC2429, 2019, lecture 8) state that if the monotone circuit size of k-CLIQUE under G(n,m) (fixed number m of edges) is n^(Omega(k)), then P != NP; the reason is that on a slice (fixed number of edges) monotone and general circuit complexity agree up to a polynomial factor (slice functions, Berkowitz), so the slice is the bridge from monotone to general circuits. (ii) The planted-versus-null setting of items 82-86 is not a slice: Y = X plus a k-clique has about C(k,2) more edges than X, and Rossman's average-case theorem uses two separated thresholds; a single-slice version would be a general circuit lower bound.
+
+Proposal for item 87 (to be opened in round 1444). Barrier analysis on the slice: take the slice distributions (null: uniform graph with m edges; planted: uniform graph with m edges containing a planted k-clique) and the monotone circuits obtained from general circuits by the slice construction; determine exactly which step of the cut argument (R480-R484) fails for such circuits (expected: cut gates that implement edge-count thresholds accept extremely dense, overlapping families, so D and the core decomposition break), and record this as the precise point where monotone methods stop on the slice. Tools reused: the random-graph estimates of R472-R482 transferred to G(n,m).
+
+Self-critique:
+1. The ranges of k and the exact distributions in the cited monotone theorems are taken from abstracts and search snippets, not from the full papers.
+2. The slice statement (i) is quoted from lecture notes; its proof was not reproduced here.
+3. Item 87 as proposed is a barrier analysis, not a route to a lower bound; it may only confirm a known obstruction.

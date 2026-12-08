@@ -3482,3 +3482,6 @@ Topic check: across layers a gate either grows its core, keeps a fixed anchor (a
 
 ## Round 1442 (item 86, round 8/10)
 Topic check: the exponent k/4 that the anchor recursion would give is exactly Rossman's known, tight average-case lower bound for monotone circuits detecting k-cliques at threshold density (R485). So the monotone planted-clique line of items 82-86 has converged to a published theorem; its only possible novelty is uniformity in k, and it cannot reach non-monotone circuits (F235).
+
+## Round 1443 (item 86, round 9/10)
+Topic check: the monotone planted-clique line is covered by known theorems also for growing k (Cavalar-Kumar-Rossman), and every circuit step of items 82-86 depends on monotonicity, so only the random-graph estimates are reusable (R486). The one setting where monotone methods would reach general circuits is the fixed-edge-number slice, and item 87 proposes to locate exactly where the cut argument fails there.

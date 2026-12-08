@@ -959,3 +959,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1440: R482 -> R483 (PIECES): piece count removed; F233: single-level cut arguments limited to n^(c_min) (anchored gates); C1362 (multi-level anchors) replaces C1361.
 - Round 1441: R483 -> R484 (ANCHOR): F234 (anchors can stay fixed); C1363 (sharing across anchors only via mixing gates) -> S >= n^(k/4 - o(k)) (conditional).
 - Round 1442: R484 + literature -> R485 (CAL): route-B monotone line reaches Rossman's tight n^(k/4 + O(1)); F235; open only: uniformity in k.
+- Round 1443: R485 + literature -> R486: route-B monotone line fully covered (also in k); F236; item 87 proposal: slice barrier analysis.
