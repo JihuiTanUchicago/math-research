@@ -4915,3 +4915,58 @@ Section 401: second AI audit: no gap found. A later pass should look at: Section
 Lemma BIASED-SZ: the depth s - 3 van der Corput with biased coefficients and the exponent 2^(3-s)), Section 403
 (CLIQUE-PACK by Janson with growing clique size, KS-GROW: uniformity of constants in s), Section 404 JOIN-PATTERN,
 Section 399 with Section 7 of proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md.
+
+
+## Audit pass 2026-12-08, run 121: Sections 402 to 405 (rounds 1537 to 1540: R580 KS-STAR / BIASED-SZ, R581 CLIQUE-PACK / KS-GROW / ROW-ESCAPE, R582 JOIN-PATTERN, R583 MM-WITNESS)
+
+Audited version: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 5632e25 (repository HEAD 5632e25), lines 14631 to 14751
+before the auditor notes. Read completely, line by line. Sections 400.1 to 400.4 (audited in run 120) reread for the
+interface (PARTIAL-VDC, RANDOM-RANK-MASKED, the definition of Gamma, p = e^(-2), membership probability 2p).
+
+Findings by statement:
+- 402.1 BIASED-SZ: OK. Rederived; tight on monomials. Test A1.
+- 402.2 KS-STAR (fixed s): OK. Checked the degree count after star conditioning, the legitimacy of s - 3 iterated
+  partial van der Corput steps, the determinant formula for the entry (only the top part contributes; U inside C_x),
+  the independence structure (mask on A x B; b-C edges; Gamma[C]; star; h), the packing and the constant
+  c_s = (ln 2) p^(s-2)/(3 * 2^(s-1)).
+- 402.3, 402.4: OK; MINOR: 'about 4e-4 for s = 5' should be 1.07e-4 (or 3.1e-4 for (p/2)^3).
+- 403.1 CLIQUE-PACK: OK. Janson convention consistent (ordered pairs). The bound on Delta/mu^2 has a spare factor
+  1/2 and 1/i!. MINOR: the lemma needs j >= 3; in the packing it is applied on w/2 vertices. Test A5 (exact
+  Delta/mu^2 for m up to 1e12).
+- 403.2 KS-GROW: OK. The range of j has a constant-factor margin (ratio <= 0.743 (1 - eps)) against the range of
+  CLIQUE-PACK on halves of C_x; s = 4, 5 need the trivial packings (j = 1, 2), not the lemma. MINOR: the row term is
+  exp(-Omega(p^(s-2) w/s)), a factor s weaker than displayed; absorbed in the final n^(eps - o(1)). MINOR: F275 limit
+  is 2 log2 n + 1; crossing at n = 1.5e18.
+- 403.3 ROW-ESCAPE: OK. Test A6 (exact, 730 cases, equality attained).
+- 403.4 (C1425, conjecture): MINOR/wording: 'N_H(v) is a clique' with v of maximum degree forces a component
+  K_(Delta+1); for connected H this is only the clique, and for disconnected H (K_4 plus K_(1,3)) the claimed
+  factorization fails because x can also play the other vertex of degree Delta. Not used later.
+- 404.1 LEADING-VARIABLE: OK.
+- 404.3 JOIN-PATTERN: OK. The key step (the a-monomial of U* has coefficient det[h(U*)] g(b), and g has the
+  W0-monomial with coefficient 1) rederived with a shorter argument: any copy G' of G_1 on {b} cup U* with b-edges W0
+  and G' - b inside Gamma[U*] has e(G' - b) = e(F), hence G' - b = Gamma[U*]: unique. Tests A2 (5404 cases), A3 (75
+  graphs), A4 (span condition dim V_a >= T on 76 random instances, entries computed from the definition).
+- 405.2 MM-WITNESS: OK. Monomials with two coordinates in one image are not excluded by cleanness but do not enter
+  the row x column block. Planted discard count and sub-witness cleanness checked.
+- 405.3: (i), (ii) OK (test A7); (iii) MINOR: dense random cubics have no witness beyond (3 log2 N)^(1/4), not
+  'constant size'.
+- 405.4 C1426: conjecture, not tested.
+
+Tests: python3 audits/scripts/audit_r1537_r1540_star.py (5 s). Output:
+  A1 BIASED-SZ: 4000 random polynomials, min P(f=1)/p^D = 1.0000 (>= 1), tight on monomials
+  A2 JOIN-PATTERN Step 5: coefficient of the W0 monomial of g(b) is 1 in all 5404 cases (G_1 on 2..5 vertices, every u2)
+  A3 JOIN-PATTERN Step 2: top coefficient = number of copies of G_0, 75 graphs G_1 on 1..4 vertices
+  A5 CLIQUE-PACK: 50 (m, eps, j): max exact(Delta/mu^2)/sum q0^i/i! = 0.005, max exact/q0^2 = 0.002; mu > m^(1+eps) always
+  A6 ROW-ESCAPE: 730 exact cases, max P(rank < t)/P(Bin(r, p^D) < t) = 1.0000
+  A7 MM-WITNESS: STS m = 6 witness w = 3 clean (27 mixed lines = the MM triples), block entry = h_(x+z)[y = y1] in 50
+     samples; triangle n = 9: 27 mixed triangles; STS lines inside the images with two points in the row image: 6
+  A8 c_4 = 5.29e-4, c_5 = 3.58e-5; prod (1 - 2^-i) = 0.28879; ln(2 e^2) = 2.6931; crossing ln n = 41.86
+  A4 JOIN-PATTERN span condition: 76 instances (Delta = 4, 5), violations of dim V_a >= T: 0, equality in 27
+
+Not checked: the experiments of rounds 1537 to 1540 (none is quoted in the proofs); conjectures C1423 (now a lemma),
+C1424, C1425, C1426; no Monte Carlo of the actual rank of M_h for s >= 5.
+
+Verdict: second AI audit: no gap found (Sections 402 to 405). Twelve annotations and one Auditor revision section
+in the proof file; nothing appended to the shared files (MINOR only).
+A later pass should look at: KS-GROW with explicit constants (n_0(eps)); JOIN-PATTERN for a pattern on 6 vertices by
+Monte Carlo of the rank; Section 406 onward.
