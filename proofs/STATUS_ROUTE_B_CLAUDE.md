@@ -3771,3 +3771,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1562 (topic check): item (c), the 4-clique parity at exponent n^2 (C1420/C1422). R605 turns the quartic 4-cycle terms into the main term and reduces C1420 for s = 4 to the random flattening-rank statement C1442, while F302 shows why pivot and privacy arguments stop at exponent 1 or 3/2.
 
 - Round 1563 (topic check): item (c) and item (d). R606 proves the probability tail of C1442 at linear rank, F303 shows that block stacking cannot reach rank m^2, and the write-up now summarizes R598-R605 (Section 11).
+
+- Round 1564 (topic check): item 98 closed. The cubic case of C1373 now rests on the three-way split C1440/C1441 (random-like cubics through rank, sparse-like cubics through induced matchings and private pairs), and the 4-clique parity at exponent n^2 rests on C1442, whose level half (R607) and tail half (R606) are proved separately, with C1443 as the missing combination.

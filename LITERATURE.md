@@ -1015,3 +1015,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1562: flattening ranks of tensor networks (here a 4-cycle of matrices) are studied over the reals in algebraic statistics and quantum information; we use no result from that literature, and the F2 random-matrix statement C1442 is new to this repository.
 
 - Round 1563: no new external references; R606 uses only Chernoff bounds and the repository RANDOM-RANK lemma (R575).
+
+- Round 1564: pequalnp-proofs recheck: FETCH_HEAD = 4db4bf951404b36631eab8311508cfb712268273, equal to 4db4bf9, nothing new; next recheck in round 1574.

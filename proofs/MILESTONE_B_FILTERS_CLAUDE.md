@@ -15656,3 +15656,41 @@ proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 11, summarizes R598-R606, F300-
 2. The constants are not tracked, and the exact check at m <= 8 mostly tests the block identity, since the blocks are tiny there.
 3. F303 is a heuristic limitation of one method (diagonal blocks), not a proof that C1442 is hard.
 
+
+
+## Section 429 (round 1564, item 98 round 10/10): level half of C1442 (R607, FLAT-LEVEL; F304; C1443) and summary of item 98
+
+Status: PENDING AUDIT.
+
+### 429.1 Lemma FLAT-LEVEL (proved)
+Write the CYCLE-FLAT matrix F of R605 as an A x D block matrix, block (a,d) having rows (a,c), c in C, and columns (b,d), b in B. Block-toggle identity: the bit U[a,d] (ad in S) occurs only in block (a,d), additively, as U[a,d] W_ad with W_ad[c,b] = [ac in S][bd in S] G_R[c,d] V[b,c] G_L[a,b] (the other term V[a,d] U[b,c] involves the bits of U on B x C only). Exact check: experiments/s41/r1564_blocks.py toggles every U[a,d] in 45 random instances (m = 2, 3, 4) and compares 52122 entries; no failure.
+Claim: P(rank F < c m^2) <= exp(-c m).
+Proof. Fix a perfect matching (a_j, d_j) of A x D. Pivot successively: let r_j be the rank of the (a_j, d_j) block of the Schur complement of F with respect to maximal nonsingular submatrices of the previous pivot blocks; then rank F >= sum_j r_j. The (a_j, d_j) block of the Schur complement equals Y_j + U[a_j,d_j] W_j, where Y_j depends on blocks (a_i, d_l) with i, l not both equal to j and on the pivots for i < j, none of which contains U[a_j, d_j]. As rank Y + rank(Y + W) >= rank W, conditionally on the past r_j >= rank(W_j)/2 with probability >= 1/2. W_j is, up to row and column masks, the submatrix of V^T on {c : a_j c in S, G_R[c, d_j] = 1} x {b : b d_j in S, G_L[a_j, b] = 1}; by Chernoff and RANDOM-RANK (V has independent entries of density q/2), rank W_j >= c m for all j except with probability exp(-c m^2). Hence sum_j r_j >= (c m/2) Bin(m, 1/2) stochastically, and P(rank F < c m^2/8) <= exp(-c m). QED.
+
+### 429.2 F304 and C1443
+F304: the matching pivot uses one fresh bit per block and gives E 2^(-rank F/2) <= exp(-c m) only. C1443 (block non-degeneracy): conditionally on the past, min(rank Y_j, rank(Y_j + W_j)) >= c m except with probability exp(-c m). Then every block succeeds except with probability exp(-c m), the number of failed blocks has an exp(-c m^2) tail, and C1442 follows, hence C1420 for s = 4 with |bias_p| <= exp(-c n^2).
+
+### 429.3 Summary of item 98 (rounds 1555-1564)
+Results (all PENDING AUDIT):
+| round | result | content |
+|---|---|---|
+| 1555 | R598 | SPARSE-CUBIC and LOCAL-QUAD; amendment of R592 (factor 2^-s) |
+| 1556-1557 | R599 | cubics with primal degree <= n^(2 - 4 delta - eps) |
+| 1557 | R600 | INDUCED-MATCHING: (1 - q^3/4)^t, planted loss C(k,2); all 3-edge subgraph parities |
+| 1558 | R601 | RANDOM-DENSE: random cubics, via SPARSE-VDC + RANDOM-RANK |
+| 1559 | R602 | TENSOR-POWER / CONV-CUBIC: nu_ind >= (2^r)^0.646 |
+| 1560 | R603 | INDUCED-DELETION, CODEGREE-INDUCED, LINEAR-INDUCED |
+| 1561 | R604 | PRIVATE-PAIR-RANK (contains R600), RANK-SPAN |
+| 1562 | R605 | CYCLE-FLAT: C1420 (s = 4) reduced to a flattening rank |
+| 1563 | R606 | FLAT-LINEAR: tail half of C1442 at linear rank |
+| 1564 | R607 | FLAT-LEVEL: level half of C1442 |
+Failures F295-F304, among them F300 (C1439 false: random cubics have high rank and nu_ind = O(sqrt(log N))), F302-F304 (limits of privacy, block stacking and one-bit pivots for the 4-clique parity).
+What changed. (1) The cubic case of C1373 no longer looks like a single inheritance statement: it splits into a combinatorial mechanism (induced matchings, private pairs; sparse and algebraic cubics) and a rank mechanism (random-like cubics), and C1440/C1441 is the precise conjecture that these two cover everything after LOW-R3. (2) The 4-clique parity at exponent n^2, blocked since F283 by the quartic 4-cycle terms, now uses those terms as the main term; the remaining statement C1442 is a random-matrix statement whose two halves are proved separately.
+Open: C1438 (exceptional cubics; none found), C1440/C1441, C1442/C1443, planted versions of R603-R607, degree barrier F275/F285. Item 99 (rounds 1565-1574) targets C1443, C1441 for a deterministic class, planted versions and the write-up.
+pequalnp recheck (round 1564): FETCH_HEAD = 4db4bf9, unchanged; next in round 1574.
+
+### 429.4 Referee self-criticism
+1. R607 and R606 each prove half of C1442, but the bias needs both at once; neither improves the exp(-c n) bound already known for the 4-clique parity.
+2. The Schur-complement independence claim (Y_j does not contain U[a_j, d_j]) relies on the block-toggle identity, which was checked exactly only for m <= 4.
+3. The item 98 summary records many reductions and few unconditional new bounds for natural problems; the unconditional gains are the classes R599-R602 and the counterexample F300.
+
