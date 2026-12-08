@@ -13591,3 +13591,35 @@ For nu >= 2 the natural induction conditions on the pattern of T on m = m_1. For
 1. ONE-MONOMIAL is the nu = 1 case only; the product structure (1 - s^3)^nu is the real content.
 2. The greedy family in 372.2 is maximal, not maximum; for the bound with nu one needs a maximum family, but any disjoint family gives a valid (weaker) bound.
 3. The rank (general j) analogue of the Deletion Lemma was not attempted.
+
+## Section 373 (round 1510, item 93 round 6/10): the j = 1 product bound reduces to a finite "pure fibre" statement on the 3 nu family vertices; the Deletion Lemma alone is not enough (relaxation exceeds (1 - s^3)^nu for nu >= 2), but true fibres stay below the bound with ratio at most 0.94 at nu = 2 (R553, FIBRE; F269; C1407)
+
+Status: PENDING AUDIT.
+
+### 373.1 Fibre reduction (proved)
+Let F = {m_1, ..., m_nu} be disjoint monomials, U their union (3 nu vertices), and condition on R = T - U. For S inside U put T = R + S and Z(S) = [M_T = 0 on T]. Then P(Z) = E_R sum_S w(S) Z(S) with w(S) = s^|S| (1 - s)^(3 nu - |S|), so the product bound P(Z) <= (1 - s^3)^nu follows if every fibre satisfies sum_S w(S) Z(S) <= (1 - s^3)^nu.
+Within a fibre, the entry of M_T at a pair p inside U is q_p + #{u in S : {u} + p is a monomial} mod 2, where q_p collects Q_p and the monomials {r} + p with r in R (constants on the fibre). Entries at pairs meeting R impose further conditions that can only make Z smaller. Hence the worst fibre is the pure fibre problem: a 3-uniform hypergraph H on U containing the family triples, constants q_p for the pairs of U, and
+  Z(S) = [for all pairs p inside S: q_p + #{u in S : {u} + p in H} = 0].
+C1407 (pure fibre bound): for all nu, H, q and s <= 1/2, sum_S w(S) Z(S) <= (1 - s^3)^nu. C1407 implies the j = 1 case of C1403 (and C1406).
+
+### 373.2 The Deletion Lemma alone is not enough (F269; experiments/s41/r1510_fibre.py)
+Using only the constraints Z(S) = 1, m_l inside S implies Z(S - x) = 0 (x in m_l), the maximal fibre weight (integer program, scipy milp) is
+| nu | s = 0.1 | 0.2 | 0.3 | 0.4 | 0.5 |
+|---|---|---|---|---|---|
+| 1 | equal to (1 - s^3) | equal | equal | equal | equal |
+| 2 | 0.998002 vs 0.998001 | 0.984128 vs 0.984064 | 0.947458 vs 0.946729 | 0.880192 vs 0.876096 | 0.781250 vs 0.765625 |
+| 3 | exceeds | exceeds | exceeds | exceeds | 0.710938 vs 0.669922 |
+So the affine structure of the entries (zero second differences across different triples) must be used.
+
+### 373.3 True fibres (experiments/s41/r1510_fibre2.py, r1510_pure.c)
+| sample | max ratio fibre weight / (1 - s^3)^nu |
+|---|---|
+| 4000 random fibres with R of size 0-3 (Python), nu = 2, 3 | 0.9991, 0.9887, 0.9632, 0.9388 at s = 0.1, 0.25, 0.4, 0.5 |
+| 2,000,000 random pure fibres, nu = 2 (C) | 0.9991, 0.9938, 0.9818, 0.9632, 0.9388 at s = 0.1, ..., 0.5 |
+| 100,000 random pure fibres, nu = 3 | at most 0.943 |
+| nu = 1 | exactly 1 (tight, as in R552) |
+
+### 373.4 Referee self-criticism
+1. Random sampling of (H, q) is not adversarial; for nu = 3 the sampled ratios are far from 1 and say little. An exhaustive search over q for each H at nu = 2 (2^15 constants) is feasible and should be done.
+2. C1407 is a statement for all nu; a proof needs a tensorization or an induction on nu that uses the affine structure.
+3. The general-j case is untouched.

@@ -1697,3 +1697,6 @@ Enumerating all subsets of up to 40 monomials to find maximum disjoint families 
 
 ## F268 (round 1509): canonical multi-deletion for the j = 1 product bound
 Deleting the smallest vertex of every contained family monomial is injective and removes all family monomials in 3330 structured tests, but in 3 cases the image is again a zero configuration (the flips of several deletions cancel). The map needs a correction rule before it can prove C1406.
+
+## F269 (round 1510): Deletion-Lemma-only fibre relaxation
+Maximizing the fibre weight subject only to the Deletion Lemma constraints exceeds (1 - s^3)^nu for nu = 2, 3 at every s in [0.1, 0.5] (0.78125 versus 0.765625 at nu = 2, s = 1/2). The proof of the product bound must use the affine dependence of the entries on S.
