@@ -16634,3 +16634,25 @@ The off-block bits of R629 leak through the second apex (F331). C1463 asks for a
 2. The s = 6 check uses |L| = |R| = 4 only, where each completion set is small.
 3. No progress beyond identifying the leakage for s = 6; general s remains open.
 
+
+
+## Section 457 (round 1592, item 101 round 8/10): apex-pair bits for the 6-clique flattening (R634); global dual conditions (F332); C1464
+
+Status: PENDING AUDIT.
+
+### 457.1 Lemma APEX-PAIR (proved)
+Parts: L = A1 u B u A2, R = C u D u E; rows (a,c) in A1 x C, columns (b,d) in B x D; apex pairs (x, g) with x in L - {a,b}, g in R - {c,d}. The edges of an entry are ad (A1 x D), a g, b c (B x C), b g, x c, x d, x g. An edge x0 g0 with x0 in A2, g0 in E can only be x g with (x, g) = (x0, g0). Expanding det[h_j(e_i)] (R633) along the row of x g, the coefficient of h1(x0 g0) is the cofactor det[h_j(e_i)] over e in (ad, a g0, bc, b g0, x0 c, x0 d) and j = 2, ..., 7. Hence
+  W_(x0 g0)[(ac),(bd)] = G_L[a,b] G_R[c,d] G_L[a,x0] G_L[b,x0] G_R[c,g0] G_R[d,g0] cofactor.
+Exact check (experiments/s41/r1592_apexpair.py): 5 instances with L = {a, b, x0, x1}, R = {c, d, g0, g1}; for (x0,g0), (x1,g1), (x0,g1) the change of the z_ac z_bd coefficient of D_h1 ... D_h7 P (full 6-clique parity, finite differences) under toggling h1(x g) equals the formula; 15 toggles, no failure.
+
+### 457.2 Dual conditions and F332
+With h2, ..., h7 and all h1-bits outside A2 x E fixed, F6 = F0 + sum over (x0, g0) of h1(x0 g0) W_(x0 g0), and AFFINE-EXP-MOMENT gives E 2^(-rank F6) <= P_(x,y)(x^T W_(x0 g0) y = 0 for all (x0, g0)). Each condition involves all rows and columns (F332), so the factorizations of R612/R613 (s = 4) and R629 (s = 5) do not apply.
+
+### 457.3 C1464
+C1464: P(x^T W_(x0 g0) y = 0 for all (x0, g0) in A2 x E) <= exp(-c m^2) (probability over x, y and the remaining randomness). With C1464, degree-9 SPARSE-VDC (|bias|^128 <= E 2^(-rank/2)) would give the 6-clique parity bound exp(-c n^2).
+
+### 457.4 Referee self-criticism
+1. R634 is a precise but easy support computation; the real difficulty is C1464.
+2. The check uses the smallest configuration (|A2| = |E| = 2) and a single row/column pair.
+3. The other apex classes (x in A1 or B, g in C or D) contribute to F0 and are ignored by this choice of bits; a smarter choice may give factorizable conditions.
+

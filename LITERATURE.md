@@ -1071,3 +1071,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1590: no new external references.
 
 - Round 1591: the fact that the permanent and the determinant agree over fields of characteristic 2 is standard.
+
+- Round 1592: no new external references.

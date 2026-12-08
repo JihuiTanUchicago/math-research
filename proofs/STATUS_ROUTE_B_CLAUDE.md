@@ -3827,3 +3827,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1590 (topic check): item 101 (b) is complete modulo audit: the 5-clique parity bound exp(-c n^2) now has a self-contained proof with all S-masks and the planted version (proofs/S5_CHAIN_CLAUDE.md, R632), with the same external dependencies as the s = 4 proof.
 
 - Round 1591 (topic check): item 101 (b2). The flattening for general s is a sum over apex completions of determinants over F2 (R633); for s = 6 the second apex makes the off-block bits leak into neighbouring rows (F331), so the s = 5 strategy needs a new factorization for s >= 6.
+
+- Round 1592 (topic check): item 101 (b2). For s = 6 the bits on the apex part give a clean affine family (R634) but global dual conditions (F332); C1464 is the remaining step for the 6-clique parity.
