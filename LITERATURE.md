@@ -925,3 +925,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1517: dimension of the solution space of the Sylvester equation BX = XA in terms of common eigenvalues and Jordan blocks (classical; e.g. F. R. Gantmacher, The Theory of Matrices, Vol. 1, Chapter VIII).
 
 - Round 1518: no new external references (random symmetric matrices over F2 are only tested numerically here).
+
+- Round 1519: no new external references (the subspace bound is the standard pivot argument for product measures).

@@ -13887,3 +13887,42 @@ Scope: Sections 369 to 378 read completely (R549 to R557, F265 to F272, C1406, C
 (4) MINOR: the count 384 of 371.1 comes from two scripts (36 + 348). Author scripts r1506_bad.py, r1507_e3.py, r1508_delinj.py, r1508_dense.py, r1509_canon.py, r1510_fibre.py re-run: outputs agree with the text. Not reproduced: 369.1 (rule table), 373.3 (random fibres), 375.2 and 375.3 (hill climbing).
 Advice to the research session: mark C1407 and C1409 as refuted for general nu (true for nu <= 2), and do not build item 94 on "null bias controlled by C1409"; for triangle parity the null bias should be bounded directly (R559 type rank statements), not through nu. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 117). Second AI audit: ERROR found (C1409, C1407 for general nu); proved lemmas and the nu <= 2 computations: no gap found.
 Second unit of run 117: Section 379 (R558 JUNTA-VDC) read completely; no gap found; two annotations (379.2, 379.3): complete argument for the heterogeneous R544 by monotone coupling, constant 4 instead of 16, and the remark that c = 1 removes the null-bias term, so item 94 does not depend on C1409. Lemma 380.2 (LOW-RANK-CUBIC) rechecked by hand only. Second AI audit of Section 379: no gap found (conditional on R503, R514, R526, R544 as quoted).
+
+## Section 383 (round 1519, item 94 round 5/10): unconditional planted bound for triangle parity: a second biased van der Corput step turns the bias of D_h t into the probability that a random sparse vector lies in a subspace, which is at most (1 - pi_0)^rank; a star of rank |N_h(v)| - 1 suffices, giving adv(t) <= (1 - pi_0)^(-1/4) (1 - s + s (1 - pi_0)^(1/2))^((n - 2k - 1)/2) (R562, TRI-UNCOND; supersedes TRI-PLANT and C1411)
+
+Status: PENDING AUDIT.
+
+### 383.1 Setting
+Triangle parity t, product planted model with p = e^(-2), clique size k. s = 2p(1 - p) = 0.2340, p_* = p^2/(p^2 + (1 - p)^2) = 0.02391, pi_0 = 2 p_* (1 - p_*) = 0.04668. By R514 and R558 with c = 1 (G = E_K g_K - 1 exactly), adv(t) = |E[(-1)^t G]|/2 and
+  (E[(-1)^t G])^2 <= E_h E_(K,K') E_(mu_h)|phi| beta_(h,K,K') <= 4 E_h E_(K,K') beta_(h,K,K'),
+where J = edges meeting K cup K' (g_K depends only on edges meeting K, since a triangle changed by adding E(K) has two vertices in K), and beta = max over x_J of |E_(mu_h)[(-1)^(D_h t) | x_J]|. Let V' = V - (K cup K'), n' = |V'| >= n - 2k, F = edges inside V'. After fixing x_J, D_h t is a quadratic form on F with alternating matrix M_h[V'] (the cherry matrix of V': entry h_bc at (ab, ac)) plus a linear part.
+
+### 383.2 Lemma VDC2 (proved)
+Let nu be the product measure mu_h on F (coordinate bias 1/2 on R = supp h, p_* elsewhere) and Q = x^T M x/2 + linear (M = M_h[V']). By the biased van der Corput identity (R511 (ii), valid coordinatewise), |E_nu[(-1)^Q]|^2 = E_(h') E_(nu_(h'))[(-1)^(D_(h') Q)] with h'_i ~ Bernoulli(2 pi_i (1 - pi_i)) independent (1/2 on R, pi_0 off R) and nu_(h') uniform on supp h' and Bernoulli(pi_i^2/(pi_i^2 + (1 - pi_i)^2)) elsewhere. D_(h') Q(x) = (M h') . x + const. On R the conditional bias is 1/2 whether or not h'_i = 1, so E_(nu_(h'))[(-1)^(D_(h') Q)] = 0 unless (M h')_i = 0 for all i in R. Hence
+  |E_nu[(-1)^Q]|^2 <= P_(h')((M h')_R = 0).
+
+### 383.3 Lemma SUBSPACE (proved)
+If X has independent coordinates with P(X_i = 1) = pi_i in [pi_0, 1 - pi_0] and W is an affine subspace of codimension d, then P(X in W) <= (1 - pi_0)^d. Proof: write W = {x : x_I = A x_(I^c) + b} with |I| = d pivot coordinates; conditioning on x_(I^c) fixes the required x_I, which has probability at most prod_(i in I) max(pi_i, 1 - pi_i) <= (1 - pi_0)^d.
+Applied to W = {h' : (M h')_R = 0} (codimension rank(M[R, F])): beta^2 <= (1 - pi_0)^(rank M[R,F]).
+
+### 383.4 Lemma STAR (proved)
+For v in V', the rows (va) with h_va = 1 belong to R, and their restriction to the columns {ac : c in N_h(v) cap V'} is the vertex-edge incidence matrix of the complete graph on N_h(v) cap V' (row va has a 1 at ac exactly when h_vc = 1), whose F2-rank is d - 1 with d = |N_h(v) cap V'|. So rank M[R, F] >= d - 1, d ~ Bin(n' - 1, s).
+
+### 383.5 Theorem TRI-UNCOND (proved, pending audit of R511, R514, R526, R558)
+  adv(t) <= (E beta)^(1/2) <= ( E (1 - pi_0)^((d - 1)/2) )^(1/2) = (1 - pi_0)^(-1/4) (1 - s + s (1 - pi_0)^(1/2))^((n' - 1)/2),
+using the binomial generating function. Numerically 1 - s + s (1 - pi_0)^(1/2) = 0.994472, so adv(t) <= 1.012 exp(-0.00277 (n - 2k - 1)). adv(t) <= 0.1 once n - 2k >= 828, and <= 0.01 once n - 2k >= 1659, for every clique size k (in particular every k = n^delta, delta < 1).
+This removes the dependence on C1411 (R560) and on any rank statement for the full derivative matrix.
+
+### 383.6 Check (experiments/s41/r1519_vdc2.py)
+| n | |R| | rank M[R, :] | |N_h(0)| | rank of star rows | empirical P((M h')_R = 0) | bound (1 - pi_0)^rank |
+|---|---|---|---|---|---|---|
+| 12 | 18 | 17 | 3 | 3 | 0.00013 | 0.444 |
+| 16 | 28 | 27 | 3 | 3 | 0.00140 | 0.275 |
+| 24 | 66 | 65 | 7 | 7 | not sampled | |
+| 40 | 159 | 158 | 11 | 11 | not sampled | |
+The star bound d - 1 is far from the true rank (|R| - 1 in all samples), so the constants can be improved greatly by a better rank bound for M[R, F].
+
+### 383.7 Referee self-criticism
+1. The theorem rests on R511, R514, R526 and R558, all pending audit; the new steps (VDC2, SUBSPACE, STAR) are short and should be audited together.
+2. The rate exp(-0.00277 n) is weak because only a star is used; rank M[R, F] = |R| - 1 in all samples would give rate exp(-c n^2).
+3. Triangle parity is one cubic; the same method applies to any cubic whose derivative matrices restricted to supp h have a large explicit nonsingular structure, which is the natural next target.

@@ -1724,3 +1724,6 @@ Witness-pair (induced matching) constructions for rank(D_h t) give only rank >= 
 
 ## F273 (round 1518): elementary rank bounds for the triangle-parity derivative
 Independent sets and induced matchings in G_h (density s constant) have size Theta(log n), so block constructions (R561) give rank(D_h t) of order n log n, below the 2 k n = 2 n^(1 + delta) needed in TRI-PLANT. A random-matrix input (C1411) is required.
+
+## Note (round 1519)
+The rank-of-full-derivative route (C1411, R560) is superseded: a second van der Corput step only needs the rank of the rows of M_h in supp h, for which an explicit star gives a linear bound.

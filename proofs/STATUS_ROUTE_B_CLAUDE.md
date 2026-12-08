@@ -3681,3 +3681,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1517 (topic check): cubic case of C1373 (k = n^delta). For triangle parity the planted advantage is now bounded explicitly (R560) once n is a few hundred, conditional only on a random-matrix deficiency statement C1411.
 
 - Round 1518 (topic check): cubic case of C1373 (k = n^delta). The planted bound for triangle parity now rests only on a random-matrix deficiency statement C1411, strongly supported numerically; elementary rank bounds are too weak (F273).
+
+- Round 1519 (topic check): cubic case of C1373 (k = n^delta). R562 gives the first unconditional planted bound for a cubic statistic (triangle parity), adv <= 1.012 exp(-0.00277 (n - 2k - 1)), pending audit of the van der Corput lemmas. The method should extend to all cubics with a structure statement for the rows of the derivative matrix in supp h.
