@@ -1627,3 +1627,6 @@ In the exact subset form of R528, D_j(U) >= 0 fails in 6275 of 6554 tested 6-ver
 
 
 ## Note (round 1487): no F-entry. Section 348.
+
+
+## Note (round 1488): no F-entry; compensation by P2 alone (rank-stable edge deletions) does not suffice (fails in 53766 cases at N = 6), so C1394 uses P1. Section 349.

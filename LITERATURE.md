@@ -863,3 +863,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1486: standard substitution q = t/(1+t) for certifying nonnegativity of Bernstein-type polynomials on [0,1].
 
 - Round 1487: no new references.
+
+- Round 1488: no new references.

@@ -3617,3 +3617,6 @@ Topic check: R529 turns the averaged recursion into a polynomial in t = q/(1-q) 
 
 ## Round 1487 (item 91, round 3/10)
 Topic check: R530 verifies the q-free certificate C1393 on every labelled graph with 7 vertices by a compiled exhaustive search, which proves the p-biased rank-bias bound C1376 for all quadratic forms of interaction order at most 7. A conceptual proof of C1393 for all orders is the remaining quadratic step.
+
+## Round 1488 (item 91, round 4/10)
+Topic check: R531 proves a closed form of the certificate as P1 + P2 - N_bad with three explicit counts of rank events, and finds that the 4-drop configurations N_bad are always dominated by the rank-stable extensions P1 alone. The quadratic chain now rests on the injection statement C1394.
