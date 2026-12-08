@@ -15344,3 +15344,34 @@ Let k = n^delta, 0 < delta < 1/2, eps > 0, and let P have degree <= 3 with cubic
 2. The amendment of R592 shows that the earlier statement was incomplete; the rank-weight corollary is unaffected, but general uses of PIVOT-BIAS must carry the 2^(-s) factor.
 3. Dense cubics (coordinate degree above n^(1/2 - delta)) remain open except for the explicit families; this is where the inheritance core is still needed.
 
+
+
+## Section 421 (round 1556, item 98 round 2/10): private pivots give t of order w/Delta and planted loss C(k,2); the cubic case of C1373 holds for primal degree up to n^(2 - 4 delta - eps) (R599, PRIVATE-RANK and PRIVATE-PIVOT; F296)
+
+Status: PENDING AUDIT.
+
+### 421.1 Lemma PRIVATE-RANK (proved)
+Let a_1, ..., a_m be pivots pairwise non-adjacent in the primal graph G (so no cubic monomial contains two pivots) and P_i = N(a_i) minus the union of N(a_j), j != i (the private part). For c in F2^m, the principal submatrix of M_c = sum_i c_i C_(a_i) on U_c = union over i in c of P_i is block diagonal with blocks C_(a_i)[P_i, P_i]: an entry C_(a_l)(u, v) is nonzero only if u, v are in N(a_l), and u in P_i forces l = i, v in P_j forces l = j. Hence rank M_c >= sum_(i in c) rank C_(a_i)[P_i, P_i], and if each block is nonzero (a witness monomial {a_i, u_i, v_i} with u_i, v_i in P_i), rank M_c >= 2|c|.
+
+### 421.2 Theorem PRIVATE-PIVOT (proved)
+Let P have degree <= 3, cubic primal graph G of maximum degree Delta, and w non-isolated coordinates. For each non-isolated a fix a witness monomial {a, u_a, v_a}. Choose a random set A, each coordinate with probability alpha, and call a in A good if no other element of A lies in Z_a = (N(a) cup N(u_a) cup N(v_a)) - {a} (|Z_a| <= 3 Delta). Then P(a good) >= alpha (1 - alpha)^(3 Delta), so some A has at least w alpha (1 - alpha)^(3 Delta) good pivots; with alpha = 1/(3 Delta) this is >= w/(3 e Delta) (1 - o(1)). Keep only the good pivots G0 (removing pivots only enlarges private parts and keeps non-adjacency): each a in G0 is non-adjacent to the other pivots and u_a, v_a are private, so PRIVATE-RANK gives rank M_c >= 2|c|, and the amended PIVOT-BIAS (Section 420.1) gives
+  |bias_p P| <= (1 - q^3/4)^t,   t = |G0| >= w/(3 e Delta) (1 - o(1)).
+Planted. A pivot a survives the substitution x_(E(K)) = 1 if its witness triple {a, u_a, v_a} avoids E(K): its block still contains the witness entry and privacy is unchanged. The witness triples of different good pivots are disjoint (pivots are distinct and u_a, v_a are private to a), so each coordinate of E(K) destroys at most one pivot: E_K |bias P_K| <= (1 - q^3/4)^(t - C(k,2)).
+
+### 421.3 Corollary (cubic case of C1373 up to primal degree n^(2 - 4 delta - eps))
+If w <= N/k^(2 + eps), LOCAL-QUAD (R598) gives adv <= k^(-eps) + eps_2(n). Otherwise t >= N/(3 e k^(2 + eps) Delta)(1 - o(1)), which exceeds 2 C(k,2) and tends to infinity when Delta <= n^(2 - 4 delta - eps)/C; then adv(P) <= (1 - q^3/4)^(t/2) -> 0. For delta < 1/4 the threshold exceeds n, so every cubic whose coordinates have degree <= n^(1 + gamma) (gamma < 1 - 4 delta) is covered; triangle parity (Delta = 2(n - 2)) is a special case (already known from R575).
+
+### 421.4 Exact check (experiments/s41/r1556_private.py; best of 200 random pivot sets of density 0.15)
+| N | monomials | Delta | |G0| | rank M_c >= 2|c| for all c | p | exact |bias| | (1 - q^3/4)^|G0| |
+|---|---|---|---|---|---|---|---|
+| 16 | 10 | 9 | 2 | yes | 0.135 / 0.45 | 0.95771 / 0.34025 | 0.99011 / 0.66872 |
+| 18 | 14 | 9 | 2 | yes | 0.135 / 0.45 | 0.94340 / 0.24200 | 0.99011 / 0.66872 |
+| 20 | 16 | 9 | 2 | yes | 0.135 / 0.45 | 0.93496 / 0.18552 | 0.99011 / 0.66872 |
+| 20 | 24 | 10 | 3 | yes | 0.135 / 0.45 | 0.91099 / 0.12671 | 0.98520 / 0.54684 |
+0 violations.
+
+### 421.5 Referee self-criticism
+1. The rate is still (1 - q^3/4)^t with t of order w/Delta; for triangle parity this gives exp(-Omega(n)), weaker than TRI-QUAD's exp(-Omega(n^2)).
+2. Very dense cubics (Delta of order N) are untouched (F296); the remaining cubic case of C1373 is exactly this regime.
+3. The small checks validate the rank-weight structure and the bias bound but do not test the planted-loss argument, which relies on the disjointness of witness triples.
+

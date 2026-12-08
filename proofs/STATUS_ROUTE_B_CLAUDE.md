@@ -3755,3 +3755,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1554 (topic check): item 97 closed. Every route to the cubic case of C1373 now ends in the same inheritance core (C1417 null half, C1436, C1437), proved for pivot sums and rank-weight cubics; degree n^(c delta) stays blocked by F275/F285.
 
 - Round 1555 (topic check): cubic case of C1373. All polynomials of degree <= 3 whose cubic part has coordinate degree <= n^(1/2 - delta - eps) now have vanishing planted advantage (R598), by 3-separated pivots plus a local-quadratic fibre argument. The open cubic case is restricted to dense cubics, where the inheritance core is still needed.
+
+- Round 1556 (topic check): cubic case of C1373. Private pivots raise the coordinate-degree threshold to n^(2 - 4 delta - eps) with planted loss only C(k,2) (R599), so all moderately dense cubics are now settled unconditionally (pending audit). Only very dense cubics, where a coordinate meets a constant fraction of all monomials, remain.

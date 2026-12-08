@@ -999,3 +999,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1554: pequalnp-proofs recheck: FETCH_HEAD = 4db4bf951404b36631eab8311508cfb712268273, identical to 4db4bf9; nothing new. Next recheck in round 1564.
 
 - Round 1555: no new external references.
+
+- Round 1556: no new external references (the random choice with (1 - alpha)^(3 Delta) is the standard independent-set style first-moment argument).
