@@ -3897,3 +3897,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1625 (topic check): item 105 (a). The audit gap is closed for s = 7 by one more nesting level (R666, pending audit); the next rounds attempt the general recursion C1479 for r >= 3, which would complete C1420 for every s.
 
 - Round 1626 (topic check): item 105 (a). The missing lemma of audit run 131 is now claimed for every nesting depth (R667, induction with base s = 6 and the s = 7 step of R666); C1420 in full is again a pending-audit claim, now resting on SGEN Sections 16-17 and on R574 in general degree, which the auditor singles out as needing a human expert.
+
+- Round 1627 (topic check): item 105 (b). The common root of every clique result, SPARSE-VDC in general degree, is now written as a short self-contained document with every inequality checked exactly for D up to 5; together with SGEN Sections 16-17 it is what an auditor needs to settle C1420 in the multipartite route.

@@ -17708,3 +17708,28 @@ SGEN Section 17: NRP(d) by induction on the number d = s - 4 of apex parts. The 
 2. The claim again covers every s; the lesson of audit run 131 is that such a claim must stay pending until the new sections are audited, and this report states it that way.
 3. R574 in general degree, which every s depends on, has never been audited line by line; it is now the main external dependency.
 
+
+
+## Section 492 (round 1627, item 105 round 3/10): SPARSE-VDC in general degree (R668)
+
+Status: PENDING AUDIT.
+
+### 492.1 Audit check
+No new audit findings since run 131.
+
+### 492.2 Document
+proofs/SPARSE_VDC_CLAUDE.md: Theorem (null and planted), coupling (COUPLING-D), Jensen, the uniform van der Corput tower, the bias of quadratic forms, identification of the matrix with M[S,S], assembly, and how the clique proofs use it.
+
+### 492.3 Check (experiments/s41/r1627_sparsevdc.py)
+| D | N | polynomials | p values | cases | chain violations |
+|---|---|---|---|---|---|
+| 3 | 6 | 12 | 1/2, 1/4, 1/8 | 36 | 0 |
+| 4 | 6 | 8 | same | 24 | 0 |
+| 5 | 5 | 6 | same | 18 | 0 |
+Coupling identity exact in all 78 cases; |bias(Q)| in {0, 2^(-rank/2)} for every derivative; maximum ratio of the ends of the chain 0.9465.
+
+### 492.4 Referee self-criticism
+1. The document restates audited material; its value is only that the general-degree argument is in one place with no hidden degree-dependent step.
+2. Exact checks stop at D = 5, far below the degrees C(s,2) used for s >= 4 in the multipartite route (D = 6, 10, 15, ...); the proof has no step that depends on D, but this is a reading, not a check.
+3. The planted version is stated but the new script checks only the null version (the planted form was checked in run 119).
+

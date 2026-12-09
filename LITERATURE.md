@@ -1141,3 +1141,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1625: no new external references.
 
 - Round 1626: no new external references.
+
+- Round 1627: the van der Corput (Cauchy-Schwarz differencing) inequality and the classification of quadratic forms over F2 are standard and are proved inline in proofs/SPARSE_VDC_CLAUDE.md.
