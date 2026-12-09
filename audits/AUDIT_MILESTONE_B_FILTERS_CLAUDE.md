@@ -5966,3 +5966,97 @@ Command: python3 audits/scripts/audit_r1662_r1667.py (4 s). Output:
 Verdict: R703, R704, R705, R708 (i) (ii), R709 (i) (ii): second AI audit: no gap found. F354: second AI audit:
 OPEN GAP in the conclusion (C1493b is not refuted by the example; it is equivalent to C1493c and C1493d).
 C1493c/d, C1494, C1495, C1496 remain conjectures. Not an independent human review.
+
+
+## Audit pass, run 139 (2026-12-09): Sections 530, 531 (R706, R707) and 534 to 542 (R710 to R717)
+
+Audited commit of the proof file: 2e3428b (last non-auditor commit touching it). Scope: the statements are in
+the sections, the proofs in the registry rows R706, R707, R710 to R717; both were read completely. Section 543
+(R718, added during this run) was not read.
+
+### Findings by result
+
+- R706 (i) closed form T(e(lt x_S/2^(j+1))) = sum of E_(S union U): OK. Each step rederived: lift formula
+  (1 - prod(1 - 2 x_i))/2; degree |V| + k - 1 of x_V/2^k; odd multiples of a top monomial have the same T mod 2.
+- R706 (ii) pair identification: OK; the section calls the argument a sketch (530.4 item 1). A complete proof by
+  inspection of the three pairings is written in the auditor note after Section 531. No hypothesis is missing
+  (S and L1 disjoint is used).
+- R706 (iii): OK (additivity of T, of lt P3 in P3).
+- R707 (i) equivariance, multilinearity: OK. (ii) vanishing on (ker l)^4: OK; the two implicit facts (monomial
+  basis of non-classical cubics; lower monomials times y_1 stay of degree <= 3) hold. (iii) partition rank <= 4:
+  OK, explicit F_i tested.
+- R710 (i) Fourier form: OK. (ii) monotonicity and normal form: OK; the reduction was written out with an explicit
+  projection and tested. (iii) affine lemma: OK (valid for rectangular matrices and any linear family).
+  (iv) weak step: conclusion OK, wording MINOR: 'pivot and (iii)' does not work as stated, since the Schur
+  complement P + c c^T is quadratic in lambda_1; the principal block P is affine and rank N >= rank P suffices.
+  (v) data: counts are of unordered tuples (MINOR); not re-run with the author's scripts, but the same statement
+  was tested exhaustively in run 138 (part F) and again here through the normal form.
+- R711 (i): OK. (ii) example: reproduced (27). (iii) coordinate rules: NOT audited.
+- R712 (i) parity: OK. (ii) spectrum at d = 3: reproduced exactly. (iii) tensor form: OK. (iv) value 2/9 at
+  d = 3 reproduced; 0.2319 at d = 4 not re-run.
+- R713 (i), (ii), (iii): reproduced exactly with independent C code (all 2^24 forms, 18 s): no form above 81;
+  spectrum identical; the 840 maximizers coincide as a set with the GL(4, F2) orbit of x o z computed separately
+  in Python (and 28 at d = 3). With R710 (ii) this is C1496 for rank D <= 4; the statement is computer-assisted
+  and now has two implementations. (iv) F4 counts: NOT audited.
+- R714: one-flip drops at d = 3 reproduced ({0, 4, 6, 8}); d = 4, 5 NOT audited. Hill climbing at d = 5
+  (3000 starts) reached 243 once and 207 three times, nothing in between: consistent with C1499, no proof.
+- R715: the F3 example reproduced (|Z| = 153 > 125; diagonal 125). F4, F5 counts NOT audited.
+- R716 (i) Abel summation: OK (sum over t = 0..d; MINOR). (ii): OK.
+- R717 (i): reproduced (dominance in all forms at d = 3, 4). (ii) t = 1 lemma: OK, every step checked; the
+  structure M_x = x v^T, v.x = 1 confirmed on 805 rank-one fibres; R1 independent in every form at d <= 4.
+- Hostile tests of the open conjectures: no violation of C1496 or C1500 in 2,000,000 (d = 5) and 300,000 (d = 6)
+  random forms nor along hill climbs on |Z| and on N_t. At d = 5 the climbs on N_t reach the bound exactly
+  (6, 16, 26), so C1500 is tight at every level there; at d = 6 random starts stay far below (5 of 22, 23 of 42,
+  46 of 57), which says the search is weak there, not that the bound has slack.
+
+### Tests
+
+Build and run: gcc -O2 -o audit_diag audits/scripts/audit_r1669_r1676_diag.c; ./audit_diag 3 0; ./audit_diag 4 0 > d4.txt
+(18 s); ./audit_diag 5 1 2000000 7; ./audit_diag 6 1 300000 11; ./audit_diag 5 2 3000 3; ./audit_diag 6 2 400 5;
+./audit_diag 7 2 60 9; ./audit_diag 5 1t 1500 t (t = 1, 2, 3); ./audit_diag 6 1t 200 t (t = 2, 3, 4);
+python3 audits/scripts/audit_r1669_r1676_diag.py d4.txt (5 s); python3 audits/scripts/audit_r1665_r1666_slice.py (1 s).
+
+Output (d = 3 and d = 4 exhaustive):
+
+    d=3 mode=0 forms=512  violations(|Z|>3^d)=0  dominance failures=0  R1 dependent=0  max|R1|=3  max|Z|=27 (3^d=27)
+    spectrum: 15:8 17:84 19:168 21:140 23:84 27:28
+    d=4 mode=0 forms=16777216  violations(|Z|>3^d)=0  dominance failures=0  R1 dependent=0  max|R1|=4  max|Z|=81 (3^d=81)
+    spectrum: 31:336 33:10080 35:110880 37:811440 39:1990800 41:3040632 43:3252480 45:2632680 47:1935360 49:1303960 51:672000 53:473760 55:220080 57:187320 59:50400 61:30408 63:25200 65:15120 69:13440 81:840
+
+Summary lines of the sampling and climbing runs (spectra omitted):
+
+    d=5 mode=1 forms=2000000  violations(|Z|>3^d)=0  dominance failures=0  R1 dependent=0  max|R1|=2  max|Z|=167 (3^d=243)
+    d=6 mode=1 forms=300000  violations(|Z|>3^d)=0  dominance failures=0  R1 dependent=0  max|R1|=0  max|Z|=269 (3^d=729)
+    d=5 mode=2 forms=3000  violations(|Z|>3^d)=0  dominance failures=0  R1 dependent=0  max|R1|=5  max|Z|=243 (3^d=243)
+        (top of the spectrum: ... 191:3 195:4 203:1 207:3 243:1)
+    d=6 mode=2 forms=400  violations(|Z|>3^d)=0  dominance failures=0  R1 dependent=0  max|R1|=1  max|Z|=361 (3^d=729)
+    d=7 mode=2 forms=60  violations(|Z|>3^d)=0  dominance failures=0  R1 dependent=0  max|R1|=0  max|Z|=563 (3^d=2187)
+    d=5 mode=11: max N_t reached = 6, bound 6;  mode=12: 16, bound 16;  mode=13: 26, bound 26   (0 dominance failures)
+    d=6 mode=12: max N_t reached = 5, bound 22; mode=13: 23, bound 42; mode=14: 46, bound 57   (0 dominance failures)
+
+Output of audit_r1669_r1676_diag.py:
+
+    A: R711 (ii) example |Z| = 27 (27 expected)
+    B: d = 3 orbit size 28 maximizers 28 equal True
+    B: d = 4 orbit size 840 maximizers 840 equal True
+    C: reduction R710 (ii): 1383 random maps, failures of [normal form, Pr_B <= Pr_U <= Pr_normal <= (3/4)^d]: 0; equality Pr_B = (3/4)^d in 153
+    D: affine lemma R710 (iii): 4000 random (family, A), violations 0
+    E: Fourier form R710 (i): 300 random maps, mismatches 0
+    F: t = 1 lemma R717 (ii): rank-one fibres seen 805, failures of [M_x = x v^T, v.x = 1, R1 independent]: 0
+    G: F3 example of R715: |Z| = 153 (153 claimed; 5^3 = 125)
+    G: F3 diagonal |Z| = 125
+    H: max Pr[(X_k, Z_k) = (1,1)] at d = 3: 2/9 = 0.2222222222222222 ; one-flip drops from maximizers: [0, 4, 6, 8]
+    I: Abel summation identity of R716 (i) (sum over t = 0..d): mismatches 0
+
+Output of audit_r1665_r1666_slice.py:
+
+    A: R706 (i), N = 4: all S, j, all nonzero l; entries 7350, mismatches 0
+    A: R706 (i), N = 5: all S, j, all nonzero l; entries 9300, mismatches 0
+    B: R707 (ii), N = 4: quadruples in (ker l)^4 tested 18900, nonzero or non-constant 0; control: nonzero values with one direction outside ker l: 564
+    B: R707 (ii), N = 5: quadruples in (ker l)^4 tested 27900, nonzero or non-constant 0; control: nonzero values with one direction outside ker l: 689
+    C: R707 (i) equivariance, N = 4: 1800 tests, mismatches 0
+    C: R707 (iii) T = sum_i l(h_i) F_i (explicit F_i), N = 4: 1800 tests, mismatches 0
+
+Verdict: R706, R707, R710 (i) to (iv), R711 (i) (ii), R712 (i) to (iii), R713 (i) to (iii), R716 (i) (ii),
+R717 (i) (ii): second AI audit: no gap found (three MINOR wording notes; one sketch completed). C1493d, C1496
+beyond rank D <= 4, C1497, C1498, C1499, C1500 for t >= 2 remain conjectures. Not an independent human review.
