@@ -1252,3 +1252,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1733: no new literature.
 - Round 1734: no new literature; pequalnp repository unchanged (4db4bf9).
 - Round 1735: no new literature.
+- Round 1736: no new literature.

@@ -20272,3 +20272,21 @@ A: some fibre on a cycle; B: rank-2 fibre on a shortest cycle; C: successor-imag
 1. Rules A and B coincide with "any single repair" in the data; this says where to modify, not how.
 2. The d = 5 forms come from one hill-climbing run (possible near-duplicates).
 3. Two-modification forms were not analysed.
+
+
+## 604. Round 1736: the repairing shifts (R776)
+
+### 604.1 Lemma
+p -> x implies p = M_x p in im M_x; for rank 2, im M_x = {0, x, p, x + p}.
+
+### 604.2 Data (r1736_shift.c), single-repair forms
+| d | forms | target 0 | target p | target x + p | rank-1 repair |
+|---|---|---|---|---|---|
+| 3 | 56 | 56 | 56 | 0 | 0 |
+| 4 | 52080 | 52080 | 52080 | 40320 | 0 |
+| 5 | 73 | 73 | 73 | 21 | 0 |
+
+### 604.3 Referee self-criticism
+1. "Some rank-2 fibre on a shortest cycle" is existential; no rule selects the fibre.
+2. Two-repair forms are not covered.
+3. The d = 5 forms come from one hill-climbing run.

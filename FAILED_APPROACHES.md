@@ -2116,3 +2116,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1733: no new F-entry.
 - Round 1734: no new F-entry. Note: hill climbing on the corank found no cyclic form at d = 6 in 200 x 800 steps; lifting known cyclic forms is the next design.
 - Round 1735: F382. The repair rule "modify a rank-2 fibre on a shortest cycle with a shift c such that x + c lies in the image of the successor" never repairs a cyclic form (0 of 56, 0 of 55440, 0 of 200 at d = 3, 4, 5), although a repair at a rank-2 fibre on a shortest cycle exists whenever any single repair exists.
+- Round 1736: no new F-entry. Note: retargeting to x + p is not a universal repair (0 of 56 at d = 3).
