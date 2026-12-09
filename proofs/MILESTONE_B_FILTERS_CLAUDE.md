@@ -18222,3 +18222,27 @@ Non-classical cubic phases over F2 are e(C/2 + Q/4 + L/8) with C a classical cub
 1. The non-classical inverse theorem is used only to set up C1486; no step of C1485 is proved beyond the linear part.
 2. The energy-increment argument that would turn correlation into a bounded decomposition is not written.
 3. Integer quadratics mod 4 in the edge variables include the clique-count-like statistics, which may be where any real obstruction lives.
+
+
+## 513. Round 1648: integer quadratics mod 4 (R689, C1487)
+
+### 513.1 Third derivative
+For f = i^Q with Q an integer quadratic in bits, Delta_h Delta_g Delta_k f = (-1)^(T_Q(h,g,k)), T_Q(h,g,k) = sum_(e != f) (a_ef mod 2)(h_e g_e k_f + h_e k_e g_f + g_e k_e h_f). So ||i^Q||_(U3)^8 = bias(T_Q).
+
+### 513.2 Large-arank side
+Restriction and planting act on T_Q by coordinate restriction, so R679 (null) and R682, R683 (planted) apply verbatim: every function of Q mod 4 with arank(T_Q) >= A(eps) has advantage <= eps + o(1).
+
+### 513.3 Checks (experiments/s41/r1648_z4quad.py, r1648_z4adv.py)
+
+| check | cases | failures |
+|---|---|---|
+| third derivative = (-1)^(T_Q), all h, g, k, x | 8 random Q, N = 4, 5 | 0 |
+| abs(E i^Q)^8 <= U3^8 | 8 | 0 |
+| p-biased chain with R679, p in {1/4, 1/2} | 16 | 0 |
+
+Exact TV of Q mod 4 at K_5, K_6 (paths of length 2, C(W,2), fixed 3-set, random): 0.000 to 0.459; no conclusion at these sizes (k comparable to n).
+
+### 513.4 Referee self-criticism
+1. The bounded-arank side (C1487) is where the non-classical structure theory is needed and nothing is proved there.
+2. Mixed families (C/2 + Q/4 + L/8 jointly) are not treated.
+3. The small-n TV values are dominated by k being a large fraction of n.
