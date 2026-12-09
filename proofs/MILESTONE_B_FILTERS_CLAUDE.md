@@ -17993,7 +17993,7 @@ For every trilinear form T over F2 and S q-random: E_S 2^(-arank_S(T)) <= 2^(-al
 | check | cases | failures |
 |---|---|---|
 | one-mode lemma, N = 3, 4, q in {0.3, 0.6, 1} | 102 | 0 |
-| monotonicity under restriction | 340 | 0 |
+| monotonicity under restriction, N = 3, 4 (20 random restrictions per form) | about 680 | 0 |
 | theorem, N = 3, 4, 5 incl. diagonal | 129 | 0 |
 
 The bound is loose (exponent smaller than the truth by a factor of about 55 in these cases; the sharp rate is C1459).
