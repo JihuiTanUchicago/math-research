@@ -16756,3 +16756,43 @@ At q = 1 the true cofactor gives the same scaling as K = 1 (R636). At q = 1/2 th
 2. R638 moves the difficulty to the support pattern Supp_u, whose rows are correlated through x, y and the shared G_R masks; C1466 is not obviously easier than C1465 unless PATTERN-DENSE applies directly.
 3. F333 shows that the constant c in C1465 is at most of order q^6; for the end result only existence of c matters, but simulations cannot test the q < 1 regime.
 
+
+
+## Section 461 (round 1596, item 102 round 2/10): COLUMN-PROCESS for the apex tensor (R639); C1467
+
+Status: PENDING AUDIT.
+
+### 461.1 Double linearization
+The cofactor is multilinear in its rows, so expanding along the rows of b g and a g,
+  cof(a,b,c,d,g) = sum over (k,k1) in [6]^2 of h_k(bg) h_k1(ag) omega_(k,k1)(a,b,c,d),
+where omega_(k,k1) is the determinant with row b g replaced by e_k and row a g by e_k1; omega uses only h(ad), h(bc), h(x0c), h(x0d) and does not depend on g. With H_g = (h(ag))_(a in A1) (h(ag) = 0 if ag is not in S) and L_g as in the registry,
+  M_u[b,g] = sum over a of u_a T^x0[a,b,g] = 1(bg in S) sum over k of h_k(bg) (L_g H_g)_(b,k).
+
+### 461.2 Column independence
+Fix the shared family F = (x, y, G_L[A1,B], G_R[C,D], h and S on A1 x D, B x C, x0 x C, x0 x D). Column g of M_u depends only on F and on Y_g = (G_R[C u D, g], h and S on A1 x {g} and B x {g}); the Y_g are independent across g. So, given F, the columns of M_u are independent.
+
+### 461.3 Small ball for one column
+Let V have dimension r <= eps m and s = 2 eps m. Given F and G_R[., g], if rank L_g >= rho m:
+(a) the set Z = {b : (L_g H_g)_b = 0} has size > m - s with probability at most sum over Z of size m - s of 2^(-rank L_g restricted to the rows of Z) <= 2^(H(2 eps) m) 2^(-(rho m - 12 eps m)), since deleting s block rows lowers the rank by at most 6 s;
+(b) if |Z| <= m - s, then given H_g the entries M_u[b,g], b not in Z, are independent and equal 1 with probability q/2 (bg in S with probability q, then <h(bg), w> uniform for w != 0), so by the Odlyzko lemma P(M_u[., g] in V) <= (1 - q/2)^(s - r) = (1 - q/2)^(eps m).
+Hence P(M_u[., g] in V | F) <= P(rank L_g < rho m | F) + 2^((H(2 eps) + 12 eps - rho) m) + (1 - q/2)^(eps m), which is <= 2^(-c1 m) when C1467 holds and eps is small in terms of rho.
+
+### 461.4 Column process and the union over u
+If each of the m independent columns has small-ball probability <= 2^(-c1 m) for subspaces of dimension <= eps m, then rank M_u < eps m forces at least m - eps m columns to fall into the span of their predecessors, which has dimension < eps m, and P(rank M_u < eps m) <= 2^m 2^(-c1 m (m - eps m)). A union over the 2^m vectors u keeps this exp(-c m^2). Since 2^(-arank T) = E_u 2^(-rank M_u) <= 2^((H(delta) - 1) m) + max over heavy u of 2^(-rank M_u), we get arank(T^x0) >= c m outside an exp(-c m^2) event, that is C1465, from
+C1467: for every g and every u with |u| >= delta m, P(rank L_g < rho m | F) <= exp(-c m), outside an exp(-c m^2) event for F.
+
+### 461.5 Checks (experiments/s41/r1596_colproc.py)
+Exact: m = 3, q = 0.7, 20 instances, all 9 entries (b, g): M_u[b,g] computed from the cofactor equals the bilinear form of 461.1 (180 entries, 0 failures).
+Computation (u all ones, p = 1/2, three values of g per instance, two instances):
+| m | q = 1: rank L_g values | mean / m | q = 1/2: mean / m |
+|---|---|---|---|
+| 4 | 3, 10, 0, 0, 2, 3 | 0.75 | 0.00 |
+| 6 | 26, 5, 21, 8, 0, 12 | 2.0 | 0.36 |
+| 8 | 42, 31, 31, 37, 33, 37 | 4.4 | 0.46 |
+At q = 1 the rank approaches the maximum 6 m quickly; zeros at small m reflect the masks G_R[., g].
+
+### 461.6 Referee self-criticism
+1. The light-u term needs delta with H(delta) < 1 and the heavy-u bound needs C1467 uniformly in u; the dependence of rho on delta is not tracked.
+2. In 461.3 (a) the union over Z treats H_g as uniform on F2^(A1 x [6]) restricted to S; the coordinates of a with ag not in S are 0, which is already built into L_g through the S-mask on H_g, but this should be written explicitly.
+3. C1467 is a rank bound with exp(-c m) tail for a structured 6m x 6m matrix; the numerics show its typical rank, not the tail, and the q = 1/2 regime is again invisible at m <= 8.
+
