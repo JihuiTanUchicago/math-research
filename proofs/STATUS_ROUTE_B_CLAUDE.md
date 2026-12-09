@@ -3875,3 +3875,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1614 (topic check): item 103 closed with a claimed exp(-c_s n^2) bound for every fixed s at p = 1/2 (multipartite route, proof document written and repaired) and the cubic case reduced to C1478, now verified exhaustively for single-slice forms. Item 104 targets every p (C1477), a proof of C1478, and audit support for the four proof documents.
 
 - Round 1615 (topic check): item 104 (a). The multipartite route needs no graph randomness, so the passage to every p is only a matter of private S-masks (SGEN Section 12, R657); the Claude line now claims C1420 in full, pending audit, and the right use of the remaining rounds is audit support and the cubic inequality C1478 rather than new reductions.
+
+- Round 1616 (topic check): item 104 (c). A hostile pass over the general-s document found two more defects (both repairable, F339, F340) and one soft spot (13.6); the document is closer to audit-ready but the pattern of finding defects on every reading means the claim must stay pending until an independent audit.

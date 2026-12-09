@@ -17422,3 +17422,30 @@ At q = 0.3 the flattening is very sparse at these sizes (density of order q^4).
 2. The constant c(s,p) degrades like q^(O(s^2)); nothing is claimed about uniformity in p.
 3. The claim now covers C1420 in full, which makes the unaudited SGEN document carry the whole weight of the line; no further use should be made of it before the audit.
 
+
+
+## Section 481 (round 1616, item 104 round 2/10): referee pass on the general-s document (R658); F339, F340
+
+Status: PENDING AUDIT.
+
+### 481.1 Findings
+| Point | Finding | Action |
+|---|---|---|
+| order of conditioning | implicit, and Section 10 (iii) mixed the alpha and beta randomness | made explicit as five layers (SGEN 13.1) |
+| Section 6 (b) constant | |A1| >= beta m / d0^2, not / d0 | F339, corrected |
+| Section 11 Janson | events not intersections of independent edge events | F340, repaired by marked edges (SGEN 13.3) |
+| independence across p4 | correct | checked by dependency tracking (SGEN 13.4) |
+| Sections 2-5, 6 (a), 8, 12 | adequate | listed in SGEN 13.5 |
+| Section 10 (i) after marking | J-block independence must come from unmarked edges | open soft spot (SGEN 13.6) |
+
+### 481.2 Checks (experiments/s41/r1616_depend.py)
+| Check | Cases | Result |
+|---|---|---|
+| conditions at p4 invariant under other-p4 families (s = 5, m = 2) | 19200 perturbations | 0 changes (own family: 4868 changes) |
+| designated-unit eta row leaves det[A; chi] nonzero in beta (s = 6) | 150 random | 124 nonzero |
+
+### 481.3 Referee self-criticism
+1. A referee pass by the author is weaker than an independent audit; it found two defects, which suggests more remain.
+2. The marked-edge repair lowers the Janson density to q 2^(-d0), harmless for fixed s but making c_s even smaller.
+3. Soft spot 13.6 is not repaired; until it is, Section 10 (i) is incomplete for s >= 6.
+

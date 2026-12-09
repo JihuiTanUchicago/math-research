@@ -1983,3 +1983,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1614: no new failed approach.
 
 - Round 1615: no new failed approach; at q = 0.3 the masked s = 4 Monte Carlo is too sparse (entry density about q^4) to show the m^2 scaling at m <= 14, recorded as data only (as F333).
+
+- Round 1616: F339. SGEN Section 6 (b) claimed |A1| >= beta m / d0; the pigeonhole over d0^2 pairs (l, k) gives beta m / d0^2 (constants only). F340. SGEN Section 11 applied Janson to edge goodness defined through probabilities over other rows of every tuple, which is not an intersection of independent edge events; replaced by marked edges (eta equal to a designated unit vector), see SGEN Section 13.3.

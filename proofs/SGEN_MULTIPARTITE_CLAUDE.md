@@ -121,3 +121,27 @@ For p < 1/2, R574 uses a q-random set S of free edges, q = 2p, and directions h 
 - Planted case. R646 holds for every p.
 Hence, pending audit: for every fixed s >= 4 and p in (0, 1/2] there is c(s,p) > 0 with |bias_p(s-clique parity)| <= exp(-c(s,p) n^2), null and planted with k <= (1 - eps) n. The constant degrades like a power of q in each of the O(s^2) thinning steps.
 
+
+
+## 13. Referee pass and repairs (R658, round 1616)
+
+A hostile end-to-end reading of Sections 0-12 found the following points. Items marked F are recorded in FAILED_APPROACHES.
+
+13.1 Order of conditioning (made explicit; no change of content). The probability space is revealed in five layers, and each layer event is required uniformly over the typical values of the later layers, which are 2^(O(m)) in number:
+  (L1) eta (apex-apex rows, shared): Janson event of Section 11, probability >= 1 - exp(-c m^2) for each fixed choice of the later typical data, union over choices;
+  (L2) alpha (p1-rows): the stack-rank event of Section 10 (iii) and the row-goodness of Section 7 (a), probability over alpha with eta fixed, uniform over typical (gamma(p3, .), delta(p4, .), Delta, l, k, later p2-blocks);
+  (L3) (u, beta) (column families of p2): the column process of Section 6 (d), probability over (u, beta) with (eta, alpha) fixed, uniform over typical (gamma(p3, .), delta(p4, .), Delta);
+  (L4) (x, w, gamma) (row families of p3): the row process of Section 6 (a), with (eta, alpha, u, beta) fixed, uniform over typical delta(p4, .) and all Delta;
+  (L5) (y, v, delta) (families of p4): the product of Section 4 and the selection of Section 5.
+Per-vertex atypicality (of gamma(p3, .), delta(p4, .), beta(p2, .) and the S-bits at that vertex) has probability exp(-c m) and is charged to the small-ball probability of the step in which that vertex is the process variable. Section 10 (iii) is a statement about layer L2: the randomness used there is alpha, not beta.
+
+13.2 F339 (constant). Section 6 (b) says that the chosen pair (l, k) serves at least beta m / d0 rows; pigeonhole over the d0^2 pairs gives only beta m / d0^2. Corrected: |A1| >= beta m / d0^2. This changes only constants.
+
+13.3 F340 (Janson events). Section 11 applies Janson to "good" eta-edges defined through a probability over the other apex rows of every tuple through the edge; Janson requires the events I_tau to be intersections of independent edge events. Repair: fix, for each pair of apex parts (t, t1), a designated column c(t, t1) in C - {j0} (distinct for distinct pairs; possible because |C| - 1 >= C(s-4, 2) + 4 (s-4)) and call an edge v v1 marked if v v1 is in S and eta(v v1) = e_(c(t,t1)). Edges are marked independently with probability q 2^(-d0). For a transversal clique tau of marked edges, the eta rows of A_tau are distinct unit vectors on designated columns, and det[A_tau; chi] reduces (Laplace along those rows) to a determinant of the alpha, beta, gamma, delta rows and chi on the remaining columns, which is a nonzero polynomial with chi != 0; so tau is good with probability bounded below over the private rows. Janson now applies verbatim to the random r-partite graph of marked edges (density q 2^(-d0)), and Section 11 holds with rho = q 2^(-d0). Exact support: r1616_depend.py (2), with the eta row set to a designated unit vector, finds a nonzero polynomial in the beta rows for 124 of 150 random (Delta, alpha, gamma, delta) (s = 6).
+
+13.4 Independence across p4 (checked). The conditions with a given p4 do not depend on the families of other p4: r1616_depend.py (1), s = 5, m = 2, 19200 perturbations of v(., p4'), delta(p4', .), y(., p4'), no change of any condition C(p3, p4, k); perturbing the own family changes the condition in 4868 cases (nontriviality).
+
+13.5 Points checked and found adequate: Section 2 (linearity of each row), Section 3 (no constant term), Section 4 (disjointness of p4-families), Section 5 (linearity in v without constant term, uniform y), Section 6 (a) (w enters each entry linearly through its own coordinate p3p2), Section 8 (Laplace identity), Section 12 (S-bits private to the process vertex).
+
+13.6 Remaining soft spot for the external auditor: Section 10 (i) asserts the row-process bound for the block matrix J with blocks independent across pairs (v5, v6) through eta(v5 v6); after 13.3 the eta rows used in the good tuples are fixed unit vectors, so the independence of the J-blocks must come from the non-designated eta-edges (unmarked edges are still independent uniform vectors conditioned on not being the designated vector); this should be written out.
+
