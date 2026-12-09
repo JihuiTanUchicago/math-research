@@ -2076,3 +2076,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1693 (no new F-entry). Data correction after audit run 141: the table entry 113 in Section 556.2 (K_D = 1, log2 n = 10^6) is an underflow-guard artefact; the value is 999.
 - Round 1694 (no new F-entry). Note: hill climbing over monomial sets (R733) missed the degree-2 optimum MAJ3 found by exhaustive search (R734); adversarial searches should include symmetric threshold-type candidates.
 - Round 1695 (no new F-entry).
+- Round 1696 (no new F-entry).

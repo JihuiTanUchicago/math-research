@@ -19396,3 +19396,23 @@ proofs/FIXED_DEGREE_PLANTED_CLAUDE.md: setting, theorem, cited theorems E1-E4, l
 1. The file restates rather than re-proves L1 and L2; their non-classical versions are in an auditor note, cited by run number.
 2. E1 is an AI-read statement; the file says so but cannot resolve it.
 3. Step 0 uses that a degree <= D non-classical polynomial takes values in a coset of 2^(-D) Z; this standard fact is not proved in the file.
+
+
+## 564. Round 1696: symmetric functions of edges (R736)
+
+### 564.1 Degrees
+deg_GF2(MAJ_m), m = 1..16: 1, 2, 2, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 16.
+
+### 564.2 Best advantage at degree <= D (0/1 units of rho; r1696_thresh.py)
+| D | 1 | 2 | 4 | 8 | 16 | 32 |
+|---|---|---|---|---|---|---|
+| best Adv/rho, n = 10^3, k = 8 | 0.5 | 0.75 | 1.094 | 1.571 | 2.239 | 3.179 |
+| best Adv/rho, n = 10^4, k = 16 | 0.5 | 0.75 | 1.094 | 1.571 | 2.239 | 3.179 |
+| D^(1/2)/2 | 0.5 | 0.707 | 1.0 | 1.414 | 2.0 | 2.828 |
+
+Closed form checked by brute force at n = 6, k = 3, m = 3: 0 mismatches.
+
+### 564.3 Referee self-criticism
+1. Only matchings and symmetric functions were used; non-symmetric or overlapping edge sets may do better.
+2. m was capped at 64; the D^(1/2) trend is extrapolated from D <= 32.
+3. Units: 0/1 outputs give half the plus-minus one advantage; the table uses 0/1 units, the registry also states the plus-minus one values.
