@@ -1123,3 +1123,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1604: F335 (s = 7: apex bits couple through a second L-apex, APEX-FACTOR independence fails); C1473; item 102 closed, item 103 opened
 - Round 1605: R647 (MULTIPARTITE-FLAT) <- R633, R574; F336 (independent-set decoupling); C1474 (rank of the multipartite flattening)
 - Round 1606: R648 (C1474 for s = 4, mask-free) <- R574, R622, R640, R647; template for C1474 at s >= 5 (C1475)
+- Round 1607: R649 (adversarial computation for C1471 at q0 = 0.9) <- R644

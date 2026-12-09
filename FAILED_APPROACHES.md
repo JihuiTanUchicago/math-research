@@ -1965,3 +1965,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1605: F336. Decoupling the s = 7 x-apices by restricting the apex bits to an independent set I of G_L[A2] (which kills every (4,3)-completion through two apices of I) is valid, but |I| = O(log m) in G(m,p), so the product gives only exp(-c m log m); the same coupling occurs on the g-side through (3,4)-completions {c, d, g0, g1} with G_R[g0,g1], where restricting columns to an independent set of G_R[E] leaves O(log m) columns and destroys the column process of R639.
 
 - Round 1606: no new failed approach.
+
+- Round 1607: the C1459 constant kappa(q) (disjoint monomials of a symmetric cubic) is not the right reference for general trilinear forms: in this normalization a single trilinear monomial gives 0.699 at q = 0.9 and a sparse 6-term form gives 0.620, so the trilinear version of C1459 needs its own extremal family.

@@ -17154,3 +17154,26 @@ For s >= 5 the entry is a sum over apices of (D-2) x (D-2) determinants; the sam
 2. Step (iv) uses a union over 16^m combination choices; the count and the exponent c must be checked against the rank tail of random matrices, which is standard but not written out.
 3. The numerics show rank F essentially full, much stronger than needed; the argument is lossy and the constants are far from sharp.
 
+
+
+## Section 472 (round 1607, item 103 round 3/10): adversarial computation for C1471 (R649)
+
+Status: PENDING AUDIT.
+
+### 472.1 Computation (experiments/s41/r1607_adversarial.py)
+Trilinear forms T on F2^N, a(S) computed exactly (2^(-a(S)) = E_(x in F2^S) 2^(-rank T(x,.,.)[S,S])), f_T(0.9) = E_S 2^(-a(S)) exact over all S. Hill climbing by single-entry flips, accepting non-increasing ratio, from one diagonal and three random starts.
+| N | min arank^(0.9)/arank found | arank of the minimizer |
+|---|---|---|
+| 4 | 0.620 | 1.83 |
+| 5 | 0.720 | 3.13 |
+| 6 | 0.767 (short search) | 4.10 |
+References: single monomial x1 y2 z3: 0.699; diagonal sum x_i y_i z_i: 0.886. The N = 4 minimizer is x0 y2 z3 + x0 y3 z2 + x1 y3 z0 + x2 y0 z3 + x3 y0 z1 + x3 y1 z0, with ratio 0.09, 0.25, 0.62, 0.95 at q = 0.5, 0.7, 0.9, 0.99.
+
+### 472.2 Reading
+The worst small forms spread their rank over all coordinates with several terms per coordinate, so deleting one coordinate removes much more than 1/N of the rank. This suggests the discrete-derivative inequality: sum over v of (arank(T) - a([N] - {v})) <= C arank(T). With C1471 at q0 = 0.9 and c0 = 0.62 the bootstrap of R644 gives c(q) >= 0.62 q^4.5.
+
+### 472.3 Referee self-criticism
+1. Hill climbing finds local minima only; the true minimum at N = 4 may be lower, and the increase with N may reflect shorter searches.
+2. Small N cannot show whether the infimum over all N is positive, which is the content of C1471.
+3. The forms are general trilinear forms; C1458 concerns symmetric trilinear forms of cubics, a subclass, so these minima are lower bounds for the relevant constant only if the subclass behaves no worse.
+

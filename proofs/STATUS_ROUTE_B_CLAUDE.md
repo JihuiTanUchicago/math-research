@@ -3857,3 +3857,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1605 (topic check): item 103 (a). The bipartite apex method meets a genuine coupling at s = 7 (F335, F336), so the item switches to the multipartite flattening (R647), which has no graph masks and a single completion type for every s; the open statement is the rank bound C1474, which would give all fixed s at p = 1/2.
 
 - Round 1606 (topic check): item 103 (a). The multipartite route works for s = 4 with a short proof (R648) that uses only uniform direction bits, which makes it the natural template for all s (C1475); the next rounds test it on s = 5 before attempting general s.
+
+- Round 1607 (topic check): item 103 (c). The adversarial computation supports C1471 at q0 = 0.9 with c0 about 0.6 on small forms and suggests a discrete-derivative inequality (total single-coordinate loss of analytic rank at most a constant times the rank) as the route to a proof.
