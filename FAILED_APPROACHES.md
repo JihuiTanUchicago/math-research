@@ -2029,3 +2029,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1646: no new failed approach.
 - Round 1647: no new failed approach; the direct test of route (2) found no large-advantage quartic among symmetric polynomials (they are all controlled by R688).
 - Round 1648: no new failed approach.
+- Round 1649: no new failed approach (process note: a first version of the script enumerated matchings by brute force over edge subsets and ran out of time on the 9-clique; replaced by a recursive matching).

@@ -18246,3 +18246,27 @@ Exact TV of Q mod 4 at K_5, K_6 (paths of length 2, C(W,2), fixed 3-set, random)
 1. The bounded-arank side (C1487) is where the non-classical structure theory is needed and nothing is proved there.
 2. Mixed families (C/2 + Q/4 + L/8 jointly) are not treated.
 3. The small-n TV values are dominated by k being a large fraction of n.
+
+
+## 514. Round 1649: the odd graph of an integer quadratic mod 4 (R690, C1488, C1489)
+
+### 514.1 Formula and bounds
+bias(T_Q) = P_(h,g)(A(h*g) + h*(Ag) + g*(Ah) = 0); arank(T_Q) <= 3 tau(G).
+
+### 514.2 Data (experiments/s41/r1649_graphrank.py, exact)
+
+| graph | N | nu | tau | arank(T_Q) | arank/nu |
+|---|---|---|---|---|---|
+| star | 4, 6, 8 | 1 | 1 | 2.300, 2.791, 2.945 | up to 2.945 |
+| matching | 4, 6, 8, 9 | N/2 | N/2 | 1.193 nu | 1.193 |
+| clique | 4, 6, 8, 9 | 2, 3, 4, 4 | N - 1 | 2.069, 2.905, 3.735, 3.735 | 0.93 to 1.04 |
+| cycle | 4, 6, 8 | N/2 | N/2 | 1.541, 2.476, 3.319 | 0.77 to 0.83 |
+| random | 4 to 8 | | | | 1.03 to 1.36 |
+
+### 514.3 Structure and degree-2 phases
+A vertex cover C gives i^Q = e(L_sigma/4 + B/2) given x_C. For such phases abs(E)^2 <= 2^(-rank(A_B + diag(c))); restriction acts on the symmetric matrix M by principal submatrices, so R685 (k = 2) gives the null bound and a nonsingular minor gives the planted kernel.
+
+### 514.4 Referee self-criticism
+1. C1488 is supported only by N <= 9; a proof needs a lower bound for E_h 2^(-rank L_h) on graphs with a large matching.
+2. C1489 low-rank part is only sketched.
+3. Mixed families (cubic, Q/4, L/8 together) are still untreated.

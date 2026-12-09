@@ -1165,3 +1165,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1646: R687 (planted large-arank side in every degree) <- R686, R685, R682, R683; external: Draisma-Karam, Milicevic, Moshkovitz-Zhu
 - Round 1647: R688 (LINEAR-MOD lemma; symmetric polynomials of degree up to n^(1/2 - delta - eps) are harmless; C1486) <- F351, C1485; external: Tao-Ziegler (route only)
 - Round 1648: R689 (i^Q: third derivative is (-1)^(T_Q), U3^8 = bias(T_Q); large-arank side of the Q/4 part of C1486, null and planted) <- R573, R679, R682, R683
+- Round 1649: R690 (odd graph G: bias formula, arank <= 3 tau, structure for bounded cover, degree-2 vdC; C1488, C1489) <- R685, R689

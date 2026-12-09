@@ -1165,3 +1165,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1646: L. Milicevic, Polynomial bound for partition rank in terms of analytic rank, GAFA 2019 (arXiv 1902.09830), any finite field; independently M. Janzer (Discrete Analysis 2020); G. Moshkovitz and D. G. Zhu, Quasi-linear relation between partition and analytic rank (arXiv 2211.05780), every finite field up to a logarithmic factor. Used in R687.
 - Round 1647: no new references; the structure of non-classical polynomials over F2 (degree d, depth j, Q = sum over j of integer polynomials of degree <= d - j divided by 2^(j+1)) is from Tao-Ziegler (Annals of Combinatorics 2012), cited in round 1645.
 - Round 1648: no new references.
+- Round 1649: no new references.
