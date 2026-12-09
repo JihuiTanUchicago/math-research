@@ -18005,3 +18005,25 @@ With R623 (i) (audited, run 126b): |bias_p P|^4 <= E_S 2^(-arank_S(T)) <= 2^(-al
 1. This proof is short and uses nothing developed in rounds 1607 to 1637; the earlier programme (C1478, witnesses) was a detour.
 2. The constant (q/(6 ln 2))^3 is far from the sharp C1459 value; only positivity is claimed.
 3. What C1458 closes in C1373 is taken from R624 (iii) and has to be re-read against LOW-R3 and the planted conditioning before any claim about C1373 is made.
+
+
+## 504. Round 1639: the C1458 document and what it gives for cubics (R680, C1482)
+
+### 504.1 Document
+proofs/C1458_PROOF_CLAUDE.md: definitions, ONE-MODE LEMMA, MONOTONICITY with the quantitative form (one coordinate at most doubles the bias), the theorem, consequences, exact checks.
+
+### 504.2 Consequences (conservative)
+
+| model | bound | status |
+|---|---|---|
+| null | abs(bias_p P) <= 2^(-alpha^3 arank(T)/4) | pending audit (R679) + audited (R623) |
+| planted | abs(bias P)^4 <= 2^(-alpha^3 (arank(T) - 3 C(k,2))) | pending audit |
+| bounded arank | not covered; needs C1482, then LOW-R3 | open |
+
+### 504.3 Exact checks (experiments/s41/r1639_cubicbias.py)
+104 cases (N = 3, 4, 5; p in {0.1, 0.25, 0.4, 0.5}): chain |bias_p P|^4 <= E_S 2^(-arank_S) <= 2^(-alpha^3 arank), 0 failures; removal bound for all coordinate sets of 33 cubics, 0 failures.
+
+### 504.4 Referee self-criticism
+1. C1482 may be false in characteristic 2 for degree 3 for reasons like the non-classical phenomena known in higher degree; this has not been examined.
+2. The planted bound loses 3 C(k,2), which is only useful when arank(T) exceeds it.
+3. The constant alpha^3 is about 0.014 q^3, small enough that the bound is weak at the sizes used in experiments.
