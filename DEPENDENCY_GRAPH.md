@@ -1227,3 +1227,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1708: R748 (vertex Moebius decomposition; random-F scaling 2^(-(C(n,2) - C(u,2))/2)) <- R739, R747
 - Round 1709: R749 (matching-count functions: vertex blocks are forward differences; tail o(rho) for m = o(n/k)) <- R748, R741
 - Round 1710: R750 (edge-count functions of stars, cliques, K_(a,b): closed-form vertex blocks; tails below 1e-2 rho) <- R748, R749
+- Round 1711: R751 (adversarial search, C1500 and C1496 at d = 5, 6, 7: no violation, equality attained) <- R713, R716, R724, F364

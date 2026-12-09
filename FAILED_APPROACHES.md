@@ -2091,3 +2091,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1708: no new F-entry; the growth of abs(Psi(U)) at n = 7 is explained by u approaching n (R748 (iv)), not a failure of the vertex decomposition.
 - Round 1709: no new F-entry.
 - Round 1710: no new F-entry.
+- Round 1711: no new F-entry. Note: uniformly random starts are useless for extremal normal forms at d >= 5 (best |Z| = 149 of 243 at d = 5); sparse and near-diagonal starts are required.

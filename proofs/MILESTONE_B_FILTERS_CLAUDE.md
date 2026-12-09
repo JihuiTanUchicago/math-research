@@ -19761,3 +19761,21 @@ Large shapes (stars with n/8 leaves, cliques on 2k vertices, K_(k,k)): first ord
 1. The n = 10^6 rows for K_(a,b) and cliques on 64 vertices at D = 8 were not completed (runtime limit).
 2. Only square waves were tested as G; thresholds were not.
 3. Single edge counts only; multi-count functions remain open.
+
+
+## 579. Round 1711: adversarial search for C1500 and C1496 at d = 5, 6, 7 (R751)
+
+### 579.1 Data (r1711_dom5.c)
+| d | free bits | restarts x steps | max abs(Z) | 3^d | max sum_t N_t | binomial sum |
+|---|---|---|---|---|---|---|
+| 4 | 24 | 60 x 2000 | 81 | 81 | 48 | 48 |
+| 5 | 50 | 300 x 4000 | 243 | 243 | 112 | 112 |
+| 6 | 90 | 60 x 3000 | 729 | 729 | 256 | 256 |
+| 7 | 147 | 12 x 2000 | 2187 | 2187 | 576 | 576 |
+
+No violation of dominance; equality attained, never exceeded.
+
+### 579.2 Referee self-criticism
+1. Hill climbing is not exhaustive; the auditor forms F1 to F5 that broke C1502 were not used as starts.
+2. The objective for dominance (max excess, then sum N_t) may miss violations at a single t hidden by others.
+3. No proof progress on t = 1 or t = d - 1.
