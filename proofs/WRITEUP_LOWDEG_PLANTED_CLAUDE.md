@@ -644,3 +644,24 @@ Correction (round 1742, F385): in Section 28.1 the statement that each W_2(E(K))
 | R780, F384 | per-clique second order | pending |
 | R781, F385, R782 | correction of R762, R763, R764; consistency sweep | pending |
 | C1521, C1522 | selection rule; witness form of C1500 | open |
+
+## 30. Item 117: the left kernel of the witness matrix and the sparse second order (rounds 1744-1753; R784-R793) [PA]
+
+30.1 Two-repair forms and the pairing lemma (R784 to R786). At d = 4 the 3360 forms needing two modified witnesses all have exactly two node-disjoint directed 3-cycles in the arc graph on R_2, and every repairing pair modifies one fibre on each cycle (R784); the same holds for all 291 two-repair forms found at d = 5 (R785). The repairing target types obey a mod-3 rule, explained by the following lemma.
+
+Lemma (R786 (i), proved). Let N be an n x n matrix over a field with corank r and right kernel basis k_1, ..., k_r, and let N' replace rows i_1, ..., i_r by N_(i_a) + delta_a. Then N' is invertible iff the n - r unmodified rows are independent and W = (delta_a . k_b) is invertible. Proof: N' k_b vanishes on unmodified rows and equals delta_a . k_b on row i_a, so a singular W yields a kernel vector of N'; if W is invertible and a combination with coefficients c of the modified rows lies in the span of the unmodified rows, pairing with the k_b gives c W = 0, hence c = 0, and independence of the unmodified rows gives full rank. For r = 2 over F2 the condition is that the two pairing vectors are distinct nonzero elements of F2^2, a cyclic group of order 3; this is the mod-3 rule.
+
+30.2 Cycles and the left kernel (R787 to R791). On a directed 3-cycle x -> y -> z -> x the three points are independent and each fibre has rank 2 with images span(x, z), span(x, y), span(y, z) (R787 (i), proved). The rows of a 3-cycle need not sum to zero (F387: 20160 of 53760 cycles at d = 4). The left kernel is instead described by pendant trees: from a shortest cycle C, select level by level the nodes w that have a unique parent p (on C or selected at the previous level), no arc back, and w + p outside R_2; then v_C = 1_C + 1_T(C). Data: v_C lies in the left kernel and these vectors span it at d = 4 (exhaustive), on three d = 5 hill-climbing samples and on three d = 6 lift samples (R791); depth one suffices through d = 5, depth two is needed at d = 6 (F388). This is C1525t.
+
+30.3 Sparse and dense second order (R792, R793). Exact Walsh transforms at n = 6, 7 give abs(Q2) <= D^2 M_adj for the averaged second-order planted term, D the F2-degree, with equality for the character of two adjacent edges (D = 1); dense low-degree polynomials, symmetric polynomials and square waves stay at ratio at most 0.625. This is C1518d.
+
+30.4 Status. Proved: the pairing lemma R786 (i) and the 3-cycle lemma R787 (i). Observed only: C1523 (one modification per disjoint shortest cycle), C1525t (pendant trees span the left kernel), C1518d. Together, a proof of C1525t plus the pairing lemma would give rank dominance C1500 at t = 2 by an explicit choice of witnesses; C1518d would give the averaged second-order bound with constant 1. Neither is proved.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R784, R785, F386 | two-repair forms; C1523; strong form false | pending |
+| R786 | pairing lemma (proof) and the F4^* rule | pending |
+| R787, F387 | 3-cycle lemma; row-sum identity false | pending |
+| R788 to R791, F388 | pendant description, pendant rule, pendant trees | pending |
+| R792, R793 | sparse and dense second-order data | pending |
+| C1523, C1525t, C1518d | open conjectures | open |

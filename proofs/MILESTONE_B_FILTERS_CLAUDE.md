@@ -20623,3 +20623,19 @@ abs(Q2) <= D2^2 M_adj (constant 1) and abs(Q2) <= Dr^2 M_adj / 4 on all data; bo
 1. n <= 7 cannot test asymptotic claims; the bound is a small-case pattern only.
 2. Only sparse f (few monomials) were searched adversarially; dense polynomials of low degree were not.
 3. The proof attempt for the depth-1 row identity of C1525t (task item 3) was not made.
+
+## 621. Round 1753: C1518d on dense low-degree polynomials (R793) and write-up Section 30
+
+### 621.1 Data (r1753_dense.py), r = abs(Q2)/(D^2 M_adj)
+| Test | n = 6 max r | n = 7 max r |
+|---|---|---|
+| random ANF, degree <= 2, 3, density 0.5, 0.2, 0.05 | 0.219 | 0.084 |
+| symmetric sum c_j e_j (edge count), j <= 3 | 0.147 | (within worst 0.469) |
+| square waves of edge, star, triangle counts | 0.625 (star, width 2) | 0.469 |
+| thresholds of the edge count | 0.013 | (within worst 0.469) |
+| hill climbing on ANF, degree 2 (k = 4 / k = 3), degree 3 (k = 4) | 0.240 / 0.219 / 0.112 | - |
+
+### 621.2 Referee self-criticism
+1. n <= 7 again; the dense tests are the strongest available exactly, but asymptotics are untested.
+2. Hill climbing at fixed degree normalises by D = 2 or 3 and never explores the degree-1 extremum, which is covered by R792.
+3. The n = 7 tests used only 3 random polynomials per cell.
