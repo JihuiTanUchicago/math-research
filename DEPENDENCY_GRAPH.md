@@ -1192,3 +1192,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1673: R714 (stability data, minimal drop 4 * 3^(d-3)) <- R713; C1499 (stability) would imply C1496 by induction if the drop survives the coordinate step
 - Round 1674: R715 (diagonal lemma holds over F4, fails over F3 at d = 3; F359) <- R713; C1498 restricted to characteristic 2
 - Round 1675: R716 (C1500 rank dominance implies C1496, Abel summation; t = 0 proved) <- R711; F360 (pointwise rank bound fails)
+- Round 1676: R717 (C1500 exhaustive at d = 4; t = 1 case proved: rank-one fibres are linearly independent) <- R716

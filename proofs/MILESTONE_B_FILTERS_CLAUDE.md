@@ -18939,3 +18939,22 @@ C1500: N_t = #{x : rank M_x <= t} <= sum_{j <= t} C(d, j). By Abel summation C15
 1. Dominance is stronger than C1496 and might fail where C1496 holds; d = 4 was sampled, not exhausted.
 2. Only t = 0 and t = d are proved.
 3. Different random samples were used for the pointwise and the dominance tests at d = 6.
+
+
+## 542. Round 1676: rank dominance, d = 4 and t = 1 (R717)
+
+### 542.1 Lemma (t = 1)
+x -> M_x is linear and M_y y = y. Rank-one fibres have M_x = x v_x^T with v_x . x = 1. A minimal dependency among rank-one x forces a common v, and then y = x_i + x_j has M_y y = 0, contradiction. Hence #{x : rank M_x <= 1} <= 1 + d.
+
+### 542.2 Computation (r1676_dom4.py)
+| d | forms | dominance failures | R1 dependent | max |R1| |
+|---|---|---|---|---|
+| 3 | 512 (all) | 0 | 0 | 3 |
+| 4 | 16777216 (all) | 0 | (from dominance run) | 4 |
+| 5 | 2000 random | not run | 0 | 1 |
+| 6 | 300 random | not run | 0 | 0 |
+
+### 542.3 Referee self-criticism
+1. The independence of R1 at d = 4 was read off from max |R1| <= 4, not checked separately.
+2. The polynomial-method idea for general t is only a suggestion.
+3. C1500 for t >= 2 has no proof.
