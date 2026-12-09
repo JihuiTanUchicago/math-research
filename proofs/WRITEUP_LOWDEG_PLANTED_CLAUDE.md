@@ -563,3 +563,25 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R739 to R743 | restriction form, averaged influence, square waves, first-order constant, level split | pending |
 | C1508c | c_D of order D | lower bound about 0.6 D; upper bound open |
 | C1509, C1511, C1512 | high levels; level-1 and level-2 growth O(d), O(d^2) | open |
+
+
+## 26. Item 113: level structure of the planted difference and the extreme cases of rank dominance (rounds 1704-1713; R744-R753) [PA]
+
+26.1 Corrections from audit run 143 (F373). The level-1 bound L_(1,1)(p) <= 4d for every degree-d F2-polynomial is a published theorem (Chattopadhyay, Hatami, Lovett, Tal, ITCS 2019); C1511 is closed and the first-order constant of the planted single step is Theta(D) for all polynomials (about 0.6 D from square waves, at most 4 D). R738: the bound on the level sum exceeds 1 (the sum itself is finite). Auditor lemma: L_(1,2) <= 21/8 for all F2-quadratics, with equality for e_2 + e_1 on 7 variables.
+
+26.2 Fourier levels (R744 to R747, F372, F374). Symmetric level-2 weight about 0.5 to 0.66 D^2 (square waves); exhaustive data for all polynomials of degree <= 3 on N <= 5 variables; read-once compositions beat symmetric functions at D = 3 but grow sublinearly (composition lemma R746). Clique probabilities M_l are exact; under the CHLT-type hypothesis L_(1,l) <= (c D)^l only edge sets spanning at most about 2 log(n/k)/log(c D) vertices are controlled, and the full level sum fails by up to 10^142 even then (F374): the high levels must be handled inside each clique block.
+
+26.3 Vertex decomposition (R748 to R750). planted - null = sum over U of Psi(U) Pr[U subset K], with Psi the vertex Moebius inverse of the clique-conditioning deviation. For spread polynomials abs(Psi(U)) follows 2^(-(C(n,2) - C(u,2))/2); for functions of the edge count of a matching, a star, a clique or a complete bipartite graph Psi is an explicit finite difference, and the vertex levels beyond the first order are o(rho) (proved for matchings with m = o(n/k), numerically below 1e-2 rho for the other shapes).
+
+26.4 Rank dominance (R751 to R753). Adversarial search finds no violation of C1500 or C1496 up to d = 7. Proved: t = 1 (rank-one fibres are biorthogonal, at most d of them) and t = d - 1 (the number of invertible fibres is odd by the swap involution on the zero set).
+
+| Item | Content | Audit status |
+|---|---|---|
+| R738 to R745 | levels, restriction form, square waves, first-order constant, exhaustive data | audited run 143 (tables reproduced; F373 literature correction; minor wording) |
+| R746 | read-once composition lemma | pending |
+| R747, F374 | clique probabilities, limit of level-wise bounds | pending |
+| R748 to R750 | vertex Moebius decomposition, matchings, stars, cliques, K_(a,b) | pending |
+| R751 to R753 | rank dominance: search, t = 1, t = d - 1 | pending |
+| C1512 | L_(1,2) = O(d^2) (CHLT Conjecture 6) | open |
+| C1513, C1514 | high clique and vertex levels | open (supported for edge-count functions) |
+| C1500, C1496 | rank dominance, diagonal lemma | open for 2 <= t <= d - 2, d >= 5 |

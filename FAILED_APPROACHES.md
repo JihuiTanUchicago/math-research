@@ -2093,3 +2093,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1710: no new F-entry.
 - Round 1711: no new F-entry. Note: uniformly random starts are useless for extremal normal forms at d >= 5 (best |Z| = 149 of 243 at d = 5); sparse and near-diagonal starts are required.
 - Round 1712: no new F-entry.
+- Round 1713: no new F-entry.

@@ -19799,3 +19799,22 @@ M_x x = x, so rank M_x = 1 forces M_x = x v_x^T with v_x . x = 1. Symmetry B(x,y
 1. Only t = 1; the rank-two case needs a new idea (the image is no longer spanned by x).
 2. The equality characterization (diagonal orbit) is data at d = 3, 4, not proved.
 3. The d = 7 hill climb did not reach the bound, so it is weak evidence there.
+
+
+## 581. Round 1713: invertible fibres have odd count (R753)
+
+### 581.1 Proof
+abs(Z) = sum_x 2^(d - rank M_x) = I mod 2; the swap (x,z) -> (z,x) acts on Z with only (0,0) fixed (B(x,x) = x); so abs(Z) and I are odd.
+
+### 581.2 Exact data (r1713_inv.c)
+| d | forms | min I | I even | distribution of I |
+|---|---|---|---|---|
+| 3 | 512 (all) | 1 | 0 | 1: 196, 3: 224, 5: 84, 7: 8 |
+| 4 | 2^24 (all) | 1 | 0 | 1: 1202880, 3: 4848480, 5: 5661600, 7: 3705360, 9: 1193920, 11: 154560, 13: 10080, 15: 336 |
+| 5 | 450000 (hill climbing) | 1 | 0 | - |
+| 6 | 80000 (hill climbing) | 1 | 0 | - |
+
+### 581.3 Referee self-criticism
+1. The parity argument gives I >= 1 only; it says nothing about the middle ranks.
+2. C1500 for d <= 3 now follows by proof, but d = 3 was already covered by enumeration; the real gain is for general d at the extreme t.
+3. The d = 6 search was small.
