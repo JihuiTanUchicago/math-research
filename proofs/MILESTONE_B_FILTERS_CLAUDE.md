@@ -17602,3 +17602,29 @@ P(W = 0) = P(W_(-k) = 0) P(W_k = 0 | W_(-k) = 0); conditionally on W_(-k) = 0 th
 2. The test families are small (n <= 4) and random; structured families (for example slices of a symmetric tensor) were not targeted.
 3. The (I1) part of C1478 was not addressed in rounds 1621-1622.
 
+
+
+## Section 488 (round 1623, item 104 round 9/10): disjoint supermultiplicativity (R665); F344; write-up Section 17
+
+Status: PENDING AUDIT.
+
+### 488.1 Disjoint supermultiplicativity (proved)
+For disjoint A, B and bilinear W, pi(A u B) = E_(z_A, z_B) 2^(-rank(M_(z_A) + M_(z_B))) >= E 2^(-rank M_(z_A)) E 2^(-rank M_(z_B)) = pi(A) pi(B).
+
+### 488.2 F344
+| k | n | families | violating (A, B) pairs | of which disjoint | max ratio | (I2) violations |
+|---|---|---|---|---|---|---|
+| 3 | 3 | 1500 | 212 | 0 | 1.042 | 0 |
+| 3 | 4 | 800 | 40 | 0 | 1.026 | 0 |
+| 4 | 3 | 800 | 1370 | 0 | 1.071 | 0 |
+| 4 | 4 | 400 | 174 | 0 | 1.042 | 0 |
+Full log-supermodularity fails for overlapping groups, so the Han-type chaining cannot prove (I2).
+
+### 488.3 Write-up
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md Section 17 covers R656-R665 and F339-F344.
+
+### 488.4 Referee self-criticism
+1. Three consecutive rounds on (I2) produced reformulations and negative results but no proof for k >= 3.
+2. (I1) has not been studied since R662.
+3. The cubic program now rests on C1478, itself split into two unproved parts; item 105 should weigh this against other routes to C1458.
+

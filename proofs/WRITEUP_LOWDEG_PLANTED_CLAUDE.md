@@ -382,3 +382,17 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 
 16.6 Open: C1477 (every p for every s), C1478 (proof), C1472 (a) (bipartite s = 6 for p <= 0.08), and the audits of the S4, S5, S6 and SGEN documents.
 
+
+
+## 17. Every p for every clique size, the referee pass, and the cubic program (rounds 1614-1623; R656-R665) [PA]
+
+All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 479-488, and proofs/SGEN_MULTIPARTITE_CLAUDE.md, Sections 12-14.
+
+17.1 Every p (R657). In the multipartite route no graph bit enters the flattening, so for q = 2p < 1 the only new randomness is S-membership, and each S-bit used belongs to the private family of the process vertex. Claimed theorem: for every fixed s >= 4 and p in (0, 1/2], the s-clique parity of G(n,p) has bias exp(-c(s,p) n^2), null and planted (k <= (1 - eps) n).
+
+17.2 Referee pass (R658, R660). A hostile reading of the general-s document made the order of conditioning explicit (five layers), corrected a pigeonhole constant (F339), replaced the Janson events by marked edges (F340), and closed the last soft spot (E_Jan and E_J are both events of the unconditioned apex-apex rows). No gap is known; four were found and repaired in total (F337-F340).
+
+17.3 Cubic program. C1458 follows from the derivative inequality C1478 (R653). Proved: single slices (R659, a coloop count; equality at rank 1 and 2) and additivity over disjoint blocks (R656). Pencil formula 2^(-a) = E_z 2^(-rank M_z) (R661); for separated z-coordinates C1478 splits into an x/y part (I1) and a z part (I2) (R662). (I2) reads prod_g P(W_(-g) = 0) <= P(W = 0)^(k-1) for W = (x^T M_g y)_g (R663); it is proved for k = 2 and holds in all tests at k = 3, 4 (R664), but positive definiteness (F342), positive correlation (F343) and log-supermodularity (F344) are each insufficient; the disjoint supermultiplicativity pi(A u B) >= pi(A) pi(B) is proved (R665).
+
+17.4 Open: the audit of proofs/SGEN_MULTIPARTITE_CLAUDE.md; (I1) and (I2) for C1478; C1471.
+

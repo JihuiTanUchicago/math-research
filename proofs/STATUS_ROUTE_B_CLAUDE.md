@@ -3889,3 +3889,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1621 (topic check): item 104 (b). The z part of the cubic inequality is now a precise statement about the images of a linear family of maps, and a counterexample class (mixtures of subspace laws) shows that generic correlation inequalities cannot prove it; a dedicated argument using linearity in x is required.
 
 - Round 1622 (topic check): item 104 (b). (I2) is robust in every test at k = 3, 4, but both generic routes (positive definiteness, F342; positive correlation, F343) fail, so the cubic inequality needs a structural induction; item 105 should give it a few focused rounds after the SGEN audit support.
+
+- Round 1623 (topic check): item 104 (b), (e). The write-up now records the multipartite theorem for every p and the cubic program (Section 17); for the z part (I2) of C1478 the disjoint case is proved and three generic proof routes are excluded, so item 105 should either find a bilinear-specific argument or reassess C1478 against the original goal C1458.
