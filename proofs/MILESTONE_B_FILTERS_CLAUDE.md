@@ -19154,3 +19154,44 @@ C1502 is false at d = 5, t = 3 (auditor forms F1 to F5); withdrawn (F364). H-TZ 
 1. The invertibility of N_1 is observed, not proved (t = 1 is already proved by R717).
 2. No adversarial search was run on N_2 at d = 5, 6 (lesson 48).
 3. R722 still needs a line-by-line write-out now that H-TZ is located.
+
+
+## 553. Round 1686: the degree-4 case of C1373, full argument (R726)
+
+### 553.1 Setting
+Edge variables x in F2^U, U = E(K_n); null and planted distributions as in R687 (planted: a uniform k-set K, k = n^delta, 0 < delta < 1/2). For a bounded function G, Adv(G) = abs(E_planted G - E_null G). A non-classical polynomial of degree <= 4 over F2 takes values in a coset alpha + 2^(-4) Z of T.
+
+### 553.2 Theorem (R726)
+Assume (U3) = C1505: s3(n) = sup over non-classical R of degree <= 3 of Adv(e(R)) tends to 0. Then for every eps > 0 there is n0 such that for n >= n0, every non-classical P of degree <= 4 and every Gamma: alpha + 2^(-4) Z -> complex numbers with abs(Gamma) <= 1, Adv(Gamma o P) <= eps.
+
+### 553.3 Proof
+Step 0 (reduction to phases). Gamma o P = sum over c in Z/16 of hat Gamma(c) e(c (P - alpha)), abs(hat Gamma(c)) <= 1; each c (P - alpha) is a polynomial of degree <= 4. So it suffices to show Adv(e(P)) <= eps/16 for all P of degree <= 4.
+
+Step 1 (choice of r; large rank). By R686 (null) and R687 (planted, per K on U_K, with the kernel step: partition rank at least G_4(r) gives a large-partition-rank subtensor surviving the removal of E(K), and prank <= f(arank) over F2 by Milicevic / Moshkovitz-Zhu as cited there) there is, for the given eps, an r and a threshold G = G_4(r) such that prank(T_P) >= G implies abs(E_null e(P)) <= eps/64 and E_K abs(E_planted e(P)) <= eps/64 for all n >= n1(eps). Then Adv(e(P)) <= eps/32.
+
+Step 2 (small rank: U4 lower bound). If prank(T_P) < G then arank(T_P) <= prank(T_P) < G (standard), so by R721 (i) ||e(P)||_(U4)^16 = bias(T_P) = 2^(-arank(T_P)) > 2^(-G). Put delta0 = 2^(-G/16).
+
+Step 3 (structure). Tao-Ziegler Theorem 1.20 with s = 3, F = F2 (as recorded by audit run 140): P is a function of K = K(delta0) polynomials Q_1, ..., Q_K of degree <= 3 with values in T: P = Gamma1(Q_1, ..., Q_K). A polynomial of degree <= 3 over F2 takes values in a coset beta_i + 2^(-3) Z, so (Q_i - beta_i) takes 8 values.
+
+Step 4 (Fourier over the factor). e(P) = H(8(Q_1 - beta_1), ..., 8(Q_K - beta_K)) with H on (Z/8)^K, abs(H) = 1 on the range (extended by 0 elsewhere). Then e(P) = sum over a in (Z/8)^K of hat H(a) e(R_a), R_a = sum_i a_i (Q_i - beta_i), deg R_a <= 3, abs(hat H(a)) <= 1, at most 8^K terms (exact check r1686_factor.py). Hence Adv(e(P)) <= 8^K s3(n).
+
+Step 5 (degree <= 3 input). By (U3) choose n2 with 8^K s3(n) <= eps/32 for n >= n2. Since K depends only on eps (through r and G), n0 = max(n1, n2) works uniformly in P. Steps 1-5 give Adv(e(P)) <= eps/32 in both cases, and Step 0 gives Adv(Gamma o P) <= eps/2.
+
+Step 6 (restriction to the planted slice). Only Step 1 uses restrictions (to U_K, inside R687). In Steps 3-5 the identity P = Gamma1(Q) holds at every point of the cube, so it holds under both distributions and (U3) is applied to each R_a directly.
+
+### 553.4 Dependencies
+| Step | Input | Status |
+|---|---|---|
+| 1 | R686, R687 (with Milicevic / Moshkovitz-Zhu, Draisma-Karam as cited) | no gap found (run 135), external theorems not opened |
+| 2 | arank <= prank; R721 (i) | standard; R721 (i) no gap found (run 140) |
+| 3 | Tao-Ziegler Theorem 1.20 | located by audit run 140 (AI read), human confirmation pending |
+| 4 | Fourier over a finite factor | exact check, N = 5 |
+| 5 | C1505 (U3) | to be written out from R680-R684, R693, R694, R698, R688-R692 |
+
+### 553.5 Computation (r1686_factor.py)
+Five random factors (Q1, Q2 of degree <= 3, N = 5): maximal expansion error 3.0e-15 over all x; sampled fourth differences of a Q1 + b Q2 integral (0 failures); Parseval defect 1.1e-16.
+
+### 553.6 Referee self-criticism
+1. C1505 (uniformity of the degree-3 case) is assumed, not proved here.
+2. The constant G_4(r) and the function K(delta) are not explicit (Tao-Ziegler is qualitative).
+3. The range statement for Q_i in Theorem 1.20 ('V -> C' in the extract per the audit note) must be checked in the published text; Step 3 uses the T-valued reading.

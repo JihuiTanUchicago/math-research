@@ -2066,3 +2066,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1683: F363. Small-N statistics for C1503 fail: at N = 5, 6, 7 (12, 12, 6 forms per class) structured realizable forms (two pair pieces plus l^4) and random realizable forms have nearly equal bias(T) (0.2416 / 0.2186, 0.1184 / 0.1170, 0.0635 / 0.0601) and every h is good in both classes; script r1683_sep.py.
 - Round 1684 (no new F-entry).
 - Round 1685: F364 (from audit run 140). The greedy low-rank basis conjecture C1502 is false at d = 5, t = 3: R_3 shatters 4 greedy coordinates for the auditor forms F1 to F5 (both tie rules fail for F5); random sampling missed it (rate 1.5e-6). Lesson: hill-climb on the number of low-rank fibres before building on a sampled conjecture. F365. The polynomial-method matrix N_t = ([B(x,y) = 0])_{x,y in R_t} is singular for t >= 2 in many forms (140 of 512 at d = 3, t = 2), so this route proves only t <= 1.
+- Round 1686 (no new F-entry).
