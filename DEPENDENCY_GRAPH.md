@@ -1253,3 +1253,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1734: R774 (C1521 on 200 adversarial cyclic forms at d = 5: at most two modified witnesses) <- R773; item 115 closed, item 116 opened
 - Round 1735: R775 (cyclic forms: shortest cycles of length 3 or 4; single repairs at rank-2 fibres on shortest cycles), F382 <- R773, R774
 - Round 1736: R776 (repairing shifts: target 0 or predecessor; predecessor in the image) <- R775
+- Round 1737: R777 (global kernel-indicator rules fail), F383 <- R776

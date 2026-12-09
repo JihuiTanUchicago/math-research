@@ -20290,3 +20290,18 @@ p -> x implies p = M_x p in im M_x; for rank 2, im M_x = {0, x, p, x + p}.
 1. "Some rank-2 fibre on a shortest cycle" is existential; no rule selects the fibre.
 2. Two-repair forms are not covered.
 3. The d = 5 forms come from one hill-climbing run.
+
+
+## 605. Round 1737: global kernel-indicator rules (R777), F383
+
+### 605.1 Data (r1737_global.c)
+| d | cyclic forms | rule G invertible | rule G prime invertible |
+|---|---|---|---|
+| 3 | 56 | 56 | 36 |
+| 4 | 55440 | 11760 | 9360 |
+| 5 | 720 (hill climbing) | 99 | 85 |
+
+### 605.2 Referee self-criticism
+1. The d = 5 collection limit did not apply (counter mismatch), so 720 forms were analysed instead of 200; harmless but unplanned.
+2. Only two global rules were tested.
+3. No structural explanation beyond the zero diagonal of the kernel indicator.
