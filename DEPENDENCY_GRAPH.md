@@ -1225,3 +1225,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1706: R746 (read-once composition lemma; first-order constant Theta(D) for all polynomials via CHLT L_(1,1) <= 4d, cited after audit run 143) <- R738, R742, R745
 - Round 1707: R747 (exact clique probabilities M_l; level-wise bounds control only edge sets spanning up to about 2 log(n/k)/log(c D) vertices), F374 <- R738, R739
 - Round 1708: R748 (vertex Moebius decomposition; random-F scaling 2^(-(C(n,2) - C(u,2))/2)) <- R739, R747
+- Round 1709: R749 (matching-count functions: vertex blocks are forward differences; tail o(rho) for m = o(n/k)) <- R748, R741

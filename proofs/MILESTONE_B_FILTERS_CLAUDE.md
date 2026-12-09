@@ -19710,3 +19710,26 @@ Psi(U) = sum over S with V(S) = U of hat F(S) (-1)^abs(S) = Moebius inverse of p
 1. n = 7 cannot separate u <= k from u near n; the law of 576.2 is fitted, not proved.
 2. The hill climb was short (60 steps) and maximized a mean, not the planted remainder.
 3. Structured F with many spanned vertices (C1514) were not searched.
+
+
+## 577. Round 1709: matching-count functions and C1514 (R749)
+
+### 577.1 Lemma
+Psi(U) = (Delta^j phi)(0) if U is a union of j matched pairs, 0 otherwise; planted - null = sum over j of C(m, j) P_(2j) (Delta^j phi)(0). Tail over j >= 2 at most 2 x^2 e^x, x = 2 m k^2/n^2.
+
+### 577.2 Data (r1709_matching.py)
+| n | k | D | m | diff/rho | j = 1 term/rho | tail/rho |
+|---|---|---|---|---|---|---|
+| 10^4 | 16 | 4 | 13 | 2.5137 | 2.5137 | 2.3e-11 |
+| 10^4 | 16 | 8 | 51 | 4.8341 | 4.8341 | 1.9e-10 |
+| 10^4 | 16 | 16 | 205 | -9.5756 | -9.5756 | 1.5e-9 |
+| 10^6 | 32 | 4 | 13 | 2.5137 | 2.5137 | 6.2e-18 |
+| 10^6 | 32 | 8 | 51 | 4.8341 | 4.8341 | 5.2e-17 |
+| 10^6 | 32 | 16 | 205 | -9.5756 | -9.5756 | 4.2e-16 |
+
+Lemma check at n = 6 (all 16 G): error 0.
+
+### 577.3 Referee self-criticism
+1. Matchings are the friendliest structure: edges share no vertices. Stars and cliques are the real test.
+2. The tail bound needs m = o(n/k); large matchings (m of order n) are not covered.
+3. The worst shift was chosen for the difference, not for the tail.
