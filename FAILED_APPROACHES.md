@@ -2034,3 +2034,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1651: no new failed approach (a floating-point comparison of powers of i in the first run of check (3b) gave a false negative; replaced by the integer identity W^2 = W mod 2 mod 4 ... checked as (W W) mod 4 = W mod 2).
 - Round 1652: no new failed approach. Note: the plan to use the U4 norm for a degree-3 non-classical phase was void (its fourth derivative is trivial); the third derivative is the right object.
 - Round 1653: no new failed approach.
+- Round 1654: no new failed approach.

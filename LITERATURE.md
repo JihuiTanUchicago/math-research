@@ -1170,3 +1170,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1651: no new references.
 - Round 1652: bias implies low rank for classical polynomials over every fixed prime field, F2 included: Green-Tao (d < p) and Kaufman-Lovett (all d); quoted in the search results of this round as Theorem 3.15 of arXiv 2605.00995 (a 2026 paper, statement only). A non-classical version over F2 was not located in this search.
 - Round 1653: A. Bhattacharyya, E. Fischer, H. Hatami, P. Hatami, S. Lovett, Every locally characterized affine-invariant property is testable (arXiv 1212.3849, STOC 2013): stated for F = F_p with p > 2 fixed; contains an equidistribution result for high-rank non-classical polynomials and a decomposition of polynomials with large Gowers norm into functions of few low-degree non-classical polynomials (abstract, as returned by web search).
+- Round 1654: pequalnp-proofs rechecked: FETCH_HEAD unchanged at 4db4bf9.

@@ -1170,3 +1170,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1651: R692 (C1488b with c0 = 0.2284, C1489, C1487: integer quadratics mod 4 have advantage o(1)) <- R685, R688 to R691
 - Round 1652: R693 (third derivative of a mixed non-classical cubic phase; large-rank side; reduction of the bounded-rank side to C1490) <- R679, R682, R683, R689, R692
 - Round 1653: R694 (write-up Section 20; end-to-end check of R693 at K_5) <- R693
+- Round 1654: R695 (small-case inverse U3 data for non-classical cubic phases) <- R693

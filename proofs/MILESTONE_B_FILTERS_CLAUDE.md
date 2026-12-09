@@ -18379,3 +18379,31 @@ BFHHL (arXiv 1212.3849): equidistribution of high-rank non-classical polynomials
 1. At K_5 the chain bound is far from the advantage; it checks inequalities, not asymptotics.
 2. C1490 (b) may be known for F2 in the higher-order Fourier analysis literature; the search was short.
 3. The write-up repeats the external-theorem caveats but cannot remove them.
+
+
+## 519. Round 1654: small-case data for C1490 (R695); summary of item 107 (rounds 1645-1654)
+
+### 519.1 R695 (experiments/s41/r1654_corr.py, 4 s)
+13 random non-classical cubic phases, N = 4, 5: maximal correlation with degree-2 non-classical phases m2 in [0.535, 0.730], U3 norm in [0.752, 0.870], log(m2)/log(U3) in [2.19, 2.27]; trivial direction m2 <= U3 holds (0 failures).
+
+### 519.2 Summary of item 107
+
+| result | content | audit |
+|---|---|---|
+| R686 | RESTRICTED-ARANK every degree; null large-arank side | run 135: no gap found |
+| R687 | planted large-arank side every degree | run 135: no gap found (external theorems not opened) |
+| R688 | LINEAR-MOD | run 135: no gap found |
+| R689 | i^Q: third derivative T_Q; large-rank side | run 135: no gap found |
+| R690 | odd graph: bias formula, arank <= 3 tau, degree-2 vdC | run 135: no gap found |
+| R691 | arank <= 3 rank A; sub-box bound; structure | pending audit |
+| R692 | C1488b (0.2284), C1489, C1487 | pending audit |
+| R693, R694 | mixed cubic phases; check at K_5 | pending audit |
+| R695 | small-case inverse data | pending audit |
+| F351, F352 | symmetric quartic; matching number | pending audit |
+
+Outcome: the large-arank side of C1373 holds in every degree (audited); the degree-4 case is reduced to C1490 (non-classical inverse theorems over F2 and non-classical bias-implies-low-rank in degrees 3, 4 over F2). pequalnp unchanged at 4db4bf9.
+
+### 519.3 Referee self-criticism
+1. N <= 5 data cannot distinguish an inverse theorem from the trivial behaviour of small cases.
+2. The external theorems behind R687 have not been opened by the auditor.
+3. Quantitative bounds for the cubic case (item 107 (c)) were not attempted.
