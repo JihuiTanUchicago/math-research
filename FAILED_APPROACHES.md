@@ -2001,3 +2001,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1623: F344. Proving (I2) via log-supermodularity of pi(A) = P(W_A = 0) and Han-type chaining fails: pi(A u B) pi(A n B) >= pi(A) pi(B) is violated for overlapping A, B in a few percent of random bilinear families at k = 3, 4 (worst ratio 1.071), although it holds whenever A and B are disjoint (R665) and (I2) holds in all of them.
 
 - Round 1624: F345. SGEN Section 10 (i) and Section 14 claimed for s >= 7 that the blocks J_(v5 v6) depend on the apex-apex rows only through eta(v5 v6) and are independent across pairs; for s = 7 they also depend on eta(v5 v7), eta(v6 v7) and alpha7(p1, .) (exact check: 21, 19 and 21 changes in 60 random instances, m = 2, experiments/s41/r1624_s7blocks.py), so blocks of pairs sharing v5 share variables. Found by audit run 131; the general-s claim is withdrawn for s >= 7 and replaced by C1479.
+
+- Round 1625: no new failed approach.

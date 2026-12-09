@@ -186,3 +186,24 @@ The second AI audit (audits/AUDIT_SGEN_MULTIPARTITE_CLAUDE.md) found no gap for 
 - The last sentence of Section 14 and the induction sentence of Section 10 (i) are withdrawn for s >= 7. An exact check confirms the audit: for s = 7, the block J_(v5 v6) changes under perturbations of eta(v5 v7), eta(v6 v7) and alpha7(p1, .) (21, 19, 21 of 60 random instances, m = 2), so blocks of different pairs share variables (experiments/s41/r1624_s7blocks.py; F345).
 - The registry entries R651, R652, R654, R657 are read accordingly: every claim for s >= 7 is conditional on R4.
 
+
+
+## 16. The case s = 7 (C1479 with r = 2; R666, round 1625)
+
+This section supplies, for s = 7, the step that audit run 131 (R4) found missing in Section 10 (i). Apex parts P5, P6, P7; d0 = 19; |C| = 16. Constants are handled as in the Auditor revision R1-R3 (stacked rank versus span: a factor d0^3; two constants at each union over row sets).
+
+16.1 Structure (exact checks: experiments/s41/r1625_s7nest.py). Fix p1, p2, p3, p4, (i, l, k) and chi. Condition on alpha7(p1, .) (p1-private, layer L2). As in Section 10, K_(p1, v5) is linear in alpha6(p1, .) with blocks J_(v5 v6); for s = 7:
+(a) J_(v5 v6) is linear in the block eta(v5, P7) = (eta(v5 v7))_(v7), and J_(v5 v6) = sum over v7 of N_(v5; v6 v7), where N_(v5; v6 v7) is J_(v5 v6) with eta(v5, P7) supported on v7 (check (1): 96 cases, 0 failures);
+(b) LOCALITY: N_(v5; v6 v7) depends on the apex-apex rows only through eta(v5 v6), eta(v5 v7), eta(v6 v7), and on the part-7 rows only through alpha7(p1 v7), beta7(p2 v7) (check (2): 192 perturbations, 0 changes);
+(c) NONVANISHING: N_(v5; v6 v7) is a nonzero polynomial in its free rows (alpha5(p1 v5), alpha6(p1 v6), beta5(p2 v5), eta(v5 v6), eta(v5 v7), eta(v6 v7)) iff the ten fixed vectors gamma, delta at v5, v6, v7, alpha7(p1 v7), beta7(p2 v7), beta6(p2 v6) and chi are linearly independent on C (Laplace in the six free rows, as in Section 8; check (3): 200 cases, criterion agrees in all).
+
+16.2 Nested typicality. Call (v5, v6, v7) admissible if the ten vectors of 16.1 (c) are independent on C. Since every row family is private to one vertex and uniform, the probability that a given triple is admissible is bounded below (independent uniform vectors in F2^16), and, charging in the order delta(p4, .), gamma(p3, .), alpha7(p1, .), beta6(p2, .), beta7(p2, .) (each per-vertex failure 2^(-c m), as in R3), with the required failure probabilities met: for at least m/2 vertices v5 there are at least c m vertices v6 such that at least c m vertices v7 make (v5, v6, v7) admissible.
+
+16.3 Level 1: the block matrices N^(v5). For fixed v5, the map eta(v5, P7) -> (M_(v5 v6))_(v6 in P6), M_(v5 v6) := J_(v5 v6) as a function of eta(v5, P7), is linear with block matrix N^(v5) = [N_(v5; v6 v7)] (rows v6, columns v7). Row v6 of N^(v5) depends on eta(v6, P7), private to v6 (16.1 (b)), and each block is linear in eta(v6 v7), hence uniform on a subspace that is nonzero for admissible (v5, v6, v7). A row process over v6 (Lemma A) gives: E_N = {for every v5 and every typical value of the fixed data (2^(O(m)) values), N^(v5) has span dimension >= c_N m on every set of >= m/2 rows}, with P(not E_N) <= exp(-c m^2) over eta(P6 x P7).
+
+16.4 Level 2: the rows of J. Fix eta(P6 x P7) in E_N. For a typical v5, Lemma B in eta(v5, P7) (uniform, private to v5) and R1 give #{v6 : M_(v5 v6) != 0} >= 3 c' m except with probability 2^(-c' m), with c' chosen after c_N as in R2. Given eta(v5, P7), the block J_(v5 v6) is linear in eta(v5 v6), private to v5, so the row (J_(v5 v6))_(v6) is uniform on the direct sum of the images, of dimension >= #{v6 : M_(v5 v6) != 0}. The rows v5 depend on eta(v5, P6 u P7), private to v5, so they are independent given eta(P6 x P7); Lemma A over v5 gives E_J: J has span dimension >= c_J m on every set of >= m/2 rows, uniformly over typical data, except exp(-c m^2) over eta(P5 x P6, P5 x P7).
+
+16.5 Conclusion. With E_N and E_J in place of the event E_J of Section 14 (now required uniformly also over alpha7(p1, .), as R4 (1) asks), Section 10 (i)-(iv) goes through for s = 7 unchanged, and the Theorem holds for s = 7 at every p in (0, 1/2] (Section 12 applies verbatim: every additional variable is private to a vertex or enters E_N). Status: PENDING AUDIT.
+
+16.6 s >= 8 (C1479, r >= 3, open). The same nesting continues: M_(v5 v6) becomes multilinear of degree s - 6 in the blocks eta(v5, P7), ..., eta(v5, Ps); conditioning on all but one block makes it linear, with a block matrix whose rows are private to vertices of the next part. The induction requires, at depth t, the robust rank of block matrices whose entries are themselves multilinear in the blocks of depth > t, uniformly over their typical values; it has not been written.
+

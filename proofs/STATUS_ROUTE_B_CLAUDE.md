@@ -3893,3 +3893,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1623 (topic check): item 104 (b), (e). The write-up now records the multipartite theorem for every p and the cubic program (Section 17); for the z part (I2) of C1478 the disjoint case is proved and three generic proof routes are excluded, so item 105 should either find a bilinear-specific argument or reassess C1478 against the original goal C1458.
 
 - Round 1624 (topic check): the independent audit confirms the multipartite theorem for s = 4, 5, 6 at every p and finds an open gap for s >= 7, now isolated as C1479 (NESTED MULTILINEAR SMALL BALL). Item 105 makes C1479 its first target, since it is the only missing piece for C1420 in full.
+
+- Round 1625 (topic check): item 105 (a). The audit gap is closed for s = 7 by one more nesting level (R666, pending audit); the next rounds attempt the general recursion C1479 for r >= 3, which would complete C1420 for every s.

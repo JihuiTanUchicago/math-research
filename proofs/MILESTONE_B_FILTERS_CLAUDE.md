@@ -17662,3 +17662,24 @@ FETCH_HEAD = 4db4bf9, unchanged. Next recheck in round 1634.
 2. C1479 for r = 2 needs a two-level nested argument in which the apex-apex rows between three apex parts are shared; the Janson structure of Section 11 may have to be used again.
 3. The cubic program has stalled on (I2); item 105 limits it to one round in three.
 
+
+
+## Section 490 (round 1625, item 105 round 1/10): s = 7 (C1479, r = 2; R666)
+
+Status: PENDING AUDIT.
+
+### 490.1 Result
+The step of SGEN Section 10 (i) found missing by audit run 131 (R4) is supplied for s = 7 in SGEN Section 16 by two nesting levels: a row process over part-6 vertices for the block matrices N^(v5) (shared eta(P6 x P7)), then Lemma B in eta(v5, P7) and a row process over part-5 vertices for J. Pending audit, the multipartite theorem holds for s = 7 at every p.
+
+### 490.2 Checks (experiments/s41/r1625_s7nest.py; s = 7, d0 = 19)
+| Check | Cases | Failures |
+|---|---|---|
+| J linear in eta(v5, P7); J = sum over v7 of elementary blocks | 96 (m = 2, 3) | 0 |
+| locality of elementary blocks (eta(v6 v7'), eta(v6' v7), alpha7, beta7 at other v7) | 192 perturbations | 0 changes |
+| nonvanishing iff ten fixed vectors independent on C | 200 | 0 disagreements |
+
+### 490.3 Referee self-criticism
+1. The nested typicality of 16.2 is stated, not computed: the order of charging and the failure probabilities per vertex follow R3 but involve one more vertex family.
+2. Uniformity over alpha7(p1, .) adds 2^(O(m)) values to every union; this is within exp(-c m^2) but the constants are not tracked.
+3. The general case r >= 3 is only described (16.6); the s = 7 argument must be audited before the recursion is attempted on top of it.
+

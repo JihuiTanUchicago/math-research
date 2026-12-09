@@ -1141,3 +1141,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1622: R664 ((I2) at k = 3, 4 computationally; SC fails) <- R663; F343
 - Round 1623: R665 (disjoint supermultiplicativity) <- R662; F344 (full supermodularity fails); write-up Section 17
 - Round 1624: F345 (audit run 131 accepted: the general-s claim holds for s <= 6 only; s >= 7 conditional on NESTED MULTILINEAR SMALL BALL, C1479); item 104 closed, item 105 opened
+- Round 1625: R666 (s = 7: C1479 for r = 2) <- R654, R660, audit run 131 R1-R4; C1479 open for r >= 3 (s >= 8)
