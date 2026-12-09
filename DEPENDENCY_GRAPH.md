@@ -1197,3 +1197,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1678: R719 (greedy low-rank basis: VC(R_t) <= t in all data; t = 1 proved via R717) <- R717, R718; C1501 <- C1502 (greedy basis). Audit run 139 answered (minor notes on R710 (iv), the count of 573892, Abel range).
 - Round 1679: R720 (sigma_4: alternating form J4 of partition rank <= 10, phase a function of |x|/8) <- F351, R704; F362 (classical C1495 false); C1495 replaced by C1495b (non-classical)
 - Round 1680: R721 (||e(P)||_U4^16 = bias(T_P); conditional on H-TZ (Tao-Ziegler low-characteristic structure, as described in the BFHHL abstract): C1490 (b) in degree 4, hence C1492, C1493d, C1495b qualitatively) <- R686, R687
+- Round 1681: R722 (degree-4 case of C1373 conditional on H-TZ) <- R686, R687, R721, R680-R684, R693, R694, R698, H-TZ (literature, unconfirmed)

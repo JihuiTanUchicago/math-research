@@ -19039,3 +19039,31 @@ Hypothesis H-TZ (Tao-Ziegler low characteristic, as described in the BFHHL abstr
 1. H-TZ is inferred from an abstract sentence; the norm index and degree bound must be checked in the full text.
 2. The task of this round (C1495b by the pair-piece route) was replaced by the literature observation and the identity check.
 3. If H-TZ holds, items 108-110 mainly add quantitative and explicit content; this should be stated in the write-up.
+
+
+## 547. Round 1681: conditional assembly of the degree-4 case (R722)
+
+### 547.1 Proposition
+Assume H-TZ. Every bounded function of a fixed degree <= 4 non-classical phase in the edge variables has o(1) planted advantage at k = n^delta, 0 < delta < 1/2.
+
+### 547.2 Dependencies
+| Step | Result | Audit status |
+|---|---|---|
+| large rank | R686, R687 | no gap found (run 135), external theorems not opened |
+| U4 identity | R721 | pending |
+| small rank: structure | H-TZ | literature, measurability form unconfirmed |
+| degree <= 3 phases | R680-R684, R693, R694, R698 | no gap found (runs 134-137), cited theorems not opened |
+
+### 547.3 Exact checks (r1681_endtoend.py)
+| n | k | advantage of e(sigma_4(E)/2) |
+|---|---|---|
+| 6 | 3 | 0.466797 (full enumeration and mod-8 DFT agree) |
+| 6 | 4 | 0.453125 |
+| 10 | 3 | 4.4e-2 |
+| 20 | 3 | 4.9e-7 |
+| 50, 100, 400 | 5, 6, 11 | below double precision |
+
+### 547.4 Referee self-criticism
+1. H-TZ is still a hypothesis; only the correlation form of Tao-Ziegler is confirmed by a snippet.
+2. The proof outline is not written line by line (Fourier over the factor, number of terms, error terms).
+3. The end-to-end check covers one phase whose advantage is trivially small for large n (edge count mod 8).
