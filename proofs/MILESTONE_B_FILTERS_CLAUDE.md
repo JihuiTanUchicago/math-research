@@ -18007,6 +18007,8 @@ With R623 (i) (audited, run 126b): |bias_p P|^4 <= E_S 2^(-arank_S(T)) <= 2^(-al
 3. What C1458 closes in C1373 is taken from R624 (iii) and has to be re-read against LOW-R3 and the planted conditioning before any claim about C1373 is made.
 
 
+[Auditor note, run 134 (2026-12-09): 503.1, 503.2 second AI audit: no gap found (see the Auditor revision of proofs/C1458_PROOF_CLAUDE.md; exact checks T1 to T3c of audits/scripts/audit_c1458_r679_r682.py). 503.4, last sentence: 'srk <= C ark (external)' over F2 is not covered by Cohen-Moshkovitz (their Theorem 1 excludes F2); the C1480 consequence is conditional on a source that covers F2 (Adiprasito-Kazhdan-Ziegler or Lampert, not checked). Same remark for Section 493.]
+
 ## 504. Round 1639: the C1458 document and what it gives for cubics (R680, C1482)
 
 ### 504.1 Document
@@ -18053,6 +18055,8 @@ U3^8 = bias(T): 25 cubics at N = 3, 4, 5, 0 failures. Correlation with every qua
 3. The small-N checks cannot test the inverse theorem itself; they test only the identity and the trivial direction.
 
 
+[Auditor note, run 134 (2026-12-09): 504.2 and 505.1 second AI audit: no gap found. U3^8 = bias(T) rederived (the triple derivative of a cubic is T, lower-degree terms drop out; T5). 505.1 is conditional on the two cited theorems (Samorodnitsky's inverse U3 theorem over F2 with classical quadratic phases; Kaufman-Lovett for degree 3 over F2, i.e. degree above the characteristic); statements not checked against the sources beyond the abstract. MINOR (registry row R681, 'every cubic P has null bias and null-side advantage o(1) uniformly'): false if read literally (P = 0 has null bias 1). What the two cases give is a dichotomy: for every eps there are A(eps) and n0 such that every cubic has abs(null bias) <= eps (arank(T) >= A, p fixed) or adv(P) <= eps (arank(T) < A, n >= n0). The table of 505.2 states this correctly. The constants need p bounded below: alpha^3 is about (q/4.16)^3.]
+
 ## 506. Round 1641: the planted middle regime (R682, C1484)
 
 ### 506.1 Reduction
@@ -18077,6 +18081,8 @@ Checks: bias identity (n = 5) and the per-K one-mode removal inequality averaged
 2. The obstacle (row bases depending on K in the second mode) may be essential: C1484 averaged over the planted clique resembles a detection question for a rank statistic.
 3. The one-mode bound uses a vertex-product proxy for K; the coupling to a uniform k-set is stated, not written out.
 
+
+[Auditor note, run 134 (2026-12-09): 506.1 and 506.2 second AI audit: no gap found. 506.1: per K, Section 4 of C1458_PROOF on U_K, then Jensen (T6). 506.2: for a fixed row basis R_x, 2^(-rank M_x[U, .]) <= min(1, 2^(-r_x + abs(R_x meet E))) <= 2^(-r_x/2) + 1[abs(R_x meet E) >= r_x/2]; each edge lies in E(K1) with probability rho^2, so Markov gives P <= 2 rho^2, and E_x 2^(-r_x/2) <= bias(T)^(1/2). So the bound holds with 2 rho^2 in place of 4 rho (T6b, exact on K_4). Not checked: the coupling of a uniform k-set inside K1 (stated, not written; note that K inside K1 gives U_K1 inside U_K, which is the direction monotonicity needs); 506.3 was not re-run (3 minutes).]
 
 ## 507. Round 1642: the planted middle regime by a bounded kernel (R683); the cubic case of C1373
 

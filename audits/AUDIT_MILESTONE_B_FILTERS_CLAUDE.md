@@ -5612,3 +5612,25 @@ S4 structure lemma: 4000 (x, g) cases, failures 0; (I2) two forms disagree (or k
 Verdict: R647, R648, R653 (conditional on C1478), R659, R661 (formula), R662 (proved pieces), R663: second AI audit:
 no gap found. R651, R652, R654, R657: second AI audit: OPEN GAP for s >= 7, no gap found for s <= 6. Not an
 independent human review.
+
+## Pass of 2026-12-09, audit run 134: Sections 503 to 506 (R679 to R682)
+
+Audited commit: 34852bc (round 1641). Scope: Sections 503, 504, 505, 506 read completely; 503 and 504 with
+proofs/C1458_PROOF_CLAUDE.md (see audits/AUDIT_C1458_PROOF_CLAUDE.md). Not read: Section 507 (round 1642, R683,
+arrived during the run).
+
+- 503, 504 (R679, R680): no gap found. 503.4 'srk <= C ark (external)': citation gap over F2 (Cohen-Moshkovitz
+  excludes F2).
+- 505.1 (R681, C1482): no gap found, conditional on Samorodnitsky (inverse U3 over F2) and Kaufman-Lovett; the
+  identity U3^8 = bias(T) rederived and checked (T5); r3(P) <= r3(P + q) + 1 is immediate from the definition of r3
+  (Section 395.3). The two theorems were not checked against their texts (abstract of Samorodnitsky only).
+  MINOR: registry sentence 'every cubic P has null bias and null-side advantage o(1) uniformly' is a dichotomy,
+  not a statement about every cubic; note inserted after 505.4.
+- 506.1 (R682 (i)): no gap found (T6). 506.2 (R682 (ii)): no gap found; proof written out in the note after
+  506.4, with 2 rho^2 instead of 4 rho (T6b). The uniform-k-set coupling is stated only. 506.3 not re-run.
+- Author's script r1640_u3.py re-run (18 s): 0 failures.
+
+Tests: audits/scripts/audit_c1458_r679_r682.py, output in audits/AUDIT_C1458_PROOF_CLAUDE.md (all 0 failures).
+
+Verdict: R679 to R682: second AI audit: no gap found (R681 conditional on two external theorems). Not an
+independent human review.

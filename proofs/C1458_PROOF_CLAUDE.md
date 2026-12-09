@@ -84,3 +84,27 @@ recovered from T on the diagonal, so this step is not automatic and is left open
 1. The proof is short; its correctness rests on the exact representation bias = E_x 2^(-rank M_x) and on Jensen, both elementary, so an audit should focus on the coupling and on the direction of each inequality.
 2. Section 7 (a) is a genuine gap for the cubic case of C1373, not a formality.
 3. Section 6 uses abs(E(K)) = C(k, 2) coordinates; if the coordinates of the application are not edges this changes.
+
+## Auditor revision (2026-12-09, audit run 134, second AI audit; not an independent human review)
+
+Scope: whole file (Sections 1 to 9), read line by line; every inequality rederived. Nothing in Sections 1 to 6 was
+changed. Verdict: second AI audit: no gap found in Sections 2, 3, 4, 5, 6. One citation gap in Section 7 (a) (C2).
+
+C1 (MINOR, Section 5, missing step). 'rho_3(P) >= eta implies arank(T) <= 2 log2(1/eta)/alpha^3' uses
+rho_3(P) = E_(S,h) 2^(-rank M_h[S,S]/2) (Section 396) and Cauchy-Schwarz: rho_3^2 <= E_(S,h) 2^(-rank M_h[S,S]) =
+E_S 2^(-arank_S(T)) <= 2^(-alpha^3 arank(T)). The constant 2 (not 4) is correct for this rho_3.
+
+C2 (GAP in a citation, Section 7 (a); does not affect Sections 2 to 6 or R681). 'bounded partition rank of T, by
+the external linear equivalence': over F2 this is NOT given by Cohen and Moshkovitz (arXiv 2102.04657): their
+Theorem 1 reads SR <= 3 GR <= 8.13 AR with the second inequality 'for any finite field F != F2' (Proposition 4.1,
+AR >= (1 - log_|F| 2) GR, is empty at |F| = 2). The linear bound srk <= C ark over F2 must therefore be taken from a
+source that covers F2 explicitly (the repository also cites Adiprasito-Kazhdan-Ziegler and Lampert, Discrete
+Analysis 2025; neither was checked against the source in this audit). Until that is checked, every statement of
+the form 'C1458 gives C1480 with constant alpha^3/C' (Sections 493, 503.4 of MILESTONE_B_FILTERS_CLAUDE.md) is
+conditional on that citation. R681 (Section 505) does not use the equivalence.
+
+C3 (remark, Section 4). The coupling only needs the marginal law of S; the joint law of (S, X1, Y1, Z1) is used
+only for the pointwise inequality (iii). Step (i) uses the ONE-MODE LEMMA with the other two modes already
+restricted (domains X1, Y1, [N]), which the lemma covers since it is stated for arbitrary domains.
+
+Tests: audits/scripts/audit_c1458_r679_r682.py (T0 to T6b, 2 s, 0 failures); see audits/AUDIT_C1458_PROOF_CLAUDE.md.
