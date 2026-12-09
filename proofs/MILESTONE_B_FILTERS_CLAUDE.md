@@ -20065,3 +20065,20 @@ Open: C1516b (span form of rank dominance), C1517 (M^2 sparse tail), C1518 (vert
 1. Eight random polynomials per cell; no adversarial search for aligned W_2(E(K)).
 2. n = 7 keeps rho large; the cancellation factor may change with n.
 3. Item 114 produced no new audit-confirmed result; all of R755 to R764 await audit.
+
+
+## 593. Round 1725: adversarial second-order data (R765), F377
+
+### 593.1 Data (r1725_second.py)
+| n | D | k | max abs(second)/(rho D) | max cancellation ratio | M_adj/rho |
+|---|---|---|---|---|---|
+| 6 | 2 | 3 | 0.1094 | 0.800 | 0.25 |
+| 6 | 2 | 4 | 0.1979 | 0.810 | 0.50 |
+| 6 | 3 | 3 | 0.0742 | 0.588 | 0.25 |
+| 6 | 3 | 4 | 0.1649 | 0.778 | 0.50 |
+| 7 | 2 | 4 | 0.1125 (short) | - | 0.40 |
+
+### 593.2 Referee self-criticism
+1. Short hill climbs (6 restarts x 150 steps at n = 6, 2 x 25 at n = 7).
+2. Structured star and clique candidates with exact formulas were not added this round.
+3. The trend with n cannot be read from n = 6, 7.

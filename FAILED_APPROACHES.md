@@ -2105,3 +2105,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1722: F376. Bounding the second-order planted term vertex by vertex through the star coin problems gives (n M_adj + (n + 1) M_dis) D^2/2, about k D/2 times rho D: too weak by a factor k. Signed bounds per vertex are fine (V. Markov); the loss is summing n of them without cancellation.
 - Round 1723: no new F-entry.
 - Round 1724: no new F-entry (R764 records the missing factor rho of the pointwise bound as a result).
+- Round 1725: F377. The mixture-cancellation mechanism for the second-order term (averaging W_2(E(K)) over K) is not robust: adversarial polynomials at n = 6 keep abs(E_K W_2)/max_K abs(W_2) up to 0.81 (R765); the observed smallness must come from each clique term itself.

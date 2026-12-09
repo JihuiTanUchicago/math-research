@@ -1241,3 +1241,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1722: R762 (signed level-1, level-2 sums on any edge set bounded by D and D^2/2 via V. Markov), F376 <- R743, R761
 - Round 1723: R763 (c_2(D) = 2 floor(D/2)^2, V. Markov plus parity reduction) <- R762; WRITEUP Section 27 (R754 to R763)
 - Round 1724: R764 (second-order planted term = E_K W_2(E(K))) <- R762, R763; item 114 closed, item 115 opened
+- Round 1725: R765 (adversarial second-order data: below 0.2 rho D at n = 6, 7; cancellation across K not needed), F377 <- R764
