@@ -1173,3 +1173,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1654: pequalnp-proofs rechecked: FETCH_HEAD unchanged at 4db4bf9.
 - Round 1655: T. Tao and T. Ziegler, The inverse conjecture for the Gowers norm over finite fields in low characteristic, Annals of Combinatorics 16 (2012), arXiv 1101.1469: for any finite field, a bounded function with large U^(s+1) norm correlates with e(P), P non-classical of degree at most s; the proof uses new results on the structure and equidistribution of non-classical polynomials (abstract, from web search). This settles C1490 (a).
 - Round 1656: no new references.
+- Round 1657: no new references.

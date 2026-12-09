@@ -18455,3 +18455,27 @@ Low slice rank r of T_F should give F = e(R) times a function of O(r) blocks, ea
 1. N = 4 is tiny: every balanced form has slice rank at most 4, so the linear relation d <= srk is weakly tested.
 2. The proof for general N is not started; the natural route is a balanced slice decomposition whose pieces are of the types (a)-(d).
 3. Whether a function of blocks of type (d) with large support is harmless in the mixed setting relies on R693 (large rank), which should be checked for such products.
+
+
+## 522. Round 1657: the integration lemma and C1490 (b) in degree 3 (R698)
+
+### 522.1 Proof
+Balanced is basis-free (T(x,x,y) = T(y,y,x)) and T_(F o A) = T_F o A. srk(T_F) <= r gives V of codim s <= r with T_F = 0 on V^3; in coordinates (u, v) with V = {u = 0} the phase is
+  e(g(u) + sum_(a<b) u_a u_b l_ab(v)/2 + sum_a u_a q_a(v)/2 + sum_a u_a W_a(v)/4)
+up to a degree-2 factor, a function of O(s^2) non-classical polynomials of degree <= 2.
+
+### 522.2 Consequence
+abs(E e(P)) >= delta implies arank(T_P) <= 8 log2(1/delta), srk <= 5 arank + O(log) (Lampert), hence e(P) = e(R) times a function of O(log^2(1/delta)) polynomials of degree <= 2: C1490 (b) in degree 3.
+
+### 522.3 Checks (experiments/s41/r1657_c1491.py)
+
+| check | cases | failures |
+|---|---|---|
+| T_(F o A) = T_F o A, N = 4 | 6 F, all h, g, k | 0 |
+| balanced iff T(x,x,y) = T(y,y,x) | all x, y | 0 |
+| blocks determine the phase (N = 5, s = 1, 2) | 10 forms | 0 |
+
+### 522.4 Referee self-criticism
+1. The number of blocks O(r^2) comes from the u_a u_b l_ab terms; only boundedness is needed.
+2. R697 drew a wrong conclusion from restricted test families; corrected here.
+3. Degree 4 needs a different argument, since partition rank does not give a vanishing subspace.
