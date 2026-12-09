@@ -16929,3 +16929,26 @@ Computation: rank of random m/8 x m/8 Bernoulli(1/2) blocks (input of (a)): mean
 2. The constants (beta = 0.07, gamma, R, c) are only checked for consistency at p = 1/2; for p < 1/2 the RANK-CODE SELECTION step with Bernoulli(p) masks needs beta < p, which conflicts with beta > 2/31 for small p (C1470).
 3. The whole s = 6 argument now spans R634-R642 across nine rounds; it needs to be written as one document (as for s = 4 and s = 5) before it can be audited.
 
+
+
+## Section 465 (round 1600, item 102 round 6/10): S6 proof document; F334; SHARP RANK-CODE SELECTION (R643)
+
+Status: PENDING AUDIT.
+
+### 465.1 proofs/S6_CHAIN_CLAUDE.md
+A self-contained proof of |bias(6-clique parity in G(n,1/2))| <= exp(-c n^2) in nine sections: degree-9 SPARSE-VDC; DET-FORM flattening; apex-pair bits and K-independence; exponential moment and apex factorization; types of an apex; four Laplace linearizations (rows bg, ag, bc, ad); four processes (columns g, selection over G_R[C1,g], rows b, selection over y[b,.] with the row mask, rows a with types); assembly; constants; table of exact checks.
+
+### 465.2 F334 (constant)
+Writing Section 9 of the document showed that the sets Delta1 of R642 (d) lie in D1 and delta and are measured relative to |D1 and delta|, about |D1|/2; the type argument needs |Delta1| >= 2 (1.1) |D1| / 31, so beta >= 0.15 rather than 0.07. Both selection bounds stay exponentially small at beta = 0.15 (2^(H(0.15) - 0.85) < 1 and P(Bin(n,1/2) <= 0.15 n) = exp(-c n)).
+
+### 465.3 Lemma SHARP RANK-CODE SELECTION (R643)
+Claim: for p <= 1/2, r >= 0 and any center z in {0,1}^n, P_p(d(gamma, z) <= r) <= P(Bin(n,p) <= r).
+Proof: change one coordinate of the center. With d1 the distance on the other coordinates, P(d <= r) = P(d1 <= r - 1) + P(d1 = r) P(gamma_i = z_i); the second factor is 1 - p >= p for z_i = 0. Setting all coordinates to 0 gives the claim. QED.
+Consequence: in RANK-CODE SELECTION the low set lies in a ball of radius beta n, so P(low) <= P(Bin(n,p) <= beta n) <= exp(-n D(beta, p)) for beta < p, with no entropy factor.
+Exact check (experiments/s41/r1600_ball.py): all centers for n = 6, 8, one center per weight for n = 10, p in {0.1, 0.2, 0.35, 0.5}, all r: 96 cases, 0 violations. Values for n = 200, beta = 0.15: P(Bin <= 30) = 0.99 (p = 0.1), 0.043 (p = 0.2), 6.5e-7 (p = 0.3), 3.1e-25 (p = 0.5).
+
+### 465.4 Referee self-criticism
+1. The S6 document is assembled from nine registry entries written in nine rounds; it has not been read end to end by anyone but its author, and F334 shows that constants were not tracked across entries.
+2. Section 7.1 of the document states the per-column small ball through rank L_g only; the light-delta and atypical-type events per g must be added to the same bound, which the document says but does not compute.
+3. R643 only fixes the selection over gamma; the q < 1 obstacles for C1470 (non-uniform h, sparser types) are untouched.
+

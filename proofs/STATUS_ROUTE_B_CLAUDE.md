@@ -3843,3 +3843,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1598 (topic check): item 102 (a). After R641 the s = 6 chain C1464 <- C1469 consists of exact factorizations and process bounds down to a single per-vertex rank statement C1469 of the ROW-SPAN type proved for s = 5; the remaining task is to run the s = 5 argument on Gamma_b. Rounds 1599-1600 will try this, then the plan turns to general s and the cubic case.
 
 - Round 1599 (topic check): item 102 (a). The s = 6 chain is closed at p = 1/2 (R642, pending audit): the 6-clique parity has bias exp(-c n^2) under G(n,1/2), the first case with two apices. Round 1600 writes the s = 6 proof document and starts C1470 (general p, planted) or the general-s induction (C1463), whichever the document shows is closer.
+
+- Round 1600 (topic check): item 102 (a)-(d). The s = 6 result now has a self-contained proof document (proofs/S6_CHAIN_CLAUDE.md) for audit, with one constant corrected (F334); R643 removes one of the two obstacles to general p. Next: C1470 for p in (0.15, 1/2) with S-masks, then the general-s induction C1463.

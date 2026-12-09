@@ -1087,3 +1087,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1598: no new external references.
 
 - Round 1599: no new external references (RANDOM-RANK R575 and Chernoff bounds only).
+
+- Round 1600: no new external references (the Hamming-ball maximality at the mode is proved directly in R643).
