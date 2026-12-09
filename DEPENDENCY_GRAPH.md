@@ -1162,3 +1162,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1643: R684 (audit run 134 answered; Lampert 2025 replaces Cohen-Moshkovitz for srk <= C ark over F2; end-to-end check) <- R679 to R683
 - Round 1644: R685 (R679 for k-linear forms) <- R679
 - Round 1645: R686 (RESTRICTED-ARANK every degree; null large-arank bound every degree; F351) <- R574 / R668 (audited), R622 (audited), R685
+- Round 1646: R687 (planted large-arank side in every degree) <- R686, R685, R682, R683; external: Draisma-Karam, Milicevic, Moshkovitz-Zhu

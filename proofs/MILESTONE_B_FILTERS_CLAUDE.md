@@ -18175,3 +18175,25 @@ For a quartic P, ||(-1)^P||_(U4)^16 = 2^(-arank(T)). The symmetric quartic S_4 h
 1. The planted large-arank side in degree D is asserted by analogy, not written.
 2. C1485 is only a programme; a non-classical LOW-R3 has not been formulated.
 3. The quartic checks are at N <= 6, where every quartic has small analytic rank.
+
+
+## 511. Round 1646: the planted large-arank side in every degree (R687)
+
+### 511.1 Statement
+For every D, eps there is A: if the D-linear form T of P has arank(T) >= A then the null bias and E_K abs(planted bias) are at most eps + o(1) (k = o(n)).
+
+### 511.2 Proof
+Per K: planted SPARSE-VDC and R686 steps on S - E(K); R685 on U_K; Jensen over K. Kernel: arank <= prank; Draisma-Karam (bounded subtensor of partition rank r0); prank <= f(arank) over every finite field (Milicevic; Moshkovitz-Zhu); monotonicity; P(E(K) meets R) = O(abs(R) k^2/n^2).
+
+### 511.3 Exact check (experiments/s41/r1646_plantedD.py, 2 s)
+
+| check | cases | failures |
+|---|---|---|
+| per-K chain, K_4 edges, D = 3, 4, k = 2, 3, p in {0.2, 0.5} | 200 | 0 |
+| averaged reduction | 40 | 0 |
+| monotonicity for all R inside U_K | all | 0 |
+
+### 511.4 Referee self-criticism
+1. The kernel argument is qualitative and depends on three external theorems used through their statements.
+2. The checks at K_4 have k comparable to n.
+3. The bounded-arank side for D >= 4 is untouched; it is now the only gap in the degree-D case.
