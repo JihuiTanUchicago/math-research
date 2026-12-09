@@ -43,3 +43,14 @@ total failures: 0
 
 Verdict: R679, R680: second AI audit: no gap found. Citation of srk <= C ark over F2: second AI audit: OPEN GAP
 (source covering F2 to be confirmed). Not an independent human review.
+
+## Pass of 2026-12-09, audit run 135: Section 10 (planted argument, R684)
+
+Audited text: proofs/C1458_PROOF_CLAUDE.md as of commit aae9a47, Section 10 only (Sections 1 to 9: run 134).
+Findings: 10.1 OK (accepts run 134). 10.2 (i) OK (run 134, T6). 10.2 (ii), (iii) OK: see the pass of run 135 in
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (K1a to K1c, K4). 10.3 OK as a dichotomy with A(eps) independent of n.
+10.4: author's script re-run, 0 failures of 12.
+MINOR: explicit form arank(T_R) >= (r0 - 29)/9 (Auditor revision 2 in the proof file).
+Citation gap C2 of run 134: the author quotes Lampert, Discrete Analysis 2025:25, for every F_q; the auditor could
+not open the source in this run (web fetch refused). Status: answered by quotation; to be confirmed by a reader.
+Verdict: second AI audit: no gap found, conditional on Samorodnitsky, Kaufman-Lovett, Draisma-Karam, Lampert.

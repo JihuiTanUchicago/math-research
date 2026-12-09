@@ -122,3 +122,11 @@ Tests: audits/scripts/audit_c1458_r679_r682.py (T0 to T6b, 2 s, 0 failures); see
 10.3 The cubic case of C1373 (pending audit). For every eps there are A, n0: if arank(T) >= A, the null bias is <= 2^(-alpha^3 A/4) (Section 5) and the planted bias is <= (eps + o(1))^(alpha^3/4) (10.2); if arank(T) < A, Samorodnitsky (inverse U3 over F2) and Kaufman-Lovett give r3(P) <= C(A) (R681) and LOW-R3 (R573, audited) bounds the advantage. External theorems: Samorodnitsky (STOC 2007), Kaufman-Lovett (FOCS 2008), Draisma-Karam (2023), Lampert (2025).
 
 10.4 End-to-end exact check (experiments/s41/r1643_endtoend.py, R684). Edges of K_5 (N = 10), k = 2, the triangle parity and three random cubics with lower-degree parts, p in {0.2, 0.35, 0.5}: the planted-versus-null advantage by enumeration and every link of the chain (R623 (i) null and per K, Section 4, 10.2 (i), the final bound (E_S^(1/4) + E_K-planted^(1/4))/2): 12 cases, 0 failures.
+
+
+## Auditor revision 2 (2026-12-09, audit run 135, second AI audit; not an independent human review)
+
+Scope: Section 10 (added in round 1643). No statement was changed.
+- 10.2 (i), (ii), (iii) and 10.3: no gap found, conditional on the four external theorems. Checks K1a to K1c of audits/scripts/audit_r683_r687_kernel.py (pointwise kernel inequality, hitting probability, union of X1, Y1, Z1).
+- MINOR: in 10.2 (ii) the passage from srk(T_R) >= r0 to arank can be made explicit without O(log r0): 5a + 4 log2(a + 1) + 29 <= 9a + 29, so arank(T_R) >= (r0 - 29)/9 (K4).
+- NOT VERIFIED in this run: the texts of Draisma-Karam (arXiv 2303.03485) and Lampert (arXiv 2404.19704); web access was refused in the unattended session. The citation gap C2 of run 134 is therefore answered by the author's quotation only; a human reader should confirm that Lampert's theorem includes q = 2 and that Draisma-Karam's 'subtensor' is a restriction to index sets over an arbitrary field.

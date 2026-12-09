@@ -18108,6 +18108,8 @@ E_K bias(T; U_K^3) <= bias(T; R^3) + P(E(K) meets R) for the best R with abs(R) 
 3. Only degree 3 is covered; C1373 is about degree up to n^(c delta).
 
 
+[Auditor note, run 135 (2026-12-09): 507.1, 507.2 second AI audit: no gap found, conditional on the external theorems. Every step rederived: srk >= arank; the set R depends on T only, not on K; slice rank does not increase under restriction, and directly bias(T; R^3) <= bias(T; X1, Y1, Z1) (K1c); R inside U_K gives bias(T; U_K^3) <= bias(T; R^3) (K1a, 8323 pointwise cases on the edges of K_5); each edge lies in E(K) with probability C(k,2)/C(n,2), union bound (K1b, exact). Script audits/scripts/audit_r683_r687_kernel.py. MINOR (a): '2^(-r0/C0)' must be read with the additive terms of the quoted Lampert bound: srk <= 5 ark + 4 log2(ark + 1) + 29 <= 9 ark + 29, so arank(T_R) >= (r0 - 29)/9 (Section 10.2 (ii) of C1458_PROOF_CLAUDE.md has the correct form). MINOR (b): 'the planted bias is small' means E_K abs(bias P_K) <= (eps + C(eps) k^2/n^2)^(alpha^3/4), which tends to 0 with eps for fixed p but with exponent about 0.0035 q^3. NOT VERIFIED: the statements of Draisma-Karam (arXiv 2303.03485: arbitrary field including F2, subtensor = restriction to index sets, order 3 partition rank = slice rank) and of Lampert (arXiv 2404.19704: valid for q = 2, analytic rank in base q) could not be opened in this run (web access was refused in the unattended session); they are used exactly as quoted in LITERATURE.md, rounds 1642 and 1643. Author's scripts r1642_kernel.py, r1643_endtoend.py re-run: 0 failures.]
+
 ## 508. Round 1643: audit run 134; planted section; write-up Section 19; end-to-end check (R684)
 
 ### 508.1 Audit run 134
@@ -18158,6 +18160,8 @@ Outcome: C1420 (every fixed s) has passed a second AI audit at every dependency;
 3. All cubic bounds are qualitative.
 
 
+[Auditor note, run 135 (2026-12-09): 509.1 (R685) second AI audit: no gap found. The one-mode lemma holds in each mode of a k-linear form (the bias is E (-1)^T, so any mode can play the role of the row mode; T need not be symmetric), Jensen between the k applications uses a^j <= 1, and the coupling uses 1 - (1 - q/k)^k <= q. Exact checks K2a (168 cases, each of the 4 modes, k = 4), K2b (42 cases) of audits/scripts/audit_r683_r687_kernel.py.]
+
 ## 510. Round 1645: RESTRICTED-ARANK in every degree (R686); the symmetric quartic (F351)
 
 ### 510.1 R686
@@ -18176,6 +18180,8 @@ For a quartic P, ||(-1)^P||_(U4)^16 = 2^(-arank(T)). The symmetric quartic S_4 h
 2. C1485 is only a programme; a non-classical LOW-R3 has not been formulated.
 3. The quartic checks are at N <= 6, where every quartic has small analytic rank.
 
+
+[Auditor note, run 135 (2026-12-09): 510.1 (R686) second AI audit: no gap found. The alternating matrix of the quadratic part of D_(h_1)...D_(h_(D-2)) P is A[i, j] = T(h_1..h_(D-2), e_i, e_j) exactly (lower-degree terms of P do not contribute, the diagonal vanishes). Remark: AFFINE-EXP-MOMENT is not needed: E_h 2^(-rank A[S, S]) is the bias of T on S^D by the rank formula for the bias (2^(-rank A) = P_y(A y = 0)), in every degree. Exact check K3a (D = 4, N = 5, 18 cases). 510.2 (F351): the bias of the 4-linear form of S_4 was estimated by sampling (20000 samples): 0.385, 0.190, 0.150, 0.119, 0.125, 0.129, 0.129 for N = 4, 6, 8, 12, 16, 24, 40, consistent with a U4 norm bounded below; the cited correlation bounds were not checked.]
 
 ## 511. Round 1646: the planted large-arank side in every degree (R687)
 
@@ -18198,6 +18204,8 @@ Per K: planted SPARSE-VDC and R686 steps on S - E(K); R685 on U_K; Jensen over K
 2. The checks at K_4 have k comparable to n.
 3. The bounded-arank side for D >= 4 is untouched; it is now the only gap in the degree-D case.
 
+
+[Auditor note, run 135 (2026-12-09): Section 511 (R687) second AI audit: no gap found, conditional on the external theorems (Draisma-Karam in order D over F2; partition rank bounded by a function of analytic rank over F2 in order D: Milicevic, Moshkovitz-Zhu; none opened in this run). The steps are those of R682 (i) and R683 with D in place of 3; per-K inequality checked exactly for D = 4 (K3b, 54 cases). MINOR: in 511.1 'at most eps + o(1)' stands for (eps + o(1))^(a^D/2^(D-1)) on the planted side and 2^(-a^D A/2^(D-1)) on the null side; the statement is correct after renaming eps.]
 
 ## 512. Round 1647: LINEAR-MOD lemma (R688); route to C1485 (C1486)
 
@@ -18224,6 +18232,8 @@ Non-classical cubic phases over F2 are e(C/2 + Q/4 + L/8) with C a classical cub
 3. Integer quadratics mod 4 in the edge variables include the clique-count-like statistics, which may be where any real obstruction lives.
 
 
+[Auditor note, run 135 (2026-12-09): 512.1 (R688) second AI audit: no gap found. Rederived with explicit constant: abs(1 - p + p w^s) <= 1 - 4p/M^2 for p <= 1/2 and s != 0 mod M (from 1 - cos(2 pi/M) >= 8/M^2), so c = 4 (L1, L2a); n k(k-1)/(n(n-1)) <= k^2/n; Lucas (L3). MINOR (a): for g with values in [-1, 1], abs(E_null g - E_planted g) can equal 2 TV (L2c), so 'abs(E g - E g) <= TV' in the registry row holds for the advantage defined as half that difference (the convention of r1647_linmod.py) or for g in [0, 1]; otherwise the final constant is 2M. MINOR (b): replacing exp(-c p (n - k^2)/M^2) by exp(-c p n/(2M^2)) uses k^2 <= n/2, true for large n since delta < 1/2. Script audits/scripts/audit_r688_r689_nonclassical.py. 512.3 is a programme, not audited beyond the form of non-classical cubics over F2 (C/2 + Q/4 + L/8, which agrees with the Tao-Ziegler description as the auditor recalls it; source not opened).]
+
 ## 513. Round 1648: integer quadratics mod 4 (R689, C1487)
 
 ### 513.1 Third derivative
@@ -18247,6 +18257,8 @@ Exact TV of Q mod 4 at K_5, K_6 (paths of length 2, C(W,2), fixed 3-set, random)
 2. Mixed families (C/2 + Q/4 + L/8 jointly) are not treated.
 3. The small-n TV values are dominated by k being a large fraction of n.
 
+
+[Auditor note, run 135 (2026-12-09): 513.1, 513.2 (R689 (i), (ii)) second AI audit: no gap found. Third derivative identity confirmed for 10 random Q with coefficients in Z/4, N = 3, 4, 5, all x, h, g, k (Q1). Restriction (x = y AND z) and planting act on T_Q by coordinate restriction because T_Q depends only on a_ef mod 2 for e, f both free. The claim for 'every function of Q mod 4' uses, for the character t = 2, QUAD-THM (advantage of a classical quadratic, audited separately), and the same convention for the advantage as in the note on Section 512.]
 
 ## 514. Round 1649: the odd graph of an integer quadratic mod 4 (R690, C1488, C1489)
 

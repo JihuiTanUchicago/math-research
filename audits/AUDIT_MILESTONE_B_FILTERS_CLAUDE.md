@@ -5634,3 +5634,60 @@ Tests: audits/scripts/audit_c1458_r679_r682.py, output in audits/AUDIT_C1458_PRO
 
 Verdict: R679 to R682: second AI audit: no gap found (R681 conditional on two external theorems). Not an
 independent human review.
+
+## Pass of 2026-12-09, audit run 135: Sections 507 to 513 (R683 to R689)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 096f513 (Sections 507 to 513 read completely),
+with proofs/C1458_PROOF_CLAUDE.md Section 10 (commit aae9a47) and the registry rows R683 to R689. Section 514
+(round 1649, R690) arrived during the run and is NOT audited.
+
+Findings.
+- 507 (R683, kernel argument; cubic case of C1373): no gap found, conditional on external theorems. Rederived:
+  (1) arank <= srk; (2) R = X1 u Y1 u Z1 is a function of T alone; (3) bias(T; R^3) <= bias(T; X1, Y1, Z1)
+  <= 2^(-arank of the subtensor) and the subtensor has srk >= r0; (4) R inside U_K gives bias(T; U_K^3)
+  <= bias(T; R^3); (5) P(E(K) meets R) <= |R| C(k,2)/C(n,2) for a uniform k-set; (6) with R682 (i) and
+  R623 (i) planted (run 134) the planted bias is at most (eps + C k^2/n^2)^(alpha^3/4); (7) the three
+  regimes of 507.2 are exhaustive and the thresholds A(eps) do not depend on n.
+  MINOR: '2^(-r0/C0)' ignores the additive terms of Lampert's bound (use arank >= (r0 - 29)/9);
+  'planted bias small' has exponent alpha^3/4. Notes inserted after 507.4 and in C1458_PROOF (Auditor revision 2).
+  NOT VERIFIED: the texts of Draisma-Karam and Lampert (web fetch refused in this unattended run). The
+  citation gap C2 of run 134 stays 'answered by quotation, source not opened by the auditor'.
+- 508 (R684): bookkeeping and an end-to-end numerical check; author's script re-run, 0 failures of 12.
+- 509.1 (R685, k-linear restriction theorem): no gap found (K2a, K2b).
+- 510.1 (R686): no gap found; remark that AFFINE-EXP-MOMENT is not needed (K3a). 510.2 (F351): U4 claim
+  for S_4 consistent with sampling (bias of the 4-linear form about 0.128 for N = 16 to 40); citations not checked.
+- 511 (R687): no gap found, conditional (Draisma-Karam order D, Milicevic or Moshkovitz-Zhu over F2; not opened).
+  MINOR wording of eps in 511.1 (K3b).
+- 512.1 (R688 LINEAR-MOD): no gap found; constant c = 4 derived; MINOR (a) factor 2 between the advantage for
+  g in [-1, 1] and TV (holds as stated for the half-difference convention); MINOR (b) k^2 <= n/2 used silently.
+- 513.1, 513.2 (R689 (i), (ii)): no gap found (Q1); the character t = 2 rests on QUAD-THM.
+- Not audited: 509.2 (summary table), 512.2, 513.3 data tables beyond the re-runs below; 512.3, C1485 to C1487
+  (programmes).
+
+Tests.
+$ python3 audits/scripts/audit_r683_r687_kernel.py
+K0 kbias = E(-1)^T, k = 3, 4                                   cases     16  failures 0
+K1a E(K) misses R => bias(T;U_K^3) <= bias(T;R^3)              cases   8323  failures 0
+K1b E_K bias(U_K^3) <= bias(R^3) + P(hit), P(hit) <= |R|C(k,2)/C(n,2) cases   1592  failures 0
+K1c bias(T;R^3) <= bias(T;X1,Y1,Z1), R the union               cases    159  failures 0
+K2a one-mode lemma, k = 4, each of the 4 modes                 cases    168  failures 0
+K2b R685: E_S bias(T;S^4) <= bias(T)^(a^4), a = -log2(1-q/8)   cases     42  failures 0
+K3a R686 D = 4: |bias_p P|^8 <= E_S bias(T;S^4) <= bias^(a^4)  cases     18  failures 0
+K3b R687 (i): |bias_p P_E|^8 <= E_S bias(T;(S-E)^4)            cases     54  failures 0
+K4 5a + 4 log2(a+1) + 29 <= 9a + 29                            cases   5000  failures 0
+total failures: 0
+$ python3 audits/scripts/audit_r688_r689_nonclassical.py
+L1 |1-p+p w^s| <= 1 - 4p/M^2                                       cases   4940  failures 0
+L2a phi_K = phi_null off A_t; |phi| <= (1-4p/M^2)^(|A_t|-C(k,2))   cases   1905  failures 0
+L2b |phi_null - E_K phi_K| <= 2 min(P(hit), ...)                   cases    126  failures 0
+L2c TV <= (1/2) sum_t |..|; sup over g in [-1,1] equals 2 TV       cases     18  failures 0
+   max over instances of sup_{g in [-1,1]} |E g - E' g| / TV = 2.0
+L3 C(w,i) mod 2 is a function of w mod 2^(floor(log2 i)+1)         cases  11700  failures 0
+Q1 Delta_h Delta_g Delta_k i^Q = (-1)^(T_Q), all x, h, g, k        cases     10  failures 0
+total failures: 0
+Author's scripts re-run (experiments/s41): r1642_kernel.py '(*) failures 0'; r1643_endtoend.py 'chain failures 0
+of 12'; r1644_klinear.py 'theorem cases 84 failures 0'; r1645_quartic.py 'cases 69 ... failures 0';
+r1646_plantedD.py 'per-K cases 200 failures 0'.
+
+Verdict: R683 to R689: second AI audit: no gap found (R683, R687 conditional on external theorems whose texts
+were not opened by the auditor). Not an independent human review.
