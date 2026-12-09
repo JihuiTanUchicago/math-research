@@ -18197,3 +18197,28 @@ Per K: planted SPARSE-VDC and R686 steps on S - E(K); R685 on U_K; Jensen over K
 1. The kernel argument is qualitative and depends on three external theorems used through their statements.
 2. The checks at K_4 have k comparable to n.
 3. The bounded-arank side for D >= 4 is untouched; it is now the only gap in the degree-D case.
+
+
+## 512. Round 1647: LINEAR-MOD lemma (R688); route to C1485 (C1486)
+
+### 512.1 LINEAR-MOD
+For L = sum c_e x_e mod 2^j: if E(K) misses A_t = {e : t c_e != 0} then phi_K(t) = phi_null(t); otherwise both characters are at most (1 - c p/M^2)^(abs(A_t) - C(k,2)). Splitting at abs(A_t) = n gives abs(phi_null(t) - E_K phi_K(t)) <= 2 max(k^2/n, exp(-c p (n - k^2)/M^2)), and the advantage of any function of L is at most M (k^2/n + exp(-c p n/(2M^2))). This is where delta < 1/2 enters.
+
+### 512.2 Computations
+
+| n | k | p | TV of W mod 8 | TV of W mod 16 | max advantage of S_4..S_8 |
+|---|---|---|---|---|---|
+| 20 | 3 | 0.25 | 1.8e-5 | 3.5e-2 | 3.5e-2 |
+| 50 | 5 | 0.25 | below 1e-16 | 2.7e-8 | 5.2e-9 |
+| 20 | 3 | 0.5 | 2.4e-7 | 9.6e-3 | 9.6e-3 |
+| 50 | 5 | 0.5 | below 1e-16 | 5.6e-11 | 5.4e-11 |
+
+All exact identities (character laws versus enumeration, phi_K = phi_null off A_t, advantage <= TV <= character bound): 0 failures.
+
+### 512.3 C1486
+Non-classical cubic phases over F2 are e(C/2 + Q/4 + L/8) with C a classical cubic, Q an integer quadratic and L an integer linear form in the bits. Known: L alone (R688), C/2 alone (cubic case), classical quadratics (QUAD-THM). Missing: Q/4 and mixed families.
+
+### 512.4 Referee self-criticism
+1. The non-classical inverse theorem is used only to set up C1486; no step of C1485 is proved beyond the linear part.
+2. The energy-increment argument that would turn correlation into a bounded decomposition is not written.
+3. Integer quadratics mod 4 in the edge variables include the clique-count-like statistics, which may be where any real obstruction lives.

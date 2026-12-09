@@ -1163,3 +1163,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1644: R685 (R679 for k-linear forms) <- R679
 - Round 1645: R686 (RESTRICTED-ARANK every degree; null large-arank bound every degree; F351) <- R574 / R668 (audited), R622 (audited), R685
 - Round 1646: R687 (planted large-arank side in every degree) <- R686, R685, R682, R683; external: Draisma-Karam, Milicevic, Moshkovitz-Zhu
+- Round 1647: R688 (LINEAR-MOD lemma; symmetric polynomials of degree up to n^(1/2 - delta - eps) are harmless; C1486) <- F351, C1485; external: Tao-Ziegler (route only)
