@@ -20014,3 +20014,25 @@ p_A(eps) = sum over S subset A of hat F(S) eps^abs(S), degree <= D, bounded by 1
 1. Small n: M_adj/rho = (k - 2)/(n - 2) is large here, so second/first ratios are not asymptotic.
 2. Random polynomials only; no adversarial search for aligned T_v.
 3. c_2(D) for odd D was taken from the lower even Chebyshev polynomial; the exact extremal constant for odd D should be checked.
+
+
+## 591. Round 1723: exact constant c_2(D) (R763)
+
+### 591.1 Statement
+c_2(D) = 2 floor(D/2)^2: even part reduces odd D to D - 1; V. Markov coefficient theorem for even D.
+
+### 591.2 LP check (r1723_c2lp.py)
+| D | LP max | 2 floor(D/2)^2 |
+|---|---|---|
+| 2 | 2.000000 | 2 |
+| 3 | 2.000000 | 2 |
+| 4 | 8.000000 | 8 |
+| 5 | 8.000000 | 8 |
+| 6 | 18.000013 | 18 |
+| 7 | 18.000013 | 18 |
+| 8 | 32.000000 | 32 |
+
+### 591.3 Referee self-criticism
+1. The V. Markov coefficient theorem is cited, not re-proved.
+2. The LP uses a finite grid (upper bound only up to discretization).
+3. The constant does not touch the real obstacle (C1518).

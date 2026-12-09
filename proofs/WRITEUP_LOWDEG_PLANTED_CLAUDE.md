@@ -585,3 +585,23 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | C1512 | L_(1,2) = O(d^2) (CHLT Conjecture 6) | open |
 | C1513, C1514 | high clique and vertex levels | open (supported for edge-count functions) |
 | C1500, C1496 | rank dominance, diagonal lemma | open for 2 <= t <= d - 2, d >= 5 |
+
+
+## 27. Item 114: polynomial-method rank dominance, vertex blocks beyond matchings, and the second order (rounds 1714-1723; R754-R763) [PA]
+
+27.1 Rank dominance (R752 to R757; recalled from item 113: t = 1 by biorthogonality, t = d - 1 by the swap involution, no congruence beyond parity R754). Any function z -> h(M_x z) has degree <= rank M_x, so an independent choice of one such function per low-rank fibre gives C1500 at t (R755). Uniform choices fail at t >= 2 (F375), but the Rado condition for an independent transversal holds on all relevant forms at d = 3, 4 (R756) and on adversarial forms at d = 5, 6 (R757); the span form C1516b is the target.
+
+27.2 Vertex blocks beyond single counts (R758 to R760). Multi-count functions on disjoint matchings and a star plus a disjoint matching have closed-form vertex blocks (mixed finite differences) and negligible tails; sparse quadratics satisfy tail <= P_3 2^r (spectral norm), with a conjectured M^2 P_3 (C1517).
+
+27.3 Second order (R761 to R763). The second-order planted term involves level-2 coefficients; the absolute level-2 growth is the CHLT conjecture (open beyond degree 2, tied to PRGs for F2-polynomials), but the planted terms need only signed sums, which are coin-problem derivatives bounded by D (level 1) and 2 floor(D/2)^2 (level 2) by V. Markov. Summing the n star contributions loses a factor k (F376); the remaining question is cancellation across vertices (C1518).
+
+| Item | Content | Audit status |
+|---|---|---|
+| R754 | no congruence beyond parity | pending |
+| R755, F375 | polynomial-method criterion, uniform choices fail | pending |
+| R756, R757 | Rado tests d = 3, 4 exhaustive; d = 5, 6 adversarial | pending |
+| R758, R759 | multi-count on matchings; star plus matching | pending |
+| R760 | sparse quadratics, spectral-norm tail bound | pending |
+| R761 | CHLT level-2 status, small-N data | pending |
+| R762, F376, R763 | signed V. Markov bounds, exact constant | pending |
+| C1516b, C1517, C1518 | span form of dominance; sparse tail; vertex cancellation | open |
