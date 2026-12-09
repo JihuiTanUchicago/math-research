@@ -5456,3 +5456,39 @@ A5 BIASED-ARANK: 30 cases (N = 3..5), E_S 2^(-arank_S) = weighted product formul
 
 Verdict: R628: second AI audit: no gap found (identity); its stated consequence for C1373: OPEN GAP (447.3).
 A later pass should: audit Sections 452 to 454 (R629 to R631, the 5-clique parity; 'modulo S-masks').
+
+
+## Audit pass 2026-12-09 (run 128): Sections 452 to 455 (rounds 1587 to 1590, R629 to R632)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit bc18657. Scope: Sections 452 to 455 read completely; the document
+of Section 455 (proofs/S5_CHAIN_CLAUDE.md) audited in audits/AUDIT_S5_CHAIN_CLAUDE.md.
+- 452.2 APEX-ROW, 452.3 row factorization: OK (E1, E2). 452.4: reduction to C1461 OK; Monte Carlo consistent (E6).
+- 453.1 ROW-LINEAR: OK (E4). 453.2: OK as an unmasked reduction to C1462 (HYPERCUBE applied with uniform bits);
+  superseded by 454, C1462 unused afterwards. 453.3 (F328): heuristic, not audited.
+- 454.2 row-span identity: OK (E3). 454.3 ROW-SPAN (1) to (5): OK without masks; with masks see S5_CHAIN Section 7
+  (two MINOR points repaired there).
+- 455: pointer section; accurate.
+Tests: python3 audits/scripts/audit_s5_chain.py (output in audits/AUDIT_S5_CHAIN_CLAUDE.md).
+Verdict: R629, R630 (i), R631, R632: second AI audit: no gap found (conditional on R574, R575).
+
+
+## Audit pass 2026-12-09 (run 128, second unit): Sections 456 to 458 (rounds 1591 to 1593, R633 to R635)
+
+Scope: Sections 456 to 458 read completely.
+- 456.1 DET-FORM: OK (count of subsets T containing the image of sigma is 2^(D-2-|image|)). 456.2: OK (S1).
+- 457.1 APEX-PAIR: OK (S2). 457.2: OK (trivial from AFFINE-EXP-MOMENT). C1463, C1464 open.
+- 458.1: reproduced within sampling error (S3). 458.2: write-up Section 14 not audited (row 26c-43).
+Tests.
+$ python3 audits/scripts/audit_r1591_r1593_six.py
+S1 s = 6 flattening: 72 coefficients (and 72 more after a toggle) by finite differences of the full 6-clique parity = determinant formula, |L|, |R| in {4, 5}: no mismatch; 35 nonzero
+S2 APEX-PAIR: 450 toggles of h1(x0 g0), change of the coefficient = fixed edges times 6 x 6 cofactor: no mismatch; 85 nonzero
+S3 Monte Carlo of the R629 submatrix (p = q = 1/2, full FIVE-FLAT entries with S-masks):
+   m  samples  mean rank  min  max  rank/m^2  -log2 E 2^(-rank/2) / m^2
+   4   16       0.56     0    3   0.035     0.014
+   6   16       2.50     0    7   0.069     0.029
+   8   12      10.50     7   17   0.164     0.074
+  10    6      23.50    16   35   0.235     0.096
+Verdict: R633, R634: second AI audit: no gap found. R635: numerical evidence only.
+A later pass should: audit Sections 459 to 462 (R636 APEX-FACTOR, R637 K-INDEPENDENCE, R638 B x E linearization,
+R639 COLUMN-PROCESS, R640 RANK-CODE SELECTION: the s = 6 reductions; check every 'reduced to' for lost factors).
+

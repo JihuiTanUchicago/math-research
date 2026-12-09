@@ -16614,6 +16614,16 @@ All masks are q-thinnings handled by Chernoff bounds except the mask on B x D1, 
 
 
 
+## Auditor revision (2026-12-09, second AI audit, run 128: Sections 452 to 455, rounds 1587 to 1590)
+
+Scope: Sections 452 to 455 (R629 APEX-ROW, R630 ROW-LINEAR TRIANGLE, R631 ROW-SPAN, R632) read completely and rederived; proofs/S5_CHAIN_CLAUDE.md audited in full (audits/AUDIT_S5_CHAIN_CLAUDE.md). No original text was changed or deleted.
+1. 452.2, 452.3 (APEX-ROW, row factorization): no gap found. The coefficient W_ad and its support were rederived from the formula of R621 and confirmed by independent code (E1: 142 bits, 1683 entries; E2: the inequality E_u 2^(-rank F) <= E_y prod_a 2^(-r_a) exactly on 60 instances).
+2. 453.1 (ROW-LINEAR): no gap found (E4, 361 entries). 453.2: the reduction to C1462 is correct as a reduction without S-masks (the bits w_(d2) = h2(a d2) are uniform only for a d2 in S); it is superseded by Section 454 and C1462 is not used later.
+3. 454.2, 454.3 (ROW-SPAN): no gap found in the unmasked argument; the five steps and the independence of the families (delta; y; G_R[C, D1]; h on B x D2; h on B x C; G_R[C, D2]) were checked one by one. The statement 'modulo F329' is discharged by S5_CHAIN_CLAUDE.md Sections 6, 7, where two MINOR points (exceptional counts m/8 instead of q m/16; an aggregation over b for the thinned masks) are repaired by an auditor note.
+4. 452.4 Monte Carlo: reproduced in order of magnitude with S-masks (E6); at p = 0.3 the mean rank of V_a is about 3 at m = 18 and about 12 at m = 34, so 'the asymptotic regime starts later' is accurate.
+Verdict: R629, R630 (i), R631, R632: second AI audit: no gap found, conditional on R574 (SPARSE-VDC, degree 6) and R575 as registered.
+
+
 ## Section 456 (round 1591, item 101 round 7/10): DET-FORM and the s = 6 flattening (R633); two-apex leakage (F331); C1463
 
 Status: PENDING AUDIT.
@@ -16680,6 +16690,16 @@ proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Section 14, summarizes R626-R635, F324-
 2. The simulated object is the null flattening with S-masks; the planted version is not simulated.
 3. Section 14 restates conditional results; the s = 4 and s = 5 theorems stand or fall with the audits of the two proof documents and of R574.
 
+
+
+## Auditor revision (2026-12-09, second AI audit, run 128, second unit: Sections 456 to 458, rounds 1591 to 1593)
+
+Scope: Sections 456 to 458 (R633 DET-FORM and the s = 6 flattening, R634 APEX-PAIR, R635 Monte Carlo) read completely and rederived. No original text was changed or deleted.
+1. 456.1 (DET-FORM): no gap found. The coefficient of z_e z_f in sum over T of mu(z + sum_(t in T) h_t) is the sum over maps sigma from the D - 2 other variables to the directions of prod h_sigma(i)(z_i) times 2^(D - 2 - |image|), odd only for bijections; permanent = determinant over F2. 456.2: no gap found; 6-sets of type (2,4) or (4,2) have 8 cross edges and do not reach the quadratic part after seven derivatives. Independent test S1: 72 + 72 coefficients (35 nonzero) by finite differences of the full 6-clique parity, |L|, |R| in {4, 5} (the author's check has |L| = |R| = 4 only).
+2. 457.1 (APEX-PAIR), 457.2: no gap found. Test S2: 450 toggles (85 nonzero), all apex pairs, including configurations with three apices on a side.
+3. 458.1: reproduced within sampling error by independent code (S3: mean rank 0.6, 2.5, 10.5, 23.5 for m = 4, 6, 8, 10; -log2 E 2^(-rank/2) / m^2 = 0.014, 0.029, 0.074, 0.096). The data say nothing about the tail, as 458.3 item 1 states.
+4. C1463, C1464 are open conjectures and F331, F332 are obstacles; nothing is claimed for s = 6.
+Verdict: R633, R634: second AI audit: no gap found. R635 is numerical evidence only.
 
 
 ## Section 459 (round 1594, item 101 round 10/10): item 101 summary; APEX-FACTOR (R636); C1465
