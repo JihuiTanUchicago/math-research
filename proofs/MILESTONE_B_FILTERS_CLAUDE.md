@@ -18746,3 +18746,25 @@ If 2P is a function of few degree <= 2 polynomials, halve them to get G with 2G 
 1. The halving step in 532.4 (lifting a function of degree <= 2 polynomials to a degree-4 G with 2G = 2P) is a sketch.
 2. C1494 may be false; no test was run for it.
 3. Random-vector checks used only 200 triples per phase.
+
+
+## 533. Round 1668: analytic reduction of C1494 (R709)
+
+### 533.1 Statement
+If rank(B(x,x)) <= C arank(B) for all symmetric bilinear B over F2 (C1496), then arank(Phi T) <= C arank(T) for realizable T.
+
+### 533.2 Proof
+B_y(x,z) = T(x,z,y,.). bias(T) = E_y 2^(-arank B_y); bias(Phi T) = Pr_{x,y}[T(x,x,y,.) = 0] = E_y 2^(-rank D_y), since x to B_y(x,x) is linear. By C1496 and Jensen, bias(Phi T) >= E_y 2^(-C arank B_y) >= (E_y 2^(-arank B_y))^C = bias(T)^C.
+
+### 533.3 Computation
+| Test | n or N | result |
+|---|---|---|
+| C1496 random search | 3, 4, 5, 6 | max d/arank 2.409, 2.409, 2.409, 1.446 |
+| C1496 hill climbing, rank D = n | 3, 4, 5, 6 | ratios 2.409, 2.023, 1.685, 1.544 |
+| arank(Phi T)/arank(T), structured and random T | 5 | max 1.937 |
+| same | 6 | max 1.493 |
+
+### 533.4 Referee self-criticism
+1. C1496 is unproved beyond rank D = 1; small searches cannot rule out slow growth of the ratio.
+2. N <= 6 arank tests do not distinguish structured from random forms.
+3. The arank-prank conversion constants were not tracked.
