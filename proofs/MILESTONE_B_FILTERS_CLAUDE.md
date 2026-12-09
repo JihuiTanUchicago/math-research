@@ -17881,3 +17881,32 @@ srk(T) <= srk(T_S) + 3 (6 - abs S): 0 violations.
 1. Five forms at N = 6 are a very small sample; sparse forms, which give the smallest constants, took 200 s each and were not sampled further.
 2. No structured worst cases (sums of overlapping monomials as in N = 5) were tried at N = 6.
 3. The write-up repeats statements whose audit is only by an AI auditor; that is stated but not otherwise qualified.
+
+
+## 499. Round 1634: DET-FORM in general degree (R675); summary of item 105 (rounds 1625-1634)
+
+### 499.1 R675
+proofs/DET_FORM_CLAUDE.md: the coefficient of z_e z_f in D_(h_1)...D_(h_(D-2)) P is the sum over degree-D monomials m containing e, f of det[h_j(i)], i in m minus {e, f}. Proof by iterated derivatives (nonempty disjoint subsets, forced singletons). Exact check D = 2..6: 0 mismatches in 175 instances.
+
+### 499.2 Summary of item 105
+
+| result | content | audit |
+|---|---|---|
+| R666 | s = 7 by two-level nesting | audited, no gap found (run 132) |
+| R667 | NESTED ROW PROCESS, every s | audited, no gap found (run 132, R5 to R8) |
+| R668 | SPARSE-VDC general degree | audited, no gap found (run 132) |
+| R669 | C1478 on symmetric cubics; reformulation C1480 | pending audit |
+| R670, F347 | induced witnesses fail | pending audit |
+| R671 | GENERAL NRP with explicit constants | pending audit |
+| R672, F348 | C1480 at N = 4; minor counts fail | pending audit |
+| R673, F349 | greedy witness lemma; certification fails | pending audit |
+| R674 | C1480 at N = 6; write-up Section 18 | pending audit |
+| R675 | DET-FORM general degree | pending audit |
+| F345, F346 | accepted audit findings (runs 131, 129) | accepted |
+
+Outcome: C1420 (every fixed s, every p in (0, 1/2], null and planted) has passed an AI audit at every written step, conditional on R622, R640, R646 and DET-FORM (now R675). The cubic case C1458 is reduced to C1480, open, consistent with every exact test up to N = 6. pequalnp unchanged at 4db4bf9.
+
+### 499.3 Referee self-criticism
+1. Four of ten rounds of item 105 went into witness routes that a single example (the all-ones tensor) excludes.
+2. The interface between DET-FORM and the apex grouping of R647 is asserted, not re-derived, in the new document.
+3. No progress on C1478 (I1) in item 105.
