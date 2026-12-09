@@ -2095,3 +2095,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1712: no new F-entry.
 - Round 1713: no new F-entry.
 - Round 1714: no new F-entry (R754 records the negative congruence data as a result).
+- Round 1715: F375. Uniform polynomial-method choices for rank dominance fail at t >= 2: [M_x z = x] is dependent in 10080 and [M_x z = 0] in 111328 of the 2^24 forms at d = 4, t = 2, although dominance holds in all of them (R755 (iii)).

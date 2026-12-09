@@ -19849,3 +19849,23 @@ Open: C1500 middle ranks (2 <= t <= d - 2, d >= 5), C1512 (CHLT Conjecture 6), C
 1. R754 only rules out congruences modulo 4 and 8 for abs(Z) itself; weighted counts might still carry information.
 2. Most of item 113 is pending audit; the vertex-decomposition results rest on numerics beyond matchings.
 3. The planted single step at growing degree is still not proved: first order is settled, high levels are not.
+
+
+## 583. Round 1715: polynomial-method criterion for rank dominance (R755), F375
+
+### 583.1 Criterion
+z -> h(M_x z) has degree <= rank M_x; independence of one such function per x in R_t gives N_t <= sum over j <= t of C(d, j).
+
+### 583.2 Exhaustive data (r1715_polymethod.c)
+| d | t | forms | [M_x z = x] dependent | [M_x z = 0] dependent | dominance failures |
+|---|---|---|---|---|---|
+| 3 | 0, 1 | 512 | 0 | 0 | 0 |
+| 3 | 2 | 512 | 56 | 140 | 0 |
+| 4 | 0, 1 | 2^24 | 0 | 0 | 0 |
+| 4 | 2 | 2^24 | 10080 | 111328 | 0 |
+| 4 | 3 | 2^24 | 2427312 | 11485888 | 0 |
+
+### 583.3 Referee self-criticism
+1. Only two uniform choices of h_x were tested; a form-dependent transversal (C1516) was not searched.
+2. The sparse d = 5 data asked for in the plan were not collected this round.
+3. The Rado condition in C1516 is stated, not tested.

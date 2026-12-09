@@ -1231,3 +1231,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1712: R752 (C1500 at t = 1 proved: rank-one fibres form a biorthogonal, hence independent, set) <- R716
 - Round 1713: R753 (C1500 at t = d - 1: parity of invertible fibres via the swap involution on Z) <- R716, R752; WRITEUP Section 26 (R744 to R753, audit run 143)
 - Round 1714: R754 (abs(Z) has no congruence beyond parity) <- R753; item 113 closed, item 114 opened
+- Round 1715: R755 (polynomial-method criterion for C1500 via h(M_x z); uniform choices fail at t >= 2), F375 <- R752, F365
