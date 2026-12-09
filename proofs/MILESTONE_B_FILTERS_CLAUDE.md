@@ -18598,3 +18598,24 @@ Let P = 2 qt + W, P2 = 2 qt2 + W2 with integer lifts a_ef of A, w_e of the diago
 Hence G = e(P P2 / 8) = e(D/2 + C/4 + Q/8 + L/16) with integer coefficients D_S = m_S / 4, C_S = m_S / 2, Q_S = m_S, L_a = 2 m_a, and R699 (ii) gives, mod 2: T[abcd] = sum over pairings of (A_ab A2_cd + A_cd A2_ab) = S[abcd]; C_abc = sum of (w_a A2_bc + w2_a A_bc); Q_ab = w_a w2_b + w_b w2_a; L_a = 0. On the other side S[aabc] = w_a A2_bc + w2_a A_bc (the pairing {aa|bc}; the two pairings {ab|ac} are equal and cancel) and S[aabb] = w_a w2_b + w_b w2_a (the pairings {ab|ab} cancel). So T_G = REAL(S(B, B2)), independently of the lifts. QED.
 
 Checked by machine for N = 4, 5, 6 (62 pairs, random lifts w mod 8 and A mod 4, all four generator types): the coefficient identities by exact Moebius inversion (0 failures) and T_G from fourth differences of the value table against REAL(S) (28016 entries, 0 mismatches). Control /16: the fourth difference is not a constant sign in 38 of 40 cases. Self-criticism 3 (are all realizable pair-type fill-ins of this shape) and C1493 remain open and were read as open. Statement unchanged. Script audits/scripts/audit_r1657_r1661.py (part C).]
+
+
+## 527. Round 1662: span of pair pieces (R703)
+
+### 527.1 Statement
+In the realizable coordinates (D, C, Q, L) the span of all REAL(S(B,B2)) is exactly {L = 0}. Generators: D_abcd from (E_ab, E_cd); C_abc from (diag e_a, E_bc); Q_ab from (diag e_a, diag e_b); triangular in the order D, C, Q. S(B,B) = 0. The cokernel L is spanned by e(x_a/16); an L-only form on m coordinates is diagonal of partition rank m (Naslund 2020).
+
+### 527.2 Computation (r1662_span.py)
+| N | D, C, Q, L | total | span of pairs | span of squares | span of rank-1 pairs |
+|---|---|---|---|---|---|
+| 4 | 1, 4, 6, 4 | 15 | 11 | 0 | 11 |
+| 5 | 5, 10, 10, 5 | 30 | 25 | 0 | 25 |
+| 6 | 15, 20, 15, 6 | 56 | 50 | 0 | 50 |
+
+### 527.3 Consequence for C1493
+The span question has a complete answer, so C1493 is a counting question (C1493b): O_r(1) pair pieces, O_r(1) slice pieces, an L-part on O_r(1) coordinates and a remainder on a subspace of codimension O_r(1). Part (2) of the round task (symmetrizing a partition-rank decomposition in characteristic 2) was not completed.
+
+### 527.4 Referee self-criticism
+1. Spans were computed from 3000 random samples, which only lower-bounds the span; the upper bound L = 0 is proved, and the samples reached it.
+2. The counting statement C1493b, which is the real content, was not advanced.
+3. The bound on the L-part of a bounded-rank form is not proved; Naslund only covers pure diagonal tensors.
