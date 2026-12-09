@@ -18824,3 +18824,22 @@ Normal form: C1496 is equivalent to |Z| <= 3^d, Z = {(x,z) : x o z = A(x,z)}; fi
 1. BEST is the tautological rule; no explicit rule that always works was found.
 2. The claim that the d = 4 AVG failures are equality cases was not checked.
 3. The counting form suggests a polynomial-method proof, which was not attempted.
+
+
+## 536. Round 1671: structure of the zero set (R712) and F358
+
+### 536.1 R712
+|Z| is odd (the swap has only the fixed point (0,0)). Tensor form: |Z| = sum_x 2^(d - rank M_x), M_x = sum_i x_i M_i, (M_i)[k][i] = delta(k,i).
+
+### 536.2 Spectrum at d = 3 (all 512 normal forms)
+| |Z| | 15 | 17 | 19 | 21 | 23 | 27 |
+|---|---|---|---|---|---|---|
+| forms | 8 | 84 | 168 | 140 | 84 | 28 |
+
+### 536.3 F358
+Single-entry deletion compression: 23 stuck forms at d = 3 (|Z| = 27: 12, 23: 9, 21: 2), 33 of 2000 at d = 4. Entropy: Pr[(X_k,Z_k) = (1,1)] up to 0.2222 (d = 3), 0.2319 (d = 4).
+
+### 536.4 Referee self-criticism
+1. No proof of C1496 was found; the round produced structure and a failure record.
+2. Whether the 28 maximizers at d = 3 are GL images of the diagonal was not checked.
+3. The geometric-rank route was only named, not tried.
