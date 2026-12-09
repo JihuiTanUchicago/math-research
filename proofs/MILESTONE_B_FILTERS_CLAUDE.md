@@ -20082,3 +20082,22 @@ Open: C1516b (span form of rank dominance), C1517 (M^2 sparse tail), C1518 (vert
 1. Short hill climbs (6 restarts x 150 steps at n = 6, 2 x 25 at n = 7).
 2. Structured star and clique candidates with exact formulas were not added this round.
 3. The trend with n cannot be read from n = 6, 7.
+
+
+## 594. Round 1726: full planted difference at growing degree (R766)
+
+### 594.1 Data (r1726_growD.py, n = 10^6)
+| shape | k | D = 2 | 4 | 8 | 16 | 32 | 64 | worst abs(full/first - 1) |
+|---|---|---|---|---|---|---|---|---|
+| matching | 32 | 0.7500 | 0.6284 | 0.6043 | 0.5985 | 0.5970 | 0.5967 | < 1e-10 |
+| matching | 251 | 0.7500 | 0.6284 | 0.6043 | 0.5985 | 0.5970 | 0.5967 | < 1e-10 |
+| matching | 501 | 0.7500 | 0.6284 | 0.6043 | 0.5985 | 0.5970 | - | < 1e-10 |
+| star | 32 | 0.7500 | 0.6284 | 0.6043 | 0.5985 | 0.5970 | - | 2.3e-7 |
+| star | 251 | 0.7500 | 0.6284 | 0.6043 | 0.5985 | 0.5970 | - | 1.7e-5 |
+
+Entries: Adv/(rho D).
+
+### 594.2 Referee self-criticism
+1. n = 10^8 and several delta = 0.45 rows were not computed (runtime).
+2. Only square waves; the composition families were not run at large D.
+3. The range D <= 64 is far below where higher orders could matter for these families.

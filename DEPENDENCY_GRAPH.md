@@ -1242,3 +1242,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1723: R763 (c_2(D) = 2 floor(D/2)^2, V. Markov plus parity reduction) <- R762; WRITEUP Section 27 (R754 to R763)
 - Round 1724: R764 (second-order planted term = E_K W_2(E(K))) <- R762, R763; item 114 closed, item 115 opened
 - Round 1725: R765 (adversarial second-order data: below 0.2 rho D at n = 6, 7; cancellation across K not needed), F377 <- R764
+- Round 1726: R766 (extremal families: Adv/(rho D) tends to 0.597 up to D = 64; higher orders below 2e-5 relative) <- R741, R749, R750

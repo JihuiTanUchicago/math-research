@@ -1242,3 +1242,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1723: V. A. Markov coefficient theorem (for a polynomial of degree n bounded by 1 on [-1, 1], abs([x^k] p) <= abs([x^k] T_n) when n - k is even; classical, as presented in standard texts on Chebyshev polynomials, e.g. Rivlin); used in R763.
 - Round 1724: no new literature; pequalnp repository unchanged (4db4bf9).
 - Round 1725: no new literature.
+- Round 1726: no new literature.
