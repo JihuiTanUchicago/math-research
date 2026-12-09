@@ -543,3 +543,23 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R731-R733, F367 | clique degrees, Fourier identity, adversarial data | pending |
 | Tao-Ziegler Theorem 1.20 | cited | located by AI read, human confirmation pending |
 | C1508 | degree-aware single-step bound | open |
+
+
+## 25. Item 112: the degree-aware single step after audit run 142 (rounds 1695-1703; R735-R743) [PA]
+
+25.1 Consolidation (R735). The fixed-degree theorem is written out in proofs/FIXED_DEGREE_PLANTED_CLAUDE.md. Audit run 142: no gap found in the assembly; the missing citation E5 (arank <= prank and monotonicity of analytic rank, Lovett 2019) was added in round 1701, together with the definition of T_P and the order of restriction in L2.
+
+25.2 Correction (audit run 142, F371). The square wave 1[(w + c) mod 2D >= D] of an edge count has GF(2) degree <= D and planted advantage about 0.6 D rho; the D^(1/2) growth of C1508b and the readings of R736 and R737 are withdrawn. C1508c: the single-step constant c_D is of order D; c_2 = 3/2 exactly at first order (auditor lemma). The use of the single step (c_D = o(n^(2 - 2 delta))) is unaffected.
+
+25.3 Structure of the planted difference (R738, R739, R743). Planted - null = E_K Delta_K with Delta_K = E[F | E(K) present] - E F; per clique the deviation can be 1, so rho comes from averaging (juntas: Adv <= 2 abs(J) rho). Level by level: the first-order part is the coin-problem term -rho sum_e hat F(e); the second-order part is at most M_2 L_(1,2) with M_2 = C(n-3,k-3)/C(n,k) for k >= 3 (adjacent pairs dominate); the full level sum with the known growth bounds diverges (F368).
+
+25.4 The first-order constant (R740 to R742). Degree 1: E_K abs(Delta_K) <= rho exactly. Searches and exhaustive symmetric tables: max ratio 1.5 (D = 2, 3), 2.51 (D = 4), 4.83 (D = 8), always attained by square waves with Adv = E_K abs(Delta_K). Cited: symmetric degree-d polynomials have L_(1,1) <= Pr[p = 1] O(d) (Blasiok et al.), so the first-order constant is Theta(D) for this class; degree 2: L_(1,1) <= 1 + 2^(1/2) (Becker et al.); general degree: only 2^(3D) (CHHL).
+
+| Item | Content | Audit status |
+|---|---|---|
+| R735 | fixed-degree theorem, consolidated | audited run 142 (no gap; E5 added) |
+| R736, R737 | thresholds on matchings and overlaps | numbers reproduced run 142; reading withdrawn (F371) |
+| R738 | level decomposition, first-order term | pending |
+| R739 to R743 | restriction form, averaged influence, square waves, first-order constant, level split | pending |
+| C1508c | c_D of order D | lower bound about 0.6 D; upper bound open |
+| C1509, C1511, C1512 | high levels; level-1 and level-2 growth O(d), O(d^2) | open |

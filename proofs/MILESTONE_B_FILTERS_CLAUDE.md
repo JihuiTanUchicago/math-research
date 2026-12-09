@@ -19561,3 +19561,25 @@ The level-1 maxima equal the planted values of R741 (n = 1000, k = 8).
 1. The cited theorems are known from search snippets only; constants hidden in O(d) were not read.
 2. The symmetric reduction applies to functions of one edge count; mixed symmetric structures are not covered by (i).
 3. Nothing here controls levels l >= 2 (C1509).
+
+
+## 571. Round 1703: level split of the planted difference (R743)
+
+### 571.1 Statement
+Level 1: Pr[e in E(K)] = rho for every edge, so the level-1 part is -rho sum_e hat F(e). Level 2: Pr[pair in E(K)] = C(n-3,k-3)/C(n,k) (adjacent) or C(n-4,k-4)/C(n,k) (disjoint); the level-2 part is at most M_2 L_(1,2).
+
+### 571.2 Exact data (r1703_levels.py, n = 6, k = 3, rho = 0.2, M_2 = 0.05)
+| F | difference | level 1 | level 2 | M_2 L_(1,2) | levels >= 3 |
+|---|---|---|---|---|---|
+| MAJ3 triangle | -0.27500 | -0.30000 | 0 | 0 | +0.02500 |
+| MAJ3 matching | -0.30000 | -0.30000 | 0 | 0 | 0 |
+| square wave c = 0 on K4 | -0.40000 | -0.37500 | -0.03750 | 0.04688 | +0.01250 |
+| square wave c = 2 on K4 | -0.07500 | -0.15000 | +0.07500 | 0.09375 | 0 |
+| square wave c = 0 on matching + 3 | -0.39375 | -0.37500 | -0.01875 | 0.04688 | 0 |
+
+All 16 square waves pass; identity error 6e-17.
+
+### 571.3 Referee self-criticism
+1. At n = 6, k = 3 the ratio M_2/rho = 1/4 is far from its asymptotic (k/n); the data do not separate the orders.
+2. The level-2 bound uses absolute values and ignores the sign structure seen in the data.
+3. C1512 is stated with a loosely derived condition; it needs a cleaner formulation.
