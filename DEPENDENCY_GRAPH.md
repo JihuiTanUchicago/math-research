@@ -1194,3 +1194,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1675: R716 (C1500 rank dominance implies C1496, Abel summation; t = 0 proved) <- R711; F360 (pointwise rank bound fails)
 - Round 1676: R717 (C1500 exhaustive at d = 4; t = 1 case proved: rank-one fibres are linearly independent) <- R716
 - Round 1677: R718 (support-VC fails, F361; basis rescue in all failing cases) <- R717; C1500 <- C1501 (VC <= t in some basis) + Sauer-Shelah
+- Round 1678: R719 (greedy low-rank basis: VC(R_t) <= t in all data; t = 1 proved via R717) <- R717, R718; C1501 <- C1502 (greedy basis). Audit run 139 answered (minor notes on R710 (iv), the count of 573892, Abel range).

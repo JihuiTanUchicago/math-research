@@ -18978,3 +18978,23 @@ Example (d = 3, t = 1): R_1 = {0, e2, e3, e1 + e2 + e3} shatters {2, 3}; it is i
 1. C1501 is conjectured from small data; the basis was found by brute force over GL(d).
 2. No candidate canonical basis was tested.
 3. Sauer-Shelah gives only the bound, not the equality structure.
+
+
+## 544. Round 1678: greedy low-rank basis (R719); audit run 139 answered
+
+### 544.1 Audit run 139
+R706, R707, R710 to R717: no gap found. Minor notes accepted: R710 (iv) weak step by the principal block (pivot wording withdrawn); 573892 counts unordered tuples; Abel summation over t = 0..d.
+
+### 544.2 R719
+| d | forms | greedy failures | greedy (reverse ties) failures | coordinate-basis failures |
+|---|---|---|---|---|
+| 3 | 512 (all) | 0 | 0 | 12 |
+| 4 | 20000 | 0 | 0 | 51 |
+| 5 | 2000 | 0 | 0 | 0 |
+
+t = 1 proved: R_1 minus 0 consists of greedy basis vectors (R717).
+
+### 544.3 Referee self-criticism
+1. C1502 for t >= 2 is unproved.
+2. d = 4 is sampled; an exhaustive run over 2^24 forms is feasible and was not done.
+3. Tie-breaking was tested in two orders only.
