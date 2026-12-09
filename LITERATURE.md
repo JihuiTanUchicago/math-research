@@ -1146,3 +1146,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 
 - Round 1628: Analytic rank versus slice/partition rank for trilinear forms over finite fields: ark <= srk is standard; srk <= C ark (linear bound) is due to Adiprasito, Kazhdan and Ziegler and, independently, Cohen and Moshkovitz; A. Lampert, Slice rank and analytic rank for trilinear forms, Discrete Analysis 2025:25, gives an elementary proof in which the linear forms of the slice-rank decomposition are obtained by fixing coordinates. A 2026 preprint by Q. Chen and K. Ye claims the equivalence of partition and analytic rank for every order over every finite field (not used here, not checked).
 - Round 1629: no new references; the value srk = N for the diagonal tensor (Tao, Sawin) is used as an exact check.
+- Round 1630: no new references.

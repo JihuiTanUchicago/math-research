@@ -17784,3 +17784,23 @@ F347: the disjoint-witness statement is false. Slice rank of a dense form is car
 1. N = 4 is tiny; the iw notion is one specific formalization of disjoint witnesses and a weaker non-induced notion is not tested.
 2. The failure of one proof strategy says nothing about C1480 itself.
 3. The overlapping-witness programme is only sketched.
+
+
+## 495. Round 1630: response to audit run 132; GENERAL NRP with explicit constants (R671)
+
+### 495.1 Audit run 132
+SGEN Sections 15 to 17 (s = 7, NESTED ROW PROCESS) and SPARSE_VDC_CLAUDE.md (R668, general degree) were audited with no gap found; four MINOR findings in SGEN (R5 to R8) and one in SPARSE_VDC were repaired by the auditor. All accepted. Consequence: every step of C1420 for fixed s >= 4 has now passed an AI audit, conditional on R622, R640, R646 and DET-FORM R633 in general degree.
+
+### 495.2 R671
+SGEN Section 18 writes GENERAL NRP out: exact free / fixed / inner split at depth j (2j + 1 free rows), statement with row sets of size >= (1 - g/2) m, base x_(d-1) = min(q a_s/6, g/8), step x_j = min(q c_j/2, g/8) with H(3 c_j) <= x_(j+1)/(2 d0^(2j+3)), and the bound log2(1/c_s) <= 4 (s-5)^2 log2 d0 + 2 (s-5) log2(1/q) + 8 (s-5) log2 s + 4.
+
+| check | result |
+|---|---|
+| split bookkeeping, d <= 10, all depths | 0 failures |
+| binom(m, k) <= 2^(H(k/m) m), m <= 200 | 0 failures |
+| recursion versus bound, s = 6..12, q in {1, 1/2, 1/10} | max ratio 0.337 |
+
+### 495.3 Referee self-criticism
+1. The constants a_s and g of R8 are not computed; they enter only as a factor (a_s g)^(s-5).
+2. The bound is quasi-polynomial in s; for the s used in applications (s growing with the instance) this matters and is not addressed.
+3. DET-FORM R633 in general degree is now the unaudited dependency nearest to the main line and has not been rewritten.

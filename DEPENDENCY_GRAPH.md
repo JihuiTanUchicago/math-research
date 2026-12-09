@@ -1146,3 +1146,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1627: R668 (SPARSE-VDC general-degree document) <- R573, R574; supports every clique document (S4, S5, S6, SGEN)
 - Round 1628: R669 (C1478 on symmetric cubic forms; partition-rank reformulation C1480) <- R653; external: AKZ, Cohen-Moshkovitz, Lampert (srk <= C ark for trilinear forms)
 - Round 1629: R670 (exact slice rank for N = 4; failure of disjoint witnesses, F347) <- R669, C1480
+- Round 1630: R671 (GENERAL NRP with explicit constants) <- R667, R666, audit run 132 (R5 to R8)

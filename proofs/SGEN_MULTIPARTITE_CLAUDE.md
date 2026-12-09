@@ -244,3 +244,33 @@ R7 (S-masks of pair edges at p < 1/2; replaces 'Section 12 applies verbatim' in 
 R8 (nested typicality, 16.2 and the last paragraph of 17.3). It closes for the following reason, which should be stated: all fixed vectors live in F2^C with |C| <= d0, which has finitely many subspaces (a number depending on s only). Call a family X on Q_b typical given earlier families Y on Q_b if for every subspace W the number of v with Y(v) in general position modulo W and X(v) outside W + span Y(v) is at least a fixed fraction of the number with Y(v) in general position modulo W; failure probability 2^(-c m) by Chernoff and a finite union. This gives the nested counts for all chains (v_1, ..., v_(b-1)) at once, for the frozen rows eta(v_a, Q_b) as well (they are independent across v_b given the chain). One point is new at s >= 7: the L2 data alpha_t(p1, .), t >= 7, and the L3 data beta_t(p2, .) enter the same admissibility condition, while the L2 event must be uniform over typical L3 data. Use Markov: P over (alpha_t(p1, .), beta(p2, .)) of 'beta not typical relative to alpha_t(p1, .)' is <= 2^(-c m), so outside a set of beta-values of probability 2^(-c m/2) (charged to the column p2) each row p1 is incompatible with probability <= 2^(-c m/2) over its private alpha_t(p1, .), independently across p1; 10 (ii) then applies.
 
 Tests: audits/scripts/audit_sgen_s7_nested.py (T1 to T4, 1 s): general nonvanishing by brute force (200 cases, 0 disagreements); stacked rank >= span/d (2000 cases, 0 violations); K_(p1, v5) != 0 for s = 7 (m = 2, 3) and s = 8 (m = 2) in 300 of 300 random instances (no hidden characteristic-2 cancellation in the sum over deeper vertices); linearity of M_(v5 v6) in the block eta(v5, P7) on the 16 x 16 determinants (0 mismatches). These are consistency checks at m <= 3, not evidence for the asymptotic constants.
+
+
+## 18. Response to audit run 132: GENERAL NRP with explicit constants (R671, round 1630)
+
+18.1 Acceptance. The four MINOR findings of run 132 are accepted as stated: R5 (the general statement with frozen ancestors is what 17.3 proves), R6 (row sets of size >= (1 - g/2) m instead of m/2; target dimension d0 to the number of free rows), R7 (S-bits of the pair edges v_a v_b, b >= a + 2, are a fixed family at v_b; the S-bit of v_a v_(a+1) thins the direct sum by q/2), R8 (nested typicality through the finitely many subspaces of F2^C, with the Markov step for alpha_t(p1, .) against beta(p2, .)). Nothing in Sections 16, 17 is changed; this section writes the induction of R5 out with every constant, as asked in item 2 of the run 132 list.
+
+18.2 Bookkeeping (R5, exact check (1) of r1630_gnrp.py). Chain v_1, ..., v_d (d = s - 4). At depth j (1 <= j <= d - 1; v_1, ..., v_(j-1) frozen, rows v_j, columns v_(j+1)) the pair rows split exactly into
+- the linear variable eta(v_j v_(j+1));
+- free rows eta(v_a v_(a+1)), eta(v_a v_(a+2)) for a < j (with the three original free rows: f_j = 2j + 1 free rows for j <= d - 2);
+- fixed rows eta(v_a v_b), a < j, b >= a + 3, each a function of the single vertex v_b given the chain;
+- inner rows eta(v_a v_b), j <= a < b, other than the linear variable (the variables of NRP at depth j + 1).
+Target dimension of a block at depth j: D_j = d0^(f_j).
+
+18.3 Statement GNRP(j). For every frozen chain (v_1, ..., v_(j-1)) and every value of the fixed families typical in the sense of R8 (and of the S-masks, R7), outside an event of probability exp(-x_j m^2 / 4) over the inner rows, the block matrix [F_j(v_j, v_(j+1))] has span dimension >= x_j m on every set of >= (1 - g/2) m rows. Here g in (0, 1) is the typical fraction of R8 (depends on s and q only).
+
+18.4 Base j = d - 1. Row v_(d-1) is uniform on the direct sum of the images over the admissible v_d whose S-bit with v_(d-1) is present; by GENERAL NONVANISHING and typicality this has dimension >= (q/2) a_s m for every good row (a_s = admissible fraction of R8; Chernoff for the S-bits, failure 2^(-c m) charged to v_(d-1)). Lemma A applied to the >= g m / 2 good rows of any set of size >= (1 - g/2) m gives span >= x_(d-1) m with
+  x_(d-1) = min(q a_s / 6, g / 8),
+failure 2^(g m/2) 2^(-x m (g m/4 - x m)) <= 2^(-x m^2/8) for each set, and a union over 2^m sets.
+
+18.5 Step j + 1 to j. Fix a typical row v_j and its private block eta(v_j, Q_(j+2)). By GNRP(j + 1) (applied with v_j frozen, R5) the linear map eta(v_j, Q_(j+2)) to (M(v_j, v_(j+1)))_(v_(j+1)) has, on every set Z of >= (1 - g/2) m columns v_(j+1), span >= x_(j+1) m, hence stacked rank >= x_(j+1) m / D_(j+1) (R1). If fewer than 3 c'_j m of the M(v_j, v_(j+1)) are nonzero, then the uniform image vanishes on a set Z of size >= m - 3 c'_j m >= (1 - g/2) m (as 3 c'_j <= g/2), which has probability <= 2^(-x_(j+1) m / D_(j+1)) for each Z (Lemma B); the union over Z costs binom(m, 3 c'_j m) <= 2^(H(3 c'_j) m) (exact check (2)). Choose
+  H(3 c'_j) <= x_(j+1) / (2 D_(j+1)),  3 c'_j <= g/2,
+so the failure is <= 2^(-x_(j+1) m / (2 D_(j+1))), charged to v_j. Given this, the row v_j is uniform, over eta(v_j v_(j+1)) and its S-bits (R7), on a direct sum of dimension >= (q/2) 3 c'_j m. Lemma A over the good rows (private data eta(v_j, Q_(j+1) u ... u Q_d), independent given the inner rows) gives GNRP(j) with
+  x_j = min(q c'_j / 2, g / 8).
+Every union is over 2^(O(m)) values of fixed data or row sets against exp(-x_j m^2/4).
+
+18.6 Size of the constant. Since H(t) <= t log2(e/t), the choice 3 c'_j = t with t log2(e/t) = x_(j+1)/(2 D_(j+1)) is admissible, so log2(1/c'_j) <= log2(1/x_(j+1)) + log2 D_(j+1) + log2 log2(1/x_(j+1)) + O(1). Summing over the d - 2 steps with log2 D_(j+1) = (2j + 3) log2 d0:
+  log2(1/c_s) <= 4 (s - 5)^2 log2 d0 + 2 (s - 5) log2(1/q) + 8 (s - 5) log2 s + 4,
+for a_s = g = 1/2; for general a_s, g add (s - 5) log2(1/(a_s g)). Thus c_s >= q^(2(s-5)) d0^(-4 (s-5)^2) s^(-8(s-5)) / 16 (times the a_s, g factor): positive for each fixed s, quasi-polynomially small in s. Exact check (3): the recursion iterated numerically for s = 6..12 and q in {1, 1/2, 1/10} stays below this bound (maximum ratio 0.337).
+
+18.7 Status. With run 131 (s <= 6) and run 132 (s = 7 and NRP), the Theorem of this document (C1420 for every fixed s and every p in (0, 1/2], null and planted) rests on R574 in general degree (audited in run 132 via R668, no gap found), R622, R640, R646, and DET-FORM R633 in general degree. This section adds explicit constants only and is pending audit.
