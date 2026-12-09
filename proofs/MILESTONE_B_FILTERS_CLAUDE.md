@@ -19288,3 +19288,21 @@ The architecture is constant-degree (F366). Literature: quantitative U4 (Tidor, 
 1. Small N: the block exponents are below q^D because the deficit per block is large; the asymptotic claim q^D is heuristic.
 2. The planted side at p = 1/2 still needs the per-K restriction of R687, whose loss was not re-examined.
 3. Literature search on AC0[parity] clique lower bounds was not done this round.
+
+
+## 558. Round 1691: literature on clique lower bounds and exact GF(2) degrees (R731)
+
+| n | k | edges | deg_GF2(k-clique exists) | monomials | deg(clique-count parity) |
+|---|---|---|---|---|---|
+| 4 | 3 | 6 | 6 | 11 | 3 |
+| 5 | 3 | 10 | 9 | 155 | 3 |
+| 6 | 3 | 15 | 15 | 4563 | 3 |
+| 5 | 4 | 10 | 9 | 15 | 6 |
+| 6 | 4 | 15 | 13 | 425 | 6 |
+
+Literature (snippets): Rossman (AC0 and monotone average-case k-clique), Chen-Flum (AC0 planted clique), Gamarnik-Mossel-Zadik (sharp thresholds), Mardia-Verchand-Wein (non-adaptive low-degree), arXiv 2611.11701 (F2 fooling bounds for noisy k-XOR). No AC0[parity] planted-clique lower bound found.
+
+### 558.1 Referee self-criticism
+1. The degree computation is exact but only for n <= 6.
+2. The absence of an AC0[parity] result is a search outcome, not a literature survey.
+3. No new idea for growing degree was produced this round.

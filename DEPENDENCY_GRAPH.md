@@ -1207,3 +1207,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1688: R728 (base in the model of R687; every fixed degree D: s_D(n) -> 0) <- R686, R687, Tao-Ziegler Theorem 1.20 (all s); R727 base now via R728 (i)
 - Round 1689: R729 (admissible degree of the R728 chain; F366 architecture limit) <- R686, R728
 - Round 1690: R730 (a^D loss of R686 is an artifact for p = 1/2; genuine q^D loss for q < 1 via block tensors; F366 stands) <- R686, R729
+- Round 1691: R731 (exact GF(2) degree of clique detection, n <= 6) <- none; literature snippets on AC0 clique lower bounds
