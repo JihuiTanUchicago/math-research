@@ -19219,3 +19219,27 @@ C1505 holds up to cited theorems; with R726 the degree-4 case of C1373 is comple
 1. R501 is stated for the product planted model; its applicability to the planted model of R687 (per K, slice) must be checked against Section 553.1.
 2. Everything is qualitative (Tao-Ziegler); no rate for s_D(n).
 3. The extension to every fixed degree is only indicated.
+
+
+## 555. Round 1688: every fixed degree (R728)
+
+### 555.1 Base in the model of R687
+Delta(S) = E_K[(-1)^(j_K) (1-2p)^(abs(S) - j_K)] - (1-2p)^abs(S); terms with j_K = 0 cancel; so abs(Delta(S)) <= 2 min(Pr[j_K > 0], (1-2p)^(abs(S) - C(k,2))) <= 2 min(abs(S) C(k,2)/C(n,2), (1-2p)^(abs(S) - C(k,2))). Splitting at abs(S) = C(k,2) + m with m = log n / log(1/(1-2p)) gives s_1(n) <= n^(-(2 - 4 delta) + o(1)).
+
+### 555.2 Induction on D
+Order of choices: eps, then r_D (large-rank threshold, R686/R687), then K_D (Tao-Ziegler with s = D - 1 at U^D level 2^(-G_D(r_D)/2^D)), then n_D (induction hypothesis for D - 1 with tolerance eps / (2^(D+2) 2^((D-1) K_D))).
+
+### 555.3 Computation (r1688_base.py)
+| Check | n, k | p | result |
+|---|---|---|---|
+| formula versus brute force | 5, 2 | 1/4, 1/2 | 0 mismatches (352 sets) |
+| abs(Delta) <= 2 Pr[S meets E(K)] | 7, 3 | 1/4 | 0 violations, max 0.2143 |
+| same | 7, 3 | 1/2 | 0 violations, max 0.1429 |
+
+### 555.4 What remains for C1373
+The fixed-degree theorem is qualitative; C1373 needs degree n^(c delta). The obstruction is the non-explicit K in Tao-Ziegler Theorem 1.20.
+
+### 555.5 Referee self-criticism
+1. The planted model of R687 is described in words; the formula assumes edges inside K are forced to 1 and all others independent p-biased, to be matched with R687 exactly.
+2. R686/R687 are applied in every degree D as registered; their constants grow with D.
+3. The statement covers phases of a single polynomial; functions of several polynomials of degree <= D reduce to it by Fourier over the factor, which is not written out here.
