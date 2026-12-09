@@ -20255,3 +20255,20 @@ Open: C1521 (d >= 5), C1518b, C1512b. Next: item 116 (rounds 1735-1744).
 1. Collected cyclic forms at d = 5 come from hill-climbing trajectories and may contain near-duplicates.
 2. No cyclic form at d = 6, so C1521 there is untested.
 3. Item 115 results all await audit; audit run 143 is the latest.
+
+
+## 603. Round 1735: structure of cyclic forms and single repairs (R775), F382
+
+### 603.1 Data (r1735_rule.c)
+| d | cyclic forms | shortest cycle 3 / 4 | single repair exists | rule A | rule B | rule C (task) | rule D |
+|---|---|---|---|---|---|---|---|
+| 3 | 56 | 56 / 0 | 56 | 56 | 56 | 0 | 0 |
+| 4 | 55440 | 50400 / 5040 | 52080 | 52080 | 52080 | 0 | 0 |
+| 5 | 200 (hill climbing) | 181 / 19 | 73 | 73 | 73 | 0 | 0 |
+
+A: some fibre on a cycle; B: rank-2 fibre on a shortest cycle; C: successor-image shift; D: rank-1 fibre.
+
+### 603.2 Referee self-criticism
+1. Rules A and B coincide with "any single repair" in the data; this says where to modify, not how.
+2. The d = 5 forms come from one hill-climbing run (possible near-duplicates).
+3. Two-modification forms were not analysed.
