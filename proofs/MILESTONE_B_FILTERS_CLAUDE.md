@@ -19689,3 +19689,24 @@ Symmetric over all N <= 64 at D = 3: level 1 max 1.5 (N = 3). The level-1 maximi
 1. H is a conjecture (CHLT Conjecture 7); only level 1 is known (4 d).
 2. The controlled range is computed with the crude bound (k/n)^v near the threshold; exact M_l was used in the script.
 3. C1513 is a reformulation, not progress on the high part.
+
+
+## 576. Round 1708: vertex Moebius decomposition (R748)
+
+### 576.1 Identity
+Psi(U) = sum over S with V(S) = U of hat F(S) (-1)^abs(S) = Moebius inverse of phi over vertex sets; planted - null = sum over abs(U) >= 2 of Psi(U) C(n - u, k - u)/C(n, k). Errors at n = 7: 0 (Moebius form), 0 (k = 3, 4).
+
+### 576.2 Data (n = 7, mean/max abs(Psi) by u)
+| F | u = 2 | u = 3 | u = 4 | u = 5 | u = 6 | u = 7 |
+|---|---|---|---|---|---|---|
+| MAJ3 matching | 0.071/0.5 | 0 | 0 | 0 | 0.071/0.5 | 0 |
+| square wave D = 4, 6 edges | 0.036/0.125 | 0.018/0.125 | 0.036/0.125 | 0 | 0.036/0.125 | 0.375 |
+| random quadratic 0 | 0.0003/0.002 | 0.0007/0.002 | 0.0031/0.008 | 0.015/0.041 | 0.107/0.277 | 0.885 |
+| random cubic 0 | 0.0005/0.001 | 0.0012/0.002 | 0.0036/0.009 | 0.015/0.041 | 0.072/0.168 | 1.307 |
+| hill-climbed quadratic | 0.018/0.063 | 0.009/0.063 | 0.032/0.125 | 0.071/0.25 | 0.125/0.313 | 0.938 |
+| law 2^(-(21 - C(u,2))/2) | 0.0005 | 0.002 | 0.0055 | 0.022 | 0.125 | 1 |
+
+### 576.3 Referee self-criticism
+1. n = 7 cannot separate u <= k from u near n; the law of 576.2 is fitted, not proved.
+2. The hill climb was short (60 steps) and maximized a mean, not the planted remainder.
+3. Structured F with many spanned vertices (C1514) were not searched.
