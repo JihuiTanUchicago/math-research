@@ -20375,3 +20375,30 @@ p_A(eps) = sum over S subset A of hat F(S) eps^abs(S) has eps-degree = real degr
 1. The error stood for 19 rounds (R762 to R780) and was used in write-up Section 27 and in several topic checks; those statements must be read with this correction.
 2. The audit has not yet reached R762; this was found by the task check of the planted coin polynomial.
 3. Small m only; the W_1 <= D pattern is not a substitute for a proof.
+
+
+## 610. Round 1742: consistency sweep after F385 (R782)
+
+### 610.1 Dependent statements
+| Place | Statement | Status |
+|---|---|---|
+| R762 (i) | abs(W_1) <= D, abs(W_2) <= 2 floor(D/2)^2 | withdrawn |
+| R762 (ii), F376 | per-vertex second-order bound, loss k | withdrawn |
+| R763 | c_2(D) = 2 floor(D/2)^2 for real polynomials | stands; application to W_2 withdrawn |
+| R764 | mixture identity; pointwise bound on W_2(E(K)) | identity stands; bound withdrawn (annotated) |
+| OPEN_PROBLEMS rounds 1722, 1723 | C1518, constant settled | superseded (round 1741 entry) |
+| STATUS_ROUTE_B rounds 1722 to 1724 | signed coin bounds | superseded (round 1741 check) |
+| WRITEUP 27.3 | signed bounds | corrected (round 1741) |
+| WRITEUP 28.1 | each W_2(E(K)) bounded by 2 floor(D/2)^2 | corrected (this round) |
+| R746 | abs(W_1) <= 4 D via CHLT | valid |
+
+### 610.2 Degree lemma of R755 (r1742_anfcheck.c)
+| d | forms | (form, x, w) checks | ANF degree > rank |
+|---|---|---|---|
+| 3 | all 512 | 32768 | 0 |
+| 4 | every 7th (2396746) | 613566976 | 0 |
+
+### 610.3 Referee self-criticism
+1. The sweep used text search; an indirect use without the keywords could be missed.
+2. The d = 4 degree check is a 1/7 sample (the full run exceeds the time limit).
+3. The degree lemma is elementary; the check confirms the implementation, not new mathematics.

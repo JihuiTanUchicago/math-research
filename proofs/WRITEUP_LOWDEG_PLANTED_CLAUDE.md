@@ -626,3 +626,6 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 
 
 Correction (round 1741, F385): in Section 27.3 the signed bounds by D and 2 floor(D/2)^2 are withdrawn; the coin polynomial has eps-degree equal to the real degree of F, not the F2-degree. The second order depends on the open level-2 growth question.
+
+
+Correction (round 1742, F385): in Section 28.1 the statement that each W_2(E(K)) is bounded by 2 floor(D/2)^2 is withdrawn; only the identity second order = E_K W_2(E(K)) and the data stand. The witness method of Section 28.3 is unaffected (it uses F2-degrees of Boolean functions of M_x z, confirmed in R782).
