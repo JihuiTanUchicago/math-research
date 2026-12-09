@@ -19869,3 +19869,18 @@ z -> h(M_x z) has degree <= rank M_x; independence of one such function per x in
 1. Only two uniform choices of h_x were tested; a form-dependent transversal (C1516) was not searched.
 2. The sparse d = 5 data asked for in the plan were not collected this round.
 3. The Rado condition in C1516 is stated, not tested.
+
+
+## 584. Round 1716: Rado test of C1516 (R756)
+
+### 584.1 Data (r1716_rado.c)
+| d | t | forms scanned | uniform choice dependent (tested) | Rado violations |
+|---|---|---|---|---|
+| 3 | 2 | 512 (all) | 56 | 0 |
+| 4 | 2 | 2^24 (all) | 10080 | 0 |
+| 4 | 3 | 2396746 (every 7th) | 347684 | 0 |
+
+### 584.2 Referee self-criticism
+1. No d = 5 data; the stride sweep over 2^50 forms was the wrong design and was stopped.
+2. Rado is tested only where the uniform choice fails; elsewhere it holds trivially.
+3. The test is existential; it gives no explicit choice rule usable in a proof.
