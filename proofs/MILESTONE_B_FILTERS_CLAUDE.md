@@ -18511,3 +18511,26 @@ Biased H gives bounded arank of T_H, bounded partition rank (Milicevic; Moshkovi
 1. C1492 is the real content of degree 4 and is not attempted beyond the statement.
 2. The coset reduction needs the restricted pieces to stay realizable on each coset; stated, not checked.
 3. Rounds remaining in item 108 (1659 to 1664) may not suffice for C1492.
+
+
+## 524. Round 1659: degree-4 block forms at N = 4 (R700)
+
+### 524.1 Computation (experiments/s41/r1659_pairs.py, about 7 minutes in the background)
+
+| family | members | span dimension (of 15) |
+|---|---|---|
+| (A) e(q q2/2) | 1 | 1 |
+| (B) e(q W/4) | 31 | 5 |
+| (C) e(W W2/8) | 35 | 6 |
+| (S) e(l c/2), e(l W3/4) | 26 | 5 |
+| (W) single weight mod 16 | 65 | 15 |
+
+All 2^15 realizable forms are reached; blocks needed: 0 (1 form), 1 (114), 2 (3511), 3 (24282), 4 (4860).
+
+### 524.2 Reading
+At N = 4 every realizable form has tiny rank, so C1492 is not tested. Pair pieces occur in biased phases ((-1)^(q q2) has bias about 1/2), so C1492 cannot be avoided.
+
+### 524.3 Referee self-criticism
+1. The round produced data, not progress on C1492.
+2. Members with non-constant fourth difference were generated (120) and excluded; the families (B), (S) as written mix integer and mod-2 values, which is why.
+3. With three working rounds left in item 108, C1492 is unlikely to be settled there; the write-up should state the degree-4 case as reduced to C1492.
