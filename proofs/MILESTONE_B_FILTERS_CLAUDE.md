@@ -20482,3 +20482,22 @@ Choices are counted as ordered pairs of cycles. Rule: repair iff t_1 + t_2 is no
 1. All d = 5 two-repair forms found have the d = 4 shape; hill climbing may be biased toward it, and forms with 4-cycles needing two modifications were not found, so C1523 there is untested.
 2. The mod-3 rule is an exact description of the data, not a proof; the labels Pc and Pn are defined by the cycle structure and could hide a simpler invariant.
 3. Lifted forms keep the d = 4 core, so the 167 lift cases are not independent evidence.
+
+## 614. Round 1746: the pairing lemma behind the mod-3 rule (R786)
+
+### 614.1 Lemma (proof)
+N of corank r, right kernel k_1..k_r; replacing rows i_a by N_(i_a) + delta_a gives an invertible matrix iff the unmodified rows are independent and W = (delta_a . k_b) is invertible.
+For r = 2 over F2: v_i, v_j distinct nonzero vectors of F2^2 = F4^* (order 3).
+
+### 614.2 Data (r1746_kernelW.c)
+| Run | two-repair forms | corank 2 | 3-cycle row sums zero | pairs tested | invertible | predicted | mismatches | type map bijective, cycle 2 = cycle 1 with Pc <-> Pn |
+|---|---|---|---|---|---|---|---|---|
+| d = 4, E | 3360 | 3360 | 6720 / 6720 | 1088640 | 181440 | 181440 | 0 | 3360 |
+| d = 5, H (seed 17452) | 124 | 124 | 248 / 248 | 43524 | 6696 | 6696 | 0 | 124 |
+
+Consequence: one fibre per cycle is forced by independence of the unmodified rows (left kernel = span of the two cycle indicators), and the target rule is v_i != v_j in F4^*, which in the Z, Pc, Pn labels is t_1 + t_2 != 0 mod 3.
+
+### 614.3 Referee self-criticism
+1. The cycle row-sum identity (C1524) and the type map (iii) are observed, not proved.
+2. Only two-cycle forms exist in the data; the three-cycle case (r = 3, W a 3 x 3 matrix) is untested, and the d = 6 search of the task was not done.
+3. The lemma (i) is elementary; the real content is the structure of the kernels, which still needs a proof from the normal form.

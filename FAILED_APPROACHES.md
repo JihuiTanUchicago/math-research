@@ -2126,3 +2126,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1743: no new F-entry. Note: two kernel indicators never repair the two-repair forms at d = 4 (R783).
 - Round 1744: no new F-entry. Note: no repairing pair at d = 4 has both fibres on one shortest cycle, so repairs that concentrate on a single cycle cannot handle the two-repair forms (R784).
 - Round 1745: F386 (strong C1523 false). Choosing one fibre on each node-disjoint shortest cycle with any non-ZZ targets in Z or P does not always repair: at d = 4 the 120960 Pc/Pn choices (one on-cycle predecessor target and one off-cycle predecessor target) never repair, so the target types must be matched (R785, mod-3 rule).
+- Round 1746: no new F-entry. Note: the mod-3 rule is not a separate phenomenon; it is the F2^2 pairing condition of R786 in disguise (labels Z, Pc, Pn are a bijection to F4^*).

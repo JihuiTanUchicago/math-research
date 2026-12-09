@@ -1262,3 +1262,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1743: no new literature.
 - Round 1744: no new literature.
 - Round 1745: no new literature.
+- Round 1746: no new literature (R786 (i) is a standard rank argument for row replacements).
