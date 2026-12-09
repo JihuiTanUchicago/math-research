@@ -18998,3 +18998,23 @@ t = 1 proved: R_1 minus 0 consists of greedy basis vectors (R717).
 1. C1502 for t >= 2 is unproved.
 2. d = 4 is sampled; an exhaustive run over 2^24 forms is feasible and was not done.
 3. Tie-breaking was tested in two orders only.
+
+
+## 545. Round 1679: the symmetric quartic and C1495 (R720, F362)
+
+### 545.1 Statement
+J4 = alternating form of e(sigma_4/2); prank(J4) <= 10 by inclusion-exclusion; e(sigma_4/2) = (-1)^(bit 2 of |x|), a function of |x|/8.
+
+### 545.2 Computation (r1679_sigma4.py)
+| N | T versus J4 | inclusion-exclusion | Lucas (|x| < 64) | surviving partitions |
+|---|---|---|---|---|
+| 5 | 0 mismatches | 0 | 0 | 10 of 15 |
+| 6 | 0 mismatches | 0 | 0 | 10 of 15 |
+
+### 545.3 Consequence
+Classical C1495 is false (F362, with F351); C1495b uses non-classical polynomials of degree <= 3.
+
+### 545.4 Referee self-criticism
+1. The partition-rank bound 10 is not claimed to be optimal.
+2. C1495b is only checked on sigma_4 and on the explicit pieces.
+3. F351 itself (unbounded classical rank of sigma_4) is used as recorded, not re-derived.

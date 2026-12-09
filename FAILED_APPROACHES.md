@@ -2059,3 +2059,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1676 (no new F-entry).
 - Round 1677: F361. Sauer-Shelah in the coordinate basis fails for C1500: R_1 can be {0, e2, e3, e1 + e2 + e3} (shatters {2, 3}) at d = 3, and VC(R_2) = 3 occurs at d = 4; the basis must be chosen depending on the form.
 - Round 1678 (no new F-entry). Correction after audit run 139: in R710 (iv) the claim that the lambda_d = 1 half is bounded by pivoting on the diagonal 1 and the affine lemma is withdrawn as worded (the Schur complement is quadratic in lambda); the weak step Pr <= p1 holds by the principal block.
+- Round 1679: F362. Classical C1495 fails: J4 (alternating form of sigma_4/2) has partition rank at most 10, but by F351 sigma_4 is not a function of boundedly many classical polynomials of degree <= 3; non-classical polynomials (here |x|/8) are necessary even for the alternating part.

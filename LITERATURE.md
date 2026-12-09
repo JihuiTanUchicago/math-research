@@ -1195,3 +1195,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1676: no new references.
 - Round 1677: Sauer-Shelah lemma (standard; used as a known theorem).
 - Round 1678: no new references.
+- Round 1679: Lucas theorem (standard).
