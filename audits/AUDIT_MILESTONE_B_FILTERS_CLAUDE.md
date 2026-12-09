@@ -6166,3 +6166,59 @@ Tests.
 Verdict: R726, R727, R728: second AI audit: gap repaired (non-classical form of the large-rank side); still
 conditional on Tao-Ziegler Theorem 1.20 (unopened) and on the theorems cited in R687. R729: one data error
 annotated. R724, R725: no gap found. R730: no verdict. Not an independent human review.
+
+
+## Audit pass, run 142 (2026-12-09): Sections 558 to 565 (R731 to R737)
+
+Audited commit: b9a506e (round 1697). Scope: Sections 558, 559, 562, 564 read completely and recomputed with
+independent code; 560 (R733) and 565 (R737) read, tables NOT re-run (hill climbing; numpy script), only their
+D = 1 rows and their conclusions examined; 561 and 563 are summaries (563 points to
+proofs/FIXED_DEGREE_PLANTED_CLAUDE.md, audited in audits/AUDIT_FIXED_DEGREE_PLANTED_CLAUDE.md).
+
+Findings
+- R731 (558): OK, five rows reproduced. The closing inference of the registry row is an opinion.
+- R732 (559): OK. Identity: conditioning on E(K) = 1 turns chi_S into (-1)^abs(S) if S is inside E(K) and into a
+  mean-zero character otherwise. Bound: Cauchy-Schwarz over the 2^C(k,2) subsets, Jensen over K, Parseval.
+- R733 (560): data only; D = 1 exact.
+- R734 (562): OK, exhaustive maxima 3/20, 9/20 reproduced (2^21 quadratics, two edge sets).
+- R736 (564): numbers OK. ERROR in the conclusion (and in C1508b): thresholds are not optimal among symmetric
+  functions of degree <= D; the square wave 1[(w + c) mod 2D >= D] reaches about 0.30 D rho (0/1 units) on
+  about 0.8 D^2 matching edges. Exact values in the auditor note at the end of the proof file and below.
+  MINOR: section title says symmetric functions, the search is over thresholds.
+- R737 (565): its conclusion ('no tested structure exceeds 1.1 D^(1/2)') is about thresholds of counts only
+  and is superseded by the square wave on a plain matching.
+- Auditor lemma: first-order optimum for quadratics is 3/2 (proof in the auditor note; exhaustive check below).
+
+Tests: python3 audits/scripts/audit_r1691_r1697_single_step.py A B C D E (A, B, D, E under 1 s each; C about
+2 minutes). Output:
+    A n=4 k=3 edges=6 degree=6 monomials=11
+    A n=5 k=3 edges=10 degree=9 monomials=155
+    A n=6 k=3 edges=15 degree=15 monomials=4563
+    A n=5 k=4 edges=10 degree=9 monomials=15
+    A n=6 k=4 edges=15 degree=13 monomials=425
+    B n=5 k=2: identity error (exact rationals) 0; Adv <= W <= bound 0.4472 holds; max Adv/bound 0.030
+    B n=5 k=3: identity error (exact rationals) 0; Adv <= W <= bound 1.5492 holds; max Adv/bound 0.019
+    C K4 k=2: exact max Adv (plus-minus one units) = 3/20; single edge 1/10; one optimizer: x0x1 + x0x2 + x1x2
+    C K4 k=3: exact max Adv (plus-minus one units) = 9/20; single edge 3/10; one optimizer: x0x1 + x0x2 + x1x2
+    C tri+03,34,14 k=2: exact max Adv (plus-minus one units) = 3/20; single edge 1/10; one optimizer: x0x1 + x0x2 + x1x2
+    C tri+03,34,14 k=3: exact max Adv (plus-minus one units) = 9/20; single edge 3/10; one optimizer: x0x1 + x0x3 + x1x3
+    C auditor lemma: max over the 2^21 quadratics of |sum_i hat F(e_i)| = 3/2 (claimed <= 3/2); one optimizer: x0x1 + x0x2 + x1x2
+    D degree of TH_t on m <= 12 variables: full ANF versus the rule max{s <= m: C(s-1,t-1) odd}: mismatches 0
+    D deg MAJ_m (t = ceil(m/2)), m = 1..16: [1, 2, 2, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 16]
+    D thresholds, first order in rho, m <= 200: D=1: 0.500 (m=1,t=1); D=2: 0.750 (m=3,t=2); D=4: 1.094 (m=7,t=4); D=8: 1.571 (m=15,t=8); D=16: 2.239 (m=31,t=16); D=32: 3.179 (m=63,t=32)
+    D exact at n=10000 k=16 (MAJ_(2D-1)): D=1: 0.500, D=2: 0.750, D=4: 1.094, D=8: 1.571, D=16: 2.239, D=32: 3.179
+    E formula adv_sym against enumeration of K (32 random symmetric f): mismatches 0
+    E square wave 1[(w+c) mod 8 >= 4] on 12 variables: GF(2) degree <= 4 for every shift c (full ANF, 4096 points)
+    E ALL symmetric functions of GF(2) degree <= 2 on m <= 40 matching edges, first order: best 0.7500 at m = 3, values f(0..m) = 0011
+    E ALL symmetric functions of GF(2) degree <= 4 on m <= 60 matching edges, first order: best 1.2568 at m = 13, values f(0..m) = 00011110000111
+    E ALL symmetric functions of GF(2) degree <= 8 on m <= 110 matching edges, first order: best 2.4171 at m = 51, values f(0..m) = 0011111111000000001111111100000000111111110000000011
+    E n=1000 k=8, Adv/rho (0/1 units): D=4: wave m=12 exact 1.160 (first order 1.160) vs MAJ 1.094; D=8: wave m=52 exact 2.370 (first order 2.370) vs MAJ 1.571; D=16: wave m=208 exact 4.765 (first order 4.765) vs MAJ 2.239; D=32: wave m=496 exact 8.595 (first order 8.595) vs MAJ 3.179
+    E n=10000 k=16, Adv/rho (0/1 units): D=4: wave m=12 exact 1.160 (first order 1.160) vs MAJ 1.094; D=8: wave m=52 exact 2.370 (first order 2.370) vs MAJ 1.571; D=16: wave m=208 exact 4.765 (first order 4.765) vs MAJ 2.239; D=32: wave m=832 exact 9.541 (first order 9.541) vs MAJ 3.179
+  Scope of the degree check in E: full ANF at m = 12, D = 4; the symmetric rule (coefficient of a size-s monomial
+  = sum over w subset s of f(w) mod 2) for the reported waves with m <= 700; for m = 832 (D = 32) the degree
+  rests on the bit argument (bit 5 of w + c) only. The wave search uses m in steps of D/2 up to D^2 + D with
+  the up-step at ceil(m/2); it is a lower bound on the best wave, not an optimum.
+
+Verdict: R731, R732, R734, R736 (i) (ii) and the numbers of (iii): second AI audit: no gap found. Conclusion of
+R736 / R737 and conjecture C1508b: ERROR in the conjectured growth (counterexample family: square waves; c_D is
+at least linear in D). R733, R737 tables: not re-run. Not an independent human review.

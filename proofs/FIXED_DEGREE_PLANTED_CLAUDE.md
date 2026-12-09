@@ -67,3 +67,17 @@ In both cases Adv(e(P)) <= eps 2^(-D-1) for n >= n_D, and Step 0 gives the theor
 ## 7. What this does not give
 
 The constants K_D in E1 are not explicit, and the induction compounds the loss 2^((D-1) K_D) over D levels (R729, R730, F366), so the argument gives no degree growing with n; C1373 at degree n^(c delta) remains open.
+
+
+## Auditor revision (audit run 142, 2026-12-09)
+
+Second AI audit of this file as an assembly (Steps 0 to 5 and the interfaces with L1 to L5): no gap found. The theorem stays conditional on E1, E2, E3 and on E5 below, none of which was opened by the auditor. Nothing above was changed; the following points are additions.
+
+1. MINOR (missing citation). Step 2 uses arank(T) <= prank(T). This is not among E1 to E4 and is not proved in the repository. Add: E5 (Kazhdan-Ziegler; Lovett, The analytic rank of tensors and its applications, Discrete Analysis 2019:7): bias(T) >= q^(-prank(T)) for every multilinear form T over F_q. It is used exactly once (Step 2).
+2. MINOR (definition). T_P is never defined in this file: T_P(h_1, ..., h_D) = 2 D_(h_1) ... D_(h_D) P in F2, which is symmetric, D-linear, independent of the base point and, for non-classical P, not necessarily alternating (auditor note of run 141). L3 in this generality: the D-fold multiplicative derivative of e(P) is (-1)^(T_P(h)), so the norm identity holds for every non-classical P of degree <= D (checked from value tables, D = 2, 3, 4, part F of the script below).
+3. MINOR (Step 1, order of the argument in L2). E3 gives index sets I_1, ..., I_D of size F_D(r); the restriction used must be to the coordinate set I = union of the I_j (at most D F_D(r) edges), which K avoids with probability >= 1 - D F_D(r) C(k,2)/C(n,2); then prank(T restricted to I) >= r, E2 gives arank >= f^(-1)(r), and arank does not decrease when further coordinates outside E(K) are added back (restriction to a subspace does not increase analytic rank; Lovett, same paper). This monotonicity is a second use of E5's source and should be cited where R687 uses it.
+4. L4 was marked 'pending'. It is a finite Fourier expansion on (Z/2^s)^K: H(R_1, ..., R_K) = sum over c of hat H(c) e(sum c_i (R_i - alpha_i)), abs(hat H(c)) <= max abs(H) <= 1, and every sum c_i R_i has degree <= s. Second AI audit: no gap found (also Step 0, the case K = 1). Numerical check, part F.
+5. Step 0 to Step 5 arithmetic: both cases give Adv(e(P)) <= eps 2^(-D-1), hence Adv(Gamma o P) <= eps/2. The order of choices (eps, then r_D and G, then delta0, then K_D, then n_D) is correct and none depends on P or on n. The base D = 1 is c + l/2 (Tao-Ziegler normal form: terms c abs(x^i)/2^(j+1) with abs(i) + j <= D), and the coset 2^(-D) Z follows from the same normal form.
+6. What a human must still confirm on the published texts: E1 (i) GIP(s) allows a T-valued polynomial Q of degree <= s + 1, (ii) K depends only on (delta, s, F), (iii) 'function of' is pointwise on the whole space (the last sentence of Section 5 depends on it); E2, E3 as quoted in R687; E5.
+
+Script: audits/scripts/audit_r1691_r1697_single_step.py (part F). Details: audits/AUDIT_FIXED_DEGREE_PLANTED_CLAUDE.md.
