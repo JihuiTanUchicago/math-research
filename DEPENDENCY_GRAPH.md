@@ -1188,3 +1188,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1669: R710 (Fourier form, monotonicity, normal form, affine lemma, weak step for C1496) <- R709; C1496 <- C1497 (good-coordinate induction step)
 - Round 1670: R711 (counting form |Z| <= 3^d of C1496; coordinate rules; F357) <- R710. Correction after audit run 138: F354 withdrawn as a refutation; C1493b = C1493c = C1493d (single name C1493d).
 - Round 1671: R712 (parity, spectrum at d = 3, tensor form, entropy obstruction) <- R711; F358 (single-entry compression fails)
+- Round 1672: R713 (C1496 for rank D <= 4, exhaustive; equality = GL orbit of the diagonal; F4 counts) <- R710 (ii), R711; C1498 (F_q version) open

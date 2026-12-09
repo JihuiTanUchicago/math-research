@@ -18843,3 +18843,26 @@ Single-entry deletion compression: 23 stuck forms at d = 3 (|Z| = 27: 12, 23: 9,
 1. No proof of C1496 was found; the round produced structure and a failure record.
 2. Whether the 28 maximizers at d = 3 are GL images of the diagonal was not checked.
 3. The geometric-rank route was only named, not tried.
+
+
+## 537. Round 1672: C1496 for rank D <= 4 (R713)
+
+### 537.1 Result
+All 512 (d = 3) and 16777216 (d = 4) normal forms satisfy |Z| <= 3^d; by monotonicity (R710 (ii)) C1496 holds whenever rank D <= 4. Maximizers = GL orbit of x o z (28, 840).
+
+### 537.2 Spectrum at d = 4
+| |Z| | 31 | 33 | 35 | 37 | 39 | 41 | 43 | 45 | 47 | 49 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| forms | 336 | 10080 | 110880 | 811440 | 1990800 | 3040632 | 3252480 | 2632680 | 1935360 | 1303960 |
+
+| |Z| | 51 | 53 | 55 | 57 | 59 | 61 | 63 | 65 | 69 | 81 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| forms | 672000 | 473760 | 220080 | 187320 | 50400 | 30408 | 25200 | 15120 | 13440 | 840 |
+
+### 537.3 F4
+d = 2: every normal form has 49 = 7^2 points; d = 3: counts 127, 199, 271, 343 = 7^3.
+
+### 537.4 Referee self-criticism
+1. Rank D <= 4 is far from the general case; the proof is pure enumeration.
+2. The F4 check covers only normal forms with F2 coefficients.
+3. The monotonicity reduction (R710 (ii)) is pending audit and carries the whole extension from normal forms to general maps.
