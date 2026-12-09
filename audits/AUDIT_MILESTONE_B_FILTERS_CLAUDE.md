@@ -5569,3 +5569,46 @@ B4 floor((s-1)/2) ceil((s-1)/2) < floor(s/2) ceil(s/2) for 2 <= s < 200: True ; 
 Verdict: R640 to R643, R644 (i) to (iv), R645, R646: second AI audit: no gap found (R645 with the constants of
 S6_CHAIN Section 9 corrected). Remark 466.3: ERROR in a constant, corrected by an annotation. Not an independent
 human review.
+
+
+## Audit pass 2026-12-09 (run 131): Sections 470 to 486 (rounds 1605 to 1621, R647 to R663)
+
+Audited state: HEAD 16308f40 (round 1621). Scope and what was actually read:
+- Sections 470, 471, 473 to 476 (R647, R648, R650, R651, R653): read line by line.
+- Sections 477, 480, 481, 483 (R654, R657, R658, R660): summaries of Sections 10 to 14 of
+  proofs/SGEN_MULTIPARTITE_CLAUDE.md; audited through that file (audits/AUDIT_SGEN_MULTIPARTITE_CLAUDE.md).
+- Sections 482, 484, 485, 486 (R659, R661, R662, R663): read line by line.
+- NOT read: Section 472 (R649), Section 478 (R655, write-up Section 16), tables of 479.
+
+Findings.
+Section 470 (R647 MULTIPARTITE-FLAT): OK (top degree only on transversals; the two edges p1p3, p2p4 carry the
+quadratic variables; the other D - 2 edges give the determinant).
+Section 471 (R648, s = 4): OK; the union '16^m combinations' is a 2^(O(m)) union against exp(-c m^2).
+Section 473 (R650) step (v), Section 474 (R651) step 5: superseded (F337, F338) by the SGEN document. R651's
+consequence 'every fixed s >= 4': second AI audit: OPEN GAP for s >= 7 (see AUDIT_SGEN_MULTIPARTITE_CLAUDE.md, R4
+of the Auditor revision of the proof file); no gap found for s = 4, 5, 6.
+Section 476 (R653): OK. E D <= 3 a/k is C1478 for T|S; convexity of 2^(lambda t) on [0, 3]; the recursion makes
+lambda_k increase as k decreases, and lambda_(qN) <= 1 is what the last step uses; the deviation of Bin(N, q) needs
+a([N]) <= N (true). Conditional on the conjecture C1478.
+Section 482 (R659, C1478 for single slices): OK, every step checked. (1) closed form; total loss = f(r) (at c) +
+sum over v != c of g(d_v) <= f(r) + sum over v of g(d_v). (2) coloop facts. (3) a <= |Rc meet Cc| <= r and
+b <= 2r - 2a; linear in a. (4) the two one-variable inequalities, equality at r = 1 and r = 2; tail for r >= 8.
+Independent test S1: all 65535 nonzero 4 x 4 matrices (author's check was 3000 random matrices), S2: r <= 200.
+Section 484 (R661): pencil formula OK (S3); the rest is computation, not rerun.
+Section 485 (R662): 485.1 trivial; 485.2 (a) is 2a + b <= 2r of R659; (b) the equivalence with
+prod P_p(z_g = 0) <= p(0) and the case k = 2 (subadditivity of rank) are correct. (I1), (I2) for k >= 3 are open
+and stated as such.
+Section 486 (R663): W-form and structure lemma OK (S4: P(W_(-g) = 0 | x) = (1 + [e_g in U_x])/|U_x| on 4000 cases;
+the two forms of (I2) agree on 120 instances). F342 not rerun.
+
+Tests.
+$ python3 audits/scripts/audit_r1617_r1621_slices.py
+S1 nonzero 4 x 4 matrices 65535, coloop-fact failures 0, C1478 violations 0, max ratio 3.0000
+S1 closed form against enumeration: 300 cases, failures 0
+S2 r = 1..200: failures 0, equality at r = [1, 2]; tail bound holds for r = 8..200 (and decreases)
+S3 pencil formula: 120 instances, failures 0
+S4 structure lemma: 4000 (x, g) cases, failures 0; (I2) two forms disagree (or k = 2 violated) in 0 of 120
+
+Verdict: R647, R648, R653 (conditional on C1478), R659, R661 (formula), R662 (proved pieces), R663: second AI audit:
+no gap found. R651, R652, R654, R657: second AI audit: OPEN GAP for s >= 7, no gap found for s <= 6. Not an
+independent human review.
