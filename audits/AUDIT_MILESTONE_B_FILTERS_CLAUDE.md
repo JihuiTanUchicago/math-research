@@ -6060,3 +6060,66 @@ Output of audit_r1665_r1666_slice.py:
 Verdict: R706, R707, R710 (i) to (iv), R711 (i) (ii), R712 (i) to (iii), R713 (i) to (iii), R716 (i) (ii),
 R717 (i) (ii): second AI audit: no gap found (three MINOR wording notes; one sketch completed). C1493d, C1496
 beyond rank D <= 4, C1497, C1498, C1499, C1500 for t >= 2 remain conjectures. Not an independent human review.
+
+
+## Audit pass, run 140 (2026-12-09): Sections 543 to 548 (R718 to R723)
+
+Audited commit: b01198b (last commit touching the proof file). Scope: Section 543 (R718, F361), 544 (R719,
+C1502), 545 (R720, F362), 546.1 (R721 (i)), 548 (R723 (i), (ii)); R722 read as an outline. Statements taken
+from the THEOREM_REGISTRY rows (the proof file holds only tables). Author scripts not read.
+
+### Findings by result
+
+- R718 (VC dimension of R_t in the coordinate basis fails; rescue by a basis change): OK. Reproduced
+  exhaustively: d = 3: 12 of 512 forms fail (all at t = 1), all rescued. d = 4, ALL 2^24 forms (the author
+  sampled 20000): 37244 fail in coordinates (t = 1: 715, t = 2: 37244), every one has a single basis good for
+  all t. Sauer-Shelah step: standard, OK.
+- R719, proved case t = 1: OK (R_1 minus 0 independent by R717, so they are greedy basis vectors; a set of 0
+  and coordinate vectors shatters no pair).
+- C1502 (conjecture recorded by R719: in the greedy basis, VC(R_t) <= t for all t): **ERROR (false
+  conjecture)**. Counterexamples at d = 5, t = 3, found by the C checker and verified by separately written
+  Python. Pair strings per k, pairs (i<j) lexicographic:
+  - F1 [0100000111] [1110011100] [0101100100] [0011001011] [0011001011]: ties ascending fail
+    (basis 6, 2, 3, 9, 22; VC(R_3) = 4; |R_3| = 17); ties descending work.
+  - F2 [1101000001] [1010011100] [0111100101] [1101001101] [1010110110]: ties descending fail.
+  - F3 [1101100101] [1111100110] [1111100110] [1110101011] [0000001111]: ties ascending fail.
+  - F4 [0101101111] [0000110000] [1001111111] [1111001000] [1100010111]: ties descending fail.
+  - F5 [0001011110] [0000010110] [1011111010] [1011011000] [1011011110]: BOTH tie orders fail.
+  The data claim of R719 (0 failures in 2000 random forms at d = 5) is consistent: the rate is about
+  1.5e-6 per tie rule. Surviving statements: C1501 for these forms (20660 to 69888 of 83328 bases good for all
+  t); 'some tie-breaking of the greedy rule works' (432 of 656, 920 of 1304, 47 of 56, 72 of 80, 64 of 80
+  greedy-producible bases are good); C1500 (0 dominance failures in every run); C1502 at d <= 4 (exhaustive).
+- R720 (i) J4, (ii) partition rank <= 10 by the 10 partitions with blocks of size <= 2, (iii) Lucas and
+  |x|/8 of degree 3: OK by hand (Moebius function of the partition lattice mod 2; each term is a product of
+  forms in disjoint groups of arguments) and numerically at N = 5, 6, 7.
+- R721 (i) ||e(P)||_U4^16 = bias(T_P): OK. Hand proof: degree <= 4 makes the fourth additive derivative
+  independent of x; it is then additive in each h, so takes values in {0, 1/2}; averaging over the last
+  argument gives Pr[T(h1,h2,h3,.) = 0].
+- R723 (i), (ii): OK (definition; conditioning on the first argument; Markov for a [0,1]-valued variable).
+- R722: outline only; not a proof. Requirement noted: uniformity of the degree-3 case over the phase, and
+  order of quantifiers (rank threshold first). No verdict.
+- H-TZ: web read (fetch agent, arXiv 1101.1469, first ~40k characters read verbatim): Conjecture 1.18 GIP(s)
+  and Theorem 1.20 ('GIP(s) is true for all choices of F and s') state the measurability form for polynomials
+  of degree <= s + 1 with large U^(s+1) norm, with T-valued polynomials of degree <= s, all prime fields
+  (examples F2, F3 named in Section 1.1). Matches H-TZ with s = 3. Caveats: AI reading of an extract; the
+  extract prints 'V -> C' for the range of Q; the published version was not opened.
+
+### Tests
+
+    gcc -O2 -o vc audits/scripts/audit_r1677_r1678_vc.c
+    ./vc 3 0        -> 512 forms; coordinate failures 12 (t=1: 12); all rescued; greedy failures 0 / 0
+    ./vc 4 0        -> 16777216 forms (85 s); dominance failures 0; coordinate failures 37244 (t=1: 715,
+                       t=2: 37244); one basis good for all t: 37244 (none: 0); greedy failures 0 / 0
+    ./vc 5 1 2000000 12 -> coordinate failures 36 (all t=3); greedy failures 3 (asc), 3 (desc); both 0
+    ./vc 5 2 6000 11    -> 59074 forms visited; greedy failures 87 (asc), 102 (desc); both orders 14
+    ./vc 6 1 60000 4, ./vc 6 2 100 6, ./vc 7 2 15 7 -> no greedy failure (60000, 1314, 188 forms)
+    python3 audits/scripts/audit_r1678_c1502_counterexample.py   (16 s; output summarized above)
+    python3 audits/scripts/audit_r1679_r1682_u4.py               (9 s)
+      A: N = 5, 6, 7: J4 mismatches 0; 10-term formula 0; multilinearity 0; alternating 0; Lucas True (w < 4096)
+      B: N = 4, 5, 6, sigma_4/2 and 2 or 3 random non-classical quartics each: U4^16 - bias(T) = 0.0e+00 in all
+         11 cases (0.384766 at N = 4, 5 and 0.192505 at N = 6 for sigma_4/2); averaging identity exact; Markov
+         holds; R723 (i) mismatches 0
+
+Verdict: R718, R719 (t = 1), R720, R721 (i), R723 (i) (ii): second AI audit: no gap found. C1502: false as
+recorded (counterexamples above); C1501 and C1500 untouched. R722: outline, no verdict. Not an independent
+human review.
