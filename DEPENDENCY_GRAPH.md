@@ -1228,3 +1228,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1709: R749 (matching-count functions: vertex blocks are forward differences; tail o(rho) for m = o(n/k)) <- R748, R741
 - Round 1710: R750 (edge-count functions of stars, cliques, K_(a,b): closed-form vertex blocks; tails below 1e-2 rho) <- R748, R749
 - Round 1711: R751 (adversarial search, C1500 and C1496 at d = 5, 6, 7: no violation, equality attained) <- R713, R716, R724, F364
+- Round 1712: R752 (C1500 at t = 1 proved: rank-one fibres form a biorthogonal, hence independent, set) <- R716

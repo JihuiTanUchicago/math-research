@@ -19779,3 +19779,23 @@ No violation of dominance; equality attained, never exceeded.
 1. Hill climbing is not exhaustive; the auditor forms F1 to F5 that broke C1502 were not used as starts.
 2. The objective for dominance (max excess, then sum N_t) may miss violations at a single t hidden by others.
 3. No proof progress on t = 1 or t = d - 1.
+
+
+## 580. Round 1712: rank dominance at t = 1 (R752)
+
+### 580.1 Proof
+M_x x = x, so rank M_x = 1 forces M_x = x v_x^T with v_x . x = 1. Symmetry B(x,y) = B(y,x) gives x (v_x . y) = y (v_y . x), hence v_x . y = 0 for distinct rank-one x, y. Biorthogonal implies independent, so at most d such x and N_1 <= d + 1.
+
+### 580.2 Exact data (r1712_n1.c)
+| d | forms | max N_1 | d + 1 | forms with N_1 = d + 1 | biorthogonality violations |
+|---|---|---|---|---|---|
+| 3 | 512 (all) | 4 | 4 | 28 (diagonal orbit) | 0 |
+| 4 | 2^24 (all) | 5 | 5 | 840 (diagonal orbit) | 0 |
+| 5 | hill climbing | 6 | 6 | - | 0 |
+| 6 | hill climbing | 7 | 7 | - | 0 |
+| 7 | hill climbing | 6 | 8 | - | 0 |
+
+### 580.3 Referee self-criticism
+1. Only t = 1; the rank-two case needs a new idea (the image is no longer spanned by x).
+2. The equality characterization (diagonal orbit) is data at d = 3, 4, not proved.
+3. The d = 7 hill climb did not reach the bound, so it is weak evidence there.
