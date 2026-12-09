@@ -2016,3 +2016,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1633: no new failed approach.
 - Round 1634: no new failed approach.
 - Round 1635: no new failed approach.
+- Round 1636: no new failed approach (process error recorded: audit status of R622, R640, R646 misreported in rounds 1630 to 1635).

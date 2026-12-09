@@ -17926,3 +17926,27 @@ DET_FORM_CLAUDE.md Section 6: degree-D monomials of the multipartite clique pari
 1. The s = 6 check has m = 1 only (one transversal per entry); the sum over several tau is tested at s = 5 only.
 2. The check evaluates P by brute force, so it cannot go beyond n = 10.
 3. The Jensen and Cauchy-Schwarz steps that lead from the bias to E 2^(-rank F) are not part of this document (they are in SPARSE_VDC_CLAUDE.md, audited).
+
+
+## 501. Round 1636: AFFINE-EXP-MOMENT restated; audit status of C1420 corrected (R677)
+
+### 501.1 R677
+proofs/AFFINE_EXP_MOMENT_CLAUDE.md: E_u 2^(-rank(F0 + sum u_k W_k)) = E_(x,y) (-1)^(x^T F0 y) 1[x^T W_k y = 0 for all k]; equality with the probability when F0 = 0 (the case of SGEN Section 3). Exact check: 300 families, full enumeration, 0 failures.
+
+### 501.2 Dependency table of C1420
+
+| dependency | audit |
+|---|---|
+| R574 / R668 SPARSE-VDC | run 132, no gap found |
+| R622 AFFINE-EXP-MOMENT | run 126, no gap found |
+| R640, R643 RANK-CODE SELECTION | runs 130, 130b, no gap found |
+| R646 PLANTED-REDUCTION | run 130b, no gap found |
+| SGEN 0-14, 15-17 | runs 131, 132, no gap found |
+| DET-FORM general degree, R647 interface (R675, R676) | pending audit |
+
+Correction: rounds 1630 to 1635 reported R622, R640, R646 as unaudited; that was wrong.
+
+### 501.3 Referee self-criticism
+1. Status tables were carried forward without reading audits/STATUS.md; from now on each report checks it.
+2. R677 adds no mathematics beyond R622; its value is the dependency table.
+3. With item 106 (b) nearly finished, the remaining rounds of item 106 must go to C1480, where no proof idea is currently alive.
