@@ -5879,3 +5879,90 @@ polynomial lifts without tracking carries (reduce to multilinear form, read the 
 once why /16 fails (m_ab is odd in general, so Q/16 has degree 5).
 Verdict: R699 (ii): second AI audit: no gap found. R702: second AI audit: gap repaired (proof written out; statement
 unchanged). C1492, C1493 remain conjectures. Not an independent human review.
+
+
+## Audit pass of 2026-12-09 (run 138): Sections 527 (R703), 528 (R704, F354), 529.1 (R705), 532 (R708), 533 (R709)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 206ade2 (blob 23f730c9a2 before the auditor notes),
+Sections 527, 528, 529.1, 532.1 to 532.3, 533.1, 533.2, and the registry rows R703, R704, R705, R708, R709, with
+FAILED_APPROACHES F354 and OPEN_PROBLEMS C1493b, C1493c, C1494, C1496. Read completely, line by line.
+NOT audited: 523.3 (R699 (iii)), 524 (R700), 529 F355 data, 530 (R706), 531 (R707), 532.4 / R708 (iii),
+the searches of 533.3; citations (Naslund 2020; arank / prank equivalence) not opened.
+
+R703 (span of pair pieces = {L = 0}): OK. Using the coordinates of REAL(S(B, B2)) proved in run 137
+(D_abcd = sum over pairings of A_ab A2_cd + A_cd A2_ab; C_abc = sum of w_a A2_bc + w2_a A_bc; Q_ab = w_a w2_b +
+w_b w2_a; L = 0): (E_ab, E_cd) -> D_abcd alone; (diag e_a, E_bc) -> C_abc alone; (diag e_a, diag e_b) -> Q_ab
+alone. So the generators are unit vectors (the row's 'modulo D terms', 'modulo C and D terms' is more cautious
+than needed). 'Already rank-1 pairs span' is claimed in general and was checked by the author for N <= 6 on
+samples: MINOR, proof supplied for every N: (e_a, e_b) -> Q_ab; (e_a, e_b + e_c) -> C_abc + Q terms;
+(e_a + e_b, e_c + e_d) -> D_abcd + C, Q terms. S(B, B) = 0: each pairing term appears twice. Degree of
+e((2qt+W)^2/8) <= 3 checked by hand (qt^2/2 = qt/2 mod 1; W^2/8 has terms x_a/8 and x_a x_b/4).
+Author's self-criticism 1 (spans from 3000 samples) removed: the map (B, B2) -> REAL(S) is bilinear, so the span
+over basis pairs is the exact span (N = 4 to 8).
+
+R704 (T of e(lt/16) = l^4): OK. lt = (1 - prod(1 - 2 x_i))/2 = sum over nonempty S of (-2)^(|S|-1) x_S; numerators
+of lt/16 at |S| = 1, 2, 3, 4 are 1, -1, 1, -1 over 16, 8, 4, 2 (all odd), integer for |S| >= 5; R699 (ii) gives 1 at
+every index tuple inside supp l and 0 otherwise. e(|x|/16): L = 1, other coordinates 0.
+
+F354: GAP (the stated conclusion does not follow). F354 says C1493b fails because l^4 (l = all-ones) has L
+coordinates of support N. C1493b as recorded (OPEN_PROBLEMS, Round 1662) contains 'plus a remainder vanishing on a
+subspace of codimension O_r(1)'; l^4 vanishes on (ker l)^4, so it is a legal remainder and C1493b holds for it with
+no other piece. C1493b is therefore not refuted. Moreover C1493b <=> C1493c <=> 'T restricted to some V of
+codimension O_r(1) is a sum of O_r(1) pair pieces' (= C1493d): slice pieces, pieces l^4 and a bounded L-part all
+vanish on a common kernel of boundedly many linear forms and can be moved into the remainder. The pieces matter only
+for the integration step ('C1493c implies C1492'), which needs every form vanishing on V^4 to be integrated: this is
+the coset step of 523.3, unchecked by the author and unaudited. Annotated after Section 528; statement of R704
+unchanged; no registered result uses F354. Not repaired in FAILED_APPROACHES.md itself (append-only pointer in
+AUDIT.md / CHANGELOG.md / THEOREM_REGISTRY.md).
+
+R705 (classical slices): OK. Leibniz with a linear factor, valid for arbitrary (also repeated) directions.
+F355 data not reproduced.
+
+R708 (i), (ii): OK (see the note after Section 532). (iii) not audited.
+
+R709 (i): OK. bias(T) = E_y 2^(-arank B_y) and bias(Phi T) = E_y 2^(-rank D_y) are the definitions; additivity of
+x -> B_y(x, x) uses symmetry of T only; Jensen with C >= 1. (ii): rank D = 1 case and the bound 1/2 + 2^(-d-1) OK.
+C1496 open; exhaustive hostile test for small (n, m): no violation.
+
+Command: python3 audits/scripts/audit_r1662_r1667.py (4 s). Output:
+
+    A  R703
+      A1 N=4: span over all pairs (exact, by bilinearity) = 11, D+C+Q = 11, total = 15
+      A1 N=5: span over all pairs (exact, by bilinearity) = 25, D+C+Q = 25, total = 30
+      A1 N=6: span over all pairs (exact, by bilinearity) = 50, D+C+Q = 50, total = 56
+      A1 N=7: span over all pairs (exact, by bilinearity) = 91, D+C+Q = 91, total = 98
+      A1 N=8: span over all pairs (exact, by bilinearity) = 154, D+C+Q = 154, total = 162
+      A2 N=6: generators (E_ab,E_cd), (diag e_a,E_bc), (diag e_a,diag e_b) not equal to a single unit vector: 0
+      A3 N=4: span over ALL rank-1 pairs = 11 of 11
+      A3 N=5: span over ALL rank-1 pairs = 25 of 25
+      A3 N=6: span over ALL rank-1 pairs = 50 of 50
+      A3 N=7: span over ALL rank-1 pairs = 91 of 91
+      A3 explicit triangular rank-1 generators, failures: 0
+      A4 N=4: symmetric B (all 1024) with S(B,B) != 0 at some index: 0
+      A5 phase level (N = 4, 5; random and rank-1 pairs, random lifts): entries 1890, mismatches 0
+    B  R704
+      N=4, all 15 l, random vector quadruples: entries 22500, mismatches (incl. non-constant) 0
+      N=5 unit indices: entries 2170, mismatches 0
+      N=6 unit indices: entries 1638, mismatches 0
+      e(|x|/16) N=4: entries differing from the diagonal: 0
+      e(|x|/16) N=5: entries differing from the diagonal: 0
+      e(|x|/16) N=6: entries differing from the diagonal: 0
+    C  F354 versus C1493b
+      l = all-ones, N = 6: l^4 vanishes on (ker l)^4 (codimension 1): True by definition; |ker l| = 32
+    D  R705
+      T(e(l c/2)) = SL(l, T3): entries 10740, mismatches (incl. non-constant) 0
+    E  R708
+      Phi(T_P)(x,y,z) = T3(2P)(x,y,z): entries 7200, mismatches 0
+      'T alternating iff C, Q, L even' disagreements: 0
+    ALL CHECKS PASSED
+    F  C1496 exhaustive (n = 2: m <= 3; n = 3: m <= 3; n = 4: m = 2)
+      n=2 m=2: violations 0, equality cases with d > 0: 15
+      n=2 m=3: violations 0, equality cases with d > 0: 39
+      n=3 m=2: violations 0, equality cases with d > 0: 77
+      n=3 m=3: violations 0, equality cases with d > 0: 1015
+      n=4 m=2: violations 0, equality cases with d > 0: 345
+    ALL CHECKS PASSED (F)
+
+Verdict: R703, R704, R705, R708 (i) (ii), R709 (i) (ii): second AI audit: no gap found. F354: second AI audit:
+OPEN GAP in the conclusion (C1493b is not refuted by the example; it is equivalent to C1493c and C1493d).
+C1493c/d, C1494, C1495, C1496 remain conjectures. Not an independent human review.

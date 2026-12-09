@@ -18621,6 +18621,9 @@ The span question has a complete answer, so C1493 is a counting question (C1493b
 3. The bound on the L-part of a bounded-rank form is not proved; Naslund only covers pure diagonal tensors.
 
 
+[Auditor note, run 138 (2026-12-09): Section 527 (R703) second AI audit: no gap found. With the coordinates of REAL(S(B, B2)) from the note after Section 526 (D_abcd = sum over pairings of A_ab A2_cd + A_cd A2_ab, C_abc = sum over a of w_a A2_bc + w2_a A_bc, Q_ab = w_a w2_b + w_b w2_a, L = 0) the three generator types are single unit vectors, with no lower terms at all: (E_ab, E_cd) gives D_abcd only, (diag e_a, E_bc) gives C_abc only, (diag e_a, diag e_b) gives Q_ab only. The rank-1 claim, checked by the author for N <= 6 only, holds for every N: (e_a e_a^T, e_b e_b^T) gives Q_ab only; (e_a e_a^T, (e_b + e_c)(e_b + e_c)^T) gives C_abc plus Q terms; ((e_a + e_b)(e_a + e_b)^T, (e_c + e_d)(e_c + e_d)^T) gives D_abcd plus C, Q terms. Machine: the span over ALL pairs is exact by bilinearity (basis pairs), N = 4 to 8: 11, 25, 50, 91, 154 = D + C + Q, which removes self-criticism 1; all rank-1 pairs, N = 4 to 7: same dimensions; S(B, B) = 0 for all 1024 B at N = 4; phase level (fourth differences of e((2qt+W)(2qt2+W2)/8), random lifts, N = 4, 5): 1890 entries, 0 mismatches, L = 0. The citation Naslund 2020 (partition rank of a diagonal tensor) was not opened. Script audits/scripts/audit_r1662_r1667.py (part A).]
+
+
 ## 528. Round 1663: linear quartic phases (R704) and F354
 
 ### 528.1 Statement
@@ -18640,6 +18643,9 @@ l = all-ones gives a partition-rank-1 realizable form whose L-part has support N
 1. C1493b was stated one round earlier without testing the obvious rank-1 example; the counting test asked for (random pair and slice sums at N = 6, 7) was replaced by this counterexample and not run.
 2. Slice pieces are still not given an explicit phase realization analogous to R702 and R704.
 3. C1493c is no closer to a proof; only its formulation is corrected.
+
+
+[Auditor note, run 138 (2026-12-09): Section 528. R704: second AI audit: no gap found (expansion of lt and the R699 rule rechecked by hand; from value tables: N = 4, all 15 forms l, 22500 random vector quadruples, constant in x and equal to l(h1) l(h2) l(h3) l(h4); N = 5 all l and N = 6 thirteen l at unit indices; e(|x|/16) diagonal for N = 4, 5, 6). F354: GAP in the conclusion 'C1493b is false'. What the example proves is only the parenthetical sentence of F354: the L COORDINATES of the form T = l^4 (l = all-ones) have support N. But C1493b as recorded in OPEN_PROBLEMS (Round 1662) allows 'a remainder vanishing on a subspace of codimension O_r(1)', and l^4 vanishes on (ker l)^4, codimension 1: T = l^4 satisfies C1493b with no pair piece, no slice piece, empty L-part and remainder T. So C1493b is NOT refuted by F354. More is true: with the remainder clause, C1493b and C1493c are equivalent statements, and both are equivalent to 'T restricted to a subspace V of codimension O_r(1) is a sum of O_r(1) pair pieces restricted to V' (slice pieces l(x_i) C, linear quartic pieces l^4 and an L-part on boundedly many coordinates all vanish on the common kernel of the boundedly many linear forms involved, so they can be moved into the remainder; conversely the remainder is allowed in both). This is the statement later called C1493d, so the direction taken in Sections 530 to 532 is unaffected. What the pieces l^4 and the slice pieces buy is not the algebraic statement but the INTEGRATION of the remainder: 'C1493c implies C1492' needs every form vanishing on V^4 to be integrated, which is the coset step of 523.3 (still unaudited and marked unchecked by the author), not R704. Suggested wording for F354: 'the L coordinates of a rank-1 realizable form can have support N; this does not refute C1493b, which absorbs l^4 in its remainder'. No registered result depends on F354. Script audits/scripts/audit_r1662_r1667.py (parts B, C).]
 
 
 ## 529. Round 1664: classical slice phases (R705), F355, and the item 108 summary
@@ -18677,6 +18683,9 @@ pequalnp: FETCH_HEAD 4db4bf9, unchanged; next recheck in round 1674.
 1. The slice correction was guessed from second derivatives at a single base point; a base-point independent ansatz was not tried.
 2. Item 108 ends without progress on the counting content of C1493c.
 3. Classical slice realization (R705) is elementary and was effectively known; its value is only as a baseline for F355.
+
+
+[Auditor note, run 138 (2026-12-09): Section 529.1, R705 (classical slices): second AI audit: no gap found. Leibniz for a product with a linear factor, for arbitrary directions: Delta_h (l c) = l(h) c(x + h) + l(x) Delta_h c; a second difference of l vanishes, Delta^4 c = 0 and Delta^3 c is the constant T3, so Delta_{h1..h4} (l c) = sum over i of l(h_i) T3(h_j, j != i), at repeated directions too (both sides are then 0 at [aabc], since T3 of a classical cubic is alternating). From value tables: 10740 entries (all unit quadruples at N = 4, random vector quadruples at N = 4, 5), 0 mismatches. F355 (the failure table for non-classical P3 and the 18 fits) was NOT reproduced; it is superseded by the closed form R706 (Section 530, not yet audited). Script part D.]
 
 
 ## 530. Round 1665: non-classical slice phases in closed form (R706)
@@ -18748,6 +18757,9 @@ If 2P is a function of few degree <= 2 polynomials, halve them to get G with 2G 
 3. Random-vector checks used only 200 triples per phase.
 
 
+[Auditor note, run 138 (2026-12-09): Section 532, R708 (i), (ii): second AI audit: no gap found. (ii) is the two-line computation in 532.2 (u + x + x = u). (i): for symmetric T, T(x,x,y,z) = sum over a of x_a T[a,a,y,z], so Phi(T) = 0 iff all entries with a repeated index vanish iff C = Q = L = 0 mod 2 iff T is alternating; then C/4, Q/8, L/16 have even numerators and P is a classical quartic plus a phase of degree <= 3. From value tables: 7200 random vector triples (N = 4, 5, 18 random phases with coefficients mod 16), 0 mismatches; kernel criterion 0 disagreements. NOT audited: R708 (iii) / 532.4 (the halving of the defining polynomials is a sketch, as the author says). Script part E.]
+
+
 ## 533. Round 1668: analytic reduction of C1494 (R709)
 
 ### 533.1 Statement
@@ -18768,3 +18780,6 @@ B_y(x,z) = T(x,z,y,.). bias(T) = E_y 2^(-arank B_y); bias(Phi T) = Pr_{x,y}[T(x,
 1. C1496 is unproved beyond rank D = 1; small searches cannot rule out slow growth of the ratio.
 2. N <= 6 arank tests do not distinguish structured from random forms.
 3. The arank-prank conversion constants were not tracked.
+
+
+[Auditor note, run 138 (2026-12-09): Section 533, R709 (i): second AI audit: no gap found (bias(T) = Pr[T(x,z,y,.) = 0] = E_y 2^(-arank B_y); x -> B_y(x,x) is additive because B_y is symmetric; Jensen needs C >= 1, as the registry row says). R709 (ii): the case rank D = 1 and the Fourier bound 1/2 + 2^(-d-1) rechecked. C1496 remains a conjecture; hostile exhaustive test by the auditor: all tuples of m symmetric matrices over F2 for (n, m) = (2, 2), (2, 3), (3, 2), (3, 3), (4, 2): 0 violations of Pr[B = 0] <= (3/4)^(rank D), with many equality cases (not only x_1 z_1). The searches r1668_aniso.py, r1668_arank.py were not re-run; the arank / prank conversion is cited, not checked. Script audits/scripts/audit_r1662_r1667.py (part F).]
