@@ -19661,3 +19661,31 @@ Symmetric over all N <= 64 at D = 3: level 1 max 1.5 (N = 3). The level-1 maximi
 1. The CHLT bound is cited through a quotation; the original was not opened by either side.
 2. The lemma covers level 1 only; its level-2 analogue (needed for C1512 data) was not written.
 3. A literature error of this kind (F373) should have been caught in round 1702 by reading the introduction of the cited paper.
+
+
+## 575. Round 1707: clique probabilities and the limit of level-wise bounds (R747), F374
+
+### 575.1 Exact M_l (n = 7, k = 4; brute force over all l-edge sets)
+| l | v_min | brute force | formula | (k/n)^v |
+|---|---|---|---|---|
+| 1 | 2 | 0.285714 | 0.285714 | 0.3265 |
+| 2 | 3 | 0.114286 | 0.114286 | 0.1866 |
+| 3 | 3 | 0.114286 | 0.114286 | 0.1866 |
+| 4 | 4 | 0.028571 | 0.028571 | 0.1066 |
+| 5 | 4 | 0.028571 | 0.028571 | 0.1066 |
+| 6 | 4 | 0.028571 | 0.028571 | 0.1066 |
+
+### 575.2 Controlled range under H (c = 4, r1707_levelsum.py)
+| n | k | D | controlled up to v | max term (log10) at the full clique |
+|---|---|---|---|---|
+| 10^6 | 32 | 1 | 13 | 142.0 |
+| 10^6 | 32 | 2 | 8 | 291.4 |
+| 10^6 | 32 | 4 | 5 | 440.7 |
+| 10^6 | 32 | 16 | 2 | 739.3 |
+| 10^6 | 251 | 1 | 10 | 17878.6 |
+| 10^4 | 10 | 1 | 2 | -5.4 (no divergence: k small) |
+
+### 575.3 Referee self-criticism
+1. H is a conjecture (CHLT Conjecture 7); only level 1 is known (4 d).
+2. The controlled range is computed with the crude bound (k/n)^v near the threshold; exact M_l was used in the script.
+3. C1513 is a reformulation, not progress on the high part.

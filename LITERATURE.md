@@ -1223,3 +1223,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1704: no new literature; pequalnp repository unchanged (4db4bf9).
 - Round 1705: no new literature.
 - Round 1706: Chattopadhyay, Hatami, Lovett, Tal, Pseudorandom generators from the second Fourier level and applications to AC0 with parity gates (ITCS 2019): L_(1,1) <= 4d for degree-d F2-polynomials; Conjecture L_(1,2) = O(d^2) (as quoted by Blasiok et al., arXiv 2107.10797, read by the auditor in run 143; the CHLT paper itself not opened).
+- Round 1707: no new literature.
