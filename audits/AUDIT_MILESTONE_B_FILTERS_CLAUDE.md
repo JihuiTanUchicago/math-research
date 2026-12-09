@@ -6123,3 +6123,46 @@ from the THEOREM_REGISTRY rows (the proof file holds only tables). Author script
 Verdict: R718, R719 (t = 1), R720, R721 (i), R723 (i) (ii): second AI audit: no gap found. C1502: false as
 recorded (counterexamples above); C1501 and C1500 untouched. R722: outline, no verdict. Not an independent
 human review.
+
+
+## Audit pass, run 141 (2026-12-09): Sections 551 to 557 (R724 to R730)
+
+Audited commit: 68b80f1 (last commit touching the proof file at audit time). Scope: Sections 553, 554, 555
+read line by line and rederived (R726, R727, R728); Sections 551, 552, 556, 557 read, hand claim of R725
+rederived, tables re-run with the author's scripts; interface with 396.1 (SPARSE-VDC), 510 (R686), 511 (R687)
+re-read for the hypothesis 'classical / non-classical'.
+
+Findings.
+- R726 Step 1, R727, R728 (ii): GAP at an interface, repaired. SPARSE-VDC, R686, R687 are stated, proved and
+  audited for classical P; they are applied to non-classical P (values in 2^(-D) Z). The proofs extend: the
+  restriction of a non-classical polynomial to a coordinate (affine) subspace is non-classical of the same
+  degree with top form T restricted; a non-classical Q of degree <= 2 has abs(E e(Q))^2 =
+  E_h e(D_h Q(0)) 1[B(h, .) = 0] <= 2^(-rank B), B(h, y) = 2 D_h D_y Q symmetric (possibly non-alternating);
+  everything after that only uses the D-linear form T. Full text in the auditor note at the end of the proof
+  file.
+- R726 Steps 0, 2, 4, 5, 6: OK. Step 3: conditional on Tao-Ziegler Theorem 1.20, not opened in this run (the
+  fetch agent was refused: PROVENANCE_REQUIRED). Points for a human: T-valued hypothesis in GIP(s); K
+  independent of the dimension; T-valued Q_i of degree <= s.
+- R727: MINOR arithmetic (2^D eps/4 is not <= eps for D = 3; factor 2^D not needed for one phase).
+- R728 (i): OK; MINOR: m must be 2 log n / log(1/(1-2p)) for the stated rate when delta < 1/4.
+- R728 (ii): OK given the repaired interface and Theorem 1.20 for all s.
+- R729: ERROR in one table entry (113 is an underflow-guard artifact; the model gives 999). No consequence.
+- R724: reproduced in run 140. R725: criterion OK; table re-run with the author's script only.
+- R730: tables re-run with the author's scripts only; heuristic statements, no verdict.
+
+Tests.
+    python3 audits/scripts/audit_r1686_r1688_nonclassical.py      (2 s)
+      B: Fourier over the factor (H extended by 0), 5 factors, N = 5: max error 3.28e-15
+      C: Delta(S) formula, n = 5, k = 2, 3: mismatches 0; split of 555.1 at p = 1/4: with m = log n/log 2 the
+         second term has exponent -0.95 to -0.99 against the claimed -(2 - 4 delta) = -1.6 (delta = 0.1), -1.2
+         (delta = 0.2); with 2 m it is -1.95 to -1.99 and the first term has the claimed exponent
+      A: non-classical SPARSE-VDC / R686 chain: cases 900, failures 0, with non-alternating B 656,
+         max ratio 1.0000 (equality cases exist in each degree)
+    python3 experiments/s41/r1689_recursion.py, r1690_recursion2.py   (tables 556.2, 557.2 reproduced;
+         K = 1 column: 113 versus 999 at log2 n = 10^6, see above)
+    python3 experiments/s41/r1685_polymethod.py (11 s; table 552.2 reproduced), r1690_restrict.py (rows of
+         557.1 at D = 4 reproduced)
+
+Verdict: R726, R727, R728: second AI audit: gap repaired (non-classical form of the large-rank side); still
+conditional on Tao-Ziegler Theorem 1.20 (unopened) and on the theorems cited in R687. R729: one data error
+annotated. R724, R725: no gap found. R730: no verdict. Not an independent human review.
