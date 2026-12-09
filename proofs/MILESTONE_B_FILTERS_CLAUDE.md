@@ -20338,3 +20338,20 @@ p -> x implies p = M_x p in im M_x; for rank 2, im M_x = {0, x, p, x + p}.
 1. Singular forms are collected along hill-climbing trajectories and may be near-duplicates.
 2. No singular form was found at d = 6, t = 2, so that case is untested.
 3. The repair search is limited to two modifications; it was not needed to go further, but the growth question (C1522b) is open.
+
+
+## 608. Round 1740: per-clique second order versus first order (R780), F384
+
+### 608.1 Exhaustive data (r1740_clique2.py)
+| edges (clique) | degree | max abs(W_2) with A_1 = 0 | max abs(W_2)/A_1 | max abs(W_2)/abs(W_1) |
+|---|---|---|---|---|
+| 3 (triangle) | <= 2 | 3/2 | 2 | 2 |
+| 3 (triangle) | <= 3 | 3/2 | 2 | 5 |
+| 6 (K_4) | <= 2 | 5/2 | 6 | 15/2 |
+
+Extremal example on the triangle: f = e_1 + e_2.
+
+### 608.2 Referee self-criticism
+1. The counterexample is a junta on one clique; its planted effect is small, so F384 refutes only the pointwise route.
+2. The corrected target C1518c is stated, not tested.
+3. The K_4 enumeration covered degree <= 2 only.
