@@ -1233,3 +1233,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1714: R754 (abs(Z) has no congruence beyond parity) <- R753; item 113 closed, item 114 opened
 - Round 1715: R755 (polynomial-method criterion for C1500 via h(M_x z); uniform choices fail at t >= 2), F375 <- R752, F365
 - Round 1716: R756 (Rado test of C1516: no violation at d = 3, 4) <- R755
+- Round 1717: R757 (adversarial C1516b, C1516 at d = 5, 6: slack never negative, Rado holds on all final forms) <- R756, R751

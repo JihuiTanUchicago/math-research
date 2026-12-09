@@ -19884,3 +19884,20 @@ z -> h(M_x z) has degree <= rank M_x; independence of one such function per x in
 1. No d = 5 data; the stride sweep over 2^50 forms was the wrong design and was stopped.
 2. Rado is tested only where the uniform choice fails; elsewhere it holds trivially.
 3. The test is existential; it gives no explicit choice rule usable in a proof.
+
+
+## 585. Round 1717: adversarial test of C1516b and C1516 at d = 5, 6 (R757)
+
+### 585.1 Data (r1717_adv.c)
+| d | t | restarts x steps | min slack | N_t at the minimum | binomial sum | Rado forms tested | violations |
+|---|---|---|---|---|---|---|---|
+| 4 | 2 | 60 x 1500 | 0 | 11 | 11 | 60 | 0 |
+| 5 | 2 | 300 x 3000 | 0 | 16 | 16 | 300 | 0 |
+| 5 | 3 | 150 x 2000 | 0 | 26 | 26 | 58 | 0 |
+| 6 | 2 | 60 x 1500 | 0 | 22 | 22 | 60 | 0 |
+| 6 | 3 | 30 x 1000 | 0 | 42 | 42 | 21 | 0 |
+
+### 585.2 Referee self-criticism
+1. The slack objective is coarse: zero slack at the extremal forms may hide near-violations elsewhere.
+2. Rado was run only on final forms with N_t <= 22.
+3. No proof progress on the near-diagonal case.
