@@ -19901,3 +19901,26 @@ z -> h(M_x z) has degree <= rank M_x; independence of one such function per x in
 1. The slack objective is coarse: zero slack at the extremal forms may hide near-violations elsewhere.
 2. Rado was run only on final forms with N_t <= 22.
 3. No proof progress on the near-diagonal case.
+
+
+## 586. Round 1718: multi-count functions on disjoint matchings (R758)
+
+### 586.1 Lemma
+Psi(U) = Delta^j phi(0) for U a union of j_i pairs of J_i, 0 otherwise; tail beyond order 1 at most 2 x^2 e^x, x = 2 (sum m_i) k^2/n^2.
+
+### 586.2 Data (r1718_multicount.py, n = 10^4, k = 16)
+| G | D_1, D_2 | m_1, m_2 | diff/rho | first order/rho | tail/rho |
+|---|---|---|---|---|---|
+| XOR | 2, 2 | 3, 3 | 0.7500 | 0.7500 | 6.0e-12 |
+| XOR | 4, 2 | 13, 3 | -1.2568 | -1.2568 | 2.0e-11 |
+| XOR | 4, 4 | 13, 13 | 1.1734 | 1.1734 | 4.8e-11 |
+| AND | 2, 2 | 3, 3 | -1.5000 | -1.5000 | 2.0e-6 |
+| AND | 4, 2 | 13, 3 | -2.0068 | -2.0068 | 3.4e-6 |
+| AND | 4, 4 | 13, 13 | -2.5604 | -2.5604 | 8.1e-6 |
+
+Brute force at n = 6 (all 64 G on a 3 x 2 grid): error 0.
+
+### 586.3 Referee self-criticism
+1. Disjoint matchings again: no shared vertices between structures.
+2. Only XOR and AND of two square waves; general G on the grid not optimized.
+3. The star plus matching test was designed, not run.

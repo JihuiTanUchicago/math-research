@@ -1234,3 +1234,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1715: no new literature (the Rado criterion for independent transversals is classical matroid theory).
 - Round 1716: no new literature (Rado theorem for matroid transversals, classical).
 - Round 1717: no new literature.
+- Round 1718: no new literature.
