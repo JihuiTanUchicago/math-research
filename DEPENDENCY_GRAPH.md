@@ -1177,3 +1177,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1658: R699 (audit run 136 answered; realizable 4-linear forms; degree-4 bias-rank reduced to C1492) <- R698; external: Milicevic, Moshkovitz-Zhu
 - Round 1659: R700 (degree-4 block forms at N = 4) <- R699
 - Round 1660: R701 and F353 (small U4 norm does not control the planted advantage; the bypass of C1492 fails) <- C1490
+- Round 1661: R702 (pair integration lemma: T of the product phase of two mixed degree-2 lifts is REAL(S(B,B2))) <- R699, R698; C1492 reduced to C1493 (pair-plus-slice decomposition of realizable forms)

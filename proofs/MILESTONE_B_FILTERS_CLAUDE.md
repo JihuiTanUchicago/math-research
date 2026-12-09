@@ -18554,3 +18554,26 @@ Gowers-Hoelder checked on 10 random sets (N = 3, 4): 0 failures, equality for si
 1. The counterexample is not a low-degree polynomial, so it does not contradict C1373; it only rules out the bypass.
 2. A refined bypass with error small in a planted-sensitive norm was not explored.
 3. Option 1 (pair-piece structure) was not advanced this round.
+
+
+## 526. Round 1661: pair integration lemma (R702)
+
+### 526.1 Statement
+For symmetric bilinear forms B = A + D, B2 = A2 + D2 over F2 (A, A2 alternating, D, D2 diagonal) with integer lifts qt, qt2 (off-diagonal quadratics) and W, W2 (linear), the phase G = e((2 qt + W)(2 qt2 + W2)/8) has degree 4 and T_G = REAL(S(B,B2)), where S(B,B2) sums B(x_i,x_j)B2(x_k,x_l) + B2(x_i,x_j)B(x_k,x_l) over the three pairings and REAL keeps distinct entries and sets C_abc = S[aabc] + S[abbc] + S[abcc], Q_ab = S[aabb], L_a = 0. G is a function of two non-classical polynomials of degree at most 3.
+
+### 526.2 Computation
+| Generator | B data | N = 4 entries / mismatches | N = 5 entries / mismatches |
+|---|---|---|---|
+| e(qt qt2/2) | A, A2 | 2560 / 0 | 2500 / 0 |
+| e(qt W/4) | A, D | 2560 / 0 | 2500 / 0 |
+| e(W W2/8) | D, D2 | 2560 / 0 | 2500 / 0 |
+| e((2qt+W)(2qt2+W2)/8) | A+D, A2+D2 | 2560 / 0 | 2500 / 0 |
+| control /16 (degree 5) | A+D, A2+D2 | fails (1765 of 10240 over all types) | not run |
+
+### 526.3 What remains (C1493)
+C1492 reduces to an algebraic decomposition: every realizable form of partition rank r is a sum of O_r(1) pair forms REAL(S(B_i,B2_i)), O_r(1) slice forms, and a remainder vanishing on a subspace of codimension O_r(1). Slice pieces are integrated by R698 (degree-3 integration times a linear phase); pair pieces by R702.
+
+### 526.4 Referee self-criticism
+1. The proof of R702 is a direct expansion checked exactly only for N <= 5; the general expansion is written in words, not line by line.
+2. C1493 is the real content of the degree-4 step, and the characteristic-2 symmetry issue (non-symmetric pair pieces) may block it.
+3. The lemma uses mod-8 lifts of W; whether all realizable fill-ins arise this way (surjectivity onto realizable pair-type forms) was not checked.

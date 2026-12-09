@@ -1177,3 +1177,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1658: no new references (audit run 136 asks whether the BFHHL abstract says p > 2 and whether Tao-Ziegler contains C1490 (b); the first is as recorded in round 1653 from the search result text; the second remains unconfirmed, and C1490 (b) in degree 3 is now proved directly in R698).
 - Round 1659: no new references.
 - Round 1660: no new references (Gowers-Hoelder inequality ||f||_(U^k) <= ||f||_(L^(2^k/(k+1))) used as standard; checked exactly in R701).
+- Round 1661: no new references.
