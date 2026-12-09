@@ -19195,3 +19195,27 @@ Five random factors (Q1, Q2 of degree <= 3, N = 5): maximal expansion error 3.0e
 1. C1505 (uniformity of the degree-3 case) is assumed, not proved here.
 2. The constant G_4(r) and the function K(delta) are not explicit (Tao-Ziegler is qualitative).
 3. The range statement for Q_i in Theorem 1.20 ('V -> C' in the extract per the audit note) must be checked in the published text; Step 3 uses the T-valued reading.
+
+
+## 554. Round 1687: uniform degrees 1, 2, 3 (R727)
+
+### 554.1 Statement
+s_D(n) = sup over non-classical R of degree <= D of Adv(e(R)) tends to 0 for D = 1, 2, 3 (k = n^delta, 0 < delta < 1/2).
+
+### 554.2 Proof
+D = 1: degree <= 1 non-classical polynomials over F2 are c + l/2 with l classical linear; Adv(e(l/2)) is bounded uniformly by R501 (LOW-RANK lemma: max over edge sets of the planted bias difference <= n^(-(2 - 4 delta) + o(1))).
+D = 2, 3: given eps, Step 1 chooses r with the R686/R687 large-rank bound <= eps/4 (uniform in R); otherwise arank(T_R) < G_D(r) and ||e(R)||_(U^D)^(2^D) = bias(T_R) > 2^(-G_D(r)); Tao-Ziegler Theorem 1.20 with s = D - 1 gives R = Gamma(Q_1, ..., Q_K), deg Q_i <= D - 1, values in cosets of 2^(-(D-1)) Z; Fourier over the factor gives at most 2^((D-1)K) phases of degree <= D - 1 with coefficients of modulus <= 1; so Adv(e(R)) <= 2^D (eps/4 + 2^((D-1)K) s_(D-1)(n)) <= eps for n large, K depending only on eps. For D = 3 the small-rank structure can also be taken from R698 (audited).
+
+### 554.3 Computation (r1687_u3.py)
+| N | degree 3: max abs(U3^8 - bias) | degree 2: max abs(U2^4 - bias) |
+|---|---|---|
+| 5 | 0 | 0 |
+| 6 | 0 | 0 |
+
+### 554.4 Consequence
+C1505 holds up to cited theorems; with R726 the degree-4 case of C1373 is complete up to Tao-Ziegler Theorem 1.20 and the theorems cited in R687.
+
+### 554.5 Referee self-criticism
+1. R501 is stated for the product planted model; its applicability to the planted model of R687 (per K, slice) must be checked against Section 553.1.
+2. Everything is qualitative (Tao-Ziegler); no rate for s_D(n).
+3. The extension to every fixed degree is only indicated.

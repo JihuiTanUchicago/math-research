@@ -1203,3 +1203,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1684: no new references; pequalnp clone unchanged (4db4bf9).
 - Round 1685: per audit run 140, H-TZ appears as Theorem 1.20 (GIP(s), all prime fields) of Tao-Ziegler arXiv 1101.1469 (AI web read by the auditor; human confirmation on the published text pending).
 - Round 1686: Tao-Ziegler Theorem 1.20 used in R726 exactly as recorded by audit run 140 (GIP(s) true for all F and s: a polynomial Q of degree <= s + 1 with ||e(Q)||_(U^(s+1)) >= delta is a function of K(delta, s, F) polynomials of degree <= s with values in T); human confirmation on the published text pending.
+- Round 1687: Tao-Ziegler Theorem 1.20 additionally used with s = 1, 2 (same recorded statement, all s).
