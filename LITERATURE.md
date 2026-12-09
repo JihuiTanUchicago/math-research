@@ -1135,3 +1135,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1622: no new external references.
 
 - Round 1623: Han inequality and Shearer lemma are named as the motivation for the chaining attempt; no result is quoted.
+
+- Round 1624: no new external references; pequalnp clone unchanged at 4db4bf9.

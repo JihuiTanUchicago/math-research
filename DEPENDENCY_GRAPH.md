@@ -1140,3 +1140,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1621: R663 ((I2) in W-form; structure lemma) <- R662; F342 (positive definiteness insufficient)
 - Round 1622: R664 ((I2) at k = 3, 4 computationally; SC fails) <- R663; F343
 - Round 1623: R665 (disjoint supermultiplicativity) <- R662; F344 (full supermodularity fails); write-up Section 17
+- Round 1624: F345 (audit run 131 accepted: the general-s claim holds for s <= 6 only; s >= 7 conditional on NESTED MULTILINEAR SMALL BALL, C1479); item 104 closed, item 105 opened

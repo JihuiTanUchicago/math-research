@@ -3891,3 +3891,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1622 (topic check): item 104 (b). (I2) is robust in every test at k = 3, 4, but both generic routes (positive definiteness, F342; positive correlation, F343) fail, so the cubic inequality needs a structural induction; item 105 should give it a few focused rounds after the SGEN audit support.
 
 - Round 1623 (topic check): item 104 (b), (e). The write-up now records the multipartite theorem for every p and the cubic program (Section 17); for the z part (I2) of C1478 the disjoint case is proved and three generic proof routes are excluded, so item 105 should either find a bilinear-specific argument or reassess C1478 against the original goal C1458.
+
+- Round 1624 (topic check): the independent audit confirms the multipartite theorem for s = 4, 5, 6 at every p and finds an open gap for s >= 7, now isolated as C1479 (NESTED MULTILINEAR SMALL BALL). Item 105 makes C1479 its first target, since it is the only missing piece for C1420 in full.
