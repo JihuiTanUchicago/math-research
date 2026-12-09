@@ -20402,3 +20402,20 @@ p_A(eps) = sum over S subset A of hat F(S) eps^abs(S) has eps-degree = real degr
 1. The sweep used text search; an indirect use without the keywords could be missed.
 2. The d = 4 degree check is a 1/7 sample (the full run exceeds the time limit).
 3. The degree lemma is elementary; the check confirms the implementation, not new mathematics.
+
+
+## 611. Round 1743: kernel-indicator symmetry (R783)
+
+### 611.1 Lemma
+g_x(y) = [B(x,y) = 0] = g_y(x); zero diagonal.
+
+### 611.2 Data (r1743_kernelsym.c)
+| d | cyclic forms | 1 repair | 2 repairs | symmetry violations | 2-repair forms repaired by two kernel indicators |
+|---|---|---|---|---|---|
+| 3 | 56 | 56 | 0 | 0 | - |
+| 4 | 55440 | 52080 | 3360 | 0 | 0 |
+
+### 611.3 Referee self-criticism
+1. The symmetry lemma is immediate from B(x,y) = B(y,x).
+2. Only the negative fact about two kernel indicators was established; the actual two-repair pattern was not classified.
+3. No d = 5 check of (ii).

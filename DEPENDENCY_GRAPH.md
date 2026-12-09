@@ -1259,3 +1259,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1740: R780 (per-clique level-2 mass not controlled by per-clique level-1 mass), F384 <- R764, R765
 - Round 1741: R781 (correction: R762 (i), (ii) and the application of R763 withdrawn; F385) <- R762, R763
 - Round 1742: R782 (consistency sweep after F385; R755 degree lemma confirmed, witness method unaffected) <- R781, R755
+- Round 1743: R783 (kernel-indicator symmetry; two-repair forms not repaired by two kernel indicators) <- R776, R777; WRITEUP Section 29 (R774 to R783)

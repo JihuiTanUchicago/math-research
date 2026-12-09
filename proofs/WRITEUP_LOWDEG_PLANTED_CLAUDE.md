@@ -629,3 +629,18 @@ Correction (round 1741, F385): in Section 27.3 the signed bounds by D and 2 floo
 
 
 Correction (round 1742, F385): in Section 28.1 the statement that each W_2(E(K)) is bounded by 2 floor(D/2)^2 is withdrawn; only the identity second order = E_K W_2(E(K)) and the data stand. The witness method of Section 28.3 is unaffected (it uses F2-degrees of Boolean functions of M_x z, confirmed in R782).
+
+
+## 29. Item 116: witness repairs, per-clique second order, and the F385 correction (rounds 1734-1743; R774-R783) [PA]
+
+29.1 Witness method (R774 to R779, R783). Cyclic arc graphs on R_2 have shortest cycles of length 3 or 4; a single repair, when it exists, retargets one rank-2 fibre on a shortest cycle to 0 (kernel indicator) or to its predecessor (R775, R776), while global kernel-indicator rules fail (F383) and two kernel indicators never repair the two-repair forms (R783). With at most two modified witnesses the evaluation matrix becomes invertible in every tested form: t = 2 at d <= 4 (all forms) and d = 5; t = 3 at d = 4 (all forms), d = 5, 6; t = 4 at d = 5 (R778, R779). This is the witness statement C1522, which implies rank dominance C1500 and the diagonal lemma C1496.
+
+29.2 Second order (R780 to R782). Inside one clique the signed level-2 mass is not controlled by the level-1 mass (F384). The V. Markov bounds of R762 were based on identifying the F2-degree with the real degree of the coin polynomial and are withdrawn (F385); a sweep (R782) lists every dependent statement; the witness method is unaffected (the degree lemma of R755 is about F2-degrees of Boolean functions of M_x z and was confirmed on 6.1e8 checks).
+
+| Item | Content | Audit status |
+|---|---|---|
+| R774 to R779, R783 | witness repairs, t = 2, 3, 4 data, kernel symmetry | pending |
+| F382, F383 | rejected repair rules | pending |
+| R780, F384 | per-clique second order | pending |
+| R781, F385, R782 | correction of R762, R763, R764; consistency sweep | pending |
+| C1521, C1522 | selection rule; witness form of C1500 | open |
