@@ -20562,3 +20562,24 @@ B(u, pred) = 0 for every pendant. Rule: u in S iff u + c not in R_2.
 1. The rule is an exact description of the data, not a proof; a proof needs the row identity for 1_C + 1_S(C).
 2. At d = 5 the S-membership was only tested for 4-cycles via subset search, not via the u + c rule.
 3. The two d = 5 singular forms without 3- or 4-cycles (longer shortest cycles) were not analysed.
+
+## 618. Round 1750: C1525e as a predicate (R790, F388)
+
+### 618.1 Data (r1750_predicate.c)
+| Run | singular forms | 3-cycles with v_C in left kernel | 4-cycles | longer | spanning |
+|---|---|---|---|---|---|
+| d = 4, E | 55440 | 53760 / 53760 | 5040 / 5040 | - | 55440 / 55440 |
+| d = 5, H 17471 | 3000 | 3132 / 3132 | 10 / 10 | 5-cycles 2 / 2 | all |
+| d = 5, H 17481 | 3000 | 3101 / 3101 | - | - | all |
+| d = 5, H 17501 | 3000 | 3134 / 3134 | 41 / 41 | - | all |
+| d = 6, L density 10 (300 x 3) | 69 | 70 / 70 | - | - | 69 / 69 |
+| d = 6, L density 20 (2000 x 5) | 66 | 66 / 66 | - | - | 66 / 66 |
+| d = 6, L density 5 (2000 x 5) | 3172 | 3186 / 3191 | - | - | 3167 / 3172 |
+
+### 618.2 The d = 6 failures
+All 5 are corank-1 forms with one 3-cycle. Left-kernel vector = C + pendant u (one arc from C) + 1 or 2 nodes with no arc to or from C, each receiving an arc from u (second-level pendants). No subset of first-level candidates works.
+
+### 618.3 Referee self-criticism
+1. The d = 6 forms are lifts of d = 5 forms and may not be typical; genuine d = 6 hill climbing still finds no singular form.
+2. The depth-2 selection rule is not identified from only 5 instances.
+3. The proof of the row identity (task item 3) was not achieved.
