@@ -5776,3 +5776,22 @@ r1654_corr.py, r1655_realize.py; 13 s the longest): all outputs as recorded, 0 f
 
 Verdict: R691 to R693 (i), (ii), R696 (i), (ii): second AI audit: no gap found. R693 (iii), C1490, C1491 are open
 or conditional by the author's own statement. Not an independent human review.
+
+
+## Audit pass of 2026-12-09 (run 136, second unit): Section 521 (R697), partial
+
+Audited commit of the proof file: 4b0c515. Scope: Section 521 and registry row R697 read completely; computation checked
+in part only.
+
+Command: python3 audits/scripts/audit_r1656_integrate.py (5 s). Output:
+
+    family members with non-constant third difference: 0
+    span dim of (a),(b),(c): 10 | each: a 4, b 10, c 6, d 14 | with (d): 14
+    balanced symmetric forms: 2^14
+    balanced forms of slice rank 1: 15 | equal to the forms l(x)l(x)l: True | in the span of (a),(b),(c): 0 |
+    realized by (d): 15
+
+Findings: R697 (i): OK (reproduced). R697 (ii): NOT reproduced (slice rank classes 2 to 4 and the minimal number
+of summands); the class sizes sum to 16384, which is consistent. Remarks: the 4 missing dimensions are the diagonal
+entries; family (d) alone spans everything at N = 4.
+Verdict: R697 (i): second AI audit: no gap found. R697 (ii): not audited. Not an independent human review.

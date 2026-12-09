@@ -18469,6 +18469,9 @@ Low slice rank r of T_F should give F = e(R) times a function of O(r) blocks, ea
 3. Whether a function of blocks of type (d) with large support is harmless in the mixed setting relies on R693 (large rank), which should be checked for such products.
 
 
+[Auditor note, run 136 (2026-12-09): Section 521 (R697) second AI audit, PARTIAL scope: no gap found in the part checked. Reproduced by independent code (third differences on the value table, linear algebra over F2): every member of (a) to (d) has a constant third difference in {0, 1/2}; the forms of (a), (b), (c) span dimension 10 (separately 4, 10, 6) and with (d) dimension 14 = all balanced forms; the balanced forms of slice rank 1 are exactly the 15 cubes l (x) l (x) l, none lies in the span of (a) to (c), all are realized by (d). Remarks: (1) the missing 4 dimensions are the diagonal T[e][e][e] (an odd coefficient of x_e/8), which (a) to (c) cannot produce since their linear parts have even coefficients mod 8; so 'linear forms mod 8 are needed' already follows from F = e(x_e/8). (2) Family (d) alone spans all 2^14 balanced forms at N = 4. NOT checked: the slice rank classes 2, 3, 4 (counts 140, 2220, 14008) and the column 'max summands needed' (the BFS); the author's 70 s script was not re-run. C1491b is a conjecture and was read as such. Script audits/scripts/audit_r1656_integrate.py.]
+
+
 ## 522. Round 1657: the integration lemma and C1490 (b) in degree 3 (R698)
 
 ### 522.1 Proof
