@@ -16759,6 +16759,7 @@ Laplace expansion along the row of b g gives K = sum over k of h_k(bg) cof_k, wh
 with independent entries: 0 if N_u[b,g] = 0, Bernoulli(q/2) otherwise. Since 2^(-arank T) = E_u 2^(-rank M_u),
   E 2^(-arank T) <= 2^(-m) #{u : Supp_u bad} + max over good u of E 2^(-rank M_u),
 and C1465 follows from C1466 (OPEN_PROBLEMS round 1595).
+[Auditor note, 2026-12-09, run 129: the displayed inequality bounds an expectation; the tail needed for C1465 comes from the exp(-c m^2) inner tail of C1466 and a union bound over the 2^m vectors u. C1465 in its single-apex form and C1466 are false as literally stated for the true cofactor (zero-apex event, probability >= 2^(-6m)); see the Auditor revision after Section 461 for the corrected statements.]
 Exact check: the identity K = sum over k of h_k(bg) cof_k on 200 random 6 x 6 matrices over F2, no failure.
 
 ### 460.3 Computation (experiments/s41/r1595_kindep.py)
@@ -16794,12 +16795,14 @@ Fix the shared family F = (x, y, G_L[A1,B], G_R[C,D], h and S on A1 x D, B x C, 
 ### 461.3 Small ball for one column
 Let V have dimension r <= eps m and s = 2 eps m. Given F and G_R[., g], if rank L_g >= rho m:
 (a) the set Z = {b : (L_g H_g)_b = 0} has size > m - s with probability at most sum over Z of size m - s of 2^(-rank L_g restricted to the rows of Z) <= 2^(H(2 eps) m) 2^(-(rho m - 12 eps m)), since deleting s block rows lowers the rank by at most 6 s;
+[Auditor note, 2026-12-09, run 129: for q < 1 the vector H_g is uniform only on the blocks a with ag in S, so the bound 2^(-rank) holds with L_g restricted to these column blocks; repaired in the Auditor revision after Section 461, item 4.]
 (b) if |Z| <= m - s, then given H_g the entries M_u[b,g], b not in Z, are independent and equal 1 with probability q/2 (bg in S with probability q, then <h(bg), w> uniform for w != 0), so by the Odlyzko lemma P(M_u[., g] in V) <= (1 - q/2)^(s - r) = (1 - q/2)^(eps m).
 Hence P(M_u[., g] in V | F) <= P(rank L_g < rho m | F) + 2^((H(2 eps) + 12 eps - rho) m) + (1 - q/2)^(eps m), which is <= 2^(-c1 m) when C1467 holds and eps is small in terms of rho.
 
 ### 461.4 Column process and the union over u
 If each of the m independent columns has small-ball probability <= 2^(-c1 m) for subspaces of dimension <= eps m, then rank M_u < eps m forces at least m - eps m columns to fall into the span of their predecessors, which has dimension < eps m, and P(rank M_u < eps m) <= 2^m 2^(-c1 m (m - eps m)). A union over the 2^m vectors u keeps this exp(-c m^2). Since 2^(-arank T) = E_u 2^(-rank M_u) <= 2^((H(delta) - 1) m) + max over heavy u of 2^(-rank M_u), we get arank(T^x0) >= c m outside an exp(-c m^2) event, that is C1465, from
 C1467: for every g and every u with |u| >= delta m, P(rank L_g < rho m | F) <= exp(-c m), outside an exp(-c m^2) event for F.
+[Auditor note, 2026-12-09, run 129: F contains the apex-local bits h, S on x0 x (C u D); the bad event for F has probability >= 2^(-6m), so 'outside an exp(-c m^2) event for F' cannot hold. Corrected form C1467' in the Auditor revision below, item 3.]
 
 ### 461.5 Checks (experiments/s41/r1596_colproc.py)
 Exact: m = 3, q = 0.7, 20 instances, all 9 entries (b, g): M_u[b,g] computed from the cofactor equals the bilinear form of 461.1 (180 entries, 0 failures).
@@ -16815,6 +16818,21 @@ At q = 1 the rank approaches the maximum 6 m quickly; zeros at small m reflect t
 1. The light-u term needs delta with H(delta) < 1 and the heavy-u bound needs C1467 uniformly in u; the dependence of rho on delta is not tracked.
 2. In 461.3 (a) the union over Z treats H_g as uniform on F2^(A1 x [6]) restricted to S; the coordinates of a with ag not in S are 0, which is already built into L_g through the S-mask on H_g, but this should be written explicitly.
 3. C1467 is a rank bound with exp(-c m) tail for a structured 6m x 6m matrix; the numerics show its typical rank, not the tail, and the q = 1/2 regime is again invisible at m <= 8.
+
+
+
+## Auditor revision (2026-12-09, second AI audit, run 129: Sections 459 to 461, rounds 1594 to 1596)
+
+Scope: Sections 459, 460, 461 (R636 APEX-FACTOR, R637 K-INDEPENDENCE, R638 B x E LINEARIZATION, R639 COLUMN-PROCESS) read completely and rederived; tables of 459.3, 460.3, 461.5 not reproduced. Three auditor notes were inserted (460.2, 461.3 (a), 461.4); no original text was changed or deleted.
+1. 459.2 (APEX-FACTOR), 460.1 (K-INDEPENDENCE), 460.2 and 461.1 (linearizations), 461.2 (column independence), 461.3 (b) (Odlyzko step), 461.4 (column process): no gap found in the identities and in the probability steps as conditional statements. Independent test with the TRUE cofactor (the author's exact check of R636 uses a random K): audits/scripts/audit_r1594_r1596_apex.py, T1 (40 instances, enumeration over all apex bits) and T3 (270 entries of the double linearization with S-masks, 62 nonzero).
+2. ERROR in the intermediate conjecture statements (not in a registry lemma). Let Z(x0) be the event h_j(x0 c) = 0 for all c in C and j = 2..7. Every cofactor K_(x0 g)(a,b,c,d) has the row h(x0 c), so on Z(x0): K = 0 for all arguments, T^x0 = 0, arank(T^x0) = 0, Supp_u is empty for every u and L_g = 0 for every g and u. P(Z(x0)) = (1 - q + q/64)^m >= 2^(-6m), which is larger than exp(-c m^2) for m > 6 ln 2 / c (test T2). Hence the following are false as literally stated: C1465 in the single-apex form of OPEN_PROBLEMS round 1594 ('arank(T) >= c m except with probability exp(-c m^2)') and of 461.4 ('arank(T^x0) >= c m outside an exp(-c m^2) event, that is C1465'); C1466 (round 1595; its exceptional event contains the h-bits on x0 x C); C1467 (461.4; F contains these bits). The form of C1465 in 459.2 ('for a positive fraction of x0') is not affected and is the one C1464 needs; read it as: there are delta < 1 and c > 0 with P(#{x0 : arank(T^x0) < c m} >= delta m) <= exp(-c m^2).
+3. Corrected statements (this is what the later consolidation proofs/S6_CHAIN_CLAUDE.md, Sections 4 and 5, uses through 'typical apices'; that file is not audited in this run). Split F = (F_sh, F_x0) with F_sh = (x, y, G_L[A1,B], G_R[C,D], h and S on A1 x D, B x C), shared by all apices, and F_x0 = (h and S on x0 x (C u D)), independent across x0 and independent of F_sh.
+   C1467': there are an event B_sh for F_sh with P(B_sh) <= exp(-c m^2) and, for every x0, an event B_x0 depending on (F_sh, F_x0) with P(B_x0 | F_sh) <= exp(-c m) outside B_sh, such that outside B_sh and B_x0: for every g and every u with |u| >= delta m, P(rank L_g < rho m | F) <= exp(-c m).
+   C1467' implies C1464: outside B_sh the events B_x0 are conditionally independent across x0, so P(more than m/2 apices in B_x0) <= 2^m exp(-c m^2 / 2). For an apex outside B_x0, 461.3 and 461.4 (with item 4 below) give arank(T^x0) >= c m outside an event of probability exp(-c m^2); a union over the m apices keeps exp(-c m^2) (the column randomness Y_g is shared by the apices, which is harmless for a union bound). Then prod over x0 of 2^(-arank T^x0) <= 2^(-c m^2 / 2) outside these events.
+   The same split corrects C1466. The implication 'C1466 gives C1465' of 460.2 is valid once both are corrected, by the union bound over u (auditor note in 460.2).
+4. GAP in 461.3 (a) for q < 1, repaired. H_g = (h(ag))_a is uniform only on the blocks a in sigma_g = {a : ag in S}; for a fixed matrix L, P(L H_g = 0) can exceed 2^(-rank L) (rank L = 1 supported on one block: probability 1 - q/2, test T4). The author's self-criticism 461.6 item 2 mentions this without an argument. Repair: condition on sigma_g as well. Since column block a of L_g carries the factor u_a, the restriction of L_g to the blocks of sigma_g is L_g computed with u' = u and sigma_g (coordinatewise product). sigma_g is independent of F and of G_R[., g], and |u'| is Binomial(|u|, q), so |u'| >= q delta m / 2 except with probability exp(-c m). Apply C1467 (C1467') with delta' = q delta / 2 to u': rank of the restricted L_g is >= rho m except exp(-c m), and given sigma_g the vector H_g is uniform on the restricted columns, so (a) holds with the restricted matrix. The statement of 461.3 is unchanged, with delta replaced by q delta / 2 in the hypothesis of C1467. For q = 1 the original text is correct.
+5. MINOR. 461.1 writes 'cof(a,b,c,d,g)' for the full cofactor K. 459.2 'for a positive fraction of x0' needs the quantifiers of item 2. 460.2: h(bg) also enters F0 through h1(bg) and the common S-bit, which is harmless because the right side of AFFINE-EXP-MOMENT does not contain h1 outside A2 x E.
+Verdict: R636, R637, R638 (identities): second AI audit: no gap found. R639: second AI audit: gap repaired (S-mask in 461.3 (a)); its target C1467, and C1465 (single-apex form), C1466, are false as stated and are replaced by the corrected forms of item 3.
 
 
 

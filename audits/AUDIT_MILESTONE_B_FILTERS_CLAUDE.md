@@ -5492,3 +5492,35 @@ Verdict: R633, R634: second AI audit: no gap found. R635: numerical evidence onl
 A later pass should: audit Sections 459 to 462 (R636 APEX-FACTOR, R637 K-INDEPENDENCE, R638 B x E linearization,
 R639 COLUMN-PROCESS, R640 RANK-CODE SELECTION: the s = 6 reductions; check every 'reduced to' for lost factors).
 
+
+
+## Audit pass 2026-12-09 (run 129): Sections 459 to 461 (rounds 1594 to 1596, R636 to R639)
+
+Audited commit of the proof file: 5895df0. Scope: Sections 459, 460, 461 read completely and rederived by hand;
+the numerical tables 459.3, 460.3, 461.5 were NOT reproduced. Section 462.1 (RANK-CODE SELECTION) was read and
+its proof looks correct, but 462.2 was not checked: Section 462 is not counted as audited.
+- 459.2 APEX-FACTOR: OK (x^T W y = nA^T T(., ., g) nB; pairs (nA(x0), nB(x0)) are disjoint sets of graph bits; T^x0
+  does not contain them). T1 with the true cofactor.
+- 459.2 Consequence: MINOR, quantifiers of 'positive fraction' (delta < 1 fixed).
+- 460.1 K-INDEPENDENCE: OK (K is a function of direction bits on six cross edges).
+- 460.2 B x E LINEARIZATION: identity and independence of the entries OK. 'C1465 follows from C1466': valid by a
+  union bound over u (the displayed expectation inequality alone gives only an exp(-c m) tail by Markov). MINOR.
+- ERROR (conjecture statements): single-apex C1465 (OPEN_PROBLEMS round 1594; 461.4), C1466, C1467 are false as
+  stated: on Z(x0) = {h(x0 c) = 0 for all c}, of probability (1 - q + q/64)^m >= 2^(-6m), T^x0 = 0. Corrected
+  forms (shared / apex-local split, C1467') written in the Auditor revision after Section 461; the consolidated
+  S6_CHAIN_CLAUDE.md already argues through 'typical apices' (not audited here).
+- 461.1 double linearization: OK (T3). 461.2: OK. 461.3 (b), 461.4: OK.
+- 461.3 (a): GAP for q < 1 (H_g is S-masked, P(L H_g = 0) <= 2^(-rank L) fails, T4); repaired by conditioning on
+  sigma_g and applying C1467 to u' = u . sigma_g with delta' = q delta / 2.
+Tests.
+$ python3 audits/scripts/audit_r1594_r1596_apex.py
+T1 APEX-FACTOR, true cofactor: 40 instances, 0 failures, nontrivial (product < 1): 40
+T2 zero apex (h(x0 C) = 0): T^x0 = 0 in 20/20 instances; the other apex has T != 0 in 20 of 20
+T3 double linearization: 270 entries, 0 failures, nonzero entries: 62
+T4 S-mask: rank L = 1, P(L H_g = 0) = 0.75 > 2^(-1) for q = 0.5
+Verdict: R636, R637, R638: second AI audit: no gap found. R639: second AI audit: gap repaired; C1465 (single
+apex), C1466, C1467 false as stated, corrected forms recorded.
+A later pass should: audit Sections 462 to 469 (R640 to R646) and proofs/S6_CHAIN_CLAUDE.md (new, 108 lines), in
+particular whether 'arank T^x0 >= c m for every typical x0 outside an event of probability exp(-c m^2)' (S6 chain,
+end of Section 7) really has its exp(-c m^2) from the shared family only, and item 2 of the q < 1 remarks
+('masked rank >= min(p,q) R/12').
