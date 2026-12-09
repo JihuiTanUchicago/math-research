@@ -1154,3 +1154,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1635: no new references.
 - Round 1636: no new references.
 - Round 1637: slice rank of the diagonal tensor equals its size and slice rank does not increase under restriction (Tao, 2016 blog post on the cap set bound; Sawin and Tao notes). Used in R678.
+- Round 1638: no new references (R679 uses only Jensen, Chernoff-free row counting and the symmetry of the bias of a trilinear form).

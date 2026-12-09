@@ -17975,3 +17975,33 @@ For uniformly random T, im(T) = O(sqrt(log N)) by a first-moment count, while sr
 1. The flattening rank was only compared, not tested for inheritance, and it is an upper bound for srk, so it cannot serve as the certificate.
 2. The subrank (with basis changes) is the natural basis-invariant certificate but does not commute with coordinate restriction; no candidate in between was found.
 3. The first-moment bound in F350 is stated, not checked numerically beyond N = 6.
+
+
+## 503. Round 1638: proof of C1458 (R679)
+
+### 503.1 Statement
+For every trilinear form T over F2 and S q-random: E_S 2^(-arank_S(T)) <= 2^(-alpha^3 arank(T)), alpha = log2(1/(1 - q/6)).
+
+### 503.2 Proof
+1. ONE-MODE LEMMA. bias(T; X, Y, W) = E_x 2^(-rank M_x[W, .]). A fixed basis R_x of the rows of M_x gives rank M_x[W, .] >= abs(W meet R_x), so E_W 2^(-rank M_x[W, .]) <= (1 - q1/2)^(rank M_x) = (2^(-rank M_x))^a, a = log2(1/(1 - q1/2)) <= 1. Average over x and apply Jensen (t to t^a concave): E_W bias(T; X, Y, W) <= bias(T; X, Y, Z)^a. The bias is symmetric in the three modes, so the same holds for each mode.
+2. Independent restrictions X1, Y1, Z1 (each q1-random): three applications of 1 with Jensen between them give E bias(T; X1, Y1, Z1) <= bias(T)^(a^3).
+3. MONOTONICITY: restricting a mode enlarges the event that the form vanishes in that mode, so the bias does not decrease.
+4. COUPLING: q1 = q/3, X1, Y1, Z1 independent, S their union plus independent extra coordinates so that S is q-random; X1, Y1, Z1 lie in S, hence bias(T; S, S, S) <= bias(T; X1, Y1, Z1) pointwise. Taking expectations gives the statement.
+
+### 503.3 Exact checks (experiments/s41/r1638_onemode.py)
+
+| check | cases | failures |
+|---|---|---|
+| one-mode lemma, N = 3, 4, q in {0.3, 0.6, 1} | 102 | 0 |
+| monotonicity under restriction | 340 | 0 |
+| theorem, N = 3, 4, 5 incl. diagonal | 129 | 0 |
+
+The bound is loose (exponent smaller than the truth by a factor of about 55 in these cases; the sharp rate is C1459).
+
+### 503.4 Consequences
+With R623 (i) (audited, run 126b): |bias_p P|^4 <= E_S 2^(-arank_S(T)) <= 2^(-alpha^3 arank(T)) for every cubic P, null and planted. With srk <= C ark (external): C1480 with constant alpha^3/C. C1478 is not needed.
+
+### 503.5 Referee self-criticism
+1. This proof is short and uses nothing developed in rounds 1607 to 1637; the earlier programme (C1478, witnesses) was a detour.
+2. The constant (q/(6 ln 2))^3 is far from the sharp C1459 value; only positivity is claimed.
+3. What C1458 closes in C1373 is taken from R624 (iii) and has to be re-read against LOW-R3 and the planted conditioning before any claim about C1373 is made.
