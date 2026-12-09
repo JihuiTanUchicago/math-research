@@ -1085,3 +1085,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1597: no new external references (the Hamming-ball volume bound sum over j < beta n of C(n,j) <= 2^(H(beta) n) is standard).
 
 - Round 1598: no new external references.
+
+- Round 1599: no new external references (RANDOM-RANK R575 and Chernoff bounds only).

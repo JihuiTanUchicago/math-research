@@ -16887,3 +16887,45 @@ The rank grows with m but is far from 6 m at these sizes; Gamma_b carries the ma
 2. C1469 is plausible but the numerics are weak; instance 2 at m = 4 has rank 0 for every resampling, i.e. a bad F1 at small m, and the measure of bad F1 at large m is not tested.
 3. Four reductions (R638-R641) have been stacked in four rounds; an end-to-end check of the composed constants is missing.
 
+
+
+## Section 464 (round 1599, item 102 round 5/10): TYPE-KRONECKER (R642); the 6-clique parity at p = 1/2
+
+Status: PENDING AUDIT.
+
+### 464.1 Setting
+p = 1/2, so q = 2p = 1 and S is the set of all cross edges (no S-masks). Notation of R634-R641: rows (a,c) in A1 x C, columns (b,d) in B x D, apex parts A2 (x-apex) and E (g-apex); u in F2^A1 heavy (|u| >= delta m); Delta in C, delta = G_R[D,g], Delta1 in delta.
+
+### 464.2 Laplace in h(ad) (exact)
+nu_(0,k1,j)(a,c,d) = det[h(ad), e_k1, e_j, e_0, h(x0c), h(x0d)] = sum over i of h_i(ad) mu_(k1,j,i)(c,d), mu = det[e_i, e_k1, e_j, e_0, h(x0c), h(x0d)]. Hence the row (a,k1) of sum over d in Delta1 of Xi_d is Theta_a h(a,.), with Theta_a as in the registry; (x[a,.], h(a,D)) is private to a.
+
+### 464.3 TYPE lemma (exact, exhaustive check)
+mu_(k1,j,i)(c,d) depends on (c,d) only through the types v = h(x0c), w = h(x0d). If v|S5 and w|S5 are nonzero and distinct, they are linearly independent over F2, so some 2 x 2 minor on a pair {s,t} of S5 is 1, and with {i, j, k1} = S5 - {s,t} the determinant det[e_i, e_k1, e_j, e_0, v, w] equals that minor. If v|S5 = w|S5 every such determinant is 0. On rows c of type v and columns d of type w,
+  Theta_a[(c,j),(d,i)] = x[a,c] G_R[c,d] M_vw[j,i],  M_vw != 0,
+so rank Theta_a >= rank G_R[I_a, J] with I_a = {c in Delta_v : x[a,c] = 1}, J = Delta1_w.
+
+### 464.4 Types are spread
+Let C1 = {c : h(x0c)|S5 != 0}, D1 likewise; indices outside C1 (D1) give zero rows (columns) of every T^x0 entry and are dropped. Each of the 31 nonzero S5-types has |C1|/31 (1 +- 0.1) elements in C1 and in D1 except with probability exp(-c m), independently across x0. Then for Delta in C1 with |Delta| >= beta |C1| and Delta1 in D1 with |Delta1| >= beta |D1|, beta = 0.07 > 2/31 (1.1): Delta has a type v with |Delta_v| >= beta |C1| / 31, and Delta1 minus its type-v part has at least (beta - 1.1/31) |D1| elements, hence a type w != v with |Delta1_w| >= gamma m.
+
+### 464.5 Assembly
+(a) RANDOM-RANK (R575) and a union over the 4^m pairs (I, J): rank G_R[I,J] >= c gamma m for all |I|, |J| >= gamma m/4, except exp(-c m^2).
+(b) Chernoff on x[a,.]: |I_a| >= |Delta_v|/4 except exp(-c m) per a.
+(c) a-row process (as in R641, with the m independent private families of the a in supp u): rank of sum over d in Delta1 of Xi_d >= 2R for all Delta, Delta1, delta simultaneously, except exp(-c m^2).
+(d) RANK-CODE SELECTION (R640) in the uniform vector y[b,.] restricted to D1 and delta (n >= c m coordinates, beta = 0.07, 2^(H(0.07)) 2^(-(0.93)) < 1): rank Y_b >= R except 2^(-c m).
+(e) Row mask G_L[a,b]: a rank-R matrix with row blocks of size 6 has R/6 independent rows in distinct blocks; each block survives with probability 1/2 (u_a = 1 fixed), so rank Gamma_b >= R/24 except exp(-c R).
+(a)-(e) give C1469; R641 gives C1468 (for all delta), R640 gives C1467 (for Delta in C1 with beta = 0.07 at p = 1/2), R639 gives arank(T^x0) >= c m (with C1 in place of C), R636 and the independence of the types across x0 give P(x^T W y = 0 for all apex pairs) <= exp(-c m^2), and degree-9 SPARSE-VDC (Section 457) gives
+  |bias_(1/2)(6-clique parity in G(n,1/2))| <= exp(-c n^2).
+
+### 464.6 Checks (experiments/s41/r1599_types.py)
+| Check | Cases | Failures |
+|---|---|---|
+| Laplace identity 464.2 | 900 random | 0 |
+| TYPE lemma 464.3 | all 64 x 64 pairs (v,w) | 0 |
+| Kronecker form 464.3 | 3600 entries | 0 |
+Computation: rank of random m/8 x m/8 Bernoulli(1/2) blocks (input of (a)): mean 3.4, 7.0, 14.8 of 4, 8, 16.
+
+### 464.7 Referee self-criticism
+1. Step (c) reuses the R641 row process with rows indexed by a; the small-ball bound there uses that Theta_a h(a,.) is uniform on the image of Theta_a, which needs h(a,D) uniform on all of F2^(D x [6]) (true at q = 1, false for q < 1).
+2. The constants (beta = 0.07, gamma, R, c) are only checked for consistency at p = 1/2; for p < 1/2 the RANK-CODE SELECTION step with Bernoulli(p) masks needs beta < p, which conflicts with beta > 2/31 for small p (C1470).
+3. The whole s = 6 argument now spans R634-R642 across nine rounds; it needs to be written as one document (as for s = 4 and s = 5) before it can be audited.
+

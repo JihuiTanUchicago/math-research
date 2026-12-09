@@ -1949,3 +1949,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1597: applying RANK-CODE SELECTION a second time in delta for each fixed Delta gives a per-Delta tail exp(-c m) that cannot pay for the union over 2^m sets Delta; the code property in C1468 must therefore be obtained mostly from the shared family F (recorded in OPEN_PROBLEMS).
 
 - Round 1598: a row-block process with a constant per-block small-ball bound gives a tail 2^(-(1+c) m) per Delta, which pays the union over Delta but leaves the shared family bad with probability only exp(-c m), too weak for R639; R641 therefore asks for an exp(-c m) per-block bound (C1469), which yields exp(-c m^2).
+
+- Round 1599: the naive code property for all Delta in C fails when Delta consists of indices c with h(x0c)|S5 = 0 (the cofactor vanishes) or of a single type shared with Delta1 (two equal rows in the determinant); both are removed by restricting to C1, D1 and by the TYPE lemma, at the cost of beta > 2/31.
