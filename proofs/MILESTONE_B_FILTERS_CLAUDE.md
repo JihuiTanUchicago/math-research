@@ -20540,3 +20540,25 @@ Pendant: node off C with exactly one arc from C and none to C.
 1. The rule selecting S inside P(C) is not identified; at d = 4 one of two pendants is used, and existence of S is checked by brute force over subsets.
 2. The d = 5 forms come from hill climbing on the corank and include only singular forms.
 3. 4-cycle-only singular forms are outside the subset rule; they need their own description.
+
+## 617. Round 1749: the pendant rule (R789)
+
+### 617.1 Separation (r1749_pendrule.c)
+| Run | pendants in S | not in S | u + c in R_2 (in S / not in S) | B(u, succ) (in S / not in S) |
+|---|---|---|---|---|
+| d = 4, E | 20160 | 20160 | 0 / 20160 | 0 / c |
+| d = 5, H 17471 | 557 | 197 | 0 / 197 | 0 or c / c |
+| d = 5, H 17481 | 483 | 117 | 0 / 117 | 0 or c / c |
+
+B(u, pred) = 0 for every pendant. Rule: u in S iff u + c not in R_2.
+
+### 617.2 4-cycle-only singular forms
+| Run | forms | 4-cycles obeying the subset rule | abs(S) = 0 / 1 | span the left kernel |
+|---|---|---|---|---|
+| d = 4, E | 5040 | 5040 / 5040 | 5040 / 0 | 5040 |
+| d = 5, H 17471 | 12 (2 without 3- or 4-cycles) | 10 / 10 | 6 / 4 | 10 |
+
+### 617.3 Referee self-criticism
+1. The rule is an exact description of the data, not a proof; a proof needs the row identity for 1_C + 1_S(C).
+2. At d = 5 the S-membership was only tested for 4-cycles via subset search, not via the u + c rule.
+3. The two d = 5 singular forms without 3- or 4-cycles (longer shortest cycles) were not analysed.
