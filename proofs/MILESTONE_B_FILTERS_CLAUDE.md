@@ -18534,3 +18534,23 @@ At N = 4 every realizable form has tiny rank, so C1492 is not tested. Pair piece
 1. The round produced data, not progress on C1492.
 2. Members with non-constant fourth difference were generated (120) and excluded; the families (B), (S) as written mix integer and mod-2 values, which is why.
 3. With three working rounds left in item 108, C1492 is unlikely to be settled there; the write-up should state the degree-4 case as reduced to C1492.
+
+
+## 525. Round 1660: the bypass fails (R701, F353)
+
+### 525.1 Statement
+||1_A||_(U4) <= dens(A)^(5/16); the clique indicator has density rho (null clique probability), so U4 norm <= rho^(5/16), while its planted expectation is 1. Small U4 under the uniform measure does not control the planted measure.
+
+### 525.2 Computation (experiments/s41/r1660_bypass.py)
+
+| case | rho | U4 bound | advantage |
+|---|---|---|---|
+| n = 6, k = 4 | 0.15692 | 0.5606 | 0.4215 |
+| n = 6, k = 5 | 0.00525 | 0.1939 | 0.4974 |
+
+Gowers-Hoelder checked on 10 random sets (N = 3, 4): 0 failures, equality for singletons.
+
+### 525.3 Referee self-criticism
+1. The counterexample is not a low-degree polynomial, so it does not contradict C1373; it only rules out the bypass.
+2. A refined bypass with error small in a planted-sensitive norm was not explored.
+3. Option 1 (pair-piece structure) was not advanced this round.

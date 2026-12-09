@@ -2040,3 +2040,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1657: correction: the round 1656 conclusion that weights mod 8 are needed as integration blocks was an artifact of the restricted test families; functions of weights mod 4 suffice (R698).
 - Round 1658: no new failed approach.
 - Round 1659: no new failed approach; small-N block searches are uninformative in degree 4 (everything is low rank at N = 4, and N = 5 has 2^31 realizable forms).
+- Round 1660: F353. Bypass of the degree-4 bias-rank step: writing (-1)^P as a bounded combination of degree-3 phases plus g with small U4 norm does not help, since small U4 norm under the uniform measure does not bound the planted-versus-null advantage: the clique indicator has U4 norm <= rho^(5/16) (rho its null probability) and advantage (1 - rho)/2 (R701).
