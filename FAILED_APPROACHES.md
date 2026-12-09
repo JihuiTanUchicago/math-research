@@ -1973,3 +1973,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1609: no new failed approach.
 
 - Round 1610: F337. R650 step (v) and R651 step 5 claimed that, conditionally on the p2-apex rows beta, the rows p1 of the pattern {mu_l != 0} are dense except exp(-c m) independently across p1; the density of a row depends on beta, which all rows share, so the rows are not independent and a union over 2^(O(m)) choices cannot be paid. Repaired by a column process over p2 (R652 (i)). F338. The shared apex-apex rows eta were assumed typical, but their atypicality costs only exp(-c m) if measured by diagonal tuples; repaired by Janson on the random graph of good eta-edges (R652 (ii)).
+
+- Round 1611: submodular concentration (self-bounding functions) cannot give C1458: S -> a(S) is neither submodular nor supermodular for random forms (20 of 20), and a single monomial is supermodular with E a(S_q) = q^3 a, below the linear bound a submodular function would satisfy.

@@ -17272,3 +17272,33 @@ s = 5, m = 2 (6 seeds) and m = 3 (2 seeds): for every (p3, p4, k) the condition 
 2. Section 7 (b) uses Janson for transversal cliques of a fixed size s - 4 in a random multipartite graph of constant density; the needed lower-tail bound is standard but its union over subsets is not computed.
 3. Finding two gaps while writing shows that the registry entries R650 and R651 were not audit-ready; the general claim should not be reported outside the archive before an independent audit of this document.
 
+
+
+## Section 476 (round 1611, item 103 round 7/10): DERIVATIVE implies INHERITANCE (R653); C1478
+
+Status: PENDING AUDIT.
+
+### 476.1 C1478
+For a trilinear form T over F2 restricted to a coordinate set S, with a(S) its analytic rank,
+  sum over v in S of (a(S) - a(S - {v})) <= 3 a(S).
+In terms of the bias B = 2^(-a): prod over v in S of B(S - v) <= B(S)^(|S| - 3). Equality for a single monomial x1 y2 z3 (each deletion kills it); diagonal forms give exactly a(S).
+
+### 476.2 Lemma (C1478 implies C1458)
+Delete the coordinates of [N] in a uniformly random order and let S_k be the set of the k survivors. Given S_k = S, the next loss D = a(S) - a(S - v) (v uniform in S) lies in [0, 3] by MONOTONE and DELETION (R644), and E D <= 3 a(S)/k by C1478 applied to T|S. For lambda1 >= 0, convexity of t -> 2^(lambda1 t) on [0,3] gives E 2^(lambda1 D) <= 1 + (E D/3)(2^(3 lambda1) - 1) <= exp((a(S)/k)(2^(3 lambda1) - 1)). Hence
+  E[2^(-lambda1 a(S_(k-1))) | S_k] <= 2^(-a(S_k) (lambda1 - (2^(3 lambda1) - 1)/(k ln 2))),
+so with lambda_(k-1) defined by lambda_(k-1) - (2^(3 lambda_(k-1)) - 1)/(k ln 2) = lambda_k (solvable while lambda_k < max of the left side, attained at lambda = log8(k/3)), the process 2^(-lambda_k a(S_k)) is a supermartingale. The recursion gives lambda_k of order lambda_N (N/k)^(3 + eps) for small lambda. Starting from lambda_N = c q^(3 + eps) keeps lambda_(qN) <= 1, and E 2^(-a(S_(qN))) <= E 2^(-lambda_(qN) a(S_(qN))) <= 2^(-lambda_N a([N])). A q-random set is a mixture of uniform sets of size Bin(N, q), concentrated near qN, and MONOTONE handles the deviation. So C1458 holds with c(q) of order q^(3 + eps), matching the monomial exponent 3.
+
+### 476.3 Computations (experiments/s41/r1611_derivative.py)
+| Quantity | Result |
+|---|---|
+| max over hill-climbing of (sum_v loss)/a | 3.0 (N = 3, 4: the monomial), 2.38 (N = 5), 1.84 (N = 6, short) |
+| diagonal form | exactly 1 |
+| C1478 over all restrictions of 25 random forms (N = 4..6) | 0 violations |
+| supermartingale conclusion, all k reached by the schedule | 47 cases, 0 violations |
+| random forms submodular / supermodular | neither (20 of 20) |
+
+### 476.4 Referee self-criticism
+1. C1478 is supported only for N <= 6 and by local search; forms with many overlapping monomials could exceed 3, and the monomial being extremal is a guess.
+2. The schedule breaks when lambda_k reaches log8(k/3), so for small N the lemma says nothing; it is an asymptotic statement with c(q) of order q^(3 + eps), not a uniform one.
+3. C1458 concerns symmetric trilinear forms of cubic polynomials; C1478 for general trilinear forms is stronger than needed, which is fine for a proof but makes counterexamples outside the symmetric class irrelevant only if the lemma is applied to the subclass.
+

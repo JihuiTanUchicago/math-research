@@ -3865,3 +3865,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1609 (topic check): item 103 (a). The multipartite route now gives, pending audit, the exp(-c_s n^2) bias bound for the s-clique parity at p = 1/2 for every fixed s (R651), the main target C1420 of this line at p = 1/2. The next priorities are an audit-ready proof document for general s and the extension to every p (C1477).
 
 - Round 1610 (topic check): item 103 (a)/(d). The general-s claim now has a proof document, and writing it found and repaired two real gaps (F337, F338), which is why the claim must stay pending audit; this document is the most important audit target of the archive line.
+
+- Round 1611 (topic check): item 103 (c). The cubic inheritance problem is now reduced to a single clean inequality C1478 (total one-coordinate loss of analytic rank at most three times the rank), sharp for a monomial and supported by exhaustive checks on all restrictions of random small forms; a proof would close the cubic case of C1373.
