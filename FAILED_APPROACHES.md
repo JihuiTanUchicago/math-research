@@ -2030,3 +2030,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1647: no new failed approach; the direct test of route (2) found no large-advantage quartic among symmetric polynomials (they are all controlled by R688).
 - Round 1648: no new failed approach.
 - Round 1649: no new failed approach (process note: a first version of the script enumerated matchings by brute force over edge subsets and ran out of time on the 9-clique; replaced by a recursive matching).
+- Round 1650: F352. C1488 (arank(T_Q) >= c nu(G)) is false: for the complete bipartite odd graph K_(a,a) (Q = W_L W_R mod 4) rank_F2(A) = 2, so arank(T_Q) <= 6 by R691 (ii), while nu = a. Exact values arank = 1.193, 1.541, 3.591, 3.696 for a = 1..4. Indeed i^(W_L W_R) is a function of two linear forms mod 4, hence a combination of degree-2 non-classical phases with large U3 norm.

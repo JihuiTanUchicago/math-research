@@ -1166,3 +1166,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1647: no new references; the structure of non-classical polynomials over F2 (degree d, depth j, Q = sum over j of integer polynomials of degree <= d - j divided by 2^(j+1)) is from Tao-Ziegler (Annals of Combinatorics 2012), cited in round 1645.
 - Round 1648: no new references.
 - Round 1649: no new references.
+- Round 1650: hypotheses of the external theorems as stated in the sources (for audit run 135): Draisma-Karam, any field, subtensor = entry restriction to a product of index sets; Lampert, any finite field F_q; Milicevic, finite fields F_q.

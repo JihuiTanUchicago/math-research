@@ -18285,3 +18285,27 @@ A vertex cover C gives i^Q = e(L_sigma/4 + B/2) given x_C. For such phases abs(E
 
 
 [Auditor note, run 135 (2026-12-09): 514.1, 514.3 (R690 (i) to (iv)) second AI audit: no gap found. (i) coefficient extraction in k, (ii) explicit slice decomposition with the forms h_c, g_c, k_c for c in the cover, (iii) and (iv) rederived (abs(E f)^2 = E_h [M h = 0] times a unit phase; planting changes c by even amounts only, so M restricts to U_K). Remark on the planted kernel: no principal minor is needed; rows I and columns J of a nonsingular r0 x r0 minor give R = I u J with abs(R) <= 2 r0 and rank M[R, R] >= r0 (G4). The whole table of 514.2 for stars, matchings, cliques, cycles (N = 4, 6, 8) reproduced by independent code. Additional data for C1488 (not a proof): for the clique the rank of L_h depends on abs(h) only, which gives arank(T_Q) = 5.40, 7.06, 10.38, 13.70, 20.34, 26.98 for N = 12, 16, 24, 32, 48, 64, ratio to nu decreasing from 0.90 to 0.843 (increments of exactly 3.3203 per 8 vertices, so about 0.83 nu). Script audits/scripts/audit_r690_oddgraph.py.]
+
+
+## 515. Round 1650: audit run 135; F352; the rank of the odd graph (R691)
+
+### 515.1 Audit run 135
+Sections 507 to 514 and C1458_PROOF Section 10: no gap found (external theorems not opened by the auditor). MINOR notes accepted. Source hypotheses recorded from the search results: Draisma-Karam (any field, entry restriction), Lampert (any F_q), Milicevic (F_q).
+
+### 515.2 F352 and the rank bound
+arank(T_Q) <= 3 min(tau(G), rank_F2(A)). For K_(a,a), rank A = 2 and nu = a: C1488 fails.
+
+| graph | N | nu | rank A | arank | arank/rank A |
+|---|---|---|---|---|---|
+| K_(a,a) | 2, 4, 6, 8 | 1 to 4 | 2 | 1.193, 1.541, 3.591, 3.696 | up to 1.848 |
+| clique | 4, 6, 8 | N/2 | N | 2.069, 2.905, 3.735 | 0.467 to 0.517 |
+| matching | 4, 6, 8 | N/2 | N | | 0.596 |
+| random (p = 1/2) | 4 to 8 | | | | 0.68 to 1.15 |
+
+### 515.3 Structure for bounded rank
+rank_F2(A) = r gives Q = sum U_i V_i + 2B + L mod 4, so functions of Q mod 4 are combinations (weight <= 4^r) of degree-2 non-classical phases e(L/4 + B/2), which R690 (iv) and R688 control (C1489). Remaining: C1488b (arank(T_Q) >= c rank_F2(A)).
+
+### 515.4 Referee self-criticism
+1. C1488b is supported by N <= 8 only; the sub-box bound misses cliques, which need the diagonal of L_h.
+2. The low-rank part of C1489 is only sketched (decomposition of the symmetric matrix A_B + diag(c) into w w^T pieces).
+3. Mixed families with a classical cubic part are untreated.
