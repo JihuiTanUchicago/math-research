@@ -1129,3 +1129,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1619: no new external references (the pencil formula is the standard Fourier expression of the analytic rank, as in R623).
 
 - Round 1620: Harris (FKG) inequality and Shearer/Han inequalities are mentioned as candidate tools only; no result is quoted.
+
+- Round 1621: no new external references.

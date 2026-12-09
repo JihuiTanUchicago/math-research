@@ -3885,3 +3885,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1619 (topic check): item 104 (b). C1478 holds in every exhaustive test including all two-slice forms on 3 x 3 slices; the single-slice proof does not extend directly, so the next step is a pencil-combination argument.
 
 - Round 1620 (topic check): item 104 (b). C1478 now splits into two cleaner inequalities, each holding with equality cases in all exhaustive tests; the z part is a correlation inequality for a positive-definite weight (proved for two slices, FKG unavailable), the x/y part an averaging problem for the proved per-member bound.
+
+- Round 1621 (topic check): item 104 (b). The z part of the cubic inequality is now a precise statement about the images of a linear family of maps, and a counterexample class (mixtures of subspace laws) shows that generic correlation inequalities cannot prove it; a dedicated argument using linearity in x is required.

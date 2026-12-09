@@ -17547,3 +17547,32 @@ For forms whose z-coordinates are disjoint from their x/y-coordinates, C1478 (to
 2. (I1) is not proved: the per-member bound is a bound on products over v for each z, and averaging over z needs an inequality in the wrong direction for Holder.
 3. (I2) for k >= 3 is open; tests at k = 3 used 3 x 3 matrices only.
 
+
+
+## Section 486 (round 1621, item 104 round 7/10): (I2) in W-form; structure lemma (R663); F342
+
+Status: PENDING AUDIT.
+
+### 486.1 W-form
+With W = (x^T M_g y)_g, P(W = 0) = E_z 2^(-rank M_z) and P(W_(-g) = 0) = E[2^(-rank M_z) | z_g = 0], so (I2) of R662 is
+  prod over g of P(W_(-g) = 0) <= P(W = 0)^(k-1).
+
+### 486.2 Structure lemma
+For fixed x, W is uniform on U_x = image of y -> (x^T M_g y)_g. The projection deleting coordinate g halves U_x iff e_g lies in U_x, so P(W_(-g) = 0 | x) = (1 + [e_g in U_x])/|U_x|; and |U_x| >= 2^(#{g : e_g in U_x}) since those unit vectors are independent. With b_x = 1/|U_x| and q the b-tilted law of x, (I2) becomes prod over g of (1 + q(e_g in U_x)) <= E_q |U_x|; it would follow from E_q prod (1 + I_g) >= prod (1 + E_q I_g).
+
+### 486.3 F342
+Positive definiteness of the law of W is not enough:
+| law class (k = 3) | tested | violations of (I2) |
+|---|---|---|
+| mixtures of uniform laws on random subspaces | 4000 | 243 |
+| random laws with nonnegative Fourier transform | 787 | 28 (worst ratio 1.14) |
+So the linear dependence of U_x on x must enter.
+
+### 486.4 Checks (experiments/s41/r1621_i2.py)
+Equivalence of the two forms of (I2): 100 random bilinear instances, 0 disagreements. Structure identities: 200 instances, all x, 0 failures.
+
+### 486.5 Referee self-criticism
+1. No proof of (I2) for k >= 3 yet; the round produced a reformulation and a negative result.
+2. The positive-correlation sufficient condition may itself fail for bilinear W while (I2) holds; it was not tested separately.
+3. The counterexample laws are on F2^3 with small supports; they show only that the abstract route fails, not anything about C1478.
+
