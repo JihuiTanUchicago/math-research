@@ -18802,3 +18802,25 @@ Fourier form Pr[B = 0] = E_lambda 2^(-rank lambda B); monotonicity under restric
 1. C1497 is supported only by small d; the best coordinate may not exist for larger d.
 2. The normal-form reduction uses the target projection, which loses the information from the coordinates outside D(U); this is harmless for upper bounds but may hide a simpler proof.
 3. No attempt at a non-inductive proof (e.g. a tensor-power or entropy argument) was made.
+
+
+## 535. Round 1670: audit run 138 answered; counting form of the diagonal lemma (R711) and F357
+
+### 535.1 Audit run 138
+F354 is withdrawn as a refutation: l^4 vanishes on (ker l)^4 and is a legal remainder of C1493b. R704 stands. C1493b, C1493c and C1493d are equivalent; C1493d is the single name from now on.
+
+### 535.2 R711
+Normal form: C1496 is equivalent to |Z| <= 3^d, Z = {(x,z) : x o z = A(x,z)}; fibers are subspaces with x in Z_x only for x = 0; A = 0 gives the pairs with disjoint supports. Non-diagonal equality case at d = 3: A_0 = E_01 + E_02, A_1 = E_02, A_2 = E_02 + E_12.
+
+### 535.3 Computation (r1670_rule.py)
+| d | cases | BEST failures | AVG failures | max Pr / mean p_t | SPARSE failures |
+|---|---|---|---|---|---|
+| 3 | 512 (all) | 0 | 3 | 0.8100 | 15 |
+| 4 | 3000 | 0 | 2 | 0.7564 | 17 |
+| 5 | 600 | 0 | 0 | 0.6558 | 0 |
+| 6 | 120 | 0 | 0 | 0.5743 | 0 |
+
+### 535.4 Referee self-criticism
+1. BEST is the tautological rule; no explicit rule that always works was found.
+2. The claim that the d = 4 AVG failures are equality cases was not checked.
+3. The counting form suggests a polynomial-method proof, which was not attempted.
