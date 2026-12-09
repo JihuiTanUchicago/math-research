@@ -20101,3 +20101,22 @@ Entries: Adv/(rho D).
 1. n = 10^8 and several delta = 0.45 rows were not computed (runtime).
 2. Only square waves; the composition families were not run at large D.
 3. The range D <= 64 is far below where higher orders could matter for these families.
+
+
+## 595. Round 1727: explicit lower bound at t = 2 (R767), F378
+
+### 595.1 Lemma
+dim span >= 1 + L + Q (row spaces; wedges of rank-2 row spaces). C1519: 1 + L + Q >= N_2 implies C1500 at t = 2.
+
+### 595.2 Data (r1727_plucker.c)
+| d | forms | 1 + L + Q < N_2 | wedges dependent | L < #rank-1 | M_x non-symmetric |
+|---|---|---|---|---|---|
+| 3 | 512 (all) | 0 | 392 | 0 | 510 |
+| 4 | 2^24 (all) | 0 | 493528 | 0 | 16777200 |
+| 5 | 300200 (hill climbing on the slack) | 0 | 32963 | 0 | 300180 |
+| 6 | 32040 (hill climbing) | 0 | 3946 | 0 | 32039 |
+
+### 595.3 Referee self-criticism
+1. C1519 is still a conjecture; only data.
+2. The lower bound ignores the linear parts of the products, which could matter at larger d.
+3. The task statement contained a false symmetry claim; caught only by the check.
