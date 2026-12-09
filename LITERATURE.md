@@ -1089,3 +1089,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1599: no new external references (RANDOM-RANK R575 and Chernoff bounds only).
 
 - Round 1600: no new external references (the Hamming-ball maximality at the mode is proved directly in R643).
+
+- Round 1601: the monotonicity of analytic rank under restriction and its subadditivity are known results on the analytic rank of tensors (S. Lovett, The analytic rank of tensors and its applications, Discrete Analysis 2019); R644 (i) and (ii) are proved directly for the coordinate case and do not depend on that paper.

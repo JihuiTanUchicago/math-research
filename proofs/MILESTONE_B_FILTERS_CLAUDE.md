@@ -16952,3 +16952,43 @@ Exact check (experiments/s41/r1600_ball.py): all centers for n = 6, 8, one cente
 2. Section 7.1 of the document states the per-column small ball through rank L_g only; the light-delta and atypical-type events per g must be added to the same bound, which the document says but does not compute.
 3. R643 only fixes the selection over gamma; the q < 1 obstacles for C1470 (non-uniform h, sparser types) are untouched.
 
+
+
+## Section 466 (round 1601, item 102 round 7/10): BOOTSTRAP for the cubic inheritance (R644); C1471
+
+Status: PENDING AUDIT.
+
+### 466.1 Statements
+T is a trilinear form on F2^N, a(S) its analytic rank restricted to S (2^(-a(S)) = P_(x,y in F2^S)(T(x,y,e_g) = 0 for g in S) = E_(x in F2^S) 2^(-rank T(x,.,.)[S,S])), f_T(q) = E_S 2^(-a(S)) and arank^(q) = -log2 f_T(q).
+(i) MONOTONE: S in S1 implies a(S) <= a(S1).
+(ii) DELETION: a(S) >= a([N]) - 3 (N - |S|).
+(iii) TOWER: f_T(q1 q2) = E_(S1) f_(T_S1)(q2), S1 q1-random.
+(iv) BOOTSTRAP: C1458 at (q0, c0) for all T implies arank^(q) >= c0^(k+1) arank for q >= q0^(k+1).
+
+### 466.2 Proofs
+(i) Write S1 = S u U. Then 2^(-a(S1)) <= P_(y,z in F2^S1)(T(e_g,y,z) = 0 for all g in S) = E_(y_U,z_U) P_(y_S,z_S)(B(y_S,z_S) + l1(y_S) + l2(z_S) + c0 = 0), B the bilinear map (y_S,z_S) -> (T(e_g,y_S,z_S))_(g in S). For any affine-bilinear system, P(B + l1 + l2 + c0 = 0) = E_w E_(y,z) (-1)^(w.(B + l1 + l2 + c0)); the inner average equals (-1)^(w.c0) E_y (-1)^(w.l1(y)) 1[w.B(y,.) = w.l2] in absolute value at most P_y(w.B(y,.) = w.l2) <= P_y(w.B(y,.) = 0) = E_(y,z) (-1)^(w.B(y,z)) (a solution set of a linear system is empty or a coset of the homogeneous solution space). Summing, P(affine) <= P(B = 0) = 2^(-a(S)).
+(ii) 2^(-a([N])) = E_(x in F2^N) 2^(-rank T(x,.,.)) >= 2^(-(N - |S|)) E_(x in F2^S) 2^(-rank T(x,.,.)), and for x supported on S the N x N slice has rank at most rank of its S x S block + 2 (N - |S|).
+(iii) An intersection of independent q1- and q2-random sets is (q1 q2)-random, and restricting T to S1 and then to S2 equals restricting to S1 and S2.
+(iv) By induction, f_T(q0^(k+1)) = E_(S1) f_(T_S1)(q0^k) <= E_(S1) 2^(-c0^k a(S1)) <= (E_(S1) 2^(-a(S1)))^(c0^k) = f_T(q0)^(c0^k) <= 2^(-c0^(k+1) arank T), using Jensen for the concave t -> t^(c0^k) (c0 <= 1 because arank^(q) <= arank by (i)). For q0^(k+1) <= q <= q0^k, (i) gives f_T(q) <= f_T(q0^(k+1)).
+
+### 466.3 Consequences
+C1458 for all q follows from C1471 (one q0, possibly close to 1). DELETION settles C1471 for forms with arank(T) >= 6 (1 - q0) N: then N - |S| <= 2 (1 - q0) N except with probability exp(-c N) <= 2^(-arank) (up to constants), and a(S) >= arank/2. So the open case is arank(T) <= 6 (1 - q0) N.
+
+### 466.4 Checks (experiments/s41/r1601_bootstrap.py)
+60 random forms, N in {4, 5, 6}, densities 0.1, 0.25, 0.5, all S and all x enumerated:
+| Check | Failures |
+|---|---|
+| TOWER at (0.9, 0.9) and (0.7, 0.5) | 0 |
+| DELETION over all S | 0 |
+| MONOTONE over all pairs S in S1 | 0 |
+Minimal ratio arank^(q)/arank over the sample (forms with arank > 0.5):
+| q | 0.9 | 0.81 | 0.5 | 0.25 |
+|---|---|---|---|---|
+| min ratio | 0.728 | 0.547 | 0.172 | 0.038 |
+The bootstrap predicts c(0.81) >= 0.728^2 = 0.530, consistent with 0.547.
+
+### 466.5 Referee self-criticism
+1. BOOTSTRAP gives a polynomial c(q) = c0 q^(log c0 / log q0); the sharp conjecture C1459 has c(q) of order q^3, and the bootstrap matches this only if C1471 holds with log c0 / log q0 close to 3.
+2. The open case of C1471 (low analytic rank, at most 6 (1 - q0) N) contains the diagonal and induced-matching examples, which are exactly the hard cases of C1458 (F307, F322); the reduction moves the problem rather than shrinking it substantially.
+3. The sample minima at N <= 6 are not worst cases (the exact adversarial search of R625 found smaller ratios); they only illustrate consistency with the bootstrap inequality.
+

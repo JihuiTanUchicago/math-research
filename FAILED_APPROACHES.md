@@ -1953,3 +1953,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1599: the naive code property for all Delta in C fails when Delta consists of indices c with h(x0c)|S5 = 0 (the cofactor vanishes) or of a single type shared with Delta1 (two equal rows in the determinant); both are removed by restricting to C1, D1 and by the TYPE lemma, at the cost of beta > 2/31.
 
 - Round 1600: F334. In R642 beta = 0.07 was chosen relative to |D1|, but in step (d) the sets Delta1 lie in D1 and delta (about |D1|/2 elements) and are measured relative to that set; the type argument then needs beta >= 0.15. With beta = 0.15 both selection steps remain exponentially small (H(0.15) = 0.61 < 0.85), so the theorem is unaffected; the constant is corrected in proofs/S6_CHAIN_CLAUDE.md Section 9.
+
+- Round 1601: DELETION alone (arank_S >= arank - 3 |S^c|) gives C1458 only for arank(T) > 3 (1 - q) N (1 + eps); it fails for low-rank forms where the rank sits on few coordinates (diagonal cubics), which is why C1471 is still open.
