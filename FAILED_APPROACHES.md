@@ -1947,3 +1947,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1596: the first idea, Chernoff over good columns g with constant failure probability, gives only exp(-c m); the column process needs each column to have small-ball probability exp(-c m), which is why C1467 asks for an exponential tail per g.
 
 - Round 1597: applying RANK-CODE SELECTION a second time in delta for each fixed Delta gives a per-Delta tail exp(-c m) that cannot pay for the union over 2^m sets Delta; the code property in C1468 must therefore be obtained mostly from the shared family F (recorded in OPEN_PROBLEMS).
+
+- Round 1598: a row-block process with a constant per-block small-ball bound gives a tail 2^(-(1+c) m) per Delta, which pays the union over Delta but leaves the shared family bad with probability only exp(-c m), too weak for R639; R641 therefore asks for an exp(-c m) per-block bound (C1469), which yields exp(-c m^2).

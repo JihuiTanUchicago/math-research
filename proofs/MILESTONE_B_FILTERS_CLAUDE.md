@@ -16850,3 +16850,40 @@ At m = 8 the code property holds with distance at least 11 >= 2 rho m = 8, and t
 2. The bound uses only the gamma randomness; if delta is atypical (few ones) the family Lam_c(delta) is sparse, so C1468 must also control |delta|.
 3. The numerics are at q = 1 and m <= 8; the S-masked regime (F333) is not tested.
 
+
+
+## Section 463 (round 1598, item 102 round 4/10): ROW-BLOCK PROCESS (R641); C1469
+
+Status: PENDING AUDIT.
+
+### 463.1 Linearization in h(bc)
+The determinant omega_(k,k1)(a,b,c,d) = det[h(ad), e_k1, h(bc), e_k, h(x0c), h(x0d)] is linear in the row h(bc): omega_(k,k1) = sum over j of h_j(bc) nu_(k,k1,j)(a,c,d) with nu = det[h(ad), e_k1, e_j, e_k, h(x0c), h(x0d)], which does not involve b. Therefore the row (b,k) of Sigma_Delta(delta) = sum over c in Delta of Lam_c(delta) is
+  r_b = Gamma_b eta_b,  eta_b = (h_j(bc))_(c in Delta, j in [6]) (zero outside S),
+with Gamma_b as in the registry.
+
+### 463.2 Independence across b
+Let F1 = (x, u, G_R[C,D], h and S on A1 x D and on x0 x (C u D)). Row (b,k) depends on F1, Delta, delta and the b-private family P_b = (G_L[A1,b], y[b,.], h and S on {b} x C). The P_b are independent across b.
+
+### 463.3 Small ball and row process
+For a subspace V of dimension < 2 rho m, conditionally on F1 and on (G_L[A1,b], y[b,.]), the vector r_b is uniform on the image of Gamma_b (restricted to the S-coordinates of eta_b), so P(r_b in V) <= 2^(dim V - rank Gamma_b) <= 2^(-rho m) when rank Gamma_b >= 3 rho m. Hence P(r_b in V | F1) <= P(rank Gamma_b < 3 rho m | F1) + 2^(-rho m) <= 2^(-c1 m) under C1469. Using only the rows (b,0), rank Sigma_Delta(delta) < 2 rho m forces at least (1 - 2 rho) m rows to fall into the span of their predecessors:
+  P(rank Sigma_Delta(delta) < 2 rho m | F1) <= 2^m 2^(-c1 m (1 - 2 rho) m).
+A union over the 2^m sets Delta and the 2^m vectors delta keeps this exp(-c m^2) (for |Delta| >= beta m and |delta| >= delta0 m; light delta has probability exp(-c m) over G_R[D,g] and is absorbed in C1467). So C1468 holds for all delta simultaneously, and C1467, C1465, C1464 follow, given C1469.
+
+### 463.4 Checks (experiments/s41/r1598_rowblock.py)
+Exact: m = 3, q = 0.7, 15 instances with random Delta, delta, u: every entry of r_b computed from the 6 x 6 determinant equals Gamma_b eta_b (2430 entries, 0 failures).
+Computation (q = 1, u = 1, Delta = C, random delta, b = 0, resampling G_L[A1,b] and y[b,.]):
+| m | instance | min rank | mean rank | fraction rank < m |
+|---|---|---|---|---|
+| 4 | 1 | 0 | 2.8 | 0.65 |
+| 4 | 2 | 0 | 0.0 | 1.0 |
+| 6 | 1 | 0 | 1.6 | 1.0 |
+| 6 | 2 | 0 | 5.5 | 0.5 |
+| 8 | 1 | 5 | 15.2 | 0.1 |
+| 8 | 2 | 0 | 8.1 | 0.3 |
+The rank grows with m but is far from 6 m at these sizes; Gamma_b carries the masks delta, G_R[c,d], x[a,c], G_L[a,b] and a 4-row determinant, so its density is of order 2^(-5) and the asymptotic regime starts beyond m = 8 (as in F333).
+
+### 463.5 Referee self-criticism
+1. The light-delta case is only sketched: for |delta| < delta0 m the family Lam_c(delta) is thin and C1468 can fail; this must be paid by the probability of light delta, exp(-c m), inside the per-column small ball of R639, which is enough there.
+2. C1469 is plausible but the numerics are weak; instance 2 at m = 4 has rank 0 for every resampling, i.e. a bad F1 at small m, and the measure of bad F1 at large m is not tested.
+3. Four reductions (R638-R641) have been stacked in four rounds; an end-to-end check of the composed constants is missing.
+

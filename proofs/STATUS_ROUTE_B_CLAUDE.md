@@ -3839,3 +3839,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1596 (topic check): item 102 (a). The s = 6 problem C1464 is now reduced, through R636-R639, to C1467, a rank bound for one matrix per apex g with only an exp(-c m) tail, which is the same kind of statement that the s = 5 chain proved (R631). This is the shortest remaining path to the 6-clique parity bound.
 
 - Round 1597 (topic check): item 102 (a). RANK-CODE SELECTION (R640) turns the exp(-c m) tail of C1467 into a rank-metric code property of the m matrices Lam_c (C1468), which is the same kind of statement as the s = 4 code-cubic results; numerics at m = 8 already show the property with margin.
+
+- Round 1598 (topic check): item 102 (a). After R641 the s = 6 chain C1464 <- C1469 consists of exact factorizations and process bounds down to a single per-vertex rank statement C1469 of the ROW-SPAN type proved for s = 5; the remaining task is to run the s = 5 argument on Gamma_b. Rounds 1599-1600 will try this, then the plan turns to general s and the cubic case.
