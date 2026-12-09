@@ -1093,3 +1093,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1601: the monotonicity of analytic rank under restriction and its subadditivity are known results on the analytic rank of tensors (S. Lovett, The analytic rank of tensors and its applications, Discrete Analysis 2019); R644 (i) and (ii) are proved directly for the coordinate case and do not depend on that paper.
 
 - Round 1602: no new external references (the PIVOT bound is the elementary fact that r pivot coordinates of a codimension-r subspace are determined by the others).
+
+- Round 1603: no new external references.

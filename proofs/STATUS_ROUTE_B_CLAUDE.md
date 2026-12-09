@@ -3849,3 +3849,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1601 (topic check): item 102 (c), cubic case. R644 reduces the inheritance conjecture C1458 to a single sampling rate q0 close to 1 (C1471), where it is already proved for forms of linear analytic rank by DELETION; the open part is forms whose rank is concentrated on few coordinates.
 
 - Round 1602 (topic check): item 102 (a). The 6-clique parity bound now holds for every fixed p in (0.08, 1/2] in the null model (R645), so s = 6 is within reach of the s = 4, 5 statements; the missing pieces are p <= 0.08 (finer types) and the planted version (C1472).
+
+- Round 1603 (topic check): item 102 (d). The write-up now covers the s = 6 chain (Section 15), and PLANTED-REDUCTION (R646) gives the planted versions of s = 4, 5, 6 for planted cliques of linear size up to (1 - eps) n. The s = 6 statement is complete for p in (0.08, 1/2]; small p and general s are the next targets (item 103).

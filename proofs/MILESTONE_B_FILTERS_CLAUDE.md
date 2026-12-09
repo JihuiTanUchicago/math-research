@@ -17019,3 +17019,27 @@ For every fixed p in (0.08, 1/2], |bias_p(6-clique parity of G(n,p))| <= exp(-c(
 2. In change (2) the dual vectors x, y vanish off S and the row masks they create are private to a or b only because S-membership of ac and bd is private; this is true but was not stated in R636-R642, which were written at q = 1.
 3. The threshold 0.08 is an artifact of the 31 S5-types; the true range of the method may be all p > 0, but that is C1472 (a).
 
+
+
+## Section 468 (round 1603, item 102 round 9/10): PLANTED-REDUCTION (R646); write-up Section 15
+
+Status: PENDING AUDIT.
+
+### 468.1 Lemma PLANTED-REDUCTION
+Let P be the s-clique parity and K a vertex set with all internal edges present, other edges p-random. Condition on all edges incident to K; the remaining graph on V - K is G(n - |K|, p). An s-set meeting K has at most s - 1 vertices in V - K, so for any partition of V - K into L and R it has at most floor((s-1)/2) ceil((s-1)/2) free cross edges, fewer than the top degree D = floor(s/2) ceil(s/2). Monomials of degree < D vanish from the quadratic part of D_h1 ... D_h(D-2) P, so the SPARSE-VDC quantity is that of the null model on V - K, and |bias_planted P| <= E |bias of the conditioned polynomial| <= exp(-c (n - |K|)^2).
+
+### 468.2 Consequences
+- s = 6: with R645, the planted 6-clique parity has bias exp(-c(p, eps) n^2) for p in (0.08, 1/2] and k <= (1 - eps) n; proofs/S6_CHAIN_CLAUDE.md Section 11.
+- s = 4, 5: the planted statements of R615 and R632 extend from k <= n/20 to k <= (1 - eps) n.
+
+### 468.3 Exact check (experiments/s41/r1603_planted.py)
+L = {0,1,2}, R = {3,4,5}, K = {6,7} with edge 67 forced and the other K-incident edges random; 6 instances, 59 pairs of cross edges: the z_e z_f coefficient of D_h1..D_h7 of the full parity on 8 vertices equals that of the parity on V - K (0 failures); all 6-sets meeting K have at most 6 free edges (0 violations).
+
+### 468.4 Write-up
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md Section 15 summarizes R636-R646, F333-F334, C1465-C1472.
+
+### 468.5 Referee self-criticism
+1. PLANTED-REDUCTION is elementary; that the earlier planted proofs used the more delicate S1 = S - E(K) restriction suggests either that they aimed at a different statement or that the simpler route was overlooked; the auditor should confirm that the planted model of the archive (C1420) is the one used here.
+2. The bound exp(-c (n - k)^2) degrades as k approaches n; for k = n - o(n) nothing is claimed.
+3. The exact check is at the smallest size (one vertex per role); it checks the degree argument, which is the whole content.
+

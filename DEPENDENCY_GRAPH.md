@@ -1119,3 +1119,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1600: R643 (S6 document; SHARP RANK-CODE SELECTION) <- R640, R642; F334 (beta = 0.15)
 - Round 1601: R644 (BOOTSTRAP: monotone, deletion, tower) <- R623; C1458 (all q) <- C1471 (C1458 at one q0 near 1)
 - Round 1602: R645 (s = 6 for p in (0.08, 1/2], null) <- R636-R643, PIVOT bound; open C1472 (p <= 0.08 and planted)
+- Round 1603: R646 (PLANTED-REDUCTION) <- R574; with R645: planted 6-clique parity for p in (0.08, 1/2], k <= (1 - eps) n; C1472 (b) closed; write-up Section 15

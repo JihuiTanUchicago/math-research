@@ -1957,3 +1957,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1601: DELETION alone (arank_S >= arank - 3 |S^c|) gives C1458 only for arank(T) > 3 (1 - q) N (1 + eps); it fails for low-rank forms where the rank sits on few coordinates (diagonal cubics), which is why C1471 is still open.
 
 - Round 1602: no new failed approach; the earlier constraint beta_y >= 0.15 (F334) is superseded by the two-types choice of R645 (3).
+
+- Round 1603: no new failed approach; the S1 = S - E(K) restriction used for s = 4, 5 is unnecessary for the top-degree argument (R646).

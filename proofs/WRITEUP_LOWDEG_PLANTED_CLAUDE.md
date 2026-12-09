@@ -343,3 +343,24 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 
 14.5 Open: C1458/C1460 (cubic case), C1464 and general s (C1463), the audits of the s = 4 and s = 5 proof documents, the degree barrier F275/F285.
 
+
+
+## 15. The 6-clique parity, the planted reduction, and a bootstrap for the cubic case (rounds 1594-1603; R636-R646) [PA]
+
+All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 459-468, and in proofs/S6_CHAIN_CLAUDE.md.
+
+15.1 Theorem (R642, R645, R646). For every fixed p in (0.08, 1/2] there is c(p) > 0 such that the 6-clique parity of G(n,p) has |bias| <= exp(-c(p) n^2); the same holds with a planted clique of any size k <= (1 - eps) n (constant depending on eps).
+
+15.2 Structure of the proof (proofs/S6_CHAIN_CLAUDE.md).
+- Degree-9 SPARSE-VDC and DET-FORM reduce to E 2^(-rank F), F the (A1 x C) x (B x D) flattening (R633).
+- Apex-pair bits on A2 x E enter through one apex pair with a 6 x 6 cofactor that contains no graph edge (R634, R637); AFFINE-EXP-MOMENT and the independence of the apex masks factorize the dual probability over x-apices into analytic ranks of 3-tensors T^x0 (R636; PIVOT bound for p < 1/2, R645).
+- Four Laplace linearizations of the cofactor (rows bg, ag, bc, ad; R638, R639, R641, R642) turn the analytic-rank bound into four nested processes: columns g (R639), selection over G_R[C,g] (RANK-CODE SELECTION R640, sharp form R643), rows b (R641), selection over y with a row mask, and rows a (R642).
+- The innermost step uses the types v = h(x0 c), w = h(x0 d): on a pair of distinct nonzero types the cofactor matrix is a Kronecker product G_R[Delta_v, Delta1_w] x M_vw with M_vw != 0 (TYPE lemma), so RANDOM-RANK of G_R applies (R642). Typical types fail with probability exp(-c m) per apex, independently across apices.
+- Constants: F334 (beta) and the two-types thresholds of R645; the range p > 0.08 comes from the 31 nonzero types.
+
+15.3 Planted reduction (R646). Conditioning on the edges incident to the planted set removes every monomial meeting it from the top degree, for every s; the planted problem becomes the null problem on n - k vertices.
+
+15.4 Cubic case (R644). Analytic rank is monotone under coordinate restriction and loses at most 3 per deleted coordinate; a tower identity and Jensen show that the inheritance conjecture C1458 at a single sampling rate q0 implies it at every rate with a polynomial constant (C1471).
+
+15.5 Open: C1472 (a) (s = 6 for p <= 0.08), C1463 (general s), C1471 (cubic inheritance at one q0 for forms of low analytic rank), the audits of proofs/S4_CHAIN_CLAUDE.md, S5_CHAIN_CLAUDE.md and S6_CHAIN_CLAUDE.md, the degree barrier F275/F285.
+

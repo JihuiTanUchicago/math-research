@@ -102,3 +102,7 @@ For q = 2p < 1 the proof above changes in four places.
 4. Types. C1 = {c : x0 c in S, v_c|S5 != 0} has about q (31/32) m elements and each type about q m/32; atypical apices have probability exp(-c m), independently across x0.
 With these changes every step of Sections 5-8 holds with constants depending on p, and |bias_p(6-clique parity)| <= exp(-c(p) n^2) for every fixed p in (0.08, 1/2]. Exact checks: r1602_biased.py (PIVOT bound, biased factorization, TWO-TYPES).
 
+## 11. Planted version (R646, round 1603)
+
+Let K be the planted clique, |K| <= (1 - eps) n. Condition on all edges incident to K and run Sections 0-10 on V - K. A 6-set meeting K has at most 5 vertices outside K and at most 6 free cross edges, so its monomials have degree <= 6 < 9 and do not contribute to the quadratic part of D_h1 ... D_h7 P. Hence |bias_planted| <= exp(-c(p) (n - |K|)^2) <= exp(-c(p, eps) n^2). Exact check: r1603_planted.py.
+
