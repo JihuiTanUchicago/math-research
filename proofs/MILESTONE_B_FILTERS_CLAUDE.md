@@ -18677,3 +18677,25 @@ pequalnp: FETCH_HEAD 4db4bf9, unchanged; next recheck in round 1674.
 1. The slice correction was guessed from second derivatives at a single base point; a base-point independent ansatz was not tried.
 2. Item 108 ends without progress on the counting content of C1493c.
 3. Classical slice realization (R705) is elementary and was effectively known; its value is only as a baseline for F355.
+
+
+## 530. Round 1665: non-classical slice phases in closed form (R706)
+
+### 530.1 Statement
+E_V[idx] = [set(idx) = V]. For m = x_S/2^(j+1), |S| + j = 3, and l with support L: T(e(lt m)) = sum over U in L minus S, 1 <= |U| <= j + 1, of E_(S union U). The |U| = 1 part is the realizable slice RS(l, S); the |U| = 2 part is REAL(S(E_ab, A_L1)) (j = 1) or REAL(S(diag e_a, A_L1)) (j = 2), A_L1 the alternating all-ones form on L1 = L minus S; the |U| = 3 part (j = 2) is D-only.
+
+### 530.2 Proof
+lt = sum over nonempty U in L of (-2)^(|U|-1) x_U; lt m = sum of plus or minus x_(U union S)/2^(j+2-|U|); terms with U meeting S drop below degree 4; the others are top monomials with odd numerator and map to E_(S union U) by R699. The pair identifications are by comparing coordinates of S(E_S-form, A_L1) (only the pairing that separates S from U survives).
+
+### 530.3 Computation
+| Check | N | cases | mismatches |
+|---|---|---|---|
+| closed form (i), j = 0, 1, 2, all S, |L| = 1, 2, 3 | 4 | 50176 entries | 0 |
+| closed form (i) | 5 | 390625 entries | 0 |
+| pair identification j = 1 | 4, 5, 6 | 90, 310, 945 | 0 |
+| pair identification j = 2 | 4, 5 | all | 0 |
+
+### 530.4 Referee self-criticism
+1. The pair identification was checked, not proved in full; the coordinate comparison in 530.2 is a sketch.
+2. The pair pieces REAL(S(E_S, A_L1)) have rank growing with |L1|, so R706 does not by itself bound the number of pieces basis-free.
+3. The D-only part for j = 2 was not identified as a classical slice by an exact check.
