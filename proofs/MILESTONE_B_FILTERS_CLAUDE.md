@@ -19818,3 +19818,34 @@ abs(Z) = sum_x 2^(d - rank M_x) = I mod 2; the swap (x,z) -> (z,x) acts on Z wit
 1. The parity argument gives I >= 1 only; it says nothing about the middle ranks.
 2. C1500 for d <= 3 now follows by proof, but d = 3 was already covered by enumeration; the real gain is for general d at the extreme t.
 3. The d = 6 search was small.
+
+
+## 582. Round 1714: no congruence beyond parity (R754) and item 113 summary
+
+### 582.1 Residues of abs(Z) (r1714_zmod.c, all forms)
+| d | 3^d mod 4, mod 8 | abs(Z) mod 4 (1, 3) | abs(Z) mod 8 (1, 3, 5, 7) |
+|---|---|---|---|
+| 3 | 3, 3 | 224, 288 | 84, 196, 140, 92 |
+| 4 | 1, 1 | 8519680, 8257536 | 4557952, 4085760, 3961728, 4171776 |
+
+Identity abs(Z) = I + 2 J mod 4: no violation.
+
+### 582.2 Item 113 summary (rounds 1705-1714)
+| Result | Content | Audit status |
+|---|---|---|
+| R745, F372 | exhaustive level-1, level-2 data; MAJ3 chain beats symmetric at D = 3 | audited run 143 (reproduced) |
+| R746 | read-once composition lemma | pending |
+| R747, F374 | exact clique probabilities; level-wise bounds fail even under CHLT Conjecture 7 | pending |
+| R748 | vertex Moebius decomposition | pending |
+| R749, R750 | matchings (proved for m = o(n/k)); stars, cliques, K_(a,b) (numerical) | pending |
+| R751 | adversarial search C1500, C1496 at d = 5, 6, 7 | pending |
+| R752, R753 | C1500 at t = 1 and t = d - 1 (proofs) | pending |
+| R754 | no congruence beyond parity | pending |
+| F373 | C1511 is the CHLT theorem L_(1,1) <= 4d (audit run 143) | audit finding answered |
+
+Open: C1500 middle ranks (2 <= t <= d - 2, d >= 5), C1512 (CHLT Conjecture 6), C1513 and C1514 for multi-count and general polynomials. Next: item 114 (rounds 1715-1724).
+
+### 582.3 Referee self-criticism
+1. R754 only rules out congruences modulo 4 and 8 for abs(Z) itself; weighted counts might still carry information.
+2. Most of item 113 is pending audit; the vertex-decomposition results rest on numerics beyond matchings.
+3. The planted single step at growing degree is still not proved: first order is settled, high levels are not.
