@@ -20228,3 +20228,30 @@ Unit diagonal, no opposite arcs; acyclic G gives unitriangular N, hence C1500 at
 1. Only d <= 4; the structural lessons of F379 say d >= 5 must be tested before building on C1521.
 2. The search finds some repair, not a rule.
 3. Invertibility on R_2 is sufficient, not necessary; forms repaired only outside R_2 are not counted separately.
+
+
+## 602. Round 1734: C1521 at d = 5 (R774) and item 115 summary
+
+### 602.1 Data (r1734_modwit5.c)
+| d | cyclic forms collected | repaired with 1 | with 2 | with 3 | more |
+|---|---|---|---|---|---|
+| 5 | 200 | 73 | 127 | 0 | 0 |
+| 6 | 0 (none found in 200 x 800 steps) | - | - | - | - |
+
+### 602.2 Item 115 summary (rounds 1725-1734)
+| Result | Content | Audit status |
+|---|---|---|
+| R765, F377 | adversarial second-order data; no cancellation across K | pending |
+| R766 | extremal families: Adv = 0.597 D rho up to D = 64 | pending |
+| R767 to R769, F378, F379 | 1 + L + Q bound; symmetry claim corrected; dichotomy refuted | pending |
+| R770 | capacity lemma (proof) | pending |
+| R771, F380 | image-intersection lemma; capacity alone insufficient | pending |
+| R772, F381 | arc graph: acyclic case of C1500 at t = 2 proved | pending |
+| R773, R774 | modified witnesses: C1500 at t = 2 for d <= 4; C1521 on cyclic forms at d = 5 | pending |
+
+Open: C1521 (d >= 5), C1518b, C1512b. Next: item 116 (rounds 1735-1744).
+
+### 602.3 Referee self-criticism
+1. Collected cyclic forms at d = 5 come from hill-climbing trajectories and may contain near-duplicates.
+2. No cyclic form at d = 6, so C1521 there is untested.
+3. Item 115 results all await audit; audit run 143 is the latest.

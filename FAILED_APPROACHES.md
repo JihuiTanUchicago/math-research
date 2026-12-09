@@ -2114,3 +2114,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1731: F380. The capacity lemma (at most 2^(dim V) - 1 low-rank fibres with row space in V) cannot by itself give rank dominance: all 2^d - 1 lines, each once, satisfy every capacity bound. Any proof must use the image-intersection constraint B(x,y) in im M_x cap im M_y.
 - Round 1732: F381. The arc graph x -> y iff B(x,y) = x on rank-<=2 fibres is not always acyclic (directed cycles in 56 of 512 forms at d = 3 and 55440 of 2^24 at d = 4), so triangularity of the evaluation matrix alone cannot prove C1500 at t = 2.
 - Round 1733: no new F-entry.
+- Round 1734: no new F-entry. Note: hill climbing on the corank found no cyclic form at d = 6 in 200 x 800 steps; lifting known cyclic forms is the next design.

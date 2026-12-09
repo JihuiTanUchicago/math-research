@@ -1250,3 +1250,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1731: R771 (capacity corollary, image-intersection lemma), F380 (capacity alone insufficient) <- R770, R752
 - Round 1732: R772 (arc graph: acyclic implies C1500 at t = 2; cycles exactly when N is singular in the data), F381 <- R755, R771
 - Round 1733: R773 (cyclic forms repaired by at most two modified witnesses at d <= 4) <- R772, R755; WRITEUP Section 28 (R764 to R773)
+- Round 1734: R774 (C1521 on 200 adversarial cyclic forms at d = 5: at most two modified witnesses) <- R773; item 115 closed, item 116 opened
