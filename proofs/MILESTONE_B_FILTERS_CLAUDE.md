@@ -19266,3 +19266,25 @@ The architecture is constant-degree (F366). Literature: quantitative U4 (Tidor, 
 1. The model of K_D is hypothetical; the true dependence in Tao-Ziegler is not known to be even primitive recursive.
 2. Constants in R686 might be improvable (the a^D loss comes from the coupling with D independent q/D sets); the conclusion F366 is about the present proof, not about C1373.
 3. The table caps D at 200 and uses floating point; the qualitative conclusion does not depend on these.
+
+
+## 557. Round 1690: the a^D loss (R730)
+
+### 557.1 Restricted biases (q = 1/2; at q = 1 the restricted bias equals the bias)
+| D | N | DIAG c | BLOCK c | random c | q^D | a^D |
+|---|---|---|---|---|---|---|
+| 2 | 6 | 0.415 | 0.150 | 0.357, 0.503 | 0.250 | 0.0371 |
+| 3 | 6 | 0.464 | 0.080 | 0.326, 0.367 | 0.125 | 0.0020 |
+| 4 | 4 | 0.483 | 0.041 | 0.287, 0.257 | 0.0625 | 0.0001 |
+
+### 557.2 Recursion with the p = 1/2 bound (r1690_recursion2.py)
+| K_D | log2 n = 10 | 100 | 10^3 | 10^4 | 10^6 |
+|---|---|---|---|---|---|
+| linear | 2 | 3 | 5 | 6 | 8 |
+| quadratic | 1 | 2 | 3 | 3 | 3 |
+| 1 | 2 | 9 | 31 | 99 | 999 |
+
+### 557.3 Referee self-criticism
+1. Small N: the block exponents are below q^D because the deficit per block is large; the asymptotic claim q^D is heuristic.
+2. The planted side at p = 1/2 still needs the per-K restriction of R687, whose loss was not re-examined.
+3. Literature search on AC0[parity] clique lower bounds was not done this round.
