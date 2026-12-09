@@ -19952,3 +19952,23 @@ Brute force at n = 7: error 0.
 1. n = 7 is far from the asymptotic regime; P_3/rho = (k - 2)/(n - 2) is not small.
 2. Only 6 random quadratics per cell; no adversarial sparse quadratics.
 3. The star and matching share no vertex; overlapping structures remain untested.
+
+
+## 588. Round 1720: spectral-norm bound for sparse quadratics (R760)
+
+### 588.1 Lemma
+tail <= P_3 sum over S subset E_q, v(S) >= 3 of abs(hat F(S)) <= P_3 2^r (2r = symplectic rank <= 2M).
+
+### 588.2 Data (r1720_sparseq.py, n = 7, k = 4)
+| M | hill-climbed max tail/(M^2 P_3) |
+|---|---|
+| 2 | 0.4375 |
+| 4 | 0.1172 |
+| 8 | 0.0176 |
+
+Lemma ratio tail/(P_3 L1) at most 0.3684 over all evaluated forms.
+
+### 588.3 Referee self-criticism
+1. The lemma loses 2^r; it is useful only for rank O(log(n/k)).
+2. Hill climbing used 3 restarts x 60 steps per M.
+3. Degree >= 3 sparse polynomials were not treated.
