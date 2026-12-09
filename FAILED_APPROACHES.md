@@ -2108,3 +2108,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1725: F377. The mixture-cancellation mechanism for the second-order term (averaging W_2(E(K)) over K) is not robust: adversarial polynomials at n = 6 keep abs(E_K W_2)/max_K abs(W_2) up to 0.81 (R765); the observed smallness must come from each clique term itself.
 - Round 1726: no new F-entry. Note: exact-rational series with m = 3277 and 128 shifts take about 5 minutes per (n, k, D); n = 10^8 needs a log-space or mpmath implementation.
 - Round 1727: F378 (minor). The assumption M_x^T = M_x is false (510 of 512 forms at d = 3 have non-symmetric M_x); symmetry of B means M_x z = M_z x. Also the wedges of rank-2 row spaces alone are often dependent, so C1519 cannot be proved from the quadratic part alone.
+- Round 1728: no new F-entry. Note: the pointwise inequality proposed in the task (L >= #rank-1 + (#rank-2 - Q)) is C1519 itself, not a refinement.

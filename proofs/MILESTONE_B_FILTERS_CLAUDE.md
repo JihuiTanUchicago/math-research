@@ -20120,3 +20120,22 @@ dim span >= 1 + L + Q (row spaces; wedges of rank-2 row spaces). C1519: 1 + L + 
 1. C1519 is still a conjecture; only data.
 2. The lower bound ignores the linear parts of the products, which could matter at larger d.
 3. The task statement contained a false symmetry claim; caught only by the check.
+
+
+## 596. Round 1728: structure of C1519 (R768)
+
+### 596.1 Row lemma
+(row k of M_x) . x = x_k; for rank 2, R_x cap x^perp has exactly one nonzero vector.
+
+### 596.2 Exhaustive (def, exc) distribution (r1728_slack.c)
+| d | (def, exc): count |
+|---|---|
+| 3 | (0,0): 36, (0,3): 84, (1,3): 168, (2,2): 140, (3,3): 84 |
+| 4 | (0,0): 4965528, (0,2): 5201280, (0,3): 231840, (0,4): 5885040, (1,3): 100800, (1,4): 271320, (2,2): 21840, (2,4): 30240, (3,3): 16800, (3,4): 3360, (4,4): 49168 |
+
+Minimum slack 0; never negative.
+
+### 596.3 Referee self-criticism
+1. The dichotomy C1519b was read off the table, not checked as a separate predicate (L = d) per form.
+2. No d = 5 exhaustive data.
+3. No proof of C1519 yet; the row lemma is elementary.
