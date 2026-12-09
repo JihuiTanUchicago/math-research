@@ -2055,3 +2055,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1672 (no new F-entry): the geometric-rank codimension test was replaced by F4 point counts, which are consistent with codimension d but do not by themselves give the F2 bound.
 - Round 1673 (no new F-entry): random hill climbing at d = 5 is useless for locating near-extremal normal forms (best 183 versus 207 from perturbing orbit elements).
 - Round 1674: F359. Field-independent proofs of the diagonal lemma are ruled out: over F3 at d = 3 four normal forms (for example a_0 = (1,1,2), a_1 = (1,2,1), a_2 = (2,1,1)) have 153 > 5^3 zeros.
+- Round 1675: F360. The pointwise bound rank M_x >= |x| fails for most normal forms (341 of 512 at d = 3, 15295 of 20000 at d = 4), and the principal block M_x[S][S] (S = supp x) is singular for some x in almost every form; only the distributional (dominance) version survives.

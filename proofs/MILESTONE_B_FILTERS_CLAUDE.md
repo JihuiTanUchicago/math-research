@@ -18920,3 +18920,22 @@ pequalnp: FETCH_HEAD 4db4bf9, unchanged; next recheck in round 1684.
 1. Over F4 only a random sample was tested at d = 3.
 2. In odd characteristic the normal form is not the natural reduction (D is quadratic), so F359 shows only that the counting statement is not field-independent.
 3. The item ends without a general proof of C1496.
+
+
+## 541. Round 1675: rank dominance (R716) and F360
+
+### 541.1 Statement
+C1500: N_t = #{x : rank M_x <= t} <= sum_{j <= t} C(d, j). By Abel summation C1500 implies |Z| <= 3^d.
+
+### 541.2 Computation
+| d | forms | pointwise failures (some x with rank M_x < |x|) | dominance failures |
+|---|---|---|---|
+| 3 | 512 (all) | 341 | 0 |
+| 4 | 20000 | 15295 | 0 |
+| 5 | 3000 | 2468 | 0 |
+| 6 | 400 (dominance), 500 (pointwise) | 436 of 500 | 0 |
+
+### 541.3 Referee self-criticism
+1. Dominance is stronger than C1496 and might fail where C1496 holds; d = 4 was sampled, not exhausted.
+2. Only t = 0 and t = d are proved.
+3. Different random samples were used for the pointwise and the dominance tests at d = 6.
