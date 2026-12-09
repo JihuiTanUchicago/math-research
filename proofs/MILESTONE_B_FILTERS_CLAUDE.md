@@ -19101,3 +19101,35 @@ T of D_h P = T_P(h,.,.,.); bias(T_P) = E_h bias(T_P(h,.,.,.)); for a bias(T_P)/2
 1. The structured class was small (two pair pieces plus one linear quartic); slices were not included.
 2. The statement that the structural bias constant is far below 2^(-N) is a heuristic from the correlation bound, not computed.
 3. No positive result was obtained this round apart from the write-up.
+
+
+## 550. Item 110 summary (rounds 1675-1684)
+
+| Result | Content | Audit status |
+|---|---|---|
+| R716 | rank dominance implies C1496 | no gap found (run 139) |
+| R717 | dominance exhaustive at d = 4; t = 1 proved | no gap found (run 139) |
+| R718, F361 | VC dimension in coordinates fails, basis rescue | pending |
+| R719, R724 | greedy low-rank basis; exhaustive at d = 4 | pending |
+| R720, F362 | sigma_4: classical C1495 false; C1495b | pending |
+| R721 | U4 identity | pending |
+| R722 | degree-4 case of C1373 conditional on H-TZ | pending |
+| R723 | derivative step towards H-TZ | pending |
+| F360, F363 | pointwise rank bound fails; small-N tests of C1503 fail | pending (F360 audited in run 139 with R716) |
+| C1495b, C1500-C1503, H-TZ | open statements | open |
+
+pequalnp: FETCH_HEAD 4db4bf9, unchanged; next recheck in round 1694.
+
+## 551. Round 1684: C1502 at d = 4 (R724)
+
+| Basis | forms | VC(R_t) > t for some t |
+|---|---|---|
+| greedy low-rank | 16777216 | 0 |
+| coordinate | 16777216 | 37244 |
+
+Rank dominance: 0 failures. Program r1684_greedy4.c (gcc -O2, 87 s).
+
+### 551.1 Referee self-criticism
+1. Exhaustive at d = 4 only; the greedy rule may fail at larger d.
+2. The C program compiles with one implicit-declaration warning (helper defined after use); results are unaffected but the source should be tidied.
+3. No proof for t = 2.

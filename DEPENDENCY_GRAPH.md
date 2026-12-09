@@ -1200,3 +1200,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1681: R722 (degree-4 case of C1373 conditional on H-TZ) <- R686, R687, R721, R680-R684, R693, R694, R698, H-TZ (literature, unconfirmed)
 - Round 1682: R723 (derivative step: many D_h P are low-complexity cubics by R698) <- R698, R721; H-TZ (degree 4) <- C1503 (derivative integration) or the Tao-Ziegler correlation form plus exact measurability (unconfirmed for p = 2)
 - Round 1683: F363 (small-N derivative statistics do not separate structured from random degree-4 phases); write-up Section 23
+- Round 1684: R724 (C1502 exhaustive at d = 4) <- R719, R716
