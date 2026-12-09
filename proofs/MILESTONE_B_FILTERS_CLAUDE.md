@@ -19345,3 +19345,37 @@ GAP repaired by the auditor: the large-rank side (SPARSE-VDC, R686, R687) was cl
 1. Hill climbing is heuristic; the true maxima may be larger.
 2. n <= 7 is far from the asymptotic regime; c_D may grow faster at larger n.
 3. C1508 is stated without a proof idea beyond R732.
+
+
+## 561. Item 111 summary (rounds 1685-1694)
+
+| Result | Content | Audit status |
+|---|---|---|
+| R725, F365 | polynomial-method criterion (t <= 1) | pending |
+| F364 | C1502 false (auditor forms) | from audit run 140 |
+| R726 | degree-4 case of C1373 written out | pending (interface repaired, run 141) |
+| R727, R728 | uniform degrees 1-3; every fixed degree | run 141: interface gap repaired by auditor, minor points |
+| R729, R730, F366 | architecture limit; a^D loss | run 141: no gap; table entry corrected |
+| R731 | GF(2) degree of clique detection (n <= 6) | pending |
+| R732, F367 | single-step Fourier identity; degree-free bound | pending |
+| R733, R734 | adversarial and exact degree-2 optimum (MAJ3) | pending |
+| C1505 | closed by R727 | pending audit of R727 parts |
+| C1506, C1507 | not needed (covered by R727, R728) | n/a |
+| C1508b | degree-aware single-step bound | open |
+| Tao-Ziegler Theorem 1.20 | cited | located (AI read), human confirmation pending |
+
+pequalnp: FETCH_HEAD 4db4bf9, unchanged; next recheck in round 1704.
+
+## 562. Round 1694: exact degree-2 optimum on six edges (R734)
+
+| k | edge set | exact max | best single edge | ratio | optimizer |
+|---|---|---|---|---|---|
+| 2 | K4 edges | 0.1500 | 0.1000 | 1.5 | MAJ of 3 edges |
+| 2 | triangle + 03, 34, 14 | 0.1500 | 0.1000 | 1.5 | MAJ of 3 edges |
+| 3 | K4 edges | 0.4500 | 0.3000 | 1.5 | MAJ of 3 edges |
+| 3 | triangle + 03, 34, 14 | 0.4500 | 0.3000 | 1.5 | MAJ of 3 edges |
+
+### 562.1 Referee self-criticism
+1. Restricted to 6 chosen edges at n = 5; not the global degree-2 optimum.
+2. The D^(1/2) growth in C1508b is a heuristic from majorities, not computed.
+3. C1506 and C1507 were never registered as separate statements; the table records them as not needed.
