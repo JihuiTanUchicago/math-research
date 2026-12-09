@@ -1095,3 +1095,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1602: no new external references (the PIVOT bound is the elementary fact that r pivot coordinates of a codimension-r subspace are determined by the others).
 
 - Round 1603: no new external references.
+
+- Round 1604: no new external references; pequalnp clone unchanged at 4db4bf9.

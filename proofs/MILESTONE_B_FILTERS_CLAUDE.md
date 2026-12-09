@@ -17043,3 +17043,38 @@ proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md Section 15 summarizes R636-R646, F333-F3
 2. The bound exp(-c (n - k)^2) degrades as k approaches n; for k = n - o(n) nothing is claimed.
 3. The exact check is at the smallest size (one vertex per role); it checks the degree argument, which is the whole content.
 
+
+
+## Section 469 (round 1604, item 102 round 10/10): item 102 summary; F335 (s = 7 apex coupling); C1473
+
+Status: PENDING AUDIT.
+
+### 469.1 Summary of item 102 (rounds 1595-1604)
+| Round | Result |
+|---|---|
+| 1594-1595 | R636 APEX-FACTOR, R637 K-INDEPENDENCE, R638 B x E linearization; F333 |
+| 1596 | R639 COLUMN-PROCESS |
+| 1597 | R640 RANK-CODE SELECTION |
+| 1598 | R641 ROW-BLOCK PROCESS |
+| 1599 | R642 TYPE-KRONECKER: 6-clique parity at p = 1/2 |
+| 1600 | proofs/S6_CHAIN_CLAUDE.md; F334; R643 SHARP RANK-CODE SELECTION |
+| 1601 | R644 BOOTSTRAP for the cubic inheritance; C1471 |
+| 1602 | R645: s = 6 for p in (0.08, 1/2] |
+| 1603 | R646 PLANTED-REDUCTION (all s, k <= (1 - eps) n); write-up Section 15 |
+| 1604 | F335; C1473 |
+Main theorem of the item (pending audit): for every fixed p in (0.08, 1/2], the 6-clique parity of G(n,p), with or without a planted clique of size k <= (1 - eps) n, has bias exp(-c n^2).
+
+### 469.2 F335
+For s = 7 (top degree 12, completion types (3,4) and (4,3)), the coefficient of h1(x0 g0), x0 in A2, g0 in E, in the z_ac z_bd entry still has the masks G_L[a,x0] G_L[b,x0] G_R[c,g0] G_R[d,g0], but the (4,3)-completions {a, b, x0, x1, c, d, g0} add G_L[a,x1] G_L[b,x1] G_L[x0,x1] for every second L-apex x1, including x1 in A2. Exact check (experiments/s41/r1604_seven.py): L = {a, b, x0, x1}, R = {c, d, g0, g1}, all inner graph edges present, 12 random direction sets; toggling G_L[a,x1] changes the h1(x0 g0) coefficient in 3 of 12 instances. So the conditions for different x-apices are coupled along G_L[A2] and the product formula of R636 does not hold for s = 7.
+
+### 469.3 C1473
+Find a family of free bits for s = 7 whose coefficients are masked by a single apex (for example bits on A2 x E with a part structure that forces any second L-apex out of A2), or a decoupling inequality bounding P(all apex conditions) by a product over a linear-size set of apices.
+
+### 469.4 pequalnp recheck
+FETCH_HEAD = 4db4bf9, unchanged since the previous check (round 1594). Next recheck in round 1614.
+
+### 469.5 Referee self-criticism
+1. The item produced a full chain for s = 6 but all of it is pending audit; three proof documents (s = 4, 5, 6) now wait for independent reading.
+2. F335 is checked at the smallest configuration with all inner edges present; it shows that the coupling exists, not how strong it is for random G_L.
+3. The plan for item 103 puts s = 7 first, but a general-s argument may need a different idea from iterated apex factorization; the item should be prepared to record that as an F-entry early rather than stack reductions.
+

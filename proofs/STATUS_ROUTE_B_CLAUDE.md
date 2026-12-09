@@ -3851,3 +3851,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1602 (topic check): item 102 (a). The 6-clique parity bound now holds for every fixed p in (0.08, 1/2] in the null model (R645), so s = 6 is within reach of the s = 4, 5 statements; the missing pieces are p <= 0.08 (finer types) and the planted version (C1472).
 
 - Round 1603 (topic check): item 102 (d). The write-up now covers the s = 6 chain (Section 15), and PLANTED-REDUCTION (R646) gives the planted versions of s = 4, 5, 6 for planted cliques of linear size up to (1 - eps) n. The s = 6 statement is complete for p in (0.08, 1/2]; small p and general s are the next targets (item 103).
+
+- Round 1604 (topic check): item 102 closed: s = 6 proved for p in (0.08, 1/2], null and planted with k <= (1 - eps) n (R636-R646), cubic inheritance reduced to one rate (R644). Item 103 targets s = 7 and general s, whose first obstacle is the coupling of apices through (4,3)-completions (F335), small p for s = 6, the cubic C1471 and audit support.

@@ -1959,3 +1959,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1602: no new failed approach; the earlier constraint beta_y >= 0.15 (F334) is superseded by the two-types choice of R645 (3).
 
 - Round 1603: no new failed approach; the S1 = S - E(K) restriction used for s = 4, 5 is unnecessary for the top-degree argument (R646).
+
+- Round 1604: F335. Direct extension of APEX-FACTOR (R636) to s = 7 fails: in 3 of 12 random instances (L = {a, b, x0, x1}, R = {c, d, g0, g1}) the h1(x0 g0) coefficient of the z_ac z_bd entry of D_h1..D_h10 P changes when the graph bit G_L[a,x1] of the second L-apex is toggled (experiments/s41/r1604_seven.py), so the apex conditions are not independent across x-apices.
