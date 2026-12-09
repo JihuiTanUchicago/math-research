@@ -16723,3 +16723,36 @@ The analytic rank is linear in m with a stable minimum, consistent with C1465; t
 2. The numerics use K = 1 and uniform x, y; the real K is a determinant in h-bits and may lower the rank on structured (x, y).
 3. C1465 is a tail bound at scale exp(-c m^2) for an object of dimension m^2; the simulations only show typical behavior and say nothing about the tail.
 
+
+
+## Section 460 (round 1595, item 102 round 1/10): K-INDEPENDENCE (R637), B x E LINEARIZATION (R638), F333, C1466
+
+Status: PENDING AUDIT.
+
+### 460.1 K-INDEPENDENCE (R637)
+By R634 the cofactor is K_(x0 g)(a,b,c,d) = det over F2 of [h_j(e)] with e in (ad, a g, bc, b g, x0 c, x0 d) and j = 2..7. All six edges are cross edges (L x R). The directions h_j and the set S are drawn independently of the graph, so K does not depend on any L x L or R x R edge, in particular not on G_L[A1 u B, A2]. Hence APEX-FACTOR (R636) holds as stated, with T^x0 depending on x0 only through the rows h(x0 c), h(x0 d) of the cofactor.
+Exact check: |L| = |R| = 4 (L = {a, b, x0, x1}, R = {c, d, g0, g1}), graph edges present with probability 0.8, three seeds; for each of 6 toggle sets of graph edges (none; a x0; b x0; x0 x1; a x1; a x0 and x0 x1) the change of the z_ac z_bd coefficient of D_h1..D_h7 P under toggling h1(x0 g0) equals G_L[a,b] G_R[c,d] G_L[a,x0] G_L[b,x0] G_R[c,g0] G_R[d,g0] K with the same K: 18 cases, 0 failures.
+
+### 460.2 B x E LINEARIZATION (R638)
+Laplace expansion along the row of b g gives K = sum over k of h_k(bg) cof_k, where cof_k is the determinant with that row replaced by the unit vector e_k; cof_k involves only the rows ad, a g, bc, x0 c, x0 d. For u in F2^A1 put M_u = sum over a of u_a T^x0[a, ., .] (a B x E matrix) and N_u,k as in the registry. Every term of M_u[b,g] carries the factor h(bg), and h(bg) appears in no other entry, so conditionally on all randomness except the edges of B x E (S-membership and directions),
+  M_u[b,g] = 1(bg in S) <h(bg), N_u[b,g]>,
+with independent entries: 0 if N_u[b,g] = 0, Bernoulli(q/2) otherwise. Since 2^(-arank T) = E_u 2^(-rank M_u),
+  E 2^(-arank T) <= 2^(-m) #{u : Supp_u bad} + max over good u of E 2^(-rank M_u),
+and C1465 follows from C1466 (OPEN_PROBLEMS round 1595).
+Exact check: the identity K = sum over k of h_k(bg) cof_k on 200 random 6 x 6 matrices over F2, no failure.
+
+### 460.3 Computation (experiments/s41/r1595_kindep.py)
+Apex tensor T^x0 with the true cofactor, p = 1/2, x, y uniform, exact arank by enumeration over u:
+| m | samples | q = 1: mean arank / m | q = 1: min arank | q = 1/2: mean arank / m |
+|---|---|---|---|---|
+| 4 | 6 | 0.15 | 0.42 | 0.00 |
+| 6 | 6 | 0.46 | 2.09 | 0.02 |
+| 8 | 4 | 0.66 | 5.01 | 0.11 |
+| 10 | 2 | 0.75 | 7.47 | 0.03 |
+At q = 1 the true cofactor gives the same scaling as K = 1 (R636). At q = 1/2 the tensor is too sparse at these sizes (F333).
+
+### 460.4 Referee self-criticism
+1. R637 is structural; its content is the observation that the cofactor lives on cross edges, and the toggle check covers only |L| = |R| = 4.
+2. R638 moves the difficulty to the support pattern Supp_u, whose rows are correlated through x, y and the shared G_R masks; C1466 is not obviously easier than C1465 unless PATTERN-DENSE applies directly.
+3. F333 shows that the constant c in C1465 is at most of order q^6; for the end result only existence of c matters, but simulations cannot test the q < 1 regime.
+

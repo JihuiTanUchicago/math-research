@@ -3833,3 +3833,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1593 (topic check): item 101 (d). The write-up now covers the s = 5 chain and the s = 6 analysis (Section 14), and an end-to-end simulation of the 5-clique flattening shows the predicted m^2 rank scaling beginning at m = 8.
 
 - Round 1594 (topic check): item 101 closed with the s = 4 and s = 5 clique parities proved (pending audit) and s = 6 reduced, by APEX-FACTOR (R636), to an analytic-rank bound for a single 3-tensor (C1465). Item 102 targets C1465/C1464 and general s, the cubic C1458/C1460, and audit support; this stays the highest-value line because it is the only route in the archive giving exp(-c n^2) bias for growing clique degree.
+
+- Round 1595 (topic check): item 102 (a). The factorization over x-apices (R636) is now unconditional (R637), and one more independent family (direction bits on B x E) turns each apex tensor slice into a matrix with independent entries on a support pattern (R638), so C1464 is down to a support-count statement C1466 of the type already handled for s = 4 by PATTERN-DENSE.

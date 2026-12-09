@@ -1111,3 +1111,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1592: part types + DET-FORM cofactor -> R634 APEX-PAIR (bits on A2 x E enter through one apex pair); AFFINE-EXP-MOMENT -> global dual conditions; F332 (no factorization); C1464 (apex-pair dual count)
 - Round 1593: R635 (end-to-end Monte Carlo for s = 5, consistent with R632); WRITEUP Section 14
 - Round 1594: R636 (APEX-FACTOR) <- R622, R628, R634; C1464 <- C1465 (analytic rank of the apex tensor T^x0)
+- Round 1595: R637 (K-INDEPENDENCE) <- R633, R634; R636 now unconditional; R638 (B x E LINEARIZATION) <- R637, R618; C1465 <- C1466
