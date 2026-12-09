@@ -5524,3 +5524,48 @@ A later pass should: audit Sections 462 to 469 (R640 to R646) and proofs/S6_CHAI
 particular whether 'arank T^x0 >= c m for every typical x0 outside an event of probability exp(-c m^2)' (S6 chain,
 end of Section 7) really has its exp(-c m^2) from the shared family only, and item 2 of the q < 1 remarks
 ('masked rank >= min(p,q) R/12').
+
+## Audit pass 2026-12-09 (run 130): Sections 462 to 469 (rounds 1597 to 1604, R640 to R646, F334, F335)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md at repository HEAD 5f06ad8 (Sections 462 to 464) and d689a2d
+(Sections 465 to 469). Scope: all eight sections read completely; lemmas rederived by hand. Not checked: the tables
+462.3, 463.4, 466.4 (author's samples), the scripts of experiments/s41/ (not rerun), F335's script.
+
+Sections 462 to 464 (R640, R641, R642): see audits/AUDIT_S6_CHAIN_CLAUDE.md (same run); no gap found as conditional
+statements; one note after 464.7.
+
+Section 465. 465.2 (F334): sufficient, not necessary (see AUDIT_S6_CHAIN, M4). 465.3 (R643): OK. Proof by changing one
+center coordinate rederived; equivalently d(gamma, z) is a sum of independent Bernoulli(p) and Bernoulli(1 - p)
+variables and dominates Bin(n, p). Test B1.
+Section 466 (R644). (i) MONOTONE: OK (character-sum argument for affine-bilinear systems rederived). (ii) DELETION:
+OK. (iii) TOWER: OK. (iv) BOOTSTRAP: OK (Jensen for t -> t^(c0^k); the hypothesis is used for the restricted forms).
+466.3: ERROR in the constant of the remark: under arank >= 6 (1 - q0) N and N - |S| <= 2 (1 - q0) N one gets only
+a(S) >= 0. Counterexample to 'a(S) >= arank/2': star form with 5 leaves plus three disjoint monomials, N = 9,
+q0 = 17/18 (test B3). Corrected: f_T(q0) <= 2^(-arank) (1 + 7 (1 - q0))^N, so C1471 holds with c0 = 1/2 when
+arank >= 2 log2(1 + 7 (1 - q0)) N <= 20.2 (1 - q0) N. Annotated at 466.3. OPEN_PROBLEMS round 1601 repeats the
+uncorrected constant (not edited by the auditor; recorded in AUDIT.md).
+Section 467 (R645): the four changes are audited in AUDIT_S6_CHAIN (Section 10): no gap found, one mask added.
+Section 468 (R646): OK. Degree count checked for 2 <= s < 200 (test B4). The conditioned graph on V - K is G(n - |K|, p)
+when K is independent of the random edges.
+Section 469: summary consistent with the sections; F335 monomial count OK.
+
+Tests.
+$ python3 audits/scripts/audit_r1600_r1603_bootstrap.py
+B1 R643 ball bound: cases 1380 violations 0
+B2 random forms: 48 ; MONOTONE violations 0 ; DELETION 0 ; TOWER (exact fractions) 0 ; f_T(q) <= 2^(-arank) (1 + 7(1-q))^N violations 0 ; cases with f_T(q) > f_T(1): 96
+B3 star with 2 leaves: arank = 1.6781 ; after deleting the centre: -0.0000
+B3 star with 3 leaves: arank = 2.1926 ; after deleting the centre: -0.0000
+B3 star with 4 leaves: arank = 2.5406 ; after deleting the centre: -0.0000
+B3 star with 5 leaves: arank = 2.7521 ; after deleting the centre: -0.0000
+B3 star with 6 leaves: arank = 2.8707 ; after deleting the centre: -0.0000
+B3 star with 8 leaves: arank = 2.9666 ; after deleting the centre: -0.0000
+B3 counterexample to 466.3: N = 9, q0 = 1 - 1/(2N) = 0.9444, 6(1-q0)N = 3.000, arank = 3.9972 (>= 6(1-q0)N: True);
+   S = [N] minus the centre, N - |S| = 1 <= 2(1-q0)N = 1.000 ; a(S) = 1.2451 ; arank/2 = 1.9986 ; a(S) >= arank/2: False
+B3 corrected threshold: 2 log2(1 + 7 t) / t = 19.52 at t = 1 - q0 = 0.01 (limit 14/ln 2 = 20.20)
+B3 corrected threshold: 2 log2(1 + 7 t) / t = 17.32 at t = 1 - q0 = 0.05 (limit 14/ln 2 = 20.20)
+B3 corrected threshold: 2 log2(1 + 7 t) / t = 15.31 at t = 1 - q0 = 0.10 (limit 14/ln 2 = 20.20)
+B4 floor((s-1)/2) ceil((s-1)/2) < floor(s/2) ceil(s/2) for 2 <= s < 200: True ; max_i i(t-i) formula: True
+
+Verdict: R640 to R643, R644 (i) to (iv), R645, R646: second AI audit: no gap found (R645 with the constants of
+S6_CHAIN Section 9 corrected). Remark 466.3: ERROR in a constant, corrected by an annotation. Not an independent
+human review.

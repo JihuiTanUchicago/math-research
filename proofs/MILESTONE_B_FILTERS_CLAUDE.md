@@ -16994,6 +16994,8 @@ T is a trilinear form on F2^N, a(S) its analytic rank restricted to S (2^(-a(S))
 ### 466.3 Consequences
 C1458 for all q follows from C1471 (one q0, possibly close to 1). DELETION settles C1471 for forms with arank(T) >= 6 (1 - q0) N: then N - |S| <= 2 (1 - q0) N except with probability exp(-c N) <= 2^(-arank) (up to constants), and a(S) >= arank/2. So the open case is arank(T) <= 6 (1 - q0) N.
 
+[Auditor note, 2026-12-09, run 130 (second AI audit), on 466.3. ERROR in the constant of this remark (R644 (i) to (iv) are not affected). With N - |S| <= 2 (1 - q0) N, DELETION gives a(S) >= arank - 6 (1 - q0) N, which under arank >= 6 (1 - q0) N is only a(S) >= 0, not arank/2. Counterexample to 'a(S) >= arank/2': the star form sum over i = 1..5 of (x_0 y_i z_i + x_i y_0 z_i + x_i y_i z_0) plus three disjoint monomials x_j y_j z_j, N = 9, q0 = 1 - 1/18: arank = 3.997 >= 6 (1 - q0) N = 3, and deleting the centre (one coordinate, allowed since 2 (1 - q0) N = 1) leaves a(S) = 1.245 < arank/2 (audits/scripts/audit_r1600_r1603_bootstrap.py, B3). The pointwise argument needs arank >= 12 (1 - q0) N, and its exceptional term exp(-c (1 - q0) N) then forces c0 of order 1 - q0. Corrected statement, with no exceptional event: averaging DELETION over S, f_T(q0) <= 2^(-arank) E 8^(N - |S|) = 2^(-arank) (1 + 7 (1 - q0))^N, so arank^(q0) >= arank - N log2(1 + 7 (1 - q0)); hence C1471 holds with c0 = 1/2 for all forms with arank(T) >= 2 log2(1 + 7 (1 - q0)) N (at most 20.2 (1 - q0) N), and the open case is arank(T) < 2 log2(1 + 7 (1 - q0)) N. The same correction applies to OPEN_PROBLEMS round 1601 and to 466.5 item 2. Verified on 48 random forms (B2).]
+
 ### 466.4 Checks (experiments/s41/r1601_bootstrap.py)
 60 random forms, N in {4, 5, 6}, densities 0.1, 0.25, 0.5, all S and all x enumerated:
 | Check | Failures |
@@ -17097,6 +17099,8 @@ FETCH_HEAD = 4db4bf9, unchanged since the previous check (round 1594). Next rech
 1. The item produced a full chain for s = 6 but all of it is pending audit; three proof documents (s = 4, 5, 6) now wait for independent reading.
 2. F335 is checked at the smallest configuration with all inner edges present; it shows that the coupling exists, not how strong it is for random G_L.
 3. The plan for item 103 puts s = 7 first, but a general-s argument may need a different idea from iterated apex factorization; the item should be prepared to record that as an F-entry early rather than stack reductions.
+
+[Auditor note, 2026-12-09, run 130 (second AI audit), Sections 465 to 469. 465.3 (R643): no gap found (the distance to any center stochastically dominates Bin(n,p) for p <= 1/2; all centers checked for n <= 10). 466.1, 466.2 (R644 (i) to (iv)): no gap found, rederived; (iv) needs the hypothesis for every form including the restrictions T_S1, as stated. 466.3: ERROR in the constant, see the note there. 467 (R645): see the Auditor revision of proofs/S6_CHAIN_CLAUDE.md (no gap found; constants of Section 9 corrected; one S-mask added). 468.1 (R646): no gap found; on 468.5 item 1: the lemma is for a vertex set K fixed or drawn independently of the p-random edges, which is the planted distribution used in R615, R632; nothing is claimed about the advantage of a distinguisher beyond the two biases. 469.2 (F335): the monomial count is correct (a (4,3)-completion has 12 cross edges and contains x0 g0 for a second L-apex x1 in A2); the script was not rerun.]
 
 
 
