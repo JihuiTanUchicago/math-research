@@ -17475,3 +17475,23 @@ For T = z_c x^T M y over F2 (any matrix M, c anywhere), sum over v of (a([N]) - 
 2. The exact table stops at r = 60 and the tail argument uses crude bounds; a cleaner analytic proof for all r would be preferable.
 3. SGEN soft spot 13.6, planned for this round if time permitted, was not addressed.
 
+
+
+## Section 483 (round 1618, item 104 round 4/10): repair of SGEN soft spot 13.6 (R660)
+
+Status: PENDING AUDIT.
+
+### 483.1 Repair
+Layer L1 of SGEN 13.1 is the intersection of E_Jan (Janson on marked edges) and E_J (robust rank of the J block matrices), both events of the unconditioned eta, each failing with probability exp(-c m^2) (E_J after a union over 2^(O(m)) typical later data). The block J_(v5 v6) depends on eta only through eta(v5 v6), so block rows are independent across v5 and the row process applies. Written as SGEN Section 14.
+
+### 483.2 Check (experiments/s41/r1618_jblocks.py)
+| m | tests | changes under other-pair eta and other-vertex beta | changes under own eta(v5 v6) |
+|---|---|---|---|
+| 2 | 300 | 0 | 88 |
+| 3 | 150 | 0 | 21 |
+
+### 483.3 Referee self-criticism
+1. The repair is short because 13.6 was a misreading; an external auditor may find the layered structure itself (13.1) the hardest part to verify.
+2. E_J is stated uniformly over 2^(O(m)) later data; the exponent of that count (it involves the sizes of the beta-, gamma-, delta-blocks at one vertex, O(s d0 m) bits) must stay below the c m^2 of the row process, which holds for fixed s.
+3. With no known gap left, further self-review has diminishing returns; the document needs an independent reader.
+

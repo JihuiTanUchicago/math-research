@@ -3879,3 +3879,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1616 (topic check): item 104 (c). A hostile pass over the general-s document found two more defects (both repairable, F339, F340) and one soft spot (13.6); the document is closer to audit-ready but the pattern of finding defects on every reading means the claim must stay pending until an independent audit.
 
 - Round 1617 (topic check): item 104 (b). The cubic derivative conjecture C1478 is now proved for single-slice forms, with its two equality cases identified; this is the first proved nontrivial class and suggests a pencil-coloop argument for general forms.
+
+- Round 1618 (topic check): item 104 (c). The last self-identified soft spot of the general-s document is closed (R660), so the document now has no known gap; the remaining rounds of item 104 go to the cubic inequality C1478 beyond single slices and to the write-up.

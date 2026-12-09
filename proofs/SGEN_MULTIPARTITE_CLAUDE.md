@@ -145,3 +145,13 @@ Per-vertex atypicality (of gamma(p3, .), delta(p4, .), beta(p2, .) and the S-bit
 
 13.6 Remaining soft spot for the external auditor: Section 10 (i) asserts the row-process bound for the block matrix J with blocks independent across pairs (v5, v6) through eta(v5 v6); after 13.3 the eta rows used in the good tuples are fixed unit vectors, so the independence of the J-blocks must come from the non-designated eta-edges (unmarked edges are still independent uniform vectors conditioned on not being the designated vector); this should be written out.
 
+
+
+## 14. Repair of soft spot 13.6 (R660, round 1618)
+
+13.6 worried that marking designated eta-edges (13.3) destroys the independence of the J-blocks of Section 10 (i). It does not, because marking is not a conditioning: layer L1 (13.1) consists of two events about the unconditioned apex-apex rows eta, each required to hold with probability >= 1 - exp(-c m^2), and their intersection is used.
+- E_Jan: the random graph of marked edges contains c m vertex-disjoint transversal cliques (Section 11 with 13.3). Its probability is computed with eta uniform and independent over edges.
+- E_J: for every typical choice of the later data (beta-blocks of the later parts at p2, gamma(p3, .), delta(p4, .), Delta, l, k; 2^(O(m)) choices), the block matrix J has rank >= 3 c m on every set of >= m - 3 c m rows. Here J_(v5 v6) is the part of mu in which, among the alpha rows, only alpha5(p1 v5) and alpha6(p1 v6) are nonzero; it involves the apex-apex rows only through eta(v5 v6) (exact check below), so the block row (J_(v5 v6))_(v6) depends on eta(v5, .), which is private to v5. Its probability is computed by the row process over v5 with eta uniform: each block J_(v5 v6) is linear in eta(v5 v6), hence uniform on a subspace that is nonzero when the fixed rows at v5, v6 are typical, and the block row is uniform on the direct sum of these subspaces.
+Then P(not (E_Jan and E_J)) <= 2 exp(-c m^2), and layers L2-L5 are run with eta fixed in E_Jan and E_J. No independence of unmarked edges is needed. For s > 6 the same holds for the J-matrices between consecutive apex parts used in the induction of Section 10 (i).
+Exact check (experiments/s41/r1618_jblocks.py, s = 6): with only alpha5(p1 v5), alpha6(p1 v6) nonzero, mu is unchanged under arbitrary changes of eta at all other pairs and of beta5, beta6 at other vertices (m = 2: 300 tests, m = 3: 150 tests, 0 changes), and it does change under changes of eta(v5 v6) (88 of 300 and 21 of 150).
+

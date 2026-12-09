@@ -1123,3 +1123,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1616: no new external references.
 
 - Round 1617: no new external references (coloops of a matroid lie in every basis, a standard fact).
+
+- Round 1618: no new external references.
