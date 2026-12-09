@@ -1121,3 +1121,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1602: R645 (s = 6 for p in (0.08, 1/2], null) <- R636-R643, PIVOT bound; open C1472 (p <= 0.08 and planted)
 - Round 1603: R646 (PLANTED-REDUCTION) <- R574; with R645: planted 6-clique parity for p in (0.08, 1/2], k <= (1 - eps) n; C1472 (b) closed; write-up Section 15
 - Round 1604: F335 (s = 7: apex bits couple through a second L-apex, APEX-FACTOR independence fails); C1473; item 102 closed, item 103 opened
+- Round 1605: R647 (MULTIPARTITE-FLAT) <- R633, R574; F336 (independent-set decoupling); C1474 (rank of the multipartite flattening)

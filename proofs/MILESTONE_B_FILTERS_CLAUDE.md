@@ -17078,3 +17078,26 @@ FETCH_HEAD = 4db4bf9, unchanged since the previous check (round 1594). Next rech
 2. F335 is checked at the smallest configuration with all inner edges present; it shows that the coupling exists, not how strong it is for random G_L.
 3. The plan for item 103 puts s = 7 first, but a general-s argument may need a different idea from iterated apex factorization; the item should be prepared to record that as an F-entry early rather than stack reductions.
 
+
+
+## Section 470 (round 1605, item 103 round 1/10): F336; MULTIPARTITE-FLAT (R647); C1474
+
+Status: PENDING AUDIT.
+
+### 470.1 F336 (independent-set decoupling)
+For s = 7 the coupling of F335 between apices x0, x1 in A2 needs G_L[x0,x1] = 1 (the (4,3)-completion contains the edge x0 x1). Restricting the apex bits to an independent set I of G_L[A2] (chosen from G_L[A2,A2], independent of the apex masks G_L[A1 u B, A2]) restores the product of R636 over I, but |I| = O(log m), so the bound is exp(-c m log m). The g-side has the same coupling through (3,4)-completions {c, d, g0, g1} (factor G_R[c,g1] G_R[d,g1] G_R[g0,g1]), and restricting columns to an independent set of G_R[E] leaves O(log m) columns. Recorded as a failed route for exp(-c n^2).
+
+### 470.2 MULTIPARTITE-FLAT (R647)
+Free variables: all edges between distinct parts of an s-partition with parts of size m. An s-set with n_i vertices in P_i has C(s,2) - sum C(n_i,2) free edges; the maximum C(s,2) is reached exactly by transversals, whose monomial has no conditioned edge. For e = p1 p3, f = p2 p4, DET-FORM gives
+  F[(p1 p3),(p2 p4)] = sum over (v5, ..., vs) in P5 x ... x Ps of det[h_j(e_i)],
+e_i ranging over the D - 2 = C(s,2) - 2 other edges of the transversal {p1, ..., p4, v5, ..., vs}. No graph bit occurs, so the coupling of F335 is absent; every dependence between entries is through the direction vectors h(e) in F2^(D-2), which are independent and uniform at p = 1/2.
+Exact check (experiments/s41/r1605_multipartite.py): s = 5, five parts of size 2, 40 free edges, random inner edges, 20 seeds x 3 pairs (e, f): the coefficient of D_h1..D_h8 P equals the formula in all 60 cases (24 nonzero).
+
+### 470.3 C1474 and plan
+C1474 asks for rank F >= c m^2 except exp(-c m^2). For s = 4 the entry is det[h(p1 p2), h(p1 p4), h(p3 p2), h(p3 p4)] (4 x 4), a mask-free analogue of the s = 4 chain; for s >= 5 the sum over apices plays the role of the apex sums of R629-R642, and the apex edges (between P5, ..., Ps and P1..P4) are direction bits private to the apex, which is what the factorization of R636 needs. Next rounds: prove C1474 for s = 4 and s = 5 in this setting, then s general by the type/Kronecker method.
+
+### 470.4 Referee self-criticism
+1. R647 is structural; the multipartite setting loses the graph randomness (G_L, G_R) that powered RANDOM-RANK in R642, and the replacement randomness (direction bits) enters through determinants, whose rank behaviour must be re-proved.
+2. The SPARSE-VDC exponent becomes 2^(C(s,2) - 2), still a constant for fixed s, but the derivative count grows quadratically in s.
+3. The exact check is at s = 5 only; s = 6, 7 checks by finite differences are too slow at this size and will need the determinant formula to be tested against a smaller symbolic computation.
+
