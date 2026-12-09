@@ -17520,3 +17520,30 @@ Deleting c leaves the slice N, so the loss at c is a(S) - a_N(S) rather than a(S
 2. The maximum 3 at 3 x 3 is attained by forms that are single monomials or reduce to single slices; no genuinely two-slice form came close, which supports C1478 but gives no hint for the equality structure of pencils.
 3. No proof progress beyond the single-slice case this round.
 
+
+
+## Section 485 (round 1620, item 104 round 6/10): split strategy for C1478 (R662); F341
+
+Status: PENDING AUDIT.
+
+### 485.1 Split
+For forms whose z-coordinates are disjoint from their x/y-coordinates, C1478 (total loss <= 3a) follows from (I1) x/y losses <= 2a and (I2) z losses <= a.
+
+### 485.2 Proved pieces
+(a) Per-member drop: for each pencil member M_z, sum over v of (rank M_z - rank of M_z minus row and column v) <= 2 rank M_z, from the R659 count 2 #{d = 2} + #{d = 1} <= 2r.
+(b) (I2) as a correlation inequality: with B = E_z 2^(-rank M_z) and B(S - g) = E[2^(-rank M_z) | z_g = 0], put p(z) proportional to 2^(-rank M_z); then (I2) is prod over g of P_p(z_g = 0) <= p(0). For k = 2 it is p(01) p(10) <= p(00) p(11), i.e. rank(M + N) <= rank M + rank N.
+
+### 485.3 Checks (experiments/s41/r1620_split.py)
+| Inequality | Cases | Violations | max ratio |
+|---|---|---|---|
+| (I1), all 3 x 3 two-slice forms | 262143 | 0 | 1.000 |
+| (I2), same | 262143 | 0 | 1.000 |
+| per-member bound, same | all pencil members | 0 | 1.000 |
+| (I2), k = 3, random 3 x 3 triples | 3000 | 0 | 1.000 |
+| FKG lattice condition for p, same triples | 3000 | fails in 1711 | n/a |
+
+### 485.4 Referee self-criticism
+1. The split covers only forms with separated z-coordinates; for forms with shared coordinates the losses at a coordinate mix the two parts.
+2. (I1) is not proved: the per-member bound is a bound on products over v for each z, and averaging over z needs an inequality in the wrong direction for Holder.
+3. (I2) for k >= 3 is open; tests at k = 3 used 3 x 3 matrices only.
+

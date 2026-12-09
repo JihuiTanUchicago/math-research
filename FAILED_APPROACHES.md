@@ -1991,3 +1991,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1618: no new failed approach (13.6 was a misreading of the marking step as a conditioning).
 
 - Round 1619: the coloop proof of R659 does not transfer to two slices as it stands: the deletion of a z-coordinate c leaves the other slice, so its loss is not a(S), and the losses at x/y-coordinates are averages over pencil members with different coloop sets; a combination argument over the pencil is needed.
+
+- Round 1620: F341. Proving the z part (I2) of C1478 by FKG/Harris correlation fails: p(z) proportional to 2^(-rank M_z) does not satisfy the lattice condition p(z and w) p(z or w) >= p(z) p(w) (fails in 1711 of 3000 random three-slice instances; already rank(A+B+C) + rank A <= rank(A+B) + rank(A+C) fails for A = B = C = [1]), although (I2) itself held in every instance.

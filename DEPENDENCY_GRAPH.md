@@ -1136,3 +1136,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1617: R659 (C1478 for single slices, proved) <- R656
 - Round 1618: R660 (SGEN 13.6 repaired) <- R654, R658
 - Round 1619: R661 (two-slice C1478 exhaustive; pencil formula) <- R659
+- Round 1620: R662 (SPLIT: per-member drop bound, z-part for two slices) <- R659, R661; F341 (FKG route fails)

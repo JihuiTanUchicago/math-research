@@ -3883,3 +3883,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1618 (topic check): item 104 (c). The last self-identified soft spot of the general-s document is closed (R660), so the document now has no known gap; the remaining rounds of item 104 go to the cubic inequality C1478 beyond single slices and to the write-up.
 
 - Round 1619 (topic check): item 104 (b). C1478 holds in every exhaustive test including all two-slice forms on 3 x 3 slices; the single-slice proof does not extend directly, so the next step is a pencil-combination argument.
+
+- Round 1620 (topic check): item 104 (b). C1478 now splits into two cleaner inequalities, each holding with equality cases in all exhaustive tests; the z part is a correlation inequality for a positive-definite weight (proved for two slices, FKG unavailable), the x/y part an averaging problem for the proved per-member bound.
