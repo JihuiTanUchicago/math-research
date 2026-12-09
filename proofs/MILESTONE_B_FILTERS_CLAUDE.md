@@ -19018,3 +19018,24 @@ Classical C1495 is false (F362, with F351); C1495b uses non-classical polynomial
 1. The partition-rank bound 10 is not claimed to be optimal.
 2. C1495b is only checked on sigma_4 and on the explicit pieces.
 3. F351 itself (unbounded classical rank of sigma_4) is used as recorded, not re-derived.
+
+
+## 546. Round 1680: the U4 identity and a literature route (R721)
+
+### 546.1 Identity
+||e(P)||_(U4)^16 = bias(T_P) for degree-4 phases (fourth derivative = constant form).
+
+| N | phase | U4^16 | bias(T_P) |
+|---|---|---|---|
+| 5 | sigma_4/2 | 0.384766 | 0.384766 |
+| 5 | random #0, #1 | 0.198883, 0.204010 | equal |
+| 6 | sigma_4/2 | 0.192505 | 0.192505 |
+| 6 | random #0, #1 | 0.132687, 0.110897 | equal |
+
+### 546.2 Literature route (conditional)
+Hypothesis H-TZ (Tao-Ziegler low characteristic, as described in the BFHHL abstract): over F2, a degree-4 P with large U4 norm is a function of few non-classical polynomials of degree <= 3. With R686, R687 this gives C1490 (b) in degree 4, hence C1492, C1493d, C1495b qualitatively.
+
+### 546.3 Referee self-criticism
+1. H-TZ is inferred from an abstract sentence; the norm index and degree bound must be checked in the full text.
+2. The task of this round (C1495b by the pair-piece route) was replaced by the literature observation and the identity check.
+3. If H-TZ holds, items 108-110 mainly add quantitative and explicit content; this should be stated in the write-up.

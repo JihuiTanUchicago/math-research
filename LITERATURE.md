@@ -1196,3 +1196,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1677: Sauer-Shelah lemma (standard; used as a known theorem).
 - Round 1678: no new references.
 - Round 1679: Lucas theorem (standard).
+- Round 1680: BFHHL (arXiv 1212.3849), abstract as a web search result: results use a Gowers inverse theorem by Tao and Ziegler for low characteristic fields that decomposes any polynomial with large Gowers norm into a function of a small number of low-degree non-classical polynomials. Tao, Ziegler, The inverse conjecture for the Gowers norm over finite fields in low characteristic (2012): full text not opened; exact statement of the decomposition (norm index, degrees) to be confirmed.
