@@ -1206,6 +1206,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1632: C1481 is true with c = 1/9 (R673) but useless: the missing step is that surviving witnesses certify srk(T_S), false in general (F349). C1480 needs an algebraic argument: candidate, apply the Lampert decomposition (linear forms obtained by fixing coordinates) inside T_S and compare with that of T.
 - Round 1633: C1480 holds exactly in every test at N = 4, 5, 6 (minimum constants 0.618, 0.714, 1.403 at q = 1/2, the small values coming from sparse forms); no decay with N is visible.
 - Round 1634: item 106 targets the unaudited dependencies of C1420 (DET-FORM R675 and the R647 grouping, then R622, R640, R646) and an algebraic route to C1480.
+- Round 1635: with R675 and R676 the DET-FORM and R647 interface of C1420 is a self-contained document; the remaining unaudited dependencies are R622 (AFFINE-EXP-MOMENT), R640 (RANK-CODE SELECTION) and R646 (PLANTED-REDUCTION).
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

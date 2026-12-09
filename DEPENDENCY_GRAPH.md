@@ -1151,3 +1151,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1632: R673 (greedy witness lemma, fast exact slice rank, C1480 at N = 5; F349) <- R672, C1481
 - Round 1633: R674 (C1480 at N = 6; write-up Section 18) <- R673, R666 to R672, audit runs 131 and 132
 - Round 1634: R675 (DET-FORM general degree) <- none (elementary); used by R647, R668 and the SGEN theorem for every s
+- Round 1635: R676 (R647 derived from DET-FORM, every s) <- R675

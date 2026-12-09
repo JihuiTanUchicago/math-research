@@ -17910,3 +17910,19 @@ Outcome: C1420 (every fixed s, every p in (0, 1/2], null and planted) has passed
 1. Four of ten rounds of item 105 went into witness routes that a single example (the all-ones tensor) excludes.
 2. The interface between DET-FORM and the apex grouping of R647 is asserted, not re-derived, in the new document.
 3. No progress on C1478 (I1) in item 105.
+
+
+## 500. Round 1635: the R647 flattening from DET-FORM (R676)
+
+DET_FORM_CLAUDE.md Section 6: degree-D monomials of the multipartite clique parity are exactly the transversals; the transversals through p1p3 and p2p4 are {p1, p2, p3, p4} u tau; their other d0 = 4 + 4(s - 4) + C(s - 4, 2) edges are the rows u, v, w, z and the apex rows grouped by vertex; hence R647.
+
+| check (r1635_flatcheck.py) | entries | mismatches |
+|---|---|---|
+| s = 4, m = 2 | 96 | 0 |
+| s = 5, m = 2 | 32 | 0 |
+| s = 6, m = 1 | 6 | 0 |
+
+### 500.1 Referee self-criticism
+1. The s = 6 check has m = 1 only (one transversal per entry); the sum over several tau is tested at s = 5 only.
+2. The check evaluates P by brute force, so it cannot go beyond n = 10.
+3. The Jensen and Cauchy-Schwarz steps that lead from the bias to E 2^(-rank F) are not part of this document (they are in SPARSE_VDC_CLAUDE.md, audited).

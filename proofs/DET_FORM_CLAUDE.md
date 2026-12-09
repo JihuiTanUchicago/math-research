@@ -55,3 +55,24 @@ subset-sum formula over the 2^(D-2) sums of directions) equals the formula: 0 mi
 1. Section 3 relies on the grouping of rows by apex vertex in R647; that grouping is not re-derived here.
 2. The lemma is elementary; its role is to make the general-degree dependency auditable on its own.
 3. The check uses n = D + 2 only; extra variables do not change the argument but are not tested beyond two.
+
+
+## 6. From DET-FORM to the flattening of R647 (R676, round 1635)
+
+Setting (SGEN Section 0). Parts P1, ..., Ps of size m; the free variables are the edges between distinct parts; the edges inside parts are fixed. P = sum over s-sets X of product over pairs in X of the edge indicator, a polynomial in the free edges with fixed coefficients. D = C(s, 2), d0 = D - 2.
+
+6.1 Which monomials have degree D. An s-set X with n_i vertices in P_i contributes the monomial (product of its free edges) times the product of its fixed edges; its degree is D - sum C(n_i, 2). It equals D iff every n_i <= 1, i.e. iff X is a transversal (one vertex in each part); then all C(s, 2) edges of X are free and the coefficient is 1. Distinct transversals give distinct monomials (the vertex set is recovered from the edges).
+
+6.2 The entry. By Lemma DET-FORM (Section 1) the coefficient of z_e z_f, e = p1 p3 in P1 x P3 and f = p2 p4 in P2 x P4, in D_(h_1) ... D_(h_d0) P is the sum over the transversals X containing the edges e and f, i.e. containing p1, p2, p3, p4, of det[h_j(g)] over the d0 free edges g of X other than e, f. Such X are exactly X = {p1, p2, p3, p4} u tau with tau = (v5, ..., vs) in P5 x ... x Ps.
+
+6.3 Grouping of the rows. The d0 edges of X other than p1p3 and p2p4 are: p1p2, p1p4, p3p2, p3p4 (the rows u, v, w, z of R647), the 4 (s - 4) edges p_i v_t (rows alpha_t, beta_t, gamma_t, delta_t, grouped by the apex vertex v_t), and the C(s - 4, 2) edges v_t v_t1 (rows eta). Their count is 4 + 4 (s - 4) + C(s - 4, 2) = C(s, 2) - 2 = d0, so the matrix is square. Over F2 a permutation of rows does not change the determinant, hence
+  F[(p1 p3), (p2 p4)] = sum over tau of det[u(p1p2), v(p1p4), w(p3p2), z(p3p4), A_tau],
+with A_tau the d0 - 4 apex rows. This is MULTIPARTITE-FLAT (R647). Nothing else enters: the non-transversal s-sets have degree < D and contribute no quadratic term (Section 2, Degree), and the fixed edges inside parts only multiply such lower-degree monomials.
+
+6.4 Exact check (experiments/s41/r1635_flatcheck.py). The entry computed from the clique parity polynomial itself (random fixed edges inside parts, random directions, D_(h_1) ... D_(h_d0) P evaluated by the subset-sum formula over the 2^d0 sums of directions, coefficient by Moebius inversion on {e, f}) versus the formula of 6.3:
+
+| s | m | d0 | entries | mismatches |
+|---|---|---|---|---|
+| 4 | 2 | 4 | 96 | 0 |
+| 5 | 2 | 8 | 32 | 0 |
+| 6 | 1 | 13 | 6 | 0 |

@@ -2015,3 +2015,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1632: F349. Witness certification: a family of k monomials with pairwise disjoint coordinate sets does not force srk(T_U) >= c k on their union U. The all-ones tensor on F2^5 has k = 5 such monomials (the diagonal) and srk 1; among 22 random forms at N = 5, 5 have a family with srk(T_U) = k - 1. Together with F347 (induced witnesses do not exist for dense forms) this closes the witness route to C1480.
 - Round 1633: no new failed approach.
 - Round 1634: no new failed approach.
+- Round 1635: no new failed approach.
