@@ -1183,3 +1183,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1664: no new references; pequalnp clone unchanged (4db4bf9).
 - Round 1665: no new references.
 - Round 1666: no new references.
+- Round 1667: no new references (Green-Tao and Bhowmick-Lovett named in C1495 only as the classical analogues, not used).

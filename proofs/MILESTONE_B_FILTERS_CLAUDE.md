@@ -18721,3 +18721,28 @@ Adapted coordinates x = M y with l(M y) = y_1 make lt(M y) = y_1 and keep P3 o M
 1. Equivariance was checked only at N = 4 with 8 random phases.
 2. C1493d (pair pieces on a bounded-codimension subspace) is the real remaining content and was not attacked.
 3. The step from vanishing on V^4 to partition rank at most 4 is standard but written without detail.
+
+
+## 532. Round 1667: the halving map (R708)
+
+### 532.1 Statement
+Phi(T)(x,y,z) = T(x,x,y,z). (i) ker Phi = alternating forms = forms of classical quartics. (ii) Phi(T_P) = T3(2P).
+
+### 532.2 Proof of (ii)
+On F2^N, u + x + x = u, so D_x D_x P(u) = P(u) - 2 P(u + x) + P(u) = -D_x (2P)(u); differentiating along y and z gives D_x D_x D_y D_z P = -D_x D_y D_z (2P), equal mod 1 since both lie in {0, 1/2}.
+
+### 532.3 Computation (r1667_halving.py)
+| Check | N | cases | mismatches |
+|---|---|---|---|
+| Phi(T_P) = T3(2P), unit indices | 4, 5 | 384, 750 | 0 |
+| Phi(T_P) = T3(2P), random vectors | 4, 5 | 1200, 1200 | 0 |
+| ker Phi = alternating | 4, 5 | 12 phases | 0 disagreements |
+| Phi = 0 on classical quartics | 5 | 4 | 0 nonzero |
+
+### 532.4 Route and obstacles
+If 2P is a function of few degree <= 2 polynomials, halve them to get G with 2G = 2P mod lower degree; then T_P - T_G is alternating (classical). Needed: C1494 (prank Phi(T) <= f(prank T)) and C1495 (classical alternating case).
+
+### 532.5 Referee self-criticism
+1. The halving step in 532.4 (lifting a function of degree <= 2 polynomials to a degree-4 G with 2G = 2P) is a sketch.
+2. C1494 may be false; no test was run for it.
+3. Random-vector checks used only 200 triples per phase.
