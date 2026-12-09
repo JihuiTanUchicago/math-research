@@ -1267,3 +1267,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1748: R788 (pendant description of the left kernel: unique S subset of P(C) per 3-cycle, spanning) <- R787, R786
 - Round 1749: R789 (pendant rule S = pendants u with u + c not in R_2; 4-cycle-only forms) <- R788, R787
 - Round 1750: R790 (C1525e predicate: exact d = 4, all d = 5 data, fails at d = 6) <- R789; F388
+- Round 1751: R791 (pendant trees: uniform selection rule w + parent outside R_2, all tests through d = 6) <- R790, R789

@@ -2131,3 +2131,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1748: no new F-entry. Note: the naive kernel vector 1_C + 1_P(C) with all pendants is wrong on every bad cycle at d = 4 (R788 (iii)); only a unique subset of the pendants works.
 - Round 1749: no new F-entry. Note: the features u + pred in R_2, u + succ in R_2 and B(u, pred) = 0 do not decide membership in S; only u + c in R_2 does (R789).
 - Round 1750: F388 (C1525e false at d = 6). The vector 1_C + 1_S(C) with first-level pendants only is not always in the left kernel: 5 of 3191 3-cycles in 3172 lifted singular d = 6 forms fail; there the kernel vector also contains one or two second-level pendants (nodes with an arc from a first-level pendant and none from or to C). Lesson: depth-1 descriptions found at d <= 5 need checking at d = 6.
+- Round 1751: no new F-entry. Note: F388 is resolved by allowing depth-2 pendants with the same parent rule (R791).

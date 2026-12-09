@@ -20583,3 +20583,24 @@ All 5 are corank-1 forms with one 3-cycle. Left-kernel vector = C + pendant u (o
 1. The d = 6 forms are lifts of d = 5 forms and may not be typical; genuine d = 6 hill climbing still finds no singular form.
 2. The depth-2 selection rule is not identified from only 5 instances.
 3. The proof of the row identity (task item 3) was not achieved.
+
+## 619. Round 1751: pendant trees (R791)
+
+### 619.1 Rule
+Level 1: off C, one arc from c in C, none back; select iff u + c not in R_2. Level k >= 2: no arcs to or from C, none to selected nodes, one arc from a selected level-(k - 1) node p; select iff w + p not in R_2.
+
+### 619.2 Data (r1751_tree.c)
+| Run | singular forms | cycles with v_C in left kernel | spanning | trees of depth 1 / 2 |
+|---|---|---|---|---|
+| d = 4, E | 55440 | 53760 + 5040 (all) | 55440 | 20160 / 0 |
+| d = 5, H 17471 | 3000 | 3132 + 10 + 2 (all) | 3000 | 470 / 0 |
+| d = 5, H 17481 | 3000 | 3101 (all) | 3000 | 420 / 0 |
+| d = 5, H 17501 | 3000 | 3134 + 41 (all) | 3000 | 540 / 0 |
+| d = 6, L density 5 | 3172 | 3191 / 3191 | 3172 | 565 / 5 |
+| d = 6, L density 10 | 856 | 863 / 863 | 856 | 123 / 2 |
+| d = 6, L density 20 | 70 | 70 / 70 | 70 | 10 / 0 |
+
+### 619.3 Referee self-criticism
+1. Depth-2 trees occur only 7 times, so the level-2 rule rests on few instances; deeper trees are untested.
+2. d = 6 forms are lifts of d = 5 forms; native d = 6 singular forms are still not found by hill climbing.
+3. Item 117 (d) was deferred; the second-order line (C1518c) did not advance this round.
