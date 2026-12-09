@@ -1147,3 +1147,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1628: R669 (C1478 on symmetric cubic forms; partition-rank reformulation C1480) <- R653; external: AKZ, Cohen-Moshkovitz, Lampert (srk <= C ark for trilinear forms)
 - Round 1629: R670 (exact slice rank for N = 4; failure of disjoint witnesses, F347) <- R669, C1480
 - Round 1630: R671 (GENERAL NRP with explicit constants) <- R667, R666, audit run 132 (R5 to R8)
+- Round 1631: R672 (exact C1480 test at N = 4, witness notions; F348; C1481) <- R670, F347, C1480

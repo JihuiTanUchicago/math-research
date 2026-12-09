@@ -17804,3 +17804,29 @@ SGEN Section 18 writes GENERAL NRP out: exact free / fixed / inner split at dept
 1. The constants a_s and g of R8 are not computed; they enter only as a factor (a_s g)^(s-5).
 2. The bound is quasi-polynomial in s; for the s used in applications (s growing with the instance) this matters and is not addressed.
 3. DET-FORM R633 in general degree is now the unaudited dependency nearest to the main line and has not been rewritten.
+
+
+## 496. Round 1631: exact C1480 test at N = 4 and the sparse/dense dichotomy (R672, F348, C1481)
+
+### 496.1 Computation (experiments/s41/r1631_overlap.py)
+25 forms on F2^4 (24 random, densities 0.08, 0.15, 0.3, 0.5, and the diagonal form); srk of every coordinate restriction computed exhaustively.
+
+| quantity | result |
+|---|---|
+| min chat(1/2) = -log2 E 2^(-srk(T_S)) / (q^3 srk T) | 0.618 (sparse form, srk 3) |
+| min chat(1/3) | 0.637 |
+| nw >= srk/2 (non-induced disjoint witnesses) | 22 of 25 |
+| K >= 2^srk (nonsingular maximal minors of the x-flattening) | 17 of 25; K = 1 at srk 3 |
+| srk(T) <= srk(T_S) + 3 (N - abs S), all S | 0 failures |
+| srk <= min flattening rank | 0 failures |
+
+### 496.2 Lemma used (exact check above)
+srk(T) <= srk(T_S) + 3 (N - |S|): the monomials of T meeting a coordinate i outside S lie in the x-slice, y-slice or z-slice of i, so T - T_S has slice rank at most 3 (N - |S|).
+
+### 496.3 Conclusion
+C1480 is consistent at N = 4 with c about 0.6. Dense forms have many overlapping rank-certifying configurations, sparse forms have disjoint witnesses, and neither notion alone suffices (F347, F348). C1481 states the dichotomy.
+
+### 496.4 Referee self-criticism
+1. N = 4 is far too small to separate the regimes; C1481 holds trivially there.
+2. The lemma of 496.2 is useless for small q, where almost all coordinates are deleted.
+3. K counts minors of one flattening only; slice rank is not determined by flattenings.
