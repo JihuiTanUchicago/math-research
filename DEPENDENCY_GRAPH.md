@@ -1221,3 +1221,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1702: R742 (first-order constant Theta(D) for symmetric polynomials; general degree between 0.6 D and 8^D) <- R738, R741, audit run 142; Blasiok et al. 2107.10797 and Becker et al. 2412.10842 (cited)
 - Round 1703: R743 (level-1 part = coin-problem term; level-2 part <= M_2 L_(1,2)) <- R732, R738; WRITEUP Section 25 (R739 to R743, audit run 142 corrections)
 - Round 1704: R744 (symmetric level-2 weight grows like D^2) <- R742, R743; item 112 closed, item 113 opened
+- Round 1705: R745 (exhaustive level-1, level-2 data N <= 6; non-symmetric MAJ3 chain beats symmetric at D = 3) <- R742, R744

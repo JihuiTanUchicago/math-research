@@ -1276,6 +1276,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1702: C1511: level-1 Fourier growth L_(1,1)(p) = O(d) for every degree-d F2-polynomial p (open in general; known for symmetric p, and with constant 1 + 2^(1/2) for d = 2). If true, the first-order part of C1508c is Theta(D) for all polynomials; C1509 (higher levels) remains separate.
 - Round 1703: C1512 (second-order companion of C1511): L_(1,2)(p) = O(d^2) for degree-d F2-polynomials; with R743 (ii) this would make the level-2 part O(D^2 (k/n)^3), negligible against the first order whenever D^2 M_2 = o(rho), that is D^2 = o(n/k) (since M_2/rho is about k/n).
 - Round 1704: C1512 supported in the symmetric class: max L_(1,2) is about 0.5 to 0.66 D^2 for D = 2, 4, 8 (R744); the general degree-d case is open.
+- Round 1705: C1511 and C1512 remain consistent with all exhaustive data (R745); question: is the level-1 maximum over degree-D polynomials attained, up to constants, by symmetric square waves (linear) or can compositions mixing square waves and majorities exceed c D?
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

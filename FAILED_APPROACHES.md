@@ -2085,3 +2085,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1702: no new F-entry; the CHHL bound 2^(3D) at level 1 is exponentially weaker than the linear behaviour seen in every computed case (R742 (iii)).
 - Round 1703: no new F-entry.
 - Round 1704: no new F-entry.
+- Round 1705: F372 (minor). Restricting the level-1 search to symmetric functions of one count is not enough: at D = 3 the read-once chain MAJ3(x3, x4, MAJ3(x0, x1, x2)) reaches 1.75 against the symmetric maximum 1.5 (R745). Lesson 48 extended: include read-once compositions.

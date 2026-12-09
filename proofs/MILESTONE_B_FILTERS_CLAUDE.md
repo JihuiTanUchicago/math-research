@@ -19615,3 +19615,22 @@ Open: C1508c (upper bound on c_D), C1509 (high levels), C1510 (averaged influenc
 1. The D = 8 level-2 value is capped by N <= 63 and is only a lower bound.
 2. Symmetric data say nothing about general polynomials, where only 2^(3dk) is known.
 3. Item 112 did not touch C1500 (diagonal lemma); it moves to item 113.
+
+
+## 573. Round 1705: exhaustive level-1 and level-2 data (R745), F372
+
+### 573.1 Data (r1705_levels_all.c)
+| N | D | polynomials | max abs(sum hat F(e_i)) | max L_(1,1) | max L_(1,2) | symmetric on N variables (level 1, level 2) |
+|---|---|---|---|---|---|---|
+| 4 | 2 | 2^10 | 1.50 | 1.50 | 2.00 | 1.00, 1.50 |
+| 4 | 3 | 2^14 | 1.50 | 1.50 | 2.00 | 1.00, 1.50 |
+| 5 | 2 | 2^15 | 1.50 | 1.50 | 2.50 | 1.25, 2.50 |
+| 6 | 2 | 2^21 | 1.50 | 1.50 | 2.50 | 0.75, 1.875 |
+| 5 | 3 | 2^25 | 1.75 | 1.75 | 2.50 | 1.25, 2.50 |
+
+Symmetric over all N <= 64 at D = 3: level 1 max 1.5 (N = 3). The level-1 maximizer at N = 5, D = 3 is MAJ3(x3, x4, MAJ3(x0, x1, x2)) (table ffe8e800), value 1 + 1.5/2 = 1.75 by the composition rule.
+
+### 573.2 Referee self-criticism
+1. N <= 6 is tiny; D = 3 at N = 6 (2^41 polynomials) was not reached.
+2. The composition rule was checked only on this example.
+3. Level-2 maxima for compositions were not analysed.
