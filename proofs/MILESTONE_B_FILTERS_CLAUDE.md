@@ -19325,3 +19325,23 @@ E_planted F - E_null F = sum over nonempty S of hat F(S) (-1)^abs(S) Pr[S subset
 1. The bound is degree-free and trivial in the relevant regime (F367).
 2. Only random and simple structured f were tested; no adversarial search for the ratio W/Adv.
 3. The p < 1/2 version of the identity (with (1-2p) weights) was not written.
+
+
+## 560. Round 1693: audit run 141 answered; adversarial advantage by degree (R733)
+
+### 560.1 Audit run 141
+GAP repaired by the auditor: the large-rank side (SPARSE-VDC, R686, R687) was classical; its non-classical extension is in the auditor note and is what R726-R728 use. Minor: 554.2, 555.1. Data error: 556.2 entry 113 should be 999 (underflow guard).
+
+### 560.2 R733 (r1693_adv.py)
+| n | k | D | best advantage | single edge C(k,2)/C(n,2) | ratio | R732 bound |
+|---|---|---|---|---|---|---|
+| 6 | 3 | 1 | 0.2000 | 0.2000 | 1.00 | 1.265 |
+| 6 | 3 | 2 | 0.2250 | 0.2000 | 1.12 | 1.265 |
+| 6 | 3 | 3 | 0.2773 | 0.2000 | 1.39 | 1.265 |
+| 7 | 3 | 1 | 0.1429 | 0.1429 | 1.00 | 1.069 |
+| 7 | 3 | 2 | 0.1571 | 0.1429 | 1.10 | 1.069 |
+
+### 560.3 Referee self-criticism
+1. Hill climbing is heuristic; the true maxima may be larger.
+2. n <= 7 is far from the asymptotic regime; c_D may grow faster at larger n.
+3. C1508 is stated without a proof idea beyond R732.

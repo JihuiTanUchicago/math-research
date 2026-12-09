@@ -522,3 +522,24 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R721, R722 | U4 identity; conditional degree-4 theorem | pending |
 | R723, F363 | derivative step; small-N tests fail | pending |
 | H-TZ, C1495b, C1500-C1503 | remaining statements | open |
+
+
+## 24. Item 111: the fixed-degree theorem and the limits of its architecture (rounds 1685-1693; R725-R733) [PA]
+
+24.1 Audit run 140 refuted the greedy-basis conjecture C1502 (d = 5) and located H-TZ as Tao-Ziegler Theorem 1.20 (AI read; human confirmation pending). Audit run 141 repaired the non-classical extension of the large-rank side used below.
+
+24.2 The fixed-degree theorem (R726-R728). For every fixed D, every bounded function of a degree-D (classical or non-classical) polynomial phase in the edge variables has o(1) planted advantage at k = n^delta, 0 < delta < 1/2: large partition rank by R686/R687 (with the auditor extension), small rank by Tao-Ziegler Theorem 1.20 and Fourier over the factor, induction on D with the base proved directly in the planted model (R728 (i)).
+
+24.3 Limits (R729, R730, F366). The induction loses 2^((D-1) K_D) per level and is intrinsically constant-degree; removing the a^D loss of R686 (none at p = 1/2, about q^D for q < 1) does not change this.
+
+24.4 Single-step routes (R731-R733, F367). k-clique existence needs nearly full GF(2) degree at n <= 6; the exact Fourier identity for the planted difference gives a degree-free bound useful only below the information-theoretic threshold; small adversarial data suggest a degree-aware single-step bound (C1508).
+
+| Item | Content | Audit status |
+|---|---|---|
+| R725, F365 | polynomial-method criterion | pending |
+| R726 | degree-4 case written out | pending (large-rank interface repaired by auditor, run 141) |
+| R727, R728 | uniform degrees, every fixed degree | audited run 141 (interface gap repaired; minor points) |
+| R729, R730, F366 | architecture limit, a^D loss | audited run 141 (one table entry corrected) |
+| R731-R733, F367 | clique degrees, Fourier identity, adversarial data | pending |
+| Tao-Ziegler Theorem 1.20 | cited | located by AI read, human confirmation pending |
+| C1508 | degree-aware single-step bound | open |
