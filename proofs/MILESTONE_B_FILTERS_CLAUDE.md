@@ -18357,3 +18357,25 @@ Coupling and planting restrict T_F; R679 and R682, R683 give advantage <= eps + 
 1. C1490 (b) is not confirmed in the literature by this round; if it fails, the degree-4 case needs another argument.
 2. The Fourier expansions produce weights exponential in the number of phases; everything is qualitative.
 3. The plan for this round contained a mistake (U4 of a degree-3 phase is trivial), corrected in 517.1.
+
+
+## 518. Round 1653: write-up Section 20; end-to-end check at K_5 (R694)
+
+### 518.1 Computation (experiments/s41/r1653_k5phase.py, 4 s)
+
+| phase | arank(T_F) | p = 1/4: adv / bound | p = 1/2: adv / bound |
+|---|---|---|---|
+| paths2/4 + weight/8 | 7.58 | 0.069 / 0.819 | 0.010 / 0.539 |
+| triangles/2 + paths2/4 | 6.92 | 0.100 / 0.832 | 0.008 / 0.555 |
+| random Q/4 + L/8 | 7.44 | 0.061 / 0.826 | 0.009 / 0.548 |
+| random C/2 + Q/4 | 7.93 | 0.086 / 0.830 | 0.003 / 0.526 |
+
+All links of the chain hold (8 cases, 0 failures). The Gray-code bias routine agrees with the direct trilinear bias of r1652 on random forms (N = 5).
+
+### 518.2 Literature for C1490 (b)
+BFHHL (arXiv 1212.3849): equidistribution of high-rank non-classical polynomials, stated for p > 2. No F2 version located.
+
+### 518.3 Referee self-criticism
+1. At K_5 the chain bound is far from the advantage; it checks inequalities, not asymptotics.
+2. C1490 (b) may be known for F2 in the higher-order Fourier analysis literature; the search was short.
+3. The write-up repeats the external-theorem caveats but cannot remove them.

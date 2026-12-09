@@ -434,3 +434,20 @@ External theorems: A. Samorodnitsky, Low-degree tests at large distances, STOC 2
 19.4 Closed side routes: the witness programme for C1480 (F347 to F350) and C1478 are no longer needed for C1458.
 
 19.5 Open: quantitative bounds in the cubic case (the external constants are enormous); degree 4 and higher of C1373, where the inverse-theorem step does not transfer to characteristic 2 in the same form; audit of R683, R684 and the planted section of C1458_PROOF_CLAUDE.md.
+
+
+## 20. Every degree: the large-rank side; non-classical phases; what remains for degree 4 (rounds 1644-1653; R685-R694) [PA]
+
+Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (run 135); R691 to R694 pending audit. External theorems are cited from their statements.
+
+20.1 Inheritance in every order (R685). For every k-linear form T over F2 and S q-random, E_S 2^(-arank_S(T)) <= 2^(-a^k arank(T)), a = log2(1/(1 - q/(2k))): one-mode lemma, Jensen, k independent (q/k)-random restrictions, monotonicity, coupling.
+
+20.2 Large-rank side of C1373 in every degree (R686, R687). abs(bias_p P)^(2^(D-1)) <= E_S 2^(-arank_S(T)) <= 2^(-a^D arank(T)) (SPARSE-VDC, Cauchy-Schwarz, the last direction, R685); planted by the per-K reduction and a bounded high-rank kernel (Draisma-Karam; partition rank <= f(analytic rank) over every finite field, Milicevic, Moshkovitz-Zhu). So the degree-D case of C1373 is equivalent to its bounded-analytic-rank part.
+
+20.3 Degree 4: classical rank fails (F351), but symmetric obstructions are harmless (R688). The symmetric quartic S_4 has U4 norm bounded below and no correlation with cubic phases (Lovett-Meshulam-Samorodnitsky; Green-Tao), so bounded arank does not give bounded classical rank. LINEAR-MOD: every function of a linear form mod 2^j in the edge variables has advantage <= 2^j (k^2/n + exp(-c p n/4^j)) (k = n^delta, delta < 1/2), so S_4 and all symmetric polynomials of degree up to n^(1/2 - delta - eps) are harmless.
+
+20.4 Integer quadratics mod 4 (R689 to R692; F352). For f = i^Q the third derivative is (-1)^(T_Q), T_Q determined by the odd graph G; 0.2284 rank_F2(A) <= arank(T_Q) <= 3 rank_F2(A) (the matching number is the wrong parameter: complete bipartite G, F352); high rank by the cubic machinery, low rank by a decomposition into degree-2 non-classical phases, which are functions of few classical linear forms at low rank. Result: every function of an integer quadratic mod 4 in the edge variables has advantage o(1).
+
+20.5 Mixed non-classical cubic phases (R693, R694). F = e(C/2 + Q/4 + L/8) has third derivative (-1)^(T_C + T_Q + T_L), T_L diagonal; the large-rank side follows as for cubics; end-to-end exact check at K_5 (R694).
+
+20.6 What remains for degree 4: C1490. (a) Inverse theorems for U3 and U4 over F2 for bounded functions, with non-classical phases (Tao-Ziegler, low characteristic). (b) A biased non-classical polynomial of degree 3 or 4 over F2 is a function of boundedly many non-classical polynomials of lower degree. Classical bias-implies-low-rank over F2 is Kaufman-Lovett; an equidistribution theorem for high-rank non-classical polynomials is in Bhattacharyya-Fischer-Hatami-Hatami-Lovett (arXiv 1212.3849), whose main results are stated for F_p with p > 2 in the abstract; a version covering F2 was not located.
