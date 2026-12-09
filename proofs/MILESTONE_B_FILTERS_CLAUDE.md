@@ -17759,3 +17759,28 @@ For trilinear forms over finite fields, ark <= srk and srk <= C ark (Adiprasito-
 2. The searches are small (N <= 7) and local.
 3. The external results are cited from their abstracts and statements as recalled; their constants were not checked.
 
+
+## 494. Round 1629: slice rank versus disjoint witnesses (R670, F347)
+
+### 494.1 Setting
+For a trilinear form T on F2^N x F2^N x F2^N, srk(T) is the least a + b + c such that T vanishes on X x Y x Z with codim X = a, codim Y = b, codim Z = c. C1480 asks that a q-random coordinate restriction keeps slice rank of order q^3 srk(T) in the exponential-moment sense. The simplest proof idea is a disjoint family of about srk(T) witnesses, each surviving with probability of order q^3.
+
+### 494.2 Computation (experiments/s41/r1629_slicerank.py)
+Exhaustive srk over all subspaces of F2^4, and the induced witness number iw(T) (largest family of disjoint coordinate sets of size at most 3, each carrying a monomial, with no monomial meeting two of them).
+
+| form | srk | iw | ark |
+|---|---|---|---|
+| random, density 0.1 (5 forms) | 1, 3, 3, 4, 4 | 1 | 0.68 to 2.0 |
+| random, density 0.25 (5 forms) | 3, 4, 4, 4, 4 | 1 | 2.09 to 2.42 |
+| random, density 0.5 (4 forms) | 4 | 1 | 2.45 to 2.61 |
+| diagonal | 4 | 4 | 1.66 |
+
+ark <= srk holds in all 15 cases. 13 forms have srk >= 3 and iw = 1.
+
+### 494.3 Conclusion
+F347: the disjoint-witness statement is false. Slice rank of a dense form is carried by overlapping monomials. The next attempt counts overlapping rank-certifying configurations and controls their overlaps by Janson, as in the multipartite route.
+
+### 494.4 Referee self-criticism
+1. N = 4 is tiny; the iw notion is one specific formalization of disjoint witnesses and a weaker non-induced notion is not tested.
+2. The failure of one proof strategy says nothing about C1480 itself.
+3. The overlapping-witness programme is only sketched.

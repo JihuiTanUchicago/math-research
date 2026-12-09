@@ -1145,3 +1145,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1626: R667 (NESTED ROW PROCESS, C1479 for every r) <- R666, SGEN Section 10 (i), audit run 131 R1-R4; claimed (pending audit): C1420 for every s at every p; F346 (audit run 129 accepted)
 - Round 1627: R668 (SPARSE-VDC general-degree document) <- R573, R574; supports every clique document (S4, S5, S6, SGEN)
 - Round 1628: R669 (C1478 on symmetric cubic forms; partition-rank reformulation C1480) <- R653; external: AKZ, Cohen-Moshkovitz, Lampert (srk <= C ark for trilinear forms)
+- Round 1629: R670 (exact slice rank for N = 4; failure of disjoint witnesses, F347) <- R669, C1480

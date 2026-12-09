@@ -2009,3 +2009,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1627: no new failed approach (no gap found in SPARSE-VDC in general degree).
 
 - Round 1628: no new failed approach; the symmetric cubic class gives no counterexample to C1478 up to N = 7.
+- Round 1629: F347. Naive witness route to C1480: the claim that a trilinear form of slice rank r contains about r coordinate-disjoint induced witnesses (disjoint coordinate sets W_i, each carrying a monomial, no monomial meeting two of them) is false: exhaustive computation for N = 4 gives 13 of 14 random forms with srk >= 3 and induced witness number 1 (R670). A dense form has no induced disjoint structure, so any proof of C1480 must use overlapping witnesses, e.g. a second-moment or Janson count over many overlapping rank-certifying configurations, rather than a disjoint family.
