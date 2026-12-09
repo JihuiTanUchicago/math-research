@@ -2099,3 +2099,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1716: no new F-entry. Note: sweeping all 2^50 forms at d = 5 with a fixed stride is infeasible; d = 5 tests must use sparse or hill-climbed forms.
 - Round 1717: no new F-entry.
 - Round 1718: no new F-entry.
+- Round 1719: no new F-entry.

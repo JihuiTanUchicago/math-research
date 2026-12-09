@@ -19924,3 +19924,31 @@ Brute force at n = 6 (all 64 G on a 3 x 2 grid): error 0.
 1. Disjoint matchings again: no shared vertices between structures.
 2. Only XOR and AND of two square waves; general G on the grid not optimized.
 3. The star plus matching test was designed, not run.
+
+
+## 587. Round 1719: star plus matching, sparse quadratics (R759)
+
+### 587.1 Square waves (n = 10^4, k = 16, D_1 = D_2 = 4, m_2 = 13)
+| G | m_1 | diff/rho | first/rho | tail/rho |
+|---|---|---|---|---|
+| AND | 13 | 2.5634 | 2.5604 | 3.1e-3 |
+| AND | 51 | -1.5002 | -1.5002 | 3.2e-5 |
+| AND | 156 | 1.2570 | 1.2570 | 3.4e-6 |
+| XOR | 13 | -1.1754 | -1.1733 | 2.1e-3 |
+| XOR | 51 | -0.2272 | -0.2272 | 2.9e-5 |
+| XOR | 156 | 0.0002 | 0.0002 | 3.1e-6 |
+
+Brute force at n = 7: error 0.
+
+### 587.2 Sparse quadratics (n = 7): vertex tail / (M^2 P_3)
+| M | k = 3 mean / max | k = 4 mean / max |
+|---|---|---|
+| 2 | 0.156 / 0.250 | 0.232 / 0.328 |
+| 4 | 0.039 / 0.055 | 0.055 / 0.076 |
+| 8 | 0.007 / 0.009 | 0.008 / 0.012 |
+| 16 | 0.0007 / 0.0011 | 0.0010 / 0.0015 |
+
+### 587.3 Referee self-criticism
+1. n = 7 is far from the asymptotic regime; P_3/rho = (k - 2)/(n - 2) is not small.
+2. Only 6 random quadratics per cell; no adversarial sparse quadratics.
+3. The star and matching share no vertex; overlapping structures remain untested.

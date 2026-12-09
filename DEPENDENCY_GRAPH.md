@@ -1235,3 +1235,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1716: R756 (Rado test of C1516: no violation at d = 3, 4) <- R755
 - Round 1717: R757 (adversarial C1516b, C1516 at d = 5, 6: slack never negative, Rado holds on all final forms) <- R756, R751
 - Round 1718: R758 (multi-count functions on disjoint matchings: mixed forward differences, tail o(rho)) <- R749
+- Round 1719: R759 (star plus matching: closed-form vertex blocks, tails below 3.2e-3 rho; sparse quadratics tail at most 0.33 M^2 P_3 at n = 7) <- R750, R758
