@@ -20321,3 +20321,20 @@ p -> x implies p = M_x p in im M_x; for rank 2, im M_x = {0, x, p, x + p}.
 1. d = 5, t = 3 is a small adversarial sample (150 singular forms).
 2. The repair search is existential; no selection rule at t = 3.
 3. t = 3 at d = 4 equals d - 1, already proved by R753; the new information is the uniformity of the witness method.
+
+
+## 607. Round 1739: C1522 at d = 5, 6 (R779)
+
+### 607.1 Data (r1738_witT.c, hill climbing on the corank)
+| d | t | forms evaluated | singular | 1 modification | 2 | not within 2 |
+|---|---|---|---|---|---|---|
+| 5 | 2 | 249757 | 150 | 149 | 1 | 0 |
+| 5 | 3 | 3177 (R778) | 150 | 124 | 26 | 0 |
+| 5 | 4 | 802 | 100 | 79 | 21 | 0 |
+| 6 | 2 | 50100 | 0 | - | - | - |
+| 6 | 3 | 412 | 40 | 0 | 40 | 0 |
+
+### 607.2 Referee self-criticism
+1. Singular forms are collected along hill-climbing trajectories and may be near-duplicates.
+2. No singular form was found at d = 6, t = 2, so that case is untested.
+3. The repair search is limited to two modifications; it was not needed to go further, but the growth question (C1522b) is open.

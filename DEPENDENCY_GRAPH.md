@@ -1255,3 +1255,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1736: R776 (repairing shifts: target 0 or predecessor; predecessor in the image) <- R775
 - Round 1737: R777 (global kernel-indicator rules fail), F383 <- R776
 - Round 1738: R778 (witness method at t = 3: d = 4 all forms repaired with <= 2 modifications; d = 5 adversarial forms repaired) <- R773, R755
+- Round 1739: R779 (C1522 at d = 5, t = 2, 4 and d = 6, t = 3 on adversarial forms: at most two modifications) <- R778
