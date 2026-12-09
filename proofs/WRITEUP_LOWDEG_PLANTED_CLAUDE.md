@@ -364,3 +364,21 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 
 15.5 Open: C1472 (a) (s = 6 for p <= 0.08), C1463 (general s), C1471 (cubic inheritance at one q0 for forms of low analytic rank), the audits of proofs/S4_CHAIN_CLAUDE.md, S5_CHAIN_CLAUDE.md and S6_CHAIN_CLAUDE.md, the degree barrier F275/F285.
 
+
+
+## 16. The multipartite route to every clique size, and the derivative reduction of the cubic case (rounds 1604-1613; R647-R655) [PA]
+
+All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 469-478, and in proofs/SGEN_MULTIPARTITE_CLAUDE.md.
+
+16.1 Why the bipartite route stops at s = 6. For s = 7 the top degree has completion types (3,4) and (4,3), and the apex-bit coefficients couple different apices through a second L-apex (F335); decoupling on an independent set of G_L gives only exp(-c m log m) (F336).
+
+16.2 MULTIPARTITE-FLAT (R647). With s parts and all inter-part edges free, the top degree C(s,2) is reached only by transversals, and every flattening entry is a sum over apex tuples of determinants of direction vectors, with no graph bits.
+
+16.3 Templates (R648, R650). For s = 4 the entry is det[u, v, w, z]; linearity in z, factorization over p4, RANK-CODE SELECTION in v and a row process over p3 give rank >= c m^2 except exp(-c m^2). For s = 5 one more peeling level handles the apex rows (unit-row reduction to 4 x 4 minors, NONDEGENERACY for all 255 sets).
+
+16.4 Every s (R651, R652, R654). NONDEGENERACY holds for every s through the Laplace identity sum over j of minor(A, C - {j}) = det[A; chi]. The general proof (proofs/SGEN_MULTIPARTITE_CLAUDE.md) peels z, p4, p3 and a column process over p2; the column small ball is proved by induction over the apex parts with independent apex-apex blocks, and the shared apex-apex rows are made typical by a Janson bound for c m disjoint transversal cliques. Writing it found and repaired two gaps (F337, F338). Claimed theorem: for every fixed s, the s-clique parity of G(n,1/2) has bias exp(-c_s n^2), null and planted with k <= (1 - eps) n.
+
+16.5 Cubic case (R653, R655). The inheritance conjecture C1458 follows, with c(q) of order q^(3 + eps), from the derivative inequality C1478: sum over v of (a(S) - a(S - v)) <= 3 a(S), by a deletion supermartingale. C1478 is sharp for a monomial and has no counterexample in exact searches up to N = 8.
+
+16.6 Open: C1477 (every p for every s), C1478 (proof), C1472 (a) (bipartite s = 6 for p <= 0.08), and the audits of the S4, S5, S6 and SGEN documents.
+

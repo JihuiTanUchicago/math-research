@@ -3869,3 +3869,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1611 (topic check): item 103 (c). The cubic inheritance problem is now reduced to a single clean inequality C1478 (total one-coordinate loss of analytic rank at most three times the rank), sharp for a monomial and supported by exhaustive checks on all restrictions of random small forms; a proof would close the cubic case of C1373.
 
 - Round 1612 (topic check): item 103 (d). The two steps of the general-s document that were only sketched are now written out (Sections 10-11), so the document is complete enough for an independent audit; the next rounds summarize the item and turn to all p (C1477) and the cubic derivative inequality C1478.
+
+- Round 1613 (topic check): item 103 (e). The write-up now covers the multipartite route to every s at p = 1/2 and the reduction of the cubic case to C1478 (Section 16); C1478 has survived exact searches up to N = 8, so a proof attempt (entropy or Shearer type) is the natural next cubic task in item 104.

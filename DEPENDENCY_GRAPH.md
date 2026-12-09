@@ -1129,3 +1129,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1610: R652 (general-s proof document, column process, Janson typicality) <- R574, R622, R640, R646-R651; F337, F338 repaired
 - Round 1611: R653 (DERIVATIVE implies INHERITANCE) <- R644; C1458 (all q) <- C1478 (sum of single-coordinate deletion losses <= 3 a)
 - Round 1612: R654 (details of SGEN Sections 6 (e), 7 (b)) <- R652, Janson inequality
+- Round 1613: R655 (C1478 search at N = 7, 8) <- R653; write-up Section 16

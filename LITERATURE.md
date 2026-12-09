@@ -1113,3 +1113,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1611: no new external references (the Shearer and Loomis-Whitney inequalities are mentioned only as analogies for C1478).
 
 - Round 1612: Janson inequality in the form P(X = 0) <= exp(-mu^2/(2(mu + Delta))) (Janson, Luczak, Rucinski, Random Graphs, Wiley 2000, Theorem 2.18); used in Section 11 of proofs/SGEN_MULTIPARTITE_CLAUDE.md.
+
+- Round 1613: no new external references.

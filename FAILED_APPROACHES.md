@@ -1977,3 +1977,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1611: submodular concentration (self-bounding functions) cannot give C1458: S -> a(S) is neither submodular nor supermodular for random forms (20 of 20), and a single monomial is supermodular with E a(S_q) = q^3 a, below the linear bound a submodular function would satisfy.
 
 - Round 1612: no new failed approach; the small-m Monte Carlo of the column small ball for s = 6 is not monotone at m <= 5 (one instance per m, (i,l,k) not chosen by NONDEGENERACY) and is recorded only as data.
+
+- Round 1613: no new failed approach.

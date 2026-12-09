@@ -17331,3 +17331,24 @@ Monte Carlo of the small-ball event (s = 6, one instance per m, (i,l,k) random):
 2. The definition of a good eta-edge depends on the fixed (gamma, delta, Delta, l, k); the Janson bound is applied once per choice, which is fine, but the constant rho must be uniform over choices.
 3. The Monte Carlo does not support the tail claim at small m; only the exact multilinearity identities were checked.
 
+
+
+## Section 478 (round 1613, item 103 round 9/10): write-up Section 16; C1478 search at N = 7, 8 (R655)
+
+Status: PENDING AUDIT.
+
+### 478.1 Write-up
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md Section 16 summarizes R647-R655, F335-F338 and C1473-C1478.
+
+### 478.2 Computation (experiments/s41/r1613_c1478.py)
+| N | starts | max Delta at start | max Delta after climbing |
+|---|---|---|---|
+| 7 | 30 | 3.000 | 3.000 |
+| 8 | 8 | 3.000 | 3.000 |
+Starts are sums of K random monomials (K = 1..10); the maximum 3 is attained only by single monomials. No form exceeded 3.
+
+### 478.3 Referee self-criticism
+1. Hill climbing from monomial sums with few steps explores a small region; forms with structured overlaps (for example slices of a symmetric tensor) were not targeted.
+2. N = 8 used only 8 starts and 25 steps each, because each evaluation enumerates 2^N vectors for N + 1 sets.
+3. Section 16 of the write-up repeats claims that are all pending audit; it should be read as a map of the documents, not as a certification.
+
