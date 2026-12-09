@@ -71,3 +71,53 @@ is noise around the binomial value 0.19).
 2. R574 in general degree: common root of every s; a human expert is most needed there.
 3. An alternative proof of the column small ball for s = 6 through P(all mu_p1 = 0, p1 in I) = E_lambda 2^(-rank Q_lambda)
    (Fourier over lambda in F2^I, Q_lambda the bilinear form sum of lambda_p1 Q_p1) would be an independent check.
+
+
+## Audit pass 2: run 132, 2026-12-09 (Sections 15 to 17: s = 7 and the NESTED ROW PROCESS)
+
+Audited file: proofs/SGEN_MULTIPARTITE_CLAUDE.md, last research commit f21235f (round 1626), blob 04086089.
+Scope: Sections 15, 16, 17 read line by line against Sections 10, 12, 13.1, 14 and the run 131 revision (R1 to R4);
+MILESTONE_B_FILTERS_CLAUDE.md Sections 489 to 491 (records of the same results) read. Not re-read: Sections 0 to 9, 11.
+Author scripts r1625_s7nest.py, r1626_nested.py were NOT rerun (independent script written instead).
+
+### Findings
+
+| Item | Claim | Finding |
+|---|---|---|
+| 15 | acceptance of run 131, F345 | OK |
+| 16.1 (a) | J_(v5 v6) linear in the block eta(v5, P7), sum of N_(v5; v6 v7) | OK (each determinant uses the row eta(v5 v7) once); T4 |
+| 16.1 (b) | locality of N | OK (it is the single determinant of tau = (v5, v6, v7)) |
+| 16.1 (c) / 17.1 | nonvanishing in a set of rows iff the other rows and chi are independent on C | OK. Rederived: generalized Laplace along the free rows; the maximal minors of generic rows are linearly independent multilinear polynomials, and multilinear polynomials over F2 are functions. T1 |
+| 16.2 | nested typicality | OK in substance, argument not written: MINOR, see R8 (finitely many subspaces; Markov step for alpha7(p1, .) against beta(p2, .)) |
+| 16.3 | E_N by a row process over v6 | OK: N^(v5) does not depend on eta(v5, .) (argument only), rows private through eta(v6, P7), blocks uniform on a subspace nonzero iff admissible. MINOR: 'every set of >= m/2 rows' needs good fraction > 1/2 (R6) |
+| 16.4 | Lemma B in eta(v5, P7), then row process over v5 | OK: two-stage row (eta(v5, P7) fixes the subspace, eta(v5, P6) is uniform on it), bad rows independent with probability 2^(-c m), then Lemma A conditionally; union over alpha7(p1, .) included |
+| 16.5 | Section 10 (i) to (iv) for s = 7; every p | OK at p = 1/2; for p < 1/2 'verbatim' hides the column mask of eta(v5, P7): MINOR, repaired in R7 |
+| 17.2 | statement NRP(d) | MINOR: not general enough for its own induction (no frozen ancestors, F_a undefined for a > 1); general form in R5 |
+| 17.3 | induction | OK with R5: checked the free / fixed split at every depth (2j + 1 free rows at depth j; frozen rows eta(v_a v_b), b >= a + 3, are fixed families at v_b with 2^(O(m)) values per ancestor), the privacy of each row family used in a row process, and each union (m^(j-1) chains times 2^(O(m)) values against exp(-c m^2)) |
+| 17.4 | NRP(s - 4) is E_J of Section 10 (i) | OK (free rows alpha5, alpha6, beta5; argument alpha6(p1 v6)) |
+
+No GAP and no ERROR. Four MINOR, all repaired in the proof file (Auditor revision of run 132, R5 to R8).
+What was NOT verified: any numerical value of the constants; the Monte Carlo behaviour of the column small ball
+for s >= 7 (too expensive at useful m); R574 in degree C(s,2).
+
+### Tests
+
+    $ python3 audits/scripts/audit_sgen_s7_nested.py     (1.1 s)
+    T1 general nonvanishing: cases 200 disagreements 0
+    T2 stacked rank >= span/d: cases 2000 violations 0 (stacked < span in 232 cases)
+    T3 s = 7 m = 2 : K_(p1,v5) != 0 (12 sample points) in 120 of 120
+    T3 s = 7 m = 3 : K_(p1,v5) != 0 (12 sample points) in 120 of 120
+    T3 s = 8 m = 2 : K_(p1,v5) != 0 (12 sample points) in 60 of 60
+    T4 linearity of M_(v5 v6) in the block eta(v5, P7) at sample points: mismatches 0 ; instances with nonzero map: 25 of 25
+
+### Verdict
+
+Sections 16 and 17: second AI audit: no gap found (constants and statement as in R5 to R8). With run 131 this
+closes the open gap R4 at the level of an AI audit: the general-s theorem of this document now rests on the
+dependencies R574 (general degree), R622, R640, R646.
+
+### What a later pass should look at
+
+1. R574 (SPARSE-VDC) in general degree: the document of round 1627 (R668) is the next thing to audit; every s depends on it.
+2. A full write-out of GENERAL NRP (R5) with explicit constants by the author, then re-audit of that text.
+3. Section 12 at p < 1/2 once more, end to end, with R6 and R7 (the thresholds 'm/2' appear in several places).
