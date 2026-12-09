@@ -1201,3 +1201,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1682: no new references.
 - Round 1683: no new references.
 - Round 1684: no new references; pequalnp clone unchanged (4db4bf9).
+- Round 1685: per audit run 140, H-TZ appears as Theorem 1.20 (GIP(s), all prime fields) of Tao-Ziegler arXiv 1101.1469 (AI web read by the auditor; human confirmation on the published text pending).

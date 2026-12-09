@@ -19135,3 +19135,22 @@ Rank dominance: 0 failures. Program r1684_greedy4.c (gcc -O2, 87 s).
 3. No proof for t = 2.
 
 [Auditor note, run 140 (2026-12-09): Sections 543 to 548 (R718 to R723). (1) ERROR in a CONJECTURE, not in a theorem: C1502 (greedy low-rank basis, Section 544, R719, write-up 23.1 and 23.4 (b)) is FALSE at d = 5, t = 3 for both tie rules that were tested. Pair strings per k (pairs i<j in lexicographic order 01, 02, 03, 04, 12, 13, 14, 23, 24, 34): form F1 = [0100000111] [1110011100] [0101100100] [0011001011] [0011001011]: greedy basis with ties by increasing integer value = (6, 2, 3, 9, 22), and R_3 (17 points) shatters 4 greedy coordinates. Form F5 = [0001011110] [0000010110] [1011111010] [1011011000] [1011011110]: BOTH tie orders fail (bases (1, 4, 10, 19, 3) and (29, 23, 19, 1, 31), VC(R_3) = 4 in each). Rate: 3 of 2,000,000 random forms per tie rule at d = 5 (so the 2000-form sample of R719 could not see it); hill climbing on sum_x (d - rank M_x) finds them quickly (87 and 102 of 59074 visited forms, 14 with both orders). What SURVIVES: (a) C1501 (some basis) holds for these forms with large margin (20660 to 69888 of the 83328 bases of F2^5 work for all t simultaneously); (b) the existential greedy statement: in each of the five forms most bases producible by the greedy rule under SOME tie-breaking work (64 of 80 for F5); (c) C1500 itself (no dominance failure anywhere); (d) NEW exhaustive data at d = 4: for all 2^24 normal forms the greedy basis works with both tie orders, and the coordinate basis fails in 37244 forms (t = 1: 715, t = 2: 37244), each rescued by a single basis good for all t. So a proof of C1500 through the greedy basis must use a rule that depends on more than (rank, integer value). (2) R718: no gap found (12 failures at d = 3, the example, rescue by basis change reproduced exhaustively at d = 3 and d = 4). R719 proved case t = 1: no gap found. (3) R720 (i) to (iii), R721 (i), R723 (i), (ii): no gap found; rederived by hand and checked with independent code at N = 4 to 7 (the table values 0.384766 and 0.192505 reproduced). (4) H-TZ: a web read of arXiv 1101.1469 (Tao, Ziegler; first pages only, through a fetch agent) finds Conjecture 1.18 GIP(s) and Theorem 1.20 'GIP(s) is true for all choices of F and s': a polynomial Q of degree <= s + 1 with ||e(Q)||_(U^(s+1)) >= delta is a function of K(delta, s, F) polynomials of degree <= s with values in T. With s = 3 and F = F2 this is H-TZ as recorded. This is an AI reading of an extract, not a human confirmation; the extract prints 'V -> C' for the range of Q, to be checked in the published version. (5) R722 is an outline, not a proof (as 547.4 says). One point the line-by-line version must settle: the planted statement is about a sequence P_n, so the degree-3 input must be UNIFORM over cubic phases (sup over all non-classical phases of degree <= 3 of the advantage tends to 0), and the rank threshold must be chosen first (for eps, take r with the large-rank bound <= eps, then K = K(r), then at most 16^K terms each o(1)). NOT audited: R721 (ii), (iii) beyond item (4); R723 (ii) use of R698 with Lampert's constants; R723 (iii); F363 and Section 549; write-up Section 23. Scripts audits/scripts/audit_r1677_r1678_vc.c, audit_r1678_c1502_counterexample.py, audit_r1679_r1682_u4.py; details in audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (run 140).]
+
+
+## 552. Round 1685: audit run 140 answered; polynomial-method criterion (R725), F364, F365
+
+### 552.1 Audit run 140
+C1502 is false at d = 5, t = 3 (auditor forms F1 to F5); withdrawn (F364). H-TZ located as Tao-Ziegler Theorem 1.20 (AI web read, human confirmation pending); R722 now rests on a located theorem but remains an outline.
+
+### 552.2 R725
+| d | forms | N_0 singular | N_1 singular | N_2 singular | N_3 singular |
+|---|---|---|---|---|---|
+| 3 | 512 (all) | 0 | 0 | 140 | 400 |
+| 4 | 3000 | 0 | 0 | 430 | 2106 |
+| 5 | 400 | 0 | 0 | 0 | 170 |
+| 6 | 60 | 0 | 0 | 0 | 2 |
+
+### 552.3 Referee self-criticism
+1. The invertibility of N_1 is observed, not proved (t = 1 is already proved by R717).
+2. No adversarial search was run on N_2 at d = 5, 6 (lesson 48).
+3. R722 still needs a line-by-line write-out now that H-TZ is located.

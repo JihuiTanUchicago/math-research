@@ -1201,3 +1201,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1682: R723 (derivative step: many D_h P are low-complexity cubics by R698) <- R698, R721; H-TZ (degree 4) <- C1503 (derivative integration) or the Tao-Ziegler correlation form plus exact measurability (unconfirmed for p = 2)
 - Round 1683: F363 (small-N derivative statistics do not separate structured from random degree-4 phases); write-up Section 23
 - Round 1684: R724 (C1502 exhaustive at d = 4) <- R719, R716
+- Round 1685: audit run 140 answered: C1502 refuted at d = 5, t = 3 (F364, auditor forms F1-F5); H-TZ located by the auditor as Tao-Ziegler Theorem 1.20 (AI web read, human confirmation pending), so R722 rests on a located theorem. R725 (polynomial-method criterion) <- R716; F365.

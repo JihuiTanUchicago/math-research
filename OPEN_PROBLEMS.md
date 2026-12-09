@@ -1256,6 +1256,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1682: C1503 (derivative integration, degree 4 over F2): if for an eps fraction of h the cubic D_h P is a function of m non-classical polynomials of degree <= 2, then P is a function of M(eps, m) non-classical polynomials of degree <= 3. C1503 implies H-TZ in degree 4 (R723) and hence the degree-4 case of C1373 (R722).
 - Round 1683: C1503 cannot be probed numerically at N <= 7 (F363); a test would need N large enough that random forms have bias far below the structural constant (for a function of two polynomials with values in (1/8)Z the correlation bound gives only bias >= 8^(-16)).
 - Round 1684: C1502 holds at d = 4 exhaustively (R724) and for t <= 1 in general (R719); open for t >= 2, d >= 5.
+- Round 1685: C1502 is FALSE (audit run 140, F364); the explicit route needs C1501 (some basis) or C1500 directly. H-TZ is located as Tao-Ziegler Theorem 1.20 (AI read); if confirmed on the published text, the degree-4 case of C1373 (R722) is unconditional up to cited theorems, and the remaining work is the explicit quantitative route (C1500, C1495b) and a full write-out of R722.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.
