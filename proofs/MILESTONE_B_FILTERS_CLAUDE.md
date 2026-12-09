@@ -20455,3 +20455,30 @@ Open: C1521, C1522 (C1523 as the concrete rule), C1518c, C1512b. pequalnp rechec
 1. P is defined by an arc y -> x for the target y; whether every P target found is the predecessor on the specific 3-cycle through x was not separately checked.
 2. The rule is exact only at d = 4, where all hard forms have the very rigid two-disjoint-triangles shape; d = 5 has 4-cycles and possibly overlapping cycles.
 3. No proof yet that one modification per disjoint cycle suffices; the classification is a count, not an argument.
+
+## 613. Round 1745: C1523 at d = 5 and the mod-3 target rule (R785, F386)
+
+### 613.1 Data (r1745_c1523.c)
+| Run | forms | 1 mod | 2 mods | 3 mods | two-repair: g, cycle sets, nu | repairing pairs (ZP / PP), all type D |
+|---|---|---|---|---|---|---|
+| d = 4, E (exhaustive) | 2^24 | 52080 | 3360 | 0 | 3, 2, 2 (all) | 120960 / 60480 |
+| d = 5, H (3000 distinct cyclic, seed 17452) | 3000 | 2876 | 124 | 0 | 3, 2, 2 (all) | 4464 / 2232 |
+| d = 5, H (400, seed 1745) | 400 | 399 | 1 | 0 | 3, 2, 2 | 36 / 18 |
+| d = 5, L (3360 x 3 lifts, density 15) | 10080 | 343 | 167 | 0 | 3, 2, 2 (all) | 6012 / 3006 |
+
+### 613.2 Conforming choices (one fibre per disjoint 3-cycle)
+| Types | d = 4 choices | repair | d = 5 (H, 124 forms) choices | repair | sum mod 3 |
+|---|---|---|---|---|---|
+| Z/Pc | 120960 | 120960 | 4464 | 4464 | 1 |
+| Z/Pn | 120960 | 120960 | 4464 | 4464 | 2 |
+| Pc/Pc | 60480 | 60480 | 2232 | 2232 | 2 |
+| Pn/Pn | 60480 | 60480 | 2232 | 2232 | 1 |
+| Pc/Pn | 120960 | 0 | 4464 | 0 | 0 |
+| Z/Z | (R783) | 0 | - | 0 | 0 |
+
+Choices are counted as ordered pairs of cycles. Rule: repair iff t_1 + t_2 is nonzero mod 3 (Z = 0, Pc = 1, Pn = 2).
+
+### 613.3 Referee self-criticism
+1. All d = 5 two-repair forms found have the d = 4 shape; hill climbing may be biased toward it, and forms with 4-cycles needing two modifications were not found, so C1523 there is untested.
+2. The mod-3 rule is an exact description of the data, not a proof; the labels Pc and Pn are defined by the cycle structure and could hide a simpler invariant.
+3. Lifted forms keep the d = 4 core, so the 167 lift cases are not independent evidence.
