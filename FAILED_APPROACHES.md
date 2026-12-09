@@ -2111,3 +2111,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1728: no new F-entry. Note: the pointwise inequality proposed in the task (L >= #rank-1 + (#rank-2 - Q)) is C1519 itself, not a refinement.
 - Round 1729: F379. The dichotomy C1519b (wedges independent or row spaces span F2^d) fails at d = 5, 6: hill climbing finds forms with wedge deficiency > 0 while all low-rank row spaces lie in a 2-dimensional subspace (L = 2). Exhaustive truth at d <= 4 was misleading (Lesson 48 again: d <= 4 is too small for structural conjectures on fibres).
 - Round 1730: no new F-entry.
+- Round 1731: F380. The capacity lemma (at most 2^(dim V) - 1 low-rank fibres with row space in V) cannot by itself give rank dominance: all 2^d - 1 lines, each once, satisfy every capacity bound. Any proof must use the image-intersection constraint B(x,y) in im M_x cap im M_y.

@@ -20177,3 +20177,22 @@ W_V = {x : R_x subset V} is a subspace with W_V cap V^perp = 0 (M_x x = x), so d
 1. The lemma does not yet give C1519; dependencies among distinct planes remain.
 2. A first run crashed because of a wrong command line (missing mode argument), fixed and rerun.
 3. Hill climbing at d = 7 was small (6 restarts x 200 steps).
+
+
+## 599. Round 1731: capacity corollary, image-intersection lemma (R771), F380
+
+### 599.1 Statements
+N_t <= 2^(L_t); im M_x cap im M_y = 0 implies B(x,y) = 0; capacity alone admits all 2^d - 1 lines (F380).
+
+### 599.2 Data (r1731_capacity.c)
+| d | t | forms | N_t > 2^(L_t) | image lemma violations | max N_t / binomial |
+|---|---|---|---|---|---|
+| 3 | 1 | 512 | 0 | 0 | 1.000 |
+| 3 | 2 | 512 | 0 | 0 | 1.000 |
+| 4 | 2 | 2^24 | 0 | 0 | 1.000 |
+| 5 | 2 | 9000 (hill climbing) | 0 | 0 | 1.000 |
+
+### 599.3 Referee self-criticism
+1. The corollary N_t <= 2^(L_t) is weak and was not compared quantitatively with the binomial target.
+2. The d = 5 sample is small.
+3. C1520 is a reformulation; its t = 2 case is not proved.
