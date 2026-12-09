@@ -6222,3 +6222,57 @@ Tests: python3 audits/scripts/audit_r1691_r1697_single_step.py A B C D E (A, B, 
 Verdict: R731, R732, R734, R736 (i) (ii) and the numbers of (iii): second AI audit: no gap found. Conclusion of
 R736 / R737 and conjecture C1508b: ERROR in the conjectured growth (counterexample family: square waves; c_D is
 at least linear in D). R733, R737 tables: not re-run. Not an independent human review.
+
+
+
+## Audit pass, run 143 (2026-12-09): Sections 566 to 573 (R738 to R745)
+
+Audited commit: f3caed3 (round 1705). Scope: Sections 566 to 573 read completely; every exact table recomputed
+with independent code EXCEPT: random-quadratic rows of 567.2, the hill-climbing table 568.2, the n = 7 rows of
+569.2 (sampled edge sets), the last column of 573.1. Citations: abstracts and introductions of arXiv 2107.10797
+and 2412.10842 read through a fetch agent (first web access since run 140); CHLT 2019 and CHHL not opened.
+
+Findings
+- R742 (iii), C1511: ERROR (literature status). L_(1,1) <= 4d for all degree-d F2-polynomials is a theorem of
+  Chattopadhyay-Hatami-Lovett-Tal (ITCS 2019), as quoted in the introduction of arXiv 2107.10797. C1511 is not
+  open; the first-order constant is Theta(D) for all polynomials (0.6 D to 4 D). Open in the literature:
+  L_(1,2) = O(d^2) (CHLT conjecture = C1512) and L_(1,k) = O(d)^k.
+- R742 (i), (ii): citations agree with the sources (symmetric: Theorems 8, 9, 16; degree 2: Theorems 1, 2).
+- Auditor lemma: max over all F2-quadratics (any N) of L_(1,2) is 21/8 (K_7 = the symmetric table of R744);
+  L_(1,1) <= 3/2. Proof in the auditor note at the end of the proof file.
+- R738: OK; MINOR wording ('diverges'; crossover level).
+- R739: OK (three exact rows). R740 (i): OK; (ii) not re-run, D = 3 entry superseded by R745.
+- R741: n = 1000 rows OK. R742 (iv): OK. R743: OK. R744: OK. R745: five rows OK; MINOR: composition rule needs
+  a balanced inner function (counterexample AND(x, AND(y1, y2))).
+
+Tests
+    gcc -O2 -o /tmp/lv audits/scripts/audit_r1705_levels_all.c; /tmp/lv N D     (N = 5, D = 3: under 2 s)
+      N=4 D=1: 1.0000, 1.0000, L12 1.0000      N=5 D=1: 1.0000, 1.0000, 1.0000
+      N=4 D=2: 1.5000 (tt e8e8), 1.5000, 2.0000 (tt 5c3a)      N=4 D=3: 1.5000, 1.5000, 2.0000
+      N=5 D=2: 1.5000, 1.5000, 2.5000 (tt 144e7228)            N=6 D=2: 1.5000, 1.5000, 2.5000
+      N=5 D=3: 1.7500 (tt ffe8e800), 1.7500, 2.5000
+    python3 audits/scripts/audit_r1698_r1705_levels.py     (3 s)
+      A D=1: level-1 max 1.0000 at N=1 | level-2 max 1.0000 at N=2 g=010 | ratio 1
+      A D=2: 1.5000 at N=3 g=0011 | 2.6250 at N=7 g=01100110 | ratio 2 at N=2 g=001
+      A D=3: 1.5000 at N=3 | 2.6250 at N=7 | ratio 3 at N=3 g=0001
+      A D=4: 2.5137 at N=13 g=00011110000111 | 9.2915 at N=25 | ratio 4 at N=4
+      A D=8: 4.8341 at N=51 | 29.1633 at N=63 (cap) | ratio 8 at N=8
+      B N=4: graph formula max 2 (4 edges, affine dim 2); N=5: 5/2 (10 edges, dim 4); N=6: 5/2
+      B closed form: complete graphs max 21/8 at 7 vertices; complete bipartite max 9/4 at 6 vertices
+      B component reductions hold for up to 4 components of up to 9 vertices: True
+      C MAJ3 triangle   diff -0.27500 lvl1 -0.30000 lvl2 0 lvl>=3 +0.02500 | E|Delta| 0.2750 max 1.0000 nonzero 0.500
+      C MAJ3 matching   diff -0.30000 lvl1 -0.30000 | 0.3000 max 0.5000 nonzero 0.600
+      C triangle parity diff -0.08203 | E|Delta| 0.0820 max 0.0820 nonzero 1.000
+      C wave c=0 K4     diff -0.40000 lvl1 -0.37500 lvl2 -0.03750 M2*L12 0.04688 lvl>=3 +0.01250
+      C wave c=2 K4     diff -0.07500 lvl1 -0.15000 lvl2 +0.07500 M2*L12 0.09375
+      C wave c=0 matching+3 diff -0.39375 lvl1 -0.37500 lvl2 -0.01875 M2*L12 0.04688
+      C all 19 cases: identity exact, level 1 = -rho sum hat F(e), |level 2| <= M2 L12: True; largest 0.07500
+      D n=1000 k=8 matching: D=2: 1.5000 (m=3); D=4: 2.5137 (m=13); D=8: 4.8341 (m=51); Adv = E|Delta| each
+      E chain truth table ffe8e800, coefficients 1/4, 1/4, 1/4, 1/2, 1/2, sum 7/4
+      E AND(x0, z): 1/2; after z := AND(y1, y2): 1/4
+  The brute force (B against the C program) confirms the graph formula for N <= 6 only; the value 21/8 at N = 7
+  rests on the proof and on the symmetric computation (A), not on an exhaustive run over 2^28 quadratics.
+
+Verdict: R738, R739, R740 (i), R741 (n = 1000), R742 (i) (ii) (iv), R743, R744, R745: second AI audit: no gap
+found (two minor wordings). R742 (iii) and C1511: ERROR in the literature status (the bound is known: 4d).
+Not an independent human review; the CHLT paper should be opened by a human or a later run.
