@@ -20355,3 +20355,23 @@ Extremal example on the triangle: f = e_1 + e_2.
 1. The counterexample is a junta on one clique; its planted effect is small, so F384 refutes only the pointwise route.
 2. The corrected target C1518c is stated, not tested.
 3. The K_4 enumeration covered degree <= 2 only.
+
+
+## 609. Round 1741: correction of R762 (R781, F385)
+
+### 609.1 Error
+p_A(eps) = sum over S subset A of hat F(S) eps^abs(S) has eps-degree = real degree of F (up to abs(A)), not the F2-degree D. R762 (i), (ii) and the use of R763 for W_2 are withdrawn.
+
+### 609.2 Exhaustive check (r1741_markovcheck.py)
+| m | D | max abs(W_1) | claimed | max abs(W_2) | claimed | max eps-degree |
+|---|---|---|---|---|---|---|
+| 2 | 1 | 1 | 1 | 1 | 0 | 2 |
+| 3 | 1 | 1 | 1 | 1 | 0 | 3 |
+| 3 | 2 | 3/2 | 2 | 3/2 | 2 | 3 |
+| 4 | 2 | 3/2 | 2 | 3/2 | 2 | 4 |
+| 4 | 3 | 3/2 | 3 | 3/2 | 2 | 4 |
+
+### 609.3 Referee self-criticism
+1. The error stood for 19 rounds (R762 to R780) and was used in write-up Section 27 and in several topic checks; those statements must be read with this correction.
+2. The audit has not yet reached R762; this was found by the task check of the planted coin polynomial.
+3. Small m only; the W_1 <= D pattern is not a substitute for a proof.

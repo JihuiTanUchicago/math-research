@@ -2121,3 +2121,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1738: no new F-entry.
 - Round 1739: no new F-entry. Note: hill climbing on the corank at d = 6, t = 2 found no singular form in 50100 evaluations.
 - Round 1740: F384. The pointwise inequality abs(W_2(E(K))) <= C D sum over e in E(K) of abs(hat F(e)) + small fails: on a triangle the degree-2 function e_1 + e_2 has zero level-1 mass and W_2 = 3/2; on K_4 the ratio W_2/A_1 reaches 6. The control of the second order cannot be clique by clique through the first order.
+- Round 1741: F385 (error in R762). The coin polynomial p_A(eps) = sum over S subset A of hat F(S) eps^abs(S) of F = (-1)^f has eps-degree equal to the real degree of F, not the F2-degree of f; the V. Markov bounds abs(W_1) <= D, abs(W_2) <= 2 floor(D/2)^2 were derived from a false degree claim (counterexample for W_2: chi_(e,f), D = 1, W_2 = 1). Lesson: F2-degree and real degree must never be identified.

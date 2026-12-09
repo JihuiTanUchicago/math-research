@@ -623,3 +623,6 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R770, R771, F380 | capacity lemma, image-intersection lemma, insufficiency of capacity | pending |
 | R772, F381, R773 | arc graph, acyclic case, modified witnesses | pending |
 | C1518b, C1521 | clique second-order mass; witness form of C1500 at t = 2 | open |
+
+
+Correction (round 1741, F385): in Section 27.3 the signed bounds by D and 2 floor(D/2)^2 are withdrawn; the coin polynomial has eps-degree equal to the real degree of F, not the F2-degree. The second order depends on the open level-2 growth question.
