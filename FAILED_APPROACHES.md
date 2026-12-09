@@ -2080,3 +2080,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1697 (no new F-entry).
 - Round 1698: F368. Bounding the planted difference by the triangle inequality over Fourier levels with the known growth bound L_(1,l) <= l^l 2^(3 d l) fails: the sum over l diverges once l is of order (log n)^2, since (k/n)^(v_l) with v_l about (2 l)^(1/2) cannot beat l^l; level-by-level absolute values lose the cancellation present in the exact identity.
 - Round 1699: F369 (minor). Bounding Adv by max over K of abs(Delta_K) fails already at degree 2: MAJ3 on a triangle has max_K abs(Delta_K) = 1 (R739 (ii)); any route must average over K before taking absolute values.
+- Round 1700: F370 (minor). Plain hill climbing over monomial sets underestimates sup E_K abs(Delta_K)/rho (1.375 and 1.1 against the true 1.5 attained by MAJ3); symmetric e_j candidates on edge sets are required (Lesson 48 confirmed).

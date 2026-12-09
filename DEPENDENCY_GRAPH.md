@@ -1216,3 +1216,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1697: R737 (stars, cliques, triangle counts do not beat matchings) <- R736
 - Round 1698: R738 (level decomposition; first-order term via level-1 Fourier growth; F368 high levels) <- R732; CHHL level-l bound (cited)
 - Round 1699: R739 (restriction form Adv = abs(E_K Delta_K); junta bound Adv <= 2 abs(J) rho) <- R732
+- Round 1700: R740 (degree-1 case of C1510 proved; adversarial data D <= 3: ratio 1.5 attained by MAJ3) <- R739, R738
