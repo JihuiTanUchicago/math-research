@@ -17302,3 +17302,26 @@ so with lambda_(k-1) defined by lambda_(k-1) - (2^(3 lambda_(k-1)) - 1)/(k ln 2)
 2. The schedule breaks when lambda_k reaches log8(k/3), so for small N the lemma says nothing; it is an asymptotic statement with c(q) of order q^(3 + eps), not a uniform one.
 3. C1458 concerns symmetric trilinear forms of cubic polynomials; C1478 for general trilinear forms is stronger than needed, which is fine for a proof but makes counterexamples outside the symmetric class irrelevant only if the lemma is applied to the subclass.
 
+
+
+## Section 477 (round 1612, item 103 round 8/10): details of SGEN Sections 6 (e) and 7 (b) (R654)
+
+Status: PENDING AUDIT.
+
+### 477.1 Column small ball (SGEN Section 10)
+Two elementary lemmas: (A) independent vectors uniform on subspaces of dimension >= 3 c m span dimension >= c m except 2^r 2^(-c m (r/2 - c m)); (B) a linear map of independent uniform blocks is uniform on its image. Induction over apex parts: given the later blocks, L_p1 = mu_l(p1, .) is linear in beta_5 and, as a vector of the direct sum over v5, uniform on W_p1 = direct sum of Im K_(p1, v5); dim W_p1 is controlled by the block matrix J_(v5 v6) (independent across pairs via eta(v5 v6)) through a row process over v5 and Lemma B in alpha_6(p1, .). Then Lemma A and a union over row sets give the column small ball.
+
+### 477.2 Janson (SGEN Section 11)
+Good eta-edges form a random r-partite graph (r = s - 4) of density >= rho. For sets of size m/2 in each part, mu = E X >= (m/2)^r rho^(C(r,2)) and Delta_J <= C m^(2r-2) rho^(2 C(r,2) - 1), so P(no transversal clique) <= exp(-c m^2); a union over 2^(r m) choices gives c m disjoint cliques greedily.
+
+### 477.3 Checks (experiments/s41/r1612_colball.py)
+| Check | Cases | Failures |
+|---|---|---|
+| multilinearity of mu in beta5, beta6, alpha5, alpha6, eta (s = 6, m = 2) | 200 | 0 |
+Monte Carlo of the small-ball event (s = 6, one instance per m, (i,l,k) random): 0.28, 0.05, 0.05, 0.30 at m = 2, 3, 4, 5; mean fraction of nonzero rows about 0.5. Not informative about the tail at these sizes.
+
+### 477.4 Referee self-criticism
+1. Lemma B in the form used needs the images of the K_v to be independent enough; for blocks landing in the same summand only rank L >= #nonzero blocks fails, and the argument uses the row process over v5 to get the rank instead; this substitution should be checked line by line.
+2. The definition of a good eta-edge depends on the fixed (gamma, delta, Delta, l, k); the Janson bound is applied once per choice, which is fine, but the constant rho must be uniform over choices.
+3. The Monte Carlo does not support the tail claim at small m; only the exact multilinearity identities were checked.
+

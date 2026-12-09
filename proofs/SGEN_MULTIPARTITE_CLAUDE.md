@@ -79,6 +79,29 @@ Sections 6-7 give the code property of Section 5 for all (Delta, delta) outside 
 | planted reduction | r1603_planted.py | 59 coefficients | 0 |
 Monte Carlo of rank F / m^2: s = 4: 0.99 at m = 16; s = 5: 0.99 at m = 8; s = 6: 0.98 at m = 5.
 
+## 10. Section 6 (e) in detail: the column small ball for s >= 6 (R654, round 1612)
+
+Notation. For an apex part t (5 <= t <= s) write alpha_t = (alpha(p1 v))_(v in P_t), beta_t = (beta(p2 v))_(v in P_t) (the p1- and p2-rows of part t), and eta_(t t1) = (eta(v v1))_(v in P_t, v1 in P_t1). mu_l(p1, p2) is multilinear in the blocks beta_5, ..., beta_s, in the blocks alpha_5, ..., alpha_s and in each eta(v v1) (each determinant term uses exactly one vector of each block; exact check r1612_colball.py). Throughout, gamma, delta, Delta, (l, k) are fixed (unions over them are paid by exp(-c m^2) bounds).
+
+Lemma A (block row process). Let H = direct sum over v in [m] of H_v and let X_1, ..., X_r be independent random vectors of H, X_i uniform on a subspace W_i = direct sum over v of W_(i,v). If dim W_i >= 3 c m for at least r/2 indices, then P(rank(X_1, ..., X_r) < c m) <= 2^r 2^(-c m (r/2 - c m)). Proof: a uniform vector of W lies in a subspace V with probability |W meet V|/|W| <= 2^(dim V - dim W); run the row process over the good indices.
+
+Lemma B (one linear block). Let L(x) = sum over v in [m] of K_v x_v with x_v independent uniform in F2^d0 and the K_v linear maps into a space H. Then L(x) is uniform on the span of the images, of dimension >= #{v : K_v != 0} when the images lie in distinct summands of H, and in general P(L(x) in V) = 2^(-(rank L - dim(V meet Im L))) <= 2^(dim V - rank L).
+
+Induction (s - 4 apex parts). Order the parts 5, ..., s. Condition on beta_6, ..., beta_s and on alpha_6(p1, .), ..., alpha_s(p1, .) for every p1. Then
+  mu_l(p1, .) = L_p1(beta_5),  L_p1 = sum over v5 in P5 of N_(p1,v5) composed with the projection to beta(p2 v5),
+and the v5-component N_(p1, v5) is linear in alpha(p1 v5) (Lemma B), with coefficient map K_(p1, v5) = sum over (v6, ..., vs) of the multilinear form evaluated at alpha_t(p1 v_t), beta_t(v_t), eta(v_t v_t1) for t >= 6. Hence, given the conditioning, the maps L_p1 (viewed as vectors of H = direct sum over v5 of Hom(F2^d0, F2^d0)) are independent across p1, each uniform on W_p1 = direct sum over v5 of Im K_(p1, v5), and dim W_p1 >= #{v5 : K_(p1, v5) != 0}.
+(i) K_(p1, v5) != 0 for many v5. As a function of the next block alpha_6(p1, .), the family (K_(p1, v5))_(v5) is linear (Lemma B) with block coefficients J_(v5 v6) depending on eta(v5 v6), beta_6(v6) and the later blocks. Given beta and the later blocks, the J_(v5 v6) are independent across pairs (eta(v5 v6) private to the pair) and each is uniform on a span that is nonzero for good pairs (Section 7 (b)). A row process over v5 (rows (J_(v5 v6))_(v6), private eta(v5, .)) shows that the block matrix J has rank >= 3 c m on every set of >= m - 3 c m rows, except exp(-c m^2) (a union over 2^m row sets). Then, by Lemma B in alpha_6(p1, .), #{v5 : K_(p1, v5) != 0} >= 3 c m except 2^(-c m) for each p1, and for s > 6 the same argument is repeated with alpha_7, ... in place of alpha_6 (each step uses the eta-block between consecutive parts).
+(ii) Rows are independent across p1 given the shared blocks, so at most eps |A1| rows have dim W_p1 < 3 c m except exp(-c m^2).
+(iii) Lemma A gives rank(L_p1 : p1 in I) >= c m for every I in A1 with |I| >= |A1|/2, except exp(-c m^2) (a union over the 2^m sets I).
+(iv) Column small ball: P over beta_5 of #{p1 in A1 : mu_l(p1, .) != 0} < 2 c m is at most the sum over I with |I| >= |A1| - 2 c m of 2^(-rank(L_p1 : p1 in I)) <= 2^m 2^(-c m). Atypical beta_6, ..., beta_s (the p2-rows of the later parts, private to p2) make some J_(v5 v6) spans vanish only with probability 2^(-c m) per column and are absorbed.
+
+## 11. Section 7 (b) in detail: Janson for disjoint transversal cliques (R654, round 1612)
+
+Let r = s - 4 >= 2 (for r = 1 there are no eta-rows). For each pair of apex parts (t, t1) and each edge v v1 call eta(v v1) good if, for the given (gamma, delta, Delta, l, k), the probability over the other apex rows that det[A_tau; chi] is a nonzero polynomial in the p2-rows is at least 2^(-R0 - 1) for every tuple tau through v v1, R0 the number of apex rows; each edge is good with probability >= rho = rho(s) > 0, independently over the m^2 edges of each pair of parts (eta(v v1) are independent uniform vectors). Let H_good be the r-partite graph of good edges.
+Claim: except with probability exp(-c m^2), H_good contains c m vertex-disjoint transversal cliques K_r.
+Proof. Greedy: if a maximal family of disjoint transversal cliques has fewer than c m members, then after removing its vertices every part keeps a set U_t of size >= m/2 spanning no transversal clique. For fixed sets U_5, ..., U_s of size m/2, let X be the number of transversal cliques in them. Then mu = E X >= (m/2)^r rho^(C(r,2)), and the Janson quantity Delta_J = sum over ordered pairs of distinct cliques sharing at least one edge of P(both present) is at most C_r m^(2r - 2) rho^(2 C(r,2) - 1), so mu^2 / Delta_J >= c_r m^2. Janson gives P(X = 0) <= exp(-mu^2 / (2 (mu + Delta_J))) = exp(-c m^2). A union over the at most 2^(r m) choices of (U_t) keeps exp(-c m^2). The c m disjoint cliques are disjoint apex tuples with disjoint alpha-, beta-, gamma-, delta-rows, as used in Section 7 (a) and in the per-row bounds of Sections 5 and 6.
+
+
 ## Dependencies not proved here
 
 R574 (SPARSE-VDC, any degree), R622 (AFFINE-EXP-MOMENT), R640 (RANK-CODE SELECTION), Janson inequality, Chernoff bounds, the elementary small-ball bound for vectors uniform on a coordinate subspace.

@@ -1128,3 +1128,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1609: R651 (PEELING-INDUCTION, NONDEGENERACY for all s) <- R648, R650, R640, R646, R647; claimed: C1420 for every fixed s at p = 1/2, null and planted; open C1477 (general p for all s)
 - Round 1610: R652 (general-s proof document, column process, Janson typicality) <- R574, R622, R640, R646-R651; F337, F338 repaired
 - Round 1611: R653 (DERIVATIVE implies INHERITANCE) <- R644; C1458 (all q) <- C1478 (sum of single-coordinate deletion losses <= 3 a)
+- Round 1612: R654 (details of SGEN Sections 6 (e), 7 (b)) <- R652, Janson inequality
