@@ -10,6 +10,7 @@ Status: PENDING AUDIT as a whole. Each step lists its registered source and audi
 - For a bounded G: F2^U -> complex numbers, Adv(G) = abs(E_planted G - E_null G).
 - A non-classical polynomial of degree <= D over F2 is a map P: F2^U -> T = R/Z with all (D+1)-fold additive derivatives zero; it takes values in a coset of 2^(-D) Z.
 - s_D(n) = sup over non-classical P of degree <= D of Adv(e(P)), e(t) = exp(2 pi i t).
+- T_P(h_1, ..., h_D) = 2 D_(h_1) ... D_(h_D) P in F2 (added round 1701 after audit run 142): symmetric, D-linear, independent of the base point, and for non-classical P not necessarily alternating. The D-fold multiplicative derivative of e(P) is (-1)^(T_P(h)), so L3 holds for every non-classical P of degree <= D.
 
 ## 2. Theorem
 
@@ -25,14 +26,16 @@ E3 (Draisma-Karam 2023, as cited in R687): partition rank at least G_D(r) gives 
 
 E4 (Lampert, Discrete Analysis 2025:25, as cited in R684, used only in the degree-3 integration route R698): srk(f) <= 5 ark(f) + 4 log_q(ark(f) + 1) + 29 over every finite field F_q.
 
+E5 (Kazhdan-Ziegler; Lovett, The analytic rank of tensors and its applications, Discrete Analysis 2019:7; added round 1701 after audit run 142): bias(T) >= q^(-prank(T)) for every multilinear form T over F_q, that is arank(T) <= prank(T); and analytic rank does not increase under restriction to a subspace (same paper). The first part is used once, in Step 2; the monotonicity is used in L2 (R687).
+
 ## 4. Internal lemmas used
 
 | Label | Statement (short) | Source | Audit status |
 |---|---|---|---|
 | L1 | abs(E e(P))^(2^(D-1)) <= E_S 2^(-arank_S(T)) <= 2^(-a^D arank(T)) (null large rank) | R686 (SPARSE-VDC, R685) | no gap found (run 135); non-classical extension written by the auditor (run 141) |
-| L2 | planted large rank: E_K abs(E_planted e(P)) small when prank(T_P) >= G_D(r) | R687 with E2, E3 | no gap found (run 135), external theorems not opened; non-classical extension (run 141) |
+| L2 | planted large rank: E_K abs(E_planted e(P)) small when prank(T_P) >= G_D(r); order (audit run 142): E3 gives I_1, ..., I_D of size F_D(r), restrict to I = union of the I_j (at most D F_D(r) edges, avoided by E(K) with probability >= 1 - D F_D(r) C(k,2)/C(n,2)), then E2, then monotonicity of arank (E5) to add back the coordinates outside E(K) | R687 with E2, E3, E5 | no gap found (run 135), external theorems not opened; non-classical extension (run 141) |
 | L3 | ||e(P)||_(U^D)^(2^D) = bias(T_P) for degree-D phases | R721 (i) (D = 4), R727 (D = 2, 3) | R721 (i) no gap found (run 140); R727 audited run 141 with minor points |
-| L4 | Fourier over a finite factor: a function of K polynomials with values in cosets of 2^(-s) Z is a combination of at most 2^(sK) phases of the same degree with coefficients of modulus <= 1 | Section 553 Step 4 (r1686_factor.py) | pending (R726) |
+| L4 | Fourier over a finite factor: a function of K polynomials with values in cosets of 2^(-s) Z is a combination of at most 2^(sK) phases of the same degree with coefficients of modulus <= 1 | Section 553 Step 4 (r1686_factor.py) | no gap found (audit run 142) |
 | L5 | base: s_1(n) <= 2 (C(k,2) + m) C(k,2)/C(n,2) + 2 (1-2p)^m = n^(-(2 - 4 delta) + o(1)) | R728 (i) | audited run 141 (minor point on the choice of m) |
 
 ## 5. Proof
@@ -45,7 +48,7 @@ Step 0. P takes values in alpha + 2^(-D) Z, so any Gamma o P is a combination of
 
 Step 1 (r_D). By L1 and L2 choose r_D and the threshold G = G_D(r_D) such that prank(T_P) >= G implies abs(E_null e(P)) <= eps 2^(-D-2) and E_K abs(E_planted e(P)) <= eps 2^(-D-2) for all n >= n1.
 
-Step 2. If prank(T_P) < G then arank(T_P) <= prank(T_P) < G, so by L3 ||e(P)||_(U^D) > delta0 := 2^(-G/2^D).
+Step 2. If prank(T_P) < G then arank(T_P) <= prank(T_P) < G (E5), so by L3 ||e(P)||_(U^D) > delta0 := 2^(-G/2^D).
 
 Step 3 (K_D). By E1 with s = D - 1, P is a function of K_D = K(delta0, D - 1, F2) polynomials of degree <= D - 1 with values in T, hence (as polynomials over F2) in cosets of 2^(-(D-1)) Z.
 

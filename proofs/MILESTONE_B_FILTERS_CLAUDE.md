@@ -19511,3 +19511,26 @@ At every maximizer Adv = E_K abs(Delta_K).
 
 ### 568.4 Relation to audit run 142
 Audit run 142 shows that square waves of the edge count give c_D >= 0.6 D (C1508b with D^(1/2) is false) and proves c_2 = 3/2 exactly at first order. R740 is consistent: for D = 2, 3 the searched maximum 1.5 equals c_2, and the square-wave advantage first exceeds 1.5 rho only at D = 4 (outside the search). C1510 with poly(2^D) is not affected; C1510b is to be read with max L_(1,1), which by run 142 grows at least linearly in D.
+
+
+## 569. Round 1701: answer to audit run 142; square waves and the averaged influence (R741), F371
+
+### 569.1 Changes to FIXED_DEGREE_PLANTED_CLAUDE.md
+E5 (arank <= prank and monotonicity of arank, Lovett 2019) added and cited at Step 2 and in L2; T_P defined in the setting; L2 order of restriction stated; L4 status set to no gap found (run 142).
+
+### 569.2 Exact data (r1701_square.py), plus-minus one units
+| setting | D | max E_K abs(Delta_K)/rho | Adv/rho | m | maximizer |
+|---|---|---|---|---|---|
+| n = 7, k = 3 | 2 | 1.5000 | 1.5000 | 3 | MAJ3 |
+| n = 7, k = 3 | 3 | 1.5000 | 1.5000 | 3 | MAJ3 |
+| n = 7, k = 3 | 4 | 2.5258 | 2.5258 | 14 | 000011110000111 |
+| n = 1000, k = 8, matching | 2 | 1.5000 | 1.5000 | 3 | MAJ3 |
+| n = 1000, k = 8, matching | 4 | 2.5137 | 2.5137 | 13 | all degree <= 4 |
+| n = 1000, k = 8, matching | 8 | 4.8341 | 4.8341 | 51 | square wave |
+
+Square-wave ANF degree <= D checked for D = 2, 4, m <= 12, all shifts.
+
+### 569.3 Referee self-criticism
+1. Only symmetric functions of one count were searched at D = 4, 8; non-symmetric degree-4 polynomials may do better.
+2. The n = 7 edge sets were sampled (840 random J), not enumerated up to isomorphism.
+3. C1510 itself (poly(2^D) upper bound) received no proof progress this round.
