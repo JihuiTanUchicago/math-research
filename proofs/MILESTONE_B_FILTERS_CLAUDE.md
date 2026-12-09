@@ -17449,3 +17449,29 @@ Status: PENDING AUDIT.
 2. The marked-edge repair lowers the Janson density to q 2^(-d0), harmless for fixed s but making c_s even smaller.
 3. Soft spot 13.6 is not repaired; until it is, Section 10 (i) is incomplete for s >= 6.
 
+
+
+## Section 482 (round 1617, item 104 round 3/10): C1478 for single slices (R659)
+
+Status: PENDING AUDIT.
+
+### 482.1 Statement
+For T = z_c x^T M y over F2 (any matrix M, c anywhere), sum over v of (a([N]) - a([N] - {v})) <= 3 a([N]).
+
+### 482.2 Proof
+(1) Closed form: for c in S, 2^(-a(S)) = P_(x,y in F2^S)(x^T M[S,S] y = 0) = 1/2 + 2^(-rank M[S,S] - 1); for c not in S, a(S) = 0. So with f(r) = 1 - log2(1 + 2^(-r)) the deletion of c loses f(r), and the claim is sum over v of g(d_v) <= 2 f(r), g(d) = f(r) - f(max(r-d, 0)), d_v = r - rank M minus row and column v.
+(2) Coloops: Rc (rows not in the span of the other rows) and Cc (columns likewise) have at most r elements each. If v is not in Rc, deleting row v keeps the row space, hence the column matroid, so deleting column v then lowers the rank iff v is in Cc; so d_v >= 1 implies v in Rc u Cc, and d_v <= 2 always. If d_v = 2, then v is in Rc, and column v is a coloop of M minus row v, which implies it is a coloop of M (rank(M minus col v) <= rank(M minus row v minus col v) + 1 = r - 1); so v is in Rc meet Cc.
+(3) Counting: a = #{d_v = 2} <= |Rc meet Cc| and a + b <= |Rc u Cc| <= 2r - |Rc meet Cc| <= 2r - a, so the loss is at most a g(2) + (2r - 2a) g(1), maximal at a = 0 (value 2r g(1)) or a = r (value r g(2)).
+(4) One-variable inequalities: r g(1) <= f(r) and r g(2) <= 2 f(r) for every r >= 1; exact for r <= 60 (r1617_slice_proof.py) and for r >= 8 from g(d) <= log2(1 + 2^(d-r)) <= 2^(d-r)/ln 2 and f(r) >= f(2) = 0.678. Equality: r = 1 (monomial) and r = 2 (x1 y2 + x2 y1 with z_c).
+
+### 482.3 Checks (experiments/s41/r1617_slice_proof.py)
+| Check | Cases | Failures |
+|---|---|---|
+| coloop facts (d <= 2; d >= 1 only on Rc u Cc; d = 2 only on Rc meet Cc; sizes <= r) | 3000 matrices, 13527 coordinates | 0 |
+| r g(1) <= f(r), r g(2) <= 2 f(r) | r = 1..60 | 0 (equality at r = 1, 2) |
+
+### 482.4 Referee self-criticism
+1. Single slices are the simplest class; with two slices z_c, z_c1 sharing row coordinates the closed form becomes an average over the pencil and the coloop argument does not apply directly.
+2. The exact table stops at r = 60 and the tail argument uses crude bounds; a cleaner analytic proof for all r would be preferable.
+3. SGEN soft spot 13.6, planned for this round if time permitted, was not addressed.
+

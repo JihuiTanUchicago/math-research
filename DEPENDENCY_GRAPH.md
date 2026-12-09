@@ -1133,3 +1133,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1614: R656 (C1478 for single slices; additivity) <- R653; item 103 closed, item 104 opened
 - Round 1615: R657 (C1477, every p, multipartite) <- R651-R654, R646, R574; supersedes the p-range restriction of the bipartite s = 6 result (R645) in the multipartite route
 - Round 1616: R658 (referee pass on SGEN; F339, F340 repaired) <- R652, R654, R657
+- Round 1617: R659 (C1478 for single slices, proved) <- R656
