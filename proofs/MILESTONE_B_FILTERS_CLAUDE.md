@@ -17352,3 +17352,44 @@ Starts are sums of K random monomials (K = 1..10); the maximum 3 is attained onl
 2. N = 8 used only 8 starts and 25 steps each, because each evaluation enumerates 2^N vectors for N + 1 sets.
 3. Section 16 of the write-up repeats claims that are all pending audit; it should be read as a map of the documents, not as a certification.
 
+
+
+## Section 479 (round 1614, item 103 round 10/10): item 103 summary; C1478 for single slices (R656)
+
+Status: PENDING AUDIT.
+
+### 479.1 Summary of item 103 (rounds 1605-1614)
+| Round | Result |
+|---|---|
+| 1604-1605 | F335, F336 (the bipartite route couples apices at s = 7); R647 MULTIPARTITE-FLAT |
+| 1606 | R648 multipartite rank bound for s = 4 |
+| 1607 | R649 adversarial computation for C1471 |
+| 1608 | R650 multipartite rank bound for s = 5 |
+| 1609 | R651 PEELING-INDUCTION and NONDEGENERACY for every s (det[A; chi]) |
+| 1610 | proofs/SGEN_MULTIPARTITE_CLAUDE.md; F337, F338 repaired (R652) |
+| 1611 | R653 DERIVATIVE implies INHERITANCE; C1478 |
+| 1612 | R654 SGEN Sections 10-11 (column small ball for every s, Janson) |
+| 1613 | write-up Section 16; R655 C1478 search at N = 7, 8 |
+| 1614 | R656 C1478 for single slices; additivity |
+Main claim of the item (pending audit): for every fixed s >= 4 the s-clique parity of G(n,1/2) has bias exp(-c_s n^2), null and planted with k <= (1 - eps) n. Cubic case: C1458 for all q follows from C1478, which holds in every exact test so far.
+
+### 479.2 R656
+(i) ADDITIVITY: biases multiply over coordinate-disjoint blocks, so a and all deletion losses add. (ii) SINGLE SLICE: for T = z_c x^T M y with c outside supp M, P_(x,y)(x^T M y = 0) = 1/2 + 2^(-rank - 1) gives the closed form; C1478 holds for every nonzero 4 x 4 M (maximum exactly 3) and for random and permutation 5 x 5 M (maximum 2.78). (iii) Single slices with c in the support: maximum 2.78 on 300 random cases.
+
+### 479.3 Checks (experiments/s41/r1614_slice.py)
+| Check | Cases | Failures |
+|---|---|---|
+| closed form vs direct enumeration | 200 | 0 |
+| C1478, all 4 x 4 slices | 65535 | 0 violations |
+| C1478, 5 x 5 random and permutation slices | 20120 | 0 violations |
+| C1478, slices with c in support | 300 | 0 violations |
+| additivity | 30 | 0 |
+
+### 479.4 pequalnp recheck
+FETCH_HEAD = 4db4bf9, unchanged. Next recheck in round 1624.
+
+### 479.5 Referee self-criticism
+1. The main claim of the item rests on one proof document written in three rounds by the same author, with two gaps already found; it is the top audit priority.
+2. C1478 evidence is exact but limited to small N and to special classes; single slices are the easiest case.
+3. Item 104 must not stack further reductions on unaudited documents; extensions to every p should be written directly into the SGEN document as a separate section.
+
