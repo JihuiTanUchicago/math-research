@@ -1220,3 +1220,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1701: R741 (square waves maximize the averaged influence at D = 4, 8; C1510b constant at least linear) <- R740, audit run 142; FIXED_DEGREE now cites E5 (arank <= prank, monotonicity)
 - Round 1702: R742 (first-order constant Theta(D) for symmetric polynomials; general degree between 0.6 D and 8^D) <- R738, R741, audit run 142; Blasiok et al. 2107.10797 and Becker et al. 2412.10842 (cited)
 - Round 1703: R743 (level-1 part = coin-problem term; level-2 part <= M_2 L_(1,2)) <- R732, R738; WRITEUP Section 25 (R739 to R743, audit run 142 corrections)
+- Round 1704: R744 (symmetric level-2 weight grows like D^2) <- R742, R743; item 112 closed, item 113 opened

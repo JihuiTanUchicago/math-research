@@ -2084,3 +2084,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1701: F371. The D^(1/2) growth of C1508b and the readings of R736 (matching the D^(1/2) growth) and R737 (no structure exceeds about 1.1 D^(1/2)) are withdrawn: they were based on thresholds only, and square waves of the edge count (audit run 142) have degree <= D and advantage about 0.6 D rho. Lesson: symmetric functions of a count must be searched over all ANF-degree <= D tables, not thresholds.
 - Round 1702: no new F-entry; the CHHL bound 2^(3D) at level 1 is exponentially weaker than the linear behaviour seen in every computed case (R742 (iii)).
 - Round 1703: no new F-entry.
+- Round 1704: no new F-entry.

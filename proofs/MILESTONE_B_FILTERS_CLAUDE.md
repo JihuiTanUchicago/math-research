@@ -19583,3 +19583,35 @@ All 16 square waves pass; identity error 6e-17.
 1. At n = 6, k = 3 the ratio M_2/rho = 1/4 is far from its asymptotic (k/n); the data do not separate the orders.
 2. The level-2 bound uses absolute values and ignores the sign structure seen in the data.
 3. C1512 is stated with a loosely derived condition; it needs a cleaner formulation.
+
+
+## 572. Round 1704: level-2 symmetric data (R744) and item 112 summary
+
+### 572.1 Exact symmetric level-2 table (r1704_level2sym.py, N <= 64)
+| D | max L_(1,2) | per D^2 | N | maximizer |
+|---|---|---|---|---|
+| 1 | 1.0000 | 1.00 | 2 | parity of 2 variables (010) |
+| 2 | 2.6250 | 0.66 | 7 | 01100110 |
+| 3 | 2.6250 | 0.29 | 7 | 01100110 |
+| 4 | 9.2915 | 0.58 | 25 | square wave, period 8 |
+| 8 | 29.1633 (at the cap N = 63) | 0.46 | 63 | square wave, period 16 |
+
+### 572.2 Item 112 summary (rounds 1695-1704)
+| Result | Content | Audit status |
+|---|---|---|
+| R735 | fixed-degree theorem, consolidated proof file | run 142: no gap; E5 added in round 1701 |
+| R736, R737 | thresholds on matchings and overlaps | numbers reproduced (run 142); D^(1/2) reading withdrawn (F371) |
+| R738, F368 | level decomposition, first-order term, divergence of the level sum | pending |
+| R739, F369 | restriction form, junta bound | pending |
+| R740, F370 | degree-1 averaged influence, adversarial data | pending |
+| R741 | square waves maximize the averaged influence | pending |
+| R742 | first-order constant Theta(D) for symmetric polynomials (cited) | pending |
+| R743 | level split: coin-problem first order, M_2 L_(1,2) second order | pending |
+| R744 | symmetric level-2 weight about D^2 | pending |
+
+Open: C1508c (upper bound on c_D), C1509 (high levels), C1510 (averaged influence poly(2^D)), C1511 (level-1 growth O(d)), C1512 (level-2 growth O(d^2)). Next: item 113 (rounds 1705-1714).
+
+### 572.3 Referee self-criticism
+1. The D = 8 level-2 value is capped by N <= 63 and is only a lower bound.
+2. Symmetric data say nothing about general polynomials, where only 2^(3dk) is known.
+3. Item 112 did not touch C1500 (diagonal lemma); it moves to item 113.
