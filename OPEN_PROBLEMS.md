@@ -1295,6 +1295,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1721: C1512 refined (C1512b, what this project needs): L_(1,2)(Poly_(n,D)) = o(n/k) for D up to the target degree; weaker than CHLT Conjecture 6 and, for delta < 0.51, weaker than the n^(0.49) bound that would already give PRGs (Blasiok et al.), but open for D = polylog(n).
 - Round 1722: C1518 (cancellation across vertices): sum over v of T_v = S_adj satisfies abs(S_adj) = o(n/k) D for degree-D polynomials; equivalently the star-coin second derivatives T_v cannot all share a sign with magnitude near D^2/2. Together with the signed bound abs(W_2) <= D^2/2 (R762) it would give second order = o(first-order scale).
 - Round 1723: R763 settles the constant in the signed level-2 bound (2 floor(D/2)^2); C1518 (cancellation across vertices) is the remaining second-order question.
+- Round 1724: C1518 in mixture form: abs(E_K W_2(E(K))) = o(rho D) for degree-D polynomials, although each abs(W_2(E(K))) may be of order D^2; the coin problem on E(K) must be averaged over K before taking absolute values (R764).
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

@@ -20036,3 +20036,32 @@ c_2(D) = 2 floor(D/2)^2: even part reduces odd D to D - 1; V. Markov coefficient
 1. The V. Markov coefficient theorem is cited, not re-proved.
 2. The LP uses a finite grid (upper bound only up to discretization).
 3. The constant does not touch the real obstacle (C1518).
+
+
+## 592. Round 1724: mixture identity (R764) and item 114 summary
+
+### 592.1 Data (r1724_mixture.py, n = 7)
+| D | k | max abs(second) | max_K abs(W_2(E(K))) | max abs(first) | rho D |
+|---|---|---|---|---|---|
+| 2 | 3 | 0.0214 | 0.2500 | 0.0357 | 0.286 |
+| 2 | 4 | 0.1071 | 0.5000 | 0.2143 | 0.571 |
+| 3 | 3 | 0.0007 | 0.0107 | 0.0010 | 0.429 |
+| 3 | 4 | 0.0115 | 0.0427 | 0.0064 | 0.857 |
+
+### 592.2 Item 114 summary (rounds 1715-1724)
+| Result | Content | Audit status |
+|---|---|---|
+| R755, F375 | polynomial-method criterion for C1500; uniform choices fail at t >= 2 | pending |
+| R756, R757 | Rado tests: d = 3, 4 exhaustive, d = 5, 6 adversarial, no violation | pending |
+| R758, R759 | multi-count on matchings; star plus matching: closed-form vertex blocks | pending |
+| R760 | sparse quadratics: tail <= P_3 2^r | pending |
+| R761 | CHLT level-2 conjecture: status and data | pending |
+| R762, F376, R763 | signed V. Markov bounds, exact constant 2 floor(D/2)^2; per-vertex loss k | pending |
+| R764 | second-order term as E_K W_2(E(K)) | pending |
+
+Open: C1516b (span form of rank dominance), C1517 (M^2 sparse tail), C1518 (vertex or mixture cancellation), C1512b (L_(1,2) = o(n/k)). Next: item 115 (rounds 1725-1734).
+
+### 592.3 Referee self-criticism
+1. Eight random polynomials per cell; no adversarial search for aligned W_2(E(K)).
+2. n = 7 keeps rho large; the cancellation factor may change with n.
+3. Item 114 produced no new audit-confirmed result; all of R755 to R764 await audit.
