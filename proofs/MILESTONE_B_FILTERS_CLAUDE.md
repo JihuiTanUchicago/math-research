@@ -20604,3 +20604,22 @@ Level 1: off C, one arc from c in C, none back; select iff u + c not in R_2. Lev
 1. Depth-2 trees occur only 7 times, so the level-2 rule rests on few instances; deeper trees are untested.
 2. d = 6 forms are lifts of d = 5 forms; native d = 6 singular forms are still not found by hill climbing.
 3. Item 117 (d) was deferred; the second-order line (C1518c) did not advance this round.
+
+## 620. Round 1752: vertex blocks and the averaged second order for sparse polynomials (R792)
+
+### 620.1 Data (r1752_vblocks.py, exact Walsh transforms)
+| Class | n, k | max abs(Q2)/(D2^2 M_adj) | max abs(Q2)/(Dr^2 M_adj) | max T3/(D2 rho) |
+|---|---|---|---|---|
+| structured families | 6, 7; 3, 4 | 0.625 | 0.156 | 0.656 |
+| random sparse (M <= 6, degree <= 3) | 6, 7; 3, 4 | 1.000 | 0.250 | 0.500 |
+| hill climbing on abs(Q2)/(D2^2 M_adj) | 6; 3, 4 | 1.000 (adjacent-pair character) | 0.250 | - |
+
+Identity check: Delta via vertex blocks equals the edge-set sum (error at most 1.1e-16).
+
+### 620.2 Reading
+abs(Q2) <= D2^2 M_adj (constant 1) and abs(Q2) <= Dr^2 M_adj / 4 on all data; both tight for F = character of two adjacent edges. Single monomials give abs(Q2)/(D2^2 M_adj) = 1/8 (path), 1/12 (star of 3, triangle).
+
+### 620.3 Referee self-criticism
+1. n <= 7 cannot test asymptotic claims; the bound is a small-case pattern only.
+2. Only sparse f (few monomials) were searched adversarially; dense polynomials of low degree were not.
+3. The proof attempt for the depth-1 row identity of C1525t (task item 3) was not made.

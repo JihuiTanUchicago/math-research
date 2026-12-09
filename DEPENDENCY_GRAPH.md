@@ -1268,3 +1268,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1749: R789 (pendant rule S = pendants u with u + c not in R_2; 4-cycle-only forms) <- R788, R787
 - Round 1750: R790 (C1525e predicate: exact d = 4, all d = 5 data, fails at d = 6) <- R789; F388
 - Round 1751: R791 (pendant trees: uniform selection rule w + parent outside R_2, all tests through d = 6) <- R790, R789
+- Round 1752: R792 (vertex blocks and averaged second order for sparse polynomials, n = 6, 7) <- R764, R780, R781; item 117 (d)
