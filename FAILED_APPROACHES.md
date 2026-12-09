@@ -2118,3 +2118,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1735: F382. The repair rule "modify a rank-2 fibre on a shortest cycle with a shift c such that x + c lies in the image of the successor" never repairs a cyclic form (0 of 56, 0 of 55440, 0 of 200 at d = 3, 4, 5), although a repair at a rank-2 fibre on a shortest cycle exists whenever any single repair exists.
 - Round 1736: no new F-entry. Note: retargeting to x + p is not a universal repair (0 of 56 at d = 3).
 - Round 1737: F383. Global rules that give the kernel indicator [M_x z = 0] to all rank-2 fibres on cycles (rule G: 11760 of 55440 cyclic forms invertible at d = 4) or sequentially to every fibre still on a cycle (9360 of 55440) do not repair cyclic forms; the kernel indicator vanishes on its own diagonal entry and too many of them create new dependencies.
+- Round 1738: no new F-entry.

@@ -20305,3 +20305,19 @@ p -> x implies p = M_x p in im M_x; for rank 2, im M_x = {0, x, p, x + p}.
 1. The d = 5 collection limit did not apply (counter mismatch), so 720 forms were analysed instead of 200; harmless but unplanned.
 2. Only two global rules were tested.
 3. No structural explanation beyond the zero diagonal of the kernel indicator.
+
+
+## 606. Round 1738: witness method at t = 3 (R778)
+
+### 606.1 Data (r1738_witT.c)
+| d | T | forms | singular | repaired with 1 | with 2 | not within 2 |
+|---|---|---|---|---|---|---|
+| 3 | 2 | 512 | 56 | 56 | 0 | 0 |
+| 4 | 2 | 2^24 | 55440 | 52080 | 3360 | 0 |
+| 4 | 3 | 2^24 | 3233712 | 3146352 | 87360 | 0 |
+| 5 | 3 | 3177 (hill climbing) | 150 | 124 | 26 | 0 |
+
+### 606.2 Referee self-criticism
+1. d = 5, t = 3 is a small adversarial sample (150 singular forms).
+2. The repair search is existential; no selection rule at t = 3.
+3. t = 3 at d = 4 equals d - 1, already proved by R753; the new information is the uniformity of the witness method.
