@@ -105,3 +105,19 @@ Proof. Greedy: if a maximal family of disjoint transversal cliques has fewer tha
 ## Dependencies not proved here
 
 R574 (SPARSE-VDC, any degree), R622 (AFFINE-EXP-MOMENT), R640 (RANK-CODE SELECTION), Janson inequality, Chernoff bounds, the elementary small-ball bound for vectors uniform on a coordinate subspace.
+
+
+## 12. Every p in (0, 1/2] (R657, round 1615; C1477)
+
+For p < 1/2, R574 uses a q-random set S of free edges, q = 2p, and directions h uniform on S (h(e) = 0 for e not in S). In the multipartite route no graph bit enters the flattening, so every random variable used by the proof is either a direction vector (uniform on its S-coordinates), a dual vector (uniform on the S-rows or S-columns), or an S-membership bit. The changes, step by step:
+- Section 1. F is restricted to rows p1p3 in S and columns p2p4 in S; R574 gives |bias_p|^(2^d0) <= E 2^(-rank M[S,S]/2).
+- Section 3. Only the bits z_k(p3p4) with p3p4 in S are free; AFFINE-EXP-MOMENT applies to them; x and y are uniform on the S-rows and S-columns.
+- Section 4. The family private to p4 now also contains the S-bits of all edges at p4. They act on N_p4 as a row mask (p3 with p3p4 in S) and a column mask (p2 with p2p4 in S), both private to p4, of density q.
+- Section 5. The selection variables v_j(p1p4) are uniform on the S-coordinates (p1p4 in S), a private q-random subset of P1 x [d0]; RANK-CODE SELECTION (R640) applies with n = d0 #{p1 : p1p4 in S} >= d0 q m/2 (Chernoff), so no Bernoulli(p) selection occurs (R643 is not needed in this route).
+- Section 6 (a). The row (p3, k) is uniform on supp r_l meet S_p3, S_p3 = {p2 : p3p2 in S}, a q-random set private to p3 and independent of r_l; |supp r_l meet S_p3| >= q |supp r_l|/2 except exp(-c |supp r_l|) (MASKED SMALL BALL: E_S 2^(dim V - |T meet S|) bounds the probability, exact check r1615_masked.py).
+- Section 6 (c)-(d). x(., p3) is uniform on the rows p1 with p1p3 in S, a private q-random subset of A1; the column process is run for every row subset of size >= q |A1|/2 (a union over 2^m subsets inside the exp(-c m^2) bound). Columns G_l[., p2] are uniform on {p1 : mu_l(p1,p2) != 0 and p1p2 in S}; the extra private q-thinning is absorbed by Chernoff.
+- Section 7 and Sections 10-11. An apex tuple contributes only if all its apex edges are in S. Private apex edges (at p1, p2, p3, p4) give q-thinning inside each per-vertex exp(-c m) budget; the shared apex-apex edges must be in S and good, so the Janson density becomes q rho instead of rho, which changes only constants.
+- Section 8. NONDEGENERACY is a polynomial identity and is unchanged.
+- Planted case. R646 holds for every p.
+Hence, pending audit: for every fixed s >= 4 and p in (0, 1/2] there is c(s,p) > 0 with |bias_p(s-clique parity)| <= exp(-c(s,p) n^2), null and planted with k <= (1 - eps) n. The constant degrades like a power of q in each of the O(s^2) thinning steps.
+

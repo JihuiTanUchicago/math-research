@@ -17393,3 +17393,32 @@ FETCH_HEAD = 4db4bf9, unchanged. Next recheck in round 1624.
 2. C1478 evidence is exact but limited to small N and to special classes; single slices are the easiest case.
 3. Item 104 must not stack further reductions on unaudited documents; extensions to every p should be written directly into the SGEN document as a separate section.
 
+
+
+## Section 480 (round 1615, item 104 round 1/10): every p in the multipartite route (R657); SGEN Section 12
+
+Status: PENDING AUDIT.
+
+### 480.1 Statement
+For every fixed s >= 4 and p in (0, 1/2], the s-clique parity of G(n,p) has bias exp(-c(s,p) n^2), null and planted (k <= (1 - eps) n). Proof: proofs/SGEN_MULTIPARTITE_CLAUDE.md Sections 0-11 with the changes of Section 12.
+
+### 480.2 Why every p is easy here
+The multipartite flattening contains no graph bit (R647). For q = 2p < 1 the only new randomness is S-membership, and every S-bit used in a step is attached to an edge at the vertex whose private family drives that step (p4 in Sections 4-5, p3 in Section 6 (a)-(c), p2 in Section 6 (d), p1 in Section 7 (a)); it thins the relevant coordinates by a factor q, absorbed by Chernoff inside the per-vertex exp(-c m) budgets. The shared apex-apex edges must lie in S, so the Janson density is q rho. All selections are over uniform direction bits or uniform dual vectors.
+
+### 480.3 Checks (experiments/s41/r1615_masked.py)
+| Check | Cases | Failures |
+|---|---|---|
+| MASKED SMALL BALL, exhaustive over S and X | 400 (n <= 5, q = 0.3, 0.6) | 0 |
+Monte Carlo, s = 4 masked:
+| q | m = 6 | m = 10 | m = 14 |
+|---|---|---|---|
+| 1.0, rank / #S-rows | 0.94-1.0 | 0.99-1.0 | 0.995 |
+| 0.5, rank / (q m)^2 | 0.44-0.89 | 0.96 | 1.06-1.41 |
+| 0.3, rank / (q m)^2 | 0.0-0.31 | 0.22-0.44 | 0.17-0.34 |
+At q = 0.3 the flattening is very sparse at these sizes (density of order q^4).
+
+### 480.4 Referee self-criticism
+1. Section 12 lists changes rather than rewriting each step with masks; an auditor must re-run each step, in particular the union bounds of Section 6 (c) over row subsets of a q-thinned set.
+2. The constant c(s,p) degrades like q^(O(s^2)); nothing is claimed about uniformity in p.
+3. The claim now covers C1420 in full, which makes the unaudited SGEN document carry the whole weight of the line; no further use should be made of it before the audit.
+

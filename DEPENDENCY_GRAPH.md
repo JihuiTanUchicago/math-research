@@ -1131,3 +1131,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1612: R654 (details of SGEN Sections 6 (e), 7 (b)) <- R652, Janson inequality
 - Round 1613: R655 (C1478 search at N = 7, 8) <- R653; write-up Section 16
 - Round 1614: R656 (C1478 for single slices; additivity) <- R653; item 103 closed, item 104 opened
+- Round 1615: R657 (C1477, every p, multipartite) <- R651-R654, R646, R574; supersedes the p-range restriction of the bipartite s = 6 result (R645) in the multipartite route

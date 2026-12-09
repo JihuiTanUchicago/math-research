@@ -3873,3 +3873,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1613 (topic check): item 103 (e). The write-up now covers the multipartite route to every s at p = 1/2 and the reduction of the cubic case to C1478 (Section 16); C1478 has survived exact searches up to N = 8, so a proof attempt (entropy or Shearer type) is the natural next cubic task in item 104.
 
 - Round 1614 (topic check): item 103 closed with a claimed exp(-c_s n^2) bound for every fixed s at p = 1/2 (multipartite route, proof document written and repaired) and the cubic case reduced to C1478, now verified exhaustively for single-slice forms. Item 104 targets every p (C1477), a proof of C1478, and audit support for the four proof documents.
+
+- Round 1615 (topic check): item 104 (a). The multipartite route needs no graph randomness, so the passage to every p is only a matter of private S-masks (SGEN Section 12, R657); the Claude line now claims C1420 in full, pending audit, and the right use of the remaining rounds is audit support and the cubic inequality C1478 rather than new reductions.

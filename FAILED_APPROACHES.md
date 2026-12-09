@@ -1981,3 +1981,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1613: no new failed approach.
 
 - Round 1614: no new failed approach.
+
+- Round 1615: no new failed approach; at q = 0.3 the masked s = 4 Monte Carlo is too sparse (entry density about q^4) to show the m^2 scaling at m <= 14, recorded as data only (as F333).
