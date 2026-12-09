@@ -17495,3 +17495,28 @@ Layer L1 of SGEN 13.1 is the intersection of E_Jan (Janson on marked edges) and 
 2. E_J is stated uniformly over 2^(O(m)) later data; the exponent of that count (it involves the sizes of the beta-, gamma-, delta-blocks at one vertex, O(s d0 m) bits) must stay below the c m^2 of the row process, which holds for fixed s.
 3. With no known gap left, further self-review has diminishing returns; the document needs an independent reader.
 
+
+
+## Section 484 (round 1619, item 104 round 5/10): C1478 for two slices (R661)
+
+Status: PENDING AUDIT.
+
+### 484.1 Pencil formula
+2^(-a(S)) = E over z in F2^S of 2^(-rank M_z[S,S]), M_z = sum over g of z_g M_g (Fourier over the conditions T(x,y,e_g) = 0). For two slices M, N at c, c1: (1 + 2^(-rk M) + 2^(-rk N) + 2^(-rk(M+N)))/4 when both c, c1 are kept.
+
+### 484.2 Computations (experiments/s41/r1619_pencil.py)
+| Class | Cases | max ratio | violations |
+|---|---|---|---|
+| closed form vs enumeration | 150 | n/a | 0 failures |
+| all pairs of 3 x 3 slices, c, c1 outside | 262143 | 3.000 | 0 |
+| random 4 x 4 pairs, outside | 20000 | 2.457 | 0 |
+| random two slices, c, c1 inside (N = 4, 5) | 300 | 2.620 | 0 |
+
+### 484.3 Why the R659 proof does not transfer
+Deleting c leaves the slice N, so the loss at c is a(S) - a_N(S) rather than a(S); and the losses at other coordinates average pencil members with different coloop sets. A proof needs to combine the single-slice bounds of R659 over the pencil.
+
+### 484.4 Referee self-criticism
+1. Exhaustive verification at 3 x 3 is a small range; 4 x 4 pairs were sampled, not enumerated.
+2. The maximum 3 at 3 x 3 is attained by forms that are single monomials or reduce to single slices; no genuinely two-slice form came close, which supports C1478 but gives no hint for the equality structure of pencils.
+3. No proof progress beyond the single-slice case this round.
+

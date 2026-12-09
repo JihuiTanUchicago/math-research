@@ -3881,3 +3881,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1617 (topic check): item 104 (b). The cubic derivative conjecture C1478 is now proved for single-slice forms, with its two equality cases identified; this is the first proved nontrivial class and suggests a pencil-coloop argument for general forms.
 
 - Round 1618 (topic check): item 104 (c). The last self-identified soft spot of the general-s document is closed (R660), so the document now has no known gap; the remaining rounds of item 104 go to the cubic inequality C1478 beyond single slices and to the write-up.
+
+- Round 1619 (topic check): item 104 (b). C1478 holds in every exhaustive test including all two-slice forms on 3 x 3 slices; the single-slice proof does not extend directly, so the next step is a pencil-combination argument.

@@ -1989,3 +1989,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1617: the naive count (at most r coordinates with double drop and r more with single drop) is too weak at r = 2 (it gives 1.88 > 2 f(2) = 1.36); the repair is that a double drop forces the coordinate to be a common row and column coloop, which reduces the number of single drops.
 
 - Round 1618: no new failed approach (13.6 was a misreading of the marking step as a conditioning).
+
+- Round 1619: the coloop proof of R659 does not transfer to two slices as it stands: the deletion of a z-coordinate c leaves the other slice, so its loss is not a(S), and the losses at x/y-coordinates are averages over pencil members with different coloop sets; a combination argument over the pencil is needed.
