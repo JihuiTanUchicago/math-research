@@ -18333,3 +18333,27 @@ Degree-2 phases: high rank M by R690 (iv) and R685 (k = 2) with a nonsingular-mi
 1. The decomposition of a symmetric F2 matrix into w w^T and hyperbolic pieces is used without a written proof (standard, but should be stated with the count).
 2. The Fourier weight 4^(rank A) combined with o(1) bounds is qualitative.
 3. Mixed families and the energy-increment step remain the real content of the degree-4 case.
+
+
+## 517. Round 1652: mixed non-classical cubic phases (R693, C1490)
+
+### 517.1 Third derivative
+For F = e(C/2 + Q/4 + L/8): Delta^3 F = (-1)^(T_C + T_Q + T_L), T_L(h,g,k) = sum_e (c_e mod 2) h_e g_e k_e. Exact check: 10 random F, all h, g, k, x, 0 failures.
+
+### 517.2 Large-rank side
+Coupling and planting restrict T_F; R679 and R682, R683 give advantage <= eps + o(1) for arank(T_F) >= A(eps).
+
+| check (r1652_mixed.py, 24 s) | failures |
+|---|---|
+| third derivative identity | 0 |
+| abs(E F)^8 <= bias(T_F) | 0 |
+| p-biased chain, p in {1/4, 1/2} | 0 |
+| planting restricts T_F | 0 |
+
+### 517.3 What remains for degree 4 (C1490)
+(a) non-classical inverse theorems for U3 and U4 over F2 (Tao-Ziegler); (b) non-classical bias-implies-low-rank in degrees 3 and 4 over F2. With them: quartic with bounded 4-linear arank, then correlation with a degree-3 phase, then a bounded decomposition into degree-3 phases, each handled by 517.2 or, at bounded rank, again by (a), (b) in degree 3, ending in degree-2 phases (R692).
+
+### 517.4 Referee self-criticism
+1. C1490 (b) is not confirmed in the literature by this round; if it fails, the degree-4 case needs another argument.
+2. The Fourier expansions produce weights exponential in the number of phases; everything is qualitative.
+3. The plan for this round contained a mistake (U4 of a degree-3 phase is trivial), corrected in 517.1.

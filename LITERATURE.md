@@ -1168,3 +1168,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1649: no new references.
 - Round 1650: hypotheses of the external theorems as stated in the sources (for audit run 135): Draisma-Karam, any field, subtensor = entry restriction to a product of index sets; Lampert, any finite field F_q; Milicevic, finite fields F_q.
 - Round 1651: no new references.
+- Round 1652: bias implies low rank for classical polynomials over every fixed prime field, F2 included: Green-Tao (d < p) and Kaufman-Lovett (all d); quoted in the search results of this round as Theorem 3.15 of arXiv 2605.00995 (a 2026 paper, statement only). A non-classical version over F2 was not located in this search.
