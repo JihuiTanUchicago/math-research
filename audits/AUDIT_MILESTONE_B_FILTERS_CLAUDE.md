@@ -5795,3 +5795,47 @@ Findings: R697 (i): OK (reproduced). R697 (ii): NOT reproduced (slice rank class
 of summands); the class sizes sum to 16384, which is consistent. Remarks: the 4 missing dimensions are the diagonal
 entries; family (d) alone spans everything at N = 4.
 Verdict: R697 (i): second AI audit: no gap found. R697 (ii): not audited. Not an independent human review.
+
+## Audit pass of 2026-12-09 (run 137): Sections 522 (R698) and 525 (R701)
+
+Audited commit of the proof file: 46cb024. Scope: Sections 522 and 525 and the registry rows R698, R701 read
+completely (the proofs are in the rows). Citations not opened (no web access in this run).
+
+R698 (i) balanced is basis-free; T_(F o A) = T_F o A. OK. Rederived by hand (off-diagonal terms of T(x,x,y)
+cancel in pairs over F2); 300 random symmetric forms at N = 4 (86 balanced), all x, y: 0 failures.
+
+R698 (ii) INTEGRATION LEMMA. OK. Steps checked: (1) srk <= r gives X, Y, Z with total codimension <= r and
+T = 0 on X x Y x Z, hence on V^3, V the intersection; only the vanishing subspace is used, so non-symmetric slice
+pieces are harmless. (2) In coordinates (u, v), V = {u = 0}, all entries of T' = T o A with indices in v vanish, so
+every monomial of the R696 phase F0 (C: distinct triples, Q_ef = T'[e][e][f], L_e = T'[e][e][e]) meets u. (3) F0 is
+a function of u, l_ab(v) mod 2, q_a(v) mod 2, W_a(v) mod 4: m = s + C(s,2) + 2s <= r + C(r,2) + 2r blocks, at
+most 2^(s + C(s,2) + s) 4^s joint values. (4) F o A / F0 has trivial third difference and value 1 at 0, hence is
+e(R) with R of degree <= 2; composing back with A^(-1) keeps the degrees. Test from scratch: phases built in
+hidden adapted coordinates (arbitrary degree-2 part), composed with a random invertible map; the auditor's code
+sees only the value table, computes T_F, checks T_F = 0 on V^3, picks its own random basis of V and complement,
+and runs (2) to (4).
+
+R698 (iii). Conditional on R693 (bias(T_P) >= delta^8) and on the cited bound srk <= 5 ark + 4 log_q(ark + 1) + 29
+(Lampert, Discrete Analysis 2025; recorded in LITERATURE.md, round 1643; NOT opened by the auditor). Given both,
+the deduction is immediate from (ii). Correction to R697 (period 4 in W): OK.
+
+R701. OK. Gowers-Hoelder exponent 16/5 at k = 4 is standard; the example shows only that small U4 norm does not
+bound the planted advantage, which is all that is claimed.
+
+Command: python3 audits/scripts/audit_r1657_r1661.py (43 s). Output, parts A and D:
+
+    == A. R698 ==
+    (i) balanced iff T(x,x,y)=T(y,y,x): 300 random symmetric forms (86 balanced), failures 0
+    (ii) N = 6, codim 1: 8 phases, all steps hold: True; fibres of the block map: [8, 12, 14, 16] of 64 points; m = 3
+    (ii) N = 6, codim 2: 8 phases, all steps hold: True; fibres of the block map: [48, 56, 60, 64] of 64 points; m = 7
+    (ii) N = 6, codim 3: 8 phases, all steps hold: True; fibres of the block map: [48, 64] of 64 points; m = 12
+    correction to R697: W/8 + C(W,2)/4 + C(W,3)/2 has period 4 in W (W < 64): True | values on W = 0..3: [0, 1, 4, 5]
+    == D. R701 ==
+    Gowers-Hoelder ||1_A||_U4^16 <= dens^5: 24 random sets (N = 3, 4), failures 0; equality for the 2 singletons; recursive U4 formula against the 16-point definition (N = 3): True
+    n = 6, k = 4: graphs with a k-clique 5142 of 32768, rho = 0.15692, rho^(5/16) = 0.5606, (1 - rho)/2 = 0.4215
+    n = 6, k = 5: graphs with a k-clique 172 of 32768, rho = 0.00525, rho^(5/16) = 0.1939, (1 - rho)/2 = 0.4974
+
+Weakness of the test: at N = 6 with codim 2, 3 the block map is nearly injective, so 'F0 is a function of the
+blocks' is tested sharply only for codim 1; the step is true by inspection of the monomials.
+Verdict: R698 (i), (ii): second AI audit: no gap found. R698 (iii): no gap found in the deduction; conditional on a
+citation not opened. R701: second AI audit: no gap found. Not an independent human review.

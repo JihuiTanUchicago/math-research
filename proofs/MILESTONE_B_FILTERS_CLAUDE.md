@@ -18496,6 +18496,9 @@ abs(E e(P)) >= delta implies arank(T_P) <= 8 log2(1/delta), srk <= 5 arank + O(l
 3. Degree 4 needs a different argument, since partition rank does not give a vanishing subspace.
 
 
+[Auditor note, run 137 (2026-12-09): Section 522 (R698) second AI audit: no gap found. (i) rederived: over F2 the off-diagonal terms of T(x,x,y) cancel in pairs, so T(x,x,y) = sum x_a y_c T[a][a][c], and equality with T(y,y,x) for all x, y is T[a][a][c] = T[c][c][a]. (ii) rederived step by step: T = 0 on V^3 with codim V <= srk; in adapted coordinates every entry of T' with all indices in v vanishes, so the R696 phase F0 is a function of u, l_ab(v) mod 2, q_a(v) mod 2, W_a(v) mod 4, m = s + C(s,2) + 2s blocks with at most 2^(s + C(s,2) + s) 4^s joint values; F o A / F0 has trivial third difference and equals 1 at 0, hence is e(R), R of degree <= 2. Procedure run from scratch on 24 phases (N = 6, codim 1, 2, 3) whose form vanishes on a non-coordinate subspace, with a basis chosen independently of the construction: 0 failures (for codim 2, 3 the block map is almost injective at N = 6, so only codim 1 tests the 'function of the blocks' step sharply: 8 to 16 fibres on 64 points). Period 4 of W/8 + C(W,2)/4 + C(W,3)/2 confirmed. NOT checked: the citation in (iii) (Lampert, Discrete Analysis 2025, srk <= 5 ark + 4 log_q(ark + 1) + 29 for every finite field) was not opened; (iii) is conditional on it and on R693. Script audits/scripts/audit_r1657_r1661.py (part A).]
+
+
 ## 523. Round 1658: audit run 136; quartic realization; reduction of degree 4 (R699, C1492)
 
 ### 523.1 Audit run 136
@@ -18554,6 +18557,9 @@ Gowers-Hoelder checked on 10 random sets (N = 3, 4): 0 failures, equality for si
 1. The counterexample is not a low-degree polynomial, so it does not contradict C1373; it only rules out the bypass.
 2. A refined bypass with error small in a planted-sensitive norm was not explored.
 3. Option 1 (pair-piece structure) was not advanced this round.
+
+
+[Auditor note, run 137 (2026-12-09): Section 525 (R701) second AI audit: no gap found. ||f||_(U4) <= ||f||_(L^(16/5)) is the standard Gowers-Hoelder bound (exponent 2^k/(k+1) at k = 4); for an indicator it reads ||1_A||_(U4)^16 <= dens(A)^5: 0 failures on 24 random sets (N = 3, 4), equality for singletons. Enumeration at n = 6: 5142 (k = 4) and 172 (k = 5) of 32768 graphs contain a clique; rho, the bound and (1 - rho)/2 as in the table. The conclusion drawn is only that this particular bypass fails, which is what the example shows. Script audits/scripts/audit_r1657_r1661.py (part D).]
 
 
 ## 526. Round 1661: pair integration lemma (R702)
