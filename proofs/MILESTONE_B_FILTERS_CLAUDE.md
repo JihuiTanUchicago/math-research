@@ -16947,6 +16947,8 @@ Computation: rank of random m/8 x m/8 Bernoulli(1/2) blocks (input of (a)): mean
 2. The constants (beta = 0.07, gamma, R, c) are only checked for consistency at p = 1/2; for p < 1/2 the RANK-CODE SELECTION step with Bernoulli(p) masks needs beta < p, which conflicts with beta > 2/31 for small p (C1470).
 3. The whole s = 6 argument now spans R634-R642 across nine rounds; it needs to be written as one document (as for s = 4 and s = 5) before it can be audited.
 
+[Auditor note, 2026-12-09, run 130 (second AI audit), Sections 462 to 464: 462.1, 463.1 to 463.3, 464.2 to 464.5 rederived; no gap found as conditional statements. Three MINOR points, written out in the Auditor revision of proofs/S6_CHAIN_CLAUDE.md: (i) 464.4 'zero rows (columns) of every T^x0 entry' holds only for the cofactors with k = 0, so 462.2 must be applied to the rows (b,0) of L_g (as 463.3 does); (ii) 463.3 needs rank Gamma_b >= 3 rho m while 464.5 (e) gives R/24, so rho <= R/(72 m); (iii) in 464.4 the sets Delta1 live in 'D1 and delta', not D1 (the author's F334). 462.2 as stated (Delta in C, 'beta small' for every p) is superseded by Section 7.2 and Section 10 of that file. Tables 462.3, 463.4 not reproduced.]
+
 
 
 ## Section 465 (round 1600, item 102 round 6/10): S6 proof document; F334; SHARP RANK-CODE SELECTION (R643)
