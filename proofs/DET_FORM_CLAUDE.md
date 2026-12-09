@@ -76,3 +76,16 @@ with A_tau the d0 - 4 apex rows. This is MULTIPARTITE-FLAT (R647). Nothing else 
 | 4 | 2 | 4 | 96 | 0 |
 | 5 | 2 | 8 | 32 | 0 |
 | 6 | 1 | 13 | 6 | 0 |
+
+
+## Auditor revision (second AI audit, run 133, 2026-12-09)
+
+Scope: the whole file (Sections 1 to 6, R675 and R676) at blob 22ec82c011. No statement was changed or deleted. Verdict: second AI audit: no gap found in Lemma DET-FORM (Sections 1, 2) and in the derivation of MULTIPARTITE-FLAT (Section 6). Not PROVEN: AI audit only. Three clarifications (MINOR; they complete the interface with SGEN_MULTIPARTITE_CLAUDE.md Section 0 and SPARSE_VDC_CLAUDE.md, which Section 6 states in a narrower setting than those documents use):
+
+D1 (the setting of Section 6 is narrower than SGEN Section 0). SGEN conditions on 'everything else': the edges inside parts, the edges at the n1 - s m leftover vertices outside the parts, and in the planted case every edge meeting K. Section 6.1 only treats s-sets inside P1 u ... u Ps. The general statement is the same and has the same proof: an s-set X with n_i vertices in P_i and n_0 >= 0 vertices outside the parts (leftover or in K) has exactly C(s - n_0, 2) - sum C(n_i, 2) free edges, all its other edges being constants, so its monomial has degree D iff n_0 = 0 and every n_i = 1. Hence the degree-D monomials of the conditioned polynomial are exactly the transversals, each with coefficient 1, whatever the conditioned values are. (Tested with leftover vertices and a planted K: T2 of audits/scripts/audit_det_form.py.)
+
+D2 (S-masks, p < 1/2). SPARSE-VDC uses M[S, S] for directions h_j supported in S, and derivatives of P rather than of the restriction P_S. For e, f in S the two agree: in the formula of Section 1 a monomial m with a variable i outside S has the zero row h(i) = 0 in its (D - 2) x (D - 2) matrix (D >= 3), so its determinant vanishes; for D = 2 there are no rows and no directions, and the entry is the coefficient of z_e z_f itself. So F[(p1p3), (p2p4)] at p < 1/2 is the sum over the tau all of whose d0 other edges lie in S, which is how SGEN Section 12 reads it.
+
+D3 (Section 3, wording). 'The top free degree D is attained by the monomials of the cliques whose free edges number D' is a tautology as written; what is used is D1 (multipartite) and, for the bipartite chains S4/S5/S6, the corresponding count audited in those files. The lemma itself needs no such input: it holds for every polynomial of degree <= D, and for dependent directions it gives quadratic part 0 (tested).
+
+Tests: audits/scripts/audit_det_form.py (3 s). T1: the lemma with n = D + 3 variables, D = 2..6, full normal form of g (degree <= 2 and every quadratic coefficient; zero, repeated and dependent directions included): 18520 checks, 0 failures. T2: the flattening against the clique parity itself with unequal parts, leftover vertices and a planted K, s = 4, 5, and s = 6 with four tau per entry: 77 entries, 0 mismatches. T3: negative control (one tau dropped): 6 of 24 entries disagree, so T2 is sensitive.

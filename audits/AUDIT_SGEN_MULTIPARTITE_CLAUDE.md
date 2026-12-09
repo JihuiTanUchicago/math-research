@@ -121,3 +121,46 @@ dependencies R574 (general degree), R622, R640, R646.
 1. R574 (SPARSE-VDC) in general degree: the document of round 1627 (R668) is the next thing to audit; every s depends on it.
 2. A full write-out of GENERAL NRP (R5) with explicit constants by the author, then re-audit of that text.
 3. Section 12 at p < 1/2 once more, end to end, with R6 and R7 (the thresholds 'm/2' appear in several places).
+
+
+## Audit pass 3: run 133, 2026-12-09
+
+Audited: Section 18 (R671, round 1630: GENERAL NRP with explicit constants; the author's answer to item 2 of the
+run 132 list) at commit f1524b3, blob 5b3d6b255a before the auditor revision; with MILESTONE_B Section 495.
+
+### Findings
+
+| Step | Claim | Finding |
+|---|---|---|
+| 18.2 | split of pair rows at depth j; f_j = 2 j + 1; D_j = d0^(f_j) | OK (f_j = 2 j + 1 for every j <= d - 1; restriction 'j <= d - 2' unnecessary) |
+| 18.3 | GNRP(j), failure exp(-x_j m^2/4) | statement OK; MINOR: the failure constant is not what 18.4 derives (factor g missing; 1/4 unreachable). Correct: exp(-x_j g m^2/16), m large (R9) |
+| 18.4 | base; x_(d-1) = min(q a_s/6, g/8) | OK for the rank constant (3 x <= q a_s/2; x <= g/8 gives g m/4 - x m >= g m/8). MINOR: 'charged to v_(d-1)' needs the count of failing rows (R10) |
+| 18.5 | step; H(3 c') <= x/(2 D), 3 c' <= g/2; x_j = min(q c'_j/2, g/8) | OK. R1 is applied with target dimension D_(j+1) (the true target, forms in the other free rows, has dimension d0^(f_(j+1) - 1): conservative). Lemma B: P(image vanishes on Z) = 2^(-stacked rank). Union binom(m, 3 c' m) <= 2^(H(3c') m) needs 3 c' <= 1/2: holds |
+| 18.6 | closed bound for the constant | arithmetic OK (script). MINOR: it bounds x_1, not the Theorem's c_s; 'quasi-polynomially small in s' is wrong wording (it is exp(-Theta(s^2 log s))) (R11) |
+
+No GAP, no ERROR. Three MINOR, repaired in the proof file (Auditor revision of run 133, R9 to R11).
+Not verified: the values of a_s and g (never computed in the file); the Theorem's final constant.
+
+### Tests
+
+    $ python3 audits/scripts/audit_sgen_gnrp_constants.py     (1 s)
+    C1  s, q, log2(1/x_1) from the recursion, bound of 18.6, ratio
+        6 1 4.0 39.48 0.101
+        7 1 33.86 116.88 0.29
+        8 1 79.32 245.22 0.323
+        10 1 220.41 679.5 0.324
+        14 1 724.06 2376.27 0.305
+        14 0.01 784.11 2495.86 0.314
+    C1  maximum ratio 0.348 (bound holds iff <= 1)
+    C2  natural-log exponents per m^2: Lemma A gives x*g*ln2/8 = 0.0433 x at g = 1/2; 18.3 claims x/4 = 0.25 x
+    C3  True
+(excerpt; s = 6..14, q in {1, 1/2, 1/10, 1/100})
+
+### Verdict
+
+Section 18: second AI audit: no gap found (constants as in R9 to R11).
+
+### What a later pass should look at
+
+1. Section 12 at p < 1/2 end to end with R6, R7 and D2 of DET_FORM_CLAUDE.md (still not done as one pass).
+2. Values of a_s and g as functions of s and q, if an explicit c_s is ever claimed for the Theorem.
