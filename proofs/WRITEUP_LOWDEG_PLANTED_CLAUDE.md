@@ -396,3 +396,18 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 
 17.4 Open: the audit of proofs/SGEN_MULTIPARTITE_CLAUDE.md; (I1) and (I2) for C1478; C1471.
 
+
+
+## 18. Every clique size passes the AI audit; explicit constants; the cubic program after the witness routes (rounds 1625-1632; R666-R673) [PA]
+
+Proofs: proofs/SGEN_MULTIPARTITE_CLAUDE.md Sections 15-18, proofs/SPARSE_VDC_CLAUDE.md, proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 489-497. Audit status is stated per item; everything not marked as audited is PENDING AUDIT.
+
+18.1 The general-s theorem and its audit history. Audit run 131 found the s <= 6 part of the multipartite route correct (constants repaired, R1 to R4) and an open gap for s >= 7: the induction of Section 10 (i) / 14 was not written (F345). The answer had two steps. R666 (s = 7) peels one extra apex part by a two-level row process (Lemma B in the block private to the outer vertex, then Lemma A). R667 (the NESTED ROW PROCESS) does every depth by induction, using GENERAL NONVANISHING: det[A; chi] is a nonzero polynomial in a set of rows iff the remaining rows and chi are independent on C. Audit run 132 found no gap in either, after four MINOR repairs: R5 (the general statement with frozen ancestors), R6 (row sets of size (1 - g/2) m), R7 (S-masks of pair edges at p < 1/2), R8 (nested typicality via the finitely many subspaces of F2^C). The same run audited SPARSE-VDC in general degree (R668) with no gap found. Status: C1420 (low-degree indistinguishability of the s-clique parity, every fixed s >= 4, every p in (0, 1/2], null and planted) has passed an AI audit at every step written in these documents, conditional on R622, R640, R646 and DET-FORM R633 in general degree.
+
+18.2 Explicit constants (R671, pending audit). Writing GENERAL NRP out gives x_(d-1) = min(q a_s/6, g/8), x_j = min(q c_j/2, g/8) with H(3 c_j) <= x_(j+1)/(2 d0^(2j+3)), hence
+  log2(1/c_s) <= 4 (s-5)^2 log2 d0 + 2 (s-5) log2(1/q) + 8 (s-5) log2 s + 4   (a_s = g = 1/2).
+The constant is positive for each fixed s and quasi-polynomially small in s; this matters only if s must grow with the instance.
+
+18.3 The cubic program (pending audit). R669: C1478 holds on 1871 symmetric cubic forms up to N = 7; through the linear equivalence of analytic and slice rank for trilinear forms (Adiprasito-Kazhdan-Ziegler, Cohen-Moshkovitz, Lampert), C1458 is equivalent up to constants to the slice-rank inheritance C1480 under q-random coordinate restriction. Three witness routes were tested and closed: induced disjoint witnesses do not exist for dense forms (F347, N = 4), counts of rank-certifying minors can be 1 at slice rank 3 (F348), and disjoint witnesses always exist (nw >= srk/9, R673) but do not certify the slice rank of the restriction (F349: the all-ones tensor has 5 disjoint witnesses and slice rank 1). C1480 itself holds exactly at N = 4 and N = 5 with constant about 0.6 to 0.7 (R672, R673) and at N = 6 as recorded in R674.
+
+18.4 Open: DET-FORM R633 in general degree and R622, R640, R646 (unaudited dependencies of C1420); C1478 in general ((I1) open); C1480 (an algebraic route through the Lampert decomposition inside T_S is the next attempt); the growth of c_s in s.

@@ -17858,3 +17858,26 @@ F349: disjoint witnesses exist but do not certify the slice rank of the restrict
 1. Item 105 (c) spent four rounds on witness routes that the all-ones tensor could have excluded at once.
 2. N = 5 is still small; the constant may decay with N.
 3. The proposed algebraic route (Lampert decomposition inside T_S) is not yet formulated precisely.
+
+
+## 498. Round 1633: write-up Section 18 and C1480 at N = 6 (R674)
+
+### 498.1 Write-up
+proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md Section 18 summarizes rounds 1625 to 1632 with per-item audit status.
+
+### 498.2 Computation (experiments/s41/r1633_srk6.py, 4 minutes in the background)
+
+| form | srk | chat(1/2) | chat(1/3) |
+|---|---|---|---|
+| random, density 0.05 | 5 | 1.540 | 2.603 |
+| random, density 0.1 | 5 | 1.403 | 1.990 |
+| random, density 0.2 | 6 | 2.180 | 3.769 |
+| random, density 0.4 | 6 | 2.821 | 5.363 |
+| diagonal | 6 | 3.320 | 7.102 |
+
+srk(T) <= srk(T_S) + 3 (6 - abs S): 0 violations.
+
+### 498.3 Referee self-criticism
+1. Five forms at N = 6 are a very small sample; sparse forms, which give the smallest constants, took 200 s each and were not sampled further.
+2. No structured worst cases (sums of overlapping monomials as in N = 5) were tried at N = 6.
+3. The write-up repeats statements whose audit is only by an AI auditor; that is stated but not otherwise qualified.
