@@ -20196,3 +20196,21 @@ N_t <= 2^(L_t); im M_x cap im M_y = 0 implies B(x,y) = 0; capacity alone admits 
 1. The corollary N_t <= 2^(L_t) is weak and was not compared quantitatively with the binomial target.
 2. The d = 5 sample is small.
 3. C1520 is a reformulation; its t = 2 case is not proved.
+
+
+## 600. Round 1732: the arc graph of rank-<=2 fibres (R772), F381
+
+### 600.1 Lemma
+Unit diagonal, no opposite arcs; acyclic G gives unitriangular N, hence C1500 at t = 2.
+
+### 600.2 Data (r1732_graph.c)
+| d | forms | G cyclic | N singular | singular without cycle | opposite arcs |
+|---|---|---|---|---|---|
+| 3 | 512 | 56 | 56 | 0 | 0 |
+| 4 | 2^24 | 55440 | 55440 | 0 | 0 |
+| 5 | 18000 (hill climbing) | 1 | 1 | 0 | 0 |
+
+### 600.3 Referee self-criticism
+1. "Cyclic iff singular" is observed, not proved (acyclic implies invertible is proved; the converse is data).
+2. The 45360 figure in (iii) is the difference of two counts (55440 - 10080), assuming the R755 dependent forms are among the cyclic ones; not checked form by form.
+3. The d = 5 hill climbing did not target cycles.

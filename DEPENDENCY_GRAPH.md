@@ -1248,3 +1248,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1729: R769 (C1519b true for d <= 4, false for d = 5, 6; C1519 survives), F379 <- R768
 - Round 1730: R770 (row-space capacity lemma: x with row space inside V form a subspace of dimension <= dim V; C1519c proved) <- R752, R768
 - Round 1731: R771 (capacity corollary, image-intersection lemma), F380 (capacity alone insufficient) <- R770, R752
+- Round 1732: R772 (arc graph: acyclic implies C1500 at t = 2; cycles exactly when N is singular in the data), F381 <- R755, R771
