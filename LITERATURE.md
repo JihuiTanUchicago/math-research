@@ -1158,3 +1158,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1639: no new references.
 - Round 1640: A. Samorodnitsky, Low-degree tests at large distances, STOC 2007 (arXiv math/0604353): inverse theorem for the U3 norm of Boolean functions on F2^n (large U3 norm implies correlation with a quadratic phase); used with Kaufman-Lovett (FOCS 2008, already cited) in R681.
 - Round 1641: no new references.
+- Round 1642: J. Draisma and T. Karam, On subtensors of high partition rank, arXiv 2303.03485 (2023): polynomial F_d, G_d such that partition rank at least G_d(r) gives an F_d(r) x ... x F_d(r) subtensor of partition rank at least r, over any field. Also T. Karam, High-rank subtensors of high-rank tensors, arXiv 2207.08030. Used in R683.

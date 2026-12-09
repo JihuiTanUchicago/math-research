@@ -18076,3 +18076,27 @@ Checks: bias identity (n = 5) and the per-K one-mode removal inequality averaged
 1. At n <= 6 the clique is a large fraction of the vertices, so the observed losses say nothing about k = n^delta.
 2. The obstacle (row bases depending on K in the second mode) may be essential: C1484 averaged over the planted clique resembles a detection question for a rank statistic.
 3. The one-mode bound uses a vertex-product proxy for K; the coupling to a uniform k-set is stated, not written out.
+
+
+## 507. Round 1642: the planted middle regime by a bounded kernel (R683); the cubic case of C1373
+
+### 507.1 Kernel argument
+Fix eps; r0 with 2^(-r0/C0) <= eps; A = G(r0) (Draisma-Karam). If arank(T) >= A then srk(T) >= A and T has a subtensor T[X1, Y1, Z1] of size F(r0)^3 with srk >= r0; R = X1 u Y1 u Z1 has bounded size and arank(T_R) >= r0/C0. If E(K) misses R, bias(T; U_K^3) <= bias(T; R^3) <= eps. P(E(K) meets R) <= abs(R) C(k,2)/C(n,2) = O(k^2/n^2). Hence E_K bias(T; U_K^3) <= eps + o(1), and by R682 (i) the planted bias is small for every T with arank(T) >= A.
+
+### 507.2 The cubic case of C1373 (pending audit)
+
+| regime | argument |
+|---|---|
+| arank(T) >= A, null | R679, R680 with audited R623 (i) |
+| arank(T) >= A, planted | R682 (i) and R683 |
+| arank(T) < A | R681 (Samorodnitsky, Kaufman-Lovett) gives bounded r3, then audited LOW-R3 |
+
+External theorems used: Samorodnitsky (STOC 2007), Kaufman-Lovett (FOCS 2008), Draisma-Karam (2023), and the linear comparison srk <= C0 arank (Adiprasito-Kazhdan-Ziegler, Cohen-Moshkovitz, Lampert).
+
+### 507.3 Exact check (experiments/s41/r1642_kernel.py, 70 s)
+E_K bias(T; U_K^3) <= bias(T; R^3) + P(E(K) meets R) for the best R with abs(R) = 3, 4; n = 5, 6; k = 2, 3; all K: 0 failures (loose at these sizes, as expected).
+
+### 507.4 Referee self-criticism
+1. The result is qualitative; with the external constants, A(eps) and the subtensor size are enormous, so no numerical consequence follows.
+2. Four external theorems are cited from their statements; their exact hypotheses (field, order, symmetric versus general tensors) should be checked by the audit.
+3. Only degree 3 is covered; C1373 is about degree up to n^(c delta).
