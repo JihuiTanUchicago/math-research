@@ -19416,3 +19416,23 @@ Closed form checked by brute force at n = 6, k = 3, m = 3: 0 mismatches.
 1. Only matchings and symmetric functions were used; non-symmetric or overlapping edge sets may do better.
 2. m was capped at 64; the D^(1/2) trend is extrapolated from D <= 32.
 3. Units: 0/1 outputs give half the plus-minus one advantage; the table uses 0/1 units, the registry also states the plus-minus one values.
+
+
+## 565. Round 1697: overlapping edge sets (R737)
+
+| D | matching (R736) | star | clique edges | triangle count |
+|---|---|---|---|---|
+| 1 | 0.500 | 0.500 | 0.500 | 0 |
+| 2 | 0.750 | 0.750 | 0.750 | 0 |
+| 3 | 0.750 | 0.750 | 0.750 | 0.376 |
+| 4 | 1.094 | 1.094 | 0.938 | 0.376 |
+| 8 | 1.571 | 1.571 | 1.571 | 0.845 |
+| 16 | 2.239 | 2.239 | 2.093 | 1.405 |
+| 32 | 3.179 | 3.179 | 2.972 | 1.405 |
+
+(n = 10^4, k = 16; n = 10^3 agrees to three decimals.) Law checks at n = 7, k = 3: exact match for the star (m = 4) and K_4.
+
+### 565.1 Referee self-criticism
+1. Triangle counts were limited to r <= 6 (15 edges).
+2. Mixed candidates (thresholds of thresholds, parities of thresholds) were not tested.
+3. The upper bound is untouched.
