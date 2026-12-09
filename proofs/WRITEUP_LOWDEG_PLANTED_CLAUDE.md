@@ -451,3 +451,30 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 20.5 Mixed non-classical cubic phases (R693, R694). F = e(C/2 + Q/4 + L/8) has third derivative (-1)^(T_C + T_Q + T_L), T_L diagonal; the large-rank side follows as for cubics; end-to-end exact check at K_5 (R694).
 
 20.6 What remains for degree 4: C1490. (a) Inverse theorems for U3 and U4 over F2 for bounded functions, with non-classical phases (Tao-Ziegler, low characteristic). (b) A biased non-classical polynomial of degree 3 or 4 over F2 is a function of boundedly many non-classical polynomials of lower degree. Classical bias-implies-low-rank over F2 is Kaufman-Lovett; an equidistribution theorem for high-rank non-classical polynomials is in Bhattacharyya-Fischer-Hatami-Hatami-Lovett (arXiv 1212.3849), whose main results are stated for F_p with p > 2 in the abstract; a version covering F2 was not located.
+
+
+## 21. Degree 4: realization, integration of pieces, and the remaining decomposition (rounds 1654-1663; R695-R704) [PA]
+
+21.1 Large-rank side (R686, R687). In every degree, |bias_p P|^(2^(D-1)) <= E_S 2^(-arank_S T), and the planted side follows by the per-K reduction and prank <= f(arank) over every finite field (Milicevic; Moshkovitz-Zhu). Audit run 135: no gap found (external theorems not opened).
+
+21.2 Realization (R695, R696, R699). The derivative forms T_F of degree-4 phases are exactly the realizable symmetric 4-linear forms: T(x,x,y,z) symmetric in (x,y,z) and T(x,x,x,y) = T(x,x,y,y) = T(x,y,y,y), with coordinates D_abcd, C_abc, Q_ab, L_a in bijection with top monomials x_S/2^(j+1), |S| + j = 4. Audit run 137: R699 (ii) no gap found.
+
+21.3 Degree-3 integration (R698). srk(T_F) <= r forces F = e(R) times a function of O(r^2) non-classical polynomials of degree at most 2. Audit run 137: no gap found, (iii) conditional on Lampert (not opened).
+
+21.4 A failed bypass (R701, F353). Small U4 norm does not control the planted advantage (clique indicator). Audit run 137: no gap found.
+
+21.5 Integration of pieces (R702, R703, R704). Pair pieces: T of e((2qt+W)(2qt2+W2)/8) is REAL(S(B,B2)) (R702; audit run 137: gap repaired by the auditor); they span exactly {L = 0} and squares vanish (R703, pending audit). Linear quartic pieces: T of e(lt/16) is l^4 (R704, pending audit). The coordinate version of the remaining statement fails (F354).
+
+21.6 What remains: C1493c. A realizable form of partition rank r is a sum of O_r(1) pair, linear quartic and slice pieces plus a remainder on a subspace of codimension O_r(1). With C1490 (a) (Tao-Ziegler) this gives the degree-4 case of C1373.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R686, R687 | large-rank side, every degree | no gap found (run 135) |
+| R698 | degree-3 integration | no gap found (run 137), Lampert not opened |
+| R699 (ii) | realization rule | no gap found (run 137) |
+| R699 (iii), R700, R697 (ii) | realization details, quartic checks | pending audit |
+| R701, F353 | U4 bypass fails | no gap found (run 137) |
+| R702 | pair integration | gap repaired by auditor (run 137) |
+| R703 | span of pair pieces | pending audit |
+| R704, F354 | linear quartic pieces; coordinate C1493b fails | pending audit |
+| C1493c | decomposition | open |

@@ -18619,3 +18619,24 @@ The span question has a complete answer, so C1493 is a counting question (C1493b
 1. Spans were computed from 3000 random samples, which only lower-bounds the span; the upper bound L = 0 is proved, and the samples reached it.
 2. The counting statement C1493b, which is the real content, was not advanced.
 3. The bound on the L-part of a bounded-rank form is not proved; Naslund only covers pure diagonal tensors.
+
+
+## 528. Round 1663: linear quartic phases (R704) and F354
+
+### 528.1 Statement
+For a classical linear form l with lift lt in {0,1}, T of e(lt/16) is l^4 (all coordinates). Proof by the expansion lt = sum over nonempty S of (-2)^(|S|-1) x_S and the R699 rule. e(|x|/16) has diagonal T of partition rank N.
+
+### 528.2 Computation (r1663_linquartic.py)
+| N | entries for e(lt/16) | mismatches versus l^4 | e(|x|/16) versus diagonal |
+|---|---|---|---|
+| 4 | 3840 | 0 | 0 |
+| 5 | 6250 | 0 | 0 |
+| 6 | 7776 | 0 | 0 |
+
+### 528.3 F354 and C1493c
+l = all-ones gives a partition-rank-1 realizable form whose L-part has support N, so the coordinate form C1493b fails. C1493c replaces coordinates by linear forms: pair pieces, linear quartic pieces l_j^4, slice pieces and a remainder of codimension O_r(1).
+
+### 528.4 Referee self-criticism
+1. C1493b was stated one round earlier without testing the obvious rank-1 example; the counting test asked for (random pair and slice sums at N = 6, 7) was replaced by this counterexample and not run.
+2. Slice pieces are still not given an explicit phase realization analogous to R702 and R704.
+3. C1493c is no closer to a proof; only its formulation is corrected.
