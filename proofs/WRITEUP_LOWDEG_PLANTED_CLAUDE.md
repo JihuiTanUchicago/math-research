@@ -411,3 +411,26 @@ The constant is positive for each fixed s and quasi-polynomially small in s; thi
 18.3 The cubic program (pending audit). R669: C1478 holds on 1871 symmetric cubic forms up to N = 7; through the linear equivalence of analytic and slice rank for trilinear forms (Adiprasito-Kazhdan-Ziegler, Cohen-Moshkovitz, Lampert), C1458 is equivalent up to constants to the slice-rank inheritance C1480 under q-random coordinate restriction. Three witness routes were tested and closed: induced disjoint witnesses do not exist for dense forms (F347, N = 4), counts of rank-certifying minors can be 1 at slice rank 3 (F348), and disjoint witnesses always exist (nw >= srk/9, R673) but do not certify the slice rank of the restriction (F349: the all-ones tensor has 5 disjoint witnesses and slice rank 1). C1480 itself holds exactly at N = 4 and N = 5 with constant about 0.6 to 0.7 (R672, R673) and at N = 6 as recorded in R674.
 
 18.4 Open: DET-FORM R633 in general degree and R622, R640, R646 (unaudited dependencies of C1420); C1478 in general ((I1) open); C1480 (an algebraic route through the Lampert decomposition inside T_S is the next attempt); the growth of c_s in s.
+
+
+## 19. Audit closure of C1420; C1458; the cubic case of C1373 (rounds 1635-1643; R675-R684) [PA]
+
+19.1 Audit closure of C1420. Every dependency of the multipartite theorem (C1420: every fixed s, every p in (0, 1/2], null and planted) has passed a second AI audit: R622 (run 126), R640, R643 (run 130), R646 (run 130b), SGEN Sections 0-14 (run 131), Sections 15-17 and SPARSE-VDC in general degree (run 132), DET-FORM in general degree and the flattening R647 (R675, R676; run 133), the explicit constants (R671; run 133, with the correction that the constant is exp(-Theta(s^2 log s))). Round 1636 corrected earlier reports that had listed R622, R640, R646 as unaudited.
+
+19.2 C1458 (R679; audited, run 134). For every trilinear form T over F2 and S q-random, E_S 2^(-arank_S(T)) <= 2^(-alpha^3 arank(T)), alpha = log2(1/(1 - q/6)). Proof: bias = E_x 2^(-rank M_x) and a fixed row basis give the ONE-MODE LEMMA E_W bias(T; X, Y, W) <= bias(T)^a (Jensen); three independent modes; monotonicity; a coupling of the same set S with three independent (q/3)-random sets. Document: proofs/C1458_PROOF_CLAUDE.md.
+
+19.3 The cubic case of C1373 (pending audit except where stated).
+
+| part | result | audit |
+|---|---|---|
+| null, arank(T) >= A | abs(bias_p P) <= 2^(-alpha^3 arank/4) (R680 with R623 (i)) | run 134: no gap found |
+| arank(T) < A | r3(P) <= C(A) via U3^8 = bias(T), Samorodnitsky, Kaufman-Lovett (R681); then LOW-R3 | run 134: no gap found, conditional on the two theorems |
+| planted, reduction | (E_K bias(T; U_K^3))^(alpha^3) (R682) | run 134: no gap found |
+| planted, kernel | bounded high-rank subtensor missed by K with probability 1 - O(k^2/n^2) (R683; Draisma-Karam, Lampert) | pending audit |
+| end-to-end check at K_5 | 12 cases, 0 failures (R684) | pending audit |
+
+External theorems: A. Samorodnitsky, Low-degree tests at large distances, STOC 2007 (arXiv math/0604353); T. Kaufman and S. Lovett, Worst case to average case reductions for polynomials, FOCS 2008; J. Draisma and T. Karam, On subtensors of high partition rank, arXiv 2303.03485; A. Lampert, Slice rank and analytic rank for trilinear forms, Discrete Analysis 2025:25 (srk <= 5 ark + 4 log_q(ark + 1) + 29 over every F_q).
+
+19.4 Closed side routes: the witness programme for C1480 (F347 to F350) and C1478 are no longer needed for C1458.
+
+19.5 Open: quantitative bounds in the cubic case (the external constants are enormous); degree 4 and higher of C1373, where the inverse-theorem step does not transfer to characteristic 2 in the same form; audit of R683, R684 and the planted section of C1458_PROOF_CLAUDE.md.

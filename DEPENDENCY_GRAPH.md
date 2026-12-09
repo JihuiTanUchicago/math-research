@@ -1159,3 +1159,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1640: R681 (C1482 via U3 identity, Samorodnitsky inverse U3 over F2, Kaufman-Lovett; null cubic case complete; planted middle regime C1483) <- R680, R573 (audited); external: Samorodnitsky 2007, Kaufman-Lovett 2008
 - Round 1641: R682 (C1483 reduced to the removal statement C1484; one-mode removal with additive 4 rho) <- R679, R680
 - Round 1642: R683 (C1484, C1483 via a bounded kernel; cubic case of C1373 null and planted) <- R679 to R682, R623 and R573 (audited); external: Draisma-Karam 2023, AKZ / Cohen-Moshkovitz / Lampert, Samorodnitsky 2007, Kaufman-Lovett 2008
+- Round 1643: R684 (audit run 134 answered; Lampert 2025 replaces Cohen-Moshkovitz for srk <= C ark over F2; end-to-end check) <- R679 to R683

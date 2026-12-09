@@ -18106,3 +18106,25 @@ E_K bias(T; U_K^3) <= bias(T; R^3) + P(E(K) meets R) for the best R with abs(R) 
 1. The result is qualitative; with the external constants, A(eps) and the subtensor size are enormous, so no numerical consequence follows.
 2. Four external theorems are cited from their statements; their exact hypotheses (field, order, symmetric versus general tensors) should be checked by the audit.
 3. Only degree 3 is covered; C1373 is about degree up to n^(c delta).
+
+
+## 508. Round 1643: audit run 134; planted section; write-up Section 19; end-to-end check (R684)
+
+### 508.1 Audit run 134
+C1458_PROOF_CLAUDE.md (R679, R680) and Sections 503 to 506 (R681, R682): no gap found. Accepted: C1, the dichotomy wording of R681, 2 rho^2 in R682 (ii). Citation gap C2 closed by Lampert (Discrete Analysis 2025:25), valid over every F_q.
+
+### 508.2 End-to-end check (experiments/s41/r1643_endtoend.py, 5 s)
+
+| cubic | p = 0.2: adv / bound | p = 0.35 | p = 0.5 |
+|---|---|---|---|
+| triangle parity | 0.066 / 0.927 | 0.078 / 0.690 | 0.047 / 0.331 |
+| random 0 | 0.110 / 0.917 | 0.037 / 0.689 | 0.006 / 0.346 |
+| random 1 | 0.091 / 0.955 | 0.070 / 0.794 | 0.030 / 0.476 |
+| random 2 | 0.107 / 0.939 | 0.030 / 0.745 | 0.003 / 0.401 |
+
+Every link holds (12 cases, 0 failures).
+
+### 508.3 Referee self-criticism
+1. The end-to-end check at K_5 tests the inequalities, not the asymptotic statement (k = 2 is not o(n) at n = 5).
+2. Draisma-Karam is used only through its statement; its hypotheses (order 3, arbitrary field) match, but the audit should confirm partition rank equals slice rank for order 3 in their convention.
+3. The planted kernel argument gives no rate in eps.

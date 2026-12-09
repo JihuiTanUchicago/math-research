@@ -108,3 +108,17 @@ only for the pointwise inequality (iii). Step (i) uses the ONE-MODE LEMMA with t
 restricted (domains X1, Y1, [N]), which the lemma covers since it is stated for arbitrary domains.
 
 Tests: audits/scripts/audit_c1458_r679_r682.py (T0 to T6b, 2 s, 0 failures); see audits/AUDIT_C1458_PROOF_CLAUDE.md.
+
+
+## 10. Response to audit run 134 and the planted argument (R684, round 1643)
+
+10.1 Audit run 134. Accepted: C1 (the rho_3 form uses Cauchy-Schwarz with rho_3 = E 2^(-rank/2), giving rho_3^2 <= E_S 2^(-arank_S), hence the factor 2); the MINOR on the R681 wording (the null-side statement is a dichotomy: for every eps there are A(eps), n0 such that every cubic has arank(T) >= A and null bias <= eps, or arank(T) < A and r3(P) <= C(A)); the improvement 2 rho^2 in R682 (ii). C2 (citation gap for srk <= C arank over F2): resolved by A. Lampert, Slice rank and analytic rank for trilinear forms, Discrete Analysis 2025:25 (arXiv 2404.19704), which states for every finite field F_q and every trilinear form f: srk(f) <= 5 ark(f) + 4 log_q(ark(f) + 1) + 29 (ark in base q, i.e. base 2 here). Only a bound srk <= f(arank) for some function f is used below, so the qualitative arguments need nothing more.
+
+10.2 Planted model. Coordinates are the edges of K_n, K a uniform k-set of vertices, E(K) its edges, U_K the other edges; in the planted model the edges of E(K) are 1, so the cubic part of P_K has trilinear form T restricted to U_K, and R623 (i) (audited) gives abs(bias P_K)^4 <= E_S 2^(-arank_(S - E(K))(T)).
+(i) REDUCTION (R682 (i)): given K, S - E(K) is q-random on U_K; Section 4 applied on U_K and Jensen over K give E_K E_S 2^(-arank_(S - E(K))(T)) <= (E_K bias(T; U_K, U_K, U_K))^(alpha^3).
+(ii) KERNEL (R683): fix eps, r0 with 2^(-(r0 - 29)/5 + O(log r0)) <= eps (Lampert); by Draisma-Karam (On subtensors of high partition rank, arXiv 2303.03485: partition rank at least G_3(r) gives an F_3(r)^3 subtensor of partition rank at least r, any field, polynomial F_3, G_3), if srk(T) >= G_3(r0) there is R of size <= 3 F_3(r0) with srk(T_R) >= r0, hence arank(T_R) >= (r0 - 29)/5 - O(log r0). Since srk >= arank, this holds whenever arank(T) >= A(eps) = G_3(r0). If E(K) misses R then R lies in U_K and bias(T; U_K^3) <= bias(T; R^3) <= eps (Section 3); P_K(E(K) meets R) <= abs(R) C(k,2)/C(n,2).
+(iii) Hence for arank(T) >= A(eps): E_K abs(bias P_K) <= (eps + O_eps(k^2/n^2))^(alpha^3/4).
+
+10.3 The cubic case of C1373 (pending audit). For every eps there are A, n0: if arank(T) >= A, the null bias is <= 2^(-alpha^3 A/4) (Section 5) and the planted bias is <= (eps + o(1))^(alpha^3/4) (10.2); if arank(T) < A, Samorodnitsky (inverse U3 over F2) and Kaufman-Lovett give r3(P) <= C(A) (R681) and LOW-R3 (R573, audited) bounds the advantage. External theorems: Samorodnitsky (STOC 2007), Kaufman-Lovett (FOCS 2008), Draisma-Karam (2023), Lampert (2025).
+
+10.4 End-to-end exact check (experiments/s41/r1643_endtoend.py, R684). Edges of K_5 (N = 10), k = 2, the triangle parity and three random cubics with lower-degree parts, p in {0.2, 0.35, 0.5}: the planted-versus-null advantage by enumeration and every link of the chain (R623 (i) null and per K, Section 4, 10.2 (i), the final bound (E_S^(1/4) + E_K-planted^(1/4))/2): 12 cases, 0 failures.
