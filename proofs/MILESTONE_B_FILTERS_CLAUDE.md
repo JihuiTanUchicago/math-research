@@ -17830,3 +17830,31 @@ C1480 is consistent at N = 4 with c about 0.6. Dense forms have many overlapping
 1. N = 4 is far too small to separate the regimes; C1481 holds trivially there.
 2. The lemma of 496.2 is useless for small q, where almost all coordinates are deleted.
 3. K counts minors of one flattening only; slice rank is not determined by flattenings.
+
+
+## 497. Round 1632: greedy witness lemma, fast slice rank, C1480 at N = 5 (R673, F349)
+
+### 497.1 Greedy witness lemma
+For every nonzero trilinear form T over F2: nw(T) >= ceil(srk(T)/9). Proof: a monomial with coordinate set W; the monomials meeting W lie in at most 9 slices (x-, y-, z-slice of each coordinate of W); remove them, slice rank drops by at most 9, and the remaining form has no monomial meeting W; induct. So the dichotomy C1481 is true with c = 1/9 and says nothing.
+
+### 497.2 Fast exact slice rank
+srk(T) = min over subspaces X, Y of codim X + codim Y + rank{T(x, y, .) : x, y in the bases}, since the best Z is the common annihilator. 374^2 pairs at N = 5; 4.5 s for the whole run.
+
+### 497.3 Computation (experiments/s41/r1632_srk5.py)
+
+| check | result |
+|---|---|
+| fast srk = exhaustive srk, N = 4, 40 forms | 0 mismatches |
+| greedy lemma, 22 forms at N = 5 | 0 failures |
+| min chat(1/2), chat(1/3) at N = 5 | 0.719, 0.714 |
+| families of k disjoint witnesses with srk(T_U) < k | 5 of 22 forms (deficit 1) |
+| all-ones tensor, N = 5 | nw = 5, srk = 1 |
+| 2 x 2 matrix multiplication tensor | srk = 4 |
+
+### 497.4 Conclusion
+F349: disjoint witnesses exist but do not certify the slice rank of the restriction; with F347 the witness route to C1480 is closed. C1480 itself remains consistent (N = 4, 5, constant about 0.6 to 0.7).
+
+### 497.5 Referee self-criticism
+1. Item 105 (c) spent four rounds on witness routes that the all-ones tensor could have excluded at once.
+2. N = 5 is still small; the constant may decay with N.
+3. The proposed algebraic route (Lampert decomposition inside T_S) is not yet formulated precisely.

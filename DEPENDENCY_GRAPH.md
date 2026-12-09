@@ -1148,3 +1148,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1629: R670 (exact slice rank for N = 4; failure of disjoint witnesses, F347) <- R669, C1480
 - Round 1630: R671 (GENERAL NRP with explicit constants) <- R667, R666, audit run 132 (R5 to R8)
 - Round 1631: R672 (exact C1480 test at N = 4, witness notions; F348; C1481) <- R670, F347, C1480
+- Round 1632: R673 (greedy witness lemma, fast exact slice rank, C1480 at N = 5; F349) <- R672, C1481
