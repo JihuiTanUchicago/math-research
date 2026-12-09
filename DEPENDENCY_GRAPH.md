@@ -1180,3 +1180,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1661: R702 (pair integration lemma: T of the product phase of two mixed degree-2 lifts is REAL(S(B,B2))) <- R699, R698; C1492 reduced to C1493 (pair-plus-slice decomposition of realizable forms)
 - Round 1662: R703 (span of pair pieces = {L = 0}; cokernel L spanned by e(x_a/16)) <- R702, R699; Naslund 2020 (partition rank of diagonal tensors, cited)
 - Round 1663: R704 (T of e(lt/16) = l^4) <- R699; F354 (C1493b in coordinates fails) <- R704; C1493c replaces C1493b
+- Round 1664: R705 (classical slice phases e(l c/2): T = SL(l, T3)) <- R699; F355 (non-classical slices need a correction not of the simple pair form) <- R702, R704

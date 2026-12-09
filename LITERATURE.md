@@ -1180,3 +1180,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1661: no new references.
 - Round 1662: E. Naslund, The partition rank of a tensor and k-right corners in F_q^n, J. Combin. Theory Ser. A (2020): partition rank of a diagonal tensor equals the number of nonzero diagonal entries (cited for R703 (iv), not opened).
 - Round 1663: no new references.
+- Round 1664: no new references; pequalnp clone unchanged (4db4bf9).

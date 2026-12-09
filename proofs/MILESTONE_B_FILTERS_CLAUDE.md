@@ -18640,3 +18640,40 @@ l = all-ones gives a partition-rank-1 realizable form whose L-part has support N
 1. C1493b was stated one round earlier without testing the obvious rank-1 example; the counting test asked for (random pair and slice sums at N = 6, 7) was replaced by this counterexample and not run.
 2. Slice pieces are still not given an explicit phase realization analogous to R702 and R704.
 3. C1493c is no closer to a proof; only its formulation is corrected.
+
+
+## 529. Round 1664: classical slice phases (R705), F355, and the item 108 summary
+
+### 529.1 R705 and F355
+For classical l and classical cubic c, T of e(l c/2) is SL(l, T3) (Leibniz rule over F2; exact check N = 4, 5, 0 mismatches). For non-classical P3 the identity fails at every index type, and the naive correction REAL(S(l l^T, B)) (+ l^4) with B from second derivatives at 0 fits in 0 of 18 trials (F355).
+
+| P3 type | N = 4 mismatches (index types 4, 3, 2) | N = 5 mismatches (4, 3, 2) |
+|---|---|---|
+| classical | 0, 0, 0 | 0, 0, 0 |
+| full non-classical | 72, 360, 202 | 312, 600, 236 |
+| quadratic monomials only | 96, 360, 112 | 96, 492, 140 |
+| linear monomials only | 48, 324, 296 | 24, 180, 146 |
+
+### 529.2 Item 108 summary (rounds 1655-1664)
+| Result | Content | Audit status |
+|---|---|---|
+| R695, R696 | realizable cubic forms, balanced forms | no gap found (runs 135, 136) |
+| R697 | mod-8 question, (i) | (i) reproduced, (ii) pending |
+| R698 | degree-3 integration, C1490 (b) in degree 3 | no gap found (run 137), Lampert not opened |
+| R699 | quartic realization rule | (ii) no gap found (run 137), (iii) pending |
+| R700 | quartic checks | pending |
+| R701, F353 | small-U4 bypass fails | no gap found (run 137) |
+| R702 | pair integration | gap repaired by the auditor (run 137) |
+| R703 | span of pair pieces = {L = 0} | pending |
+| R704, F354 | linear quartic phases; coordinate C1493b false | pending |
+| R705, F355 | classical slices; non-classical slice correction | pending |
+| C1491 | degree-3 integration | proved (R698) |
+| C1492 | degree-4 integration | reduced to C1493c |
+| C1493c | basis-free decomposition | open |
+
+pequalnp: FETCH_HEAD 4db4bf9, unchanged; next recheck in round 1674.
+
+### 529.3 Referee self-criticism
+1. The slice correction was guessed from second derivatives at a single base point; a base-point independent ansatz was not tried.
+2. Item 108 ends without progress on the counting content of C1493c.
+3. Classical slice realization (R705) is elementary and was effectively known; its value is only as a baseline for F355.
