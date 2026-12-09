@@ -19733,3 +19733,31 @@ Lemma check at n = 6 (all 16 G): error 0.
 1. Matchings are the friendliest structure: edges share no vertices. Stars and cliques are the real test.
 2. The tail bound needs m = o(n/k); large matchings (m of order n) are not covered.
 3. The worst shift was chosen for the difference, not for the tail.
+
+
+## 578. Round 1710: stars, cliques, complete bipartite graphs (R750)
+
+### 578.1 Closed forms
+Psi vanishes unless every vertex of U has a J-edge inside U. Star: Psi = Delta^t phi(0); clique: Delta^u psi(0), psi(s) = phi(C(s,2)); K_(a,b): mixed difference with phi(i j). Brute force at n = 7: error 0.
+
+### 578.2 Square waves, best shift (r1710_shapes.py)
+| n | k | D | shape | size | diff/rho | first order/rho | tail/rho |
+|---|---|---|---|---|---|---|---|
+| 10^4 | 16 | 4 | star | 13 | 2.5137 | 2.5137 | 1.7e-5 |
+| 10^4 | 16 | 4 | clique | 6 | 2.4748 | 2.4756 | 8.0e-4 |
+| 10^4 | 16 | 4 | K_(4,4) | 4 | -2.2555 | -2.2539 | 1.6e-3 |
+| 10^4 | 16 | 8 | star | 51 | 4.8340 | 4.8341 | 1.4e-4 |
+| 10^4 | 16 | 8 | star | 156 | 1.8982 | 1.8906 | 8.7e-3 |
+| 10^4 | 16 | 8 | clique | 11 | 4.8226 | 4.8234 | 8.4e-4 |
+| 10^4 | 16 | 8 | clique | 16 | 2.9256 | 2.9241 | 1.6e-3 |
+| 10^4 | 16 | 8 | K_(7,7) | 7 | 4.8288 | 4.8288 | 1.6e-5 |
+| 10^6 | 32 | 4 | clique | 6 | 2.4756 | 2.4756 | 1.7e-5 |
+| 10^6 | 32 | 4 | K_(4,4) | 4 | -2.2539 | -2.2539 | 3.5e-5 |
+| 10^6 | 32 | 8 | clique | 11 | 4.8234 | 4.8234 | 1.7e-5 |
+
+Large shapes (stars with n/8 leaves, cliques on 2k vertices, K_(k,k)): first order and tail both below 1e-4 rho.
+
+### 578.3 Referee self-criticism
+1. The n = 10^6 rows for K_(a,b) and cliques on 64 vertices at D = 8 were not completed (runtime limit).
+2. Only square waves were tested as G; thresholds were not.
+3. Single edge counts only; multi-count functions remain open.

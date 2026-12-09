@@ -1226,3 +1226,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1707: no new literature.
 - Round 1708: no new literature.
 - Round 1709: no new literature.
+- Round 1710: no new literature.

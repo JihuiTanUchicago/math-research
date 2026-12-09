@@ -2090,3 +2090,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1707: F374. The triangle inequality over Fourier levels fails for the planted difference even under the strongest Fourier-growth conjecture L_(1,l) <= (c D)^l: the full-clique level l = C(k, 2) contributes up to 10^142 (n = 10^6, k = 32, D = 1) against a true difference of at most 2. The loss is the absolute value taken inside each clique block, where sum over S subset E(K) of hat F(S) (-1)^abs(S) = Delta_K has modulus at most 2.
 - Round 1708: no new F-entry; the growth of abs(Psi(U)) at n = 7 is explained by u approaching n (R748 (iv)), not a failure of the vertex decomposition.
 - Round 1709: no new F-entry.
+- Round 1710: no new F-entry.
