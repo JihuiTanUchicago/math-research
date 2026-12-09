@@ -1193,3 +1193,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1674: R715 (diagonal lemma holds over F4, fails over F3 at d = 3; F359) <- R713; C1498 restricted to characteristic 2
 - Round 1675: R716 (C1500 rank dominance implies C1496, Abel summation; t = 0 proved) <- R711; F360 (pointwise rank bound fails)
 - Round 1676: R717 (C1500 exhaustive at d = 4; t = 1 case proved: rank-one fibres are linearly independent) <- R716
+- Round 1677: R718 (support-VC fails, F361; basis rescue in all failing cases) <- R717; C1500 <- C1501 (VC <= t in some basis) + Sauer-Shelah

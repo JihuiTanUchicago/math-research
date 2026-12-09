@@ -18958,3 +18958,19 @@ x -> M_x is linear and M_y y = y. Rank-one fibres have M_x = x v_x^T with v_x . 
 1. The independence of R1 at d = 4 was read off from max |R1| <= 4, not checked separately.
 2. The polynomial-method idea for general t is only a suggestion.
 3. C1500 for t >= 2 has no proof.
+
+
+## 543. Round 1677: VC dimension of the low-rank fibres (R718) and F361
+
+| d | forms | VC(R_t) > t in coordinates (per t) | rescued by a basis change |
+|---|---|---|---|
+| 3 | 512 (all) | t = 1: 12 | 12 of 12 |
+| 4 | 20000 random | t = 2: 33 | 33 of 33 |
+| 5 | 2000 random | none | n/a |
+
+Example (d = 3, t = 1): R_1 = {0, e2, e3, e1 + e2 + e3} shatters {2, 3}; it is independent apart from 0 (R717) and has VC dimension 1 in a basis containing e2, e3, e1 + e2 + e3.
+
+### 543.1 Referee self-criticism
+1. C1501 is conjectured from small data; the basis was found by brute force over GL(d).
+2. No candidate canonical basis was tested.
+3. Sauer-Shelah gives only the bound, not the equality structure.
