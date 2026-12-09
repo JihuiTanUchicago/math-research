@@ -19458,3 +19458,29 @@ First-order term <= rho 2^(3D) by the cited CHHL growth bound (o(1) up to D = c 
 1. The CHHL bound is taken from a table in a different paper (snippet), not from the original statement.
 2. N <= 6 exhaustive data say little about the growth in d.
 3. M_l was estimated, not computed exactly for all edge configurations.
+
+
+## 567. Round 1699: restriction form of the planted difference (R739), F369
+
+### 567.1 Identity
+Delta_K = G_K(all ones) - E_z G_K(z) = E[F | E(K) present] - E F = sum over nonempty S subset E(K) of hat F(S) (-1)^abs(S); Adv(F) = abs(E_K Delta_K).
+
+### 567.2 Exact data, n = 6, k = 3 (r1699_restrict.py)
+| F | Adv | E_K abs(Delta_K) | max_K abs(Delta_K) | fraction of K with Delta_K nonzero |
+|---|---|---|---|---|
+| MAJ3 on a triangle | 0.2750 | 0.2750 | 1.0000 | 0.500 |
+| MAJ3 on a matching | 0.3000 | 0.3000 | 0.5000 | 0.600 |
+| triangle parity | 0.0820 | 0.0820 | 0.0820 | 1.000 |
+| random quadratic 0 | 0.0008 | 0.0109 | 0.0234 | 1.000 |
+| random quadratic 1 | 0.0063 | 0.0109 | 0.0234 | 1.000 |
+| random quadratic 2 | 0.0039 | 0.0117 | 0.0234 | 1.000 |
+
+Identity error 2e-19. For the juntas the nonzero fraction equals Pr[E(K) meets J] exactly (10/20 and 12/20).
+
+### 567.3 Where rho comes from
+Per clique the deviation can be 1 (F369). The factor rho arises from averaging: for juntas through Pr[E(K) meets J] <= abs(J) rho (R739 (iii)); for spread polynomials through small Delta_K for every K plus cancellation across K. C1510 asks for an averaged influence bound covering both.
+
+### 567.4 Referee self-criticism
+1. Only n = 6, k = 3; the spread regime needs larger n to separate rho from 2^(-C(k,2)) effects.
+2. The junta bound is elementary; the real content (C1510) is untouched.
+3. Random quadratics are not adversarial; the hill-climbing search of r1693 was not rerun in this form.
