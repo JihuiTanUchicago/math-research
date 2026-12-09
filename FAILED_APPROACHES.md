@@ -2101,3 +2101,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1718: no new F-entry.
 - Round 1719: no new F-entry.
 - Round 1720: no new F-entry.
+- Round 1721: no new F-entry. Note: hill climbing over monomials did not converge at N = 6, D = 6 (2.91 below the D = 5 value 3.19).

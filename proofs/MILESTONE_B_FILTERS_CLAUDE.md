@@ -19972,3 +19972,26 @@ Lemma ratio tail/(P_3 L1) at most 0.3684 over all evaluated forms.
 1. The lemma loses 2^r; it is useful only for rank O(log(n/k)).
 2. Hill climbing used 3 restarts x 60 steps per M.
 3. Degree >= 3 sparse polynomials were not treated.
+
+
+## 589. Round 1721: C1512 status and level-2 data (R761)
+
+### 589.1 Status
+CHLT Conjecture 6 (L_(1,2) = O(d^2)): proved for d = 2, symmetric and read-Delta polynomials; open for d >= 3. Needed here: L_(1,2) = o(n/k) (C1512b).
+
+### 589.2 Data (r1721_l12cubic.c)
+| N | D | method | max L_(1,2) |
+|---|---|---|---|
+| 5 | 3 | exhaustive 2^25 | 2.5000 |
+| 6 | 2 | exhaustive 2^21 | 2.5000 |
+| 6 | 3 | hill climbing 3000 x 200000 | 3.0000 |
+| 6 | 4 | hill climbing 2000 x 200000 | 3.0000 |
+| 6 | 5 | hill climbing 1000 x 200000 | 3.1875 |
+| 6 | 6 | hill climbing 1000 x 200000 | 2.9062 (not converged) |
+
+Quadratic maximum 21/8 (auditor lemma); Parseval cap at N = 6: 3.873.
+
+### 589.3 Referee self-criticism
+1. N = 6 is too small to separate d^2 growth from the Parseval cap.
+2. The literature check used search snippets; no paper was opened.
+3. The D = 6 search did not converge.
