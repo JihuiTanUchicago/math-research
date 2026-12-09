@@ -1172,3 +1172,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1653: R694 (write-up Section 20; end-to-end check of R693 at K_5) <- R693
 - Round 1654: R695 (small-case inverse U3 data for non-classical cubic phases) <- R693
 - Round 1655: R696 (balanced trilinear forms are exactly the third derivatives of non-classical cubic phases; C1490 (a) by Tao-Ziegler; C1491) <- R693
+- Round 1656: R697 (integration at N = 4: every balanced form is a sum of at most srk forms of explicit low-rank phases, linear forms mod 8 needed; C1491b) <- R696

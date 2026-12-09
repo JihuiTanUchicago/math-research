@@ -1227,6 +1227,7 @@ Note (round 1217): R289 bounds VTW group constants by e^(2 lambda_g^max) C_pat/(
 - Round 1653: C1490 (b) over F2 is not covered by the located sources (BFHHL state p > 2); it is the single open structural input of the degree-4 case of C1373.
 - Round 1654: item 108 targets C1490 (b) in degree 3 by a direct argument; small-case data (R695) show a stable inverse relation m2 about U3^2.2 at N = 4, 5.
 - Round 1655: C1490 (a) holds (Tao-Ziegler 2012, any finite field). C1491 (integration lemma): if the balanced form T_F has slice rank r then F is e(R) times a function of O_r(1) non-classical polynomials of degree <= 2; with srk <= 5 arank + O(log) (Lampert) and abs(E F)^8 <= bias(T_F) this is C1490 (b) in degree 3. Needed: a balanced analogue of the slice-rank decomposition (balanced pieces), or the structure results of Tao-Ziegler.
+- Round 1656: C1491b (refined integration lemma): building blocks are non-classical polynomials of degree <= 2 and linear forms mod 8; at N = 4 every balanced form T is a sum of at most srk(T) block forms (R697). A proof for general N would close the degree-3 step of C1490 (b) for the purpose of C1373.
 - C1324 (status, round 1392): routed through C1327 instead of C1325; the extremal overlap families (STARS) have advantage O(g(4)) (R435).
 - C1324 (status, round 1388): reduced for plucked families to C1325. Section 249.
 - C1321' (status, round 1377): for read-once remainders the budget is at most about 1.62 max_j a_j I(R; q) numerically (R419); the next obstacle is fan-out.

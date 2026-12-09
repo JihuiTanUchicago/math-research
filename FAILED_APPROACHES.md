@@ -2036,3 +2036,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1653: no new failed approach.
 - Round 1654: no new failed approach.
 - Round 1655: F-note (not an F-entry): integrating a symmetric slice-rank decomposition of T_F piece by piece fails in general, since rank-one symmetric pieces are usually unbalanced (R696 (ii)).
+- Round 1656: the integration lemma with degree-2 building blocks only (C1491 as first stated) fails already for slice rank 1 (the forms l (x) l (x) l come from weights mod 8); not an F-entry because C1491b repairs it.

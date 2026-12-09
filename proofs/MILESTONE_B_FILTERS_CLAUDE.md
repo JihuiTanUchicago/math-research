@@ -18429,3 +18429,29 @@ Symmetric T is T_F for a non-classical cubic phase iff T[e][e][f] = T[f][f][e] (
 1. C1491 is the real content and is untouched beyond the obstruction.
 2. The Tao-Ziegler structure results may already contain C1490 (b); not confirmed.
 3. Degree 4 (quartic phases and their balanced 4-linear forms) has not been considered.
+
+
+## 521. Round 1656: integration at N = 4 (R697, C1491b)
+
+### 521.1 Computation (experiments/s41/r1656_integrate.py, 70 s)
+
+| family | forms reached |
+|---|---|
+| (a) e(l q/2), (b) e(l W/4), (c) e(U V/4) | 2^10 of 2^14 (no slice-rank-1 form) |
+| with (d) e(a W/8 + b C(W,2)/4 + c C(W,3)/2) | all 2^14 |
+
+| slice rank | balanced forms | max summands needed |
+|---|---|---|
+| 0 | 1 | 0 |
+| 1 | 15 | 1 |
+| 2 | 140 | 2 |
+| 3 | 2220 | 3 |
+| 4 | 14008 | 3 |
+
+### 521.2 C1491b
+Low slice rank r of T_F should give F = e(R) times a function of O(r) blocks, each a degree-2 non-classical polynomial or a linear form mod 8. The slice-rank-1 forms l (x) l (x) l correspond to functions of the weight on supp(l) mod 8.
+
+### 521.3 Referee self-criticism
+1. N = 4 is tiny: every balanced form has slice rank at most 4, so the linear relation d <= srk is weakly tested.
+2. The proof for general N is not started; the natural route is a balanced slice decomposition whose pieces are of the types (a)-(d).
+3. Whether a function of blocks of type (d) with large support is harmless in the mixed setting relies on R693 (large rank), which should be checked for such products.
