@@ -2021,3 +2021,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1638: no new failed approach. Lesson: rounds 1607 to 1637 attacked C1458 through C1478 and slice-rank witnesses, while a direct one-mode argument (a matrix row-restriction bound plus Jensen) proves it; the pencil formula of R661 contained the needed identity.
 - Round 1639: no new failed approach.
 - Round 1640: no new failed approach.
+- Round 1641: no failed approach registered; the direct per-coordinate bound (each removed coordinate at most doubles the bias) is too weak for C1484, and the sequential one-mode argument breaks because the second row basis depends on K.

@@ -18051,3 +18051,28 @@ U3^8 = bias(T): 25 cubics at N = 3, 4, 5, 0 failures. Correlation with every qua
 1. R681 imports two deep theorems; their constants are poor (the inverse U3 bound over F2 is quasi-polynomial at best), which matters only for the quantitative form.
 2. The planted middle regime is exactly where the earlier r3-based programme was also stuck (Remark after 395); the loss 3 C(k,2) comes from a worst-case removal and should be improvable by averaging over K.
 3. The small-N checks cannot test the inverse theorem itself; they test only the identity and the trivial direction.
+
+
+## 506. Round 1641: the planted middle regime (R682, C1484)
+
+### 506.1 Reduction
+Given K, S - E(K) is q-random on U_K, so R679 applied to T on U_K and Jensen over K give E_(K,S) 2^(-arank_(S-E(K))) <= (E_K bias(T; U_K, U_K, U_K))^(alpha^3). C1483 follows from C1484: E_K bias(T; U_K^3) <= 2^(-c arank(T)) + o(1).
+
+### 506.2 One-mode removal
+bias(T; [N], [N], U) <= E_x 2^(-rank M_x) 2^(abs(R_x meet E)); with a vertex-product random K1 of density rho, E_K1 bias(T; [N], [N], U_K1) <= bias(T)^(1/2) + 4 rho. The same-set three-mode version is open.
+
+### 506.3 Computation (experiments/s41/r1641_planted.py, exact, 3 minutes)
+
+| n | k | worst-case loss 3 C(k,2) | observed losses (triangle parity, random cubics, cubic on 4 vertices) |
+|---|---|---|---|
+| 5 | 2 | 3 | 0.65 to 1.23 |
+| 5 | 3 | 9 | 2.01 to 4.07 |
+| 6 | 2 | 3 | 0.42 to 1.29 |
+| 6 | 3 | 9 | 1.56 to 3.67 |
+
+Checks: bias identity (n = 5) and the per-K one-mode removal inequality averaged over K (n = 5): 0 failures. A first version of check (b) restricted the wrong modes and reported 7 failures; corrected in the script before registration.
+
+### 506.4 Referee self-criticism
+1. At n <= 6 the clique is a large fraction of the vertices, so the observed losses say nothing about k = n^delta.
+2. The obstacle (row bases depending on K in the second mode) may be essential: C1484 averaged over the planted clique resembles a detection question for a rank statistic.
+3. The one-mode bound uses a vertex-product proxy for K; the coupling to a uniform k-set is stated, not written out.
