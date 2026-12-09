@@ -1167,3 +1167,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1648: no new references.
 - Round 1649: no new references.
 - Round 1650: hypotheses of the external theorems as stated in the sources (for audit run 135): Draisma-Karam, any field, subtensor = entry restriction to a product of index sets; Lampert, any finite field F_q; Milicevic, finite fields F_q.
+- Round 1651: no new references.

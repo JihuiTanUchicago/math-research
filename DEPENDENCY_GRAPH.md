@@ -1167,3 +1167,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1648: R689 (i^Q: third derivative is (-1)^(T_Q), U3^8 = bias(T_Q); large-arank side of the Q/4 part of C1486, null and planted) <- R573, R679, R682, R683
 - Round 1649: R690 (odd graph G: bias formula, arank <= 3 tau, structure for bounded cover, degree-2 vdC; C1488, C1489) <- R685, R689
 - Round 1650: R691 (audit run 135 answered; arank(T_Q) <= 3 rank_F2(A); sub-box lower bound; structure for bounded rank A; C1487 reduced to C1488b and C1489) and F352 (C1488 false) <- R688 to R690
+- Round 1651: R692 (C1488b with c0 = 0.2284, C1489, C1487: integer quadratics mod 4 have advantage o(1)) <- R685, R688 to R691

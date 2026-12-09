@@ -18309,3 +18309,27 @@ rank_F2(A) = r gives Q = sum U_i V_i + 2B + L mod 4, so functions of Q mod 4 are
 1. C1488b is supported by N <= 8 only; the sub-box bound misses cliques, which need the diagonal of L_h.
 2. The low-rank part of C1489 is only sketched (decomposition of the symmetric matrix A_B + diag(c) into w w^T pieces).
 3. Mixed families with a classical cubic part are untreated.
+
+
+## 516. Round 1651: C1488b, C1489, C1487 (R692)
+
+### 516.1 C1488b
+L_h[e][f] = A_ef (h_e + h_f) off the diagonal and (Ah)_e on it, so L_h restricted to supp(Ah) meet H, and to supp(Ah) minus H, is the identity; rank L_h >= wt(Ah)/2; with an information set of the column space of A,
+  bias(T_Q) <= ((1 + 2^(-1/2))/2)^(rank A),  arank(T_Q) >= 0.2284 rank_F2(A).
+
+### 516.2 C1489 and C1487
+Degree-2 phases: high rank M by R690 (iv) and R685 (k = 2) with a nonsingular-minor kernel; low rank M: f is a function of at most rank M + 1 classical linear forms (pieces w w^T give i^(W^2), a function of W mod 2), so R688 applies. Bounded arank(T_Q) gives bounded rank A (516.1), hence the R691 (iv) decomposition into degree-2 phases with total weight <= 4^(rank A).
+
+### 516.3 Exact checks (experiments/s41/r1651_c1488b.py)
+
+| check | cases | failures |
+|---|---|---|
+| rank L_h >= wt(Ah)/2, all h | 30 graphs, N = 4..8 | 0 |
+| bias(T_Q) <= 0.8536^(rank A) | 30 | 0 |
+| Walsh support dimension <= rank M + 1 | 24 phases | 0 |
+| W^2 mod 4 = W mod 2 | w < 1000 | 0 |
+
+### 516.4 Referee self-criticism
+1. The decomposition of a symmetric F2 matrix into w w^T and hyperbolic pieces is used without a written proof (standard, but should be stated with the count).
+2. The Fourier weight 4^(rank A) combined with o(1) bounds is qualitative.
+3. Mixed families and the energy-increment step remain the real content of the degree-4 case.
