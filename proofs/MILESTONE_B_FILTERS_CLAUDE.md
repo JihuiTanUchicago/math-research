@@ -17209,3 +17209,43 @@ The same peeling for every s: z, then p4, then p3, then u, with the apex sums re
 2. The 5-clique case was already proved by R632 for all p; R650 is again a template at p = 1/2 only.
 3. The NONDEGENERACY check witnesses nonzero forms by random sampling (sufficient for existence), but the probability that the form vanishes for random a, c, d (needed quantitatively in (v)) is not computed.
 
+
+
+## Section 474 (round 1609, item 103 round 5/10): PEELING-INDUCTION and NONDEGENERACY for every s (R651); C1477
+
+Status: PENDING AUDIT. This section claims C1420 at p = 1/2 for every fixed s; it needs an independent audit before any use.
+
+### 474.1 Setting
+Parts P1..Ps of size m, all inter-part edges free, p = 1/2, D = C(s,2), directions h in F2^(D-2). By R647,
+  F[(p1p3),(p2p4)] = sum over (v5, ..., vs) in P5 x ... x Ps of det[u(p1p2), v(p1p4), w(p3p2), z(p3p4), A],
+where A consists of the apex rows h(p_i v_t) (i = 1..4, t = 5..s) and h(v_t v_t1) (5 <= t < t1 <= s). Degree-D SPARSE-VDC gives |bias|^(2^(D-2)) <= E 2^(-rank F/2).
+
+### 474.2 Peeling induction (as R648, R650)
+1. Linearity in z and AFFINE-EXP-MOMENT.
+2. Factorization over p4: (v(., p4), the p4-apex rows, y(., p4)) are private to p4; atypical p4-apex rows cost exp(-c m) per p4.
+3. RANK-CODE SELECTION in v(., p4), reducing to the code property for combinations over Delta in P1 x [D-2].
+4. Row process over p3 with private (x(., p3), w(p3, .), p3-apex rows): row entries are <w(p3p2), r[p2]> with r = x(., p3)^T G.
+5. G[p1,p2] = <u(p1p2), mu(p1,p2)> with u shared and uniform; G has independent uniform entries where mu != 0; dense patterns give rank >= c m on all large column restrictions except exp(-c m^2), uniformly over 2^(O(m)) choices.
+The only s-dependent input is: mu(p1,p2) != 0 with probability >= c_s over the p2-apex rows, for typical other rows.
+
+### 474.3 NONDEGENERACY for every s
+Unit-row reduction: with the u, v, w, z rows replaced by e_i, e_j, e_l, e_k the determinant equals the minor of A on [D-2] - {i,j,l,k}. Given a nonempty Delta (the support of Delta_p1), choose j0 in Delta and distinct i, l, k different from j0. Let C = [D-2] - {i,l,k} and chi the indicator of Delta in C. Then
+  sum over j in Delta of minor(A, [D-2] - {i,j,l,k}) = sum over j in C with chi_j = 1 of minor(A, C - {j}) = det[A; chi]
+(Laplace along the last row; terms with j in {i,l,k} vanish). Since chi != 0 and the rows of A are distinct independent vector variables, det[A; chi] is a nonzero polynomial. It is multilinear of degree s - 4 in the p2-rows, so it is nonzero with probability >= 2^(-(s-4)) over them once the remaining rows leave it nonzero as a polynomial in the p2-rows; the remaining rows fail this with probability bounded away from 1 for one apex tuple, hence exp(-c m) over m apex tuples with disjoint variables (the diagonal tuples (t, ..., t)).
+
+### 474.4 Checks (experiments/s41/r1609_mp6.py)
+| Check | Cases | Failures |
+|---|---|---|
+| unit-row reduction, s = 6 (13 x 13) | 5000 random | 0 |
+| Laplace identity det[A; chi] | 3000 random, r = 3..9 | 0 |
+| NONDEGENERACY s = 6, all Delta | 8191 sets (mean 3.4 tries) | 0 |
+Monte Carlo, s = 6: rank F / m^2 = 0.75, 0.94, 0.94, 0.98 at m = 2, 3, 4, 5.
+
+### 474.5 Claimed consequence and C1477
+With R646, for every fixed s >= 4 the s-clique parity of G(n,1/2) (and of G(n,1/2) with a planted clique of size k <= (1 - eps) n) has bias exp(-c_s n^2). C1477: extend to every fixed p in (0, 1/2] (S-masks as block masks; selections over Bernoulli(p) variables via R643).
+
+### 474.6 Referee self-criticism
+1. The claim rests on the peeling steps written in detail only for s = 4 (R648) and sketched for s = 5 (R650); for general s step 5 must be checked with the number of apex rows growing like s^2, and the dependence of c_s on s is at least doubly exponential through 2^(-(D-2)) in SPARSE-VDC.
+2. The typicality of the shared apex-apex rows h(v_t v_t1) was argued only through diagonal tuples; an auditor should confirm that no other step needs them to be typical for all tuples.
+3. Because this supersedes the bipartite s = 6 result at p = 1/2 and claims all s, it should be written as a single proof document before being reported outside the archive.
+

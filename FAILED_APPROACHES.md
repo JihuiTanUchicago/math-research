@@ -1969,3 +1969,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1607: the C1459 constant kappa(q) (disjoint monomials of a symmetric cubic) is not the right reference for general trilinear forms: in this normalization a single trilinear monomial gives 0.699 at q = 0.9 and a sparse 6-term form gives 0.620, so the trilinear version of C1459 needs its own extremal family.
 
 - Round 1608: no new failed approach.
+
+- Round 1609: no new failed approach.

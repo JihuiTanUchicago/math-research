@@ -1105,3 +1105,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1607: no new external references.
 
 - Round 1608: no new external references.
+
+- Round 1609: no new external references (Laplace expansion and the Schwartz-Zippel-type bound that a nonzero multilinear polynomial of degree d over F2 is nonzero with probability >= 2^(-d) are standard).

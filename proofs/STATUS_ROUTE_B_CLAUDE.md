@@ -3861,3 +3861,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1607 (topic check): item 103 (c). The adversarial computation supports C1471 at q0 = 0.9 with c0 about 0.6 on small forms and suggests a discrete-derivative inequality (total single-coordinate loss of analytic rank at most a constant times the rank) as the route to a proof.
 
 - Round 1608 (topic check): item 103 (a). The multipartite template now covers s = 4 and s = 5 with a uniform structure in which the only case-specific input is a finite nondegeneracy check; the next round formulates the general-s induction (C1476) and checks nondegeneracy for s = 6, which would give the s = 6 case at p = 1/2 independently of R642 and point to all s.
+
+- Round 1609 (topic check): item 103 (a). The multipartite route now gives, pending audit, the exp(-c_s n^2) bias bound for the s-clique parity at p = 1/2 for every fixed s (R651), the main target C1420 of this line at p = 1/2. The next priorities are an audit-ready proof document for general s and the extension to every p (C1477).
