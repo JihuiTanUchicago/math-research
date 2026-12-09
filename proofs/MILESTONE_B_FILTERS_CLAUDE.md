@@ -17576,3 +17576,29 @@ Equivalence of the two forms of (I2): 100 random bilinear instances, 0 disagreem
 2. The positive-correlation sufficient condition may itself fail for bilinear W while (I2) holds; it was not tested separately.
 3. The counterexample laws are on F2^3 with small supports; they show only that the abstract route fails, not anything about C1478.
 
+
+
+## Section 487 (round 1622, item 104 round 8/10): (I2) at k = 3, 4 (R664); F343
+
+Status: PENDING AUDIT.
+
+### 487.1 Computation (experiments/s41/r1622_corr.py)
+| k | n | instances | (I2) violations | max (I2) ratio | SC violations | max SC ratio |
+|---|---|---|---|---|---|---|
+| 3 | 3 | 3000 | 0 | 1.000 | 169 | 1.065 |
+| 3 | 4 | 2000 | 0 | 1.000 | 12 | 1.029 |
+| 4 | 3 | 2000 | 0 | 1.000 | 169 | 1.068 |
+| 4 | 4 | 1500 | 0 | 0.964 | 20 | 1.042 |
+All quantities are exact for each instance (enumeration over x and spans U_x).
+
+### 487.2 Reading
+(I2) holds in every instance and is tight; the positive-correlation sufficient condition of R663 fails (F343). The slack used by (I2) is the excess |U_x| / 2^(#{g : e_g in U_x}).
+
+### 487.3 Induction idea (not carried out)
+P(W = 0) = P(W_(-k) = 0) P(W_k = 0 | W_(-k) = 0); conditionally on W_(-k) = 0 the pairs (x, y) form a bilinear variety on which W_k is a bilinear form; the base case k = 2 is rank subadditivity (R662).
+
+### 487.4 Referee self-criticism
+1. The round produced only a computation and a negative result for the sufficient condition; no proof progress on (I2) for k >= 3.
+2. The test families are small (n <= 4) and random; structured families (for example slices of a symmetric tensor) were not targeted.
+3. The (I1) part of C1478 was not addressed in rounds 1621-1622.
+

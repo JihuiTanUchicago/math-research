@@ -3887,3 +3887,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1620 (topic check): item 104 (b). C1478 now splits into two cleaner inequalities, each holding with equality cases in all exhaustive tests; the z part is a correlation inequality for a positive-definite weight (proved for two slices, FKG unavailable), the x/y part an averaging problem for the proved per-member bound.
 
 - Round 1621 (topic check): item 104 (b). The z part of the cubic inequality is now a precise statement about the images of a linear family of maps, and a counterexample class (mixtures of subspace laws) shows that generic correlation inequalities cannot prove it; a dedicated argument using linearity in x is required.
+
+- Round 1622 (topic check): item 104 (b). (I2) is robust in every test at k = 3, 4, but both generic routes (positive definiteness, F342; positive correlation, F343) fail, so the cubic inequality needs a structural induction; item 105 should give it a few focused rounds after the SGEN audit support.

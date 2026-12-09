@@ -1131,3 +1131,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1620: Harris (FKG) inequality and Shearer/Han inequalities are mentioned as candidate tools only; no result is quoted.
 
 - Round 1621: no new external references.
+
+- Round 1622: no new external references.

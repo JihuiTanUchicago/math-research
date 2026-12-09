@@ -1138,3 +1138,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1619: R661 (two-slice C1478 exhaustive; pencil formula) <- R659
 - Round 1620: R662 (SPLIT: per-member drop bound, z-part for two slices) <- R659, R661; F341 (FKG route fails)
 - Round 1621: R663 ((I2) in W-form; structure lemma) <- R662; F342 (positive definiteness insufficient)
+- Round 1622: R664 ((I2) at k = 3, 4 computationally; SC fails) <- R663; F343

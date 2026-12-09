@@ -1995,3 +1995,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1620: F341. Proving the z part (I2) of C1478 by FKG/Harris correlation fails: p(z) proportional to 2^(-rank M_z) does not satisfy the lattice condition p(z and w) p(z or w) >= p(z) p(w) (fails in 1711 of 3000 random three-slice instances; already rank(A+B+C) + rank A <= rank(A+B) + rank(A+C) fails for A = B = C = [1]), although (I2) itself held in every instance.
 
 - Round 1621: F342. (I2) does not follow from the positive definiteness of the law of W: random mixtures of uniform laws on subspaces of F2^3 violate prod_g P(W_(-g) = 0) <= P(W = 0)^2 in 243 of 4000 cases, and random nonnegative-Fourier laws in 28 of 787 (worst ratio 1.14); any proof must use that the subspaces U_x depend linearly on x.
+
+- Round 1622: F343. The sufficient condition of R663 (positive correlation, under the 1/|U_x|-tilted law of x, of the events that e_g lies in U_x) fails for bilinear families in 370 of 8500 random instances (worst ratio 1.068), while (I2) itself holds in all of them; the proof of (I2) must use the excess of |U_x| over 2^(number of unit vectors in U_x).
