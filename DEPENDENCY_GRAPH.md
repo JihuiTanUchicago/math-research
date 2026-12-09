@@ -1185,3 +1185,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1666: R707 (GL equivariance of T; slice phases vanish on (ker l)^4, partition rank <= 4) <- R706, R699
 - Round 1667: R708 (halving map Phi, exact sequence, Phi(T_P) = T3(2P)) <- R699, R698; C1493d <- C1494 (prank of Phi) + C1495 (classical quartics of bounded partition rank)
 - Round 1668: R709 (C1494 analytic version <- C1496 diagonal lemma, by Jensen) <- R708, R687
+- Round 1669: R710 (Fourier form, monotonicity, normal form, affine lemma, weak step for C1496) <- R709; C1496 <- C1497 (good-coordinate induction step)

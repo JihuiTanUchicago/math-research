@@ -18783,3 +18783,22 @@ B_y(x,z) = T(x,z,y,.). bias(T) = E_y 2^(-arank B_y); bias(Phi T) = Pr_{x,y}[T(x,
 
 
 [Auditor note, run 138 (2026-12-09): Section 533, R709 (i): second AI audit: no gap found (bias(T) = Pr[T(x,z,y,.) = 0] = E_y 2^(-arank B_y); x -> B_y(x,x) is additive because B_y is symmetric; Jensen needs C >= 1, as the registry row says). R709 (ii): the case rank D = 1 and the Fourier bound 1/2 + 2^(-d-1) rechecked. C1496 remains a conjecture; hostile exhaustive test by the auditor: all tuples of m symmetric matrices over F2 for (n, m) = (2, 2), (2, 3), (3, 2), (3, 3), (4, 2): 0 violations of Pr[B = 0] <= (3/4)^(rank D), with many equality cases (not only x_1 z_1). The searches r1668_aniso.py, r1668_arank.py were not re-run; the arank / prank conversion is cited, not checked. Script audits/scripts/audit_r1662_r1667.py (part F).]
+
+## 534. Round 1669: the diagonal lemma, reductions (R710) and F356
+
+### 534.1 Proved
+Fourier form Pr[B = 0] = E_lambda 2^(-rank lambda B); monotonicity under restriction and projection; normal form B = x o z + A(x,z); affine lemma E 2^(-rank(beta_lambda + A)) <= E 2^(-rank beta_lambda); weak step Pr <= p1.
+
+### 534.2 Computation
+| Test | scope | result |
+|---|---|---|
+| C1496, all symmetric B | (n,m) in (2,1..3), (3,1..3), (4,1), (4,2); 573892 maps | 0 violations, max d/arank 2.4094 |
+| normal form, C1496 | d = 2, 3 all A; d = 4 (3000), d = 5 (600) random | 0 violations |
+| fixed-coordinate half bound | d = 3 | fails in 81 of 512 |
+| step Pr <= (3/4) p1, fixed coordinate | d = 3, 4, 5 | fails in 24, 41, 2 cases |
+| step with best coordinate (C1497) | d = 2 to 5 | 0 failures |
+
+### 534.3 Referee self-criticism
+1. C1497 is supported only by small d; the best coordinate may not exist for larger d.
+2. The normal-form reduction uses the target projection, which loses the information from the coordinates outside D(U); this is harmless for upper bounds but may hide a simpler proof.
+3. No attempt at a non-inductive proof (e.g. a tensor-power or entropy argument) was made.

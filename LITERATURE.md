@@ -1185,3 +1185,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1666: no new references.
 - Round 1667: no new references (Green-Tao and Bhowmick-Lovett named in C1495 only as the classical analogues, not used).
 - Round 1668: no new references.
+- Round 1669: no new references.
