@@ -18407,3 +18407,25 @@ Outcome: the large-arank side of C1373 holds in every degree (audited); the degr
 1. N <= 5 data cannot distinguish an inverse theorem from the trivial behaviour of small cases.
 2. The external theorems behind R687 have not been opened by the auditor.
 3. Quantitative bounds for the cubic case (item 107 (c)) were not attempted.
+
+
+## 520. Round 1655: balanced forms and the integration lemma (R696, C1491)
+
+### 520.1 Realization
+Symmetric T is T_F for a non-classical cubic phase iff T[e][e][f] = T[f][f][e] (balanced). Explicit F: C from distinct triples, Q_ef = T[e][e][f], L_e = T[e][e][e].
+
+### 520.2 Checks (experiments/s41/r1655_realize.py, 1 s)
+
+| check | cases | failures |
+|---|---|---|
+| realization of random balanced forms (all h, g, k, x) | 8 | 0 |
+| T_F balanced for random F | 8 | 0 |
+| random rank-one symmetric pieces that are unbalanced | 1829 of 2000 | (obstruction) |
+
+### 520.3 Status of C1490
+(a) Tao-Ziegler (low characteristic, any finite field). (b) reduced in degree 3 to C1491 (integration of low-slice-rank balanced forms).
+
+### 520.4 Referee self-criticism
+1. C1491 is the real content and is untouched beyond the obstruction.
+2. The Tao-Ziegler structure results may already contain C1490 (b); not confirmed.
+3. Degree 4 (quartic phases and their balanced 4-linear forms) has not been considered.

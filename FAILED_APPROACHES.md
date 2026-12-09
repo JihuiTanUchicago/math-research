@@ -2035,3 +2035,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1652: no new failed approach. Note: the plan to use the U4 norm for a degree-3 non-classical phase was void (its fourth derivative is trivial); the third derivative is the right object.
 - Round 1653: no new failed approach.
 - Round 1654: no new failed approach.
+- Round 1655: F-note (not an F-entry): integrating a symmetric slice-rank decomposition of T_F piece by piece fails in general, since rank-one symmetric pieces are usually unbalanced (R696 (ii)).
