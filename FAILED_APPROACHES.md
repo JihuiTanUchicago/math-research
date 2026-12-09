@@ -2124,3 +2124,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1741: F385 (error in R762). The coin polynomial p_A(eps) = sum over S subset A of hat F(S) eps^abs(S) of F = (-1)^f has eps-degree equal to the real degree of F, not the F2-degree of f; the V. Markov bounds abs(W_1) <= D, abs(W_2) <= 2 floor(D/2)^2 were derived from a false degree claim (counterexample for W_2: chi_(e,f), D = 1, W_2 = 1). Lesson: F2-degree and real degree must never be identified.
 - Round 1742: no new F-entry.
 - Round 1743: no new F-entry. Note: two kernel indicators never repair the two-repair forms at d = 4 (R783).
+- Round 1744: no new F-entry. Note: no repairing pair at d = 4 has both fibres on one shortest cycle, so repairs that concentrate on a single cycle cannot handle the two-repair forms (R784).

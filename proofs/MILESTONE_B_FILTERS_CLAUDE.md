@@ -20419,3 +20419,39 @@ g_x(y) = [B(x,y) = 0] = g_y(x); zero diagonal.
 1. The symmetry lemma is immediate from B(x,y) = B(y,x).
 2. Only the negative fact about two kernel indicators was established; the actual two-repair pattern was not classified.
 3. No d = 5 check of (ii).
+
+## 612. Round 1744: two-repair forms at d = 4 (R784) and item 116 summary
+
+### 612.1 Data (r1744_pairclass.c, exhaustive, d = 4, t = 2)
+| Quantity | Value |
+|---|---|
+| two-repair forms | 3360 |
+| shortest cycle length | 3 (all forms) |
+| directed 3-cycles per form | 2, node-disjoint (6 nodes) |
+| repairing pairs per form | 54 (min = max) |
+| pairs with one fibre on each 3-cycle | 181440 of 181440 |
+| pairs on a common shortest cycle | 0 |
+| target types ZP / PP / ZZ / other | 120960 / 60480 / 0 / 0 |
+
+Z = kernel indicator (target 0), P = predecessor target (target y with arc y -> x). d = 3 has no two-repair form.
+
+Rule (C1523): one modification per node-disjoint shortest cycle, at most one kernel indicator. Together with R775, R776 (single cycle: one modification, Z or P) this is exact at d = 4.
+
+### 612.2 Item 116 summary (rounds 1735-1744)
+| Result | Content | Audit status |
+|---|---|---|
+| R775, R776 | cyclic forms: shortest cycles of length 3 or 4; single repairs use target 0 or the predecessor | pending |
+| R777, F383 | global kernel-indicator rules fail | pending |
+| R778 | witness method at t = 3, exhaustive at d = 4 | pending |
+| R779, F382 | C1522 at d = 5, 6 on adversarial forms, at most two modifications | pending |
+| R780, F384 | per-clique second order not controlled by first order | pending |
+| R781, R782, F385 | R762 (i), (ii) and the R763 application withdrawn; consistency sweep; R755 degree lemma confirmed | pending |
+| R783 | kernel-indicator symmetry; two kernel indicators never repair the d = 4 two-repair forms | pending |
+| R784 | two-repair forms at d = 4: two disjoint 3-cycles, one fibre per cycle | pending |
+
+Open: C1521, C1522 (C1523 as the concrete rule), C1518c, C1512b. pequalnp recheck: FETCH_HEAD 4db4bf9, unchanged. Next: item 117 (rounds 1745-1754).
+
+### 612.3 Referee self-criticism
+1. P is defined by an arc y -> x for the target y; whether every P target found is the predecessor on the specific 3-cycle through x was not separately checked.
+2. The rule is exact only at d = 4, where all hard forms have the very rigid two-disjoint-triangles shape; d = 5 has 4-cycles and possibly overlapping cycles.
+3. No proof yet that one modification per disjoint cycle suffices; the classification is a count, not an argument.

@@ -1260,3 +1260,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1741: R781 (correction: R762 (i), (ii) and the application of R763 withdrawn; F385) <- R762, R763
 - Round 1742: R782 (consistency sweep after F385; R755 degree lemma confirmed, witness method unaffected) <- R781, R755
 - Round 1743: R783 (kernel-indicator symmetry; two-repair forms not repaired by two kernel indicators) <- R776, R777; WRITEUP Section 29 (R774 to R783)
+- Round 1744: R784 (two-repair forms at d = 4: two disjoint 3-cycles, one modified fibre per cycle, ZP or PP targets) <- R775, R776, R783; Section 612 (item 116 summary)
