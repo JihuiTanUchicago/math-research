@@ -1198,3 +1198,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1679: R720 (sigma_4: alternating form J4 of partition rank <= 10, phase a function of |x|/8) <- F351, R704; F362 (classical C1495 false); C1495 replaced by C1495b (non-classical)
 - Round 1680: R721 (||e(P)||_U4^16 = bias(T_P); conditional on H-TZ (Tao-Ziegler low-characteristic structure, as described in the BFHHL abstract): C1490 (b) in degree 4, hence C1492, C1493d, C1495b qualitatively) <- R686, R687
 - Round 1681: R722 (degree-4 case of C1373 conditional on H-TZ) <- R686, R687, R721, R680-R684, R693, R694, R698, H-TZ (literature, unconfirmed)
+- Round 1682: R723 (derivative step: many D_h P are low-complexity cubics by R698) <- R698, R721; H-TZ (degree 4) <- C1503 (derivative integration) or the Tao-Ziegler correlation form plus exact measurability (unconfirmed for p = 2)

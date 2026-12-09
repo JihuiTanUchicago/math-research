@@ -19067,3 +19067,20 @@ Assume H-TZ. Every bounded function of a fixed degree <= 4 non-classical phase i
 1. H-TZ is still a hypothesis; only the correlation form of Tao-Ziegler is confirmed by a snippet.
 2. The proof outline is not written line by line (Fourier over the factor, number of terms, error terms).
 3. The end-to-end check covers one phase whose advantage is trivially small for large n (edge count mod 8).
+
+
+## 548. Round 1682: derivative step towards H-TZ (R723)
+
+### 548.1 Statement
+T of D_h P = T_P(h,.,.,.); bias(T_P) = E_h bias(T_P(h,.,.,.)); for a bias(T_P)/2 fraction of h, D_h P is low-complexity by R698. H-TZ (degree 4) follows from C1503.
+
+### 548.2 Computation (r1682_deriv.py)
+| N | entries checked | mismatches | averaging identity | Markov bound |
+|---|---|---|---|---|
+| 4 | 4096 | 0 | exact | holds (4 of 4) |
+| 5 | 16000 | 0 | exact | holds (4 of 4) |
+
+### 548.3 Referee self-criticism
+1. C1503 is the substantive step and is not proved; the factors of D_h P vary with h.
+2. The constants from R698 are only quoted, not tracked.
+3. The energy-increment alternative was not written out.
