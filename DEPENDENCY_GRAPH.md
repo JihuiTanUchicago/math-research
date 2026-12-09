@@ -1205,3 +1205,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1686: R726 (degree-4 case of C1373, full argument) <- R686, R687, R721 (i), Tao-Ziegler Theorem 1.20 (located, human confirmation pending), C1505 (uniform degree <= 3 bound; expected from R680-R684, R693, R694, R698)
 - Round 1687: R727 (s_1, s_2, s_3 tend to 0: C1505 proved up to cited theorems) <- R501, R686, R687, R698, Tao-Ziegler Theorem 1.20 (s = 1, 2); hence R726 (degree-4 case of C1373) holds up to cited theorems
 - Round 1688: R728 (base in the model of R687; every fixed degree D: s_D(n) -> 0) <- R686, R687, Tao-Ziegler Theorem 1.20 (all s); R727 base now via R728 (i)
+- Round 1689: R729 (admissible degree of the R728 chain; F366 architecture limit) <- R686, R728

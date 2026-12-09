@@ -2069,3 +2069,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1686 (no new F-entry).
 - Round 1687 (no new F-entry).
 - Round 1688 (no new F-entry).
+- Round 1689: F366. The dichotomy-plus-structure induction (R726-R728) cannot give growing degree: the per-level tolerance loss 2^((D-1) K_D) compounds over D levels and the large-rank threshold carries the factor a^(-D) of R686; with q = 1, delta = 1/4 the admissible degree is at most 4 for log2 n <= 10^6 under the linear structure bound, and 113 even with K_D = 1.

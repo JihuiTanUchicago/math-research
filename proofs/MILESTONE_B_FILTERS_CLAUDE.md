@@ -19243,3 +19243,26 @@ The fixed-degree theorem is qualitative; C1373 needs degree n^(c delta). The obs
 1. The planted model of R687 is described in words; the formula assumes edges inside K are forced to 1 and all others independent p-biased, to be matched with R687 exactly.
 2. R686/R687 are applied in every degree D as registered; their constants grow with D.
 3. The statement covers phases of a single polynomial; functions of several polynomials of degree <= D reduce to it by Fourier over the factor, which is not written out here.
+
+
+## 556. Round 1689: admissible degree of the induction (R729) and F366
+
+### 556.1 Recursion
+s_D <= 2^D (L_D + 2^((D-1) K_D) s_(D-1)); G_D = 2^(D-1) log2(1/eps)/a^D; delta0 = 2^(-G_D/2^D); eps_(D-1) = eps 2^(-(D-1) K_D - D); base log2(1/eps_1) <= (2 - 4 delta) log2 n.
+
+### 556.2 Computation (r1689_recursion.py; q = 1, delta = 1/4, eps = 0.1)
+| K_D hypothesis | log2 n = 10 | 100 | 10^3 | 10^4 | 10^6 |
+|---|---|---|---|---|---|
+| log2(1/delta0) | 1 | 2 | 3 | 3 | 4 |
+| log2(1/delta0)^2 | 1 | 2 | 2 | 2 | 2 |
+| 1 (unrealistic) | 2 | 9 | 31 | 99 | 113 |
+
+a^(-D) for D = 2..6: 5.8, 54.9, 726.1, 12323.6, 255562.1.
+
+### 556.3 Conclusion
+The architecture is constant-degree (F366). Literature: quantitative U4 (Tidor, p = 2), U5 and U6 (Milicevic, F2^n), quasipolynomial U4 (Milicevic); correlation form only.
+
+### 556.4 Referee self-criticism
+1. The model of K_D is hypothetical; the true dependence in Tao-Ziegler is not known to be even primitive recursive.
+2. Constants in R686 might be improvable (the a^D loss comes from the coupling with D independent q/D sets); the conclusion F366 is about the present proof, not about C1373.
+3. The table caps D at 200 and uses floating point; the qualitative conclusion does not depend on these.
