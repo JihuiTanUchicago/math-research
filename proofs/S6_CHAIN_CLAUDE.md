@@ -92,3 +92,13 @@ For u in F2^A1 let M_u = sum over a of u_a T^x0[a, ., .] (a B x E matrix); 2^(-a
 ## Dependencies not proved here
 
 R574 (SPARSE-VDC, any degree), R575 (RANDOM-RANK), R622 (AFFINE-EXP-MOMENT), the Odlyzko bound and Chernoff bounds.
+
+## 10. General p in (0.08, 1/2] (R645, round 1602)
+
+For q = 2p < 1 the proof above changes in four places.
+1. Apex factorization (Section 4). The apex bits nA(x0), nB(x0) are Bernoulli(p). The factor for x0 is P_p(T^x0(nA, nB, .) = 0) <= E_(nA) (1-p)^(rank M_nA) (PIVOT bound: a Bernoulli(p) vector lies in a subspace of codimension r with probability at most (1-p)^r). Light nA (|nA| < delta m, delta < p) has probability exp(-c m). Only apex pairs with x0 g in S are free, so g ranges over E_x0 = {g : x0 g in S}, of size >= q m/2 except exp(-c m).
+2. Masks. Direction bits are uniform only on S. In 7.1, 7.3 and 7.5 the vectors H_g, eta_b and h(a, .) are uniform on their S-coordinates; the S-bits involved (A1 x {g}, {b} x C, {a} x D) are private to the same vertex as the process variable, so they act as column-block masks of density q on L_g, Gamma_b and Theta_a. The dual vectors x, y vanish off S (rows ac, columns bd not in S), which adds row masks private to a or b. A matrix of rank R has R/6 independent columns in distinct blocks; each block survives with probability >= min(p, q), so the masked rank is >= min(p,q) R/12 except exp(-c R).
+3. Thresholds. Take beta_gamma = 0.08 in 7.2 (Delta in C1). Since every type class has at most 1.1 |C1|/31 < 0.036 |C1| elements, Delta meets at least two type classes in >= gamma m points; hence in 7.5 any Delta1 meeting one type class in gamma m points gives a pair v != w. The y-selection in 7.4 can use beta_y = 0.1 (y uniform on its S-coordinates). SHARP RANK-CODE SELECTION (R643) handles gamma = G_R[C1,g], Bernoulli(p), for beta_gamma = 0.08 < p.
+4. Types. C1 = {c : x0 c in S, v_c|S5 != 0} has about q (31/32) m elements and each type about q m/32; atypical apices have probability exp(-c m), independently across x0.
+With these changes every step of Sections 5-8 holds with constants depending on p, and |bias_p(6-clique parity)| <= exp(-c(p) n^2) for every fixed p in (0.08, 1/2]. Exact checks: r1602_biased.py (PIVOT bound, biased factorization, TWO-TYPES).
+

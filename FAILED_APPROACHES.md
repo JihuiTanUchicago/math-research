@@ -1955,3 +1955,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1600: F334. In R642 beta = 0.07 was chosen relative to |D1|, but in step (d) the sets Delta1 lie in D1 and delta (about |D1|/2 elements) and are measured relative to that set; the type argument then needs beta >= 0.15. With beta = 0.15 both selection steps remain exponentially small (H(0.15) = 0.61 < 0.85), so the theorem is unaffected; the constant is corrected in proofs/S6_CHAIN_CLAUDE.md Section 9.
 
 - Round 1601: DELETION alone (arank_S >= arank - 3 |S^c|) gives C1458 only for arank(T) > 3 (1 - q) N (1 + eps); it fails for low-rank forms where the rank sits on few coordinates (diagonal cubics), which is why C1471 is still open.
+
+- Round 1602: no new failed approach; the earlier constraint beta_y >= 0.15 (F334) is superseded by the two-types choice of R645 (3).

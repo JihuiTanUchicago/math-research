@@ -16992,3 +16992,30 @@ The bootstrap predicts c(0.81) >= 0.728^2 = 0.530, consistent with 0.547.
 2. The open case of C1471 (low analytic rank, at most 6 (1 - q0) N) contains the diagonal and induced-matching examples, which are exactly the hard cases of C1458 (F307, F322); the reduction moves the problem rather than shrinking it substantially.
 3. The sample minima at N <= 6 are not worst cases (the exact adversarial search of R625 found smaller ratios); they only illustrate consistency with the bootstrap inequality.
 
+
+
+## Section 467 (round 1602, item 102 round 8/10): the 6-clique parity for p in (0.08, 1/2] (R645); C1472
+
+Status: PENDING AUDIT.
+
+### 467.1 Result
+For every fixed p in (0.08, 1/2], |bias_p(6-clique parity of G(n,p))| <= exp(-c(p) n^2) (null model). The proof is proofs/S6_CHAIN_CLAUDE.md Sections 1-9 with the four changes of its new Section 10.
+
+### 467.2 The four changes
+(1) Biased apex factorization with the PIVOT bound; only apex pairs in S. (2) S-masks as block masks private to the process vertex; masked rank >= min(p,q) R/12 except exp(-c R). (3) Thresholds beta_gamma = 0.08 (two types inside every large Delta) and beta_y = 0.1; R643 gives the gamma-selection for beta_gamma < p. (4) Types on C1 of size about q m.
+
+### 467.3 Exact checks (experiments/s41/r1602_biased.py)
+| Check | Cases | Failures |
+|---|---|---|
+| PIVOT bound P_p(X in V) <= (1-p)^codim | 600 (200 subspaces x 3 values of p), n <= 8 | 0 |
+| Biased apex factorization and its pivot bound | 10 instances, 2^12 apex bits each | 0 |
+| TWO-TYPES (a set larger than every class meets two classes) | all type maps, n <= 7, 3 types | 0 |
+
+### 467.4 C1472
+(a) p <= 0.08: refine the types so that the largest class is a smaller fraction (for example types of the pair (h(x0 c), h(x1 c)) for two apices), lowering the threshold below p. (b) Planted model: restrict to S1 = S - E(K), |K| <= n/20, as in R615 and R632.
+
+### 467.5 Referee self-criticism
+1. Section 10 of the S6 document lists the changes but does not rewrite Sections 5-8 with p-dependent constants; an auditor must re-run each step with the masks.
+2. In change (2) the dual vectors x, y vanish off S and the row masks they create are private to a or b only because S-membership of ac and bd is private; this is true but was not stated in R636-R642, which were written at q = 1.
+3. The threshold 0.08 is an artifact of the 31 S5-types; the true range of the method may be all p > 0, but that is C1472 (a).
+

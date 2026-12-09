@@ -3847,3 +3847,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1600 (topic check): item 102 (a)-(d). The s = 6 result now has a self-contained proof document (proofs/S6_CHAIN_CLAUDE.md) for audit, with one constant corrected (F334); R643 removes one of the two obstacles to general p. Next: C1470 for p in (0.15, 1/2) with S-masks, then the general-s induction C1463.
 
 - Round 1601 (topic check): item 102 (c), cubic case. R644 reduces the inheritance conjecture C1458 to a single sampling rate q0 close to 1 (C1471), where it is already proved for forms of linear analytic rank by DELETION; the open part is forms whose rank is concentrated on few coordinates.
+
+- Round 1602 (topic check): item 102 (a). The 6-clique parity bound now holds for every fixed p in (0.08, 1/2] in the null model (R645), so s = 6 is within reach of the s = 4, 5 statements; the missing pieces are p <= 0.08 (finer types) and the planted version (C1472).
