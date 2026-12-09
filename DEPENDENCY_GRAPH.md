@@ -1238,3 +1238,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1719: R759 (star plus matching: closed-form vertex blocks, tails below 3.2e-3 rho; sparse quadratics tail at most 0.33 M^2 P_3 at n = 7) <- R750, R758
 - Round 1720: R760 (sparse quadratics: vertex tail <= P_3 2^r; hill-climbed constant 0.44 for C1517) <- R759, audit run 142 lemma
 - Round 1721: R761 (C1512 = CHLT Conjecture 6: literature status; N = 6 data, cubic 3.0 > 21/8) <- R743, R744, audit run 143 lemma
+- Round 1722: R762 (signed level-1, level-2 sums on any edge set bounded by D and D^2/2 via V. Markov), F376 <- R743, R761

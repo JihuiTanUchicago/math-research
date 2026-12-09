@@ -2102,3 +2102,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1719: no new F-entry.
 - Round 1720: no new F-entry.
 - Round 1721: no new F-entry. Note: hill climbing over monomials did not converge at N = 6, D = 6 (2.91 below the D = 5 value 3.19).
+- Round 1722: F376. Bounding the second-order planted term vertex by vertex through the star coin problems gives (n M_adj + (n + 1) M_dis) D^2/2, about k D/2 times rho D: too weak by a factor k. Signed bounds per vertex are fine (V. Markov); the loss is summing n of them without cancellation.

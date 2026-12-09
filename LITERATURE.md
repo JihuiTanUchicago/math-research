@@ -1238,3 +1238,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1719: no new literature.
 - Round 1720: no new literature.
 - Round 1721 (web search snippets only): Chattopadhyay, Hatami, Lovett, Tal, Pseudorandom generators from the second Fourier level and applications to AC0 with parity gates (ECCC TR18-155): Conjecture L_(1,2)(Poly_(n,d)) = O(d^2). Blasiok et al. (arXiv 2107.10797): even L_(1,2)(Poly_(n, polylog n)) <= n^(0.49) would give nontrivial PRGs for polylog-degree F2-polynomials. Becker, Slote, Volberg, Zhang (arXiv 2412.10842): the CHHL conjecture holds at degree 2. No 2023-2026 result for general degree >= 3 appeared in the search.
+- Round 1722: V. A. Markov inequality for derivatives of bounded polynomials (classical, extremal Chebyshev polynomials) used for signed level sums; no new search.

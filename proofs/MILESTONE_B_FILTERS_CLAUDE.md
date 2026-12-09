@@ -19995,3 +19995,22 @@ Quadratic maximum 21/8 (auditor lemma); Parseval cap at N = 6: 3.873.
 1. N = 6 is too small to separate d^2 growth from the Parseval cap.
 2. The literature check used search snippets; no paper was opened.
 3. The D = 6 search did not converge.
+
+
+## 590. Round 1722: signed level sums via V. Markov (R762), F376
+
+### 590.1 Lemma
+p_A(eps) = sum over S subset A of hat F(S) eps^abs(S), degree <= D, bounded by 1: abs(W_1(A)) <= D, abs(W_2(A)) <= c_2(D) (= D^2/2 for D even).
+
+### 590.2 Data (r1722_signed2.py)
+| n | k | D | polys | max abs(T_v) | max abs(W_2(all)) | Markov | max second/first | max second | max per-vertex bound |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 | 3 | 2 | 60 | 0.250 | 1.125 | 2 | 2.50 | 0.0500 | 0.0500 |
+| 6 | 4 | 3 | 60 | 0.344 | 1.188 | 2 | 21.67 | 0.1755 | 0.1875 |
+| 7 | 4 | 2 | 20 | 0.375 | 1.125 | 2 | 2.70 | 0.0911 | 0.1054 |
+| 7 | 4 | 3 | 20 | 0.080 | 0.774 | 2 | 3.86 | 0.0501 | 0.0501 |
+
+### 590.3 Referee self-criticism
+1. Small n: M_adj/rho = (k - 2)/(n - 2) is large here, so second/first ratios are not asymptotic.
+2. Random polynomials only; no adversarial search for aligned T_v.
+3. c_2(D) for odd D was taken from the lower even Chebyshev polynomial; the exact extremal constant for odd D should be checked.
