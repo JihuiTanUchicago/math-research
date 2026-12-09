@@ -5691,3 +5691,42 @@ r1646_plantedD.py 'per-K cases 200 failures 0'.
 
 Verdict: R683 to R689: second AI audit: no gap found (R683, R687 conditional on external theorems whose texts
 were not opened by the auditor). Not an independent human review.
+
+## Pass of 2026-12-09, audit run 135 (third unit): Section 514 (R690)
+
+Audited text: Section 514 as of commit 3d0efcd, read completely, with registry row R690.
+Findings: (i) OK; (ii) OK (slice decomposition written out in the note); (iii) OK; (iv) OK; kernel remark
+(R = I u J). 514.2: rows star, matching, clique, cycle reproduced; 'random' row not compared (different samples;
+14 random graphs of the auditor give ratios inside 0.77 to 2.95). C1488, C1489: conjectures, not audited;
+clique data extended to N = 64 by symmetry (consistent with C1488).
+$ python3 audits/scripts/audit_r690_oddgraph.py
+G1 bias(T_Q) = E_h 2^(-rank L_h)                                   cases     10  failures 0
+   star     N 4 nu 1 tau 1 arank 2.300
+   matching N 4 nu 2 tau 2 arank 2.385
+   clique   N 4 nu 2 tau 3 arank 2.069
+   cycle    N 4 nu 2 tau 2 arank 1.541
+   star     N 6 nu 1 tau 1 arank 2.791
+   matching N 6 nu 3 tau 3 arank 3.578
+   clique   N 6 nu 3 tau 5 arank 2.905
+   cycle    N 6 nu 3 tau 3 arank 2.476
+   star     N 8 nu 1 tau 1 arank 2.945
+   matching N 8 nu 4 tau 4 arank 4.771
+   clique   N 8 nu 4 tau 7 arank 3.735
+   cycle    N 8 nu 4 tau 4 arank 3.319
+G2 arank(T_Q) <= 3 tau(G)                                          cases     26  failures 0
+   arank/nu: min (0.77, 'cycle', 4) max (2.945, 'star', 8)
+G3 |E i^L (-1)^B|^2 <= 2^(-rank(A_B + diag c))                     cases     40  failures 0
+G4 some R with |R| <= 2 rank M has rank M[R,R] = rank M            cases    300  failures 0
+total failures: 0
+G5 arank(T_Q) for the clique K_N (odd graph complete), nu = floor(N/2):
+   N  8  arank 3.7353  arank/nu 0.9338
+   N  9  arank 3.7353  arank/nu 0.9338
+   N 12  arank 5.3955  arank/nu 0.8992
+   N 16  arank 7.0556  arank/nu 0.8820
+   N 17  arank 7.0556  arank/nu 0.8820
+   N 24  arank 10.3759  arank/nu 0.8647
+   N 32  arank 13.6962  arank/nu 0.8560
+   N 33  arank 13.6962  arank/nu 0.8560
+   N 48  arank 20.3368  arank/nu 0.8474
+   N 64  arank 26.9774  arank/nu 0.8430
+Verdict: R690: second AI audit: no gap found. Not an independent human review.

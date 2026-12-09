@@ -18282,3 +18282,6 @@ A vertex cover C gives i^Q = e(L_sigma/4 + B/2) given x_C. For such phases abs(E
 1. C1488 is supported only by N <= 9; a proof needs a lower bound for E_h 2^(-rank L_h) on graphs with a large matching.
 2. C1489 low-rank part is only sketched.
 3. Mixed families (cubic, Q/4, L/8 together) are still untreated.
+
+
+[Auditor note, run 135 (2026-12-09): 514.1, 514.3 (R690 (i) to (iv)) second AI audit: no gap found. (i) coefficient extraction in k, (ii) explicit slice decomposition with the forms h_c, g_c, k_c for c in the cover, (iii) and (iv) rederived (abs(E f)^2 = E_h [M h = 0] times a unit phase; planting changes c by even amounts only, so M restricts to U_K). Remark on the planted kernel: no principal minor is needed; rows I and columns J of a nonsingular r0 x r0 minor give R = I u J with abs(R) <= 2 r0 and rank M[R, R] >= r0 (G4). The whole table of 514.2 for stars, matchings, cliques, cycles (N = 4, 6, 8) reproduced by independent code. Additional data for C1488 (not a proof): for the clique the rank of L_h depends on abs(h) only, which gives arank(T_Q) = 5.40, 7.06, 10.38, 13.70, 20.34, 26.98 for N = 12, 16, 24, 32, 48, 64, ratio to nu decreasing from 0.90 to 0.843 (increments of exactly 3.3203 per 8 vertices, so about 0.83 nu). Script audits/scripts/audit_r690_oddgraph.py.]
