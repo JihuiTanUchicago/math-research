@@ -20139,3 +20139,19 @@ Minimum slack 0; never negative.
 1. The dichotomy C1519b was read off the table, not checked as a separate predicate (L = d) per form.
 2. No d = 5 exhaustive data.
 3. No proof of C1519 yet; the row lemma is elementary.
+
+
+## 597. Round 1729: dichotomy test (R769), F379
+
+### 597.1 Data
+| d | method | forms | with def > 0 | C1519b violations | min L among violations | C1519 violations |
+|---|---|---|---|---|---|---|
+| 3 | exhaustive | 512 | - | 0 | - | 0 |
+| 4 | exhaustive | 2^24 | - | 0 | - | 0 |
+| 5 | hill climbing | 450300 | 73272 | 36823 | 2 | 0 |
+| 6 | hill climbing | 32040 | 3927 | 3498 | 2 | 0 |
+
+### 597.2 Referee self-criticism
+1. The violating forms were not printed or classified; their structure (shared row spaces) is inferred from L = 2.
+2. C1519c is untested.
+3. The hill climbing objective drives towards degenerate forms; C1519 near-violations were not targeted this round.
