@@ -1182,3 +1182,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1663: R704 (T of e(lt/16) = l^4) <- R699; F354 (C1493b in coordinates fails) <- R704; C1493c replaces C1493b
 - Round 1664: R705 (classical slice phases e(l c/2): T = SL(l, T3)) <- R699; F355 (non-classical slices need a correction not of the simple pair form) <- R702, R704
 - Round 1665: R706 (closed form of non-classical slice phases; pair-piece identification) <- R699, R702, R705; resolves F355
+- Round 1666: R707 (GL equivariance of T; slice phases vanish on (ker l)^4, partition rank <= 4) <- R706, R699

@@ -18699,3 +18699,25 @@ lt = sum over nonempty U in L of (-2)^(|U|-1) x_U; lt m = sum of plus or minus x
 1. The pair identification was checked, not proved in full; the coordinate comparison in 530.2 is a sketch.
 2. The pair pieces REAL(S(E_S, A_L1)) have rank growing with |L1|, so R706 does not by itself bound the number of pieces basis-free.
 3. The D-only part for j = 2 was not identified as a classical slice by an exact check.
+
+
+## 531. Round 1666: basis-free slice phases (R707)
+
+### 531.1 Statement
+(i) T_(P o A)(h) = T_P(A h). (ii) T(e(lt P3)) vanishes on (ker l)^4. (iii) It is a sum of four terms l(h_i) times 3-linear forms, partition rank at most 4.
+
+### 531.2 Proof
+Adapted coordinates x = M y with l(M y) = y_1 make lt(M y) = y_1 and keep P3 o M of degree 3; R706 with L = {1} gives only entries E_(S union {1}), each containing index 1; equivariance transports the vanishing on {y_1 = 0}^4 back to (ker l)^4. A 4-linear form vanishing on V^4 with V of codimension 1 equals sum of l(h_i) F_i, where F_i is obtained by expanding each h_i along a complement of V.
+
+### 531.3 Computation (r1666_basisfree.py)
+| Check | N | cases | mismatches |
+|---|---|---|---|
+| equivariance | 4 | 8 phases, 2048 entries | 0 |
+| vanishing on (ker l)^4 | 4 | 24576 quadruples | 0 |
+| vanishing on (ker l)^4 | 5 | 393216 quadruples | 0 |
+| adapted-coordinate pattern | 4, 5 | 1536, 3750 entries | 0 |
+
+### 531.4 Referee self-criticism
+1. Equivariance was checked only at N = 4 with 8 random phases.
+2. C1493d (pair pieces on a bounded-codimension subspace) is the real remaining content and was not attacked.
+3. The step from vanishing on V^4 to partition rank at most 4 is standard but written without detail.
