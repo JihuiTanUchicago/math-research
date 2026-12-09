@@ -58,3 +58,8 @@ Random polynomials of degree <= D with at least one degree-D monomial, D = 3 (N 
 ## Dependencies
 
 None beyond elementary facts: the coupling y AND z, Jensen, the identity bias(F)^2 = E_h bias(D_h F), and the classification of quadratic forms over F2.
+
+
+## Auditor revision (second AI audit, run 132, 2026-12-09)
+
+Scope: the whole file (60 lines) at commit 61ce4d6. Verdict: second AI audit: no gap found (every step rederived; Theorem checked exactly, null and planted, for D = 2, 3, 4, N = 5, p = 1/2, 1/4, 1/10: audits/scripts/audit_sparse_vdc.py, 171 cases, 0 violations). One MINOR addition to Section 8, which the clique proofs use silently: the Theorem is applied to the conditional polynomial P_omega for each value omega of the conditioned (non-free) edges, and bias(P) = E_omega bias(P_omega), so by Jensen for t -> |t|^(2^(D-2)) once more, |bias P|^(2^(D-2)) <= E_omega E_(S,h) 2^(-rank M_omega[S,S]/2); in the multipartite route the degree-D part, hence M, does not depend on omega (only transversal cliques have D free edges). In Step 5 the shortest justification is the identity D_h (P_S) = (D_h P)_S for h supported in S, after which A = M[S,S] is the restriction of a polynomial of degree <= 2 to the coordinates of S.
