@@ -1214,3 +1214,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1695: R735 (consolidated fixed-degree theorem, proofs/FIXED_DEGREE_PLANTED_CLAUDE.md) <- R686, R687, R721, R726-R728, Tao-Ziegler Theorem 1.20, Milicevic / Moshkovitz-Zhu, Draisma-Karam
 - Round 1696: R736 (symmetric functions of edges: c_D about 1.1 D^(1/2) lower-bound side of C1508b) <- R734
 - Round 1697: R737 (stars, cliques, triangle counts do not beat matchings) <- R736
+- Round 1698: R738 (level decomposition; first-order term via level-1 Fourier growth; F368 high levels) <- R732; CHHL level-l bound (cited)

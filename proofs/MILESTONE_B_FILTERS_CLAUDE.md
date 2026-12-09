@@ -19436,3 +19436,25 @@ Closed form checked by brute force at n = 6, k = 3, m = 3: 0 mismatches.
 1. Triangle counts were limited to r <= 6 (15 edges).
 2. Mixed candidates (thresholds of thresholds, parities of thresholds) were not tested.
 3. The upper bound is untouched.
+
+
+## 566. Round 1698: level decomposition and the first-order term (R738), F368
+
+### 566.1 Decomposition
+Adv(F) <= sum over l of L_(1,l)(F) M_l, M_l = max over abs(S) = l of Pr[S subset E(K)] (about (k/n)^(v_l)).
+
+### 566.2 Exhaustive level-1 data (r1698_level1.py)
+| N | D | polynomials | max abs(sum hat F(i)) | max L_(1,1) |
+|---|---|---|---|---|
+| 5 | 1 | 2^5 | 1.0 | 1.0 |
+| 5 | 2 | 2^15 | 1.5 | 1.5 |
+| 6 | 2 | 2^21 | 1.5 | 1.5 |
+| 4 | 3 | 2^14 | 1.5 | 1.5 |
+
+### 566.3 Consequences
+First-order term <= rho 2^(3D) by the cited CHHL growth bound (o(1) up to D = c log n). The level sum with absolute values diverges (F368).
+
+### 566.4 Referee self-criticism
+1. The CHHL bound is taken from a table in a different paper (snippet), not from the original statement.
+2. N <= 6 exhaustive data say little about the growth in d.
+3. M_l was estimated, not computed exactly for all edge configurations.

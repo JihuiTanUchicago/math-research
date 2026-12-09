@@ -2078,3 +2078,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1695 (no new F-entry).
 - Round 1696 (no new F-entry).
 - Round 1697 (no new F-entry).
+- Round 1698: F368. Bounding the planted difference by the triangle inequality over Fourier levels with the known growth bound L_(1,l) <= l^l 2^(3 d l) fails: the sum over l diverges once l is of order (log n)^2, since (k/n)^(v_l) with v_l about (2 l)^(1/2) cannot beat l^l; level-by-level absolute values lose the cancellation present in the exact identity.
