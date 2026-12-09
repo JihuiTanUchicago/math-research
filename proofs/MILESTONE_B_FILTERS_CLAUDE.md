@@ -20639,3 +20639,30 @@ abs(Q2) <= D2^2 M_adj (constant 1) and abs(Q2) <= Dr^2 M_adj / 4 on all data; bo
 1. n <= 7 again; the dense tests are the strongest available exactly, but asymptotics are untested.
 2. Hill climbing at fixed degree normalises by D = 2 or 3 and never explores the degree-1 extremum, which is covered by R792.
 3. The n = 7 tests used only 3 random polynomials per cell.
+
+## 622. Round 1754: pendant trees on 4- and 5-cycles (R794) and item 117 summary
+
+### 622.1 Data (r1754_tree46.c)
+| Run | singular | 3-cycles ok | 4-cycles ok | 5-cycles ok | corank 2 (spanning) | trees sharing nodes |
+|---|---|---|---|---|---|---|
+| d = 6 L 17501 density 5 | 4561 | 4667 / 4667 | 42 / 42 | - | 148 (148) | 0 |
+| d = 6 L 17501 density 10 | 1399 | 1421 / 1421 | 8 / 8 | - | 30 (30) | 0 |
+| d = 6 L 17471 density 5 | 4496 | 4610 / 4610 | 8 / 8 | 3 / 3 | 125 (125) | 0 |
+| d = 5 H 17501 | 3000 | 3134 / 3134 | 41 / 41 | - | 175 (175) | 0 |
+
+### 622.2 Item 117 summary (rounds 1745-1754)
+| Result | Content | Audit status |
+|---|---|---|
+| R784, R785, F386 | two-repair forms: two disjoint 3-cycles, one fibre each; C1523; strong form false | pending |
+| R786 | pairing lemma (proof); F4^* explanation of the mod-3 rule | pending |
+| R787, F387 | 3-cycle lemma (proof); cycle row sums not zero in general; corank = nu in data | pending |
+| R788, R789 | pendants; rule u + c not in R_2 | pending |
+| R790, F388, R791, R794 | depth-1 rule fails at d = 6; pendant trees pass all data through d = 6 | pending |
+| R792, R793 | averaged second order: abs(Q2) <= D^2 M_adj at n = 6, 7, sparse and dense | pending |
+
+Open: C1523, C1525t, C1518d, C1521, C1522, C1512b. pequalnp recheck: FETCH_HEAD 4db4bf9, unchanged. Next: item 118 (rounds 1755-1764).
+
+### 622.3 Referee self-criticism
+1. All d = 6 evidence comes from lifts of d = 5 forms; native d = 6 singular forms remain unfound.
+2. Item 117 produced two proved lemmas and several well-supported conjectures, but no proof of a C1500 case beyond d <= 4.
+3. The disjointness of pendant trees is an observation without explanation.

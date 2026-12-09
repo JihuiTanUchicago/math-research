@@ -1270,3 +1270,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1751: R791 (pendant trees: uniform selection rule w + parent outside R_2, all tests through d = 6) <- R790, R789
 - Round 1752: R792 (vertex blocks and averaged second order for sparse polynomials, n = 6, 7) <- R764, R780, R781; item 117 (d)
 - Round 1753: R793 (C1518d on dense low-degree polynomials, n = 6, 7) <- R792; WRITEUP Section 30 (R784 to R793)
+- Round 1754: R794 (pendant trees on 4- and 5-cycles at d = 6, corank-2 forms) <- R791; Section 622 (item 117 summary)
