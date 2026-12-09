@@ -1142,3 +1142,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1623: R665 (disjoint supermultiplicativity) <- R662; F344 (full supermodularity fails); write-up Section 17
 - Round 1624: F345 (audit run 131 accepted: the general-s claim holds for s <= 6 only; s >= 7 conditional on NESTED MULTILINEAR SMALL BALL, C1479); item 104 closed, item 105 opened
 - Round 1625: R666 (s = 7: C1479 for r = 2) <- R654, R660, audit run 131 R1-R4; C1479 open for r >= 3 (s >= 8)
+- Round 1626: R667 (NESTED ROW PROCESS, C1479 for every r) <- R666, SGEN Section 10 (i), audit run 131 R1-R4; claimed (pending audit): C1420 for every s at every p; F346 (audit run 129 accepted)

@@ -17683,3 +17683,28 @@ The step of SGEN Section 10 (i) found missing by audit run 131 (R4) is supplied 
 2. Uniformity over alpha7(p1, .) adds 2^(O(m)) values to every union; this is within exp(-c m^2) but the constants are not tracked.
 3. The general case r >= 3 is only described (16.6); the s = 7 argument must be audited before the recursion is attempted on top of it.
 
+
+
+## Section 491 (round 1626, item 105 round 2/10): NESTED ROW PROCESS (R667); F346
+
+Status: PENDING AUDIT.
+
+### 491.1 Audit check
+No new audit of SGEN since run 131. Earlier audit run 129 (Sections 459-461) found the single-apex conjectures C1465-C1467 false as stated; accepted as F346.
+
+### 491.2 R667
+SGEN Section 17: NRP(d) by induction on the number d = s - 4 of apex parts. The base d = 2 is SGEN Section 10 (i); the step uses linearity of F_1(v_1, .) in the v_1-private block eta(v_1, Q_3), the locality of the elementary blocks G(v_1; v_2 v_3) (a depth-(d-1) instance on Q_2, ..., Q_d), NRP(d-1) for every v_1, Lemma B and Lemma A. The GENERAL NONVANISHING criterion (det[A; chi] nonzero in a set of rows iff the other rows and chi are independent) replaces the case-by-case criteria.
+
+### 491.3 Checks (experiments/s41/r1626_nested.py, s = 8, d0 = 26)
+| Check | Cases | Failures |
+|---|---|---|
+| J linear in eta(v5, P7) and in eta(v5, P8) | 24 | 0 |
+| depth-2 decomposition and locality | 12 decompositions, 48 perturbations | 0 |
+| depth-3 decomposition and locality | 12 decompositions, 36 perturbations | 0 |
+| general nonvanishing criterion | 300 random splits | 0 |
+
+### 491.4 Referee self-criticism
+1. The induction hypothesis must be applied to a depth-(d-1) instance in which v_1 contributes frozen fixed rows; that this instance satisfies the same hypotheses (including nested typicality) is argued, not checked beyond s = 8.
+2. The claim again covers every s; the lesson of audit run 131 is that such a claim must stay pending until the new sections are audited, and this report states it that way.
+3. R574 in general degree, which every s depends on, has never been audited line by line; it is now the main external dependency.
+

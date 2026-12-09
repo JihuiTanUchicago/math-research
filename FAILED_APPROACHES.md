@@ -2003,3 +2003,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1624: F345. SGEN Section 10 (i) and Section 14 claimed for s >= 7 that the blocks J_(v5 v6) depend on the apex-apex rows only through eta(v5 v6) and are independent across pairs; for s = 7 they also depend on eta(v5 v7), eta(v6 v7) and alpha7(p1, .) (exact check: 21, 19 and 21 changes in 60 random instances, m = 2, experiments/s41/r1624_s7blocks.py), so blocks of pairs sharing v5 share variables. Found by audit run 131; the general-s claim is withdrawn for s >= 7 and replaced by C1479.
 
 - Round 1625: no new failed approach.
+
+- Round 1626: F346 (from audit run 129). The single-apex conjectures C1465, C1466 and C1467 were stated for every apex x0, but on the event that h(x0 c) = 0 for all c (probability at least 2^(-6m)) the tensor T^x0 vanishes; only typical-apex versions are true and needed. Accepted; S6_CHAIN already uses typical apices.
