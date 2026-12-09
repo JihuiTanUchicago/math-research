@@ -1211,3 +1211,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1692: R732 (single-step Fourier identity; degree-free bound) and F367 <- none
 - Round 1693: R733 (adversarial advantage by degree; C1508) <- R732. Audit run 141 answered: non-classical large-rank interface (SPARSE-VDC, R686, R687 for non-classical P) repaired by the auditor; R726-R728 rely on that extension.
 - Round 1694: R734 (exact degree-2 optimum on 6 edges = MAJ3, c_2 >= 1.5) <- R733; C1508 revised to C1508b
+- Round 1695: R735 (consolidated fixed-degree theorem, proofs/FIXED_DEGREE_PLANTED_CLAUDE.md) <- R686, R687, R721, R726-R728, Tao-Ziegler Theorem 1.20, Milicevic / Moshkovitz-Zhu, Draisma-Karam

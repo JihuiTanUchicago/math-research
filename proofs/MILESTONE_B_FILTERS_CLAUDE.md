@@ -19379,3 +19379,20 @@ pequalnp: FETCH_HEAD 4db4bf9, unchanged; next recheck in round 1704.
 1. Restricted to 6 chosen edges at n = 5; not the global degree-2 optimum.
 2. The D^(1/2) growth in C1508b is a heuristic from majorities, not computed.
 3. C1506 and C1507 were never registered as separate statements; the table records them as not needed.
+
+
+## 563. Round 1695: consolidated proof file (R735)
+
+proofs/FIXED_DEGREE_PLANTED_CLAUDE.md: setting, theorem, cited theorems E1-E4, lemmas L1-L5 with audit statuses, induction (eps, r_D, K_D, n_D), exact checks, limits.
+
+| Check (r1695_base6.py) | p = 1/4 | p = 1/2 |
+|---|---|---|
+| edge sets (abs(S) <= 2) | 120 | 120 |
+| formula mismatches | 0 | 0 |
+| bound violations | 0 | 0 |
+| max abs(Delta) | 3/10 | 1/5 |
+
+### 563.1 Referee self-criticism
+1. The file restates rather than re-proves L1 and L2; their non-classical versions are in an auditor note, cited by run number.
+2. E1 is an AI-read statement; the file says so but cannot resolve it.
+3. Step 0 uses that a degree <= D non-classical polynomial takes values in a coset of 2^(-D) Z; this standard fact is not proved in the file.

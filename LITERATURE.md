@@ -1211,3 +1211,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1692: no new references.
 - Round 1693: no new references.
 - Round 1694: no new references; pequalnp clone unchanged (4db4bf9).
+- Round 1695: no new references (E1-E4 of proofs/FIXED_DEGREE_PLANTED_CLAUDE.md collect the recorded statements).

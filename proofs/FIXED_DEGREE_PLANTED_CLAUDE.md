@@ -1,0 +1,69 @@
+# The fixed-degree low-degree barrier for planted clique over F2 (consolidated, round 1695)
+
+Status: PENDING AUDIT as a whole. Each step lists its registered source and audit status (from audits/STATUS.md, runs up to 141). This file assembles MILESTONE_B_FILTERS_CLAUDE.md Sections 553 to 555 and the auditor extension of audit run 141; it introduces no new mathematics except the order of presentation.
+
+## 1. Setting
+
+- Edge variables x in F2^U, U = E(K_n), N = C(n, 2).
+- Null: every edge independently present with probability p, 0 < p <= 1/2.
+- Planted: a uniform k-set K of vertices; the edges inside K are set to 1, all other edges independent with probability p. Here k = n^delta with 0 < delta < 1/2 fixed.
+- For a bounded G: F2^U -> complex numbers, Adv(G) = abs(E_planted G - E_null G).
+- A non-classical polynomial of degree <= D over F2 is a map P: F2^U -> T = R/Z with all (D+1)-fold additive derivatives zero; it takes values in a coset of 2^(-D) Z.
+- s_D(n) = sup over non-classical P of degree <= D of Adv(e(P)), e(t) = exp(2 pi i t).
+
+## 2. Theorem
+
+For every fixed D >= 1, s_D(n) -> 0 as n -> infinity. Consequently every function Gamma o P with abs(Gamma) <= 1 and P of degree <= D has planted advantage o(1), uniformly in P.
+
+## 3. Cited external theorems (stated as recorded; none re-proved here)
+
+E1 (Tao-Ziegler, The inverse conjecture for the Gowers norm over finite fields in low characteristic, arXiv 1101.1469, Theorem 1.20, as recorded by audit run 140): GIP(s) is true for all choices of F and s: a polynomial Q of degree <= s + 1 with ||e(Q)||_(U^(s+1)) >= delta is a function of K(delta, s, F) polynomials of degree <= s with values in T. (AI reading of an extract; the extract prints the range of Q differently; human confirmation on the published text pending.)
+
+E2 (Milicevic, GAFA 2019; Moshkovitz-Zhu, arXiv 2211.05780, as cited in R687): partition rank is bounded by a function of analytic rank, prank <= f(arank), over every finite field.
+
+E3 (Draisma-Karam 2023, as cited in R687): partition rank at least G_D(r) gives an F_D(r)^D subtensor of partition rank at least r, over any field.
+
+E4 (Lampert, Discrete Analysis 2025:25, as cited in R684, used only in the degree-3 integration route R698): srk(f) <= 5 ark(f) + 4 log_q(ark(f) + 1) + 29 over every finite field F_q.
+
+## 4. Internal lemmas used
+
+| Label | Statement (short) | Source | Audit status |
+|---|---|---|---|
+| L1 | abs(E e(P))^(2^(D-1)) <= E_S 2^(-arank_S(T)) <= 2^(-a^D arank(T)) (null large rank) | R686 (SPARSE-VDC, R685) | no gap found (run 135); non-classical extension written by the auditor (run 141) |
+| L2 | planted large rank: E_K abs(E_planted e(P)) small when prank(T_P) >= G_D(r) | R687 with E2, E3 | no gap found (run 135), external theorems not opened; non-classical extension (run 141) |
+| L3 | ||e(P)||_(U^D)^(2^D) = bias(T_P) for degree-D phases | R721 (i) (D = 4), R727 (D = 2, 3) | R721 (i) no gap found (run 140); R727 audited run 141 with minor points |
+| L4 | Fourier over a finite factor: a function of K polynomials with values in cosets of 2^(-s) Z is a combination of at most 2^(sK) phases of the same degree with coefficients of modulus <= 1 | Section 553 Step 4 (r1686_factor.py) | pending (R726) |
+| L5 | base: s_1(n) <= 2 (C(k,2) + m) C(k,2)/C(n,2) + 2 (1-2p)^m = n^(-(2 - 4 delta) + o(1)) | R728 (i) | audited run 141 (minor point on the choice of m) |
+
+## 5. Proof
+
+Induction on D; the case D = 1 is L5 (a degree <= 1 non-classical polynomial over F2 is c + l/2 with l classical linear, and Adv(e(c + l/2)) = abs(Delta(supp l))).
+
+Let D >= 2 and eps > 0. All choices below depend only on (D, eps, p, delta), never on P.
+
+Step 0. P takes values in alpha + 2^(-D) Z, so any Gamma o P is a combination of at most 2^D phases e(c (P - alpha)), each of degree <= D, coefficients of modulus <= 1. It suffices to show Adv(e(P)) <= eps 2^(-D).
+
+Step 1 (r_D). By L1 and L2 choose r_D and the threshold G = G_D(r_D) such that prank(T_P) >= G implies abs(E_null e(P)) <= eps 2^(-D-2) and E_K abs(E_planted e(P)) <= eps 2^(-D-2) for all n >= n1.
+
+Step 2. If prank(T_P) < G then arank(T_P) <= prank(T_P) < G, so by L3 ||e(P)||_(U^D) > delta0 := 2^(-G/2^D).
+
+Step 3 (K_D). By E1 with s = D - 1, P is a function of K_D = K(delta0, D - 1, F2) polynomials of degree <= D - 1 with values in T, hence (as polynomials over F2) in cosets of 2^(-(D-1)) Z.
+
+Step 4. By L4, e(P) is a combination of at most 2^((D-1) K_D) phases e(R) with deg R <= D - 1 and coefficients of modulus <= 1, so Adv(e(P)) <= 2^((D-1) K_D) s_(D-1)(n).
+
+Step 5 (n_D). By the induction hypothesis choose n_D >= n1 with 2^((D-1) K_D) s_(D-1)(n) <= eps 2^(-D-2) for n >= n_D.
+
+In both cases Adv(e(P)) <= eps 2^(-D-1) for n >= n_D, and Step 0 gives the theorem. The decomposition of Step 3 holds pointwise on the whole cube, so it is valid under both distributions; only Step 1 uses restrictions to U_K.
+
+## 6. Exact checks
+
+| Check | Script | Result |
+|---|---|---|
+| base formula and bound, n = 5 (brute force), n = 7 | r1688_base.py | 0 mismatches, 0 violations |
+| base formula and bound, n = 6, k = 3, all S with abs(S) <= 2, p in {1/4, 1/2} | r1695_base6.py | 120 sets each, 0 mismatches, 0 violations, max abs(Delta) = 3/10 (p = 1/4), 1/5 (p = 1/2) |
+| L3 for D = 2, 3, 4 | r1687_u3.py, r1680_u4.py | differences 0 |
+| L4 | r1686_factor.py | error 3.0e-15 |
+
+## 7. What this does not give
+
+The constants K_D in E1 are not explicit, and the induction compounds the loss 2^((D-1) K_D) over D levels (R729, R730, F366), so the argument gives no degree growing with n; C1373 at degree n^(c delta) remains open.
