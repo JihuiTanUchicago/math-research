@@ -1945,3 +1945,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1595: F333. Small-m simulation of the apex tensor with the true cofactor and S-masks (q = 1/2) gives arank about 0 to 0.1 m at m <= 10: a nonzero cofactor needs all six rows h(e) in S and independent (probability about 0.29 q^6), so the tensor is too sparse at these sizes. Not a refutation: with q = 1 the same code gives arank/m = 0.75 at m = 10; tests of C1465/C1466 with S-masks need m of order 2^6/q^6 or a direct analysis.
 
 - Round 1596: the first idea, Chernoff over good columns g with constant failure probability, gives only exp(-c m); the column process needs each column to have small-ball probability exp(-c m), which is why C1467 asks for an exponential tail per g.
+
+- Round 1597: applying RANK-CODE SELECTION a second time in delta for each fixed Delta gives a per-Delta tail exp(-c m) that cannot pay for the union over 2^m sets Delta; the code property in C1468 must therefore be obtained mostly from the shared family F (recorded in OPEN_PROBLEMS).

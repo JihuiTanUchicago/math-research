@@ -16796,3 +16796,37 @@ At q = 1 the rank approaches the maximum 6 m quickly; zeros at small m reflect t
 2. In 461.3 (a) the union over Z treats H_g as uniform on F2^(A1 x [6]) restricted to S; the coordinates of a with ag not in S are 0, which is already built into L_g through the S-mask on H_g, but this should be written explicitly.
 3. C1467 is a rank bound with exp(-c m) tail for a structured 6m x 6m matrix; the numerics show its typical rank, not the tail, and the q = 1/2 regime is again invisible at m <= 8.
 
+
+
+## Section 462 (round 1597, item 102 round 3/10): RANK-CODE SELECTION (R640); C1468
+
+Status: PENDING AUDIT.
+
+### 462.1 Lemma RANK-CODE SELECTION (proved)
+Let Lam_1, ..., Lam_n be matrices over F2 of a common size, gamma in {0,1}^n with independent Bernoulli(p) coordinates, r >= 1 and 0 < beta < 1/2. Suppose rank(sum over c in Delta of Lam_c) >= 2r for every Delta with |Delta| >= beta n. Then
+  P(rank sum gamma_c Lam_c < r) <= sum over j < beta n of C(n,j) max(p,1-p)^(n-j) <= 2^(H(beta) n) max(p,1-p)^((1-beta) n).
+Proof. Let Low be the set of outcomes of rank < r. For gamma, gamma1 in Low, sum gamma_c Lam_c - sum gamma1_c Lam_c = sum over Delta of Lam_c with Delta = gamma xor gamma1, and rank is subadditive, so this combination has rank < 2r and |Delta| < beta n. Fix gamma0 in Low; Low lies in the Hamming ball of radius beta n around gamma0, and every point of that ball has Bernoulli(p) probability at most max(p,1-p)^(n-j) with j its distance to gamma0 (each disagreeing coordinate costs at most 1 and each agreeing coordinate at most max(p,1-p); a crude form is used). QED.
+
+### 462.2 Application to C1467
+Write gamma = G_R[C,g], delta = G_R[D,g]. By R639, L_g = sum over c of gamma_c Lam_c(delta) with Lam_c(delta) = sum over d of delta_d G_R[c,d] Phi_cd and Phi_cd[(b,k),(a,k1)] = u_a G_L[a,b] x[a,c] y[b,d] omega_(k,k1)(a,b,c,d). By 462.1 with r = rho m,
+  P(rank L_g < rho m | F, delta) <= 2^(H(beta) m) max(p,1-p)^((1-beta) m) = exp(-c m) for beta small,
+whenever the family (Lam_c(delta))_c has the rank-code property with distance 2 rho m on combinations of size >= beta m. So C1467 follows from C1468 (OPEN_PROBLEMS round 1597).
+
+### 462.3 Checks (experiments/s41/r1597_rankcode.py)
+Exact: 30 random families of 8 matrices 6 x 6 (rows nonzero with probability 1/2), all thresholds r = 1..6, exhaustive over the 256 outcomes: every pair of low outcomes has a difference of rank < 2r (0 violations).
+Computation (q = 1, p = 1/2, u = 1, one delta per instance, exhaustive over Delta and gamma):
+| m | instance | min rank over |Delta| >= m/3 | P_gamma(rank L_g < m) | mean rank L_g |
+|---|---|---|---|---|
+| 6 | 1 | 0 | 0.31 | 7.4 |
+| 6 | 2 | 0 | 0.13 | 10.1 |
+| 6 | 3 | 6 | 0.05 | 16.5 |
+| 8 | 1 | 12 | 0.016 | 31.2 |
+| 8 | 2 | 16 | 0.008 | 32.8 |
+| 8 | 3 | 11 | 0.031 | 29.6 |
+At m = 8 the code property holds with distance at least 11 >= 2 rho m = 8, and the low-rank probability over gamma is already 2^(-5) to 2^(-7).
+
+### 462.4 Referee self-criticism
+1. The lemma is elementary; the content is moved into C1468, which quantifies over 2^m sets Delta and therefore needs its tail mostly from the shared family.
+2. The bound uses only the gamma randomness; if delta is atypical (few ones) the family Lam_c(delta) is sparse, so C1468 must also control |delta|.
+3. The numerics are at q = 1 and m <= 8; the S-masked regime (F333) is not tested.
+

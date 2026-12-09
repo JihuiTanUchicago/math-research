@@ -1081,3 +1081,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1595: no new external references.
 
 - Round 1596: Odlyzko lemma (a vector with independent entries, each taking its likelier value with probability at most 1 - q/2 on s coordinates, lies in a fixed subspace of dimension r with probability at most (1 - q/2)^(s - r)); a standard tool in random matrix theory over finite fields, used here only in this elementary form.
+
+- Round 1597: no new external references (the Hamming-ball volume bound sum over j < beta n of C(n,j) <= 2^(H(beta) n) is standard).

@@ -1113,3 +1113,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1594: R636 (APEX-FACTOR) <- R622, R628, R634; C1464 <- C1465 (analytic rank of the apex tensor T^x0)
 - Round 1595: R637 (K-INDEPENDENCE) <- R633, R634; R636 now unconditional; R638 (B x E LINEARIZATION) <- R637, R618; C1465 <- C1466
 - Round 1596: R639 (COLUMN-PROCESS) <- R638, R575 (column process), Odlyzko small ball; C1466 <- C1467; C1465 <- C1467
+- Round 1597: R640 (RANK-CODE SELECTION, elementary); C1467 <- C1468 (rank-code property of the family Lam_c(delta), c in C)

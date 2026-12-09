@@ -3837,3 +3837,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1595 (topic check): item 102 (a). The factorization over x-apices (R636) is now unconditional (R637), and one more independent family (direction bits on B x E) turns each apex tensor slice into a matrix with independent entries on a support pattern (R638), so C1464 is down to a support-count statement C1466 of the type already handled for s = 4 by PATTERN-DENSE.
 
 - Round 1596 (topic check): item 102 (a). The s = 6 problem C1464 is now reduced, through R636-R639, to C1467, a rank bound for one matrix per apex g with only an exp(-c m) tail, which is the same kind of statement that the s = 5 chain proved (R631). This is the shortest remaining path to the 6-clique parity bound.
+
+- Round 1597 (topic check): item 102 (a). RANK-CODE SELECTION (R640) turns the exp(-c m) tail of C1467 into a rank-metric code property of the m matrices Lam_c (C1468), which is the same kind of statement as the s = 4 code-cubic results; numerics at m = 8 already show the property with margin.
