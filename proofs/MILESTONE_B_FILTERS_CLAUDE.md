@@ -19308,3 +19308,20 @@ Literature (snippets): Rossman (AC0 and monotone average-case k-clique), Chen-Fl
 1. The degree computation is exact but only for n <= 6.
 2. The absence of an AC0[parity] result is a search outcome, not a literature survey.
 3. No new idea for growing degree was produced this round.
+
+
+## 559. Round 1692: single-step Fourier identity (R732) and F367
+
+### 559.1 Identity and bound
+E_planted F - E_null F = sum over nonempty S of hat F(S) (-1)^abs(S) Pr[S subset E(K)]; Adv(F) <= E_K sum over nonempty S inside E(K) of abs(hat F(S)) <= 2^(C(k,2)/2) (C(k,2)/C(n,2))^(1/2).
+
+### 559.2 Computation (r1692_fourier.py)
+| n, k | identity error | Adv range | W range | spectral norms |
+|---|---|---|---|---|
+| 5, 2 | 2.8e-17 | 0 to 0.1125 | 0 to 0.1125 | 1 to 22.25 |
+| 6, 3 | 2.8e-17 | 0 to 0.2250 | 0 to 0.2250 | 1 to 128 |
+
+### 559.3 Referee self-criticism
+1. The bound is degree-free and trivial in the relevant regime (F367).
+2. Only random and simple structured f were tested; no adversarial search for the ratio W/Adv.
+3. The p < 1/2 version of the identity (with (1-2p) weights) was not written.

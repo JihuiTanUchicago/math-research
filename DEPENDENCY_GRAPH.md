@@ -1208,3 +1208,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1689: R729 (admissible degree of the R728 chain; F366 architecture limit) <- R686, R728
 - Round 1690: R730 (a^D loss of R686 is an artifact for p = 1/2; genuine q^D loss for q < 1 via block tensors; F366 stands) <- R686, R729
 - Round 1691: R731 (exact GF(2) degree of clique detection, n <= 6) <- none; literature snippets on AC0 clique lower bounds
+- Round 1692: R732 (single-step Fourier identity; degree-free bound) and F367 <- none
