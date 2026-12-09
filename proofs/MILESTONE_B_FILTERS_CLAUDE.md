@@ -18494,3 +18494,20 @@ abs(E e(P)) >= delta implies arank(T_P) <= 8 log2(1/delta), srk <= 5 arank + O(l
 1. The number of blocks O(r^2) comes from the u_a u_b l_ab terms; only boundedness is needed.
 2. R697 drew a wrong conclusion from restricted test families; corrected here.
 3. Degree 4 needs a different argument, since partition rank does not give a vanishing subspace.
+
+
+## 523. Round 1658: audit run 136; quartic realization; reduction of degree 4 (R699, C1492)
+
+### 523.1 Audit run 136
+R691 to R696: no gap found; MINOR notes accepted (slice rank 6 per hyperbolic piece; quantifiers of R692 (iii)). R697: part (i) reproduced, part (ii) not audited; R698 corrects the mod-8 conclusion of R697 (ii).
+
+### 523.2 Quartic realization (experiments/s41/r1658_quartic4.py, 60 s)
+T[abcd] = D, T[aabc] = T[abbc] = T[abcc] = C_abc, T[aaab] = T[aabb] = T[abbb] = Q_ab, T[aaaa] = L_a (mod 2). Basis-free: T(x,x,y,z) symmetric in (x,y,z), T(x,x,x,y) = T(x,x,y,y) = T(x,y,y,y). Checks: 6 random H, all h and x, 0 failures; identities for all x, y, z, 0 failures.
+
+### 523.3 Reduction
+Biased H gives bounded arank of T_H, bounded partition rank (Milicevic; Moshkovitz-Zhu); slice pieces vanish on a bounded-codimension V; on cosets only pair pieces remain. C1492: realizable sums of r pair pieces integrate to e(R) times a function of O_r(1) polynomials of degree <= 3.
+
+### 523.4 Referee self-criticism
+1. C1492 is the real content of degree 4 and is not attempted beyond the statement.
+2. The coset reduction needs the restricted pieces to stay realizable on each coset; stated, not checked.
+3. Rounds remaining in item 108 (1659 to 1664) may not suffice for C1492.
