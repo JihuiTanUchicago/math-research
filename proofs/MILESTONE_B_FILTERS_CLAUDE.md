@@ -17733,3 +17733,29 @@ Coupling identity exact in all 78 cases; |bias(Q)| in {0, 2^(-rank/2)} for every
 2. Exact checks stop at D = 5, far below the degrees C(s,2) used for s >= 4 in the multipartite route (D = 6, 10, 15, ...); the proof has no step that depends on D, but this is a reading, not a check.
 3. The planted version is stated but the new script checks only the null version (the planted form was checked in run 119).
 
+
+
+## Section 493 (round 1628, item 105 round 4/10): reassessment of the cubic program (R669)
+
+Status: PENDING AUDIT.
+
+### 493.1 Audit check
+No new audit findings since run 131.
+
+### 493.2 C1478 on symmetric cubic forms (experiments/s41/r1628_symcubic.py)
+| N | max ratio found |
+|---|---|
+| 4 | 3.000 |
+| 5 | 3.000 |
+| 6 | 3.000 |
+| 7 | 3.000 |
+1871 exact evaluations, 0 violations; the maximum is attained by a single cubic monomial. The symmetric class is closed under coordinate restriction, so R653 needs C1478 only on this class.
+
+### 493.3 Slice-rank route
+For trilinear forms over finite fields, ark <= srk and srk <= C ark (Adiprasito-Kazhdan-Ziegler; Cohen-Moshkovitz; elementary proof by Lampert, with decomposition forms obtained by fixing coordinates). Hence, up to constants in the exponent, C1458 is equivalent to C1480: E_S 2^(-srk(T_S)/C) <= 2^(-c srk(T)). The monomial shows that the exponent must be of order q^3.
+
+### 493.4 Referee self-criticism
+1. The slice-rank reformulation is an equivalence up to constants, not progress toward a proof; its value is that slice rank has a combinatorial structure (decompositions from fixed coordinates) that analytic rank lacks.
+2. The searches are small (N <= 7) and local.
+3. The external results are cited from their abstracts and statements as recalled; their constants were not checked.
+

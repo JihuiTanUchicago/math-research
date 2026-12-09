@@ -2007,3 +2007,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1626: F346 (from audit run 129). The single-apex conjectures C1465, C1466 and C1467 were stated for every apex x0, but on the event that h(x0 c) = 0 for all c (probability at least 2^(-6m)) the tensor T^x0 vanishes; only typical-apex versions are true and needed. Accepted; S6_CHAIN already uses typical apices.
 
 - Round 1627: no new failed approach (no gap found in SPARSE-VDC in general degree).
+
+- Round 1628: no new failed approach; the symmetric cubic class gives no counterexample to C1478 up to N = 7.
