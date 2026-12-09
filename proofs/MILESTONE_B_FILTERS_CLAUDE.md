@@ -18027,3 +18027,27 @@ proofs/C1458_PROOF_CLAUDE.md: definitions, ONE-MODE LEMMA, MONOTONICITY with the
 1. C1482 may be false in characteristic 2 for degree 3 for reasons like the non-classical phenomena known in higher degree; this has not been examined.
 2. The planted bound loses 3 C(k,2), which is only useful when arank(T) exceeds it.
 3. The constant alpha^3 is about 0.014 q^3, small enough that the bound is weak at the sizes used in experiments.
+
+
+## 505. Round 1640: C1482 via the U3 norm (R681); the planted middle regime C1483
+
+### 505.1 Proof of C1482
+For a cubic P over F2, D_x D_y D_z P = T(x, y, z) is constant in the base point, so ||(-1)^P||_(U3)^8 = 2^(-arank(T)). If arank(T) <= A, the U3 norm is >= 2^(-A/8); Samorodnitsky (STOC 2007) gives a quadratic q with abs(E (-1)^(P+q)) >= eps(A); Kaufman-Lovett gives r3(P + q) <= c(eps); so r3(P) <= c(eps) + 1.
+
+### 505.2 What is now complete (pending audit)
+
+| part of the cubic case of C1373 | covered by | status |
+|---|---|---|
+| null, arank(T) >= A | R679, R680 (with audited R623) | pending audit |
+| null, arank(T) < A | R681 then LOW-R3 (audited) | pending audit (external theorems) |
+| planted, arank(T) >= 3 C(k,2) + A | R680 | pending audit |
+| planted, A <= arank(T) < 3 C(k,2) + A | C1483 | open |
+| planted, arank(T) < A | R681 then LOW-R3 | pending audit |
+
+### 505.3 Exact checks (experiments/s41/r1640_u3.py, 15 s)
+U3^8 = bias(T): 25 cubics at N = 3, 4, 5, 0 failures. Correlation with every quadratic phase <= U3 norm: 0 failures.
+
+### 505.4 Referee self-criticism
+1. R681 imports two deep theorems; their constants are poor (the inverse U3 bound over F2 is quasi-polynomial at best), which matters only for the quantitative form.
+2. The planted middle regime is exactly where the earlier r3-based programme was also stuck (Remark after 395); the loss 3 C(k,2) comes from a worst-case removal and should be improvable by averaging over K.
+3. The small-N checks cannot test the inverse theorem itself; they test only the identity and the trivial direction.

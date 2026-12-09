@@ -1156,3 +1156,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1637: R678 (audit run 133 accepted; INDUCED-DIAGONAL INHERITANCE, C1480 for forms with im >= c srk; F350) <- R673, C1480, Tao (slice rank of the diagonal)
 - Round 1638: R679 (C1458 proved: ONE-MODE LEMMA, Jensen, monotonicity, coupling) <- none beyond the definitions; consequences via R623 (cubic bias bound) and AKZ/Cohen-Moshkovitz/Lampert (C1480)
 - Round 1639: R680 (C1458 document; cubic bias bound null and planted; C1482 open) <- R679, R623 (audited), R573 LOW-R3 (audited)
+- Round 1640: R681 (C1482 via U3 identity, Samorodnitsky inverse U3 over F2, Kaufman-Lovett; null cubic case complete; planted middle regime C1483) <- R680, R573 (audited); external: Samorodnitsky 2007, Kaufman-Lovett 2008
