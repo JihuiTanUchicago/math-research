@@ -19534,3 +19534,30 @@ Square-wave ANF degree <= D checked for D = 2, 4, m <= 12, all shifts.
 1. Only symmetric functions of one count were searched at D = 4, 8; non-symmetric degree-4 polynomials may do better.
 2. The n = 7 edge sets were sampled (840 random J), not enumerated up to isomorphism.
 3. C1510 itself (poly(2^D) upper bound) received no proof progress this round.
+
+
+## 570. Round 1702: first-order constant of C1508c (R742)
+
+### 570.1 Cited bounds
+| class | bound on L_(1,1) | source |
+|---|---|---|
+| symmetric, degree d | Pr[p = 1] O(d), tight | Blasiok et al., arXiv 2107.10797 |
+| degree 2 | 1 + 2^(1/2) | Becker et al., arXiv 2412.10842 |
+| degree d | 2^(3d) | CHHL (R738) |
+
+Lower bound about 0.6 D (square waves, audit run 142).
+
+### 570.2 Exhaustive symmetric check (r1702_level1sym.py, N <= 64)
+| D | max abs(sum_i hat F(e_i)) | per D | N | max abs(sum)/(2 Pr[g = 1]) |
+|---|---|---|---|---|
+| 1 | 1.0000 | 1.00 | 1 | 1 |
+| 2 | 1.5000 | 0.75 | 3 | 2 |
+| 4 | 2.5137 | 0.63 | 13 | 4 |
+| 8 | 4.8341 | 0.60 | 51 | 8 |
+
+The level-1 maxima equal the planted values of R741 (n = 1000, k = 8).
+
+### 570.3 Referee self-criticism
+1. The cited theorems are known from search snippets only; constants hidden in O(d) were not read.
+2. The symmetric reduction applies to functions of one edge count; mixed symmetric structures are not covered by (i).
+3. Nothing here controls levels l >= 2 (C1509).
