@@ -17177,3 +17177,35 @@ The worst small forms spread their rank over all coordinates with several terms 
 2. Small N cannot show whether the infimum over all N is positive, which is the content of C1471.
 3. The forms are general trilinear forms; C1458 concerns symmetric trilinear forms of cubics, a subclass, so these minima are lower bounds for the relevant constant only if the subclass behaves no worse.
 
+
+
+## Section 473 (round 1608, item 103 round 4/10): the multipartite rank bound for s = 5 (R650); C1476
+
+Status: PENDING AUDIT.
+
+### 473.1 Setting
+Parts P1..P5 of size m, all inter-part edges free, p = 1/2, D = 10, directions in F2^8. Notation: u = h(P1 x P2), v = h(P1 x P4), w = h(P3 x P2), z = h(P3 x P4), a = h(P1 x P5), b = h(P2 x P5), c = h(P3 x P5), d = h(P4 x P5). By R647 F[(p1,p3),(p2,p4)] = sum over v5 of det8[u, v, w, z, a, b, c, d] (edges at the corresponding vertices).
+
+### 473.2 Proof outline (as R648, one more peeling level)
+(i) Linearity in z and AFFINE-EXP-MOMENT.
+(ii) Factorization over p4: (v(., p4), d(p4, .), y(., p4)) is private to p4. Condition on d(p4, .); atypical d (fewer than m/4 vectors in general position with typical c) costs exp(-c m) per p4 and is absorbed in the per-p4 factor.
+(iii) RANK-CODE SELECTION in v(., p4) (8m uniform bits): reduce to the code property for combinations over Delta in P1 x [8].
+(iv) Row process over p3 with private (x(., p3), w(p3, .), c(p3, .)): the entry at p2 of row (p3, k) is <w(p3p2), r[p2]> with r = x(., p3)^T G, so the row is uniform on supp r and the small ball is 2^(dim V - |supp r|).
+(v) Structure of G: G[p1,p2]_l = <u(p1p2), mu_l(p1,p2)>, mu_l(p1,p2)_i = sum over j in Delta_p1 and v5 of minor_([8] - {i,j,l,k})(a(p1v5), b(p2v5), c(p3v5), d(p4v5)) (unit-row reduction). This is linear in the vectors b(p2, .), with coefficients depending on a(p1, .), c, d. By NONDEGENERACY the form is nonzero for typical a, c, d, so mu_l(p1,p2) != 0 with probability >= 1/2 over b(p2, .), independently across p2 given (a, c, d); conditionally on b, the pattern rows are dense except exp(-c m) independently across p1 (rows use a(p1, .)), so at most eps m rows are sparse except exp(-c m^2), uniformly over the 2^(O(m)) choices of (Delta, c(p3, .), d(p4, .)).
+(vi) Given the pattern, G_l has independent uniform entries on it (u uniform), so every restriction of the dense rows to >= m - 3R columns has rank >= c m except exp(-c m^2) (union over row choices and column sets). Then supp r >= 3R except 2^(-c m) over x(., p3), the row process gives the code property except exp(-c m^2), and the assembly is that of R648.
+
+### 473.3 Checks (experiments/s41/r1608_mp5.py)
+| Check | Cases | Failures |
+|---|---|---|
+| unit-row reduction (det8 with four unit rows = 4 x 4 minor) | 20000 random | 0 |
+| NONDEGENERACY (some distinct i, l, k give a nonzero form) | all 255 nonempty Delta | 0 |
+Monte Carlo rank F / m^2: 0.83 (m = 3), 0.97 (4), 1.00 (6), 0.99 (8).
+
+### 473.4 C1476
+The same peeling for every s: z, then p4, then p3, then u, with the apex sums reduced to minors of the apex-direction matrix; the only s-dependent input is NONDEGENERACY for D - 2 = C(s,2) - 2 coordinates. Next: state the induction precisely and check NONDEGENERACY for s = 6 (D - 2 = 13).
+
+### 473.5 Referee self-criticism
+1. Step (v) asserts that, given b, the row patterns are independent across p1; they use a(p1, .) only, but they also depend on (c(p3, .), d(p4, .), Delta), over which a union of size 2^(O(m)) is taken; the exp(-c m^2) tail of "many sparse rows" pays for it, but the constants are not written.
+2. The 5-clique case was already proved by R632 for all p; R650 is again a template at p = 1/2 only.
+3. The NONDEGENERACY check witnesses nonzero forms by random sampling (sufficient for existence), but the probability that the form vanishes for random a, c, d (needed quantitatively in (v)) is not computed.
+

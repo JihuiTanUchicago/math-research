@@ -3859,3 +3859,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1606 (topic check): item 103 (a). The multipartite route works for s = 4 with a short proof (R648) that uses only uniform direction bits, which makes it the natural template for all s (C1475); the next rounds test it on s = 5 before attempting general s.
 
 - Round 1607 (topic check): item 103 (c). The adversarial computation supports C1471 at q0 = 0.9 with c0 about 0.6 on small forms and suggests a discrete-derivative inequality (total single-coordinate loss of analytic rank at most a constant times the rank) as the route to a proof.
+
+- Round 1608 (topic check): item 103 (a). The multipartite template now covers s = 4 and s = 5 with a uniform structure in which the only case-specific input is a finite nondegeneracy check; the next round formulates the general-s induction (C1476) and checks nondegeneracy for s = 6, which would give the s = 6 case at p = 1/2 independently of R642 and point to all s.
