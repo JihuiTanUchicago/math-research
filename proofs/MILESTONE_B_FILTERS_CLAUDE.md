@@ -18866,3 +18866,21 @@ d = 2: every normal form has 49 = 7^2 points; d = 3: counts 127, 199, 271, 343 =
 1. Rank D <= 4 is far from the general case; the proof is pure enumeration.
 2. The F4 check covers only normal forms with F2 coefficients.
 3. The monotonicity reduction (R710 (ii)) is pending audit and carries the whole extension from normal forms to general maps.
+
+
+## 538. Round 1673: stability data (R714) and write-up Section 22
+
+### 538.1 Drops after one alternating flip of a maximizer
+| d | orbit elements | drops observed | minimal nonzero drop | 4 * 3^(d-3) |
+|---|---|---|---|---|
+| 3 | 28 (all) | 0, 4, 6, 8 | 4 | 4 |
+| 4 | 840 (all) | 0, 12, 16, 18, 20, 22, 24, 26 | 12 | 12 |
+| 5 | 300 of 83328 | 0, 36, 40, ..., 88 | 36 | 36 |
+
+### 538.2 C1499
+|Z| <= 3^d - 4 * 3^(d-3) outside the orbit; exact at d = 3, 4 (R713).
+
+### 538.3 Referee self-criticism
+1. At d = 5 only one-flip neighbours of 300 orbit elements were examined; the true second largest value is not established.
+2. The pattern 4, 12, 36 rests on three values.
+3. How a stability hypothesis would feed the induction (C1497) was not worked out.

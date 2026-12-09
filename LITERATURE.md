@@ -1189,3 +1189,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1670: no new references.
 - Round 1671: geometric rank (Kopparty, Moshkovitz, Zuiddam, Geometric rank of tensors and subrank of matrix multiplication) named as a candidate tool in C1496, not used.
 - Round 1672: no new references.
+- Round 1673: no new references.

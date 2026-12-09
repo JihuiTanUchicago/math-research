@@ -478,3 +478,27 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R703 | span of pair pieces | pending audit |
 | R704, F354 | linear quartic pieces; coordinate C1493b fails | pending audit |
 | C1493c | decomposition | open |
+
+
+## 22. Degree 4 after items 108 and 109: integrable pieces, the halving map and the diagonal lemma (rounds 1661-1673; R702-R714) [PA]
+
+22.1 Integrable pieces. Pair pieces: T of e((2qt+W)(2qt2+W2)/8) is REAL(S(B,B2)) (R702), and they span exactly {L = 0} (R703). Linear quartic pieces: T of e(lt/16) is l^4 (R704). Slice pieces: e(lt P3) has a closed-form structure tensor (R706) that vanishes on (ker l)^4 and has partition rank at most 4, independent of supp l (R707). After audit run 138, F354 is withdrawn as a refutation and the remaining decomposition statement is the single conjecture C1493d.
+
+22.2 The halving map (R708). Phi(T)(x,y,z) = T(x,x,y,z); its kernel is the space of alternating forms (classical quartics) and Phi(T_P) = T3(2P). Hence the degree-4 step splits into a halved cubic part, controlled by the degree-3 integration lemma (R698), and a classical alternating part (C1495).
+
+22.3 Reduction to the diagonal lemma (R709-R711). By Jensen over y, arank(Phi T) <= C arank(T) follows from the diagonal lemma C1496: Pr[B(x,z) = 0] <= (3/4)^(rank D) for symmetric bilinear B over F2 with D(x) = B(x,x). By monotonicity it suffices to treat the normal form x o z + A(x,z), where it reads |Z| <= 3^d.
+
+22.4 The diagonal lemma for small rank (R712-R714). Exhaustive enumeration proves C1496 for rank D <= 4; the maximizers are exactly the GL orbit of the diagonal; the second largest values are 3^d - 4 and 3^d - 12 (d = 3, 4) and one-flip perturbations at d = 5 drop by at least 36, suggesting the stability conjecture C1499. Fixed-coordinate induction (F356), explicit coordinate rules (F357) and entry-deletion compression (F358) fail.
+
+22.5 What remains: C1493d (equivalently: C1494 via C1496 in general, plus C1495), with C1490 (a) from the literature.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R702 | pair integration | gap repaired by auditor (run 137) |
+| R703, R704, R705 | span of pairs; linear quartics; classical slices | no gap found (run 138) |
+| F354 | coordinate counterexample | withdrawn as a refutation (gap, run 138) |
+| R706, R707 | slice phases, partition rank <= 4 | pending audit |
+| R708 (i), (ii) | halving map | no gap found (run 138) |
+| R709 (i), (ii) | reduction to C1496 | no gap found (run 138) |
+| R710-R714, F356-F358 | diagonal lemma: reductions, counting form, rank <= 4, stability data | pending audit |
+| C1493d, C1495, C1496 (general), C1498, C1499 | remaining statements | open |
