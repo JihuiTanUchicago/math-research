@@ -1263,3 +1263,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1744: R784 (two-repair forms at d = 4: two disjoint 3-cycles, one modified fibre per cycle, ZP or PP targets) <- R775, R776, R783; Section 612 (item 116 summary)
 - Round 1745: R785 (C1523 at d = 5, mod-3 target rule) <- R776, R783, R784; F386 (strong C1523 false)
 - Round 1746: R786 (pairing lemma: row replacement in a corank-r matrix; F4^* explanation of the mod-3 rule; cycle row-sum identity in data) <- R785, R784
+- Round 1747: R787 (3-cycle lemma; C1524 false on single-repair forms; corank = nu in all data) <- R786, R772; F387

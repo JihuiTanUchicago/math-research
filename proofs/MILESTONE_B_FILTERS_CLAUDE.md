@@ -20501,3 +20501,20 @@ Consequence: one fibre per cycle is forced by independence of the unmodified row
 1. The cycle row-sum identity (C1524) and the type map (iii) are observed, not proved.
 2. Only two-cycle forms exist in the data; the three-cycle case (r = 3, W a 3 x 3 matrix) is untested, and the d = 6 search of the task was not done.
 3. The lemma (i) is elementary; the real content is the structure of the kernels, which still needs a proof from the normal form.
+
+## 615. Round 1747: cycle row sums on all forms (R787, F387)
+
+### 615.1 Lemma (3-cycles)
+On x -> y -> z -> x: x, y, z independent, rank 2 each, im M_x = span(x, z), im M_y = span(x, y), im M_z = span(y, z). Row sum zero follows from a_x = b_y + b_z (and cyclic), which holds on span(x, y, z) but is not forced elsewhere.
+
+### 615.2 Data (r1747_cyclesum.c)
+| Run | singular forms | with 3-cycle | 3-cycles / zero row sum | bad forms (left kernel = cycle + extra) | corank = span = nu | 4-cycles / zero |
+|---|---|---|---|---|---|---|
+| d = 4, E | 55440 | 50400 (all singular) | 53760 / 33600 | 20160 (+1 node) | 50400 / 50400 | 5040 / 5040 |
+| d = 5, H (seed 17471) | 3000 | 2988 | 3132 / 2666 | 466 (+1: 375, +2: 91) | 2988 / 2988 | 10 / 6 |
+| d = 6, H (seed 17472) | 0 found | - | - | - | - | - |
+
+### 615.3 Referee self-criticism
+1. C1524 was conjectured from two-repair forms only; checking all cyclic forms immediately refuted it, the lesson already stated for fibre conjectures.
+2. The extra left-kernel nodes are not characterised (not the zero fibre); without that, C1525 is only a count.
+3. The d = 5 sample consists of singular forms from hill climbing, so the statement that every form with a 3-cycle is singular is exact only at d = 4.
