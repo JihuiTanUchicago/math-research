@@ -18884,3 +18884,39 @@ d = 2: every normal form has 49 = 7^2 points; d = 3: counts 127, 199, 271, 343 =
 1. At d = 5 only one-flip neighbours of 300 orbit elements were examined; the true second largest value is not established.
 2. The pattern 4, 12, 36 rests on three values.
 3. How a stability hypothesis would feed the induction (C1497) was not worked out.
+
+
+## 539. Item 109 summary (rounds 1665-1674)
+
+| Result | Content | Audit status |
+|---|---|---|
+| R706 | closed form of non-classical slice phases | pending |
+| R707 | slice phases vanish on (ker l)^4, partition rank <= 4 | pending |
+| R708 (i), (ii) | halving map, kernel = classical quartics, Phi(T_P) = T3(2P) | no gap found (run 138) |
+| R709 (i), (ii) | C1494 reduced to the diagonal lemma C1496 | no gap found (run 138) |
+| R710 | Fourier form, monotonicity, normal form, affine lemma, weak step | pending |
+| R711, R712 | counting form, parity, spectrum d = 3, tensor form | pending |
+| R713 | C1496 for rank D <= 4, maximizers = GL orbit | pending |
+| R714 | stability data (drop 4 * 3^(d-3)) | pending |
+| R715 | characteristic 2 specific | pending |
+| F354 | withdrawn as a refutation | gap found by auditor (run 138), answered |
+| F356-F359 | fixed coordinate; explicit rules; entry-deletion compression; F3 counterexample | pending |
+| C1493d | single remaining decomposition statement | open |
+| C1494, C1495, C1496, C1497, C1498 (char 2), C1499 | halving rank; classical case; diagonal lemma; good coordinate; F_q version; stability | open |
+
+pequalnp: FETCH_HEAD 4db4bf9, unchanged; next recheck in round 1684.
+
+## 540. Round 1674: the diagonal lemma over other fields (R715, F359)
+
+| Field | d | forms | max |Z| | bound (2q-1)^d | violations |
+|---|---|---|---|---|---|
+| F3 | 2 | 9 (all) | 25 | 25 | 0 |
+| F3 | 3 | 19683 (all) | 153 | 125 | 4 |
+| F4 | 2 | 16 (all) | 49 | 49 | 0 |
+| F4 | 3 | 2000 (random) | 343 | 343 | 0 |
+| F5 | 2 | 125 (all) | 81 | 81 | 0 |
+
+### 540.1 Referee self-criticism
+1. Over F4 only a random sample was tested at d = 3.
+2. In odd characteristic the normal form is not the natural reduction (D is quadratic), so F359 shows only that the counting statement is not field-independent.
+3. The item ends without a general proof of C1496.
