@@ -18128,3 +18128,31 @@ Every link holds (12 cases, 0 failures).
 1. The end-to-end check at K_5 tests the inequalities, not the asymptotic statement (k = 2 is not o(n) at n = 5).
 2. Draisma-Karam is used only through its statement; its hypotheses (order 3, arbitrary field) match, but the audit should confirm partition rank equals slice rank for order 3 in their convention.
 3. The planted kernel argument gives no rate in eps.
+
+
+## 509. Round 1644: R679 for k-linear forms (R685); summary of item 106 (rounds 1635-1644)
+
+### 509.1 R685
+E_S 2^(-arank_S(T)) <= 2^(-a^k arank(T)), a = log2(1/(1 - q/(2k))), for every k-linear form over F2. Exact check (experiments/s41/r1644_klinear.py): k = 3, 4, N = 3, 4, 84 cases, 0 failures; one-mode lemma, 0 failures.
+
+### 509.2 Summary of item 106
+
+| result | content | audit |
+|---|---|---|
+| R675, R676 | DET-FORM general degree; R647 flattening | run 133: no gap found |
+| R677 | AFFINE-EXP-MOMENT restated; C1420 dependency table; correction | pending audit |
+| R678, F350 | induced-diagonal inheritance; im is O(sqrt(log N)) | pending audit |
+| R679 | C1458 proved | run 134: no gap found |
+| R680 | cubic bias bounds null and planted | run 134: no gap found |
+| R681 | C1482 (Samorodnitsky, Kaufman-Lovett) | run 134: no gap found, conditional |
+| R682 | planted reduction; one-mode removal | run 134: no gap found |
+| R683 | bounded high-rank kernel (Draisma-Karam, Lampert) | pending audit |
+| R684 | audit run 134 answered; end-to-end check | pending audit |
+| R685 | R679 for k-linear forms | pending audit |
+
+Outcome: C1420 (every fixed s) has passed a second AI audit at every dependency; C1458 is proved and audited; the cubic case of C1373 is proved, null and planted, with R683 pending audit and four external theorems. pequalnp unchanged at 4db4bf9.
+
+### 509.3 Referee self-criticism
+1. R685 is a direct generalization; its use in degree 4 needs the degree-4 analogue of RESTRICTED-ARANK (R623 (i)), which has not been written.
+2. The small-rank side of degree 4 is the real obstacle and may need non-classical polynomials.
+3. All cubic bounds are qualitative.

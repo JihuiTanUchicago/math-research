@@ -2024,3 +2024,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1641: no failed approach registered; the direct per-coordinate bound (each removed coordinate at most doubles the bias) is too weak for C1484, and the sequential one-mode argument breaks because the second row basis depends on K.
 - Round 1642: no failed approach registered; the inequality-based decoupling of the three modes (idea 1 of the round) was not needed and not pursued.
 - Round 1643: no new failed approach (process note: Cohen-Moshkovitz was cited for F2 although their linear bound excludes F2; caught by audit run 134).
+- Round 1644: no new failed approach.
