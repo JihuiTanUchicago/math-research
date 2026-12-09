@@ -20518,3 +20518,25 @@ On x -> y -> z -> x: x, y, z independent, rank 2 each, im M_x = span(x, z), im M
 1. C1524 was conjectured from two-repair forms only; checking all cyclic forms immediately refuted it, the lesson already stated for fibre conjectures.
 2. The extra left-kernel nodes are not characterised (not the zero fibre); without that, C1525 is only a count.
 3. The d = 5 sample consists of singular forms from hill climbing, so the statement that every form with a 3-cycle is singular is exact only at d = 4.
+
+## 616. Round 1748: pendant description of the left kernel (R788)
+
+### 616.1 Extra nodes (r1748_extranode.c)
+| Run | bad forms | extra node rank | in span(x, y, z) | arcs from cycle / to cycle |
+|---|---|---|---|---|
+| d = 4, E | 20160 (1 extra) | 2 | never | exactly 1 / 0 (from x, y, z: 6720 each) |
+| d = 5, H 17471 | 375 (1 extra) + 91 (2 extra) | 2 | never | exactly 1 / 0; the two extras are not joined |
+
+### 616.2 Subset rule
+| Run | 3-cycles with a unique S subset of P(C), 1_C + 1_S in left kernel | abs(S) = 0 / 1 / 2 | forms where these span the left kernel | 1_C + 1_P(C) correct |
+|---|---|---|---|---|
+| d = 4, E | 53760 / 53760 | 33600 / 20160 / 0 | 50400 / 50400 | 33600 / 53760 |
+| d = 5, H 17471 | 3132 / 3132 | 2666 / 375 / 91 | 2988 / 2988 | 2974 / 3132 |
+| d = 5, H 17481 | 3101 / 3101 | 2681 / 357 / 63 | 3000 / 3000 | 2999 / 3101 |
+
+Pendant: node off C with exactly one arc from C and none to C.
+
+### 616.3 Referee self-criticism
+1. The rule selecting S inside P(C) is not identified; at d = 4 one of two pendants is used, and existence of S is checked by brute force over subsets.
+2. The d = 5 forms come from hill climbing on the corank and include only singular forms.
+3. 4-cycle-only singular forms are outside the subset rule; they need their own description.

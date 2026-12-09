@@ -1264,3 +1264,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1745: R785 (C1523 at d = 5, mod-3 target rule) <- R776, R783, R784; F386 (strong C1523 false)
 - Round 1746: R786 (pairing lemma: row replacement in a corank-r matrix; F4^* explanation of the mod-3 rule; cycle row-sum identity in data) <- R785, R784
 - Round 1747: R787 (3-cycle lemma; C1524 false on single-repair forms; corank = nu in all data) <- R786, R772; F387
+- Round 1748: R788 (pendant description of the left kernel: unique S subset of P(C) per 3-cycle, spanning) <- R787, R786
