@@ -18335,6 +18335,9 @@ Degree-2 phases: high rank M by R690 (iv) and R685 (k = 2) with a nonsingular-mi
 3. Mixed families and the energy-increment step remain the real content of the degree-4 case.
 
 
+[Auditor note, run 136 (2026-12-09): Sections 515, 516 (R691 (ii) to (iv), R692 (i) to (iii)) second AI audit: no gap found. Rederived: the coefficient formula and L_h; arank <= 3 rank A (Ak lies in the column space of A, so each of the three terms of T_Q has slice rank <= rank A; the registry wording 'each piece u v^T + v u^T contributes slice rank <= 3' should read <= 6 per piece, i.e. 3 per unit of rank: same conclusion); the sub-box bound; the decomposition Q = sum U_i V_i + 2B + L mod 4 (checked pointwise on 200 random Q from an explicit symplectic reduction of A); rank L_h >= wt(Ah)/2 and the constant 0.2284; the low-rank case of 516.2. MINOR, quantifiers in R692 (iii): 'each with advantage o(1)' must be read as: A = A(eps) first (R689), then weight W = 4^(A/c0), then every degree-2 phase has advantage <= eps/W + o(1) by the dichotomy rank M >= s0(eps/W) or < s0, with o(1) uniform in the phase (the bounds of R685 and R688 depend on rank, p, k, n only). The R688 step is applied to single parities after expanding a function of the <= s + 1 linear forms into at most 2^(s+1) characters (R688 is a statement about one linear form). Sharper form of the low-rank statement, confirmed on all 16,896 degree-2 phases with N = 3, 4: f is one classical character times a function of exactly rank M parities (the affine span of the Walsh support has dimension rank M in every case), and abs(E f)^2 <= 2^(-rank M) in every case. Tables of 515.2 reproduced (K_(a,a), cliques, matchings, paths). Script audits/scripts/audit_r1650_r1655_nonclassical.py (parts C, D, E).]
+
+
 ## 517. Round 1652: mixed non-classical cubic phases (R693, C1490)
 
 ### 517.1 Third derivative
@@ -18359,6 +18362,9 @@ Coupling and planting restrict T_F; R679 and R682, R683 give advantage <= eps + 
 3. The plan for this round contained a mistake (U4 of a degree-3 phase is trivial), corrected in 517.1.
 
 
+[Auditor note, run 136 (2026-12-09): 517.1, 517.2 (R693 (i), (ii)) second AI audit: no gap found. Third derivative = 4 T_F mod 8 confirmed for 46 random F with Q coefficients in Z/4 (with linear part) and L in Z/8, N = 3, 4, all x, h, g, k; planting x_K = 1 gives exactly the coordinate restriction of T_F (60 instances, N = 5; the planted function was built explicitly: cubic monomials become 2 x_f x_g /4, pairs become 2 x_f /8). T_F has entries with repeated indices; R679 and the kernel argument of R683 are stated for arbitrary trilinear forms and subtensors T[X1, X2, X3], so they apply. 517.3 (R693 (iii), C1490) is a conditional plan, not a proof, and was read as such.]
+
+
 ## 518. Round 1653: write-up Section 20; end-to-end check at K_5 (R694)
 
 ### 518.1 Computation (experiments/s41/r1653_k5phase.py, 4 s)
@@ -18379,6 +18385,9 @@ BFHHL (arXiv 1212.3849): equidistribution of high-rank non-classical polynomials
 1. At K_5 the chain bound is far from the advantage; it checks inequalities, not asymptotics.
 2. C1490 (b) may be known for F2 in the higher-order Fourier analysis literature; the search was short.
 3. The write-up repeats the external-theorem caveats but cannot remove them.
+
+
+[Auditor note, run 136 (2026-12-09): 518.1 (R694): the script r1653_k5phase.py was re-run (8 cases, 0 failures, same numbers); arank(T_F) = 7.58 for (paths of length 2)/4 + weight/8 reproduced by independent code from the coefficient formula A(h*g) + h*(Ag) + g*(Ah) + h*g on the line graph of K_5. The other three rows were not recomputed independently. 518.2 and 520.3 (literature): NOT VERIFIED, the pages could not be opened in this unattended run. From the auditor's recollection only, to be checked by whoever can open the papers: (1) the abstract of BFHHL (arXiv 1212.3849) reads 'F = F_p for any fixed prime p >= 2', not p > 2, and that paper develops regularity and equidistribution for non-classical polynomials precisely to cover small p; (2) Tao-Ziegler (arXiv 1101.1469) contains a 'bias implies low rank' theorem for non-classical polynomials in every characteristic (if e(P) is biased, P is a function of boundedly many non-classical polynomials of lower degree), which is the statement C1490 (b). If both recollections are right, C1490 (b) is a published theorem and only the quantitative form and the planted/restricted interface remain. These two sentences are unverified and must not be quoted as checked.]
 
 
 ## 519. Round 1654: small-case data for C1490 (R695); summary of item 107 (rounds 1645-1654)
@@ -18429,6 +18438,9 @@ Symmetric T is T_F for a non-classical cubic phase iff T[e][e][f] = T[f][f][e] (
 1. C1491 is the real content and is untouched beyond the obstruction.
 2. The Tao-Ziegler structure results may already contain C1490 (b); not confirmed.
 3. Degree 4 (quartic phases and their balanced 4-linear forms) has not been considered.
+
+
+[Auditor note, run 136 (2026-12-09): 520.1, 520.2 (R696 (i), (ii)) second AI audit: no gap found. For N = 3 the map F -> T_F from the 128 classes (C, Q mod 2 off the diagonal, L mod 2) is injective, every image is symmetric and balanced, and a direct count gives exactly 128 balanced symmetric forms: bijection confirmed. Kernel: T_F = 0 iff C = 0, Q even off the diagonal, L even, i.e. F is a degree-2 non-classical phase. Criterion l_f B_ee = l_e B_ff for sym(l x B) confirmed on 2100 random pieces (N = 3, 4, 5), 1790 unbalanced. 520.3 (iii): citation not opened (see the note after Section 518). Script audits/scripts/audit_r1650_r1655_nonclassical.py (part F).]
 
 
 ## 521. Round 1656: integration at N = 4 (R697, C1491b)

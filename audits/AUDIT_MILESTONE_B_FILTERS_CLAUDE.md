@@ -5730,3 +5730,49 @@ G5 arank(T_Q) for the clique K_N (odd graph complete), nu = floor(N/2):
    N 48  arank 20.3368  arank/nu 0.8474
    N 64  arank 26.9774  arank/nu 0.8430
 Verdict: R690: second AI audit: no gap found. Not an independent human review.
+
+
+## Audit pass of 2026-12-09 (run 136): Sections 515 to 520 (R691 to R696)
+
+Audited commit of the proof file: a4037b6. Scope: Sections 515 to 520 read completely; registry rows R691 to R696 read
+completely (the proofs live in the registry rows; the sections are summaries). Not in scope: Section 521 (arrived
+during the run), write-up Section 20, the external papers (web fetch refused in this unattended run).
+
+Findings by result
+- R691 (ii) arank(T_Q) <= 3 rank A: OK. MINOR wording: a piece u v^T + v u^T contributes slice rank <= 6 (two
+  products in each of the three terms), i.e. 3 per unit of rank; cleaner: Ak lies in the column space of A.
+  Uses arank <= slice rank over F2 (standard).
+- R691 (iii) sub-box bound: OK (restriction monotonicity; h*k = g*k = 0 on disjoint supports; pivot argument for
+  Bernoulli(1/4)).
+- R691 (iv) structure: OK; U_i V_i = sum_(e != f) u_e v_f x_e x_f + sum u_e v_e x_e, so the residual has even
+  off-diagonal coefficients; 4^r characters of (Z/4)^r, coefficients of modulus <= 1.
+- R692 (i): OK. L_h off-diagonal A_ef (h_e + h_f), diagonal (Ah)_e (A_ee = 0); identity blocks on E1 meet H and
+  E1 minus H; information set; constant log2(2/(1 + 2^(-1/2))) = 0.2284.
+- R692 (ii): OK. Low rank: M = sum of at most s pieces; i^(W^2) = i^W (-1)^(B_w) has M = w w^T; (-1)^(UV) has
+  M = u v^T + v u^T; quotient has M = 0, a classical character. Sharper: character times function of rank M parities.
+- R692 (iii): OK with MINOR on the order of quantifiers (eps, A, W = 4^(A/c0), eps/W, s0) and uniformity of o(1).
+- R693 (i), (ii): OK. (iii) is conditional (C1490), read as a plan.
+- R694: script re-run; one arank value recomputed independently. Literature sentence not verified.
+- R695: data only; script re-run, same numbers; not recomputed independently.
+- R696 (i), (ii): OK, bijection confirmed exhaustively at N = 3. (iii) citation not opened.
+
+Tests. Command: python3 audits/scripts/audit_r1650_r1655_nonclassical.py (5 s). Output:
+
+    A  R693 (i) third derivative = 4 T_F mod 8: cases 557056 nonzero T 15304 failures 0
+    B  R693 (ii) planting = coordinate restriction of T_F: cases 138960 nonzero T 52336 failures 0
+       K_1,1 1.193  K_2,2 1.541  K_3,3 3.591  K_4,4 3.696 (rank A = 2); clique 2.069, 2.905, 3.735;
+       matching 2.385, 3.578, 4.771; path 2.069, 2.905, 3.735 (N = 4, 6, 8)
+    C  graphs 49 h tested 3508 | rank L_h < wt(Ah)/2: 0 | formula mismatch: 0 | arank > 3 rank A: 0 |
+       arank < 0.2284 rank A: 0 | sub-box failures: 0 | min arank/rankA 0.467
+    D  R691 (iv) decomposition with rank(A)/2 products, residual 2B + L: cases 200 failures 0
+    E  degree-2 phases, all (L mod 4, B) for N = 3, 4: cases 16896 | Walsh support affine dim > rank M: 0 |
+       abs(E f)^2 > 2^-rank M: 0 | max affine dim by (N, rank M) = rank M in every class
+    F1 R696 (i), N = 3: phases modulo degree-2 phases 128 distinct T_F 128 unbalanced T_F 0 | balanced forms 128
+    F2 R696 (ii) criterion l_f B_ee = l_e B_ff: cases 2100 mismatches 0 unbalanced 1790
+    G  arank(T_F) for paths2/4 + weight/8 at K_5: 7.58 (author: 7.58)
+
+Author scripts re-run (experiments/s41/r1650_bipartite.py, r1651_c1488b.py, r1652_mixed.py, r1653_k5phase.py,
+r1654_corr.py, r1655_realize.py; 13 s the longest): all outputs as recorded, 0 failures.
+
+Verdict: R691 to R693 (i), (ii), R696 (i), (ii): second AI audit: no gap found. R693 (iii), C1490, C1491 are open
+or conditional by the author's own statement. Not an independent human review.
