@@ -18516,6 +18516,9 @@ Biased H gives bounded arank of T_H, bounded partition rank (Milicevic; Moshkovi
 3. Rounds remaining in item 108 (1659 to 1664) may not suffice for C1492.
 
 
+[Auditor note, run 137 (2026-12-09): 523.2 (R699 (ii)) second AI audit: no gap found, and the rule is now a finite verification: T_H is additive in the phase, a monomial phase c x^S / 2^(5-|S|) depends only on the coordinates in S, and for |S| = 1, 2, 3, 4 (N = |S|, c in {1, 3, 5, 7, 2}) the fourth difference was computed for ALL directions and all x: constant in x, multilinear in the directions, equal on unit vectors to c mod 2 if the set of directions is exactly S and 0 otherwise. This gives T[abcd] = D, T[aabc] = T[abbc] = T[abcc] = C_abc, T[aaab] = T[aabb] = T[abbb] = Q_ab, T[aaaa] = L_a (mod 2) for integer coefficients (C mod 4, Q mod 8, L mod 16), in every N. Also 20 random H at N = 4: 0 mismatches in 5120 entries. NOT audited: 523.3 (the reduction to C1492: the cited partition-rank bounds, and the coset step, which the author marks as unchecked), and the claim 'every such form is realized' beyond the coordinate construction. Section 524 (R700, a 7-minute enumeration) not audited. Script audits/scripts/audit_r1657_r1661.py (part B).]
+
+
 ## 524. Round 1659: degree-4 block forms at N = 4 (R700)
 
 ### 524.1 Computation (experiments/s41/r1659_pairs.py, about 7 minutes in the background)
@@ -18583,3 +18586,15 @@ C1492 reduces to an algebraic decomposition: every realizable form of partition 
 1. The proof of R702 is a direct expansion checked exactly only for N <= 5; the general expansion is written in words, not line by line.
 2. C1493 is the real content of the degree-4 step, and the characteristic-2 symmetry issue (non-symmetric pair pieces) may block it.
 3. The lemma uses mod-8 lifts of W; whether all realizable fill-ins arise this way (surjectivity onto realizable pair-type forms) was not checked.
+
+
+[Auditor note, run 137 (2026-12-09): Section 526 (R702) second AI audit: gap repaired. The proof in the registry row is a description in words (self-criticism 1) verified for N <= 5. A complete proof for every N, given R699 (ii):
+
+Let P = 2 qt + W, P2 = 2 qt2 + W2 with integer lifts a_ef of A, w_e of the diagonal (any lifts). On 0/1 vectors x_e^2 = x_e, so P P2 is an integer multilinear polynomial sum over S of m_S x^S with |S| <= 4, and
+- |S| = 1: m_a = w_a w2_a;
+- |S| = 2: m_ab = w_a w2_b + w_b w2_a + 2 a_ab (w2_a + w2_b) + 2 a2_ab (w_a + w_b) + 4 a_ab a2_ab;
+- |S| = 3: m_abc = 2 sum over the three choices of a in {a, b, c} of (w_a a2_bc + w2_a a_bc) + 4 (...);
+- |S| = 4: m_abcd = 4 sum over the three pairings {ab|cd} of (a_ab a2_cd + a_cd a2_ab).
+Hence G = e(P P2 / 8) = e(D/2 + C/4 + Q/8 + L/16) with integer coefficients D_S = m_S / 4, C_S = m_S / 2, Q_S = m_S, L_a = 2 m_a, and R699 (ii) gives, mod 2: T[abcd] = sum over pairings of (A_ab A2_cd + A_cd A2_ab) = S[abcd]; C_abc = sum of (w_a A2_bc + w2_a A_bc); Q_ab = w_a w2_b + w_b w2_a; L_a = 0. On the other side S[aabc] = w_a A2_bc + w2_a A_bc (the pairing {aa|bc}; the two pairings {ab|ac} are equal and cancel) and S[aabb] = w_a w2_b + w_b w2_a (the pairings {ab|ab} cancel). So T_G = REAL(S(B, B2)), independently of the lifts. QED.
+
+Checked by machine for N = 4, 5, 6 (62 pairs, random lifts w mod 8 and A mod 4, all four generator types): the coefficient identities by exact Moebius inversion (0 failures) and T_G from fourth differences of the value table against REAL(S) (28016 entries, 0 mismatches). Control /16: the fourth difference is not a constant sign in 38 of 40 cases. Self-criticism 3 (are all realizable pair-type fill-ins of this shape) and C1493 remain open and were read as open. Statement unchanged. Script audits/scripts/audit_r1657_r1661.py (part C).]

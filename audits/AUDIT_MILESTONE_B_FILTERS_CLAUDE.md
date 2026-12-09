@@ -5839,3 +5839,43 @@ Weakness of the test: at N = 6 with codim 2, 3 the block map is nearly injective
 blocks' is tested sharply only for codim 1; the step is true by inspection of the monomials.
 Verdict: R698 (i), (ii): second AI audit: no gap found. R698 (iii): no gap found in the deduction; conditional on a
 citation not opened. R701: second AI audit: no gap found. Not an independent human review.
+
+## Audit pass of 2026-12-09 (run 137, second unit): Sections 523.2 (R699 (ii)) and 526 (R702)
+
+Audited commit of the proof file: 46cb024. Scope: 523.2 and Section 526, registry rows R699 (part (ii) only) and
+R702 read completely; experiments/s41/r1661_rule.py read, not run. NOT audited: 523.3 / R699 (iii) (reduction to
+C1492: cited partition-rank bounds, coset step), Section 524 (R700).
+
+R699 (ii) rule for T_H. OK, now with a complete finite proof: T_H is additive in the phase; a monomial phase
+c x^S / 2^(5-|S|) depends only on the coordinates of S; for |S| = 1..4 at N = |S| and c in {1, 3, 5, 7, 2} the
+fourth difference was computed for all directions and all x: constant in x (so the phase has degree <= 4),
+multilinear, and on unit vectors equal to (c mod 2) [set of directions = S]. Summing over monomials gives the rule
+for integer coefficients in every N.
+
+R702 PAIR INTEGRATION LEMMA. GAP (presentation): the row's proof is a description ('the carries of qt mod 4 and
+W mod 8 produce exactly the C, Q, L rule'), verified for N <= 5 only. REPAIRED by a complete proof: P P2 is an
+integer multilinear polynomial of degree <= 4 on 0/1 vectors with
+  m_a = w_a w2_a,
+  m_ab = w_a w2_b + w_b w2_a (mod 2),
+  m_abc = 2 sum over a of (w_a a2_bc + w2_a a_bc) (mod 4),
+  m_abcd = 4 sum over the pairings of (a_ab a2_cd + a_cd a2_ab) (mod 8),
+so G = e(P P2 / 8) = e(D/2 + C/4 + Q/8 + L/16) with D = m/4, C = m/2, Q = m, L_a = 2 m_a, and R699 (ii) gives T_G;
+comparison with S[abcd], S[aabc] = w_a A2_bc + w2_a A_bc, S[aabb] = w_a w2_b + w_b w2_a (the repeated pairings
+cancel in characteristic 2) gives T_G = REAL(S(B, B2)), for every lift. Full text in the auditor note after
+Section 526 of the proof file. Statement unchanged.
+
+Command: python3 audits/scripts/audit_r1657_r1661.py. Output, parts B and C:
+
+    == B. R699 (ii) ==
+    monomial phases c x^S / 2^(5-|S|), |S| = 1..4, c in {1,3,5,7,2}: fourth difference constant in x for ALL h, equal to c [support of the directions = S] on unit vectors, multilinear: True
+    random H = e(D/2 + C/4 + Q/8 + L/16) with integer coefficients, N = 4: 20 phases, 5120 entries, mismatches 0
+    == C. R702 ==
+    N = 4: 40 pairs (B, B2) with random lifts (w mod 8, A mod 4): coefficient identities failing 0; entries of T_G 10240, mismatches with REAL(S) 0; control /16: fourth difference not constant or not +-1 in 38 of 40
+    N = 5: 16 pairs (B, B2) with random lifts (w mod 8, A mod 4): coefficient identities failing 0; entries of T_G 10000, mismatches with REAL(S) 0
+    N = 6: 6 pairs (B, B2) with random lifts (w mod 8, A mod 4): coefficient identities failing 0; entries of T_G 7776, mismatches with REAL(S) 0
+
+Remark for the research session: the same coefficient method gives T_G for any product of integer-valued
+polynomial lifts without tracking carries (reduce to multilinear form, read the 2-adic valuations), and shows at
+once why /16 fails (m_ab is odd in general, so Q/16 has degree 5).
+Verdict: R699 (ii): second AI audit: no gap found. R702: second AI audit: gap repaired (proof written out; statement
+unchanged). C1492, C1493 remain conjectures. Not an independent human review.
