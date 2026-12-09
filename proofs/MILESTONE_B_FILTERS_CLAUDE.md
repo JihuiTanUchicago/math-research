@@ -20155,3 +20155,25 @@ Minimum slack 0; never negative.
 1. The violating forms were not printed or classified; their structure (shared row spaces) is inferred from L = 2.
 2. C1519c is untested.
 3. The hill climbing objective drives towards degenerate forms; C1519 near-violations were not targeted this round.
+
+
+## 598. Round 1730: row-space capacity lemma (R770)
+
+### 598.1 Lemma
+W_V = {x : R_x subset V} is a subspace with W_V cap V^perp = 0 (M_x x = x), so dim W_V <= dim V.
+
+### 598.2 Plane loads (r1730_planes.c)
+| d | method | forms | load 0 | load 1 | load 3 | max |
+|---|---|---|---|---|---|---|
+| 3 | exhaustive | 512 | 8 | 336 | 168 | 3 |
+| 4 | exhaustive | 2^24 | 4869648 | 11837568 | 70000 | 3 |
+| 5 | hill climbing | 225150 | 72619 | 126184 | 26197 | 3 |
+| 6 | hill climbing | 18030 | 7052 | 8144 | 2804 | 3 |
+| 7 | hill climbing | 1206 | 510 | 572 | 118 | 3 |
+
+(load of the most loaded plane per evaluated form)
+
+### 598.3 Referee self-criticism
+1. The lemma does not yet give C1519; dependencies among distinct planes remain.
+2. A first run crashed because of a wrong command line (missing mode argument), fixed and rerun.
+3. Hill climbing at d = 7 was small (6 restarts x 200 steps).

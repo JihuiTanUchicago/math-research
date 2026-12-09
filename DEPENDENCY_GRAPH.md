@@ -1246,3 +1246,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1727: R767 (explicit lower bound 1 + L + Q for the t = 2 span; C1519 implies C1500 at t = 2) <- R755, R752
 - Round 1728: R768 (row lemma; exhaustive (def, exc) distribution at d = 3, 4; dichotomy C1519b) <- R767
 - Round 1729: R769 (C1519b true for d <= 4, false for d = 5, 6; C1519 survives), F379 <- R768
+- Round 1730: R770 (row-space capacity lemma: x with row space inside V form a subspace of dimension <= dim V; C1519c proved) <- R752, R768
