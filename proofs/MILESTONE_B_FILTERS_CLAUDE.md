@@ -18156,3 +18156,22 @@ Outcome: C1420 (every fixed s) has passed a second AI audit at every dependency;
 1. R685 is a direct generalization; its use in degree 4 needs the degree-4 analogue of RESTRICTED-ARANK (R623 (i)), which has not been written.
 2. The small-rank side of degree 4 is the real obstacle and may need non-classical polynomials.
 3. All cubic bounds are qualitative.
+
+
+## 510. Round 1645: RESTRICTED-ARANK in every degree (R686); the symmetric quartic (F351)
+
+### 510.1 R686
+abs(bias_p P)^(2^(D-1)) <= E_S 2^(-arank_S(T)) <= 2^(-a^D arank(T)), a = log2(1/(1 - q/(2D))): SPARSE-VDC, Cauchy-Schwarz, AFFINE-EXP-MOMENT in the last direction (no constant term), average over the other directions, R685.
+
+| check (r1645_quartic.py) | cases | failures |
+|---|---|---|
+| D = 3, N = 4, 5; D = 4, N = 4, 5, 6; p in {0.15, 0.3, 0.5} | 69 | 0 |
+| 4-linear bias routine against brute force (N = 5) | 1 | 0 |
+
+### 510.2 F351
+For a quartic P, ||(-1)^P||_(U4)^16 = 2^(-arank(T)). The symmetric quartic S_4 has U4 norm bounded below and correlation o(1) with every cubic phase (Lovett-Meshulam-Samorodnitsky; Green-Tao), so bounded arank does not imply bounded classical rank in degree 4. The small-arank side of degree 4 needs non-classical polynomials (C1485).
+
+### 510.3 Referee self-criticism
+1. The planted large-arank side in degree D is asserted by analogy, not written.
+2. C1485 is only a programme; a non-classical LOW-R3 has not been formulated.
+3. The quartic checks are at N <= 6, where every quartic has small analytic rank.
