@@ -20214,3 +20214,17 @@ Unit diagonal, no opposite arcs; acyclic G gives unitriangular N, hence C1500 at
 1. "Cyclic iff singular" is observed, not proved (acyclic implies invertible is proved; the converse is data).
 2. The 45360 figure in (iii) is the difference of two counts (55440 - 10080), assuming the R755 dependent forms are among the cyclic ones; not checked form by form.
 3. The d = 5 hill climbing did not target cycles.
+
+
+## 601. Round 1733: modified witnesses for the cyclic case (R773)
+
+### 601.1 Data (r1733_modwit.c)
+| d | cyclic forms | repaired with 1 | with 2 | with 3 | more |
+|---|---|---|---|---|---|
+| 3 | 56 | 56 | 0 | 0 | 0 |
+| 4 | 55440 | 52080 | 3360 | 0 | 0 |
+
+### 601.2 Referee self-criticism
+1. Only d <= 4; the structural lessons of F379 say d >= 5 must be tested before building on C1521.
+2. The search finds some repair, not a rule.
+3. Invertibility on R_2 is sufficient, not necessary; forms repaired only outside R_2 are not counted separately.

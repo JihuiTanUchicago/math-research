@@ -605,3 +605,21 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R761 | CHLT level-2 status, small-N data | pending |
 | R762, F376, R763 | signed V. Markov bounds, exact constant | pending |
 | C1516b, C1517, C1518 | span form of dominance; sparse tail; vertex cancellation | open |
+
+
+## 28. Item 115: second order, extremal families and rank dominance at t = 2 (rounds 1724-1733; R764-R773) [PA]
+
+28.1 Second order (R764, R765, F377). The second-order planted term equals E_K W_2(E(K)), the average over cliques of signed level-2 coin derivatives, each bounded by 2 floor(D/2)^2 without a factor rho. Adversarial polynomials at n = 6, 7 keep it below 0.2 rho D, but not through cancellation across K (F377); the open statement is C1518b (small signed level-2 mass inside one clique).
+
+28.2 Extremal families (R766). For square waves of a matching or star count, the exact planted difference is Adv = 0.597 D rho (plus-minus one units) up to D = 64 at n = 10^6, equal to its first-order term to at least 4.8 digits.
+
+28.3 Rank dominance at t = 2 (R767 to R773). Functions of M_x z have degree <= rank M_x. Lower bound 1 + L + Q (row spaces and wedges; R767); the dichotomy "wedges independent or row spaces fill F2^d" is false from d = 5 (F379); capacity lemma: fibres with row space in V form a subspace of dimension <= dim V (R770), but capacity alone admits all lines (F380); image-intersection lemma: trivially meeting images force B(x,y) = 0 (R771). Witness argument: with f_x(z) = [M_x z = x] the evaluation matrix on R_2 is unitriangular when the arc graph x -> y iff B(x,y) = x is acyclic (R772); cyclic forms exist (F381) and are repaired at d <= 4 by shifting at most two targets within im M_x (R773), which proves C1500 at t = 2 for d <= 4 by an explicit argument.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R764, R765, F377 | mixture identity, adversarial second-order data | pending |
+| R766 | extremal families to D = 64 | pending |
+| R767 to R769, F379 | 1 + L + Q bound, dichotomy refuted | pending |
+| R770, R771, F380 | capacity lemma, image-intersection lemma, insufficiency of capacity | pending |
+| R772, F381, R773 | arc graph, acyclic case, modified witnesses | pending |
+| C1518b, C1521 | clique second-order mass; witness form of C1500 at t = 2 | open |
