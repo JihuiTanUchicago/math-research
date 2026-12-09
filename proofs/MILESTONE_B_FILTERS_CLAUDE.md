@@ -17119,3 +17119,38 @@ C1474 asks for rank F >= c m^2 except exp(-c m^2). For s = 4 the entry is det[h(
 2. The SPARSE-VDC exponent becomes 2^(C(s,2) - 2), still a constant for fixed s, but the derivative count grows quadratically in s.
 3. The exact check is at s = 5 only; s = 6, 7 checks by finite differences are too slow at this size and will need the determinant formula to be tested against a smaller symbolic computation.
 
+
+
+## Section 471 (round 1606, item 103 round 2/10): C1474 for s = 4 in the multipartite setting (R648); C1475
+
+Status: PENDING AUDIT.
+
+### 471.1 Setting
+Parts P1, P2, P3, P4 of size m, all inter-part edges free, p = 1/2 (q = 1). Directions h1..h4; write u = h(P1 x P2), v = h(P1 x P4), w = h(P3 x P2), z = h(P3 x P4), all uniform in F2^4 and independent. By R647 the flattening on rows (p1,p3), columns (p2,p4) is F = det[u(p1p2), v(p1p4), w(p3p2), z(p3p4)]. Degree-6 SPARSE-VDC gives |bias|^16 <= E 2^(-rank F/2), so it suffices to show E 2^(-rank F) <= exp(-c m^2).
+
+### 471.2 Proof
+(i) Linearity in z. det = sum over k of z_k omega_k with omega_k = sum over (i,j,l) of eps(i,j,l,k) u_i v_j w_l (over F2 the cofactor of entry (4,k) is the sum over permutations). AFFINE-EXP-MOMENT in the bits z_k(p3p4): E_z 2^(-rank F) <= P_(x,y)(for all p3, p4, k: sum over (p1,p2) of x(p1,p3) y(p2,p4) omega_k(u(p1p2), v(p1p4), w(p3p2)) = 0).
+(ii) Factorization over p4. Given x, u, w, the conditions with a fixed p4 involve only y(., p4) and v(., p4); these families are independent across p4. Writing the conditions as N(x, v(., p4)) y(., p4) = 0 with N as in the registry, P = E_(x,u,w) prod over p4 of E_v 2^(-rank N).
+(iii) Selection in v. N is linear in the 4m bits v(., p4), uniform. By RANK-CODE SELECTION (R640, beta small), E_v 2^(-rank N) <= 2^((H(beta) - 1 + beta) 4m) + 2^(-R) provided every combination over Delta in P1 x [4] with |Delta| >= 4 beta m has rank >= 2R.
+(iv) The code property. For fixed Delta, the row (p3,k) of the combination is sum over l of w_l(p3,.) o (x(.,p3)^T U_(l,k)^Delta), where U^Delta has row p1 equal to sum over i of c_i(p1) u_i(p1,.) with c_i(p1) = sum over j in Delta_p1 of eps(i,j,l,k). For Delta_p1 nonempty some (l,k) gives c(p1) != 0 (exhaustive check), so for one of the 12 pairs (l,k) at least beta m/12 rows p1 are active. Active rows are independent uniform vectors of F2^m (a nonzero combination of independent uniform rows), so, outside an event of probability exp(-c m^2) for u (union over at most 16^m choices of the combination per row and 2^m column sets), every restriction of an active part to >= m - 3R columns has rank >= c m. Then, for x(., p3) uniform, x^T U_(l,k)^Delta has support >= 3R except 2^(-c m), and given it the entries of row (p3,k) are independent uniform on that support (w(p3,.) uniform), so P(row in V) <= 2^(dim V - 3R) for dim V < 2R. The families (x(., p3), w(p3, .)) are independent across p3, so a row process gives P(rank < 2R) <= 2^m 2^(-c m (m - 2R)) = exp(-c m^2), and a union over the 2^(4m) sets Delta keeps exp(-c m^2).
+(v) Assembly. P <= exp(-c m^2) + (2^(-c m) + 2^(-R))^m = exp(-c m^2).
+
+### 471.3 Checks (experiments/s41/r1606_mp4.py)
+| Check | Cases | Failures |
+|---|---|---|
+| Levi-Civita expansion of det | all 65536 quadruples in (F2^4)^4 | 0 |
+| some (l,k) gives c != 0 | all 15 nonempty Delta_p1 | 0 |
+| factorization identity (ii) | 10 instances, m = 3, 360 conditions | 0 |
+Monte Carlo, rank F (m^2 maximum):
+| m | 4 | 6 | 8 | 12 | 16 |
+|---|---|---|---|---|---|
+| rank F / m^2 | 0.92 | 0.99 | 1.00 | 0.99 | 1.00 |
+
+### 471.4 C1475
+For s >= 5 the entry is a sum over apices of (D-2) x (D-2) determinants; the same three levels (linearity in one edge class, factorization over one part, selection plus a row process over another part) should apply, with the apex edges as additional private randomness. The nondegeneracy step (c != 0) becomes a statement about cofactors of a larger generic matrix, to be checked exhaustively for s = 5 (D - 2 = 8).
+
+### 471.5 Referee self-criticism
+1. R648 re-proves a case already covered (s = 4, R627) only at p = 1/2; its value is as a template, and for p < 1/2 the S-masks reappear (non-uniform h).
+2. Step (iv) uses a union over 16^m combination choices; the count and the exponent c must be checked against the rank tail of random matrices, which is standard but not written out.
+3. The numerics show rank F essentially full, much stronger than needed; the argument is lossy and the constants are far from sharp.
+

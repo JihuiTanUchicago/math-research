@@ -1963,3 +1963,5 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1604: F335. Direct extension of APEX-FACTOR (R636) to s = 7 fails: in 3 of 12 random instances (L = {a, b, x0, x1}, R = {c, d, g0, g1}) the h1(x0 g0) coefficient of the z_ac z_bd entry of D_h1..D_h10 P changes when the graph bit G_L[a,x1] of the second L-apex is toggled (experiments/s41/r1604_seven.py), so the apex conditions are not independent across x-apices.
 
 - Round 1605: F336. Decoupling the s = 7 x-apices by restricting the apex bits to an independent set I of G_L[A2] (which kills every (4,3)-completion through two apices of I) is valid, but |I| = O(log m) in G(m,p), so the product gives only exp(-c m log m); the same coupling occurs on the g-side through (3,4)-completions {c, d, g0, g1} with G_R[g0,g1], where restricting columns to an independent set of G_R[E] leaves O(log m) columns and destroys the column process of R639.
+
+- Round 1606: no new failed approach.

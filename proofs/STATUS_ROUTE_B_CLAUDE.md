@@ -3855,3 +3855,5 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1604 (topic check): item 102 closed: s = 6 proved for p in (0.08, 1/2], null and planted with k <= (1 - eps) n (R636-R646), cubic inheritance reduced to one rate (R644). Item 103 targets s = 7 and general s, whose first obstacle is the coupling of apices through (4,3)-completions (F335), small p for s = 6, the cubic C1471 and audit support.
 
 - Round 1605 (topic check): item 103 (a). The bipartite apex method meets a genuine coupling at s = 7 (F335, F336), so the item switches to the multipartite flattening (R647), which has no graph masks and a single completion type for every s; the open statement is the rank bound C1474, which would give all fixed s at p = 1/2.
+
+- Round 1606 (topic check): item 103 (a). The multipartite route works for s = 4 with a short proof (R648) that uses only uniform direction bits, which makes it the natural template for all s (C1475); the next rounds test it on s = 5 before attempting general s.
