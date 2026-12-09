@@ -1153,3 +1153,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1634: R675 (DET-FORM general degree) <- none (elementary); used by R647, R668 and the SGEN theorem for every s
 - Round 1635: R676 (R647 derived from DET-FORM, every s) <- R675
 - Round 1636: R677 (AFFINE-EXP-MOMENT restated; dependency audit table of C1420) <- R622 (audited run 126)
+- Round 1637: R678 (audit run 133 accepted; INDUCED-DIAGONAL INHERITANCE, C1480 for forms with im >= c srk; F350) <- R673, C1480, Tao (slice rank of the diagonal)

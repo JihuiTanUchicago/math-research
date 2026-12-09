@@ -17950,3 +17950,28 @@ Correction: rounds 1630 to 1635 reported R622, R640, R646 as unaudited; that was
 1. Status tables were carried forward without reading audits/STATUS.md; from now on each report checks it.
 2. R677 adds no mathematics beyond R622; its value is the dependency table.
 3. With item 106 (b) nearly finished, the remaining rounds of item 106 must go to C1480, where no proof idea is currently alive.
+
+
+## 502. Round 1637: audit run 133; induced-diagonal inheritance for C1480 (R678, F350)
+
+### 502.1 Audit run 133
+DET_FORM_CLAUDE.md (R675, R676) and SGEN Section 18 (R671): no gap found; MINOR D1 to D3 and R9 to R11 accepted. Corrections accepted: the constant is exp(-Theta(s^2 log s)) (not quasi-polynomial), the GNRP failure exponent is exp(-x_j g m^2/16), the closed bound is for x_1. Every dependency of C1420 has now passed an AI audit (runs 126, 130, 130b, 131, 132, 133). Open audit request: SGEN Section 12 at p < 1/2 as one end-to-end pass.
+
+### 502.2 INDUCED-DIAGONAL INHERITANCE (R678)
+srk(T) >= im(T) and E_S 2^(-srk(T_S)) <= 2 exp(-q^3 im(T)/56) + 2^(-q^3 im(T)/14): surviving diagonal triples stay an induced diagonal of T_S; dependency degree <= 6 gives 7 independent classes; Chernoff.
+
+### 502.3 Computation (experiments/s41/r1637_induced.py, 3 minutes)
+
+| N | forms | im <= srk <= fr | inheritance (all S) | mean im/srk | dense mean im/srk |
+|---|---|---|---|---|---|
+| 4 | 16 | 0 failures | 0 failures | 0.677 | 0.500 |
+| 5 | 16 | 0 failures | 0 failures | 0.564 | 0.425 |
+| 6 | 6 | 0 failures | not run | 0.531 | 0.417 |
+
+### 502.4 F350
+For uniformly random T, im(T) = O(sqrt(log N)) by a first-moment count, while srk(T) is of order N; so R678 covers only structured forms.
+
+### 502.5 Referee self-criticism
+1. The flattening rank was only compared, not tested for inheritance, and it is an upper bound for srk, so it cannot serve as the certificate.
+2. The subrank (with basis changes) is the natural basis-invariant certificate but does not commute with coordinate restriction; no candidate in between was found.
+3. The first-moment bound in F350 is stated, not checked numerically beyond N = 6.
