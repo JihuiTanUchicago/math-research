@@ -19084,3 +19084,20 @@ T of D_h P = T_P(h,.,.,.); bias(T_P) = E_h bias(T_P(h,.,.,.)); for a bias(T_P)/2
 1. C1503 is the substantive step and is not proved; the factors of D_h P vary with h.
 2. The constants from R698 are only quoted, not tracked.
 3. The energy-increment alternative was not written out.
+
+
+## 549. Round 1683: F363 and write-up Section 23
+
+| N | class | forms | mean bias(T) | range | good h |
+|---|---|---|---|---|---|
+| 5 | structured | 12 | 0.2416 | 0.2104-0.3200 | all |
+| 5 | random | 12 | 0.2186 | 0.2068-0.2553 | all |
+| 6 | structured | 12 | 0.1184 | 0.1122-0.1350 | all |
+| 6 | random | 12 | 0.1170 | 0.1063-0.1353 | all |
+| 7 | structured | 6 | 0.0635 | 0.0611-0.0697 | all |
+| 7 | random | 6 | 0.0601 | 0.0582-0.0624 | all |
+
+### 549.1 Referee self-criticism
+1. The structured class was small (two pair pieces plus one linear quartic); slices were not included.
+2. The statement that the structural bias constant is far below 2^(-N) is a heuristic from the correlation bound, not computed.
+3. No positive result was obtained this round apart from the write-up.

@@ -502,3 +502,23 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R709 (i), (ii) | reduction to C1496 | no gap found (run 138) |
 | R710-R714, F356-F358 | diagonal lemma: reductions, counting form, rank <= 4, stability data | pending audit |
 | C1493d, C1495, C1496 (general), C1498, C1499 | remaining statements | open |
+
+
+## 23. Item 110: rank dominance, the classical part, and a conditional degree-4 theorem (rounds 1675-1683; R716-R723) [PA]
+
+23.1 Rank dominance (R716-R719). The diagonal lemma C1496 follows from rank dominance C1500 (#{x : rank M_x <= t} <= sum_{j<=t} C(d,j)) by Abel summation; C1500 is exhaustive at d = 4 and proved for t <= 1 (rank-one fibres are independent); pointwise rank bounds fail (F360). C1500 matches Sauer-Shelah: the coordinate basis fails (F361) but the greedy basis built from the lowest-rank fibres gives VC(R_t) <= t in all data (C1502).
+
+23.2 The classical part (R720). The symmetric quartic shows that the classical version of C1495 is false (F362): its alternating form J4 has partition rank at most 10, but sigma_4 needs a non-classical cubic (|x|/8). The statement is reformulated as C1495b with non-classical polynomials of degree <= 3.
+
+23.3 A conditional degree-4 theorem (R721-R723). ||e(P)||_U4^16 = bias(T_P). Under H-TZ (measurability form of the Tao-Ziegler low-characteristic theory; the correlation form is confirmed by a search snippet), every bounded function of a degree <= 4 phase in the edge variables has o(1) planted advantage at k = n^delta (R722). H-TZ in degree 4 reduces to derivative integration C1503, half of which (many derivatives are structured) follows from R698 (R723). Small-N tests cannot probe C1503 (F363).
+
+23.4 Two routes to an unconditional degree-4 case: (a) literature: confirm H-TZ or prove C1503; (b) explicit: C1502 (hence C1500, C1496, C1494) plus C1495b and C1493d.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R716, R717 | dominance implies C1496; d = 4 exhaustive; t = 1 | no gap found (run 139) |
+| R718, R719 | VC dimension; greedy basis | pending |
+| R720, F362 | symmetric quartic; classical C1495 false | pending |
+| R721, R722 | U4 identity; conditional degree-4 theorem | pending |
+| R723, F363 | derivative step; small-N tests fail | pending |
+| H-TZ, C1495b, C1500-C1503 | remaining statements | open |
