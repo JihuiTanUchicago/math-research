@@ -1107,3 +1107,5 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1608: no new external references.
 
 - Round 1609: no new external references (Laplace expansion and the Schwartz-Zippel-type bound that a nonzero multilinear polynomial of degree d over F2 is nonzero with probability >= 2^(-d) are standard).
+
+- Round 1610: Janson inequality (lower tail for the number of copies of a fixed subgraph in a random graph) is used in Section 7 (b) of proofs/SGEN_MULTIPARTITE_CLAUDE.md; it is standard (Janson, Luczak, Rucinski, Random Graphs, Wiley 2000).

@@ -1126,3 +1126,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1607: R649 (adversarial computation for C1471 at q0 = 0.9) <- R644
 - Round 1608: R650 (C1475 for s = 5, multipartite) <- R648, R640, R647; general s: C1476 (iterated peeling)
 - Round 1609: R651 (PEELING-INDUCTION, NONDEGENERACY for all s) <- R648, R650, R640, R646, R647; claimed: C1420 for every fixed s at p = 1/2, null and planted; open C1477 (general p for all s)
+- Round 1610: R652 (general-s proof document, column process, Janson typicality) <- R574, R622, R640, R646-R651; F337, F338 repaired

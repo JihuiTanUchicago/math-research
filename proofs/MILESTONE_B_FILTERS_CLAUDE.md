@@ -17249,3 +17249,26 @@ With R646, for every fixed s >= 4 the s-clique parity of G(n,1/2) (and of G(n,1/
 2. The typicality of the shared apex-apex rows h(v_t v_t1) was argued only through diagonal tuples; an auditor should confirm that no other step needs them to be typical for all tuples.
 3. Because this supersedes the bipartite s = 6 result at p = 1/2 and claims all s, it should be written as a single proof document before being reported outside the archive.
 
+
+
+## Section 475 (round 1610, item 103 round 6/10): general-s proof document; F337, F338; R652
+
+Status: PENDING AUDIT.
+
+### 475.1 Document
+proofs/SGEN_MULTIPARTITE_CLAUDE.md, nine sections: setup and planted reduction; SPARSE-VDC and flattening; four linearizations; linearity in z; factorization over p4; selection in v; row process over p3 and column process over p2; typicality; NONDEGENERACY; assembly and constants; table of exact checks.
+
+### 475.2 F337 and the column process
+R650 (v) treated the row patterns {p2 : mu_l(p1,p2) != 0} as independent across p1 given the p2-rows beta; they share beta, so a union over 2^(O(m)) configurations is not paid. Repair: the columns G_l[., p2] are functions of (u(., p2), beta(p2, .)), private to p2, so a column process over p2 bounds rank G_l on large column sets, given a COLUMN SMALL BALL: #{p1 : mu_l(p1,p2) != 0} >= 2 c m except 2^(-c1 m) over beta(p2, .). For s = 5, mu_l(p1, .) = L_p1(beta) is linear and the vanishing probability for a set I of rows is 2^(-rank of the stack of L_p1), the L_p1 being independent (alpha(p1, .) private) and nonzero for good rows; for s >= 6 induct on the number of p2-rows by conditioning on all but one.
+
+### 475.3 F338 and Janson
+The apex-apex rows eta are shared by all steps; typicality measured through diagonal tuples (t, ..., t) only gives exp(-c m). Repair: call an eta-edge good when it leaves det[A_tau; chi] nonzero with probability >= 2^(-r-1) over the other apex rows; good edges form a random (s-4)-partite graph of constant density, which contains c m vertex-disjoint transversal cliques except exp(-c m^2) by Janson (union over subsets of the parts of size eps m). Those tuples have disjoint variables and give the per-row exp(-c m) bounds.
+
+### 475.4 Exact check (experiments/s41/r1610_factor5.py)
+s = 5, m = 2 (6 seeds) and m = 3 (2 seeds): for every (p3, p4, k) the condition computed from the 8 x 8 determinants equals its form through the four linearizations and the minors of the apex rows (336 conditions, 0 failures).
+
+### 475.5 Referee self-criticism
+1. Section 6 (e) for s >= 6 is an induction sketched in two sentences; the uniformity of the conditioning on beta_6, ..., beta_s over 2^(O(m)) choices should be written out.
+2. Section 7 (b) uses Janson for transversal cliques of a fixed size s - 4 in a random multipartite graph of constant density; the needed lower-tail bound is standard but its union over subsets is not computed.
+3. Finding two gaps while writing shows that the registry entries R650 and R651 were not audit-ready; the general claim should not be reported outside the archive before an independent audit of this document.
+
