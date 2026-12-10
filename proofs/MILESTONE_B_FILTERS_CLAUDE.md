@@ -21253,3 +21253,47 @@ The parent g_q of q in T(k-1) lies at level k-2, and the parent of g lies at lev
 1. The proof chain rests on R796, R807, R809, R815, R818 and R819, all PENDING AUDIT. An error in any of them propagates.
 2. The statement concerns 3-cycles only. The left-kernel description for 4- and 5-cycles (needed for C1500 at t = 2) is still observational.
 3. The pendant lemma is used for every pendant, not only selected ones. Its hypotheses (one arc from C, none to C) must match the definition of S used in R818.
+
+## 649. Round 1781: pendant trees on L-cycles and the beta repair (R821, F392)
+
+### 649.1 The gap (F392)
+R796 (ii) gives B(s, pred(c)) = 0 and B(s, succ(c)) = beta_s c with beta_s in {0, 1}. R819 (i) at k = 2 and R820 (a) used beta_s = 0. The planted families of R818 to R820 imposed beta = 0, so they could not see this. In the new data, beta = 1 holds for 5238 selected pendants.
+
+### 649.2 Cycle and pendant facts (any L >= 3, independent C, no arc from C into span(C) off C)
+- B(c_i, c_j) = 0 for non-adjacent i, j.
+- A pendant s at c satisfies s outside span(C) and im M_s = span(s, c).
+- B(s, c2) = 0 off c and succ(c), and B(s, succ(c)) = beta_s c.
+
+### 649.3 Pairs of pendants
+Let s (at c_0) and s2 = s + e (at c_t) be pendants, with e = sum of a_i c_i.
+1. Comparing components of B(c_j, s2) gives a_i = [i = t] beta_s2 + [i = 0] beta_s and a_j + a_(j+1) = [j = 0] + [j = t].
+2. t = 0 forces e = 0.
+3. 2 <= t <= L - 2 is impossible.
+4. t = L - 1 gives e = c_0 (and beta_s = 1); t = 1 gives e = c_1 = c_(s2).
+5. So the two pendants differ by one walk step, and the earlier one is not selected.
+
+### 649.4 Repairs
+1. C + S is independent. Use the pair lemma, R796 (i), and the argument of R820 (a) for minimal sets of three or more pendants, which uses only B(s, s0) in span(C).
+2. (N_2). The coefficient count with beta allows one extra configuration: v = p + q + c_1, where p is at c_0 with beta_p = 0 and q is at c_1 with beta_q = 1.
+   - Then v + p = q + c_1 has its image in span(q, c_1, c_0) and in span(v, p, c_0).
+   - Hence the image lies in span(q + c_1, c_0), so q + c_1 lies in R_2 and q is not selected. Contradiction.
+3. For k >= 3 the parity rule is unchanged: B(succ(c_g), g) = beta_g c_g has no g-component.
+
+### 649.5 Exact checks
+| Family | Members | Max depth | Failures | Selected pendants with beta = 1 |
+|---|---|---|---|---|
+| L = 3, d = 7 | 2000 | 3 | 0 | 1548 |
+| L = 3, d = 8 | 500 | 4 | 0 | 401 |
+| L = 4, d = 7 | 2000 | 2 | 0 | 1449 |
+| L = 4, d = 8 | 500 | 3 | 0 | 356 |
+| L = 5, d = 7 | 2000 | 1 | 0 | 1100 |
+| L = 5, d = 8 | 500 | 2 | 0 | 384 |
+
+Failures are counted over F(1), (I_k), (N_k), Z(k) = L(k) = T(k), F(k) and the left kernel. R_2 meets span(C) off C only for L = 3 (1173 of 2000 and 338 of 500 members); there only R795 (b) is used.
+
+The planted configuration v = p + q + c_1 (r1781_beta.py) was tested for L = 3, 4, 5. In all 700 members, v lies in R_2, q + c_1 lies in R_2, and q is not selected.
+
+### 649.6 Referee self-criticism
+1. The base F(1) for L >= 4 (C1536) is assumed. R798 was proved for 3-cycles only, and the coset structure of pendants (R796 data: the row of a selected pendant is not always its coset indicator) makes it nontrivial.
+2. Planted shapes put every tree node on a basis vector. Trees whose nodes are not basis vectors arise only incidentally.
+3. The F392 gap was found by re-reading R796. Other places that cite the pendant lemma (R797, R798, R815, R816) should be checked for the same silent use of beta = 0.
