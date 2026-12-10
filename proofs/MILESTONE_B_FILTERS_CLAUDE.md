@@ -21520,3 +21520,22 @@ Most frequent patterns: {A dep, A prev, I on S} and {I dep, I on S}.
 1. Greedy deletion gives one minimal certificate, not a minimum one. The size table is an upper profile.
 2. Corank-two tests at L = 9, 10 are sampled, and corank three or more is untested.
 3. No new proof idea for C1538 came out of the certificates. Only the negative observation that the argument must be global.
+
+## 657. Round 1789: chord lemma (R829)
+
+### 657.1 Lemma
+Assume all shorter cycles are independent, and let c_i -> c_j be a chord of C with short cycle C2.
+1. If C2 has length >= 4, R826 (a) gives c_j exactly one nonzero in-neighbour, c_i. But c_(j-1) is a second one. Contradiction.
+2. If C2 has length 3, R809 gives c_(j-1) = c_j + c_(j+2). This is a corank-one dependency, which R827 excludes for L <= 12.
+
+### 657.2 Exact checks (chords inside cycle node sets)
+| Data | Cycle arcs (L = 3 / 4 / 5) | Chords |
+|---|---|---|
+| d = 4, all forms | 161280 / 20160 / 0 | 0 |
+| d = 5 hill climbing | 12009 / 876 / 10 | 0 |
+| direct sums 4 + 4 | 21018 / 2128 / 0 | 0 |
+
+### 657.3 Referee self-criticism
+1. The lemma needs the induction hypothesis for all shorter lengths. For lengths 9 to 12 it is itself conditional on C1538 at shorter lengths, so the induction must start at the proved range L <= 8.
+2. The chordless case is untouched, and the certificates give no direct handle on it.
+3. The check is weak: observed cycles are independent, so chords are excluded by R806 (ii) anyway.
