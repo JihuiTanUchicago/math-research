@@ -21632,3 +21632,25 @@ C1521 and C1523 (t = 2, one modification per cycle) are equivalent to C1540, the
 1. The criterion is linear algebra. The content lies in the private-node property (R825) and the left-kernel basis (R831).
 2. C1540 is supported by data only. The right kernel of N has not been described.
 3. Only shifts c in im M_x of the fibre on the cycle are considered. C1521 allows other fibres too, but one per cycle on the cycle already suffices in all data.
+
+## 661. Round 1793: the right kernel is cycle-local (R833); write-up Section 34
+
+### 661.1 Restriction lemma
+For y in W = span(C), im M_y lies in W. Hence N[x, y] = 1 forces x into W. So right-kernel vectors supported in W are exactly those of N_W.
+
+### 661.2 Data
+| Data | Vectors | Cycle nodes | Zero node | In-neighbours in span(C) | Other |
+|---|---|---|---|---|---|
+| d = 4, all forms | 62160 | 201600 | 0 | 80640 | 0 |
+| d = 5 hill climbing | 4448 | 14239 | 1500 | 3761 | 0 |
+| direct sums 4 + 4 | 15844 | 80524 | 0 | 35956 | 0 |
+
+Every form is cycle-local. Each basis vector contains all nodes of exactly one cycle.
+
+### 661.3 Reduction
+If the spans of distinct cycles meet only in 0, predecessor-type repairs give a diagonal W. Then C1540 reduces to C1541 (ii), which is a statement about a single cycle span.
+
+### 661.4 Referee self-criticism
+1. C1541 (i), trivial intersection of the cycle spans, is assumed and not tested here. It should be checked directly next round.
+2. The diagonal reduction uses only the predecessor-type shifts. Kernel-indicator repairs (target 0) can have off-diagonal terms, and the R784 data show they are sometimes used.
+3. The zero node appears in supports at d = 5 but not at d = 4. Its role (parity of the support, row 0) is understood but has not been stated as a lemma.

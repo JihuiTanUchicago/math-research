@@ -771,3 +771,47 @@ Moreover, Z(k) = L(k) = T(k), and the tree nodes are linearly independent, so th
 | R818 to R822 | pendant-tree theorem | pending |
 | F391, F392 | span closure false; beta gap | pending |
 | R823 | spanning data | pending |
+
+## 34. Item 121: the complete t = 2 left-kernel theorem and the repair criterion (rounds 1785-1793; R824-R833) [PA]
+
+34.1 Theorem (R831; ingredients R806, R807, R809, R818 to R830). Let B be any normal form over F2, R_2 = {x : rank M_x <= 2}, N[x, y] = [M_x y = x] on R_2, with the arc graph x -> y iff y != x and B(x, y) = x. Then:
+(i) the points of every directed cycle are linearly independent;
+(ii) distinct directed cycles are node-disjoint;
+(iii) for every directed cycle the pendant-tree vector lies in the left kernel of N (Section 33);
+(iv) corank N = nu = tau = the number of directed cycles, and the pendant-tree vectors form a basis of the left kernel.
+
+34.2 Proof outline.
+1. In-neighbour lemma (R826 (a)). On an independent cycle of length at least 4, a second nonzero in-neighbour u of a node v must be u = q + v (R809), where q is the predecessor of v. Then u lies in span(C), and R806 says R_2 meets span(C) only in C. So u is a cycle node, which is impossible.
+2. Disjointness (R826 (b)). Two distinct cycles sharing a node have a shared node whose two predecessors differ. That contradicts step 1, or R809 (e) for two 3-cycles.
+3. Private cycle nodes (R825). A node of one cycle never lies in the tree of another cycle. At the lowest level where it would, R809 forces its sum with its parent into R_2, so it would not be selected. Hence the tree vectors are independent. Combined with corank <= tau (R808), this gives corank = nu = tau.
+4. Chord lemma (R829). A dependent cycle whose shorter cycles are all independent has no chord.
+5. Window lemma (R830, R831). Take a minimal dependent window p_0..p_m and its predecessor q.
+   - If q lies outside the span of the window, the products at k = m - 1 and k = m - 2 give a contradiction. This is proved for m >= 4 and checked exhaustively for m = 2, 3.
+   - If q lies inside the span, the equations E_k force the single pattern p_m = p_0 + p_(m-1), q = p_0 + p_(m-2). This is proved for m >= 5 and checked exhaustively for m <= 8.
+   - Rotation: the same pattern then holds at the next window, and the two together force c_(a+m-1) = c_a. Contradiction.
+   - Hence every cycle is independent.
+6. Repair criterion (R832). Change one row per cycle, at a cycle node x_C, by delta_C. The new matrix N' is invertible iff the nu x nu matrix W = (delta_C . rho_j) is invertible, where rho is a basis of the right kernel of N.
+
+34.3 Data.
+
+| Statement | Data | Result |
+|---|---|---|
+| corank = nu = tau | d = 4 all 2^24 forms; d = 5; d = 6 lifts; direct sums up to corank 4 | equal in every form (R824) |
+| disjoint cycles, private nodes | the same data | no exception (R825) |
+| unique in-neighbour, no chords | the same data plus planted L = 4 to 6 | no exception (R826, R829) |
+| no dependent windows | m = 2 to 8, every relation and predecessor | only the single pattern survives (R830) |
+| E_k classification | m = 5 to 11 | unique solution (R831) |
+| repair criterion | 1.46 million choices | agrees with direct invertibility (R832) |
+
+34.4 Open problems.
+1. C1540: one-per-cycle choices with W invertible always exist (they do in all data). Together with R832, this gives C1521 and C1523 at t = 2.
+2. The right kernel of N (R833 gives data).
+3. The analogue of the whole theorem for t >= 3.
+4. Hand proofs for the small windows m = 2, 3, 4.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R824 to R826 | nu = tau, disjointness, in-neighbours | pending |
+| R827 to R831 | independence of all cycles | pending |
+| R832 | repair criterion | pending |
+| R833 | right-kernel data | pending |
