@@ -1314,3 +1314,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1795: R835 (C1521, C1523 at t = 2 proved: retarget one node per cycle to its predecessor) <- R834, R833, R832, R831, R826, R806, R797
 - Round 1796: R836 (C1500 at t = 2 for every normal form via R835, R773, R755; t = 3 data, F394) <- R835, R773, R755, R808
 - Round 1797: R837 (C1543 at d <= 4 exhaustive with corank-many modifications; d = 5 data) <- R836, R773, R755
+- Round 1798: R838 (k-row modification lemma; at t = 3 condition (a) never binding, (b) per fibre) <- R837, R832

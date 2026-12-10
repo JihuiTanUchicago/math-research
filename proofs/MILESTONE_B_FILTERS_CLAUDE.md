@@ -21748,3 +21748,21 @@ Deviating (corank, nu, tau) at d = 4: (0, 1, 1) 564480; (0, 2, 2) 5040; (1, 2, 2
 1. The search uses early exit for corank >= 2, so for those forms only existence is recorded, not the type distribution.
 2. C1500 at t = 3 for d <= 4 was already known (R717). The new content is the witness form with the minimal number of modifications.
 3. C1544 is a broad extrapolation from t = 2 (proved) and t = 3 (data at d <= 5).
+
+## 666. Round 1798: the k-row modification lemma (R838)
+
+### 666.1 Lemma
+N' is invertible iff (a) (v_j(x_i)) is invertible and (b) (delta_i . rho_j) is invertible.
+
+### 666.2 Data at t = 3
+| Data | Check | Result |
+|---|---|---|
+| d = 4, single modifications | lemma prediction vs invertibility | 234010560 of 234010560 agree |
+| d = 4, corank 1 | forms with an odd support fibre | 3146352 of 3146352 |
+| d = 4, corank 2 | (a)-pairs admitting (b) | 1280160 of 1280160 |
+| d = 5, corank 1 / 2 | forms repairable | 694 / 804 of 694 / 804 |
+
+### 666.3 Referee self-criticism
+1. The lemma is standard linear algebra. The content is in the data showing that (a) never binds.
+2. Supports of the t = 3 left-kernel vectors (3 to 8 fibres) have no structural description yet, unlike the pendant trees of t = 2.
+3. C1545 is stated for corank 1 only. Higher corank needs the full (b) matrix.
