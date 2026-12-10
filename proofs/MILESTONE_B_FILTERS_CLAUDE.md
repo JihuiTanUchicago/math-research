@@ -21493,3 +21493,30 @@ The row step was enumerated for L = 3 to 14: only t = c_1 with beta = 0 passes.
 1. Only corank-one dependencies were tested. A cycle spanning dimension L - 2 or less is not covered.
 2. The uniform proof of independence is still missing. The inconsistency certificates were not extracted, so there is no hint yet towards a general argument.
 3. The theorem is conditional for L >= 9. In unplanted data no cycle longer than 5 occurs, so the condition has not been stress-tested.
+
+## 656. Round 1788: dependent cycles of corank two; certificates (R828)
+
+### 656.1 Corank two
+| L | d | Pairs (S1, S2) | Consistent |
+|---|---|---|---|
+| 7 | 5 | 650 (all) | 0 |
+| 8 | 6 | 3192 (all) | 0 |
+| 9 | 7 | 3000 (sampled) | 0 |
+| 10 | 8 | 2000 (sampled) | 0 |
+
+### 656.2 Certificates for corank one
+Minimal certificate sizes, in groups (each group is an arc or image condition at one node), with the number of dependencies needing each size:
+
+| L | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| 6 | 2 | 11 | 10 | 3 | | | |
+| 7 | 2 | 17 | 22 | 13 | 3 | | |
+| 8 | 2 | 24 | 40 | 35 | 16 | 3 | |
+| 9 | 2 | 32 | 65 | 75 | 51 | 19 | 3 |
+
+Most frequent patterns: {A dep, A prev, I on S} and {I dep, I on S}.
+
+### 656.3 Referee self-criticism
+1. Greedy deletion gives one minimal certificate, not a minimum one. The size table is an upper profile.
+2. Corank-two tests at L = 9, 10 are sampled, and corank three or more is untested.
+3. No new proof idea for C1538 came out of the certificates. Only the negative observation that the argument must be global.
