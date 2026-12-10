@@ -1290,3 +1290,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1771: R811 (C1518d for symmetric f when N >= 2 + (8 D^2 / pi^2) ln(n^3 (k+4)); periodicity plus root-of-unity decay) <- R802
 - Round 1772: R812 (C1532 for cycle pairs (3,3), (3,4), (4,4), (3,5) by linear algebra over F2) <- R809, R807
 - Round 1773: R813 (independence of cycle points for L <= 8 by linear algebra; row-sum lemma for all cycles of length <= 8) <- R807, R806, R795; WRITEUP Section 32 (R804 to R813)
+- Round 1774: R814 (C1532 for (4,5); partial (5,5)) <- R812, R813; Section 642 (item 119 summary)

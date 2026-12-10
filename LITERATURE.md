@@ -1290,3 +1290,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1771: no new literature (Lucas theorem and the standard Fourier expansion of periodic symmetric functions).
 - Round 1772: no new literature.
 - Round 1773: no new literature.
+- Round 1774: no new literature.

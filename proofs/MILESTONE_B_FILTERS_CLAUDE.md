@@ -21021,3 +21021,29 @@ Entries: canonical configurations / consistent systems.
 1. The canonical enumeration relies on greedy basis choice in cycle order; its completeness up to GL is standard but should be stated in the write-up.
 2. L = 8 with r <= 4 relies on the exhaustive d <= 4 data rather than on this program.
 3. A uniform argument for all L is still missing.
+
+## 642. Round 1774: C1532 for (4,5) (R814) and item 119 summary
+
+### 642.1 Data (r1774_share_fast.py)
+| Pair | patterns finished | consistent configurations |
+|---|---|---|
+| (3,4) (check) | 33 / 33 | 0 |
+| (4,5) | 208 / 208 | 0 |
+| (5,5) | 1 (1162581 configurations) / not finished | 0 so far |
+
+### 642.2 Item 119 summary (rounds 1765-1774)
+| Result | Content | Audit status |
+|---|---|---|
+| R805, R806 | row-sum lemma for 4-cycles and for independent cycles of length >= 4 (proofs) | pending |
+| R807, R813 | span closure; independence of cycle points for L <= 8 | pending |
+| R808 | corank <= tau (proof); nu = tau = corank in all data | pending |
+| R809, R812, R814 | neighbour lemmas; disjointness of cycle pairs of lengths <= 5 except (5,5) | pending |
+| R810, F390 | direct sums (proof); uniformity of cycle lengths false | pending |
+| R811 | C1518d for symmetric f in an explicit range (theorem) | pending |
+
+Open: C1527, C1532 for (5,5) and longer, uniform C1531b, pendants of longer cycles, C1518d general, C1521, C1522, C1512b. pequalnp: FETCH_HEAD 4db4bf9, unchanged. Next: item 120 (rounds 1775-1784).
+
+### 642.3 Referee self-criticism
+1. The disjointness results are computer-assisted case analyses; a structural argument is still missing.
+2. The (5,5) run shows the enumeration does not scale; pruning or a C implementation is needed.
+3. All item 119 results await audit (latest audit run 143).
