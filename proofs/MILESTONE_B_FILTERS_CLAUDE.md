@@ -20754,3 +20754,20 @@ Z_odd(C) = L2; each w in it has exactly one arc from S (three arcs would put fou
 1. Only 21 cycles reach depth 2, all from lifts; the closure statements C1527 (i), (ii) rest on little data.
 2. The native d = 6 search (item 118 (c)) was not started this round.
 3. 4- and 5-cycles are still outside the proved part.
+
+## 628. Round 1760: depth-2 closure data and a native d = 6 search (R800)
+
+### 628.1 Data (r1760_close.c)
+| Quantity | Value |
+|---|---|
+| level-2 nodes (5 lift runs) | 22 |
+| rank M_(w + s) >= 3 | 22 / 22 |
+| witness on C, in S, pendant | 0, 0, 0 |
+| witness outside R_2 / other R_2 / level-2 | 22 / 11 / 4 (nodes with such a witness) |
+| extra row points of level-2 nodes, annihilated by C and S, even hits | 4, 4, 4 |
+| native search: singular d = 6 forms visited / native | 21966 / 0 |
+
+### 628.2 Referee self-criticism
+1. The native test (zeroing coefficients touching a coordinate) is a proxy for restriction to a 5-dimensional core; it may undercount native forms.
+2. The native walk is short (300 flips) and starts from lifts, so it explores only a neighbourhood of lifted forms.
+3. C1527 (i) is still open; the data only show that tree vectors cannot prove it.

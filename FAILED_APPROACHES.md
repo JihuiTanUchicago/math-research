@@ -2140,3 +2140,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1757: no new F-entry.
 - Round 1758: no new F-entry.
 - Round 1759: no new F-entry.
+- Round 1760: no new F-entry. Note: the rank-3 witness for w + s at depth 2 cannot be taken among C, S or the pendants (R800 (ii)); a proof of C1527 (i) using only the tree vectors is impossible.

@@ -1276,3 +1276,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1757: R797 (walk lemma: cosets of pendants are segments of length <= 2 with one selected; C1526 (a) proved) <- R796, R795
 - Round 1758: R798 (exact formula (1_C + 1_S) N = 1_Z_odd(C); depth-1 case of C1525t reduced to Z_odd empty) <- R795, R796, R797
 - Round 1759: R799 (level 2 of the pendant tree: Z_odd(C) = L2, one arc from S, im M_w = span(w, s); depth 2 closes in all data) <- R798, R796
+- Round 1760: R800 (depth-2 closure data; rank-3 witnesses outside the tree; native d = 6 search finds no native singular form) <- R799
