@@ -21423,3 +21423,41 @@ Suppose all directed cycles are pairwise node-disjoint and have length at most 8
 1. The reduction moves all the difficulty into C1532, proved only for pairs up to (4,5). (5,5) and longer pairs need the background linear-system runs.
 2. Cycles longer than 8 are excluded by assumption, and the data enumerate cycles up to 8 only.
 3. The data never show intersecting trees, which is stronger than the lemma. A proof of tree disjointness is not attempted and is not needed.
+
+## 654. Round 1786: C1532 for cycles of length at most 8; C1537 and C1525e (R826)
+
+### 654.1 In-neighbour lemma
+Let v be a node of a cycle C with 4 <= L <= 8, and suppose v has a second in-neighbour u besides its predecessor q.
+1. By R809, u = q + v, so u lies in span(C).
+2. im M_u lies inside span(q, pred q) + span(v, q), which is contained in span(C).
+3. Since u lies in R_2 and R_2 meets span(C) only in C (R806), u is a node of C.
+4. But q + v is not a node of C, by independence. Contradiction.
+
+### 654.2 Disjointness
+1. Two distinct cycles that share a node have a shared node v with different predecessors on the two cycles.
+2. If either cycle has length 4 to 8, this contradicts 654.1.
+3. If both are 3-cycles, R809 (e) applies.
+
+### 654.3 Consequence
+For every form whose directed cycles all have length at most 8, R825 gives:
+
+corank N = nu = tau = number of cycles, and the tree vectors form a basis of the left kernel.
+
+### 654.4 Exact checks
+| Data | Cycle nodes (L) | With a second nonzero in-neighbour |
+|---|---|---|
+| d = 4, all forms | 20160 (L = 4) | 0 |
+| d = 4, all forms | 161280 (L = 3) | 80640, all inside span(C) |
+| d = 5 hill climbing | 876 (L = 4), 10 (L = 5) | 0 |
+| direct sums 4 + 4 | 2128 (L = 4) | 0 |
+| planted, beta free, L = 4, 5, 6 | 3420 | 0 |
+
+A planted second predecessor of c_0 never lies in R_2 (280 members).
+
+### 654.5 F392 audit
+R806 and R809 use neither pendants nor beta. No gap.
+
+### 654.6 Referee self-criticism
+1. Everything rests on R813 (independence for L <= 8 by exhaustive linear systems) and R806. Both are PENDING AUDIT.
+2. Cycles longer than 8 are not covered. The hypothesis "no cycle longer than 8" is checked in the data only by the exact tau test of R824.
+3. The step "same predecessor at every shared node implies equality" uses that cycles are simple. Directed cycles here are simple by construction.

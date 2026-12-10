@@ -2166,3 +2166,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1783: no new F-entry.
 - Round 1784: no new F-entry.
 - Round 1785: no new F-entry.
+- Round 1786: no new F-entry.
