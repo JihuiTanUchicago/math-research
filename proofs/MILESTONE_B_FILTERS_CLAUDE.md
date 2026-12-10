@@ -21610,3 +21610,25 @@ For every normal form:
 1. The case analysis rests on the vanishing of non-adjacent products inside the window. This needs every pair of 2-dimensional spans to meet trivially, which uses that 0 and m lie in T. Indices next to 0 and m deserve a line-by-line audit.
 2. Small m (2, 3, 4) rely on exhaustive linear systems, not on a hand proof.
 3. The full theorem chains about fifteen PENDING AUDIT results (R806, R807, R809, R818 to R831). An error anywhere propagates, and the audit should start from R830 and R831.
+
+## 660. Round 1792: repair criterion (R832)
+
+### 660.1 Lemma
+Change one row per cycle, at a cycle node x_C, by delta_C. Then N' is invertible iff W = (delta_C . rho_j) is invertible.
+
+The proof uses v_C'(x_C) = [C' = C] (R825) and the left-kernel basis (R831).
+
+### 660.2 Exact checks
+| Data | Singular forms | Choices | Criterion agrees | Forms with an invertible choice |
+|---|---|---|---|---|
+| d = 4, all forms | 55440 | 756000 | 756000 | 55440 |
+| d = 5 hill climbing | 6000 | 71805 | 71805 | 6000 |
+| direct sums 3 + 4 | 3000 | 627831 | 627831 | 3000 |
+
+### 660.3 Consequence
+C1521 and C1523 (t = 2, one modification per cycle) are equivalent to C1540, the existence of choices with W invertible.
+
+### 660.4 Referee self-criticism
+1. The criterion is linear algebra. The content lies in the private-node property (R825) and the left-kernel basis (R831).
+2. C1540 is supported by data only. The right kernel of N has not been described.
+3. Only shifts c in im M_x of the fibre on the cycle are considered. C1521 allows other fibres too, but one per cycle on the cycle already suffices in all data.

@@ -1308,3 +1308,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1789: R829 (chord lemma: dependent cycles with independent shorter cycles are chordless, L <= 12) <- R828, R827, R826, R809
 - Round 1790: R830 (window lemma; no dependent window of <= 9 consecutive nodes; C1538 for L = 9) <- R829, R827, R813, R807
 - Round 1791: R831 (C1539, C1538 proved; unconditional left-kernel theorem for t = 2: disjoint independent cycles, corank = nu = tau, pendant-tree basis) <- R830, R829, R827, R826, R825, R822, R809, R807, R806
+- Round 1792: R832 (repair criterion: one row per cycle, N' invertible iff the pairing matrix with the right kernel is invertible) <- R831, R825
