@@ -2164,3 +2164,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1781: F392 (gap in R819 (i) at k = 2 and in R820 (a), repaired by R821). Both proofs treated the pendant lemma R796 as B(s, c2) = 0 for every cycle node c2 other than the attachment c; R796 (ii) only gives B(s, pred(c)) = 0 and B(s, succ(c)) in {0, c}, and the value c is common. The planted families of R818 to R820 had imposed B(s, succ(c)) = 0, so the data did not see the gap. Lesson: when a planted family imposes a condition that a cited lemma leaves free, the tests cannot detect a proof that silently uses that condition.
 - Round 1782: no new F-entry. Note: the F392 audit of R797, R798, R815 and R816 found no further silent use of beta = 0; unplanted d = 5 data contain 233 4-cycles (68 pendant cosets) and two 5-cycles without pendants, so the L = 5 evidence is planted only.
 - Round 1783: no new F-entry.
+- Round 1784: no new F-entry.

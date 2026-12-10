@@ -21359,3 +21359,37 @@ Section 33 of WRITEUP_LOWDEG_PLANTED_CLAUDE.md covers the definitions, the state
 1. Cycles longer than 6 are not enumerated, and unplanted data contain no 6-cycles. The spanning statement is tested only where short cycles carry the whole kernel.
 2. Planted families have a single planted cycle and corank 1, so they test depth, not the interaction of several deep trees.
 3. Spanning is not proved. The data are consistent with corank = nu = tau, but neither equality is proved in general.
+
+## 652. Round 1784: corank = nu = tau (R824); summary of item 120 (rounds 1775 to 1784)
+
+### 652.1 Data (r1784_nutau.c)
+| Data | Forms | (corank, nu, tau): count |
+|---|---|---|
+| d = 4, all forms | 16777216 | (0,0,0): 16721776; (1,1,1): 52080; (2,2,2): 3360 |
+| d = 5 hill climbing (2 seeds) | 6000 | (1,1,1): 5762; (2,2,2): 238 |
+| d = 6 lifts | 1500 | (0,0,0): 1496; (1,1,1): 4 |
+| direct sums 4 + 4 | 3000 | (2,2,2): 1635; (3,3,3): 1192; (4,4,4): 173 |
+
+In particular, at d = 4, N is invertible if and only if the arc graph is acyclic.
+
+### 652.2 Summary of item 120
+| Result | Content |
+|---|---|
+| R815, R816 | depth 2: selection of candidates, rows of level-2 nodes |
+| R817 | depth 3 occurs at d = 7 |
+| R818 | induction step under (I_k), (N_k) |
+| R819 | (N_k) from independence; pairs within a level |
+| R820 | larger dependent sets; C1533 for 3-cycles |
+| R821 | beta repair (F392); L-cycles |
+| R822 | C1536 (depth 1) for 4 <= L <= 8: pendant-tree theorem for all cycles of length 3 to 8 |
+| R823 | tree vectors span the left kernel in all data |
+| R824 | corank = nu = tau in all data |
+| F391 | global span closure of trees is false |
+| F392 | beta gap in R819 (i), R820 (a), repaired |
+
+Open: C1537 (nu = tau = corank), C1532 for longer pairs, cycles longer than 8, re-reading R806 and R809.
+
+### 652.3 Referee self-criticism
+1. nu is computed from cycles of length at most 8. A long cycle would make nu too small, but the exact tau test found no undetected cycle.
+2. Coranks above 4 occur only in direct sums. Indecomposable forms with corank 3 or more were not found by hill climbing.
+3. The pequalnp recheck reads only FETCH_HEAD identity, which is unchanged, so no content was compared.
