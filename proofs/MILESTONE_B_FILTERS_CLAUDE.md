@@ -20854,3 +20854,21 @@ Open: C1525t (spanning), C1527, C1529, C1518d, C1521, C1522, C1512b. pequalnp: F
 1. The d = 4 4-cycle forms have no off-cycle node with an arc from the cycle, so (iii) to (v) are only tested at d = 5, 6 on small samples.
 2. Item 118 proved several lemmas but C1500 at t = 2 still needs the spanning statement and depth-2 closure.
 3. All item 118 results await audit; audit run 143 remains the latest.
+
+## 633. Round 1765: the 4-cycle row-sum lemma (R805)
+
+### 633.1 Proof outline
+(i) independence by excluding the five possible relations; (ii) im M_v = the obvious 2-planes, B(a,c) = B(b,e) = 0; (iii) explicit table on span(C): all 11 non-cycle points have rank >= 3; (iv) two arcs into w force w into span(C); (v) an arc back forces w into span(C); (vi) row sum = 1_P(C).
+
+### 633.2 Table check (r1765_c4table.py)
+| w in span(C) off C | arcs from C | rank on span(C) |
+|---|---|---|
+| a + c, b + e | two (a, c and b, e) | 4 |
+| a + b, b + c, c + e, a + e | one | 3 |
+| a + b + c, a + b + e, a + c + e, b + c + e | none | 3 |
+| a + b + c + e | none | 4 |
+
+### 633.3 Referee self-criticism
+1. The relation e = a + b + c in (i) uses the image statements of (ii), which rely only on the arcs and rank <= 2, so there is no circularity, but the order of presentation should make this explicit.
+2. Pendants of 4-cycles (depth-1 analysis) are not yet treated.
+3. 5-cycles remain open; the principle C1530 is only conjectured.
