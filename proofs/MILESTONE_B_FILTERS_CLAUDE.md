@@ -21084,3 +21084,20 @@ row_w = 0 on C, S, unselected pendants; on w + span(C) only at w (rank-3 argumen
 1. The case v in span(w, s2, c2) is not settled by the argument; the family never produces it, but a general proof is missing.
 2. Closure Z3 empty is only observed; level 3 never appears, but no reason is given.
 3. The family has a single extra basis vector; richer families (two extra vectors) could produce level-3 nodes.
+
+## 645. Round 1777: depth 3 at d = 7 (R817)
+
+### 645.1 Data (r1777_level3.py, d = 7 family, 2^13 members, 400 sampled)
+| Quantity | Value |
+|---|---|
+| w genuine level-2 node | 400 / 400 |
+| depth-2 formula (1_C + 1_S + 1_T2) N = 1_Z3 | 400 / 400 |
+| Z3 empty / nonempty (u a genuine level-3 node) | 221 / 179 |
+| level-3 candidates = Z3, all selected | 179 / 179 |
+| depth-3 tree vector in the left kernel | 179 / 179 |
+| open case of R816 | 0 |
+
+### 645.2 Referee self-criticism
+1. The family is sampled, not enumerated (2^13 members).
+2. Depth-3 closure is observed only; the inductive step C1533 for k = 3 is not proved.
+3. The open case of R816 is absent in the family but not excluded by a proof.

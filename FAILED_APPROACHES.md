@@ -2157,3 +2157,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1774: no new F-entry.
 - Round 1775: no new F-entry. Note: the search for a level-2 candidate that is not selected found none in the d = 6 linear family; the reason is structural (R815).
 - Round 1776: no new F-entry.
+- Round 1777: no new F-entry. Note: closure at depth 2 (C1527 (ii) as Z3 empty) is false in general: at d = 7 genuine level-3 nodes occur; only the inductive form C1533 can hold.
