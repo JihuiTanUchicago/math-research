@@ -1303,3 +1303,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1784: R824 (corank = nu = tau in all data) <- R823, R822, R808
 - Round 1785: R825 (C1537 and C1525e reduced to C1532; cycle nodes never lie in other trees) <- R824, R822, R809, R808
 - Round 1786: R826 (C1532 for all cycles of length <= 8; C1537 and C1525e for forms without cycles longer than 8) <- R825, R822, R813, R809, R808, R806
+- Round 1787: R827 (uniform row step; all results of R818 to R826 hold under independence of cycle points; corank-one dependent cycles excluded up to L = 12) <- R826, R825, R822, R813, R807, R806

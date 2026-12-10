@@ -21461,3 +21461,35 @@ R806 and R809 use neither pendants nor beta. No gap.
 1. Everything rests on R813 (independence for L <= 8 by exhaustive linear systems) and R806. Both are PENDING AUDIT.
 2. Cycles longer than 8 are not covered. The hypothesis "no cycle longer than 8" is checked in the data only by the exact tau test of R824.
 3. The step "same predecessor at every shared node implies equality" uses that cycles are simple. Directed cycles here are simple by construction.
+
+## 655. Round 1787: uniform row step; reduction of the length bound to independence (R827)
+
+### 655.1 Row step for every L >= 4 (proof)
+1. If V_j = 0 for all j in [2, L-1], then t = 0.
+2. Otherwise some V_j0 = t with j0 >= 2. Then the support of t lies in {c_(j0-1), c_j0}, and t_0 = 0.
+3. The c_0-component of V_0 forces t_1 = 1, so j0 = 2.
+4. t = c_1 + c_2 fails at V_3. Hence t = c_1, and V_1 forces beta = 0.
+
+### 655.2 Theorem
+For every form whose directed cycles have independent points:
+- the cycles are pairwise disjoint;
+- corank N = nu = tau = number of cycles;
+- the tree vectors form a basis of the left kernel.
+
+### 655.3 Computation
+| L | d | Dependency subsets | Consistent |
+|---|---|---|---|
+| 6 | 5 | 26 | 0 |
+| 7 | 6 | 57 | 0 |
+| 8 | 7 | 120 | 0 |
+| 9 | 8 | 247 | 0 |
+| 10 | 9 | 502 | 0 |
+| 11 | 10 | 1013 | 0 |
+| 12 | 11 | 2036 | 0 |
+
+The row step was enumerated for L = 3 to 14: only t = c_1 with beta = 0 passes.
+
+### 655.4 Referee self-criticism
+1. Only corank-one dependencies were tested. A cycle spanning dimension L - 2 or less is not covered.
+2. The uniform proof of independence is still missing. The inconsistency certificates were not extracted, so there is no hint yet towards a general argument.
+3. The theorem is conditional for L >= 9. In unplanted data no cycle longer than 5 occurs, so the condition has not been stress-tested.
