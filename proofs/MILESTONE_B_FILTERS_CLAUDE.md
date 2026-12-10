@@ -21337,3 +21337,25 @@ Rows of C give 1_P(C) (R806). Rows of S give 1_P(C) + 1_Z(2). Hence (1_C + 1_S) 
 1. The row lemma relies on a finite check for L <= 8 rather than a uniform argument. It matches the range where independence is proved (R813), but cycles longer than 8 are not covered.
 2. Unplanted data for L >= 4 are thin (233 4-cycles with 68 pendant cosets at d = 5, two 5-cycles without pendants). The L = 5 evidence is planted.
 3. The R806 row sum for C is used as stated. Its own proof relies on the mechanism B(w, v_j), which has not been re-read in the light of F392.
+
+## 651. Round 1783: spanning data for C1525e (R823) and write-up Section 33
+
+### 651.1 Data (tree vectors of all directed cycles of length 3 to 6, uniform rule)
+| Data | Singular forms | Coranks | Cycles (L = 3 / 4 / 5) | Deficit 0 |
+|---|---|---|---|---|
+| d = 4, all 2^24 forms | 55440 | 1: 52080, 2: 3360 | 53760 / 5040 / 0 | 55440 |
+| d = 5 hill climbing (seeds 17501, 17473) | 6000 | 1: 5762, 2: 238 | 6017 / 219 / 2 | 6000 |
+| d = 6 lifts | 4 | 1 | 4 / 0 / 0 | 4 |
+| direct sums 3 + 4 | 3000 | 2: 2422, 3: 578 | 6197 / 381 / 0 | 3000 |
+| direct sums 4 + 4 | 3000 | 2: 1635, 3: 1192, 4: 173 | 7006 / 532 / 0 | 3000 |
+| planted, beta free, L = 3, 4, 5, d = 7, 8 | 1540 | 1 | depth up to 4 | 1540 |
+
+No tree vector lies outside the left kernel. No 6-cycles occur in the data.
+
+### 651.2 Write-up
+Section 33 of WRITEUP_LOWDEG_PLANTED_CLAUDE.md covers the definitions, the statement, a seven-step proof outline, the F392 correction, the data and the open problems.
+
+### 651.3 Referee self-criticism
+1. Cycles longer than 6 are not enumerated, and unplanted data contain no 6-cycles. The spanning statement is tested only where short cycles carry the whole kernel.
+2. Planted families have a single planted cycle and corank 1, so they test depth, not the interaction of several deep trees.
+3. Spanning is not proved. The data are consistent with corank = nu = tau, but neither equality is proved in general.

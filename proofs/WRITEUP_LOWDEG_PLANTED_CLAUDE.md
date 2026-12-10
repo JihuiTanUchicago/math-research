@@ -715,3 +715,59 @@ and x, y, z are independent with im M_x = span(x, z), im M_y = span(x, y), im M_
 | R809, R812 | disjointness of short cycles | pending |
 | R810, F390 | direct sums; uniformity false | pending |
 | R811 | symmetric C1518d theorem | pending |
+
+## 33. Item 120: the pendant-tree theorem for directed cycles of length 3 to 8 (rounds 1774-1783; R814-R823) [PA]
+
+33.1 Setting. B is a symmetric bilinear map F2^d x F2^d -> F2^d in normal form (B(v, v) = v); M_x z = B(x, z); R_2 = {x : rank M_x <= 2}; N is the 0/1 matrix on R_2 with N[x, y] = [M_x y = x]; the arc graph has an arc x -> y iff y != x and B(x, y) = x. A directed cycle C = c_0 -> c_1 -> ... -> c_(L-1) -> c_0 lies on R_2; im M_(c_j) = span(c_j, c_(j-1)).
+
+33.2 Definitions.
+- Pendant of C: a point u outside C with exactly one arc from C (from its attachment c) and no arc to C. Its products with C are B(u, c) = c, B(u, pred(c)) = 0, B(u, c2) = 0 off c and succ(c), and B(u, succ(c)) = beta_u c with beta_u in {0, 1} (R796, R821 (a)).
+- Selection: a pendant u is selected if u + c lies outside R_2; S is the set of selected pendants.
+- Levels: T0 = C and T1 = S; E(k) = T0 + ... + T(k-1).
+- Candidates L(k) (k >= 2): points outside E(k) with no arc to or from C, no arc to E(k), no arc from T1 to T(k-2), and exactly one arc from T(k-1), whose source is the parent.
+- T(k): the candidates whose sum with their parent lies outside R_2.
+- Z(k): the points outside E(k) annihilated by T0 to T(k-2) and hit an odd number of times by T(k-1).
+
+33.3 Theorem (R818 to R822). For every directed cycle C with 3 <= L <= 8 and every k >= 1,
+(1_C + 1_S + 1_T2 + ... + 1_Tk) N = 1_Z(k+1).
+Moreover, Z(k) = L(k) = T(k), and the tree nodes are linearly independent, so the depth is at most d - L. When Z(k+1) is empty, the tree vector 1_C + 1_S + ... + 1_Tk lies in the left kernel of N.
+
+33.4 Proof outline.
+1. Cycle facts. The points of C are independent (R787, R805, R807, R813). Non-adjacent products vanish. No arc goes from C into span(C) off C (R795 (b); R806 for L >= 4). The rows of C sum to 1_P(C), the indicator of the pendants (R795, R805, R806).
+2. Cosets of pendants (R797; R821 (b); R822 (a)). Two pendants of one coset u + span(C) differ by one walk step u -> u + c_u. A coset holds one or two pendants. Exactly one of them is selected; the step that shows this is a rank-3 argument on u + c_0 + c_(L-1).
+3. Depth 1 (R798; R822 (b), (c)). The row of a selected pendant s is zero on C and, on s + span(C), equals the indicator of its pendant coset. This needs a finite check on the cycle multiplication table for L <= 8. All other ones of the row lie at points annihilated by C. Summing gives F(1).
+4. Independence of C + S (R820 (a) repaired in R821 (c)). Compare components of B(u, c_j) for a sum u of selected pendants lying in span(C). Single pendants are excluded directly, pairs by step 2, and minimal sets of three or more because B(s, s0) lies in span(C).
+5. (N_k) from independence (R819 (i), repaired at k = 2 in R821 (d)). A point v of Z(k) inside span(E(k)) has exactly one in-neighbour p in T(k-1) (R809), so im M_v = span(v, p). A coefficient count with a parity rule at level k - 2 leaves one configuration for k >= 3, v = p + q with q a sibling of p. That v is hit twice, so it is not in Z(k). At k = 2, beta allows one more configuration, v = p + q + c_1, and it forces q + c_1 into R_2.
+6. Independence within a level (R819 (ii), R820 (b)). Pairs are handled by symmetry of B together with a rank argument that forces w + p into R_2. Minimal sets of three or more members are handled linearly.
+7. Induction step (R818). Given F(k-1) and independence:
+   - Z(k) = T(k), via selection (R815 at k = 2);
+   - the row of w in T(k) vanishes on span(E(k)) and has its only one on w + span(E(k)) at w itself;
+   - every other one of that row is at a point annihilated by E(k).
+   The diagonal ones cancel 1_Z(k), and what remains is 1_Z(k+1).
+
+33.5 Correction (F392). R819 (i) and R820 (a) first treated beta_u as 0. The planted families had imposed beta = 0, so the data could not detect this. In the new data, beta = 1 occurs for about a third of the selected pendants. Both proofs were repaired in R821. Lesson: plant only the conditions that the cited lemmas give.
+
+33.6 Data.
+
+| Check | Scope | Result |
+|---|---|---|
+| F(k), (I_k), (N_k), Z = L = T | d = 7 family, all 8192 members (R818) | no exception |
+| same | planted trees, beta free, L = 3, 4, 5, d = 7 and 8, depth up to 4 (R821) | no exception |
+| depth-1 rows and cosets | d = 4, all 2^24 forms; d = 5 hill climbing; planted (R822) | no exception |
+| dependent configurations | 48 + 4293 planted linear systems (R820) | all inconsistent |
+| spanning of the left kernel by tree vectors of all cycles of length 3 to 6 | d = 4 all forms (55440 singular), d = 5 hill climbing (6000), direct sums 3+4, 4+4 (6000, corank up to 4), planted depth up to 4 (1540) (R823) | spanned in every singular form |
+
+33.7 Open problems.
+1. C1525e: the tree vectors of all cycles span the left kernel of N in every tested form (R823); a proof is open (it would follow from corank N = number of cycles, i.e. tau = nu with disjoint cycles, together with independence of the tree vectors).
+2. Cycles longer than 8. Independence (R813) and the finite step of 33.4 (3) are known only for L <= 8.
+3. C1532 for (5,5) and longer cycle pairs.
+4. Proofs of R796, R806 and R809 in the presence of beta: R796 states beta and is consistent with this outline; R806 and R809 have not been re-read since F392.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R814 | disjointness (4,5) | pending |
+| R815, R816 | depth 2 | pending |
+| R817 | depth 3 at d = 7 | pending |
+| R818 to R822 | pendant-tree theorem | pending |
+| F391, F392 | span closure false; beta gap | pending |
+| R823 | spanning data | pending |
