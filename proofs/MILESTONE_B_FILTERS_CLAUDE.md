@@ -20872,3 +20872,22 @@ Open: C1525t (spanning), C1527, C1529, C1518d, C1521, C1522, C1512b. pequalnp: F
 1. The relation e = a + b + c in (i) uses the image statements of (ii), which rely only on the arcs and rank <= 2, so there is no circularity, but the order of presentation should make this explicit.
 2. Pendants of 4-cycles (depth-1 analysis) are not yet treated.
 3. 5-cycles remain open; the principle C1530 is only conjectured.
+
+## 634. Round 1766: row sums for all independent cycles (R806)
+
+### 634.1 Lemma (proof)
+Independent L-cycle, L >= 4: B(v_i, v_j) = 0 for non-neighbours; B(w, v_j) = ([j in I] + [j+1 in I]) v_j + [j-1 in I] v_(j-1) for w = sum over I; every w with abs(I) >= 2 has rank >= 3 (three explicit independent image vectors); hence in-degree <= 1, no arcs back, row sum = 1_P(C).
+
+### 634.2 Data
+| Check | Result |
+|---|---|
+| table, L = 4 .. 8 (r1766_cycles.py) | no non-cycle span point of rank <= 2; row sum 0 on C |
+| d = 4, E: cycles of length 3 / 4 / 5 / 6 | 53760 / 5040 / 0 / 0, all shortest and independent |
+| d = 5, H 17471 and 17501 | 3-cycles 6266, 4-cycles 51, 5-cycles 2, all shortest and independent |
+| d = 6, L 17471 | 3005 / 11 / 2, all shortest and independent |
+| in-degree >= 2, row-sum failures | 0 everywhere |
+
+### 634.3 Referee self-criticism
+1. Independence of the cycle points (C1531) is proved only for L = 3, 4; for L >= 5 it is observed on 4 cycles only.
+2. The uniformity of cycle lengths within a form is an unexplained observation.
+3. Pendants of 4- and longer cycles (depth 1) are not yet analysed.

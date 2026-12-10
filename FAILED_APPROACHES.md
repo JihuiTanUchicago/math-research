@@ -2146,3 +2146,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1763: no new F-entry.
 - Round 1764: no new F-entry.
 - Round 1765: no new F-entry.
+- Round 1766: no new F-entry. Note: the principle R_2 meets span(C) only in C (C1530 as first stated) is false for 3-cycles (points such as x + y + z may lie in R_2); it holds for independent cycles of length >= 4 (R806). The 3-cycle row-sum lemma needs the separate argument of R795.
