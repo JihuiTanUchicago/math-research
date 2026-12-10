@@ -2180,3 +2180,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1797: no new F-entry.
 - Round 1798: no new F-entry.
 - Round 1799: no new F-entry. Note: the full sum over shifts is uninformative (it pairs to |S| = 0 mod 2), so the proof of C1545 must use individual preimage counts, not the total.
+- Round 1800: F395 (C1545 prime needs the normal-form axiom). For symmetric bilinear maps with arbitrary diagonal (B(v, v) a general linear map), corank-1 evaluation matrices at t = 3, d = 4 violate C1545 prime in 81 of 123 sampled cases; any proof must use B(v, v) = v (e.g. through x in im M_x and the all-ones row 0).

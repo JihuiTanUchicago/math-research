@@ -1316,3 +1316,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1797: R837 (C1543 at d <= 4 exhaustive with corank-many modifications; d = 5 data) <- R836, R773, R755
 - Round 1798: R838 (k-row modification lemma; at t = 3 condition (a) never binding, (b) per fibre) <- R837, R832
 - Round 1799: R839 (row-change identities; pushforward form C1545 prime) <- R838
+- Round 1800: R840 (double counting: B(sum supp v, sum supp rho) != 0 implies C1545; normal form essential, F395) <- R839

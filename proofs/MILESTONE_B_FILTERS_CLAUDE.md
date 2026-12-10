@@ -21788,3 +21788,23 @@ A fibre x admits an odd shift iff the pushforward of 1_S under M_x is odd somewh
 1. The reformulation is equivalent, not a proof. Nothing yet excludes supp(v) contained in E.
 2. At t = 2 no support fibre lies in E, so the t = 2 structure gives the stronger statement "every support fibre works". At t = 3 this fails for 3 percent of support fibres.
 3. The linear consequence M_x s = 0 is weak (s = 0 in 151872 forms), so the argument must use non-linear preimage counts.
+
+## 668. Round 1800: double counting (R840, F395)
+
+### 668.1 Lemmas
+1. If C1545 prime failed, Phi would be identically 0.
+2. The sum over w of Phi(w) l(w) equals l(B(p, s)).
+3. Hence B(p, s) != 0 implies C1545.
+
+### 668.2 Data
+| Data | Corank-1 forms | B(p, s) != 0 | Phi != 0 |
+|---|---|---|---|
+| t = 2, d = 4 | 52080 | 52080 | 52080 |
+| t = 3, d = 4 | 3146352 | 2752560 | 3126192 |
+| t = 3, d = 5 | 694 | 653 | 694 |
+| non-normal symmetric maps, t = 3, d = 4 | 123 | | C1545 prime fails in 81 |
+
+### 668.3 Referee self-criticism
+1. The 20160 forms with Phi = 0 are not covered by the linear or the full pair-count test, so a different invariant is needed.
+2. The non-normal test uses random diagonals, so most of its corank-1 cases are degenerate (left-kernel supports of size 1). Still, it shows that the axiom matters.
+3. The coverage table is at d <= 5. At larger d, B(p, s) could vanish more often.
