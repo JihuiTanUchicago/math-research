@@ -20700,3 +20700,20 @@ Pendant u of C at c: im M_u = span(u, c); B(u, pred c) = 0; B(u, succ c) in {0, 
 1. The coset-size bound (walk of length at most one step) is observed, not proved.
 2. Row = coset indicator fails for some selected pendants at d = 5, 6, so C1526 needs cancellation across cosets.
 3. R795 contained a mislabelled data column (partner unselected), corrected here.
+
+## 625. Round 1757: the walk lemma (R797)
+
+### 625.1 Lemma (proof)
+(a) rank M_(u + c + pred c) >= 3 (images z, (1 + beta) x + y, u + x). (b) Case table over u + span(C): only u, u + x, u + y (beta = 0) can be pendants; the three other one-arc candidates violate B(w, pred c(w)) = 0. (c) u + y and u + x cannot both be pendants by (a). So each coset of pendants is a segment of length <= 2 with exactly one selected element.
+
+### 625.2 Data (r1757_walk.c)
+| Run | pendants | (a) holds | beta = 0 / 1 | coset partners at allowed offsets / elsewhere |
+|---|---|---|---|---|
+| d = 4, E | 40320 | 40320 | 20160 / 20160 | 40320 / 0 |
+| d = 5, H 17471 | 754 | 754 | 381 / 373 | 394 / 0 |
+| d = 6, L 17503 | 856 | 856 | 474 / 382 | 404 / 0 |
+
+### 625.3 Referee self-criticism
+1. The case table relies on the multiplication table of B on span(C), which follows from the cycle relations and symmetry; it should be displayed in full in the write-up.
+2. C1526 (b), the row identity, is still unproved and needs cross-coset information at d >= 5.
+3. 4- and 5-cycles are not covered by R795 to R797.

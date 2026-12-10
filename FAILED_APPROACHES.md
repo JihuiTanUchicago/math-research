@@ -2137,3 +2137,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1754: no new F-entry.
 - Round 1755: no new F-entry.
 - Round 1756: no new F-entry. Correction of a data label in R795: the statement that the partner u + c of an unselected pendant is itself unselected used the test (u + c) + c in R_2, which is trivially true; R796 (iii) gives the correct statement (u + c is a pendant at pred(c), selected or not by its own rule).
+- Round 1757: no new F-entry.
