@@ -21766,3 +21766,25 @@ N' is invertible iff (a) (v_j(x_i)) is invertible and (b) (delta_i . rho_j) is i
 1. The lemma is standard linear algebra. The content is in the data showing that (a) never binds.
 2. Supports of the t = 3 left-kernel vectors (3 to 8 fibres) have no structural description yet, unlike the pendant trees of t = 2.
 3. C1545 is stated for corank 1 only. Higher corank needs the full (b) matrix.
+
+## 667. Round 1799: identities and the pushforward form (R839)
+
+### 667.1 Identities
+- Summing over all shifts, the row changes give the all-ones row.
+- Row 0 of N_t is all ones, so |S| is even.
+- delta . rho = g . rho.
+
+### 667.2 Reformulation
+A fibre x admits an odd shift iff the pushforward of 1_S under M_x is odd somewhere. C1545 holds iff supp(v) is not contained in E.
+
+### 667.3 Data
+| Data | Support fibres in E | Off-support fibres in E |
+|---|---|---|
+| d = 4, t = 3 | 362880 of 12116160 | 4510512 of 27634032 |
+| d = 5, t = 3 | 68 of 2651 | 1137 of 3632 |
+| d = 4, t = 2 | 0 of 181440 | 78960 of 159600 |
+
+### 667.4 Referee self-criticism
+1. The reformulation is equivalent, not a proof. Nothing yet excludes supp(v) contained in E.
+2. At t = 2 no support fibre lies in E, so the t = 2 structure gives the stronger statement "every support fibre works". At t = 3 this fails for 3 percent of support fibres.
+3. The linear consequence M_x s = 0 is weak (s = 0 in 151872 forms), so the argument must use non-linear preimage counts.

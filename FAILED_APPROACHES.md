@@ -2179,3 +2179,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1796: F394 (the t = 2 cycle structure fails at t = 3). On R_3 at d = 4: corank N_3 = nu = tau fails in 630000 of 2^24 forms (cycles without kernel vectors), directed cycles overlap in 871920 forms, and retargeting one node per cycle to its predecessor leaves N_3 singular in every combination for 379392 forms; at d = 5 even corank > nu occurs (3 of 1500 forms). Lesson: the in-neighbour and window lemmas rely on rank 2 (images of dimension 2), so t = 3 needs new ideas.
 - Round 1797: no new F-entry.
 - Round 1798: no new F-entry.
+- Round 1799: no new F-entry. Note: the full sum over shifts is uninformative (it pairs to |S| = 0 mod 2), so the proof of C1545 must use individual preimage counts, not the total.
