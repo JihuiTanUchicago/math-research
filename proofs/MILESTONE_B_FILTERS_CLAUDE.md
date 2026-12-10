@@ -20666,3 +20666,20 @@ Open: C1523, C1525t, C1518d, C1521, C1522, C1512b. pequalnp recheck: FETCH_HEAD 
 1. All d = 6 evidence comes from lifts of d = 5 forms; native d = 6 singular forms remain unfound.
 2. Item 117 produced two proved lemmas and several well-supported conjectures, but no proof of a C1500 case beyond d <= 4.
 3. The disjointness of pendant trees is an observation without explanation.
+
+## 623. Round 1755: the 3-cycle row-sum lemma (R795)
+
+### 623.1 Lemma (proof)
+For a directed 3-cycle C = {x, y, z} on R_2: (a) no w in R_2 receives three arcs from C (determinant a_x a_y a_z + b_x b_y b_z of B(w,x), B(w,y), B(w,z) would be 1, but they lie in im M_w of dimension <= 2); (b) a node with an arc from C has no arc back (an arc back forces w in span(C), whose four non-cycle points receive no arc from C); (c) sum of rows of C = 1_P(C).
+
+### 623.2 Data (r1755_rowsum.c)
+| Run | 3-cycles | (c) holds | abs(P) = 0 / 1 / 2 / 3 / 4 / 6 | unselected pendants paired with an unselected pendant u + c | depth-1 identity |
+|---|---|---|---|---|---|
+| d = 4, E | 53760 | 53760 | 33600 / 0 / 20160 / 0 / 0 / 0 | 20160 / 20160 | 53760 / 53760 |
+| d = 5, H 17471 | 3132 | 3132 | 2666 / 256 / 171 / 0 / 39 / 0 | 197 / 197 | 3132 / 3132 |
+| d = 6, L 17503 | 3191 | 3191 | 2626 / 351 / 172 / 9 / 32 / 1 | 202 / 202 | 3186 / 3191 (depth-2 cases) |
+
+### 623.3 Referee self-criticism
+1. The lemma covers 3-cycles only; 4- and 5-cycles need their own determinant argument.
+2. The pairing u, u + c of unselected pendants is observed, not proved.
+3. The depth-1 identity (C1526) is the real remaining step and is only data.

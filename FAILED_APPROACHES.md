@@ -2135,3 +2135,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1752: no new F-entry. Note: an F2-degree-1 polynomial (a character of two adjacent edges) already gives Q2 = M_adj, so any bound of the second order by a power of the F2-degree needs constant at least 1 (R792 (iii)).
 - Round 1753: no new F-entry. Note: hill climbing over ANF coefficients at fixed degree finds no dense polynomial above ratio 0.24 for C1518d (R793 (iii)).
 - Round 1754: no new F-entry.
+- Round 1755: no new F-entry.
