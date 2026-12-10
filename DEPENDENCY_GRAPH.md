@@ -1298,3 +1298,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1779: R819 ((N_k) from independence of E(k); pairwise independence within a level; tests on all cycle classes and planted trees to depth 4) <- R818, R809
 - Round 1780: R820 (C1535 proved: C + S independent, no dependent set of three or more nodes in a level; C1533 proved at every depth) <- R819, R818, R815, R809, R807, R796
 - Round 1781: R821 (pendant trees on L-cycles; beta term of R796 (ii) handled; repairs R819 (i) at k = 2 and R820 (a)) <- R820, R819, R818, R813, R807, R806, R796, R795
+- Round 1782: R822 (C1536 proved for 4 <= L <= 8; pendant-tree formula for every directed cycle of length 3 to 8 at every depth) <- R821, R813, R807, R806, R805, R798, R797

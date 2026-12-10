@@ -1,0 +1,229 @@
+/* Round 1782 (R822): depth-1 formula F(1) and row categories of selected pendants for directed 3-, 4- and 5-cycles (built from r1779_tree.c; the tree part is replaced by the depth-1 analysis). Original header of r1779_tree.c follows.
+   Round 1779 (R819): test of the hypotheses of R818 beyond one linear family. For every form, every directed 3-cycle C, build the pendant tree
+   with the uniform rule (T0 = C; T1 = S = pendants u with exactly one arc c -> u from C, no arc u -> C, u + c outside R_2;
+   for k >= 2: L(k) = points outside E(k) = C + T1 + ... + T(k-1) with no arc to or from C, no arc to E(k), no arc from T1..T(k-2), exactly one arc from T(k-1);
+   T(k) = members of L(k) whose sum with the parent is outside R_2; Z(k) = points outside E(k) annihilated by C, T1..T(k-2), hit an odd number of times by T(k-1)).
+   Records per level k >= 1: (I_k) independence of the nodes of E(k) + T(k); (N_k) (k >= 2) Z(k) disjoint from span(E(k));
+   Z(k) = L(k) = T(k) (k >= 2); F(k): (1_C + 1_T1 + ... + 1_T(k)) N = 1_Z(k+1) with Z(k+1) = points outside E(k+1) annihilated by E(k), hit oddly by T(k);
+   and, when (I) or (N) fails, whether F(k) still holds. Forms with more than 64 points of R_2 are skipped (counted).
+   Modes: ./r1779 d E (exhaustive, d <= 4); ./r1779 d H restarts steps maxcollect seed (hill climbing on the corank);
+          ./r1779 d L restarts steps maxcollect seed lifts density (d = 5 singular forms lifted to d);
+          ./r1779 d S restarts steps maxcollect seed d1 pairs (direct sums of two hill-climbed forms of dimensions d1 and d - d1). */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int d, nb; static int bk[512], bi[512], bj[512]; static unsigned char a[512];
+static void setd(int dd) { d = dd; nb = 0; for (int k = 0; k < d; k++) for (int i = 0; i < d; i++) for (int j = i + 1; j < d; j++) { bk[nb] = k; bi[nb] = i; bj[nb] = j; nb++; } }
+static int bidx(int k, int i, int j) { for (int b = 0; b < nb; b++) if (bk[b] == k && bi[b] == i && bj[b] == j) return b; return -1; }
+static void matrix(int x, unsigned rows[]) {
+    for (int k = 0; k < d; k++) rows[k] = ((x >> k) & 1) ? (1u << k) : 0;
+    for (int b = 0; b < nb; b++) if (a[b]) {
+        if ((x >> bi[b]) & 1) rows[bk[b]] ^= 1u << bj[b];
+        if ((x >> bj[b]) & 1) rows[bk[b]] ^= 1u << bi[b];
+    }
+}
+static unsigned apply(unsigned rows[], unsigned z) { unsigned out = 0; for (int k = 0; k < d; k++) if (__builtin_popcount(rows[k] & z) & 1) out |= 1u << k; return out; }
+static int insert(unsigned long long *piv, unsigned long long v) { while (v) { int c = __builtin_ctzll(v); if (!piv[c]) { piv[c] = v; return 1; } v ^= piv[c]; } return 0; }
+static int rankRows(unsigned long long rows[], int m) { unsigned long long piv[64] = {0}; int rk = 0; for (int i = 0; i < m; i++) rk += insert(piv, rows[i]); return rk; }
+static int n, overflow; static int R[64]; static unsigned rowsR[64][8]; static int pos[256]; static unsigned long long Nr[64]; static unsigned char arc[64][64];
+static void build(void) {
+    n = 0; overflow = 0; for (int x = 0; x < (1 << d); x++) pos[x] = -1;
+    for (int x = 0; x < (1 << d); x++) {
+        unsigned rows[8]; matrix(x, rows);
+        unsigned long long piv[64] = {0}; int r = 0; for (int i = 0; i < d; i++) r += insert(piv, rows[i]);
+        if (r > 2) continue;
+        if (n == 64) { overflow = 1; return; }
+        for (int i = 0; i < d; i++) rowsR[n][i] = rows[i];
+        R[n] = x; pos[x] = n; n++;
+    }
+    for (int i = 0; i < n; i++) { Nr[i] = 0; for (int j = 0; j < n; j++) if (apply(rowsR[i], R[j]) == (unsigned)R[i]) Nr[i] |= 1ULL << j; }
+}
+static unsigned B(int i, int j) { return apply(rowsR[i], R[j]); } /* B(R[i], R[j]) */
+static int inSpan(unsigned long long mask, unsigned v) { unsigned long long piv[64] = {0}; for (int i = 0; i < n; i++) if ((mask >> i) & 1) insert(piv, (unsigned long long)R[i]); return !insert(piv, v); }
+static int indep(unsigned long long mask) { unsigned long long piv[64] = {0}; int rk = 0; for (int i = 0; i < n; i++) if ((mask >> i) & 1) rk += insert(piv, (unsigned long long)R[i]); return rk == __builtin_popcountll(mask); }
+static long F = 0, skipped = 0, formsC3 = 0, cyc3 = 0, maxDepth = 0, depthHist[8];
+static long lev[8], Ibad[8], Nbad[8], ZTbad[8], Fbad[8], FbadWithIN[8], FokDespite[8], leftOK = 0, leftBad = 0, Zempty_noT = 0;
+static void tree(unsigned long long C) {
+    int c[3], m = 0; for (int i = 0; i < n; i++) if ((C >> i) & 1) c[m++] = i;
+    unsigned long long T[8]; int par[64]; T[0] = C;
+    unsigned long long S = 0;
+    for (int u = 0; u < n; u++) if (!((C >> u) & 1)) {
+        int in = 0, out = 0, cc = -1; for (int t = 0; t < 3; t++) { if (arc[c[t]][u]) { in++; cc = c[t]; } out += arc[u][c[t]]; }
+        if (in == 1 && out == 0 && pos[R[u] ^ R[cc]] < 0) { S |= 1ULL << u; par[u] = cc; }
+    }
+    T[1] = S; int depth = 1;
+    /* level 1 checks: (I_1) and F(1) */
+    for (int k = 1; k < 7; k++) {
+        unsigned long long E = 0; for (int j = 0; j < k; j++) E |= T[j];          /* E(k) */
+        if (k >= 2) {
+            unsigned long long earlier = 0; for (int j = 0; j < k - 1; j++) earlier |= T[j];
+            unsigned long long prev = T[k - 1], Lk = 0, Tk = 0, Zk = 0;
+            for (int v = 0; v < n; v++) if (!((E >> v) & 1)) {
+                int hits = 0, p = -1; for (int q = 0; q < n; q++) if (((prev >> q) & 1) && arc[q][v]) { hits++; p = q; }
+                int ann = 1; for (int q = 0; q < n; q++) if (((earlier >> q) & 1) && B(v, q)) { ann = 0; break; }
+                if (ann && (hits & 1)) Zk |= 1ULL << v;
+                if (hits != 1) continue;
+                int bad = 0;
+                for (int t = 0; t < 3; t++) if (arc[c[t]][v] || arc[v][c[t]]) bad = 1;
+                for (int q = 0; q < n && !bad; q++) { if (((E >> q) & 1) && arc[v][q]) bad = 1; if (((earlier >> q) & 1) && arc[q][v]) bad = 1; }
+                if (bad) continue;
+                Lk |= 1ULL << v; par[v] = p;
+                if (pos[R[v] ^ R[p]] < 0) Tk |= 1ULL << v;
+            }
+            if (!Zk && !Tk) break;
+            T[k] = Tk; depth = k; lev[k]++;
+            int nb_ = 0; for (int v = 0; v < n; v++) if (((Zk >> v) & 1) && inSpan(E, (unsigned)R[v])) nb_ = 1;
+            Nbad[k] += nb_;
+            if (!(Zk == Tk && Tk == Lk)) ZTbad[k]++;
+            if (!Tk) Zempty_noT++;
+        } else lev[1]++;
+        unsigned long long E2 = E | T[k];
+        int ib = !indep(E2); Ibad[k] += ib;
+        /* F(k) */
+        unsigned long long acc = 0; for (int i = 0; i < n; i++) if ((E2 >> i) & 1) acc ^= Nr[i];
+        unsigned long long Znext = 0;
+        for (int v = 0; v < n; v++) if (!((E2 >> v) & 1)) {
+            int ann = 1; for (int q = 0; q < n; q++) if (((E >> q) & 1) && B(v, q)) { ann = 0; break; }
+            int hits = 0; for (int q = 0; q < n; q++) if (((T[k] >> q) & 1) && arc[q][v]) hits++;
+            if (ann && (hits & 1)) Znext |= 1ULL << v;
+        }
+        int fb = (acc != Znext); Fbad[k] += fb;
+        if (ib) { if (fb) FbadWithIN[k]++; else FokDespite[k]++; }
+        if (!T[k]) break;
+    }
+    unsigned long long all = 0; for (int j = 0; j <= depth; j++) all |= T[j];
+    unsigned long long acc = 0; for (int i = 0; i < n; i++) if ((all >> i) & 1) acc ^= Nr[i];
+    if (acc == 0) leftOK++; else leftBad++;
+    depthHist[depth]++; if (depth > maxDepth) maxDepth = depth;
+}
+/* depth-1 analysis of a directed L-cycle given in cycle order cyc[0] -> cyc[1] -> ... -> cyc[L-1] -> cyc[0] */
+static long cycL[9], F1ok[9], F1bad[9], rowC_ok[9], selTot[9], selBeta1[9], cat[9][8], cosetSize[9][4], selPerCoset[9][4], spanBad[9];
+static void depth1(int *cyc, int L) {
+    unsigned long long C = 0; for (int t = 0; t < L; t++) C |= 1ULL << cyc[t];
+    cycL[L]++;
+    unsigned long long piv[64] = {0}; for (int t = 0; t < L; t++) insert(piv, (unsigned long long)R[cyc[t]]);
+    /* R_2 meets span(C) only in C? (counted, not required) */
+    for (int v = 0; v < n; v++) if (!((C >> v) & 1) && R[v] != 0) { unsigned long long p2[64]; memcpy(p2, piv, sizeof p2); if (!insert(p2, (unsigned long long)R[v])) { spanBad[L]++; break; } }
+    unsigned long long P = 0, S = 0; int at[64];
+    for (int u = 0; u < n; u++) if (!((C >> u) & 1)) {
+        int in = 0, out = 0, cc = -1; for (int t = 0; t < L; t++) { if (arc[cyc[t]][u]) { in++; cc = t; } out += arc[u][cyc[t]]; }
+        if (in == 1 && out == 0) { P |= 1ULL << u; at[u] = cc; if (pos[R[u] ^ R[cyc[cc]]] < 0) S |= 1ULL << u; }
+    }
+    /* rows of C sum to 1_P */
+    unsigned long long acc = 0; for (int t = 0; t < L; t++) acc ^= Nr[cyc[t]];
+    if (acc == P) rowC_ok[L]++;
+    /* cosets of pendants modulo span(C) */
+    for (int u = 0; u < n; u++) if ((P >> u) & 1) {
+        int sz = 0, sel = 0, first = 1;
+        for (int v = 0; v < n; v++) if ((P >> v) & 1) { unsigned long long p2[64]; memcpy(p2, piv, sizeof p2); if (!insert(p2, (unsigned long long)(R[u] ^ R[v]))) { sz++; if ((S >> v) & 1) sel++; if (v < u) first = 0; } }
+        if (first) { cosetSize[L][sz > 3 ? 3 : sz]++; selPerCoset[L][sel > 3 ? 3 : sel]++; }
+    }
+    /* Z(2) */
+    unsigned long long Z = 0;
+    for (int v = 0; v < n; v++) if (!((C >> v) & 1) && !((S >> v) & 1)) {
+        int ann = 1; for (int t = 0; t < L; t++) if (apply(rowsR[v], R[cyc[t]])) ann = 0;
+        int h = 0; for (int q = 0; q < n; q++) if (((S >> q) & 1) && arc[q][v]) h++;
+        if (ann && (h & 1)) Z |= 1ULL << v;
+    }
+    unsigned long long acc2 = acc; for (int s = 0; s < n; s++) if ((S >> s) & 1) acc2 ^= Nr[s];
+    if (acc2 == Z) F1ok[L]++; else F1bad[L]++;
+    /* row categories of selected pendants: 0 diag, 1 C, 2 other S, 3 unselected pendant in own coset, 4 other pendant, 5 annihilated by C, 6 other */
+    for (int s = 0; s < n; s++) if ((S >> s) & 1) {
+        selTot[L]++;
+        int nxt = cyc[(at[s] + 1) % L]; if (apply(rowsR[s], R[nxt]) == (unsigned)R[cyc[at[s]]]) selBeta1[L]++;
+        for (int v = 0; v < n; v++) if ((Nr[s] >> v) & 1) {
+            int k;
+            if (v == s) k = 0;
+            else if ((C >> v) & 1) k = 1;
+            else if ((S >> v) & 1) k = 2;
+            else if ((P >> v) & 1) { unsigned long long p2[64]; memcpy(p2, piv, sizeof p2); k = insert(p2, (unsigned long long)(R[s] ^ R[v])) ? 4 : 3; }
+            else { int ann = 1; for (int t = 0; t < L; t++) if (apply(rowsR[v], R[cyc[t]])) ann = 0; k = ann ? 5 : 6; }
+            cat[L][k]++;
+        }
+    }
+}
+static int pathL[9];
+static void dfsL(int start, int cur, int len, int L) {
+    if (len == L) { if (arc[cur][start]) depth1(pathL, L); return; }
+    for (int v = start + 1; v < n; v++) if (arc[cur][v]) { int used = 0; for (int p = 0; p < len; p++) if (pathL[p] == v) used = 1; if (used) continue; pathL[len] = v; dfsL(start, v, len + 1, L); }
+}
+static void process(void) {
+    build(); F++;
+    if (overflow) { skipped++; return; }
+    for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) arc[i][j] = (i != j) && ((Nr[i] >> j) & 1);
+    for (int L = 3; L <= 5; L++) for (int s = 0; s < n; s++) { pathL[0] = s; dfsL(s, s, 1, L); }
+}
+static void report(void) {
+    printf("forms %ld (skipped %ld)\n", F, skipped);
+    for (int L = 3; L <= 5; L++) if (cycL[L]) {
+        printf(" L=%d: directed cycles %ld; rows of C sum to 1_P: %ld; F(1) holds %ld, fails %ld; R_2 meets span(C) off C: %ld\n", L, cycL[L], rowC_ok[L], F1ok[L], F1bad[L], spanBad[L]);
+        printf("   pendant cosets by size 1/2/3+: %ld %ld %ld; selected per coset 0/1/2/3+: %ld %ld %ld %ld\n", cosetSize[L][1], cosetSize[L][2], cosetSize[L][3], selPerCoset[L][0], selPerCoset[L][1], selPerCoset[L][2], selPerCoset[L][3]);
+        printf("   selected pendants %ld (beta = 1: %ld); ones of their rows: diag %ld, C %ld, other S %ld, unselected pendant of own coset %ld, other pendant %ld, annihilated by C %ld, other %ld\n",
+            selTot[L], selBeta1[L], cat[L][0], cat[L][1], cat[L][2], cat[L][3], cat[L][4], cat[L][5], cat[L][6]);
+    }
+}
+static unsigned long long st;
+#define RND() (st ^= st << 13, st ^= st >> 7, st ^= st << 17, st)
+static unsigned long long seenK[200000]; static int nseen = 0;
+static unsigned long long keyOf(void) { unsigned long long key = 1469598103934665603ULL; for (int b = 0; b < nb; b++) key = (key ^ (unsigned long long)(a[b] + 2 * b + 1)) * 1099511628211ULL; return key; }
+static int climb(int restarts, long steps, int maxcollect, void (*cb)(void)) {
+    for (int run = 0; run < restarts && nseen < maxcollect; run++) {
+        int dens = (run % 3 == 0) ? 50 : (run % 3 == 1 ? 10 : 3);
+        for (int b = 0; b < nb; b++) a[b] = (RND() % 100) < (unsigned long long)dens;
+        int cur = -1;
+        for (long step = 0; step <= steps && nseen < maxcollect; step++) {
+            int flip = -1; if (step) { flip = RND() % nb; a[flip] ^= 1; }
+            build(); if (overflow) { if (flip >= 0) a[flip] ^= 1; continue; }
+            int cork = n - rankRows(Nr, n);
+            if (cork >= cur) cur = cork; else if (flip >= 0) { a[flip] ^= 1; continue; }
+            if (!cork) continue;
+            unsigned long long key = keyOf(); int dup = 0; for (int k = 0; k < nseen; k++) if (seenK[k] == key) { dup = 1; break; }
+            if (dup) continue; seenK[nseen++] = key; cb();
+        }
+    }
+    return nseen;
+}
+static unsigned char store[4000][512]; static int nstore = 0;
+static void keep(void) { if (nstore < 4000) { memcpy(store[nstore], a, 512); nstore++; } }
+int main(int argc, char **argv) {
+    if (argc < 3) { fprintf(stderr, "usage: see header\n"); return 1; }
+    int dd = atoi(argv[1]); char mode = argv[2][0];
+    if (mode == 'E') { setd(dd); for (unsigned long long f = 0; f < (1ULL << nb); f++) { for (int b = 0; b < nb; b++) a[b] = (f >> b) & 1; process(); } }
+    else if (mode == 'H') {
+        if (argc < 7) { fprintf(stderr, "H needs restarts steps maxcollect seed\n"); return 1; }
+        setd(dd); st = 88172645463325252ULL ^ (unsigned long long)atol(argv[6]) * 2654435761ULL;
+        climb(atoi(argv[3]), atol(argv[4]), atoi(argv[5]), process);
+    } else if (mode == 'L') {
+        if (argc < 9) { fprintf(stderr, "L needs restarts steps maxcollect seed lifts density\n"); return 1; }
+        setd(5); st = 88172645463325252ULL ^ (unsigned long long)atol(argv[6]) * 2654435761ULL;
+        climb(atoi(argv[3]), atol(argv[4]), atoi(argv[5]), keep);
+        int K5[64], I5[64], J5[64], nb5 = nb; for (int b = 0; b < nb5; b++) { K5[b] = bk[b]; I5[b] = bi[b]; J5[b] = bj[b]; }
+        setd(dd); int lifts = atoi(argv[7]), dens = atoi(argv[8]);
+        fprintf(stderr, "collected %d singular d = 5 forms\n", nstore);
+        for (int t = 0; t < nstore; t++) for (int l = 0; l < lifts; l++) {
+            for (int b = 0; b < nb; b++) a[b] = (bk[b] < 5 && bj[b] < 5) ? 0 : ((RND() % 100) < (unsigned long long)dens);
+            for (int b5 = 0; b5 < nb5; b5++) if (store[t][b5]) a[bidx(K5[b5], I5[b5], J5[b5])] = 1;
+            process();
+        }
+    } else if (mode == 'S') {
+        if (argc < 9) { fprintf(stderr, "S needs restarts steps maxcollect seed d1 pairs\n"); return 1; }
+        int d1 = atoi(argv[7]), d2 = dd - d1, pairs = atoi(argv[8]);
+        st = 88172645463325252ULL ^ (unsigned long long)atol(argv[6]) * 2654435761ULL;
+        setd(d1); climb(atoi(argv[3]), atol(argv[4]), atoi(argv[5]), keep); int n1 = nstore;
+        int K1[512], I1[512], J1[512], nb1 = nb; for (int b = 0; b < nb1; b++) { K1[b] = bk[b]; I1[b] = bi[b]; J1[b] = bj[b]; }
+        nseen = 0; setd(d2); climb(atoi(argv[3]), atol(argv[4]), atoi(argv[5]), keep); int n2 = nstore - n1;
+        int K2[512], I2[512], J2[512], nb2 = nb; for (int b = 0; b < nb2; b++) { K2[b] = bk[b]; I2[b] = bi[b]; J2[b] = bj[b]; }
+        fprintf(stderr, "collected %d forms of dimension %d and %d of dimension %d\n", n1, d1, n2, d2);
+        setd(dd);
+        if (n1 && n2) for (int p = 0; p < pairs; p++) {
+            int t1 = RND() % n1, t2 = n1 + RND() % n2;
+            memset(a, 0, sizeof a);
+            for (int b = 0; b < nb1; b++) if (store[t1][b]) a[bidx(K1[b], I1[b], J1[b])] = 1;
+            for (int b = 0; b < nb2; b++) if (store[t2][b]) a[bidx(K2[b] + d1, I2[b] + d1, J2[b] + d1)] = 1;
+            process();
+        }
+    }
+    printf("d=%d mode %c: ", dd, mode);
+    report();
+    return 0;
+}

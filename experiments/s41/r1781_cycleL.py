@@ -5,6 +5,7 @@ im M_v in span(v, parent), and for level >= 2 B(v, q) = 0 for every planted q of
 For each member the planted cycle is analysed with the uniform rule (S = pendants with one arc from C and none to C, sum with the parent outside R_2; levels as in R818):
 F(1) = (1_C + 1_S) N = 1_Z(2), (I_k), (N_k), Z(k) = L(k) = T(k), F(k), the tree vector in the left kernel, and the cycle facts: C independent,
 B(c_i, c_j) = 0 for non-adjacent i, j, R_2 meets span(C) only in C, pendant lemma (B(s, pred(c)) = 0, B(s, c2) = 0 off pred and succ, beta_s counts).
+Round 1782 addition: row categories of selected pendants (row1782_*) and pendant cosets by size and number of selected members (coset1782_*).
 Usage: python3 r1781_cycleL.py D L shapes members seed"""
 import sys
 import random
@@ -126,6 +127,30 @@ def analyse(val):
                 if bs == ins[0]:
                     inc("selected_beta1")
     T = [list(C), S]
+    # round 1782: row categories of selected pendants and coset sizes
+    Ss = set(S); Ps = set(P); spC = span(C)
+    for s0 in S:
+        for v in NN[s0]:
+            if v == s0:
+                kk = "diag"
+            elif v in Cs:
+                kk = "C"
+            elif v in Ss:
+                kk = "otherS"
+            elif v in Ps:
+                kk = "ownCosetUnselected" if (v ^ s0) in spC else "otherPendant"
+            elif all(B(v, c2) == 0 for c2 in C):
+                kk = "annihilatedByC"
+            else:
+                kk = "other"
+            inc("row1782_" + kk)
+    seen = set()
+    for u in P:
+        if u in seen:
+            continue
+        cos = [v for v in P if (u ^ v) in spC]
+        seen |= set(cos)
+        inc("coset1782_size%d_sel%d" % (len(cos), sum(1 for v in cos if v in Ss)))
     depth = 1; k = 1
     while k < 7:
         E = [q for lv in T[:k] for q in lv]

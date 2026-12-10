@@ -21297,3 +21297,43 @@ The planted configuration v = p + q + c_1 (r1781_beta.py) was tested for L = 3, 
 1. The base F(1) for L >= 4 (C1536) is assumed. R798 was proved for 3-cycles only, and the coset structure of pendants (R796 data: the row of a selected pendant is not always its coset indicator) makes it nontrivial.
 2. Planted shapes put every tree node on a basis vector. Trees whose nodes are not basis vectors arise only incidentally.
 3. The F392 gap was found by re-reading R796. Other places that cite the pendant lemma (R797, R798, R815, R816) should be checked for the same silent use of beta = 0.
+
+## 650. Round 1782: C1536 for 4 <= L <= 8 (R822)
+
+### 650.1 F392 audit
+R797 and R798 carry beta through every case. R815 and R816 use B(y, s) in {0, x}. No further silent use of beta = 0 was found.
+
+### 650.2 Coset lemma (L >= 4)
+1. Two pendants of one coset differ by one walk step (R821 (b)).
+2. A coset cannot hold three pendants.
+3. In a pair u (at c_0), u + c_0 (at c_(L-1)): M_(u + c_0 + c_(L-1)) sends c_0 to c_(L-1), c_(L-2) to c_(L-2) and u to u + c_0. These are three independent vectors, so u + c_0 is selected and u is not.
+4. A single pendant is selected, since otherwise s + c_s would be a second pendant of its coset.
+
+### 650.3 Row lemma
+1. row_s is zero on C.
+2. On s + span(C), a one at w = s + t forces V_j = B(w, c_j) in {0, t} for every j and t_0 + beta t_1 = 0. The finite check (r1782_coset.py) gives the passing t:
+
+| L | beta = 0 | beta = 1 |
+|---|---|---|
+| 3 to 8 | t = c_1 only | none |
+
+So the only extra one in the coset is the unselected partner s + c_1.
+3. Every other one is at a point annihilated by C.
+
+### 650.4 Sum
+Rows of C give 1_P(C) (R806). Rows of S give 1_P(C) + 1_Z(2). Hence (1_C + 1_S) N = 1_Z(2), and with R818 to R821 the tree formula holds at every depth.
+
+### 650.5 Exact checks
+| Data | Cycles or members | F(1) | Cosets (size 1 / size 2), one selected each | Ones of selected rows: diag / partner / annihilated / other |
+|---|---|---|---|---|
+| d = 4, all forms, L = 3 | 53760 | all | 0 / 20160 | 20160 / 20160 / 0 / 0 |
+| d = 4, all forms, L = 4 | 5040 | all | no pendants | |
+| d = 5 hill climbing, L = 3 (4 seeds) | 9793 | all | 1350 / 922 | 2272 / 922 / 210 / 0 |
+| d = 5 hill climbing, L = 4 | 233 | all | 0 / 68 | 68 / 68 / 0 / 0 |
+| d = 5 hill climbing, L = 5 | 2 | all | no pendants | |
+| planted, beta free, L = 4, 5, d = 7, 8 | 3800 | all | 3275 / 3685 | 6960 / 3685 / 5656 / 0 |
+
+### 650.6 Referee self-criticism
+1. The row lemma relies on a finite check for L <= 8 rather than a uniform argument. It matches the range where independence is proved (R813), but cycles longer than 8 are not covered.
+2. Unplanted data for L >= 4 are thin (233 4-cycles with 68 pendant cosets at d = 5, two 5-cycles without pendants). The L = 5 evidence is planted.
+3. The R806 row sum for C is used as stated. Its own proof relies on the mechanism B(w, v_j), which has not been re-read in the light of F392.
