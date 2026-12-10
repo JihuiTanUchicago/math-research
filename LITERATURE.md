@@ -1278,3 +1278,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1759: no new literature.
 - Round 1760: no new literature.
 - Round 1761: no new literature.
+- Round 1762: no new literature (the K2 formula is the standard Krawtchouk expansion of symmetric Boolean functions).

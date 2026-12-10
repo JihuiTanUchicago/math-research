@@ -20787,3 +20787,25 @@ Z_odd(C) = L2; each w in it has exactly one arc from S (three arcs would put fou
 1. C1528 was proposed from a biased d = 6 sample; the exhaustive d = 4 check, available all along, refutes it immediately (the same lesson as F387, F388).
 2. The equality of zeroing and deletion is observed, not proved (a direct-sum argument should give it).
 3. Native d = 6 forms remain unsampled; uniform sampling never finds singular forms, so a new search objective is needed.
+
+## 630. Round 1762: C1518d at larger n (R802)
+
+### 630.1 Formula (proof)
+Symmetric f(x) = g(abs(x)): all level-2 coefficients equal c2 = 2^-N sum_m (-1)^g(m) [C(N-2,m) - 2 C(N-2,m-1) + C(N-2,m-2)]; Q2 = c2 (A M_adj + Dj M_disj). Checked against brute force at n = 5, 6 (18 functions, exact).
+
+### 630.2 Data (r1762_symq2.py), worst abs(Q2)/(D^2 M_adj)
+| n | k = 3 | k = 4 | larger k | worst family |
+|---|---|---|---|---|
+| 6 | 0.256 | 0.320 | - | e_2 + e_4 |
+| 7 | 0.279 | 0.349 | - | e_1 + ... + e_4 |
+| 10 | 0.143 | 0.179 | - | e_1 + ... + e_4 |
+| 16 | 0.127 | 0.159 | - | square w = 8 |
+| 20 | 0.067 | 0.083 | 0.100 (k = 5) | square w = 8 |
+| 32 | 0.065 | 0.082 | 0.147 (k = 8) | square w = 16 |
+| 40 | 0.032 | 0.040 | 0.087 (k = 10) | square w = 16 |
+| 8, sparse and structured | max 1.000 (adjacent pair) | max 1.000 | - | - |
+
+### 630.3 Referee self-criticism
+1. Symmetric functions are a narrow class; the dense non-symmetric case at n >= 8 is tested only on structured subgraph families.
+2. The families do not include all symmetric functions of a given degree at large n (only D <= 4 combinations, square waves, thresholds).
+3. The n = 8 hill climbing is short (60 steps per run).

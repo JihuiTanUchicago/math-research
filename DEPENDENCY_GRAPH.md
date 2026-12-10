@@ -1278,3 +1278,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1759: R799 (level 2 of the pendant tree: Z_odd(C) = L2, one arc from S, im M_w = span(w, s); depth 2 closes in all data) <- R798, R796
 - Round 1760: R800 (depth-2 closure data; rank-3 witnesses outside the tree; native d = 6 search finds no native singular form) <- R799
 - Round 1761: R801 (C1528 false: 20988 native singular forms at d = 4; zeroing equals deletion) <- R800; F389
+- Round 1762: R802 (Krawtchouk formula for Q2 of symmetric functions; C1518d up to n = 40; sparse tests at n = 8) <- R792, R793
