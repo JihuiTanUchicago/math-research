@@ -1320,3 +1320,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1801: R841 (C1545 when some support fibre has M_x s != 0; remaining case s = 0) <- R840, R839
 - Round 1802: R842 (quadratic test; all s = 0 forms covered in the data) <- R841
 - Round 1803: R843 (C1544, C1545, C1546 fail at d = 5, F396; C1543 survives) <- R842, R837
+- Round 1804: R844 (F396 form stored; C1543 on corank-4 forms; C1547 supported) <- R843, R838, R839

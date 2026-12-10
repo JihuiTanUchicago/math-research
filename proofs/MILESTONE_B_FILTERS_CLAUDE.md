@@ -21858,3 +21858,28 @@ Minimum repairs for seed 1805: 1 for 667 forms, 2 for 644 (including the excepti
 1. The counterexample is a single form from hill climbing. Its structure (supports, ranks) should be extracted and stored next round.
 2. The corank-4 forms lie beyond the search bound, so C1543 is not tested on them.
 3. Rounds 1797 to 1802 built a reduction chain toward a statement (C1544) that is false. The lemmas R838 to R842 remain valid, but their target changes.
+
+## 672. Round 1804: the F396 form (R844); summary of item 122 (rounds 1795 to 1804)
+
+### 672.1 The F396 form
+d = 5, corank 1, left-kernel support {4, 5, 7}, right-kernel support {0, 4, 8, 16, 24, 28}. All pushforwards on the left support are doubled. There are 60 two-modification repairs, each using one fibre outside the left support.
+
+### 672.2 Corank 4
+| Seed | Corank-4 forms | Repaired with 4 modifications |
+|---|---|---|
+| 1804 | 1 | 1 |
+| 1805 | 126 | 126 |
+
+### 672.3 Summary of item 122
+| Result | Content |
+|---|---|
+| R835, R836 | t = 2 repair theorem; C1500 at t = 2 for every normal form |
+| R837 | t = 3 repairs with corank modifications at d <= 4 |
+| R838 to R842 | k-row lemma; pushforward form; linear and quadratic tests |
+| R843, R844, F396 | corank-1 counterexample at d = 5; C1547 supported |
+| F394, F395 | t = 2 structure fails at t = 3; normal form essential |
+
+### 672.4 Referee self-criticism
+1. The repair programs used early exit and fixed search bounds, and one program had a working-matrix bug (noted in R844). Counts of "not found" must be read with that in mind.
+2. C1547 rests on hill-climbed samples at d = 5 only.
+3. The general-t step from witness forms to the diagonal lemma has not been revisited since R716.

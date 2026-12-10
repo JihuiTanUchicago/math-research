@@ -1320,3 +1320,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1801: no new literature.
 - Round 1802: no new literature (Reed-Muller duality RM(r, m) dual = RM(m - r - 1, m) is standard).
 - Round 1803: no new literature.
+- Round 1804: no new literature; pequalnp-proofs FETCH_HEAD unchanged at 4db4bf9.
