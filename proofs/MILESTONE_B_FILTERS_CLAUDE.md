@@ -21727,3 +21727,24 @@ Deviating (corank, nu, tau) at d = 4: (0, 1, 1) 564480; (0, 2, 2) 5040; (1, 2, 2
 1. C1500 at t = 2 rests on the whole chain R806 to R835 plus R755 and R773, all PENDING AUDIT.
 2. At t = 3 only the predecessor rule was tested. Other repairs (kernel targets, several fibres per cycle) may still give C1543.
 3. nu and tau are computed over cycles of length <= 8. The exact tau check found no longer cycle, but nu could miss long cycles.
+
+## 665. Round 1797: C1543 at d <= 4 (R837)
+
+### 665.1 Minimum repairs for N_3
+| Data | Singular | Corank 1 / 2 / 3 | Repaired with corank modifications |
+|---|---|---|---|
+| d = 3, all forms | 56 | 56 / 0 / 0 | 56 |
+| d = 4, all forms | 3233712 | 3146352 / 87360 / 0 | 3233712 |
+| d = 5 hill climbing | 1500 | 694 / 804 / 2 | 1500 |
+
+### 665.2 Successful single modifications (corank 1, d = 4)
+| Category | Count |
+|---|---|
+| fibre rank 2 / rank 3 | 2943360 / 35441280 |
+| fibre off a cycle / on a cycle | 2540160 / 35844480 |
+| target 0 / cycle predecessor / other | 10684800 / 8305920 / 19393920 |
+
+### 665.3 Referee self-criticism
+1. The search uses early exit for corank >= 2, so for those forms only existence is recorded, not the type distribution.
+2. C1500 at t = 3 for d <= 4 was already known (R717). The new content is the witness form with the minimal number of modifications.
+3. C1544 is a broad extrapolation from t = 2 (proved) and t = 3 (data at d <= 5).
