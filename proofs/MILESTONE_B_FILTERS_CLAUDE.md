@@ -21393,3 +21393,33 @@ Open: C1537 (nu = tau = corank), C1532 for longer pairs, cycles longer than 8, r
 1. nu is computed from cycles of length at most 8. A long cycle would make nu too small, but the exact tau test found no undetected cycle.
 2. Coranks above 4 occur only in direct sums. Indecomposable forms with corank 3 or more were not found by hill climbing.
 3. The pequalnp recheck reads only FETCH_HEAD identity, which is unchanged, so no content was compared.
+
+## 653. Round 1785: C1537 and C1525e reduced to C1532 (R825)
+
+### 653.1 Lemma
+No node of a directed cycle C_j lies in the pendant tree of a node-disjoint directed cycle C_i.
+
+Proof.
+1. Take a node c of C_j in the tree of C_i at minimal level k, with parent p.
+2. The predecessor q of c on C_j is a nonzero in-neighbour of c, and q differs from p (by disjointness and minimality).
+3. By R809, q = p + c, so c + p lies in R_2.
+4. Then c is not selected, a contradiction.
+
+### 653.2 Theorem
+Suppose all directed cycles are pairwise node-disjoint and have length at most 8.
+1. Each tree vector contains private nodes (its own cycle), so the tree vectors are independent and corank >= number of cycles.
+2. One node per cycle is a feedback set, so tau <= number of cycles <= nu <= tau.
+3. R808 gives corank <= tau.
+4. Hence corank = nu = tau, and the tree vectors form a basis of the left kernel.
+
+### 653.3 Exact checks (r1785_disj.c)
+| Data | Cyclic forms | Cycle pairs | Sharing a node | Trees meeting | Cycle nodes in other trees |
+|---|---|---|---|---|---|
+| d = 4, all forms | 55440 | 3360 | 0 | 0 | 0 |
+| d = 5 hill climbing (2 seeds) | 6000 | 238 | 0 | 0 | 0 |
+| direct sums 3 + 4, 4 + 4 | 6000 | 10405 | 0 | 0 | 0 |
+
+### 653.4 Referee self-criticism
+1. The reduction moves all the difficulty into C1532, proved only for pairs up to (4,5). (5,5) and longer pairs need the background linear-system runs.
+2. Cycles longer than 8 are excluded by assumption, and the data enumerate cycles up to 8 only.
+3. The data never show intersecting trees, which is stronger than the lemma. A proof of tree disjointness is not attempted and is not needed.

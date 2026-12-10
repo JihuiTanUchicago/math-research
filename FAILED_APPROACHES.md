@@ -2165,3 +2165,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1782: no new F-entry. Note: the F392 audit of R797, R798, R815 and R816 found no further silent use of beta = 0; unplanted d = 5 data contain 233 4-cycles (68 pendant cosets) and two 5-cycles without pendants, so the L = 5 evidence is planted only.
 - Round 1783: no new F-entry.
 - Round 1784: no new F-entry.
+- Round 1785: no new F-entry.

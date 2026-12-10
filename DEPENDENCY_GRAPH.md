@@ -1301,3 +1301,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1782: R822 (C1536 proved for 4 <= L <= 8; pendant-tree formula for every directed cycle of length 3 to 8 at every depth) <- R821, R813, R807, R806, R805, R798, R797
 - Round 1783: R823 (spanning data for C1525e; write-up Section 33) <- R822, R808
 - Round 1784: R824 (corank = nu = tau in all data) <- R823, R822, R808
+- Round 1785: R825 (C1537 and C1525e reduced to C1532; cycle nodes never lie in other trees) <- R824, R822, R809, R808
