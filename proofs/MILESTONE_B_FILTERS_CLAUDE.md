@@ -21539,3 +21539,41 @@ Assume all shorter cycles are independent, and let c_i -> c_j be a chord of C wi
 1. The lemma needs the induction hypothesis for all shorter lengths. For lengths 9 to 12 it is itself conditional on C1538 at shorter lengths, so the induction must start at the proved range L <= 8.
 2. The chordless case is untouched, and the certificates give no direct handle on it.
 3. The check is weak: observed cycles are independent, so chords are excluded by R806 (ii) anyway.
+
+## 658. Round 1790: window lemma (R830)
+
+### 658.1 Local systems
+A minimal dependent window p_0..p_m of a cycle, together with its predecessor q, spans a subspace closed under B. So the local conditions form a normal-form linear system.
+
+### 658.2 Predecessor outside the span
+| m | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| systems | 1 | 3 | 7 | 15 | 31 | 63 | 127 |
+| consistent | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Proof for m >= 4:
+1. From the equation at k = m - 1: m - 1 lies in J and m - 2 does not.
+2. Then the equation at k = m - 2 reads p_(m-2) + [m - 3 in J] p_(m-3) = 0. Contradiction.
+
+### 658.3 Predecessor inside the span
+| m | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| systems | 1 | 12 | 77 | 390 | 1767 | 7560 | 31369 |
+| consistent | 0 | 0 | 1 | 1 | 1 | 1 | 1 |
+
+For each m >= 4, the single consistent pattern is J = {0, m - 1}, q = p_0 + p_(m-2).
+
+### 658.4 Rotation
+1. Since q lies in the span, the window at a - 1 is again a minimal dependent window.
+2. Then the pattern holds at a and at a - 1.
+3. Together these force c_(a+m-1) = c_a. Contradiction.
+
+### 658.5 Consequences
+- No dependent window has at most 9 nodes.
+- Every cycle of length <= 9 is independent.
+- C1538 reduces to C1539 (the in-span classification for m >= 9).
+
+### 658.6 Referee self-criticism
+1. The in-span classification is computational for m <= 8. A hand proof of the single-pattern statement is still missing.
+2. The in-span systems impose no image condition on q. Adding it can only remove consistent systems, so the classification is an upper bound and the argument is safe.
+3. The outside case needs m >= 4 for the hand proof. m = 2, 3 rest on the exhaustive check.

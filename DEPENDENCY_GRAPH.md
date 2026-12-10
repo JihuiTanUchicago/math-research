@@ -1306,3 +1306,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1787: R827 (uniform row step; all results of R818 to R826 hold under independence of cycle points; corank-one dependent cycles excluded up to L = 12) <- R826, R825, R822, R813, R807, R806
 - Round 1788: R828 (corank-two dependent cycles excluded up to L = 8, sampled to 10; certificate structure) <- R827, R813, R807
 - Round 1789: R829 (chord lemma: dependent cycles with independent shorter cycles are chordless, L <= 12) <- R828, R827, R826, R809
+- Round 1790: R830 (window lemma; no dependent window of <= 9 consecutive nodes; C1538 for L = 9) <- R829, R827, R813, R807
