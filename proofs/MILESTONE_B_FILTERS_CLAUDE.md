@@ -20717,3 +20717,20 @@ Pendant u of C at c: im M_u = span(u, c); B(u, pred c) = 0; B(u, succ c) in {0, 
 1. The case table relies on the multiplication table of B on span(C), which follows from the cycle relations and symmetry; it should be displayed in full in the write-up.
 2. C1526 (b), the row identity, is still unproved and needs cross-coset information at d >= 5.
 3. 4- and 5-cycles are not covered by R795 to R797.
+
+## 626. Round 1758: exact formula for the depth-1 vector (R798)
+
+### 626.1 Lemma (proof)
+(1_C + 1_S) N = 1_Z_odd(C), Z_odd(C) = {w in R_2 : B(w, x) = B(w, y) = B(w, z) = 0, odd number of arcs from S}. Ingredients: row_s = 0 on C; on s + span(C) row_s is the indicator of the pendant coset (four other kernel points have rank >= 3); off s + span(C) a 1 forces B(w, C) = 0 (im M_w = span(s, w)).
+
+### 626.2 Data (r1758_selrow.c)
+| Run | cross terms | type B(w, C) = 0 outside s + span(C) | distinct points | even multiplicity | odd (= depth-2 nodes) |
+|---|---|---|---|---|---|
+| d = 4, E | 0 | - | 0 | - | 0 |
+| d = 5, H 17471 | 56 | 56 | 28 | 28 | 0 |
+| d = 6, L 17503 | 65 | 65 | 36 | 29 | 7 |
+
+### 626.3 Referee self-criticism
+1. The formula is exact for 3-cycles; 4- and 5-cycles still need the analogous lemmas.
+2. The next level (points of Z_odd and their own pendants) has not been analysed; the induction is only set up.
+3. The spanning part of C1525t (these vectors span the left kernel) is untouched.
