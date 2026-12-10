@@ -21824,3 +21824,19 @@ If M_x s != 0, then the pushforward of 1_S under M_x is odd somewhere.
 1. The lemma is elementary. The open content is the s = 0 case.
 2. "Some max-rank support fibre is odd" is only observed.
 3. The data do not test corank 2 or higher, where the full (b) matrix of R838 matters.
+
+## 670. Round 1802: quadratic test (R842)
+
+### 670.1 Lemma
+The sum over S of l1(M_x y) l2(M_x y) equals (M_x^T l1)^T Q (M_x^T l2). So M_x Q M_x^T != 0 implies that x is good.
+
+### 670.2 Data (s = 0 forms)
+| Data | Forms | Support fibres | Odd | Quadratic-detected | Cubic only |
+|---|---|---|---|---|---|
+| d = 4, t = 3 | 151872 | 705600 | 504000 | 504000 | 0 |
+| d = 5, t = 3 | 18 | 83 | 59 | 59 | 0 |
+
+### 670.3 Referee self-criticism
+1. The existence of a good fibre (C1546) is still only observed.
+2. In s = 0 forms, supp(v) lies inside S. This structural fact is unexplained and may be the key to a proof.
+3. Corank >= 2 is untouched.
