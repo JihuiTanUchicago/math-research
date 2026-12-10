@@ -2155,3 +2155,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1772: no new F-entry.
 - Round 1773: no new F-entry.
 - Round 1774: no new F-entry.
+- Round 1775: no new F-entry. Note: the search for a level-2 candidate that is not selected found none in the d = 6 linear family; the reason is structural (R815).

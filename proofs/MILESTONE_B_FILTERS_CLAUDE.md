@@ -21047,3 +21047,21 @@ Open: C1527, C1532 for (5,5) and longer, uniform C1531b, pendants of longer cycl
 1. The disjointness results are computer-assisted case analyses; a structural argument is still missing.
 2. The (5,5) run shows the enumeration does not scale; pruning or a C implementation is needed.
 3. All item 119 results await audit (latest audit run 143).
+
+## 643. Round 1775: every level-2 candidate is selected (R815)
+
+### 643.1 Lemma (proof)
+If w + s lies in R_2 then w + s is a pendant at x (arcs: from x only, by R796 (ii)), selected (M_(w+s+x) has images x, w + s, z), and hits w (B(w + s, w) = w + s); so w is hit twice by S and is not a level-2 node. Hence T2 = L2 = Z_odd(C).
+
+### 643.2 Exact check (r1775_level2cex.py)
+| Quantity | Value |
+|---|---|
+| linear family (d = 6, all conditions, w + s in R_2) | 2^10 = 1024 forms |
+| w + s a selected pendant hitting w | 1024 |
+| w hit twice by S, not in Z_odd | 1024 |
+| tree vector and 1_C + 1_S + 1_Z in left kernel | 1024 / 1024 |
+
+### 643.3 Referee self-criticism
+1. The exact family uses one extra basis vector t; the lemma itself is dimension-free.
+2. C1527 (ii) (row identity at depth 2) is still open.
+3. Depth >= 3 was never observed and is not addressed.

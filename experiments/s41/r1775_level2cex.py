@@ -1,0 +1,205 @@
+"""Round 1775 (R815): search for d = 6 forms in which a level-2 candidate w of a 3-cycle is NOT selected (w + s in R_2), testing C1527 (i).
+Basis e0 = x, e1 = y, e2 = z, e3 = s, e4 = w, e5 = t. Linear constraints on the 90 coefficients of B(e_i, e_j) (i < j):
+ 3-cycle arcs B(x,y) = x, B(y,z) = y, B(z,x) = z; im M_x in span(x,z), im M_y in span(x,y), im M_z in span(y,z);
+ pendant s at x: B(x,s) = x, im M_s in span(s,x); level-2 node w: B(s,w) = s, B(w,x) = B(w,y) = B(w,z) = 0, im M_w in span(w,s);
+ w + s in R_2: im M_(w+s) in span(x, w + s) (it contains x = M_(w+s) x and w + s = M_(w+s) w).
+The affine solution space is sampled; each sample is analysed directly: R_2, arcs, whether C is a 3-cycle, s a selected pendant (s + x not in R_2),
+w a level-2 node, and the left kernel of N against the pendant-tree vector of R791 and the depth-2 vector 1_C + 1_S + 1_Z_odd.
+Usage: python3 r1775_level2cex.py samples seed"""
+import sys
+import random
+
+samples, seed = int(sys.argv[1]), int(sys.argv[2])
+rng = random.Random(seed)
+D = 6
+pairs = [(a, b) for a in range(D) for b in range(a + 1, D)]
+pidx = {p: t for t, p in enumerate(pairs)}
+NV = len(pairs) * D
+
+
+def var(a, b, k):
+    if a > b:
+        a, b = b, a
+    return pidx[(a, b)] * D + k
+
+
+def Bexpr(u, w):
+    out = []
+    for k in range(D):
+        mask = 0; const = 0
+        for a in range(D):
+            if (u >> a) & 1:
+                for b in range(D):
+                    if (w >> b) & 1:
+                        if a == b:
+                            if k == a:
+                                const ^= 1
+                        else:
+                            mask ^= 1 << var(a, b, k)
+        out.append((mask, const))
+    return out
+
+
+x, y, z, s, w, t = 1, 2, 4, 8, 16, 32
+rows = []
+
+
+def eq(u, v, target):
+    for k, (mask, const) in enumerate(Bexpr(u, v)):
+        rows.append((mask, const ^ ((target >> k) & 1)))
+
+
+def image_in(u, span_vecs):
+    ann = [f for f in range(1, 1 << D) if all(bin(f & g).count("1") % 2 == 0 for g in span_vecs)]
+    basis = []; pv = {}
+    for f in ann:
+        g = f
+        while g:
+            h = g.bit_length() - 1
+            if h in pv:
+                g ^= pv[h]
+            else:
+                pv[h] = g; basis.append(f); break
+    for j in range(D):
+        ex = Bexpr(u, 1 << j)
+        for f in basis:
+            mask = 0; const = 0
+            for k in range(D):
+                if (f >> k) & 1:
+                    mask ^= ex[k][0]; const ^= ex[k][1]
+            rows.append((mask, const))
+
+
+eq(x, y, x); eq(y, z, y); eq(z, x, z)
+image_in(x, [x, z]); image_in(y, [x, y]); image_in(z, [y, z])
+eq(x, s, x); image_in(s, [s, x])
+eq(s, w, s); eq(w, x, 0); eq(w, y, 0); eq(w, z, 0); image_in(w, [w, s])
+image_in(w ^ s, [x, w ^ s])
+
+# solve: reduced row echelon
+piv = {}
+for mask, rhs in rows:
+    while mask:
+        h = mask.bit_length() - 1
+        if h in piv:
+            pm, pr = piv[h]; mask ^= pm; rhs ^= pr
+        else:
+            piv[h] = (mask, rhs); break
+    if mask == 0 and rhs:
+        print("system inconsistent"); sys.exit(0)
+# full reduction
+keys = sorted(piv)
+for h in keys:
+    pm, pr = piv[h]
+    for h2 in keys:
+        if h2 != h:
+            m2, r2 = piv[h2]
+            if (m2 >> h) & 1:
+                piv[h2] = (m2 ^ pm, r2 ^ pr)
+free = [v for v in range(NV) if v not in piv]
+print("unknowns %d, rank %d, free %d" % (NV, len(piv), len(free)))
+
+
+ENUM = [0]
+
+
+def sample():
+    val = 0
+    if samples == 0:
+        e = ENUM[0]; ENUM[0] += 1
+        for i, v in enumerate(free):
+            if (e >> i) & 1:
+                val |= 1 << v
+    else:
+        for v in free:
+            if rng.random() < 0.5:
+                val |= 1 << v
+    for h, (pm, pr) in piv.items():
+        bit = pr ^ (bin(pm & val & ~(1 << h)).count("1") & 1)
+        if bit:
+            val |= 1 << h
+    return val
+
+
+def rows_of(val, u):
+    r = [((u >> k) & 1) << k for k in range(D)]
+    for (a, b), tix in pidx.items():
+        for k in range(D):
+            if (val >> (tix * D + k)) & 1:
+                if (u >> a) & 1:
+                    r[k] ^= 1 << b
+                if (u >> b) & 1:
+                    r[k] ^= 1 << a
+    return r
+
+
+def apply(r, v):
+    o = 0
+    for k in range(D):
+        if bin(r[k] & v).count("1") & 1:
+            o |= 1 << k
+    return o
+
+
+def rank(vs):
+    pv = {}; rk = 0
+    for v in vs:
+        while v:
+            h = v.bit_length() - 1
+            if h in pv:
+                v ^= pv[h]
+            else:
+                pv[h] = v; rk += 1; break
+    return rk
+
+
+stats = dict(tot=0, valid=0, cex=0, treeok=0, depth2ok=0, wInZ=0, wInL2=0, hits2=0, otherIsWS=0)
+for it in range(samples if samples else (1 << len(free))):
+    val = sample(); stats["tot"] += 1
+    M = {u: rows_of(val, u) for u in range(1 << D)}
+    R = [u for u in range(1 << D) if rank(M[u]) <= 2]
+    Rs = set(R)
+    if not all(u in Rs for u in (x, y, z, s, w, w ^ s)):
+        continue
+    # selection of s: s + x not in R_2
+    if (s ^ x) in Rs:
+        continue
+    arc = lambda a, b: a != b and apply(M[a], b) == a
+    C = [x, y, z]
+    if sum(arc(c, s) for c in C) != 1 or any(arc(s, c) for c in C):
+        continue
+    stats["valid"] += 1
+    # w: level-2 candidate (arcs from S only from s, no arcs to or from C) and not selected since w + s in R_2
+    if any(arc(c, w) or arc(w, c) for c in C):
+        continue
+    stats["cex"] += 1
+    n = len(R); idx = {u: i for i, u in enumerate(R)}
+    Nr = []
+    for u in R:
+        v = 0
+        for j, q in enumerate(R):
+            if apply(M[u], q) == u:
+                v |= 1 << j
+        Nr.append(v)
+
+    def inleft(vec):
+        acc = 0
+        for u in vec:
+            acc ^= Nr[idx[u]]
+        return acc == 0
+    # pendants of C, selected pendants S, Z_odd
+    P = [u for u in R if u not in C and sum(arc(c, u) for c in C) == 1]
+    S = [u for u in P if (u ^ [c for c in C if arc(c, u)][0]) not in Rs]
+    Z = [u for u in R if u not in C and u not in P and all(apply(M[u], c) == 0 for c in C) and sum(arc(q, u) for q in S) % 2 == 1]
+    # tree rule level 2: candidates with one arc from S, none to C or S; selected iff u + parent not in R_2
+    L2 = [u for u in R if u not in C and u not in S and not any(arc(c, u) or arc(u, c) for c in C) and not any(arc(u, q) for q in S) and sum(arc(q, u) for q in S) == 1]
+    T2 = [u for u in L2 if (u ^ [q for q in S if arc(q, u)][0]) not in Rs]
+    hitters = [q for q in S if arc(q, w)]
+    stats["wInZ"] += (w in Z); stats["wInL2"] += (w in L2); stats["hits2"] += (len(hitters) == 2)
+    stats["otherIsWS"] += any(q == (w ^ s) for q in hitters)
+    stats["treeok"] += inleft(C + S + T2)
+    stats["depth2ok"] += inleft(C + S + Z)
+    if stats["cex"] <= 3:
+        print("  counterexample candidate: n=%d, S=%d, Z_odd=%d (contains w: %s), L2=%d, T2=%d; tree vector in left kernel %s; 1_C+1_S+1_Z in left kernel %s"
+              % (n, len(S), len(Z), w in Z, len(L2), len(T2), inleft(C + S + T2), inleft(C + S + Z)))
+print(stats)
