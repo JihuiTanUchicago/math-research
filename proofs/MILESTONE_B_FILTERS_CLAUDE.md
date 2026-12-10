@@ -20966,3 +20966,21 @@ corank N(B1 + B2) = corank N1 + corank N2: column operations clear the mixed col
 1. C1531c was proposed from data at d <= 6, where direct sums with two cycle types cannot occur; the direct-sum test should have been run at once.
 2. The 4-dimensional summands were sampled (40 with a 4-cycle), not enumerated.
 3. C1532 for a 3-cycle meeting a longer cycle is still open.
+
+## 639. Round 1771: C1518d for symmetric functions (R811)
+
+### 639.1 Theorem (proof)
+Symmetric f of F2-degree D, n >= 6: if C(n,2) >= 2 + (8 D^2 / pi^2) ln(n^3 (k+4)), then abs(Q2) <= D^2 M_adj. Steps: Lucas periodicity (P <= 2D), abs(c2) <= sqrt(P) cos(pi/P)^(N-2), Q2 = c2 (A M_adj + Dj M_disj) <= abs(c2) n^3 (k+2) M_adj / 4.
+
+### 639.2 Checks (r1771_symproof.py)
+| Check | Result |
+|---|---|
+| root-of-unity c2 vs exact Krawtchouk c2 | max error 2.7e-16 (3714 functions) |
+| abs(c2) <= sqrt(P) cos(pi/P)^(N-2) | 3714 / 3714 |
+| cases in the explicit range | 2475, all with abs(Q2) <= D^2 M_adj, worst ratio 3.0e-4 |
+| smallest n in range, D = 1 / 2 / 4 / 8 / 16 | 5 / 9 / 18 / 37 to 39 / 80 to 82 |
+
+### 639.3 Referee self-criticism
+1. The theorem covers only symmetric functions of the edge count, a very special class.
+2. The constants are generous; the range could be improved by keeping sin^2(pi r/P) and the exact Lambda.
+3. The small-n range relies on numerical data (R802).

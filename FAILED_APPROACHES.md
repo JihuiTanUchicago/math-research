@@ -2151,3 +2151,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1768: no new F-entry.
 - Round 1769: no new F-entry. Note: the in-neighbour lemma must exclude the zero vector, which is an in-neighbour of every node; without that exclusion only 100800 of 423360 in-neighbour pairs at d = 4 satisfy u2 = u + v.
 - Round 1770: F390 (C1531c false). Uniformity of cycle lengths within a form fails at d = 7 for the direct sum of a 3-dimensional form with a 3-cycle and a 4-dimensional form with a 4-cycle; the d <= 6 data could not show this because the smallest such sum has dimension 7. Lesson: test structural conjectures against direct sums of small forms.
+- Round 1771: no new F-entry.
