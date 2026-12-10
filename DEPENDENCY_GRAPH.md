@@ -1311,3 +1311,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1792: R832 (repair criterion: one row per cycle, N' invertible iff the pairing matrix with the right kernel is invertible) <- R831, R825
 - Round 1793: R833 (right kernel cycle-local: restriction lemma; C1540 reduced to C1541) <- R832, R831, R807
 - Round 1794: R834 (C1541 (ii) in all data; (i) false, F393) <- R833, R832
+- Round 1795: R835 (C1521, C1523 at t = 2 proved: retarget one node per cycle to its predecessor) <- R834, R833, R832, R831, R826, R806, R797
