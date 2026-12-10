@@ -21808,3 +21808,19 @@ A fibre x admits an odd shift iff the pushforward of 1_S under M_x is odd somewh
 1. The 20160 forms with Phi = 0 are not covered by the linear or the full pair-count test, so a different invariant is needed.
 2. The non-normal test uses random diagonals, so most of its corank-1 cases are degenerate (left-kernel supports of size 1). Still, it shows that the axiom matters.
 3. The coverage table is at d <= 5. At larger d, B(p, s) could vanish more often.
+
+## 669. Round 1801: linear test per fibre (R841)
+
+### 669.1 Lemma
+If M_x s != 0, then the pushforward of 1_S under M_x is odd somewhere.
+
+### 669.2 Data (t = 3)
+| Data | Corank-1 forms | Covered by (a) | s = 0 | Phi = 0 forms covered |
+|---|---|---|---|---|
+| d = 4, all forms | 3146352 | 2994480 | 151872 | 20160 of 20160 |
+| d = 5 | 694 | 676 | 18 | none occur |
+
+### 669.3 Referee self-criticism
+1. The lemma is elementary. The open content is the s = 0 case.
+2. "Some max-rank support fibre is odd" is only observed.
+3. The data do not test corank 2 or higher, where the full (b) matrix of R838 matters.
