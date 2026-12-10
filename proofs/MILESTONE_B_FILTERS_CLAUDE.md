@@ -21065,3 +21065,22 @@ If w + s lies in R_2 then w + s is a pendant at x (arcs: from x only, by R796 (i
 1. The exact family uses one extra basis vector t; the lemma itself is dimension-free.
 2. C1527 (ii) (row identity at depth 2) is still open.
 3. Depth >= 3 was never observed and is not addressed.
+
+## 644. Round 1776: rows of level-2 nodes (R816)
+
+### 644.1 Lemma (proof of the local parts)
+row_w = 0 on C, S, unselected pendants; on w + span(C) only at w (rank-3 argument); further ones have im M_v = span(v, w), hence B(v, C) = 0 and, outside span(w, s2, c2), B(v, S) = 0. So (1_C + 1_S + 1_T2) N = 1_Z3 up to the open case.
+
+### 644.2 Exact family (r1776_row2.py)
+| Quantity | Value |
+|---|---|
+| family size (d = 6) | 2^11 = 2048 |
+| genuine level-2 configurations | 1024 |
+| formula (1_C + 1_S + 1_T2) N = 1_Z3 | 1024 / 1024 |
+| Z3 empty (closure at depth 2) | 1024 / 1024 |
+| further ones of level-2 rows: annihilated / other | 128 / 0 |
+
+### 644.3 Referee self-criticism
+1. The case v in span(w, s2, c2) is not settled by the argument; the family never produces it, but a general proof is missing.
+2. Closure Z3 empty is only observed; level 3 never appears, but no reason is given.
+3. The family has a single extra basis vector; richer families (two extra vectors) could produce level-3 nodes.
