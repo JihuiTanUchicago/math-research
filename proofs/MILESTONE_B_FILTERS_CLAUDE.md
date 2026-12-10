@@ -20984,3 +20984,22 @@ Symmetric f of F2-degree D, n >= 6: if C(n,2) >= 2 + (8 D^2 / pi^2) ln(n^3 (k+4)
 1. The theorem covers only symmetric functions of the edge count, a very special class.
 2. The constants are generous; the range could be improved by keeping sin^2(pi r/P) and the exact Lambda.
 3. The small-n range relies on numerical data (R802).
+
+## 640. Round 1772: C1532 for short cycle pairs by linear algebra (R812)
+
+### 640.1 Method
+Union of two cycles sharing a node spans a B-closed W; arcs and the image conditions im M_p inside span(p, pred p) are linear in the products B(e_i, e_j); every configuration of the union points gives a linear system over F2, solved exactly.
+
+### 640.2 Results (r1772_share.py)
+| (L1, L2) | patterns | patterns with a consistent configuration |
+|---|---|---|
+| (3, 3) | 13 | 0 |
+| (3, 4) | 33 | 0 |
+| (4, 4) | 77 | 0 |
+| (3, 5) | 72 | 0 |
+| (4, 5) | run started | - |
+
+### 640.3 Referee self-criticism
+1. The conditions used are necessary ones; inconsistency is what matters, so the proof is valid, but the method cannot certify existence.
+2. The proof is computer-assisted (exact linear algebra over F2), not a hand argument.
+3. Longer cycle pairs are open; a structural argument via the predecessor relation q2 = q + p would be preferable.
