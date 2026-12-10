@@ -21708,3 +21708,22 @@ All 8 patterns of R_2 meets span(C): the local right kernel is one-dimensional a
 1. The result inherits every PENDING AUDIT dependency of R831 and adds the forced 3-cycle table (R797).
 2. The rule fixes the targets but leaves the node free. Uniqueness or counting of repairs is not addressed.
 3. An empty heredoc was used once this round in a shell command (no effect). The standing rule against heredocs is restated.
+
+## 664. Round 1796: C1500 at t = 2; first data at t = 3 (R836, F394)
+
+### 664.1 C1500 at t = 2
+R835 (repair rule), R773 (witness functions of degree <= rank) and R755 (independence implies the bound) together give |R_2| <= 1 + d + C(d, 2) for every normal form.
+
+### 664.2 t = 3 data (r1796_t3.c)
+| Data | Singular N_3 | corank = nu = tau | Overlapping cycles | Predecessor rule: all / some / no combinations work |
+|---|---|---|---|---|
+| d = 3, all forms | 56 | all 512 | 0 | 56 / 0 / 0 |
+| d = 4, all forms | 3233712 | 16147216 of 16777216 | 871920 | 2088240 / 463680 / 379392 |
+| d = 5 hill climbing | 1500 | 1477 of 1500 | 45 | 1317 / 117 / 21 |
+
+Deviating (corank, nu, tau) at d = 4: (0, 1, 1) 564480; (0, 2, 2) 5040; (1, 2, 2) 60480. At d = 5: (2, 1, 2) 3; (1, 2, 2) 15; (2, 3, 3) 5.
+
+### 664.3 Referee self-criticism
+1. C1500 at t = 2 rests on the whole chain R806 to R835 plus R755 and R773, all PENDING AUDIT.
+2. At t = 3 only the predecessor rule was tested. Other repairs (kernel targets, several fibres per cycle) may still give C1543.
+3. nu and tau are computed over cycles of length <= 8. The exact tau check found no longer cycle, but nu could miss long cycles.
