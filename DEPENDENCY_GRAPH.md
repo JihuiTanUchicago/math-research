@@ -1272,3 +1272,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1753: R793 (C1518d on dense low-degree polynomials, n = 6, 7) <- R792; WRITEUP Section 30 (R784 to R793)
 - Round 1754: R794 (pendant trees on 4- and 5-cycles at d = 6, corank-2 forms) <- R791; Section 622 (item 117 summary)
 - Round 1755: R795 (3-cycle row-sum lemma, proof; depth-0 case of C1525t) <- R787 (i), R788, R791
+- Round 1756: R796 (pendant lemma: im M_u = span(u, c), B(u, pred) = 0, u + c is a pendant at pred(c); pendant walk) <- R795, R787 (i), R789

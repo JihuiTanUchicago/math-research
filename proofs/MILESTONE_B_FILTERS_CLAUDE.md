@@ -20683,3 +20683,20 @@ For a directed 3-cycle C = {x, y, z} on R_2: (a) no w in R_2 receives three arcs
 1. The lemma covers 3-cycles only; 4- and 5-cycles need their own determinant argument.
 2. The pairing u, u + c of unselected pendants is observed, not proved.
 3. The depth-1 identity (C1526) is the real remaining step and is only data.
+
+## 624. Round 1756: the pendant lemma and the pendant walk (R796)
+
+### 624.1 Lemma (proof)
+Pendant u of C at c: im M_u = span(u, c); B(u, pred c) = 0; B(u, succ c) in {0, c}; u + c in R_2 implies u + c is a pendant at pred(c) (B(pred c, u + c) = pred c).
+
+### 624.2 Data (r1756_cosets.c)
+| Run | pendants | (i) (ii) (iii) | cosets (size 1 / 2) | selected per coset | row = coset indicator | selected rows sum to 1_P |
+|---|---|---|---|---|---|---|
+| d = 4, E | 40320 | all | 0 / 20160 | 1 | 20160 / 20160 | 53760 / 53760 |
+| d = 5, H 17471 | 754 | all | 360 / 197 | 1 | 501 / 557 | 3132 / 3132 |
+| d = 6, L 17503 | 856 | all | 452 / 202 | 1 | 591 / 654 | 3186 / 3191 |
+
+### 624.3 Referee self-criticism
+1. The coset-size bound (walk of length at most one step) is observed, not proved.
+2. Row = coset indicator fails for some selected pendants at d = 5, 6, so C1526 needs cancellation across cosets.
+3. R795 contained a mislabelled data column (partner unselected), corrected here.
