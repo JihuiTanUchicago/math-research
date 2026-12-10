@@ -21577,3 +21577,36 @@ For each m >= 4, the single consistent pattern is J = {0, m - 1}, q = p_0 + p_(m
 1. The in-span classification is computational for m <= 8. A hand proof of the single-pattern statement is still missing.
 2. The in-span systems impose no image condition on q. Adding it can only remove consistent systems, so the classification is an upper bound and the argument is safe.
 3. The outside case needs m >= 4 for the hand proof. m = 2, 3 rest on the exhaustive check.
+
+## 659. Round 1791: C1539 and C1538 proved; the left-kernel theorem (R831)
+
+### 659.1 Equations E_k
+For 2 <= k <= m - 1:
+
+([k in T] + [k+1 in T]) p_k + [k-1 in T] p_(k-1) + X_k = 0,
+
+where X_k = B(p_0, p_k), which is 0 unless K minus {0} lies in {k - 1, k}.
+
+### 659.2 Case analysis (m >= 5)
+1. m - 1 not in Z: E_(m-1), E_(m-2), E_(m-3) and the lower equations give T = {0, m-1, m} and K = {0, m-2}.
+2. m - 1 in Z, max K' = m - 1: J = {0}, impossible.
+3. m - 1 in Z, K' = {m - 2}: the same solution as case 1.
+
+### 659.3 Check (r1791_ek.py)
+| m | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|
+| abstract solutions of E_2..E_(m-1) | 4 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+At m = 4 the full linear systems of R830 (b) leave exactly one of the four.
+
+### 659.4 Theorem (unconditional)
+For every normal form:
+- every directed cycle has independent points;
+- distinct cycles are node-disjoint;
+- every pendant-tree vector lies in the left kernel;
+- corank N = nu = tau = number of cycles, and the tree vectors form a basis of the left kernel.
+
+### 659.5 Referee self-criticism
+1. The case analysis rests on the vanishing of non-adjacent products inside the window. This needs every pair of 2-dimensional spans to meet trivially, which uses that 0 and m lie in T. Indices next to 0 and m deserve a line-by-line audit.
+2. Small m (2, 3, 4) rely on exhaustive linear systems, not on a hand proof.
+3. The full theorem chains about fifteen PENDING AUDIT results (R806, R807, R809, R818 to R831). An error anywhere propagates, and the audit should start from R830 and R831.

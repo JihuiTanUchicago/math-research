@@ -2171,3 +2171,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1788: no new F-entry. Note: the hope that a dependency is refuted by the conditions at the dependent node and its neighbours alone fails: 3 dependencies at each L = 6 to 9 need L - 1 of the L node groups (R828).
 - Round 1789: no new F-entry.
 - Round 1790: no new F-entry.
+- Round 1791: no new F-entry.
