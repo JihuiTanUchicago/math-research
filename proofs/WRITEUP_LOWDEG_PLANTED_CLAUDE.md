@@ -693,3 +693,25 @@ and x, y, z are independent with im M_x = span(x, z), im M_y = span(x, y), im M_
 | R802 | Krawtchouk formula and C1518d data | pending |
 | R803 | direct-sum lemma | pending |
 | C1525t, C1527, C1518d | open | open |
+
+## 32. Item 119: cycles of the arc graph, disjointness, direct sums and symmetric second order (rounds 1764-1773; R804-R813) [PA]
+
+32.1 Row sums for all short cycles (R805, R806, R807, R813). For a directed cycle v_1 -> ... -> v_L -> v_1 on R_2, im M_(v_i) = span(v_i, v_(i-1)) (two independent image vectors and rank <= 2), so span(C) is closed under B (R807). If the points are independent and L >= 4, non-neighbour products vanish, and for w = sum over I of v_i with abs(I) >= 2 one has B(w, v_j) = ([j in I] + [j+1 in I]) v_j + [j-1 in I] v_(j-1), which yields three independent image vectors; hence R_2 meets span(C) only in C, every node receives at most one arc from C, no node with an arc from C has an arc back, and the rows of C sum to the indicator of the pendants (R806; L = 4 by hand in R805). Independence holds for L = 3, 4 by hand (R787, R805) and for L <= 8 by solving the linear conditions over all canonical configurations (R813).
+
+32.2 Corank bounds (R808). If the arc graph is acyclic on U then N_U is unitriangular, so corank N <= tau, the feedback vertex number; kernel vectors of the proved types give corank N >= nu when cycles are disjoint. In all data nu = tau = corank.
+
+32.3 Disjointness (R809, R812). Nonzero in-neighbours u, u2 of a node satisfy u2 = u + v; the span of two cycles is closed under B; the resulting linear conditions are inconsistent for every sharing pattern of cycle pairs of lengths (3,3), (3,4), (4,4), (3,5), so such cycles never share a node.
+
+32.4 Direct sums (R810). corank N(B1 + B2) = corank N1 + corank N2 and the cycles of a sum are those of the summands; the sum of a 3-cycle form and a 4-cycle form shows that cycle lengths need not be uniform (F390).
+
+32.5 Symmetric second order (R811). For symmetric f of F2-degree D, Lucas periodicity (period P <= 2D) gives abs(c2) <= sqrt(P) cos(pi/P)^(N-2), and abs(Q2) <= D^2 M_adj whenever C(n,2) >= 2 + (8 D^2/pi^2) ln(n^3 (k+4)).
+
+32.6 Status. Proved: the row-sum lemma for all cycles of length <= 8, corank <= tau, disjointness for short cycle pairs, the direct-sum formula, and C1518d for symmetric f in the stated range. Open: kernel vectors for deep pendant trees (C1527) and for pendants of longer cycles, disjointness of longer cycle pairs, a uniform independence proof, and C1518d in general.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R804 to R807, R813 | cycle structure and row sums | pending |
+| R808 | corank <= tau | pending |
+| R809, R812 | disjointness of short cycles | pending |
+| R810, F390 | direct sums; uniformity false | pending |
+| R811 | symmetric C1518d theorem | pending |

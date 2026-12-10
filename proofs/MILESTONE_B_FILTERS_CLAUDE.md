@@ -21003,3 +21003,21 @@ Union of two cycles sharing a node spans a B-closed W; arcs and the image condit
 1. The conditions used are necessary ones; inconsistency is what matters, so the proof is valid, but the method cannot certify existence.
 2. The proof is computer-assisted (exact linear algebra over F2), not a hand argument.
 3. Longer cycle pairs are open; a structural argument via the predecessor relation q2 = q + p would be preferable.
+
+## 641. Round 1773: independence of cycle points for L <= 8 (R813) and write-up Section 32
+
+### 641.1 Results (r1773_single.py)
+| L | r = 3 | r = 4 | r = 5 | r = 6 | r = 7 |
+|---|---|---|---|---|---|
+| 4 | 5 / 0 | - | - | - | - |
+| 5 | 15 / 0 | 16 / 0 | - | - | - |
+| 6 | 30 / 0 | 175 / 0 | 42 / 0 | - | - |
+| 7 | 30 / 0 | 1605 / 0 | 1225 / 0 | 99 / 0 | - |
+| 8 | (R807) | (R807) | 31005 / 0 | 6769 / 0 | 219 / 0 |
+
+Entries: canonical configurations / consistent systems.
+
+### 641.2 Referee self-criticism
+1. The canonical enumeration relies on greedy basis choice in cycle order; its completeness up to GL is standard but should be stated in the write-up.
+2. L = 8 with r <= 4 relies on the exhaustive d <= 4 data rather than on this program.
+3. A uniform argument for all L is still missing.
