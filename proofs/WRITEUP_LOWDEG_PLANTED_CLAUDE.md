@@ -815,3 +815,48 @@ Moreover, Z(k) = L(k) = T(k), and the tree nodes are linearly independent, so th
 | R827 to R831 | independence of all cycles | pending |
 | R832 | repair criterion | pending |
 | R833 | right-kernel data | pending |
+
+## 35. Item 122: C1500 at t = 2 for every normal form; the t = 3 witness problem (rounds 1795-1803; R835-R843) [PA]
+
+35.1 Repair theorem at t = 2 (R835). For every normal form, the evaluation matrix on R_2 becomes invertible when the following is done for each directed cycle: choose any node x on the cycle and replace its row [M_x y = x] by [M_x y = pred(x)]. This is the shift c = x + pred(x), which lies in im M_x. The proof has three steps.
+- No cycle node lies in the span of another cycle. For cycles of length at least 4 this follows from R806. For 3-cycles the products on the span are forced, and the only candidates x + y, x + z, y + z would form a dependent 3-cycle.
+- The local right-kernel vectors z_C form a basis of the right kernel. For L >= 4, z_C = 1_C + eps 1_0. For L = 3 there are 8 finite patterns, all checked.
+- The pairing matrix of the rule is the identity, so the repair criterion R832 applies.
+
+35.2 C1500 at t = 2 (R836). By R773 and R755, an invertible evaluation matrix of the functions [M_x y = x + c_x] (each of degree <= 2) bounds |R_2| by 1 + d + C(d, 2). So rank dominance holds at t = 2 for every normal form.
+
+35.3 The situation at t = 3. F394: the t = 2 structure fails.
+- corank N_3 differs from nu in both directions.
+- Cycles overlap.
+- The predecessor rule fails in 379392 forms at d = 4.
+
+Even so, the witness form holds with the minimal number of modifications (R837): every singular N_3 at d <= 4, and every one in the d = 5 sample, is repaired by exactly corank N_3 modified witnesses.
+
+35.4 Reduction of the t = 3 repair problem.
+- The k-row lemma (R838): modifying k rows repairs a corank-k matrix iff the left kernel restricted to those rows is invertible and the row changes pair invertibly with the right kernel.
+- In corank 1, a support fibre x works iff the pushforward of the right-kernel support S under y -> M_x y has an odd value (R839).
+- Such a value is certified by a linear test when M_x s != 0, where s = sum of S (R840, R841).
+- It is certified by a quadratic test when M_x Q M_x^T != 0, where Q = sum over S of y y^T (R842).
+- At d = 4, and in all d = 5 samples except one form, some support fibre passes one of these tests (C1546). The exceptional d = 5 form needs two modifications although its corank is 1 (F396), so C1544 and C1545 are false as stated. The witness form C1543 still holds there.
+- The normal-form axiom is essential: without B(v, v) = v the statement fails (F395).
+
+35.5 Data.
+
+| Statement | Data | Result |
+|---|---|---|
+| predecessor rule at t = 2 | d = 4 all forms, d = 5, direct sums | invertible in all 307123 combinations |
+| corank-many repairs at t = 3 | d = 4 all forms, d = 5 | all 3233712 + 1500 singular forms |
+| k-row lemma | 234010560 single modifications at d = 4 | prediction exact |
+| C1545, C1546 | d = 4 all corank-1 forms; d = 5 samples (R843) | true at d = 4; one counterexample at d = 5 (F396) |
+
+35.6 Open problems.
+1. The correct replacement for C1544 and C1545 after F396: a bound on the number of modifications, e.g. corank + 1, or the witness form C1543 itself.
+2. Corank >= 2 at t = 3, where the full pairing matrix is needed.
+3. C1544 for all t.
+4. Audits of the chain R806 to R842.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R835, R836 | t = 2 repair theorem, C1500 at t = 2 | pending |
+| R837 to R842 | t = 3 data and lemmas | pending |
+| F394, F395 | negative results | pending |

@@ -21840,3 +21840,21 @@ The sum over S of l1(M_x y) l2(M_x y) equals (M_x^T l1)^T Q (M_x^T l2). So M_x Q
 1. The existence of a good fibre (C1546) is still only observed.
 2. In s = 0 forms, supp(v) lies inside S. This structural fact is unexplained and may be the key to a proof.
 3. Corank >= 2 is untouched.
+
+## 671. Round 1803: F396 and write-up Section 35 (R843)
+
+### 671.1 Data
+| Data | Corank-1 forms | C1545 | C1546 |
+|---|---|---|---|
+| d = 4, all forms | 3146352 | 3146352 | 3146352 |
+| d = 5, seed 1803 | 415 | 415 | 415 |
+| d = 5, seed 1804 | 371 | 371 | 371 |
+| d = 5, seed 1805 | 668 | 667 | 667 |
+| d = 6 lifts | 26 | 26 | 26 |
+
+Minimum repairs for seed 1805: 1 for 667 forms, 2 for 644 (including the exceptional corank-1 form), 3 for 263. The corank-4 forms (126) are untested.
+
+### 671.2 Referee self-criticism
+1. The counterexample is a single form from hill climbing. Its structure (supports, ranks) should be extracted and stored next round.
+2. The corank-4 forms lie beyond the search bound, so C1543 is not tested on them.
+3. Rounds 1797 to 1802 built a reduction chain toward a statement (C1544) that is false. The lemmas R838 to R842 remain valid, but their target changes.
