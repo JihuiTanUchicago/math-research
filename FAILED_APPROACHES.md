@@ -2174,3 +2174,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1791: no new F-entry.
 - Round 1792: no new F-entry.
 - Round 1793: no new F-entry.
+- Round 1794: F393 (C1541 (i) false). The spans of distinct directed cycles do not meet only in 0: two disjoint 3-cycles in dimension 4 always have intersecting spans (all 3360 pairs at d = 4, all 224 pairs at d = 5, R834). Disjointness of node sets (R826) does not extend to the spans, so the right-kernel vectors of different cycles can interact through shared span vectors.

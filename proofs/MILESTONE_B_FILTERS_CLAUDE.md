@@ -21654,3 +21654,31 @@ If the spans of distinct cycles meet only in 0, predecessor-type repairs give a 
 1. C1541 (i), trivial intersection of the cycle spans, is assumed and not tested here. It should be checked directly next round.
 2. The diagonal reduction uses only the predecessor-type shifts. Kernel-indicator repairs (target 0) can have off-diagonal terms, and the R784 data show they are sometimes used.
 3. The zero node appears in supports at d = 5 but not at d = 4. Its role (parity of the support, row 0) is understood but has not been stated as a lemma.
+
+## 662. Round 1794: C1541 tested (R834, F393); summary of item 121 (rounds 1785 to 1794)
+
+### 662.1 Data
+| Data | Pairs of cycles | Spans meeting | Local right-kernel dimension 1 | Cycles with an odd predecessor-type repair |
+|---|---|---|---|---|
+| d = 4, all forms | 3360 | 3360 | 58800 of 58800 | 58800 |
+| d = 5 hill climbing | 224 | 224 | 4224 of 4224 | 4224 |
+| direct sums 3 + 4 | 4156 | 578 | 6578 of 6578 | 6578 |
+| direct sums 4 + 4 | 6249 | 1538 | 7538 of 7538 | 7538 |
+
+Odd predecessor-type choices per cycle (out of 2L): 3 or 5 for L = 3, 4 for L = 4, 5 for L = 5.
+
+### 662.2 Summary of item 121
+| Result | Content |
+|---|---|
+| R824 | corank = nu = tau in all data |
+| R825 | private cycle nodes; reduction to disjointness |
+| R826 | in-neighbour lemma; disjointness for L <= 8 |
+| R827 to R831 | independence of all cycles (uniform row step, chord lemma, window lemma, E_k analysis); unconditional left-kernel theorem |
+| R832 | repair criterion |
+| R833 | cycle-local right kernel |
+| R834, F393 | local repairs exist; cycle spans overlap |
+
+### 662.3 Referee self-criticism
+1. F393 shows that "node-disjoint" does not mean "span-disjoint". The repair problem therefore keeps a genuinely global component.
+2. The odd-choice counts (exactly L for L = 4, 5) suggest a clean local lemma that has not yet been proved.
+3. pequalnp was rechecked by FETCH_HEAD identity only.

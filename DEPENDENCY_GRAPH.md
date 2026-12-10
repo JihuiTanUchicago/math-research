@@ -1310,3 +1310,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1791: R831 (C1539, C1538 proved; unconditional left-kernel theorem for t = 2: disjoint independent cycles, corank = nu = tau, pendant-tree basis) <- R830, R829, R827, R826, R825, R822, R809, R807, R806
 - Round 1792: R832 (repair criterion: one row per cycle, N' invertible iff the pairing matrix with the right kernel is invertible) <- R831, R825
 - Round 1793: R833 (right kernel cycle-local: restriction lemma; C1540 reduced to C1541) <- R832, R831, R807
+- Round 1794: R834 (C1541 (ii) in all data; (i) false, F393) <- R833, R832
