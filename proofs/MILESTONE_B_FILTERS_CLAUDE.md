@@ -21101,3 +21101,50 @@ row_w = 0 on C, S, unselected pendants; on w + span(C) only at w (rank-3 argumen
 1. The family is sampled, not enumerated (2^13 members).
 2. Depth-3 closure is observed only; the inductive step C1533 for k = 3 is not proved.
 3. The open case of R816 is absent in the family but not excluded by a proof.
+
+## 646. Round 1778: uniform induction step for the pendant tree (R818)
+
+### 646.1 Setting
+T0 = C (a 3-cycle), T1 = S (selected pendants), E(k) = C + T1 + ... + T(k-1). L(k): level-k candidates (one arc from T(k-1), the parent p; no other arcs to or from earlier levels except arcs from T(k-1)). T(k): candidates w with w + p outside R_2. Z(k): points of R_2 outside E(k) and the pendants, annihilated by C, T1, ..., T(k-2), hit an odd number of times by T(k-1). F(k): (1_C + 1_T1 + ... + 1_T(k)) N = 1_Z(k+1).
+
+Hypotheses: (I_k) the nodes of E(k) + T(k) are linearly independent; (N_k) Z(k) and span(E(k)) are disjoint.
+
+### 646.2 Lemma (R818)
+Assume F(k-1), (I_k), (N_k), and Z(k-1) = T(k-1) when k >= 3. Then Z(k) = T(k) and F(k) holds.
+
+Proof.
+1. Parent facts. For p in T(k-1) with parent g: im M_p = span(p, g) (p in R_2 contains p and g = M_p g); B(p, g) = g; B(p, q) = 0 for q in C, T1, ..., T(k-3) (p in Z(k-1)); for another level k-2 node g2, B(p, g2) lies in span(p, g) and span(g2, parent of g2), which meet only in 0 by (I). Nothing else about p is used.
+2. Z(k) is contained in T(k). Let v be in Z(k). By R809 the nonzero in-neighbours of v lie in a pair u, u + v, so an odd count means exactly one in-neighbour p in T(k-1). By (N_k), v is outside span(E(k)), so v has no arc to E(k) (an arc v -> q puts v in im M_q, inside span(E(k))). Hence v is a candidate with parent p, and im M_v = span(v, p). Selection: if v + p lies in R_2, then for k >= 3 it is annihilated by C..T(k-3), hit by g (B(g, v + p) = g) and by no other level k-2 node (step 1), so v + p is in Z(k-1) = T(k-1) and has an arc to v (B(v + p, v) = v + p); then v has two in-neighbours in T(k-1), a contradiction. For k = 2, M_(v+p+g) sends gg to gg, p to g and v to v + p, three independent vectors, so v + p + g is outside R_2 and v + p is a selected pendant (R815).
+3. T(k) is contained in Z(k). A node w of T(k) with parent p and an earlier node q with no arc between them has B(w, q) in span(w, p) and in span(q, parent of q), which meet only in 0 by (I_k).
+4. Rows of w in T(k). (a) For e in span(E(k)), B(w, e) = p if p is in the support of e, else 0 (step 3 and (I_k) for level k-1 nodes other than p); never w. (b) If v = w + e (e nonzero in span(E(k))) is in R_2 with an arc from w, then p is not in the support of e, im M_v = span(w, e), and for every q in E(k), B(e, q) lies in span(E(k)) and in B(w, q) + span(w, e), hence in B(w, q) + span(e). At q = p: B(e, p) is in span(g) (only g and siblings of p with parent g contribute), so p or p + g lies in span(e), i.e. e = p or e = p + g, both excluded. (c) Every other one v of row_w lies outside span(E(k) + w), and im M_v = span(v, w); for q in E(k), B(v, q) lies in span(v, w) and in span(q, parent of q), which meet only in 0. So v is annihilated by all of E(k). (d) A node w2 of T(k) other than w is not annihilated by its parent, so by (c) it carries no one of row_w.
+5. Sum. By F(k-1) the rows of E(k) give 1_Z(k) = 1_T(k). The diagonal ones of the rows of T(k) cancel it, and by step 4 the remaining ones lie at points outside E(k) + T(k), annihilated by E(k), counted with multiplicity: this is 1_Z(k+1). QED.
+
+### 646.3 Exact check (r1778_induct.py, d = 7 family of r1777_level3.py, all 2^13 = 8192 members)
+| Quantity | Checked | Failures |
+|---|---|---|
+| levels k = 2 / k = 3 / k = 4 | 8192 / 4096 / 0 | |
+| nodes of T(2) and T(3) | 16640 | |
+| im M_p = span(p, g) | 16640 | 0 |
+| B(p, g) = g | 16640 | 0 |
+| B(p, q) = 0 on C, T1..T(k-3) and other level k-2 nodes | 16640 | 0 |
+| rank-3 images of w + p + g | 16640 | 0 |
+| candidates with w + p in R_2 | 0 | |
+| row_w zero on span(E) | 16640 | 0 |
+| row_w on w + span(E) only at w | 16640 | 0 |
+| other ones annihilated by E | 16640 | 0 |
+| no one on other nodes of T(k) | 16640 | 0 |
+| Z(k) = L(k) = T(k) | 12288 | 0 |
+| F(k) | 12288 | 0 |
+| (I_k) | 12288 | 0 |
+| global span closure (F391) | 12288 | 8192 members fail |
+
+The 400-member sample with seed 1777 reproduces the 179 depth-3 configurations of R817 with the same zero failure counts.
+
+### 646.4 Consequences
+1. C1533 follows for all k from (I_k) and (N_k) for all k (C1534) by induction from the base k = 2 (R815, R816, now with the open case closed under (I_2)).
+2. The open case of R816 (a one of a level-2 row in span(w, s2, c2)) lies in span(E(2)) or w + span(E(2)) and is excluded by step 4 (a), (b).
+
+### 646.5 Referee self-criticism
+1. (I_k) and (N_k) are hypotheses; independence of many tree nodes in dimension d is a strong statement, and only one linear family is checked.
+2. The family has depth at most 3, so the step k >= 4 is proved only conditionally and never observed.
+3. Step 2 for k >= 3 uses Z(k-1) = T(k-1) from the previous step; the base k = 2 relies on R815, whose rank-3 argument needs gg, g, p, v independent, which again is (I_2).

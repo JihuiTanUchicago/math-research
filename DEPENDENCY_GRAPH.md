@@ -1294,3 +1294,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1775: R815 (C1527 (i) proved: w + s in R_2 forces a second selected pendant hitting w) <- R796, R795, R799
 - Round 1776: R816 (rows of level-2 nodes; depth-2 formula (1_C + 1_S + 1_T2) N = 1_Z3 up to one open case; closure in the exact d = 6 family) <- R815, R798, R799
 - Round 1777: R817 (depth 3 at d = 7; tree rule closes; open case of R816 absent in the family) <- R816, R815, R791
+- Round 1778: R818 (uniform induction step for C1533 under (I_k), (N_k); closes the open case of R816 under (I_2)) <- R817, R816, R815, R809, R799, R798
