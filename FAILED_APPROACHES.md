@@ -2144,3 +2144,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1761: F389 (C1528 false). Singularity of the t = 2 witness matrix is not inherited from a coordinate core: at d = 4, 20988 of 55440 singular forms have every one of the four deleted cores nonsingular (example: coefficients 0:02, 0:03, 0:12, 0:23, 1:01, 1:12, 2:01). The d = 6 evidence of R800 (iii) was an artefact of starting from lifted forms.
 - Round 1762: no new F-entry.
 - Round 1763: no new F-entry.
+- Round 1764: no new F-entry.

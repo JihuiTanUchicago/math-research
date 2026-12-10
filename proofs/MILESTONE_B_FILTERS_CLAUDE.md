@@ -20825,3 +20825,32 @@ For B = B prime + E (E(e, e) = e): R_2 = R prime_2 x {0} union R prime_1 x {1}; 
 1. The d = 4 check uses only the last coordinate; by symmetry of the coefficient enumeration this suffices, but it was not run for all r.
 2. The lemma explains R801 (vi) but says nothing about native singular forms.
 3. Section 31 of the write-up repeats proofs already in the registry; it adds no new mathematics.
+
+## 632. Round 1764: 4-cycles (R804) and item 118 summary
+
+### 632.1 Data (r1764_c4.c)
+| Run | 4-cycles | independent | B(a,c) = B(b,e) = 0 | off-cycle in-degree 0 / 1 / >= 2 | row sum = 1_P, zero on C |
+|---|---|---|---|---|---|
+| d = 4, E | 5040 | 5040 | 5040 | 5040 / 0 / 0 | 5040 |
+| d = 5, H 17471 | 10 | 10 | 10 | 16 / 8 / 0 | 10 |
+| d = 5, H 17501 | 41 | 41 | 41 | 68 / 22 / 0 | 41 |
+| d = 6, L 17501 | 42 | 42 | 42 | 98 / 25 / 0 | 42 |
+
+### 632.2 Item 118 summary (rounds 1755-1764)
+| Result | Content | Audit status |
+|---|---|---|
+| R795 | 3-cycle row-sum lemma (proof) | pending |
+| R796, R797 | pendant lemma, walk lemma (proofs) | pending |
+| R798 | exact depth-1 formula (1_C + 1_S) N = 1_Z_odd(C) (proof) | pending |
+| R799, R800 | level 2 (proof of structure; closure in all data, witnesses outside the tree) | pending |
+| R801, F389 | inheritance of singularity refuted at d = 4 | pending |
+| R802 | Krawtchouk formula; C1518d for symmetric f up to n = 40 | pending |
+| R803 | direct-sum lemma (proof) | pending |
+| R804 | 4-cycle row sums (data) | pending |
+
+Open: C1525t (spanning), C1527, C1529, C1518d, C1521, C1522, C1512b. pequalnp: FETCH_HEAD 4db4bf9, unchanged. Next: item 119 (rounds 1765-1774).
+
+### 632.3 Referee self-criticism
+1. The d = 4 4-cycle forms have no off-cycle node with an arc from the cycle, so (iii) to (v) are only tested at d = 5, 6 on small samples.
+2. Item 118 proved several lemmas but C1500 at t = 2 still needs the spanning statement and depth-2 closure.
+3. All item 118 results await audit; audit run 143 remains the latest.

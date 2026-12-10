@@ -1280,3 +1280,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1761: R801 (C1528 false: 20988 native singular forms at d = 4; zeroing equals deletion) <- R800; F389
 - Round 1762: R802 (Krawtchouk formula for Q2 of symmetric functions; C1518d up to n = 40; sparse tests at n = 8) <- R792, R793
 - Round 1763: R803 (direct-sum lemma: corank N(B prime + 1) = corank N(B prime), via R752) <- R752, R801; WRITEUP Section 31 (R794 to R803)
+- Round 1764: R804 (4-cycles: independent, diagonals vanish, in-degree <= 1, row sum = pendant indicator; data) <- R795; Section 632 (item 118 summary)
