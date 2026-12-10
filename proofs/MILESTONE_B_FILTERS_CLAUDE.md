@@ -20946,3 +20946,23 @@ Acyclic on U implies N_U unitriangular in a topological order, so corank N <= ta
 1. Step (d) uses exhaustive computer data at d <= 4, so (e) is a computer-assisted proof.
 2. C1532 for cycles of length >= 4 is open.
 3. The uniformity C1531c (no form has cycles of two lengths), which would make the 3-cycle case cover all forms with 3-cycles, is still unproved.
+
+## 638. Round 1770: direct sums (R810) and the failure of uniformity (F390)
+
+### 638.1 Lemma (proof)
+corank N(B1 + B2) = corank N1 + corank N2: column operations clear the mixed columns, the mixed block is the identity (R752), and the remaining block is block-triangular after clearing the origin row. Cycles of the sum are cycles of the summands (mixed nodes have only rank-1 nonzero in-neighbours, which have none).
+
+### 638.2 Data (r1770_dirsum.py)
+| Check | Result |
+|---|---|
+| sums tested (3 + 4 and 3 + 3) | 80 |
+| corank additive | 80 / 80 |
+| number of cycles additive | 80 / 80 |
+| cycles pairwise disjoint | 80 / 80 |
+| sums with two cycle lengths | 24 |
+| explicit counterexample to uniformity (d = 7) | 3-cycle and 4-cycle, corank 2 |
+
+### 638.3 Referee self-criticism
+1. C1531c was proposed from data at d <= 6, where direct sums with two cycle types cannot occur; the direct-sum test should have been run at once.
+2. The 4-dimensional summands were sampled (40 with a 4-cycle), not enumerated.
+3. C1532 for a 3-cycle meeting a longer cycle is still open.

@@ -1286,3 +1286,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1767: R807 (span closure; dependent cycles reduce to long spanning cycles in lower dimension; exhaustive d <= 4: C1531 for L <= 5) <- R806, R805
 - Round 1768: R808 (corank <= tau by unitriangular principal minors; tau = nu = corank with disjoint cycles in all data; conditional spanning theorem) <- R772, R794, R795 to R807
 - Round 1769: R809 (in-neighbour lemma u2 = u + v; union-span closure; reduction to d <= 4; C1532 for pairs of 3-cycles) <- R808, R807
+- Round 1770: R810 (direct sums: corank additive, cycles of the summands; F390 uniformity false) <- R803, R752, R808
