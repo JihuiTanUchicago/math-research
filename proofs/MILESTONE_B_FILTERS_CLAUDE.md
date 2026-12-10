@@ -21148,3 +21148,51 @@ The 400-member sample with seed 1777 reproduces the 179 depth-3 configurations o
 1. (I_k) and (N_k) are hypotheses; independence of many tree nodes in dimension d is a strong statement, and only one linear family is checked.
 2. The family has depth at most 3, so the step k >= 4 is proved only conditionally and never observed.
 3. Step 2 for k >= 3 uses Z(k-1) = T(k-1) from the previous step; the base k = 2 relies on R815, whose rank-3 argument needs gg, g, p, v independent, which again is (I_2).
+
+## 647. Round 1779: (N_k) from independence; pairs within a level (R819)
+
+### 647.1 Lemma (N_k)
+Assume the nodes of E(k) are linearly independent (k >= 2). Then Z(k) and span(E(k)) are disjoint.
+
+Proof. Let v be in Z(k) and in span(E(k)), v = sum of a_r r.
+1. By R809, v has exactly one in-neighbour p in T(k-1), so im M_v = span(v, p).
+2. For q in T(k-1), B(v, q) = a_q q + c g_q, where g_q is the parent of q: only q, g_q and siblings of q contribute, by independence and im M_r = span(r, parent of r).
+3. Parity rule. For g in T(k-2) with k >= 3, the g-coefficient of B(v, g) = 0 is a_g + (number of children of g in the support). For k = 2, the pred(c)-component of B(v, c) = 0 gives a_c = 0 on C, and then the same rule holds.
+4. B(v, q) lies in span(v, p). So either the support meets T(k-1) only in p, or v = p + q + c g_q for a single further q, or v is g_q or g_q + p.
+5. Support meets T(k-1) only in p: the parity rule at g (the parent of p) gives a_g = 1, but B(p, v) = p forces a_g = 0.
+6. v = p + q + c g_q with q a sibling of p: then c = 0, and v is hit by both p and q, an even count.
+7. v = p + q + c g_q with q not a sibling: the parity rule at g fails.
+8. v = g_q or g_q + p: excluded in the same way. QED.
+
+### 647.2 Lemma (pairs)
+Under (I) for E(k) and (N_k), w + w0 lies outside span(E(k)) for distinct w, w0 in T(k).
+
+Proof.
+1. Same parent p: B(p, w + w0) = 0. But by R818 step 4 (b), p is in the support of e = w + w0, so B(p, e) = p + (a multiple of g), which is not 0.
+2. Distinct parents p, p0: B(w, w0) = w + p and B(w0, w) = w0 + p0, so w + w0 = p + p0. The parity rule then makes p and p0 siblings with parent g.
+3. The image of M_(w+p) = M_(w0+p0) lies in span(w, p, g) and in span(w0, p0, g), hence in span(w + p, g). So w + p is in R_2 and w is not selected, a contradiction. QED.
+
+### 647.3 Computation
+| Class | Forms | 3-cycles | Max depth | Failures |
+|---|---|---|---|---|
+| d = 4, all 2^24 forms | 16777216 | 53760 | 1 | 0 |
+| d = 5 hill climbing (seed 17501) | 2000 | 2014 | 1 | 0 |
+| d = 6 lifts | 1500 | 4 | 1 | 0 |
+| d = 7, d = 8 lifts | 1500, 900 | 0, 0 | | |
+| direct sums 3 + 4 | 3000 | 6197 | 1 | 0 |
+| direct sums 4 + 4 | 3000 | 7006 | 1 | 0 |
+| planted d = 7 (seed 17) | 3000 | 3000 | 3 | 0 |
+| planted d = 8 (seeds 18, 19) | 1200 | 1200 | 4 | 0 |
+| twin family d = 7 | 300 | 300 | 1 (w + p in R_2 always) | 0 |
+
+Failures are counted over (I_k), (N_k), Z(k) = L(k) = T(k), F(k) and the tree vector in the left kernel.
+
+### 647.4 Consequence
+C1533 is reduced to C1535:
+- (a) C + S is linearly independent;
+- (b) no sum of three or more nodes of one level lies in the span of the earlier tree.
+
+### 647.5 Referee self-criticism
+1. The case analysis of Lemma (N_k) is written for the generic configuration. Coincidences such as g_q equal to the parent of g for k = 3 near the cycle deserve a line-by-line check.
+2. Unplanted classes never reach depth 2, so every depth >= 2 datum comes from planted families.
+3. C1535 (b) for triples is untested by a planted dependent triple; the twin test covers pairs only.
