@@ -20910,3 +20910,22 @@ Consequence: independence, hence the row-sum lemma, for every cycle of length <=
 1. The proof for L = 5 rests on an exhaustive computer search at d = 4 (not a hand proof).
 2. Cycles of length >= 6 have never been observed, so C1531b for L >= 6 is untested beyond samples.
 3. Uniformity of cycle lengths is observed but unexplained.
+
+## 636. Round 1768: sandwich bounds for the corank (R808)
+
+### 636.1 Lemma (proof)
+Acyclic on U implies N_U unitriangular in a topological order, so corank N <= tau (minimum feedback vertex set).
+
+### 636.2 Data (r1768_sandwich.c)
+| Run | singular forms | nu = tau = corank | (nu, tau, corank) = (1,1,1) / (2,2,2) | cycles pairwise disjoint |
+|---|---|---|---|---|
+| d = 3, E | 56 | 56 | 56 / 0 | 56 |
+| d = 4, E | 55440 | 55440 | 52080 / 3360 | 55440 |
+| d = 5, H 17471 | 3000 | 3000 | 2856 / 144 | 3000 |
+| d = 5, H 17501 | 3000 | 3000 | 2825 / 175 | 3000 |
+| d = 6, L 17501 | 4561 | 4561 | 4413 / 148 | 4561 |
+
+### 636.3 Referee self-criticism
+1. C1532 (disjoint cycles) is the crux and is only observed; no structural reason is known yet.
+2. The lower bound still needs kernel vectors for 3-cycles with Z_odd nonempty (depth 2, C1527) and for 4-, 5-cycles with pendants.
+3. Only cycles up to length 8 enter nu; tau, computed by acyclicity, covers all lengths.
