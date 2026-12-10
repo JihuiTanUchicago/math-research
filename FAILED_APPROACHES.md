@@ -2141,3 +2141,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1758: no new F-entry.
 - Round 1759: no new F-entry.
 - Round 1760: no new F-entry. Note: the rank-3 witness for w + s at depth 2 cannot be taken among C, S or the pendants (R800 (ii)); a proof of C1527 (i) using only the tree vectors is impossible.
+- Round 1761: F389 (C1528 false). Singularity of the t = 2 witness matrix is not inherited from a coordinate core: at d = 4, 20988 of 55440 singular forms have every one of the four deleted cores nonsingular (example: coefficients 0:02, 0:03, 0:12, 0:23, 1:01, 1:12, 2:01). The d = 6 evidence of R800 (iii) was an artefact of starting from lifted forms.

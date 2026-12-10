@@ -20771,3 +20771,19 @@ Z_odd(C) = L2; each w in it has exactly one arc from S (three arcs would put fou
 1. The native test (zeroing coefficients touching a coordinate) is a proxy for restriction to a 5-dimensional core; it may undercount native forms.
 2. The native walk is short (300 flips) and starts from lifts, so it explores only a neighbourhood of lifted forms.
 3. C1527 (i) is still open; the data only show that tree vectors cannot prove it.
+
+## 629. Round 1761: inheritance of singularity refuted (R801, F389)
+
+### 629.1 Data (r1761_inherit.c)
+| Run | singular forms | with a singular core | native | zeroing = deletion (pairs) |
+|---|---|---|---|---|
+| d = 3, E | 56 | 0 | 56 | 168 / 168 |
+| d = 4, E | 55440 | 34452 | 20988 | 221760 / 221760 |
+| d = 5, H 17471 / 17481 / 17501 | 3000 each | 3000 / 2994 / 2991 | 0 / 6 / 9 | 45000 / 45000 |
+| d = 5, uniform random (200000, density 50) | 0 | - | - | - |
+| d = 6, walks from lifts | 17276 | 17276 | 0 | 103656 / 103656 |
+
+### 629.2 Referee self-criticism
+1. C1528 was proposed from a biased d = 6 sample; the exhaustive d = 4 check, available all along, refutes it immediately (the same lesson as F387, F388).
+2. The equality of zeroing and deletion is observed, not proved (a direct-sum argument should give it).
+3. Native d = 6 forms remain unsampled; uniform sampling never finds singular forms, so a new search objective is needed.
