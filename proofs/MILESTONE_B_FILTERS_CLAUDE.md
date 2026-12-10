@@ -20809,3 +20809,19 @@ Symmetric f(x) = g(abs(x)): all level-2 coefficients equal c2 = 2^-N sum_m (-1)^
 1. Symmetric functions are a narrow class; the dense non-symmetric case at n >= 8 is tested only on structured subgraph families.
 2. The families do not include all symmetric functions of a given degree at large n (only D <= 4 combinations, square waves, thresholds).
 3. The n = 8 hill climbing is short (60 steps per run).
+
+## 631. Round 1763: direct-sum lemma (R803) and write-up Section 31
+
+### 631.1 Lemma (proof)
+For B = B prime + E (E(e, e) = e): R_2 = R prime_2 x {0} union R prime_1 x {1}; N = [[N prime, *], [0, N prime_1]] after ordering by the new coordinate; column operations clear *, so corank N = corank N prime + corank N prime_1 = corank N prime (N prime_1 invertible by R752).
+
+### 631.2 Data (r1763_dirsum.c)
+| d | forms | t = 1 matrix singular | pairs with equal corank |
+|---|---|---|---|
+| 3 | 512 | 0 | 1536 / 1536 |
+| 4 (r = 3) | 16777216 | 0 | 16777216 / 16777216 (zeroed singular: 1835008) |
+
+### 631.3 Referee self-criticism
+1. The d = 4 check uses only the last coordinate; by symmetry of the coefficient enumeration this suffices, but it was not run for all r.
+2. The lemma explains R801 (vi) but says nothing about native singular forms.
+3. Section 31 of the write-up repeats proofs already in the registry; it adds no new mathematics.

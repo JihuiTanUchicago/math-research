@@ -665,3 +665,31 @@ Lemma (R786 (i), proved). Let N be an n x n matrix over a field with corank r an
 | R788 to R791, F388 | pendant description, pendant rule, pendant trees | pending |
 | R792, R793 | sparse and dense second-order data | pending |
 | C1523, C1525t, C1518d | open conjectures | open |
+
+## 31. Item 118: the left kernel of 3-cycles, inheritance, and the second order at larger n (rounds 1754-1763; R794-R803) [PA]
+
+31.1 Setting and multiplication table. B is a symmetric bilinear map on F2^d with B(v, v) = v; M_x z = B(x, z); R_2 = {x : rank M_x <= 2}; N = ([M_x y = x])_(x, y in R_2); arc x -> y iff y != x and B(x, y) = x. On a directed 3-cycle x -> y -> z -> x the relations B(x, y) = x, B(y, z) = y, B(z, x) = z and idempotence give the table
+B(x, .) : x -> x, y -> x, z -> z;  B(y, .) : x -> x, y -> y, z -> y;  B(z, .) : x -> z, y -> y, z -> z,
+and x, y, z are independent with im M_x = span(x, z), im M_y = span(x, y), im M_z = span(y, z) (R787).
+
+31.2 Row-sum lemma (R795). No w in R_2 receives arcs from all of x, y, z (the determinant a_x a_y a_z + b_x b_y b_z of B(w, x), B(w, y), B(w, z) would be 1, but they lie in im M_w of dimension <= 2); nodes with an arc from C have no arc back (an arc back forces w into span(C), whose non-cycle points receive no arc from C); hence the rows of C sum to 1_P(C), P(C) the pendants.
+
+31.3 Pendants and the walk (R796, R797). For a pendant u at c: im M_u = span(u, c), B(u, pred c) = 0, B(u, succ c) in {0, c}; u + c in R_2 implies u + c is a pendant at pred(c); u + c + pred(c) has rank >= 3; a case check over u + span(C) shows each coset of pendants is a segment of length 1 or 2 with exactly one selected element (u + c(u) not in R_2).
+
+31.4 Exact depth-1 formula (R798) and level 2 (R799). (1_C + 1_S) N = 1_Z_odd(C), where Z_odd(C) consists of the points annihilated by B(., C) hit an odd number of times by S; Z_odd(C) equals the set of level-2 candidates, each hit by exactly one s with im M_w = span(w, s). In all data (R799, R800) every level-2 candidate is selected and (1_C + 1_S + 1_Z_odd(C)) N = 0, but the rank-3 witnesses needed to prove this lie outside the tree.
+
+31.5 Inheritance and direct sums (R801, R803). Singularity is not inherited from coordinate cores (F389: 20988 native singular forms at d = 4), but corank is unchanged by adding an idempotent coordinate (R803: block-triangular form and the invertible t = 1 matrix of R752).
+
+31.6 Second order (R802). For symmetric f(x) = g(abs(x)), all level-2 coefficients equal c2 = 2^-N sum_m (-1)^g(m) [C(N-2, m) - 2 C(N-2, m-1) + C(N-2, m-2)]; the ratio abs(Q2)/(D^2 M_adj) is at most 0.35 for n = 6 to 40 on the tested symmetric families, decreasing with n, while sparse adjacent-pair characters attain 1.
+
+31.7 Status. Proved: R795 to R799 (3-cycle left-kernel vectors through depth 1 and the structure of level 2), R803. Open: depth-2 closure C1527, the spanning statement of C1525t, 4- and 5-cycles, and C1518d in general.
+
+| Item | Content | Audit status |
+|---|---|---|
+| R794 | pendant trees on 4-, 5-cycles and corank-2 forms (data) | pending |
+| R795 to R799 | row-sum, pendant, walk, depth-1, level-2 lemmas (proofs) | pending |
+| R800 | depth-2 closure data | pending |
+| R801, F389 | inheritance refuted | pending |
+| R802 | Krawtchouk formula and C1518d data | pending |
+| R803 | direct-sum lemma | pending |
+| C1525t, C1527, C1518d | open | open |
