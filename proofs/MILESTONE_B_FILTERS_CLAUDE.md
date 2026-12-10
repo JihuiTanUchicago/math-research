@@ -20891,3 +20891,22 @@ Independent L-cycle, L >= 4: B(v_i, v_j) = 0 for non-neighbours; B(w, v_j) = ([j
 1. Independence of the cycle points (C1531) is proved only for L = 3, 4; for L >= 5 it is observed on 4 cycles only.
 2. The uniformity of cycle lengths within a form is an unexplained observation.
 3. Pendants of 4- and longer cycles (depth 1) are not yet analysed.
+
+## 635. Round 1767: span closure and independence of short cycles (R807)
+
+### 635.1 Lemma (proof)
+span(C) is closed under B (products of cycle points lie in im M_(v_i) = span(v_i, v_(i-1))), so B on span(C) is a normal form of dimension dim span(C) in which C is a spanning cycle on R_2.
+
+### 635.2 Exhaustive data (r1767_cyclelens.c)
+| d | forms with cycles | cycles (length 2..8) | lengths present | dependent | products outside span |
+|---|---|---|---|---|---|
+| 3 | 56 | 56 | 3 only | 0 | 0 |
+| 4 | 55440 | 58800 | 3 (50400 forms) or 4 (5040 forms), never both | 0 | 0 |
+| 5, H 17501 / 17471 | 3000 / 3000 | 3175 / 3144 | one length per form | 0 | 0 |
+
+Consequence: independence, hence the row-sum lemma, for every cycle of length <= 5.
+
+### 635.3 Referee self-criticism
+1. The proof for L = 5 rests on an exhaustive computer search at d = 4 (not a hand proof).
+2. Cycles of length >= 6 have never been observed, so C1531b for L >= 6 is untested beyond samples.
+3. Uniformity of cycle lengths is observed but unexplained.

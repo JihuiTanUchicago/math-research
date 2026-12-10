@@ -1283,3 +1283,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1764: R804 (4-cycles: independent, diagonals vanish, in-degree <= 1, row sum = pendant indicator; data) <- R795; Section 632 (item 118 summary)
 - Round 1765: R805 (4-cycle row-sum lemma, proof: independence, images, explicit table, in-degree <= 1, row sum = 1_P(C)) <- R804, R795
 - Round 1766: R806 (row-sum lemma for independent cycles of every length >= 4; all observed cycles shortest and independent) <- R805, R795
+- Round 1767: R807 (span closure; dependent cycles reduce to long spanning cycles in lower dimension; exhaustive d <= 4: C1531 for L <= 5) <- R806, R805
