@@ -1285,3 +1285,4 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1766: no new literature.
 - Round 1767: no new literature.
 - Round 1768: no new literature (feedback vertex sets and cycle packings are standard; the unitriangular argument is elementary).
+- Round 1769: no new literature.

@@ -20929,3 +20929,20 @@ Acyclic on U implies N_U unitriangular in a topological order, so corank N <= ta
 1. C1532 (disjoint cycles) is the crux and is only observed; no structural reason is known yet.
 2. The lower bound still needs kernel vectors for 3-cycles with Z_odd nonempty (depth 2, C1527) and for 4-, 5-cycles with pendants.
 3. Only cycles up to length 8 enter nu; tau, computed by acyclicity, covers all lengths.
+
+## 637. Round 1769: neighbour lemmas and disjointness of 3-cycles (R809)
+
+### 637.1 Lemmas (proof)
+(a) nonzero in-neighbours u, u2 of v satisfy u2 = u + v, so at most two; (b) out-neighbours satisfy B(v, w + w2) = 0; (c) span of two cycles is closed under B; (d) no two cycles sharing a node span <= 4 dimensions (exhaustive d <= 4); (e) two distinct 3-cycles are disjoint.
+
+### 637.2 Data (r1769_inarcs.c)
+| Run | nonzero in-neighbour pairs (u2 = u + v) | nodes with 3 nonzero in-neighbours | out-neighbour pairs (B(v, w + w2) = 0) |
+|---|---|---|---|
+| d = 3, E | 168 (168) | 0 | 840 (840) |
+| d = 4, E | 100800 (100800) | 0 | 846720 (846720) |
+| d = 5, H 17471 | 3655 (3655) | 0 | 38863 (38863) |
+
+### 637.3 Referee self-criticism
+1. Step (d) uses exhaustive computer data at d <= 4, so (e) is a computer-assisted proof.
+2. C1532 for cycles of length >= 4 is open.
+3. The uniformity C1531c (no form has cycles of two lengths), which would make the 3-cycle case cover all forms with 3-cycles, is still unproved.

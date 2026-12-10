@@ -2149,3 +2149,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1766: no new F-entry. Note: the principle R_2 meets span(C) only in C (C1530 as first stated) is false for 3-cycles (points such as x + y + z may lie in R_2); it holds for independent cycles of length >= 4 (R806). The 3-cycle row-sum lemma needs the separate argument of R795.
 - Round 1767: no new F-entry. Note: a direct minimal-relation argument for independence did not close (applying B(v_j, .) to the relation stays inside im M_(v_j) and gives no contradiction by itself); the reduction to lower-dimensional forms (R807) is what works.
 - Round 1768: no new F-entry.
+- Round 1769: no new F-entry. Note: the in-neighbour lemma must exclude the zero vector, which is an in-neighbour of every node; without that exclusion only 100800 of 423360 in-neighbour pairs at d = 4 satisfy u2 = u + v.
