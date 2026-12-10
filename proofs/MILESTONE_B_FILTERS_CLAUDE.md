@@ -21883,3 +21883,22 @@ d = 5, corank 1, left-kernel support {4, 5, 7}, right-kernel support {0, 4, 8, 1
 1. The repair programs used early exit and fixed search bounds, and one program had a working-matrix bug (noted in R844). Counts of "not found" must be read with that in mind.
 2. C1547 rests on hill-climbed samples at d = 5 only.
 3. The general-t step from witness forms to the diagonal lemma has not been revisited since R716.
+
+## 673. Round 1805: the off-support lemma (R845)
+
+### 673.1 Lemma
+1. A change at x2, outside supp(v), keeps v in the left kernel.
+2. If delta2 . rho = 1, the new right-kernel vector is the solution of N z = e_x2 with delta2 . z = 1.
+3. A mixed pair repairs N iff delta2 . rho = 1 and delta1 . rho2 = 1.
+
+### 673.2 Data
+| Data | Singular forms | Corank-1 | F396-type | Mixed pairs checked | Agree |
+|---|---|---|---|---|---|
+| seed 1805 | 1700 | 668 | 1 | 1092 | 1092 |
+| seeds 1806 to 1811 | 10200 | 5009 | 0 | | |
+| d = 6 lifts | 10 | 10 | 0 | | |
+
+### 673.3 Referee self-criticism
+1. Only one F396-type form is known, so the criterion has been tested on one form.
+2. R844 misreported s for that form. The correction is recorded here, and the earlier row is left unchanged.
+3. Corank >= 4 forms remain outside the bounded search in this program (KMAX = 3).

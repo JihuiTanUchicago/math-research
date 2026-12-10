@@ -1321,3 +1321,4 @@ See [R006](proofs/R006_SHARP_FORCING.md), [R007](proofs/R007_LINEAR_HARDNESS.md)
 - Round 1802: R842 (quadratic test; all s = 0 forms covered in the data) <- R841
 - Round 1803: R843 (C1544, C1545, C1546 fail at d = 5, F396; C1543 survives) <- R842, R837
 - Round 1804: R844 (F396 form stored; C1543 on corank-4 forms; C1547 supported) <- R843, R838, R839
+- Round 1805: R845 (off-support lemma: an off-support change moves the right kernel; exact criterion for mixed two-row repairs) <- R844, R838, R839

@@ -2185,3 +2185,4 @@ In R612 (s = 4) the condition for the bit U[a,d] involved only x_a and y_d, whic
 - Round 1802: no new F-entry.
 - Round 1803: F396 (C1544, C1545, C1546 false at t = 3). At d = 5 (hill climbing seed 1805, 1700 singular forms) one form has corank N_3 = 1 but no single modified witness makes N_3 invertible (no left-kernel support fibre admits an odd shift); two modifications suffice. The exhaustive d = 4 truth of C1545 did not extend to d = 5 (lesson F389 applies again: test beyond the exhaustive range).
 - Round 1804: no new F-entry.
+- Round 1805: no new F-entry.
