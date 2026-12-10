@@ -6,7 +6,8 @@ A planted node v with parent p at level j gets: B(p, v) = p, im M_v in span(v, p
 for every planted node q other than p of level at most j - 1 (C counts as level 0) when j >= 2, and for the two other cycle nodes when j = 1.
 The affine solution space is sampled; in every member EVERY directed 3-cycle (planted or not) is analysed with the uniform rule (as in r1779_tree.c):
 (I_k), (N_k), Z(k) = L(k) = T(k), F(k), the tree vector in the left kernel; failures are reported with the level and, for (I) or (N) failures, whether F(k) holds.
-Usage: python3 r1779_planted.py D shapes members seed [twin]
+Usage: python3 r1779_planted.py D shapes members seed [twin or triple]
+Mode triple (D >= 6, round 1780): w1 = e4, w2 = e5 children of the pendant s = e3, and w3 = w1 + w2 + s planted as a third child of s.
 Mode twin (D >= 6): basis e3 = p, e4 = p0 sibling pendants at x, e5 = w child of p, and the twin w0 = w + p + p0 planted as a child of p0;
 tests whether (I_2) can fail through the relation w + w0 = p + p0."""
 import sys
@@ -42,7 +43,7 @@ def Bexpr(u, v):
     return out
 
 
-def solve_shape(par, level, twin=False):
+def solve_shape(par, level, twin=False, triple=False):
     rows = []
 
     def eq(u, v, target):
@@ -90,6 +91,13 @@ def solve_shape(par, level, twin=False):
         eq(p0, w0, p0); image_in(w0, [w0, p0]); eq(w0, pp, 0)
         for c in range(3):
             eq(w0, 1 << c, 0)
+    if triple:
+        # dependent triple: w1 = e4, w2 = e5 children of s = e3, w3 = w1 + w2 + s planted as a further child of s
+        ss, w1, w2 = 1 << 3, 1 << 4, 1 << 5
+        w3 = w1 ^ w2 ^ ss
+        eq(ss, w3, ss); image_in(w3, [w3, ss])
+        for c in range(3):
+            eq(w3, 1 << c, 0)
     piv = {}
     for mask, rhs in rows:
         while mask:
@@ -273,6 +281,28 @@ def analyse(val):
 
 
 TWIN = len(sys.argv) > 5 and sys.argv[5] == "twin"
+TRIPLE = len(sys.argv) > 5 and sys.argv[5] == "triple"
+if TRIPLE:
+    par = {3: 0, 4: 3, 5: 3}; level = {0: 0, 1: 0, 2: 0, 3: 1, 4: 2, 5: 2}
+    sol = solve_shape(par, level, False, True)
+    if sol is None:
+        print("triple system inconsistent")
+    else:
+        piv, free = sol
+        print("triple family: free", len(free))
+        tally = {}
+        for m in range(members):
+            val = sample(piv, free)
+            MM = {u: rows_of(val, u) for u in range(1 << D)}
+            R2 = {u for u in range(1, 1 << D) if rank(MM[u]) <= 2}
+            ss, w1, w2 = 8, 16, 32
+            w3 = w1 ^ w2 ^ ss
+            key = (all(q in R2 for q in (1, 2, 4, ss, w1, w2, w3)), (ss ^ 1) in R2, tuple((w ^ ss) in R2 for w in (w1, w2, w3)))
+            tally[key] = tally.get(key, 0) + 1
+            st["members"] += 1
+            analyse(val)
+        print("triple tally (all in R_2, s + x in R_2, w_i + s in R_2 for i = 1, 2, 3):", sorted(tally.items()))
+    shapes = 0
 for sh in range(shapes):
     if TWIN:
         par = {3: 0, 4: 0, 5: 3}; level = {0: 0, 1: 0, 2: 0, 3: 1, 4: 1, 5: 2}

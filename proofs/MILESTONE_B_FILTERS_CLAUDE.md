@@ -21196,3 +21196,60 @@ C1533 is reduced to C1535:
 1. The case analysis of Lemma (N_k) is written for the generic configuration. Coincidences such as g_q equal to the parent of g for k = 3 near the cycle deserve a line-by-line check.
 2. Unplanted classes never reach depth 2, so every depth >= 2 datum comes from planted families.
 3. C1535 (b) for triples is untested by a planted dependent triple; the twin test covers pairs only.
+
+## 648. Round 1780: C1535 proved, C1533 at every depth (R820)
+
+### 648.1 Independence of the pendant level
+Let W be a set of pendants (one arc from C, none to C) with sum u in span(C), u = a_x x + a_y y + a_z z.
+1. By the pendant lemma (R796), B(u, c) = n_c c, where n_c is the number of members of W at c.
+2. By the cycle structure, B(u, c) = (a_c + a_succ(c)) c + a_pred(c) pred(c).
+3. Comparing, a_pred(c) = 0 for every c, so u = 0.
+4. No single pendant is 0, and no pair sums to 0. For a minimal W with sum 0 and at least 3 members, two members s and s0 are independent modulo span(C). So B(s, s0), which lies in span(s, c_s) and in span(s0, c_s0), lies in span(C).
+5. Then 0 = B(s0, u) = s0 + (an element of span(C)), so s0 lies in span(C). This contradicts step 3.
+
+### 648.2 Larger dependent sets within a level
+Let W be a minimal subset of T(k), with at least 3 members, whose sum u lies in span(E(k)).
+1. Two members w and w0 are independent modulo span(E(k)). So B(w, w0) lies in span(p_w), in span(p_w0) and in span(E(k)).
+2. Hence B(w0, u) = w0 + (an element of span(E(k))).
+3. By R818 step 4 (a), B(w0, u) = a_(p_w0) p_w0, which lies in span(E(k)).
+4. So w0 lies in span(E(k)), contradicting (N_k).
+
+Selection is not used. This matches the data: dependent triples are linearly inconsistent before any selection test.
+
+### 648.3 Induction
+1. E(2) = C + S is independent by 648.1.
+2. If E(k) is independent, then (N_k) holds (R819 (i)).
+3. T(k) is independent modulo span(E(k)): single nodes by (N_k), pairs by R819 (ii), larger sets by 648.2.
+4. So E(k+1) is independent, and R818 gives F(k).
+
+Hence C1533 holds for every directed 3-cycle and every k:
+
+(1_C + 1_S + 1_T2 + ... + 1_Tk) N = 1_Z(k+1)
+
+The tree vector lies in the left kernel once Z(k+1) is empty. In particular, |C + T1 + ... + T(k)| <= d, so |S| <= d - 3 and the depth is at most d - 3.
+
+### 648.4 Edge cases of R819 (i), listed
+For k = 3 (g in S, the parent c_g in C), the terms of B(r, g) with r in the support are:
+
+| r | Term |
+|---|---|
+| g | g |
+| children of g in T2 | g |
+| c_g | c_g |
+| other pendants at c_g | multiples of c_g |
+| other cycle nodes | 0 (pendant lemma) |
+| pendants at other cycle nodes, T2 nodes that are not children of g | 0 (independence of E(3)) |
+
+The parent g_q of q in T(k-1) lies at level k-2, and the parent of g lies at level k-3. So the two never coincide. For k = 2, the pred-component rule of 648.1 replaces the parity rule. No further coincidence is possible in a tree whose levels are disjoint.
+
+### 648.5 Exact checks
+| Test | Systems | Linearly consistent |
+|---|---|---|
+| r1780_triples.py, d = 8: w3 = w1 + w2 + e, parent s, e in span(x, y, z, s) | 16 | 0 |
+| same, parent s2, e in span(x, y, z, s, s2) | 32 | 0 |
+| r1780_pendrel.py, d = 7: s4 = (subset of s1, s2, s3) + e, all parents | 4293 | 0 |
+
+### 648.6 Referee self-criticism
+1. The proof chain rests on R796, R807, R809, R815, R818 and R819, all PENDING AUDIT. An error in any of them propagates.
+2. The statement concerns 3-cycles only. The left-kernel description for 4- and 5-cycles (needed for C1500 at t = 2) is still observational.
+3. The pendant lemma is used for every pendant, not only selected ones. Its hypotheses (one arc from C, none to C) must match the definition of S used in R818.
