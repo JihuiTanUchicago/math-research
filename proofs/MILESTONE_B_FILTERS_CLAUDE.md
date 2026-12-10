@@ -20734,3 +20734,23 @@ Pendant u of C at c: im M_u = span(u, c); B(u, pred c) = 0; B(u, succ c) in {0, 
 1. The formula is exact for 3-cycles; 4- and 5-cycles still need the analogous lemmas.
 2. The next level (points of Z_odd and their own pendants) has not been analysed; the induction is only set up.
 3. The spanning part of C1525t (these vectors span the left kernel) is untouched.
+
+## 627. Round 1759: level 2 of the pendant tree (R799)
+
+### 627.1 Lemma (proof)
+Z_odd(C) = L2; each w in it has exactly one arc from S (three arcs would put four vectors in a space of dimension 2), none to C or S, and im M_w = span(w, s).
+
+### 627.2 Data (r1759_level2.c, d = 6 lifts, 6 runs, 22631 singular forms)
+| Quantity | Value |
+|---|---|
+| cycles with Z_odd(C) nonempty | 21 |
+| level-2 nodes | 25 |
+| Z_odd(C) = L2 = T2 | 21 / 21 |
+| im M_w = span(w, s), B(w, C) = 0 | 25 / 25 |
+| (1_C + 1_S + 1_T2) N = 0 | 21 / 21 |
+| depth-3 cases | 0 |
+
+### 627.3 Referee self-criticism
+1. Only 21 cycles reach depth 2, all from lifts; the closure statements C1527 (i), (ii) rest on little data.
+2. The native d = 6 search (item 118 (c)) was not started this round.
+3. 4- and 5-cycles are still outside the proved part.
