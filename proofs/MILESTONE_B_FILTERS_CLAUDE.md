@@ -21251,6 +21251,42 @@ Consequence: independence, hence the row-sum lemma, for every cycle of length <=
 2. Cycles of length >= 6 have never been observed, so C1531b for L >= 6 is untested beyond samples.
 3. Uniformity of cycle lengths is observed but unexplained.
 
+## Auditor revision (2026-12-11, second AI audit, run 150, second part: Sections 632 to 635, rounds 1764 to 1767)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, second pass of run 150.
+R805 (633), R806 (634) and R807 (635) were checked step by step against the registry rows; the tables of 633.2 and
+634.2 and the exhaustive rows of 635.2 are reproduced by independent programs. One gap in a proof, repaired; the
+statements are unchanged.
+
+K1 (634.1 and R806 (iii), GAP, repaired). The rank argument reads: "take a maximal cyclic run i_s, ..., i_t of I;
+if the run has length >= 2, the vectors for j = i_s - 1, i_t, i_t + 1 are v_(i_s - 1), v_(i_t) + v_(i_t - 1),
+v_(i_t) + eps v_(i_t + 1), independent". Two defects. (a) For abs(I) = L - 1 the complement is one index m and
+i_s - 1 = i_t + 1 = m: only two values of j are named, and they give the two vectors v_m + v_(m-1) and
+v_(m-1) + v_(m-2); the step does not follow (L points of span(C) for each L; confirmed by the auditor script).
+(b) The vector for j = i_s - 1 is v_(i_s - 1) + delta v_(i_s - 2) with delta = [i_s - 2 in I], not v_(i_s - 1).
+Repair. Case abs(I) = L - 1, I = all indices except m: by the formula of (iii), B(w, v_(m+1)) = 0,
+B(w, v_m) = v_m + v_(m-1), B(w, v_(m-1)) = v_(m-1) + v_(m-2), and B(w, v_j) = v_(j-1) for the other L - 3 indices
+j = m + 2, ..., m - 2. These L - 1 nonzero vectors are independent (v_m occurs only in the first; after removing it,
+v_(m-1) occurs only in the second; the others are the distinct basis vectors v_(m+1), ..., v_(m-3), none of them
+v_m or v_(m-1), and v_(m-2) is not among them), so rank M_w = L - 1 >= 3 for L >= 4. Case abs(I) <= L - 2 with a
+run of length >= 2: choose the run so that i_t + 1 != i_s - 1 (true for every run when the complement has two or
+more elements, since then i_s - 1 and i_t + 1 are distinct or the complement would be one index). The three
+vectors v_(i_s - 1) + delta v_(i_s - 2), v_(i_t) + v_(i_t - 1), v_(i_t) + eps v_(i_t + 1) are independent: v_(i_s - 1)
+occurs only in the first (i_s - 1 is not in I and differs from i_t + 1), and v_(i_t - 1) occurs in the second but not
+in the third. The singleton case is correct as written. Hence R_2 meets span(C) exactly in C for every independent
+cycle of length L >= 4, and (iv), (v), (vi) of R806 follow as stated. For L = 4 the statement is also covered by
+the explicit table of 633.2 (R805 (iii)), which is correct.
+
+K2 (635.1, R807 (iii), scope of the search, MINOR). "No normal form of dimension <= 4 has a cycle longer than its
+dimension" was derived from a search of cycle lengths 2 to 8, while a form of dimension 4 has 15 nonzero points. The
+auditor program searches all simple directed cycles without a length bound: d = 3: 56 cycles, all of length 3;
+d = 4: 53760 of length 3 and 5040 of length 4, none longer, none dependent. The statement holds as written. (The
+conclusion for L <= 5 needed only lengths <= 5.)
+
+K3 (remark on R805 (v), R806 (v)). The proof gives more than stated: for an independent cycle of length L >= 4 no
+node of R_2 off C has an arc to C at all (w = B(w, v) lies in im M_v, inside span(C), and R_2 meets span(C) in C),
+whether or not it receives an arc from C.
+
 ## 636. Round 1768: sandwich bounds for the corank (R808)
 
 ### 636.1 Lemma (proof)

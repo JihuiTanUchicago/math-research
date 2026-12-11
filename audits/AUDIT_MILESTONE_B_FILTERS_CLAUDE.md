@@ -6823,3 +6823,41 @@ Tests (S = scratch directory):
 
 Verdict: second AI audit: no gap found in R798, R799, R800 (i), R801 (i), (ii), (vi), R803; two missing lines
 supplied (H1, H2), no statement changed.
+
+
+## Audit pass, run 150, second part (2026-12-11): Sections 632 to 635 (R804 to R807)
+
+Audited commit of the proof file: 10e0184. Scope: Sections 632 to 635 read completely with the registry rows R804
+to R807; proofs of R805 (i) to (vi), R806 (i) to (vi), R807 (i), (ii) checked line by line. NOT audited: author
+programs not read; the d = 5 hill-climbing and d = 6 lift rows of 632.1, 634.2, 635.2 not rerun (R804 d = 5, 6 rows
+are implied by the lemmas R805 to R807 for cycles of length <= 5); "all shortest" and "one length per form" at
+d = 5, 6 not checked (at d = 4 the second is reproduced).
+
+Findings:
+- R805. (i) OK: the five possible relations are all relations among four distinct nonzero vectors; each exclusion
+  recomputed (for e = a + b + c: a, b, c are independent, so span(a, e) meets span(b, c) in span(b + c)). (ii) OK,
+  table recomputed. (iii) table reproduced (11 points, ranks 3 or 4 as in 633.2). (iv), (v), (vi) OK.
+- R806. (i), (ii) OK. (iii): formula OK (verified for L = 4 to 10 on all points of span(C)). GAP in the rank
+  argument (K1): for abs(I) = L - 1 the indices i_s - 1 and i_t + 1 coincide and the proof names two vectors, not
+  three; also the first vector is v_(i_s - 1) + [i_s - 2 in I] v_(i_s - 2). Repaired in the auditor revision (rank
+  L - 1 for abs(I) = L - 1; choice of the three vectors justified otherwise). The statement is true: no point of
+  span(C) off C has rank <= 2, L = 4 to 10. (iv), (v), (vi) OK.
+- R807. (i), (ii) OK (im M_(v_i) = span(v_i, v_(i-1)) needs only v_i != v_(i-1), both nonzero). (iii) MINOR (K2):
+  length bound 8 of the search against 15 points; confirmed without a length bound. Conclusion for L <= 5 OK (a
+  dependent 4-cycle is excluded by R805 (i), a dependent 5-cycle spans dimension <= 4; a 3-cycle is independent).
+- R804. d = 4 row consistent with the run 149 program (5040 4-cycles, zero row sum, no pendants); (i) to (v) are
+  now consequences of R805.
+
+Tests (S = scratch directory):
+- python3 audits/scripts/audit_r1765_r1767_cycles.py: for L = 4, ..., 10: formula failures 0; points with
+  abs(I) >= 2 and rank <= 2: 0; minimal rank 3; rank for abs(I) = L - 1: L - 1; points where the three vectors named
+  in the proof are dependent: L (all with abs(I) = L - 1); row sum on C: zero. L = 4 table: a+c, b+e: two arcs,
+  rank 4; a+b, b+c, c+e, a+e: one arc (from e, a, b, c), rank 3; the four triples: no arc, rank 3; a+b+c+e: no arc,
+  rank 4.
+- gcc -O2 -fopenmp -o S/clen audits/scripts/audit_r1767_cyclelens.c; S/clen 3: forms with a directed cycle 56;
+  cycles 3:56; dependent 0; product outside span(C) 0. S/clen 4 (6 s): forms with a directed cycle 55440; cycles by
+  length 3:53760 4:5040 (no other length, search unbounded); dependent 0; product outside span(C) 0; forms with
+  3-cycles only 50400, with 4-cycles only 5040, with both 0.
+
+Verdict: second AI audit: gap repaired in R806 (iii) (case abs(I) = L - 1); no gap found in R805, R807; statements
+unchanged.
