@@ -21993,6 +21993,52 @@ The row step was enumerated for L = 3 to 14: only t = c_1 with beta = 0 passes.
 2. The uniform proof of independence is still missing. The inconsistency certificates were not extracted, so there is no hint yet towards a general argument.
 3. The theorem is conditional for L >= 9. In unplanted data no cycle longer than 5 occurs, so the condition has not been stress-tested.
 
+## Auditor revision (2026-12-11, second AI audit, run 153: Sections 650 to 655, rounds 1782 to 1787)
+
+No statement above is changed or deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of
+run 153. Sections 650, 653, 654, 655.1 were recomputed by hand (650.3 item 2 before Section 655 was read); no gap
+and no false statement was found. Lines that the text of Section 650 leaves out (the registry row R822 has some of
+them) are recorded here; c = c_0 is the attachment point, L >= 3 unless stated.
+
+T1 (650.2 item 2). Three pendants of one coset would have pairwise differences c_a, c_b, c_a + c_b, each a single
+cycle node by 649.3; impossible by independence unless two of them coincide.
+
+T2 (650.2 item 4, "s + c_s would be a second pendant"). Let s be a pendant at c_0 with s + c_0 in R_2. Then
+B(c_(L-1), s + c_0) = c_(L-1) (arc from c_(L-1)), B(c_0, s + c_0) = 0, B(c_1, s + c_0) = (beta_s + 1) c_0,
+B(c_j, s + c_0) = 0 otherwise, and no product B(s + c_0, c_j) equals s + c_0 because all of them lie in span(C).
+So s + c_0 is a pendant at c_(L-1). Moreover beta_s = 1 is forced: for beta_s = 0 the image of M_(s + c_0) contains
+c_(L-1), c_0 and s + c_0. Hence an unselected pendant always has beta = 1 (20160 of 20160 at d = 4).
+
+T3 (650.3 item 2, converse). If the partner u = s + c_1 of a selected pendant s at c_0 exists (u in R_2), then
+im M_u contains u, B(u, c_2) = c_1 and B(u, c_1) = beta_s c_0 + c_1, so beta_s = 0 and B(s, u) = s: the partner
+always carries a one. Without this line the lemma gives only "at most the partner", and the sum 650.4 needs
+"exactly the partner".
+
+T4 (650.3 item 3, proof; L >= 4). A one of row_s at w outside C and outside s + span(C): w is nonzero and
+im M_w = span(w, s). R_2 meets span(C) only in C and 0 (R806), so w lies outside span(C, s), span(w, s) meets
+span(C) in 0, and every B(w, c_j), which lies in im M_(c_j) inside span(C), is 0. In particular w is not a pendant.
+
+T5 (650.3 item 2, uniform proof). Derived by the auditor before reading Section 655, by the three cases t = c_m,
+t = c_(m-1) + c_m (support of t inside two consecutive indices once some V_j = t) and "all V_j = 0": only t = c_1
+with beta = 0 survives, for every L >= 3 (for L = 3 the case "all V_j = 0" fails at V_0). This agrees with 655.1,
+which is correct as written (steps 1 to 4 checked; the condition t_0 + beta t_1 = 0 is not needed). So the finite
+check r1782_coset.py is no longer part of the proof, as R827 (b) says.
+
+T6 (654.1). Step 2 is not needed: u is an arc endpoint, hence in R_2, and u = q + v lies in span(C); by R806 it is
+a cycle node or 0, against independence.
+
+T7 (653.2, 655.2). The upper bound uses the row of 0 implicitly: N[0][v] = 1 for all v and N[x][0] = 0 for x != 0,
+so 0 is a source and never on a cycle; the unitriangular order of R808 starts with 0.
+
+Independent test (audits/scripts/audit_r1782_r1787_lcycles.c; all simple directed cycles of length 3 to 8): d = 4,
+all 2^24 forms, and random sparse forms at d = 5 (6 x 10^6) and d = 6 (3 x 10^7; 1003 4-cycles, 65 5-cycles, two
+6-cycles). For L >= 4 the two samples together have 909 pendants, 489 selected, 420 cosets of size 2 and 69 of
+size 1. No failure of: independence,
+R_2 meets span(C) only in C (L >= 4), unique nonzero in-neighbour (L >= 4), coset lemma, row lemma (ones of selected
+rows: diagonal, partner, annihilated by C, nothing else), F(1) with the literal Z(2), tree vector in the left
+kernel, disjointness of cycles, no node of another cycle in a tree, corank N = number of cycles. Not covered by
+this test: trees of depth >= 2 on cycles of length >= 4 (none in the samples), cycles of length 7, 8.
+
 ## 656. Round 1788: dependent cycles of corank two; certificates (R828)
 
 ### 656.1 Corank two

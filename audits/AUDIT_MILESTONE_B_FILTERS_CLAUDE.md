@@ -7006,3 +7006,52 @@ Tests (S = scratch directory; gcc -O2 -fopenmp -o S/tree audits/scripts/audit_r1
 Verdict: second AI audit: gap repaired in R820 (c) (lemma P1); R820 (a) false as stated for unselected pendants,
 true for S (annotated); R819 (i) at k = 2 and R820 (a): the author's repair R821 confirmed independently; no gap
 found in R815, R818, R819 (ii), R820 (b), R821 (a) to (d).
+
+## Audit pass, run 153 (2026-12-11): Sections 650 to 655 (R822 to R827)
+
+Audited commit of the proof file: 10e0184 (last research commit; later commits are auditor commits). Scope: Sections
+650 to 655 read completely with the registry rows R822 to R827. Recomputed by hand: 650.2 items 1 to 4, 650.3 items
+1 to 3 (item 2 by a uniform case analysis before Section 655 was read), 650.4, 653.1, 653.2, 654.1, 654.2, 655.1.
+Cited results reread as statements: R806, R808, R809 (a), R813, R821 (a), (b) (all audited in runs 150 to 152).
+NOT audited: author programs r1782 to r1787 not read and not rerun; planted families (650.5 last row, 651.1 last
+row, 654.4 last row); hill-climbing and direct-sum data rows; R827 (c) / 655.3 (corank-one dependencies, L = 6 to
+12) not reproduced; write-up Section 33 not read; steps k >= 2 of the tree on cycles of length >= 4 are covered
+only by the hand check of run 152 (no such tree in the auditor samples).
+
+Findings by result:
+- R822 (650). OK, no gap. (a) Coset lemma: item 2 holds by T1 (differences c_a, c_b, c_a + c_b); item 3 recomputed
+  (M_(u + c_0 + c_(L-1)): c_0 -> c_(L-1), c_(L-2) -> c_(L-2), u -> u + c_0, using B(c_(L-1), u) = 0, which follows
+  from u + c_0 being a pendant at c_(L-1); needs L >= 4); item 4: the claim "s + c_s is a second pendant" verified
+  (T2), with the by-product beta = 1 for every unselected pendant. (b) Row lemma: item 1 OK; item 2: necessary
+  conditions correct (im M_w = span(s, t), V_j in {0, t}); the finite check replaced by a uniform argument (T5 =
+  the author's 655.1); MINOR: the converse (partner present implies a one) is not in the text (T3); item 3: proof
+  missing in Section 650, present in the registry row, correct (T4). (c) Sum OK: unselected pendants are exactly
+  the partners (coset lemma), points annihilated by C are neither pendants nor in S, so the remaining ones give
+  1_Z(2) with the literal definition of Z(2).
+- R823, R824 (651, 652). Data. The d = 4 rows reproduced (55440 singular forms, coranks 52080 / 3360, cycles
+  53760 / 5040, corank = number of cycles = rank of tree vectors in every form). Other rows not rerun. Auditor
+  samples at d = 5, 6: corank = number of cycles in all 49309 cyclic forms (1540 of corank 2).
+- R825 (653). OK. Lemma: q != p in both cases (k = 1 by disjointness, k >= 2 by minimality); R809 (a) gives
+  q = p + c; every tree node is selected with respect to its parent. Theorem: private nodes give independence;
+  tau <= number of cycles = nu <= tau; corank <= tau by R808 (T7 on the origin).
+- R826 (654). OK. 654.1 step 2 superfluous (T6). 654.2: backward walk argument correct for simple cycles; there are
+  no 2-cycles (x -> y -> x gives x = y). The 3-cycle case rests on R809 (e), computer-assisted.
+- R827 (a) (655.1). OK, steps 1 to 4 checked for every L >= 4 (step 1 uses t_2 = 0, which needs L >= 4; step 4
+  uses V_3, which exists for L >= 4). (b) OK as an implication. (c) not reproduced.
+
+Tests (S = scratch directory; gcc -O2 -fopenmp -o S/lc audits/scripts/audit_r1782_r1787_lcycles.c):
+- S/lc ex 3 (0 s): 56 3-cycles, no pendants, corank 1.
+- S/lc ex 4 (4 s): cyclic forms 55440 (corank 1: 52080, corank 2: 3360); cycles 53760 (L = 3), 5040 (L = 4);
+  no shared node; cycle nodes with a second nonzero in-neighbour: 80640 of 161280 (L = 3), 0 of 20160 (L = 4);
+  L = 3: pendants 40320, beta = 1: 20160, selected 20160 (beta = 1: 0), cosets 0 / 20160, row ones 20160 diagonal,
+  20160 partner, 0 annihilated, 0 other; L = 4: no pendants; all failure counters 0. Equal to the rows of 650.5,
+  651.1, 652.1, 654.4.
+- S/lc rnd 5 153 6000000 120 (6 s): cyclic forms 17177 (corank 2: 705); cycles 17161 / 692 / 29 (L = 3 / 4 / 5);
+  L = 4: pendants 294, selected 147, cosets 0 / 147, row ones 147 / 147 / 0 / 0; all failure counters 0.
+- S/lc rnd 6 153 30000000 70 (65 s): cyclic forms 32132 (corank 2: 835); cycles 31897 / 1003 / 65 / 2
+  (L = 3 / 4 / 5 / 6); L = 4: pendants 593 (beta = 1: 285), selected 331 (beta = 1: 23), cosets 69 / 262, row ones
+  331 / 262 / 26 / 0; L = 5: pendants 22, selected 11, cosets 0 / 11, row ones 11 / 11 / 0 / 0; L = 3: 60 trees of
+  depth 2; all failure counters 0 (dependent cycles, R_2 in span(C) for L >= 4, second in-neighbour for L >= 4,
+  coset lemma, row lemma, F(1), tree rule, parent rule, foreign cycle nodes in a tree, corank != number of cycles).
+
+Verdict: second AI audit: no gap found in R822, R825, R826, R827 (a), (b); R823, R824: d = 4 rows reproduced.
