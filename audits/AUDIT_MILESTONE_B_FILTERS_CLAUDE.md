@@ -6507,3 +6507,69 @@ Tests run.
 
 Verdict: second AI audit: no gap found in R763, R764, R766 (scope above), R767, R768; R767 sharpened to an equality
 (auditor lemma B2); R765: unconverged maxima and one false sentence corrected (B3).
+
+
+## Audit pass, run 147 (2026-12-11): Sections 597 to 602 (R769 to R774)
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 2e947bb (last research commit 10e0184), Sections 597
+to 602, with the registry rows R769 to R774 (the statements and proofs are in THEOREM_REGISTRY.md). Conventions
+checked against R752, R755, R767, R768: B(x,z) = x o z + A(x,z), A_k alternating, M_x z = B(x,z), R_2 = {x : rank
+M_x <= 2} contains 0, N_2 = abs(R_2), L = dim of the sum of the row spaces over R_2, Q = dim span of the wedges,
+def = #rank-2 - Q, exc = L - #rank-1. Scope: all proofs read line by line; all exhaustive rows (d = 3, 4)
+recomputed by a program written for this pass; hill-climbing rows rerun with the author programs where the
+arguments could be guessed; the author programs r1730 to r1733 were not read or run.
+
+R769 (dichotomy C1519b). OK. d = 3: 392 forms with def > 0, none with L < d; d = 4: 493528 with def > 0, none
+with L < d (L takes only the values 0, 1, 2, 4 at d = 4: 4869648, 95040, 5201280, 6611248 forms); min(exc - def)
+over def > 0 is 0; C1519 has no violation. The d = 5, 6 rows are reproduced exactly by r1729_dichotomy_hc.c with
+"5 300 1500 1" (450300, 73272, 36823, best 2) and "6 40 800 2" (32040, 3927, 3498, best 2); the seeds are not
+recorded in the section. MINOR (self-criticism 1): the violators are not described. Revision C1 gives an explicit
+family and a verified example with L = 2, def = 2, exc = 2, and the reason the family cannot violate at d <= 4.
+
+R770 (capacity lemma). OK. M_x is linear in x, so W_V is a subspace; R_x inside V gives V^perp inside ker M_x;
+x in W_V cap V^perp, x != 0 contradicts M_x x = x. dim W_V + dim V^perp <= d. The load of a plane is
+abs(W_V) - 1, hence 0, 1 or 3. Recomputed over ALL 2-planes (7 at d = 3, 35 at d = 4), not only the row planes:
+histograms of the maximal load 8 / 336 / 168 and 4869648 / 11837568 / 70000; no load outside {0, 1, 3}; no
+rank-1 line collision. In the d = 5, 6 samples (155 and 651 planes) again only loads 0, 1, 3.
+
+R771. OK. (i) R_t minus 0 is inside W_V for V = the sum of the row spaces, so N_t <= 2^(L_t). (ii) B symmetric
+(x o z is symmetric and an alternating matrix over F2 is symmetric), so B(x,y) lies in both images. Checked on all
+pairs x < y of nonzero vectors (not only R_2) in every form at d = 3, 4 and in every sampled form at d = 5, 6: 0
+violations. (iii) F380 is a correct remark about the abstract capacity condition.
+
+R772. OK. (i) unit diagonal from B(x,x) = x; opposite arcs would give x = B(x,y) = B(y,x) = y; acyclic implies
+unitriangular. x = 0 is a source (B(0,y) = 0) with no incoming arc, so including it changes neither the cycles nor
+the rank deficiency. (ii) 56 / 56 and 55440 / 55440 reproduced, no singular N without a cycle, no opposite arcs.
+(iii) 10080 dependent at d = 4, all with singular N (trivially: revision C2); 45360 singular with independent f_x.
+The converse "cyclic implies singular" is data; extended to d = 5, 6 in revision C4.
+
+R773. OK. f_x^c is a function of M_x z, so its degree is at most rank M_x (R755 (i)); an invertible evaluation
+matrix on R_2 gives independence and N_2 <= 1 + d + C(d,2). Minimal number of modified witnesses recomputed (all
+w in im M_x, w != x, for one, two, three fibres): d = 3: 56 with one; d = 4: 52080 with one, 3360 with two.
+
+R774. Data only. d = 6 row reproduced ("6 200 800 200 1": 0 collected). MINOR: the arguments of the d = 5 row are
+not recorded and the split 73 / 127 was not reproduced (200 / 0 and 163 / 37 with two guesses). MINOR, corrected
+in revision C3: cyclic forms at d = 6 exist trivially (direct sums with a cyclic d = 3 form), so "C1521 untested at
+d = 6" was avoidable; tested now, no form needs three modifications; the comparison "more often than at d = 4" is
+an artifact of the corank objective.
+
+Tests run (S = scratch directory).
+- gcc -O2 -fopenmp -o S/arcs audits/scripts/audit_r1729_r1734_arcs.c
+- S/arcs ex 3 (0 s), S/arcs ex 4 (6 s on 2 threads): every number of 597.1 (rows d = 3, 4), 598.2, 599.2, 600.2,
+  601.1 as quoted above; "N_2 > 2^L: 0; image lemma violations 0; N_2 > binomial: 0".
+- S/arcs l2 147 200000: def > 0 in all, L = 2 in 96373, L = 5 in 103627, C1519 violations 0, cyclic 347 (all
+  singular, all repaired with one).
+- S/arcs rnd 5 147 1000000 p, p = 100, 250, 500: cyclic 3252, 333, 2; singular exactly these; repaired with one
+  3116, 326, 2, with two 136, 7, 0; C1519b violations 1256, 253, 3 (min L 2); C1519 violations 0.
+- S/arcs ext 147 2000000 (random extensions to d = 5 of 40000 cyclic d = 4 forms): cyclic 29720 = singular;
+  repaired with one 28303, with two 1417.
+- S/arcs sum 6 147 1000000 q, q = 0, 20, 60, 150: cyclic 1000000, 333564, 37288, 309, singular exactly these;
+  repaired with one 939836, 316920, 36017, 307, with two 60164, 16644, 1271, 2, never three; C1519 violations 0;
+  loads only 0, 1, 3. S/arcs sum 5 147 1000000 q, q = 20, 100: cyclic 546417, 53661; with two 10571, 2436.
+- python3 audits/scripts/audit_r1729_witness.py: "R_2 = [0, 1, 2, 3] ranks [0, 2, 2, 2]; L = 2; row spaces
+  [[2, 3], [1, 3], [1, 2, 3]]; ranks of M_x, x not in R_2: min 3".
+- experiments/s41: r1729_dichotomy_hc 5 300 1500 1; 6 40 800 2; r1734_modwit5 6 200 800 200 1 and four guesses
+  at d = 5.
+
+Verdict: second AI audit: no gap found in R769 to R774; four additions (revision C1 to C4 before Section 603 of the
+proof file), no statement withdrawn except the comparison sentence of R774 (artifact).

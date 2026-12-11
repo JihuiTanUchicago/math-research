@@ -20356,6 +20356,50 @@ Open: C1521 (d >= 5), C1518b, C1512b. Next: item 116 (rounds 1735-1744).
 3. Item 115 results all await audit; audit run 143 is the latest.
 
 
+## Auditor revision (2026-12-11, second AI audit, run 147: Sections 597 to 602, rounds 1729 to 1734)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 147.
+No GAP and no ERROR in the proofs of R770, R771 (i) (ii), R772 (i), R773; every exhaustive count of Sections 597 to
+601 is reproduced by an independent program (audits/scripts/audit_r1729_r1734_arcs.c). Four additions:
+
+C1 (Section 597.2 item 1, the violators of C1519b are explicit). Let d >= 5 and take a normal form with
+B(e_i, e_j) = 0 for i in {1, 2}, j >= 3, and B(e_1, e_2) = c with c_k = 1 for some k >= 3. Then M_(e_1) has columns
+e_1, c, 0, ..., 0, M_(e_2) has columns c, e_2, 0, ..., 0 and M_(e_1 + e_2) has columns e_1 + c, e_2 + c, 0, ..., 0;
+all three have rank 2 and row space <e_1, e_2>, so they contribute one wedge: def >= 2. For x in <e_3, ..., e_d> the
+columns 1, 2 of M_x vanish, so rank M_x <= d - 2: at d <= 4 these fibres are in R_2 and push L up to d (which is why
+the family gives no violation there), while at d >= 5 they can all have rank >= 3. Example at d = 5 (values of
+B(e_i, e_j) as bit masks, bit k - 1 = coordinate k): B(e_1, e_2) = 31, B(e_3, e_4) = 31, B(e_3, e_5) = 15,
+B(e_4, e_5) = 6, all other mixed values 0: R_2 = {0, e_1, e_2, e_1 + e_2}, three rank-2 fibres with row plane
+<e_1, e_2>, every other fibre of rank >= 3, so L = 2, Q = 1, def = 2, exc = 2 (slack 0 in C1519). Checked by
+audits/scripts/audit_r1729_witness.py, which shares no code with the C program. In 200000 random forms of this
+family 96373 have L = 2 and the rest L = 5; C1519 has no violation.
+
+C2 (Section 600.3 item 2 is not an assumption). If the functions f_x, x in R_2, are dependent on F2^d, the same
+relation holds between the rows of N (restriction to the points of R_2), so N is singular: the R755 dependent forms
+are among the singular ones for a trivial reason. Form by form at d = 4: 10080 dependent, all with singular N;
+55440 - 10080 = 45360 singular with independent f_x.
+
+C3 (Section 602 and R774, cyclic forms at d = 6 exist and C1521 was testable there). If B_1 is a cyclic form of
+dimension 3 and B_2 any normal form of dimension 3, the direct sum B_1 + B_2 is a normal form of dimension 6, the
+fibres (x, 0) with x in R_2(B_1) are in R_2 and carry the arcs of B_1, so the direct sum is cyclic. The author
+search (r1734_modwit5.c 6 200 800 200 1 reproduces "0 collected") simply does not reach them. On 10^6 such direct
+sums and 3 x 10^6 perturbations of them (mixing probability 2, 6, 15 percent), 371161 cyclic forms in the perturbed
+runs: every cyclic form is repaired with one or two modified witnesses, never three. So C1521 holds on all tested
+cyclic forms at d = 6 as well. The sentence of R774 "at d = 5 two modifications are needed more often than at
+d = 4 (127 of 200 against 3360 of 55440)" compares a corank-maximizing sample with a census and is an artifact of
+the objective: the split 73 / 127 is not reproduced by the recorded information (arguments not recorded;
+"5 200 800 200 1" gives 200 / 0, "5 200 1500 200 1" gives 163 / 37), and in samples not driven by the corank the
+proportion of forms needing two modifications is 4 to 5 percent at d = 5 (136 of 3252 random sparse cyclic forms;
+1417 of 29720 extensions of cyclic d = 4 forms) against 6.1 percent at d = 4.
+
+C4 (Section 600.3 item 1, more data for "cyclic iff singular"). In all d = 5 and d = 6 samples of this run
+(633732 cyclic forms at d = 5 and 1371161 at d = 6, of which 10^6 are the pure direct sums of C3; exact runs in
+the audit file) N is singular whenever
+the arc graph has a directed cycle, and never singular otherwise; no opposite arcs. This is still data: an abstract
+digraph without opposite arcs can be cyclic with an invertible matrix (4-cycle 1 -> 2 -> 3 -> 4 -> 1 with the chord
+1 -> 3: three permutations contribute, the determinant is 1 over F2), so the statement must use the form. The later
+Sections 615, 623, 633, 634 (row sums on cycles) address it and are not audited yet.
+
 ## 603. Round 1735: structure of cyclic forms and single repairs (R775), F382
 
 ### 603.1 Data (r1735_rule.c)
