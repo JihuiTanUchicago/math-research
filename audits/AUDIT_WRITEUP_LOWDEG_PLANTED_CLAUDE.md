@@ -93,3 +93,56 @@ C6 SPLIT-PIVOT at q1 = q2 = p: q' = 0.1565, 1 - q'^2/2 = 0.98775, direction dens
 - For a later pass: Sections 10 to 12 (sources 409 to 438); whether Section 10.4 and later sections (13
   onward) still quote the chain through C1429; whether the registry row R586 states the reduction with
   C1429.
+
+## Pass 3 (Sections 10 to 12), 2026-12-11 (second AI audit, run 162; checklist row 26c-43)
+
+- Audited blob: c0dbbdf975 (before the auditor notes of this run); HEAD 12764f4. Scope: Sections 10, 11, 12
+  (lines 230 to 287), read completely; each statement compared with its source (Sections 410 to 438 of
+  MILESTONE_B_FILTERS_CLAUDE.md, lines 14971 to 16037, read completely with the auditor notes of runs 121 to
+  125). Proofs of the sources were not redone except the checks E1 to E8. Sections 13 to 35 NOT audited.
+- Findings by subsection:
+
+| Part | Check | Finding |
+|---|---|---|
+| 10.1 | Identity Lambda_rho = E lambda^|w|, BIAS-COMPARE formula, INVERSE-COMPARE, C1429-FULL against 410, 418. Exact test E2. L undefined in the file; BIAS-COMPARE superseded by the trivial left inequality. | OK, MINOR (annotated) |
+| 10.2 DIRECT-NULL | Markov after COUPLING-D; null only. | OK |
+| 10.3 | PIVOT-SUM 'w.h.p.' needs r >= C R/q^2. PIVOT-BIAS displayed without the author's amendment 420.1 (2^(-s), c in V): proved only without pivot-pivot quadratic terms; unamended inequality not refuted (4000 random exact cases at q = 1, scratch script, not kept). 'Rank-weight cubics settled' only in the repaired form of run 122 (E5). PIVOT-KL-TRI / RAINBOW vacuous for dense cubics; RAINBOW-BOX is the usable form. | MINOR (annotated) |
+| 10.4 | (a) C1436 false as stated (run 122), C1436' to be read. (b) 'equivalent forms' unproved. (c) 'Each form, with LOW-R3, PIVOT-BIAS (planted) and LOCAL, gives the cubic case of C1373': the forms are null statements; planted half follows only for r3(P) > R + 2 C(k,2) (E7), LOW-R3 only for r3 = O(log n); middle regime uncovered (author's own Remark in 395.4). | GAP, OPEN as stated (new) |
+| 11 preamble | N = n^(1+o(1)) should be C(n,2). | MINOR (annotated) |
+| 11.1 | R599, R601, R602, R600 against 421 to 424 and their notes. | OK |
+| 11.2 | R600, R603 (arithmetic E8), R604 against 422, 425, 426. | OK |
+| 11.3 | F300 with the repair of run 123; F301 read. | OK (reading note) |
+| 11.4 | 'C1441 implies the cubic case of C1373': planted half missing (runs 123, 124; not carried). | GAP, OPEN as stated (known in the source) |
+| 11.5 | CYCLE-FLAT reduction, R606 statement. | OK |
+| 12.1 | Formula of F against 427.2. | OK |
+| 12.2 | Both halves; registry row R607 still has the uncorrected constants. | OK |
+| 12.3 | Block formula; conditioning and the hypothesis ad in S made explicit (E6); per-row statement true unconditionally. | MINOR (annotated) |
+| 12.4 | EXP-MOMENT: 'live' = 'ad in S' (E4 exact); quantifiers of C1449, C1451; 0.7902. | MINOR (annotated) |
+| 12.5 | Trace cubic r = (qN/3)^(1/2) (E8); code cubic rate restriction. | MINOR (annotated) |
+| 12.6 | Planted transfer; unequal part sizes; k <= m/2. | OK |
+
+- Tests: `python3 audits/scripts/audit_writeup_lowdeg_s10_s12.py` (under 1 s):
+```
+E1 q' = 0.1565, 1 - q'^2/2 = 0.98775, kappa1 = 0.00889 (text 0.00889)
+   lambda2 = 0.97854, t = ln 2/ln(1/lambda2) = 31.95; q^3/4 = 0.00496; log2(2(1-p)) = 0.7902
+E2 identity rank form = weight form: OK on 120 cases; max(Lambda_1/2 - Lambda_rho) = 0.00e+00, max(Lambda_rho - Lambda_1/2^kappa) = 0.00e+00 (both must be <= 0)
+E3 WEIGHT-AVERAGE on all 67 subspaces of F2^4: largest ratio 1.000000 (must be <= 1)
+E4 EXP-MOMENT with the indicator over all ad in S: equality in 12 of 12 instances (m = 2, all u, all x, y)
+E6 blocks (a, d) with ad outside S: nonzero entries found: 0 (must be 0)
+E5 hub example m =   10: E lambda^|A2| = 0.9646 >= q = 0.2707, while exp(-gamma q^2 E|A2|/4) = 9.645e-01
+E5 hub example m =  100: E lambda^|A2| = 0.7144 >= q = 0.2707, while exp(-gamma q^2 E|A2|/4) = 6.966e-01
+E5 hub example m = 1000: E lambda^|A2| = 0.2757 >= q = 0.2707, while exp(-gamma q^2 E|A2|/4) = 2.690e-02
+E7 P = (x_w + 1) dP/dx_w + P_(w=1): 200 of 200 random polynomials of degree <= 3
+E8 CODEGREE-INDUCED: rho m - rho^2 X2 - rho^3 X3 >= (5/18) sqrt(m/D2) - 1/3 at the extreme X2, X3: OK
+   TRACE-CUBIC: r = 40, L = r ceil(r/q) = 5920, N = 17760, (qN/3)^(1/2) = 40.0; last term 3 (2^r - 1)(1-q)^(L/r) = 1.70e-08 vs 3 (2/e)^r = 1.40e-05
+   CODE-CUBIC: rate bound c log2(1/(1-q))/4 at c = 0.1: 0.01138 (null term needs /2: 0.02277); bound is void above c log2(1/(1-q)) = 0.04554
+```
+- Verdict: 10.1, 10.2, 11.1 to 11.3, 11.5, 12.1 to 12.6: second AI audit: no gap found (restatements of
+  audited sources; MINOR annotations). 10.4 (last-but-one sentence) and 11.4 ('implies the cubic case of
+  C1373'): second AI audit: OPEN GAP as stated; both are statements of the form 'conjecture implies C1373
+  (cubic case)', no proved result depends on them.
+- Repair made: sixteen annotations and one "Auditor revision" section at the end of the proof file; no
+  repair of the two implications is possible without a new statement (the planted half on the middle regime).
+- For a later pass: Sections 13 to 35 of the write-up (not audited as a file; their sources are audited in
+  rows 26c-42-*); whether later sections repeat 'inheritance core gives the cubic case'; prove or refute the
+  unamended PIVOT-BIAS inequality with pivot-pivot quadratic terms; registry rows R597, R607.
