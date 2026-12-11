@@ -113,3 +113,100 @@ Lines 141 to 232: R094 and its Corollary: second AI audit: no gap found (Corolla
 field-independence of Blaeser et al.). Nothing appended to the proof file or to the shared files.
 Next slice: from line 233 (round 541, R095 onward). A later pass should look at: Blaeser et al. Theorem 1.4 / 5.1 in
 the original; papers/partition_rank_hardness.tex against round 538 (row 26c-5).
+
+## Audit pass, run 163, 2026-12-11: lines 233 to 336 (rounds 541 to 550: R095, R096, R097, R098)
+
+Audited blob: 51a4c6dc99 of proofs/SLICE_STRENGTH_FQ_CLAUDE.md (HEAD af6b4cb; last author commit touching the repository
+10e0184), before the auditor revision of this run. Scope: every line of rounds 541 to 550 read; the four theorems and
+the two lemmas rederived by hand; rounds 543, 544 are literature notes and a failed attempt (no claim). NOT done: the
+author's SAT runs (r541 to r550, no SAT solver here) were not re-run; Feige 1998, Karam (arXiv:2311.03344), Sawin-Tao
+and AKZ (arXiv:2102.03659) are quoted from the file, not read.
+
+### Findings
+
+- Round 541, R095 (inapproximability of slice rank within 1 + eps/(81 B)).
+  - Gap lemma, upper bound: the positive (or negative) nodes of each 18-cycle cover the local edges (consecutive nodes
+    have opposite polarity) and every satisfied clause edge; one node per unsatisfied clause: OK.
+  - Gap lemma, lower bound: swap of private nodes; a vertex cover of C_18 has >= 9 nodes with equality only for the
+    two alternating sets; false used literal nodes in the cover: <= ex_k (consistent gadget), <= 3 <= 3 ex_k
+    (inconsistent); each literal node in at most one clause edge: OK.
+  - Copy-cycle gap: a variable with unequal copies violates one implication of its cycle; cycles of different
+    variables are disjoint; at most B clauses per such variable change: unsat(psi) <= B unsat(phi): OK.
+  - Arithmetic: n = 3m, 9n + eps m / (3B) = 9n (1 + eps / (81 B)): OK. Perfect completeness is used (YES: VC = 9n).
+  - N3 (sharpening, no change of statement): the factor 1/3 is not needed. In an inconsistent gadget read nu(Y_k) from
+    the majority polarity of the used literal nodes of S_k (at most three): then at most one used node of S_k is a
+    false literal, and ex_k >= 1. Hence unsat(nu) <= sum ex_k and VC(G_phi) = 9n + minUnsat(phi) EXACTLY, and the
+    factor of R095 improves to 1 + eps/(27 B) (eps/135 for B = 5). This agrees with the author's data (round 542:
+    "VC = 9n + minUnsat in all cases") and with test T2b below.
+- Round 542 (own antichain labelling). ERROR in the one-line statement of the labelling lemma as written in this file
+  (E1): hypothesis "no two edges with private vertices share both other vertices" does not exclude an edge with a
+  private vertex sharing its two other vertices with an M-edge without private vertex. Counterexample: parts
+  {p, t}, {u, u'}, {v, v'}; edges e1 = {p, u, v}, g = {t, u, v}, e3 = {t, u', v'}; M = {g}; p, u', v' private. The
+  hypotheses of the sentence hold; equal sums on e1 and g force label(p) = label(t). The lemma of
+  papers/partition_rank_hardness.tex (Lemma "constant-sum labelling") has the correct hypothesis "no edge with a
+  private vertex shares all of its other k - 1 vertices with another edge", which excludes the example. No
+  consequence for R095: in the gadget of round 542 two distinct edges share at most one vertex, PROVIDED the two
+  literals of every 2-clause belong to different variables of phi (two local edges share at most one node; a clause
+  edge has at most one node in each cycle; clause edges are node-disjoint). For copy cycles this means that every
+  variable of psi occurs at least twice: a cycle of length one gives the clause (Z_1 or not Z_1), whose two nodes can
+  be consecutive on the cycle (i = 0 and i = 1), and then the clause edge and the local edge {c_0, c_1, f_0} force two
+  equal labels in part 2 (M3, MINOR: assume every variable occurs at least twice, true for E3-SAT with exactly five
+  occurrences; or drop such tautological clauses). Labelling re-implemented and checked on the gadget (T1b).
+  Remaining argument of the labelling (fresh powers, closed M-vertices, private vertices; balanced expansions; labels
+  only matter through their order, so the tensor has polynomial size): OK for k = 3.
+- Round 543, 544: quotations and a failed proof attempt; the description of the Sawin-Tao mechanism agrees with the
+  proof of R096. Nothing to verify except the data (not re-run).
+- Round 545, R096. Lead sets, existence of Phi for s not in Lead(X), Lead(V_1 (x) F^n + F^n (x) V_2) = L0 (the lead
+  of v (x) e_b is (lead v, b), of e_a (x) u is (a, lead u), for the lex order with x1 major; dimensions agree),
+  |E| <= w, contraction with Phi (x) psi_3 (x) psi_4 (only t = s survives by (A)), covering count: OK.
+  MINOR (M1): the Claim is a disjunction ("s1 in P_1, OR s2 in P_2, OR (s1, s2) in E, OR s3 in P_3, OR s4 in P_4");
+  "F" in "V_1 (x) F" is the whole coordinate space F^n.
+- Round 546: (B) removed (all points over a lead pair q lie in the slice x1 = q1): OK. Sharpness example F035
+  satisfies (A): OK (hand check for every n). C546 is a conjecture.
+- Round 547 / 548, R097. Induction rederived: psi orthogonal to V and nonzero outside Lead(V) (triangular choice of
+  lambda in {0, 1}); contraction of a term whose block containing x_d has size >= 2; no cancellation by injectivity;
+  inherited hypothesis; lifting of the slices; x_d must be outside the three projected coordinates (stated in 548
+  item 4): OK. Sharpness examples of 548 checked by hand.
+  MINOR (M2): "Given an antichain 3-projection, injectivity is equivalent to Z itself being an antichain ... So R097
+  reads: Z antichain and pi(Z) antichain" is correct for d = 4 only (the context of that paragraph). For d = 5,
+  Z = {(0,0,1,0,1), (0,0,1,1,0), (1,2,0,0,1), (1,2,0,1,0)} is an antichain with antichain 3-projection, pi is not
+  injective, T = (e_001 + e_120) (x) (e_01 + e_10) has prk 1 and slice cover 2.
+- Round 549 / 550, R098. Degeneration lemma: closedness, existence and gradedness of the torus limit, codimension,
+  f(a + b + c) = f(a, b, c), slice decomposition from A, B, C: OK. Theorem and the hardness consequence: OK
+  (conditional on R095 and on Sawin-Tao as quoted).
+  N4 (sharpening, no change of statement): the passage to the algebraic closure is not needed; sr_F(f) <= str_F(f)
+  holds over every field F, including F_2, by an elementary argument. Let W = {L_i = 0} in X + Y + Z, and
+  A = {w_X : w in W}, B = {w_Y : w in W, w_X = 0}, C = W cap Z (dim A + dim B + dim C = dim W). For a = w_X with
+  w = a + y + z in W, b with w' = b + z' in W, and c in C, the vector w + s w' + t c lies in W for s, t in {0, 1},
+  so G(s, t) = f(a, y + s b, z + s z' + t c) = 0. Then G(s, 1) - G(s, 0) = f(a, y + s b, c) = 0, and the difference
+  of s = 1 and s = 0 gives f(a, b, c) = 0. So the trilinear form vanishes on A x B x C with
+  codim A + codim B + codim C = codim W <= r, and the slice decomposition is over F. Consequently
+  str_F(f) = sr_F(f) for every trilinear form over every field (the statement attributed to AKZ in round 550), with
+  no antichain hypothesis. Only the values of f on W are used, not ideal membership. Test T4.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r541_550.py        (about 35 s)
+
+      T1a counterexample to the note's wording: (sums, injective, antichain) = (True, False, False)  forced: lab[p] - lab[t] = 0
+      T1b gadget labelling (3-partite, constant sum, injective, antichain) ok on 14 of 14 random bom formulas
+      T2  gap lemma holds on all; (n, minUnsat, VC - 9n): [(9, 0, 0), (6, 0, 0), (9, 0, 0), (6, 0, 0), (9, 0, 0), (6, 0, 0), (9, 0, 0), (6, 0, 0), (6, 0, 0), (3, 0, 0), (3, 0, 0), (6, 0, 0), (6, 0, 0), (3, 0, 0), (9, 0, 0)]
+      T2b generalized formulas (<= 3 occurrences, 2- and 3-clauses), 1500 instances, VC = 9n + minUnsat asserted; histogram (minUnsat, VC - 9n): [((0, 0), 1471), ((1, 1), 29)]
+      T2c adversarial signs, 40 structures, VC = 9n + minUnsat asserted; histogram (minUnsat, VC - 9n): [((0, 0), 10), ((1, 1), 30)]
+      T3  max prk on 2x2x2x2 over F_2: 2 | R097 supports: 123 failures: 0 cover histogram: {1: 80, 2: 43} | R096 supports: 104 failures: 0
+      T4  degeneration over F_2 (n = 3): 300 subspaces, 3226 forms vanishing on W tested on A x B x C, failures: 0
+
+  Scope of the tests: T2 / T2b compute VC exactly (choice of a covering literal node per clause edge, cycle DP) and
+  minUnsat by enumeration; formulas with at most three occurrences are mostly satisfiable: 29 + 30 instances have minUnsat = 1 and none
+  has minUnsat >= 2 (also with adversarial signs, T2c), so the lower bound of the gap lemma rests on the hand proof. T3 is exhaustive on 2 x 2 x 2 x 2
+  over F_2 (covers <= 2 only). T4 tests the over-F form N4 on 300 random subspaces of F_2^9.
+
+### Verdict
+
+Lines 233 to 336: R095, R096, R097, R098: second AI audit: no gap found. One false sentence (E1: hypothesis of the
+labelling lemma as summarized in round 542; the paper has the correct hypothesis; no consequence), three MINOR
+points (M1, M2, M3), two sharpenings recorded as auditor notes (N3: VC = 9n + minUnsat and factor 1 + eps/(27 B);
+N4: sr_F <= str_F over every field). Not PROVEN. Next slice: from line 337 (round 551).
+A later pass should look at: Feige's gap statement (perfect completeness, B = 5) and Sawin-Tao / Karam Prop. 1.3 in
+the originals; an unsatisfiable bom instance with minUnsat >= 2 for the gap lemma; R096 / R097 on a format with
+cover >= 3.

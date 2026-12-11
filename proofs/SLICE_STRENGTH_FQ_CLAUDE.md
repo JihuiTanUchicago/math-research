@@ -2534,3 +2534,43 @@ No statement is changed. Three notes (MINOR) on the first part of this file.
    construction, hitting set with sets of size d - 1 >= 3 otherwise).
 
 Verdict for lines 1 to 80 (Lemma, R092, R093, round 524): second AI audit: no gap found. Not PROVEN.
+
+## Auditor revision (second AI audit, run 163, 2026-12-11): lines 233 to 336 (rounds 541 to 550: R095 to R098)
+
+No theorem is changed. One sentence is false as written (E1), three MINOR points, two sharpenings. Details and tests:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md (pass of run 163), audits/scripts/audit_slice_strength_fq_r541_550.py.
+
+E1. (Round 542, first item; ERROR in the summary of the labelling lemma, no consequence.) The hypothesis "no two
+   edges with private vertices share both other vertices" is too weak: it must also exclude an edge with a private
+   vertex that shares its two other vertices with an M-edge. Counterexample: parts {p, t}, {u, u'}, {v, v'}; edges
+   {p, u, v} (p private), {t, u, v} (the matching M), {t, u', v'} (u', v' private): equal sums force
+   label(p) = label(t). Read the hypothesis as in papers/partition_rank_hardness.tex, Lemma "constant-sum labelling":
+   no edge with a private vertex shares all of its other vertices with another edge. The gadget satisfies it (two
+   distinct edges share at most one vertex), see M3.
+M1. (Round 545, Claim in the proof of R096.) The Claim is a disjunction: s1 in P_1, or s2 in P_2, or (s1, s2) in E,
+   or s3 in P_3, or s4 in P_4. In "V_1 (x) F + F (x) V_2" the letter F stands for the whole coordinate space F^n.
+M2. (Round 548, second sharpness item.) "Injectivity is equivalent to Z itself being an antichain; so R097 reads: Z
+   antichain and pi(Z) antichain" holds for d = 4 only. For d = 5 the support
+   {(0,0,1,0,1), (0,0,1,1,0), (1,2,0,0,1), (1,2,0,1,0)} is an antichain with antichain 3-projection, and the tensor
+   (e_001 + e_120) (x) (e_01 + e_10) has partition rank 1 and slice cover 2. The statement of R097 (injective
+   antichain 3-projection) is the correct one for all d.
+M3. (Rounds 541, 542, gadget.) The two literals of a 2-clause must belong to different variables of phi; for copy
+   cycles this requires every variable of psi to occur at least twice (a cycle of length one gives (Z_1 or not Z_1),
+   and its clause edge can share two nodes with a local edge, which is incompatible with any injective constant-sum
+   labelling). True for E3-SAT with exactly five occurrences per variable, the source problem of R095.
+N3. (Round 541, gap lemma; sharpening.) VC(G_phi) = 9n + minUnsat(phi) exactly: in an inconsistent gadget read the
+   value of the variable from the majority polarity of its (at most three) used literal nodes in the cover; then at
+   most one used node of that gadget in the cover is a false literal, and ex_k >= 1. So minUnsat <= sum ex_k, and the
+   factor of R095 (and of R098 and the later results that quote the R095 gadget) can be taken as 1 + eps/(27 B)
+   instead of 1 + eps/(81 B). The stated factor remains correct.
+N4. (Round 549, degeneration lemma; sharpening.) The inequality sr_F(f) <= str_F(f) holds over every field F itself
+   (also finite, also F_2), without the algebraic closure and without limits. With W = {L_i = 0}, put
+   A = {w_X : w in W}, B = {w_Y : w in W, w_X = 0}, C = W cap Z. For a = w_X (w = a + y + z in W), b (w' = b + z' in
+   W) and c in C, f vanishes at w + s w' + t c for s, t in {0, 1}, i.e. G(s, t) = f(a, y + s b, z + s z' + t c) = 0;
+   G(s, 1) - G(s, 0) = f(a, y + s b, c), and its difference between s = 1 and s = 0 is f(a, b, c) = 0. Since
+   codim A + codim B + codim C = codim W <= r, bases adapted to A, B, C give a slice decomposition over F with at
+   most r terms. Hence str_F(f) = sr_F(f) for every trilinear form over every field (as stated without proof by
+   Adiprasito-Kazhdan-Ziegler, see round 550). Tested over F_2 on 300 subspaces.
+
+Verdict for lines 233 to 336: second AI audit: no gap found (R095 conditional on the quoted gap theorem of Feige and
+on the Sawin-Tao lemma; SAT data not re-run). Not PROVEN.
