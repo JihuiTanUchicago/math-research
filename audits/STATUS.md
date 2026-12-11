@@ -2918,10 +2918,15 @@ that is not an auditor commit.
   Lesson (69): read the last rows of the checklist table itself, not only the previous "Next" paragraph; an
   unfinished item can fall out of the handed-down list.
   Next: item 28 (papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md), then item 29 (upper_bounds_Qp.tex
-  does not exist under that name: check papers/ for the manuscripts not yet audited: additivity_small_cases,
+  and the other manuscripts of papers/ not yet audited; candidates: additivity_small_cases,
   clique_threshold_depth2, partition_rank_hardness, quartic_strength_hardness(_full), slice_strength_all_fields,
   strength_hardness_survey, subrank_complexity, term_rank_char2, and whether rows elsewhere in this table already
   cover them); then any new section the research session adds (674 onward); then the re-audits of old items in
   checklist order (item 5 FPT_STEP4_ALTERNATIVE.md next; item 9 asks for a rederivation of H4); open auditor leads:
   total-sum dependency (run 157), star form of C1518d (run 156), injectivity of multiplication by gamma_2(A)
   (run 158), usefulness of G4' in steps 4 and 5 (this run).
+  Correction to the "Next" above (same run): the table still has EIGHT rows marked "no"; in table order they are
+  25b-19 (conditional: only if a section was added after 116), 26c-5 (remaining long proof files), 26c-46
+  (S6_CHAIN_CLAUDE.md, 108 lines), 26c-42 (remaining sections of the milestone file listed in that row), 26c-43
+  (write-up Sections 7 to 12), 26c-34 (ChatGPT notes), 28, 29. The next run must start by reading these rows and
+  take the first ones that are really unfinished (some may only need their "done" cell updated), before any re-audit.
