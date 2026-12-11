@@ -267,3 +267,84 @@ PROVEN. Next slice: from line 403 (round 561).
 A later pass should look at: the three cited vertex-cover hardness statements in the originals (in particular that
 the UG-hardness 2(k-1)/k of arXiv:1612.00156 is for instances with the k-partition given, and the bounded-degree
 form of Dinur-Safra); str = prk data of rounds 551 to 554 (needs a SAT solver).
+
+## Audit pass, run 164, 2026-12-11: lines 403 to 497 (rounds 561 to 572: notes on Question 6.1, R103, R104, R105, R106, subrank bound)
+
+Audited text: proofs/SLICE_STRENGTH_FQ_CLAUDE.md, blob a257838e97 (HEAD 83d3081, before the auditor revision of this
+run); lines 403 to 497 are unchanged since the research session wrote them. Read completely, line by line. Compared
+with papers/partition_rank_hardness.tex lines 236 to 258 (R106, R104, R105 there) and registry rows R103 to R106.
+
+### Scope
+
+Rounds 561 to 566 (lines 403 to 448) are working notes: a conditional lemma, examples, conjectures C563 and C565,
+numerical evidence. Rounds 567 to 571 contain R103 to R106 with proofs. Round 572 has one proved inequality.
+Not done: the scripts experiments/s22/r561 to r572 were not re-run (SAT solver and Groebner tools are not
+available here); the quoted theorems (Kopparty-Moshkovitz-Zuiddam Theorems 1 and 3.1, vertex-cover hardness in
+arXiv:1612.00156 and arXiv:1502.03316, Nemhauser-Trotter) were not read in the original.
+
+### Findings
+
+- Round 561. (1,3)+(1,3) case via R099: OK. Common factor case (factors of a multihomogeneous form are
+  multihomogeneous): OK. Conditional lemma: with a generic group weight every initial form is one multihomogeneous
+  component; f is multihomogeneous, so f = in_w(f) lies in in_w(I) = (q1, q2) when q1, q2 is a regular sequence
+  (standard fact, quoted); the (1,1,1,1) component of A q_i is nonzero only if q_i has a 0/1 multidegree, and is
+  then a product in complementary groups: OK as a conditional statement. Example with one bad chamber: OK.
+- Round 562. Both counterexamples to the chamber claim checked by hand (every element of the span keeps the common
+  factor in each chamber; G1 = 2 z1^2 - y1 z2 and G2 = z1 (z2 - y1 - z1) are coprime and lie in (y1, z1)): OK.
+  Test T5. The "refined lemma" is a conjecture and is labelled so.
+- Rounds 563, 564. Conjecture C563, evidence, special case (both G_i multihomogeneous): OK. Status "open": correct.
+- Round 565, 565b, 566. Literature and plans; M7 (the two forms of the KMZ rank-stratum formula are equivalent:
+  codim{rank <= j} + j = min_{i <= j} codim{rank = i} + j >= min_i (codim{rank = i} + i), and <= is clear). C565
+  is refuted later in the file (round 576); nothing in this slice depends on it.
+- Round 567, R103: OK. Equations by z-index as stated; on S_{A,B} the forms f_w are linear in private variables
+  with nonvanishing coefficients and disjoint variable sets, so the stratum piece is a torus times a product of
+  hyperplanes: nonempty of codimension |A| + |B| + |W(A,B)|; the minimum over (A, B) covering E12 is VC(G) (both
+  directions checked). The argument uses no property of the field. Tests T1, T2.
+- Round 568, formula for |Z(F_q)| and the two bounds of R104: OK (T2: formula = brute force, 79 pairs).
+- Round 568 Corollary and round 569, R105:
+  G1 (GAP, repaired). The UG case (c < 4/3) needs n12 = O(VC); the proof assumes bounded degree, which the
+  quoted UG source does not provide as quoted. Repaired by Nemhauser-Trotter preprocessing (|V| <= 2 VC on an
+  induced subgraph, gap preserved); no degree bound is needed, q0 = q0(c), m = m(c, q). Test T4.
+  G2 (OPEN GAP as stated). 'c < 1.36 via bounded-degree Dinur-Safra' for 3-tensors: R104 needs a 3-coloured graph;
+  the bounded-degree instances have only a (D+1)-colouring (this is why R102 needs order d >= D + 1). The clause is
+  unsupported in the Corollary of R104, in R105 and in registry rows R104, R105. The paper states only 100/99 and
+  4/3. Missing: NP-hardness of vertex cover within 1.36 - eps on 3-colourable graphs with the colouring given.
+  N6 (auditor note with proof): the order-d analogue. For the R101 tensors over F_q, q >= 3:
+  VC - N log_q 2 <= AR_q <= VC + N log_q(q/(q-1)) + VC log_q 2, from the exact piece count
+  (q-1)^{N-|S|-sum|L(w)|} prod a_{|L(w)|}, a_k = ((q-1)^k + (-1)^k (q-1))/q. With G1 and degree D this gives
+  1.36 for analytic rank of order-d tensors, d >= d0(c), over every fixed F_q (conditional as R102). The piece
+  count is tested (T1, d = 3, 4, q = 2, 3); the bounds are a three-line consequence. New text: needs its own review.
+- Round 569, restriction of scalars: T(x, y, .) is F_Q-linear, so a nonzero value makes Tr o T(x, y, .) nonzero;
+  |Z| is the same set, N' = mN, AR_q(T') = m AR_Q(T): OK. Test T3 (q = 2, m = 2, brute force on both sides).
+- Round 570, audit items (i) to (iii): OK. R106 sketch: superseded by round 571.
+- Round 571, R106: OK. Piece for exact zero set S: nonempty iff every edge avoiding V_d is hit and no |L(w)| = 1;
+  codimension |S| + #{w : |L(w)| >= 2} (d >= 3 gives each edge a private coordinate among groups 1..d-1). Lower
+  bound charging and upper bound construction checked; M6 (a cover vertex of V_d with no surviving edge does not
+  occur for a minimum cover). Test T1: over all 2^N zero sets the minimum codimension of a nonempty piece equals
+  VC(G) on 65 random instances, and the piece count equals the brute-force count over F_2 and F_3.
+- Round 572: Q(T_G) >= nu(G) (a cell lies in the box of a matching only if its private index does): OK, test T6.
+  nu <= Q <= GR = VC <= 2 nu: OK given KMZ. The triangle tensor is exactly the W tensor (T6). SAT values not re-run.
+  C572 is a conjecture.
+- M5: 'q0(c)' in the Corollary depends on D as written.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r561_572.py        (under 1 s)
+
+      T1  R103/R106: min piece codimension = VC and piece formula = brute force count: 65 instances (d = 3, 4) ok
+      T2  R104: (A,B) stratum formula = brute force, AR bounds: 79 (instance, q) pairs ok
+      T3  R105 lemma: |Z(Tr o T, F_2)| = |Z(T, F_4)| on 6 instances ok
+      T4  Nemhauser-Trotter: VC(G) = |V1| + VC(G[Vhalf]) and VC(G[Vhalf]) >= |Vhalf|/2 on 283 3-coloured graphs (60 with both parts nonempty) ok
+      T5  round 562 examples: both pairs lie in an ideal of two variables; coprimality of example 2 ok
+      T6  round 572: triangle tensor = W; matching boxes give unit tensors on 197 graphs ok
+
+  The instances are small (at most 11 variables); T1 to T3 test formulas, not the hardness statements.
+
+### Verdict
+
+Lines 403 to 497. R103, R106 and the two bounds of R104: second AI audit: no gap found (hardness corollaries
+conditional on the quoted vertex-cover theorems). Corollary of R104 and R105: second AI audit: gap repaired for the
+constants 100/99 and 4/3 (G1); second AI audit: OPEN GAP for the clause 'c < 1.36' at order 3 (G2). Not PROVEN.
+Next slice: from line 498 (round 573).
+A later pass should look at: N6 (new auditor text); the KMZ statements and Nemhauser-Trotter in the originals;
+later uses of R104 / R105 with the 1.36 clause (R115, R131 cite R104: check which constants they use).

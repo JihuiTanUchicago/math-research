@@ -462,14 +462,14 @@ Audit of R103 (r568_count.py). The equations come only from z-indices that occur
 **Theorem (R104).** Let AR_q(T) = N - log_q |Z(F_q)| be the analytic rank (Gowers-Wolf; N = number of x and y coordinates). For the R100 graph tensors, with n12 = |V1| + |V2|:
  VC(G) - n12 log_q 2 <= AR_q(T_G) <= VC(G) + n12 log_q(q/(q-1)).
 Proof: every stratum term is at most q^{N - (|A|+|B|+|W(A,B)|)} <= q^{N - VC(G)} and there are at most 2^{n12} strata; the optimal stratum alone contributes at least (1 - 1/q)^{n12} q^{N - VC(G)}.
-**Corollary.** For graphs of maximum degree D without isolated vertices, n12 <= |V| <= 2 D VC(G), so AR_q(T_G) = (1 +- O(D / log q)) VC(G). Hence for every c < 100/99 (resp. c < 4/3 under UGC, c < 1.36 via bounded-degree Dinur-Safra with D = D(c)) there is q0(c) such that for every prime power q >= q0 it is NP-hard (resp. UG-hard) to approximate the analytic rank of {0,1} 3-tensors over F_q within c. (For cubic graphs D = 3.) Literature: Moshkovitz-Zhu and arXiv:2611.30721 relate AR and partition rank up to constants; no hardness result for analytic rank was found.
+**Corollary.** For graphs of maximum degree D without isolated vertices, n12 <= |V| <= 2 D VC(G), so AR_q(T_G) = (1 +- O(D / log q)) VC(G). Hence for every c < 100/99 (resp. c < 4/3 under UGC, c < 1.36 via bounded-degree Dinur-Safra with D = D(c)) there is q0(c) such that for every prime power q >= q0 it is NP-hard (resp. UG-hard) to approximate the analytic rank of {0,1} 3-tensors over F_q within c. (For cubic graphs D = 3.) Literature: Moshkovitz-Zhu and arXiv:2611.30721 relate AR and partition rank up to constants; no hardness result for analytic rank was found. [Auditor annotation, run 164, 2026-12-11: two parts of this Corollary do not follow as written; see G1 (c < 4/3 under UGC: the bounded-degree hypothesis is not in the quoted source; repaired without any degree bound) and G2 (c < 1.36 for 3-tensors: OPEN GAP, the bounded-degree instances are not 3-coloured) in the Auditor revision of run 164 at the end of this file.]
 Limitation: for small fixed q (e.g. q = 2) the additive error n12 log_q 2 is of the order of VC and the method gives nothing; padding by direct sums does not help (AR and VC are both additive).
 
 ## Round 569: R105, analytic rank over every fixed finite field (restriction of scalars)
 
 **Lemma (restriction of scalars).** Let Q = q^m, T a 3-tensor over F_Q, and T' the F_q-trilinear form T'(x,y,z) = Tr_{Q/q}(T(x,y,z)) on F_Q^n = F_q^{mn} (entries Tr(T_abc e_i e_j e_k) for an F_q-basis (e_i) of F_Q). Then T'(x,y,.) = 0 iff T(x,y,.) = 0 (the trace form is nondegenerate), so Z(T') = Z_{F_Q}(T) and AR_q(T') = m AR_Q(T).
 Check (r569_ext.py, q = 2, m = 2): for 7 small graph tensors, |Z(T', F_2)| equals |Z(T, F_4)| (the latter from the R104 stratum formula) and AR_2(T') = 2 AR_4(T) to machine precision.
-**Theorem (R105).** For every fixed finite field F_q and every c < 100/99 (c < 4/3 under UGC, c < 1.36 via bounded-degree Dinur-Safra), approximating the analytic rank of 3-tensors over F_q (entries in F_q) within c is NP-hard (resp. UG-hard).
+**Theorem (R105).** For every fixed finite field F_q and every c < 100/99 (c < 4/3 under UGC, c < 1.36 via bounded-degree Dinur-Safra), approximating the analytic rank of 3-tensors over F_q (entries in F_q) within c is NP-hard (resp. UG-hard). [Auditor annotation, run 164, 2026-12-11: the clause 'c < 1.36 via bounded-degree Dinur-Safra' is not supported for 3-tensors (G2, OPEN GAP as stated; an order-d version is in note N6); the clause 'c < 4/3 under UGC' holds after the repair G1. See the Auditor revision of run 164 at the end of this file.]
 Proof: take T_G from a bounded-degree (degree D) instance and T' = restriction of scalars from F_{q^m}. By R104 at Q = q^m: m VC(G) - n12 log_q 2 <= AR_q(T') <= m VC(G) + n12 log_q(Q/(Q-1)), and n12 <= 2 D VC(G); so AR_q(T') = m VC(G)(1 +- O(D/m)) and a constant m = m(c, D, q) makes the relative error smaller than any fixed eps. T' is computable in polynomial time for constant m.
 
 ## Round 570: audit of R104-R105; R106 (geometric rank for order d); literature
@@ -2588,3 +2588,73 @@ N5. (Round 552, R099; sharpening.) As in N4 above, the inequality holds over F i
    vanishes on A_1 x ... x A_d, and sum codim A_j = codim W <= r.
 M4. (Round 556 (2), K_4 components.) Removing the K_4 components (cover number 3 each) keeps the gap: if
    VC >= alpha c with alpha >= 1, then VC - 3k >= alpha (c - 3k).
+
+## Auditor revision (second AI audit, run 164, 2026-12-11): lines 403 to 497 (rounds 561 to 572: R103 to R106)
+
+Original text is kept; two annotations were appended to the Corollary of R104 (round 568) and to the statement of
+R105 (round 569). Details and tests: audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md (pass of run 164),
+audits/scripts/audit_slice_strength_fq_r561_572.py.
+
+G1. (GAP, repaired. Round 568 Corollary and round 569, R105: the case c < 4/3 under UGC.) Both proofs take a
+   bounded-degree instance to get n12 = O(VC(G)). The UG source quoted in round 556 (vertex cover on k-partite
+   graphs with the partition given, arXiv:1612.00156, Sections 3.5 and 3.6) is quoted without a degree bound, so
+   n12 = O(VC) is not available for it as written. Repair, with no degree hypothesis at all: apply the
+   Nemhauser-Trotter preprocessing first. In polynomial time (a maximum matching of the bipartite double cover gives
+   a half-integral optimum x of the vertex cover LP) one finds V = V_0 + V_1 + V_half (x = 0, 1, 1/2) with
+       VC(G) = |V_1| + VC(H),   VC(H) >= |V(H)| / 2,   H = G[V_half]
+   (Nemhauser and Trotter 1975; the second inequality holds because the all-1/2 vector is an optimal LP solution
+   of H). H is an induced subgraph, so the given 3-colouring (and any degree bound) restricts to H. The gap
+   survives: if VC(G) <= a then VC(H) <= a' := a - |V_1|, and if VC(G) >= alpha a with alpha >= 1 then
+   VC(H) >= alpha a - |V_1| >= alpha a' (if a' < 0 the instance is decided). So all vertex-cover sources of
+   R100 may be assumed to satisfy |V| <= 2 VC(G). Then R104 gives
+       (1 - 2 log_q 2) VC(G) <= AR_q(T_G) <= (1 + 2 log_q(q/(q-1))) VC(G),
+   so the Corollary of R104 holds for c < 100/99 (NP) and c < 4/3 (UGC) with q0 depending on c only, and R105 holds
+   for these two constants with m = m(c, q) (relative error at most 2 / (m log_2 q)). Test T4 (283 graphs).
+
+G2. (OPEN GAP as stated. Round 568 Corollary, round 569 R105, registry rows R104 and R105: the clause
+   'c < 1.36 via bounded-degree Dinur-Safra' for 3-tensors.) R104 is a statement about the R100 tensors, which need
+   a graph with a proper 3-colouring given in the input. The bounded-degree instances behind 1.36 (round 559,
+   arXiv:1502.03316 Corollary 15) come only with a greedy (D + 1)-colouring; that is why R102 is stated for order
+   d >= D(eps) + 1 and not for order 3 (round 558: 'Beyond 100/99 one needs NP-hardness of vertex cover on graphs
+   of bounded chromatic number with a given colouring'). Double subdivision of the edges makes a graph 3-colourable
+   but adds |E| to the cover number and does not keep the factor. So NP-hardness of analytic rank of 3-TENSORS
+   within every c < 1.36 is not proved by rounds 568, 569. What is missing: NP-hardness of vertex cover within
+   1.36 - eps on 3-colourable graphs with the colouring given. papers/partition_rank_hardness.tex (Theorems R104,
+   R105 there) states only 100/99 and 4/3, which is the supported form. The order-d replacement is N6.
+
+N6. (Auditor note, new text, not itself audited by anyone else: analytic rank of the order-d graph tensors of
+   rounds 557 and 571.) Setting and notation of round 571 over F_q, q >= 3; AR_q(T) = N - log_q |Z(F_q)|, N the
+   number of coordinates in groups 1..d-1 (the bias of a d-linear form is the probability that
+   T(x_1, .., x_{d-1}, .) = 0). Claim:
+       VC(G) - N log_q 2 <= AR_q(T_G) <= VC(G) + N log_q(q/(q-1)) + VC(G) log_q 2.
+   Proof. For an exact zero set S that is admissible (every edge avoiding V_d is hit by S, and no |L(w)| = 1) the
+   piece has exactly
+       (q-1)^{N - |S| - sum_w |L(w)|} prod_{w : |L(w)| >= 2} a_{|L(w)|},   a_k = ((q-1)^k + (-1)^k (q-1)) / q
+   points: pick one private coordinate p_e of every surviving edge e at V_d; for fixed nonzero values of the other
+   coordinates p_e -> m_e is a bijection of F_q^* and different edges have different p_e, and a_k is the number of
+   k-tuples of nonzero elements with sum zero. For k >= 2, a_k <= (q-1)^{k-1}, so every piece has at most
+   (q-1)^{N - |S| - #{w : |L(w)| >= 2}} <= q^{N - VC(G)} points (lower bound of round 571), and there are at most
+   2^N pieces. For q >= 3 and k >= 2, a_k >= (q-1)^k / (2q), so the piece of the upper bound of round 571
+   (|S| + #{w} = VC(G)) has at least (1 - 1/q)^N q^{N - VC(G)} 2^{-VC(G)} points. QED. (Over F_2 one has a_k = 0
+   for odd k; use restriction of scalars from F_{2^m}, m >= 2, as in round 569; the trace lemma is the same for
+   d-linear forms.) With maximum degree D and |V| <= 2 VC(G) (G1): N <= |V| + (d-2)|E| <= (2 + (d-2) D) VC(G), so
+   AR_q(T_G) = VC(G)(1 +- O(d D / log q)). Consequence, conditional on the quoted Corollary 15 as R102 is: for
+   every c < 1.36 there is d0(c) such that for every d >= d0 and every fixed finite field F_q, approximating the
+   analytic rank of order-d tensors over F_q within c is NP-hard. The piece formula is tested against brute-force
+   counts for d = 3, 4 and q = 2, 3 (test T1).
+
+M5. (Round 568 Corollary.) 'q0(c)' as written depends on the degree bound as well; after G1 it depends on c only.
+M6. (Round 571, upper bound.) The case of a cover vertex w in V_d with no surviving edge does not occur for a
+   minimum cover (C minus w would be a cover); in general the piece has codimension at most |C|.
+M7. (Round 565b.) The formula GR = min_j (codim{x : rank <= j} + j) is equivalent to the form with rank = j.
+
+Checked with no finding: R103 (round 567; the proof is characteristic-free and every stratum is nonempty), the
+stratum formula and the two bounds of R104, the audit items of round 570, the restriction-of-scalars lemma of
+round 569, R106 (round 571, both bounds), the matching bound of round 572 (the triangle tensor is the W tensor).
+Rounds 561 to 566 are notes and conjectures (C563 open; C565 is refuted later, round 576); their examples were
+checked by hand. Not re-run: experiments/s22/r561 to r572 scripts (SAT and Groebner tools), the cited theorems of
+Kopparty-Moshkovitz-Zuiddam and the vertex-cover hardness sources (quoted, not read).
+
+Verdict for lines 403 to 497: R103, R106: second AI audit: no gap found (hardness corollaries conditional on the
+quoted vertex-cover theorems). R104 (the two bounds): no gap found. R104 Corollary and R105: second AI audit: gap
+repaired for 100/99 and 4/3 (G1); OPEN GAP for the 1.36 clause at order 3 (G2). Not PROVEN.
