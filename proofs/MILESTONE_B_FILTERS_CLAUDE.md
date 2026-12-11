@@ -20851,6 +20851,11 @@ Every d = 4 number of 615.2, 616.1, 616.2, 617.1, 617.2, 618.1, 619.2 is reprodu
 with the author seeds and are replaced by independent random sparse samples. The lemma of 615.1 is correct. No
 error found. Three additions.
 
+Note added in the second part of run 149: F1 and F2 were written before the auditor read Sections 623 to 625. F1 (a),
+(b) coincide with R795 (b) and R796 (i), F1 (c) with R796 (ii), and the forward half of F2 with R796 (iii); the
+statement left unproved in F2 (the image pendant is selected) is R797 (a). New here are only the converse half of
+F2 and F3.
+
 F1 (Sections 616.1, 617.1: the data statements "extra nodes have rank 2 and lie outside span(x, y, z)" and
 "B(u, pred) = 0, B(u, succ) is 0 or c" are theorems). Let C be a directed 3-cycle, v a node of C, and write
 pred(v) -> v -> succ(v); by 615.1 the cycle points are independent and im M_v = span(v, pred(v)).
@@ -20957,6 +20962,11 @@ For a directed 3-cycle C = {x, y, z} on R_2: (a) no w in R_2 receives three arcs
 | d = 5, H 17471 | 3132 | 3132 | 2666 / 256 / 171 / 0 / 39 / 0 | 197 / 197 | 3132 / 3132 |
 | d = 6, L 17503 | 3191 | 3191 | 2626 / 351 / 172 / 9 / 32 / 1 | 202 / 202 | 3186 / 3191 (depth-2 cases) |
 
+Auditor annotation (2026-12-11, run 149): the fifth column header is wrong as printed (the author notes this in
+624.3 item 3 without correcting it here or in registry row R795). Correct reading: every unselected pendant u
+(u + c in R_2) is paired with the pendant u + c, attached at pred(c), and u + c is SELECTED (R796 (iii), R797 (a));
+independent count at d = 4: 20160 of 20160 partners are selected pendants, none unselected.
+
 ### 623.3 Referee self-criticism
 1. The lemma covers 3-cycles only; 4- and 5-cycles need their own determinant argument.
 2. The pairing u, u + c of unselected pendants is observed, not proved.
@@ -20995,6 +21005,29 @@ Pendant u of C at c: im M_u = span(u, c); B(u, pred c) = 0; B(u, succ c) in {0, 
 1. The case table relies on the multiplication table of B on span(C), which follows from the cycle relations and symmetry; it should be displayed in full in the write-up.
 2. C1526 (b), the row identity, is still unproved and needs cross-coset information at d >= 5.
 3. 4- and 5-cycles are not covered by R795 to R797.
+
+## Auditor revision (2026-12-11, second AI audit, run 149, second part: Sections 622 to 625, rounds 1754 to 1757)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, second pass of run 149.
+Sections 620 and 621 (R792, R793, Walsh-transform data) are NOT audited. The three proofs (623.1 = R795,
+624.1 = R796, 625.1 = R797) were checked step by step, including the full case table of R797 (b), and every d = 4
+number of 623.2, 624.2, 625.2 is reproduced by the auditor program. No gap found. Three remarks.
+
+G1 (623.1 (b), missing case, MINOR). span(C) has five points off C, not four: the point 0 is in R_2 and has arcs to
+every node. It receives no arc (B(v, 0) = 0 != v), so (b) and (c) hold as stated; the proof should list it.
+
+G2 (623.2 and registry row R795, false data sentence, corrected by annotation). "Unselected pendants come in
+pairs, u + c being another unselected pendant" is false: the partner u + c is a selected pendant (see the annotation
+under 623.2). The numbers 20160, 197, 202 are the numbers of unselected pendants, each with a selected partner.
+
+G3 (625.1 (b), the case table, rederived). With B(x, u) = x, B(y, u) = beta x, B(z, u) = 0 and s = s_x x + s_y y +
+s_z z: B(x, u + s) = (1 + s_x + s_y) x + s_z z, B(y, u + s) = (beta + s_x) x + (s_y + s_z) y,
+B(z, u + s) = s_y y + (s_x + s_z) z. So x -> u + s iff s in {0, x + y}; y -> u + s iff s in {y, z} (beta = 0) or
+{x + y, x + z} (beta = 1); z -> u + s iff s in {x, z}. This is the table of R797 (b); the three excluded candidates
+and step (c) are correct, and the conclusion "exactly one selected pendant per coset" follows in each of the three
+possible coset shapes {u}, {u, u + x}, {u, u + y}. Section 622 (R794): the tree rule on 4- and 5-cycles and the
+spanning on corank-2 forms are confirmed on independent random samples at d = 5, 6 (not the author's lifts); the
+column "trees sharing nodes" was not checked.
 
 ## 626. Round 1758: exact formula for the depth-1 vector (R798)
 

@@ -21,7 +21,8 @@ typedef struct { long forms, skipped, sing, cor[8], has3, has3nons, cyc_nons, on
   span3_ok, span3_forms, spanS_ok, spanS1_ok, spanT_ok, nu_ok, ind_ok, nu_forms,
   badforms[8], bad1_extra[6], bad1_noC, ex_n, ex_rank2, ex_inspan, ex_on3, ex_in1out0, ex_joined, ex_sumxyz,
   pS, pN, pS_ucR2, pN_ucR2, pS_bpred0, pN_bpred0, pS_bs0, pS_bsc, pS_bso, pN_bs0, pN_bsc, pN_bso, pS_usR2, pN_usR2, pS_upR2, pN_upR2,
-  pend_shared, indeg3, backarc, maxdepth, p_rank1; } S;
+  pend_shared, indeg3, backarc, maxdepth, p_rank1,
+  rc_ok, w_n, w_a, w_b0, w_b1, w_unsel, w_partP, w_partSel, w_partPred, w_badpair, co1, co2, coBig, coSel1, rowcos, rowcos_n, w_iii_bad; } S;
 static int rnk(const unsigned *r, int m){ unsigned piv[32]={0}; int k=0; for(int i=0;i<m;i++){ unsigned v=r[i]; while(v){int c=__builtin_ctz(v); if(!piv[c]){piv[c]=v;k++;break;} v^=piv[c];} } return k; }
 static int lker(const unsigned *a, int m, unsigned *out){ u64 piv[32]={0}; int k=0;
   for(int i=0;i<m;i++){ u64 v=((u64)1<<(32+i))|a[i]; while(v&0xffffffffULL){ int c=__builtin_ctz((unsigned)v); if(!piv[c]){piv[c]=v;break;} v^=piv[c]; }
@@ -56,7 +57,20 @@ static void cycle(F *f, const int *c, int L){ S *s=f->s; int m=f->m; const unsig
     if(!nw) break;
     sel|=nw; prev=nw; depth++; }
   { unsigned t=sum; for(int u=0;u<m;u++) if((sel>>u)&1) t^=N[u]; if(!t){ s->tree_ok[L]++; if(f->nT<256) f->vT[f->nT++]=Cm|sel; } s->depth[L][depth>5?5:depth]++; if(depth>s->maxdepth) s->maxdepth=depth; }
-  if(L==3){ if(f->n3<256){ f->c3m[f->n3]=Cm; f->ind3[f->n3]=Cm; if(ns==0) f->v3[f->n3]=Cm|sol; else f->v3[f->n3]=0; f->n3++; }
+  if(L==3){ /* R795 (c), R796, R797 (added in the second part of run 149); selection by the rule u + c not in R_2 */
+    if(sum==P) s->rc_ok++;
+    int xs[3]={f->R[c[0]],f->R[c[1]],f->R[c[2]]}; unsigned done=0;
+    for(int u=0;u<m;u++) if((P>>u)&1){ int a=att[u], ia=-1; for(int i=0;i<3;i++) if(c[i]==a) ia=i;
+      int U=f->R[u], Cc=f->R[a], Pr=f->R[c[(ia+2)%3]], Su=f->R[c[(ia+1)%3]]; s->w_n++;
+      if(f->idx[U^Cc^Pr]<0) s->w_a++;
+      if(f->B[U][Su]==0) s->w_b0++; else if(f->B[U][Su]==Cc) s->w_b1++;
+      int q=f->idx[U^Cc];
+      if(q>=0){ s->w_unsel++; if((P>>q)&1){ s->w_partP++; if((S1>>q)&1) s->w_partSel++; if(att[q]==c[(ia+2)%3]) s->w_partPred++; } else s->w_iii_bad++; }
+      unsigned cos=0; for(int v=0;v<m;v++) if((P>>v)&1){ int df=U^f->R[v], in=0; for(int t=0;t<8;t++){ int e=0; for(int b2=0;b2<3;b2++) if((t>>b2)&1) e^=xs[b2]; if(e==df) in=1; }
+          if(in){ cos|=1u<<v; if(v!=u&&df!=Cc&&df!=f->R[att[v]]) s->w_badpair++; } }
+      if(!((done>>u)&1)){ done|=cos; int k=__builtin_popcount(cos); if(k==1) s->co1++; else if(k==2) s->co2++; else s->coBig++; if(__builtin_popcount(cos&S1)==1) s->coSel1++; }
+      if((S1>>u)&1){ s->rowcos_n++; if(N[u]==cos) s->rowcos++; } }
+    if(f->n3<256){ f->c3m[f->n3]=Cm; f->ind3[f->n3]=Cm; if(ns==0) f->v3[f->n3]=Cm|sol; else f->v3[f->n3]=0; f->n3++; }
     if(sum){ f->nonzero3=Cm; f->nnz3++; }
     if(ns==0) for(int u=0;u<m;u++) if((P>>u)&1){ int a=att[u], ia=-1; for(int i=0;i<3;i++) if(c[i]==a) ia=i;
       int pr=c[(ia+2)%3], su=c[(ia+1)%3]; int U=f->R[u], Cc=f->R[a], Pr=f->R[pr], Su=f->R[su]; int inS=(sol>>u)&1;
@@ -134,6 +148,8 @@ static void report(const S *s){
   printf("   extra nodes %ld: rank 2 %ld, in span(C) %ld, on a 3-cycle %ld, (in,out) = (1,0) with C %ld, with an arc to another extra %ld; pairs summing to x+y+z %ld\n",s->ex_n,s->ex_rank2,s->ex_inspan,s->ex_on3,s->ex_in1out0,s->ex_joined,s->ex_sumxyz);
   printf(" pendants of 3-cycles (unique S): in S %ld / not in S %ld; u+c in R_2 %ld / %ld; B(u,pred)=0 %ld / %ld; B(u,succ) = 0, c, other: %ld,%ld,%ld / %ld,%ld,%ld; u+succ in R_2 %ld / %ld; u+pred in R_2 %ld / %ld; pendants of rank 1: %ld\n",
     s->pS,s->pN,s->pS_ucR2,s->pN_ucR2,s->pS_bpred0,s->pN_bpred0,s->pS_bs0,s->pS_bsc,s->pS_bso,s->pN_bs0,s->pN_bsc,s->pN_bso,s->pS_usR2,s->pN_usR2,s->pS_upR2,s->pN_upR2,s->p_rank1);
+  printf(" R795-R797 (3-cycles): row sum = 1_P(C) for %ld; pendants %ld: u+c+pred(c) not in R_2 %ld; beta = 0 / 1: %ld / %ld; with u+c in R_2 %ld: u+c a pendant %ld (not: %ld), attached at pred(c) %ld, selected %ld; coset pairs at other offsets %ld; cosets of size 1 / 2 / more: %ld / %ld / %ld, with exactly one selected %ld; selected pendants whose row is the coset indicator %ld of %ld\n",
+    s->rc_ok,s->w_n,s->w_a,s->w_b0,s->w_b1,s->w_unsel,s->w_partP,s->w_iii_bad,s->w_partPred,s->w_partSel,s->w_badpair,s->co1,s->co2,s->coBig,s->coSel1,s->rowcos,s->rowcos_n);
   printf(" nodes off a 3-cycle with arcs from all three cycle nodes %ld; nodes off a cycle with an arc from it and an arc back %ld; maximal tree depth %ld\n",s->indeg3,s->backarc,s->maxdepth); }
 static void merge(S *t,const S *s){ long *a=(long*)t; const long *b=(const long*)s; long md=t->maxdepth>s->maxdepth?t->maxdepth:s->maxdepth; for(unsigned i=0;i<sizeof(S)/sizeof(long);i++) a[i]+=b[i]; t->maxdepth=md; }
 static unsigned rnd(u64 *r){ *r^=*r<<13; *r^=*r>>7; *r^=*r<<17; return (unsigned)(*r>>20); }

@@ -6745,3 +6745,35 @@ Tests (S = scratch directory; gcc -O2 -fopenmp -o S/pend audits/scripts/audit_r1
 Verdict: second AI audit: no gap found in R787 to R791 (scope above); all exhaustive data reproduced; R788 (i) and
 R789 (i) are now proved (F1), the pairing of rejected and selected pendants is explained (F2), and native singular
 forms at d = 6 are produced by random sparse sampling (F3).
+
+
+## Audit pass, run 149, second part (2026-12-11): Sections 622 to 625 (R794 to R797)
+
+Audited commit of the proof file: 10e0184. Scope: Sections 620 to 625 read; proofs of 623.1 (R795), 624.1 (R796),
+625.1 (R797) checked line by line with the registry rows; d = 4 rows of 623.2, 624.2, 625.2 recomputed; R794 (622)
+compared with independent samples. NOT audited: Sections 620, 621 (R792, R793: Walsh data, programs r1752, r1753);
+d = 5 and d = 6 rows with the author seeds; column "trees sharing nodes" of 622.1; author programs not read.
+
+Findings:
+- R795. (a) OK: three arcs give x, y, z in im M_w of dimension <= 2. (b) OK; MINOR (G1): the point 0 of span(C) is
+  omitted from the list of non-cycle points (harmless: no arc enters 0). (c) OK, including the entries on C.
+  ERROR in a data sentence (G2): "u + c being another unselected pendant"; the partner is selected. Known to the
+  author (624.3 item 3) but not corrected in 623.2 or in the registry row; annotated in place.
+- R796. (i), (ii), (iii) OK (independent derivation: revision F1, F2 of the first part).
+- R797. (a) OK: images z, (1 + beta) x + y, u + x of x, y, u. (b) case table rederived from scratch (revision G3),
+  identical. (c) OK: (a) applied to the pendant u + y at y gives u + x not in R_2. Conclusion OK.
+- R794. Consistent with independent samples (below); not a rerun.
+
+Tests (same program, extended with the line "R795-R797"; selection by the rule u + c not in R_2):
+- S/pend ex 4: row sum = 1_P(C) for 53760 of 53760; pendants 40320: u + c + pred(c) not in R_2: 40320; beta = 0 / 1:
+  20160 / 20160; with u + c in R_2: 20160, u + c a pendant 20160, attached at pred(c) 20160, selected 20160; coset
+  pairs at other offsets 0; cosets of size 1 / 2 / more: 0 / 20160 / 0, exactly one selected in 20160; row of the
+  selected pendant = coset indicator 20160 of 20160; no node with three arcs from C, no arc back.
+- S/pend rnd 5 149 3000000 120: 8576 of 8576; pendants 3418, (a) 3418; beta 1747 / 1671; unselected 1450, partner a
+  selected pendant at pred(c) in 1450; cosets 518 / 1450 / 0, one selected in all 1968; row = coset indicator 1726
+  of 1968 (fails as in 624.2, as the author says).
+- S/pend rnd 6 149 6000000 70: 6268 of 6268; pendants 1817, (a) 1817; beta 946 / 871; unselected 740, all with a
+  selected partner at pred(c); cosets 337 / 740 / 0, one selected in all 1077; row = coset indicator 930 of 1077.
+  4-cycles 186 and 5-cycles 10: tree rule holds; corank-2 forms 161: tree vectors span.
+
+Verdict: second AI audit: no gap found in R795, R796, R797; one false data sentence of R795 annotated (G2).
