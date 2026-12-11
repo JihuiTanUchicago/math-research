@@ -210,3 +210,60 @@ N4: sr_F <= str_F over every field). Not PROVEN. Next slice: from line 337 (roun
 A later pass should look at: Feige's gap statement (perfect completeness, B = 5) and Sawin-Tao / Karam Prop. 1.3 in
 the originals; an unsatisfiable bom instance with minUnsat >= 2 for the gap lemma; R096 / R097 on a format with
 cover >= 3.
+
+## Audit pass, run 163 (second item), 2026-12-11: lines 337 to 402 (rounds 551 to 560: R099, factor-2 lemma, R100, R101, R102)
+
+Audited blob: ed1dc5a48a (the file after the auditor revision of run 163 for lines 233 to 336; lines 337 to 402 are
+unchanged since commit dbf867c). Scope: every line read; R099, the factor-2 lemma of round 553, the reductions of
+R100, R101, R102 and the audits of rounds 553, 556, 558, 560 rederived by hand. NOT done: the cited hardness results
+(Chlebik-Chlebikova 100/99 and 53/52; arXiv:1612.00156 for 2(k-1)/k under UGC; arXiv:1502.03316 Corollary 15 for
+1.36 on bounded degree) are quoted, not read; SAT data of rounds 551, 552, 554 not re-run; rounds 551 (idea (a)),
+554 and the plan of 560 contain no claim.
+
+### Findings
+
+- Round 552, R099 (S_{d-1,1}(f) >= sr_K(f) for set-multilinear d-forms): same argument as R098 with a d-group torus:
+  OK. Consequences (antichain supports; copy support is an antichain with the same slice cover, round 553 (i), (ii);
+  transfer of the R095 gap): OK.
+  N5 (sharpening, as N4 of the previous pass): the inequality holds over F itself. Put
+  A_j = {w_j : w in W, w_1 = ... = w_{j-1} = 0}; sum dim A_j = dim W. For a_j in A_j choose w^(j) in W with zero
+  components in groups < j and j-th component a_j. For s in {0,1}^d the vector sum_j s_j w^(j) is in W, so
+  f(u_1, ..., u_d) = 0 with u_i = sum_{j <= i} s_j w^(j)_i. Expanding, the monomials are s_{j_1} ... s_{j_d} with
+  j_i <= i; after s_j^2 = s_j the only one with all d variables is j_i = i, with coefficient f(a_1, ..., a_d). A
+  function vanishing on {0,1}^d has zero multilinear polynomial, so f(a_1, ..., a_d) = 0. Hence
+  S_{d-1,1}(f) >= sr_F(f) over every field. Test T6.
+- Round 552, "what remains": the s-linear part of G H under w := psi s is G_0 l_H + l_G H_0: OK.
+- Round 553, factor-2 lemma: psi is orthogonal to the w-parts of the L_i, so an A-product contributes L_0 H_1 and a
+  B-product two products with a linear factor; R098 lemma (arbitrary L, Q allowed), Sawin-Tao on the projected
+  antichain support, plus |P| <= |A| slices: sc(Z) <= 2|A| + 2|B|: OK.
+- Round 555 / 556, R100. Hypergraph {u, v, p_uv}: every edge has a private vertex and no edge shares its two other
+  vertices with another edge (simple graph), which is the hypothesis of the labelling lemma in its correct form
+  (see E1 of the previous pass); VC(H) = VC(G); Sawin-Tao: OK. K_4 components (not 3-colourable) are removed with
+  their cover number 3; a multiplicative gap alpha >= 1 survives the removal of a fixed additive part
+  (VC - 3k >= alpha c - 3k >= alpha (c - 3k)): OK, this line is not in the file (MINOR, M4). Value-preserving
+  transfers to prk (R094 / R097), cubic strength (R098), slice strength (R099): OK.
+- Round 557 / 558, R101. (a) labelling on all d coordinates (one closing private vertex per edge, fresh powers
+  elsewhere): OK. (b) every edge has a private vertex in parts 1..3; the three-coordinate labelling is injective per
+  part because the two non-closing coordinates determine the edge; R097 applies with these three orders: OK.
+  (c) OK. Constants: 2(d-1)/d under UGC as quoted; 100/99 for every d by padding a 3-coloured instance (a
+  3-colouring is a d-colouring with empty classes): OK.
+- Round 559 / 560, R102: greedy (D+1)-colouring and the R101 construction for d >= D + 1: OK, conditional on the
+  quoted Corollary 15 of arXiv:1502.03316. For partition rank d >= 4 is needed (holds when D >= 3).
+- Round 560, "str = 1 iff prk = 1": factors of a multihomogeneous polynomial are multihomogeneous: OK.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r551_560.py        (under 1 s)
+
+      T5  R100 / R101 reduction: 118 random coloured graphs (d = 3, 4, 5): labels, antichain, sc = VC, 3-projection: all ok
+      T6  R099 over F_2 (d = 4, groups of dimension 2): 300 subspaces, 2802 forms vanishing on W tested, failures: 0
+      T6  R099 over F_2 (d = 5, groups of dimension 2): 60 subspaces, 1263 forms vanishing on W tested, failures: 0
+
+### Verdict
+
+Lines 337 to 402: R099, R100, R101, R102 and the factor-2 lemma: second AI audit: no gap found (R100 to R102
+conditional on the quoted inapproximability theorems for vertex cover). One MINOR (M4), one sharpening (N5). Not
+PROVEN. Next slice: from line 403 (round 561).
+A later pass should look at: the three cited vertex-cover hardness statements in the originals (in particular that
+the UG-hardness 2(k-1)/k of arXiv:1612.00156 is for instances with the k-partition given, and the bounded-degree
+form of Dinur-Safra); str = prk data of rounds 551 to 554 (needs a SAT solver).

@@ -2574,3 +2574,17 @@ N4. (Round 549, degeneration lemma; sharpening.) The inequality sr_F(f) <= str_F
 
 Verdict for lines 233 to 336: second AI audit: no gap found (R095 conditional on the quoted gap theorem of Feige and
 on the Sawin-Tao lemma; SAT data not re-run). Not PROVEN.
+
+## Auditor revision (second AI audit, run 163, 2026-12-11): lines 337 to 402 (rounds 551 to 560: R099 to R102)
+
+No statement is changed; no gap found (R100 to R102 conditional on the quoted vertex-cover hardness theorems, which
+the auditor did not read). Details: audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md (second pass of run 163).
+
+N5. (Round 552, R099; sharpening.) As in N4 above, the inequality holds over F itself: S_{d-1,1}(f) >= sr_F(f) for
+   every field F. With W = {L_i = 0} and A_j = {w_j : w in W, w_1 = ... = w_{j-1} = 0}, choose for a_j in A_j a vector
+   w^(j) in W with zero components in the groups before j and j-th component a_j. The function
+   s -> f(sum_j s_j w^(j)) vanishes on {0,1}^d, and the coefficient of s_1 ... s_d in its multilinear reduction is
+   f(a_1, ..., a_d) (a monomial s_{j_1} ... s_{j_d} with j_i <= i contains all d variables only if j_i = i). So f
+   vanishes on A_1 x ... x A_d, and sum codim A_j = codim W <= r.
+M4. (Round 556 (2), K_4 components.) Removing the K_4 components (cover number 3 each) keeps the gap: if
+   VC >= alpha c with alpha >= 1, then VC - 3k >= alpha (c - 3k).
