@@ -6777,3 +6777,49 @@ Tests (same program, extended with the line "R795-R797"; selection by the rule u
   4-cycles 186 and 5-cycles 10: tree rule holds; corank-2 forms 161: tree vectors span.
 
 Verdict: second AI audit: no gap found in R795, R796, R797; one false data sentence of R795 annotated (G2).
+
+
+## Audit pass, run 150 (2026-12-11): Sections 626 to 629 and 631 (R798 to R801, R803)
+
+Audited commit of the proof file: 10e0184 (last research commit). Scope: Sections 626 to 631 read completely with
+the registry rows R798 to R803; proofs of 626.1 (R798 (i), (ii), (iii) and the consequence), 627.1 (R799), R800 (i)
+and 631.1 (R803) checked line by line, every displayed image vector of R798 (ii) recomputed by hand. NOT audited:
+Section 630 (R802; depends on the Q2 formalism of 620, 621, also not audited); author programs r1758 to r1763 not
+read; the d = 5 hill-climbing and d = 6 lift rows of 626.2, 627.2, 628.1, 629.1 not rerun with the author seeds
+(replaced by independent random samples); R800 (ii) witness statistics and (iii) native walk not rerun; R801 (iii),
+(iv), (v) not rerun.
+
+Findings:
+- R798 (i) OK. (ii) OK: with c = x, B(s, s + t) = s + (t_x + beta t_y) x; the four excluded points have the three
+  independent images listed (t = z: x + z, beta x + y, s; t = y + z: z, y + z, s; t = x + y: x, y + z, s;
+  t = x + y + z: x + z, y, s; each recomputed, the second for beta = 0, the last two for beta = 1); s + y in R_2
+  (beta = 0) is a pendant at y by the table G3 of run 149. (iii) MINOR, missing case (H1): w in span(C) is not
+  excluded by the stated hypothesis; row_s vanishes on span(C). Consequence: OK after H2.
+- R799. OK (at most two arcs from S enter w, since the sources lie in im M_w minus {0, w}; arc w -> s2 excluded as
+  stated, or directly by the selection rule s2 + c2 not in R_2). Converse OK. The closing claims (all level-2
+  candidates selected, closure at depth 2) are data only, as the author says; they hold on independent samples.
+- R800 (i). OK: five images c, 0, w + s, 0, beta c; im M_(w + s) inside span(w, s, c).
+- R801. (i), (ii), (vi) at d = 3, 4 reproduced exactly, including the native example. Remark: "native" is defined
+  with zeroing in R800 and with deletion in R801; the two agree by R803.
+- R803. OK. Block form and column operation correct; N_1 = [[1, 1], [0, I]] proved directly (H3).
+
+Tests (S = scratch directory):
+- gcc -O2 -fopenmp -o S/lev2 audits/scripts/audit_r1758_r1760_level2.c (run 149 program plus the line "R798-R800").
+  S/lev2 ex 4: 53760 3-cycles, formula holds for all, no cross terms, Z_odd empty (as 626.2).
+  S/lev2 rnd 5 150 3000000 120: 8559 3-cycles, (1_C + 1_S) N = 1_Zodd for all; (i), (ii) never violated; rows never
+  meet span(C); cross terms 298, all with B(w, C) = 0 and im M_w = span(s, w); 149 points, all even; Z_odd empty.
+  S/lev2 rnd 6 150 6000000 70 | rnd 6 151 40000000 70 | rnd 6 152 16000000 40 | rnd 6 153 16000000 110:
+  3-cycles 6518 | 42665 | 17610 | 6319, formula holds for all; cross terms 171 | 1032 | 212 | 211, all with
+  B(w, C) = 0 and im M_w = span(s, w), none in span(C); points 93 | 568 | 110 | 118, odd 15 | 104 | 8 | 25;
+  cycles with Z_odd nonempty 12 | 79 | 7 | 22; Z_odd = L2 for all cycles; all nodes of Z_odd: exactly one arc from
+  S, none to C or S, im M_w = span(w, s), w + s not in R_2, five images of R800 (i), im M_(w + s) in span(w, s, c);
+  closure (1_C + 1_S + 1_T2) N = 0 in all nonempty cycles; tree depth never above 2.
+- gcc -O2 -fopenmp -o S/dsum audits/scripts/audit_r1761_r1763_dirsum.c
+  S/dsum 3: forms 512; singular 56, with a singular deletion core 0, native 56; pairs 1536, equal corank 1536;
+  N_1 singular 0, not of shape [[1,1],[0,I]] 0; wrong R_2 of the direct sum 0.
+  S/dsum 4 (66 s): singular 55440, with a singular core 34452, native 20988; pairs 67108864, equal corank
+  67108864, zeroed singular 7340032 (= 4 x 1835008); N_1 singular 0, wrong shape 0; wrong R_2 0; example of R801
+  (ii): corank 1, cores 0 0 0 0.
+
+Verdict: second AI audit: no gap found in R798, R799, R800 (i), R801 (i), (ii), (vi), R803; two missing lines
+supplied (H1, H2), no statement changed.

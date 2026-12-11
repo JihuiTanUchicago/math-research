@@ -21137,6 +21137,35 @@ For B = B prime + E (E(e, e) = e): R_2 = R prime_2 x {0} union R prime_1 x {1}; 
 2. The lemma explains R801 (vi) but says nothing about native singular forms.
 3. Section 31 of the write-up repeats proofs already in the registry; it adds no new mathematics.
 
+## Auditor revision (2026-12-11, second AI audit, run 150: Sections 626 to 629 and 631, rounds 1758 to 1761, 1763)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 150.
+Section 630 (R802, symmetric-function formula for Q2) is NOT audited (it belongs with Sections 620, 621). The proofs
+of 626.1 (R798), 627.1 (R799), 628 (R800 (i)) and 631.1 (R803) were checked step by step against the registry rows;
+no gap found. Two missing lines are supplied.
+
+H1 (626.1 and R798 (iii), missing case, MINOR). The argument "im M_w = span(s, w) meets span(C) only in 0" needs
+s, w and s + w outside span(C); the hypothesis "w outside s + span(C)" gives only s + w. The point w in span(C) is
+excluded separately: B(s, t) lies in span(c) for every t in span(C) (R796: B(s, c) = c, B(s, succ c) in {0, c},
+B(s, pred c) = 0), so B(s, t) != s and row_s vanishes on all of span(C), not only on C as in (i).
+
+H2 (R798, consequence, unstated step). For w with B(w, C) = 0 the entry row_s(w) is the arc indicator s -> w: such a
+w is not s (B(s, c) = c != 0) and is not in the pendant coset of s (coset pendants receive an arc from C), so by (ii)
+it lies outside s + span(C) whenever row_s(w) = 1. For w with B(w, C) != 0, (iii) and (ii) give row_s(w) = 1 iff w is
+in the coset of s. With R797 (one selected pendant per coset) the sum of the selected rows is 1_P(C) + 1_Z_odd(C).
+In 627.1 the facts "no arc from C to w" (B(v, w) = 0 != v) and "0 is not in Z_odd(C)" (no arc enters 0) are used
+silently; both are immediate.
+
+H3 (631.1, R803). The fact quoted from R752 has a two-line proof: for nonzero x in R_1, im M_x = span(x); for
+distinct nonzero x, y in R_1, B(x, y) lies in span(x) and in span(y), so it is 0. Hence N_1 = [[1, 1], [0, I]].
+The exact check was extended by the auditor to all four coordinates r at d = 4 (67108864 pairs, all with equal
+corank; referee item 1 of 631.3), and the description of R_2 of the direct sum was checked on every pair.
+
+Data: 626 to 628 are confirmed on independent native random d = 6 forms (not lifts): 152 level-2 nodes in 120
+cycles, Z_odd(C) = L2 for all 73112 sampled 3-cycles, every level-2 node selected (rank M_(w + s) = 3), closure
+(1_C + 1_S + 1_T2) N = 0 in all 120 cycles, no depth 3. R801 (i), (ii) (55440 = 34452 + 20988, the displayed native
+form) and (vi) at d = 3, 4 are reproduced exactly; R801 (iii) to (v) and R800 (ii), (iii) were not rerun.
+
 ## 632. Round 1764: 4-cycles (R804) and item 118 summary
 
 ### 632.1 Data (r1764_c4.c)
