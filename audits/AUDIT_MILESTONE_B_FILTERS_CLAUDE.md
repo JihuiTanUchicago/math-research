@@ -6573,3 +6573,49 @@ Tests run (S = scratch directory).
 
 Verdict: second AI audit: no gap found in R769 to R774; four additions (revision C1 to C4 before Section 603 of the
 proof file), no statement withdrawn except the comparison sentence of R774 (artifact).
+
+
+## Audit pass, run 147, second part (2026-12-11): Sections 603 to 607 (R775 to R779)
+
+Audited text: same commit, Sections 603 to 607 and registry rows R775 to R779. Scope: lemma of 604.1 checked;
+exhaustive rows (d = 3, 4; t = 2 and t = 3) recomputed with the extended program of the first part (definitions used:
+"on a cycle" = lies on a closed directed walk in R_2; "on a shortest cycle" = lies on a closed walk of length equal
+to the girth; "predecessor p" = in-neighbour of x on such a walk). NOT done: rule G prime of R777 (depends on an
+unspecified index order), the rule C "task" column of 603.1, all hill-climbing rows (d = 5 of 603 to 606, all of
+607), the author programs r1735 to r1738 were not read. Section 608 (R780) is not audited.
+
+R775. Counts OK: d = 3: 56 forms, girth 3, single repair 56 = A = B, D = 0; d = 4: girth 3 in 50400, 4 in 5040;
+single repair 52080 = A = B, D = 0. Rule D is a theorem (revision D1). MINOR / limits: (i) is not a general fact:
+girth 5 occurs at d = 5 and girth L at d = L (revision D3).
+
+R776. (i) OK with the hypothesis p != 0 added (revision D2): B(p,x) = p gives M_x p = B(x,p) = p. Arcs p -> x with p
+outside im M_x: 0 in every form. (ii) d = 3: target 0: 56, target p: 56, target x + p: 0; d = 4: 52080, 52080,
+40320. Reproduced.
+
+R777. Rule G: 56 of 56 and 11760 of 55440 reproduced. Rule G prime not checked.
+
+R778. OK. Degree of f_x^c at most rank M_x <= 3. T = 2 reproduces R773. T = 3, d = 4: singular 3233712, repaired
+with one 3146352, with two 87360; f_x dependent in 2427312 (R755 (iii)). Extra: cyclic 3803232, so cyclic with
+invertible N in 569520 forms at t = 3.
+
+R779. Data only, not rerun. The sentence "no singular form found at d = 6, t = 2" is a limit of the search
+(revision D4), and "no form needed three modifications" does not extend: three are needed at d = 9.
+
+Tests run.
+- S/arcs ex 3; S/arcs ex 4 (lines R775, R776, R777 as quoted).
+- AUD_T=3 S/arcs ex 4 (28 s): "cyclic 3803232, N singular 3233712, singular without cycle 0, cyclic with invertible
+  N 569520; f_x dependent 2427312; repaired with 1: 3146352, 2: 87360, not with <= 2: 0".
+- S/arcs rnd 5 147 3000000 100: 9636 cyclic, girth 3: 9250, 4: 372, 5: 14; single 9219 = A = B, D 0; target 0:
+  9219, target p: 9219, target x + p: 3371; rule G invertible 5375.
+- S/arcs rnd 6 147 2000000 p, p = 60, 100, 150: girth 3 / 4 / 5: 2332 / 56 / 5, 1086 / 28 / 7, 196 / 7 / 0;
+  single = A = B in each (2328, 1096, 201); with two 65, 25, 2; never three.
+- S/arcs sum 6 147 1000000 20: girth 3: 331826, 4: 1738; single 316920 = A = B = target 0 = target p; D 0.
+  S/arcs sum 5 147 1000000 20: 543021 / 3396; 535846 = A = B = target 0 = target p; D 0.
+- python3 audits/scripts/audit_r1735_long_cycles.py: "L = d = 5: R_2 = [0, 1, 2, 4, 8, 16], shortest cycle 5, rank
+  N = 5 of 6" and the same pattern for L = 4, 6, 7, 8; L = 3: R_2 has 7 elements, rank 6.
+- python3 audits/scripts/audit_r1739_direct_sum_corank.py: blocks [3,3]: corank 2, 2 modifications; [3,4], [5,3]:
+  2; [3,3,3] (d = 9): N_2 = 19, corank 3, 3 modifications; [4,4,4]: 3; [3,3,3,3] (d = 12): corank 4, 4.
+
+Verdict: second AI audit: no gap found in R775 to R778 (scope above); rule D proved (D1); two conclusions limited:
+shortest cycles are not only of length 3 or 4 (D3); two modified witnesses are not always enough, C1522b answered
+negatively at t = 2 by direct sums (D4). R779 not rerun.

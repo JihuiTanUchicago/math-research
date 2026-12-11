@@ -20483,6 +20483,46 @@ p -> x implies p = M_x p in im M_x; for rank 2, im M_x = {0, x, p, x + p}.
 3. The repair search is limited to two modifications; it was not needed to go further, but the growth question (C1522b) is open.
 
 
+## Auditor revision (2026-12-11, second AI audit, run 147, second part: Sections 603 to 607, rounds 1735 to 1739)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, second pass of run 147.
+Every exhaustive count of Sections 603, 604, 605 (rule G), 606 is reproduced independently; rule G prime (order
+dependent) and the hill-climbing rows of 605 to 607 were not rerun. No error in the lemma of 604.1. Four additions,
+two of which limit conclusions drawn from the data:
+
+D1 (Section 603, rule D, proved: a modification at a rank-1 fibre never changes the rank). For every x the indicators
+[M_x z = w], w in im M_x, sum to the constant 1 = f_0, and 0 is in R_2. If rank M_x = 1 then im M_x = {0, x}, the only
+modified witness is [M_x z = 0] = f_0 + f_x, and the modified evaluation matrix is obtained from N by adding the row
+of 0 to the row of x. So "rank-1 repair: 0" in 603.1 and 604.2 holds for every form and every d. (For rank 2 the same
+identity reads [= 0] + [= p] + [= x + p] = f_0 + f_x.)
+
+D2 (Section 604.1, hypothesis). "im M_x = {0, x, p, x + p}" needs p != 0 as well as p != x; 0 -> x is an arc for every
+x (B(0, x) = 0). On a directed cycle p != 0 automatically, because 0 has no incoming arc (B(x, 0) = 0 != x), so the use
+of the lemma is correct.
+
+D3 (Section 603 and R775 (i), "shortest cycles have length 3 or 4 only" is an artifact of d <= 4 and of the sample).
+For every L >= 3 the form C_L of dimension d = L with B(e_i, e_(i+1)) = e_i (indices mod L) and all other mixed values
+0 has the directed cycle e_1 -> e_2 -> ... -> e_L -> e_1; for 3 <= L <= 8 (audits/scripts/audit_r1735_long_cycles.py)
+its shortest cycle has length L, R_2 = {0, e_1, ..., e_L} when 4 <= L <= 8, and N has corank 1. Random sparse forms also
+show it: 14 of 9636 cyclic forms at d = 5 and 12 of 3717 at d = 6 have shortest cycle 5. So the repair problem
+localizes to rank-2 fibres on shortest cycles of ANY length; the words "(length 3 or 4)" in R775 and in the C1521
+entry of OPEN_PROBLEMS.md describe d <= 4 only. What does survive at d = 5, 6 in every cyclic form tested (about
+0.9 x 10^6, runs in the audit file): a single repair exists iff one exists at a rank-2 fibre on a shortest cycle
+(rule B); in the runs where the targets were recorded (d = 5 random and direct-sum runs, d = 6 direct-sum run) both
+target 0 and target p (p a predecessor on a shortest cycle) then occur among the repairs.
+
+D4 (Sections 602, 607 and the question C1522b "are two modifications always enough?": NO at t = 2). One modified
+witness changes one row of N, so at least corank N modifications are needed. For the direct sum of three copies of
+C_3 (d = 9, N_2 = 19) corank N = 3, and three modifications suffice; four copies (d = 12): corank 4, four needed
+(audits/scripts/audit_r1739_direct_sum_corank.py; C_3 + C_3 at d = 6 has corank 2). So the number of modified
+witnesses needed is unbounded in d, already at t = 2, and "at most two in all data" reflects d <= 6. C1521 and C1522
+themselves hold on these forms. The same forms show that "no singular form found at d = 6, t = 2" (607.1, 607.2
+item 2) is a failure of the search: C_6, C_3 + C_3 and every direct sum with a cyclic block are singular at d = 6
+(revision C3). This agrees with the later direct-sum lemma R810 (Section 638, not audited yet), which was found
+independently here only as a numerical fact.
+Remark (t = 3): at d = 4, t = 3 the arc graph on R_3 is cyclic in 3803232 forms and N is singular in 3233712 of
+them, so "cyclic iff singular" is special to t = 2; "singular implies cyclic" holds trivially at every t.
+
 ## 608. Round 1740: per-clique second order versus first order (R780), F384
 
 ### 608.1 Exhaustive data (r1740_clique2.py)

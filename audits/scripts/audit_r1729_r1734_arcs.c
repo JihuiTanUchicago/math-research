@@ -1,4 +1,5 @@
-/* Audit run 147 (R769 to R774; MILESTONE_B Sections 597 to 602). Independent of the r1729 ... r1734 author programs.
+/* Audit run 147 (R769 to R779; MILESTONE_B Sections 597 to 607; environment variable AUD_T = rank threshold t,
+   default 2; for cyclic forms at t = 2 also girth, fibres on cycles, single repairs by location and target, rule G). Independent of the r1729 ... r1734 author programs.
    Normal form over F2: B(x,z)_k = x_k z_k + sum_{i<j} a[k][i][j] (x_i z_j + x_j z_i), M_x z = B(x,z).
    The form is stored as Bee[i][j] = B(e_i, e_j) (a d-bit vector; Bee[i][i] = e_i), B is then extended bilinearly.
    R_2 = {x : rank M_x <= 2} (x = 0 included), N_2 = |R_2|.
@@ -19,11 +20,12 @@
 #include <string.h>
 static int d, nz, npl; static unsigned long long plm[700];
 typedef struct { long forms, defpos, bviol, c1519, loadhist[8], loadbad, r1coll, cap, cap1, img, c1500,
-  cyc, sing, sing_nocyc, cyc_nonsing, opp, dep, dep_nonsing, rep[5], Lhist[8]; int minL, minslack; } S;
+  cyc, sing, sing_nocyc, cyc_nonsing, opp, dep, dep_nonsing, rep[5], Lhist[8],
+  girth[8], single, ruleA, ruleB, ruleD, t0, tp, txp, pnotin, ruleG; int minL, minslack; } S;
 static int ins(unsigned *piv, unsigned v){ while(v){int c=__builtin_ctz(v); if(!piv[c]){piv[c]=v;return 1;} v^=piv[c];} return 0; }
 static int rnk(const unsigned *r, int m){ unsigned piv[32]={0}; int k=0; for(int i=0;i<m;i++) k+=ins(piv,r[i]); return k; }
 static int rnk64(const unsigned long long *r, int m){ unsigned long long piv[64]={0}; int k=0; for(int i=0;i<m;i++){ unsigned long long v=r[i]; while(v){int c=__builtin_ctzll(v); if(!piv[c]){piv[c]=v;k++;break;} v^=piv[c];} } return k; }
-static int verbose=0;
+static int verbose=0, T=2; /* T: rank threshold (environment variable AUD_T, default 2; sections 603 to 607) */
 static void analyze(unsigned char Bee[6][6], S *s){
   unsigned char B[64][64]; unsigned long long im[64], rs[64]; int R[32], m=0, n1=0, n2=0, L=0, Q=0, L1=0;
   memset(B[0],0,64);
@@ -32,7 +34,7 @@ static void analyze(unsigned char Bee[6][6], S *s){
     for(int y=1;y<nz;y++) if(y&(y-1)) B[x][y]=B[x][y&(y-1)]^B[x][y&-y]; }
   for(int x=0;x<nz;x++){ unsigned long long v=0; for(int y=0;y<nz;y++) v|=1ULL<<B[x][y]; im[x]=v; }
   unsigned pL[8]={0}, pL1[8]={0}, pQ[16]={0};
-  for(int x=0;x<nz;x++){ int sz=__builtin_popcountll(im[x]); if(sz>4) continue;
+  for(int x=0;x<nz;x++){ int sz=__builtin_popcountll(im[x]); if(sz>(1<<T)) continue;
     if(m>=32){ s->c1500++; return; }
     R[m++]=x; unsigned row[6], comb[64]; 
     for(int k=0;k<d;k++){ unsigned r=0; for(int j=0;j<d;j++) if((B[x][1<<j]>>k)&1) r|=1u<<j; row[k]=r; L+=ins(pL,r); }
@@ -52,13 +54,14 @@ static void analyze(unsigned char Bee[6][6], S *s){
   s->loadhist[maxload>7?7:maxload]++;
   for(int i=0;i<m;i++) for(int j=i+1;j<m;j++) if(R[i]&&__builtin_popcountll(im[R[i]])==2&&__builtin_popcountll(im[R[j]])==2&&rs[R[i]]==rs[R[j]]) s->r1coll++;
   if(m>(1<<L)) s->cap++; if(1+n1>(1<<L1)) s->cap1++;
-  if(m>1+d+d*(d-1)/2) s->c1500++;
+  { int bs=1+d+d*(d-1)/2; if(T>=3) bs+=d*(d-1)*(d-2)/6; if(T>=4) bs+=d*(d-1)*(d-2)*(d-3)/24; if(m>bs) s->c1500++; }
   for(int x=1;x<nz;x++) for(int y=x+1;y<nz;y++) if((im[x]&im[y])==1ULL && B[x][y]) s->img++;
   unsigned N[32]; unsigned long long F[32]; int opp=0;
   for(int i=0;i<m;i++){ unsigned r=0; unsigned long long f=0; for(int j=0;j<m;j++) if(B[R[i]][R[j]]==R[i]) r|=1u<<j;
     for(int z=0;z<nz;z++) if(B[R[i]][z]==R[i]) f|=1ULL<<z; N[i]=r; F[i]=f; }
   for(int i=0;i<m;i++) for(int j=i+1;j<m;j++) if(((N[i]>>j)&1)&&((N[j]>>i)&1)) opp=1;
   if(opp) s->opp++;
+  for(int i=0;i<m;i++) for(int j=0;j<m;j++) if(i!=j&&((N[i]>>j)&1)&&!((im[R[j]]>>R[i])&1)) s->pnotin++;   /* R776 (i) */
   /* directed cycle: peel vertices without incoming arcs */
   unsigned alive=(m==32)?~0u:((1u<<m)-1); int ch=1;
   while(ch){ ch=0; for(int j=0;j<m;j++) if((alive>>j)&1){ int in=0; for(int i=0;i<m;i++) if(i!=j&&((alive>>i)&1)&&((N[i]>>j)&1)) in=1; if(!in){ alive&=~(1u<<j); ch=1; } } }
@@ -68,16 +71,33 @@ static void analyze(unsigned char Bee[6][6], S *s){
   if(dep&&!sing) s->dep_nonsing++;
   if(verbose&&def>0&&L<d&&s->bviol<=2){ printf("  def>0, L<d example: L=%d n1=%d n2=%d Q=%d Bee =",L,n1,n2,Q); for(int i=0;i<d;i++) for(int j=i+1;j<d;j++) printf(" (%d,%d):%d",i+1,j+1,Bee[i][j]); printf("  R_2 ="); for(int i=0;i<m;i++) printf(" %d",R[i]); printf("\n"); }
   if(sing){ /* minimal number of modified witnesses */
-    unsigned alt[32][3]; int na[32];
-    for(int i=0;i<m;i++){ na[i]=0; int x=R[i]; if(!x) continue;
-      for(int w=0;w<nz;w++) if(((im[x]>>w)&1)&&w!=x){ unsigned r=0; for(int j=0;j<m;j++) if(B[x][R[j]]==w) r|=1u<<j; alt[i][na[i]++]=r; } }
-    unsigned T[32]; memcpy(T,N,sizeof T); int found=0;
-    for(int i=0;i<m&&!found;i++) for(int a=0;a<na[i]&&!found;a++){ T[i]=alt[i][a]; if(rnk(T,m)==m) found=1; T[i]=N[i]; }
-    if(!found){ for(int i=0;i<m&&!found;i++) for(int a=0;a<na[i]&&!found;a++){ T[i]=alt[i][a];
-        for(int j=i+1;j<m&&!found;j++) for(int b=0;b<na[j]&&!found;b++){ T[j]=alt[j][b]; if(rnk(T,m)==m) found=2; T[j]=N[j]; } T[i]=N[i]; } }
-    if(!found){ for(int i=0;i<m&&!found;i++) for(int a=0;a<na[i]&&!found;a++){ T[i]=alt[i][a];
-        for(int j=i+1;j<m&&!found;j++) for(int b=0;b<na[j]&&!found;b++){ T[j]=alt[j][b];
-          for(int k=j+1;k<m&&!found;k++) for(int c=0;c<na[k]&&!found;c++){ T[k]=alt[k][c]; if(rnk(T,m)==m) found=3; T[k]=N[k]; } T[j]=N[j]; } T[i]=N[i]; } }
+    unsigned alt[32][7]; int altw[32][7], na[32], rk2[32];
+    for(int i=0;i<m;i++){ na[i]=0; int x=R[i]; rk2[i]=__builtin_popcountll(im[x])==4; if(!x) continue;
+      for(int w=0;w<nz;w++) if(((im[x]>>w)&1)&&w!=x){ unsigned r=0; for(int j=0;j<m;j++) if(B[x][R[j]]==w) r|=1u<<j; altw[i][na[i]]=w; alt[i][na[i]++]=r; } }
+    unsigned T_[32]; memcpy(T_,N,sizeof T_); int found=0;
+    if(T==2&&cyc){ /* Sections 603 to 605: walks of exact length k, girth, fibres on (shortest) cycles */
+      static __thread unsigned W[33][32]; unsigned A[32], oncyc=0, onshort=0; int g=0;
+      for(int i=0;i<m;i++) W[1][i]=A[i]=N[i]&~(1u<<i);
+      for(int k=2;k<=m;k++) for(int i=0;i<m;i++){ unsigned r=0; for(int j=0;j<m;j++) if((W[k-1][i]>>j)&1) r|=A[j]; W[k][i]=r; }
+      for(int k=2;k<=m;k++) for(int i=0;i<m;i++) if((W[k][i]>>i)&1){ oncyc|=1u<<i; if(!g) g=k; if(k==g) onshort|=1u<<i; }
+      s->girth[g>7?7:g]++;
+      if(verbose&&g>=5&&s->girth[g>7?7:g]<=2){ printf("  shortest cycle of length %d: Bee =",g); for(int i=0;i<d;i++) for(int j=i+1;j<d;j++) printf(" (%d,%d):%d",i+1,j+1,Bee[i][j]); printf("  R_2 ="); for(int i=0;i<m;i++) printf(" %d",R[i]); printf("\n"); }
+      int single=0,rA=0,rB=0,rD=0,t0=0,tp=0,txp=0;
+      for(int i=0;i<m;i++) for(int a=0;a<na[i];a++){ T_[i]=alt[i][a];
+        if(rnk(T_,m)==m){ single=1; if((oncyc>>i)&1) rA=1; if(!rk2[i]) rD=1;
+          if(rk2[i]&&((onshort>>i)&1)){ rB=1; int w=altw[i][a], x=R[i]; if(!w) t0=1;
+            for(int j=0;j<m;j++) if(((A[j]>>i)&1)&&((W[g-1][i]>>j)&1)){ if(w==R[j]) tp=1; if(w==(R[j]^x)) txp=1; } } }
+        T_[i]=N[i]; }
+      s->single+=single; s->ruleA+=rA; s->ruleB+=rB; s->ruleD+=rD; s->t0+=t0; s->tp+=tp; s->txp+=txp;
+      for(int i=0;i<m;i++) if(rk2[i]&&((oncyc>>i)&1)) for(int a=0;a<na[i];a++) if(!altw[i][a]) T_[i]=alt[i][a];
+      if(rnk(T_,m)==m) s->ruleG++;
+      memcpy(T_,N,sizeof T_); }
+    for(int i=0;i<m&&!found;i++) for(int a=0;a<na[i]&&!found;a++){ T_[i]=alt[i][a]; if(rnk(T_,m)==m) found=1; T_[i]=N[i]; }
+    if(!found){ for(int i=0;i<m&&!found;i++) for(int a=0;a<na[i]&&!found;a++){ T_[i]=alt[i][a];
+        for(int j=i+1;j<m&&!found;j++) for(int b=0;b<na[j]&&!found;b++){ T_[j]=alt[j][b]; if(rnk(T_,m)==m) found=2; T_[j]=N[j]; } T_[i]=N[i]; } }
+    if(!found&&T==2){ for(int i=0;i<m&&!found;i++) for(int a=0;a<na[i]&&!found;a++){ T_[i]=alt[i][a];
+        for(int j=i+1;j<m&&!found;j++) for(int b=0;b<na[j]&&!found;b++){ T_[j]=alt[j][b];
+          for(int k=j+1;k<m&&!found;k++) for(int c=0;c<na[k]&&!found;c++){ T_[k]=alt[k][c]; if(rnk(T_,m)==m) found=3; T_[k]=N[k]; } T_[j]=N[j]; } T_[i]=N[i]; } }
     s->rep[found?found:4]++; }
 }
 static void merge(S *t, const S *s){ long *a=(long*)t; const long *b=(const long*)s; int nl=(int)((char*)&t->minL-(char*)t)/sizeof(long);
@@ -88,13 +108,18 @@ static void report(const S *s){
   printf(" R770: max plane load histogram:"); for(int i=0;i<8;i++) if(s->loadhist[i]) printf(" %d:%ld",i,s->loadhist[i]); printf("; loads not in {0,1,3}: %ld; rank-1 line collisions %ld\n",s->loadbad,s->r1coll);
   printf(" R771: N_2 > 2^L: %ld; N_1 > 2^L_1: %ld; image lemma violations %ld; N_2 > binomial (or > 32): %ld\n",s->cap,s->cap1,s->img,s->c1500);
   printf(" R772: cyclic %ld, N singular %ld, singular without cycle %ld, cyclic with invertible N %ld, opposite arcs %ld; f_x dependent on F2^d %ld (of which N invertible %ld)\n",s->cyc,s->sing,s->sing_nocyc,s->cyc_nonsing,s->opp,s->dep,s->dep_nonsing);
-  printf(" R773: singular forms repaired with 1: %ld, 2: %ld, 3: %ld, not with <= 3: %ld\n",s->rep[1],s->rep[2],s->rep[3],s->rep[4]); }
+  printf(" R773: singular forms repaired with 1: %ld, 2: %ld, 3: %ld, not with <= 3 (<= 2 if T >= 3): %ld\n",s->rep[1],s->rep[2],s->rep[3],s->rep[4]);
+  printf(" R775: shortest cycle length:"); for(int i=0;i<8;i++) if(s->girth[i]) printf(" %d:%ld",i,s->girth[i]);
+  printf("; single repair exists %ld; at a fibre on a cycle (A) %ld; at a rank-2 fibre on a shortest cycle (B) %ld; at a rank-1 fibre (D) %ld\n",s->single,s->ruleA,s->ruleB,s->ruleD);
+  printf(" R776: repair at a rank-2 fibre on a shortest cycle with target 0: %ld, target p: %ld, target x+p: %ld; arcs p -> x with p not in im M_x: %ld\n",s->t0,s->tp,s->txp,s->pnotin);
+  printf(" R777: rule G (all rank-2 fibres on cycles to target 0) invertible in %ld forms\n",s->ruleG); }
 static unsigned long long rs_=88172645463325252ULL; static unsigned rnd(void){ rs_^=rs_<<13; rs_^=rs_>>7; rs_^=rs_<<17; return (unsigned)(rs_>>20); }
 static void decode(unsigned long long f, unsigned char Bee[6][6]){ int q=0; for(int i=0;i<d;i++){ Bee[i][i]=1<<i; for(int j=i+1;j<d;j++){ Bee[i][j]=Bee[j][i]=(f>>(q*d))&(nz-1); q++; } } }
 int main(int argc,char**argv){
   if(argc<2) return 1; const char *mode=argv[1];
   d = (!strcmp(mode,"ex")||!strcmp(mode,"rnd")||!strcmp(mode,"sum")) ? atoi(argv[2]) : 5; nz=1<<d;
   for(int u=1;u<nz;u++) for(int v=u+1;v<nz;v++) if((u^v)>v) plm[npl++]=1ULL|(1ULL<<u)|(1ULL<<v)|(1ULL<<(u^v));
+  if(getenv("AUD_T")) T=atoi(getenv("AUD_T"));
   S tot; memset(&tot,0,sizeof tot); tot.minL=99; tot.minslack=99;
   if(!strcmp(mode,"ex")){ int nb=d*d*(d-1)/2; long long nf=1LL<<nb;
     #pragma omp parallel
@@ -103,7 +128,7 @@ int main(int argc,char**argv){
       for(long long f=0;f<nf;f++){ decode(f,Bee); analyze(Bee,&s); }
       #pragma omp critical
       merge(&tot,&s); }
-    printf("d=%d exhaustive, %d planes\n",d,npl); report(&tot); return 0; }
+    printf("d=%d exhaustive, %d planes, T=%d\n",d,npl,T); report(&tot); return 0; }
   verbose=1; unsigned char Bee[6][6];
   if(!strcmp(mode,"rnd")){ rs_^=strtoull(argv[3],0,10)*0x9E3779B97F4A7C15ULL; long n=atol(argv[4]); unsigned p=atoi(argv[5]);
     for(long t=0;t<n;t++){ for(int i=0;i<d;i++){ Bee[i][i]=1<<i; for(int j=i+1;j<d;j++){ unsigned v=0; for(int k=0;k<d;k++) if(rnd()%1000<p) v|=1u<<k; Bee[i][j]=Bee[j][i]=v; } } analyze(Bee,&tot); }
