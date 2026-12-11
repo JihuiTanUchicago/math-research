@@ -63,3 +63,72 @@ second AI audit: no gap found.
 2. G4 is about global minimizers. The algorithm of step 5 only needs it for
    one solution, so nothing weaker is used; check this again when step 5 is
    audited (item 6).
+
+## Pass 2, 2026-12-11 (second AI audit, run 159; new angle: G4 rederived without reading the proof, independent brute force up to n = 6)
+
+- Audited file revision: blob 647dc7bf93, last modified in commit 8739bc6 (text unchanged since pass 1); HEAD eba7a1e.
+- Scope: Setting, G1 to G4 and Remarks 1 to 3, lines 1 to 99. G4 was first rederived from the statement alone
+  (request of pass 1), then compared with the written proof.
+- Auditor: a Claude session of the same model family as the author.
+
+### Rederivation
+
+Tangent formulation. The group GL(V)^m acts on tuples (E_j), one factor per error, centers fixed. In the direction
+(X_j), X_j in gl(V), the derivative of sum_{j<k} M_jk F_j F_k is sum_{i,j} M_ij F_i (X_j . E_j), with X . E the
+derivation action. For X_j = y (x) l_j with ONE common y this is y . J(l), and the first-order formula is exact
+because the only second-order term carries y^2 = 0 (two different vectors y_j, y_k would leave a term
+y_j y_k a_j a_k). The finite map id + y (x) l_j has support image g_j(S_j), so no rank increases, and if
+y lies in S_a with l_a(y) = 1 it kills y, so rank E_a drops. Minimality therefore forbids: y in S_a,
+l_a(y) = 1, y . J(l) = 0. This is the written proof; the steps agree one by one (G1, G2, G3, G4).
+
+**Z1 (auditor, sharpening G4').** The rederivation only uses y . J(l) = 0, not J(l) = 0. So for a legal
+solution of minimal total error rank:
+
+> for y in V and l = (l_j): if y . J(l) = 0 in Lambda^4 V, then l_j(y) = 0 for every j with y in S_j.
+
+G4 is the case J(l) = 0 (take, for l_a not zero on S_a, any y in S_a with l_a(y) = 1). The proof is the proof
+of G4 word for word, with "by G3 the tuple satisfies the equation" justified by y . J(l) = 0. G4' is strictly
+stronger as a test: in the controls below, non-minimal solutions violate G4' far more often than G4 (at n = 6,
+rho = 4: 0 of 240 violate G4, 182 of 240 violate G4'). Not used anywhere in the repository; recorded here only.
+It is not added to the proof file because it is an addition, not a repair.
+
+### Findings
+
+| Statement | Finding |
+|---|---|
+| G1, G2, G3 | OK (rederived) |
+| G4 | OK; holds on every minimizer of every instance below, as does G4' |
+| Remark 3 | OK: l_j(y) = 0 gives g_j^2 = id |
+
+No MINOR, GAP or ERROR. No change to the proof file.
+
+### Tests
+
+`python3 audits/scripts/audit_fpt_step3_pass2.py` (standard library, 30 s; independent of the pass 1 script:
+forms are integers, E_2 or E_3 obtained by enumeration or by a linear solve). For each instance ALL legal
+solutions are enumerated and every minimizer is tested.
+
+```
+n=5 m=2 rho=2: 12 instances, 8768 legal solutions, 112 minimizers (minimal totals seen [2]): G4 and G4' hold on all; control on 720 non-minimal solutions: G4 fails on 42, G4' fails on 462
+n=5 m=2 rho=4: 6 instances, 193536 legal solutions, 68 minimizers (minimal totals seen [2]): G4 and G4' hold on all; control on 360 non-minimal solutions: G4 fails on 168, G4' fails on 358
+n=5 m=2 rho=4, G_1 = G_2: 4 instances, 129024 legal solutions, 64 minimizers (minimal totals seen [2]): G4 and G4' hold on all; control on 240 non-minimal solutions: G4 fails on 142, G4' fails on 240
+n=5 m=2 rho=4, G_1 = 0: 4 instances, 129024 legal solutions, 572 minimizers (minimal totals seen [2, 4]): G4 and G4' hold on all; control on 240 non-minimal solutions: G4 fails on 136, G4' fails on 239
+n=5 m=3 triangle rho=2: 3 instances, 349952 legal solutions, 44 minimizers (minimal totals seen [2]): G4 and G4' hold on all; control on 180 non-minimal solutions: G4 fails on 47, G4' fails on 176
+n=6 m=2 rho=2: 4 instances, 98 legal solutions, 98 minimizers (minimal totals seen [4]): G4 and G4' hold on all; control on 0 non-minimal solutions: G4 fails on 0, G4' fails on 0
+n=6 m=2 rho=2, G_1 = G_2: 2 instances, 6960 legal solutions, 6960 minimizers (minimal totals seen [4]): G4 and G4' hold on all; control on 0 non-minimal solutions: G4 fails on 0, G4' fails on 0
+n=6 m=2 rho=4 (linear solve for E_2): 3 instances, 35680 legal solutions, 650 minimizers (minimal totals seen [4, 6]): G4 and G4' hold on all; control on 180 non-minimal solutions: G4 fails on 0, G4' fails on 161
+n=6 m=2 rho=4, G_1 = G_2: 1 instances, 10432 legal solutions, 22 minimizers (minimal totals seen [4]): G4 and G4' hold on all; control on 60 non-minimal solutions: G4 fails on 0, G4' fails on 21
+ALL CHECKS PASSED
+```
+
+Limitations: the minimal total error rank is at most 6 in all instances (2 in most n = 5 instances); n <= 6,
+m <= 3. For rho = 2 at n = 6 every legal solution found is a minimizer, so there is no control in those two rows.
+
+### Verdict
+
+second AI audit: no gap found (pass 2).
+
+### For a later pass
+
+Does step 4 or step 5 become simpler with G4' (injectivity of l -> y . J(l) on covectors with l_j(y) = 1)?
+Not examined.
