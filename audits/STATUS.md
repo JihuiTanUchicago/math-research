@@ -2862,3 +2862,8 @@ that is not an auditor commit.
   Next: 656 (R828, computation: corank-two pairs with consistent() of run 151, certificates), then 579 (R751,
   adversarial search, r1711_dom5.c), then any new section the research session adds (674 onward), then re-read
   R755 and R773 as the last links of C1500 at t = 2; the rest of the list is unchanged.
+  Note for the star search (not in the audit file, heuristic, unchecked): on a star W2 = 2^-m sum_x F(x) K2(abs(x))
+  with K2(w) = ((m - 2w)^2 - m)/2, so abs(W2) <= E abs(K2) which is about 0.48 m; a violation abs(W2) > D^2 needs
+  m >= about 2 D^2 edges (D = 3: m >= 19), so small m cannot decide it; for D = 2 the Fourier support of
+  (-1)^quadratic is a coset of dimension 2h with coefficients 2^-h, which seems to give abs(W2) <= 21/8 (attained,
+  m = 7): worth writing as a lemma and checking.
