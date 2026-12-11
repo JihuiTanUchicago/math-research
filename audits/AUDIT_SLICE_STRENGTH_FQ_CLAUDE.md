@@ -348,3 +348,53 @@ constants 100/99 and 4/3 (G1); second AI audit: OPEN GAP for the clause 'c < 1.3
 Next slice: from line 498 (round 573).
 A later pass should look at: N6 (new auditor text); the KMZ statements and Nemhauser-Trotter in the originals;
 later uses of R104 / R105 with the 1.36 clause (R115, R131 cite R104: check which constants they use).
+
+## Audit pass, run 164 (second item), 2026-12-11: lines 498 to 538 (rounds 573 to 579: F037 notes, R107, F038, R108, R109, plane support)
+
+Audited text: proofs/SLICE_STRENGTH_FQ_CLAUDE.md, blob 84c85764e6 (after the first auditor revision of run 164; lines
+498 to 538 unchanged since the research session wrote them). Read completely, line by line.
+
+### Findings
+
+- Round 573: SAT data and a negative note (F037); no proof. Not re-run.
+- Round 575, R107. Equations and the dichotomy at a non-private c (at most one M-edge; every other edge has a
+  private x- or y-coordinate): OK. Pieces: |L(c)| = 1 empty; |L(c)| >= 2 solve for a private coordinate p_c of a
+  surviving edge; the conditions p_c != 0 are 'sum of the other surviving terms != 0', nonzero polynomials (distinct
+  edges at c have distinct (x, y) pairs) in coordinates other than the p_c', so the piece is a nonempty open subset
+  of a graph over a torus: codimension |S| + #{c : |L(c)| >= 2}: OK. Lower bound: OK (M8: wording for fully private
+  edges; one parenthesis not needed).
+  G3 (GAP in the upper-bound step, repaired). The one-pass recipe can give an empty piece: explicit 5-edge instance
+  in the class, both choices of coordinate fail (test T1b). Repair by iterating; each treated z-vertex lies in the
+  cover and is treated once, so the final codimension is at most VC(H). Statement of R107 unchanged. Over all
+  2^N exact zero sets the minimum admissible codimension equals VC(H) on 300 random instances (test T1), which
+  confirms the statement independently of the recipe.
+- Round 576: audit list OK. F038: x cross y = 0 iff parallel; dim Z = 4; GR = 2 < 3 = sc; count
+  p^4 + p^3 - p verified for p = 3, 5, 7 (T3). The mod 17 observation: not re-run.
+- Round 577: semicontinuity (fibres are cones, so the fibre dimension is upper semicontinuous on the base): OK.
+  R108: OK. Matching inside the Levi-Civita support: OK (T5). Coverage statistics: not re-run.
+- Round 578, R109: property (P) is exactly what the piece analysis uses; lower bound unchanged; upper bound with
+  the repair G3: OK. Test T1 includes 150 members of class W. Symmetry of GR in the factors is quoted from KMZ.
+- Round 579: exponent matrix of rank 6 (T4), so all nonzero coefficient vectors are equivalent to all ones (M9);
+  valuation count: dim Z = 3; |Z(F_p)| = 4p^3 - 3p^2 verified for p = 3, 5 (T4). The n = 4 estimates: not re-run.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r573_579.py        (under 1 s)
+
+      T1  R107 / R109: min admissible codimension = VC(H): 150 members of the matching class, 150 of class W ok
+          one-pass recipe of round 575 gives a non-admissible zero set in 0 instances; the iterated recipe always ends within VC (iteration used in 0)
+      T2  F_5 brute force on 40 instances: non-admissible pieces empty, admissible pieces within the bound; 629 of 629 admissible pieces nonempty over F_5
+      T1b explicit instance (5 edges, cover = the three z-vertices): one-pass recipe fails for both coordinates, one more step gives codimension 3 = VC ok
+      T3  F038: |Z(F_p)| = p^4 + p^3 - p for the Levi-Civita tensor, p = 3, 5, 7 ok (dim Z = 4, GR = 2)
+      T4  round 579: exponent matrix rank 6; |Z(F_p)| = 4p^3 - 3p^2 for p = 3, 5 ok (dim Z = 3, GR = 3)
+      T5  round 577: the Levi-Civita support contains a matching of size 3 ok
+
+  Limitation of T1: the random instances never triggered the one-pass failure (the brute-force minimum cover
+  prefers x- and y-vertices); the failure is shown only by the hand-built instance T1b.
+
+### Verdict
+
+Lines 498 to 538. R107, R109: second AI audit: gap repaired (G3: the upper-bound recipe must be iterated; statements
+unchanged). F038, R108, round 579: second AI audit: no gap found. Not PROVEN. Next slice: from line 539 (round 580).
+A later pass should look at: papers/partition_rank_hardness.tex Theorem R107 (line 210 onward) for the same
+upper-bound wording; the n = 4 gap supports; KMZ Theorem 3.2 and Lemma 5.5 in the original.

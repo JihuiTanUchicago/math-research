@@ -508,7 +508,7 @@ Class. H a 3-partite 3-uniform hypergraph (parts X, Y, Z) in which every edge ha
 **Theorem (R107).** GR(T_H) = VC(H).
 Proof. Z = {(x,y) : T_H(x,y,.) = 0} is cut out by f_c = sum_{e : e_3 = c} c_e x_{e_1} y_{e_2}, c in Z. If c is the private vertex of an edge, f_c is a monomial. If c is not private, every edge at c is an M-edge (at most one, since M is a matching) or has a private x- or y-coordinate, which occurs in no other edge. Stratify by the exact zero set S of the x- and y-coordinates; let L(c) be the edges at c with both coordinates outside S. On the stratum, f_c restricted is a nonvanishing monomial if |L(c)| = 1 (empty piece), vanishes if L(c) is empty, and if |L(c)| >= 2 some surviving edge has a private coordinate p, so f_c = 0 can be solved for p (with p != 0 after choosing the remaining terms with nonzero sum); distinct c use distinct private coordinates. Hence every nonempty piece has codimension |S| + #{c : |L(c)| >= 2}.
 Lower bound: C = (non-private vertices with coordinate in S) + (for each private coordinate in S, one non-private vertex of its edge) + {c : L(c) nonempty} is a vertex cover (an edge with a coordinate in S is hit; otherwise it survives at its z-vertex c, which is non-private since a private c would give a nonvanishing monomial), and |C| <= codimension.
-Upper bound: take a minimum cover without private vertices (swap them for another vertex of their edge); S = its x- and y-vertices; for each z-vertex c of the cover with |L(c)| = 1 put a coordinate of the surviving edge into S instead. The resulting piece is nonempty with codimension <= VC(H). QED.
+Upper bound: take a minimum cover without private vertices (swap them for another vertex of their edge); S = its x- and y-vertices; for each z-vertex c of the cover with |L(c)| = 1 put a coordinate of the surviving edge into S instead. The resulting piece is nonempty with codimension <= VC(H). QED. [Auditor annotation, run 164, 2026-12-11: as written (one pass, 'a coordinate of the surviving edge') this step can produce an empty piece; it must be iterated. See G3 in the second Auditor revision of run 164 at the end of this file. The theorem is not affected.]
 Consequences: (1) C565 (GR = sc) holds on this whole class (sr = VC by Sawin-Tao after the constant-sum labelling); (2) the 3-SAT gadget of R095 also gives GR hardness; (3) GR = SR on these instances.
 Checks (r575_class.py): 25 random members of the class (one matching edge plus 1-3 private-vertex edges, random coefficients 1..4), GR estimated from exact counts over F_5, F_7, F_11: rounded GR = VC(H) in all (max deviation 0.20).
 
@@ -2658,3 +2658,44 @@ Kopparty-Moshkovitz-Zuiddam and the vertex-cover hardness sources (quoted, not r
 Verdict for lines 403 to 497: R103, R106: second AI audit: no gap found (hardness corollaries conditional on the
 quoted vertex-cover theorems). R104 (the two bounds): no gap found. R104 Corollary and R105: second AI audit: gap
 repaired for 100/99 and 4/3 (G1); OPEN GAP for the 1.36 clause at order 3 (G2). Not PROVEN.
+
+## Auditor revision (second AI audit, run 164, 2026-12-11, second item): lines 498 to 538 (rounds 573 to 579: R107, F038, R108, R109)
+
+Original text is kept; one annotation was appended to the upper-bound step of R107 (round 575). Details and tests:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md (second pass of run 164), audits/scripts/audit_slice_strength_fq_r573_579.py.
+
+G3. (GAP in one step, repaired; the statements of R107 and R109 are unchanged. Round 575 upper bound, reused in
+   round 578.) The recipe 'S = the x- and y-vertices of a minimum cover; for each z-vertex c of the cover with
+   |L(c)| = 1 put a coordinate of the surviving edge into S instead' does not always give a nonempty piece: the
+   new zero coordinate can kill an edge at another z-vertex c' and bring |L(c')| from 2 down to 1. Example (in the
+   class of R107): edges (x1, y1, c), (x1, p, c'), (x2, p', c'), (q, y1, c''), (q', y2, c'') with p, p', q, q'
+   private; VC = 3 and {c, c', c''} is a minimum cover; S = empty has |L(c)| = 1, and after putting x1 (resp. y1)
+   into S one gets |L(c')| = 1 (resp. |L(c'')| = 1), an empty piece. (Test T1b.)
+   Repair. Start with S = the x- and y-vertices of a minimum cover C and repeat: while some z-vertex c has
+   |L(c)| = 1, put a coordinate of its surviving edge into S (a private one if the edge has one; then no other
+   edge is affected). Since S only grows, L(c) only shrinks. A z-vertex outside C has L(c) empty from the start
+   (all its edges are covered by x- or y-vertices of C), so every treated c lies in C; a treated c has L(c) empty
+   afterwards, so it is treated once and is not among the c with |L(c)| >= 2 at the end. The loop stops with
+   |L(c)| != 1 for all c, so the piece is nonempty (round 575), of codimension
+       |C cap (X + Y)| + #treated + #{c : |L(c)| >= 2} <= |C cap (X + Y)| + |C cap Z| = VC(H).
+   The swap of private vertices out of the cover is not needed for this argument. The same repair serves R109
+   and, with 'private coordinate of that edge' as the choice, it is what round 571 already does for R106.
+
+M8. (Round 575, lower bound.) 'one non-private vertex of its edge' has no meaning for a fully private edge; take
+   any vertex of the edge (round 576 mentions the case). The parenthesis 'which is non-private since ...' is not
+   needed: a surviving edge puts its z-vertex into C whether private or not, and |L(c)| != 1 on a nonempty piece
+   gives |C| <= |S| + #{c : |L(c)| >= 2}.
+M9. (Round 579.) Rank 6 of the exponent matrix makes EVERY nonzero coefficient vector on the plane a + b + c = 2
+   torus-equivalent to all ones over an algebraically closed field, not only generic ones; so GR = 3 for all
+   nonzero coefficients there.
+
+Checked with no finding: the piece analysis of R107 (existence of a private coordinate when |L(c)| >= 2; the
+conditions 'other terms have nonzero sum' are nonzero polynomials not involving the solved coordinates, so they
+hold on a dense open set of the stratum torus), the lower bound, round 576 audit list, F038 (Z = pairs of parallel
+vectors, |Z(F_p)| = p^4 + p^3 - p, GR = 2), the semicontinuity argument and R108 (round 577), R109 (round 578),
+the valuation count of round 579 (|Z(F_p)| = 4p^3 - 3p^2). Not re-run: experiments/s22 scripts r573 to r579 (SAT,
+point-count fits); the n = 4 gap supports of rounds 578, 579 were not examined. Quoted, not read: KMZ Lemma 5.5
+and Theorem 3.2, Sawin-Tao.
+
+Verdict for lines 498 to 538: R107, R109: second AI audit: gap repaired (G3, upper-bound step). F038, R108: second
+AI audit: no gap found. Not PROVEN.
