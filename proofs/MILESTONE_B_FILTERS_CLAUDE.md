@@ -20199,6 +20199,47 @@ Minimum slack 0; never negative.
 3. No proof of C1519 yet; the row lemma is elementary.
 
 
+## Auditor revision (2026-12-11, second AI audit, run 146: Sections 591 to 596, rounds 1723 to 1728)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 146.
+
+B1 (Section 591.1, self-contained proof of c_2(D) = 2 floor(D/2)^2; replaces the citation of the V. Markov coefficient
+theorem by the endpoint case of the A. Markov inequality). Let p have degree <= D and abs(p) <= 1 on [-1, 1], and
+m = floor(D/2). The even part p_e(x) = (p(x) + p(-x))/2 has the same x^2 coefficient, is bounded by 1 and equals q(x^2)
+with deg q <= m and abs(q) <= 1 on [0, 1]; [x^2] p = q'(0). Put r(s) = q((1 + s)/2), so abs(r) <= 1 on [-1, 1],
+deg r <= m and q'(0) = 2 r'(-1). By A. Markov abs(r'(-1)) <= m^2, so abs([x^2] p) <= 2 m^2, with equality for
+r = T_m, that is p(x) = T_m(2 x^2 - 1) = T_(2m)(x). QED. (As recorded in R781, F385 this polynomial fact does not
+bound W_2; that withdrawal is not affected.)
+
+B2 (Section 595.1, the lemma is an equality). dim span{h(M_x z) : x in R_2} = 1 + L + Q exactly, for every d and every
+form; hence C1519 is EQUIVALENT to C1516b at t = 2 (not only sufficient for it).
+Proof. Let Lin be the sum of the row spaces of M_x, x in R_2 (dimension L), W = Lin^perp = intersection of the kernels
+of M_x, x in R_2, and Sigma the span. Sigma = <1> + {l . z : l in Lin} + P with P spanned by the products
+(u_x . z)(v_x . z), rank M_x = 2 (Section 595.1). The map "quadratic part" (coefficients of z_i z_j, i < j, in the
+multilinear form) sends (u . z)(v . z) to u ^ v and kills <1> + Lin, so its image on Sigma has dimension Q and its
+kernel is the set of affine functions in Sigma. Every function in Sigma is invariant under z -> z + w, w in W, because
+each h(M_x z) is. An affine function c . z + b with this invariance has c . w = 0 on W, so c lies in W^perp = Lin.
+Hence the kernel is <1> + Lin, of dimension 1 + L, and dim Sigma = 1 + L + Q. QED.
+Consequence: the linear parts u o v of dependent products never leave Lin, so "the linear parts of the products only
+add" in 595.1 can be replaced by "add nothing". Test (audits/scripts/audit_r1727_r1728_span.c, truth tables of the
+fibre indicators, independent of r1727_plucker.c): dim Sigma = 1 + L + Q in all 512 forms (d = 3) and all 2^24 forms
+(d = 4); dim Sigma >= N_2 in all of them. Status: second AI audit lemma, not independently reviewed.
+
+B3 (Section 593.1 and R765, the maxima are not converged and one conclusion is false). With 12 restarts x 500 steps
+(seed 146, audits/scripts/audit_r1725_second_big.py; the table used 6 x 150) the n = 6 rows become
+| n | D | k | max abs(second)/(rho D) (table) | (run 146) | max cancellation ratio (table) | (run 146) |
+|---|---|---|---|---|---|---|
+| 6 | 2 | 3 | 0.1094 | >= 0.1250 | 0.800 | >= 0.850 |
+| 6 | 2 | 4 | 0.1979 | >= 0.3021 | 0.810 | >= 0.850 |
+| 6 | 3 | 3 | 0.0742 | >= 0.0879 | 0.588 | >= 0.850 (inclusion) |
+| 6 | 3 | 4 | 0.1649 | >= 0.2014 (inclusion) | 0.778 | >= 0.8534 |
+"Inclusion": polynomials of degree <= 2 are among those of degree <= 3, so the D = 3 maximum of abs(second)/(rho D) is
+at least 2/3 of the D = 2 maximum and the D = 3 cancellation ratio is at least the D = 2 one; the D = 3 climbs of both
+the author and this run (0.1738, 0.7267) are below these values, so they are not converged either. The sentence of
+R765 "at small n the second-order term stays below 0.2 rho D" is therefore FALSE at n = 6, k = 4, D = 2 (0.3021);
+"comparable to M_adj/rho" (0.25 and 0.5) still describes the new values. F377 (little cancellation across K) is
+strengthened, not weakened. All values are lower bounds on the true maxima.
+
 ## 597. Round 1729: dichotomy test (R769), F379
 
 ### 597.1 Data

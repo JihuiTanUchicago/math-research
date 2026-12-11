@@ -6444,3 +6444,66 @@ Verdict: R756, R757, R758, R759 (i), (ii), R760 (i): second AI audit: no gap fou
 number (0.3684), corrected. R761 (iii): two hill-climbing entries replaced by larger attained values. R760 (iii)
 / C1517: second AI audit: gap repaired in the range M <= n/(8k) (auditor lemma J), OPEN beyond. R762 (i), (ii):
 withdrawn by the author; pointer added. Not an independent human review.
+
+## Audit pass, run 146 (2026-12-11): Sections 591 to 596 (R763 to R768)
+
+Audited file state: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 10e0184 (last research commit; ba6ca38 is the
+auditor commit of run 145). Scope: Sections 591 to 596 read completely, registry rows R763 to R768, R752, R755, R781
+read completely, all six author scripts of experiments/s41 (r1723 to r1728) read; C1516b and C1519 read in
+OPEN_PROBLEMS.md. NOT audited: the n = 7 row of 593.1 (short run, not rerun); in 594.1 only the check lines
+(n = 10^4) and the row matching, k = 32, D = 2..32 were reproduced (the script was stopped by the time box, D = 64
+and the other rows were not rerun); the limit constant 0.597 of R766 was not derived; Section 579 still open.
+
+Findings by result.
+
+R763 (c_2(D) = 2 floor(D/2)^2). OK. Even-part reduction is correct (degree <= D - 1 for odd D, same x^2
+coefficient). [x^2] T_D = D^2/2 in absolute value for even D (from (1 - x^2) T'' - x T' + D^2 T = 0 at 0). The cited
+V. Markov theorem is not needed: derived from scratch from the endpoint A. Markov inequality (revision B1 in the
+proof file). LP of the author rerun: 2, 2, 8, 8, 18.000013, 18.000013, 32. The application to W_2 is withdrawn
+(F385), which the registry row already says.
+
+R764 (mixture identity). OK. Exchange of the sums over pairs and over K, using Pr[{e,f} subset E(K)] = fraction
+of K containing both edges. Author script rerun: identity errors <= 1.4e-17, all four data rows reproduced exactly.
+The sentence with the bound 2 floor(D/2)^2 is withdrawn in the row header (F385); the script still prints
+"(bound 2)", which is the withdrawn bound (MINOR, script only).
+
+R765 (adversarial second-order data). ERROR in one conclusion, MINOR otherwise. The table is reproduced exactly with
+the author's seed, but the maxima are not converged: 12 restarts x 500 steps (seed 146) give 0.1250 / 0.850,
+0.3021 / 0.850, 0.0879 / 0.7267, 0.1738 / 0.8534 for (D, k) = (2,3), (2,4), (3,3), (3,4) against 0.1094 / 0.800,
+0.1979 / 0.810, 0.0742 / 0.588, 0.1649 / 0.778. By inclusion of degree <= 2 in degree <= 3 the D = 3 values are at
+least 0.0833, 0.2014 and 0.850, so even the rerun is not converged at D = 3. "The second-order term stays below
+0.2 rho D" is false at n = 6, k = 4, D = 2. F377 stands (ratio up to 0.85). Revision B3.
+
+R766 (growing degree). OK within scope: check lines 2.5137, 4.8341, -9.5756 and the row matching, k = 32:
+0.7500, 0.6284, 0.6043, 0.5985, 0.5970 with full/first = 1.0000000000 reproduced. Formulas of the script (series
+of R749, R750, tail cut) were audited in run 143/144 and not re-derived here.
+
+R767 (lower bound 1 + L + Q). OK, and sharpened. The functions are F2-valued, the span is over F2, R_2 contains
+x = 0, N_2 = abs(R_2). Rank 1: functions of M_x z are spanned by 1, u . z; rank 2: by 1, u . z, v . z,
+(u . z)(v . z); a change of basis of the row space changes the product by an element of the row space and leaves
+the wedge unchanged. Quadratic part of (u . z)(v . z) in the multilinear form is u ^ v, linear part u o v
+(z_i^2 = z_i). So dim span >= 1 + L + Q. New (revision B2): equality holds, because every function in the span is
+invariant under the common kernel W of the M_x, and an affine function with that invariance has its linear part
+in W^perp = Lin. Hence C1519 <=> C1516b at t = 2. The header comment of r1727_plucker.c already says "dim span =
+1 + L + Q" without proof; the section says ">=". Counts reproduced: d = 3: 0 failures, 392 dependent, 510
+non-symmetric; d = 4: 0, 493528, 16777200; d = 5 (200 x 1500, seed 1): 300200 forms, 0, 32963; d = 6 (40 x 800,
+seed 2): 32040 forms, 0, 3946. Larger climbs with seed 146: d = 5: 1200400 forms, 0 failures; d = 6: 300100
+forms, 0 failures. The non-symmetry remark is correct (B symmetric means M_x z = M_z x).
+
+R768 (structure of C1519). OK. (i) row_k = x_k e_k + (A_k x)^T, row_k . x = x_k + x^T A_k x = x_k (alternating);
+for x != 0 some row has product 1 with x, so the functional is nonzero on the row space and, at rank 2, its kernel
+there has exactly one nonzero vector. (ii) N_2 = 1 + #rank-1 + #rank-2 gives the equivalence with exc >= def.
+Joint distribution reproduced by the author program (d = 3) and by an independent program (d = 3 and d = 4, all
+eleven cells at d = 4 identical; slack 0 in 260 and 5053336 forms; row lemma 0 failures). (iii) is an observation;
+C1519b was later refuted by the author at d >= 5 (F379, Section 597), not audited here.
+
+Tests run.
+- gcc -O2 audits/scripts/audit_r1727_r1728_span.c; ./a.out 3; ./a.out 4 (53 s): "lemma T >= 1+L+Q failures 0;
+  T > 1+L+Q in 0 forms; T < N_2 (C1516b) 0; 1+L+Q < N_2 (C1519) 0; row lemma failures 0; slack 0 in 260 /
+  5053336 forms" and the (def, exc) histograms as in R768.
+- experiments/s41: python3 r1723_c2lp.py; r1724_mixture.py; r1725_second.py; r1726_growD.py (partial);
+  r1727 3 E, 4 E, 5 H 200 1500 1, 5 H 400 3000 146, 6 H 40 800 2, 6 H 100 3000 146; r1728 3.
+- python3 audits/scripts/audit_r1725_second_big.py (134 s): values quoted under R765.
+
+Verdict: second AI audit: no gap found in R763, R764, R766 (scope above), R767, R768; R767 sharpened to an equality
+(auditor lemma B2); R765: unconverged maxima and one false sentence corrected (B3).
