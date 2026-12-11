@@ -7231,3 +7231,55 @@ corrected statement X2 added (second AI audit: gap repaired); F396 confirmed ind
 pass: nothing in these sections is a proof of C1543 or C1547; they remain conjectures supported at d <= 5.
 For a later pass: d = 5 sample counts; F395; whether any later section quotes R845 (iii) for a matrix that has a
 single-row repair; why supp(v) lies inside S when s = 0 (670.3 item 2).
+
+
+## 2026-12-11, run 156: Sections 620, 621, 630 (R792, R793, R802)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 53152f3 (last commit touching the file). Registry rows
+R792, R793, R802 read completely; R811 (already audited in run 151, conditional on R802 (i)) reread for the
+interface. Author programs: only the family definitions of r1762_symq2.py were read (needed to reproduce the
+table); r1752_vblocks.py and r1753_dense.py not read, not run (the second needs nothing special, the mode b of
+the first needs numpy).
+
+Findings.
+- R802 (i) formula c2, Q2 = c2 (A M_adj + Dj M_disj), degree rule: OK (Y1). Derived by hand; checked from the
+  definitions at n = 5. This removes the condition on R811 step (3) recorded in row 26c-42-r151b.
+- 630.2 table: OK, every cell reproduced by an independent implementation.
+- 620.2 values 1/8 (path), 1/12 (star of 3, triangle), 1 (adjacent-pair character): OK, by hand and by program.
+- 621.1 entries 0.147 (symmetric, j <= 3, n = 6, k = 4), 0.013 (thresholds), 0.625 and 0.469 (e_2 of the star
+  with 5 and 6 edges): OK. Extra value: the three perfect matchings of K4 as a quadratic give 3/8 (k = 3).
+- MINOR (Y2): the reading "symmetric dense functions stay far from the extremal constant / the ratio decreases
+  with n" holds only for functions symmetric in all edges. Symmetric functions of a star with m edges have ratio
+  C(m,2) abs(c2)/D^2 independent of n, k; maximum 21/32 at m = 7, D = 2, and about 0.56 for square waves of
+  width D = 2^j at m = 16 D^2/pi^2. No violation of C1518d. Recorded in the auditor revision after Section 630.
+- Not audited: random and hill-climbing rows of 620.1, 621.1, the n = 7 Walsh rows, 630.2 last row (n = 8 sparse),
+  T3 column of 620.1, the vertex-block identity check.
+
+Tests.
+- python3 audits/scripts/audit_r1752_r1762_symq2.py brute     (about 1 min)
+  12 random g at n = 5: degree from the ANF equals the Lucas rule (9 or 10 in all cases); Q2 from the definition
+  (Walsh transform, enumeration of k-sets) equals the formula for k = 2..5: mismatches: 0.
+- python3 audits/scripts/audit_r1752_r1762_symq2.py table
+  n= 6 k=3 0.256 (e24, D=4) | k=4 0.320 (e24, D=4)
+  n= 7 k=3 0.279 (e1234, D=4) | k=4 0.349 (e1234, D=4)
+  n=10 k=3 0.143 | k=4 0.179 (e1234, D=4)
+  n=16 k=3 0.127 | k=4 0.159 (sq w=8 off=0, D=8)
+  n=20 k=3 0.067 | k=4 0.083 | k=5 0.100 (sq w=8 off=4, D=8)
+  n=32 k=3 0.065 | k=4 0.082 | k=6 0.114 | k=8 0.147 (sq w=16 off=0, D=16)
+  n=40 k=3 0.032 | k=4 0.040 | k=6 0.056 | k=10 0.087 (sq w=16 off=0, D=16)
+- python3 audits/scripts/audit_r1752_r1762_symq2.py mono      (n = 5, from the definition)
+  adjacent-pair character: Q2/M_adj = 1, ratio 1; path monomial: -1/2, 1/8; star of 3 and triangle: -3/4, 1/12;
+  2-matching: 0 (k = 3), -1/4 (k = 4); three matchings of K4: 3/2, ratio 3/8 (k = 3), 21/16, 21/64 (k = 4).
+- gcc -O2 audits/scripts/audit_r1762_star_sym.c -lm; prog 24  (1 s)
+  maximum over all g of C(m,2) abs(c2)/D^2: m = 2: 1.000 (D = 1); 3, 4: 0.375; 5: 0.625; 6: 0.469; 7: 0.656;
+  8: 0.438; 9: 0.562; 10: 0.352; 11: 0.430; 12: 0.330 (D = 4 from here on); 13: 0.390; 15: 0.449; 17: 0.496;
+  19: 0.532; 21: 0.558; 23: 0.574; 24: 0.534. Per degree at m = 24: D = 2: 0.017, 3: 0.007, 4: 0.534, 5: 0.203,
+  6: 0.169, 7: 0.175, 8: 0.126, 9: 0.111.
+- python3 audits/scripts/audit_r1762_star_square.py 2 4 8 16  (6 s)
+  w = 2: 0.6562 at m = 7; w = 4: 0.5807 at m = 25; w = 8: 0.5641 at m = 103; w = 16: 0.5600 at m = 415;
+  F2-degree = w in each case; first-harmonic prediction 0.5587.
+
+Verdict: second AI audit: no gap found (R802 (i)); data of 630.2 and the checked entries of 620, 621 reproduced;
+reading corrected by remark Y2 (no shared-file pointer: no GAP, no ERROR). For a later pass: C1518d restricted to
+one star (abs(W2) <= D^2 for F2-degree D) by a non-symmetric search at m <= 12, D = 2, 3; the unaudited rows
+listed above.

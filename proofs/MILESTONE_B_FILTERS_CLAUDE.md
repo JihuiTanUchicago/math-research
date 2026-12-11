@@ -21121,6 +21121,53 @@ Symmetric f(x) = g(abs(x)): all level-2 coefficients equal c2 = 2^-N sum_m (-1)^
 2. The families do not include all symmetric functions of a given degree at large n (only D <= 4 combinations, square waves, thresholds).
 3. The n = 8 hill climbing is short (60 steps per run).
 
+## Auditor revision (2026-12-11, second AI audit, run 156: Sections 620, 621, 630, rounds 1752, 1753, 1762)
+
+Scope: R802 (i) (the only proof in these sections) and the data of 630.2; spot checks of 620.2 and 621.1. No GAP
+and no ERROR. One remark on the READING of the data (Y2), which matters for anyone attacking C1518d. Nothing in
+the text above is changed. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, section of run 156.
+
+Y1 (630.1, R802 (i): no gap). For a fixed pair, chi_S(x) = +1 exactly when the two coordinates agree, so the
+weight-m points contribute C(N-2, m) + C(N-2, m-2) - 2 C(N-2, m-1); the coefficient does not depend on the pair;
+A = n C(n-1, 2) (a centre and two of its edges); M_disj / M_adj = (k-3)/(n-3). The degree rule is the Moebius
+inversion of a symmetric function with Lucas. Checked from the definitions at n = 5 (12 random g, every k from 2
+to 5, exact rationals, degree from the full ANF): 0 mismatches. Table 630.2 is reproduced in every cell (rows
+n = 6, 7, 10, 16, 20, 32, 40), with the same worst family; so are the values 1/8, 1/12 and 1 of 620.2 and the
+entries 0.147, 0.013, 0.625, 0.469 of 621.1 (the last two by the formula below with m = 5, 6).
+
+Y2 (reading of 621 and 630, of R802 (ii) "symmetric dense functions stay far from the extremal constant" and of
+the entries of rounds 1753 and 1762 in OPEN_PROBLEMS.md "the ratio decreases with n, so the extremal cases are
+sparse": true only for functions symmetric in ALL C(n,2) edges). Take f = g(number of chosen edges among m edges
+of one star), n >= m + 1. Every pair of these edges is adjacent, so Q2 = M_adj W2 with W2 = C(m,2) c2(g) (c2 as
+in 630.1 with N replaced by m), and the ratio abs(Q2)/(D^2 M_adj) = C(m,2) abs(c2)/D^2 depends neither on n nor
+on k. Exhaustive search over all g for m <= 24 (audits/scripts/audit_r1762_star_sym.c, 1 s):
+
+| m | 5 | 6 | 7 | 9 | 13 | 17 | 21 | 23 |
+|---|---|---|---|---|---|---|---|---|
+| max ratio | 0.625 | 0.469 | 0.656 | 0.562 | 0.390 | 0.496 | 0.558 | 0.574 |
+| D | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 4 |
+
+(the maximum over m <= 24 is 0.65625 = 21/32, at m = 7, g = e_1 + e_2, so already n = 8 exceeds the value 0.625
+quoted as the dense extremum; at n = 7 a sub-star with 5 edges gives 0.625, above the "worst 0.469" of 621.1,
+which is the worst of the tested families only). For square waves of width w = D = 2^j, exact computation
+(audits/scripts/audit_r1762_star_square.py): maxima 0.6562 (D = 2, m = 7), 0.5807 (D = 4, m = 25), 0.5641
+(D = 8, m = 103), 0.5600 (D = 16, m = 415). The first harmonic of the square wave in the root-of-unity formula
+of R811 (2) predicts the limit (128/pi^3) e^-2 = 0.5587 at m = 16 D^2/pi^2 (heuristic, not a proof; the four
+exact values converge to it). Consequences: (a) C1518d with constant 1 is NOT violated by this family, the
+margin is about 0.56 to 0.66 at every D = 2^j, not 0.03 to 0.09; (b) "dense" symmetric functions on a star with
+about 1.62 D^2 edges are near-extremal at every scale, so a proof of C1518d cannot treat large-support
+functions as negligible, and the constant in C1518d cannot be improved below 21/32 for D >= 2 by excluding the
+D = 1 character; (c) R811 is not affected (it concerns functions symmetric in all edges). Not tested: non-symmetric
+functions on a star (there Q2/M_adj is the full signed level-2 sum W2 of f, and C1518d on stars reads
+abs(W2) <= D^2 for F2-degree D, a clean sub-question; products of two blocks give at most about 0.36 D^2 by the
+same heuristic).
+
+Y3 (620, 621: scope). The random, hill-climbing and n = 7 Walsh rows were not rerun; they are data and no later
+proof uses them.
+
+Status: second AI audit: no gap found (R802 (i)); R792, R793, R802 (ii), (iii) remain data, C1518d remains a
+conjecture. Audited at commit 53152f3.
+
 ## 631. Round 1763: direct-sum lemma (R803) and write-up Section 31
 
 ### 631.1 Lemma (proof)
